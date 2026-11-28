@@ -411,6 +411,48 @@ def compare(n, op, m):
 	return {"==": n == m, ">=": n >= m, "<=": n <= m, ">": n > m, "<": n < m}[op]
 
 
+# Known benign boot lines, dropped from the lines that reject / bootreject / kjsreject check (never from expect, count,
+# waitlog or capture). Run r1126q (scratch_run_2026-11-26.md 7.3, fault 1): every full-pack boot logs ~90 upstream
+# data errors that name items of absent mods, and generic rejects such as `Unknown (item|block)` then FAILed SQ-WT-04,
+# SQ-ENM-03/-04, SQ-SWP-06 (and PS15-18, STN-04, NEST-01 in r1126q2a). Three narrow kinds, all upstream namespaces:
+#  1. KubeJS recipe-parse WARNs (server or client latest.log, or the logs/kubejs form) of create:<type>/compat/... and
+#     railways:... recipes, e.g. `Error parsing recipe create:cutting/compat/biomesoplenty/dead_wood[create:cutting]:
+#     {..."conditions":[{"type":"forge:mod_loaded","modid":"biomesoplenty"}]...}: ... Unknown item 'biomesoplenty:dead_log'`:
+#     KubeJS ignores the mod_loaded condition. Benign only when the JSON carries a forge:mod_loaded condition on <mod>
+#     and the unknown id is in <mod>'s namespace (<mod> absent); never a creative* <mod>.
+#  2. The same WARN for 7 unconditional upstream recipes, each pinned to its exact recipe id and unknown id
+#     (BENIGN_RECIPES): absent merequester / amfd, missing create_confectionery walls and design_decor aluminum boiler.
+#  3. ServerAdvancementManager `Parsing error loading custom advancement <ns>:recipes/...: Unknown item id` for the
+#     dramaticdoors and fulleng recipe advancements; the pack leaves every advancement out anyway.
+# Our own namespaces are never matched, and any other unknown id keeps a line visible. Shell steps that grep a log
+# themselves are not covered: exclude the line in the row (rows files: `^(?!.*Error parsing recipe )`).
+BENIGN_RECIPES = {
+	"fulleng:block_requester_terminal_from_part": "merequester:requester_terminal",
+	"alexsdelight:barbecue_on_a_stick": "amfd:singular_cooked_moose_rib",
+	"create_confectionery:chocolate_recipe_6": "create_confectionery:chocolate_bricks_wall",
+	"create_confectionery:black_chocolate_recipe_6": "create_confectionery:black_chocolate_bricks_wall",
+	"create_confectionery:white_chocolate_recipe_6": "create_confectionery:white_chocolate_bricks_wall",
+	"create_confectionery:ruby_chocolate_recipe_6": "create_confectionery:ruby_chocolate_brick_wall",
+	"design_decor:item_application/millstones/special_aluminum_cylinder": "design_decor:aluminum_boiler",
+	"design_decor:item_application/crushing_wheels/special_aluminum_cylinder": "design_decor:aluminum_boiler",
+}
+_KJS_WARN = r"(?:\[KubeJS Recipe Event Worker \d+/WARN\](?: \[KubeJS Server/\])?:|^\[[\d:]+\] \[WARN\]) Error parsing recipe "
+BENIGN_BOOT = [
+	re.compile(_KJS_WARN + r"(?:create:[a-z_]+/compat/|railways:)[a-z0-9_/.-]+\[[a-z0-9_:]+\]: "
+			   r".*\"type\":\"forge:mod_loaded\",\"modid\":\"(?P<mod>(?!creative)[a-z0-9_]+)\""
+			   r".*Unknown (?:item|block|fluid) '(?P=mod):[a-z0-9_/.-]+'\s*$"),
+	re.compile(_KJS_WARN + "(?:" + "|".join(re.escape(r) + r"\[[a-z0-9_:]+\]: .*Unknown item '" + re.escape(u) + "'"
+										   for r, u in BENIGN_RECIPES.items()) + r")\s*$"),
+	re.compile(r"/ERROR\] \[net\.minecraft\.server\.ServerAdvancementManager/\]: Parsing error loading custom advancement "
+			   r"(?:dramaticdoors|fulleng):recipes/[a-z0-9_/.-]+: Unknown item id '[a-z0-9_]+:[a-z0-9_/.-]+'\s*$"),
+]
+
+
+def benign(line):
+	"""True for a known benign boot line (BENIGN_BOOT); reject-type checks skip it."""
+	return ("Error parsing recipe " in line or "custom advancement " in line) and any(r.search(line) for r in BENIGN_BOOT)
+
+
 VARS = {}
 CAPTURES = set()   # capture names defined anywhere in the batch (run_batch fills it)
 
@@ -598,7 +640,7 @@ def run_row(t, row, res, checks=None):
 				word, re.match(r"(.+)\s+(==|>=|<=|>|<)\s+(\d+)$", arg).group(1)):
 			continue
 		if word in ("expect", "reject"):
-			hit = [l for l in seg if re.search(arg, l)]
+			hit = [l for l in seg if re.search(arg, l) and (word == "expect" or not benign(l))]
 			if word == "expect":
 				chk(word, arg, bool(hit), hit[0].strip()[:200] if hit else f"no line matches /{arg}/")
 			else:
@@ -620,7 +662,7 @@ def run_row(t, row, res, checks=None):
 					wholes[side] = since(0, side)
 				src = wholes[side]
 			name = "KubeJS log" if kjs else "boot log"
-			hit = [l for l in src if re.search(arg, l)]
+			hit = [l for l in src if re.search(arg, l) and (word.endswith("expect") or not benign(l))]
 			if word.endswith("expect"):
 				chk(word, arg, bool(hit), hit[0].strip()[:200] if hit else f"{name}: no line matches /{arg}/")
 			else:

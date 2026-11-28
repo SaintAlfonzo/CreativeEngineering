@@ -318,6 +318,14 @@ defaultconfigs, no-player gaps, KubeJS renames) are in
   food, crops, compost, paintings need the client. The /dumpall recipe dump has only id + type: use `/cdevtest rdetail`.
 - A reject on `Unknown command` never matches: 1.19.2 prints "Unknown or incomplete command"; reject `Unknown or incomplete command|Incorrect argument` (r1118 judge-2).
 - After a row's `restart` the row segment holds the whole new boot log, so a broad `reject` (SQ-RPI-08 `_modifier_` hit a dynamicvillagertrades `placement_modifier` line) fails on boot noise: anchor rejects to the command reply. A `shell` after `restart` printed the previous boot's `latest.log` lines (SQ-RPI-03); `bootexpect` read the new boot correctly; judge counts from `logs/qrun_bootN.log` (r1123rp 2026-11-23).
+- Fixed in qrun (not a check): every full-pack boot logs ~90 upstream data errors naming absent mods' items (KubeJS
+  `Error parsing recipe create:*/compat/<mod>/...` and `railways:...` with an ignored forge:mod_loaded condition, 8
+  unconditional fulleng / alexsdelight / create_confectionery / design_decor recipes, dramaticdoors and fulleng recipe
+  advancements), which a generic `reject Unknown (item|block)` hit after a restart (SQ-WT-04, SQ-ENM-03, r1126q 7.3
+  fault 1). Since 2026-11-28 `qrun.BENIGN_BOOT` / `benign()` drops exactly those lines from reject, bootreject and
+  kjsreject (not expect, count, waitlog, capture); own namespaces never match. Not covered: `shell` greps of a log
+  (exclude with `^(?!.*Error parsing recipe )`). A new benign line goes into BENIGN_BOOT with its run, never a
+  per-row lookahead; offline test PROC-30 in qtests.py.
 - Breaking a JSON fixture by deleting "the first comma" can hit a comma inside a string (`_comment`) and leave valid JSON: truncate the file instead (SQ-RPI-04, r1123rp).
 
 ## World, chunks and ticking

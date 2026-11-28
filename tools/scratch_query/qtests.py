@@ -768,6 +768,52 @@ def t29b():
 		assert cmds[-1] == 'forceload remove all', cmds
 
 
+BENIGN_LINES = [
+	'[26Nov2026 04:10:45.072] [KubeJS Recipe Event Worker 0/WARN] [KubeJS Server/]: Error parsing recipe '
+	'create:cutting/compat/biomesoplenty/dead_wood[create:cutting]: {"type":"create:cutting","conditions":[{"type":'
+	'"forge:mod_loaded","modid":"biomesoplenty"}],"ingredients":[{"item":"biomesoplenty:dead_wood"}]}: '
+	"com.google.gson.JsonSyntaxException: Unknown item 'biomesoplenty:dead_wood'",
+	'[18:58:34] [WARN] Error parsing recipe railways:sequenced_assembly/track_biomesoplenty_fir_wide'
+	'[create:sequenced_assembly]: {"conditions":[{"type":"forge:mod_loaded","modid":"biomesoplenty"}]}: '
+	"com.google.gson.JsonSyntaxException: Unknown item 'biomesoplenty:fir_slab'",
+	'[26Nov2026 04:10:45.071] [KubeJS Recipe Event Worker 0/WARN] [KubeJS Server/]: Error parsing recipe '
+	'fulleng:block_requester_terminal_from_part[minecraft:crafting_shapeless]: {"type":"minecraft:crafting_shapeless"}: '
+	"com.google.gson.JsonSyntaxException: Unknown item 'merequester:requester_terminal'",
+	'[26Nov2026 04:10:46.371] [main/ERROR] [net.minecraft.server.ServerAdvancementManager/]: Parsing error loading '
+	"custom advancement dramaticdoors:recipes/redstone/tall_bop_fir_door: Unknown item id 'biomesoplenty:fir_door'",
+]
+KEPT_LINES = [
+	# the unknown id is not the condition's mod, a creative* mod, no condition, our recipe namespace, a command error
+	BENIGN_LINES[0].replace("'biomesoplenty:dead_wood'", "'creativecommon:dead_wood'"),
+	BENIGN_LINES[0].replace('biomesoplenty', 'creativedelight'),
+	BENIGN_LINES[0].replace('"conditions":[{"type":"forge:mod_loaded","modid":"biomesoplenty"}],', ''),
+	BENIGN_LINES[0].replace('create:cutting/compat/', 'creativecommon:cutting/compat/'),
+	BENIGN_LINES[2].replace("'merequester:requester_terminal'", "'merequester:other'"),
+	BENIGN_LINES[3].replace('dramaticdoors:', 'creativeengineering:'),
+	"[Server thread/INFO] [minecraft/DedicatedServer]: Unknown item 'creativecommon:missing'",
+]
+
+
+@case('PROC-30 known benign boot lines (r1126q fault 1): reject / bootreject skip them, expect still sees them')
+def t30():
+	import qrun
+	assert all(qrun.benign(ln) for ln in BENIGN_LINES), [ln[:80] for ln in BENIGN_LINES if not qrun.benign(ln)]
+	assert not any(qrun.benign(ln) for ln in KEPT_LINES), [ln[:80] for ln in KEPT_LINES if qrun.benign(ln)]
+	fix = TMP / 'benign_fixture.log'
+	fix.write_text('\n'.join(BENIGN_LINES) + '\n')
+	bad = TMP / 'kept_fixture.log'
+	bad.write_text(KEPT_LINES[0] + '\n')
+	p = write_rows('ZBN.qb', SECTION % ('zjar', 'T2')
+				   + row('SQ-ZBN-01', 'shell cat %s >> logs/latest.log\nsleep 0.3\nexpect Error parsing recipe create:\n'
+						 'reject Unknown (item|block)\nbootreject Unknown (item|block)' % fix)
+				   + row('SQ-ZBN-02', 'shell cat %s >> logs/latest.log\nsleep 0.3\nreject Unknown (item|block)' % bad))
+	out, res = fake_out('o30'), TMP / 'r30'
+	subprocess.run(QRUN + ['run', str(out), str(p), str(res), '--no-watch'], capture_output=True, text=True)
+	got = json.loads((res / 'results.json').read_text())
+	assert got['SQ-ZBN-01']['result'] == 'PASS', got['SQ-ZBN-01']
+	assert got['SQ-ZBN-02']['result'] == 'FAIL', got['SQ-ZBN-02']
+
+
 def main():
 	try:
 		for name, ok, why in results:
