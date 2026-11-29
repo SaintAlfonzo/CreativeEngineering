@@ -14,7 +14,7 @@ work, decisions and pending tests: [todo/TODO.md](todo/TODO.md). Finished (Compl
 Test prefixes: every prefix, its owner doc and the renamed ones are in
 [testing/test_prefix_index.md](testing/test_prefix_index.md); a new prefix gets its row there before its first test.
 
-<!-- generated:status_index begin readme sha1=86c79739d3fc -->
+<!-- generated:status_index begin readme sha1=8307e55ca188 -->
 | Feature | File | Test prefix | Status | Last run (per queue code) | Jars | Note |
 |---|---|---|---|---|---|---|
 | BlockRunner walk speed by surface | [blockrunner.md](blockrunner.md) | `BR-` | BROKEN | SQ-PTH r1126q2a 2026-11-27: 1 LOOK; SQ-BRA r1126q 2026-11-26: 1 PASS, 2 FAIL; CQ-PTH r1116 2026-11-16: 1 DEFERRED | creativecompat installed 2026-11-28, creativedevtools installed 2026-11-25, creativedelight installed 2026-11-28 | DEPLOYED, in-game test pending |
@@ -123,7 +123,7 @@ Test prefixes: every prefix, its owner doc and the renamed ones are in
 | Storage audit | [storage_audit.md](storage_audit.md) | none | BUILT | SQ-SNP r1126q2a 2026-11-27: 1 PASS | creativecompat installed 2026-11-28 | audit 2026-10-19, decisions open |
 | Backpack skins | [backpack_skins.md](backpack_skins.md) | `BP-` | BUILT | none | creativeequipment installed 2026-11-23 | DEPLOYED with 1.1.01, untested in game |
 | Lunchboxes | [lunchboxes.md](lunchboxes.md) | `LB-` | BUILT | CQ-LB r1101 2026-11-01: 1 PASS; SQ-LB r1031 2026-10-31: 3 PASS | creativedelight installed 2026-11-28 |  |
-| Raspberry Pie | [raspberry_pie.md](raspberry_pie.md) | `RPI-` | BROKEN | SQ-RPI r1126q2a 2026-11-27: 2 PASS, 1 FAIL, 2 BATCH-FAULT, 1 HARNESS; CQ-RPS r1126gp 2026-11-26: 1 PASS; SQ-RPS r1125pub 2026-11-25: 6 PASS; +1 codes | creativecommon pending, creativedelight installed 2026-11-28, creativebrewing installed 2026-11-23, solraspberrypie installed 2026-11-26, creativecompat installed 2026-11-28 | 12.6 diet books polish BUILT 2026-11-19 (plan_diet_books.md, look-check pending); 12.4 owner notes BUILT 2026-11-13 (unique-food gate, reset command, windowed bar with icons, double page, ... |
+| Raspberry Pie | [raspberry_pie.md](raspberry_pie.md) | `RPI-` | BROKEN | SQ-RPI r1126q2a 2026-11-27: 2 PASS, 1 FAIL, 2 BATCH-FAULT, 1 HARNESS; CQ-RPS r1126gp 2026-11-26: 1 PASS; SQ-RPS r1125pub 2026-11-25: 6 PASS; +1 codes | creativecommon pending, creativedelight installed 2026-11-28, creativebrewing installed 2026-11-23, solraspberrypie installed 2026-11-28, creativecompat installed 2026-11-28 | 12.6 diet books polish BUILT 2026-11-19 (plan_diet_books.md, look-check pending); 12.4 owner notes BUILT 2026-11-13 (unique-food gate, reset command, windowed bar with icons, double page, ... |
 | Unused textures | [unused_textures.md](unused_textures.md) | none | reference | none |  | audit 2026-10-22, nothing added yet |
 | Crops | [crops.md](crops.md) | `CR-` | BROKEN | SQ-PSF r1126q2a 2026-11-27: 1 PASS; SQ-PSD r1126q2a 2026-11-27: 1 PASS, 1 FAIL, 1 HARNESS; SQ-CS r1126q2a 2026-11-27: 1 PASS, 1 BATCH-FAULT | creativedelight installed 2026-11-28, creativecalendar pending | reference + tobacco parity, per-hoe areas and wild-crop placement DEPLOYED with 1.0.4 |
 | Crop yields | [crop_yields.md](crop_yields.md), [plan_crop_yields_wave2.md](plan_crop_yields_wave2.md) | `SY-` | BUILT | SQ-SY r1120nv 2026-11-21: 6 PASS; CQ-SY r1115 2026-11-15: 1 PASS | creativedelight installed 2026-11-28 | BUILT 2026-10-28, reworked 2026-11-03 (installed) |
