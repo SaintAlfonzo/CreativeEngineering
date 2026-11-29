@@ -1,0 +1,110 @@
+# Scratch run 2026-11-29: r1129pf, perf plan verification
+
+Targeted run (skill `scratch-test` B2): [plan_load_tick_perf.md](../plan_load_tick_perf.md) section 4, rows SQ-PF-07 to
+SQ-PF-21 and CQ-PF-01 to CQ-PF-07 ([rows/PF.qb](rows/PF.qb)), client and server captures, evaluation against the
+2026-11-28 baseline (plan section 1). Runner: subagent of the end-of-session test pass (owner away, unattended).
+
+## 1. Scope
+
+- Taken: PF sections 2, 4 to 8 (server rows on scratch servers; client rows on a throwaway capture client with a copy
+  of `Workspace`, render distance 32 as the baseline, owner ruling R15); JEI start on the release jars and on the
+  perf hold jars, three joins each (R14).
+- Not taken: CQ-PF-03 (`sp.sh wait` attaches only to a java process whose working directory is the instance; the
+  capture client runs in its own game folder and the owner's launcher is not used unattended).
+
+## 2. Tools
+
+- `tools/client_capture/run_captures.py serve`: new `--world-src DIR` (copy a world once into the game folder and keep
+  it across launches) and `--option KEY=VALUE` (options.txt override after the capture defaults).
+- `tools/scratch_query/batches/r1129pf/`: `gen_jei_pass.py` (writes `jei_pass.qb`, tooltip readback of a fixed item
+  sample plus six tooltip shots), `compare_pass.py` (join and JEI times from a client log, READ line diff).
+- The capture client records JFR from JVM start (`eval_client.py launch`), so every client pass is also a
+  from-launch capture.
+
+## 3. Jars
+
+| Jar | Pass A (release) | Pass B and server rows (perf hold, R12) |
+|---|---|---|
+| Creative Common | 1.3.0+e6bb01ddc.2611282058 | 1.3.0+a1ec37ac8.2611290258 |
+| Creative Compat | 1.0.0+1b3c60f03.2611282309 | 1.0.0+a1ec37ac8.2611290258 |
+| Creative Devtools | 1.0.0+e6bb01ddc.2611282058 | 1.0.0+a1ec37ac8.2611290258 |
+| Raspberry Pie | 1.0.0+e6bb01ddc.2611282058 | 1.0.0+40bc5af4f.2611290109 |
+| Creative Labels | 1.0.1+40bc5af4f.2611290109 (both passes) | same |
+
+## 7. Run notes
+
+- 03:52 claim (RUNNER.md idle). `check_all.py --fast` 50 run, 0 failed. `df -h /` 69 GB free. No game JVM. Targeted run:
+  no perf session (the rows record themselves; capture client records from launch).
+- 03:58 PF.qb draft fixes (first runner, skill "Draft row without steps"): SQ-PF-18 and -19 to group B (a superflat
+  has no noise, carvers or surface for the World generation tables), SQ-PF-20 `@boot 2` with the density switch as
+  `@@prep B: boot=2:` (was a boot-1 prep for all of group B, which would also have switched it on for -18 and -19,
+  whose pass expects "not wrapped").
+- 03:59 pass A (release jars as in `mods/`, Devtools release copy over the capture driver's build jar), capture client
+  `pfgame` in the scratchpad, `Workspace` copied once to its saves (7.3 GB, about 4 min), render distance 32,
+  simulation 5, max fps 60 as the owner's options.txt. Join A0: start -> join 13 s, filter 13.08 s, JEI 25.27 s.
+- 04:10 jei_pass.qb FAIL: 29 dump ids no longer registered (a failed `tooltip_text` ends its 100-step request).
+  BF-FIX: prefilter.qb (`item replace` per id, allow_fail) -> unregistered.txt, excluded by gen_jei_pass.py; rerun
+  LOOK (checks passed; shots for the owner), 27,608 READ lines -> perf/runs/r1129pf/readsA1.txt.
+- 04:13 to 04:32 pass A joins A1 to A3 (joins.sh): start -> join 13, 12, 13 s; filter 12.75, 12.96, 12.40 s; JEI 23.61,
+  23.50, 24.10 s.
+- 04:33 R12 install of the perf hold jars (Common, Compat, Devtools a1ec37ac8.2611290258, Raspberry Pie
+  40bc5af4f.2611290109) with `tools/install_jar.py`. First call used a wrong `--name` (the jar went in beside the
+  release jar under its archive name, ledger rows 04:33:06 annotated); then `install_jar.py` crashed on a relative
+  `--displaced` path after moving one file (tool fix: the path is resolved first). Real install rows 04:33:35; the
+  release jars are archived as `jar_archive/displaced/<name>-<stamp>.jar` (same-name installs overwrite in place, so
+  they were copied there from deploy/wave1_upload and the Devtools release copy).
+- 04:35 pass B0 (perf hold jars): start -> join 12 s, filter 12.83 s, JEI 25.66 s. jei_pass.qb LOOK, 27,756 READ lines.
+  Diff against A1: 74 items differ, every difference a plantable line ("Seed Item" 34, "Sapling" 33, "Fungi Sapling"
+  4, "Vine" 2, "Water Plant" 1) present on B and absent on A; nothing else differs (placeable, Spice of Life and
+  every other line identical). Cause: pass A ran the release jars with the current `kubejs/`, whose
+  `plantable_tooltip.js` is the empty stub of the P4 move, so pass A had neither the script nor the Java line and its
+  JEI times are low. Pass A is redone as A' with the release script (`git show e6bb01ddc:...plantable_tooltip.js`,
+  new serve option `--file`) and the release Common, Compat, Raspberry Pie and Devtools from the archive (`--jar`).
+- 04:36 to 04:47 on B0: CQ-PF-06 steps (BF-FIX: a single `wait 600` times out at 601 ticks; split into waits of 180;
+  rerun LOOK), jcmd dump `perf/recordings/sp-20261129-0436-pf06-shallow.jfr`; CQ-PF-07 `/cdevperf deep 60` answered
+  "deep level on for 60 s", walks and turns, exit dump `perf/recordings/sp-20261129-0436-pf07-deep-exit.jfr`.
+  Reports in `perf/reports/` (same names, .md and .html).
+- 04:49 pass A'0 (release jars + release plantable script): start -> join 12 s, filter 18.61 s, JEI 33.62 s;
+  jei_pass.qb LOOK, 27,756 READ lines. Diff against B0: per item line multisets identical for all 1,549 items (plain
+  and advanced); the only order differences are attribute modifier lines of four drinks (`+10% Speed` /
+  `+20% Attack Speed`, upstream map order). CQ-PF-04 text checks PASS; six tooltip shots per pass in
+  `test_captures/judgement/qrun_jeiR0/` and `qrun_jeiB0/` for the owner.
+- 04:57 to 05:15 interleaved joins A'1, B1, A'2, B2 (joins.sh): A' filter 12.19, 12.02 s, JEI 23.49, 23.48 s; B filter
+  12.74, 11.31 s, JEI 25.28, 24.44 s. A'0's 18.6 / 33.6 s is the outlier of the six (the release script is one
+  `hasTag` per item and cannot cost 6 s). Every join 11 to 13 s from server start.
+- 05:16 the `Workspace` copy deleted (R15). Client phase done.
+- 05:12 S1 group A (`prep_srv.sh s1 pfa A`, NOSWAP=1 so the installed perf hold jars run; difficulty normal and
+  monsters on in server.properties: peaceful removes the piglin, skeleton, illusioner and zombies the rows summon).
+  Boot Done 10.1 s, no mixin warnings. SQ-PF-07 to -14 run; SQ-PF-15 cut by the runner's own `timeout 595` around
+  qrun (my wrapper, not the row; the server stopped with it). Reboot 05:27, SQ-PF-14 and -15 rerun together: LOOK,
+  judged PASS from the reports.
+- SQ-PF-13 FAIL on its first expect (vanilla villager SleepingX gone 2 s after the summon, bed still there). A/B on
+  the same world with the release Compat (1b3c60f03, no sleep cache): the same in 3 of 3 summons, also with NoAI.
+  Vanilla behavior, so BATCH-FAULT (not simple: the row needs a real sleep, not NBT); MCA part behaved as designed.
+  Held Compat restored in s1/srv/mods after the A/B.
+- 05:36 S2 group B (`prep_srv.sh s2 pfb B`, seed 8675309, NOSWAP=1), boot 1 Done 94.9 s (first boot of a normal
+  world). SQ-PF-18 (729 chunks in 54 s) and SQ-PF-19 (289 chunks in 90 s, inside the deep window) LOOK, judged PASS.
+  BF-FIX (every PF row with a report): the rows ran `perf_report.py` without `--mods`, so attribution fell back to
+  `deploy/latest/mods` (14 jars) and class-only ids (Blueprint's biome source) showed no mod; the rows now pass
+  `--mods $INST/mods`. The verdicts stand (the tables are there).
+- 05:44 to 05:48 bot load capture (batches/r1129pf/botload.qb): four survival bots walking 400 blocks out from
+  spawn, normal-level dump `server-20261129-054549-srvshallow.jfr` after 150 s, `/cdevperf deep 60`, deep dump
+  `server-20261129-054704-srvdeep.jfr` (copied to perf/recordings/ with the t3 / t3deep recordings).
+- 05:48 S2 boot 2 with `-Dcreativecommon.perf.densityFunctions=true` in user_jvm_args.txt (the row's boot=2 prep, by
+  hand): Done 5.1 s. SQ-PF-20 running.
+- 05:55 S2 boot 3 (switch removed): SQ-PF-17 dump 5 s after Done, LOOK judged PASS. Then the load reports
+  (`--mods mods`): under four walking bots, Creative Common's swap scan `ItemMerges#onServerTick` is 7.2% of the tick
+  with calls up to 3.6 s and ticks of 6.7 s with `ItemMerges$1#get` on top (new TODO `performance-and-server #19`,
+  Bug; product finding, not fixed in-run).
+- 06:00 to 06:25 SQ-PF-21 (ab_worldgen.sh, four fresh group B worlds, Chunky radius 200 at 3000 3000, 729 chunks):
+  hooks on 57, 54 s; T3 normal events off 55, 53 s. Difference 1.5 s, inside the 2 to 3 s same-setting spread: PASS.
+- 06:26 SQ-PF-16 (ab_ticks.sh, on off on off) running.
+- 06:26 to 06:55 SQ-PF-16 (ab_ticks.sh, fresh group B world per variant, four standing bots, `forge tps` every 10 s
+  for 240 s): mean overworld tick with the T2 normal events on 19.78, 19.06 ms; off 16.97, 16.18 ms. Difference 2.8 ms
+  against a same-setting spread under 0.8 ms: FAIL, product (perf hook). Cause from the "on" recording: ListenerStats
+  says 8.28 M of 46.9 M listener calls were timed (18%, about 1,000 clock pairs a tick at 2.5 us each with HPET),
+  although the listener stride was 1/512: `PerfT2.timeThis` times every call inside an already timed hook, and Forge
+  events posted inside timed entity ticks hit it. JFR CPU samples do not show it (clock reads run outside Java).
+- 06:55 impl role; fix in Common `PerfT2.timeThis`: listener calls no longer take the nested rule (they never push
+  onto PerfTimer, so no parent self time depended on it). Commit db1d73598, build 1.3.0+db1d73598.2611290655,
+  `installToMods` 07:01 (first try refused: test_queue_rows stale until `status_index.py` ran). SQ-PF-16 rerun on it.

@@ -155,7 +155,7 @@ def watch(a):
 		time.sleep(3)
 	time.sleep(2)
 	src = Path(a.jar)
-	stamp = install(src, a.name, split(a.replaces), Path(a.displaced), 'on-exit', a.note or '')
+	stamp = install(src, a.name, split(a.replaces), Path(a.displaced).resolve(), 'on-exit', a.note or '')
 	try:
 		src.unlink()
 	except OSError:
@@ -189,7 +189,7 @@ def main():
 	if a.watch:
 		return watch(a)
 	src = Path(a.jar).resolve()
-	replaces, displaced = split(a.replaces), Path(a.displaced)
+	replaces, displaced = split(a.replaces), Path(a.displaced).resolve()
 	note = 'skipChecks' if a.skip_checks else ''
 	stamp = jarstamp.stamp_of(src)
 	pid = game_pid(a.game_pid)

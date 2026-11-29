@@ -78,7 +78,7 @@ waitlog \[cdevperf\] recording saved to 300
 capture PFT recording saved to (\S+)
 > pbot remove pf3
 # the report is HTML now (perf/reports/, path on the `report:` line); judge-7, r1120nv, 2026-11-21
-shell python3 -I $INST/tools/perf/perf_report.py {PFT} > ../pf03_report.txt 2>&1; echo "exit $?"; cat ../pf03_report.txt; r=$(grep -o "report: .*" ../pf03_report.txt | cut -d" " -f2); python3 -I -c "import re,sys,html; t=open(sys.argv[1]).read(); t=re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S); t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',t))); i=t.find('Chunk waits'); print(t[i:i+2500])" "$r"
+shell python3 -I $INST/tools/perf/perf_report.py {PFT} --mods $INST/mods > ../pf03_report.txt 2>&1; echo "exit $?"; cat ../pf03_report.txt; r=$(grep -o "report: .*" ../pf03_report.txt | cut -d" " -f2); python3 -I -c "import re,sys,html; t=open(sys.argv[1]).read(); t=re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S); t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',t))); i=t.find('Chunk waits'); print(t[i:i+2500])" "$r"
 look rows/SQ-PF-03.shell.txt: chunk waits over 1 ms with a caller and phase; totals non-zero
 ## SQ-PF-04
 @group B
@@ -315,7 +315,7 @@ count Found no elements matching SleepingX >= 2
 @commands Dev instance copy of world `Workspace` (render distance as the 2026-11-28 baseline): join three times; time server start to join from `latest.log`; with a recording, look for `ReservoirRegionDataStorage` under `updateWithAllFixers`; look at a Rails smokestack and bogey placed before the change (PF-20)
 @pass Start to join about 30 s shorter than the baseline (about 56 s); no reservoir samples under the fixer; the smokestack and bogey look as before
 @fails Fixer still runs: the client's config/railways-common.toml did not take the switch
-@draft needs a copy of the owner's `Workspace` world in the scratch client and three timed joins; the next runner writes the steps
+@draft multi-launch runner, not one batch: tools/scratch_query/batches/r1129pf/joins.sh (capture client, `run_captures.py serve --world-src saves/Workspace --option renderDistance=32`), times by compare_pass.py; the old Rails blocks stay a LOOK for the owner (r1129pf)
 
 ## CQ-PF-02 | Villagers sleep, wake and share a bed as before
 @group client
@@ -353,7 +353,7 @@ count Found no elements matching SleepingX >= 2
 @commands Same single-player world twice (release jars, then the perf hold jars): F3+H off and on, hover an oak sapling, wheat seeds, a crimson fungus, a lily pad, a placeable food (Farmer's Delight apple pie) and a Display Delight Food Plate item, shot each tooltip; in JEI type `#sapling`, `#placeable`, `^red`, note the result count and the first page; open the creative search for "sticky" and "label"; hover a cooked food for the Spice of Life lines (PF-25)
 @pass Every tooltip has the same lines in the same order and colors ("Sapling" etc. dark green, "Placeable" lines gray, Display Delight's own placement lines absent); the three JEI searches give the same counts and first pages; Sticky It's note and eraser and Labels' label are absent from the creative tabs and search; the food lines match; `Building ingredient filter took` and `Starting JEI took` in `latest.log` noted for both passes; no client log error naming AllItemTooltips or PatternMemo
 @fails Plantable line missing or doubled: the KubeJS hook did not apply or the old script still runs; a donor item shows in creative: DonorItems resolved before registration
-@draft needs a client with the held builds; the next runner writes the steps (shots of the six tooltips and the three searches per pass)
+@draft multi-launch runner, not one batch: per pass `run_captures.py serve` (pass A with `--jar` release jars and `--file` the release plantable script), then `qrun.py client GAME tools/scratch_query/batches/r1129pf/jei_pass.qb RES`, diff by compare_pass.py; the JEI searches need typing into JEI's field, which the driver cannot reach (r1129pf)
 
 @@section 5
 @@title Server tick hooks, normal and deep level, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) 3b T2, [perf.md](../perf.md) 3.8, TODO `performance-and-server #15`)
@@ -392,7 +392,7 @@ expect event listeners: wrapped [1-9]\d* listeners
 > cdevperf dump t2
 waitlog \[cdevperf\] recording saved to 300
 capture PFT2 recording saved to (\S+)
-shell python3 -I $INST/tools/perf/perf_report.py {PFT2} > ../pf14_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf14_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## Run conditions/,/^## Top causes: loading/p;/^## Random ticks and weather/,/^## World generation/p' "$r"
+shell python3 -I $INST/tools/perf/perf_report.py {PFT2} --mods $INST/mods > ../pf14_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf14_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## Run conditions/,/^## Top causes: loading/p;/^## Random ticks and weather/,/^## World generation/p' "$r"
 look rows/SQ-PF-14.shell.txt: the Normal level tables named in the pass column, ids and dimensions filled in, timed share stated when a stride applied; the hooks line of the status output
 ## SQ-PF-15 | Deep window: `/cdevperf deep 60` and the deep sections of the report
 @group A
@@ -413,14 +413,14 @@ waitlog \[cdevperf\] recording saved to 300
 capture PFT2D recording saved to (\S+)
 > kill @e[tag=pf14]
 > pbot remove pf14
-shell python3 -I $INST/tools/perf/perf_report.py {PFT2D} > ../pf15_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf15_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## Run conditions/,/^## Top causes: server tick/p;/^## Random ticks and weather/,/^## World generation/p' "$r"
+shell python3 -I $INST/tools/perf/perf_report.py {PFT2D} --mods $INST/mods > ../pf15_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf15_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## Run conditions/,/^## Top causes: server tick/p;/^## Random ticks and weather/,/^## World generation/p' "$r"
 look rows/SQ-PF-15.shell.txt: the deep window and cost in Run conditions, the Deep level tables named in the pass column
 ## SQ-PF-16 | Normal-level cost of the server tick hooks (A/B)
 @group B
 @commands Same seed and bot load as SQ-PF-04, 5 minutes each: once with `ce-server.jfc` as is, once with the eleven T2 normal events (RandomTickStats to RunConditions) set to `enabled=false`; compare the mean of `creativecommon.ServerTick` and the report's "hook timer" line (PF-29)
 @pass The two means differ by less than the run-to-run noise of two runs with the same settings; the hook timer line names the clock cost and the strides
 @fails Depends on: SQ-PF-14
-@draft two boots with a jfc edit between them and a third for the noise, timed from the recordings; a runner script, not one batch (like SQ-PF-04)
+@draft runner script, not one batch: tools/scratch_query/batches/r1129pf/ab_ticks.sh OUTBASE on off on off (fresh group B world per variant, four standing bots, `forge tps` every 10 s for 240 s; r1129pf)
 
 @@section 6
 @@title Loading events, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) 3b T5, [perf.md](../perf.md) 3.9, TODO `performance-and-server #18`)
@@ -446,7 +446,7 @@ expect recorded: .*loading: saved-data reads
 > cdevperf dump t5boot
 waitlog \[cdevperf\] recording saved to 300
 capture PFT5 recording saved to (\S+)
-shell python3 -I $INST/tools/perf/perf_report.py {PFT5} > ../pf17_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf17_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## Top causes: loading/,/^## Slow ticks/p;/^## Loading/,/^## Threads/p' "$r"
+shell python3 -I $INST/tools/perf/perf_report.py {PFT5} --mods $INST/mods > ../pf17_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf17_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## Top causes: loading/,/^## Slow ticks/p;/^## Loading/,/^## Threads/p' "$r"
 look rows/SQ-PF-17.shell.txt: the measured stage table, reload listeners, scripts, saved data with the fixer line, data fixes, the JEI client-only note
 ## CQ-PF-05 | Client capture from launch: `sp.sh launch-args`, the whole loading timeline
 @group client SP
@@ -473,13 +473,13 @@ look rows/SQ-PF-17.shell.txt: the measured stage table, reload listeners, script
 @commands In the instance folder `tools/perf/sp.sh wait 30m pf06`, launch the client, open a single-player world at a base with Create machines, animals and chests; stand 30 s, turn on the spot for 30 s, open the inventory for 10 s, F3 on for 10 s; quit the game (PF-34)
 @pass The `.md` (report path printed after the exit) has "## Top causes: client frame" and a Client frames section with: the client line (render distance, frame rate limit, vsync, window, integrated server); a Frames line with fps and interval percentiles; a frame split whose rows include chunk layers, entities, block entities, GUI and buffer swap; a Long frames table or "None of the N frames"; Render stages with `level render / layer solid`, `entities`, `blockentities`, `terrain_setup` and `client tick / level`; Renderers with entity and block entity types and their mods; Client ticks near 20 per second; Event listeners on the render thread naming `flywheel` listeners; a Chunk builds line; "Hooks that never ran" with at most the frame limiter, the loading overlay and the chunk builds; "Other mods' mixins" naming `sodium...` (overwrite) on `LevelRenderer.renderChunkLayer` and `imm_ptl...` on `LevelRenderer.renderLevel`; no line of the `.md` holds the login token or the player name
 @fails a hook listed as never run: its mixin did not apply (a rendering mod changed the target; the client log names the mixin); Render stages missing with Frames present: the profiler ModifyArgs did not apply; Renderers empty: the dispatcher hooks did not apply or every call was canceled before them; Event listeners empty: the listener wrapping failed (`/cdevperf status` says why)
-@draft needs the held build on a client (the owner's launcher, or a scratch client whose java process runs in this instance folder); the next runner writes the steps
+@draft steps in tools/scratch_query/batches/r1129pf/client_frames.qb (capture client recording from launch; the shallow dump is `jcmd <client pid> JFR.dump name=ce` after the row, r1129pf)
 ## CQ-PF-07 | Deep client capture: every render call timed, slow render calls by place
 @group client SP
 @commands As CQ-PF-06 with `tools/perf/sp.sh wait 30m pf07`; 30 s after the join run `tools/perf/sp.sh deep 60` in a second terminal (or `/cdevperf deep 60` in game), walk past many block entities (Create contraptions, chests, signs, item displays) during the window, quit after it ends (PF-35)
 @pass The Client frames section has "Deep level (HH:MM:SS to HH:MM:SS)" with a "Slow render calls (over 1 ms), by place" table, or the deep window line and no slow calls when none took 1 ms; the run conditions show the deep window and its cost; Renderers say "measured" or a stride share above the normal-level one; Long frames inside the window list "slow renders" when a slow call fell in them; the frame rate during the window stays within a few frames of the rest (the deep cost line)
 @fails no Deep level line: RendererSlow is not enabled by the deep recording (ce-deep.jfc or PerfT2's deep list); the window present but renderers still at the normal stride: PerfFrames did not see the deep switch (it reads it once a second)
-@draft needs the held build on a client; the next runner writes the steps
+@draft steps in tools/scratch_query/batches/r1129pf/client_frames.qb row CQ-PF-07 (`/cdevperf deep 60` in game; the exit dump holds the window, r1129pf)
 
 @@section 8
 @@title World generation and lighting hooks, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) 3b T3, [perf.md](../perf.md) 3.10, TODO `performance-and-server #16`)
@@ -487,7 +487,7 @@ look rows/SQ-PF-17.shell.txt: the measured stage table, reload listeners, script
 @@jars creativecommon creativedevtools
 @@phase worldgen
 @@sources development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfGen.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfGenEvents.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfLight.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfDensity.java development/creativeCommon/src/main/resources/creativecommon.mixins.json server/perf/ce-server.jfc server/perf/ce-deep.jfc tools/perf/report_t3.py
-@@prep B: run echo "-Dcreativecommon.perf.densityFunctions=true" >> user_jvm_args.txt
+@@prep B: boot=2: run echo "-Dcreativecommon.perf.densityFunctions=true" >> user_jvm_args.txt
 @@text
 @@text Needs the held Creative Common build with the T3 hooks (`jar_archive/perf_hold/`, owner R12) and Chunky (in the pack) for fresh
 @@text chunks. Grep `latest.log` for mixin warnings naming any `*PerfMixin` of perf.md 3.10 first, and for "Calling .codec() on a timed
@@ -495,8 +495,8 @@ look rows/SQ-PF-17.shell.txt: the measured stage table, reload listeners, script
 @@text
 @@table
 ## SQ-PF-18 | Normal level: a pregen square fills World generation and Lighting
-@group A
-@commands Fresh world; `/cdevperf status`; Chunky square radius 200 at 3000 3000 (625 new chunks); `/cdevperf status`; `/cdevperf dump t3`; `perf_report.py` on it
+@group B
+@commands Fresh normal world (group B, boot 1: a superflat has no noise, carvers or surface); `/cdevperf status`; Chunky square radius 200 at 3000 3000 (625 new chunks); `/cdevperf status`; `/cdevperf dump t3`; `perf_report.py` on it
 @pass status "recorded:" names the worldgen and lighting events; after the pregen the hooks line names none of the worldgen: and lighting: hooks (the deep: ones may stay); the `.md` World generation section shows "Normal level" with Chunk statuses (structure_starts to full in pipeline order, `noise` with an "until done" longer than "on thread", `full` on Server thread), Chunk task queues, Placed features with ids and mods, Structures (start and place rows), Configured carvers, Surface building for `minecraft:overworld`, Biome source lookups (Blueprint's source with mod blueprint when Blueprint wraps the overworld); the Sampled line of density function classes; Lighting has a light engine row for `minecraft:overworld` with block and sky ms apart; no "Measured data missing" for the normal T3 events
 @fails a hook in "not run yet": its mixin did not apply (latest.log) or its SRG target differs; chunk statuses missing but features present: ChunkStatusPerfMixin (m_223279_); structures without `start` rows: ChunkGeneratorStructurePerfMixin did not apply or Creative Worldgen's HEAD cancel ran first (canceled column); lighting empty: the light batches run outside ThreadedLevelLightEngine.runUpdate (another light engine mod)
 @draft the runner checks the qrun steps on the first run (Chunky speed on the scratch server; the waitlog timeout)
@@ -514,10 +514,10 @@ expect hooks:
 > cdevperf dump t3
 waitlog \[cdevperf\] recording saved to 300
 capture PFT3 recording saved to (\S+)
-shell python3 -I $INST/tools/perf/perf_report.py {PFT3} > ../pf18_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf18_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## World generation/,/^## Client frames/p' "$r"
+shell python3 -I $INST/tools/perf/perf_report.py {PFT3} --mods $INST/mods > ../pf18_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf18_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## World generation/,/^## Client frames/p' "$r"
 look rows/SQ-PF-18.shell.txt: the Normal level tables named in the pass column, ids with mods, the chunk summary line; the hooks line of the second status
 ## SQ-PF-19 | Deep window over a pregen: noise router parts, light update causes, the launch switch line
-@group A
+@group B
 @commands After SQ-PF-18: `/cdevperf deep 120`; Chunky square radius 120 at -3000 3000 (225 new chunks); fill a 16 x 16 layer of glowstone at y 100 over spawn and clear it again; after the window `/cdevperf dump t3deep`; `perf_report.py` on it
 @pass the `.md` World generation section shows "Deep level" with Noise router parts (cell corners, block states, aquifer, ore veins, structure terrain shaping; self below time for block states), the line "Named density functions: not wrapped" naming `-Dcreativecommon.perf.densityFunctions=true`, and a "Deep worldgen timers" line; Lighting shows Block changes that queued a light check with `minecraft:glowstone` and `minecraft:air` in `minecraft:overworld`
 @fails no Noise router parts with a deep window shown: ce-deep.jfc or PerfT2's deep list lacks NoiseRouterStats, or NoiseChunkPerfMixin did not apply (m_209220_ / m_209247_); light causes missing: LevelLightCausePerfMixin did not find the checkBlock call in Level.setBlock (m_6933_ / m_7174_)
@@ -534,11 +534,12 @@ sleep 120
 > cdevperf dump t3deep
 waitlog \[cdevperf\] recording saved to 300
 capture PFT3D recording saved to (\S+)
-shell python3 -I $INST/tools/perf/perf_report.py {PFT3D} > ../pf19_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf19_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## World generation/,/^## Client frames/p' "$r"
+shell python3 -I $INST/tools/perf/perf_report.py {PFT3D} --mods $INST/mods > ../pf19_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf19_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## World generation/,/^## Client frames/p' "$r"
 look rows/SQ-PF-19.shell.txt: the Deep level tables named in the pass column, the not-wrapped line, the light cause rows
 ## SQ-PF-20 | Launch switch: named density functions timed in a deep window
 @group B
-@commands Fresh world booted with `-Dcreativecommon.perf.densityFunctions=true` (driver prep); `/cdevperf deep 120`; Chunky square radius 120 at 3000 -3000; after the window `/cdevperf dump t3named`; `perf_report.py` on it; grep latest.log for "timed density function"
+@boot 2
+@commands Boot 2 of the SQ-PF-18 world with `-Dcreativecommon.perf.densityFunctions=true` (section prep boot=2; new chunks at 3000 -3000); `/cdevperf deep 120`; Chunky square radius 120 at 3000 -3000; after the window `/cdevperf dump t3named`; `perf_report.py` on it; grep latest.log for "timed density function"
 @pass the World generation section's Deep level has Named density functions with `minecraft:` and `tectonic:` (Tectonic's terrain) functions, both compute and fillArray kinds, self at or below time; `/cdevperf status` lists no "deep: named density functions" hook as not run; no "Calling .codec() on a timed density function" in latest.log; the pregen finishes as in group A (no worldgen exception)
 @fails no table and the not-wrapped line: the switch did not reach the JVM (user_jvm_args.txt) or RandomStateDensityPerfMixin did not apply (the ModifyArg on NoiseRouter.mapAll m_224412_ in RandomState.<init>); a codec exception: a mod encodes the wired router, the wrapper must not be used with that mod (perf.md 3.10)
 @draft the runner checks the qrun steps on the first run
@@ -557,11 +558,11 @@ sleep 100
 waitlog \[cdevperf\] recording saved to 300
 capture PFT3N recording saved to (\S+)
 shell grep -c "timed density function" logs/latest.log || true
-shell python3 -I $INST/tools/perf/perf_report.py {PFT3N} > ../pf20_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf20_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## World generation/,/^## Lighting/p' "$r"
+shell python3 -I $INST/tools/perf/perf_report.py {PFT3N} --mods $INST/mods > ../pf20_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf20_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## World generation/,/^## Lighting/p' "$r"
 look rows/SQ-PF-20.shell.txt: the Named density functions table with minecraft: and tectonic: rows, the codec grep count 0
 ## SQ-PF-21 | Normal-level cost of the worldgen hooks (A/B)
 @group C
 @commands Same seed, the same Chunky square (radius 200) on a fresh world twice: once with `ce-server.jfc` as is, once with the eight T3 normal events (ChunkStatusStats to LightStats) set to `enabled=false`; compare Chunky's chunks per second and the worldgen worker share of samples
 @pass the two pregen rates differ by less than the run-to-run noise of two runs with the same settings
 @fails Depends on: SQ-PF-18
-@draft two boots with a jfc edit between them and a third for the noise, timed from Chunky's log lines; a runner script, not one batch (like SQ-PF-16)
+@draft runner script, not one batch: tools/scratch_query/batches/r1129pf/ab_worldgen.sh OUTBASE on off on off (fresh group B world per variant, Chunky's total time; r1129pf)

@@ -11,8 +11,15 @@ running the cdevcapture driver -> crop.py -> test_captures/judgement/<run>/ for 
     run_captures.py --recrop RUN                          refresh run.json from the specs and re-crop raw/ (no game)
     run_captures.py serve [--game DIR] [--join HOST:PORT] [--ownsrv PID] [--jar PATH]... [--world NAME]
                           [--drop GLOB]... [--config FILE:SECTION:KEY=VALUE]... [--display real|xvfb] [--bare]
+                          [--world-src DIR] [--option KEY=VALUE]... [--file SRC=RELPATH]...
                                                            --drop: unlink matching jars from GAME/mods; --config: set
                                                            a toml key in GAME (VALUE is raw toml); both per launch;
+                                                           --world-src: copy DIR to GAME/saves/NAME once and keep
+                                                           it across launches (a throwaway copy of a real world,
+                                                           perf rows); --option: options.txt override after the
+                                                           capture defaults (renderDistance=32 for perf captures);
+                                                           --file: copy SRC over GAME/RELPATH after setup (an older
+                                                           pack script for an A/B pass)
                                                            --bare: no pack kubejs/, config/, defaultconfigs/ or
                                                            resourcepacks/ (reduced-set rows, with --drop)
                                                            start a client whose driver serves the file channel
@@ -272,7 +279,7 @@ def toml_value(v):
 	return json.dumps(v)
 
 
-def prepare_game(game, jars=(), fresh_config=False, client_config=None, world=None):
+def prepare_game(game, jars=(), fresh_config=False, client_config=None, world=None, world_src=None, options=None):
 	"""eval_client setup + capture specifics. Returns {jar name: md5} of our jars in GAME/mods."""
 	import eval_client
 	with contextlib.redirect_stdout(io.StringIO()):
@@ -299,8 +306,15 @@ def prepare_game(game, jars=(), fresh_config=False, client_config=None, world=No
 			seen.add(k)
 		lines.append(line)
 	lines += [f"{k}:{v}\n" for k, v in OPTIONS.items() if k not in seen]
+	over = dict(o.split("=", 1) for o in (options or ()))
+	lines = [f"{line.split(':', 1)[0]}:{over.pop(line.split(':', 1)[0])}\n" if line.split(":", 1)[0] in over else line
+			 for line in lines] + [f"{k}:{v}\n" for k, v in over.items()]
 	open(opts_p, "w").writelines(lines)
-	if world:
+	if world and world_src:
+		dst = os.path.join(game, "saves", world)
+		if not os.path.isdir(dst):  # copied once, kept across launches (same world copy for A/B joins)
+			shutil.copytree(world_src, dst, ignore=shutil.ignore_patterns("session.lock"))
+	elif world:
 		shutil.rmtree(os.path.join(game, "saves", world), ignore_errors=True)
 		tpl = os.path.join(HERE, "worlds", world)
 		if os.path.isdir(tpl):
@@ -538,10 +552,16 @@ def serve(a):
 	from chan import Channel
 	chan_dir = os.path.join(game, "cdev_channel")
 	shutil.rmtree(chan_dir, ignore_errors=True)
-	prepare_game(game, jars, world=None if join else world, fresh_config=bare)
+	prepare_game(game, jars, world=None if join else world, fresh_config=bare, world_src=opt(a, "--world-src"),
+				 options=opts(a, "--option"))
 	if bare:
 		make_bare(game)
 	apply_client_changes(game, drops, configs)
+	for spec in opts(a, "--file"):
+		src, _, rel = spec.partition("=")
+		os.makedirs(os.path.dirname(os.path.join(game, rel)) or game, exist_ok=True)
+		shutil.copy(src, os.path.join(game, rel))
+		print("file", rel, "<-", src)
 	w = {"name": world}
 	if join:
 		w["join"] = "server"

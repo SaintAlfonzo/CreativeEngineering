@@ -1,0 +1,38 @@
+@@section 1
+@@title r1129pf dedicated server shallow and deep capture under bot load (normal world, group B)
+@@date 2026-11-29
+@@table
+## PF-SRV-LOAD | Four bots walking out from spawn: normal-level dump, then a deep window and its dump
+@group B
+@commands four survival bots spread 200 blocks apart walk 400 blocks outward at speed 1.0 (new chunks, mobs, AI); 150 s; `/cdevperf dump srvshallow`; `/cdevperf deep 60`; 70 s; `/cdevperf dump srvdeep`
+@pass both dumps saved; perf_report.py writes both .md reports
+@fails no dump: Creative Devtools /cdevperf missing
+> difficulty normal
+> gamerule doDaylightCycle true
+> pbot spawn pfb1 200 100 0 minecraft:overworld survival
+> pbot spawn pfb2 -200 100 0 minecraft:overworld survival
+> pbot spawn pfb3 0 100 200 minecraft:overworld survival
+> pbot spawn pfb4 0 100 -200 minecraft:overworld survival
+sleep 5
+> spreadplayers 200 0 0 1 false pfb1
+> spreadplayers -200 0 0 1 false pfb2
+> spreadplayers 0 200 0 1 false pfb3
+> spreadplayers 0 -200 0 1 false pfb4
+> effect give @a minecraft:resistance 1000 4 true
+> effect give @a minecraft:saturation 1000 1 true
+> pbot path pfb1 600 100 0 1.0
+> pbot path pfb2 -600 100 0 1.0
+> pbot path pfb3 0 100 600 1.0
+> pbot path pfb4 0 100 -600 1.0
+sleep 150
+> cdevperf dump srvshallow
+waitlog \[cdevperf\] recording saved to 300
+capture SRVA recording saved to (\S+)
+> cdevperf deep 60
+expect deep level on for 60 s
+sleep 70
+> cdevperf dump srvdeep
+waitlog \[cdevperf\] recording saved to 300
+capture SRVB recording saved to (\S+)
+shell echo "{SRVA}" > ../srvload_files.txt; echo "{SRVB}" >> ../srvload_files.txt; cat ../srvload_files.txt
+> pbot remove-all

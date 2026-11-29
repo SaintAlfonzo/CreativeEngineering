@@ -386,7 +386,7 @@ per id, and the biggest ids join the top causes (by self time where the hook has
   spends at most 50 us of clock reads per tick: once a second its stride (time one call in 2^k) is set from the last
   second's calls per tick and the clock cost measured at load. Every call is still counted; time and self are scaled
   up to all calls; the events carry `timed`, and the report says "measured on N% of the calls" (or "N% timed" in the
-  top causes). A call inside an already timed hook is always timed, so self times stay exact. Path searches,
+  top causes). A call inside an already timed hook is always timed, so self times stay exact; listener calls are the exception (they keep their own stride: no parent subtracts them, and with the nested rule events posted inside timed entity ticks made about 1,000 listener calls a tick timed, 2.8 ms per tick with HPET; fixed 2026-11-29, SQ-PF-16). Path searches,
   functions and command blocks are rare and always timed. The deep level times every call of its hooks; its cost
   estimate (deep timer calls x clock pair cost / server tick time of the window) is in the report header.
   The 3.6 entity and block entity hooks time every tick, so on this machine they cost about 2.4 us per entity tick:
@@ -420,8 +420,8 @@ Tests:
   `PerfLevel` marks and cost, the Forge bus wrapping (eventbus 6.0.3), listener names, the cost with recording off
   (2026-11-29). `tools/test_perf_report.sh` covers the report side (T2 tables, deep window and cost, top causes, slow
   places, who posted a slow listener call).
-- [ ] **PF-27 Normal level live:** mixins apply, every T2 hook runs, the `.md` tables fill (SQ-PF-14).
-- [ ] **PF-28 Deep level live:** `/cdevperf deep 60`, the window and cost in the report, the deep tables (SQ-PF-15).
+- [x] **PF-27 Normal level live:** mixins apply, every T2 hook runs, the `.md` tables fill (SQ-PF-14). PASS r1129pf 2026-11-29.
+- [x] **PF-28 Deep level live:** `/cdevperf deep 60`, the window and cost in the report, the deep tables (SQ-PF-15). PASS r1129pf 2026-11-29.
 - [ ] **PF-29 Normal-level cost A/B:** within run-to-run noise (SQ-PF-16).
 
 ### 3.9 Loading events and recording from launch (2026-11-29, T5 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #18`)
@@ -487,9 +487,9 @@ Tests:
   built with ASM), data fix totals per type, JEI steps, plugins and filter parts with the per-prefix stride, everything
   passed through with recording off (a data fix hook pair about 11 ns). `tools/test_perf_report.sh` covers the report
   side (stage table, spans, saved data with the fixer's mod, data fixes, JEI parts, the loading causes) (2026-11-29).
-- [ ] **PF-31 Server boot capture:** a dump after boot has the measured Loading section (SQ-PF-17).
+- [x] **PF-31 Server boot capture:** a dump after boot has the measured Loading section (SQ-PF-17). PASS r1129pf 2026-11-29.
 - [ ] **PF-32 Client from launch:** `sp.sh launch-args`, the whole timeline from JVM start to ready, JEI plugins and
-  filter parts (CQ-PF-05).
+  filter parts (CQ-PF-05). partial r1129pf 2026-11-29: the capture client records from JVM start (eval_client.py), Loading timeline, JEI steps, plugins and filter parts all filled; `sp.sh launch-args` itself not used (the owner's launcher config is not edited unattended).
 
 ### 3.10 World generation and lighting (2026-11-29, T3 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #16`)
 
@@ -562,10 +562,10 @@ Tests:
   report sections from a synthetic parse cache (statuses in pipeline order, queues, features, canceled starts, the
   wrapping biome source's mod, deep router parts, named functions and the not-wrapped line, light per dimension, light
   causes, sampled density function classes) (2026-11-29).
-- [ ] **PF-37 Normal level live:** a pregen square fills World generation and Lighting (SQ-PF-18).
-- [ ] **PF-38 Deep level live:** router parts and light causes in a deep window, the not-wrapped line (SQ-PF-19).
-- [ ] **PF-39 Launch switch:** named density functions timed, no codec exception (SQ-PF-20).
-- [ ] **PF-40 Normal-level cost A/B:** pregen rate within run-to-run noise (SQ-PF-21).
+- [x] **PF-37 Normal level live:** a pregen square fills World generation and Lighting (SQ-PF-18). PASS r1129pf 2026-11-29.
+- [x] **PF-38 Deep level live:** router parts and light causes in a deep window, the not-wrapped line (SQ-PF-19). PASS r1129pf 2026-11-29.
+- [x] **PF-39 Launch switch:** named density functions timed, no codec exception (SQ-PF-20). PASS r1129pf 2026-11-29.
+- [x] **PF-40 Normal-level cost A/B:** pregen rate within run-to-run noise (SQ-PF-21). PASS r1129pf 2026-11-29: 729 chunks in 57, 54 s with the hooks, 55, 53 s without (same-setting spread 2 to 3 s).
 
 ### 3.11 Client frames (2026-11-29, T4 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #17`)
 
@@ -654,8 +654,8 @@ Tests:
   per-type renderer totals with ids and the stride, client ticks, render-thread listener totals on a wrapped bus, the
   other-mixin names from `@MixinMerged` (overwrite and handler, ours left out), the cost with recording off.
   `tools/test_perf_report.sh` (`test_report_t4`) covers the report side (2026-11-29).
-- [ ] **PF-34 Normal level live:** the mixins apply in the full pack, every hook runs, the Client frames section fills (CQ-PF-06).
-- [ ] **PF-35 Deep level live:** `sp.sh deep 60` during play, slow render calls and every renderer call timed (CQ-PF-07).
+- [x] **PF-34 Normal level live:** the mixins apply in the full pack, every hook runs, the Client frames section fills (CQ-PF-06). PASS r1129pf 2026-11-29 (capture client, Workspace copy).
+- [x] **PF-35 Deep level live:** `sp.sh deep 60` during play, slow render calls and every renderer call timed (CQ-PF-07). PASS r1129pf 2026-11-29 (`/cdevperf deep 60` in game).
 
 ## 4. Limits and decisions
 
@@ -1906,14 +1906,18 @@ Design, baseline and rulings are in the plan; status in the TODO rows `performan
     nested Spice of Life configs' `matchesAnyPattern(id, patterns)` answered once per item id and pattern list (keyed by
     the list's identity, which Forge's ConfigValue cache replaces on load and reload), cleared on `onConfigReload`.
 
+Measured 2026-11-29 (r1129pf, numbers in [plan_load_tick_perf.md](plan_load_tick_perf.md) 4.1): server start to join
+56 -> 12 s, command functions 10.3% -> 0.1%, Room For Two hook gone from the sampled mods; P4 gave no measurable JEI
+gain (filter about 12 s either way, JEI start 1 to 2 s slower on the perf hold jars).
+
 Tests (queue PF.qb section 2):
 
 - [ ] **PF-20 Rails fixer off:** config shipped and read; Rails blocks survive a restart (SQ-PF-07); `Workspace` start
-  to join about 30 s shorter, no reservoir samples under `updateWithAllFixers` (CQ-PF-01).
-- [ ] **PF-21 eugene:** flags 0 with nothing present and command functions near zero in a recording (SQ-PF-08); pig
+  to join about 30 s shorter, no reservoir samples under `updateWithAllFixers` (CQ-PF-01). partial r1129pf 2026-11-29: SQ-PF-07 PASS; start to join 56 -> 12 s on a Workspace copy, fixer 0.0 s; the old Rails blocks in Workspace not looked at.
+- [x] **PF-21 eugene:** flags 0 with nothing present and command functions near zero in a recording (SQ-PF-08); pig
   ranger, Ser Marrow (also after a restart), fake trader and lost llama quest work from summon or structure
-  (SQ-PF-09 to -12).
+  (SQ-PF-09 to -12). PASS r1129pf 2026-11-29 (functions 10.3% -> 0.1%).
 - [ ] **PF-22 villager sleep cache:** the flag follows NBT load and waking for vanilla and MCA villagers (SQ-PF-13);
-  sleeping, waking and Room For Two's share-a-bed look as before on the client (CQ-PF-02).
+  sleeping, waking and Room For Two's share-a-bed look as before on the client (CQ-PF-02). partial r1129pf 2026-11-29: SQ-PF-13 batch fault (vanilla NBT-summoned villagers wake within 2 s with or without the mixin), MCA part as designed; Room For Two gone from the sampled mods; CQ-PF-02 not run.
 - [ ] **PF-25 JEI cheap fixes:** tooltips, `#sapling` / `#placeable` / `^red` results and the hidden donor items the
-  same on the release and the held jars, filter and JEI start times noted (CQ-PF-04, queue section 4).
+  same on the release and the held jars, filter and JEI start times noted (CQ-PF-04, queue section 4). partial r1129pf 2026-11-29: tooltip lines of 1,549 items identical; filter and JEI start times in plan_load_tick_perf.md 4.1 (no gain); JEI search results and donor items not compared (needs typing into the JEI field).

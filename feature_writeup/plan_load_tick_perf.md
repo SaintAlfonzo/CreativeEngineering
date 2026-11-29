@@ -1,20 +1,20 @@
 # Plan: world load and server tick fixes (2026-11-29)
 
-<!-- generated:status_index begin open_work sha1=5ed4bc5dc5bc -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 2, Testing 8), 0 Complete.
+<!-- generated:status_index begin open_work sha1=cc9b692ce4bd -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 1, In Progress 1, Testing 8), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `performance-and-server #12` | Planned | C P | JEI start: tooltip scripts to Java, cheaper label hidden check and food pattern match, then measure |
 | `performance-and-server #13` | Planned | C P | Persistent JEI tooltip and color search cache with staleness checks |
-| `performance-and-server #9` | Testing | S C P | Faster world load: turn the Steam 'n' Rails data fixer off |
-| `performance-and-server #10` | Testing | S P | eugene datapack ticks only while a boss, fake trader or llama quest exists |
-| `performance-and-server #11` | Testing | S C P | Cache the villager sleeping check behind Room For Two's bounding box hook |
+| `performance-and-server #12` | In Progress | C~ P | JEI start: tooltip scripts to Java, cheaper label hidden check and food pattern match, then measure |
+| `performance-and-server #9` | Testing | S+ C~ P | Faster world load: turn the Steam 'n' Rails data fixer off |
+| `performance-and-server #10` | Testing | S+ P | eugene datapack ticks only while a boss, fake trader or llama quest exists |
+| `performance-and-server #11` | Testing | S~ C P | Cache the villager sleeping check behind Room For Two's bounding box hook |
 | `performance-and-server #14` | Testing | P | Perf report in Markdown: ranked causes, slow-tick explanations, stack drill-down and run conditions |
-| `performance-and-server #15` | Testing | S P | Perf detail levels and server tick hooks: random ticks, spawning, functions, scheduled ticks, event listeners, pathfinding |
-| `performance-and-server #16` | Testing | S P | World generation and lighting profiling: stages, features, structures, noise functions, light engine |
-| `performance-and-server #17` | Testing | C P | Client frame profiling: frame times, render stages, renderers, client listeners |
-| `performance-and-server #18` | Testing | C S P | Loading profiling: record from launch, reload listeners, scripts, saved-data reads, JEI stages |
+| `performance-and-server #15` | Testing | S+ P | Perf detail levels and server tick hooks: random ticks, spawning, functions, scheduled ticks, event listeners, pathfinding |
+| `performance-and-server #16` | Testing | S+ P | World generation and lighting profiling: stages, features, structures, noise functions, light engine |
+| `performance-and-server #17` | Testing | C+ P | Client frame profiling: frame times, render stages, renderers, client listeners |
+| `performance-and-server #18` | Testing | C~ S+ P | Loading profiling: record from launch, reload listeners, scripts, saved-data reads, JEI stages |
 <!-- generated:status_index end open_work -->
 
 ## 1. Measured baseline
@@ -227,6 +227,51 @@ Queue rows take the `PF` prefix and are added in the same session as each phase.
 - Final: one recording on the same world and render distance as the baseline.
 
 Changelog: P1, P4 and P5 get one bullet for faster world loading when built. P2 and P3 keep behavior, so none.
+
+### 4.1 Results, 2026-11-29 (run r1129pf)
+
+Run doc: [scratch_run_2026-11-29.md](testing/scratch_run_2026-11-29.md). Client numbers come from a throwaway capture
+client on a copy of `Workspace` (render distance 32, simulation 5, max fps 60 as the owner's options; copy deleted
+after, R15), which records JFR from JVM start. The baseline is the owner's own game, so the numbers are close but not
+the same setup.
+
+| Item | Baseline 2026-11-28 | Release jars (pass A') | Perf hold jars (pass B) |
+|---|---|---|---|
+| Server start to join | 56 s (42 s to the start region) | 12, 13, 12 s (5 s to the start region) | 12, 13, 11 s |
+| Saved-data reads at world open | about 33 s in the Rails fixer | - | 1,901 files 1.7 s, fixer 0.0 s |
+| Building ingredient filter | 18.84 s | 18.61, 12.19, 12.02 s | 12.83, 12.74, 11.31 s |
+| Starting JEI | 34.21 s | 33.62, 23.49, 23.48 s | 25.66, 25.28, 24.44 s |
+| Command functions (server-thread samples) | 10.3% | 0.1% | 0.1% (eugene:check and eugene:tick 0.05% each, measured) |
+| Room For Two (server-thread samples) | 3.6% | 4.4% | below the listed mods (no `roomfortwo` frame in the report) |
+| Server tick, 100-tick median / single median | 49.3 / 48.3 ms | 46.1 / 45.9 ms | 47.9 / 47.1 ms |
+
+- **P1** (Rails fixer off): start to join 43 s shorter; no time in the fixer. The config switch is in both passes, so
+  pass A' shows it too. A Rails smokestack and bogey placed before a restart survive it (SQ-PF-07). Not checked: the
+  look of Rails blocks placed in `Workspace` before the change (CQ-PF-01 LOOK, owner).
+- **P2** (eugene): command functions from 10.3% to 0.1% of server-thread samples; every boss, the fake trader and the
+  lost llama quest work from summon or structure, Ser Marrow also after a restart (SQ-PF-08 to -12 PASS).
+- **P3** (villager sleep cache): Room For Two's hook gone from the sampled mods (4.4% on the release jars in the same
+  setup). SQ-PF-13 is a batch fault (a vanilla villager summoned with sleep NBT wakes within 2 s with or without the
+  mixin); the MCA villager kept its sleeping position until the bed was removed. CQ-PF-02 (looks) not run.
+- **P4** (JEI cheap fixes): no measurable gain. Filter step about the same; JEI start 1 to 2 s slower on the hold jars
+  (Create's recipe registration 1.8 -> 2.7 s in the paired joins; the T5 JEI hooks are the likely cost, not yet
+  A/B'd). The first release join (18.6 / 33.6 s) is the outlier that matches the baseline: the variance between joins
+  is larger than anything P4 changed. Tooltip lines of 1,549 items, plain and advanced, are the same on both passes
+  (the plantable line now comes from Java). So P5 (the cache) is what is left to save: the filter's search strings are
+  8.5 s of its 12.8 s (tooltips 6.1 s, colors 2.2 s; `JeiFilterPart`).
+- **Tools T1 to T5:** every hook applied and ran on client and server (no mixin warnings; "hooks never ran" only lists
+  what the setup had none of). Deep cost estimates: 33% (client), 35 to 58% (server) of server tick time while a deep
+  window is open. With the density function switch, a 289-chunk pregen took 2:24 instead of 1:30 (deep window open).
+- **New finding:** under bot load on a fresh world, Creative Common's swap scan (`ItemMerges#onServerTick`) costs 7.2%
+  of the tick with calls up to 3.6 s, from container reads that look like loot table unpacking
+  (`performance-and-server #19`).
+
+Reports: `perf/reports/sp-20261129-0436-pf06-shallow.md` (client, normal), `sp-20261129-0436-pf07-deep-exit.md`
+(client, deep window), `sp-20261129-0403-pfA1-release-exit.md` (client, release jars), `server-20261129-054549-srvshallow.md`
+and `server-20261129-054704-srvdeep.md` (dedicated server, four bots), `server-20261129-055555-t5boot.md` (boot),
+`server-20261129-053844-t3.md`, `server-20261129-054229-t3deep.md` (worldgen), `server-20261129-055343-t3named.md` (density switch),
+`server-20261129-052937-t2.md`, `server-20261129-053106-t2deep.md` (server tick hooks). Recordings in
+`perf/recordings/` with the same names.
 
 ## 5. Not in this plan
 
