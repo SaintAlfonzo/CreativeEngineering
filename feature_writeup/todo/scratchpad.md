@@ -2,43 +2,117 @@
 
 ## Open plans, dont touch
 
-feature_writeup/farming_for_blockheads.md
-    biome small mob spawns audit and expansion, pinned for now
 
-feature_writeup/item_physics.md item tag coverage
+feature_writeup/plan_load_tick_perf.md
+
+feature_writeup/plan_scratch_fixes_r1126q.md
 feature_writeup/plan_wave1_publish.md
-feature_writeup/snow_real_magic.md
+
+feature_writeup/plan_wave1_rebuild.md
 
 
-feature_writeup/plan_yuushya_backport.md
-feature_writeup/plan_creative_oxidation.md
+
+feature_writeup/project_pages/page_audit_2026-11-26.md
+
+
+
+
+
+
 
 feature_writeup/plan_flesh_that_hates.md
+feature_writeup/plan_creative_flesh.md
+
+feature_writeup/plan_yuushya_backport.md
+feature_writeup/plan_rp_2_0.md
+
+
+
+- feature_writeup/farming_for_blockheads.md
+    - Courier Spawn Point texture and recipe are still temporary. The wider rabbit trap mob list is pinned
+- feature_writeup/plan_creative_oxidation.md
+    - P5 (render cache limit, keeping the stage across Create block swaps). It waits on tests SQ-OXD-09 and -10.
+- feature_writeup/snow_real_magic.md
+    - the snowed grass pad bug (mod-integration #37). The umbrella row #13 is still Planned although its fold-in rows are in Testing 
 
 ## Prompt scratchpad, dont touch
+
+id like you to use subagents to execute "feature_writeup/plan_load_tick_perf.md
+
+feature_writeup/plan_scratch_fixes_r1126q.md
+feature_writeup/plan_wave1_publish.md
+
+feature_writeup/plan_wave1_rebuild.md". prioritize building over running the tests. run performance captures, shallow and deep for testing and some eval. leave testing for the end, and then test both client and server. 
+
 
 ## Idea, Notes, Changes (Human scratchpad, don't write up or add to plans unless directed)
 
 - pack needs to be able to ship default keybinds
-
-- item physics tag leftovers
+- log warning/error piping
+    - known.log file for known trivial log noise, hidden from latest.log
+    - error.log, file for known breaking/adressable bugs, copied from logs
 
 - blockrunner fall reduction
     - passthrough layers by height
         - not snow/sand
     - soft, dust, spongy, other material types
 
-- curseforge page format needs change
+- 'And finally, a wafer-thin mint' tooltip/jei joke language on satiated
+- cat morning gift audit
 
-- xp from eating food?
+- rare ice
+    - configurable frequency dials affects how often rare ice appears, below dials affect loot table chosen only
+    - 2 types
+        - world gen: only spawned when chunks generate, larger more valuable loot table
+        - regen: can spawn when ice is formed in a biome under the right conditions, smaller loot table
+    - fish
+        - most common
+        - follow the biome of ice spawn
+        - low chance for spawn when ice generates in world, makes up vast majority of regen table
+    - lily pads
+        - lily pads and other plants on top of water have high chance of moving into rare ice when water underneith freezes, doesnt drop item in world
+    - tools
+        - sword,pick,axe,shovel,hoe,knife
+        - semi common 
+        - never full durability (below 75%, configurable)
+        - rare enchantment chance, more common on better materials (material rolled first)
+        - wood, copper, stone are common, iron and gold are rarer
 
-    - behavior
-        - xp value added scaled on (saturation, hunger, diversity value, and effect count/length/strength)
-        - soft exponential increasing xp(raw, not lvs) added for each new food eaten and added to carrot food dict
-    - notes in food dict describing behavior
-    - in world message like diet bonus message for xp gained from new food, dont state amount
-        - collapse multiple messages together when in queue and put to back of queue on queue updates
-        - 'You got experience from eating a new food'
+- inside leaf layers
+    - render leaf texture cross (like fire orientation) with normal transparancy to prevent seeing through easily
+
+- lily pad 'seed' planted underwater that spawns lily pads above it?
+
+- flesh 2.0
+    - entrails as passable block?
+        - very slow honey-like speed
+        - render inside entrails texture on faces and cross like fire/leaf layers
+        - scrolling entrail low tranparancy overlay
+            - forward and backward scrolls up and down
+                - falling scrolls up, raising scrolls down
+            - left and right scrolls left and right
+        - crouch to slowly sink, hold space to slowly rise while fully in entrails, gravity unaffected otherwise
+        - mobs wont path through
+        - falling through slows player and reduces fall damage by speed
+            - all configurable values
+            - single entrails block 
+                - stops fall damage without bouncing player up to a height/entrance_speed
+                - slows player down and stops momentum when when player's bottom half is fully in entrails, 'standing' on block below entrails, no fall damage up to certain height/entrance_speed
+                - slows player fall speed by certain amount and passes player to next block past last height/entrance_speed limit
+                    - another entrails block will continue this calculation with new player height/entrance_speed
+                    - a solid block will cause fall damage at height/entrance_speed
+            - works for vertical or horizontal (elytra) momentum
+    - bile  
+        - bile fluid, spawns as block in flesh heap, acid damage
+        - some fth mobs spit bile
+
+
+- loading tip
+    - ensure tooltips can be weighed
+    - jei search shortcuts, high weight
+        - ^ for color
+        - \# for mod
+        - $ for tag?
 
 ## Golden Buffs, WIP Dont move
 

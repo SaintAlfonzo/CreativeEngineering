@@ -7,6 +7,7 @@
 @@date 2026-11-03
 @@jars creativecommon creativedelight
 @@sources feature_writeup/kitchen.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/cookingforblockheads development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/resources/packs/cookingforblockheads development/creativeBrewing/members/brewin/src/main/java kubejs/data/creativedelight/kubejs/cookingforblockheads kubejs/data/creativedelight/kubejs/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight
 @@text
 @@text Targets the Creative Delight jar with blockheadsAdditions built after 2026-11-03 (not built yet: the Vintage member did not compile when this was written); install it first.
 @@text

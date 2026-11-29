@@ -7,6 +7,7 @@
 @@date 2026-10-31
 @@jars creativecommon creativedelight
 @@sources feature_writeup/kitchen.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/Compartments.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CompartmentPacks.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/MemberConfigMove.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/packs/cookingforblockheads development/creativeDelight/src/main/resources/assets/creativedelight development/creativeDelight/src/main/resources/data/creativedelight/tags development/creativeDelight/src/main/resources/data/creativedelight/loot_tables development/creativeDelight/build.gradle tools/kitchen_probe development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/cookingforblockheads development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java kubejs/data/creativedelight/kubejs/cookingforblockheads kubejs/assets/creativedelight/kubejs/cookingforblockheads development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_cookingforblockheads.json kubejs/data/creativedelight/kubejs/creativedelight/kitchen_tags.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
 @@prep spawn-animals=true
 @@text
 @@text Jars: Creative Common (CfB mixins removed) and Creative Delight (nests the new `blockheadsAdditions`) installed together
@@ -102,6 +103,7 @@ look fridge textured (no checker), racks in their wood. hand: kitchen.md KT-22 t
 @@date 2026-11-16
 @@jars creativedelight
 @@sources feature_writeup/kitchen.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/Compartments.java development/creativeDelight/src/main/resources/packs/cookingforblockheads development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/cookingforblockheads development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java
 @@text
 @@text Creative Delight built and installed 2026-11-16. Visual only; the placement mirror needs a player placing by hand (KT-29).
 @@text

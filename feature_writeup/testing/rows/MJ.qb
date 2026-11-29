@@ -8,6 +8,7 @@
 @@date 2026-11-21
 @@jars creativecommon creativedelight
 @@sources feature_writeup/mixed_jars.md tools/gen_soup_soft_fluids.py development/creativeDelight/src/main/resources/data/creativedelight/moonlight/soft_fluids kubejs/data/supplementaries/moonlight/soft_fluids
+@@code tools/gen_soup_soft_fluids.py kubejs/generation_scripts/food/soup_soft_fluid_overrides.txt development/creativeDelight/src/main/resources/data/creativedelight/moonlight kubejs/data/supplementaries/moonlight kubejs/data/moonlight/moonlight development/creativeDelight/members/vintage/src/main/resources/data/vintagedelight/moonlight development/creativeDelight/members/vintage/src/own/data/vintagedelight/moonlight development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/fluids.js kubejs/data/creativedelight/kubejs/creativedelight/fluid_tags.js kubejs/data/creativedelight/kubejs/creativedelight/milk.js
 @@text
 @@text Targets the soft fluids regenerated 2026-11-21 (`BOWL_SPACES` 1: the CD jar's `data/creativedelight/moonlight/soft_fluids/` and the 11 KubeJS overrides of mod-shipped soups) and the nut milk soft fluid tied to `creativedelight:nut_milk`. Group A, area x 5296 to 5311, z 5200 to 5215. Moonlight's soft-fluid map is empty until a player has joined, so each row spawns a bot first (SQ-MJ-02, 2026-10-22).
 @@text

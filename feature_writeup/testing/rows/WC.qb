@@ -7,6 +7,7 @@
 @@date 2026-10-30
 @@jars creativedelight
 @@sources feature_writeup/hearth_and_harvest.md
+@@code development/creativeDelight/members/hearth/src development/creativeDelight/members/hearth/build.gradle development/creativeDelight/build.gradle kubejs/data/creativedelight/kubejs/hearthandharvest development/creativeDelight/src/main/resources/kubejs_startup/hearthandharvest kubejs/assets/creativedelight/kubejs/hearthandharvest development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops/WaterOnSoil.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/immersiveweathering development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
 @@text
 @@text Needs Creative Common 1.1.04 built 2026-10-30 after 22:03 (`wateringcan/`) and `server_scripts/equipment/watering_can.js`.
 @@text Group A (superflat), a bot player.

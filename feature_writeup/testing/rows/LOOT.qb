@@ -8,6 +8,7 @@
 @@reviewed 2026-11-18
 @@jars creativeloot creativeworldgen
 @@sources development/creativeLoot kubejs/data/creativeloot/kubejs development/creativeWorldgen/src/main/resources/META-INF/mods.toml kubejs/data/creativedelight/kubejs/miners_delight/loot.js kubejs/data/creativedelight/kubejs/rusticdelight/loot.js kubejs/data/creativedelight/kubejs/veggiesdelight/loot.js kubejs/data/creativedelight/kubejs/vintagedelight/loot.js
+@@code development/creativeLoot kubejs/data/creativeloot development/creativeWorldgen/src/main/resources/META-INF/mods.toml kubejs/data/creativedelight/kubejs/miners_delight/loot.js kubejs/data/creativedelight/kubejs/rusticdelight/loot.js kubejs/data/creativedelight/kubejs/veggiesdelight/loot.js kubejs/data/creativedelight/kubejs/vintagedelight/loot.js
 @@text
 @@text Same behavior expected: every row compares with the pre-split state. Baseline (instance, before the split): `kubejs/exported/baseline_loot_split_2026-11-17/` holds the 2026-11-15 `loot_tables/` dump, `loot_runtime_additions.json` and the 2026-11-16 KubeJS server log (`[loot-tuning] 5 rules -> rewrote 184 tables (...)`). Run rows 01 and 05 before any `/reload` (it truncates the KubeJS log). Needs `creativeloot-1.0.0.jar` and `creativeworldgen-1.0.0.jar` of 2026-11-17 or later.
 @@table
@@ -109,6 +110,7 @@ kjsexpect \[loot-tuning\] \d+ rules -> rewrote \d+ tables
 @@date 2026-11-18
 @@jars creativeloot creativecompat
 @@sources feature_writeup/creative_loot.md feature_writeup/plan_corpses.md
+@@code development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/corpse development/creativeLoot/src/main/resources/data/creativeloot kubejs/data/creativeloot/kubejs/loot development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/CreativeLoot.java development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/LootConfig.java development/creativeLoot/src/main/resources/creativeloot.mixins.json development/creativeLoot/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseAdditionalContainerMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseContainerBaseMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseDecayMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseGuisMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseInventoryContainerMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseInventoryScreenMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseNameMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseRendererMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseScreenMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseTransferMessageMixin.java
 @@text
 @@text Rows 07 and 09 summon corpses with the NBT the feature writes (`AncientCorpseFeature.spawn`); row 08 needs a fresh world.
 @@text
@@ -179,6 +181,7 @@ expect 1b
 @@date 2026-11-21
 @@jars creativeloot
 @@sources kubejs/data/creativeloot/kubejs/loot/loot_config.json kubejs/data/creativeloot/kubejs/loot/07_rules.js
+@@code kubejs/data/creativeloot/kubejs development/creativeLoot/src
 @@text
 @@text `botania:lexicon` has `"remove": true` in `loot_config.json`; the pre-roll framework edits the Botania `inject/simple_dungeon` and `inject/spawn_bonus_chest` tables.
 @@text

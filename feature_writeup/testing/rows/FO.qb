@@ -878,6 +878,7 @@ look furnace XP 0.35 on the perch and pike slices; Adzuki Curry grid recipe; mil
 @@date 2026-11-16
 @@jars creativecommon creativedelight
 @@sources feature_writeup/food.md kubejs/data/creativedelight/kubejs/rusticdelight/recipes.js kubejs/data/creativedelight/kubejs/moredelight/recipes.js kubejs/data/creativedelight/kubejs/ends_delight/recipes.js kubejs/data/creativedelight/kubejs/alexsmobs/recipes.js
+@@code kubejs/data/creativedelight/kubejs/rusticdelight kubejs/data/creativedelight/kubejs/moredelight kubejs/data/creativedelight/kubejs/ends_delight kubejs/data/creativedelight/kubejs/alexsmobs kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/incubation development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
 @@text
 @@text Targets the Creative Delight jar installed 2026-11-16. Group A; recipe manager only (`/cdevtest`).
 @@text
@@ -922,6 +923,7 @@ look makes lines: the fried egg and the omelette still have a smoking and a camp
 @@date 2026-11-19
 @@jars creativecommon creativedelight
 @@sources feature_writeup/food.md kubejs/data/creativedelight/kubejs/creativedelight/fats.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/fats.js kubejs/server_scripts/other/misc_mods.js
+@@code kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/kubejs/create kubejs/data/creativedelight/kubejs/immersiveengineering kubejs/data/creativedelight/kubejs/alexsmobs kubejs/data/creativedelight/kubejs/pneumaticcraft development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/alexsmobs development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib kubejs/server_scripts/other/misc_mods.js development/creativeDelight/src/main/resources/data/creativedelight development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 @@text
 @@text Needs the Creative Common and Creative Delight jars of 2026-11-19 (wave D) and a restart; all `[fats]` switches on (default). Group A.
 @@text
@@ -1025,6 +1027,7 @@ restart
 @@date 2026-11-19
 @@jars creativecommon creativedelight
 @@sources feature_writeup/seasonings.md development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/flavors.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/Flavors.java kubejs/data/creativedelight/kubejs/creativedelight/flavor.js kubejs/data/creativedelight/kubejs/creativedelight/flavor_tags.js
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/FlavoredItemModelMixin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/AppleSkinFlavors.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/jei development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/resources/assets development/creativeDelight/src/main/resources/data/creativedelight kubejs/assets/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/barbequesdelight kubejs/data/creativedelight/kubejs/create development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
 @@text
 @@text Needs the Creative Common and Creative Delight jars of 2026-11-19 (wave E) and a restart. Group A.
 @@text
@@ -1170,6 +1173,7 @@ reject verb=\S+ .*done=0
 @@date 2026-11-20
 @@jars creativecommon creativedelight
 @@sources feature_writeup/food.md kubejs/data/creativedelight/kubejs/farmersdelight/tags.js kubejs/data/creativedelight/kubejs/farmersdelight/recipes.js kubejs/data/creativedelight/kubejs/rusticdelight/recipes.js
+@@code kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/rusticdelight kubejs/data/creativedelight/kubejs/incubation kubejs/data/creativedelight/kubejs/alexsmobs kubejs/data/creativedelight/kubejs/untitledduckmod kubejs/data/creativedelight/kubejs/quark development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
 @@text
 @@text Needs the Creative Delight jar of 2026-11-20 (G2a) and a Creative Common jar with the `t_eggs_fryable` dict key (source
 @@text edited in G2a, not yet built); with an older Common jar the recipes fall back to the vanilla egg and this row fails
@@ -1198,6 +1202,7 @@ reject verb=\S+ .*done=0
 @@date 2026-11-22
 @@jars creativecommon creativedelight
 @@sources feature_writeup/food.md development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/fats/WhaleOilLampBlock.java kubejs/data/creativedelight/kubejs/creativedelight/fats.js
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/fats development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/assets development/creativeDelight/src/main/resources/data kubejs/data/creativedelight/kubejs/creativedelight/fats.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/fats.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
 @@text
 @@text Needs the Creative Common and Creative Delight jars of 2026-11-22 (the `whale_oil_lamp` dict keys and the block) and a
 @@text restart; `[fats] whaleOil` on (default). Group A for SQ-FO-17; CQ-FO-63 is the client check.
@@ -1255,6 +1260,7 @@ look the config block lists the five values; the loot JSON has the copy_nbt Oil 
 @@date 2026-11-24
 @@jars creativedelight solraspberrypie
 @@sources feature_writeup/food.md feature_writeup/raspberry_pie.md kubejs/generation_scripts/food/food_types.json kubejs/data/creativedelight/kubejs/solapplepie/diet_log.js
+@@code kubejs/generation_scripts/food/food_types.json kubejs/generation_scripts/food/food_families.json kubejs/data/creativedelight/kubejs development/creativeDelight/src/main/resources kubejs/data/creativebrewing/kubejs tools/food_catalog.py development/solRaspberryPie/src/main/resources/data development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func
 @@text
 @@text Full pack, no new jar (data already in the member scripts since 2026-11-21). Farmer's Respite's coffees merge into
 @@text Rustic Delight's coffees; Prickly Pear Juice and the Strawberry Banana Smoothie are removed items; Upgrade Aquatic's

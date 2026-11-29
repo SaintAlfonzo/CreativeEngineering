@@ -7,6 +7,7 @@
 @@date 2026-10-27
 @@jars creativecommon creativeworldgen
 @@sources feature_writeup/perf.md
+@@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib kubejs/data/creativecommon/kubejs/effects kubejs/data/creativeequipment/kubejs/equipment/dragon_autorepair.js kubejs/data/creativeequipment/kubejs/_equipment_core.js development/creativeEquipment/src/main/resources/kubejs_startup
 @@text
 @@text Results 2026-10-27 evening run: SQ-HT-01 FAIL then PASS: both handlers threw `Cannot call property players` every
 @@text interval (`level.players` is a bean property); fixed to `level.getPlayers()`, no error after. SQ-HT-02, -03 need a

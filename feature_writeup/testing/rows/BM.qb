@@ -7,6 +7,7 @@
 @@date 2026-11-01
 @@jars creativeworldgen
 @@sources feature_writeup/baby_mobs.md
+@@code development/creativeWorldgen/members/babymobs/src development/creativeWorldgen/members/babymobs/build.gradle development/creativeWorldgen/build.gradle
 @@reviewed 2026-11-20
 @@prep A: spawn-animals=true
 @@text

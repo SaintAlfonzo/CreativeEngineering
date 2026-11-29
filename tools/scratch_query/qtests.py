@@ -216,6 +216,7 @@ def t22b():
 		assert planned() == planned('--verify') == ['ZB', 'ZC', 'ZD', 'ZE'], planned()
 		assert planned('--full') == ['ZA', 'ZB', 'ZC', 'ZD', 'ZE'], planned('--full')
 		assert 'ZA' in planned('--jars', 'jara'), 'a forced jar is always planned'
+		assert qplan.code_jars(['development/creativeCommon/src', 'tools/jarstamp.py']) == ['creativecommon']
 		# a recorded stamp dates the tested build: a change before it was in the run
 		qplan.history = lambda: {'SQ-ZB-01': ('2026-11-25', 'rz', 'PASS', {'jara': '1.0+abcdef0.2611210000'})}
 		assert {x['row']['id']: x['state'] for x in qplan.row_states()}['SQ-ZB-01'] == 'jar-only'

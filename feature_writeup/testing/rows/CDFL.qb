@@ -7,6 +7,7 @@
 @@date 2026-11-06
 @@jars creativecommon creativedelight
 @@sources feature_writeup/creative_delight.md feature_writeup/plan_cb_polish.md
+@@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight development/creativeDelight/src/main/resources/data/creativedelight development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SwapCapabilityKeysMixin.java kubejs/data/creativedelight/kubejs/farmersrespite kubejs/data/creativedelight/kubejs/create kubejs/data/creativedelight/kubejs/veggiesdelight kubejs/data/creativedelight/kubejs/supplementaries development/creativeDelight/src/main/resources/kubejs_startup/farmersrespite development/creativeDelight/src/main/resources/kubejs_startup/create development/creativeDelight/src/main/resources/kubejs_startup/veggiesdelight kubejs/assets/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
 @@text
 @@text Not run. The 33 food fluids CD registers moved from `creativeengineering:` to `creativedelight:` (and their 33
 @@text `flowing_` variants; swaps file `data/creativedelight/swaps/food_fluids.json`, 66 entries); CD's startup scripts moved

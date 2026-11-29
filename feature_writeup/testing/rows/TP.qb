@@ -7,6 +7,7 @@
 @@date 2026-11-07
 @@jars creativecompat tempad
 @@sources feature_writeup/immersive_portals.md
+@@code development/backportedTempad
 @@text
 @@text Server rows run 2026-11-07 (r1107tp, Run log); without a client they are driven by perfBot bots and `/ztp`
 @@text (tools/scratch_query/ztp_probe.js, copy into srv/kubejs/server_scripts). Targets `creativecompat-1.0.0.jar` built 2026-11-07 with `backportedTempad-3.0.4-ce-19.2-01.jar` nested; not in
@@ -406,6 +407,7 @@ look debug log drops data/tempad/curios but keeps data/curios/tags; the second b
 @@date 2026-11-07
 @@jars creativecompat tempad
 @@sources feature_writeup/immersive_portals.md
+@@code development/backportedTempad
 @@text
 @@text From 2026-11-07 23:01 Tempad is its own jar (`backportedTempad-3.0.4-ce-19.2-01.jar` in `mods/`, no longer nested in `creativecompat-1.0.0.jar`); rows not yet run target that jar. SQ-TP-40 (not run): full pack boots with both jars, `tempad` and `creativecompat` both listed, no duplicate-mod error; Common + Compat alone (no Tempad jar, no `tempad_upstream/`) boots clean (with CQ-CCB-03).
 @@text
@@ -701,6 +703,7 @@ expect \[ztp\] doors total 0
 @@date 2026-11-07
 @@jars creativecompat tempad
 @@sources feature_writeup/immersive_portals.md feature_writeup/testing/scratch_run_2026-11-07.md
+@@code development/backportedTempad
 @@text
 @@text Not run. Targets `creativecompat-1.0.0.jar` built 2026-11-07 12:01 (build/libs, not in `mods/`; prep_srv.sh swaps it in).
 @@text Same setup as SQ-TP-01 (donor in `tempad_upstream/`, Immersive Portals / Portal Gun / Portal Gels / loadingscreentips

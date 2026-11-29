@@ -149,7 +149,7 @@
 #biome settings apply when a world loads (rejoin), and only to chunks generated afterwards.
 [worldgen]
 
-	#Switch a system off to see the mods' own behaviour. Off never deletes a config file.
+	#Switch a system off to see the mods' own behavior. Off never deletes a config file.
 	[worldgen.systems]
 		#structure_groups.json + group/* tags (kubejs worldgen/structure_overrides.js). Off: every structure
 		#set as its mod ships it (debug.structureDensity still applies). Rejoin to apply.

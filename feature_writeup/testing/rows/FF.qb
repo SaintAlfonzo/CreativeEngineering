@@ -7,6 +7,7 @@
 @@phase worldgen
 @@date 2026-10-30
 @@jars creativecommon creativedelight creativeworldgen
+@@code kubejs/data/fireflybushport
 @@text
 @@table
 ## CQ-FF-01 | firefly bushes in savanna, shrubland, brushland, mangrove and orchid swamps
@@ -97,6 +98,7 @@ sleep 3
 @@reviewed 2026-11-24
 @@jars creativecommon creativedelight
 @@sources feature_writeup/plan_food_batch_1119.md kubejs/data/creativedelight/kubejs/creativedelight/cheese_for_milk.js kubejs/data/creativedelight/kubejs/creativedelight/fruit_cuts.js kubejs/data/creativedelight/kubejs/farmersdelight/recipes.js kubejs/data/creativedelight/kubejs/brewinandchewin/recipes.js
+@@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/veggiesdelight kubejs/data/creativedelight/kubejs/brewinandchewin kubejs/data/creativedelight/kubejs/corn_delight kubejs/data/creativedelight/kubejs/largemeals kubejs/data/creativedelight/kubejs/moredelight kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/neapolitan kubejs/data/creativedelight/kubejs/delightful kubejs/data/creativedelight/kubejs/hearthandharvest development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/veggiesdelight development/creativeDelight/src/main/resources/kubejs_startup/brewinandchewin development/creativeDelight/src/main/resources/kubejs_startup/corn_delight development/creativeDelight/src/main/resources/kubejs_startup/largemeals development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight
 @@text
 @@text Server scripts in the pack folder (`/reload` is enough for the recipe rows); SQ-FF-04's values need the Creative Delight jar with `creativedelight/cheese_values.js` (startup) installed. Group A.
 @@text
@@ -221,6 +223,7 @@ reject verb=\S+ .*done=0
 @@reviewed 2026-11-24
 @@jars creativecommon creativedelight
 @@sources feature_writeup/plan_food_batch_1119.md development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/edible_seeds.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/drinks.js kubejs/assets/creativedelight/kubejs/creativedelight/names.js
+@@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/farmersrespite development/creativeDelight/src/main/resources/kubejs_startup/brewinandchewin development/creativeDelight/src/main/resources/kubejs_startup/delightful development/creativeDelight/src/main/resources/kubejs_startup/hearthandharvest kubejs/data/creativedelight/kubejs/delightful kubejs/data/creativedelight/kubejs/hearthandharvest kubejs/data/creativedelight/kubejs/farmersrespite kubejs/data/creativedelight/kubejs/brewinandchewin kubejs/assets/creativedelight/kubejs/creativedelight/names.js kubejs/generation_scripts/food
 @@text
 @@text Needs Creative Common (the `t_edible_seeds` dict key) and Creative Delight (startup values) built in this batch installed; a restart. Names are client-side (CQ row). Group A.
 @@text
@@ -276,6 +279,7 @@ reject verb=\S+ .*done=0
 @@reviewed 2026-11-24
 @@jars creativecommon creativedelight creativebrewing
 @@sources feature_writeup/plan_food_batch_1119.md kubejs/data/creativedelight/kubejs/creativedelight/pizza.js development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/PizzaBlock.java development/creativeDelight/members/veggies/src/main/java/net/mehdinoui/veggiesdelight/common/block/PizzaBlock.java development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block/PizzaBlock.java development/creativeDelight/members/display/src/main/java/com/jkvin114/displaydelight/init/DisplayFoods.java
+@@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/veggiesdelight kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/kubejs/brewinandchewin kubejs/data/creativedelight/kubejs/corn_delight development/creativeDelight/members/vintage/src/main/java development/creativeDelight/members/veggies/src/main/java development/creativeDelight/members/display/src/main development/creativeDelight/members/display/tools development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/block development/creativeBrewing/members/brewin/src/main/resources/data kubejs/assets/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight development/creativeDelight/src/main/resources/kubejs_startup/veggiesdelight development/creativeDelight/src/main/resources/kubejs_startup/brewinandchewin
 @@text
 @@text Needs the Creative Common, Creative Delight and Creative Brewing jars of 2026-11-19 (wave C) installed. Group A.
 @@text
@@ -392,6 +396,7 @@ look the reg lines: onion_soup absent, bnc_creamy_onion_soup present
 @@date 2026-11-22
 @@jars creativecommon creativedelight creativebrewing
 @@sources feature_writeup/plan_unblocked_batch_1121.md kubejs/data/creativedelight/kubejs/creativedelight/potato_compat.js kubejs/data/creativedelight/kubejs/creativedelight/patties.js kubejs/data/creativedelight/kubejs/creativedelight/milk.js kubejs/data/creativebrewing/kubejs/brewinandchewin/alcohol.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/produce.js
+@@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib development/creativeDelight/src/main/resources/kubejs_startup kubejs/data/creativedelight/kubejs kubejs/data/creativebrewing/kubejs/brewinandchewin development/creativeDelight/src/main/resources/data/creativedelight kubejs/generation_scripts/food kubejs/assets/creativedelight/kubejs
 @@text
 @@text Needs Creative Common (new dict keys: potato dough, tofu, veggie patty, baked potatoes, animal milk tags), Creative
 @@text Delight and Creative Brewing jars built 2026-11-22 or later installed together; a CD or CB jar without the new
@@ -512,6 +517,7 @@ reject verb=\S+ .*done=0
 @@date 2026-11-22
 @@jars creativedelight
 @@sources feature_writeup/plan_unblocked_batch_1121.md kubejs/data/creativedelight/kubejs/creativedelight/baking.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_food.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_transition_items.js kubejs/data/creativedelight/kubejs/neapolitan/recipes.js kubejs/data/creativedelight/kubejs/endersdelight/recipes.js kubejs/data/creativedelight/kubejs/fruitsdelight/recipes.js kubejs/data/creativedelight/kubejs/create/recipes.js
+@@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib development/creativeDelight/src/main/resources/kubejs_startup kubejs/data/creativedelight/kubejs kubejs/generation_scripts/food
 @@text
 @@text Needs the Creative Delight jar built 2026-11-22 after P3 (cd_food.js muffin and brownie calls, muffin transition
 @@text items) together with the section 5 jars (Creative Common 1.3.0). No new Common key. Group A.
@@ -601,6 +607,7 @@ reject verb=\S+ .*done=0
 @@date 2026-11-22
 @@jars creativecommon creativedelight
 @@sources development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/new_foods.js kubejs/data/creativedelight/kubejs/creativedelight/new_foods.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_food.js kubejs/data/creativedelight/kubejs/rusticdelight/recipes.js kubejs/data/creativedelight/kubejs/creativedelight/baking.js kubejs/data/creativedelight/kubejs/creativedelight/pizza.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/pizza_values.js kubejs/data/creativedelight/kubejs/vintagedelight/jams.js kubejs/data/creativedelight/kubejs/farmersdelight/recipes.js kubejs/data/creativedelight/kubejs/corn_delight/recipes.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/flavors.js kubejs/data/creativedelight/kubejs/barbequesdelight/recipes.js
+@@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib development/creativeDelight/src/main/resources/kubejs_startup kubejs/data/creativedelight/kubejs development/creativeDelight/src/main/resources/data/creativedelight development/creativeDelight/src/main/resources/assets kubejs/generation_scripts/food kubejs/assets/creativedelight/kubejs development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CompatRegistrations.java development/creativeDelight/members/barbeques development/creativeDelight/members/golden development/creativeDelight/members/vintage/src/main/java
 @@text
 @@text Needs the Creative Common and Creative Delight jars built 2026-11-22 (food wave: new dict keys, new items, cd_food.js
 @@text cheesecakeBake and muffinBake second fruit, transition items) and a restart. Group A.

@@ -7,6 +7,7 @@
 @@date 2026-10-30
 @@jars creativecommon creativedelight
 @@sources feature_writeup/item_merges.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/alexsmobs development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/BananaMergeHooks.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/Compartments.java kubejs/data/creativedelight/kubejs/alexsmobs kubejs/data/creativedelight/kubejs/neapolitan kubejs/data/creativedelight/kubejs/_core development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap kubejs/startup_scripts/removed/removed_items.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib config/neapolitan-common.toml
 @@text
 @@text Needs the creativeDelight jar of 2026-10-30 installed and a full restart (mixins, startup scripts, Neapolitan config).
 @@text

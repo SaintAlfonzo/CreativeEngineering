@@ -7,6 +7,7 @@
 @@date 2026-10-25
 @@jars creativecommon creativecompat creativedelight creativeequipment creativeworldgen
 @@sources feature_writeup/ends_delight.md
+@@code development/creativeDelight/members/ends kubejs/data/creativedelight/kubejs/ends_delight kubejs/data/creativedelight/kubejs/endersdelight development/creativeDelight/src/main development/creativeMagic/src/main/java development/creativeMagic/src/main/resources/creativemagic.mixins.json kubejs/data/creativemagic/kubejs development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LevelThreadSafeRandomMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/LevelRandomHook.java development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/probe/LevelRandomProbe.java development/creativeDelight/build.gradle kubejs/data/creativeloot development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func
 @@text
 @@text Needs the CD jar built 2026-10-25 (`repackedEnds -02`, `endersAdditions -01`) and the Creative Common it needs, installed; full
 @@text restart (new items, member, worldgen). New End chunks for EDL-02, EDL-06, EDL-10. Then `/dumpall` and `/cdevgen run worldgen`.
@@ -139,6 +140,7 @@ expect \[cbetest\] PASS anvil dragon tooth knife repairs with a dragon tooth
 @@date 2026-11-21
 @@jars creativecommon creativeengineering
 @@sources feature_writeup/engineering.md kubejs/data/creativeengineering/kubejs/wood/wood_types.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+@@code kubejs/data/creativeengineering/kubejs/wood development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeEngineering/build.gradle
 @@text
 @@text Targets the Creative Common jar of 2026-11-21 (NCH `sawmillRaw`: raw JSON added in `ServerEvents.highPriorityData`, ids `creativeengineering:sawmill/<input>-<output>`) and `wood/wood_types.js`; the old `generation_scripts/sawmill.js` output and the 211 jar JSONs are gone. Checks that kubejs-immersive-engineering's recipe handling keeps the blade and the secondaries. Group A, recipe manager only; the machine runs and JEI are CQ-EN-25.
 @@text

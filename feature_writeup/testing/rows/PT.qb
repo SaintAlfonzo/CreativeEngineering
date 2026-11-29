@@ -7,6 +7,7 @@
 @@date 2026-11-01
 @@jars creativecommon
 @@sources feature_writeup/plantable.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/PlantableTooltip.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/AllItemTooltips.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java kubejs/data/creativecommon/kubejs/tags/plantabletags.js kubejs/client_scripts/plantable_tooltip.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/KubeJSAllItemTooltipsMixin.java
 @@text
 @@table
 ## SQ-PT-01 | plantable families (log half; the tooltip half is CQ-PT-01)

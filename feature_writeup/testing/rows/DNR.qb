@@ -7,6 +7,7 @@
 @@date 2026-11-01
 @@jars creativedelight
 @@sources feature_writeup/creative_delight.md feature_writeup/ocean_delight.md feature_writeup/ends_delight.md
+@@code development/creativeDelight/build.gradle development/creativeDelight/members/ends development/creativeDelight/members/oceanic development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDResources.java development/creativeDelight/src/main/resources/kubejs_startup/endersdelight development/creativeDelight/src/main/resources/kubejs_startup/ends_delight development/shared/upstream kubejs/assets/creativedelight/kubejs/endersdelight kubejs/assets/creativedelight/kubejs/ends_delight kubejs/assets/creativedelight/kubejs/oceanic_delight kubejs/data/creativedelight/kubejs/endersdelight kubejs/data/creativedelight/kubejs/ends_delight kubejs/data/creativedelight/kubejs/oceanic_delight kubejs/data/creativedelight/kubejs/salt development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
 @@text
 @@text Needs the CD jar built 2026-11-01 20:42 or later (nests `portedOceanic-1.0.1-ce-19.2-02`, `endersAdditions-1.1.4-ce-19.2-03`) and the donor folders `oceanic_upstream/` and `enders_upstream/` beside `mods/` (already in the instance root). Full restart.
 @@text
@@ -198,6 +199,7 @@ look the chorus flame drops as in EDL-01; the fruiting voidpepper_block half (it
 @@date 2026-11-01
 @@jars creativedelight
 @@sources feature_writeup/creative_delight.md feature_writeup/ocean_delight.md feature_writeup/ends_delight.md
+@@code development/creativeDelight/members/oceanic development/shared/upstream development/creativeDelight/build.gradle
 @@reviewed 2026-11-20
 @@prep run rm -f oceanic_upstream && mkdir oceanic_upstream
 @@text
@@ -226,6 +228,7 @@ look the wrong-file half ("wrong file ... expected 91fd8842") is not run here: s
 @@date 2026-11-01
 @@jars creativedelight
 @@sources feature_writeup/creative_delight.md feature_writeup/ocean_delight.md feature_writeup/ends_delight.md
+@@code development/creativeDelight/members/ends development/shared/upstream development/creativeDelight/build.gradle
 @@reviewed 2026-11-20
 @@prep run rm -f enders_upstream && mkdir enders_upstream
 @@text
@@ -250,6 +253,7 @@ bootreject Done \(
 @@date 2026-11-01
 @@jars creativedelight
 @@sources feature_writeup/creative_delight.md feature_writeup/ocean_delight.md feature_writeup/ends_delight.md
+@@code development/creativeDelight/members/ends development/shared/upstream development/creativeDelight/build.gradle
 @@reviewed 2026-11-20
 @@prep run rm -f enders_upstream && mkdir enders_upstream && cp "$INST/oceanic_upstream/oceanic_delight-1.0.1-forge-1.19.2.jar" enders_upstream/endersdelight-1.1.4.jar
 @@text

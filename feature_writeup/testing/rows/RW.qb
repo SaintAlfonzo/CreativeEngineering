@@ -6,6 +6,7 @@
 @@title Gap fill, 2026-10-30: changelog bullets that had no row (oldest to newest)
 @@date 2026-10-30
 @@jars creativebrewing creativecommon creativedelight creativeengineering
+@@code kubejs/data/creativeengineering/kubejs/wood kubejs/data/creativeengineering/kubejs/engineering/dreams_desires.js kubejs/data/creativeengineering/kubejs/tags kubejs/data/creativecommon/kubejs/tags/smokable_tags.js kubejs/data/creativedelight/kubejs/create/seed_milling.js kubejs/data/creativedelight/kubejs/create/tags.js kubejs/data/creativedelight/kubejs/immersiveengineering kubejs/data/creativedelight/kubejs/vintagedelight/recipes.js kubejs/data/creativedelight/kubejs/creativedelight/compost_tags.js kubejs/data/creativedelight/kubejs/creativedelight/crop_tags.js kubejs/data/creativedelight/kubejs/creativedelight/tags.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
 @@text
 @@text Added by the 2026-10-30 coverage pass over `unreleased.md`: seed pouch tags and smoked wood (the Autumn painting rename was dropped, TODO `#7` closed as not implemented). Both are
 @@text script or data only; a full restart with the current kubejs and the installed Creative Common 1.1.04 covers them.

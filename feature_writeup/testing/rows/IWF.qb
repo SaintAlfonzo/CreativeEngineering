@@ -7,6 +7,7 @@
 @@date 2026-10-28
 @@jars creativecommon creativeworldgen
 @@sources feature_writeup/perf.md
+@@code development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/IwGrowthFast.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/IwGrowthHolder.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/IwBlockGrowthHandlerMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/IwBlockGrowthHolderMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/IwServerLevelTickMixin.java development/creativeWorldgen/src/main/resources/packs/immersive_weathering+upgrade_aquatic kubejs/data/immersive_weathering
 @@prep B: difficulty=normal spawn-animals=true spawn-monsters=true
 @@text
 @@text Creative Common 1.1.03 with `IwBlockGrowthHandlerMixin`, `IwBlockGrowthHolderMixin`, `IwServerLevelTickMixin` and the

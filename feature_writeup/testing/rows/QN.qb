@@ -7,6 +7,7 @@
 @@date 2026-11-14
 @@jars creativecommon
 @@sources feature_writeup/loading_tips_audit.md
+@@code config/quark-common.toml
 @@text
 @@text Config only: `config/quark-common.toml` `[experimental.game_nerfs]` "Nerf Mending" and "Enable Dimension Locked Elytra"
 @@text set to false (copy in `configs_edited/root_config/`). Copy the instance's `config/quark-common.toml` into the scratch

@@ -7,6 +7,7 @@
 @@date 2026-11-21
 @@jars solraspberrypie
 @@sources feature_writeup/plan_rp_standalone.md development/solRaspberryPie
+@@code development/solRaspberryPie
 @@modset rps only
 @@text
 @@text Not run. Targets the final `solRaspberryPie` jar after plan phases P1 to P6 and P8 (nests Apple Pie 2.2.0 and Carrot
@@ -626,6 +627,7 @@ shell grep -c "the Fleet-Footed fix is off" logs/latest.log; test "$(grep -c "th
 @@date 2026-11-23
 @@jars solraspberrypie
 @@sources feature_writeup/plan_rp_standalone.md development/solRaspberryPie
+@@code development/solRaspberryPie
 @@modset rps only
 @@prep run python3 "$INST/tools/scratch_query/rps_fixture.py" table "mods/solRaspberryPie-*.jar" bad '{"values": [1, 2]}'
 @@text
@@ -651,6 +653,7 @@ shell grep -c "has the wrong shape" logs/latest.log; test "$(grep -c "has the wr
 @@date 2026-11-23
 @@jars solraspberrypie creativedelight
 @@sources feature_writeup/plan_rp_standalone.md development/solRaspberryPie
+@@code development/solRaspberryPie development/creativeDelight/src/main kubejs/data/creativedelight/kubejs/solapplepie kubejs/data/creativedelight/kubejs kubejs/generation_scripts/food development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func
 @@prep run python3 "$INST/tools/scratch_query/rps_fixture.py" table "mods/solRaspberryPie-*.jar" rps07 '{"values": {"minecraft:bread": 7.25, "nosuchmod:thing": 3.0}}'
 @@text
 @@text Full pack; the server's Raspberry Pie copy carries an extra table `rps07.json` (moved out of section 1 by r1123rp: the fixture is a section `@@prep`).
@@ -708,6 +711,7 @@ look ForgeCaps: solraspberrypie:diet maxDiversity about 11.97 (bread at the fixt
 @@date 2026-11-23
 @@jars solraspberrypie
 @@sources feature_writeup/plan_rp_standalone.md development/solRaspberryPie
+@@code development/solRaspberryPie
 @@modset rps only
 @@prep run cp "$INST/jar_archive/displaced/solapplepie-1.19.2-2.2.0.jar" mods/
 @@text
@@ -734,6 +738,7 @@ look srv/mods holds the loose solapplepie-1.19.2-2.2.0.jar beside the Raspberry 
 @@date 2026-11-23
 @@jars solraspberrypie
 @@sources feature_writeup/raspberry_pie.md development/solRaspberryPie
+@@code development/solRaspberryPie
 @@modset rps only
 @@text
 @@text The `rps only` set with the Raspberry Pie jar built 2026-11-23 (edible-item Diet Log ingredient, state sync once per tick
@@ -756,6 +761,7 @@ look the crafting checks are in CQ-RPS-12 (a client is needed to craft without K
 @@date 2026-11-23
 @@jars solraspberrypie creativedelight
 @@sources feature_writeup/raspberry_pie.md kubejs/data/creativedelight/kubejs/solapplepie/diet_log.js
+@@code development/solRaspberryPie development/creativeDelight/src/main kubejs/data/creativedelight/kubejs/solapplepie kubejs/data/creativedelight/kubejs kubejs/generation_scripts/food development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func
 @@text
 @@text Full pack with the Raspberry Pie jar built 2026-11-23; the pack script `solapplepie/diet_log.js` adds the drink, hazard
 @@text and no-diet tags, lunchboxes, cat food, Everything Copper's copper nugget and Create Central Kitchen's unfinished items to
@@ -780,6 +786,7 @@ reject diet_log\.js.*(Error|error)
 @@date 2026-11-23
 @@jars solraspberrypie
 @@sources feature_writeup/raspberry_pie.md development/solRaspberryPie
+@@code development/solRaspberryPie
 @@modset rps only
 @@text
 @@text The `rps only` set with the Raspberry Pie jar built 2026-11-23 (plan_wave1_publish.md W-P3, plan_wave2_publish.md
@@ -1086,6 +1093,7 @@ look nothing eaten, so every food is uneaten: hardest pages start with the encha
 @@date 2026-11-24
 @@jars solraspberrypie
 @@sources feature_writeup/raspberry_pie.md development/solRaspberryPie
+@@code development/solRaspberryPie
 @@modset rps only +"creativecommon-*" +"creativedevtools-*" +"kubejs-forge-*" +"rhino-forge-*" +"architectury-*"
 @@prep run python3 "$INST/tools/scratch_query/rps_fixture.py" table "mods/solRaspberryPie-*.jar" rps12 '{"values": {"minecraft:bread": 7.25}}'
 @@text
@@ -1211,6 +1219,7 @@ look liquid_log: the drinks newest first with the third drink (potion) on top, m
 @@date 2026-11-28
 @@jars solraspberrypie
 @@sources feature_writeup/raspberry_pie.md development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/mixin/CarrotConfigDefaultsMixin.java
+@@code development/solRaspberryPie
 @@modset rps only
 @@text
 @@text The `rps only` set with empty `config/` and `defaultconfigs/` (no pack `solcarrot-server.toml`), so the world's Carrot

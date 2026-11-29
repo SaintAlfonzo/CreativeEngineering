@@ -67,10 +67,11 @@
 
 [foodDictionary]
 	#Food Dictionary (Spice of Life: Carrot Edition) order of the uneaten foods: MOD_NAME (mod, then name),
-	#NAME (A-Z), EASIEST (lowest base diversity first, then food), HIGHEST_FOOD (hunger restored),
+	#NAME (A-Z), EASIEST (lowest base diversity first, then food), HARDEST (highest base diversity first, then food),
+	#HIGHEST_FOOD (hunger restored),
 	#HIGHEST_SATURATION (saturation points restored), HIGHEST_DIVERSITY (base diversity), CUSTOM (customOrder;
 	#only while customOrder is not empty).
-	#Allowed Values: MOD_NAME, NAME, EASIEST, HIGHEST_FOOD, HIGHEST_SATURATION, HIGHEST_DIVERSITY, CUSTOM
+	#Allowed Values: MOD_NAME, NAME, EASIEST, HARDEST, HIGHEST_FOOD, HIGHEST_SATURATION, HIGHEST_DIVERSITY, CUSTOM
 	uneatenSort = "MOD_NAME"
 	#Food Dictionary order of the eaten foods, also set by the sort button on those pages: NEWEST_UNLOCK,
 	#LATEST_EATEN (Apple Pie's meal memory), HIGHEST_FOOD, HIGHEST_SATURATION, HIGHEST_DIVERSITY, CUSTOM (as for
@@ -94,10 +95,4 @@
 	#Food tooltips: AppleSkin's saturation icons on their own line under the shanks (AppleSkin's own layout).
 	#Off: on the shank row, after the shanks.
 	saturationOwnLine = false
-
-[effects]
-	#Share of the field-of-view widening that Alex's Mobs' Fleet-Footed speed bonus causes while it applies:
-	#1.0 = unchanged, 0.0 = none. Other speed changes widen the view as usual.
-	#Range: 0.0 ~ 1.0
-	fleetFootedFov = 0.25
 

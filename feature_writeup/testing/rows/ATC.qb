@@ -7,6 +7,7 @@
 @@date 2026-10-27
 @@jars creativecommon creativeworldgen
 @@sources feature_writeup/perf.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/ArmorTrimsItemCache.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ArmorTrimsLargeItemListsMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java development/creativeCommon/src/main/resources/creativecommon.mixins.json
 @@text
 @@text Target: Creative Common 1.1.03 built 2026-10-27 13:08 (in `mods/` since 13:22, rebuilt with the first-tick water fix below); copy it
 @@text into the scratch `mods/` over the 2026-10-26 jar. Probe: copy `tools/armor_trims_cache_test/atc_probe.js` into

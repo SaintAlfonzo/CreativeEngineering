@@ -383,3 +383,10 @@ Run notes:
 - 16:37 drive r1129ccr started. Pre-screen: 21 likely on 18 rows, all coordinate reads a teleport, bot or earlier row
   of the same section loads (CC-08, -16, CCO-07, -11, PB, PTH, SV) or markers made in another boot (PF-11, -12,
   PTH-13); rows that passed with the same steps before; left as they are.
+- 17:0x owner ruling (AskUserQuestion 2026-11-29, relayed by the coordinator): of the 247 jar-changed rows only the 72
+  whose tested code changed since their last PASS stamp run (`perf/runs/r1129ccr/select/stale_keep.txt`; method,
+  table and checker `stale_classification.csv`, `stale_check.py` there); the 175 in `select/stale_skip.txt` are not
+  rerun (their ids went into `perf/runs/r1129ccr/drive/skip.txt` at the step 9 boundary; rows already run keep their
+  results). Added after the drive: the T1 smoke rows of Common (SQ-SMK-01 to -04) and Compat (SQ-SMK-18 to -20); the
+  boot rows (SQ-CC12-01, -02, -03, SQ-RPS-01, -04, -10, -11) are in the plan already. Remaining: 47 steps, 87 rows.
+  Tooling note in plan_batch_faults_perf_1129.md A5 (per-row changed-code check instead of the forced `--jars`).

@@ -8,6 +8,7 @@
 @@reviewed 2026-11-17
 @@jars creativecommon creativedelight
 @@sources development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/NoRecipeUnlockMixin.java development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/oven development/creativeDelight/members/miners/src/main/java/com/sammy/minersdelight/content/block/copper_pot
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/NoRecipeUnlockMixin.java development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/oven development/creativeDelight/members/miners development/creativeDelight/members/farmers development/creativeBrewing/members/brewin/src/main/java
 @@text
 @@text `NoRecipeUnlockMixin` makes ServerPlayer.awardRecipes and awardRecipesByKey do nothing. Needs the Creative Common jar of 2026-11-17 or later. The Oven and Copper Pot rows are SQ-AV-02 and -03 (Creative Delight, P3b 2026-11-17: their award calls are gone, the XP pop stays); the Keg follows in P3c.
 @@table

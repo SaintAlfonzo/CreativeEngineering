@@ -7,6 +7,7 @@
 @@date 2026-11-10
 @@jars creativedelight
 @@sources feature_writeup/plan_hearth_crow_swap.md
+@@code development/creativeDelight/members/hearth kubejs/data/creativedelight/kubejs/hearthandharvest development/creativeDelight/src/main/resources/kubejs_startup/hearthandharvest kubejs/assets/creativedelight/kubejs/hearthandharvest
 @@prep spawn-animals=true
 @@prep toml hearthandharvest-common.toml crow stealChance 1.0
 @@prep toml hearthandharvest-common.toml crow carryTicks 200

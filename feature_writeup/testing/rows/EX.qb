@@ -8,6 +8,7 @@
 @@reviewed 2026-11-17
 @@jars exposure creativecommon
 @@sources development/exposureBackport/src/extras
+@@code development/exposureBackport/src/extras development/exposureBackport/build.gradle development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SwapCapabilityKeysMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SwapReportChunkMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SwapReportItemStackMixin.java
 @@text
 @@text The hand `MissingMappingsEvent` in `ExposureExtras` is gone: `creativeengineering:<tier>_camera_bag` (before Creative Common 1.0.3) and `exposure_extras:*` are `replaces` entries in `data/exposureextras/swaps/owner_namespace.json`. Runs in boot 2 of SQ-RFX-25 (rows/RFX.qb section 6); the NBT alias half is SQ-RFX-27.
 @@table

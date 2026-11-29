@@ -84,6 +84,7 @@ look one *_mech_crafting per metal and wood, netherite, one sequenced assembly, 
 @@date 2026-11-22
 @@jars creativecommon creativedevtools
 @@sources kubejs/data/creativedevtools/kubejs/dump/dump_crop_harvest.js development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump/CropHarvestProbe.java tools/crop_harvest_coverage.py
+@@code development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/dump/CropHarvestProbe.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java kubejs/data/creativedevtools/kubejs/dump/dump_crop_harvest.js tools/crop_harvest_coverage.py
 @@text
 @@text `/dumpcropharvest` (Creative Devtools, also in `/dumpall`) writes `kubejs/exported/crops/crop_harvest_audit.json`; `tools/crop_harvest_coverage.py`
 @@text checks it against `tools/crop_harvest_rules.json`. The owner's own `/dumpall` in the real pack is what feeds the follow-up (Quark list and tag fixes);

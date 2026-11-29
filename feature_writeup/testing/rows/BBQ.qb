@@ -7,6 +7,7 @@
 @@date 2026-11-01
 @@jars creativedelight
 @@sources feature_writeup/barbeques_delight.md
+@@code development/creativeDelight/members/barbeques development/creativeDelight/src/main/resources/kubejs_startup/barbequesdelight kubejs/data/creativedelight/kubejs/barbequesdelight development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/campfire development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/CampfireRainMixin.java development/creativeDelight/src/main/resources/creativedelight.mixins.json kubejs/data/creativecompat/kubejs/tags/blocktags.js kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js
 @@text
 @@text Needs the Creative Delight jar with the `backportedBarbeques` member (built 2026-11-01) and the Creative Common jar with the
 @@text `bbqSkewering` / `bbqGrilling` / `bbqCombine` emitters (same day), plus the pack's `item_dict.js`, `block_dict.js`,
@@ -250,6 +251,7 @@ look beef steps: deploy beef tag, cabbage tag, beef, cabbage; nether base blaze 
 @@date 2026-11-17
 @@jars creativedelight
 @@sources kubejs/data/creativedelight/kubejs/barbequesdelight/skewers.js kubejs/data/creativedelight/kubejs/nethersdelight/recipes.js
+@@code development/creativeDelight/members/barbeques development/creativeDelight/src/main/resources/kubejs_startup/barbequesdelight kubejs/data/creativedelight/kubejs/barbequesdelight development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib kubejs/data/creativedelight/kubejs/nethersdelight kubejs/data/creativedelight/kubejs/miners_delight development/creativeDelight/src/main/resources/kubejs_startup/nethersdelight development/creativeDelight/src/main/resources/kubejs_startup/miners_delight development/creativeDelight/members/nethers
 @@text
 @@text Script-only change in the Creative Delight jar of 2026-11-17 (server scripts; `/reload` is enough on a running server).
 @@text

@@ -7,6 +7,7 @@
 @@date 2026-10-29
 @@jars creativedelight
 @@sources feature_writeup/lunchboxes.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/alexsmobs development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/solapplepie development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java kubejs/data/creativedelight/kubejs/solapplepie development/creativeDelight/src/main/resources/data/creativedelight/swaps development/solRaspberryPie/src development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
 @@text
 @@text Server half only: the item, the recipes and the mixins loading. Looks, tooltip, dye colors and seagulls need the
 @@text client (LB-01 to LB-13). Jars: Creative Common 1.1.04 and Creative Delight 1.0.0 from `mods/` (both 2026-10-29).

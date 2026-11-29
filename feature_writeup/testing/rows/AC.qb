@@ -7,6 +7,7 @@
 @@date 2026-10-30
 @@jars creativeequipment
 @@sources feature_writeup/gear_tuning.md
+@@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/compat development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQConfig.java development/creativeEquipment/src/main/resources/creativeequipment.mixins.json config/dragonloot-common.toml development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/func/tune_armor.js
 @@text
 @@text Needs Creative Common 1.1.04 built 2026-10-30 after 21:47 (ArmorCapMixin).
 @@text

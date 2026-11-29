@@ -7,6 +7,7 @@
 @@date 2026-10-31
 @@jars creativedelight
 @@sources feature_writeup/hearth_and_harvest.md
+@@code development/creativeDelight/members/hearth kubejs/data/creativedelight/kubejs/hearthandharvest development/creativeDelight/src/main/resources/kubejs_startup/hearthandharvest kubejs/assets/creativedelight/kubejs/hearthandharvest kubejs/data/creativedelight/kubejs/_worldgen development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
 @@prep spawn-animals=true
 @@text
 @@text Needs the CD jar built 2026-10-31 (member `backportedHearth 1.4.1-ce-19.2-01`) installed; full restart (new member,

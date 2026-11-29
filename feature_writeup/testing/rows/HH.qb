@@ -470,6 +470,7 @@
 @@date 2026-11-08
 @@jars creativedelight powergrid
 @@sources feature_writeup/hearth_and_harvest.md
+@@code development/creativeDelight kubejs/data/creativedelight development/creativeBrewing kubejs/data/creativebrewing development/creativeCommon/src/main kubejs/data/creativecommon development/creativeCompat/src/main kubejs/data/creativecompat development/creativeWorldgen/src/main kubejs/data/creativeworldgen kubejs/data/creativeloot development/creativeLoot/src/main kubejs/server_scripts kubejs/startup_scripts kubejs/generation_scripts/food kubejs/generation_scripts/worldgen tools/port_hearth_assets.py
 @@reviewed 2026-11-20
 @@prep spawn-animals=true difficulty=normal spawn-monsters=false
 @@prep A: boot=2: toml hearthandharvest-common.toml crow stealChance 1.0
@@ -12390,6 +12391,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @@date 2026-11-17
 @@jars creativecommon creativedelight
 @@sources kubejs/data/creativedelight/kubejs/hearthandharvest/recipes.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/fluids.js
+@@code development/creativeDelight/members/hearth kubejs/data/creativedelight/kubejs/hearthandharvest development/creativeDelight/src/main/resources/kubejs_startup/hearthandharvest kubejs/assets/creativedelight/kubejs/hearthandharvest kubejs/data/creativedelight/kubejs/rusticdelight kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/create development/creativeDelight/src/main/resources/kubejs_startup/creativedelight development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
 @@reviewed 2026-11-20
 @@text
 @@text The pot recipe needs only the Creative Delight jar of 2026-11-17. The fluid rows (SQ-HH-1614 to -1616) also need a

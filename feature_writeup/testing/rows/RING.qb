@@ -7,6 +7,7 @@
 @@phase worldgen
 @@date 2026-10-27
 @@jars creativeworldgen
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/RingPositionCache.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateCensus.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateCommand.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateReflect.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/WorldgenConfig.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocatePrediction.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/ChunkGeneratorRingCacheMixin.java
 @@prep A: level-type=minecraft:normal generate-structures=true level-seed=8675309
 @@text
 @@text Creative Common 1.1.03 with `ChunkGeneratorRingCacheMixin` and `worldgen/RingPositionCache` (TODO server #18, perf.md

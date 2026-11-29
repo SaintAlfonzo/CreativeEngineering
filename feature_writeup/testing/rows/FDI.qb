@@ -7,6 +7,7 @@
 @@date 2026-11-10
 @@jars creativecommon creativedelight
 @@sources feature_writeup/food_dictionary.md
+@@code development/solRaspberryPie/src defaultconfigs/solcarrot-server.toml config/solcarrot-client.toml defaultconfigs/solapplepie-server.toml kubejs/assets/creativedelight/kubejs/creativedelight/names.js kubejs/generation_scripts/food/placed_food_slices.json kubejs/data/creativedelight/kubejs/solapplepie development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/PlacedFoodSol.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/ServerPlayerGameModePlacedFoodMixin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/solapplepie development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/resources/creativedelight.mixins.json
 @@text
 @@table
 ## SQ-FDI-01 | Carrot Edition loads, no parse error, Food Dictionary item

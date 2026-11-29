@@ -5,6 +5,7 @@
 @@section 1
 @@title More Delight 26.05.20 (mod-additions #25)
 @@jars creativedelight
+@@code kubejs/data/creativedelight/kubejs/moredelight development/creativeDelight/src/main/resources/kubejs_startup/moredelight development/creativeDelight/src/main/resources/packs/mods/moredelight development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_moredelight.json kubejs/data/creativedelight/kubejs/creativedelight/tags.js kubejs/data/creativedelight/kubejs/creativedelight/food_types.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_food.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/food_value_copies.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/tool_effects.js development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/func/tune_tools.js development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/func/_tune_base.js development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/ceq_core.js
 @@prep B: difficulty=normal spawn-monsters=true spawn-animals=true
 @@text
 @@text Needs the Creative Common and Creative Delight jars rebuilt and installed. Details: [../more_delight.md](../more_delight.md) 4.

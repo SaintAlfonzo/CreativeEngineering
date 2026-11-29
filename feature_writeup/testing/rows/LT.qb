@@ -123,6 +123,7 @@ look the grep prints both lines; any spyglass or bell tip seen in the bar matche
 @@date 2026-11-24
 @@jars creativecommon
 @@sources feature_writeup/loading_tips.md development/creativeCommon/src/main/resources/resourcepacks/loading_tips/assets/loading_tips/loading_tips/version_filter.json kubejs/assets/creativetips/loading_tips/tips.json
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/loadingtips development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonClientConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java development/creativeCommon/src/main/resources/resourcepacks/loading_tips kubejs/assets/creativetips/loading_tips
 @@text Creative Common's Loading Tips pack has a second file, `version_filter.json` (override, priority 1), removing the 106 tips about content newer than 1.19.2 and the 30 wrong in 1.19.2; Creative Tips' `remove` list keeps the other 183. Client only.
 @@table
 ## CQ-LTP-17 | the jar drops the 106 newer-version and 30 wrong-in-1.19.2 tips; the pack shows the same 213 tips as before

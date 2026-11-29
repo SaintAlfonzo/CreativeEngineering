@@ -5,6 +5,7 @@
 @@section 1
 @@title Storage Delight additions (storage_delight.md section 5)
 @@jars storagedelight
+@@code development/repackedStorage kubejs/server_scripts/other/storage_delight.js kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
 @@text
 @@text Needs `repackedStorage-25.12.09-1.19-forge-ce-19.2-01.jar` installed (`:repackedStorage:installToMods`).
 @@text
@@ -67,6 +68,7 @@ look the three `pbot use` replies (a menu opened = SUCCESS / CONSUME); the stick
 @@section 2
 @@title Half cabinets (storage_delight.md section 6, TODO kitchen #41)
 @@jars storagedelight creativecommon
+@@code development/repackedStorage/src development/repackedStorage/tools development/repackedStorage/build.gradle kubejs/server_scripts/other/storage_delight.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js
 @@text
 @@text Needs `repackedStorage-25.12.09-1.19-forge-ce-19.2-03.jar` and the Creative Common jar with the dict entries installed; the recipes are the pack script `kubejs/server_scripts/other/storage_delight.js`.
 @@text

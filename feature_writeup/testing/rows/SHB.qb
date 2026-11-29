@@ -7,6 +7,7 @@
 @@date 2026-11-25
 @@jars creativedelight creativecommon
 @@sources feature_writeup/farming_for_blockheads.md development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/shippingbin kubejs/data/creativedelight/kubejs/creativedelight/shipping_bin.js
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/shippingbin development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/wthit/WthitShippingBin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/data/farmingforblockheads development/creativeDelight/src/main/resources/assets/farmingforblockheads development/creativeDelight/src/main/resources/data/creativedelight/tags development/creativeDelight/src/main/resources/data/creativedelight/loot_tables kubejs/data/creativedelight/kubejs/creativedelight/shipping_bin.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
 @@text
 @@text Not run. Built 2026-11-25. Needs `blockheads_upstream/farmingforblockheads-neoforge-26.3-26.3.0.2.jar` linked into srv/
 @@text (every `*_upstream/` folder is). Bins at x 600 to 640, z 600, y -60 on the flat world; a stone roof at y -58 makes a
@@ -127,6 +128,7 @@ shot courier_spawn
 @@date 2026-11-25
 @@jars creativedelight creativecommon
 @@sources feature_writeup/farming_for_blockheads.md development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/rabbittrap kubejs/data/creativedelight/kubejs/creativedelight/rabbit_trap.js tools/rabbit_trap_catches.py
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/rabbittrap development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/assets/creativedelight development/creativeDelight/src/main/resources/data/creativedelight/tags development/creativeDelight/src/main/resources/data/creativedelight/loot_tables tools/rabbit_trap_catches.py kubejs/data/creativedelight/kubejs/creativedelight/rabbit_trap.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
 @@text
 @@text Not run. Built 2026-11-25. Same donor jar as section 1. Traps at x 700 to 760, z 610, y -60 on the flat world (plains);
 @@text a bot within 64 blocks makes a trap lure; with no player near, a trap only rolls unattended catches.

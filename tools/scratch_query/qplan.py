@@ -23,7 +23,7 @@ old text, but nothing it tests changed, so it waits for --rewritten. A source ch
 Jar change: the jar in mods/ (client_mods/ for client rows) has a different build stamp than the run recorded, or,
 without a recorded stamp, its last jar_archive/installed.csv row (else its file time) is after the PASS day.
 
-Mapped code changed: a path of the row's code changed (git commit, or uncommitted edit) after the tested jar was built
+Mapped code changed: a path of the row's code (markdown files aside) changed (git commit, or uncommitted edit) after the tested jar was built
 (the stamp's time; without a recorded stamp, the start of the PASS day), or no longer exists.
 
     qrun.py plan [--verify | --full] [--jars a,b] [--all] [--never] [--failed] [--rewritten] [--tier T1,T2]
@@ -55,6 +55,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
+import jarstamp  # noqa: E402
 import qrows  # noqa: E402
 import qrowlint  # noqa: E402
 
@@ -129,6 +130,19 @@ def jars_of(meta):
 	return [j.lower() for j in (meta.get('jars') or '').split()]
 
 
+def code_jars(paths):
+	"""Own jars (mod ids, lowercase) built from the development/ projects among the paths (a member: its bundle)."""
+	out = []
+	for src in paths:
+		parts = src.split('/')
+		props = ROOT / 'development' / parts[1] / 'gradle.properties' if parts[0] == 'development' and len(parts) > 1 else None
+		if props and props.is_file():
+			p = jarstamp._props(props)
+			if p.get('bundled_in') or p.get('mod_id'):
+				out.append((p.get('bundled_in') or p['mod_id']).lower())
+	return out
+
+
 def _tested_at(last, jars):
 	"""Epoch after which a code change was not in the run: the oldest build time among the recorded stamps of the row's
     jars, else the start of the PASS day."""
@@ -150,9 +164,11 @@ def code_changes(paths, after):
 		if not (ROOT / src).exists():
 			out.append(src + ' (gone)')
 			continue
-		best = qrowlint.newest_change(src)
-		if best and best[0] > after:
-			out.append(best[1])
+		# markdown inside a listed directory (port notes, generated reports) is not code
+		newer = [(t, f) for f, t in qrowlint.git_times().items()
+				 if t > after and not f.endswith('.md') and (f == src.rstrip('/') or f.startswith(src.rstrip('/') + '/'))]
+		if newer:
+			out.append(max(newer)[1])
 	return out
 
 
@@ -182,8 +198,11 @@ def row_states(changed_jars=()):
 				elif last[2] != 'PASS':
 					x['state'], x['why'] = 'failed', '%s in %s (%s)' % (last[2], last[1], last[0])
 				else:
+					code = (m.get('code') or '').split()
+					# a rebuild of a jar that owns mapped code counts even when @jars does not name it
+					watched = list(dict.fromkeys(jars_of(m) + code_jars(code)))
 					moved = []
-					for j in jars_of(m):
+					for j in watched:
 						js = jars.get(j)
 						if j in forced:
 							moved.append(j + ' (--jars)')
@@ -203,13 +222,12 @@ def row_states(changed_jars=()):
 					if day and day > last[0]:
 						# the row text was rewritten (@reviewed) after its last PASS: that PASS was for the old text
 						rewritten = 'row rewritten %s, after its last PASS (%s)' % (day, last[0])
-					code = (m.get('code') or '').split()
-					forced_here = bool(forced & set(jars_of(m)))
+					forced_here = bool(forced & set(watched))
 					outside = [c for c in code if not c.startswith('development/')]
 					if moved:
 						x['state'], x['why'] = 'jar-changed', ', '.join(moved)
 						if code and not forced_here:
-							hit = code_changes(code, _tested_at(last, jars_of(m)))
+							hit = code_changes(code, _tested_at(last, watched))
 							if hit:
 								x['why'] += ', code changed: ' + ', '.join(hit)
 							else:

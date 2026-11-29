@@ -7,6 +7,7 @@
 @@date 2026-10-27
 @@jars creativecommon creativeworldgen
 @@sources feature_writeup/perf.md
+@@code development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/compat/ImmersivePostsMaterials.java development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/mixin/ImmersivePostsRegistrationMixin.java development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/mixin/ImmersivePostsValidItemMixin.java development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/mixin/TagLoaderImmersivePostsMixin.java development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/EngineeringMixinPlugin.java development/creativeEngineering/src/main/resources/creativeengineering.mixins.json development/creativeEngineering/src/main/resources/META-INF/mods.toml
 @@text
 @@text Creative Common 1.1.03 with `ImmersivePostsRegistrationMixin` and `ImmersivePostsValidItemMixin`. Group A. Any player
 @@text with op; Immersive Posts 4.3.0 and Immersive Engineering in the scratch `mods/`.

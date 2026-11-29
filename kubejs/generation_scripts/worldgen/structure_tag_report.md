@@ -1,6 +1,6 @@
 # Structure tuning report
 
-Written 2026-11-24 00:58:15 UTC at world load by `kubejs/data/creativeworldgen/kubejs/worldgen/structure_overrides.js` (Creative Worldgen). Do not edit, it is rewritten every load. Edit `structure_groups.json` (rates) or the `group/*` tags in `structure_tags.json` (membership), then rejoin the world. Expected rates per biome: `structure_group_estimates.md` (`python3 tools/gen_structure_groups.py --check`).
+Written 2026-11-29 05:42:35 UTC at world load by `kubejs/data/creativeworldgen/kubejs/worldgen/structure_overrides.js` (Creative Worldgen). Do not edit, it is rewritten every load. Edit `structure_groups.json` (rates) or the `group/*` tags in `structure_tags.json` (membership), then rejoin the world. Expected rates per biome: `structure_group_estimates.md` (`python3 tools/gen_structure_groups.py --check`).
 
 ## Biome rules
 
@@ -556,7 +556,7 @@ A large ruin (Philip's level-three or rare ruin, an ancient tower, the forgotten
 Status: built. Group: `ruins`.
 
 - anchor: `#creativeworldgen:meta/large_ruins` (`forgotten_church:forgotten_church`, `philipsruins:ancient_towers`, `philipsruins:level_three_ruins`); takes 50% of the slots these win in its group (share 0.5)
-- part 1: `#creativeworldgen:meta/small_ruins` (`forest_ruins:ruin_1`, `forest_ruins:ruin_2`, `forest_ruins:ruin_3`, `forest_ruins:ruin_4`, `forest_ruins:ruin_5`, `forest_ruins:ruin_6`, `forest_ruins:ruin_7`, `philipsruins:ancient_ruins`, `philipsruins:badlands_structures`, `philipsruins:desert_structures`, `philipsruins:field_stone_ruins`, `philipsruins:level_one_ruins`, `philipsruins:level_two_ruins`, `philipsruins:level_two_ruins_pool`, `philipsruins:pumpkin_ruins`, `terralith:glacial_hut`); count [2,5], distance [18,56], spacing 18, margin 3
+- part 1: `#creativeworldgen:meta/small_ruins` (`forest_ruins:ruin_1`, `forest_ruins:ruin_2`, `forest_ruins:ruin_3`, `forest_ruins:ruin_4`, `forest_ruins:ruin_5`, `forest_ruins:ruin_6`, `forest_ruins:ruin_7`, `philipsruins:ancient_ruins`, `philipsruins:badlands_structures`, `philipsruins:desert_structures`, `philipsruins:field_stone_ruins`, `philipsruins:level_one_ruins`, `philipsruins:level_two_ruins`, `philipsruins:level_two_ruins_pool`, `philipsruins:pumpkin_ruins`, `terralith:glacial_hut`); count [2,5], distance [18,56], spacing 18, margin 3, dry true
 
 ### `creativeworldgen:meta/ruin_scatter`
 
@@ -565,7 +565,7 @@ Status: built. Group: `ruins`.
 Status: built. Group: `ruins`.
 
 - anchor: `#creativeworldgen:meta/small_ruins` (`forest_ruins:ruin_1`, `forest_ruins:ruin_2`, `forest_ruins:ruin_3`, `forest_ruins:ruin_4`, `forest_ruins:ruin_5`, `forest_ruins:ruin_6`, `forest_ruins:ruin_7`, `philipsruins:ancient_ruins`, `philipsruins:badlands_structures`, `philipsruins:desert_structures`, `philipsruins:field_stone_ruins`, `philipsruins:level_one_ruins`, `philipsruins:level_two_ruins`, `philipsruins:level_two_ruins_pool`, `philipsruins:pumpkin_ruins`, `terralith:glacial_hut`); takes 30% of the slots these win in its group (share 0.3)
-- part 1: `#creativeworldgen:meta/small_ruins` (`forest_ruins:ruin_1`, `forest_ruins:ruin_2`, `forest_ruins:ruin_3`, `forest_ruins:ruin_4`, `forest_ruins:ruin_5`, `forest_ruins:ruin_6`, `forest_ruins:ruin_7`, `philipsruins:ancient_ruins`, `philipsruins:badlands_structures`, `philipsruins:desert_structures`, `philipsruins:field_stone_ruins`, `philipsruins:level_one_ruins`, `philipsruins:level_two_ruins`, `philipsruins:level_two_ruins_pool`, `philipsruins:pumpkin_ruins`, `terralith:glacial_hut`); count [1,3], distance [14,44], spacing 16, margin 3
+- part 1: `#creativeworldgen:meta/small_ruins` (`forest_ruins:ruin_1`, `forest_ruins:ruin_2`, `forest_ruins:ruin_3`, `forest_ruins:ruin_4`, `forest_ruins:ruin_5`, `forest_ruins:ruin_6`, `forest_ruins:ruin_7`, `philipsruins:ancient_ruins`, `philipsruins:badlands_structures`, `philipsruins:desert_structures`, `philipsruins:field_stone_ruins`, `philipsruins:level_one_ruins`, `philipsruins:level_two_ruins`, `philipsruins:level_two_ruins_pool`, `philipsruins:pumpkin_ruins`, `terralith:glacial_hut`); count [1,3], distance [14,44], spacing 16, margin 3, dry true
 
 ### `creativeworldgen:meta/waystone_ruins`
 
@@ -657,7 +657,7 @@ Pillagers camped at a large ruin: a pillager camp, the ruin, and sometimes a sec
 Status: built. Group: `pillager_settlements`.
 
 - anchor: `#creativeworldgen:meta/pillager_camps` (`eugene:pillager_camp`, `takesapillage:pillager_camp`, `towns_and_towers:pillager_outpost_beach`, `towns_and_towers:pillager_outpost_snowy_beach`, `towns_and_towers:pillager_outpost_sparse_jungle`, `towns_and_towers:pillager_outpost_wooded_badlands`); takes 25% of the slots these win in its group (share 0.25)
-- part 1: `#creativeworldgen:meta/large_ruins` (`forgotten_church:forgotten_church`, `philipsruins:ancient_towers`, `philipsruins:level_three_ruins`); count 1, distance [24,64], margin 6
+- part 1: `#creativeworldgen:meta/large_ruins` (`forgotten_church:forgotten_church`, `philipsruins:ancient_towers`, `philipsruins:level_three_ruins`); count 1, distance [24,64], margin 6, dry true
 - part 2: `#creativeworldgen:meta/pillager_camps` (`eugene:pillager_camp`, `takesapillage:pillager_camp`, `towns_and_towers:pillager_outpost_beach`, `towns_and_towers:pillager_outpost_snowy_beach`, `towns_and_towers:pillager_outpost_sparse_jungle`, `towns_and_towers:pillager_outpost_wooded_badlands`); count [0,1], distance [20,56], spacing 20, margin 4
 
 ### `creativeworldgen:meta/pillager_camp_ruins`
@@ -667,7 +667,7 @@ Pillagers camped among small ruins: a pillager camp, 2 to 4 small ruins, and som
 Status: built. Group: `pillager_settlements`.
 
 - anchor: `#creativeworldgen:meta/pillager_camps` (`eugene:pillager_camp`, `takesapillage:pillager_camp`, `towns_and_towers:pillager_outpost_beach`, `towns_and_towers:pillager_outpost_snowy_beach`, `towns_and_towers:pillager_outpost_sparse_jungle`, `towns_and_towers:pillager_outpost_wooded_badlands`); takes 25% of the slots these win in its group (share 0.25)
-- part 1: `#creativeworldgen:meta/small_ruins` (`forest_ruins:ruin_1`, `forest_ruins:ruin_2`, `forest_ruins:ruin_3`, `forest_ruins:ruin_4`, `forest_ruins:ruin_5`, `forest_ruins:ruin_6`, `forest_ruins:ruin_7`, `philipsruins:ancient_ruins`, `philipsruins:badlands_structures`, `philipsruins:desert_structures`, `philipsruins:field_stone_ruins`, `philipsruins:level_one_ruins`, `philipsruins:level_two_ruins`, `philipsruins:level_two_ruins_pool`, `philipsruins:pumpkin_ruins`, `terralith:glacial_hut`); count [2,4], distance [16,56], spacing 16, margin 4
+- part 1: `#creativeworldgen:meta/small_ruins` (`forest_ruins:ruin_1`, `forest_ruins:ruin_2`, `forest_ruins:ruin_3`, `forest_ruins:ruin_4`, `forest_ruins:ruin_5`, `forest_ruins:ruin_6`, `forest_ruins:ruin_7`, `philipsruins:ancient_ruins`, `philipsruins:badlands_structures`, `philipsruins:desert_structures`, `philipsruins:field_stone_ruins`, `philipsruins:level_one_ruins`, `philipsruins:level_two_ruins`, `philipsruins:level_two_ruins_pool`, `philipsruins:pumpkin_ruins`, `terralith:glacial_hut`); count [2,4], distance [16,56], spacing 16, margin 4, dry true
 - part 2: `#creativeworldgen:meta/pillager_camps` (`eugene:pillager_camp`, `takesapillage:pillager_camp`, `towns_and_towers:pillager_outpost_beach`, `towns_and_towers:pillager_outpost_snowy_beach`, `towns_and_towers:pillager_outpost_sparse_jungle`, `towns_and_towers:pillager_outpost_wooded_badlands`); count [0,1], distance [20,56], spacing 20, margin 4
 
 ### `creativeworldgen:meta/pillager_fleet`
@@ -687,7 +687,7 @@ A fortified town or fort (a meta/fortified_towns anchor: Terralith's fortified v
 Status: built. Group: `settlements`.
 
 - anchor: `#creativeworldgen:meta/fortified_towns` (`eugene:red_roof_castle`, `terralith:fortified_desert_village`, `terralith:fortified_village`); takes 25% of the slots these win in its group (share 0.25)
-- part 1: `#creativeworldgen:meta/small_ruins` (`forest_ruins:ruin_1`, `forest_ruins:ruin_2`, `forest_ruins:ruin_3`, `forest_ruins:ruin_4`, `forest_ruins:ruin_5`, `forest_ruins:ruin_6`, `forest_ruins:ruin_7`, `philipsruins:ancient_ruins`, `philipsruins:badlands_structures`, `philipsruins:desert_structures`, `philipsruins:field_stone_ruins`, `philipsruins:level_one_ruins`, `philipsruins:level_two_ruins`, `philipsruins:level_two_ruins_pool`, `philipsruins:pumpkin_ruins`, `terralith:glacial_hut`); count [2,6], distance [44,108], spacing 18, margin 6
+- part 1: `#creativeworldgen:meta/small_ruins` (`forest_ruins:ruin_1`, `forest_ruins:ruin_2`, `forest_ruins:ruin_3`, `forest_ruins:ruin_4`, `forest_ruins:ruin_5`, `forest_ruins:ruin_6`, `forest_ruins:ruin_7`, `philipsruins:ancient_ruins`, `philipsruins:badlands_structures`, `philipsruins:desert_structures`, `philipsruins:field_stone_ruins`, `philipsruins:level_one_ruins`, `philipsruins:level_two_ruins`, `philipsruins:level_two_ruins_pool`, `philipsruins:pumpkin_ruins`, `terralith:glacial_hut`); count [2,6], distance [44,108], spacing 18, margin 6, dry true
 
 ### `creativeworldgen:meta/fortified_camps`
 
@@ -828,7 +828,7 @@ YUNG's desert temple with 2 to 4 small desert ruins scattered around it.
 Status: built. Group: `desert_temples`.
 
 - anchor: `#creativeworldgen:meta/better_desert_temples` (`betterdeserttemples:desert_temple`); takes 35% of the slots these win in its group (share 0.35)
-- part 1: `#creativeworldgen:meta/small_ruins` (`forest_ruins:ruin_1`, `forest_ruins:ruin_2`, `forest_ruins:ruin_3`, `forest_ruins:ruin_4`, `forest_ruins:ruin_5`, `forest_ruins:ruin_6`, `forest_ruins:ruin_7`, `philipsruins:ancient_ruins`, `philipsruins:badlands_structures`, `philipsruins:desert_structures`, `philipsruins:field_stone_ruins`, `philipsruins:level_one_ruins`, `philipsruins:level_two_ruins`, `philipsruins:level_two_ruins_pool`, `philipsruins:pumpkin_ruins`, `terralith:glacial_hut`); count [2,4], distance [40,100], spacing 20, margin 6, tries 24
+- part 1: `#creativeworldgen:meta/small_ruins` (`forest_ruins:ruin_1`, `forest_ruins:ruin_2`, `forest_ruins:ruin_3`, `forest_ruins:ruin_4`, `forest_ruins:ruin_5`, `forest_ruins:ruin_6`, `forest_ruins:ruin_7`, `philipsruins:ancient_ruins`, `philipsruins:badlands_structures`, `philipsruins:desert_structures`, `philipsruins:field_stone_ruins`, `philipsruins:level_one_ruins`, `philipsruins:level_two_ruins`, `philipsruins:level_two_ruins_pool`, `philipsruins:pumpkin_ruins`, `terralith:glacial_hut`); count [2,4], distance [40,100], spacing 20, margin 6, tries 24, dry true
 
 ### `creativeworldgen:meta/jungle_temple_ruins`
 
@@ -837,7 +837,7 @@ YUNG's jungle temple with 2 to 4 small ruins scattered around it in the jungle.
 Status: built. Group: `surface_dungeons`.
 
 - anchor: `#creativeworldgen:meta/better_jungle_temples` (`betterjungletemples:jungle_temple`); takes 35% of the slots these win in its group (share 0.35)
-- part 1: `#creativeworldgen:meta/small_ruins` (`forest_ruins:ruin_1`, `forest_ruins:ruin_2`, `forest_ruins:ruin_3`, `forest_ruins:ruin_4`, `forest_ruins:ruin_5`, `forest_ruins:ruin_6`, `forest_ruins:ruin_7`, `philipsruins:ancient_ruins`, `philipsruins:badlands_structures`, `philipsruins:desert_structures`, `philipsruins:field_stone_ruins`, `philipsruins:level_one_ruins`, `philipsruins:level_two_ruins`, `philipsruins:level_two_ruins_pool`, `philipsruins:pumpkin_ruins`, `terralith:glacial_hut`); count [2,4], distance [36,96], spacing 20, margin 6, tries 24
+- part 1: `#creativeworldgen:meta/small_ruins` (`forest_ruins:ruin_1`, `forest_ruins:ruin_2`, `forest_ruins:ruin_3`, `forest_ruins:ruin_4`, `forest_ruins:ruin_5`, `forest_ruins:ruin_6`, `forest_ruins:ruin_7`, `philipsruins:ancient_ruins`, `philipsruins:badlands_structures`, `philipsruins:desert_structures`, `philipsruins:field_stone_ruins`, `philipsruins:level_one_ruins`, `philipsruins:level_two_ruins`, `philipsruins:level_two_ruins_pool`, `philipsruins:pumpkin_ruins`, `terralith:glacial_hut`); count [2,4], distance [36,96], spacing 20, margin 6, tries 24, dry true
 
 ### `creativeworldgen:meta/meteorite_desert_pyramid`
 

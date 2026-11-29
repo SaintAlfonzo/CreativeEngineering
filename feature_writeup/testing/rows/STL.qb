@@ -7,6 +7,7 @@
 @@date 2026-10-29
 @@jars creativeequipment
 @@sources feature_writeup/stepstool.md
+@@code development/creativeEquipment/src/main/java development/creativeEquipment/src/main/resources/creativeequipment.mixins.json development/creativeEquipment/src/main/resources/kubejs_startup development/creativeEquipment/src/main/resources/data kubejs/data/creativeequipment/kubejs kubejs/data/creativecompat/kubejs/tags/curiostags.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
 @@text
 @@text Needs patcherMod 1.1.04 (built 2026-10-29, `development/creativeCommon/build/libs/creativecommon-1.1.04.jar`, not yet in `mods/`) and current kubejs.
 @@text

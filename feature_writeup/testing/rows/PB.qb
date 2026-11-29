@@ -7,6 +7,7 @@
 @@date 2026-10-28
 @@jars creativedevtools
 @@sources feature_writeup/perf_suite.md
+@@code development/creativeDevtools/members/perfbot/src development/creativeDevtools/members/perfbot/build.gradle development/creativeDevtools/build.gradle development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/perf development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java tools/perf/suite
 @@text
 @@text Dev-only `perfBot` jar (`development/perfBot/build/libs/cdevperfbot-0.1.0.jar`, built 2026-10-28 00:50) and the runner
 @@text `tools/perf/suite/perf_suite.py`. Run AFTER the rest of the queue, on the jars it leaves in `mods/` (perf_suite.md 10):

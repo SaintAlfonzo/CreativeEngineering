@@ -7,6 +7,7 @@
 @@date 2026-10-28
 @@jars creativecommon creativecompat creativeequipment creativeworldgen
 @@sources feature_writeup/fixes_compat.md
+@@code development/creativeWorldgen/src/main/resources/packs/immersive_weathering+upgrade_aquatic development/creativeWorldgen/src/main/resources/packs/upgrade_aquatic development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java tools/gen_ua_coral_growths.py
 @@text
 @@text Data only: `kubejs/data/immersive_weathering/block_growths/ua_*_coral.json` (11 files from `tools/gen_ua_coral_growths.py`).
 @@text Copy the instance's `kubejs/data` into the scratch instance. Group B (real biomes); can share a boot with SQ-IWF. Any player

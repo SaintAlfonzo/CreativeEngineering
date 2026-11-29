@@ -7,6 +7,7 @@
 @@date 2026-11-20
 @@jars creativecommon
 @@sources kubejs/server_scripts/economy/trades.js config/trades/lightmanscurrency/custom_cashier_trades.json config/trades/lightmanscurrency/custom_banker_trades.json config/quark-common.toml feature_writeup/briefs/potions_enchanting.md
+@@code kubejs/server_scripts/economy/trades.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/trade_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/profession_dict.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js config/trades/lightmanscurrency config/quark-common.toml kubejs/data/creativedevtools/kubejs/dump/villager_trades_dump.js
 @@text
 @@text `trades.js` drops vanilla's `EnchantBookForEmeralds` (all professions, so Dynamic Villager Trades and MCA too) and
 @@text Domestication Innovation's Charisma book; Lightman's Currency cashier books and banker Money Mending books are out of

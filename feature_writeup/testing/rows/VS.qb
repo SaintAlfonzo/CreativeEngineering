@@ -7,6 +7,7 @@
 @@date 2026-10-31
 @@jars creativecompat creativeengineering
 @@sources feature_writeup/vine_shearing.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/block/VineShearing.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/block/VineShearingClient.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/VineBlockShearMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitSheared.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/resources/creativecompat.mixins.json
 @@text
 @@text Creative Common 1.1.04 build of 2026-10-31 (`VineShearing`, `VineBlockShearMixin`). Group A (superflat). Shearing needs a
 @@text player, so the server checks place the sheared state directly; the shears interaction and the look are VS-01 to VS-11

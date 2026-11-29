@@ -8,6 +8,7 @@
 @@reviewed 2026-11-20
 @@jars creativecommon creativedelight
 @@sources feature_writeup/recipes_cooking.md development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_food.js kubejs/data/creativedelight/kubejs/minecraft/recipes.js kubejs/data/creativedelight/kubejs/neapolitan/recipes.js development/creativeDelight/members/vintage/src/main/resources/data/vintagedelight/recipes/mason_jar.json
+@@code kubejs/data/creativedelight/kubejs/minecraft kubejs/data/creativedelight/kubejs/neapolitan development/creativeDelight/members/vintage/src/main/resources/data/vintagedelight/recipes kubejs/data/creativedelight/kubejs/vintagedelight/recipes.js kubejs/data/creativedelight/kubejs/goldenfood kubejs/data/creativedelight/kubejs/immersiveengineering development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_food.js kubejs/data/creativedelight/kubejs/creativedelight/recipes.js kubejs/data/creativedelight/kubejs/creativedelight/jar_tags.js kubejs/data/creativedelight/kubejs/creativedelight/fruit_cuts.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
 @@text
 @@text Targets the Creative Delight jar installed 2026-11-16. Group A, recipe manager only (`/cdevtest`).
 @@text

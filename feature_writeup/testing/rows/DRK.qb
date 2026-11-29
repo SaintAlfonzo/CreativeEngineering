@@ -7,6 +7,7 @@
 @@date 2026-11-02
 @@jars creativedelight
 @@sources feature_writeup/creative_delight_drinks.md
+@@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight development/creativeDelight/src/main/resources/kubejs_startup/farmersrespite development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight development/creativeDelight/src/main/resources/kubejs_startup/create_central_kitchen kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/farmersrespite kubejs/data/creativedelight/kubejs/rusticdelight kubejs/data/creativedelight/kubejs/create kubejs/data/creativedelight/kubejs/create_central_kitchen development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib kubejs/data/creativedelight/kubejs/fruitsdelight kubejs/data/creativedelight/kubejs/veggiesdelight development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight development/creativeDelight/src/main/resources/kubejs_startup/veggiesdelight
 @@text
 @@text Needs the Creative Delight jar rebuilt after 2026-11-02 (startup `creativedelight/drinks.js` and `fluids.js`) and the pack's `item_dict.js`, `fluid_dict.js`, `food_dict.js`: full restart. Group A (superflat). Recipe ids are `creativedelight:<type>/<suffix>`.
 @@text
@@ -435,6 +436,7 @@ look the inventory shot: 14 sprites (mug teas, bottle juices), none purple-black
 @@reviewed 2026-11-17
 @@jars creativecommon creativedelight
 @@sources development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js kubejs/data/creativedelight/kubejs/creativedelight/drink_tags.js kubejs/data/creativedelight/kubejs/creativedelight/drinks.js
+@@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight development/creativeDelight/src/main/resources/kubejs_startup/farmersrespite development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight development/creativeDelight/src/main/resources/kubejs_startup/create_central_kitchen kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/farmersrespite kubejs/data/creativedelight/kubejs/rusticdelight kubejs/data/creativedelight/kubejs/create kubejs/data/creativedelight/kubejs/create_central_kitchen development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib kubejs/data/creativedelight/kubejs/barbequesdelight
 @@text
 @@text The dead `i.t_sea_pickles = '#forge:sea_pickles'` line is gone; the key was already `#creativedelight:sea_pickles` (the later line won). Behavior must not change. Needs the Creative Common jar of 2026-11-17 or later.
 @@table
@@ -460,6 +462,7 @@ look rdetail: the pickle ingredient is #creativedelight:sea_pickles (three of th
 @@date 2026-11-21
 @@jars creativecommon creativedelight
 @@sources feature_writeup/creative_delight_drinks.md kubejs/data/creativedelight/kubejs/creativedelight/drinks.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/drinks.js
+@@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight development/creativeDelight/src/main/resources/kubejs_startup/farmersrespite development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight development/creativeDelight/src/main/resources/kubejs_startup/create_central_kitchen kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/farmersrespite kubejs/data/creativedelight/kubejs/rusticdelight kubejs/data/creativedelight/kubejs/create kubejs/data/creativedelight/kubejs/create_central_kitchen development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib development/creativeDelight/src/main/resources/data/creativedelight development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/jam kubejs/generation_scripts/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/ItemStackHoneyDrinkMixin.java
 @@text
 @@text Targets the 2026-11-21 Creative Delight jar (startup `creativedelight/drinks.js`: 3 items, 3 fluids) and Creative Common (dicts: `i.lemonade`, `f.lemonade` ...), full restart; recipes in CD's server `creativedelight/drinks.js` section 5. Group A, area x 5280 to 5295, z 5200 to 5215.
 @@text

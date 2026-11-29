@@ -5,6 +5,7 @@
 @@section 1
 @@title Food family recipe helpers (food_families.md 4.5)
 @@jars creativecommon creativedelight
+@@code development/creativeDelight/src/main/resources/kubejs_startup kubejs/data/creativedelight/kubejs development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
 @@prep spawn-animals=true
 @@text
 @@text Needs the Creative Delight jar rebuilt and installed (`:creativeDelight:build`, `installToMods`).

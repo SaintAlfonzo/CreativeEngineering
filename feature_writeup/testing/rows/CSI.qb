@@ -7,6 +7,7 @@
 @@date 2026-11-01
 @@jars creativecompat creativeequipment
 @@sources feature_writeup/curios_slots.md
+@@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/compat development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CreativeEquipment.java development/creativeEquipment/src/main/resources/META-INF/mods.toml kubejs/data/creativeequipment/kubejs/tags/curiostags.js kubejs/data/creativecompat/kubejs/tags/curiostags.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java
 @@text
 @@text Needs the Creative Common jar with `compat/CuriosSlots` (built 2026-11-01). The slots were datapack JSON in the 1.20 format, which
 @@text Curios 5.1.6.4 ignores. Group A.

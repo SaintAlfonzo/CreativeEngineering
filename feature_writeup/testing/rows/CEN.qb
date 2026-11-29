@@ -141,6 +141,7 @@ look no class-load error for com.SaintAlfonzo.creativecommon.CommonConfig; the i
 @@date 2026-11-24
 @@jars creativecommon creativecompat creativeengineering
 @@sources feature_writeup/creative_engineering.md development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/items/decor_blocks.js development/creativeEngineering/src/main/resources/data/creativeengineering/swaps/compat_return.json kubejs/data/creativeengineering/kubejs/tags/storageblocktags.js
+@@code development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/items/decor_blocks.js development/creativeEngineering/src/main/resources/data/creativeengineering development/creativeEngineering/src/main/resources/assets/creativeengineering development/creativeCompat/src/main/resources/data/creativecompat/swaps development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap kubejs/data/creativeengineering/kubejs/tags/storageblocktags.js kubejs/data/creativecompat/kubejs/tags/blocktags.js kubejs/data/creativecompat/tags/items/physics kubejs/server_scripts/other/misc_mods.js
 @@text
 @@text Targets Common, Compat and Engineering installed 2026-11-24 (commit 0f78d9277). SQ-CEN-10 needs a fixture world saved
 @@text with the box under its Compat id: build Common, Compat and Engineering at commit a10d6a720 (the parent, box still in

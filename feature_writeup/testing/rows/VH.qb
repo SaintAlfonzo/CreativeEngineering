@@ -8,6 +8,7 @@
 @@date 2026-11-09
 @@jars creativeworldgen
 @@sources feature_writeup/visceral_heap.md
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/visceralheap development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java development/creativeWorldgen/members/terrablenderstub development/creativeWorldgen/src/main/resources/packs/biomesoplenty development/creativeWorldgen/src/main/resources/data/creativeworldgen kubejs/data/creativeworldgen/kubejs kubejs/generation_scripts/worldgen tools/gen_visceral_heap.py tools/gen_nether_worldgen.py tools/gen_nether_swaps.py development/creativeWorldgen/build.gradle development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/TemplateBlockSwaps.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/BiomeLayoutTuner.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/WorldgenConfig.java
 @@prep boot=2: fresh
 @@prep boot=2: rm mods/BiomesOPlenty-*.jar
 @@text

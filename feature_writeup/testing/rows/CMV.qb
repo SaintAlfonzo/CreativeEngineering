@@ -75,6 +75,7 @@ look shell.txt: advancements enabled = true, creative_menu disabled = false, no 
 @@date 2026-11-05
 @@jars creativecommon
 @@sources feature_writeup/creative_engineering.md feature_writeup/plan_rowfix_r1118.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/ArmorTrimsItemCache.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ArmorTrimsLargeItemListsMixin.java tools/scratch_query/modsets/cc_only.toml
 @@modset cc_only alone +@trims
 @@prep run python3 "$INST/tools/scratch_query/jar_modver.py" "mods/armortrims-*.jar" 1.4.0
 @@text

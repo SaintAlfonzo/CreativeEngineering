@@ -77,6 +77,7 @@ look the white box on top has a texture and fills the block (CfB's own fridge_to
 @@date 2026-11-15
 @@jars creativecommon creativedelight creativedevtools
 @@sources feature_writeup/creative_devtools.md feature_writeup/plan_scratch_testing_expansion.md
+@@code development/creativeDevtools/src development/creativeDevtools/members/perfbot/src development/creativeDevtools/build.gradle tools/scratch_query/efb_judge.py development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat
 @@text
 @@text Creative Devtools 1.0.0 and `cdevperfbot-0.1.0.jar` from `development/creativeDevtools/build/libs` and
 @@text `members/perfbot/build/libs` (built 2026-11-15 15:38, not installed; `prep_srv.sh` swaps both in). One boot, group A,

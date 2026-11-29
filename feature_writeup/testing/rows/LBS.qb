@@ -7,6 +7,7 @@
 @@date 2026-11-02
 @@jars creativelabels
 @@sources feature_writeup/sticky_notes.md
+@@code development/creativeLabels/src development/creativeLabels/build.gradle kubejs/data/creativelabels
 @@text
 @@text Targets `creativeLabels-1.0.1.jar` (built 2026-11-02, in `development/creativeLabels/build/libs/`, not in `mods/`; prep_srv.sh swaps it in). The probe group `/cltest surface` does not exist yet: write it in `tools/creative_labels_test/server_probe.js` during the run (fake-player `useItemOn` on the north side of each host, like the `place` group; read the face with `FacePaperBlockEntity.face(dir)` and log `inset`, `offX`, `offY`, `labelSize`). Expected numbers: 3.3a tables.
 @@text

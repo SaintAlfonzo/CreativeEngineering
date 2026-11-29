@@ -7,6 +7,7 @@
 @@date 2026-11-04
 @@jars creativedelight
 @@sources feature_writeup/barbeques_delight.md
+@@code development/creativeDelight/members/barbeques development/creativeDelight/src/main/resources/kubejs_startup/barbequesdelight kubejs/data/creativedelight/kubejs/barbequesdelight development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
 @@text
 @@text Needs the Creative Delight jar from `development/creativeDelight/build/libs` and the pack's `item_dict.js` /
 @@text `block_dict.js`: full restart. Group A (superflat).

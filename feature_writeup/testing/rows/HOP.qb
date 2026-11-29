@@ -7,6 +7,7 @@
 @@date 2026-11-14
 @@jars creativedelight powergrid
 @@sources feature_writeup/plan_bugfix_1114.md feature_writeup/hearth_and_harvest.md
+@@code development/creativeDelight/members/hearth development/creativeDelight/src/main kubejs/data/creativedelight/kubejs development/creativeDelight/build.gradle development/creativeBrewing/members/vinery development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/block/VineShearing.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitSheared.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java kubejs/data/creativebrewing/kubejs/vinery development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func
 @@text
 @@text Targets `creativedelight-1.1.0.jar` and `creativebrewing-1.0.0.jar` installed 2026-11-14 23:03 (cd-b), with Ender Crop's
 @@text `endstoneNeedsUnbreaking = false` (config). Hops exist only with Creative Brewing (Vinery). SQ-HH-304 and SQ-HOP-06 need a
@@ -557,6 +558,7 @@ look `remainder 3`; basin slots empty both times; use PASS (or not SUCCESS) and 
 @@date 2026-11-16
 @@jars creativebrewing creativecommon creativedelight
 @@sources feature_writeup/hearth_and_harvest.md development/creativeDelight/members/hearth/src/main/java/com/SaintAlfonzo/creativedelight/hearth/block/HopsVineBlock.java kubejs/data/creativedelight/kubejs/hearthandharvest/tags.js kubejs/data/creativedelight/kubejs/hearthandharvest/machine_tags.js
+@@code development/creativeDelight/members/hearth kubejs/data/creativedelight/kubejs/hearthandharvest development/creativeDelight/src/main/resources/kubejs_startup/hearthandharvest kubejs/assets/creativedelight/kubejs/hearthandharvest development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/client/BreakOverlayClip.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/BreakOverlayClipMixin.java development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
 @@text
 @@text Targets the Creative Delight and Creative Brewing jars installed 2026-11-16 (hops need Brewing). Group A, a fresh superflat;
 @@text `/cdevtest` (Creative Devtools). The vines hang on the south face of an oak log (`north=true`), x 660 to 668, z 520 / 521.
@@ -646,6 +648,7 @@ look the item tag lists the five fertilizers, the block tag the three rugs
 @@date 2026-11-14
 @@jars creativedelight powergrid
 @@sources feature_writeup/plan_bugfix_1114.md feature_writeup/hearth_and_harvest.md
+@@code development/creativeDelight/members/hearth development/creativeDelight/src/main kubejs/data/creativedelight/kubejs development/creativeDelight/build.gradle development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func development/creativeBrewing/build.gradle
 @@prep rm mods/creativebrewing-*.jar
 @@text
 @@text The full pack without `creativebrewing-*.jar` (the boot of SQ-DEP-02): its own section so the `@@prep rm` runs for this row only.

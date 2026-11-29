@@ -7,6 +7,7 @@
 @@date 2026-11-01
 @@jars creativebrewing creativecalendar creativedelight
 @@sources feature_writeup/creative_calendar.md
+@@code development/creativeCalendar kubejs/data/creativecalendar kubejs/generation_scripts/worldgen/crop_seasons.json kubejs/generation_scripts/worldgen/season_types.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeBrewing/members/vinery/src/main/java development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
 @@text
 @@text Run 2026-11-01 (rcs1, [scratch_run_2026-11-01.md](scratch_run_2026-11-01.md) 6): SQ-CAL-01 to -07 PASS; CQ-CAL-08 OPEN.
 @@text Needs `creativecalendar-1.0.0.jar` (`development/creativeCalendar/build/libs/`, `prep_srv.sh` adds it) with the Creative Common,

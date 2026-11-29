@@ -7,6 +7,7 @@
 @@date 2026-10-28
 @@jars creativecompat
 @@sources feature_writeup/wthit_lines.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitSheared.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/resources/waila_plugins.json development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block/SpreadableGrassSlabBlock.java
 @@text
 @@text Jars: Creative Common 1.1.03, `backportedVintage-0.1.6-ce-19.2-08`, `backportedVinery-1.5.5-ce-19.2-05` (all in `mods/`).
 @@text Group A (superflat), daylight (`/time set noon`). Shearing needs a player, so the server checks place the sheared

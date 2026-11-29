@@ -7,6 +7,7 @@
 @@date 2026-11-01
 @@jars creativedelight
 @@sources feature_writeup/vintage_delight.md
+@@code development/creativeDelight/members/vintage/src development/creativeDelight/members/vintage/build.gradle development/creativeDelight/build.gradle kubejs/data/creativedelight/kubejs/vintagedelight development/creativeDelight/src/main/resources/kubejs_startup/vintagedelight kubejs/assets/creativedelight/kubejs/vintagedelight development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_vintagedelight.json kubejs/data/creativedelight/kubejs/creativedelight/crop_tags.js kubejs/data/creativedelight/kubejs/creativedelight/tags.js kubejs/data/creativeloot/kubejs/loot development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
 @@text
 @@text **RERUN (nested jar 2026-11-02):** Vintage `-11` (holds the `-10` Mixed Seeds) is nested in `mods/creativedelight-1.0.0.jar`; nothing to install. SQ-MXS-01 to -03 (VTD-46, VTD-79) run in SQ-CDJ5 Boot 1.
 @@text

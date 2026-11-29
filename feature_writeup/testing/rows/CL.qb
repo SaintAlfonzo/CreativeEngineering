@@ -7,6 +7,7 @@
 @@date 2026-10-27
 @@jars creativecommon creativedelight creativeworldgen
 @@sources feature_writeup/changelog.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/changelog development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java kubejs/assets/creativecommon/changelog kubejs/server_scripts/other/misc_mods.js kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/items/decor_blocks.js development/creativeEngineering/src/main/resources/assets kubejs/data/creativeengineering/kubejs/tags/storageblocktags.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
 @@text
 @@text Creative Common 1.1.03 (19:58 source, in the 20:44 jar). Client only, Round 2 (creative superflat, any world).
 @@text
