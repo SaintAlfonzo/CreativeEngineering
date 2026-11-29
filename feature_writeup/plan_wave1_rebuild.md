@@ -10,8 +10,8 @@ more. Inputs: [page audit](project_pages/page_audit_2026-11-26.md), scratch run 
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=2706ef428466 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 13 open TODO rows (Planned 3, In Progress 1, Testing 9), 0 Complete.
+<!-- generated:status_index begin open_work sha1=e92290f8f58c -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 14 open TODO rows (Planned 3, In Progress 1, Testing 10), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -24,6 +24,7 @@ more. Inputs: [page audit](project_pages/page_audit_2026-11-26.md), scratch run 
 | `creative-compat-publish #26` | Testing | CQ-CMP-41 SQ-CMP-40 | Remove the one-color Nether fog from Creative Compat: [nether_fog] setting, NetherFogColour, pack config line and project page line; every Nether biome keeps its own fog color, through portals too |
 | `creative-compat-publish #27` | Testing | SQ-CMP-43 SQ-CMP-44 SQ-CMP-45 | Standalone features that depend on pack scripts |
 | `creative-compat-publish #28` | Testing |  | Project page corrections from the 2026-11-26 audit |
+| `creative-compat-publish #29` | Testing | S | Salt sources that do not random tick (The Salt's Salt Dust Block, the Hearth and Harvest salt licks) never melted packed ice beside them, and the Salt Dust Block never dissolved in water: added to [melting] extraRandomTickBlocks |
 | `decor-and-framed-blocks #3` | Testing | SQ-NS-01 | Nightstand storage is player access only: remove the Compat item handler so hoppers and pipes cannot use it |
 | `raspberry-pie-publish #36` | Testing |  | Project page corrections and Carrot hearts decision from the 2026-11-26 audit |
 | `raspberry-pie-publish #37` | Testing | CQ-RPS-14 | Drop confirm panel counts the lowered Adjustment entry and shows its icon, marked as lowered (it said 0 foods age out) |
