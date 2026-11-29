@@ -21,6 +21,7 @@ Changes since 1.2.0. Creative jars that need Creative Common now require 1.3.0 o
 - Steady (Fruits Delight) also blocks slipping effects, and pressure plates, tripwires and big dripleaf ignore the holder.
 - Leaf Piercing (Fruits Delight) arrows leave a leaf particle trail.
 - The inventory shows permanent effects in a second column.
+- Fire Resistance is named Fire Immunity, with its potions and arrows. With Fruits Delight, Astringent is named Steady; with Alex's Mobs, Poison Resistance is named Poison Immunity.
 
 ### Chat and privacy
 
@@ -49,6 +50,7 @@ Changes since 1.2.0. Creative jars that need Creative Common now require 1.3.0 o
 ## Fixed
 
 - Client crash at window creation with about 420 or more mods.
+- The potions of 12 vanilla effects (Resistance, Health Boost, Absorption, Glowing, Saturation, Wither, Levitation, Mining Fatigue, Hunger, Nausea, Blindness, Darkness) had no names without the Creative Engineering pack.
 - Several recipe helpers did not mark an edited recipe as changed.
 - Mods whose data namespace differs from their mod id were treated as not installed by the dictionaries and tag scripts.
 
