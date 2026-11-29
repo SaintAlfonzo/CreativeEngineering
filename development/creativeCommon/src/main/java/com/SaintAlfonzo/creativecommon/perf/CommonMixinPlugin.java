@@ -62,6 +62,11 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			Map.entry("KubeJSServerScriptsNamespacesMixin", List.of("kubejs")),
 			Map.entry("KubeJSStartupJarScriptsMixin", List.of("kubejs")),
 			Map.entry("KubeJSVirtualDataPackListMixin", List.of("kubejs")),
+			// T5 loading hooks (perf.md 3.9)
+			Map.entry("KubeJSScriptLoadPerfMixin", List.of("kubejs")),
+			Map.entry("JeiLoggedTimerPerfMixin", List.of("jei")),
+			Map.entry("JeiPluginCallerPerfMixin", List.of("jei")),
+			Map.entry("JeiPrefixInfoPerfMixin", List.of("jei")),
 			Map.entry("ArmorTrimsLargeItemListsMixin", List.of("armor_trims")),
 			Map.entry("WorldEditSkipStateIdInitMixin", List.of("worldedit")),
 			Map.entry("WorldEditBlockStateIdAccessMixin", List.of("worldedit")),
@@ -83,6 +88,7 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 	 */
 	private static final Map<String, String> MOD_RANGE = Map.ofEntries(
 			Map.entry("kubejs", "[1902.6.2-build.73,1902.7)"),
+			Map.entry("jei", "[11.8.1.1034,11.9)"),
 			Map.entry("immersive_weathering", "[1.19.2-1.2.10,1.19.2-1.3)"),
 			Map.entry("armor_trims", "[1.3.3,1.4)"),
 			Map.entry("worldedit", "[7.2.12,7.3)"),

@@ -298,7 +298,7 @@ Closes the blind spots of sampling (section 4) with measured times. Creative Com
    (a deep event outside a deep window), **hook not applied or never ran**, or recorded outside the window. It then shows
    the sampled stand-in: the matching tick phase, frame matches (`pathfinder.*`, `ai.goal.*`, `lighting.*`), the Forge
    handler table, `minecraft.ChunkGeneration` and the worldgen threads, or the render thread's mods.
-5. **Loading** (coarse T5): stages from the log (mod loading, resource reload, title screen, world datapacks,
+5. **Loading**: the measured T5 tables (3.9) when the recording has them, then the coarse timeline: stages from the log (mod loading, resource reload, title screen, world datapacks,
    integrated server start, spawn area, server ready, player joined, JEI start, JEI ingredient filter, JEI done) plus the
    JVM start time and the first tick from the recording; per stage the longest log timings (`... took N s`) and the
    sampled mods per thread; spans (start to title, world opened to join, server start to join, JEI). The log is found
@@ -328,7 +328,7 @@ working folder is this instance (pids only), attaches as soon as `jcmd` answers 
 `ce` with `ce-server.jfc`, the given `maxage`, `maxsize=1g` and `dumponexit=true,filename=perf/recordings/sp-<time>[-tag]-exit.jfr`,
 writes the run-conditions sidecar `<name>.cond.json` (`tools/perf/run_conditions.py`: render and simulation distance,
 RAM and swap, other game JVMs by pid) and again after the exit, then builds both reports. Mod construction before
-the attach is not covered; `sp.sh launch-args` (T5) records from launch.
+the attach is not covered; `sp.sh launch-args` (3.9) records from launch.
 
 Checked on the 2026-11-28 baseline (`sp-20261128-234030-exit.jfr`): single ticks median 48.3 ms (100-tick average
 49.3), command functions 10.3% +/- 0.5, Room For Two 3.6% (drill-down: `getExpandedSleepingBox` -> `isSleeping` ->
@@ -424,6 +424,73 @@ Tests:
 - [ ] **PF-28 Deep level live:** `/cdevperf deep 60`, the window and cost in the report, the deep tables (SQ-PF-15).
 - [ ] **PF-29 Normal-level cost A/B:** within run-to-run noise (SQ-PF-16).
 
+### 3.9 Loading events and recording from launch (2026-11-29, T5 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #18`)
+
+Measured times for loading, which 3.7's Loading section only had from log lines and samples. Code in Creative Common
+`perf/` (`PerfLoadEvents` the events, `PerfLoad` the logic, `PerfLoadStages` the stage marks on both sides) and
+`client/PerfLoadClient` (client marks), eight mixins (all `require = 0`; KubeJS and JEI ones gated in
+`CommonMixinPlugin`, JEI `[11.8.1.1034,11.9)`). The events are on in `ce-server.jfc` (threshold 0); loading is rare
+work, so every call is timed, except the JEI filter parts (below). The hooks ask JFR on each call whether their event is
+on (`EventType.isEnabled`, a field read), because loading runs before the first server tick where 3.6 and 3.8 refresh
+their flags.
+
+| Event | Hook (SRG) | What it records |
+|---|---|---|
+| `LoadStage` | Common's constructor, `FMLCommonSetupEvent`, `FMLLoadCompleteEvent`, `ServerAboutToStartEvent`, `ServerStartingEvent`, `ServerStartedEvent`, the first `PlayerLoggedInEvent`, `ServerStoppedEvent`; client: `FMLClientSetupEvent`, the first `TitleScreen` init, `ClientPlayerNetworkEvent.LoggingIn`, the first client tick after it with a player and no screen | stage, time since JVM start, world number, side. Stages: mods constructing (a point inside it: mods construct in parallel), common setup, client setup, mods loaded, title screen, world open, server starting, server started, first player joined (server), join, ready (client: after the level screen and JEI's start; dedicated server: server started), world closed |
+| `ReloadListener` | `SimpleReloadInstance.<init>` around `StateFactory#create` (m_10863_): the listener's background and game-thread executors wrapped (as vanilla's `ProfiledReloadInstance` does; the listener itself is not replaced) | per listener of each reload when it is done: name, class, kind (`resource packs` when a listener is a client class, else `data packs`), prepare CPU time and tasks (worker threads, overlapping other listeners), apply time and tasks (game thread), the reload's time from start to done as the duration |
+| `ScriptLoad` | KubeJS `ScriptFile#load` | script type, pack, file, time to evaluate the file (its event handlers run later and are 3.6's `KubeJSHandler`) |
+| `SavedDataRead` | `DimensionDataStorage#readTagFromDisk` (m_78158_) | per saved-data file: id, read and parse time, data fixer time with the vanilla DataFixerUpper part apart, data versions, and the mixins that hook the data fixer |
+| `DataFixStats` | callers of `NbtUtils#update` (m_129213_, m_129218_): saved data, `ChunkStorage#upgradeChunkTag` (m_188288_), `EntityStorage#upgradeChunkTag` (m_156572_), `PlayerDataStorage#load` (m_78435_), `StructureTemplateManager#readStructure` (m_230404_), `StructureCheck#tryLoadFromStorage` (m_226733_); the vanilla part around `DataFixer#update` inside m_129218_ | per fix type, written at every stage and once a second while the server ticks: calls, calls on older data, time, vanilla time, longest, fixers |
+| `JeiStage` | JEI `LoggedTimer#start`/`stop` (both copies, `mezz.jei.core.util` and `mezz.jei.common.util`); `PluginCaller#callOnPlugins` (the per-plugin function wrapped) | JEI's start steps (Starting JEI, Building ingredient list, Building ingredient filter, Building runtime, Building recipe registry, Rebuilding ingredient filter) and each plugin's part of a plugin step with its uid |
+| `JeiFilterPart` | JEI `PrefixInfo#getStrings` while "Building ingredient filter" runs, on that thread only | per search prefix (name, `@` mod name, `#` tooltip, `$` tag, `^` color, `&` resource id): calls, strings made, time, longest; the rest of the filter step is the search tree |
+
+- **Data fixer from the caller side.** Steam 'n' Rails hooks `NbtUtils.update` at RETURN and cancels with its own
+  result, which skips any RETURN inject applied after it, so the time is taken around the call in each caller (a
+  pass-through `@ModifyArg` on the fix type starts it, an inject after the call stops it). Fixers are named from the
+  `@MixinMerged` annotations on `NbtUtils` methods with a `DataFixer` or `DataFixTypes` parameter (our own left out);
+  the report maps each mixin class to its mod. The time minus the vanilla part is what the hooks cost.
+- **JEI filter parts on a slow clock.** About 200,000 `getStrings` calls per build: with the HPET clock (3.8) one call
+  in 4 is timed per prefix (a shared counter would time the same prefixes every time, as JEI calls them in a fixed
+  order) and the time is scaled up; `timed` says how many.
+- **`/cdevperf status`** lists the seven events under "recorded" with a `loading:` label, and the loading hooks under
+  "not run yet" until they ran (the JEI ones never run on a dedicated server).
+- **Recording from launch: `tools/perf/sp.sh launch-args`** prints the Java argument
+  `-XX:FlightRecorderOptions=stackdepth=256 -XX:StartFlightRecording=name=ce,settings=<instance>/server/perf/ce-server.jfc,disk=true,maxsize=1g,dumponexit=true,filename=<instance>/perf/recordings/sp-launch-exit.jfr`
+  and where it goes (ATLauncher: the instance's Settings, Java/Minecraft tab, Java Arguments; added by hand, the tool
+  never edits the launcher's files). `launch-args off` prints it again to take out, `launch-args check` reads whether
+  `instance.json` has it (yes or no only). The recording is named `ce`, so `dump`, `deep` and `stop` work as usual; do
+  not also run `wait`. It keeps up to 1 GB, so the loading part goes after a few hours of play. Java 17 does not expand
+  `%t` in the file name, so every launch writes `sp-launch-exit.jfr`; `sp.sh report` renames it to
+  `sp-<time>-launch-exit.jfr` first. Dedicated servers already record from launch (3.2); the loading events are in a
+  dump taken within 30 minutes of the start.
+- **Report** (Loading section of 3.7): with T5 events, first **measured spans** (JVM start to title screen, world open to
+  join, join to ready, world open to ready), the **stage table** (stage, side, world, start since JVM start, length to
+  the next mark, the biggest measured items inside, sampled mods; a "JVM start" row covers launcher and mod discovery
+  before the first mark), then **Reload listeners** (per reload: listeners, time to done, prepare and apply in all;
+  the 15 biggest listeners with their mod), **KubeJS script files** (per type and the biggest files), **Saved-data
+  files** (reads, read and parse, fixer, vanilla and hook seconds, the fixer mixins with their mod; ids grouped with
+  numbers as `#`), **Data fixes by type**, **JEI steps**, **JEI plugins** and **JEI ingredient filter parts** (share of
+  the filter step). The log timeline of 3.7 follows as "From the log (coarse)", and stays the whole section when the
+  events are missing (the reason line says why; "recording started N s after JVM start" when it was attached late, "JEI
+  runs on clients only" on a dedicated server). **Top causes: loading** takes the measured stages (instead of the log
+  stages), the measured items over 1 s and the log timings JEI's own events do not cover.
+- **Not built (deferred):** per-mod construction times (FML constructs mods in parallel inside ModLauncher, before any
+  mixin can apply; samples from launch show them); the time of KubeJS `ServerEvents.tags` and recipe handlers during a
+  reload (3.6's handler totals refresh on server ticks, so the first load reaches only the slow-call event); a reload
+  listener's wait inside the preparation barrier.
+
+Tests:
+
+- [x] **PF-30 Loading hooks headless:** `tools/test_perf_hooks.sh` runs `PerfLoadTest` (in `check_all.py`): once-only
+  stages and world numbers, reload executors timed per listener and written when the reload is done, a script event, a
+  saved-data read with fixer time split into vanilla and hooks and the Rails mixin named from `@MixinMerged` (a class
+  built with ASM), data fix totals per type, JEI steps, plugins and filter parts with the per-prefix stride, everything
+  passed through with recording off (a data fix hook pair about 11 ns). `tools/test_perf_report.sh` covers the report
+  side (stage table, spans, saved data with the fixer's mod, data fixes, JEI parts, the loading causes) (2026-11-29).
+- [ ] **PF-31 Server boot capture:** a dump after boot has the measured Loading section (SQ-PF-17).
+- [ ] **PF-32 Client from launch:** `sp.sh launch-args`, the whole timeline from JVM start to ready, JEI plugins and
+  filter parts (CQ-PF-05).
+
 ## 4. Limits and decisions
 
 **Blind spots of sampling, and what patches them (3.6, Creative Common 1.1.03 on):**
@@ -485,6 +552,10 @@ Tests:
   `LevelEntityGoalScopePerfMixin`; [../server/perf/ce-deep.jfc](../server/perf/ce-deep.jfc); `/cdevperf deep` in
   Creative Devtools `perf/PerfCommand`; tests [../tools/test_perf_hooks.sh](../tools/test_perf_hooks.sh)
   ([../tools/perf_hooks_test/](../tools/perf_hooks_test/))
+- Loading events (3.9): Creative Common `perf/` (`PerfLoadEvents`, `PerfLoad`, `PerfLoadStages`), `client/PerfLoadClient`
+  and the mixins `ReloadListenerPerfMixin`, `SavedDataReadPerfMixin`, `DataFixCallerPerfMixin`, `DataFixVanillaPerfMixin`,
+  `KubeJSScriptLoadPerfMixin`, `JeiLoggedTimerPerfMixin`, `JeiPluginCallerPerfMixin`, `JeiPrefixInfoPerfMixin`;
+  `sp.sh launch-args`; tests `PerfLoadTest` in [../tools/perf_hooks_test/](../tools/perf_hooks_test/)
 - Untracked output: `perf/recordings/`, `perf/parsed/`, `perf/reports/`, `perf/incoming/`, `perf/.cache/`, `perf/sessions/`
 
 ## 6. Offline checks (done 2026-09-28, scratch server from `deploy/latest`, 338 jars)

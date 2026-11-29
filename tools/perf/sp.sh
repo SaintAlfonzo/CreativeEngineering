@@ -7,6 +7,8 @@
 #   tools/perf/sp.sh report [file.jfr]   rebuild a report (default: newest perf/recordings/sp-*.jfr)
 #   tools/perf/sp.sh stop                stop recording
 #   tools/perf/sp.sh deep [60] | off     deep level of the pack's tick hooks for N seconds (perf.md 3.8); dump after it
+#   tools/perf/sp.sh launch-args [off|check]  print the Java argument that records from launch (perf.md 3.9), or how
+#                                        to take it out again; check says whether the instance has it now
 # Reports: perf/reports/<name>.md (feature_writeup/perf.md 3.7) and .html. Only PIDs are ever printed or read: a
 # client's java command line holds its login token.
 cd "$(dirname "$0")/../.." || exit 1
@@ -14,7 +16,19 @@ DIR=$(pwd -P)
 CMD=$1
 shift
 
+# A recording from launch (launch-args) is always written to the same file; give it its own name before reporting, so
+# the next launch does not overwrite it.
+LAUNCH_OUT=perf/recordings/sp-launch-exit.jfr
+keep_launch() {
+    if [ -s "$LAUNCH_OUT" ]; then
+        NEW="perf/recordings/sp-$(date -r "$LAUNCH_OUT" +%Y%m%d-%H%M%S)-launch-exit.jfr"
+        mv "$LAUNCH_OUT" "$NEW"
+        echo "Launch recording kept as $NEW"
+    fi
+}
+
 report() {
+    [ -z "$1" ] && keep_launch
     REC=${1:-$(ls -t perf/recordings/sp-*.jfr 2>/dev/null | head -n 1)}
     if [ -z "$REC" ] || [ ! -f "$REC" ]; then
         echo "No recording found${1:+ at $1}. Run: tools/perf/sp.sh dump"
@@ -25,6 +39,42 @@ report() {
 
 if [ "$CMD" = report ]; then
     report "$1"
+    exit
+fi
+
+if [ "$CMD" = launch-args ]; then
+    # Records from JVM start, so mod construction, the first resource reload and everything after it are covered
+    # (feature_writeup/perf.md 3.9). The argument goes into the launcher's Java arguments for this instance; this tool
+    # never edits the launcher's files, it only prints the step and reads whether the argument is there.
+    mkdir -p perf/recordings
+    ARGS="-XX:FlightRecorderOptions=stackdepth=256 -XX:StartFlightRecording=name=ce,settings=$DIR/server/perf/ce-server.jfc,disk=true,maxsize=1g,dumponexit=true,filename=$DIR/$LAUNCH_OUT"
+    has_args() {
+        python3 -c 'import json,sys; a=(json.load(open(sys.argv[1])).get("launcher") or {}).get("javaArguments") or ""; print("yes" if "StartFlightRecording" in a else "no")' instance.json 2>/dev/null || echo "unknown"
+    }
+    case "$1" in
+        off)
+            echo "Take this out of the instance's Java arguments again (ATLauncher: the instance's Settings, Java/Minecraft"
+            echo "tab, Java Arguments), then restart the game:"
+            echo
+            echo "  $ARGS"
+            echo
+            echo "In the instance now: $(has_args)"
+            ;;
+        check)
+            echo "Recording from launch set in the instance: $(has_args)"
+            ;;
+        *)
+            echo "Add this to the instance's Java arguments (ATLauncher: the instance's Settings, Java/Minecraft tab,"
+            echo "Java Arguments; keep what is there and add it at the end), then start the game:"
+            echo
+            echo "  $ARGS"
+            echo
+            echo "It records as 'ce' from JVM start (dump, deep and stop work as usual; do not also run wait), keeps up to 1 GB"
+            echo "(the oldest part goes first, after a few hours of play), and writes $LAUNCH_OUT when the game exits."
+            echo "Then: tools/perf/sp.sh report (renames it to sp-<time>-launch-exit.jfr first). Remove it again with:"
+            echo "tools/perf/sp.sh launch-args off. In the instance now: $(has_args)"
+            ;;
+    esac
     exit
 fi
 
@@ -151,7 +201,7 @@ case "$CMD" in
             echo "Deep level on for ${SECS} s (the hooks switch within a second). Then: tools/perf/sp.sh dump"
         ;;
     *)
-        sed -n '2,11p' "$0"
+        sed -n '2,13p' "$0"
         exit 1
         ;;
 esac

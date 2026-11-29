@@ -233,6 +233,86 @@ def test_report_t2(tmp):
 		  'present and missing events side by side')
 
 
+def test_report_t5(tmp):
+	"""T5 loading events (perf.md 3.9): measured stage timeline, reload listeners, scripts, saved data with the fixer named,
+	data fixes, JEI steps, plugins and filter parts, measured items in the loading causes."""
+	tmp = os.path.join(tmp, 't5')
+	os.makedirs(tmp)
+	parsed, log = synthetic(tmp)
+	t0 = int(time.mktime((2026, 11, 28, 23, 40, 20, 0, 0, -1)) * 1000)
+	jvm = t0 - 3000
+	ev = []
+
+	def stage(name, at, side='client', world=0):
+		ev.append({'type': 'creativecommon.LoadStage', 't': at, 'dur': 0, 'stage': name, 'sinceJvmStart': float(at - jvm),
+				   'world': world, 'side': side})
+	stage('mods constructing', jvm + 4000)
+	stage('common setup', jvm + 9000)
+	stage('mods loaded', jvm + 20000)
+	stage('title screen', jvm + 40000)
+	stage('world open', jvm + 50000, world=1)
+	stage('server started', jvm + 56000, world=1)
+	stage('join', jvm + 58000, world=1)
+	stage('ready', jvm + 75000, world=1)
+	ev.append({'type': 'creativecommon.ReloadListener', 't': jvm + 21000, 'dur': 15000.0, 'reload': 1, 'kind': 'resource packs',
+			   'listener': 'ModelManager', 'listenerClass': 'net.minecraft.client.resources.model.ModelManager',
+			   'prepare': 9000.0, 'prepareTasks': 3, 'apply': 2500.0, 'applyTasks': 1, 'listeners': 2})
+	ev.append({'type': 'creativecommon.ReloadListener', 't': jvm + 21000, 'dur': 15000.0, 'reload': 1, 'kind': 'resource packs',
+			   'listener': 'Brain textures', 'listenerClass': 'com.example.modx.Brain',
+			   'prepare': 300.0, 'prepareTasks': 1, 'apply': 10.0, 'applyTasks': 1, 'listeners': 2})
+	ev.append({'type': 'creativecommon.ScriptLoad', 't': jvm + 50500, 'dur': 0, 'scriptType': 'server', 'pack': 'kubejs',
+			   'file': 'server_scripts/recipes.js', 'time': 1800.0, 'failed': False})
+	for k in range(1761):
+		ev.append({'type': 'creativecommon.SavedDataRead', 't': jvm + 51000 + k, 'dur': 0, 'id': 'ip_reservoirs/r_%d_%d' % (k, -k),
+				   'readTime': 1.0, 'fixTime': 18.0, 'vanillaFixTime': 0.5, 'fromVersion': 1343, 'toVersion': 3120,
+				   'fixers': 'com.railwayteam.railways.mixin.NbtUtilsMixin'})
+	ev.append({'type': 'creativecommon.DataFixStats', 't': jvm + 56000, 'dur': 0, 'fixType': 'SAVED_DATA', 'calls': 1761,
+			   'upgraded': 1761, 'time': 31698.0, 'vanillaTime': 880.0, 'longest': 40.0, 'fixers': 'x'})
+	ev.append({'type': 'creativecommon.DataFixStats', 't': jvm + 56000, 'dur': 0, 'fixType': 'CHUNK', 'calls': 400,
+			   'upgraded': 0, 'time': 1200.0, 'vanillaTime': 100.0, 'longest': 9.0, 'fixers': 'x'})
+	ev.append({'type': 'creativecommon.JeiStage', 't': jvm + 59000, 'dur': 0, 'stage': 'Registering recipes',
+			   'plugin': 'modx:jei_plugin', 'time': 2600.0})
+	ev.append({'type': 'creativecommon.JeiStage', 't': jvm + 62000, 'dur': 0, 'stage': 'Building ingredient filter', 'plugin': '',
+			   'time': 12000.0})
+	ev.append({'type': 'creativecommon.JeiStage', 't': jvm + 58500, 'dur': 0, 'stage': 'Starting JEI', 'plugin': '', 'time': 16000.0})
+	for pre, part, ms in (('#', 'tooltip', 6600.0), ('^', 'color', 3500.0), ('', 'name (no prefix)', 400.0)):
+		ev.append({'type': 'creativecommon.JeiFilterPart', 't': jvm + 74000, 'dur': 0, 'prefix': pre, 'part': part, 'calls': 30000,
+				   'timed': 7500, 'strings': 90000, 'time': ms, 'longest': 4.0})
+	with open(os.path.join(parsed, 'events.jsonl'), 'a') as fh:
+		for e in ev:
+			fh.write(json.dumps(e) + '\n')
+	with open(os.path.join(parsed, 'types.tsv'), 'w') as fh:
+		for n in ['ServerTick', 'LevelTick', 'SlowEntityTick', 'EntityTypeTicks'] + report_md.SCOPES[-1][3]:
+			fh.write('creativecommon.%s\t1\n' % n)
+	idx = {'classes': {'com.example.modx.Brain': 'modx', 'com.railwayteam.railways.mixin.NbtUtilsMixin': 'railways'},
+		   'mixins': {}, 'overwrites': {}, 'key': [['modx.jar', 1]]}
+	args = types.SimpleNamespace(recording=os.path.join(tmp, 'test.jfr'), include_startup=False, skip=0, last=0,
+								 mods=tmp, slow_tick=100.0, stacks=[], log=log, md_out=os.path.join(tmp, 't5.md'))
+	at = pr.Attributor(idx, {})
+	keep = {}
+	data = pr.analyze(parsed, idx, {}, args, at, keep)
+	md = report_md.render(parsed, data, at, keep['stacks'], keep['events'], args)
+	with open(args.md_out, 'w') as fh:
+		fh.write(md)
+	load = md.split('## Loading')[1].split('\n## ')[0]
+	check('| mods loaded | client | 0 | 20.0 | 20.0 | reload resource packs: ModelManager 11.5 s' in load,
+		  'timeline: a stage with its biggest measured item')
+	check('| world open | client | 1 | 50.0 | 6.0 |' in load and 'saved data (1761 files) 33.5 s' in load,
+		  'timeline: world open holds the saved-data reads')
+	check('world open to join 8.0 s; join to ready 17.0 s' in load, 'measured spans')
+	check('Hooks on the data fixer (mixins on `NbtUtils.update`): com.railwayteam.railways.mixin.NbtUtilsMixin (railways)' in load
+		  and '| ip_reservoirs/r_#_# | 1761 |' in load and '1343 -> 3120' in load, 'saved data: grouped ids, fixer named with its mod')
+	check('| CHUNK | 400 | 0 |' in load, 'data fixes by type')
+	check('| Registering recipes | modx:jei_plugin | 2.60 |' in load and '| tooltip | # | 30000 | 25% |' in load
+		  and '55%' in load, 'JEI plugins and filter parts with the share of the filter step')
+	check('| server | kubejs | server_scripts/recipes.js | 1 | 1.80 |' in load, 'KubeJS script files')
+	check('### From the log (coarse)' in load, 'the log timeline stays below the measured one')
+	causes = md.split('## Top causes: loading')[1].split('\n## ')[0]
+	check('saved-data reads (1761 files' in causes and 'JEI filter part: tooltip' in causes and 'measured stage' in causes
+		  and 'log stage' not in causes, 'loading causes: measured items, measured stages replace the log stages')
+	check('Measured data missing' not in load, 'no missing note when every T5 event is there')
+
+
 JAVA_SRC = 'public class Spin { public static void main(String[] a) throws Exception { long x = 0; ' \
 		   'long end = System.currentTimeMillis() + 1500; while (System.currentTimeMillis() < end) x += a.length; ' \
 		   'System.out.println(x > -1 ? "" : "x"); } }\n'
@@ -272,6 +352,7 @@ def main():
 	try:
 		test_report(tmp)
 		test_report_t2(tmp)
+		test_report_t5(tmp)
 		test_parse(tmp)
 	finally:
 		shutil.rmtree(tmp, ignore_errors=True)

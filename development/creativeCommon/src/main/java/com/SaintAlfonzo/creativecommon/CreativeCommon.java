@@ -60,6 +60,8 @@ public class CreativeCommon
 	public CreativeCommon() {
 		IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 		modEventBus.addListener(this::commonSetup);
+		// T5 loading stage marks (perf.md 3.9); first, so "mods constructing" is as early as this mod gets
+		com.SaintAlfonzo.creativecommon.perf.PerfLoadStages.init(modEventBus);
 		// [creativecommon] builds: the stamp of every own jar (plan_process_overhaul.md P1.2)
 		com.SaintAlfonzo.creativecommon.util.BuildStamps.log();
 
@@ -215,6 +217,7 @@ public class CreativeCommon
 			// the oven screen: Creative Delight.
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.trader.client.TradeSyncClient.class);
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.client.PermanentEffectsEvents.class);
+			com.SaintAlfonzo.creativecommon.client.PerfLoadClient.register();
 		}
 
 		// Stepstool key, tier shield item properties: Creative Equipment.

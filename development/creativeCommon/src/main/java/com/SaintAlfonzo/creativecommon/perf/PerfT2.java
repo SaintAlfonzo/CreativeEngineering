@@ -63,10 +63,15 @@ public final class PerfT2 {
 
 	public static final int HOOK_RANDOM_TICK = 1, HOOK_FLUID_TICK = 2, HOOK_CHUNK_TICK = 4, HOOK_SPAWN = 8,
 			HOOK_CUSTOM_SPAWN = 16, HOOK_FUNCTION = 32, HOOK_FUNCTION_LINE = 64, HOOK_COMMAND_BLOCK = 128,
-			HOOK_SCHEDULED = 256, HOOK_NEIGHBOR = 512, HOOK_PATHFIND = 1024, HOOK_GOAL = 2048, HOOK_LISTENERS = 4096;
+			HOOK_SCHEDULED = 256, HOOK_NEIGHBOR = 512, HOOK_PATHFIND = 1024, HOOK_GOAL = 2048, HOOK_LISTENERS = 4096,
+			// T5 loading hooks (PerfLoad, perf.md 3.9)
+			HOOK_RELOAD = 8192, HOOK_SCRIPT = 16384, HOOK_SAVED = 32768, HOOK_DATAFIX = 65536, HOOK_JEI_TIMER = 131072,
+			HOOK_JEI_PLUGIN = 262144, HOOK_JEI_PART = 524288;
 	private static final String[] HOOK_NAMES = {"random tick", "fluid random tick", "chunk tick (weather)", "natural spawning",
 			"custom spawners", "datapack functions", "function lines", "command blocks", "scheduled ticks", "neighbor updates",
-			"pathfinding", "AI goals", "event listeners"};
+			"pathfinding", "AI goals", "event listeners", "loading: reload listeners", "loading: KubeJS script files",
+			"loading: saved-data reads", "loading: data fixer", "loading: JEI steps (client)", "loading: JEI plugins (client)",
+			"loading: JEI ingredient filter parts (client)"};
 	private static volatile int hooksSeen;
 
 	private static final Map<String, Class<? extends Event>> CLASSES = new LinkedHashMap<>();
@@ -91,6 +96,14 @@ public final class PerfT2 {
 		CLASSES.put("deep: slow listeners", ListenerSlow.class);
 		CLASSES.put("deep: AI goals", GoalStats.class);
 		CLASSES.put("deep: slow path searches", PathSlow.class);
+		// T5 loading events (PerfLoad reads their switches itself; listed here for /cdevperf status)
+		CLASSES.put("loading: stages", PerfLoadEvents.LoadStage.class);
+		CLASSES.put("loading: reload listeners", PerfLoadEvents.ReloadListener.class);
+		CLASSES.put("loading: KubeJS script files", PerfLoadEvents.ScriptLoad.class);
+		CLASSES.put("loading: saved-data reads", PerfLoadEvents.SavedDataRead.class);
+		CLASSES.put("loading: data fixes", PerfLoadEvents.DataFixStats.class);
+		CLASSES.put("loading: JEI steps and plugins", PerfLoadEvents.JeiStage.class);
+		CLASSES.put("loading: JEI ingredient filter parts", PerfLoadEvents.JeiFilterPart.class);
 		TYPES = new EventType[CLASSES.size()];
 		int i = 0;
 		for (Map.Entry<String, Class<? extends Event>> e : CLASSES.entrySet()) {
@@ -106,7 +119,7 @@ public final class PerfT2 {
 
 	/**
 	 * Cost of one System.nanoTime() pair, measured at class load. It differs a lot between machines: about 2.4 us with
-	 * the HPET clock source (the dev machine, 2026-11-29), tens of nanoseconds with TSC. Timing every random tick,
+	 * the HPET clock source (the dev machine), tens of nanoseconds with TSC. Timing every random tick,
 	 * neighbor update or listener call with a slow clock would cost milliseconds per tick, so each high-frequency hook
 	 * kind times at most {@link #BUDGET_NANOS} of clock reads per tick: once a second its stride (time one call in
 	 * 2^k) is set from the last second's calls. Every call is still counted, times are scaled up to all calls, and the
@@ -220,6 +233,7 @@ public final class PerfT2 {
 		PerfFunctions.flush();
 		PerfAi.flush();
 		PerfListeners.flush();
+		PerfLoad.flushFixes(); // chunk and player data fixes while the server runs
 		boolean wasDeep = deep;
 		refresh();
 		strides();

@@ -1118,6 +1118,14 @@
     <event name="creativecommon.PathfindStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
     <event name="creativecommon.PerfLevel"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
     <event name="creativecommon.RunConditions"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <!-- loading (T5, perf.md 3.9): rare events, every one kept -->
+    <event name="creativecommon.LoadStage"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.ReloadListener"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.ScriptLoad"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.SavedDataRead"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.DataFixStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.JeiStage"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.JeiFilterPart"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
     <!-- deep level (T2): off here, switched on for a window by ce-deep.jfc (tools/perf/sp.sh deep, /cdevperf deep) -->
     <event name="creativecommon.RandomTickSlow"><setting name="enabled">false</setting></event>
     <event name="creativecommon.SpawnAttempt"><setting name="enabled">false</setting></event>

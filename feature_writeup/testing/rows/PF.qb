@@ -421,3 +421,36 @@ look rows/SQ-PF-15.shell.txt: the deep window and cost in Run conditions, the De
 @pass The two means differ by less than the run-to-run noise of two runs with the same settings; the hook timer line names the clock cost and the strides
 @fails Depends on: SQ-PF-14
 @draft two boots with a jfc edit between them and a third for the noise, timed from the recordings; a runner script, not one batch (like SQ-PF-04)
+
+@@section 6
+@@title Loading events, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) 3b T5, [perf.md](../perf.md) 3.9, TODO `performance-and-server #18`)
+@@date 2026-11-29
+@@jars creativecommon creativedevtools
+@@sources development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfLoad.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfLoadEvents.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfLoadStages.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/PerfLoadClient.java development/creativeCommon/src/main/resources/creativecommon.mixins.json server/perf/ce-server.jfc tools/perf/report_md.py tools/perf/sp.sh
+@@text
+@@text Needs the held Creative Common build with the T5 hooks (`jar_archive/perf_hold/`, owner R12). The scratch server records
+@@text from launch already (`scratch_server.sh setup`); the client row needs the launch argument from `tools/perf/sp.sh launch-args`.
+@@text Grep `latest.log` for mixin warnings naming ReloadListenerPerfMixin, SavedDataReadPerfMixin, DataFixCallerPerfMixin,
+@@text DataFixVanillaPerfMixin, KubeJSScriptLoadPerfMixin or the three Jei*PerfMixin first.
+@@text
+@@table
+## SQ-PF-17 | Server boot capture: the Loading section from the pack's loading events
+@group C
+@commands Fresh boot of the scratch server (recording from launch), on a world with saved-data files (Immersive Petroleum reservoirs from a first boot are enough); after "Done": `/cdevperf status`, `/cdevperf dump t5boot`, `perf_report.py` on it (PF-31)
+@pass status "recorded:" names the seven loading events; the `.md` Loading section has the measured stage table with mods constructing, common setup, mods loaded, world open, server starting, server started and ready, side "dedicated server"; a Reload listeners table for "data packs" with recipe and tag listeners; KubeJS script files for startup and server; a Saved-data files line with read, fixer, vanilla and hook seconds and a fixer named (Steam 'n' Rails while its fixer runs, else "none"); Data fixes by type; "JEI runs on clients only" for the JEI events; Top causes: loading lists measured rows
+@fails no measured table: the events are missing (the reason line says which: old jar, off in the .jfc, hook not applied); "Saved-data files" missing with reservoirs present: SavedDataReadPerfMixin did not apply (m_78158_); a fix time of 0 everywhere: DataFixCallerPerfMixin did not apply
+@draft the runner checks the qrun steps on the first run (the dump window holds the boot only if dumped within 30 minutes of start)
+bootreject Mixin apply failed.*(?i:perf)
+> cdevperf status
+expect recorded: .*loading: saved-data reads
+> cdevperf dump t5boot
+waitlog \[cdevperf\] recording saved to 300
+capture PFT5 recording saved to (\S+)
+shell python3 -I $INST/tools/perf/perf_report.py {PFT5} > ../pf17_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf17_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## Top causes: loading/,/^## Slow ticks/p;/^## Loading/,/^## Threads/p' "$r"
+look rows/SQ-PF-17.shell.txt: the measured stage table, reload listeners, scripts, saved data with the fixer line, data fixes, the JEI client-only note
+## CQ-PF-05 | Client capture from launch: `sp.sh launch-args`, the whole loading timeline
+@group client SP
+@commands `tools/perf/sp.sh launch-args`, add the printed argument to the instance's Java arguments in the launcher, start the game, open a single-player world, wait 60 s after the join, quit; `tools/perf/sp.sh report`; then `tools/perf/sp.sh launch-args off`, take the argument out and check `launch-args check` says "no" (PF-30, PF-32)
+@pass `perf/recordings/sp-<time>-launch-exit.jfr` exists after the report (renamed from `sp-launch-exit.jfr`); the `.md` Loading section's measured stage table runs from "JVM start" through mods constructing, common setup, client setup, mods loaded, title screen, world open, server started, join and ready; Reload listeners has a "resource packs" reload with the model and texture listeners and a "data packs" reload for the world; JEI steps name Starting JEI and Building ingredient filter with seconds close to the log's "took" lines; JEI plugins lists plugin uids; JEI ingredient filter parts has tooltip and color rows with a share of the filter step; Top causes: loading lists measured rows; no line of the `.md` holds the login token or the player name
+@fails no recording file after the exit: the argument was not saved in the launcher or the JVM was killed; only the log timeline: the T5 events are missing (the reason line says which); filter parts missing with JEI steps present: JeiPrefixInfoPerfMixin did not apply or JEI's low-memory search is on
+@draft needs the owner's launcher (the argument goes into the instance's Java arguments by hand); the next runner writes the steps

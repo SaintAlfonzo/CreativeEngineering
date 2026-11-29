@@ -22,7 +22,8 @@ import time
 import perf_report as pr
 
 # key, title, plan row, normal-level events, deep-level events. Names without the 'creativecommon.' prefix.
-# T2's events are built (perf.md 3.8); T3 to T5 are the planned names, the row that builds the hooks keeps or renames them.
+# T2's (perf.md 3.8) and T5's (3.9) events are built; T3 and T4 are the planned names, the row that builds the hooks keeps
+# or renames them.
 SCOPES = [
 	('entities', 'Entities', 'built', ['EntityTypeTicks', 'SlowEntityTick'], []),
 	('block_entities', 'Block entities', 'built', ['BlockEntityTypeTicks', 'SlowBlockEntityTick'], []),
@@ -40,7 +41,8 @@ SCOPES = [
 	('lighting', 'Lighting', 'T3', ['LightStats'], ['LightCause']),
 	('client', 'Client frames', 'T4', ['ClientFrame', 'RenderStageStats', 'RendererStats', 'ClientTickStats',
 									  'ClientListenerStats'], []),
-	('loading', 'Loading', 'T5', ['LoadStage', 'ReloadListener', 'ScriptLoad', 'SavedDataRead', 'JeiStage'], []),
+	('loading', 'Loading', 'built', ['LoadStage', 'ReloadListener', 'ScriptLoad', 'SavedDataRead', 'DataFixStats', 'JeiStage',
+								  'JeiFilterPart'], []),
 ]
 # Level and run-condition events (T2): PerfLevel {level, until}, RunConditions {renderDistance, simulationDistance, ...}
 LEVEL_EVENT = 'PerfLevel'
@@ -827,14 +829,267 @@ def took_ms(m):
 	return v * 1000 if m.group(3) in ('s', 'seconds') else v
 
 
+# ── loading, measured (T5 events, perf.md 3.9) ──
+
+def load_ev(c, name):
+	"""Every event of a loading type, window or not (loading comes before the first server tick)."""
+	return sorted(c.by.get('creativecommon.' + name, []), key=lambda e: e['t'])
+
+
+def load_missing(c, names, t_rec, jvm):
+	why = collections.OrderedDict()
+	late = t_rec and jvm and t_rec - jvm > 20000
+	sides = {e.get('side') for e in load_ev(c, 'LoadStage')}
+	for n in names:
+		if load_ev(c, n):
+			continue
+		if n.startswith('Jei') and sides == {'dedicated server'}:
+			why.setdefault('JEI runs on clients only', []).append('`%s`' % n)
+			continue
+		r = c.missing_reason(n)
+		if r and r.startswith('hook not applied') and late:
+			r = ('recording started %.0f s after JVM start, after most of loading (record from launch: '
+				 '`tools/perf/sp.sh launch-args`)' % ((t_rec - jvm) / 1000))
+		if r:
+			why.setdefault(r, []).append('`%s`' % n)
+	return ' '.join('Measured data missing (%s): %s.' % (r, ', '.join(ns)) for r, ns in why.items())
+
+
+def mod_of(c, cls):
+	o, kind = c.at.owner(cls + '#x')
+	return o if kind == 'mod' else None
+
+
+def ms_s(v):
+	return f((v or 0) / 1000, 2)
+
+
+def id_group(i):
+	"""Saved-data ids with numbers or hashes in them grouped: 'ip_reservoirs/r_12_-3' -> 'ip_reservoirs/r_#_#'."""
+	return re.sub(r'-?\d+', '#', i or '?')
+
+
+def load_items(c):
+	"""(start ms, end ms, label, ms, kind) of every measured loading item, for the stage timeline and the causes."""
+	items = []
+	for e in load_ev(c, 'ReloadListener'):
+		ms = (e.get('prepare') or 0) + (e.get('apply') or 0)
+		items.append((e['t'], e['t'] + e['dur'], 'reload %s: %s' % (e.get('kind') or '?', e.get('listener')), ms, 'reload listener'))
+	for e in load_ev(c, 'ScriptLoad'):
+		items.append((e['t'], e['t'] + e['dur'], 'KubeJS %s %s' % (e.get('scriptType'), e.get('file')), e.get('time') or 0, 'script'))
+	for e in load_ev(c, 'JeiStage'):
+		if e.get('plugin'):
+			items.append((e['t'], e['t'] + e['dur'], 'JEI %s: %s' % (e.get('stage'), e.get('plugin')), e.get('time') or 0, 'JEI plugin'))
+		else:
+			items.append((e['t'], e['t'] + e['dur'], 'JEI ' + (e.get('stage') or '?'), e.get('time') or 0, 'JEI step'))
+	return items
+
+
+def loading_measured(c, sample_info_all, t_rec, jvm):
+	"""The T5 part of the Loading section; returns (text, rank rows). Empty text when no T5 event was recorded."""
+	names = SCOPES[-1][3]
+	if not any(load_ev(c, n) for n in names):
+		return '', []
+	out, rank = [], []
+	stages = load_ev(c, 'LoadStage')
+	items = load_items(c)
+	saved = load_ev(c, 'SavedDataRead')
+	times = [x[0] for x in sample_info_all]
+	if stages:
+		base = jvm or (stages[0]['t'] - (stages[0].get('sinceJvmStart') or 0))
+		rows = []
+		if jvm and stages[0]['t'] - jvm > 500:
+			rows.append(['JVM start (launcher, mod discovery, until the first mark)', '', 0, '0.0', f((stages[0]['t'] - jvm) / 1000, 1),
+						 '-', ''])
+		for i, e in enumerate(stages):
+			end = stages[i + 1]['t'] if i + 1 < len(stages) else None
+			dur = (end - e['t']) / 1000 if end else None
+			inside = []
+			if end:
+				# top-level items only: a JEI step holds its plugins, so plugins show when no step covers them
+				inside = sorted((x for x in items if e['t'] <= x[0] < end), key=lambda x: -x[3])[:3]
+				sd = [x for x in saved if e['t'] <= x['t'] < end]
+				if sd:
+					tot = sum((x.get('readTime') or 0) + (x.get('fixTime') or 0) for x in sd)
+					inside.append((0, 0, 'saved data (%d files)' % len(sd), tot, 'saved data'))
+					inside = sorted(inside, key=lambda x: -x[3])[:3]
+			samp = ''
+			if end and times:
+				a, b = bisect.bisect_left(times, e['t']), bisect.bisect_left(times, end)
+				cnt = collections.Counter()
+				for _, grp, mod in sample_info_all[a:b]:
+					if mod != pr.NOT_A_MOD:
+						cnt[(grp, mod)] += 1
+				samp = ', '.join('%s %s %.1f s' % ('main (render)' if g == 'main' else g.replace(' thread', ''), m, k * c.period / 1000)
+								 for (g, m), k in cnt.most_common(3))
+			label = e.get('stage') or '?'
+			rows.append([label, e.get('side') or '', e.get('world') or 0, f((e['t'] - base) / 1000, 1), f(dur, 1),
+						 '; '.join('%s %.1f s' % (x[2], x[3] / 1000) for x in inside) or '-', samp or ('no samples' if end else '')])
+			if dur and label not in ('title screen', 'world closed') and not (label == 'ready' and e.get('side') == 'client'):
+				big = inside[0] if inside else None
+				rank.append((dur, 'stage: ' + label, (0, big[2], big[3]) if big else None, 'measured stage'))
+		first = {}
+		for e in stages:
+			first[(e.get('stage'), e.get('world') or 0)] = first.get((e.get('stage'), e.get('world') or 0), e['t'])
+		w = max((e.get('world') or 0) for e in stages)
+
+		def span(a, wa, b, wb):
+			ta, tb = (base if a == 'JVM start' else first.get((a, wa))), first.get((b, wb))
+			return '%.1f s' % ((tb - ta) / 1000) if ta and tb and tb >= ta else '-'
+		out.append('Measured spans: JVM start to title screen %s; world open to join %s; join to ready %s; world open to ready %s'
+				   '%s.\n' % (span('JVM start', 0, 'title screen', 0), span('world open', w, 'join', w), span('join', w, 'ready', w),
+							   span('world open', w, 'ready', w), ' (world %d of this JVM)' % w if w > 1 else ''))
+		out.append('Measured stage marks (`LoadStage`); a stage lasts until the next mark. Biggest measured items inside '
+				   '(reload listeners: prepare + apply CPU time; JEI steps hold their plugins):\n')
+		out.append(table(['stage', 'side', 'world', 'starts s', 'lasts s', 'biggest measured inside', 'sampled mods (thread, mod, CPU s)'], rows))
+	# reload listeners
+	rl = load_ev(c, 'ReloadListener')
+	if rl:
+		by = collections.OrderedDict()
+		for e in rl:
+			by.setdefault(e.get('reload'), []).append(e)
+		lines = []
+		for rid, es in by.items():
+			lines.append('reload %s (%s): %d listeners, %.1f s from start to done, prepare %.1f s and apply %.1f s CPU in all' % (
+				rid, es[0].get('kind'), len(es), (es[0]['dur'] or 0) / 1000, sum(x.get('prepare') or 0 for x in es) / 1000,
+				sum(x.get('apply') or 0 for x in es) / 1000))
+		out.append('\n**Reload listeners** (measured, `ReloadListener`): ' + '; '.join(lines) + '. Prepare runs on worker threads '
+				   'next to other listeners, apply on the game thread one after another.\n')
+		top = sorted(rl, key=lambda e: -((e.get('prepare') or 0) + (e.get('apply') or 0)))[:15]
+		out.append(table(['reload', 'kind', 'listener', 'mod', 'prepare s', 'tasks', 'apply s', 'tasks'],
+						 [[e.get('reload'), e.get('kind'), short(e.get('listener') or '?', 70),
+						   mod_of(c, e.get('listenerClass') or '') or ('minecraft' if (e.get('listenerClass') or '').startswith('net.minecraft.') else '-'),
+						   ms_s(e.get('prepare')), e.get('prepareTasks'), ms_s(e.get('apply')), e.get('applyTasks')] for e in top]))
+		for e in top[:5]:
+			ms = (e.get('prepare') or 0) + (e.get('apply') or 0)
+			if ms >= 1000:
+				rank.append((ms / 1000, 'reload listener: ' + short(e.get('listener') or '?', 60), None, 'measured'))
+	# scripts
+	sc = load_ev(c, 'ScriptLoad')
+	if sc:
+		per = collections.defaultdict(lambda: [0, 0.0])
+		for e in sc:
+			per[e.get('scriptType')][0] += 1
+			per[e.get('scriptType')][1] += e.get('time') or 0
+		out.append('\n**KubeJS script files** (measured, `ScriptLoad`; evaluating the file, not its event handlers later): ' +
+				   ', '.join('%s %d files %.1f s' % (k, v[0], v[1] / 1000) for k, v in sorted(per.items(), key=lambda kv: -kv[1][1])) +
+				   ' (a type loads again on every reload).\n')
+		agg = collections.defaultdict(lambda: [0, 0.0, 0.0])
+		for e in sc:
+			a = agg[(e.get('scriptType'), e.get('pack'), e.get('file'))]
+			a[0] += 1
+			a[1] += e.get('time') or 0
+			a[2] = max(a[2], e.get('time') or 0)
+		out.append(table(['type', 'pack', 'file', 'loads', 's', 'longest ms'],
+						 [list(k) + [v[0], ms_s(v[1]), f(v[2], 0)] for k, v in sorted(agg.items(), key=lambda kv: -kv[1][1])[:12]]))
+		for k, v in per.items():
+			if v[1] >= 1000:
+				rank.append((v[1] / 1000, 'KubeJS %s scripts (%d file loads)' % (k, v[0]), None, 'measured'))
+	# saved data and data fixes
+	if saved:
+		rd = sum(e.get('readTime') or 0 for e in saved)
+		fx = sum(e.get('fixTime') or 0 for e in saved)
+		va = sum(e.get('vanillaFixTime') or 0 for e in saved)
+		fixers = sorted({e.get('fixers') for e in saved if e.get('fixers')})
+		named = []
+		for fs in fixers:
+			for m in fs.split(', '):
+				if m in ('vanilla', '?'):
+					continue
+				named.append('%s (%s)' % (m, mod_of(c, m) or 'mod not found'))
+		out.append('\n**Saved-data files** (measured, `SavedDataRead`): %d reads, %.1f s reading and parsing, %.1f s in the data '
+				   'fixer: vanilla DataFixerUpper %.1f s, the hooks on it %.1f s. Hooks on the data fixer (mixins on '
+				   '`NbtUtils.update`): %s.\n' % (len(saved), rd / 1000, fx / 1000, va / 1000, (fx - va) / 1000,
+												 ', '.join(named) or 'none'))
+		agg = collections.defaultdict(lambda: [0, 0.0, 0.0, 0.0, set()])
+		for e in saved:
+			a = agg[id_group(e.get('id'))]
+			a[0] += 1
+			a[1] += e.get('readTime') or 0
+			a[2] += e.get('fixTime') or 0
+			a[3] += e.get('vanillaFixTime') or 0
+			a[4].add('%s -> %s' % (e.get('fromVersion'), e.get('toVersion')))
+		out.append(table(['file (numbers as #)', 'files', 'read s', 'fix s', 'vanilla fix s', 'hooks s', 'data versions'],
+						 [[k, v[0], ms_s(v[1]), ms_s(v[2]), ms_s(v[3]), ms_s(v[2] - v[3]), ', '.join(sorted(v[4])[:3])]
+						  for k, v in sorted(agg.items(), key=lambda kv: -(kv[1][1] + kv[1][2]))[:12]]))
+		if rd + fx >= 1000:
+			k, v = max(agg.items(), key=lambda kv: kv[1][1] + kv[1][2])
+			rank.append(((rd + fx) / 1000, 'saved-data reads (%d files; data fixer %.1f s, hooks %.1f s)' % (
+				len(saved), fx / 1000, (fx - va) / 1000), (0, '%s x%d' % (k, v[0]), v[1] + v[2]), 'measured'))
+	df = load_ev(c, 'DataFixStats')
+	if df:
+		agg = collections.defaultdict(lambda: [0, 0, 0.0, 0.0, 0.0])
+		for e in df:
+			a = agg[e.get('fixType')]
+			a[0] += e.get('calls') or 0
+			a[1] += e.get('upgraded') or 0
+			a[2] += e.get('time') or 0
+			a[3] += e.get('vanillaTime') or 0
+			a[4] = max(a[4], e.get('longest') or 0)
+		out.append('\n**Data fixes by type** (measured, `DataFixStats`; whole recording, loading and play):\n')
+		out.append(table(['type', 'calls', 'older data', 's', 'vanilla s', 'hooks s', 'longest ms'],
+						 [[k, v[0], v[1], ms_s(v[2]), ms_s(v[3]), ms_s(v[2] - v[3]), f(v[4], 1)]
+						  for k, v in sorted(agg.items(), key=lambda kv: -kv[1][2])]))
+		for k, v in agg.items():
+			if v[2] >= 1000 and k != 'SAVED_DATA':
+				rank.append((v[2] / 1000, 'data fixer: %s (%d calls, hooks %.1f s)' % (k, v[0], (v[2] - v[3]) / 1000), None, 'measured'))
+	# JEI
+	js = load_ev(c, 'JeiStage')
+	if js:
+		steps = [e for e in js if not e.get('plugin')]
+		plugins = [e for e in js if e.get('plugin')]
+		if steps:
+			out.append('\n**JEI steps** (measured, `JeiStage`): ' + ', '.join(
+				'%s %.1f s' % (e.get('stage'), (e.get('time') or 0) / 1000) for e in steps) + '.\n')
+			for e in steps:
+				if (e.get('time') or 0) >= 5000 and e.get('stage') != 'Starting JEI':
+					rank.append(((e.get('time') or 0) / 1000, 'JEI: ' + e.get('stage'), None, 'measured'))
+		if plugins:
+			agg = collections.defaultdict(float)
+			per_plugin = collections.defaultdict(float)
+			for e in plugins:
+				agg[(e.get('stage'), e.get('plugin'))] += e.get('time') or 0
+				per_plugin[e.get('plugin')] += e.get('time') or 0
+			out.append('JEI plugins, biggest first (all steps: ' + ', '.join(
+				'%s %.1f s' % (k, v / 1000) for k, v in sorted(per_plugin.items(), key=lambda kv: -kv[1])[:5]) + '):\n')
+			out.append(table(['step', 'plugin', 's'], [[k[0], k[1], ms_s(v)] for k, v in
+														sorted(agg.items(), key=lambda kv: -kv[1])[:15]]))
+			for k, v in sorted(per_plugin.items(), key=lambda kv: -kv[1])[:3]:
+				if v >= 1000:
+					rank.append((v / 1000, 'JEI plugin: ' + k, None, 'measured'))
+	fp = load_ev(c, 'JeiFilterPart')
+	if fp:
+		filt = [e for e in js if not e.get('plugin') and 'ingredient filter' in (e.get('stage') or '').lower()]
+		ft = filt[-1].get('time') if filt else None
+		last = max(e['t'] for e in fp)
+		parts = [e for e in fp if e['t'] >= last - 1000]  # the last filter build
+		tot = sum(e.get('time') or 0 for e in parts)
+		out.append('\n**JEI ingredient filter parts** (measured, `JeiFilterPart`, the last build): making the search strings '
+				   '%.1f s%s; the rest is the search tree.\n' % (tot / 1000, ' of the %.1f s filter step' % (ft / 1000) if ft else ''))
+		out.append(table(['part', 'prefix', 'calls', 'timed', 'strings', 's', 'share of the step', 'longest ms'],
+						 [[e.get('part'), e.get('prefix') or '(none)', e.get('calls'),
+						   '%.0f%%' % (100.0 * (e.get('timed') or 0) / e['calls']) if e.get('calls') else '-', e.get('strings'),
+						   ms_s(e.get('time')), '%.0f%%' % (100.0 * (e.get('time') or 0) / ft) if ft else '-', f(e.get('longest'), 1)]
+						  for e in sorted(parts, key=lambda e: -(e.get('time') or 0))]))
+		for e in parts:
+			if (e.get('time') or 0) >= 1000:
+				rank.append(((e.get('time') or 0) / 1000, 'JEI filter part: %s' % e.get('part'), None, 'measured'))
+	miss = load_missing(c, names, t_rec, jvm)
+	if miss:
+		out.append('\n' + miss + '\n')
+	return '\n'.join(out), rank
+
+
 def loading(c, sample_info_all):
 	out = ['## Loading\n']
-	for n in SCOPES[-1][3]:
-		if c.pack(n):
-			out.append(generic(c, n))
-	out.append(missing_line(c, SCOPES[-1][3], [], ' Coarse timeline from the log and samples instead.'))
 	jvm = next((e.get('jvmStartTime') for e in c.by.get('jdk.JVMInformation', [])), None)
 	t_rec = c.samples[0][0] if c.samples else None
+	measured, m_rank = loading_measured(c, sample_info_all, t_rec, jvm)
+	if measured:
+		out.append(measured)
+		out.append('### From the log (coarse)\n')
+	else:
+		out.append(load_missing(c, SCOPES[-1][3], t_rec, jvm) + ' Coarse timeline from the log and samples instead.\n')
 	path = find_log(c)
 	stages = []
 	took = []
@@ -868,6 +1123,7 @@ def loading(c, sample_info_all):
 		stages.append(('first server tick', first_tick))
 	stages.sort(key=lambda s: s[1])
 	if not stages:
+		c.load_rank = sorted(m_rank, key=lambda r: -r[0])
 		return '\n'.join(out) + 'No log for this recording (pass `--log FILE`) and no JVM start time.\n'
 	base = stages[0][1]
 	out.append('Log: %s. Recording started %s after JVM start%s.\n' % (
@@ -904,12 +1160,18 @@ def loading(c, sample_info_all):
 	for ms, what, v in took:
 		if v >= 5000:
 			stage_rank.append((v / 1000, what, None, 'log timing'))
+	if m_rank:
+		# measured stage marks replace the log stages; log timings stay (JEI's own lines, Forge's counts)
+		# and measured JEI steps replace JEI's own "... took" lines
+		jei = {e.get('stage') for e in load_ev(c, 'JeiStage') if not e.get('plugin')}
+		stage_rank = [r for r in stage_rank if r[3] != 'log stage' and not (r[3] == 'log timing' and r[1] in jei)] + m_rank
 	c.load_rank = sorted(stage_rank, key=lambda r: -r[0])
 	at = dict(stages)
 
 	def span(a, b):
 		return '%.0f s' % ((at[b] - at[a]) / 1000) if a in at and b in at and at[b] >= at[a] else '-'
-	out.insert(3, 'Spans: JVM start to title screen %s; world opened (datapacks) to player joined %s; integrated server '
+	at_log = next((i for i, x in enumerate(out) if x.startswith('Log: ')), 2)
+	out.insert(at_log + 1, 'Spans: JVM start to title screen %s; world opened (datapacks) to player joined %s; integrated server '
 				  'start to player joined %s; JEI %s.\n' % (
 		span('JVM start', 'title screen'), span('world datapacks', 'player joined'),
 		span('integrated server start', 'player joined'), span('JEI start', 'JEI done')))
@@ -1034,8 +1296,8 @@ def render(parsed, data, at, stacks, events, args):
 	out.append(top_causes(c, causes))
 	if c.load_rank:
 		out.append('## Top causes: loading\n')
-		out.append('Stages and log timings over 5 s, longest first; timings nest (JEI start holds its ingredient filter), '
-				   'the idle title screen is left out.\n')
+		out.append('Stages, measured loading items over 1 s (T5 events, perf.md 3.9) and log timings over 5 s, longest first; '
+				   'items nest (a stage holds its items, JEI start holds its ingredient filter), the idle title screen is left out.\n')
 		out.append(table(['#', 'item', 's', 'from', 'biggest timed item inside'],
 						 [[i + 1, name, f(dur, 1), kind, '%s %.1f s' % (it[1], it[2] / 1000) if it else '-']
 						  for i, (dur, name, it, kind) in enumerate(c.load_rank[:10])]))
