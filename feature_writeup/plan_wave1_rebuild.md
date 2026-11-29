@@ -133,3 +133,7 @@ Not blocking: the GitHub Support request (`publish-readiness #2`, pinned), the c
   other five Rustic coffees to food (owner, 2026-11-28). Compat back to P6: `creativecompat-1.0.0.jar`
   1.0.0+1b3c60f03.2611282309 sha1 `54d99f4d68244fa44064c3dc7645089cafbf8824`; its tag goes on `1b3c60f03`. Common and
   Raspberry Pie stay on `e6bb01ddc` (Common's only later source change is the working changelog).
+- 2026-11-29: owner ruling (chat): r1128q steps 60 to 87 (r1126q rerun rows past the last Compat gate rerun at step 59)
+  go aside for a later fix; they do not gate the wave 1 upload. The drive stops after step 59 and stays resumable
+  (`qrun.py drive resume r1128q`); the deferred ids are listed in testing/scratch_run_2026-11-28.md. P7 finishes with
+  the CQ-CMP-21/-26 diagnostic client and the CQ-RPS-15 rerun.
