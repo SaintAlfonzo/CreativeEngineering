@@ -825,4 +825,4 @@
 - **New:** Dropped items burn on a lit campfire as in fire; items that survive fire are kept.
 - **Fixed:** Dropped items with Curse of Ascension did not rise, and ones with Curse of Fleeting did not push mobs and players away.
 - **Changed:** Totems of Undying and tridents sink and survive fire [totems floated].
-- **Changed:** Rustic Delight's Coffee, Cherry Blossom Coffee and Chocolate Coffee float and burn like food.
+- **Changed:** Rustic Delight's coffees float and burn like food.
