@@ -233,9 +233,9 @@ reject verb=\S+ .*done=0
 ## SQ-CDFL-05 | bone broth fluid: registered, tagged, 250 mB per bowl both ways, soups in the basin
 @group A
 @commands `cdevtest reg fluid ^creativedelight:bone_broth`; `cdevtest tag fluid forge:fluid/bone_broth`; rdetail the spout, drain and two basin soups; grep the dict tag check
-@pass fluid `creativedelight:bone_broth` registered (no bucket item, no block); `forge:fluid/bone_broth` holds it; `creativedelight:createfilling/bone_broth` bowl + 250 mB -> Bone Broth and `createemptying/bone_broth` Bone Broth -> bowl + 250 mB; `creativedelight:createmixing/beef_stew_bone_broth_mixing` and `..._chicken_soup_bone_broth_mixing`: 250 mB `#forge:fluid/bone_broth` + bowl + the grid's ingredients, no heat; `[dict_tag_check]` no longer lists `t_bone_broth`
+@pass fluid `creativedelight:bone_broth` registered (no bucket item, no block); `forge:fluid/bone_broth` holds it; `creativedelight:createfilling/bone_broth` bowl + 250 mB -> Bone Broth and `createemptying/bone_broth` Bone Broth -> bowl + 250 mB; `creativedelight:createmixing/beef_stew_bone_broth_mixing` and `..._chicken_soup_bone_broth_mixing`: 250 mB `#forge:fluid/bone_broth` + bowl + the grid's ingredients, no heat; `[dict_tag_check]` no longer lists `t_bone_broth`; latest.log has no `Adding duplicate key` ERROR for `moonlight:soft_fluids / creativedelight:bone_broth`
 @fails `f.bone_broth` missing from the installed Creative Common's fluid dict (the fluid is skipped); Moonlight soft fluid sprite missing from the block atlas (client: CQ-CDFL-02)
-@reviewed 2026-11-24
+@reviewed 2026-11-29
 @absent creativedelight:bone_broth creativedelight:bone_broth_bucket (fluid registered at load by fluids.js, newer than the dumps; the bucket is a negative check)
 > cdevtest reg fluid ^creativedelight:bone_broth
 > cdevtest reg item ^creativedelight:bone_broth_bucket$
@@ -253,6 +253,9 @@ expect verb=rdetail id=creativedelight:createemptying/bone_broth
 expect verb=rdetail id=creativedelight:createmixing/beef_stew_bone_broth_mixing
 shell grep -h 'dict_tag_check' logs/latest.log logs/kubejs/server.log 2>/dev/null | grep -i bone_broth | head -3; true
 look no dict_tag_check line for t_bone_broth
+# 2026-11-29 (dishes/ingredients #36): the soft fluid lists the Forge fluid in equivalent_fluids, so Moonlight adds no second bone_broth
+shell grep -c 'duplicate key .*moonlight:soft_fluids / creativedelight:bone_broth' logs/latest.log; true
+look the count is 0 (no Adding duplicate key ERROR for the bone broth soft fluid)
 reject verb=\S+ .*done=0
 
 ## CQ-CDFL-02 | bone broth fluid looks like the jar's soup in JEI, a tank and a basin

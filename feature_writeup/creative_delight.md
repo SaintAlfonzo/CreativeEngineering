@@ -2379,7 +2379,11 @@ looks in every in-tree jar's assets for a KubeJS item's sprite. Jar built, not i
   `data/creativeengineering/moonlight/soft_fluids/`, ids unchanged: Moonlight 2.3.7 `SoftFluidRegistry.get` has no alias
   (only `selene`/`minecraft` to `moonlight`), so a namespace change would empty filled jars in saves (as found in 27). The three
   hand-written drink soft fluids now name `creativedelight:` in `equivalent_fluids`. `tools/gen_soup_soft_fluids.py`
-  writes there and ignores its own files when it scans installed jars for coverage.
+  writes there and ignores its own files when it scans installed jars for coverage. A Forge fluid with the same id as a
+  soft fluid must be in that soft fluid's `equivalent_fluids` (the tool's `EQUIVALENT` map): Moonlight registers a soft
+  fluid for every Forge fluid no soft fluid lists, under the fluid's id, and a clash logs `Adding duplicate key
+  moonlight:soft_fluids / <id>` at load and at each login. Bone broth (Forge fluid since 2026-11-20) is listed since
+  2026-11-29 (TODO dishes/ingredients #36).
 - **Startup folder:** `kubejs_startup/creativeengineering/` merged into `kubejs_startup/creativedelight/` (13 files). The
   whole `kubejs_startup/` tree of a jar is one script pack (`JarStartupScripts`), so the folder name changes no scope or
   pack order; same-priority files keep their walk order. `gen_out.py` (member scripts) and `gen_compost_values.py` put

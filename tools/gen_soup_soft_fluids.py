@@ -60,8 +60,11 @@ COVERED_OVERRIDES_LIST = INSTANCE / 'kubejs/generation_scripts/food/soup_soft_fl
 
 def capacity(empty):
 	return SPACES.get(empty, BOWL_SPACES) * JAR_UNIT
-# Forge fluids of the same soup: the jar takes them from a bucket or a pipe as this soft fluid
-EQUIVALENT = {}
+# Forge fluids of the same soup: the jar takes them from a bucket or a pipe as this soft fluid. A Forge fluid with
+# the same id as a soft fluid must be listed here: Moonlight registers a soft fluid for every Forge fluid no soft fluid
+# lists, under the fluid's id, so an unlisted one logs "Adding duplicate key moonlight:soft_fluids / <id>" (bone broth:
+# Creative Delight's fluids.js, fluid dict f.bone_broth; TODO dishes/ingredients #36)
+EQUIVALENT = {'farmersdelight:bone_broth': ['creativedelight:bone_broth']}
 # hand-written soft fluids for bottled drinks in the same folder: never written or deleted by this tool
 HAND_WRITTEN = {'nut_milk.json', 'carrot_juice.json', 'dandelion_juice.json', 'turnip_water.json',
 				'fermented_garlic_honey.json',
