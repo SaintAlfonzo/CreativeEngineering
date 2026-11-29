@@ -765,7 +765,7 @@ look corpse_gold: the corpse wears the gold helmet (its own cosmetic stack), not
 @pass LOOK (screenshot to the owner with CQ-CMP-18): the corpse's player model shows the curios that draw on the player (belt, necklace, back items) and the elytra on its back over the chestplate, as the player looked before death; the render-toggled curio does not show; after the items are taken (within a second) they no longer show; the living player's own curios are unaffected
 @fails no curios on the model: the dummy player's curios handler was not filled (no `Curios` list in the synced section tag, or the `RenderPlayerEvent.Pre` listener did not reach `CorpseCuriosClient.fill`); the elytra missing while curios show: Elytra Slot's layer reads another source; the toggled curio shows: the `Hidden` flag was not recorded at death; taken items still show: the fill is not redone on a resync
 @sources feature_writeup/plan_corpses.md
-@reviewed 2026-11-22
+@reviewed 2026-11-28
 # drafted r1124gate (2026-11-24): single-player client (`qrun.py client`) or `qrun.py pair`; every command names
 # PerfEval (the capture client's player), none uses @s, so `>` runs as the player or on the server console alike.
 # Corpse menu indices (Corpse 1.0.17 + Compat): 0-3 armor helmet first, 4 offhand, 5-31 main, 32-40 hotbar,
@@ -795,10 +795,13 @@ sleep 2
 sleep 3
 > cdevtest entities 0 101 2 3 type=corpse:corpse nbt
 expect verb=entities type=corpse:corpse .*minecraft:elytra.{0,200}creativecompat:curio
-> tp PerfEval 0.5 101 6.5 180 25
+> tp PerfEval 0.5 101 4.5 180 10
 sleep 2
 shot model_front
-> tp PerfEval 3.5 101 2.5 90 25
+> tp PerfEval 0.5 101 0.5 0 10
+sleep 2
+shot model_back
+> tp PerfEval 2.5 101 2.5 90 5
 sleep 2
 shot model_side
 > tp PerfEval 0.5 101 0.5 0 35
@@ -811,10 +814,13 @@ do {"slot_item": 82, "expect": "travel_belt"}
 do {"click_slot": 81, "shift": true}
 do {"click_slot": 82, "shift": true}
 do {"screen": "close"}
-> tp PerfEval 0.5 101 6.5 180 25
+> tp PerfEval 0.5 101 4.5 180 10
 sleep 2
 shot model_front_taken
-> tp PerfEval 3.5 101 2.5 90 25
+> tp PerfEval 0.5 101 0.5 0 10
+sleep 2
+shot model_back_taken
+> tp PerfEval 2.5 101 2.5 90 5
 sleep 2
 shot model_side_taken
 > kill @e[type=corpse:corpse]
@@ -824,7 +830,7 @@ sleep 1
 > curios clear PerfEval
 > gamerule doImmediateRespawn false
 > gamemode creative PerfEval
-look (with the CQ-CMP-18 shots) model_front / model_side: the corpse's player model shows the belt, the necklace and the elytra on its back over the iron chestplate; *_taken: elytra and belt gone, necklace still shown. Hand: one curio with its render toggled off does not show
+look (with the CQ-CMP-18 shots; owner review 2026-11-28: the old shots were 4 blocks out, front and side only, so the belt and elytra could not be judged, now 2 blocks out with a back view) model_front: the necklace and the belt at the waist; model_back: the elytra over the iron chestplate (and the belt buckle); model_side: both in profile; *_taken: elytra and belt gone in all three views, necklace still shown. Hand: one curio with its render toggled off does not show
 
 ## CQ-CMP-22 | Corpse skeleton wears its curios, an Elytra Slot elytra and its cosmetic armor (look-check with CQ-CMP-18)
 @group client
@@ -1034,7 +1040,7 @@ do {"press": "key.togglePerspective"}
 sleep 3
 > data modify entity @e[type=corpse:corpse,limit=1] "creativecompat:corpse".Stage set value 1b
 sleep 2
-> tp PerfEval 0.5 101 6.5 180 25
+> tp PerfEval 0.5 101 0.5 0 15
 sleep 2
 shot skeleton_custom
 > kill @e[type=corpse:corpse]
@@ -1049,7 +1055,7 @@ sleep 1
 sleep 3
 > data modify entity @e[type=corpse:corpse,limit=1] "creativecompat:corpse".Stage set value 1b
 sleep 2
-> tp PerfEval 0.5 101 6.5 180 25
+> tp PerfEval 0.5 101 0.5 0 15
 sleep 2
 shot skeleton_vanilla
 reject CorpseSkeletonLayer custom elytra failed
@@ -1060,8 +1066,8 @@ sleep 1
 > curios clear PerfEval
 > gamerule doImmediateRespawn false
 > gamemode creative PerfEval
-look (with the CQ-CMP-18 shots) own_wings: the living player's wings, left red, right the banner; skeleton_custom: the skeleton's wings show the same dye and banner; skeleton_vanilla: plain vanilla elytra wings
-@reviewed 2026-11-22
+look (with the CQ-CMP-18 shots; owner review 2026-11-28: the skeleton shots now look from behind, 2 blocks out, since the wings are on its back) own_wings: the living player's wings, left red, right the banner; skeleton_custom: the skeleton's wings show the same dye and banner; skeleton_vanilla: plain vanilla elytra wings
+@reviewed 2026-11-28
 
 @@section 5
 @@title SQ-CMP Compat and Common naming, 2026-11-23 ([creative_compat.md](../creative_compat.md) 3, TODO `creative-compat-publish #7`, `publish-readiness #6`; [plan_ready_now_1123.md](../plan_ready_now_1123.md) 4)

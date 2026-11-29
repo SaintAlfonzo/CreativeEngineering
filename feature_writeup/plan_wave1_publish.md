@@ -81,6 +81,9 @@ path, push to `agent_staging`.
 - File the GitHub Support request for the 15 pull request refs and cached views (W12, `publish-readiness #2`): pinned
   by the owner 2026-11-26, high priority, starts on or after 2027-01-01; does not hold the uploads.
 - Review the drafted taglines (W-P4): done 2026-11-23.
+- **W-P8 is replaced by [plan_wave1_rebuild.md](plan_wave1_rebuild.md) (owner, 2026-11-28):** the `ca3a3fa7b` jars named
+  below are no longer the upload set; the rebuilt jars, the targeted gate and the release order are in that plan. The
+  steps below stay as the record of the earlier set.
 - W-P8 release, in order (jars: the installed clean builds stamped `ca3a3fa7b`, rebuilt 2026-11-26 for the Raspberry Pie
   logo and Edition name; since the tested `f16c9ef00` builds the inputs differ only by that logo, its mods.toml lines and NOTICE section,
   and Common's bundled unreleased changelog; `python3 tools/jarstamp.py` shows them):
@@ -138,3 +141,4 @@ path, push to `agent_staging`.
   -40, CQ-CMP-41, `#16` CQ-CMP-37, Raspberry Pie `#24`, `#26` CQ-RPS-14 batch fault, `item-physics #3` SQ-IP-15 FAIL
   not rerun after its fix, and cosmetic or old-save rows); Raspberry Pie 1.0.0 file changelog written, Compat's gains the End fire line, Common's checked
   against the 1.2.0 tag (unchanged). Release steps in section 3; tags are the owner's.
+- 2026-11-28: W-P8 replaced by [plan_wave1_rebuild.md](plan_wave1_rebuild.md) (owner, 2026-11-28): new rulings, rebuilt jars and a targeted gate; section 3 points there.

@@ -1789,6 +1789,7 @@ look endNoFire true: setblock refused, flint and steel placed nothing, soul fire
 @pass the gray "Saltable" line shows on saltable items (text, not the raw key `creativecompat.tooltip.saltable`)
 @fails `SaltableTooltip` in `creativecompat/melting/`; lang key in Compat's en_us.json
 @sources development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/SaltableTooltip.java development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json
+@reviewed 2026-11-28
 # r1124gate (2026-11-24, runner-4): capture driver (client_capture.md 2.11), single player or joined; items from the
 # saltable tag (2026-11-19 dump); blue ice, permafrost and the salt block itself are not saltable.
 do {"tooltip_text": "minecraft:ice", "expect": "Saltable", "reject": "creativecompat\\.tooltip"}
@@ -1800,7 +1801,15 @@ do {"tooltip_text": "architects_palette:polished_packed_ice", "expect": "Saltabl
 do {"tooltip_text": "minecraft:blue_ice", "reject": "Saltable|creativecompat\\.tooltip"}
 do {"tooltip_text": "immersive_weathering:permafrost", "reject": "Saltable|creativecompat\\.tooltip"}
 do {"tooltip_text": "salt:salt_block", "reject": "Saltable|creativecompat\\.tooltip"}
-> give @s minecraft:ice
-do {"screen": "inventory"}
-shot saltable_ice_inventory
-look the driver steps passed (text "Saltable" on six saltable items, none on blue ice, permafrost, salt block); the shot shows the line gray under the name when hovered
+# owner screenshot review 2026-11-28: the old shot was the bare inventory with nothing hovered (empty). The tooltip step draws
+# the item's tooltip on the flat stage screen, so each shot holds the tooltip; one saltable and one non-saltable item side by side.
+do {"tooltip": "minecraft:ice"}
+shot saltable_ice_tooltip
+do {"tooltip": "minecraft:snow_block"}
+shot saltable_snow_block_tooltip
+do {"tooltip": "immersive_weathering:snowy_stone_bricks"}
+shot saltable_snowy_stone_bricks_tooltip
+do {"tooltip": "minecraft:blue_ice"}
+shot not_saltable_blue_ice_tooltip
+do {"screen": "close"}
+look the driver steps passed (text "Saltable" on six saltable items, none on blue ice, permafrost, salt block); each *_tooltip shot shows that item's tooltip: the three saltable ones carry the gray "Saltable" line under the name, blue ice has none
