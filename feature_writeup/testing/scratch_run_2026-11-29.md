@@ -146,3 +146,70 @@ ab_ticks_fix.csv). Jars: perf hold (section 3); SQ-PF-16's rerun on Common 1.3.0
 | CQ-PF-05 | LOOK | from-launch timeline filled through the capture client's launch recording (sp-20261129-0436-pf06-shallow.md Loading); `sp.sh launch-args` itself not used |
 
 Counts: PASS 16 (SQ-PF-16 after the fix), BATCH-FAULT 1 (SQ-PF-13), LOOK 3 (CQ-PF-01, -04 shots, -05), deferred 2.
+
+## 9. r1129le plan: clear low-effort rows that wait on testing (planned 2026-11-29, nothing booted)
+
+Goal: move the cheapest In Progress rows to Testing, then the cheapest Planned rows, using existing results first.
+Rows that still need a pack change are out of scope except where listed in 9.5.
+
+### 9.1 No run needed (TODO status moves, waiting on owner approval)
+
+| TODO row | Move | Evidence |
+|---|---|---|
+| `creative-delight-members #2` | Planned -> Testing | SQ-EDL-04 PASS r1128q |
+| `farming/crops #48` | In Progress -> Testing | SQ-OB-06 PASS r1126qr, SQ-OB-12 PASS r1120nv; harvest chance stays 0.25 (owner, 2026-11-29) |
+| `gameplay/blockrunner #9` | In Progress -> Testing | jello stays bouncy (owner, 2026-11-29), nothing left to build; the tier walk is a client check |
+
+### 9.2 Judge from existing results (no boot)
+
+| Item | TODO row | Work |
+|---|---|---|
+| SQ-RSP-14 | `creativedelight/members #45` | open LOOK in r1126q2a (`s113_res`) |
+| SQ-CDM2-02, SQ-NEST-02 | `creativedelight/members #53` | open LOOK in r1126q2a; the row also keeps its undone reassembly item, so it does not move |
+| CQ-CMP-21, CQ-CMP-26 (r1129g), CQ-RPS-14 (r1128g), CQ-RPS-15 (r1129g) | `tooling/generators-and-tests #30` | owner judges the shots; CQ-MELT-02 already PASS r1128g. All judged -> Testing |
+| SQ-RD-10b | `creativedelight/members #45` | no row has this id: take its status from the r1103 notes, then write the row or drop the id |
+
+### 9.3 Row and tool edits before the run
+
+| Step | Edit | TODO row |
+|---|---|---|
+| E1 | `WO.qb` boot 5: set `wise_oak.gifts saplingCount 1` before SQ-WO-34 | `mob-and-block-tweaks #4` |
+| E2 | `tools/vintage_probe/vintage_probe.js` `pickling()`: side checks for the sided handler (owner ruling 2026-11-29) | `veggies-delight-port #1` |
+| E3 | SQ-CDF-06: read the pan from the recipe data; the probe cannot read the private `tool` field | `creativedelight/members #45` |
+| E4 | SQ-WCD-04: latest verdict is BATCH-FAULT with no recorded cause; read the r1126q2a log, fix the row | `creativedelight/members #45` |
+| E5 | New row for the server half of FF-10 ([food_families.md](../food_families.md)): no `cd_food.js` error, the listed recipes in recipe data; the JEI half stays a client check | `creativedelight/framework #11` |
+
+Each edited row: `python3 tools/scratch_query/qrun.py lint <file> --rows <ID>`.
+
+### 9.4 Server run
+
+Before it: `r1129qr` is stopped with 35 steps left and already holds SQ-WCD-02. Resume it first
+([scratch_run_2026-11-28.md](scratch_run_2026-11-28.md) 8.6) or leave it and add SQ-WCD-02 here; do not run both
+copies. 45 GB free. Creative Calendar, Common and Loot have built jars newer than `mods/`; prep_srv.sh swaps them in
+unless `NOSWAP=1`.
+
+| Order | Rows | World | Estimate | Closes |
+|---|---|---|---|---|
+| 1 | SQ-WO-34 (with its section's boots 1 to 5) | A | about 15 min | `mob-and-block-tweaks #4` |
+| 2 | SQ-VP-08 (`RD.qb`), SQ-CDF-06, the FF-10 row | A | 10 to 20 min | `veggies-delight-port #1`, `creativedelight/framework #11` |
+| 3 | SQ-WCD-02 (see above), SQ-WCD-04 | B | 10 to 60 min | `creativedelight/members #45` (with 9.2; SQ-RD-26 see 9.6) |
+
+Rerun list: `python3 tools/scratch_query/qrerun.py --add perf/runs/r1129le/rerun.txt <ID>`, then
+`qrerun.py perf/runs/r1129le/rerun.txt` and `qrun.py drive start r1129le --plan-json <plan>`. No perf session (short
+targeted run).
+
+### 9.5 After the 240 village limit is built
+
+`structures/earthfill #18`: SQ-EFB-01 to -06, -08, -11, -16, -21 and the rest of `EFB.qb` (23 rows, fresh group B
+worlds, 60 to 100 min, worldgen phase). Rows that quote the 320 limit are reviewed first. Blocked on the question in
+9.6.
+
+### 9.6 Held or owner-only
+
+| Item | Why |
+|---|---|
+| Village limit | Large villages are capped at 160 blocks over air today, huge ones at 320; a flat 240 override would loosen the large ones. Cap huge only, or flat 240? |
+| SQ-RD-26 | depends on `farming/wild-crops #10` (turn on the canopy-proof heightmap, or accept) |
+| CQ-WGE-17 (`structures/testing #1`, `#3`) | draft client row, owner runs it in their world |
+| `creativedelight/framework #5` | SQ-CDQ-04, -07, -08 are draft client rows and the config key list is still unconfirmed |
+| `jei/jei-coverage #6` | code check and error gating come before any test |
