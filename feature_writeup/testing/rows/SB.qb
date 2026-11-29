@@ -127,13 +127,20 @@ waitlog nearest creativeworldgen:meta/pillager_camp_ruin is at|type "?creativewo
 capture PR is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 # 2026-11-28 (judge-2a7, r1126q2a): qa was spawned only by SQ-SB-04 (not in this selection): `tp qa` found no entity, so no player and no spawns; spawn it here if missing
 > execute unless entity qa run pbot spawn qa 0 120 0 minecraft:overworld creative
+> time set 18000
 sleep 3
 > tp qa {PR1+30} 100 {PR3}
 sleep 20
 > cdevtest tickwarp 4400
 waitlog verb=tickwarp end=done ticks=4400 asked=4400 300
-> execute positioned {PR1} 70 {PR3} as @e[type=!minecraft:player,type=!minecraft:item,distance=..96] run data get entity @s id
-look camp: pillagers, vindicators, witches, evokers; the ruin part (offset from the meta log): its Philip's Ruins mobs, no illagers (ST-324)
+# r1128q judge (2026-11-29): the old listing `data get entity @s id` printed nothing ('id' is not in the saved entity data), so no mob was ever read; each type is asked with `if entity` (Test passed / Test failed), at night as in SQ-SB-04
+> execute positioned {PR1} 70 {PR3} if entity @e[type=minecraft:pillager,distance=..96]
+> execute positioned {PR1} 70 {PR3} if entity @e[type=minecraft:vindicator,distance=..96]
+> execute positioned {PR1} 70 {PR3} if entity @e[type=minecraft:witch,distance=..96]
+> execute positioned {PR1} 70 {PR3} if entity @e[type=minecraft:evoker,distance=..96]
+> execute positioned {PR1} 70 {PR3} if entity @e[type=minecraft:zombie,distance=..96]
+> execute positioned {PR1} 70 {PR3} if entity @e[type=minecraft:skeleton,distance=..96]
+look the six `if entity` results in order (pillager, vindicator, witch, evoker, zombie, skeleton; Test passed = present) at the camp: pillagers, vindicators, witches, evokers; the ruin part (offset from the meta log): its Philip's Ruins mobs, no illagers (ST-324)
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-SB-06 | box evokers drop no totem
@@ -148,6 +155,7 @@ waitlog nearest towns_and_towers:pillager_outpost_badlands is at|type "?towns_an
 capture BF is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 # 2026-11-28 (judge-2a7, r1126q2a): qa was spawned only by SQ-SB-04 (not in this selection): `tp qa` found no entity, so no player and no spawns; spawn it here if missing
 > execute unless entity qa run pbot spawn qa 0 120 0 minecraft:overworld creative
+> time set 18000
 sleep 3
 > tp qa {BF1+30} 110 {BF3}
 sleep 20
@@ -173,13 +181,19 @@ waitlog nearest unwrecked_ships:ship is at|type "?unwrecked_ships:ship|unwrecked
 capture US is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 # 2026-11-28 (judge-2a7, r1126q2a): qa was spawned only by SQ-SB-04 (not in this selection): `tp qa` found no entity, so no player and no spawns; spawn it here if missing
 > execute unless entity qa run pbot spawn qa 0 120 0 minecraft:overworld creative
+> time set 18000
 sleep 3
 > tp qa {US1+20} 90 {US3}
 sleep 20
 > cdevtest tickwarp 4400
 waitlog verb=tickwarp end=done ticks=4400 asked=4400 300
-> execute positioned {US1} 63 {US3} as @e[type=!minecraft:player,type=!minecraft:item,distance=..48] run data get entity @s id
-look pillager-crew ship: pillagers, vindicators, evokers, witches; villager-crew ship: no illagers (ST-326)
+# r1128q judge (2026-11-29): the old listing `data get entity @s id` printed nothing ('id' is not in the saved entity data), so no mob was ever read; each type is asked with `if entity` (Test passed / Test failed), at night as in SQ-SB-04
+> execute positioned {US1} 63 {US3} if entity @e[type=minecraft:pillager,distance=..48]
+> execute positioned {US1} 63 {US3} if entity @e[type=minecraft:vindicator,distance=..48]
+> execute positioned {US1} 63 {US3} if entity @e[type=minecraft:evoker,distance=..48]
+> execute positioned {US1} 63 {US3} if entity @e[type=minecraft:witch,distance=..48]
+> execute positioned {US1} 63 {US3} if entity @e[type=minecraft:villager,distance=..48]
+look `if entity` results in order (pillager, vindicator, evoker, witch, villager; Test passed = present) at the ship: pillager-crew ship: pillagers, vindicators, evokers, witches; villager-crew ship: no illagers (ST-326)
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-SB-08 | witch wagon and swamp hut: witches only inside
@@ -194,12 +208,17 @@ waitlog nearest eugene:witch_wagon is at|type "?eugene:witch_wagon|eugene:witch_
 capture WW is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 # 2026-11-28 (judge-2a7, r1126q2a): qa was spawned only by SQ-SB-04 (not in this selection): `tp qa` found no entity, so no player and no spawns; spawn it here if missing
 > execute unless entity qa run pbot spawn qa 0 120 0 minecraft:overworld creative
+> time set 18000
 sleep 3
 > tp qa {WW1+24} 100 {WW3}
 sleep 20
 > cdevtest tickwarp 4400
 waitlog verb=tickwarp end=done ticks=4400 asked=4400 300
-> execute positioned {WW1} 70 {WW3} as @e[type=!minecraft:player,type=!minecraft:item,distance=..32] run data get entity @s id
+# r1128q judge (2026-11-29): the old listing `data get entity @s id` printed nothing ('id' is not in the saved entity data), so no mob was ever read; each type is asked with `if entity` (Test passed / Test failed), at night as in SQ-SB-04
+> execute positioned {WW1} 70 {WW3} if entity @e[type=minecraft:witch,distance=..32]
+> execute positioned {WW1} 70 {WW3} if entity @e[type=minecraft:pillager,distance=..32]
+> execute positioned {WW1} 70 {WW3} if entity @e[type=minecraft:vindicator,distance=..32]
+> execute positioned {WW1} 70 {WW3} if entity @e[type=minecraft:cat,distance=..32]
 > locate structure minecraft:swamp_hut
 waitlog nearest minecraft:swamp_hut is at|type "?minecraft:swamp_hut|minecraft:swamp_hut.*timed out 330
 capture SH is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -207,8 +226,11 @@ capture SH is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 sleep 20
 > cdevtest tickwarp 4401
 waitlog verb=tickwarp end=done ticks=4401 asked=4401 300
-> execute positioned {SH1} 70 {SH3} as @e[type=!minecraft:player,type=!minecraft:item,distance=..24] run data get entity @s id
-look witches only inside each; swamp hut cats still spawn (ST-327)
+> execute positioned {SH1} 70 {SH3} if entity @e[type=minecraft:witch,distance=..24]
+> execute positioned {SH1} 70 {SH3} if entity @e[type=minecraft:pillager,distance=..24]
+> execute positioned {SH1} 70 {SH3} if entity @e[type=minecraft:vindicator,distance=..24]
+> execute positioned {SH1} 70 {SH3} if entity @e[type=minecraft:cat,distance=..24]
+look `if entity` results in order (witch, pillager, vindicator, cat; Test passed = present), wagon first then swamp hut: witches only inside each; swamp hut cats still spawn (ST-327)
 reject \[cdevtest\] verb=\S+ .*error=
 
 @@text
