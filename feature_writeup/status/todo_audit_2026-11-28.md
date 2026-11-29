@@ -11,6 +11,7 @@ lists what was left for the owner. Line numbers and run facts are as of 2026-11-
 | `baking/baked-goods #9`, `tooling/scratch-1115-follow-ups #7` | Superseded; closed |
 | `food/types-and-tuning #16` | The Food Dictionary keeps the book and carrot recipe |
 | Prickly Pear Juice (`food/drinks #7`, `drinks #19`) | Keep tags and families; drop the juice unless a prickly pear is present |
+| Other questions answered 2026-11-28 and 2026-11-29 | Removed from the lists below; each ruling is in the row's Decisions and log |
 
 ## Coverage limits
 
@@ -33,26 +34,7 @@ lists what was left for the owner. Line numbers and run facts are as of 2026-11-
 
 ## Questions, group A
 
-- food/drinks #7: drinks.js keeps the pot recipes and the Kettle stays 2-slot; are the 6 slots and pot removals dropped, leaving only Creamy Corn Drink and Cloud Latte, or should the row close against food/drinks #15?
-- alcohol/vineryport #3: the pin cites alcohol/decisions #2, which is no row; briefs/alcohol_vineryport.md suggests unpinning after the VB- tests and the effects writeup. Confirm the condition.
-- alcohol/vineryport #8: the decision cites alcohol/decisions #12 (no such row): retire VN- and VJ- tests, or rewrite?
-- alcohol/vineryport #22: JEI Wine Aging page, rack tooltip and wine tooltip already explain the cellar; is only the audit write-up left?
-- baking/baked-goods #7 and #8: no starter chain and no mushroom yeast recipe found; should they be Planned instead of In Progress (not proposed: oven sourdough may count as a start)?
-- baking/baked-goods #20: every pizza has assemblies and a pizza family; is a separate "pizza food type" still wanted, or only textures?
-- baking/baked-goods #32: only the owner palette retexture remains; leave In Progress or Pinned?
-- baking/baked-goods #36: only the strawberry scone texture appears left; needs an owner source or palette.
-- breads-and-dough #1: waffles now take hammered dough, so the evaluation is due: keep or remove cake paste?
-- food/types-and-tuning #12: does the Raspberry Pie diet ladder supersede "Spice of Life much slower" (close the row)?
-- food/types-and-tuning #1: golden values (part D2) are tracked in #3 and the SoL part may be superseded by Raspberry Pie; rescope, or mark In Progress?
-- food/types-and-tuning #28: confirm the check-only row can move toward Complete (verified from script and the 2026-11-19 dump, not from a run log).
-- food/placeable #4: is a potato dough block wanted (the only dough without one)? Does cake paste count as a dough?
-- placeable-food #3: sweet potato pancakes already place as a Display Delight bowl dish; still switch to a Rustic pancake variant?
-- dishes/meals #31: "only square bread" (this row) conflicts with merges/dishes #7 "any bread" and baking/baked-goods #28, and the jam options exist; close the row?
-- dishes/meals #18: confirm the pot recipe with cheese is all that "nachos take cheese" meant.
-- dishes/pickles-and-ferments #13: merge into #9 (same century egg change)?
 - dishes/pickles-and-ferments #16: Hearth and Harvest pickled carrots (and 1.2.02 pickled potatoes) have their own art; does that satisfy the texture part?
-- food-tuning #69: dishes/meals #13 is marked deferred 2026-11-21 but is still listed in the walkthrough; drop it from the list?
-- food/seasoning #12: which flavors still need trades (onion, garlic, ghost pepper powder, void pepper), or is the row done with salt and the six Barbeque's trades?
 
 ## Questions, group B
 
@@ -134,35 +116,13 @@ ui/names #11: no code found; stays Planned.
 - creative-common-publish #9: touched 2026-11-28: tags creativecommon-1.3.0, creativecompat-1.0.0, solraspberrypie-1.0.0 already exist at 2f752e3a5 (2026-11-26), older than the P6 build e6bb01ddc; plan_wave1_rebuild.md section 2 knows -> tags need moving before upload.
 - publish-readiness #4: touched 2026-11-28: release_ledger.csv still has no 1.3.0 sha1 (not uploaded) and no Compat or Raspberry Pie rows.
 - hearth-and-harvest #2: touched 2026-11-28; r1128q rerun was in progress, no change proposed; hearth_and_harvest FAIL list should be re-read after it (plan C6 adds 228, 448, 1300 which the change line already holds).
-- largecontent/mod-additions #80: touched 2026-11-28; status Planned although Packet Fixer and Debugify ship and SQ-TPF-10 FAILs -> In Progress or Bug?
 - largecontent/mod-additions #30: touched 2026-11-28; Testing, rerun of SQ-FSD-05 pending.
 - mod-integration #44: touched 2026-11-28; Testing, r1128q rerun of SQ-SHB-08, -09 pending.
 - mod-integration #45: touched 2026-11-28; not verified beyond the row.
 - generators-and-tests #30: touched 2026-11-28; rows rewritten; r1128g client block ran CQ-CMP-21 (FAIL, target not found), CQ-CMP-26 LOOK -> still not judgeable?
-- pack/server #25: touched 2026-11-28; SQ-GFB-02 failed in r1121b, r1124, r1124fx, r1126q and the feature shipped in 1.1.04 -> per status rules Bug, not Testing?
-- creative-calendar #2: two PASS (r1126, r1126q) after three FAIL on the same jar and unchanged steps; likely time of day (rows set none) -> close as a row fault (add time set noon) or keep Bug?
-- creativecommon/publish #1: written for Common 1.2.0 (published); creative-common-publish rows track 1.3.0 -> mark Complete or superseded, or keep for CQ-CC rows (CQ-CCO-02, CQ-SPFX-02 PARTIAL, CQ-CGE-03 dropped from the gate)?
 - creativecompat/publish #1: confirm CQ-CCB-03 is the only open tier (S+ proposed from other Common + Compat boots, not from this row).
-- creativebrewing/publish #7: metaltags.js loop already uses let; the /dumptags diff was never recorded though dumps were refreshed 2026-11-19 -> still wanted?
 - creativebrewing/publish #3: very long In Progress row with 2026-11-05 blockers; not re-verified; check against plan_wave2_publish.md.
-- licence/cd #4: SQ-MND-18 FAIL not re-judged (r1128q pending); by the rules it would go back to In Progress.
-- largecontent/mod-additions #18: SQ-FDB-06 FAIL (control farmland) and -07 BATCH-FAULT in a shipped feature -> keep Testing (row faults) or Bug?
-- largecontent/mod-additions #39: golden roll "no effects" read from roll_delight.md 2.3; confirm no owner call is left on it.
 - largecontent/mod-additions #73: trim details to open items 3 to 6? Item 5 and 6 need an owner baseline.
-- largecontent/mod-additions #91: only the CD version bump left -> move to a publish row and close this one?
-- largecontent/mod-additions #74: port finished -> close the investigation row and open rows for D14 and integration? mod_sides.md still names the -19 Power Grid jar while mods/ holds -20.
-- mod-integration #37: Complete proposed on S only (tests listed S C; no client check exists for the pad count).
-- mod-integration #30: umbrella duplicates #38 to #42 and plan_flesh_that_hates.md supersedes parts of its change line (report D1 to D16) -> narrow or close?
-- tooling/scratch-1115-follow-ups #12: rate check SQ-PS15-11, -11b still unrun; largecontent/mod-additions #71 covers the same hops question -> merge?
 - tooling/scratch-1115-follow-ups #17: Complete proposed; SQ-PS15-14 should be superseded by SQ-PWG-98 (still copies the -19 jar).
-- pack/server #36: PASS counted a spider about 115 blocks out against a pass text of about 90; accept as PASS?
-- pack/server #37: SQ-WGE-08 not rerun since r1103w; later boots carry other error baselines (91 failed recipes, performance-and-server #1) -> close or re-measure?
 - performance-and-server #4: partly stale (salt_probe.js still lacks the placed rock salt block, SQ-PWG-90 still names -17); items not each verified.
-- loot/tables #16: looks like a subset of loot/lootr #1 -> merge?
-- privacy #1: same remaining GitHub Support work is pinned to 2027-01-01 in publish-readiness #2 -> Pinned too?
-- privacy #4: creative_common.md page has a chat and privacy section; no pack README line found -> does the page section count for half?
-- largecontent/stickynotes #5: owner wrote "later"; Planned proposed because the stated pin condition (phases 1 to 4 ship) is met -> or repin with a new condition?
-- ports/vintageport #6: row was Pinned with its pin reason closed; confirm the trade is still wanted.
-- veggies-delight-port #1: confirm the KOTS sided handler is the intended behavior before rewriting the probe (vintage_delight.md says inputs top, container sides, outputs bottom, which the handler does not match literally).
-- mod-updates #2: confirm all 11 extra kettle recipes are milk variants or other 2026-11-20/21 additions (only goat and nut milk traced).
 - process #11: only the SQ-RFX baseline refresh is left; kubejs/exported dates 2026-11-19 or older.
