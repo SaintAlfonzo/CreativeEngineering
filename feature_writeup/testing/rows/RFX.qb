@@ -291,8 +291,10 @@ sleep 2
 > pbot hold rfx15 barbequesdelight:raw_beef_skewer
 sleep 2
 > cdevtest use 214 -60 500 as=rfx15 face=up hit=0.5,0.9,0.5
-> cdevtest tickwarp 170
-waitlog verb=tickwarp end=done ticks=170 60
+# BF-FIX r1128q judge: the grill entry cooks 320 ticks (Duration 320 in the block data; 170 left it at Time 266 after the take-back, raw): warp 340 and read the grill before the sneak take-back
+> cdevtest tickwarp 340
+waitlog verb=tickwarp end=done ticks=340 60
+> data get block 214 -60 500
 > pbot inv rfx15 clear
 > cdevtest use 214 -60 500 as=rfx15 face=up hit=0.5,0.9,0.5 sneak
 > cdevtest tickwarp 170

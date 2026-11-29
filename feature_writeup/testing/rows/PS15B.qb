@@ -586,7 +586,8 @@ expect \[zpth\] mod z10sawdust9 minecraft:zombie mod=(none|-?0\.000)
 > gamerule randomTickSpeed 4096
 sleep 2
 > gamerule randomTickSpeed 3
-> execute if block 1124 -60 1100 minecraft:snow_block run say ps15b10 snow8 became a snow block
+# BF-FIX r1128q judge: the test block is at 1130 -60 1124 (the old 1124 -60 1100 is the snow8 zombie's layer)
+> execute if block 1130 -60 1124 minecraft:snow_block run say ps15b10 snow8 became a snow block
 expect ps15b10 snow8 became a snow block
 > kill @e[tag=pth,type=minecraft:zombie]
 > gamerule doDaylightCycle true

@@ -899,7 +899,6 @@ end
 # r1126q R5 (plan_scratch_fixes_r1126q.md I16): grassOffPenalty 0.5 stays (owner ruling 2026-11-28); the row measured a compounding multi-generation spread against a single-step band, so the band is 0.08 to 0.60
 shell python3 $INST/tools/scratch_query/s5_ratio.py logs/latest.log PST11b 0.08 0.60
 > season set MID_SPRING
-> pbot remove s5pd
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
 look season left at mid_spring for the rest of the boot (SQ-PST rows end here)
 reject Enum constant must be one of

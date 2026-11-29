@@ -106,6 +106,8 @@ sleep 3
 > setblock 262 -59 500 nethersdelight:crimson_fungus_colony
 > setblock 263 -59 500 minecraft:stone
 > execute unless block 262 -59 500 nethersdelight:crimson_fungus_colony run say NDM05 open-sky colony broke
+# BF-FIX judge r1128q s35: the drop was a look with no log line (execute if entity prints nothing); cdevtest items prints the item entities within 3 blocks
+> cdevtest items 262 -59 500 3 keep
 > fill 266 -60 498 270 -57 502 minecraft:stone hollow
 > setblock 268 -59 500 minecraft:dirt
 > setblock 268 -58 500 nethersdelight:crimson_fungus_colony
@@ -121,6 +123,7 @@ sleep 3
 > pbot use ndm5 278 -61 500 up
 > execute unless block 278 -60 500 nethersdelight:crimson_fungus_colony run say NDM05 placing on dirt in daylight refused
 expect NDM05 open-sky colony broke
+expect verb=items items=\S*nethersdelight:crimson_fungus_colony:[1-9]
 expect NDM05 roofed colony stays
 expect NDM05 rich soul soil colony stays
 expect NDM05 placing on dirt in daylight refused

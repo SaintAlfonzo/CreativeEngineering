@@ -1445,7 +1445,7 @@ sleep 3
 > pbot spawn saswp6 {SAH1+5} {SAH2} {SAH3+5} minecraft:overworld survival
 sleep 3
 > data get entity saswp6 EnderItems
-reject \[swaps\] player login: \d+ merged
+# BF-FIX judge r1128q s26: reject scans the whole row log, so it matched the legitimate toggle-on login line of the later phase; the final count == 1 over the whole log already proves the toggle-off joins printed none
 > pbot remove saswp6
 sleep 3
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecommon-swaps.toml swappers onPlayerDataLoad true

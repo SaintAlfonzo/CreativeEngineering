@@ -7843,7 +7843,8 @@ capture CR \[zhh3\] tally crows=\d+ .*carrying=(\d+)
 > pbot inv b439 get
 capture D verb=pbot\.inv bot=b439 slot=\d+ item=minecraft:diamond\*(\d+)
 > cdevtest items 14280 -61 0 14 keep
-capture FL verb=items items=\S*minecraft:diamond\*(\d+)
+# BF-FIX judge r1128q s27: cdevtest items prints `items=minecraft:diamond:15` (id:count), not id*count; r1128q read FL 15 (inventory 15 + floor 15 + carried 0 = 30)
+capture FL verb=items items=\S*minecraft:diamond:(\d+)
 > pbot remove b439
 > kill @e[type=hearthandharvest:crow,x=14267,y=-61,z=-13,dx=26,dy=14,dz=26]
 > forceload remove 14267 -13 14293 13
@@ -9776,6 +9777,9 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @from batches/r1111/hh_boot4.qb
 @reviewed 2026-11-26
 > forceload add 470 470 620 620
+# BF-FIX judge r1128q s27: the row ran alone and relied on the bot G from SQ-HH-1500 (no such bot: G); spawn it as SQ-HH-1505 does
+> execute unless entity G run pbot spawn G 500 -60 490 minecraft:overworld survival
+sleep 3
 > summon minecraft:horse 480 -60 480 {Tame:1b,NoAI:1b,Tags:["zh1"]}
 > pbot hold G hearthandharvest:horseshoe 1
 > zhh5 interact G zh1

@@ -890,7 +890,8 @@ sleep 2
 > setblock 410 -60 502 minecraft:ice
 > setblock 412 -60 502 minecraft:torch
 # one find per target (a random tick schedules the melt tick), then the pace is the melt tick's
-> cdevtest randomtick 402 -60 502 402 -60 502 30
+# BF-FIX r1128q judge: N random ticks each drop a snow layer (30 took all 8 inside the verb, block_ticks=8): one random tick, the melt ticks do the rest
+> cdevtest randomtick 402 -60 502 402 -60 502 1
 > cdevtest randomtick 410 -60 502 410 -60 502 30
 repeat 6
 > cdevtest tickwarp 400
@@ -920,7 +921,8 @@ sleep 2
 > setblock 402 -60 562 minecraft:snow[layers=8]
 > setblock 404 -60 562 minecraft:torch
 # r1126q I26 (plan_scratch_fixes_r1126q.md): the 2026-11-26 run captured nothing (30 random ticks and 200 ticks took all 8 layers, the placed snow was gone before the save: Snow! Real Magic melted it, I1), so the setup uses 6 random ticks and guards that at least 2 layers stand before the save
-> cdevtest randomtick 402 -60 562 402 -60 562 6
+# BF-FIX r1128q judge: 6 random ticks plus 200 ticks still left no layer (r1128q s42, air at the guard): 3 random ticks, 5 layers stand
+> cdevtest randomtick 402 -60 562 402 -60 562 3
 > cdevtest tickwarp 200
 waitlog verb=tickwarp end=\S+ ticks=200 60
 > cdevtest state 402 -60 562

@@ -1091,9 +1091,10 @@ sleep 3
 > pbot remove sard
 > gamerule naturalRegeneration true
 count verb=pbot.useitem bot=sard end=finish == 3
-shell grep -h "verb=player name=sard " logs/latest.log | tail -3 | sed -E 's/.* food=([0-9.]+) sat=([0-9.]+) .*/\1 \2/'
-shell grep -h "verb=player name=sard " logs/latest.log | tail -3 | sed -E 's/.* food=([0-9.]+) sat=([0-9.]+) .*/\1 \2/' | awk 'NR==1{pf=$1;p=$2} NR==2{gf=$1;g=$2} NR==3{bf=$1;b=$2} END{exit !(NR==3 && pf==gf && pf==bf && g-p>1.95 && g-p<2.05 && b-p>4.95 && b-p<5.05)}'
-shell grep -h "verb=player name=sard " logs/latest.log | tail -3 | awk 'NR==1{if ($0 ~ /minecraft:speed/) bad=1} NR>1{if ($0 !~ /minecraft:speed/) bad=1} END{exit bad}'
+# BF-FIX judge r1128q s25: cdevtest player prints a state line and an effects line, so tail -3 / -2 mixed them; the state checks read the "dim=" lines, the effects check the "effects=" lines
+shell grep -h "verb=player name=sard dim=" logs/latest.log | tail -3 | sed -E 's/.* food=([0-9.]+) sat=([0-9.]+) .*/\1 \2/'
+shell grep -h "verb=player name=sard dim=" logs/latest.log | tail -3 | sed -E 's/.* food=([0-9.]+) sat=([0-9.]+) .*/\1 \2/' | awk 'NR==1{pf=$1;p=$2} NR==2{gf=$1;g=$2} NR==3{bf=$1;b=$2} END{exit !(NR==3 && pf==gf && pf==bf && g-p>1.95 && g-p<2.05 && b-p>4.95 && b-p<5.05)}'
+shell grep -h "verb=player name=sard effects=" logs/latest.log | tail -3 | awk 'NR==1{if ($0 ~ /minecraft:speed/) bad=1} NR>1{if ($0 !~ /minecraft:speed/) bad=1} END{exit bad}'
 reject verb=\S+ .*done=0
 > forceload remove {F1} {F3} {F1+15} {F3+15}
 
@@ -1151,7 +1152,7 @@ sleep 3
 > pbot remove sard
 > gamerule naturalRegeneration true
 count verb=pbot.useitem bot=sard end=finish == 2
-shell grep -h "verb=player name=sard " logs/latest.log | tail -2 | sed -E 's/.* food=([0-9.]+) sat=([0-9.]+) .*/\1 \2/' | awk 'NR==1{pf=$1;p=$2} NR==2{gf=$1;g=$2} END{exit !(NR==2 && pf==gf && g-p>-0.01 && g-p<0.01)}'
+shell grep -h "verb=player name=sard dim=" logs/latest.log | tail -2 | sed -E 's/.* food=([0-9.]+) sat=([0-9.]+) .*/\1 \2/' | awk 'NR==1{pf=$1;p=$2} NR==2{gf=$1;g=$2} END{exit !(NR==2 && pf==gf && g-p>-0.01 && g-p<0.01)}'
 reject verb=player name=sard .*effects=\S*minecraft:speed
 reject (?i)(error|exception).*(flavor|seasoning)
 reject verb=\S+ .*done=0

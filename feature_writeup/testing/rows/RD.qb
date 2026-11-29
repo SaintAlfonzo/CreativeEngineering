@@ -983,14 +983,15 @@ waitlog verb=tickwarp end=done 60
 > say MDP06 bone broth
 > data get block {H1+20} {H2+1} {H3+28}
 expect has the following block data: .*miners_delight:takoyaki
-expect has the following block data: .*miners_delight:bat_soup_cup
-expect has the following block data: .*miners_delight:insect_stew_cup
-expect has the following block data: .*miners_delight:onion_soup_cup
-expect has the following block data: .*miners_delight:bone_broth_cup
-expect has the following block data: .*miners_delight:beef_stew_cup
+expect has the following block data: .*miners_delight:bat_soup"
+expect has the following block data: .*miners_delight:insect_stew"
+expect has the following block data: .*brewinandchewin:creamy_onion_soup"
+expect has the following block data: .*farmersdelight:bone_broth", Count: 2b
+expect has the following block data: .*farmersdelight:beef_stew"
 expect verb=uses item=farmersdelight:onion_soup alone=0 shared=0|verb=uses error="no such item farmersdelight:onion_soup"
 reject verb=rdetail done=0
-look cups have Count 2b (bone broth: 2 bowls -> 4 cups?) and Container copper_cup; takoyaki is the 1.4.5 recipe shape (2 x #forge:foods/tentacles, which holds calamari since dishes/ocean #4, dough, onion); FD beef stew serves 2 beef_stew_cup (upstream cup table row; the queue's "one bowl" is stale)
+# BF-FIX r1128q judge: cups are removed (miners_delight.md, dishes/meals #53; the @fails note above says drop the cup parts): the expects read the bowl dishes the pots really make
+look each pot holds its bowl dish in slot 4 (bat_soup, insect_stew, creamy_onion_soup, beef_stew x1; bone_broth x2 from the pack recipe); takoyaki is the 1.4.5 recipe shape (2 x #forge:foods/tentacles, which holds calamari since dishes/ocean #4, dough, onion)
 
 ## SQ-MDP-07 | Miner's foods: values (poison cure not batchable)
 @group A

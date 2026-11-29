@@ -83,3 +83,63 @@ sleep 4
 > forceload remove 1288 984 1432 1016
 expect verb=entities .*done=1
 look fire on vs fire off: items after 1 s and 5 s in each half; fire blocks placed; cows dead in both
+
+## PRB-JFP-01 | jar fluid capability as Create sees it: tank verb on the jar per face, pipe state, after SQ-JFP-01b's layout
+@group A
+@commands SQ-JFP-01b layout at 410..413 -60 30 (own cells); `cdevtest tank` on the jar (west, null), `cdevtest state` on the pipe and pump, 40 s of pumping, then the jar and tank again
+@pass reads only: the jar answers a fluid tank (capacity 3000 for 12 bottles) on the west face; the pipe keeps east=true
+@fails -
+> forceload add 400 16 432 48
+sleep 3
+> fill 409 -60 29 414 -58 31 minecraft:air
+> setblock 410 -60 30 create:fluid_tank
+sleep 2
+> data merge block 410 -60 30 {TankContent:{FluidName:"minecraft:water",Amount:4000}}
+> setblock 413 -60 30 supplementaries:jar
+sleep 1
+> cdevtest tank 413 -60 30 face=west
+> cdevtest tank 413 -60 30 face=null
+> setblock 412 -60 30 create:fluid_pipe[east=true,west=true,north=false,south=false,up=false,down=false]
+> setblock 411 -60 30 create:mechanical_pump[facing=east]
+> setblock 411 -59 30 create:cogwheel[axis=x]
+> setblock 410 -59 30 create:creative_motor[facing=east]{ScrollValue:64}
+sleep 3
+> cdevtest state 412 -60 30
+> cdevtest state 411 -60 30
+> cdevtest be 412 -60 30
+sleep 40
+> cdevtest tank 413 -60 30 face=west
+> cdevtest tank 410 -60 30 face=east
+> cdevtest be 413 -60 30
+> setblock 410 -59 30 minecraft:air
+> forceload remove 400 16 432 48
+expect verb=tank .*done=1
+look the jar's tank line on face west (present or not, capacity); pipe state east=true; whether the jar filled after 40 s; the pipe BE's connection data
+
+## PRB-POT-01 | potted plant drops: vanilla control beside the gossypium (SQ-MND-18 lost the pot 3 runs running)
+@group A
+@commands setblock destroy and a fake-player break on potted_dandelion and potted_gossypium; `cdevtest loot` (the loot table alone) on both
+@pass reads only: which breaks drop minecraft:flower_pot
+@fails -
+> forceload add 32 32 63 63
+sleep 3
+> gamerule doTileDrops true
+> fill 40 100 40 56 100 48 minecraft:stone
+> fill 40 101 40 56 104 48 minecraft:air
+> setblock 42 101 42 minecraft:potted_dandelion
+> setblock 46 101 42 miners_delight:potted_gossypium
+> cdevtest loot 42 101 42 rolls=1
+> cdevtest loot 46 101 42 rolls=1
+> setblock 42 101 42 minecraft:air destroy
+> setblock 46 101 42 minecraft:air destroy
+sleep 1
+> cdevtest items 42 101 42 2 keep
+> cdevtest items 46 101 42 2
+> kill @e[type=minecraft:item,x=40,y=100,z=40,dx=16,dy=5,dz=8]
+> setblock 50 101 46 minecraft:potted_dandelion
+> setblock 54 101 46 miners_delight:potted_gossypium
+> cdevtest break 50 101 46
+> cdevtest break 54 101 46
+> forceload remove 32 32 63 63
+expect verb=loot .*done=1
+look loot lines: flower_pot in both tables or not; destroy and break drops per pot: a missing pot on the vanilla dandelion too = a pack-wide pot drop change, not the gossypium table

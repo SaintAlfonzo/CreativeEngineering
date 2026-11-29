@@ -396,6 +396,8 @@ look the debug.log count is >= 1 (the watcher saw the edit); honeycomb:6 again w
 > forceload add 1000 1000 1480 1080
 > execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
 sleep 3
+# BF-FIX judge r1128q s22: a dry farmland cell (1021,-61,1021) turned to dirt by a random tick in the ~4 s between the fill and the use (r1128q: dirt in the 3x3 corner, not soakable); random ticks off for the row
+> gamerule randomTickSpeed 0
 > fill 1018 -61 1018 1022 -61 1022 minecraft:farmland[moisture=0]
 > pbot hold G minecraft:water_bucket 1
 > pbot use G 1020 -61 1020 up
@@ -427,6 +429,7 @@ expect verb=state pos=1029,-61,1019 state=.*moisture=7
 expect verb=state pos=1028,-61,1018 state=.*moisture=0
 expect verb=state pos=1039,-61,1019 state=.*moisture=7
 expect verb=state pos=1038,-61,1018 state=.*moisture=0
+> gamerule randomTickSpeed 3
 reject \[cdevtest\] .*done=0
 
 ## SQ-FCK-15 | water bottle soaks one dry block; no change on moist soil; bucket on ripe wheat soaks, wheat stays 7
