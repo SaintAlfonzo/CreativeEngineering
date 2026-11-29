@@ -615,7 +615,7 @@ sleep 1
 > data get entity @e[tag=w12g,limit=1] Pos
 capture GAT entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
 > kill @e[tag=w12g]
-> cespawnbox {AT1} {GAT2} {AT3} creature
+> cwgspawnbox {AT1} {GAT2} {AT3} creature
 sleep 1
 expect allay_temples
 > save-all flush
@@ -638,6 +638,8 @@ look grove creature list has minecraft:allay 3 (1-2); allays counted in the grov
 @from batches/r1103w/w_12_B.qb
 > execute in minecraft:the_end run forceload add 1488 -16 1519 15
 sleep 10
+# 2026-11-28 (judge-2a7, r1126q2a): the scratch server is peaceful, which removes a summoned pillager at once ("No entity was found"; gotchas.md Peaceful): normal for the row, peaceful again at the end
+> difficulty normal
 > execute in minecraft:the_end run summon minecraft:pillager 1500 90 0 {NoAI:1b,PersistenceRequired:1b,Tags:["w12end"]}
 sleep 2
 > execute in minecraft:the_end run data get entity @e[tag=w12end,limit=1] ArmorItems
@@ -652,6 +654,7 @@ reject w12ow.*copper_diving
 > execute in minecraft:the_end run kill @e[tag=w12end]
 shell grep -aiE 'end_divers|getDimension' logs/latest.log | grep -iE 'error|overload' | head -3; ! grep -aiE 'end_divers' logs/latest.log | grep -qiE 'error'
 look End drop chances 0 for the three pieces; Overworld pillager ArmorItems all empty; End tower box (MS-34, MS-35) needs a player wait: client
+> difficulty peaceful
 > execute in minecraft:the_end run forceload remove 1488 -16 1519 15
 > forceload remove -8 -8 8 8
 

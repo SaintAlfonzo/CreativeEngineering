@@ -96,8 +96,8 @@ reject entity data: .*littlelogistics:(receiver|transmitter)_component
 > cdevtest uses littlelogistics:receiver_component
 > cdevtest uses littlelogistics:transmitter_component
 sleep 3
-expect verb=uses item=littlelogistics:receiver_component n=0
-expect verb=uses item=littlelogistics:transmitter_component n=0
+expect verb=uses item=littlelogistics:receiver_component alone=0 shared=0
+expect verb=uses item=littlelogistics:transmitter_component alone=0 shared=0
 reject \[cdevtest\] .*done=0
 look the inventory read lists create:redstone_link with a total count of 2 (one per component) and no component
 
@@ -225,8 +225,8 @@ look only the lines of the pack-dump comparison (< pack dump only, > scratch ser
 # 2026-11-26 (writer-3): the switch is edited in OUT/srv while the server is down and restored by a second restart
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml members salt false
 restart
-bootreject \[salt\] [0-9]+ Vintage salt blocks random tick
-bootreject \[salt\].*(Exception|ERROR)
+shell ! grep -E "\[salt\] [0-9]+ Vintage salt blocks random tick" logs/qrun_boot2.log
+shell ! grep -E "\[salt\].*(Exception|ERROR)" logs/qrun_boot2.log
 shell ! grep -iE "salt.*(Exception|ReferenceError|TypeError)|(Exception|ReferenceError|TypeError).*salt" logs/kubejs/startup.log logs/kubejs/server.log
 bootexpect \[GlmMerge\]
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml members salt true
@@ -278,14 +278,18 @@ restart
 @fails a NoSuchMethodError or NoClassDefFoundError naming `food.Seasonings`: the member compiled against a different Creative Delight than it ships in
 @reviewed 2026-11-26
 # 2026-11-26 (writer-3): the Grill is placed and the raw skewer set with cdevtest use at a hit point inside the slot box (pbot use hits y+1.0,
-# outside it: SQ-BBQ-06); 170 ticks, a sneak flip, 170 ticks more; the campfire under the Grill keeps burning in the forceloaded chunk
+# outside it: SQ-BBQ-06); r1126q2a judge-2a6: the grill is lit with flint and steel and each hold gets a sleep (the 1st run used an empty hand, grill lit=false); 170 ticks, a sneak flip, 170 ticks more; the campfire under the Grill keeps burning in the forceloaded chunk
 > forceload add 208 496 232 506
 sleep 3
 > setblock 214 -60 500 minecraft:campfire[lit=true]
 > pbot spawn rfx15 215 -60 503 minecraft:overworld survival
 > pbot hold rfx15 barbequesdelight:grill
 > pbot use rfx15 214 -60 500 up
+> pbot hold rfx15 minecraft:flint_and_steel
+sleep 2
+> pbot use rfx15 214 -60 500 up
 > pbot hold rfx15 barbequesdelight:raw_beef_skewer
+sleep 2
 > cdevtest use 214 -60 500 as=rfx15 face=up hit=0.5,0.9,0.5
 > cdevtest tickwarp 170
 waitlog verb=tickwarp end=done ticks=170 60
@@ -357,12 +361,11 @@ shell grep -hE '\[loot-drops\]|\[alcohol\] food values' logs/kubejs/server.log l
 @reviewed 2026-11-26
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml members veggiesdelight false
 restart
-bootexpect \[GlmMerge\] \d+ entries \(lists: \d+ files, \d+ entries; fragments: \d+ files, \d+ entries, 1 gated off
-bootreject \[GlmMerge\] could not read
-bootreject \[GlmMerge\] .*(Exception|ERROR)
-shell grep -hE '\[GlmMerge\]' logs/latest.log | tail -3
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml members veggiesdelight true
 restart
+# r1126q2a judge-2a6: boot checks read the last boot only, so the gated boot (qrun_boot2.log) is read by shell after the restore
+shell grep -hE '\[GlmMerge\] [0-9]+ entries \(lists: [0-9]+ files, [0-9]+ entries; fragments: [0-9]+ files, [0-9]+ entries, 1 gated off' logs/qrun_boot2.log
+shell ! grep -E '\[GlmMerge\] could not read|\[GlmMerge\] .*(Exception|ERROR)' logs/qrun_boot2.log
 bootexpect \[GlmMerge\] \d+ entries \(lists: \d+ files, \d+ entries; fragments: \d+ files, \d+ entries, 0 gated off
 
 ## SQ-RFX-19 | recipes, tags and foods unchanged after the Brewing swap and the Compat JEI tag move
@@ -423,7 +426,7 @@ expect verb=loot state=minecraft:pumpkin tool=empty rolls=1 drops=minecraft:pump
 expect verb=loot state=delightful:cantaloupe tool=farmersdelight:iron_knife\S* rolls=1 drops=delightful:cantaloupe_slice:4$
 expect verb=loot state=delightful:cantaloupe tool=empty rolls=1 drops=delightful:cantaloupe:1$
 expect verb=loot state=delightful:mini_melon tool=farmersdelight:iron_knife\S* rolls=1 drops=\S*melon\S*:4$
-expect verb=loot state="?corn_delight:corn_crop\S* tool=farmersdelight:iron_knife\S* rolls=100 drops=.*corn_delight:corncob:(1[2-9]|[23]\d|40)\b
+expect verb=loot state="?corn_delight:corn_crop\S* tool=farmersdelight:iron_knife\S* rolls=100 drops=.*creativedelight:corncob:(1[2-9]|[23]\d|40)\b
 reject verb=loot state="?corn_delight:corn_crop\S* tool=empty rolls=100 drops=.*corncob
 expect verb=kill drops=.*farmersdelight:onion:[1-9]
 shell ! grep -E "no \S+ entry to swap" logs/kubejs/server.log

@@ -6305,8 +6305,10 @@ look Placed feature 3 times; white_clover and pink_clover both [1-9]
 waitlog (nearest minecraft:flower_forest is at \[|Could not find a biome of type "?minecraft:flower_forest) 300
 capture F nearest minecraft:flower_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {F1-128} {F3-128} {F1+127} {F3+127}
-sleep 90
+# 2026-11-28 (judge-2a7, r1126q2a): all 65536 columns were skipped (256 chunks not loaded after 90 s on a server running behind): wait 300 s and read the reply
+sleep 300
 > zhh2 countset {F1-128} 40 {F3-128} {F1+127} 120 {F3+127} hearthandharvest:four_leaf_clover,buzzier_bees:white_clover,buzzier_bees:pink_clover
+waitlog \[zhh2\] countset columns skipped 120
 look `four_leaf_clover: [1-9]`, `white_clover: [1-9]`, `pink_clover: [1-9]` (rate 1/48 each over 256 chunks, about 5 patches each; J28, J29)
 
 ## SQ-HH-315 | `Test passed` for `4288`, Count `: 7b`; `Test failed` on the chest (th
@@ -6451,6 +6453,8 @@ capture D is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {D1-96} {D3-96} {D1+95} {D3+95}
 sleep 120
 > zhh2 countset {D1-96} -60 {D3-96} {D1+95} 60 {D3+95} salt:raw_rock_salt_block,salt:salt_cluster,minecraft:calcite
+# 2026-11-28 (judge-2a7, r1126q2a): the reply landed in SQ-HH-322's segment; wait for it here
+waitlog \[zhh2\] countset columns skipped 120
 look UNPARSED CMD: saltCaveRarity 1 ;; saltCaveMinY -40 ;; saltCaveMaxY 30 ;; cp ;; OUT/srv/config/
 look `raw_rock_salt_block: [1-9]\d{2,}` (at least 100 blocks over 144 desert chunks with rarity 1, J33 placed feature plus biome modifier; `canPlace` rejects some sites over water or lava, not most)
 
@@ -6467,6 +6471,7 @@ capture G is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {G1-64} {G3-64} {G1+63} {G3+63}
 sleep 60
 > zhh2 countset {G1-64} -60 {G3-64} {G1+63} 60 {G3+63} salt:raw_rock_salt_block
+waitlog \[zhh2\] countset columns skipped 120
 look `raw_rock_salt_block: 0` (salt caves stay in their biomes; no `minecraft:biome` filter in the placement, the biome modifier decides, J34, J35). Far enough that a desert cave's 16-block overhang cannot reach
 
 ## SQ-HH-323 | `Placed structure` (flat ground is a valid site: `surface != floor` fa

@@ -93,6 +93,7 @@ look a block that random ticks on its own and carries the properties: none among
 @pass first use: `waxed=true`, one honeycomb left; second use: not consumed, still one honeycomb; after 30 s the waxed pipe is still `unaffected,waxed=true` and the control pipe is `oxidized`
 @fails not waxed: OxidationEvents.onRightClickBlock not registered (CreativeOxidation constructor) or the tag not bound; honeycomb not used up: `instabuild` read wrong; waxed pipe aged: OxidationRules.isAging ignores wax
 > forceload add 0 96 16 112
+> execute unless entity oxd2bot run pbot spawn oxd2bot 6 -60 100 minecraft:overworld survival
 > setblock 0 100 100 create:fluid_pipe
 > setblock 12 100 100 create:fluid_pipe
 > cdevtest use 0 100 100 held=minecraft:honeycomb*2
@@ -108,6 +109,7 @@ sleep 30
 > execute if block 12 100 100 create:fluid_pipe[creativeoxidation_stage=oxidized] run say oxd02-control-oxidized
 waitlog oxd02-control-oxidized 20
 expect oxd02-waxed-unchanged
+> pbot remove oxd2bot
 ## SQ-OXD-03 | axe and steel wool scrape: wax off, then one stage; durability (OXD-03)
 @group A
 @commands Waxed weathered Fluid Pipe: `cdevtest use` twice with an iron axe; oxidized Fluid Pipe: once with Immersive Weathering steel wool; a plain pipe with the axe
@@ -130,7 +132,7 @@ expect verb=use .*main=immersive_weathering:steel_wool\*1\{Damage:1\}
 waitlog oxd03-wool-scraped 10
 > setblock 8 100 104 create:fluid_pipe
 > cdevtest use 8 100 104 held=minecraft:iron_axe
-expect verb=use .*main=minecraft:iron_axe\*1 off=empty state=create:fluid_pipe\[creativeoxidation_stage=unaffected,creativeoxidation_waxed=false
+expect verb=use .*main=minecraft:iron_axe\*1(\{Damage:0\})? off=empty state=\"?create:fluid_pipe\[creativeoxidation_stage=unaffected,creativeoxidation_waxed=false
 ## SQ-OXD-04 | lightning on a rod over oxidized pipes (OXD-04)
 @group A
 @commands A row of 5 oxidized Fluid Pipes, a lightning rod on the middle one, a waxed oxidized pipe under a second rod; `summon minecraft:lightning_bolt` on each rod; `doFireTick` false
@@ -261,7 +263,7 @@ expect create:fluid_pipe.*CreativeOxidationStage: "exposed"
 > execute positioned 4 100 166 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
 expect create:fluid_pipe.*CreativeOxidationStage: "oxidized"
 > execute positioned 4 100 170 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
-expect create:fluid_pipe.*CreativeOxidationStage: "exposed", CreativeOxidationWaxed: 1b
+expect (?=.*CreativeOxidationStage: "exposed")(?=.*CreativeOxidationWaxed: 1b)create:fluid_pipe
 reject Parsing error loading recipe creativeoxidation:
 look Spout over a Depot fed 1000 mB of water: a plain Fluid Pipe comes out Exposed (one pass, 250 mB used), a Weathered one Oxidized, a Waxed Exposed one is not filled; JEI shows the staged pipe recipes in Create's Spout Filling and Fan Washing categories with the staged items
 ## SQ-OXD-13 | old-jar recipes rebuilt: copper block, cut copper, shingles, tiles by spout; Copper Splashing moved
@@ -282,7 +284,7 @@ expect verb=rdetail id=creativeoxidation:createsplashing/copper_block_exposed se
 > cdevtest rdetail create_oxidized:
 > cdevtest rdetail creativecompat:createsplashing/
 reject verb=rdetail id=create_oxidized:
-reject verb=rdetail id=creativecompat:createsplashing/
+reject verb=rdetail id=creativecompat:createsplashing/(?!cardboard)
 > forceload add 0 176 32 192
 > fill 0 99 178 30 99 178 minecraft:stone
 > setblock 0 100 178 create:creative_motor[facing=east]

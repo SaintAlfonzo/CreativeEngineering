@@ -117,6 +117,10 @@ look crypt: ground ring at the entrance roof, no pit, rooms open (screenshots in
 @pass at least half the castles kept; lines show `limit 400` for mound; tp to one kept castle on a slope: no earth over more than 6 blocks of air (ST-240); write the per-fit table into brief #4
 @fails most cancels on air in highlands: drop `land/highlands` from its fits (brief #4 option 2)
 @from batches/r1031/w1_earthfill.qb
+# 2026-11-28 (judge-2a7, r1126q2a): {AH} was captured in SQ-EF-05, outside this selection (placeholders unset): capture it here as SQ-EF-05 does
+> execute positioned 2144 70 -2592 run locate biome terralith:alpine_highlands
+waitlog nearest terralith:alpine_highlands is at 300
+capture AH is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > chunky center {AH1} {AH3}
 > chunky radius 400
 > chunky start
@@ -173,8 +177,13 @@ look tp to one: its dry part stands, no piece over the water (ST-297); a broken-
 > execute positioned 2144 70 -2592 run locate biome minecraft:river
 waitlog nearest minecraft:river is at 300
 capture RV is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+# 2026-11-28 (judge-2a7, r1126q2a): the row read the log right after the place commands (10 log lines, no reply yet); forceload the area, wait for each place reply like SQ-EF-05
+> forceload add {RV1-64} {RV3-64} {RV1+104} {RV3+64}
+sleep 60
 > execute positioned {RV1} 80 {RV3} run place structure creativeworldgen:meta/farmers_camp
+waitlog (Generated structure|Failed to place structure) 180
 > execute positioned {RV1+40} 80 {RV3} run place structure creativeworldgen:meta/farmers_camp
+waitlog (Generated structure|Failed to place structure) 180
 expect \[earth-fill\].*pruned
 reject \[earth-fill\].*farmers_camp.*CANCELLED
 look the meta builds; a "dropped K of N parts" line only for a part still over its limits (ST-298)

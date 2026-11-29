@@ -119,7 +119,8 @@ waitlog (The nearest farmers_structures:aquacultures_carp|Could not find) 900
 expect Could not find
 reject The nearest farmers_structures:aquacultures_carp
 > locate structure farmers_structures:squids
-waitlog (The nearest farmers_structures:squids|Could not find) 900
+# 2026-11-28 (judge-2a7, r1126q2a): the bare `Could not find` matched the carp reply above, so the wait ended before the squids answer; anchor it to the squids id
+waitlog (The nearest farmers_structures:squids|Could not find a structure of type "farmers_structures:squids") 900
 expect The nearest farmers_structures:squids is at
 ## SQ-FSD-07 | structure groups: Farmer's sets in group remote, no carp (queue group B: registry only)
 @group B

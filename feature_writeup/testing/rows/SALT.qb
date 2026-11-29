@@ -1361,7 +1361,11 @@ expect \[salttest\] NOTE rain cases: .*isRainingAt true
 sleep 3
 > time set 1000
 > gamerule doDaylightCycle false
-> fill 5200 -60 5200 5212 -60 5212 minecraft:oak_fence hollow
+# r1126q2a judge-2a6: a one-layer "hollow" fill filled the whole 13 x 13 with fence (bot and cows stuck in it, use FAIL): four wall lines
+> fill 5200 -60 5200 5212 -60 5200 minecraft:oak_fence
+> fill 5200 -60 5212 5212 -60 5212 minecraft:oak_fence
+> fill 5200 -60 5200 5200 -60 5212 minecraft:oak_fence
+> fill 5212 -60 5200 5212 -60 5212 minecraft:oak_fence
 > pbot spawn lk10 5206 -60 5206 minecraft:overworld survival
 sleep 3
 > pbot inv lk10 clear
@@ -1464,7 +1468,8 @@ end
 > cdevtest state 5400 -60 5400
 > cdevtest state 5400 -59 5400
 > cdevtest items 5400 -60 5400 4
-expect verb=state pos=5400,-60,5400 state="?minecraft:air
+# r1126q2a judge-2a6: Creative Compat's layer fall (salt.md B4) drops the layer into the emptied lick cell, so that cell is air or the fallen layers=3
+expect verb=state pos=5400,-60,5400 state="?(minecraft:air|vintagedelight:salt\[layers=3\])
 expect verb=items items=\S*vintagedelight:salt_dust:[1-9]
 reject verb=state pos=5400,-59,5400 state="?vintagedelight:salt\[layers=[12]\]
 reject verb=items items=(\S*,)?salt:salt:\d
@@ -1552,7 +1557,7 @@ reject \[cdevtest\] .*done=0
 ## SQ-SALT2-16 | Salt Melt in a dispenser: a stack of 4 melts and keeps the used one in the dispenser
 @group A
 @commands Dispenser with 4 unused Salt Melts facing down onto `minecraft:snow[layers=8]`; power once; `/cdevtest inv` of the dispenser
-@pass snow 8 -> 5 layers (3 of 8 layers melt per use, `saltMeltSnowLayers`); the dispenser holds 3 unused and 1 with `Damage:1` in another slot; no item entity near it
+@pass snow 8 -> 4 layers (4 of 8 layers melt per use, `saltMeltSnowLayers` default 4 since the changelog [3]; r1126q2a judge-2a6); the dispenser holds 3 unused and 1 with `Damage:1` in another slot; no item entity near it
 @fails 4 at Damage 1: split missing in `SaltMeltItem.Dispense`; snow stays: `isSaltable` gate on snow layers
 @reviewed 2026-11-26
 # r1126q: the dispenser as SQ-PS15-07 (facing down onto the block below)
@@ -1566,7 +1571,7 @@ sleep 1
 > cdevtest state 5540 -61 5540
 > cdevtest inv 5540 -60 5540
 > cdevtest items 5540 -60 5540 5
-expect verb=state pos=5540,-61,5540 state="?minecraft:snow\[layers=5\]
+expect verb=state pos=5540,-61,5540 state="?minecraft:snow\[layers=4\]
 expect verb=inv .*item=salt:salt_melt\*3
 expect verb=inv .*item=salt:salt_melt\*1\{Damage:1\}
 reject verb=items items=\S*salt:salt_melt
@@ -1597,7 +1602,7 @@ expect verb=use main=vintagedelight:salt_dust\*3 off=empty state="?minecraft:wat
 expect verb=state pos=5580,-61,5580 state="?minecraft:water
 reject verb=state pos=5580,-60,5580 state="?\S*rare_ice
 expect verb=use main=salt:salt_melt\*1\{Damage:1\} off=empty state="?minecraft:water
-expect verb=use main=salt:salt_melt\*1 off=empty state="?minecraft:blue_ice
+expect verb=use main=salt:salt_melt\*1(\{Damage:0\})? off=empty state="?minecraft:blue_ice
 reject verb=use main=salt:salt_melt\*1\{Damage:[1-9]\} off=empty state="?minecraft:blue_ice
 reject \[cdevtest\] .*done=0
 look no block with rare_ice in its id appears on the ice (state lines above show water)
@@ -1633,8 +1638,9 @@ waitlog The nearest minecraft:beach is at \[-?\d+, [~\d-]+, -?\d+\] 600
 capture SB The nearest minecraft:beach is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {SB1-32} {SB3-32} {SB1+32} {SB3+32}
 sleep 10
-> cdevtest count {SB1-32} 30 {SB3-32} {SB1+32} 100 {SB3+32} hearthandharvest:placed_rock_salt_block
-> cdevtest count {SB1-32} 30 {SB3-32} {SB1+32} 100 {SB3+32} salt:raw_rock_salt_block
+# 2026-11-28 (judge-2a7, r1126q2a): 65 x 71 x 65 is over cdevtest count's 262144-block limit (error, done=0); y 30..90 is 257725
+> cdevtest count {SB1-32} 30 {SB3-32} {SB1+32} 90 {SB3+32} hearthandharvest:placed_rock_salt_block
+> cdevtest count {SB1-32} 30 {SB3-32} {SB1+32} 90 {SB3+32} salt:raw_rock_salt_block
 > setblock {SB1} 150 {SB3} salt:raw_rock_salt_block
 > cdevtest state {SB1} 150 {SB3}
 > fill {SB1+2} 150 {SB3} {SB1+4} 150 {SB3} salt:raw_rock_salt_block

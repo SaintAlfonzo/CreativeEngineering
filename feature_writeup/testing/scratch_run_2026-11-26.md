@@ -338,6 +338,67 @@ Compat rebuilt as 235159e21 by the same Gradle call but with no source change si
     368, no doc count), SQ-GLD-11 (milk removed 2026-11-22), SQ-SLT-03 (zz_salt_probe.js expects raw rock salt to stay
     raw; placed-twin swap documented in salt.md).
   - Doc drift: hearth_and_harvest.md still names `litterChance` and the -03 jar.
+- 2026-11-27 08:06 stall wake at step 169 (RD.qb): SQ-LE-06 `locate structure #creativeworldgen:group/desert_temples`
+  names a structure set, not a structure tag ("There is no structure with type"), so its 900 s waits ran out (row
+  fault, not a hang). Disk 18 GB free (97 %): the orchestrator asked the owner which data may go (question open
+  2026-11-27 08:10 to at most 2026-11-28 17:37, so no orchestration for up to 33.5 h; the drive ran on unattended:
+  later questions in this run go as text while the work goes on).
+- 2026-11-28 16:22 R2a drive done, 180 steps (the 121 planned sections expanded into 180 boots and world groups).
+- 17:40 cleanup (owner OK 2026-11-28): world folders and pinned jar copies under srv/ of r1126q, r1126qr, r1126q2a
+  steps 1 to 90, r1124w7, r1125pub and r1120nv (list `perf/runs/r1126q/cleanup_2026-11-28.txt`, 520 paths); JFR
+  recordings of the closed perf sessions r1120nv, r1121nv, r1123cd, r1124fx and r1125pub (513 files,
+  `cleanup_jfr_2026-11-28.txt`; their summary.md kept). 13 GB -> 33 GB free.
+- 17:45 steps 91 to 180 raw: LOOK 106, FAIL 80, PASS 43, HARNESS 20 (249 rows); judges 2a5 (steps 91 to 121), 2a6 (122
+  to 150), 2a7 (151 to 180) started; tools-T1 adds a central qrun filter for environment fault (1) before R2b.
+- 18:05 tools-T1: central benign boot-line filter in qrun.py (`BENIGN_BOOT` / `BENIGN_RECIPES` / `benign()`, applied
+  to reject, bootreject and kjsreject only): KubeJS recipe-parse WARNs of `create:*/compat/` and `railways:` recipes
+  whose `forge:mod_loaded` mod is absent, 8 pinned unconditional upstream recipes, and dramaticdoors / fulleng
+  advancement parse errors; never our namespaces. Test PROC-30 (qtests.py), gotchas.md entry, replay
+  `tools/scratch_query/replay_benign.py`: 7 failed reject checks clear (SQ-WT-04, SQ-PS15-18, SQ-STN-04, SQ-NEST-01,
+  SQ-ENM-03, -04, SWP-06); only-this-cause rows SQ-STN-04, SQ-NEST-01, SQ-ENM-04. Commit 0f013223a.
+- judge-2a5 (steps 91 to 121, 89 rows): PASS 27, FAIL 6, BATCH-FAULT 26 (20 fixed and queued, rerun2.txt 61 ids),
+  HARNESS 5, LOOK 30 left (owner / visual).
+  - Finding: Snow! Real Magic melts placed snow (SQ-PS15-17, -19, -21, likely -18 and -23 to -27): melting.md and
+    snow_real_magic.md R6 say `snowNeverMelt = true`, but the pack has no `config/snowrealmagic-common.toml` (nor in
+    configs_edited); the srv got SRM's default. Pack config, not patched.
+  - FAIL SQ-RE-40: iron Hearth & Harvest goat milk bucket does not pour into the wooden cauldron (3 of 4 buckets).
+  - FAIL SQ-PST-11b: grass spread winter/spring 0.15 against 0.35 to 0.85 (SQ-PST-03 0.44).
+  - FAIL SQ-RDB-02: tag diff beyond the allowed groups (creativecompat:burn/to_ash, physics/family/container,
+    diet_log_foods); older baseline, owner ruling. SQ-PS15-14 known (jar -19; rerun SQ-PWG-98).
+  - Not simple: SQ-OXD-06, SQ-FDB-07, SQ-MDP-14 (unproven), SQ-PROC-01, -14 (srv boots the dev mods set, not the staged
+    payload: @@modset), SQ-FGD-15 (group B placeholders).
+  - Review at write-back: SQ-PWG-18 changed `items 0` -> `items 2` where the doc contradicts itself (a docs finding);
+    SQ-PS-01 rdetail shows four sugar, the look three.
+  - New environment notes: Redeco `Not a JSON object: null` tag lines at every boot (third party); the known
+    bone_broth duplicate-key ERROR (TODO dishes #36) trips `(Exception|ERROR).*creativedelight` rejects.
+- judge-2a6 (steps 122 to 150, 74 rows): PASS 37, FAIL 6 (incl. SQ-RPI-11 HARNESS read as product), BATCH-FAULT 23
+  (13 fixed and queued, plus SQ-STN-04 env fault 1), LOOK 8 (SQ-RFX-02, -19, -30 dump drift; SQ-RFX-24, SQ-SPF-22 lang
+  keys only; SQ-SPF-73, SQ-CDM2-02, SQ-NEST-02 zero worldgen totals).
+  - FAILs: SQ-RFX-28 British spelling in our config comments (CDConfig.java, CWGConfig.java, BlockRunnerFovMixin.java);
+    SQ-RPI-11 diversity drops 8.04 -> 7.85 on a family repeat (Diversity / FoodListMixin); SQ-RPI-12
+    `#solraspberrypie:no_diet` empty, drinks tag lacks farmersrespite:coffee; SQ-SALT2-11 salt layer on a
+    heavily_licked block refused; SQ-SRM-05 snowed pad fully grassed (81 blocks); SQ-TPF-10 Debugify MC-206922 on,
+    no drops from lightning-killed cows. Observation: SQ-SALT2-12 boot with members.salt = false still logs
+    "[salt] Create salting: 223 mixes added" (salt.md says off).
+  - BF-FIX: SQ-RFX-06, -12, -15, -18, -21, SQ-RPI-13, -92, SQ-SALT2-10, -12, -16, -17, SQ-SPF-14, -51.
+  - Not simple: SQ-RFX-33 (stale 2026-11-17 dump baseline), SQ-SALT2-14 (Power Grid not in the modset), SQ-TSY-01
+    (needs a client), SQ-UPG-01, -06, -09, -10, -11 (1.2.02 boot 1 broke at `nsmfix dims`, spreadplayers chunk out of
+    bound), SQ-UPG-14 (Storage Delight missing from the release_1202 modset).
+  - Environment notes: a row across the 00:00 latest.log rotation loses its segment (SALT2-12); bootexpect/bootreject
+    read only the last boot (gotchas has it in part).
+- judge-2a7 (steps 151 to 180, 86 rows): PASS 18, FAIL 15, BATCH-FAULT 35 (23 fixed and queued), INCONCLUSIVE 13,
+  HARNESS 5. FAILs: SQ-BLC-02 (shipped biome_layout_cache.json.gz stale), SQ-CWG-09, SQ-SPF-72 (Forgiving Void does not
+  lift fake players), SQ-CWG-10 (build_deploy dry run: 4 preflight errors), SQ-DNR-E-02 (end_house not locatable),
+  SQ-VTD9-01 (magic peanut saplings do not grow), SQ-FSD-05 (cook pool gaps, upstream), SQ-HH-307 (mums 3 < 8),
+  SQ-MIN-04 (no dragon breath potion mixing with Central Kitchen), SQ-SPF-70 (ruin_scatter over deep water), SQ-MOB-N5
+  (no villager in any creature list), SQ-PSD-06 (no cotton in villages), SQ-FN-02, -03 (fishing net loot 0 of 5000),
+  SQ-GFB-02 (119 falling blocks after the warp), SQ-HCS-03 (9 nests in 961 chunks). New env note: railways loot-table
+  parse lines for absent mods (SQ-MIN-03), same family as fault 1.
+- 2026-11-28 18:40 owner wind-down: R2b (318 rows) and the rerun2 drive (98 ids) not run; perf session r1126q2
+  stopped, report running in the background (`perf/runs/r1126q/perf_report_r1126q2.out`, summary in
+  `perf/sessions/r1126q2/summary.md`). Resume: pre-screen fixes for the hunger rows SQ-SPF-80, SQ-RPI-07, SQ-TX-09,
+  -10, SQ-WC-03, then `perf/runs/r1126q/start_r2b.sh`; reruns `qrerun.py perf/runs/r1126q/rerun2.txt` -> drive
+  r1126q2r.
 
 ## 8. Final verdicts (R1, judged 2026-11-26 10:25)
 
@@ -426,6 +487,23 @@ SQ-MND-18 FAIL is unproven (diagnostics added, rerun queued); SQ-FGD-15c has no 
 | SQ-FGD-12m | BATCH-FAULT | reclassified from FAIL: runner-1, 2026-11-26 10:20: environment fault, qrun's probe-copy /reload (zq_biomegrid.js) at 04:16:01 dropped Chunky's commands, every chunky line 'Unknown or incomplete command'; fixed in qdrive.py (probes copied before boot); rerun; timeout 5400 s waiting for /Task finished/; shell exit 1: ; open look 1: "chunks with a match by surface biome": mushroom_fields at least 300 chunks; huge inky about 1 of 3 chunks, huge morel 1 of 4; inky and morel singles at depth 0..1; colonies next to dirt / podzol |
 
 Counts: PASS 42, BATCH-FAULT 18, FAIL 15, LOOK 3
+### 8.2 Run overview (R1, r1126qr, R2a; judged 2026-11-28)
+
+Latest verdict per id across the three drives (`qrun.py table perf/runs/r1126q/s*_res perf/runs/r1126qr/s*_res
+perf/runs/r1126q2a/s*_res`, saved as `perf/runs/r1126q/final_table.md`):
+
+| Drive | Rows | PASS | FAIL | BATCH-FAULT | LOOK | INCONCLUSIVE | HARNESS |
+|---|---|---|---|---|---|---|---|
+| r1126q (R1, 51 steps) | 115 | 66 | 17 | 24 | 8 | 0 | 0 |
+| r1126qr (rerun, 15 steps) | 22 | 15 | 1 | 6 | 0 | 0 | 0 |
+| r1126q2a (R2a, 180 steps) | 909 | 667 | 40 | 133 | 40 | 16 | 13 |
+| Latest per id | 1024 | 747 | 57 | 144 | 47 | 16 | 13 |
+
+Product findings to file as TODO rows (write-back pending): Snow! Real Magic config missing (`snowNeverMelt`),
+SQ-TER-07 worldgen tag keep path, SQ-HH-323 corn maze chests, SQ-HH-1307 sap bucket, SQ-HH-1603 watering can, SQ-HH-448
+crows, SQ-RE-40 iron goat milk bucket, SQ-RPI-11, -12, SQ-RFX-28 spelling, SQ-TPF-10, SQ-SALT2-11, SQ-SRM-05,
+SQ-PST-11b, SQ-MND-18, SQ-MELT-11, -17, -18, -20, SQ-VH-06c (known), and the judge-2a7 list above.
+Tooling fixed in-run: qdrive preinstall_probes (Chunky /reload), drive_stallwait.sh, qrun benign boot-line filter.
 
 ## Queue banner lines
 

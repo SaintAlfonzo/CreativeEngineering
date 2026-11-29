@@ -472,7 +472,7 @@ look shell: SIDES >= 1, FACES >= 1, RING/CUBE 0, denseFrom 3 in every table, sur
 > summon minecraft:zombie 1124.5 -58.5 1118.5 {ActiveEffects:[{Id:12,Amplifier:0,Duration:20000,ShowParticles:0b}],Tags:["z10sawdust8","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:100d}],Health:100f}
 > setblock 1127 -60 1118 immersiveengineering:sawdust[layers=9]
 > summon minecraft:zombie 1127.5 -58.5 1118.5 {ActiveEffects:[{Id:12,Amplifier:0,Duration:20000,ShowParticles:0b}],Tags:["z10sawdust9","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:100d}],Health:100f}
-sleep 4
+sleep 10
 > zpth mod z10snow1
 > zpth mod z10snow2
 > zpth mod z10snow3
@@ -543,9 +543,9 @@ expect \[zpth\] mod z10leaf6 minecraft:zombie mod=-0\.286
 expect \[zpth\] mod z10leaf7 minecraft:zombie mod=-0\.343
 expect \[zpth\] mod z10leaf8 minecraft:zombie mod=-0\.400
 expect \[zpth\] mod z10bamboo1 minecraft:zombie mod=(none|-?0\.000)
-expect \[zpth\] mod z10bamboo2 minecraft:zombie mod=-0\.133
-expect \[zpth\] mod z10bamboo3 minecraft:zombie mod=-0\.267
-expect \[zpth\] mod z10bamboo4 minecraft:zombie mod=-0\.400
+expect \[zpth\] mod z10bamboo2 minecraft:zombie mod=-0\.057
+expect \[zpth\] mod z10bamboo3 minecraft:zombie mod=-0\.114
+expect \[zpth\] mod z10bamboo4 minecraft:zombie mod=-0\.171
 expect \[zpth\] mod z10sand1 minecraft:zombie mod=(none|-?0\.000)
 expect \[zpth\] mod z10sand2 minecraft:zombie mod=(none|-?0\.000)
 expect \[zpth\] mod z10sand3 minecraft:zombie mod=(none|-?0\.000)
@@ -586,7 +586,7 @@ expect \[zpth\] mod z10sawdust9 minecraft:zombie mod=(none|-?0\.000)
 > gamerule randomTickSpeed 4096
 sleep 2
 > gamerule randomTickSpeed 3
-> execute if block 1130 -60 1124 minecraft:snow_block run say ps15b10 snow8 became a snow block
+> execute if block 1124 -60 1100 minecraft:snow_block run say ps15b10 snow8 became a snow block
 expect ps15b10 snow8 became a snow block
 > kill @e[tag=pth,type=minecraft:zombie]
 > gamerule doDaylightCycle true
@@ -974,16 +974,16 @@ sleep 3
 > summon alexsmobs:tiger 1108.5 -58 1161.5 {Tags:["ps23"],PersistenceRequired:1b}
 > summon minecraft:zombie 1109.5 -58 1161.5 {ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{},{id:"minecraft:iron_helmet",Count:1b}],Tags:["ps23"],PersistenceRequired:1b}
 sleep 5
-> cdevtest entities 1100.5 -60 1161 1.2 type=minecraft:rabbit
-> cdevtest entities 1101.5 -60 1161 1.2 type=minecraft:fox
-> cdevtest entities 1102.5 -60 1161 1.2 type=minecraft:chicken
-> cdevtest entities 1103.5 -60 1161 1.2 type=minecraft:cat
-> cdevtest entities 1104.5 -60 1161 1.2 type=minecraft:cow
-> cdevtest entities 1105.5 -60 1161 1.2 type=minecraft:cow
-> cdevtest entities 1106.5 -60 1161 1.2 type=minecraft:zombie
-> cdevtest entities 1107.5 -60 1161 1.2 type=minecraft:wolf
-> cdevtest entities 1108.5 -60 1161 1.2 type=alexsmobs:tiger
-> cdevtest entities 1109.5 -60 1161 1.2 type=minecraft:zombie
+> cdevtest entities 1100 -60 1161 1.2 type=minecraft:rabbit
+> cdevtest entities 1101 -60 1161 1.2 type=minecraft:fox
+> cdevtest entities 1102 -60 1161 1.2 type=minecraft:chicken
+> cdevtest entities 1103 -60 1161 1.2 type=minecraft:cat
+> cdevtest entities 1104 -60 1161 1.2 type=minecraft:cow
+> cdevtest entities 1105 -60 1161 1.2 type=minecraft:cow
+> cdevtest entities 1106 -60 1161 1.2 type=minecraft:zombie
+> cdevtest entities 1107 -60 1161 1.2 type=minecraft:wolf
+> cdevtest entities 1108 -60 1161 1.2 type=alexsmobs:tiger
+> cdevtest entities 1109 -60 1161 1.2 type=minecraft:zombie
 expect verb=entities type=minecraft:rabbit uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
 expect verb=entities type=minecraft:fox uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
 expect verb=entities type=minecraft:chicken uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=

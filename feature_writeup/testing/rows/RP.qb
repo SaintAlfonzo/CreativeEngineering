@@ -821,10 +821,12 @@ look the ForgeCaps text: the Liquid Diet Log (`drinks`) holds the hot cocoa and 
 @fails `create/filling_pot_mirrors.js` rows, `NCH.fdCooking` (Item.of count)
 @reviewed 2026-11-26
 # written 2026-11-26 (r1126q writer-5): recipe reads; ids are `pot_mirror/<result name>` (`kubejs/data/creativedelight/kubejs/create/filling_pot_mirrors.js`); the live pot craft stays an owner look
-> cdevtest recipes pot_mirror max=100
+> cdevtest recipes creativedelight:farmersdelightcooking/pot_mirror max=100
+# r1126q2a judge-2a6: the text filter hit the Slice & Dice mirror copies too (92 = 46 x 2): count only the creativedelight ids
 > cdevtest rdetail creativedelight:farmersdelightcooking/pot_mirror/chocolate_apple
-waitlog verb=recipes text=pot_mirror n=[0-9]+ 30
-expect verb=recipes text=pot_mirror n=(4[0-9]|5[0-9])\b
+> cdevtest rdetail creativedelight:farmersdelightcooking/pot_mirror/glazed_porkchop
+waitlog verb=recipes text=creativedelight:farmersdelightcooking/pot_mirror n=[0-9]+ 30
+expect verb=recipes text=creativedelight:farmersdelightcooking/pot_mirror n=(4[0-9]|5[0-9])\b
 expect verb=rdetail id=creativedelight:farmersdelightcooking/pot_mirror/chocolate_apple serializer=farmersdelight:cooking result=create_factory:chocolate_apple\*2 ingredients=\S*minecraft:apple\S*
 expect verb=rdetail id=creativedelight:farmersdelightcooking/pot_mirror/glazed_porkchop .*result=\S*glazed_porkchop\*2
 kjsreject (?i)filling_pot_mirrors.*error
@@ -1064,18 +1066,18 @@ look shell output: `non-whole []`; `has` lists 18, 19, 26, 27, 49, 50 (the forme
 @fails `LadderLoader.load` hash check, PR-RP-22 log lines
 @reviewed 2026-11-26
 # written 2026-11-26 (r1126q writer-5): the scratch server's defaultconfigs is a copy (scratch_server.sh), so the default edits never touch the instance; the 'one threshold' edit is a change of the file's `_comment` (any content change moves the SHA-1 the loader compares); the hand edit is one appended space (still valid JSON)
-bootexpect Seeded .*ladder\.json from .*defaultconfigs
 shell L=$(sed -n "s/^level-name=//p" server.properties); W="$L/serverconfig/solraspberrypie"; D=defaultconfigs/solraspberrypie/ladder.json; test -f "$W/ladder.json" && test -f "$W/ladder.json.seeded" && diff -q "$W/ladder.json" "$D" && echo SEEDED
 edit python3 -c 'import json, sys; p = sys.argv[1]; d = json.load(open(p)); d["_comment"] = d.get("_comment", "") + sys.argv[2]; json.dump(d, open(p, "w"), indent=1)' defaultconfigs/solraspberrypie/ladder.json " [RPI92 default A]"
 restart
-bootexpect Updated .*ladder\.json from .*\(the copy was unedited; old copy saved as .*\.bak\)
-bootreject Could not seed or update
-bootreject Updated .*(/home/|/Users/|[A-Za-z]:\\)
 shell L=$(sed -n "s/^level-name=//p" server.properties); W="$L/serverconfig/solraspberrypie"; D=defaultconfigs/solraspberrypie/ladder.json; diff -q "$W/ladder.json" "$D" && ls "$W" | grep -E "ladder\.json\..*\.bak" && echo UPDATED
 shell L=$(sed -n "s/^level-name=//p" server.properties); W="$L/serverconfig/solraspberrypie"; D=defaultconfigs/solraspberrypie/ladder.json; sha1sum "$W/ladder.json" | cut -d" " -f1 > ../rpi92_before.txt; cat ../rpi92_before.txt
 edit L=$(sed -n "s/^level-name=//p" server.properties); W="$L/serverconfig/solraspberrypie"; D=defaultconfigs/solraspberrypie/ladder.json; python3 -c 'import sys; p = sys.argv[1]; open(p, "a").write(" ")' "$W/ladder.json"
 edit python3 -c 'import json, sys; p = sys.argv[1]; d = json.load(open(p)); d["_comment"] = d.get("_comment", "") + sys.argv[2]; json.dump(d, open(p, "w"), indent=1)' defaultconfigs/solraspberrypie/ladder.json " [RPI92 default B]"
 restart
+# r1126q2a judge-2a6: boot checks read only the last boot, so boots 1 and 2 are read by shell from the kept logs (qrun_bootN.log)
+shell grep -E 'Seeded .*ladder\.json from .*defaultconfigs' logs/qrun_boot1.log
+shell grep -E 'Updated .*ladder\.json from .*\(the copy was unedited; old copy saved as .*\.bak\)' logs/qrun_boot2.log
+shell ! grep -E 'Could not seed or update|Updated .*(/home/|/Users/|[A-Za-z]:\\)' logs/qrun_boot1.log logs/qrun_boot2.log
 bootexpect differs from .*and was edited or predates edit tracking; kept
 bootreject Updated .*ladder\.json from
 bootreject Could not seed or update

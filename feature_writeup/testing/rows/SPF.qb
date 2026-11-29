@@ -213,12 +213,18 @@ look Killed N entities with N = [shrapnel] count (24 default); vein undo (SQ-CEN
 @fails cats gated mixins off (`domesticationinnovation`, `cozy`); `QuarkSafeSort` mixin missing
 @from batches/r1106spf/b1.qb
 @reviewed 2026-11-16
+# r1126q2a judge-2a6: "no player qa" -- the bot was never spawned in this row; it is spawned next to the cat and removed at the end
+> forceload add -16 -32 -8 -20
+sleep 2
+> pbot spawn qa -12 -60 -23 minecraft:overworld survival
+sleep 3
 > summon minecraft:cat -12 -60 -26 {Tame:0b}
 > pbot hold qa domesticationinnovation:feather_on_a_stick
 > cdevtest useair as=qa hand=both
 sleep 2
 > data get entity @e[type=minecraft:cat,limit=1,sort=nearest,x=-12,y=-60,z=-26] Brain
 shell grep -iE "FeatherAttack|feather" logs/latest.log | tail -3
+> pbot remove qa
 look cat reacts (log line or memory); Quark sort is in the Trinket Case probe (SQ-CMG-05 tcprobe sort)
 expect verb=useair who=\S+ hand=main result=
 reject \[cdevtest\] verb=\S+ .*error=
@@ -364,26 +370,26 @@ reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-SPF-51 | Equipment moved in: wooden water bucket place and pick up, fletching recipes
 @group A
-@commands Equipment, moved in 2026-11-06: the fixture wooden water bucket placed and picked up (bot); `/zq recipes` arrow fletching; `/zq makes creativeengineering:wooden_bucket`
+@commands Equipment, moved in 2026-11-06: the fixture wooden water bucket placed and picked up (bot); `/zq recipes` arrow fletching; `/zq makes creativedelight:wooden_bucket`
 @pass bucket places and refills, keeps its id; fletching and bucket recipes present
 @fails bucket registry now in Equipment but its model or item class still in Engineering
 @from batches/r1106spf/b1.qb
 @reviewed 2026-11-16
 > tp qa -10 -60 -40
-> pbot hold qa creativeengineering:wooden_water_bucket
+> pbot hold qa creativedelight:wooden_water_bucket
 > pbot use qa -10 -61 -42 up
 sleep 1
 > execute if block -10 -60 -42 minecraft:water
 > data get entity qa SelectedItem
-> pbot hold qa creativeengineering:wooden_bucket
+> pbot hold qa creativedelight:wooden_bucket
 > pbot use qa -10 -60 -42 up
 sleep 1
 > data get entity qa SelectedItem
-> cdevtest makes creativeengineering:wooden_bucket
+> cdevtest makes creativedelight:wooden_bucket
 > cdevtest recipes fletching
 > tp qa -20 -60 -24
 look water placed, empty wooden bucket after; bucket refilled with water (wooden_water_bucket) on the second use; bucket and fletching recipes present
-expect verb=makes item=creativeengineering:wooden_bucket n=[1-9]
+expect verb=makes item=creativedelight:wooden_bucket n=[1-9]
 expect verb=recipes text=fletching n=[1-9]
 reject \[cdevtest\] verb=\S+ .*error=
 

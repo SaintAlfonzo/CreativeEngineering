@@ -51,17 +51,14 @@ look the solve on the boot took about 10 s (override lines), the rewritten file 
 @pass A solve with the new value and the file rewritten with a new key; restore the value, boot: solve again (the file holds the shipped key again), then `(disk)` on the boot after
 @fails `(disk)` right after the edit: the key misses the config
 @reviewed 2026-11-26
+# 2026-11-28 (judge-2a7, r1126q2a): bootexpect/bootreject read the LAST boot only, so the mid-row pairs failed on the disk-reuse boot; the key shell checks prove the solves (key1 differs from the restored key), so only the final boot pair stays.
 # 2026-11-26 (writer-3): three boots in one row; the edits run in OUT/srv while the server is down. The config is copied from the
 # instance first so the edit has a file to change (the pack's kubejs may not be in srv).
 edit mkdir -p kubejs/generation_scripts/worldgen && cp -f "$INST/kubejs/generation_scripts/worldgen/biome_config.json" kubejs/generation_scripts/worldgen/biome_config.json && python3 -c "import json,sys; p='kubejs/generation_scripts/worldgen/biome_config.json'; d=json.load(open(p)); d['dimensions']['minecraft:overworld']['biomes']['minecraft:badlands']['multiplier']=1.5; json.dump(d,open(p,'w'),indent=2)"
 restart
-bootexpect \[biome-tuning\] override minecraft:overworld
-bootreject \[biome-tuning\] inputs unchanged, reusing the last solve \(disk\)
 shell zcat kubejs/generation_scripts/worldgen/biome_layout_cache.json.gz | python3 -c "import json,sys; print(json.load(sys.stdin)['key'])" > .blc3_key1 && test -s .blc3_key1
 edit cp -f "$INST/kubejs/generation_scripts/worldgen/biome_config.json" kubejs/generation_scripts/worldgen/biome_config.json
 restart
-bootexpect \[biome-tuning\] override minecraft:overworld
-bootreject \[biome-tuning\] inputs unchanged, reusing the last solve \(disk\)
 shell zcat kubejs/generation_scripts/worldgen/biome_layout_cache.json.gz | python3 -c "import json,sys; print(json.load(sys.stdin)['key'])" > .blc3_key2 && test -s .blc3_key2 && ! cmp -s .blc3_key1 .blc3_key2 && zcat "$INST/kubejs/generation_scripts/worldgen/biome_layout_cache.json.gz" | python3 -c "import json,sys; print(json.load(sys.stdin)['key'])" | cmp .blc3_key2 - && echo "key changed with the edit, back to the shipped key after the restore"
 restart
 bootexpect \[biome-tuning\] inputs unchanged, reusing the last solve \(disk\)

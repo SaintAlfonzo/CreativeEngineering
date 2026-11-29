@@ -554,7 +554,7 @@ sleep 1
 expect \[cdevtest\] verb=use main=salt:salt_melt\*1\{Damage:1\} off=empty state="?minecraft:water
 expect \[cdevtest\] verb=use main=salt:salt_melt\*1\{Damage:2\} off=empty state="?minecraft:ice
 expect \[cdevtest\] verb=use main=salt:salt_melt\*1\{Damage:2\} off=empty state="?minecraft:blue_ice
-expect \[cdevtest\] verb=use main=salt:salt_melt\*1\{Damage:3\} off=empty state="?minecraft:snow\[layers=5\]
+expect \[cdevtest\] verb=use main=salt:salt_melt\*1\{Damage:3\} off=empty state="?minecraft:snow\[layers=4\]
 expect \[cdevtest\] verb=use main=salt:salt_melt\*1\{Damage:4\} off=empty state="?minecraft:air
 expect \[cdevtest\] verb=use main=salt:salt_melt\*1\{Damage:4\} off=empty state="?minecraft:stone
 expect \[cdevtest\] verb=use main=salt:salt_melt\*1\{Damage:63\} off=empty state="?minecraft:water
@@ -1213,10 +1213,10 @@ sleep 2
 # Rare Ice: a stick on plain ice does nothing
 > setblock 402 -61 892 minecraft:ice
 > cdevtest use 402 -61 892 held=minecraft:stick face=up
-expect has a value of 9\.0
-expect has a value of 21\.0
-expect has a value of 32\.0
-count has a value of 40\.0 == 2
+expect Value of attribute Armor for entity ps27 is 9\.0$
+expect Value of attribute Armor for entity ps27 is 21\.0$
+expect Value of attribute Armor for entity ps27 is 32\.0$
+count Value of attribute Armor for entity ps27 is 40\.0$ == 2
 expect \[cdevtest\] verb=use main=minecraft:stick\*1 off=empty state="?minecraft:ice
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property|No player was found)
 reject \[cdevtest\] verb=\S+ .*error=
@@ -1259,8 +1259,8 @@ reject \[cdevtest\] verb=\S+ .*error=
 expect \[cdevtest\] verb=use main=minecraft:torch\*2 off=empty state="?minecraft:campfire\[.*lit=false
 expect \[cdevtest\] verb=use main=minecraft:fire_charge\*2 off=empty state="?minecraft:campfire\[.*lit=false
 expect \[cdevtest\] verb=use main=minecraft:soul_torch\*1 off=empty state="?minecraft:soul_campfire\[.*lit=true
-count \[cdevtest\] verb=use main=minecraft:flint_and_steel .*state="?minecraft:campfire\[.*lit=false == 1
-count \[cdevtest\] verb=use main=minecraft:flint_and_steel .*state="?minecraft:soul_campfire\[.*lit=true == 1
+count \[cdevtest\] verb=use main=minecraft:flint_and_steel\*1(\{Damage:\d+\})? .*state="?minecraft:campfire\[.*lit=false == 1
+count \[cdevtest\] verb=use main=minecraft:flint_and_steel\*1(\{Damage:\d+\})? .*state="?minecraft:soul_campfire\[.*lit=true == 1
 look the three plain campfires stay unlit (torch and fire charge kept: 2 stay 2; the flint and steel line shows the campfire unlit and, if the line prints the stack, the same Damage as before); extinguish (fizz) sound each time; both soul campfires light (flint and steel used, soul torch 2 -> 1)
 
 ## SQ-PS15-31 | the End: a campfire lit any other way goes out at once; switch off restores lighting
@@ -1301,7 +1301,7 @@ waitlog \[creativecommon\] creativedelight-common\.toml reloaded 40
 expect \[cdevtest\] verb=state pos=102,60,32 state="?minecraft:campfire\[.*lit=false
 expect \[cdevtest\] verb=state pos=106,60,32 state="?minecraft:campfire\[.*lit=false
 expect \[cdevtest\] verb=state pos=110,60,32 state="?minecraft:campfire\[.*lit=false
-expect \[cdevtest\] verb=use main=minecraft:flint_and_steel\*1 .*state="?minecraft:campfire\[.*lit=true
+expect \[cdevtest\] verb=use main=minecraft:flint_and_steel\*1(\{Damage:\d+\})? .*state="?minecraft:campfire\[.*lit=true
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property|No player was found)
 reject \[cdevtest\] verb=\S+ .*error=
 look the three End campfires are unlit within a tick (fizz sound and smoke); with endUnlightable off flint and steel lights the End campfire (the first use line shows lit=true) and the Overworld control lights as before (the second lit=true line); the flame-enchanted bow and creative placements of the old text are not run

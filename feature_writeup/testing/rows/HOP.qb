@@ -141,7 +141,8 @@ reject \[cdevtest\] verb=\S+ done=0
 waitlog (minecraft:forest is at \[|Could not find) 300
 capture P is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {P1-128} {P3-128} {P1+127} {P3+127}
-sleep 90
+# 2026-11-28 (judge-2a7, r1126q2a): site 1 had 42016 of 65536 columns skipped (chunks not loaded after 90 s, server behind): wait 300 s for each 256-chunk box
+sleep 300
 > zhh2 countset {P1-128} 40 {P3-128} {P1+127} 120 {P3+127} hearthandharvest:hops_vine,farmersdelight:wild_carrots
 waitlog countset farmersdelight:wild_carrots: \d+ 120
 capture HV1 countset hearthandharvest:hops_vine: \d+ \(in (\d+) chunks\)
@@ -150,7 +151,7 @@ capture WC1 countset farmersdelight:wild_carrots: \d+ \(in (\d+) chunks\)
 waitlog (minecraft:forest is at \[(?!{P1}, )|Could not find) 300
 capture Q is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {Q1-128} {Q3-128} {Q1+127} {Q3+127}
-sleep 90
+sleep 300
 > zhh2 countset {Q1-128} 40 {Q3-128} {Q1+127} 120 {Q3+127} hearthandharvest:hops_vine,farmersdelight:wild_carrots
 waitlog countset farmersdelight:wild_carrots: \d+ 120
 capture HV2 countset hearthandharvest:hops_vine: \d+ \(in (\d+) chunks\)

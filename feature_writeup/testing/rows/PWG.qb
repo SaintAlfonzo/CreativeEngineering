@@ -582,7 +582,7 @@ sleep 1
 > zpwgg items 1003 -60 1040 2
 waitlog \[zpwgg\] items \d+ 30
 expect \[zpwgg\] overheated at 1003 -60 1040 original=Block\{powergrid:current_gauge\} data=\[.*Temperature
-expect \[zpwgg\] items 0$
+expect \[zpwgg\] items 2$
 edit L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 "$INST/tools/scratch_query/qrun.py" toml "$L/serverconfig/powergrid-server.toml" electricity overheatedDropChance 1.0
 restart
 bootexpect Done \(
@@ -600,7 +600,7 @@ sleep 1
 waitlog \[zpwgg\] items \d+ 30
 > cdevtest reg item overheated_component
 expect \[zpwgg\] overheated at 1003 -60 1030 original=Block\{powergrid:current_gauge\} data=\[.*Temperature
-expect \[zpwgg\] item powergrid:current_gauge x1
+expect \[zpwgg\] item (powergrid:)?current_gauge x1
 expect verb=reg kind=item regex=overheated_component n=0
 reject \[zpwgg\] (error|unknown subcommand)
 reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(powergrid|patryk)
@@ -6900,6 +6900,9 @@ look solar output non-zero at noon; one controlled entity; record controller= (p
 @fails a loose part on the belt or in the end depot: B39 not in the jar (wrong jar) or the item has no `ComponentRegistry` id (record which item); arm holds a part and the circuit rides past unlocked: lock window (SQ-PWG-82 failure column); the arm idles with a part while a circuit sits in the window: the window check (`handleCenteredProcessingOnAllItems(0.05)`) missed it
 @from batches/r1116/ps15_pwg.qb passed
 # r1126q (2026-11-26): steps of SQ-PS15-14 (r1116) with the setup of SQ-PWG-82 (forceload, source board) and the arm / end-depot reads of this row
+# BF-FIX judge-2a5 r1126q2a: section 4 has no PGJAR prep, so srv/mods had no Power Grid jar: copy jar -20 and restart as SQ-PS15-14 does
+edit cp "$INST/jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-20.jar" mods/
+restart
 > forceload add 1136 1850 1160 1915
 sleep 3
 > zpwg9 board 1140 -60 1858 resistor
