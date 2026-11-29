@@ -1,7 +1,7 @@
 # Post-scratch plan, run r1115 (written 2026-11-15)
 
-<!-- generated:status_index begin open_work sha1=9c2740850c4f -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 18 open TODO rows (Bug 2, Planned 2, Testing 14), 7 Complete.
+<!-- generated:status_index begin open_work sha1=b695c753786b -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 17 open TODO rows (Bug 2, Planned 2, Testing 13), 8 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -11,7 +11,6 @@
 | `tooling/scratch-1115-follow-ups #16` | Planned | C | Heap spill into warped forest: look in game |
 | `tooling/scratch-1115-follow-ups #1` | Testing | C | Wall exit lift: floor portal to wall portal stuck in floor |
 | `tooling/scratch-1115-follow-ups #5` | Testing | S | Salt layer may vanish when it melts a frozen block |
-| `tooling/scratch-1115-follow-ups #7` | Testing | S | Salt dust refills a lick (dispenser, hand, layer above) |
 | `tooling/scratch-1115-follow-ups #8` | Testing | S C | New item: Salt Melt |
 | `tooling/scratch-1115-follow-ups #9` | Testing | P | Investigate frozen decor melting |
 | `tooling/scratch-1115-follow-ups #13` | Testing | S P | Fix wild hops trunk search |

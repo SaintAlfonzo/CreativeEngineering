@@ -4,8 +4,8 @@ Test prefix **FF-** · Last updated **2026-11-02** · Overall status **Produce f
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=a36bd9896590 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 93 open TODO rows (Planned 12, Pinned 4, In Progress 35, Testing 42), 4 Complete.
+<!-- generated:status_index begin open_work sha1=8a3ee71de70b -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 92 open TODO rows (Planned 12, Pinned 4, In Progress 34, Testing 42), 5 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -31,7 +31,6 @@ Test prefix **FF-** · Last updated **2026-11-02** · Overall status **Produce f
 | `baking/baked-goods #6` | In Progress | S C P | Cake paste and tarts |
 | `baking/baked-goods #7` | In Progress | S C P T | Sourdough chain |
 | `baking/baked-goods #8` | In Progress | S P | Yeast |
-| `baking/baked-goods #9` | In Progress | S P | Sliced bread / toast in recipes |
 | `baking/baked-goods #10` | In Progress | S C P | Bread block |
 | `baking/baked-goods #17` | In Progress | S C P | Dough unification |
 | `baking/baked-goods #20` | In Progress | S C P | Pizza food type |
