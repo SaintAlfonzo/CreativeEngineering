@@ -1,18 +1,21 @@
 # Flesh That Hates in the Visceral Heap: integration plan (2026-11-25)
 
-<!-- generated:status_index begin open_work sha1=4e34880b952d -->
+<!-- generated:status_index begin open_work sha1=4a163e4685cf -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 6, Pinned 1), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `mod-integration #30` | Planned | S C P | Biomancy 2 (2.3.2.0) blocks and mobs in the Visceral Heap |
 | `mod-integration #38` | Planned | S C | Flesh That Hates P1: leave out every FTH block, the Bulwark, the Spawner, both effects, the potion and the Flesh Detector; no griefing, no /fill, no evolution, no incubator growth; flesh names without SCP; upstream bug fixes |
-| `mod-integration #39` | Planned | S C | Flesh That Hates P2: flesh mob type, Smite against it, fire and lava x3, mobs avoid fire and lava; flesh mob loot tables with the drop review, Elastic Tendon from flesh mobs instead of the Murmur; Entrails (Architects Palette) as a Visceral Heap block with Porous Flesh's properties, veins, globs and recipes |
+| `mod-integration #39` | Planned | S C | Flesh That Hates P2: flesh mob type, Smite against it, fire and lava x3, mobs avoid fire and lava; per-mob loot tables (Flesh Slice, Flesh Tendons, Hair, Pus Bubble, Biomancy parts); Entrails (Architects Palette) as a Visceral Heap block with Porous Flesh's properties, veins, globs and recipes |
 | `mod-integration #40` | Planned | S C | Flesh That Hates P3: conversions in the Visceral Heap (standing on flesh: pillagers, villagers, witches; killed by flesh mobs: humanoids, animals by size, players beside their corpse) with the red cloud and falling chunks |
 | `mod-integration #41` | Planned | S C | Flesh That Hates P4: incubators hold lifeforce, claim chunks, take subs, spawn flesh mobs from flesh walls and floors for a cost, buff flesh mobs, promote a floating Big Incubator |
 | `mod-integration #42` | Planned | S C | Flesh That Hates P5: natural flesh spawns in unclaimed Visceral Heap chunks, own solo-oriented pool (owner designs it) |
 | `creative-delight-members #5` | Pinned | S C | Sausage Casing: cut from Entrails, required by sausage recipes (which of Hearth and Harvest raw sausage, Barbeque's Delight skewers, End's Delight ender sausage; casing art source) |
 <!-- generated:status_index end open_work -->
+
+**2026-11-29:** [plan_creative_flesh.md](plan_creative_flesh.md) moves this work into a new Creative Flesh mod and replaces
+R2, R8, R16, sections 3.5 and 3.6 and the code home below.
 
 Owner notes of 2026-11-25 (chat) turned into a plan. Nothing built. Investigation and upstream facts:
 [flesh_that_hates.md](flesh_that_hates.md) (the report; its section 3.3.1 has the per-mob numbers this plan changes).
@@ -78,13 +81,13 @@ not part of these notes; its decisions B1 to B12 stay open.
 | # | Item (owner's words) | Class | Ruling | Date | Source |
 |---|---|---|---|---|---|
 | R1 | "flesh mob conversion on death only happens if the death occured in the flesh heap" | open | Only a death whose killer is a flesh mob, inside the Heap; deaths while burning never convert. Other deaths in a claimed chunk give lifeforce | 2026-11-25 | AskUserQuestion 2026-11-25 |
-| R2 | "flesh mobs will only drop bop flesh items" | open | Pinned for a drop review; for now BOP Flesh and Porous Flesh blocks only | 2026-11-25 | AskUserQuestion 2026-11-25 |
+| R2 | "flesh mobs will only drop bop flesh items" | open | Pinned for a drop review; for now BOP Flesh and Porous Flesh blocks only. Replaced 2026-11-29: Flesh Slice, Flesh Tendons, Hair, Pus Bubble and Biomancy items, no blocks ([plan_creative_flesh.md](plan_creative_flesh.md) R2, R3) | 2026-11-25 | AskUserQuestion 2026-11-25 |
 | R3 | "large animals ... small animals turn into the pincher" | open | Hitbox width 0.9 or more = large (cow, pig, sheep, goat, horse, llama, hoglin); smaller = Pincher (chicken, rabbit, cat, fox, wolf, parrot, frog); two override tags | 2026-11-25 | AskUserQuestion 2026-11-25 |
 | R4 | "the extra fire damage should be applied through this mob type" | open | Fire, burning and lava damage x3 for the flesh type (config) | 2026-11-25 | AskUserQuestion 2026-11-25 |
 | R5 | "flesh mobs only spawn in the flesh heap" (natural vs incubator spawning) | open | Natural spawns only in chunks no incubator claims, at a low chance, from their own skewed solo-oriented pool (built later); in claimed chunks only incubators spawn | 2026-11-25 | AskUserQuestion 2026-11-25 |
 | R6 | "large incubators, assuming they float" | premise | Big Incubators float (no gravity), hover 1 to 3 blocks over the floor away from walls, legs dangle; up to 1 block nudge on chunk load and unload when the path is clear | 2026-11-25 | AskUserQuestion 2026-11-25 |
 | R7 | "give recommendations for the small incubator" | open | Small: a red-dust pulse every ~2 s (heartbeat) and rare BOP dripping blood under it; large incubators get the same on top of their blood and chunk drips. Main marker: a slow ring of dark-red dust at mid height | 2026-11-25 | AskUserQuestion 2026-11-25 |
-| R8 | FTH Flesh and Cooked Flesh (lose their only source under R2) | open | Pinned with the drop review | 2026-11-25 | AskUserQuestion 2026-11-25 |
+| R8 | FTH Flesh and Cooked Flesh (lose their only source under R2) | open | Pinned with the drop review. Replaced 2026-11-29: Flesh Slice and Cooked Flesh Slice (plan_creative_flesh.md R5) | 2026-11-25 | AskUserQuestion 2026-11-25 |
 | R9 | Which victims count as humanoid (was A1) | open | Player, villager, wandering trader, witch, pillager, plus zombies and their humanoid forms (zombie, husk, drowned, zombie villager) and piglins with theirs (piglin, piglin brute, zombified piglin). Zombified piglins are the Heap's main spawn (weight 100), so flesh-mob kills of them are expected to be the main flesh source | 2026-11-26 | chat 2026-11-26 |
 | R10 | Standing conversion when the mob steps off flesh (was A2) | open | Leaving flesh (or the Heap) cancels the conversion; standing on flesh again starts a new 10 s | 2026-11-26 | chat 2026-11-26 |
 | R11 | "entrails should have the same block properties as porus flesh" | open | The whole Architects Palette Entrails set (block, slab, stairs, vertical slab) takes Porous Flesh's values; the drip stays, as BOP blood drips instead of water | 2026-11-26 | AskUserQuestion 2026-11-26 |
@@ -92,7 +95,7 @@ not part of these notes; its decisions B1 to B12 stay open.
 | R13 | "a source from porus flesh" | open | A cultivation mixing recipe that consumes Porous Flesh; its ingredient set must not overlap the Porous Flesh and Flesh Tendons recipes | 2026-11-26 | AskUserQuestion 2026-11-26 |
 | R14 | "most likely a weaker blood mixing" | open | Heated mixing: Entrails -> 100 mB blood | 2026-11-26 | AskUserQuestion 2026-11-26 |
 | R15 | "sausage casing cutting?" | open | A Sausage Casing cut from Entrails, required by sausage recipes; pinned as a Creative Delight TODO (which sausage families, the casing art) | 2026-11-26 | AskUserQuestion 2026-11-26 |
-| R16 | "removing the elastic tendon from the murmur and moving it to flesh mob loot" | clear | Murmur drops no Elastic Tendon; which flesh mobs drop it is decided with the loot (R17) | 2026-11-26 | chat 2026-11-26 |
+| R16 | "removing the elastic tendon from the murmur and moving it to flesh mob loot" | clear | Murmur drops no Elastic Tendon; which flesh mobs drop it is decided with the loot (R17). Replaced 2026-11-29: with Creative Flesh the Murmur drops Biomancy Elastic Fibers and the tendon is hidden (plan_creative_flesh.md R4) | 2026-11-26 | chat 2026-11-26 |
 | R17 | "determinging flesh mob loot, as a plan for phase 2 to be implemented at the same time" | open | The drop review (old P6, R2, R8) moves into P2 and is built with it; the table itself is still pinned (proposal in 3.6) | 2026-11-26 | AskUserQuestion 2026-11-26 |
 | A6 | Entrails cultivation recipe | agent default, unconfirmed | Porous Flesh + Flesh Tendons + 250 mB blood -> 2 Entrails, unheated (3.7) |
 | A7 | Entrails veins and globs: density and size | agent default, owner evaluates | Values in 3.7; tuned in the eval like A4 |
@@ -497,6 +500,8 @@ The ATLauncher instance `CEPortTesting` (Forge 43.3.9) now loads the unedited Fl
 
 ## 12. History
 
+- 2026-11-29: Creative Flesh notes ([plan_creative_flesh.md](plan_creative_flesh.md)): new code home; R2, R8, R16, 3.5 and 3.6
+  replaced.
 - 2026-11-26: Entrails as a Heap material and the drop review planned into P2 (R11 to R17, A6, A7; sections 3.6, 3.7);
   Sausage Casing pinned to Creative Delight.
 - 2026-11-26: R9 (zombies and piglins on the humanoid list), R10 (leaving flesh cancels the standing conversion); A3,
