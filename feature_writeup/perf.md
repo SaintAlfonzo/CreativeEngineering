@@ -1450,7 +1450,7 @@ work) cut the "via portals" share, fog color sampling most of all.
   model is still drawn; text stays while scoping (`isScoping`, as vanilla's glowing outline). Covers modded wood signs
   that use the vanilla renderer. The cost was about 80% text (line widths through `StringSplitter`, glyphs) and 20%
   model. Test CQ-PNE-08.
-- **Nether fog color**: Compat `compat/NetherFogColour` (client, Forge bus, LOW): `ViewportEvent.ComputeFogColor` sets
+- **Nether fog color** (removed 2026-11-28, `creative-compat-publish #26`, owner ruling N1: each Nether biome keeps its own fog color): Compat `compat/NetherFogColour` (client, Forge bus, LOW): `ViewportEvent.ComputeFogColor` sets
   #3F0905 when the drawn level (`Minecraft.level`, so also Immersive Portals' Nether views) is the Nether, the camera is
   in no fluid and the camera entity has neither Blindness nor Darkness. Clear color, terrain fog and DH's world-colored
   far fog follow. The biome fog sample (Rubidium's `FastCubicSampler`, 19.2) still runs; skipping it would need a second

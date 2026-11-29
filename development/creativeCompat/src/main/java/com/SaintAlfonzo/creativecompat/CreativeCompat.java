@@ -91,10 +91,6 @@ public class CreativeCompat {
 		if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("distanthorizons")) {
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.compat.DhDimensionView.class);
 		}
-		// One deep red fog color for the whole Nether (compat/NetherFogColour, perf.md 19.3)
-		if (FMLEnvironment.dist == Dist.CLIENT) {
-			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecompat.compat.NetherFogColour.class);
-		}
 
 		// The TNT shrapnel entity (shrapnel/, id creativecompat:shrapnel): fired on
 		// primed-TNT-entity detonation, and for the itemphysic.ItemBurnTransform burn-explosion rule through Common's
@@ -233,14 +229,18 @@ public class CreativeCompat {
 			MinecraftForge.EVENT_BUS.register(MonsterBoxVault.class);
 		}
 		// Pet cats (feature_writeup/cozy_cats.md 10): DI's Feather on a Stick hooks mobs for cats to attack ([cats]);
-		// Cozy: no ancient fish trades, no gender line in the collar tooltip (the chat line and the DI / Cozy mode split
+		// Cozy: no ancient fish trades (with Creative Delight's fish merge), no gender line in the collar tooltip (the chat line and the DI / Cozy mode split
 		// are mixins).
 		if (ModList.get().isLoaded("domesticationinnovation")) {
 			MinecraftForge.EVENT_BUS.register(CatFeather.class);
 		}
 		if (ModList.get().isLoaded("cozys_improved_cats")) {
-			// after Cozy's own listener (normal priority) has added its ancient fish trades
-			MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, CozyCats::onTrades);
+			// after Cozy's own listener (normal priority) has added its ancient fish trades. Only with Creative Delight,
+			// whose item merge turns the ancient fish into vanilla fish; standalone, Cozy's trades stay
+			// (creative-compat-publish #27, owner ruling N3)
+			if (ModList.get().isLoaded("creativedelight")) {
+				MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, CozyCats::onTrades);
+			}
 			if (FMLEnvironment.dist == Dist.CLIENT) {
 				MinecraftForge.EVENT_BUS.register(CozyCats.class);
 			}

@@ -1460,11 +1460,12 @@ look no cast errors; snow layer stayed; first shell line 0 (no Snow! Real Magic 
 @@title SQ-CMP Neutral jar: pack tuning in the pack folder, Nether fog switch, mixin helper moved, 2026-11-25 ([creative_compat.md](../creative_compat.md) 3, TODO `creative-compat-publish #13`, `#25`)
 @@date 2026-11-25
 @@jars creativecommon creativecompat
-@@sources feature_writeup/creative_compat.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/NetherFogColour.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/LooseAdditionalItems.java kubejs/server_scripts/other/botany_pots.js kubejs/server_scripts/other/flowers.js kubejs/server_scripts/tags/flower_tags.js
+@@sources feature_writeup/creative_compat.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/LooseAdditionalItems.java kubejs/server_scripts/other/botany_pots.js kubejs/server_scripts/other/flowers.js kubejs/server_scripts/tags/flower_tags.js
 @@text
 @@text Full pack with the 2026-11-25 Compat jar (build 94c18b). Botany Pots growth, the flowers.js recipes and the flower
 @@text tag item side run from the pack's `kubejs/server_scripts/` now; the pack's results must be the same as before. The
-@@text pack config has `[nether_fog] enabled = true`; the jar default is false (vanilla).
+@@text one-color Nether fog and its `[nether_fog]` section are removed (`creative-compat-publish #26`, owner ruling N1,
+@@text 2026-11-28): every Nether biome keeps its own fog color; the portal fog distances (`[immersive_portals.fog]`) stay.
 @@text
 @@table
 ## SQ-CMP-39 | Moved pack tuning still applies: pot growth, flower recipes, flower tags
@@ -1488,43 +1489,50 @@ reject verb=tag kind=item tag=minecraft:flowers n=\d+ ids=.*(flower_crown|leaf_p
 shell unzip -Z1 mods/creativecompat-1.0.0.jar | grep -cE "data/creativecompat/kubejs/other/|tags/flower_tags\.js"; true
 look 3 script lines (one each); the jar line prints 0
 
-## SQ-CMP-40 | No mixin-package helper class; the Nether fog key is written
+## SQ-CMP-40 | No mixin-package helper class; the Nether fog section and class are gone
 @group A
-@commands Boot 1; list the jar's mixin package; read `[nether_fog]` in `config/creativecompat-common.toml`
-@pass no `mixin/...$...` class in the jar; `com/SaintAlfonzo/creativecompat/corpse/LooseAdditionalItems.class` present; `[nether_fog] enabled = true` (the pack's value); no `IllegalClassLoadError` in the log
-@fails a nested or anonymous class back in a mixin (agent note mixin-package-helpers); `enabled = false`: the pack config lost its value
+@commands Boot 1; list the jar's mixin package and fog class; read `config/creativecompat-common.toml` for `[nether_fog]` and `[immersive_portals.fog.nether]`
+@pass no `mixin/...$...` class in the jar; `com/SaintAlfonzo/creativecompat/corpse/LooseAdditionalItems.class` present; no `NetherFogColour` class; no `[nether_fog]` section in the config after the boot; `[immersive_portals.fog.nether]` present; no `IllegalClassLoadError` in the log
+@fails a nested or anonymous class back in a mixin (agent note mixin-package-helpers); `NetherFogColour` or `[nether_fog]` present: an old Compat jar, or the pack config still carries the section; portal fog section missing: the portal fog config was removed with it
+@reviewed 2026-11-28
 @boot 1
-shell unzip -Z1 mods/creativecompat-1.0.0.jar | grep -c 'mixin/.*\$'; unzip -Z1 mods/creativecompat-1.0.0.jar | grep -c "corpse/LooseAdditionalItems.class"; true
-shell awk '/^\[nether_fog\]/{m=1;next} /^\[/{m=0} m && /enabled/' config/creativecompat-common.toml
+# 2026-11-28 (creative-compat-publish #26, ruling N1): the fog switch is removed, so the row checks it is gone
+shell unzip -Z1 mods/creativecompat-1.0.0.jar | grep -c 'mixin/.*\$'; unzip -Z1 mods/creativecompat-1.0.0.jar | grep -c "corpse/LooseAdditionalItems.class"; unzip -Z1 mods/creativecompat-1.0.0.jar | grep -c "NetherFogColour"; true
+shell grep -c '^\[nether_fog\]' config/creativecompat-common.toml; grep -c '\[immersive_portals\.fog\.nether\]' config/creativecompat-common.toml; true
 bootreject IllegalClassLoadError
-look first line 0, second 1; `enabled = true`
+look the jar lines print 0, 1, 0; the config lines print 0, 1
 
-## CQ-CMP-41 | Nether fog: one red color with the pack's setting on, each biome's own with it off
+## CQ-CMP-41 | Nether fog: each biome its own color, through a Nether portal too
 @group client
-@commands Creative client, pack config; `/execute in minecraft:the_nether run tp @s 0 70 0`, then a warped forest (`/locate biome minecraft:warped_forest`, tp there); screenshot each; set `[nether_fog] enabled = false` in `config/creativecompat-common.toml` (Forge reloads the file; restart the client if it does not), screenshot the warped forest again
-@pass LOOK: with it on, both places have the same deep red fog and sky (#3F0905); with it off the warped forest shows its own dark purple fog (vanilla 0x1A051A)
-@fails warped forest red with it off: the switch is not read (`CompatConfig.NETHER_FOG`); red missing with it on: the pack config lacks `[nether_fog] enabled = true`
-@reviewed 2026-11-26
-# steps written r1126gp 2026-11-26: capture client (run_captures.py serve, full pack); the switch is toggled in the
-# capture game's own config copy (GAME/config, not the instance's), "takes effect at once" per the config comment
+@commands Creative client, pack config; `/execute in minecraft:the_nether run tp @s 0 70 0`, then a warped forest (`/locate biome minecraft:warped_forest`, tp there); screenshot each; back in the Overworld, a 4x5 obsidian frame lit with Dark Fire; look through the portal from 6 blocks; screenshot
+@pass LOOK: the warped forest shows its own dark purple fog (vanilla 0x1A051A), the start place the fog of its own biome (Nether Wastes dark red 0x330808, or the biome there), not the removed one-color deep red (#3F0905) in both; the capture game's config has no `[nether_fog]` section; through the portal the Nether is clear for about 8 blocks past the portal plane and fully fogged by 32, in the far side biome's fog color
+@fails warped forest red: an old Compat jar with `NetherFogColour`; no fog through the portal: `[immersive_portals.fog.nether]` or `mixin/IPPortalFogMixin`; no portal: Dark Fire did not light the frame (`IPNetherPortalBridge`, SQ-PRT-02)
+@reviewed 2026-11-28
+# rewritten 2026-11-28 (creative-compat-publish #26, ruling N1): the fog switch is removed; the off view is the only view, and a portal view checks the portal fog distance that stays
+# capture client (run_captures.py serve, full pack), flat creative world
 > gamemode spectator PerfEval
 > execute in minecraft:the_nether run tp PerfEval 0 70 0 0 0
 sleep 12
-shot fog_on_start
+shot fog_start
 > execute in minecraft:the_nether run locate biome minecraft:warped_forest
 waitlog The nearest minecraft:warped_forest 300
 capture WF The nearest minecraft:warped_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > execute in minecraft:the_nether run tp PerfEval {WF1} 70 {WF3} 0 0
 sleep 15
-shot fog_on_warped
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml nether_fog enabled false
-sleep 8
-shot fog_off_warped
-shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml nether_fog enabled true
-sleep 8
-shot fog_on_again
+shot fog_warped
+shell grep -c '^\[nether_fog\]' config/creativecompat-common.toml; true
+> execute in minecraft:overworld run fill -3 -60 0 2 -55 0 minecraft:air
+> execute in minecraft:overworld run fill -2 -60 0 1 -56 0 minecraft:obsidian
+> execute in minecraft:overworld run fill -1 -59 0 0 -57 0 minecraft:air
+> execute in minecraft:overworld run setblock -1 -59 0 creativemagic:dark_fire
+> execute in minecraft:overworld run tp PerfEval 0 -58 -6 0 0
+do {"wait": "chunks"}
+sleep 20
+do {"look": {"from": "0 -57.5 -6", "at": "0 -58 0"}}
+do {"wait": 10}
+shot portal_view
 > gamemode creative PerfEval
-look fog_on_start and fog_on_warped: the same deep red fog and sky (#3F0905); fog_off_warped: the warped forest's own dark purple fog (vanilla 0x1A051A); fog_on_again: red again
+look fog_start and fog_warped: each its own biome's fog color, the warped forest dark purple; the shell line prints 0; portal_view: the Nether through the portal clear near the portal and fading to full fog within about 32 blocks, in the far biome's color (no hard cut, no deep red)
 
 ## CQ-CMP-42 | Corpse Additional Items opens without IllegalClassLoadError
 @group client
@@ -1532,3 +1540,92 @@ look fog_on_start and fog_on_warped: the same deep red fog and sky (#3F0905); fo
 @pass the page opens and shows only the items the sections do not show; no `IllegalClassLoadError` or `LooseAdditionalItems` error in `logs/latest.log` (client and the integrated server)
 @fails `IllegalClassLoadError ... CorpseAdditionalContainerMixin$Loose`: an old jar in mods/; the page shows section items: the filtered view was not swapped in
 @draft no batch holds this row yet; needs a client
+
+@@section 10
+@@title SQ-CMP Compat fills its tags itself; Cozy changes only with Creative Delight, 2026-11-28 ([creative_compat.md](../creative_compat.md), TODO `creative-compat-publish #27`, owner ruling N3)
+@@date 2026-11-28
+@@jars creativecommon creativecompat
+@@sources feature_writeup/creative_compat.md kubejs/data/creativecompat/kubejs/tags/blocktags.js kubejs/assets/creativecompat/kubejs/names.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java
+@@text
+@@text The BlockRunner surface tier tags, `#creativecompat:vein_undo_denied` and `forge:concrete` / `bricks` / `stone_bricks` moved
+@@text from the pack's `kubejs/server_scripts/tags/blocktags.js` into Compat's own `data/creativecompat/kubejs/tags/blocktags.js`
+@@text (shipped in the jar). The Cozy guide rewrite and the fisherman trade removal apply only with Creative Delight loaded.
+@@text
+@@table
+## SQ-CMP-43 | Compat without the pack folder fills the surface tiers and the vein undo deny tag
+@group B (Common + Compat + Calendar)
+@commands Boot `cpp_chain compat` (no pack scripts, empty config); read the vein undo deny tag, four vanilla-filled surface tiers and the sinking tag
+@pass `creativecompat:vein_undo_denied` holds `minecraft:spawner`, `minecraft:budding_amethyst` and the vanilla ores; `blockrunner:surface/snow` holds `minecraft:snow_block`; `very_sticky` holds `minecraft:honey_block` and `minecraft:slime_block`; `slippery` holds `minecraft:ice`; `concrete` holds `minecraft:white_concrete`; `creativecompat:sinking` holds `minecraft:honey_block`; no KubeJS script error
+@fails empty tags: the tier and deny rows are still only in the pack's `server_scripts/tags/blocktags.js`, or the jar was built before the move; a script error: a name the moved block reads from the pack scope (`item`, `b`, `global.fluid`)
+@reviewed 2026-11-28
+@modset cpp_chain compat
+# written 2026-11-28 (creative-compat-publish #27)
+kjsreject Error occurred while handling event|ReferenceError|TypeError
+> cdevtest tag block creativecompat:vein_undo_denied
+> cdevtest tag block blockrunner:surface/snow
+> cdevtest tag block blockrunner:surface/very_sticky
+> cdevtest tag block blockrunner:surface/slippery
+> cdevtest tag block blockrunner:surface/concrete
+> cdevtest tag block creativecompat:sinking
+waitlog verb=tag kind=block tag=creativecompat:sinking n= 20
+expect verb=tag kind=block tag=creativecompat:vein_undo_denied n=\d+ ids=.*minecraft:spawner\b
+expect verb=tag kind=block tag=creativecompat:vein_undo_denied n=\d+ ids=.*minecraft:budding_amethyst\b
+expect verb=tag kind=block tag=creativecompat:vein_undo_denied n=\d+ ids=.*minecraft:diamond_ore\b
+expect verb=tag kind=block tag=blockrunner:surface/snow n=\d+ ids=.*minecraft:snow_block\b
+expect verb=tag kind=block tag=blockrunner:surface/very_sticky n=\d+ ids=.*minecraft:honey_block\b
+expect verb=tag kind=block tag=blockrunner:surface/very_sticky n=\d+ ids=.*minecraft:slime_block\b
+expect verb=tag kind=block tag=blockrunner:surface/slippery n=\d+ ids=.*minecraft:ice\b
+expect verb=tag kind=block tag=blockrunner:surface/concrete n=\d+ ids=.*minecraft:white_concrete\b
+expect verb=tag kind=block tag=creativecompat:sinking n=\d+ ids=.*minecraft:honey_block\b
+look each tag line lists the vanilla blocks named in the pass cell
+
+## SQ-CMP-44 | full pack: the moved tier tags hold what they held before the move
+@group A
+@commands Boot 1; read all 28 surface tiers and `creativecompat:vein_undo_denied`; compare each count with the last dump (`kubejs/exported/tags/block_tags.json`, taken before the move)
+@pass every tier and the deny tag have the dump's member count, or a difference that a later pack change explains (name it); `t.overlaps` logs no new `BlockRunner tier` overlap; no KubeJS script error
+@fails fewer members: a tag script the moved block read with `except` ran after it in the old order (a pack script that fills a nested tag, for example `forge:concrete`), so a tier lost or gained blocks; an overlap line: one block in two tiers
+@reviewed 2026-11-28
+@boot 1
+# written 2026-11-28 (creative-compat-publish #27): the move changes the script order (Compat's datapack script against the pack folder's)
+kjsreject Error occurred while handling event|ReferenceError|TypeError
+> cdevtest tag block blockrunner:surface/asphalt
+> cdevtest tag block blockrunner:surface/concrete
+> cdevtest tag block blockrunner:surface/grating
+> cdevtest tag block blockrunner:surface/metal
+> cdevtest tag block blockrunner:surface/slippery
+> cdevtest tag block blockrunner:surface/constructed_smooth
+> cdevtest tag block blockrunner:surface/constructed_brick
+> cdevtest tag block blockrunner:surface/natural_path
+> cdevtest tag block blockrunner:surface/wood
+> cdevtest tag block blockrunner:surface/natural_smooth
+> cdevtest tag block blockrunner:surface/machinery
+> cdevtest tag block blockrunner:surface/functional
+> cdevtest tag block blockrunner:surface/decorative
+> cdevtest tag block blockrunner:surface/furniture
+> cdevtest tag block blockrunner:surface/flora
+> cdevtest tag block blockrunner:surface/camouflage
+> cdevtest tag block blockrunner:surface/glass
+> cdevtest tag block blockrunner:surface/dirt
+> cdevtest tag block blockrunner:surface/natural_rough
+> cdevtest tag block blockrunner:surface/soft
+> cdevtest tag block blockrunner:surface/dust
+> cdevtest tag block blockrunner:surface/confectionery
+> cdevtest tag block blockrunner:surface/tilled
+> cdevtest tag block blockrunner:surface/leaves
+> cdevtest tag block blockrunner:surface/snow
+> cdevtest tag block blockrunner:surface/sticky
+> cdevtest tag block blockrunner:surface/spongy
+> cdevtest tag block blockrunner:surface/very_sticky
+> cdevtest tag block creativecompat:vein_undo_denied
+waitlog verb=tag kind=block tag=creativecompat:vein_undo_denied n= 20
+shell python3 -c "import json; d=json.load(open('$INST/kubejs/exported/tags/block_tags.json')); [print(k, len(d.get(k, []))) for k in sorted(d) if k.startswith('blockrunner:surface/') or k == 'creativecompat:vein_undo_denied']"
+shell grep -c "BlockRunner tier" logs/kubejs/server.log; true
+look each `verb=tag ... n=` count against the dump count printed by the shell step (same tag name); the overlap count as in the last full-pack run (0 expected)
+
+## SQ-CMP-45 | Cozy fisherman trades stay without Creative Delight and are removed with it
+@group B (Common + Compat + Cozy) and A (full pack)
+@commands `cpp_chain compat +cozys-improved-cats-*`: summon a level 3 fisherman, read its offers once they are made; then the same in the full pack
+@pass without Creative Delight the fisherman offers Cozy's Ancient Cod and Ancient Salmon trades; in the full pack neither is offered
+@fails trades gone standalone: `CozyCats.onTrades` registered without the Creative Delight check (`CreativeCompat`); trades present in the pack: the check reads the wrong mod id
+@reviewed 2026-11-28
+@draft offers are only rolled when a player opens the trade screen, and `/cdevtest` has no trade verb; the next runner writes the steps (bot interact, or a client row), and the Cozy guide page text (pack text with Creative Delight, Cozy's own without) with it

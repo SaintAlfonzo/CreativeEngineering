@@ -329,8 +329,10 @@ Breeding stays (owner).
 - Config: `allowVanillaTaming = true` (raw cod and salmon tame, 1 in `tameChance` = 2), `fishingEnabled = false`,
   fishing and drop chances 0.0. Trade uses stay 10: Cozy's validator refuses 0.
 - Fisherman trades: no Cozy switch, so `CozyCats.onTrades` (VillagerTradesEvent, lowest priority) removes the
-  listings declared in `ModVillagerTrades`.
-- Guide pages on taming, ancient fish, cooked fish, kittens, foods and the Training String rewritten (names.js).
+  listings declared in `ModVillagerTrades`. Since 2026-11-28 only with Creative Delight loaded (its merge is what makes the
+  ancient fish trades sell removed items; `creative-compat-publish #27`, ruling N3); standalone Compat keeps Cozy's trades.
+- Guide pages on taming, ancient fish, cooked fish, kittens, foods and the Training String rewritten (names.js); since
+  2026-11-28 only with Creative Delight loaded, standalone Compat leaves Cozy's guide as it is (`#27`, N3).
 - Config backed up to `configs_edited/root_config/cozys_improved_cats-common.toml`.
 
 ### 10.3 Cozy owns cat modes (D2), guard

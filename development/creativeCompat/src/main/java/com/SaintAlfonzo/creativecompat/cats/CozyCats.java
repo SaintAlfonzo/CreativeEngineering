@@ -26,7 +26,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
  *   <li>No ancient fish: Cozy's raw and cooked Ancient Cod and Salmon merge into the vanilla fish (Creative Delight,
  *       {@code kubejs_startup/cozys_improved_cats/item_merges.js}), the config turns off the fishing swap and the mob
  *       drops and lets vanilla cod and salmon tame, and {@link #onTrades} drops the two fisherman trades (Cozy has no
- *       switch for them; its trade validator refuses 0 uses).</li>
+ *       switch for them; its trade validator refuses 0 uses). Registered only with Creative Delight, whose merge
+ *       makes the ancient fish trades sell removed items.</li>
  *   <li>Feather on a Stick: a cat in Stay mode ignores the feather, as a sitting vanilla cat does ({@link #inStay}).</li>
  * </ul>
  */

@@ -11,11 +11,13 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=2d5dbd5e8cba -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (Testing 4), 2 Complete.
+<!-- generated:status_index begin open_work sha1=2a39658591bb -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Testing 6), 2 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
+| `creative-compat-publish #26` | Testing | CQ-CMP-41 SQ-CMP-40 | Remove the one-color Nether fog from Creative Compat: [nether_fog] setting, NetherFogColour, pack config line and project page line; every Nether biome keeps its own fog color, through portals too |
+| `creative-compat-publish #27` | Testing | SQ-CMP-43 SQ-CMP-44 SQ-CMP-45 | Standalone features that depend on pack scripts |
 | `creativecompat/publish #1` | Testing | C S | Compat crashes at load without the Tempad upstream jar |
 | `licence/compat #1` | Testing | C | Paintings out of the Compat jar |
 | `licence/compat #2` | Testing | C | Banner-derived textures and MineColonies leftovers |
@@ -53,8 +55,8 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
   2026-11-22). The one carry-over left (2026-11-23, PR-CP-11): the four old `[jei]` page switches
   (`seasoningCategory`, `canCategories`, `potionBucketCategory`, `tippedArrowCategory`) are read once into `[jei]
   pagesOff` and removed (`JeiPageKeys`, before the config is registered). Top-level tables in the spec (24, from
-  `CompatConfig` 2026-11-25; `[giant_squid]` removed, ruling W17): `[moss]`, `[nether_fog]` (`enabled`, default false =
-  vanilla; the pack sets true), `[vine_shearing]`, `[monster_box]`, `[trash_slot]`, `[cats]`,
+  `CompatConfig` 2026-11-25; `[giant_squid]` removed, ruling W17; `[nether_fog]` removed 2026-11-28, ruling N1):
+  `[moss]`, `[vine_shearing]`, `[monster_box]`, `[trash_slot]`, `[cats]`,
   `[golems]`, `[boat_friction]`, `[paintings]`, `[shrapnel]`, `[surface]` (subtables `speed`, `sticky`, `camouflage`,
   `sinking`, `passthrough`, `wthit`), `[vein_undo]`, `[jei]`, `[gui_title]`, `[toasts]`, `[screens]`, `[tooltips]`,
   `[coaster]`, `[wthit]` (`state_lines`), `[immersive_portals]` (`fog`), `[portalgun]`, `[corpses]`, `[debug]`
@@ -214,8 +216,19 @@ constructor. `tools/design_rules_audit.py sideways` (DR-C7) checks it.
   (`kubejs/server_scripts/other/botany_pots.js`); Bushier Flowers bushes, the Rich Hanging Pot recipe and the removed
   Floral Enchantment large pot (`other/flowers.js`); wild plants, Botania special flowers, the flower crown and azalea
   piles out of the flower tags (`tags/flower_tags.js`, next to `animal_tags.js`). Recipe ids keep the `creativecompat`
-  namespace. The Nether fog color stays Java behind `[nether_fog] enabled` (default false); the pack config and its
-  `configs_edited/` copy set it true. Pack behavior unchanged.
+  namespace. The Nether fog color was Java behind `[nether_fog] enabled` (default false, the pack set true); removed
+  2026-11-28 (`creative-compat-publish #26`, owner ruling N1, [plan_wave1_rebuild.md](plan_wave1_rebuild.md)): every Nether
+  biome keeps its own fog color, through Immersive Portals portals too; the portal fog distances
+  (`[immersive_portals.fog]`, `portals/PortalFog`) stay. Pack behavior unchanged otherwise.
+- Moved into the jar (2026-11-28, `creative-compat-publish #27`, owner ruling N3): the BlockRunner surface tier tags (all
+  28 tiers, the basic-tier wipe, the audit's whole-mod tiers, the SecurityCraft mirror, the overlap report),
+  `#creativecompat:vein_undo_denied` and `forge:concrete` / `bricks` / `stone_bricks` left the pack's
+  `server_scripts/tags/blocktags.js` for Compat's `data/creativecompat/kubejs/tags/blocktags.js`, so a standalone Compat
+  fills them; ids of absent mods add nothing. The Cozy guide rewrite (`assets/creativecompat/kubejs/names.js`) and the
+  Cozy fisherman trade removal (`CozyCats.onTrades`) apply only with Creative Delight loaded, whose item merge turns the
+  ancient fish into vanilla fish; standalone, Cozy's guide and trades are its own. Nightstand storage
+  (`compat/NightstandStorage`) has no item handler since 2026-11-28 (`decor-and-framed-blocks #3`, ruling N5): player
+  access only, hoppers and pipes cannot reach it.
 - Audit leftovers for the owner (not moved, `#13`): Distant Horizons Nether rules (no generation, 32-chunk LOD radius and
   edge fog; `compat/DhDimensions`, hard-coded, no switch); the Curios hands and face slot tags (`tags/curiostags.js`:
   the slots are Creative Common's IMC, so the tags may belong with the jars); `misctags.js` chalk out of the dye tags,
@@ -243,13 +256,20 @@ CQ-CEN-02 (the box is Creative Engineering's, [creative_engineering.md](creative
 SQ-MT-04 to -06 ([mob_block_tweaks.md](mob_block_tweaks.md) 2.10; SQ-PSM-08 superseded).
 
 Neutral jar and mixin helper (2026-11-25, queue section 9, `creative-compat-publish #13`, `#25`): SQ-CMP-39 (moved
-scripts still apply), -40 (no mixin-package helper class, `[nether_fog]` written), CQ-CMP-41 (fog on and off), -42
-(Additional Items opens).
+scripts still apply), -40 (no mixin-package helper class; since 2026-11-28 no `[nether_fog]` section and no fog class),
+CQ-CMP-41 (each Nether biome its own fog, and a Nether portal view; rewritten 2026-11-28), -42 (Additional Items opens).
+
+Jar-filled tags and pack-gated Cozy changes (2026-11-28, queue section 10, `creative-compat-publish #27`): SQ-CMP-43
+(standalone tiers and deny tag), -44 (full pack counts against the last dump), -45 (Cozy trades with and without Creative
+Delight; draft).
 
 Wave 2 carve (2026-11-24, queue): SQ-MELT-21 and -22 (carry-over, merge and new file), -23 (new tag namespace), -24 (End no fire), CQ-MELT-02 (tooltip); SQ-GSH-10 to -12; SQ-SNP-06; SQ-CGE-17, -18; CQ-RPI-94 (fov carry-over), CQ-RPI-95 (Fleet-Footed fix and fov), SQ-RPI-96 (Raspberry Pie alone). Headless: `tools/test_melting.sh` 34/34.
 
 ## 5. History
 
+- 2026-11-28: the one-color Nether fog removed (`NetherFogColour`, `[nether_fog]`; `#26`, N1); the surface tier and vein
+  undo deny tags filled by the jar, the Cozy guide and trade changes gated on Creative Delight (`#27`, N3); the nightstand
+  item handler removed (`decor-and-framed-blocks #3`, N5). Plan: [plan_wave1_rebuild.md](plan_wave1_rebuild.md).
 - 2026-11-25: `CorpseAdditionalContainerMixin$Loose` (a nested class in the mixin package, IllegalClassLoadError on the
   first Additional Items menu) moved to `corpse/LooseAdditionalItems`; the other mixins hold no nested or anonymous class
   (`creative-compat-publish #25`). Pack tuning to the pack folder and the `[nether_fog]` switch (`#13`, section 3);

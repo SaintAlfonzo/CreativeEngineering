@@ -9,7 +9,27 @@ ClientEvents.lang('en_us', e => {
 	e.add('block.redeco.jar', 'Empty Terrarium')
 
 	// Cozy's Improved Cats guide (feature_writeup/cozy_cats.md 10): no genders, no ancient fish (merged into vanilla
-	// fish), vanilla cod and salmon tame
+	// fish), vanilla cod and salmon tame. Pack facts only: the ancient fish merge is Creative Delight's and the gender and
+	// taming settings are the pack's Cozy config, so without Creative Delight the guide stays Cozy's own
+	// (creative-compat-publish #27, owner ruling N3).
+	if (global.has('creativedelight')) cozyGuide(e)
+
+	// Immersive Portals and the Portal Gun ship no names for these entities (WTHIT, /kill, death messages showed raw
+	// keys; plan_portal_gun.md 1). Lang merges per namespace, so each key is filed under its own.
+	e.add('portalgun', 'entity.portalgun.custom_portal', 'Portal')
+	e.add('imm_ptl_core', 'entity.imm_ptl_core.mirror', 'Mirror')
+	e.add('imm_ptl_core', 'entity.imm_ptl_core.breakable_mirror', 'Mirror')
+
+	// Immersive Portals' Nether portal block shipped no name (TODO gameplay/tnt-and-portal #26; WTHIT showed the raw key)
+	e.add('imm_ptl_core', 'block.imm_ptl_core.nether_portal_block', 'Nether Portal')
+
+	// Design and Decor's tinted framed glass shared Create Framed's names (plan_portal_changes.md 4, M2)
+	e.add('design_decor', 'block.design_decor.tinted_framed_glass', 'Smooth Tinted Glass')
+	e.add('design_decor', 'block.design_decor.horizontal_tinted_framed_glass', 'Horizontal Smooth Tinted Glass')
+	e.add('design_decor', 'block.design_decor.vertical_tinted_framed_glass', 'Vertical Smooth Tinted Glass')
+})
+
+function cozyGuide(e) {
 	var g = 'guide.cozys-improved-cats.'
 	e.add(g + 'genetic_rules.body', 'Coat and class each come from either parent with equal chances.')
 	e.add(g + 'kittens.body', 'Both parents need to be ready for breeding.')
@@ -26,18 +46,4 @@ ClientEvents.lang('en_us', e => {
 	e.add(g + 'cooked_fish.body', 'Cats eat their fish raw. Cooked cod and salmon are for you.')
 	e.add(g + 'cooked_fish_cont_2.title', 'Cooked Fish')
 	e.add(g + 'cooked_fish_cont_2.body', 'Cooked fish does not tame cats.')
-
-	// Immersive Portals and the Portal Gun ship no names for these entities (WTHIT, /kill, death messages showed raw
-	// keys; plan_portal_gun.md 1). Lang merges per namespace, so each key is filed under its own.
-	e.add('portalgun', 'entity.portalgun.custom_portal', 'Portal')
-	e.add('imm_ptl_core', 'entity.imm_ptl_core.mirror', 'Mirror')
-	e.add('imm_ptl_core', 'entity.imm_ptl_core.breakable_mirror', 'Mirror')
-
-	// Immersive Portals' Nether portal block shipped no name (TODO gameplay/tnt-and-portal #26; WTHIT showed the raw key)
-	e.add('imm_ptl_core', 'block.imm_ptl_core.nether_portal_block', 'Nether Portal')
-
-	// Design and Decor's tinted framed glass shared Create Framed's names (plan_portal_changes.md 4, M2)
-	e.add('design_decor', 'block.design_decor.tinted_framed_glass', 'Smooth Tinted Glass')
-	e.add('design_decor', 'block.design_decor.horizontal_tinted_framed_glass', 'Horizontal Smooth Tinted Glass')
-	e.add('design_decor', 'block.design_decor.vertical_tinted_framed_glass', 'Vertical Smooth Tinted Glass')
-})
+}

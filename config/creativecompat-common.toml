@@ -1389,13 +1389,6 @@
 	#be hooked. The caster's own pets never can.
 	hookNeutralAndPassive = false
 
-#Nether fog color (client only; the server ignores this section).
-[nether_fog]
-	#On: one deep red fog and sky color (#3F0905) in every Nether biome, also in Distant Horizons'
-	#far fog. Not in lava, water or powder snow, nor with Blindness or Darkness.
-	#Off: vanilla, each Nether biome's own fog color. Takes effect at once.
-	enabled = true
-
 #Brewin' and Chewin' coasters (client side).
 [coaster]
 	#WTHIT lines on a coaster: 'Coaster: 3 / 4' ('(put away)' once the coaster itself was taken

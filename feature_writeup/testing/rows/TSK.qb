@@ -24,32 +24,33 @@ bootreject (Mixin apply failed|InvalidInjectionException).*(SpoutGunFarmland|Han
 > execute if block -5 -60 30 creativedelight:treated_stick
 expect Test passed
 
-## SQ-NS-01 | nightstand storage (first half; restart half in p1b)
+## SQ-NS-01 | nightstand storage is player access only: hoppers above and below move nothing
 @group A
-@commands `/setblock` an oak and an Every Compat nightstand; a hopper above each holding one sugar feeds it (item handler; `/item replace block` refuses it); restart; `/data get block`; break it with a bot
-@pass `CENightstandItems` holds the sugar after the restart; the sugar drops on break; a hopper below pulls it
-@fails `HandcraftedItemHoldingSaveMixin` (save/load names), `NightstandStorage` item handler
+@commands `/setblock` an oak and an Every Compat nightstand; put one sugar in each with `/data merge block` (players open it like a chest); a hopper above each holding one sugar, an empty hopper below each; wait; `/data get block` all six
+@pass each nightstand's `CENightstandItems` holds only the merged sugar (Count 1); both hoppers above still hold their sugar; both hoppers below are empty
+@fails a hopper moved an item: an item handler capability is attached again (Compat `compat/NightstandStorage`, removed for `decor-and-framed-blocks #3`, owner ruling N5); `CENightstandItems` missing after the merge: `HandcraftedItemHoldingSaveMixin` load
+@reviewed 2026-11-28
 @from batches/r1101/p1_server.qb
+# rewritten 2026-11-28 (decor-and-framed-blocks #3, ruling N5): nightstand storage has no item handler, hoppers and pipes are blocked on purpose
 > setblock 40 -60 10 handcrafted:oak_nightstand
 > setblock 42 -60 10 everycomp:hc/architects_palette/twisted_nightstand
-# judge-13, 2026-11-18: the storage is an item handler capability, not a vanilla Container, so `item replace block`
-# answers "is not a container" (r1118); a hopper above feeds it through the capability instead
+> data merge block 40 -60 10 {CENightstandItems:[{Slot:0b,id:"minecraft:sugar",Count:1b}]}
+> data merge block 42 -60 10 {CENightstandItems:[{Slot:0b,id:"minecraft:sugar",Count:1b}]}
+> setblock 40 -61 10 minecraft:hopper
+> setblock 42 -61 10 minecraft:hopper
 > setblock 40 -59 10 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:sugar",Count:1b}]}
 > setblock 42 -59 10 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:sugar",Count:1b}]}
-sleep 3
-> data get block 40 -60 10
-> data get block 42 -60 10
-count CENightstandItems: \[\{.*minecraft:sugar >= 2
-> setblock 44 -60 10 handcrafted:oak_nightstand
-> setblock 44 -61 10 minecraft:hopper
-> setblock 44 -59 10 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:sugar",Count:1b}]}
 sleep 4
-# r1123cx (2026-11-23): read the nightstand too, so an empty hopper below tells "never entered" from "not pulled"
-> data get block 44 -61 10 Items
-expect minecraft:sugar
-> data get block 44 -60 10
-> data get block 44 -59 10 Items
-look the hopper below pulled the sugar; restart and break halves in p1b
+> data get block 40 -60 10 CENightstandItems
+> data get block 42 -60 10 CENightstandItems
+> data get block 40 -59 10 Items
+> data get block 42 -59 10 Items
+> data get block 40 -61 10 Items
+> data get block 42 -61 10 Items
+count -60, 10 has the following block data: \[\{Slot: 0b, id: "minecraft:sugar", Count: 1b\}\]$ == 2
+count -59, 10 has the following block data: \[\{Slot: 0b, id: "minecraft:sugar", Count: 1b\}\]$ == 2
+count -61, 10 has the following block data: \[\]$ == 2
+look both nightstands hold one sugar, both top hoppers keep theirs, both bottom hoppers are empty
 
 ## SQ-SVA-05 | brewery sky houses carry hanging herbs
 @phase worldgen

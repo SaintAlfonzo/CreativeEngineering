@@ -268,7 +268,7 @@ Each is documented where it belongs; one line each here.
 - **Fix:** `mixin/OreExcavationCommandUndoMixin` runs `excavation/VeinUndo.refusal` at the head of the command:
   a per-player cooldown after each successful undo (`[vein_undo] cooldownSeconds`, default 5; a normal return from
   OE's command is a success, every failure throws) and a refusal when the newest vein mine broke a block in
-  `#creativecompat:vein_undo_denied` (KubeJS blocktags.js: `#forge:ores`, `#forge:storage_blocks`, ancient
+  `#creativecompat:vein_undo_denied` (Compat jar KubeJS blocktags.js since 2026-11-28, was the pack's: `#forge:ores`, `#forge:storage_blocks`, ancient
   debris, spawner, every `*:budding_*`) or, with `denyBlockEntities` (default on), any block with a block entity.
   The message names the block. OE's `Auto Pickup = true` (`oreexcavation-common.toml`, backed up in
   `configs_edited/`); OE alone only spawns the drops at the player's feet, so `mixin/OreExcavationMiningAgentMixin`

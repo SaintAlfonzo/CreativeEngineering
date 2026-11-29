@@ -42,7 +42,7 @@ the block you're looking at.
 | Tooltips (Speed Multiplier line, camo rewrite, IP asphalt line removed) | see [tooltips.md](tooltips.md) | tests moved to TT-01..05 |
 
 **Open first:** `config/creativeengineering-common.toml` `[surface.speed]` (values),
-[blocktags.js L76-435](../kubejs/server_scripts/tags/blocktags.js#L76-L435) (tier contents),
+[Compat blocktags.js](../kubejs/data/creativecompat/kubejs/tags/blocktags.js) (tier contents),
 [Creative Common surface/](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/surface/) (Java behavior).
 
 **Knobs:** everything is under `[surface]` in `creativeengineering-common.toml`, which shows as one
@@ -160,12 +160,13 @@ tier first, or add a `"namespace:block": 1.2` key to the json (block-id keys alw
 
 ### 3.1 Tier building (KubeJS)
 
-Everything lives in one block in [blocktags.js](../kubejs/server_scripts/tags/blocktags.js#L76-L435),
-in speed order:
+Everything lives in one block in Creative Compat's [blocktags.js](../kubejs/data/creativecompat/kubejs/tags/blocktags.js)
+(shipped in the jar since 2026-11-28, `creative-compat-publish #27`; was the pack's `server_scripts/tags/blocktags.js`;
+line numbers below are the old file's), in speed order:
 
-- **`var runner = {…}`** ([L85](../kubejs/server_scripts/tags/blocktags.js#L85)) names every tier and
+- **`var runner = {…}`** ([L85](../kubejs/data/creativecompat/kubejs/tags/blocktags.js)) names every tier and
   carries its default multiplier as a comment. Keep the comments in step with `SurfaceTier` defaults.
-- **Wiping the basic tiers:** `t.wipeTag(e, basicTiers)` ([L117](../kubejs/server_scripts/tags/blocktags.js#L117))
+- **Wiping the basic tiers:** `t.wipeTag(e, basicTiers)` ([L117](../kubejs/data/creativecompat/kubejs/tags/blocktags.js))
   clears the jar's seeds.
 - **Filling tiers:** each tier is one `t.addMatching(e, tier, [entries], {except})` call. Entries can be ids,
   wildcards (`'minecraft:*_concrete'`, `*` never crosses `:`), `'/regex/'`, `'#tags'` or `'@mod'`.
@@ -178,8 +179,8 @@ in speed order:
   members, because a nested tag reference can't be filtered, and it accepts `#tags` too.
   [tag_helper.js L36](../kubejs/startup_scripts/func/tag_helper.js#L36).
 - **Order matters once:** `dirt` is filled last, as "`#minecraft:dirt` minus every other tier"
-  ([L407](../kubejs/server_scripts/tags/blocktags.js#L407)).
-- **SecurityCraft copies:** `t.mirror(e, runnerTags, rename)` ([L420](../kubejs/server_scripts/tags/blocktags.js#L420),
+  ([L407](../kubejs/data/creativecompat/kubejs/tags/blocktags.js)).
+- **SecurityCraft copies:** `t.mirror(e, runnerTags, rename)` ([L420](../kubejs/data/creativecompat/kubejs/tags/blocktags.js),
   helper [tag_helper L212](../kubejs/startup_scripts/func/tag_helper.js#L212)) puts every registered
   `securitycraft:reinforced_<x>` and `securitycraft:<x>_mine` in the tier of `minecraft:<x>`
   (`<x>_ore` -> `<x>_mine`). A mine with a speed of its own would give itself away. SecurityCraft's own
@@ -766,7 +767,7 @@ into it. At full height it is a full block. The 2026-11-18 audit wrongly listed 
 ## 5. File map
 
 - Values: `config/creativeengineering-common.toml` `[surface]`; one-offs in [config/blockrunner.json](../config/blockrunner.json); client options in [config/blockrunner-client.toml](../config/blockrunner-client.toml)
-- Tier contents: [kubejs/server_scripts/tags/blocktags.js](../kubejs/server_scripts/tags/blocktags.js#L76-L435)
+- Tier contents: [kubejs/data/creativecompat/kubejs/tags/blocktags.js](../kubejs/data/creativecompat/kubejs/tags/blocktags.js)
 - Helpers: [kubejs/startup_scripts/func/tag_helper.js](../kubejs/startup_scripts/func/tag_helper.js) (`addMatching` L36, `_glob` L57, `wipeTag` L102, `overlaps` L188, `mirror` L212)
 - Creative Common behaviour: [surface/](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/surface/): SurfaceTier, SurfaceSpeeds, RunSpeed, StuckInBlock, WthitRunSpeed, StickyFacing, CamoSpeed, FramedCamo, CopycatsPlusCamo, CamoSpeedTooltip, SinkingRender, LastInsertedCamo, LastInsertedMaterial
 - patcherMod mixins: BlockRunnerBlockStateMixin, BlockRunnerSpeedConfigMixin, FramedDoubleCamoOrderMixin, CopycatMaterialOrderMixin (common); CameraSinkMixin, EntitySinkRenderMixin (client). All in [mixin/](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/)
