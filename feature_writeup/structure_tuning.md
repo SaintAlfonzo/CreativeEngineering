@@ -133,7 +133,7 @@ and the offline estimate [structure_group_estimates.md](../kubejs/generation_scr
   `creativeengineering:template_trim/*` block tags in `blocktags.js`; soft skirt width: `[worldgen.terrain_adaptation] skirtBump`.
   Entries for the structure datapacks ported into `kubejs/data/<ns>` (no mod of that id) stay in these tags through
   `global.has.datapack(ns)` in the tag helper's absent-mod filter (worldgen tags only; plan_bugfix_r1118.md B2,
-  `terrain-adaptation #1`); before 2026-11-18 about 520 entries were dropped as absent mods.
+  `terrain-adaptation #1`); before 2026-11-18 about 520 entries were dropped as absent mods. Cause of the first-load miss (2026-11-28, plan_scratch_fixes_r1126q.md C1): KubeJS 1902.6 runs the tag handlers in `PreTagEventJS.handle` inside `ServerScriptManager.wrapResourceManager`, before `loadResources`, so the namespace set was still empty; Creative Common's `mixin/KubeJSServerScriptsNamespacesMixin` captures the namespaces at `reloadScriptManager` HEAD. Agent note: [kubejs-pretag-before-loadresources.md](agent_notes/kubejs-pretag-before-loadresources.md).
 - Meta structures (3.16): definitions in `meta_structures.json` (`share` = the share of its anchors' slots a meta takes),
   who may take part in the `meta/*` tags of `structure_tags.json`; `[worldgen.systems] metaStructures`,
   `[worldgen.meta_structures] log`.
@@ -1015,6 +1015,8 @@ order. A meta with no anchor (the driftwood flotilla) is an ordinary member of i
 Until 2026-10-11 (evening) an anchored meta was a weighted member (village_towers weight 100). That kept rates only where
 every member of the group is an anchor (true for villages, not for ruins, pillagers or ships), so it was replaced; the
 village_towers share 0.33 matches its old "about a third where towers fit".
+
+**Dry parts (built 2026-11-28, plan_scratch_fixes_r1126q.md B4).** A part entry may carry `"dry": true`: the part's box center and four corners must each have water depth <= 2 (`OCEAN_FLOOR_WG` against `WORLD_SURFACE_WG`) and a drop from the part's base height <= 6, or the part is not placed. Set on the 7 `meta/small_ruins` and `meta/large_ruins` part entries in `meta_structures.json`, so ruin clusters stop putting ruins in water or on cliffs (`worldgen/MetaStructure`).
 
 | Meta structure | Group | Anchor (share of its slots) | Parts | Est. 1 per (chunks) |
 |---|---|---|---|---|

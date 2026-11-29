@@ -17,13 +17,13 @@ a 1.21 save, so its chest, item frame and cooking pot contents load empty on 1.1
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=de52e6d4e5df -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Bug 1, Planned 1), 0 Complete.
+<!-- generated:status_index begin open_work sha1=57e9d2e46259 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Bug 1, Testing 1), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `largecontent/mod-additions #27` | Bug | S~ C P | Farmer's Structures 1.0.6 donor |
-| `largecontent/mod-additions #30` | Planned | S | Farmer's Structures cook house pool names |
+| `largecontent/mod-additions #30` | Testing | S | Farmer's Structures cook house pool names |
 <!-- generated:status_index end open_work -->
 
 ## 1. How it was read
@@ -63,7 +63,7 @@ they never spawn. **Skip.** Same reason the pack already empties `aethers_with_a
 
 | Change | Proposed |
 |---|---|
-| Pools grow: start 4 -> 7, additions 5 / 4 / 5 / 5 -> 7 / 10 / 9 / 14, ends 10 -> 31 templates (45 new). 3 old templates changed slightly (`cook_additions_2_1`, `4_4`, `cook_end_1_2`), 33 unchanged | owner's call; the most visible gain (more varied farmer houses), but the largest conversion job |
+| Pools grow (the donor's `minecraft:cook_*_pool` jigsaw pool names are rewritten to `farmers_structures:` by `FarmersTranslator`, all 9; `angler_additions_3_pool` is not in the donor and stays; built 2026-11-28, B9): start 4 -> 7, additions 5 / 4 / 5 / 5 -> 7 / 10 / 9 / 14, ends 10 -> 31 templates (45 new). 3 old templates changed slightly (`cook_additions_2_1`, `4_4`, `cook_end_1_2`), 33 unchanged | owner's call; the most visible gain (more varied farmer houses), but the largest conversion job |
 | `random_crates` processor: moss -> dirt 30%; obsidian placeholders become cobblestone or iron / gold / copper / lapis / diamond ore (a small mine in a new template) | carry over with the new templates (they rely on it) |
 | Cherry Grove houses use a new `moss_random_crates` processor | skip: the pack has no Cherry Grove, so `cooks_moss` never spawns here (it still holds weight 100 in `remote`, see 2.6) |
 

@@ -108,7 +108,7 @@ Data flow: `/dumpplaceable` -> `kubejs/exported/food/placeable.json` -> `tools/p
 - **Display Delight blocks for foods DD has none for** (Creative Common `compat/DisplayDelightDishes`, list
   `creativeengineering/displaydelight_dishes.json` in the jar): 9 egg dishes (Vegetable Omelet, Shulker Omelette, Inky
   Cap Scrambled Eggs, Suspicious Bacon And Eggs, Diced Potatoes with Egg and Tomato, Omelet, Cauliflower Kuku, Dandelion
-  Greens And Eggs, Shakshouka). Each is a DD `FoodBlock` named `creativeengineering:placed_<dish>`, linked into DD's
+  Greens And Eggs, Shakshouka). Display Delight's own `bnc_vegetable_omelet` block stays registered (saves) but links no food (R3, owner, 2026-11-28; `BlockAssociations` LINKED_ELSEWHERE), so the Brewin' vegetable omelet places this pack's `placed_vegetable_omelet`. Each is a DD `FoodBlock` named `creativeengineering:placed_<dish>`, linked into DD's
   item <-> block map on server world load the way DD links its own, with the food in `#displaydelight:displayable`
   (jar data). Bowl dishes are DD's bowl with a food surface cut from the item sprite; plated ones the sprite flat on
   DD's food plate. `tools/gen_dd_dishes.py` writes the blockstates, models, loot tables, tag and "Placed ..." names

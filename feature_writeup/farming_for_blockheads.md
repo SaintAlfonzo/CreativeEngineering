@@ -410,7 +410,7 @@ The rabbit trap (TODO `mod-integration #10`, ruling D7) in Creative Delight's ma
 - **Facing:** toward the player who placed it; a released animal steps out in front (on the trap's spot when the front
   block is solid).
 - **Lure:** every 10 ticks while a player is within 64 blocks: the nearest catchable animal within 8 blocks (2 up or
-  down) is walked to the trap; one that touches the box (0.25 block margin) is caught (full save, leash dropped, poof,
+  down) is walked to the trap; one that touches the box (0.5 block margin since 2026-11-28, was 0.25; plan_scratch_fixes_r1126q.md B5) is caught (full save, leash dropped, poof,
   wooden trapdoor sound). Skipped: animals not in the tag, tamed or owned ones (D10), and animals riding or ridden.
 - **Catch tag** `farmingforblockheads:rabbit_trap_capturable` from `rabbit_trap.js` (the 18 types of 2.3.1, D11),
   entity ids in `entity_dict.js`. Unattended catches also check it, so a type left out of the tag is never rolled.
