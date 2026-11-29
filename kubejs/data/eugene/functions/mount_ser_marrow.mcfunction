@@ -15,3 +15,5 @@ data modify entity @e[type=skeleton,tag=marrow_new,limit=1,sort=nearest] CustomN
 data modify entity @e[type=skeleton,tag=marrow_new,limit=1,sort=nearest] Tags set from entity @s Tags
 tag @s remove ser_marrow
 tp @s ~ ~-600 ~
+# Perf (2026-11-29): keep tick_ser_marrow on (eugene:check)
+scoreboard players set #ser_marrow eugene_flags 1

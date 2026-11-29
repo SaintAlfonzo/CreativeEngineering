@@ -68,6 +68,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("SuppAshRulesMixin", SUPPLEMENTARIES),
 			// MCA villagers avoid deep leaf piles (surface/LeafThorns, G7.14)
 			Map.entry("McaLeafPilePathMixin", List.of("mca")),
+			// cached villager sleeping flag behind Room For Two's bounding box hook (plan_load_tick_perf.md P3)
+			Map.entry("VillagerSleepCacheMixin", List.of("roomfortwo")),
 			Map.entry("QuarkSortingHandlerMixin", QUARK),
 			Map.entry("MonsterBoxBlockEntityMixin", QUARK),
 			// old placed paintings move to the creativecompat painting ids (namespace_move.md D-PAINT)
