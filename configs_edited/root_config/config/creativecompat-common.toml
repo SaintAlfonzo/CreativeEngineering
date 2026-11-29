@@ -141,7 +141,7 @@
 	#out (packed and blue ice, cryosol, permafrost) is found only by a source's own tick (magma, lava, salt
 	#blocks). Sources listed here (Molten Nether Bricks) scan from their own tick like magma. Read once at
 	#startup: a change needs a restart.
-	extraRandomTickBlocks = ["minecraft:snow_block", "minecraft:powder_snow", "immersive_weathering:thin_ice", "immersive_weathering:snow_bricks", "immersive_weathering:snow_brick_slab", "immersive_weathering:snow_brick_stairs", "immersive_weathering:snow_brick_wall", "immersive_weathering:snow_brick_vertical_slab", "architects_palette:coarse_snow", "architects_palette:molten_nether_bricks"]
+	extraRandomTickBlocks = ["minecraft:snow_block", "minecraft:powder_snow", "immersive_weathering:thin_ice", "immersive_weathering:snow_bricks", "immersive_weathering:snow_brick_slab", "immersive_weathering:snow_brick_stairs", "immersive_weathering:snow_brick_wall", "immersive_weathering:snow_brick_vertical_slab", "architects_palette:coarse_snow", "architects_palette:molten_nether_bricks", "salt:salt_block", "hearthandharvest:lightly_licked_salt_block", "hearthandharvest:well_licked_salt_block", "hearthandharvest:heavily_licked_salt_block", "hearthandharvest:waxed_salt_block", "hearthandharvest:waxed_lightly_licked_salt_block", "hearthandharvest:waxed_well_licked_salt_block", "hearthandharvest:waxed_heavily_licked_salt_block"]
 	#Snow layers one Salt Melt use or one salt dispense removes; a Snow Block counts as 8 layers. A salt block
 	#melting by its tick removes as saltSourceSnowLayerOdds says.
 	#Range: 1 ~ 8

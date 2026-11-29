@@ -303,6 +303,7 @@
 - **Changed:** A salt layer has a 5% chance to lose a layer each time it melts ice or snow; Salt Blocks never wear away.
 - **Fixed:** Animals more than 16 blocks from a salt lick never walked to it.
 - **Fixed:** Animals that reached a salt lick could stand beside it without licking.
+- **Fixed:** Salt Dust Blocks did not dissolve in water, and salt blocks did not melt Packed Ice beside them.
 
 ## Bees <!-- icon: minecraft:honeycomb -->
 

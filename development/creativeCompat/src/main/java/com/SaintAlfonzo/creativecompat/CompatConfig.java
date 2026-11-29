@@ -1625,7 +1625,8 @@ public final class CompatConfig {
 					"Blocks that get random ticks so they can find a fire or lava by themselves (vanilla gives none to these).",
 					"Ice, frosted ice, snow layers and Immersive Weathering's snowy and frosty blocks tick already. A target left",
 					"out (packed and blue ice, cryosol, permafrost) is found only by a source's own tick (magma, lava, salt",
-					"blocks). Sources listed here (Molten Nether Bricks) scan from their own tick like magma. Read once at",
+					"blocks). Sources listed here (Molten Nether Bricks, The Salt's Salt Block, the Hearth and Harvest salt licks)",
+					"scan from their own tick like magma; without it they melt only targets that tick themselves. Read once at",
 					"startup: a change needs a restart."
 			).defineList("extraRandomTickBlocks", List.of(
 					"minecraft:snow_block",
@@ -1637,7 +1638,16 @@ public final class CompatConfig {
 					"immersive_weathering:snow_brick_wall",
 					"immersive_weathering:snow_brick_vertical_slab",
 					"architects_palette:coarse_snow",
-					"architects_palette:molten_nether_bricks"
+					"architects_palette:molten_nether_bricks",
+					// salt sources that do not random tick (SQ-MELT-11, 2026-11-28): packed ice beside them never melted
+					"salt:salt_block",
+					"hearthandharvest:lightly_licked_salt_block",
+					"hearthandharvest:well_licked_salt_block",
+					"hearthandharvest:heavily_licked_salt_block",
+					"hearthandharvest:waxed_salt_block",
+					"hearthandharvest:waxed_lightly_licked_salt_block",
+					"hearthandharvest:waxed_well_licked_salt_block",
+					"hearthandharvest:waxed_heavily_licked_salt_block"
 			), o -> o instanceof String str && str.matches("[a-z0-9_.-]+:[a-z0-9_/.-]+"));
 			snowLayerMeltChance = b.comment("Chance per tick that a snow layer with a source in reach loses one layer.")
 					.defineInRange("snowLayerMeltChance", 0.8, 0.0, 1.0);

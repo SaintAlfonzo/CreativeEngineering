@@ -85,7 +85,7 @@ melt ticks (about every 5 s), plus its random ticks.
 
 - Method (owner, 2026-11-17, plan G8, "sources find, targets schedule"): a pair is found from either side, then the
   target schedules its own melt ticks. Finding: the target's random tick (below), or the random tick of a source
-  that random ticks (magma, lava, salt blocks: flag `SRC_TICK`), which scans its own sphere after a palette check of
+  that random ticks (magma, lava, salt blocks: flag `SRC_TICK`; The Salt's Salt Block and the Hearth and Harvest salt licks get their random ticks from `extraRandomTickBlocks` since 2026-11-28, without them packed ice beside them never melted, SQ-MELT-11), which scans its own sphere after a palette check of
   the sections in reach. Each target found gets a vanilla scheduled tick (`level.scheduleTick`, saved in the chunk's
   `block_ticks` by the game; one per position and block, so many sources do not stack) after 75 to 125 percent of
   `meltTickInterval`. On that tick (`MeltingBlockStateMixin` on `BlockStateBase.tick`, `m_222963_`,
