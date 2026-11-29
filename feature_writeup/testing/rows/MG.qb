@@ -63,7 +63,7 @@ sleep 3
 
 ## SQ-MG-19 | sugar gliders drop Neapolitan bananas
 @group B (a jungle to locate: the group A superflat has none)
-@commands Summon 3 sugar gliders by jungle leaves, wait for them to forage; check dropped items with `/data get entity @e[type=item,limit=5,sort=nearest]`
+@commands Summon 6 sugar gliders in a hollow cage of persistent jungle leaves, wait for them to forage; check dropped items with `/data get entity @e[type=item,limit=5,sort=nearest]`
 @pass Neapolitan bananas among the drops, no `alexsmobs:banana`
 @fails sugar glider mixin not applied
 @from batches/r1031/b1_gameplay.qb
@@ -74,28 +74,24 @@ sleep 3
 > locate biome minecraft:jungle
 waitlog (The nearest minecraft:jungle is at|Could not find) 600
 capture JG The nearest minecraft:jungle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+# BF-FIX r1128q 2026-11-29: at the located jungle the banana_stalk count was 0, the items near qa were jungle saplings and twigs (leaf decay of the forceloaded canopy) and no sugar glider was left within 48 (no HandItems line): the gliders glided off and the stalk check tests Neapolitan worldgen, not the mixin (SugarGliderForageBananaMixin swaps the banana in the glider's jungle-leaves forage list) -> a hollow cage of persistent jungle leaves above the jungle keeps 6 gliders on jungle leaves for 4800 ticks; the stalk count is dropped; the check reads neapolitan:banana in the item ids or glider hands
 > forceload add {JG1-48} {JG3-48} {JG1+48} {JG3+48}
-> tp qa {JG1} 150 {JG3}
 sleep 20
-> execute at qa run summon alexsmobs:sugar_glider ~1 ~ ~1
-> execute at qa run summon alexsmobs:sugar_glider ~-1 ~ ~1
-> execute at qa run summon alexsmobs:sugar_glider ~1 ~ ~-1
-> cdevtest tickwarp 2400
-waitlog verb=tickwarp end=done 240
-> execute at qa if entity @e[type=item,nbt={Item:{id:"alexsmobs:banana"}},distance=..48]
-> execute at qa if entity @e[type=item,nbt={Item:{id:"neapolitan:banana"}},distance=..48]
-look first check fails, second passes
-# `if entity ...nbt` and `place feature` left no log line on 2026-10-31 B1: data get probes instead
-> execute at qa run tp qa ~ ~ ~
-sleep 1
-capture QA Teleported qa to (-?\d+)\.\d+, (-?\d+)\.\d+, (-?\d+)
-> cdevtest count {QA1-32} {QA2-40} {QA3-32} {QA1+32} {QA2+20} {QA3+32} neapolitan:banana_stalk
-> execute at qa as @e[type=minecraft:item,distance=..48] run data get entity @s Item.id
-> execute at qa as @e[type=alexsmobs:sugar_glider,distance=..48] run data get entity @s HandItems
+> fill {JG1-4} 196 {JG3-4} {JG1+4} 202 {JG3+4} minecraft:jungle_leaves[persistent=true] hollow
+> tp qa {JG1} 197 {JG3}
+sleep 2
+repeat 6
+> summon alexsmobs:sugar_glider {JG1} 197 {JG3}
+end
+> cdevtest tickwarp 4800
+waitlog verb=tickwarp end=done 480
+> execute positioned {JG1} 199 {JG3} as @e[type=minecraft:item,distance=..12] run data get entity @s Item.id
+> execute positioned {JG1} 199 {JG3} as @e[type=alexsmobs:sugar_glider,distance=..12] run data get entity @s HandItems
+sleep 2
 reject alexsmobs:banana
-expect verb=count block=neapolitan:banana_stalk n=[1-9]
+expect neapolitan:banana"
 reject \[cdevtest\] verb=\S+ done=0
-look at least one neapolitan:banana among the item ids or hands; banana_stalk count above 0 (checked)
+look at least one neapolitan:banana among the item ids or glider hands (checked); no alexsmobs:banana (checked)
 sleep 3
 
 ## SQ-MG-20

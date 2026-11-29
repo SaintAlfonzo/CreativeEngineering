@@ -367,8 +367,9 @@ capture DF nearest minecraft:dark_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > execute positioned 0 70 0 run locate biome minecraft:swamp
 waitlog (nearest minecraft:swamp is at|Could not find) 600
 capture SW nearest minecraft:swamp is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> execute positioned 0 70 0 run locate biome minecraft:mushroom_fields
-waitlog (nearest minecraft:mushroom_fields is at|Could not find) 600
+# BF-FIX r1128q 2026-11-29: from 0 70 0 the s51 world logged "Could not find a biome of type minecraft:mushroom_fields within reasonable distance" (the seed 8675309 fields lie at -4272 -4430, past the locate radius from the origin), so MF stayed unset and the census shell never ran -> locate mushroom_fields from the console (world spawn) like SQ-FGD-12, which finds -4272 -4430 on this seed (r1126q s37, r1126qr s10)
+> locate biome minecraft:mushroom_fields
+waitlog (nearest minecraft:mushroom_fields is at|Could not find) 900
 capture MF nearest minecraft:mushroom_fields is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > execute positioned 0 70 0 run locate biome minecraft:taiga
 waitlog (nearest minecraft:taiga is at|Could not find) 600

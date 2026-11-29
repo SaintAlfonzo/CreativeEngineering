@@ -40,13 +40,27 @@ waitlog Generated structure "farmers_structures:aquacultures_cod" 90
 > place structure farmers_structures:aquacultures_cod 2280 70 2030
 waitlog Generated structure "farmers_structures:aquacultures_cod" 90
 count Generated structure "farmers_structures:aquacultures_cod" == 3
-> cdevtest entities 2040 100 2030 64
-> cdevtest entities 2160 100 2030 64
-> cdevtest entities 2280 100 2030 64
+# BF-FIX r1128q 2026-11-29: pond 1's box (2040 100 2030, y 36 to 164) held only a lootr minecart while pond 2's fish sat at y 146: a fixed y misses a pond on higher ground -> a marker dropped on each spot's surface (spreadplayers) gives each pond its own y, the box is centered there (radius 32 around the surface)
+> summon minecraft:marker 2040 300 2030 {Tags:["fsd03a"]}
+> summon minecraft:marker 2160 300 2030 {Tags:["fsd03b"]}
+> summon minecraft:marker 2280 300 2030 {Tags:["fsd03c"]}
+> spreadplayers 2040 2030 0 2 false @e[type=minecraft:marker,tag=fsd03a]
+> spreadplayers 2160 2030 0 2 false @e[type=minecraft:marker,tag=fsd03b]
+> spreadplayers 2280 2030 0 2 false @e[type=minecraft:marker,tag=fsd03c]
+sleep 2
+> data get entity @e[type=minecraft:marker,tag=fsd03a,limit=1] Pos
+capture PA entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
+> data get entity @e[type=minecraft:marker,tag=fsd03b,limit=1] Pos
+capture PB entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
+> data get entity @e[type=minecraft:marker,tag=fsd03c,limit=1] Pos
+capture PC entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
+> cdevtest entities 2040 {PA2} 2030 32
+> cdevtest entities 2160 {PB2} 2030 32
+> cdevtest entities 2280 {PC2} 2030 32
 sleep 3
 reject Failed to place structure
 reject \[cdevtest\] .*done=0
-look the three entities lines (radius 64 around y 100): cod in some ponds, pike and perch (Upgrade Aquatic) in others, none empty; no "Empty or non-existent pool" for farmers_structures
+look the three entities lines (radius 32 around each pond's surface y): cod in some ponds, pike and perch (Upgrade Aquatic) in others, none empty; no "Empty or non-existent pool" for farmers_structures
 ## SQ-FSD-04
 @group B
 @commands `/place structure` each of `cacaos` (jungle), `fishs_stew`, `ratatouilles`, `squids`, `shepherd_farms`
@@ -96,7 +110,7 @@ look all five placed; the count lines show chests and cooking pots in the boxes 
 @reviewed 2026-11-28
 # r1126q I25 (plan_scratch_fixes_r1126q.md): the 2026-11-26 run waited 90 s for a Generated line after each placement and counted == 10; four placements never log it (cook house pool gap, known), so the waits timed out; the row sleeps 8 s per placement and counts 6 to 10
 @absent farmers_structures:cooks (structures the Farmer's Structures donor pack adds at load, registered after the last /dumpall)
-> forceload add 2000 2400 2800 2430
+> forceload add 2000 2385 2800 2445
 sleep 90
 > place structure farmers_structures:cooks 2040 70 2415
 sleep 8
@@ -121,7 +135,14 @@ sleep 8
 count Generated structure "farmers_structures:cooks" >= 6
 count Generated structure "farmers_structures:cooks" <= 10
 reject Failed to place structure
-look 10 cook houses placed, more varied than before: rope fences and gates present, azalea flower piles where pink petals were, Vinery cherry leaves, no air holes in walls (the 4 expansion connectors naming minecraft:cook_*_pool log "Empty or non-existent pool", known upstream gap, TODO largecontent/mod-additions #30)
+# BF-FIX r1128q 2026-11-29: the r1128q judge had only the Generated count (6 of 10, the known #30 gap); rope fences, azalea piles and cherry leaves were a visual look with no block read -> count the remapped blocks (FarmersTranslator: pink_petals -> immersive_weathering:azalea_flower_pile, minecraft:cherry_* -> vinery:cherry_*, FD rope fence kept as farmersdelight:rope_fence) over the ten spots; rope fences (158 in the templates) must be there, piles and cherry leaves are read (fewer templates hold them)
+> cdevtest count 2000 40 2385 2800 200 2445 farmersdelight:rope_fence
+> cdevtest count 2000 40 2385 2800 200 2445 farmersdelight:rope_fence_gate
+> cdevtest count 2000 40 2385 2800 200 2445 immersive_weathering:azalea_flower_pile
+> cdevtest count 2000 40 2385 2800 200 2445 vinery:cherry_leaves
+sleep 5
+expect \[cdevtest\] verb=count block=farmersdelight:rope_fence n=[1-9]
+look 10 cook houses placed, more varied than before: the count lines show rope fences (and gates when a gate template placed), azalea flower piles where pink petals were, Vinery cherry leaves (n=0 for piles or cherry leaves is a fail only when the placed templates hold them); no air holes in walls (the 4 expansion connectors naming minecraft:cook_*_pool log "Empty or non-existent pool", known upstream gap, TODO largecontent/mod-additions #30)
 ## SQ-FSD-06
 @group B
 @commands `/locate structure farmers_structures:aquacultures_carp`

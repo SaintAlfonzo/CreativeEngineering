@@ -278,7 +278,7 @@ look Spout over a Depot fed 1000 mB of water: a plain Fluid Pipe comes out Expos
 ## SQ-OXD-13 | old-jar recipes rebuilt: copper block, cut copper, shingles, tiles by spout; Copper Splashing moved
 @group A
 @commands `cdevtest rdetail` on the rebuilt spout recipes and the moved splashing ones; `cdevtest recipes create_oxidized:` (the old jar's ids); a fan lane with a copper block
-@pass rdetail lists `creativeoxidation:createfilling/copper_block_exposed`, `cut_copper_weathered`, `copper_shingles_oxidized`, `copper_tiles_exposed` (create:filling, 30 in all) and `creativeoxidation:createsplashing/copper_block_exposed` (33 splashing); no `create_oxidized:` or `creativecompat:createsplashing/` recipe; the fanned copper block becomes Exposed Copper; LOOK: a Spout turns a copper block Exposed with 250 mB
+@pass rdetail lists `creativeoxidation:createfilling/copper_block_exposed`, `cut_copper_weathered`, `copper_shingles_oxidized`, `copper_tiles_exposed` (create:filling, 30 in all) and `creativeoxidation:createsplashing/copper_block_exposed` (33 splashing); no `create_oxidized:` or `creativecompat:createsplashing/` recipe; the fanned copper block becomes Exposed Copper; each filling recipe takes 250 mB water and gives the next stage (copper block -> Exposed, Exposed Cut -> Weathered Cut, Weathered Shingles -> Oxidized, Tiles -> Exposed)
 @fails `create_oxidized:` recipes still there: the old jar is back in `mods/`; `creativecompat:createsplashing/` still there: an old feature_ports.js copy; counts short: a dict key in aging.js missing (startup log `[NCH]` lines)
 > cdevtest rdetail creativeoxidation:createfilling/copper_block_
 > cdevtest rdetail creativeoxidation:createfilling/cut_copper_weathered
@@ -303,7 +303,15 @@ reject verb=rdetail id=creativecompat:createsplashing/(?!cardboard)
 sleep 15
 > execute positioned 4 100 178 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
 expect minecraft:exposed_copper
-look Spout over a Depot fed water: a Copper Block, Cut Copper and Create Copper Shingles each come out one stage on with 250 mB
+# BF-FIX r1128q 2026-11-29: the judge had only the fan run and the rdetail ids; the look asked for a live Spout run (a hand look, never driven) and named no recipe -> the Spout half is read from the rebuilt filling recipes themselves: each one's ingredient, result and 250 mB water part (what a Spout over a Depot runs); the live Spout look is dropped (Spout mechanics are Create's)
+expect verb=rdetail id=creativeoxidation:createfilling/copper_block_exposed serializer=create:filling result=minecraft:exposed_copper\*1 ingredients=minecraft:copper_block
+expect verb=rdetail id=creativeoxidation:createfilling/cut_copper_weathered serializer=create:filling result=minecraft:weathered_cut_copper\*1 ingredients=minecraft:exposed_cut_copper
+expect verb=rdetail id=creativeoxidation:createfilling/copper_shingles_oxidized serializer=create:filling result=create:oxidized_copper_shingles\*1 ingredients=create:weathered_copper_shingles
+expect verb=rdetail id=creativeoxidation:createfilling/copper_tiles_exposed serializer=create:filling result=create:exposed_copper_tiles\*1 ingredients=create:copper_tiles
+expect id=creativeoxidation:createfilling/copper_block_exposed part=fluids value=in:minecraft:water@250mB
+expect id=creativeoxidation:createfilling/cut_copper_weathered part=fluids value=in:minecraft:water@250mB
+expect id=creativeoxidation:createfilling/copper_shingles_oxidized part=fluids value=in:minecraft:water@250mB
+expect id=creativeoxidation:createfilling/copper_tiles_exposed part=fluids value=in:minecraft:water@250mB
 ## SQ-OXD-14 | iron rusting: cut iron and iron door by spout and fan, one stage each
 @group A
 @commands `cdevtest rdetail` on the iron recipes; fan lanes with Cut Iron and an Iron Door; LOOK: a Spout on Cut Iron and an Exposed Iron Door

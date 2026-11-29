@@ -173,20 +173,25 @@ look tp to one: its dry part stands, no piece over the water (ST-297); a broken-
 
 ## SQ-EF-10 | a meta anchored on a jigsaw at a lake shore prunes instead of canceling
 @group B
-@commands toml `[worldgen.meta_structures] log = true`; `/place structure` a meta with a jigsaw anchor (`creativeworldgen:meta/farmers_camp`, a village meta) at a lake shore
+@commands toml `[worldgen.meta_structures] log = true`; `/place structure` a meta with a jigsaw anchor (`creativeworldgen:meta/farmers_camp`, a village meta) at a river or lake shore in plains or forest (not on the river, not in taiga)
 @pass `[earth-fill] ... pruned` line names the anchor or satellite id and the meta builds; a `dropped K of N parts` line only for a part still over its limits (ST-298)
 @fails meta `CANCELLED` with no pruned line: `EarthFill.filterParts` / `prunes`
 @from batches/r1031/w1_earthfill.qb
 # {RV} was captured in SQ-EF-09, which the r1126q plan skips (prescreen r2a, 2026-11-26): capture it here
-> execute positioned 2144 70 -2592 run locate biome minecraft:river
+# BF-FIX r1128q 2026-11-29: both places at the river from 2144 -2592 (2176 -2688, taiga country) logged "not placed, no anchor fits": the river biome and the taigas fit no farmers_structures anchor (ponds and cooks: plains, savanna, forests; farmers_structures.md 2.1) -> locate the river from the plains that built a farmers_camp in r1031 (1762 -3249), place on four shore points 40 blocks off the river centre instead of on the river
+> execute positioned 1762 70 -3249 run locate biome minecraft:river
 waitlog nearest minecraft:river is at 300
 capture RV is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 # 2026-11-28 (judge-2a7, r1126q2a): the row read the log right after the place commands (10 log lines, no reply yet); forceload the area, wait for each place reply like SQ-EF-05
-> forceload add {RV1-64} {RV3-64} {RV1+104} {RV3+64}
-sleep 60
-> execute positioned {RV1} 80 {RV3} run place structure creativeworldgen:meta/farmers_camp
-waitlog (Generated structure|Failed to place structure) 180
+> forceload add {RV1-104} {RV3-104} {RV1+104} {RV3+104}
+sleep 90
 > execute positioned {RV1+40} 80 {RV3} run place structure creativeworldgen:meta/farmers_camp
+waitlog (Generated structure|Failed to place structure) 180
+> execute positioned {RV1-40} 80 {RV3} run place structure creativeworldgen:meta/farmers_camp
+waitlog (Generated structure|Failed to place structure) 180
+> execute positioned {RV1} 80 {RV3+40} run place structure creativeworldgen:meta/farmers_camp
+waitlog (Generated structure|Failed to place structure) 180
+> execute positioned {RV1} 80 {RV3-40} run place structure creativeworldgen:meta/farmers_camp
 waitlog (Generated structure|Failed to place structure) 180
 expect \[earth-fill\].*pruned
 reject \[earth-fill\].*farmers_camp.*CANCELLED
