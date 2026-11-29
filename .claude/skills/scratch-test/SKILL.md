@@ -77,6 +77,10 @@ Old test worlds, perf run data and other testing artifacts are the runner's to d
 run needs the space. Check `df -h /` at preflight and at step boundaries. Clean when free space is below the run's
 estimated need (about 0.35 GB per drive step plus perf recordings) plus a 10 GB margin.
 
+**Tool: `python3 tools/scratch_query/qclean.py --old|--all [--apply] [--need GB]`** (dry run without `--apply`; rules
+and protections in its docstring; log in `perf/cleanup/`). Run `--old --apply --need N` first; `--all` only when
+`--old` frees too little. It covers steps 1, 2, 3 and 5 below; step 4 is by hand.
+
 Delete in this order until there is enough room:
 
 1. `perf/parsed/<name>/` (parse cache) whose report is already written.
@@ -97,7 +101,7 @@ Never delete: the current run's data that a pending step, boot or judge still re
 `perf/recordings/`, `perf/reports/`, `perf/overall/`; `saves/`, `mods/`, `jar_archive/`, `deploy/`, `test_captures/`,
 the instance's `logs/` and `crash-reports/`, other ATLauncher instances, and anything git tracks.
 
-How: write the paths to `perf/runs/<run>/cleanup_<YYYY-MM-DD>.txt`, check the list against the two paragraphs above,
+By hand (step 4, or when the tool cannot run): write the paths to `perf/runs/<run>/cleanup_<YYYY-MM-DD>.txt`, check the list against the two paragraphs above,
 delete those paths only (no trailing slash on a symlink; never follow links), and note free space before and after in
 the run notes. If the list is used up and space is still short, run the steps that fit, defer the rest and report it.
 
@@ -241,7 +245,7 @@ everything below is the default unless the prompt says otherwise.
   live claim: do not run (hard rule "One runner"). Update `Phase`, `ETA`, `Updated` at every phase boundary.
 - `python3 tools/check_all.py --fast` exits 0 (a tooling FAIL is fixed first; any other is logged as a finding for the
   hand-over and the run goes on).
-- `game_jvms.sh` empty; `df -h /` (clean up per "Disk space and cleanup"); jar check: `python3 tools/jarstamp.py pending` and
+- `game_jvms.sh` empty; `df -h /` (below the need: `qclean.py --old --apply --need N`, "Disk space and cleanup"); jar check: `python3 tools/jarstamp.py pending` and
   `python3 tools/jarstamp.py diff mods/ <srv>/mods` for the jars the rows need; record the stamps in the run doc. prep_srv.sh swaps in build jars newer than
   `mods/`; a jar the rows need that is in neither: report it, those rows wait. prep_srv.sh then pins the own jars
   (real copies, `OUT/pinned.json`; `qpin.py`); `qrun.py run` refuses a server whose own jars are links, changed after

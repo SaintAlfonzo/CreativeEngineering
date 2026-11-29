@@ -2,6 +2,7 @@
 """Offline tests for the tiered scratch queue (plan_process_overhaul.md Phase 2, PROC-20 to PROC-28). No game: a fake
 scratch_server.sh writes commands into a fake latest.log, rows files live in a temp dir (QROWS_DIR). Run by
 tools/test_queue_rows.sh (check_all.py)."""
+import glob
 import json
 import os
 import shutil
@@ -812,6 +813,50 @@ def t30():
 	got = json.loads((res / 'results.json').read_text())
 	assert got['SQ-ZBN-01']['result'] == 'PASS', got['SQ-ZBN-01']
 	assert got['SQ-ZBN-02']['result'] == 'FAIL', got['SQ-ZBN-02']
+
+
+@case('PROC-31 qclean: --old takes judged, processed data only; --all takes the rest, keeps live and referenced runs')
+def t31():
+	import qclean
+	R = TMP / 'clean_root'
+	def mk(rel, text='x'):
+		f = R / rel
+		f.parent.mkdir(parents=True, exist_ok=True)
+		f.write_text(text)
+		return f
+	s = 'perf/sessions/sA/'
+	mk(s + 'summary.md'); mk(s + 'boots/01_rX_s00/ticks.tsv'); mk(s + 'boots/01_rX_s00/a.jfr'); mk(s + 'boots/02_rX_s01/b.jfr')
+	mk('perf/parsed/sess_sA_01_rX_s00/events.jsonl'); mk('perf/parsed/sess_sA_02_rX_s01/events.jsonl')
+	steps = []
+	for n, status, verdict in (('s00', 'done', 'PASS'), ('s01', 'done', 'LOOK'), ('s02', 'pending', None), ('s03', 'done', 'PASS')):
+		for d in ('logs/latest.log', 'world/level.dat', 'kubejs/exported/dump.json', 'kubejs/server_scripts/a.js', 'perf/exit.jfr'):
+			mk('perf/runs/rX/%s/srv/%s' % (n, d))
+		if verdict:
+			mk('perf/runs/rX/%s_res/verdicts/SQ-Z-%s.json' % (n, n), json.dumps({'verdict': verdict}))
+		steps.append({'out': str(R / 'perf/runs/rX' / n), 'res': str(R / 'perf/runs/rX' / (n + '_res')), 'status': status,
+					  'rows': ['SQ-Z-' + n]})
+	mk('perf/runs/rX/drive/state.json', json.dumps({'status': 'stopped', 'pid': None, 'steps': steps}))
+	mk('perf/runs/rLive/s00/srv/world/level.dat')
+	mk('feature_writeup/testing/RUNNER.md', 'State: running\nRun: rLive (qrun.py drive)\n')
+	mk('feature_writeup/testing/rows/Z.qb', 'shell cp $INST/perf/runs/rX/s03/srv/world/level.dat .\n')
+	x = R / 'perf/runs/rX'
+	assert qclean.main(['--old', '--root', str(R), '--quiet']) == 0
+	assert (x / 's00/srv/world').exists(), 'dry run deleted'
+	qclean.main(['--old', '--apply', '--root', str(R), '--quiet'])
+	assert not (x / 's00/srv/world').exists() and not (x / 's00/srv/kubejs/server_scripts').exists(), 'judged step kept'
+	assert (x / 's00/srv/logs/latest.log').exists() and (x / 's00/srv/kubejs/exported').exists(), 'logs or exported gone'
+	assert (x / 's00/srv/perf').exists() is False, 'recorded step kept its srv/perf'
+	assert (x / 's01/srv/world').exists() and (x / 's02/srv/world').exists(), '--old took an unjudged or pending step'
+	assert (x / 's03/srv/world').exists(), 'referenced OUT deleted'
+	assert not (R / s / 'boots/01_rX_s00/a.jfr').exists() and (R / s / 'boots/02_rX_s01/b.jfr').exists(), 'recordings'
+	assert not (R / 'perf/parsed/sess_sA_01_rX_s00').exists() and (R / 'perf/parsed/sess_sA_02_rX_s01').exists(), 'parsed'
+	qclean.main(['--all', '--apply', '--root', str(R), '--quiet'])
+	assert not (x / 's01/srv/world').exists() and not (x / 's02/srv/world').exists() and not (x / 's01/srv/perf').exists()
+	assert (x / 's02/srv/logs/latest.log').exists() and (x / 's01_res/verdicts').exists(), 'results gone'
+	assert (x / 'rerun.txt').read_text().split() == ['SQ-Z-s02'], (x / 'rerun.txt').read_text()
+	assert (x / 's03/srv/world').exists() and (R / 'perf/runs/rLive/s00/srv/world').exists(), 'live or referenced deleted'
+	assert not (R / s / 'boots/02_rX_s01/b.jfr').exists() and not (R / 'perf/parsed/sess_sA_02_rX_s01').exists()
+	assert len(glob.glob(str(R / 'perf/cleanup/*.csv'))) >= 1, 'no cleanup log'
 
 
 def main():
