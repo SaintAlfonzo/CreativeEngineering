@@ -27,7 +27,7 @@ CE Creative Engineering (pack, or the Engineering jar) | Common Creative Common 
 IW Immersive Weathering | CR Create | PC PneumaticCraft | AM Alex's Mobs | D&D Create: Dreams & Desires |
 S&D Create Slice & Dice | DH Distant Horizons | LC Lightman's Currency | RD Rustic Delight | SoL Spice of Life (Apple Pie) |
 AE2 Applied Energistics 2 | JEI Just Enough Items | JEED Just Enough Effect Descriptions | WTHIT What The Hell Is That |
-FTB Feed The Beast mods (Quests, Teams, Library) | NCH neoCraftHelper (`global.NCH`)
+FTB Feed The Beast mods (Quests, Teams, Library) | NCH neoCraftHelper (`global.NCH`) | bd break down
 
 Processes are project skills in `.claude/skills/`: `integration-report` (new or updated mod: overlap, new content,
 fold-in), `add-mod`, `release`, `port` (ports and backports), `scratch-test` (queue rows, runs, run status). When the
