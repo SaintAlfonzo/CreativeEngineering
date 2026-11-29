@@ -121,3 +121,8 @@ Not blocking: the GitHub Support request (`publish-readiness #2`, pinned), the c
   P6 jars; for P8 the agent moves the tags locally and stages jars, sha1s, file changelogs and the Raspberry Pie
   source zips, the owner pushes the tags, uploads and makes the GitHub release, the agent then writes the ledger rows.
   Execution started by one orchestrating session (phase agents one at a time).
+- 2026-11-28: P6 built and installed on `e6bb01ddc` (clean stamps, checks on, `check_all --fast` 47 run, 0 failed):
+  `creativecommon-1.3.0.jar` 1.3.0+e6bb01ddc.2611282058 sha1 `f3b3ad2a059211e031c716c4797b52321a21762b`,
+  `creativecompat-1.0.0.jar` 1.0.0+e6bb01ddc.2611282058 sha1 `30d584af4cc59d8bd62b381e5f6efcc1f4d03fc0`,
+  `solRaspberryPie-1.0.0.jar` 1.0.0+e6bb01ddc.2611282058 sha1 `735a868d88b8021aa121a37570346eed6b94f28d`;
+  capture driver `creativedevtools-1.0.0.jar` rebuilt on the same commit (not a release jar).
