@@ -1,11 +1,12 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-11-29 07:34
-State: idle
-ETA: -
-Phase: done: r1129pf perf plan verification (scratch_run_2026-11-29.md)
-Run: r1129pf finished 2026-11-29 07:34: PF rows PASS 16, BATCH-FAULT 1 (SQ-PF-13), LOOK 3 owner, deferred 2; SQ-PF-16 fixed in Common db1d73598
+Updated: 2026-11-29 08:01
+State: running
+ETA: 08:25 (about 1463 min left)
+Phase: step 22/87 ENC.qb section 1 group A (1 rows)
+Run: r1128q (qrun.py drive, state perf/runs/r1128q/drive/state.json)
+Previous: r1129pf finished 2026-11-29 07:34: PF rows PASS 16, BATCH-FAULT 1 (SQ-PF-13), LOOK 3 owner, deferred 2; SQ-PF-16 fixed in Common db1d73598
 Previous: r1129g finished 2026-11-29 03:55: wave 1 gate finish, 8 server rows PASS, 3 client rows checks passed, owner shots open
 Previous: r1126gp finished 2026-11-26 01:07: SQ-CMP-39, -40, SQ-IP-15, CQ-RPS-14, CQ-CMP-37, -41 PASS (scratch_run_2026-11-24.md 10)
 ```

@@ -254,6 +254,11 @@ expect verb=rdetail id=creativedelight:createmixing/beef_stew_bone_broth_mixing
 shell grep -h 'dict_tag_check' logs/latest.log logs/kubejs/server.log 2>/dev/null | grep -i bone_broth | head -3; true
 look no dict_tag_check line for t_bone_broth
 # 2026-11-29 (dishes/ingredients #36): the soft fluid lists the Forge fluid in equivalent_fluids, so Moonlight adds no second bone_broth
+# BF-FIX r1129q3: Moonlight registers the duplicate on the data sync to a joining player (r1128q s14: ERROR at the bot's login), so a bot joins first
+> pbot spawn cdfl5 8 -60 8 minecraft:overworld creative
+sleep 4
+> pbot remove cdfl5
+sleep 1
 shell grep -c 'duplicate key .*moonlight:soft_fluids / creativedelight:bone_broth' logs/latest.log; true
 look the count is 0 (no Adding duplicate key ERROR for the bone broth soft fluid)
 reject verb=\S+ .*done=0

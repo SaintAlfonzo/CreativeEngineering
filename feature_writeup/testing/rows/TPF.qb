@@ -63,6 +63,9 @@ look Enabled line recorded; diff empty (the post-stop diff is in the run notes);
 @reviewed 2026-11-25
 # NoAI: a cow that wandered off the strike point survived (r1114)
 # BF-FIX r1124gate: forceload the strike points (unloaded when run alone)
+# BF-FIX r1129q3: SQ-TPF-00's `gamerule doFireTick false` is missing when the row runs alone; with fire the bolt's fire
+# block burns the drops (vanilla, outside MC-206922): PRB-TPF10-01 fire on 0 items, fire off 4 items
+> gamerule doFireTick false
 > forceload add 1296 992 1328 1008
 sleep 3
 > summon minecraft:cow 1300 -60 1000 {Health:1f,NoAI:1b,Tags:["l206922"]}

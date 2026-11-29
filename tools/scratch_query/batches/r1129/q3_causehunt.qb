@@ -1,0 +1,85 @@
+# r1129q3 test-pass reads for the r1126q cause hunts (commit 2e93a971a; scratch_run_2026-11-28.md 8.4).
+# Run-only: section 1 = the locate #7 End House census, section 2 = SQ-TPF-10 with and without fire (TODO
+# largecontent/mod-additions #80 C7 read). Group A, full pack. Driven by perf/runs/r1129q3 (qrun.py drive).
+
+@@section 1
+@@title PRB End House census, 2026-11-29 (TODO `locate #7`, plan_scratch_fixes_r1126q.md C5)
+@@date 2026-11-29
+@@jars creativeworldgen creativedelight
+@@sources feature_writeup/plan_scratch_fixes_r1126q.md
+@@phase worldgen
+@@table
+## PRB-ENDCEN-01 | End census from 1200 0: the end_house row names its reject point
+@group A
+@commands `execute in minecraft:the_end run cwglocate census 48 1200 0`, then the endersdelight:end_house row of kubejs/exported/worldgen/locate_census.json
+@pass census done; the end_house row is printed (built, misses, missReasons, takenBy)
+@fails no census file: cwglocate census writes elsewhere (CWG LocateCensus)
+> execute in minecraft:the_end run cwglocate census 48 1200 0
+waitlog \[cwglocate\] census done 2400
+shell python3 -c "import json,sys; d=json.load(open('kubejs/exported/worldgen/locate_census.json')); r=[x for x in (d if isinstance(d,list) else d.get('rows',d.get('structures',[]) if isinstance(d,dict) else [])) if 'end_house' in json.dumps(x)] if not (isinstance(d,dict) and 'endersdelight:end_house' in d) else [d['endersdelight:end_house']]; print('ENDHOUSE', json.dumps(r)[:3000])"
+expect \[cwglocate\] census done
+look the ENDHOUSE line: missReasons names the reject point inside tryGenerateStructure (TODO locate #7)
+
+## PRB-ENDCEN-02 | End: does any structure generate? vanilla end_city locate plus the census set table
+@group A
+@commands after PRB-ENDCEN-01 showed every End structure (end_city too) 0 built, all misses not_tried: `locate structure minecraft:end_city` and `mes:ender_spire` in the End from 1200 0, then the census `sets` rows for the End sets
+@pass reads only: found or not; the census sets block for minecraft:end_cities
+@fails -
+> execute in minecraft:the_end positioned 1200 64 0 run locate structure minecraft:end_city
+waitlog (nearest minecraft:end_city|Could not find) 300
+> execute in minecraft:the_end positioned 1200 64 0 run locate structure endersdelight:end_house
+waitlog (nearest endersdelight:end_house|Could not find) 300
+> cwglocate stats
+shell python3 -c "import json; d=json.load(open('kubejs/exported/worldgen/locate_census.json')); s=d.get('sets'); print('SETS', json.dumps({k:v for k,v in (s.items() if isinstance(s,dict) else []) if 'end' in k})[:2500] if isinstance(s,dict) else json.dumps([x for x in s if 'end' in json.dumps(x)])[:2500]); print('SKIPPED', json.dumps(d.get('skippedPlacements'))[:800], 'ERRORS', json.dumps(d.get('errors'))[:800])"
+look end_city found = the End makes structures and the census reads are wrong in the End; not found = no End structure generates (TODO locate #7)
+
+@@section 2
+@@title PRB SQ-TPF-10 fire split, 2026-11-29 (TODO `largecontent/mod-additions #80`)
+@@date 2026-11-29
+@@jars creativecommon
+@@sources feature_writeup/thirdparty_fixes.md
+@@prep spawn-animals=true spawn-npcs=true
+@@table
+## PRB-TPF10-01 | lightning on three 1-health cows, fire on (as is) and fire off
+@group A
+@commands SQ-TPF-10 steps twice: doFireTick true at x 1300 to 1320, doFireTick false at x 1400 to 1420; count items near each
+@pass reads only: item counts per half and per tick window (fire path vs bolt path)
+@fails -
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 6000
+> forceload add 1288 984 1432 1016
+sleep 3
+> gamerule doFireTick true
+> summon minecraft:cow 1300 -60 1000 {Health:1f,NoAI:1b,Tags:["f206922"]}
+> summon minecraft:cow 1310 -60 1000 {Health:1f,NoAI:1b,Tags:["f206922"]}
+> summon minecraft:cow 1320 -60 1000 {Health:1f,NoAI:1b,Tags:["f206922"]}
+sleep 2
+> summon minecraft:lightning_bolt 1300 -60 1000
+> summon minecraft:lightning_bolt 1310 -60 1000
+> summon minecraft:lightning_bolt 1320 -60 1000
+sleep 1
+> cdevtest entities 1310 -60 1000 20 type=minecraft:item
+sleep 4
+> cdevtest entities 1310 -60 1000 20 type=minecraft:item
+> cdevtest count 1290 -61 990 1330 -55 1010 minecraft:fire
+> execute unless entity @e[tag=f206922]
+> gamerule doFireTick false
+> kill @e[type=minecraft:item,x=1290,y=-64,z=990,dx=40,dy=10,dz=20]
+> summon minecraft:cow 1400 -60 1000 {Health:1f,NoAI:1b,Tags:["n206922"]}
+> summon minecraft:cow 1410 -60 1000 {Health:1f,NoAI:1b,Tags:["n206922"]}
+> summon minecraft:cow 1420 -60 1000 {Health:1f,NoAI:1b,Tags:["n206922"]}
+sleep 2
+> summon minecraft:lightning_bolt 1400 -60 1000
+> summon minecraft:lightning_bolt 1410 -60 1000
+> summon minecraft:lightning_bolt 1420 -60 1000
+sleep 1
+> cdevtest entities 1410 -60 1000 20 type=minecraft:item
+sleep 4
+> cdevtest entities 1410 -60 1000 20 type=minecraft:item
+> cdevtest count 1390 -61 990 1430 -55 1010 minecraft:fire
+> execute unless entity @e[tag=n206922]
+> gamerule doFireTick true
+> forceload remove 1288 984 1432 1016
+expect verb=entities .*done=1
+look fire on vs fire off: items after 1 s and 5 s in each half; fire blocks placed; cows dead in both

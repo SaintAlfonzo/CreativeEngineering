@@ -295,3 +295,35 @@ Wave 1 gate now: every server row PASS, no product FAIL open, no jar rebuilt; LO
 CQ-RPS-15). Left for the owner: those three shot reviews, `git push -f origin creativecommon-1.3.0
 creativecompat-1.0.0 solraspberrypie-1.0.0`, the uploads from `deploy/wave1_upload/` (Common, Compat, Raspberry Pie,
 then the Raspberry Pie GitHub release on its tag with the two source zips).
+
+### 8.4 r1128q resume and cause-hunt reads (test pass part 3, 2026-11-29)
+
+Runner subagent of the unattended four-plan orchestrator (owner ruling R17, plan_load_tick_perf.md 6). Scope: r1128q
+steps 21 to 87 minus the wave 1 gate rows already passed in r1129g (SQ-SLT-03, SQ-MELT-11, -17, -18, -20, SQ-RDB-02,
+SQ-RFX-28, in `perf/runs/r1128q/drive/skip.txt`); judging of steps 5 to 20 (8.2 list); the cause-hunt reads of commit
+2e93a971a in a separate drive `r1129q3` (SQ-JFP-01c, SQ-HH-448, -1300, SQ-CDFL-05, SQ-NS-01 and the run-only batch
+`tools/scratch_query/batches/r1129/q3_causehunt.qb`: PRB-ENDCEN-01 End census, PRB-TPF10-01 SQ-TPF-10 with fire on and
+off); SQ-JFP-01b, SQ-HH-228, -307, SQ-BLC-01, SQ-GFB-02 and SQ-TPF-10 (as is) are in r1128q steps 28 to 85. Chain
+`perf/runs/r1129q3/chain.sh` (r1129q3, then `drive resume r1128q`), NOSWAP=1. Perf capture skipped (resume of a
+targeted rerun drive; each step's own logs kept).
+
+Jars in `mods/` at the start (jarstamp): Common 1.3.0+db1d73598, Compat and Devtools a1ec37ac8, Raspberry Pie and
+Labels 40bc5af4f, Creative Delight, Worldgen, Calendar, Loot 2e93a971a, Brewing ac5d4ff23, Engineering 049a239c1.dirty,
+Equipment 933fe3b20.dirty, Magic c9668bef. `jarstamp.py pending` empty.
+
+Run notes:
+
+- 07:36 `session_role.py test`; RUNNER.md claimed. `check_all.py --fast` exit 0 (50 run, 0 failed). `game_jvms.sh`
+  empty, 66 GB free (need about 35 GB with margin, no cleanup).
+- 07:4x pre-screen `qprescreen.py r1128q`: 10 likely on 8 rows, all known from the r1128q pre-screen (8.1 notes: dead
+  structure ids in the item dump, `nsmfix` old-save ids, bot- or locate-loaded coordinates); 41 stale; none changed.
+- 07:42 chain started (r1129q3 6 steps, 7 rows).
+- 07:4x judge (scratch-judge) of r1128q steps 5 to 20: PASS 14 (with SQ-CC12-02, -03 from 8.3), BATCH-FAULT 2
+  (SQ-BREED-03: latest.log rolled over at midnight inside the row, rerun; SQ-CCO-08 as 8.3), FAIL 1 SQ-CDNS-11.
+- SQ-CDNS-11 product FAIL: the bot sneak-used Inky Cap Scrambled Eggs on stone, `use PASS`, nothing placed. Cause:
+  Creative Delight's Display Delight dish blocks (`compat/DisplayDelightDishBlocks`) have no block item, and the Display
+  Delight member's `InterationManager.tryPlaceItem` placed through `target.asItem().useOn(...)`, which is `Items.AIR`
+  for them: no dish block was ever placed. Fix ec8b35ea0 (`placeItemless`: placement context, state, survival, one
+  food used); Creative Delight 1.1.0+ec8b35ea0 installed 07:5x (installToMods; scratch servers run pinned copies, so
+  steps from r1129q3 step 4 on use it). Row back to the omelet (plan B6) plus the inky eggs; rerun listed in
+  `perf/runs/r1128q/rerun.txt`. Changelog bullet (Eggs), placeable_food.md, TODO `placeable-food #4` log.
