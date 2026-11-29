@@ -390,3 +390,33 @@ Run notes:
   results). Added after the drive: the T1 smoke rows of Common (SQ-SMK-01 to -04) and Compat (SQ-SMK-18 to -20); the
   boot rows (SQ-CC12-01, -02, -03, SQ-RPS-01, -04, -10, -11) are in the plan already. Remaining: 47 steps, 87 rows.
   Tooling note in plan_batch_faults_perf_1129.md A5 (per-row changed-code check instead of the forced `--jars`).
+- 17:09 owner "stop testing gently" (relayed): STOP file at the step 14 boundary; SQ-CCO-12a finished, drive stopped
+  (14 of 96 steps, resumable). No JVM left. Client rows and r1129qr not started. Quick judge of r1129ccr steps 1 to 14
+  and r1129qr steps 1 to 5 (scratch-judge, no row edits in the wind-down).
+
+### 8.6 Stop and resume point (2026-11-29 17:1x)
+
+| Run | State | Resume |
+|---|---|---|
+| r1128q | done 85 of 87 steps (41 SQ-PROC-14 cannot boot on the update payload in deploy/latest; 80 cut, its 6 rows in the rerun list) | nothing to resume; SQ-PROC-14 waits for an install payload |
+| r1129qr | stopped at step 6 of 41 (rerun list plus probes) | `NOSWAP=1 python3 tools/scratch_query/qrun.py drive resume r1129qr` (plan `perf/runs/r1129qr/ids.plan.json`) |
+| r1129ccr | stopped at step 15 of 96; `drive/skip.txt` holds the 175 stale_skip ids (keep it) | `NOSWAP=1 python3 tools/scratch_query/qrun.py drive resume r1129ccr`; then SQ-SMK-01 to -04, -18 to -20; then the client plan `perf/runs/r1129ccr/client.plan.json` minus the stale_skip ids (CQ-TT-07, CQ-RPS-15 first) |
+
+Verdicts (latest per row, `qrun.py table` over the RES dirs):
+
+- r1128q steps 5 to 87 (s04 to s86): PASS 85, BATCH-FAULT 38, FAIL 11, INCONCLUSIVE 5, OWNER 3, HARNESS 2, LOOK 1
+  (SQ-DW-03, step 87, unjudged). FAILs: SQ-CDNS-11 (fixed ec8b35ea0, rerun PASS in r1129qr), SQ-JFP-01b (fixed by
+  the parallel session in Compat 5940f33ee, rerun pending), SQ-PS15-07, -27 (Rare Ice, fixed 5940f33ee, rerun
+  pending), SQ-CWG-10 (build_deploy KeyError, fixed 8c697d16a, rerun pending), SQ-HH-1563 (`hearth-and-harvest #7`),
+  SQ-HH-307 (wild mums rate, `largecontent/mod-additions #71`), SQ-MND-18 (pot drop, `licence/cd #4`, probe
+  PRB-POT-01 queued), SQ-FDB-07 (`largecontent/mod-additions #18`), SQ-SHB-08 (`mod-integration #44`), SQ-GFB-02
+  (`pack/server #25`). HARNESS: SQ-RB-22 (captures from sibling rows), SQ-MIN-03 (fixed, rerun pending).
+- r1129q3 (cause hunt): PASS 6, BATCH-FAULT 1 (SQ-CDFL-05, fixed, rerun pending).
+- r1129qr steps 1 to 5: PASS 6 (SQ-BREED-03, -CDNS-11, -FCK-14, -FO-13, -FO-15, -SWP-06).
+- r1129ccr steps 1 to 14: 31 rows, Common 23 PASS; Compat 8 rows PASS 4, FAIL 2 (SQ-BRA-03 untiered walkable
+  blocks, `blockrunner #20` owner decision; SQ-BRA-07 mosaic masonry and copper fence speeds, `blockrunner #19`),
+  BATCH-FAULT 2 (SQ-BRA-05, -06: BlockRunner's modifier is client-side, full blocks read "no modifier" on a server;
+  needs a client row); Raspberry Pie 0 rows reached.
+
+Rerun list waiting (r1129qr resume covers it): `perf/runs/r1128q/rerun.txt` (58 ids) plus SQ-CDFL-05, SQ-VP-15 and
+the probes PRB-JFP-01, PRB-POT-01, PRB-ENDCEN-02 (End: does end_city generate), PRB-MUSH-01 (mushroom fields).
