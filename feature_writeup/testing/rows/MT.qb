@@ -188,10 +188,10 @@ look rows/SQ-MT-05.shell.txt: at 30 the distance stays near 30 and health is unc
 
 ## SQ-MT-06 | the giant squid fights back against a hunting whale; no [giant_squid] config
 @group B
-@commands deep ocean: a giant squid and a cachalot whale with AI 25 blocks apart (the whale hunts giant squid); watch 60 s (Pos, both Health every 10 s); grep `config/creativecompat-common.toml`
+@commands deep ocean: a giant squid and a cachalot whale with AI 8 blocks apart (the whale hunts giant squid); watch 60 s (Pos, both Health every 10 s); grep `config/creativecompat-common.toml`
 @pass the squid never moves away from the whale; once the whale hits it, it grabs the whale (the whale's Health drops); the config file has no `[giant_squid]` table
 @fails the squid flees: SQ-MT-05 fails too; a `[giant_squid]` table: an old config copied in (Forge drops the unknown table on the next write)
-@reviewed 2026-11-24
+@reviewed 2026-11-28
 > locate biome minecraft:deep_ocean
 waitlog (The nearest minecraft:deep_ocean is at|Could not find) 600
 capture M6O The nearest minecraft:deep_ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -200,7 +200,8 @@ sleep 10
 shell grep -c '^\[giant_squid\]' config/creativecompat-common.toml; echo exit=$?
 > time set 1000
 > summon alexsmobs:giant_squid {M6O1} 50 {M6O3} {PersistenceRequired:1b,Tags:["m6gs"]}
-> summon alexsmobs:cachalot_whale {M6O1+25} 50 {M6O3} {PersistenceRequired:1b,Tags:["m6wh"]}
+# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): the 2026-11-26 whale at 25 blocks swam away (hp unchanged, distance 42.8 -> 115.8) and never hit; it starts 8 blocks from the squid so a hunt can start, and the look reads the distance trend
+> summon alexsmobs:cachalot_whale {M6O1+8} 50 {M6O3} {PersistenceRequired:1b,Tags:["m6wh"]}
 sleep 1
 > data get entity @e[tag=m6gs,limit=1] Pos
 capture M6QA entity data: \[(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d\]

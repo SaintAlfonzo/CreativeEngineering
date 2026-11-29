@@ -138,16 +138,16 @@ look none of the five lines; no ERR hit in the row list
 ## SQ-MIN-04
 @group B
 @commands JEI: open Create's mixing category, page through; grep `latest.log` for `Found a broken recipe`
-@pass no Creative Brewing `potion_mixing_dragonbreath_*` errors; without Create Central Kitchen those recipes do not exist, with it they show
+@pass no Creative Brewing `potion_mixing_dragonbreath_*` errors; boot log `[CE] registered N dragon-breath fluid-brewing recipes` with N above 0 when Create Central Kitchen is installed (the recipes are in `PotionMixingRecipes.ALL`, not the recipe manager); without the jar the warning "dragon's breath fluid brewing disabled" shows
 @fails `DragonBreathBrewing.build` guard
-@reviewed 2026-11-20
+@reviewed 2026-11-28
 # server half (recipes and the log); the JEI paging is CQ work
 bootreject Found a broken recipe.*potion_mixing_dragonbreath
-shell ls mods | grep -ci "central_kitchen"; true
-> cdevtest recipes potion_mixing_dragonbreath
-expect verb=recipes text=potion_mixing_dragonbreath n=\d+
-reject \[cdevtest\] .*done=0
-look verb=recipes n= is 0 when the shell line printed 0 (no Create Central Kitchen jar), above 0 when it printed 1
+# rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL asked the recipe manager (n=0), but the dragon-breath brews live in Create's PotionMixingRecipes.ALL and the mixer mixin, never in the recipe manager (DragonBreathBrewing.java build()); the check is the boot line
+shell ls mods | grep -qi "central_kitchen"
+bootexpect \[CE\] registered [1-9]\d* dragon-breath fluid-brewing recipes
+bootreject \[CE\] create_central_kitchen:dragon_breath not found
+look the boot line names the count (138 in r1126q); without the Create Central Kitchen jar the warning "dragon's breath fluid brewing disabled" shows instead and the recipes do not exist
 ## SQ-MIN-05
 @group B
 @commands grep `latest.log` for `Using missing texture` with `creativeengineering:` / `creativedelight:`; look at a beef culture block, cookie dough block, sample syringe, corn popsicle

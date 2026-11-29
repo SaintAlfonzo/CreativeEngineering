@@ -221,10 +221,10 @@ look desert totals from the shell line (15x15 chunks: the row's 25x25 is over th
 ## SQ-FCK-09 | each of the 21 A12 feast cans has one recipe: its feast block item plus an empty can
 @group A
 @commands Recipe probe for each of the 21 new feast cans (`canned_pizza` ... `canned_stuffed_bell_peppers`); `[cans] registered N generated cans` in the startup log
-@pass each has one recipe: its feast block item + an empty can; N up by 36 from the last run (21 feasts + 15 catch-up cans) (CN-10)
+@pass each of the 19 feast cans has one recipe: its feast block item + an empty can (the legendary and mythical roll medley cans were removed, 21 -> 19); `[cans] registered N generated cans` prints N (301 in r1126q; the 2026-11-12 baseline of 307 predates the 2026-11-22 removals and is not asserted) (CN-10)
 @fails item_dict not rebuilt in Common; feast block key wrong in `gen_can_types.py`
 @from batches/r1113/fix_c3a1.qb
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 shell grep -h "\[cans\] registered" logs/kubejs/startup.log | cut -c1-200
 > cdevtest makes creativedelight:canned_pizza
 > cdevtest rdetail creativedelight:shapeless/canned_pizza
@@ -273,7 +273,7 @@ waitlog verb=rdetail text=creativedelight:shapeless/canned_stuffed_bell_peppers 
 count verb=makes item=creativedelight:canned_[a-z_]+ n=1$ >= 19
 count verb=rdetail id=creativedelight:shapeless/canned_[a-z_]+ serializer=\S+ result=creativedelight:canned_[a-z_]+\*1 ingredients=\S*canned_goods:empty_can >= 19
 reject verb=(makes|rdetail) .*done=0
-look 19 `verb=makes ... n=1` lines (the legendary and mythical roll medley cans were dropped by owner ruling, swaps/removed.json, plan_easy_fixes_1122.md: 21 -> 19); each rdetail line takes the empty can and one feast block item (Brewin' pizza, stuffed cantaloupe, dragon meat stew, ...); N in the shell line 307 as in the 2026-11-12 pack log
+look 19 `verb=makes ... n=1` lines (the legendary and mythical roll medley cans were dropped by owner ruling, swaps/removed.json, plan_easy_fixes_1122.md: 21 -> 19); each rdetail line takes the empty can and one feast block item (Brewin' pizza, stuffed cantaloupe, dragon meat stew, ...); N in the shell line is printed, no baseline compared (the 2026-11-12 log's 307 is stale since the 2026-11-22 removals; r1126q read 301)
 
 ## SQ-FCK-10 | #fruitsdelight:pineapple_grows_on holds the farmland soils; pineapple places on all three
 @group A
@@ -982,7 +982,7 @@ look no line says the mixin failed to apply; record the pot NBT keys for the gro
 @fails `kubejs/data/creativecompat/kubejs/other/botany_pots.js` removal line; `botany_pot_crops.csv` rows and `gen_botany_crops.py` output
 @jars creativecommon creativecompat creativedevtools
 @from plan_owner_rows_1120.md R20 (crops #59)
-@reviewed 2026-11-22
+@reviewed 2026-11-28
 > cdevtest recipes botanypots:minecraft/crop/glow_berry_bush
 > cdevtest recipes botanypots:minecraft/crop/hanging_roots
 > cdevtest recipes botanypots:minecraft/crop/vines
@@ -997,7 +997,9 @@ expect verb=recipes text=botanypots:minecraft/crop/vines n=0\b
 expect verb=recipes text=botanypots:minecraft/crop/twisting_vines n=0\b
 expect verb=recipes text=botanypots:minecraft/crop/weeping_vines n=0\b
 expect verb=recipes text=creativecompat:botanypots/crop/mixed_seeds n=0\b
-look the propelplant rdetail lists propelpearl at 1.0 and the cane at 0.05
+# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): rdetail prints growth ticks only for Botany Pots crops (result=empty), so the drops are read from the generated crop file
+shell python3 -I -c "import json,sys; d=json.load(open('kubejs/data/creativecompat/recipes/botanypots/crop/propelplant_cane.json')); s=json.dumps(d); print(s[:600]); sys.exit(0 if 'propelpearl' in s and '0.05' in s else 1)"
+look the propelplant rdetail lists the growth ticks only (no drops: Botany Pots recipes print result=empty); the shell line above shows propelpearl at 1.0 and the cane at 0.05 in the generated file
 
 ## SQ-FCB-09 | survival break of cooking pot, copper pot, kettle keeps the contents in the item; leftover bottle drops loose (break half)
 @group A

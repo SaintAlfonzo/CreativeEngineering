@@ -563,6 +563,7 @@ look the `on` value of each count line (the waystone stands on ground blocks, no
 @draft runs SQ-PSM-02 and SQ-PSM-03 (they hold the steps); queue those two rows with the tower-siege kill first instead of copying them here
 ## SQ-MOB-N5 | lone villagers: plains creature list has minecraft:villager 1 (1-1); villagers in the plains square
 @group B
+@reviewed 2026-11-28
 @commands `/dumpspawns`; explore new plains and meadow chunks by day
 @pass plains `creature` list has `minecraft:villager` 1 (1-1); `lone_villagers` matched 7; now and then a lone villager in open plains or meadow, never in a cave; it becomes an MCA villager (MS-27, MS-28)
 @fails category not creature; MCA not converting natural spawns (record what spawns)
@@ -570,6 +571,7 @@ look the `on` value of each count line (the waystone stands on ground blocks, no
 > dumpspawns
 sleep 10
 shell python3 -c "import json; d=json.load(open('kubejs/exported/spawns.json')); b=d['biomes']; [print(k, [s for s in b[k]['spawners'].get('creature', []) if 'villager' in s['type']]) for k in ('minecraft:plains', 'minecraft:meadow')]; t=json.dumps(d.get('tuning', {})); print('lone_villagers' in t, t[t.find('lone_villagers'):t.find('lone_villagers')+160])"
+# r1126q I3, R1 (plan_scratch_fixes_r1126q.md, HARNESS read): `plains villager 1: False` is the product fault, not a harness fault: vanilla SpawnerData turns the MISC-category villager into a pig (plains and meadow list `minecraft:pig` w1 1-1); owner ruling 2026-11-28: a Creative Worldgen mixin skips the swap for whitelisted types (villager); the row stays as written and passes after `mob-spawns #1`
 shell python3 -c "import json,sys; d=json.load(open('kubejs/exported/spawns.json'))['biomes']; ok=any(s['type']=='minecraft:villager' and s['weight']==1 for s in d['minecraft:plains']['spawners'].get('creature', [])); print('plains villager 1:', ok); sys.exit(0 if ok else 1)"
 > execute positioned 0 70 0 run locate biome minecraft:plains
 waitlog (nearest minecraft:plains is at|Could not find|There is no) 300

@@ -87,11 +87,16 @@ reject SRM04_AIR
 
 ## SQ-SRM-05 | Grass with snow on it never spreads; the same grass without snow does
 @group A
-@commands Two 9x9 dirt pads ringed by stone, a grass block in each center; snow 1 layer on the first center only; day, randomTickSpeed 1000, 60 s; count grass on each pad
-@pass pad 1 (snowed): no grass besides the center; pad 2: 3 or more grass blocks; both centers still grass
+@reviewed 2026-11-28
+@commands `/season set MID_WINTER` (the snow must not melt, Snow! Real Magic melts placed snow in other seasons); two 9x9 dirt pads ringed by stone, a grass block in each center; snow 1 layer on the first center only; day, randomTickSpeed 1000, 60 s; read the snow back with `cdevtest state`; count grass on each pad
+@pass the snow layer is still on pad 1's center after the 60 s (the readback; without it the row proves nothing); pad 1 (snowed): no grass besides the center; pad 2: 3 or more grass blocks; both centers still grass
 @fails pad 1 grew grass: SrmGrassSpreadMixin not first (priority 900 vs Snow! Real Magic's 1000) or snowOnTop missed the layer; pad 2 no spread: the tick cancels too early (light, area loaded)
 > forceload add 3080 3000 3131 3031
 > execute unless entity m5 run pbot spawn m5 3100 -60 3016 minecraft:overworld survival
+# r1126q I1 (plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL grassed the whole snowed pad because the snow melted first (Snow! Real Magic, no toml shipped then: I1) and the snow was never read back; the row runs in winter and reads the snow after the wait
+> season set MID_WINTER
+> gamerule doDaylightCycle false
+> time set noon
 sleep 3
 > fill 3083 -61 3003 3093 -61 3013 minecraft:stone
 > fill 3084 -61 3004 3092 -61 3012 minecraft:dirt
@@ -103,6 +108,9 @@ sleep 3
 > gamerule randomTickSpeed 1000
 sleep 60
 > gamerule randomTickSpeed 3
+> cdevtest state 3088 -60 3008
+expect verb=state pos=3088,-60,3008 state="?minecraft:snow\[
+> season set MID_SPRING
 > fill 3084 -61 3004 3092 -61 3012 minecraft:moss_block replace minecraft:grass_block
 > fill 3104 -61 3004 3112 -61 3012 minecraft:moss_block replace minecraft:grass_block
 look the two "Successfully filled N block(s)" replies (grass counted as it is swapped for moss): pad 1 = 1, pad 2 >= 3

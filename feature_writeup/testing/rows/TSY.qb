@@ -19,8 +19,10 @@
 @commands boot the dedicated scratch server; join with the scratch client; grep the server log
 @pass `[trade sync] built N trade list(s), M listing(s) sampled` once (N = professions + 1), then `[trade sync] sent N trade list(s) to 1 player(s)`; no exception naming `TradeSync`; no hang at login (sampling skips map listings)
 @fails a hang: a listing's `getOffer(null, ...)` locates; add its class to the skip test in `TradeSync.sample`
-@reviewed 2026-11-20
-bootexpect \[trade sync\] built \d+ trade list\(s\), \d+ listing\(s\) sampled
+@reviewed 2026-11-28
+# r1126q I26 (plan_scratch_fixes_r1126q.md, batch fault): the built line is lazy, written at the first remote player's datapack sync, so a server boot alone never prints it (0 lines in r1126q) and bots have no remote channel; the row is a client row: the checks below run after the scratch client has joined this server
+@client true
+@phase client
 bootreject (?i)exception.*TradeSync|TradeSync.*exception
 shell n=$(grep -ac '\[trade sync\] built' logs/latest.log); echo "built lines $n"; grep -aE '\[trade sync\]' logs/latest.log | cut -c1-200 | head -6; [ "$n" = 1 ]
 look N in the built line = professions + 1; the `sent N trade list(s) to 1 player(s)` line and no login hang need the scratch client joined to this dedicated server (client half, run with the client session)

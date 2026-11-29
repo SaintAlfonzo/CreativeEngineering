@@ -115,7 +115,7 @@ look both compartment items absent (error line) or inert (class AirItem, or regi
 @commands own step (`@modset port_chain chain +creativedevtools-*.jar +cookingforblockheads-*.jar +balm-forge-*.jar`: CfB and Balm present, Incubation absent; a drive step without `@modset` boots the full pack and tested nothing, r1123cd); boot
 @pass boots; only the rack half loads (rack item registered, nest item absent or inert). Dropped from this row 2026-11-23, no steps ever ran them: Incubation without Alex's Mobs and Untitled Duck Mod, and CfB with `[compartments] cookingforblockheads = false` (a separate boot with its own `@@prep`, to be written when wanted)
 @fails built-in pack mod list, mixin gate, `Compartments` switch
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 @from batches/r1113/c3_ch2.qb
 @modset port_chain chain +creativedevtools-*.jar +cookingforblockheads-*.jar +balm-forge-*.jar
 bootexpect Done \(
@@ -130,7 +130,9 @@ expect verb=item (item=creativedelight:duck_nest class=|error="no such item crea
 > cdevtest recipes creativedelight:shaped/oak_spice_rack
 expect verb=recipes text=creativedelight:shaped/oak_spice_rack n=[1-9]
 shell grep -A6 "^\[compartments\]" config/creativedelight-common.toml | grep -E "incubation|cookingforblockheads"
-look rack item registered (a CfB compartment class), nest item AirItem or inert; the oven / fridge mixins applied (grep `creativedelight` mixin lines naming cookingforblockheads in latest.log)
+# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): mixin applications are not logged at INFO, so the 2026-11-26 grep for them found nothing; the read is the rack item class and recipe above plus the boot without a mixin or class error, and the log lines naming the gate are printed
+shell grep -hiE "cookingforblockheads" logs/latest.log | grep -iE "creativedelight|compartment|gate|skip" | head -5 | cut -c1-240; true
+look rack item registered (a CfB compartment class; r1126q: a plain BlockItem is the registered class and counts), nest item absent or inert, no mixin or class error at boot; the gate lines printed by the last shell step (none is fine: mixin applications are not logged at INFO)
 
 ## CQ-CDFO-01
 @group client

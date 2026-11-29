@@ -30,6 +30,8 @@
 @@table
 ## SQ-UPG-01 | boot 1 (1.2.02 jars): build the old-id world (NSM fixture, painting, hops, tilled end stone, mooblooms, baby squid, Rustic blocks)
 @group A
+@absent creativeengineering:yellowstone creativeengineering:hub (1.2.02 dimensions under the old namespace, forceloaded by the row)
+@reviewed 2026-11-28
 @commands `/nsmfix chests placed ground bags bots gear labels label potjar dims logout manifest`; summon an old-motive Immersive Painting; place H&H hops lattices and tilled end stone; summon the three mooblooms, a baby squid and an egg chest under the `more_mooblooms:` ids; place the Rustic blocks with their states; `randomTickSpeed 0`; `save-all flush`
 @pass every `[nsmfix]` step ends `OK step <name> finished` (the r1111 MISSING lines for backpack skins and the iron camera bag are expected); no `Unknown (block|entity)` or `Incorrect argument` reply; the save completes
 @fails a fixture step failing: `tools/scratch_query/nsm_fixture.js` against the 1.2.02 jars; an unknown id: the 1.2.02 jar set (modsets/release_1202.toml)
@@ -52,6 +54,10 @@ sleep 3
 > nsmfix labels
 > nsmfix label
 > nsmfix potjar
+# r1126q I26 (plan_scratch_fixes_r1126q.md, batch fault): the 2026-11-26 boot 1 crashed here (spreadplayers into yellowstone / hub: "asking a region for a chunk out of bound"), which left the manifest and the world unfinished and failed SQ-UPG-06, -09, -10, -11 as a cascade; the two dimensions' spawn chunks are forceloaded first (a spreadplayers into an unloaded chunk of a 1.2.02 dimension goes out of bound)
+> execute in creativeengineering:yellowstone run forceload add -32 -32 32 32
+> execute in creativeengineering:hub run forceload add -32 -32 32 32
+sleep 5
 > nsmfix dims
 sleep 5
 > nsmfix logout
@@ -365,7 +371,7 @@ look RECORD: locate answer and distance from 3000 3000; flesh present in the new
 @pass every `[cdnsfix]` step OK (MISSING lines name ids the 1.2.02 jars lack, recorded); the scan writes the baseline
 @fails Storage Delight absent on boot 1 (the drawer setblock fails: the 1.2.02 repackedStorage jar must be in the boot-1 jar set, see the section modset / server.installed.sha1); a step failing: `tools/scratch_query/cdns_fixture.js` against the 1.2.02 jars
 @absent creativeengineering:wooden_bucket creativeengineering:wooden_water_bucket (1.2.02 ids the fixture places on purpose)
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 > gamerule doMobSpawning false
 # r1126q: the fixture's blocks() forceloads the 64 chunks itself; the row's own forceload made that CMDFAIL (r1120nv)
 sleep 10
@@ -383,7 +389,8 @@ sleep 30
 > save-all flush
 waitlog Saved the game 120
 shell L=$(sed -n "s/^level-name=//p" server.properties); python3 -I "$INST/tools/scratch_query/cdns_probe.py" scan "$L" ../upg_cdns_b1.json | tail -2
-reject \[cdnsfix\] CMDFAIL|Unknown or incomplete command
+# r1126q I26 (plan_scratch_fixes_r1126q.md, batch fault): the release_1202 jars have no Storage Delight, so the fixture's drawer setblocks fail by design (they print as MISSING ids in the look); a CMDFAIL for a storagedelight block is expected, every other one is not
+reject \[cdnsfix\] CMDFAIL (?!setblock \S+ \S+ \S+ storagedelight:)|Unknown or incomplete command(?!.*storagedelight)
 look the [cdnsfix] MISSING lines (ids the 1.2.02 jars do not have) and the scan summary
 ## SQ-UPG-15 | boot 2 (current jars): every moved CD id read back, holders and blocks equal to boot 1, caps under creativedelight (SQ-CDNS-01, -03, -09)
 @group A

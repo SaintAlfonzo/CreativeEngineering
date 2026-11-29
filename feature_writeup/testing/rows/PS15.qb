@@ -906,10 +906,10 @@ look the six snow state lines (every 20 s of game time): layers fall one at a ti
 
 ## SQ-PS15-18 | a scheduled melt tick survives save and restart
 @group A
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 @commands Snow `[layers=8]` 2 from a torch; wait for the first layer to go (SQ-PS15-17); `save-all`, `stop`, boot again on the same world, forceload the spot; probe the layer count every 20 s for 2 minutes
 @pass layers keep falling after the restart without any random tick roll first (first drop within about 8 s of the chunk loading); no ERR at load naming block_ticks
-@fails nothing for a minute, then a drop: the tick was not saved (only random ticks restarted it)
+@fails nothing for a minute, then a drop: the tick was not saved (only random ticks restarted it); the guard before the save fails (fewer than 2 layers): the setup melted the snow, not a restart fault (check `config/snowrealmagic-common.toml`)
 > forceload add 400 560 440 600
 > gamerule randomTickSpeed 3
 > gamerule doFireTick false
@@ -919,10 +919,12 @@ look the six snow state lines (every 20 s of game time): layers fall one at a ti
 sleep 2
 > setblock 402 -60 562 minecraft:snow[layers=8]
 > setblock 404 -60 562 minecraft:torch
-> cdevtest randomtick 402 -60 562 402 -60 562 30
+# r1126q I26 (plan_scratch_fixes_r1126q.md): the 2026-11-26 run captured nothing (30 random ticks and 200 ticks took all 8 layers, the placed snow was gone before the save: Snow! Real Magic melted it, I1), so the setup uses 6 random ticks and guards that at least 2 layers stand before the save
+> cdevtest randomtick 402 -60 562 402 -60 562 6
 > cdevtest tickwarp 200
 waitlog verb=tickwarp end=\S+ ticks=200 60
 > cdevtest state 402 -60 562
+expect verb=state pos=402,-60,562 state="?minecraft:snow\[layers=[2-8]
 capture L0 \[cdevtest\] verb=state pos=402,-60,562 state="?minecraft:snow\[layers=(\d)
 > pbot remove ps18
 sleep 1

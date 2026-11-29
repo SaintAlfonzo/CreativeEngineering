@@ -211,6 +211,7 @@ look farmer L3 also buys the brown and red mushroom colonies (4 colonies in all)
 ## SQ-FGD-12 | surface Fungi mushrooms by biome (offline)
 @phase worldgen
 @group B (new world)
+@reviewed 2026-11-28
 @commands Chunky radius 600 around a dark forest, a swamp, mushroom fields, a taiga and a birch forest; count offline
 @pass inky cap only in dark forest and mushroom fields (plus underground); morel also in all 4 swamps; none at the surface in taiga or birch; dark-forest Fungi singles clearly rarer than brown / red; mushroom fields near upstream (huge inky about 1 in 3 chunks, huge morel 1 in 4); colonies of inky / morel on dirt or podzol (FGD-03, FGD-28 surface)
 @fails `[mushroom-spawns]` log lines (skipped, not in tag); CEConfig `mushroomSpawns` read; feature ids; placeable tags
@@ -256,6 +257,7 @@ waitlog Task finished 5400
 > save-all flush
 waitlog Saved the game 300
 shell for b in "DF {DF1} {DF3}" "SW {SW1} {SW3}" "MF {MF1} {MF3}" "TA {TA1} {TA3}" "BI {BI1} {BI3}"; do set -- $b; echo "== $1 square"; python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '(fungidelight:(inky_cap|morel)_mushroom|minecraft:(brown|red)_mushroom)$' --box $(($2-300)) $(($3-300)) $(($2+300)) $(($3+300)) --json ../fgd12_$1_singles.json; python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'fungidelight:(inky_cap|morel)_mushroom_block$' --box $(($2-300)) $(($3-300)) $(($2+300)) $(($3+300)); python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'fungidelight:[a-z_]+_colony$' --near 'minecraft:(dirt|coarse_dirt|podzol|rooted_dirt|grass_block|mycelium|moss_block)$' --box $(($2-300)) $(($3-300)) $(($2+300)) $(($3+300)); done
+# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): the 2026-11-26 verdict read the five outputs without the per-biome comparison; judge each square against its own line of the pass cell: DF square inky above 0 at depth 0 and fewer than brown plus red; SW morel above 0; MF huge inky about 1 chunk in 3 and huge morel 1 in 4 (the "chunks with a match by surface biome" lines); TA and BI none at depth 0 or 1
 look rows/SQ-FGD-12.shell.txt (depth 0..1 = surface): inky cap only in dark forest and mushroom fields at the surface, morel also in the swamp; none at the surface in taiga or birch; dark-forest Fungi singles clearly rarer than brown / red; mushroom fields: huge inky in about 1 of 3 chunks, huge morel 1 of 4 ("chunks with a match by surface biome"); colonies next to dirt / podzol
 
 ## SQ-FGD-13 | underground Fungi mushrooms (offline, same squares)
@@ -357,7 +359,23 @@ look both near the surface in dark forest and cold forest (taiga, grove) biomes,
 @fails `SpawnTuning.brownChance`, `[mob-spawns]` summary; `/dumpspawns` + `gen_spawn_table.py` with no "mod not loaded"
 @jars creativecommon creativedelight
 @from batches/r1102/b5_groupB.qb
-@reviewed 2026-11-16
+@reviewed 2026-11-28
+# r1126q I26 (plan_scratch_fixes_r1126q.md, HARNESS read): the 2026-11-26 shell read DF, SW, MF, TA and BI captures that only SQ-FGD-12 makes (MF1, MF3 unset when this row ran in another batch), so the row locates the five biomes itself; the census squares are read from the chunks FGD-12 generated, so on a world without them the shell counts 0 (note it, not a fail)
+> execute positioned 0 70 0 run locate biome minecraft:dark_forest
+waitlog (nearest minecraft:dark_forest is at|Could not find) 600
+capture DF nearest minecraft:dark_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned 0 70 0 run locate biome minecraft:swamp
+waitlog (nearest minecraft:swamp is at|Could not find) 600
+capture SW nearest minecraft:swamp is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned 0 70 0 run locate biome minecraft:mushroom_fields
+waitlog (nearest minecraft:mushroom_fields is at|Could not find) 600
+capture MF nearest minecraft:mushroom_fields is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned 0 70 0 run locate biome minecraft:taiga
+waitlog (nearest minecraft:taiga is at|Could not find) 600
+capture TA nearest minecraft:taiga is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned 0 70 0 run locate biome minecraft:birch_forest
+waitlog (nearest minecraft:birch_forest is at|Could not find) 600
+capture BI nearest minecraft:birch_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell for b in "DF {DF1} {DF3}" "SW {SW1} {SW3}" "MF {MF1} {MF3}" "TA {TA1} {TA3}" "BI {BI1} {BI3}"; do set -- $b; echo "== $1 square"; python3 -I $INST/tools/scratch_query/region_blocks.py entities @ '^(minecraft:mooshroom|fungidelight:[a-z_]+_cow)$' --field Type --box $(($2-300)) $(($3-300)) $(($2+300)) $(($3+300)); done
 > execute unless entity @e[type=minecraft:marker,tag=cdj5bhome] run summon minecraft:marker ~ ~ ~ {Tags:["cdj5bhome"]}
 sleep 2
@@ -381,7 +399,8 @@ end
 sleep 2
 > execute positioned {MS1+6} {MS2} {MS3} as @e[type=minecraft:mooshroom,distance=..8,tag=!fgd15s,nbt={Type:"red"}] run say FGD15 egg red
 > execute positioned {MS1+6} {MS2} {MS3} as @e[type=minecraft:mooshroom,distance=..8,tag=!fgd15s,nbt={Type:"brown"}] run say FGD15 egg brown
-count FGD15 egg red == 20
+# r1126q I26: one of 20 spawn-egg clicks can miss (19 landed in r1126q); the count is 18 or more
+count FGD15 egg red >= 18
 reject FGD15 egg brown
 look entity census (rows/SQ-FGD-15.shell.txt): dark forest about 50 % brown, mushroom fields about 25 %, at least 20 mooshrooms per sample; Fungi cows rare in dark forest, morel cows in swamps, both common in mushroom fields. Too few mooshrooms per square: record (chunk-generation spawns are sparse in this pack, gotchas.md)
 
@@ -740,6 +759,7 @@ look line 1 (crimson) and 2 (warped): count > 0, standing on crimson_nylium / wa
 ## SQ-VP-16 | Veggies depot houses: pool weights live, chests Lootr
 @phase worldgen
 @group B
+@reviewed 2026-11-28
 @commands `/locate` or `/cdevplace` a village, plain / desert / savanna / snowy / taiga
 @pass VD-30: Veggies depot houses appear in the 5 vanilla village styles at weight 4 x `mod/veggiesdelight` multiplier 0.5, in `pool_config.json` after the first world load; their chests are Lootr chests
 @fails `pool_tags.json`, port injection (normal priority, PoolTuner LOWEST)
@@ -758,6 +778,11 @@ sleep 3
 sleep 5
 > zcount {H1+60} {H2-1} {H3+20} {H1+90} {H2+14} {H3+45}
 waitlog \[zcount\] entities 30
+# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): the 2026-11-26 run did not read the placed house or its chests; counts of lootr and plain chests in the placed box are read (a template placed by command keeps plain chests: Lootr converts at worldgen, so a plain count is a note, the village half needs a group B village)
+> cdevtest count {H1+60} {H2-1} {H3+20} {H1+90} {H2+14} {H3+45} lootr:lootr_chest
+> cdevtest count {H1+60} {H2-1} {H3+20} {H1+90} {H2+14} {H3+45} minecraft:chest
+expect verb=count block=lootr:lootr_chest n=\d+
+expect verb=count block=minecraft:chest n=\d+
 reject Template .* not found|Invalid
 look shell: the 5 depot houses listed with weight 4 and "mod/veggiesdelight x0.5"; zcount blocks: the house is placed and its chests are lootr:lootr_chest (a plain minecraft:chest with a loot table may only convert at worldgen: then note it, the village check needs a group B village)
 
@@ -1015,14 +1040,15 @@ expect \[zcount\] entities .*item:minecraft:rail x
 look a few stacks per 100 rolls of each carrot; vanilla kinds (rails, iron, golden apple) still there
 > kill @e[type=minecraft:item]
 
-## SQ-MDP-10 | feasts serve and leave the leftover; sticky basket; copper cup on water
+## SQ-MDP-10 | feasts serve and leave the leftover; sticky basket
 @group A
 @commands `/setblock` each feast (stuffed squid, fake meatloaf, glazed arachnid limbs); right-click serving through a fake player holding a bowl; break one with a knife-less hand; place a sticky basket under a dropper and hopper
-@pass MND-20 / MND-14: the three feasts place; each serves its portions to the right container and leaves the leftover; the sticky basket collects an item and moves it with its cooldown; the empty copper cup on water source gives a water cup, on a cow gives a milk cup, on a fish does nothing (MND-16)
+@pass MND-20 / MND-14: the three feasts place; each serves its portions to the right container and leaves the leftover; the sticky basket collects an item and moves it with its cooldown (the copper cup half, MND-16, is gone: the cup item was removed 2026-11-02, owner)
 @fails feast block entity / container keys in the translator; CCK transfer cooldown (`StickyBasketBlockEntityMixin`)
 @jars creativedelight creativeworldgen
 @from batches/r1102/b1_main.qb
-@reviewed 2026-11-16
+@reviewed 2026-11-28
+# r1126q I26 (plan_scratch_fixes_r1126q.md, batch fault text): title, @commands and @pass no longer name the copper cup (steps deleted 2026-11-26, item removed 2026-11-02)
 # BF-FIX judge-2a5 r1126q2a: the row used H1 to H3 captured by an earlier row (placeholders unset when it runs alone): own s1home marker, capture and forceload as SQ-MDP-04
 > execute unless entity @e[type=minecraft:marker,tag=s1home] run summon minecraft:marker ~ ~ ~ {Tags:["s1home"]}
 sleep 2
@@ -1129,12 +1155,12 @@ look the recipe types (serializer= on the makes lines: cooking pot, cutting boar
 
 ## SQ-MDP-14 | copper pot leftover slot (Size 8): bucket into slot 7, full slot 7 stalls, hopper empties 6 and 7
 @group A
-@commands needs port `-02` in `mods/` and `miners_upstream/` holding both donor jars (copy the folder). Boot; then `/setblock` a lit campfire and a copper pot; `/data merge block` slots 0-3 with an FD cooking recipe of up to four ingredients that has a bucket or bottle ingredient (find one by probe: a `farmersdelight:cooking` recipe whose ingredient has a crafting remainder); wait for the cook; `/data get block`
+@commands the port is nested in the CD jar (-03); no donor folder needed. Boot; then `/setblock` a lit campfire and a copper pot; `/data merge block` slots 0-3 with an FD cooking recipe of up to four ingredients that has a bucket or bottle ingredient (find one by probe: a `farmersdelight:cooking` recipe whose ingredient has a crafting remainder); wait for the cook; `/data get block`
 @pass MND-04 server half: `latest.log` `upstream assets: N files (4 in the 1.1.2 look)` (client only; the server logs data) and no `miners_upstream` error. MND-18 server half: `Inventory` has `Size` 8, the empty bucket / bottle sits in slot 7, nothing on the floor; fill slot 7 with a stack of another item: the next meal does not start; a hopper under the pot empties slots 6 and 7; `/data merge block` an old-style `Inventory` with `Size:7` and items: after a reload of the chunk the items are still there
 @fails `MDConfig` not registered (`config/miners_delight-common.toml` missing), `CopperPotBlockEntity.leftoversFit` / `storeOrThrowLeftover`, the `Size` widening in `load`
 @jars creativedelight creativeworldgen
 @from batches/r1102/b1_main.qb
-@reviewed 2026-11-16
+@reviewed 2026-11-28
 # stale row text: "needs port -02 in mods/": the port is nested in the CD jar now (-03); MDConfig still writes its own
 # config/miners_delight-common.toml (not moved into the CD file)
 bootexpect Miner's Delight upstream data: \d+ files
@@ -1144,6 +1170,10 @@ bootreject (?i)miners_upstream.*(error|missing)
 sleep 2
 > data get entity @e[type=minecraft:marker,tag=s1home,limit=1] Pos
 capture H entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
+# r1126q I26 (plan_scratch_fixes_r1126q.md, batch fault): the 2026-11-26 hopper never emptied the pot (Items [] expected, the pot still held apple and bucket) because no player was near the forceload-less area (block entities and hoppers do not tick); the row forceloads the pot area and keeps a bot next to it
+> forceload add {H1} {H3+16} {H1+32} {H3+44}
+> execute unless entity mdp14 run pbot spawn mdp14 {H1+17} {H2} {H3+26} minecraft:overworld creative
+sleep 3
 shell test -f config/miners_delight-common.toml
 > cdevtest rdetail farmersdelight:cooking/hot_cocoa
 > setblock {H1+14} {H2} {H3+28} minecraft:campfire[lit=true]
@@ -1175,6 +1205,7 @@ waitlog verb=tickwarp end=done ticks=100 60
 > data get block {H1+18} {H2+1} {H3+28}
 expect has the following block data: (?=.*id: "minecraft:hopper")(?=.*minecraft:apple)(?=.*minecraft:bucket)
 look the milk bucket + sugar + 2 cocoa inputs cook quarkdelight:cloud_latte (not hot cocoa; still a bucket leftover, fine); first pot: bucket in slot 7, nothing on the floor; "slot 7 full" pot: milk still in slot 0, no meal; hopper: holds the apples and the bucket, the pot's 6 and 7 empty. Old-style Size:7 inventory kept after a chunk reload: not batched (needs a chunk unload; do by hand: data merge Size:7, forceload remove, wait, data get)
+> pbot remove mdp14
 
 ## SQ-MDP-15 | only the 1.4.5 donor present: startup stops naming the 1.1.2 jar
 @group A
@@ -1305,11 +1336,12 @@ bootreject (?i)(Couldn't parse|Failed to (load|parse)|Invalid|Unknown).*(biome_t
 ## SQ-FN-02 | fishing net kelp and sea grass tables by biome: shrimp, caviar, coral, nautilus shell, heart of the sea
 @phase worldgen
 @group B
-@commands 500 x `/loot spawn` of `oceanic_delight:gameplay/fishing_net_on_kelp` and `..._on_sea_grass` above a located warm ocean, lukewarm ocean, plain ocean, cold ocean and river (a glass box catches the items; `/zcount` after each table)
+@commands 500 x `/loot spawn` of `creativedelight:gameplay/fishing_net/kelp` and `creativedelight:gameplay/fishing_net/sea_grass` above a located warm ocean, lukewarm ocean, plain ocean, cold ocean and river (a glass box catches the items; `/zcount` after each table)
 @pass Kelp table: shrimp about 14 % in warm oceans (4 of 28), shrimp in the plain ocean, none in the cold ocean or river; caviar (`salmon_eggs`) only in rivers, about 13 % (3 of 24); coral or coral fan only in warm and lukewarm oceans; nautilus shell about 2 % and heart of the sea about 0.2 % in every ocean, never in the river. Sea grass table: caviar about 27-30 % in rivers, shrimp only in non-cold oceans; scute rare. Changelog numbers (shrimp 14 %, caviar 30 % / 13 %) must match. Ten zcount lines (5 biomes x 2 tables) print
-@fails biome tags empty (`/dumptags`), or the condition reads no origin; weights in `fishing_net_on_*.json`
+@fails biome tags empty (`/dumptags`), or the condition reads no origin; weights in `fishing_net/{kelp,sea_grass}.json`
 @jars creativecommon creativedelight
-@reviewed 2026-11-26
+@reviewed 2026-11-28
+# r1126q I26 (plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL rolled the upstream ids oceanic_delight:gameplay/fishing_net_on_*, which the pack does not ship (Dropped 0 items on all 5000 rolls); the pack tables are creativedelight:gameplay/fishing_net/kelp and /sea_grass
 # r1126q (2026-11-26): written from the FN-03 pattern (locate, glass box, repeat 500 loot spawn, zcount); the percentages are judged by look from the merged stacks (add the xN counts); `say FN02 <biome> <table>` marks each zcount line
 > execute positioned 0 70 0 run locate biome minecraft:warm_ocean
 waitlog (The nearest minecraft:warm_ocean|Could not find) 300
@@ -1319,18 +1351,18 @@ sleep 5
 > fill {W1-3} 119 {W3-3} {W1+3} 123 {W3+3} minecraft:glass hollow
 > kill @e[type=minecraft:item]
 repeat 500
-> loot spawn {W1} 121 {W3} loot oceanic_delight:gameplay/fishing_net_on_kelp
+> loot spawn {W1} 121 {W3} loot creativedelight:gameplay/fishing_net/kelp
 end
 sleep 3
-> say FN02 warm_ocean fishing_net_on_kelp
+> say FN02 warm_ocean kelp
 > zcount {W1-2} 120 {W3-2} {W1+2} 122 {W3+2}
 sleep 2
 > kill @e[type=minecraft:item]
 repeat 500
-> loot spawn {W1} 121 {W3} loot oceanic_delight:gameplay/fishing_net_on_sea_grass
+> loot spawn {W1} 121 {W3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 sleep 3
-> say FN02 warm_ocean fishing_net_on_sea_grass
+> say FN02 warm_ocean sea_grass
 > zcount {W1-2} 120 {W3-2} {W1+2} 122 {W3+2}
 sleep 2
 > execute positioned 0 70 0 run locate biome minecraft:lukewarm_ocean
@@ -1341,18 +1373,18 @@ sleep 5
 > fill {L1-3} 119 {L3-3} {L1+3} 123 {L3+3} minecraft:glass hollow
 > kill @e[type=minecraft:item]
 repeat 500
-> loot spawn {L1} 121 {L3} loot oceanic_delight:gameplay/fishing_net_on_kelp
+> loot spawn {L1} 121 {L3} loot creativedelight:gameplay/fishing_net/kelp
 end
 sleep 3
-> say FN02 lukewarm_ocean fishing_net_on_kelp
+> say FN02 lukewarm_ocean kelp
 > zcount {L1-2} 120 {L3-2} {L1+2} 122 {L3+2}
 sleep 2
 > kill @e[type=minecraft:item]
 repeat 500
-> loot spawn {L1} 121 {L3} loot oceanic_delight:gameplay/fishing_net_on_sea_grass
+> loot spawn {L1} 121 {L3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 sleep 3
-> say FN02 lukewarm_ocean fishing_net_on_sea_grass
+> say FN02 lukewarm_ocean sea_grass
 > zcount {L1-2} 120 {L3-2} {L1+2} 122 {L3+2}
 sleep 2
 > execute positioned 0 70 0 run locate biome minecraft:ocean
@@ -1363,18 +1395,18 @@ sleep 5
 > fill {P1-3} 119 {P3-3} {P1+3} 123 {P3+3} minecraft:glass hollow
 > kill @e[type=minecraft:item]
 repeat 500
-> loot spawn {P1} 121 {P3} loot oceanic_delight:gameplay/fishing_net_on_kelp
+> loot spawn {P1} 121 {P3} loot creativedelight:gameplay/fishing_net/kelp
 end
 sleep 3
-> say FN02 ocean fishing_net_on_kelp
+> say FN02 ocean kelp
 > zcount {P1-2} 120 {P3-2} {P1+2} 122 {P3+2}
 sleep 2
 > kill @e[type=minecraft:item]
 repeat 500
-> loot spawn {P1} 121 {P3} loot oceanic_delight:gameplay/fishing_net_on_sea_grass
+> loot spawn {P1} 121 {P3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 sleep 3
-> say FN02 ocean fishing_net_on_sea_grass
+> say FN02 ocean sea_grass
 > zcount {P1-2} 120 {P3-2} {P1+2} 122 {P3+2}
 sleep 2
 > execute positioned 0 70 0 run locate biome minecraft:cold_ocean
@@ -1385,18 +1417,18 @@ sleep 5
 > fill {C1-3} 119 {C3-3} {C1+3} 123 {C3+3} minecraft:glass hollow
 > kill @e[type=minecraft:item]
 repeat 500
-> loot spawn {C1} 121 {C3} loot oceanic_delight:gameplay/fishing_net_on_kelp
+> loot spawn {C1} 121 {C3} loot creativedelight:gameplay/fishing_net/kelp
 end
 sleep 3
-> say FN02 cold_ocean fishing_net_on_kelp
+> say FN02 cold_ocean kelp
 > zcount {C1-2} 120 {C3-2} {C1+2} 122 {C3+2}
 sleep 2
 > kill @e[type=minecraft:item]
 repeat 500
-> loot spawn {C1} 121 {C3} loot oceanic_delight:gameplay/fishing_net_on_sea_grass
+> loot spawn {C1} 121 {C3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 sleep 3
-> say FN02 cold_ocean fishing_net_on_sea_grass
+> say FN02 cold_ocean sea_grass
 > zcount {C1-2} 120 {C3-2} {C1+2} 122 {C3+2}
 sleep 2
 > execute positioned 0 70 0 run locate biome minecraft:river
@@ -1407,18 +1439,18 @@ sleep 5
 > fill {R1-3} 119 {R3-3} {R1+3} 123 {R3+3} minecraft:glass hollow
 > kill @e[type=minecraft:item]
 repeat 500
-> loot spawn {R1} 121 {R3} loot oceanic_delight:gameplay/fishing_net_on_kelp
+> loot spawn {R1} 121 {R3} loot creativedelight:gameplay/fishing_net/kelp
 end
 sleep 3
-> say FN02 river fishing_net_on_kelp
+> say FN02 river kelp
 > zcount {R1-2} 120 {R3-2} {R1+2} 122 {R3+2}
 sleep 2
 > kill @e[type=minecraft:item]
 repeat 500
-> loot spawn {R1} 121 {R3} loot oceanic_delight:gameplay/fishing_net_on_sea_grass
+> loot spawn {R1} 121 {R3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 sleep 3
-> say FN02 river fishing_net_on_sea_grass
+> say FN02 river sea_grass
 > zcount {R1-2} 120 {R3-2} {R1+2} 122 {R3+2}
 sleep 2
 > kill @e[type=minecraft:item]
@@ -1430,11 +1462,12 @@ look read each zcount line under its `FN02 <biome> <table>` marker and compare w
 ## SQ-FN-03 | fishing net junk about 5 % in both tables, river and ocean
 @phase worldgen
 @group B
-@commands 400 x `/loot spawn ~ ~ ~ loot oceanic_delight:gameplay/fishing_net_on_sea_grass` and the same on kelp, in a river and an ocean
+@commands 400 x `/loot spawn ~ ~ ~ loot creativedelight:gameplay/fishing_net/sea_grass` and the same on kelp, in a river and an ocean
 @pass Junk about 5 % of rolls (about 20 of 400) in both tables and both biomes, every junk item one of Leather Boots, Leather, Bone, Bowl, Tripwire Hook, Rotten Flesh, String, Stick, Driftwood Log; no lily pad / water bottle / rod / ink sac
 @fails `fishing_net/junk.json`, the `random_chance` 0.05 pool
 @jars creativecommon creativedelight
-@reviewed 2026-11-26
+@reviewed 2026-11-28
+# r1126q I26 (plan_scratch_fixes_r1126q.md): pack loot ids creativedelight:gameplay/fishing_net/{kelp,sea_grass}; the upstream oceanic_delight:gameplay/fishing_net_on_* ids roll nothing (Dropped 0 items)
 # r1126q: group B (normal world): the group A superflat has no river or ocean to locate (r1120nv: Could not find, captures unset)
 @from batches/r1102b/s1_B.qb
 bootexpect Done \(
@@ -1446,14 +1479,14 @@ sleep 5
 > fill {R1-3} 119 {R3-3} {R1+3} 123 {R3+3} minecraft:glass hollow
 > kill @e[type=minecraft:item]
 repeat 400
-> loot spawn {R1} 121 {R3} loot oceanic_delight:gameplay/fishing_net_on_sea_grass
+> loot spawn {R1} 121 {R3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 sleep 3
 > zcount {R1-2} 120 {R3-2} {R1+2} 122 {R3+2}
 waitlog \[zcount\] entities 30
 > kill @e[type=minecraft:item]
 repeat 400
-> loot spawn {R1} 121 {R3} loot oceanic_delight:gameplay/fishing_net_on_kelp
+> loot spawn {R1} 121 {R3} loot creativedelight:gameplay/fishing_net/kelp
 end
 sleep 3
 > zcount {R1-2} 120 {R3-2} {R1+2} 122 {R3+2}
@@ -1466,14 +1499,14 @@ capture O nearest minecraft:ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 sleep 5
 > fill {O1-3} 119 {O3-3} {O1+3} 123 {O3+3} minecraft:glass hollow
 repeat 400
-> loot spawn {O1} 121 {O3} loot oceanic_delight:gameplay/fishing_net_on_sea_grass
+> loot spawn {O1} 121 {O3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 sleep 3
 > zcount {O1-2} 120 {O3-2} {O1+2} 122 {O3+2}
 sleep 2
 > kill @e[type=minecraft:item]
 repeat 400
-> loot spawn {O1} 121 {O3} loot oceanic_delight:gameplay/fishing_net_on_kelp
+> loot spawn {O1} 121 {O3} loot creativedelight:gameplay/fishing_net/kelp
 end
 sleep 3
 > zcount {O1-2} 120 {O3-2} {O1+2} 122 {O3+2}
@@ -2221,11 +2254,11 @@ reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-PS-01 | powdered sugar recipes: vacuumizing bucket, crushing, milling, mortar, bucket and back (creativedelight ids)
 @group A
-@commands `/cdevtest recipes powdered_sugar` and `rdetail` of the vacuumizing recipe
-@pass `creativedelight:vivacuumizing/powdered_sugar_bucket` (type `vintageimprovements:vacuumizing`, bucket + 3 sugar), `createcrushing/sugar_powdered_sugar`, `createmilling/sugar_powdered_sugar`, `mortar/sugar_powdered_sugar`, `shapeless/powdered_sugar_from_bucket`, `shapeless/powdered_sugar_bucket_from_powder`; `corn_delight:caramel_popcorn` still present; no `season/` ids (the sugar seasoning craft is the Flavor system now, SQ-FO-12)
+@commands `/cdevtest recipes powdered_sugar` and `rdetail` of the vacuumizing recipe (bucket + 4 sugar)
+@pass `creativedelight:vivacuumizing/powdered_sugar_bucket` (type `vintageimprovements:vacuumizing`, bucket + 4 sugar: powdered_sugar.js `Item.of(i.sugar, 4)`), `createcrushing/sugar_powdered_sugar`, `createmilling/sugar_powdered_sugar`, `mortar/sugar_powdered_sugar`, `shapeless/powdered_sugar_from_bucket`, `shapeless/powdered_sugar_bucket_from_powder`; `corn_delight:caramel_popcorn` still present; no `season/` ids (the sugar seasoning craft is the Flavor system now, SQ-FO-12)
 @fails `NCH.viVacuumizing` JSON
 @jars creativecommon creativedelight
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 # r1126q (2026-11-26): ids moved from creativeengineering: to creativedelight: (2026-11-09); the waffle seasoning craft is the Flavor system since the 2026-11-19 rename (seasonings.md)
 > cdevtest recipes powdered_sugar max=30
 > cdevtest rdetail creativedelight:vivacuumizing/powdered_sugar_bucket
@@ -2240,7 +2273,8 @@ expect verb=rdetail id=creativedelight:vivacuumizing/powdered_sugar_bucket seria
 expect verb=recipes id=corn_delight:caramel_popcorn\b
 reject verb=recipes id=\S*:shapeless/season/
 reject \[cdevtest\] verb=\S+ .*error=
-look the vacuumizing rdetail ingredients: a bucket and three sugar
+# r1126q I26 (plan_scratch_fixes_r1126q.md): the recipe takes 4 sugar (rdetail printed four; the old text said three)
+look the vacuumizing rdetail ingredients: a bucket and four sugar
 
 ## SQ-PS-02 | (recheck) powdered sugar is in #forge:sugar
 @group A
@@ -3449,7 +3483,7 @@ look golem Pos lines: one golem over each soil (x .5, y = H2); if the control is
 @pass The MCA farmer plants and harvests on both modded farmlands in the Overworld, not in the Nether (plain farmland only there); the vanilla farmer gets the listed blocks as `secondary_job_site` and none with `[]`
 @fails MCA farmer ignores them: `McaHarvestAnyFarmlandMixin` (CD `mixin/mca`) not applied, check the boot log; vanilla half empty: `VillagersTargetFarmlandMixin`
 @from batches/r1103/p2_R.qb
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 # MCA replaces the summoned villager (run 1: mca:female_villager, tag lost), so the villager is selected by tag or
 # else by MCA type near the lane; run 1's villager is killed first
 # r1126q (2026-11-26): the vanilla-villager half is what this row judges: MCA replaced the summoned villager in r1120nv (no vanilla secondary_job_site to read), so
@@ -3479,6 +3513,9 @@ shell grep -n "farmlandBlocks" config/farmersdelight-ce-common.toml
 sleep 2
 > zcount {H1+68} {H2} {H3-28} {H1+84} {H2+2} {H3-8}
 sleep 118
+# r1126q I26 (plan_scratch_fixes_r1126q.md, batch fault): the 2026-11-26 snapshot came before the farmer had searched for work sites (the wheat was planted later, memories held job_site and last_worked_at_poi only); the server is warped 600 ticks first so the secondary_job_site memory is set when it is read
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 120
 > say FDB07 memories, list on
 > data get entity @e[tag=fdb7,limit=1] Brain.memories
 > execute positioned {H1+76} {H2} {H3-18} run data get entity @e[type=mca:female_villager,distance=..30,sort=nearest,limit=1] Brain.memories

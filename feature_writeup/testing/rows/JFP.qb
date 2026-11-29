@@ -162,11 +162,11 @@ look in the filling phase the jar FluidHolder is minecraft:potion (soft fluid) w
 
 ## SQ-JFP-05 | jar holding cookies is not filled by a pump
 @group same
-@commands Jar with 3 cookies, pump water at it
-@pass Jar unchanged
+@commands Jar with 3 cookies (one in each of slots 0 to 2), pump water at it
+@pass Jar unchanged: 3 cookies in every reading and no water; vacuous while the pump moves nothing anywhere (TODO `jars #15`): the tank must also still read 4000 after the pump half of SQ-JFP-01, recheck this row after that fix
 @fails `canInteractWithSoftFluidTank` guard
 @from batches/r1102b/s5_A.qb
-@reviewed 2026-11-20
+@reviewed 2026-11-28
 # own home (r1120fix, 2026-11-20): {S5H} came from the retired r1102b slice-5 home batch
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
 sleep 2
@@ -180,7 +180,10 @@ sleep 2
 > data merge block {S5H1+400} {S5H2} {S5H3} {TankContent:{FluidName:"minecraft:water",Amount:4000}}
 > setblock {S5H1+402} {S5H2} {S5H3} minecraft:air
 > setblock {S5H1+402} {S5H2} {S5H3} supplementaries:jar
-> item replace block {S5H1+402} {S5H2} {S5H3} container.0 with minecraft:cookie 3
+# r1126q I26 (plan_scratch_fixes_r1126q.md): the 2026-11-26 row put one cookie (3 in one slot); the jar keeps one cookie per slot, so slots 0 to 2 get one each
+> item replace block {S5H1+402} {S5H2} {S5H3} container.0 with minecraft:cookie 1
+> item replace block {S5H1+402} {S5H2} {S5H3} container.1 with minecraft:cookie 1
+> item replace block {S5H1+402} {S5H2} {S5H3} container.2 with minecraft:cookie 1
 > data get block {S5H1+402} {S5H2} {S5H3}
 > setblock {S5H1+401} {S5H2} {S5H3} create:mechanical_pump[facing=east]
 sleep 20

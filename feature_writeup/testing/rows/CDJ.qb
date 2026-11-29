@@ -381,6 +381,7 @@ reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-MDP-14 rerun (I4)
 @group A
+@reviewed 2026-11-28
 @commands as SQ-MDP-14, plus: fill slot 7 (leftover) with 16 glass bottles (or a bucket: max stack 1), empty meal slot, slots 0-3 a recipe with a bottle or bucket ingredient, lit campfire below; wait twice the cook time; `/data get block`
 @pass with `stallWhenFull` true (default) the pot does not cook: ingredients and the milk bucket stay, meal slot empty, progress 0; free slot 7 and it cooks once
 @fails `CopperPotBlockEntity.canCook` (empty meal slot path must return `leftoversFit()`)

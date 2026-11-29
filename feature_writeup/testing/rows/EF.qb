@@ -21,6 +21,7 @@
 ## SQ-EF-02 | villages at a lake lose the wet houses only (W1b)
 @phase long
 @group B
+@reviewed 2026-11-28
 @commands same world, no overrides; `grep 'pruned.*footprint'`
 @pass at least one village logs `pruned K of N pieces` with a `(footprint W water / G ground)` reason, W >= 16; tp there: the dry part of the village stands, no house over the lake (ST-239)
 @fails none in the square: Chunky a coast square r 200; wrong house gone: `pruneMinWetColumns`
@@ -31,6 +32,9 @@
 > chunky start
 waitlog Task finished 1800
 expect \[earth-fill\].*pruned \d+ of \d+ pieces.*footprint \d+ water / \d+ ground
+# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): the 2026-11-26 run saw the prune lines (footprint 30 and 42 water) but nobody stood in a village; the lines are printed with their water/ground numbers and the W >= 16 check is asserted, the tp read stays a bot or client look
+shell grep -E '\[earth-fill\].*pruned [0-9]+ of [0-9]+ pieces' logs/latest.log | head -5 | cut -c1-260
+shell grep -E '\[earth-fill\].*pruned [0-9]+ of [0-9]+ pieces.*footprint (1[6-9]|[2-9][0-9]|[1-9][0-9][0-9]+) water' logs/latest.log | head -1 | grep -q .
 look tp a spectator (pbot spawn qa X 150 Z minecraft:overworld creative, or the client block) to one pruned village: the dry part stands, no house over the lake (ST-239); W >= 16 in the reason; none: Chunky a coast square r 200 at -80 -16 and grep again
 
 ## SQ-EF-03 | desert pyramids and temples judged by footprint, none in water (same world)

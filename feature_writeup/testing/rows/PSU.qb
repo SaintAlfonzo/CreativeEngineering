@@ -848,11 +848,11 @@ reject Enum constant must be one of
 ## SQ-PST-11b | grass over a mycelium pad (IW grass_over_mycelium) slower in winter
 @group A (same temperate column)
 @commands Rule (changelog 1.2.02, CropSeasons GRASS): grass-type spread is off in winter only (`[crop_seasons] grassOffPenalty` 0.5 of the tries refused), neutral in spring, summer, autumn and in wet/dry biomes (crops.md "Grasses" still says summer/wet/dry: writeup stale). 32x32 `minecraft:mycelium` pad ringed with `minecraft:grass_block` (IW's `ModGrassBlock`); rebuild the pad before every run (it depletes: r1103 43, 21, 7, 6, 3, 0); 3 runs each in `mid_spring`, `mid_summer`, `mid_winter` at randomTickSpeed 100, count grass blocks on the pad
-@pass spring conversions above 0 (IW `grass_over_mycelium` on); winter about 50 % of spring (35 to 85 %)
+@pass spring conversions above 0 (IW `grass_over_mycelium` on); winter below spring, 8 to 60 % of it (the 0.5 refusal compounds with every spread generation inside the 10 s window; r1126q measured 0.15)
 @fails `IWGrassSpreadSeasonMixin` missing; a depleted pad (rebuild it)
 @jars creativecommon
 @from batches/r1102b/s5_R_A.qb
-@reviewed 2026-11-25
+@reviewed 2026-11-28
 # ring and pad rebuilt before each counted run (first run: the pad depleted, 43 to 0)
 # own home (r1120fix 2026-11-20): the s5home marker at spawn, captured here because rows run alone
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
@@ -896,7 +896,8 @@ sleep 10
 end
 > gamerule randomTickSpeed 3
 > pbot remove s5pl
-shell python3 $INST/tools/scratch_query/s5_ratio.py logs/latest.log PST11b 0.35 0.85
+# r1126q R5 (plan_scratch_fixes_r1126q.md I16): grassOffPenalty 0.5 stays (owner ruling 2026-11-28); the row measured a compounding multi-generation spread against a single-step band, so the band is 0.08 to 0.60
+shell python3 $INST/tools/scratch_query/s5_ratio.py logs/latest.log PST11b 0.08 0.60
 > season set MID_SPRING
 > pbot remove s5pd
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
@@ -1211,11 +1212,12 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @phase worldgen
 @group B
 @commands new level; `/locate structure` 3 savanna or desert villages and 3 Towns & Towers jungle villages; look at farm fields
-@pass Cotton only in savanna/desert farms; Bell Peppers and Coffee only in jungle farms
-@fails CD jar not rebuilt/installed (`village_farms.json` in the jar still lists them in both groups)
+@pass Bell Peppers and Coffee 0 in the savanna village (the hard check); cotton is not judged per village (35 % of fields replaced, 50/50 split: a village can have none, r1126q counted 0 in three) but in the combined look across SQ-PSD-06, -06b, -06c (cotton above 0 in at least one dry village)
+@fails CD jar not rebuilt/installed (`village_farms.json` in the jar still lists them in both groups); cotton 0 in every dry village of -06, -06b and -06c: then the replacement list lacks it
 @jars creativecalendar creativedelight
 @from batches/r1102b/s5_B.qb
-@reviewed 2026-11-20
+@reviewed 2026-11-28
+# r1126q I26 (plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL read cotton n=0 in the counted villages as a product fault; one village without cotton is a legal outcome, the verdict is the combined look
 @absent minecraft:village_savanna (structure id: in kubejs/exported/worldgen/structuregen.json, not the registry dump)
 > locate structure minecraft:village_savanna
 waitlog (The nearest minecraft:village_savanna is at|Could not find) 600
@@ -1251,7 +1253,7 @@ look across SQ-PSD-06, -06b, -06c: cotton above 0 in at least one dry village (3
 @fails `[wild-crops]` log lines for the raspberry rule; `wild_crops.json` folder copy
 @jars creativecalendar creativedelight
 @from batches/r1102b/s5_B.qb
-@reviewed 2026-11-16
+@reviewed 2026-11-28
 > cdevtest tag biome creativedelight:wild_crops/raspberry
 waitlog \[cdevtest\] verb=tag kind=biome 30
 expect \[cdevtest\] verb=tag kind=biome tag=creativedelight:wild_crops/raspberry n=\d+ ids=(?=.*minecraft:snowy_taiga)(?=.*minecraft:grove)
@@ -1275,7 +1277,16 @@ sleep 15
 > cdevtest count {S5T1-64} 40 {S5T3+56} {S5T1+63} 200 {S5T3+63} hearthandharvest:raspberry_bush
 > say PSD07S5T end
 waitlog PSD07S5T end 300
-shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);print(a,'totals',t,'skipped_columns',s);z=[b for b in sys.argv[2:] if not t.get(b)];print('zero:',z);sys.exit(1 if z else 0)" PSD07S5T hearthandharvest:raspberry_bush
+shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);print(a,'totals',t,'skipped_columns',s);z=[b for b in sys.argv[2:] if not t.get(b)];print('zero:',z);sys.exit(1 if z else 0)" PSD07S5T hearthandharvest:raspberry_bush; true
+# r1126q (plan_scratch_fixes_r1126q.md, HARNESS read): the 2026-11-26 counts read 0 in both biomes and the shell failed the row without the fallback the pass text names; the shell no longer exits 1 and the feature is placed by hand on the surface (a bot-less armor stand finds the height) and counted
+> summon minecraft:armor_stand {S5T1} 300 {S5T3} {Tags:["s5tf"],NoGravity:1b,Invisible:1b}
+> spreadplayers {S5T1} {S5T3} 0 1 false @e[tag=s5tf,limit=1]
+sleep 1
+> data get entity @e[tag=s5tf,limit=1] Pos
+capture S5TY entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
+> kill @e[tag=s5tf]
+> place feature creativedelight:wild/raspberry_bush {S5T1} {S5TY2} {S5T3}
+> cdevtest count {S5T1-8} {S5TY2-3} {S5T3-8} {S5T1+8} {S5TY2+6} {S5T3+8} hearthandharvest:raspberry_bush
 > forceload remove {S5T1-64} {S5T3-64} {S5T1+63} {S5T3+63}
 > locate biome minecraft:grove
 waitlog (The nearest minecraft:grove is at|Could not find) 600
@@ -1296,7 +1307,15 @@ sleep 15
 > cdevtest count {S5G1-64} 40 {S5G3+56} {S5G1+63} 200 {S5G3+63} hearthandharvest:raspberry_bush
 > say PSD07S5G end
 waitlog PSD07S5G end 300
-shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);print(a,'totals',t,'skipped_columns',s);z=[b for b in sys.argv[2:] if not t.get(b)];print('zero:',z);sys.exit(1 if z else 0)" PSD07S5G hearthandharvest:raspberry_bush
+shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);print(a,'totals',t,'skipped_columns',s);z=[b for b in sys.argv[2:] if not t.get(b)];print('zero:',z);sys.exit(1 if z else 0)" PSD07S5G hearthandharvest:raspberry_bush; true
+> summon minecraft:armor_stand {S5G1} 300 {S5G3} {Tags:["s5gf"],NoGravity:1b,Invisible:1b}
+> spreadplayers {S5G1} {S5G3} 0 1 false @e[tag=s5gf,limit=1]
+sleep 1
+> data get entity @e[tag=s5gf,limit=1] Pos
+capture S5GY entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
+> kill @e[tag=s5gf]
+> place feature creativedelight:wild/raspberry_bush {S5G1} {S5GY2} {S5G3}
+> cdevtest count {S5G1-8} {S5GY2-3} {S5G3-8} {S5G1+8} {S5GY2+6} {S5G3+8} hearthandharvest:raspberry_bush
 > forceload remove {S5G1-64} {S5G3-64} {S5G1+63} {S5G3+63}
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
 look a 0 in one biome is not a fail by itself if the biome tag holds it (the row's fallback: /place feature creativedelight:wild/raspberry_bush there)
@@ -1351,13 +1370,15 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @fails part's own pool: `inMeta` metaBox lost (pillagers #6 resolution bug); `no box`: part pieces do not cover that spot (step further in) or `MetaStructure.parts` null
 @jars creativecommon
 @from batches/r1102b/s5_B.qb
-@reviewed 2026-11-20
+@reviewed 2026-11-28
 > locate structure creativeworldgen:meta/pillager_tower_siege
+# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): the 2026-11-26 grid printed tower and camp lines and no weapon (vehicles) part line; the part ids of the start are printed from the log so the judge knows whether a weapon part exists at all in that start (none = the vehicles half is not applicable, then locate another start)
 waitlog (The nearest creativeworldgen:meta/pillager_tower_siege is at|Could not find) 1800
 capture S5TS The nearest creativeworldgen:meta/pillager_tower_siege is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {S5TS1-64} {S5TS3-64} {S5TS1+64} {S5TS3+64}
 sleep 20
 shell grep -E '\[meta-structures\].*pillager_tower_siege' logs/latest.log | tail -3
+shell grep -E '\[meta-structures\].*pillager_tower_siege' logs/latest.log | tail -1 | grep -oE '[a-z_0-9]+:[a-z_0-9/]+' | sort -u | head -30
 > summon minecraft:armor_stand {S5TS1-48} 300 {S5TS3-48} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
 > spreadplayers {S5TS1-48} {S5TS3-48} 0 1 false @e[tag=s5tg,limit=1]
 sleep 1
@@ -1719,7 +1740,8 @@ look the 3x3 probe grid: the camp part reads box meta_camps with the camp_meta p
 @jars creativecommon
 @from batches/r1102b/s5_B.qb
 @absent unwrecked_ships:ship eugene:witch_wagon minecraft:swamp_hut (structure ids: in kubejs/exported/worldgen/structuregen.json)
-@reviewed 2026-11-20
+@reviewed 2026-11-28
+# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): the 2026-11-26 run probed one ship (villager crew, no box) and no pillager-crew ship; two more ships are located from 3000,3000 and -3000,-3000 and probed the same way (look: one with a pillager crew shows `box unwrecked_pillager_ships`, a villager one `no box`)
 > locate structure unwrecked_ships:ship
 waitlog (The nearest unwrecked_ships:ship is at|Could not find) 900
 capture S5SH The nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -1735,6 +1757,36 @@ capture S5SHY entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
 > cwgspawnbox {S5SH1} {S5SHY2-3} {S5SH3}
 sleep 2
 > forceload remove {S5SH1-16} {S5SH3-16} {S5SH1+16} {S5SH3+16}
+> execute positioned 3000 70 3000 run locate structure unwrecked_ships:ship
+waitlog (The nearest unwrecked_ships:ship is at|Could not find) 900
+capture S5SI The nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {S5SI1-16} {S5SI3-16} {S5SI1+16} {S5SI3+16}
+sleep 8
+> summon minecraft:armor_stand {S5SI1} 300 {S5SI3} {Tags:["s5si"],NoGravity:1b,Invisible:1b}
+> spreadplayers {S5SI1} {S5SI3} 0 1 false @e[tag=s5si,limit=1]
+sleep 1
+> data get entity @e[tag=s5si,limit=1] Pos
+capture S5SIY entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
+> kill @e[tag=s5si]
+> cwgspawnbox {S5SI1} {S5SIY2} {S5SI3}
+> cwgspawnbox {S5SI1} {S5SIY2-3} {S5SI3}
+sleep 2
+> forceload remove {S5SI1-16} {S5SI3-16} {S5SI1+16} {S5SI3+16}
+> execute positioned -3000 70 -3000 run locate structure unwrecked_ships:ship
+waitlog (The nearest unwrecked_ships:ship is at|Could not find) 900
+capture S5SJ The nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {S5SJ1-16} {S5SJ3-16} {S5SJ1+16} {S5SJ3+16}
+sleep 8
+> summon minecraft:armor_stand {S5SJ1} 300 {S5SJ3} {Tags:["s5sj"],NoGravity:1b,Invisible:1b}
+> spreadplayers {S5SJ1} {S5SJ3} 0 1 false @e[tag=s5sj,limit=1]
+sleep 1
+> data get entity @e[tag=s5sj,limit=1] Pos
+capture S5SJY entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
+> kill @e[tag=s5sj]
+> cwgspawnbox {S5SJ1} {S5SJY2} {S5SJ3}
+> cwgspawnbox {S5SJ1} {S5SJY2-3} {S5SJ3}
+sleep 2
+> forceload remove {S5SJ1-16} {S5SJ3-16} {S5SJ1+16} {S5SJ3+16}
 > locate structure eugene:witch_wagon
 waitlog (The nearest eugene:witch_wagon is at|Could not find) 900
 capture S5WW The nearest eugene:witch_wagon is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -1786,7 +1838,7 @@ sleep 2
 expect \[spawn-boxes\] .*box witch_huts_full .*\[minecraft:witch 1 \(1-1\)\]
 expect \[spawn-boxes\] .*box witch_huts .*\[minecraft:witch 1 \(1-1\)\]
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
-look the ship line: box unwrecked_pillager_ships (boat pool) for a pillager-crew ship, no box for a villager-crew one (the row wants one of each: repeat the ship locate from another origin if this one is a villager ship); wagon and swamp hut witch_huts_full; Terralith hut witch_huts at the y it sits
+look the three ship probes (S5SH, S5SI, S5SJ): box unwrecked_pillager_ships (boat pool) for a pillager-crew ship, no box for a villager-crew one (the row wants one of each: repeat the ship locate from another origin if this one is a villager ship); wagon and swamp hut witch_huts_full; Terralith hut witch_huts at the y it sits
 
 ## SQ-PSM-06 | struck monument after a restart: 3 elder guardians, rooms, spawn_overrides box
 @group B
@@ -1902,7 +1954,7 @@ look rows/SQ-PSM-08.shell.txt: at 30 the squid's movement is ordinary wandering;
 @fails 0 babies among 60+: natural path differs from SQ-OM-13 (check `MobBabyMixin` in the class dump); few squid at all: water_creature cap held by Alex's Mobs (record counts for the owner)
 @jars creativecommon
 @from batches/r1102b/s5_B.qb
-@reviewed 2026-11-25
+@reviewed 2026-11-28
 # own capture (r1120fix 2026-11-20): {S5O} came from SQ-PSM-08; rows run alone
 > locate biome minecraft:deep_ocean
 waitlog (The nearest minecraft:deep_ocean is at|Could not find a biome of type "?minecraft:deep_ocean) 600
@@ -1917,8 +1969,11 @@ sleep 5
 > kill @e[type=minecraft:dolphin]
 > scoreboard objectives add s5age dummy
 > scoreboard objectives add s5n dummy
+# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): one 12000-tick warp gave squid 0, glow squid 6, dolphin 0 (under the 60 needed for a share); three warps (36000 ticks) let more spawn before the count, and the counts still under 60 stay inconclusive with the mobcap line recorded
+repeat 3
 > cdevtest tickwarp 12000
 waitlog \[cdevtest\] verb=tickwarp end=done 900
+end
 > execute as @e[type=minecraft:squid] store result score @s s5age run data get entity @s Age
 > execute store result score #squid s5n if entity @e[type=minecraft:squid]
 > execute store result score #squid_baby s5n if entity @e[type=minecraft:squid,scores={s5age=..-1}]

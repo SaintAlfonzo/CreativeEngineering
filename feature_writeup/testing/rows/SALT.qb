@@ -1397,10 +1397,10 @@ look if the second state of 5204 is still the placed block after 12000 ticks, ju
 
 ## SQ-SALT2-11 | Rock Salt refills one stage by hand and by dispenser; salt dust and salt layers do not
 @group A
-@commands A `heavily_licked_salt_block`: right click with salt dust, then with `vintagedelight:salt` (layer item); another heavily licked: Rock Salt (`salt:raw_rock_salt`) three times; a dispenser with salt dust and one with Rock Salt facing a `well_licked_salt_block`; a `waxed_heavily_licked_salt_block` + Rock Salt by hand; a placed Rock Salt Block (full) + Rock Salt by hand
-@pass salt dust leaves the lick `heavily_licked`; the layer item puts `vintagedelight:salt[layers=1]` on top and the lick stays; Rock Salt: heavily -> well -> lightly -> `placed_rock_salt_block`, 1 used each; dispenser with salt dust: lick stays well; dispenser with Rock Salt: well -> lightly; waxed heavily -> `waxed_well_licked_salt_block`; full block: state unchanged and the Rock Salt count unchanged
+@commands A `heavily_licked_salt_block`: right click with salt dust, then a placed Rock Salt Block (full top face) with `vintagedelight:salt` (layer item); another heavily licked: Rock Salt (`salt:raw_rock_salt`) three times; a dispenser with salt dust and one with Rock Salt facing a `well_licked_salt_block`; a `waxed_heavily_licked_salt_block` + Rock Salt by hand; a placed Rock Salt Block (full) + Rock Salt by hand
+@pass salt dust leaves the lick `heavily_licked`; the layer item puts `vintagedelight:salt[layers=1]` on top of a full lick (the placed Rock Salt Block; a worn lick has no full top face and refuses the layer) and the lick stays; Rock Salt: heavily -> well -> lightly -> `placed_rock_salt_block`, 1 used each; dispenser with salt dust: lick stays well; dispenser with Rock Salt: well -> lightly; waxed heavily -> `waxed_well_licked_salt_block`; full block: state unchanged and the Rock Salt count unchanged
 @fails salt dust refills: `SaltLick.isSalt` still on `#forge:salt`; layer merged into the lick: `LickableSaltBlock.neighborChanged` still present; full block uses a Rock Salt: `SaltLick.restored` null check
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 # r1126q: steps written from salt.md 8 (Refill). Probes: /cdevtest use (fake player, right click per hand) and dispensers
 # powered by a redstone block above, as SQ-PS15-06 (whose dust refill cases predate salt.md 8)
 > forceload add 5290 5290 5330 5330
@@ -1408,7 +1408,8 @@ sleep 3
 > setblock 5300 -60 5300 hearthandharvest:heavily_licked_salt_block
 > cdevtest use 5300 -60 5300 held=vintagedelight:salt_dust*4 face=north
 > cdevtest state 5300 -60 5300
-> setblock 5304 -60 5300 hearthandharvest:heavily_licked_salt_block
+# r1126q I26 (plan_scratch_fixes_r1126q.md): a salt layer needs a full top face (salt.md 8), and a worn lick refuses it (the 2026-11-26 FAIL read no layer); the layer case uses a full lick, the placed Rock Salt Block
+> setblock 5304 -60 5300 hearthandharvest:placed_rock_salt_block
 > cdevtest use 5304 -60 5300 held=vintagedelight:salt*2 face=up stand=5304,-60,5297
 > cdevtest state 5304 -60 5300
 > cdevtest state 5304 -59 5300
@@ -1438,7 +1439,7 @@ sleep 1
 > cdevtest use 5324 -60 5300 held=salt:raw_rock_salt*4 face=north
 > cdevtest state 5324 -60 5300
 expect verb=state pos=5300,-60,5300 state="?hearthandharvest:heavily_licked_salt_block
-expect verb=state pos=5304,-60,5300 state="?hearthandharvest:heavily_licked_salt_block
+expect verb=state pos=5304,-60,5300 state="?hearthandharvest:placed_rock_salt_block
 expect verb=state pos=5304,-59,5300 state="?vintagedelight:salt\[layers=1\]
 expect verb=state pos=5308,-60,5300 state="?hearthandharvest:well_licked_salt_block
 expect verb=state pos=5308,-60,5300 state="?hearthandharvest:lightly_licked_salt_block
@@ -1504,7 +1505,9 @@ look rdetail of the lamp lists 7 Rock Salt, 1 glowstone block and a wooden slab 
 @commands `/cdevtest rdetail creativeengineering:createmixing/powergrid_acid`; `/cdevtest recipes powergrid_acid_in_water`; `/cdevtest recipes powergrid:mixing/acid` (upstream, removed)
 @pass the acid mixing is a Create mixing with redstone, blaze powder, rotten flesh and 250 mB water in, 250 mB `powergrid:acid` out; no `powergrid_acid_in_water` recipe and no upstream `powergrid:mixing/acid` recipe (salt.md 8 Acid, owner 2026-11-17: water first no longer becomes salt, so one heated acid recipe is enough)
 @fails the in-water recipe still loaded: `kubejs/server_scripts/other/power_grid.js` stale or the old script copy in a scratch pack; upstream acid still loaded: the `R.remove` for `powergrid:mixing/acid`
-@reviewed 2026-11-26
+@reviewed 2026-11-28
+# r1126q I26 (plan_scratch_fixes_r1126q.md, batch fault): the 2026-11-26 step ran on a reduced jar set without Power Grid (global.has powergrid false, recipe never built); the row runs on the full pack (@modset none)
+@modset none
 # r1126q: rewritten from the 2026-11-17 text (spider eye, unheated basin): that variant was dropped (power_grid.js header;
 # salt.md 8 Acid), so the old steps tested a removed recipe. Needs the Power Grid jar (full pack)
 > cdevtest rdetail creativeengineering:createmixing/powergrid_acid

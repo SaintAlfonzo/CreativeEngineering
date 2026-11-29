@@ -13,10 +13,11 @@
 ## SQ-PROC-01
 @group A
 @commands Boot the scratch server; `grep "\[creativecommon\] builds:" logs/latest.log`; `python3 tools/jarstamp.py <srv>/mods`
-@pass one boot line listing every own jar with its stamp; each stamp equals the `jarstamp.py` stamp of the jar in `srv/mods`, and for jars installed from `mods/`, the last `jar_archive/installed.csv` row of that jar
+@pass one boot line listing every own jar with its stamp (no third-party jar among them: zero mismatches reported); each stamp equals the `jarstamp.py` stamp of the jar in `srv/mods`, and for jars installed from `mods/`, the last `jar_archive/installed.csv` row of that jar
 @fails `creativecommon.util.BuildStamps` (ModList mod files, `findResource("META-INF","ce-build.json")`); no line at all: Common jar older than the stamp build
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 # written 2026-11-26 (r1126q writer-5): the log line is parsed (mod id, stamp) and compared with jarstamp.folder_stamps of the server's mods folder, the stamps prep_srv.sh pinned
+# r1126q I10 (plan_scratch_fixes_r1126q.md B8): the 2026-11-26 shell counted 377 own jars against 45 mismatches because the old MANIFEST regex took third-party "+" versions (Clumps 9.0.0+14, Carry Cats 2.5+mc1.19.2, ...) as stamps; folder_stamps counts only Creative stamps now, so the shell must report zero mismatches and no third-party jar
 bootexpect \[creativecommon\] builds: [a-z]
 bootreject \[creativecommon\] builds: could not list mod files
 shell python3 -I -c "import sys; sys.path.insert(0, sys.argv[1] + '/tools'); import jarstamp; L = [l for l in open('logs/latest.log', errors='replace') if '[creativecommon] builds:' in l]; logged = dict(p.strip().split(' ', 1) for p in L[-1].split('builds:', 1)[1].split(',')) if L else {}; st = jarstamp.folder_stamps('mods'); bad = [k for k, (n, s, m) in st.items() if s and logged.get(k) != s]; print('own jars', len(st), 'logged', len(logged), 'mismatch', bad); sys.exit(1 if bad or not L or not logged else 0)" "$INST"
@@ -73,6 +74,9 @@ look after the run: RES/verdicts/SQ-PROC-12.json has stamps equal to OUT/pinned.
 @@date 2026-11-16
 @@tier T3
 @@sources tools/build_deploy.py tools/scratch_query/prep_srv.sh
+# r1126q I10 (plan_scratch_fixes_r1126q.md B8): the 2026-11-26 run booted the dev mods set, not the staged payload (the section had no prep for it): 45 third-party jars read as "absent" in the diff. The section now preps NOSWAP=1 and replaces srv/mods with the install-mode payload (the driver pins it again after a run step); the payload must be built by `build_deploy.py` in install mode first
+@@prep NOSWAP=1
+@@prep run rm -rf mods && mkdir mods && cp -a "$INST/deploy/latest/mods/." mods/ && ls mods | wc -l
 @@text
 @@text Run before `build_deploy.py` deploys (`qrun.py plan --release` lists these rows, T1 of every own jar and the owner playtest
 @@text list). The server is prepared from the staged payload, not from `mods/`: `NOSWAP=1 prep_srv.sh OUT LEVEL A`, then
@@ -80,16 +84,18 @@ look after the run: RES/verdicts/SQ-PROC-12.json has stamps equal to OUT/pinned.
 @@text
 @@table
 ## SQ-PROC-14 | the staged payload boots as a dedicated server; its own jars are the staged ones
-@reviewed 2026-11-20
+@reviewed 2026-11-28
 @group A
 @commands Prepare as above; boot; `grep` latest.log for `Done (`, `builds:`, mixin and class errors naming own mods; `python3 tools/jarstamp.py diff OUT/srv/mods deploy/latest/mods`
-@pass `Done (` within 10 min; no mixin apply failure or class loading error naming an own mod; the builds line lists every own jar of the payload; `jarstamp.py diff` reports no difference
+@pass `Done (` within 10 min; no mixin apply failure or class loading error naming an own mod; the builds line lists every own jar of the payload; `jarstamp.py diff` reports no difference, and no third-party jar (a Clumps `9.0.0+14`, a Carry Cats `2.5+mc1.19.2`): `jarstamp.py` counts only Creative stamps since `tooling/process #2` (B8), so a third-party name in the diff is a fault of that tool, not of the payload
 @fails a missing dependency: the payload mode was update (only changed jars), use an install payload; a stamp difference: the server took jars from mods/ (`NOSWAP=1` missing)
 bootexpect Done \(
 bootexpect \[creativecommon\] builds:
 bootreject (?i)mixin apply .* failed .*(creative|powergrid|tempad|exposure)
 bootreject (?i)error loading class: .*(creative|powergrid|tempad|exposure)
+# r1126q I10 (B8): with the stamp pattern limited to Creative stamps the diff names no third-party jar; the second step fails on any line naming one of the 45 jars the old pattern took (a "+" version of Clumps, appleskin, comforts, ...)
 shell python3 "$INST/tools/jarstamp.py" diff mods "$INST/deploy/latest/mods"
+shell ! python3 "$INST/tools/jarstamp.py" diff mods "$INST/deploy/latest/mods" | grep -iE "clumps|appleskin|comforts|bedspreads|charmofundying|elytraslot|carry"
 
 ## SQ-PROC-15 | one boot per optional mod the release can run without
 @group A

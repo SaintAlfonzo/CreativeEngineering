@@ -194,14 +194,15 @@ reject verb=\S+ .*done=0
 ## SQ-FO-01 | food types line, no food_types warning, no new item_dict Missing for a food key
 @group A
 @commands boot; `grep -nE "\[food types\]" logs/latest.log logs/kubejs/server.log \| head`; `grep -n "\[item_dict\] Missing" logs/kubejs/startup.log \| grep -vE "catfish_slice\|jei_bucket_\|tmted_\|rs_" \| head`
-@pass `[food types] N foods in 32 types, M canned sources` (32 includes `sweet/pancake`) with N and M near the 2026-11-20 run (1647 foods, 368 canned sources; the counts grow with every food mod); no `[food types]` warning (`no item_dict key`, `is in both`); no new item_dict Missing line for a food key
+@pass `[food types] N foods in 32 types, M canned sources` (32 includes `sweet/pancake`) with N and M near the 2026-11-26 run (1662 foods, 358 canned sources; the 2026-11-20 run had 1647 and 368: the 2026-11-22 removals dropped the roll medley cans, 2 of the 10; the counts grow with every food mod and no doc names a number); no `[food types]` warning (`no item_dict key`, `is in both`); no new item_dict Missing line for a food key
 @fails `food_types.json` / CD `food_types.js` not regenerated: `python3 tools/food_catalog.py --members`
 @from batches/r1103/sB_2.qb
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 bootexpect \[food types\] \d+ foods in 32 types, \d+ canned sources
 bootreject \[food types\].*(no item_dict key|is in both)
 shell grep -hoE "\[food types\] [0-9]+ foods in [0-9]+ types, [0-9]+ canned sources" logs/latest.log | head -3; grep -n "\[item_dict\] Missing" logs/kubejs/startup.log | grep -vE "catfish_slice|jei_bucket_|tmted_|rs_" | head; true
-look N 1647 or more and M 368 or more in the [food types] line (food.md still says 31 types: stale, 32 with sweet/pancake); any item_dict Missing line printed is not a food key
+# r1126q I26 (plan_scratch_fixes_r1126q.md, batch fault): M read 358 against 368 after the 2026-11-22 removals; the floor is 358
+look N 1647 or more and M 358 or more in the [food types] line (food.md still says 31 types: stale, 32 with sweet/pancake); any item_dict Missing line printed is not a food key
 
 ## SQ-FO-02 | nested food_type tags, canned_source
 @group A
@@ -600,14 +601,17 @@ look valid only if SQ-SGF-01 wet its farmland (same summon path)
 ## SQ-VTD9-01 | Magic Peanut trees grow without the golden egg (lane x 0..200 z 1000..1060)
 @phase worldgen
 @group A
-@commands `/forceload add 0 0 200 60`; `/place feature vintagedelight:magic_vine_tree X -60 0` for X = 0, 20, ..., 180 (10 trees); `/setblock X -60 40 vintagedelight:magic_peanut` for X = 0, 40, 80, 120, 160 (5 saplings), `/gamerule randomTickSpeed 1000`, wait 60 s, `/gamerule randomTickSpeed 3`; per tree `/fill X-3 -60 Z-3 X+3 -30 Z+3 minecraft:air replace vintagedelight:golden_egg`, then the same with `replace vintagedelight:magic_vine`
+@commands `/forceload add -8 992 200 1060`; `/time set noon` (saplings need light); `/place feature vintagedelight:magic_vine_tree X -60 1000` for X = 0, 20, ..., 180 (10 trees); `/setblock X -60 1040 vintagedelight:magic_peanut` for X = 0, 40, 80, 120, 160 (5 saplings), `/cdevtest randomtick 0 -60 1040 160 -60 1040 300`; per tree `/fill X-3 -60 Z-3 X+3 -30 Z+3 minecraft:air replace vintagedelight:golden_egg` (Z = 997 to 1003 trees, 1037 to 1043 saplings), then the same with `replace vintagedelight:magic_vine`
 @pass every egg fill: "No blocks were filled" (0 golden eggs over the 15 trees; before 1.1.03 about 80 % of trees had one); every vine fill removes more than 0 blocks (the trees grew)
 @fails eggs found: the nested Vintage member is older than `-04` or `VineTrunkPlacer` is not the port's; no vines: wrong feature id, or the sapling is not on grass or dirt
 @jars creativedelight
 @from batches/r1103/sB_2.qb
-@reviewed 2026-11-16
+@reviewed 2026-11-28
 @absent vintagedelight:magic_vine_tree (data-driven configured feature in the Vintage member jar, configured features are not in the registry dump)
+# r1126q I26 (plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL left the saplings in the dark (no /time set, the world was at night: changed=0, 5 vine fills empty) and the commands cell named the old lane z 0 to 60; the row now sets noon and the cell names z 1000 and 1040
 > forceload add -8 992 200 1060
+> gamerule doDaylightCycle false
+> time set noon
 sleep 30
 > place feature vintagedelight:magic_vine_tree 0 -60 1000
 > place feature vintagedelight:magic_vine_tree 20 -60 1000

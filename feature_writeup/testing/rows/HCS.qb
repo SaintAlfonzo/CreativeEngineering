@@ -63,9 +63,9 @@ look no Can't keep up during the walk worth attention; no crow / nest exception 
 ## SQ-HCS-03 | Chunky 30 x 30 chunks of forest: nests on leaves, about 1 in 6 chunks
 @phase long
 @group B
-@reviewed 2026-11-20
+@reviewed 2026-11-28
 @commands Chunky 30 x 30 chunks in `minecraft:forest` (seed with a large forest); then a script or `/cdevfind hearthandharvest:nest` count over the area
-@pass Every nest sits on leaves with nothing above; count near 150 (1 in 6 chunks, about 100 to 200); none on grass or the ground
+@pass Every nest sits on leaves with nothing above (depth 0, leaves neighbor); none on grass or the ground; the rate is judged per forest: in the census line "chunks with a match by surface biome" the `minecraft:forest` chunks (and the other `crow_nest_forests` biomes) hold a nest in about 1 chunk in 6; the 900-chunk square total is not judged (r1126q: 9 nests in 961 chunks, mostly not forest)
 @fails No nests: biome tag `creativedelight:crow_nest_forests` empty or modifier `nest_tree_top` not loaded (`/cdevplace` the placed feature); nests on the ground: heightmap in `placed_feature/nest_tree_top.json`
 @from batches/r1111/b1.qb
 # FO located here (r1124fx runner-1, 2026-11-24): SQ-HCS-02, which captured it, is not in the selection
@@ -81,7 +81,8 @@ waitlog Task finished 1800
 > save-all flush
 sleep 10
 shell python3 $INST/tools/scratch_query/region_blocks.py blocks @ 'hearthandharvest:nest' --box $(( {FO1} - 240 )) $(( {FO3} - 240 )) $(( {FO1} + 240 )) $(( {FO3} + 240 )) --near 'leaves' 2>&1 | tail -40
-look nest count about 100 to 200 over the 900 chunks of the forest square, every nest with a leaves neighbour and depth 0 (top block), none on grass
+# r1126q I26 (plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL took the square total (9 of 961 chunks) against 1 in 6 of 900, but the square is mostly other biomes; the rate is read per forest biome from the census table
+look per-biome census lines: minecraft:forest (and each crow_nest_forests biome) chunks with a nest about 1 in 6 of that biome's chunks (about 0.1 to 0.25), every nest with a leaves neighbor and depth 0 (top block), none on grass; ignore the square total
 
 ## SQ-HCS-04 | villages: a quarter of houses carry one roof nest
 @phase worldgen

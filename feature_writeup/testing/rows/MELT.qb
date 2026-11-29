@@ -912,7 +912,7 @@ look glacier {MG2} ms minus stone {MS2} ms under 0.5; JFR glacier window: no `Fo
 @commands Boot log: `[melting] tags:` line (lava only 2). On stone, one spot each: `minecraft:packed_ice` and `immersive_weathering:cryosol` with lava 2 away (a gap block of stone between), with magma 2 away, with a torch touching; `minecraft:blue_ice` and `immersive_weathering:permafrost` with lava touching, with lava 2 away, with magma touching; a `salt:salt_block` touching packed ice, cryosol, blue ice, permafrost. Probe each spot with `cdevtest state` every 60 s for 15 minutes
 @pass lava and magma at 2: packed ice -> `minecraft:ice` (then water), cryosol -> `minecraft:dirt`; torch spots unchanged; blue ice touching lava -> `minecraft:packed_ice`, permafrost touching lava -> `immersive_weathering:cryosol`; blue ice and permafrost with lava at 2 or magma touching unchanged; salt: packed ice -> ice, cryosol -> dirt, blue ice and permafrost unchanged
 @fails torch melts packed ice: findSource fire radius for the slow tier not 0; blue ice at 2 melts: lava_only tag empty (boot line) or reach not 1; nothing melts at all: the slow blocks do not random tick, so only the lava's or magma's own tick finds them (lava must random tick: check `sources scan on their own tick` count)
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 # written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; end state read once after 6000 ticks at randomTickSpeed 1000 (slow chance 0.05 per tier per melt tick, packed ice beside lava steps in about 100 s: melting.md 1)
 > forceload add 2192 2192 2300 2230
 > gamerule doFireTick false
@@ -999,10 +999,9 @@ pace 0.2
 > setblock 2285 -61 2212 salt:salt_block
 pace 2
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
-> gamerule randomTickSpeed 1000
-> cdevtest tickwarp 6000
-waitlog verb=tickwarp end=done 600
-> gamerule randomTickSpeed 3
+# rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL was a missed random tick (tickwarp at randomTickSpeed 1000 did not reach the target), so the melt step is `cdevtest randomtick` on the cell box (no player needed, N random ticks per block)
+> cdevtest randomtick 2192 -62 2199 2300 -60 2213 3000
+waitlog \[cdevtest\] verb=randomtick .*done=1 180
 > execute if block 2200 -61 2200 minecraft:ice run say SQ-MELT-11-pk_lava2
 > execute if block 2200 -61 2200 minecraft:water run say SQ-MELT-11-pk_lava2
 > execute if block 2212 -61 2200 minecraft:ice run say SQ-MELT-11-pk_magma2
@@ -1273,7 +1272,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @commands A torch 2 from each, lit room: `immersive_weathering:snowy_stone_stairs[facing=east,half=top]`, `immersive_weathering:snowy_cobblestone_slab[type=top]`, `immersive_weathering:snowy_stone_brick_wall` between two stone brick walls, `immersive_weathering:snowy_stone_vertical_slab` (any type but the default), `immersive_weathering:snowy_chiseled_stone_bricks`. Probe each with `cdevtest state` every 20 s for 3 minutes
 @pass `minecraft:stone_stairs[facing=east,half=top]`, `minecraft:cobblestone_slab[type=top]`, `minecraft:stone_brick_wall` keeping its side connections, `quark:stone_vertical_slab` with the same type, `minecraft:chiseled_stone_bricks`; none becomes air or a full block
 @fails full stone where the stairs were: the stairs passed their random tick to the base state (`onRandomTick` same-state check); air: `meltProducts` row missing in the instance toml (old list) or the product mod absent; default facing: `withShared`
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 # written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build
 > forceload add 2192 2192 2300 2230
 > gamerule doFireTick false
@@ -1300,15 +1299,18 @@ pace 0.2
 > setblock 2248 -61 2202 minecraft:torch
 pace 2
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
-> gamerule randomTickSpeed 1000
-> cdevtest tickwarp 4000
-waitlog verb=tickwarp end=done 600
-> gamerule randomTickSpeed 3
+> cdevtest state 2248 -61 2200
+waitlog verb=state pos=2248,-61,2200 .*snowy_stone_brick_wall\[ 30
+capture WE0 verb=state pos=2248,-61,2200 .*snowy_stone_brick_wall\[east=(\w+)
+capture WW0 verb=state pos=2248,-61,2200 .*snowy_stone_brick_wall\[.*west=(\w+)
+# rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL was a missed random tick (tickwarp at randomTickSpeed 1000 did not reach the target), so the melt step is `cdevtest randomtick` on the cell box (no player needed, N random ticks per block) (MELT-17 also reads the wall's sides before the melt: the plain wall must keep exactly those, the row had assumed low on both)
+> cdevtest randomtick 2192 -62 2199 2300 -60 2213 2000
+waitlog \[cdevtest\] verb=randomtick .*done=1 180
 > execute if block 2200 -61 2200 minecraft:stone_stairs[facing=east,half=top] run say SQ-MELT-17-stairs
 > execute if block 2212 -61 2200 minecraft:cobblestone_slab[type=top] run say SQ-MELT-17-cobslab
 > execute if block 2224 -61 2200 quark:stone_vertical_slab[type=east] run say SQ-MELT-17-vslab
 > execute if block 2236 -61 2200 minecraft:chiseled_stone_bricks run say SQ-MELT-17-chiseled
-> execute if block 2248 -61 2200 minecraft:stone_brick_wall[east=low,west=low] run say SQ-MELT-17-wall
+> execute if block 2248 -61 2200 minecraft:stone_brick_wall[east={WE0},west={WW0}] run say SQ-MELT-17-wall
 expect SQ-MELT-17-stairs$
 expect SQ-MELT-17-cobslab$
 expect SQ-MELT-17-vslab$
@@ -1322,7 +1324,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @commands A torch 2 from each: `immersive_weathering:frosty_glass`, `immersive_weathering:frosty_glass_pane` between two glass blocks, `immersive_weathering:frosty_grass` and `frosty_fern` on grass blocks, `immersive_weathering:frost` on a stone wall face, `immersive_weathering:thin_ice` on water, `immersive_weathering:icicle` hanging from stone. In the Nether: `immersive_weathering:thin_ice` on netherrack, no source. Probe every 20 s for 4 minutes
 @pass `minecraft:glass`, `minecraft:glass_pane` (connected east and west), `minecraft:grass`, `minecraft:fern`, frost -> air, thin ice -> `minecraft:water[level=0]`, icicle -> air; Nether thin ice -> air
 @fails a block unchanged: it does not random tick and no source tick found it (frost and icicle: check `isRandomlyTicking`; add to `extraRandomTickBlocks`); thin ice -> air in the Overworld: water rule in `productOf`
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 # written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; thin ice sits on a water block, the Nether control has no source
 > forceload add 2192 2192 2300 2230
 > gamerule doFireTick false
@@ -1358,10 +1360,9 @@ pace 0.2
 > setblock 2226 -61 2212 minecraft:torch
 pace 2
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
-> gamerule randomTickSpeed 1000
-> cdevtest tickwarp 4800
-waitlog verb=tickwarp end=done 600
-> gamerule randomTickSpeed 3
+# rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL was a missed random tick (tickwarp at randomTickSpeed 1000 did not reach the target), so the melt step is `cdevtest randomtick` on the cell box (no player needed, N random ticks per block)
+> cdevtest randomtick 2192 -62 2199 2300 -60 2213 2000
+waitlog \[cdevtest\] verb=randomtick .*done=1 180
 > execute if block 2200 -61 2200 minecraft:glass run say SQ-MELT-18-glass
 > execute if block 2212 -61 2200 minecraft:glass_pane[east=true,west=true] run say SQ-MELT-18-pane
 > execute if block 2224 -61 2200 minecraft:grass run say SQ-MELT-18-grass
@@ -1375,8 +1376,8 @@ waitlog verb=tickwarp end=done 600
 > execute unless entity m18n run pbot spawn m18n 8 129 24 minecraft:the_nether survival
 sleep 3
 > execute in minecraft:the_nether run setblock 4 129 4 immersive_weathering:thin_ice
-> cdevtest tickwarp 2400
-waitlog verb=tickwarp end=done 600
+> execute in minecraft:the_nether run cdevtest randomtick 0 128 0 31 130 31 1500
+waitlog \[cdevtest\] verb=randomtick .*done=1 120
 > execute in minecraft:the_nether if block 4 129 4 minecraft:air run say SQ-MELT-18-nether_thin_ice
 expect SQ-MELT-18-glass$
 expect SQ-MELT-18-pane$
@@ -1516,7 +1517,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @commands Lava 2 away from each (stone gap): `architects_palette:polished_packed_ice`, `chiseled_packed_ice`, `packed_ice_pillar[axis=x]`, `polished_packed_ice_slab`, `polished_packed_ice_stairs`, `polished_packed_ice_wall`, `polished_packed_ice_vertical_slab`; a torch touching a second polished packed ice; a salt dispenser facing a third polished packed ice and one facing a polished packed ice slab; Philips Ruins frozen prismarine (if loaded) with lava touching. Probe every 60 s for 15 minutes
 @pass the three full blocks -> `minecraft:ice`; the four shaped blocks -> air (or water if waterlogged was kept, not expected); torch spot unchanged; dispenser: full block -> ice at once, slab -> air at once; frozen prismarine unchanged
 @fails shaped blocks -> ice: they matched a `slowSteps` row; nothing changes: the `*packed_ice*` glob missed (`[melting] tags` slow count should be 11 with IW and AP)
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 # written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; dispenser items are salt dust (the standard salt)
 > forceload add 2192 2192 2300 2230
 > gamerule doFireTick false
@@ -1584,10 +1585,9 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 sleep 3
 > execute if block 2213 -61 2212 minecraft:ice run say SQ-MELT-20-dispenser_full_ice
 > execute if block 2225 -61 2212 minecraft:air run say SQ-MELT-20-dispenser_slab_air
-> gamerule randomTickSpeed 1000
-> cdevtest tickwarp 9000
-waitlog verb=tickwarp end=done 600
-> gamerule randomTickSpeed 3
+# rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL was a missed random tick (tickwarp at randomTickSpeed 1000 did not reach the target), so the melt step is `cdevtest randomtick` on the cell box (no player needed, N random ticks per block)
+> cdevtest randomtick 2192 -62 2199 2300 -60 2213 3000
+waitlog \[cdevtest\] verb=randomtick .*done=1 180
 > execute if block 2200 -61 2200 minecraft:ice run say SQ-MELT-20-polished
 > execute if block 2200 -61 2200 minecraft:water run say SQ-MELT-20-polished
 > execute if block 2212 -61 2200 minecraft:ice run say SQ-MELT-20-chiseled

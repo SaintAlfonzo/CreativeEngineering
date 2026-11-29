@@ -560,11 +560,12 @@ look first ohm about 120 A; wire count drops; last ohm I=0 or lower
 
 ## SQ-PWG-18
 @group A
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 @commands D4 Overheated Component: `zpwgg loop 1000 -60 1030 12 18 powergrid:iron_wire` (about 60 A through the current gauge, rated 35 W; iron wire is rated 160 A). The row sets `overheatedDropChance` to 0 (`qrun.py toml <level>/serverconfig/powergrid-server.toml electricity overheatedDropChance 0.0`, restart), runs the loop at Z 1040, waits 400 ticks, `zpwgg overheated`, `setblock ... air destroy`, `zpwgg items`; then chance 1.0 (restart, `forceload add 990 990 1060 1040` again) and the same at Z 1030
-@pass `[zpwgg] overheated at 1003 -60 1030 original=Block{powergrid:current_gauge} data=[...]` with `Temperature` among the data keys; no explosion, the block is not air before the setblock; after the destroy: `item ... current_gauge x1`; with chance 0 (the loop at Z 1040, run first): `items 0`; the wires attached to the overheated gauge drop as items (kept: upstream's explode also broke the block and its wires; PORT_NOTES 11); `powergrid:overheated_component` is not an item
+@pass `[zpwgg] overheated at 1003 -60 1030 original=Block{powergrid:current_gauge} data=[...]` with `Temperature` among the data keys; no explosion, the block is not air before the setblock; after the destroy: `item ... current_gauge x1`; with chance 0 (the loop at Z 1040, run first): `items 2` (the two wires attached to the overheated gauge drop as items even at chance 0, so the gauge itself is the only thing the chance gates; upstream's explode also broke the block and its wires; PORT_NOTES 11); chance 1.0: the gauge item prints as `current_gauge x1` without a namespace; `powergrid:overheated_component` is not an item
 @fails `electricity/overheated/*`, `ThermalBehaviour.explode` / `overheatBlock`; the gauge did not overheat: the creative resistor index (18 = 0.1 ohm) or `CThermal.maxPower` of the current gauge; a crash in `getShape`: the original state's shape needs its block entity
 @from batches/r1113/pwg3.qb
+# r1126q I26 (plan_scratch_fixes_r1126q.md): pass text matches the steps judge-2a5 fixed (items 2 at chance 0, the gauge line without namespace); the old text said items 0
 # r1126q (2026-11-26): the two boots are two restarts inside the row (`edit` + `restart`: powergrid-server.toml is read at world load); the chance-0 half first (the default is 0.25, owner decision pending)
 edit L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 "$INST/tools/scratch_query/qrun.py" toml "$L/serverconfig/powergrid-server.toml" electricity overheatedDropChance 0.0
 restart

@@ -80,6 +80,7 @@ look crater through the village middle, no floating house; struck pyramid has a 
 
 ## SQ-META31-05 | temples with ruins
 @group B
+@reviewed 2026-11-28
 @commands `/locate` `desert_temple_ruins`, `jungle_temple_ruins`
 @pass 2-4 small ruins of the right biome around each temple, none touching it (ST-312)
 @fails ruins of a wrong biome: a small ruin without a biome fit
@@ -88,8 +89,13 @@ look crater through the village middle, no floating house; struck pyramid has a 
 waitlog nearest creativeworldgen:meta/desert_temple_ruins is at|type "?creativeworldgen:meta/desert_temple_ruins|creativeworldgen:meta/desert_temple_ruins.*timed out 330
 > locate structure creativeworldgen:meta/jungle_temple_ruins
 waitlog nearest creativeworldgen:meta/jungle_temple_ruins is at|type "?creativeworldgen:meta/jungle_temple_ruins|creativeworldgen:meta/jungle_temple_ruins.*timed out 330
+capture DTR nearest creativeworldgen:meta/desert_temple_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): the 2026-11-26 row only located the two metas and counted no ruins; the pieces of each start are read with cdevtest under
+> forceload add {DTR1-96} {DTR3-96} {DTR1+96} {DTR3+96}
+sleep 20
+> cdevtest under {DTR1} {DTR3} 8 meta/desert_temple_ruins
 count nearest .* is at == 2
-look 2-4 small ruins of the right biome around each temple, none touching it (ST-312)
+look the `cdevtest under` line for creativeworldgen:meta/desert_temple_ruins: pieces = the temple plus 2 to 4 small ruins, none touching it (ST-312); the jungle temple meta is judged by its locate only here (a second under read needs its own capture)
 
 ## SQ-META31-06 | meteor shower, struck monument
 @group B
@@ -107,8 +113,8 @@ look 2-4 craters in a sand desert; a sky stone sphere in or by the monument (ST-
 
 ## SQ-META31-07 | witch coven: witch respawns in the hut, not on the wagons
 @group B
-@reviewed 2026-11-26
-@absent eugene:witch_wagon (structure id from spawn_boxes.json witch_huts_full; the structure dumps do not list it)
+@reviewed 2026-11-28
+@absent eugene:witch_wagon minecraft:swamp_hut (structure ids from spawn_boxes.json witch_huts_full; the structure dumps do not list them)
 @commands `/locate` `meta/witch_coven`; the nearest swamp hut and witch wagon from it; `difficulty normal`, night; kill the witches around it, wait, `/cdevtest entities` at the hut and at the wagon
 @pass circle + hut + 1-2 wagons; a witch respawns in the hut, none at the wagon (ST-317)
 @fails no respawn: Creative Common older than 2026-10-30 17:55 (per-part lookup); a witch at the wagon: `spawn_boxes.json` boxes `eugene:witch_wagon` in `witch_huts_full` and parts in a meta keep their box (structure_tuning.md ST-317 spec conflict)
@@ -132,12 +138,16 @@ capture HUT minecraft:swamp_hut is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 waitlog nearest eugene:witch_wagon is at|eugene:witch_wagon.*timed out 120
 capture WAG eugene:witch_wagon is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > execute positioned {WC1} 70 {WC3} run kill @e[type=minecraft:witch,distance=..96]
-sleep 240
+# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): the 2026-11-26 read found 0 witches at the hut after one 240 s wait and the wagon it found was 2899 blocks away (not the coven's); the hut is read four times, 120 s apart, and the wagon distance from the coven is printed (the wagon half only counts within 96 blocks)
+shell python3 -I -c "import math; print('hut from coven', round(math.hypot({HUT1}-{WC1},{HUT3}-{WC3})), 'wagon from coven', round(math.hypot({WAG1}-{WC1},{WAG3}-{WC3})))"
+repeat 4
+sleep 120
 > cdevtest entities {HUT1} 70 {HUT3} 20 type=minecraft:witch
+end
 > cdevtest entities {WAG1} 70 {WAG3} 20 type=minecraft:witch
 > forceload remove {WC1-48} {WC3-48} {WC1+48} {WC3+48}
 > gamerule doDaylightCycle true
-look the first entities line (at the hut) lists at least one witch with its pos inside the hut; the second (at the wagon) lists none (ST-317). If the hut and wagon found are not the coven's (a different hut within 20 of the wagon), judge by the distance to the circle
+look the shell line first: a wagon farther than 96 blocks from the coven is not the coven's, so the wagon half is void (not a fail); then the hut entities lines (four reads, 120 s apart): at least one lists a witch with its pos inside the hut; the second (at the wagon) lists none (ST-317). If the hut and wagon found are not the coven's (a different hut within 20 of the wagon), judge by the distance to the circle
 
 ## SQ-META31-09 | struck monument: guardians in the monument only
 @group B

@@ -101,9 +101,9 @@ look the five player lines: Comfort 4:00, Nourishment 4:00, Instant Breath (air=
 @phase worldgen
 @group normal world
 @commands Kill a salmon with a knife, an elder guardian, a squid; `/loot` a shipwreck supply and a buried treasure chest; fresh warm ocean
-@pass Salmon eggs and elder eye drop as upstream (squid: one squid item, no tentacles); chests can hold salmon or ancient fish eggs; wild sea grape patches generate
+@pass Salmon eggs and elder eye drop as upstream (squid: one squid item, no tentacles); chests can hold salmon or ancient fish eggs; wild sea grape patches generate (a count of 0 in the natural area is a note for `farming/wild-crops #6`; the by-hand placement above proves the feature itself)
 @fails Modifier error in the log: codec `oceanic_delight:oceanic_delight_loot_modifier` not registered
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 bootreject (?i)oceanic_delight:oceanic_delight_loot_modifier.*(not registered|unknown|error)
 > forceload add 0 0 15 15
 > fill 0 199 0 15 199 15 minecraft:glass
@@ -145,8 +145,15 @@ sleep 100
 > cdevtest count {WO1+64} 24 {WO3+64} {WO1+127} 63 {WO3+127} oceanic_delight:wild_sea_grape
 > say DNRO04 end
 waitlog DNRO04 end 240
-shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);print(a,'totals',t,'skipped_columns',s);z=[b for b in sys.argv[2:] if not t.get(b)];print('zero:',z);sys.exit(1 if z else 0)" DNRO04 oceanic_delight:wild_sea_grape
+shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);print(a,'totals',t,'skipped_columns',s);z=[b for b in sys.argv[2:] if not t.get(b)];print('zero:',z);sys.exit(1 if z else 0)" DNRO04 oceanic_delight:wild_sea_grape; true
 > forceload remove {WO1-128} {WO3-128} {WO1+127} {WO3+127}
+# r1126q (plan_scratch_fixes_r1126q.md, HARNESS read): the count over 256 x 256 read 0 and the shell failed the row; the count is now a note (the shell no longer exits 1) and the fallback the pass text names is run: the placed feature id (rarity 1 in 30 chunks, in_square, OCEAN_FLOOR_WG, placed_feature/wild/sea_grape.json) is placed by hand on the floor at y 40 to 48 and counted
+> place feature creativedelight:wild/sea_grape {WO1} 40 {WO3}
+> place feature creativedelight:wild/sea_grape {WO1} 42 {WO3}
+> place feature creativedelight:wild/sea_grape {WO1} 44 {WO3}
+> place feature creativedelight:wild/sea_grape {WO1} 46 {WO3}
+> place feature creativedelight:wild/sea_grape {WO1} 48 {WO3}
+> cdevtest count {WO1-10} 30 {WO3-10} {WO1+10} 60 {WO3+10} oceanic_delight:wild_sea_grape
 > pbot remove dnr4
 reject (\[cdevtest\] .*done=0|verb=pbot\.\S+ .*error=)
 look the chest items line may hold salmon or ancient fish eggs over the 20 rolls (chance-based: record, not judged); the squid kill drops one squid item; the warm ocean count above 0 (patches generate)

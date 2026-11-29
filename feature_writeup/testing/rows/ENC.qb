@@ -17,12 +17,13 @@
 ## SQ-ENC-03 | no enchanted book or tome exchange in any profession's trade table
 @group any
 @commands boot; `/dumptrades`; search every profession in `kubejs/exported/villager_trades.json` for `minecraft:enchanted_book` and `quark:ancient_tome`; `logs/kubejs/server.log` (or `latest.log`) for the trades.js count line
-@pass 0 hits for both ids in `professions`; the log has `[trades] enchanted book listings removed: N` with N at least 6 (librarian levels 1 to 5 plus the animal tamer); paper, bookshelf, compass, clock still in the librarian table
+@pass 0 hits for both ids in `professions`; the log has `[trades] enchanted book listings removed: N` with N at least 5 (trades.js logs 5 since the 2026-11-20 book trade removal; r1126q); paper, bookshelf, compass, clock still in the librarian table
 @fails `trades.js` removal block (class names: `VillagerTrades$EnchantBookForEmeralds`, DI `SellingEnchantedBook`); LC hits: `config/trades/lightmanscurrency/*.json` reset by the mod (compare with `configs_edited/root_config/trades/`); tome hit: `quark-common.toml` "Librarians Exchange Ancient Tomes"
-@reviewed 2026-11-24
+@reviewed 2026-11-28
 > dumptrades
 sleep 5
-shell grep -hoE "\[trades\] enchanted book listings removed: [0-9]+" logs/kubejs/server.log logs/latest.log | tail -1
+# r1126q I26 (plan_scratch_fixes_r1126q.md): the pass text said at least 6, trades.js logs 5; the shell step now asserts N >= 5
+shell grep -hoE "\[trades\] enchanted book listings removed: [0-9]+" logs/kubejs/server.log logs/latest.log | tail -1 | grep -E "removed: ([5-9]|[1-9][0-9]+)$"
 shell python3 -c "import json,sys;p=json.load(open('kubejs/exported/villager_trades.json'))['professions'];bad=[(k,x) for k,v in p.items() for x in ('minecraft:enchanted_book','quark:ancient_tome') if x in json.dumps(v)];print('hits',bad);lib=json.dumps(p.get('minecraft:librarian'));print('librarian keeps',[x for x in ('minecraft:paper','minecraft:bookshelf','minecraft:compass','minecraft:clock') if x in lib]);sys.exit(1 if bad else 0)"
 look the shell line: hits [] and the librarian keeps its four items
 

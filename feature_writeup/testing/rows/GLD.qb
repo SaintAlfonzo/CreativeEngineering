@@ -47,7 +47,7 @@ shell grep -qhE "\[salt\] 30 Vintage salt blocks random tick like The Salt" logs
 
 ## SQ-SLT-03 | /salttest: salt layer and salt blocks dissolve by water; raw rock salt becomes its placed twin and stays
 @group A
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 @commands Copy `tools/salt_probe/salt_probe.js` to `srv/kubejs/server_scripts/zz_salt_probe.js`, `/reload`, `/salttest`
 @pass `PASS Salt Layer beside water becomes water`, `PASS Salt Layer by a torch stays`, `PASS leftover vintagedelight:salt_block by water dissolves`, `PASS Evaporator by water grows layers to 8`, `PASS salt:salt_block beside water dissolves`, and the raw rock salt block set by the probe is swapped for `hearthandharvest:placed_rock_salt_block`, which stays beside water (salt.md: placed twin; the probe's name for that case still reads FAIL `raw rock salt beside water stays`). The probe's melting cases (block melting is Creative Common's, SQ-MELT rows) and its open-sky rain cases (the pack spot is plains, no rain) are not judged here
 @fails Rock salt dissolves or the twin swap missing: the placed twin in `members/hearth` (salt.md "Placed twin"). Salt Block no longer dissolves: the `isKept` check in `members/salt/src/main/java/io/github/mortuusars/salt/Dissolving.java`
@@ -62,15 +62,16 @@ expect \[salttest\] PASS Evaporator by water grows layers to 8
 expect \[salttest\] PASS salt:salt_block beside water dissolves
 reject \[salttest\] FAIL (Salt Layer|leftover|Evaporator|salt:salt_block beside)
 reject \[salttest\] FAIL .*(Rhino|error|Error)
-look the remaining FAIL lines are only the melting cases (12 melts lines: block melting moved to Creative Common 2026-11-14) and the five rain cases (NOTE rain cases: isRainingAt false on plains)
+# r1126q I26 (plan_scratch_fixes_r1126q.md): zz_salt_probe.js still expects raw rock salt to stay raw; the placed twin swap (salt.md, placed twin) is the intended behavior, so the one FAIL line "raw rock salt beside water stays: now hearthandharvest:placed_rock_salt_block" is expected (and asserted above), not a finding
+look the remaining FAIL lines are only the "now hearthandharvest:placed_rock_salt_block" twin-swap line, the melting cases (12 melts lines: block melting moved to Creative Common 2026-11-14) and the five rain cases (NOTE rain cases: isRainingAt false on plains)
 
 ## SQ-SLT-04 | Salt recipes and tags after the move (pre-move baseline: batches/r1103/sA_baseline, 2026-10-30 dump)
 @group A
 @commands `/dumpall` (or the recipe and tag dumps), then grep the dumps: recipe type `salt:salting`; tag `#salt:can_be_salted`; recipe ids `create__the_salt:bread`, `create__the_salt:cooked_beef_salted`; the three ids `kubejs/data/creativedelight/kubejs/creativedelight/salt.js` removes (`create__the_salt:salt_create_crushing`, `create__the_salt:salt_create_milling`, `create__the_salt:salt_create_recipe`) and `salt:salt_from_raw_rock_salt`
-@pass `salt:salting` recipes and `#salt:can_be_salted` present with the same counts as the pre-move dump in `exported/` (`#salt:can_be_salted` holds 290 entries, salt.md 5); the two Create: The Salt mixing recipes present; the removed ids absent; the rebuilt raw rock salt to 4 salt dust recipe present
+@pass `salt:salting` recipes and `#salt:can_be_salted` present with the same counts as the pre-move dump in `exported/` (`#salt:can_be_salted` held 290 entries in the pre-move dump and 285 after the 2026-11-22 removals; the row asserts 280 or more, salt.md 5 names no count); the two Create: The Salt mixing recipes present; the removed ids absent; the rebuilt raw rock salt to 4 salt dust recipe present
 @fails A changed count: diff against the pre-move dump; ids are taken from the upstream jars unchanged, so a difference points at a script or the member not loading
 @from batches/r1103/sA_2.qb
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 @absent salt:salt_from_raw_rock_salt (removed recipe id: negative test)
 > cdevtest bytype salt:salting
 > cdevtest tag item salt:can_be_salted
@@ -82,7 +83,8 @@ look the remaining FAIL lines are only the melting cases (12 melts lines: block 
 > cdevtest makes vintagedelight:salt_dust
 waitlog verb=makes item=vintagedelight:salt_dust n=\d+ 60
 expect verb=bytype serializer=salt:salting n=1\b
-expect verb=tag kind=item tag=salt:can_be_salted n=290\b
+# r1126q I26 (plan_scratch_fixes_r1126q.md): the tag held 285 after the 2026-11-22 removals (kippers, hostiledelight greenpie, rottenpie, suspiciousbaconandaggs, oceansdelight cooked_guardian_tail left it) and no doc names a count; the check is a floor and the count is printed, not a number from the old dump
+expect verb=tag kind=item tag=salt:can_be_salted n=(2[89]\d|[3-9]\d\d)\b
 expect verb=recipes text=create__the_salt:bread n=[1-9]
 expect verb=recipes text=create__the_salt:cooked_beef_salted n=[1-9]
 expect verb=recipes text=create__the_salt: n=64\b
@@ -777,20 +779,22 @@ look the crash report or log blames only Golden Food (Creative Delight) (Suspect
 @draft no batch holds this row yet
 ## SQ-GLD-11 | enchanted golden bread, milk and carrot by sequenced assembly (recipe half; the physical Create line: sA_skip.md)
 @group A
-@commands Create sequenced assembly line (deployer, spout with liquid experience, press, belt); feed `goldenfood:golden_bread`, a stack of gold ingots, liquid experience; repeat with `goldenfood:golden_milk_bucket` and `minecraft:golden_carrot`
-@pass Each comes out as `goldenfood:enchanted_golden_bread` / `enchanted_golden_milk_bucket` / `enchanted_golden_carrot` after 8 loops (a gold ingot and 125 mB experience each loop); in-between items are `kubejs:incomplete_enchanted_golden_*`
+@commands Recipe probe `cdevtest rdetail` of the enchanted golden bread and carrot assemblies (the milk bucket form was removed 2026-11-22: its rdetail reads n=0; the physical Create line: sA_skip.md)
+@pass Bread and carrot come out as `goldenfood:enchanted_golden_bread` / `enchanted_golden_carrot` (8 loops of one gold ingot and 125 mB experience each, golden_food.md 3.4: rdetail prints the deploy, fill and press steps but not the loop count or the mB, so those two numbers are not read here); the milk bucket assembly no longer exists; in-between items are `kubejs:incomplete_enchanted_golden_*`
 @fails No recipe: CD `goldenfood/golden.js` not loaded (`requires: goldenfood`) or `F.goldenEnchant` missing; error "incomplete(...) not registered": the `SEQUENCED_ASSEMBLIES` row in `transition_items.js` (startup, needs restart)
 @from batches/r1103/sA_2.qb
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 > cdevtest rdetail enchanted_golden_bread
+# r1126q I26 (plan_scratch_fixes_r1126q.md): the milk bucket assembly was removed 2026-11-22 (golden_food.md section 0); the old look wanted it and the 8 loops and 125 mB that rdetail does not print
 > cdevtest rdetail enchanted_golden_milk_bucket
+expect verb=rdetail text=enchanted_golden_milk_bucket n=0
 > cdevtest rdetail enchanted_golden_carrot
 waitlog verb=rdetail text=enchanted_golden_carrot n= 60
 expect verb=rdetail id=\S*enchanted_golden_\S* serializer=create:sequenced_assembly
 expect kubejs:incomplete_enchanted_golden_
 expect verb=rdetail id=\S*enchanted_golden_bread_sequenced_assembly part=step\d serializer=create:filling
 expect verb=rdetail id=\S*enchanted_golden_carrot_sequenced_assembly part=step\d serializer=create:pressing
-look bread, milk and carrot alike: start = the golden form, each loop deploys 1 gold ingot (rose gold counts), fills 125 mB liquid experience and presses, 8 loops (golden_food.md 3.4); outputs goldenfood:enchanted_golden_*
+look bread and carrot alike: start = the golden form, the steps deploy a gold ingot (rose gold counts), fill liquid experience and press (rdetail step lines; the 8 loops and 125 mB are in golden_food.md 3.4, not printed); outputs goldenfood:enchanted_golden_*
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
 
 ## SQ-GLD-12 | 19 enchanted golden assemblies (stews, honey bottle and milk bucket removed), no golden.js errors
