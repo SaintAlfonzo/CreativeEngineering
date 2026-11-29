@@ -18,11 +18,11 @@ tags. "Differs" = the family's behavior is not what the item does now.
 | Rung | Items |
 |---|---|
 | material | 9612 |
-| tag | 3421 |
+| tag | 3416 |
 | name | 3057 |
 | material+name | 1430 |
 | mod_default | 1295 |
-| override | 611 |
+| override | 616 |
 | fire_resistant | 399 |
 | ruling | 360 |
 | none | 321 |
@@ -50,7 +50,7 @@ tags. "Differs" = the family's behavior is not what the item does now.
 | earth | sink | fireproof | 494 | sand, gravel, dirt, mud, clay, ash, soot, loose mineral |
 | crystal | sink | fireproof | 246 | gems and crystals other than diamond, prismarine (R6) |
 | glass | sink | burn | 617 | burn transform: dirty glass |
-| container | sink | fireproof | 770 | bottles, potions, buckets, jars, cans, bottled drinks, empty ones too (R9) |
+| container | sink | fireproof | 765 | bottles, potions, buckets, jars, cans, bottled drinks, empty ones too (R9) |
 | powder | sink | fireproof | 59 | dense powders: redstone, glowstone, metal dusts (D4) |
 | fuel | sink | burn | 60 | coal, charcoal, torches, campfires, redstone lamps (R10) |
 | heavy_wood | sink | burn | 36 | treated wood (R11, no ash D2), crossbow, wooden shield, armor stand (R7) |
@@ -58,7 +58,7 @@ tags. "Differs" = the family's behavior is not what the item does now.
 | wood | float | burn | 4225 | burn transform: ash (R18); wooden and leather-free tools (R14) |
 | nether_wood | float | lavaproof | 153 | crimson and warped wood (R1); skims on lava (R17) |
 | produce | float | burn | 194 | crops, fruit, vegetables, mushrooms, kelp, gourds |
-| food | float | burn | 1315 | prepared food not in a container: jello, ice cream, feasts, pies (R15) |
+| food | float | burn | 1320 | prepared food not in a container: jello, ice cream, feasts, pies (R15) |
 | organic | float | burn | 489 | mob drops: bone, flesh, hide, leather gear, slime, shell, horn; belts (R12, D1) |
 | packed | float | burn | 128 | heavy packed forms of skim items: bales, sacks, storage blocks (R13) |
 | foliage | skim | burn | 577 | leaves, flowers, petals, seeds, grass, saplings, vines |
@@ -111,7 +111,7 @@ Sorted by items needing attention (unclassified + mod default + differs).
 | delightful | 144 | 1 | 0 | 24 | 143 | food 68, metal 23, produce 11 |
 | everythingcopper | 155 | 4 | 0 | 0 | 150 | metal 144, wood 9, food 1 |
 | another_furniture | 145 | 14 | 0 | 0 | 145 | wood 114, fibre 16, nether_wood 14 |
-| rusticdelight | 152 | 7 | 0 | 0 | 145 | food 86, produce 29, wood 12 |
+| rusticdelight | 152 | 7 | 0 | 0 | 145 | food 91, produce 29, wood 12 |
 | storagedelight | 140 | 0 | 0 | 0 | 140 | wood 140 |
 | framedblocks | 139 | 1 | 0 | 0 | 135 | wood 134, fuel 3, machine 1 |
 | dramaticdoors | 149 | 6 | 0 | 0 | 131 | wood 81, metal 44, refractory 18 |
