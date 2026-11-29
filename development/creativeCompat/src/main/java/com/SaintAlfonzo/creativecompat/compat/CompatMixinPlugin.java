@@ -111,6 +111,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			// is ${file.jarVersion} with no Implementation-Version, and the redirect is require = 0, so any loaded Rare
 			// Ice keeps it (SQ-MELT-09)
 			Map.entry("RareIceLightMeltMixin", List.of("rare_ice")),
+			// Rare Ice from world generation only: no hand insertion into ice (melting.md)
+			Map.entry("RareIceNoInsertMixin", List.of("rare_ice")),
 			// Snow! Real Magic fold-in (snow_real_magic.md 4, rulings R6, R16, R17): magma vs its snowfall and no SRM ice
 			// melt, walk-through for its snowy plant, one pack grass spread tick
 			Map.entry("SrmWorldTickMixin", List.of("snowrealmagic")),

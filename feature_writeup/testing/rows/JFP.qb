@@ -9,7 +9,8 @@
 @@sources feature_writeup/mixed_jars.md
 @@text
 @@text Target: `creativecompat-1.0.0.jar` built 2026-11-02 (compat/JarFluidPipes), not yet in `mods/`. Needs Create and
-@@text Supplementaries. A player is needed for the soft-fluid map (see SQ-MJ run log).
+@@text Supplementaries. No player joins on purpose: Moonlight fills its soft-fluid map only on a data sync to a player
+@@text (r1121b passed with bots online, r1124fx to r1128q failed without); since 2026-11-29 Compat fills it at server start.
 @@text
 @@table world
 ## SQ-JFP-01 | pump water from a Create tank into a Supplementaries jar (both pump directions tried)
@@ -18,7 +19,7 @@
 @pass `FluidHolder` water, count 12; no `Error occurred` in latest.log
 @fails No capability: `JarFluidPipes.register` not reached (Supplementaries check) or the attach event filter
 @from batches/r1102b/s5_R_A.qb
-@reviewed 2026-11-20
+@reviewed 2026-11-29
 # layout at x+400 (forceloaded): tank T, pump P (small cog, axis x), jar J along +x; cogwheel above P, creative motor
 # above T facing east drives it at 64 RPM (ScrollValue 64; Speed read back). Create's flow direction depends on facing and rotation sign, so each phase is run
 # with the pump facing east and then west; one of them fills the jar (JFP-01), the next drains it back (JFP-02).
@@ -45,6 +46,11 @@ sleep 58
 > say JFP phase 1 pump east
 > data get block {S5H1+402} {S5H2} {S5H3}
 > data get block {S5H1+400} {S5H2} {S5H3} TankContent
+# 2026-11-29 (jars #15): the failures since r1124fx were Moonlight's empty soft-fluid map on a server no player had
+# joined (fromVanillaFluid answers empty, fill returns 0); JarFluidPipes now fills the map at ServerStartedEvent
+> list
+expect There are 0 of a max
+shell test "$(grep -c 'jar fluid pipes: soft fluid map filled at server start' logs/latest.log)" -ge 1
 count has the following block data: -?64\.0f$ >= 2
 expect has the following block data: .*FluidHolder
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
@@ -56,7 +62,7 @@ look phase 1 or phase 2 (next row) ends with the jar FluidHolder water, count 12
 @pass Tank 3000 mB water, jar `FluidHolder` empty, `ForgeCaps` has no PendingMb
 @fails Drain returns the wrong fluid: `contents()` / `getForgeFluid`
 @from batches/r1102b/s5_R_A.qb
-@reviewed 2026-11-20
+@reviewed 2026-11-29
 > setblock {S5H1+401} {S5H2} {S5H3} create:mechanical_pump[facing=west]
 sleep 60
 > say JFP phase 2 pump west
@@ -76,7 +82,7 @@ look across phases 1-3: one direction fills the jar to water 12 from the tank, t
 @pass `ForgeCaps.creativecompat:jar_fluid_pipes.PendingMb` 1-249; after a save and reload it is still there
 @fails Buffer not saved: ForgeCaps serialization
 @from batches/r1102b/s5_A.qb
-@reviewed 2026-11-20
+@reviewed 2026-11-29
 # own home (r1120fix, 2026-11-20): {S5H} came from the retired r1102b slice-5 home batch
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
 sleep 2
@@ -131,7 +137,7 @@ look the filling-direction jar shows ForgeCaps creativecompat:jar_fluid_pipes Pe
 @pass Jar fluid `minecraft:potion` (soft fluid), tank NBT Potion swiftness
 @fails Wrong NBT keys: `preserved()`
 @from batches/r1102b/s5_A.qb
-@reviewed 2026-11-20
+@reviewed 2026-11-29
 # own home (r1120fix, 2026-11-20): {S5H} came from the retired r1102b slice-5 home batch
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
 sleep 2
@@ -205,7 +211,7 @@ look the jar holds the 3 cookies in every reading and no water (FluidHolder empt
 @commands Tank T (4000 mB water), mechanical pump P, one fluid pipe, jar J along +x at x+410; cogwheel above P, creative motor above T at 64 RPM; pump east 40 s, then west 40 s; `/data get block` the jar and the tank after each
 @pass after one direction the jar `FluidHolder` holds water and the tank is below 4000 mB; after the other the jar is empty again
 @fails a pipe segment changes nothing: `JarFluidPipes` fill / capability side (TODO `jars #15`); compare SQ-JFP-01c (no jar) to rule out the harness
-@reviewed 2026-11-21
+@reviewed 2026-11-29
 # F7 first step: SQ-JFP-01 to -04 had the pump touching the jar directly and moved nothing in either direction.
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
 sleep 2
@@ -243,7 +249,7 @@ look one phase ends with jar FluidHolder water (count up to 12) and the tank bel
 @commands As SQ-JFP-01b one row south (z+6), with a second, empty Create fluid tank in place of the jar
 @pass after one direction the far tank holds water and the near one is below 4000 mB
 @fails nothing moves tank to tank either: the row layout (setblock pump, cog, motor) is the problem, not the jar; fix SQ-JFP-01 to -04 and 01b before judging `jars #15`
-@reviewed 2026-11-21
+@reviewed 2026-11-29
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
 sleep 2
 > data get entity @e[type=minecraft:marker,tag=s5home,limit=1] Pos

@@ -256,6 +256,11 @@ Moonlight soft-fluid tank block entity: the jar and the goblet. Any Forge fluid 
   when the jar is picked up). Pipes see tank + buffer; the jar draws only whole bottles. Pouring a different liquid into
   the emptied jar by hand drops the buffer.
 - **Refused:** a jar with items or a mob, the pony jar, or `jar_liquids` off.
+- **Before the first player joins (fixed 2026-11-29, `items/jars #15`):** Moonlight 2.3.7 fills its Forge fluid -> soft
+  fluid map only on a data sync to a player (`OnDatapackSyncEvent`: a join or /reload). On a server nobody had joined yet
+  every fluid read as no soft fluid and the jar refused every pipe (scratch rows SQ-JFP-01 to -04 failed from r1124fx on;
+  r1121b passed because bots were online). `JarFluidPipes` now calls Moonlight's `SoftFluidRegistry.onDataLoad()` at
+  `ServerStartedEvent` when the map is empty and logs `jar fluid pipes: soft fluid map filled at server start`.
 
 Tests (in game; server half in the scratch queue, SQ-JFP-):
 

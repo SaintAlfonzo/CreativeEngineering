@@ -137,6 +137,10 @@ melt ticks (about every 5 s), plus its random ticks.
 - Vanilla light melt: `mixin/VanillaLightMeltMixin` redirects the block-light read in `IceBlock` and `SnowLayerBlock`
   randomTick to 0 while the switch is off; `mixin/RareIceLightMeltMixin` (pseudo, Rare Ice's own copy) the same,
   gated on `rare_ice` in `CompatMixinPlugin` (enable key `[mixins]`, `MixinSwitches`) (no class-load error without Rare Ice; SQ-MELT-09, 2026-11-15).
+- Rare Ice from world generation only (owner, 2026-11-29): `mixin/RareIceNoInsertMixin` (pseudo, gated on `rare_ice`)
+  cancels Rare Ice's right-click listener `RareIce.rightClickBlock`, so no item goes into ice by hand whatever
+  `allowInsertingItemsToIce` in `config/rare-ice.properties` says (the pack file keeps `false`). Test SQ-PS15-27b (runs with
+  the setting `true`).
 - With Snow! Real Magic loaded, `CompatMixinPlugin` skips the mixin's `SnowLayerBlock` target (Snow! Real Magic
   overwrites its random tick and melts snow layers by its own light check); ice keeps the light melt
   (`creative-compat-publish #11`). Snow! Real Magic's own light and season melt is off by its config

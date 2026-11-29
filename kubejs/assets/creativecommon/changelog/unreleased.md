@@ -213,6 +213,7 @@
 - **Changed:** 4 Mason Jars per craft [3].
 - **Changed:** 4 Glass Bottles per craft [3].
 - **Changed:** A bowl of soup or stew fills 1 jar space [2].
+- **Fixed:** Create pumps and pipes did not fill or drain jars on a server until a player had joined.
 
 ## Lunchboxes <!-- icon: solapplepie:lunchbox -->
 

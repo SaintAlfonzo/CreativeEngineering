@@ -493,6 +493,7 @@ reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(salt|hearth|creativedel
 look refills are one stage per Rock Salt (heavily -> well licked, waxed stays waxed); dust and a layer of 2 do not refill; the full lick takes no Rock Salt by hand or dispenser and gets no layer on top; no item entities from the full-lick dispenser
 
 ## SQ-PS15-07 | Salt Melt: recipe, melts ice, packed, blue, snow block, powder snow; stone nothing; 64 uses; dispenser on ice and on stone
+@reviewed 2026-11-29
 @group A
 @commands Craft Salt Melt (shapeless: 2 salt dust, 2 raw rock salt); use on ice, packed ice, blue ice, snow block, powder snow, stone; use 65 times; then a dispenser facing ice, then facing stone; JEI info page
 @pass 64 uses, 1 durability per melt, breaks at the 64th; packed -> ice, blue -> packed; stone: nothing, no durability; dispenser on ice melts and damages, on stone fails and keeps it; icon is the pack's pink salt crystal texture (`salt:item/salt`, restored 2026-11-17), not the Rock Salt icon; name "Salt Melt"; JEI page present
@@ -510,6 +511,9 @@ sleep 3
 > pbot inv SM clear
 > pbot inv SM set 0 salt:salt_melt 1
 > pbot inv SM select 0
+# BF-FIX r1128q 2026-11-29: one loop use found the fresh ice already water 2 s after the setblock (a random tick melted it
+# beside the last melt), the use PASSed with no damage and the melt broke on use 65, not 64 -> random ticks off for the uses
+> gamerule randomTickSpeed 0
 > setblock 300 -61 370 minecraft:ice
 > setblock 302 -61 370 minecraft:packed_ice
 > setblock 304 -61 370 minecraft:blue_ice
@@ -535,6 +539,7 @@ end
 > cdevtest use 320 -61 370 as=SM face=up
 > cdevtest state 320 -61 370
 > pbot inv SM get
+> gamerule randomTickSpeed 3
 > say ps07 dispenser
 > setblock 330 -61 370 minecraft:ice
 > setblock 330 -60 370 minecraft:dispenser[facing=down]
@@ -1192,7 +1197,7 @@ look off: the first campfire stays unlit and the torch count stays 2; on with to
 
 ## SQ-PS15-27 | dragon armor 9/12/11/8 = 40; Rare Ice takes no items
 @group A
-@reviewed 2026-11-26
+@reviewed 2026-11-29
 @commands A bot with the dragon armor pieces in the armor slots one at a time: `attribute <bot> minecraft:generic.armor get`; then the upgraded dragon chestplate; then a stick on `minecraft:ice`
 @pass helmet 9, chestplate 12 (upgraded 12), leggings 11, boots 8 = 40 for a full set (`config/dragonloot-common.toml`, `tune_armor.js`; the 8/13/11/8 of the 2026-11-17 plan became 9/12/11/8 in gear-tuning #2); the stick stays in hand and the ice stays ice (no Rare Ice)
 @fails old values: `config/dragonloot-common.toml` not the one read; Rare Ice made: `allowInsertingItemsToIce` still true
@@ -1212,19 +1217,31 @@ sleep 2
 > attribute ps27 minecraft:generic.armor get
 > pbot inv ps27 set 38 dragonloot:upgraded_dragon_chestplate 1
 > attribute ps27 minecraft:generic.armor get
+# BF-FIX r1128q 2026-11-29: the fake player's stick on plain ice came back CONSUME with the stick gone and the ice still
+# ice (Rare Ice off, its listener returns first; consumer not found from the log). The use now runs as the bot, with a
+# stone control by the bot and the old fake-player use kept as a look-only diagnostic. Since 2026-11-29 Compat cancels
+# Rare Ice's insert listener outright (RareIceNoInsertMixin; SQ-PS15-27b runs with the setting on)
 > pbot inv ps27 clear
-> pbot remove ps27
-# Rare Ice: a stick on plain ice does nothing
+> setblock 402 -61 892 minecraft:ice
+> setblock 404 -61 892 minecraft:stone
+> pbot inv ps27 set 0 minecraft:stick 1
+> pbot inv ps27 select 0
+> cdevtest use 402 -61 892 as=ps27 face=up
+> pbot inv ps27 set 0 minecraft:stick 1
+> cdevtest use 404 -61 892 as=ps27 face=up
+> say ps27 fake player diagnostic
 > setblock 402 -61 892 minecraft:ice
 > cdevtest use 402 -61 892 held=minecraft:stick face=up
+> pbot remove ps27
 expect Value of attribute Armor for entity ps27 is 9\.0$
 expect Value of attribute Armor for entity ps27 is 21\.0$
 expect Value of attribute Armor for entity ps27 is 32\.0$
 count Value of attribute Armor for entity ps27 is 40\.0$ == 2
-expect \[cdevtest\] verb=use main=minecraft:stick\*1 off=empty state="?minecraft:ice
+count \[cdevtest\] verb=use main=minecraft:stick\*1 off=empty state="?minecraft:ice == 1
+count \[cdevtest\] verb=use main=minecraft:stick\*1 off=empty state="?minecraft:stone == 1
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property|No player was found)
 reject \[cdevtest\] verb=\S+ .*error=
-look the five armor lines read 9, 21, 32, 40 (full set) and 40 with the upgraded chestplate (9 / 12 / 11 / 8; upgraded chestplate 12); the stick stays in hand and the ice stays minecraft:ice (no Rare Ice)
+look the five armor lines read 9, 21, 32, 40 (full set) and 40 with the upgraded chestplate (9 / 12 / 11 / 8; upgraded chestplate 12); the bot keeps its stick on ice and on stone and the ice stays minecraft:ice (no Rare Ice); after "ps27 fake player diagnostic", note what the fake player's use returned (diagnostic only)
 
 ## SQ-PS15-28 | canopy-proof switch off: wild crop features place as before (MOTION_BLOCKING)
 @group B
@@ -1316,3 +1333,42 @@ look the three End campfires are unlit within a tick (fizz sound and smoke); wit
 @pass Campfire: "Requires a spark or flame to light" and "A torch lights it"; Soul Campfire: "Requires a spark or soulflame to light" and "A soul torch lights it"; Tinted Campfires: no line; torch lighting off: only the first line; tooltip off: no lines
 @fails no line: Unlit Campfire not detected (`unlitcampfire` mod id) or `CampfireTorch` not registered
 @draft runnable steps not written yet; the next runner writes them from @commands
+
+@@section 4
+@@title SQ-PS15 Rare Ice from world generation only, 2026-11-29 (Creative Compat RareIceNoInsertMixin; [melting.md](../melting.md); TODO `tooling/scratch-1115-follow-ups #12`)
+@@date 2026-11-29
+@@jars creativecompat
+@@sources feature_writeup/melting.md
+@@prep run sed -i 's/^allowInsertingItemsToIce=.*/allowInsertingItemsToIce=true/' config/rare-ice.properties
+@@text
+@@text Rare Ice's own setting turned on for this section: Compat must still block every hand insertion.
+
+## SQ-PS15-27b | with allowInsertingItemsToIce=true, a sneak-use with an item on ice puts nothing in (Rare Ice only from world generation)
+@group A
+@commands config/rare-ice.properties allowInsertingItemsToIce=true before boot; a bot sneak-uses a stick, then an emerald on plain ice, and uses a stick unsneaked
+@pass the bot keeps each item, the ice stays minecraft:ice every time; the boot log shows Rare Ice read true (grep of the file)
+@fails rare_ice:rare_ice placed and the item gone: RareIceNoInsertMixin not applied (CompatMixinPlugin rare_ice gate, mixin target RareIce.rightClickBlock renamed)
+> forceload add 400 930 420 950
+> fill 400 -61 930 420 -61 950 minecraft:stone
+> fill 400 -60 930 420 -50 950 minecraft:air
+> pbot spawn ri27 410 -60 940 minecraft:overworld survival
+sleep 2
+> setblock 402 -61 932 minecraft:ice
+> setblock 404 -61 932 minecraft:ice
+> setblock 406 -61 932 minecraft:ice
+> pbot inv ri27 clear
+> pbot inv ri27 set 0 minecraft:stick 1
+> pbot inv ri27 select 0
+> cdevtest use 402 -61 932 as=ri27 face=up sneak
+> pbot inv ri27 set 0 minecraft:emerald 1
+> cdevtest use 404 -61 932 as=ri27 face=up sneak
+> pbot inv ri27 set 0 minecraft:stick 1
+> cdevtest use 406 -61 932 as=ri27 face=up
+> pbot remove ri27
+shell grep -h allowInsertingItemsToIce config/rare-ice.properties
+expect allowInsertingItemsToIce=true
+count \[cdevtest\] verb=use main=minecraft:stick\*1 off=empty state="?minecraft:ice == 2
+expect \[cdevtest\] verb=use main=minecraft:emerald\*1 off=empty state="?minecraft:ice
+reject rare_ice:rare_ice
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found)
+reject \[cdevtest\] verb=\S+ .*error=

@@ -17,6 +17,7 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.capabilities.ICapabilitySerializable;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
@@ -52,6 +53,20 @@ public final class JarFluidPipes {
 	/** Only with Supplementaries loaded (this class names Moonlight types). */
 	public static void register() {
 		MinecraftForge.EVENT_BUS.addGenericListener(BlockEntity.class, JarFluidPipes::attach);
+		MinecraftForge.EVENT_BUS.addListener(JarFluidPipes::onServerStarted);
+	}
+
+	/**
+	 * Moonlight 2.3.7 fills its Forge fluid -> soft fluid map only in its OnDatapackSyncEvent listener, which a server
+	 * posts when a player joins or on /reload. Until then {@link SoftFluidRegistry#fromVanillaFluid} answers empty for
+	 * every fluid and a jar refuses all pipes (a server nobody has joined yet, spawn chunks, forceloaded machines).
+	 * Fill the maps once the server is up, the same call Moonlight makes on the sync.
+	 */
+	private static void onServerStarted(ServerStartedEvent event) {
+		if (!SoftFluidRegistry.getFluidsMap().isEmpty()) return;
+		SoftFluidRegistry.onDataLoad();
+		CreativeCompat.LOGGER.info("[creativecompat] jar fluid pipes: soft fluid map filled at server start ({} fluids)",
+				SoftFluidRegistry.getFluidsMap().size());
 	}
 
 	private static void attach(AttachCapabilitiesEvent<BlockEntity> event) {
