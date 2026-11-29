@@ -1002,6 +1002,9 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 # rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL was a missed random tick (tickwarp at randomTickSpeed 1000 did not reach the target), so the melt step is `cdevtest randomtick` on the cell box (no player needed, N random ticks per block)
 > cdevtest randomtick 2192 -62 2199 2300 -60 2213 3000
 waitlog \[cdevtest\] verb=randomtick .*done=1 180
+# r1128g judge: slow-tier ice and the icicle have no random tick; the source only schedules their melt tick (100 ticks apart, 5% for the slow tier), and cdevtest randomtick advances no game time, so the 2026-11-28 rewrite never reached them (tickwarp did on 2026-11-26): run game ticks too
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done 600
 > execute if block 2200 -61 2200 minecraft:ice run say SQ-MELT-11-pk_lava2
 > execute if block 2200 -61 2200 minecraft:water run say SQ-MELT-11-pk_lava2
 > execute if block 2212 -61 2200 minecraft:ice run say SQ-MELT-11-pk_magma2
@@ -1363,6 +1366,9 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 # rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL was a missed random tick (tickwarp at randomTickSpeed 1000 did not reach the target), so the melt step is `cdevtest randomtick` on the cell box (no player needed, N random ticks per block)
 > cdevtest randomtick 2192 -62 2199 2300 -60 2213 2000
 waitlog \[cdevtest\] verb=randomtick .*done=1 180
+# r1128g judge: slow-tier ice and the icicle have no random tick; the source only schedules their melt tick (100 ticks apart, 5% for the slow tier), and cdevtest randomtick advances no game time, so the 2026-11-28 rewrite never reached them (tickwarp did on 2026-11-26): run game ticks too
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done 600
 > execute if block 2200 -61 2200 minecraft:glass run say SQ-MELT-18-glass
 > execute if block 2212 -61 2200 minecraft:glass_pane[east=true,west=true] run say SQ-MELT-18-pane
 > execute if block 2224 -61 2200 minecraft:grass run say SQ-MELT-18-grass
@@ -1588,6 +1594,9 @@ sleep 3
 # rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL was a missed random tick (tickwarp at randomTickSpeed 1000 did not reach the target), so the melt step is `cdevtest randomtick` on the cell box (no player needed, N random ticks per block)
 > cdevtest randomtick 2192 -62 2199 2300 -60 2213 3000
 waitlog \[cdevtest\] verb=randomtick .*done=1 180
+# r1128g judge: slow-tier ice and the icicle have no random tick; the source only schedules their melt tick (100 ticks apart, 5% for the slow tier), and cdevtest randomtick advances no game time, so the 2026-11-28 rewrite never reached them (tickwarp did on 2026-11-26): run game ticks too
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done 600
 > execute if block 2200 -61 2200 minecraft:ice run say SQ-MELT-20-polished
 > execute if block 2200 -61 2200 minecraft:water run say SQ-MELT-20-polished
 > execute if block 2212 -61 2200 minecraft:ice run say SQ-MELT-20-chiseled

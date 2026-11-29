@@ -1,17 +1,12 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-preflight, keep `Phase` / `ETA` / `Updated` current at every phase boundary, set `State: idle` when done. Other
-sessions read this file for status instead of messaging every session.
-
-Format while running:
-
-```
+preflight, keep `Phase` / `ETA` / `Updated` current at every phase boundary, set `State: running
+Updated: 2026-11-28 22:31
 State: idle
-Updated: 2026-11-28 18:45
 ETA: -
 Phase: done
-Run: r1126q STOPPED 2026-11-28 18:40 (owner wind-down) after R1, rerun r1126qr and R2a; R2b and rerun2 not run (scratch_run_2026-11-26.md 7.3, 8.2)
+Run: r1128gr2 finished 2026-11-28 22:31: 1/1 steps done; qrun.py drive status r1128gr2
 Previous: r1126gp finished 2026-11-26 01:07: SQ-CMP-39, -40, SQ-IP-15, CQ-RPS-14, CQ-CMP-37, -41 PASS (scratch_run_2026-11-24.md 10)
 ```
 

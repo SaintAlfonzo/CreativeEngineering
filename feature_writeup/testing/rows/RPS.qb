@@ -36,6 +36,7 @@
 @commands Boot with `rps only`. `grep -nE "Diet ladder|Raspberry Pie|solapplepie|solcarrot|Mixin apply|Missing or unsupported" logs/latest.log` (RPS-01)
 @pass exactly one `Diet ladder: 44 rungs, 4 slots, 8 pool effects` info line; no `Diet ladder (` warning line (V12 included); no `APPLE PIE SETTINGS RASPBERRY PIE CANNOT WORK WITH` block; no missing-dependency, mixin or injection error; `Done (` reached
 @fails nested jar metadata or version range in `mods.toml` / `ce.forge-bundle.gradle` (P1); default ladder file (P2); a mixin target that needs a mod the standalone set lacks (P4, P6)
+@reviewed 2026-11-28
 @from plan_rp_standalone.md section 6
 bootexpect Diet ladder: 44 rungs, 4 slots, 8 pool effects
 bootreject Diet ladder \(
@@ -636,6 +637,7 @@ shell grep -c "the Fleet-Footed fix is off" logs/latest.log; test "$(grep -c "th
 @commands rps only set; the server's Raspberry Pie copy gets `solraspberrypie/diversity/bad.json` = `{"values": [1, 2]}` (section `@@prep run` `rps_fixture.py table`); boot. The tables load right after `Done (` on a bare server (r1123rp SQ-RPS-01 log), so no player is needed
 @pass one `Diversity table solraspberrypie:bad.json has the wrong shape (...); skipped` error line; then `No usable diversity table ...; Apple Pie's values apply` (the bad file was the only one: foods keep Apple Pie's values); no exception later; the server reaches `Done (`
 @fails `Diversity.use` / `read`
+@reviewed 2026-11-28
 # steps written r1123rp 2026-11-23 (runner-rp): fixture rps_fixture.py table, own section for the @@prep
 bootexpect Done \(
 bootexpect Diversity table solraspberrypie:bad\.json has the wrong shape \(.*\); skipped
@@ -718,6 +720,7 @@ look ForgeCaps: solraspberrypie:diet maxDiversity about 11.97 (bread at the fixt
 @commands Boot with `rps loose` (loose `solapplepie-1.19.2-2.2.0.jar` in `mods/` next to the nested one) (RPS-04)
 @pass server reaches `Done (`; no duplicate-mod crash and no `ModFileDuplicate`/`Duplicate` error; the log names one `solapplepie` mod file; one `Diet ladder:` line
 @fails Jar-in-Jar version range in `ce.forge-bundle.gradle` (P1); Forge picks the higher or loose version: both are 2.2.0, so the nested jar must be skipped without an error
+@reviewed 2026-11-28
 bootexpect Done \(
 bootexpect Diet ladder: 44 rungs, 4 slots, 8 pool effects
 bootreject Duplicate|duplicate mod|ModFileDuplicate|DuplicateModsFoundException|Encountered an unexpected exception
@@ -742,6 +745,7 @@ look srv/mods holds the loose solapplepie-1.19.2-2.2.0.jar beside the Raspberry 
 @commands Boot with `rps only` (vanilla foods only, no `#creativedelight:` tags). `grep -nE "diet_log|solraspberrypie:edible|Parsing error loading recipe" logs/latest.log` (RPS-11)
 @pass `Done (` reached; no `Parsing error loading recipe solraspberrypie:diet_log` and no `Unknown ingredient type` line; no error naming `solraspberrypie:edible`
 @fails `recipe/EdibleIngredient.java` (serializer registered in the recipe serializer `RegisterEvent` in `SolRaspberryPie`); `data/solraspberrypie/recipes/diet_log.json`
+@reviewed 2026-11-28
 bootexpect Done \(
 bootexpect Diet ladder: 44 rungs, 4 slots, 8 pool effects
 bootreject Parsing error loading recipe solraspberrypie:diet_log|Unknown ingredient type|solraspberrypie:edible

@@ -34,7 +34,7 @@ look quark entries 35 (shell line 1); potLike lists flower_box, hanging_flower_p
 @commands `forceload add 290 290 350 310`, wait 5 s, `/pottest all`, wait for `PP-DONE`
 @pass `PASS PP-01` (vanilla pot = map), `PASS PP-02` for the framed and hanging pots; `PP-SUM` lines give per-holder counts close to [flower_pots.md](../flower_pots.md) 1
 @fails PP-01 FAIL naming a plant: a potted block whose plant item differs from the block (record it in POTTED_ITEM in `tools/flower_pot_audit.py`); hanging pot all refused: the probe clicks its north face, try `up` from below; `holder did not place`: the spec's state props (flower box `floor`, AF `facing`)
-@reviewed 2026-11-16
+@reviewed 2026-11-28
 > forceload add 290 290 350 310
 sleep 5
 > pottest all

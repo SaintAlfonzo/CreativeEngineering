@@ -1628,4 +1628,57 @@ look each `verb=tag ... n=` count against the dump count printed by the shell st
 @pass without Creative Delight the fisherman offers Cozy's Ancient Cod and Ancient Salmon trades; in the full pack neither is offered
 @fails trades gone standalone: `CozyCats.onTrades` registered without the Creative Delight check (`CreativeCompat`); trades present in the pack: the check reads the wrong mod id
 @reviewed 2026-11-28
-@draft offers are only rolled when a player opens the trade screen, and `/cdevtest` has no trade verb; the next runner writes the steps (bot interact, or a client row), and the Cozy guide page text (pack text with Creative Delight, Cozy's own without) with it
+@modset cpp_chain compat +cozys-improved-cats-*
+# steps written 2026-11-28 (r1128g): offers roll when the villager's NBT is first read (AbstractVillager.addAdditionalSaveData calls getOffers), so `execute if data` rolls them, no trade screen needed.
+# r1128g judge: the villagers were summoned at y -60 and "suffocated in a wall" within 2 s (group B is a normal world, gotchas: y -60 is the superflat); summoned at y 120 with NoGravity instead.
+# A level 3 fisherman rolls 2 of the level 3 listings; Cozy adds its 2 ancient fish listings there (fishermanLevelForTrade = 3), so 12 villagers miss both with about 0.3^12.
+# The Cozy guide page text half of the old draft is client-side (guide screen) and stays out of this row.
+edit sed -i -E 's/^spawn-animals=.*/spawn-animals=true/; s/^spawn-npcs=.*/spawn-npcs=true/' server.properties
+restart
+> forceload add 0 0 15 15
+> summon minecraft:villager 2 120 2 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon minecraft:villager 3 120 2 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon minecraft:villager 4 120 2 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon minecraft:villager 5 120 2 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon minecraft:villager 6 120 2 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon minecraft:villager 7 120 2 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon minecraft:villager 2 120 4 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon minecraft:villager 3 120 4 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon minecraft:villager 4 120 4 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon minecraft:villager 5 120 4 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon minecraft:villager 6 120 4 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon minecraft:villager 7 120 4 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+sleep 2
+> execute if entity @e[tag=cz45]
+expect Test passed, count: 12
+> execute as @e[tag=cz45] if data entity @s Offers.Recipes[{sell:{id:"cozys-improved-cats:ancient_cod"}}] run tag @s add cz45hit
+> execute as @e[tag=cz45] if data entity @s Offers.Recipes[{sell:{id:"cozys-improved-cats:ancient_salmon"}}] run tag @s add cz45hit
+> execute if entity @e[tag=cz45hit]
+expect Test passed, count: [1-9]
+> data get entity @e[tag=cz45,limit=1] Offers.Recipes
+> kill @e[tag=cz45]
+edit python3 "$INST/tools/scratch_query/qmodset.py" switch "$OUT" pack
+restart 600
+> forceload add 0 0 15 15
+> summon mca:male_villager 2 120 8 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45p"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon mca:male_villager 3 120 8 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45p"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon mca:male_villager 4 120 8 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45p"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon mca:male_villager 5 120 8 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45p"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon mca:male_villager 6 120 8 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45p"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon mca:male_villager 7 120 8 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45p"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon mca:male_villager 2 120 10 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45p"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon mca:male_villager 3 120 10 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45p"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon mca:male_villager 4 120 10 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45p"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon mca:male_villager 5 120 10 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45p"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon mca:male_villager 6 120 10 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Tags:["cz45p"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+> summon mca:male_villager 7 -60 10 {NoAI:1b,PersistenceRequired:1b,Tags:["cz45p"],VillagerData:{profession:"minecraft:fisherman",level:3,type:"minecraft:plains"}}
+sleep 2
+> execute if entity @e[tag=cz45p]
+expect Test passed, count: 12
+> execute as @e[tag=cz45p] if data entity @s Offers.Recipes[{sell:{id:"cozys-improved-cats:ancient_cod"}}] run tag @s add cz45phit
+> execute as @e[tag=cz45p] if data entity @s Offers.Recipes[{sell:{id:"cozys-improved-cats:ancient_salmon"}}] run tag @s add cz45phit
+> execute if entity @e[tag=cz45phit]
+expect Test failed
+> data get entity @e[tag=cz45p,limit=1] Offers.Recipes
+> kill @e[tag=cz45p]
+look the two `data get ... Offers.Recipes` replies: the standalone fisherman lists fish trades; the full-pack one has two level 3 offers and no ancient fish (a vanilla cod or salmon sell at 3 emeralds would mean the listings stayed and only the item merged)

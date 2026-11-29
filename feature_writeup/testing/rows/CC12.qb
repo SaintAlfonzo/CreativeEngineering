@@ -18,6 +18,7 @@
 @commands SQ-CCO-01 on the 1.2.0 jar (`@modset cc_only full`; was `cc_only_srv.sh` full set with the 1.2.0 jar)
 @pass as SQ-CCO-01; also `[swaps] ... capability key(s)` in the list summary line, no error naming `ChatOpen`, `SwapReport` or `SwapCapabilityKeys`; on stop `[swaps] load report: every listed id resolved`
 @fails new mixin SRG names (`m_188230_`, `m_41712_`, `m_91326_`, `m_90893_`, `m_90889_`); a client mixin loaded on the dedicated server
+@reviewed 2026-11-28
 @from batches/r1114cc12/cc12_01.qb
 @modset cc_only full
 bootreject Mixin apply failed|InvalidMixinException|outside the tested range|^(?!.*Error loading class).*(ClassNotFoundException|NoClassDefFoundError)
@@ -38,6 +39,7 @@ look mods: creativecommon-1.2.0 only; swap summary with capability keys; Common 
 @commands SQ-CC-03 on the 1.2.0 jar
 @pass as SQ-CC-03; 0 KubeJS errors from `plantabletags.js`, `smokable_tags.js` with their mods absent
 @fails dict key of an absent mod not skipped in the tag scripts
+@reviewed 2026-11-28
 @from batches/r1114cc12/cc12_02.qb
 @modset cpp_chain compat
 bootexpect Done \(
@@ -53,6 +55,7 @@ look config written; 0 KubeJS errors (server and startup), none from plantableta
 @commands SQ-CC-02 with the 1.2.0 jar in place of `mods/creativecommon-1.1.0.jar` (scratch copy, never the instance's `mods/`)
 @pass as SQ-CC-02; `[swaps] N permanent alias(es)` with N > 0; no `[swaps] unresolved`
 @fails swap list parse (`capabilities` block); alias install before the registry freeze
+@reviewed 2026-11-28
 @from batches/r1114cc12/cc12_03.qb
 bootexpect Done \(
 bootreject Mixin apply failed|InvalidMixinException

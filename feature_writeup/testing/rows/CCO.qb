@@ -156,9 +156,10 @@ sleep 2
 > data get entity @e[tag=cco08o,limit=1] Pos[1]
 > execute in minecraft:the_end run data get entity @e[tag=cco08e,limit=1] Motion[1]
 > data get entity @e[tag=cco08o,limit=1] Motion[1]
-> execute in minecraft:the_end run data get entity @e[tag=cco08e,limit=1] Attributes
-> data get entity @e[tag=cco08o,limit=1] Attributes
-look End zombie Motion[1] is less negative than the overworld one (slower fall; Pos reads are 2 s apart and only show that both are still falling) and carries the Low Gravity Biome modifier on forge:entity_gravity ([I;2020721635,269896998,-1235373740,-1522950634]); the overworld zombie falls at vanilla speed with no modifier
+# r1128g judge: data get Attributes never shows Create Gravity's transient modifier (gotchas.md, r1108cge), so the modifier is read with `attribute ... get` (0.016 = factor -0.8)
+> execute in minecraft:the_end run attribute @e[tag=cco08e,limit=1] forge:entity_gravity get
+> attribute @e[tag=cco08o,limit=1] forge:entity_gravity get
+look the End zombie's forge:entity_gravity reads about 0.016 (the low-gravity modifier, factor -0.8) and its Motion[1] is less negative than the overworld one (slower fall; Pos reads are 2 s apart and only show that both are still falling); the overworld zombie reads 0.08 and falls at vanilla speed
 > kill @e[tag=cco08]
 > difficulty peaceful
 

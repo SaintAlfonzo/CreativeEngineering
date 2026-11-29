@@ -811,7 +811,7 @@ look the ForgeCaps text: the Liquid Diet Log (`drinks`) holds the hot cocoa; the
 @commands `/cdevtest recipes pot_mirror`; `/cdevtest rdetail creativedelight:farmersdelightcooking/pot_mirror/chocolate_apple` and the glazed porkchop; `grep` the KubeJS log for filling_pot_mirrors errors
 @pass about 44 to 46 `pot_mirror` recipes with Create Factory, Create Confectionery and Buzzier Bees loaded (44 counted 2026-11-21: skipped when an item is absent); the chocolate apple recipe makes 2 chocolate apples from 2 apples and 3 bars; no error for create/filling_pot_mirrors.js
 @fails `create/filling_pot_mirrors.js` rows, `NCH.fdCooking` (Item.of count)
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 # written 2026-11-26 (r1126q writer-5): recipe reads; ids are `pot_mirror/<result name>` (`kubejs/data/creativedelight/kubejs/create/filling_pot_mirrors.js`); the live pot craft stays an owner look
 > cdevtest recipes creativedelight:farmersdelightcooking/pot_mirror max=100
 # r1126q2a judge-2a6: the text filter hit the Slice & Dice mirror copies too (92 = 46 x 2): count only the creativedelight ids
@@ -1056,11 +1056,13 @@ look shell output: `non-whole []`; `has` lists 18, 19, 26, 27, 49, 50 (the forme
 @commands Start a world (seeds `ladder.json` and `ladder.json.seeded`); stop; change `defaultconfigs/solraspberrypie/ladder.json` (one threshold); start again; then hand-edit the world copy, change the default once more, start again
 @pass second start: log "Updated <world>/serverconfig/solraspberrypie/ladder.json from defaultconfigs/... (the copy was unedited; old copy saved as ladder.json.<date>.bak)" and the world copy equals the new default; third start: one warning "... was edited or predates edit tracking; kept", the edited copy is unchanged; no log line holds an absolute path or a player name
 @fails `LadderLoader.load` hash check, PR-RP-22 log lines
-@reviewed 2026-11-26
+@reviewed 2026-11-28
 # written 2026-11-26 (r1126q writer-5): the scratch server's defaultconfigs is a copy (scratch_server.sh), so the default edits never touch the instance; the 'one threshold' edit is a change of the file's `_comment` (any content change moves the SHA-1 the loader compares); the hand edit is one appended space (still valid JSON)
 shell L=$(sed -n "s/^level-name=//p" server.properties); W="$L/serverconfig/solraspberrypie"; D=defaultconfigs/solraspberrypie/ladder.json; test -f "$W/ladder.json" && test -f "$W/ladder.json.seeded" && diff -q "$W/ladder.json" "$D" && echo SEEDED
 edit python3 -c 'import json, sys; p = sys.argv[1]; d = json.load(open(p)); d["_comment"] = d.get("_comment", "") + sys.argv[2]; json.dump(d, open(p, "w"), indent=1)' defaultconfigs/solraspberrypie/ladder.json " [RPI92 default A]"
 restart
+# r1128g judge BF-FIX: the Updated line lands ~1 s after 'Done' (world load), so the diff raced the restart; wait for the line first
+waitlog Updated .*ladder\.json from .*defaultconfigs 30
 shell L=$(sed -n "s/^level-name=//p" server.properties); W="$L/serverconfig/solraspberrypie"; D=defaultconfigs/solraspberrypie/ladder.json; diff -q "$W/ladder.json" "$D" && ls "$W" | grep -E "ladder\.json\..*\.bak" && echo UPDATED
 shell L=$(sed -n "s/^level-name=//p" server.properties); W="$L/serverconfig/solraspberrypie"; D=defaultconfigs/solraspberrypie/ladder.json; sha1sum "$W/ladder.json" | cut -d" " -f1 > ../rpi92_before.txt; cat ../rpi92_before.txt
 edit L=$(sed -n "s/^level-name=//p" server.properties); W="$L/serverconfig/solraspberrypie"; D=defaultconfigs/solraspberrypie/ladder.json; python3 -c 'import sys; p = sys.argv[1]; open(p, "a").write(" ")' "$W/ladder.json"

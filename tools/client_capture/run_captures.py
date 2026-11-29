@@ -10,9 +10,11 @@ running the cdevcapture driver -> crop.py -> test_captures/judgement/<run>/ for 
     run_captures.py --resume RUN                          continue a run after the runner itself stopped
     run_captures.py --recrop RUN                          refresh run.json from the specs and re-crop raw/ (no game)
     run_captures.py serve [--game DIR] [--join HOST:PORT] [--ownsrv PID] [--jar PATH]... [--world NAME]
-                          [--drop GLOB]... [--config FILE:SECTION:KEY=VALUE]... [--display real|xvfb]
+                          [--drop GLOB]... [--config FILE:SECTION:KEY=VALUE]... [--display real|xvfb] [--bare]
                                                            --drop: unlink matching jars from GAME/mods; --config: set
-                                                           a toml key in GAME (VALUE is raw toml); both per launch
+                                                           a toml key in GAME (VALUE is raw toml); both per launch;
+                                                           --bare: no pack kubejs/, config/, defaultconfigs/ or
+                                                           resourcepacks/ (reduced-set rows, with --drop)
                                                            start a client whose driver serves the file channel
                                                            GAME/cdev_channel (qrun.py client drives it), then return
     run_captures.py stop [--game DIR]                     ask the serving driver to quit the client
@@ -522,6 +524,8 @@ def flag(a, name):
 
 
 def serve(a):
+	bare = "--bare" in a
+	a = [x for x in a if x != "--bare"]
 	game = os.path.abspath(opt(a, "--game", GAME))
 	join, ownsrv, world = opt(a, "--join"), opt(a, "--ownsrv"), opt(a, "--world", "flat_creative")
 	jars = opts(a, "--jar")
@@ -534,7 +538,9 @@ def serve(a):
 	from chan import Channel
 	chan_dir = os.path.join(game, "cdev_channel")
 	shutil.rmtree(chan_dir, ignore_errors=True)
-	prepare_game(game, jars, world=None if join else world)
+	prepare_game(game, jars, world=None if join else world, fresh_config=bare)
+	if bare:
+		make_bare(game)
 	apply_client_changes(game, drops, configs)
 	w = {"name": world}
 	if join:
@@ -559,6 +565,18 @@ def serve(a):
 		time.sleep(3)
 	sys.exit(f"driver not serving after {BOOT_TIMEOUT_S} s (client pid {pid} left running; stop it with "
 			 f"run_captures.py stop, or kill that pid)")
+
+
+def make_bare(game):
+	"""serve --bare (r1128g): a reduced-set client (a modset's `kubejs = "probes"`, `config = "empty"` policy, as
+    qmodset.py gives a server) loads only jar-shipped content. eval_client.setup copies the pack's kubejs/ (its data/
+    is a datapack naming Terralith and Tectonic worldgen, so a Common-only single-player world fails to validate, and
+    its assets/ lang would hide a jar's missing names), defaultconfigs/ and resourcepacks/ on every launch; here they
+    are emptied again (config/ is emptied by fresh_config). The next launch without --bare copies them back."""
+	for d in ("kubejs", "defaultconfigs", "resourcepacks"):
+		shutil.rmtree(os.path.join(game, d), ignore_errors=True)
+		os.makedirs(os.path.join(game, d))
+	print("bare: kubejs/, config/, defaultconfigs/, resourcepacks/ emptied")
 
 
 def set_display(d):

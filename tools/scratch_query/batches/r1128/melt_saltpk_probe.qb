@@ -1,0 +1,147 @@
+# r1128g salt_pk probe (coordinator relay for the Compat melting session, 2026-11-28): packed ice beside a salt block,
+# a cryosol control, both in the air layer (y -60) and embedded in the superflat ground (y -61), plus packed ice without salt.
+# Group A full pack superflat, as r1128gr s02 (MELT section 3). Run: qrun.py run OUT THIS RES.
+
+## PRB-SALTPK-01 | packed ice and cryosol beside salt: state after randomtick and after tickwarp 600 steps to 6000
+@group A
+> forceload add 2240 2205 2280 2225
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule randomTickSpeed 3
+> fill 2240 -60 2205 2280 -58 2225 minecraft:air
+> setblock 2248 -60 2212 minecraft:packed_ice
+> setblock 2249 -60 2212 salt:salt_block
+> setblock 2248 -59 2212 minecraft:glass
+> setblock 2260 -60 2212 immersive_weathering:cryosol
+> setblock 2261 -60 2212 salt:salt_block
+> setblock 2260 -59 2212 minecraft:glass
+> setblock 2248 -61 2216 minecraft:packed_ice
+> setblock 2249 -61 2216 salt:salt_block
+> setblock 2248 -60 2216 minecraft:glass
+> setblock 2260 -61 2216 immersive_weathering:cryosol
+> setblock 2261 -61 2216 salt:salt_block
+> setblock 2260 -60 2216 minecraft:glass
+> setblock 2270 -60 2212 minecraft:packed_ice
+> setblock 2270 -59 2212 minecraft:glass
+sleep 2
+# read t0
+> cdevtest state 2248 -60 2212
+> cdevtest state 2260 -60 2212
+> cdevtest state 2248 -61 2216
+> cdevtest state 2260 -61 2216
+> cdevtest state 2270 -60 2212
+> cdevtest state 2249 -60 2212
+sleep 1
+> cdevtest randomtick 2240 -62 2205 2280 -59 2225 3000
+waitlog verb=randomtick.*done=1 300
+# read after randomtick
+> cdevtest state 2248 -60 2212
+> cdevtest state 2260 -60 2212
+> cdevtest state 2248 -61 2216
+> cdevtest state 2260 -61 2216
+> cdevtest state 2270 -60 2212
+> cdevtest state 2249 -60 2212
+sleep 1
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 300
+# read after tickwarp 600
+> cdevtest state 2248 -60 2212
+> cdevtest state 2260 -60 2212
+> cdevtest state 2248 -61 2216
+> cdevtest state 2260 -61 2216
+> cdevtest state 2270 -60 2212
+> cdevtest state 2249 -60 2212
+sleep 1
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 300
+# read after tickwarp 1200
+> cdevtest state 2248 -60 2212
+> cdevtest state 2260 -60 2212
+> cdevtest state 2248 -61 2216
+> cdevtest state 2260 -61 2216
+> cdevtest state 2270 -60 2212
+> cdevtest state 2249 -60 2212
+sleep 1
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 300
+# read after tickwarp 1800
+> cdevtest state 2248 -60 2212
+> cdevtest state 2260 -60 2212
+> cdevtest state 2248 -61 2216
+> cdevtest state 2260 -61 2216
+> cdevtest state 2270 -60 2212
+> cdevtest state 2249 -60 2212
+sleep 1
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 300
+# read after tickwarp 2400
+> cdevtest state 2248 -60 2212
+> cdevtest state 2260 -60 2212
+> cdevtest state 2248 -61 2216
+> cdevtest state 2260 -61 2216
+> cdevtest state 2270 -60 2212
+> cdevtest state 2249 -60 2212
+sleep 1
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 300
+# read after tickwarp 3000
+> cdevtest state 2248 -60 2212
+> cdevtest state 2260 -60 2212
+> cdevtest state 2248 -61 2216
+> cdevtest state 2260 -61 2216
+> cdevtest state 2270 -60 2212
+> cdevtest state 2249 -60 2212
+sleep 1
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 300
+# read after tickwarp 3600
+> cdevtest state 2248 -60 2212
+> cdevtest state 2260 -60 2212
+> cdevtest state 2248 -61 2216
+> cdevtest state 2260 -61 2216
+> cdevtest state 2270 -60 2212
+> cdevtest state 2249 -60 2212
+sleep 1
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 300
+# read after tickwarp 4200
+> cdevtest state 2248 -60 2212
+> cdevtest state 2260 -60 2212
+> cdevtest state 2248 -61 2216
+> cdevtest state 2260 -61 2216
+> cdevtest state 2270 -60 2212
+> cdevtest state 2249 -60 2212
+sleep 1
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 300
+# read after tickwarp 4800
+> cdevtest state 2248 -60 2212
+> cdevtest state 2260 -60 2212
+> cdevtest state 2248 -61 2216
+> cdevtest state 2260 -61 2216
+> cdevtest state 2270 -60 2212
+> cdevtest state 2249 -60 2212
+sleep 1
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 300
+# read after tickwarp 5400
+> cdevtest state 2248 -60 2212
+> cdevtest state 2260 -60 2212
+> cdevtest state 2248 -61 2216
+> cdevtest state 2260 -61 2216
+> cdevtest state 2270 -60 2212
+> cdevtest state 2249 -60 2212
+sleep 1
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 300
+# read after tickwarp 6000
+> cdevtest state 2248 -60 2212
+> cdevtest state 2260 -60 2212
+> cdevtest state 2248 -61 2216
+> cdevtest state 2260 -61 2216
+> cdevtest state 2270 -60 2212
+> cdevtest state 2249 -60 2212
+sleep 1
+shell grep -iE "\[melting\]|salt" logs/latest.log | grep -v "Loading\|mod file" | tail -40; true
+look each target state at each read (pk60, pk61 packed_ice -> ice expected per melting.md; cry60, cry61 cryosol -> dirt; pkctl stays packed_ice), plus the [melting] and salt log lines
