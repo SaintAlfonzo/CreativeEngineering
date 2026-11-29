@@ -1,7 +1,7 @@
 # Creative Flesh: plan (2026-11-29)
 
-<!-- generated:status_index begin open_work sha1=3cd5cae00dd3 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 11 open TODO rows (Planned 7, Pinned 4), 0 Complete.
+<!-- generated:status_index begin open_work sha1=acdd46fd6905 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 12 open TODO rows (Planned 7, Pinned 5), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -11,10 +11,11 @@
 | `mod-integration #51` | Planned | S C | Despoil renamed Harvesting (enchantment, effect, sickle): Uncommon, no empty-hand roll, chance per part from a table per mob, vanilla mobs drop fangs, claws, marrow, bone fragments and other parts |
 | `mod-integration #52` | Planned | S C | Flesh Bits merged into Flesh Slice (every source and use); raw meats decompose to 1 slice |
 | `mod-integration #53` | Planned | S C | Sinew merged into Elastic Fibers (every source and use); mobs drop 1 to 3 fibers in its place |
-| `mod-integration #54` | Planned | C | Flesh recolors: Flesh Slice, Living Flesh (eye kept) and Elastic Fibers on the Biomes O' Plenty flesh palettes; Bile Gland pending |
+| `mod-integration #54` | Planned | C | Flesh recolors: Flesh Slice, Living Flesh (eye kept) and Elastic Fibers on the Biomes O' Plenty flesh palettes; Bile Gland keeps its color |
 | `biomes #17` | Pinned |  | BOP webs spawn in infested caves |
 | `mob-and-block-tweaks #2` | Pinned |  | Web blocks in biome tweaks |
 | `mod-integration #50` | Pinned | S C | Biomancy engineering integration when Creative Engineering is installed |
+| `mod-integration #55` | Pinned | S | Change head decomposition: zombie, creeper, player and dragon heads keep their upstream Flesh Slice yields until then |
 | `wild-flowers #1` | Pinned |  | Biomes O' Plenty tweaks: large lily pads, lotus and swamp flowers |
 <!-- generated:status_index end open_work -->
 
@@ -62,6 +63,11 @@ Short names: **CF** Creative Flesh, **FTH** Flesh That Hates, **BOP** Biomes O' 
 | 26 | "give new render showing ingredients next to cooked flesh and other flesh themed items" | clear | [flesh_theme_compare.png](flesh_that_hates/flesh_theme_compare.png) |
 | 27 | "meat gives 1, break down other decompose recipes and yields" | clear | R22; section 8 |
 | 28 | "merge all sinew sources and uses into elastic fibers" | clear (merge), open (count) | R23; section 6.2 |
+| 29 | "mark heads for a future change to decomposition, but keep at flesh slices now" | clear | R25 |
+| 30 | "determine why the sprite sheets are showing a different, straight lined verrsion of the flesh tendons now" | premise, true | Sheet error, no game change: the 2026-11-29 sheets drew `flesh_tendons_strand` (the middle segments); the item icon, as in [flesh_items.png](flesh_that_hates/flesh_items.png), is `flesh_tendons` (the looped tip). Each block also picks one of two variants at random. Sheets regenerated |
+| 31 | "all biomancy behavior not already tweaked waits on analysis in game with the flesh mods" | clear | R26 |
+| 32 | "accept the flesh that hates art 'risk', the license published w/ the jar takes priority" | clear | R27 |
+| 33 | "bile gland remains the same color" | clear | R28 |
 
 ## 2. Owner rulings
 
@@ -91,6 +97,10 @@ Short names: **CF** Creative Flesh, **FTH** Flesh That Hates, **BOP** Biomes O' 
 | R22 | "meat gives 1, break down other decompose recipes and yields" | clear | A raw meat decomposes to at most 1 Flesh Slice; the other yields are reviewed in section 8 | 2026-11-29 | AskUserQuestion 2026-11-29 |
 | R23 | "merge all sinew sources and uses into elastic fibers" | clear | Elastic Fibers replace Sinew everywhere; Sinew is hidden and gets no recolor | 2026-11-29 | chat 2026-11-29 |
 | R24 | Elastic Fibers a mob drops in Sinew's place | open | 1 to 3 | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R25 | "mark heads for a future change to decomposition, but keep at flesh slices now" | clear | Zombie, creeper, player and dragon heads keep their upstream Flesh Slice yields; their change is pinned as `mod-integration #55` | 2026-11-29 | chat 2026-11-29 |
+| R26 | "all biomancy behavior not already tweaked waits on analysis in game" | clear | Behavior without a ruling here stays upstream until the owner has analyzed it in game with the flesh mods | 2026-11-29 | chat 2026-11-29 |
+| R27 | "the license published w/ the jar takes priority" | clear | Flesh That Hates is used under the jar's Academic Free License 3.0; the Flesh Slice recolor ships | 2026-11-29 | chat 2026-11-29 |
+| R28 | "bile gland remains the same color" | clear | The Bile Gland keeps its upstream art | 2026-11-29 | chat 2026-11-29 |
 
 Agent defaults, unconfirmed:
 
@@ -102,7 +112,7 @@ Agent defaults, unconfirmed:
 | A4 | Raw Flesh Slice keeps rotten flesh's Hunger effect (80 %, 30 s); the cooked slice has no effect |
 | A5 | Cooked Flesh Slice is 8 hunger (as Steak); 1 slice cooks to 1 in furnace, smoker and campfire |
 | A6 | The Murmur's Elastic Fibers keep the tendon's count (0 to 2, Looting +1); the whip keeps 2 |
-| A7 | Biomancy villager and trader trades and cat gifts off (report B9, still open) |
+| A7 | Withdrawn 2026-11-29 (R26): trades and cat gifts stay upstream until the in-game analysis; they hand out the merged items |
 | A8 | "Raw meat" for R22: beef, porkchop, chicken, mutton, rabbit, cod, salmon, tropical fish, pufferfish, rotten flesh, and Alex's Mobs kangaroo meat, moose ribs, raw catfish, blobfish, maggot (stays 0 to 1) |
 | A9 | Flesh Slice takes Flesh Bits' Primordial Cradle tribute values and does not join `#biomancy:raw_meats`; Elastic Fibers keep their own tribute values (Sinew's are dropped) |
 | A10 | The Sinew decomposer recipe is removed, with its 1 to 2 slices |
@@ -142,7 +152,7 @@ recipes ([plan_flesh_recipes.md](plan_flesh_recipes.md)), the Heap's Ancient Rem
 | Flesh Slice | [recolors/flesh_slice.png](flesh_that_hates/recolors/flesh_slice.png) | BOP Flesh, even |
 | Living Flesh | [recolors/living_flesh.png](flesh_that_hates/recolors/living_flesh.png) | BOP Flesh, even, eye pixels kept |
 | Elastic Fibers | [recolors/elastic_fibers.png](flesh_that_hates/recolors/elastic_fibers.png) | BOP Porous Flesh, even |
-| Bile Gland | pending (section 6.3) | candidates in [flesh_recolor_candidates.png](flesh_that_hates/flesh_recolor_candidates.png); both lose the green |
+| Bile Gland | upstream art (R28) | none |
 
 Made with `textureswapper/palette_swap.py`; commands in [texture_sources/sources.csv](texture_sources/sources.csv). When
 Creative Flesh copies them into its assets (under the upstream item ids), those paths get their own rows. Cooked Flesh
@@ -188,7 +198,7 @@ Ruled merges only; anything else waits for the owner to read the behavior breakd
 | 30 Decomposer sources | Flesh Slice, yields per section 8 |
 | 36 Bio-Forge recipes and the Malignant Flesh craft | Same counts in Flesh Slices |
 | Primordial Cradle tribute | On Flesh Slice (A9) |
-| Cat gift, butcher sale | Off with trades and gifts (A7) |
+| Cat gift, butcher sale | Hand out Flesh Slices; whether they stay waits on R26 |
 | 1 to 6 dropped when a Volatile Gland kills its eater | Flesh Slices |
 
 `biomancy:flesh_bits` is hidden. Bio-Forge costs now compete with food: a raw meat gives 1 slice instead of 2 to 6, so
@@ -202,11 +212,11 @@ mob drops and cut Flesh blocks are the bulk supply.
 | FTH loot cells | Elastic Fibers (section 5) |
 | Decomposer: 4 to 8 fibers and 1 to 2 Flesh Bits | Recipe removed (A10) |
 | Primordial Cradle tribute | Fibers keep their own (A9) |
-| Butcher buys 4 for 1 emerald | Off (A7) |
+| Butcher buys 4 for 1 emerald | Takes Elastic Fibers; whether it stays waits on R26 |
 
 `biomancy:mob_sinew` is hidden. Elastic Fibers also come from 30 other Decomposer inputs and the Murmur (R4).
 
-### 6.3 Bile Gland (undecided)
+### 6.3 Bile Gland (unchanged, R28)
 
 | | Today |
 |---|---|
@@ -214,12 +224,12 @@ mob drops and cut Flesh blocks are the bulk supply.
 | Decomposer | 4 to 6 Bile, 2 to 3 Flesh Slices, 1 to 3 Elastic Fibers |
 | Crafting | 1 in the Decomposer's own recipe |
 | Cradle | Tribute: less disease, much less hostile |
-| Trade | Butcher buys 2 for 1 emerald (off, A7) |
+| Trade | Butcher buys 2 for 1 emerald (R26) |
 | Other | Edible ([biomancy_behavior.md](flesh_that_hates/biomancy_behavior.md), food items) |
 
 Bile has 20 Decomposer sources; it feeds 4 Bio-Lab and 4 Bio-Forge recipes and a cleric trade.
 
-### 6.4 Other overlaps (open)
+### 6.4 Other overlaps (wait on the in-game analysis, R26)
 
 | Biomancy | Pack twin | Question |
 |---|---|---|
@@ -227,7 +237,7 @@ Bile has 20 Decomposer sources; it feeds 4 Bio-Lab and 4 Bio-Forge recipes and a
 | Biotic Matter | compost items | Pack compost groups |
 | Toxin Extract, Withering Ooze | pack potion ingredients | Pack potion mixers or leave |
 | Bile, Nutrients, Nutrient Paste | none | Fluids for the engineering integration (R8) |
-| Volatile Gland | Gunpowder | A crafting route (the trade is off) or none |
+| Volatile Gland | Gunpowder | A crafting route besides the trade, or none |
 
 ## 7. Harvesting
 
@@ -266,7 +276,7 @@ output, with nutrient cost and time. Edit `flesh_slice_planned` or any output ce
 | Group | Inputs | Flesh Slices |
 |---|---:|---|
 | Raw meats (A8) | 15 | 1 (maggot 0 to 1), other outputs unchanged (R22) |
-| Other slice sources | 15 | upstream counts until reviewed (table below); Sinew's recipe removed (A10) |
+| Other slice sources | 15 | upstream counts (table below); the 4 heads are marked for a later change (R25, `future_change` column); Sinew's recipe removed (A10) |
 | No slices | 153 | none |
 
 | Input | Flesh Slices (upstream) | Other outputs |
@@ -303,11 +313,15 @@ output, with nutrient cost and time. Edit `flesh_slice_planned` or any output ce
 | Hormone Secretion, Volatile Fluid | 2 each |
 | Sugar | 1 |
 
-## 9. Biomancy behavior: what to decide before more merging
+## 9. Biomancy behavior: analyze in game (R26)
 
-From [biomancy_behavior.md](flesh_that_hates/biomancy_behavior.md) (read from code, not run in game):
+Nothing below changes until the owner has seen it in game. From
+[biomancy_behavior.md](flesh_that_hates/biomancy_behavior.md) (read from code, not run in game). Use a throwaway world in
+the `CEPortTesting` instance (plan_flesh_that_hates.md section 10): it has unedited Flesh That Hates and Biomancy, BOP
+and Creative Worldgen. Veins, blooms and acid spread there. It lacks `nerb` (needed to see B-b as in the pack), Alex's
+Mobs and Architects Palette.
 
-| # | Behavior | Decision needed |
+| # | Behavior to look at | Decision afterwards |
 |---|---|---|
 | B-a | A placed Primordial Cradle denies natural, chunk generation, patrol and event spawns for all mobs around it, whatever the primal energy config | Keep, limit to the Heap, or remove |
 | B-b | `nerb` is installed, so Biomancy ignores its recipe progression setting; without it unlocks would need advancements, which the pack drops | Check the Bio-Forge in the eval |
@@ -316,7 +330,7 @@ From [biomancy_behavior.md](flesh_that_hates/biomancy_behavior.md) (read from co
 | B-e | Bloomberry gives a random potion from every registered potion, modded ones included | Keep, limit or remove |
 | B-f | Any mod food is machine fuel and Digester input | Keep or restrict |
 | B-g | Acid: orifices make new source blocks without limit; Corrosive ignores hurt immunity and milk | Report B8 |
-| B-h | Despoil, trades, cat gifts, veins, blooms, blob deaths | Despoil ruled (section 7); the rest is report B4, B5, B7, B9 |
+| B-h | Trades, cat gifts, veins, blooms, blob deaths | Report B4, B5, B7, B9 (Despoil already ruled, section 7) |
 | B-i | Upstream bugs (vein charge, Decomposer re-roll, projectile spread, cradle blob attributes) | Fix list (scope rule: upstream bugs are fixed) |
 
 ## 10. BOP extras in Creative Worldgen (pinned, R11)
@@ -334,14 +348,15 @@ Each extra is an addition to the Heap allowlist that does not depend on CF.
 
 | Mod | In the jar | Project page | Ship it inside our jar? |
 |---|---|---|---|
-| Flesh That Hates 1.0.1 (Zcoper) | `mods.toml`: Academic Free License 3.0; no license file | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/scp-610-flesh-that-hates): All Rights Reserved; "You are all allowed to use this mod in your modpacks!"; porting needs permission | Not without the author's OK. AFL 3.0 allows distribution with notices, source and a reasonable effort at recipient assent, but the page contradicts it, and [CurseForge moderation](https://support.curseforge.com/support/solutions/articles/9000197279-moderation-policies) needs a license or permission |
+| Flesh That Hates 1.0.1 (Zcoper) | `mods.toml`: Academic Free License 3.0; no license file | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/scp-610-flesh-that-hates): All Rights Reserved; "You are all allowed to use this mod in your modpacks!"; porting needs permission | License allows it: AFL 3.0 (it takes priority, R27) permits distribution with notices, source and a reasonable effort at recipient assent. Not nested (R1). [CurseForge moderation](https://support.curseforge.com/support/solutions/articles/9000197279-moderation-policies) could still go by the page |
 | Biomancy 2 2.3.2.0 (Elenterius) | `LICENSE.txt`: code MIT, art, models and sound CC BY-NC 4.0; `mods.toml`: "MIT & CC-BY-NC-4.0" | [Modrinth](https://modrinth.com/mod/biomancy) lists MIT only | Allowed unmodified with credit and non-commercially; project reward earnings could count as commercial |
 
 R1 (dependencies) needs neither permission. Project page: credit both, plus the SCP Wiki (CC BY-SA 3.0) for the
 SCP-610 theme. AFL 3.0 is not GPL-compatible: CF's own code stays a separate jar that patches FTH at runtime, and no
 FTH code is copied into it. The recolors (section 4.1) change one FTH item texture and two Biomancy textures: CF ships
-them as modified art under their source licenses, with credit. For the FTH slice this relies on AFL 3.0 against the
-project page's All Rights Reserved: ask the author, or ship that one only in the pack's resources, owner's call.
+them as modified art under their source licenses, with credit. R27: the license published with the
+jar takes priority, so the FTH slice recolor ships under AFL 3.0, keeping its notices, stating that the art was modified
+and pointing to the source. R1 (neither jar nested) is unchanged.
 
 ## 12. Development plan
 
@@ -350,20 +365,22 @@ does not start before its gate.
 
 | Phase | Work | Rows | Gate (owner) | Needs | Done when | Tests |
 |---|---|---|---|---|---|---|
-| D0 | Reviews: loot table (5), harvest matrix (7), decomposer yields (8), Bile Gland (6.3), behavior decisions (9) | none | owner edits and answers | this plan | rulings recorded | none |
+| D0 | Reviews: loot table (5), harvest matrix (7), decomposer yields (8) | none | owner edits and answers | this plan | rulings recorded | none |
 | D1 | CF mod: `creativeflesh`, dependencies, Heap and flesh recipes gated behind it, BOP allowlist split | `#47` | none (R1, A1 to A3) | none | server and client boot with and without CF | FTH-54, -55 |
 | D2 | FTH removals: blocks, Bulwark, Spawner, effects, griefing, growth; names; upstream bugs | `#38` | none (FTH plan R1 to R17) | D1 | registry and lang clean | FTH-32 to -34, -38 |
-| D3 | Items: slices, slicing, food values, recolors, Flesh Bits and Sinew merges, tendon swap, meat yields | `#48`, `#49`, `#52` to `#54` | Bile Gland recolor may follow | D2 | JEI shows no Flesh Bits, Sinew or Elastic Tendon | FTH-56 to -58, -60 to -62 |
+| D3 | Items: slices, slicing, food values, recolors, Flesh Bits and Sinew merges, tendon swap, meat yields | `#48`, `#49`, `#52` to `#54` | none | D2 | JEI shows no Flesh Bits, Sinew or Elastic Tendon | FTH-56 to -58, -60 to -62 |
 | D4 | Harvesting: rename, rarity, loot modifier, per-mob tables, vanilla matrix | `#51` | D0 matrix | D1, D3 (item ids) | drops match the matrix | FTH-63, -64 |
 | D5 | Flesh mob type, Smite, fire, hazard AI, FTH loot tables, Entrails | `#39` | D0 loot table | D2, D4 | each mob drops its table | FTH-27 to -31, -50 to -53, -59 |
 | D6 | Conversions in the Heap | `#40` | none | D5 | FTH plan section 4 | FTH-35 to -37 |
 | D7 | Incubators: claims, lifeforce, spawning, buffs, promotion | `#41` | FTH plan numbers (A4 there) | D6 | FTH plan section 5 | FTH-39 to -46 |
-| D8 | Biomancy containment: spread, cradle, acid, serums, trades, hidden items, bugs | `#30` | D0 behavior decisions, report B2 to B8, B10 | D1 | no spread outside the rules | FTH-18 to -25, redrafted |
+| E1 | In-game analysis of Biomancy with the flesh mods (section 9); can run at any time | `#30` | owner plays | eval instance | a ruling or "keep" for B-a to B-i | none |
+| D8 | Biomancy containment: spread, cradle, acid, serums, trades, hidden items, bugs | `#30` | E1 rulings, report B2 to B11 | D1, E1 | no spread outside the rules | FTH-18 to -25, redrafted |
 | D9 | Biomancy in the Heap: features and spawns | `#30` | D8 | D8 | features in the Heap only | redrafted |
 | D10 | Natural flesh spawns | `#42` | owner designs the pool | D7 | FTH plan R5 | FTH-47 |
 | D11 | Eval and tuning: slice economy, drop rates, incubator numbers | none | owner plays | D7 | owner accepts | none |
 | D12 | Release: project pages, credits, changelog, modlist rows | none | D11 | all | staged | none |
 | pinned | Biomancy engineering integration; Biomancy crafting tree balance | `#50` | owner unpins | D8 | | |
+| pinned | Head decomposition change (R25) | `#55` | owner unpins | D3 | | |
 | pinned | BOP expansion (Creative Worldgen) | `biomes #17`, `wild-flowers #1`, `mob-and-block-tweaks #2` | owner unpins | none | | |
 
 Rows are `mod-integration` unless named. Order within D3 and D4 matters: the merged ids must exist before any table
@@ -413,3 +430,4 @@ FTH-48 and FTH-49 of the FTH plan are replaced by FTH-59 and FTH-58.
   generated; licenses checked. Nothing built.
 - 2026-11-29 (second round): items 16 to 28, rulings R11 to R24, defaults A8 to A12; BOP extras pinned; Biomancy
   behavior breakdown, loot overview, recolors, harvest matrix, decomposer yields; development plan. Nothing built.
+- 2026-11-29 (third round): rulings R25 to R28; A7 withdrawn; tendon sprite corrected on the sheets.

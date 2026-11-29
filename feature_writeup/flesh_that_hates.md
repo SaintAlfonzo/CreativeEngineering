@@ -542,6 +542,9 @@ potions, item physics, stack sizes) is a later phase (B11).
 
 ### 10.6 Decisions for the owner
 
+2026-11-29: these wait on in-game analysis ([plan_creative_flesh.md](plan_creative_flesh.md) R26); the defaults column
+does not apply until then. Despoil is ruled in that plan.
+
 | # | Question | Recommendation | Default if not answered |
 |---|---|---|---|
 | B1 | Biomancy in the pack at all, given its crafting tree (machines, 351 recipes) is global by nature? | Yes: Heap world content now, crafting later | Yes |

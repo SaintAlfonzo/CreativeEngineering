@@ -1,184 +1,184 @@
-group,input,flesh_bits_upstream,flesh_slice_planned,gem_fragments,organic_matter,elastic_fibers,bio_lumens,exotic_dust,bile,bone_fragments,mineral_fragment,tough_fibers,stone_powder,skeleton_skull,regenerative_fluid,hormone_secretion,toxin_extract,volatile_fluid,sugar,withering_ooze,nutrients_cost,ticks
-meat,alexsmobs:blobfish,2 to 4,1,,,1 to 2,,,2 to 4,1 to 2,,,,,,,,,,,1,222
-meat,alexsmobs:kangaroo_meat,2 to 4,1,,,1 to 2,,,,0 to 2,,,,,,,,,,,1,142
-meat,alexsmobs:maggot,0 to 1,0 to 1,,,,,,,,,,,,,,,,,,1,18
-meat,alexsmobs:moose_ribs,2 to 4,1,,,1 to 2,,,,2 to 5,,,,,,,,,,,1,217
-meat,alexsmobs:raw_catfish,2 to 4,1,,,1 to 2,,,,1 to 2,,,,,,,,,,,1,142
-meat,minecraft:beef,3 to 6,1,,,,,,,,,,,,,,,,,,1,108
-meat,minecraft:chicken,3 to 4,1,,,2 to 3,,,,2 to 4,,,,,,,,,,,1,202
-meat,minecraft:cod,2 to 4,1,,,1 to 2,,,,1 to 2,,,,,,,,,,,1,142
-meat,minecraft:mutton,2 to 4,1,,,1 to 2,,,,2 to 3,,,,,,,,,,,1,167
-meat,minecraft:porkchop,3 to 5,1,,,1 to 2,,,,2 to 3,,,,,,,,,,,1,185
-meat,minecraft:pufferfish,2 to 4,1,,,1 to 2,,,,1 to 2,,,,,,,1 to 3,,,,1,202
-meat,minecraft:rabbit,3 to 6,1,,,1 to 3,,,,2 to 3,,,,,,,,,,,1,213
-meat,minecraft:rotten_flesh,1 to 3,1,,,0 to 1,,,,,,,,,,,,,,,1,64
-meat,minecraft:salmon,2 to 4,1,,,1 to 2,,,,1 to 2,,,,,,,,,,,1,142
-meat,minecraft:tropical_fish,2 to 4,1,,,1 to 2,,,,1 to 2,,,,,,,,,,,1,142
-gives slices,alexsmobs:lost_tentacle,3 to 5,3 to 5,,,8 to 15,,,,,,,,,,,,,,,1,240
-gives slices,alexsmobs:raccoon_tail,2 to 3,2 to 3,,,1 to 3,,,,,2 to 4,,,,,,,,,,1,244
-gives slices,biomancy:living_flesh,3 to 6,3 to 6,,,,,0 to 2,,,,,,,,,,,,,1,208
-gives slices,biomancy:mob_gland,2 to 3,2 to 3,,,1 to 3,,,4 to 6,,,,,,,,,,,,1,204
-gives slices,biomancy:mob_sinew,1 to 2,recipe removed,,,4 to 8,,,,,,,,,,,,,,,1,116
-gives slices,biomancy:toxin_gland,2 to 3,2 to 3,,,1 to 3,,,,,,,,,,,2 to 5,,,,1,184
-gives slices,biomancy:volatile_gland,2 to 3,2 to 3,,,1 to 3,,,,,,,,,,,,2 to 5,,,1,209
-gives slices,biomesoplenty:flesh_tendons,1 to 2,1 to 2,,,4 to 8,,,,,,,,,,,,,,,1,116
-gives slices,minecraft:creeper_head,19 to 32,19 to 32,,,5 to 9,,,,,,,,1,,,,,,,1,686
-gives slices,minecraft:dragon_head,50,50,,,,,50,,50,20,25,,,,,,,,,6,6200
-gives slices,minecraft:fermented_spider_eye,1,1,,,1 to 2,,,,,,,,,,,,,,,1,38
-gives slices,minecraft:player_head,19 to 32,19 to 32,,,5 to 9,,,,,,,,1,,,,,,,1,686
-gives slices,minecraft:rabbit_foot,2 to 3,2 to 3,,,3 to 5,,,,1 to 2,,,,,,,,,,,1,154
-gives slices,minecraft:spider_eye,1,1,,,1 to 2,,,0 to 1,,,,,,,,,,,,1,58
-gives slices,minecraft:zombie_head,14 to 24,14 to 24,,,5 to 9,,,,,,,,1,,,,,,,1,542
-no slices,#forge:bones,,,,,,,,,3 to 6,,,,,,,,,,,1,150
-no slices,#forge:eggs,,,,0 to 2,,,,,,1,,,,,,,,,,1,80
-no slices,#forge:feathers,,,,,,,,,,0 to 1,1 to 2,,,,,,,,,1,100
-no slices,#forge:leather,,,,,,,,,,,1 to 4,,,,,,,,,1,120
-no slices,#forge:seeds,,,,1 to 2,,,,,,,,,,,,,,,,1,40
-no slices,#forge:string,,,,,,,,,,-1 to 1,,,,,,,,,,1,40
-no slices,alexsmobs:blood_sac,,,,,1 to 3,,,4 to 6,,,,,,,,,,,,1,150
-no slices,alexsmobs:bone_serpent_tooth,,,,,,,,,4 to 6,2 to 4,,,,,,,,,,1,310
-no slices,alexsmobs:cachalot_whale_tooth,,,,,,,,,4 to 6,2 to 4,,,,,,,,,,1,310
-no slices,alexsmobs:centipede_leg,,,,,,,,,,6 to 10,4 to 7,,,,,,,,,1,610
-no slices,alexsmobs:crocodile_scute,,,,,,,,,,1 to 3,3 to 5,,,,,,,,,1,270
-no slices,alexsmobs:dropbear_claw,,,,,,,,,,3 to 5,4 to 6,,,,,,,,,1,380
-no slices,alexsmobs:emu_feather,,,,,,,,,,0 to 1,1 to 2,,,,,,,,,1,100
-no slices,alexsmobs:fish_bones,,,,,,,,,2 to 5,,,,,,,,,,,1,125
-no slices,alexsmobs:froststalker_horn,,,,,,,,,,3 to 5,4 to 6,,,,,,,,,1,380
-no slices,alexsmobs:gazelle_horn,,,,,,,,,,3 to 5,4 to 6,,,,,,,,,1,380
-no slices,alexsmobs:hemolymph_sac,,,,,1 to 3,2 to 4,,4 to 6,,,,,,,,,,,,1,238
-no slices,alexsmobs:kangaroo_hide,,,,,,,,,,,1 to 2,,,,,,,,,1,60
-no slices,alexsmobs:komodo_spit,,,,,,,,1 to 2,,,,,,,,0 to 1,,,,1,60
-no slices,alexsmobs:moose_antler,,,,,,,,,,3 to 5,4 to 6,,,,,,,,,1,380
-no slices,alexsmobs:rattlesnake_rattle,,,,,,,,,,1 to 3,2 to 3,,,,,2 to 5,,,,1,310
-no slices,alexsmobs:roadrunner_feather,,,,,,,,,,0 to 1,1 to 2,,,,,,,,,1,100
-no slices,alexsmobs:shark_tooth,,,,,,,,,2 to 4,1 to 2,,,,,,,,,,1,180
-no slices,alexsmobs:shed_snake_skin,,,,,,,,,,,0 to 2,,,,,,,,,1,60
-no slices,alexsmobs:spiked_scute,,,,,,,,,,1 to 3,3 to 5,,,,,,,,,1,270
-no slices,alexsmobs:void_worm_eye,,,,,4 to 7,,40 to 50,5 to 10,,6 to 10,,,,,,,,,,3,3170
-no slices,alexsmobs:void_worm_mandible,,,,,,,20 to 25,,,6 to 10,4 to 7,,,,,,,,,2,1860
-no slices,biomancy:bloomberry,,,,0 to 1,,0 to 2,0 to 3,1 to 2,,,,,,,,,,,,1,254
-no slices,biomancy:bloomlight,,,,2 to 3,,5 to 9,0 to 4,1 to 2,,,,,,,,,,,,1,498
-no slices,biomancy:mob_claw,,,,,,,,,,3 to 5,4 to 6,,,,,,,,,1,380
-no slices,biomancy:mob_fang,,,,,,,,,4 to 6,2 to 4,,,,,,,,,,1,310
-no slices,biomancy:mob_marrow,,,,,,,,,2 to 4,1 to 2,,,,,2 to 5,,,,,1,280
-no slices,biomancy:withered_mob_marrow,,,,,,,,,2 to 4,,,,,,,,,,3 to 5,1,225
-no slices,minecraft:amethyst_shard,,,3 to 5,,,,,,,,,,,,,,,,,1,250
-no slices,minecraft:apple,,,,1 to 2,,,,,,,,,,,,,,,,1,40
-no slices,minecraft:baked_potato,,,,2 to 5,,,,,,,,,,,,,,,,1,100
-no slices,minecraft:bamboo,,,,1 to 2,,,,,,,,,,,,,,,,1,40
-no slices,minecraft:beetroot,,,,2 to 4,,,,,,,,,,,,,,,,1,80
-no slices,minecraft:blaze_powder,,,,,,1 to 2,1,,,,,,,,,,,,,1,94
-no slices,minecraft:blaze_rod,,,,,,2 to 4,2,,,,,,,,,,,,,1,188
-no slices,minecraft:bone_meal,,,,,,,,,1 to 2,,,,,,,,,,,1,50
-no slices,minecraft:brain_coral,,,,1,,,,,,,,,,,,,,,,1,20
-no slices,minecraft:brain_coral_fan,,,,1,,,,,,,,,,,,,,,,1,20
-no slices,minecraft:brown_mushroom,,,,1 to 2,,,,,,,,,,,,,,,,1,40
-no slices,minecraft:bubble_coral,,,,1,,,,,,,,,,,,,,,,1,20
-no slices,minecraft:bubble_coral_fan,,,,1,,,,,,,,,,,,,,,,1,20
-no slices,minecraft:cake,,,,10 to 18,,,,,,,,,,,,,,,,1,360
-no slices,minecraft:carrot,,,,1 to 2,,,,,,,,,,,,,,,,1,40
-no slices,minecraft:chorus_flower,,,,2 to 5,,,2 to 4,,,3 to 5,,,,,,,,,,1,500
-no slices,minecraft:chorus_fruit,,,,1,,,1 to 2,0 to 1,,1 to 3,,,,,,,,,,1,260
-no slices,minecraft:clay,,,,,,,,,,1 to 2,,1 to 2,,,,,,,,1,140
-no slices,minecraft:clay_ball,,,,,,,,,,0 to 1,,1 to 2,,,,,,,,1,100
-no slices,minecraft:coarse_dirt,,,,0 to 1,,,,,,,,1,,,,,,,,1,50
-no slices,minecraft:cocoa_beans,,,,2 to 4,,,,,,,,,,,,,,,,1,80
-no slices,minecraft:cookie,,,,2 to 4,,,,,,,,,,,,,,,,1,80
-no slices,minecraft:copper_ingot,,,,,,,,,,5 to 9,,,,,,,,,,1,360
-no slices,minecraft:crimson_fungus,,,,1 to 2,,,0 to 1,,,,,,,,,,,,,1,90
-no slices,minecraft:crimson_roots,,,,1 to 2,,,0 to 1,,,,,,,,,,,,,1,90
-no slices,minecraft:dead_brain_coral,,,,,,,,,,,,1,,,,,,,,1,30
-no slices,minecraft:dead_brain_coral_fan,,,,,,,,,,,,1,,,,,,,,1,30
-no slices,minecraft:dead_bubble_coral,,,,,,,,,,,,1,,,,,,,,1,30
-no slices,minecraft:dead_bubble_coral_fan,,,,,,,,,,,,1,,,,,,,,1,30
-no slices,minecraft:dead_fire_coral,,,,,,,,,,,,1,,,,,,,,1,30
-no slices,minecraft:dead_fire_coral_fan,,,,,,,,,,,,1,,,,,,,,1,30
-no slices,minecraft:dead_horn_coral,,,,,,,,,,,,1,,,,,,,,1,30
-no slices,minecraft:dead_horn_coral_fan,,,,,,,,,,,,1,,,,,,,,1,30
-no slices,minecraft:dead_tube_coral,,,,,,,,,,,,1,,,,,,,,1,30
-no slices,minecraft:dead_tube_coral_fan,,,,,,,,,,,,1,,,,,,,,1,30
-no slices,minecraft:diamond,,,4 to 8,,,,,,,,,,,,,,,,,1,400
-no slices,minecraft:dirt,,,,0 to 1,,,,,,,,0 to 1,,,,,,,,1,50
-no slices,minecraft:dragon_egg,,,,,,6 to 10,97 to 128,,,17 to 23,,,,,,,,,,7,7540
-no slices,minecraft:dried_kelp,,,,-2 to 2,,,,,,,,,,,,,,,,1,40
-no slices,minecraft:dried_kelp_block,,,,1 to 3,,,,,,,,,,,,,,,,1,60
-no slices,minecraft:echo_shard,,,,,,,8 to 12,,,,,,,,,,,,,1,600
-no slices,minecraft:emerald,,,5 to 9,,,,,,,,,,,,,,,,,1,450
-no slices,minecraft:enchanted_golden_apple,,,,,,,6 to 10,,,43 to 72,,,,12 to 20,,,,,,4,4080
-no slices,minecraft:ender_eye,,,,,,,5 to 6,,,,,,,,,,,,,1,300
-no slices,minecraft:ender_pearl,,,,,,,2 to 3,,,,,,,,,,,,,1,150
-no slices,minecraft:fire_coral,,,,1,,,,,,,,,,,,,,,,1,20
-no slices,minecraft:fire_coral_fan,,,,1,,,,,,,,,,,,,,,,1,20
-no slices,minecraft:flint,,,,,,,,,,0 to 1,,1,,,,,,,,1,70
-no slices,minecraft:frogspawn,,,,,,,,0 to 1,,,,,,,,,,,,1,20
-no slices,minecraft:ghast_tear,,,,,,,1 to 2,1 to 2,,,,,,,1 to 2,,,,,1,180
-no slices,minecraft:glistering_melon_slice,,,,2,,,,,,3 to 6,,,,,,,,,,1,280
-no slices,minecraft:glow_berries,,,,-1 to 1,,0 to 1,,,,,,,,,,,,,,1,42
-no slices,minecraft:glow_ink_sac,,,,,1 to 2,3 to 5,,,,,,,,,,,,,,1,130
-no slices,minecraft:glow_lichen,,,,0 to 1,,1 to 2,,,,,,,,,,,,,,1,64
-no slices,minecraft:glowstone,,,,,,-4 to 4,1 to 4,,,,,2 to 4,,,,,,,,1,408
-no slices,minecraft:glowstone_dust,,,,,,-1 to 1,0 to 1,,,,,1,,,,,,,,1,102
-no slices,minecraft:goat_horn,,,,,,,,,,5 to 7,6 to 8,,,,,,,,,1,520
-no slices,minecraft:gold_ingot,,,,,,,,,,5 to 9,,,,,,,,,,1,360
-no slices,minecraft:gold_nugget,,,,,,,,,,0 to 1,,,,,,,,,,1,40
-no slices,minecraft:golden_apple,,,,4 to 6,,,,,,37 to 63,,,,4 to 8,,,,,,3,2920
-no slices,minecraft:golden_carrot,,,,2 to 4,,,,,,4 to 8,,,,0 to 1,,,,,,1,435
-no slices,minecraft:grass_block,,,,1,,,,,,,,0 to 1,,,,,,,,1,50
-no slices,minecraft:gravel,,,,,,,,,,,,3 to 6,,,,,,,,1,180
-no slices,minecraft:heart_of_the_sea,,,8,,,,15,,,5,,,,,,,,,,2,1350
-no slices,minecraft:horn_coral,,,,1,,,,,,,,,,,,,,,,1,20
-no slices,minecraft:horn_coral_fan,,,,1,,,,,,,,,,,,,,,,1,20
-no slices,minecraft:ink_sac,,,,,1 to 2,,,1 to 2,,,,,,,,,,,,1,60
-no slices,minecraft:iron_ingot,,,,,,,,,,5 to 9,,,,,,,,,,1,360
-no slices,minecraft:iron_nugget,,,,,,,,,,0 to 1,,,,,,,,,,1,40
-no slices,minecraft:kelp,,,,1 to 2,,,,,,,,,,,,,,,,1,40
-no slices,minecraft:lapis_lazuli,,,0 to 1,,,,0 to 1,,,,,,,,,,,,,1,100
-no slices,minecraft:lily_of_the_valley,,,,1 to 2,,,,,,,,,,,,0 to 1,,,,1,60
-no slices,minecraft:magma_cream,,,,,,1 to 3,,1 to 3,,,,,,,,,0 to 1,,,1,151
-no slices,minecraft:melon_slice,,,,2 to 4,,,,,,,,,,,,,,,,1,80
-no slices,minecraft:nautilus_shell,,,,,,,,,,6 to 10,4 to 7,,,,,,,,,1,610
-no slices,minecraft:nether_sprouts,,,,1 to 2,,,,,,,,,,,,,,,,1,40
-no slices,minecraft:nether_star,,,20,,,25,50,,,,,,,,,,,,,4,4050
-no slices,minecraft:nether_wart,,,,1 to 2,,,0 to 1,,,,,,,,,,,,,1,90
-no slices,minecraft:netherite_ingot,,,,,,,,,,43 to 72,,,,,,,,,,3,2880
-no slices,minecraft:netherite_scrap,,,,,,,,,,5 to 9,,,,,,,,,,1,360
-no slices,minecraft:ochre_froglight,,,,,,5 to 9,,2 to 3,,,,,,,,,,,,1,258
-no slices,minecraft:pearlescent_froglight,,,,,,5 to 9,,2 to 3,,,,,,,,,,,,1,258
-no slices,minecraft:phantom_membrane,,,,,,,1 to 3,,,1 to 2,4 to 7,,,,,,,,,1,440
-no slices,minecraft:podzol,,,,1,,,,,,,,0 to 1,,,,,,,,1,50
-no slices,minecraft:pointed_dripstone,,,,,,,,,,1 to 2,,1 to 2,,,,,,,,1,140
-no slices,minecraft:poisonous_potato,,,,1 to 3,,,,,,,,,,,,2 to 4,,,,1,140
-no slices,minecraft:popped_chorus_fruit,,,,1,,,1 to 2,0 to 1,,1 to 2,,,,,,,,,,1,220
-no slices,minecraft:potato,,,,1 to 2,,,,,,,,,,,,,,,,1,40
-no slices,minecraft:prismarine_crystals,,,1 to 3,,,0 to 1,,,,0 to 1,,,,,,,,,,1,212
-no slices,minecraft:prismarine_shard,,,,,,,,,,1 to 2,,,,,,,,,,1,80
-no slices,minecraft:quartz,,,1 to 2,,,,,,,1 to 2,,,,,,,,,,1,180
-no slices,minecraft:rabbit_hide,,,,,,,,,,,0 to 1,,,,,,,,,1,30
-no slices,minecraft:raw_copper,,,,,,,,,,5 to 9,,1 to 2,,,,,,,,1,420
-no slices,minecraft:raw_gold,,,,,,,,,,5 to 9,,1 to 2,,,,,,,,1,420
-no slices,minecraft:raw_iron,,,,,,,,,,5 to 9,,1 to 2,,,,,,,,1,420
-no slices,minecraft:red_mushroom,,,,1 to 2,,,,,,,,,,,,,,,,1,40
-no slices,minecraft:red_sand,,,,,,,,,,1 to 2,,1 to 3,,,,,,,,1,170
-no slices,minecraft:redstone,,,,,,-2 to 1,,,,0 to 1,,,,,,,,,,1,62
-no slices,minecraft:rooted_dirt,,,,0 to 1,,,,,,,,0 to 1,,,,,,,,1,50
-no slices,minecraft:sand,,,,,,,,,,0 to 1,,1 to 3,,,,,,,,1,130
-no slices,minecraft:scute,,,,,,,,,,1 to 3,3 to 5,,,,,,,,,1,270
-no slices,minecraft:sea_pickle,,,,1 to 2,,1 to 2,,,,1 to 2,,,,,,,,,,1,164
-no slices,minecraft:shroomlight,,,,2 to 3,,5 to 9,,,,,,,,,,,,,,1,258
-no slices,minecraft:shulker_shell,,,,,,,,,,6 to 10,4 to 7,1 to 2,,,,,,,,1,670
-no slices,minecraft:skeleton_skull,,,,,,,,,28 to 48,4 to 7,,,,,,,,,,2,1480
-no slices,minecraft:slime_ball,,,,,,,,1 to 2,,,,,,3 to 5,,,,,,1,215
-no slices,minecraft:slime_block,,,,,,,,10 to 18,,,,,,27 to 45,,,,,,2,1935
-no slices,minecraft:sponge,,,,2 to 4,,,,,,,,,,,,,,,,1,80
-no slices,minecraft:spore_blossom,,,,1 to 2,,3 to 5,,,,,,,,,,,,,,1,150
-no slices,minecraft:sugar_cane,,,,1 to 2,,,,,,,,,,,,,,1 to 2,,1,80
-no slices,minecraft:totem_of_undying,,,15,,,,25,,,10,,,,,,,,,,3,2400
-no slices,minecraft:tube_coral,,,,1,,,,,,,,,,,,,,,,1,20
-no slices,minecraft:tube_coral_fan,,,,1,,,,,,,,,,,,,,,,1,20
-no slices,minecraft:turtle_egg,,,,0 to 1,,,,,,1 to 2,,,,,,,,,,1,100
-no slices,minecraft:turtle_helmet,,,,,,,,,,9 to 15,15 to 25,,,,,,,,,2,1350
-no slices,minecraft:verdant_froglight,,,,,,5 to 9,,2 to 3,,,,,,,,,,,,1,258
-no slices,minecraft:warped_fungus,,,,1 to 2,,,0 to 1,,,,,,,,,,,,,1,90
-no slices,minecraft:warped_roots,,,,1 to 2,,,0 to 1,,,,,,,,,,,,,1,90
-no slices,minecraft:wither_rose,,,,1 to 2,,,0 to 1,,,,,,,,,,,,3 to 5,1,215
-no slices,minecraft:wither_skeleton_skull,,,,,,,,,28 to 48,4 to 7,,,,,,,,,8 to 16,2,1880
+group,input,flesh_bits_upstream,flesh_slice_planned,gem_fragments,organic_matter,elastic_fibers,bio_lumens,exotic_dust,bile,bone_fragments,mineral_fragment,tough_fibers,stone_powder,skeleton_skull,regenerative_fluid,hormone_secretion,toxin_extract,volatile_fluid,sugar,withering_ooze,nutrients_cost,ticks,future_change
+meat,alexsmobs:blobfish,2 to 4,1,,,1 to 2,,,2 to 4,1 to 2,,,,,,,,,,,1,222,
+meat,alexsmobs:kangaroo_meat,2 to 4,1,,,1 to 2,,,,0 to 2,,,,,,,,,,,1,142,
+meat,alexsmobs:maggot,0 to 1,0 to 1,,,,,,,,,,,,,,,,,,1,18,
+meat,alexsmobs:moose_ribs,2 to 4,1,,,1 to 2,,,,2 to 5,,,,,,,,,,,1,217,
+meat,alexsmobs:raw_catfish,2 to 4,1,,,1 to 2,,,,1 to 2,,,,,,,,,,,1,142,
+meat,minecraft:beef,3 to 6,1,,,,,,,,,,,,,,,,,,1,108,
+meat,minecraft:chicken,3 to 4,1,,,2 to 3,,,,2 to 4,,,,,,,,,,,1,202,
+meat,minecraft:cod,2 to 4,1,,,1 to 2,,,,1 to 2,,,,,,,,,,,1,142,
+meat,minecraft:mutton,2 to 4,1,,,1 to 2,,,,2 to 3,,,,,,,,,,,1,167,
+meat,minecraft:porkchop,3 to 5,1,,,1 to 2,,,,2 to 3,,,,,,,,,,,1,185,
+meat,minecraft:pufferfish,2 to 4,1,,,1 to 2,,,,1 to 2,,,,,,,1 to 3,,,,1,202,
+meat,minecraft:rabbit,3 to 6,1,,,1 to 3,,,,2 to 3,,,,,,,,,,,1,213,
+meat,minecraft:rotten_flesh,1 to 3,1,,,0 to 1,,,,,,,,,,,,,,,1,64,
+meat,minecraft:salmon,2 to 4,1,,,1 to 2,,,,1 to 2,,,,,,,,,,,1,142,
+meat,minecraft:tropical_fish,2 to 4,1,,,1 to 2,,,,1 to 2,,,,,,,,,,,1,142,
+gives slices,alexsmobs:lost_tentacle,3 to 5,3 to 5,,,8 to 15,,,,,,,,,,,,,,,1,240,
+gives slices,alexsmobs:raccoon_tail,2 to 3,2 to 3,,,1 to 3,,,,,2 to 4,,,,,,,,,,1,244,
+gives slices,biomancy:living_flesh,3 to 6,3 to 6,,,,,0 to 2,,,,,,,,,,,,,1,208,
+gives slices,biomancy:mob_gland,2 to 3,2 to 3,,,1 to 3,,,4 to 6,,,,,,,,,,,,1,204,
+gives slices,biomancy:mob_sinew,1 to 2,recipe removed,,,4 to 8,,,,,,,,,,,,,,,1,116,
+gives slices,biomancy:toxin_gland,2 to 3,2 to 3,,,1 to 3,,,,,,,,,,,2 to 5,,,,1,184,
+gives slices,biomancy:volatile_gland,2 to 3,2 to 3,,,1 to 3,,,,,,,,,,,,2 to 5,,,1,209,
+gives slices,biomesoplenty:flesh_tendons,1 to 2,1 to 2,,,4 to 8,,,,,,,,,,,,,,,1,116,
+gives slices,minecraft:creeper_head,19 to 32,19 to 32,,,5 to 9,,,,,,,,1,,,,,,,1,686,yes: head (mod-integration #55)
+gives slices,minecraft:dragon_head,50,50,,,,,50,,50,20,25,,,,,,,,,6,6200,yes: head (mod-integration #55)
+gives slices,minecraft:fermented_spider_eye,1,1,,,1 to 2,,,,,,,,,,,,,,,1,38,
+gives slices,minecraft:player_head,19 to 32,19 to 32,,,5 to 9,,,,,,,,1,,,,,,,1,686,yes: head (mod-integration #55)
+gives slices,minecraft:rabbit_foot,2 to 3,2 to 3,,,3 to 5,,,,1 to 2,,,,,,,,,,,1,154,
+gives slices,minecraft:spider_eye,1,1,,,1 to 2,,,0 to 1,,,,,,,,,,,,1,58,
+gives slices,minecraft:zombie_head,14 to 24,14 to 24,,,5 to 9,,,,,,,,1,,,,,,,1,542,yes: head (mod-integration #55)
+no slices,#forge:bones,,,,,,,,,3 to 6,,,,,,,,,,,1,150,
+no slices,#forge:eggs,,,,0 to 2,,,,,,1,,,,,,,,,,1,80,
+no slices,#forge:feathers,,,,,,,,,,0 to 1,1 to 2,,,,,,,,,1,100,
+no slices,#forge:leather,,,,,,,,,,,1 to 4,,,,,,,,,1,120,
+no slices,#forge:seeds,,,,1 to 2,,,,,,,,,,,,,,,,1,40,
+no slices,#forge:string,,,,,,,,,,-1 to 1,,,,,,,,,,1,40,
+no slices,alexsmobs:blood_sac,,,,,1 to 3,,,4 to 6,,,,,,,,,,,,1,150,
+no slices,alexsmobs:bone_serpent_tooth,,,,,,,,,4 to 6,2 to 4,,,,,,,,,,1,310,
+no slices,alexsmobs:cachalot_whale_tooth,,,,,,,,,4 to 6,2 to 4,,,,,,,,,,1,310,
+no slices,alexsmobs:centipede_leg,,,,,,,,,,6 to 10,4 to 7,,,,,,,,,1,610,
+no slices,alexsmobs:crocodile_scute,,,,,,,,,,1 to 3,3 to 5,,,,,,,,,1,270,
+no slices,alexsmobs:dropbear_claw,,,,,,,,,,3 to 5,4 to 6,,,,,,,,,1,380,
+no slices,alexsmobs:emu_feather,,,,,,,,,,0 to 1,1 to 2,,,,,,,,,1,100,
+no slices,alexsmobs:fish_bones,,,,,,,,,2 to 5,,,,,,,,,,,1,125,
+no slices,alexsmobs:froststalker_horn,,,,,,,,,,3 to 5,4 to 6,,,,,,,,,1,380,
+no slices,alexsmobs:gazelle_horn,,,,,,,,,,3 to 5,4 to 6,,,,,,,,,1,380,
+no slices,alexsmobs:hemolymph_sac,,,,,1 to 3,2 to 4,,4 to 6,,,,,,,,,,,,1,238,
+no slices,alexsmobs:kangaroo_hide,,,,,,,,,,,1 to 2,,,,,,,,,1,60,
+no slices,alexsmobs:komodo_spit,,,,,,,,1 to 2,,,,,,,,0 to 1,,,,1,60,
+no slices,alexsmobs:moose_antler,,,,,,,,,,3 to 5,4 to 6,,,,,,,,,1,380,
+no slices,alexsmobs:rattlesnake_rattle,,,,,,,,,,1 to 3,2 to 3,,,,,2 to 5,,,,1,310,
+no slices,alexsmobs:roadrunner_feather,,,,,,,,,,0 to 1,1 to 2,,,,,,,,,1,100,
+no slices,alexsmobs:shark_tooth,,,,,,,,,2 to 4,1 to 2,,,,,,,,,,1,180,
+no slices,alexsmobs:shed_snake_skin,,,,,,,,,,,0 to 2,,,,,,,,,1,60,
+no slices,alexsmobs:spiked_scute,,,,,,,,,,1 to 3,3 to 5,,,,,,,,,1,270,
+no slices,alexsmobs:void_worm_eye,,,,,4 to 7,,40 to 50,5 to 10,,6 to 10,,,,,,,,,,3,3170,
+no slices,alexsmobs:void_worm_mandible,,,,,,,20 to 25,,,6 to 10,4 to 7,,,,,,,,,2,1860,
+no slices,biomancy:bloomberry,,,,0 to 1,,0 to 2,0 to 3,1 to 2,,,,,,,,,,,,1,254,
+no slices,biomancy:bloomlight,,,,2 to 3,,5 to 9,0 to 4,1 to 2,,,,,,,,,,,,1,498,
+no slices,biomancy:mob_claw,,,,,,,,,,3 to 5,4 to 6,,,,,,,,,1,380,
+no slices,biomancy:mob_fang,,,,,,,,,4 to 6,2 to 4,,,,,,,,,,1,310,
+no slices,biomancy:mob_marrow,,,,,,,,,2 to 4,1 to 2,,,,,2 to 5,,,,,1,280,
+no slices,biomancy:withered_mob_marrow,,,,,,,,,2 to 4,,,,,,,,,,3 to 5,1,225,
+no slices,minecraft:amethyst_shard,,,3 to 5,,,,,,,,,,,,,,,,,1,250,
+no slices,minecraft:apple,,,,1 to 2,,,,,,,,,,,,,,,,1,40,
+no slices,minecraft:baked_potato,,,,2 to 5,,,,,,,,,,,,,,,,1,100,
+no slices,minecraft:bamboo,,,,1 to 2,,,,,,,,,,,,,,,,1,40,
+no slices,minecraft:beetroot,,,,2 to 4,,,,,,,,,,,,,,,,1,80,
+no slices,minecraft:blaze_powder,,,,,,1 to 2,1,,,,,,,,,,,,,1,94,
+no slices,minecraft:blaze_rod,,,,,,2 to 4,2,,,,,,,,,,,,,1,188,
+no slices,minecraft:bone_meal,,,,,,,,,1 to 2,,,,,,,,,,,1,50,
+no slices,minecraft:brain_coral,,,,1,,,,,,,,,,,,,,,,1,20,
+no slices,minecraft:brain_coral_fan,,,,1,,,,,,,,,,,,,,,,1,20,
+no slices,minecraft:brown_mushroom,,,,1 to 2,,,,,,,,,,,,,,,,1,40,
+no slices,minecraft:bubble_coral,,,,1,,,,,,,,,,,,,,,,1,20,
+no slices,minecraft:bubble_coral_fan,,,,1,,,,,,,,,,,,,,,,1,20,
+no slices,minecraft:cake,,,,10 to 18,,,,,,,,,,,,,,,,1,360,
+no slices,minecraft:carrot,,,,1 to 2,,,,,,,,,,,,,,,,1,40,
+no slices,minecraft:chorus_flower,,,,2 to 5,,,2 to 4,,,3 to 5,,,,,,,,,,1,500,
+no slices,minecraft:chorus_fruit,,,,1,,,1 to 2,0 to 1,,1 to 3,,,,,,,,,,1,260,
+no slices,minecraft:clay,,,,,,,,,,1 to 2,,1 to 2,,,,,,,,1,140,
+no slices,minecraft:clay_ball,,,,,,,,,,0 to 1,,1 to 2,,,,,,,,1,100,
+no slices,minecraft:coarse_dirt,,,,0 to 1,,,,,,,,1,,,,,,,,1,50,
+no slices,minecraft:cocoa_beans,,,,2 to 4,,,,,,,,,,,,,,,,1,80,
+no slices,minecraft:cookie,,,,2 to 4,,,,,,,,,,,,,,,,1,80,
+no slices,minecraft:copper_ingot,,,,,,,,,,5 to 9,,,,,,,,,,1,360,
+no slices,minecraft:crimson_fungus,,,,1 to 2,,,0 to 1,,,,,,,,,,,,,1,90,
+no slices,minecraft:crimson_roots,,,,1 to 2,,,0 to 1,,,,,,,,,,,,,1,90,
+no slices,minecraft:dead_brain_coral,,,,,,,,,,,,1,,,,,,,,1,30,
+no slices,minecraft:dead_brain_coral_fan,,,,,,,,,,,,1,,,,,,,,1,30,
+no slices,minecraft:dead_bubble_coral,,,,,,,,,,,,1,,,,,,,,1,30,
+no slices,minecraft:dead_bubble_coral_fan,,,,,,,,,,,,1,,,,,,,,1,30,
+no slices,minecraft:dead_fire_coral,,,,,,,,,,,,1,,,,,,,,1,30,
+no slices,minecraft:dead_fire_coral_fan,,,,,,,,,,,,1,,,,,,,,1,30,
+no slices,minecraft:dead_horn_coral,,,,,,,,,,,,1,,,,,,,,1,30,
+no slices,minecraft:dead_horn_coral_fan,,,,,,,,,,,,1,,,,,,,,1,30,
+no slices,minecraft:dead_tube_coral,,,,,,,,,,,,1,,,,,,,,1,30,
+no slices,minecraft:dead_tube_coral_fan,,,,,,,,,,,,1,,,,,,,,1,30,
+no slices,minecraft:diamond,,,4 to 8,,,,,,,,,,,,,,,,,1,400,
+no slices,minecraft:dirt,,,,0 to 1,,,,,,,,0 to 1,,,,,,,,1,50,
+no slices,minecraft:dragon_egg,,,,,,6 to 10,97 to 128,,,17 to 23,,,,,,,,,,7,7540,
+no slices,minecraft:dried_kelp,,,,-2 to 2,,,,,,,,,,,,,,,,1,40,
+no slices,minecraft:dried_kelp_block,,,,1 to 3,,,,,,,,,,,,,,,,1,60,
+no slices,minecraft:echo_shard,,,,,,,8 to 12,,,,,,,,,,,,,1,600,
+no slices,minecraft:emerald,,,5 to 9,,,,,,,,,,,,,,,,,1,450,
+no slices,minecraft:enchanted_golden_apple,,,,,,,6 to 10,,,43 to 72,,,,12 to 20,,,,,,4,4080,
+no slices,minecraft:ender_eye,,,,,,,5 to 6,,,,,,,,,,,,,1,300,
+no slices,minecraft:ender_pearl,,,,,,,2 to 3,,,,,,,,,,,,,1,150,
+no slices,minecraft:fire_coral,,,,1,,,,,,,,,,,,,,,,1,20,
+no slices,minecraft:fire_coral_fan,,,,1,,,,,,,,,,,,,,,,1,20,
+no slices,minecraft:flint,,,,,,,,,,0 to 1,,1,,,,,,,,1,70,
+no slices,minecraft:frogspawn,,,,,,,,0 to 1,,,,,,,,,,,,1,20,
+no slices,minecraft:ghast_tear,,,,,,,1 to 2,1 to 2,,,,,,,1 to 2,,,,,1,180,
+no slices,minecraft:glistering_melon_slice,,,,2,,,,,,3 to 6,,,,,,,,,,1,280,
+no slices,minecraft:glow_berries,,,,-1 to 1,,0 to 1,,,,,,,,,,,,,,1,42,
+no slices,minecraft:glow_ink_sac,,,,,1 to 2,3 to 5,,,,,,,,,,,,,,1,130,
+no slices,minecraft:glow_lichen,,,,0 to 1,,1 to 2,,,,,,,,,,,,,,1,64,
+no slices,minecraft:glowstone,,,,,,-4 to 4,1 to 4,,,,,2 to 4,,,,,,,,1,408,
+no slices,minecraft:glowstone_dust,,,,,,-1 to 1,0 to 1,,,,,1,,,,,,,,1,102,
+no slices,minecraft:goat_horn,,,,,,,,,,5 to 7,6 to 8,,,,,,,,,1,520,
+no slices,minecraft:gold_ingot,,,,,,,,,,5 to 9,,,,,,,,,,1,360,
+no slices,minecraft:gold_nugget,,,,,,,,,,0 to 1,,,,,,,,,,1,40,
+no slices,minecraft:golden_apple,,,,4 to 6,,,,,,37 to 63,,,,4 to 8,,,,,,3,2920,
+no slices,minecraft:golden_carrot,,,,2 to 4,,,,,,4 to 8,,,,0 to 1,,,,,,1,435,
+no slices,minecraft:grass_block,,,,1,,,,,,,,0 to 1,,,,,,,,1,50,
+no slices,minecraft:gravel,,,,,,,,,,,,3 to 6,,,,,,,,1,180,
+no slices,minecraft:heart_of_the_sea,,,8,,,,15,,,5,,,,,,,,,,2,1350,
+no slices,minecraft:horn_coral,,,,1,,,,,,,,,,,,,,,,1,20,
+no slices,minecraft:horn_coral_fan,,,,1,,,,,,,,,,,,,,,,1,20,
+no slices,minecraft:ink_sac,,,,,1 to 2,,,1 to 2,,,,,,,,,,,,1,60,
+no slices,minecraft:iron_ingot,,,,,,,,,,5 to 9,,,,,,,,,,1,360,
+no slices,minecraft:iron_nugget,,,,,,,,,,0 to 1,,,,,,,,,,1,40,
+no slices,minecraft:kelp,,,,1 to 2,,,,,,,,,,,,,,,,1,40,
+no slices,minecraft:lapis_lazuli,,,0 to 1,,,,0 to 1,,,,,,,,,,,,,1,100,
+no slices,minecraft:lily_of_the_valley,,,,1 to 2,,,,,,,,,,,,0 to 1,,,,1,60,
+no slices,minecraft:magma_cream,,,,,,1 to 3,,1 to 3,,,,,,,,,0 to 1,,,1,151,
+no slices,minecraft:melon_slice,,,,2 to 4,,,,,,,,,,,,,,,,1,80,
+no slices,minecraft:nautilus_shell,,,,,,,,,,6 to 10,4 to 7,,,,,,,,,1,610,
+no slices,minecraft:nether_sprouts,,,,1 to 2,,,,,,,,,,,,,,,,1,40,
+no slices,minecraft:nether_star,,,20,,,25,50,,,,,,,,,,,,,4,4050,
+no slices,minecraft:nether_wart,,,,1 to 2,,,0 to 1,,,,,,,,,,,,,1,90,
+no slices,minecraft:netherite_ingot,,,,,,,,,,43 to 72,,,,,,,,,,3,2880,
+no slices,minecraft:netherite_scrap,,,,,,,,,,5 to 9,,,,,,,,,,1,360,
+no slices,minecraft:ochre_froglight,,,,,,5 to 9,,2 to 3,,,,,,,,,,,,1,258,
+no slices,minecraft:pearlescent_froglight,,,,,,5 to 9,,2 to 3,,,,,,,,,,,,1,258,
+no slices,minecraft:phantom_membrane,,,,,,,1 to 3,,,1 to 2,4 to 7,,,,,,,,,1,440,
+no slices,minecraft:podzol,,,,1,,,,,,,,0 to 1,,,,,,,,1,50,
+no slices,minecraft:pointed_dripstone,,,,,,,,,,1 to 2,,1 to 2,,,,,,,,1,140,
+no slices,minecraft:poisonous_potato,,,,1 to 3,,,,,,,,,,,,2 to 4,,,,1,140,
+no slices,minecraft:popped_chorus_fruit,,,,1,,,1 to 2,0 to 1,,1 to 2,,,,,,,,,,1,220,
+no slices,minecraft:potato,,,,1 to 2,,,,,,,,,,,,,,,,1,40,
+no slices,minecraft:prismarine_crystals,,,1 to 3,,,0 to 1,,,,0 to 1,,,,,,,,,,1,212,
+no slices,minecraft:prismarine_shard,,,,,,,,,,1 to 2,,,,,,,,,,1,80,
+no slices,minecraft:quartz,,,1 to 2,,,,,,,1 to 2,,,,,,,,,,1,180,
+no slices,minecraft:rabbit_hide,,,,,,,,,,,0 to 1,,,,,,,,,1,30,
+no slices,minecraft:raw_copper,,,,,,,,,,5 to 9,,1 to 2,,,,,,,,1,420,
+no slices,minecraft:raw_gold,,,,,,,,,,5 to 9,,1 to 2,,,,,,,,1,420,
+no slices,minecraft:raw_iron,,,,,,,,,,5 to 9,,1 to 2,,,,,,,,1,420,
+no slices,minecraft:red_mushroom,,,,1 to 2,,,,,,,,,,,,,,,,1,40,
+no slices,minecraft:red_sand,,,,,,,,,,1 to 2,,1 to 3,,,,,,,,1,170,
+no slices,minecraft:redstone,,,,,,-2 to 1,,,,0 to 1,,,,,,,,,,1,62,
+no slices,minecraft:rooted_dirt,,,,0 to 1,,,,,,,,0 to 1,,,,,,,,1,50,
+no slices,minecraft:sand,,,,,,,,,,0 to 1,,1 to 3,,,,,,,,1,130,
+no slices,minecraft:scute,,,,,,,,,,1 to 3,3 to 5,,,,,,,,,1,270,
+no slices,minecraft:sea_pickle,,,,1 to 2,,1 to 2,,,,1 to 2,,,,,,,,,,1,164,
+no slices,minecraft:shroomlight,,,,2 to 3,,5 to 9,,,,,,,,,,,,,,1,258,
+no slices,minecraft:shulker_shell,,,,,,,,,,6 to 10,4 to 7,1 to 2,,,,,,,,1,670,
+no slices,minecraft:skeleton_skull,,,,,,,,,28 to 48,4 to 7,,,,,,,,,,2,1480,
+no slices,minecraft:slime_ball,,,,,,,,1 to 2,,,,,,3 to 5,,,,,,1,215,
+no slices,minecraft:slime_block,,,,,,,,10 to 18,,,,,,27 to 45,,,,,,2,1935,
+no slices,minecraft:sponge,,,,2 to 4,,,,,,,,,,,,,,,,1,80,
+no slices,minecraft:spore_blossom,,,,1 to 2,,3 to 5,,,,,,,,,,,,,,1,150,
+no slices,minecraft:sugar_cane,,,,1 to 2,,,,,,,,,,,,,,1 to 2,,1,80,
+no slices,minecraft:totem_of_undying,,,15,,,,25,,,10,,,,,,,,,,3,2400,
+no slices,minecraft:tube_coral,,,,1,,,,,,,,,,,,,,,,1,20,
+no slices,minecraft:tube_coral_fan,,,,1,,,,,,,,,,,,,,,,1,20,
+no slices,minecraft:turtle_egg,,,,0 to 1,,,,,,1 to 2,,,,,,,,,,1,100,
+no slices,minecraft:turtle_helmet,,,,,,,,,,9 to 15,15 to 25,,,,,,,,,2,1350,
+no slices,minecraft:verdant_froglight,,,,,,5 to 9,,2 to 3,,,,,,,,,,,,1,258,
+no slices,minecraft:warped_fungus,,,,1 to 2,,,0 to 1,,,,,,,,,,,,,1,90,
+no slices,minecraft:warped_roots,,,,1 to 2,,,0 to 1,,,,,,,,,,,,,1,90,
+no slices,minecraft:wither_rose,,,,1 to 2,,,0 to 1,,,,,,,,,,,,3 to 5,1,215,
+no slices,minecraft:wither_skeleton_skull,,,,,,,,,28 to 48,4 to 7,,,,,,,,,8 to 16,2,1880,
