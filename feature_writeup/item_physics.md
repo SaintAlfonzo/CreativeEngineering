@@ -2,12 +2,16 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=1f47903ba387 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Planned 1, Testing 5), 0 Complete.
+<!-- generated:status_index begin open_work sha1=5eeb8e4d4de0 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 5, Testing 5), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `items/item-physics #7` | Planned | S P T | Player speed in lava; Lava Vision becomes Lava Swimmer and gives water-like lava speed (confirmed, not built with #2 and #6) |
+| `item-physics #12` | Planned | S P T | Tool salvage: stick-handled tools below diamond burn in fire into their material by durability |
+| `item-physics #13` | Planned | S P | Enchanted and anvil-renamed items survive fire and burn in lava |
+| `item-physics #14` | Planned | S P T | Family rework from the 2026-11-28 rulings: lavaproof rename, storage forms, code fire-resistant items, coral, specials, leftovers by mod |
+| `item-physics #15` | Planned |  | Long-tail leftovers: agent proposes a family per item in the leftovers CSV for the owner to edit |
+| `items/item-physics #7` | Planned | S P T | Player speed in lava; Lava Vision shown as Lava Swimmer: water-like lava movement and built-in fire immunity |
 | `items/item-physics #1` | Testing | S P | Fire / lava split, float / sink tags, burn transforms |
 | `items/item-physics #2` | Testing | S P | Classify modded items |
 | `items/item-physics #3` | Testing | S P | Allurement curses and item physics |
@@ -27,8 +31,9 @@ Tag namespace: `creativecompat:physics/*` and `creativecompat:burn/*` since 2026
 | Surface floating: light items skim on water, other floaters dip once and rest, lavaproof items skim on lava except heavy blocks, skimmers rest on snow and other sinkable layers (`ItemSurfaceFloat`, section 10.5) | BUILT 2026-11-25 in Creative Compat (installed 12:23), SQ-IP-18 to -20 queued |
 | Allurement Curse of Ascension / Fleeting on dropped items (`AllurementItemCurses`, history 2026-10-27) | DEPLOYED to the client with 1.1.04 (changelog Fixed bullet); same cause as TODO `items/item-physics #3` (forced `isNoGravity` skips the gravity branch), so that row is fixed, not open; IP-15 / SQ-IP not run |
 
-- **Pending:** the owner's review of the 1,618 leftover items (mod default or no rule, by mod:
-  [item_physics_leftovers.csv](item_physics_leftovers.csv), summary 9.7; R20) and the agent defaults D5 to D13 (9.6).
+- **Pending:** owner rulings of 2026-11-28 (9.6.1, R24 to R38) to build: Lava Swimmer, tool salvage, enchanted
+  items, D5 to D13 review, leftovers by mod; the long tail of 283 leftovers waits on an agent proposal in
+  [item_physics_leftovers.csv](item_physics_leftovers.csv) for the owner to edit (R38).
   SQ-IP-17 to -21 and IP-01 to IP-14 not run. Findings F1 to F9 (section 4).
 - **Files to open:** [item_physics_tags.js](../kubejs/data/creativecompat/kubejs/tags/item_physics_tags.js) (families
   -> behavior), [tools/item_physics_overrides.csv](../tools/item_physics_overrides.csv) (family overrides),
@@ -441,10 +446,36 @@ Agent defaults taken while building (2026-11-25, not yet confirmed by the owner)
   and the surface layers (`#creativecompat:surface_layers`: sand, ash, salt, sawdust).
 - D13: lava skimmers are lavaproof-tagged items and the items fire resistant by their own code, less `lava_sinks`.
 
+Owner review of D5 to D13 (AskUserQuestion, 2026-11-28; details in 9.6.1): D8, D9, D10, D13 confirmed; D12 confirmed
+and widened (R30); D5, D6, D7, D11 replaced by R27, R28, R29, R31.
+
 Audit misfiles to fix before generating (seen in samples on the 2026-11-19 dump; all fixed 2026-11-25 by ruling
 rungs and overrides): Delightful knives (food / organic),
 jello blocks (earth), ice cream blocks, soot and ash block (ice), gilded rose tools (foliage), end rod and redstone
 components (wood).
+
+### 9.6.1 Owner rulings (2026-11-28)
+
+Recorded, nothing built. All asked by AskUserQuestion on 2026-11-28; where they differ from 9.6, 9.7 or the D
+defaults, these win. TODO rows are in the Open work block.
+
+| # | Item | Class | Ruling | Date | Source |
+|---|---|---|---|---|---|
+| R24 | Lava Swimmer name (`items/item-physics #7`) | open | Display name only (lang override; id stays `alexsmobs:lava_vision`; fog kept) | 2026-11-28 | AskUserQuestion |
+| R25 | Lava Swimmer effect | open | Water-like speed in lava, vertical included (swim up with jump); works without Fire Resistance; any living entity with the effect; built-in fire and lava immunity, named in its tooltip and its JEI / JEED description | 2026-11-28 | AskUserQuestion |
+| R26 | Base speed in lava | open | Slower than vanilla, mild: about 25% of water speed (vanilla about 40%), for all living entities | 2026-11-28 | AskUserQuestion |
+| R27 | Storage forms (replaces D5) | open | Bales, sacks, bags, crates and other compacted or storage blocks follow the item they store, except a contents behavior of skim becomes float | 2026-11-28 | AskUserQuestion |
+| R28 | Tool salvage (replaces D6, narrows R14 for stick-handled tools) | open | Stick-handled tools (pickaxe, axe, shovel, hoe, sword, knife) below diamond burn in fire into their material by durability: full 3 (for a 3-unit tool), below full 2, 2/3 or below 1, below 1/3 a fixed 1 to 3 nuggets (nothing without a nugget form); 10% ash on every salvaged tool; stone and flint tools give cobblestone and flint; lava destroys them. Wooden tools: 25% ash only. Diamond tools survive fire; lava salvages them into diamonds by the same formula. Netherite and above, and code fire-resistant tools, exempt. Armor keeps R14 | 2026-11-28 | AskUserQuestion |
+| R29 | Code fire-resistant items (replaces D7) | open | All are lavaproof. Block items sink in water; non-block items float in water (netherite and fire-resistant metals included) and skim on lava. In lava only heavy stone-like blocks (stone, obsidian, gem and mineral blocks) sink; metal blocks (netherite block included) skim. Narrows R17 | 2026-11-28 | AskUserQuestion |
+| R30 | Skim surfaces (widens D12) | open | Skimmers rest on top of snow layers, leaf piles, bamboo leaves, the other pass-through layers and the surface layers, and also on soul sand, mud and honey blocks | 2026-11-28 | AskUserQuestion |
+| R31 | Vanilla overrides (replaces D11) | open | Living coral (blocks, fans, plants): sinks, burns in fire into its dead form; dead coral sinks, fireproof; both destroyed in lava. Sculk: floats, fireproof. Lavaproof: beacon, conduit, lodestone, end crystal, nether star, ghast tear, magma cream, shulker shell, dragon egg and egg shell, heart of the sea. Compasses and purpur not ruled (fall to their family) | 2026-11-28 | AskUserQuestion |
+| R32 | Enchanted and renamed items | open | An enchanted item (tools, armor, enchanted books, Quark Ancient Tome) or an item renamed in an anvil survives fire and burns in lava; an item already lavaproof keeps lavaproof. Enchanted books leave the burnable set | 2026-11-28 | AskUserQuestion |
+| R33 | Lavaproof family name | open | `refractory` is renamed `lavaproof` (family tag `physics/family/lavaproof`, docs, CSVs) | 2026-11-28 | AskUserQuestion |
+| R34 | High-tier specials -> lavaproof | open | Quark and Botania runes (not the Create Things mending rune); Botania endgame (terrasteel, Gaia ingot, elementium and terrasteel gear, Gaia head, ancient wills, life essence, mana pearl, dragonstone, black hole talisman); boss and mob relics (totem of undying, elytra and customizable elytra, Alex's Mobs soul heart, void worm eye / mandible / beak, skreecher soul, guster eye, elder guardian eye, Quark soul bead and echorang, warden knife); tomes and cores (Quark Ancient Tome, XP Book tome, AE2 formation and annihilation cores, RS construction and destruction cores, PNC spawner core, Advanced Peripherals automata cores, Geode echo crystal). Already lavaproof: Heartstone, Heart of Diamond, dragon scales, dragon egg shell | 2026-11-28 | AskUserQuestion |
+| R35 | Leftovers by mod (R20 review) | open | Botania: endgame lavaproof (R34 plus flight tiara, greater rings, super pendants, laputa shard, astrolabe, tiny planet, halos, spawner mover, holy / unholy / balance cloaks); other baubles and rods metal; cosmetics, other cloaks, lexicon, patterns, phantom ink fibre; manaweave armor lavaproof and floats; living root, lotuses, twig wand, viruses organic or foliage, pebble earth, fertilizer light powder, cacophonium wood. Power Grid machine. KubeJS incompletes follow their output. MCA: rings metal, babies organic, bouquet foliage, paper items fibre, comb / whistle / staff wood. Creative Equipment stepstools wood; Air Brake follows dragon gear. Yuushya tools technical, shimmering pearl crystal, encyclopedia fibre | 2026-11-28 | AskUserQuestion |
+| R36 | Leftovers by mod, defaults | open | Refined Storage and Project Red machine (illumar powder). AE2 machine; paint balls organic; guide and patterns fibre. PNC machine; bandage fibre, sourdough food, glycerol container, crop support wood. SecurityCraft machine (manual, briefcase fibre); Item Filters fibre; Little Logistics metal. IE metal; banner patterns, blueprint, earmuffs, glider fibre; fake icons technical; fertilizer light powder; graphite electrode lavaproof. Old Guns metal; long match, fuse fibre; gunner's quadrant wood. Vintage Improvements metal; D&D metal, rubber organic, refined radiance and chromatic compound (Create's too) crystal. Immersive Armors: heavy, warrior, steampunk metal; robe fibre; divine, wither lavaproof. Alex's Mobs organic; dimensional carver and shards lavaproof; animal dictionary, falconry glove fibre; blood sprayer container. Delightful knives by material (R14, R28); matcha light powder. Wardrobe fibre. Fairy Lights fibre. Chalk masonry. Redeco upholstery fibre, hammer metal. Exposure films and slides fibre | 2026-11-28 | AskUserQuestion |
+| R37 | Domum Ornamentum | open | Remove the mod from the pack (add-mod removal route) | 2026-11-28 | AskUserQuestion |
+| R38 | Long tail (283 items, 94 mods) | open | Agent fills `owner_family` in the leftovers CSV with a proposal per item from these rulings; the owner edits the CSV; then overrides and a rerun | 2026-11-28 | AskUserQuestion |
 
 ### 9.7 Results and leftovers for the owner (2026-11-25, R20)
 
@@ -584,7 +615,9 @@ which keeps the dip-and-rise of heavier wood and food but stops the endless bob.
   than in water (unverified this session: `LivingEntity#travel` applies ×0.5 drag in lava against ×0.8 in water).
   Lava Vision (`alexsmobs:lava_vision`, also on the full netherite set) only changes fog: its effect tick is empty
   (`EffectLavaVision`, read 2026-10-28). The idea: lower player speed in lava further, and give Lava Vision a
-  water-like speed in lava. Open questions: Forge's `SWIM_SPEED` attribute or a `travel` mixin; how it interacts
-  with Fire Resistance; mobs too or players only.
+  water-like speed in lava. Ruled 2026-11-28 (9.6.1 R24 to R26): display name only; water-like speed (vertical
+  too), built-in fire and lava immunity, any living entity, no Fire Resistance needed; base lava speed slower for all
+  living entities (about 25% of water speed). Forge 1.19.2's `SWIM_SPEED` is read only in the water branch of
+  `LivingEntity#travel` (unverified this session), so the lava branch needs a mixin.
 
 Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-IP-19 PASS, SQ-IP-20 PASS, SQ-IP-21 PASS (IP-24 to IP-26).
