@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Bug fixes from scratch run r1118 (2026-11-18)
 
-<!-- generated:status_index begin open_work sha1=dee915d6a6f2 -->
+<!-- generated:status_index begin open_work sha1=7e71950b92ab -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 1, Testing 6), 0 Complete.
 
 | Id | Status | Tests | Change |
@@ -11,7 +11,7 @@
 | `creative-delight-members #1` | Testing |  | Stale incubation_additions in the mod_names config |
 | `crops #58` | Testing | SQ-SY-21 | Botany Pots growth times back at mod defaults |
 | `generators-and-tests #19` | Testing | SQ-WCT-05 | cdevtest rdetail shows no ingredients for smithing and IE sawmill recipes |
-| `recipes/metal #3` | Testing | S P | Rose gold in gold tags |
+| `recipes/metal #3` | Testing | S+ P | Rose gold in gold tags |
 | `terrain-adaptation #1` | Testing | SQ-CBA-18 SQ-CBC-04 | Ported structure datapacks dropped from structure tags as absent mods |
 <!-- generated:status_index end open_work -->
 

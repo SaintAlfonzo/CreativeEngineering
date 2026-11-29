@@ -11,7 +11,7 @@ asks for it by name. Upstream bugs are fixed.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=eb31b26eb162 -->
+<!-- generated:status_index begin open_work sha1=8500028d8e07 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 19 open TODO rows (Planned 2, Pinned 2, In Progress 1, Testing 14), 0 Complete.
 
 | Id | Status | Tests | Change |
@@ -24,12 +24,12 @@ asks for it by name. Upstream bugs are fixed.
 | `dishes/meals #46` | Testing | SQ-FF-30 | Skewer fold: the pack's skewers join the Barbeque's Delight system |
 | `dishes/meals #47` | Testing | S+ P | Kebab Wrap on a tortilla |
 | `dishes/meals #48` | Testing | S C P | Integrate Kebab Sandwich (Bibimbap dropped) |
-| `dishes/meals #49` | Testing | S P | Decide: smelt or smoke raw skewers |
-| `dishes/meals #50` | Testing | S C P T | Raw versions of the pack skewers |
+| `dishes/meals #49` | Testing | S+ P | Decide: smelt or smoke raw skewers |
+| `dishes/meals #50` | Testing | S~ C P T | Raw versions of the pack skewers |
 | `dishes/meals #62` | Testing | C P | Skewering QoL: basin grab, input tags, JEI, wood variants |
-| `food/seasoning #11` | Testing | S C P T | Seasoning fold: Barbeque's Delight seasonings into the pack system |
-| `food/seasoning #13` | Testing | S C P T | `grilled` seasoning type |
-| `food/seasoning #18` | Testing | S P | Restore the six Barbeque's Delight butcher trades |
+| `food/seasoning #11` | Testing | S+ C P T | Seasoning fold: Barbeque's Delight seasonings into the pack system |
+| `food/seasoning #13` | Testing | S+ C P T | `grilled` seasoning type |
+| `food/seasoning #18` | Testing | S+ P | Restore the six Barbeque's Delight butcher trades |
 | `food/seasoning #21` | Testing | C | JEI titles, Burnt text, BBQ seasoned icons, seasoning trades in JER on the server |
 | `largecontent/mod-additions #12` | Testing | none | Overlap analysis of five small farming mods, then per-mod ports |
 | `largecontent/mod-additions #37` | Testing | S~ C P T | Barbeque's Delight: integrate skewers, combos, seasonings and blocks |

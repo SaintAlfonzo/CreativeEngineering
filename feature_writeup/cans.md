@@ -6,14 +6,14 @@ picture, the current numbers, and the canned golem dye in full.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=b3b19e28545f -->
+<!-- generated:status_index begin open_work sha1=31323c7c7763 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (In Progress 1, Testing 4), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `cans/canning #1` | In Progress | S P T | Can values for meal, pie, feast, drink and hazard cans |
 | `cans/canning #4` | Testing | S+ P | Hand-written raw cans don't carry effects |
-| `cans/canning #9` | Testing | S P | Servings only work in NCH crafting recipes |
+| `cans/canning #9` | Testing | S+ P | Servings only work in NCH crafting recipes |
 | `cans/canning #11` | Testing | S~ C P | Canned golem, generated cans and parity tests |
 | `cans/canning #17` | Testing | S P | All feasts cannable |
 <!-- generated:status_index end open_work -->

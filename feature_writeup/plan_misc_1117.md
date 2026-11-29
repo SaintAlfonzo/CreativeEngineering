@@ -1,12 +1,11 @@
 # Miscellaneous rulings, not executed (2026-11-17)
 
-<!-- generated:status_index begin open_work sha1=5f14b125c153 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
+<!-- generated:status_index begin open_work sha1=f963d1bf0cd2 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `dishes/ingredients #32` | Testing | S+ P | Shulker Mollusk is the shulker meat (End's meat merged onto it) |
-| `ingredients #44` | Testing | S | Foxes and bees: leaf piles flyable not pathable; sand/ash/snow layers blocked |
 <!-- generated:status_index end open_work -->
 
 Status: **built 2026-11-18, waiting on reruns** (notes in the History). Owner rulings from the 2026-11-17 open-decision review of

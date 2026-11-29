@@ -5,16 +5,14 @@ the owner's chat request 2026-11-23. Session role for the build: `impl` (one cod
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=c48065420363 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 12 open TODO rows (Testing 12), 0 Complete.
+<!-- generated:status_index begin open_work sha1=87d24335e3a1 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Testing 10), 2 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `creative-brewing #1` | Testing | SQ-CBB-05 | Remove Kippers from the pack |
 | `creative-brewing #2` | Testing |  | Alcohol, food and item merges docs refreshed against the code |
 | `creative-delight-members #4` | Testing | SQ-EDL-03 | Void Pepper Sprout no longer spreads; a passing tick fruits it |
-| `creativebrewing/publish #4` | Testing | S | Chain alone: Pale Jane and Steel Toe Stout cannot be brewed |
-| `creativebrewing/publish #13` | Testing | S | Chain: loot tables of optional-mod blocks fail to parse |
 | `crops #60` | Testing | S | Hemp and tobacco do not grow in mid winter (SQ-CS-05) |
 | `effect-text #1` | Testing | SQ-CBO-36 C | JEED provider for Magic Resistance: Felsic gear |
 | `gear-tuning #2` | Testing | SQ-CEQ-08 | Dragon armor 40 points: helmet 9, chest 12, leggings 11, boots 8 |

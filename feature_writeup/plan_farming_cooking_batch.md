@@ -1,11 +1,11 @@
 # Plan: farming, cooking and homesteading batch (2026-11-07)
 
-<!-- generated:status_index begin open_work sha1=c411d2315ef6 -->
+<!-- generated:status_index begin open_work sha1=a32ef7ff77ae -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `farming/crops #4` | Testing | S P | Weeds behavior |
+| `farming/crops #4` | Testing | S+ P | Weeds behavior |
 <!-- generated:status_index end open_work -->
 
 **Status 2026-11-07 night: BUILT except `kitchen #36` (double fridges, not started) and F2 (random-tick audit done as a

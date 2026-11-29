@@ -30,8 +30,8 @@ says otherwise. This part holds the gap analysis (sections 2.1 to 2.6), the port
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=618680dfe078 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 28 open TODO rows (Planned 5, Pinned 1, In Progress 3, Testing 19), 5 Complete.
+<!-- generated:status_index begin open_work sha1=f99fc7be8bc0 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 28 open TODO rows (Planned 5, Pinned 1, In Progress 2, Testing 20), 5 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -41,11 +41,11 @@ says otherwise. This part holds the gap analysis (sections 2.1 to 2.6), the port
 | `alcohol/vineryport #22` | Planned | C | Cellar mechanic audit and player docs |
 | `licence/cb #3` | Planned | S | Rewrite the grape bush worldgen features |
 | `alcohol/vineryport #3` | Pinned | S C P T | Wine effect reshuffle (7.4) |
-| `alcohol/brewinport #4` | In Progress | S~ P | Pack-side leftovers |
 | `merges/materials #4` | In Progress | S P | Crate and bag merge |
 | `pack/release #5` | In Progress | S | `/dumpall` refresh with the ports |
 | `alcohol/brewinport #1` | Testing | S+ C~ P | Brewin' & Chewin' 4.5.0 port |
 | `alcohol/brewinport #2` | Testing | S C~ P | Heat / cold tag audit |
+| `alcohol/brewinport #4` | Testing | S~ P | Pack-side leftovers |
 | `alcohol/brewinport #5` | Testing | C P | Black and purple texture ("plating") |
 | `alcohol/brewinport #6` | Testing | S~ C P | Remainder buffer on the keg |
 | `alcohol/brewinport #7` | Testing | S+ C P | Brewin' slots and side input |
@@ -61,7 +61,7 @@ says otherwise. This part holds the gap analysis (sections 2.1 to 2.6), the port
 | `alcohol/vineryport #14` | Testing | S+ C P | Vinery village houses |
 | `alcohol/vineryport #16` | Testing | C~ P | Vinery tooltips |
 | `dishes/meals #3` | Testing | S+ C P | Sequenced assembly meals |
-| `gameplay/blockrunner #2` | Testing | S C P T | Finish the BlockRunner audit |
+| `gameplay/blockrunner #2` | Testing | S~ C P T | Finish the BlockRunner audit |
 | `textures/tools #1` | Testing | C | Wine texture dump |
 <!-- generated:status_index end open_work -->
 

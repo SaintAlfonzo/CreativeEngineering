@@ -6,24 +6,24 @@ can be potted, a tooltip label on every flower pot, every pot distinct, pots hol
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=3948ef312ee0 -->
+<!-- generated:status_index begin open_work sha1=1f0b473634bc -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 18 open TODO rows (Planned 1, In Progress 1, Testing 16), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `blocks/framed-and-decor #11` | Planned | C P | Random flower block position |
 | `blocks/flower-pots #10` | In Progress | S C P | Hanging pots place as wall lanterns: remove |
-| `blocks/flower-pots #1` | Testing | S C P | Flower pots placeable like candles |
+| `blocks/flower-pots #1` | Testing | S+ C P | Flower pots placeable like candles |
 | `blocks/flower-pots #2` | Testing | CQ-POT-05 | Pottable tooltip and Contains line on every flower pot |
-| `blocks/flower-pots #3` | Testing | S P | Remove Handcrafted flower pots from the flower pot world |
-| `blocks/flower-pots #4` | Testing | S C P | Framed pots accept flowers before framing |
-| `blocks/flower-pots #5` | Testing | S C P | Beautify hanging pot becomes lush hanging pot |
+| `blocks/flower-pots #3` | Testing | S+ P | Remove Handcrafted flower pots from the flower pot world |
+| `blocks/flower-pots #4` | Testing | S+ C P | Framed pots accept flowers before framing |
+| `blocks/flower-pots #5` | Testing | S+ C P | Beautify hanging pot becomes lush hanging pot |
 | `blocks/flower-pots #6` | Testing | C | Rename the Supplementaries flower box to large flower box |
 | `blocks/flower-pots #7` | Testing | C | Vinery flower box centered on the ground |
 | `blocks/flower-pots #8` | Testing | C | 'Can be placed on walls' tooltip on flower boxes |
 | `blocks/flower-pots #9` | Testing | S P | Exclude melon, moss and pumpkin blocks from the flower pot world |
-| `blocks/flower-pots #11` | Testing | S C P | Another Furniture flower boxes: missing plants |
-| `blocks/flower-pots #12` | Testing | S C P | Floral Enchantment large pot and Vinery flower box: missing models |
+| `blocks/flower-pots #11` | Testing | S+ C P | Another Furniture flower boxes: missing plants |
+| `blocks/flower-pots #12` | Testing | S+ C P | Floral Enchantment large pot and Vinery flower box: missing models |
 | `blocks/flower-pots #13` | Testing | C | Silt pot and Vinery pot models |
 | `blocks/flower-pots #15` | Testing | C | Glow berries: missing flower box models |
 | `blocks/flower-pots #16` | Testing | C | Glow lichen: missing pot and box models |

@@ -13,12 +13,12 @@ KubeJS, data or, since 2026-10-25, the overlay of FD's Creative Delight repack (
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=02da6bf4b516 -->
+<!-- generated:status_index begin open_work sha1=bf4da7968b32 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `food/types-and-tuning #15` | Testing | S~ C P T | Comfort vs Nourishment split |
+| `food/types-and-tuning #15` | Testing | S+ C P T | Comfort vs Nourishment split |
 | `largecontent/mod-additions #18` | Testing | S~ C P | Farmer's Delight 1.3.4 changes on the installed 1.2.4 |
 <!-- generated:status_index end open_work -->
 

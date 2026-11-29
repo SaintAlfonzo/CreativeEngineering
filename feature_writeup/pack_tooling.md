@@ -6,8 +6,8 @@ the feature-specific uses. Deploy tooling is in [deploy.md](deploy.md), the perf
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=29d9c51db6d0 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Planned 2, Testing 6), 1 Complete.
+<!-- generated:status_index begin open_work sha1=95f0d6101cf2 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 2, Testing 5), 2 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -17,7 +17,6 @@ the feature-specific uses. Deploy tooling is in [deploy.md](deploy.md), the perf
 | `tooling/conventions #2` | Testing | S | Define-once violations |
 | `tooling/conventions #6` | Testing | S C | Test recipes shipped |
 | `tooling/dictionaries #1` | Testing | S~ | item_dict tag check runs before tags load |
-| `tooling/dictionaries #2` | Testing | S | Block, fluid and NCH fluid tags not validated |
 | `tooling/generators-and-tests #1` | Testing | S | More tools in `/cdevgen` |
 <!-- generated:status_index end open_work -->
 

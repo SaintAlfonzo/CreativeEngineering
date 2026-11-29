@@ -6,7 +6,7 @@ campfire, sheetmetal tank, kitchen station and keg lines, and the coverage audit
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=1df147b038ed -->
+<!-- generated:status_index begin open_work sha1=7b68b235ea2d -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 17 open TODO rows (Testing 17), 0 Complete.
 
 | Id | Status | Tests | Change |
@@ -26,7 +26,7 @@ campfire, sheetmetal tank, kitchen station and keg lines, and the coverage audit
 | `ui/wthit #8` | Testing | C P | Blank icons left |
 | `ui/wthit #9` | Testing | C P | Barrier block visibility by permission |
 | `ui/wthit #10` | Testing | C P | Crop growing season on WTHIT |
-| `ui/wthit #11` | Testing | S C P | Silk Touch required icon |
+| `ui/wthit #11` | Testing | S+ C P | Silk Touch required icon |
 | `ui/wthit #12` | Testing | C | Silk Touch line rework |
 <!-- generated:status_index end open_work -->
 

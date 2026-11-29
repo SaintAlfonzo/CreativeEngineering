@@ -17,16 +17,15 @@ and Forge 1.19.2-43.5.1. Pack Apple Pie settings: `queueSize` 256, `startDecay` 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=679a1467782e -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 57 open TODO rows (Planned 4, Testing 53), 4 Complete.
+<!-- generated:status_index begin open_work sha1=07b4a895491d -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 51 open TODO rows (Planned 3, Testing 48), 10 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `food-tuning #15` | Planned |  | Food Dictionary: hand-made type sort mirroring the JEI food family order (after that is done) |
-| `food-tuning #46` | Planned | S C | RP standalone P9: isolation tests RPS-01 to -07 and RPI rerun |
 | `food-tuning #58` | Planned | S C | Harmony: a new source (not adzuki, not the diet ladder), e.g. a rare passive mob; applies Emptiness and hostile mob flee |
 | `food/types-and-tuning #35` | Planned | C | Food log texture instead of the fluid log texture |
-| `food-tuning #2` | Testing | S P | Diet window 30 meals (endDecay 32 -> 30), respec ages out 5 (was 8) |
+| `food-tuning #2` | Testing | S+ P | Diet window 30 meals (endDecay 32 -> 30), respec ages out 5 (was 8) |
 | `food-tuning #3` | Testing | S C | Diet Log: Apple Pie food history pages removed; last 30 meals list (duplicates shown) |
 | `food-tuning #4` | Testing | C | Diversity shown rounded down (4.97 showed 5 before milestone 5) |
 | `food-tuning #5` | Testing | C | Diet Log: per-page x, y, scale config; ladder and milestones one line lower |
@@ -46,15 +45,11 @@ and Forge 1.19.2-43.5.1. Pack Apple Pie settings: `queueSize` 256, `startDecay` 
 | `food-tuning #25` | Testing | S P | Effect unlocks (and their messages) wait until the unique-food gate first opens |
 | `food-tuning #26` | Testing | C | Diet Log diversity icon: eaten non-drink food closest to the window's average meal value (newest on a tie); else seeds, moss, rotten flesh, spider eye or dandelion leaf |
 | `food-tuning #28` | Testing | C | Food tooltip line Diversity: X (contributes Y); diversity printed with two decimals, rounded down, everywhere |
-| `food-tuning #38` | Testing | S | RP standalone P1: Jar-in-Jar bundle (Apple Pie, Carrot nested), license texts, NOTICE, mods.toml URLs, deploy and manifest updates |
-| `food-tuning #39` | Testing | S C | RP standalone P2: default ladder = Apple Pie's ladder plus 10 vanilla unlockables and slots |
-| `food-tuning #40` | Testing | S | RP standalone P3: diversity table loaded from any jar's solraspberrypie/diversity/*.json, ids optional, no table in the mod |
+| `food-tuning #39` | Testing | S+ C | RP standalone P2: default ladder = Apple Pie's ladder plus 10 vanilla unlockables and slots |
 | `food-tuning #41` | Testing | S C | RP standalone P4: move Diet Log rename, recipe removal and item_dict keys out of the pack into Raspberry Pie |
-| `food-tuning #42` | Testing | S | RP standalone P5: standalone defaults: Apple Pie default settings, recommended settings file, start warnings |
-| `food-tuning #43` | Testing | S | RP standalone P6: Fleet-Footed mixin guard (member check, require 0, one warning) |
 | `food-tuning #44` | Testing | S C | RP standalone P7: pack ladder from the scratchpad (toggles, tick markers, hover taglines, new effect ids) |
-| `food-tuning #45` | Testing | S | RP standalone P8: pack diversity table moves to Creative Delight; pack sets Apple Pie values |
-| `food-tuning #47` | Testing | S C | Wither Immunity effect for the Raspberry Pie pack ladder (reserved unlock 22 at 47.1) |
+| `food-tuning #46` | Testing | S~ C~ | RP standalone P9: isolation tests RPS-01 to -07 and RPI rerun |
+| `food-tuning #47` | Testing | S+ C | Wither Immunity effect for the Raspberry Pie pack ladder (reserved unlock 22 at 47.1) |
 | `food-tuning #48` | Testing | S C | Satiated (minecraft:saturation) as the RP pack ladder's final permanent buff at 100: V10 exception for flat rungs |
 | `food-tuning #49` | Testing | S C | RP ladder: a later unlock replaces its parts (Clinging hides Climbing; Recovering hides Poison Immunity and Wither Immunity) |
 | `food-tuning #50` | Testing | S C | RP ladder: once a permanent buff of an effect is active, a slot holding that effect grays out with a free respec |
@@ -68,11 +63,10 @@ and Forge 1.19.2-43.5.1. Pack Apple Pie settings: `queueSize` 256, `startDecay` 
 | `food-tuning #59` | Testing | C | Diet Log polish: gate warning on one line, Ladder page bar and key lower (stacked icons clear the Highest line), Milestones text column after the widest value, Diet Log and Food Dictionary tooltip lines |
 | `food-tuning #60` | Testing | S C | Pack ladder milestones are whole numbers, distinct values kept distinct (gen_rp_ladder.py decimals 0, least-distance spread) |
 | `food-tuning #61` | Testing | C | Bug fixed: food tooltips were an empty zero-size frame on launches where Iceberg's title break ran before the Raspberry Pie reorder (rows landed in the Legendary Tooltips title) |
-| `food/types-and-tuning #21` | Testing | S C P T | Spice of Life selectable unlock bonus |
+| `food/types-and-tuning #21` | Testing | S+ C P T | Spice of Life selectable unlock bonus |
 | `food/types-and-tuning #29` | Testing | C | Raspberry Pie item tooltip: "Doesn't run programs" |
-| `food/types-and-tuning #30` | Testing | S | Raspberry Pie: player reset command |
 | `food/types-and-tuning #32` | Testing | C | Diet Log progress bar: windowed milestones |
-| `food/types-and-tuning #33` | Testing | S P | Extra hearts at 0 diversity; damage when max health is lowered |
+| `food/types-and-tuning #33` | Testing | S+ P | Extra hearts at 0 diversity; damage when max health is lowered |
 | `food/types-and-tuning #36` | Testing | C P | Minimum foods to activate shown wrong in the book |
 | `food/types-and-tuning #37` | Testing | C | Diet Log milestone icons and colors missing |
 | `food/types-and-tuning #38` | Testing | C | Apple Pie pages still at the end of the Diet Log |

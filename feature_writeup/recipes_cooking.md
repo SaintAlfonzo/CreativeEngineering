@@ -7,16 +7,15 @@ fixes in [food.md](food.md); the sample syringe in [engineering.md](engineering.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=f9d6a13dd675 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 33 open TODO rows (Planned 1, In Progress 7, Testing 25), 1 Complete.
+<!-- generated:status_index begin open_work sha1=ec2fbf1f074f -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 33 open TODO rows (Planned 3, In Progress 4, Testing 26), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
+| `dishes/meals #21` | Planned | S C P | Meal-specific ingredients audit |
+| `dishes/meals #24` | Planned | S C P | Extra veggie omelette recipe |
 | `dishes/meals #37` | Planned | S C P | Pancake coverings review |
-| `dishes/jams #2` | In Progress | S C P | Jam crafting: 4 fruit, sugar, lemon slice for 2 jam |
 | `dishes/jams #3` | In Progress | S C P | Recipes use jam, never bottled jam or jelly |
-| `dishes/meals #21` | In Progress | S C P | Meal-specific ingredients audit |
-| `dishes/meals #24` | In Progress | S C P | Extra veggie omelette recipe |
 | `dishes/meals #31` | In Progress | S C P | Nut butter sandwich |
 | `merges/dishes #5` | In Progress | S C P | Merge cheesy pastas |
 | `merges/dishes #8` | In Progress | S C P | Pizza and quiche |
@@ -24,25 +23,26 @@ fixes in [food.md](food.md); the sample syringe in [engineering.md](engineering.
 | `baking/baked-goods #23` | Testing | SQ-FF-22 SQ-FF-26 SQ-FF-27 | Oatmeal cookies from oat dough |
 | `baking/baked-goods #24` | Testing | C | No shapeless pie-to-crust recipes |
 | `baking/baked-goods #25` | Testing | S~ C P | Sponge cake becomes sponge pie |
-| `baking/baked-goods #26` | Testing | S~ P | Honey cake honey and comb split |
+| `baking/baked-goods #26` | Testing | S+ P | Honey cake honey and comb split |
 | `baking/baked-goods #27` | Testing | S+ C P | Dough block for every dough |
 | `cooking/kitchen #10` | Testing | S+ P | Bamboo bowl, mortar and pestle grinding |
 | `dishes/ingredients #1` | Testing | S+ C P | Cornmeal |
 | `dishes/ingredients #14` | Testing | S+ C P | Cornmeal fixes (priority) |
 | `dishes/ingredients #25` | Testing | S+ P | Cabbage cutting gives 4 leaves |
+| `dishes/jams #2` | Testing | S C P | Jam crafting: 4 fruit, sugar, lemon slice for 2 jam |
 | `dishes/jams #4` | Testing | S+ C P | Grape and cherry jam |
-| `dishes/jams #8` | Testing | S C P | Pack jam line: new jars, jam and jello blocks, jellos, cauldrons |
+| `dishes/jams #8` | Testing | S+ C P | Pack jam line: new jars, jam and jello blocks, jellos, cauldrons |
 | `dishes/meals #9` | Testing | S+ C P T | Gold food cheap in machines |
 | `dishes/meals #22` | Testing | S+ C P | Overnight oats |
 | `dishes/meals #23` | Testing | S C P | Fried egg and omelette batches |
-| `dishes/meals #27` | Testing | S C P | Pineapple pizza |
-| `dishes/meals #32` | Testing | S~ C P | Remove mhadjeb |
+| `dishes/meals #27` | Testing | S+ C P | Pineapple pizza |
+| `dishes/meals #32` | Testing | S+ C P | Remove mhadjeb |
 | `dishes/meals #36` | Testing | S+ C P | Cacciatore takes chicken cuts |
-| `food/drinks #9` | Testing | S C P | Bayberry soup becomes juice |
+| `food/drinks #9` | Testing | S+ C P | Bayberry soup becomes juice |
 | `food/drinks #10` | Testing | S~ P | Azalea tea and tea audit |
 | `merges/dishes #6` | Testing | S+ C P | Merge Caesar salads |
-| `recipes/cooking #1` | Testing | S P | Smoker recipe |
-| `recipes/cooking #2` | Testing | S P | Vanilla cake removed |
+| `recipes/cooking #1` | Testing | S+ P | Smoker recipe |
+| `recipes/cooking #2` | Testing | S+ P | Vanilla cake removed |
 | `recipes/cooking #3` | Testing | S+ P | Comment and id fixes |
 | `recipes/cooking #4` | Testing | S+ P | 12 shulker bowls from a shell |
 <!-- generated:status_index end open_work -->

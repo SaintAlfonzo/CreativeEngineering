@@ -14,13 +14,13 @@ villager food pool. Village corn farms are handled elsewhere. Nothing else from 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=467753cc6393 -->
+<!-- generated:status_index begin open_work sha1=10ba90fa838b -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `largecontent/mod-additions #31` | Planned | S | Corn Delight chest loot never loads |
-| `largecontent/mod-additions #24` | Testing | S~ C P T | Corn Delight 1.2.11 changes on the installed 1.0.3 |
+| `largecontent/mod-additions #24` | Testing | S+ C P T | Corn Delight 1.2.11 changes on the installed 1.0.3 |
 <!-- generated:status_index end open_work -->
 
 ## 1. How it was read

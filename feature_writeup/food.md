@@ -10,8 +10,8 @@ wrong today and how tuning will work.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=55e0e7cf1782 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 25 open TODO rows (Planned 2, Pinned 1, In Progress 4, Testing 18), 0 Complete.
+<!-- generated:status_index begin open_work sha1=d5628e5e88c3 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 25 open TODO rows (Planned 2, Pinned 1, In Progress 3, Testing 19), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -19,9 +19,8 @@ wrong today and how tuning will work.
 | `food/types-and-tuning #1` | Planned | S P T | Food tuning system (values per type, Spice of Life complexity, canned parity) |
 | `food/types-and-tuning #12` | Pinned | S P T | Spice of Life much slower |
 | `dishes/ingredients #22` | In Progress | S C P | Honeycomb as sugar, honey and spread |
-| `food/seasoning #3` | In Progress | SQ-FF-30 SQ-FF-31 SQ-FF-32 CQ-FF-06 | New seasonings |
+| `food/seasoning #3` | In Progress | S C P | New seasonings |
 | `food/types-and-tuning #3` | In Progress | S P T | Golden food changes vanilla values |
-| `food/types-and-tuning #16` | In Progress | S C P | Spice of Life carrot for the food dictionary only |
 | `dairy-fats-and-batter #1` | Testing | SQ-FO-17 CQ-FO-63 | Whale oil lamp |
 | `dairy-fats-and-batter #3` | Testing | SQ-FO-18 CQ-FO-64 | Whale oil lamp fuel: oil tank, burn rate, refill, config |
 | `dishes/ingredients #23` | Testing | S~ C P T | Powdered sugar recipe rebalance |
@@ -34,12 +33,13 @@ wrong today and how tuning will work.
 | `food/types-and-tuning #2` | Testing | S+ C P | Canned Goods data broken |
 | `food/types-and-tuning #4` | Testing | S~ P T | Spice of Life config |
 | `food/types-and-tuning #5` | Testing | S+ P | Placed pies and non-vanilla cakes don't count for SoL |
-| `food/types-and-tuning #6` | Testing | S P | Vanilla egg -> `#forge:eggs` in recipes |
+| `food/types-and-tuning #6` | Testing | S+ P | Vanilla egg -> `#forge:eggs` in recipes |
 | `food/types-and-tuning #11` | Testing | S C P | Food tests FO-02 to FO-28 |
-| `food/types-and-tuning #22` | Testing | S C P | Golden food and gilded food recipes |
+| `food/types-and-tuning #16` | Testing | S+ C P | Spice of Life carrot for the food dictionary only |
+| `food/types-and-tuning #22` | Testing | S+ C P | Golden food and gilded food recipes |
 | `food/types-and-tuning #23` | Testing | C P | Call enchanted golden food gilded in language |
-| `merges/dishes #7` | Testing | S C P | Merge nut butter and nut mash |
-| `rice-egg-and-sushi #1` | Testing | S P | Bird eggs fry into the fried egg; parrot, turtle and reptile eggs do not |
+| `merges/dishes #7` | Testing | S+ C P | Merge nut butter and nut mash |
+| `rice-egg-and-sushi #1` | Testing | S+ P | Bird eggs fry into the fried egg; parrot, turtle and reptile eggs do not |
 <!-- generated:status_index end open_work -->
 
 The pack has **1030 edible items** from 40 mods (plus 139 food blocks: placed cakes, pies, feasts and jelly bottles, and 33

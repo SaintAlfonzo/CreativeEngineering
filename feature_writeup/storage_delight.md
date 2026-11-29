@@ -17,12 +17,12 @@ bamboo and cherry sets); pale oak and poplar have no wood here.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=8b6df0599d2c -->
+<!-- generated:status_index begin open_work sha1=1ee4af0c8e9f -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `largecontent/mod-additions #33` | Testing | S~ C P | Storage Delight 26.10.05 changes on the installed 25.12.09 |
+| `largecontent/mod-additions #33` | Testing | S+ C P | Storage Delight 26.10.05 changes on the installed 25.12.09 |
 <!-- generated:status_index end open_work -->
 
 ## 1. How it was read

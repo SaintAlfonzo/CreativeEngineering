@@ -7,18 +7,18 @@ except the parts that already have a writeup: components, coils and the sample s
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=c8fa02922ba2 -->
+<!-- generated:status_index begin open_work sha1=1a0558dde193 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 2, In Progress 1, Testing 4), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `engineering/dreams-and-desires #9` | Planned | S C P | Bark cleanup for removed woods |
 | `recipes/engineering #6` | Planned | S P T | Create add-on machine recipes on components |
-| `recipes/engineering #1` | In Progress | S P | Blast furnace and dispenser recipes |
+| `recipes/engineering #1` | In Progress | S P | Blast furnace recipe and Little Logistics |
 | `recipes/engineering #2` | Testing | S P | Amethyst crushing clash |
 | `recipes/engineering #3` | Testing | S P | Smaller findings |
 | `recipes/engineering #5` | Testing | S C P | Bucket recipes |
-| `recipes/engineering #7` | Testing | S P | IE filling for treated planks |
+| `recipes/engineering #7` | Testing | S+ P | IE filling for treated planks |
 <!-- generated:status_index end open_work -->
 
 | Part | Status |

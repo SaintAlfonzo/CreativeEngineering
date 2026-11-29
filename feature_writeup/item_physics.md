@@ -2,7 +2,7 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=5eeb8e4d4de0 -->
+<!-- generated:status_index begin open_work sha1=9af6ce596ce8 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 5, Testing 5), 0 Complete.
 
 | Id | Status | Tests | Change |
@@ -13,9 +13,9 @@
 | `item-physics #15` | Planned |  | Long-tail leftovers: agent proposes a family per item in the leftovers CSV for the owner to edit |
 | `items/item-physics #7` | Planned | S P T | Player speed in lava; Lava Vision shown as Lava Swimmer: water-like lava movement and built-in fire immunity |
 | `items/item-physics #1` | Testing | S P | Fire / lava split, float / sink tags, burn transforms |
-| `items/item-physics #2` | Testing | S P | Classify modded items |
-| `items/item-physics #3` | Testing | S P | Allurement curses and item physics |
-| `items/item-physics #5` | Testing | S P | Golden egg gets gravity |
+| `items/item-physics #2` | Testing | S+ P | Classify modded items |
+| `items/item-physics #3` | Testing | S+ P | Allurement curses and item physics |
+| `items/item-physics #5` | Testing | S+ P | Golden egg gets gravity |
 | `items/item-physics #6` | Testing | C P T | Light items skim on water; lavaproof items except heavy blocks skim on lava |
 <!-- generated:status_index end open_work -->
 

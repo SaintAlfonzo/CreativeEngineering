@@ -11,13 +11,13 @@ naturally are absent. Mobs that are not `Animal` (fish, jellyfish, lobster) are 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=c92a25a7ee21 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (In Progress 2), 0 Complete.
+<!-- generated:status_index begin open_work sha1=a64f11e4244b -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `mobs/bees #1` | In Progress | S P | Bee breeding flower audit |
-| `mobs/tweaks #14` | In Progress | S C P | Animal breeding item audit |
+| `mobs/bees #1` | Testing | S+ P | Bee breeding flower audit |
+| `mobs/tweaks #14` | Testing | S+ C P | Animal breeding item audit |
 <!-- generated:status_index end open_work -->
 
 ## 1. Result in short

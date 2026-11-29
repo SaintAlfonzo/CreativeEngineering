@@ -2,13 +2,13 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=ac1333a68a0b -->
+<!-- generated:status_index begin open_work sha1=43b373fe8d4d -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 1, Testing 2), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `loot/trader #3` | Planned | S P | Lightman's Currency with Wares |
-| `loot/trader #2` | Testing | S P | Fewer Wares trades |
+| `loot/trader #2` | Testing | S+ P | Fewer Wares trades |
 | `loot/trader #4` | Testing | S P T | Rustic pepper seeds from the wandering trader (rare) |
 <!-- generated:status_index end open_work -->
 

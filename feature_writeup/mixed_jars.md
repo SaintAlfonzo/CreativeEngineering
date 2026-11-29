@@ -2,11 +2,12 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=bfa48a8430a7 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Planned 4, Testing 4), 0 Complete.
+<!-- generated:status_index begin open_work sha1=910694190943 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Bug 1, Planned 4, Testing 3), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
+| `items/jars #7` | Bug | S P | Create pump does not fill the Supplementaries jar |
 | `items/jars #1` | Planned | S C P T | Jar capacity rework |
 | `items/jars #2` | Planned | C P | New jar contents |
 | `items/jars #3` | Planned | S C P | More foods in jars |
@@ -14,7 +15,6 @@
 | `baking/baked-goods #11` | Testing | S+ C P | Mixed cookie jars |
 | `items/jars #4` | Testing | C P | Soups and stews take 1 jar space |
 | `items/jars #6` | Testing | C | Reword the Jar Storage "one kind per jar" JEI row (hyperxp and toast) |
-| `items/jars #7` | Testing | S+ P | Create pump does not fill the Supplementaries jar |
 <!-- generated:status_index end open_work -->
 
 | Part | Status | Where |

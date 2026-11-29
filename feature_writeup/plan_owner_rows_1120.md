@@ -1,7 +1,7 @@
 # Owner row batch (2026-11-20)
 
-<!-- generated:status_index begin open_work sha1=fea900a452a5 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 26 open TODO rows (In Progress 1, Testing 25), 4 Complete.
+<!-- generated:status_index begin open_work sha1=b935bd65e345 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 24 open TODO rows (In Progress 1, Testing 23), 6 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -9,28 +9,26 @@
 | `baking-types-and-bakeware #1` | Testing | SQ-FF-28 | Gingerbread block recipes |
 | `baking/baked-goods #39` | Testing | SQ-FF-26 SQ-FF-27 CQ-FF-05 | Baked families: croissant to misc baked, plain donut beside the cider donut |
 | `conventions #39` | Testing | SQ-RFX-28 | Creative Compat config comments: British spelling of color (CompatConfig.java lines 112, 1426) |
-| `creativebrewing/publish #25` | Testing | S | Delight's IE Bottling dough recipe writes a tag as its result |
 | `crops #59` | Testing | SQ-BOT-08 | Botany Pots rules |
-| `dishes/ingredients #36` | Testing | S C P | Bone broth as a fluid |
-| `dishes/ocean #11` | Testing | S C P | Guardian Shell: guardian drop and cutting |
-| `dishes/ocean #12` | Testing | S P | Guardian Soup recipe |
-| `farming/composting #5` | Testing | S P | Expand organic compost |
-| `farming/composting #6` | Testing | S P | Merge the organic mash compost recipe |
+| `dishes/ingredients #36` | Testing | S+ C P | Bone broth as a fluid |
+| `dishes/ocean #11` | Testing | S+ C P | Guardian Shell: guardian drop and cutting |
+| `dishes/ocean #12` | Testing | S+ P | Guardian Soup recipe |
+| `farming/composting #5` | Testing | S+ P | Expand organic compost |
+| `farming/composting #6` | Testing | S+ P | Merge the organic mash compost recipe |
 | `farming/crops #36` | Testing | SQ-BOT-06 SQ-BOT-07 CQ-BOT-01 | Every seed in the Botany Pots |
 | `gear/tuning #12` | Testing | S | End gear recipes configurable |
 | `items/jars #6` | Testing | C | Reword the Jar Storage "one kind per jar" JEI row (hyperxp and toast) |
 | `jei/jei-coverage #29` | Testing | C | Maple bacon and cookies missing from JEI |
 | `largecontent/mod-additions #46` | Testing | S P | Hostile Delight: Magma and Slime Brownies |
-| `largecontent/mod-additions #48` | Testing | S P | Hostile Delight: rotten foods hunger type, not saltable |
-| `largecontent/mod-additions #49` | Testing | S P | Hostile Delight: Suspicious Bacon and Eggs assembly |
+| `largecontent/mod-additions #48` | Testing | S+ P | Hostile Delight: rotten foods hunger type, not saltable |
+| `largecontent/mod-additions #49` | Testing | S+ P | Hostile Delight: Suspicious Bacon and Eggs assembly |
 | `licence/cd #4` | Testing | S | Rewrite the Miner's Delight potted gossypium loot table |
-| `loot/tables #18` | Testing | S P | Remove Lexica Botania from loot |
-| `loot/trader #2` | Testing | S P | Fewer Wares trades |
-| `potions/enchanting #1` | Testing | S P | Enchanted books out of villager trades |
-| `recipes/metal #5` | Testing | S P | Polished iron bars stonecutting removed |
-| `recipes/wood #1` | Testing | S P | Twisted wood duplicate |
-| `rice-egg-and-sushi #1` | Testing | S P | Bird eggs fry into the fried egg; parrot, turtle and reptile eggs do not |
-| `tooling/dictionaries #2` | Testing | S | Block, fluid and NCH fluid tags not validated |
+| `loot/tables #18` | Testing | S+ P | Remove Lexica Botania from loot |
+| `loot/trader #2` | Testing | S+ P | Fewer Wares trades |
+| `potions/enchanting #1` | Testing | S+ P | Enchanted books out of villager trades |
+| `recipes/metal #5` | Testing | S+ P | Polished iron bars stonecutting removed |
+| `recipes/wood #1` | Testing | S+ P | Twisted wood duplicate |
+| `rice-egg-and-sushi #1` | Testing | S+ P | Bird eggs fry into the fried egg; parrot, turtle and reptile eggs do not |
 <!-- generated:status_index end open_work -->
 
 Status: **G0 to G6 built and installed 2026-11-21, G7 tooling built 2026-11-22** (the Quark list and tag fixes wait for the owner's `/dumpall`; `farming/crops #3` log lists what is left). Per-row state is in the TODO rows. The owner picked 28 TODO rows on 2026-11-20 (chat), mostly small ones. The

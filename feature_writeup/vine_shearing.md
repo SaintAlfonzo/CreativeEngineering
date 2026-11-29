@@ -2,12 +2,12 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=f1f150254dbc -->
+<!-- generated:status_index begin open_work sha1=216d1fc867d5 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `potions/enchanting #5` | Testing | S C P | Floral enchantment: shearing vines |
+| `potions/enchanting #5` | Testing | S+ C P | Floral enchantment: shearing vines |
 <!-- generated:status_index end open_work -->
 
 | Part | Status | Files | Knobs |

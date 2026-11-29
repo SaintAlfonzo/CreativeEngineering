@@ -4,7 +4,7 @@ The level caps (section 3) ship in Creative Common 1.3.0 ([creative_engineering.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=744eaefe8b75 -->
+<!-- generated:status_index begin open_work sha1=1b192982f622 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 25 open TODO rows (Planned 4, In Progress 3, Testing 18), 2 Complete.
 
 | Id | Status | Tests | Change |
@@ -16,13 +16,13 @@ The level caps (section 3) ship in Creative Common 1.3.0 ([creative_engineering.
 | `pack/release #5` | In Progress | S | `/dumpall` refresh with the ports |
 | `potions/potions #8` | In Progress | S P | Total-overlap effect groups |
 | `ui/effects #1` | In Progress | C | JEED descriptions for 11 effects |
-| `alcohol/vineryport #27` | Testing | S C P | Jellie Wine: the enchanted golden apple set |
+| `alcohol/vineryport #27` | Testing | S+ C P | Jellie Wine: the enchanted golden apple set |
 | `interface #24` | Testing | C | Inventory effect list: permanent effects (armor, charm, beacon, diet) in a second column right of the timed ones |
 | `potions/effects #8` | Testing | C | Intoxicated visible in game; audit auto-hidden effects |
 | `potions/effects #9` | Testing | S+ C P | Effect swaps and removals |
 | `potions/effects #10` | Testing | S+ C P | Compound effects |
 | `potions/effects #11` | Testing | S+ P T | Copper poisoning |
-| `potions/effects #13` | Testing | S P | Phantom Bane skips phantoms for every player |
+| `potions/effects #13` | Testing | S+ P | Phantom Bane skips phantoms for every player |
 | `potions/effects #14` | Testing | S+ P | Double Jump overrides Jump Boost |
 | `potions/potions #5` | Testing | S+ P | Luck brewed twice |
 | `ui/effects #2` | Testing | C P | Wrong or partial JEED descriptions |

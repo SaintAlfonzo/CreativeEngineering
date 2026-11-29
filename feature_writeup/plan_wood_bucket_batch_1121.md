@@ -1,12 +1,12 @@
 # Wooden bucket, composter and small-feature batch (written 2026-11-21)
 
-<!-- generated:status_index begin open_work sha1=83ce88b818ca -->
+<!-- generated:status_index begin open_work sha1=8b82b5df44ec -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 14 open TODO rows (Testing 14), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `blocks/new #15` | Testing | S C P | Wooden cauldron holds only water |
-| `cooking/kitchen #25` | Testing | S~ C P | Stone cutting boards |
+| `cooking/kitchen #25` | Testing | S+ C P | Stone cutting boards |
 | `dishes/meals #48` | Testing | S C P | Integrate Kebab Sandwich (Bibimbap dropped) |
 | `engineering-recipes #1` | Testing | S C P | Goat milk and nut milk in wooden buckets and cauldrons |
 | `engineering/sawmill-and-components #2` | Testing | S | Sawmill recipes off the manual pipeline |

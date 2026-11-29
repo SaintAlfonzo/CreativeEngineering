@@ -17,12 +17,12 @@ a 1.21 save, so its chest, item frame and cooking pot contents load empty on 1.1
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=57e9d2e46259 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Bug 1, Testing 1), 0 Complete.
+<!-- generated:status_index begin open_work sha1=7e5971e7cf6c -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `largecontent/mod-additions #27` | Bug | S~ C P | Farmer's Structures 1.0.6 donor |
+| `largecontent/mod-additions #27` | Testing | S+ C P | Farmer's Structures 1.0.6 donor |
 | `largecontent/mod-additions #30` | Testing | S | Farmer's Structures cook house pool names |
 <!-- generated:status_index end open_work -->
 

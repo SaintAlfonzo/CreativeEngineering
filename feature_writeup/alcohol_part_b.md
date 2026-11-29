@@ -9,7 +9,7 @@ jars as resource donors, 4.8)**
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=ee138b62f98f -->
+<!-- generated:status_index begin open_work sha1=6254d24eef81 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 2, Pinned 1, In Progress 1, Testing 6), 0 Complete.
 
 | Id | Status | Tests | Change |
@@ -22,7 +22,7 @@ jars as resource donors, 4.8)**
 | `alcohol/vineryport #2` | Testing | S~ C~ P | Decisions built with the recommendation |
 | `alcohol/vineryport #9` | Testing | S C P T | Grape stomping: 12 grapes, 4 stomps, 4 bottles |
 | `alcohol/vineryport #14` | Testing | S+ C P | Vinery village houses |
-| `alcohol/vineryport #27` | Testing | S C P | Jellie Wine: the enchanted golden apple set |
+| `alcohol/vineryport #27` | Testing | S+ C P | Jellie Wine: the enchanted golden apple set |
 | `ui/effects #3` | Testing | C P | Merge backported effect descriptions with JEED |
 <!-- generated:status_index end open_work -->
 

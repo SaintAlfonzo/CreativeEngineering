@@ -5,7 +5,7 @@ saturation value decides between them. Written so the owner can set pack rules (
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=fc7b068ff468 -->
+<!-- generated:status_index begin open_work sha1=a08e7def8a2a -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (Planned 2, In Progress 1, Testing 1), 0 Complete.
 
 | Id | Status | Tests | Change |
@@ -13,7 +13,7 @@ saturation value decides between them. Written so the owner can set pack rules (
 | `food/types-and-tuning #18` | Planned | S P T | Other effects on high-value meals |
 | `food/types-and-tuning #25` | Planned | S P T | Formless foods need another effect |
 | `textures/food #5` | In Progress | S P T | Comfort vs Nourishment rule |
-| `food/types-and-tuning #15` | Testing | S~ C P T | Comfort vs Nourishment split |
+| `food/types-and-tuning #15` | Testing | S+ C P T | Comfort vs Nourishment split |
 <!-- generated:status_index end open_work -->
 
 | Part | Status |

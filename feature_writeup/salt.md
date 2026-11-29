@@ -14,12 +14,8 @@ seasonings: [seasonings.md](seasonings.md).
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=bb13bb01e7d0 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creativedelight/members #52` | Testing | S | Salt config into the Creative Delight config (R3) |
+<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
 <!-- generated:status_index end open_work -->
 
 ## 1. What was built

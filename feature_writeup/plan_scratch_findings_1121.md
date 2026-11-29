@@ -1,11 +1,11 @@
 # Plan: scratch findings 2026-11-21 (r1120nv)
 
-<!-- generated:status_index begin open_work sha1=8c8251b0a719 -->
+<!-- generated:status_index begin open_work sha1=792f18c424d7 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Bug 1, Testing 9), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `jars #15` | Bug | SQ-JFP-01 SQ-JFP-02 SQ-JFP-03 SQ-JFP-04 SQ-JFP-05 | Create pump moves no fluid between a tank and a jar |
+| `jars #15` | Bug | S P | Create pump moves no fluid between a tank and a jar |
 | `camera-bags #5` | Testing | SQ-RFX-27 | Old plain camera bag lost on load |
 | `creative-calendar #1` | Testing | SQ-PST-03 SQ-PST-08 SQ-PST-10c SQ-PST-11 SQ-PST-11b | Grass spreads as fast in winter as in spring |
 | `largecontent/mod-additions #52` | Testing |  | Hearth and Harvest: pigs get both Quark's and H&H's litters |

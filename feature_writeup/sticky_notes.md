@@ -8,13 +8,13 @@ art donors with their gameplay off; then they are dropped. Test prefix `SN-`. Tr
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=d80339e2af87 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Planned 1, Pinned 1, Testing 6), 0 Complete.
+<!-- generated:status_index begin open_work sha1=fb8b58c655a9 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Planned 2, Testing 6), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
+| `largecontent/stickynotes #5` | Planned | C P | Own art for Creative Labels, then drop both donor jars |
 | `largecontent/stickynotes #6` | Planned | S C P | Colorful ink |
-| `largecontent/stickynotes #5` | Pinned | C P | Own art for Creative Labels, then drop both donor jars |
 | `cooking/kitchen #5` | Testing | C P | Returned serve items don't stack |
 | `largecontent/stickynotes #1` | Testing | S+ C P | Creative Labels: `face_paper` block + placed sticky notes |
 | `largecontent/stickynotes #2` | Testing | S+ C P | Creative Labels: note items, screen, item labels, eraser, tooltips |

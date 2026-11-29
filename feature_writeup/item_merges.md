@@ -12,8 +12,8 @@ reaches a player. Open merges are in [todo/TODO.md](todo/TODO.md) family `merges
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=0b0cde2fd10d -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 31 open TODO rows (In Progress 7, Testing 24), 0 Complete.
+<!-- generated:status_index begin open_work sha1=dc8a5bddb61d -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 30 open TODO rows (In Progress 7, Testing 23), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -24,21 +24,20 @@ reaches a player. Open merges are in [todo/TODO.md](todo/TODO.md) family `merges
 | `merges/materials #1` | In Progress | S C P | Merge cardboard |
 | `merges/materials #2` | In Progress | S C P | Merge rope |
 | `merges/materials #4` | In Progress | S P | Crate and bag merge |
-| `creative-common-publish #10` | Testing | S | Move the pack's removed-item list and tag-strip script out of Common into the pack |
 | `merges/dishes #1` | Testing | S+ C P | Fish and chips |
 | `merges/dishes #2` | Testing | S+ C P | Mashed potatoes: split, not merged |
 | `merges/dishes #3` | Testing | S+ C P | Stuffed peppers: remove Veggies Delight's |
-| `merges/dishes #4` | Testing | S C P | Merge potato salad |
+| `merges/dishes #4` | Testing | S+ C P | Merge potato salad |
 | `merges/dishes #6` | Testing | S+ C P | Merge Caesar salads |
-| `merges/dishes #7` | Testing | S C P | Merge nut butter and nut mash |
-| `merges/dishes #9` | Testing | S C P | Merge kimchis |
+| `merges/dishes #7` | Testing | S+ C P | Merge nut butter and nut mash |
+| `merges/dishes #9` | Testing | S+ C P | Merge kimchis |
 | `merges/dishes #11` | Testing | S+ C P | Drop fish tempura |
-| `merges/drinks #1` | Testing | S~ P | Dandelion juice and tea |
+| `merges/drinks #1` | Testing | S+ P | Dandelion juice and tea |
 | `merges/fruit #1` | Testing | S+ C P | Merge cantaloupe and hami melon |
 | `merges/fruit #2` | Testing | S P | Apple (define) and the green apple source |
 | `merges/materials #3` | Testing | S C P | Rotten flesh: own prepared block and flesh |
-| `merges/mobs #1` | Testing | S P | Merge monkeys |
-| `pack/server #20` | Testing | S~ P | Item merge swap passes in the recipe event |
+| `merges/mobs #1` | Testing | S+ P | Merge monkeys |
+| `pack/server #20` | Testing | S+ P | Item merge swap passes in the recipe event |
 | `textures/merges #1` | Testing | C P | Potato salad texture |
 | `textures/merges #2` | Testing | C P | Caesar salad texture |
 | `textures/merges #3` | Testing | C P | Nut butter sandwich texture |

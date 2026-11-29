@@ -20,14 +20,14 @@ asks for it by name. Upstream bugs are fixed.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=8c20f27b7fe0 -->
+<!-- generated:status_index begin open_work sha1=da9f2a2cec01 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 1, In Progress 1, Testing 1), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `largecontent/mod-additions #77` | Planned | none | Cold Sweat: add or integrate? |
 | `largecontent/mod-additions #74` | In Progress | none | Investigate Create: Power Grid (voltage system) |
-| `largecontent/mod-additions #78` | Testing | S P | Power Grid: wire block does not drop when the block under it breaks, and cannot be broken by hand |
+| `largecontent/mod-additions #78` | Testing | S+ P | Power Grid: wire block does not drop when the block under it breaks, and cannot be broken by hand |
 <!-- generated:status_index end open_work -->
 
 | Part | Where | Status |

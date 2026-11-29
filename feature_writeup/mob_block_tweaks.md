@@ -5,17 +5,17 @@ listed here in the backlog, are in [gear_tuning.md](gear_tuning.md).
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=9fa2c11ef669 -->
+<!-- generated:status_index begin open_work sha1=458d9937964d -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Testing 8), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `farming/trees #1` | Testing | S+ P T | Leaf life distance + decay timing + Fast Leaf Decay port |
-| `flowers #3` | Testing | S P | Bushier Flowers worldgen off file by file |
+| `flowers #3` | Testing | S+ P | Bushier Flowers worldgen off file by file |
 | `mobs/tweaks #1` | Testing | S~ P | Mob and block tweaks |
 | `mobs/tweaks #5` | Testing | S P T | Quark monster boxes |
 | `mobs/tweaks #6` | Testing | S C P | Named mobs |
-| `mobs/tweaks #7` | Testing | S P | Seagulls can't take lunchboxes |
+| `mobs/tweaks #7` | Testing | S~ P | Seagulls can't take lunchboxes |
 | `mobs/tweaks #12` | Testing | C | MCA villager eye color |
 | `mobs/tweaks #15` | Testing | S P | Villagers: gates solid, Dramatic Doors usable, ladders |
 <!-- generated:status_index end open_work -->

@@ -19,30 +19,30 @@ cannot be copied; its item ids and facts are only referenced (the item dictionar
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=9cecc185ff83 -->
+<!-- generated:status_index begin open_work sha1=086cc1a20d7f -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 22 open TODO rows (Planned 3, Pinned 1, In Progress 4, Testing 14), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `dishes/ocean #6` | Planned | S C P | Caviar use audit |
 | `dishes/ocean #13` | Planned | S P | Fugu poisoning chance |
-| `largecontent/mod-additions #14` | Planned | S C P | Rolls Delight, when added |
+| `largecontent/mod-additions #14` | Planned | S C P | Roll recipes across mods and new placeable roll blocks |
 | `dishes/ocean #14` | Pinned | S C | Elder guardian chunk source |
 | `creativedelight/members #6` | In Progress | S C P | Ocean's and Oceanic: fishing tags and integration pass |
 | `largecontent/mod-additions #5` | In Progress | S C P | Integrate Ocean's Delight and Oceanic Delight |
 | `largecontent/mod-additions #7` | In Progress | S~ C P T | Miner's Delight: merged backport (1.1.2 + 1.4.5 in one 1.19.2 jar, Vinery donor-jar method) |
 | `largecontent/mod-additions #9` | In Progress | S C | Add `mod_sides.md` rows and common integration for the five 2026-10-23 jars |
 | `dishes/ocean #1` | Testing | S~ C P T | Fishing net: cooldown, tooltips, loot by biome |
-| `dishes/ocean #2` | Testing | S C P | Fish egg roll accepts eggs |
+| `dishes/ocean #2` | Testing | S+ C P | Fish egg roll accepts eggs |
 | `dishes/ocean #3` | Testing | S+ C P | Squid and glow squid items, calamari chain |
 | `dishes/ocean #4` | Testing | S+ C P | Remove tentacles; all tentacles to calamari |
 | `dishes/ocean #5` | Testing | C P | Salmon eggs become caviar |
 | `dishes/ocean #7` | Testing | S+ C P T | Kelp Encrusted Cod |
 | `dishes/ocean #8` | Testing | C | Oceanic Delight JEED Nourishment list |
-| `dishes/ocean #11` | Testing | S C P | Guardian Shell: guardian drop and cutting |
-| `dishes/ocean #12` | Testing | S P | Guardian Soup recipe |
+| `dishes/ocean #11` | Testing | S+ C P | Guardian Shell: guardian drop and cutting |
+| `dishes/ocean #12` | Testing | S+ P | Guardian Soup recipe |
 | `dishes/pickles-and-ferments #4` | Testing | S+ C P | Braised sea pickle accepts slices |
-| `farming/crops #27` | Testing | S P | Sea grape plant mineable with a hoe |
+| `farming/crops #27` | Testing | S+ P | Sea grape plant mineable with a hoe |
 | `farming/wild-crops #6` | Testing | S P T | Wild sea grape under the pack's placement system |
 | `largecontent/mod-additions #4` | Testing | S~ C P | Integrate End's Delight (alongside Ender's Delight) |
 | `largecontent/mod-additions #15` | Testing | S C P | End's Delight: succulent and fungus options |

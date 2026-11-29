@@ -15,13 +15,13 @@ rule unless the owner asks by name, and fixes upstream bugs.
 
 ## 0. How it was read
 
-<!-- generated:status_index begin open_work sha1=facaaaf1ecc7 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 2), 0 Complete.
+<!-- generated:status_index begin open_work sha1=a3ac5bc9e2cd -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `mod-integration #29` | Planned | S C P | Yuushya Modelling 2.4.1 backport phase A: Entity Block options, Item Block, primitives, Color Picker, History List, bugs B1 to B4 |
 | `mod-integration #36` | Planned | S C P | Yuushya Modelling 2.4.1 backport phase B: Text Block (font path rewrite for 1.19.2) |
+| `mod-integration #29` | Testing | S C P | Yuushya Modelling 2.4.1 backport phase A: Entity Block options, Item Block, primitives, Color Picker, History List, bugs B1 to B4 |
 <!-- generated:status_index end open_work -->
 
 - `python3 tools/jar_diff.py mods/yuushya-modelling-1.19.2-forge-2.2.0.jar DecompiledMods/yuushya_modelling-1.20.1-2.4.1.jar`:

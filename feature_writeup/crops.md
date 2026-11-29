@@ -4,8 +4,8 @@ Test prefix **CR-** · Last updated **2026-11-02** · Overall status **reference
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=71a50e17844f -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 25 open TODO rows (Planned 4, In Progress 3, Testing 18), 1 Complete.
+<!-- generated:status_index begin open_work sha1=1dc441a2a07d -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 25 open TODO rows (Planned 4, In Progress 2, Testing 19), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -15,9 +15,8 @@ Test prefix **CR-** · Last updated **2026-11-02** · Overall status **reference
 | `farming/wild-crops #2` | Planned | S P T | Ground limits |
 | `farming/wild-crops #3` | In Progress | S P T | Biome gaps and choices |
 | `farming/wild-crops #4` | In Progress | S P T | Sources and duplicates |
-| `food/drinks #3` | In Progress | S+ C P~ | Merges |
 | `creativedelight/members #12` | Testing | S~ P T | Wild crop system into Creative Delight |
-| `farming/crops #1` | Testing | S P | Crop findings G8 to G15 |
+| `farming/crops #1` | Testing | S+ P | Crop findings G8 to G15 |
 | `farming/crops #2` | Testing | S P | Crop parity for G-list crops |
 | `farming/crops #5` | Testing | S+ C~ P T | Realistic growth seasons |
 | `farming/crops #6` | Testing | S+ P | Apples only from apple trees |
@@ -27,11 +26,12 @@ Test prefix **CR-** · Last updated **2026-11-02** · Overall status **reference
 | `farming/crops #15` | Testing | S P | Other plants in random growth? |
 | `farming/crops #17` | Testing | S P | Wet farmland from buckets and water bottles |
 | `farming/crops #19` | Testing | S P T | Village farms grow Rustic crops by the wild-crop rules |
-| `farming/crops #20` | Testing | S~ C P | Melon and pumpkin stems connect to their own fruit |
+| `farming/crops #20` | Testing | S+ C P | Melon and pumpkin stems connect to their own fruit |
 | `farming/crops #28` | Testing | S~ P | Grasses: half-speed spread in summer and tropical seasons |
-| `farming/crops #29` | Testing | S~ P | Tomato ropes and sticks harvestable with the hoe harvest area |
-| `farming/trees #3` | Testing | S P | Lemon tree yield |
+| `farming/crops #29` | Testing | S+ P | Tomato ropes and sticks harvestable with the hoe harvest area |
+| `farming/trees #3` | Testing | S+ P | Lemon tree yield |
 | `farming/wild-crops #11` | Testing | S | Wild crop table generator misses Rustic Delight's JSON placed features |
+| `food/drinks #3` | Testing | S+ C P~ | Merges |
 | `ports/vintageport #8` | Testing | S+ P | Right-click harvest resets to age 0 |
 | `ui/wthit #10` | Testing | C P | Crop growing season on WTHIT |
 <!-- generated:status_index end open_work -->

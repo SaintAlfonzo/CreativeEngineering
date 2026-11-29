@@ -2,13 +2,13 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=1796d5070e78 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (In Progress 1, Testing 1), 0 Complete.
+<!-- generated:status_index begin open_work sha1=ba1b04c52b00 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `tooling/generators-and-tests #6` | In Progress | C | Client capture for Round 2 visual tests |
 | `generators-and-tests #18` | Testing | CQ-TXP-01, CQ-TXP-02, CQ-TXC-11, TXQ-OFF-01 to -05 | Paired client + own server runs and mismatch matrix finished; experimental Xvfb display (scratch testing expansion item 5, TX-31, TX-07) |
+| `tooling/generators-and-tests #6` | Testing | C | Client capture for Round 2 visual tests |
 <!-- generated:status_index end open_work -->
 
 | Part | Status |

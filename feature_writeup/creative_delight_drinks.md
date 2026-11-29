@@ -12,14 +12,14 @@ whole or sliced in every recipe below.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=49ffc16ce394 -->
+<!-- generated:status_index begin open_work sha1=223ba0587e0a -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (Pinned 1, Testing 3), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `food/drinks #13` | Pinned | none | Milkshake family |
-| `food/drinks #9` | Testing | S C P | Bayberry soup becomes juice |
-| `food/drinks #14` | Testing | S P | Hot cocoa and apple cider review |
+| `food/drinks #9` | Testing | S+ C P | Bayberry soup becomes juice |
+| `food/drinks #14` | Testing | S+ P | Hot cocoa and apple cider review |
 | `food/drinks #15` | Testing | S~ C P | Build the drink rules (juice, tea, coffee, new ids) |
 <!-- generated:status_index end open_work -->
 

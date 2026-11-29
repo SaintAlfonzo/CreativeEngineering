@@ -4,22 +4,28 @@ Test prefix **FF-** · Last updated **2026-11-02** · Overall status **Produce f
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=c69690f72beb -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 94 open TODO rows (Planned 8, Pinned 3, In Progress 41, Testing 42), 3 Complete.
+<!-- generated:status_index begin open_work sha1=a36bd9896590 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 93 open TODO rows (Planned 12, Pinned 4, In Progress 35, Testing 42), 4 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
+| `baking/baked-goods #12` | Planned | S C P | Durian and pineapple pie rework |
+| `baking/baked-goods #13` | Planned | S C P | Cherry pie |
+| `baking/baked-goods #14` | Planned | S C P | Unobtainable pie slices |
 | `baking/baked-goods #34` | Planned | S C P | Every cake as a sequenced assembly |
 | `dishes/meals #14` | Planned | S C P T | Patty food type |
-| `dishes/meals #18` | Planned | S C P | Cheese in nachos |
 | `dishes/meals #20` | Planned | S C P | Feasts in ovens |
+| `dishes/meals #21` | Planned | S C P | Meal-specific ingredients audit |
+| `dishes/meals #24` | Planned | S C P | Extra veggie omelette recipe |
+| `dishes/meals #35` | Planned | S C P | Steak and broccoli sides |
 | `dishes/meals #37` | Planned | S C P | Pancake coverings review |
 | `dishes/pickles-and-ferments #5` | Planned | S C P | Enzymes from crushed or milled mushrooms |
 | `dishes/pickles-and-ferments #9` | Planned | S C P | Pickled egg for the century egg |
-| `tooling/generators-and-tests #11` | Planned | S | `food_families.py` reports 94 unsorted foods |
+| `baking/sweets #3` | Pinned | S C P | Cold sweets variants |
 | `creativedelight/qol #3` | Pinned | S | QoL-3 Food types and the Quark saturation word |
 | `dishes/ingredients #7` | Pinned | S C P | Batter uses |
 | `dishes/ingredients #15` | Pinned | S C P | Butter |
+| `baking/baked-goods #2` | In Progress | S C P | Muffins as a decent food source |
 | `baking/baked-goods #4` | In Progress | S P | Pie sequenced assembly and chorus pie |
 | `baking/baked-goods #5` | In Progress | S C P T | Cakes |
 | `baking/baked-goods #6` | In Progress | S C P | Cake paste and tarts |
@@ -27,30 +33,22 @@ Test prefix **FF-** · Last updated **2026-11-02** · Overall status **Produce f
 | `baking/baked-goods #8` | In Progress | S P | Yeast |
 | `baking/baked-goods #9` | In Progress | S P | Sliced bread / toast in recipes |
 | `baking/baked-goods #10` | In Progress | S C P | Bread block |
-| `baking/baked-goods #12` | In Progress | S C P | Durian and pineapple pie rework |
-| `baking/baked-goods #13` | In Progress | S C P | Cherry pie |
-| `baking/baked-goods #14` | In Progress | S C P | Unobtainable pie slices |
 | `baking/baked-goods #17` | In Progress | S C P | Dough unification |
 | `baking/baked-goods #20` | In Progress | S C P | Pizza food type |
 | `baking/baked-goods #32` | In Progress | S C P | Merge muffin and cupcake |
 | `baking/baked-goods #36` | In Progress | S C P | Dessert cookware and recipe treatments |
 | `baking/sweets #1` | In Progress | S C P T | Gummies |
 | `baking/sweets #2` | In Progress | S C P | Rock candy variants |
-| `baking/sweets #3` | In Progress | S C P | Cold sweets variants |
 | `baking/sweets #4` | In Progress | S C P T | Ice cream rework |
 | `cans/canning #8` | In Progress | S P | Canning automation |
 | `cooking/oven #7` | In Progress | S P | Cooking pot recipes that suit the oven |
 | `dishes/ingredients #9` | In Progress | S C P T | Cheese |
 | `dishes/ingredients #22` | In Progress | S C P | Honeycomb as sugar, honey and spread |
-| `dishes/jams #2` | In Progress | S C P | Jam crafting: 4 fruit, sugar, lemon slice for 2 jam |
 | `dishes/jams #3` | In Progress | S C P | Recipes use jam, never bottled jam or jelly |
 | `dishes/meals #13` | In Progress | S C P T | Skewer food type |
 | `dishes/meals #15` | In Progress | S C P T | Salad and wrap food types |
-| `dishes/meals #21` | In Progress | S C P | Meal-specific ingredients audit |
-| `dishes/meals #24` | In Progress | S C P | Extra veggie omelette recipe |
 | `dishes/meals #29` | In Progress | S C P | Fermented veg in uncooked crafts |
 | `dishes/meals #31` | In Progress | S C P | Nut butter sandwich |
-| `dishes/meals #35` | In Progress | S C P | Steak and broccoli sides |
 | `dishes/pickles-and-ferments #2` | In Progress | S C P | Pickle recipes take real pickles only |
 | `food/drinks #2` | In Progress | S C P | Tea cleanup |
 | `food/drinks #7` | In Progress | S C P T | Kettle with 6 ingredient slots; drinks move to the Kettle |
@@ -61,48 +59,49 @@ Test prefix **FF-** · Last updated **2026-11-02** · Overall status **Produce f
 | `food/types-and-tuning #8` | In Progress | S P T | Soup and stew values from their ingredients |
 | `food/types-and-tuning #13` | In Progress | S P | Food families: one set of cooking rules per family |
 | `merges/dishes #8` | In Progress | S C P | Pizza and quiche |
-| `baking/baked-goods #2` | Testing | SQ-FF-23 SQ-FF-26 SQ-FF-27 | Muffins as a decent food source |
+| `tooling/generators-and-tests #11` | In Progress | S | Food families: regenerate the outputs (no food left unsorted) |
 | `baking/baked-goods #15` | Testing | S+ P | Maple cookie |
 | `baking/baked-goods #18` | Testing | S C P | Brownie and cupcake baking types |
-| `baking/baked-goods #19` | Testing | S C P | Quiche baking type |
-| `baking/baked-goods #21` | Testing | S C P | Lasagna baking type |
+| `baking/baked-goods #19` | Testing | S+ C P | Quiche baking type |
+| `baking/baked-goods #21` | Testing | S+ C P | Lasagna baking type |
 | `baking/baked-goods #22` | Testing | SQ-FF-22 OV-39 | Chorus cookie from the uncanny cookie |
 | `baking/baked-goods #23` | Testing | SQ-FF-22 SQ-FF-26 SQ-FF-27 | Oatmeal cookies from oat dough |
 | `baking/baked-goods #24` | Testing | C | No shapeless pie-to-crust recipes |
 | `baking/baked-goods #25` | Testing | S~ C P | Sponge cake becomes sponge pie |
-| `baking/baked-goods #26` | Testing | S~ P | Honey cake honey and comb split |
+| `baking/baked-goods #26` | Testing | S+ P | Honey cake honey and comb split |
 | `baking/baked-goods #27` | Testing | S+ C P | Dough block for every dough |
 | `baking/baked-goods #35` | Testing | SQ-FF-25 OV-42 | Investigate brownie tray and adzuki bun family |
 | `baking/baked-goods #37` | Testing | S+ P | Zucchini quiche sequenced assembly fails to load |
 | `cans/canning #17` | Testing | S P | All feasts cannable |
 | `cooking/kitchen #21` | Testing | S+ C P | Coaster tag: models or cuts |
 | `creativedelight/framework #11` | Testing | S+ | Move members from `global.foodFamily` to `global.CD.food` |
-| `creativedelight/framework #12` | Testing | S~ C | Hand-written family rows onto `global.CD.food` |
+| `creativedelight/framework #12` | Testing | S+ C | Hand-written family rows onto `global.CD.food` |
 | `dishes/ingredients #8` | Testing | SQ-FF-21 SQ-FF-26 | Produce fixes |
-| `dishes/ingredients #10` | Testing | S C P T | Fats and oils: animal fat, blubber, cooking oil |
+| `dishes/ingredients #10` | Testing | S+ C P T | Fats and oils: animal fat, blubber, cooking oil |
 | `dishes/ingredients #18` | Testing | S C P | Cutting banana bunch |
 | `dishes/ingredients #20` | Testing | S~ C P | Sweet potato slices |
-| `dishes/ingredients #21` | Testing | S C P | Potato and sweet potato compatibility |
+| `dishes/ingredients #21` | Testing | S+ C P | Potato and sweet potato compatibility |
 | `dishes/jams #1` | Testing | S~ C P | Merge all jams into one jam jar |
-| `dishes/meals #12` | Testing | S C P T | Pancake food type |
+| `dishes/jams #2` | Testing | S C P | Jam crafting: 4 fruit, sugar, lemon slice for 2 jam |
+| `dishes/meals #12` | Testing | S+ C P T | Pancake food type |
+| `dishes/meals #18` | Testing | S+ C P | Cheese in nachos |
 | `dishes/meals #23` | Testing | S C P | Fried egg and omelette batches |
-| `dishes/meals #27` | Testing | S C P | Pineapple pizza |
+| `dishes/meals #27` | Testing | S+ C P | Pineapple pizza |
 | `dishes/meals #46` | Testing | SQ-FF-30 | Skewer fold: the pack's skewers join the Barbeque's Delight system |
-| `dishes/ocean #2` | Testing | S C P | Fish egg roll accepts eggs |
+| `dishes/ocean #2` | Testing | S+ C P | Fish egg roll accepts eggs |
 | `dishes/ocean #4` | Testing | S+ C P | Remove tentacles; all tentacles to calamari |
 | `dishes/ocean #5` | Testing | C P | Salmon eggs become caviar |
-| `dishes/pickles-and-ferments #1` | Testing | S~ C P | Remove pickled pickles; pickled sea pickle |
+| `dishes/pickles-and-ferments #1` | Testing | S+ C P | Remove pickled pickles; pickled sea pickle |
 | `dishes/pickles-and-ferments #6` | Testing | S C P | Vinegar craft |
-| `food/drinks #8` | Testing | S~ P T | Standard crafting rule for juices and teas |
-| `food/seasoning #4` | Testing | S P | Salt on more foods |
+| `food/drinks #8` | Testing | S+ P T | Standard crafting rule for juices and teas |
+| `food/seasoning #4` | Testing | S+ P | Salt on more foods |
 | `food/stack-sizes #1` | Testing | S+ P | Consistent cooking stack sizes |
-| `food/types-and-tuning #6` | Testing | S P | Vanilla egg -> `#forge:eggs` in recipes |
+| `food/types-and-tuning #6` | Testing | S+ P | Vanilla egg -> `#forge:eggs` in recipes |
 | `food/types-and-tuning #10` | Testing | S+ P | Remove unused meats from recipes and view |
-| `food/types-and-tuning #40` | Testing | S | Whole food block families were empty in `food_families.json` |
 | `merges/dishes #3` | Testing | S+ C P | Stuffed peppers: remove Veggies Delight's |
-| `merges/dishes #7` | Testing | S C P | Merge nut butter and nut mash |
-| `merges/dishes #9` | Testing | S C P | Merge kimchis |
-| `merges/drinks #1` | Testing | S~ P | Dandelion juice and tea |
+| `merges/dishes #7` | Testing | S+ C P | Merge nut butter and nut mash |
+| `merges/dishes #9` | Testing | S+ C P | Merge kimchis |
+| `merges/drinks #1` | Testing | S+ P | Dandelion juice and tea |
 <!-- generated:status_index end open_work -->
 
 Every food in the pack, plus every whole food block (cakes, pies, pizzas, feasts), sorted into **families** by culinary

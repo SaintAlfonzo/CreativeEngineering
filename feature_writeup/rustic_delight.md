@@ -22,12 +22,11 @@ coffees give Caffeinated through `food_values.js`), the bell pepper survivor ove
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=9385e883d52b -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 18 open TODO rows (Planned 2, Pinned 1, In Progress 1, Testing 14), 1 Complete.
+<!-- generated:status_index begin open_work sha1=5058cb4ce3b1 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 18 open TODO rows (Planned 1, Pinned 1, In Progress 1, Testing 15), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `creativedelight/members #18` | Planned | S C P | Rustic: fried foods and calamari |
 | `farming/wild-crops #10` | Planned | S | Wild bell peppers never found in jungles (SQ-RD-26) |
 | `potions/effects #17` | Pinned | S P T | One Creative Engineering Haste effect, shared by every haste source |
 | `farming/crops #16` | In Progress | S P T | Village farm crops audit |
@@ -36,13 +35,14 @@ coffees give Caffeinated through `food_values.js`), the bell pepper survivor ove
 | `creativedelight/members #15` | Testing | S~ C P | Rustic: pancake rework |
 | `creativedelight/members #16` | Testing | S+ C P | Rustic: syrup changes and maple foods |
 | `creativedelight/members #17` | Testing | S~ C P | Rustic: coffee foods and brown dye |
+| `creativedelight/members #18` | Testing | S+ C P | Rustic: fried foods and calamari |
 | `creativedelight/members #19` | Testing | S~ C P | Rustic: cherry blossom foods |
 | `creativedelight/members #20` | Testing | S+ C P | Rustic: bell pepper dishes and pizza supreme |
-| `creativedelight/members #21` | Testing | S~ P T | Rustic: food effects pass |
-| `creativedelight/members #43` | Testing | S P | Rustic foods lose Nourishment: comfort/nourishment json has no Rustic entries |
+| `creativedelight/members #21` | Testing | S+ P T | Rustic: food effects pass |
+| `creativedelight/members #43` | Testing | S+ P | Rustic foods lose Nourishment: comfort/nourishment json has no Rustic entries |
 | `dishes/meals #41` | Testing | S+ C P | Second stuffed pepper recipe |
 | `largecontent/mod-additions #19` | Testing | S~ C P T | Rustic Delight 1.7.0 backport in Creative Delight |
-| `loot/tables #13` | Testing | S P T | Rustic Pale and Dark seeds in the loot overhaul |
+| `loot/tables #13` | Testing | S+ P T | Rustic Pale and Dark seeds in the loot overhaul |
 | `loot/trader #4` | Testing | S P T | Rustic pepper seeds from the wandering trader (rare) |
 | `ui/tooltips #10` | Testing | C P | Broken tooltips: Rustic syrup, pumpkin, cherry blossom tea |
 <!-- generated:status_index end open_work -->

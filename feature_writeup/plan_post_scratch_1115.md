@@ -1,26 +1,21 @@
 # Post-scratch plan, run r1115 (written 2026-11-15)
 
-<!-- generated:status_index begin open_work sha1=078d8c3045e2 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 23 open TODO rows (Bug 1, Planned 2, Testing 20), 1 Complete.
+<!-- generated:status_index begin open_work sha1=9c2740850c4f -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 18 open TODO rows (Bug 2, Planned 2, Testing 14), 7 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
+| `gameplay/tnt-and-portal #38` | Bug | C P | **URGENT:** lighting a Flint and Terrasteel Nether portal kills the client |
 | `tooling/scratch-1115-follow-ups #2` | Bug | C | Flint and Terrasteel portal crashes AMD clients |
 | `tooling/scratch-1115-follow-ups #12` | Planned | P | Investigate original wild hops vs current |
 | `tooling/scratch-1115-follow-ups #16` | Planned | C | Heap spill into warped forest: look in game |
 | `tooling/scratch-1115-follow-ups #1` | Testing | C | Wall exit lift: floor portal to wall portal stuck in floor |
-| `tooling/scratch-1115-follow-ups #3` | Testing | S | Salt: click on frozen block places a layer, no melt |
-| `tooling/scratch-1115-follow-ups #4` | Testing | S | Salt: dispenser places a layer on air, one melt (1 salt) on a frozen block |
 | `tooling/scratch-1115-follow-ups #5` | Testing | S | Salt layer may vanish when it melts a frozen block |
 | `tooling/scratch-1115-follow-ups #7` | Testing | S | Salt dust refills a lick (dispenser, hand, layer above) |
 | `tooling/scratch-1115-follow-ups #8` | Testing | S C | New item: Salt Melt |
 | `tooling/scratch-1115-follow-ups #9` | Testing | P | Investigate frozen decor melting |
-| `tooling/scratch-1115-follow-ups #10` | Testing | S | Drop glowstone cage lantern from the fire tag |
-| `tooling/scratch-1115-follow-ups #11` | Testing | S | Hops vine and other vine crops cannot be replaced by placing |
 | `tooling/scratch-1115-follow-ups #13` | Testing | S P | Fix wild hops trunk search |
 | `tooling/scratch-1115-follow-ups #14` | Testing | S P | Investigate missing wild crop placements and missing crops |
-| `tooling/scratch-1115-follow-ups #15` | Testing | S | No pie placeable; lunchbox edible items only |
-| `tooling/scratch-1115-follow-ups #17` | Testing | S | Power Grid arm takes one circuit component per pickup |
 | `tooling/scratch-1115-follow-ups #18` | Testing | S | Acid from rotten flesh and spider eyes in water |
 | `tooling/scratch-1115-follow-ups #19` | Testing | S | Upgrade Aquatic guard for river tree worldgen files |
 | `tooling/scratch-1115-follow-ups #20` | Testing | S C | Melting: 5x speed, magma snow guard, snow on blue ice and permafrost, IW cryosol and permafrost melt, snow melts by layer |

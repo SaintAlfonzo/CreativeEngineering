@@ -9,22 +9,22 @@ then, re-read before editing. Session role for the build: `impl` (one code sessi
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=8c132a7b5709 -->
+<!-- generated:status_index begin open_work sha1=d57fb79b965d -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 27 open TODO rows (Bug 2, Planned 3, In Progress 1, Testing 21), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `hearth-and-harvest #2` | Bug | S | Scratch FAIL repeats: SQ-HH-227, -228, -262, -448, -1232, -1273, -1292, -1300 |
-| `jars #15` | Bug | SQ-JFP-01 SQ-JFP-02 SQ-JFP-03 SQ-JFP-04 SQ-JFP-05 | Create pump moves no fluid between a tank and a jar |
+| `jars #15` | Bug | S P | Create pump moves no fluid between a tank and a jar |
 | `largecontent/mod-additions #80` | Planned | S C P | Packet Fixer and Debugify Reforged: open vanilla 1.19.2 bug fixes |
-| `locate #7` | Planned | SQ-DNR-E-02 | End House not locatable (/place works) |
-| `misc-gameplay #3` | Planned | SQ-CWG-09 SQ-SPF-72 | Forgiving Void does not lift bot players out of the void |
+| `locate #7` | Planned | S P | End House not locatable (/place works) |
+| `misc-gameplay #3` | Planned | S | Forgiving Void does not lift bot players out of the void |
 | `food/seasoning #1` | In Progress | S P T | Salt system expansion |
 | `blocks/framed-and-decor #6` | Testing | S~ C P | Flower potting audit |
 | `conventions #40` | Testing | SQ-CBP-07 SQ-CCO-16 | configs_edited backup drift: Common levelCaps missing, no Creative Loot toml, old Compat comments |
 | `conventions #41` | Testing | SQ-RFX-28 | British spelling in Common, Creative Delight and Creative Worldgen config comments |
 | `decor-and-framed-blocks #1` | Testing | S | Framed flower pot and Supplementaries hanging pot accept different plants than the vanilla pot |
-| `dishes/ingredients #36` | Testing | S C P | Bone broth as a fluid |
+| `dishes/ingredients #36` | Testing | S+ C P | Bone broth as a fluid |
 | `engineering-recipes #1` | Testing | S C P | Goat milk and nut milk in wooden buckets and cauldrons |
 | `generators-and-tests #31` | Testing | S | Rewrite the r1126q row faults and not-simple batch faults |
 | `hearth-and-harvest #3` | Testing | SQ-RE-40 SQ-HH-1307 | Carrier and goat milk buckets have no fluid capability: tanks, cauldrons and drains refuse them |

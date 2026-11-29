@@ -12,12 +12,11 @@ as is. Plan row: `largecontent/mod-additions #16`, `#17` in [todo/TODO.md](todo/
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=de9067a13e8c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 1 Complete.
+<!-- generated:status_index begin open_work sha1=a30d8bb137fb -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 2 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `creativesplit/cdfinish #11` | Testing | S | Finish Creative Delight: campfire from Compat to CD, Nether's Delight repacked as a CD member, Ender's and Cooking for Blockheads leftover rows into CD |
 | `largecontent/mod-additions #16` | Testing | S~ C P | Nether's Delight 4.0 changes on the installed 3.1 |
 <!-- generated:status_index end open_work -->
 

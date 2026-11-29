@@ -15,12 +15,12 @@ section 5; tests in section 4.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=6146bb19c516 -->
+<!-- generated:status_index begin open_work sha1=a3a4a817a6ed -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `largecontent/mod-additions #25` | Testing | S~ C P T | More Delight 26.05.20 changes on the installed 25.07.28 |
+| `largecontent/mod-additions #25` | Testing | S+ C P T | More Delight 26.05.20 changes on the installed 25.07.28 |
 <!-- generated:status_index end open_work -->
 
 ## 1. How it was read

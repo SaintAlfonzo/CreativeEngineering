@@ -1,20 +1,11 @@
 # Creative Brewing publish polish plan (2026-11-06, from scratch run r1106cbo)
 
-<!-- generated:status_index begin open_work sha1=c0b519fbf4ea -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 12 open TODO rows (Testing 12), 1 Complete.
+<!-- generated:status_index begin open_work sha1=47677daf688b -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Testing 3), 10 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `creativebrewing/publish #11` | Testing | S | `[absent mods]` summary never prints |
-| `creativebrewing/publish #12` | Testing | S | Echo tool on-hit rows leak without Creative Engineering |
-| `creativebrewing/publish #14` | Testing | S | Chain: horror lasagna assembly gets an empty fluid |
-| `creativebrewing/publish #15` | Testing | S | Cooking set: 77 `Empty array?` NCH remove failures left |
-| `creativebrewing/publish #16` | Testing | S | Common compost WARN with Immersive Weathering and no Architect's Palette / Fruits Delight |
-| `creativebrewing/publish #17` | Testing | S | Echo, dragon and copper effect rows, copper poisoning and echo-armor mixins into Equipment |
-| `creativebrewing/publish #18` | Testing | S P | All effects into Creative Common: frameworks, rules, categories, Magic Resistance, potion registrations, `[effects]` config |
-| `creativebrewing/publish #19` | Testing | S | Fix `[absent mods]` print and the 77 `Empty array?` failures |
-| `creativebrewing/publish #20` | Testing | S | Food fluid leftovers into Creative Delight; rename duplicate `kubejs_startup/creativeengineering/` folders |
-| `creativebrewing/publish #22` | Testing | S | Equipment's felsic ingot assembly needs Creative Engineering's incomplete items |
+| `creativebrewing/publish #18` | Testing | S+ P | All effects into Creative Common: frameworks, rules, categories, Magic Resistance, potion registrations, `[effects]` config |
 | `creativedelight/framework #14` | Testing | S | Culture and dough blocks show the missing texture outside the pack |
 | `creativeengineering/carve #1` | Testing | M | Non-engineering content out of Creative Engineering |
 <!-- generated:status_index end open_work -->

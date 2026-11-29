@@ -11,35 +11,35 @@ matching (3.8), the CEConfig `[worldgen]` section with its debug density (3.9) a
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=079b5d075f49 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 45 open TODO rows (Planned 7, In Progress 2, Testing 36), 4 Complete.
+<!-- generated:status_index begin open_work sha1=b1b842fc3757 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 45 open TODO rows (Planned 5, In Progress 4, Testing 36), 4 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `blocks/new #12` | Planned | S P T | Rare ice: hide it, make it configurable |
-| `structures/earthfill #18` | Planned | S | Earth fill checked on the placed blocks |
 | `structures/metas #2` | Planned | S C P | More raft and wreckage variants |
 | `structures/rates-and-groups #1` | Planned | S P T | Nether, End and underground grouping pass |
 | `structures/rates-and-groups #2` | Planned | S P T | Tuning pass after the scratch run |
 | `structures/rates-and-groups #8` | Planned | S | Advanced Peripherals structures |
 | `structures/testing #1` | Planned | C | Client test list 8.0.11 |
+| `blocks/new #12` | In Progress | S P T | Rare ice: hide it, make it configurable |
 | `structures/contents #2` | In Progress | S P | River tree and driftwood cleanup |
+| `structures/earthfill #18` | In Progress | S | Earth fill checked on the placed blocks |
 | `structures/rates-and-groups #13` | In Progress | S P | Underground starts counted as missing in the census |
 | `farming/trees #2` | Testing | S+ P T | Acacia stumps and fallen logs |
 | `pack/server #3` | Testing | S~ P | End teleports into unexplored terrain still stall |
 | `structures/contents #1` | Testing | S P | Move soul dungeons to the Nether |
 | `structures/contents #3` | Testing | S P T | Pillager spawners in structures |
-| `structures/contents #6` | Testing | S P | No illagers at a lone birch tower |
+| `structures/contents #6` | Testing | S+ P | No illagers at a lone birch tower |
 | `structures/earthfill #3` | Testing | S P | Sunk-start candidates not tagged |
 | `structures/earthfill #4` | Testing | S P | Undead castle canceled by earth fill |
 | `structures/earthfill #5` | Testing | S P | Stone bases are opt-in |
 | `structures/earthfill #8` | Testing | S+ P | Water fill |
 | `structures/earthfill #10` | Testing | S~ | Sunk starts over-estimate the beard fill |
 | `structures/earthfill #11` | Testing | S P | Desert structures spawn in water |
-| `structures/earthfill #12` | Testing | S P | More water-replace checks for lakes |
-| `structures/earthfill #13` | Testing | S P | Override and log-level fixes the 2026-10-30 build missed |
-| `structures/earthfill #14` | Testing | S P T | Starts with no earth are never judged |
-| `structures/earthfill #15` | Testing | S P | Pruning and footprint robustness |
+| `structures/earthfill #12` | Testing | S+ P | More water-replace checks for lakes |
+| `structures/earthfill #13` | Testing | S+ P | Override and log-level fixes the 2026-10-30 build missed |
+| `structures/earthfill #14` | Testing | S+ P T | Starts with no earth are never judged |
+| `structures/earthfill #15` | Testing | S+ P | Pruning and footprint robustness |
 | `structures/earthfill #16` | Testing | S P | Prune offending parts instead of canceling |
 | `structures/earthfill #17` | Testing | S P | Ancient crypt sunk start refused |
 | `structures/earthfill #19` | Testing | S P T | Water depth for cancels 2; desert bases counted |

@@ -2,14 +2,14 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=675ca8c45123 -->
+<!-- generated:status_index begin open_work sha1=63ef6c69298f -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Testing 3), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `flowers #1` | Testing | S+ P T | Wild flowers system and first tuning pass |
 | `flowers #2` | Testing | none | Moobloom rules follow flowers by hand |
-| `flowers #5` | Testing | S C P | Merge azalea flowers |
+| `flowers #5` | Testing | S+ C P | Merge azalea flowers |
 <!-- generated:status_index end open_work -->
 
 | Part | Status | Open |

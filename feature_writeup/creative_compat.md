@@ -11,14 +11,14 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=2a39658591bb -->
+<!-- generated:status_index begin open_work sha1=b1df0693f5e1 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Testing 6), 2 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `creative-compat-publish #26` | Testing | CQ-CMP-41 SQ-CMP-40 | Remove the one-color Nether fog from Creative Compat: [nether_fog] setting, NetherFogColour, pack config line and project page line; every Nether biome keeps its own fog color, through portals too |
 | `creative-compat-publish #27` | Testing | SQ-CMP-43 SQ-CMP-44 SQ-CMP-45 | Standalone features that depend on pack scripts |
-| `creativecompat/publish #1` | Testing | C S | Compat crashes at load without the Tempad upstream jar |
+| `creativecompat/publish #1` | Testing | C S+ | Compat crashes at load without the Tempad upstream jar |
 | `licence/compat #1` | Testing | C | Paintings out of the Compat jar |
 | `licence/compat #2` | Testing | C | Banner-derived textures and MineColonies leftovers |
 | `licence/compat #3` | Testing | C | Compat: cardboard notice, moss texture, TrashSlot overwrite |

@@ -10,12 +10,11 @@ earlier ([creative_magic.md](creative_magic.md)).
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=46ed302a6862 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
+<!-- generated:status_index begin open_work sha1=3a33cc98fa1c -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `creativebrewing/publish #23` | Testing | S | Equipment's backpack skin recipe without Sophisticated Backpacks |
 | `creativesplit/equipment #9` | Testing | none | Carve Creative Equipment |
 <!-- generated:status_index end open_work -->
 

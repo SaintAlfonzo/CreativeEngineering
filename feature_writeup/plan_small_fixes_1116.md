@@ -1,7 +1,7 @@
 # Small fixes batch (written 2026-11-16)
 
-<!-- generated:status_index begin open_work sha1=1e541f0dea07 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 21 open TODO rows (In Progress 1, Testing 20), 3 Complete.
+<!-- generated:status_index begin open_work sha1=e2360015ec87 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 20 open TODO rows (In Progress 1, Testing 19), 4 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -18,7 +18,6 @@
 | `items/jars #12` | Testing | S P | Glass bottle and mason jar crafts make 4 |
 | `jei/jei-ordering #7` | Testing | C | Remove fishing rods and backpacks from JEI ordering |
 | `largecontent/mod-additions #63` | Testing | C | Straw rug: break overlay extends over 4 adjacent blocks |
-| `largecontent/mod-additions #89` | Testing | S | A stick replaces an age-1 hops vine (SQ-HOP-04) |
 | `mobs/bees #4` | Testing | S | Flower tag removals empty the tags that include them |
 | `mobs/tweaks #25` | Testing | S | Quark endermen block pickup nerf enabled |
 | `mobs/tweaks #27` | Testing | S P | Iron golem summon cooldown after golem losses |

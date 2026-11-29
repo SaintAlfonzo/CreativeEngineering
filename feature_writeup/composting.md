@@ -7,15 +7,15 @@ Test prefix `CM-` (the backlog proposed `CP-`, which [can_parity.md](can_parity.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=8cf060597fab -->
+<!-- generated:status_index begin open_work sha1=05da558d8447 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (Planned 1, Testing 3), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `farming/composting #2` | Planned | S P T | Fertile Soul Soil (Nulch) recipe: review, then move into the compost file |
 | `farming/composting #4` | Testing | S+ P T | Seed milling to bone meal |
-| `farming/composting #5` | Testing | S P | Expand organic compost |
-| `farming/composting #6` | Testing | S P | Merge the organic mash compost recipe |
+| `farming/composting #5` | Testing | S+ P | Expand organic compost |
+| `farming/composting #6` | Testing | S+ P | Merge the organic mash compost recipe |
 <!-- generated:status_index end open_work -->
 
 | Part | Status |

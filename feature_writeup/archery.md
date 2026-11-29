@@ -2,14 +2,14 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=8596f4fb5ae5 -->
+<!-- generated:status_index begin open_work sha1=4f1f9fb3f1fd -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Testing 3), 3 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `gear/archery #2` | Testing | S+ P | Dragon scale bullets unreachable |
 | `gear/archery #5` | Testing | S+ P | Archery leftovers |
-| `loot/tables #10` | Testing | S P | NEA quiver enchanted books still in loot |
+| `loot/tables #10` | Testing | S+ P | NEA quiver enchanted books still in loot |
 <!-- generated:status_index end open_work -->
 
 | Part | Status |

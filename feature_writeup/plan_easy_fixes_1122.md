@@ -17,15 +17,15 @@ reason for none), writeup line and queue rows in the same session.
 
 ## 0. Decisions (owner, 2026-11-22)
 
-<!-- generated:status_index begin open_work sha1=81b5f9962262 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 11 open TODO rows (In Progress 1, Testing 10), 0 Complete.
+<!-- generated:status_index begin open_work sha1=af3873e11095 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 11 open TODO rows (Testing 11), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `dishes/ingredients #28` | In Progress | S P | Sliced potato tag |
 | `alcohol/vineryport #24` | Testing | SQ-VN-02 | Ripe stem shearing may duplicate seeds |
 | `blockrunner #18` | Testing | SQ-CC-03 SQ-CC12-02 SQ-CPP-05 | Sand and red sand layer recipes error when Immersive Weathering is absent |
 | `blocks/framed-and-decor #2` | Testing | CQ-TT-06 | Copycat resource pack keeps the framed block name |
+| `dishes/ingredients #28` | Testing | S+ C P | Sliced potato tag |
 | `engineering/sawmill-and-components #3` | Testing | CQ-EN-26 | JEI doesn't show the sawmill blade |
 | `farming/wild-crops #9` | Testing | SQ-HOP-15 | Wild carrots and adzuki missing from forest boxes |
 | `generators-and-tests #28` | Testing | SQ-CCO-12a SQ-CCO-12b SQ-CCO-12c SQ-CCO-12d SQ-CCO-12e SQ-CCO-12f | creativedevtools sequence_assembly_processes.js line 58 logs 'Failed to create custom JSON recipe' |

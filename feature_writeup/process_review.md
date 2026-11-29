@@ -6,7 +6,7 @@ runs too often or too rarely. The fixes are planned in [plan_process_overhaul.md
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=7d109ff1f58e -->
+<!-- generated:status_index begin open_work sha1=c8ca113d5d63 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (In Progress 1, Testing 4), 5 Complete.
 
 | Id | Status | Tests | Change |
@@ -14,7 +14,7 @@ runs too often or too rarely. The fixes are planned in [plan_process_overhaul.md
 | `tooling/process #7` | In Progress | none | Agent notes out of memory |
 | `tooling/process #2` | Testing | S | Build stamps and install ledger |
 | `tooling/process #3` | Testing | none | Design intake before building |
-| `tooling/process #5` | Testing | S | Tiered scratch queue with expiry (phase 2) |
+| `tooling/process #5` | Testing | S~ | Tiered scratch queue with expiry (phase 2) |
 | `tooling/process #8` | Testing | S | Phase 3: clean-up passes, install baseline, features audit and CSV, TODO as the source of truth |
 <!-- generated:status_index end open_work -->
 

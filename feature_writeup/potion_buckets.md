@@ -2,15 +2,15 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=d8a00ae7e05b -->
+<!-- generated:status_index begin open_work sha1=71fc87f0bbcd -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (Testing 4), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `potions/potion-buckets #1` | Testing | S C P | Potion buckets and machine-tipped arrows |
-| `potions/potion-buckets #3` | Testing | S P | Dispensed potion clouds have no owner |
+| `potions/potion-buckets #3` | Testing | S+ P | Dispensed potion clouds have no owner |
 | `potions/potion-buckets #4` | Testing | C P | Survival bucket cooldown never applies |
-| `potions/potion-buckets #5` | Testing | S C P | No-effect potion buckets burst Night Vision |
+| `potions/potion-buckets #5` | Testing | S+ C P | No-effect potion buckets burst Night Vision |
 <!-- generated:status_index end open_work -->
 
 | Part | Status |

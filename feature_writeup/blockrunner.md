@@ -4,17 +4,17 @@ Test prefix **BR-** · Last updated **2026-11-15** · Overall status **DEPLOYED 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=c1a1866bd870 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 2, In Progress 1, Testing 4), 1 Complete.
+<!-- generated:status_index begin open_work sha1=7c59c23b6090 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 1, In Progress 2, Testing 4), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `gameplay/blockrunner #9` | Planned | C P | Jello blocks behave like honey (jump factor, not bounce) |
 | `gameplay/blockrunner #14` | Planned |  | Ash: investigate past ash changes and burning; one ash family with a 9-ash Ash Block |
 | `gameplay/blockrunner #5` | In Progress | S C P T | Speed blocks on BlockRunner tiers |
+| `gameplay/blockrunner #9` | In Progress | C P | Jello blocks behave like honey (jump factor, not bounce) |
 | `gameplay/blockrunner #7` | Testing | C P | Sinking: no bump between sunken blocks, items on top |
 | `gameplay/blockrunner #8` | Testing | C P | Visceral Heap flesh walk speeds |
-| `gameplay/blockrunner #10` | Testing | S C P T | Pass-through blocks: walk-through and fall-through speed |
+| `gameplay/blockrunner #10` | Testing | S+ C P T | Pass-through blocks: walk-through and fall-through speed |
 | `gameplay/blockrunner #13` | Testing | C | Layer blocks: dust and fodder layers stand, sink and slow the same at every layer count; layer audit |
 <!-- generated:status_index end open_work -->
 

@@ -2,8 +2,8 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=cbadad448bc2 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Planned 3, In Progress 1, Testing 4), 3 Complete.
+<!-- generated:status_index begin open_work sha1=6a9119107ac7 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 3, In Progress 1, Testing 3), 4 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -11,10 +11,9 @@
 | `gear/tuning #5` | Planned | S P T | Untuned dragon bow, crossbow, trident, horse armor |
 | `gear/tuning #19` | Planned | S P | Bound leather automated recipe |
 | `gear/tuning #7` | In Progress | S P | Small gear findings |
-| `gear/tuning #2` | Testing | S C P | Dragon set over the 30 armor cap |
+| `gear/tuning #2` | Testing | S+ C P | Dragon set over the 30 armor cap |
 | `gear/tuning #3` | Testing | S P | Mining level 5 probably does nothing |
-| `gear/tuning #6` | Testing | S | Felsic `potionMb` feeds both fills |
-| `gear/tuning #20` | Testing | S C P | Dragon set gives 33 armor, not 36 |
+| `gear/tuning #20` | Testing | S+ C P | Dragon set gives 33 armor, not 36 |
 <!-- generated:status_index end open_work -->
 
 | Part | Status |

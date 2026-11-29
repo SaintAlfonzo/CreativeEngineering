@@ -22,8 +22,8 @@ load time (sha1-pinned), and everything the port ships is our own GPLv3 code. Se
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=7e9ac4da6eef -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Planned 1, Pinned 1, In Progress 1, Testing 5), 0 Complete.
+<!-- generated:status_index begin open_work sha1=db8253a8c503 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 1, Pinned 1, In Progress 1, Testing 4), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -31,9 +31,8 @@ load time (sha1-pinned), and everything the port ships is our own GPLv3 code. Se
 | `potions/effects #17` | Pinned | S P T | One Creative Engineering Haste effect, shared by every haste source |
 | `largecontent/mod-additions #7` | In Progress | S~ C P T | Miner's Delight: merged backport (1.1.2 + 1.4.5 in one 1.19.2 jar, Vinery donor-jar method) |
 | `creativedelight/members #31` | Testing | C P | Miner's Delight: newer art for four textures |
-| `creativedelight/members #38` | Testing | S | Cave Hamburger has no recipe |
 | `creativedelight/members #51` | Testing | S | Miner's loot rebuilt on the pack loot system |
-| `dishes/meals #53` | Testing | S C P | Remove the copper cup and every cup food |
+| `dishes/meals #53` | Testing | S+ C P | Remove the copper cup and every cup food |
 | `licence/cd #4` | Testing | S | Rewrite the Miner's Delight potted gossypium loot table |
 <!-- generated:status_index end open_work -->
 

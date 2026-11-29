@@ -23,7 +23,7 @@ This file has three parts, as asked:
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=58e0af829a9c -->
+<!-- generated:status_index begin open_work sha1=a445939443f5 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 11 open TODO rows (Planned 5, Pinned 1, In Progress 1, Testing 4), 0 Complete.
 
 | Id | Status | Tests | Change |
@@ -37,8 +37,8 @@ This file has three parts, as asked:
 | `largecontent/mod-additions #6` | In Progress | S C P T | Integrate Hostile Delight |
 | `largecontent/mod-additions #46` | Testing | S P | Hostile Delight: Magma and Slime Brownies |
 | `largecontent/mod-additions #47` | Testing | S P | Hostile Delight: rotten ham tags |
-| `largecontent/mod-additions #48` | Testing | S P | Hostile Delight: rotten foods hunger type, not saltable |
-| `largecontent/mod-additions #49` | Testing | S P | Hostile Delight: Suspicious Bacon and Eggs assembly |
+| `largecontent/mod-additions #48` | Testing | S+ P | Hostile Delight: rotten foods hunger type, not saltable |
+| `largecontent/mod-additions #49` | Testing | S+ P | Hostile Delight: Suspicious Bacon and Eggs assembly |
 <!-- generated:status_index end open_work -->
 
 | Part | Where | Status |

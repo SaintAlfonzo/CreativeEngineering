@@ -29,31 +29,31 @@ This file has three parts:
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=880840229bb9 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 29 open TODO rows (Planned 3, Pinned 1, In Progress 3, Testing 22), 3 Complete.
+<!-- generated:status_index begin open_work sha1=7a96638ecdcc -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 29 open TODO rows (Planned 4, In Progress 2, Testing 23), 3 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `alcohol/pack #3` | Planned | S C P T | Vintage brews |
 | `dishes/pickles-and-ferments #5` | Planned | S C P | Enzymes from crushed or milled mushrooms |
 | `dishes/pickles-and-ferments #9` | Planned | S C P | Pickled egg for the century egg |
-| `ports/vintageport #6` | Pinned | S C P | Mixed Seeds decision and overlap review |
+| `ports/vintageport #6` | Planned | S C P | Magic Peanut: very rare wandering trader trade |
 | `dishes/meals #29` | In Progress | S C P | Fermented veg in uncooked crafts |
 | `dishes/pickles-and-ferments #2` | In Progress | S C P | Pickle recipes take real pickles only |
-| `ports/vintageport #1` | In Progress | S~ C P | Vintage Delight backport and integration |
-| `creativedelight/members #32` | Testing | S~ C P | Vintage Delight: Mixed Seeds becomes a real seed |
+| `creativedelight/members #32` | Testing | S+ C P | Vintage Delight: Mixed Seeds becomes a real seed |
 | `dishes/jams #1` | Testing | S~ C P | Merge all jams into one jam jar |
-| `dishes/pickles-and-ferments #1` | Testing | S~ C P | Remove pickled pickles; pickled sea pickle |
+| `dishes/pickles-and-ferments #1` | Testing | S+ C P | Remove pickled pickles; pickled sea pickle |
 | `dishes/pickles-and-ferments #3` | Testing | S+ C P | Pickle soup |
 | `dishes/pickles-and-ferments #6` | Testing | S C P | Vinegar craft |
 | `dishes/pickles-and-ferments #10` | Testing | S+ P T | Fermented garlic honey effects |
 | `dishes/pickles-and-ferments #11` | Testing | S+ C P | Vinegar: drop bottle recipe, accept any jam |
 | `jei/jei-coverage #15` | Testing | C | Better JEI screens for Vintage Delight |
-| `merges/dishes #9` | Testing | S C P | Merge kimchis |
+| `merges/dishes #9` | Testing | S+ C P | Merge kimchis |
+| `ports/vintageport #1` | Testing | S~ C P | Vintage Delight backport and integration |
 | `ports/vintageport #2` | Testing | S~ C | Dump-driven steps |
 | `ports/vintageport #3` | Testing | S+ C P | Cooking rules for Vintage foods |
 | `ports/vintageport #5` | Testing | S+ P | Crops loot tables |
-| `ports/vintageport #7` | Testing | S~ P | Ghost pepper seeds plant on farmland |
+| `ports/vintageport #7` | Testing | S+ P | Ghost pepper seeds plant on farmland |
 | `ports/vintageport #8` | Testing | S+ P | Right-click harvest resets to age 0 |
 | `ports/vintageport #11` | Testing | S+ C P | Remove Vintage Delight's salted fish |
 | `ports/vintageport #12` | Testing | S+ P | Wild ghost pepper seed yield |

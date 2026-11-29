@@ -18,24 +18,23 @@ snow tweak integrate with Immersive Weathering, melting and the other mods that 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=6768f928edf6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 14 open TODO rows (Planned 1, Testing 13), 0 Complete.
+<!-- generated:status_index begin open_work sha1=b6fce06da281 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 13 open TODO rows (Testing 13), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `mod-integration #37` | Planned | S C | Bug: Snow! Real Magic snowed grass pad reports 81 grass after the replace fill (want 1), SQ-SRM-05 |
-| `mod-integration #14` | Testing | S C | Snow! Real Magic: melting tags and products for the 7 SRM blocks; light-melt hook dropped |
+| `mod-integration #14` | Testing | S+ C | Snow! Real Magic: melting tags and products for the 7 SRM blocks; light-melt hook dropped |
 | `mod-integration #15` | Testing | S C | Snow! Real Magic: magma within fireRange stops SRM snowfall |
 | `mod-integration #16` | Testing | S C | Snow! Real Magic: walk-through, falling and held-block speed |
-| `mod-integration #17` | Testing | S C | Snow! Real Magic: Immersive Weathering guard |
-| `mod-integration #18` | Testing | S C | Snow! Real Magic: one pack grass spread tick; no spread from snowed grass |
+| `mod-integration #17` | Testing | S+ C | Snow! Real Magic: Immersive Weathering guard |
+| `mod-integration #18` | Testing | S+ C | Snow! Real Magic: one pack grass spread tick; no spread from snowed grass |
 | `mod-integration #19` | Testing | S C | Snow! Real Magic: Serene Seasons melt kept while SRM melting is off |
-| `mod-integration #20` | Testing | S C | Snow! Real Magic: hand scoop 1 layer, shovel scoop 2 layers |
+| `mod-integration #20` | Testing | S+ C | Snow! Real Magic: hand scoop 1 layer, shovel scoop 2 layers |
 | `mod-integration #21` | Testing | S C | Snow! Real Magic: snow overlay on every snow layer |
 | `mod-integration #22` | Testing | S C | Snow! Real Magic: WTHIT names snowed blocks Snowy <Block> |
-| `mod-integration #23` | Testing | S C | Snow! Real Magic: thunder-only blizzards and ice from snow in water |
-| `mod-integration #24` | Testing | S C | Snow! Real Magic: salt melts snow faster; salt layers do not fall or give snowballs |
-| `mod-integration #25` | Testing | S C | Snow! Real Magic: right-click turns off a block's snowy look |
+| `mod-integration #23` | Testing | S~ C | Snow! Real Magic: thunder-only blizzards and ice from snow in water |
+| `mod-integration #24` | Testing | S~ C | Snow! Real Magic: salt melts snow faster; salt layers do not fall or give snowballs |
+| `mod-integration #25` | Testing | S+ C | Snow! Real Magic: right-click turns off a block's snowy look |
 | `mod-integration #26` | Testing | S C | Snow! Real Magic: config and first-boot steps |
 <!-- generated:status_index end open_work -->
 

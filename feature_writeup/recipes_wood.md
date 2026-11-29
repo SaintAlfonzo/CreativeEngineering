@@ -6,20 +6,20 @@ Sawmill's per-blade recipes (which replace IE's own log and plank sawmill recipe
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=d0389720f3c8 -->
+<!-- generated:status_index begin open_work sha1=231aa37d8349 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 9 open TODO rows (Planned 1, In Progress 1, Testing 7), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `recipes/materials #7` | Planned | S P | Fern, grass and leaf parity in crafts |
 | `structures/contents #2` | In Progress | S P | River tree and driftwood cleanup |
-| `engineering/dreams-and-desires #1` | Testing | S C P | Smoked wood recipe |
-| `engineering/dreams-and-desires #4` | Testing | S C P | Extra woods |
-| `engineering/dreams-and-desires #10` | Testing | S C P | Smokable shape tags too wide |
-| `recipes/wood #1` | Testing | S P | Twisted wood duplicate |
+| `engineering/dreams-and-desires #1` | Testing | S+ C P | Smoked wood recipe |
+| `engineering/dreams-and-desires #4` | Testing | S+ C P | Extra woods |
+| `engineering/dreams-and-desires #10` | Testing | S+ C P | Smokable shape tags too wide |
+| `recipes/wood #1` | Testing | S+ P | Twisted wood duplicate |
 | `recipes/wood #2` | Testing | S P | Leftover comments |
 | `recipes/wood #3` | Testing | S+ C P | River wood -> oak, Mulberry tree |
-| `recipes/wood #4` | Testing | S P | Leather from fermenting bark |
+| `recipes/wood #4` | Testing | S+ P | Leather from fermenting bark |
 <!-- generated:status_index end open_work -->
 
 | Part | Status |

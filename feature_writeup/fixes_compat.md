@@ -5,7 +5,7 @@ feature are documented with that feature and only pointed to here.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=41dc5cb93270 -->
+<!-- generated:status_index begin open_work sha1=98c1ae15209d -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 12 open TODO rows (Planned 2, In Progress 1, Testing 9), 4 Complete.
 
 | Id | Status | Tests | Change |
@@ -17,7 +17,7 @@ feature are documented with that feature and only pointed to here.
 | `gameplay/misc #11` | Testing | C T | Hot air balloon wind particle frequency |
 | `gameplay/misc #12` | Testing | S+ P | Undo vein mine command |
 | `gameplay/misc #13` | Testing | C P T | Biome-tinted moss |
-| `gameplay/misc #15` | Testing | S P | Immersive Weathering on Upgrade Aquatic coral |
+| `gameplay/misc #15` | Testing | S~ P | Immersive Weathering on Upgrade Aquatic coral |
 | `pack/server #6` | Testing | C P | Ghost-block fix ceiling |
 | `recipes/magic #3` | Testing | S+ C P | Botania trinket case takes any item, plus Quark sort/search |
 | `ui/misc #3` | Testing | C P | Disable wide JEI search |

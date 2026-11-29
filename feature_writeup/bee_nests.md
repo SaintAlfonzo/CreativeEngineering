@@ -5,12 +5,12 @@ Where wild bee nests generate, how often, and a tuning file that gives nests to 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=9cab07712ba9 -->
+<!-- generated:status_index begin open_work sha1=7d9c6acb5ce7 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `mobs/bees #3` | Testing | S P T | Honeycomb shearing yield |
+| `mobs/bees #3` | Testing | S+ P T | Honeycomb shearing yield |
 | `worldgen/bee-nests #1` | Testing | S+ P T | Bee nest tuning with starter rules |
 <!-- generated:status_index end open_work -->
 

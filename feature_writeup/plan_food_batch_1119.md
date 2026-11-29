@@ -8,33 +8,33 @@ gets scratch queue rows and a changelog bullet in the same session (CLAUDE.md "D
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=976fa3955dea -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 22 open TODO rows (Planned 1, In Progress 3, Testing 18), 1 Complete.
+<!-- generated:status_index begin open_work sha1=ca2faefb5903 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 22 open TODO rows (Planned 1, In Progress 2, Testing 19), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `dairy-fats-and-batter #2` | Planned | S C P | Whale oil cauldron route |
 | `baking/baked-goods #20` | In Progress | S C P | Pizza food type |
-| `dishes/meals #45` | In Progress | S C P | Broccoli soup: milk to cheese |
-| `food/seasoning #3` | In Progress | SQ-FF-30 SQ-FF-31 SQ-FF-32 CQ-FF-06 | New seasonings |
-| `baking/baked-goods #19` | Testing | S C P | Quiche baking type |
-| `baking/baked-goods #21` | Testing | S C P | Lasagna baking type |
-| `dishes/ingredients #10` | Testing | S C P T | Fats and oils: animal fat, blubber, cooking oil |
-| `dishes/ingredients #33` | Testing | S C P | Rename cucumber dough to veggie dough |
-| `dishes/ingredients #40` | Testing | S P | Edible seed family: sunflower, pumpkin, oat, mixed, corn seeds |
+| `food/seasoning #3` | In Progress | S C P | New seasonings |
+| `baking/baked-goods #19` | Testing | S+ C P | Quiche baking type |
+| `baking/baked-goods #21` | Testing | S+ C P | Lasagna baking type |
+| `dishes/ingredients #10` | Testing | S+ C P T | Fats and oils: animal fat, blubber, cooking oil |
+| `dishes/ingredients #33` | Testing | S+ C P | Rename cucumber dough to veggie dough |
+| `dishes/ingredients #40` | Testing | S+ P | Edible seed family: sunflower, pumpkin, oat, mixed, corn seeds |
 | `dishes/meals #5` | Testing | SQ-FF-11 SQ-FF-12 SQ-FF-29 | Feasts |
-| `dishes/meals #27` | Testing | S C P | Pineapple pizza |
-| `dishes/meals #44` | Testing | S C P | Unify the two stuffed pumpkin recipes |
-| `dishes/meals #54` | Testing | S C P | Onion soup and creamy onion soup placeable |
-| `dishes/meals #60` | Testing | S P | Cucumber salad |
-| `food/drinks #14` | Testing | S P | Hot cocoa and apple cider review |
-| `food/types-and-tuning #6` | Testing | S P | Vanilla egg -> `#forge:eggs` in recipes |
-| `fruit #3` | Testing | S C | Fruit slice yields and reassembly |
+| `dishes/meals #27` | Testing | S+ C P | Pineapple pizza |
+| `dishes/meals #44` | Testing | S+ C P | Unify the two stuffed pumpkin recipes |
+| `dishes/meals #45` | Testing | S+ C P | Broccoli soup: milk to cheese |
+| `dishes/meals #54` | Testing | S+ C P | Onion soup and creamy onion soup placeable |
+| `dishes/meals #60` | Testing | S+ P | Cucumber salad |
+| `food/drinks #14` | Testing | S+ P | Hot cocoa and apple cider review |
+| `food/types-and-tuning #6` | Testing | S+ P | Vanilla egg -> `#forge:eggs` in recipes |
+| `fruit #3` | Testing | S+ C | Fruit slice yields and reassembly |
 | `pickles-and-ferments #17` | Testing | SQ-FF-26 | Pickled garlic item |
-| `seasoning #25` | Testing | S C P | Rename the seasoning mechanic to Flavor |
+| `seasoning #25` | Testing | S+ C P | Rename the seasoning mechanic to Flavor |
 | `seasoning #26` | Testing | S C P | Flavor pairs: garlic + onion, salt + pepper, sugar + ghost pepper |
-| `seasoning #27` | Testing | S C P | Sauce flavors: chorus sauce, glowing sauce, ardent sauce, relish |
-| `seasoning #28` | Testing | S C P | Onion, garlic and ghost pepper powders, milled |
+| `seasoning #27` | Testing | S+ C P | Sauce flavors: chorus sauce, glowing sauce, ardent sauce, relish |
+| `seasoning #28` | Testing | S+ C P | Onion, garlic and ghost pepper powders, milled |
 <!-- generated:status_index end open_work -->
 
 <!-- generated:status_index begin open_work -->
