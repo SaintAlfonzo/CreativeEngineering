@@ -10,24 +10,24 @@ more. Inputs: [page audit](project_pages/page_audit_2026-11-26.md), scratch run 
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=8303a7ad2db0 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 13 open TODO rows (Planned 12, In Progress 1), 0 Complete.
+<!-- generated:status_index begin open_work sha1=5ccc87750e5e -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 13 open TODO rows (Planned 6, In Progress 1, Testing 6), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `creative-common-publish #9` | Planned |  | P8 release: tag creativecommon-1.3.0, upload Common first, then the dependents |
-| `creative-common-publish #24` | Planned |  | Potion names missing from the Common jar |
 | `creative-common-publish #25` | Planned |  | Project page corrections from the 2026-11-26 audit |
-| `creative-compat-publish #26` | Planned | CQ-CMP-41 SQ-CMP-40 | Remove the one-color Nether fog from Creative Compat: [nether_fog] setting, NetherFogColour, pack config line and project page line; every Nether biome keeps its own fog color, through portals too |
-| `creative-compat-publish #27` | Planned |  | Standalone features that depend on pack scripts |
 | `creative-compat-publish #28` | Planned |  | Project page corrections from the 2026-11-26 audit |
-| `decor-and-framed-blocks #3` | Planned | SQ-NS-01 | Nightstand storage is player access only: remove the Compat item handler so hoppers and pipes cannot use it |
-| `generators-and-tests #30` | Planned | CQ-MELT-02 CQ-CMP-21 CQ-RPS-15 | Row fixes from the owner screenshot review: CQ-MELT-02 capture shows no tooltip; CQ-CMP-21 belt and elytra not judgeable; CQ-RPS-15 food dict shots inconclusive |
+| `generators-and-tests #30` | Planned | CQ-MELT-02 CQ-CMP-21 CQ-CMP-26 CQ-RPS-14 CQ-RPS-15 | Row fixes from the owner screenshot review: CQ-MELT-02 capture shows no tooltip; CQ-CMP-21 belt and elytra not judgeable; CQ-RPS-15 food dict shots inconclusive |
 | `publish-readiness #9` | Planned |  | Wave 1 rebuild: release jars from a clean commit and the targeted gate on them (plan sections 3 and 4) |
 | `raspberry-pie-publish #36` | Planned |  | Project page corrections and Carrot hearts decision from the 2026-11-26 audit |
-| `raspberry-pie-publish #37` | Planned | CQ-RPS-14 | Drop confirm panel counts the lowered Adjustment entry and shows its icon, marked as lowered (it said 0 foods age out) |
-| `raspberry-pie-publish #38` | Planned |  | Raspberry Pie jar turns Carrot Edition hearts and milestones off by default |
 | `publish-readiness #4` | In Progress |  | Release ledger (version, tag, sha1, date, site); Common 1.2.0 recorded as published |
+| `creative-common-publish #24` | Testing | CQ-CC13-05 | Potion names missing from the Common jar |
+| `creative-compat-publish #26` | Testing | CQ-CMP-41 SQ-CMP-40 | Remove the one-color Nether fog from Creative Compat: [nether_fog] setting, NetherFogColour, pack config line and project page line; every Nether biome keeps its own fog color, through portals too |
+| `creative-compat-publish #27` | Testing | SQ-CMP-43 SQ-CMP-44 SQ-CMP-45 | Standalone features that depend on pack scripts |
+| `decor-and-framed-blocks #3` | Testing | SQ-NS-01 | Nightstand storage is player access only: remove the Compat item handler so hoppers and pipes cannot use it |
+| `raspberry-pie-publish #37` | Testing | CQ-RPS-14 | Drop confirm panel counts the lowered Adjustment entry and shows its icon, marked as lowered (it said 0 foods age out) |
+| `raspberry-pie-publish #38` | Testing | SQ-RPS-16 | Raspberry Pie jar turns Carrot Edition hearts and milestones off by default |
 <!-- generated:status_index end open_work -->
 
 | # | Item (owner's words) | Class | Found |
@@ -51,6 +51,10 @@ more. Inputs: [page audit](project_pages/page_audit_2026-11-26.md), scratch run 
 | N4 | I7 | open | The Raspberry Pie jar turns Carrot's hearts off by default | 2026-11-28 | AskUserQuestion 2026-11-28 |
 | N5 | I8: "nightstand hopper behavior is disables, mark as intentional" | premise | Block hoppers and pipes: nightstand storage is player access only, and that is intended | 2026-11-28 | chat and AskUserQuestion 2026-11-28 |
 | N6 | Test gate | open | Targeted gate, about 3 to 4 hours | 2026-11-28 | AskUserQuestion 2026-11-28 |
+| N7 | `#27` Cozy gate | open | The Cozy guide rewrite and trade removal apply only when Creative Delight is loaded (as built) | 2026-11-28 | AskUserQuestion 2026-11-28 |
+| N8 | `#37` lowered mark | open | "-" in the stack-count corner plus the "Lowered" tooltip line (as built) | 2026-11-28 | AskUserQuestion 2026-11-28 |
+| N9 | `#27` tiers without BlockRunner | open | Compat fills the tier tags with or without BlockRunner | 2026-11-28 | AskUserQuestion 2026-11-28 |
+| N10 | `#38` Carrot milestones | open | One unreachable milestone (100000), as the pack config | 2026-11-28 | AskUserQuestion 2026-11-28 |
 
 Agent defaults (unconfirmed):
 
@@ -112,3 +116,8 @@ Not blocking: the GitHub Support request (`publish-readiness #2`, pinned), the c
 ## 6. History
 
 - 2026-11-28: plan written; rulings N1 to N6.
+- 2026-11-28: owner rulings (AskUserQuestion): this plan is the upload set, not the `ca3a3fa7b` jars; the r1126q
+  rerun drive ([plan_scratch_fixes_r1126q.md](plan_scratch_fixes_r1126q.md) section 9) runs in the P7 campaign on the
+  P6 jars; for P8 the agent moves the tags locally and stages jars, sha1s, file changelogs and the Raspberry Pie
+  source zips, the owner pushes the tags, uploads and makes the GitHub release, the agent then writes the ledger rows.
+  Execution started by one orchestrating session (phase agents one at a time).
