@@ -6060,22 +6060,22 @@ look both found near their biome; the logs counted are the patch's own wood (tre
 bootexpect Done \(
 bootreject (?i)(KettleTankMixin|KettleBlockMixin|KettleRecipeSerializerMixin).*(error|fail|exception)|Mixin apply failed.*Kettle
 bootreject (?i)(Parsing error|Couldn't parse|Failed to parse).*farmersrespite:brewing
-## SQ-RSP-02 | Kettle recipes: 48 farmersrespite:brewing, CD ids, no needwater
+## SQ-RSP-02 | Kettle recipes: 95 farmersrespite:brewing, CD ids, no needwater
 @group A
 @commands `/kubejs dump_recipes` or grep the recipe dump for type `farmersrespite:brewing`; count, and grep the JSON for `needwater`
-@pass 48 recipes (Respite's 9 plain + 8 long + 9 strong, 7 from other mods, berry latte, gambler's tea, 8 Rustic coffees, 5 Fruits Delight teas), all `creativedelight:farmersrespitebrewing/` ids except gambler's tea (`creativeengineering:`), no `needwater` key, no `farmersrespite:brewing/` id left
+@pass 95 recipes (the 84 of the 2026-11-19 dump plus 11 from 2026-11-21: goat and nut milk copies of hot cocoa, builders tea from leaves, matcha latte and chorus fruit milk tea, and lemonade, blue and pink lemonade), all `creativedelight:farmersrespitebrewing/` ids, no `needwater` key, no `farmersrespite:brewing/` id left
 @fails a mod id still listed: its recipe id changed, fix the `kettle()` row
 @jars creativecommon creativedelight
 @from batches/r1102b/s2_A.qb
-@reviewed 2026-11-16
+@reviewed 2026-11-29
 > cdevtest rdetail farmersrespitebrewing/
 > cdevtest rdetail farmersrespite:brewing/
 > cdevtest rdetail gamblers_tea
-expect verb=rdetail text=farmersrespitebrewing/ n=84\b
+expect verb=rdetail text=farmersrespitebrewing/ n=95\b
 expect verb=rdetail text=farmersrespite:brewing/ n=0\b
-look the count is 84 (farmersrespite:brewing in kubejs/exported/recipes/recipe_types.json, 2026-11-19, with the drinks juices and teas; n= on the end line counts every match, shown= is capped at 40); all creativedelight:farmersrespitebrewing/, gambler's tea included (ids follow the owning mod); needwater is checked by the brews working in SQ-RSP-05/06/15
+look the count is 95 (84 in kubejs/exported/recipes/recipe_types.json, 2026-11-19, plus the 8 milk copies and 3 lemonades of farmersrespite/kettle.js, 2026-11-21; n= on the end line counts every match, shown= is capped); all creativedelight:farmersrespitebrewing/, gambler's tea included (ids follow the owning mod); needwater is checked by the brews working in SQ-RSP-05/06/15
 > cdevtest recipes farmersrespitebrewing/
-expect verb=recipes text=farmersrespitebrewing/ n=84\b
+expect verb=recipes text=farmersrespitebrewing/ n=95\b
 
 ## SQ-RSP-03 | Kettle: water bucket to level 4, tea bottle refused
 @group A
