@@ -10,8 +10,8 @@ more. Inputs: [page audit](project_pages/page_audit_2026-11-26.md), scratch run 
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=83a0013969c7 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 14 open TODO rows (Planned 2, In Progress 1, Testing 11), 0 Complete.
+<!-- generated:status_index begin open_work sha1=15771801b87a -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 13 open TODO rows (Planned 2, In Progress 1, Testing 10), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -24,7 +24,6 @@ more. Inputs: [page audit](project_pages/page_audit_2026-11-26.md), scratch run 
 | `creative-compat-publish #27` | Testing | SQ-CMP-43 SQ-CMP-44 SQ-CMP-45 | Standalone features that depend on pack scripts |
 | `creative-compat-publish #28` | Testing |  | Project page corrections from the 2026-11-26 audit |
 | `creative-compat-publish #29` | Testing | S | Salt sources that do not random tick (The Salt's Salt Dust Block, the Hearth and Harvest salt licks) never melted packed ice beside them, and the Salt Dust Block never dissolved in water: added to [melting] extraRandomTickBlocks |
-| `decor-and-framed-blocks #3` | Testing | SQ-NS-01 | Nightstand storage is player access only: remove the Compat item handler so hoppers and pipes cannot use it |
 | `publish-readiness #9` | Testing | CQ-CMP-21 CQ-CMP-26 CQ-RPS-15 | Wave 1 rebuild: release jars from a clean commit and the targeted gate on them (plan sections 3 and 4) |
 | `raspberry-pie-publish #36` | Testing |  | Project page corrections and Carrot hearts decision from the 2026-11-26 audit |
 | `raspberry-pie-publish #37` | Testing | CQ-RPS-14 | Drop confirm panel counts the lowered Adjustment entry and shows its icon, marked as lowered (it said 0 foods age out) |
@@ -104,7 +103,7 @@ Pass condition: no product FAIL in these rows. A FAIL goes to the owner with a h
 
 ## 5. Owner actions (P8)
 
-1. Judge the P7 screenshots.
+1. Judge the P7 screenshots. Done 2026-11-29 (CQ-CMP-21, -26 PASS with a player check owed; CQ-RPS-15 PASS except the Already Tasted hover, `raspberry-pie-publish #39`).
 2. Move the three tags to the P6 build commit (annotated, as the earlier Common tags) and push them. The agent push of
    tags was refused on 2026-11-26.
 3. Upload Common, then Compat, then Raspberry Pie, each jar with a stamp equal to the tag commit. Page text:
@@ -159,7 +158,7 @@ Left to finish P7 (one short run, about 1 hour; not the r1128q resume):
 4. Done 2026-11-29: owner judged the CQ-CMP-41, CQ-CMP-33, CQ-RPS-14 shots all good (PASS).
 5. Done 2026-11-29 (r1129g, scratch_run_2026-11-28.md 8.3): items 1 to 3 run; every server row PASS (row fixes only:
    SQ-CCO-08 `/reload`, SQ-MELT-20 longer wait), no product FAIL, no rebuild; CQ-CMP-21, -26 (client without NumaRevive,
-   which downs instead of killing) and CQ-RPS-15 passed every check, their shots wait for the owner. P8 agent part done:
+   which downs instead of killing) and CQ-RPS-15 passed every check; owner shot review done 2026-11-29 (see item 1 of section 5). P8 agent part done:
    tags moved locally (not pushed), upload folder `deploy/wave1_upload/`.
 A product FAIL sends that jar back to P6 (rebuild clean, new sha1, its tag moves) and goes to the owner as hold or ship.
 

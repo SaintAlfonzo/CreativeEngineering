@@ -287,12 +287,11 @@ Run notes:
 | SQ-MELT-20 | PASS | r1129gr2 after the 24000-tick fix: 14 checks (r1129g, r1129gr BATCH-FAULT: one 5 % slow roll missed) |
 | SQ-RDB-02 | PASS | r1129g s03: recipes 267=267, loot and items SAME, tag differences all allowlisted, coffees food 8/8 |
 | SQ-RFX-28 | PASS | r1129g s04: no broken config comments; dev dates and plan refs still in some player-facing comments (cosmetic) |
-| CQ-CMP-21 | LOOK | all checks passed with NumaRevive dropped; owner shots `test_captures/judgement/qrun_cli_cmp_nr2/CQ-CMP-21_*` |
-| CQ-CMP-26 | LOOK | all checks passed, no `custom elytra failed` line; owner shots `qrun_cli_cmp_nr2/CQ-CMP-26_*` |
-| CQ-RPS-15 | LOOK | 32 of 32 checks with the extraWidth launch option; owner shots `test_captures/judgement/qrun_pair_rps15/CQ-RPS-15_*` |
+| CQ-CMP-21 | PASS | owner shots judged 2026-11-29: "good for now" (player check in game still owed); all checks passed with NumaRevive dropped; owner shots `test_captures/judgement/qrun_cli_cmp_nr2/CQ-CMP-21_*` |
+| CQ-CMP-26 | PASS | owner shots judged 2026-11-29: "good for now, needs player check" (player check in game still owed); all checks passed, no `custom elytra failed` line; owner shots `qrun_cli_cmp_nr2/CQ-CMP-26_*` |
+| CQ-RPS-15 | PASS (sort order, width); FINDING hover | owner 2026-11-29: everything but the Already Tasted hover looks correct (p3 shots show no hover tooltip there, p4 Not Yet Tried does); TODO raspberry-pie-publish #39, row step tasted_hover added; 32 of 32 checks with the extraWidth launch option; owner shots `test_captures/judgement/qrun_pair_rps15/CQ-RPS-15_*` |
 
-Wave 1 gate now: every server row PASS, no product FAIL open, no jar rebuilt; LOOK 3 (owner shots CQ-CMP-21, -26,
-CQ-RPS-15). Left for the owner: those three shot reviews, `git push -f origin creativecommon-1.3.0
+Wave 1 gate now: every server row PASS, no product FAIL open, no jar rebuilt; LOOK 0 (owner shot review 2026-11-29: CQ-CMP-21, -26 PASS with a player check owed, CQ-RPS-15 PASS except the Already Tasted hover, raspberry-pie-publish #39). Left for the owner: `git push -f origin creativecommon-1.3.0
 creativecompat-1.0.0 solraspberrypie-1.0.0`, the uploads from `deploy/wave1_upload/` (Common, Compat, Raspberry Pie,
 then the Raspberry Pie GitHub release on its tag with the two source zips).
 
