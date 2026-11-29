@@ -137,3 +137,60 @@ Not blocking: the GitHub Support request (`publish-readiness #2`, pinned), the c
   go aside for a later fix; they do not gate the wave 1 upload. The drive stops after step 59 and stays resumable
   (`qrun.py drive resume r1128q`); the deferred ids are listed in testing/scratch_run_2026-11-28.md. P7 finishes with
   the CQ-CMP-21/-26 diagnostic client and the CQ-RPS-15 rerun.
+- 2026-11-29 00:35: owner stop. P7 interim: 37 gate rows PASS 27, FAIL 2 (SQ-MELT-11 fixed in Compat 1b3c60f03,
+  SQ-MELT-18 row fault fixed), BATCH-FAULT 5, LOOK 3 (scratch_run_2026-11-28.md 8.1, 8.2). No product FAIL open.
+
+## 7. Handover (2026-11-29)
+
+Release jars (in `mods/`, clean, checks on):
+
+| Jar | Stamp | sha1 | Tag commit |
+|---|---|---|---|
+| `creativecommon-1.3.0.jar` | 1.3.0+e6bb01ddc.2611282058 | `f3b3ad2a059211e031c716c4797b52321a21762b` | `e6bb01ddc` |
+| `creativecompat-1.0.0.jar` | 1.0.0+1b3c60f03.2611282309 | `54d99f4d68244fa44064c3dc7645089cafbf8824` | `1b3c60f03` |
+| `solRaspberryPie-1.0.0.jar` | 1.0.0+e6bb01ddc.2611282058 | `735a868d88b8021aa121a37570346eed6b94f28d` | `e6bb01ddc` |
+
+Left to finish P7 (one short run, about 1 hour; not the r1128q resume):
+1. Judge the gate rows already run in r1128q steps 11 to 13: SQ-CC12-02, -03, SQ-CCO-08 (logs perf/runs/r1128q/s10
+   to s12 `_res`).
+2. Server rows on the Compat 1b3c60f03 jar: SQ-SLT-03, SQ-MELT-11, -17, -18, -20, SQ-RDB-02, SQ-RFX-28.
+3. Client rows: CQ-CMP-21, -26 diagnostic client (reads in scratch_run_2026-11-28.md 8.2), CQ-RPS-15 with
+   `--config extraWidth="x"`.
+4. Owner: judge the shots of CQ-CMP-41 (`test_captures/judgement/qrun_cli_cmp41/`), CQ-CMP-33
+   (`qrun_cli_cmp/CQ-CMP-33_*`), CQ-RPS-14 (`qrun_pair_rps/CQ-RPS-14_*`).
+A product FAIL sends that jar back to P6 (rebuild clean, new sha1, its tag moves) and goes to the owner as hold or ship.
+
+P8 (after P7 is clean): agent moves the tags locally (annotated, as the earlier Common tags: `git tag -f -a
+creativecommon-1.3.0 e6bb01ddc -m "Creative Common 1.3.0"`, `creativecompat-1.0.0 1b3c60f03`, `solraspberrypie-1.0.0
+e6bb01ddc`) and stages one folder: the three jars from `mods/` (sha1 checked against the table), the file changelogs
+`project_pages/creative_common_changelog_1_3_0.md`, `creative_compat_changelog_1_0_0.md`,
+`raspberry_pie_changelog_1_0_0.md`, the page texts `project_pages/<mod>.md`, and the Raspberry Pie source zips
+(`python3 tools/rp_libs.py sources DIR`). Owner: `git push -f origin creativecommon-1.3.0 creativecompat-1.0.0
+solraspberrypie-1.0.0`, uploads in order Common, Compat, Raspberry Pie, the Raspberry Pie GitHub release on its tag
+with the zips. Agent: ledger rows in release_ledger.csv with the uploaded sha1s; close `creative-common-publish #9`,
+`publish-readiness #4`, `#9`.
+
+Noted for later (none blocks the upload):
+- Set aside by the owner: r1128q steps 21 to 87 (r1126q rerun rows, 127; steps 60 to 87 explicitly for a later fix);
+  resume with `qrun.py drive resume r1128q` after dropping the gate rows above from it. Steps 5 to 20 ran but are
+  not judged (list in the run doc 8.2).
+- SQ-ROLL-11 FAIL: the golden roll is eaten at full hunger; roll_delight.md ROLL-25 and the food docs disagree
+  (`food/types-and-tuning #3`, owner decision).
+- Capture driver: `cdevcapture/Widgets.java` `click_widget` misses widgets on the scaled Diet Log screen (it uses
+  book coordinates, the screen unscales again); rows CQ-RPS-14, -15 flip pages by scroll instead. Devtools only.
+- SQ-CMP-45 is a draft: `/cdevtest` has no trade verb.
+- SQ-CMP-44: 11 of 29 tier tags differ from the dump, explained; rs_connector / rs_relay and ctd_ entries lost from
+  the tiers since the tag move to the jar (owner check).
+- SQ-RFX-28: a dev date in a player-facing config comment (cosmetic).
+- Side effect of `creative-compat-publish #29`: The Salt's Salt Dust Block now random ticks and dissolves in touching
+  water (changelog bullet under Salt; SQ-SLT-03 covers it).
+- Project pages: two claims left unverified (Snow! Real Magic overrides the light melting switch; cosmetic armor and
+  corpse "needs two named mods"); audit items not done: JEED compound lines, extra WTHIT lines, Default column,
+  optional mods split by dependency, screenshot comment placement, the audit's omitted-content sweep.
+- Process: another session installed a dirty Creative Worldgen jar under the running capture client (2026-11-28
+  22:52; crashed CQ-CMP-41's first try), and its uncommitted worldgen scripts ran against the older installed jar
+  (`bee_nests.js#117 Cannot find function idLoaded`). Installed Creative Worldgen is still
+  1.0.0+08161b8ba.dirty-a26ac2; its guard commit b9a62fc49 came later. Rebuild and install it clean before the next
+  full-pack run.
+- `jarstamp.py pending`: creativeCalendar, creativeLoot built on 5f2cecc32, not installed.
+- `config/` holds about 15 uncommitted changes from game boots, left for the owner.

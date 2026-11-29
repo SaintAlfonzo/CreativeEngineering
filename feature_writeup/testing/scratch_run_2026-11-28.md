@@ -201,3 +201,22 @@ verdicts (Compat 1.0.0+1b3c60f03 installed 23:1x, its reruns are in r1128q, held
 
 Counts (37 rows): PASS 27, FAIL 2, BATCH-FAULT 5, LOOK 3 (owner shots). No product FAIL left open on the release
 jars except SQ-MELT-11 salt_pk, fixed in the Compat jar now installed (1b3c60f03) and waiting for its rerun.
+- 23:56 hold lifted (relay); `qrun.py drive resume r1128q` (step 5 SQ-BREED-03 reruns as the stopped step).
+
+### 8.2 Stop (owner, 2026-11-29 00:35)
+
+The owner first set steps 60 to 87 aside, then stopped the run. The runner agent was stopped by the owner; the
+orchestrator requested `qrun.py drive stop r1128q` at 00:35 during step 21 (EN.qb, SQ-EDL-04, marked for rerun).
+Resumable: `python3 tools/scratch_query/qrun.py drive resume r1128q` (state perf/runs/r1128q/drive/state.json).
+
+- Run, not judged (steps 5 to 20): SQ-BREED-03, SQ-CBA-03, SQ-CBB-10, -11, SQ-CBM-04, SQ-CBO-32, SQ-CBP-07, SQ-CC12-02,
+  -03, SQ-CCO-08, -16, SQ-DDP-07, SQ-CDNS-11, SQ-PS-05, SQ-CM-33, SQ-CSN-02, SQ-CS-04, SQ-CDFO-03. Logs under
+  perf/runs/r1128q/s04 to s19 `_res`. Gate rows among them: SQ-CC12-02, -03, SQ-CCO-08.
+- Wave 1 gate reruns not reached (Compat 1b3c60f03): SQ-SLT-03 (step 27), SQ-MELT-11, -17, -18, -20 (step 32),
+  SQ-RDB-02 (step 53), SQ-RFX-28 (step 59).
+- Wave 1 client rows not run: CQ-CMP-21, -26 diagnostic client (right after `/kill PerfEval`: `/data get entity
+  PerfEval Health`, `/data get entity PerfEval Pos`, `/cdevtest entities 0 101 2 64 type=corpse:corpse nbt`, the log
+  lines of that second; if the player stays alive at full health, the hunt moves to what absorbs outOfWorld at
+  3.4E38); CQ-RPS-15 with the row's `--config extraWidth="x"` launch option.
+- r1126q rows not reached (steps 21 to 87, 127 rows; 60 to 87 set aside by the owner for a later fix): listed by
+  `qrun.py drive status r1128q`.
