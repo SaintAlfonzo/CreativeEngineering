@@ -279,6 +279,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("CatCozyCommandMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
 			// Cozy's home goal calls cats.CatFeather, which uses DI's FeatherEntity (publish_readiness.md PR-CP-07)
 			Map.entry("CozyHomeGoalFeatherMixin", List.of("domesticationinnovation", "cozys_improved_cats")),
+			// WTHIT's item-tooltip mod name is dropped only when Mod Name Tooltip adds it (one line, ui/tooltips)
+			Map.entry("WthitItemModNameMixin", List.of("wthit", "modnametooltip")),
 			Map.entry("PrettyPipesCraftingTerminalPolymorphMixin", List.of("polymorph", "prettypipes")),
 			// Create's breaker target, Quark's monster box
 			Map.entry("CreateBreakerMonsterBoxMixin", List.of("create", "quark")),

@@ -4,8 +4,8 @@ Test prefix **TT-** · Last updated **2026-11-02** · Overall status **DEPLOYED 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=bcadc1f657d1 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Planned 2, Testing 6), 1 Complete.
+<!-- generated:status_index begin open_work sha1=a52d9c66c451 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 9 open TODO rows (Planned 2, Testing 7), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -14,6 +14,7 @@ Test prefix **TT-** · Last updated **2026-11-02** · Overall status **DEPLOYED 
 | `alcohol/vineryport #16` | Testing | C~ P | Vinery tooltips |
 | `blocks/framed-and-decor #2` | Testing | CQ-TT-06 | Copycat resource pack keeps the framed block name |
 | `tooltips #19` | Testing | C | Food tooltip order (Raspberry Pie pass): AppleSkin hunger and saturation at the top (option: saturation on its own line), Quark shank row removed (config first), diversity line before Quark's saturation word |
+| `tooltips #21` | Testing | C | Duplicate mod name line in item tooltips (Sapling / Minecraft / Pottable / Minecraft) |
 | `ui/tooltips #4` | Testing | C~ P | AppleSkin bars in more screens |
 | `ui/tooltips #5` | Testing | C | Large tooltips run off the bottom |
 | `ui/tooltips #12` | Testing | C | Growth season tooltip on tree fruits |
@@ -127,6 +128,8 @@ orders the food rows as the last GatherComponents listener: name, AppleSkin's hu
 the shank row; client config `[tooltips] saturationOwnLine` for AppleSkin's own second row), "Diversity: X
 (contributes Y)", Quark's saturation word, the rest. Quark's own shank row is off by config ("Food Tooltips" = false,
 "Show Saturation" = true). Mechanics: [agent note](agent_notes/food-tooltip-rows.md).
+
+**One mod name line (2026-11-29, TODO `tooltips #21`, CQ-TT-07):** WTHIT's item-tooltip mod name (its ItemTooltipEvent listener at NORMAL, plugin config `waila:show_item_mod_name`) is skipped when Mod Name Tooltip is loaded (Creative Compat `WthitItemModNameMixin`); Mod Name Tooltip's line at LOW stays, after every NORMAL line. Both used to add the name: a line another NORMAL listener added after WTHIT's (Compat "Pottable", Supplementaries' "Placeable" on pies) left WTHIT's name in the middle, and Mod Name Tooltip, which only checks the last line, added a second one. WTHIT's HUD mod name is unchanged. Mechanics: [agent note](agent_notes/food-tooltip-rows.md).
 
 **Removed**
 - **Immersive Petroleum asphalt, slab, stairs:** "Increases walking speed by 20.0%" (`desc.immersivepetroleum.flavour.asphalt`).
@@ -455,3 +458,4 @@ Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
 - 2026-10-27: Food and Delight-member names (Rustic Delight, Canned Goods, Neapolitan, Delightful, Farmer's Delight, PneumaticCraft fried food) moved to Creative Delight 2026-10-27: kubejs/assets/creativedelight/kubejs/<mod>/client.js Brewin' and Chewin' pizza: the many-topping recipe in cooking/cooking.js (kubejs/client_scripts/namechanges.js)
 - 2026-11-01: Bowl, basket and soil lines: Creative Delight (assets/creativedelight/kubejs/farmersdelight/client.js, 2026-11-01) (kubejs/client_scripts/tooltips.js)
 - 2026-11-01: Delight dish, crop and fluid names (Oceanic, Fruits, Veggies, Vintage, Ender's, Rustic, Delightful, The Dirty Stuff, dish renames) and the lunchbox tier names: Creative Delight (assets/creativedelight/kubejs/creativedelight/names.js, moved 2026-11-01) (kubejs/client_scripts/namechanges.js)
+- 2026-11-29: one mod name line per tooltip: WTHIT's item-tooltip mod name skipped when Mod Name Tooltip is loaded (Creative Compat `WthitItemModNameMixin`, TODO `tooltips #21`, CQ-TT-07).

@@ -164,6 +164,7 @@
     "FtbTooltipListAccessor",
     "FtbGuiHelperMixin",
     "FtbItemTaskTooltipMixin",
+    "WthitItemModNameMixin",
     "FtbQuestDescriptionTooltipMixin",
     "FtbScreenWrapperTooltipMixin",
     "FtbMenuScreenWrapperTooltipMixin",

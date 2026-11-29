@@ -786,6 +786,7 @@
 - **Fixed:** Extra armor bar rows no longer show in creative mode.
 - **Fixed:** Maple Glazed Bacon, Cherry Cookie, Duck Fillet, Cooked Duck Fillet and Duck Noodles were missing from JEI and the creative tabs.
 - **Fixed:** Opening chat with / sometimes typed a second / into the box (T sometimes typed t).
+- **Fixed:** Some item tooltips showed the mod name twice, such as on saplings, seeds and pies.
 
 ## Loading screen tips
 

@@ -20,8 +20,11 @@ Decompiled 2026-11-20 for plan_diet_books_r2.md A11. Status lives in TODO `toolt
   `Math.max` in `m_142069_`, which also records the shank width), pose translated (+shank width + 4, -10) at the first
   `saturationBars` read, popped at return.
 - **Mod Name Tooltip** (`modnametooltip`, ItemTooltipEvent at LOW) adds the mod name unless the last line already is
-  it; anything appended after it on a second pass over the same list makes it add the name again (Roll's chopstick
-  line, fixed by adding that line once, `tooltips #20`).
+  it. **WTHIT 5.36.1 adds it too** (`WailaClient.onItemTooltip`, ItemTooltipEvent at NORMAL, `waila:show_item_mod_name`
+  default on): any NORMAL listener registered after WTHIT (Compat Pottable, Supplementaries Placeable, likely Roll's
+  chopstick line, `tooltips #20`) left the name mid-list and Mod Name Tooltip added a second. Fixed 2026-11-29 by
+  Compat `WthitItemModNameMixin` (cancels WTHIT's tooltip name when both mods load; `tooltips #21`). The config key
+  is a player-class file in build_deploy (never pushed to updates), so the fix is code, not config.
 - **Empty frame (2026-11-22, TODO `food-tuning #61`).** Iceberg's `TitleBreakComponent` handler and Raspberry Pie's
   reorder are both LOWEST, so their order follows listener registration and changes between launches. When Iceberg ran
   first, the food rows went in at index 1, above the break; Legendary Tooltips then counted them as title lines
