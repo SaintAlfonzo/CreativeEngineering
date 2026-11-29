@@ -1,11 +1,7 @@
 # Plan: Creative Common CurseForge update (1.3.0)
 
-<!-- generated:status_index begin open_work sha1=16fd174c0476 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Planned 1), 8 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creative-common-publish #9` | Planned |  | P8 release: tag creativecommon-1.3.0, upload Common first, then the dependents |
+<!-- generated:status_index begin open_work sha1=acd75cf434b8 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 8 Complete.
 <!-- generated:status_index end open_work -->
 
 Source: owner request (chat 2026-11-21): update Creative Common on CurseForge so the Creative jars that require it can

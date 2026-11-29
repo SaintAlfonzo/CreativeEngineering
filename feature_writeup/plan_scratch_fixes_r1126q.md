@@ -9,12 +9,11 @@ then, re-read before editing. Session role for the build: `impl` (one code sessi
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=9e3ffe86485f -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 28 open TODO rows (Bug 3, Planned 3, In Progress 1, Testing 21), 0 Complete.
+<!-- generated:status_index begin open_work sha1=8c132a7b5709 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 27 open TODO rows (Bug 2, Planned 3, In Progress 1, Testing 21), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `decor-and-framed-blocks #3` | Bug | SQ-NS-01 | Nightstand storage: a hopper below an oak nightstand fed by a hopper above held nothing after 4 s (SQ-NS-01 'a hopper below pulls it') |
 | `hearth-and-harvest #2` | Bug | S | Scratch FAIL repeats: SQ-HH-227, -228, -262, -448, -1232, -1273, -1292, -1300 |
 | `jars #15` | Bug | SQ-JFP-01 SQ-JFP-02 SQ-JFP-03 SQ-JFP-04 SQ-JFP-05 | Create pump moves no fluid between a tank and a jar |
 | `largecontent/mod-additions #80` | Planned | S C P | Packet Fixer and Debugify Reforged: open vanilla 1.19.2 bug fixes |
