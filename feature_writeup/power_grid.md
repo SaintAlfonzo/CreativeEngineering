@@ -20,13 +20,15 @@ asks for it by name. Upstream bugs are fixed.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=da9f2a2cec01 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 1, In Progress 1, Testing 1), 0 Complete.
+<!-- generated:status_index begin open_work sha1=bfd870a076bf -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Planned 4, Testing 1), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
+| `hearth-and-harvest #4` | Planned | C | Power Grid: measure and answer decision D14 |
+| `hearth-and-harvest #5` | Planned | S C | Power Grid: replace the removed Create copper nugget in the circuit component tag |
+| `hearth-and-harvest #6` | Planned | C P | Power Grid: owner hand tests (P11 list) |
 | `largecontent/mod-additions #77` | Planned | none | Cold Sweat: add or integrate? |
-| `largecontent/mod-additions #74` | In Progress | none | Investigate Create: Power Grid (voltage system) |
 | `largecontent/mod-additions #78` | Testing | S+ P | Power Grid: wire block does not drop when the block under it breaks, and cannot be broken by hand |
 <!-- generated:status_index end open_work -->
 

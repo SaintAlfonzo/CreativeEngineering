@@ -14,7 +14,7 @@ work, decisions and pending tests: [todo/TODO.md](todo/TODO.md). Finished (Compl
 Test prefixes: every prefix, its owner doc and the renamed ones are in
 [testing/test_prefix_index.md](testing/test_prefix_index.md); a new prefix gets its row there before its first test.
 
-<!-- generated:status_index begin readme sha1=c89ef56090b1 -->
+<!-- generated:status_index begin readme sha1=b334230ba0d0 -->
 | Feature | File | Test prefix | Status | Last run (per queue code) | Jars | Note |
 |---|---|---|---|---|---|---|
 | BlockRunner walk speed by surface | [blockrunner.md](blockrunner.md) | `BR-` | BUILT | SQ-PTH r1126q2a 2026-11-27: 1 LOOK; SQ-BRA r1126q 2026-11-26: 1 PASS, 2 FAIL; CQ-PTH r1116 2026-11-16: 1 DEFERRED | creativecompat installed 2026-11-28, creativedevtools installed 2026-11-28, creativedelight installed 2026-11-28 | DEPLOYED, in-game test pending |
@@ -116,7 +116,7 @@ Test prefixes: every prefix, its owner doc and the renamed ones are in
 | Hearth and Harvest plan | [hearth_and_harvest.md](hearth_and_harvest.md), [plan_hearth_crow_swap.md](plan_hearth_crow_swap.md) | `HNH-` | BUILT | SQ-HOP r1126q2a 2026-11-27: 2 BATCH-FAULT; SQ-HCS r1126q2a 2026-11-27: 1 PASS, 1 FAIL; SQ-WCT r1123cd 2026-11-23: 3 PASS; +8 codes | creativedelight installed 2026-11-28 | Crow swap built 2026-11-10, not installed (4.7: H&H crow replaces AM's, nests make crows, tree-top and roof ... |
 | Create: Power Grid overlap, port and integration report | [power_grid.md](power_grid.md) | `PWG-` | BUILT | SQ-PWG r1126q2a 2026-11-27: 3 PASS, 2 BATCH-FAULT; CQ-PWG r1115 2026-11-15: 1 INCONCLUSIVE | powergrid in mods/ | in progress: port phases P0 to P10 built 2026-11-13 (`development/backportedPowerGrid`, solver core with ... |
 | Energy basic mode | [energy_basic.md](energy_basic.md) | none | reference | none |  | reference (2026-11-12) |
-| Energy advanced mode | [energy_advanced.md](energy_advanced.md) | `(tests in power_grid.md PWG-)` | BUILT | none | powergrid in mods/ | planned, nothing built (2026-11-12) |
+| Energy advanced mode | [energy_advanced.md](energy_advanced.md) | `(tests in power_grid.md PWG-)` | planned | none | powergrid in mods/ | planned, nothing built (2026-11-12) |
 | Cozy's Improved Cats and Domestication Innovation overlap and integration report | [cozy_cats.md](cozy_cats.md) | `CIC-` | BUILT | SQ-CAT r1120nv 2026-11-21: 5 PASS | creativecompat installed 2026-11-28, creativeworldgen installed 2026-11-28 | rest of the fold-in planned |
 | Extra Delight overlap and integration report | [extra_delight.md](extra_delight.md) | `EXD-` | BUILT | none |  | survey 2026-10-30, re-scan 2026-11-08, owner rulings R1 to R5 2026-11-09 (all stations, furniture and decor ... |
 | Fungi Delight backport | [fungi_delight.md](fungi_delight.md) | `FGD-` | BUILT | SQ-FGD r1126q2a 2026-11-27: 1 HARNESS, 1 INCONCLUSIVE, 1 LOOK | creativecommon pending, creativedelight installed 2026-11-28 | 2026-11-03: cow names, Weak Stomach JEED provider BUILT, CD jar installed 2026-11-03 00:08, not booted |

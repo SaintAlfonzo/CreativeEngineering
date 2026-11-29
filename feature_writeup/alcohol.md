@@ -30,17 +30,17 @@ says otherwise. This part holds the gap analysis (sections 2.1 to 2.6), the port
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=f99fc7be8bc0 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 28 open TODO rows (Planned 5, Pinned 1, In Progress 2, Testing 20), 5 Complete.
+<!-- generated:status_index begin open_work sha1=0b358ccf39d4 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 28 open TODO rows (Planned 6, In Progress 2, Testing 20), 5 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `alcohol/pack #3` | Planned | S C P T | Vintage brews |
+| `alcohol/vineryport #3` | Planned | S C P T | Wine effect reshuffle (7.4) |
 | `alcohol/vineryport #4` | Planned | none | Upstream jars on publish |
 | `alcohol/vineryport #5` | Planned | C | I25 tool reruns and `#missing` models |
 | `alcohol/vineryport #22` | Planned | C | Cellar mechanic audit and player docs |
 | `licence/cb #3` | Planned | S | Rewrite the grape bush worldgen features |
-| `alcohol/vineryport #3` | Pinned | S C P T | Wine effect reshuffle (7.4) |
 | `merges/materials #4` | In Progress | S P | Crate and bag merge |
 | `pack/release #5` | In Progress | S | `/dumpall` refresh with the ports |
 | `alcohol/brewinport #1` | Testing | S+ C~ P | Brewin' & Chewin' 4.5.0 port |

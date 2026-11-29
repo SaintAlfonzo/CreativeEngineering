@@ -6,12 +6,11 @@ file is kept as history; VJ-01 to VJ-10 can no longer run.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=0777b234ed3a -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, In Progress 1), 0 Complete.
+<!-- generated:status_index begin open_work sha1=bf3150c47798 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (In Progress 1), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `alcohol/vineryport #8` | Planned | none | 1.3.10 reference tests |
 | `alcohol/vineryport #26` | In Progress | C | Shorten Backported Vinery JEI descriptions |
 <!-- generated:status_index end open_work -->
 

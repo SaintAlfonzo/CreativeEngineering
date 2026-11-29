@@ -9,14 +9,14 @@ jars as resource donors, 4.8)**
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=6254d24eef81 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 2, Pinned 1, In Progress 1, Testing 6), 0 Complete.
+<!-- generated:status_index begin open_work sha1=cb1e0862a893 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 3, In Progress 1, Testing 6), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
+| `alcohol/vineryport #3` | Planned | S C P T | Wine effect reshuffle (7.4) |
 | `alcohol/vineryport #4` | Planned | none | Upstream jars on publish |
 | `alcohol/vineryport #5` | Planned | C | I25 tool reruns and `#missing` models |
-| `alcohol/vineryport #3` | Pinned | S C P T | Wine effect reshuffle (7.4) |
 | `merges/materials #4` | In Progress | S P | Crate and bag merge |
 | `alcohol/vineryport #1` | Testing | S~ C~ P | Vinery 1.5.5 port |
 | `alcohol/vineryport #2` | Testing | S~ C~ P | Decisions built with the recommendation |
