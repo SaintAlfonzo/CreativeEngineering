@@ -11,7 +11,12 @@
 //   blocked.tsv   epochMs  thread  eventType  durationMs  stackId      (Server thread only)
 //   events.jsonl  selected events field-by-field; durations in ms, timestamps in epoch ms. The pack's own
 //                 creativecommon.* events (patcherMod, perf.md 3.6) are all kept; a ChunkWait also
-//                 gets "stack" (a stacks.tsv id: who asked for the chunk).
+//                 gets "stack" (a stacks.tsv id: who asked for the chunk). jdk.SystemProcess keeps only the pid
+//                 and whether it is a game JVM: its command line holds the client's login token, so it is
+//                 never written.
+//   types.tsv     name  enabled(1/0/?)  for every creativecommon.* event type the recording defines, so the
+//                 report can tell an old jar (type missing) from a switched-off or never-run hook.
+//   version       PARSE_VERSION; perf_report.py re-parses a cache with another version.
 import jdk.jfr.EventType;
 import jdk.jfr.ValueDescriptor;
 import jdk.jfr.consumer.*;
@@ -25,14 +30,16 @@ import java.util.*;
 import java.util.stream.Stream;
 
 public class PerfParse {
+	static final String PARSE_VERSION = "2";
 	static final Map<String, Integer> stackIds = new HashMap<>();
+	static final Map<String, String> packTypes = new TreeMap<>();
 	static PrintWriter stacksOut, samples, alloc, blocked, events;
 
 	static final Set<String> GENERIC = Set.of(
 		"minecraft.ServerTickTime", "minecraft.ChunkGeneration", "minecraft.NetworkSummary", "minecraft.LoadWorld",
 		"jdk.GarbageCollection", "jdk.CPULoad", "jdk.GCHeapSummary", "jdk.ExecuteVMOperation",
 		"jdk.ExceptionStatistics", "jdk.CPUInformation", "jdk.GCHeapConfiguration", "jdk.JVMInformation",
-		"jdk.PhysicalMemory", "jdk.OSInformation");
+		"jdk.PhysicalMemory", "jdk.OSInformation", "jdk.ContainerMemoryUsage");
 	static final Set<String> BLOCKING = Set.of("jdk.ThreadPark", "jdk.JavaMonitorEnter", "jdk.JavaMonitorWait", "jdk.ThreadSleep");
 
 	public static void main(String[] args) throws Exception {
@@ -65,6 +72,10 @@ public class PerfParse {
 			}
 		}
 		for (PrintWriter w : List.of(stacksOut, samples, alloc, blocked, events)) w.close();
+		try (PrintWriter w = writer(out.resolve("types.tsv"))) {
+			packTypes.forEach((k, v) -> w.println(k + "\t" + v));
+		}
+		Files.writeString(out.resolve("version"), PARSE_VERSION + "\n");
 		System.out.println("files=" + ok + "/" + files.size() + " events=" + total + " stacks=" + stackIds.size());
 		if (ok == 0) System.exit(1);
 	}
@@ -74,8 +85,13 @@ public class PerfParse {
 		try (RecordingFile rf = new RecordingFile(f)) {
 			// Which event-type ids are jdk.ExecutionSample, so its active "period" setting can be reported.
 			Set<Long> sampleTypeIds = new HashSet<>();
+			Map<Long, String> packTypeIds = new HashMap<>();
 			for (EventType t : rf.readEventTypes()) {
 				if (t.getName().equals("jdk.ExecutionSample")) sampleTypeIds.add(t.getId());
+				if (t.getName().startsWith("creativecommon.")) {
+					packTypeIds.put(t.getId(), t.getName());
+					packTypes.putIfAbsent(t.getName(), "?");
+				}
 			}
 			while (rf.hasMoreEvents()) {
 				RecordedEvent e = rf.readEvent();
@@ -94,6 +110,20 @@ public class PerfParse {
 						if (sampleTypeIds.contains(e.getLong("id")) && "period".equals(e.getString("name"))) {
 							events.println("{\"type\":\"samplePeriod\",\"t\":" + t + ",\"value\":" + str(e.getString("value")) + "}");
 						}
+						String pack = packTypeIds.get(e.getLong("id"));
+						if (pack != null && "enabled".equals(e.getString("name"))) {
+							// the last setting wins; any chunk with the type enabled counts as enabled
+							String v = "true".equals(e.getString("value")) ? "1" : "0";
+							packTypes.merge(pack, v, (a, b) -> a.equals("1") || b.equals("1") ? "1" : b);
+						}
+					}
+					case "jdk.SystemProcess" -> {
+						// pid and a yes/no only; the command line is read here and dropped (login token)
+						String cl = e.getString("commandLine");
+						boolean game = cl != null && cl.contains("java") && (cl.contains("cpw.mods") || cl.contains("net.minecraft")
+							|| cl.contains("minecraftforge") || cl.contains("fmlserver") || cl.contains("forgeserver"));
+						events.println("{\"type\":\"jdk.SystemProcess\",\"t\":" + t + ",\"pid\":" + str(String.valueOf(e.getString("pid")))
+							+ ",\"game\":" + game + "}");
 					}
 					default -> {
 						if (BLOCKING.contains(type)) {
@@ -156,6 +186,8 @@ public class PerfParse {
 		for (ValueDescriptor f : e.getFields()) {
 			String k = f.getName();
 			if (k.equals("startTime") || k.equals("duration") || k.equals("stackTrace")) continue;
+			// jdk.JVMInformation's application arguments hold a client's login token: never written
+			if (k.equals("javaArguments")) continue;
 			String ct = f.getContentType();
 			Object v;
 			// Minecraft's own events report the content type; JDK events only carry the annotation.

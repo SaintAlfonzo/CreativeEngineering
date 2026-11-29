@@ -1,0 +1,930 @@
+# SPDX-License-Identifier: GPL-3.0-only
+"""The Markdown report (perf/reports/<name>.md), written by perf_report.py next to the HTML report.
+
+Layout (feature_writeup/perf.md 3.7): header with run conditions, ranked top causes, slow ticks, then one section per
+scope. Every scope lists the pack events (Creative Common hooks) it reads in SCOPES below; a scope whose events are
+missing says why (old jar, off in the .jfc, deep level off, hook not applied) and shows what the CPU samples can tell
+instead. Rows T2 to T5 of plan_load_tick_perf.md add their events by name here: an event listed in SCOPES and present in
+the recording is shown by the generic table even before the scope gets its own renderer.
+
+Every cost row says whether it is measured (a hook timed it) or sampled (CPU samples, with a 95% range).
+"""
+import bisect
+import collections
+import datetime
+import glob
+import gzip
+import json
+import os
+import re
+import time
+
+import perf_report as pr
+
+# key, title, plan row, normal-level events, deep-level events. Names without the 'creativecommon.' prefix.
+# T2 to T5 events are the planned names; the row that builds the hooks keeps them or renames them here.
+SCOPES = [
+	('entities', 'Entities', 'built', ['EntityTypeTicks', 'SlowEntityTick'], []),
+	('block_entities', 'Block entities', 'built', ['BlockEntityTypeTicks', 'SlowBlockEntityTick'], []),
+	('kubejs', 'KubeJS handlers', 'built', ['KubeJSHandlerStats', 'KubeJSHandler'], []),
+	('chunk_waits', 'Chunk waits', 'built', ['ChunkWaitStats', 'ChunkWait'], []),
+	('random_ticks', 'Random ticks and weather', 'T2', ['RandomTickStats', 'WeatherStats'], ['RandomTickSlow']),
+	('spawning', 'Spawning', 'T2', ['SpawnStats'], ['SpawnAttempt']),
+	('functions', 'Datapack functions and command blocks', 'T2', ['FunctionStats', 'CommandBlockStats'], ['FunctionLine']),
+	('scheduled', 'Scheduled ticks and neighbor updates', 'T2', ['ScheduledTickStats', 'NeighborUpdateStats'],
+	 ['ScheduledTickSlow']),
+	('listeners', 'Event listeners', 'T2', ['ListenerStats'], ['ListenerSlow']),
+	('ai', 'Entity AI and pathfinding', 'T2', ['PathfindStats'], ['GoalStats', 'PathSlow']),
+	('worldgen', 'World generation', 'T3', ['ChunkStatusStats', 'FeatureStats', 'CarverStats', 'StructureStats',
+										 'SurfaceStats', 'BiomeLookupStats'], ['DensityFunctionStats', 'NoiseRouterStats']),
+	('lighting', 'Lighting', 'T3', ['LightStats'], ['LightCause']),
+	('client', 'Client frames', 'T4', ['ClientFrame', 'RenderStageStats', 'RendererStats', 'ClientTickStats',
+									  'ClientListenerStats'], []),
+	('loading', 'Loading', 'T5', ['LoadStage', 'ReloadListener', 'ScriptLoad', 'SavedDataRead', 'JeiStage'], []),
+]
+# Level and run-condition events (T2): PerfLevel {level, until}, RunConditions {renderDistance, simulationDistance, ...}
+LEVEL_EVENT = 'PerfLevel'
+COND_EVENT = 'RunConditions'
+# The sampled stand-in for a scope without its events: tick phases (perf_report.PHASES names) or frame matches.
+SAMPLED_PHASES = {
+	'random_ticks': ['random ticks, weather'],
+	'spawning': ['mob spawning'],
+	'functions': ['commands, functions'],
+	'scheduled': ['scheduled block/fluid ticks', 'block events'],
+	'entities': ['entity tick'],
+	'block_entities': ['block entity tick'],
+}
+SAMPLED_FRAMES = {
+	'ai': [('pathfinding', 'net.minecraft.world.level.pathfinder.'), ('AI goals', 'net.minecraft.world.entity.ai.goal.'),
+		   ('brains (villagers, piglins, ...)', 'net.minecraft.world.entity.ai.behavior.')],
+	'lighting': [('light engine', 'net.minecraft.world.level.lighting.'),
+				 ('light tasks', 'net.minecraft.server.level.ThreadedLevelLightEngine')],
+}
+# Log lines that mark loading stages, in launch order: (stage, regex). The first match after the previous stage wins.
+LOAD_STAGES = [
+	('mod loading', r'ModLauncher running'),
+	('resource reload', r'Reloading ResourceManager'),
+	('title screen', r'Sound engine started'),  # idle until a world is opened
+	('world datapacks', r'Loaded \d+/\d+ KubeJS server scripts'),
+	('integrated server start', r'Starting integrated minecraft server|Starting minecraft server version'),
+	('spawn area', r'Preparing spawn area|Preparing start region'),
+	('server ready', r'Time elapsed: \d+ ms|Done \(\d'),
+	('player joined', r'joined the game'),
+	('JEI start', r'Starting JEI\.\.\.'),
+	('JEI ingredient filter', r'Building ingredient filter\.\.\.'),
+	('JEI done', r'Starting JEI took'),
+]
+RENDER_THREADS = ('Render thread', 'main')  # a client's render thread is the JVM's main thread
+IDLE_STAGES = ('JVM start', 'title screen')  # waiting for the player, not loading
+TOOK_RE = re.compile(r'\]: (.{3,120}?) took ([\d.]+) ?(ms|s|milliseconds|seconds)\b')
+GAME_PREFIXES = ('net.minecraft.', 'com.mojang.', 'net.minecraftforge.')
+LOG_TS = re.compile(r'^\[(\d\d):(\d\d):(\d\d)')
+NOT_QUOTED = ('joined the game', 'ModLauncher running', '--')
+
+
+# ── small helpers ──
+
+def esc(v):
+	return str(v).replace('|', '\\|').replace('\n', ' ')
+
+
+def table(head, rows):
+	if not rows:
+		return ''
+	out = ['| ' + ' | '.join(head) + ' |', '|' + '|'.join('---' for _ in head) + '|']
+	out += ['| ' + ' | '.join(esc(c) for c in r) + ' |' for r in rows]
+	return '\n'.join(out) + '\n'
+
+
+def f(v, d=1):
+	if v is None:
+		return '-'
+	return ('%.' + str(d) + 'f') % v
+
+
+def pct_ci(k, n):
+	if not n:
+		return '-'
+	return '%.1f%% +/- %.1f' % (100.0 * k / n, pr.ci95(k, n))
+
+
+def clock(ms):
+	return time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(ms / 1000.0))
+
+
+def short(frame, n=90):
+	return frame if len(frame) <= n else '...' + frame[-(n - 3):]
+
+
+class Ctx:
+	"""Everything the sections share: window, samples, events by type, pack type table."""
+
+	def __init__(self, parsed, data, at, stacks, events, args):
+		self.parsed, self.data, self.at, self.stacks, self.args = parsed, data, at, stacks, args
+		w = data['window']
+		self.lo, self.hi, self.secs, self.period = w['start_ms'], w['end_ms'], w['seconds'], w['period_ms']
+		self.all_events = events
+		self.by = collections.defaultdict(list)
+		for e in events:
+			self.by[e['type']].append(e)
+		self.win = lambda typ: [e for e in self.by.get(typ, []) if self.lo <= e['t'] <= self.hi]
+		self.types = None
+		tp = os.path.join(parsed, 'types.tsv')
+		if os.path.exists(tp):
+			self.types = {}
+			for row in pr.tsv(tp):
+				if len(row) >= 2:
+					self.types[row[0].replace('creativecommon.', '')] = row[1]
+		self.samples = [(int(t), th, int(sid)) for t, th, sid in pr.tsv(os.path.join(parsed, 'samples.tsv'))]
+		self.samples.sort()
+		self.ticks = self.win('creativecommon.ServerTick')
+		self.n_ticks = len(self.ticks)
+		self.mean_tick = (sum(e['dur'] for e in self.ticks) / self.n_ticks) if self.ticks else (data['tick']['median'] or 0)
+		self.has_pack = any(k.startswith('creativecommon.') for k in self.by)
+
+	def pack(self, name):
+		return self.win('creativecommon.' + name)
+
+	def deep_windows(self):
+		out = []
+		for e in self.by.get('creativecommon.' + LEVEL_EVENT, []):
+			if (e.get('level') or '') == 'deep':
+				out.append((e['t'], e.get('until') or e['t']))
+		return out
+
+	def missing_reason(self, name, deep=False):
+		"""Why a pack event has no data in the window, or None when it has some."""
+		if self.pack(name):
+			return None
+		if not self.has_pack:
+			return 'no pack events in this recording (Creative Common before 1.1.03, or not recorded with ce-server.jfc)'
+		if self.types is None:
+			return 'not recorded (parse cache without types.tsv; delete perf/parsed/<name>/ to re-parse)'
+		if name not in self.types:
+			return 'old jar: this Creative Common build does not define it'
+		if self.types[name] == '0':
+			return 'off in the recording settings (.jfc)'
+		if deep and not self.deep_windows():
+			return 'deep level off during the window (`/cdevperf deep <seconds>` or `tools/perf/sp.sh deep`)'
+		if self.by.get('creativecommon.' + name):
+			return 'recorded outside this window only (try --include-startup)'
+		return 'hook not applied or never ran (`/cdevperf status` lists hooks that never ran)'
+
+	def server_samples(self):
+		for t, th, sid in self.samples:
+			if th == 'Server thread' and self.lo <= t <= self.hi:
+				yield t, sid
+
+
+# ── run conditions ──
+
+def conditions(c):
+	d, info = c.data, c.data['info']
+	rows = []
+	rec = d['recording']
+	rows.append(['recording', '%s, %s to %s (%.0f s in the window%s)' % (
+		rec, clock(c.lo), clock(c.hi), c.secs, ', after the first tick' if d['window']['startup_cut'] else '')])
+	rows.append(['sampling', 'every %.0f ms; %d server-thread samples' % (c.period, d['server']['samples'])])
+	# level
+	lv = c.by.get('creativecommon.' + LEVEL_EVENT, [])
+	if lv:
+		deep = c.deep_windows()
+		rows.append(['level', 'normal, deep for %s' % ', '.join('%s to %s' % (clock(a)[11:], clock(b)[11:]) for a, b in deep)
+					 if deep else 'normal'])
+		cost = [e.get('deepCostPct') for e in lv if e.get('deepCostPct') is not None]
+		rows.append(['deep cost', '%.1f%% (measured by the pack)' % cost[-1] if cost else 'not measured'])
+	else:
+		rows.append(['level', 'normal only (no level events: Creative Common before T2)' if c.has_pack else 'no pack hooks'])
+	side = sidecar(c)
+	ce = c.by.get('creativecommon.' + COND_EVENT, [])
+	if ce:
+		e = ce[-1]
+		rows.append(['render / simulation distance', '%s / %s (recorded)' % (e.get('renderDistance'), e.get('simulationDistance'))])
+	elif side.get('start', {}).get('renderDistance'):
+		s = side['start']
+		rows.append(['render / simulation distance', '%s / %s (options.txt at recording start)' % (
+			s.get('renderDistance'), s.get('simulationDistance'))])
+	else:
+		rows.append(['render / simulation distance', options_now(c)])
+	# loaded chunks and players per dimension
+	lt = c.pack('LevelTick')
+	if lt:
+		dims = collections.defaultdict(list)
+		for e in lt:
+			dims[e.get('dimension') or '?'].append(e.get('loadedChunks') or 0)
+		rows.append(['loaded chunks', ', '.join('%s %.0f (max %d)' % (k.replace('minecraft:', ''), sum(v) / len(v), max(v))
+												  for k, v in sorted(dims.items(), key=lambda kv: -max(kv[1])) if max(v))])
+		rows.append(['players', str(max((e.get('players') or 0) for e in c.ticks) if c.ticks else '-')])
+	else:
+		rows.append(['loaded chunks', 'not recorded (%s)' % c.missing_reason('LevelTick')])
+	for label, stat, key in (('entities ticked per tick', 'EntityTypeTicks', 'entityType'),
+							 ('block entities ticked per tick', 'BlockEntityTypeTicks', 'blockEntityType')):
+		ev = c.pack(stat)
+		if ev and c.n_ticks:
+			per = collections.Counter()
+			for e in ev:
+				per[e.get(key) or '?'] += e.get('ticks') or 0
+			tot = sum(per.values()) / c.n_ticks
+			rows.append([label, '%.0f; most: %s' % (tot, ', '.join('%s %.0f' % (k, v / c.n_ticks) for k, v in per.most_common(5)))])
+		else:
+			rows.append([label, 'not recorded (%s)' % c.missing_reason(stat)])
+	# memory
+	heap = [v for _, v in d['heap_series']]
+	hm = info.get('heap_max_mb')
+	rows.append(['heap', 'max %s MB; after GC median %s MB, highest %s MB' % (
+		f(hm, 0), f(sorted(heap)[len(heap) // 2], 0) if heap else '-', f(max(heap), 0) if heap else '-')])
+	pm = c.by.get('jdk.PhysicalMemory', [])
+	if pm:
+		used = [e.get('usedSize') or 0 for e in pm]
+		rows.append(['RAM', '%.1f GB, used %.1f to %.1f GB' % ((pm[-1].get('totalSize') or 0) / 2 ** 30, min(used) / 2 ** 30,
+															max(used) / 2 ** 30)])
+	sw = []
+	for ph in ('start', 'end'):
+		m = side.get(ph, {}).get('memory', {})
+		if 'SwapUsed' in m:
+			sw.append('%s %.2f of %.1f GB' % (ph, m['SwapUsed'] / 2 ** 30, m['SwapTotal'] / 2 ** 30))
+	if sw:
+		rows.append(['swap used', ', '.join(sw)])
+	else:
+		cm = [e.get('swapMemoryUsage') for e in c.by.get('jdk.ContainerMemoryUsage', []) if e.get('swapMemoryUsage')]
+		rows.append(['swap used', 'not recorded (no sidecar; record with `tools/perf/sp.sh wait`)' + (
+			'; JFR container memory plus swap peaked at %.1f GB' % (max(cm) / 2 ** 30) if cm else '')])
+	# other game JVMs: the recording's own process list (pids only), else the sidecar
+	own = next((e.get('pid') for e in c.by.get('jdk.JVMInformation', [])), None)
+	snaps = collections.defaultdict(set)
+	for e in c.by.get('jdk.SystemProcess', []):
+		if e.get('game') and str(e.get('pid')) != str(own):
+			snaps[e['t']].add(e.get('pid'))
+		else:
+			snaps.setdefault(e['t'], set())
+	others = [len(v) for v in snaps.values()]
+	if others:
+		rows.append(['other game JVMs', '%d (most at one time, JFR process list)' % max(others) if max(others)
+					 else 'none (JFR process list)'])
+	elif side:
+		o = sorted({p for ph in ('start', 'end') for p in side.get(ph, {}).get('other_game_jvms', [])})
+		rows.append(['other game JVMs', ('%d: pids %s' % (len(o), ', '.join(map(str, o)))) if o else 'none'])
+	else:
+		rows.append(['other game JVMs', 'not recorded'])
+	rows.append(['JVM, CPU, OS', '%s; %s; %s' % (info.get('jvm', '?'), info.get('cpu', '?'), info.get('os', '?'))])
+	rows.append(['attribution', '%d jars from %s' % (d['jar_count'], d['mods_dir'])])
+	return '## Run conditions\n\n' + table(['', 'value'], rows)
+
+
+def sidecar(c):
+	rec = c.args.recording
+	p = re.sub(r'\.jfr$', '', rec) + '.cond.json'
+	if os.path.isfile(p):
+		try:
+			with open(p, encoding='utf8') as fh:
+				return json.load(fh)
+		except (OSError, ValueError):
+			pass
+	return {}
+
+
+def options_now(c):
+	"""options.txt of this instance, for a client recording made here: says whether it held during the recording."""
+	path = os.path.join(pr.ROOT, 'options.txt')
+	if not os.path.basename(c.args.recording).startswith('sp-') or not os.path.exists(path):
+		return 'not recorded'
+	vals = {}
+	with open(path, encoding='utf8', errors='replace') as fh:
+		for line in fh:
+			k, _, v = line.strip().partition(':')
+			if k in ('renderDistance', 'simulationDistance'):
+				vals[k] = v
+	mt = os.path.getmtime(path) * 1000
+	when = ('options.txt unchanged since before the recording' if mt <= c.lo else
+			'options.txt saved during the recording: value at its end' if mt <= c.hi else
+			'options.txt changed after the recording: current value, may differ')
+	return '%s / %s (%s)' % (vals.get('renderDistance', '?'), vals.get('simulationDistance', '?'), when)
+
+
+# ── top causes ──
+
+def cause_rows(c, cells, cell_loc, n_srv):
+	rows = []
+	for (ph, mod), k in cells.items():
+		loc = cell_loc[(ph, mod)].most_common(1)
+		ms = c.mean_tick * k / n_srv if n_srv else 0
+		rows.append({'scope': ph, 'mod': mod, 'feature': '', 'loc': loc[0][0] if loc else '', 'ms': ms,
+					 'share': pct_ci(k, n_srv), 'how': 'sampled'})
+	ce = c.data.get('ce') or {}
+	nt = c.n_ticks or 1
+	for kind, scope in (('entities', 'entity'), ('block_entities', 'block entity')):
+		for r in (ce.get(kind) or {}).get('types', [])[:10]:
+			rows.append({'scope': scope, 'mod': r['mod'], 'feature': r['type'], 'loc': '%.1f per tick, longest %.1f ms' % (
+				r['per_tick'], r['max_ms']), 'ms': r['total_ms'] / nt, 'share': '%.1f%%' % (r['pct'] or 0), 'how': 'measured'})
+	for r in (ce.get('kubejs') or [])[:10]:
+		rows.append({'scope': 'KubeJS', 'mod': r['source'].split(':')[0], 'feature': r['event'],
+					 'loc': '%s:%s' % (r['source'], r['line']), 'ms': r['total_ms'] / nt, 'share': '%.1f%%' % (r['pct'] or 0),
+					 'how': 'measured'})
+	cw = ce.get('chunk_waits')
+	if cw:
+		rows.append({'scope': 'chunk waits', 'mod': cw['who'][0]['mod'] if cw.get('who') else '-', 'feature': 'waiting for chunks',
+					 'loc': cw['who'][0]['site'] if cw.get('who') else '', 'ms': cw['waited_ms'] / nt,
+					 'share': '%.1f%%' % (cw['pct'] or 0), 'how': 'measured'})
+	gc = c.win('jdk.GarbageCollection')
+	if gc and c.n_ticks:
+		pause = sum(e.get('sumOfPauses') or 0 for e in gc)
+		rows.append({'scope': 'garbage collection', 'mod': 'jvm', 'feature': '%d collections' % len(gc),
+					 'loc': 'longest pause %.0f ms' % max(e.get('longestPause') or 0 for e in gc), 'ms': pause / nt,
+					 'share': '-', 'how': 'measured (stops every thread)'})
+	rows.sort(key=lambda r: -r['ms'])
+	return rows
+
+
+def top_causes(c, rows, limit=15):
+	out = ['## Top causes: server tick\n',
+		   'Ranked by milliseconds per tick (mean tick %.1f ms over %d ticks). Sampled rows are a tick phase and the mod whose '
+		   'code ran (`minecraft/forge` = vanilla or Forge code); their milliseconds are the share times the mean tick. '
+		   'Measured rows overlap them: an entity type is inside `entity tick`.\n' % (c.mean_tick, c.n_ticks)]
+	out.append(table(['#', 'scope', 'mod', 'feature', 'where', 'ms/tick', 'share', 'how'],
+					 [[i + 1, r['scope'], r['mod'], r['feature'], short(r['loc'], 70), f(r['ms'], 2), r['share'], r['how']]
+					  for i, r in enumerate(rows[:limit])]))
+	return '\n'.join(out)
+
+
+# ── slow ticks ──
+
+def slow_ticks(c, sample_info, threshold, limit=15):
+	ticks = sorted((e for e in c.ticks if e['dur'] >= threshold), key=lambda e: -e['dur'])
+	head = '## Slow ticks (%.0f ms and over)\n\n' % threshold
+	if not c.ticks:
+		return head + 'No per-tick events: %s. The 100-tick average peaked at %s ms.\n' % (
+			c.missing_reason('ServerTick'), f(c.data['tick']['max'], 0))
+	if not ticks:
+		return head + 'None of the %d ticks in the window.\n' % c.n_ticks
+	gcs = c.win('jdk.GarbageCollection')
+	slow_e = c.pack('SlowEntityTick') + c.pack('SlowBlockEntityTick')
+	waits = c.pack('ChunkWait')
+	kjs = c.pack('KubeJSHandler')
+	levels = c.pack('LevelTick')
+	times = [s[0] for s in sample_info]
+	rows = []
+	causes = collections.Counter()
+	for e in ticks:
+		a, b = e['t'], e['t'] + e['dur']
+		why = []
+		gc = sum(g.get('sumOfPauses') or 0 for g in gcs if g['t'] < b and g['t'] + g['dur'] > a)
+		if gc >= 1:
+			why.append('GC %.0f ms' % gc)
+			causes['GC'] += gc
+		se = sorted((x for x in slow_e if a <= x['t'] <= b), key=lambda x: -(x.get('tickTime') or 0))
+		if se:
+			s_ms = sum(x.get('tickTime') or 0 for x in se)
+			why.append('slow (block) entities %.0f ms: %s' % (s_ms, ', '.join('%s %.0f' % (
+				x.get('entityType') or x.get('blockEntityType'), x.get('tickTime') or 0) for x in se[:3])))
+			causes['slow entities, block entities'] += s_ms
+		cw = [x for x in waits if a <= x['t'] <= b]
+		if cw:
+			w_ms = sum(x.get('waitTime') or 0 for x in cw)
+			why.append('chunk wait %.0f ms (%d)' % (w_ms, len(cw)))
+			causes['chunk waits'] += w_ms
+		kj = [x for x in kjs if a <= x['t'] <= b]
+		if kj:
+			k_ms = sum(x['dur'] for x in kj)
+			why.append('KubeJS %.0f ms (%s:%s)' % (k_ms, kj[0].get('source'), kj[0].get('line')))
+			causes['KubeJS'] += k_ms
+		lv = collections.Counter()
+		for x in levels:
+			if a <= x['t'] <= b:
+				lv[(x.get('dimension') or '?').replace('minecraft:', '')] += x['dur']
+		dim = ', '.join('%s %.0f' % kv for kv in lv.most_common(2) if kv[1] >= 1)
+		# samples inside the tick
+		i, j = bisect.bisect_left(times, a), bisect.bisect_right(times, b)
+		ph = collections.Counter()
+		mods = collections.Counter()
+		loc = collections.Counter()
+		for _, p, m, l in sample_info[i:j]:
+			ph[p] += 1
+			mods[m] += 1
+			loc[l] += 1
+		n = j - i
+		samp = '; '.join(filter(None, [
+			', '.join('%s %d%%' % (k, 100 * v // n) for k, v in ph.most_common(2)) if n else '',
+			', '.join('%s %d%%' % (k, 100 * v // n) for k, v in mods.most_common(2) if k != pr.NOT_A_MOD) if n else '',
+			short(loc.most_common(1)[0][0], 60) if n else '']))
+		rows.append([clock(a)[11:], '%.0f' % ((a - c.lo) / 1000), '%.0f' % e['dur'], '; '.join(why) or '-', dim,
+					 ('%d: ' % n + samp) if n else 'no samples'])
+	total = sum(e['dur'] for e in ticks)
+	per_s = len(sample_info) / c.secs if c.secs else 0
+	out = [head, '%d of %d ticks (%.1f%%), %.1f s in all. Measured parts inside them: %s. The rest is in the sampled '
+				 'columns: the server thread got %.0f of %.0f possible samples per second (JFR samples a few threads per '
+				 'period), so a slow tick has few samples and its sampled columns are hints, not shares.\n' % (
+		len(ticks), c.n_ticks, 100.0 * len(ticks) / c.n_ticks, total / 1000,
+		', '.join('%s %.1f s' % (k, v / 1000) for k, v in causes.most_common()) or 'none', per_s, 1000 / c.period)]
+	out.append(table(['time', 's', 'ms', 'measured inside', 'dimensions ms', 'samples: phases; mods; top method'],
+					 rows[:limit]))
+	if len(rows) > limit:
+		out.append('\n%d more not listed.\n' % (len(rows) - limit))
+	return '\n'.join(out)
+
+
+# ── scope sections ──
+
+def generic(c, name):
+	"""Any pack event: group by its text fields, add up its counts and times."""
+	ev = c.pack(name)
+	if not ev:
+		return ''
+	skip = {'type', 't', 'dur', 'eventThread', 'stack'}
+	keys = [k for k, v in ev[0].items() if k not in skip and isinstance(v, str)]
+	nums = [k for k, v in ev[0].items() if k not in skip and isinstance(v, (int, float)) and not isinstance(v, bool)]
+	agg = collections.defaultdict(lambda: collections.defaultdict(float))
+	for e in ev:
+		a = agg[tuple(e.get(k) for k in keys)]
+		a['events'] += 1
+		a['dur'] += e['dur']
+		for k in nums:
+			v = e.get(k) or 0
+			if k.startswith(('longest', 'max')):
+				a[k] = max(a[k], v)
+			elif k not in ('x', 'y', 'z', 'line', 'tick', 'chunkX', 'chunkZ'):
+				a[k] += v
+	sort = 'time' if 'time' in nums else 'dur'
+	cols = ['events'] + ([] if sort == 'time' else ['dur']) + [k for k in nums if k not in ('x', 'y', 'z', 'line', 'tick')]
+	rows = sorted(agg.items(), key=lambda kv: -kv[1][sort])[:25]
+	return '**%s** (measured, %d events)\n\n' % (name, len(ev)) + table(
+		keys + cols + ['ms/s'], [list(k) + [f(v[col], 2 if isinstance(v[col], float) and v[col] < 100 else 0) for col in cols]
+								 + [f(v[sort] / c.secs if c.secs else 0, 2)] for k, v in rows])
+
+
+def measured_block(c, key, normal, deep, renderer=None):
+	out = []
+	present = [n for n in normal + deep if c.pack(n)]
+	if present:
+		body = renderer(c) if renderer else ''.join(generic(c, n) + '\n' for n in present)
+		out.append(body)
+	out.append(missing_line(c, normal, deep))
+	return '\n'.join(out)
+
+
+def missing_line(c, normal, deep, tail=''):
+	"""One line per reason: 'Measured data missing (old jar: ...): `A`, `B` (deep).'"""
+	why = collections.OrderedDict()
+	for name in normal + deep:
+		r = c.missing_reason(name, deep=name in deep)
+		if r:
+			why.setdefault(r, []).append('`%s`%s' % (name, ' (deep)' if name in deep else ''))
+	if not why:
+		return ''
+	return ' '.join('Measured data missing (%s): %s.' % (r, ', '.join(ns)) for r, ns in why.items()) + tail + '\n'
+
+
+def render_entities(c, kind):
+	ce = (c.data.get('ce') or {}).get(kind)
+	if not ce:
+		return ''
+	out = ['Measured: %.0f ms in all, %.2f ms per tick.\n' % (ce['total_ms'], ce['total_ms'] / (c.n_ticks or 1))]
+	out.append(table(['type', 'mod', 'per tick', 'ms/s', 'mean us', 'longest ms', 'share of tick'],
+					 [[r['type'], r['mod'], f(r['per_tick'], 1), f(r['ms_s'], 2), f(r['mean_us'], 0), f(r['max_ms'], 1),
+					   '%.1f%%' % (r['pct'] or 0)] for r in ce['types'][:15]]))
+	if ce['slow']:
+		out.append('\nSlow single ticks (%d), by place:\n' % ce['slow_count'])
+		out.append(table(['type', 'dimension', 'position', 'count', 'longest ms', 'first s', 'last s'],
+						 [[r['type'], r['dim'], r['pos'], r['count'], f(r['max_ms'], 1), f(r['first'], 0), f(r['last'], 0)]
+						  for r in ce['slow'][:10]]))
+	return '\n'.join(out)
+
+
+def render_kubejs(c):
+	k = (c.data.get('ce') or {}).get('kubejs')
+	if not k:
+		return ''
+	return 'Measured: %.0f ms in all, %.2f ms per tick (server-thread calls).\n\n' % (
+		c.data['ce']['kubejs_total_ms'], c.data['ce']['kubejs_total_ms'] / (c.n_ticks or 1)) + table(
+		['event', 'script:line', 'calls', 'ms/s', 'mean us', 'longest ms', 'over 5 ms', 'share of tick'],
+		[[r['event'], '%s:%s' % (r['source'], r['line']), r['calls'], f(r['ms_s'], 2), f(r['mean_us'], 0), f(r['max_ms'], 1),
+		  r['slow'], '%.1f%%' % (r['pct'] or 0)] for r in k[:15]])
+
+
+def render_chunk_waits(c):
+	cw = (c.data.get('ce') or {}).get('chunk_waits')
+	if not cw:
+		return ''
+	out = ['Measured: %d requests, %.0f ms waited (%.1f%% of tick time), longest %.1f ms, %d waits over 1 ms.\n' % (
+		cw['requests'], cw['waited_ms'], cw['pct'] or 0, cw['longest_ms'], cw['slow'])]
+	out.append(table(['mod', 'call site', 'phase', 'count', 'ms', 'longest ms', 'dimensions'],
+					 [[r['mod'], short(r['site'], 70), r['phase'], r['count'], f(r['total_ms'], 0), f(r['max_ms'], 1), r['dims']]
+					  for r in cw['who'][:10]]))
+	return '\n'.join(out)
+
+
+RENDERERS = {
+	'entities': lambda c: render_entities(c, 'entities'),
+	'block_entities': lambda c: render_entities(c, 'block_entities'),
+	'kubejs': render_kubejs,
+	'chunk_waits': render_chunk_waits,
+}
+
+
+def sampled_phase_block(c, phases):
+	srv = c.data['server']
+	n = srv['samples']
+	out = []
+	for ph in phases:
+		r = next((x for x in srv['phases'] if x['phase'] == ph), None)
+		if not r:
+			out.append('Sampled: no server-thread samples in `%s`.\n' % ph)
+			continue
+		out.append('Sampled: `%s` %.1f%% +/- %.1f of server-thread samples (about %.2f ms per tick); mods inside: %s.\n' % (
+			ph, r['pct'], r['ci'], c.mean_tick * r['pct'] / 100, ', '.join('%s %.0f%%' % (m, p) for m, p in r['mods'])))
+	return '\n'.join(out)
+
+
+def sampled_frames_block(c, matches, frame_hits, n):
+	out = []
+	for label, prefix in matches:
+		k = frame_hits.get(prefix, 0)
+		out.append('Sampled: %s (`%s*` on the stack) %s of server-thread samples.\n' % (label, prefix, pct_ci(k, n)))
+	return '\n'.join(out)
+
+
+def sampled_handlers(c):
+	h = c.data['server']['handlers']
+	if not h:
+		return 'Sampled: no Forge event handler frames on the server thread.\n'
+	return 'Sampled stand-in: the Forge handler each server-thread sample ran under.\n\n' + table(
+		['handler', 'mod', 'share', 'event source'],
+		[[short(r['handler'], 80), r['mod'], '%.1f%%' % r['pct'], short(r['source'], 60)] for r in h[:12]])
+
+
+def sampled_worldgen(c):
+	out = []
+	cg = c.data['chunkgen']
+	if cg:
+		out.append("Minecraft's own per-chunk timing (`minecraft.ChunkGeneration`, measured per status):\n")
+		out.append(table(['status', 'chunks', 'total s', 'mean ms'],
+						 [[r['status'], r['count'], f(r['total_s'], 1), f(r['mean_ms'], 1)] for r in cg[:12]]))
+	g = next((x for x in c.data['groups'] if x['group'] == 'Worker-Main'), None)
+	if g:
+		out.append('\nSampled: worldgen workers (`Worker-Main`) %.1f%% of all samples; mods: %s.\n' % (
+			g['pct'], ', '.join('%s %.0f%%' % (m['mod'], m['pct']) for m in g['mods'][:6])))
+	return '\n'.join(out) or 'Sampled: no chunk generation in the window.\n'
+
+
+def sampled_client(c):
+	out = []
+	for name in RENDER_THREADS:
+		g = next((x for x in c.data['groups'] if x['group'] == name), None)
+		if g:
+			out.append('Sampled: render thread %.1f%% of all samples; mods: %s.\n' % (
+				g['pct'], ', '.join('%s %.1f%%' % (m['mod'], m['pct']) for m in g['mods'][:8])))
+	return '\n'.join(out) or 'Sampled: no render thread (a dedicated server recording).\n'
+
+
+# ── loading (T5 coarse: log stages plus samples) ──
+
+def find_log(c):
+	if c.args.log:
+		return c.args.log if os.path.exists(c.args.log) else None
+	if not os.path.basename(c.args.recording).startswith('sp-'):
+		return None
+	t0 = c.samples[0][0] if c.samples else c.lo
+	day = datetime.date.fromtimestamp(t0 / 1000)
+	cands = [os.path.join(pr.ROOT, 'logs', 'latest.log')]
+	for dd in (-1, 0, 1):
+		cands += glob.glob(os.path.join(pr.ROOT, 'logs', '%s-*.log.gz' % (day + datetime.timedelta(days=dd)).isoformat()))
+	best, best_ov = None, 0
+	for p in cands:
+		rng = log_range(p)
+		if not rng:
+			continue
+		ov = min(rng[1], c.hi) - max(rng[0], t0)
+		if ov > best_ov:
+			best, best_ov = p, ov
+	return best
+
+
+def log_lines(path):
+	op = gzip.open if path.endswith('.gz') else open
+	with op(path, 'rt', encoding='utf8', errors='replace') as fh:
+		for line in fh:
+			yield line
+
+
+def log_times(path):
+	"""(epoch ms, line) for every stamped line. The date comes from the file name (archives) or the file time
+    (latest.log, counted back over midnight)."""
+	raw = []
+	last = None
+	day = 0
+	for line in log_lines(path):
+		m = LOG_TS.match(line)
+		if not m:
+			continue
+		s = int(m[1]) * 3600 + int(m[2]) * 60 + int(m[3])
+		if last is not None and s < last - 3600:
+			day += 1
+		last = s
+		raw.append((day, s, line))
+	if not raw:
+		return []
+	m = re.match(r'(\d{4}-\d\d-\d\d)-\d+\.log\.gz$', os.path.basename(path))
+	if m:
+		first = datetime.date.fromisoformat(m[1])
+	else:
+		mt = datetime.datetime.fromtimestamp(os.path.getmtime(path))
+		end_day = mt.date()
+		if raw[-1][1] > mt.hour * 3600 + mt.minute * 60 + mt.second + 60:
+			end_day -= datetime.timedelta(days=1)
+		first = end_day - datetime.timedelta(days=raw[-1][0])
+	out = []
+	for d, s, line in raw:
+		dt = datetime.datetime.combine(first + datetime.timedelta(days=d), datetime.time()) + datetime.timedelta(seconds=s)
+		out.append((int(time.mktime(dt.timetuple()) * 1000), line))
+	return out
+
+
+def log_range(path):
+	try:
+		lt = log_times(path)
+	except (OSError, EOFError, ValueError):
+		return None
+	return (lt[0][0], lt[-1][0]) if lt else None
+
+
+def took_ms(m):
+	v = float(m.group(2))
+	return v * 1000 if m.group(3) in ('s', 'seconds') else v
+
+
+def loading(c, sample_info_all):
+	out = ['## Loading\n']
+	for n in SCOPES[-1][3]:
+		if c.pack(n):
+			out.append(generic(c, n))
+	out.append(missing_line(c, SCOPES[-1][3], [], ' Coarse timeline from the log and samples instead.'))
+	jvm = next((e.get('jvmStartTime') for e in c.by.get('jdk.JVMInformation', [])), None)
+	t_rec = c.samples[0][0] if c.samples else None
+	path = find_log(c)
+	stages = []
+	took = []
+	lag = 0
+	if path:
+		lines = log_times(path)
+		if jvm:
+			lines = [x for x in lines if x[0] >= jvm - 5000]
+		k = 0
+		for ms, line in lines:
+			for j in range(k, len(LOAD_STAGES)):
+				if re.search(LOAD_STAGES[j][1], line):
+					stages.append((LOAD_STAGES[j][0], ms))
+					k = j + 1
+					break
+			m = TOOK_RE.search(line)
+			if m and not any(s in line for s in NOT_QUOTED):
+				v = took_ms(m)
+				if v >= 300:
+					what = m.group(1).strip()
+					took.append((ms, 'Game start (launch to title, Forge count)' if what == 'Game' else what, v))
+			if "Can't keep up" in line:
+				lag += 1
+	lw = c.by.get('minecraft.LoadWorld', [])
+	first_tick = None
+	if c.data['window']['startup_cut']:
+		first_tick = c.lo
+	if jvm:
+		stages.insert(0, ('JVM start', jvm))
+	if first_tick:
+		stages.append(('first server tick', first_tick))
+	stages.sort(key=lambda s: s[1])
+	if not stages:
+		return '\n'.join(out) + 'No log for this recording (pass `--log FILE`) and no JVM start time.\n'
+	base = stages[0][1]
+	out.append('Log: %s. Recording started %s after JVM start%s.\n' % (
+		os.path.relpath(path, pr.ROOT) if path else 'none found (pass `--log FILE`)',
+		'%.0f s' % ((t_rec - jvm) / 1000) if t_rec and jvm else '?',
+		'; earlier stages have no samples' if t_rec and jvm and t_rec - jvm > 3000 else ''))
+	if lw:
+		out.append('`minecraft.LoadWorld` (measured): %.1f s.\n' % (lw[0]['dur'] / 1000))
+	times = [s[0] for s in sample_info_all]
+	rows = []
+	stage_rank = []
+	for i, (name, ms) in enumerate(stages):
+		end = stages[i + 1][1] if i + 1 < len(stages) else None
+		dur = (end - ms) / 1000 if end else None
+		items = sorted((t for t in took if ms <= t[0] <= (end or ms) and t[2] < (dur or 0) * 1000 + 1000),
+					   key=lambda t: -t[2])[:3] if end else []
+		samp = ''
+		if end:
+			a, b = bisect.bisect_left(times, ms), bisect.bisect_left(times, end)
+			cnt = collections.Counter()
+			for _, grp, mod in sample_info_all[a:b]:
+				if mod != pr.NOT_A_MOD:
+					cnt[(grp, mod)] += 1
+			samp = ', '.join('%s %s %.1f s' % ('main (render)' if g == 'main' else g.replace(' thread', ''), m, k * c.period / 1000)
+							 for (g, m), k in cnt.most_common(4))
+		rows.append([name, f((ms - base) / 1000, 0), f(dur, 1), '; '.join('%s %.1f s' % (t[1], t[2] / 1000) for t in items),
+					 samp or ('no samples' if end else '')])
+		if dur and name not in IDLE_STAGES:
+			stage_rank.append((dur, 'stage: ' + name, items[0] if items else None, 'log stage'))
+	out.append(table(['stage', 'starts s', 'lasts s', 'longest log timings inside', 'sampled mods (thread, mod, CPU s)'],
+					 rows))
+	out.append('\nCPU s = samples x period for one thread (a busy thread reads about right, many threads read low). '
+			   "%d \"Can't keep up\" lines.\n" % lag)
+	for ms, what, v in took:
+		if v >= 5000:
+			stage_rank.append((v / 1000, what, None, 'log timing'))
+	c.load_rank = sorted(stage_rank, key=lambda r: -r[0])
+	at = dict(stages)
+
+	def span(a, b):
+		return '%.0f s' % ((at[b] - at[a]) / 1000) if a in at and b in at and at[b] >= at[a] else '-'
+	out.insert(3, 'Spans: JVM start to title screen %s; world opened (datapacks) to player joined %s; integrated server '
+				  'start to player joined %s; JEI %s.\n' % (
+		span('JVM start', 'title screen'), span('world datapacks', 'player joined'),
+		span('integrated server start', 'player joined'), span('JEI start', 'JEI done')))
+	return '\n'.join(out)
+
+
+# ── drill-down ──
+
+def drill(c, target, depth=12, prune=2.0):
+	at = c.at
+	phases = {p for p, _ in pr.PHASES}
+	srv = target in phases
+	mods = {r['mod'] for r in c.data['server']['mods']} | {m['mod'] for g in c.data['groups'] for m in g['mods']}
+	mode = 'phase' if srv else 'mod' if target in mods else 'method'
+	matched = []
+	threads = collections.Counter()
+	for t, th, sid in c.samples:
+		if not c.lo <= t <= c.hi or (mode == 'phase' and th != 'Server thread'):
+			continue
+		frames, _ = c.stacks.get(sid, ([], False))
+		if not frames:
+			continue
+		if mode == 'phase':
+			if at.phase(frames) != target:
+				continue
+			idx = max((i for i, fr in enumerate(frames) if (pr.PHASE_OF.get(fr) or pr.PHASE_OF.get(at.pretty(fr))) == target),
+					  default=len(frames) - 1)
+		elif mode == 'mod':
+			w, _, i = at.blame(frames)
+			if w != target:
+				continue
+			idx = i
+			while idx + 1 < len(frames) and at.owner(frames[idx + 1])[0] == target:
+				idx += 1
+		else:
+			hits = [i for i, fr in enumerate(frames) if target in at.pretty(fr)]
+			if not hits:
+				continue
+			idx = max(hits)
+		matched.append((frames, idx))
+		threads[pr.thread_group(th)] += 1
+	n = len(matched)
+	head = '### Drill-down: `%s` (%s)\n\n' % (target, mode)
+	if not n:
+		return head + 'No samples in the window match.\n'
+	n_srv = c.data['server']['samples']
+	out = [head, '%d samples; %s. Server-thread share %s.\n' % (
+		n, ', '.join('%s %d' % kv for kv in threads.most_common(5)), pct_ci(threads.get('Server thread', 0), n_srv))]
+	callers = collections.Counter()
+	for frames, idx in matched:
+		chain = [at.pretty(fr) for fr in frames[idx + 1:] if not fr.startswith(('java.', 'jdk.')) and '$$Lambda' not in fr][:6]
+		callers[' <- '.join(short(x, 70) for x in chain)] += 1
+	out.append('Callers, outward from the anchor frame:\n\n```')
+	for ch, k in callers.most_common(8):
+		out.append('%5.1f%%  %s' % (100.0 * k / n, ch or '(root)'))
+	out.append('```\n\nCall tree, inward from the anchor (branches under %.0f%% left out):\n\n```' % prune)
+	tree = {}
+	for frames, idx in matched:
+		node = tree
+		for fr in frames[idx::-1][:depth]:
+			ch = node.setdefault(at.pretty(fr), [0, {}])
+			ch[0] += 1
+			node = ch[1]
+
+	def walk(node, ind):
+		for name, (k, kids) in sorted(node.items(), key=lambda kv: -kv[1][0]):
+			if 100.0 * k / n < prune:
+				continue
+			out.append('%5.1f%% %s%s' % (100.0 * k / n, '  ' * ind, short(name, 110)))
+			walk(kids, ind + 1)
+	walk(tree, 0)
+	out.append('```\n')
+	return '\n'.join(out)
+
+
+# ── the report ──
+
+def render(parsed, data, at, stacks, events, args):
+	c = Ctx(parsed, data, at, stacks, events, args)
+	c.load_rank = []
+	n_srv = data['server']['samples']
+	# one pass over the samples: per-sample phase/mod/location for slow ticks and causes, frame matches for stand-ins
+	cells = collections.Counter()
+	cell_loc = collections.defaultdict(collections.Counter)
+	sample_info = []
+	frame_hits = collections.Counter()
+	prefixes = [p for m in SAMPLED_FRAMES.values() for _, p in m]
+	for t, sid in c.server_samples():
+		frames, _ = stacks.get(sid, ([], False))
+		w, _, i = at.blame(frames)
+		ph = at.phase(frames)
+		if w == pr.NOT_A_MOD:
+			loc = (at.ticked(frames, pr.TICKED_MARKERS[ph]) if ph in pr.TICKED_MARKERS else None) \
+				  or next((at.pretty(fr) for fr in frames if fr.startswith(GAME_PREFIXES)), None) \
+				  or (at.pretty(frames[0]) if frames else '?')
+		else:
+			loc = at.pretty(frames[i]) if frames else '?'
+		cells[(ph, w)] += 1
+		cell_loc[(ph, w)][loc] += 1
+		sample_info.append((t, ph, w, loc))
+		for p in prefixes:
+			if any(fr.startswith(p) for fr in frames):
+				frame_hits[p] += 1
+	sample_all = []
+	for t, th, sid in c.samples:
+		frames, _ = stacks.get(sid, ([], False))
+		sample_all.append((t, pr.thread_group(th), at.blame(frames)[0] if frames else pr.NOT_A_MOD))
+	causes = cause_rows(c, cells, cell_loc, n_srv)
+	load = loading(c, sample_all)
+
+	out = ['# Perf report: %s\n' % data['recording'],
+		   'Generated %s by `tools/perf/perf_report.py` (Markdown report, feature_writeup/perf.md 3.7). '
+		   'HTML report with charts: `%s.html`.\n' % (data['generated'], os.path.basename(re.sub(r'\.md$', '', args.md_out)))]
+	t = data['tick']
+	tk = (data.get('ce') or {}).get('ticks')
+	out.append('Server tick: 100-tick average median %s ms, p95 %s ms, highest %s ms%s.\n' % (
+		f(t['median'], 1), f(t['p95'], 1), f(t['max'], 0),
+		'; single ticks (measured) median %s ms, p95 %s, p99 %s, longest %s ms, %d of %d over 50 ms, server thread busy %.0f%%'
+		% (f(tk['median'], 1), f(tk['p95'], 1), f(tk['p99'], 1), f(tk['max'], 0), tk['over50'], tk['count'], tk['busy_pct'])
+		if tk else ''))
+	out.append(conditions(c))
+	out.append(top_causes(c, causes))
+	if c.load_rank:
+		out.append('## Top causes: loading\n')
+		out.append('Stages and log timings over 5 s, longest first; timings nest (JEI start holds its ingredient filter), '
+				   'the idle title screen is left out.\n')
+		out.append(table(['#', 'item', 's', 'from', 'biggest timed item inside'],
+						 [[i + 1, name, f(dur, 1), kind, '%s %.1f s' % (it[1], it[2] / 1000) if it else '-']
+						  for i, (dur, name, it, kind) in enumerate(c.load_rank[:10])]))
+	out.append(slow_ticks(c, sample_info, args.slow_tick))
+	# per dimension
+	dims = (data.get('ce') or {}).get('dims')
+	out.append('## Server tick by dimension\n')
+	if dims:
+		big = [r for r in dims if r['chunks'] >= 1 or (r['pct'] or 0) >= 0.1]
+		rest = [r for r in dims if r not in big]
+		out.append(table(['dimension', 'ticks', 'mean ms', 'p95 ms', 'longest ms', 'share of tick', 'loaded chunks', 'players'],
+						 [[r['dim'], r['ticks'], f(r['mean_ms'], 2), f(r['p95_ms'], 1), f(r['max_ms'], 0),
+						   '%.1f%%' % (r['pct'] or 0), f(r['chunks'], 0), r['players']] for r in big]))
+		if rest:
+			out.append('\n%d more dimensions without loaded chunks: %.2f ms per tick together, longest single %.0f ms (%s).\n' % (
+				len(rest), sum(r['mean_ms'] for r in rest), max(r['max_ms'] for r in rest),
+				max(rest, key=lambda r: r['max_ms'])['dim']))
+	else:
+		out.append('Measured data missing: `LevelTick`: %s.\n' % c.missing_reason('LevelTick'))
+	out.append('## Tick phases (sampled)\n')
+	out.append(table(['phase', 'share', 'ms/tick', 'mods inside'],
+					 [[r['phase'], '%.1f%% +/- %.1f' % (r['pct'], r['ci']), f(c.mean_tick * r['pct'] / 100, 2),
+					   ', '.join('%s %.0f%%' % (m, p) for m, p in r['mods'])] for r in data['server']['phases']]))
+	out.append('\nServer thread by mod (sampled): ' + ', '.join(
+		'%s %.1f%%' % (r['mod'], r['pct']) for r in data['server']['mods'][:12]) + '.\n')
+	for key, title, row, normal, deep in SCOPES:
+		if key == 'loading':
+			continue
+		out.append('## %s%s\n' % (title, '' if row == 'built' else ' (pack hooks: row %s)' % row))
+		out.append(measured_block(c, key, normal, deep, RENDERERS.get(key)))
+		if key in SAMPLED_PHASES:
+			out.append(sampled_phase_block(c, SAMPLED_PHASES[key]))
+		if key in SAMPLED_FRAMES:
+			out.append(sampled_frames_block(c, SAMPLED_FRAMES[key], frame_hits, n_srv))
+		if key == 'listeners':
+			out.append(sampled_handlers(c))
+		if key == 'worldgen':
+			out.append(sampled_worldgen(c))
+		if key == 'client':
+			out.append(sampled_client(c))
+	out.append(load)
+	out.append('## Threads (sampled)\n')
+	out.append(table(['thread group', 'share of all samples', 'mods'],
+					 [[g['group'], '%.1f%%' % g['pct'], ', '.join('%s %.0f%%' % (m['mod'], m['pct']) for m in g['mods'][:5])]
+					  for g in data['groups'][:12]]))
+	gc = data['gc']
+	out.append('\n## Memory and garbage collection\n\nAllocation %.0f MB/s; %d collections, %.0f ms paused in all, longest %.0f ms. '
+			   'Allocating most: %s.\n' % (data['alloc']['total_mb_s'], gc['count'], gc['pause_ms'], gc['longest_ms'],
+										  ', '.join('%s %.0f MB/s' % (r['mod'], r['mb_s']) for r in data['alloc']['mods'][:6])))
+	for target in args.stacks or []:
+		out.append(drill(c, target))
+	out.append('## Method and limits\n\n'
+			   '- Sampled: JFR CPU samples every %.0f ms; a share k of n samples has a 95%% range of 1.96 x sqrt(p(1-p)/n). '
+			   'Milliseconds from shares assume the mean tick and read low when many threads are busy.\n'
+			   '- Measured: Creative Common hooks (perf.md 3.6); missing ones say why: old jar, off in the .jfc, deep level off, '
+			   'hook not applied.\n'
+			   '- Drill-down: `--stacks <phase|mod|method>` (repeatable) adds the call chains behind a share.\n'
+			   '- Loading: the log gives stage boundaries to the second; samples cover only what the recording saw.\n'
+			   % c.period)
+	if data['unresolved_mixins']:
+		out.append('- Mixin frames not traced to a mod: %s.\n' % ', '.join('%s (%d)' % (short(m, 60), k)
+																	   for m, k in data['unresolved_mixins'][:5]))
+	return '\n'.join(x for x in out if x)
+
+
+def print_drill(parsed, data, at, stacks, events, args):
+	c = Ctx(parsed, data, at, stacks, events, args)
+	return '\n'.join(drill(c, t) for t in args.stacks)

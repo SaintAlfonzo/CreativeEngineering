@@ -4,8 +4,9 @@ Turns a JFR recording from the server (or client) into a per-mod performance rep
 
   python3 tools/perf/perf_report.py <recording.jfr | JFR repository dir> [options]
 
-Writes perf/reports/<name>.html (open it in a browser) and perf/reports/<name>.summary.json (feed it to a
-later run's --baseline to see what changed). Parsed data is cached in perf/parsed/<name>/.
+Writes perf/reports/<name>.html (open it in a browser), perf/reports/<name>.md (ranked causes, slow ticks, one
+section per scope; feature_writeup/perf.md 3.7) and perf/reports/<name>.summary.json (feed it to a later run's
+--baseline to see what changed). Parsed data is cached in perf/parsed/<name>/.
 
 Recordings come from the always-on recording in server/LaunchServer.sh (see server/perf/README.md):
 dump with server/perf/dump.sh, copy the .jfr into perf/recordings/ here, run this.
@@ -18,6 +19,11 @@ Options:
   --baseline FILE     an earlier .summary.json: adds "change" columns
   --out FILE          report path (default perf/reports/<recording name>.html)
   --name NAME         cache/report name (default the recording's file name); ingest_report.py sets it
+  --slow-tick MS      Markdown report: explain every tick of at least MS milliseconds (default 100)
+  --stacks TARGET     call chains behind a tick phase, a mod id or a method (substring of class#method); printed
+                      and added to the Markdown report; repeatable. Add --include-startup to drill into loading.
+  --log FILE          game log for the loading timeline (default: the instance log covering a sp-*.jfr recording)
+  --no-html           Markdown report only
   --tsrg FILE         SRG->official method names (default development/creativeCommon/build/createMcpToSrg/output.tsrg;
                       without it method names stay m_12345_, tick phases still work)
 
@@ -44,6 +50,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import modindex  # noqa: E402
 import report_html  # noqa: E402
+
+PARSE_VERSION = '2'  # PerfParse.java PARSE_VERSION; another version in perf/parsed/<name>/version re-parses
 
 MIXIN_RE = re.compile(r'^(handler|redirect|modify|localvar|constant|args|wrapOperation|wrapWithCondition|'
 					  r'modifyExpressionValue|modifyReturnValue|modifyReceiver|modifyVariable)\$[a-z]{3}\d{3}\$(.+?)(\$\d+)?$')
@@ -253,7 +261,10 @@ def ensure_parsed(src, parsed):
 	if not inputs:
 		sys.exit('no .jfr files in ' + src)
 	marker = os.path.join(parsed, 'stacks.tsv')
-	if os.path.exists(marker) and os.path.getmtime(marker) > max(os.path.getmtime(p) for p in inputs):
+	vfile = os.path.join(parsed, 'version')
+	version = open(vfile).read().strip() if os.path.exists(vfile) else None
+	if os.path.exists(marker) and os.path.getmtime(marker) > max(os.path.getmtime(p) for p in inputs) \
+			and version == PARSE_VERSION:
 		return
 	t = time.time()
 	r = subprocess.run(['java', os.path.join(HERE, 'PerfParse.java'), parsed, src], capture_output=True, text=True)
@@ -410,8 +421,9 @@ def analyze_ce(ev, stacks, at, lo, secs):
 	return out
 
 
-def analyze(parsed, idx, srg, args):
-	at = Attributor(idx, srg)
+def analyze(parsed, idx, srg, args, at=None, keep=None):
+	"""keep: a dict that gets the stacks and events, so the Markdown report reuses them."""
+	at = at or Attributor(idx, srg)
 	stacks = {}
 	for i, tr, fr in tsv(os.path.join(parsed, 'stacks.tsv')):
 		stacks[int(i)] = (fr.split(';') if fr else [], tr == '1')
@@ -618,6 +630,9 @@ def analyze(parsed, idx, srg, args):
 		s = sorted(vals)
 		return s[min(len(s) - 1, int(q * len(s)))] if s else None
 
+	if keep is not None:
+		keep['stacks'] = stacks
+		keep['events'] = events
 	mv = [v for _, v in mspt]
 	return {
 		'recording': os.path.basename(os.path.normpath(args.recording)),
@@ -674,6 +689,10 @@ def main():
 	ap.add_argument('--baseline')
 	ap.add_argument('--out')
 	ap.add_argument('--name')
+	ap.add_argument('--slow-tick', type=float, default=100.0)
+	ap.add_argument('--stacks', action='append')
+	ap.add_argument('--log')
+	ap.add_argument('--no-html', action='store_true')
 	ap.add_argument('--tsrg', default=os.path.join(ROOT, 'development', 'creativeCommon', 'build', 'createMcpToSrg', 'output.tsrg'))
 	args = ap.parse_args()
 	if not args.mods:
@@ -688,7 +707,9 @@ def main():
 	srg = modindex.load_srg(args.tsrg)
 	if not srg:
 		print('note: no tsrg at %s - method names stay SRG (m_12345_)' % args.tsrg)
-	data = analyze(parsed, idx, srg, args)
+	at = Attributor(idx, srg)
+	keep = {}
+	data = analyze(parsed, idx, srg, args, at, keep)
 	baseline = None
 	if args.baseline:
 		with open(args.baseline, encoding='utf8') as fh:
@@ -697,8 +718,15 @@ def main():
 
 	out = args.out or os.path.join(ROOT, 'perf', 'reports', name + '.html')
 	os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-	with open(out, 'w', encoding='utf8') as fh:
-		fh.write(report_html.render(data, baseline))
+	if not args.no_html:
+		with open(out, 'w', encoding='utf8') as fh:
+			fh.write(report_html.render(data, baseline))
+	args.md_out = re.sub(r'\.html$', '', out) + '.md'
+	import report_md
+	with open(args.md_out, 'w', encoding='utf8') as fh:
+		fh.write(report_md.render(parsed, data, at, keep['stacks'], keep['events'], args))
+	if args.stacks:
+		print(report_md.print_drill(parsed, data, at, keep['stacks'], keep['events'], args))
 	summary = re.sub(r'\.html$', '', out) + '.summary.json'
 	slim = {k: data[k] for k in ('recording', 'generated', 'window', 'tick', 'mods_dir')}
 	slim['server_mods'] = {r['mod']: r['pct'] for r in data['server']['mods']}
@@ -711,7 +739,7 @@ def main():
 	print('window %.0f s, %d server-thread samples; top: %s' % (
 		data['window']['seconds'], s['samples'],
 		', '.join('%s %.1f%%' % (r['mod'], r['pct']) for r in s['mods'][:5])))
-	print('report: ' + os.path.relpath(out, os.getcwd()))
+	print('report: ' + os.path.relpath(args.md_out, os.getcwd()) + ('' if args.no_html else ', ' + os.path.relpath(out, os.getcwd())))
 
 
 if __name__ == '__main__':

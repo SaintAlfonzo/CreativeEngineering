@@ -271,6 +271,80 @@ Closes the blind spots of sampling (section 4) with measured times. Creative Com
   table on a synthetic 20 s recording and still renders a 1.0.x recording with a note. Mixin application, the SRG
   targets in a live JVM and the overhead need the scratch server (SQ-PF).
 
+### 3.7 Markdown report and `sp.sh wait` (2026-11-29, T1 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #14`)
+
+`perf_report.py` writes `perf/reports/<name>.md` next to the HTML report (unchanged; `--no-html` skips it). Code:
+`tools/perf/report_md.py`. Sections, in order:
+
+1. **Header**: 100-tick average and measured single-tick times. **Run conditions**: window, sampling, level (normal /
+   deep windows and deep cost, from T2's `PerfLevel` event), render and simulation distance (T2's `RunConditions`
+   event, else the `sp.sh wait` sidecar, else `options.txt` with whether it held during the recording), loaded chunks
+   per dimension, entities and block entities ticked per tick (top types), heap, RAM, swap (sidecar), other game JVMs
+   (the recording's `jdk.SystemProcess` list, own pid left out), JVM, CPU, OS, jar set.
+2. **Top causes: server tick**: one row shape (scope, mod, feature, where, ms/tick, share, measured or sampled). Sampled
+   rows are tick phase x the mod whose code ran, with the 95% range, times the mean tick; measured rows are entity and
+   block entity types, KubeJS handlers, chunk waits and GC pauses. Measured rows overlap the sampled ones (an entity
+   type sits inside `entity tick`). **Top causes: loading**: log stages and log timings over 5 s (the idle title screen
+   left out).
+3. **Slow ticks** (`--slow-tick MS`, default 100): every measured tick over the threshold with the GC pauses, slow
+   entity and block entity ticks, chunk waits and slow KubeJS calls inside it, the time per dimension, and the samples
+   inside it (phases, mods, top method). JFR samples a few threads per period, so a slow tick gets few server-thread
+   samples (the report states how many per second the thread got); those columns are hints.
+4. **Server tick by dimension**, **tick phases (sampled)**, then one section per scope in `report_md.SCOPES`:
+   entities, block entities, KubeJS, chunk waits (built, 3.6); random ticks and weather, spawning, datapack functions,
+   scheduled ticks and neighbor updates, event listeners, AI and pathfinding (T2); world generation, lighting (T3);
+   client frames (T4); loading (T5). Each scope names its pack events; one without data says why, per reason: **old
+   jar** (the recording does not define the event type), **off in the recording settings** (`.jfc`), **deep level off**
+   (a deep event outside a deep window), **hook not applied or never ran**, or recorded outside the window. It then shows
+   the sampled stand-in: the matching tick phase, frame matches (`pathfinder.*`, `ai.goal.*`, `lighting.*`), the Forge
+   handler table, `minecraft.ChunkGeneration` and the worldgen threads, or the render thread's mods.
+5. **Loading** (coarse T5): stages from the log (mod loading, resource reload, title screen, world datapacks,
+   integrated server start, spawn area, server ready, player joined, JEI start, JEI ingredient filter, JEI done) plus the
+   JVM start time and the first tick from the recording; per stage the longest log timings (`... took N s`) and the
+   sampled mods per thread; spans (start to title, world opened to join, server start to join, JEI). The log is found
+   by time for a `sp-*.jfr` recording (`logs/latest.log` or `logs/<date>-N.log.gz`), else `--log FILE`. Lines with a
+   token or a player name are never quoted.
+6. **Threads**, **memory and GC**, drill-downs, **method and limits**.
+
+**Contract for T2 to T5.** The event names in `SCOPES` are the planned ones (`RandomTickStats`, `SpawnStats`,
+`FunctionStats`, `ListenerStats`, `PathfindStats`, `ChunkStatusStats`, `FeatureStats`, `LightStats`, `ClientFrame`,
+`RenderStageStats`, `LoadStage`, `ReloadListener`, `JeiStage`, ...; deep ones `RandomTickSlow`, `SpawnAttempt`,
+`FunctionLine`, `ListenerSlow`, `DensityFunctionStats`, ...). A row that builds a hook keeps the name or renames it in
+`SCOPES`. An event that is present but has no renderer yet is shown by a generic table (grouped by its text fields,
+counts and `time` added up, `longest*` the maximum, ms/s), so a new hook shows up without report code.
+
+**Drill-down.** `--stacks <phase|mod|method>` (repeatable) prints and appends the call chains behind a share: a tick
+phase name (server thread), a mod id (anchored at its outermost frame), or any `class#method` substring. It lists the
+callers outward from the anchor and a call tree inward from it (branches under 2% left out). Add `--include-startup`
+to drill into loading.
+
+**Parse cache.** `PerfParse` writes `types.tsv` (every `creativecommon.*` type the recording defines, with its enabled
+setting) and `version`; a cache with another version is parsed again. It keeps `jdk.ContainerMemoryUsage` and, from
+`jdk.SystemProcess`, only the pid and whether it is a game JVM. It drops `jdk.JVMInformation`'s application arguments:
+a client's hold its login token, which earlier caches stored (scrubbed from `perf/parsed/` 2026-11-29).
+
+**`tools/perf/sp.sh wait [30m] [tag]`** replaces the hand-run attach watcher. It waits for a java process whose
+working folder is this instance (pids only), attaches as soon as `jcmd` answers (`stackdepth=256`), starts recording
+`ce` with `ce-server.jfc`, the given `maxage`, `maxsize=1g` and `dumponexit=true,filename=perf/recordings/sp-<time>[-tag]-exit.jfr`,
+writes the run-conditions sidecar `<name>.cond.json` (`tools/perf/run_conditions.py`: render and simulation distance,
+RAM and swap, other game JVMs by pid) and again after the exit, then builds both reports. Mod construction before
+the attach is not covered; `sp.sh launch-args` (T5) records from launch.
+
+Checked on the 2026-11-28 baseline (`sp-20261128-234030-exit.jfr`): single ticks median 48.3 ms (100-tick average
+49.3), command functions 10.3% +/- 0.5, Room For Two 3.6% (drill-down: `getExpandedSleepingBox` -> `isSleeping` ->
+the synced-data read lock), JEI 34.2 s with the ingredient filter 18.8 s, server start to join 56 s with Steam 'n'
+Rails the top sampled mod on the server thread; 71 ticks over 100 ms, most of them hammerhead shark ticks up to 986 ms
+and one 950 ms GC pause.
+
+Tests:
+
+- [x] **PF-23 Markdown report offline:** `tools/test_perf_report.sh` (in `check_all.py`): sections, top cause, a slow
+  tick explained by GC and a slow entity, the four missing-event reasons, a T2-style event in the generic table,
+  loading timeline and spans from a log, drill-down, nothing quoted from a token or join line; `PerfParse` on a real
+  recording of a JVM started with a fake token writes `types.tsv` and `version` and no token (2026-11-29).
+- [ ] **PF-24 `sp.sh wait` live:** recording from attach to exit, sidecar written twice, both reports built, the
+  Loading section covers the stages after the attach (CQ-PF-03).
+
 ## 4. Limits and decisions
 
 **Blind spots of sampling, and what patches them (3.6, Creative Common 1.1.03 on):**
@@ -310,6 +384,9 @@ Closes the blind spots of sampling (section 4) with measured times. Creative Com
 - [../server/perf/dump.sh](../server/perf/dump.sh), [../server/perf/dump.bat](../server/perf/dump.bat), [../server/perf/dump.ps1](../server/perf/dump.ps1)
 - [../server/perf/report.sh](../server/perf/report.sh), [../tools/perf/ingest_report.py](../tools/perf/ingest_report.py)
 - [../tools/perf/perf_report.py](../tools/perf/perf_report.py), [../tools/perf/PerfParse.java](../tools/perf/PerfParse.java), [../tools/perf/modindex.py](../tools/perf/modindex.py), [../tools/perf/report_html.py](../tools/perf/report_html.py)
+- Markdown report and client recording (3.7): [../tools/perf/report_md.py](../tools/perf/report_md.py),
+  [../tools/perf/run_conditions.py](../tools/perf/run_conditions.py), [../tools/perf/sp.sh](../tools/perf/sp.sh),
+  tests [../tools/perf/perf_tests.py](../tools/perf/perf_tests.py) via [../tools/test_perf_report.sh](../tools/test_perf_report.sh)
 - [../tools/build_deploy.py](../tools/build_deploy.py) (`server` category)
 - patcherMod: [perf/](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/) (`PerfJfrEvents`,
   `PerfEvents`, `PerfStatsHolder`, `KubeJSHandlerTiming`, `PerfCommand`) and the mixins `ServerTickPerfMixin`,
