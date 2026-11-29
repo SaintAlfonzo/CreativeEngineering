@@ -4,6 +4,14 @@ Rows were checked against run results (all rows) and against code and data (Bug,
 rows, plus Testing rows with a failed test). Applied changes are logged on each row (`Audit:` entries). This file
 lists what was left for the owner. Line numbers and run facts are as of 2026-11-28.
 
+## Answered (owner, 2026-11-28)
+
+| Item | Ruling |
+|---|---|
+| `baking/baked-goods #9`, `tooling/scratch-1115-follow-ups #7` | Superseded; closed |
+| `food/types-and-tuning #16` | The Food Dictionary keeps the book and carrot recipe |
+| Prickly Pear Juice (`food/drinks #7`, `drinks #19`) | Keep tags and families; drop the juice unless a prickly pear is present |
+
 ## Coverage limits
 
 - Many Planned and Pinned idea rows had only a name search or a read of the row text. "Left unchanged" means no
@@ -26,18 +34,14 @@ lists what was left for the owner. Line numbers and run facts are as of 2026-11-
 ## Questions, group A
 
 - food/drinks #7: drinks.js keeps the pot recipes and the Kettle stays 2-slot; are the 6 slots and pot removals dropped, leaving only Creamy Corn Drink and Cloud Latte, or should the row close against food/drinks #15?
-- food/drinks #7: the 2026-11-17 ruling folds Prickly Pear Juice into the juice family, but it is in removed_items.js (no pear source, delightful.md 2.6); drop the ruling or add a source?
 - alcohol/vineryport #3: the pin cites alcohol/decisions #2, which is no row; briefs/alcohol_vineryport.md suggests unpinning after the VB- tests and the effects writeup. Confirm the condition.
 - alcohol/vineryport #8: the decision cites alcohol/decisions #12 (no such row): retire VN- and VJ- tests, or rewrite?
 - alcohol/vineryport #22: JEI Wine Aging page, rack tooltip and wine tooltip already explain the cellar; is only the audit write-up left?
-- baking/baked-goods #9: confirm closing as superseded by #28, or keep it for an optional cosmetic burger bun.
 - baking/baked-goods #7 and #8: no starter chain and no mushroom yeast recipe found; should they be Planned instead of In Progress (not proposed: oven sourdough may count as a start)?
 - baking/baked-goods #20: every pizza has assemblies and a pizza family; is a separate "pizza food type" still wanted, or only textures?
 - baking/baked-goods #32: only the owner palette retexture remains; leave In Progress or Pinned?
 - baking/baked-goods #36: only the strawberry scone texture appears left; needs an owner source or palette.
 - breads-and-dough #1: waffles now take hammered dough, so the evaluation is due: keep or remove cake paste?
-- tooling/scratch-1115-follow-ups #7: confirm closing as superseded by the Rock Salt refill (SQ-PS15-06 now tests the opposite of the row title).
-- food/types-and-tuning #16: the 2026-10-29 ruling says no recipe for the Carrot item, but the dump has solcarrot:food_book (shapeless) and raspberry_pie.md keeps book + carrot for the Food Dictionary; which stands?
 - food/types-and-tuning #12: does the Raspberry Pie diet ladder supersede "Spice of Life much slower" (close the row)?
 - food/types-and-tuning #1: golden values (part D2) are tracked in #3 and the SoL part may be superseded by Raspberry Pie; rescope, or mark In Progress?
 - food/types-and-tuning #28: confirm the check-only row can move toward Complete (verified from script and the 2026-11-19 dump, not from a run log).
@@ -90,7 +94,7 @@ blockrunner #21: snow_real_magic.md history calls it pinned, the row is Planned;
 engineering-recipes #2: owner deferred it to the Extra Delight mixing bowl ("no Create basin variant"); Pinned on largecontent/mod-additions #11, or closed?
 potions/effects #17: still Pinned; every source already gives vanilla Haste and the 2026-11-21 ruling keeps both potion lines (while effects #25 removes Miner's Copper Carrot haste mixes). Is the row obsolete, and what is it pinned on?
 effects #25: "Both haste lines stay" vs removing Miner's three haste mixes: confirm Miner's haste potions remain registered without a brew.
-potions/potions #6: asks for a strong Saturation brew (owner 2026-10-30) but potions/potions #8 records "Satiated brew dropped" (2026-11-21); is #6 superseded?
+potions/potions #6: asks for a strong Saturation brew (owner, 2026-10-30) but potions/potions #8 records "Satiated brew dropped" (2026-11-21); is #6 superseded?
 potions/potions #7: Climbing overlaps the Clinging ruling in #8; trim the list?
 recipes/engineering #1: process.js reads as a deliberate "deepslate or blackstone only" blast furnace and Little Logistics accepts those; can the row close?
 recipes/engineering #9: does "iron bucket" also mean recipes taking the empty bucket? Proposal only treats filled water as open.

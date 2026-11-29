@@ -14,11 +14,12 @@ would be enabled here, and 25 existing foods have new values or effects.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=66ef9c2fe5d2 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
+<!-- generated:status_index begin open_work sha1=1487fefca6e5 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
+| `drinks #19` | Planned | S C | Prickly Pear Juice only when a prickly pear is present |
 | `largecontent/mod-additions #23` | Testing | S~ C P | Delightful 3.8.1 changes on the installed 3.4.1 |
 <!-- generated:status_index end open_work -->
 
@@ -138,6 +139,8 @@ the food catalog and the can generators (`/cdevgen`) so the new values reach the
   (optional), and Ecologics is not installed; Delightful's Prickly Pear Juice recipe needs the Ecologics cooked-pear
   tag, so the juice cannot be made in survival today. The Long Prickly Pear Juice needs the same tag. **Decided 2026-10-25:** Prickly Pear Juice is removed
   (`prickly_pear_juice = false` in `delightful-common.toml`, in `removed_items.js`); the Long Prickly Pear Juice is not added.
+  **Ruling 2026-11-28 (owner):** keep the juice tags and food families; the juice is dropped only while no prickly pear is
+  present. The condition is not built: TODO `drinks #19`.
 - **Miner's Delight Copper Cup:** it was **not** removed. The port dropped only the **Hot Cocoa Cup** (in upstream 1.1.2
   but not the 1.4.5 donor; license is all rights reserved and the donor jar has no art for it,
   [miners_delight.md](miners_delight.md) D2/D3). The earlier line saying the cup items needed a cup the port dropped

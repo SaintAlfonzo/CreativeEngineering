@@ -10,7 +10,7 @@ wrong today and how tuning will work.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=d5628e5e88c3 -->
+<!-- generated:status_index begin open_work sha1=80b4db8e0599 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 25 open TODO rows (Planned 2, Pinned 1, In Progress 3, Testing 19), 0 Complete.
 
 | Id | Status | Tests | Change |
@@ -35,7 +35,7 @@ wrong today and how tuning will work.
 | `food/types-and-tuning #5` | Testing | S+ P | Placed pies and non-vanilla cakes don't count for SoL |
 | `food/types-and-tuning #6` | Testing | S+ P | Vanilla egg -> `#forge:eggs` in recipes |
 | `food/types-and-tuning #11` | Testing | S C P | Food tests FO-02 to FO-28 |
-| `food/types-and-tuning #16` | Testing | S+ C P | Spice of Life carrot for the food dictionary only |
+| `food/types-and-tuning #16` | Testing | S+ C P | Food Dictionary keeps its book and carrot recipe |
 | `food/types-and-tuning #22` | Testing | S+ C P | Golden food and gilded food recipes |
 | `food/types-and-tuning #23` | Testing | C P | Call enchanted golden food gilded in language |
 | `merges/dishes #7` | Testing | S+ C P | Merge nut butter and nut mash |
@@ -1290,4 +1290,4 @@ Cooking oil and fried eggs (3.7), after a restart:
 
 ## Owner ideas (scratchpad 2026-10-26)
 
-- Spice of Life carrot for the food dictionary only, no obtain route: `food/types-and-tuning #16` (open question whether it is wanted).
+- Spice of Life Food Dictionary: crafted from a book and a carrot (owner, 2026-11-28): `food/types-and-tuning #16`.
