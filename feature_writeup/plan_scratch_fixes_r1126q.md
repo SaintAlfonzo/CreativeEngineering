@@ -9,38 +9,38 @@ then, re-read before editing. Session role for the build: `impl` (one code sessi
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=0daa47431409 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 28 open TODO rows (Bug 5, Planned 14, In Progress 1, Testing 8), 0 Complete.
+<!-- generated:status_index begin open_work sha1=9e3ffe86485f -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 28 open TODO rows (Bug 3, Planned 3, In Progress 1, Testing 21), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `decor-and-framed-blocks #3` | Bug | SQ-NS-01 | Nightstand storage: a hopper below an oak nightstand fed by a hopper above held nothing after 4 s (SQ-NS-01 'a hopper below pulls it') |
 | `hearth-and-harvest #2` | Bug | S | Scratch FAIL repeats: SQ-HH-227, -228, -262, -448, -1232, -1273, -1292, -1300 |
 | `jars #15` | Bug | SQ-JFP-01 SQ-JFP-02 SQ-JFP-03 SQ-JFP-04 SQ-JFP-05 | Create pump moves no fluid between a tank and a jar |
-| `publish-readiness #8` | Bug | S | build_deploy dry run: 7 kubejs files without a KUBEJS_CLASSES rule, 4 jars without a mod_sides row |
-| `terrain-adaptation #1` | Bug | SQ-CBA-18 SQ-CBC-04 | Ported structure datapacks dropped from structure tags as absent mods |
-| `conventions #40` | Planned | SQ-CBP-07 SQ-CCO-16 | configs_edited backup drift: Common levelCaps missing, no Creative Loot toml, old Compat comments |
-| `conventions #41` | Planned | SQ-RFX-28 | British spelling in Common, Creative Delight and Creative Worldgen config comments |
-| `decor-and-framed-blocks #1` | Planned | S | Framed flower pot and Supplementaries hanging pot accept different plants than the vanilla pot |
-| `generators-and-tests #31` | Planned | S | Rewrite the r1126q row faults and not-simple batch faults |
-| `hearth-and-harvest #3` | Planned | SQ-RE-40 SQ-HH-1307 | Carrier and goat milk buckets have no fluid capability: tanks, cauldrons and drains refuse them |
-| `item-physics #11` | Planned | SQ-RDB-02 | Rustic Delight coffees in the container family: move to food (float, burn) |
-| `largecontent/mod-additions #30` | Planned | S | Farmer's Structures cook house pool names |
 | `largecontent/mod-additions #80` | Planned | S C P | Packet Fixer and Debugify Reforged: open vanilla 1.19.2 bug fixes |
 | `locate #7` | Planned | SQ-DNR-E-02 | End House not locatable (/place works) |
-| `meta-structures #1` | Planned | SQ-SPF-70 | Meta structure parts skip the water check: ruin_scatter over deep water |
 | `misc-gameplay #3` | Planned | SQ-CWG-09 SQ-SPF-72 | Forgiving Void does not lift bot players out of the void |
-| `mob-spawns #1` | Planned | SQ-MOB-N5 | Lone villagers never spawn: vanilla SpawnerData turns MISC types into a pig |
-| `mod-integration #44` | Planned | S | Rabbit trap lures and catches nothing on a scratch server |
-| `placeable-food #4` | Planned | SQ-CDNS-11 | Brewin' vegetable omelet places Display Delight's bnc_vegetable_omelet, not Creative Delight's placed_vegetable_omelet |
 | `food/seasoning #1` | In Progress | S P T | Salt system expansion |
 | `blocks/framed-and-decor #6` | Testing | S~ C P | Flower potting audit |
+| `conventions #40` | Testing | SQ-CBP-07 SQ-CCO-16 | configs_edited backup drift: Common levelCaps missing, no Creative Loot toml, old Compat comments |
+| `conventions #41` | Testing | SQ-RFX-28 | British spelling in Common, Creative Delight and Creative Worldgen config comments |
+| `decor-and-framed-blocks #1` | Testing | S | Framed flower pot and Supplementaries hanging pot accept different plants than the vanilla pot |
 | `dishes/ingredients #36` | Testing | S C P | Bone broth as a fluid |
 | `engineering-recipes #1` | Testing | S C P | Goat milk and nut milk in wooden buckets and cauldrons |
+| `generators-and-tests #31` | Testing | S | Rewrite the r1126q row faults and not-simple batch faults |
+| `hearth-and-harvest #3` | Testing | SQ-RE-40 SQ-HH-1307 | Carrier and goat milk buckets have no fluid capability: tanks, cauldrons and drains refuse them |
+| `item-physics #11` | Testing | SQ-RDB-02 | Rustic Delight coffees in the container family: move to food (float, burn) |
+| `largecontent/mod-additions #30` | Testing | S | Farmer's Structures cook house pool names |
 | `largecontent/mod-additions #71` | Testing | S | Mums missing from the small flowers item tag; wild hops never generate |
+| `meta-structures #1` | Testing | SQ-SPF-70 | Meta structure parts skip the water check: ruin_scatter over deep water |
+| `mob-spawns #1` | Testing | SQ-MOB-N5 | Lone villagers never spawn: vanilla SpawnerData turns MISC types into a pig |
 | `mod-integration #26` | Testing | S C | Snow! Real Magic: config and first-boot steps |
+| `mod-integration #44` | Testing | S | Rabbit trap lures and catches nothing on a scratch server |
 | `pack/server #19` | Testing | S+ P | Biome tuner solve on every launch |
 | `pack/server #25` | Testing | S~ P | Generated falling blocks fall on first tick |
+| `placeable-food #4` | Testing | SQ-CDNS-11 | Brewin' vegetable omelet places Display Delight's bnc_vegetable_omelet, not Creative Delight's placed_vegetable_omelet |
+| `publish-readiness #8` | Testing | S | build_deploy dry run: 7 kubejs files without a KUBEJS_CLASSES rule, 4 jars without a mod_sides row |
+| `terrain-adaptation #1` | Testing | SQ-CBA-18 SQ-CBC-04 | Ported structure datapacks dropped from structure tags as absent mods |
 | `tooling/process #2` | Testing | S | Build stamps and install ledger |
 <!-- generated:status_index end open_work -->
 
