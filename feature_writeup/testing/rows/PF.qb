@@ -337,3 +337,20 @@ count Found no elements matching SleepingX >= 2
 @pass The script prints the pid and "Recording", then after the exit "Saved ... sp-<time>-pf03-exit.jfr" and the report paths; `perf/recordings/sp-<time>-pf03-exit.cond.json` has a `start` and an `end` snapshot; the `.md` Run conditions show render distance "(options.txt at recording start)" and a swap line; its Loading section lists the stages from resource reload to JEI done with sampled mods, and says how many seconds after JVM start the recording began; no line of the `.md` holds the login token or the player name
 @fails "The game exited before it could be attached": the attach listener came up later than 30 s; no `.jfr` after the exit: the JVM was killed (no exit dump)
 @draft needs the owner's launcher (a scratch client launched by script also works if its java process runs in this instance folder); the next runner writes the steps
+
+@@section 4
+@@title JEI start cheap fixes, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) 3 Phase 2, [perf.md](../perf.md) 20, TODO `performance-and-server #12`)
+@@date 2026-11-29
+@@jars creativecommon creativelabels solraspberrypie
+@@sources development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/AllItemTooltips.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/PlantableTooltip.java development/creativeLabels/src/main/java/com/SaintAlfonzo/creativelabels/compat/DonorItems.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/logic/PatternMemo.java
+@@text
+@@text Same output before and after: the baseline is taken on the release jars (before the held Creative Common and
+@@text Raspberry Pie builds from `jar_archive/perf_hold/` are installed), the second pass on the held builds.
+@@text
+@@table
+## CQ-PF-04 | Tooltips and JEI searches unchanged after the Java tooltip move
+@group client SP
+@commands Same single-player world twice (release jars, then the perf hold jars): F3+H off and on, hover an oak sapling, wheat seeds, a crimson fungus, a lily pad, a placeable food (Farmer's Delight apple pie) and a Display Delight Food Plate item, shot each tooltip; in JEI type `#sapling`, `#placeable`, `^red`, note the result count and the first page; open the creative search for "sticky" and "label"; hover a cooked food for the Spice of Life lines (PF-25)
+@pass Every tooltip has the same lines in the same order and colors ("Sapling" etc. dark green, "Placeable" lines gray, Display Delight's own placement lines absent); the three JEI searches give the same counts and first pages; Sticky It's note and eraser and Labels' label are absent from the creative tabs and search; the food lines match; `Building ingredient filter took` and `Starting JEI took` in `latest.log` noted for both passes; no client log error naming AllItemTooltips or PatternMemo
+@fails Plantable line missing or doubled: the KubeJS hook did not apply or the old script still runs; a donor item shows in creative: DonorItems resolved before registration
+@draft needs a client with the held builds; the next runner writes the steps (shots of the six tooltips and the three searches per pass)

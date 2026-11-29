@@ -1558,6 +1558,18 @@ Design, baseline and rulings are in the plan; status in the TODO rows `performan
   `isSleeping` (`m_5803_`) returns it for villagers. Room For Two 0.2.0's `EntityMixin` (`getBoundingBox` TAIL) calls
   `Villager.isSleeping` on every box read; MCA's `VillagerEntityMCA` extends `Villager` and its `onSyncedDataUpdated`
   calls super, so both kinds are covered.
+- **JEI start cheap fixes** (P4, row `#12`; measured in the final pass):
+  - The plantable tooltip line moved from `kubejs/client_scripts/plantable_tooltip.js` (now an empty stub, so a pack
+    update overwrites it) to Common `client/PlantableTooltip`, run by `client/AllItemTooltips` through
+    `mixin/KubeJSAllItemTooltipsMixin`: injected in KubeJS 1902.6.2 `KubeJSClientEventHandler.itemTooltip` before the
+    first `staticItemTooltips.getOrDefault`, the spot where KubeJS runs `addAdvancedToAll` handlers, so line order is
+    kept. Handlers run by `order` (plantable 100; Creative Delight's placeable lines are to take 200, they loaded after
+    it). Creative Delight's `_qol/placeable_tooltip.js` is not moved yet.
+  - Creative Labels `DonorItems.resolve()` on common setup resolves the three donor items once; `isHidden` then compares
+    references (the registry name lookup stays only for calls before setup).
+  - Raspberry Pie `logic/PatternMemo` with `mixin/ApplePieConfigPatternMixin` and `CarrotConfigPatternMixin`: the
+    nested Spice of Life configs' `matchesAnyPattern(id, patterns)` answered once per item id and pattern list (keyed by
+    the list's identity, which Forge's ConfigValue cache replaces on load and reload), cleared on `onConfigReload`.
 
 Tests (queue PF.qb section 2):
 
@@ -1568,3 +1580,5 @@ Tests (queue PF.qb section 2):
   (SQ-PF-09 to -12).
 - [ ] **PF-22 villager sleep cache:** the flag follows NBT load and waking for vanilla and MCA villagers (SQ-PF-13);
   sleeping, waking and Room For Two's share-a-bed look as before on the client (CQ-PF-02).
+- [ ] **PF-25 JEI cheap fixes:** tooltips, `#sapling` / `#placeable` / `^red` results and the hidden donor items the
+  same on the release and the held jars, filter and JEI start times noted (CQ-PF-04, queue section 4).

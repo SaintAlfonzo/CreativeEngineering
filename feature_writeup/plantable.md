@@ -27,7 +27,7 @@ ferns, dead bush, leaves, coral, mushroom colonies, Botania petals and functiona
 | Part | Where | Status |
 |---|---|---|
 | Family tags (class rules + overrides) | [plantabletags.js](../kubejs/server_scripts/tags/plantabletags.js) | BUILT 2026-11-01 |
-| Tooltip line | [plantable_tooltip.js](../kubejs/client_scripts/plantable_tooltip.js) | BUILT 2026-11-01 |
+| Tooltip line | [PlantableTooltip.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/PlantableTooltip.java) (Creative Common, client; script until 2026-11-29, [perf.md](perf.md) 20) | BUILT 2026-11-01 |
 | Tag dict keys `i.t_plantable*` | [item_dict.js](../kubejs/startup_scripts/_lib/item_dict.js) "plantable families" block | BUILT 2026-11-01 (needs a restart; the scripts fall back to the literal tag ids until then) |
 
 **Open first:** the rule list at the top of `plantabletags.js`.
