@@ -191,6 +191,7 @@
 - **Changed:** Cooking Oil and 3 eggs make 3 Fried Eggs in the Cooking Pot [1 egg, 1 Fried Egg].
 - **Changed:** Duck and Goose Eggs fry into Fried Eggs like chicken eggs, also with Cooking Oil [chicken eggs only]. Parrot, turtle, crocodile, terrapin and emu eggs do not.
 - **Removed:** Furnace recipes for Fried Eggs, Fried Turtle Eggs, Omelettes, Fried Dragon Eggs, Shulker Omelettes and Boiled Emu Eggs. The Smoker, campfires and the Skillet still cook them.
+- **Fixed:** The 9 egg dishes with their own placed block (Vegetable Omelet, Shulker Omelette, Inky Cap Scrambled Eggs, Shakshouka and others) could not be put down with a sneak right click. The Vegetable Omelet put down Display Delight's dish instead of its own.
 
 ## Hostile Delight <!-- icon: hostiledelight:rottenham -->
 
@@ -421,7 +422,6 @@
 - **Removed:** Canned Legendary Roll Medley and Canned Mythical Roll Medley. Existing ones in worlds are deleted.
 - **Removed:** Bibimbap, Kebab Wrap and Kebab Sandwich and their recipes. Existing ones in worlds stay.
 - **New:** Cooking Pot recipes for the chocolate, caramel and honey coated foods and the Create Confectionery candies: 2 foods and 3 coating items make 2.
-- **Fixed:** The Vegetable Omelet was put down as Display Delight's dish instead of its own placed dish.
 
 ## Corpses <!-- icon: minecraft:skeleton_skull -->
 
