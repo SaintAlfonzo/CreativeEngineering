@@ -15,7 +15,8 @@ File format (on top of the qrun batch format in qrun.py's docstring; qrun ignore
     @@sources PATH ...          files the rows were written from (repo paths; a directory covers every file in it)
     @@code PATH ...             every file that implements what the rows test (repo paths; a directory covers every file
                                 in it). qrun.py plan (verify mode) drops a passed row after a new jar build when none of
-                                them changed; without @@code a new jar always plans the row
+                                them changed; without @@code a new jar always plans the row. PATH#KEY,KEY: in plan
+                                --check a change under PATH counts only when a changed line contains a KEY
     @@owns PATH ...             the central files (tools/scratch_query/central_files.csv) the rows test directly: plan
                                 --check still counts their changes; other central files only count in --verify / --full
     @@tier T2                   T1 smoke, T2 feature (default), T3 release gate

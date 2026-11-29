@@ -18,6 +18,8 @@
                                                                 `-` (or '') = a top-level key, before the first [section]
     qrun.py plan [--check | --verify | --full] [--jars a,b] [--never] [--failed] [--rewritten] [--all] [--release] ...   rows a run needs from jar stamps
                                                                 and sources (qplan.py docstring)
+    qrun.py accept ID ... [--from FILE] --reason TEXT           passed rows reviewed as unaffected: planned again only
+                                                                after a later change (qplan.py docstring)
     qrun.py playtest [--out FILE] / qrun.py states              owner playtest checklist / row states per code
     qrun.py drive start|resume|status|stop RUN [plan options]   resumable run driver (qdrive.py docstring)
     qrun.py prep FILE SECTION [A|B] [--boot N] [--out OUT --level LEVEL]   a rows section's @@prep (qrows.py docstring): print it;
@@ -772,7 +774,7 @@ def main():
 	if a[0] == "prep":
 		import qdrive
 		sys.exit(qdrive.main_prep(a[1:]))
-	if a[0] in ("plan", "playtest", "states", "archive", "never"):
+	if a[0] in ("plan", "playtest", "states", "archive", "never", "accept"):
 		import qplan
 		sys.exit(qplan.main(a))
 	if a[0] in ("pair", "matrix"):

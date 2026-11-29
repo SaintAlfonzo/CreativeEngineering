@@ -120,7 +120,9 @@ date", "collect queued tests".
    mod ids the rows test: they drive `qrun.py plan`), `@@sources` (the writeup and source paths the rows were written
    from: they drive the stale lint), `@@code` (every file or folder implementing what the rows test; verify mode skips
    the rows after a new build while none changed, so list shared code they depend on, and leave it out when unsure), `@@owns` (the central files the rows test
-   directly, such as a recipe-helper section's `neoCraftHelper.js`: check mode still counts them),
+   directly, such as a recipe-helper section's `neoCraftHelper.js`: check mode still counts them; `PATH#KEY,KEY` limits a
+   shared file to the lines naming the rows' config keys or tags in check mode; a row's own `@code` replaces the
+   section's),
    `@@tier` (T2 default; T1 = a jar's smoke rows, T3 = release gate), `@@phase`
    (run order, step 6: `worldgen` for a section that tests world generation; a single row overrides with `@phase
    worldgen` when it uses `locate` / `cdevplace` / `place` or needs a fresh world, `@phase long` for pregen, perf suite,
@@ -275,7 +277,8 @@ everything below is the default unless the prompt says otherwise.
   the central files of `tools/scratch_query/central_files.csv` (dicts, shared helpers, mixin lists, config and entry
   classes, build files) unless a section lists them in `@@owns`; `--verify` (default) leaves out
   passed rows that only have a new jar build (state `jar-only`: every `@@code` path unchanged); `--full` runs them too,
-  only when the owner asks. A row without `@@code` is planned after any new build. `--never` / `--failed` add those rows;
+  only when the owner asks. A row a reviewer judged unaffected by the changes since its PASS: `qrun.py accept ID ...
+  --reason TEXT` (the planner then compares against that point). A row without `@@code` is planned after any new build. `--never` / `--failed` add those rows;
   `--all` (whole queue) only when the owner asks; `--release` = T3 rows + T1 of every jar + `qrun.py playtest` (owner
   checklist). It prints one `qrun.py run OUT rows/<CODE>.qb RES --rows ...` per section, the drafts that need steps
   first (write them into the .qb once) and the stale rows to rewrite first. `qrun.py states` shows row states.

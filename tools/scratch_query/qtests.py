@@ -204,7 +204,7 @@ def t22b():
 	sec('ZF', 'jara', '@@code %s %s' % (same, mj))
 	sec('ZG', 'jara', '@@code %s\n@@owns %s' % (mj, mj))
 	sec('ZH', 'creativecompat', '@@code ' + cls)
-	saved = (qplan.jar_state, qplan.history, qplan._commit_at, qplan._diff_files, qplan._commit_ok)
+	saved = (qplan.jar_state, qplan.history, qplan._commit_at, qplan._diff_files, qplan._commit_ok, qplan._changed_lines)
 	qplan.jar_state = lambda: {'jara': {'id': 'A2', 'changed': time.time(), 'name': 'a.jar', 'side': 'server'},
 							   'jarb': {'id': 'B1', 'changed': time.time(), 'name': 'b.jar', 'side': 'server'},
 							   'creativecompat': {'id': 'C2', 'changed': time.time(), 'name': 'c.jar', 'side': 'server'}}
@@ -236,10 +236,32 @@ def t22b():
 		assert 'ZF' not in planned('--check') and 'ZG' in planned('--check'), planned('--check')
 		assert qplan.code_jars(['development/creativeCommon/src', 'tools/jarstamp.py']) == ['creativecommon']
 		assert qplan.jar_of_path('kubejs/data/creativecommon/kubejs/_lib/x.js') == 'creativecommon'
+		# code keys: check mode counts a changed file only when a changed line names a key
+		qplan._changed_lines = lambda c, f: ('   meltingEnabled = true;',)
+		sec('ZB', 'jara', '@@code %s#otherKey' % edit)
+		sec('ZG', 'jara', '@@code %s#meltingEnabled\n@@owns %s' % (mj, mj))
+		st = {x['row']['id'][3:5]: x['state'] for x in qplan.row_states(check=True)}
+		assert st['ZB'] == 'central-only' and st['ZG'] == 'jar-changed', st
+		assert {x['row']['id'][3:5]: x['state'] for x in qplan.row_states()}['ZB'] == 'jar-changed', 'verify ignores keys'
+		# accept: a reviewed row compares against the accept point; a later FAIL still wins
+		import contextlib as _c
+		with _c.redirect_stdout(io.StringIO()):
+			assert qplan.accept(['SQ-ZB-01', '--reason', 'test']) == 0
+			assert qplan.accept(['SQ-ZZ-01', '--reason', 'test']) == 1
+		qplan._commit_at = lambda t: 'accc'
+		qplan._diff_files = lambda c: frozenset() if c == 'accc' else frozenset({edit})
+		h = qplan.history
+		qplan.history = lambda: dict(h(), **{a['id']: (a['at'][:10], 'accepted', 'PASS', a['stamps'], a['epoch'])
+											 for a in qplan.accepted()})
+		assert {x['row']['id'][3:5]: x['state'] for x in qplan.row_states()}['ZB'] == 'current'
+		qplan.accepted_file().unlink()
 		# ZH: the Melting.java edit is in the tree at the PASS time, but the stamped build (abcdef0) has it: tested
 		assert any('code path does not exist' in x[3] for x in qrowlint.lint_file(ROWS / 'ZD.qb'))
 	finally:
-		qplan.jar_state, qplan.history, qplan._commit_at, qplan._diff_files, qplan._commit_ok = saved
+		(qplan.jar_state, qplan.history, qplan._commit_at, qplan._diff_files, qplan._commit_ok,
+		 qplan._changed_lines) = saved
+		if qplan.accepted_file().exists():
+			qplan.accepted_file().unlink()
 
 
 @case('PROC-23 lint: a seeded stale row (source changed after @@reviewed) and a seeded dead id are flagged')

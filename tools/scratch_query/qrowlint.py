@@ -321,6 +321,7 @@ def lint_file(path, changed=None):
 								'rewrite the row and set @reviewed' % (
 									hit[1], time.strftime('%Y-%m-%d', time.localtime(hit[0])), day)))
 			for src in (m.get('code') or '').split():
+				src = src.partition('#')[0]
 				if not (ROOT / src).exists():
 					out.append(('E', r['line'], r['id'], 'code path does not exist: %s; fix @@code (qrun.py plan treats the '
 								'row as changed until then)' % src))

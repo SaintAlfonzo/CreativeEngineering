@@ -28,10 +28,18 @@ edits included) from what the last PASS tested, or the path no longer exists. Te
 own jar, the commit of that jar's recorded stamp; otherwise (live scripts and configs, or no stamp) the commit at the
 PASS time (the verdict's end time, else the start of the PASS day). Each path is compared against its own jar.
 
+Accepted rows: `qrun.py accept` records a passed row a reviewer judged unaffected by the changes since its PASS
+(feature_writeup/testing/rows/_accepted.csv: id, time, the own jar stamps installed then, reason). The planner then
+compares the row's jars and code against that point instead of the PASS: a later result still wins.
+
+Code keys (check mode only): a code entry PATH#KEY,KEY counts a change under PATH only when a changed line contains one of
+the KEYs (a config key, tag name, lang key prefix): for shared files where most edits are other features'. --verify and
+--full count every change under PATH.
+
 Check mode (--check) also ignores the central files of tools/scratch_query/central_files.csv (dicts, shared helpers,
 mixin lists, config and entry classes, build files: edited by most work, so they re-plan nearly every row), except the
 ones a row lists in @owns / @@owns (the central files the rows test directly). A row whose code changed only in
-central files is central-only: planned by --verify and --full, left out by --check.
+central files, or only in lines naming none of an entry's KEYs, is central-only: planned by --verify and --full, left out by --check.
 
     qrun.py plan [--check | --verify | --full] [--jars a,b] [--all] [--never] [--failed] [--rewritten] [--tier T1,T2]
                  [--code MELT,..] [--client] [--json]
@@ -44,6 +52,9 @@ central files is central-only: planned by --verify and --full, left out by --che
         priority, server, longwait, worldgen, client, long; longwait = a long row cited in the queue column of a
         Testing TODO row), the drafts that need steps first, the stale rows that need
         rewriting first, a count of the rewritten rows left out, and a time estimate.
+    qrun.py accept ID ... [--from FILE] --reason TEXT
+                                  record passed rows as reviewed on the jars installed now (a row whose latest result
+                                  is not PASS is refused); FILE: ids, one per line or space-separated
     qrun.py plan --release        T3: T3 rows, T1 of every own jar, the owner playtest list (see playtest)
     qrun.py playtest [--out FILE] the owner playtest checklist: @owner rows and client rows nobody automates
     qrun.py states [--code C]     per rows file: counts by state
@@ -136,7 +147,67 @@ def history():
 				ended = 0
 			out[row] = (day, p.relative_to(vroot).parts[0], (d.get('verdict') or d.get('result') or '').upper(),
 						d['stamps'], ended)
+	for a in accepted():
+		cur = out.get(a['id'])
+		if cur and cur[2] == 'PASS' and a['epoch'] > _pass_epoch(cur):
+			out[a['id']] = (a['at'][:10], 'accepted', 'PASS', a['stamps'], a['epoch'])
 	return out
+
+
+ACCEPT_COLS = ['id', 'accepted_at', 'stamps', 'reason']
+
+
+def accepted_file():
+	return qrows.ROWS / '_accepted.csv'
+
+
+def accepted():
+	"""[{id, at, epoch, stamps, reason}] from _accepted.csv; the newest entry per id."""
+	import csv
+	f = accepted_file()
+	if not f.exists():
+		return []
+	got = {}
+	with open(f, newline='', encoding='utf-8') as fh:
+		for r in csv.DictReader(fh):
+			try:
+				ep = time.mktime(time.strptime(r['accepted_at'], '%Y-%m-%d %H:%M:%S'))
+				st = json.loads(r['stamps'])
+			except (ValueError, KeyError):
+				continue
+			if r['id'] not in got or ep >= got[r['id']]['epoch']:
+				got[r['id']] = {'id': r['id'], 'at': r['accepted_at'], 'epoch': ep, 'stamps': st, 'reason': r.get('reason', '')}
+	return list(got.values())
+
+
+def accept(argv):
+	import csv
+	opt = lambda k: argv[argv.index(k) + 1] if k in argv else None  # noqa: E731
+	reason = opt('--reason')
+	if not reason:
+		print('accept: --reason TEXT is required (who reviewed, why the changes do not affect the rows)', file=sys.stderr)
+		return 2
+	skip = {i for k in ('--reason', '--from') if k in argv for i in (argv.index(k), argv.index(k) + 1)}
+	ids = [a for i, a in enumerate(argv) if i not in skip and not a.startswith('--')]
+	if opt('--from'):
+		ids += Path(opt('--from')).read_text().split()
+	ids = list(dict.fromkeys(ids))
+	hist = history()
+	stamps = {j: v['id'] for j, v in jar_state().items()}
+	now = time.strftime('%Y-%m-%d %H:%M:%S')
+	ok = [i for i in ids if hist.get(i) and hist[i][2] == 'PASS']
+	bad = [i for i in ids if i not in ok]
+	f = accepted_file()
+	new = not f.exists()
+	with open(f, 'a', newline='', encoding='utf-8') as fh:
+		w = csv.writer(fh)
+		if new:
+			w.writerow(ACCEPT_COLS)
+		for i in ok:
+			w.writerow([i, now, json.dumps(stamps, sort_keys=True), reason])
+	print('accept: %d row(s) recorded in %s%s' % (len(ok), os.path.relpath(f, ROOT), '' if not bad else
+		'; refused (latest result not PASS, or unknown): ' + ', '.join(bad)))
+	return 1 if bad else 0
 
 
 def jars_of(meta):
@@ -147,7 +218,7 @@ def code_jars(paths):
 	"""Own jars (mod ids, lowercase) built from the development/ projects among the paths (a member: its bundle)."""
 	out = []
 	for src in paths:
-		parts = src.split('/')
+		parts = src.partition('#')[0].split('/')
 		props = ROOT / 'development' / parts[1] / 'gradle.properties' if parts[0] == 'development' and len(parts) > 1 else None
 		if props and props.is_file():
 			p = jarstamp._props(props)
@@ -188,6 +259,7 @@ def _pass_epoch(last):
 def jar_of_path(src):
 	"""The own jar a code path is built into (development/<project>, Common's kubejs helpers), else None (live files
     the run read from the instance: kubejs scripts, configs)."""
+	src = src.partition('#')[0]
 	if src.startswith(('kubejs/data/creativecommon/', 'kubejs/assets/creativecommon/')):
 		return 'creativecommon'
 	got = code_jars([src])
@@ -239,9 +311,11 @@ def code_changes(paths, last, central=False, owns=()):
 	"""Per path, a file under it whose content differs from what the row's last PASS tested (tested_commit; markdown
     such as port notes is not code), and the paths that no longer exist. central: leave out central files
     (central_files.csv) other than the ones under a path in owns."""
-	keep = tuple(o.rstrip('/') for o in owns)
+	keep = tuple(o.partition('#')[0].rstrip('/') for o in owns)
 	out = []
-	for src in paths:
+	for entry in paths:
+		src, _, keys = entry.partition('#')
+		keys = [k for k in keys.split(',') if k] if central else []
 		if not (ROOT / src).exists():
 			out.append(src + ' (gone)')
 			continue
@@ -255,9 +329,18 @@ def code_changes(paths, last, central=False, owns=()):
 				continue
 			if central and is_central(f) and not any(f == o or f.startswith(o + '/') for o in keep):
 				continue
+			if keys and not any(k in l for l in _changed_lines(base, f) for k in keys):
+				continue
 			out.append(f)
 			break
 	return out
+
+
+@lru_cache(maxsize=None)
+def _changed_lines(commit, path):
+	"""The added and removed lines of a file since the commit (whitespace ignored)."""
+	d = _git('diff', '-U0', '-w', commit, '--', path)
+	return tuple(l[1:] for l in d.split('\n') if l[:1] in '+-' and not l.startswith(('+++', '---')))
 
 
 def row_states(changed_jars=(), check=False):
@@ -491,7 +574,7 @@ def plan(argv):
 		print('%d jar-only rows left out (new jar, mapped code unchanged): --full adds them' % len(skipped))
 	cen = [x for x in states if x['state'] == 'central-only' and (not codes or x['code'] in codes)]
 	if cen:
-		print('%d central-only rows left out (only central files changed): --verify adds them' % len(cen))
+		print('%d central-only rows left out (only central files or unkeyed lines changed): --verify adds them' % len(cen))
 	unmapped = sum(1 for x in sel if x['state'] == 'jar-changed' and not x['meta'].get('code'))
 	if unmapped:
 		print('%d planned jar-changed rows have no @@code, so any new build plans them' % unmapped)
@@ -624,6 +707,8 @@ def main(argv):
 		return archive(rest)
 	if cmd == 'never':
 		return never(rest)
+	if cmd == 'accept':
+		return accept(rest)
 	print(__doc__)
 	return 2
 
