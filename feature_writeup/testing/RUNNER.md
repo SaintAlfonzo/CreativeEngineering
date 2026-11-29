@@ -2,11 +2,11 @@
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
 preflight, keep `Phase` / `ETA` / `Updated` current at every phase boundary, set `State: running
-Updated: 2026-11-28 22:31
+Updated: 2026-11-28 23:41
 State: idle
 ETA: -
-Phase: done
-Run: r1128gr2 finished 2026-11-28 22:31: 1/1 steps done; qrun.py drive status r1128gr2
+Phase: HOLD (owner profiling a dev client): r1128q stopped at step 5 of 87, resumable `qrun.py drive resume r1128q`; then the CQ-CMP-21/-26 diagnostic client and CQ-RPS-15 rerun
+Run: r1128q stopped 2026-11-28 23:39: 4/87 steps done (stopped, resumable); qrun.py drive status r1128q
 Previous: r1126gp finished 2026-11-26 01:07: SQ-CMP-39, -40, SQ-IP-15, CQ-RPS-14, CQ-CMP-37, -41 PASS (scratch_run_2026-11-24.md 10)
 ```
 

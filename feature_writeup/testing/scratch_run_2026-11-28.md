@@ -129,3 +129,75 @@ queue.
   The client ended with the session restart at about 23:05 (no JVM at 23:07).
 - 23:07 session restart (coordinator): commit by path; r1128q stays held until the new Compat jar (fbf4e78e9, salt
   fix 64ea788ce) is installed by whoever the coordinator names; this run does not install it.
+- 23:1x Raspberry Pie pair (`qmodset.py build` rps only + Common, Devtools, KubeJS, Rhino, Architectury in
+  `perf/runs/r1128g/rpsA`; bare client through `QPAIR_CLI_LAUNCH`): CQ-RPS-14 LOOK (98 of 98 checks, owner shots),
+  CQ-RPS-15 BATCH-FAULT (the launch lacked the row's `--config dietLog extraWidth="x"`; 31 of 32 checks passed,
+  generated extraWidth = 48).
+- 23:1x client judge (scratch-judge): CQ-CC13-02 PASS, CQ-MELT-02 PASS, CQ-CMP-36 PASS (rerun; first run
+  BATCH-FAULT), CQ-CMP-41 LOOK (shots; first run CRASH reclassified BATCH-FAULT, the creativeworldgen swap), CQ-CMP-33
+  LOOK (shots), CQ-CMP-21 FAIL and CQ-CMP-26 FAIL: `/kill PerfEval` spawned no corpse (cdevtest entities n=0); the same
+  steps spawned one on 2026-11-25 (r1124w7, Compat f16c9ef00); summoned corpses work (CQ-CMP-33). Cause not found:
+  possible product regression (Compat, Common or the Corpse mod) or environment; needs a diagnostic rerun.
+- 23:2x coordinator: Compat 1.0.0+1b3c60f03 clean installed by the other session (sha1 54d99f4d...; salt:salt_block and
+  7 salt lick stages in extraRandomTickBlocks, eight Rustic coffees in physics food). Row fixes (row-fix agent):
+  SQ-MELT-11 stone rings under the cryosol cells, SQ-MELT-18 icicle in the air layer, SQ-MELT-18 and -20 on their own
+  cells, SQ-CCO-08 spawn y 250 with 1 s reads, SQ-RDB-02 allowlist of the physics / flavorable / surface tag families,
+  untruncated diff (`rdb_compare.py --all`), eight-coffee check. Committed cb9cfe09c.
+- Compat gate rows rerun on 1b3c60f03 (with r1128q, one drive `perf/runs/r1128q/all_ids.plan.json`, 163 rows, 75
+  steps): SQ-CC12-02, -03 (boots with Compat), SQ-MELT-11, -17, -18, -20 (melting), SQ-RDB-02 (item physics),
+  SQ-RFX-28 (Compat config defaults changed), SQ-CCO-08 (row fix), SQ-SLT-03 (salt dust, in the r1128q list). Not
+  rerun, with reason: SQ-CMP-40 and SQ-NS-01 (nightstand handler, untouched), SQ-CMP-43, -44 (tier and deny tags, not
+  physics), SQ-CMP-45 (Cozy trades), SQ-POT-02 (flower pots), SQ-TER-07 (structure tags), SQ-SRM-05 (snow on grass,
+  no salt or heat source), CQ-CC13-02 and CQ-MELT-02 (saltable tooltip from tags, unchanged), CQ-CMP-21, -26, -33,
+  -36, -41 (corpse, trash can and fog code untouched by the fix).
+- 23:3x coordinator: CQ-CMP-21, -26 reclassified BATCH-FAULT (the 22:49:10 /kill made no death; the client's pack scripts mismatched the installed creativeworldgen); diagnostic client rerun after r1128q (Health, Pos, corpse entities right after /kill). r1128q steps 1 to 3 (full pack, 381 jars): bee_nests.js loaded, 0 KubeJS handler errors, no idLoaded error.
+- 23:37 HOLD (owner order, relayed): another session stopped r1128q at step 5 (SQ-BREED-03, BREED.qb) while the owner
+  profiles a dev client; no game JVM may start until released. Step 5 marked for rerun (`perf/runs/r1128q/rerun.txt`,
+  memory pressure from the client beside the server from 23:34). Steps 1 to 4 judged (scratch-judge): SQ-BBQ-06,
+  SQ-BBQ-12, SQ-BM-02 PASS; SQ-ROLL-11 FAIL (the golden roll is eaten at full hunger; roll_delight.md ROLL-25 says
+  refused, golden_food.md and food.md 3.10 say golden foods are always edible: owner ruling, logged on
+  `food/types-and-tuning #3`). Resume: `qrun.py drive resume r1128q`.
+
+## 8. Final verdicts
+
+### 8.1 Wave 1 gate (r1128g, interim 2026-11-28 23:45)
+
+Jars: Common 1.3.0+e6bb01ddc, Raspberry Pie 1.0.0+e6bb01ddc, Devtools e6bb01ddc; Compat 1.0.0+e6bb01ddc for these
+verdicts (Compat 1.0.0+1b3c60f03 installed 23:1x, its reruns are in r1128q, held).
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-CC12-01 | PASS | Common-only boot, 1.3.0, swap summary, 0 startup errors (r1128g s00) |
+| SQ-CC12-02 | PASS | Common + Compat + Calendar, 0 KubeJS errors; rerun on 1b3c60f03 pending (r1128q) |
+| SQ-CC12-03 | PASS | full pack, 766 aliases, third-party optional-class lines only; rerun on 1b3c60f03 pending |
+| SQ-RPS-01, -04, -10, -11 | PASS | Raspberry Pie isolated boots (text) |
+| SQ-RPS-16 | PASS | Carrot hearts off by default (text) |
+| SQ-TER-07 | PASS | both tags hold the ported structures; absent-mods lines name real absent mods |
+| SQ-RDB-02 | BATCH-FAULT | 2026-11-10 tag baseline predates the physics, flavorable, surface families; row rewritten (cb9cfe09c), rerun on 1b3c60f03 pending |
+| SQ-RFX-28 | PASS | config spelling; a dev date in a player-facing comment (cosmetic); rerun pending |
+| SQ-POT-02 | PASS | framed and hanging pot counts equal the vanilla pot (124) |
+| SQ-NS-01 | PASS | nightstand: no hopper transfer (ruling N5) |
+| SQ-CMP-40 | PASS | jar and config lines as expected |
+| SQ-CMP-43 | PASS | Compat alone fills the surface tiers and the vein undo deny tag |
+| SQ-CMP-44 | PASS | 18 of 29 tags equal the dump, 11 differences explained; rs_connector / rs_relay and ctd_ losses for the owner |
+| SQ-CMP-45 | PASS | standalone 10 of 12 fishermen offer ancient fish; full pack none (r1128gr, steps written this run) |
+| SQ-SRM-05 | PASS | snowed pad stays, bare pad grasses |
+| SQ-CCO-08 | BATCH-FAULT | zombies spawned above the End build height (y 1900); row rewritten to y 250, rerun pending |
+| SQ-MELT-11 | FAIL | salt_pk: packed ice beside salt never melts (probe: neither block random ticks); fixed in Compat 1b3c60f03 (64ea788ce); cry_lava2 a row fault (grass spread), fixed; rerun pending |
+| SQ-MELT-17 | PASS | snowy stone decor melts to the plain block |
+| SQ-MELT-18 | FAIL | icicle stays: icicle in the grass layer with block light 0 (row fault per the other session's diagnosis), row fixed; rerun pending |
+| SQ-MELT-20 | PASS | after the tickwarp fix (r1128gr) |
+| SQ-RPI-11, -12, -13 | PASS | text; SQ-RPI-13 live pot run stays an owner check |
+| SQ-RPI-92 | PASS | after the waitlog fix (r1128gr2) |
+| CQ-CC13-05 | PASS | bare Common-alone client: 18 of 18 potion names |
+| CQ-CC13-02 | PASS | saltable tooltip lines (text) |
+| CQ-MELT-02 | PASS | saltable tooltip under the Compat key (text) |
+| CQ-CMP-36 | PASS | trash can screen, contents deleted on close (rerun cli_cmp_r) |
+| CQ-CMP-41 | LOOK | owner shots `test_captures/judgement/qrun_cli_cmp41/` (fog start, warped forest, portal view) |
+| CQ-CMP-33 | LOOK | owner shots `test_captures/judgement/qrun_cli_cmp/CQ-CMP-33_*` |
+| CQ-RPS-14 | LOOK | 98 of 98 checks; owner shots `test_captures/judgement/qrun_pair_rps/CQ-RPS-14_*` |
+| CQ-CMP-21, -26 | BATCH-FAULT | `/kill PerfEval` made no death in that client (other session's cause hunt); diagnostic client rerun pending |
+| CQ-RPS-15 | BATCH-FAULT | launch lacked the row's `--config extraWidth="x"`; 31 of 32 checks passed; shots `qrun_pair_rps/CQ-RPS-15_*` |
+
+Counts (37 rows): PASS 27, FAIL 2, BATCH-FAULT 5, LOOK 3 (owner shots). No product FAIL left open on the release
+jars except SQ-MELT-11 salt_pk, fixed in the Compat jar now installed (1b3c60f03) and waiting for its rerun.
