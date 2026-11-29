@@ -326,3 +326,60 @@ Run notes:
   food used); Creative Delight 1.1.0+ec8b35ea0 installed 07:5x (installToMods; scratch servers run pinned copies, so
   steps from r1129q3 step 4 on use it). Row back to the omelet (plan B6) plus the inky eggs; rerun listed in
   `perf/runs/r1128q/rerun.txt`. Changelog bullet (Eggs), placeable_food.md, TODO `placeable-food #4` log.
+- 07:59 r1129q3 done (6 steps): SQ-HH-448, SQ-HH-1300, SQ-JFP-01c, SQ-NS-01 PASS; SQ-CDFL-05 BATCH-FAULT (BF-FIX:
+  no player joined, and Moonlight adds the duplicate bone_broth soft fluid on the join data sync (r1128q s14: the ERROR
+  came at the bot's login), so the 0 count proved nothing -> a bot joins before the grep; rerun listed in
+  `perf/runs/r1129q3/rerun.txt`). PRB-TPF10-01: fire on 0 items and 2 fire blocks, fire off 4 items: Debugify's
+  MC-206922 fix works, the drops burn in the bolt's fire (vanilla). BF-FIX SQ-TPF-10: the row now sets doFireTick
+  false itself (SQ-TPF-00's gamerule was missing when it ran alone); r1128q step 64 PASS. PRB-ENDCEN-01: census 48 s,
+  end_house 13 slots, 8 predicted no (biome), 5 maybe, all 5 misses `not_tried` (tryGenerateStructure never reached for
+  the slot); every End structure, minecraft:end_city included, reads 0 built with only `not_tried` misses. Either no
+  End structure generates in the pack or the census misreads the End; PRB-ENDCEN-02 (locate end_city) queued.
+- 07:59 r1128q resumed (`drive resume`, step 21); steps 53 and 59 dropped by skip.txt (gate rows), step 32 ran
+  SQ-MELT-19 only.
+- 08:4x SQ-JFP-01b FAIL again (jar stays empty, tank 4000, both pump phases) with the control passing: product finding
+  `jars #15`. Read: Moonlight `SelfItemDisplayTileMixin.getCapability` answers ITEM_HANDLER only and passes the rest to
+  super, so the attached capability is reachable; PRB-JFP-01 (tank verb per face, pipe state) queued.
+- 09:2x, 10:5x, 12:5x judges (scratch-judge) of steps 21 to 39, 40 to 58, 60 to 78; their BF fixes committed
+  (0b317afc8, a19e0dc19), rerun ids in `perf/runs/r1128q/rerun.txt`.
+- 12:5x SQ-CWG-10 FAIL: `build_deploy.py --dry-run` raised KeyError 'rustic_upstream' (old deploy/history snapshots
+  keep the retired category). Fix 8c697d16a (RETIRED_CATEGORIES, fallback for unknown categories), dry run stages 1.2.3
+  cleanly; rerun listed. Dev tooling only, no changelog bullet.
+- 13:0x a parallel planning session (plan_batch_faults_perf_1129.md, owner rulings 2026-11-29) added Bug rows for
+  SQ-HH-1563 (`hearth-and-harvest #7`), SQ-PS15-07 (`seasoning #30`), SQ-PS15-27 (`new-blocks #1`) from the verdicts;
+  this run logs on the existing rows and adds no duplicates.
+- 15:2x owner request (coordinator relay): SQ-FN-02 rolled 10 x 500 `/loot spawn` at the batch default pace 2 (2.8 h).
+  Rewritten (7a585a0ea): each burst at `pace 0.02`, back to 2 after it. The running row had about 43 min left: its
+  qrun (own pid) was stopped at 3715 of 5000 spawns (7 of 10 pairs counted, `perf/runs/r1128q/partial/SQ-FN-02_partial.txt`);
+  the drive went on with step 81. FN-02 and the 5 unreached step 80 rows (SQ-DW-02, -RD-27, -WCD-02, -LE-06,
+  -WCD-06) went to the rerun list. No loot table sampler verb exists; noted for plan_batch_faults_perf_1129.md A7.
+- 15:50 the parallel session installed Compat 1.0.0+8c43ad257.dirty (jar fluid pipes fill Moonlight's soft fluid map
+  at server start, `jars #15`; Rare Ice from world generation only) and added its fixed rows (SQ-JFP-01 to -05, -01b,
+  SQ-PS15-07, -27, -27b and ten rewritten batch faults) to `perf/runs/r1128q/rerun.txt`. Steps 81 to 87 ran on it.
+- 16:10 r1128q drive done: 85 of 87 steps. Step 41 (SQ-PROC-14, deploy/latest mod set) failed the boot: deploy/latest
+  is an update payload (1.2.02 base), so creativeworldgen and creativedelight miss mes, lootjs, terralith and others
+  (the row's own @fails case); not run, deferred (needs an install payload, release work). Step 80 incomplete (above).
+- 16:14 rerun drive r1129qr started (`perf/runs/r1129qr/start.sh`, 64 rows in 41 steps: rerun.txt 58 ids, SQ-CDFL-05,
+  SQ-VP-15 as the capture source of SQ-WCD-06, the probes PRB-JFP-01, PRB-POT-01, PRB-ENDCEN-02, PRB-MUSH-01).
+  Pre-screen: the remaining likely findings are known (structure ids, locate coordinates, MDP-06's removed cup id).
+- 16:3x owner priority (coordinator relay): Common, Compat and Raspberry Pie rows first. r1129qr paused at the step 5
+  boundary (STOP file; 5 of 41 steps done, resume `qrun.py drive resume r1129qr`). Results so far: SQ-CDNS-11 PASS
+  (omelet and inky cap eggs both placed, CD ec8b35ea0; `placeable-food #4` Complete), SQ-FCK-14, SQ-FO-13, -15 PASS.
+- 16:3x Compat rebuilt clean from HEAD and installed: 1.0.0+bfad551b7 (was 8c43ad257.dirty from the other session; the
+  held 7814a08d7 jar not installed, it predates the tooltip and jar fluid fixes).
+
+### 8.5 r1129ccr: Common, Compat and Raspberry Pie rows (owner priority, 2026-11-29)
+
+Scope: every row of the CC, CC12, CC13, CCB, CCO, CPP, CMP, RPS, RPI, PF, TT codes plus rows whose section jars are
+only creativecommon, creativecompat, solraspberrypie and creativedevtools, in state jar-changed, failed or never on the
+current jars (`qrun.py plan --jars creativecommon,creativecompat,solraspberrypie --never --failed --rewritten --client`,
+filtered; drafts left out): 305 rows, server 256 (`perf/runs/r1129ccr/server.plan.json`, 96 drive steps), client 49
+(`client.plan.json`). Blocked: SQ-PF-13 (needs `cdevtest sleep`, plan_batch_faults_perf_1129.md A7). Jars: Common
+1.3.0+db1d73598, Compat 1.0.0+bfad551b7, Devtools a1ec37ac8, Raspberry Pie 40bc5af4f (all clean). NOSWAP=1, no perf
+session (rows record their own perf where they need it).
+
+Run notes:
+
+- 16:37 drive r1129ccr started. Pre-screen: 21 likely on 18 rows, all coordinate reads a teleport, bot or earlier row
+  of the same section loads (CC-08, -16, CCO-07, -11, PB, PTH, SV) or markers made in another boot (PF-11, -12,
+  PTH-13); rows that passed with the same steps before; left as they are.
