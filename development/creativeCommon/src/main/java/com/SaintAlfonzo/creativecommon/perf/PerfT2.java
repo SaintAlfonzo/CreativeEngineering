@@ -113,6 +113,7 @@ public final class PerfT2 {
 		CLASSES.put("client: chunk builds", PerfFrameEvents.ChunkBuildStats.class);
 		CLASSES.put("client: hooks and conditions", PerfFrameEvents.ClientHooks.class);
 		CLASSES.put("deep: client slow render calls", PerfFrameEvents.RendererSlow.class);
+		PerfGenEvents.labels(CLASSES); // T3 world generation and lighting (PerfGen reads its switches itself, perf.md 3.10)
 		TYPES = new EventType[CLASSES.size()];
 		int i = 0;
 		for (Map.Entry<String, Class<? extends Event>> e : CLASSES.entrySet()) {
@@ -201,6 +202,7 @@ public final class PerfT2 {
 		List<String> out = new ArrayList<>();
 		for (int i = 0; i < HOOK_NAMES.length; i++) if ((hooksSeen & (1 << i)) == 0) out.add(HOOK_NAMES[i]);
 		if (PerfFrames.renderThread() != null) out.addAll(PerfFrames.hooksNotRun()); // client (T4)
+		out.addAll(PerfGen.hooksNotRun()); // world generation and lighting (T3)
 		return out;
 	}
 
@@ -226,6 +228,7 @@ public final class PerfT2 {
 		if (deep && tickStart != 0) deepTickNanos += System.nanoTime() - tickStart;
 		if (PerfTimer.depth() != 0) PerfTimer.reset();
 		PerfFunctions.tickEnded();
+		PerfGen.tick(); // T3 chunk task queues
 	}
 
 	/** Once a second on the server thread, after PerfEvents' own flush and refresh. */
@@ -244,6 +247,7 @@ public final class PerfT2 {
 		PerfAi.flush();
 		PerfListeners.flush();
 		PerfLoad.flushFixes(); // chunk and player data fixes while the server runs
+		PerfGen.second(server); // T3 world generation and lighting
 		boolean wasDeep = deep;
 		refresh();
 		strides();

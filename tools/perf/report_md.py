@@ -22,8 +22,7 @@ import time
 import perf_report as pr
 
 # key, title, plan row, normal-level events, deep-level events. Names without the 'creativecommon.' prefix.
-# T2's (perf.md 3.8), T5's (3.9) and T4's (3.11) events are built; T3 has the planned names, the row that builds the hooks
-# keeps or renames them.
+# Every row's events are built: T2 (perf.md 3.8), T3 (3.10, rendered by report_t3.py), T4 (3.11), T5 (3.9).
 SCOPES = [
 	('entities', 'Entities', 'built', ['EntityTypeTicks', 'SlowEntityTick'], []),
 	('block_entities', 'Block entities', 'built', ['BlockEntityTypeTicks', 'SlowBlockEntityTick'], []),
@@ -36,9 +35,10 @@ SCOPES = [
 	 ['ScheduledTickSlow']),
 	('listeners', 'Event listeners', 'built', ['ListenerStats'], ['ListenerSlow']),
 	('ai', 'Entity AI and pathfinding', 'built', ['PathfindStats'], ['GoalStats', 'PathSlow']),
-	('worldgen', 'World generation', 'T3', ['ChunkStatusStats', 'FeatureStats', 'CarverStats', 'StructureStats',
-										 'SurfaceStats', 'BiomeLookupStats'], ['DensityFunctionStats', 'NoiseRouterStats']),
-	('lighting', 'Lighting', 'T3', ['LightStats'], ['LightCause']),
+	('worldgen', 'World generation', 'built', ['ChunkStatusStats', 'ChunkQueueStats', 'FeatureStats', 'CarverStats',
+											'StructureStats', 'SurfaceStats', 'BiomeLookupStats'],
+	 ['NoiseRouterStats', 'DensityFunctionStats']),
+	('lighting', 'Lighting', 'built', ['LightStats'], ['LightCause']),
 	('client', 'Client frames', 'built', ['ClientFrame', 'RenderStageStats', 'RendererStats', 'ClientTickStats',
 										 'ClientListenerStats', 'ChunkBuildStats', 'ClientHooks'], ['RendererSlow']),
 	('loading', 'Loading', 'built', ['LoadStage', 'ReloadListener', 'ScriptLoad', 'SavedDataRead', 'DataFixStats', 'JeiStage',
@@ -965,6 +965,9 @@ RENDERERS = {
 }
 for _k in ('random_ticks', 'spawning', 'functions', 'scheduled', 'listeners', 'ai'):
 	RENDERERS[_k] = (lambda k: lambda c: render_t2(c, k))(_k)
+import report_t3  # noqa: E402  T3 world generation and lighting (perf.md 3.10)
+RENDERERS['worldgen'] = report_t3.render_worldgen
+RENDERERS['lighting'] = report_t3.render_lighting
 
 
 def sampled_phase_block(c, phases):
@@ -1009,6 +1012,9 @@ def sampled_worldgen(c):
 	if g:
 		out.append('\nSampled: worldgen workers (`Worker-Main`) %.1f%% of all samples; mods: %s.\n' % (
 			g['pct'], ', '.join('%s %.0f%%' % (m['mod'], m['pct']) for m in g['mods'][:6])))
+	dens = report_t3.sampled_density(c)
+	if dens:
+		out.append(dens)
 	return '\n'.join(out) or 'Sampled: no chunk generation in the window.\n'
 
 

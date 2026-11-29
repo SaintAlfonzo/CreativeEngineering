@@ -1,19 +1,19 @@
 # Plan: world load and server tick fixes (2026-11-29)
 
-<!-- generated:status_index begin open_work sha1=2981beaea56b -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 4, Testing 6), 0 Complete.
+<!-- generated:status_index begin open_work sha1=5ed4bc5dc5bc -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 2, Testing 8), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `performance-and-server #12` | Planned | C P | JEI start: tooltip scripts to Java, cheaper label hidden check and food pattern match, then measure |
 | `performance-and-server #13` | Planned | C P | Persistent JEI tooltip and color search cache with staleness checks |
-| `performance-and-server #16` | Planned | S P | World generation and lighting profiling: stages, features, structures, noise functions, light engine |
-| `performance-and-server #17` | Planned | C P | Client frame profiling: frame times, render stages, renderers, client listeners |
 | `performance-and-server #9` | Testing | S C P | Faster world load: turn the Steam 'n' Rails data fixer off |
 | `performance-and-server #10` | Testing | S P | eugene datapack ticks only while a boss, fake trader or llama quest exists |
 | `performance-and-server #11` | Testing | S C P | Cache the villager sleeping check behind Room For Two's bounding box hook |
 | `performance-and-server #14` | Testing | P | Perf report in Markdown: ranked causes, slow-tick explanations, stack drill-down and run conditions |
 | `performance-and-server #15` | Testing | S P | Perf detail levels and server tick hooks: random ticks, spawning, functions, scheduled ticks, event listeners, pathfinding |
+| `performance-and-server #16` | Testing | S P | World generation and lighting profiling: stages, features, structures, noise functions, light engine |
+| `performance-and-server #17` | Testing | C P | Client frame profiling: frame times, render stages, renderers, client listeners |
 | `performance-and-server #18` | Testing | C S P | Loading profiling: record from launch, reload listeners, scripts, saved-data reads, JEI stages |
 <!-- generated:status_index end open_work -->
 
@@ -173,6 +173,11 @@ registered listeners after mod loading; if that is not safe, report listeners fr
   functions may need to happen at world load; then this part of deep is a launch switch, and the report says so.
 - **Lighting:** light engine tasks, queue length and time per second, block and sky apart; deep adds which block
   changes caused updates.
+- As built ([perf.md](perf.md) 3.10): spike result: the names exist only in the noise settings; `RandomState` erases them
+  when a level loads, so named density functions are a launch switch (`-Dcreativecommon.perf.densityFunctions=true`),
+  stated in the report; the router parts are method hooks that work in any deep window. Worldgen totals are thread-safe
+  (workers and the server thread) and reported per second of the window, outside the tick top causes. Deferred: slow
+  feature or chunk positions, surface time per biome, light time per triggering block.
 
 ### T4. Client frames
 

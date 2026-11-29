@@ -491,6 +491,82 @@ Tests:
 - [ ] **PF-32 Client from launch:** `sp.sh launch-args`, the whole timeline from JVM start to ready, JEI plugins and
   filter parts (CQ-PF-05).
 
+### 3.10 World generation and lighting (2026-11-29, T3 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #16`)
+
+Measured times for chunk generation and the light engine, which 3.6 to 3.8 only saw as the `Worker-Main` share of the
+samples and vanilla's `minecraft.ChunkGeneration`. Code in Creative Common `perf/` (`PerfGenEvents` the events, `PerfGen`
+worldgen hooks, switching, strides and the flush of every T3 event, `PerfLight` lighting, `PerfDensity` noise detail,
+`PerfGenStat` thread-safe totals, `PerfGenTimer` per-thread timer stacks) and eighteen mixins (`*PerfMixin`, all
+`require = 0`; Blueprint's gated in `CommonMixinPlugin`, `[6.2.0,6.3)`). Report: `tools/perf/report_t3.py`, called by
+`report_md.py` for the World generation and Lighting sections.
+
+| Scope | Hook (SRG) | Normal level (per second) | Deep level adds |
+|---|---|---|---|
+| Chunk statuses | `ChunkStatus#generate` (m_223279_) | `ChunkStatusStats`: chunks per dimension, status and thread group; time on the calling thread; wall time until the status is done (`whenComplete` on the returned future: the async noise fill and the wait for a worker included); longest of each | |
+| Queues | sampled each server tick | `ChunkQueueStats`: per dimension, chunk statuses in flight (our own count), main-thread chunk tasks (`ServerChunkCache#getPendingTasksCount`), light tasks waiting; the worker pool's queued tasks (`Util.backgroundExecutor()`) | |
+| Placed features | `PlacedFeature#placeWithBiomeCheck` (m_226377_): the top level of the features status only | `FeatureStats`: calls, placed, time per dimension and placed feature id | |
+| Carvers | `ConfiguredWorldCarver#carve` (m_224898_) | `CarverStats`: calls, carved, time per configured carver | |
+| Structures | `ChunkGenerator#tryGenerateStructure` (m_223104_, priority 900), `StructureStart#placeInChunk` (m_226850_) | `StructureStats`: `start` (calls, made, canceled) and `place` per structure | |
+| Surface | `NoiseBasedChunkGenerator#buildSurface` (m_214194_) | `SurfaceStats`: chunks, time per noise settings | |
+| Biome lookups | `getNoiseBiome(int, int, int, Sampler)` (m_203407_) of `MultiNoiseBiomeSource`, `TheEndBiomeSource` and Blueprint's `ModdedBiomeSource` | `BiomeLookupStats`: calls and time per source class, outermost call only (Blueprint's wraps the vanilla one) | |
+| Noise | `NoiseChunk#fillSlice` (m_209220_) and `#getInterpolatedState` (m_209247_), `Aquifer$NoiseBasedAquifer#computeSubstance` (m_207104_), the ore vein filler `OreVeinifier` m_209660_ (lambda), `Beardifier#compute` (m_207386_) | sampled: the report's share of worker samples per density function class (innermost on the stack, with the part inside `levelgen.synth` noise sampling) | `NoiseRouterStats`: cell corners, block states, aquifer, ore veins, structure terrain shaping, with self times; **launch switch**: `DensityFunctionStats` per named density function (compute and fillArray) |
+| Lighting | `ThreadedLevelLightEngine#runUpdate` (m_9366_), `#addTask` (m_9317_), `LayerLightEngine#runUpdates` (m_5738_) | `LightStats`: batches, tasks queued, time, block and sky pass apart, longest batch, longest queue at a batch start | `LightCause`: per block placed by `Level#setBlock` (m_6933_) when it queues a light check (the `checkBlock` m_7174_ call), per dimension |
+
+- **Off the server thread.** Worldgen runs on the worker pool and the server thread at once, lighting on the light
+  mailbox; T2's `PerfStat` tables and `PerfTimer` are server-thread only, so T3 keeps `LongAdder` totals per id (one
+  thread-local identity cache per thread in front of one shared map by name) and a timer stack per thread. The flush
+  runs once a second from `PerfT2.second` and, while no server tick runs (world creation, a stalled tick), from a chunk
+  status hook at most every 2 s; the flags refresh there too, so a recording from launch sees the spawn area. Queue
+  samples come from `PerfT2.tickEnded`. The report gives these sections in milliseconds per second of the window,
+  summed over threads, and they join no tick top causes (they are not part of the server tick).
+- **Strides.** Features, carvers, structures, biome lookups, the noise parts and density functions are counted on every
+  call and timed on one call in 2^k of each id (a per-id counter: features run in the same order in every chunk, so a
+  shared counter would always time the same ones); k is set once a second so each kind spends at most 5 ms of clock
+  reads per second across all threads (deep kinds 50 ms), from 3.8's measured clock cost. Statuses, surface building and
+  light batches are few and always timed. The events carry `timed`; the report says "measured on N% of the calls".
+  Inside the noise stack a call within a timed one is always timed, so the deep self times are exact.
+- **Structures and Creative Worldgen.** Our `tryGenerateStructure` HEAD runs before the structure frequency mixin's
+  cancelable HEAD (priority 900 against 1000), so a vetoed attempt is counted (`canceled` = calls that never reached
+  RETURN) and takes no time; the time is scaled to the attempts that ran. Creative Worldgen's ground match
+  (`StructureStart`), DistantClip and sky islands (`ConfiguredFeature#place`, inside our feature hook), Beardifier and
+  NoiseChunk mixins sit inside or beside these hooks and are timed as part of them; BiomeLayoutTuner is not touched.
+- **Density function spike (done first): named functions need the world load.** A named density function is a registry
+  reference (`DensityFunctions.HolderHolder` over a `Holder.Reference`, or a spline coordinate's holder) in the noise
+  settings. `RandomState` wires the router once per level when the level loads, and `HolderHolder.mapAll` and
+  `Spline.Coordinate.mapAll` replace each reference by a direct holder there: every router a chunk sees has no names
+  left (checked headless: 30 named functions in the vanilla overworld settings, 0 in the router `RandomState.create`
+  returns). Wrapping them later would mean swapping the level's `RandomState` under running worldgen, so this part of the
+  deep level is a **launch switch**: `-Dcreativecommon.perf.densityFunctions=true` (or a recording that enables
+  `DensityFunctionStats` when the world loads) marks `RandomState`'s visitor (`@ModifyArg` on `NoiseRouter.mapAll`
+  m_224412_ in its constructor), and the `HolderHolder` (m_207456_) and `Spline$Coordinate` (m_224127_) hooks wrap each
+  named function in `PerfDensity.Timed` while the names exist. The wrapper delegates `compute`, `fillArray`, min and max
+  (same values, checked headless) and keeps itself through `NoiseChunk`'s `mapAll`; with the deep level off it costs one
+  flag read per call; `codec()` throws as vanilla's `HolderHolder` does. Without the switch nothing is wrapped and the
+  report says "Named density functions: not wrapped" with the argument. The router parts (`NoiseRouterStats`) are method
+  hooks and work in any deep window.
+- **Deep cost** is worker time, not tick time: the report's "Deep worldgen timers" line is timed calls x clock pair cost
+  per second of the window. 3.8's `deepCostPct` covers the T2 hooks only.
+- **`/cdevperf status`** lists the T3 events under "recorded" (`worldgen:`, `lighting:`, `deep:` labels) and the T3
+  hooks under "not run yet" until they ran; `/cdevperf deep` and `ce-deep.jfc` switch the three deep events.
+- **Not built (deferred):** positions of slow features or chunks (a slow-call event per call over a threshold); time per
+  biome of surface rules (one call covers a chunk); light time per triggering block (the deep level counts the checks a
+  block queued, the batch that runs them is shared); the old block of a light change (a local of `setBlock`).
+
+Tests:
+
+- [x] **PF-36 Worldgen hooks headless:** `tools/test_perf_gen.sh` (in `check_all.py`; `PerfGenTest` on Creative Common's
+  build/classes, a real JFR recording): 4 threads on one id counted exactly, per-id strides and scaling, flags following
+  the recording, biome lookups at the outermost call, a light batch with block and sky passes apart, nested noise parts
+  with self times, the density spike (names in the settings, none in the wired router), the marked visitor, the timed
+  wrapper's values, fills and `mapAll`, a hook pair with recording off about 6 ns; then `perf_tests_t3.py` renders both
+  report sections from a synthetic parse cache (statuses in pipeline order, queues, features, canceled starts, the
+  wrapping biome source's mod, deep router parts, named functions and the not-wrapped line, light per dimension, light
+  causes, sampled density function classes) (2026-11-29).
+- [ ] **PF-37 Normal level live:** a pregen square fills World generation and Lighting (SQ-PF-18).
+- [ ] **PF-38 Deep level live:** router parts and light causes in a deep window, the not-wrapped line (SQ-PF-19).
+- [ ] **PF-39 Launch switch:** named density functions timed, no codec exception (SQ-PF-20).
+- [ ] **PF-40 Normal-level cost A/B:** pregen rate within run-to-run noise (SQ-PF-21).
+
 ### 3.11 Client frames (2026-11-29, T4 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #17`)
 
 Measured frame times on a client, which 3.7's Client frames section only had from render-thread samples. Code in
@@ -646,6 +722,13 @@ Tests:
   and the mixins `ReloadListenerPerfMixin`, `SavedDataReadPerfMixin`, `DataFixCallerPerfMixin`, `DataFixVanillaPerfMixin`,
   `KubeJSScriptLoadPerfMixin`, `JeiLoggedTimerPerfMixin`, `JeiPluginCallerPerfMixin`, `JeiPrefixInfoPerfMixin`;
   `sp.sh launch-args`; tests `PerfLoadTest` in [../tools/perf_hooks_test/](../tools/perf_hooks_test/)
+- World generation and lighting (3.10): Creative Common `perf/` (`PerfGenEvents`, `PerfGen`, `PerfLight`, `PerfDensity`,
+  `PerfGenStat`, `PerfGenTimer`) and the mixins `ChunkStatusPerfMixin`, `PlacedFeaturePerfMixin`, `ConfiguredCarverPerfMixin`,
+  `ChunkGeneratorStructurePerfMixin`, `StructureStartPerfMixin`, `NoiseSurfacePerfMixin`, `BiomeSourcePerfMixin`,
+  `BlueprintBiomeSourcePerfMixin`, `NoiseChunkPerfMixin`, `AquiferPerfMixin`, `OreVeinPerfMixin`, `BeardifierPerfMixin`,
+  `RandomStateDensityPerfMixin`, `HolderHolderPerfMixin`, `SplineCoordinatePerfMixin`, `LightEnginePerfMixin`,
+  `LayerLightEnginePerfMixin`, `LevelLightCausePerfMixin`; [../tools/perf/report_t3.py](../tools/perf/report_t3.py); tests
+  [../tools/test_perf_gen.sh](../tools/test_perf_gen.sh) (`PerfGenTest`, [../tools/perf/perf_tests_t3.py](../tools/perf/perf_tests_t3.py))
 - Client frames (3.11): Creative Common `perf/` (`PerfFrameEvents`, `PerfFrames`, `PerfMixinScan`, the render-thread part
   of `PerfListeners`), `client/PerfFramesClient` and the client mixins `MinecraftFramePerfMixin`,
   `GameRendererFramePerfMixin`, `LevelRendererFramePerfMixin`, `EntityRenderFramePerfMixin`,

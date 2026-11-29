@@ -67,6 +67,8 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			Map.entry("JeiLoggedTimerPerfMixin", List.of("jei")),
 			Map.entry("JeiPluginCallerPerfMixin", List.of("jei")),
 			Map.entry("JeiPrefixInfoPerfMixin", List.of("jei")),
+			// T3 worldgen hook (perf.md 3.10): Blueprint's wrapping biome source
+			Map.entry("BlueprintBiomeSourcePerfMixin", List.of("blueprint")),
 			// T4 client frame hooks (perf.md 3.11): chunk builds on Rubidium's builder threads
 			Map.entry("RubidiumChunkBuildPerfMixin", List.of("rubidium")),
 			Map.entry("ArmorTrimsLargeItemListsMixin", List.of("armor_trims")),
@@ -99,6 +101,7 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			Map.entry("nock_enough_arrows", "[1.2.0,1.3)"),
 			Map.entry("better_beacons", "[1.0.2,1.1)"),
 			Map.entry("immersive_portals", "[2.3.7,2.4)"),
+			Map.entry("blueprint", "[6.2.0,6.3)"),
 			Map.entry("rubidium", "[0.6.2c,0.7)"),
 			Map.entry("heartstone", "[1.19.2-1.1.2,1.19.2-1.2)"));
 

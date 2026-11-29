@@ -1134,6 +1134,15 @@
     <event name="creativecommon.ClientListenerStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
     <event name="creativecommon.ChunkBuildStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
     <event name="creativecommon.ClientHooks"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <!-- world generation and lighting (T3, perf.md 3.10): once a second, written from the worldgen and light threads -->
+    <event name="creativecommon.ChunkStatusStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.ChunkQueueStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.FeatureStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.CarverStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.StructureStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.SurfaceStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.BiomeLookupStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.LightStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
     <!-- deep level (T2): off here, switched on for a window by ce-deep.jfc (tools/perf/sp.sh deep, /cdevperf deep) -->
     <event name="creativecommon.RandomTickSlow"><setting name="enabled">false</setting></event>
     <event name="creativecommon.SpawnAttempt"><setting name="enabled">false</setting></event>
@@ -1143,4 +1152,7 @@
     <event name="creativecommon.GoalStats"><setting name="enabled">false</setting></event>
     <event name="creativecommon.PathSlow"><setting name="enabled">false</setting></event>
     <event name="creativecommon.RendererSlow"><setting name="enabled">false</setting></event>
+    <event name="creativecommon.NoiseRouterStats"><setting name="enabled">false</setting></event>
+    <event name="creativecommon.DensityFunctionStats"><setting name="enabled">false</setting></event>
+    <event name="creativecommon.LightCause"><setting name="enabled">false</setting></event>
 </configuration>
