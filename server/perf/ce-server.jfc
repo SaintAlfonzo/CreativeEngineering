@@ -12,6 +12,9 @@
     creativecommon.* The pack's own events (patcherMod 1.1.03+, feature_writeup/perf.md 3.6): every tick, each
                           dimension's tick, chunk waits, KubeJS handlers by script, entity and block entity time by
                           type. Set "enabled" to false on any of them to switch its hook to a no-op within a second.
+                          Server tick hooks (perf.md 3.8): random ticks, chunk ticks and weather, spawning, datapack
+                          functions, command blocks, scheduled ticks, neighbor updates, Forge event listeners,
+                          pathfinding. Their deep-level events stay off here; ce-deep.jfc switches them on for a window.
   Do NOT use vanilla's /jfr command instead: its config takes a stop-the-world heap census (jdk.ObjectCount).
 -->
 <!--
@@ -1104,4 +1107,23 @@
     <event name="creativecommon.EntityTypeTicks"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
     <event name="creativecommon.SlowBlockEntityTick"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
     <event name="creativecommon.BlockEntityTypeTicks"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.RandomTickStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.WeatherStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.SpawnStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.FunctionStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.CommandBlockStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.ScheduledTickStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.NeighborUpdateStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.ListenerStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.PathfindStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.PerfLevel"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.RunConditions"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <!-- deep level (T2): off here, switched on for a window by ce-deep.jfc (tools/perf/sp.sh deep, /cdevperf deep) -->
+    <event name="creativecommon.RandomTickSlow"><setting name="enabled">false</setting></event>
+    <event name="creativecommon.SpawnAttempt"><setting name="enabled">false</setting></event>
+    <event name="creativecommon.FunctionLine"><setting name="enabled">false</setting></event>
+    <event name="creativecommon.ScheduledTickSlow"><setting name="enabled">false</setting></event>
+    <event name="creativecommon.ListenerSlow"><setting name="enabled">false</setting></event>
+    <event name="creativecommon.GoalStats"><setting name="enabled">false</setting></event>
+    <event name="creativecommon.PathSlow"><setting name="enabled">false</setting></event>
 </configuration>

@@ -3,8 +3,10 @@
 """Offline tests for the perf report tools (feature_writeup/perf.md 3.7), run by tools/test_perf_report.sh.
 
 1. report_md on a synthetic parse cache: top causes, a slow tick explained by GC and a slow entity, the missing-event
-   reasons (old jar, off in the .jfc, hook never ran, deep level off), a T2-style event shown by the generic table, the
-   loading timeline from a log, the drill-down, and that no log line with a token or a player name is quoted.
+   reasons (old jar, off in the .jfc, hook never ran, deep level off), a T2 event table, the loading timeline from a
+   log, the drill-down, and that no log line with a token or a player name is quoted.
+1b. The T2 hooks (perf.md 3.8): per-id tables at the normal and deep level, the deep window and its cost, run
+   conditions, T2 rows in the top causes, slow places, who posted a slow listener call.
 2. PerfParse.java on a real JFR recording of a tiny JVM started with a fake token argument: types.tsv and version are
    written, the token is in no output file.
 """
@@ -42,6 +44,8 @@ STACKS = {
 	2: ['net.minecraft.world.level.chunk.LevelChunk#getBlockState', 'net.minecraft.server.level.ServerLevel#tickChunk',
 		'net.minecraft.server.level.ServerLevel#tick'] + ROOT_FRAMES,
 	3: ['com.example.jeistuff.Filter#build', 'mezz.jei.Start#run'],
+	4: ['com.SaintAlfonzo.creativecommon.perf.PerfListeners$Timed#invoke', 'net.minecraftforge.eventbus.EventBus#post',
+		'com.example.modx.Poster#fire', 'net.minecraft.server.level.ServerLevel#tick'] + ROOT_FRAMES,
 }
 
 
@@ -138,7 +142,7 @@ def test_report(tmp):
 	check('off in the recording settings (.jfc)): `RandomTickStats`' in md, 'reason: off in the .jfc')
 	check('hook not applied or never ran' in md and '`SpawnStats`' in md, 'reason: hook never ran')
 	check('deep level off during the window' in md and '`FunctionLine` (deep)' in md, 'reason: deep level off')
-	check('**FunctionStats** (measured' in md and 'eugene:tick' in md, 'generic table shows a T2-style event')
+	check('(measured, `FunctionStats`)' in md and 'eugene:tick' in md, 'T2 table shows FunctionStats')
 	check('Sampled: `commands, functions` 30.0%' in md, 'sampled stand-in for functions')
 	check('other game JVMs | 1 ' in md, 'other game JVMs from the process list, own pid left out')
 	load = md.split('## Loading')[1].split('\n## ')[0]
@@ -147,6 +151,86 @@ def test_report(tmp):
 	check('jeistuff' in load, 'loading stage sampled mods')
 	check('SECRETTOKEN123' not in md and 'SomePlayer' not in md, 'no token or player name quoted from the log')
 	check('ExecutionContext' not in md, 'sanity')
+
+
+def test_report_t2(tmp):
+	"""T2 hooks (perf.md 3.8): per-id tables at the normal and deep level, deep window and cost, top causes, slow places."""
+	tmp = os.path.join(tmp, 't2')
+	os.makedirs(tmp)
+	parsed, log = synthetic(tmp)
+	t0 = int(time.mktime((2026, 11, 28, 23, 40, 20, 0, 0, -1)) * 1000) + 60000
+	ev = []
+	for s_ in range(20):
+		t = t0 + s_ * 1000 + 999
+		ev.append({'type': 'creativecommon.RandomTickStats', 't': t, 'dur': 0, 'dimension': 'minecraft:overworld',
+				   'kind': 'block', 'id': 'modx:fast_crop', 'calls': 3000, 'timed': 300, 'time': 40.0, 'self': 30.0, 'longest': 0.9})
+		ev.append({'type': 'creativecommon.RandomTickStats', 't': t, 'dur': 0, 'dimension': 'minecraft:overworld',
+				   'kind': 'block', 'id': 'minecraft:grass_block', 'calls': 900, 'timed': 90, 'time': 4.0, 'self': 4.0, 'longest': 0.1})
+		ev.append({'type': 'creativecommon.WeatherStats', 't': t, 'dur': 0, 'dimension': 'minecraft:overworld',
+				   'chunks': 9000, 'time': 6.0, 'longest': 0.2, 'randomTickLoop': 50.0})
+		ev.append({'type': 'creativecommon.NeighborUpdateStats', 't': t, 'dur': 0, 'dimension': 'minecraft:overworld',
+				   'id': 'minecraft:observer', 'calls': 200, 'time': 10.0, 'self': 10.0, 'longest': 0.3})
+		ev.append({'type': 'creativecommon.SpawnStats', 't': t, 'dur': 0, 'dimension': 'minecraft:overworld',
+				   'category': 'monster', 'chunks': 400, 'attempts': 300, 'spawns': 2, 'time': 12.0, 'longest': 1.5})
+		ev.append({'type': 'creativecommon.ListenerStats', 't': t, 'dur': 0, 'event': 'net.minecraftforge.event.TickEvent$LevelTickEvent',
+				   'listener': 'com.example.modx.Handler#onTick', 'mod': 'modx', 'calls': 60, 'time': 8.0, 'longest': 0.5})
+		if 10 <= s_ < 19:  # deep window 10 s to 19 s
+			ev.append({'type': 'creativecommon.SpawnAttempt', 't': t, 'dur': 0, 'dimension': 'minecraft:overworld',
+					   'category': 'monster', 'entityType': 'modx:walker', 'result': 'failed placement or spawn rules', 'count': 40})
+			ev.append({'type': 'creativecommon.FunctionLine', 't': t, 'dur': 0, 'function': 'eugene:tick', 'entry': 3,
+					   'command': 'execute as @e[type=modx:walker] run function eugene:step', 'calls': 20, 'time': 7.0, 'longest': 1.0})
+	ev.append({'type': 'creativecommon.PerfLevel', 't': t0 - 5000, 'dur': 0, 'level': 'normal', 'until': 0, 'deepCostPct': 0})
+	ev.append({'type': 'creativecommon.PerfLevel', 't': t0 + 10000, 'dur': 0, 'level': 'deep-start', 'until': t0 + 19000,
+			   'deepCostPct': 0})
+	ev.append({'type': 'creativecommon.PerfLevel', 't': t0 + 10000, 'dur': 9000.0, 'level': 'deep', 'until': t0 + 19000,
+			   'deepCostPct': 0.42})
+	ev.append({'type': 'creativecommon.RunConditions', 't': t0, 'dur': 0, 'renderDistance': 12, 'simulationDistance': 8,
+			   'players': 1, 'dedicated': True, 'timerPairNanos': 2400.0, 'strides': 'random ticks 1/16, listeners 1/64'})
+	ev.append({'type': 'creativecommon.ScheduledTickSlow', 't': t0 + 12000, 'dur': 0, 'dimension': 'minecraft:overworld',
+			   'kind': 'neighbor update', 'id': 'minecraft:observer', 'x': 10, 'y': 64, 'z': -3, 'tickTime': 3.5})
+	ev.append({'type': 'creativecommon.ListenerSlow', 't': t0 + 13000, 'dur': 0, 'stack': 4,
+			   'event': 'net.minecraftforge.event.TickEvent$LevelTickEvent', 'listener': 'com.example.modx.Handler#onTick',
+			   'mod': 'modx', 'callTime': 6.0})
+	with open(os.path.join(parsed, 'events.jsonl'), 'a') as fh:
+		for e in ev:
+			fh.write(json.dumps(e) + '\n')
+	names = ['ServerTick', 'LevelTick', 'SlowEntityTick', 'EntityTypeTicks']
+	for scope in report_md.SCOPES:
+		if scope[2] in ('built', 'T2') and scope[0] not in ('entities', 'block_entities', 'kubejs', 'chunk_waits'):
+			names += scope[3] + scope[4]
+	names += ['PerfLevel', 'RunConditions']
+	with open(os.path.join(parsed, 'types.tsv'), 'w') as fh:
+		for n in names:
+			fh.write('creativecommon.%s\t1\n' % n)
+	idx = {'classes': {'com.example.modx.Brain': 'modx', 'com.example.modx.Poster': 'modx'}, 'mixins': {}, 'overwrites': {},
+		   'key': [['modx.jar', 1]]}
+	args = types.SimpleNamespace(recording=os.path.join(tmp, 'test.jfr'), include_startup=False, skip=0, last=0,
+								 mods=tmp, slow_tick=100.0, stacks=[], log=log, md_out=os.path.join(tmp, 't2.md'))
+	at = pr.Attributor(idx, {})
+	keep = {}
+	data = pr.analyze(parsed, idx, {}, args, at, keep)
+	md = report_md.render(parsed, data, at, keep['stacks'], keep['events'], args)
+	with open(args.md_out, 'w') as fh:
+		fh.write(md)
+	rt = md.split('## Random ticks and weather')[1].split('\n## ')[0]
+	check('Normal level:' in rt and '| minecraft:overworld | block | modx:fast_crop |' in rt and 'self ms/tick' in rt
+		  and rt.index('modx:fast_crop') < rt.index('minecraft:grass_block'),
+		  'random ticks: per-id table at the normal level')
+	check('Random tick loop in all:' in rt and '| minecraft:overworld | 1' in rt, 'weather table with the random tick loop')
+	check('Deep level (' in md and 'failed placement or spawn rules' in md, 'spawn attempts at the deep level')
+	check('| eugene:tick | 3 | execute as @e' in md, 'function lines at the deep level')
+	check('deep cost | 0.42%' in md, 'deep cost in the run conditions')
+	check('12 / 8 (recorded)' in md and '2400 ns per clock read pair' in md and 'listeners 1/64' in md,
+		  'render and simulation distance, timer cost and strides from RunConditions')
+	check('measured on 10.0% of the calls' in rt and ', 10% timed' in md, 'a timing stride is stated with the rows')
+	causes = md.split('## Top causes: server tick')[1].split('\n## ')[0]
+	check('| random tick | modx | modx:fast_crop |' in causes and 'measured (self)' in causes, 'random tick id in the top causes')
+	check('10 64 -3' in md, 'slow neighbor update by place')
+	check('Poster#fire' in md, 'slow listener: who posted the event')
+	check('deep level off' not in md.split('## Spawning')[1].split('\n## ')[0], 'no deep-off note inside a deep window')
+	sched = md.split('## Scheduled ticks and neighbor updates')[1].split('\n## ')[0]
+	check('minecraft:observer' in sched and 'hook not applied or never ran' in sched and '`ScheduledTickStats`' in sched,
+		  'present and missing events side by side')
 
 
 JAVA_SRC = 'public class Spin { public static void main(String[] a) throws Exception { long x = 0; ' \
@@ -187,6 +271,7 @@ def main():
 	tmp = tempfile.mkdtemp(prefix='perf_tests_')
 	try:
 		test_report(tmp)
+		test_report_t2(tmp)
 		test_parse(tmp)
 	finally:
 		shutil.rmtree(tmp, ignore_errors=True)

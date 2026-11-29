@@ -6,6 +6,7 @@
 #   tools/perf/sp.sh dump [10m] [tag]    save the recording (optionally only the last 10m) and build the report
 #   tools/perf/sp.sh report [file.jfr]   rebuild a report (default: newest perf/recordings/sp-*.jfr)
 #   tools/perf/sp.sh stop                stop recording
+#   tools/perf/sp.sh deep [60] | off     deep level of the pack's tick hooks for N seconds (perf.md 3.8); dump after it
 # Reports: perf/reports/<name>.md (feature_writeup/perf.md 3.7) and .html. Only PIDs are ever printed or read: a
 # client's java command line holds its login token.
 cd "$(dirname "$0")/../.." || exit 1
@@ -133,8 +134,24 @@ case "$CMD" in
     stop)
         jc JFR.stop name=ce
         ;;
+    deep)
+        # A second recording that only enables the deep-level pack events; JFR records the union of the running
+        # recordings' settings, so the main recording's dump holds them for the window (feature_writeup/perf.md 3.8).
+        if [ "$1" = off ]; then
+            jc JFR.stop name=ce-deep
+            exit
+        fi
+        SECS=${1:-60}
+        if ! jc JFR.check name=ce 2>/dev/null | grep -q 'name=ce'; then
+            echo "Not recording yet: run tools/perf/sp.sh start (or wait) first, so the deep window lands in a dump."
+            exit 1
+        fi
+        jc JFR.stop name=ce-deep > /dev/null 2>&1
+        jc JFR.start name=ce-deep settings="$DIR/server/perf/ce-deep.jfc" duration="${SECS}s" > /dev/null &&
+            echo "Deep level on for ${SECS} s (the hooks switch within a second). Then: tools/perf/sp.sh dump"
+        ;;
     *)
-        sed -n '2,10p' "$0"
+        sed -n '2,11p' "$0"
         exit 1
         ;;
 esac

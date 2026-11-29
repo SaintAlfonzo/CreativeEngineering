@@ -41,3 +41,5 @@ The user asked for a measurable, analytical view of which mods slow the server (
 - WorldEdit on Forge ignores console `//` commands (players only): test through its API (`tools/worldedit_probe/we_probe.js`; Rhino needs named overloads like `ForgeAdapter['adapt(net.minecraft.server.level.ServerLevel)']`).
 - Piping a reboot script that starts the server into `| tail` hangs the shell (the JVM inherits the pipe): redirect to a file.
 - Idle MSPT depends on world age (mob population): compare fresh worlds at the same Done + N.
+- `System.nanoTime()` costs about 1.2 us on the dev machine (clock source HPET, 2026-11-29): a timed hook pair is ~2.4 us, so per-call timing of anything that runs thousands of times a tick skews the tick. The T2 hooks time a stride (perf.md 3.8); the 3.6 entity and block entity hooks still time every tick. Check `/sys/devices/system/clocksource/clocksource0/current_clocksource` before reading hook overhead numbers.
+- JFR records the union of the running recordings' settings: a second recording that enables extra events (`ce-deep`) puts them into the main recording's dumps too (checked headless 2026-11-29).

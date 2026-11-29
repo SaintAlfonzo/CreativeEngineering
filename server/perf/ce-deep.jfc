@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Deep level of the pack's server tick hooks (feature_writeup/perf.md 3.8), recorded as a second recording "ce-deep" next
+  to the main one for a set window: tools/perf/sp.sh deep [seconds] on a client, /cdevperf deep <seconds> in game, or
+    jcmd <pid> JFR.start name=ce-deep settings=server/perf/ce-deep.jfc duration=60s
+  on a server. JFR records the union of the running recordings' settings, so the main recording's dumps hold these
+  events for the window. Nothing else is enabled here.
+-->
+<configuration version="2.0" label="CreativeEngineering deep level" description="Deep-level pack hooks only" provider="CreativeEngineering">
+    <event name="creativecommon.RandomTickSlow"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.SpawnAttempt"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.FunctionLine"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.ScheduledTickSlow"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.ListenerSlow"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting><setting name="stackTrace">true</setting></event>
+    <event name="creativecommon.GoalStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.PathSlow"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+</configuration>

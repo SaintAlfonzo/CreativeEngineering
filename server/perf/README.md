@@ -17,7 +17,12 @@ When it lags, save the last minutes to a file and turn that file into a per-mod 
 `ce-server.jfc` lists what is recorded: CPU stack samples every 10 ms, allocation samples, GC, lock waits
 over 20 ms, Minecraft's own tick-time and chunk-generation events, and the pack's own `creativecommon.*`
 events: every tick, each dimension's tick, chunk waits, KubeJS handlers by script and line, entity and block
-entity time by type. Its header comment has the details.
+entity time by type, and the server tick hooks (random ticks, weather, spawning, functions, command blocks,
+scheduled ticks, neighbor updates, event listeners, pathfinding). Its header comment has the details.
+
+**Deep level.** More detail (slow-call positions, spawn failure reasons, function lines, AI goals, slow listener
+stacks) for a set window: `jcmd <pid> JFR.start name=ce-deep settings=perf/ce-deep.jfc duration=60s`, then dump
+as usual after the window. Its estimated cost is written into the report.
 
 **Cost.** A/B-tested 2026-09-28 on a scratch copy of this server: boot took 51.2 s and a 2601-chunk Chunky
 pregen took 1:34 both with and without the recording. The difference was smaller than the run-to-run noise.

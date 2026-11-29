@@ -22,19 +22,19 @@ import time
 import perf_report as pr
 
 # key, title, plan row, normal-level events, deep-level events. Names without the 'creativecommon.' prefix.
-# T2 to T5 events are the planned names; the row that builds the hooks keeps them or renames them here.
+# T2's events are built (perf.md 3.8); T3 to T5 are the planned names, the row that builds the hooks keeps or renames them.
 SCOPES = [
 	('entities', 'Entities', 'built', ['EntityTypeTicks', 'SlowEntityTick'], []),
 	('block_entities', 'Block entities', 'built', ['BlockEntityTypeTicks', 'SlowBlockEntityTick'], []),
 	('kubejs', 'KubeJS handlers', 'built', ['KubeJSHandlerStats', 'KubeJSHandler'], []),
 	('chunk_waits', 'Chunk waits', 'built', ['ChunkWaitStats', 'ChunkWait'], []),
-	('random_ticks', 'Random ticks and weather', 'T2', ['RandomTickStats', 'WeatherStats'], ['RandomTickSlow']),
-	('spawning', 'Spawning', 'T2', ['SpawnStats'], ['SpawnAttempt']),
-	('functions', 'Datapack functions and command blocks', 'T2', ['FunctionStats', 'CommandBlockStats'], ['FunctionLine']),
-	('scheduled', 'Scheduled ticks and neighbor updates', 'T2', ['ScheduledTickStats', 'NeighborUpdateStats'],
+	('random_ticks', 'Random ticks and weather', 'built', ['RandomTickStats', 'WeatherStats'], ['RandomTickSlow']),
+	('spawning', 'Spawning', 'built', ['SpawnStats'], ['SpawnAttempt']),
+	('functions', 'Datapack functions and command blocks', 'built', ['FunctionStats', 'CommandBlockStats'], ['FunctionLine']),
+	('scheduled', 'Scheduled ticks and neighbor updates', 'built', ['ScheduledTickStats', 'NeighborUpdateStats'],
 	 ['ScheduledTickSlow']),
-	('listeners', 'Event listeners', 'T2', ['ListenerStats'], ['ListenerSlow']),
-	('ai', 'Entity AI and pathfinding', 'T2', ['PathfindStats'], ['GoalStats', 'PathSlow']),
+	('listeners', 'Event listeners', 'built', ['ListenerStats'], ['ListenerSlow']),
+	('ai', 'Entity AI and pathfinding', 'built', ['PathfindStats'], ['GoalStats', 'PathSlow']),
 	('worldgen', 'World generation', 'T3', ['ChunkStatusStats', 'FeatureStats', 'CarverStats', 'StructureStats',
 										 'SurfaceStats', 'BiomeLookupStats'], ['DensityFunctionStats', 'NoiseRouterStats']),
 	('lighting', 'Lighting', 'T3', ['LightStats'], ['LightCause']),
@@ -146,11 +146,19 @@ class Ctx:
 		return self.win('creativecommon.' + name)
 
 	def deep_windows(self):
-		out = []
+		"""Deep windows: closed ones ('deep', t = start, until = end), plus an open one ('deep-start', until = planned
+		end) that no closed window covers (the recording was dumped while it ran)."""
+		out, opened = [], []
 		for e in self.by.get('creativecommon.' + LEVEL_EVENT, []):
-			if (e.get('level') or '') == 'deep':
+			lv = e.get('level') or ''
+			if lv == 'deep':
 				out.append((e['t'], e.get('until') or e['t']))
-		return out
+			elif lv == 'deep-start':
+				opened.append((e['t'], e.get('until') or self.hi))
+		for a, b in opened:
+			if not any(x - 2000 <= a <= y for x, y in out):
+				out.append((a, b))
+		return sorted(out)
 
 	def missing_reason(self, name, deep=False):
 		"""Why a pack event has no data in the window, or None when it has some."""
@@ -191,8 +199,9 @@ def conditions(c):
 		deep = c.deep_windows()
 		rows.append(['level', 'normal, deep for %s' % ', '.join('%s to %s' % (clock(a)[11:], clock(b)[11:]) for a, b in deep)
 					 if deep else 'normal'])
-		cost = [e.get('deepCostPct') for e in lv if e.get('deepCostPct') is not None]
-		rows.append(['deep cost', '%.1f%% (measured by the pack)' % cost[-1] if cost else 'not measured'])
+		cost = [e.get('deepCostPct') for e in lv if (e.get('level') == 'deep' and e.get('deepCostPct') is not None)]
+		rows.append(['deep cost', '%.2f%% of server tick time (estimated by the pack: deep timer calls x nanoTime cost)' % max(cost)
+					 if cost else 'not measured' + (' (no deep window closed inside the recording)' if deep else '')])
 	else:
 		rows.append(['level', 'normal only (no level events: Creative Common before T2)' if c.has_pack else 'no pack hooks'])
 	side = sidecar(c)
@@ -200,6 +209,9 @@ def conditions(c):
 	if ce:
 		e = ce[-1]
 		rows.append(['render / simulation distance', '%s / %s (recorded)' % (e.get('renderDistance'), e.get('simulationDistance'))])
+		if e.get('timerPairNanos'):
+			rows.append(['hook timer', '%.0f ns per clock read pair (System.nanoTime); last strides: %s' % (
+				e['timerPairNanos'], e.get('strides') or '-')])
 	elif side.get('start', {}).get('renderDistance'):
 		s = side['start']
 		rows.append(['render / simulation distance', '%s / %s (options.txt at recording start)' % (
@@ -325,6 +337,7 @@ def cause_rows(c, cells, cell_loc, n_srv):
 		rows.append({'scope': 'chunk waits', 'mod': cw['who'][0]['mod'] if cw.get('who') else '-', 'feature': 'waiting for chunks',
 					 'loc': cw['who'][0]['site'] if cw.get('who') else '', 'ms': cw['waited_ms'] / nt,
 					 'share': '%.1f%%' % (cw['pct'] or 0), 'how': 'measured'})
+	rows += t2_cause_rows(c)
 	gc = c.win('jdk.GarbageCollection')
 	if gc and c.n_ticks:
 		pause = sum(e.get('sumOfPauses') or 0 for e in gc)
@@ -512,12 +525,175 @@ def render_chunk_waits(c):
 	return '\n'.join(out)
 
 
+# T2 events (perf.md 3.8): per event the fields to group by and a caption. Totals add 'time' (and 'self', time without
+# the timed hooks nested inside), counts add up, 'longest' is the maximum. Slow-call events list places.
+T2_TOTALS = {
+	'RandomTickStats': (['dimension', 'kind', 'id'], 'Random ticks per block or fluid and dimension (after the idle random tick rules)'),
+	'WeatherStats': (['dimension'], 'Chunk ticks per dimension: weather (thunder, ice and snow, precipitation) and the random tick loop'),
+	'SpawnStats': (['dimension', 'category'], 'Spawning per dimension and mob category (attempts: a position with a player in range)'),
+	'SpawnAttempt': (['category', 'entityType', 'result'], 'Spawn attempts by entity type and result'),
+	'FunctionStats': (['function'], 'Datapack functions (outermost call; nested functions are inside)'),
+	'CommandBlockStats': (['dimension', 'position', 'command'], 'Command blocks by position'),
+	'FunctionLine': (['function', 'entry', 'command'], 'Function lines (time of the line alone)'),
+	'ScheduledTickStats': (['dimension', 'kind', 'id'], 'Scheduled block and fluid ticks'),
+	'NeighborUpdateStats': (['dimension', 'id'], 'Neighbor updates by receiving block'),
+	'ListenerStats': (['event', 'listener', 'mod'], 'Forge event listeners (server thread)'),
+	'PathfindStats': (['entityType'], 'Path searches per entity type'),
+	'GoalStats': (['entityType', 'goal', 'phase'], 'AI goals: canUse checks and goal ticks'),
+}
+T2_SLOW = {
+	'RandomTickSlow': (['dimension', 'kind', 'id'], 'tickTime', 'Slow random ticks (over 0.5 ms), by place'),
+	'ScheduledTickSlow': (['dimension', 'kind', 'id'], 'tickTime', 'Slow scheduled ticks and neighbor updates (over 0.5 ms), by place'),
+	'PathSlow': (['dimension', 'entityType', 'found'], 'searchTime', 'Slow path searches (over 2 ms), by place'),
+	'ListenerSlow': (['event', 'listener', 'mod'], 'callTime', 'Slow listener calls (over 2 ms, any thread), with who posted the event'),
+}
+T2_SKIP_SUM = ('entry', 'x', 'y', 'z')
+
+
+def t2_totals(c, name, limit=20):
+	ev = c.pack(name)
+	if not ev:
+		return ''
+	keys, caption = T2_TOTALS[name]
+	nums = [k for k, v in ev[0].items() if k not in keys and k not in ('type', 't', 'dur', 'eventThread', 'stack')
+			and isinstance(v, (int, float)) and not isinstance(v, bool)]
+	agg = collections.defaultdict(lambda: collections.defaultdict(float))
+	for e in ev:
+		a = agg[tuple(e.get(k) for k in keys)]
+		for k in nums:
+			v = e.get(k) or 0
+			a[k] = max(a[k], v) if k.startswith('longest') else a[k] + v
+	sort = 'self' if 'self' in nums else 'time' if 'time' in nums else 'count'
+	tick_ms = c.mean_tick * c.n_ticks if c.n_ticks else 0
+	order = [k for k in ('calls', 'chunks', 'timed', 'attempts', 'spawns', 'commands', 'noPath', 'count') if k in nums]
+	timed = 'time' in nums
+	head = keys + order + (['ms/tick', 'self ms/tick' if 'self' in nums else None, 'mean us', 'longest ms', 'share of tick']
+						   if timed else [])
+	head = [h for h in head if h]
+	rows = []
+	for k, a in sorted(agg.items(), key=lambda kv: -kv[1][sort])[:limit]:
+		r = [str(x) for x in k] + [f(a[o], 0) for o in order]
+		if timed:
+			n = a.get('calls') or a.get('chunks') or 0
+			r += [f(a['time'] / (c.n_ticks or 1), 3)] + ([f(a['self'] / (c.n_ticks or 1), 3)] if 'self' in nums else [])
+			r += [f(1000 * a['time'] / n, 1) if n else '-', f(a.get('longest', 0), 2),
+				  '%.2f%%' % (100 * a['time'] / tick_ms) if tick_ms else '-']
+		rows.append(r)
+	extra = ''
+	if name == 'WeatherStats':
+		loop = sum(a.get('randomTickLoop', 0) for a in agg.values())
+		extra = '\nRandom tick loop in all: %.3f ms per tick (the random ticks above plus picking positions).\n' % (loop / (c.n_ticks or 1))
+	more = ' (top %d of %d)' % (limit, len(agg)) if len(agg) > limit else ''
+	how = 'measured'
+	if 'timed' in nums:
+		calls = sum(a.get('calls') or a.get('chunks') or 0 for a in agg.values())
+		timed = sum(a.get('timed', 0) for a in agg.values())
+		if calls and timed < calls:
+			how = 'measured on %.1f%% of the calls (a timing stride; times scaled to all calls)' % (100.0 * timed / calls)
+	return '**%s**%s (%s, `%s`)\n\n' % (caption, more, how, name) + table(head, rows) + extra
+
+
+def t2_slow(c, name, limit=12):
+	ev = c.pack(name)
+	if not ev:
+		return ''
+	keys, tf, caption = T2_SLOW[name]
+	agg = collections.OrderedDict()
+	for e in ev:
+		if name == 'ListenerSlow':
+			place = poster(c, e)
+		else:
+			place = '%s %s %s' % (e.get('x'), e.get('y'), e.get('z'))
+		k = tuple(str(e.get(x)) for x in keys) + (place,)
+		a = agg.setdefault(k, [0, 0.0, 0.0, e['t'], e['t']])
+		v = e.get(tf) or 0
+		a[0] += 1
+		a[1] += v
+		a[2] = max(a[2], v)
+		a[4] = e['t']
+	rows = [list(k) + [a[0], f(a[1], 1), f(a[2], 2), f((a[3] - c.lo) / 1000, 0), f((a[4] - c.lo) / 1000, 0)]
+			for k, a in sorted(agg.items(), key=lambda kv: -kv[1][1])[:limit]]
+	return '**%s** (deep, %d calls, `%s`)\n\n' % (caption, len(ev), name) + table(
+		keys + ['posted from' if name == 'ListenerSlow' else 'position', 'count', 'ms', 'longest ms', 'first s', 'last s'], rows)
+
+
+def poster(c, e):
+	"""The first frame below the event bus in a ListenerSlow stack: who posted the event."""
+	frames, _ = (c.stacks or {}).get(e.get('stack', -1), ([], False))
+	for fr in frames:
+		if 'PerfListeners' in fr or 'net.minecraftforge.eventbus.' in fr:
+			continue
+		return short(c.at.pretty(fr), 70) if c.at else short(fr, 70)
+	return '?'
+
+
+def render_t2(c, key):
+	_, _, _, normal, deep = next(s for s in SCOPES if s[0] == key)
+	out = []
+	body = [t2_totals(c, n) if n in T2_TOTALS else t2_slow(c, n) if n in T2_SLOW else generic(c, n) for n in normal]
+	body = [b for b in body if b]
+	if body:
+		out.append('Normal level:\n')
+		out += [b + '\n' for b in body]
+	dbody = [t2_totals(c, n) if n in T2_TOTALS else t2_slow(c, n) if n in T2_SLOW else generic(c, n) for n in deep]
+	dbody = [b for b in dbody if b]
+	if dbody:
+		win = c.deep_windows()
+		out.append('Deep level (%s):\n' % (', '.join('%s to %s' % (clock(a)[11:], clock(b)[11:]) for a, b in win)
+											  if win else 'events present, no window mark'))
+		out += [b + '\n' for b in dbody]
+	return '\n'.join(out)
+
+
+def t2_cause_rows(c):
+	"""Measured T2 rows for the top causes: the biggest ids per hook, by self time where there is one."""
+	rows = []
+	nt = c.n_ticks or 1
+	tick_ms = c.mean_tick * c.n_ticks if c.n_ticks else 0
+	for name, scope, fields in (('RandomTickStats', 'random tick', ('id', 'dimension')),
+								('WeatherStats', 'weather', ('dimension',)),
+								('SpawnStats', 'spawning', ('category', 'dimension')),
+								('FunctionStats', 'function', ('function',)),
+								('CommandBlockStats', 'command block', ('position', 'dimension')),
+								('ScheduledTickStats', 'scheduled tick', ('id', 'dimension')),
+								('NeighborUpdateStats', 'neighbor update', ('id', 'dimension')),
+								('ListenerStats', 'event listener', ('listener', 'event')),
+								('PathfindStats', 'pathfinding', ('entityType',))):
+		agg = collections.defaultdict(lambda: [0.0, 0.0, 0.0, 0, 0])
+		for e in c.pack(name):
+			a = agg[tuple(e.get(k) for k in fields)]
+			a[0] += e.get('self', e.get('time')) or 0
+			a[1] += e.get('time') or 0
+			a[2] = max(a[2], e.get('longest') or 0)
+			n = e.get('calls') or e.get('chunks') or 0
+			a[3] += n
+			a[4] += e.get('timed', n) or 0
+		for k, a in sorted(agg.items(), key=lambda kv: -kv[1][0])[:5]:
+			feat = str(k[0])
+			mod = ''
+			if name in ('RandomTickStats', 'FunctionStats', 'ScheduledTickStats', 'NeighborUpdateStats', 'PathfindStats') and ':' in feat:
+				mod = feat.split(':')[0]
+			elif name == 'ListenerStats':
+				mod = next((e.get('mod') for e in c.pack(name) if e.get('listener') == k[0]), '') or ''
+			unit = 'chunks' if name == 'WeatherStats' else 'calls'
+			rows.append({'scope': scope, 'mod': mod or '-', 'feature': feat,
+						 'loc': '; '.join([', '.join(str(x) for x in k[1:])] if len(k) > 1 else [])
+						 + ('; ' if len(k) > 1 else '') + '%d %s, longest %.1f ms' % (a[3], unit, a[2]),
+						 'ms': a[0] / nt, 'share': '%.1f%%' % (100 * a[0] / tick_ms) if tick_ms else '-',
+						 'how': ('measured (self)' if name not in ('WeatherStats', 'SpawnStats', 'FunctionStats',
+																  'CommandBlockStats', 'ListenerStats', 'PathfindStats')
+								 else 'measured') + (', %.0f%% timed' % (100.0 * a[4] / a[3]) if a[3] and a[4] < a[3] else '')})
+	return rows
+
+
 RENDERERS = {
 	'entities': lambda c: render_entities(c, 'entities'),
 	'block_entities': lambda c: render_entities(c, 'block_entities'),
 	'kubejs': render_kubejs,
 	'chunk_waits': render_chunk_waits,
 }
+for _k in ('random_ticks', 'spawning', 'functions', 'scheduled', 'listeners', 'ai'):
+	RENDERERS[_k] = (lambda k: lambda c: render_t2(c, k))(_k)
 
 
 def sampled_phase_block(c, phases):

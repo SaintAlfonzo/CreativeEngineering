@@ -354,3 +354,70 @@ count Found no elements matching SleepingX >= 2
 @pass Every tooltip has the same lines in the same order and colors ("Sapling" etc. dark green, "Placeable" lines gray, Display Delight's own placement lines absent); the three JEI searches give the same counts and first pages; Sticky It's note and eraser and Labels' label are absent from the creative tabs and search; the food lines match; `Building ingredient filter took` and `Starting JEI took` in `latest.log` noted for both passes; no client log error naming AllItemTooltips or PatternMemo
 @fails Plantable line missing or doubled: the KubeJS hook did not apply or the old script still runs; a donor item shows in creative: DonorItems resolved before registration
 @draft needs a client with the held builds; the next runner writes the steps (shots of the six tooltips and the three searches per pass)
+
+@@section 5
+@@title Server tick hooks, normal and deep level, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) 3b T2, [perf.md](../perf.md) 3.8, TODO `performance-and-server #15`)
+@@date 2026-11-29
+@@jars creativecommon creativedevtools
+@@sources development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/perf/PerfCommand.java server/perf/ce-server.jfc server/perf/ce-deep.jfc tools/perf/report_md.py
+@@text
+@@text Needs the held Creative Common build with the T2 hooks (`jar_archive/perf_hold/`, owner R12) and a Creative Devtools
+@@text build with `/cdevperf deep`. Grep `latest.log` for mixin warnings naming `PerfMixin` (RandomTickPerfMixin,
+@@text ServerLevelT2PerfMixin, NaturalSpawnerPerfMixin, ...) and for `[perf] event listener timing off` first.
+@@text
+@@table
+## SQ-PF-14 | Server tick hooks at the normal level, in the recording and the Markdown report
+@group A
+@commands A bot in a forceloaded area with a wheat plot, an observer clock, a repeating command block and three zombies chasing the bot, at night; 90 s; `/cdevperf status`; `/cdevperf dump t2`; `perf_report.py` on it (PF-27)
+@pass status: the hooks line names none of random tick, chunk tick (weather), natural spawning, scheduled ticks, neighbor updates, pathfinding, command blocks, event listeners; "event listeners: wrapped N listeners" with N over 100; the `.md` report: Random ticks and weather shows "Normal level" with `minecraft:grass_block` and `minecraft:wheat` rows and the chunk ticks table, Scheduled ticks and neighbor updates has `minecraft:observer`, Spawning has rows per category (monster), Entity AI and pathfinding has `minecraft:zombie`, Event listeners has listener rows with modules, Datapack functions and command blocks has the command block at 10 -60 10; Run conditions has a "hook timer" line; no "Measured data missing" for those events except the deep ones
+@fails a hook in "not run yet": its mixin did not apply (latest.log mixin warning) or nothing of that kind ran; "event listeners: not wrapped": the event bus internals differ from eventbus 6.0.3 (perf.md 3.8)
+@draft the runner checks the qrun steps on the first run (flat world heights, the bot following, command block output)
+bootreject Mixin apply failed.*(?i:perf)
+> forceload add 0 0 15 15
+> time set midnight
+> pbot spawn pf14 8 -60 8 minecraft:overworld survival
+> setblock 2 -61 2 minecraft:farmland
+> setblock 3 -61 2 minecraft:water
+> setblock 2 -60 2 minecraft:wheat
+> setblock 6 -60 6 minecraft:observer[facing=east]
+> setblock 7 -60 6 minecraft:observer[facing=west]
+> setblock 10 -60 10 minecraft:repeating_command_block[facing=up]{Command:"time query gametime",auto:1b}
+> summon minecraft:zombie 14 -60 14 {PersistenceRequired:1b,Tags:["pf14"]}
+> summon minecraft:zombie 14 -60 2 {PersistenceRequired:1b,Tags:["pf14"]}
+> summon minecraft:zombie 2 -60 14 {PersistenceRequired:1b,Tags:["pf14"]}
+sleep 90
+> cdevperf status
+expect recording '
+expect event listeners: wrapped [1-9]\d* listeners
+> cdevperf dump t2
+waitlog \[cdevperf\] recording saved to 300
+capture PFT2 recording saved to (\S+)
+shell python3 -I $INST/tools/perf/perf_report.py {PFT2} > ../pf14_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf14_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## Run conditions/,/^## Top causes: loading/p;/^## Random ticks and weather/,/^## World generation/p' "$r"
+look rows/SQ-PF-14.shell.txt: the Normal level tables named in the pass column, ids and dimensions filled in, timed share stated when a stride applied; the hooks line of the status output
+## SQ-PF-15 | Deep window: `/cdevperf deep 60` and the deep sections of the report
+@group A
+@commands After SQ-PF-14 (same area, bot and zombies): `/cdevperf deep 60`, status after 5 s and after 70 s, `/cdevperf dump t2deep`, `perf_report.py` on it (PF-28)
+@pass The command says "deep level on for 60 s; the deep events go into the running recording's dumps"; status says "level: deep" during the window and "level: normal" after it; the `.md` Run conditions show "normal, deep for <start> to <end>" and a "deep cost" percentage; Spawning has a "Deep level" table of spawn attempts by entity type and result; Entity AI and pathfinding has AI goal rows for `minecraft:zombie` (canUse and tick); the T2 sections no longer say "deep level off" for their deep events (a slow-call table may be empty when nothing passed its threshold)
+@fails "deep level off" with a window shown: the deep events did not land in the main recording (JFR union of settings), so the `ce-deep` recording would need its own dump; no window at all: the PerfLevel marks were not written (PerfT2.second never saw the flags)
+@draft the runner checks the qrun steps on the first run
+> cdevperf deep 60
+expect deep level on for 60 s
+sleep 5
+> cdevperf status
+expect level: deep
+sleep 70
+> cdevperf status
+expect level: normal
+> cdevperf dump t2deep
+waitlog \[cdevperf\] recording saved to 300
+capture PFT2D recording saved to (\S+)
+> kill @e[tag=pf14]
+> pbot remove pf14
+shell python3 -I $INST/tools/perf/perf_report.py {PFT2D} > ../pf15_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf15_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## Run conditions/,/^## Top causes: server tick/p;/^## Random ticks and weather/,/^## World generation/p' "$r"
+look rows/SQ-PF-15.shell.txt: the deep window and cost in Run conditions, the Deep level tables named in the pass column
+## SQ-PF-16 | Normal-level cost of the server tick hooks (A/B)
+@group B
+@commands Same seed and bot load as SQ-PF-04, 5 minutes each: once with `ce-server.jfc` as is, once with the eleven T2 normal events (RandomTickStats to RunConditions) set to `enabled=false`; compare the mean of `creativecommon.ServerTick` and the report's "hook timer" line (PF-29)
+@pass The two means differ by less than the run-to-run noise of two runs with the same settings; the hook timer line names the clock cost and the strides
+@fails Depends on: SQ-PF-14
+@draft two boots with a jfc edit between them and a third for the noise, timed from the recordings; a runner script, not one batch (like SQ-PF-04)

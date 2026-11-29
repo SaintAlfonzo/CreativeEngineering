@@ -345,6 +345,85 @@ Tests:
 - [ ] **PF-24 `sp.sh wait` live:** recording from attach to exit, sidecar written twice, both reports built, the
   Loading section covers the stages after the attach (CQ-PF-03).
 
+### 3.8 Server tick hooks, normal and deep level (2026-11-29, T2 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #15`)
+
+Measured times for the parts of the server tick that 3.6 only saw in CPU samples. Code in Creative Common
+`perf/` (`PerfTickEvents` the events, `PerfT2` switching, levels and the per-second flush, `PerfTimer` nested timers,
+`PerfStat` the per-second tables, `PerfTicks`, `PerfSpawns`, `PerfFunctions`, `PerfAi`, `PerfListeners`) and ten mixins
+(`*PerfMixin`, all `require = 0`). The Markdown report (3.7) shows each scope as "Normal level" and "Deep level" tables
+per id, and the biggest ids join the top causes (by self time where the hook has one).
+
+| Scope | Hook (SRG) | Normal level (per second) | Deep level adds |
+|---|---|---|---|
+| Random ticks | `BlockStateBase#randomTick` (m_222972_), `FluidState#randomTick` (m_230562_) | `RandomTickStats`: calls, time, self, longest per block or fluid and dimension | `RandomTickSlow`: ticks over 0.5 ms with the position |
+| Chunk ticks, weather | `ServerLevel#tickChunk` (m_8714_), split at the profiler's `tickBlocks` mark | `WeatherStats`: chunks, time in thunder, ice and snow, precipitation; time in the random tick loop, per dimension | (per block changed: deferred) |
+| Spawning | `NaturalSpawner#spawnCategoryForChunk` (m_47045_) and the checks inside `spawnCategoryForPosition`; `ServerLevel#tickCustomSpawners` (m_8799_) around each `CustomSpawner#tick` | `SpawnStats`: chunks, attempts (a position with a player in range), spawns, time per dimension and category; custom spawners as `custom: <class>` | `SpawnAttempt`: per entity type the result (too close or not loaded, no spawn entry, failed placement or spawn rules, failed the mob's position check, spawned, passed the rules then capped, too dense or denied by Forge) |
+| Datapack functions, command blocks | `ServerFunctionManager#execute` (m_179960_), `BaseCommandBlock#performCommand` (m_45414_) | `FunctionStats`: calls, commands, time per outermost function (nested calls are inside it); `CommandBlockStats` per position and command | `FunctionLine`: per command line (entry number, comments left out) of `QueuedCommand#execute` (m_179985_), the line's own time |
+| Scheduled ticks, neighbor updates | `ServerLevel#tickBlock` (m_184112_) / `tickFluid` (m_184076_), `BlockStateBase#neighborChanged` (m_60690_) | `ScheduledTickStats`, `NeighborUpdateStats`: per id and dimension, with self time | `ScheduledTickSlow`: calls over 0.5 ms with the position |
+| Event listeners | Forge's main event bus, wrapped after load (spike below) | `ListenerStats`: calls, time per event class, listener (`class#method`, or `class (lambda)`) and module, server thread | `ListenerSlow`: calls over 2 ms on any thread, with the stack (the report names who posted the event) |
+| AI and pathfinding | `PathFinder#findPath` (m_77427_) | `PathfindStats`: searches, searches without a path, time per entity type | `GoalStats`: `WrappedGoal#canUse` (m_8036_) and `#tick` (m_8037_) per entity type and goal class; `PathSlow`: searches over 2 ms with the position |
+
+- **Levels.** Normal events are on in `ce-server.jfc`; deep events are `@Enabled(false)` and off there too. The deep
+  level is a second recording `ce-deep` that enables only them, for a window: `/cdevperf deep <seconds>` (and
+  `/cdevperf deep off`; Creative Devtools), `tools/perf/sp.sh deep [60] | off` on a client, or on a server `jcmd <pid>
+  JFR.start name=ce-deep settings=perf/ce-deep.jfc duration=60s`. JFR records the union of the running recordings'
+  settings, so a dump of the main recording holds the deep events of the window (checked headless). With no other
+  recording running, `/cdevperf deep` writes its own `perf/recordings/deep-<time>.jfr`. The hooks read which events
+  are enabled once a second, as in 3.6. `/cdevperf status` shows the level, the listener wrapping and the T2 hooks
+  that never ran.
+- **PerfLevel and RunConditions events** (the ones T1 reads): `PerfLevel` `normal` when a recording is first seen,
+  `deep-start` when a window opens (`until` = its planned end), `deep` when it closes (start time = window start,
+  `until` = end, `deepCostPct`). `RunConditions` once a minute: view and simulation distance, players, dedicated,
+  `timerPairNanos`, `strides`. The report's Run conditions show the deep windows, their cost and the hook timer line.
+- **Self time.** Hooks that nest (a neighbor update inside a scheduled or random tick, a function inside a command
+  block) share one timer stack (`PerfTimer`): `time` is the total, `self` leaves out timed hooks inside it. Starts and
+  ends pair by key identity, so a start whose end never ran (another mod canceled the method after our HEAD inject,
+  an exception) is dropped, and the stack is cleared at the end of every server tick.
+- **The clock is not free.** `System.nanoTime()` costs about 1.2 us on the dev machine (its clock source is HPET;
+  2026-11-29, `/sys/devices/system/clocksource/clocksource0/current_clocksource`), tens of nanoseconds with TSC.
+  Timing every random tick, neighbor update or listener call would then cost milliseconds per tick. Each
+  high-frequency hook kind (random ticks, chunk ticks, scheduled ticks, neighbor updates, spawning, listeners, goals)
+  spends at most 50 us of clock reads per tick: once a second its stride (time one call in 2^k) is set from the last
+  second's calls per tick and the clock cost measured at load. Every call is still counted; time and self are scaled
+  up to all calls; the events carry `timed`, and the report says "measured on N% of the calls" (or "N% timed" in the
+  top causes). A call inside an already timed hook is always timed, so self times stay exact. Path searches,
+  functions and command blocks are rare and always timed. The deep level times every call of its hooks; its cost
+  estimate (deep timer calls x clock pair cost / server tick time of the window) is in the report header.
+  The 3.6 entity and block entity hooks time every tick, so on this machine they cost about 2.4 us per entity tick:
+  a follow-up, not changed here.
+- **Overhead with recording off:** one static boolean per hook call (0.6 ns per random tick start and end pair,
+  headless). At the normal level on the HPET machine: about 165 ns per random tick at a 1/16 stride, headless; the
+  live A/B is SQ-PF-16.
+- **Random ticks after the idle rules.** `IdleRandomTickMixin` answers `isRandomlyTicking` first, so `tickChunk` never
+  calls `randomTick` for a state the idle rules stop: the hooks measure what is left. Random ticks a mod calls itself
+  (growth accelerators) count too.
+- **Event listener spike (done first):** the event bus loads before mixins, so no mixin can time it. Wrapping works
+  and is built: once a recording enables `ListenerStats` or `ListenerSlow`, `PerfListeners` replaces every listener
+  of Forge's main bus with a timing wrapper in both places the bus keeps it (`EventBus.listeners`, which `unregister`
+  reads, and each event's `ListenerListInst.priorities` under its write lock, then `forceRebuild`), so unregistering
+  still works; listeners added later are wrapped by the next scan (once a second when the bus's target count changed,
+  and every 30 s); `EventPriority` markers are left alone. Checked headless on eventbus 6.0.3 (the pack's version):
+  calls timed once each, unregister removes a wrapped listener, a late listener gets wrapped. If the bus internals
+  differ (another eventbus), nothing is wrapped, `/cdevperf status` says why, and the report keeps the sampled handler
+  table. Mod buses (FML lifecycle) are not wrapped. On a client the same bus carries client events: other threads are
+  timed only for the deep slow-call event (client frames are T4).
+- **Not built (deferred):** weather "per block changed" at the deep level (it needs the precipitation call's
+  arguments; the chunk tick split above stands); villager and piglin brain behaviors (CPU samples, `ai.behavior`
+  frames); spawn counts of custom spawners (their time only).
+
+Tests:
+
+- [x] **PF-26 Hooks headless:** `tools/test_perf_hooks.sh` (in `check_all.py`; `PerfHooksTest` on Creative Common's
+  build/classes after `Bootstrap.bootStrap()`, a real JFR recording): nested timers and self time, orphan starts,
+  tables and stride scaling, strides from the last second's calls, flags following the recording, `RandomTickStats`
+  and `NeighborUpdateStats` with ids, the deep level from a second recording landing in the main one with the
+  `PerfLevel` marks and cost, the Forge bus wrapping (eventbus 6.0.3), listener names, the cost with recording off
+  (2026-11-29). `tools/test_perf_report.sh` covers the report side (T2 tables, deep window and cost, top causes, slow
+  places, who posted a slow listener call).
+- [ ] **PF-27 Normal level live:** mixins apply, every T2 hook runs, the `.md` tables fill (SQ-PF-14).
+- [ ] **PF-28 Deep level live:** `/cdevperf deep 60`, the window and cost in the report, the deep tables (SQ-PF-15).
+- [ ] **PF-29 Normal-level cost A/B:** within run-to-run noise (SQ-PF-16).
+
 ## 4. Limits and decisions
 
 **Blind spots of sampling, and what patches them (3.6, Creative Common 1.1.03 on):**
@@ -399,6 +478,13 @@ Tests:
   [../tools/perf/log_timings.py](../tools/perf/log_timings.py) (startup and join times from any `logs/` folder)
 - Perf session (section 14): [../tools/perf/session/perf_session.sh](../tools/perf/session/perf_session.sh),
   [../tools/perf/session/collect.sh](../tools/perf/session/collect.sh), [../tools/perf/session/session_report.py](../tools/perf/session/session_report.py)
+- Server tick hooks (3.8): Creative Common `perf/` (`PerfTickEvents`, `PerfT2`, `PerfTimer`, `PerfStat`, `PerfTicks`,
+  `PerfSpawns`, `PerfFunctions`, `PerfAi`, `PerfListeners`) and the mixins `RandomTickPerfMixin`,
+  `FluidRandomTickPerfMixin`, `ServerLevelT2PerfMixin`, `NaturalSpawnerPerfMixin`, `FunctionPerfMixin`,
+  `FunctionLinePerfMixin`, `CommandBlockPerfMixin`, `PathFinderPerfMixin`, `WrappedGoalPerfMixin`,
+  `LevelEntityGoalScopePerfMixin`; [../server/perf/ce-deep.jfc](../server/perf/ce-deep.jfc); `/cdevperf deep` in
+  Creative Devtools `perf/PerfCommand`; tests [../tools/test_perf_hooks.sh](../tools/test_perf_hooks.sh)
+  ([../tools/perf_hooks_test/](../tools/perf_hooks_test/))
 - Untracked output: `perf/recordings/`, `perf/parsed/`, `perf/reports/`, `perf/incoming/`, `perf/.cache/`, `perf/sessions/`
 
 ## 6. Offline checks (done 2026-09-28, scratch server from `deploy/latest`, 338 jars)

@@ -137,6 +137,7 @@ public final class PerfEvents {
 		Map<String, Boolean> out = new LinkedHashMap<>();
 		int i = 0;
 		for (String label : CLASSES.keySet()) out.put(label, on(TYPES[i++]));
+		PerfT2.enabledEvents(out);
 		return out;
 	}
 
@@ -160,8 +161,14 @@ public final class PerfEvents {
 
 	// ── server and level ticks ──
 
+	/** The server thread (set at the end of the first server tick), for the hooks that count server-thread calls only. */
+	public static Thread serverThread() {
+		return serverThread;
+	}
+
 	public static ServerTick beginServerTick() {
 		seen(HOOK_SERVER_TICK);
+		PerfT2.tickStarted();
 		if (!serverTick) return null;
 		ServerTick e = new ServerTick();
 		e.begin();
@@ -179,12 +186,14 @@ public final class PerfEvents {
 		}
 		// a wait cut short by an exception never popped its start; none spans the end of a tick
 		waitDepth = 0;
+		PerfT2.tickEnded();
 		long now = System.nanoTime();
 		if (serverThread == null || now - lastFlush >= 1_000_000_000L) {
 			serverThread = Thread.currentThread();
 			lastFlush = now;
 			flush();
 			refresh();
+			PerfT2.second(server, serverTick || levelTick || chunkWaits || entityTicks || blockEntityTicks || kubejs);
 		}
 	}
 

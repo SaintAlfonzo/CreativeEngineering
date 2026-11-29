@@ -3,6 +3,9 @@ package com.SaintAlfonzo.creativedevtools.perf;
 import com.SaintAlfonzo.creativedevtools.CreativeDevtools;
 import com.SaintAlfonzo.creativeworldgen.perf.MobCapLevels;
 import com.SaintAlfonzo.creativecommon.perf.PerfEvents;
+import com.SaintAlfonzo.creativecommon.perf.PerfListeners;
+import com.SaintAlfonzo.creativecommon.perf.PerfT2;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.logging.LogUtils;
 import jdk.jfr.FlightRecorder;
@@ -33,6 +36,7 @@ import java.util.Map;
  * /cdevperf status: the running JFR recording, which of the pack's perf events it records, and which hooks
  * have run. /cdevperf dump [tag]: saves the recording to perf/recordings/ like server/perf/dump.sh, without
  * shell access to the server (feature_writeup/perf.md 3.6). /cdevperf mobcap: each dimension's mob cap level (perf.md 17).
+ * /cdevperf deep <seconds> | off: the deep level of the server tick hooks for a window (perf.md 3.8).
  */
 @Mod.EventBusSubscriber(modid = CreativeDevtools.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class PerfCommand {
@@ -49,6 +53,10 @@ public final class PerfCommand {
 				.executes(ctx -> status(ctx.getSource()))
 				.then(Commands.literal("status").executes(ctx -> status(ctx.getSource())))
 				.then(Commands.literal("mobcap").executes(ctx -> mobcap(ctx.getSource())))
+				.then(Commands.literal("deep")
+						.then(Commands.literal("off").executes(ctx -> deepOff(ctx.getSource())))
+						.then(Commands.argument("seconds", IntegerArgumentType.integer(1, 3600))
+								.executes(ctx -> deep(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "seconds")))))
 				.then(Commands.literal("dump")
 						.executes(ctx -> dump(ctx.getSource(), null))
 						.then(Commands.argument("tag", StringArgumentType.word())
@@ -111,9 +119,25 @@ public final class PerfCommand {
 		if (!PerfEvents.hookSeen(PerfEvents.HOOK_BLOCK_ENTITY)) missing.add("block entity tick");
 		if (!PerfEvents.hookSeen(PerfEvents.HOOK_KUBEJS)) missing.add("KubeJS handlers");
 		if (!PerfEvents.hookSeen(PerfEvents.HOOK_CHUNK_WAIT)) missing.add("chunk wait (none yet, or not hooked)");
+		missing.addAll(PerfT2.hooksNotRun());
 		say(source, "hooks: " + (missing.isEmpty() ? "all have run" : "not run yet: " + String.join(", ", missing))
 				+ "; " + PerfEvents.handlerCount() + " KubeJS handlers wrapped", missing.isEmpty() ? ChatFormatting.GRAY : ChatFormatting.YELLOW);
+		say(source, "level: " + (PerfT2.deep ? "deep (" + (PerfT2.find(PerfT2.DEEP_RECORDING) != null ? "recording '" + PerfT2.DEEP_RECORDING + "'"
+				: "enabled by another recording") + ")" : "normal") + "; event listeners: " + PerfListeners.status(), ChatFormatting.GRAY);
 		return r == null ? 0 : 1;
+	}
+
+	private static int deep(CommandSourceStack source, int seconds) {
+		String msg = PerfT2.startDeep(seconds, FMLPaths.GAMEDIR.get().resolve("perf").resolve("recordings"));
+		LOGGER.info("[cdevperf] {}", msg);
+		say(source, msg + ". The hooks switch within a second.", ChatFormatting.GREEN);
+		return 1;
+	}
+
+	private static int deepOff(CommandSourceStack source) {
+		say(source, PerfT2.stopDeep() ? "deep level stopped" : "no '" + PerfT2.DEEP_RECORDING + "' recording was running",
+				ChatFormatting.GRAY);
+		return 1;
 	}
 
 	private static int dump(CommandSourceStack source, String tag) {

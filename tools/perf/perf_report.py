@@ -51,7 +51,7 @@ sys.path.insert(0, HERE)
 import modindex  # noqa: E402
 import report_html  # noqa: E402
 
-PARSE_VERSION = '2'  # PerfParse.java PARSE_VERSION; another version in perf/parsed/<name>/version re-parses
+PARSE_VERSION = '3'  # PerfParse.java PARSE_VERSION; another version in perf/parsed/<name>/version re-parses
 
 MIXIN_RE = re.compile(r'^(handler|redirect|modify|localvar|constant|args|wrapOperation|wrapWithCondition|'
 					  r'modifyExpressionValue|modifyReturnValue|modifyReceiver|modifyVariable)\$[a-z]{3}\d{3}\$(.+?)(\$\d+)?$')

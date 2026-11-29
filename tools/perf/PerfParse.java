@@ -10,7 +10,7 @@
 //   alloc.tsv     epochMs  thread  stackId  weightBytes  objectClass  (jdk.ObjectAllocationSample)
 //   blocked.tsv   epochMs  thread  eventType  durationMs  stackId      (Server thread only)
 //   events.jsonl  selected events field-by-field; durations in ms, timestamps in epoch ms. The pack's own
-//                 creativecommon.* events (patcherMod, perf.md 3.6) are all kept; a ChunkWait also
+//                 creativecommon.* events (patcherMod, perf.md 3.6) are all kept; a ChunkWait (and a ListenerSlow) also
 //                 gets "stack" (a stacks.tsv id: who asked for the chunk). jdk.SystemProcess keeps only the pid
 //                 and whether it is a game JVM: its command line holds the client's login token, so it is
 //                 never written.
@@ -30,7 +30,7 @@ import java.util.*;
 import java.util.stream.Stream;
 
 public class PerfParse {
-	static final String PARSE_VERSION = "2";
+	static final String PARSE_VERSION = "3";
 	static final Map<String, Integer> stackIds = new HashMap<>();
 	static final Map<String, String> packTypes = new TreeMap<>();
 	static PrintWriter stacksOut, samples, alloc, blocked, events;
@@ -182,7 +182,8 @@ public class PerfParse {
 	static String json(RecordedEvent e, String type, long t) {
 		StringBuilder sb = new StringBuilder("{\"type\":").append(str(type)).append(",\"t\":").append(t)
 			.append(",\"dur\":").append(ms(e.getDuration()));
-		if (type.equals("creativecommon.ChunkWait")) sb.append(",\"stack\":").append(stackId(e.getStackTrace()));
+		if (type.equals("creativecommon.ChunkWait") || type.equals("creativecommon.ListenerSlow"))
+			sb.append(",\"stack\":").append(stackId(e.getStackTrace()));
 		for (ValueDescriptor f : e.getFields()) {
 			String k = f.getName();
 			if (k.equals("startTime") || k.equals("duration") || k.equals("stackTrace")) continue;
