@@ -495,7 +495,8 @@ Port notes (what the jar does differently from 0.1.6, all in `development/creati
 - Jars: one item per jar, the block's id (`sweet_berry_jam_jar`, `glow_berry_jam_jar`, `apple_sauce_jar`, ...,
   `empty_mason_jar`); KOTS 0.3.1 still registered `*_mason_jar` items beside them. A plain click with a filled jar
   eats it; the empty jar places without sneaking.
-- Pickling Jar: KOTS's item handler (inputs top, container sides, outputs bottom); the container slot is used only
+- Pickling Jar: KOTS's item handler (its inputs top, container sides, outputs bottom layout was replaced 2026-11-03: see
+  the History entry on the five-station rule; kept, owner 2026-11-29); the container slot is used only
   when the recipe names one (upstream always took one); the recipe type is now registered.
 - Cucumber Dough as KOTS: cucumber + `#forge:dough` -> 2, knife -> cucumber noodles (the direct cut is gone).
 - Wild ghost pepper: nylium or the soil tag (upstream also took dirt). Wild oats, peanuts, cucumbers: any
