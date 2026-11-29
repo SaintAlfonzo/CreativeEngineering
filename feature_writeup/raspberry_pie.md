@@ -1297,6 +1297,19 @@ W-P3, [plan_wave2_publish.md](plan_wave2_publish.md) I12, I13, I15); rows CQ-RPS
 - **Sources** (`#19`, PR-RP-25): SPDX header on all 68 files; four history phrases in comments reworded.
 - `tools/test_rp_ladder.sh` ALL 59 OK (ageing out removes foods; the drop keeps a heavy oldest food).
 
+### 12.17 XP from new foods (planned for 2.0.0, plan_rp_2_0.md)
+
+Rulings and defaults: [plan_rp_2_0.md](plan_rp_2_0.md) section 2; TODO `food-tuning #70` to `#72`. Not built.
+
+- A food pays XP once, when Carrot adds it to the Food Dictionary (after a clear it pays again; Carrot's
+  `resetOnDeath` default is pinned false). Repeat meals pay nothing.
+- XP = (0.5 x hunger + 0.25 x saturation + 1.0 x diversity value + effect term) x 1.003^n, at most 1000 XP, where n is
+  the number of foods already in the Food Dictionary. Beneficial effects add (amplifier + 1) x seconds / 20 x chance,
+  harmful ones subtract it; a meal floors at 0. All weights, the rate and the cap are server config `[newFoodXp]`.
+- Message on the diet line, XP green `#80FF20`, no amount: "You got experience from eating a new food"; a waiting copy
+  is merged and moved to the back of the queue (section 10).
+- Food Dictionary: an "Experience" page after the stats page explains the rule.
+
 ## History
 
 Lines moved out of code comments (2026-11-22, plan_rules_fixes.md section 17):
