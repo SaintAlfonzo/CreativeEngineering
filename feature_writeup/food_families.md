@@ -4,8 +4,8 @@ Test prefix **FF-** · Last updated **2026-11-02** · Overall status **Produce f
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=7200b9d26d6a -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 91 open TODO rows (Planned 14, Pinned 4, In Progress 32, Testing 41), 6 Complete.
+<!-- generated:status_index begin open_work sha1=3b5856040697 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 91 open TODO rows (Planned 14, Pinned 7, In Progress 29, Testing 41), 6 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -23,6 +23,9 @@ Test prefix **FF-** · Last updated **2026-11-02** · Overall status **Produce f
 | `dishes/meals #37` | Planned | S C P | Pancake coverings review |
 | `dishes/pickles-and-ferments #5` | Planned | S C P | Enzymes from crushed or milled mushrooms |
 | `dishes/pickles-and-ferments #9` | Planned | S C P | Pickled egg for the century egg |
+| `baking/baked-goods #20` | Pinned | S C P | Pizza textures |
+| `baking/baked-goods #32` | Pinned | S C P | Merge muffin and cupcake |
+| `baking/baked-goods #36` | Pinned | S C P | Dessert cookware and recipe treatments |
 | `baking/sweets #3` | Pinned | S C P | Cold sweets variants |
 | `creativedelight/qol #3` | Pinned | S | QoL-3 Food types and the Quark saturation word |
 | `dishes/ingredients #7` | Pinned | S C P | Batter uses |
@@ -33,9 +36,6 @@ Test prefix **FF-** · Last updated **2026-11-02** · Overall status **Produce f
 | `baking/baked-goods #6` | In Progress | S C P | Waffle recipes and tart variants |
 | `baking/baked-goods #10` | In Progress | S C P | Bread block |
 | `baking/baked-goods #17` | In Progress | S C P | Dough unification |
-| `baking/baked-goods #20` | In Progress | S C P | Pizza food type |
-| `baking/baked-goods #32` | In Progress | S C P | Merge muffin and cupcake |
-| `baking/baked-goods #36` | In Progress | S C P | Dessert cookware and recipe treatments |
 | `baking/sweets #1` | In Progress | S C P T | Gummies |
 | `baking/sweets #2` | In Progress | S C P | Rock candy variants |
 | `baking/sweets #4` | In Progress | S C P T | Ice cream rework |

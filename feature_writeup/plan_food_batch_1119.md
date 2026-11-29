@@ -8,13 +8,13 @@ gets scratch queue rows and a changelog bullet in the same session (CLAUDE.md "D
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=ca2faefb5903 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 22 open TODO rows (Planned 1, In Progress 2, Testing 19), 1 Complete.
+<!-- generated:status_index begin open_work sha1=2f95b9c3c98d -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 22 open TODO rows (Planned 1, Pinned 1, In Progress 1, Testing 19), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `dairy-fats-and-batter #2` | Planned | S C P | Whale oil cauldron route |
-| `baking/baked-goods #20` | In Progress | S C P | Pizza food type |
+| `baking/baked-goods #20` | Pinned | S C P | Pizza textures |
 | `food/seasoning #3` | In Progress | S C P | New seasonings |
 | `baking/baked-goods #19` | Testing | S+ C P | Quiche baking type |
 | `baking/baked-goods #21` | Testing | S+ C P | Lasagna baking type |

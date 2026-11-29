@@ -6,7 +6,7 @@ The pack's own JFR events (3.6, 2026-10-26) are built, headless-tested, scratch 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=9260c46b3b3b -->
+<!-- generated:status_index begin open_work sha1=6ecd3e8c1582 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 25 open TODO rows (Bug 1, Planned 3, Pinned 1, In Progress 2, Testing 18), 3 Complete.
 
 | Id | Status | Tests | Change |
@@ -35,7 +35,7 @@ The pack's own JFR events (3.6, 2026-10-26) are built, headless-tested, scratch 
 | `pack/server #29` | Testing | S+ P | Immersive Weathering random-tick dispatch |
 | `pack/server #30` | Testing | S~ P | Whistle goal and underground bees |
 | `pack/server #31` | Testing | S+ P T | Mob cap levels, spawn radius and vertical band |
-| `pack/server #36` | Testing | S+ P | Forced mob-cap level 2 spawns no monsters on a superflat |
+| `pack/server #36` | Testing | S P | Forced mob-cap level 2 spawns no monsters on a superflat |
 <!-- generated:status_index end open_work -->
 
 The server records what it spends CPU time on, all the time, at a cost too small to measure: Java Flight

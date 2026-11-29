@@ -1,14 +1,14 @@
 # Plan: unblocked batch 2026-11-21
 
-<!-- generated:status_index begin open_work sha1=c3540aa3a526 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 21 open TODO rows (Pinned 2, In Progress 3, Testing 16), 0 Complete.
+<!-- generated:status_index begin open_work sha1=70951a404320 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 21 open TODO rows (Pinned 3, In Progress 2, Testing 16), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
+| `baking/baked-goods #36` | Pinned | S C P | Dessert cookware and recipe treatments |
 | `dishes/ingredients #7` | Pinned | S C P | Batter uses |
 | `placeable-food #1` | Pinned | none | List other mods' non-food plates and coasters for review and possible removal |
 | `baking/baked-goods #2` | In Progress | S C P | Muffins as a decent food source |
-| `baking/baked-goods #36` | In Progress | S C P | Dessert cookware and recipe treatments |
 | `dishes/ingredients #9` | In Progress | S C P T | Cheese |
 | `baking/baked-goods #18` | Testing | S C P | Brownie and cupcake baking types |
 | `baking/baked-goods #22` | Testing | SQ-FF-22 OV-39 | Chorus cookie from the uncanny cookie |

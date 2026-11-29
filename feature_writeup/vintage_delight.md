@@ -29,7 +29,7 @@ This file has three parts:
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=7a96638ecdcc -->
+<!-- generated:status_index begin open_work sha1=027dbb52860e -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 29 open TODO rows (Planned 4, In Progress 2, Testing 23), 3 Complete.
 
 | Id | Status | Tests | Change |
@@ -37,7 +37,7 @@ This file has three parts:
 | `alcohol/pack #3` | Planned | S C P T | Vintage brews |
 | `dishes/pickles-and-ferments #5` | Planned | S C P | Enzymes from crushed or milled mushrooms |
 | `dishes/pickles-and-ferments #9` | Planned | S C P | Pickled egg for the century egg |
-| `ports/vintageport #6` | Planned | S C P | Magic Peanut: very rare wandering trader trade |
+| `ports/vintageport #6` | Planned | S C P | Magic Peanut Wandering Trader trade |
 | `dishes/meals #29` | In Progress | S C P | Fermented veg in uncooked crafts |
 | `dishes/pickles-and-ferments #2` | In Progress | S C P | Pickle recipes take real pickles only |
 | `creativedelight/members #32` | Testing | S+ C P | Vintage Delight: Mixed Seeds becomes a real seed |
