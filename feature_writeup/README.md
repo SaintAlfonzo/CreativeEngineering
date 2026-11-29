@@ -14,7 +14,7 @@ work, decisions and pending tests: [todo/TODO.md](todo/TODO.md). Finished (Compl
 Test prefixes: every prefix, its owner doc and the renamed ones are in
 [testing/test_prefix_index.md](testing/test_prefix_index.md); a new prefix gets its row there before its first test.
 
-<!-- generated:status_index begin readme sha1=68ed3503be32 -->
+<!-- generated:status_index begin readme sha1=c89ef56090b1 -->
 | Feature | File | Test prefix | Status | Last run (per queue code) | Jars | Note |
 |---|---|---|---|---|---|---|
 | BlockRunner walk speed by surface | [blockrunner.md](blockrunner.md) | `BR-` | BUILT | SQ-PTH r1126q2a 2026-11-27: 1 LOOK; SQ-BRA r1126q 2026-11-26: 1 PASS, 2 FAIL; CQ-PTH r1116 2026-11-16: 1 DEFERRED | creativecompat installed 2026-11-28, creativedevtools installed 2026-11-28, creativedelight installed 2026-11-28 | DEPLOYED, in-game test pending |
@@ -33,7 +33,7 @@ Test prefixes: every prefix, its owner doc and the renamed ones are in
 | Curios slots | [curios_slots.md](curios_slots.md) | `CS-` | BUILT | SQ-CSI r1121b 2026-11-21: 2 PASS | creativeequipment installed 2026-11-23, creativecompat installed 2026-11-28 | BUILT |
 | Stepstools | [stepstool.md](stepstool.md) | `STL-` | BUILT | SQ-STL r1031 2026-10-31: 2 PASS | creativeequipment installed 2026-11-23 | STL-01 to STL-16 pending in game |
 | Feature porting | [feature_porting.md](feature_porting.md) | `FP-` | BUILT | none | creativecompat installed 2026-11-28 | research 2026-10-18 |
-| Baby mobs | [baby_mobs.md](baby_mobs.md) | `BM-` | BUILT | SQ-BM r1128q 2026-11-28: 1 LOOK | creativeworldgen installed 2026-11-28 | spawn egg on an adult fixed and milestone 2 BUILT 2026-11-01 (babyMobs 1.1.0, waits for the Creative Delight ... |
+| Baby mobs | [baby_mobs.md](baby_mobs.md) | `BM-` | BUILT | SQ-BM r1128q 2026-11-28: 1 PASS | creativeworldgen installed 2026-11-28 | spawn egg on an adult fixed and milestone 2 BUILT 2026-11-01 (babyMobs 1.1.0, waits for the Creative Delight ... |
 | Trash slot | [trashslot.md](trashslot.md) | `TS-` | VERIFIED | CQ-TSL r1123cxg_try1 2026-11-23: 1 FAIL | creativecompat installed 2026-11-28 | DEPLOYED with 1.0.3, TS-01 to TS-13 pending |
 | Fridge sort item loss | [plan.md](testing/fridge_sort/plan.md) | `FS-` | BUILT | none | creativecompat installed 2026-11-28 | fix DEPLOYED with 1.0.7 (2026-10-18) |
 | Deploy pipeline | [deploy.md](deploy.md) | `DP-` | BUILT | none | tools | BUILT, used for the 1.0.3, 1.0.4, 1.0.6, 1.0.7, 1.0.8, 1.0.9, 1.1.01 to 1.1.06 and 1.2.00 deploys (server ... |
@@ -86,7 +86,7 @@ Test prefixes: every prefix, its owner doc and the renamed ones are in
 | Roll Delight 1.3.1 | [roll_delight.md](roll_delight.md) | `ROLL-` | BROKEN | SQ-ROLL r1128q 2026-11-28: 1 FAIL | creativedelight installed 2026-11-28 | BUILT 2026-11-01 (CD member `backportedRoll`, scripts) |
 | Large Meals 1.3.0 | [large_meals.md](large_meals.md) | `LGM-01..20 drafted; scratch SQ-LGM-01..10` | BUILT | SQ-LGM r1126q2a 2026-11-27: 1 PASS | creativedelight installed 2026-11-28 | BUILT 2026-11-01 (member `backportedLargeMeals`, CD scripts, Display Delight `lm_`) |
 | Seasonings and sauces catalog | [seasonings.md](seasonings.md) | none | BUILT | none | creativedelight installed 2026-11-28 | 2026-11-03: Barbeque's seasonings folded into the pack framework (barbeques_delight.md 4.5) BUILT, CD jar ... |
-| Barbeque's Delight 1.3.0 | [barbeques_delight.md](barbeques_delight.md) | `BBQ-` | BUILT | SQ-BBQ r1128q 2026-11-28: 2 LOOK; SQ-BBQW r1123cd 2026-11-23: 3 PASS; SQ-BBQS r1123cd 2026-11-23: 3 PASS; +1 codes | creativedelight installed 2026-11-28 | 2026-11-03: fold (4.5) BUILT, CD jar installed 2026-11-03 00:08, not booted |
+| Barbeque's Delight 1.3.0 | [barbeques_delight.md](barbeques_delight.md) | `BBQ-` | BUILT | SQ-BBQ r1128q 2026-11-28: 2 PASS; SQ-BBQW r1123cd 2026-11-23: 3 PASS; SQ-BBQS r1123cd 2026-11-23: 3 PASS; +1 codes | creativedelight installed 2026-11-28 | 2026-11-03: fold (4.5) BUILT, CD jar installed 2026-11-03 00:08, not booted |
 | Carnivore 1.5.0 | [carnivore.md](archive/carnivore.md) | `CRN-` | reference | none |  | archived 2026-10-30: will not be ported, features will not be added |
 | Nether's Delight 4.0 update | [nethers_delight.md](nethers_delight.md) | none | BUILT | SQ-NDM r1126q2a 2026-11-27: 1 BATCH-FAULT | creativedelight installed 2026-11-28 | BUILT 2026-11-01 as CD member `repackedNethers` (4.9), installed in `mods/` 2026-11-02, not deployed |
 | Farmer's Delight 1.3.4 update | [farmers_delight.md](farmers_delight.md) | none | BUILT | SQ-FDB r1126q2a 2026-11-27: 1 BATCH-FAULT, 1 LOOK | creativedelight installed 2026-11-28 | check by hand first) |

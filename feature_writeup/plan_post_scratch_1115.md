@@ -1,13 +1,12 @@
 # Post-scratch plan, run r1115 (written 2026-11-15)
 
-<!-- generated:status_index begin open_work sha1=b695c753786b -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 17 open TODO rows (Bug 2, Planned 2, Testing 13), 8 Complete.
+<!-- generated:status_index begin open_work sha1=98cdca391324 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 16 open TODO rows (Bug 2, Planned 1, Testing 13), 9 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `gameplay/tnt-and-portal #38` | Bug | C P | **URGENT:** lighting a Flint and Terrasteel Nether portal kills the client |
 | `tooling/scratch-1115-follow-ups #2` | Bug | C | Flint and Terrasteel portal crashes AMD clients |
-| `tooling/scratch-1115-follow-ups #12` | Planned | P | Investigate original wild hops vs current |
 | `tooling/scratch-1115-follow-ups #16` | Planned | C | Heap spill into warped forest: look in game |
 | `tooling/scratch-1115-follow-ups #1` | Testing | C | Wall exit lift: floor portal to wall portal stuck in floor |
 | `tooling/scratch-1115-follow-ups #5` | Testing | S | Salt layer may vanish when it melts a frozen block |

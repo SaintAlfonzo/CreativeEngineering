@@ -38,8 +38,8 @@ engine" now means these scripts.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=5d15554c20d8 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 39 open TODO rows (Pinned 2, In Progress 3, Testing 34), 15 Complete.
+<!-- generated:status_index begin open_work sha1=7afe08f09bad -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 39 open TODO rows (Pinned 2, In Progress 4, Testing 33), 15 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -48,6 +48,7 @@ engine" now means these scripts.
 | `creativedelight/framework #4` | In Progress | S+ | Build the food dict (category, form, state keys with subdict masks) |
 | `creativedelight/framework #5` | In Progress | S+ | CD config keys and the `global.CD` API |
 | `creativedelight/framework #6` | In Progress | none | Move-diff harness: no id, recipe or tag lost |
+| `creativedelight/members #2` | In Progress | S+ | Move Veggies Delight rows into the CD trees |
 | `baking/baked-goods #37` | Testing | S+ P | Zucchini quiche sequenced assembly fails to load |
 | `creativebrewing/move #1` | Testing | S P | Move potion brewing, alcohol, Vinery and effect content into Creative Brewing |
 | `creativedelight/framework #1` | Testing | S~ C | Run the framework scratch tests |
@@ -57,7 +58,6 @@ engine" now means these scripts.
 | `creativedelight/framework #10` | Testing | S | Stale upstream member jar beside CD wins |
 | `creativedelight/framework #12` | Testing | S+ C | Hand-written family rows onto `global.CD.food` |
 | `creativedelight/members #1` | Testing | S~ P | Freeze and bundle the four ports |
-| `creativedelight/members #2` | Testing | S+ | Move Veggies Delight rows into the CD trees |
 | `creativedelight/members #3` | Testing | S~ | Move Vintage Delight rows into the CD trees |
 | `creativedelight/members #4` | Testing | S~ | Move Fungi Delight rows into the CD trees |
 | `creativedelight/members #9` | Testing | S~ C P | Ender's Delight compliant rebuild |
