@@ -108,3 +108,41 @@ SQ-PF-21 and CQ-PF-01 to CQ-PF-07 ([rows/PF.qb](rows/PF.qb)), client and server 
 - 06:55 impl role; fix in Common `PerfT2.timeThis`: listener calls no longer take the nested rule (they never push
   onto PerfTimer, so no parent self time depended on it). Commit db1d73598, build 1.3.0+db1d73598.2611290655,
   `installToMods` 07:01 (first try refused: test_queue_rows stale until `status_index.py` ran). SQ-PF-16 rerun on it.
+- 07:02 to 07:33 SQ-PF-16 rerun on Common db1d73598: on 18.52, 17.16 ms; off 16.97, 16.80 ms. Difference 0.95 ms,
+  inside the 1.36 ms same-setting spread of the "on" runs: PASS. Timed listener calls 8.28 M -> 0.19 M (about 32 a
+  tick); about 110 timed clock pairs a tick remain (random, neighbor, scheduled ticks), about 0.3 ms. The rest of the
+  remaining gap is per-call counting; noted for the owner, not fixed.
+- 07:35 scratch servers and the capture game folder deleted from the scratchpad; no JVM left.
+
+## 8. Final verdicts
+
+Results: perf/runs/r1129pf/ (s1, s1b, s2, s2b, s2c, framesB0, framesB0b, jeiB0, jeiR0, ab_worldgen.csv, ab_ticks.csv,
+ab_ticks_fix.csv). Jars: perf hold (section 3); SQ-PF-16's rerun on Common 1.3.0+db1d73598.2611290655.
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-PF-07 | PASS | 4 checks passed |
+| SQ-PF-08 | PASS | client recording sp-20261129-0436-pf06-shallow on the Workspace copy: commands, functions 0.1% of server-thread samples (baseline 10.3%); eugene:check 0.05%, eugene:tick 0.05% of tick (FunctionStats) |
+| SQ-PF-09 | PASS | 5 checks passed |
+| SQ-PF-10 | PASS | first read after the restart: #ser_marrow has 1; after the kill has 0, bar hidden |
+| SQ-PF-11 | PASS | 3 checks passed |
+| SQ-PF-12 | PASS | 5 checks passed |
+| SQ-PF-13 | BATCH-FAULT | reclassified from FAIL: r1129pf runner 2026-11-29: a vanilla villager summoned with SleepingX/Y/Z beside a bed loses SleepingX within 2 s with the bed still there, also with the release Compat (1b3c60f03, no VillagerSleepCacheMixin; 3 of 3 summons) and with NoAI; the row's first expect is not vanilla behavior. MCA part: SleepingX 12 kept until the bed was removed, then cleared (count check met). Rewrite: put the vanilla villager to sleep with a real bed use (startSleeping) instead of NBT; no line matches /has the following entity data: 6/ |
+| SQ-PF-14 | PASS | perf/reports/server-20261129-052937-t2.md: Normal level tables with minecraft:grass_block and minecraft:wheat random ticks, chunk ticks table, minecraft:observer scheduled ticks and neighbor updates, Spawning monster row, Entity AI minecraft:zombie, command block 10 -60 10, hook timer line; listeners wrapped 1817; hooks never run: only fluid random tick (none in the flat world) |
+| SQ-PF-15 | PASS | perf/reports/server-20261129-053106-t2deep.md: level normal, deep for 05:29:45 to 05:30:46, deep cost 57.62%; status deep then normal; SpawnAttempt deep table (zombie failed placement or spawn rules), GoalStats canUse rows for minecraft:zombie, FunctionLine rows for eugene:tick; no 'deep level off' |
+| SQ-PF-18 | PASS | rows/SQ-PF-18.shell.txt: Normal level chunk statuses structure_starts to full in pipeline order (noise until done 153 ms vs on thread 0.05 ms), queues, placed features, structures start and place rows, carvers, surface minecraft:overworld, Blueprint ModdedBiomeSource lookups, density function classes sampled, light engine overworld block 70 / sky 147 ms/s; worldgen and lighting hooks all ran. Biome source mod column '-' because the row ran perf_report without --mods (defaulted to deploy/latest/mods, 14 jars); row steps now pass --mods $INST/mods |
+| SQ-PF-19 | PASS | rows/SQ-PF-19.shell.txt: Deep level Noise router parts (block states self 3238 below 5755 ms, aquifer, cell corners, ore veins, Beardifier), 'Named density functions: not wrapped' with the switch named, Deep worldgen timers line; LightCause minecraft:glowstone and minecraft:air 256 each in minecraft:overworld; pregen 289 chunks in 90 s inside the 120 s window |
+| SQ-PF-20 | PASS | rows/SQ-PF-20.shell.txt: Deep level Named density functions table (61.8% stride) with minecraft: and tectonic: functions (13 tectonic rows), compute and fillArray kinds; 'deep: named density functions' not in the hooks-not-run list; 'timed density function' count 0 in latest.log; pregen 289 chunks finished (2:24 with the switch and the deep window, 1:30 without in SQ-PF-19) |
+| SQ-PF-17 | PASS | perf/reports/server-20261129-055555-t5boot.md (boot 3, after the switch boot): recorded names the 7 loading events; measured stage table mods constructing 13.0 s, common setup 1.4, mods loaded 29.8, world open 4.8, server starting 1.3, server started, ready at 71.9 s, side dedicated server; reload 1 data packs 72 listeners (RecipeManager 6.3 s, LootTables 0.9 s); KubeJS startup 221 files 1.5 s, server 442 files 0.3 s; saved data 115 reads, 0.0 s fixer, hooks on NbtUtils.update named (connectiblechains, railways: the Rails mixin stays applied, its fixer is off and costs 0.0 s); data fixes by type CHUNK / SAVED_DATA / ENTITY_CHUNK; 'JEI runs on clients only'; Top causes: loading measured rows |
+| CQ-PF-06 | PASS | perf/reports/sp-20261129-0436-pf06-shallow.md: Top causes client frame and Client frames section: client line (RD 32, limit 60, vsync off, 1280x720, integrated server), Frames 18 fps mean, interval percentiles, frame split with chunk layers, entities, block entities, GUI, buffer swap; Long frames table; Render stages incl. layer solid, entities, blockentities, terrain_setup, client tick level; Renderers by type with mods; Client ticks 20.7/s; render-thread listeners; Chunk builds line; Hooks that never ran: none; other mods' mixins (sodium, imm_ptl) listed |
+| CQ-PF-07 | PASS | perf/reports/sp-20261129-0436-pf07-deep-exit.md: level normal, deep for 04:46:27 to 04:47:22, deep cost 33.18%; Client frames Deep level with 'Slow render calls (over 1 ms), by place' (9 calls); renderer stride 1.7% vs 1.1% at the normal level; hooks never ran: none |
+| CQ-PF-04 | LOOK | open look 1: the six tooltip shots look the same on both passes (plantable line dark green, placeable lines gray) |
+| SQ-PF-21 | PASS | ab_worldgen.csv: 729 chunks in 57, 54 s with the T3 normal events, 55, 53 s without; difference inside the same-setting spread |
+| SQ-PF-16 | FAIL | ab_ticks.csv (Common a1ec37ac8): mean tick 19.78, 19.06 ms on vs 16.97, 16.18 ms off, 2.8 ms over a 0.8 ms spread; nested-timer rule timed 18% of listener calls |
+| SQ-PF-16 | PASS | ab_ticks_fix.csv (Common db1d73598): 18.52, 17.16 ms on vs 16.97, 16.80 ms off, 0.95 ms inside the 1.36 ms same-setting spread |
+| CQ-PF-01 | LOOK | start to join 56 -> 12 s on the Workspace copy, saved data fixer 0.0 s; the old Rails blocks in Workspace not looked at (owner) |
+| CQ-PF-02 | deferred | no batch yet (shots of sleeping villagers and the shared bed) |
+| CQ-PF-03 | deferred | `sp.sh wait` attaches only to a game running in the instance folder (owner's launcher) |
+| CQ-PF-05 | LOOK | from-launch timeline filled through the capture client's launch recording (sp-20261129-0436-pf06-shallow.md Loading); `sp.sh launch-args` itself not used |
+
+Counts: PASS 16 (SQ-PF-16 after the fix), BATCH-FAULT 1 (SQ-PF-13), LOOK 3 (CQ-PF-01, -04 shots, -05), deferred 2.

@@ -422,7 +422,7 @@ Tests:
   places, who posted a slow listener call).
 - [x] **PF-27 Normal level live:** mixins apply, every T2 hook runs, the `.md` tables fill (SQ-PF-14). PASS r1129pf 2026-11-29.
 - [x] **PF-28 Deep level live:** `/cdevperf deep 60`, the window and cost in the report, the deep tables (SQ-PF-15). PASS r1129pf 2026-11-29.
-- [ ] **PF-29 Normal-level cost A/B:** within run-to-run noise (SQ-PF-16).
+- [x] **PF-29 Normal-level cost A/B:** within run-to-run noise (SQ-PF-16). PASS r1129pf 2026-11-29 after the listener stride fix (db1d73598): mean tick 18.5, 17.2 ms on vs 17.0, 16.8 ms off; before it 19.8, 19.1 vs 17.0, 16.2.
 
 ### 3.9 Loading events and recording from launch (2026-11-29, T5 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #18`)
 

@@ -262,6 +262,11 @@ the same setup.
 - **Tools T1 to T5:** every hook applied and ran on client and server (no mixin warnings; "hooks never ran" only lists
   what the setup had none of). Deep cost estimates: 33% (client), 35 to 58% (server) of server tick time while a deep
   window is open. With the density function switch, a 289-chunk pregen took 2:24 instead of 1:30 (deep window open).
+- **Hook cost A/B** (fresh normal world per run, two runs per setting): worldgen hooks within noise (729 chunks in
+  57, 54 s on, 55, 53 s off; SQ-PF-21). Server tick hooks failed first: four standing bots, mean tick 19.8, 19.1 ms on
+  vs 17.0, 16.2 ms off, because events posted inside timed hooks made 18% of listener calls timed (about 1,000
+  clock pairs a tick with HPET). Fixed in Common db1d73598 (listener calls keep their stride): 18.5, 17.2 ms on vs
+  17.0, 16.8 ms off, inside the run-to-run spread (SQ-PF-16). The remaining 1 ms is mostly per-call counting.
 - **New finding:** under bot load on a fresh world, Creative Common's swap scan (`ItemMerges#onServerTick`) costs 7.2%
   of the tick with calls up to 3.6 s, from container reads that look like loot table unpacking
   (`performance-and-server #19`).
