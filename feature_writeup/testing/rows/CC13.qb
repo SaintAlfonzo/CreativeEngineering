@@ -204,6 +204,36 @@ do {"wait": 10}
 shot from_behind
 reject Unknown block type|Invalid block state|Incorrect argument
 look owner: per wood (planks row in front: spruce, birch, dark oak, jungle, acacia, mangrove, twisted, ancient, blossom, azalea, crimson, warped) the empty, filling (level 4) and ready (level 8) composters; the compost gaps take each plank's darkest shades, no missing texture; on approval the `sources.csv` composter rows go from `confirm` to `ok`
+## CQ-CC13-05 | potion names in the jar: Creative Common alone names its 12 vanilla-effect potions
+@group client
+@commands Client with `cc_only alone` (no pack folder lang): hover a potion of each of the 12 vanilla-effect potions Creative Common registers (`creativecommon:<name>`), and a splash, lingering and tipped arrow form with a long or strong variant
+@pass every name reads "Potion of <effect>" ("Splash Potion of", "Lingering Potion of", "Arrow of"), Wither's "Decay" and Saturation's "Satiated"; no raw `item.minecraft.potion.effect.` key; Magic Resistance as before
+@fails the 120 names (12 potions, base / long / strong, 4 item forms) not in `assets/creativecommon/lang/en_us.json` of the jar (`creative-common-publish #24`; moved there from the pack's `kubejs/assets/kubejs/lang/en_us.json`); a potion missing: `kubejs_startup/creativecommon/effects/potions.js` did not register it
+@reviewed 2026-11-28
+@jars creativecommon
+@sources development/creativeCommon/src/main/resources/assets/creativecommon/lang/en_us.json
+@modset cc_only alone
+# written 2026-11-28 (creative-common-publish #24): single-player capture client on the cc_only alone set, flat creative world
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:resistance\"}", "expect": "Potion of Resistance", "reject": "item\\.minecraft\\."}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:health_boost\"}", "expect": "Potion of Health Boost", "reject": "item\\.minecraft\\."}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:absorption\"}", "expect": "Potion of Absorption", "reject": "item\\.minecraft\\."}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:glowing\"}", "expect": "Potion of Glowing", "reject": "item\\.minecraft\\."}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:saturation\"}", "expect": "Potion of Satiated", "reject": "item\\.minecraft\\."}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:wither\"}", "expect": "Potion of Decay", "reject": "item\\.minecraft\\."}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:levitation\"}", "expect": "Potion of Levitation", "reject": "item\\.minecraft\\."}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:mining_fatigue\"}", "expect": "Potion of Mining Fatigue", "reject": "item\\.minecraft\\."}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:hunger\"}", "expect": "Potion of Hunger", "reject": "item\\.minecraft\\."}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:nausea\"}", "expect": "Potion of Nausea", "reject": "item\\.minecraft\\."}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:blindness\"}", "expect": "Potion of Blindness", "reject": "item\\.minecraft\\."}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:darkness\"}", "expect": "Potion of Darkness", "reject": "item\\.minecraft\\."}
+do {"tooltip_text": "minecraft:splash_potion", "nbt": "{Potion:\"creativecommon:long_wither\"}", "expect": "Splash Potion of Decay", "reject": "item\\.minecraft\\."}
+do {"tooltip_text": "minecraft:lingering_potion", "nbt": "{Potion:\"creativecommon:strong_resistance\"}", "expect": "Lingering Potion of Resistance", "reject": "item\\.minecraft\\."}
+do {"tooltip_text": "minecraft:tipped_arrow", "nbt": "{Potion:\"creativecommon:long_darkness\"}", "expect": "Arrow of Darkness", "reject": "item\\.minecraft\\."}
+do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:magic_resistance\"}", "expect": "Potion of Magic Resistance"}
+do {"tooltip": "minecraft:potion", "nbt": "{Potion:\"creativecommon:health_boost\"}"}
+shot potion_name
+do {"screen": "close"}
+look potion_name: "Potion of Health Boost" as the item name, not a raw key
 
 @@section 2
 @@title SQ-CC13 publish fixes on the 1.3.0 jar, 2026-11-22 ([publish_readiness.md](../publish_readiness.md) PR-CC-01, -02, -04, -05, -08, -10, ruling P7; TODO `creative-common-publish #10` to `#15`, `food-tuning #47`)

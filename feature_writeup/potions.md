@@ -2,8 +2,8 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=e39a5685d619 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Planned 6), 3 Complete.
+<!-- generated:status_index begin open_work sha1=25bc04fff1e9 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 6, Testing 1), 3 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -13,6 +13,7 @@
 | `potions/potions #4` | Planned | S P | Placeholder reagents |
 | `potions/potions #6` | Planned | S P T | Saturation potion strength |
 | `potions/potions #10` | Planned | S P | Every vanilla effect brewable through the pack's own systems |
+| `creative-common-publish #24` | Testing | CQ-CC13-05 | Potion names missing from the Common jar |
 <!-- generated:status_index end open_work -->
 
 | Part | Status |
@@ -65,6 +66,11 @@ every bottle type on every machine, and adds potions for effects that had none.
 ### 2.1 Pack potions (`kubejs:*`, from vanilla effects)
 
 Lengthen is always redstone, amplify always glowstone dust. Times are base / long / strong (amplifier).
+
+Registered as `creativecommon:<name>` by Creative Common (`kubejs_startup/creativecommon/effects/potions.js`). Their item
+names (potion, splash, lingering, tipped arrow; base, long, strong: 120 keys, Wither as "Decay", Saturation as "Satiated")
+are in the Common jar's `assets/creativecommon/lang/en_us.json` since 2026-11-28, moved from the pack's
+`kubejs/assets/kubejs/lang/en_us.json` so a standalone Common names them (`creative-common-publish #24`; test CQ-CC13-05).
 
 | Potion | Base | Reagent | Base | Long | Strong |
 |---|---|---|---|---|---|
