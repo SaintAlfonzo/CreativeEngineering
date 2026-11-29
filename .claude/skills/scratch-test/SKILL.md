@@ -118,7 +118,9 @@ date", "collect queued tests".
    `feature_writeup/testing/rows/<CODE>.qb` (a new file for a new code; key = the file's highest + 1). Fields:
    `@@title <SQ-CODE> <Feature>, <date> ([writeup](../x.md) section N, TODO `family #n`)`, `@@date`, `@@jars` (own
    mod ids the rows test: they drive `qrun.py plan`), `@@sources` (the writeup and source paths the rows were written
-   from: they drive the stale lint), `@@tier` (T2 default; T1 = a jar's smoke rows, T3 = release gate), `@@phase`
+   from: they drive the stale lint), `@@code` (every file or folder implementing what the rows test; verify mode skips
+   the rows after a new build while none changed, so list shared code they depend on, and leave it out when unsure),
+   `@@tier` (T2 default; T1 = a jar's smoke rows, T3 = release gate), `@@phase`
    (run order, step 6: `worldgen` for a section that tests world generation; a single row overrides with `@phase
    worldgen` when it uses `locate` / `cdevplace` / `place` or needs a fresh world, `@phase long` for pregen, perf suite,
    resource pack bench or a row over 30 min; client rows need no tag), one `@@text`
@@ -268,7 +270,9 @@ everything below is the default unless the prompt says otherwise.
 - **Targeted run** (one feature, phase or carve): a new section in today's run doc (or a new doc): owner request,
   batches, results dir, jars, boots, then the verdict table. Model: scratch_run_2026-11-01.md sections 6 and 7.
 - **What to run: `qrun.py plan`** (qplan.py docstring). Default: T1 smoke rows of every own jar whose stamp changed
-  since its rows last passed, plus the T2 rows whose jars or sources changed. `--never` / `--failed` add those rows;
+  since its rows last passed, plus the T2 rows whose code or sources changed. Two modes: `--verify` (default) leaves out
+  passed rows that only have a new jar build (state `jar-only`: every `@@code` path unchanged); `--full` runs them too,
+  only when the owner asks. A row without `@@code` is planned after any new build. `--never` / `--failed` add those rows;
   `--all` (whole queue) only when the owner asks; `--release` = T3 rows + T1 of every jar + `qrun.py playtest` (owner
   checklist). It prints one `qrun.py run OUT rows/<CODE>.qb RES --rows ...` per section, the drafts that need steps
   first (write them into the .qb once) and the stale rows to rewrite first. `qrun.py states` shows row states.

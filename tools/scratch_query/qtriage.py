@@ -129,8 +129,8 @@ def triage(client=False):
 				e['bucket'] = 'hold'
 		elif st == 'stale':
 			e['bucket'] = 'stale'
-		elif st in ('jar-changed', 'rewritten'):
-			e['bucket'] = 'jar_changed' if st == 'jar-changed' else 'rerun'
+		elif st in ('jar-changed', 'code-changed', 'rewritten'):
+			e['bucket'] = 'rerun' if st == 'rewritten' else 'jar_changed'
 			end = qplan._day_end(last[0])
 			n_inst = min(15, sum(min(5, sum(1 for t in inst.get(j, ()) if t > end)) for j in qplan.jars_of(m)))
 			n_com = min(10, sum(commits_after(s, last[0]) for s in srcs))
@@ -144,7 +144,7 @@ def triage(client=False):
 	return out
 
 
-ORDER = ('bf_rewrite', 'draft', 'history', 'bf_rerun', 'never', 'rerun', 'jar_changed', 'stale', 'outdated', 'hold')
+ORDER = ('bf_rewrite', 'draft', 'history', 'bf_rerun', 'never', 'rerun', 'jar_changed', 'stale', 'outdated', 'hold', 'jar-only')
 
 
 def main(argv):

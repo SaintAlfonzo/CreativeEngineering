@@ -182,6 +182,49 @@ def t22():
 		qrowlint.newest_change.cache_clear()
 
 
+@case('PROC-22b plan verify/full: a new jar with unchanged mapped code is left out of verify, kept by --full')
+def t22b():
+	import contextlib
+	import io
+	for f in ROWS.glob('*.qb'):
+		f.unlink()
+	same, edit = 'tools/jarstamp.py', 'tools/session_role.py'
+	for name, extra in (('ZA', '@@code %s' % same), ('ZB', '@@code %s' % edit), ('ZC', ''),
+						('ZD', '@@code tools/zz_gone.py')):
+		write_rows(name + '.qb', SECTION.replace('@@jars %s', '@@jars %s\n' + extra) % ('jara', 'T2')
+				   + row('SQ-%s-01' % name, '> say x'))
+	write_rows('ZE.qb', SECTION.replace('@@jars %s', '@@jars %s\n@@code ' + edit) % ('jarb', 'T2')
+			   + row('SQ-ZE-01', '> say x'))
+	old_js, old_hist, old_git = qplan.jar_state, qplan.history, qrowlint.git_times
+	qplan.jar_state = lambda: {'jara': {'id': 'A2', 'changed': time.time(), 'name': 'a.jar', 'side': 'server'},
+							   'jarb': {'id': 'B1', 'changed': time.time(), 'name': 'b.jar', 'side': 'server'}}
+	qplan.history = lambda: {'SQ-%s-01' % n: ('2026-11-16', 'rz', 'PASS', {'jara': 'A1', 'jarb': 'B1'})
+							 for n in ('ZA', 'ZB', 'ZC', 'ZD', 'ZE')}
+	qrowlint.git_times = lambda: {same: 0, edit: int(time.mktime(time.strptime('2026-11-20', '%Y-%m-%d')))}
+	qrowlint.newest_change.cache_clear()
+
+	def planned(*args):
+		buf = io.StringIO()
+		with contextlib.redirect_stdout(buf):
+			qplan.plan(['--json'] + list(args))
+		return sorted(x['id'][3:5] for x in json.loads(buf.getvalue()))
+
+	try:
+		st = {x['row']['id'][3:5]: x['state'] for x in qplan.row_states()}
+		assert st == {'ZA': 'jar-only', 'ZB': 'jar-changed', 'ZC': 'jar-changed', 'ZD': 'jar-changed',
+					  'ZE': 'code-changed'}, st
+		assert planned() == planned('--verify') == ['ZB', 'ZC', 'ZD', 'ZE'], planned()
+		assert planned('--full') == ['ZA', 'ZB', 'ZC', 'ZD', 'ZE'], planned('--full')
+		assert 'ZA' in planned('--jars', 'jara'), 'a forced jar is always planned'
+		# a recorded stamp dates the tested build: a change before it was in the run
+		qplan.history = lambda: {'SQ-ZB-01': ('2026-11-25', 'rz', 'PASS', {'jara': '1.0+abcdef0.2611210000'})}
+		assert {x['row']['id']: x['state'] for x in qplan.row_states()}['SQ-ZB-01'] == 'jar-only'
+		assert any('code path does not exist' in x[3] for x in qrowlint.lint_file(ROWS / 'ZD.qb'))
+	finally:
+		qplan.jar_state, qplan.history, qrowlint.git_times = old_js, old_hist, old_git
+		qrowlint.newest_change.cache_clear()
+
+
 @case('PROC-23 lint: a seeded stale row (source changed after @@reviewed) and a seeded dead id are flagged')
 def t23():
 	p = write_rows('ZS.qb', SECTION.replace('@@jars %s', '@@jars %s\n@@sources feature_writeup/zz_fake.md')

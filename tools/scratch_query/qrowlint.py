@@ -320,6 +320,10 @@ def lint_file(path, changed=None):
 					out.append((sev, r['line'], r['id'], 'stale: %s changed %s, after the row was reviewed (%s); '
 								'rewrite the row and set @reviewed' % (
 									hit[1], time.strftime('%Y-%m-%d', time.localtime(hit[0])), day)))
+			for src in (m.get('code') or '').split():
+				if not (ROOT / src).exists():
+					out.append(('E', r['line'], r['id'], 'code path does not exist: %s; fix @@code (qrun.py plan treats the '
+								'row as changed until then)' % src))
 			absent = {'%s:%s' % (a.group(2), a.group(3)) for a in ID_RE.finditer(m.get('absent') or '')}
 			n = r['line']
 			for l in r['steps']:

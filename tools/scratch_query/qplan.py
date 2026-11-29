@@ -4,7 +4,11 @@
 Row state (every row of feature_writeup/testing/rows/*.qb, metadata after section defaults):
   current      last result PASS, every jar of the row unchanged since (the stamp the verdict file recorded, or, for
                results from before jar pinning, no install / rebuild of the jar after the PASS day), sources unchanged
-  jar-changed  last PASS, but a jar of the row changed since
+  jar-changed  last PASS, but a jar of the row changed since, and the row's code changed too or is not mapped (no
+               @code / @@code)
+  jar-only     last PASS, a jar of the row changed since, but none of the row's mapped code did: left out in verify mode
+  code-changed last PASS, jars unchanged, but mapped code outside development/ (scripts, datapack files) changed after
+               the PASS day; code under development/ reaches a test only through a new jar
   stale        last PASS, jars unchanged, but a source changed after the row was reviewed (qrowlint.py): the row text
                is rewritten before it runs again
   rewritten    last PASS, jars and sources unchanged, but the row text was rewritten (@reviewed after the PASS day):
@@ -19,9 +23,13 @@ old text, but nothing it tests changed, so it waits for --rewritten. A source ch
 Jar change: the jar in mods/ (client_mods/ for client rows) has a different build stamp than the run recorded, or,
 without a recorded stamp, its last jar_archive/installed.csv row (else its file time) is after the PASS day.
 
-    qrun.py plan [--jars a,b] [--all] [--never] [--failed] [--rewritten] [--tier T1,T2] [--code MELT,..] [--client]
-                 [--json]
-        default: T1 rows of every changed own jar plus the T2 rows whose jars or sources changed (jar-changed, stale);
+Mapped code changed: a path of the row's code changed (git commit, or uncommitted edit) after the tested jar was built
+(the stamp's time; without a recorded stamp, the start of the PASS day), or no longer exists.
+
+    qrun.py plan [--verify | --full] [--jars a,b] [--all] [--never] [--failed] [--rewritten] [--tier T1,T2]
+                 [--code MELT,..] [--client] [--json]
+        --verify (default): T1 rows of every changed own jar plus the T2 rows in state jar-changed, code-changed or stale;
+        --full: those plus the jar-only rows (every passed row not yet run on the current jar);
         rewritten rows are left out; --jars: treat these jars as changed (a planned rebuild); --never / --failed /
         --rewritten add those rows; --all: every runnable row, rewritten ones included (only when the owner asks).
         Prints one qrun command per rows file, section and phase in run order (qrows.PHASES, scratch-test skill step 6:
@@ -39,6 +47,7 @@ without a recorded stamp, its last jar_archive/installed.csv row (else its file 
 import collections
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -120,6 +129,33 @@ def jars_of(meta):
 	return [j.lower() for j in (meta.get('jars') or '').split()]
 
 
+def _tested_at(last, jars):
+	"""Epoch after which a code change was not in the run: the oldest build time among the recorded stamps of the row's
+    jars, else the start of the PASS day."""
+	times = []
+	for j in jars:
+		m = re.search(r'\.(\d{10})$', str((last[3] or {}).get(j) or ''))
+		if m:
+			try:
+				times.append(time.mktime(time.strptime(m.group(1), '%y%m%d%H%M')))
+			except ValueError:
+				pass
+	return min(times) if times else _day_end(last[0]) - 86400
+
+
+def code_changes(paths, after):
+	"""The paths (or files under them) changed after the epoch, and the paths that no longer exist."""
+	out = []
+	for src in paths:
+		if not (ROOT / src).exists():
+			out.append(src + ' (gone)')
+			continue
+		best = qrowlint.newest_change(src)
+		if best and best[0] > after:
+			out.append(best[1])
+	return out
+
+
 def row_states(changed_jars=()):
 	"""[{file, code, sec, row, meta, state, why, last}]"""
 	jars = jar_state()
@@ -167,8 +203,20 @@ def row_states(changed_jars=()):
 					if day and day > last[0]:
 						# the row text was rewritten (@reviewed) after its last PASS: that PASS was for the old text
 						rewritten = 'row rewritten %s, after its last PASS (%s)' % (day, last[0])
+					code = (m.get('code') or '').split()
+					forced_here = bool(forced & set(jars_of(m)))
+					outside = [c for c in code if not c.startswith('development/')]
 					if moved:
 						x['state'], x['why'] = 'jar-changed', ', '.join(moved)
+						if code and not forced_here:
+							hit = code_changes(code, _tested_at(last, jars_of(m)))
+							if hit:
+								x['why'] += ', code changed: ' + ', '.join(hit)
+							else:
+								x['state'] = 'jar-only'
+					elif code_changes(outside, _day_end(last[0])):
+						x['state'] = 'code-changed'
+						x['why'] = 'code changed: ' + ', '.join(code_changes(outside, _day_end(last[0])))
 					elif stale:
 						x['state'], x['why'] = 'stale', 'source changed: ' + ', '.join(stale + ([rewritten] if rewritten else []))
 					elif rewritten:
@@ -227,12 +275,16 @@ def plan(argv):
 	tiers = set((opt('--tier') or '').split(',')) - {''}
 	codes = set((opt('--code') or '').split(',')) - {''}
 	release = '--release' in argv
+	full = '--full' in argv
+	if full and '--verify' in argv:
+		print('plan: --full and --verify exclude each other', file=sys.stderr)
+		return 2
 	states = row_states(forced)
 	jars = jar_state()
 	# jars that changed: forced, or any jar some PASSed row of it saw change
 	changed = {j.lower() for j in forced}
 	for x in states:
-		if x['state'] == 'jar-changed':
+		if x['state'] in ('jar-changed', 'jar-only'):
 			changed.update(j for j in jars_of(x['meta']) if any(w.startswith(j + ' ') for w in x['why'].split(', ')))
 	sel, drafts, stale, owner = [], [], [], []
 	for x in states:
@@ -251,7 +303,7 @@ def plan(argv):
 		else:
 			if m['tier'] == 'T1':
 				want = bool(set(jars_of(m)) & changed) and st not in ('current', 'rewritten')
-			elif st in ('jar-changed', 'stale'):
+			elif st in ('jar-changed', 'code-changed', 'stale') or full and st == 'jar-only':
 				want = True
 			if '--never' in argv and (st == 'never' or st == 'draft' and not x['last']):
 				want = True
@@ -283,6 +335,7 @@ def plan(argv):
 						   'state': x['state'], 'why': x['why'], 'tier': x['meta']['tier'], 'phase': x['phase'],
 						   'client': x['meta'].get('client') == 'true'} for x in sel + drafts], indent=1))
 		return 0
+	print('mode: %s' % ('full' if full else 'verify'))
 	print('changed jars: %s' % (', '.join(sorted(changed)) or 'none'))
 	lo, hi = estimate(sel)
 	print('planned: %d rows (%s), about %d to %d min; %d drafts need steps first; %d owner rows (playtest)' % (
@@ -320,6 +373,14 @@ def plan(argv):
 	left = [x for x in states if x['state'] == 'rewritten' and x not in sel and (not codes or x['code'] in codes)]
 	if left:
 		print('%d rewritten rows left out (passed before the rewrite; low priority): --rewritten adds them' % len(left))
+	picked = {x['row']['id'] for x in sel}
+	skipped = [x for x in states if x['state'] == 'jar-only' and x['row']['id'] not in picked
+			   and (not codes or x['code'] in codes)]
+	if skipped:
+		print('%d jar-only rows left out (new jar, mapped code unchanged): --full adds them' % len(skipped))
+	unmapped = sum(1 for x in sel if x['state'] == 'jar-changed' and not x['meta'].get('code'))
+	if unmapped:
+		print('%d planned jar-changed rows have no @@code, so any new build plans them' % unmapped)
 	if release:
 		print('owner playtest list: qrun.py playtest')
 	return 0
@@ -359,13 +420,13 @@ def states_cmd(argv):
 		if codes and x['code'] not in codes:
 			continue
 		per[x['code']][x['state']] += 1
-	cols = ('current', 'jar-changed', 'stale', 'rewritten', 'failed', 'never', 'draft', 'owner', 'superseded')
-	print('%-10s ' % 'code' + ' '.join('%11s' % c for c in cols))
+	cols = ('current', 'jar-changed', 'jar-only', 'code-changed', 'stale', 'rewritten', 'failed', 'never', 'draft', 'owner', 'superseded')
+	print('%-10s ' % 'code' + ' '.join('%12s' % c for c in cols))
 	tot = collections.Counter()
 	for code in sorted(per):
 		tot.update(per[code])
-		print('%-10s ' % code + ' '.join('%11d' % per[code][c] for c in cols))
-	print('%-10s ' % 'total' + ' '.join('%11d' % tot[c] for c in cols))
+		print('%-10s ' % code + ' '.join('%12d' % per[code][c] for c in cols))
+	print('%-10s ' % 'total' + ' '.join('%12d' % tot[c] for c in cols))
 	return 0
 
 
