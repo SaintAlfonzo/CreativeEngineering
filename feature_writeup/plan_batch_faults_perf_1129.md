@@ -99,6 +99,7 @@ SQ-PS15-17, -18, SQ-PS15B-10, SQ-PST-11b, SQ-MDP-06, SQ-RFX-15, SQ-CDNS-11 (prod
 | R7 | P7 glass frames | open | Deep capture first, then decide | 2026-11-29 | AskUserQuestion 2026-11-29 |
 | R8 | P7 sharks | open | "deep capture, then chose fix. expand to other water pathfinders": the capture covers every water-pathing mob, fix chosen after | 2026-11-29 | AskUserQuestion 2026-11-29 |
 | D6 | R3 route | clear | The pack ships no `options.txt` (build_deploy.py trees: kubejs, config, defaultconfigs, server; JEI, Rubidium and Sodium Extra option files are player files), so "pack default 12" is a Creative Common client first-launch default: applied once when the game writes a new `options.txt` (no player setting overwritten), switch and value in `creativecommon-client.toml` | 2026-11-29 | agent default, unconfirmed |
+| R9 | D6 follow-up: pack default for existing installs | open | "Only new installs": no code and no bullet; vanilla's 12 covers new installs, existing settings are left alone; B7 is the dev instance only | 2026-11-29 | AskUserQuestion 2026-11-29 |
 
 ### 1b. Owner questions
 
@@ -212,7 +213,7 @@ On a throwaway `Workspace` copy (D5), three joins per variant, interleaved. JFR 
 
 | Phase | Row | Change | Files | Tests | Changelog |
 |---|---|---|---|---|---|
-| B7 | `#27` | Pack default 12 (D6): Creative Common client sets `renderDistance` 12 on a first launch only (new `options.txt`), switch `[defaults] renderDistance = 12` in `creativecommon-client.toml`, copied to `configs_edited/root_config/config/`; `build_deploy.py` dry run shows the toml in the client payload. Dev instance: the instance's own `options.txt` `renderDistance:8` (player file, never tracked or shipped). The capture defaults (client_capture.md, `renderDistance:6`) stay | Common (client), config | CQ-PF new row: fresh game folder reads 12; existing `options.txt` unchanged | open premise: vanilla 1.19.2 already defaults to 12 on a 64-bit JVM (`Options` constructor), so a first-launch default changes nothing for new installs; only a one-time lowering of existing `options.txt` values above 12 would. Ask before building (which installs, bullet then "Render distance lowered to 12 [kept]") |
+| B7 | `#27` | Pack default (R9): no change, vanilla 1.19.2 already defaults new installs to 12; no code, no config, no changelog bullet. Dev instance: the instance's own `options.txt` `renderDistance:8` (player file, never tracked or shipped). The capture defaults (client_capture.md, `renderDistance:6`) stay | Common (client), config | CQ-PF new row: fresh game folder reads 12; existing `options.txt` unchanged | open premise: vanilla 1.19.2 already defaults to 12 on a 64-bit JVM (`Options` constructor), so a first-launch default changes nothing for new installs; only a one-time lowering of existing `options.txt` values above 12 would. Ask before building (which installs, bullet then "Render distance lowered to 12 [kept]") |
 
 Perf baselines from R3 on compare at the new distance: B6, B8, B9 run at render distance 8 on the Workspace copy; the 2026-11-28 baseline (32) stays the old reference only.
 
