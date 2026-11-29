@@ -152,7 +152,7 @@ Counts: PASS 16 (SQ-PF-16 after the fix), BATCH-FAULT 1 (SQ-PF-13), LOOK 3 (CQ-P
 Goal: move the cheapest In Progress rows to Testing, then the cheapest Planned rows, using existing results first.
 Rows that still need a pack change are out of scope except where listed in 9.5.
 
-### 9.1 No run needed (TODO status moves, waiting on owner approval)
+### 9.1 No run needed (moved to Testing, owner 2026-11-29)
 
 | TODO row | Move | Evidence |
 |---|---|---|
@@ -201,14 +201,13 @@ targeted run).
 ### 9.5 After the 240 village limit is built
 
 `structures/earthfill #18`: SQ-EFB-01 to -06, -08, -11, -16, -21 and the rest of `EFB.qb` (23 rows, fresh group B
-worlds, 60 to 100 min, worldgen phase). Rows that quote the 320 limit are reviewed first. Blocked on the question in
-9.6.
+worlds, 60 to 100 min, worldgen phase). The limit is 240 blocks over air for huge villages only (owner, 2026-11-29);
+smaller sizes keep their limits. Rows that quote the 320 limit are reviewed first.
 
 ### 9.6 Held or owner-only
 
 | Item | Why |
 |---|---|
-| Village limit | Large villages are capped at 160 blocks over air today, huge ones at 320; a flat 240 override would loosen the large ones. Cap huge only, or flat 240? |
 | SQ-RD-26 | depends on `farming/wild-crops #10` (turn on the canopy-proof heightmap, or accept) |
 | CQ-WGE-17 (`structures/testing #1`, `#3`) | draft client row, owner runs it in their world |
 | `creativedelight/framework #5` | SQ-CDQ-04, -07, -08 are draft client rows and the config key list is still unconfirmed |
