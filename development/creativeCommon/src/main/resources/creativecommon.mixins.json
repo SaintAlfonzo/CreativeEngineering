@@ -53,6 +53,7 @@
   ],
   "client": [
     "KubeJSClientResourceScriptsMixin",
+    "KubeJSAllItemTooltipsMixin",
     "CreativeMenuDisableMixin",
     "SyncGlDebugOutputMixin",
     "FdReleaseMixin",

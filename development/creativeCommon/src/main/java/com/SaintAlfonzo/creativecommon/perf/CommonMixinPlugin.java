@@ -54,6 +54,7 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			Map.entry("IwServerLevelTickMixin", List.of("immersive_weathering")),
 			Map.entry("IwBlockGrowthHandlerMixin", List.of("immersive_weathering")),
 			Map.entry("IwBlockGrowthHolderMixin", List.of("immersive_weathering")),
+			Map.entry("KubeJSAllItemTooltipsMixin", List.of("kubejs")),
 			Map.entry("KubeJSClientResourceScriptsMixin", List.of("kubejs")),
 			Map.entry("KubeJSEventHandlerContainerMixin", List.of("kubejs")),
 			Map.entry("KubeJSEventHandlerListenMixin", List.of("kubejs")),

@@ -6,8 +6,10 @@
   "refmap": "solraspberrypie.refmap.json",
   "plugin": "com.SaintAlfonzo.solraspberrypie.RpMixinPlugin",
   "mixins": [
+    "ApplePieConfigPatternMixin",
     "BenefitsHandlerMixin",
     "CarrotConfigDefaultsMixin",
+    "CarrotConfigPatternMixin",
     "CarrotFoodListMixin",
     "FoodInstanceMixin",
     "FoodListAccessor",

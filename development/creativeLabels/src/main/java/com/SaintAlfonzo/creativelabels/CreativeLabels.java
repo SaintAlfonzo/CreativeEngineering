@@ -51,6 +51,7 @@ public class CreativeLabels {
 		CLRegistry.register(modBus);
 		// Sticky It's note and eraser and Labels' label stay out of the creative tabs (sticky_notes.md 3.13).
 		HiddenItems.set(DonorItems::isHidden);
+		modBus.addListener((FMLCommonSetupEvent e) -> DonorItems.resolve());
 		modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(CLNetwork::register));
 		MinecraftForge.EVENT_BUS.register(FacePaperInteractions.class);
 		MinecraftForge.EVENT_BUS.register(AnvilLabels.class);
