@@ -14,7 +14,7 @@ work, decisions and pending tests: [todo/TODO.md](todo/TODO.md). Finished (Compl
 Test prefixes: every prefix, its owner doc and the renamed ones are in
 [testing/test_prefix_index.md](testing/test_prefix_index.md); a new prefix gets its row there before its first test.
 
-<!-- generated:status_index begin readme sha1=5c4e70f000d2 -->
+<!-- generated:status_index begin readme sha1=68ed3503be32 -->
 | Feature | File | Test prefix | Status | Last run (per queue code) | Jars | Note |
 |---|---|---|---|---|---|---|
 | BlockRunner walk speed by surface | [blockrunner.md](blockrunner.md) | `BR-` | BUILT | SQ-PTH r1126q2a 2026-11-27: 1 LOOK; SQ-BRA r1126q 2026-11-26: 1 PASS, 2 FAIL; CQ-PTH r1116 2026-11-16: 1 DEFERRED | creativecompat installed 2026-11-28, creativedevtools installed 2026-11-28, creativedelight installed 2026-11-28 | DEPLOYED, in-game test pending |
@@ -33,7 +33,7 @@ Test prefixes: every prefix, its owner doc and the renamed ones are in
 | Curios slots | [curios_slots.md](curios_slots.md) | `CS-` | BUILT | SQ-CSI r1121b 2026-11-21: 2 PASS | creativeequipment installed 2026-11-23, creativecompat installed 2026-11-28 | BUILT |
 | Stepstools | [stepstool.md](stepstool.md) | `STL-` | BUILT | SQ-STL r1031 2026-10-31: 2 PASS | creativeequipment installed 2026-11-23 | STL-01 to STL-16 pending in game |
 | Feature porting | [feature_porting.md](feature_porting.md) | `FP-` | BUILT | none | creativecompat installed 2026-11-28 | research 2026-10-18 |
-| Baby mobs | [baby_mobs.md](baby_mobs.md) | `BM-` | BUILT | SQ-BM r1126q2a 2026-11-27: 1 BATCH-FAULT | creativeworldgen installed 2026-11-28 | spawn egg on an adult fixed and milestone 2 BUILT 2026-11-01 (babyMobs 1.1.0, waits for the Creative Delight ... |
+| Baby mobs | [baby_mobs.md](baby_mobs.md) | `BM-` | BUILT | SQ-BM r1128q 2026-11-28: 1 LOOK | creativeworldgen installed 2026-11-28 | spawn egg on an adult fixed and milestone 2 BUILT 2026-11-01 (babyMobs 1.1.0, waits for the Creative Delight ... |
 | Trash slot | [trashslot.md](trashslot.md) | `TS-` | VERIFIED | CQ-TSL r1123cxg_try1 2026-11-23: 1 FAIL | creativecompat installed 2026-11-28 | DEPLOYED with 1.0.3, TS-01 to TS-13 pending |
 | Fridge sort item loss | [plan.md](testing/fridge_sort/plan.md) | `FS-` | BUILT | none | creativecompat installed 2026-11-28 | fix DEPLOYED with 1.0.7 (2026-10-18) |
 | Deploy pipeline | [deploy.md](deploy.md) | `DP-` | BUILT | none | tools | BUILT, used for the 1.0.3, 1.0.4, 1.0.6, 1.0.7, 1.0.8, 1.0.9, 1.1.01 to 1.1.06 and 1.2.00 deploys (server ... |
@@ -191,7 +191,7 @@ Test prefixes: every prefix, its owner doc and the renamed ones are in
 | Design rules | [design_rules.md](design_rules.md) | `DR-` | reference | none |  | reference |
 | Privacy rules | [privacy.md](privacy.md) | `PRV-` | BUILT | none | creativecommon pending | 2026-11-22: rules PV-1 to PV-9 and the privacy lint; chat reporting blocked in Creative Common (privacy.md 4.2); owner steps in section 4 |
 | Fixes and compat | [fixes_compat.md](fixes_compat.md) | `FX-` | BUILT | SQ-UC r1126qr 2026-11-26: 1 BATCH-FAULT | creativecompat installed 2026-11-28, creativecommon pending, creativeworldgen installed 2026-11-28, creativeequipment installed 2026-11-23 | DEPLOYED (1.0.3 to 1.0.8, 2.22 with 1.0.8) |
-| Third-party bug fixes | [thirdparty_fixes.md](thirdparty_fixes.md) | `SQ-TPF`, `CQ-TPF` | planned | SQ-TPF r1126q2a 2026-11-27: 1 PASS, 1 FAIL; CQ-TPF r1114 2026-11-14: 61 NOT-RUN | creativecommon pending | 2026-11-14: Debugify config shipped (9 fixes, plan_bugfix_1114.md 2), row and changelog |
+| Third-party bug fixes | [thirdparty_fixes.md](thirdparty_fixes.md) | `SQ-TPF`, `CQ-TPF` | BUILT | SQ-TPF r1126q2a 2026-11-27: 1 PASS, 1 FAIL; CQ-TPF r1114 2026-11-14: 61 NOT-RUN | creativecommon pending | 2026-11-14: Debugify config shipped (9 fixes, plan_bugfix_1114.md 2), row and changelog |
 | Jar handle leak | [jar_handle_leak.md](jar_handle_leak.md) | `CQ-FDR-` | VERIFIED | CQ-FDR r1115 2026-11-15: 4 PASS | creativecommon pending | BUILT and installed 2026-11-14 |
 | Log warnings | [log_warnings.md](log_warnings.md), [log_warnings_lists.md](log_warnings_lists.md) | `LW-` | reference | none |  | written 2026-10-24 |
 | Cans | [cans.md](cans.md) | `CN-` | BUILT | SQ-VNG r1123cd 2026-11-23: 2 PASS; SQ-CNP r1123cd 2026-11-23: 1 PASS; SQ-CNG r1123cd 2026-11-23: 3 PASS | creativedelight installed 2026-11-28 | 2026-11-02 night: Canned Goods repacked as a CD member (9) BUILT, CD jar installed 2026-11-02 23:16, not ... |

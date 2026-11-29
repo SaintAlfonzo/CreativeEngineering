@@ -4,8 +4,8 @@ Test prefix **FF-** · Last updated **2026-11-02** · Overall status **Produce f
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=46410ca4400d -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 91 open TODO rows (Planned 12, Pinned 4, In Progress 33, Testing 42), 6 Complete.
+<!-- generated:status_index begin open_work sha1=f07ff2344d77 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 91 open TODO rows (Planned 12, Pinned 4, In Progress 34, Testing 41), 6 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -41,6 +41,7 @@ Test prefix **FF-** · Last updated **2026-11-02** · Overall status **Produce f
 | `baking/sweets #4` | In Progress | S C P T | Ice cream rework |
 | `cans/canning #8` | In Progress | S P | Canning automation |
 | `cooking/oven #7` | In Progress | S P | Cooking pot recipes that suit the oven |
+| `creativedelight/framework #11` | In Progress | S+ | Move members from `global.foodFamily` to `global.CD.food` |
 | `dishes/ingredients #9` | In Progress | S C P T | Cheese |
 | `dishes/ingredients #22` | In Progress | S C P | Honeycomb as sugar, honey and spread |
 | `dishes/jams #3` | In Progress | S C P | Recipes use jam, never bottled jam or jelly |
@@ -72,7 +73,6 @@ Test prefix **FF-** · Last updated **2026-11-02** · Overall status **Produce f
 | `baking/baked-goods #37` | Testing | S+ P | Zucchini quiche sequenced assembly fails to load |
 | `cans/canning #17` | Testing | S P | All feasts cannable |
 | `cooking/kitchen #21` | Testing | S+ C P | Coaster tag: models or cuts |
-| `creativedelight/framework #11` | Testing | S+ | Move members from `global.foodFamily` to `global.CD.food` |
 | `creativedelight/framework #12` | Testing | S+ C | Hand-written family rows onto `global.CD.food` |
 | `dishes/ingredients #8` | Testing | SQ-FF-21 SQ-FF-26 | Produce fixes |
 | `dishes/ingredients #10` | Testing | S+ C P T | Fats and oils: animal fat, blubber, cooking oil |

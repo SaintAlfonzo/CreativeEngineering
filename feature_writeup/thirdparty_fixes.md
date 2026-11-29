@@ -8,12 +8,12 @@ when so many Debugify fixes end up off that a port is cleaner (owner, 2026-11-13
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=434b92d41968 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Planned 1), 0 Complete.
+<!-- generated:status_index begin open_work sha1=eeca16dabce7 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (In Progress 1), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `largecontent/mod-additions #80` | Planned | S C P | Packet Fixer and Debugify Reforged: open vanilla 1.19.2 bug fixes |
+| `largecontent/mod-additions #80` | In Progress | S C P | Packet Fixer and Debugify Reforged: open vanilla 1.19.2 bug fixes |
 <!-- generated:status_index end open_work -->
 
 | Part | Status |

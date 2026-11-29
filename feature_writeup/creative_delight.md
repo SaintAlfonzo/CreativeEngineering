@@ -38,20 +38,20 @@ engine" now means these scripts.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=3b4760898f88 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 39 open TODO rows (Pinned 2, In Progress 2, Testing 35), 15 Complete.
+<!-- generated:status_index begin open_work sha1=5d15554c20d8 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 39 open TODO rows (Pinned 2, In Progress 3, Testing 34), 15 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `creativedelight/framework #9` | Pinned | none | Donor jars downloaded by the build |
 | `creativedelight/qol #3` | Pinned | S | QoL-3 Food types and the Quark saturation word |
 | `creativedelight/framework #4` | In Progress | S+ | Build the food dict (category, form, state keys with subdict masks) |
+| `creativedelight/framework #5` | In Progress | S+ | CD config keys and the `global.CD` API |
 | `creativedelight/framework #6` | In Progress | none | Move-diff harness: no id, recipe or tag lost |
 | `baking/baked-goods #37` | Testing | S+ P | Zucchini quiche sequenced assembly fails to load |
 | `creativebrewing/move #1` | Testing | S P | Move potion brewing, alcohol, Vinery and effect content into Creative Brewing |
 | `creativedelight/framework #1` | Testing | S~ C | Run the framework scratch tests |
 | `creativedelight/framework #3` | Testing | none | Check the MIT notices |
-| `creativedelight/framework #5` | Testing | S+ | CD config keys and the `global.CD` API |
 | `creativedelight/framework #7` | Testing | none | Generators write into the CD script tree |
 | `creativedelight/framework #8` | Testing | S~ | Compartment pattern for Java (loaded only when a mod is) |
 | `creativedelight/framework #10` | Testing | S | Stale upstream member jar beside CD wins |

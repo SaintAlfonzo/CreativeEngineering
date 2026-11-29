@@ -173,7 +173,7 @@ Pack hygiene,pack_hygiene.md,PH-,BUILT,creativedelight,,AUDIT 2026-10-27: 55 fin
 Design rules,design_rules.md,DR-,reference,,,reference,reference,audit 2026-11-16: reference document; TODO rows cite it as their writeup,2026-11-16
 Privacy rules,privacy.md,PRV-,BUILT,creativecommon,"CQ-PRV, SQ-PRV",2026-11-22: rules PV-1 to PV-9 and the privacy lint; chat reporting blocked in Creative Common (privacy.md 4.2); owner steps in section 4,,,
 Fixes and compat,fixes_compat.md,FX-,BUILT,"creativecompat, creativecommon, creativeworldgen, creativeequipment","CQ-CHK, SQ-LR, SQ-UC","DEPLOYED (1.0.3 to 1.0.8, 2.22 with 1.0.8)",,,
-Third-party bug fixes,thirdparty_fixes.md,"SQ-TPF, CQ-TPF",planned,creativecommon,"CQ-TPF, SQ-TPF","2026-11-14: Debugify config shipped (9 fixes, plan_bugfix_1114.md 2), row and changelog",,,
+Third-party bug fixes,thirdparty_fixes.md,"SQ-TPF, CQ-TPF",BUILT,creativecommon,"CQ-TPF, SQ-TPF","2026-11-14: Debugify config shipped (9 fixes, plan_bugfix_1114.md 2), row and changelog",,,
 Jar handle leak,jar_handle_leak.md,CQ-FDR-,VERIFIED,creativecommon,CQ-FDR,BUILT and installed 2026-11-14,,,
 Log warnings,"log_warnings.md, log_warnings_lists.md",LW-,reference,,,written 2026-10-24,reference,audit 2026-11-16: reference document; TODO rows cite it as their writeup,2026-11-16
 Cans,cans.md,CN-,BUILT,creativedelight,"CQ-CNG, CQ-CNP, SQ-CNG, SQ-CNP, SQ-VNG","2026-11-02 night: Canned Goods repacked as a CD member (9) BUILT, CD jar installed 2026-11-02 23:16, not ...",,,
