@@ -419,6 +419,7 @@
 - **Removed:** Canned Legendary Roll Medley and Canned Mythical Roll Medley. Existing ones in worlds are deleted.
 - **Removed:** Bibimbap, Kebab Wrap and Kebab Sandwich and their recipes. Existing ones in worlds stay.
 - **New:** Cooking Pot recipes for the chocolate, caramel and honey coated foods and the Create Confectionery candies: 2 foods and 3 coating items make 2.
+- **Fixed:** The Vegetable Omelet was put down as Display Delight's dish instead of its own placed dish.
 
 ## Corpses <!-- icon: minecraft:skeleton_skull -->
 
@@ -726,6 +727,12 @@
 - **Fixed:** The breaking cracks on Straw, Hay and Canvas Rugs also covered their fringe outside the block.
 - **Changed:** With the Copycat Framed Block resource pack on, framed blocks and their tools keep their Framed Blocks names [Framed Copycat names, Copycat Hammer].
 
+## World Generation
+
+- **Fixed:** Lone villagers never spawned in plains and meadows; a pig spawned in their place.
+- **Fixed:** Ruin clusters, ruin scatters and the ruins around temples and camps could stand over deep water or a drop; they now need dry ground.
+- **Fixed:** Farmer's Structures cook houses never built their extra rooms.
+
 ## Privacy
 
 - **New:** Chat is never signed, so nothing a player writes can be reported to Mojang. No chat reports or telemetry are sent, and the Microsoft account block list is not loaded. Players who need signed chat can turn this off in the client config.
@@ -815,3 +822,4 @@
 - **New:** Dropped items burn on a lit campfire as in fire; items that survive fire are kept.
 - **Fixed:** Dropped items with Curse of Ascension did not rise, and ones with Curse of Fleeting did not push mobs and players away.
 - **Changed:** Totems of Undying and tridents sink and survive fire [totems floated].
+- **Changed:** Rustic Delight's Coffee, Cherry Blossom Coffee and Chocolate Coffee float and burn like food.
