@@ -151,6 +151,9 @@ shell s=$(ls */serverconfig/create_gravity-server.toml | head -1); grep -E "biom
 > difficulty normal
 > kill @e[tag=cco08]
 > execute in minecraft:the_end run forceload add 0 0
+# r1129g fix 2026-11-29: this set has no Compat; since the wave 2 carve (6255b4b3e) the dedicated-server biome-list build is Compat's CreateGravityServerStartMixin, so without it Create Gravity's list stays empty until a reload (upstream behavior, r1128q s12: End zombie landed at vanilla speed). A /reload builds it.
+> reload
+waitlog CreateGravity/\]: Reloaded configuration 120
 pace 1
 > execute in minecraft:the_end run summon minecraft:zombie 0 250 0 {Silent:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["cco08","cco08e"]}
 > execute in minecraft:overworld run summon minecraft:zombie 3 250 3 {Silent:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["cco08","cco08o"]}

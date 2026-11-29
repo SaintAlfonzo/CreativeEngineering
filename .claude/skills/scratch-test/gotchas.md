@@ -576,6 +576,16 @@ defaultconfigs, no-player gaps, KubeJS renames) are in
 - A drive refused at start (RUNNER claim) still leaves `perf/runs/RUN/drive/state.json`, so the next `drive start` of the same id refuses with "state.json exists": `drive resume RUN` it (r1123cx 2026-11-23).
 - `todo.py set|log` take the row id as separate words with the `#n` last (`todo.py log decor-and-framed-blocks "#3" TEXT`); a quoted `"family #3"` one-word id answers `row id like "food/salt #3"`.
 
+- **NumaRevive downs players instead of killing them** (r1129g, 2026-11-29): with `numarevive` in the set, `/kill` and any
+  lethal hit put a player into its critical state (Health reads 20, no death, no corpse; `damage = false` ignores later
+  hits) until `death_time` (30 s) runs out. A row that needs a player death (corpses, death drops, respawn) drops it:
+  `serve --drop "numarevive-*.jar"` on a client, `-"numarevive-*"` in a server modset.
+- **Create Gravity without Compat on a dedicated server** (r1129g): its biome list is built only by Compat's
+  `CreateGravityServerStartMixin`; a set without Compat gets no low gravity until a `/reload` (wait for
+  `CreateGravity/]: Reloaded configuration`).
+- **Slow-tier melts are 5 % rolls** (r1129g): packed ice and shaped AP packed ice step on `slowMeltChance` 0.05 about
+  every 100 ticks, so a 6000-tick wait misses a block about 4.6 % of the time; use 24000 for a row with several cells.
+
 ## Worldgen and structures
 
 - New level-name per run = fresh world; any worldgen-registry or biome-layout change needs one. Repeat searches in the

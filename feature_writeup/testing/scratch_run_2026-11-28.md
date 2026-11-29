@@ -222,3 +222,76 @@ Resumable: `python3 tools/scratch_query/qrun.py drive resume r1128q` (state perf
   `qrun.py drive status r1128q`.
 
 - 2026-11-29: owner judged the CQ-CMP-41, CQ-CMP-33 and CQ-RPS-14 shots: all good (PASS). Gate counts now PASS 30, FAIL 2 (fixed, rerun pending), BATCH-FAULT 5, LOOK 0.
+
+### 8.3 Wave 1 gate finish (r1129g, 2026-11-29 03:02 to 03:55)
+
+Runner subagent of the end-of-session test pass (plan_wave1_rebuild.md 7, "Left to finish P7" items 1 to 3; owner
+rulings plan_load_tick_perf.md R17). Jars: `mods/` as installed, `NOSWAP=1` (newer perf builds of Common, Compat,
+Devtools and Raspberry Pie in build/libs and jar_archive/perf_hold/ not used): Common 1.3.0+e6bb01ddc (sha1 f3b3ad2a...),
+Compat 1.0.0+1b3c60f03 (54d99f4d...), Raspberry Pie 1.0.0+e6bb01ddc (735a868d...), Devtools e6bb01ddc. Perf capture
+skipped (short targeted run). Drives `perf/runs/r1129g` (5 steps, 8 rows), reruns `r1129gr`, `r1129gr2`; clients
+`perf/runs/r1129g/cli_*`, pair `pair_rps15`; run-only probe `tools/scratch_query/batches/r1129/cmp_kill_diag.qb`.
+
+Run notes:
+
+- 03:02 `session_role.py test`; RUNNER.md claimed. `check_all.py --fast` exit 0 (50 run, 0 failed). `game_jvms.sh`
+  empty, 70 GB free (no cleanup). `jarstamp.py pending`: Common, Compat, Devtools a1ec37ac8 and Raspberry Pie
+  40bc5af4f built, not installed (perf builds, held by the orchestrator). Release jar sha1s in `mods/` equal the plan 7
+  table.
+- 03:0x item 1, judged the r1128q gate rows (s10 to s12): SQ-CC12-02, -03 PASS. SQ-CCO-08 BATCH-FAULT: both zombies
+  read gravity 0.08 and the End one landed at vanilla speed. Cause: the CCO set has no Compat, and since the wave 2
+  carve (6255b4b3e, 2026-11-24) the dedicated-server biome-list build is Compat's `CreateGravityServerStartMixin`;
+  without it Create Gravity's list stays empty until a reload (upstream behavior, documented in that mixin). r1123ccr
+  passed before the carve. Row fix: `> reload` plus a waitlog on Create Gravity's `Reloaded configuration` before the
+  summons (third fix on the row; done anyway because the cause is proven from the source and the fix only adds a setup
+  step). Rerun in r1129g step 1: PASS.
+- 03:05 drive r1129g (item 2, 8 rows): SQ-CCO-08, SQ-SLT-03, SQ-MELT-11, -17, -18 PASS, SQ-MELT-20 FAIL (wall cell not
+  melted), SQ-RDB-02, SQ-RFX-28 PASS (looks judged from text). 03:21 done.
+- BF-FIX SQ-MELT-20: rerun r1129gr (with a `cdevtest state` read of the wall cell) melted the wall but missed the slab.
+  Shaped Architect's Palette packed ice steps on `slowMeltChance` 0.05 per roll, one roll about every 100 ticks
+  (melting.md), so 6000 ticks leave each of the 7 blocks a 4.6 % chance of no step (about 28 % that one of them
+  misses). Fix: `tickwarp 24000` (about 240 rolls). Rerun r1129gr2: PASS (14 checks). The r1129g and r1129gr results
+  reclassified BATCH-FAULT. SQ-MELT-11 and -18 use the same 6000-tick wait for slow-tier blocks and passed; they carry
+  the same small flake risk (not changed).
+- 03:33 full-pack capture client (Distant Horizons dropped) for item 3, CQ-CMP-21 and -26 diagnostic: `/kill PerfEval`
+  reports "Killed" and Common's damage log sees outOfWorld 3.4E38, but Health stays 20, Pos unchanged, no corpse; Instant
+  Damage XI (6144 magic) does nothing either; "PerfEval fell out of the world" follows 5 to 15 s later. Cause:
+  NumaRevive (`numarevive-1.19-1.2-RELEASE.jar`, third-party, `config/numarevive-common.toml` `death_time = 30`,
+  `damage = false`): a lethal hit puts the player into its critical state instead of a death, so no corpse exists when
+  the row looks for it. Not a Common, Compat or Corpse regression. Relaunched with `--drop "numarevive-*.jar"`: `/kill`
+  killed at once, respawn at the spawn point, corpse with the iron chestplate (PRB-CMPKILL-01). Rows CQ-CMP-21, -26
+  rerun: all checks passed, LOOKs open (owner shots, `test_captures/judgement/qrun_cli_cmp_nr2/`). Row fix: both rows
+  now `time set noon` and `weather clear` (the fresh capture world starts at night; the first shots were dark) and carry
+  a note that their client needs `--drop "numarevive-*.jar"`.
+- 03:49 Raspberry Pie pair (r1128g/rpsA server, same jar sha1s; `cli_drops.py` drop list) with the row's `--config
+  config/solraspberrypie-client.toml:dietLog:extraWidth="x"`: CQ-RPS-15 32 of 32 checks passed (Forge corrected
+  extraWidth to 48; HARDEST after EASIEST), LOOK open for the owner (sort-order shots `test_captures/judgement/qrun_pair_rps15/`).
+- `game_jvms.sh` empty after each client; all JVMs were this run's own.
+- P8 agent part (gate has no product FAIL): tags moved locally (annotated, not pushed): `creativecommon-1.3.0` ->
+  e6bb01ddc, `creativecompat-1.0.0` -> 1b3c60f03, `solraspberrypie-1.0.0` -> e6bb01ddc. Upload folder
+  `deploy/wave1_upload/` (untracked): the three jars from `mods/` with `SHA1SUMS.txt` (equal to plan 7), the three file
+  changelogs and three page texts from `project_pages/`, `raspberry_pie_sources/` (`rp_libs.py sources`:
+  solapplepie 2.2.0 sha1 dfa2f096..., SoL-Carrot 1.14.0 at ddb1729 sha1 440210b0...).
+- Queue Run log entry not added: the Run log sits in SALT.qb's rendered block and no run since r1125blk2 added one
+  (run default 3).
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-CC12-02 | PASS | r1128q s10: Common, Compat 1b3c60f03, Calendar, Devtools; config written, 0 KubeJS errors (server and startup) |
+| SQ-CC12-03 | PASS | r1128q s11: full pack, no mixin apply error, third-party optional-class lines only, 26 of 26 jar startup files, 766 aliases |
+| SQ-CCO-08 | PASS | r1129g s00 after the `/reload` fix: End zombie gravity 0.016, Motion[1] -0.716 vs overworld -2.777 at 0.08 |
+| SQ-SLT-03 | PASS | r1129g s01: only the allowed FAIL lines; salt:salt_block beside water dissolves in 1 tick (Compat 1b3c60f03) |
+| SQ-MELT-11 | PASS | r1129g s02: 20 checks (salt_pk melts on Compat 1b3c60f03) |
+| SQ-MELT-17 | PASS | r1129g s02: 11 checks |
+| SQ-MELT-18 | PASS | r1129g s02: 13 checks |
+| SQ-MELT-20 | PASS | r1129gr2 after the 24000-tick fix: 14 checks (r1129g, r1129gr BATCH-FAULT: one 5 % slow roll missed) |
+| SQ-RDB-02 | PASS | r1129g s03: recipes 267=267, loot and items SAME, tag differences all allowlisted, coffees food 8/8 |
+| SQ-RFX-28 | PASS | r1129g s04: no broken config comments; dev dates and plan refs still in some player-facing comments (cosmetic) |
+| CQ-CMP-21 | LOOK | all checks passed with NumaRevive dropped; owner shots `test_captures/judgement/qrun_cli_cmp_nr2/CQ-CMP-21_*` |
+| CQ-CMP-26 | LOOK | all checks passed, no `custom elytra failed` line; owner shots `qrun_cli_cmp_nr2/CQ-CMP-26_*` |
+| CQ-RPS-15 | LOOK | 32 of 32 checks with the extraWidth launch option; owner shots `test_captures/judgement/qrun_pair_rps15/CQ-RPS-15_*` |
+
+Wave 1 gate now: every server row PASS, no product FAIL open, no jar rebuilt; LOOK 3 (owner shots CQ-CMP-21, -26,
+CQ-RPS-15). Left for the owner: those three shot reviews, `git push -f origin creativecommon-1.3.0
+creativecompat-1.0.0 solraspberrypie-1.0.0`, the uploads from `deploy/wave1_upload/` (Common, Compat, Raspberry Pie,
+then the Raspberry Pie GitHub release on its tag with the two source zips).

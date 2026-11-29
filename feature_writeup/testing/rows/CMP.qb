@@ -771,6 +771,9 @@ look corpse_gold: the corpse wears the gold helmet (its own cosmetic stack), not
 # Corpse menu indices (Corpse 1.0.17 + Compat): 0-3 armor helmet first, 4 offhand, 5-31 main, 32-40 hotbar,
 # 41-76 player inventory, 77-80 cosmetic helmet to boots, 81+ curios sorted by slot id (back, belt, necklace, ring).
 # The render-toggled curio (Curios' eye button) has no command: that part stays a hand check
+# r1129g 2026-11-29: client launched with `--drop "numarevive-*.jar"` (NumaRevive downs the player instead of a /kill death, so no corpse; PRB-CMPKILL-01 to -03); daylight for the shots (the fresh capture world starts at night)
+> time set noon
+> weather clear
 > gamerule keepInventory false
 > gamerule doImmediateRespawn true
 > fill -4 100 -4 6 100 8 minecraft:stone
@@ -1014,6 +1017,9 @@ look 4 script lines; jar crop recipes = pack folder count, 2 tags
 # 41-76 player inventory, 77-80 cosmetic helmet to boots, 81+ curios sorted by slot id (back, belt, necklace, ring).
 # Customizable Elytra NBT (read from the 1.7.4 jar: WingInfo.left / right, display.color, BlockEntityTag Base + Patterns):
 # left wing dyed red, right wing a white banner with a black cross; if own_wings shows plain wings, craft the elytra by hand
+# r1129g 2026-11-29: client launched with `--drop "numarevive-*.jar"` (NumaRevive downs the player instead of a /kill death, so no corpse; PRB-CMPKILL-01 to -03); daylight for the shots (the fresh capture world starts at night)
+> time set noon
+> weather clear
 > gamerule keepInventory false
 > gamerule doImmediateRespawn true
 > fill -4 100 -4 6 100 8 minecraft:stone

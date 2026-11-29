@@ -1602,7 +1602,8 @@ sleep 3
 > cdevtest randomtick 2192 -62 2271 2300 -60 2285 3000
 waitlog \[cdevtest\] verb=randomtick .*done=1 180
 # r1128g judge: slow-tier ice and the icicle have no random tick; the source only schedules their melt tick (100 ticks apart, 5% for the slow tier), and cdevtest randomtick advances no game time, so the 2026-11-28 rewrite never reached them (tickwarp did on 2026-11-26): run game ticks too
-> cdevtest tickwarp 6000
+# r1129g fix 2026-11-29: shaped AP packed ice steps on slowMeltChance 0.05 per roll, one roll about every 100 ticks (melting.md), so 6000 ticks left each block a 4.6 % chance of no step (one of the 7 missed in each r1129g run: wall, then slab); 24000 ticks = about 240 rolls
+> cdevtest tickwarp 24000
 waitlog verb=tickwarp end=done 600
 > execute if block 2200 -61 2272 minecraft:ice run say SQ-MELT-20-polished
 > execute if block 2200 -61 2272 minecraft:water run say SQ-MELT-20-polished
@@ -1613,6 +1614,8 @@ waitlog verb=tickwarp end=done 600
 > execute if block 2236 -61 2272 minecraft:air run say SQ-MELT-20-slab
 > execute if block 2248 -61 2272 minecraft:air run say SQ-MELT-20-stairs
 > execute if block 2260 -61 2272 minecraft:air run say SQ-MELT-20-wall
+# r1129g: the wall cell alone stayed unmelted once (2026-11-29, Compat 1b3c60f03); read its state for the evidence
+> cdevtest state 2260 -61 2272
 > execute if block 2272 -61 2272 minecraft:air run say SQ-MELT-20-vslab
 > execute if block 2200 -61 2284 architects_palette:polished_packed_ice run say SQ-MELT-20-torch_unchanged
 expect SQ-MELT-20-dispenser_full_ice$

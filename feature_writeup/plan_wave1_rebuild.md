@@ -10,14 +10,13 @@ more. Inputs: [page audit](project_pages/page_audit_2026-11-26.md), scratch run 
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=e92290f8f58c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 14 open TODO rows (Planned 3, In Progress 1, Testing 10), 0 Complete.
+<!-- generated:status_index begin open_work sha1=83a0013969c7 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 14 open TODO rows (Planned 2, In Progress 1, Testing 11), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `creative-common-publish #9` | Planned |  | P8 release: tag creativecommon-1.3.0, upload Common first, then the dependents |
 | `generators-and-tests #30` | Planned | CQ-MELT-02 CQ-CMP-21 CQ-CMP-26 CQ-RPS-14 CQ-RPS-15 | Row fixes from the owner screenshot review: CQ-MELT-02 capture shows no tooltip; CQ-CMP-21 belt and elytra not judgeable; CQ-RPS-15 food dict shots inconclusive |
-| `publish-readiness #9` | Planned |  | Wave 1 rebuild: release jars from a clean commit and the targeted gate on them (plan sections 3 and 4) |
 | `publish-readiness #4` | In Progress |  | Release ledger (version, tag, sha1, date, site); Common 1.2.0 recorded as published |
 | `creative-common-publish #24` | Testing | CQ-CC13-05 | Potion names missing from the Common jar |
 | `creative-common-publish #25` | Testing |  | Project page corrections from the 2026-11-26 audit |
@@ -26,6 +25,7 @@ more. Inputs: [page audit](project_pages/page_audit_2026-11-26.md), scratch run 
 | `creative-compat-publish #28` | Testing |  | Project page corrections from the 2026-11-26 audit |
 | `creative-compat-publish #29` | Testing | S | Salt sources that do not random tick (The Salt's Salt Dust Block, the Hearth and Harvest salt licks) never melted packed ice beside them, and the Salt Dust Block never dissolved in water: added to [melting] extraRandomTickBlocks |
 | `decor-and-framed-blocks #3` | Testing | SQ-NS-01 | Nightstand storage is player access only: remove the Compat item handler so hoppers and pipes cannot use it |
+| `publish-readiness #9` | Testing | CQ-CMP-21 CQ-CMP-26 CQ-RPS-15 | Wave 1 rebuild: release jars from a clean commit and the targeted gate on them (plan sections 3 and 4) |
 | `raspberry-pie-publish #36` | Testing |  | Project page corrections and Carrot hearts decision from the 2026-11-26 audit |
 | `raspberry-pie-publish #37` | Testing | CQ-RPS-14 | Drop confirm panel counts the lowered Adjustment entry and shows its icon, marked as lowered (it said 0 foods age out) |
 | `raspberry-pie-publish #38` | Testing | SQ-RPS-16 | Raspberry Pie jar turns Carrot Edition hearts and milestones off by default |
@@ -157,6 +157,10 @@ Left to finish P7 (one short run, about 1 hour; not the r1128q resume):
 3. Client rows: CQ-CMP-21, -26 diagnostic client (reads in scratch_run_2026-11-28.md 8.2), CQ-RPS-15 with
    `--config extraWidth="x"`.
 4. Done 2026-11-29: owner judged the CQ-CMP-41, CQ-CMP-33, CQ-RPS-14 shots all good (PASS).
+5. Done 2026-11-29 (r1129g, scratch_run_2026-11-28.md 8.3): items 1 to 3 run; every server row PASS (row fixes only:
+   SQ-CCO-08 `/reload`, SQ-MELT-20 longer wait), no product FAIL, no rebuild; CQ-CMP-21, -26 (client without NumaRevive,
+   which downs instead of killing) and CQ-RPS-15 passed every check, their shots wait for the owner. P8 agent part done:
+   tags moved locally (not pushed), upload folder `deploy/wave1_upload/`.
 A product FAIL sends that jar back to P6 (rebuild clean, new sha1, its tag moves) and goes to the owner as hold or ship.
 
 P8 (after P7 is clean): agent moves the tags locally (annotated, as the earlier Common tags: `git tag -f -a
