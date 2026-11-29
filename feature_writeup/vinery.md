@@ -4,12 +4,11 @@ Test prefix **VN-** · Last updated **2026-10-01** · Overall status **reference
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=b605849630a5 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 2, Testing 1), 0 Complete.
+<!-- generated:status_index begin open_work sha1=fe91c750d1a0 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `alcohol/vineryport #8` | Planned | none | 1.3.10 reference tests |
 | `alcohol/vineryport #28` | Planned | S P | Vinery trees grow upward on themselves (config) |
 | `alcohol/vineryport #7` | Testing | S+ C P | Hopper jams |
 <!-- generated:status_index end open_work -->
@@ -325,6 +324,9 @@ Wild jungle vines spawn at a random stage from 0 to 2.
 ## 7. In-game test suite
 
 Tooltip tests are TT-14 and TT-15 in [tooltips.md](tooltips.md). JEI tests are VJ- in [vinery_jei.md](vinery_jei.md).
+
+Retired 2026-11-28 (owner): the tests here that describe Vinery 1.3.10 and were not rewritten for the backport are not run
+any more (TODO `alcohol/vineryport #8`).
 
 **Machines**
 - [ ] **VN-01 Pot fill and stomp:** put 6 red grapes in a Grapevine Pot one at a time -> the floor drops on the 6th. A 7th grape is refused. Jump on it 3 times -> 2 empty wine bottles give 2 red grape juices, and the pot is empty afterwards.
