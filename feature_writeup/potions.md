@@ -2,8 +2,8 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=25bc04fff1e9 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 6, Testing 1), 3 Complete.
+<!-- generated:status_index begin open_work sha1=caf534bd1289 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Planned 5, Testing 1), 4 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -11,7 +11,6 @@
 | `potions/enchanting #8` | Planned | S P | Floral enchantment: BlockRunner slowdown speed |
 | `potions/potions #2` | Planned | S | Batch sizes differ between machines |
 | `potions/potions #4` | Planned | S P | Placeholder reagents |
-| `potions/potions #6` | Planned | S P T | Saturation potion strength |
 | `potions/potions #10` | Planned | S P | Every vanilla effect brewable through the pack's own systems |
 | `creative-common-publish #24` | Testing | CQ-CC13-05 | Potion names missing from the Common jar |
 <!-- generated:status_index end open_work -->
