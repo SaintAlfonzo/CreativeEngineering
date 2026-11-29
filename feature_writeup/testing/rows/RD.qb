@@ -1343,6 +1343,7 @@ bootreject (?i)(Couldn't parse|Failed to (load|parse)|Invalid|Unknown).*(biome_t
 @jars creativecommon creativedelight
 @reviewed 2026-11-28
 # r1126q I26 (plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL rolled the upstream ids oceanic_delight:gameplay/fishing_net_on_*, which the pack does not ship (Dropped 0 items on all 5000 rolls); the pack tables are creativedelight:gameplay/fishing_net/kelp and /sea_grass
+# 2026-11-29 (owner, r1128q): each 500-roll burst runs at pace 0.02 (the batch default pace 2 made the row 2.8 h); the stacks stay in the glass box and are counted within seconds
 # r1126q (2026-11-26): written from the FN-03 pattern (locate, glass box, repeat 500 loot spawn, zcount); the percentages are judged by look from the merged stacks (add the xN counts); `say FN02 <biome> <table>` marks each zcount line
 > execute positioned 0 70 0 run locate biome minecraft:warm_ocean
 waitlog (The nearest minecraft:warm_ocean|Could not find) 300
@@ -1351,17 +1352,21 @@ capture W nearest minecraft:warm_ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 sleep 5
 > fill {W1-3} 119 {W3-3} {W1+3} 123 {W3+3} minecraft:glass hollow
 > kill @e[type=minecraft:item]
+pace 0.02
 repeat 500
 > loot spawn {W1} 121 {W3} loot creativedelight:gameplay/fishing_net/kelp
 end
+pace 2
 sleep 3
 > say FN02 warm_ocean kelp
 > zcount {W1-2} 120 {W3-2} {W1+2} 122 {W3+2}
 sleep 2
 > kill @e[type=minecraft:item]
+pace 0.02
 repeat 500
 > loot spawn {W1} 121 {W3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
+pace 2
 sleep 3
 > say FN02 warm_ocean sea_grass
 > zcount {W1-2} 120 {W3-2} {W1+2} 122 {W3+2}
@@ -1373,17 +1378,21 @@ capture L nearest minecraft:lukewarm_ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 sleep 5
 > fill {L1-3} 119 {L3-3} {L1+3} 123 {L3+3} minecraft:glass hollow
 > kill @e[type=minecraft:item]
+pace 0.02
 repeat 500
 > loot spawn {L1} 121 {L3} loot creativedelight:gameplay/fishing_net/kelp
 end
+pace 2
 sleep 3
 > say FN02 lukewarm_ocean kelp
 > zcount {L1-2} 120 {L3-2} {L1+2} 122 {L3+2}
 sleep 2
 > kill @e[type=minecraft:item]
+pace 0.02
 repeat 500
 > loot spawn {L1} 121 {L3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
+pace 2
 sleep 3
 > say FN02 lukewarm_ocean sea_grass
 > zcount {L1-2} 120 {L3-2} {L1+2} 122 {L3+2}
@@ -1395,17 +1404,21 @@ capture P nearest minecraft:ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 sleep 5
 > fill {P1-3} 119 {P3-3} {P1+3} 123 {P3+3} minecraft:glass hollow
 > kill @e[type=minecraft:item]
+pace 0.02
 repeat 500
 > loot spawn {P1} 121 {P3} loot creativedelight:gameplay/fishing_net/kelp
 end
+pace 2
 sleep 3
 > say FN02 ocean kelp
 > zcount {P1-2} 120 {P3-2} {P1+2} 122 {P3+2}
 sleep 2
 > kill @e[type=minecraft:item]
+pace 0.02
 repeat 500
 > loot spawn {P1} 121 {P3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
+pace 2
 sleep 3
 > say FN02 ocean sea_grass
 > zcount {P1-2} 120 {P3-2} {P1+2} 122 {P3+2}
@@ -1417,17 +1430,21 @@ capture C nearest minecraft:cold_ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 sleep 5
 > fill {C1-3} 119 {C3-3} {C1+3} 123 {C3+3} minecraft:glass hollow
 > kill @e[type=minecraft:item]
+pace 0.02
 repeat 500
 > loot spawn {C1} 121 {C3} loot creativedelight:gameplay/fishing_net/kelp
 end
+pace 2
 sleep 3
 > say FN02 cold_ocean kelp
 > zcount {C1-2} 120 {C3-2} {C1+2} 122 {C3+2}
 sleep 2
 > kill @e[type=minecraft:item]
+pace 0.02
 repeat 500
 > loot spawn {C1} 121 {C3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
+pace 2
 sleep 3
 > say FN02 cold_ocean sea_grass
 > zcount {C1-2} 120 {C3-2} {C1+2} 122 {C3+2}
@@ -1439,17 +1456,21 @@ capture R nearest minecraft:river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 sleep 5
 > fill {R1-3} 119 {R3-3} {R1+3} 123 {R3+3} minecraft:glass hollow
 > kill @e[type=minecraft:item]
+pace 0.02
 repeat 500
 > loot spawn {R1} 121 {R3} loot creativedelight:gameplay/fishing_net/kelp
 end
+pace 2
 sleep 3
 > say FN02 river kelp
 > zcount {R1-2} 120 {R3-2} {R1+2} 122 {R3+2}
 sleep 2
 > kill @e[type=minecraft:item]
+pace 0.02
 repeat 500
 > loot spawn {R1} 121 {R3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
+pace 2
 sleep 3
 > say FN02 river sea_grass
 > zcount {R1-2} 120 {R3-2} {R1+2} 122 {R3+2}
