@@ -980,7 +980,7 @@ def installed(snapshot, target):
 	"""Every path (from the target's game folder) this snapshot puts on that target."""
 	out = set()
 	for cat, paths in snapshot['files'].items():
-		# a category an old snapshot has but CATEGORIES no longer lists (rustic_upstream, retired 2026-11-10 when the
+		# a category an old snapshot has but CATEGORIES no longer lists (rustic_upstream, retired when the
 		# Rustic files were baked in): a donor folder of the same name on both sides (KeyError, SQ-CWG-10 r1128q)
 		targets, dest = CATEGORIES.get(cat) or RETIRED_CATEGORIES.get(cat, (('server', 'client'), cat))
 		if target in targets:
