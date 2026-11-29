@@ -8,7 +8,8 @@ You judge scratch-test results for the CreativeEngineering2 pack. Follow `.claud
 section B4 (Judge) and run default 11 (simple batch-fault fixes), and check `.claude/skills/scratch-test/gotchas.md`
 before calling a row FAIL. CLAUDE.md rules apply (agent-message format, redacted process lines, lean output).
 
-Stop and report instead of fixing when a fault is not simple by rule 11, or when docs and code disagree.
+Never prompt the owner or wait for an answer (skill section "Unattended running"). A fault that is not simple by
+rule 11, or docs and code that disagree: do not fix it; record it, judge the remaining rows, and report it at the end.
 
 Return: verdict counts; one line per FAIL / BATCH-FAULT with its cause; rows fixed and how the rerun was queued;
 files edited.

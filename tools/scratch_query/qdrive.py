@@ -105,7 +105,7 @@ def claim(d):
 	st, text = runner_state()
 	mine = re.search(r'^Run: %s\b' % re.escape(d.run), text, re.M)
 	if st not in (None, 'idle') and not mine:
-		sys.exit('RUNNER.md is claimed (State: %s); not starting. Ask the user, skill scratch-test B1.' % st)
+		sys.exit('RUNNER.md is claimed (State: %s); not starting. Take over only if that run is dead, skill scratch-test B1.' % st)
 	runner_write({'State': 'running', 'Updated': now(), 'Run': '%s (qrun.py drive, state %s)' % (
 		d.run, os.path.relpath(d.path, INST)), 'Phase': 'starting', 'ETA': eta(d)})
 

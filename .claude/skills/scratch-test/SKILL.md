@@ -33,6 +33,74 @@ feature reader only. Output `[cdevtest] verb=<verb> key=value ...`, every call e
 - **Scripts, probes, batch files live in `tools/`**, never only in the scratchpad (it gets wiped mid-run).
 - Process command lines only with the token redacted (CLAUDE.md). Never `pkill -f` a string in your own command line.
 
+## Unattended running (every run; owner, 2026-11-28)
+
+A scratch run goes as far as it can without owner input. **Ask the owner only for a decision that would change pack
+behavior or features**: which behavior is intended when docs and code disagree, whether and how to fix a product bug,
+and design-feel judgments (`@owner` rows, owner shots). Even those never pause a run: record the question (run notes,
+TODO row), leave the row open, carry on, and put all questions in the hand-over (B6).
+
+- **No blocking prompts during a run.** From the claim (B1) to the release (B7), never call AskUserQuestion and never
+  end the turn to wait for an answer. A question left open stops the orchestration for as long as the owner is away
+  (r1126q, 2026-11-27: up to 33.5 h lost to a disk cleanup question).
+- **Pass this on.** Every agent spawned for a run (runner, judge, helper) is told the same in its brief.
+- **A call that is denied or refused** (permission mode or classifier): do not retry it verbatim, work around the
+  refusal or ask about it mid-run. Use a route that is allowed, or skip what needs it, record the exact command in the
+  run notes for the hand-over, and continue.
+- **Anything not listed below**: take the choice that changes only the test setup and can be redone (rerun a row, skip
+  it, defer it), note it, continue. A choice that would need one of the "still forbidden" actions is a skip.
+
+| Situation | Do this without asking |
+|---|---|
+| Disk space low | Clean test artifacts ("Disk space and cleanup") |
+| RUNNER.md says `running` but looks dead | Take over under the B1 conditions, note it |
+| Another JVM is up (the owner's game, another session) | Wait for it; do offline work meanwhile; never kill it |
+| Run scope or time estimate unclear | Narrowest reading of the prompt (default `qrun.py plan`), state it, start |
+| Draft row without steps, stale row | Write or rewrite the steps in the `.qb`, run it |
+| Offline check fails at preflight | Fix it if it is tooling; otherwise log it as a finding and run |
+| Jar missing, or the pin check refuses a jar | `DROPJARS` for a jar the rows do not need; otherwise defer those rows |
+| Our jar fails the boot | Finding and TODO row; run every row that can run without that jar (run default 10) |
+| Environment fault you cannot fix | Defer the rows it hits, run the rest (run default 10) |
+| Server silent, row stalled | Stall watch (B3): kill your own pid, rerun once |
+| Dead driver, crash, oomd kill, third-party boot flake | `qrun.py drive resume`, or reboot |
+| Row needs a real player, the window or the owner's eyes | Defer, or leave the LOOK open; list the IDs in the hand-over |
+| Which rerun, order or method to use | Follow the latest run doc that did the same (run default 3) |
+| Push is not a fast-forward, or a commit is refused | Leave the work in the tree, report it in the hand-over |
+
+Still forbidden, asked or not: a second game JVM beyond the pair exception, killing a JVM you did not start, editing
+pack code or content to pass a row (run default 2), installing or replacing jars in `mods/`, `--no-pin`, `--all`
+without the owner's request, pushing to `main`, and deleting anything outside the cleanup list below.
+
+## Disk space and cleanup (standing permission; owner, 2026-11-28)
+
+Old test worlds, perf run data and other testing artifacts are the runner's to delete, **without asking**, whenever a
+run needs the space. Check `df -h /` at preflight and at step boundaries. Clean when free space is below the run's
+estimated need (about 0.35 GB per drive step plus perf recordings) plus a 10 GB margin.
+
+Delete in this order until there is enough room:
+
+1. `perf/parsed/<name>/` (parse cache) whose report is already written.
+2. Raw recordings (`*.jfr`, `repo/`) under `perf/sessions/<closed session>/boots/` once its `summary.md` exists.
+3. Finished runs, `perf/runs/<run>/sNN/srv/`: everything except `logs/` and `crash-reports/` (worlds, `mods/`,
+   `kubejs/`, libraries, upstream folders).
+4. Old throwaway server and client folders, test worlds and pregen worlds: your own scratchpad `OUT` dirs, and those
+   under `perf/suite/`, `perf/wgp/` and `perf/runs/` outside step 3's layout (keep their logs and result files).
+5. Stopped but resumable runs: first the `srv/` data of their finished steps; then, if still short, of their failed or
+   incomplete steps, adding those row ids to the rerun list (their resume needs a fresh boot 1).
+
+Always keep: `*_res/` dirs, verdicts, row logs, shots, `drive/` state, plans, id and rerun lists, run docs, perf
+`summary.*`, `ticks.tsv` and reports.
+
+Never delete: the current run's data that a pending step, boot or judge still reads; anything another live session owns
+(RUNNER.md, running drive); a folder a queued row, batch or tool names by path as input (grep
+`feature_writeup/testing/rows/` and `tools/` first; a fixture that a script rebuilds may go); `perf/incoming/`,
+`perf/recordings/`, `perf/reports/`, `perf/overall/`; `saves/`, `mods/`, `jar_archive/`, `deploy/`, `test_captures/`,
+the instance's `logs/` and `crash-reports/`, other ATLauncher instances, and anything git tracks.
+
+How: write the paths to `perf/runs/<run>/cleanup_<YYYY-MM-DD>.txt`, check the list against the two paragraphs above,
+delete those paths only (no trailing slash on a symlink; never follow links), and note free space before and after in
+the run notes. If the list is used up and space is still short, run the steps that fit, defer the rest and report it.
+
 ## Part A: queue (write or refresh rows, nothing booted)
 
 Use when a change needs a live check, or for "write scratch tests (but don't run them)", "ensure the queue is up to
@@ -110,7 +178,7 @@ everything below is the default unless the prompt says otherwise.
    next rows), stop at the row boundary instead of running on, and do not judge the affected rows FAIL. Then: find
    the cause from the logs, fix it, record it in the run notes (cause, fix, which rows to rerun), rerun the affected
    rows, and continue. A fault confined to one row: `BATCH-FAULT` (B4), carry on. Same fault twice after fixes:
-   stop and report.
+   defer the rows it hits and continue with the rest (rule 10).
 2. **Fix only the environment; analyze the rest later.** Allowed edits: `tools/` (scratch tooling), the row steps in
    `.qb` and run batches, and the scratch `srv/`/`OUT` (props, tomls, jars, world). Not allowed to make a row pass or
    to clear a blocker: anything under `development/`, `kubejs/`, `data/`, `configs_edited/`, tracked `config/`, or
@@ -139,8 +207,10 @@ everything below is the default unless the prompt says otherwise.
    instead of sleeping. 1.19.2 has no `/tick` command (tickwarp replaces it).
 9. **Notes as you go**: append to the run doc's "Run notes" at every boot, batch end, FAIL and decision, with clock
    times. Enough for a fresh session to resume if this one stops.
-10. **Stop and report** on a boot failure caused by our jars (a product bug, never patched in-run), or an
-    environment fault you cannot fix within rule 2. Report: symptom, evidence, rows blocked, rows safe to run.
+10. **Defer and carry on** after a boot failure caused by our jars (a product bug, never patched in-run) or an
+    environment fault you cannot fix within rule 2: run every row it does not touch (a reduced mod set is allowed;
+    no verdict counts for a jar swapped or held for this). End the run only when no runnable row is left. Report at
+    hand-over: symptom, evidence, rows blocked, rows run.
 11. **Fix a simple batch fault and rerun it in-run** (owner, 2026-11-20). The runner, or a judge agent working for
     it, fixes a `BATCH-FAULT` row on the spot when the fix is simple, then reruns the row in the same run; the row
     keeps its id and the rerun is verdict history. **Simple** means all of: the cause is proven from the row's own log
@@ -166,14 +236,17 @@ everything below is the default unless the prompt says otherwise.
 
 ### B1. Claim and preflight
 
-- Read RUNNER.md. `State: idle` (or `running` with no game JVM up and `Updated` over 2 h old, after asking the user):
-  write your claim (format in the file). Update `Phase`, `ETA`, `Updated` at every phase boundary.
-- `python3 tools/check_all.py --fast` exits 0 (an offline FAIL is fixed or reported before a scratch boot).
-- `game_jvms.sh` empty; `df -h /` (stop below about 10 GB free); jar check: `python3 tools/jarstamp.py pending` and
+- Read RUNNER.md. `State: idle`, or `running` but dead (no game JVM, no live drive unit or process, `Updated` and the
+  run doc's notes both over 2 h old; note the takeover in your run notes): write your claim (format in the file). A
+  live claim: do not run (hard rule "One runner"). Update `Phase`, `ETA`, `Updated` at every phase boundary.
+- `python3 tools/check_all.py --fast` exits 0 (a tooling FAIL is fixed first; any other is logged as a finding for the
+  hand-over and the run goes on).
+- `game_jvms.sh` empty; `df -h /` (clean up per "Disk space and cleanup"); jar check: `python3 tools/jarstamp.py pending` and
   `python3 tools/jarstamp.py diff mods/ <srv>/mods` for the jars the rows need; record the stamps in the run doc. prep_srv.sh swaps in build jars newer than
   `mods/`; a jar the rows need that is in neither: report it, those rows wait. prep_srv.sh then pins the own jars
   (real copies, `OUT/pinned.json`; `qpin.py`); `qrun.py run` refuses a server whose own jars are links, changed after
-  prep, or lack a mod_sides.md row. `--no-pin` only with the owner's OK; it is recorded in every verdict file.
+  prep, or lack a mod_sides.md row. `--no-pin` only when the owner's prompt allows it (never ask mid-run); it is
+  recorded in every verdict file.
 - Read the queue header (pinned notes, newest additions), its "World groups" and setup notes, and the latest run
   doc's notes.
 - **Pre-screen the plan before the first boot**: `qprescreen.py --plan-json PLAN` (or `qprescreen.py RUN` for a
@@ -204,7 +277,7 @@ everything below is the default unless the prompt says otherwise.
   for a review by a second agent, `qrun.py dry BATCH` (commands with vars substituted, lint inline, time estimate).
   A rerun with `--rows` / `--from`: lint with the same selection (it reports captures and markers in skipped rows);
   `--res RES` of an earlier run tests each waitlog against the replies earlier rows really got.
-- Tell the user the scope and the time estimate in 3 to 6 lines, then start (no need to wait unless scope is unclear).
+- Tell the user the scope and the time estimate in 3 to 6 lines, then start without waiting.
 
 ### B3. Execute
 
@@ -223,10 +296,11 @@ everything below is the default unless the prompt says otherwise.
   30+ minutes legitimately); `ls OUT/srv/crash-reports/` (move old ones out first); `game_jvms.sh` (never `ps -f` /
   `pgrep -af`); `tail -n 5` of the log. Then: dead JVM or crash report = judge the row as a crash and move on; JVM
   alive but still silent on the next check = one `jstack` of the scratch pid, record it in the run notes; still
-  silent after that (30 minutes of no interaction) = ask the user before `kill -9`, since a kill discards the row.
-  Do not run `jstack` as a routine check (it pauses the JVM). **Cap: stop polling after 12 hours** counted from the
-  first check of the run: stop waiting, leave the server as is, write the state to RUNNER.md and the run notes, and
-  report to the user.
+  silent after that (30 minutes of no interaction, and no long operation of the row still inside its own wait cap) =
+  copy the log and crash reports to `RES/crash/ID/`, `kill -9` your own recorded pid, rerun the row once; silent again =
+  judge it a crash or hang, record it and move on. Do not run `jstack` as a routine check (it pauses the JVM).
+  **Cap: 12 hours without any row finishing**: stop the run (own JVMs down, state in RUNNER.md and the run notes,
+  RUNNER.md released), and report.
 - Client block: start the client with `tools/client_capture/run_captures.py serve [--game DIR] [--world NAME]`
   (capture driver serving `GAME/cdev_channel/`, protocol in client_capture.md 2.11), then `qrun.py client GAME BATCH
   RES`: when `GAME/cdev_channel/` exists qrun drives the driver (commands, `key`, `click`, `shot`, `do JSON` run
@@ -269,7 +343,8 @@ fills LOOKs; a row with shots gets PASS / FAIL only from the owner (`--by owner`
 ### B6. Hand over
 
 Counts (PASS / FAIL / LOOK left / deferred), the FAILs with one line each, what is deferred and why, which client or
-hand steps remain for the user (exact CQ IDs), and any jar the rows need that is not in `mods/`.
+hand steps remain for the user (exact CQ IDs), and any jar the rows need that is not in `mods/`. Then every question
+held back during the run (behavior and feature decisions), each with its evidence, and any refused command.
 
 ### B7. Release
 
