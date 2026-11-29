@@ -7,8 +7,8 @@ fixes in [food.md](food.md); the sample syringe in [engineering.md](engineering.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=ec2fbf1f074f -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 33 open TODO rows (Planned 3, In Progress 4, Testing 26), 1 Complete.
+<!-- generated:status_index begin open_work sha1=707d20c5ce50 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 32 open TODO rows (Planned 3, In Progress 3, Testing 26), 2 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -16,7 +16,6 @@ fixes in [food.md](food.md); the sample syringe in [engineering.md](engineering.
 | `dishes/meals #24` | Planned | S C P | Extra veggie omelette recipe |
 | `dishes/meals #37` | Planned | S C P | Pancake coverings review |
 | `dishes/jams #3` | In Progress | S C P | Recipes use jam, never bottled jam or jelly |
-| `dishes/meals #31` | In Progress | S C P | Nut butter sandwich |
 | `merges/dishes #5` | In Progress | S C P | Merge cheesy pastas |
 | `merges/dishes #8` | In Progress | S C P | Pizza and quiche |
 | `baking/baked-goods #22` | Testing | SQ-FF-22 OV-39 | Chorus cookie from the uncanny cookie |

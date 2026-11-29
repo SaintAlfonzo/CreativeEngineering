@@ -4,8 +4,8 @@ Test prefix **FF-** · Last updated **2026-11-02** · Overall status **Produce f
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=8a3ee71de70b -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 92 open TODO rows (Planned 12, Pinned 4, In Progress 34, Testing 42), 5 Complete.
+<!-- generated:status_index begin open_work sha1=46410ca4400d -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 91 open TODO rows (Planned 12, Pinned 4, In Progress 33, Testing 42), 6 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Test prefix **FF-** · Last updated **2026-11-02** · Overall status **Produce f
 | `baking/baked-goods #2` | In Progress | S C P | Muffins as a decent food source |
 | `baking/baked-goods #4` | In Progress | S P | Pie sequenced assembly and chorus pie |
 | `baking/baked-goods #5` | In Progress | S C P T | Cakes |
-| `baking/baked-goods #6` | In Progress | S C P | Cake paste and tarts |
+| `baking/baked-goods #6` | In Progress | S C P | Waffle recipes and tart variants |
 | `baking/baked-goods #7` | In Progress | S C P T | Sourdough chain |
 | `baking/baked-goods #8` | In Progress | S P | Yeast |
 | `baking/baked-goods #10` | In Progress | S C P | Bread block |
@@ -47,7 +47,6 @@ Test prefix **FF-** · Last updated **2026-11-02** · Overall status **Produce f
 | `dishes/meals #13` | In Progress | S C P T | Skewer food type |
 | `dishes/meals #15` | In Progress | S C P T | Salad and wrap food types |
 | `dishes/meals #29` | In Progress | S C P | Fermented veg in uncooked crafts |
-| `dishes/meals #31` | In Progress | S C P | Nut butter sandwich |
 | `dishes/pickles-and-ferments #2` | In Progress | S C P | Pickle recipes take real pickles only |
 | `food/drinks #2` | In Progress | S C P | Tea cleanup |
 | `food/drinks #7` | In Progress | S C P T | Kettle with 6 ingredient slots; drinks move to the Kettle |

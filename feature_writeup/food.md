@@ -10,14 +10,13 @@ wrong today and how tuning will work.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=80b4db8e0599 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 25 open TODO rows (Planned 2, Pinned 1, In Progress 3, Testing 19), 0 Complete.
+<!-- generated:status_index begin open_work sha1=2781cbe31033 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 24 open TODO rows (Planned 2, In Progress 3, Testing 19), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `cans/canning #20` | Planned | S P T | Canned effects follow the input food |
-| `food/types-and-tuning #1` | Planned | S P T | Food tuning system (values per type, Spice of Life complexity, canned parity) |
-| `food/types-and-tuning #12` | Pinned | S P T | Spice of Life much slower |
+| `food/types-and-tuning #1` | Planned | S P T | Food tuning system (values per type, canned parity) |
 | `dishes/ingredients #22` | In Progress | S C P | Honeycomb as sugar, honey and spread |
 | `food/seasoning #3` | In Progress | S C P | New seasonings |
 | `food/types-and-tuning #3` | In Progress | S P T | Golden food changes vanilla values |

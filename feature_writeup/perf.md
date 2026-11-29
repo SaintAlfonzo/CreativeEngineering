@@ -6,11 +6,12 @@ The pack's own JFR events (3.6, 2026-10-26) are built, headless-tested, scratch 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=9a43032064dd -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 25 open TODO rows (Planned 3, Pinned 1, In Progress 2, Testing 19), 3 Complete.
+<!-- generated:status_index begin open_work sha1=9260c46b3b3b -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 25 open TODO rows (Bug 1, Planned 3, Pinned 1, In Progress 2, Testing 18), 3 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
+| `pack/server #25` | Bug | S~ P | Generated falling blocks fall on first tick |
 | `gear/tuning #16` | Planned | S C | Audit trimmable armors and their trim render cost |
 | `pack/server #12` | Planned | S P T | Heap near the cap (server 6 GB, client 10 GB) |
 | `tooling/generators-and-tests #8` | Planned | S | Feature tests for Creative Common and the in-tree mods |
@@ -30,7 +31,6 @@ The pack's own JFR events (3.6, 2026-10-26) are built, headless-tested, scratch 
 | `pack/server #20` | Testing | S+ P | Item merge swap passes in the recipe event |
 | `pack/server #22` | Testing | S+ C~ P | ModernFix evaluation |
 | `pack/server #24` | Testing | S+ C P | Season tint cost in client chunk meshing |
-| `pack/server #25` | Testing | S~ P | Generated falling blocks fall on first tick |
 | `pack/server #26` | Testing | S+ P | Copycats occlusion check throws on unkeyed holders |
 | `pack/server #29` | Testing | S+ P | Immersive Weathering random-tick dispatch |
 | `pack/server #30` | Testing | S~ P | Whistle goal and underground bees |

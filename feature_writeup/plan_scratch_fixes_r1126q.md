@@ -9,13 +9,14 @@ then, re-read before editing. Session role for the build: `impl` (one code sessi
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=d57fb79b965d -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 27 open TODO rows (Bug 2, Planned 3, In Progress 1, Testing 21), 0 Complete.
+<!-- generated:status_index begin open_work sha1=729eccb773de -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 27 open TODO rows (Bug 3, Planned 3, In Progress 1, Testing 20), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `hearth-and-harvest #2` | Bug | S | Scratch FAIL repeats: SQ-HH-227, -228, -262, -448, -1232, -1273, -1292, -1300 |
 | `jars #15` | Bug | S P | Create pump moves no fluid between a tank and a jar |
+| `pack/server #25` | Bug | S~ P | Generated falling blocks fall on first tick |
 | `largecontent/mod-additions #80` | Planned | S C P | Packet Fixer and Debugify Reforged: open vanilla 1.19.2 bug fixes |
 | `locate #7` | Planned | S P | End House not locatable (/place works) |
 | `misc-gameplay #3` | Planned | S | Forgiving Void does not lift bot players out of the void |
@@ -36,7 +37,6 @@ then, re-read before editing. Session role for the build: `impl` (one code sessi
 | `mod-integration #26` | Testing | S C | Snow! Real Magic: config and first-boot steps |
 | `mod-integration #44` | Testing | S | Rabbit trap lures and catches nothing on a scratch server |
 | `pack/server #19` | Testing | S+ P | Biome tuner solve on every launch |
-| `pack/server #25` | Testing | S~ P | Generated falling blocks fall on first tick |
 | `placeable-food #4` | Testing | SQ-CDNS-11 | Brewin' vegetable omelet places Display Delight's bnc_vegetable_omelet, not Creative Delight's placed_vegetable_omelet |
 | `publish-readiness #8` | Testing | S | build_deploy dry run: 7 kubejs files without a KUBEJS_CLASSES rule, 4 jars without a mod_sides row |
 | `terrain-adaptation #1` | Testing | SQ-CBA-18 SQ-CBC-04 | Ported structure datapacks dropped from structure tags as absent mods |
