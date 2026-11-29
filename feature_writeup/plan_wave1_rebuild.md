@@ -1,0 +1,114 @@
+# Plan: wave 1 rebuild and upload (Creative Common 1.3.0, Creative Compat 1.0.0, Raspberry Pie 1.0.0)
+
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+
+Owner request (chat 2026-11-28): a next steps plan for publishing the three mods, with the changes ruled that day.
+Replaces phase W-P8 of [plan_wave1_publish.md](plan_wave1_publish.md): the `ca3a3fa7b` jars are not the upload set any
+more. Inputs: [page audit](project_pages/page_audit_2026-11-26.md), scratch run r1126q
+([scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md)) and its fix plan
+[plan_scratch_fixes_r1126q.md](plan_scratch_fixes_r1126q.md), the owner screenshot review of 2026-11-28.
+
+## 0. Intake
+
+<!-- generated:status_index begin open_work sha1=8303a7ad2db0 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 13 open TODO rows (Planned 12, In Progress 1), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `creative-common-publish #9` | Planned |  | P8 release: tag creativecommon-1.3.0, upload Common first, then the dependents |
+| `creative-common-publish #24` | Planned |  | Potion names missing from the Common jar |
+| `creative-common-publish #25` | Planned |  | Project page corrections from the 2026-11-26 audit |
+| `creative-compat-publish #26` | Planned | CQ-CMP-41 SQ-CMP-40 | Remove the one-color Nether fog from Creative Compat: [nether_fog] setting, NetherFogColour, pack config line and project page line; every Nether biome keeps its own fog color, through portals too |
+| `creative-compat-publish #27` | Planned |  | Standalone features that depend on pack scripts |
+| `creative-compat-publish #28` | Planned |  | Project page corrections from the 2026-11-26 audit |
+| `decor-and-framed-blocks #3` | Planned | SQ-NS-01 | Nightstand storage is player access only: remove the Compat item handler so hoppers and pipes cannot use it |
+| `generators-and-tests #30` | Planned | CQ-MELT-02 CQ-CMP-21 CQ-RPS-15 | Row fixes from the owner screenshot review: CQ-MELT-02 capture shows no tooltip; CQ-CMP-21 belt and elytra not judgeable; CQ-RPS-15 food dict shots inconclusive |
+| `publish-readiness #9` | Planned |  | Wave 1 rebuild: release jars from a clean commit and the targeted gate on them (plan sections 3 and 4) |
+| `raspberry-pie-publish #36` | Planned |  | Project page corrections and Carrot hearts decision from the 2026-11-26 audit |
+| `raspberry-pie-publish #37` | Planned | CQ-RPS-14 | Drop confirm panel counts the lowered Adjustment entry and shows its icon, marked as lowered (it said 0 foods age out) |
+| `raspberry-pie-publish #38` | Planned |  | Raspberry Pie jar turns Carrot Edition hearts and milestones off by default |
+| `publish-readiness #4` | In Progress |  | Release ledger (version, tag, sha1, date, site); Common 1.2.0 recorded as published |
+<!-- generated:status_index end open_work -->
+
+| # | Item (owner's words) | Class | Found |
+|---|---|---|---|
+| I1 | "sneak click on trashcans works" | clear | CQ-CMP-37 confirmed; no work |
+| I2 | "define the purpose of the nether fog when added (through portals?, should be recolored to own biomes fog)" | premise | Recorded as one fog color for the whole Nether (owner request 2026-11-07, perf.md 19.3); no reason recorded. Portal fog is separate (`portals/PortalFog.java`) and already uses the viewed dimension's color |
+| I3 | "drop3_confirm doesnt show any foods aging out on # or icons" | premise | After `/solrp diversity set` the drop lowers the Adjustment entry; `SlotActions` `Sim.preview` lists only removed foods |
+| I4 | "after_drop3, change1_confirm, death_1/2, three slots, all look good" | clear | No work |
+| I5 | "tweleve_p1-3 all have 17 meals shown, changed_p1-3 are identical" | premise | 17 is what the row eats (stale shot names); the page flip never happens, so the Diet Log history is unverified |
+| I6 | Audit: Compat features that need pack scripts | open | Both tags are filled only by `kubejs/server_scripts/tags/blocktags.js`; Cozy changes apply standalone |
+| I7 | Audit: Carrot Edition hearts standalone | open | Only the pack turns them off (`defaultconfigs/solcarrot-server.toml`) |
+| I8 | Nightstand hopper test (SQ-NS-01) | premise | `compat/NightstandStorage.java` gives nightstands an item handler on purpose |
+
+## 1. Owner rulings
+
+| # | Item (owner's words) | Class | Ruling | Date | Source |
+|---|---|---|---|---|---|
+| N1 | I2 | open | Remove the one-color Nether fog from Compat; portal fog distance stays | 2026-11-28 | AskUserQuestion 2026-11-28 |
+| N2 | I3 | open | The confirm panel counts and shows the lowered Adjustment entry, marked as lowered | 2026-11-28 | AskUserQuestion 2026-11-28 |
+| N3 | I6 | open | Fix in the jar: Compat fills both tags itself; the Cozy guide rewrite and trade removal stop applying standalone | 2026-11-28 | AskUserQuestion 2026-11-28 |
+| N4 | I7 | open | The Raspberry Pie jar turns Carrot's hearts off by default | 2026-11-28 | AskUserQuestion 2026-11-28 |
+| N5 | I8: "nightstand hopper behavior is disables, mark as intentional" | premise | Block hoppers and pipes: nightstand storage is player access only, and that is intended | 2026-11-28 | chat and AskUserQuestion 2026-11-28 |
+| N6 | Test gate | open | Targeted gate, about 3 to 4 hours | 2026-11-28 | AskUserQuestion 2026-11-28 |
+
+Agent defaults (unconfirmed):
+
+- D1: versions stay 1.3.0, 1.0.0, 1.0.0 (none of them is uploaded).
+- D2: SQ-TER-07 gates the upload only if it shows a fault on a Common-only install; the missing structure datapacks are
+  pack files.
+- D3: not in these releases: `raspberry-pie-publish #34` (ladder redesign), `items/item-physics #7`, the Distant
+  Horizons Nether teleport crash.
+
+## 2. State at writing (2026-11-28)
+
+- The r1126q fix session has committed its phases A to E. Common and Compat in `mods/` are now builds from a dirty tree
+  (`5f2cecc32`, 19:59 and 20:04); Raspberry Pie is still `ca3a3fa7b`.
+- Already built there and waiting for a test: spelling (`conventions #41`), Rustic coffees (`item-physics #11`),
+  structure tags (`terrain-adaptation #1`). The pot finding was a false premise, no code change
+  (`decor-and-framed-blocks #1`).
+- The tags `creativecommon-1.3.0`, `creativecompat-1.0.0` and `solraspberrypie-1.0.0` point at `2f752e3a5`.
+
+## 3. Phases
+
+| Phase | Work | Rows | Needs |
+|---|---|---|---|
+| P1 Common | Move the 12 potion item names into the jar's lang file | `creative-common-publish #24` | `impl` slot free |
+| P2 Compat | Remove the Nether fog (N1); fill the two tags in the jar and gate the Cozy changes to the pack (N3); remove the nightstand item handler (N5) | `creative-compat-publish #26`, `#27`; `decor-and-framed-blocks #3` | `impl` |
+| P3 Raspberry Pie | Drop panel (N2); Carrot hearts off by default (N4) | `raspberry-pie-publish #37`, `#38` | `impl` |
+| P4 Rows | Rewrite CQ-CMP-41 (fog removed, add a portal view), SQ-CMP-40, SQ-NS-01 (no transfer); fix captures of CQ-MELT-02, CQ-CMP-21, CQ-CMP-26, CQ-RPS-14, CQ-RPS-15; new rows for potion names, standalone tags and Carrot default | `generators-and-tests #30` and the phase rows | with P1 to P3 |
+| P5 Pages and docs | Three project pages from the audit, as the code stands after P3; file changelogs; writeups; changelog bullets | `creative-common-publish #25`, `creative-compat-publish #28`, `raspberry-pie-publish #36` | P1 to P3 |
+| P6 Release builds | Commit everything; build the three jars from a clean commit with checks on; install | `publish-readiness #9` | P1 to P5 |
+| P7 Gate | Targeted run on the P6 jars (section 4), then the owner screenshot review | `publish-readiness #9` | P6; no other run |
+| P8 Release | Owner steps (section 5) | `creative-common-publish #9`, `publish-readiness #4` | P7 clean |
+
+P1 to P3 are one code session. A product fix after P6 sends that jar back to P6 and reruns its rows.
+
+## 4. Gate rows (P7)
+
+| Set | Rows |
+|---|---|
+| Boots | SQ-CC12-01 (Common only), SQ-CC12-02 (Common and Compat), SQ-RPS-01, -04, -10, -11 (Raspberry Pie isolated), full-pack boot |
+| Changes since the last gate | SQ-TER-07, SQ-RDB-02, SQ-RFX-28, SQ-POT-02, SQ-NS-01, SQ-CMP-40, SQ-SRM-05, new P4 rows |
+| Open verdicts | SQ-CCO-08, SQ-MELT-11, -17, -18, -20, SQ-RPI-11, -12, -13, -92 |
+| Client | CQ-CC13-02, CQ-CMP-21, -26, -33, -36, -41, CQ-MELT-02, CQ-RPS-14, -15, the potion names row |
+
+Time: about 3 to 4 hours, with row fixes and one rerun.
+
+Pass condition: no product FAIL in these rows. A FAIL goes to the owner with a hold or ship choice.
+
+## 5. Owner actions (P8)
+
+1. Judge the P7 screenshots.
+2. Move the three tags to the P6 build commit (annotated, as the earlier Common tags) and push them. The agent push of
+   tags was refused on 2026-11-26.
+3. Upload Common, then Compat, then Raspberry Pie, each jar with a stamp equal to the tag commit. Page text:
+   `project_pages/<mod>.md`; file changelogs beside it.
+4. Raspberry Pie GitHub release on its tag with the source zips: `python3 tools/rp_libs.py sources DIR`.
+5. Give the agent the uploaded jars' sha1 for [release_ledger.csv](release_ledger.csv).
+
+Not blocking: the GitHub Support request (`publish-readiness #2`, pinned), the cardboard box texture.
+
+## 6. History
+
+- 2026-11-28: plan written; rulings N1 to N6.
