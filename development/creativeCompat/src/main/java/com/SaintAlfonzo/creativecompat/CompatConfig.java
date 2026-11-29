@@ -1639,7 +1639,7 @@ public final class CompatConfig {
 					"immersive_weathering:snow_brick_vertical_slab",
 					"architects_palette:coarse_snow",
 					"architects_palette:molten_nether_bricks",
-					// salt sources that do not random tick (SQ-MELT-11, 2026-11-28): packed ice beside them never melted
+					// salt sources that do not random tick by themselves (SQ-MELT-11): without this, packed ice beside them never melts
 					"salt:salt_block",
 					"hearthandharvest:lightly_licked_salt_block",
 					"hearthandharvest:well_licked_salt_block",
