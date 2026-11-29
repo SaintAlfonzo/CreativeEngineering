@@ -116,6 +116,7 @@ look incomplete items keep their names and tinted sprites; cod roll, omurice and
 @@date 2026-11-06
 @@jars creativeworldgen
 @@code development/creativeWorldgen/src/main/resources/META-INF/mods.toml development/creativeWorldgen/build.gradle
+@@owns development/creativeWorldgen/src/main/resources/META-INF/mods.toml
 @@modset port_chain instance +creativedevtools-*.jar -GeophilicReforged-*.jar +creativeworldgen-*.jar
 @@text
 @@text The boot is meant to fail on the missing dependency (judge-14, r1118: own section so the rm reaches no other CBC row).

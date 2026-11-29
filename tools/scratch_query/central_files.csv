@@ -1,0 +1,17 @@
+pattern,reason
+development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/**,"item, block and fluid dicts: edited by most content work"
+kubejs/data/creativecommon/kubejs/_lib/**,Common server helper library shared by every recipe script
+kubejs/assets/creativecommon/kubejs/_lib/**,Common client helper library
+development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/**,"shared startup helpers (neoCraftHelper, tag_helper, compost, trade_helper)"
+development/*/src/main/resources/*.mixins.json,mixin lists: a line per new mixin anywhere in the jar
+development/*/members/*/src/main/resources/*.mixins.json,member mixin lists
+development/*/src/main/java/**/*MixinPlugin.java,mixin toggles by loaded mod
+development/*/src/main/java/**/MixinSwitches.java,mixin toggles by config
+development/*/src/main/java/com/SaintAlfonzo/*/*Config.java,jar config classes: a key per new option
+development/*/src/main/java/com/SaintAlfonzo/*/Creative*.java,jar entry classes: registration of every feature
+development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/Rp*.java,Raspberry Pie entry and config classes
+development/*/src/main/resources/META-INF/mods.toml,jar metadata and dependency ranges
+development/*/build.gradle,build scripts
+development/*/gradle.properties,versions
+development/*/members/*/build.gradle,member build scripts
+development/*/members/*/gradle.properties,member versions

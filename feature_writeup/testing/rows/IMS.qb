@@ -8,6 +8,7 @@
 @@jars creativecommon creativeworldgen
 @@sources feature_writeup/item_merges.md
 @@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeDelight/src/main/resources/data/creativedelight/swaps kubejs/server_scripts/other/item_merges.js kubejs/startup_scripts/removed kubejs/data/creativedelight/kubejs development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func
+@@owns development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_merges.js
 @@text
 @@text Creative Common 1.1.03 with `NCH.replaceItems` and Creative Delight 1.0.0 with the `<mod>/item_merges.js`
 @@text startup and server files, both in the scratch `mods/`; KubeJS working tree. Group A. Probes: `/mgcore`

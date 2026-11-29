@@ -8,6 +8,7 @@
 @@jars creativecommon creativeengineering
 @@sources feature_writeup/creative_engineering.md feature_writeup/jei_ordering.md
 @@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/resources/assets/creativecommon development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/assets/creativecommon/kubejs/_lib/fluid_jei.js kubejs/assets/creativecompat/kubejs/jei_order.js development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/func/jei_order.js kubejs/data/creativecompat/kubejs/tags/jei_order_tags.js kubejs/startup_scripts/jei/order.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat
+@@owns kubejs/assets/creativecommon/kubejs/_lib/fluid_jei.js
 @@text
 @@table
 ## SQ-CCB-01 | [jeiOrder] defined once; jei tags as before; a node tag lists its members; no creativecommon:jei/ tag

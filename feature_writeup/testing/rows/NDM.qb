@@ -7,7 +7,8 @@
 @@date 2026-11-01
 @@jars creativedelight
 @@sources feature_writeup/nethers_delight.md
-@@code development/creativeDelight/members/nethers/src development/creativeDelight/members/nethers/build.gradle development/creativeDelight/build.gradle kubejs/data/creativedelight/kubejs/nethersdelight development/creativeDelight/src/main/resources/kubejs_startup/nethersdelight kubejs/assets/creativedelight/kubejs/nethersdelight kubejs/data/creativedelight/kubejs/farmersdelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
+@@code development/creativeDelight/members/nethers/src development/creativeDelight/members/nethers/build.gradle development/creativeDelight/build.gradle kubejs/data/creativedelight/kubejs/nethersdelight development/creativeDelight/src/main/resources/kubejs_startup/nethersdelight kubejs/assets/creativedelight/kubejs/nethersdelight kubejs/data/creativedelight/kubejs/farmersdelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeDelight/members/nethers/gradle.properties
+@@owns development/creativeDelight/members/nethers/gradle.properties
 @@text
 @@text Needs the Creative Delight jar with the `repackedNethers` member (built 2026-11-01), `NethersDelight-1.19-3.1.jar` moved out
 @@text of `mods/` and `server_mods/`, and the pack's `item_dict.js` / `block_dict.js`: full restart. Group A (superflat), except

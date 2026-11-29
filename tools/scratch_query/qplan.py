@@ -26,9 +26,15 @@ without a recorded stamp, its last jar_archive/installed.csv row (else its file 
 Mapped code changed: a path of the row's code (markdown files aside) changed (git commit, or uncommitted edit) after the tested jar was built
 (the stamp's time; without a recorded stamp, the start of the PASS day), or no longer exists.
 
-    qrun.py plan [--verify | --full] [--jars a,b] [--all] [--never] [--failed] [--rewritten] [--tier T1,T2]
+Check mode (--check) also ignores the central files of tools/scratch_query/central_files.csv (dicts, shared helpers,
+mixin lists, config and entry classes, build files: edited by most work, so they re-plan nearly every row), except the
+ones a row lists in @owns / @@owns (the central files the rows test directly). A row whose code changed only in
+central files is central-only: planned by --verify and --full, left out by --check.
+
+    qrun.py plan [--check | --verify | --full] [--jars a,b] [--all] [--never] [--failed] [--rewritten] [--tier T1,T2]
                  [--code MELT,..] [--client] [--json]
         --verify (default): T1 rows of every changed own jar plus the T2 rows in state jar-changed, code-changed or stale;
+        --check: as --verify, without the central-only rows (the less strict mode);
         --full: those plus the jar-only rows (every passed row not yet run on the current jar);
         rewritten rows are left out; --jars: treat these jars as changed (a planned rebuild); --never / --failed /
         --rewritten add those rows; --all: every runnable row, rewritten ones included (only when the owner asks).
@@ -50,6 +56,7 @@ import os
 import re
 import sys
 import time
+from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -157,23 +164,66 @@ def _tested_at(last, jars):
 	return min(times) if times else _day_end(last[0]) - 86400
 
 
-def code_changes(paths, after):
-	"""The paths (or files under them) changed after the epoch, and the paths that no longer exist."""
+CENTRAL = HERE / 'central_files.csv'
+
+
+def _glob_re(pat):
+	"""A path glob as a regex: ** spans directories, * and ? stay inside one."""
+	out, i = '', 0
+	while i < len(pat):
+		if pat.startswith('**', i):
+			out, i = out + '.*', i + 2
+		elif pat[i] == '*':
+			out, i = out + '[^/]*', i + 1
+		elif pat[i] == '?':
+			out, i = out + '[^/]', i + 1
+		else:
+			out, i = out + re.escape(pat[i]), i + 1
+	return re.compile(out + '$')
+
+
+@lru_cache(maxsize=1)
+def central_patterns():
+	import csv
+	if not CENTRAL.exists():
+		return ()
+	with open(CENTRAL, newline='', encoding='utf-8') as fh:
+		return tuple(_glob_re(r['pattern'].strip()) for r in csv.DictReader(fh) if r.get('pattern', '').strip())
+
+
+def is_central(path):
+	return any(p.match(path) for p in central_patterns())
+
+
+@lru_cache(maxsize=None)
+def _files_under(src):
+	"""[(change time, file)] newest first for a code path; markdown (port notes, generated reports) is not code."""
+	src = src.rstrip('/')
+	return sorted(((t, f) for f, t in qrowlint.git_times().items()
+				   if not f.endswith('.md') and (f == src or f.startswith(src + '/'))), reverse=True)
+
+
+def code_changes(paths, after, central=False, owns=()):
+	"""The paths (or files under them) changed after the epoch, and the paths that no longer exist. central: leave out
+    central files (central_files.csv) other than the ones under a path in owns."""
+	keep = tuple(o.rstrip('/') for o in owns)
 	out = []
 	for src in paths:
 		if not (ROOT / src).exists():
 			out.append(src + ' (gone)')
 			continue
-		# markdown inside a listed directory (port notes, generated reports) is not code
-		newer = [(t, f) for f, t in qrowlint.git_times().items()
-				 if t > after and not f.endswith('.md') and (f == src.rstrip('/') or f.startswith(src.rstrip('/') + '/'))]
-		if newer:
-			out.append(max(newer)[1])
+		for t, f in _files_under(src):
+			if t <= after:
+				break
+			if central and is_central(f) and not any(f == o or f.startswith(o + '/') for o in keep):
+				continue
+			out.append(f)
+			break
 	return out
 
 
-def row_states(changed_jars=()):
-	"""[{file, code, sec, row, meta, state, why, last}]"""
+def row_states(changed_jars=(), check=False):
+	"""[{file, code, sec, row, meta, state, why, last}]; check: central files do not count (central-only)"""
 	jars = jar_state()
 	hist = history()
 	forced = {j.lower() for j in changed_jars}
@@ -224,17 +274,22 @@ def row_states(changed_jars=()):
 						rewritten = 'row rewritten %s, after its last PASS (%s)' % (day, last[0])
 					forced_here = bool(forced & set(watched))
 					outside = [c for c in code if not c.startswith('development/')]
+					owns = (m.get('owns') or '').split()
 					if moved:
 						x['state'], x['why'] = 'jar-changed', ', '.join(moved)
 						if code and not forced_here:
-							hit = code_changes(code, _tested_at(last, watched))
-							if hit:
-								x['why'] += ', code changed: ' + ', '.join(hit)
-							else:
+							t = _tested_at(last, watched)
+							hit = code_changes(code, t)
+							if not hit:
 								x['state'] = 'jar-only'
-					elif code_changes(outside, _day_end(last[0])):
+							elif check and not code_changes(code, t, True, owns):
+								x['state'] = 'central-only'
+								x['why'] += ', only central files changed: ' + ', '.join(hit)
+							else:
+								x['why'] += ', code changed: ' + ', '.join(code_changes(code, t, check, owns) or hit)
+					elif code_changes(outside, _day_end(last[0]), check, owns):
 						x['state'] = 'code-changed'
-						x['why'] = 'code changed: ' + ', '.join(code_changes(outside, _day_end(last[0])))
+						x['why'] = 'code changed: ' + ', '.join(code_changes(outside, _day_end(last[0]), check, owns))
 					elif stale:
 						x['state'], x['why'] = 'stale', 'source changed: ' + ', '.join(stale + ([rewritten] if rewritten else []))
 					elif rewritten:
@@ -294,15 +349,16 @@ def plan(argv):
 	codes = set((opt('--code') or '').split(',')) - {''}
 	release = '--release' in argv
 	full = '--full' in argv
-	if full and '--verify' in argv:
-		print('plan: --full and --verify exclude each other', file=sys.stderr)
+	check = '--check' in argv
+	if full + check + ('--verify' in argv) > 1:
+		print('plan: --check, --verify and --full exclude each other', file=sys.stderr)
 		return 2
-	states = row_states(forced)
+	states = row_states(forced, check)
 	jars = jar_state()
 	# jars that changed: forced, or any jar some PASSed row of it saw change
 	changed = {j.lower() for j in forced}
 	for x in states:
-		if x['state'] in ('jar-changed', 'jar-only'):
+		if x['state'] in ('jar-changed', 'jar-only', 'central-only'):
 			changed.update(j for j in jars_of(x['meta']) if any(w.startswith(j + ' ') for w in x['why'].split(', ')))
 	sel, drafts, stale, owner = [], [], [], []
 	for x in states:
@@ -353,7 +409,7 @@ def plan(argv):
 						   'state': x['state'], 'why': x['why'], 'tier': x['meta']['tier'], 'phase': x['phase'],
 						   'client': x['meta'].get('client') == 'true'} for x in sel + drafts], indent=1))
 		return 0
-	print('mode: %s' % ('full' if full else 'verify'))
+	print('mode: %s' % ('full' if full else 'check' if check else 'verify'))
 	print('changed jars: %s' % (', '.join(sorted(changed)) or 'none'))
 	lo, hi = estimate(sel)
 	print('planned: %d rows (%s), about %d to %d min; %d drafts need steps first; %d owner rows (playtest)' % (
@@ -396,6 +452,9 @@ def plan(argv):
 			   and (not codes or x['code'] in codes)]
 	if skipped:
 		print('%d jar-only rows left out (new jar, mapped code unchanged): --full adds them' % len(skipped))
+	cen = [x for x in states if x['state'] == 'central-only' and (not codes or x['code'] in codes)]
+	if cen:
+		print('%d central-only rows left out (only central files changed): --verify adds them' % len(cen))
 	unmapped = sum(1 for x in sel if x['state'] == 'jar-changed' and not x['meta'].get('code'))
 	if unmapped:
 		print('%d planned jar-changed rows have no @@code, so any new build plans them' % unmapped)
@@ -438,7 +497,7 @@ def states_cmd(argv):
 		if codes and x['code'] not in codes:
 			continue
 		per[x['code']][x['state']] += 1
-	cols = ('current', 'jar-changed', 'jar-only', 'code-changed', 'stale', 'rewritten', 'failed', 'never', 'draft', 'owner', 'superseded')
+	cols = ('current', 'jar-changed', 'jar-only', 'central-only', 'code-changed', 'stale', 'rewritten', 'failed', 'never', 'draft', 'owner', 'superseded')
 	print('%-10s ' % 'code' + ' '.join('%12s' % c for c in cols))
 	tot = collections.Counter()
 	for code in sorted(per):

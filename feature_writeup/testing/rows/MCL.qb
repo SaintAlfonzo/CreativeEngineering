@@ -8,6 +8,7 @@
 @@jars creativecommon creativeworldgen
 @@sources feature_writeup/perf.md
 @@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/perf/MobCapLevels.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/MobCapLevelTickMixin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/MobCapMixin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/MobCapSpawnAreaMixin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/NaturalSpawnerBoxHeightMixin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/WorldgenConfig.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/perf/PerfCommand.java
+@@owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java
 @@prep difficulty=normal spawn-monsters=true
 @@text
 @@text Creative Common 1.1.03 with `MobCapLevelTickMixin`, `MobCapMixin`, `MobCapSpawnAreaMixin`, `perf.MobCapLevels`. Group A.

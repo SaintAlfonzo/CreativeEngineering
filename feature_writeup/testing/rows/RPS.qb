@@ -8,6 +8,7 @@
 @@jars solraspberrypie
 @@sources feature_writeup/plan_rp_standalone.md development/solRaspberryPie
 @@code development/solRaspberryPie
+@@owns development/solRaspberryPie/src/main/resources/META-INF/mods.toml development/solRaspberryPie/build.gradle development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/RpMixinPlugin.java
 @@modset rps only
 @@text
 @@text Not run. Targets the final `solRaspberryPie` jar after plan phases P1 to P6 and P8 (nests Apple Pie 2.2.0 and Carrot
@@ -712,6 +713,7 @@ look ForgeCaps: solraspberrypie:diet maxDiversity about 11.97 (bread at the fixt
 @@jars solraspberrypie
 @@sources feature_writeup/plan_rp_standalone.md development/solRaspberryPie
 @@code development/solRaspberryPie
+@@owns development/solRaspberryPie/build.gradle development/solRaspberryPie/src/main/resources/META-INF/mods.toml
 @@modset rps only
 @@prep run cp "$INST/jar_archive/displaced/solapplepie-1.19.2-2.2.0.jar" mods/
 @@text
@@ -787,6 +789,7 @@ reject diet_log\.js.*(Error|error)
 @@jars solraspberrypie
 @@sources feature_writeup/raspberry_pie.md development/solRaspberryPie
 @@code development/solRaspberryPie
+@@owns development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/RpConfig.java
 @@modset rps only
 @@text
 @@text The `rps only` set with the Raspberry Pie jar built 2026-11-23 (plan_wave1_publish.md W-P3, plan_wave2_publish.md
@@ -1220,6 +1223,7 @@ look liquid_log: the drinks newest first with the third drink (potion) on top, m
 @@jars solraspberrypie
 @@sources feature_writeup/raspberry_pie.md development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/mixin/CarrotConfigDefaultsMixin.java
 @@code development/solRaspberryPie
+@@owns development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/RpMixinPlugin.java
 @@modset rps only
 @@text
 @@text The `rps only` set with empty `config/` and `defaultconfigs/` (no pack `solcarrot-server.toml`), so the world's Carrot

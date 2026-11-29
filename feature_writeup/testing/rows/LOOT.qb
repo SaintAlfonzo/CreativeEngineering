@@ -9,6 +9,7 @@
 @@jars creativeloot creativeworldgen
 @@sources development/creativeLoot kubejs/data/creativeloot/kubejs development/creativeWorldgen/src/main/resources/META-INF/mods.toml kubejs/data/creativedelight/kubejs/miners_delight/loot.js kubejs/data/creativedelight/kubejs/rusticdelight/loot.js kubejs/data/creativedelight/kubejs/veggiesdelight/loot.js kubejs/data/creativedelight/kubejs/vintagedelight/loot.js
 @@code development/creativeLoot kubejs/data/creativeloot development/creativeWorldgen/src/main/resources/META-INF/mods.toml kubejs/data/creativedelight/kubejs/miners_delight/loot.js kubejs/data/creativedelight/kubejs/rusticdelight/loot.js kubejs/data/creativedelight/kubejs/veggiesdelight/loot.js kubejs/data/creativedelight/kubejs/vintagedelight/loot.js
+@@owns development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/CreativeLoot.java
 @@text
 @@text Same behavior expected: every row compares with the pre-split state. Baseline (instance, before the split): `kubejs/exported/baseline_loot_split_2026-11-17/` holds the 2026-11-15 `loot_tables/` dump, `loot_runtime_additions.json` and the 2026-11-16 KubeJS server log (`[loot-tuning] 5 rules -> rewrote 184 tables (...)`). Run rows 01 and 05 before any `/reload` (it truncates the KubeJS log). Needs `creativeloot-1.0.0.jar` and `creativeworldgen-1.0.0.jar` of 2026-11-17 or later.
 @@table

@@ -8,6 +8,7 @@
 @@jars creativecompat
 @@sources feature_writeup/mob_block_tweaks.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/GolemCooldown.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/BoatFriction.java configs_edited/root_config/quark-common.toml
 @@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/GolemCooldown.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/BoatFriction.java config/quark-common.toml configs_edited/root_config/quark-common.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/VillagerGolemCooldownMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BoatIceFrictionMixin.java
+@@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 @@text
 @@text Targets the Creative Compat jar installed 2026-11-16 and the instance's `config/quark-common.toml` (copy into the
 @@text scratch server's `config/`). Group A superflat.
@@ -72,6 +73,7 @@ look sheep: mutton, no wool; golems: iron ingots; stone count below 25
 @@phase worldgen
 @@sources feature_writeup/mob_block_tweaks.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/SquidsAndWhales.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/AmGiantSquidAvoidWhalesMixin.java
 @@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/SquidsAndWhales.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/AmGiantSquidAvoidWhalesMixin.java
+@@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 @@prep spawn-animals=true
 # r1124w7 (2026-11-25): scratch servers default to peaceful, spawn-animals=false; the summoned mobs vanished (TODO creative-compat-publish #17)
 @@text

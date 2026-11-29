@@ -223,6 +223,7 @@ look server tick under 50 ms with 40 bots (perf segment mean / p99); record the 
 @@jars powergrid
 @@sources feature_writeup/plan_power_grid.md feature_writeup/power_grid.md
 @@code development/backportedPowerGrid kubejs/server_scripts/other/power_grid.js
+@@owns development/backportedPowerGrid/gradle.properties
 @@prep PGJAR=jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-20.jar spawn-animals=true spawn-npcs=true
 @@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
 @@prep run L=$(sed -n 's/^level-name=//p' server.properties); J=$(ls mods/backportedPowerGrid-*.jar | head -1); rm -rf "$OUT/pwgp" && mkdir -p "$OUT/pwgp" "$L/datapacks/pwgponder/data/pwgponder/structures" && unzip -o -q "$J" 'assets/powergrid/ponder/*' -d "$OUT/pwgp" && cp -r "$OUT/pwgp/assets/powergrid/ponder/." "$L/datapacks/pwgponder/data/pwgponder/structures/" && printf '{"pack":{"pack_format":10,"description":"PWG ponder structures, scratch only"}}' > "$L/datapacks/pwgponder/pack.mcmeta" && echo "pwgponder $(find "$L/datapacks/pwgponder" -name '*.nbt' | wc -l) structures from $J"

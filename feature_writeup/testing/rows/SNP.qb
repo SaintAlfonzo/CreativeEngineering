@@ -180,6 +180,7 @@ reject \[cdevtest\] .*done=0
 @@jars creativecompat
 @@sources feature_writeup/storage_audit.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/storage/SneakPickup.java
 @@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/storage/SneakPickup.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java kubejs/data/creativecompat/kubejs/tags/sneak_pickup_tags.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib kubejs/data/creativecompat/kubejs/_compat_core.js
+@@owns development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/block_dict.js
 @@text Same checks as section 1 on the Compat jar; the tag is `#creativecompat:sneak_pickup`. Rows SQ-SNP-01 to -05 above were retargeted to the new tag and jar.
 @@table
 ## SQ-SNP-06 | Compat without Common's script: tag filled from Compat's own server script, pickup works

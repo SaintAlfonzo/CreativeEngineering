@@ -8,6 +8,7 @@
 @@jars creativeworldgen
 @@sources feature_writeup/wise_oak.md
 @@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/wiseoak development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/wiseoak kubejs/data/creativeworldgen/tags/worldgen/biome/wise_oak_biomes.json kubejs/data/mysticaloaktree tools/gen_wise_oak_biomes.py
+@@owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java
 @@prep B: run sed -i -E 's/^(tree_rarity[[:space:]]*=[[:space:]]*).*/\11/' config/mysticaloaktree-common.toml
 @@prep A: boot=2: toml creativeworldgen-common.toml wise_oak sleepDurationSeconds 5
 @@prep A: boot=2: toml creativeworldgen-common.toml wise_oak angerDurationSeconds 5

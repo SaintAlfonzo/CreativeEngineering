@@ -141,6 +141,7 @@ expect \[cbetest\] PASS anvil dragon tooth knife repairs with a dragon tooth
 @@jars creativecommon creativeengineering
 @@sources feature_writeup/engineering.md kubejs/data/creativeengineering/kubejs/wood/wood_types.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
 @@code kubejs/data/creativeengineering/kubejs/wood development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeEngineering/build.gradle
+@@owns development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
 @@text
 @@text Targets the Creative Common jar of 2026-11-21 (NCH `sawmillRaw`: raw JSON added in `ServerEvents.highPriorityData`, ids `creativeengineering:sawmill/<input>-<output>`) and `wood/wood_types.js`; the old `generation_scripts/sawmill.js` output and the 211 jar JSONs are gone. Checks that kubejs-immersive-engineering's recipe handling keeps the blade and the secondaries. Group A, recipe manager only; the machine runs and JEI are CQ-EN-25.
 @@text

@@ -9,6 +9,7 @@
 @@jars creativeworldgen
 @@sources feature_writeup/structure_tuning.md
 @@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat development/creativeWorldgen/src/main/resources/data/creativeworldgen development/creativeWorldgen/src/main/resources/packs development/creativeWorldgen/src/main/resources/kubejs_startup/creativeworldgen kubejs/data/creativeworldgen kubejs/generation_scripts/worldgen tools/test_worldgen_tools.sh tools/worldgen_test
+@@owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java
 @@reviewed 2026-11-20
 @@prep B: toml creativeworldgen-common.toml worldgen.earth_fill log "ALL"
 @@prep B: boot=2: fresh

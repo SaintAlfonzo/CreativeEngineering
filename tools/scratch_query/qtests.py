@@ -202,6 +202,7 @@ def t22b():
 							 for n in ('ZA', 'ZB', 'ZC', 'ZD', 'ZE')}
 	qrowlint.git_times = lambda: {same: 0, edit: int(time.mktime(time.strptime('2026-11-20', '%Y-%m-%d')))}
 	qrowlint.newest_change.cache_clear()
+	qplan._files_under.cache_clear()
 
 	def planned(*args):
 		buf = io.StringIO()
@@ -216,6 +217,18 @@ def t22b():
 		assert planned() == planned('--verify') == ['ZB', 'ZC', 'ZD', 'ZE'], planned()
 		assert planned('--full') == ['ZA', 'ZB', 'ZC', 'ZD', 'ZE'], planned('--full')
 		assert 'ZA' in planned('--jars', 'jara'), 'a forced jar is always planned'
+		# check mode: a change only in a central file (a mixins.json) is central-only, unless the section owns it
+		mj = 'development/creativeCompat/src/main/resources/creativecompat.mixins.json'
+		assert qplan.is_central(mj) and not qplan.is_central('development/creativeCompat/src/main/java/x/Y.java')
+		qrowlint.git_times = lambda: {same: 0, mj: int(time.mktime(time.strptime('2026-11-20', '%Y-%m-%d')))}
+		qplan._files_under.cache_clear()
+		for name, extra in (('ZA', '@@code %s %s' % (same, mj)), ('ZB', '@@code %s\n@@owns %s' % (mj, mj))):
+			write_rows(name + '.qb', SECTION.replace('@@jars %s', '@@jars %s\n' + extra) % ('jara', 'T2')
+					   + row('SQ-%s-01' % name, '> say x'))
+		st = {x['row']['id'][3:5]: x['state'] for x in qplan.row_states(check=True)}
+		assert st['ZA'] == 'central-only' and st['ZB'] == 'jar-changed', st
+		assert 'ZA' not in planned('--check') and 'ZA' in planned() and 'ZB' in planned('--check'), planned('--check')
+		qplan._files_under.cache_clear()
 		assert qplan.code_jars(['development/creativeCommon/src', 'tools/jarstamp.py']) == ['creativecommon']
 		# a recorded stamp dates the tested build: a change before it was in the run
 		qplan.history = lambda: {'SQ-ZB-01': ('2026-11-25', 'rz', 'PASS', {'jara': '1.0+abcdef0.2611210000'})}
@@ -224,6 +237,7 @@ def t22b():
 	finally:
 		qplan.jar_state, qplan.history, qrowlint.git_times = old_js, old_hist, old_git
 		qrowlint.newest_change.cache_clear()
+		qplan._files_under.cache_clear()
 
 
 @case('PROC-23 lint: a seeded stale row (source changed after @@reviewed) and a seeded dead id are flagged')

@@ -144,7 +144,7 @@ def triage(client=False):
 	return out
 
 
-ORDER = ('bf_rewrite', 'draft', 'history', 'bf_rerun', 'never', 'rerun', 'jar_changed', 'stale', 'outdated', 'hold', 'jar-only')
+ORDER = ('bf_rewrite', 'draft', 'history', 'bf_rerun', 'never', 'rerun', 'jar_changed', 'stale', 'outdated', 'hold', 'jar-only', 'central-only')
 
 
 def main(argv):

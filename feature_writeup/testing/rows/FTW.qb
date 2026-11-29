@@ -9,6 +9,7 @@
 @@jars creativecommon creativeworldgen
 @@sources feature_writeup/perf.md
 @@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/FirstTickWater.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/GeneratedFallingBlocks.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/WorldgenConfig.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/LevelChunkFirstTickWaterMixin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/FlowingFluidSettleMixin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/BlockPopResourceSettleMixin.java
+@@owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java
 @@prep B: level-seed=-8188900049893920259
 @@text
 @@text Target: Creative Common 1.1.03 installed in `mods/` 2026-10-27 13:22 (also carries the Armor Trims cache above); copy it into

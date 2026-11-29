@@ -7,6 +7,7 @@
 @@date 2026-10-27
 @@jars creativecommon creativeworldgen
 @@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/WorldEditBlockStateIdAccessMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/WorldEditSkipStateIdInitMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/BlockStateIdOverflow.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/BlockStateLookupHook.java development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
+@@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml
 @@text
 @@text Creative Common 1.1.03 with `WorldEditSkipStateIdInitMixin` and `WorldEditBlockStateIdAccessMixin` (TODO server #17,
 @@text perf.md 11.2 #1). Group A. Any player with op; WorldEdit 7.2.12 in the scratch `mods/`.

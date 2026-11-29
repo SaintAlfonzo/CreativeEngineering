@@ -8,6 +8,7 @@
 @@jars creativedelight
 @@sources feature_writeup/barbeques_delight.md
 @@code development/creativeDelight/members/barbeques development/creativeDelight/src/main/resources/kubejs_startup/barbequesdelight kubejs/data/creativedelight/kubejs/barbequesdelight development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/campfire development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/CampfireRainMixin.java development/creativeDelight/src/main/resources/creativedelight.mixins.json kubejs/data/creativecompat/kubejs/tags/blocktags.js kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js
+@@owns development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
 @@text
 @@text Needs the Creative Delight jar with the `backportedBarbeques` member (built 2026-11-01) and the Creative Common jar with the
 @@text `bbqSkewering` / `bbqGrilling` / `bbqCombine` emitters (same day), plus the pack's `item_dict.js`, `block_dict.js`,

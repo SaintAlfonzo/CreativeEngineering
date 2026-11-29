@@ -119,7 +119,8 @@ date", "collect queued tests".
    `@@title <SQ-CODE> <Feature>, <date> ([writeup](../x.md) section N, TODO `family #n`)`, `@@date`, `@@jars` (own
    mod ids the rows test: they drive `qrun.py plan`), `@@sources` (the writeup and source paths the rows were written
    from: they drive the stale lint), `@@code` (every file or folder implementing what the rows test; verify mode skips
-   the rows after a new build while none changed, so list shared code they depend on, and leave it out when unsure),
+   the rows after a new build while none changed, so list shared code they depend on, and leave it out when unsure), `@@owns` (the central files the rows test
+   directly, such as a recipe-helper section's `neoCraftHelper.js`: check mode still counts them),
    `@@tier` (T2 default; T1 = a jar's smoke rows, T3 = release gate), `@@phase`
    (run order, step 6: `worldgen` for a section that tests world generation; a single row overrides with `@phase
    worldgen` when it uses `locate` / `cdevplace` / `place` or needs a fresh world, `@phase long` for pregen, perf suite,
@@ -270,7 +271,9 @@ everything below is the default unless the prompt says otherwise.
 - **Targeted run** (one feature, phase or carve): a new section in today's run doc (or a new doc): owner request,
   batches, results dir, jars, boots, then the verdict table. Model: scratch_run_2026-11-01.md sections 6 and 7.
 - **What to run: `qrun.py plan`** (qplan.py docstring). Default: T1 smoke rows of every own jar whose stamp changed
-  since its rows last passed, plus the T2 rows whose code or sources changed. Two modes: `--verify` (default) leaves out
+  since its rows last passed, plus the T2 rows whose code or sources changed. Three modes: `--check` (least strict) also ignores
+  the central files of `tools/scratch_query/central_files.csv` (dicts, shared helpers, mixin lists, config and entry
+  classes, build files) unless a section lists them in `@@owns`; `--verify` (default) leaves out
   passed rows that only have a new jar build (state `jar-only`: every `@@code` path unchanged); `--full` runs them too,
   only when the owner asks. A row without `@@code` is planned after any new build. `--never` / `--failed` add those rows;
   `--all` (whole queue) only when the owner asks; `--release` = T3 rows + T1 of every jar + `qrun.py playtest` (owner

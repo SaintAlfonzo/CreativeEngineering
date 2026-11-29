@@ -924,6 +924,7 @@ look makes lines: the fried egg and the omelette still have a smoking and a camp
 @@jars creativecommon creativedelight
 @@sources feature_writeup/food.md kubejs/data/creativedelight/kubejs/creativedelight/fats.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/fats.js kubejs/server_scripts/other/misc_mods.js
 @@code kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/vintagedelight kubejs/data/creativedelight/kubejs/create kubejs/data/creativedelight/kubejs/immersiveengineering kubejs/data/creativedelight/kubejs/alexsmobs kubejs/data/creativedelight/kubejs/pneumaticcraft development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight development/creativeDelight/src/main/resources/kubejs_startup/alexsmobs development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib kubejs/server_scripts/other/misc_mods.js development/creativeDelight/src/main/resources/data/creativedelight development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
+@@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 @@text
 @@text Needs the Creative Common and Creative Delight jars of 2026-11-19 (wave D) and a restart; all `[fats]` switches on (default). Group A.
 @@text
@@ -1028,6 +1029,7 @@ restart
 @@jars creativecommon creativedelight
 @@sources feature_writeup/seasonings.md development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/flavors.js development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/Flavors.java kubejs/data/creativedelight/kubejs/creativedelight/flavor.js kubejs/data/creativedelight/kubejs/creativedelight/flavor_tags.js
 @@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/FlavoredItemModelMixin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/AppleSkinFlavors.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/jei development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/resources/assets development/creativeDelight/src/main/resources/data/creativedelight kubejs/assets/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/barbequesdelight kubejs/data/creativedelight/kubejs/create development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
+@@owns development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
 @@text
 @@text Needs the Creative Common and Creative Delight jars of 2026-11-19 (wave E) and a restart. Group A.
 @@text
@@ -1203,6 +1205,7 @@ reject verb=\S+ .*done=0
 @@jars creativecommon creativedelight
 @@sources feature_writeup/food.md development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/fats/WhaleOilLampBlock.java kubejs/data/creativedelight/kubejs/creativedelight/fats.js
 @@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/fats development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/assets development/creativeDelight/src/main/resources/data kubejs/data/creativedelight/kubejs/creativedelight/fats.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/fats.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
+@@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 @@text
 @@text Needs the Creative Common and Creative Delight jars of 2026-11-22 (the `whale_oil_lamp` dict keys and the block) and a
 @@text restart; `[fats] whaleOil` on (default). Group A for SQ-FO-17; CQ-FO-63 is the client check.

@@ -471,6 +471,7 @@
 @@jars creativedelight powergrid
 @@sources feature_writeup/hearth_and_harvest.md
 @@code development/creativeDelight kubejs/data/creativedelight development/creativeBrewing kubejs/data/creativebrewing development/creativeCommon/src/main kubejs/data/creativecommon development/creativeCompat/src/main kubejs/data/creativecompat development/creativeWorldgen/src/main kubejs/data/creativeworldgen kubejs/data/creativeloot development/creativeLoot/src/main kubejs/server_scripts kubejs/startup_scripts kubejs/generation_scripts/food kubejs/generation_scripts/worldgen tools/port_hearth_assets.py
+@@owns development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
 @@reviewed 2026-11-20
 @@prep spawn-animals=true difficulty=normal spawn-monsters=false
 @@prep A: boot=2: toml hearthandharvest-common.toml crow stealChance 1.0
