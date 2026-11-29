@@ -14,4 +14,5 @@
     <event name="creativecommon.ListenerSlow"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting><setting name="stackTrace">true</setting></event>
     <event name="creativecommon.GoalStats"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
     <event name="creativecommon.PathSlow"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+    <event name="creativecommon.RendererSlow"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
 </configuration>

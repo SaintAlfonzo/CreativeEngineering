@@ -46,6 +46,7 @@ public final class PerfListeners {
 	private static int lastTargets = -1, wrapped;
 	private static long lastFullScan;
 	private static final List<Timed> ACTIVE = new ArrayList<>();
+	private static final List<Timed> ACTIVE_CLIENT = new ArrayList<>(); // render thread (T4)
 
 	public static String status() {
 		return status;
@@ -68,8 +69,16 @@ public final class PerfListeners {
 			this.mod = mod;
 		}
 
+		/** Render thread totals (T4, perf.md 3.11), kept apart from the server thread's. */
+		final Map<Class<?>, long[]> perEventClient = new IdentityHashMap<>();
+		boolean listedClient;
+
 		@Override
 		public void invoke(Event event) {
+			if (PerfFrames.listeners && Thread.currentThread() == PerfFrames.renderThread()) {
+				invokeClient(event);
+				return;
+			}
 			if (!PerfT2.listeners) {
 				inner.invoke(event);
 				return;
@@ -104,6 +113,50 @@ public final class PerfListeners {
 					}
 				}
 			}
+		}
+
+		/** A render thread call: counted, timed at the client stride (every call while ListenerSlow is on). */
+		private void invokeClient(Event event) {
+			if (!PerfFrames.timeListener()) {
+				inner.invoke(event);
+				countClient(event.getClass());
+				return;
+			}
+			if (PerfFrames.deepListeners) PerfFrames.deepTimers++;
+			long t0 = System.nanoTime();
+			try {
+				inner.invoke(event);
+			} finally {
+				long dt = System.nanoTime() - t0;
+				long[] a = countClient(event.getClass());
+				a[3]++;
+				a[1] += dt;
+				if (dt > a[2]) a[2] = dt;
+				if (PerfFrames.deepListeners && dt >= PerfT2.SLOW_LISTENER_NANOS) {
+					ListenerSlow e = new ListenerSlow();
+					if (e.isEnabled()) {
+						e.event = event.getClass().getName();
+						e.listener = name;
+						e.mod = mod;
+						e.callTime = dt;
+						e.commit();
+					}
+				}
+			}
+		}
+
+		private long[] countClient(Class<?> ev) {
+			long[] a = perEventClient.get(ev);
+			if (a == null) {
+				a = new long[4];
+				perEventClient.put(ev, a);
+			}
+			a[0]++;
+			if (!listedClient) {
+				listedClient = true;
+				ACTIVE_CLIENT.add(this);
+			}
+			return a;
 		}
 
 		/** [calls, timed nanos, longest, timed calls] of one event class; server thread only. */
@@ -142,8 +195,11 @@ public final class PerfListeners {
 		scan(MinecraftForge.EVENT_BUS);
 	}
 
-	/** Wraps what is not wrapped yet on {@code bus} (Forge's main bus in the game; a test bus headless). */
-	static void scan(IEventBus bus) {
+	/**
+	 * Wraps what is not wrapped yet on {@code bus} (Forge's main bus in the game; a test bus headless). Synchronized: the
+	 * server thread (T2) and the render thread (T4, PerfFrames) both scan once a second.
+	 */
+	static synchronized void scan(IEventBus bus) {
 		PerfT2.seen(PerfT2.HOOK_LISTENERS);
 		if (failed) return;
 		try {
@@ -255,5 +311,32 @@ public final class PerfListeners {
 			t.listed = false;
 		}
 		ACTIVE.clear();
+	}
+
+	/** Once a second on the render thread (PerfFrames): ClientListenerStats per listener and event class. */
+	static void flushClient() {
+		boolean write = PerfFrames.listeners;
+		for (Timed t : ACTIVE_CLIENT) {
+			for (Map.Entry<Class<?>, long[]> en : t.perEventClient.entrySet()) {
+				long[] a = en.getValue();
+				if (a[0] == 0) continue;
+				if (write) {
+					PerfFrameEvents.ClientListenerStats e = new PerfFrameEvents.ClientListenerStats();
+					if (e.isEnabled()) {
+						e.event = en.getKey().getName();
+						e.listener = t.name;
+						e.mod = t.mod;
+						e.calls = a[0];
+						e.timed = a[3];
+						e.time = a[3] == 0 ? 0 : (long) ((double) a[1] * a[0] / a[3]);
+						e.longest = a[2];
+						e.commit();
+					}
+				}
+				a[0] = a[1] = a[2] = a[3] = 0;
+			}
+			t.listedClient = false;
+		}
+		ACTIVE_CLIENT.clear();
 	}
 }

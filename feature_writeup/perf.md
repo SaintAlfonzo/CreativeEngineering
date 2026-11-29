@@ -406,7 +406,7 @@ per id, and the biggest ids join the top causes (by self time where the hook has
   calls timed once each, unregister removes a wrapped listener, a late listener gets wrapped. If the bus internals
   differ (another eventbus), nothing is wrapped, `/cdevperf status` says why, and the report keeps the sampled handler
   table. Mod buses (FML lifecycle) are not wrapped. On a client the same bus carries client events: other threads are
-  timed only for the deep slow-call event (client frames are T4).
+  timed only for the deep slow-call event; render-thread calls have their own totals since T4 (3.11).
 - **Not built (deferred):** weather "per block changed" at the deep level (it needs the precipitation call's
   arguments; the chunk tick split above stands); villager and piglin brain behaviors (CPU samples, `ai.behavior`
   frames); spawn counts of custom spawners (their time only).
@@ -491,6 +491,96 @@ Tests:
 - [ ] **PF-32 Client from launch:** `sp.sh launch-args`, the whole timeline from JVM start to ready, JEI plugins and
   filter parts (CQ-PF-05).
 
+### 3.11 Client frames (2026-11-29, T4 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #17`)
+
+Measured frame times on a client, which 3.7's Client frames section only had from render-thread samples. Code in
+Creative Common `perf/` (`PerfFrameEvents` the events, `PerfFrames` the logic, `PerfMixinScan` the other-mixin names),
+`client/PerfFramesClient` (renderer and layer names, client conditions) and six client mixins (`*FramePerfMixin`,
+`RubidiumChunkBuildPerfMixin`), all `require = 0` and at priority 1500, so they apply after the default-priority
+mixins of the rendering mods. Nothing runs on a dedicated server; the events are on in `ce-server.jfc` (threshold 0),
+so `sp.sh wait`, `sp.sh launch-args` and `sp.sh start` record them.
+
+**Stages from the profiler sections.** The client mixins pass every `ProfilerFiller` push, popPush and pop inside the
+hooked methods to one stack of sections; each clock read gives the time since the last one to the section on top, so a
+section's time is its self time and a frame's sections add up to the frame. A hooked method opens a context (its base
+cannot be popped by its own sections), and its end pops down to that base, so a section left open by a canceled or
+thrown call ends with its method. A few single calls are measured parts: the buffer swap, the frame limiter, the
+screen, the loading overlay and each chunk layer.
+
+| Context (hook, SRG) | Sections and parts | Report group |
+|---|---|---|
+| frame: `Minecraft#runTick` (m_91383_) | scheduledExecutables, tick, sound, render, display, gameRenderer, toasts, fpsPie, blit, updateDisplay, yield; parts `buffer swap` (`Window#updateDisplay` m_85435_), `frame limiter` (`RenderSystem#limitDisplayFPS` m_69830_) | tasks, swap, frame limiter, GUI (toasts), other |
+| client tick: `Minecraft#tick` (m_91398_) | gui, gameMode, textures, Keybindings, gameRenderer, levelRenderer, level, animateTick, particles, pendingConnection, keyboard | client tick |
+| game render: `GameRenderer#render` (m_109093_) | level, gui; parts `screen` (`ForgeHooksClient#drawScreen`), `loading overlay` (`Overlay#render` m_6305_) | GUI, other |
+| world render: `GameRenderer#renderLevel` (m_109089_) | pick, center, camera, hand | other (inside level) |
+| level render: `LevelRenderer#renderLevel` (m_109599_) | light_update_queue, light_updates, culling, captureFrustum, clear, sky, fog, terrain_setup, compilechunks, terrain, entities, blockentities, destroyProgress, outline, translucent, string, particles, clouds, weather, ...; parts `layer <type>` around each `renderChunkLayer` call (m_172993_) | lighting, chunk setup, chunk layers, entities, block entities, particles, sky and weather, other |
+
+| Event | Level | What it records |
+|---|---|---|
+| `ClientFrame` | normal, one per frame | interval since the previous frame start, frame time, CPU (frame minus swap and frame limiter), client ticks and their time, tasks, level renders and level time, the groups above (they add up to the frame), and on frames over 50 ms the biggest sections (`context/section ms; ...`) |
+| `RenderStageStats` | normal, per second | per context and section: group, calls, self time, longest, frames it ran in |
+| `RendererStats` | normal, per second | per entity and block entity type (`id`, mod, renderer class): render calls that completed (`EntityRenderDispatcher#render` m_114384_, `BlockEntityRenderDispatcher#render` m_112267_), timed calls, time scaled up, longest |
+| `ClientTickStats` | normal, per second | client ticks, time, longest, frames, most ticks in one frame |
+| `ClientListenerStats` | normal, per second | Forge bus listener calls on the render thread per event class and listener (the T2 wrapping of 3.8, extended): calls, timed, time scaled up, longest |
+| `ChunkBuildStats` | normal, per second | Rubidium chunk section meshes built on the builder threads (`ChunkRenderRebuildTask#performBuild`): builds, time summed, longest, threads |
+| `ClientHooks` | normal, when a recording is first seen and once a minute | frames and frames in a level, the T4 hooks that never ran, the other mods' mixins on the hooked methods (`PerfMixinScan`, from `@MixinMerged` at our postApply), render and simulation distance, frame rate limit, vsync, graphics, window size and GUI scale, integrated server, clock cost, strides |
+| `RendererSlow` | deep (`ce-deep.jfc`, `/cdevperf deep`, `sp.sh deep`) | one entity or block entity render call over 1 ms with type, renderer and position; at the deep level every render call is timed, and `ListenerSlow` (3.8) covers slow render-thread listener calls |
+
+- **GPU time is not measured.** `swap` is the CPU waiting in `Window#updateDisplay` (glfwSwapBuffers: the wait for
+  vsync, or the driver waiting for the GPU when the GPU is the bottleneck), `fpsWait` the frame limiter's sleep, `cpu`
+  the rest. A GPU-bound frame shows as a long swap; GL calls that sync with the GPU elsewhere land in their section.
+- **Clock and strides.** One section transition is one `System.nanoTime()` read: 1.26 us on the dev machine (HPET,
+  timer pair 2.49 us; headless 2026-11-29), so a frame of about 45 transitions costs about 60 us. Renderers and
+  render-thread listeners use strides as in 3.8: per kind (entity renderers, block entity renderers, listeners) at most
+  40 us of clock reads per frame, the stride set once a second from the last second's calls per frame; every call is
+  counted, times are scaled, the events carry `timed`. With no recording every hook reads one static boolean (0.9 ns
+  per push and pop pair, headless); while off, the frame hook reads the event switches every 32 frames.
+- **Deep level.** `RendererSlow` is a "deep:" event in `PerfT2` (so `/cdevperf deep` enables it) and in `ce-deep.jfc`.
+  With an integrated server its PerfLevel marks are the server's (3.8); on a remote server the client writes them and
+  the cost estimate is client timer pairs over frame time.
+- **`/cdevperf status`** lists the seven normal events under "recorded" as `client: ...` and the client hooks that
+  never ran (only once a frame ran), next to T2's and T5's.
+
+**Rendering mods on the hooked methods** (read from the jars in `mods/`, 2026-11-29; `ClientHooks` names them live):
+
+| Mod | What it does on the hooked methods | Effect on the hooks |
+|---|---|---|
+| Rubidium 0.6.2c | overwrites `renderChunkLayer`, `setupRender`, `renderClouds`; injects its block entity pass into `renderLevel` at the `globalBlockEntities` field; HEAD inject on `runTick`, cancellable HEAD on `renderSky` | layers are timed around the call in `renderLevel` (the call stays), so they cover Sodium's chunk drawing; `terrain_setup` holds Sodium's culling, rebuild scheduling and uploads; its block entities go through `BlockEntityRenderDispatcher#render` (hooked); mesh builds hooked on its builder threads |
+| Immersive Portals 2.3.7 | redirects `GameRenderer#render`'s call to `renderLevel` and renders the world and each portal view itself; injects and redirects all over `LevelRenderer#renderLevel` (renderEntity, chunk updates, layer begin and end); cancellable HEAD on `setupRender`, `renderSky`, `BlockEntityRenderDispatcher#render` | contexts come from the HEAD and RETURN of both `renderLevel` methods, so every view is counted (`levelRenders` above 1, sections add up across views); a canceled call is popped by its context |
+| Flywheel 0.6.11 (inside Create) | HEAD on `setupRender` and TAIL on `renderChunkLayer` post `BeginFrameEvent` and `RenderLayerEvent` on the Forge bus; instanced block entities are taken out of the vanilla list | instanced rendering is in the chunk layer times and named as render-thread listeners (module `flywheel`); instanced block entities never reach the block entity renderer hook |
+| Distant Horizons 3.0.2 | cancellable HEAD on `renderChunkLayer` (its LOD pass) and `renderClouds` | the LOD pass is inside the layer part (timed in the caller) |
+| Entity Culling 1.6.1 | cancellable HEAD on `LevelRenderer#renderEntity` and `BlockEntityRenderDispatcher#render` | culled calls are not counted (renderer hooks count at RETURN) |
+| ImmediatelyFast 1.4.0, Rubidium Extra 0.4.19, ModernFix 5.18.1 | HUD batching in `Gui`/`ForgeGui` methods, sky redirects inside `renderSky`, an INVOKE inject around `renderLevel` in `GameRenderer#render`, `Minecraft#tick` HEAD | inside the sections; none removes a hooked call |
+
+Oculus, Embeddium and OptiFine are not in the pack. If a mod redirects or removes a call a hook needs, the hook
+does not apply (require 0) and shows in "Hooks that never ran".
+
+- **Report** (Client frames section of 3.7, `report_md.render_client`; `--slow-frame MS`, default 50): client
+  conditions from `ClientHooks`; **Frames**: fps mean and 1% low, interval median, p90, p99, p99.9, longest, level
+  renders per frame; CPU against waiting (swap, frame limiter) and the frame split table; **Long frames**: each frame
+  over the threshold with its three biggest parts, GC pauses inside it, slow render and listener calls (deep), its top
+  sections and the render-thread samples inside it (mods, top method); **Render stages** per context and section;
+  **Renderers** per type with the stride; **Client ticks**; **Event listeners on the render thread**; **Chunk builds**;
+  the deep slow render calls; the hooks that never ran and the other mixins. **Top causes: client frame** ranks stages
+  (self time), renderers and listeners by milliseconds per frame, waiting left out. A dedicated server recording says
+  so instead of listing missing events.
+- **Field names:** no pack event field may be called `type` (PerfParse writes the event type under that key, and the
+  field would replace it): the renderer events use `id`.
+- **Not built (deferred):** the vanilla chunk builder's worker time without Rubidium (only its render-thread side is
+  measured, in `compilechunks`); per-renderer time of Flywheel instances (their listeners only); GPU timer queries;
+  the normal-level client cost A/B (FPS with and without the recording at one spot) has no queue row yet.
+
+Tests:
+
+- [x] **PF-33 Frame hooks headless:** `tools/test_perf_hooks.sh` runs `PerfFramesTest` (in `check_all.py`): self times
+  that add up to the frame, popPush at a context base, a section left open by a canceled call popped by its context,
+  parts that only close themselves, ClientFrame groups with swap and frame limiter apart, a long frame's sections,
+  per-type renderer totals with ids and the stride, client ticks, render-thread listener totals on a wrapped bus, the
+  other-mixin names from `@MixinMerged` (overwrite and handler, ours left out), the cost with recording off.
+  `tools/test_perf_report.sh` (`test_report_t4`) covers the report side (2026-11-29).
+- [ ] **PF-34 Normal level live:** the mixins apply in the full pack, every hook runs, the Client frames section fills (CQ-PF-06).
+- [ ] **PF-35 Deep level live:** `sp.sh deep 60` during play, slow render calls and every renderer call timed (CQ-PF-07).
+
 ## 4. Limits and decisions
 
 **Blind spots of sampling, and what patches them (3.6, Creative Common 1.1.03 on):**
@@ -556,6 +646,11 @@ Tests:
   and the mixins `ReloadListenerPerfMixin`, `SavedDataReadPerfMixin`, `DataFixCallerPerfMixin`, `DataFixVanillaPerfMixin`,
   `KubeJSScriptLoadPerfMixin`, `JeiLoggedTimerPerfMixin`, `JeiPluginCallerPerfMixin`, `JeiPrefixInfoPerfMixin`;
   `sp.sh launch-args`; tests `PerfLoadTest` in [../tools/perf_hooks_test/](../tools/perf_hooks_test/)
+- Client frames (3.11): Creative Common `perf/` (`PerfFrameEvents`, `PerfFrames`, `PerfMixinScan`, the render-thread part
+  of `PerfListeners`), `client/PerfFramesClient` and the client mixins `MinecraftFramePerfMixin`,
+  `GameRendererFramePerfMixin`, `LevelRendererFramePerfMixin`, `EntityRenderFramePerfMixin`,
+  `BlockEntityRenderFramePerfMixin`, `RubidiumChunkBuildPerfMixin`; `report_md.render_client`; tests `PerfFramesTest` in
+  [../tools/perf_hooks_test/](../tools/perf_hooks_test/) and `test_report_t4` in [../tools/perf/perf_tests.py](../tools/perf/perf_tests.py)
 - Untracked output: `perf/recordings/`, `perf/parsed/`, `perf/reports/`, `perf/incoming/`, `perf/.cache/`, `perf/sessions/`
 
 ## 6. Offline checks (done 2026-09-28, scratch server from `deploy/latest`, 338 jars)

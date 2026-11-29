@@ -104,6 +104,15 @@ public final class PerfT2 {
 		CLASSES.put("loading: data fixes", PerfLoadEvents.DataFixStats.class);
 		CLASSES.put("loading: JEI steps and plugins", PerfLoadEvents.JeiStage.class);
 		CLASSES.put("loading: JEI ingredient filter parts", PerfLoadEvents.JeiFilterPart.class);
+		// T4 client frame events (PerfFrames reads its switches itself, perf.md 3.11); the deep one is enabled by startDeep
+		CLASSES.put("client: frames", PerfFrameEvents.ClientFrame.class);
+		CLASSES.put("client: render stages", PerfFrameEvents.RenderStageStats.class);
+		CLASSES.put("client: renderers", PerfFrameEvents.RendererStats.class);
+		CLASSES.put("client: client ticks", PerfFrameEvents.ClientTickStats.class);
+		CLASSES.put("client: event listeners", PerfFrameEvents.ClientListenerStats.class);
+		CLASSES.put("client: chunk builds", PerfFrameEvents.ChunkBuildStats.class);
+		CLASSES.put("client: hooks and conditions", PerfFrameEvents.ClientHooks.class);
+		CLASSES.put("deep: client slow render calls", PerfFrameEvents.RendererSlow.class);
 		TYPES = new EventType[CLASSES.size()];
 		int i = 0;
 		for (Map.Entry<String, Class<? extends Event>> e : CLASSES.entrySet()) {
@@ -191,6 +200,7 @@ public final class PerfT2 {
 	public static List<String> hooksNotRun() {
 		List<String> out = new ArrayList<>();
 		for (int i = 0; i < HOOK_NAMES.length; i++) if ((hooksSeen & (1 << i)) == 0) out.add(HOOK_NAMES[i]);
+		if (PerfFrames.renderThread() != null) out.addAll(PerfFrames.hooksNotRun()); // client (T4)
 		return out;
 	}
 

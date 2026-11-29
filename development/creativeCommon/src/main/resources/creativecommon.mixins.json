@@ -84,7 +84,13 @@
     "MojangUserApiOfflineMixin",
     "ProfileKeyNoSigningMixin",
     "ChatNotSecureTagMixin",
-    "UnsecureServerToastMixin"
+    "UnsecureServerToastMixin",
+    "MinecraftFramePerfMixin",
+    "GameRendererFramePerfMixin",
+    "LevelRendererFramePerfMixin",
+    "EntityRenderFramePerfMixin",
+    "BlockEntityRenderFramePerfMixin",
+    "RubidiumChunkBuildPerfMixin"
   ],
   "server": [
     "DedicatedServerUnsignedChatMixin"

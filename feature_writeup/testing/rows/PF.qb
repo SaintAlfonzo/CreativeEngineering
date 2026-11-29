@@ -454,3 +454,29 @@ look rows/SQ-PF-17.shell.txt: the measured stage table, reload listeners, script
 @pass `perf/recordings/sp-<time>-launch-exit.jfr` exists after the report (renamed from `sp-launch-exit.jfr`); the `.md` Loading section's measured stage table runs from "JVM start" through mods constructing, common setup, client setup, mods loaded, title screen, world open, server started, join and ready; Reload listeners has a "resource packs" reload with the model and texture listeners and a "data packs" reload for the world; JEI steps name Starting JEI and Building ingredient filter with seconds close to the log's "took" lines; JEI plugins lists plugin uids; JEI ingredient filter parts has tooltip and color rows with a share of the filter step; Top causes: loading lists measured rows; no line of the `.md` holds the login token or the player name
 @fails no recording file after the exit: the argument was not saved in the launcher or the JVM was killed; only the log timeline: the T5 events are missing (the reason line says which); filter parts missing with JEI steps present: JeiPrefixInfoPerfMixin did not apply or JEI's low-memory search is on
 @draft needs the owner's launcher (the argument goes into the instance's Java arguments by hand); the next runner writes the steps
+
+@@section 7
+@@title Client frames, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) 3b T4, [perf.md](../perf.md) 3.11, TODO `performance-and-server #17`)
+@@date 2026-11-29
+@@jars creativecommon creativedevtools
+@@sources development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfFrames.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfFrameEvents.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfMixinScan.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfListeners.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/PerfFramesClient.java development/creativeCommon/src/main/resources/creativecommon.mixins.json server/perf/ce-server.jfc server/perf/ce-deep.jfc tools/perf/report_md.py
+@@text
+@@text Needs the held Creative Common build with the T4 hooks (`jar_archive/perf_hold/`, owner R12) in the full pack (Rubidium,
+@@text Immersive Portals, Flywheel inside Create, Distant Horizons, Entity Culling: the hooks have to apply after their
+@@text mixins). Grep the client `latest.log` for `Mixin apply failed`, `InvalidInjectionException` or warnings naming a
+@@text `FramePerfMixin` or `RubidiumChunkBuildPerfMixin` first. The deep row needs a Creative Devtools build with
+@@text `/cdevperf deep` or uses `tools/perf/sp.sh deep`.
+@@text
+@@table
+## CQ-PF-06 | Client frames at the normal level: hooks apply, the Client frames section fills
+@group client SP
+@commands In the instance folder `tools/perf/sp.sh wait 30m pf06`, launch the client, open a single-player world at a base with Create machines, animals and chests; stand 30 s, turn on the spot for 30 s, open the inventory for 10 s, F3 on for 10 s; quit the game (PF-34)
+@pass The `.md` (report path printed after the exit) has "## Top causes: client frame" and a Client frames section with: the client line (render distance, frame rate limit, vsync, window, integrated server); a Frames line with fps and interval percentiles; a frame split whose rows include chunk layers, entities, block entities, GUI and buffer swap; a Long frames table or "None of the N frames"; Render stages with `level render / layer solid`, `entities`, `blockentities`, `terrain_setup` and `client tick / level`; Renderers with entity and block entity types and their mods; Client ticks near 20 per second; Event listeners on the render thread naming `flywheel` listeners; a Chunk builds line; "Hooks that never ran" with at most the frame limiter, the loading overlay and the chunk builds; "Other mods' mixins" naming `sodium...` (overwrite) on `LevelRenderer.renderChunkLayer` and `imm_ptl...` on `LevelRenderer.renderLevel`; no line of the `.md` holds the login token or the player name
+@fails a hook listed as never run: its mixin did not apply (a rendering mod changed the target; the client log names the mixin); Render stages missing with Frames present: the profiler ModifyArgs did not apply; Renderers empty: the dispatcher hooks did not apply or every call was canceled before them; Event listeners empty: the listener wrapping failed (`/cdevperf status` says why)
+@draft needs the held build on a client (the owner's launcher, or a scratch client whose java process runs in this instance folder); the next runner writes the steps
+## CQ-PF-07 | Deep client capture: every render call timed, slow render calls by place
+@group client SP
+@commands As CQ-PF-06 with `tools/perf/sp.sh wait 30m pf07`; 30 s after the join run `tools/perf/sp.sh deep 60` in a second terminal (or `/cdevperf deep 60` in game), walk past many block entities (Create contraptions, chests, signs, item displays) during the window, quit after it ends (PF-35)
+@pass The Client frames section has "Deep level (HH:MM:SS to HH:MM:SS)" with a "Slow render calls (over 1 ms), by place" table, or the deep window line and no slow calls when none took 1 ms; the run conditions show the deep window and its cost; Renderers say "measured" or a stride share above the normal-level one; Long frames inside the window list "slow renders" when a slow call fell in them; the frame rate during the window stays within a few frames of the rest (the deep cost line)
+@fails no Deep level line: RendererSlow is not enabled by the deep recording (ce-deep.jfc or PerfT2's deep list); the window present but renderers still at the normal stride: PerfFrames did not see the deep switch (it reads it once a second)
+@draft needs the held build on a client; the next runner writes the steps

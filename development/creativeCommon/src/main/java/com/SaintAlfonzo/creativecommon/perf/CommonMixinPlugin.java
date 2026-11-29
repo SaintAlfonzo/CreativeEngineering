@@ -67,6 +67,8 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			Map.entry("JeiLoggedTimerPerfMixin", List.of("jei")),
 			Map.entry("JeiPluginCallerPerfMixin", List.of("jei")),
 			Map.entry("JeiPrefixInfoPerfMixin", List.of("jei")),
+			// T4 client frame hooks (perf.md 3.11): chunk builds on Rubidium's builder threads
+			Map.entry("RubidiumChunkBuildPerfMixin", List.of("rubidium")),
 			Map.entry("ArmorTrimsLargeItemListsMixin", List.of("armor_trims")),
 			Map.entry("WorldEditSkipStateIdInitMixin", List.of("worldedit")),
 			Map.entry("WorldEditBlockStateIdAccessMixin", List.of("worldedit")),
@@ -97,6 +99,7 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			Map.entry("nock_enough_arrows", "[1.2.0,1.3)"),
 			Map.entry("better_beacons", "[1.0.2,1.1)"),
 			Map.entry("immersive_portals", "[2.3.7,2.4)"),
+			Map.entry("rubidium", "[0.6.2c,0.7)"),
 			Map.entry("heartstone", "[1.19.2-1.1.2,1.19.2-1.2)"));
 
 	public CommonMixinPlugin() {
@@ -224,6 +227,15 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 
 	@Override
 	public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+		if (PerfMixinScan.handles(mixinClassName)) {
+			// T4 (perf.md 3.11): name the other mods' mixins on the hooked client methods
+			try {
+				PerfMixinScan.postApply(targetClass, mixinClassName);
+			} catch (RuntimeException e) {
+				LOGGER.warn("[perf] could not read the other mixins on {}: {}", targetClassName, e.toString());
+			}
+			return;
+		}
 		if (!TICK_MIXIN.equals(mixinClassName)) return;
 		if ("false".equals(System.getProperty("creativecommon.iwFastTick"))) {
 			LOGGER.info("[perf] Immersive Weathering random-tick fast path off (-Dcreativecommon.iwFastTick=false)");

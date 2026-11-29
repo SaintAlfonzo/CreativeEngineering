@@ -22,8 +22,8 @@ import time
 import perf_report as pr
 
 # key, title, plan row, normal-level events, deep-level events. Names without the 'creativecommon.' prefix.
-# T2's (perf.md 3.8) and T5's (3.9) events are built; T3 and T4 are the planned names, the row that builds the hooks keeps
-# or renames them.
+# T2's (perf.md 3.8), T5's (3.9) and T4's (3.11) events are built; T3 has the planned names, the row that builds the hooks
+# keeps or renames them.
 SCOPES = [
 	('entities', 'Entities', 'built', ['EntityTypeTicks', 'SlowEntityTick'], []),
 	('block_entities', 'Block entities', 'built', ['BlockEntityTypeTicks', 'SlowBlockEntityTick'], []),
@@ -39,8 +39,8 @@ SCOPES = [
 	('worldgen', 'World generation', 'T3', ['ChunkStatusStats', 'FeatureStats', 'CarverStats', 'StructureStats',
 										 'SurfaceStats', 'BiomeLookupStats'], ['DensityFunctionStats', 'NoiseRouterStats']),
 	('lighting', 'Lighting', 'T3', ['LightStats'], ['LightCause']),
-	('client', 'Client frames', 'T4', ['ClientFrame', 'RenderStageStats', 'RendererStats', 'ClientTickStats',
-									  'ClientListenerStats'], []),
+	('client', 'Client frames', 'built', ['ClientFrame', 'RenderStageStats', 'RendererStats', 'ClientTickStats',
+										 'ClientListenerStats', 'ChunkBuildStats', 'ClientHooks'], ['RendererSlow']),
 	('loading', 'Loading', 'built', ['LoadStage', 'ReloadListener', 'ScriptLoad', 'SavedDataRead', 'DataFixStats', 'JeiStage',
 								  'JeiFilterPart'], []),
 ]
@@ -548,6 +548,7 @@ T2_SLOW = {
 	'ScheduledTickSlow': (['dimension', 'kind', 'id'], 'tickTime', 'Slow scheduled ticks and neighbor updates (over 0.5 ms), by place'),
 	'PathSlow': (['dimension', 'entityType', 'found'], 'searchTime', 'Slow path searches (over 2 ms), by place'),
 	'ListenerSlow': (['event', 'listener', 'mod'], 'callTime', 'Slow listener calls (over 2 ms, any thread), with who posted the event'),
+	'RendererSlow': (['kind', 'id', 'renderer'], 'callTime', 'Slow render calls (over 1 ms), by place'),
 }
 T2_SKIP_SUM = ('entry', 'x', 'y', 'z')
 
@@ -688,11 +689,279 @@ def t2_cause_rows(c):
 	return rows
 
 
+# ── client frames (T4, perf.md 3.11) ──
+
+# ClientFrame fields that split a frame, in report order: (field, label). They add up to the frame.
+FRAME_PARTS = [('tickTime', 'client ticks'), ('tasks', 'scheduled tasks'), ('chunkLayers', 'chunk layers'),
+			   ('chunkSetup', 'chunk setup (culling, rebuild scheduling, uploads)'), ('entities', 'entities'),
+			   ('blockEntities', 'block entities'), ('particles', 'particles'), ('skyWeather', 'sky and weather'),
+			   ('lighting', 'client lighting'), ('gui', 'GUI, screens, toasts'), ('other', 'other'),
+			   ('swap', 'buffer swap (waits for vsync or the GPU)'), ('fpsWait', 'frame limiter')]
+
+
+def pctl(sorted_vals, p):
+	if not sorted_vals:
+		return None
+	k = min(len(sorted_vals) - 1, max(0, int(round(p / 100.0 * (len(sorted_vals) - 1)))))
+	return sorted_vals[k]
+
+
+def render_samples(c):
+	"""(t, mod, method) per render-thread CPU sample in the window, in time order (cached)."""
+	if getattr(c, '_render_samples', None) is None:
+		out = []
+		for t, th, sid in c.samples:
+			if th not in RENDER_THREADS or not (c.lo <= t <= c.hi):
+				continue
+			frames, _ = (c.stacks or {}).get(sid, ([], False))
+			if c.at and frames:
+				w, _, i = c.at.blame(frames)
+				loc = c.at.pretty(frames[i]) if 0 <= i < len(frames) else c.at.pretty(frames[0])
+			else:
+				w, loc = pr.NOT_A_MOD, frames[0] if frames else '?'
+			out.append((t, w, loc))
+		out.sort()
+		c._render_samples = out
+	return c._render_samples
+
+
+def client_frame_stats(c):
+	ev = c.pack('ClientFrame')
+	if not ev:
+		return None
+	n = len(ev)
+	iv = sorted(e.get('interval') or 0 for e in ev if (e.get('interval') or 0) > 0)
+	fr = sorted(e.get('frame') or 0 for e in ev)
+	tot = sum(fr) or 1
+	parts = {k: sum(e.get(k) or 0 for e in ev) for k, _ in FRAME_PARTS}
+	return {'n': n, 'iv': iv, 'fr': fr, 'tot': tot, 'parts': parts, 'cpu': sum(e.get('cpu') or 0 for e in ev),
+			'level': sum(e.get('level') or 0 for e in ev), 'renders': sum(e.get('levelRenders') or 0 for e in ev)}
+
+
+def client_causes(c, limit=15):
+	"""Top causes for the client frame: measured stages (self time), renderers and listeners, ms per frame."""
+	fs = client_frame_stats(c)
+	if not fs:
+		return ''
+	nf = fs['n']
+	rows = []
+	agg = collections.defaultdict(lambda: [0.0, 0, ''])
+	for e in c.pack('RenderStageStats'):
+		a = agg[(e.get('context'), e.get('stage'))]
+		a[0] += e.get('time') or 0
+		a[1] += e.get('calls') or 0
+		a[2] = e.get('group') or ''
+	for (ctx, st), a in agg.items():
+		if a[2] in ('swap', 'frame limiter'):
+			continue  # waiting, not CPU work: in the frame split above
+		rows.append(['stage', a[2], '%s / %s' % (ctx, st), '%d calls' % a[1], a[0] / nf, 'measured (self)'])
+	ragg = collections.defaultdict(lambda: [0.0, 0, 0, '', ''])
+	for e in c.pack('RendererStats'):
+		a = ragg[(e.get('kind'), e.get('id'))]
+		a[0] += e.get('time') or 0
+		a[1] += e.get('calls') or 0
+		a[2] += e.get('timed') or 0
+		a[3], a[4] = e.get('mod') or '?', e.get('renderer') or '?'
+	for (kind, typ), a in ragg.items():
+		rows.append(['%s renderer' % kind, a[3], typ, short(a[4], 50), a[0] / nf,
+					 'measured' + (', %.0f%% timed' % (100.0 * a[2] / a[1]) if a[1] and a[2] < a[1] else '')])
+	lagg = collections.defaultdict(lambda: [0.0, 0, 0, ''])
+	for e in c.pack('ClientListenerStats'):
+		a = lagg[(e.get('listener'), e.get('event'))]
+		a[0] += e.get('time') or 0
+		a[1] += e.get('calls') or 0
+		a[2] += e.get('timed') or 0
+		a[3] = e.get('mod') or '?'
+	for (li, evn), a in lagg.items():
+		rows.append(['listener', a[3], short(li, 60), evn.split('.')[-1].replace('$', '.'), a[0] / nf,
+					 'measured' + (', %.0f%% timed' % (100.0 * a[2] / a[1]) if a[1] and a[2] < a[1] else '')])
+	rows.sort(key=lambda r: -r[4])
+	mean = fs['tot'] / nf
+	out = ['## Top causes: client frame\n',
+		   'Ranked by milliseconds per frame (mean frame %.2f ms of CPU and waiting over %d frames). Stages are self times of '
+		   'the profiler sections (they add up to the frame); renderers and listeners are inside stages (an entity type is '
+		   'inside `level render / entities`, a Flywheel listener inside a chunk layer). Waiting (buffer swap, frame '
+		   'limiter) is left out.\n' % (mean, nf)]
+	out.append(table(['#', 'scope', 'mod or group', 'feature', 'where', 'ms/frame', 'share of frame', 'how'],
+					 [[i + 1, r[0], r[1], r[2], r[3], f(r[4], 3), '%.1f%%' % (100 * r[4] / mean) if mean else '-', r[5]]
+					  for i, r in enumerate(rows[:limit])]))
+	return '\n'.join(out)
+
+
+def long_frames(c, threshold, limit=15):
+	ev = sorted((e for e in c.pack('ClientFrame') if (e.get('frame') or 0) >= threshold), key=lambda e: -(e.get('frame') or 0))
+	head = '**Long frames (%.0f ms and over)**\n\n' % threshold
+	if not ev:
+		return head + 'None of the %d frames.\n' % len(c.pack('ClientFrame'))
+	gcs = c.win('jdk.GarbageCollection')
+	slow_r = c.pack('RendererSlow')
+	slow_l = c.pack('ListenerSlow')
+	rs = render_samples(c)
+	times = [s[0] for s in rs]
+	rows = []
+	causes = collections.Counter()
+	for e in ev:
+		a, b = e['t'], e['t'] + (e.get('frame') or e['dur'])
+		why = []
+		parts = sorted(((e.get(k) or 0, lab) for k, lab in FRAME_PARTS), reverse=True)
+		why.append(', '.join('%s %.0f' % (lab.split(' (')[0], v) for v, lab in parts[:3] if v >= 1))
+		for v, lab in parts[:2]:
+			if v >= 1:
+				causes[lab.split(' (')[0]] += v
+		gc = sum(g.get('sumOfPauses') or 0 for g in gcs if g['t'] < b and g['t'] + g['dur'] > a)
+		if gc >= 1:
+			why.append('GC %.0f ms' % gc)
+			causes['GC'] += gc
+		sr = [x for x in slow_r if a <= x['t'] <= b]
+		if sr:
+			why.append('slow renders %.0f ms: %s' % (sum(x.get('callTime') or 0 for x in sr), ', '.join(
+				'%s %.0f' % (x.get('id'), x.get('callTime') or 0) for x in sorted(sr, key=lambda x: -(x.get('callTime') or 0))[:2])))
+		sl = [x for x in slow_l if a <= x['t'] <= b]
+		if sl:
+			why.append('slow listeners %.0f ms (%s)' % (sum(x.get('callTime') or 0 for x in sl), short(sl[0].get('listener') or '?', 40)))
+		i, j = bisect.bisect_left(times, a), bisect.bisect_right(times, b)
+		mods, loc = collections.Counter(), collections.Counter()
+		for _, m, l in rs[i:j]:
+			mods[m] += 1
+			loc[l] += 1
+		n = j - i
+		samp = ('%d: %s; %s' % (n, ', '.join('%s %d' % kv for kv in mods.most_common(2)),
+								short(loc.most_common(1)[0][0], 50))) if n else 'no samples'
+		rows.append([clock(a)[11:], '%.0f' % ((a - c.lo) / 1000), '%.0f' % (e.get('frame') or 0),
+					 '%.0f' % (e.get('interval') or 0), '; '.join(x for x in why if x) or '-',
+					 short(e.get('sections') or '-', 90), samp])
+	out = [head, '%d of %d frames, %.1f s in all. Biggest measured parts inside them: %s. Sections are the frame\'s biggest '
+				 'profiler sections by self time; samples are render-thread CPU samples inside the frame (hints).\n' % (
+		len(ev), len(c.pack('ClientFrame')), sum(e.get('frame') or 0 for e in ev) / 1000,
+		', '.join('%s %.1f s' % (k, v / 1000) for k, v in causes.most_common(5)) or 'none')]
+	out.append(table(['time', 's', 'ms', 'interval ms', 'measured parts; GC; slow calls', 'top sections (ms)',
+					  'samples: mods; top method'], rows[:limit]))
+	if len(rows) > limit:
+		out.append('\n%d more not listed.\n' % (len(rows) - limit))
+	return '\n'.join(out)
+
+
+def render_client(c):
+	fs = client_frame_stats(c)
+	out = []
+	hooks = c.pack('ClientHooks')
+	if hooks:
+		h = hooks[-1]
+		out.append('Client: render distance %s, simulation distance %s, frame rate limit %s%s, vsync %s, graphics %s, '
+				   'window %s, %s; timer pair %.0f ns; strides: %s.\n' % (
+			h.get('renderDistance'), h.get('simulationDistance'), h.get('fpsLimit'),
+			' (none)' if (h.get('fpsLimit') or 0) >= 260 else '', 'on' if h.get('vsync') else 'off', h.get('graphics'),
+			h.get('window'), 'integrated server' if h.get('integratedServer') else 'remote server or title screen',
+			h.get('timerPairNanos') or 0, h.get('strides') or '-'))
+	if fs:
+		iv, fr, nf = fs['iv'], fs['fr'], fs['n']
+		mean_iv = sum(iv) / len(iv) if iv else 0
+		out.append('**Frames** (measured, %d frames, `ClientFrame`): %s fps mean, 1%% low %s fps; frame interval median %s ms, '
+				   'p90 %s, p99 %s, p99.9 %s, longest %s ms. %d level renders (%.2f per frame; more than 1: portal views).\n' % (
+			nf, f(1000 / mean_iv, 0) if mean_iv else '-', f(1000 / pctl(iv, 99), 0) if iv and pctl(iv, 99) else '-',
+			f(pctl(iv, 50), 1), f(pctl(iv, 90), 1), f(pctl(iv, 99), 1), f(pctl(iv, 99.9), 1), f(iv[-1] if iv else None, 0),
+			fs['renders'], fs['renders'] / nf))
+		tot = fs['tot']
+		swap, fps = fs['parts']['swap'], fs['parts']['fpsWait']
+		out.append('CPU time %.2f ms per frame, waiting %.2f ms (buffer swap %.2f, frame limiter %.2f). GPU time is not '
+				   'measured: a GPU-bound frame shows as a long buffer swap (the driver waits there), and with vsync on the swap '
+				   'also holds the wait for the next refresh.\n' % (fs['cpu'] / nf, (swap + fps) / nf, swap / nf, fps / nf))
+		out.append(table(['part of the frame', 'ms/frame', 'share'],
+						 [[lab, f(fs['parts'][k] / nf, 3), '%.1f%%' % (100.0 * fs['parts'][k] / tot)] for k, lab in FRAME_PARTS]
+						 + [['(level render in all: layers, setup, entities, ... above)', f(fs['level'] / nf, 3),
+							 '%.1f%%' % (100.0 * fs['level'] / tot)]]))
+		out.append('\n' + long_frames(c, getattr(c.args, 'slow_frame', None) or 50.0))
+	st = c.pack('RenderStageStats')
+	if st:
+		nf = fs['n'] if fs else max(1, int(c.secs * 60))
+		agg = collections.defaultdict(lambda: [0.0, 0, 0.0, 0, ''])
+		for e in st:
+			a = agg[(e.get('context'), e.get('stage'))]
+			a[0] += e.get('time') or 0
+			a[1] += e.get('calls') or 0
+			a[2] = max(a[2], e.get('longest') or 0)
+			a[3] += e.get('frames') or 0
+			a[4] = e.get('group') or ''
+		tot = sum(a[0] for a in agg.values()) or 1
+		rows = sorted(agg.items(), key=lambda kv: -kv[1][0])
+		out.append('\n**Render stages** (measured self time per profiler section and measured part, `RenderStageStats`; '
+				   'top 30 of %d)\n\n' % len(rows) + table(
+			['context', 'stage', 'group', 'calls per frame', 'ms/frame', 'longest ms', 'share'],
+			[[k[0], k[1], a[4], f(a[1] / nf, 2), f(a[0] / nf, 3), f(a[2], 2), '%.1f%%' % (100 * a[0] / tot)] for k, a in rows[:30]]))
+	rv = c.pack('RendererStats')
+	if rv:
+		nf = fs['n'] if fs else max(1, int(c.secs * 60))
+		agg = collections.defaultdict(lambda: [0.0, 0, 0, 0.0, '', ''])
+		for e in rv:
+			a = agg[(e.get('kind'), e.get('id'))]
+			a[0] += e.get('time') or 0
+			a[1] += e.get('calls') or 0
+			a[2] += e.get('timed') or 0
+			a[3] = max(a[3], e.get('longest') or 0)
+			a[4], a[5] = e.get('mod') or '?', e.get('renderer') or '?'
+		calls, timed = sum(a[1] for a in agg.values()), sum(a[2] for a in agg.values())
+		how = 'measured' if timed >= calls else 'measured on %.1f%% of the calls (a timing stride; times scaled to all calls)' % (
+			100.0 * timed / calls if calls else 0)
+		rows = sorted(agg.items(), key=lambda kv: -kv[1][0])
+		out.append('\n**Renderers per entity and block entity type** (%s, `RendererStats`; completed render calls, culled ones '
+				   'are not counted; top 25 of %d)\n\n' % (how, len(rows)) + table(
+			['kind', 'type', 'mod', 'renderer', 'per frame', 'ms/frame', 'mean us', 'longest ms'],
+			[[k[0], k[1], a[4], short(a[5], 60), f(a[1] / nf, 1), f(a[0] / nf, 3), f(1000 * a[0] / a[1], 1) if a[1] else '-',
+			  f(a[3], 2)] for k, a in rows[:25]]))
+	tk = c.pack('ClientTickStats')
+	if tk:
+		n = sum(e.get('ticks') or 0 for e in tk)
+		t = sum(e.get('time') or 0 for e in tk)
+		out.append('\n**Client ticks** (measured, `ClientTickStats`): %d ticks (%.1f per second), mean %s ms, longest %s ms, '
+				   'at most %d in one frame (a frame catches up on missed ticks after a stall).\n' % (
+			n, n / len(tk), f(t / n, 2) if n else '-', f(max(e.get('longest') or 0 for e in tk), 1),
+			max(e.get('mostPerFrame') or 0 for e in tk)))
+	ls = c.pack('ClientListenerStats')
+	if ls:
+		nf = fs['n'] if fs else max(1, int(c.secs * 60))
+		agg = collections.defaultdict(lambda: [0.0, 0, 0, 0.0, ''])
+		for e in ls:
+			a = agg[(e.get('listener'), e.get('event'))]
+			a[0] += e.get('time') or 0
+			a[1] += e.get('calls') or 0
+			a[2] += e.get('timed') or 0
+			a[3] = max(a[3], e.get('longest') or 0)
+			a[4] = e.get('mod') or '?'
+		calls, timed = sum(a[1] for a in agg.values()), sum(a[2] for a in agg.values())
+		how = 'measured' if timed >= calls else 'measured on %.1f%% of the calls (scaled)' % (100.0 * timed / calls if calls else 0)
+		rows = sorted(agg.items(), key=lambda kv: -kv[1][0])
+		out.append('\n**Event listeners on the render thread** (%s, `ClientListenerStats`; top 20 of %d)\n\n' % (how, len(rows)) + table(
+			['listener', 'event', 'module', 'calls per frame', 'ms/frame', 'longest ms'],
+			[[short(k[0], 70), (k[1] or '').split('.')[-1].replace('$', '.'), a[4], f(a[1] / nf, 2), f(a[0] / nf, 3), f(a[3], 2)]
+			 for k, a in rows[:20]]))
+	cb = c.pack('ChunkBuildStats')
+	if cb:
+		n = sum(e.get('builds') or 0 for e in cb)
+		t = sum(e.get('time') or 0 for e in cb)
+		out.append('\n**Chunk builds** (measured on the builder threads, `ChunkBuildStats`): %d section meshes (%.1f per second), '
+				   'mean %s ms, longest %s ms, %.0f ms of builder time per second (seconds with builds) over up to %d threads. Not frame time: the '
+				   'render thread only schedules and uploads them (`chunk setup`).\n' % (
+			n, n / len(cb), f(t / n, 2) if n else '-', f(max(e.get('longest') or 0 for e in cb), 1),
+			t / len(cb), max(e.get('threads') or 0 for e in cb)))
+	sl = t2_slow(c, 'RendererSlow')
+	if sl:
+		win = c.deep_windows()
+		out.append('\nDeep level (%s):\n\n' % (', '.join('%s to %s' % (clock(a)[11:], clock(b)[11:]) for a, b in win)
+											   if win else 'events present, no window mark') + sl)
+	if hooks:
+		h = hooks[-1]
+		out.append('\nHooks that never ran (of %d frames, %d in a level): %s.\n' % (
+			h.get('frames') or 0, h.get('levelFrames') or 0, h.get('notRun') or 'none'))
+		out.append('Other mods\' mixins on the hooked methods (from `@MixinMerged`): %s.\n' % (h.get('others') or '-'))
+	return '\n'.join(out)
+
+
 RENDERERS = {
 	'entities': lambda c: render_entities(c, 'entities'),
 	'block_entities': lambda c: render_entities(c, 'block_entities'),
 	'kubejs': render_kubejs,
 	'chunk_waits': render_chunk_waits,
+	'client': render_client,
 }
 for _k in ('random_ticks', 'spawning', 'functions', 'scheduled', 'listeners', 'ai'):
 	RENDERERS[_k] = (lambda k: lambda c: render_t2(c, k))(_k)
@@ -741,6 +1010,14 @@ def sampled_worldgen(c):
 		out.append('\nSampled: worldgen workers (`Worker-Main`) %.1f%% of all samples; mods: %s.\n' % (
 			g['pct'], ', '.join('%s %.0f%%' % (m['mod'], m['pct']) for m in g['mods'][:6])))
 	return '\n'.join(out) or 'Sampled: no chunk generation in the window.\n'
+
+
+def dedicated_recording(c):
+	"""True when the run conditions say dedicated; without them, when no render thread was sampled."""
+	cond = c.pack(COND_EVENT)
+	if cond:
+		return any(e.get('dedicated') for e in cond)
+	return not any(x['group'] == 'Render thread' for x in c.data.get('groups') or [])
 
 
 def sampled_client(c):
@@ -1301,6 +1578,7 @@ def render(parsed, data, at, stacks, events, args):
 		out.append(table(['#', 'item', 's', 'from', 'biggest timed item inside'],
 						 [[i + 1, name, f(dur, 1), kind, '%s %.1f s' % (it[1], it[2] / 1000) if it else '-']
 						  for i, (dur, name, it, kind) in enumerate(c.load_rank[:10])]))
+	out.append(client_causes(c))
 	out.append(slow_ticks(c, sample_info, args.slow_tick))
 	# per dimension
 	dims = (data.get('ce') or {}).get('dims')
@@ -1327,6 +1605,9 @@ def render(parsed, data, at, stacks, events, args):
 		if key == 'loading':
 			continue
 		out.append('## %s%s\n' % (title, '' if row == 'built' else ' (pack hooks: row %s)' % row))
+		if key == 'client' and not any(c.pack(n) for n in normal + deep) and dedicated_recording(c):
+			out.append('A dedicated server recording: no client frames.\n')
+			continue
 		out.append(measured_block(c, key, normal, deep, RENDERERS.get(key)))
 		if key in SAMPLED_PHASES:
 			out.append(sampled_phase_block(c, SAMPLED_PHASES[key]))

@@ -182,6 +182,12 @@ registered listeners after mod loading; if that is not safe, report listeners fr
 - GPU time is not measured; the report separates CPU render time from time waiting on the buffer swap.
 - Rendering mods replace parts of these paths (Rubidium, Immersive Portals, Flywheel): confirm each hook runs in the
   full pack.
+- As built ([perf.md](perf.md) 3.11): stages are the vanilla profiler sections of the five hooked methods as self times
+  (one section stack, contexts pop what a canceled call left open), chunk layers timed around each `renderChunkLayer`
+  call, so Rubidium's overwrite and Distant Horizons' cancel do not matter; all hooks at priority 1500 and `require = 0`,
+  hooks never run and the other mods' mixins on the hooked methods reported in `ClientHooks`. Renderers have a timing
+  stride at the normal level and every call at the deep level (`RendererSlow`). Deferred: the vanilla chunk builder's
+  worker time (Rubidium's is measured), Flywheel per-instance time, the client cost A/B row.
 
 ### T5. Loading
 

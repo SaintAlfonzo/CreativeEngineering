@@ -218,6 +218,7 @@ public class CreativeCommon
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.trader.client.TradeSyncClient.class);
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativecommon.client.PermanentEffectsEvents.class);
 			com.SaintAlfonzo.creativecommon.client.PerfLoadClient.register();
+			com.SaintAlfonzo.creativecommon.client.PerfFramesClient.register();
 		}
 
 		// Stepstool key, tier shield item properties: Creative Equipment.

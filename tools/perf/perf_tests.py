@@ -318,6 +318,101 @@ JAVA_SRC = 'public class Spin { public static void main(String[] a) throws Excep
 		   'System.out.println(x > -1 ? "" : "x"); } }\n'
 
 
+def test_report_t4(tmp):
+	"""T4 client frames (perf.md 3.11): frame percentiles, CPU against waiting, long frames explained, stages, renderers,
+	client ticks, render-thread listeners, chunk builds, hooks and other mixins, slow renders at the deep level."""
+	tmp = os.path.join(tmp, 't4')
+	os.makedirs(tmp)
+	parsed, log = synthetic(tmp)
+	t0 = int(time.mktime((2026, 11, 28, 23, 40, 20, 0, 0, -1)) * 1000) + 60000
+	ev = []
+	long_k = 300
+	for k in range(600):  # 10 s at 60 fps; frame 300 is 120 ms
+		t = t0 + k * 16 + (104 if k > long_k else 0)
+		fr = 120.0 if k == long_k else 14.0
+		e = {'type': 'creativecommon.ClientFrame', 't': t, 'dur': fr, 'interval': 0 if k == 0 else (16.0 if k != long_k + 1 else 120.0),
+			 'frame': fr, 'ticks': 1, 'tickTime': 1.0, 'tasks': 0.5, 'levelRenders': 1, 'chunkLayers': 4.0, 'chunkSetup': 1.0,
+			 'entities': 90.0 if k == long_k else 2.0, 'blockEntities': 1.0, 'particles': 0.5, 'skyWeather': 0.5, 'lighting': 0.0,
+			 'gui': 1.0, 'swap': 2.0, 'fpsWait': 0.0, 'other': fr - 13.5 - (88.0 if k == long_k else 0.0)}
+		e['level'] = e['chunkLayers'] + e['chunkSetup'] + e['entities'] + e['blockEntities'] + e['particles'] + e['skyWeather']
+		e['cpu'] = fr - 2.0
+		if k == long_k:
+			e['sections'] = 'level render/entities 90.0; level render/layer solid 3.0'
+		ev.append(e)
+	ev.append({'type': 'jdk.GarbageCollection', 't': t0 + long_k * 16 + 20, 'dur': 80.0, 'name': 'G1New', 'cause': 'test',
+			   'sumOfPauses': 80.0, 'longestPause': 80.0})
+	for s_ in range(10):
+		t = t0 + s_ * 1000 + 999
+		for ctx, st, grp, ms in (('level render', 'layer solid', 'chunk layers', 180.0), ('level render', 'entities', 'entities', 120.0),
+								 ('frame', 'buffer swap', 'swap', 120.0)):
+			ev.append({'type': 'creativecommon.RenderStageStats', 't': t, 'dur': 0, 'context': ctx, 'stage': st, 'group': grp,
+					   'calls': 60, 'time': ms, 'longest': 4.0, 'frames': 60})
+		ev.append({'type': 'creativecommon.RendererStats', 't': t, 'dur': 0, 'kind': 'entity', 'id': 'minecraft:pig', 'mod': 'minecraft',
+				   'renderer': 'net.minecraft.client.renderer.entity.PigRenderer', 'calls': 1200, 'timed': 300, 'time': 60.0, 'longest': 0.4})
+		ev.append({'type': 'creativecommon.RendererStats', 't': t, 'dur': 0, 'kind': 'block entity', 'id': 'modx:display', 'mod': 'modx',
+				   'renderer': 'com.example.modx.DisplayRenderer', 'calls': 600, 'timed': 150, 'time': 30.0, 'longest': 1.2})
+		ev.append({'type': 'creativecommon.ClientTickStats', 't': t, 'dur': 0, 'ticks': 20, 'time': 20.0, 'longest': 3.0, 'frames': 60,
+				   'mostPerFrame': 2})
+		ev.append({'type': 'creativecommon.ClientListenerStats', 't': t, 'dur': 0, 'event': 'com.jozufozu.flywheel.event.RenderLayerEvent',
+				   'listener': 'com.jozufozu.flywheel.backend.Backend#onRenderLayer', 'mod': 'flywheel', 'calls': 300, 'timed': 300,
+				   'time': 45.0, 'longest': 0.8})
+		ev.append({'type': 'creativecommon.ChunkBuildStats', 't': t, 'dur': 0, 'builder': 'rubidium', 'builds': 50, 'time': 100.0,
+				   'longest': 6.0, 'threads': 3})
+	ev.append({'type': 'creativecommon.ClientHooks', 't': t0 + 500, 'dur': 0, 'frames': 600, 'levelFrames': 600,
+			   'notRun': 'client: frame limiter (only with a frame rate limit)',
+			   'others': 'LevelRenderer.renderChunkLayer: sodium...chunk_rendering.MixinWorldRenderer (overwrite)',
+			   'renderDistance': 16, 'simulationDistance': 8, 'fpsLimit': 260, 'vsync': False, 'graphics': 'FANCY',
+			   'window': '2560x1440 gui 3.0', 'integratedServer': True, 'timerPairNanos': 2400.0,
+			   'strides': 'entity renderers 1/4, block entity renderers 1/4, listeners 1/1'})
+	ev.append({'type': 'creativecommon.PerfLevel', 't': t0 + 2000, 'dur': 6000.0, 'level': 'deep', 'until': t0 + 8000, 'deepCostPct': 0.3})
+	ev.append({'type': 'creativecommon.RendererSlow', 't': t0 + long_k * 16 + 50, 'dur': 0, 'kind': 'block entity', 'id': 'modx:display',
+			   'renderer': 'com.example.modx.DisplayRenderer', 'x': 5, 'y': 70, 'z': -9, 'callTime': 12.0})
+	with open(os.path.join(parsed, 'events.jsonl'), 'a') as fh:
+		for e in ev:
+			fh.write(json.dumps(e) + '\n')
+	with open(os.path.join(parsed, 'samples.tsv'), 'a') as fh:
+		for k in range(12):  # render-thread samples inside the long frame
+			fh.write('%d\tRender thread\t0\n' % (t0 + long_k * 16 + 5 + k * 10))
+	names = ['ServerTick', 'LevelTick', 'PerfLevel', 'RunConditions']
+	for scope in report_md.SCOPES:
+		if scope[0] == 'client':
+			names += scope[3] + scope[4]
+	with open(os.path.join(parsed, 'types.tsv'), 'w') as fh:
+		for n in names:
+			fh.write('creativecommon.%s\t1\n' % n)
+	idx = {'classes': {'com.example.modx.Brain': 'modx'}, 'mixins': {}, 'overwrites': {}, 'key': [['modx.jar', 1]]}
+	args = types.SimpleNamespace(recording=os.path.join(tmp, 'test.jfr'), include_startup=False, skip=0, last=0, mods=tmp,
+								 slow_tick=100.0, slow_frame=50.0, stacks=[], log=log, md_out=os.path.join(tmp, 't4.md'))
+	at = pr.Attributor(idx, {})
+	keep = {}
+	data = pr.analyze(parsed, idx, {}, args, at, keep)
+	md = report_md.render(parsed, data, at, keep['stacks'], keep['events'], args)
+	with open(args.md_out, 'w') as fh:
+		fh.write(md)
+	cl = md.split('## Client frames')[1].split('\n## ')[0]
+	check('**Frames** (measured, 600 frames' in cl and 'fps mean' in cl and 'longest 120 ms' in cl, 'client: frame percentiles')
+	check('waiting 2.00 ms (buffer swap 2.00' in cl and 'GPU time is not measured' in cl, 'client: CPU against waiting')
+	check('| buffer swap (waits for vsync or the GPU) | 2.000 |' in cl, 'client: frame split table')
+	lf = cl.split('**Long frames')[1]
+	check('1 of 600 frames' in lf and 'entities 90' in lf and 'GC 80 ms' in lf, 'client: long frame explained by parts and GC')
+	check('level render/entities 90.0' in lf and 'slow renders 12 ms: modx:display 12' in lf and '12: modx 12' in lf,
+		  'client: long frame sections, deep slow render and render-thread samples')
+	check('| level render | layer solid | chunk layers | 1.00 | 3.000 |' in cl, 'client: render stage table per frame')
+	check('| entity | minecraft:pig | minecraft |' in cl and 'measured on 25.0% of the calls' in cl, 'client: renderers with stride')
+	check('200 ticks (20.0 per second)' in cl and 'at most 2 in one frame' in cl, 'client: client ticks')
+	check('Backend#onRenderLayer | RenderLayerEvent | flywheel |' in cl, 'client: render-thread listeners')
+	check('500 section meshes' in cl and 'up to 3 threads' in cl, 'client: chunk builds')
+	check('Slow render calls (over 1 ms)' in cl and '5 70 -9' in cl, 'client: slow render calls at the deep level')
+	check('frame limiter (only with a frame rate limit)' in cl and 'MixinWorldRenderer (overwrite)' in cl, 'client: hooks and other mixins')
+	check('render distance 16' in cl and 'vsync off' in cl and '(none)' in cl, 'client: conditions')
+	causes = md.split('## Top causes: client frame')[1].split('\n## ')[0]
+	check('| 1 | stage | chunk layers | level render / layer solid |' in causes and 'frame / buffer swap' not in causes,
+		  'client: top causes rank stages, waiting left out')
+	check('flywheel' in causes and 'minecraft:pig' in causes, 'client: renderers and listeners in the causes')
+	t2 = os.path.join(tmp, '..', 't2', 't2.md')  # RunConditions dedicated, no client events
+	check(os.path.exists(t2) and 'A dedicated server recording: no client frames.' in open(t2).read(), 'client: dedicated server says so')
+
+
 def test_parse(tmp):
 	if not shutil.which('java'):
 		print('skip PerfParse test: no java')
@@ -353,6 +448,7 @@ def main():
 		test_report(tmp)
 		test_report_t2(tmp)
 		test_report_t5(tmp)
+		test_report_t4(tmp)
 		test_parse(tmp)
 	finally:
 		shutil.rmtree(tmp, ignore_errors=True)

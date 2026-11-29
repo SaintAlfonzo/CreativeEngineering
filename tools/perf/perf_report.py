@@ -20,6 +20,7 @@ Options:
   --out FILE          report path (default perf/reports/<recording name>.html)
   --name NAME         cache/report name (default the recording's file name); ingest_report.py sets it
   --slow-tick MS      Markdown report: explain every tick of at least MS milliseconds (default 100)
+  --slow-frame MS     Markdown report: list client frames of at least MS milliseconds (default 50; perf.md 3.11)
   --stacks TARGET     call chains behind a tick phase, a mod id or a method (substring of class#method); printed
                       and added to the Markdown report; repeatable. Add --include-startup to drill into loading.
   --log FILE          game log for the loading timeline (default: the instance log covering a sp-*.jfr recording)
@@ -690,6 +691,7 @@ def main():
 	ap.add_argument('--out')
 	ap.add_argument('--name')
 	ap.add_argument('--slow-tick', type=float, default=100.0)
+	ap.add_argument('--slow-frame', type=float, default=50.0)
 	ap.add_argument('--stacks', action='append')
 	ap.add_argument('--log')
 	ap.add_argument('--no-html', action='store_true')
