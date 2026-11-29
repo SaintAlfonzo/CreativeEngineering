@@ -195,8 +195,9 @@ look rows/SQ-MT-05.shell.txt: at 30 the distance stays near 30 and health is unc
 > locate biome minecraft:deep_ocean
 waitlog (The nearest minecraft:deep_ocean is at|Could not find) 600
 capture M6O The nearest minecraft:deep_ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {M6O1-48} {M6O3-48} {M6O1+48} {M6O3+48}
-sleep 10
+# BF-FIX r1128q judge: the squid swam 54 blocks in 10 s (z -50 to -101, outside the 97-block box) and both positions stayed identical for the other 50 s (unloaded, not ticking): a box of 240 blocks (at most 256 chunks) and a longer wait for the chunks
+> forceload add {M6O1-120} {M6O3-120} {M6O1+119} {M6O3+119}
+sleep 45
 shell grep -c '^\[giant_squid\]' config/creativecompat-common.toml; echo exit=$?
 > time set 1000
 > summon alexsmobs:giant_squid {M6O1} 50 {M6O3} {PersistenceRequired:1b,Tags:["m6gs"]}

@@ -6298,7 +6298,7 @@ look Placed feature 3 times; white_clover and pink_clover both [1-9]
 ## SQ-HH-314 | `four_leaf_clover: [1-9]`, `white_clover: [1-9]`, `pink_clover: [1-9]`
 @phase worldgen
 @group B
-@commands Same world as SQ-HH-304. `/locate biome minecraft:flower_forest` capture F; `forceload add {F1-128} {F3-128} {F1+127} {F3+127}` (256 chunks); `/zhh2 countset {F1-128} 40 {F3-128} {F1+127} 120 {F3+127} hearthandharvest:four_leaf_clover,buzzier_bees:white_clover,buzzier_bees:pink_clover`
+@commands Same world as SQ-HH-304. `/locate biome minecraft:flower_forest` capture F; `forceload add {F1-120} {F3-120} {F1+119} {F3+119}` (at most 256 chunks); `/zhh2 countset {F1-128} 40 {F3-128} {F1+127} 120 {F3+127} hearthandharvest:four_leaf_clover,buzzier_bees:white_clover,buzzier_bees:pink_clover`
 @pass `four_leaf_clover: [1-9]`, `white_clover: [1-9]`, `pink_clover: [1-9]` (rate 1/48 each over 256 chunks, about 5 patches each; J28, J29)
 @fails the biome modifiers `creativeengineering:wild_flowers/four_leaf_clover/r48`, `.../clover_patches_rare/r48`; 0 with no columns skipped is unlikely by chance
 @from batches/r1111/hh_wgb.qb
@@ -6306,10 +6306,11 @@ look Placed feature 3 times; white_clover and pink_clover both [1-9]
 > locate biome minecraft:flower_forest
 waitlog (nearest minecraft:flower_forest is at \[|Could not find a biome of type "?minecraft:flower_forest) 300
 capture F nearest minecraft:flower_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {F1-128} {F3-128} {F1+127} {F3+127}
+> forceload add {F1-120} {F3-120} {F1+119} {F3+119}
 # 2026-11-28 (judge-2a7, r1126q2a): all 65536 columns were skipped (256 chunks not loaded after 90 s on a server running behind): wait 300 s and read the reply
+# BF-FIX r1128q judge: the 272-chunk box (257 blocks per side span 17 chunks) was refused ("Too many chunks (maximum 256, specified 272)"), so 65536 columns were skipped: 240 blocks per side span at most 16 chunks
 sleep 300
-> zhh2 countset {F1-128} 40 {F3-128} {F1+127} 120 {F3+127} hearthandharvest:four_leaf_clover,buzzier_bees:white_clover,buzzier_bees:pink_clover
+> zhh2 countset {F1-120} 40 {F3-120} {F1+119} 120 {F3+119} hearthandharvest:four_leaf_clover,buzzier_bees:white_clover,buzzier_bees:pink_clover
 waitlog \[zhh2\] countset columns skipped 120
 look `four_leaf_clover: [1-9]`, `white_clover: [1-9]`, `pink_clover: [1-9]` (rate 1/48 each over 256 chunks, about 5 patches each; J28, J29)
 
@@ -6372,6 +6373,11 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @absent hearthandharvest:salt_cave (worldgen configured/placed feature, data/hearthandharvest/worldgen/; the registry dump lists no features)
 @reviewed 2026-11-26
 # rewritten 2026-11-26 (r1126q writer-5): the countset list already holds the placed twin (added 2026-11-21 after r1120nv read raw 0); the checks are now numbers from the log, not a look. The saltCaveRarity / MinY / MaxY values are boot 2's config (SQ-HH-274), not a step here
+# BF-FIX r1128q judge: the step ran -318 without -274, whose boot 2 sets the salt cave config (the toml held the defaults rarity 24, Y -40..30: "Failed to place feature", countset 0); the row now sets it itself
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/hearthandharvest-common.toml worldgen saltCaveRarity 1
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/hearthandharvest-common.toml worldgen saltCaveMinY 0
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/hearthandharvest-common.toml worldgen saltCaveMaxY 0
+restart
 > forceload add 4464 80 4496 112
 sleep 3
 > fill 4464 -16 80 4496 0 112 minecraft:stone
@@ -6449,6 +6455,12 @@ sleep 30
 @fails `has_salt_caves.json`, `forge/biome_modifier/salt_caves.json`, `placed_feature/salt_cave.json` (`in_square`, `height_range`)
 @from batches/r1111/hh_wgc.qb
 # setup/shell: qrun.py toml
+# BF-FIX r1128q judge: the config this row's text asks for (rarity 1, Y -40..30) was never a step (the look "UNPARSED CMD" held it as prose; the srv toml held rarity 24): the row sets it itself
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/hearthandharvest-common.toml worldgen saltCaveRarity 1
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/hearthandharvest-common.toml worldgen saltCaveMinY -40
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/hearthandharvest-common.toml worldgen saltCaveMaxY 30
+restart
+sleep 30
 > locate biome minecraft:desert
 waitlog nearest minecraft:desert is at 300
 capture D is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -6457,7 +6469,6 @@ sleep 120
 > zhh2 countset {D1-96} -60 {D3-96} {D1+95} 60 {D3+95} salt:raw_rock_salt_block,salt:salt_cluster,minecraft:calcite
 # 2026-11-28 (judge-2a7, r1126q2a): the reply landed in SQ-HH-322's segment; wait for it here
 waitlog \[zhh2\] countset columns skipped 120
-look UNPARSED CMD: saltCaveRarity 1 ;; saltCaveMinY -40 ;; saltCaveMaxY 30 ;; cp ;; OUT/srv/config/
 look `raw_rock_salt_block: [1-9]\d{2,}` (at least 100 blocks over 144 desert chunks with rarity 1, J33 placed feature plus biome modifier; `canPlace` rejects some sites over water or lava, not most)
 
 ## SQ-HH-322 | `raw_rock_salt_block: 0` (salt caves stay in their biomes; no `minecra
@@ -6467,6 +6478,12 @@ look `raw_rock_salt_block: [1-9]\d{2,}` (at least 100 blocks over 144 desert chu
 @pass `raw_rock_salt_block: 0` (salt caves stay in their biomes; no `minecraft:biome` filter in the placement, the biome modifier decides, J34, J35). Far enough that a desert cave's 16-block overhang cannot reach
 @fails `has_salt_caves.json` too wide, or the forest sample near a tagged biome: re-pick further
 @from batches/r1111/hh_wgc.qb
+# BF-FIX r1128q judge: the config this row's text asks for (rarity 1, Y -40..30) was never a step (the look "UNPARSED CMD" held it as prose; the srv toml held rarity 24): the row sets it itself
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/hearthandharvest-common.toml worldgen saltCaveRarity 1
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/hearthandharvest-common.toml worldgen saltCaveMinY -40
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/hearthandharvest-common.toml worldgen saltCaveMaxY 30
+restart
+sleep 30
 > execute positioned {D1+2000} 70 {D3} run locate biome minecraft:forest
 waitlog nearest minecraft:forest is at 300
 capture G is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

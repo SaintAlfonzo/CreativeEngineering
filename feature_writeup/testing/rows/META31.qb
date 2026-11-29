@@ -85,6 +85,10 @@ look crater through the village middle, no floating house; struck pyramid has a 
 @pass 2-4 small ruins of the right biome around each temple, none touching it (ST-312)
 @fails ruins of a wrong biome: a small ruin without a biome fit
 @from batches/r1031/w2_metas_spawns.qb
+# BF-FIX r1128q judge: [worldgen.meta_structures] log was false (no "[meta-structures] ... anchor ..., satellites n/m" line, the only list of the temple's ruins; `cdevtest under` counts the whole start's pieces, 491, and names no ruins): the row turns the log on and restarts first
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true
+restart
+sleep 30
 > locate structure creativeworldgen:meta/desert_temple_ruins
 waitlog nearest creativeworldgen:meta/desert_temple_ruins is at|type "?creativeworldgen:meta/desert_temple_ruins|creativeworldgen:meta/desert_temple_ruins.*timed out 330
 > locate structure creativeworldgen:meta/jungle_temple_ruins
@@ -94,8 +98,10 @@ capture DTR nearest creativeworldgen:meta/desert_temple_ruins is at \[(-?\d+), (
 > forceload add {DTR1-96} {DTR3-96} {DTR1+96} {DTR3+96}
 sleep 20
 > cdevtest under {DTR1} {DTR3} 8 meta/desert_temple_ruins
+# the row log was cut before the under reply (it lands about 15 s after the command): wait for it
+waitlog verb=under done=1 120
 count nearest .* is at == 2
-look the `cdevtest under` line for creativeworldgen:meta/desert_temple_ruins: pieces = the temple plus 2 to 4 small ruins, none touching it (ST-312); the jungle temple meta is judged by its locate only here (a second under read needs its own capture)
+look the `[meta-structures]` line for creativeworldgen:meta/desert_temple_ruins at chunk DTR: the temple anchor plus 2 to 4 satellite ruins fitted (n/m), none touching it (ST-312; the `cdevtest under` line is a base/earth read of the whole start, its pieces count names no ruins); the jungle temple meta is judged by its locate only here (a second under read needs its own capture)
 
 ## SQ-META31-06 | meteor shower, struck monument
 @group B

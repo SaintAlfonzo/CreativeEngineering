@@ -693,6 +693,10 @@ sleep 3
 > cdevtest count {SAH1+64} {SAH2-2} {SAH3+34} {SAH1+88} {SAH2+3} {SAH3+46} creativedelight:goose_egg_nest
 > cdevtest count {SAH1+64} {SAH2-2} {SAH3+34} {SAH1+88} {SAH2+3} {SAH3+46} creativedelight:emu_egg_nest
 > cdevtest entities {SAH1+76} {SAH2} {SAH3+40} 16
+# BF-FIX r1128q judge: the look needs the eggs state of each nest and the row never read it; the feature places the nest at the given position (rerun: if the state reads air, widen to the count box)
+> cdevtest state {SAH1+70} {SAH2} {SAH3+40}
+> cdevtest state {SAH1+76} {SAH2} {SAH3+40}
+> cdevtest state {SAH1+82} {SAH2} {SAH3+40}
 expect verb=count block=creativedelight:duck_egg_nest n=[1-9]
 expect verb=count block=creativedelight:goose_egg_nest n=[1-9]
 expect verb=count block=creativedelight:emu_egg_nest n=[1-9]

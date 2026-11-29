@@ -1377,8 +1377,9 @@ sleep 1
 sleep 1
 > cdevtest state 5204 -60 5206
 > cdevtest state 5208 -60 5206
-> summon minecraft:cow 5206 -60 5203
-> summon minecraft:cow 5206 -60 5209
+# BF-FIX r1128q judge: both cows were gone after the 12000-tick warp (entities n=0, no fence or bot problem in the log): persistent cows
+> summon minecraft:cow 5206 -60 5203 {PersistenceRequired:1b}
+> summon minecraft:cow 5206 -60 5209 {PersistenceRequired:1b}
 > cdevtest tickwarp 12000
 waitlog verb=tickwarp end=done ticks=12000 900
 > cdevtest state 5204 -60 5206
@@ -1450,7 +1451,7 @@ expect verb=state pos=5320,-60,5300 state="?hearthandharvest:waxed_well_licked_s
 expect verb=use main=salt:raw_rock_salt\*4 off=empty state="?hearthandharvest:placed_rock_salt_block
 reject ^(?!.*RuntimeDistCleaner).*(Exception|/ERROR\]).*(salt|hearth|creativedelight|vintagedelight)
 reject \[cdevtest\] .*done=0
-look the use lines for the three Rock Salt clicks show main=salt:raw_rock_salt*3, *2, *1 after each (1 used per click) when the click was consumed; the full block line keeps *4
+look the use lines for the three Rock Salt clicks each show main=salt:raw_rock_salt*3 (every click gets a fresh stack of 4, so 1 used per click) when the click was consumed; the full block line keeps *4
 
 ## SQ-SALT2-12 | licking with a salt layer on top wears the lick, not the layer; last wear drops 1 salt dust
 @group A
@@ -1510,6 +1511,9 @@ look rdetail of the lamp lists 7 Rock Salt, 1 glowstone block and a wooden slab 
 @modset none
 # r1126q: rewritten from the 2026-11-17 text (spider eye, unheated basin): that variant was dropped (power_grid.js header;
 # salt.md 8 Acid), so the old steps tested a removed recipe. Needs the Power Grid jar (full pack)
+# BF-FIX r1128q judge: prep_srv drops the Power Grid jar unless PGJAR names one (the step's srv/mods had none: "absent powergrid", n=0 for all three reads); the row copies jar -20 and restarts as SQ-PS15-14 does
+edit cp "$INST/jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-20.jar" mods/
+restart
 > cdevtest rdetail creativeengineering:createmixing/powergrid_acid
 > cdevtest recipes powergrid_acid_in_water
 > cdevtest recipes powergrid:mixing/acid

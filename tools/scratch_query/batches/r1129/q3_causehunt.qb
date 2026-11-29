@@ -143,3 +143,28 @@ sleep 1
 > forceload remove 32 32 63 63
 expect verb=loot .*done=1
 look loot lines: flower_pot in both tables or not; destroy and break drops per pot: a missing pot on the vanilla dandelion too = a pack-wide pot drop change, not the gossypium table
+
+@@section 3
+@@title PRB mushroom fields locate from far origins, 2026-11-29 (TODO `pack/server #19` C7 read; SQ-BLC-01, SQ-FGD-15 found none from 0 0)
+@@date 2026-11-29
+@@jars creativeworldgen creativecommon
+@@sources feature_writeup/plan_scratch_fixes_r1126q.md
+@@phase worldgen
+@@table
+## PRB-MUSH-01 | locate biome minecraft:mushroom_fields from 0 0, 5000 0, 0 5000, -5000 -5000
+@group B
+@commands four `execute positioned X 70 Z run locate biome minecraft:mushroom_fields`, then the same for minecraft:deep_ocean as a control
+@pass reads only: found from some origins = search radius; from none = biome solver output
+@fails -
+> execute positioned 0 70 0 run locate biome minecraft:mushroom_fields
+waitlog (nearest minecraft:mushroom_fields|Could not find) 300
+> execute positioned 5000 70 0 run locate biome minecraft:mushroom_fields
+waitlog (nearest minecraft:mushroom_fields|Could not find) 300
+> execute positioned 0 70 5000 run locate biome minecraft:mushroom_fields
+waitlog (nearest minecraft:mushroom_fields|Could not find) 300
+> execute positioned -5000 70 -5000 run locate biome minecraft:mushroom_fields
+waitlog (nearest minecraft:mushroom_fields|Could not find) 300
+> execute positioned 0 70 0 run locate biome minecraft:deep_ocean
+waitlog (nearest minecraft:deep_ocean|Could not find) 300
+shell grep -h "mushroom" logs/latest.log logs/kubejs/server.log 2>/dev/null | grep -iv "item\|recipe" | head -8 | cut -c1-220
+look per origin found or "Could not find"; deep_ocean found (control)

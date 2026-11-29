@@ -140,19 +140,20 @@ reject \[cdevtest\] verb=\S+ done=0
 > locate biome minecraft:forest
 waitlog (minecraft:forest is at \[|Could not find) 300
 capture P is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {P1-128} {P3-128} {P1+127} {P3+127}
+> forceload add {P1-120} {P3-120} {P1+119} {P3+119}
+# BF-FIX r1128q judge: a box of 257 blocks per side spans 17 chunks (289, "Too many chunks (maximum 256, specified 289)", 65536 columns skipped at site 1): 240 blocks per side span at most 16 chunks
 # 2026-11-28 (judge-2a7, r1126q2a): site 1 had 42016 of 65536 columns skipped (chunks not loaded after 90 s, server behind): wait 300 s for each 256-chunk box
 sleep 300
-> zhh2 countset {P1-128} 40 {P3-128} {P1+127} 120 {P3+127} hearthandharvest:hops_vine,farmersdelight:wild_carrots
+> zhh2 countset {P1-120} 40 {P3-120} {P1+119} 120 {P3+119} hearthandharvest:hops_vine,farmersdelight:wild_carrots
 waitlog countset farmersdelight:wild_carrots: \d+ 120
 capture HV1 countset hearthandharvest:hops_vine: \d+ \(in (\d+) chunks\)
 capture WC1 countset farmersdelight:wild_carrots: \d+ \(in (\d+) chunks\)
 > execute positioned 2144 70 -2592 run locate biome minecraft:forest
 waitlog (minecraft:forest is at \[(?!{P1}, )|Could not find) 300
 capture Q is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {Q1-128} {Q3-128} {Q1+127} {Q3+127}
+> forceload add {Q1-120} {Q3-120} {Q1+119} {Q3+119}
 sleep 300
-> zhh2 countset {Q1-128} 40 {Q3-128} {Q1+127} 120 {Q3+127} hearthandharvest:hops_vine,farmersdelight:wild_carrots
+> zhh2 countset {Q1-120} 40 {Q3-120} {Q1+119} 120 {Q3+119} hearthandharvest:hops_vine,farmersdelight:wild_carrots
 waitlog countset farmersdelight:wild_carrots: \d+ 120
 capture HV2 countset hearthandharvest:hops_vine: \d+ \(in (\d+) chunks\)
 capture WC2 countset farmersdelight:wild_carrots: \d+ \(in (\d+) chunks\)
@@ -353,15 +354,15 @@ look vine and lattice stages show the white jungle grape art tinted green, cutou
 > locate biome minecraft:forest
 waitlog (minecraft:forest is at \[|Could not find) 300
 capture P is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {P1-128} {P3-128} {P1+127} {P3+127}
+> forceload add {P1-120} {P3-120} {P1+119} {P3+119}
 sleep 90
-> zhh2 countset {P1-128} 40 {P3-128} {P1+127} 120 {P3+127} hearthandharvest:hops_vine,farmersdelight:wild_carrots
+> zhh2 countset {P1-120} 40 {P3-120} {P1+119} 120 {P3+119} hearthandharvest:hops_vine,farmersdelight:wild_carrots
 > execute positioned 2144 70 -2592 run locate biome minecraft:forest
 waitlog (minecraft:forest is at \[(?!{P1}, )|Could not find) 300
 capture Q is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {Q1-128} {Q3-128} {Q1+127} {Q3+127}
+> forceload add {Q1-120} {Q3-120} {Q1+119} {Q3+119}
 sleep 90
-> zhh2 countset {Q1-128} 40 {Q3-128} {Q1+127} 120 {Q3+127} hearthandharvest:hops_vine,farmersdelight:wild_carrots
+> zhh2 countset {Q1-120} 40 {Q3-120} {Q1+119} 120 {Q3+119} hearthandharvest:hops_vine,farmersdelight:wild_carrots
 count \[zhh2\] countset columns skipped: 0$ == 2
 count \[zhh2\] countset hearthandharvest:hops_vine: \d+ == 2
 look sum of the two `countset hearthandharvest:hops_vine` lines at least 1 (vines on trunks, 1 in 96 chunks); for SQ-HOP-06 compare its "in K chunks" with wild_carrots' (at most a quarter)
