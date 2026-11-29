@@ -127,3 +127,9 @@ Not blocking: the GitHub Support request (`publish-readiness #2`, pinned), the c
   `creativecompat-1.0.0.jar` 1.0.0+e6bb01ddc.2611282058 sha1 `30d584af4cc59d8bd62b381e5f6efcc1f4d03fc0`,
   `solRaspberryPie-1.0.0.jar` 1.0.0+e6bb01ddc.2611282058 sha1 `735a868d88b8021aa121a37570346eed6b94f28d`;
   capture driver `creativedevtools-1.0.0.jar` rebuilt on the same commit (not a release jar).
+- 2026-11-28: P7 gate found SQ-MELT-11 salt_pk a product gap: neither packed ice nor The Salt's salt block random ticked
+  (probe perf/runs/r1128g/prb_saltpk_states.txt). Owner ruling: the salt block gets the random tick, not packed ice.
+  Fixed by the owner's other session (`creative-compat-publish #29`, 64ea788ce, comment-date fix 1b3c60f03), which also moved the
+  other five Rustic coffees to food (owner, 2026-11-28). Compat back to P6: `creativecompat-1.0.0.jar`
+  1.0.0+1b3c60f03.2611282309 sha1 `54d99f4d68244fa44064c3dc7645089cafbf8824`; its tag goes on `1b3c60f03`. Common and
+  Raspberry Pie stay on `e6bb01ddc` (Common's only later source change is the working changelog).
