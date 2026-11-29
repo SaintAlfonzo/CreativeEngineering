@@ -7,8 +7,8 @@ mod the pack does not have are left out. Counts in brackets are the output per i
 
 **Despoil drops.** Mob parts have no entity loot table. A global loot modifier adds them on a player kill of a
 non-baby mob, with one roll per Despoil level: the Despoil enchantment (levels 1 to 3) on the held item, the
-Despoil effect, or a 5 % chance of level 1 with an empty hand. Without the Despoil Sickle each roll also has a
-weight-15 chance of nothing. The roll picks one part, by weight, from those the mob's tags allow.
+Despoil effect, or a 5 % chance of level 1 with both hands empty. The Despoil Sickle adds one level; without it
+each roll also has a weight-15 chance of nothing (a Warden adds Echo Shard, weight 10). The roll picks one part, by weight, from those the mob's tags allow.
 
 ## Mob loot
 
@@ -21,7 +21,7 @@ Obtain:
 Use:
 
 - Primordial Cradle tribute (high success and anomaly)
-- Repairs Biomancy's living-flesh tier tools
+- Repair material of the uncraftable [WIP] Toxicus only
 - Crafting (2), result (amount of this item): Bio-Forge (1); Decomposer (1)
 - Bio-Forge (9), result (amount of this item): Bio-Forge (1); Bio-Lab (1); Decomposer (1); Digester (1); Fleshkin Chest (1); Fleshkin Pressure Sensor (1); Maw Hopper (1); Ravenous Claws (1); Tongue (1)
 - Decomposer (1), result (amount of this item): Flesh Bits, Exotic Dust (1)
@@ -50,7 +50,6 @@ Obtain:
 Use:
 
 - Cradle tribute (hostile)
-- Tooth Gun ammunition
 - Bio-Forge (1), result (amount of this item): Flesh Spike (1)
 - Crafting (2), result (amount of this item): Decomposer (2); Primordial Cradle (2)
 - Decomposer (1), result (amount of this item): Mineral Fragment, Bone Fragments (1)
@@ -130,7 +129,7 @@ Obtain:
 Use:
 
 - Cradle tribute (disease)
-- Thrown item that bursts into Flesh Bits
+- Food that explodes on the eater (drops Flesh Bits if that kills)
 - Butcher master trade for 4 gunpowder
 - Decomposer (1), result (amount of this item): Volatile Fluid, Flesh Bits, Elastic Fibers (1)
 
@@ -155,7 +154,7 @@ Obtain:
 
 - Cat morning gift
 - Butcher expert sells 1 for 2 emeralds
-- A thrown or detonated Volatile Gland drops them
+- 1 to 6 when eating a Volatile Gland kills the eater
 - Decomposer (30): beef [3-6]; flesh tendons (biomesoplenty) [1-2]; blobfish (alexsmobs) [2-4]; chicken [3-4]; cod [2-4]; creeper head [19-32]; dragon head [50]; fermented spider eye [1]; kangaroo meat (alexsmobs) [2-4]; Living Flesh [3-6]; lost tentacle (alexsmobs) [3-5]; maggot (alexsmobs) [0-1]; Bile Gland [2-3]; Sinew [1-2]; moose ribs (alexsmobs) [2-4]; mutton [2-4]; player head [19-32]; porkchop [3-5]; pufferfish [2-4]; rabbit [3-6]; rabbit foot [2-3]; raccoon tail (alexsmobs) [2-3]; raw catfish (alexsmobs) [2-4]; rotten flesh [1-3]; salmon [2-4]; spider eye [1]; Toxin Gland [2-3]; tropical fish [2-4]; Volatile Gland [2-3]; zombie head [14-24]
 
 Use:
@@ -195,7 +194,6 @@ Obtain:
 
 Use:
 
-- Repairs Biomancy's bone-tier tools (4 per unit, or any bone)
 - Bio-Forge (23), result (amount of this item): Bio-Forge (8); Bio-Lab (8); bone (5); Chiseled Flesh Block (2); Exotic Flesh Mix (3); Decomposer (5); Digester (3); Flesh Door (6); Flesh Fence (2); Flesh Fence Gate (8); Flesh Iris-Door (4); Flesh Ladder (10); Flesh Pillar (2); Fleshkin Chest (12); Fleshkin Pressure Sensor (3); Wide Flesh Door (6); Maw Hopper (3); Sharp Fang (8); Ornamental Flesh Block (4); tall flesh door (dramaticdoors) (9); tall full flesh door (dramaticdoors) (9); Tongue (3); Tubular Flesh Block (1)
 
 ### Mineral Fragment (`biomancy:mineral_fragment`)
@@ -348,7 +346,6 @@ Obtain:
 Use:
 
 - Machine fuel
-- Ammunition for one Biomancy tool
 - Bio-Lab (1), result (amount of this item): Enlargement Serum (1)
 - Crafting (2), result (amount of this item): Nutrient Bar (9); Nutrients (1)
 

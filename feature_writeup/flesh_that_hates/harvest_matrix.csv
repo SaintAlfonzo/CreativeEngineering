@@ -1,0 +1,76 @@
+mob,elastic_fibers,bile_gland,fang,claw,bone_marrow,withered_marrow,toxin_gland,volatile_gland,bone_fragments
+allay,,,,,,,,,
+axolotl,30 upstream,15 upstream,,,,,,,
+bat,30 upstream,15 upstream,25 upstream,25 upstream,,,,,
+bee,30 upstream,,,,,,30 upstream,,
+blaze,,,,,,,,20 upstream,
+cat,30 upstream,15 upstream,25 upstream,25 upstream,,,,,
+cave_spider,30 upstream,,25 add,,,,30 upstream,,
+chicken,30 upstream,15 upstream,,25 add,,,,,
+cod,30 upstream,15 upstream,,,,,,,
+cow,30 upstream,15 upstream,,,20 add,,,,40 add
+creeper,30 upstream,,,,,,,20 upstream,
+dolphin,30 upstream,15 upstream,,,,,,,
+donkey,30 upstream,15 upstream,,,20 add,,,,40 add
+drowned,30 upstream,,,,,,,,
+elder_guardian,30 upstream,15 upstream,25 add,,,,,,
+ender_dragon,30 upstream,,25 upstream,25 upstream,,,,20 upstream,
+enderman,30 upstream,15 upstream,,,,,,,
+endermite,30 upstream,15 upstream,,,,,,,
+evoker,30 upstream,15 upstream,,,,,,,
+fox,30 upstream,15 upstream,25 upstream,25 upstream,,,,,
+frog,30 upstream,15 upstream,,,,,,,
+ghast,,,,,,,,20 upstream,
+glow_squid,30 upstream,15 upstream,,,,,,,
+goat,30 upstream,15 upstream,,,20 add,,,,40 add
+guardian,30 upstream,15 upstream,25 add,,,,,,
+hoglin,30 upstream,15 upstream,25 upstream,,20 add,,,,40 add
+horse,30 upstream,15 upstream,,,20 add,,,,40 add
+husk,30 upstream,,,,,,,,
+iron_golem,,,,,,,,,
+llama,30 upstream,15 upstream,,,,,,,40 add
+magma_cube,,,,,,,,,
+mooshroom,30 upstream,15 upstream,,,20 add,,,,40 add
+mule,30 upstream,15 upstream,,,20 add,,,,40 add
+ocelot,30 upstream,15 upstream,25 upstream,25 upstream,,,,,
+panda,30 upstream,15 upstream,25 upstream,25 upstream,,,,,
+parrot,30 upstream,15 upstream,,25 add,,,,,
+phantom,30 add,,,25 add,,,,,
+pig,30 upstream,15 upstream,,,,,,,40 add
+piglin,30 upstream,15 upstream,25 add,,,,,,
+piglin_brute,30 upstream,15 upstream,25 add,,,,,,
+pillager,30 upstream,15 upstream,,,,,,,
+polar_bear,30 upstream,15 upstream,25 upstream,25 upstream,,,,,40 add
+pufferfish,30 upstream,,,,,,30 upstream,,
+rabbit,30 upstream,15 upstream,,,,,,,
+ravager,30 upstream,15 upstream,25 add,,20 add,,,,40 add
+salmon,30 upstream,15 upstream,,,,,,,
+sheep,30 upstream,15 upstream,,,,,,,40 add
+shulker,,,,,,,,,
+silverfish,30 upstream,15 upstream,,,,,,,
+skeleton,,,,,20 upstream,,,,40 add
+skeleton_horse,,,,,20 upstream,,,,40 add
+slime,,,,,,,,,
+snow_golem,,,,,,,,,
+spider,30 upstream,15 upstream,25 add,,,,,,
+squid,30 upstream,15 upstream,,,,,,,
+stray,,,,,20 upstream,,,,40 add
+strider,30 upstream,15 upstream,,,,,,,
+tadpole,30 upstream,15 upstream,,,,,,,
+trader_llama,30 upstream,15 upstream,,,,,,,40 add
+tropical_fish,30 upstream,15 upstream,,,,,,,
+turtle,30 upstream,15 upstream,,,,,,,
+vex,,,,,,,,,
+villager,30 upstream,15 upstream,,,,,,,
+vindicator,30 upstream,15 upstream,,,,,,,
+wandering_trader,30 upstream,15 upstream,,,,,,,
+warden,,,,,20 upstream,,,,
+witch,30 upstream,15 upstream,,,,,,,
+wither,,,,,,20 upstream,,20 upstream,
+wither_skeleton,,,,,,20 upstream,,,40 add
+wolf,30 upstream,15 upstream,25 upstream,25 upstream,,,,,
+zoglin,30 add,15 add,25 upstream,,20 add,,,,40 add
+zombie,30 upstream,,,,,,,,
+zombie_horse,30 upstream,,,,,,,,
+zombie_villager,30 upstream,,,,,,,,
+zombified_piglin,30 upstream,,25 add,,,,,,

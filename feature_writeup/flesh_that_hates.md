@@ -388,7 +388,7 @@ goal: Biomancy's world content only in the Visceral Heap, with no spreading. Inv
 
 | Part | Where | Status |
 |---|---|---|
-| Inventory: 53 blocks, 64 items, 5 mobs (+ 5 projectiles), 7 effects, 2 enchantments, 1 fluid (acid), 351 recipes, 2 global loot modifiers, villager and wandering trader trades | 10.1 | read |
+| Inventory: 53 blocks, 64 items, 5 mobs (+ 5 projectiles), 9 effects, 2 enchantments, 1 fluid (acid), 351 recipes, 2 global loot modifiers, villager and wandering trader trades | 10.1 | read |
 | Spread paths: 5 (charged malignant veins, Primal Bloom seed shots, Primal Membrane, primordial blob deaths, cradle sacrifices) plus acid erosion | 10.2 | mapped from the code |
 | Overlap: three flesh block families in one biome, two acids, tendons, global trades and cat gifts | 10.3 | 8 rows |
 | Fold-in | 10.5 | 10 steps (crafting deferred) |
@@ -418,9 +418,9 @@ goal: Biomancy's world content only in the Visceral Heap, with no spreading. Inv
 | Malignant Flesh (block, slab, stairs, wall) | Plain block, no tick; slabs and stairs grow into full blocks when blobs die on them |
 | Malignant Flesh Veins | Multiface vein (like sculk veins). Holds a charge 0 to 15 and random-ticks only while charged. It gets charge by eating meat items dropped on it, or from a cradle's primal energy. Charged veins grow onto neighbor faces, pass charge to nearby veins and turn the blocks they cover into malignant flesh, primal flesh, membranes or blooms |
 | Primal Flesh (block, slab, stairs, wall) | Plain block |
-| Primal Bloom | Plant (4 stages, 32 to 64 px textures). When grown it shoots a Bloomberry up to 8 blocks away; the berry plants a new bloom or malignant flesh where it lands. Right-click when ripe: 1 or 2 Bloomberries, 1 damage |
+| Primal Bloom | Plant (8 ages, 5 visual stages, 32 to 64 px textures). When grown it shoots a Bloomberry up to 8 blocks away; the berry plants a new bloom or malignant flesh where it lands. Right-click when ripe: 1 or 2 Bloomberries, 1 damage |
 | Primal Orifice | Grows, then drips acid blobs that make acid fluid below it; a bucket takes acid from a full one |
-| Primal Membrane | Membrane that only living mobs pass; it is the spreading one: inside a cradle's mound it fills chambers with membrane or malignant flesh (drains primal energy) |
+| Primal Membrane | Membrane that only living mobs pass; it is the spreading one: inside a cradle's mound it places membrane or malignant flesh outside the chambers, forming walls between them (drains primal energy) |
 | Bloom-Lantern, Bloomlight | Light blocks from the primordial set |
 | Tendon Chain, Flesh Spike | Hanging chain; spike that hurts entities |
 
@@ -461,7 +461,7 @@ None spawns naturally; the cradle and spawn eggs are the only sources. Renders: 
 blobs spawn that way), right with all seven (cradle blobs roll tumors from the tribute). Named blobs switch texture
 (Easter eggs: "trololo", "krusty", "beholder").
 
-| Mob | Render (no tumors, all tumors) | Texture | Category, base hp / damage per size | Behavior |
+| Mob | Render (no tumors, all tumors) | Texture | Category, base hp / damage attribute (scaled values in the breakdown) | Behavior |
 |---|---|---|---|---|
 | Flesh Blob | ![Flesh Blob](flesh_that_hates/biomancy_flesh_blob.png) | `flesh_blob_neutral` | creature, 10 / 1 | eats food, grows |
 | Hungry Flesh Blob | ![Hungry Flesh Blob](flesh_that_hates/biomancy_hungry_flesh_blob.png) | `flesh_blob_hostile` | creature (but `Enemy`), 10 / 2 | attacks |
@@ -472,11 +472,14 @@ blobs spawn that way), right with all seven (cradle blobs roll tumors from the t
 Unused in the jar: `malignant_flesh_blob.geo.json` and its texture, and the Boomling model and class (no entity type
 registered).
 
+Full behavior breakdown (2026-11-29): [biomancy_behavior.md](flesh_that_hates/biomancy_behavior.md). It corrects this
+section: spawns always start at size 1 (B6), and the cradle only converts a replaceable block below it.
+
 Component sheet (every source and use, 2026-11-29): [biomancy_components.md](flesh_that_hates/biomancy_components.md).
 
 Effects: Corrosive Acid, Armor Shred, Fertility, Bleed, Essence Anemia (`[PH]`), Drowsy, Despoil. Enchantments: Despoil
-(extra mob-part drops through the `despoil` loot modifier: enchantment or effect, and a 5 % chance on a kill with an
-empty hand), Anesthetic Touch.
+(extra mob-part drops through the `despoil` loot modifier: enchantment or effect, and a 5 % chance on a kill with both
+hands empty), Anesthetic Touch.
 
 ### 10.2 Spread paths
 
@@ -484,7 +487,7 @@ empty hand), Anesthetic Touch.
 |---|---|---|---|
 | M1 | Charged malignant veins grow, convert blocks under them (`#biomancy:flesh_replaceable`: dirt, sand, gravel, clay, snow, leaves, natural logs, flowers, moss, vines, melons, pumpkins, plus any replaceable block) and pass charge on | `FleshVeinsBlock.tick` | yes: veins charged by meat dropped on them spread with no cradle |
 | M2 | Primal Bloom shoots Bloomberries up to 8 + 6 blocks away; they plant blooms or malignant flesh | `BloomBlock.randomTick`, `BloomberryProjectile` | yes: self-propagating |
-| M3 | Primal Membrane fills mound chambers | `SpreadingMembraneBlock.tick` | no (needs a cradle's mound and energy) |
+| M3 | Primal Membrane builds mound chamber walls | `SpreadingMembraneBlock.tick` | no (needs a cradle's mound and energy) |
 | M4 | Primordial blobs place malignant flesh or veins where they die | `PrimordialEaterFleshBlob.remove` | yes, wherever they die |
 | M5 | Cradle sacrifice turns the block below into malignant flesh and seeds charged veins; its energy feeds M1 and M3 | `PrimordialCradleBlockEntity.onSacrifice` | the cradle can be placed anywhere |
 | A1 | Acid fluid random-ticks: grass -> dirt, cobblestone -> gravel, stone, deepslate, blackstone and nether bricks -> cracked, copper ages; destroys leaves, moss, vines, flowers | `AcidFluid.randomTick` | yes, wherever acid flows; not flesh, but a world-changing effect |
@@ -504,7 +507,9 @@ empty hand), Anesthetic Touch.
 
 ### 10.4 Upstream bugs
 
-None found; the code was read for mechanics, not audited line by line. `[WIP]`, `[PH]` and `[Dev Tool]` items are
+Found in the 2026-11-29 breakdown ([biomancy_behavior.md](flesh_that_hates/biomancy_behavior.md)): vein charge transfer
+overwrites instead of adding; Decomposer output re-rolls on each fit check; projectile inaccuracy converted twice;
+cradle-spawned blobs keep unscaled attributes. `[WIP]`, `[PH]` and `[Dev Tool]` items are
 unfinished upstream content: hide them from JEI and creative (B10).
 
 ### 10.5 Fold-in, in build order
