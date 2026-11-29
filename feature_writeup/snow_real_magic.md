@@ -59,8 +59,8 @@ snow tweak integrate with Immersive Weathering, melting and the other mods that 
   `mod_sides.md` row before this report (added, side `both`).
 - Already live once booted (no pack work needed for these to run): every feature in 3.1 with its default config.
   The dumps in `kubejs/exported/` predate the jar (2026-11-13 dump, jar 2026-11-24).
-- Config: Kiwi writes `config/snowrealmagic-common.toml` and `snowrealmagic-client.toml` on the first boot. They
-  don't exist yet.
+- Config: Kiwi writes `config/snowrealmagic-common.toml` and `snowrealmagic-client.toml` on the first boot. The common
+  file ships with the pack values since 2026-11-28 (4b step 10); the client file keeps the defaults.
 
 ## 1. Overview and facts
 
@@ -320,7 +320,7 @@ Step 11 is independent (CD).
 
 ## 4b. Built 2026-11-25 (part A: `mod-integration #14` to `#19`, `#26`)
 
-Rows `mod-integration #14` to `#19` and `#26`, read with the rulings in 5b. Config note (2026-11-28): `config/snowrealmagic-common.toml` is not shipped yet; every value named here (R6 `snowNeverMelt = true` included) is a plan that waits on plan A1 (`mod-integration #26`). Jars: Creative Compat (most of it),
+Rows `mod-integration #14` to `#19` and `#26`, read with the rulings in 5b. Config note (2026-11-28): `config/snowrealmagic-common.toml` shipped 2026-11-28 (plan_scratch_fixes_r1126q.md A1) from a scratch boot's default file with the values below; copy in `configs_edited/root_config/config/`. Jars: Creative Compat (most of it),
 Creative Calendar (seasons, grass order), Creative Common (`block_dict.js` keys). Mixins on SRM classes are `@Pseudo`
 and gated on `snowrealmagic` in `CompatMixinPlugin` (range `[6.5.4,6.6)`); SRM types are touched only in
 `compat/SnowRealMagic` (an inner class loaded when SRM is).
@@ -336,11 +336,11 @@ and gated on `snowrealmagic` in `CompatMixinPlugin` (range `[6.5.4,6.6)`); SRM t
 | 7 Held block speed | #16 | `PassThrough.evaluate`: a snowy plant adds its plant's tier at the same cell (lowest walk wins; neighbor count taken directly); SRM's 0.8 berry stuck is canceled by the existing stuck hook because the snowy plant is now tiered. `CamoSpeed.speedCamo`: a snow-topped fence, gate, wall, slab or stairs walks like its held block (not tied to `copyCamo`); WTHIT Run Speed reads the same seam |
 | 8 Immersive Weathering | #17 | `#snowrealmagic:not_containables` += IW `snowy_*`, `frosty_*` and the vanilla stone, cobblestone and stone brick slabs, stairs and walls IW snows (Compat blocktags.js); `IwSnowMeltSrmMixin` (SnowLayerBlock randomTick HEAD, priority 900, needs both mods): rain on a snowy plant sets the plant back before IW removes the block (B5) |
 | 9 Grass | #18 | R17: `SrmGrassSpreadMixin` (SpreadingSnowyDirtBlock randomTick HEAD, priority 900, before SRM's 1000) runs the whole tick: `canBeGrass` (SRM's snow rule) -> dirt; snow on top (`#minecraft:snow`, `#snowrealmagic:bottom_snow`) -> no spread; vanilla spread with Vinery's `trySpread` at each try and `canPropagate` (Neapolitan); new grass snowy under `bottom_snow`. Calendar's `GrassSpreadSeasonMixin` moved to priority 800 so its season check runs first (B6) |
-| 10 Config | #26 | `config/snowrealmagic-common.toml` does not exist yet (first boot writes it): values below, to set and copy after that boot. Compat `[surface.passthrough.layers] snowFullBecomesBlock = false` (R5) set in `config/creativecompat-common.toml` and its `configs_edited/root_config/config/` copy |
+| 10 Config | #26 | `config/snowrealmagic-common.toml` written 2026-11-28 with the values below (defaults elsewhere) and copied to `configs_edited/root_config/config/`. Compat `[surface.passthrough.layers] snowFullBecomesBlock = false` (R5) set in `config/creativecompat-common.toml` and its `configs_edited/root_config/config/` copy |
 | 13 Pathing | #26 | nothing to build with `thinnerBoundingBox = false` |
 
-Config plan for `config/snowrealmagic-common.toml` (step 10; Kiwi writes the file on the first boot, then set these
-and copy it to `configs_edited/root_config/config/snowrealmagic-common.toml`): `thinnerBoundingBox = false` (R1),
+Config of `config/snowrealmagic-common.toml` (step 10; set 2026-11-28 on Kiwi's default file, copy in
+`configs_edited/root_config/config/snowrealmagic-common.toml`): `thinnerBoundingBox = false` (R1),
 `snowReduceFallDamage = false` (R2), `snowGravity = true` (R3, default), `snowAlwaysReplaceable = false` (R4),
 `snowAccumulationMaxLayers = 8` (R5, default), `snowNeverMelt = true` (R6), `mobSpawningMaxLayers = 8` (R14, default),
 `placeSnowInBlock = true`, `placeSnowInBlockNaturally = true`, `replaceWorldFeature = true`,

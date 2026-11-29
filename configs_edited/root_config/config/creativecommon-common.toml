@@ -56,12 +56,7 @@
 	#not installed are ignored. Restart to apply.
 	idleRandomTickRules = ["farmersdelight:tomatoes age=max +wake_above", "supplementaries:rope_tomatoes age=max +wake_above", "supplementaries:stick_tomatoes age=max +wake_above", "creativedelight:treated_stick_tomatoes age=max +wake_above", "farmersdelight:rice age=max supporting=true", "farmersdelight:brown_mushroom_colony age=max", "farmersdelight:red_mushroom_colony age=max", "fungidelight:inky_cap_mushroom_colony age=max", "fungidelight:morel_mushroom_colony age=max", "nethersdelight:crimson_fungus_colony age=max", "nethersdelight:warped_fungus_colony age=max", "immersiveengineering:hemp growth=top0", "neapolitan:strawberry_bush age=max", "neapolitan:adzuki_sprouts age=max", "redeco:stone_lantern waxed!=0", "redeco:stone_lantern mossing=max", "redeco:deepslate_lantern waxed!=0", "redeco:deepslate_lantern mossing=max", "floralench:allium_bush", "floralench:azure_bluet_bush", "floralench:blue_orchid_bush", "floralench:cornflower_bush", "floralench:dandelion_bush", "floralench:lilac_bush", "floralench:lily_of_the_valley_bush", "floralench:orange_tulip_bush", "floralench:oxeye_daisy_bush", "floralench:peony_bush", "floralench:pink_tulip_bush", "floralench:poppy_bush", "floralench:red_tulip_bush", "floralench:rose_bush_bush", "floralench:sunflower_bush", "floralench:white_tulip_bush", "floralench:wither_rose_bush"]
 
-#Wandering Trader spawning and offer counts (the Wandering Winemaker: vinery-common.toml [trader]).
-#The spawner rolls once per interval, counted in server ticks (20 = 1 second) while the
-#overworld runs with doMobSpawning on. Day length (Better Days), sleeping and /time do not
-#change it. A roll is vanilla's: 25/50/75% chance (rising until a spawn), then 1 in 10, then
-#a free spot near a random player; on average about 14 rolls per spawn.
-#/gamerule doTraderSpawning false stops it and the Winemaker.
+#Advancements (vanilla, every mod, every datapack).
 [advancements]
 	#false: none are loaded, so none show, toast or give rewards (the pack's setting). Default true (vanilla).
 	#Read when data loads: a change applies on the next /reload or world start.
@@ -101,8 +96,8 @@
 [effects]
 	#Category overrides, "namespace:effect=CATEGORY" with CATEGORY one of BENEFICIAL, HARMFUL, NEUTRAL.
 	#The category colors the effect's name in potion, food and gear tooltips (HARMFUL red, the other
-	#two blue), and AppleSkin, Quark's saturation word and isBeneficial() go by it. The defaults are the
-	#effects whose own category showed the wrong color (feature_writeup/effects.md 2.4). Read live.
+	#two blue), and AppleSkin, Quark's saturation word and isBeneficial() go by it. Empty by default
+	#(feature_writeup/effects.md 2.4). Read live.
 	categoryOverrides = ["create_confectionery:rest=BENEFICIAL", "alexsmobs:debilitating_sting=HARMFUL", "alexsmobs:fear=HARMFUL", "alexsmobs:power_down=HARMFUL", "neapolitan:slipping=HARMFUL", "vinery:trippy=HARMFUL"]
 	#Effects that always get their HUD icon (top right), even when the mod that gave them hid it
 	#(showIcon false, mostly to drop particles). The inventory list shows them either way. Armor, held
@@ -116,10 +111,10 @@
 	#Effects swapped for another wherever they are applied, "from=to". Same duration, level and
 	#visibility. Covers foods, potions, blocks, commands and mob code (LivingEntity#addEffect), and
 	#Fruits Delight's jam / jelly effect lines. Food tooltips are swapped by KubeJS
-	#(global.foodEffectSwaps). Server side, read live.
+	#(global.foodEffectSwaps). Empty by default. Server side, read live.
 	remap = ["neapolitan:agility=vinery:climbing_effect", "fruitsdelight:chorus=vinery:teleport", "quark:resilience=alexsmobs:knockback_resistance"]
 	#Effects that are never applied (LivingEntity#addEffect refuses them). Their brews are removed
-	#by KubeJS (Creative Brewing's potions.js). Server side, read live.
+	#by KubeJS (the potion scripts). Server side, read live.
 	removed = ["upgrade_aquatic:restfulness", "upgrade_aquatic:insomnia", "alexsmobs:power_down", "alexsmobs:fear"]
 	#Highest level an effect can have, "namespace:effect=LEVEL" (1 = level I). A higher level from any
 	#source (food, drink, wine, potion, mob, command) is lowered to it when applied, and every tooltip
@@ -144,9 +139,35 @@
 	#([shields].unblockableEffectTicks).
 	negatedEffectTicks = "minecraft:poison, minecraft:wither"
 
-#Bees.
+#Item tooltips (client side).
 [tooltips]
 	#true: White Wool and White Concrete show the color palette test tooltips (every tooltip role and
 	#text color). Default false. Read when the client scripts load: a change applies after a client restart.
-	paletteDemo = true
+	paletteDemo = false
+
+#Chat signing (dedicated server).
+[privacy]
+	#true: the server lets players join without a chat signing key, whatever enforce-secure-profile says in
+	#server.properties. Needed for the pack's clients, which hold no key ([privacy] blockMojangReporting in
+	#creativecommon-client.toml). false: server.properties decides. Read at each login.
+	acceptUnsignedChat = true
+
+#Brain freeze: cold foods (item tag creativecommon:brain_freeze: smoothies, ice cream, popsicles,
+#shaved ice, cold milkshakes, ice cubes) eaten close together can freeze the player: the powdered
+#snow overlay and freeze damage while the Brain Freeze effect lasts, and a blue line above the hotbar.
+[brain_freeze]
+	#Roll for brain freeze at all.
+	enabled = true
+	#A cold food eaten within this many seconds of the previous cold food rolls; a longer gap starts
+	#the count again.
+	#Range: 1 ~ 3600
+	windowSeconds = 60
+	#Chance of the first roll in a row; each further roll in the window adds this much again
+	#(0.2: 20%, 40%, 60%, 80%, 100%).
+	#Range: 0.0 ~ 1.0
+	chanceStep = 0.2
+	#Brain freeze length in seconds by the number of rolls up to and including the hit: the first
+	#entry for a hit on the first roll, the second for the second roll, and so on; the last entry
+	#covers every later roll. A hit resets the count.
+	lengths = [5, 8, 11, 14, 20]
 

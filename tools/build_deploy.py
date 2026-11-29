@@ -361,6 +361,13 @@ KUBEJS_CLASSES = [
 	('generation_scripts/food/comfort_nourishment.json', 'runtime'),   # CD creativedelight/comfort_nourishment.js (tools/gen_comfort_nourishment.py)
 	('generation_scripts/food/food_tuning.json', 'runtime'),           # CD goldenfood/golden_values.js (golden and gilded multipliers)
 	('generation_scripts/food/food_dict_index.json', 'dev'),           # tools/food_dict.py lookup only
+	('generation_scripts/food/comfort_nourishment_pins.csv', 'dev'),   # tools/gen_comfort_nourishment.py input
+	('generation_scripts/food/food_diversity.json', 'dev'),            # tools/food_diversity.py input (output is in the CD jar)
+	('generation_scripts/food/rp_ladder.csv', 'dev'),                  # tools/gen_rp_ladder.py input
+	('generation_scripts/food/rp_ladder.json', 'dev'),                 # tools/gen_rp_ladder.py record
+	('generation_scripts/food/soup_soft_fluid_overrides.txt', 'dev'),  # tools/gen_soup_soft_fluids.py input
+	('generation_scripts/worldgen/misc_block_swaps.json', 'runtime'),  # TemplateBlockSwaps (hand-written)
+	('generation_scripts/worldgen/vanilla_nether_noise_settings.json', 'dev'),  # tools/gen_visceral_heap.py input
 	('generation_scripts/stacks/stack_sizes.json', 'runtime'),          # changes/stack_sizes.js
 	('generation_scripts/names/name_fixes.json', 'client'),             # client_scripts/name_fixes.js (tools/name_audit.py)
 	('generation_scripts/names/name_rules.json', 'dev'),                # tools/name_audit.py input

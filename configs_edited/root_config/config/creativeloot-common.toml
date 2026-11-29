@@ -1,6 +1,11 @@
+
+#Wandering Trader spawning and offer counts (the Wandering Winemaker: vinery-common.toml [trader]).
+#The spawner rolls once per interval, counted in server ticks (20 = 1 second) while the
+#overworld runs with doMobSpawning on. Day length (Better Days), sleeping and /time do not
+#change it. A roll is vanilla's: 25/50/75% chance (rising until a spawn), then 1 in 10, then
+#a free spot near a random player; on average about 14 rolls per spawn.
+#/gamerule doTraderSpawning false stops it and the Winemaker.
 [wandering_trader]
-	#Off = vanilla Wandering Trader (24000-tick interval, 5 + 1 offers). Default off; the pack sets true.
-	enabled = true
 	#Ticks between Wandering Trader spawn rolls. Vanilla: 24000 (20 minutes). 96000 = 80 minutes
 	#(the pack's value). A change takes effect after the wait already counting down.
 	#Range: 1200 ~ 100000000
@@ -12,5 +17,6 @@
 	#Offers drawn from the rare pool, all different items. Vanilla: 1 (the pack: 5).
 	#Range: 1 ~ 50
 	rareTrades = 5
+	#Off = vanilla Wandering Trader (24000-tick interval, 5 + 1 offers). Default off; the pack sets true.
+	enabled = true
 
-#Advancements (vanilla, every mod, every datapack).

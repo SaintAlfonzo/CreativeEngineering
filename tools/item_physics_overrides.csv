@@ -72,3 +72,6 @@ davebuildingmod:fire_charge_passive_generator,machine,generator (name hit fire c
 cookingforblockheads:ice_unit,metal,appliance (name hit ice)
 ~^creativedelight:(crimson|warped)_composter$,nether_wood,item-physics #8: nether wood composters float and are lavaproof like their planks (also in item_physics_tags.js)
 ~^creativedelight:[a-z_]+_composter$,wood,item-physics #8: wood composters float and burn to ash (also in item_physics_tags.js)
+rusticdelight:coffee,food,R8 2026-11-28: Rustic coffee floats and burns as food
+rusticdelight:cherry_blossom_coffee,food,R8 2026-11-28: Rustic coffee floats and burns as food
+rusticdelight:chocolate_coffee,food,R8 2026-11-28: Rustic coffee floats and burns as food

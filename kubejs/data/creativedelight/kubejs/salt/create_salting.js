@@ -8,7 +8,7 @@
 // the raw crops) are removed, so Create salts exactly what the grid salts. The plain item input also matches
 // already-salted food (the salt is wasted); NBT ingredients are avoided.
 ServerEvents.recipes(e => {
-	if (!global.CD) return
+	if (!global.CD || !global.CD.on('salt') || !global.CD.on('create__the_salt')) return
 
 	const R = global.NCH.forPack('creativedelight')
 	var i = global.item

@@ -2905,7 +2905,7 @@ sleep 4
 > cdevtest items {H1+30} {H2} {H3+18} 6
 reject VTD5 wheel survived the blast
 expect verb=items .*done=1
-# BF-FIX judge-2a5 r1126q2a: reject dropped: the pass text (owner 2026-11-02) lets a blast drop some slices (survives_explosion); r1126q2a saw 4
+# BF-FIX judge-2a5 r1126q2a: reject dropped: the pass text (owner, 2026-11-02) lets a blast drop some slices (survives_explosion); r1126q2a saw 4
 look the items line of the blast lane may list cheese_slice (owner 2026-11-02: fine, r1102 got 4); lane lines: 4 slices from the whole wheel, 8 from each whole pizza, 2 at bites 2
 
 @@text
