@@ -209,6 +209,11 @@ PINNED_MODS = [
 # gets, the client gets too: clients also host single-player worlds, so they need the server-only mods and
 # server configs. The one exception is 'server': launch scripts and the perf/ recording setup of the
 # dedicated server itself, meaningless in a client instance.
+# Categories old deploy/history snapshots still carry; installed() reads them so a diff from such a snapshot works.
+RETIRED_CATEGORIES = {
+	'rustic_upstream': (('server', 'client'), 'rustic_upstream'),
+}
+
 CATEGORIES = {
 	'mods': (('server', 'client'), 'mods'),
 	'client_mods': (('client',), 'mods'),
@@ -975,7 +980,9 @@ def installed(snapshot, target):
 	"""Every path (from the target's game folder) this snapshot puts on that target."""
 	out = set()
 	for cat, paths in snapshot['files'].items():
-		targets, dest = CATEGORIES[cat]
+		# a category an old snapshot has but CATEGORIES no longer lists (rustic_upstream, retired 2026-11-10 when the
+		# Rustic files were baked in): a donor folder of the same name on both sides (KeyError, SQ-CWG-10 r1128q)
+		targets, dest = CATEGORIES.get(cat) or RETIRED_CATEGORIES.get(cat, (('server', 'client'), cat))
 		if target in targets:
 			out.update(f'{dest}/{p}' if dest else p for p in paths)
 	return out
