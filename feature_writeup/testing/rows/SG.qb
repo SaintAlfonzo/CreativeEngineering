@@ -30,7 +30,7 @@ bootreject (?i)(missing|exception).*(vintagedelight:lush_grass_block|vinery:gras
 @pass Sheared patch: 24 dirt left, center still `fertile=false` (`/execute if block ... minecraft:grass_block[fertile=false]`); other patch: fewer than 24
 @fails IW behavior changed: re-read `ModGrassBlock#isRandomlyTicking`
 @from batches/r1031/a1_world.qb
-@reviewed 2026-11-25
+@reviewed 2026-11-28
 # self-contained since r1118 (judge-3, 2026-11-18): bot spawn from r1101 p1_server / r1031 a1_world, a2_variants bot row
 > execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld survival
 sleep 3
@@ -48,6 +48,7 @@ sleep 3
 > fill -32 -56 22 -28 -56 26 vinery:dirt_slab
 > setblock -30 -56 24 vinery:grass_slab
 > tp qa -27 -56 28
+> time set noon
 > gamerule randomTickSpeed 300
 sleep 60
 > gamerule randomTickSpeed 3
@@ -64,7 +65,7 @@ look the second fill (unsheared patch) reports fewer than 24
 @pass Sheared patches: 24 left; unsheared: fewer
 @fails Check the port's `isRandomlyTicking` override is in the jar (`javap`, `m_6724_`)
 @from batches/r1031/a1_world.qb
-@reviewed 2026-11-25
+@reviewed 2026-11-28
 > fill -24 -56 30 -20 -56 34 minecraft:coarse_dirt replace farmersdelight:rich_soil
 > fill -18 -56 30 -14 -56 34 minecraft:coarse_dirt replace farmersdelight:rich_soil
 > fill -40 -56 22 -36 -56 26 minecraft:coarse_dirt replace vinery:dirt_slab
