@@ -72,6 +72,8 @@
   "solraspberrypie.confirm.stale": "Your diet changed. Check the new cost.",
   "solraspberrypie.confirm.diversity": "Diversity: %s -> %s",
   "solraspberrypie.confirm.aged": "%s foods age out of your diet:",
+  "solraspberrypie.confirm.lowered": "Lowered: stays in your diet with less diversity",
+  "solraspberrypie.confirm.lowered_mark": "-",
   "solraspberrypie.confirm.greyed": "This slot switches off; your new choice waits in it.",
   "solraspberrypie.confirm.lost": "You will lose:",
   "solraspberrypie.confirm.nothing_lost": "You lose no bonus.",

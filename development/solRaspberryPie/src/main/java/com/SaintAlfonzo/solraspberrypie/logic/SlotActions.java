@@ -149,6 +149,8 @@ public final class SlotActions {
 				ResourceLocation id = ForgeRegistries.ITEMS.getKey(f.getItem());
 				if (id != null) p.aged.add(id);
 			}
+			// A drop's lowered Adjustment entry is counted and shown with the aged foods, marked as lowered (#37)
+			if (lowered != null) p.lowered = ForgeRegistries.ITEMS.getKey(lowered.getItem());
 			lostLines(p);
 			return p;
 		}

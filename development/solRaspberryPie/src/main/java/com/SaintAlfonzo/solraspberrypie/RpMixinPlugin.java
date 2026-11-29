@@ -7,13 +7,14 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The Food Dictionary mixins apply only with Spice of Life: Carrot Edition at the tested version (they reach its private members); the AppleSkin tooltip row mixin only with
+ * The Food Dictionary mixins and Carrot's config defaults apply only with Spice of Life: Carrot Edition at the tested version (they reach its private members); the AppleSkin tooltip row mixin only with
  * AppleSkin 2.4.2; every other mixin always applies. The Fleet-Footed fix moved to Creative Compat
  * (plan_wave2_publish.md W2-3).
  */
 public class RpMixinPlugin extends GatedMixinPlugin {
 	public RpMixinPlugin() {
 		super("[solraspberrypie]", Map.of(
+				"CarrotConfigDefaultsMixin", List.of("solcarrot"),
 				"CarrotFoodListMixin", List.of("solcarrot"),
 				"CarrotFoodDataMixin", List.of("solcarrot"),
 				"CarrotBookScreenMixin", List.of("solcarrot"),

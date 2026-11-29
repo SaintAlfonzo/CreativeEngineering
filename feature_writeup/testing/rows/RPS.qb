@@ -1185,3 +1185,26 @@ do {"wait": "screen:LiquidDietLogScreen"}
 shot liquid_log
 do {"screen": "close"}
 look liquid_log: the drinks newest first with the third drink (potion) on top, milk below it, still listed after the bread was eaten (the state sync without a drink list kept the client's list)
+
+@@section 10
+@@title SQ-RPS-16 Raspberry Pie standalone: Carrot Edition grants no hearts by default, 2026-11-28 ([raspberry_pie.md](../raspberry_pie.md), TODO `raspberry-pie-publish #38`, owner ruling N4)
+@@date 2026-11-28
+@@jars solraspberrypie
+@@sources feature_writeup/raspberry_pie.md development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/mixin/CarrotConfigDefaultsMixin.java
+@@modset rps only
+@@text
+@@text The `rps only` set with empty `config/` and `defaultconfigs/` (no pack `solcarrot-server.toml`), so the world's Carrot
+@@text server config is written from the defaults the jar sets.
+@@text
+@@table
+## SQ-RPS-16 | isolated: the bundled Carrot Edition writes heartsPerMilestone = 0 and one unreachable milestone
+@group B
+@commands Boot with `rps only` and a new world; read `<world>/serverconfig/solcarrot-server.toml`; grep the log for the Carrot mixin plugin and mixin errors
+@pass `heartsPerMilestone = 0`, `milestones = [100000]`, `baseHearts = 10` (unchanged); no mixin apply error and no `solcarrot ... outside the tested range` warning; `Done (` reached
+@fails `heartsPerMilestone = 2` / `milestones = [5, 10, 15, 20, 25]`: `CarrotConfigDefaultsMixin` not applied (RpMixinPlugin gate, or the `defineInRange` / `defineList` ordinals moved in another Carrot version); a crash at `SOLCarrotConfig$Server`: an injection target not found (`defaultRequire = 1`)
+@reviewed 2026-11-28
+# written 2026-11-28 (raspberry-pie-publish #38)
+bootexpect Done \(
+bootreject (?i)mixin.*(CarrotConfigDefaultsMixin).*(error|fail)|InvalidInjectionException|solcarrot \S+ is outside the tested range
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); f="$L/serverconfig/solcarrot-server.toml"; grep -nE "baseHearts|heartsPerMilestone|milestones" "$f"; grep -qE "^[[:space:]]*heartsPerMilestone = 0" "$f" && grep -qE "^[[:space:]]*milestones = \[100000\]" "$f" && grep -qE "^[[:space:]]*baseHearts = 10" "$f"
+look the three lines read baseHearts = 10, heartsPerMilestone = 0, milestones = [100000]

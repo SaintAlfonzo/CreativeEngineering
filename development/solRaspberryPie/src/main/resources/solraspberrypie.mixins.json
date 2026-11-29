@@ -7,6 +7,7 @@
   "plugin": "com.SaintAlfonzo.solraspberrypie.RpMixinPlugin",
   "mixins": [
     "BenefitsHandlerMixin",
+    "CarrotConfigDefaultsMixin",
     "CarrotFoodListMixin",
     "FoodInstanceMixin",
     "FoodListAccessor",

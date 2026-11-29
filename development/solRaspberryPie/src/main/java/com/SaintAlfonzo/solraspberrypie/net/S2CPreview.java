@@ -14,7 +14,8 @@ import java.util.function.Supplier;
 
 /**
  * The confirm panel's content (5.4), built by the server from a copy of the food memory: diversity now and after, the
- * foods that will age out, and every bonus that will be lost (yellow = sustained by an existing flat bonus).
+ * foods that will age out, a drop's lowered Adjustment entry (it stays in the window with a smaller value), and every
+ * bonus that will be lost (yellow = sustained by an existing flat bonus).
  */
 public final class S2CPreview {
 	public C2SAction.Op op;
@@ -27,6 +28,8 @@ public final class S2CPreview {
 	public boolean slotGreyedAfter;
 	public boolean stale;
 	public final List<ResourceLocation> aged = new ArrayList<>();
+	/** Item of a drop's lowered Adjustment entry ({@code /solrp diversity set}), or null (raspberry-pie-publish #37). */
+	public ResourceLocation lowered;
 	public final List<Component> lines = new ArrayList<>();
 	public final List<Boolean> yellow = new ArrayList<>();
 
@@ -43,6 +46,8 @@ public final class S2CPreview {
 		buf.writeBoolean(m.stale);
 		buf.writeVarInt(m.aged.size());
 		for (ResourceLocation id : m.aged) buf.writeResourceLocation(id);
+		buf.writeBoolean(m.lowered != null);
+		if (m.lowered != null) buf.writeResourceLocation(m.lowered);
 		buf.writeVarInt(m.lines.size());
 		for (int i = 0; i < m.lines.size(); i++) {
 			buf.writeComponent(m.lines.get(i));
@@ -63,6 +68,7 @@ public final class S2CPreview {
 		m.stale = buf.readBoolean();
 		int a = buf.readVarInt();
 		for (int i = 0; i < a; i++) m.aged.add(buf.readResourceLocation());
+		m.lowered = buf.readBoolean() ? buf.readResourceLocation() : null;
 		int l = buf.readVarInt();
 		for (int i = 0; i < l; i++) {
 			m.lines.add(buf.readComponent());

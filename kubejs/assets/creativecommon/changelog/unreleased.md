@@ -130,6 +130,7 @@
 - **New:** Reached permanent buffs show their effect icon steadily in the Diet Log; unreached ones still alternate with the diamond shard.
 - **New:** Operators get commands to set a player's food diversity (`/solrp diversity set`), read it (`/solrp diversity get`) and back up and reload the world's diet ladder (`/solrp ladder reset`).
 - **Fixed:** Hovering the Adjustment meal that setting a player's diversity adds to the Diet Log showed a different diversity than it gives.
+- **Fixed:** After setting a player's diversity, the Drop confirm panel said 0 foods age out; it now counts the Adjustment meal the drop lowers and shows it, marked as lowered.
 - **New:** Lava Walker burns like a Magma Block when standing on lava without Fire Immunity.
 - **New:** Lava Walker: crouch to sink into the lava.
 - **New:** Steady stops Slippery and Slipping and clears them when gained. Pressure plates and tripwires ignore you and big dripleaf does not tip.
@@ -598,6 +599,7 @@
 - **Changed:** A TNT item exploding in fire or lava deals half damage; the knockback is unchanged.
 - **Changed:** Mending repairs gear from collected XP [only by an anvil and a Mending book].
 - **Changed:** Elytra fly in every dimension [the End only].
+- **Changed:** Each Nether biome has its own fog color again, through portals too [one deep red fog everywhere].
 - **Changed:** Campfires cannot be lit in the End: torches, flint and steel and fire charges hiss and are kept, and a campfire lit any other way goes out at once. Soul campfires still light.
 - **Changed:** Fire cannot exist in the End: flint and steel, fire charges, lava and End crystals light none, and fire already there goes out. Soul fire still burns.
 - **Changed:** Dragon armor gives 9, 12, 11 and 8 armor points for helmet, chestplate, leggings and boots [7, 12, 10, 7].
@@ -722,6 +724,7 @@
 - **New:** Half cabinets for every Storage Delight cabinet; 1 cabinet crafts into 2 half cabinets, and 2 half cabinets stacked in a column craft the cabinet.
 - **New:** Walking in or on dust piles, Sawdust, ash, Powdered Sugar Blocks, Powdered Obsidian, Vinteum Dust Blocks and concrete powder raises dust in the block's color; landing on them raises more.
 - **Changed:** Cast Iron Block is named Cast Iron Plating.
+- **Changed:** Handcrafted Nightstand storage is opened by hand only; hoppers and pipes no longer reach it.
 - **Changed:** Village waystones have Yellow Corundum in their base [Glowstone].
 - **Fixed:** The Weathered Cardboard Box showed its whole texture sheet on every face; it now looks like a taped box.
 - **Fixed:** The breaking cracks on Straw, Hay and Canvas Rugs also covered their fringe outside the block.

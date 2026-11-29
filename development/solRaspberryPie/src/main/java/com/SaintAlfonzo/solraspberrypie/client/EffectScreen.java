@@ -389,15 +389,33 @@ public class EffectScreen extends Screen {
 		}
 		drawString(pose, font, Component.translatable("solraspberrypie.confirm.diversity", Icons.diversity(preview.before), Icons.diversity(preview.after)), left + 8, y, 0xAAAAAA);
 		y += 12;
-		drawString(pose, font, Component.translatable("solraspberrypie.confirm.aged", preview.aged.size()), left + 8, y, 0xAAAAAA);
+		// The hover count on the Drop button (DropPlan.count) includes a lowered Adjustment entry; so does this one (#37)
+		int count = preview.aged.size() + (preview.lowered != null ? 1 : 0);
+		drawString(pose, font, Component.translatable("solraspberrypie.confirm.aged", count), left + 8, y, 0xAAAAAA);
 		y += 10;
 		int x = left + 8;
-		for (ResourceLocation id : preview.aged) {
-			Item item = ForgeRegistries.ITEMS.getValue(id);
+		List<ResourceLocation> shown = new ArrayList<>(preview.aged);
+		if (preview.lowered != null) shown.add(preview.lowered);
+		for (int i = 0; i < shown.size(); i++) {
+			Item item = ForgeRegistries.ITEMS.getValue(shown.get(i));
 			if (item == null) continue;
 			ItemStack stack = new ItemStack(item);
+			boolean lowered = i == preview.aged.size();
 			itemRenderer.renderAndDecorateItem(stack, x, y);
-			if (in(mouseX, mouseY, x, y, 16, 16)) hoverTips.add(() -> renderTooltip(pose, stack, mouseX, mouseY));
+			if (lowered) {
+				// marked like a stack count: the lowered entry stays in the diet with a smaller value
+				itemRenderer.renderGuiItemDecorations(font, stack, x, y,
+						Component.translatable("solraspberrypie.confirm.lowered_mark").getString());
+			}
+			if (in(mouseX, mouseY, x, y, 16, 16)) {
+				if (lowered) {
+					List<Component> tip = new ArrayList<>(getTooltipFromItem(stack));
+					tip.add(Component.translatable("solraspberrypie.confirm.lowered").withStyle(ChatFormatting.YELLOW));
+					hoverTips.add(() -> renderComponentTooltip(pose, tip, mouseX, mouseY));
+				} else {
+					hoverTips.add(() -> renderTooltip(pose, stack, mouseX, mouseY));
+				}
+			}
 			x += 17;
 			if (x > left + panelW - 24) {
 				x = left + 8;

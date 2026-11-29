@@ -17,8 +17,8 @@ and Forge 1.19.2-43.5.1. Pack Apple Pie settings: `queueSize` 256, `startDecay` 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=1a6b303c172a -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 57 open TODO rows (Planned 6, Testing 51), 4 Complete.
+<!-- generated:status_index begin open_work sha1=679a1467782e -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 57 open TODO rows (Planned 4, Testing 53), 4 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -26,8 +26,6 @@ and Forge 1.19.2-43.5.1. Pack Apple Pie settings: `queueSize` 256, `startDecay` 
 | `food-tuning #46` | Planned | S C | RP standalone P9: isolation tests RPS-01 to -07 and RPI rerun |
 | `food-tuning #58` | Planned | S C | Harmony: a new source (not adzuki, not the diet ladder), e.g. a rare passive mob; applies Emptiness and hostile mob flee |
 | `food/types-and-tuning #35` | Planned | C | Food log texture instead of the fluid log texture |
-| `raspberry-pie-publish #37` | Planned | CQ-RPS-14 | Drop confirm panel counts the lowered Adjustment entry and shows its icon, marked as lowered (it said 0 foods age out) |
-| `raspberry-pie-publish #38` | Planned |  | Raspberry Pie jar turns Carrot Edition hearts and milestones off by default |
 | `food-tuning #2` | Testing | S P | Diet window 30 meals (endDecay 32 -> 30), respec ages out 5 (was 8) |
 | `food-tuning #3` | Testing | S C | Diet Log: Apple Pie food history pages removed; last 30 meals list (duplicates shown) |
 | `food-tuning #4` | Testing | C | Diversity shown rounded down (4.97 showed 5 before milestone 5) |
@@ -79,6 +77,8 @@ and Forge 1.19.2-43.5.1. Pack Apple Pie settings: `queueSize` 256, `startDecay` 
 | `food/types-and-tuning #37` | Testing | C | Diet Log milestone icons and colors missing |
 | `food/types-and-tuning #38` | Testing | C | Apple Pie pages still at the end of the Diet Log |
 | `raspberry-pie-publish #25` | Testing | S C | Fleet-Footed fix and fleetFootedFov move from Raspberry Pie to Creative Compat (W2-3); config value carried over; Raspberry Pie page and writeup drop them |
+| `raspberry-pie-publish #37` | Testing | CQ-RPS-14 | Drop confirm panel counts the lowered Adjustment entry and shows its icon, marked as lowered (it said 0 foods age out) |
+| `raspberry-pie-publish #38` | Testing | SQ-RPS-16 | Raspberry Pie jar turns Carrot Edition hearts and milestones off by default |
 <!-- generated:status_index end open_work -->
 
 ## 1. What it is
@@ -288,6 +288,10 @@ Every paid action shows a confirm panel before anything happens: diversity now a
 
 - The server builds the preview: a copy of the player's food memory with the new counts, run through Apple Pie's
   static `foodDiversity(set)`. Never `simulateFoodAdd` (it is a different calculation for "eat one more food").
+- A drop that lowers the `/solrp diversity set` Adjustment entry instead of ageing it out (12.16) lists it with the aged
+  foods: the count includes it (as the Drop button's hover count, `DropPlan.count`), its icon carries a `-` mark and its
+  tooltip a yellow "Lowered: stays in your diet with less diversity" line (`S2CPreview.lowered`; owner ruling N2,
+  2026-11-28, `raspberry-pie-publish #37`). Before, the panel said 0 foods age out.
 - The preview carries a state stamp (a counter Raspberry Pie bumps on every eat, paid action and death). On confirm
   the server compares it; if anything changed in between, it rejects the confirm and sends a fresh preview.
 
@@ -999,7 +1003,11 @@ top. Rulings and phase list: [plan_rp_standalone.md](plan_rp_standalone.md); sta
 - **Bundle (P1).** `solRaspberryPie-<ver>.jar` is a `ce.forge-bundle` jar: Apple Pie 2.2.0 and Carrot Edition 1.14.0
   are nested unmodified under `META-INF/jarjar/` (`bundle_external_jars` in `gradle.properties`, each file pinned by
   sha1, so a changed library stops the build). Metadata ranges: Apple Pie `[1.19.2-2.2.0]`, Carrot `[1.19.2-1.14.0,)`.
-  Carrot stays optional in `mods.toml` (D6) and its mixins stay gated to 1.14.0. A loose copy of either in `mods/` is
+  Carrot stays optional in `mods.toml` (D6) and its mixins stay gated to 1.14.0. Carrot's own server config defaults grant nothing
+  since 2026-11-28 (`mixin/CarrotConfigDefaultsMixin`, `raspberry-pie-publish #38`, owner ruling N4): `heartsPerMilestone`
+  0 [2] and `milestones` `[100000]` (one unreachable milestone, no message or particles) [5, 10, 15, 20, 25]; only the
+  defaults, so a server config with other values keeps them. The pack's `defaultconfigs/solcarrot-server.toml` sets the
+  same and more (test SQ-RPS-16). A loose copy of either in `mods/` is
   picked by Forge's Jar-in-Jar selection instead of the nested one (RPS-04); `build_deploy.py` refuses a stage with a
   loose copy (duplicate mod id) and `gen_pack_manifest.py` lists the nested jars under the bundle and leaves a loose
   copy out. The jar carries `solRaspberryPie-LICENSE.txt` (GPL-3.0-only), `solRaspberryPie-LGPL-2.1-solapplepie.txt`,
