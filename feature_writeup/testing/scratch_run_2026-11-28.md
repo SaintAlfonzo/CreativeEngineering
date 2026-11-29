@@ -193,9 +193,9 @@ verdicts (Compat 1.0.0+1b3c60f03 installed 23:1x, its reruns are in r1128q, held
 | CQ-CC13-02 | PASS | saltable tooltip lines (text) |
 | CQ-MELT-02 | PASS | saltable tooltip under the Compat key (text) |
 | CQ-CMP-36 | PASS | trash can screen, contents deleted on close (rerun cli_cmp_r) |
-| CQ-CMP-41 | LOOK | owner shots `test_captures/judgement/qrun_cli_cmp41/` (fog start, warped forest, portal view) |
-| CQ-CMP-33 | LOOK | owner shots `test_captures/judgement/qrun_cli_cmp/CQ-CMP-33_*` |
-| CQ-RPS-14 | LOOK | 98 of 98 checks; owner shots `test_captures/judgement/qrun_pair_rps/CQ-RPS-14_*` |
+| CQ-CMP-41 | PASS | owner shot review 2026-11-29: all good; owner shots `test_captures/judgement/qrun_cli_cmp41/` (fog start, warped forest, portal view) |
+| CQ-CMP-33 | PASS | owner shot review 2026-11-29: all good; owner shots `test_captures/judgement/qrun_cli_cmp/CQ-CMP-33_*` |
+| CQ-RPS-14 | PASS | owner shot review 2026-11-29: all good; 98 of 98 checks; owner shots `test_captures/judgement/qrun_pair_rps/CQ-RPS-14_*` |
 | CQ-CMP-21, -26 | BATCH-FAULT | `/kill PerfEval` made no death in that client (other session's cause hunt); diagnostic client rerun pending |
 | CQ-RPS-15 | BATCH-FAULT | launch lacked the row's `--config extraWidth="x"`; 31 of 32 checks passed; shots `qrun_pair_rps/CQ-RPS-15_*` |
 
@@ -220,3 +220,5 @@ Resumable: `python3 tools/scratch_query/qrun.py drive resume r1128q` (state perf
   3.4E38); CQ-RPS-15 with the row's `--config extraWidth="x"` launch option.
 - r1126q rows not reached (steps 21 to 87, 127 rows; 60 to 87 set aside by the owner for a later fix): listed by
   `qrun.py drive status r1128q`.
+
+- 2026-11-29: owner judged the CQ-CMP-41, CQ-CMP-33 and CQ-RPS-14 shots: all good (PASS). Gate counts now PASS 30, FAIL 2 (fixed, rerun pending), BATCH-FAULT 5, LOOK 0.

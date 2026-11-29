@@ -156,8 +156,7 @@ Left to finish P7 (one short run, about 1 hour; not the r1128q resume):
 2. Server rows on the Compat 1b3c60f03 jar: SQ-SLT-03, SQ-MELT-11, -17, -18, -20, SQ-RDB-02, SQ-RFX-28.
 3. Client rows: CQ-CMP-21, -26 diagnostic client (reads in scratch_run_2026-11-28.md 8.2), CQ-RPS-15 with
    `--config extraWidth="x"`.
-4. Owner: judge the shots of CQ-CMP-41 (`test_captures/judgement/qrun_cli_cmp41/`), CQ-CMP-33
-   (`qrun_cli_cmp/CQ-CMP-33_*`), CQ-RPS-14 (`qrun_pair_rps/CQ-RPS-14_*`).
+4. Done 2026-11-29: owner judged the CQ-CMP-41, CQ-CMP-33, CQ-RPS-14 shots all good (PASS).
 A product FAIL sends that jar back to P6 (rebuild clean, new sha1, its tag moves) and goes to the owner as hold or ship.
 
 P8 (after P7 is clean): agent moves the tags locally (annotated, as the earlier Common tags: `git tag -f -a
