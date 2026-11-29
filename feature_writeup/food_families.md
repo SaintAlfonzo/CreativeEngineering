@@ -4,11 +4,13 @@ Test prefix **FF-** · Last updated **2026-11-02** · Overall status **Produce f
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=f07ff2344d77 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 91 open TODO rows (Planned 12, Pinned 4, In Progress 34, Testing 41), 6 Complete.
+<!-- generated:status_index begin open_work sha1=7200b9d26d6a -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 91 open TODO rows (Planned 14, Pinned 4, In Progress 32, Testing 41), 6 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
+| `baking/baked-goods #7` | Planned | S C P T | Sourdough chain |
+| `baking/baked-goods #8` | Planned | S P | Yeast |
 | `baking/baked-goods #12` | Planned | S C P | Durian and pineapple pie rework |
 | `baking/baked-goods #13` | Planned | S C P | Cherry pie |
 | `baking/baked-goods #14` | Planned | S C P | Unobtainable pie slices |
@@ -29,8 +31,6 @@ Test prefix **FF-** · Last updated **2026-11-02** · Overall status **Produce f
 | `baking/baked-goods #4` | In Progress | S P | Pie sequenced assembly and chorus pie |
 | `baking/baked-goods #5` | In Progress | S C P T | Cakes |
 | `baking/baked-goods #6` | In Progress | S C P | Waffle recipes and tart variants |
-| `baking/baked-goods #7` | In Progress | S C P T | Sourdough chain |
-| `baking/baked-goods #8` | In Progress | S P | Yeast |
 | `baking/baked-goods #10` | In Progress | S C P | Bread block |
 | `baking/baked-goods #17` | In Progress | S C P | Dough unification |
 | `baking/baked-goods #20` | In Progress | S C P | Pizza food type |
@@ -50,7 +50,7 @@ Test prefix **FF-** · Last updated **2026-11-02** · Overall status **Produce f
 | `dishes/meals #29` | In Progress | S C P | Fermented veg in uncooked crafts |
 | `dishes/pickles-and-ferments #2` | In Progress | S C P | Pickle recipes take real pickles only |
 | `food/drinks #2` | In Progress | S C P | Tea cleanup |
-| `food/drinks #7` | In Progress | S C P T | Kettle with 6 ingredient slots; drinks move to the Kettle |
+| `food/drinks #7` | In Progress | S C P T | Kettle recipes for the remaining drinks (Creamy Corn Drink, Cloud Latte) |
 | `food/placeable #3` | In Progress | S C P | Drinks placeable |
 | `food/seasoning #1` | In Progress | S P T | Salt system expansion |
 | `food/seasoning #5` | In Progress | S P T | Sugar as a seasoning |

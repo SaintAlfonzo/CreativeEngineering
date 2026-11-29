@@ -1,11 +1,11 @@
 # Flesh That Hates in the Visceral Heap: integration plan (2026-11-25)
 
-<!-- generated:status_index begin open_work sha1=cc9ebdeebae0 -->
+<!-- generated:status_index begin open_work sha1=4e34880b952d -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 6, Pinned 1), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `mod-integration #30` | Planned | S C P | Flesh That Hates (1.0.1) in the Visceral Heap: flesh mobs only (no FTH blocks), incubator lifeforce system; Biomancy 2 (2.3.2.0) blocks and mobs |
+| `mod-integration #30` | Planned | S C P | Biomancy 2 (2.3.2.0) blocks and mobs in the Visceral Heap |
 | `mod-integration #38` | Planned | S C | Flesh That Hates P1: leave out every FTH block, the Bulwark, the Spawner, both effects, the potion and the Flesh Detector; no griefing, no /fill, no evolution, no incubator growth; flesh names without SCP; upstream bug fixes |
 | `mod-integration #39` | Planned | S C | Flesh That Hates P2: flesh mob type, Smite against it, fire and lava x3, mobs avoid fire and lava; flesh mob loot tables with the drop review, Elastic Tendon from flesh mobs instead of the Murmur; Entrails (Architects Palette) as a Visceral Heap block with Porous Flesh's properties, veins, globs and recipes |
 | `mod-integration #40` | Planned | S C | Flesh That Hates P3: conversions in the Visceral Heap (standing on flesh: pillagers, villagers, witches; killed by flesh mobs: humanoids, animals by size, players beside their corpse) with the red cloud and falling chunks |

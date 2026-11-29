@@ -11,16 +11,16 @@ asks for it by name. Upstream bugs are fixed.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=8500028d8e07 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 19 open TODO rows (Planned 2, Pinned 2, In Progress 1, Testing 14), 0 Complete.
+<!-- generated:status_index begin open_work sha1=e74161d728ae -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 19 open TODO rows (Planned 3, Pinned 2, Testing 14), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
+| `food/seasoning #12` | Planned | S P | Villager trades for the remaining flavors |
 | `food/seasoning #20` | Planned | C | Own seasoned icons for the Barbeque's Delight seasonings and `grilled` |
 | `food/types-and-tuning #19` | Planned | S P | Barbeque's Delight skewers: food and saturation investigation |
 | `food/placeable #5` | Pinned | C P | Barbeque's Delight placeables: model recolor review |
 | `food/seasoning #17` | Pinned | S P | Crafting recipe for each Barbeque's Delight seasoning |
-| `food/seasoning #12` | In Progress | S P | Seasoning sources and villager trades |
 | `dishes/meals #46` | Testing | SQ-FF-30 | Skewer fold: the pack's skewers join the Barbeque's Delight system |
 | `dishes/meals #47` | Testing | S+ P | Kebab Wrap on a tortilla |
 | `dishes/meals #48` | Testing | S C P | Integrate Kebab Sandwich (Bibimbap dropped) |
