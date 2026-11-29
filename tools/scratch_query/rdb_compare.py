@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """SQ-RDB-02: compares one namespace between two kubejs/exported dump trees (before and after a change).
-    rdb_compare.py BASE_DIR NOW_DIR [NAMESPACE=rusticdelight]
+    rdb_compare.py BASE_DIR NOW_DIR [NAMESPACE=rusticdelight] [--all]
 Recipes: ids in recipes/all.csv starting with NS:. Tags: item and block tags whose key or members name NS (members
 compared per tag). Loot: loot_tables/NS.json keys with a content hash. Items: items_by_mod/NS.json ids. Prints one "[rdb] KIND base=N now=M
-SAME|DIFF" line per kind plus up to 15 differing entries; exit 1 when anything differs. Scratch-run helper (r1113)."""
+SAME|DIFF" line per kind plus up to 15 differing entries per side (every one with --all); exit 1 when anything differs. Scratch-run helper (r1113)."""
 import csv, hashlib, json, os, sys
 
-base, now = sys.argv[1], sys.argv[2]
-ns = sys.argv[3] if len(sys.argv) > 3 else "rusticdelight"
+show_all = "--all" in sys.argv
+args = [a for a in sys.argv[1:] if a != "--all"]
+base, now = args[0], args[1]
+ns = args[2] if len(args) > 2 else "rusticdelight"
+limit = None if show_all else 15
 diff = False
 
 
@@ -17,9 +20,9 @@ def report(kind, a, b):
 	diff |= not same
 	print(f"[rdb] {kind} base={len(a)} now={len(b)} {'SAME' if same else 'DIFF'}")
 	if not same:
-		for x in sorted(a - b)[:15]:
+		for x in sorted(a - b)[:limit]:
 			print(f"[rdb]   only base: {x}")
-		for x in sorted(b - a)[:15]:
+		for x in sorted(b - a)[:limit]:
 			print(f"[rdb]   only now: {x}")
 
 

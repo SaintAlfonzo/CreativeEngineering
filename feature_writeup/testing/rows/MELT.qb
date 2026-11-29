@@ -914,6 +914,7 @@ look glacier {MG2} ms minus stone {MS2} ms under 0.5; JFR glacier window: no `Fo
 @fails torch melts packed ice: findSource fire radius for the slow tier not 0; blue ice at 2 melts: lava_only tag empty (boot line) or reach not 1; nothing melts at all: the slow blocks do not random tick, so only the lava's or magma's own tick finds them (lava must random tick: check `sources scan on their own tick` count)
 @reviewed 2026-11-28
 # written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; end state read once after 6000 ticks at randomTickSpeed 1000 (slow chance 0.05 per tier per melt tick, packed ice beside lava steps in about 100 s: melting.md 1)
+# r1128g fix 2026-11-28: each cryosol cell sits in a 3x3 stone ring (grass spreads to dirt within 1 block, so lava light let the grass layer creep onto the melted cell and hide the dirt); SQ-MELT-18 and -20 moved to their own cells (z 2236 to 2284), so this row keeps z 2200 and 2212 to itself
 > forceload add 2192 2192 2300 2230
 > gamerule doFireTick false
 > gamerule doMobSpawning false
@@ -939,6 +940,7 @@ pace 0.2
 > setblock 2224 -61 2200 minecraft:packed_ice
 > setblock 2224 -60 2200 minecraft:glass
 > setblock 2225 -61 2200 minecraft:torch
+> fill 2235 -61 2199 2237 -61 2201 minecraft:stone
 > setblock 2236 -61 2200 immersive_weathering:cryosol
 > setblock 2236 -60 2200 minecraft:glass
 > setblock 2237 -61 2200 minecraft:stone
@@ -946,10 +948,12 @@ pace 0.2
 > setblock 2238 -61 2199 minecraft:glass
 > setblock 2238 -61 2201 minecraft:glass
 > setblock 2239 -61 2200 minecraft:glass
+> fill 2247 -61 2199 2249 -61 2201 minecraft:stone
 > setblock 2248 -61 2200 immersive_weathering:cryosol
 > setblock 2248 -60 2200 minecraft:glass
 > setblock 2249 -61 2200 minecraft:stone
 > setblock 2250 -61 2200 minecraft:magma_block
+> fill 2259 -61 2199 2261 -61 2201 minecraft:stone
 > setblock 2260 -61 2200 immersive_weathering:cryosol
 > setblock 2260 -60 2200 minecraft:glass
 > setblock 2261 -61 2200 minecraft:torch
@@ -988,6 +992,7 @@ pace 0.2
 > setblock 2248 -61 2212 minecraft:packed_ice
 > setblock 2248 -60 2212 minecraft:glass
 > setblock 2249 -61 2212 salt:salt_block
+> fill 2259 -61 2211 2261 -61 2213 minecraft:stone
 > setblock 2260 -61 2212 immersive_weathering:cryosol
 > setblock 2260 -60 2212 minecraft:glass
 > setblock 2261 -61 2212 salt:salt_block
@@ -1329,7 +1334,8 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @fails a block unchanged: it does not random tick and no source tick found it (frost and icicle: check `isRandomlyTicking`; add to `extraRandomTickBlocks`); thin ice -> air in the Overworld: water rule in `productOf`
 @reviewed 2026-11-28
 # written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; thin ice sits on a water block, the Nether control has no source
-> forceload add 2192 2192 2300 2230
+# r1128g fix 2026-11-28: own cells at z 2236 and 2248 (was 2200 and 2212, shared with SQ-MELT-11 and -20); the icicle hangs in the air layer (stone -59, icicle -60, torch -60): at -61 it sat in the grass layer under stone with block light 0, and a torch melts only where its block light reaches
+> forceload add 2192 2228 2300 2256
 > gamerule doFireTick false
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
@@ -1337,45 +1343,45 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > weather clear 1000000
 > gamerule randomTickSpeed 3
 sleep 3
-> execute unless entity m18 run pbot spawn m18 2230 -60 2206 minecraft:overworld survival
+> execute unless entity m18 run pbot spawn m18 2230 -60 2242 minecraft:overworld survival
 sleep 3
 pace 0.2
-> setblock 2200 -61 2200 immersive_weathering:frosty_glass
-> setblock 2202 -61 2200 minecraft:torch
-> setblock 2211 -61 2200 minecraft:glass
-> setblock 2213 -61 2200 minecraft:glass
-> setblock 2212 -61 2200 immersive_weathering:frosty_glass_pane
-> setblock 2212 -61 2202 minecraft:torch
-> setblock 2224 -62 2200 minecraft:grass_block
-> setblock 2224 -61 2200 immersive_weathering:frosty_grass
-> setblock 2226 -61 2200 minecraft:torch
-> setblock 2236 -62 2200 minecraft:grass_block
-> setblock 2236 -61 2200 immersive_weathering:frosty_fern
-> setblock 2238 -61 2200 minecraft:torch
-> setblock 2200 -61 2211 minecraft:stone
-> setblock 2200 -61 2212 immersive_weathering:frost[north=true]
-> setblock 2202 -61 2212 minecraft:torch
-> setblock 2212 -62 2212 minecraft:water
-> setblock 2212 -61 2212 immersive_weathering:thin_ice
-> setblock 2214 -61 2212 minecraft:torch
-> setblock 2224 -60 2212 minecraft:stone
-> setblock 2224 -61 2212 immersive_weathering:icicle[thickness=tip,vertical_direction=down]
-> setblock 2226 -61 2212 minecraft:torch
+> setblock 2200 -61 2236 immersive_weathering:frosty_glass
+> setblock 2202 -61 2236 minecraft:torch
+> setblock 2211 -61 2236 minecraft:glass
+> setblock 2213 -61 2236 minecraft:glass
+> setblock 2212 -61 2236 immersive_weathering:frosty_glass_pane
+> setblock 2212 -61 2238 minecraft:torch
+> setblock 2224 -62 2236 minecraft:grass_block
+> setblock 2224 -61 2236 immersive_weathering:frosty_grass
+> setblock 2226 -61 2236 minecraft:torch
+> setblock 2236 -62 2236 minecraft:grass_block
+> setblock 2236 -61 2236 immersive_weathering:frosty_fern
+> setblock 2238 -61 2236 minecraft:torch
+> setblock 2200 -61 2247 minecraft:stone
+> setblock 2200 -61 2248 immersive_weathering:frost[north=true]
+> setblock 2202 -61 2248 minecraft:torch
+> setblock 2212 -62 2248 minecraft:water
+> setblock 2212 -61 2248 immersive_weathering:thin_ice
+> setblock 2214 -61 2248 minecraft:torch
+> setblock 2224 -59 2248 minecraft:stone
+> setblock 2224 -60 2248 immersive_weathering:icicle[thickness=tip,vertical_direction=down]
+> setblock 2226 -60 2248 minecraft:torch
 pace 2
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
 # rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL was a missed random tick (tickwarp at randomTickSpeed 1000 did not reach the target), so the melt step is `cdevtest randomtick` on the cell box (no player needed, N random ticks per block)
-> cdevtest randomtick 2192 -62 2199 2300 -60 2213 2000
+> cdevtest randomtick 2192 -62 2235 2300 -59 2249 2000
 waitlog \[cdevtest\] verb=randomtick .*done=1 180
 # r1128g judge: slow-tier ice and the icicle have no random tick; the source only schedules their melt tick (100 ticks apart, 5% for the slow tier), and cdevtest randomtick advances no game time, so the 2026-11-28 rewrite never reached them (tickwarp did on 2026-11-26): run game ticks too
 > cdevtest tickwarp 6000
 waitlog verb=tickwarp end=done 600
-> execute if block 2200 -61 2200 minecraft:glass run say SQ-MELT-18-glass
-> execute if block 2212 -61 2200 minecraft:glass_pane[east=true,west=true] run say SQ-MELT-18-pane
-> execute if block 2224 -61 2200 minecraft:grass run say SQ-MELT-18-grass
-> execute if block 2236 -61 2200 minecraft:fern run say SQ-MELT-18-fern
-> execute if block 2200 -61 2212 minecraft:air run say SQ-MELT-18-frost
-> execute if block 2212 -61 2212 minecraft:water[level=0] run say SQ-MELT-18-thin_ice
-> execute if block 2224 -61 2212 minecraft:air run say SQ-MELT-18-icicle
+> execute if block 2200 -61 2236 minecraft:glass run say SQ-MELT-18-glass
+> execute if block 2212 -61 2236 minecraft:glass_pane[east=true,west=true] run say SQ-MELT-18-pane
+> execute if block 2224 -61 2236 minecraft:grass run say SQ-MELT-18-grass
+> execute if block 2236 -61 2236 minecraft:fern run say SQ-MELT-18-fern
+> execute if block 2200 -61 2248 minecraft:air run say SQ-MELT-18-frost
+> execute if block 2212 -61 2248 minecraft:water[level=0] run say SQ-MELT-18-thin_ice
+> execute if block 2224 -60 2248 minecraft:air run say SQ-MELT-18-icicle
 > execute in minecraft:the_nether run forceload add 0 0 31 31
 > execute in minecraft:the_nether run fill 0 128 0 31 128 31 minecraft:stone
 > execute in minecraft:the_nether run fill 0 129 0 31 133 31 minecraft:air
@@ -1525,7 +1531,8 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @fails shaped blocks -> ice: they matched a `slowSteps` row; nothing changes: the `*packed_ice*` glob missed (`[melting] tags` slow count should be 11 with IW and AP)
 @reviewed 2026-11-28
 # written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; dispenser items are salt dust (the standard salt)
-> forceload add 2192 2192 2300 2230
+# r1128g fix 2026-11-28: own cells at z 2272 and 2284 (was 2200 and 2212, shared with SQ-MELT-11 and -18 in one world, so later rows overwrote the evidence); forceload and randomtick box follow
+> forceload add 2192 2264 2300 2292
 > gamerule doFireTick false
 > gamerule doMobSpawning false
 > gamerule doDaylightCycle false
@@ -1533,81 +1540,81 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 > weather clear 1000000
 > gamerule randomTickSpeed 3
 sleep 3
-> execute unless entity m20 run pbot spawn m20 2230 -60 2206 minecraft:overworld survival
+> execute unless entity m20 run pbot spawn m20 2230 -60 2278 minecraft:overworld survival
 sleep 3
 pace 0.2
-> setblock 2200 -61 2200 architects_palette:polished_packed_ice
-> setblock 2201 -61 2200 minecraft:stone
-> setblock 2202 -61 2200 minecraft:lava
-> setblock 2202 -61 2199 minecraft:glass
-> setblock 2202 -61 2201 minecraft:glass
-> setblock 2203 -61 2200 minecraft:glass
-> setblock 2212 -61 2200 architects_palette:chiseled_packed_ice
-> setblock 2213 -61 2200 minecraft:stone
-> setblock 2214 -61 2200 minecraft:lava
-> setblock 2214 -61 2199 minecraft:glass
-> setblock 2214 -61 2201 minecraft:glass
-> setblock 2215 -61 2200 minecraft:glass
-> setblock 2224 -61 2200 architects_palette:packed_ice_pillar[axis=x]
-> setblock 2225 -61 2200 minecraft:stone
-> setblock 2226 -61 2200 minecraft:lava
-> setblock 2226 -61 2199 minecraft:glass
-> setblock 2226 -61 2201 minecraft:glass
-> setblock 2227 -61 2200 minecraft:glass
-> setblock 2236 -61 2200 architects_palette:polished_packed_ice_slab
-> setblock 2237 -61 2200 minecraft:stone
-> setblock 2238 -61 2200 minecraft:lava
-> setblock 2238 -61 2199 minecraft:glass
-> setblock 2238 -61 2201 minecraft:glass
-> setblock 2239 -61 2200 minecraft:glass
-> setblock 2248 -61 2200 architects_palette:polished_packed_ice_stairs
-> setblock 2249 -61 2200 minecraft:stone
-> setblock 2250 -61 2200 minecraft:lava
-> setblock 2250 -61 2199 minecraft:glass
-> setblock 2250 -61 2201 minecraft:glass
-> setblock 2251 -61 2200 minecraft:glass
-> setblock 2260 -61 2200 architects_palette:polished_packed_ice_wall
-> setblock 2261 -61 2200 minecraft:stone
-> setblock 2262 -61 2200 minecraft:lava
-> setblock 2262 -61 2199 minecraft:glass
-> setblock 2262 -61 2201 minecraft:glass
-> setblock 2263 -61 2200 minecraft:glass
-> setblock 2272 -61 2200 architects_palette:polished_packed_ice_vertical_slab
-> setblock 2273 -61 2200 minecraft:stone
-> setblock 2274 -61 2200 minecraft:lava
-> setblock 2274 -61 2199 minecraft:glass
-> setblock 2274 -61 2201 minecraft:glass
-> setblock 2275 -61 2200 minecraft:glass
-> setblock 2200 -61 2212 architects_palette:polished_packed_ice
-> setblock 2201 -61 2212 minecraft:torch
-> setblock 2212 -61 2212 minecraft:dispenser[facing=east]{Items:[{Slot:0b,id:"vintagedelight:salt_dust",Count:4b}]}
-> setblock 2213 -61 2212 architects_palette:polished_packed_ice
-> setblock 2224 -61 2212 minecraft:dispenser[facing=east]{Items:[{Slot:0b,id:"vintagedelight:salt_dust",Count:4b}]}
-> setblock 2225 -61 2212 architects_palette:polished_packed_ice_slab
+> setblock 2200 -61 2272 architects_palette:polished_packed_ice
+> setblock 2201 -61 2272 minecraft:stone
+> setblock 2202 -61 2272 minecraft:lava
+> setblock 2202 -61 2271 minecraft:glass
+> setblock 2202 -61 2273 minecraft:glass
+> setblock 2203 -61 2272 minecraft:glass
+> setblock 2212 -61 2272 architects_palette:chiseled_packed_ice
+> setblock 2213 -61 2272 minecraft:stone
+> setblock 2214 -61 2272 minecraft:lava
+> setblock 2214 -61 2271 minecraft:glass
+> setblock 2214 -61 2273 minecraft:glass
+> setblock 2215 -61 2272 minecraft:glass
+> setblock 2224 -61 2272 architects_palette:packed_ice_pillar[axis=x]
+> setblock 2225 -61 2272 minecraft:stone
+> setblock 2226 -61 2272 minecraft:lava
+> setblock 2226 -61 2271 minecraft:glass
+> setblock 2226 -61 2273 minecraft:glass
+> setblock 2227 -61 2272 minecraft:glass
+> setblock 2236 -61 2272 architects_palette:polished_packed_ice_slab
+> setblock 2237 -61 2272 minecraft:stone
+> setblock 2238 -61 2272 minecraft:lava
+> setblock 2238 -61 2271 minecraft:glass
+> setblock 2238 -61 2273 minecraft:glass
+> setblock 2239 -61 2272 minecraft:glass
+> setblock 2248 -61 2272 architects_palette:polished_packed_ice_stairs
+> setblock 2249 -61 2272 minecraft:stone
+> setblock 2250 -61 2272 minecraft:lava
+> setblock 2250 -61 2271 minecraft:glass
+> setblock 2250 -61 2273 minecraft:glass
+> setblock 2251 -61 2272 minecraft:glass
+> setblock 2260 -61 2272 architects_palette:polished_packed_ice_wall
+> setblock 2261 -61 2272 minecraft:stone
+> setblock 2262 -61 2272 minecraft:lava
+> setblock 2262 -61 2271 minecraft:glass
+> setblock 2262 -61 2273 minecraft:glass
+> setblock 2263 -61 2272 minecraft:glass
+> setblock 2272 -61 2272 architects_palette:polished_packed_ice_vertical_slab
+> setblock 2273 -61 2272 minecraft:stone
+> setblock 2274 -61 2272 minecraft:lava
+> setblock 2274 -61 2271 minecraft:glass
+> setblock 2274 -61 2273 minecraft:glass
+> setblock 2275 -61 2272 minecraft:glass
+> setblock 2200 -61 2284 architects_palette:polished_packed_ice
+> setblock 2201 -61 2284 minecraft:torch
+> setblock 2212 -61 2284 minecraft:dispenser[facing=east]{Items:[{Slot:0b,id:"vintagedelight:salt_dust",Count:4b}]}
+> setblock 2213 -61 2284 architects_palette:polished_packed_ice
+> setblock 2224 -61 2284 minecraft:dispenser[facing=east]{Items:[{Slot:0b,id:"vintagedelight:salt_dust",Count:4b}]}
+> setblock 2225 -61 2284 architects_palette:polished_packed_ice_slab
 pace 2
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
-> setblock 2212 -60 2212 minecraft:redstone_block
-> setblock 2224 -60 2212 minecraft:redstone_block
+> setblock 2212 -60 2284 minecraft:redstone_block
+> setblock 2224 -60 2284 minecraft:redstone_block
 sleep 3
-> execute if block 2213 -61 2212 minecraft:ice run say SQ-MELT-20-dispenser_full_ice
-> execute if block 2225 -61 2212 minecraft:air run say SQ-MELT-20-dispenser_slab_air
+> execute if block 2213 -61 2284 minecraft:ice run say SQ-MELT-20-dispenser_full_ice
+> execute if block 2225 -61 2284 minecraft:air run say SQ-MELT-20-dispenser_slab_air
 # rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL was a missed random tick (tickwarp at randomTickSpeed 1000 did not reach the target), so the melt step is `cdevtest randomtick` on the cell box (no player needed, N random ticks per block)
-> cdevtest randomtick 2192 -62 2199 2300 -60 2213 3000
+> cdevtest randomtick 2192 -62 2271 2300 -60 2285 3000
 waitlog \[cdevtest\] verb=randomtick .*done=1 180
 # r1128g judge: slow-tier ice and the icicle have no random tick; the source only schedules their melt tick (100 ticks apart, 5% for the slow tier), and cdevtest randomtick advances no game time, so the 2026-11-28 rewrite never reached them (tickwarp did on 2026-11-26): run game ticks too
 > cdevtest tickwarp 6000
 waitlog verb=tickwarp end=done 600
-> execute if block 2200 -61 2200 minecraft:ice run say SQ-MELT-20-polished
-> execute if block 2200 -61 2200 minecraft:water run say SQ-MELT-20-polished
-> execute if block 2212 -61 2200 minecraft:ice run say SQ-MELT-20-chiseled
-> execute if block 2212 -61 2200 minecraft:water run say SQ-MELT-20-chiseled
-> execute if block 2224 -61 2200 minecraft:ice run say SQ-MELT-20-pillar
-> execute if block 2224 -61 2200 minecraft:water run say SQ-MELT-20-pillar
-> execute if block 2236 -61 2200 minecraft:air run say SQ-MELT-20-slab
-> execute if block 2248 -61 2200 minecraft:air run say SQ-MELT-20-stairs
-> execute if block 2260 -61 2200 minecraft:air run say SQ-MELT-20-wall
-> execute if block 2272 -61 2200 minecraft:air run say SQ-MELT-20-vslab
-> execute if block 2200 -61 2212 architects_palette:polished_packed_ice run say SQ-MELT-20-torch_unchanged
+> execute if block 2200 -61 2272 minecraft:ice run say SQ-MELT-20-polished
+> execute if block 2200 -61 2272 minecraft:water run say SQ-MELT-20-polished
+> execute if block 2212 -61 2272 minecraft:ice run say SQ-MELT-20-chiseled
+> execute if block 2212 -61 2272 minecraft:water run say SQ-MELT-20-chiseled
+> execute if block 2224 -61 2272 minecraft:ice run say SQ-MELT-20-pillar
+> execute if block 2224 -61 2272 minecraft:water run say SQ-MELT-20-pillar
+> execute if block 2236 -61 2272 minecraft:air run say SQ-MELT-20-slab
+> execute if block 2248 -61 2272 minecraft:air run say SQ-MELT-20-stairs
+> execute if block 2260 -61 2272 minecraft:air run say SQ-MELT-20-wall
+> execute if block 2272 -61 2272 minecraft:air run say SQ-MELT-20-vslab
+> execute if block 2200 -61 2284 architects_palette:polished_packed_ice run say SQ-MELT-20-torch_unchanged
 expect SQ-MELT-20-dispenser_full_ice$
 expect SQ-MELT-20-dispenser_slab_air$
 expect SQ-MELT-20-polished$
