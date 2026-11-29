@@ -188,9 +188,12 @@ public final class MetaStructure extends Structure {
 	 * 'punch' (overlap structure parts): an AE2 meteorite in the part strikes through what it lands on instead of
 	 * carving a crater: its crater type becomes NONE (the ocean meteorite: the sphere replaces the blocks it overlaps)
 	 * and a {@link MetaPunchPiece} column clears a shaft from the sphere up through the structures placed before.
+	 * 'dry' (structure parts): a copy stands only where the earth fill can carry it, at its box's center and corners
+	 * no water deeper than {@link #DRY_WATER} and no drop over {@link #DRY_GAP} from its base to the ground (the
+	 * SQ-SPF-70 limits; plan_scratch_fixes_r1126q.md B4). Off for water and sky parts (rafts, wrecks, clouds).
 	 */
 	record Part(Optional<List<String>> structures, Optional<List<String>> features, Range count, float chance, Range distance,
-			int spacing, int margin, int tries, int waterDepth, int radius, boolean overlap, int cluster, boolean punch) {
+			int spacing, int margin, int tries, int waterDepth, int radius, boolean overlap, int cluster, boolean punch, boolean dry) {
 		static final Codec<Part> CODEC = RecordCodecBuilder.<Part>create(i -> i.group(
 				strict(ENTRIES, "structures").forGetter(Part::structures),
 				strict(ENTRIES, "features").forGetter(Part::features),
@@ -204,7 +207,8 @@ public final class MetaStructure extends Structure {
 				strict(Codec.intRange(0, 16), "radius", 6).forGetter(Part::radius),
 				strict(Codec.BOOL, "overlap", false).forGetter(Part::overlap),
 				strict(Codec.intRange(0, REACH * 16), "cluster", 0).forGetter(Part::cluster),
-				strict(Codec.BOOL, "punch", false).forGetter(Part::punch)
+				strict(Codec.BOOL, "punch", false).forGetter(Part::punch),
+				strict(Codec.BOOL, "dry", false).forGetter(Part::dry)
 		).apply(i, Part::new)).flatXmap(Part::validate, DataResult::success);
 
 		DataResult<Part> validate() {
@@ -212,6 +216,7 @@ public final class MetaStructure extends Structure {
 			if (distance.max > REACH * 16) return DataResult.error("distance " + distance.max + " is past the reach of a structure start (" + REACH * 16 + ")");
 			if (cluster > 0 && features.isPresent()) return DataResult.error("\"cluster\" is for structure parts");
 			if (punch && (features.isPresent() || !overlap)) return DataResult.error("\"punch\" is for structure parts with \"overlap\"");
+			if (dry && features.isPresent()) return DataResult.error("\"dry\" is for structure parts");
 			return DataResult.success(this);
 		}
 
@@ -389,6 +394,7 @@ public final class MetaStructure extends Structure {
 				if (p == null) continue;
 				int[] c = {(p.box().minX() + p.box().maxX()) / 2, (p.box().minZ() + p.box().maxZ()) / 2};
 				if (!layout.inReach(p) || (!part.overlap() && layout.collides(p, part.margin())) || tooClose(centres, c[0], c[1], part.spacing())) continue;
+				if (part.dry() && !dryGround(p, ctx)) continue;
 				if (part.punch()) p = punch(p, layout, ctx, log);
 				layout.add(p);
 				centres.add(c);
@@ -398,6 +404,23 @@ public final class MetaStructure extends Structure {
 			}
 		}
 		return placed;
+	}
+
+	/** Dry part limits: water depth and the drop from a part's base to the ground, as the earth fill carries them. */
+	static final int DRY_WATER = 2, DRY_GAP = 6;
+
+	/** The part's box center and four corners: no water deeper than DRY_WATER, no drop from its base over DRY_GAP. */
+	private static boolean dryGround(Placed p, GenerationContext ctx) {
+		ChunkGenerator gen = ctx.chunkGenerator();
+		int base = p.box().minY();
+		int[][] at = {{(p.box().minX() + p.box().maxX()) / 2, (p.box().minZ() + p.box().maxZ()) / 2},
+				{p.box().minX(), p.box().minZ()}, {p.box().minX(), p.box().maxZ()}, {p.box().maxX(), p.box().minZ()}, {p.box().maxX(), p.box().maxZ()}};
+		for (int[] xz : at) {
+			int surface = gen.getBaseHeight(xz[0], xz[1], Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState());
+			int floor = gen.getBaseHeight(xz[0], xz[1], Heightmap.Types.OCEAN_FLOOR_WG, ctx.heightAccessor(), ctx.randomState());
+			if (surface - floor > DRY_WATER || base - floor > DRY_GAP) return false;
+		}
+		return true;
 	}
 
 	/** Feature spots: a random point in the distance ring, clear of every placed structure, over deep enough water. */

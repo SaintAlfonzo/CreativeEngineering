@@ -218,6 +218,7 @@ final class FarmersTranslator {
 				be.remove("components");
 				be.remove("bees");   // beehive occupants: 1.21 layout
 				fixItems(be);
+				fixPool(be);
 			}
 		}
 		ListTag entities = root.getList("entities", Tag.TAG_COMPOUND);
@@ -270,6 +271,24 @@ final class FarmersTranslator {
 		NbtIo.writeCompressed(root, bytes);
 		return bytes.toByteArray();
 	}
+
+	/**
+	 * Upstream's cook house templates name their own pools without the namespace on some jigsaw blocks
+	 * ({@code minecraft:cook_end_1_pool}, {@code minecraft:cook_additions_N_pool}), so those connectors never expand
+	 * ("Empty or non-existent pool"). Every cook pool is the donor's: point them at {@code farmers_structures:}
+	 * (largecontent/mod-additions #30, plan_scratch_fixes_r1126q.md B9). {@code angler_additions_3_pool} is not in the
+	 * donor at all and stays as it is.
+	 */
+	private void fixPool(CompoundTag be) {
+		if (!be.contains("pool", Tag.TAG_STRING)) return;
+		String pool = be.getString("pool");
+		if (COOK_POOL.matcher(pool).matches()) {
+			be.putString("pool", "farmers_structures:" + pool.substring("minecraft:".length()));
+			count("cook pools namespaced");
+		}
+	}
+
+	private static final java.util.regex.Pattern COOK_POOL = java.util.regex.Pattern.compile("minecraft:cook_[a-z0-9_]*_pool");
 
 	// ---------------------------------------------------------------- blocks
 

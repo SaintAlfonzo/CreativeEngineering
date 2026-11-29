@@ -33,8 +33,10 @@
 	const SIDE = [[0.25, 0.5], [0.75, 0.5], [0.5, 0.3], [0.5, 0.7]]
 	const HOLDERS = [
 		{ id: 'minecraft:flower_pot', kind: 'pot', face: 'up', pts: TOP },
-		{ id: 'framedblocks:framed_flower_pot', kind: 'pot', face: 'up', pts: TOP },
-		{ id: 'supplementaries:hanging_flower_pot', kind: 'pot', face: 'north', pts: SIDE, ceiling: true },
+		// plant only: a full block clicked on an unframed pot becomes its camo (framing, not potting; r1126q B7)
+		{ id: 'framedblocks:framed_flower_pot', kind: 'pot', face: 'up', pts: TOP, plantOnly: true },
+		// held: placed by setBlock its block entity holds no pot and refuses every plant; a real one holds the empty pot
+		{ id: 'supplementaries:hanging_flower_pot', kind: 'pot', face: 'north', pts: SIDE, ceiling: true, held: 'minecraft:flower_pot' },
 		{ id: 'supplementaries:flower_box[facing=north,floor=true]', kind: 'pot', face: 'up', pts: [[0.17, 0.5], [0.5, 0.5], [0.83, 0.5], [0.5, 0.2]] },
 		{ id: 'beautify:hanging_pot', kind: 'pot', face: 'up', pts: TOP },
 		{ id: 'another_furniture:oak_planter_box[facing=north]', kind: 'pot', face: 'up', pts: TOP },
@@ -62,9 +64,10 @@
 	function air(level, p) { level.setBlockAndUpdate(p, $PTBlocks.AIR.defaultBlockState()) }
 	// block state + block entity NBT; the block above only for soil holders (a refused plant can place itself on a
 	// pot's top, which is not the pot taking it)
-	function sig(level, p, withAbove) {
+	function sig(level, p, withAbove, plantOnly) {
 		let st = String(level.getBlockState(p))
 		let be = level.getBlockEntity(p)
+		if (plantOnly && be != null && be.getFlowerBlock) return 'flower ' + String(be.getFlowerBlock())
 		let nbt = ''
 		if (be != null) { try { nbt = String(be.saveWithoutMetadata()) } catch (e) { nbt = 'nbt?' } }
 		return st + (nbt ? ' ' + nbt : '') + (withAbove ? ' | above ' + String(level.getBlockState(p.above())) : '')
@@ -121,15 +124,16 @@
 		setSpec(level, at, H.id)
 		let res = { n: 0, first: null, drops: [], survive: null, placedAbove: null, err: null, clicks: [] }
 		if (key($PTReg.BLOCKS, level.getBlockState(at).getBlock()) != baseId(H.id)) { res.err = 'holder did not place'; return res }
+		if (H.held) { let hb = level.getBlockEntity(at); if (hb != null && hb.setHeldBlock) hb.setHeldBlock($PTReg.BLOCKS.getValue(new $PTRL(H.held)).defaultBlockState()) }
 		let soil = H.kind == 'soil'
-		let before = sig(level, at, soil), empty = before
+		let before = sig(level, at, soil, H.plantOnly), empty = before
 		let g = global.guardThrowable(() => {
 			for (let k = 0; k < H.pts.length; k++) {
 				p.setItemInHand($PTHand.MAIN_HAND, Item.of(plant.item, 4))
 				let pt = H.pts[k]
 				let hit = new $PTHit(facePoint(at, H.face, pt[0], pt[1]), $PTDir.byName(H.face), at, false)
 				let r = String(p.gameMode.useItemOn(p, level, p.getMainHandItem(), $PTHand.MAIN_HAND, hit))
-				let after = sig(level, at, soil)
+				let after = sig(level, at, soil, H.plantOnly)
 				res.clicks.push(r)
 				if (after != before) { res.n++; if (res.first == null) res.first = after }
 				before = after

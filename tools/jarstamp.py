@@ -36,7 +36,9 @@ def _read(z):
 		pass
 	try:
 		mf = z.read('META-INF/MANIFEST.MF').decode('utf-8', 'replace')
-		m = re.search(r'^Implementation-Version: *(\S*\+\S+)', mf, re.M)
+		# only the CE stamp shape (ce.forge-mod.gradle): <version>+<git sha>[.dirty-<hash6>].<yyMMddHHmm>; third-party
+		# jars put their own '+' versions here (1.19.2+forge, 6.0.1+mc1.19.2) and are not ours (r1126q SQ-PROC-01, -14)
+		m = re.search(r'^Implementation-Version: *(\S+\+[0-9a-f]{7,40}(?:\.dirty-[0-9a-f]{6})?\.\d{10})\s*$', mf, re.M)
 		if m:
 			return {'stamp': m.group(1)}
 	except KeyError:

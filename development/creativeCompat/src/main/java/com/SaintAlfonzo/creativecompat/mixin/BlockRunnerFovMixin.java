@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * {@link PassFov} asks, so BlockRunner's own field of view handler always keeps the value and only
  * {@code PassFovMixin} recomputes it (skipping BlockRunner's and the pass-through modifier, whatever order the two
  * handlers run in). Client only; applies only with BlockRunner (compat/CompatMixinPlugin). {@code require = 0}: a
- * BlockRunner update that renames the method leaves BlockRunner's own behaviour.
+ * BlockRunner update that renames the method leaves BlockRunner's own behavior.
  */
 @Mixin(value = FieldOfViewHelper.class, remap = false)
 public abstract class BlockRunnerFovMixin {

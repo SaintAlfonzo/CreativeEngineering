@@ -58,6 +58,7 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			Map.entry("KubeJSEventHandlerContainerMixin", List.of("kubejs")),
 			Map.entry("KubeJSEventHandlerListenMixin", List.of("kubejs")),
 			Map.entry("KubeJSScriptManagerInvoker", List.of("kubejs")),
+			Map.entry("KubeJSServerScriptsNamespacesMixin", List.of("kubejs")),
 			Map.entry("KubeJSStartupJarScriptsMixin", List.of("kubejs")),
 			Map.entry("KubeJSVirtualDataPackListMixin", List.of("kubejs")),
 			Map.entry("ArmorTrimsLargeItemListsMixin", List.of("armor_trims")),

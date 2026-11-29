@@ -104,7 +104,9 @@ public class RabbitTrapBlockEntity extends BlockEntity {
 		List<Animal> animals = level.getEntitiesOfClass(Animal.class,
 				trapBox.inflate(LURE_RANGE, LURE_HEIGHT, LURE_RANGE), RabbitTrapBlockEntity::canCatch);
 		if (animals.isEmpty()) return;
-		AABB touch = trapBox.inflate(0.25D);
+		// The walk below stops at the next block's center: a 0.4-wide chicken or rabbit stands 0.3 from the trap's side
+		// there (0.2 for an ocelot), so the touch box reaches 0.5 out (r1126q SQ-SHB-08, -09).
+		AABB touch = trapBox.inflate(0.5D);
 		for (Animal animal : animals) {
 			if (animal.getBoundingBox().intersects(touch)) {
 				capture(level, animal);

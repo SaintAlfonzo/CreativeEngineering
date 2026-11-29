@@ -110,7 +110,7 @@ public final class CommonConfig {
 					"Create: Gravity runs its biome lookup and gravity-attribute update for every living entity in",
 					"every dimension on every tick. On: only entities in the dimensions below run it (entities that",
 					"still carry the low-gravity modifier from one run it once more to drop it). Off: the mod's own",
-					"behaviour."
+					"behavior."
 			).define("gravityLimitDimensions", true);
 			gravityDimensions = b.comment(
 					"Dimensions Create: Gravity is allowed to run in. The pack's biome_configs lists only",

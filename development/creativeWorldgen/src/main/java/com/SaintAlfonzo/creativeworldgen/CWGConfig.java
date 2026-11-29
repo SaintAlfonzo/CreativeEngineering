@@ -114,7 +114,7 @@ public final class CWGConfig {
 		}
 	}
 
-	/** Dials for {@code mixin/ForgivingVoidMixin}'s origin-pull behaviour. */
+	/** Dials for {@code mixin/ForgivingVoidMixin}'s origin-pull behavior. */
 	public static final class ForgivingVoid {
 		public final ForgeConfigSpec.BooleanValue enabled;
 		public final ForgeConfigSpec.EnumValue<PullDirection> direction;
@@ -356,7 +356,7 @@ public final class CWGConfig {
 		public final ForgeConfigSpec.BooleanValue sharedTerrainCache;
 
 		private WorldgenSystems(ForgeConfigSpec.Builder b) {
-			b.comment("Switch a system off to see the mods' own behaviour. Off never deletes a config file.").push("systems");
+			b.comment("Switch a system off to see the mods' own behavior. Off never deletes a config file.").push("systems");
 			structureGroups = b.comment(
 					"structure_groups.json + group/* tags (kubejs worldgen/structure_overrides.js). Off: every structure",
 					"set as its mod ships it (debug.structureDensity still applies). Rejoin to apply."

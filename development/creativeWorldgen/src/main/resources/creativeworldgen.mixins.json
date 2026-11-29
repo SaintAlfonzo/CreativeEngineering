@@ -68,6 +68,7 @@
     "MobCapLevelTickMixin",
     "MobCapMixin",
     "MobCapSpawnAreaMixin",
+    "SpawnerDataMiscMixin",
     "NaturalSpawnerBoxHeightMixin",
     "wiseoak.WiseOakTileMixin",
     "wiseoak.TreeLoreManagerMixin",

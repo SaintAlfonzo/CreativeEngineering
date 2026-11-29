@@ -16,7 +16,8 @@ import java.util.concurrent.Executor;
 
 /**
  * Records the data namespaces of every reload's resource manager ({@link DataNamespaces}) before the reload listeners
- * run (m_206861_ = loadResources; KubeJS has already wrapped the manager with its own packs by then).
+ * run (m_206861_ = loadResources; KubeJS has already wrapped the manager with its own packs by then). KubeJS's pre-tag
+ * pass runs earlier still: {@link KubeJSServerScriptsNamespacesMixin} captures for it.
  */
 @Mixin(ReloadableServerResources.class)
 public class ReloadableServerResourcesMixin {

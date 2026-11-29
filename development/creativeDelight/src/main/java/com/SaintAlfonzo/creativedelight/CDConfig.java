@@ -461,7 +461,7 @@ public final class CDConfig {
 					"color has its own bonus chance for one extra. Each color's share of the picked pepper is",
 					"weight / (sum of weights). Per harvest, color X averages",
 					"  weightX / (sum of weights) + bonusChanceX",
-					"Defaults (1:1:1, 0.15 each) give 0.483 of every colour. The mod ships 6:1:1 with no red",
+					"Defaults (1:1:1, 0.15 each) give 0.483 of every color. The mod ships 6:1:1 with no red",
 					"bonus (red about 58% of peppers). A weight of 0 takes the color out of the main roll."
 			).push("bell_peppers");
 
