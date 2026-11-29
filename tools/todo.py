@@ -62,8 +62,11 @@ def check_value(field, value, rows, fams):
 		sys.exit('status must be one of: %s' % ', '.join(tr.STATUS_ORDER))
 	if field == 'priority' and value not in tr.PRIORITIES:
 		sys.exit('priority must be high, normal or low')
-	if field == 'plan' and value and not (tr.FW / value.split()[0]).exists():
-		sys.exit('plan %r: no such file in feature_writeup/' % value)
+	if field == 'plan' and value:
+		# a comma list of plans, each "file.md [section]" (status_index.py reads the same shape)
+		for part in (x.strip() for x in value.split(',') if x.strip()):
+			if not (tr.FW / part.split()[0]).exists():
+				sys.exit('plan %r: no such file in feature_writeup/' % part)
 	if field == 'feature' and value:
 		keys = {f['key'] for f in table_io.read_dicts(tr.FW / 'status' / 'features.csv')}
 		if value not in keys:

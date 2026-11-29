@@ -192,7 +192,7 @@ since the last restart), a WARNING says so.
 | `rabbit_snowy` | rabbit x2 in snowy biomes that have them | 9.3 |
 | `duck_wetlands`, `goose_wetlands` | duck 6 / goose 4 (2-4) in swamps and on beaches, spawning anywhere as on rivers | 9.6 |
 | `duck_ponds`, `goose_ponds` | duck 4 / goose 3 (2-4) in grassy land biomes (not swamp, river, beach, sky); water only, see 3.1 | 9.6 |
-| `lone_villagers` | villager 1 (1-1), creature, in plains, sunflower plains, steppe, valley clearing, meadow, blooming plateau, highlands; condition `lone_villagers_daylight` (light_only) | spawns #4 |
+| `lone_villagers` | villager 1 (1-1), creature, in plains, sunflower plains, steppe, valley clearing, meadow, blooming plateau, highlands; condition `lone_villagers_daylight` (light_only). Known issue: vanilla `SpawnerData` turns MISC types into a pig; fix ruled as a Creative Worldgen mixin that skips the swap for whitelisted types (R1, row mob-spawns #1) | spawns #4 |
 | `no_alexsmobs_crow` | Alex's Mobs' crow removed from every overworld biome; Hearth and Harvest's crow, which spawns only from nests, replaces it (2026-11-10) | [plan_hearth_crow_swap.md](plan_hearth_crow_swap.md) 6.3 |
 | `allay_mystical` | allay 3 (1-2), creature, in Terralith moonlight, lavender and amethyst biomes and the Mirage Isles; condition `allay_daylight` (light_only) | spawns #5 |
 

@@ -212,6 +212,7 @@ booted. Queue: SQ-SALT2-10 to -21, CQ-SALT2-01, -02 (rows/SALT.qb section 3). TO
 | Rare Ice | `allowInsertingItemsToIce=false`: Rare Ice no longer takes the right click on plain ice, so salt dust and the Salt Melt act on it (1115b `#12`) | `config/rare-ice.properties` (+ `configs_edited/`) |
 
 Notes:
+- A salt layer needs a full top face below it: a worn lick (a stage below full) refuses the layer.
 - Natural Rock Salt Blocks (salt caves, beach patches) are not licks (owner, 2026-11-17, 8.1; the G6-10 "messy path"
   that let animals wear them is withdrawn).
 - 1115b `#13` (a salt layer on melting ice drops as dust before the vanish roll): the cause is in Creative Common

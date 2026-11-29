@@ -556,7 +556,7 @@ dragon egg and spawn eggs.
 
 Vanilla's Glistering Melon Slice (a brewing ingredient) was not food. [food_values.js](../kubejs/startup_scripts/cooking/food_values.js)
 now copies Golden Food's `golden_melon_slice` onto it, the golden food made from the same base item: 4 hunger, 1.2
-modifier (4.8 saturation), always edible, like every `golden` food (they are all 4 / 1.2 whatever the base). Effects are
+modifier (4.8 saturation). The older text that every `golden` food is always edible at 4 / 1.2 is stale: golden foods now scale from their input food ([golden_food.md](golden_food.md) 3.6; the Golden Roll is 20 / 0.6, always edible from its input). Effects are
 left out for now: the copy entry is `{ from: 'golden_melon_slice', effects: false }`, which rebuilds the properties
 without them. It is in the `golden` type in food_types.json, so it joins `#creativedelight:food_type/golden`.
 Brewing is unchanged. Note: in this pack `minecraft:golden_carrot` is not effect-free: the 2026-10-20 `/dumpfood` has it at

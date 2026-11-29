@@ -145,7 +145,7 @@ melt ticks (about every 5 s), plus its random ticks.
 - With Snow! Real Magic loaded, `CompatMixinPlugin` skips the mixin's `SnowLayerBlock` target (Snow! Real Magic
   overwrites its random tick and melts snow layers by its own light check); ice keeps the light melt
   (`creative-compat-publish #11`). Snow! Real Magic's own light and season melt is off by its config
-  (`snowNeverMelt = true`, [snow_real_magic.md](snow_real_magic.md) R6), so no light hook into its code is needed.
+  (`snowNeverMelt = true` once shipped: `config/snowrealmagic-common.toml` is not shipped yet and waits on plan A1, `mod-integration #26`; [snow_real_magic.md](snow_real_magic.md) R6), so no light hook into its code is needed.
 - Snow! Real Magic blocks (since 2026-11-25, `mod-integration #14`): its seven blocks (a snowy plant, snow-topped
   fences, gates, walls, slabs, stairs) are `meltable`, `saltable` and `ultrawarm_instant`. `meltTo` swaps any product
   that is not the same block for the block they hold (`compat/SnowRealMagic.held`), so they melt back to the plant or

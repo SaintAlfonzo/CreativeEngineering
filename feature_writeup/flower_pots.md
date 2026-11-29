@@ -139,6 +139,8 @@ adds `EntityBlock`, `use` and `onRemove`; the block entity `creativecompat:botan
 - **Not covered:** the `flower_pot_audit.py` matrix and `/pottest` have no workbench column (it takes exactly the
   vanilla pot's column).
 
+Known issue (2026-11-28, row decor-and-framed-blocks #1): today the framed pot takes extra plants and the hanging pot takes none. Ruling R4 (owner, 2026-11-28): both read the vanilla flower-pot map (code fix in Compat, not built).
+
 ### 3.2 Flower pot tweaks (scratchpad 2026-10-31, built 2026-10-31)
 
 1. **Framed pot before framing** (`mixin/FramedFlowerPotUnframedMixin`). With no frame, FramedBlocks treated any

@@ -63,7 +63,7 @@ to 0 and spawns the Winemaker from its own spawner instead (3).
 **Offers.** Forge builds `VillagerTrades.WANDERING_TRADER_TRADES` from `WandererTradesEvent` at server start:
 pool 1 (common) and pool 2 (rare). MoreJS then fires `MoreJSEvents.wandererTrades` on the finished pools (again on
 every `/reload`, starting from the untouched pools), which is where the pack edits them. The trader draws its offers
-the first time they are needed. Quark adds a Pathfinder's Quill as a forced first offer, outside both pools, on
+the first time they are needed. Quark's Pathfinder's Quill adds one offer on top of Creative Loot's count, so a trader shows 31 offers with the pack values and 7 with `enabled = false` (owner, 2026-11-28, R2). Quark adds the Quill as a forced first offer, outside both pools, on
 every Wandering Trader and also on the Winemaker (it is a Wandering Trader subclass). The Winemaker draws 8 from
 its own pool (`WanderingWinemakerEntity.TRADES`).
 

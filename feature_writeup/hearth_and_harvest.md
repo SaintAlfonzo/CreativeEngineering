@@ -587,13 +587,13 @@ Ordering: 1 before everything; 2 after 1 and again after 3 and 4; 3 before 4 and
 | Registered | Foods and bowls, 5 juices, 6 wines (lemon included), Root Beer, Moonshine, goat milk bottle and bucket, chocolate milk, brine and sap, corn husk, hops, butter, crow feather, manure items; pies and slices, waffle, goat cheese wheels; hay and straw rugs, half cabinets (9), crates, hops and manure bags, manure block family, corn husk bundle, rope coil, spool, 8 mums and potted, wild hops; 16 fluids; effects Pungent, Tempting, Prickly (pets exempt), Clarity, Pinned |
 | Values | Upstream, with the D18 / N22 alignments in `HHFoods`. Own calls to review at step 12: Street Corn Haste II 30 s, Trail Mix Regeneration 5 s, Lemon Wine effects (Haste 60 s, Speed 60 s at 50 %: upstream has none) |
 | Recipes (`recipes.js`) | Dairy, goat cheese on the Brewin' keg, pickles in the Vintage jar, oven cookies / pies / pastry, Cooking Pot meals, grid crafts, storage, half cabinets, mum dyes, manure blocks |
-| Buckets | Sap and brine do not place (the fluids have no block; upstream's bucket empties into nothing). Goat milk bucket drinks like milk |
+| Buckets | Sap and brine do not place (the fluids have no block; upstream's bucket empties into nothing). Goat milk bucket drinks like milk. Known issue: goat milk and carrier buckets do not work with tanks, cauldrons and drains yet (row hearth-and-harvest #3) |
 | Not in this tranche | Every row in 4.2 not named above. Registered with **no way to get them yet**: raw sausage and what needs it (cleavers), manure (animal drops), corn husk (corn harvest), goat milk (milking), sap (tapper), hops (crop; wild hops do not generate), mums (worldgen), all juices, wines, Root Beer and Moonshine (Vinery stations, step 9). Pungent and Tempting have no behavior yet, Pinned no source. `mealCraft` routes for Macaroni and Cheese and Glazed Carrots wait for a cooked-form check. Manure flies and throwing not ported |
 | Risk to check | Half cabinets reuse FD's cabinet block entity type without being in its valid block list (SQ-HH-05) |
 
 ### 4.4 Tranche 2 of the port: systems (built and installed 2026-11-08; not run)
 
-Everything here is in the member (`backportedHearth-1.4.1-ce-19.2-03`) unless named. Config: `hearthandharvest-common.toml`. It makes the tranche 1 items obtainable, except those listed under "Still no way to get them".
+Everything here is in the member (`backportedHearth-1.4.1-ce-19.2-04`) unless named. Config: `hearthandharvest-common.toml`. It makes the tranche 1 items obtainable, except those listed under "Still no way to get them".
 
 | Part | State |
 |---|---|
@@ -640,7 +640,7 @@ Choices the build made where the plan, an owner note or upstream did not settle 
 | J20 | Compost: hops, corn husk and sunflower seeds 0.3; the three bags and bundle 1.0; manure 0.85 | Other values | `hearthandharvest/compost.js` |
 | J21 | Fart sound file ported, with no subtitle; manure hit and throw use vanilla sounds | Upstream registered its own events | `HHSounds`, `sounds.json` |
 | J22 | New config file `hearthandharvest-common.toml` with the switches above; not yet copied to `configs_edited/` (it only exists once the game runs) | | `HHConfig` |
-| J23 | Version bumped to `1.4.1-ce-19.2-03`; mixin config `hearthandharvest.ce.mixins.json` added for the sheep grazing hook | | `gradle.properties` |
+| J23 | Version bumped to `1.4.1-ce-19.2-04` (was -03); mixin config `hearthandharvest.ce.mixins.json` added for the sheep grazing hook | | `gradle.properties` |
 | J24 | **Superseded 2026-11-14 (3.1): hops vines on one tree trunk per hit, 1 in 96 chunks.** Was: Wild hops patch 1 in 120 chunks, 64 tries (upstream) | Raspberry's 56 tries | `wild/wild_hops.json` |
 | J25 | Wild hops biomes `temperate grassy forest`, 18 biomes (upstream `#is_forest`) | Add cold or coniferous forests | `wild_crops.json` wild_hops |
 | J26 | Mums: one patch of all 8 colors, equal weights, rate 1/5, default patch 48/6/3 | Upstream's 28 two-color patches at 1/120 each (one per 4.3 chunks) | `wild_flowers.json` mums |
@@ -655,7 +655,7 @@ Choices the build made where the plan, an owner note or upstream did not settle 
 | J35 | Salt cave placement drops upstream's `minecraft:biome` filter: Terralith's cave biomes at that depth would reject most starts | Keep the filter | `placed_feature/salt_cave.json` |
 | J36 | Salt cave shell 70 % raw rock salt block, 30 % calcite and tuff (upstream's salt stages merged); pool rim raw rock salt block | Other split | `SaltCaveFeature` |
 | J37 | Salt cave drips to The Salt's growths: column = cluster top and bottom; two-block drip = one cluster; small drip = large, medium or small bud at equal odds | Fewer clusters | `SaltCaveFeature.placeFormation` |
-| J38 | Corn Maze walls: mature `corn_delight:corn_crop` age 7, 2 high (upstream 3) on moist farmland; third block air; crow-proof state dropped. **Corn has no collision, so walls can be walked through**; solid walls need a new block or a mixin | Solid wall block | `CornMazePiece` |
+| J38 | Corn Maze walls: mature `corn_delight:corn_crop` age 7, 2 high (upstream 3) on moist farmland; third block air; crow-proof state dropped. **Corn has no collision, so walls can be walked through**; solid walls need a new block or a mixin. The maze chests appear as Lootr chests (Lootr swaps loot-table chests) | Solid wall block | `CornMazePiece` |
 | J39 | Corn Maze rules kept from upstream; `beard_box`; set salt 64231, spacing 32, separation 12 (baseline only); upstream's `exclusion_zone` to Lilliput Lane dropped, that set does not exist |  | structure and structure_set JSON |
 | J40 | Corn Maze in `group/remote` via `#type/house`, frequency 1.0, biome fit `land/plains`, weight 400 (about 10 % of plains slots, 1 per 72 x 72 chunks; upstream 1 per 32 x 32) | Fit value 987 (about 21 % of slots) | `structure_groups.json`, `structure_tags.json` |
 | J41 | Maze chest tables mapped: corn, kernels, popcorn, crate, cornbread to Corn Delight; corn meal to `creativeengineering:cornmeal`; corn stew to `corn_soup`; hard cider to `vinery:apple_cider`; caramel apple to `create_factory:caramel_apple`; apple jam entry removed (no pack id) | Keep the jam entry once an id exists | `loot_tables/chests/corn_maze*.json` |
