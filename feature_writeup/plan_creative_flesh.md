@@ -162,6 +162,23 @@ recipes ([plan_flesh_recipes.md](plan_flesh_recipes.md)), the Heap's Ancient Rem
 
 ## 4. Flesh items
 
+![All flesh items: Biomes O' Plenty, Flesh That Hates, Biomancy, vanilla and more](flesh_that_hates/flesh_all_items.png)
+
+Overview (2026-11-29), in this order:
+
+- Biomes O' Plenty flesh items.
+- The Flesh That Hates items Creative Flesh keeps (its blocks, potion, detector and spawn eggs are not shown).
+- Every Biomancy item, simplest first: mob drops, then crafting steps (a step is one more than the deepest Biomancy
+  ingredient or machine it needs; the Decomposer's outputs follow the Decomposer), then items from world growth.
+  Developer, placeholder, unfinished and spawn egg items are not shown.
+- Vanilla and more: bones and skulls, teeth, claws and horns, organs and body parts, meat, hides, scales and feathers,
+  flesh blocks. A selection from vanilla and installed mods, not a ruling on any of them.
+
+Flesh Slice, Living Flesh and Elastic Fibers show the chosen recolors (section 4.1). Block icons are projected from the
+mods' own models, so shading differs slightly from the game.
+
+### 4.0 Item values
+
 | Item | Id | Hunger / saturation modifier | Effect | Food type | Obtained | Use |
 |---|---|---|---|---|---|---|
 | Flesh Slice | `flesh_that_hates:flesh` | 4 / 0.1 (Rotten Flesh) | Hunger 0:30 at 80 % (A4); no infection | raw meat, sliced | Mob drops; Flesh -> 4, Porous Flesh -> 2 (cutting board, saw); every former Flesh Bits source | Eaten; cooked; every former Flesh Bits use |
@@ -416,3 +433,6 @@ FTH-48 and FTH-49 of the FTH plan are replaced by FTH-59 and FTH-58.
 - 2026-11-29 (third round): rulings R25 to R28; A7 withdrawn; tendon sprite corrected on the sheets.
 - 2026-11-29 (approval prompts): rulings R29 to R52, defaults A13 to A15; loot, Harvesting matrix and Decomposer yields
   approved and written to their CSVs. Nothing built.
+- 2026-11-29 (item overview): flesh item sheet added to section 4 (owner, chat 2026-11-29: BOP, FTH and Biomancy items
+  in that order, Biomancy simplest to most complex, plus a "vanilla and more" section with bone chunks, broken bones and
+  other body-themed items). Nothing built.
