@@ -22,7 +22,7 @@ python3 tools/gen_bee_nests.py | tee "$T/gen.txt" | head -1
 
 RHINO="$(ls mods/rhino-forge-*.jar | head -1)"; GSON="$L/com/google/code/gson/gson/2.8.9/gson-2.8.9.jar"
 mkdir -p "$T/cls"
-javac -proc:none -cp "$RHINO:$GSON" -d "$T/cls" tools/bee_nests_test/RhinoBeeNests.java
+javac -proc:none -cp "$RHINO:$GSON" -d "$T/cls" tools/bee_nests_test/RhinoBeeNests.java tools/worldgen_test_stubs/CwgStub.java
 run() { java -cp "$T/cls:$RHINO:$GSON" RhinoBeeNests "$ROOT" "$@"; }
 
 parity() {   # parity <out dir> <config path>

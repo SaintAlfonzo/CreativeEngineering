@@ -9,6 +9,7 @@
 #      cave ones search a floor below sea level, 13+ blocks under the surface, on air
 #   4. Rhino with WorldgenConfig mushroomSpawns off: no tags, no files
 #   5. Rhino with Farmer's Delight missing: its modifiers are not switched off, nothing else changes
+#   6. Rhino with Farmer's, Fungi and Miner's Delight missing: no modifier names a feature of their gated packs
 # Needs the ATLauncher library folder (Rhino's gson). No game needed.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -23,7 +24,7 @@ python3 tools/gen_crop_worldgen_table.py | tee "$T/gen.txt" | head -1
 echo "== 2. Rhino"
 RHINO="$(ls mods/rhino-forge-*.jar | head -1)"; GSON="$L/com/google/code/gson/gson/2.8.9/gson-2.8.9.jar"
 mkdir -p "$T/cls"
-javac -proc:none -cp "$RHINO:$GSON" -d "$T/cls" tools/wild_crops_test/RhinoWildCrops.java
+javac -proc:none -cp "$RHINO:$GSON" -d "$T/cls" tools/wild_crops_test/RhinoWildCrops.java tools/worldgen_test_stubs/CwgStub.java
 java -cp "$T/cls:$RHINO:$GSON" RhinoWildCrops "$ROOT" "$T/on" script=mushroom_spawns | tee "$T/on.log" | tail -2
 ! grep -q '^ERROR\|^WARN' "$T/on.log" || { echo "script logged warnings/errors"; exit 1; }
 python3 - "$T/on" <<'PY'
@@ -105,3 +106,11 @@ java -cp "$T/cls:$RHINO:$GSON" RhinoWildCrops "$ROOT" "$T/off" off script=mushro
 echo "== 5. a mod missing"
 java -cp "$T/cls:$RHINO:$GSON" RhinoWildCrops "$ROOT" "$T/miss" missing=farmersdelight script=mushroom_spawns > "$T/miss.log"
 ! grep -rq 'farmersdelight' "$T/miss/data" && [ "$(find "$T/miss/data" -name '*.json' | wc -l)" -gt 0 ] && echo "missing mod: its modifiers left alone, the rest applied"
+
+echo "== 6. the mods of the gated packs missing"
+# the features live in Creative Worldgen's packs/farmersdelight, fungidelight and miners_delight, which are off without
+# their mods; a modifier naming one fails datapack validation ("Unbound values in registry ... placed_feature")
+java -cp "$T/cls:$RHINO:$GSON" RhinoWildCrops "$ROOT" "$T/gated" missing=farmersdelight missing=fungidelight missing=miners_delight script=mushroom_spawns > "$T/gated.log"
+! grep -rqE 'creativeworldgen:wild/(mushrooms/|cave_carrots|brown_mushroom|red_mushroom)' "$T/gated/data" 2>/dev/null \
+	|| { grep -rlE 'creativeworldgen:wild/' "$T/gated/data"; echo "a modifier names a feature of an off pack"; exit 1; }
+echo "gated packs off: no modifier names their features"

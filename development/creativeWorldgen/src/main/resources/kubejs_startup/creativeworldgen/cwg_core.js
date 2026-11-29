@@ -16,6 +16,23 @@ global.CWG = {
 		return Platform.isLoaded(member)
 	},
 
+	// idLoaded('farmersdelight:rice') / idLoaded('creativeworldgen:wild/cave_carrots/core'): the id's mod is loaded and,
+	// for a worldgen id this jar only defines in an optional packs/<modid>/ folder (ModDataPacks), that pack is on.
+	// The mod guard of every worldgen server script: a namespace check alone passes creativeworldgen ids whose
+	// data names another mod, and a biome modifier naming an absent feature fails datapack validation.
+	idLoaded(id) {
+		var s = String(id)
+		if (s.charAt(0) === '#') s = s.substring(1)
+		var c = s.indexOf(':')
+		var ns = c < 0 ? 'minecraft' : s.substring(0, c)
+		if (ns !== 'minecraft' && ns !== 'creativeworldgen' && !Platform.isLoaded(ns)) return false
+		return global.CWG._packs().available(c < 0 ? 'minecraft:' + s : s) == true
+	},
+
+	_packs() {
+		return global.CWG._packsClass || (global.CWG._packsClass = Java.loadClass('com.SaintAlfonzo.creativeworldgen.compat.ModDataPacks'))
+	},
+
 	recipes(fn) {
 		return global.NCH.withNamespace(global.CWG.modId, fn)
 	},

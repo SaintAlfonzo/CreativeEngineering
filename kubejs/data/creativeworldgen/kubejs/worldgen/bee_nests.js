@@ -111,15 +111,10 @@
 		return { ids: Object.keys(out).sort(), tags: tags }
 	}
 
-	function namespace(id) {
-		var s = String(id)
-		var c = s.indexOf(':')
-		return c < 0 ? 'minecraft' : s.substring(0, c)
-	}
-
+	// the id's mod is loaded and, for a creativeworldgen id defined only in an optional packs/<modid>/ folder, that
+	// pack is on (global.CWG.idLoaded; a namespace check alone passed those and broke datapack validation)
 	function modLoaded(id) {
-		var ns = namespace(id)
-		return ns === 'minecraft' || ns === 'creativeworldgen' || Platform.isLoaded(ns)
+		return global.CWG.idLoaded(id)
 	}
 
 	// '1/16' | '3' | 0.5 -> trees per chunk

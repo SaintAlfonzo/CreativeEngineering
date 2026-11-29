@@ -22,7 +22,7 @@ python3 tools/gen_wild_flowers.py | tee "$T/gen.txt" | head -2
 echo "== 2. Rhino"
 RHINO="$(ls mods/rhino-forge-*.jar | head -1)"; GSON="$L/com/google/code/gson/gson/2.8.9/gson-2.8.9.jar"
 mkdir -p "$T/cls"
-javac -proc:none -cp "$RHINO:$GSON" -d "$T/cls" tools/wild_flowers_test/RhinoWildFlowers.java
+javac -proc:none -cp "$RHINO:$GSON" -d "$T/cls" tools/wild_flowers_test/RhinoWildFlowers.java tools/worldgen_test_stubs/CwgStub.java
 java -cp "$T/cls:$RHINO:$GSON" RhinoWildFlowers "$ROOT" "$T/on" | tee "$T/on.log" | tail -2
 ! grep -q '^ERROR\|^WARN' "$T/on.log" || { echo "script logged warnings/errors"; exit 1; }
 python3 - "$T/on" <<'PY'

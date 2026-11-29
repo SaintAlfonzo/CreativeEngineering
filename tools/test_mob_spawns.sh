@@ -55,7 +55,7 @@ PY
 echo "== 2. Rhino"
 RHINO="$(ls mods/rhino-forge-*.jar | head -1)"; GSON="$L/com/google/code/gson/gson/2.8.9/gson-2.8.9.jar"
 mkdir -p "$T/cls"
-javac -proc:none -cp "$RHINO:$GSON" -d "$T/cls" "$D/RhinoMobSpawns.java"
+javac -proc:none -cp "$RHINO:$GSON" -d "$T/cls" "$D/RhinoMobSpawns.java" tools/worldgen_test_stubs/CwgStub.java
 run() { java -cp "$T/cls:$RHINO:$GSON" RhinoMobSpawns "$ROOT" "$@"; }
 run "$T/on" "$D/rules_fixture.json" > "$T/on.log"; tail -2 "$T/on.log"
 ! grep -q '^ERROR\|^WARN' "$T/on.log" || { echo "script logged warnings/errors:"; grep '^ERROR\|^WARN' "$T/on.log"; status=1; }

@@ -53,6 +53,7 @@ public class RhinoWildFlowers {
 			"var ServerEvents = { tags: function (type, fn) { if (type === 'worldgen/biome') __tags = fn },",
 			"  highPriorityData: function (fn) { __data = fn }, loaded: function (fn) {} };");
 		cx.evaluateString(scope, prelude, "prelude", 1, null);
+		CwgStub.install(cx, scope, root, missing); // global.CWG (mod guards), tools/worldgen_test_stubs
 		// Creative Common's startup helpers in load order: has.js (global.has, used by tag_helper's absent-mod filter),
 		// gen_data.js (global.genText; WorldgenFiles stubbed to read the instance file)
 		cx.evaluateString(scope, Files.readString(root.resolve("development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js")), "has.js", 1, null);
