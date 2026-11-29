@@ -1,0 +1,68 @@
+mob,drop,chance_percent,min,max,max_per_looting_level
+Pincher,Flesh Slice,100,0,4,2
+Pincher,Sharp Claw,25,1,1,1
+Pincher,Elastic Fibers,10,1,3,1
+Pincher,Living Flesh,2.5,1,1,1
+Drifter,Flesh Slice,100,0,4,2
+Drifter,Elastic Fibers,10,1,3,1
+Drifter,Tough Fibers,15,1,2,1
+Drifter,Sharp Claw,25,1,1,1
+Drifter,Living Flesh,2.5,1,1,1
+Flesh Humanoid,Flesh Slice,100,0,8,2
+Flesh Humanoid,Hair,100,0,1,1
+Flesh Humanoid,bone roll,100,1,1,
+Flesh Humanoid,Living Flesh,2.5,1,1,1
+Flesh Pillager,Flesh Slice,100,0,8,2
+Flesh Pillager,Hair,100,0,1,1
+Flesh Pillager,Pus Bubble,25,1,1,1
+Flesh Pillager,Sharp Claw,25,1,1,1
+Flesh Pillager,Living Flesh,2.5,1,1,1
+Flesh Animal,Flesh Slice,100,4,12,2
+Flesh Animal,Hair,100,0,1,1
+Flesh Animal,Elastic Fibers,25,1,3,1
+Flesh Animal,Sharp Fang,30,1,1,1
+Flesh Animal,Bile Gland,25,1,1,1
+Flesh Animal,bone roll,100,2,2,
+Flesh Animal,Living Flesh,2.5,1,1,1
+Snatcher,Flesh Slice,100,0,4,2
+Snatcher,Flesh Tendons,100,0,4,1
+Snatcher,Elastic Fibers,40,2,6,1
+Snatcher,Sharp Fang,25,1,1,1
+Snatcher,Living Flesh,2.5,1,1,1
+Scuttler,Flesh Slice,100,0,8,2
+Scuttler,Flesh Tendons,100,0,1,1
+Scuttler,Sharp Fang,40,1,1,1
+Scuttler,Bile Gland,25,1,1,1
+Scuttler,bone roll,100,2,2,
+Scuttler,Living Flesh,2.5,1,1,1
+Herpad,Flesh Slice,100,4,12,2
+Herpad,Flesh Tendons,100,1,4,1
+Herpad,Elastic Fibers,75,2,5,1
+Herpad,Tough Fibers,50,1,3,1
+Herpad,Sharp Fang,50,1,1,1
+Herpad,bone roll,100,4,4,
+Herpad,Living Flesh,2.5,1,1,1
+Stretcher,Flesh Slice,100,4,12,2
+Stretcher,Flesh Tendons,100,1,3,1
+Stretcher,Elastic Fibers,50,1,3,1
+Stretcher,Sharp Fang,40,1,1,1
+Stretcher,Sharp Claw,40,1,1,1
+Stretcher,bone roll,100,3,3,
+Stretcher,Living Flesh,2.5,1,1,1
+Cradle,Flesh Slice,100,6,18,2
+Cradle,Pus Bubble,100,2,6,1
+Cradle,Bile Gland,100,0,2,1
+Cradle,Toxin Gland,20,1,1,1
+Cradle,Living Flesh,30,1,1,1
+Cradle,bone roll,100,2,2,
+Small Incubator,Flesh Slice,100,4,8,2
+Small Incubator,Hair,100,2,4,1
+Small Incubator,Pus Bubble,100,1,2,1
+Small Incubator,Living Flesh,25,1,1,1
+Small Incubator,Volatile Gland,15,1,1,1
+Big Incubator,Flesh Slice,100,12,24,2
+Big Incubator,Flesh Tendons,100,1,3,1
+Big Incubator,Hair,100,4,8,1
+Big Incubator,Pus Bubble,100,2,4,1
+Big Incubator,Living Flesh,100,1,2,1
+Big Incubator,Volatile Gland,40,1,1,1
