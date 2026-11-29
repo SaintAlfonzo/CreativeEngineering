@@ -23,8 +23,10 @@ old text, but nothing it tests changed, so it waits for --rewritten. A source ch
 Jar change: the jar in mods/ (client_mods/ for client rows) has a different build stamp than the run recorded, or,
 without a recorded stamp, its last jar_archive/installed.csv row (else its file time) is after the PASS day.
 
-Mapped code changed: a path of the row's code (markdown files aside) changed (git commit, or uncommitted edit) after the tested jar was built
-(the stamp's time; without a recorded stamp, the start of the PASS day), or no longer exists.
+Mapped code changed: a file under a path of the row's code (markdown aside) differs in content (git diff, uncommitted
+edits included) from what the last PASS tested, or the path no longer exists. Tested content: for a file built into an
+own jar, the commit of that jar's recorded stamp; otherwise (live scripts and configs, or no stamp) the commit at the
+PASS time (the verdict's end time, else the start of the PASS day). Each path is compared against its own jar.
 
 Check mode (--check) also ignores the central files of tools/scratch_query/central_files.csv (dicts, shared helpers,
 mixin lists, config and entry classes, build files: edited by most work, so they re-plan nearly every row), except the
@@ -128,8 +130,12 @@ def history():
 		day = (d.get('ended_at') or d.get('started') or '')[:10]
 		cur = out.get(row)
 		if not cur or day >= cur[0]:
+			try:
+				ended = time.mktime(time.strptime((d.get('ended_at') or '')[:19], '%Y-%m-%d %H:%M:%S'))
+			except ValueError:
+				ended = 0
 			out[row] = (day, p.relative_to(vroot).parts[0], (d.get('verdict') or d.get('result') or '').upper(),
-						d['stamps'])
+						d['stamps'], ended)
 	return out
 
 
@@ -150,18 +156,52 @@ def code_jars(paths):
 	return out
 
 
-def _tested_at(last, jars):
-	"""Epoch after which a code change was not in the run: the oldest build time among the recorded stamps of the row's
-    jars, else the start of the PASS day."""
-	times = []
-	for j in jars:
-		m = re.search(r'\.(\d{10})$', str((last[3] or {}).get(j) or ''))
-		if m:
-			try:
-				times.append(time.mktime(time.strptime(m.group(1), '%y%m%d%H%M')))
-			except ValueError:
-				pass
-	return min(times) if times else _day_end(last[0]) - 86400
+def _git(*args):
+	import subprocess
+	return subprocess.run(['git', *args], cwd=ROOT, capture_output=True, text=True).stdout
+
+
+@lru_cache(maxsize=None)
+def _commit_ok(sha):
+	return bool(sha) and _git('cat-file', '-t', sha).strip() == 'commit'
+
+
+@lru_cache(maxsize=None)
+def _commit_at(epoch):
+	"""The HEAD-line commit at the epoch (the tree a run saw), or '' before history."""
+	return _git('rev-list', '-1', '--before=@%d' % int(epoch), 'HEAD').strip()
+
+
+@lru_cache(maxsize=None)
+def _diff_files(commit):
+	"""Files whose content differs between the commit and the working tree (commits and uncommitted edits)."""
+	return frozenset(l for l in _git('diff', '--name-only', '--no-renames', commit).split('\n') if l)
+
+
+def _pass_epoch(last):
+	"""When the row passed: the verdict's end time, else the start of the PASS day."""
+	if len(last) > 4 and last[4]:
+		return last[4]
+	return _day_end(last[0]) - 86400
+
+
+def jar_of_path(src):
+	"""The own jar a code path is built into (development/<project>, Common's kubejs helpers), else None (live files
+    the run read from the instance: kubejs scripts, configs)."""
+	if src.startswith(('kubejs/data/creativecommon/', 'kubejs/assets/creativecommon/')):
+		return 'creativecommon'
+	got = code_jars([src])
+	return got[0] if got else None
+
+
+def tested_commit(last, src):
+	"""The commit whose content of src the row's last PASS tested: the git sha of the recorded stamp of the jar that
+    holds src, else the commit at the PASS time."""
+	jar = jar_of_path(src)
+	m = re.search(r'\+([0-9a-f]{7,40})', str((last[3] or {}).get(jar) or '')) if jar and last[3] else None
+	if m and _commit_ok(m.group(1)):
+		return m.group(1)
+	return _commit_at(_pass_epoch(last))
 
 
 CENTRAL = HERE / 'central_files.csv'
@@ -195,26 +235,24 @@ def is_central(path):
 	return any(p.match(path) for p in central_patterns())
 
 
-@lru_cache(maxsize=None)
-def _files_under(src):
-	"""[(change time, file)] newest first for a code path; markdown (port notes, generated reports) is not code."""
-	src = src.rstrip('/')
-	return sorted(((t, f) for f, t in qrowlint.git_times().items()
-				   if not f.endswith('.md') and (f == src or f.startswith(src + '/'))), reverse=True)
-
-
-def code_changes(paths, after, central=False, owns=()):
-	"""The paths (or files under them) changed after the epoch, and the paths that no longer exist. central: leave out
-    central files (central_files.csv) other than the ones under a path in owns."""
+def code_changes(paths, last, central=False, owns=()):
+	"""Per path, a file under it whose content differs from what the row's last PASS tested (tested_commit; markdown
+    such as port notes is not code), and the paths that no longer exist. central: leave out central files
+    (central_files.csv) other than the ones under a path in owns."""
 	keep = tuple(o.rstrip('/') for o in owns)
 	out = []
 	for src in paths:
 		if not (ROOT / src).exists():
 			out.append(src + ' (gone)')
 			continue
-		for t, f in _files_under(src):
-			if t <= after:
-				break
+		base = tested_commit(last, src)
+		if not base:
+			out.append(src + ' (no commit before the PASS)')
+			continue
+		s = src.rstrip('/')
+		for f in sorted(_diff_files(base)):
+			if f.endswith('.md') or not (f == s or f.startswith(s + '/')):
+				continue
 			if central and is_central(f) and not any(f == o or f.startswith(o + '/') for o in keep):
 				continue
 			out.append(f)
@@ -278,18 +316,17 @@ def row_states(changed_jars=(), check=False):
 					if moved:
 						x['state'], x['why'] = 'jar-changed', ', '.join(moved)
 						if code and not forced_here:
-							t = _tested_at(last, watched)
-							hit = code_changes(code, t)
+							hit = code_changes(code, last)
 							if not hit:
 								x['state'] = 'jar-only'
-							elif check and not code_changes(code, t, True, owns):
+							elif check and not code_changes(code, last, True, owns):
 								x['state'] = 'central-only'
 								x['why'] += ', only central files changed: ' + ', '.join(hit)
 							else:
-								x['why'] += ', code changed: ' + ', '.join(code_changes(code, t, check, owns) or hit)
-					elif code_changes(outside, _day_end(last[0]), check, owns):
+								x['why'] += ', code changed: ' + ', '.join(code_changes(code, last, check, owns) or hit)
+					elif code_changes(outside, last, check, owns):
 						x['state'] = 'code-changed'
-						x['why'] = 'code changed: ' + ', '.join(code_changes(outside, _day_end(last[0]), check, owns))
+						x['why'] = 'code changed: ' + ', '.join(code_changes(outside, last, check, owns))
 					elif stale:
 						x['state'], x['why'] = 'stale', 'source changed: ' + ', '.join(stale + ([rewritten] if rewritten else []))
 					elif rewritten:

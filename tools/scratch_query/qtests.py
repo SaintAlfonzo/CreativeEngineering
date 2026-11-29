@@ -182,27 +182,39 @@ def t22():
 		qrowlint.newest_change.cache_clear()
 
 
-@case('PROC-22b plan verify/full: a new jar with unchanged mapped code is left out of verify, kept by --full')
+@case('PROC-22b plan modes: unchanged mapped code is left out of verify (kept by --full); check skips central-only')
 def t22b():
 	import contextlib
 	import io
 	for f in ROWS.glob('*.qb'):
 		f.unlink()
 	same, edit = 'tools/jarstamp.py', 'tools/session_role.py'
-	for name, extra in (('ZA', '@@code %s' % same), ('ZB', '@@code %s' % edit), ('ZC', ''),
-						('ZD', '@@code tools/zz_gone.py')):
-		write_rows(name + '.qb', SECTION.replace('@@jars %s', '@@jars %s\n' + extra) % ('jara', 'T2')
+	mj = 'development/creativeCompat/src/main/resources/creativecompat.mixins.json'
+	cls = 'development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting'
+
+	def sec(name, jar, extra):
+		write_rows(name + '.qb', SECTION.replace('@@jars %s', '@@jars %s\n' + extra) % (jar, 'T2')
 				   + row('SQ-%s-01' % name, '> say x'))
-	write_rows('ZE.qb', SECTION.replace('@@jars %s', '@@jars %s\n@@code ' + edit) % ('jarb', 'T2')
-			   + row('SQ-ZE-01', '> say x'))
-	old_js, old_hist, old_git = qplan.jar_state, qplan.history, qrowlint.git_times
+
+	sec('ZA', 'jara', '@@code ' + same)
+	sec('ZB', 'jara', '@@code ' + edit)
+	sec('ZC', 'jara', '')
+	sec('ZD', 'jara', '@@code tools/zz_gone.py')
+	sec('ZE', 'jarb', '@@code ' + edit)
+	sec('ZF', 'jara', '@@code %s %s' % (same, mj))
+	sec('ZG', 'jara', '@@code %s\n@@owns %s' % (mj, mj))
+	sec('ZH', 'creativecompat', '@@code ' + cls)
+	saved = (qplan.jar_state, qplan.history, qplan._commit_at, qplan._diff_files, qplan._commit_ok)
 	qplan.jar_state = lambda: {'jara': {'id': 'A2', 'changed': time.time(), 'name': 'a.jar', 'side': 'server'},
-							   'jarb': {'id': 'B1', 'changed': time.time(), 'name': 'b.jar', 'side': 'server'}}
-	qplan.history = lambda: {'SQ-%s-01' % n: ('2026-11-16', 'rz', 'PASS', {'jara': 'A1', 'jarb': 'B1'})
-							 for n in ('ZA', 'ZB', 'ZC', 'ZD', 'ZE')}
-	qrowlint.git_times = lambda: {same: 0, edit: int(time.mktime(time.strptime('2026-11-20', '%Y-%m-%d')))}
-	qrowlint.newest_change.cache_clear()
-	qplan._files_under.cache_clear()
+							   'jarb': {'id': 'B1', 'changed': time.time(), 'name': 'b.jar', 'side': 'server'},
+							   'creativecompat': {'id': 'C2', 'changed': time.time(), 'name': 'c.jar', 'side': 'server'}}
+	stamps = {'jara': 'A1', 'jarb': 'B1', 'creativecompat': '1.0.0+abcdef0.2611210000'}
+	qplan.history = lambda: {'SQ-%s-01' % n: ('2026-11-16', 'rz', 'PASS', stamps, 0) for n in
+							 ('ZA', 'ZB', 'ZC', 'ZD', 'ZE', 'ZF', 'ZG', 'ZH')}
+	# the tree at the PASS time differs from now in edit and the mixins list; the stamped Compat build in mj only
+	qplan._commit_at = lambda t: 'passc'
+	qplan._commit_ok = lambda s: s == 'abcdef0'
+	qplan._diff_files = lambda c: frozenset({edit, mj, cls + '/Melting.java'} if c == 'passc' else {mj})
 
 	def planned(*args):
 		buf = io.StringIO()
@@ -213,31 +225,21 @@ def t22b():
 	try:
 		st = {x['row']['id'][3:5]: x['state'] for x in qplan.row_states()}
 		assert st == {'ZA': 'jar-only', 'ZB': 'jar-changed', 'ZC': 'jar-changed', 'ZD': 'jar-changed',
-					  'ZE': 'code-changed'}, st
-		assert planned() == planned('--verify') == ['ZB', 'ZC', 'ZD', 'ZE'], planned()
-		assert planned('--full') == ['ZA', 'ZB', 'ZC', 'ZD', 'ZE'], planned('--full')
+					  'ZE': 'code-changed', 'ZF': 'jar-changed', 'ZG': 'jar-changed', 'ZH': 'jar-only'}, st
+		assert planned() == planned('--verify') == ['ZB', 'ZC', 'ZD', 'ZE', 'ZF', 'ZG'], planned()
+		assert planned('--full') == ['ZA', 'ZB', 'ZC', 'ZD', 'ZE', 'ZF', 'ZG', 'ZH'], planned('--full')
 		assert 'ZA' in planned('--jars', 'jara'), 'a forced jar is always planned'
 		# check mode: a change only in a central file (a mixins.json) is central-only, unless the section owns it
-		mj = 'development/creativeCompat/src/main/resources/creativecompat.mixins.json'
-		assert qplan.is_central(mj) and not qplan.is_central('development/creativeCompat/src/main/java/x/Y.java')
-		qrowlint.git_times = lambda: {same: 0, mj: int(time.mktime(time.strptime('2026-11-20', '%Y-%m-%d')))}
-		qplan._files_under.cache_clear()
-		for name, extra in (('ZA', '@@code %s %s' % (same, mj)), ('ZB', '@@code %s\n@@owns %s' % (mj, mj))):
-			write_rows(name + '.qb', SECTION.replace('@@jars %s', '@@jars %s\n' + extra) % ('jara', 'T2')
-					   + row('SQ-%s-01' % name, '> say x'))
+		assert qplan.is_central(mj) and not qplan.is_central(cls + '/Melting.java')
 		st = {x['row']['id'][3:5]: x['state'] for x in qplan.row_states(check=True)}
-		assert st['ZA'] == 'central-only' and st['ZB'] == 'jar-changed', st
-		assert 'ZA' not in planned('--check') and 'ZA' in planned() and 'ZB' in planned('--check'), planned('--check')
-		qplan._files_under.cache_clear()
+		assert st['ZF'] == 'central-only' and st['ZG'] == 'jar-changed', st
+		assert 'ZF' not in planned('--check') and 'ZG' in planned('--check'), planned('--check')
 		assert qplan.code_jars(['development/creativeCommon/src', 'tools/jarstamp.py']) == ['creativecommon']
-		# a recorded stamp dates the tested build: a change before it was in the run
-		qplan.history = lambda: {'SQ-ZB-01': ('2026-11-25', 'rz', 'PASS', {'jara': '1.0+abcdef0.2611210000'})}
-		assert {x['row']['id']: x['state'] for x in qplan.row_states()}['SQ-ZB-01'] == 'jar-only'
+		assert qplan.jar_of_path('kubejs/data/creativecommon/kubejs/_lib/x.js') == 'creativecommon'
+		# ZH: the Melting.java edit is in the tree at the PASS time, but the stamped build (abcdef0) has it: tested
 		assert any('code path does not exist' in x[3] for x in qrowlint.lint_file(ROWS / 'ZD.qb'))
 	finally:
-		qplan.jar_state, qplan.history, qrowlint.git_times = old_js, old_hist, old_git
-		qrowlint.newest_change.cache_clear()
-		qplan._files_under.cache_clear()
+		qplan.jar_state, qplan.history, qplan._commit_at, qplan._diff_files, qplan._commit_ok = saved
 
 
 @case('PROC-23 lint: a seeded stale row (source changed after @@reviewed) and a seeded dead id are flagged')
