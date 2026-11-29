@@ -749,6 +749,10 @@
 - **Removed:** Kippers.
 - **New:** Packet Fixer, on clients and the server. Items, block contents and chunks of up to 64 MB are accepted [2 MB].
 
+## World Loading
+
+- **Changed:** Worlds load faster: Steam 'n' Rails no longer reruns its save data update on every world load.
+
 ## Performance & Stability
 
 - **Fixed:** A client with Power Grid crashed when joining a server without it.

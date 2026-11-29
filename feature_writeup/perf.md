@@ -1457,3 +1457,37 @@ work) cut the "via portals" share, fog color sampling most of all.
   redirect on a call Rubidium already redirects. Owner request 2026-11-07. Test CQ-PNE-09.
 
 Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-HT-02 BATCH-FAULT (not judged: scratch server spawn-animals=false discards summoned horses; needs @@prep spawn-animals=true on HT.qb section 1, rerun in R2); SQ-IPO-01 BATCH-FAULT (not judged, stale 770,959 baseline in the shell guard, now the 2^20 ceiling, rerun queued); SQ-IPO-02 BATCH-FAULT (not judged: no truss formed at 2706 -57, needs Immersive Posts truss mechanics, rewrite pass).
+
+## 20. World load and server tick fixes (2026-11-29, [plan_load_tick_perf.md](plan_load_tick_perf.md))
+
+Design, baseline and rulings are in the plan; status in the TODO rows `performance-and-server #9` to `#11`.
+
+- **Steam 'n' Rails data fixer off** (P1): `disableDatafixer = true` in `config/railways-common.toml` (backup in
+  `configs_edited/root_config/`). Rails 1.6.6 ran its own fixer from version 0 on every tag without
+  `Railways_DataVersion`, and saved-data files (1,761 Immersive Petroleum reservoir files in `Workspace`) never get that
+  tag, so they paid on every load. The file is a functional config: `build_deploy.py` ships it to client and server.
+  Accepted limit (owner): pre-Create 0.5.1 monobogeys and the old smokestack / smokebox facing fixes are not converted.
+- **eugene ticks only when needed** (P2, `kubejs/data/eugene/functions/`): `check.mcfunction` (started by `load`,
+  rescheduled every second) sets `#ser_marrow`, `#pig_ranger`, `#fake_trader`, `#lost_llama` in objective
+  `eugene_flags` from typed `limit=1` selectors (`#lost_llama`: a wandering trader with `lost_llama`, `llama_quest` or
+  `llama_found`) and hides a boss bar once when its flag goes 1 -> 0. `tick.mcfunction` holds only
+  `execute if score` lines; `tick_lost_llama_trader` runs once, not once per wandering trader. `summon_pig_ranger` and
+  `mount_ser_marrow` set their flag at once. Entity types from the summons and structure NBT: `ser_marrow` skeleton,
+  `marrow_steed` skeleton horse, `pig_ranger` piglin (the hoglin carries only team `ranger`), `fake` / `lost_llama` /
+  `llama_quest` / `llama_found` wandering trader, `the_lost_llama` trader llama. Every selector is typed except the
+  llama quest's spawn anchor (any entity 96 to 128 blocks from the trader, kept as upstream).
+- **Villager sleeping flag cached** (P3): Compat `mixin/VillagerSleepCacheMixin` on `LivingEntity`, gated on Room For
+  Two. HEAD of `onSyncedDataUpdated` (`m_7350_`) stores whether `SLEEPING_POS_ID` (`f_20942_`) is present; HEAD of
+  `isSleeping` (`m_5803_`) returns it for villagers. Room For Two 0.2.0's `EntityMixin` (`getBoundingBox` TAIL) calls
+  `Villager.isSleeping` on every box read; MCA's `VillagerEntityMCA` extends `Villager` and its `onSyncedDataUpdated`
+  calls super, so both kinds are covered.
+
+Tests (queue PF.qb section 2):
+
+- [ ] **PF-20 Rails fixer off:** config shipped and read; Rails blocks survive a restart (SQ-PF-07); `Workspace` start
+  to join about 30 s shorter, no reservoir samples under `updateWithAllFixers` (CQ-PF-01).
+- [ ] **PF-21 eugene:** flags 0 with nothing present and command functions near zero in a recording (SQ-PF-08); pig
+  ranger, Ser Marrow (also after a restart), fake trader and lost llama quest work from summon or structure
+  (SQ-PF-09 to -12).
+- [ ] **PF-22 villager sleep cache:** the flag follows NBT load and waking for vanilla and MCA villagers (SQ-PF-13);
+  sleeping, waking and Room For Two's share-a-bed look as before on the client (CQ-PF-02).

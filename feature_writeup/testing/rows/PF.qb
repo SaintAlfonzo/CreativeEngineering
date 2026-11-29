@@ -112,3 +112,214 @@ reject /ERROR\] \[KubeJS Server
 @pass No errors; "no JFR recording is running"; events listed as not recorded
 @fails
 @draft no batch holds this row yet
+
+@@section 2
+@@title World load and server tick fixes, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) section 4, [perf.md](../perf.md) 20, TODO `performance-and-server #9` to `#11`)
+@@date 2026-11-29
+@@jars creativecompat
+@@sources config/railways-common.toml kubejs/data/eugene/functions development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/VillagerSleepCacheMixin.java
+@@text
+@@text P1 is a config switch (Steam 'n' Rails), P2 a KubeJS datapack rewrite (eugene), P3 a Creative Compat mixin
+@@text (perf hold jar in `jar_archive/perf_hold/`, not in `mods/` until the wave 1 release gate has run: the scratch
+@@text server takes it with `PGJAR` or a copy into srv/mods). Group A rows share one flat world; a creative bot `qa` stands in for
+@@text a player.
+@@text
+@@table
+## SQ-PF-07 | Steam 'n' Rails data fixer off, Rails blocks survive a restart
+@group A
+@commands Boot; read the config; place a smokestack and a bogey, restart, read them back (PF-20)
+@pass `disableDatafixer = true`; no Rails datafixer error at boot; both blocks still there after the restart
+@fails Config not shipped (build_deploy.py config classes) or the fixer still registers
+bootreject (?i)railways.*datafix.*(error|exception)
+shell grep -n "^disableDatafixer" config/railways-common.toml; grep -q "^disableDatafixer = true" config/railways-common.toml
+> forceload add 0 0
+> setblock 2 -60 2 railways:smokestack_coalburner
+> setblock 4 -60 2 railways:medium_bogey
+restart
+> forceload add 0 0
+> execute if block 2 -60 2 railways:smokestack_coalburner
+> execute if block 4 -60 2 railways:medium_bogey
+count Test passed >= 2
+
+## SQ-PF-08 | eugene functions load; with nothing present every flag is 0
+@group A
+@commands Boot; read the four flags and both boss bars (PF-21)
+@pass No function load error; `#ser_marrow`, `#pig_ranger`, `#fake_trader`, `#lost_llama` have 0; both boss bars hidden
+@fails Name the function from the load error (a selector typo makes the whole function fail to load)
+bootreject Failed to load function eugene:
+> scoreboard players get #ser_marrow eugene_flags
+> scoreboard players get #pig_ranger eugene_flags
+> scoreboard players get #fake_trader eugene_flags
+> scoreboard players get #lost_llama eugene_flags
+> bossbar get ser_marrow visible
+> bossbar get pig_ranger visible
+count has 0 \[eugene_flags\] >= 4
+reject has 1 \[eugene_flags\]
+count is currently hidden >= 2
+look with a perf recording running (SQ-PF-01), the report shows command functions near zero (2026-11-28 baseline: 10% of server-thread samples)
+
+## SQ-PF-09 | Pig ranger: flag at summon, boss bar near a player, hidden after death
+@group A
+@commands Summon through `eugene:summon_pig_ranger` next to the bot, read the flag and bar; kill it, read them after 3 s (PF-21)
+@pass Flag 1 at once, bar shown with the bot within 32 blocks; flag 0 and bar hidden after the kill
+@fails Flag 0 at once: summon_pig_ranger lost its scoreboard line; bar stays shown: check.mcfunction's 1 -> 0 hide
+@absent eugene:summon_pig_ranger (a datapack function, not a registry id)
+> forceload add 0 0
+> execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 -60 8 run function eugene:summon_pig_ranger
+> scoreboard players get #pig_ranger eugene_flags
+expect #pig_ranger has 1 \[eugene_flags\]
+sleep 2
+> bossbar get pig_ranger visible
+expect is currently shown
+> execute if entity @e[type=piglin,tag=pig_ranger]
+expect Test passed
+> kill @e[type=piglin,tag=pig_ranger]
+> kill @e[type=hoglin]
+sleep 3
+> scoreboard players get #pig_ranger eugene_flags
+expect #pig_ranger has 0 \[eugene_flags\]
+> bossbar get pig_ranger visible
+expect is currently hidden
+
+## SQ-PF-10 | Ser Marrow from his structure: flag, steed, phases, after a restart
+@group A
+@commands At midnight `/place template eugene:ser_marrow` by the bot; after 8 s read the flag and look for the steed; restart, read the flag; kill, read flag and bar (PF-21)
+@pass Flag 1 within 2 s; a `marrow_steed` skeleton horse carries him within 6 s; flag 1 again after the restart; flag 0 and bar hidden after the kill
+@fails No steed: summon_skeleton or mount_ser_marrow selector (typed skeleton / skeleton_horse)
+@absent eugene:ser_marrow (a datapack structure template, not a registry id)
+> forceload add 0 0
+> time set midnight
+> gamerule doDaylightCycle false
+> execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld creative
+sleep 3
+> place template eugene:ser_marrow 0 -60 10
+sleep 8
+> scoreboard players get #ser_marrow eugene_flags
+expect #ser_marrow has 1 \[eugene_flags\]
+> execute if entity @e[type=skeleton_horse,tag=marrow_steed]
+> execute if entity @e[type=skeleton,tag=ser_marrow]
+count Test passed >= 2
+> bossbar get ser_marrow visible
+expect is currently shown
+restart
+> forceload add 0 0
+sleep 3
+> scoreboard players get #ser_marrow eugene_flags
+> kill @e[type=skeleton,tag=ser_marrow]
+> kill @e[type=skeleton_horse,tag=marrow_steed]
+sleep 3
+> scoreboard players get #ser_marrow eugene_flags
+> bossbar get ser_marrow visible
+expect #ser_marrow has 0 \[eugene_flags\]
+expect is currently hidden
+look after the restart line the first flag read says has 1 (the segment holds both boots)
+
+## SQ-PF-11 | Fake wandering trader from its camp
+@group A
+@commands `/place template eugene:trader_camp_fake`, read the flag; tp the bot to the trader; look for the illusioner; read the flag after 3 s (PF-21)
+@pass Flag 1; an illusioner appears and the trader drops out of the world; flag 0 after it is gone
+@fails No illusioner: tick_fake_trader not gated on (check.mcfunction fake_trader line)
+@absent eugene:trader_camp_fake (a datapack structure template)
+> forceload add 0 0
+> forceload add 0 32
+> execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld creative
+sleep 3
+> place template eugene:trader_camp_fake 0 -60 20
+sleep 2
+> scoreboard players get #fake_trader eugene_flags
+expect #fake_trader has 1 \[eugene_flags\]
+> execute at @e[type=wandering_trader,tag=fake,limit=1] run tp qa ~ ~ ~
+sleep 2
+> execute if entity @e[type=illusioner]
+expect Test passed
+sleep 3
+> scoreboard players get #fake_trader eugene_flags
+expect #fake_trader has 0 \[eugene_flags\]
+> kill @e[type=illusioner]
+
+## SQ-PF-12 | Trader's Lost Llama quest from its camp, once per tick
+@group A
+@commands `/place template eugene:trader_camp_lost_llama`; an armor stand 100 blocks away as the llama anchor; bot to the trader; then the llama and the bot to the trader (PF-21)
+@pass Flag 1; one `the_lost_llama` trader llama appears 96 to 128 blocks away and the trader takes `llama_quest`; with the llama back the bot gets 32 emeralds (once, not once per trader) and the tags clear; flag 0
+@fails Two llamas or 64 emeralds: the quest ran per trader again
+@absent eugene:trader_camp_lost_llama (a datapack structure template)
+> forceload add 0 0
+> forceload add 0 32
+> forceload add 112 32
+> execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld creative
+sleep 3
+> place template eugene:trader_camp_lost_llama 0 -60 20
+> summon armor_stand 110 -60 25 {Tags:["pf12"],NoGravity:1b}
+sleep 2
+> scoreboard players get #lost_llama eugene_flags
+expect #lost_llama has 1 \[eugene_flags\]
+> execute at @e[type=wandering_trader,tag=lost_llama,limit=1] run tp qa ~ ~ ~
+sleep 3
+> execute store result score #pf12_llamas eugene_flags if entity @e[type=trader_llama,tag=the_lost_llama]
+> scoreboard players get #pf12_llamas eugene_flags
+expect #pf12_llamas has 1 \[eugene_flags\]
+> execute if entity @e[type=wandering_trader,tag=llama_quest]
+expect Test passed
+> clear qa
+> execute at @e[type=wandering_trader,tag=llama_quest,limit=1] run tp @e[type=trader_llama,tag=the_lost_llama] ~1 ~ ~
+> execute at @e[type=wandering_trader,tag=llama_quest,limit=1] run tp qa ~ ~ ~1
+sleep 3
+> execute store result score #pf12_em eugene_flags run clear qa emerald 0
+> scoreboard players get #pf12_em eugene_flags
+expect #pf12_em has 32 \[eugene_flags\]
+sleep 2
+> scoreboard players get #lost_llama eugene_flags
+expect #lost_llama has 0 \[eugene_flags\]
+> kill @e[tag=pf12]
+> kill @e[type=trader_llama]
+> kill @e[type=wandering_trader]
+
+## SQ-PF-13 | Villager sleeping flag follows NBT load and waking (vanilla and MCA)
+@group A
+@commands At midnight, a bed and a villager loaded asleep in it (SleepingX/Y/Z), then the bed removed; the same for an MCA villager (PF-22)
+@pass Each starts with SleepingX present and has none 3 s after its bed is gone (it woke: isSleeping read true from the cached flag); no VillagerSleepCacheMixin error at boot
+@fails SleepingX stays: the cache missed the NBT load (onSyncedDataUpdated hook)
+bootreject (?i)VillagerSleepCache.*(error|fail|exception)
+> forceload add 0 0
+> time set midnight
+> gamerule doDaylightCycle false
+> setblock 6 -60 6 minecraft:red_bed[facing=south,part=head]
+> setblock 6 -60 5 minecraft:red_bed[facing=south,part=foot]
+> summon minecraft:villager 6 -59.4 6 {Tags:["pf13v"],NoAI:0b,PersistenceRequired:1b,SleepingX:6,SleepingY:-60,SleepingZ:6}
+sleep 2
+> data get entity @e[tag=pf13v,limit=1] SleepingX
+expect has the following entity data: 6
+> setblock 6 -60 6 minecraft:air
+> setblock 6 -60 5 minecraft:air
+sleep 3
+> data get entity @e[tag=pf13v,limit=1] SleepingX
+expect Found no elements matching SleepingX
+> setblock 12 -60 6 minecraft:red_bed[facing=south,part=head]
+> setblock 12 -60 5 minecraft:red_bed[facing=south,part=foot]
+> summon mca:female_villager 12 -59.4 6 {Tags:["pf13m"],PersistenceRequired:1b,SleepingX:12,SleepingY:-60,SleepingZ:6}
+sleep 2
+> data get entity @e[tag=pf13m,limit=1] SleepingX
+expect has the following entity data: 12
+> setblock 12 -60 6 minecraft:air
+> setblock 12 -60 5 minecraft:air
+sleep 3
+> data get entity @e[tag=pf13m,limit=1] SleepingX
+count Found no elements matching SleepingX >= 2
+> kill @e[tag=pf13v]
+> kill @e[tag=pf13m]
+
+## CQ-PF-01 | World load without the Rails data fixer
+@group client SP
+@commands Dev instance copy of world `Workspace` (render distance as the 2026-11-28 baseline): join three times; time server start to join from `latest.log`; with a recording, look for `ReservoirRegionDataStorage` under `updateWithAllFixers`; look at a Rails smokestack and bogey placed before the change (PF-20)
+@pass Start to join about 30 s shorter than the baseline (about 56 s); no reservoir samples under the fixer; the smokestack and bogey look as before
+@fails Fixer still runs: the client's config/railways-common.toml did not take the switch
+@draft needs a copy of the owner's `Workspace` world in the scratch client and three timed joins; the next runner writes the steps
+
+## CQ-PF-02 | Villagers sleep, wake and share a bed as before
+@group client
+@commands At night, a vanilla and an MCA villager in beds; watch them sleep and wake at dawn (`/time set day`); Room For Two's share-a-bed with a villager (PF-22)
+@pass Both lie in the bed with Room For Two's offset, stand up at dawn; the share-a-bed action works; no client log error
+@fails Villager floats or stands in the bed: the client flag missed a synced update (assignValues)
+@draft no batch holds this row yet; the next runner writes the steps (shots of the two sleeping villagers and the shared bed)
