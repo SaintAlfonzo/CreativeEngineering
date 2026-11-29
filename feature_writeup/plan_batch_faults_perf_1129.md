@@ -18,12 +18,16 @@ baseline `sp-20261128-234030-exit.md`, client `sp-20261129-0436-pf06-shallow.md`
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=71c467db3560 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 17 open TODO rows (Bug 1, Planned 16), 0 Complete.
+<!-- generated:status_index begin open_work sha1=716bc5272060 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 22 open TODO rows (Bug 5, Planned 16, Testing 1), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
+| `hearth-and-harvest #7` | Bug | S | Scratch FAIL SQ-HH-1563 (r1128q step 28): judged FAIL, cause not read yet |
+| `new-blocks #1` | Bug | S | Scratch FAIL SQ-PS15-27 (r1128q step 44): stick use on ice gives no use line; dragon armor values read 9/12/11/8 |
 | `performance-and-server #19` | Bug | S P | Swap scan of new chunks: ItemMerges reads every container slot, which unpacks unopened loot chests and stalls the server tick |
+| `raspberry-pie-publish #39` | Bug | CQ-RPS-15 | Already Tasted page hover: verify and fix |
+| `seasoning #30` | Bug | S | Scratch FAIL SQ-PS15-07 (r1128q step 42): Salt Melt use on ice, use-count line missing (0 of 1) |
 | `generators-and-tests #32` | Planned | S | Reruns pull in what a row depends on: captures, bots, forceloads and toml edits made by earlier rows of its section |
 | `generators-and-tests #33` | Planned | S | perfBot bots acknowledge teleports as a client does |
 | `generators-and-tests #34` | Planned | S | Dated test baselines refreshed from a gate boot, diffs ignore absent mods |
@@ -35,11 +39,12 @@ baseline `sp-20261128-234030-exit.md`, client `sp-20261129-0436-pf06-shallow.md`
 | `generators-and-tests #40` | Planned | S C | Rewrite pass of the r1126q, r1128q and r1129pf not-simple batch faults after the tool fixes |
 | `performance-and-server #20` | Planned | C P | JEI start 1 to 2 s slower on the perf jars: A/B the loading hooks (JEI stages, filter parts) |
 | `performance-and-server #21` | Planned | S C P | Perf hook overhead: entity and block entity hooks time every call; per-call counting; reload listener split and chunk wait totals in the report |
-| `performance-and-server #22` | Planned | C P | Loaded-chunk costs at render distance 32: A/B 32, 24, 16 on a Workspace copy |
 | `performance-and-server #23` | Planned | S P | Creative Calendar season lookup loads chunks during random ticks |
 | `performance-and-server #24` | Planned | S P | Creative Oxidation property check per random tick: cache per block state |
-| `performance-and-server #25` | Planned | C P | Entity costs in Workspace: Quark glass frames, Cloud Storage balloons, hammerhead shark path searches |
+| `performance-and-server #25` | Planned | C P | Entity costs in Workspace: Quark glass frames, Cloud Storage balloons and every water-pathing mob (deep capture, then a fix per mob) |
 | `performance-and-server #26` | Planned | C P | Serene Seasons melt interval: A/B 4, 8, 16 |
+| `performance-and-server #27` | Planned | C P | Pack default render distance 12 (was 32 in the dev instance), dev instance 8 |
+| `tooltips #21` | Testing | C | Duplicate mod name line in item tooltips (Sapling / Minecraft / Pottable / Minecraft) |
 <!-- generated:status_index end open_work -->
 
 State of the r1126q faults now: of the 173 BATCH-FAULT, HARNESS and INCONCLUSIVE ids, 83 ran again in r1128q steps
@@ -50,7 +55,7 @@ SQ-PS15-17, -18, SQ-PS15B-10, SQ-PST-11b, SQ-MDP-06, SQ-RFX-15, SQ-CDNS-11 (prod
 
 | # | Item (owner's words / finding) | Class | Finding |
 |---|---|---|---|
-| I1 | "fix the known batch test failures" | open | Two readings: batch faults only (harness, row text, mod sets, timing), or also the product FAILs of the same runs. Product FAILs open now: SQ-HH-1563, SQ-PS15-07, SQ-PS15-27 (no TODO row), SQ-JFP-01b (`jars #15`), SQ-MND-18 (`blocks/framed-and-decor #6`), SQ-FDB-07 (`creativedelight/members #53`), SQ-ROLL-11 (owner ruling on `food/types-and-tuning #3`). Plan default: faults only, the FAILs stay on their rows (Q1) |
+| I1 | "fix the known batch test failures" | open -> ruled (R1) | Two readings: batch faults only (harness, row text, mod sets, timing), or also the product FAILs of the same runs. Product FAILs open now: SQ-HH-1563, SQ-PS15-07, SQ-PS15-27 (no TODO row), SQ-JFP-01b (`jars #15`), SQ-MND-18 (`blocks/framed-and-decor #6`), SQ-FDB-07 (`creativedelight/members #53`), SQ-ROLL-11 (owner ruling on `food/types-and-tuning #3`). Ruled R1: faults only; new Bug rows `hearth-and-harvest #7`, `seasoning #30`, `new-blocks #1` for the three without a row |
 | I2 | Reruns lose setup made by an earlier row of the section | premise, confirmed | Captures and bots come from sibling rows: SQ-HH-1502 relied on SQ-HH-1500's bot, SQ-RB-22 on captures S5JA / S5JT, SQ-PS15-18 on L0, SQ-HH-439 on FL; SQ-HH-322 needed SQ-HH-321 added by hand (run doc 2026-11-28 7). `qrerun.py` takes ids only |
 | I3 | Bots cannot do what a client does | premise, confirmed | Forgiving Void needs `connection.awaitingPositionFromClient == null`; perfBot never answers a teleport (`misc-gameplay #3` log, C4). SQ-TSY-01 needs the lazy first-player datapack sync. NumaRevive turns `/kill` into a critical state (r1129g 8.3) |
 | I4 | Rows diff against old baselines | premise, confirmed | SQ-RFX-33 (2026-11-21 dump: 335 `canned_goods:*` CHANGED, `powergrid:zap_projectile` lost in a set without Power Grid), SQ-LOOT-03 (2026-11-17 loot baseline), SQ-TIE-01 (`wgp_new` 2026-10-27, before the namespace move), SQ-SLT-04 (285 vs 290), SQ-FO-01 (358 vs 368), SQ-GLD-11 (milk removed 2026-11-22) |
@@ -67,8 +72,8 @@ SQ-PS15-17, -18, SQ-PS15B-10, SQ-PST-11b, SQ-MDP-06, SQ-RFX-15, SQ-CDNS-11 (prod
 | P3 | P4 part 1b (`#12`) | premise, confirmed | `kubejs/assets/creativedelight/kubejs/_qol/placeable_tooltip.js` still runs `addAdvancedToAll` (strip 5 keys, 5 tag checks per item); Java hook ready: `AllItemTooltips.register(order, ...)`, Creative Delight's slot is 200 (`AllItemTooltips.java` javadoc). Cost not measured |
 | P4 | JEI start 1 to 2 s slower on the perf jars | premise, open | Create registration 1.8 -> 2.7 s in paired joins; T5 hooks (`JeiStage`, `JeiFilterPart` timing 25% of 24,693 calls per part) suspected, not A/B'd |
 | P5 | Entity and block entity hooks time every call (perf.md 3.6) | premise, confirmed | perf.md: about 2.4 us per entity tick on this HPET machine; Workspace ticks 1,950 entities per tick, so about 4.7 ms per tick while a recording runs (estimate). Remaining 0.95 ms of SQ-PF-16 is per-call counting. Recording only: off, one static boolean per hook |
-| P6 | Render distance 32 | open | Workspace (8,600 loaded chunks): chunk-count costs `tickChunks` 8.9, ModernFix `getTickingChunk` 3.9, `purgeStaleTickets` 3.0, `sortContainersToTick` 2.8, Immersive Portals `EntitySync` 2.7, `NaturalSpawner.createState` 2.0 ms/tick (pf06, sampled): about 23 of 48.5 ms. The owner's `options.txt` has 32 / simulation 5 |
-| P7 | Quark glass frames, Cloud Storage balloons, hammerhead sharks | open | Glass frames: 1,536 ticked, 2.17 ms/tick server, renderer 5.65 ms/frame (488 per frame). Balloons: 61, 1.18 ms/tick, 0.67 ms/frame. Hammerhead shark: 2.08 ms/tick and slow ticks to 986 ms in the baseline, a path search of 1,450 ms (pf06). Upstream; deep capture not yet taken |
+| P6 | Render distance 32 | open -> ruled (R3) | Workspace (8,600 loaded chunks): chunk-count costs `tickChunks` 8.9, ModernFix `getTickingChunk` 3.9, `purgeStaleTickets` 3.0, `sortContainersToTick` 2.8, Immersive Portals `EntitySync` 2.7, `NaturalSpawner.createState` 2.0 ms/tick (pf06, sampled): about 23 of 48.5 ms. The owner's `options.txt` has 32 / simulation 5 |
+| P7 | Quark glass frames, Cloud Storage balloons, hammerhead sharks | open -> ruled (R7, R8) | Glass frames: 1,536 ticked, 2.17 ms/tick server, renderer 5.65 ms/frame (488 per frame). Balloons: 61, 1.18 ms/tick, 0.67 ms/frame. Hammerhead shark: 2.08 ms/tick and slow ticks to 986 ms in the baseline, a path search of 1,450 ms (pf06). Upstream; deep capture not yet taken |
 | P8 | Serene Seasons random updates | premise | Already throttled: Creative Calendar `SereneSeasonsMeltThrottleMixin`, `seasonsMeltIntervalTicks = 4`; still 2.03 ms sampled, 1.57 ms measured (pf06) |
 | P9 | Creative Calendar season lookup | premise, confirmed | `SeasonTypes#resolve` waited on chunks 5 times, 4.19 s, longest 2.38 s, inside random ticks (srvshallow chunk waits) |
 | P10 | Creative Oxidation property check | premise, confirmed | `OxidationProperties#hasProperties` 0.68 ms/tick (srvshallow) to 1.25 ms/tick (srvdeep), sampled, in random ticks |
@@ -85,11 +90,19 @@ SQ-PS15-17, -18, SQ-PS15B-10, SQ-PST-11b, SQ-MDP-06, SQ-RFX-15, SQ-CDNS-11 (prod
 | D3 | P8 | clear | A/B intervals 4, 8, 16 on a Workspace copy before changing `seasonsMeltIntervalTicks` | 2026-11-29 | agent default, unconfirmed |
 | D4 | I12 | clear | Steps 59 to 87 fold into the groups of section 3 when judged; no new group without a new root cause | 2026-11-29 | agent default, unconfirmed |
 | D5 | Capture world | clear | As plan_load_tick_perf.md R15: a throwaway copy of `Workspace`, same render distance as the baseline, deleted after | 2026-11-29 | agent default, unconfirmed (R15 carried over) |
+| R1 | I1 scope | open | Faults only; product FAILs stay on their rows; add TODO rows for SQ-HH-1563, SQ-PS15-07, SQ-PS15-27 | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R2 | P1 swap scan fix | open | Skip containers with an unrolled loot table, plus a 2 ms per-tick scan budget | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R3 | P6 render distance | open | "set pack default to 12, set dev instance to 8"; no A/B (replaces B7 `#22`). Perf baselines from now on compare at the new distance (the 2026-11-28 Workspace baseline was 32) | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R4 | P2 JEI cache timing | open | After the Creative Delight tooltip move (B5) and the JEI hook A/B (B6) | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R5 | I5 targets | open | Target finder: census boot, a CSV per seed (no saved fixture worlds) | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R6 | P5 hook stride | open | Entity and block entity hooks stride at the normal level, every call at the deep level | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R7 | P7 glass frames | open | Deep capture first, then decide | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R8 | P7 sharks | open | "deep capture, then chose fix. expand to other water pathfinders": the capture covers every water-pathing mob, fix chosen after | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| D6 | R3 route | clear | The pack ships no `options.txt` (build_deploy.py trees: kubejs, config, defaultconfigs, server; JEI, Rubidium and Sodium Extra option files are player files), so "pack default 12" is a Creative Common client first-launch default: applied once when the game writes a new `options.txt` (no player setting overwritten), switch and value in `creativecommon-client.toml` | 2026-11-29 | agent default, unconfirmed |
 
-### 1b. Open questions (for the owner)
+### 1b. Owner questions
 
-Q1 I1 scope, Q2 P1 fix shape, Q3 P6 render distance, Q4 P2 cache timing, Q5 I5 fixtures, Q6 P5 stride, Q7 P7 glass
-frames, Q8 P7 hammerhead sharks. Asked by the orchestrator; rulings go in the table above.
+Asked 2026-11-29 (Q1 to Q8); answers are R1 to R8 above.
 
 ## 2. Rows
 
@@ -110,10 +123,12 @@ frames, Q8 P7 hammerhead sharks. Asked by the orchestrator; rulings go in the ta
 | B4 | `performance-and-server #24` (Oxidation property cache) | new |
 | B5 | `performance-and-server #12` part 1b (placeable tooltip to Java) | existing (log) |
 | B6 | `performance-and-server #20` (JEI hooks A/B) | new |
-| B7 | `performance-and-server #22` (render distance A/B) | new |
+| B7 | `performance-and-server #27` (render distance 12 pack default, 8 dev); `#22` closed as superseded | new |
 | B8 | `performance-and-server #25` (entity costs: glass frames, balloons, sharks) | new |
 | B9 | `performance-and-server #26` (Serene Seasons interval A/B) | new |
 | B10 | `performance-and-server #13` (JEI cache, P5) | existing, design in plan_load_tick_perf.md |
+| R1 | `hearth-and-harvest #7` (SQ-HH-1563), `seasoning #30` (SQ-PS15-07), `new-blocks #1` (SQ-PS15-27) | new (Bug) |
+| - | Tooltip bug "Duplicate mod-name and Placeable tooltip lines": another agent adds its row and fixes it; cite its id here when it exists (B5 touches the same placeable lines) | reference |
 
 ## 3. Part A: batch faults by root cause
 
@@ -133,7 +148,7 @@ Rows covered: open ids (fixed in-run ids waiting for a rerun are in section 0 an
 | A8 | Client capture driver | `click_widget` maps through the screen's own scale (Diet Log); `jei_search TEXT` sets the filter through JEI's runtime and prints the result count and first ids; `sp.sh wait --pid PID` for a JVM outside the instance; `run_captures.py serve` copies own jars into GAME/mods instead of hard links | tool (Devtools, client_capture) | #39 | 5: CQ-PF-04, SQ-MG-20 (to a client row), CQ-RPS-14, -15 (back to clicks), CQ-PF-03 |
 | A9 | Rewrite pass | doc-pass agent rewrites the rows of A1 to A8 on the new tools; `.qb` lint 0 errors; product questions found in the pass go to their rows | row text | #40 | all of the above |
 
-Not in this plan (product FAILs, on their rows; see Q1): SQ-HH-1563, SQ-PS15-07, SQ-PS15-27, SQ-JFP-01b, SQ-MND-18,
+Not in this plan (product FAILs, on their rows, R1): SQ-HH-1563 (`hearth-and-harvest #7`), SQ-PS15-07 (`seasoning #30`), SQ-PS15-27 (`new-blocks #1`), SQ-JFP-01b, SQ-MND-18,
 SQ-FDB-07, SQ-ROLL-11.
 
 ### 3.2 Slot: r1128q steps 59 to 87 (pending)
@@ -158,11 +173,11 @@ walking bots). Sampled values are shares times the mean tick.
 
 | Rank | Item | Cost | Ours / config / upstream | Measure first | Row |
 |---|---|---|---|---|---|
-| 1 | Loaded-chunk costs at render distance 32 | about 23 ms/tick of 48.5 (six chunk-count items, P6) | config (owner's options) | yes: A/B 32, 24, 16 | #22 |
+| 1 | Loaded-chunk costs at render distance 32 | about 23 ms/tick of 48.5 (six chunk-count items, P6) | config | no: ruled R3 (12 pack default, 8 dev) | #27 |
 | 2 | JEI search strings at every join | 8.5 s of the 12.8 s filter; JEI start 23.5 to 25.7 s | ours (Common) | no (measured) | #13 |
 | 3 | Quark glass frames | 2.17 ms/tick + 5.65 ms/frame (18 fps mean, frame 52 ms) | upstream / world content | yes: deep capture of its tick and renderer | #25 |
 | 4 | Swap scan of new chunks | bots: 1.63 ms/tick, ticks to 6.67 s; loot rolled at load | ours (Common) | no | #19 |
-| 5 | Hammerhead shark path searches | 2.08 ms/tick, ticks to 986 ms (baseline) | upstream (Alex's Mobs) | yes: deep path table | #25 |
+| 5 | Water-pathing mobs (hammerhead shark first) | 2.08 ms/tick, ticks to 986 ms (baseline, sharks) | upstream (Alex's Mobs and others, R8) | yes: deep path table for every water pather | #25 |
 | 6 | Serene Seasons random updates | 1.57 ms measured, 2.03 sampled, at interval 4 | config (Calendar) | yes: 4, 8, 16 | #26 |
 | 7 | Cloud Storage balloons | 1.18 ms/tick + 0.67 ms/frame | upstream / world content | yes | #25 |
 | 8 | Creative Oxidation property check | bots: 0.68 to 1.25 ms/tick | ours | no | #24 |
@@ -177,8 +192,8 @@ walking bots). Sampled values are shares times the mean tick.
 
 | Phase | Row | Fix | Jar | Tests | Changelog |
 |---|---|---|---|---|---|
-| B1 | `#19` | `ItemMerges`: skip a `RandomizableContainerBlockEntity` whose loot table is still set (read the field through an accessor, never `getItem`); those are rewritten on open by `onContainerOpen` (`ItemMerges.java:313`). Queued chunk scan gets a per-tick budget (agent default 2 ms, config key) and carries the rest to the next tick. Same for container entities (`:291`, chest minecarts with loot) | Common | SQ-SWP new row (loot chest in a fresh chunk keeps its `LootTable` tag until opened, merged stacks still rewritten in opened chests), SQ-PF new bot-load row (no tick over 1 s from `ItemMerges`) | yes: fixed server stalls and early loot rolls when new chunks with chests load (after Q2) |
-| B2 | `#21` | Entity and block entity hooks take a stride like the T2 kinds (normal level), every call at the deep level (after Q6); counting stays per call but in a plain int array per hook kind; report: reload listeners show CPU per listener from `prepare` and `apply` events, not the barrier wall time; the chunk wait total in Top causes equals the chunk wait table | Common, tools/perf | SQ-PF-16 A/B again (on minus off inside the spread), CQ-PF-06 report rows | no (tooling) |
+| B1 | `#19` | `ItemMerges`: skip a `RandomizableContainerBlockEntity` whose loot table is still set (read the field through an accessor, never `getItem`); those are rewritten on open by `onContainerOpen` (`ItemMerges.java:313`). Queued chunk scan gets a per-tick budget of 2 ms (R2, config key) and carries the rest to the next tick. Same for container entities (`:291`, chest minecarts with loot) | Common | SQ-SWP new row (loot chest in a fresh chunk keeps its `LootTable` tag until opened, merged stacks still rewritten in opened chests), SQ-PF new bot-load row (no tick over 1 s from `ItemMerges`) | yes: fixed server stalls and early loot rolls when new chunks with chests load (R2) |
+| B2 | `#21` | Entity and block entity hooks take a stride like the T2 kinds (normal level), every call at the deep level (R6); counting stays per call but in a plain int array per hook kind; report: reload listeners show CPU per listener from `prepare` and `apply` events, not the barrier wall time; the chunk wait total in Top causes equals the chunk wait table | Common, tools/perf | SQ-PF-16 A/B again (on minus off inside the spread), CQ-PF-06 report rows | no (tooling) |
 | B3 | `#23` | `SeasonTypes.resolve`: read the biome with `getChunkNow` / a loaded check, fall back to the cached type of the chunk; never load a neighbor chunk from a random tick | Calendar | SQ-CAL new row (bot load: no chunk wait under `SeasonTypes`), existing season rows | yes: fixed short server freezes while exploring |
 | B4 | `#24` | `OxidationProperties.hasProperties`: answer from a per-`BlockState` cache (identity map, cleared on tag and config reload) | Oxidation | SQ-OXD existing rows (behavior), SQ-PF bot-load row | no (same behavior) |
 | B5 | `#12` 1b | Creative Delight client `PlaceableTooltip.register(200, ...)` through `AllItemTooltips`: `TagKey`s resolved once, strip by `TranslatableContents` key (the 5 keys of the script), lines in the `text` color role as `PlantableTooltip` does, behind `[qol] placeableTooltips`; the script becomes an empty stub (as plantable did) | CD | CQ-PF-04 rerun (tooltip lines of 1,549 items identical to pass B0, `readsB0.txt`), CQ-PF JEI join times | no (same lines) |
@@ -190,14 +205,21 @@ On a throwaway `Workspace` copy (D5), three joins per variant, interleaved. JFR 
 | Phase | Row | Measure | Decides |
 |---|---|---|---|
 | B6 | `#20` | JEI start and Create registration with the T5 JEI mixins on and off (system property switch added in B2 if missing) | whether the JEI hooks become deep-only |
-| B7 | `#22` | Server tick and frame at render distance 32, 24, 16 (simulation 5) | a pack default or a note for the owner (Q3) |
-| B8 | `#25` | Deep window on the glass frame wall, the balloons and a shark: tick and renderer split, path search nodes | Q7, Q8 |
+| B8 | `#25` | Deep window on the glass frame wall, the balloons and the water-pathing mobs (R8): tick and renderer split, path search nodes and time per type. Candidates (class scan of `mods/` 2026-11-29 for `WaterBoundPathNavigation`: Alex's Mobs, Upgrade Aquatic, Domestication Innovation, Little Logistics; plus each mod's own navigation subclasses and vanilla fish, squid, dolphin, guardian, turtle, axolotl, frog, drowned; nested Creative Delight members not scanned) | glass frames (R7) and a fix per water pather (R8) |
 | B9 | `#26` | `seasonsMeltIntervalTicks` 4, 8, 16: listener ms/tick and a melt-rate read (snow layers melted per hour on a fixed patch) | D3 value |
+
+### 4.3b B7: render distance (R3, config; not while a scratch run is running)
+
+| Phase | Row | Change | Files | Tests | Changelog |
+|---|---|---|---|---|---|
+| B7 | `#27` | Pack default 12 (D6): Creative Common client sets `renderDistance` 12 on a first launch only (new `options.txt`), switch `[defaults] renderDistance = 12` in `creativecommon-client.toml`, copied to `configs_edited/root_config/config/`; `build_deploy.py` dry run shows the toml in the client payload. Dev instance: the instance's own `options.txt` `renderDistance:8` (player file, never tracked or shipped). The capture defaults (client_capture.md, `renderDistance:6`) stay | Common (client), config | CQ-PF new row: fresh game folder reads 12; existing `options.txt` unchanged | open premise: vanilla 1.19.2 already defaults to 12 on a 64-bit JVM (`Options` constructor), so a first-launch default changes nothing for new installs; only a one-time lowering of existing `options.txt` values above 12 would. Ask before building (which installs, bullet then "Render distance lowered to 12 [kept]") |
+
+Perf baselines from R3 on compare at the new distance: B6, B8, B9 run at render distance 8 on the Workspace copy; the 2026-11-28 baseline (32) stays the old reference only.
 
 ### 4.4 B10: JEI cache
 
 `#13` as designed in plan_load_tick_perf.md Phase 3 (rulings R4 to R6), after B5 and B6 so its gain is measured
-against the final tooltip code. Timing: Q4.
+against the final tooltip code (R4).
 
 ## 5. Verification
 
@@ -213,9 +235,10 @@ B1; `SQ-CAL-` for B3; `SQ-OXD-` for B4. Every A group closes with a rerun drive 
 2. One Devtools build for A2, A6 (verb), A7, A8; install (`installToMods`).
 3. B1 to B5 in one impl session: Common (B1, B2), Calendar (B3), Oxidation (B4), Creative Delight (B5); one build and
    install per jar. Changelog bullets for B1 and B3 in `unreleased.md` with the build.
-4. A4 target census boot and the B6 to B9 measurement pass (scratch runs, when the owner says to run; queue rows written in
+4. A4 target census boot and the B6, B8, B9 measurement pass (at render distance 8) (scratch runs, when the owner says to run; queue rows written in
    steps 1 to 3).
 5. A9 rewrite pass (doc-pass agent) once the r1128q slot (3.2) is judged and the tools are in; then the rerun drive.
-6. B10 JEI cache (`#13`) after B5 and B6.
+6. B10 JEI cache (`#13`) after B5 and B6 (R4).
+7. B7 render distance (`#27`) once the running scratch rerun has ended; before the B6 to B9 measurements so they run at the new distance.
 
 Commits: by path, generated output in its own commit, push `git push origin HEAD:agent_staging`.
