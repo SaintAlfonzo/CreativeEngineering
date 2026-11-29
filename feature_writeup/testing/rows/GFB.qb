@@ -28,7 +28,7 @@ bootreject (?i)Mixin.*(error|fail).*(FallingBlock|ProtoChunk)
 @commands Done + 2 min: `tools/perf/eval/entity_census.py` on the world as in perf.md 12
 @pass `minecraft:falling_block` near 0 (193 in the overall run); gravel item count lower than 21
 @fails Falling blocks remain: check whether they come from a mod's own falling block class or the window was off
-@reviewed 2026-11-16
+@reviewed 2026-11-28
 # needs natural terrain (the overall run was a normal world): on superflat there is no sand or gravel to hold
 bootexpect Done \(
 > chunky center 0 0
@@ -39,7 +39,7 @@ waitlog Task finished 1800
 waitlog verb=tickwarp end=done ticks=2400 180
 > save-all flush
 sleep 10
-shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 $INST/tools/perf/eval/entity_census.py "$L" | grep -iE "falling_block|gravel" | head -10
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 $INST/tools/perf/eval/entity_census.py "$L" | sed -n -e '/minecraft:falling_block/p' -e '/minecraft:gravel/p' -e '/^falling blocks:/,/^item y/p'
 reject verb=\S+ .*done=0
 look shell: minecraft:falling_block near 0 (193 in the overall run); gravel item count lower than 21
 ## SQ-GFB-03 | generated floating sand or gravel holds until a neighbor update, then falls as vanilla
@@ -73,7 +73,7 @@ reject verb=\S+ .*done=0
 @commands Set `[worldgen.systems] holdGeneratedFallingBlocks = false`, new world, repeat SQ-GFB-02
 @pass Falling blocks back near vanilla counts (about 190)
 @fails Switch not read
-@reviewed 2026-11-16
+@reviewed 2026-11-28
 # boot a NEW normal-terrain world with [worldgen.systems] holdGeneratedFallingBlocks = false set before the boot
 bootexpect Done \(
 shell grep -nE "holdGeneratedFallingBlocks" config/creativeworldgen-common.toml; grep -qE "holdGeneratedFallingBlocks = false" config/creativeworldgen-common.toml
@@ -85,7 +85,7 @@ waitlog Task finished 1800
 waitlog verb=tickwarp end=done ticks=2400 180
 > save-all flush
 sleep 10
-shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 $INST/tools/perf/eval/entity_census.py "$L" | grep -iE "falling_block|gravel" | head -10
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 $INST/tools/perf/eval/entity_census.py "$L" | sed -n -e '/minecraft:falling_block/p' -e '/minecraft:gravel/p' -e '/^falling blocks:/,/^item y/p'
 reject verb=\S+ .*done=0
 look shell: falling blocks back near vanilla counts (about 190); set the switch back to true afterwards
 ## SQ-HRU-01
