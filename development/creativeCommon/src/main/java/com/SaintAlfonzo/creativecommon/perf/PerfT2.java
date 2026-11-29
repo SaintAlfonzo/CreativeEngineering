@@ -133,8 +133,10 @@ public final class PerfT2 {
 	 * neighbor update or listener call with a slow clock would cost milliseconds per tick, so each high-frequency hook
 	 * kind times at most {@link #BUDGET_NANOS} of clock reads per tick: once a second its stride (time one call in
 	 * 2^k) is set from the last second's calls. Every call is still counted, times are scaled up to all calls, and the
-	 * events carry how many calls were timed. A call inside an already timed hook is always timed (exact self times).
-	 * The deep level times every call of its hooks and states the cost.
+	 * events carry how many calls were timed. A call inside an already timed hook is always timed (exact self times),
+	 * except listener calls: they do not push onto PerfTimer, so no parent subtracts them, and events posted inside
+	 * timed hooks made 1 in 5 listener calls timed (about 1,000 clock pairs, 2.6 ms per tick with HPET; SQ-PF-16,
+	 * r1129pf). They keep their own stride. The deep level times every call of its hooks and states the cost.
 	 */
 	public static final double TIMER_PAIR_NANOS = calibrate(2000);
 	public static final long BUDGET_NANOS = 50_000L;
@@ -150,7 +152,7 @@ public final class PerfT2 {
 	/** True for the call that gets timed: inside an already timed hook, for the deep level, or one in the kind's stride. */
 	public static boolean timeThis(int kind, boolean deepAll) {
 		CALLS[kind]++;
-		return deepAll || PerfTimer.depth() != 0 || (++COUNTERS[kind] & MASKS[kind]) == 0;
+		return deepAll || (kind != K_LISTENER && PerfTimer.depth() != 0) || (++COUNTERS[kind] & MASKS[kind]) == 0;
 	}
 
 	/** Strides for the next second, from this second's calls per tick and the clock cost. */
