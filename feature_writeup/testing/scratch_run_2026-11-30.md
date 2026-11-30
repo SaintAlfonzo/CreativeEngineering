@@ -554,3 +554,6 @@ superseded and draft rows left out; cheapest first. Runs until the owner stops i
   SQ-CDFW-02, SQ-CDJ-09 item counts. Watch script perf/runs/r1130w2/runner/watch.sh RUN N (step batches, failures,
   stalls). Clean with `w2_clean.py --apply --keep s01,s18,s27` (FIFO fix in); kept s01, s18, s27 for fixers. Main
   items sent in batches 1 (13:47) and 2 (15:16).
+- 15:22 Main: batch 2 items are with the row fixer (SQ-CEN-05, SQ-CEQ-04, SQ-DCM-02 slpash_milk, SQ-CEN-01 and SQ-DCM-02
+  text, SQ-CDJ-09 count); main sends the rerun ids. Next runner: report the fgdtest Weak Stomach result to main when
+  those rows are judged.
