@@ -22,13 +22,14 @@ while true; do
 		age=$(( ( $(date +%s) - $(date -d "$u" +%s 2>/dev/null || date +%s) ) / 60 ))
 		[ "$age" -gt "$STALE" ] && s="$s RUNNER_STALE(${age}min, $(sed -n 's/^Phase: //p' "$R" | cut -c1-80))"
 	fi
-	if [ "$s" != "$prev" ]; then
+	key=$(echo "$s" | sed -E 's/\([^)]*\)//g')   # alert kinds only, so a changing value does not re-alert
+	if [ "$key" != "$prev" ]; then
 		if [ -n "$s" ]; then
 			echo "ALERT$s | jvms: $(bash tools/scratch_query/game_jvms.sh | tr '\n' ' ')"
 		else
 			echo "OK again: mem ${a}MB swap ${st}MB load $l disk ${d}G"
 		fi
-		prev="$s"
+		prev="$key"
 	fi
 	sleep 30
 done
