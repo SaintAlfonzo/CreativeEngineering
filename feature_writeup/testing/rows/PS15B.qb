@@ -1293,60 +1293,73 @@ look shot before and restored: book button right of Back to Game; shot off: no b
 @group A
 @commands Bare-feet bot P walks east from a 4-layer strip, from grass and from a 3-layer strip into 8-layer strips (moveto jumps when blocked); y and modifiers after each; tp on top of 8 layers and sneak 2 s; jump in place from 6 layers
 @pass from 4 layers: P ends inside the 8-layer strip at y -60.0 with the pass-through modifier a1386f64 at -0.600 (walk 0.40); from grass and from 3 layers: P ends on top of the 8-layer strip at y -59.0 (full block height, 16 px); sneaking on top of 8 layers: y stays -59.0; jump from 6 layers: highest y below -59.3 (the 0.63-block powder snow hop cannot reach the top)
-@fails `SnowLayers.collision` full-layer branch, `SnowLayers.entersFull` / `deepIn` (`snowFullEnterLayers` 4), `PassRule.layerWalk` fullWalks (H = 8), `PassValues` sync format 5
+@fails first the "strip intact" say lines (a missing one = the fixture changed, row fault); then `SnowLayers.collision` full-layer branch, `SnowLayers.entersFull` / `deepIn` (`snowFullEnterLayers` 4), `PassRule.layerWalk` fullWalks (H = 8), `PassValues` sync format 5
 @reviewed 2026-11-30
 > difficulty normal
 > time set noon
 > gamerule doDaylightCycle false
+# BF-FIX r1130pub 2026-11-30: run 1 A crossed the 4-layer strip at the 3-layer speed and run 2 E had no pass-through
+# modifier inside the 6-layer cell: a placed strip lost layers mid-row. Random ticks and weather off for the row, each
+# part places its own strip right before it and says it is intact, exact position checks (a dy volume reaches 1 block
+# higher, so the old A check also matched a bot on top)
+> gamerule randomTickSpeed 0
+> weather clear 6000
 > forceload add 992 976 1231 1215
 > execute unless entity P run pbot spawn P 1000.5 -60 990.5 minecraft:overworld survival
 sleep 3
 > pbot moveto-stop P
 > pbot sneak P off
+> zpth input P none
 > item replace entity P armor.feet with minecraft:air
 > fill 1148 -61 1196 1170 -61 1212 minecraft:grass_block
 > fill 1148 -60 1196 1170 -55 1212 minecraft:air
+# A: from 4 layers into 8 -> inside, wading
 > fill 1150 -60 1200 1152 -60 1200 minecraft:snow[layers=4]
 > fill 1153 -60 1200 1158 -60 1200 minecraft:snow[layers=8]
-> fill 1153 -60 1203 1158 -60 1203 minecraft:snow[layers=8]
-> fill 1150 -60 1206 1152 -60 1206 minecraft:snow[layers=3]
-> fill 1153 -60 1206 1158 -60 1206 minecraft:snow[layers=8]
-> fill 1160 -60 1209 1164 -60 1211 minecraft:snow[layers=8]
-> setblock 1162 -60 1210 minecraft:snow[layers=6]
-# BF-FIX r1129cmr2 2026-11-30: `P[...]` is no selector (parse error, every say line lost) -> @a[name=P,...]
-# A: from 4 layers into 8 -> inside, wading
 > tp P 1150.5 -60 1200.5 -90 0
 sleep 2
+> execute if block 1150 -60 1200 minecraft:snow[layers=4] if block 1151 -60 1200 minecraft:snow[layers=4] if block 1152 -60 1200 minecraft:snow[layers=4] run say ps15b28 A strip intact
 > pbot moveto P 1155.5 1200.5 walk 200
 waitlog verb=pbot\.moveto bot=P end= 30
-> execute if entity @a[name=P,x=1153,y=-60,z=1200,dx=5,dy=0.4,dz=0.9] run say ps15b28 A entered 8 from 4
+> execute as @a[name=P,x=1153,y=-61,z=1200,dx=5,dy=0,dz=0.9] at @s if block ~ ~ ~ minecraft:snow[layers=8] run say ps15b28 A entered 8 from 4
 > zpth attrs P
 > data get entity P Pos[1]
 # B: from grass -> blocked, the bot jumps onto the top
+> fill 1153 -60 1203 1158 -60 1203 minecraft:snow[layers=8]
 > tp P 1150.5 -60 1203.5 -90 0
 sleep 2
 > pbot moveto P 1155.5 1203.5 walk 200
 waitlog verb=pbot\.moveto bot=P end= 30
-> execute if entity @a[name=P,x=1153,y=-59.05,z=1203,dx=5,dy=0.1,dz=0.9] run say ps15b28 B on top from grass
+sleep 1
+> execute as @a[name=P,x=1153,y=-60,z=1203,dx=5,dy=0,dz=0.9,nbt={OnGround:1b}] at @s if block ~ ~-0.5 ~ minecraft:snow[layers=8] unless block ~ ~ ~ minecraft:snow run say ps15b28 B on top from grass
 > data get entity P Pos
 # C: from 3 layers -> same as grass
+> fill 1150 -60 1206 1152 -60 1206 minecraft:snow[layers=3]
+> fill 1153 -60 1206 1158 -60 1206 minecraft:snow[layers=8]
 > tp P 1150.5 -60 1206.5 -90 0
 sleep 2
 > pbot moveto P 1155.5 1206.5 walk 200
 waitlog verb=pbot\.moveto bot=P end= 30
-> execute if entity @a[name=P,x=1153,y=-59.05,z=1206,dx=5,dy=0.1,dz=0.9] run say ps15b28 C on top from 3
+sleep 1
+> execute as @a[name=P,x=1153,y=-60,z=1206,dx=5,dy=0,dz=0.9,nbt={OnGround:1b}] at @s if block ~ ~-0.5 ~ minecraft:snow[layers=8] unless block ~ ~ ~ minecraft:snow run say ps15b28 C on top from 3
 > data get entity P Pos
 # D: sneaking on top of 8 layers does not sink
+> fill 1160 -60 1209 1164 -60 1211 minecraft:snow[layers=8]
 > tp P 1161.5 -59 1209.5
 sleep 2
 > pbot sneak P on
 sleep 2
-> execute if entity @a[name=P,x=1161,y=-59.05,z=1209,dx=0.9,dy=0.1,dz=0.9] run say ps15b28 D sneak stays on top
+> execute as @a[name=P,x=1161,y=-60,z=1209,dx=0,dy=0,dz=0,nbt={OnGround:1b}] at @s if block ~ ~-0.5 ~ minecraft:snow[layers=8] unless block ~ ~ ~ minecraft:snow run say ps15b28 D sneak stays on top
 > data get entity P Pos[1]
 > pbot sneak P off
-# E: jump in place from 6 layers (surrounded by 8): the hop stays below the top
+# E: jump in place from 6 layers (surrounded by 8): the hop stays below the top. The bot settles in the cell first
+# (its pass-through state is set before the first jump), then jumps.
+> fill 1160 -60 1209 1164 -60 1211 minecraft:snow[layers=8]
+> setblock 1162 -60 1210 minecraft:snow[layers=6]
 > tp P 1162.5 -60 1210.5
-sleep 2
+sleep 3
+> execute if block 1162 -60 1210 minecraft:snow[layers=6] run say ps15b28 E cell intact
+> zpth attrs P
 > tag P add P
 # BF-FIX r1129cmr2 2026-11-30: the jump input set after the watch started never registered (y stayed -60); the order
 # of SQ-PS15B-04 (input first, then the watch)
@@ -1355,10 +1368,15 @@ sleep 2
 sleep 3
 > zpth input P none
 sleep 1
+> execute if block 1162 -60 1210 minecraft:snow[layers=6] run say ps15b28 E cell intact after
 > fill 1148 -60 1196 1170 -60 1212 minecraft:air
+> gamerule randomTickSpeed 3
+expect ps15b28 A strip intact
 expect ps15b28 A entered 8 from 4
 expect ps15b28 B on top from grass
 expect ps15b28 C on top from 3
 expect ps15b28 D sneak stays on top
+expect ps15b28 E cell intact
+expect ps15b28 E cell intact after
 reject verb=pbot\.\S+ .*error=
-look A: zpth attrs shows a1386f64 at -0.600; E: the watch lines' y stay below -59.3 while P jumps (no line at -59.0)
+look A: zpth attrs shows a1386f64 at -0.600; E: the attrs line before the jump shows a1386f64 at -0.429 and the watch lines' y stay below -59.3 with mod=-0.429 while P jumps (no line at -59.0 or above)
