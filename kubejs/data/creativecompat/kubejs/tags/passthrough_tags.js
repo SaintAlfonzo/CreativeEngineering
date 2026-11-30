@@ -134,7 +134,7 @@ ServerEvents.tags('entity_type', e => {
 	t.add(e, 'creativecompat:passthrough_exempt/cobweb', ['minecraft:spider', 'minecraft:cave_spider'])
 	t.add(e, 'creativecompat:passthrough_exempt/bush', ['minecraft:fox', 'minecraft:bee'])
 	// rabbits and cats: G7.14 (exempt from the slowdown and the thorns; the deep-pile path block still applies)
-	t.add(e, 'creativecompat:passthrough_exempt/layers', ['minecraft:rabbit', 'minecraft:cat'])
+	t.add(e, 'creativecompat:passthrough_exempt/layers', ['minecraft:rabbit', 'minecraft:cat', 'cozys-improved-cats:improved_cat'])
 	// foxes and bees: Immersive Weathering's leaf pile rule, leaf layers only (plan_misc_1117.md 1): they move through
 	// leaf piles and bamboo leaves unslowed but never plan a path through a deep pile (surface/LeafThorns.pathType);
 	// snow layers slow them as any other mob
@@ -145,7 +145,8 @@ ServerEvents.tags('entity_type', e => {
 	// Light mobs stand on snow layers (G11). Owner ruling: cats, spiders, every bird (Alex's Mobs included);
 	// the rest are small modded mobs picked from the entity dump. Mobs of an absent mod are skipped by the helper.
 	t.add(e, 'creativecompat:snow_layer_light', ['minecraft:fox', 'minecraft:rabbit', 'minecraft:endermite',
-		'minecraft:silverfish', 'minecraft:cat', 'minecraft:ocelot', 'minecraft:spider', 'minecraft:cave_spider',
+		'minecraft:silverfish', 'minecraft:cat', 'cozys-improved-cats:improved_cat', 'minecraft:ocelot',
+		'minecraft:spider', 'minecraft:cave_spider',
 		'minecraft:chicken', 'minecraft:parrot', 'minecraft:frog', 'minecraft:bat', 'minecraft:bee', 'minecraft:allay',
 		'neapolitan:plantain_spider',
 		'alexsmobs:bald_eagle', 'alexsmobs:blue_jay', 'alexsmobs:crow', 'alexsmobs:hummingbird',

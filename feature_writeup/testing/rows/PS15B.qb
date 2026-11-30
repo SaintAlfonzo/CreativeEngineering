@@ -1079,7 +1079,7 @@ look tick_field and tick_web_cube medians under 1000; the two _recount rows pres
 ## SQ-PS15B-23 | light mobs stand on snow layers 5, heavy mobs sink: rabbit, fox, chicken, cat, baby cow on top; cow, zombie, wolf, Alex's Mobs tiger in
 @group A
 @reviewed 2026-11-30
-@commands A walled row of ten 2 x 3 cells of snow layers 5 (x 1100 to 1128, z 1160 to 1162, one mob per cell), one each of rabbit, fox, chicken, cat, baby cow (`{Age:-24000}`), cow, zombie (iron helmet), wolf, `alexsmobs:tiger`, a zombie in leather boots, all `{PersistenceRequired:1b}` with movement speed base 0 and Jump Boost -9 (they cannot walk or jump, only fall); after 5 s read each mob's Y with `/cdevtest entities`
+@commands A walled row of ten 2 x 3 cells of snow layers 5 (x 1100 to 1131, z 1160 to 1162, one mob per cell, the tiger two cells from the wolf), one each of rabbit, fox, chicken, cat (Cozy's Improved Cats converts it to `cozys-improved-cats:improved_cat`), baby cow (`{Age:-24000}`), cow, zombie (iron helmet), wolf, `alexsmobs:tiger`, a zombie in leather boots, all `{PersistenceRequired:1b}` with movement speed base 0 and Jump Boost -9 (they cannot walk or jump, only fall); after 10 s read each mob's Y with `/cdevtest entities`
 @pass rabbit, fox, chicken, cat, baby cow: Y -59.375 (on top of 5 layers); cow, zombie, wolf, tiger: Y -60 (sunk to the ground); a zombie in leather boots stands on top
 @fails `PassThrough` light-mob collision (`creativecompat:passthrough_exempt/layers` and the layer collision for living entities, plan_passthrough.md); a mob not found: it was discarded (the row restarts with spawn-animals=true) or walked more than 1 block from its spawn x
 # r1126q (2026-11-26): prep servers run spawn-animals=false and discard every Animal (gotchas, Difficulty, spawning and mobs), so the row restarts once with spawn-animals=true and spawn-npcs=true and puts them back at the end; night + difficulty normal so the zombies live
@@ -1087,13 +1087,13 @@ edit sed -i -e 's/^spawn-animals=.*/spawn-animals=true/' -e 's/^spawn-npcs=.*/sp
 restart
 bootexpect Done \(
 # BF-FIX r1128q 2026-11-29: 9 of 10 boxes empty: in the shared 10 x 3 pen the mobs walked off their 1-block slots within 5 s (the found cow sat at x 1107, both zombies near x 1105), so each 1.2 box missed its mob -> each mob gets its own walled 2 x 3 cell (x 1100+3i to 1101+3i, stone walls between), the read box is the cell (radius 1 around its west block)
-> forceload add 1096 1156 1132 1166
+> forceload add 1096 1156 1136 1166
 sleep 3
 > difficulty normal
 > time set night
 > gamerule doDaylightCycle false
 > gamerule doMobSpawning false
-> fill 1099 -60 1159 1129 -57 1163 minecraft:stone hollow
+> fill 1099 -60 1159 1132 -57 1163 minecraft:stone hollow
 > fill 1102 -59 1160 1102 -58 1162 minecraft:stone
 > fill 1105 -59 1160 1105 -58 1162 minecraft:stone
 > fill 1108 -59 1160 1108 -58 1162 minecraft:stone
@@ -1103,7 +1103,8 @@ sleep 3
 > fill 1120 -59 1160 1120 -58 1162 minecraft:stone
 > fill 1123 -59 1160 1123 -58 1162 minecraft:stone
 > fill 1126 -59 1160 1126 -58 1162 minecraft:stone
-> fill 1100 -60 1160 1128 -60 1162 minecraft:snow[layers=5]
+> fill 1129 -59 1160 1129 -58 1162 minecraft:stone
+> fill 1100 -60 1160 1131 -60 1162 minecraft:snow[layers=5]
 # BF-FIX r1130pub 2026-11-30: summoned 2 s apart with AI on, the mobs were read about 25 s after the first summon:
 # the cat left its cell (n=0) and the wolf hopped onto the 5-layer top (y -59.357). Each mob is summoned with
 # Slowness 128 (no walking) and Jump Boost -9 (no jump power) so it only settles under gravity; NoAI is not used
@@ -1113,6 +1114,11 @@ sleep 3
 # a sunk mob walking into a block climbs at ladder speed), read mid-climb at y -59.74 / -59.35. Movement speed base 0 in
 # the summon NBT instead; Jump Boost works from NBT (read live). Whole-pen read and the cat's position added: the cat
 # was missing in both runs.
+# BF-FIX r1130pubr3 2026-11-30: Cozy's Improved Cats turns every summoned cat into cozys-improved-cats:improved_cat
+# (read that type; it sank to -59.58 until Compat added it to #creativecompat:snow_layer_light, owner ruling: cats are
+# light); the tiger hit the wolf over the wall (alexsmobs:tiger -> minecraft:wolf damage line): the tiger gets its own
+# cell at x 1130-1131 with an empty cell 1127-1128 between, the booted zombie moves to 1124-1125; the read waits 10 s
+# (the adult cow and zombie were still sinking at the 5 s read)
 > kill @e[tag=ps23]
 > summon minecraft:rabbit 1101.0 -58 1161.5 {Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],ActiveEffects:[{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],Tags:["ps23"],PersistenceRequired:1b}
 > summon minecraft:fox 1104.0 -58 1161.5 {Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],ActiveEffects:[{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],Tags:["ps23"],PersistenceRequired:1b}
@@ -1122,25 +1128,25 @@ sleep 3
 > summon minecraft:cow 1116.0 -58 1161.5 {Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],ActiveEffects:[{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],Tags:["ps23"],PersistenceRequired:1b}
 > summon minecraft:zombie 1119.0 -58 1161.5 {Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],ActiveEffects:[{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}],Tags:["ps23"],PersistenceRequired:1b}
 > summon minecraft:wolf 1122.0 -58 1161.5 {Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],ActiveEffects:[{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],Tags:["ps23"],PersistenceRequired:1b}
-> summon alexsmobs:tiger 1125.0 -58 1161.5 {Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],ActiveEffects:[{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],Tags:["ps23"],PersistenceRequired:1b}
-> summon minecraft:zombie 1128.0 -58 1161.5 {Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],ActiveEffects:[{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{},{id:"minecraft:iron_helmet",Count:1b}],Tags:["ps23"],PersistenceRequired:1b}
-sleep 5
+> summon alexsmobs:tiger 1131.0 -58 1161.5 {Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],ActiveEffects:[{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],Tags:["ps23"],PersistenceRequired:1b}
+> summon minecraft:zombie 1125.0 -58 1161.5 {Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}],ActiveEffects:[{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{},{id:"minecraft:iron_helmet",Count:1b}],Tags:["ps23"],PersistenceRequired:1b}
+sleep 10
 > cdevtest entities 1100 -60 1161 1 type=minecraft:rabbit
 > cdevtest entities 1103 -60 1161 1 type=minecraft:fox
 > cdevtest entities 1106 -60 1161 1 type=minecraft:chicken
-> cdevtest entities 1109 -60 1161 1 type=minecraft:cat
+> cdevtest entities 1109 -60 1161 1 type=cozys-improved-cats:improved_cat
 > cdevtest entities 1112 -60 1161 1 type=minecraft:cow
 > cdevtest entities 1115 -60 1161 1 type=minecraft:cow
 > cdevtest entities 1118 -60 1161 1 type=minecraft:zombie
 > cdevtest entities 1121 -60 1161 1 type=minecraft:wolf
-> cdevtest entities 1124 -60 1161 1 type=alexsmobs:tiger
-> cdevtest entities 1127 -60 1161 1 type=minecraft:zombie
-> cdevtest entities 1114 -60 1161 16
-> execute as @e[tag=ps23,type=minecraft:cat] run data get entity @s Pos
+> cdevtest entities 1130 -60 1161 1 type=alexsmobs:tiger
+> cdevtest entities 1124 -60 1161 1 type=minecraft:zombie
+> cdevtest entities 1116 -60 1161 17
+> execute as @e[type=cozys-improved-cats:improved_cat,x=1099,y=-61,z=1159,dx=33,dy=4,dz=4] run data get entity @s Pos
 expect verb=entities type=minecraft:rabbit uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
 expect verb=entities type=minecraft:fox uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
 expect verb=entities type=minecraft:chicken uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
-expect verb=entities type=minecraft:cat uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
+expect verb=entities type=cozys-improved-cats:improved_cat uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
 expect verb=entities type=minecraft:cow uuid=\S+ x=1\d+(\.\d+)? y=-59\.37\d* z=
 expect verb=entities type=minecraft:cow uuid=\S+ x=1\d+(\.\d+)? y=-60(\.0+)? z=
 expect verb=entities type=minecraft:zombie uuid=\S+ x=1\d+(\.\d+)? y=-60(\.0+)? z=
@@ -1151,11 +1157,12 @@ reject \[cdevtest\] verb=entities .*done=0
 count verb=entities done=1 == 11
 look each of the ten lines names its mob type and a y of -59.375 (light mobs, the leather-booted zombie) or -60 (cow, zombie, wolf, tiger); a missing line = the mob moved off its spawn or was discarded
 > kill @e[tag=ps23]
-> fill 1099 -60 1159 1129 -57 1163 minecraft:air
+> kill @e[type=cozys-improved-cats:improved_cat,x=1099,y=-61,z=1159,dx=33,dy=4,dz=4]
+> fill 1099 -60 1159 1132 -57 1163 minecraft:air
 > gamerule doDaylightCycle true
 > gamerule doMobSpawning true
 > time set noon
-> forceload remove 1096 1156 1132 1166
+> forceload remove 1096 1156 1136 1166
 edit sed -i -e 's/^spawn-animals=.*/spawn-animals=false/' -e 's/^spawn-npcs=.*/spawn-npcs=false/' server.properties
 restart
 
