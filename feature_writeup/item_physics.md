@@ -218,8 +218,12 @@ Replaces R8 of plan_scratch_fixes_r1126q.md (Rustic Delight coffees in the food 
 - Furnace: glass -> dirty glass, dirty glass -> dirty shards (replaces Quark's dirty glass -> clean glass recipe).
 - Blast furnace: glass -> clear or colored shards, shards -> dirty shards.
 - Shard outputs of both machines are at most half the input's glass value, and 1 where the recipe cannot give more.
-- To confirm at build: the wood family's 25 % ash chance is unchanged by the 1 s delay; one bottle gives one shard;
-  Canned Goods sodas report no empty container today.
+- Wood keeps its 25 % ash chance, after the 1 s delay (owner, 2026-11-30).
+- An empty glass bottle gives 0 to 2 shards.
+- Canned sodas pop after 5 s with `pneumaticcraft:short_hiss` (vanilla fire extinguish sound without
+  PneumaticCraft) and drop nothing.
+- Splash and lingering potions burst in fire after the delay and apply their splash or cloud there.
+- Lava destroys drinks and glass containers outright: no empty container, no shards, no burst.
 
 ## 5. File map
 

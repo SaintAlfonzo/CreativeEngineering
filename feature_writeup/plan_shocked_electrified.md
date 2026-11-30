@@ -1,14 +1,14 @@
 # Shocked rework and electrified blocks: plan (2026-11-29)
 
-<!-- generated:status_index begin open_work sha1=e82a3a7d5254 -->
+<!-- generated:status_index begin open_work sha1=3b1e6f2cf17a -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 10), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `effects #29` | Planned | S C | Shocked becomes a Creative Common effect with levels I to III: no walking or crouching, then no looking around or item switching, then no item use; FOV zoom; jump, chat and inventory still work |
-| `effects #30` | Planned | S | Shocked sources: lightning strike, revolver with Amplifier Electron Tubes, Immersive Engineering and Power Grid live wire contact, Tesla coil kept |
+| `effects #30` | Planned | S | Shocked sources: lightning strike, revolver with Amplifier Electron Tubes, Immersive Engineering and Power Grid live wire contact, Tesla coil kept, and contact with a shocked entity |
 | `effects #31` | Planned | S | Use items when Shocked server option (off): random use and attack with both hands, never breaking or placing a block, closes an open screen; rate per level |
-| `electrified-blocks #1` | Planned | S C | Electrified lanes: metal blocks on one axis between two same-tier connectors hammered in; sparks, damage and push on sides and bottom, Shocked on top; doors, trapdoors and gates open or close the circuit; WTHIT shows voltage and circuit state |
+| `electrified-blocks #1` | Planned | S C | Electrified rows: one metal between two same-tier connectors hammered in; sparks, damage and push on sides and bottom, Shocked on top; doors, trapdoors and gates open or close the circuit; WTHIT voltage, state, conductivity and distance; JEI page |
 | `electrified-blocks #2` | Planned | S C | Faraday Gloves in the Curios hands slot cover mining and using live blocks; the full Faraday armor set blocks every electric source |
 | `electrified-blocks #3` | Planned | S C | Insulated metal blocks: full block, fence, bars, door, trapdoor and fence gate made from any metal one plus rubber; never conduct; no recipe back |
 | `electrified-blocks #4` | Planned | S C | Electrified pylons LV, MV and HV: powered from top or bottom, same voltage on every face, side connectors tap power out, rubber insulation per face (axe scrapes it off) |
@@ -98,6 +98,17 @@ Push direction: ruled in R37.
 | R41 | Faraday armor recipes | Approved as in [faraday_recipes.png](shock_faraday/faraday_recipes.png). P aluminum plate, R `create_dd:rubber`, L ersatz leather, G matching vanilla leather piece, F Faraday Glove. Helmet ` P ` / `PGP` / `RLR`; chestplate `PRP` / `PGP` / `FPF`; leggings `PLP` / `PGP` / `R R`; boots `P P` / `PGP` / `R R`; glove ` R ` / `RPR` / `PLP` (2026-11-30, replaces ` L ` / `PPP` / ` R `). The sheet shows the chosen `feet` glove texture; [faraday_recipes_original.png](shock_faraday/faraday_recipes_original.png) shows the `original` one |
 | R42 | Faraday armor stats | Same protection as iron (helmet 2, chestplate 6, leggings 5, boots 2), enchantability 5 |
 | R43 | Player writeup | [shock_faraday.md](shock_faraday.md), to be published on the CurseForge project page once built |
+| R44 | Glove texture at release (2026-11-30) | The `feet` texture ships at pack distribution (confirms `electrified-blocks #6`) |
+| R45 | Shocked in the air; cure (2026-11-30) | While the target is airborne Shocked acts one level lower (I none, II as I, III as II). No cure; it only expires |
+| R46 | Row length (replaces R10 and the per-shape distance of S3) | Good conductors (copper, gold, electrum, aluminum) 32 blocks, other metals 16; shape does not matter; configurable. Physics note: at equal budget thicker shapes reach farther (cross-section for DC, perimeter for AC), so a shape ladder would never be inverted |
+| R47 | Row material | A row is one metal; any shapes of it mix, and a different metal breaks the row |
+| R48 | Conductivity | Flat tiers: copper, gold, electrum, aluminum 1.0, every other metal 0.5. WTHIT shows conductivity and maximum distance on electrified blocks |
+| R49 | JEI | A JEI page explains block electrification |
+| R50 | Pylon defaults | 8 blocks per pylon; loss is IE's per-16-blocks wire loss of the tier, averaged over the pylon |
+| R51 | Insulated recipe | 1 metal block (any shape) + 1 rubber -> 1 insulated block of that shape |
+| R52 | Breaking and unhammering | Breaking a block in the row (not a state toggle) returns both connectors to the unembedded state. Unhammering one connector unembeds both. Mining the block a connector is supported by drops that connector and unembeds the other |
+| R53 | Faraday recycling | Each of the four armor pieces smelts into 1 aluminum ingot (replaces IE's nugget). The glove has no recycling ruled |
+| R54 | Collision with a shocked entity (2026-11-30) | Any shocked mob or player passes it on to any mob or player: III gives II for 2 s, II gives I for 1 s, I gives no effect, push only. Push 0.2 away from the shocked entity and back along the direction of approach (blocks and wires 0.4), no damage. A short per-pair cooldown stops bouncing back and forth. The full Faraday set blocks it |
 
 ## 3. Development plan
 
@@ -144,3 +155,4 @@ S1 `effects #29`, S2 `effects #30`, S2b `effects #31`, S3 `electrified-blocks #1
 - 2026-11-29: worn-model textures for both glove variants built (`faraday_glove_model_feet.png`, `faraday_glove_model_original.png`); preview of the worn cuboid with both and the four armor palettes: `todo/faraday_glove_worn_preview.png`. The code half of the switch (option, item model override, Curios renderer) is built with the glove item in S4.
 - 2026-11-29: owner: the worn model uses one texture for both glove variants, the original glove palette in rank mode (`faraday_glove_model.png`); the switch only changes the item (inventory) texture. The per-variant worn textures and the swap-mode comparison were dropped.
 - 2026-11-30: open-decision prompts (R37 to R43): push direction, Faraday set and chestplate, Shocked on mobs, armor recipes and stats, player writeup `shock_faraday.md` with recipe sheets. Glove recipe changed to ` R ` / `RPR` / `PLP` (owner); the `feet` texture is the chosen glove texture (the shipped default switch stays with `electrified-blocks #6`).
+- 2026-11-30: second prompt round (R44 to R53): glove at release, Shocked in the air, row length and conductivity, JEI page, pylon defaults, insulated recipe, unhammering, recycling.
