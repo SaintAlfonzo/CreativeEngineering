@@ -548,3 +548,9 @@ superseded and draft rows left out; cheapest first. Runs until the owner stops i
 - 12:20 Row fixer batch 1 (188ee8be9, row faults only): SQ-VP-06 (BBQF.qb copy, mason jar only per owner ruling dishes/jams #1), SQ-SALT2-06 (dry salt block away from the melt water), SQ-ATC-02 (expect tightened) queued in rerun.txt.
 - 12:20 Rerun pass w2r1 (SQ-PSM-05, SQ-VTDA-11, SQ-VP-06, SQ-SALT2-06, SQ-ATC-02; list moved to perf/runs/r1130w2/rerun1.txt): `perf/runs/r1130pub/w2_rerun_chain.sh r1130w2r1 perf/runs/r1130w2/rerun.plan.json` writes drive/STOP, waits for the wave 2 driver to end after its step, runs the rerun drive, then resumes r1130w2 (log perf/runs/r1130pub/chain_r1130w2r1.log). New fixes go to perf/runs/r1130w2/rerun.txt.
 - 12:22 Step 5 (SQ-CBA-14, modset port_chain chain -kubejsdelight -SereneSeasons -morejs) failed at boot: crash-2026-11-30_12.15.55-fml (creativebrewing requires morejs 0.3.0+, creativedelight requires kubejsdelight 1.1.2+, creativecalendar requires sereneseasons): the row's reduced set drops jars the current Creative jars require. BATCH-FAULT (modset, not simple); sent to main. Step 6 (CBA group B) was cut by the STOP and resumes from its first row.
+- 15:20 Resume note (successor runner 2 handing back): judged through step 40 (s39) plus passes w2r1, w2r2; next to
+  judge: s40 onward (step 41 up). rerun.txt holds SQ-CM-31 (next pass w2r3: copy rerun.txt to rerun3.txt, `qrerun.py`,
+  then `w2_rerun_chain.sh r1130w2r3 perf/runs/r1130w2/rerun3.plan.json` detached). Held for the end `/dumpall`:
+  SQ-CDFW-02, SQ-CDJ-09 item counts. Watch script perf/runs/r1130w2/runner/watch.sh RUN N (step batches, failures,
+  stalls). Clean with `w2_clean.py --apply --keep s01,s18,s27` (FIFO fix in); kept s01, s18, s27 for fixers. Main
+  items sent in batches 1 (13:47) and 2 (15:16).
