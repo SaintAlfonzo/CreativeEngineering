@@ -97,10 +97,10 @@ waitlog Saved the game 120
 look shell: five "is loaded from ... backported" member lines (Display, Fungi, Miner's, Veggies, Vintage); 12 blocks placed at home+offsets (README.txt)
 
 ## SQ-CDJ-09 | CD jar nests 20 members; five port items exist
-@reviewed 2026-11-26
+@reviewed 2026-11-30
 @group A (Boot 1)
 @commands Boot; `grep -nE "\[creativedelight\] members:\|NOT loaded\|not from the Creative Delight jar\|not nested" logs/latest.log`; `grep -ciE "error\|exception" logs/latest.log` against the last r1101 boot; `ls OUT/srv/mods \| grep -i backported` (must be empty); `/give @p` one item each: `veggiesdelight:cauliflower`, `vintagedelight:cheese_slice`, `fungidelight:inky_cap_mushroom`, `miners_delight:cave_carrot`, `displaydelight:abd_duck_noodles`; after `/dumpall` count `OUT/srv/kubejs/exported/items_by_mod/<ns>.json` items
-@pass `Done (`; `members:` line lists 20 ids with no `(NOT loaded: ...)`; no not-nested line; no `backported*` jar in the srv `mods/`; all five `/give` work; item counts at least the 2026-10-24 dump: displaydelight 212, fungidelight 32, miners_delight 69, veggiesdelight 89, vintagedelight 134 (higher is fine: later port builds added items)
+@pass `Done (`; `members:` line lists 20 ids with no `(NOT loaded: ...)`; no not-nested line; no `backported*` jar in the srv `mods/`; all five `/give` work; item counts at least the 2026-10-24 dump: displaydelight 212, fungidelight 32, veggiesdelight 89, vintagedelight 134 (higher is fine: later port builds added items); miners_delight exactly 51 (50 `MDItems` + CD's `raw_improvised_barbecue_stick`; 69 before the copper cup family was removed 2026-11-02, [miners_delight.md](../miners_delight.md))
 @fails Member missing: `bundle_members` or the jarjar `metadata.json` of the CD build; a not-nested line: a standalone jar slipped into the srv `mods/` (prep_srv.sh drop list); fewer items: compare that member's `-NN` jar in `META-INF/jarjar/` with build/libs
 @from batches/r1102/b1_main.qb
 bootexpect Done \(
@@ -130,7 +130,7 @@ reject CDJ5 home marker missing
 > give cdj displaydelight:abd_duck_noodles
 count Gave 1 +\[ >= 5
 reject Unknown item|No player was found
-look item counts per namespace (displaydelight 212, fungidelight 32, miners_delight 69, veggiesdelight 89, vintagedelight 134 or more) are SQ-CDJ-09b after /dumpall; error count in rows/SQ-CDJ-09.shell.txt against the last r1101 boot
+look item counts per namespace (displaydelight 212, fungidelight 32, veggiesdelight 89, vintagedelight 134 or more; miners_delight exactly 51) are SQ-CDJ-09b after /dumpall; error count in rows/SQ-CDJ-09.shell.txt against the last r1101 boot
 
 ## SQ-CDJ-10 | Display switch off: no error, Display blocks still place and drop
 @group A (Boot 2)

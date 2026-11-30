@@ -171,8 +171,9 @@ the goose golden egg
 
 ### 1.4 Miner's Delight (Backported Miners)
 
-- **A merge, not just a port:** the live 1.1.2 (Forge 1.19.2) and 1.4.5 in one jar, mod id `miners_delight`; 69 items,
-  10 blocks, 4 potions, 18 loot modifiers; Union of ids, 1.4.5 wins; `hot_cocoa_cup` dropped (not in 1.4.5, no art).
+- **A merge, not just a port:** the live 1.1.2 (Forge 1.19.2) and 1.4.5 in one jar, mod id `miners_delight`; 51 items in the namespace since the copper cup family was removed
+  (2026-11-02, [miners_delight.md](miners_delight.md); was 69): 50 in the member's `MDItems` plus
+  `raw_improvised_barbecue_stick` from CD's `cd_transition_items.js`; 10 blocks, 4 potions, 18 loot modifiers; Union of ids, 1.4.5 wins; `hot_cocoa_cup` dropped (not in 1.4.5, no art).
 - **Licence: all rights reserved, code too.** The strictest of the six: the jar holds only a fresh implementation (about
   3,100 lines written from behavior, not translated) and reads art, data, recipes, loot and lang from the donor
   `miners_upstream/miners_delight-1.20.1-1.4.5-backport.jar` (sha1-pinned in `UpstreamJars`). Pack data changes go through

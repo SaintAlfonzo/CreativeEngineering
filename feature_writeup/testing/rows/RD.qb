@@ -900,12 +900,12 @@ look the cave_soup stack in slot 4 (meal), its Count
 ## SQ-MDP-05 | Miner's items exist, hot_cocoa_cup removed
 @group A
 @commands probe: count registry entries in namespace `miners_delight`; `/give @p` each of `hot_cocoa_cup`, `arthropod`, `cooked_arthropod`, `spider_leg`, `baked_spider_leg`, `moss`, `copper_carrot`, `crunchy_bar`, `nutritional_bar`, `golden_nutritional_bar`, `bat_cookie`, `bat_soup`, `insect_stew` (the cups are gone since the cup drop: SQ-CUP-02)
-@pass MND-02 server half: 69 items minus `hot_cocoa_cup`, which must not exist (changelog: removed); every other id exists; no `Unknown item` line from `item_dict.js` or the loot/recipe scripts naming `miners_delight`
+@pass MND-02 server half: 51 items in `miners_delight` (50 `MDItems` + CD's `raw_improvised_barbecue_stick`; 69 before the copper cup family was removed 2026-11-02, [miners_delight.md](../miners_delight.md)); `hot_cocoa_cup` must not exist (changelog: removed); every other id exists; no `Unknown item` line from `item_dict.js` or the loot/recipe scripts naming `miners_delight`
 @fails `item_dict.js` keys; the port's drop of the cup (`MinersTranslator` or the item registry) **Superseded 2026-11-02 by SQ-CUP (cups removed): drop the cup parts.**
 @jars creativedelight creativeworldgen
 @from batches/r1102/b1_main.qb
 @absent miners_delight:hot_cocoa_cup (removed; the row checks /give fails)
-@reviewed 2026-11-17
+@reviewed 2026-11-30
 # self-contained since r1118 (judge-11, 2026-11-18): s1home marker capture and forceload from SQ-VP-04 (not in the r1118 plan)
 > execute unless entity @e[type=minecraft:marker,tag=s1home] run summon minecraft:marker ~ ~ ~ {Tags:["s1home"]}
 sleep 2
@@ -931,7 +931,7 @@ expect Unknown item.*miners_delight:hot_cocoa_cup
 count Gave 1 +\[ == 12
 shell ! grep -A80 "\[item_dict\] Missing/invalid item IDs:" logs/latest.log | grep -m5 "miners_delight"
 shell ! grep -niE "unknown item.*miners_delight" logs/kubejs/startup.log logs/kubejs/server.log
-look registry count in namespace miners_delight: SQ-CDJ-09b (items_by_mod after /dumpall; the row says 69 minus hot_cocoa_cup, the 2026-10-24 dump already had 69 without it: record the number)
+look registry count in namespace miners_delight is 51: SQ-CDJ-09b (items_by_mod after /dumpall)
 
 ## SQ-MDP-06 | copper pot: Miner's soups serve 2 cups, Creamy Onion Soup to onion_soup_cup
 @group A
