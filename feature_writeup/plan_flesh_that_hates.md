@@ -97,8 +97,8 @@ not part of these notes; its decisions B1 to B12 stay open.
 | R15 | "sausage casing cutting?" | open | A Sausage Casing cut from Entrails, required by sausage recipes; pinned as a Creative Delight TODO (which sausage families, the casing art) | 2026-11-26 | AskUserQuestion 2026-11-26 |
 | R16 | "removing the elastic tendon from the murmur and moving it to flesh mob loot" | clear | Murmur drops no Elastic Tendon; which flesh mobs drop it is decided with the loot (R17). Replaced 2026-11-29: with Creative Flesh the Murmur drops Biomancy Elastic Fibers and the tendon is hidden (plan_creative_flesh.md R4) | 2026-11-26 | chat 2026-11-26 |
 | R17 | "determinging flesh mob loot, as a plan for phase 2 to be implemented at the same time" | open | The drop review (old P6, R2, R8) moves into P2 and is built with it; the table itself is still pinned (proposal in 3.6) | 2026-11-26 | AskUserQuestion 2026-11-26 |
-| A6 | Entrails cultivation recipe | agent default, unconfirmed | Porous Flesh + Flesh Tendons + 250 mB blood -> 2 Entrails, unheated (3.7) |
-| A7 | Entrails veins and globs: density and size | agent default, owner evaluates | Values in 3.7; tuned in the eval like A4 |
+| A6 | Entrails cultivation recipe | agent default, confirmed 2026-11-29 (AskUserQuestion) | Porous Flesh + Flesh Tendons + 250 mB blood -> 2 Entrails, unheated (3.7) |
+| A7 | Entrails veins and globs: density and size | agent default, confirmed 2026-11-29 (AskUserQuestion), tuned in the eval | Values in 3.7; tuned in the eval like A4 |
 | A3 | Lifeforce from flesh mob deaths | agent default, confirmed 2026-11-26 (chat) | A killed flesh mob gives 50 % of its spawn cost to the claimer of the chunk; a despawn returns 100 % to its own incubator |
 | A4 | Every number in section 6 | agent default, owner evaluates (chat 2026-11-26) | Config values; first guesses to tune in the eval instance |
 | A5 | How FTH content is removed | agent default, confirmed 2026-11-26 (chat) | Registry allowlist (the `HeapDeferredRegisterMixin` pattern): left-out ids are never registered, so they cannot appear in saves, JEI or commands. Each upstream procedure that names a left-out id is canceled first |

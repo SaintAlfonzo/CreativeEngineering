@@ -1,13 +1,13 @@
 # Creative Flesh: plan (2026-11-29)
 
-<!-- generated:status_index begin open_work sha1=547815b24f74 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 13 open TODO rows (Planned 9, Pinned 4), 0 Complete.
+<!-- generated:status_index begin open_work sha1=099b3838d4ab -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 14 open TODO rows (Planned 9, Pinned 5), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `mod-integration #47` | Planned | S C | Creative Flesh mod: requires Creative Worldgen, Biomes O' Plenty, Flesh That Hates and Biomancy; the Visceral Heap and flesh features turn on only with it |
 | `mod-integration #48` | Planned | S C | Flesh Slice and Cooked Flesh Slice: names, food values, cutting Flesh into 4 and Porous Flesh into 2 on the cutting board and saw |
-| `mod-integration #49` | Planned | S C | With Creative Flesh, Biomancy Elastic Fibers replace Elastic Tendon: Tendon Whip, Murmur drop, tendon hidden |
+| `mod-integration #49` | Planned | S C | With Creative Flesh, the Murmur drops 3 to 6 Elastic Fibers and Elastic Tendon is hidden; the Tendon Whip takes Flesh Tendons and any claw, its tendon loop recolored |
 | `mod-integration #51` | Planned | S C | Despoil renamed Harvesting (enchantment, effect, sickle): Uncommon, no empty-hand roll, chance per part from a table per mob, vanilla mobs drop fangs, claws, marrow, bone fragments and other parts |
 | `mod-integration #52` | Planned | S C | Flesh Bits merged into Flesh Slice (every source and use); raw meats decompose to 1 slice |
 | `mod-integration #53` | Planned | S C | Sinew merged into Elastic Fibers (every source and use); mobs drop 1 to 3 fibers in its place |
@@ -17,6 +17,7 @@
 | `biomes #17` | Pinned |  | BOP webs spawn in infested caves |
 | `mob-and-block-tweaks #2` | Pinned |  | Web blocks in biome tweaks |
 | `mod-integration #50` | Pinned | S C | Biomancy engineering integration when Creative Engineering is installed |
+| `mod-integration #57` | Pinned | S | Biomancy flesh blob drops: Harvesting parts, looked at together with Biomancy crafting mechanics |
 | `wild-flowers #1` | Pinned |  | Biomes O' Plenty tweaks: large lily pads, lotus and swamp flowers |
 <!-- generated:status_index end open_work -->
 
@@ -132,8 +133,14 @@ Short names: **CF** Creative Flesh, **FTH** Flesh That Hates, **BOP** Biomes O' 
 | R54 | "ensure withered bones give weathered ooze" | open (amounts) | Withered Bone: Bone Fragments 3 to 6 and Withering Ooze 3 to 5 ("weathered" read as Withering Ooze); wither skull and Withered Bone Marrow already give it | 2026-11-29 | AskUserQuestion 2026-11-29 |
 | R55 | "drop frozen flesh from the pack" | open (timing) | Frozen Flesh is removed now: hidden, no tags, recipe removed (`largecontent/mod-additions #44`, test HTD-32) | 2026-11-29 | AskUserQuestion 2026-11-29 |
 | R56 | "ive updated the living flesh, apply this in the mod" | open (route) | The owner's edited Living Flesh replaces the R19 file; copied into the Creative Flesh source folder only, no build setup yet | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R57 | Build run | open | Build D1 to D7 now; Flesh That Hates 1.0.1 and Biomancy 2.3.2.0 go into the pack's `mods/` (add-mod) in D1; one code agent per phase, scratch rows queued, no boots | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R58 | A1 to A5 | open | A1 to A4 confirmed. A5 replaced: Cooked Flesh Slice gives 4 hunger (saturation modifier 0.1, no effect); 1 slice cooks to 1 in furnace, smoker and campfire | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R59 | A6 (Murmur and whip) | open | The Murmur drops 3 to 6 Elastic Fibers before Looting (Looting +1). The Tendon Whip takes 2 BOP Flesh Tendons (not Elastic Fibers) and any claw (R45); replaces the whip half of R4 | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R60 | Whip art | open | The whip item's cream tendon loop is recolored with `palette_swap.py` on the BOP Flesh Tendons palette (owner's pick); handle and claw stay; the code-drawn tendon in flight stays upstream | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R61 | A9 to A12 | open | A9, A10, A11 confirmed. A12 stays for now (blobs give no parts); Biomancy blob drops are pinned for a later look together with Biomancy crafting | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R62 | A13 to A15 | open | A13 plus horse, donkey, mule and llama in the vanilla livestock with 0 to 2 extra Bones; A14, A15 confirmed | 2026-11-29 | AskUserQuestion 2026-11-29 |
 
-Agent defaults, unconfirmed:
+Agent defaults (confirmed or replaced 2026-11-29 by R58 to R62):
 
 | # | Default |
 |---|---|
@@ -190,10 +197,10 @@ mods' own models, so shading differs slightly from the game.
 | Item | Id | Hunger / saturation modifier | Effect | Food type | Obtained | Use |
 |---|---|---|---|---|---|---|
 | Flesh Slice | `flesh_that_hates:flesh` | 4 / 0.1 (Rotten Flesh) | Hunger 0:30 at 80 % (A4); no infection | raw meat, sliced | Mob drops; Flesh -> 4, Porous Flesh -> 2 (cutting board, saw); every former Flesh Bits source | Eaten; cooked; every former Flesh Bits use |
-| Cooked Flesh Slice | `flesh_that_hates:cooked_flesh` | 8 / 0.1 (A5) | none | cooked meat, sliced | Cooking a Flesh Slice | Eaten |
+| Cooked Flesh Slice | `flesh_that_hates:cooked_flesh` | 4 / 0.1 (R58) | none | cooked meat, sliced | Cooking a Flesh Slice | Eaten |
 
 - Values override the food type medians ([food.md](food.md) 2.1); rows go through the food tuning data.
-- One Flesh block gives 32 cooked hunger. It is the same block the farm in
+- One Flesh block gives 16 cooked hunger. It is the same block the farm in
   [plan_flesh_recipes.md](plan_flesh_recipes.md) makes (+1 Flesh per 1000 mB plant oil), so check the farm's yield in
   the eval. Crushing a Flesh block gives about 2.25 items.
 - Open: whether Flesh Slice can be canned.
@@ -448,3 +455,5 @@ FTH-48 and FTH-49 of the FTH plan are replaced by FTH-59 and FTH-58.
   other body-themed items). Nothing built.
 - 2026-11-29 (item overview, second round): rulings R53 to R56; fish and Withered Bone yields in the CSV; Frozen Flesh
   removed from the pack; owner's Living Flesh copied to `development/creativeFlesh`; sheet regrouped.
+- 2026-11-29 (build start): rulings R57 to R62 (defaults confirmed or replaced, Murmur and whip, whip art, livestock);
+  D1 to D7 started.
