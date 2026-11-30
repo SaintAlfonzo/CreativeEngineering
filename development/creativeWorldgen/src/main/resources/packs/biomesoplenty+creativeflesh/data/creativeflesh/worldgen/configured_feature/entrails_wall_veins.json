@@ -1,0 +1,23 @@
+{
+  "type": "creativeflesh:entrails_wall_veins",
+  "config": {
+    "noise": "creativeflesh:entrails_vein",
+    "min_threshold": -0.01,
+    "max_threshold": 0.01,
+    "min_y": 1,
+    "max_y": 126,
+    "depth": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 1,
+        "max_inclusive": 2
+      }
+    },
+    "targets": [
+      "biomesoplenty:flesh"
+    ],
+    "state": {
+      "Name": "architects_palette:entrails"
+    }
+  }
+}

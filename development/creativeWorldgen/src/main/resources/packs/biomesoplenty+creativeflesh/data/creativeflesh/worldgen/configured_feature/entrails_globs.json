@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 48,
+    "discard_chance_on_air_exposure": 1.0,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "biomesoplenty:flesh"
+        },
+        "state": {
+          "Name": "architects_palette:entrails"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "biomesoplenty:porous_flesh"
+        },
+        "state": {
+          "Name": "architects_palette:entrails"
+        }
+      }
+    ]
+  }
+}

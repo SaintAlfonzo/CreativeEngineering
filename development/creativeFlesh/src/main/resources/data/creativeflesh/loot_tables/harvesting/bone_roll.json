@@ -11,12 +11,12 @@
 					"weight": 30
 				},
 				{
-					"type": "minecraft:item",
+					"type": "creativeflesh:optional_item",
 					"name": "philipsruins:broken_bone",
 					"weight": 20
 				},
 				{
-					"type": "minecraft:item",
+					"type": "creativeflesh:optional_item",
 					"name": "philipsruins:bone_chunk",
 					"weight": 15
 				},

@@ -17,12 +17,12 @@ tags. "Differs" = the family's behavior is not what the item does now.
 
 | Rung | Items |
 |---|---|
-| material | 9612 |
+| material | 9608 |
 | tag | 3416 |
 | name | 3057 |
 | material+name | 1430 |
 | mod_default | 1295 |
-| override | 616 |
+| override | 620 |
 | fire_resistant | 399 |
 | ruling | 360 |
 | none | 321 |
@@ -57,9 +57,9 @@ tags. "Differs" = the family's behavior is not what the item does now.
 | ice | float | burn | 29 | ice and snow (R2) |
 | wood | float | burn | 4225 | burn transform: ash (R18); wooden and leather-free tools (R14) |
 | nether_wood | float | lavaproof | 153 | crimson and warped wood (R1); skims on lava (R17) |
-| produce | float | burn | 194 | crops, fruit, vegetables, mushrooms, kelp, gourds |
+| produce | float | burn | 190 | crops, fruit, vegetables, mushrooms, kelp, gourds |
 | food | float | burn | 1320 | prepared food not in a container: jello, ice cream, feasts, pies (R15) |
-| organic | float | burn | 489 | mob drops: bone, flesh, hide, leather gear, slime, shell, horn; belts (R12, D1) |
+| organic | float | burn | 493 | mob drops: bone, flesh, hide, leather gear, slime, shell, horn; belts (R12, D1) |
 | packed | float | burn | 128 | heavy packed forms of skim items: bales, sacks, storage blocks (R13) |
 | foliage | skim | burn | 577 | leaves, flowers, petals, seeds, grass, saplings, vines |
 | fibre | skim | burn | 1042 | wool, cloth, string, paper, books, feathers, hats |

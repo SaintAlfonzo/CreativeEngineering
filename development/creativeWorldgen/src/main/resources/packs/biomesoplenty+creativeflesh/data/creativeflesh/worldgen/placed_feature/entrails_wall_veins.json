@@ -1,0 +1,8 @@
+{
+  "feature": "creativeflesh:entrails_wall_veins",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}
