@@ -1,0 +1,103 @@
+{
+	"replace": false,
+	"values": [
+		"minecraft:bat",
+		"minecraft:cat",
+		"minecraft:cave_spider",
+		"minecraft:elder_guardian",
+		"minecraft:ender_dragon",
+		"minecraft:fox",
+		"minecraft:guardian",
+		"minecraft:hoglin",
+		"minecraft:ocelot",
+		"minecraft:panda",
+		"minecraft:piglin",
+		"minecraft:piglin_brute",
+		"minecraft:polar_bear",
+		"minecraft:ravager",
+		"minecraft:spider",
+		"minecraft:wolf",
+		"minecraft:zoglin",
+		"minecraft:zombified_piglin",
+		{
+			"id": "alexsmobs:anaconda",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:capuchin_monkey",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:crocodile",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:dropbear",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:frilled_shark",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:gelada_monkey",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:gorilla",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:grizzly_bear",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:hammerhead_shark",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:komodo_dragon",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:maned_wolf",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:orca",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:raccoon",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:rattlesnake",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:sea_bear",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:seal",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:snow_leopard",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:tasmanian_devil",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:tiger",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:tusklin",
+			"required": false
+		}
+	]
+}

@@ -1,0 +1,37 @@
+{
+	"replace": false,
+	"values": [
+		"minecraft:bee",
+		"minecraft:cave_spider",
+		"minecraft:pufferfish",
+		"minecraft:spider",
+		{
+			"id": "alexsmobs:centipede_head",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:komodo_dragon",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:mimic_octopus",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:platypus",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:rain_frog",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:rattlesnake",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:tarantula_hawk",
+			"required": false
+		}
+	]
+}

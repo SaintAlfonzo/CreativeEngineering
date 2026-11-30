@@ -1,0 +1,19 @@
+{
+	"replace": false,
+	"values": [
+		"minecraft:cave_spider",
+		"minecraft:drowned",
+		"minecraft:giant",
+		"minecraft:husk",
+		"minecraft:spider",
+		"minecraft:zoglin",
+		"minecraft:zombie",
+		"minecraft:zombie_horse",
+		"minecraft:zombie_villager",
+		"minecraft:zombified_piglin",
+		{
+			"id": "alexsmobs:centipede_head",
+			"required": false
+		}
+	]
+}

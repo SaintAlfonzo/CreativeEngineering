@@ -1,0 +1,63 @@
+{
+	"replace": false,
+	"values": [
+		"minecraft:cow",
+		"minecraft:donkey",
+		"minecraft:goat",
+		"minecraft:hoglin",
+		"minecraft:horse",
+		"minecraft:llama",
+		"minecraft:mooshroom",
+		"minecraft:mule",
+		"minecraft:pig",
+		"minecraft:polar_bear",
+		"minecraft:ravager",
+		"minecraft:sheep",
+		"minecraft:skeleton",
+		"minecraft:skeleton_horse",
+		"minecraft:stray",
+		"minecraft:trader_llama",
+		"minecraft:warden",
+		"minecraft:zoglin",
+		{
+			"id": "alexsmobs:bison",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:bone_serpent",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:elephant",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:gazelle",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:grizzly_bear",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:kangaroo",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:moose",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:rhinoceros",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:skelewag",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:tusklin",
+			"required": false
+		}
+	]
+}
