@@ -1,15 +1,24 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativeflesh.pack;
 
+import com.SaintAlfonzo.creativeflesh.CreativeFlesh;
 import com.SaintAlfonzo.creativeflesh.biomancy.BiomancyMerges;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.forgespi.language.IModFileInfo;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Map;
 
 /**
  * Biomancy's mod pack as the pack serves it (plan_creative_flesh.md D3, sections 4.1, 6.1, 6.2 and 8).
@@ -27,17 +36,41 @@ public final class BiomancyPackResources extends OverlayPackResources {
 
 	public static final String MOD_ID = "biomancy";
 
+	private static final String LANG = "lang/en_us.json";
+	private static final String[] LANG_OVERLAY = {"assets", CreativeFlesh.MOD_ID, MOD_ID, "lang", "en_us.json"};
+
 	public BiomancyPackResources(IModFileInfo info) {
 		super(info, MOD_ID);
 	}
 
 	@Override
 	protected InputStream transform(PackType type, ResourceLocation location, InputStream original) throws IOException {
+		if (type == PackType.CLIENT_RESOURCES && MOD_ID.equals(location.getNamespace()) && LANG.equals(location.getPath())) {
+			return packLang(original);
+		}
 		if (type != PackType.SERVER_DATA || !location.getPath().startsWith("recipes/")) return original;
 		String json;
 		try (InputStream in = original) {
 			json = new String(in.readAllBytes(), StandardCharsets.UTF_8);
 		}
 		return new ByteArrayInputStream(BiomancyMerges.swapIds(json).getBytes(StandardCharsets.UTF_8));
+	}
+
+	private static InputStream packLang(InputStream original) throws IOException {
+		JsonObject lang;
+		try (InputStream in = original; InputStreamReader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
+			lang = JsonParser.parseReader(reader).getAsJsonObject();
+		}
+		Path overlay = ModList.get().getModFileById(CreativeFlesh.MOD_ID).getFile().findResource(LANG_OVERLAY);
+		if (Files.exists(overlay)) {
+			try (InputStream in = Files.newInputStream(overlay); InputStreamReader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
+				for (Map.Entry<String, JsonElement> entry : JsonParser.parseReader(reader).getAsJsonObject().entrySet()) {
+					lang.add(entry.getKey(), entry.getValue());
+				}
+			}
+		} else {
+			CreativeFlesh.LOGGER.warn("[creativeflesh] Biomancy names: {} missing", String.join("/", LANG_OVERLAY));
+		}
+		return new ByteArrayInputStream(lang.toString().getBytes(StandardCharsets.UTF_8));
 	}
 }

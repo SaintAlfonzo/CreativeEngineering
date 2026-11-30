@@ -1,0 +1,7 @@
+{
+	"enchantment.biomancy.despoil": "Harvesting",
+	"enchantment.biomancy.despoil.desc": "Creatures killed with this weapon can drop extra parts, such as fangs, claws, glands, fibers and bones. Each level raises the chance and the count.",
+	"effect.biomancy.despoil": "Harvesting",
+	"item.biomancy.despoil_sickle": "Harvesting Sickle",
+	"item.biomancy.despoil_sickle.tooltip": "A very brittle yet highly specialized tool for cutting parts from dying creatures.\n\nWhen held in either hand, it adds one level of Harvesting. Each harvest costs it extra durability."
+}

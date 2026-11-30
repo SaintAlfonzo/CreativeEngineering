@@ -1,0 +1,9 @@
+{
+	"_comment": "Harvesting (plan_creative_flesh.md section 7, R14): a player kill of a non-baby mob with the Harvesting enchantment, the Harvesting Sickle or the Harvesting effect rolls creativeflesh:harvesting/<namespace>/<path> (tools/gen_cf_harvesting.py). Replaces biomancy:despoil.",
+	"type": "creativeflesh:harvesting",
+	"conditions": [
+		{"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"flags": {"is_baby": false}}},
+		{"condition": "minecraft:killed_by_player"},
+		{"condition": "creativeflesh:harvesting", "min": 1}
+	]
+}

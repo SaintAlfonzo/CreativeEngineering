@@ -9,17 +9,18 @@ the biome: [visceral_heap.md](visceral_heap.md). Test prefix `FTH-` (rows `featu
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=4db74bc7bbaf -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 9 open TODO rows (In Progress 1, Testing 8), 0 Complete.
+<!-- generated:status_index begin open_work sha1=60d15e6a102f -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Testing 10), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `mod-integration #53` | In Progress | SQ-FTH-62, CQ-FTH-56 | Sinew merged into Elastic Fibers (every source and use); mobs drop 1 to 3 fibers in its place |
 | `mod-integration #38` | Testing | SQ-FTH-32, SQ-FTH-33, SQ-FTH-34, SQ-FTH-34b, SQ-FTH-38, CQ-FTH-32 | Flesh That Hates P1: leave out every FTH block, the Bulwark, the Spawner, both effects, the potion and the Flesh Detector; no griefing, no /fill, no evolution, no incubator growth; flesh names without SCP; upstream bug fixes |
 | `mod-integration #47` | Testing | SQ-FTH-54, SQ-FTH-55, SQ-FTH-55b, CQ-FTH-55 | Creative Flesh mod: requires Creative Worldgen, Biomes O' Plenty, Flesh That Hates and Biomancy; the Visceral Heap and flesh features turn on only with it |
 | `mod-integration #48` | Testing | SQ-FTH-56, SQ-FTH-57 | Flesh Slice and Cooked Flesh Slice: names, food values, cutting Flesh into 4 and Porous Flesh into 2 on the cutting board and saw |
 | `mod-integration #49` | Testing | SQ-FTH-58, CQ-FTH-56 | With Creative Flesh, the Murmur drops 3 to 6 Elastic Fibers and Elastic Tendon is hidden; the Tendon Whip takes Flesh Tendons and any claw, its tendon loop recolored |
+| `mod-integration #51` | Testing | SQ-FTH-64, SQ-FTH-64b, SQ-FTH-64c, SQ-FTH-64d, SQ-FTH-64e, CQ-FTH-63 | Despoil renamed Harvesting (enchantment, effect, sickle): Uncommon, no empty-hand roll, chance per part from a table per mob, vanilla mobs drop fangs, claws, marrow, bone fragments and other parts |
 | `mod-integration #52` | Testing | SQ-FTH-60, SQ-FTH-61, CQ-FTH-56 | Flesh Bits merged into Flesh Slice (every source and use); raw meats decompose to 1 slice |
+| `mod-integration #53` | Testing | SQ-FTH-62, CQ-FTH-56, SQ-FTH-64, SQ-FTH-64d | Sinew merged into Elastic Fibers (every source and use); mobs drop 1 to 3 fibers in its place |
 | `mod-integration #54` | Testing | CQ-FTH-56 | Flesh recolors: Flesh Slice, Living Flesh (eye kept) and Elastic Fibers on the Biomes O' Plenty flesh palettes; Bile Gland keeps its color |
 | `mod-integration #55` | Testing | SQ-FTH-61, CQ-FTH-56 | Head and skull decomposition: Bone Fragments and Exotic Dust (wither skull Withering Ooze), no Flesh Slices; part of the approved Decomposer yields |
 | `mod-integration #56` | Testing | SQ-FTH-58, SQ-FTH-61, CQ-FTH-56 | Approved Decomposer yields: changed, new and removed inputs (teeth and claws to Sharp Fang and Claw, new Tough Fibers inputs, no golden or cooked food); any claw in the Tendon Whip |
@@ -37,7 +38,9 @@ the biome: [visceral_heap.md](visceral_heap.md). Test prefix `FTH-` (rows `featu
 - D3 (2026-11-29, TODO `mod-integration #48`, `#49`, `#52` to `#56`): Flesh Slices (values, slicing), the recolors,
   Flesh Bits and Sinew merged into Flesh Slice and Elastic Fibers, the Tendon Whip and Murmur swap, the approved
   Decomposer yields (section 7).
-- Phases D4 to D7 (Harvesting, mobs, conversions, incubators) add their code here (plan section 12).
+- D4 (2026-11-29, TODO `mod-integration #51`, `#53`): Despoil renamed Harvesting (enchantment, effect, sickle), Uncommon;
+  Biomancy's despoil loot off, Creative Flesh's own Harvesting modifier and per-mob tables from the matrix (section 8).
+- Phases D5 to D7 (mobs, conversions, incubators) add their code here (plan section 12).
 
 ## 1. The gate (A3)
 
@@ -234,7 +237,63 @@ Source of truth [decomposer_yields.csv](flesh_that_hates/decomposer_yields.csv).
 Heads give Bone Fragments and Exotic Dust (wither skull Withering Ooze), no slices (R46, `#55`). The bark row is the tag
 `immersive_weathering:bark`. A rebuild and restart apply a change.
 
-## 8. Tests
+## 8. Harvesting (D4, `#51`, `#53`)
+
+Plan: [plan_creative_flesh.md](plan_creative_flesh.md) section 7 (R13 to R17, R31, R34 to R42, R51, R61, R62, A11 to
+A13). Source of truth [harvest_matrix.csv](flesh_that_hates/harvest_matrix.csv) (percent at Harvesting I).
+
+**Names (R13).** Biomancy's Despoil enchantment and effect read Harvesting, the Despoil Sickle ("Flesh Plunderer"
+upstream) reads Harvesting Sickle with a new tooltip; the Enchantment Descriptions text is rewritten. The ids stay
+`biomancy:despoil` and `biomancy:despoil_sickle`. The keys are in `assets/creativeflesh/biomancy/lang/en_us.json`,
+laid over Biomancy's own lang by `pack/BiomancyPackResources` (`packLang`); the Just Enough Effect Descriptions key
+`effect.biomancy.despoil.description`, which Biomancy lacks, is in Creative Flesh's own lang file. English only.
+
+**Enchantment (R15).** Uncommon in place of Rare (`mixin/biomancy/BiomancyHarvestingRarityMixin`, on
+`Enchantment.getRarity`). Everything else is upstream: levels 1 to 3, swords, axes, `#forge:tools/knives` and Biomancy's
+claws, the enchanting table, loot, books and trades, not with Silk Touch.
+
+**Level.** `harvest/Harvesting.level`: the highest of the enchantment on the main or off hand item and the effect
+(amplifier + 1). The Harvesting Sickle adds 1 to its own enchantment level (upstream `DespoilingSwordItem`), so a bare
+sickle is level 1 and a Harvesting III sickle level 4. A harvest costs a held sickle 1 durability (upstream).
+
+**Loot modifier (R14, R17, R36).** Biomancy's `biomancy:despoil` is off: Biomancy's Forge list is served without it
+(`cfoverlay/biomancy/data/forge/loot_modifiers/global_loot_modifiers.json`) and its definition carries a never-true
+condition. Creative Flesh's `creativeflesh:harvesting` (`harvest/HarvestingModifier`,
+`data/creativeflesh/loot_modifiers/harvesting.json`, in Forge's list and Creative Loot's `glm_entries.json`) runs on a
+player kill of a non-baby mob whose killer has Harvesting; no empty-hand roll. It rolls the mob's own table
+`creativeflesh:harvesting/<namespace>/<path>` into its drops, only for the mob's death table. A mob without a table
+gets nothing: flesh mobs (R35) and Biomancy's blobs (A12, R61).
+
+**Tables.** `tools/gen_cf_harvesting.py` (`/cdevgen run cf_harvesting`, `--check`, also in `check_all.py`) writes one
+table per matrix row to `development/creativeFlesh/src/main/resources/data/creativeflesh/loot_tables/harvesting/` and
+Biomancy's part entity tags (the "drops from" list on a part's tooltip) to
+`cfoverlay/biomancy/data/biomancy/tags/entity_types/`, so the tooltips name the matrix mobs; `sinew` is empty.
+
+| Column | Drop |
+|---|---|
+| part columns | chance = value x level, capped at 100 %; count 1 (Elastic and Tough Fibers 1 to 3), plus 0 to (Looting + Harvesting) |
+| `bone_rolls` | N rolls of `creativeflesh:harvesting/bone_roll`: 40 % x level one bone item (Bone 30, Broken Bone 20, Bone Chunk 15, Bone Fragments 40 for 1 to 3; R31) and, apart, 10 % x level Bone Marrow; each with the count bonus |
+| `withered_marrow` | with bone rolls (wither skeleton): N rolls of `bone_item` and N Withered Bone Marrow chances at the value; without (the Wither): a part |
+| `extra_bones` | 0 to 2 plain Bones, no bonus (vanilla livestock; R62 added horse, donkey, mule and llama 2026-11-29) |
+| `extra_bone_rolls` | 0 to 2 more `bone_roll`s (Alex's Mobs passives, R42) |
+| `echo_shard` | Echo Shard part; the Warden 10 % (A13 keeps it; the value is an agent default, upstream weight 10 in its pick) |
+
+The Looting boost applies to the Harvesting drops only; vanilla drops keep vanilla Looting (R34). Sinew drops nowhere
+(`#53`): no table names it and the upstream modifier is off. Broken Bone and Bone Chunk are Philip's Ruins items (in
+the pack, not a Creative Flesh dependency); without that mod the bone tables fail to load.
+
+**For flesh mob tables (D5).** The loot types are registered by Creative Flesh and can be used in any entity table:
+
+| Type | JSON | Does |
+|---|---|---|
+| condition `creativeflesh:harvesting` | `{"min": 1}` | killer's level >= min |
+| condition `creativeflesh:harvesting_chance` | `{"chance": 0.25}` | passes with chance x max(1, level), capped at 1 (R37, A11: no Harvesting = once) |
+| function `creativeflesh:harvesting_looting` | `{"count": 2, "limit": 0}` | adds 0 to count x (Looting + Harvesting); in place of `minecraft:looting_enchant` (R34: Flesh Slice 2, others 1) |
+| table `creativeflesh:harvesting/bone_roll` | `{"type": "minecraft:loot_table", "name": ...}`, pool `rolls` = bone rolls | one R31 bone roll with the chances x level |
+
+Java callers: `Harvesting.level(LootContext)` or `Harvesting.level(Entity)`.
+
+## 9. Tests
 
 | ID | Check | Row |
 |---|---|---|
@@ -251,3 +310,5 @@ Heads give Bone Fragments and Exotic Dust (wither skull Withering Ooze), no slic
 | FTH-60 | Flesh Bits merged: recipes, tags, raw meats; Cradle tribute | SQ-FTH-60, CQ-FTH-56 |
 | FTH-61 | Decomposer yields as the table | SQ-FTH-61, CQ-FTH-56 |
 | FTH-62 | Sinew merged, Elastic Tendon hidden; recolors, hidden items in JEI and tabs | SQ-FTH-62, CQ-FTH-56 |
+| FTH-63 | Harvesting names, enchanting table (Uncommon), items, Silk Touch, JEED text | CQ-FTH-63 |
+| FTH-64 | Harvesting drops per the matrix; bone rolls; no parts without Harvesting or from flesh mobs; the sickle as level I | SQ-FTH-64, SQ-FTH-64b to SQ-FTH-64e |

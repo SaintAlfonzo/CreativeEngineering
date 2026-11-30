@@ -10,6 +10,7 @@
 //     Creative Common's startup loader.
 //   - cfoverlay/<modid>/: files served from another mod's own pack (pack/OverlayPackResources): Biomancy's Decomposer
 //     recipes (tools/gen_cf_decomposer.py) and the recolored textures.
+// D4 adds the Harvesting loot (data/creativeflesh/loot_tables/harvesting/ and Biomancy's part tags, tools/gen_cf_harvesting.py).
 // Build: ./gradlew :creativeFlesh:build --offline   Install: ./gradlew :creativeFlesh:installToMods
 plugins {
 	id 'ce.forge-mod'
@@ -52,6 +53,9 @@ tasks.named('jar', Jar).configure {
 		}
 		if (!entries.any { it.startsWith('cfoverlay/biomancy/data/biomancy/recipes/decomposing/') }) {
 			throw new GradleException('creativeflesh jar has no Decomposer recipes; run python3 tools/gen_cf_decomposer.py')
+		}
+		if (!entries.any { it.startsWith('data/creativeflesh/loot_tables/harvesting/minecraft/') }) {
+			throw new GradleException('creativeflesh jar has no Harvesting tables; run python3 tools/gen_cf_harvesting.py')
 		}
 	}
 }

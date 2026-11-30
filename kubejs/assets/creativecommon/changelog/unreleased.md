@@ -666,6 +666,19 @@
 - **New:** The Decomposer turns hides, furs, hawk and cockroach wings, dragon scales, straw, bark and Hemp Fiber into Tough Fibers.
 - **New:** The Decomposer does not take golden foods, cooked and baked foods, cake, cookies, dried kelp, Bone Meal, String, Rabbit's Foot, Lost Tentacle, Raccoon Tail or Sinew.
 
+## Harvesting <!-- icon: biomancy:despoil_sickle -->
+
+- **Changed:** Biomancy's Despoil enchantment and effect are called Harvesting, and the Flesh Plunderer is called Harvesting Sickle.
+- **Changed:** Harvesting is uncommon at the enchanting table [rare].
+- **Changed:** Harvesting parts drop only on a player kill with the enchantment, the effect or a held Harvesting Sickle, which adds one level [also 5% of bare-handed kills].
+- **Changed:** Each mob has its own list of parts, each rolled on its own at its chance times the Harvesting level [one weighted pick per level].
+- **Changed:** A Harvesting part drops 1, Elastic and Tough Fibers 1 to 3; each Looting and Harvesting level adds up to 1 more.
+- **New:** With Harvesting, Elastic Fibers drop from spiders and phantoms (30%), creepers and zombies (15%) and livestock (10%); Bile Glands from zombies and spiders (15%); Tough Fibers from hoglins, zoglins, polar bears and ravagers (30%) and leather animals (15%).
+- **New:** With Harvesting, skeletons, livestock and large mobs give bone rolls: a Bone, Broken Bone, Bone Chunk or 1 to 3 Bone Fragments at 40% per level, and Bone Marrow at 10% per level. Wither Skeletons give Withered Bone Marrow at 20% per level.
+- **New:** With Harvesting, cows, mooshrooms, pigs, sheep, goats, hoglins, horses, donkeys, mules and llamas also drop 0 to 2 Bones.
+- **Removed:** Mobs do not drop Sinew.
+- **Removed:** Flesh mobs and Biomancy's flesh blobs give no Harvesting parts.
+
 ## Wise Oak <!-- icon: minecraft:oak_log -->
 
 - **New:** At high trust, each conversation with a Wise Oak has a 5% chance to drop a sapling, a fruit tree sapling, 4 tree fruit or 16 leaves.

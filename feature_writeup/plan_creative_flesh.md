@@ -1,21 +1,21 @@
 # Creative Flesh: plan (2026-11-29)
 
-<!-- generated:status_index begin open_work sha1=9b93ae673a99 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 14 open TODO rows (Planned 1, Pinned 5, In Progress 1, Testing 7), 0 Complete.
+<!-- generated:status_index begin open_work sha1=f9e3216f5b87 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 14 open TODO rows (Pinned 5, Testing 9), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `mod-integration #51` | Planned | S C | Despoil renamed Harvesting (enchantment, effect, sickle): Uncommon, no empty-hand roll, chance per part from a table per mob, vanilla mobs drop fangs, claws, marrow, bone fragments and other parts |
 | `biomes #17` | Pinned |  | BOP webs spawn in infested caves |
 | `mob-and-block-tweaks #2` | Pinned |  | Web blocks in biome tweaks |
 | `mod-integration #50` | Pinned | S C | Biomancy engineering integration when Creative Engineering is installed |
 | `mod-integration #57` | Pinned | S | Biomancy flesh blob drops: Harvesting parts, looked at together with Biomancy crafting mechanics |
 | `wild-flowers #1` | Pinned |  | Biomes O' Plenty tweaks: large lily pads, lotus and swamp flowers |
-| `mod-integration #53` | In Progress | SQ-FTH-62, CQ-FTH-56 | Sinew merged into Elastic Fibers (every source and use); mobs drop 1 to 3 fibers in its place |
 | `mod-integration #47` | Testing | SQ-FTH-54, SQ-FTH-55, SQ-FTH-55b, CQ-FTH-55 | Creative Flesh mod: requires Creative Worldgen, Biomes O' Plenty, Flesh That Hates and Biomancy; the Visceral Heap and flesh features turn on only with it |
 | `mod-integration #48` | Testing | SQ-FTH-56, SQ-FTH-57 | Flesh Slice and Cooked Flesh Slice: names, food values, cutting Flesh into 4 and Porous Flesh into 2 on the cutting board and saw |
 | `mod-integration #49` | Testing | SQ-FTH-58, CQ-FTH-56 | With Creative Flesh, the Murmur drops 3 to 6 Elastic Fibers and Elastic Tendon is hidden; the Tendon Whip takes Flesh Tendons and any claw, its tendon loop recolored |
+| `mod-integration #51` | Testing | SQ-FTH-64, SQ-FTH-64b, SQ-FTH-64c, SQ-FTH-64d, SQ-FTH-64e, CQ-FTH-63 | Despoil renamed Harvesting (enchantment, effect, sickle): Uncommon, no empty-hand roll, chance per part from a table per mob, vanilla mobs drop fangs, claws, marrow, bone fragments and other parts |
 | `mod-integration #52` | Testing | SQ-FTH-60, SQ-FTH-61, CQ-FTH-56 | Flesh Bits merged into Flesh Slice (every source and use); raw meats decompose to 1 slice |
+| `mod-integration #53` | Testing | SQ-FTH-62, CQ-FTH-56, SQ-FTH-64, SQ-FTH-64d | Sinew merged into Elastic Fibers (every source and use); mobs drop 1 to 3 fibers in its place |
 | `mod-integration #54` | Testing | CQ-FTH-56 | Flesh recolors: Flesh Slice, Living Flesh (eye kept) and Elastic Fibers on the Biomes O' Plenty flesh palettes; Bile Gland keeps its color |
 | `mod-integration #55` | Testing | SQ-FTH-61, CQ-FTH-56 | Head and skull decomposition: Bone Fragments and Exotic Dust (wither skull Withering Ooze), no Flesh Slices; part of the approved Decomposer yields |
 | `mod-integration #56` | Testing | SQ-FTH-58, SQ-FTH-61, CQ-FTH-56 | Approved Decomposer yields: changed, new and removed inputs (teeth and claws to Sharp Fang and Claw, new Tough Fibers inputs, no golden or cooked food); any claw in the Tendon Whip |
@@ -458,3 +458,6 @@ FTH-48 and FTH-49 of the FTH plan are replaced by FTH-59 and FTH-58.
   removed from the pack; owner's Living Flesh copied to `development/creativeFlesh`; sheet regrouped.
 - 2026-11-29 (build start): rulings R57 to R62 (defaults confirmed or replaced, Murmur and whip, whip art, livestock);
   D1 to D7 started.
+- 2026-11-29 (D4 built): Harvesting rename, Uncommon, Creative Flesh's own loot modifier and per-mob tables
+  (creative_flesh.md 8). harvest_matrix.csv: R62 extra Bones added to horse, donkey, mule and llama; new column
+  `echo_shard`, the Warden 10 % (A13 keeps the shard; the value is an agent default, open for the owner).

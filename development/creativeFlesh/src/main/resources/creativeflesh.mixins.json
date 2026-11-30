@@ -25,6 +25,7 @@
 		"biomancy.BiomancyVolatileGlandMixin",
 		"biomancy.BiomancyCatGiftMixin",
 		"biomancy.BiomancyButcherTradesMixin",
+		"biomancy.BiomancyHarvestingRarityMixin",
 		"items.HiddenItemsTabMixin"
 	],
 	"client": [

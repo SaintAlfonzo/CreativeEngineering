@@ -637,6 +637,14 @@
 			"groups": ["food"],
 			"outputs": ["development/creativeFlesh/src/main/resources/cfoverlay/biomancy/data/biomancy/recipes/decomposing"],
 			"apply": "a Creative Flesh rebuild, install and restart (Biomancy's Decomposer recipes from feature_writeup/flesh_that_hates/decomposer_yields.csv, creative_flesh.md 7)"
+		},
+		{
+			"id": "cf_harvesting",
+			"script": "tools/gen_cf_harvesting.py",
+			"groups": ["food"],
+			"outputs": ["development/creativeFlesh/src/main/resources/data/creativeflesh/loot_tables/harvesting",
+				"development/creativeFlesh/src/main/resources/cfoverlay/biomancy/data/biomancy/tags/entity_types"],
+			"apply": "a Creative Flesh rebuild, install and restart (Harvesting tables from feature_writeup/flesh_that_hates/harvest_matrix.csv, creative_flesh.md 8)"
 		}
 	]
 }

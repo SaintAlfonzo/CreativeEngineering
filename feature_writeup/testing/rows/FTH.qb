@@ -387,3 +387,108 @@ look RECORD: the two tagsof lines (no item tags)
 @fails art: the overlay files in `cfoverlay/<modid>/assets/` and `pack/OverlayPackResources.java` (Forge serves the owner's pack copy); tabs: `mixin/items/HiddenItemsTabMixin.java`; Cradle: `mixin/biomancy/BiomancyTributesMixin.java`
 > say cqfth56
 look JEI, tabs and textures as in Pass; Cradle tribute message
+
+@@section 5
+@@title SQ-FTH Harvesting (D4), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) section 8, [plan_creative_flesh.md](../plan_creative_flesh.md) 7 and 14, TODO `mod-integration #51`, `#53`)
+@@date 2026-11-29
+@@jars creativeflesh
+@@sources feature_writeup/creative_flesh.md feature_writeup/plan_creative_flesh.md feature_writeup/flesh_that_hates/harvest_matrix.csv
+@@code development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/harvest development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/mixin/biomancy/BiomancyHarvestingRarityMixin.java development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/pack/BiomancyPackResources.java tools/gen_cf_harvesting.py
+@@prep difficulty=normal
+@@text
+@@text Targets Creative Flesh 1.0.0 (D4 build) installed 2026-11-29, with `biomancy-forge-1.19.2-2.3.2.0.jar` in `mods/`: the loot modifier `creativeflesh:harvesting` and the per-mob tables `creativeflesh:harvesting/<namespace>/<path>` from `harvest_matrix.csv`, Biomancy's `despoil` modifier off. Kills are by the cdevtest fake player (a player kill); Harvesting III is `held=minecraft:diamond_sword{Enchantments:[{id:'biomancy:despoil',lvl:3s}]}`. Superflat world (group A), area x 5400 to 5570, z 5400 to 5420. Expected at Harvesting III (chance x 3, capped at 100 %): cow Elastic Fibers 30 %, Tough Fibers 45 %, one bone item every kill, Bone Marrow 30 %, 0 to 2 Bones; spider Elastic Fibers 90 %, Bile Gland 45 %, Sharp Fang 75 %, Toxin Gland 45 %; skeleton 2 bone items every kill, Bone Marrow 30 % per roll.
+@@text
+@@table
+
+## SQ-FTH-64 | Harvesting III cow: fibers, bone roll, marrow, extra Bones
+@group A
+@commands `cdevtest kill 5410 -60 5410 minecraft:cow n=100` with a Harvesting III sword
+@pass Elastic Fibers (about 30 kills x 3.5), Tough Fibers (about 45 x 3.5), Bone Marrow (about 30 x 2.5), a bone item every kill (Bone, Broken Bone, Bone Chunk, Bone Fragments by weight), Bones; no fang, claw, gland or Sinew
+@fails `harvest/HarvestingModifier.java` (definition `data/creativeflesh/loot_modifiers/harvesting.json`, listed in Forge's list and `glm_entries.json`; the queried-table check); `harvest/Harvesting.java` (`level`); the tables: `tools/gen_cf_harvesting.py` (`--check`); Despoil still on: `cfoverlay/biomancy/data/forge/loot_modifiers/global_loot_modifiers.json`, `despoil.json`
+@absent creativeflesh:harvesting biomancy:despoil biomancy:mob_fang biomancy:mob_marrow (new in D4; Biomancy was added after the last /dumpall)
+bootreject Couldn't parse loot table creativeflesh:harvesting|Failed to load loot modifier creativeflesh|Mixin apply.*failed|InvalidMixinException
+> forceload add 5402 5400 5418 5420
+> cdevtest kill 5410 -60 5410 minecraft:cow n=100 held=minecraft:diamond_sword{Enchantments:[{id:'biomancy:despoil',lvl:3s}]}
+sleep 3
+expect verb=kill type=minecraft:cow n=100 killed=100 who=
+expect verb=kill drops=\S*biomancy:elastic_fibers:\d+
+expect verb=kill drops=\S*biomancy:tough_fibers:\d+
+expect verb=kill drops=\S*biomancy:mob_marrow:\d+
+expect verb=kill drops=\S*biomancy:bone_fragments:\d+
+expect verb=kill drops=\S*philipsruins:broken_bone:\d+
+reject verb=kill drops=\S*biomancy:(mob_fang|mob_claw|mob_gland|toxin_gland|volatile_gland|mob_sinew):
+look RECORD: the drops line; Elastic Fibers about 105, Tough Fibers about 157, Bone Marrow about 75 (the count bonus adds 0 to 3 to each)
+
+## SQ-FTH-64b | Harvesting III spider: fibers, Bile Gland, fang, toxin; no bone roll
+@group A
+@commands `cdevtest kill 5430 -60 5410 minecraft:spider n=100` with a Harvesting III sword
+@pass Elastic Fibers (about 90 kills), Bile Gland (about 45), Sharp Fang (about 75), Toxin Gland (about 45); no marrow or bone items
+@fails `harvest/HarvestingModifier.java` (definition `data/creativeflesh/loot_modifiers/harvesting.json`, listed in Forge's list and `glm_entries.json`; the queried-table check); `harvest/Harvesting.java` (`level`); the tables: `tools/gen_cf_harvesting.py` (`--check`); Despoil still on: `cfoverlay/biomancy/data/forge/loot_modifiers/global_loot_modifiers.json`, `despoil.json`
+@absent creativeflesh:harvesting biomancy:despoil biomancy:mob_fang biomancy:mob_marrow (new in D4; Biomancy was added after the last /dumpall)
+> forceload add 5422 5400 5438 5420
+> cdevtest kill 5430 -60 5410 minecraft:spider n=100 held=minecraft:diamond_sword{Enchantments:[{id:'biomancy:despoil',lvl:3s}]}
+sleep 3
+expect verb=kill type=minecraft:spider n=100 killed=100 who=
+expect verb=kill drops=\S*biomancy:elastic_fibers:\d+
+expect verb=kill drops=\S*biomancy:mob_gland:\d+
+expect verb=kill drops=\S*biomancy:mob_fang:\d+
+expect verb=kill drops=\S*biomancy:toxin_gland:\d+
+reject verb=kill drops=\S*(biomancy:mob_marrow|biomancy:bone_fragments|philipsruins:)
+look RECORD: the drops line
+
+## SQ-FTH-64c | Harvesting III skeleton and wither skeleton: 2 bone rolls; withered marrow
+@group A
+@commands `cdevtest kill 5450 -60 5410 minecraft:skeleton n=100`, then `minecraft:wither_skeleton` at 5470, both with a Harvesting III sword
+@pass skeleton: bone items (2 per kill), Bone Marrow (about 60 kills); wither skeleton: bone items, Withered Bone Marrow (about 60 per 100 rolls, capped), no Bone Marrow
+@fails `harvest/HarvestingModifier.java` (definition `data/creativeflesh/loot_modifiers/harvesting.json`, listed in Forge's list and `glm_entries.json`; the queried-table check); `harvest/Harvesting.java` (`level`); the tables: `tools/gen_cf_harvesting.py` (`--check`); Despoil still on: `cfoverlay/biomancy/data/forge/loot_modifiers/global_loot_modifiers.json`, `despoil.json`
+@absent creativeflesh:harvesting biomancy:despoil biomancy:mob_fang biomancy:mob_marrow (new in D4; Biomancy was added after the last /dumpall)
+> forceload add 5440 5400 5480 5420
+> cdevtest kill 5450 -60 5410 minecraft:skeleton n=100 held=minecraft:diamond_sword{Enchantments:[{id:'biomancy:despoil',lvl:3s}]}
+sleep 3
+expect verb=kill type=minecraft:skeleton n=100 killed=100 who=
+expect verb=kill drops=\S*biomancy:mob_marrow:\d+
+expect verb=kill drops=\S*biomancy:bone_fragments:\d+
+> cdevtest kill 5470 -60 5410 minecraft:wither_skeleton n=100 held=minecraft:diamond_sword{Enchantments:[{id:'biomancy:despoil',lvl:3s}]}
+sleep 3
+expect verb=kill type=minecraft:wither_skeleton n=100 killed=100 who=
+expect verb=kill drops=\S*biomancy:withered_mob_marrow:\d+
+look RECORD: both drops lines; the wither skeleton line has no biomancy:mob_marrow
+
+## SQ-FTH-64d | no Harvesting, no parts: plain sword, bare hand; flesh mobs get no Harvesting roll
+@group A
+@commands `cdevtest kill` 100 cows with a plain diamond sword at 5490 and 100 bare-handed at 5510; 20 Pinchers (`flesh_that_hates:scp_6103`) with a Harvesting III sword at 5530
+@pass no Biomancy item on any of the three drops lines (no empty-hand roll R14; flesh mobs only drop their own table R35)
+@fails `harvest/HarvestingModifier.java` (definition `data/creativeflesh/loot_modifiers/harvesting.json`, listed in Forge's list and `glm_entries.json`; the queried-table check); `harvest/Harvesting.java` (`level`); the tables: `tools/gen_cf_harvesting.py` (`--check`); Despoil still on: `cfoverlay/biomancy/data/forge/loot_modifiers/global_loot_modifiers.json`, `despoil.json`
+@absent creativeflesh:harvesting biomancy:despoil biomancy:mob_fang biomancy:mob_marrow (new in D4; Biomancy was added after the last /dumpall)
+> forceload add 5480 5400 5540 5420
+> cdevtest kill 5490 -60 5410 minecraft:cow n=100 held=minecraft:diamond_sword
+sleep 2
+> cdevtest kill 5510 -60 5410 minecraft:cow n=100 held=none
+sleep 2
+> cdevtest kill 5530 -60 5410 flesh_that_hates:scp_6103 n=20 held=minecraft:diamond_sword{Enchantments:[{id:'biomancy:despoil',lvl:3s}]}
+sleep 3
+expect verb=kill type=minecraft:cow n=100 killed=100 who=fake main=minecraft:diamond_sword\*1\b
+expect verb=kill type=minecraft:cow n=100 killed=100 who=fake main=empty\b
+expect verb=kill type=flesh_that_hates:scp_6103 n=20 killed=20 who=
+reject verb=kill drops=\S*biomancy:
+
+## SQ-FTH-64e | Harvesting Sickle alone is Harvesting I
+@group A
+@commands `cdevtest kill 5560 -60 5410 minecraft:cow n=100 held=biomancy:despoil_sickle` (no enchantment)
+@pass parts at the Harvesting I rates: Elastic Fibers about 10 kills, Tough Fibers about 15, Bone Marrow about 10, a bone item about 40
+@fails `harvest/HarvestingModifier.java` (definition `data/creativeflesh/loot_modifiers/harvesting.json`, listed in Forge's list and `glm_entries.json`; the queried-table check); `harvest/Harvesting.java` (`level`); the tables: `tools/gen_cf_harvesting.py` (`--check`); Despoil still on: `cfoverlay/biomancy/data/forge/loot_modifiers/global_loot_modifiers.json`, `despoil.json`; the sickle level: `DespoilingSwordItem.getEnchantmentLevel` (+1) read through `ItemStack.getEnchantmentLevel`
+@absent creativeflesh:harvesting biomancy:despoil biomancy:mob_fang biomancy:mob_marrow (new in D4; Biomancy was added after the last /dumpall)
+> forceload add 5552 5400 5568 5420
+> cdevtest kill 5560 -60 5410 minecraft:cow n=100 held=biomancy:despoil_sickle
+sleep 3
+expect verb=kill type=minecraft:cow n=100 killed=100 who=
+expect verb=kill drops=\S*biomancy:(elastic_fibers|tough_fibers|mob_marrow|bone_fragments):\d+
+look RECORD: the drops line; about a third of the SQ-FTH-64 counts
+
+## CQ-FTH-63 | client: Harvesting enchantment, effect and sickle names; enchanting table; Silk Touch; pickaxe refused
+@group client
+@commands Full pack, creative world; `/give @s minecraft:enchanted_book{StoredEnchantments:[{id:'biomancy:despoil',lvl:3s}]}`; `/enchant @s biomancy:despoil 3` holding a diamond sword, an iron axe, a Farmer's Delight knife, then a diamond pickaxe; `/effect give @s biomancy:despoil 60 2`; hover a Harvesting Sickle (`biomancy:despoil_sickle`); JEI effect info (Just Enough Effect Descriptions) for the effect; enchant 20 diamond swords at a level 30 table and note how often Harvesting shows; try to combine a Harvesting book with a Silk Touch item in an anvil
+@pass Book, enchantment and effect read "Harvesting" (Enchantment Descriptions text names extra parts); the sickle reads "Harvesting Sickle" with the new tooltip; `/enchant` works on the sword, axe and knife and refuses the pickaxe; JEED shows the description, not "No description available"; Harvesting shows at the table now and then (Uncommon); the anvil refuses Silk Touch with it; Harvesting appears in loot chests and librarian trades over time (record when seen)
+@fails names: `assets/creativeflesh/biomancy/lang/en_us.json` laid over Biomancy's lang by `pack/BiomancyPackResources.java` (`packLang`); JEED: `assets/creativeflesh/lang/en_us.json`; rarity: `mixin/biomancy/BiomancyHarvestingRarityMixin.java`
+> say cqfth63
+look names, tooltip, /enchant results, JEED text, table and anvil behavior as in Pass

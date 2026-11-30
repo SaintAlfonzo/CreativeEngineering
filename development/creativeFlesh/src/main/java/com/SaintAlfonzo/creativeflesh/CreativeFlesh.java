@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativeflesh;
 
+import com.SaintAlfonzo.creativeflesh.harvest.Harvesting;
 import com.mojang.logging.LogUtils;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
 /**
@@ -22,6 +24,8 @@ public class CreativeFlesh {
 	public static final Logger LOGGER = LogUtils.getLogger();
 
 	public CreativeFlesh() {
+		// Harvesting loot types and modifier (plan_creative_flesh.md section 7, D4).
+		Harvesting.register(FMLJavaModLoadingContext.get().getModEventBus());
 		LOGGER.info("[creativeflesh] loaded: Visceral Heap and flesh content on");
 	}
 
