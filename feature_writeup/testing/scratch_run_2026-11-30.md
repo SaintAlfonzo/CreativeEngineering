@@ -544,6 +544,8 @@ superseded and draft rows left out; cheapest first. Runs until the owner stops i
   SQ-EFX-08 (Poison duration is phase-dependent, read 5 not about 200), SQ-EFX-07 (tickwarp 620 overshoots, read is
   100 to 190 ticks after the reset), SQ-EFX-09 (Health read 5 s after the give includes 4 Poison ticks), SQ-EFX-13
   (dragon horse armor gives Regeneration, Health Boost, Resistance, not Fire Resistance).
+- 15:27 Successor runner 4 took over (w2r3 at step 4 of 6). EFX row text items (15:30 line) sent to main as batch 6.
+- 15:45 Pass w2r3 done (15:20 to 15:36, 6 steps), wave 2 resumed at step 44. Judged (judge agent): PASS 5, INCONCLUSIVE 2. SQ-CEQ-04 PASS: first live `rdetail fluids=` (44 step lines, e.g. `fluids=in:create:potion@500mB`; n=168). SQ-DCM-02 PASS (no slpash_milk in `[absent mods]`; 33242 recipe rows vs 32224 in the 2026-11-19 dump, re-check after the end `/dumpall`). SQ-CEN-01, -05, SQ-CM-31 PASS. SQ-CDJ-09, SQ-MDP-05 INCONCLUSIVE, held for the end `/dumpall` (miners_delight 51). Jars Common 1.3.0+89638bd4e.dirty-468167.2611301515, Devtools 1.0.0+89638bd4e.dirty-df1ccd.2611301515: nothing new failed. Main 15:4x: new row SQ-EFX-18 (ddf6d41df) queued in rerun.txt.
 
 ### 2.2 Resume note (for a successor runner)
 
