@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Builds the two Faraday Glove textures. Run from the instance root:
+"""Builds the two Faraday Glove item textures and their two worn-model textures. Run from the instance root:
 python3 feature_writeup/texture_sources/faraday_glove/build_glove_textures.py
   original = Alex's Mobs falconry_glove.png palette swapped with the IE Faraday feet palette, no manual tuning
   feet     = the owner's hand-edited glove (owner_edit.png) palette swapped with the same palette, then the feet's
@@ -43,4 +43,10 @@ for y in range(h):
             continue
         o[x, y] = (D if y % 2 == 0 else N) if r else (D if x % 2 == 0 else N) if b else M
 out.save(f'{OUT}/faraday_glove_feet.png')
-print('wrote faraday_glove_original.png, faraday_glove_feet.png')
+
+# worn model textures: Alex's Mobs falconry_glove_model.png (32x32 UV layout of the 5x5x6 hand cuboid) recolored with
+# each finished glove texture as the palette
+model = extract('alexsmobs', 'assets/alexsmobs/textures/item/falconry_glove_model.png', 'model.png')
+for v in ('feet', 'original'):
+    swap(model, f'{OUT}/faraday_glove_{v}.png', f'{OUT}/faraday_glove_model_{v}.png')
+print('wrote faraday_glove_original.png, faraday_glove_feet.png, faraday_glove_model_feet.png, faraday_glove_model_original.png')
