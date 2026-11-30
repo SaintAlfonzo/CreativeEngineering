@@ -578,8 +578,8 @@ look the makes list has a mixing id (create__the_salt: or the CD salting namespa
 
 ## SQ-SALT2-06 | overworld ice -> water source, snow -> air (no double melt: salt member melt off); Nether ice and snow -> air
 @group A
-@commands Rewritten 2026-11-14 for Creative Common's melting system (superseded the salt member's block melt): Salt Block beside ice and snow, `randomTickSpeed 1000`, in the overworld and in the Nether (ice placed there); the overworld case also proves no double melt (the salt member's `SaltBlockMeltingEnabled` off)
-@pass Overworld: ice -> water source, snow -> air; Nether: both -> air; latest.log `[melting] tags:` with salt > 0
+@commands Rewritten 2026-11-14 for Creative Common's melting system (superseded the salt member's block melt): Salt Block beside ice and snow, `randomTickSpeed 1000`, in the overworld and in the Nether (ice placed there); the overworld case also proves no double melt (the salt member's `SaltBlockMeltingEnabled` off). Overworld ice and snow sit at two separate salt blocks 16 apart (r1130w2, 2026-11-30): the melted ice's water dissolves the salt beside it (35 % per tick, [item_merges.md](../item_merges.md) salt), so the kept-salt check is on the snow's dry salt block
+@pass Overworld: ice -> water source, snow -> air and its salt block kept (a melt never uses up a salt block; the ice's salt block may dissolve in the new water); Nether: both -> air; latest.log `[melting] tags:` with salt > 0
 @fails Common `melting/Melting.java`, `#creativecommon:melting/salt` empty (Common `tags/melting_tags.js`, `has('salt')`); r1113's Nether-only melt was Immersive Weathering's `ice_icicle_and_melt` growth, not salt ([melting.md](../melting.md) 6)
 @from batches/r1115/p3_a1.qb
 # self-contained since r1118 (judge-1, 2026-11-18): the build lived in the r1115 setup rows P3-00 / P3-01, not migrated;
@@ -594,8 +594,9 @@ sleep 3
 > pbot spawn s6n 8.5 129 8.5 minecraft:the_nether survival
 sleep 3
 > setblock 2001 -61 2024 minecraft:ice
-> setblock 2000 -61 2025 minecraft:snow
 > setblock 2000 -61 2024 salt:salt_block
+> setblock 1990 -61 2040 minecraft:snow
+> setblock 1990 -61 2039 salt:salt_block
 > execute in minecraft:the_nether run setblock 5 129 12 minecraft:ice
 > execute in minecraft:the_nether run setblock 4 129 12 salt:salt_block
 > execute in minecraft:the_nether run setblock 4 129 13 minecraft:snow
@@ -603,8 +604,8 @@ sleep 3
 sleep 90
 > gamerule randomTickSpeed 3
 > execute if block 2001 -61 2024 minecraft:water[level=0] run say SQ-SALT2-06-ow_ice_water
-> execute if block 2000 -61 2025 minecraft:air run say SQ-SALT2-06-ow_snow_air
-> execute if block 2000 -61 2024 salt:salt_block run say SQ-SALT2-06-ow_salt_kept
+> execute if block 1990 -61 2040 minecraft:air run say SQ-SALT2-06-ow_snow_air
+> execute if block 1990 -61 2039 salt:salt_block run say SQ-SALT2-06-ow_salt_kept
 > execute in minecraft:the_nether if block 5 129 12 minecraft:air run say SQ-SALT2-06-n_ice_air
 > execute in minecraft:the_nether if block 4 129 13 minecraft:air run say SQ-SALT2-06-n_snow_air
 expect SQ-SALT2-06-ow_ice_water$
@@ -797,10 +798,10 @@ sleep 5
 shell test -s kubejs/exported/compost/compost.json && python3 "$INST/tools/gen_compost_values.py" --dump kubejs/exported/compost/compost.json --check && echo "compost check exit 0"
 ## SQ-VP-06 (rerun)
 @group A
-@commands As SQ-VP-06; then fill a jar with pepper jam and one with relish and bottle each
-@pass SQ-VP-06 pass text; both fill a glass bottle (the stale pack copies of `pepper_jam.json` and `relish.json` are gone, the member copies are served)
-@fails Pack `kubejs/data/vintagedelight/moonlight/soft_fluids/` copies back (moved to `moved_code_backup/2026-11-02-vintage/`); TODO `ports/vintageport #1`
-@reviewed 2026-11-26
+@commands As SQ-VP-06; then fill a Supplementaries jar with pepper jam and one with relish, try a glass bottle on each, then an empty mason jar
+@pass SQ-VP-06 pass text; mason jars only (dishes/jams #1, owner 2026-11-03; [vintage_delight.md](../vintage_delight.md) 2.3): the glass bottle stays empty and the jar keeps its jam; the empty mason jar comes back as `pepper_jam_jar` / `relish_jar` (the member soft fluids, not the stale pack copies, are served)
+@fails Pack `kubejs/data/vintagedelight/moonlight/soft_fluids/` copies back (moved to `moved_code_backup/2026-11-02-vintage/`); member `src/own` `moonlight/soft_fluids/pepper_jam.json`, `relish.json` (`tools/port_resources.py` mason-jar pass); TODO `ports/vintageport #1`
+@reviewed 2026-11-30
 > vtdtest fluids
 waitlog \[vtdtest\] done fluids 120
 expect \[vtdtest\] done fluids: \d+ pass, 0 fail
@@ -812,18 +813,26 @@ sleep 2
 capture SAH entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
 > forceload add {SAH1+16} {SAH3+56} {SAH1+31} {SAH3+63}
 sleep 3
+# r1130w2 (2026-11-30): the glass-bottle fill was upstream behavior; the pack's jam and relish soft fluids are jar-only
+# since 2026-11-03, so the bottle must stay empty and the empty mason jar is the container that fills
 > cdevtest place {SAH1+20} {SAH2} {SAH3+60} supplementaries:jar
 > cdevtest use {SAH1+20} {SAH2} {SAH3+60} held=vintagedelight:pepper_jam_jar hand=main
-> cdevtest be {SAH1+20} {SAH2} {SAH3+60}
 > cdevtest use {SAH1+20} {SAH2} {SAH3+60} held=minecraft:glass_bottle hand=main
+> cdevtest be {SAH1+20} {SAH2} {SAH3+60}
+> cdevtest use {SAH1+20} {SAH2} {SAH3+60} held=vintagedelight:empty_mason_jar hand=main
 > cdevtest place {SAH1+22} {SAH2} {SAH3+60} supplementaries:jar
 > cdevtest use {SAH1+22} {SAH2} {SAH3+60} held=vintagedelight:relish_jar hand=main
-> cdevtest be {SAH1+22} {SAH2} {SAH3+60}
 > cdevtest use {SAH1+22} {SAH2} {SAH3+60} held=minecraft:glass_bottle hand=main
+> cdevtest be {SAH1+22} {SAH2} {SAH3+60}
+> cdevtest use {SAH1+22} {SAH2} {SAH3+60} held=vintagedelight:empty_mason_jar hand=main
 count verb=place placed=true == 2
-reject verb=use main=vintagedelight:(pepper_jam|relish)_jar\*1 off=
-reject verb=use main=minecraft:glass_bottle\*1 off=
-look the be lines name the pepper jam and relish soft fluids in the jars; each glass-bottle use ends with a filled item in main
+count verb=use main=minecraft:glass_bottle\*1 off= == 2
+expect Fluid:.vintagedelight:pepper_jam.\}
+expect Fluid:.vintagedelight:relish.\}
+expect verb=use main=vintagedelight:pepper_jam_jar\*1 off=
+expect verb=use main=vintagedelight:relish_jar\*1 off=
+reject verb=use main=vintagedelight:(pepper_jam|relish)_bottle
+look each be line (after the bottle try) still names the jam; each empty-mason-jar use ends with the filled jar in main
 reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 @@text
 @@table

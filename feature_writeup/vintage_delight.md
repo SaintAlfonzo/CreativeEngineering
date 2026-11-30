@@ -179,8 +179,11 @@ This file has three parts:
   pot, 4 curds); the next random tick turns it into a Cheese Wheel, taken by right-click. Wheel -> 4 slices (knife).
   *overlaps w/ Brewin' cheese (keg -> wheel -> wedges)*.
 - **Mason jars.** Empty jars and the filled kinds (apple sauce, sweet berry jam, glow berry jam, nut mash, pepper jam,
-  relish, honey, vinegar; the gearo jam is purged) are placeable, 1 to 4 per block, waterlogged. A jar holds 3 bottles'
-  worth: jar + 3 glass bottles <-> 3 bottles by hand. Filled jars are pot meals with the jar as container.
+  relish, honey, vinegar; the gearo jam is purged) are placeable, 1 to 4 per block, waterlogged. Pack: mason jars only
+  (dishes/jams #1, owner 2026-11-03): a jar holds one bottle's worth and is the food item; the jam, relish, nut mash,
+  vinegar and apple sauce bottles are removed or merged, so their soft fluids fill and empty only as `empty_mason_jar`
+  <-> filled jar (a glass bottle takes nothing from a Supplementaries jar of pepper jam or relish; upstream: 3 bottles
+  per jar, bottle and jar containers). Filled jars are pot meals with the jar as container.
 - **Golden Egg** (block). Breaking it drops 8 to 32 gold nuggets, 1 to 15 gold ingots, 0 to 7 golden apples and 2 to 16
   golden carrots; table unchanged. Falls like sand when unsupported (port change 2026-10-25, `GoldenEggBlock` extends
   `FallingBlock`). Sources: the magic vine tree top (80 %, test set, S1) and the goose (§2.5).
@@ -967,8 +970,8 @@ Port `-14` and the CD scripts are in the CD jar installed 2026-11-03 00:08 (Crea
   `#vintagedelight:sweet_jam`, Create upright tags); placeholder sprites from the green, purple and red wool. Pack side
   (CD `vintagedelight/jams.js`): pot 4 fruit + sugar + lemon slice -> 2 jars; the jam and relish bottles and the
   sweet berry and glow berry jams are removed items (CD startup `vintage_items.js`, recipes removed); relish leaves
-  the jam tags; the pepper jam and relish soft fluids are jar-only (overrides in `kubejs/data/vintagedelight/moonlight/
-  soft_fluids/`); PB and J takes `#forge:jams`. Coaster files and placeable entries for the removed jars dropped
+  the jam tags; the pepper jam and relish soft fluids are jar-only (since 2026-11-03 the member's own files, written by
+  `port_resources.py`; the old `kubejs/data` overrides are retired, see below); PB and J takes `#forge:jams`. Coaster files and placeable entries for the removed jars dropped
   (`tools/placeable_catalog.py` EXCLUDE). RC-170 to RC-175 in [recipes_cooking.md](recipes_cooking.md). Needs the
   `-09` build + install.
 - 2026-11-01: `vintageport #2` dump-driven steps on the 2026-10-30 dumps (4.0 steps 5, 7, 8, 14, 21): Ghost Charcoal typed,
@@ -1002,8 +1005,9 @@ Port `-14` and the CD scripts are in the CD jar installed 2026-11-03 00:08 (Crea
   neighboring layer instead of stepping up). JEI (`jei-coverage #15`): Organic Mash text fixed, new pages on the Salt
   Layer (grown by the Evaporator; Salt Blocks no longer grow salt since the salt merge), the Cheese Mold and jar stacking
   (every `MasonJarBlock`); keys in `src/own` lang. The stale pack overrides `kubejs/data/vintagedelight/moonlight/
-  soft_fluids/pepper_jam.json`, `relish.json` (they dropped the `_bottle` container, SQ-VP-06) moved to
-  `development/creativeDelight/moved_code_backup/2026-11-02-vintage/`; the member's own files apply. Kimchi merge
+  soft_fluids/pepper_jam.json`, `relish.json` moved to
+  `development/creativeDelight/moved_code_backup/2026-11-02-vintage/`; the member's own files apply: one container,
+  `empty_mason_jar` <-> `pepper_jam_jar` / `relish_jar`, capacity 1, no glass bottle (SQ-VP-06 checks both ways). Kimchi merge
   (`merges/dishes #9`): Brewin's kimchi is a removed item (CD `vintage_items.js`; Creative Brewing `swaps/removed.json`),
   the pack's `brewin_kimchi` jar recipe is gone (Creative Brewing `alcohol.js`), six new jar recipes in CD
   `vintagedelight/recipes.js` (`kimchi_from_*`), new tag `#creativedelight:whole_raw_fish`; Vintage kimchi takes

@@ -225,6 +225,9 @@ only standard armor drawn on the vanilla armor model:
 | Everything Copper copper, Create: Dreams & Desires echo, Felsic, Dragon Loot dragon (plus the upgraded dragon chestplate) |
 | Immersive Engineering steel, PneumaticCraft compressed iron |
 
+The tag holds 50 items (tag dump 2026-11-19); the cached Armor Trims list is exactly those 50 (SQ-ATC-02, whose
+ArmorItem reference reports the other sets as missing by design).
+
 Out: Immersive Armors, Wardrobe, Botania, Alex's Mobs, Railways caps, Create Goggles, backtanks and diving gear, hats,
 PneumaticCraft pneumatic armor, IE faraday, cardboard. The list is the brief's recommendation; the render audit
 (`gear/tuning #16`) can move sets in or out with one tag line.
