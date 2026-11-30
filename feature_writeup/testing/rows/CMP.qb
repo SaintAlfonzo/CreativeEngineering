@@ -340,6 +340,7 @@ shell grep -nE "skeletonsSink|sinkSpeed" config/creativecompat-common.toml
 @absent creativecompat:corpse (an NBT compound key on the corpse entity, not a registry id)
 # drafted r1124gate (2026-11-24): single-player client (`qrun.py client`) or `qrun.py pair`; every command names
 # PerfEval (the capture client's player), none uses @s, so `>` runs as the player or on the server console alike.
+# r1130pub 2026-11-30: each `/kill PerfEval` runs in creative (survival again after the respawn): NumaRevive downs a survival player instead of letting them die (no corpse for 30 s, then a bleed-out death), but skips creative and spectator players; with it the client no longer needs `--drop "numarevive-*.jar"`
 # Corpse menu indices (Corpse 1.0.17 + Compat): 0-3 armor helmet first, 4 offhand, 5-31 main, 32-40 hotbar,
 # 41-76 player inventory, 77-80 cosmetic helmet to boots, 81+ curios sorted by slot id (back, belt, necklace, ring).
 > gamerule keepInventory false
@@ -361,8 +362,10 @@ sleep 2
 > item replace entity PerfEval armor.feet with minecraft:iron_boots
 > item replace entity PerfEval hotbar.0 with minecraft:iron_sword
 > tp PerfEval 0.5 101 2.5 0 0
+> gamemode creative PerfEval
 > kill PerfEval
 sleep 3
+> gamemode survival PerfEval
 > cdevtest entities 0 101 2 3 type=corpse:corpse nbt
 expect verb=entities type=corpse:corpse .*minecraft:iron_helmet
 expect verb=entities type=corpse:corpse .*minecraft:iron_sword
@@ -443,8 +446,10 @@ do {"click_slot": 46}
 do {"slot_item": 46, "expect": "golden_helmet"}
 do {"screen": "close"}
 > tp PerfEval 0.5 101 2.5 0 0
+> gamemode creative PerfEval
 > kill PerfEval
 sleep 3
+> gamemode survival PerfEval
 > cdevtest entities 0 101 2 3 type=corpse:corpse nbt
 expect verb=entities type=corpse:corpse .*minecraft:golden_helmet.{0,80}CosmeticArmorItem
 expect verb=entities type=corpse:corpse .*minecraft:iron_chestplate
@@ -538,8 +543,10 @@ do {"slot_item": 46, "expect": "golden_helmet"}
 do {"slot_item": 49, "expect": "golden_boots"}
 do {"screen": "close"}
 > tp PerfEval 0.5 101 2.5 0 0
+> gamemode creative PerfEval
 > kill PerfEval
 sleep 3
+> gamemode survival PerfEval
 > cdevtest entities 0 101 2 3 type=corpse:corpse nbt
 expect verb=entities type=corpse:corpse .*botania:dodge_ring.{0,200}creativecompat:curio
 > tp PerfEval 0.5 101 0.5 0 35
@@ -576,8 +583,10 @@ sleep 1
 > curios replace ring 10 PerfEval with botania:swap_ring
 > curios replace ring 11 PerfEval with botania:water_ring
 > tp PerfEval 0.5 101 2.5 0 0
+> gamemode creative PerfEval
 > kill PerfEval
 sleep 3
+> gamemode survival PerfEval
 > tp PerfEval 0.5 101 0.5 0 35
 sleep 2
 do {"target": true, "expect": "entity corpse:corpse"}
@@ -633,8 +642,10 @@ do {"click_slot": 46}
 do {"slot_item": 46, "expect": "golden_helmet"}
 do {"screen": "close"}
 > tp PerfEval 0.5 101 2.5 0 0
+> gamemode creative PerfEval
 > kill PerfEval
 sleep 3
+> gamemode survival PerfEval
 > tp PerfEval 0.5 101 0.5 0 35
 sleep 2
 do {"target": true, "expect": "entity corpse:corpse"}
@@ -681,8 +692,10 @@ do {"click_slot": 46}
 do {"slot_item": 46, "expect": "golden_helmet"}
 do {"screen": "close"}
 > tp PerfEval 0.5 101 2.5 0 0
+> gamemode creative PerfEval
 > kill PerfEval
 sleep 3
+> gamemode survival PerfEval
 > curios replace ring 0 PerfEval with botania:aura_ring
 > tp PerfEval 0.5 101 0.5 0 35
 sleep 2
@@ -741,8 +754,10 @@ do {"click_slot": 46}
 do {"slot_item": 46, "expect": "golden_helmet"}
 do {"screen": "close"}
 > tp PerfEval 0.5 101 2.5 0 0
+> gamemode creative PerfEval
 > kill PerfEval
 sleep 3
+> gamemode survival PerfEval
 > item replace entity PerfEval hotbar.0 with minecraft:leather_helmet
 do {"screen": "inventory"}
 do [{"click_widget": "CosmeticArmor"}, {"wait": "screen:GuiCosArmorInventory"}]
@@ -790,6 +805,7 @@ look corpse_gold: the corpse wears the gold helmet (its own cosmetic stack), not
 # Corpse menu indices (Corpse 1.0.17 + Compat): 0-3 armor helmet first, 4 offhand, 5-31 main, 32-40 hotbar,
 # 41-76 player inventory, 77-80 cosmetic helmet to boots, 81+ curios sorted by slot id (back, belt, necklace, ring).
 # The render-toggled curio (Curios' eye button) has no command: that part stays a hand check
+# r1130pub 2026-11-30: each `/kill PerfEval` runs in creative (survival again after the respawn): NumaRevive downs a survival player instead of letting them die (no corpse for 30 s, then a bleed-out death), but skips creative and spectator players; with it the client no longer needs `--drop "numarevive-*.jar"`
 # r1129g 2026-11-29: client launched with `--drop "numarevive-*.jar"` (NumaRevive downs the player instead of a /kill death, so no corpse; PRB-CMPKILL-01 to -03); daylight for the shots (the fresh capture world starts at night)
 > time set noon
 > weather clear
@@ -813,8 +829,10 @@ sleep 2
 > curios replace ring 1 PerfEval with botania:mana_ring
 > item replace entity PerfEval armor.chest with minecraft:iron_chestplate
 > tp PerfEval 0.5 101 2.5 0 0
+> gamemode creative PerfEval
 > kill PerfEval
 sleep 3
+> gamemode survival PerfEval
 > cdevtest entities 0 101 2 3 type=corpse:corpse nbt
 expect verb=entities type=corpse:corpse .*minecraft:elytra.{0,200}creativecompat:curio
 > tp PerfEval 0.5 101 4.5 180 10
@@ -896,8 +914,10 @@ do {"click_slot": 46}
 do {"slot_item": 46, "expect": "golden_helmet"}
 do {"screen": "close"}
 > tp PerfEval 0.5 101 2.5 0 0
+> gamemode creative PerfEval
 > kill PerfEval
 sleep 3
+> gamemode survival PerfEval
 > data modify entity @e[type=corpse:corpse,limit=1] "creativecompat:corpse".Stage set value 1b
 sleep 2
 > cdevtest entities 0 101 2 3 type=corpse:corpse nbt
@@ -938,8 +958,10 @@ do {"click_slot": 46}
 do {"slot_item": 46, "expect": "golden_helmet"}
 do {"screen": "close"}
 > tp PerfEval 0.5 101 2.5 0 0
+> gamemode creative PerfEval
 > kill PerfEval
 sleep 3
+> gamemode survival PerfEval
 > data modify entity @e[type=corpse:corpse,limit=1] "creativecompat:corpse".Stage set value 2b
 sleep 2
 > tp PerfEval 0.5 101 6.5 180 25
@@ -1042,6 +1064,7 @@ look 4 script lines; jar crop recipes = pack folder count, 2 tags
 # 41-76 player inventory, 77-80 cosmetic helmet to boots, 81+ curios sorted by slot id (back, belt, necklace, ring).
 # Customizable Elytra NBT (read from the 1.7.4 jar: WingInfo.left / right, display.color, BlockEntityTag Base + Patterns):
 # left wing dyed red, right wing a white banner with a black cross; if own_wings shows plain wings, craft the elytra by hand
+# r1130pub 2026-11-30: each `/kill PerfEval` runs in creative (survival again after the respawn): NumaRevive downs a survival player instead of letting them die (no corpse for 30 s, then a bleed-out death), but skips creative and spectator players; with it the client no longer needs `--drop "numarevive-*.jar"`
 # r1129g 2026-11-29: client launched with `--drop "numarevive-*.jar"` (NumaRevive downs the player instead of a /kill death, so no corpse; PRB-CMPKILL-01 to -03); daylight for the shots (the fresh capture world starts at night)
 > time set noon
 > weather clear
@@ -1067,8 +1090,10 @@ shot own_wings
 do {"press": "key.togglePerspective"}
 do {"press": "key.togglePerspective"}
 > tp PerfEval 0.5 101 2.5 0 0
+> gamemode creative PerfEval
 > kill PerfEval
 sleep 3
+> gamemode survival PerfEval
 > data modify entity @e[type=corpse:corpse,limit=1] "creativecompat:corpse".Stage set value 1b
 sleep 2
 > tp PerfEval 0.5 101 0.5 0 15
@@ -1082,8 +1107,10 @@ sleep 1
 > curios replace back 0 PerfEval with minecraft:elytra
 > item replace entity PerfEval armor.chest with minecraft:iron_chestplate
 > tp PerfEval 0.5 101 2.5 0 0
+> gamemode creative PerfEval
 > kill PerfEval
 sleep 3
+> gamemode survival PerfEval
 > data modify entity @e[type=corpse:corpse,limit=1] "creativecompat:corpse".Stage set value 1b
 sleep 2
 > tp PerfEval 0.5 101 0.5 0 15
