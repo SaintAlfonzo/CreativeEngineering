@@ -1789,15 +1789,16 @@ look rows/SQ-PSM-08.shell.txt: at 30 the squid's movement is ordinary wandering;
 ## SQ-PSM-09 | natural squid, glow squid and dolphin babies through the real natural spawner
 @phase long
 @group B
-@commands locate an ocean and a deep ocean, a bot 40 blocks east of each; `/cdevtest natspawn X Z water_creature calls=50000` on the ocean chunk, `... underground_water_creature calls=50000` on the deep ocean chunk (vanilla `NaturalSpawner.spawnCategoryForChunk` without the mob cap; mobs discarded after each call)
+@commands locate an ocean (from 400 blocks east of spawn) and a deep ocean, a bot 40 blocks east of each; `/cdevtest natspawn X Z water_creature calls=50000` on the ocean chunk, `... underground_water_creature calls=50000` on the deep ocean chunk (vanilla `NaturalSpawner.spawnCategoryForChunk` without the mob cap; mobs discarded after each call)
 @pass squid n 1500+ with pct 1.2 to 3.8; dolphin n 1000+ with pct 1.2 to 4.8; glow squid n 1000+ with pct 1.8 to 5.5; first_baby 0 for every type (the first mob of a call is the first of its pack). Expected (baby_mobs.md "Babies never spawn": only pack members after the first roll; the vanilla pack loop also stops a call at 4 mobs, simulated 2026-11-30): squid about 2.5 %, dolphin 2.9 %, glow squid 3.7 %; the bands are about 3 sigma at the minimum n
-@fails first_baby above 0: the first of a pack rolled (BabyAges.rollBaby group size check); pct 0 with n in range: the natural path misses MobBabyMixin's finalizeSpawn hook (class dump); pct above the band: a chance config is not the 1.21.2 value (babymobs-common.toml); n under the minimum: the bot or the chunk is wrong (the summary line's biome and nearest_player, 24 to 128 needed), or raise calls: BATCH-FAULT, not a product fail
+@fails first_baby above 0: the first of a pack rolled (BabyAges.rollBaby group size check); pct 0 with n in range: the natural path misses MobBabyMixin's finalizeSpawn hook (class dump); pct above the band: a chance config is not the 1.21.2 value (babymobs-common.toml); n under the minimum: the bot or the chunk is wrong (the summary line's biome, nearest_player 24 to 128 and spawn_dist 40+ needed), or raise calls: BATCH-FAULT, not a product fail
 @jars creativecommon creativeworldgen
 @from batches/r1102b/s5_B.qb
 @reviewed 2026-11-30
 # BF-FIX r1130pub (twice BATCH-FAULT): 3 x 12000 warped ticks in a deep ocean gave 5 glow squid, 0 squid, 0 dolphins. The water mob caps are 5 per category and deep_ocean's water_creature list is squid 1 and dolphin 1 of weight 18 (Alex's Mobs sharks, whales, giant squid), so 60 of a type never gather. Rewritten 2026-11-30 to run the real natural spawner many times on one chunk: minecraft:ocean (water_creature squid 1, dolphin 1, nothing else) and deep_ocean's underground_water_creature (glow squid only). A summon or a spawner passes no pack group to finalizeSpawn, so neither can test the baby roll
 # own captures: {S5P} ocean, {S5O} deep ocean (was SQ-PSM-08's capture before r1120fix); rows run alone
-> locate biome minecraft:ocean
+# r1130pubr3: a plain locate found the ocean at the world spawn (0 blocks away), and vanilla spawns nothing within 24 blocks of the spawn point: 64 mobs in 50000 calls. The ocean is located from 400 blocks east of spawn instead; the summary line prints spawn_dist (needs 40+)
+> execute positioned ~400 ~ ~ run locate biome minecraft:ocean
 waitlog (The nearest minecraft:ocean is at|Could not find a biome of type "?minecraft:ocean) 600
 capture S5P The nearest minecraft:ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > locate biome minecraft:deep_ocean
@@ -1820,7 +1821,7 @@ sleep 2
 > pbot remove s5gs
 > forceload remove {S5P1-16} {S5P3-16} {S5P1+56} {S5P3+16}
 > forceload remove {S5O1-16} {S5O3-16} {S5O1+56} {S5O3+16}
-expect \[cdevtest\] verb=natspawn calls=50000 mobs=\d+ chunk=\S+ category=water_creature biome=
+expect \[cdevtest\] verb=natspawn calls=50000 mobs=\d+ chunk=\S+ category=water_creature biome=\S+ nearest_player=\d+ spawn_dist=([4-9]\d|\d{3,})
 expect \[cdevtest\] verb=natspawn calls=50000 mobs=\d+ chunk=\S+ category=underground_water_creature
 expect \[cdevtest\] verb=natspawn type=minecraft:squid n=(1[5-9]\d\d|[2-9]\d{3}|\d{5,}) baby=\d+ pct=(1\.[2-9]\d*|2(\.\d+)?|3(\.[0-7]\d*)?) first=\d+ first_baby=0$
 expect \[cdevtest\] verb=natspawn type=minecraft:dolphin n=\d{4,} baby=\d+ pct=(1\.[2-9]\d*|[23](\.\d+)?|4(\.[0-7]\d*)?) first=\d+ first_baby=0$

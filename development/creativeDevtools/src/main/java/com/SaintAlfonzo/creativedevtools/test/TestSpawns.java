@@ -20,9 +20,10 @@ import java.util.Map;
  * loaded chunk holding X Z, without the mob cap: the category's mob cap and the spawn-state energy check are left out,
  * everything else (biome spawn list, spawn rules, Forge CheckSpawn and SpecialSpawn, the player and world spawn
  * distances, the shared SpawnGroupData of a pack through {@code Mob.finalizeSpawn}) is the real path. A player or bot
- * must stand 24 to 128 blocks from the spawn positions, as for natural spawning. Spawned mobs are discarded after each
+ * must stand 24 to 128 blocks from the spawn positions, and vanilla refuses every position within 24 blocks of the
+ * world spawn point ({@code spawn_dist} on the summary line; r1130pubr3: an ocean at spawn gave 64 mobs in 50000 calls). Spawned mobs are discarded after each
  * call unless {@code keep}. Prints one line per entity type ({@code type n baby pct first first_baby}, {@link SpawnTally}), then
- * {@code calls mobs chunk category biome nearest_player ms}. Added for r1130pub SQ-PSM-09 (baby squid, glow squid and
+ * {@code calls mobs chunk category biome nearest_player spawn_dist ms}. Added for r1130pub SQ-PSM-09 (baby squid, glow squid and
  * dolphin share from natural spawns: the water mob caps of 5 never let 60 gather in a world).
  */
 final class TestSpawns {
@@ -76,6 +77,7 @@ final class TestSpawns {
 				.kv("chunk", chunk.getPos().x + "," + chunk.getPos().z).kv("category", category.getName())
 				.kv("biome", level.getBiome(center).unwrapKey().map(k -> k.location().toString()).orElse("?"))
 				.kv("nearest_player", near == null ? "none" : String.valueOf(Math.round(Math.sqrt(near.distanceToSqr(center.getX(), center.getY(), center.getZ())))))
+				.kv("spawn_dist", Math.round(Math.sqrt(level.getSharedSpawnPos().distSqr(center))))
 				.kv("ms", ms));
 	}
 }
