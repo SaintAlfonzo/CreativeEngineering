@@ -11159,7 +11159,10 @@
       "loot_table": "creativeloot:corpse/ocean"
     },
     "remains": {
-      "requires": "biomesoplenty",
+      "requires": [
+        "biomesoplenty",
+        "creativeflesh"
+      ],
       "chunk_chance": 0.125,
       "biomes": [
         "biomesoplenty:visceral_heap"

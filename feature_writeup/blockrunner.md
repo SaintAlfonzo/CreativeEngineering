@@ -320,7 +320,8 @@ resets them with `BlockEvents.modification` (startup, so it needs a game restart
 - **Visceral Heap porous flesh** (2026-11-10): very sticky tier, and jump factor 0.5 (honey's), so it grips like
   honey instead of feeling like slime. Plain flesh is spongy. BOP's own `FleshBlock` step-on also keeps 95 % of
   horizontal velocity per tick on both; that stays and costs about 6 % on top of the tier. Porous flesh also has
-  honey's wall slide (3.9). Ids `global.blocks.flesh` / `porous_flesh`; both only exist with Biomes O' Plenty.
+  honey's wall slide (3.9). Ids `global.blocks.flesh` / `porous_flesh`; both only exist with Biomes O' Plenty, and since 2026-11-29 the tiers,
+  jump factor and wall slide apply only with Creative Flesh ([creative_flesh.md](creative_flesh.md) 1).
 
 ### 3.6 Config files and backups
 

@@ -398,8 +398,9 @@ ServerEvents.tags('block', e => {
 		item.cucumber_dough_block, item.sourdough_block,
 		'creativedelight:*_culture_block',  // meat culture blocks (reserved for Creative Cultivation, creative_delight.md 29.5)
 		'/^architects_palette:(rotten_flesh_block|entrails[a-z_]*)$/',
-		b.flesh, // Visceral Heap (only registered with Creative Worldgen + Biomes O' Plenty)
 	])
+	// Visceral Heap flesh: spongy only with Creative Flesh, which turns the Heap on (plan_creative_flesh.md A3)
+	if (global.has('creativeflesh')) t.addMatching(e, runner.spongy, [b.flesh])
 
 	// sticky: blocks with one sticky face. Piston heads are shared by plain and sticky pistons, so
 	// Creative Common (StickyFacing) drops the speed unless facing=up and, for heads, type=sticky —
@@ -412,8 +413,10 @@ ServerEvents.tags('block', e => {
 	t.addMatching(e, runner.very_sticky, [
 		item.honey_block, item.slime_block, item.banana_slug_slime_block,
 		'fruitsdelight:*_jelly_block', 'fruitsdelight:*_jello_block', // extend HoneyBlock / SlimeBlock
-		b.porous_flesh, // Visceral Heap; honey's jump factor (block_properties.js), wall slide (creativecompat:wall_slide below)
 	])
+	// Visceral Heap porous flesh, only with Creative Flesh (A3): honey's jump factor (block_properties.js), wall slide
+	// (creativecompat:wall_slide below)
+	if (global.has('creativeflesh')) t.addMatching(e, runner.very_sticky, [b.porous_flesh])
 
 	// ── Audit (plan_blockrunner_audit.md): every walkable block gets a tier ────────── Part 1, real
 	// materials: families that walk like a tier above. Part 2, the 1.00 tiers: what is left of each
@@ -641,5 +644,6 @@ ServerEvents.tags('block', e => {
 	}
 	// Honey's wall slide on blocks that aren't honey (surface/WallSlide; honey and Fruits Delight jelly blocks already
 	// slide, they extend HoneyBlock)
-	t.add(e, 'creativecompat:wall_slide', [b.porous_flesh, i.banana_slug_slime_block])
+	t.add(e, 'creativecompat:wall_slide', [i.banana_slug_slime_block])
+	if (global.has('creativeflesh')) t.add(e, 'creativecompat:wall_slide', [b.porous_flesh])
 })

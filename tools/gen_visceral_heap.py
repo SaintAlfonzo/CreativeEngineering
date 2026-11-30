@@ -5,7 +5,8 @@ Biomes O' Plenty adds this rule through TerraBlender, which the pack does not ru
 blocks exist, so a mixin could not name flesh. The pack overrides the whole file instead (feature_writeup/visceral_heap.md).
 
 Input:  kubejs/generation_scripts/worldgen/vanilla_nether_noise_settings.json (vanilla 1.19.2, from the data generator reports)
-Output: the Creative Worldgen packs/biomesoplenty data pack, loaded only while Biomes O' Plenty is present.
+Output: the Creative Worldgen packs/biomesoplenty+creativeflesh data pack, loaded only while Biomes O' Plenty and Creative
+Flesh are both loaded (plan_creative_flesh.md A3).
 
 Run: python3 tools/gen_visceral_heap.py    (or /cdevgen run visceral_heap)
 Then rebuild Creative Worldgen. New chunks only.
@@ -15,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / 'kubejs/generation_scripts/worldgen/vanilla_nether_noise_settings.json'
-OUT = ROOT / 'development/creativeWorldgen/src/main/resources/packs/biomesoplenty/data/minecraft/worldgen/noise_settings/nether.json'
+OUT = ROOT / 'development/creativeWorldgen/src/main/resources/packs/biomesoplenty+creativeflesh/data/minecraft/worldgen/noise_settings/nether.json'
 
 # After the two bedrock rules, ahead of vanilla's belowTop(5) netherrack rule (index 2) so the band under the roof is
 # flesh too. BOP inserts its own rules one later (after that netherrack rule); the Heap goes first because it is flesh

@@ -164,6 +164,9 @@ IN_TREE_MODS = [
 	# Creative Worldgen: world generation and fauna (feature_writeup/creative_worldgen.md); nests More Mooblooms and
 	# Baby Mobs (development/creativeWorldgen/members/).
 	('creativeWorldgen', 'creativeworldgen', True),
+	# Creative Flesh: the flesh content (feature_writeup/creative_flesh.md); turns the Visceral Heap on in Creative
+	# Worldgen. Requires Flesh That Hates and Biomancy as their own jars (never nested).
+	('creativeFlesh', 'creativeflesh', True),
 	# Creative Magic: Dark Fire and the Nether portal rule, enchantment tweaks, the Botania Trinket Case, magic recipes
 	# (feature_writeup/creative_magic.md).
 	('creativeMagic', 'creativemagic', True),

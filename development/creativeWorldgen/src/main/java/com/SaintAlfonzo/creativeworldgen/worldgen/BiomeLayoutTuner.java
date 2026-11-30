@@ -64,8 +64,13 @@ import net.minecraftforge.fml.ModList;
  */
 public final class BiomeLayoutTuner {
 
-	/** Namespaces of baseline biomes that exist only while their mod is loaded. */
-	private static final Set<String> OPTIONAL_NAMESPACES = Set.of("biomesoplenty");
+	/**
+	 * Namespaces of baseline biomes that are placed only while every listed mod is loaded. Biomes O' Plenty's only kept
+	 * biome is the Visceral Heap, which Creative Flesh turns on (plan_creative_flesh.md A3): without either mod the Heap
+	 * leaves the Nether layout. Creative Worldgen keeps the BOP containment either way.
+	 */
+	private static final Map<String, List<String>> OPTIONAL_NAMESPACES = Map.of(
+			"biomesoplenty", List.of("biomesoplenty", "creativeflesh"));
 
 
 	public static final String WORLDGEN_DIR = "kubejs/generation_scripts/worldgen/";
@@ -749,12 +754,17 @@ public final class BiomeLayoutTuner {
 	}
 
 	/**
-	 * A baseline entry from an optional mod whose biome does not exist in this install (the Worldgen jar without Biomes O'
-	 * Plenty). Namespace, not registry, on purpose: the pack's data pack biomes are in no static registry at this point.
+	 * A baseline entry from an optional mod whose biome is not placed in this install (the Worldgen jar without Biomes O'
+	 * Plenty or without Creative Flesh). Namespace, not registry, on purpose: the pack's data pack biomes are in no static registry at this point.
 	 */
 	private static boolean isAbsent(String biome) {
-		String namespace = biome.substring(0, biome.indexOf(':'));
-		return OPTIONAL_NAMESPACES.contains(namespace) && !ModList.get().isLoaded(namespace);
+		return absentNamespace(biome.substring(0, biome.indexOf(':')));
+	}
+
+	/** An optional namespace one of whose required mods is not loaded. */
+	private static boolean absentNamespace(String namespace) {
+		List<String> mods = OPTIONAL_NAMESPACES.get(namespace);
+		return mods != null && !mods.stream().allMatch(ModList.get()::isLoaded);
 	}
 
 	private static String fingerprint(String cfgText, Set<String> dimIds, Map<String, String> baselines, Map<String, String> samples) throws Exception {
@@ -763,7 +773,7 @@ public final class BiomeLayoutTuner {
 		if (solver != null) md.update(solver);
 		md.update(("solver " + maxCandidates + " " + rounds + "\0").getBytes(StandardCharsets.UTF_8));
 		md.update(cfgText.getBytes(StandardCharsets.UTF_8));
-		md.update(("absent " + OPTIONAL_NAMESPACES.stream().filter(n -> !ModList.get().isLoaded(n)).toList() + "\0").getBytes(StandardCharsets.UTF_8));
+		md.update(("absent " + OPTIONAL_NAMESPACES.keySet().stream().filter(BiomeLayoutTuner::absentNamespace).sorted().toList() + "\0").getBytes(StandardCharsets.UTF_8));
 		for (String d : dimIds) {
 			md.update(("\0" + d + "\0").getBytes(StandardCharsets.UTF_8));
 			md.update(baselines.get(d).getBytes(StandardCharsets.UTF_8));

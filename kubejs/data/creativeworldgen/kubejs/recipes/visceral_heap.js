@@ -1,4 +1,5 @@
 // requires: biomesoplenty
+// requires: creativeflesh
 // Visceral Heap recipes (feature_writeup/plan_flesh_recipes.md, visceral_heap.md). BOP ships no recipes for any Heap
 // block. Crushing turns the blocks into drops, heated mixing renders them to blood, and two mixing recipes cultivate
 // flesh and porous flesh. Values and the no-loop check: plan_flesh_recipes.md sections 3 and 4. The flesh crushes use

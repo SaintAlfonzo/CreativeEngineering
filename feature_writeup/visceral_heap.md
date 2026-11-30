@@ -5,6 +5,10 @@ Test prefix: `VH-` (scratch rows `SQ-VH-`, `CQ-VH-`). TODO: `worldgen/biomes #10
 
 Status: BUILT and installed 2026-11-09. Never booted; every live check is queued.
 
+Since 2026-11-29 the Heap is Creative Flesh's switch ([creative_flesh.md](creative_flesh.md) 1, plan_creative_flesh.md A3):
+without `creativeflesh` the BOP containment stays, but the Heap leaves the Nether layout and its surface rule, biome tags,
+recipes, Ancient Remains and walk tiers are off. The rows below run on the full pack, which has Creative Flesh.
+
 ## 0. At a glance
 
 <!-- generated:status_index begin open_work sha1=aebe5b894205 -->
@@ -29,7 +33,7 @@ feature or recipe exists. TerraBlender is not installed; an empty mod with its i
 | TerraBlender stub | Worldgen member `members/terrablenderstub`, id `terrablender`, version 2.0.1.128 |
 | Registry and file allowlists | `visceralheap/HeapAllowlist`, `visceralheap/HeapPackResources` |
 | Containment mixins | `mixin/visceralheap/`, gated on BOP 17.1.2.544 exactly in `WorldgenMixinPlugin` |
-| Biome and worldgen tags, surface rule | `packs/biomesoplenty/`, on only while BOP is loaded |
+| Biome and worldgen tags, surface rule | `packs/biomesoplenty+creativeflesh/`, on only while BOP and Creative Flesh are loaded |
 | Surface rule generator | `tools/gen_visceral_heap.py`, input `vanilla_nether_noise_settings.json` |
 | Placement | Sixth entry of `VANILLA_NETHER` in `tools/gen_biome_config.py`, ``target_pct` per Nether biome in `biome_config.json` (section 4) |
 | Axe and climbable tags | `kubejs/data/creativeworldgen/kubejs/tags/visceral_heap.js`, ids in `block_dict.js` |

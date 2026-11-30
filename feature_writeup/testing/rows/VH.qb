@@ -8,7 +8,7 @@
 @@date 2026-11-09
 @@jars creativeworldgen
 @@sources feature_writeup/visceral_heap.md
-@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/visceralheap development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java development/creativeWorldgen/members/terrablenderstub development/creativeWorldgen/src/main/resources/packs/biomesoplenty development/creativeWorldgen/src/main/resources/data/creativeworldgen kubejs/data/creativeworldgen/kubejs kubejs/generation_scripts/worldgen tools/gen_visceral_heap.py tools/gen_nether_worldgen.py tools/gen_nether_swaps.py development/creativeWorldgen/build.gradle development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/TemplateBlockSwaps.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/BiomeLayoutTuner.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/WorldgenConfig.java
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/visceralheap development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java development/creativeWorldgen/members/terrablenderstub development/creativeWorldgen/src/main/resources/packs/biomesoplenty+creativeflesh development/creativeWorldgen/src/main/resources/data/creativeworldgen kubejs/data/creativeworldgen/kubejs kubejs/generation_scripts/worldgen tools/gen_visceral_heap.py tools/gen_nether_worldgen.py tools/gen_nether_swaps.py development/creativeWorldgen/build.gradle development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/TemplateBlockSwaps.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/BiomeLayoutTuner.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/WorldgenConfig.java
 @@prep boot=2: fresh
 @@prep boot=2: rm mods/BiomesOPlenty-*.jar
 @@text
@@ -80,7 +80,7 @@ look Heap result_pct 4 to 6; RECORD the others (Wastes 30, Soul Sand 20, Crimson
 @group B-nether, fresh world, same boot
 @commands Rewritten 2026-11-14 (plan_bugfix_1114.md 6.4, all flesh): `forceload` a 3 x 3 chunk area around `<p>` inside the Heap, `tp <p>`; column sample (`zq_heapcol.js` or `execute if block` per position) of every non-air block from y 1 to y 126 in 64 columns, cave walls included; count floors and ceilings separately; check y 0 and y 127
 @pass 0 `minecraft:netherrack` in the sample; floors and ceilings are `biomesoplenty:flesh` or `porous_flesh` at 95 % or more, the rest structure blocks (Better Fortresses, bastions); bedrock at y 0 and y 127
-@fails `packs/biomesoplenty/.../noise_settings/nether.json` (Heap rule at index 2, ends with an unconditional flesh rule), `tools/gen_visceral_heap.py`
+@fails `packs/biomesoplenty+creativeflesh/.../noise_settings/nether.json` (Heap rule at index 2, ends with an unconditional flesh rule), `tools/gen_visceral_heap.py`
 @from batches/r1115/p1_b1.qb
 @reviewed 2026-11-16
 > execute in minecraft:the_nether run locate biome biomesoplenty:visceral_heap
@@ -181,7 +181,7 @@ look grep empty; all five counts above 0 (checked); skipped_columns 0 on each (e
 @group B-nether, same boot
 @commands `/kubejs list_tag minecraft:worldgen/biome minecraft:is_nether`; `setblock <p> biomesoplenty:flesh`, break by player or `/loot`; compare axe and hand via WTHIT or `getDestroySpeed`
 @pass Tag holds the 5 vanilla biomes and the Heap; flesh drops flesh; axe is faster than hand
-@fails `packs/biomesoplenty` tags, `visceral_heap.js`, `HeapPackResources.DATA`
+@fails `packs/biomesoplenty+creativeflesh` tags, `visceral_heap.js`, `HeapPackResources.DATA`
 @from batches/r1111/bw.qb
 @reviewed 2026-11-16
 > cdevtest tag biome minecraft:is_nether

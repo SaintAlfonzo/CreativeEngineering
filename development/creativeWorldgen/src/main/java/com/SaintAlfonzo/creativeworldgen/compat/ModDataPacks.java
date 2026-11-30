@@ -27,6 +27,8 @@ import java.util.stream.Stream;
  * land, the flotilla driftwood meta part), farmersdelight and fungidelight (wild mushroom colonies and patches),
  * miners_delight (cave carrots), vintagedelight (wild ghost peppers).
  * packs/immersive_weathering+upgrade_aquatic/: Immersive Weathering coral growth for Upgrade Aquatic corals.
+ * packs/biomesoplenty+creativeflesh/: the Visceral Heap's Nether surface rule and biome tags, on only with Creative Flesh
+ * (plan_creative_flesh.md A3; the BOP containment itself is Java, visceralheap/, and stays on with BOP alone).
  * Also Upgrade Aquatic's own overridden ids (upgrade_aquatic:river_tree configured feature, trees_river
  * and driftwood_* placed features), here so a pack without Upgrade Aquatic boots (plan_post_scratch_1115.md D5). UA registers those in Java, so a datapack entry here still overrides them.
  */

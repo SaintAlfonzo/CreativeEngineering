@@ -1,0 +1,23 @@
+// creativeFlesh: Creative Flesh (mod id creativeflesh, feature_writeup/creative_flesh.md, plan_creative_flesh.md).
+// Shared Forge setup comes from build-logic/src/main/groovy/ce.forge-mod.gradle; this file adds what is specific to Flesh.
+// Its presence is the switch for the Visceral Heap and the flesh recipes, which live in Creative Worldgen
+// (plan_creative_flesh.md A3): Creative Worldgen checks ModList / Platform.isLoaded('creativeflesh').
+// Build: ./gradlew :creativeFlesh:build --offline   Install: ./gradlew :creativeFlesh:installToMods
+plugins {
+	id 'ce.forge-mod'
+}
+
+dependencies {
+	// Creative Common (creativecommon): KubeJS, the shared helpers, the startup loader.
+	compileOnly project(':creativeCommon')
+	// Creative Compat: required by every Creative jar (creative_split.md 7.6).
+	compileOnly project(':creativeCompat')
+	// Creative Worldgen: the Visceral Heap and its Biomes O' Plenty containment.
+	compileOnly project(':creativeWorldgen')
+	// Flesh That Hates 1.0.1, Biomancy 2.3.2.0 (untouched jars, required at runtime, never nested, R1) and Architects'
+	// Palette: copies of the pack's mods/ jars in the git-ignored libs/ (SRG-named, development/build_jars.csv).
+	compileOnly fileTree(dir: 'libs', include: '*.jar')
+	// Biomes O' Plenty and GeckoLib: the pack's jars shared with Creative Common (git-ignored libs/).
+	compileOnly fileTree(dir: rootProject.file('development/creativeCommon/libs'),
+			include: ['BiomesOPlenty-*.jar', 'geckolib-*.jar'])
+}

@@ -626,7 +626,8 @@
 
 ## Visceral Heap <!-- icon: biomesoplenty:flesh -->
 
-- **New:** The Visceral Heap biome generates in the Nether, about 5% of its area, made entirely of flesh, with blood lakes, eyebulbs, hair and flesh tendons. Nether ores do not generate in it.
+- **New:** Flesh That Hates and Biomancy are in the pack, with the new Creative Flesh mod.
+- **New:** With Creative Flesh, the Visceral Heap biome generates in the Nether, about 5% of its area, made entirely of flesh, with blood lakes, eyebulbs, hair and flesh tendons. Nether ores do not generate in it.
 - **New:** Flesh slows walking to 0.6x. Porous Flesh slows walking to 0.45x, halves jump height and slides you down its sides, like a Honey Block.
 - **New:** Flesh Tendons can be climbed like a ladder.
 - **New:** Crushing Wheels and the Millstone crush Flesh and Porous Flesh into drops from four groups. In JEI each group is one slot that cycles its items.

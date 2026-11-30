@@ -42,6 +42,7 @@ JAR_ALIASES = [
 	('creativeloot', r'Creative Loot|creativeloot'),
 	('creativemagic', r'Creative Magic|creativemagic'),
 	('creativeworldgen', r'Creative Worldgen|creativeworldgen'),
+	('creativeflesh', r'Creative Flesh|creativeflesh'),
 	('powergrid', r'Power Grid'),
 	('tempad', r'Tempad'),
 	('exposure', r'Exposure'),

@@ -16,8 +16,8 @@ BlockEvents.modification(e => {
 	})
 
 	// Visceral Heap porous flesh (very sticky tier): honey's jump factor 0.5, so it grips like honey
-	// rather than feeling like slime. Only registered with Creative Worldgen + Biomes O' Plenty.
-	if (Platform.isLoaded('biomesoplenty')) {
+	// rather than feeling like slime. Only with Creative Flesh, which turns the Heap on (plan_creative_flesh.md A3).
+	if (Platform.isLoaded('biomesoplenty') && Platform.isLoaded('creativeflesh')) {
 		e.modify(global.blocks.porous_flesh, block => {
 			block.setJumpFactor(0.5)
 		})

@@ -97,7 +97,7 @@
 			"script": "tools/gen_visceral_heap.py",
 			"groups": ["worldgen"],
 			"outputs": [
-				"development/creativeWorldgen/src/main/resources/packs/biomesoplenty/data/minecraft/worldgen/noise_settings/nether.json"
+				"development/creativeWorldgen/src/main/resources/packs/biomesoplenty+creativeflesh/data/minecraft/worldgen/noise_settings/nether.json"
 			],
 			"apply": "rebuild Creative Worldgen, then new chunks only"
 		},
