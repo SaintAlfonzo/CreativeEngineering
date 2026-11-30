@@ -34,6 +34,7 @@ look shell: 11 tier tables; enabled, arrowLifeTicks, arrowLongLifeCap under [sur
 
 ## SQ-PTH-02 | cobweb tier: lone web -0.5, cube center -0.65, keeps moving, barbed wire hurts (razor wire added)
 @group A
+@reviewed 2026-11-30
 @commands Datapack: cobweb tier = `minecraft:cobweb`, `createaddition:barbed_wire`. Zombie in a lone web, then in a 3x3x3 web cube; `/attribute @e[type=zombie,limit=1,sort=nearest] minecraft:generic.movement_speed modifier value get a1386f64-4583-4798-9b29-f040c59b8574`
 @pass value -0.5 in the lone web, -0.65 in the cube center; the zombie keeps moving (vanilla stuck canceled); barbed wire still hurts
 @fails `PassThrough.cancelsStuck`, the tag; `PassRule.cell`
@@ -44,34 +45,51 @@ look shell: 11 tier tables; enabled, arrowLifeTicks, arrowLongLifeCap under [sur
 > time set night
 > execute unless entity Q run pbot spawn Q 1002.5 -60 990.5 minecraft:overworld survival
 sleep 3
+# REWRITE r1129cmrr (2026-11-30, second fault): z02r (20 hp) died in the razor wire before the read (ieRazorWire 1.5
+# a hit; the wire hurting is the documented behavior), z02m never had a target (zombies ignore perfBot bots) and
+# wandered past the lone web, z02b (speed 0) never moved so the wire (hurts moving entities) never hit it. Now: z02r has
+# 1000 hp; a NoAI iron golem behind a stone wall is the target, the wall's only gaps are the lone web (z02m's lane) and
+# the barbed wire (z02w's lane), so the walkers must go through them; z02b only carries the -0.5 read.
 > setblock 1000 -60 1070 minecraft:cobweb
 > fill 1004 -60 1069 1006 -58 1071 minecraft:cobweb
 > setblock 1010 -60 1070 immersiveengineering:razor_wire
 > setblock 1014 -60 1070 createaddition:barbed_wire
 > summon minecraft:zombie 1000.5 -60 1070.5 {Tags:["z02a","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > summon minecraft:zombie 1005.5 -59 1070.5 {Tags:["z02c","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
-> summon minecraft:zombie 1010.5 -60 1070.5 {Tags:["z02r","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:zombie 1010.5 -60 1070.5 {Tags:["z02r","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Health:1000f,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:1000d}]}
 > summon minecraft:zombie 1014.5 -60 1070.5 {Tags:["z02b","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
-> setblock 1010 -60 1080 minecraft:cobweb
-> setblock 1010 -60 1084 createaddition:barbed_wire
-> tp Q 1018.5 -60 1082.5
-> summon minecraft:zombie 1004.5 -60 1080.5 {Tags:["z02m","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b}
-> summon minecraft:zombie 1004.5 -60 1084.5 {Tags:["z02w","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b}
-> zpth watch z02m 200 2
-> zpth watch z02w 200 2
-sleep 4
 > zpth mod z02a
 > zpth mod z02c
 > zpth mod z02r
 > zpth mod z02b
-sleep 7
-> zpth mod z02b
+> fill 1010 -60 1076 1010 -58 1088 minecraft:stone
+> fill 1010 -60 1080 1010 -59 1080 minecraft:air
+> setblock 1010 -60 1080 minecraft:cobweb
+> fill 1010 -60 1084 1010 -59 1084 minecraft:air
+> setblock 1010 -60 1084 createaddition:barbed_wire
+> tp Q 1002.5 -60 990.5
+> summon minecraft:iron_golem 1016.5 -60 1082.5 {Tags:["g02","pth"],NoAI:1b,PersistenceRequired:1b,PlayerCreated:1b}
+> summon minecraft:zombie 1004.5 -60 1080.5 {Tags:["z02m","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b}
+> summon minecraft:zombie 1004.5 -60 1084.5 {Tags:["z02w","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b}
+> zpth watch z02m 300 2
+> zpth watch z02w 300 2
+waitlog watch done z02w 40
+> zpth mod z02m
 > zpth mod z02w
-waitlog watch done z02w 30
+> zpth mod z02r
 expect \[zpth\] mod z02a .* mod=-0\.500
 expect \[zpth\] mod z02c .* mod=-0\.650
 expect \[zpth\] mod z02r .* mod=-0\.500
-look z02m crosses x 1010..1011 without stopping (horizontal motion about half, not vanilla 0.25x); z02b / z02w hp below 20
+expect \[zpth\] mod z02b .* mod=-0\.500
+expect \[zpth\] w z02m t=\d+ minecraft:zombie mod=-0\.500
+expect \[zpth\] w z02m t=\d+ minecraft:zombie .* pos=101[1-6]\.
+expect \[zpth\] w z02w t=\d+ minecraft:zombie .* pos=101[1-6]\.
+expect \[damage-tags\] seen msgId='barbed_wire' .* victim=minecraft:zombie
+look z02m: inside the web (mod=-0.500 lines) its horizontal motion is about half its open-ground motion (not vanilla 0.25x) and it reaches x 1011+ without stopping; z02w loses hp in the barbed wire; z02r still alive (razor wire hits, ieRazorWire lines)
+> kill @e[tag=g02]
+> kill @e[tag=z02m]
+> kill @e[tag=z02w]
+> fill 1010 -60 1076 1010 -58 1088 minecraft:air
 
 ## SQ-PTH-03 | fall 20 blocks: plain, lone web, 3 stacked webs, cube (zombies, bots are invulnerable)
 @group A
@@ -270,7 +288,7 @@ look the three mod passes: orbs inside x 1000..1001 y -60..-59 z 1134..1135, sam
 @pass stops falling in the center, no damage; sneak sinks about 0.05 b/t to the floor (y -60); then jump from the floor climbs about 0.07 b/t; zombie hangs
 @fails `LivingClimbMixin` (`m_21297_` RETURN), `PassThrough.surroundedMotion`, `PassResult.surroundedTier`
 @from batches/r1115/pth_a1.qb
-@reviewed 2026-11-16
+@reviewed 2026-11-30
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1115 pth_a0 P11-setup
 > forceload add 992 976 1231 1215
 # BF-FIX r1129cmr 2026-11-29 (judge s20): summoned zombies can burn in daylight -> night first
@@ -286,16 +304,29 @@ sleep 3
 sleep 4
 > zpth mod z09
 # BF-FIX r1129cmr 2026-11-29 (judge s20): jump was held at the top layer and the sneak watch began on the floor, so neither was measured; order of the r1115 pass restored (sneak sinks from the top, then jump climbs from the bottom)
+# REWRITE r1129cmrr (2026-11-30, second fault): at the 2 s pace each watch began 40 ticks after its input, when the
+# sink / climb had already ended. Each watch now starts first, the input follows under pace 0.05 (one tick later),
+# own tags per phase so each waitlog names its own watch; pace back to 2 after.
+> tag P add bPs
+> tag P add bPj
+pace 0.05
+> zpth watch bPs 80 1
 > pbot sneak P on
-> zpth watch bP 20 1
-sleep 4
+pace 2
+waitlog watch done bPs 20
 > pbot sneak P off
 > zpth player P
+pace 0.05
+> zpth watch bPj 60 1
 > zpth input P jump
-> zpth watch bP 20 1
-sleep 2
+pace 2
+waitlog watch done bPj 20
 > zpth input P none
 > zpth player P
+expect \[zpth\] w bPs t=[0-9] .* pos=\S+ -5[89]\.\d+
+expect \[zpth\] w bPs t=\d+ .* pos=\S+ -60\.000
+expect \[zpth\] w bPj t=[0-9] .* pos=\S+ -60\.000
+expect \[zpth\] w bPj t=\d+ .* pos=\S+ -5[89]\.\d+
 look bP stops in the cube (y about -58.07, vy -0.078, top layer); sneak: y falls about 0.05 per tick to -60; jump from the floor: y rises about 0.07 per tick; z09 hangs (y about -58.07)
 reject \[cdevtest\] verb=pbot\.\S+ .*error=
 
@@ -527,12 +558,13 @@ look 3 arrows stuck at x 1140, 1142, 1144
 
 ## SQ-PTH-15 | scratch datapack exempt + snowball, /reload: snowball flies through the cube; minecart under a web is slowed, not stuck
 @group A
-@commands Datapack entity tag `passthrough/projectile/exempt` = `minecraft:snowball`; `/reload`; throw a snowball through the cube; then a minecart pushed down a rail through a lone web
+@commands Datapack entity tag `passthrough/projectile/exempt` = `minecraft:snowball`; `/reload`; throw a snowball through the cube; then a NoGravity minecart pushed through a lone web in the air beside an open-lane control
 @pass snowball flies straight through unslowed; minecart slowed in the web (no longer vanilla's stuck slowdown, still slowed)
 @fails `PassProjectiles.groupOf` cache cleared on reload (`PassThrough.clearCache`), `otherEntity`
 @from batches/r1115/pth_a2.qb
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassThrough.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassTier.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassRule.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassResult.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassState.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassMath.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassValues.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassCounts.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassCountData.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassChunkHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassTierSlot.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassGrowth.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/InsideBlocksMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BlockStatePassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LevelChunkPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassProjectiles.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassGroup.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassImpact.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/ProjectilePassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/EntityPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Passthrough,Tier,projectiles kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js#exempt,break,snowball,cobweb
 @owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
+@reviewed 2026-11-30
 # BF-FIX r1129cmr 2026-11-29 (judge s20): the snowball watch (45 ticks) ended at x 1010.4, before the web span 1010..1013; now 120 ticks
 # self-contained since r1118 (judge-10, 2026-11-18): forceload; body from r1115 SQ-PTH-15c (a world/datapacks pack is not seen by datapack enable on a live server: "Unknown data pack")
 > forceload add 992 976 1231 1215
@@ -546,25 +578,35 @@ sleep 25
 > zpth watch m15 120 1
 > zpth launch m15 none 1.5 0 0
 sleep 6
-> fill 1000 -60 1190 1024 -60 1190 minecraft:rail[shape=east_west]
-> fill 1000 -60 1192 1024 -60 1192 minecraft:rail[shape=east_west]
+# REWRITE r1129cmrr (2026-11-30, second fault): a cart on a rail at y -60 has its box at y -59.94..-59.24, inside the
+# rail's own block, so the web at y -59 never touched it (both carts ran alike), and a web cannot share the rail's
+# block. Now both carts fly NoGravity at y -59 (off-rail carts keep motion x0.95 a tick in the air), one through a
+# lone web at x 1012 y -59, the control on an open lane; both pushed in the same tick (pace 0.05).
+> fill 1000 -60 1190 1024 -59 1192 minecraft:air
 > setblock 1012 -59 1190 minecraft:cobweb
-> summon minecraft:minecart 1009.5 -60 1190.5 {Tags:["c15"]}
-> summon minecraft:minecart 1009.5 -60 1192.5 {Tags:["c15e"]}
+> summon minecraft:minecart 1009.5 -59 1190.5 {Tags:["c15"],NoGravity:1b}
+> summon minecraft:minecart 1009.5 -59 1192.5 {Tags:["c15e"],NoGravity:1b}
+pace 0.05
 > zpth watch c15 100 2
 > zpth watch c15e 100 2
 > zpth motion c15 0.4 0 0
 > zpth motion c15e 0.4 0 0
-sleep 6
+pace 2
+waitlog watch done c15e 20
 > zpth mod c15
+> zpth mod c15e
+expect \[zpth\] w c15 t=\d+ minecraft:minecart.* pos=1012\.\d+ \S+ \S+ mot=0\.(0[1-9]|[1-9])
+expect \[zpth\] w c15e t=\d+ minecraft:minecart.* pos=101[5-9]\.
 shell rm -f kubejs/data/creativecompat/tags/entity_types/passthrough/projectile/exempt.json
 > reload
 sleep 25
 expect PTH15-snowball-exempt$
-look m15 passes x 1013 at mot x about 1.4; c15 slowed under the web (x 1011.5..1013) but not stopped dead, compared with the no-web control c15e
+look m15 passes x 1013 at mot x about 1.4; c15 slowed in the web (x 1011.5..1013): motion falls faster than the control c15e (x0.95 a tick) but does not drop to 0 at once (not vanilla stuck), and its final x is short of c15e
 
 ## SQ-PTH-16 | boot 2: [leaf_piles] slowFromLayers 6 moved to [surface.passthrough.leaf_pile] minLayers 6
 @group A
+@superseded none (migration dropped 2026-11-22: creative_compat.md "Config", PR-CP-17)
+@reviewed 2026-11-30
 @commands Before boot: `qrun.py toml config/creativecompat-common.toml leaf_piles slowFromLayers 6` (the table back in a copy of the live file); boot; read the file
 @pass log `[leaf_piles] slowFromLayers (6) moved to [surface.passthrough.leaf_pile] minLayers (6)`; file has no `[leaf_piles]` and `minLayers = 6` under `[surface.passthrough.leaf_pile]`; no `LeafPileSlowMixin` or `Mixin apply failed` in latest.log; second boot logs no move line
 @fails `surface/LeafPileMigration`, `CreativeCompat.migrateLeafPiles` (must run before `registerConfig`)
@@ -1035,189 +1077,91 @@ reject Unknown block|Incorrect argument|Unknown or incomplete
 
 ## SQ-PTH-21 | entity tag groups: projectiles, spider, fox
 @group A
-@commands `/summon` with `{NoGravity:1b}` 10 blocks up: snowball, potion, quark:pickarang, firework_rocket, arrow, nock_enough_arrows:explosive_arrow, immersiveengineering:revolver_shot, botania:mana_burst, blocky_siege:projectile_fire_bomb, spider, fox; for each `/execute as @e[type=<id>,limit=1,sort=nearest] if entity @s[type=#creativecompat:passthrough/projectile/<group>]` (and `passthrough_exempt/all`, `passthrough_exempt/cobweb`, `passthrough_exempt/bush`)
+@commands `/cdevtest tag entity <tag>` for `creativecompat:passthrough/projectile/` break, settle, snag, linger, hang, exempt and `creativecompat:passthrough_exempt/` all, cobweb, bush, leaf_layers, layers; find snowball, potion, quark:pickarang, firework_rocket, arrow, nock_enough_arrows:explosive_arrow, immersiveengineering:revolver_shot, botania:mana_burst, blocky_siege:projectile_fire_bomb, spider, fox in the id lists
 @pass snowball break, potion settle, pickarang snag, firework linger, both arrows hang, revolver shot, mana burst and fire bomb exempt and exempt/all; spider in exempt/cobweb; fox in exempt/bush and exempt/leaf_layers, not in exempt/layers (plan_misc_1117 1, 2026-11-18)
 @fails entity ids in passthrough_tags.js (projectile_scan pairs by registration code: an unverified id may be wrong)
 @from batches/r1115/pth_a1.qb
+@reviewed 2026-11-30
 @code kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js#projectile,break,settle,snag,linger,hang,exempt,snowball,minecraft:potion,pickarang,firework_rocket,minecraft:arrow,explosive_arrow,revolver_shot,mana_burst,fire_bomb,blocky_siege,spider,fox,leaf_layers
 # self-contained since r1118 (judge-10, 2026-11-18): forceload (rows here had no loaded chunks: "That position is not loaded")
-> forceload add 992 976 1231 1215
-sleep 3
-pace 0.05
-> summon minecraft:snowball 1000.5 -50 1060.5 {NoGravity:1b,Tags:["e21_snowball"]}
-> summon minecraft:potion 1002.5 -50 1060.5 {NoGravity:1b,Tags:["e21_potion"]}
-> summon quark:pickarang 1004.5 -50 1060.5 {NoGravity:1b,Tags:["e21_pickarang"]}
-> summon minecraft:firework_rocket 1006.5 -50 1060.5 {NoGravity:1b,Tags:["e21_firework"]}
-> summon minecraft:arrow 1008.5 -50 1060.5 {NoGravity:1b,Tags:["e21_arrow"]}
-> summon nock_enough_arrows:explosive_arrow 1010.5 -50 1060.5 {NoGravity:1b,Tags:["e21_explosive_arrow"]}
-> summon immersiveengineering:revolver_shot 1012.5 -50 1060.5 {NoGravity:1b,Tags:["e21_revolver_shot"]}
-> summon botania:mana_burst 1014.5 -50 1060.5 {NoGravity:1b,Tags:["e21_mana_burst"]}
-> summon blocky_siege:projectile_fire_bomb 1016.5 -50 1060.5 {NoGravity:1b,Tags:["e21_fire_bomb"]}
-> summon minecraft:spider 1018.5 -50 1060.5 {NoGravity:1b,Tags:["e21_spider"],NoAI:1b}
-> summon minecraft:fox 1020.5 -50 1060.5 {NoGravity:1b,Tags:["e21_fox"],NoAI:1b}
-sleep 1
-> execute as @e[tag=e21_snowball,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/break] run say PTH21-snowball-IN-projectile/break
-> execute as @e[tag=e21_snowball,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/settle] run say PTH21-snowball-IN-projectile/settle
-> execute as @e[tag=e21_snowball,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/snag] run say PTH21-snowball-IN-projectile/snag
-> execute as @e[tag=e21_snowball,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/linger] run say PTH21-snowball-IN-projectile/linger
-> execute as @e[tag=e21_snowball,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/hang] run say PTH21-snowball-IN-projectile/hang
-> execute as @e[tag=e21_snowball,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/exempt] run say PTH21-snowball-IN-projectile/exempt
-> execute as @e[tag=e21_snowball,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/all] run say PTH21-snowball-IN-passthrough_exempt/all
-> execute as @e[tag=e21_snowball,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/cobweb] run say PTH21-snowball-IN-passthrough_exempt/cobweb
-> execute as @e[tag=e21_snowball,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/bush] run say PTH21-snowball-IN-passthrough_exempt/bush
-> execute as @e[tag=e21_snowball,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/leaf_pile] run say PTH21-snowball-IN-passthrough_exempt/leaf_pile
-> execute unless entity @e[tag=e21_snowball] run say PTH21-snowball-MISSING
-> execute as @e[tag=e21_potion,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/break] run say PTH21-potion-IN-projectile/break
-> execute as @e[tag=e21_potion,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/settle] run say PTH21-potion-IN-projectile/settle
-> execute as @e[tag=e21_potion,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/snag] run say PTH21-potion-IN-projectile/snag
-> execute as @e[tag=e21_potion,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/linger] run say PTH21-potion-IN-projectile/linger
-> execute as @e[tag=e21_potion,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/hang] run say PTH21-potion-IN-projectile/hang
-> execute as @e[tag=e21_potion,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/exempt] run say PTH21-potion-IN-projectile/exempt
-> execute as @e[tag=e21_potion,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/all] run say PTH21-potion-IN-passthrough_exempt/all
-> execute as @e[tag=e21_potion,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/cobweb] run say PTH21-potion-IN-passthrough_exempt/cobweb
-> execute as @e[tag=e21_potion,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/bush] run say PTH21-potion-IN-passthrough_exempt/bush
-> execute as @e[tag=e21_potion,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/leaf_pile] run say PTH21-potion-IN-passthrough_exempt/leaf_pile
-> execute unless entity @e[tag=e21_potion] run say PTH21-potion-MISSING
-> execute as @e[tag=e21_pickarang,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/break] run say PTH21-pickarang-IN-projectile/break
-> execute as @e[tag=e21_pickarang,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/settle] run say PTH21-pickarang-IN-projectile/settle
-> execute as @e[tag=e21_pickarang,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/snag] run say PTH21-pickarang-IN-projectile/snag
-> execute as @e[tag=e21_pickarang,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/linger] run say PTH21-pickarang-IN-projectile/linger
-> execute as @e[tag=e21_pickarang,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/hang] run say PTH21-pickarang-IN-projectile/hang
-> execute as @e[tag=e21_pickarang,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/exempt] run say PTH21-pickarang-IN-projectile/exempt
-> execute as @e[tag=e21_pickarang,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/all] run say PTH21-pickarang-IN-passthrough_exempt/all
-> execute as @e[tag=e21_pickarang,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/cobweb] run say PTH21-pickarang-IN-passthrough_exempt/cobweb
-> execute as @e[tag=e21_pickarang,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/bush] run say PTH21-pickarang-IN-passthrough_exempt/bush
-> execute as @e[tag=e21_pickarang,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/leaf_pile] run say PTH21-pickarang-IN-passthrough_exempt/leaf_pile
-> execute unless entity @e[tag=e21_pickarang] run say PTH21-pickarang-MISSING
-> execute as @e[tag=e21_firework,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/break] run say PTH21-firework-IN-projectile/break
-> execute as @e[tag=e21_firework,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/settle] run say PTH21-firework-IN-projectile/settle
-> execute as @e[tag=e21_firework,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/snag] run say PTH21-firework-IN-projectile/snag
-> execute as @e[tag=e21_firework,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/linger] run say PTH21-firework-IN-projectile/linger
-> execute as @e[tag=e21_firework,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/hang] run say PTH21-firework-IN-projectile/hang
-> execute as @e[tag=e21_firework,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/exempt] run say PTH21-firework-IN-projectile/exempt
-> execute as @e[tag=e21_firework,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/all] run say PTH21-firework-IN-passthrough_exempt/all
-> execute as @e[tag=e21_firework,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/cobweb] run say PTH21-firework-IN-passthrough_exempt/cobweb
-> execute as @e[tag=e21_firework,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/bush] run say PTH21-firework-IN-passthrough_exempt/bush
-> execute as @e[tag=e21_firework,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/leaf_pile] run say PTH21-firework-IN-passthrough_exempt/leaf_pile
-> execute unless entity @e[tag=e21_firework] run say PTH21-firework-MISSING
-> execute as @e[tag=e21_arrow,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/break] run say PTH21-arrow-IN-projectile/break
-> execute as @e[tag=e21_arrow,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/settle] run say PTH21-arrow-IN-projectile/settle
-> execute as @e[tag=e21_arrow,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/snag] run say PTH21-arrow-IN-projectile/snag
-> execute as @e[tag=e21_arrow,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/linger] run say PTH21-arrow-IN-projectile/linger
-> execute as @e[tag=e21_arrow,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/hang] run say PTH21-arrow-IN-projectile/hang
-> execute as @e[tag=e21_arrow,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/exempt] run say PTH21-arrow-IN-projectile/exempt
-> execute as @e[tag=e21_arrow,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/all] run say PTH21-arrow-IN-passthrough_exempt/all
-> execute as @e[tag=e21_arrow,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/cobweb] run say PTH21-arrow-IN-passthrough_exempt/cobweb
-> execute as @e[tag=e21_arrow,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/bush] run say PTH21-arrow-IN-passthrough_exempt/bush
-> execute as @e[tag=e21_arrow,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/leaf_pile] run say PTH21-arrow-IN-passthrough_exempt/leaf_pile
-> execute unless entity @e[tag=e21_arrow] run say PTH21-arrow-MISSING
-> execute as @e[tag=e21_explosive_arrow,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/break] run say PTH21-explosive_arrow-IN-projectile/break
-> execute as @e[tag=e21_explosive_arrow,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/settle] run say PTH21-explosive_arrow-IN-projectile/settle
-> execute as @e[tag=e21_explosive_arrow,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/snag] run say PTH21-explosive_arrow-IN-projectile/snag
-> execute as @e[tag=e21_explosive_arrow,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/linger] run say PTH21-explosive_arrow-IN-projectile/linger
-> execute as @e[tag=e21_explosive_arrow,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/hang] run say PTH21-explosive_arrow-IN-projectile/hang
-> execute as @e[tag=e21_explosive_arrow,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/exempt] run say PTH21-explosive_arrow-IN-projectile/exempt
-> execute as @e[tag=e21_explosive_arrow,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/all] run say PTH21-explosive_arrow-IN-passthrough_exempt/all
-> execute as @e[tag=e21_explosive_arrow,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/cobweb] run say PTH21-explosive_arrow-IN-passthrough_exempt/cobweb
-> execute as @e[tag=e21_explosive_arrow,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/bush] run say PTH21-explosive_arrow-IN-passthrough_exempt/bush
-> execute as @e[tag=e21_explosive_arrow,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/leaf_pile] run say PTH21-explosive_arrow-IN-passthrough_exempt/leaf_pile
-> execute unless entity @e[tag=e21_explosive_arrow] run say PTH21-explosive_arrow-MISSING
-> execute as @e[tag=e21_revolver_shot,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/break] run say PTH21-revolver_shot-IN-projectile/break
-> execute as @e[tag=e21_revolver_shot,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/settle] run say PTH21-revolver_shot-IN-projectile/settle
-> execute as @e[tag=e21_revolver_shot,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/snag] run say PTH21-revolver_shot-IN-projectile/snag
-> execute as @e[tag=e21_revolver_shot,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/linger] run say PTH21-revolver_shot-IN-projectile/linger
-> execute as @e[tag=e21_revolver_shot,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/hang] run say PTH21-revolver_shot-IN-projectile/hang
-> execute as @e[tag=e21_revolver_shot,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/exempt] run say PTH21-revolver_shot-IN-projectile/exempt
-> execute as @e[tag=e21_revolver_shot,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/all] run say PTH21-revolver_shot-IN-passthrough_exempt/all
-> execute as @e[tag=e21_revolver_shot,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/cobweb] run say PTH21-revolver_shot-IN-passthrough_exempt/cobweb
-> execute as @e[tag=e21_revolver_shot,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/bush] run say PTH21-revolver_shot-IN-passthrough_exempt/bush
-> execute as @e[tag=e21_revolver_shot,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/leaf_pile] run say PTH21-revolver_shot-IN-passthrough_exempt/leaf_pile
-> execute unless entity @e[tag=e21_revolver_shot] run say PTH21-revolver_shot-MISSING
-> execute as @e[tag=e21_mana_burst,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/break] run say PTH21-mana_burst-IN-projectile/break
-> execute as @e[tag=e21_mana_burst,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/settle] run say PTH21-mana_burst-IN-projectile/settle
-> execute as @e[tag=e21_mana_burst,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/snag] run say PTH21-mana_burst-IN-projectile/snag
-> execute as @e[tag=e21_mana_burst,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/linger] run say PTH21-mana_burst-IN-projectile/linger
-> execute as @e[tag=e21_mana_burst,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/hang] run say PTH21-mana_burst-IN-projectile/hang
-> execute as @e[tag=e21_mana_burst,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/exempt] run say PTH21-mana_burst-IN-projectile/exempt
-> execute as @e[tag=e21_mana_burst,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/all] run say PTH21-mana_burst-IN-passthrough_exempt/all
-> execute as @e[tag=e21_mana_burst,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/cobweb] run say PTH21-mana_burst-IN-passthrough_exempt/cobweb
-> execute as @e[tag=e21_mana_burst,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/bush] run say PTH21-mana_burst-IN-passthrough_exempt/bush
-> execute as @e[tag=e21_mana_burst,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/leaf_pile] run say PTH21-mana_burst-IN-passthrough_exempt/leaf_pile
-> execute unless entity @e[tag=e21_mana_burst] run say PTH21-mana_burst-MISSING
-> execute as @e[tag=e21_fire_bomb,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/break] run say PTH21-fire_bomb-IN-projectile/break
-> execute as @e[tag=e21_fire_bomb,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/settle] run say PTH21-fire_bomb-IN-projectile/settle
-> execute as @e[tag=e21_fire_bomb,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/snag] run say PTH21-fire_bomb-IN-projectile/snag
-> execute as @e[tag=e21_fire_bomb,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/linger] run say PTH21-fire_bomb-IN-projectile/linger
-> execute as @e[tag=e21_fire_bomb,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/hang] run say PTH21-fire_bomb-IN-projectile/hang
-> execute as @e[tag=e21_fire_bomb,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/exempt] run say PTH21-fire_bomb-IN-projectile/exempt
-> execute as @e[tag=e21_fire_bomb,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/all] run say PTH21-fire_bomb-IN-passthrough_exempt/all
-> execute as @e[tag=e21_fire_bomb,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/cobweb] run say PTH21-fire_bomb-IN-passthrough_exempt/cobweb
-> execute as @e[tag=e21_fire_bomb,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/bush] run say PTH21-fire_bomb-IN-passthrough_exempt/bush
-> execute as @e[tag=e21_fire_bomb,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/leaf_pile] run say PTH21-fire_bomb-IN-passthrough_exempt/leaf_pile
-> execute unless entity @e[tag=e21_fire_bomb] run say PTH21-fire_bomb-MISSING
-> execute as @e[tag=e21_spider,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/break] run say PTH21-spider-IN-projectile/break
-> execute as @e[tag=e21_spider,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/settle] run say PTH21-spider-IN-projectile/settle
-> execute as @e[tag=e21_spider,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/snag] run say PTH21-spider-IN-projectile/snag
-> execute as @e[tag=e21_spider,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/linger] run say PTH21-spider-IN-projectile/linger
-> execute as @e[tag=e21_spider,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/hang] run say PTH21-spider-IN-projectile/hang
-> execute as @e[tag=e21_spider,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/exempt] run say PTH21-spider-IN-projectile/exempt
-> execute as @e[tag=e21_spider,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/all] run say PTH21-spider-IN-passthrough_exempt/all
-> execute as @e[tag=e21_spider,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/cobweb] run say PTH21-spider-IN-passthrough_exempt/cobweb
-> execute as @e[tag=e21_spider,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/bush] run say PTH21-spider-IN-passthrough_exempt/bush
-> execute as @e[tag=e21_spider,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/leaf_pile] run say PTH21-spider-IN-passthrough_exempt/leaf_pile
-> execute unless entity @e[tag=e21_spider] run say PTH21-spider-MISSING
-> execute as @e[tag=e21_fox,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/break] run say PTH21-fox-IN-projectile/break
-> execute as @e[tag=e21_fox,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/settle] run say PTH21-fox-IN-projectile/settle
-> execute as @e[tag=e21_fox,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/snag] run say PTH21-fox-IN-projectile/snag
-> execute as @e[tag=e21_fox,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/linger] run say PTH21-fox-IN-projectile/linger
-> execute as @e[tag=e21_fox,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/hang] run say PTH21-fox-IN-projectile/hang
-> execute as @e[tag=e21_fox,limit=1] if entity @s[type=#creativecompat:passthrough/projectile/exempt] run say PTH21-fox-IN-projectile/exempt
-> execute as @e[tag=e21_fox,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/all] run say PTH21-fox-IN-passthrough_exempt/all
-> execute as @e[tag=e21_fox,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/cobweb] run say PTH21-fox-IN-passthrough_exempt/cobweb
-> execute as @e[tag=e21_fox,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/bush] run say PTH21-fox-IN-passthrough_exempt/bush
-> execute as @e[tag=e21_fox,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/leaf_layers] run say PTH21-fox-IN-passthrough_exempt/leaf_layers
-> execute as @e[tag=e21_fox,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/layers] run say PTH21-fox-IN-passthrough_exempt/layers
-> execute unless entity @e[tag=e21_fox] run say PTH21-fox-MISSING
-pace 2
-expect PTH21-snowball-IN-projectile/break$
-count PTH21-snowball-IN-projectile/ == 1
-expect PTH21-potion-IN-projectile/settle$
-count PTH21-potion-IN-projectile/ == 1
-expect PTH21-pickarang-IN-projectile/snag$
-count PTH21-pickarang-IN-projectile/ == 1
-expect PTH21-firework-IN-projectile/linger$
-count PTH21-firework-IN-projectile/ == 1
-expect PTH21-arrow-IN-projectile/hang$
-count PTH21-arrow-IN-projectile/ == 1
-expect PTH21-explosive_arrow-IN-projectile/hang$
-count PTH21-explosive_arrow-IN-projectile/ == 1
-expect PTH21-revolver_shot-IN-projectile/exempt$
-count PTH21-revolver_shot-IN-projectile/ == 1
-expect PTH21-mana_burst-IN-projectile/exempt$
-count PTH21-mana_burst-IN-projectile/ == 1
-expect PTH21-fire_bomb-IN-projectile/exempt$
-count PTH21-fire_bomb-IN-projectile/ == 1
-expect PTH21-revolver_shot-IN-passthrough_exempt/all$
-expect PTH21-mana_burst-IN-passthrough_exempt/all$
-expect PTH21-fire_bomb-IN-passthrough_exempt/all$
-expect PTH21-spider-IN-passthrough_exempt/cobweb$
-expect PTH21-fox-IN-passthrough_exempt/bush$
+# REWRITE r1129cmrr (2026-11-30, second fault): the tag checks ran on summoned entities, and the pickarang, firework,
+# revolver shot and mana burst expire within about 2 s even at pace 0.05 (MISSING). Tag membership is a property of the
+# entity type, so the row now reads each group tag with `/cdevtest tag entity` (no summons): each projectile id in its own
+# group and in no other projectile group; exempt ones also in passthrough_exempt/all; spider, fox as before.
+> cdevtest tag entity creativecompat:passthrough/projectile/break
+> cdevtest tag entity creativecompat:passthrough/projectile/settle
+> cdevtest tag entity creativecompat:passthrough/projectile/snag
+> cdevtest tag entity creativecompat:passthrough/projectile/linger
+> cdevtest tag entity creativecompat:passthrough/projectile/hang
+> cdevtest tag entity creativecompat:passthrough/projectile/exempt
+> cdevtest tag entity creativecompat:passthrough_exempt/all
+> cdevtest tag entity creativecompat:passthrough_exempt/cobweb
+> cdevtest tag entity creativecompat:passthrough_exempt/bush
+> cdevtest tag entity creativecompat:passthrough_exempt/leaf_layers
+> cdevtest tag entity creativecompat:passthrough_exempt/layers
+expect \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/break n=\d+ ids=(\S*,)?minecraft:snowball(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/settle n=\d+ ids=(\S*,)?minecraft:snowball(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/snag n=\d+ ids=(\S*,)?minecraft:snowball(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/linger n=\d+ ids=(\S*,)?minecraft:snowball(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/hang n=\d+ ids=(\S*,)?minecraft:snowball(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/exempt n=\d+ ids=(\S*,)?minecraft:snowball(,|$)
+expect \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/settle n=\d+ ids=(\S*,)?minecraft:potion(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/break n=\d+ ids=(\S*,)?minecraft:potion(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/snag n=\d+ ids=(\S*,)?minecraft:potion(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/linger n=\d+ ids=(\S*,)?minecraft:potion(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/hang n=\d+ ids=(\S*,)?minecraft:potion(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/exempt n=\d+ ids=(\S*,)?minecraft:potion(,|$)
+expect \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/snag n=\d+ ids=(\S*,)?quark:pickarang(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/break n=\d+ ids=(\S*,)?quark:pickarang(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/settle n=\d+ ids=(\S*,)?quark:pickarang(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/linger n=\d+ ids=(\S*,)?quark:pickarang(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/hang n=\d+ ids=(\S*,)?quark:pickarang(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/exempt n=\d+ ids=(\S*,)?quark:pickarang(,|$)
+expect \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/linger n=\d+ ids=(\S*,)?minecraft:firework_rocket(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/break n=\d+ ids=(\S*,)?minecraft:firework_rocket(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/settle n=\d+ ids=(\S*,)?minecraft:firework_rocket(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/snag n=\d+ ids=(\S*,)?minecraft:firework_rocket(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/hang n=\d+ ids=(\S*,)?minecraft:firework_rocket(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/exempt n=\d+ ids=(\S*,)?minecraft:firework_rocket(,|$)
+expect \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/hang n=\d+ ids=(\S*,)?minecraft:arrow(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/break n=\d+ ids=(\S*,)?minecraft:arrow(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/settle n=\d+ ids=(\S*,)?minecraft:arrow(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/snag n=\d+ ids=(\S*,)?minecraft:arrow(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/linger n=\d+ ids=(\S*,)?minecraft:arrow(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/exempt n=\d+ ids=(\S*,)?minecraft:arrow(,|$)
+expect \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/hang n=\d+ ids=(\S*,)?nock_enough_arrows:explosive_arrow(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/break n=\d+ ids=(\S*,)?nock_enough_arrows:explosive_arrow(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/settle n=\d+ ids=(\S*,)?nock_enough_arrows:explosive_arrow(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/snag n=\d+ ids=(\S*,)?nock_enough_arrows:explosive_arrow(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/linger n=\d+ ids=(\S*,)?nock_enough_arrows:explosive_arrow(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/exempt n=\d+ ids=(\S*,)?nock_enough_arrows:explosive_arrow(,|$)
+expect \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/exempt n=\d+ ids=(\S*,)?immersiveengineering:revolver_shot(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/break n=\d+ ids=(\S*,)?immersiveengineering:revolver_shot(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/settle n=\d+ ids=(\S*,)?immersiveengineering:revolver_shot(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/snag n=\d+ ids=(\S*,)?immersiveengineering:revolver_shot(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/linger n=\d+ ids=(\S*,)?immersiveengineering:revolver_shot(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/hang n=\d+ ids=(\S*,)?immersiveengineering:revolver_shot(,|$)
+expect \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/exempt n=\d+ ids=(\S*,)?botania:mana_burst(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/break n=\d+ ids=(\S*,)?botania:mana_burst(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/settle n=\d+ ids=(\S*,)?botania:mana_burst(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/snag n=\d+ ids=(\S*,)?botania:mana_burst(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/linger n=\d+ ids=(\S*,)?botania:mana_burst(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/hang n=\d+ ids=(\S*,)?botania:mana_burst(,|$)
+expect \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/exempt n=\d+ ids=(\S*,)?blocky_siege:projectile_fire_bomb(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/break n=\d+ ids=(\S*,)?blocky_siege:projectile_fire_bomb(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/settle n=\d+ ids=(\S*,)?blocky_siege:projectile_fire_bomb(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/snag n=\d+ ids=(\S*,)?blocky_siege:projectile_fire_bomb(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/linger n=\d+ ids=(\S*,)?blocky_siege:projectile_fire_bomb(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough/projectile/hang n=\d+ ids=(\S*,)?blocky_siege:projectile_fire_bomb(,|$)
+expect \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough_exempt/all n=\d+ ids=(\S*,)?immersiveengineering:revolver_shot(,|$)
+expect \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough_exempt/all n=\d+ ids=(\S*,)?botania:mana_burst(,|$)
+expect \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough_exempt/all n=\d+ ids=(\S*,)?blocky_siege:projectile_fire_bomb(,|$)
+expect \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough_exempt/cobweb n=\d+ ids=(\S*,)?minecraft:spider(,|$)
+expect \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough_exempt/bush n=\d+ ids=(\S*,)?minecraft:fox(,|$)
 # plan_misc_1117 1 (2026-11-18): foxes and bees exempt on leaf layers only
-expect PTH21-fox-IN-passthrough_exempt/leaf_layers$
-reject PTH21-fox-IN-passthrough_exempt/layers$
-reject MISSING
-> kill @e[tag=e21_snowball]
-> kill @e[tag=e21_snowball]
-> kill @e[tag=e21_potion]
-> kill @e[tag=e21_pickarang]
-> kill @e[tag=e21_firework]
-> kill @e[tag=e21_arrow]
-> kill @e[tag=e21_explosive_arrow]
-> kill @e[tag=e21_revolver_shot]
-> kill @e[tag=e21_mana_burst]
-> kill @e[tag=e21_fire_bomb]
-> kill @e[tag=e21_spider]
-> kill @e[tag=e21_fox]
+expect \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough_exempt/leaf_layers n=\d+ ids=(\S*,)?minecraft:fox(,|$)
+reject \[cdevtest\] verb=tag kind=entity tag=creativecompat:passthrough_exempt/layers n=\d+ ids=(\S*,)?minecraft:fox(,|$)
+reject \[cdevtest\] verb=tag .*error=
 
 ## SQ-PTH-22 | rope tomatoes 3x3 age 0 center -0.5; budding age 1 none, age 2 -0.25; coffee stem age 0 -0.25; taiga grape bush -0.64
 @group A
@@ -1259,55 +1203,75 @@ expect \[zpth\] mod z22e .* mod=-0\.640
 
 ## SQ-PTH-23 | spider exempt in reinforced cobweb and barbed wire (wire still hurts); zombie -0.5; fox none in berry bush; poppy bush no modifier, stuck kept
 @group A
-@commands A spider and a zombie each walk through a lone reinforced cobweb and a barbed wire; a fox in a sweet berry bush; a zombie in a Floral Enchantment poppy bush; read the modifier and `/data get entity ... Motion`
+@commands A spider and a zombie each in a lone reinforced cobweb and a barbed wire (the wire spider rocked in place); a fox in a sweet berry bush; a zombie in a Floral Enchantment poppy bush and one on open ground pushed alike; read the modifier, position and motion
 @pass spider no modifier in both (barbed wire still damages it); zombie -0.5; fox none; poppy bush: no pass-through modifier, the zombie still crawls (vanilla stuck slowdown kept)
 @fails exempt tags (`passthrough_exempt/cobweb`, `/bush`); floralench bushes must stay out of every tier (grass `except`)
+@reviewed 2026-11-30
 @from batches/r1115/pth_a1.qb
 # self-contained since r1118 (judge-10, 2026-11-18): forceload (rows here had no loaded chunks: "That position is not loaded")
 > forceload add 992 976 1231 1215
 > execute unless entity Q run pbot spawn Q 1002.5 -60 990.5 minecraft:overworld survival
 sleep 3
+# REWRITE r1129cmrr (2026-11-30, second fault): the pushed spider s23b ran from its wire into z23a's web cell and shoved
+# z23a out (mod none), and the AI zombie z23m wandered off and never reached the poppy bush (zombies ignore bots). Now
+# s23b rocks back and forth inside its wire (the wire hurts moving entities), well away from z23a, and the stuck
+# check pushes two speed-0 zombies alike in the same tick: z23m standing in the poppy bush (vanilla stuck keeps it: one
+# tick of motion x0.8, then 0), z23n on open ground (slides about 0.6).
 > setblock 1000 -60 1170 securitycraft:reinforced_cobweb
-> setblock 1004 -60 1170 createaddition:barbed_wire
+> setblock 1004 -60 1166 createaddition:barbed_wire
 > setblock 1008 -60 1170 securitycraft:reinforced_cobweb
 > setblock 1012 -60 1170 createaddition:barbed_wire
 > setblock 1016 -60 1170 minecraft:sweet_berry_bush[age=3]
 > setblock 1020 -60 1170 floralench:poppy_bush[age=3]
 > summon minecraft:spider 1000.5 -60 1170.5 {Tags:["s23a","pth"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],PersistenceRequired:1b}
-> summon minecraft:spider 1004.5 -60 1170.5 {Tags:["s23b","pth"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],PersistenceRequired:1b}
+> summon minecraft:spider 1004.5 -60 1166.5 {Tags:["s23b","pth"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],PersistenceRequired:1b}
 # BF-FIX r1129cmr 2026-11-29 (prescreen from SQ-PTH-02, -03): summoned zombies burned in daylight -> night first
 > time set night
 > summon minecraft:zombie 1008.5 -60 1170.5 {Tags:["z23a","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > summon minecraft:zombie 1012.5 -60 1170.5 {Tags:["z23b","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > summon minecraft:fox 1016.5 -60 1170.5 {Tags:["f23","pth"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],PersistenceRequired:1b}
 > summon minecraft:zombie 1020.5 -60 1170.5 {Tags:["z23c","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
-> tp Q 1018.5 -60 1176.5
+> tp Q 1018.5 -60 1186.5
 > setblock 1010 -60 1176 floralench:poppy_bush[age=3]
-> summon minecraft:zombie 1004.5 -60 1176.5 {Tags:["z23m","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b}
-> zpth watch z23m 160 2
-# BF-FIX r1129cmr 2026-11-29: z23m wandered off (+z, never reached the bush) and the speed 0 spider never moved in the wire; push both like SQ-PTH-26
-repeat 12
-> zpth motion z23m 0.25 0 0
-> zpth motion s23b 0.2 0 0
-end
-sleep 4
+> summon minecraft:zombie 1010.5 -60 1176.5 {Tags:["z23m","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+> summon minecraft:zombie 1014.5 -60 1176.5 {Tags:["z23n","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+sleep 3
 > zpth mod s23a
 > zpth mod s23b
 > zpth mod z23a
 > zpth mod z23b
 > zpth mod f23
 > zpth mod z23c
-waitlog watch done z23m 20
-> zpth mod s23a
+> zpth mod z23m
+> zpth mod z23n
+pace 0.05
+> zpth watch z23m 30 1
+> zpth watch z23n 30 1
+> zpth motion z23m 0.25 0 0
+> zpth motion z23n 0.25 0 0
+pace 2
+waitlog watch done z23n 20
+> zpth mod z23m
+> zpth mod z23n
+pace 0.5
+repeat 8
+> zpth motion s23b 0.12 0 0
+> zpth motion s23b -0.12 0 0
+end
+pace 2
 > zpth mod s23b
-> zpth mod z23b
+> zpth mod z23a
 expect \[zpth\] mod s23a .* mod=none
 expect \[zpth\] mod s23b .* mod=none
 expect \[zpth\] mod z23a .* mod=-0\.500
 expect \[zpth\] mod z23b .* mod=-0\.500
 expect \[zpth\] mod f23 .* mod=none
 expect \[zpth\] mod z23c .* mod=none
-look s23b hp drops (barbed wire still hurts a spider); z23m slows hard in the poppy bush (vanilla stuck)
+expect \[zpth\] mod z23m .* mod=none
+expect \[zpth\] mod z23m .* pos=1010\.[5-7]\d* -60\.000
+expect \[zpth\] mod z23n .* pos=101(4\.[89]|5\.)\d* -60\.000
+expect \[damage-tags\] seen msgId='barbed_wire' .* victim=minecraft:spider
+look s23b hp drops (barbed wire still hurts a spider) and it stays near x 1004.5; z23m in the poppy bush moves about 0.2 on the push with mot 0 from the next tick (vanilla stuck kept), z23n on open ground slides about 0.6
 
 ## SQ-PTH-24 | IE revolver shot and Blocky Siege cannon ball pass a cube at full speed; snowball breaks in the center
 @group A
