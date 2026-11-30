@@ -15,6 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.entries.LootPoolEntryType;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
@@ -39,6 +40,8 @@ import javax.annotation.Nullable;
  *   {@code chance x max(1, level)}, capped at 1 (R36, R37; with no Harvesting the chance applies once, A11);</li>
  *   <li>function {@code creativeflesh:harvesting_looting} {@code {"count": 1}}: adds 0 to {@code count x (Looting +
  *   Harvesting)} to the stack, so each level of either raises the maximum by {@code count} (R34);</li>
+ *   <li>entry {@code creativeflesh:optional_item}: an item entry that drops out of its pool when the item's mod is
+ *   absent (Philip's Ruins bones in the bone roll);</li>
  *   <li>loot modifier {@code creativeflesh:harvesting} ({@link HarvestingModifier}): on a player kill of a non-baby mob
  *   with Harvesting, rolls the mob's table {@code creativeflesh:harvesting/<namespace>/<path>} (tools/gen_cf_harvesting.py
  *   from harvest_matrix.csv); mobs without a table get nothing.</li>
@@ -53,6 +56,8 @@ public final class Harvesting {
 			DeferredRegister.create(Registry.LOOT_ITEM_REGISTRY, CreativeFlesh.MOD_ID);
 	private static final DeferredRegister<LootItemFunctionType> FUNCTIONS =
 			DeferredRegister.create(Registry.LOOT_FUNCTION_REGISTRY, CreativeFlesh.MOD_ID);
+	private static final DeferredRegister<LootPoolEntryType> ENTRIES =
+			DeferredRegister.create(Registry.LOOT_ENTRY_REGISTRY, CreativeFlesh.MOD_ID);
 	private static final DeferredRegister<Codec<? extends IGlobalLootModifier>> MODIFIERS =
 			DeferredRegister.create(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, CreativeFlesh.MOD_ID);
 
@@ -63,6 +68,10 @@ public final class Harvesting {
 	public static final RegistryObject<LootItemFunctionType> LOOTING_FUNCTION = FUNCTIONS.register("harvesting_looting",
 			() -> new LootItemFunctionType(new HarvestingLootingFunction.Serializer()));
 
+	/** Entry {@code creativeflesh:optional_item}: an item of a mod that may be absent ({@link OptionalItemEntry}). */
+	public static final RegistryObject<LootPoolEntryType> OPTIONAL_ITEM = ENTRIES.register("optional_item",
+			() -> new LootPoolEntryType(new OptionalItemEntry.Serializer()));
+
 	static {
 		MODIFIERS.register("harvesting", HarvestingModifier.CODEC);
 	}
@@ -72,6 +81,7 @@ public final class Harvesting {
 	public static void register(IEventBus modBus) {
 		CONDITIONS.register(modBus);
 		FUNCTIONS.register(modBus);
+		ENTRIES.register(modBus);
 		MODIFIERS.register(modBus);
 	}
 

@@ -97,8 +97,14 @@ def chance(value):
 	return {'condition': 'creativeflesh:harvesting_chance', 'chance': round(value, 4)}
 
 
+# Items of mods Creative Flesh does not require: creativeflesh:optional_item leaves its pool when the item is absent,
+# where a minecraft:item entry would fail the whole table (creative_flesh.md 8).
+REQUIRED_NAMESPACES = {'minecraft', 'biomancy', 'biomesoplenty', 'flesh_that_hates', 'creativeflesh'}
+
+
 def item_entry(item, lo, hi, weight=None):
-	entry = {'type': 'minecraft:item', 'name': item}
+	optional = item.partition(':')[0] not in REQUIRED_NAMESPACES
+	entry = {'type': 'creativeflesh:optional_item' if optional else 'minecraft:item', 'name': item}
 	if weight is not None:
 		entry['weight'] = weight
 	fns = count_fn(lo, hi)

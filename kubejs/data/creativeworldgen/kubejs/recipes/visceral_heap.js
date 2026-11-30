@@ -2,7 +2,7 @@
 // requires: creativeflesh
 // Visceral Heap recipes (feature_writeup/plan_flesh_recipes.md, visceral_heap.md). BOP ships no recipes for any Heap
 // block. Crushing turns the blocks into drops, heated mixing renders them to blood, and two mixing recipes cultivate
-// flesh and porous flesh. Values and the no-loop check: plan_flesh_recipes.md sections 3 and 4. The flesh crushes use
+// flesh, porous flesh and Entrails. Values and the no-loop check: plan_flesh_recipes.md sections 3 and 4. The flesh crushes use
 // result pools, which need Creative Engineering (fan/ResultPools); without it every item rolls on its own.
 
 ServerEvents.recipes(e => {
@@ -58,6 +58,10 @@ ServerEvents.recipes(e => {
 			'visceral_heap/flesh_blood', 'heated')
 		R.createMixing(Fluid.of(f.blood, 500), i.porous_flesh, e, 'visceral_heap/porous_flesh_blood', 'heated')
 		R.createMixing(Fluid.of(f.blood, 250), i.flesh_tendons, e, 'visceral_heap/flesh_tendons_blood', 'heated')
+		// Entrails (plan_flesh_that_hates.md 3.7, R14): a weaker render than the flesh blocks
+		if (global.has('architects_palette')) {
+			R.createMixing(Fluid.of(f.blood, 100), i.entrails, e, 'visceral_heap/entrails_blood', 'heated')
+		}
 
 		// ============================================================
 		// Cultivation
@@ -69,5 +73,12 @@ ServerEvents.recipes(e => {
 			'visceral_heap/flesh_cultivation')
 		R.createMixing(Item.of(i.porous_flesh, 1), [Item.of(i.flesh_tendons, 2), i.flesh, Fluid.of(f.blood, 250)], e,
 			'visceral_heap/porous_flesh_cultivation')
+		// Entrails (FTH plan 3.7, R13, A6): Porous Flesh is consumed. No ingredient set holds another's (FTH plan 3.7
+		// overlap table): only this one has Porous Flesh with tendons and blood. No loop gains blood: 500 + 250 + 250 mB in,
+		// 2 x 100 mB back.
+		if (global.has('architects_palette')) {
+			R.createMixing(Item.of(i.entrails, 2), [i.porous_flesh, i.flesh_tendons, Fluid.of(f.blood, 250)], e,
+				'visceral_heap/entrails_cultivation')
+		}
 	})
 })

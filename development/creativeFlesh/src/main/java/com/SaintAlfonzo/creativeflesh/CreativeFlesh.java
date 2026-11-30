@@ -1,9 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativeflesh;
 
+import com.SaintAlfonzo.creativeflesh.entrails.Entrails;
 import com.SaintAlfonzo.creativeflesh.harvest.Harvesting;
 import com.mojang.logging.LogUtils;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
@@ -25,7 +29,11 @@ public class CreativeFlesh {
 
 	public CreativeFlesh() {
 		// Harvesting loot types and modifier (plan_creative_flesh.md section 7, D4).
-		Harvesting.register(FMLJavaModLoadingContext.get().getModEventBus());
+		IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+		Harvesting.register(modBus);
+		// Flesh mob type, Entrails (D5): config, the wall vein feature, Entrails map color.
+		ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CFConfig.SPEC, MOD_ID + "-common.toml");
+		Entrails.register(modBus);
 		LOGGER.info("[creativeflesh] loaded: Visceral Heap and flesh content on");
 	}
 

@@ -40,7 +40,10 @@ the biome: [visceral_heap.md](visceral_heap.md). Test prefix `FTH-` (rows `featu
   Decomposer yields (section 7).
 - D4 (2026-11-29, TODO `mod-integration #51`, `#53`): Despoil renamed Harvesting (enchantment, effect, sickle), Uncommon;
   Biomancy's despoil loot off, Creative Flesh's own Harvesting modifier and per-mob tables from the matrix (section 8).
-- Phases D5 to D7 (mobs, conversions, incubators) add their code here (plan section 12).
+- D5 (2026-11-29, TODO `mod-integration #39`): the flesh mob type (Smite, fire x3, hazard AI), the Flesh Pillager's
+  cutting hits, the flesh mob loot tables from flesh_loot.csv (section 9), Entrails as a Heap material (section 10);
+  config `creativeflesh-common.toml`.
+- Phases D6 and D7 (conversions, incubators) add their code here (plan section 12).
 
 ## 1. The gate (A3)
 
@@ -280,7 +283,10 @@ Biomancy's part entity tags (the "drops from" list on a part's tooltip) to
 
 The Looting boost applies to the Harvesting drops only; vanilla drops keep vanilla Looting (R34). Sinew drops nowhere
 (`#53`): no table names it and the upstream modifier is off. Broken Bone and Bone Chunk are Philip's Ruins items (in
-the pack, not a Creative Flesh dependency); without that mod the bone tables fail to load.
+the pack, not a Creative Flesh dependency): the generator writes them as `creativeflesh:optional_item` entries
+(`harvest/OptionalItemEntry`), which leave the pool when the item is not registered, so the bone tables load without
+that mod and the other bone items share the roll (fixed in D5; a `minecraft:item` entry with an unknown id fails the
+whole table).
 
 **For flesh mob tables (D5).** The loot types are registered by Creative Flesh and can be used in any entity table:
 
@@ -289,11 +295,98 @@ the pack, not a Creative Flesh dependency); without that mod the bone tables fai
 | condition `creativeflesh:harvesting` | `{"min": 1}` | killer's level >= min |
 | condition `creativeflesh:harvesting_chance` | `{"chance": 0.25}` | passes with chance x max(1, level), capped at 1 (R37, A11: no Harvesting = once) |
 | function `creativeflesh:harvesting_looting` | `{"count": 2, "limit": 0}` | adds 0 to count x (Looting + Harvesting); in place of `minecraft:looting_enchant` (R34: Flesh Slice 2, others 1) |
+| entry `creativeflesh:optional_item` | `{"name": "philipsruins:bone_chunk", "weight": 15}` | an item entry that takes no part in its pool when the item is absent |
 | table `creativeflesh:harvesting/bone_roll` | `{"type": "minecraft:loot_table", "name": ...}`, pool `rolls` = bone rolls | one R31 bone roll with the chances x level |
 
 Java callers: `Harvesting.level(LootContext)` or `Harvesting.level(Entity)`.
 
-## 9. Tests
+## 9. Flesh mob loot (D5, `#39`)
+
+Plan: [plan_creative_flesh.md](plan_creative_flesh.md) section 5 (R2, R3, R29 to R35, R37, A11). Source of truth
+[flesh_loot.csv](flesh_that_hates/flesh_loot.csv). `tools/gen_cf_flesh_loot.py` (`/cdevgen run cf_flesh_loot`, `--check`,
+in `check_all.py`) writes `cfoverlay/flesh_that_hates/data/flesh_that_hates/loot_tables/entities/<id>.json`, the default
+table of each kept mob, served from Flesh That Hates' own pack (upstream ships none; its die procedures dropped Flesh
+and are canceled since D2). XP is the mob's own.
+
+| Rule | Table |
+|---|---|
+| Every pool | `minecraft:killed_by_player` |
+| Chance below 100 % | `creativeflesh:harvesting_chance`: value x Harvesting level, capped at 100 %; once with no Harvesting (R37, A11) |
+| Count | `set_count` min to max, then `creativeflesh:harvesting_looting` with the CSV's `max_per_looting_level` (Flesh Slice 2, others 1; R34) |
+| Bone roll | pool rolls N of `creativeflesh:harvesting/bone_roll` (R31: its own chances x level, Looting and Harvesting bonus) |
+| Living Flesh | 2.5 % for a mob without its own row (R35; every mob has one in the CSV today) |
+| Blocks | a row naming Flesh, Porous Flesh or Entrails fails the generator (R3) |
+
+The Flesh Slice counts in the CSV are already the 4x of R33 (the approved proposal times 4: Pincher 0-1 -> 0-4, Herpad
+1-3 -> 4-12, Big Incubator 3-6 -> 12-24); the tool does not rescale. One mismatch for the owner: the Cradle's 6-18 is 6x
+the proposal's 1-3 (4x would be 4-12); the CSV value ships. The Harvesting modifier still skips flesh mobs (no
+`harvesting/flesh_that_hates/` tables), so their parts come from these tables only.
+
+## 10. Flesh mob type, cutting hits, Entrails (D5, `#39`)
+
+Plan: [plan_flesh_that_hates.md](plan_flesh_that_hates.md) 3.2 and 3.7 (R4, R11 to R14, A6, A7); plan_creative_flesh.md
+R30. Config `config/creativeflesh-common.toml` (`CFConfig`, section `[flesh_mobs]`; every number there, A4; copy to
+`configs_edited/` once the owner tunes it).
+
+**Mob type** (`mob/FleshMobs`): `FleshMobs.FLESH`, one `MobType`, returned by all 12 kept mobs (`mixin/fth/FthMobTypeMixin`
+on each class's `getMobType`, `m_6336_`). Tag `#creativeflesh:flesh_mobs` (the same 12 ids; A1 replaces the FTH plan's
+`creativeworldgen` namespace). For code: `FleshMobs.isFlesh(entity)` (the type), `FleshMobs.isFleshType(type)` (the
+allowlist, usable before tags load), `FleshMobs.TAG`.
+
+| Behavior | Value (config key) | Where |
+|---|---|---|
+| Effects | as on a player: the type is not undead, so Harming hurts, Healing and Regeneration heal, Poison and Wither damage | nothing needed |
+| Smite | +2.5 per level against flesh, as against the undead (`smiteBonusPerLevel`) | `mixin/flesh/SmiteFleshMixin` (`DamageEnchantment.getDamageBonus`, type 1) |
+| Smite text | Enchantment Descriptions: "... Zombies and Skeletons, and flesh mobs." | `kubejs/assets/creativeflesh/kubejs/enchantment_text.js` (client script tree, copied into this jar) |
+| Fire | damage with `isFire()` (in fire, on fire, lava, hot floor, fireballs) x 3 (`fireMultiplier`) | `mob/FleshMobEvents.onHurt` (LivingHurtEvent, HIGH) |
+| Hazard AI | on joining a level: path malus `DAMAGE_FIRE` 16, `DANGER_FIRE` 16, `LAVA` -1 (`malus*`); `AvoidHazardGoal` at priority 0: fire, soul fire, lit campfires, magma or lava within 4 blocks (`hazardScanRadius`, 2 up and down) -> walk up to 8 away (`hazardFleeDistance`) to a spot with none within 2 (`hazardSafeRadius`), speed 1.2; scans every 10 ticks; the Drifter too | `mob/FleshMobEvents.onJoin`, `mob/AvoidHazardGoal` |
+
+**Cutting hits (R30).** The Flesh Pillager's melee is `DamageSource` msgId `creativeflesh.slash` (`mob/FleshSlash`, an
+`EntityDamageSource` like `mobAttack`: same damage, scaling and melee flag) through `mixin/flesh/FleshSlashMixin` on
+`Mob.doHurtTarget`. The id is in Creative Common's `#creativecommon:cutting` damage tag
+(`data/creativecommon/damage_tags/cutting.json`, edited there because a second jar's copy of that path would be lost).
+The death message stays "torn apart" (`FthDeathMessageMixin` takes `mob` and `creativeflesh.slash`).
+
+**Entrails (R11, A2: Architects' Palette is required).** The set `entrails`, `entrails_slab`, `entrails_stairs`,
+`entrails_vertical_slab` takes Porous Flesh's values:
+
+| Property | Now | Where |
+|---|---|---|
+| Strength | 0.4 (resistance 0.4) | `kubejs/startup_scripts/changes/block_properties.js` (`Platform.isLoaded('creativeflesh')`) |
+| Sounds | Porous Flesh's sound type, read from the block | same |
+| Jump factor | 0.5 (honey) | same |
+| Map color | Porous Flesh's, copied onto every state at common setup (KubeJS has no setter) | `entrails/Entrails.copyMapColor` (boot line `[creativeflesh] Entrails: Porous Flesh map color on N states`) |
+| Slowdown | horizontal motion x0.95 per step (BOP `FleshBlock.stepOn`) | `mixin/entrails/EntrailsStepMixin` (adds `stepOn` to the three Drippy classes; the stairs are vanilla `StairBlock`, which hands it to the Entrails block) |
+| Drip | BOP `dripping_blood` in place of dripping water | `mixin/entrails/EntrailsDripMixin` (`DrippyBlock.doParticleEffect`) |
+| Walk tier, wall slide | very sticky (out of the spongy pattern), `#creativecompat:wall_slide` | `kubejs/data/creativecompat/kubejs/tags/blocktags.js` (`global.has('creativeflesh')`) |
+| Carving, tool | `#minecraft:nether_carver_replaceables` (block); out of `#minecraft:mineable/axe` (all four) | `kubejs/data/creativeworldgen/kubejs/tags/visceral_heap.js` |
+| Item Physic | family `organic` (was `produce`; both float) | `tools/item_physics_overrides.csv` -> `kubejs/data/creativecompat/tags/items/physics/family/` |
+
+Worldgen (R12, A7; first guesses, tuned in the eval), all from `tools/gen_visceral_heap.py` into Creative Worldgen's
+`packs/biomesoplenty+creativeflesh/`:
+
+| Part | Data | Values |
+|---|---|---|
+| Vein noise | `data/creativeflesh/worldgen/noise/entrails_vein.json` | firstOctave -6, amplitudes 1.0, 0.5 |
+| Floor and ceiling lines | the Heap's surface rule, first in its sequence: `noise_threshold` -0.01 to 0.01, then `stone_depth` floor or ceiling with secondary depth 2 (1 to 3 deep) -> Entrails | |
+| Wall lines | `creativeflesh:entrails_wall_veins` (`entrails/EntrailsVeinFeature`): same noise and band; in a column inside the band, every exposed flesh wall block (air beside it) and 1 to 2 behind it -> Entrails; y 1 to 126 | once per chunk |
+| Globs | `minecraft:ore`, targets Flesh and Porous Flesh, size 48, `discard_chance_on_air_exposure` 1.0 | 3 per chunk, y 1 to 126 |
+| Biome modifier | `data/creativeflesh/forge/biome_modifier/entrails.json` | both features in the Heap, step `underground_ores` |
+
+New chunks only. Recipes (`kubejs/data/creativeworldgen/kubejs/recipes/visceral_heap.js`, already
+`// requires: creativeflesh`): Entrails cultivation, Porous Flesh + Flesh Tendons + 250 mB blood -> 2 Entrails, unheated
+mixing (R13, A6); Entrails blood, Entrails -> 100 mB blood, heated mixing (R14). Overlap (FTH plan 3.7 table): no
+ingredient set holds another's; no loop gains blood. Warping (Rotten Flesh Block -> Entrails) and the set's own recipes
+stay.
+
+**For D6** (conversions): the flesh check is `FleshMobs.isFlesh(entity)` or `#creativeflesh:flesh_mobs`; the config class
+is `CFConfig` (add a section like `FleshMobs`); the Heap's flesh blocks are `biomesoplenty:flesh`, `porous_flesh` and
+now `architects_palette:entrails` (`Entrails.BLOCKS`); the Heap biome is `biomesoplenty:visceral_heap`. Kill hooks:
+the kept mobs' `awardKillScore` procedures (`SCP6101ThisEntityKillsAnotherOne`, `InfectedPillagerThisEntityKillsAnotherOne`)
+are canceled (section 4), so a death conversion goes on Forge's `LivingDeathEvent` (killer = `source.getEntity()`); the
+Flesh Pillager's kills come as msgId `creativeflesh.slash`, the others as `mob`.
+
+## 11. Tests
 
 | ID | Check | Row |
 |---|---|---|
@@ -312,3 +405,12 @@ Java callers: `Harvesting.level(LootContext)` or `Harvesting.level(Entity)`.
 | FTH-62 | Sinew merged, Elastic Tendon hidden; recolors, hidden items in JEI and tabs | SQ-FTH-62, CQ-FTH-56 |
 | FTH-63 | Harvesting names, enchanting table (Uncommon), items, Silk Touch, JEED text | CQ-FTH-63 |
 | FTH-64 | Harvesting drops per the matrix; bone rolls; no parts without Harvesting or from flesh mobs; the sickle as level I | SQ-FTH-64, SQ-FTH-64b to SQ-FTH-64e |
+| FTH-27 | Flesh mob tag and type on the 12 mobs | SQ-FTH-27 |
+| FTH-28 | Effects as on a player | SQ-FTH-28 |
+| FTH-29 | Smite V +12.5 against a flesh mob; Smite text | SQ-FTH-29, CQ-FTH-50 |
+| FTH-30 | Fire x3, no extra burn, no incubator explosion | SQ-FTH-30 |
+| FTH-31 | Hazard AI around lava | SQ-FTH-31 |
+| FTH-59 | Flesh mob loot per flesh_loot.csv, Looting and Harvesting counts, no flesh blocks | SQ-FTH-59 |
+| FTH-50 | Entrails tags, walk tier, tool; feel, sounds, drip, map color | SQ-FTH-50, CQ-FTH-50 |
+| FTH-51, -52 | Entrails veins and globs in the Heap | SQ-FTH-51, CQ-FTH-50 |
+| FTH-53 | Entrails recipes | SQ-FTH-53 |

@@ -79,10 +79,10 @@ look Heap result_pct 4 to 6; RECORD the others (Wastes 30, Soul Sand 20, Crimson
 ## SQ-VH-06 | Heap: every non-air block in a 3x3 chunk area flesh or structure, 0 netherrack; floors/ceilings flesh 95 %; bedrock at 0 and 127
 @group B-nether, fresh world, same boot
 @commands Rewritten 2026-11-14 (plan_bugfix_1114.md 6.4, all flesh): `forceload` a 3 x 3 chunk area around `<p>` inside the Heap, `tp <p>`; column sample (`zq_heapcol.js` or `execute if block` per position) of every non-air block from y 1 to y 126 in 64 columns, cave walls included; count floors and ceilings separately; check y 0 and y 127
-@pass 0 `minecraft:netherrack` in the sample; floors and ceilings are `biomesoplenty:flesh` or `porous_flesh` at 95 % or more, the rest structure blocks (Better Fortresses, bastions); bedrock at y 0 and y 127
-@fails `packs/biomesoplenty+creativeflesh/.../noise_settings/nether.json` (Heap rule at index 2, ends with an unconditional flesh rule), `tools/gen_visceral_heap.py`
+@pass 0 `minecraft:netherrack` in the sample; floors and ceilings are `biomesoplenty:flesh`, `porous_flesh` or `architects_palette:entrails` (Heap material since Creative Flesh D5, 2026-11-29: vein lines and globs) at 95 % or more, the rest structure blocks (Better Fortresses, bastions); bedrock at y 0 and y 127
+@fails `packs/biomesoplenty+creativeflesh/.../noise_settings/nether.json` (Heap rule at index 2, Entrails vein band first, ends with an unconditional flesh rule), `tools/gen_visceral_heap.py`
 @from batches/r1115/p1_b1.qb
-@reviewed 2026-11-16
+@reviewed 2026-11-29
 > execute in minecraft:the_nether run locate biome biomesoplenty:visceral_heap
 waitlog (is at \[|Could not find) 120
 capture H is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -95,7 +95,7 @@ waitlog \[zqh\] done 300
 reject \[zqh\] error
 count verb=count block=minecraft:bedrock n=2304 .*skipped_columns=0 == 2
 reject \[cdevtest\] verb=\S+ done=0
-look bedrock counts 2304 each (48 x 48: checked); blocks line netherrack 0; floor and ceiling flesh + porous_flesh >= 95 % of surfaces, the rest structure blocks
+look bedrock counts 2304 each (48 x 48: checked); blocks line netherrack 0; floor and ceiling flesh + porous_flesh + entrails >= 95 % of surfaces, the rest structure blocks
 
 ## SQ-VH-06b | caves inside the Heap (cave air, flesh walls); carver tag lists flesh and porous_flesh
 @group B-nether, fresh world, same boot

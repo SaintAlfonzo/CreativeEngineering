@@ -397,7 +397,8 @@ ServerEvents.tags('block', e => {
 		item.gingerdough_block, item.cookie_dough_block, item.sweet_potato_dough_block, item.oat_dough_block,
 		item.cucumber_dough_block, item.sourdough_block,
 		'creativedelight:*_culture_block',  // meat culture blocks (reserved for Creative Cultivation, creative_delight.md 29.5)
-		'/^architects_palette:(rotten_flesh_block|entrails[a-z_]*)$/',
+		// Entrails walk like Porous Flesh (very sticky) with Creative Flesh (FTH plan 3.7, R11)
+		global.has('creativeflesh') ? item.rotten_flesh_block : '/^architects_palette:(rotten_flesh_block|entrails[a-z_]*)$/',
 	])
 	// Visceral Heap flesh: spongy only with Creative Flesh, which turns the Heap on (plan_creative_flesh.md A3)
 	if (global.has('creativeflesh')) t.addMatching(e, runner.spongy, [b.flesh])
@@ -416,7 +417,8 @@ ServerEvents.tags('block', e => {
 	])
 	// Visceral Heap porous flesh, only with Creative Flesh (A3): honey's jump factor (block_properties.js), wall slide
 	// (creativecompat:wall_slide below)
-	if (global.has('creativeflesh')) t.addMatching(e, runner.very_sticky, [b.porous_flesh])
+	if (global.has('creativeflesh')) t.addMatching(e, runner.very_sticky, [b.porous_flesh,
+		item.entrails, item.entrails_slab, item.entrails_stairs, item.entrails_vertical_slab])
 
 	// ── Audit (plan_blockrunner_audit.md): every walkable block gets a tier ────────── Part 1, real
 	// materials: families that walk like a tier above. Part 2, the 1.00 tiers: what is left of each
@@ -645,5 +647,6 @@ ServerEvents.tags('block', e => {
 	// Honey's wall slide on blocks that aren't honey (surface/WallSlide; honey and Fruits Delight jelly blocks already
 	// slide, they extend HoneyBlock)
 	t.add(e, 'creativecompat:wall_slide', [i.banana_slug_slime_block])
-	if (global.has('creativeflesh')) t.add(e, 'creativecompat:wall_slide', [b.porous_flesh])
+	if (global.has('creativeflesh')) t.add(e, 'creativecompat:wall_slide', [b.porous_flesh,
+		i.entrails, i.entrails_slab, i.entrails_stairs, i.entrails_vertical_slab])
 })

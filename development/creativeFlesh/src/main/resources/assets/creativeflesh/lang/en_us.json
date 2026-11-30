@@ -1,5 +1,7 @@
 {
   "death.attack.creativeflesh.flesh_mob": "%1$s was torn apart by a %2$s",
   "death.attack.creativeflesh.flesh_mob.named": "%1$s was torn apart by %2$s",
-  "effect.biomancy.despoil.description": "Creatures you kill can drop extra parts, as with the Harvesting enchantment. Each level raises the chance and the count."
+  "effect.biomancy.despoil.description": "Creatures you kill can drop extra parts, as with the Harvesting enchantment. Each level raises the chance and the count.",
+  "death.attack.creativeflesh.slash": "%1$s was torn apart by %2$s",
+  "death.attack.creativeflesh.slash.item": "%1$s was torn apart by %2$s"
 }

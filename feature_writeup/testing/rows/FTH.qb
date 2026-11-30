@@ -310,7 +310,8 @@ sleep 2
 expect verb=recipes text=alexsmobs:tendon_whip n=0\b
 expect verb=rdetail id=creativeflesh:shaped/tendon_whip serializer=\S+ result=alexsmobs:tendon_whip\*1 ingredients=\S*biomesoplenty:flesh_tendons\S*
 expect verb=rdetail id=creativeflesh:shaped/tendon_whip .*biomancy:mob_claw
-expect verb=kill type=alexsmobs:murmur n=20 killed=20 .*drops=\S*biomancy:elastic_fibers:(6\d|[7-9]\d|1[01]\d|120)\b
+expect verb=kill type=alexsmobs:murmur n=20 killed=20 who=
+expect verb=kill drops=\S*biomancy:elastic_fibers:(6\d|[7-9]\d|1[01]\d|120)\b
 reject verb=kill .*alexsmobs:elastic_tendon
 
 ## SQ-FTH-60 | Flesh Bits merged into Flesh Slice: recipes, tags
@@ -492,3 +493,210 @@ look RECORD: the drops line; about a third of the SQ-FTH-64 counts
 @fails names: `assets/creativeflesh/biomancy/lang/en_us.json` laid over Biomancy's lang by `pack/BiomancyPackResources.java` (`packLang`); JEED: `assets/creativeflesh/lang/en_us.json`; rarity: `mixin/biomancy/BiomancyHarvestingRarityMixin.java`
 > say cqfth63
 look names, tooltip, /enchant results, JEED text, table and anvil behavior as in Pass
+
+@@section 6
+@@title SQ-FTH Flesh mob type, fire, hazard AI, flesh mob loot, Entrails (D5), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) sections 9 and 10, [plan_creative_flesh.md](../plan_creative_flesh.md) 5 and 12, [plan_flesh_that_hates.md](../plan_flesh_that_hates.md) 3.2 and 3.7, TODO `mod-integration #39`)
+@@date 2026-11-29
+@@jars creativeflesh creativeworldgen creativecompat creativecommon
+@@sources feature_writeup/creative_flesh.md feature_writeup/plan_creative_flesh.md feature_writeup/plan_flesh_that_hates.md feature_writeup/flesh_that_hates/flesh_loot.csv
+@@code development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/mob development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/entrails development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/mixin/flesh development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/mixin/entrails development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/mixin/fth/FthMobTypeMixin.java development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/CFConfig.java development/creativeFlesh/src/main/resources/cfoverlay/flesh_that_hates/data tools/gen_cf_flesh_loot.py tools/gen_visceral_heap.py development/creativeWorldgen/src/main/resources/packs/biomesoplenty+creativeflesh kubejs/data/creativeworldgen/kubejs/recipes/visceral_heap.js kubejs/data/creativeworldgen/kubejs/tags/visceral_heap.js kubejs/data/creativecompat/kubejs/tags/blocktags.js kubejs/startup_scripts/changes/block_properties.js
+@@prep difficulty=normal
+@@text
+@@text Targets Creative Flesh 1.0.0 (D5 build), Creative Worldgen (Entrails worldgen and recipes), Creative Compat (Entrails walk tier, wall slide, Item Physic family) and Creative Common (`creativeflesh.slash` in the cutting damage tag) installed 2026-11-29. Superflat world (group A) area x 5600 to 5800, z 5600 to 5620; the Heap rows are group B-nether (fresh world). Flesh That Hates mob health: Pincher 15, Herpad 50, Scuttler 30. The Flesh That Hates, Biomancy and Entrails ids are not in the last /dumpall.
+@@text
+@@table
+
+## SQ-FTH-27 | flesh mob type: tag, Smite applies to all 12 kept mobs
+@group A
+@commands `cdevtest tag entity creativeflesh:flesh_mobs`; boot log for mixin errors
+@pass the tag lists the 12 kept ids (no `scp_6104`, no `scp_610_spawner`); no mixin apply error for `FthMobTypeMixin` (one inject per entity class); the type itself is read by SQ-FTH-29 (Smite) and SQ-FTH-30 (fire)
+@fails `mixin/fth/FthMobTypeMixin.java` (`m_6336_` in each of the 12 classes); `data/creativeflesh/tags/entity_types/flesh_mobs.json`
+@absent creativeflesh:flesh_mobs (new in D5)
+bootreject Mixin apply.*failed|InvalidMixinException|creativeflesh.mixins.json.*(error|failed)
+> cdevtest tag entity creativeflesh:flesh_mobs
+sleep 1
+expect verb=tag kind=entity tag=creativeflesh:flesh_mobs n=12\b
+reject verb=tag kind=entity tag=creativeflesh:flesh_mobs .*(scp_6104|scp_610_spawner)
+
+## SQ-FTH-28 | effects on a flesh mob behave as on a player
+@group A
+@commands `summon flesh_that_hates:scp_6109 5600 -60 5610 {NoAI:1b,Tags:["f28"],Health:20f}`; `effect give @e[tag=f28] minecraft:instant_damage 1 0`; `cdevtest entities 5600 -60 5610 2 type=flesh_that_hates:scp_6109`; `effect give @e[tag=f28] minecraft:instant_health 1 1`; read again; poison 5 s, read; regeneration 5 s, read
+@pass Harming lowers health (about 6), Healing II raises it (about 8), Poison lowers it, Regeneration raises it (the flesh type is not undead)
+@fails `mob/FleshMobs.java` (`FLESH` must not be `MobType.UNDEAD`); `mixin/fth/FthMobTypeMixin.java`
+@absent flesh_that_hates:scp_6109 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> forceload add 5600 5610
+> summon flesh_that_hates:scp_6109 5600 -60 5610 {NoAI:1b,Tags:["f28"],Health:20f,PersistenceRequired:1b}
+sleep 1
+> cdevtest entities 5600 -60 5610 2 type=flesh_that_hates:scp_6109
+> effect give @e[tag=f28] minecraft:instant_damage 1 0
+sleep 1
+> cdevtest entities 5600 -60 5610 2 type=flesh_that_hates:scp_6109
+> effect give @e[tag=f28] minecraft:instant_health 1 1
+sleep 1
+> cdevtest entities 5600 -60 5610 2 type=flesh_that_hates:scp_6109
+> effect give @e[tag=f28] minecraft:poison 5 1
+sleep 6
+> cdevtest entities 5600 -60 5610 2 type=flesh_that_hates:scp_6109
+> effect give @e[tag=f28] minecraft:regeneration 5 2
+sleep 6
+> cdevtest entities 5600 -60 5610 2 type=flesh_that_hates:scp_6109
+> kill @e[tag=f28]
+expect verb=entities .*flesh_that_hates:scp_6109
+look health per read: 20, then lower (Harming), higher (Healing), lower (Poison), higher (Regeneration)
+
+## SQ-FTH-29 | Smite V adds 12.5 against a flesh mob
+@group A
+@commands `pbot spawn f29 5620 -60 5610 minecraft:overworld creative`; two NoAI Scuttlers (30 health); `pbot hold f29 minecraft:iron_sword{Enchantments:[{id:'minecraft:smite',lvl:5s}]}`, `pbot attack f29` the first; plain `minecraft:iron_sword` on the second; `cdevtest entities` both
+@pass the Smite V hit takes 12.5 more health than the plain hit (plain iron sword 6: health 24 vs 11.5; a critical or sweep changes both alike)
+@fails `mixin/flesh/SmiteFleshMixin.java` (`DamageEnchantment.m_7335_`, type 1); `smiteBonusPerLevel` in `config/creativeflesh-common.toml`
+@absent flesh_that_hates:scp_6109 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> forceload add 5620 5610
+> pbot spawn f29 5620 -60 5610 minecraft:overworld creative
+sleep 3
+> summon flesh_that_hates:scp_6109 5621 -60 5610 {NoAI:1b,Tags:["f29a"],PersistenceRequired:1b}
+> summon flesh_that_hates:scp_6109 5621 -60 5614 {NoAI:1b,Tags:["f29b"],PersistenceRequired:1b}
+sleep 1
+> pbot hold f29 minecraft:iron_sword{Enchantments:[{id:'minecraft:smite',lvl:5s}]}
+> pbot attack f29 @e[tag=f29a,limit=1]
+sleep 2
+> pbot hold f29 minecraft:iron_sword
+> pbot attack f29 @e[tag=f29b,limit=1]
+sleep 1
+> cdevtest entities 5621 -60 5610 1 type=flesh_that_hates:scp_6109
+> cdevtest entities 5621 -60 5614 1 type=flesh_that_hates:scp_6109
+> pbot remove f29
+> kill @e[tag=f29a]
+> kill @e[tag=f29b]
+expect verb=pbot.attack bot=f29
+look the two health values differ by 12.5 (Smite one lower)
+
+## SQ-FTH-30 | fire x3 on a flesh mob; no extra burn; a burning Big Incubator does not explode
+@group A
+@commands NoAI Herpad (50 health) and a NoAI Big Incubator summoned with `Fire:200s`; after 5 s `cdevtest entities` both
+@pass the Herpad has lost about 15 health in 5 s (vanilla on-fire 1 per second x 3), not 5 and not the upstream 3 to 5 per tick on top; the Big Incubator is still there (no burning explosion)
+@fails `mob/FleshMobEvents.java` (`onHurt`, `fireMultiplier`); `mixin/fth/FthNoExtraFireMixin.java` (upstream per-tick fire); `FthCancelProceduresMixin` (the Big Incubator tick procedure with the explosion)
+@absent flesh_that_hates:scp_6108 flesh_that_hates:big_scp_6106 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> forceload add 5640 5610 5660 5610
+> summon flesh_that_hates:scp_6108 5640 -60 5610 {NoAI:1b,Fire:200s,Tags:["f30"],PersistenceRequired:1b}
+> summon flesh_that_hates:big_scp_6106 5656 -60 5610 {NoAI:1b,Fire:200s,Tags:["f30b"],PersistenceRequired:1b}
+sleep 5
+> cdevtest entities 5640 -60 5610 2 type=flesh_that_hates:scp_6108
+> cdevtest entities 5656 -60 5610 4 type=flesh_that_hates:big_scp_6106
+> kill @e[tag=f30]
+> kill @e[tag=f30b]
+expect verb=entities .*flesh_that_hates:scp_6108
+expect verb=entities .*flesh_that_hates:big_scp_6106
+reject (?i)explosion.*big_scp_6106
+look Herpad health about 35 (50 - 3 x 5); RECORD the exact value
+
+## SQ-FTH-31 | hazard AI: a Pincher does not cross a lava strip to a player
+@group A
+@commands `fill 5680 -61 5600 5680 -61 5620 minecraft:lava`; `pbot spawn f31 5684 -60 5610 minecraft:overworld survival`, vulnerable on; `summon flesh_that_hates:scp_6103 5676 -60 5610`; wait 30 s; `cdevtest entities 5676 -60 5610 12 type=flesh_that_hates:scp_6103`
+@pass the Pincher is alive with full health (15) on its own side of the strip (x below 5680) or walked around the strip's end; it never stood in lava (no fire damage)
+@fails `mob/FleshMobEvents.java` (`onJoin`: path malus DAMAGE_FIRE 16, DANGER_FIRE 16, LAVA -1; the goal); `mob/AvoidHazardGoal.java`; `hazard*` keys in `config/creativeflesh-common.toml`
+@absent flesh_that_hates:scp_6103 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> forceload add 5660 5590 5700 5630
+> fill 5680 -61 5600 5680 -61 5620 minecraft:lava
+> pbot spawn f31 5684 -60 5610 minecraft:overworld survival
+sleep 3
+> pbot vulnerable f31 on
+> summon flesh_that_hates:scp_6103 5676 -60 5610 {Tags:["f31"],PersistenceRequired:1b}
+sleep 30
+> cdevtest entities 5676 -60 5610 24 type=flesh_that_hates:scp_6103
+> pbot remove f31
+> kill @e[tag=f31]
+> fill 5680 -61 5600 5680 -61 5620 minecraft:grass_block
+expect verb=entities .*flesh_that_hates:scp_6103
+look the Pincher's position and health: x below 5680 or around the strip end, health 15
+
+## SQ-FTH-59 | flesh mob loot: each mob drops its table; Looting and Harvesting raise counts; no flesh blocks
+@group A
+@commands `cdevtest kill X -60 5610 <mob> n=20` for each of the 12 mobs with a plain diamond sword; 20 Herpads and 20 Pinchers with Looting III; 20 Herpads with a Harvesting III sword
+@pass each drops line holds only that mob's flesh_loot.csv items (plus bone items from its bone rolls); Herpad Flesh Slices about 8 a kill plain, about 14 with Looting III, about 14 with Harvesting III; Herpad Elastic Fibers every kill at Harvesting II and up (75 % x level); no `biomesoplenty:flesh`, `porous_flesh` or `architects_palette:entrails`; Living Flesh shows on some of the 240 kills
+@fails the tables: `tools/gen_cf_flesh_loot.py` (`--check`), served from `cfoverlay/flesh_that_hates/data/flesh_that_hates/loot_tables/entities/` by `fth/FthPackResources.java`; the loot types: `harvest/` (`harvesting_chance`, `harvesting_looting`, `bone_roll`, `optional_item`); upstream drops back: `FthCancelProceduresMixin` (die procedures)
+@absent flesh_that_hates:flesh biomancy:living_flesh biomesoplenty:flesh_tendons (Flesh That Hates and Biomancy were added 2026-11-29, after the last /dumpall)
+bootreject Couldn't parse loot table (flesh_that_hates|creativeflesh)
+> forceload add 5700 5600 5800 5620
+> cdevtest kill 5700 -60 5610 flesh_that_hates:infected_pillager n=20 held=minecraft:diamond_sword
+> cdevtest kill 5706 -60 5610 flesh_that_hates:scp_6101 n=20 held=minecraft:diamond_sword
+> cdevtest kill 5712 -60 5610 flesh_that_hates:scp_6102 n=20 held=minecraft:diamond_sword
+> cdevtest kill 5718 -60 5610 flesh_that_hates:scp_6103 n=20 held=minecraft:diamond_sword
+> cdevtest kill 5724 -60 5610 flesh_that_hates:scp_6105 n=20 held=minecraft:diamond_sword
+> cdevtest kill 5730 -60 5610 flesh_that_hates:small_scp_6106 n=20 held=minecraft:diamond_sword
+> cdevtest kill 5736 -60 5610 flesh_that_hates:big_scp_6106 n=20 held=minecraft:diamond_sword
+> cdevtest kill 5742 -60 5610 flesh_that_hates:scp_6107 n=20 held=minecraft:diamond_sword
+> cdevtest kill 5748 -60 5610 flesh_that_hates:scp_6108 n=20 held=minecraft:diamond_sword
+> cdevtest kill 5754 -60 5610 flesh_that_hates:scp_6109 n=20 held=minecraft:diamond_sword
+> cdevtest kill 5760 -60 5610 flesh_that_hates:scp_61010 n=20 held=minecraft:diamond_sword
+> cdevtest kill 5766 -60 5610 flesh_that_hates:scp_61011 n=20 held=minecraft:diamond_sword
+> cdevtest kill 5772 -60 5610 flesh_that_hates:scp_6108 n=20 held=minecraft:diamond_sword{Enchantments:[{id:'minecraft:looting',lvl:3s}]}
+> cdevtest kill 5778 -60 5610 flesh_that_hates:scp_6103 n=20 held=minecraft:diamond_sword{Enchantments:[{id:'minecraft:looting',lvl:3s}]}
+> cdevtest kill 5784 -60 5610 flesh_that_hates:scp_6108 n=20 held=minecraft:diamond_sword{Enchantments:[{id:'biomancy:despoil',lvl:3s}]}
+sleep 5
+count verb=kill type=flesh_that_hates:\S+ n=20 killed=20 who= == 15
+expect verb=kill drops=\S*flesh_that_hates:flesh:\d+
+expect verb=kill drops=\S*biomesoplenty:flesh_tendons:\d+
+expect verb=kill drops=\S*biomancy:elastic_fibers:\d+
+expect verb=kill drops=\S*biomesoplenty:hair:\d+
+expect verb=kill drops=\S*biomancy:bone_fragments:\d+
+reject verb=kill drops=\S*(biomesoplenty:(flesh|porous_flesh)|architects_palette:entrails\w*):
+look RECORD: the 15 drops lines in order (12 mobs plain, Herpad and Pincher with Looting III, Herpad with Harvesting III); Herpad Flesh Slice totals about 160 / 280 / 280
+
+## SQ-FTH-50 | Entrails properties: tags, walk tier, wall slide, carver, no axe, Item Physic family, recipes
+@group A
+@commands `cdevtest tagsof architects_palette:entrails` and `entrails_slab`; `cdevtest break 5790 -60 5615` of a placed Entrails with `held=none`; `cdevtest recipes entrails`
+@pass Entrails in `#creativecompat:blockrunner/very_sticky` (not spongy), `#creativecompat:wall_slide`, `#minecraft:nether_carver_replaceables`, not `#minecraft:mineable/axe`; the item in `#creativecompat:physics/family/organic`; the slab the same apart from the carver tag; a bare-hand break drops the block
+@fails tags: `kubejs/data/creativecompat/kubejs/tags/blocktags.js` (spongy pattern, very sticky, wall slide), `kubejs/data/creativeworldgen/kubejs/tags/visceral_heap.js` (carver, axe removal), Item Physic family `tools/item_physics_overrides.csv` -> `kubejs/data/creativecompat/tags/items/physics/family/organic.json`
+@absent architects_palette:entrails creativeworldgen:createmixing/visceral_heap/entrails_cultivation (new in D5)
+> forceload add 5790 5615
+> cdevtest tagsof architects_palette:entrails
+> cdevtest tagsof architects_palette:entrails_slab
+> cdevtest place 5790 -60 5615 architects_palette:entrails
+> cdevtest break 5790 -60 5615 held=none
+sleep 1
+expect verb=tagsof id=architects_palette:entrails .*creativecompat:wall_slide
+expect verb=tagsof id=architects_palette:entrails .*minecraft:nether_carver_replaceables
+expect verb=tagsof id=architects_palette:entrails .*very_sticky
+expect verb=tagsof id=architects_palette:entrails .*creativecompat:physics/family/organic
+reject verb=tagsof id=architects_palette:entrails .*(minecraft:mineable/axe|spongy)
+expect verb=break .*drops=\S*architects_palette:entrails
+
+## SQ-FTH-53 | Entrails recipes: cultivation, blood; Porous Flesh cultivation unchanged
+@group A
+@commands `cdevtest rdetail creativeworldgen:createmixing/visceral_heap/entrails_cultivation`, `.../entrails_blood`, `.../porous_flesh_cultivation`
+@pass Entrails cultivation: Porous Flesh, Flesh Tendons, 250 mB blood -> 2 Entrails, no heat; Entrails blood: Entrails -> 100 mB blood, heated; Porous Flesh cultivation still 2 Flesh Tendons, Flesh, 250 mB blood -> Porous Flesh (no Entrails)
+@fails `kubejs/data/creativeworldgen/kubejs/recipes/visceral_heap.js` (`// requires: creativeflesh`, the `architects_palette` guard); NCH `createMixing`
+@absent creativeworldgen:createmixing/visceral_heap/entrails_cultivation creativeworldgen:createmixing/visceral_heap/entrails_blood (new in D5)
+> cdevtest rdetail creativeworldgen:createmixing/visceral_heap/entrails
+> cdevtest rdetail creativeworldgen:createmixing/visceral_heap/porous_flesh_cultivation
+sleep 2
+expect verb=rdetail id=\S*entrails_cultivation .*result=architects_palette:entrails\*2
+expect verb=rdetail id=\S*entrails_blood .*heated
+expect verb=rdetail id=\S*porous_flesh_cultivation .*result=biomesoplenty:porous_flesh\*1
+look RECORD the three rdetail lines (ingredients, fluid amounts, heat)
+
+## SQ-FTH-51 | Entrails veins and globs in the Heap
+@group B-nether, fresh world
+@commands Locate the Heap, forceload a 48 x 48 area around it (as SQ-VH-06), `cdevtest count` of `architects_palette:entrails` over y 1 to 126 and of the Heap's flesh
+@pass Entrails present (vein lines on floors and ceilings, wall lines, globs inside flesh): about 3 % of the floor and ceiling surface (record); globs never touch air (look in CQ-FTH-50)
+@fails surface rule band and features: `tools/gen_visceral_heap.py` -> `packs/biomesoplenty+creativeflesh/` (`data/minecraft/worldgen/noise_settings/nether.json`, `data/creativeflesh/worldgen/`, `data/creativeflesh/forge/biome_modifier/entrails.json`); the wall feature `entrails/EntrailsVeinFeature.java` (registered as `creativeflesh:entrails_wall_veins`)
+@absent architects_palette:entrails creativeflesh:entrails_wall_veins (new in D5)
+bootreject Unbound values in registry|creativeflesh:entrails_(wall_veins|globs).*(error|Unknown)|Failed to (parse|load).*entrails
+> execute in minecraft:the_nether run locate biome biomesoplenty:visceral_heap
+waitlog (is at \[|Could not find) 120
+capture H is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run forceload add {H1-24} {H3-24} {H1+23} {H3+23}
+sleep 45
+> cdevtest count {H1-24} 1 {H3-24} {H1+23} 126 {H3+23} architects_palette:entrails dim=minecraft:the_nether
+> cdevtest count {H1-24} 1 {H3-24} {H1+23} 126 {H3+23} biomesoplenty:flesh dim=minecraft:the_nether
+sleep 2
+expect verb=count block=architects_palette:entrails n=[1-9]\d*
+look RECORD the Entrails and flesh counts; Entrails / flesh near a few percent
+
+## CQ-FTH-50 | client: Entrails feel, sounds, drip, map color; veins and globs in the Heap; Smite text
+@group client
+@commands Full pack, creative world. Place Entrails, its slab, stairs and vertical slab beside Porous Flesh; break each by hand in survival; walk, jump and wall-slide on both; look under an Entrails block over air; hold a map over them; hover a Smite book with Enchantment Descriptions (shift); fly 500 blocks through a Visceral Heap in spectator
+@pass Entrails break as fast as Porous Flesh by hand and sound like it; same walk slowdown and low jump; wall slide works; blood (not water) drips from the underside; the map color matches Porous Flesh; Smite's description ends "and flesh mobs."; in the Heap thin long Entrails lines on floors, ceilings and cave walls and Entrails globs inside flesh, none exposed to air
+@fails `kubejs/startup_scripts/changes/block_properties.js` (strength, sound, jump); `entrails/Entrails.java` (map color; boot line `[creativeflesh] Entrails: Porous Flesh map color on N states`); `mixin/entrails/EntrailsStepMixin.java`, `EntrailsDripMixin.java`; Smite text `kubejs/assets/creativeflesh/kubejs/enchantment_text.js`; worldgen as SQ-FTH-51
+> say cqfth50
+look feel, sound, drip, map color, Smite text and the Heap veins and globs as in Pass

@@ -9,4 +9,12 @@ ServerEvents.tags('block', e => {
 	// The Heap is flesh at every depth (plan_bugfix_1114.md 6.4): Nether carvers cut only this tag, so without flesh in it
 	// the Heap would have no caves. Flesh stays out of minecraft:base_stone_nether, so Nether ores do not place in it.
 	global.tags.add(e, b.t_nether_carver_replaceables, [b.flesh, b.porous_flesh])
+	// Entrails, a Heap material with Creative Flesh (plan_flesh_that_hates.md 3.7, R11): carved like flesh, and like
+	// Porous Flesh no tool (hand-breakable at 0.4; Architects' Palette tags them for the axe)
+	if (global.has('creativeflesh') && global.has('architects_palette')) {
+		var i = global.item
+		var entrails = [i.entrails, i.entrails_slab, i.entrails_stairs, i.entrails_vertical_slab]
+		global.tags.add(e, b.t_nether_carver_replaceables, [i.entrails])
+		global.tags.remove(e, b.t_mineable_axe, entrails)
+	}
 })

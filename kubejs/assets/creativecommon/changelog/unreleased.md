@@ -644,6 +644,9 @@
 - **New:** Mixing 2 Flesh Tendons, 1 Flesh and 250 mB of blood gives 1 Porous Flesh.
 - **New:** The Millstone, Crushing Wheels and the Crusher turn a Broken Bone into 2 Bone Meal and a Bone Chunk into 1; crushing gives one more at 25%.
 - **New:** The Mechanical Press turns a Bone into a Broken Bone.
+- **New:** With Creative Flesh, thin Entrails lines run across the Visceral Heap's floors, ceilings and cave walls, and Entrails globs sit inside its flesh.
+- **New:** Mixing 1 Porous Flesh, 1 Flesh Tendons and 250 mB of blood gives 2 Entrails; heated mixing turns Entrails into 100 mB of blood.
+- **Changed:** With Creative Flesh, Entrails and their slab, stairs and vertical slab break, sound and drip blood like Porous Flesh, slow walking to 0.45x, halve jump height and slide you down their sides [axe-mined, dripping water, 0.6x].
 
 ## Flesh Slices and Biomancy <!-- icon: flesh_that_hates:flesh -->
 
@@ -665,6 +668,15 @@
 - **New:** The Decomposer takes Withered Bone (3 to 6 Bone Fragments, 3 to 5 Withering Ooze), Broken Bone and Bone Chunk (2 to 4 Bone Fragments), and Serrated Shark Tooth and Thrasher Tooth (Sharp Fangs).
 - **New:** The Decomposer turns hides, furs, hawk and cockroach wings, dragon scales, straw, bark and Hemp Fiber into Tough Fibers.
 - **New:** The Decomposer does not take golden foods, cooked and baked foods, cake, cookies, dried kelp, Bone Meal, String, Rabbit's Foot, Lost Tentacle, Raccoon Tail or Sinew.
+
+## Flesh Mobs <!-- icon: flesh_that_hates:scp_6108_spawn_egg -->
+
+- **New:** Flesh mobs take three times the damage from fire and lava, and Smite deals 2.5 extra damage per level to them.
+- **New:** Flesh mobs avoid fire and lava: they path around it and back away when it is within 4 blocks.
+- **New:** The Flesh Pillager's attacks count as cutting damage; same damage.
+- **New:** Flesh mobs drop Flesh Slices, Flesh Tendons, Hair, Pus Bubbles and Biomancy parts on a player kill, each mob from its own list; Living Flesh drops from every flesh mob, at 2.5% from most.
+- **New:** Each Looting or Harvesting level adds up to 2 more Flesh Slices and 1 more of each other drop; Harvesting also multiplies each drop chance by its level.
+- **New:** Flesh mobs drop no Flesh, Porous Flesh or Entrails blocks.
 
 ## Harvesting <!-- icon: biomancy:despoil_sickle -->
 

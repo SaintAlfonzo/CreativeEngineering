@@ -415,6 +415,8 @@ names them.
 | Report 10.5 step 8 (Despoil stays) | Section 7 |
 | Report B1 (Biomancy in the pack) and B12 | Yes, through CF; dependency, credited |
 | Report B2 to B8, B10, B11 | Still open; asked before the Biomancy phase |
+| 3.2: tag `#creativeworldgen:flesh_mobs`; section 6: `creativeworldgen-common.toml` `[fleshHeap]` | `#creativeflesh:flesh_mobs`; `creativeflesh-common.toml` (A1, A3; D5) |
+| 3.7: Entrails mixins in Creative Worldgen | In Creative Flesh (A3); worldgen data generated into Creative Worldgen's `packs/biomesoplenty+creativeflesh/` (D5) |
 
 ## 14. Tests (drafted, run once built)
 
@@ -461,3 +463,7 @@ FTH-48 and FTH-49 of the FTH plan are replaced by FTH-59 and FTH-58.
 - 2026-11-29 (D4 built): Harvesting rename, Uncommon, Creative Flesh's own loot modifier and per-mob tables
   (creative_flesh.md 8). harvest_matrix.csv: R62 extra Bones added to horse, donkey, mule and llama; new column
   `echo_shard`, the Warden 10 % (A13 keeps the shard; the value is an agent default, open for the owner).
+- 2026-11-29 (D5 built): flesh mob type, Smite, fire x3, hazard AI, the Flesh Pillager's cutting hits, the section 5
+  loot tables (`tools/gen_cf_flesh_loot.py`), Entrails in the Heap (creative_flesh.md 9 and 10). The CSV's Flesh Slice
+  counts already hold R33's 4x, except the Cradle's 6-18 (6x the proposal's 1-3); shipped as in the CSV, open for the
+  owner. Philip's Ruins bone items in the Harvesting bone roll are optional entries now.

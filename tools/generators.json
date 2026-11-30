@@ -97,7 +97,8 @@
 			"script": "tools/gen_visceral_heap.py",
 			"groups": ["worldgen"],
 			"outputs": [
-				"development/creativeWorldgen/src/main/resources/packs/biomesoplenty+creativeflesh/data/minecraft/worldgen/noise_settings/nether.json"
+				"development/creativeWorldgen/src/main/resources/packs/biomesoplenty+creativeflesh/data/minecraft/worldgen/noise_settings/nether.json",
+				"development/creativeWorldgen/src/main/resources/packs/biomesoplenty+creativeflesh/data/creativeflesh"
 			],
 			"apply": "rebuild Creative Worldgen, then new chunks only"
 		},
@@ -645,6 +646,13 @@
 			"outputs": ["development/creativeFlesh/src/main/resources/data/creativeflesh/loot_tables/harvesting",
 				"development/creativeFlesh/src/main/resources/cfoverlay/biomancy/data/biomancy/tags/entity_types"],
 			"apply": "a Creative Flesh rebuild, install and restart (Harvesting tables from feature_writeup/flesh_that_hates/harvest_matrix.csv, creative_flesh.md 8)"
+},
+		{
+			"id": "cf_flesh_loot",
+			"script": "tools/gen_cf_flesh_loot.py",
+			"groups": ["food"],
+			"outputs": ["development/creativeFlesh/src/main/resources/cfoverlay/flesh_that_hates/data/flesh_that_hates/loot_tables/entities"],
+			"apply": "a Creative Flesh rebuild, install and restart (Flesh That Hates mob loot from feature_writeup/flesh_that_hates/flesh_loot.csv, creative_flesh.md 9)"
 		}
 	]
 }
