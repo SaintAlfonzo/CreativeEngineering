@@ -1,7 +1,7 @@
 # Shocked rework and electrified blocks: plan (2026-11-29)
 
-<!-- generated:status_index begin open_work sha1=3b1898579f17 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 9 open TODO rows (Planned 9), 0 Complete.
+<!-- generated:status_index begin open_work sha1=e82a3a7d5254 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 10), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -9,11 +9,12 @@
 | `effects #30` | Planned | S | Shocked sources: lightning strike, revolver with Amplifier Electron Tubes, Immersive Engineering and Power Grid live wire contact, Tesla coil kept |
 | `effects #31` | Planned | S | Use items when Shocked server option (off): random use and attack with both hands, never breaking or placing a block, closes an open screen; rate per level |
 | `electrified-blocks #1` | Planned | S C | Electrified lanes: metal blocks on one axis between two same-tier connectors hammered in; sparks, damage and push on sides and bottom, Shocked on top; doors, trapdoors and gates open or close the circuit; WTHIT shows voltage and circuit state |
-| `electrified-blocks #2` | Planned | S C | Faraday Gloves in the Curios hands slot; with the full Faraday armor set they stop shocks from touching, mining or using live blocks |
+| `electrified-blocks #2` | Planned | S C | Faraday Gloves in the Curios hands slot cover mining and using live blocks; the full Faraday armor set blocks every electric source |
 | `electrified-blocks #3` | Planned | S C | Insulated metal blocks: full block, fence, bars, door, trapdoor and fence gate made from any metal one plus rubber; never conduct; no recipe back |
 | `electrified-blocks #4` | Planned | S C | Electrified pylons LV, MV and HV: powered from top or bottom, same voltage on every face, side connectors tap power out, rubber insulation per face (axe scrapes it off) |
 | `electrified-blocks #5` | Planned |  | Advanced mode shock physics review: touch voltage, grounding through the block below, conductivity, pylon unification and side taps on Power Grid |
 | `electrified-blocks #6` | Planned |  | Release blocker: before the final distribution switch the Faraday Glove texture option to the feet variant (shipped default is the original swap until then; dev instance runs the feet variant) |
+| `electrified-blocks #7` | Planned | S C | Faraday armor: new recipes with rubber, ersatz leather and leather pieces; iron protection, enchantability 5; chestplate takes 2 gloves, renders them and gives their effect |
 <!-- generated:status_index end open_work -->
 
 Owner notes of 2026-11-29 (chat) turned into a plan through the intake process; three AskUserQuestion rounds the same
@@ -54,7 +55,7 @@ Class per the intake skill: clear / open / conflict / premise.
 | R9 | "an electrified block is a metal block that is between 2 connectors of the same tier that are hammered like a passthrough connector" | open | Feedthrough-style embed: the hammer merges each end connector into its end metal block (looks like the metal block with a connector stub), as IE's Feedthrough does | 2026-11-29 | AskUserQuestion 2026-11-29 |
 | R10 | "max electrification distance can be configured per metal type and block type (base distance for full blocks, fence, iron bars, then boosted by each material type by conductivity)" | clear | Config: base distance per shape (full block, fence, bars), times a conductivity factor per metal | 2026-11-29 | chat 2026-11-29 |
 | R11 | Which blocks conduct | open | Tag-driven: `creativeengineering:conductive` (metal storage blocks, IE sheetmetal, metal bars, fences, doors, trapdoors, gates) plus a CSV of metal -> conductivity | 2026-11-29 | AskUserQuestion 2026-11-29 |
-| R12 | "mining or interactiing with electrified blocks counts as touching them, faraday gloves (new) are required as well as the faraday armor set to prevent this from shocking" | clear | Mining or using a live block = touch. Safe with the Faraday Gloves alone when the touch is mining or using a live block (owner 2026-11-29). Other contact (walking into it, standing on it) is still blocked only by the full IE Faraday set plus the gloves | 2026-11-29 | chat 2026-11-29 |
+| R12 | "mining or interactiing with electrified blocks counts as touching them, faraday gloves (new) are required as well as the faraday armor set to prevent this from shocking" | clear | Mining or using a live block = touch. Safe with the Faraday Gloves alone when the touch is mining or using a live block (owner, 2026-11-29). Other contact (walking into it, standing on it) is still blocked only by the full IE Faraday set plus the gloves | 2026-11-29 | chat 2026-11-29 |
 | R13 | Gloves slot | open | Curios hands slot | 2026-11-29 | AskUserQuestion 2026-11-29 |
 | R14 | "doors, trapdoors, fence gates can continue or break a circuit ... evaluate as a set of and gates for each blockstate once lane is created, changes to blocks lane rebuild and gates, toggling states triggers between the 'live/dead vs broken' electrified line states" | clear | The lane object bakes one AND gate per stateful block when it is built; a block change in the lane rebuilds the lane and its gates; a state toggle only flips live/dead <-> broken through the gates | 2026-11-29 | chat 2026-11-29 |
 | R15 | "circuit state is shown in wthit" | clear | WTHIT: electrified yes/no, voltage level (0 when built but unpowered), circuit state (live, dead, broken) | 2026-11-29 | chat 2026-11-29 |
@@ -85,7 +86,18 @@ Class per the intake skill: clear / open / conflict / premise.
 | R35 (A5) | Allowed random actions | Any interaction that changes a block in place or crafts without breaking or placing a block through the item: stripping, pathing, stone -> cobblestone, buttons, and also Immersive Weathering conversions (moss, sand, snow, and the like) and other in-place conversion or crafting interactions. The filter is "no block breaks, no block placements"; the exact allow-list is built from a dump of such interactions in S2b |
 | R36 (A6) | Storage | Lane and pylon state saved per chunk (SavedData), rebuilt on load, no ticking blocks on lanes |
 
-Agent default still unconfirmed: push direction away from the block (R33).
+Push direction: ruled in R37.
+### Rulings of 2026-11-29 and 2026-11-30 (open-decision prompts)
+
+| # | Item | Ruling |
+|---|---|---|
+| R37 | Push direction (replaces the R33 default) | Live blocks and pylons push away from the touched face; touching the top gives no push. Wires push away from the wire and back along the path of approach. Horizontal push is preferred over vertical |
+| R38 | Faraday protection | The full IE Faraday armor set blocks every electric source (wires, electro revolver, lightning, Tesla coil, electrified blocks) and includes the glove effect. The gloves are only the easier way to mine live blocks safely (replaces the "set plus gloves" half of R12) |
+| R39 | Chestplate | The Faraday chestplate takes 2 Faraday Gloves to craft, renders a worn glove on both hands unless another glove overrides it, and alone gives the glove effect (safe mining and use of live blocks) |
+| R40 | Shocked on mobs | I: no walking. II: also no head turning. III: also no attacking |
+| R41 | Faraday armor recipes | Approved as in [faraday_recipes.png](shock_faraday/faraday_recipes.png). P aluminum plate, R `create_dd:rubber`, L ersatz leather, G matching vanilla leather piece, F Faraday Glove. Helmet ` P ` / `PGP` / `RLR`; chestplate `PRP` / `PGP` / `FPF`; leggings `PLP` / `PGP` / `R R`; boots `P P` / `PGP` / `R R`; glove ` R ` / `RPR` / `PLP` (2026-11-30, replaces ` L ` / `PPP` / ` R `). The sheet shows the chosen `feet` glove texture; [faraday_recipes_original.png](shock_faraday/faraday_recipes_original.png) shows the `original` one |
+| R42 | Faraday armor stats | Same protection as iron (helmet 2, chestplate 6, leggings 5, boots 2), enchantability 5 |
+| R43 | Player writeup | [shock_faraday.md](shock_faraday.md), to be published on the CurseForge project page once built |
 
 ## 3. Development plan
 
@@ -109,7 +121,6 @@ Each phase gets its feature writeup, test list, queue rows and changelog bullets
 - S5: insulated set source textures and rubber palette: sources on [metal_set_sheet.png](todo/metal_set_sheet.png) (Create Deco, Create, Dustrial Decor, IE sheetmetal) and rubber on glove_rubber_sheet.png (cells 1 to 6).
 - S6: pylon art pick from the preview sheet [todo/pylon_art_sheet.png](todo/pylon_art_sheet.png) (64 numbered candidates from IE, Create, Create Deco, Architect's Palette, Dustrial and Design Decor, Engineer's Decor, Twigs, Immersive Posts, Quark, AE2, others; untracked, delete after the pick).
 - S7: physics review rulings.
-- Push direction (R33): away from the block, or vanilla's random direction like live wires.
 
 ## 5. TODO rows
 
@@ -132,3 +143,4 @@ S1 `effects #29`, S2 `effects #30`, S2b `effects #31`, S3 `electrified-blocks #1
 - 2026-11-29: Faraday Gloves texture switch (owner): a config option picks `feet` (owner edit + feet palette + feet outline) or `original` (untuned falconry glove recolor). Dev instance runs `feet`, the distribution ships `original`, and the final distribution must switch back to `feet` (release-blocker TODO row). Textures and steps: [texture_sources/faraday_glove.md](texture_sources/faraday_glove.md). The option is built with the glove item (S4); no config key exists yet, so the dev instance value is not set. The worn glove model needs its own 32x32 texture (the falconry glove's worn model is a 5x5x6 cuboid).
 - 2026-11-29: worn-model textures for both glove variants built (`faraday_glove_model_feet.png`, `faraday_glove_model_original.png`); preview of the worn cuboid with both and the four armor palettes: `todo/faraday_glove_worn_preview.png`. The code half of the switch (option, item model override, Curios renderer) is built with the glove item in S4.
 - 2026-11-29: owner: the worn model uses one texture for both glove variants, the original glove palette in rank mode (`faraday_glove_model.png`); the switch only changes the item (inventory) texture. The per-variant worn textures and the swap-mode comparison were dropped.
+- 2026-11-30: open-decision prompts (R37 to R43): push direction, Faraday set and chestplate, Shocked on mobs, armor recipes and stats, player writeup `shock_faraday.md` with recipe sheets. Glove recipe changed to ` R ` / `RPR` / `PLP` (owner); the `feet` texture is the chosen glove texture (the shipped default switch stays with `electrified-blocks #6`).

@@ -2,8 +2,8 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=9af6ce596ce8 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 5, Testing 5), 0 Complete.
+<!-- generated:status_index begin open_work sha1=5616042648ce -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 12 open TODO rows (Planned 7, Testing 5), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -11,6 +11,8 @@
 | `item-physics #13` | Planned | S P | Enchanted and anvil-renamed items survive fire and burn in lava |
 | `item-physics #14` | Planned | S P T | Family rework from the 2026-11-28 rulings: lavaproof rename, storage forms, code fire-resistant items, coral, specials, leftovers by mod |
 | `item-physics #15` | Planned |  | Long-tail leftovers: agent proposes a family per item in the leftovers CSV for the owner to edit |
+| `item-physics #16` | Planned | S P T | Drinks sink and burn to their empty container; timed fire transforms (wood 1 s, glass 5 s, configurable per item); two random glass burn paths to dirty shards |
+| `item-physics #17` | Planned | S P | Glass recipes: furnace glass -> dirty glass -> dirty shards (Quark clean glass removed); blast furnace glass -> shards -> dirty shards; at most half value |
 | `items/item-physics #7` | Planned | S P T | Player speed in lava; Lava Vision shown as Lava Swimmer: water-like lava movement and built-in fire immunity |
 | `items/item-physics #1` | Testing | S P | Fire / lava split, float / sink tags, burn transforms |
 | `items/item-physics #2` | Testing | S+ P | Classify modded items |
@@ -200,6 +202,24 @@ Brief: [briefs/items_item-physics.md](briefs/items_item-physics.md). Nothing her
 - [TODO](todo/TODO.md) `items/item-physics #5`: the goose's golden egg (`vintagedelight:golden_egg`) falls and floats like an ordinary item. The drop code
   (`GoldenGooseEgg.drop`) removes no gravity, and the egg is in none of the four physics tags (eggs float, untagged items sink and burn):
   reproduce first, then add it to the `floats` group in `item_physics_tags.js`; decide fireproof. Open: what exactly is wrong in game.
+
+### Drinks and glass in fire (owner, 2026-11-29 and 2026-11-30; not built)
+
+Replaces R8 of plan_scratch_fixes_r1126q.md (Rustic Delight coffees in the food family).
+
+- Every drink in a container (tea, potions, soda, honey, coffee, juice and the rest) sinks, and burns to its empty
+  container. The container then follows its own rule: glass bottle -> clear shards -> dirty shards; Brewin' tankard ->
+  empty tankard -> ash; mason jar -> empty jar -> shards; milk bucket -> bucket; soda can -> empty can; soup bowl ->
+  bowl; cups by their material.
+- Fire delays before a transform: wood 1 s, glass 5 s. The delay is configurable for any item thrown in fire.
+- Glass blocks and panes in fire take one of two paths at 50 % each (configurable), each stage after the delay:
+  dirty glass -> dirty shards, or clear or colored shards -> dirty shards. The count is random from 1 to the full
+  crafting value. Every glass shard burns to dirty shards after the delay.
+- Furnace: glass -> dirty glass, dirty glass -> dirty shards (replaces Quark's dirty glass -> clean glass recipe).
+- Blast furnace: glass -> clear or colored shards, shards -> dirty shards.
+- Shard outputs of both machines are at most half the input's glass value, and 1 where the recipe cannot give more.
+- To confirm at build: the wood family's 25 % ash chance is unchanged by the 1 s delay; one bottle gives one shard;
+  Canned Goods sodas report no empty container today.
 
 ## 5. File map
 

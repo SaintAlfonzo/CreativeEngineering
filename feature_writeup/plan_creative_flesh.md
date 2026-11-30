@@ -1,10 +1,11 @@
 # Creative Flesh: plan (2026-11-29)
 
-<!-- generated:status_index begin open_work sha1=28749b77e9c8 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 14 open TODO rows (Pinned 5, Testing 9), 0 Complete.
+<!-- generated:status_index begin open_work sha1=a58a38997b3e -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 15 open TODO rows (Planned 1, Pinned 5, Testing 9), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
+| `mod-integration #58` | Planned | S | Creative Flesh: double the Cradle gland drops (Bile Gland 0-4, Toxin Gland 40 percent) |
 | `biomes #17` | Pinned |  | BOP webs spawn in infested caves |
 | `mob-and-block-tweaks #2` | Pinned |  | Web blocks in biome tweaks |
 | `mod-integration #50` | Pinned | S C | Biomancy engineering integration when Creative Engineering is installed |
@@ -141,6 +142,10 @@ Short names: **CF** Creative Flesh, **FTH** Flesh That Hates, **BOP** Biomes O' 
 | R62 | A13 to A15 | open | A13 plus horse, donkey, mule and llama in the vanilla livestock with 0 to 2 extra Bones; A14, A15 confirmed | 2026-11-29 | AskUserQuestion 2026-11-29 |
 | R63 | Agent defaults of D1 to D7 (Cradle 6 to 18 slices, Warden Echo Shard 10 %, no level bonus on extra Bones, summons outside claims give nothing, egg Big Incubators keep their spot, Entrails and hazard numbers) | open | Approved. Small mains: 5 counted subs and stop spawning incubators at 5 (was 2 and 4); the sixth incubator is a Big Incubator by promotion, `promoteCost` 500 (D7 had 300); a small main's full tank is 700 | 2026-11-29 | chat 2026-11-29 |
 | R64 | Flesh items without Creative Flesh | open | Creative Worldgen hides the BOP Heap blocks and items (JEI, creative tabs) unless `creativeflesh` is loaded | 2026-11-29 | chat 2026-11-29 |
+| R65 | Cradle Flesh Slice (open since D5) | open | 6 to 18 stays | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R66 | "boost gland drops" | open -> ruled | Cradle only, 2x: Bile Gland 100 % 0 to 4, Toxin Gland 40 % 1 (`flesh_loot.csv` changes with the build) | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R67 | Warden Echo Shard (A13 value) | open | 10 % per the Harvesting formula, as built | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R68 | Canned Flesh Slice | open | Not canned | 2026-11-29 | AskUserQuestion 2026-11-29 |
 
 Agent defaults (confirmed or replaced 2026-11-29 by R58 to R62):
 
@@ -205,7 +210,7 @@ mods' own models, so shading differs slightly from the game.
 - One Flesh block gives 16 cooked hunger. It is the same block the farm in
   [plan_flesh_recipes.md](plan_flesh_recipes.md) makes (+1 Flesh per 1000 mB plant oil), so check the farm's yield in
   the eval. Crushing a Flesh block gives about 2.25 items.
-- Open: whether Flesh Slice can be canned.
+- Flesh Slice is not canned (R68).
 
 ### 4.1 Recolors (R18 to R20)
 
