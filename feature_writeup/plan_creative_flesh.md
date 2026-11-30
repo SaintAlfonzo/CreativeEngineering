@@ -1,11 +1,10 @@
 # Creative Flesh: plan (2026-11-29)
 
-<!-- generated:status_index begin open_work sha1=099b3838d4ab -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 14 open TODO rows (Planned 9, Pinned 5), 0 Complete.
+<!-- generated:status_index begin open_work sha1=4dbff3d82df6 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 14 open TODO rows (Planned 8, Pinned 5, Testing 1), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `mod-integration #47` | Planned | S C | Creative Flesh mod: requires Creative Worldgen, Biomes O' Plenty, Flesh That Hates and Biomancy; the Visceral Heap and flesh features turn on only with it |
 | `mod-integration #48` | Planned | S C | Flesh Slice and Cooked Flesh Slice: names, food values, cutting Flesh into 4 and Porous Flesh into 2 on the cutting board and saw |
 | `mod-integration #49` | Planned | S C | With Creative Flesh, the Murmur drops 3 to 6 Elastic Fibers and Elastic Tendon is hidden; the Tendon Whip takes Flesh Tendons and any claw, its tendon loop recolored |
 | `mod-integration #51` | Planned | S C | Despoil renamed Harvesting (enchantment, effect, sickle): Uncommon, no empty-hand roll, chance per part from a table per mob, vanilla mobs drop fangs, claws, marrow, bone fragments and other parts |
@@ -19,6 +18,7 @@
 | `mod-integration #50` | Pinned | S C | Biomancy engineering integration when Creative Engineering is installed |
 | `mod-integration #57` | Pinned | S | Biomancy flesh blob drops: Harvesting parts, looked at together with Biomancy crafting mechanics |
 | `wild-flowers #1` | Pinned |  | Biomes O' Plenty tweaks: large lily pads, lotus and swamp flowers |
+| `mod-integration #47` | Testing | SQ-FTH-54, SQ-FTH-55, SQ-FTH-55b, CQ-FTH-55 | Creative Flesh mod: requires Creative Worldgen, Biomes O' Plenty, Flesh That Hates and Biomancy; the Visceral Heap and flesh features turn on only with it |
 <!-- generated:status_index end open_work -->
 
 Owner notes of 2026-11-29 (chat, two rounds) turned into a plan. Nothing built; the development plan with its decision
