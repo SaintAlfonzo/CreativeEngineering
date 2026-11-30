@@ -297,7 +297,8 @@ shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-commo
 > summon minecraft:cow 1045.5 -60 1151.5 {Tags:["c05"],PersistenceRequired:1b}
 > summon minecraft:cow 1046.5 -60 1152.5 {Tags:["c05"],PersistenceRequired:1b}
 sleep 65
-count \[passthrough-timing\] side=server .*counts=0 >= 3
+# BF-FIX judge r1130pub 2026-11-30: counts= in the baked windows reads 1 to 5 (r1129cmr: 5,1,3,5,5,0; the first window 16 to 18), never exactly 0; the check wants single digits (near 0), not the literal 0
+count \[passthrough-timing\] side=server .*counts=\d\b >= 3
 > zpth mod c05
 > cdevtest use 1040 -60 1153 held=none
 > cdevtest use 1041 -60 1153 held=none

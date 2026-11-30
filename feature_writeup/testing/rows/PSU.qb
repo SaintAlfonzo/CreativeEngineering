@@ -1382,6 +1382,10 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @jars creativecommon
 @from batches/r1102b/s5_B.qb
 @reviewed 2026-11-28
+# BF-FIX r1130pub (runner): the [meta-structures] part lines need the log switch, off by default and not in group B's
+# prep (rows/SQ-PSM-02.shell.txt was empty); the row turns it on for itself (as SQ-META31-04b) before the locate
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true
+restart
 > locate structure creativeworldgen:meta/pillager_tower_siege
 # r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): the 2026-11-26 grid printed tower and camp lines and no weapon (vehicles) part line; the part ids of the start are printed from the log so the judge knows whether a weapon part exists at all in that start (none = the vehicles half is not applicable, then locate another start)
 waitlog (The nearest creativeworldgen:meta/pillager_tower_siege is at|Could not find) 1800
@@ -1608,7 +1612,7 @@ look the [meta-structures] line (rows/SQ-PSM-02.shell.txt) gives the part chunks
 waitlog (The nearest mysticrift_pillagers_towers_aris:birch_pillager_tower is at|Could not find) 900
 capture S5BT The nearest mysticrift_pillagers_towers_aris:birch_pillager_tower is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {S5BT1-32} {S5BT3-32} {S5BT1+32} {S5BT3+32}
-sleep 10
+sleep 40
 > summon minecraft:armor_stand {S5BT1+30} 300 {S5BT3} {Tags:["s5by"],NoGravity:1b,Invisible:1b}
 > spreadplayers {S5BT1+30} {S5BT3} 0 1 false @e[tag=s5by,limit=1]
 sleep 1

@@ -17,6 +17,7 @@
 @fails
 @reviewed 2026-11-26
 # the region at 300016 / 300016 is r.585.585 in DIM1; the viaduct pearl half needs a located spire viaduct (look)
+# BF-FIX r1130pub: the kill after the tp matched nothing (the stand sits in the never-generated target chunk, 'No entity was found' tripped the reject) -> kill dropped; the reject now only catches a failed tp selector
 # r1120lr batch fault: the tp selector found no armor stand ('No entity was found': summoned before the forceloaded chunk was in) and the "Can't keep up" line was the post-boot backlog, before the tp. The row now waits for the chunk, checks the stand, tps it as itself, and judges only lag lines after the tp
 sleep 20
 > execute in minecraft:the_end run forceload add 0 0
@@ -28,7 +29,6 @@ expect Test passed
 > execute in minecraft:the_end as @e[type=minecraft:armor_stand,tag=sv01,limit=1] run tp @s 300016 100 300016
 > cdevtest tickwarp 40
 waitlog verb=tickwarp end=done ticks=40 60
-> execute in minecraft:the_end run kill @e[tag=sv01]
 > execute in minecraft:the_end run forceload remove 0 0
 reject No entity was found
 shell n=$(grep -n "Teleported .* to 300016" logs/latest.log | tail -1 | cut -d: -f1); echo "tp line $n"; test -n "$n" && ! tail -n +"$n" logs/latest.log | grep -E "Can't keep up|ticks behind"

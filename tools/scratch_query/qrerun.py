@@ -51,7 +51,12 @@ def index():
 		for sec in f['sections']:
 			for kind, r in sec['items']:
 				if kind == 'row':
-					idx.setdefault(r['id'], (p, sec, r, qrows.effective(sec, r)))
+					hit = (p, sec, r, qrows.effective(sec, r))
+					old = idx.get(r['id'])
+					# a draft run-log entry with the same id (SALT.qb "Run log" rows) never hides the real row
+					# (r1130pub: SQ-SV-01 was left out as a draft)
+					if old is None or (old[3].get('draft') and not hit[3].get('draft') and qrows.runnable(r)):
+						idx[r['id']] = hit
 	return idx
 
 

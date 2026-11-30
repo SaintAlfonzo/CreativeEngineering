@@ -164,14 +164,19 @@ expect entity data: 8\.0f
 @pass both: 100+ striders; base: at least 1 with `Saddle:1b` (about 99.4 % chance); fix: none
 @fails base 0: rerun once before calling it not reproduced
 @from batches/r1115/p1_a1.qb passed
+> forceload add 1550 1005
+sleep 3
 > difficulty peaceful
+pace 0
 repeat 150
 > summon minecraft:strider 1550 -60 1005
 end
+pace 2
 sleep 4
 > execute positioned 1550 -60 1005 if entity @e[type=strider,distance=..30]
 > execute positioned 1550 -60 1005 if entity @e[type=strider,distance=..30,nbt={Saddle:1b}]
 > kill @e[type=strider]
+> forceload remove 1550 1005
 > difficulty normal
 expect Test passed, count: 1[0-9][0-9]
 expect Test failed

@@ -1239,6 +1239,7 @@ expect \[zpth\] mod z22e .* mod=-0\.640
 > execute unless entity Q run pbot spawn Q 1002.5 -60 990.5 minecraft:overworld survival
 sleep 3
 # REWRITE r1129cmrr (2026-11-30, second fault): the pushed spider s23b ran from its wire into z23a's web cell and shoved
+# BF-FIX r1130pub 2026-11-30 (judge s23): 8 wire pushes (2 hp each) killed the 16 hp spider (mod s23b none found, no hp read after the pushes); 3 pushes leave it alive and the second probe read below carries the hp drop.
 # z23a out (mod none), and the AI zombie z23m wandered off and never reached the poppy bush (zombies ignore bots). Now
 # s23b rocks back and forth inside its wire (the wire hurts moving entities), well away from z23a, and the stuck
 # check pushes two speed-0 zombies alike in the same tick: z23m standing in the poppy bush (vanilla stuck keeps it: one
@@ -1280,7 +1281,7 @@ waitlog watch done z23n 20
 > zpth mod z23m
 > zpth mod z23n
 pace 0.5
-repeat 8
+repeat 3
 > zpth motion s23b 0.12 0 0
 > zpth motion s23b -0.12 0 0
 end
@@ -1296,6 +1297,7 @@ expect \[zpth\] mod z23c .* mod=none
 expect \[zpth\] mod z23m .* mod=none
 expect \[zpth\] mod z23m .* pos=1010\.[5-7]\d* -60\.000
 expect \[zpth\] mod z23n .* pos=101(4\.[89]|5\.)\d* -60\.000
+expect \[zpth\] mod s23b minecraft:spider .* hp=(\d|1[0-5])\.
 expect \[damage-tags\] seen msgId='barbed_wire' .* victim=minecraft:spider
 look s23b hp drops (barbed wire still hurts a spider) and it stays near x 1004.5; z23m in the poppy bush moves about 0.2 on the push with mot 0 from the next tick (vanilla stuck kept), z23n on open ground slides about 0.6
 

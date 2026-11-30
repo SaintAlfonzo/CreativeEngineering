@@ -190,7 +190,14 @@ expect is currently hidden
 @pass Flag 1 within 2 s; a `marrow_steed` skeleton horse carries him within 6 s; flag 1 again after the restart; flag 0 and bar hidden after the kill
 @fails No steed: summon_skeleton or mount_ser_marrow selector (typed skeleton / skeleton_horse)
 @absent eugene:ser_marrow (a datapack structure template, not a registry id)
+# r1130pub BF-FIX 2 (runner): spawn-animals=false discards the skeleton_horse steed, and the mid-row restart read
+# difficulty=peaceful before the row's `difficulty normal` ran; both now set in server.properties for the row (as
+# SQ-PF-12) and restored at its end
+edit sed -i -e 's/^spawn-animals=false/spawn-animals=true/' -e 's/^difficulty=peaceful/difficulty=normal/' server.properties
+restart
 > forceload add 0 0
+# scratch servers run peaceful, which discards the summoned skeletons at once (r1130pub judge, 2026-11-30)
+> difficulty normal
 > time set midnight
 > gamerule doDaylightCycle false
 > execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld creative
@@ -206,6 +213,8 @@ count Test passed >= 2
 expect is currently shown
 restart
 > forceload add 0 0
+# the restart reads difficulty=peaceful from server.properties again
+> difficulty normal
 sleep 3
 > scoreboard players get #ser_marrow eugene_flags
 > kill @e[type=skeleton,tag=ser_marrow]
@@ -215,6 +224,9 @@ sleep 3
 > bossbar get ser_marrow visible
 expect #ser_marrow has 0 \[eugene_flags\]
 expect is currently hidden
+> difficulty peaceful
+edit sed -i -e 's/^spawn-animals=true/spawn-animals=false/' -e 's/^difficulty=normal/difficulty=peaceful/' server.properties
+restart
 look after the restart line the first flag read says has 1 (the segment holds both boots)
 
 ## SQ-PF-11 | Fake wandering trader from its camp
@@ -225,6 +237,8 @@ look after the restart line the first flag read says has 1 (the segment holds bo
 @absent eugene:trader_camp_fake (a datapack structure template)
 > forceload add 0 0
 > forceload add 0 32
+# scratch servers run peaceful, which discards the illusioner at once (r1130pub judge, 2026-11-30)
+> difficulty normal
 > execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld creative
 sleep 3
 > place template eugene:trader_camp_fake 0 -60 20
@@ -239,6 +253,7 @@ sleep 3
 > scoreboard players get #fake_trader eugene_flags
 expect #fake_trader has 0 \[eugene_flags\]
 > kill @e[type=illusioner]
+> difficulty peaceful
 
 ## SQ-PF-12 | Trader's Lost Llama quest from its camp, once per tick
 @group A
@@ -246,6 +261,10 @@ expect #fake_trader has 0 \[eugene_flags\]
 @pass Flag 1; one `the_lost_llama` trader llama appears 96 to 128 blocks away and the trader takes `llama_quest`; with the llama back the bot gets 32 emeralds (once, not once per trader) and the tags clear; flag 0
 @fails Two llamas or 64 emeralds: the quest ran per trader again
 @absent eugene:trader_camp_lost_llama (a datapack structure template)
+# r1130pub BF-FIX: group A has spawn-animals=false, which discards the trader llama (an Animal) on its first tick;
+# the row turns animals on for itself (in-row restart) and back off at its end
+edit sed -i 's/^spawn-animals=false/spawn-animals=true/' server.properties
+restart
 > forceload add 0 0
 > forceload add 0 32
 > forceload add 112 32
@@ -276,6 +295,8 @@ expect #lost_llama has 0 \[eugene_flags\]
 > kill @e[tag=pf12]
 > kill @e[type=trader_llama]
 > kill @e[type=wandering_trader]
+edit sed -i 's/^spawn-animals=true/spawn-animals=false/' server.properties
+restart
 
 ## SQ-PF-13 | Villager sleeping flag follows NBT load and waking (vanilla and MCA)
 @group A

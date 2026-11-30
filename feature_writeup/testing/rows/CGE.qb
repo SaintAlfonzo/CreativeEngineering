@@ -566,6 +566,9 @@ waitlog \[zgv\] drop done dim=minecraft:overworld 20
 reject \[zgv\] error
 shell python3 "$INST/tools/scratch_query/cge_judge.py" logs/latest.log the_end overworld same
 > execute in minecraft:the_end run forceload add 0 0
+# BF-FIX r1130pub judge: both zombie and bot read 0.08. This set has no Compat; since the wave 2 carve (6255b4b3e) the dedicated-server biome-list build is Compat's CreateGravityServerStartMixin, so without it Create Gravity's list stays empty until a reload (upstream behavior; same cause as SQ-CCO-08 r1129g)
+> reload
+waitlog CreateGravity/\]: Reloaded configuration 120
 > execute unless entity cge17 run pbot spawn cge17 0 75 0 minecraft:the_end survival
 sleep 3
 > execute in minecraft:the_end run summon minecraft:zombie 0 75 0 {NoAI:1b,PersistenceRequired:1b,Tags:["cge17"]}

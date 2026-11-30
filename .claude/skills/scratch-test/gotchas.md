@@ -408,6 +408,10 @@ defaultconfigs, no-player gaps, KubeJS renames) are in
 - A bot within about 2 blocks picks up item entities and XP orbs, creative mode included: stand it 6+ blocks off when a
   row counts items on the ground or orbs, and read the bot's `Inventory` as well as `drops` (r1108hh, r1112, SQ-HH-461,
   -1529). Bots also get the starter kit a few seconds after spawn, off-hand item included: `clear` after a wait (r1108hh).
+- A perfBot sends no client move packet, so `doCheckFallDamage` never runs (`ServerPlayer.checkFallDamage` is empty):
+  after a fall or a tp onto a full-height block nothing re-reads the block under it, and BlockRunner reports "no
+  modifier" there (partial blocks and fences still read). Spawn the bot on top of the block (`pbot spawn ... X -60 Z`
+  standing on it) instead of dropping it; real players are not affected (r1130pub, SQ-BRA-05 to -07, 64684b6c9).
 - `pbot eat` needs food below 20 (`pbot hunger NAME 10`) unless the food is always edible; its result line comes when the
   use finishes (`verb=pbot.useitem ... end=finish`, 32 ticks for bread), not with the command reply.
 - `pbot attack ... weak` reads the bot's real charge: 2 s of pace recharges it to `strength=1`. Under `pace 0` the weak

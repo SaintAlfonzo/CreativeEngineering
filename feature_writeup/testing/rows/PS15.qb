@@ -1383,6 +1383,10 @@ look the three End campfires are unlit within a tick (fizz sound and smoke); wit
 > fill 400 -60 930 420 -50 950 minecraft:air
 > pbot spawn ri27 410 -60 940 minecraft:overworld survival
 sleep 2
+# BF-FIX r1130pubr 2026-11-30: the first ice read state water[level=0] (melted before its use; no melt cause in the log),
+# so random ticks are frozen for the row and restored at its end; the config check is the shell grep's own exit code
+# (an `expect` reads the log segment, never the shell output)
+> gamerule randomTickSpeed 0
 > setblock 402 -61 932 minecraft:ice
 > setblock 404 -61 932 minecraft:ice
 > setblock 406 -61 932 minecraft:ice
@@ -1395,8 +1399,8 @@ sleep 2
 > pbot inv ri27 set 0 minecraft:flint 1
 > cdevtest use 406 -61 932 as=ri27 face=up
 > pbot remove ri27
-shell grep -h allowInsertingItemsToIce config/rare-ice.properties
-expect allowInsertingItemsToIce=true
+> gamerule randomTickSpeed 3
+shell grep -h allowInsertingItemsToIce=true config/rare-ice.properties
 count \[cdevtest\] verb=use main=minecraft:flint\*1 off=empty state="?minecraft:ice == 2
 expect \[cdevtest\] verb=use main=minecraft:emerald\*1 off=empty state="?minecraft:ice
 reject rare_ice:rare_ice

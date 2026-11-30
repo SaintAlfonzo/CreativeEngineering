@@ -2438,7 +2438,7 @@ count verb=tagsof id=creativedelight:[a-z_]+dough_block .*item_tags=\S*forge:sto
 ## SQ-TI-00
 @group A
 @commands boot
-@pass `Done (`; no mixin error naming `XaeroTimeInfoMixin` (Xaero is not on a dedicated server, so `@Pseudo` must skip it silently); no `ClassNotFound` / `NoClassDefFound` for `MossTint`, `net.minecraft.client` or `xaero`; `creativeengineering-common.toml` has `[moss]` `biomeTint`, `tintStrength`
+@pass `Done (`; no mixin error naming `XaeroTimeInfoMixin` (Xaero is not on a dedicated server, so `@Pseudo` must skip it silently); no `ClassNotFound` / `NoClassDefFound` for `MossTint`, `net.minecraft.client` or `xaero`; `creativecompat-common.toml` has `[moss]` (moved with MossTint) `biomeTint`, `tintStrength`
 @fails `creativeengineering.mixins.json` client list vs common list; `MossTint` registration guarded by `FMLEnvironment.dist`
 @jars creativecommon
 @reviewed 2026-11-21
@@ -2448,7 +2448,8 @@ bootexpect Done \(
 bootreject (?i)XaeroTimeInfoMixin.*(error|fail|exception)
 # judge-7, 2026-11-21: another mod's optional-mixin WARN ("[mixin/]: Error loading class net/minecraft/client/...", gotchas.md "Not ours") excluded
 # BF-FIX r1124w7: D&D's event handler scan logs `ClassNotFoundException: net.minecraft.client.particle.TextureSheetParticle` on a dedicated server (not ours, create_dd named on the ERROR line above it) -> excluded
-bootreject ^(?!.*\[mixin/\]: Error loading class)(?!.*client\.particle\.TextureSheetParticle).*(ClassNotFound|NoClassDefFound).*(MossTint|net[./]minecraft[./]client|xaero)
+# BF-FIX r1130pub (2026-11-30): GeckoLib's GeoItemRenderer on a dedicated server logs `ClassNotFoundException: net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer` (EventSubclassTransformer ERROR names software/bernie/geckolib3, not ours) -> excluded
+bootreject ^(?!.*\[mixin/\]: Error loading class)(?!.*client\.particle\.TextureSheetParticle)(?!.*BlockEntityWithoutLevelRenderer).*(ClassNotFound|NoClassDefFound).*(MossTint|net[./]minecraft[./]client|xaero)
 shell grep -rn -A3 "^\[moss\]" config/*.toml | head -8; true
 look shell: a [moss] section with biomeTint and tintStrength (creativeengineering-common.toml or the Common config that holds it now)
 ## SQ-TI-01 | pack clock helpers, [time] on and off (toggles the Creative Calendar config, leaves it on)
@@ -6681,7 +6682,7 @@ look offers: stockpile / recovery / cycle books are printed as minecraft:enchant
 ## SQ-SY-08
 @group A
 @commands Boot on a fresh config
-@pass `latest.log`: `[soil-yield] 26 crops (...), soils: rich farmland +33%, fertile soil +66%, rich soil +33%`; no `ender_crop` in the list or the toml; no `Error occurred` for `soil_yield.js`
+@pass `latest.log`: `[soil-yield] 35 crops (...), soils: rich farmland +33%, fertile soil +66%, rich soil +33%, rich soul soil +33%, fertile soul soil +66%` (35 crops since wave 2, crop_yields.md); no `ender_crop` in the list or the toml; no `Error occurred` for `soil_yield.js`
 @fails Old line `2 x 0.35`: old Creative Delight jar
 @jars creativecommon
 @reviewed 2026-11-16
@@ -6691,7 +6692,7 @@ bootexpect \[soil-yield\] \d+ crops \(.*\), soils: rich farmland \+\d+%, fertile
 bootreject \[soil-yield\].*ender_crop
 bootreject (?i)soil_yield\.js.*(error|exception)
 shell grep -h "\[soil-yield\]" logs/latest.log | tail -1
-look 26 crops; rich farmland +33%, fertile soil +66%, rich soil +33% (an old "2 x 0.35" line means an old Creative Delight jar); the scratch config must be fresh (prep output)
+look 35 crops; rich farmland +33%, fertile soil +66%, rich soil +33%, plus the two soul soils (an old "2 x 0.35" line means an old Creative Delight jar); the scratch config must be fresh (prep output)
 ## SQ-SY-09 | wheat on farmland / Rich Farmland / Fertile Soil: about 1.00 / 1.33 / 1.66 wheat, never above 2; seeds the same
 @group A
 @commands Ripe wheat on farmland, Rich Farmland, Fertile Soil
@@ -6702,6 +6703,9 @@ look 26 crops; rich farmland +33%, fertile soil +66%, rich soil +33% (an old "2 
 @code kubejs/data/creativedelight/kubejs/creativedelight/soil_yield.js development/creativeDelight/src/main/resources/creativedelight/soil_yield.json#wheat development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops/SoilYieldPicks.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java#Bonus
 @owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 # soils: minecraft:farmland, farmersdelight:rich_soil_farmland, Fertile Soil = immersive_weathering:mulch_block (Common dicts)
+# r1130pub BF-FIX (2026-11-30): the area was never loaded ("That position is not loaded", rolls over air); load it in the row
+> forceload add 1008 1016 1044 1024
+sleep 2
 > setblock 1010 -61 1020 minecraft:farmland
 > setblock 1012 -61 1020 farmersdelight:rich_soil_farmland
 > setblock 1014 -61 1020 immersive_weathering:mulch_block
@@ -6717,15 +6721,18 @@ reject \[syt\] .*minecraft:wheat mean \S+ max [3-9]
 reject \[syt\] error
 look wheat means about 1.00 / 1.33 / 1.66 (farmland, rich farmland, mulch_block), max 2; wheat_seeds mean the same on all three
 
-## SQ-SY-10 | carrots on the three soils: about 3.71 / 4.93 / 6.16 per plant
+## SQ-SY-10 | carrots on the three soils: about 3.71 / 4.87 / 6.02 per plant
 @group A
 @commands Ripe carrots on the same three soils
-@pass About 3.71 / 4.93 / 6.16 per plant
+@pass About 3.71 / 4.87 / 6.02 per plant (crop_yields.md)
 @fails Same on every soil: base missing for the crop
 @jars creativecommon
 @from batches/r1113/c1_a1.qb
 @code kubejs/data/creativedelight/kubejs/creativedelight/soil_yield.js development/creativeDelight/src/main/resources/creativedelight/soil_yield.json#carrots development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops/SoilYieldPicks.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java#Bonus
 @owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
+# r1130pub BF-FIX (2026-11-30): the area was never loaded ("That position is not loaded", rolls over air); load it in the row
+> forceload add 1008 1016 1044 1024
+sleep 2
 > setblock 1016 -61 1020 minecraft:farmland
 > setblock 1018 -61 1020 farmersdelight:rich_soil_farmland
 > setblock 1020 -61 1020 immersive_weathering:mulch_block
@@ -6738,12 +6745,12 @@ look wheat means about 1.00 / 1.33 / 1.66 (farmland, rich farmland, mulch_block)
 sleep 3
 count \[syt\] roll Block\{minecraft:carrots\}\[age=7\] over .* n 2000: == 3
 reject \[syt\] error
-look carrot means about 3.71 / 4.93 / 6.16 (farmland, rich farmland, mulch_block); same on every soil = base missing
+look carrot means about 3.71 / 4.87 / 6.02 (farmland, rich farmland, mulch_block); same on every soil = base missing
 
 ## SQ-SY-11 | tobacco and adzuki on the three soils, adzuki also on untilled Rich Soil
 @group A
 @commands Ripe tobacco and adzuki (adzuki also on untilled Rich Soil)
-@pass Tobacco about 6.71 / 8.92 / 11.14; adzuki about 2.50 / 3.33 / 4.15, 3.33 on Rich Soil
+@pass Tobacco about 6.71 / 8.86 / 11.00; adzuki about 2.50 / 3.33 / 4.15, 3.33 on Rich Soil
 @fails Off by a ratio: base value in the script stale
 @jars creativecommon
 @from batches/r1113/c1_a1.qb
@@ -6751,6 +6758,9 @@ look carrot means about 3.71 / 4.93 / 6.16 (farmland, rich farmland, mulch_block
 @owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 # tobacco block = the_dirty_stuff:tobacco_seeds, ripe blockstate=7; adzuki = neapolitan:adzuki_sprouts, ripe age=6,
 # flowering=true (soil_yield.js ripe states, loot dump)
+# r1130pub BF-FIX (2026-11-30): the area was never loaded ("That position is not loaded", rolls over air); load it in the row
+> forceload add 1008 1016 1044 1024
+sleep 2
 > setblock 1022 -61 1020 minecraft:farmland
 > setblock 1024 -61 1020 farmersdelight:rich_soil_farmland
 > setblock 1026 -61 1020 immersive_weathering:mulch_block
@@ -6776,7 +6786,7 @@ sleep 3
 count \[syt\] roll Block\{the_dirty_stuff:tobacco_seeds\}.* n 2000: == 3
 count \[syt\] roll Block\{neapolitan:adzuki_sprouts\}.* n 2000: == 4
 reject \[syt\] error
-look tobacco_leafs means about 6.71 / 8.92 / 11.14; adzuki_beans about 2.50 / 3.33 / 4.15 and 3.33 on rich_soil (the "over" field names the soil)
+look tobacco_leafs means about 6.71 / 8.86 / 11.00; adzuki_beans about 2.50 / 3.33 / 4.15 and 3.33 on rich_soil (the "over" field names the soil)
 
 ## SQ-SY-12 | Ender Crop: same drops on farmland, Rich Farmland and Fertile Soil (not in the soil-yield list)
 @group A
@@ -6786,6 +6796,9 @@ look tobacco_leafs means about 6.71 / 8.92 / 11.14; adzuki_beans about 2.50 / 3.
 @jars creativecommon
 @from batches/r1113/c1_a1.qb
 @code kubejs/data/creativedelight/kubejs/creativedelight/soil_yield.js development/creativeDelight/src/main/resources/creativedelight/soil_yield.json#ender development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java#CROPS,ender
+# r1130pub BF-FIX (2026-11-30): the area was never loaded ("That position is not loaded", rolls over air); load it in the row
+> forceload add 1008 1016 1044 1024
+sleep 2
 > setblock 1036 -61 1020 minecraft:farmland
 > setblock 1038 -61 1020 farmersdelight:rich_soil_farmland
 > setblock 1040 -61 1020 immersive_weathering:mulch_block
@@ -6809,6 +6822,9 @@ look ender_pearl (and seed) means equal within noise on the three soils; the she
 @jars creativecommon
 @from batches/r1113/c1_a1.qb
 @code development/creativeDelight/members/vintage/src/main/resources/data/vintagedelight/loot_tables/blocks/peanut_crop.json
+# r1130pub BF-FIX (2026-11-30): the area was never loaded ("That position is not loaded", rolls over air); load it in the row
+> forceload add 1008 1016 1044 1024
+sleep 2
 > setblock 1042 -61 1020 minecraft:farmland
 > setblock 1042 -60 1020 vintagedelight:peanut_crop[age=7]
 > syt roll 1042 -60 1020 10000 none

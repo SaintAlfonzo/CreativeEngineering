@@ -75,7 +75,7 @@ shell test -s perf/bot/census-t.json
 expect census t entities \d+ block_entities \d+
 expect verb=player name=bot1 .*x=3(4[89]\d|500)[. ]
 reject \[cdevtest\] .*done=0
-look the status lines' chunk column follows the bot (perf/bot/ticks-*.csv); path_done near tick 334 of the path
+look path_done in perf/bot/ticks-*.csv about 334 ticks after the path command (the csv has no chunk column; the bot reaching x=3500 shows the chunks followed)
 ## SQ-PFS-04
 @group A
 @commands `kill -9` the scratch JVM (recorded pid only); `tail -2` of the tick file; `jfr assemble srv/perf/jfr-repo/<dir> x.jfr`
