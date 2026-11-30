@@ -1,0 +1,8 @@
+Creative Flesh: third-party material (Flesh That Hates)
+
+cfoverlay/flesh_that_hates/assets/flesh_that_hates/textures/items/flesh.png
+  Modified from the Flesh texture (textures/items/flesh.png) of Flesh That Hates 1.0.1 by Zcoper
+  (https://www.curseforge.com/minecraft/mc-mods/scp-610-flesh-that-hates), licensed under the Academic Free License 3.0
+  (https://opensource.org/licenses/AFL-3.0), as its mods.toml states. Changes: recolored to the Biomes O' Plenty flesh
+  palette by SaintAlfonzo. The modified file is a Derivative Work licensed under the Academic Free License 3.0; it is
+  not covered by Creative Flesh's GPL. The original is in the Flesh That Hates jar at the path above.

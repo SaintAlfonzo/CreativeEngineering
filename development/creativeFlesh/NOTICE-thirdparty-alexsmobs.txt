@@ -1,0 +1,7 @@
+Creative Flesh: third-party material (Alex's Mobs)
+
+cfoverlay/alexsmobs/assets/alexsmobs/textures/item/tendon_whip.png
+  Modified from the Tendon Whip texture (textures/item/tendon_whip.png) of Alex's Mobs 1.21.1 by Alexthe668 and Carro1001
+  (https://www.curseforge.com/minecraft/mc-mods/alexs-mobs), licensed under the GNU Lesser General Public License, as its
+  mods.toml states. Changes: the tendon loop recolored to the Biomes O' Plenty flesh tendons palette by SaintAlfonzo;
+  the handle and claw are unchanged. The modified file stays under the GNU Lesser General Public License.

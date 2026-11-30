@@ -3,11 +3,18 @@ Creative Flesh: third-party material
 Creative Flesh's own code is licensed under the GNU General Public License v3 (LICENSE.txt). The art below comes from
 other projects; it is not covered by the GPL and stays under the terms of its authors.
 
-assets/biomancy/textures/item/loot/living_flesh.png
+cfoverlay/biomancy/assets/biomancy/textures/item/loot/living_flesh.png
   Modified from the Living Flesh texture of Biomancy 2 by Elenterius (https://modrinth.com/mod/biomancy), whose art is
   licensed under Creative Commons Attribution-NonCommercial 4.0 International
   (https://creativecommons.org/licenses/by-nc/4.0/). Changes: recolored to the Biomes O' Plenty flesh palette by
   SaintAlfonzo; the eye pixels are unchanged. The modified file stays under CC BY-NC 4.0.
 
+cfoverlay/biomancy/assets/biomancy/textures/item/component/elastic_fibers.png
+  Modified from the Elastic Fibers texture of Biomancy 2 by Elenterius (https://modrinth.com/mod/biomancy), whose art is
+  licensed under Creative Commons Attribution-NonCommercial 4.0 International
+  (https://creativecommons.org/licenses/by-nc/4.0/). Changes: recolored to the Biomes O' Plenty porous flesh palette by
+  SaintAlfonzo. The modified file stays under CC BY-NC 4.0.
+
 Flesh That Hates (Zcoper, Academic Free License 3.0) and Biomancy are required dependencies, installed as their own
-untouched jars; no code or file of either is copied into this jar.
+untouched jars; no code of either is copied into this jar. The modified Flesh That Hates and Alex's Mobs art is listed
+in NOTICE-thirdparty-fleshthathates.txt and NOTICE-thirdparty-alexsmobs.txt.

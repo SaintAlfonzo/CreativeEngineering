@@ -631,7 +631,6 @@
 - **New:** Flesh That Hates adds 12 flesh mobs, each with a spawn egg: Flesh Pillager, Flesh Humanoid, Flesh Animal, Pincher, Snatcher, Small Incubator, Big Incubator, Drifter, Herpad, Scuttler, Cradle and Stretcher. None spawn naturally.
 - **New:** Flesh mobs break no blocks, turn no blocks into flesh and give no effect when they hit. Incubators do not grow, spawn mobs or explode while burning.
 - **New:** A Flesh Humanoid has one of four looks, each equally likely.
-- **New:** Flesh That Hates' Flesh and Cooked Flesh are called Flesh Slice and Cooked Flesh Slice.
 - **New:** Deaths to a flesh mob read "Steve was torn apart by a Herpad".
 - **New:** With Creative Flesh, the Visceral Heap biome generates in the Nether, about 5% of its area, made entirely of flesh, with blood lakes, eyebulbs, hair and flesh tendons. Nether ores do not generate in it.
 - **New:** Flesh slows walking to 0.6x. Porous Flesh slows walking to 0.45x, halves jump height and slides you down its sides, like a Honey Block.
@@ -645,6 +644,27 @@
 - **New:** Mixing 2 Flesh Tendons, 1 Flesh and 250 mB of blood gives 1 Porous Flesh.
 - **New:** The Millstone, Crushing Wheels and the Crusher turn a Broken Bone into 2 Bone Meal and a Bone Chunk into 1; crushing gives one more at 25%.
 - **New:** The Mechanical Press turns a Bone into a Broken Bone.
+
+## Flesh Slices and Biomancy <!-- icon: flesh_that_hates:flesh -->
+
+- **New:** Flesh That Hates' Flesh and Cooked Flesh are called Flesh Slice and Cooked Flesh Slice.
+- **New:** Flesh Slice gives 4 hunger, 0.1 saturation and an 80% chance of Hunger for 30 seconds; Cooked Flesh Slice gives 4 hunger and 0.1 saturation.
+- **New:** The Cutting Board with a Knife and the Mechanical Saw cut Flesh into 4 Flesh Slices and Porous Flesh into 2.
+- **New:** Biomancy's Flesh Bits are replaced by Flesh Slice in every recipe (same counts), as a Primordial Cradle tribute, and in Volatile Gland, cat gift and Butcher drops and trades. Flesh Bits are hidden.
+- **New:** Biomancy's Sinew is replaced by Elastic Fibers (the Butcher buys Elastic Fibers). Sinew is hidden.
+- **Removed:** Elastic Tendon is hidden from JEI and the creative tabs (replaced by Elastic Fibers and Flesh Tendons).
+- **Changed:** The Murmur drops 3 to 6 Elastic Fibers, plus 1 per Looting level [0 to 2 Elastic Tendons].
+- **Changed:** The Tendon Whip takes 2 Flesh Tendons, 3 Sharp Claws or Dropbear Claws and a stick [2 Elastic Tendons, 3 Dropbear Claws].
+- **New:** Flesh Slice, Living Flesh and Elastic Fibers have flesh-colored textures.
+- **Changed:** The Tendon Whip's tendon is flesh-colored.
+- **New:** In the Decomposer, Beef, Porkchop, Chicken, Mutton, Rabbit, Rotten Flesh, Kangaroo Meat and Moose Ribs give 1 Flesh Slice; a Maggot 0 to 1.
+- **New:** In the Decomposer, Cod, Salmon, Tropical Fish, Raw Catfish and Blobfish give 1 to 2 Bone Fragments; Pufferfish, Spider Eye and Fermented Spider Eye give only Toxin Extract.
+- **New:** In the Decomposer, heads and skulls give Bone Fragments and Exotic Dust, no Flesh Slices; the Wither Skeleton Skull gives Withering Ooze in place of the dust; the Dragon Head 50 of each.
+- **New:** In the Decomposer, glands give their fluid and Elastic Fibers, no Flesh Slices; Flesh Tendons give only Elastic Fibers; teeth and claws give Sharp Fangs or Sharp Claws.
+- **New:** In the Decomposer, Bones give 3 to 6 Bone Fragments and Fish Bones 2 to 4; Slime, Ghast Tear, Blaze Rod, Blaze Powder, Redstone, Shulker Shell, feathers, Frogspawn, Komodo Spit, Centipede Leg and Void Worm Eye give the pack's own amounts.
+- **New:** The Decomposer takes Withered Bone (3 to 6 Bone Fragments, 3 to 5 Withering Ooze), Broken Bone and Bone Chunk (2 to 4 Bone Fragments), and Serrated Shark Tooth and Thrasher Tooth (Sharp Fangs).
+- **New:** The Decomposer turns hides, furs, hawk and cockroach wings, dragon scales, straw, bark and Hemp Fiber into Tough Fibers.
+- **New:** The Decomposer does not take golden foods, cooked and baked foods, cake, cookies, dried kelp, Bone Meal, String, Rabbit's Foot, Lost Tentacle, Raccoon Tail or Sinew.
 
 ## Wise Oak <!-- icon: minecraft:oak_log -->
 

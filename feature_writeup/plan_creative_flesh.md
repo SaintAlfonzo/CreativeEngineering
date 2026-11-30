@@ -1,24 +1,24 @@
 # Creative Flesh: plan (2026-11-29)
 
-<!-- generated:status_index begin open_work sha1=4dbff3d82df6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 14 open TODO rows (Planned 8, Pinned 5, Testing 1), 0 Complete.
+<!-- generated:status_index begin open_work sha1=9b93ae673a99 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 14 open TODO rows (Planned 1, Pinned 5, In Progress 1, Testing 7), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `mod-integration #48` | Planned | S C | Flesh Slice and Cooked Flesh Slice: names, food values, cutting Flesh into 4 and Porous Flesh into 2 on the cutting board and saw |
-| `mod-integration #49` | Planned | S C | With Creative Flesh, the Murmur drops 3 to 6 Elastic Fibers and Elastic Tendon is hidden; the Tendon Whip takes Flesh Tendons and any claw, its tendon loop recolored |
 | `mod-integration #51` | Planned | S C | Despoil renamed Harvesting (enchantment, effect, sickle): Uncommon, no empty-hand roll, chance per part from a table per mob, vanilla mobs drop fangs, claws, marrow, bone fragments and other parts |
-| `mod-integration #52` | Planned | S C | Flesh Bits merged into Flesh Slice (every source and use); raw meats decompose to 1 slice |
-| `mod-integration #53` | Planned | S C | Sinew merged into Elastic Fibers (every source and use); mobs drop 1 to 3 fibers in its place |
-| `mod-integration #54` | Planned | C | Flesh recolors: Flesh Slice, Living Flesh (eye kept) and Elastic Fibers on the Biomes O' Plenty flesh palettes; Bile Gland keeps its color |
-| `mod-integration #55` | Planned | S | Head and skull decomposition: Bone Fragments and Exotic Dust (wither skull Withering Ooze), no Flesh Slices; part of the approved Decomposer yields |
-| `mod-integration #56` | Planned | S C | Approved Decomposer yields: changed, new and removed inputs (teeth and claws to Sharp Fang and Claw, new Tough Fibers inputs, no golden or cooked food); any claw in the Tendon Whip |
 | `biomes #17` | Pinned |  | BOP webs spawn in infested caves |
 | `mob-and-block-tweaks #2` | Pinned |  | Web blocks in biome tweaks |
 | `mod-integration #50` | Pinned | S C | Biomancy engineering integration when Creative Engineering is installed |
 | `mod-integration #57` | Pinned | S | Biomancy flesh blob drops: Harvesting parts, looked at together with Biomancy crafting mechanics |
 | `wild-flowers #1` | Pinned |  | Biomes O' Plenty tweaks: large lily pads, lotus and swamp flowers |
+| `mod-integration #53` | In Progress | SQ-FTH-62, CQ-FTH-56 | Sinew merged into Elastic Fibers (every source and use); mobs drop 1 to 3 fibers in its place |
 | `mod-integration #47` | Testing | SQ-FTH-54, SQ-FTH-55, SQ-FTH-55b, CQ-FTH-55 | Creative Flesh mod: requires Creative Worldgen, Biomes O' Plenty, Flesh That Hates and Biomancy; the Visceral Heap and flesh features turn on only with it |
+| `mod-integration #48` | Testing | SQ-FTH-56, SQ-FTH-57 | Flesh Slice and Cooked Flesh Slice: names, food values, cutting Flesh into 4 and Porous Flesh into 2 on the cutting board and saw |
+| `mod-integration #49` | Testing | SQ-FTH-58, CQ-FTH-56 | With Creative Flesh, the Murmur drops 3 to 6 Elastic Fibers and Elastic Tendon is hidden; the Tendon Whip takes Flesh Tendons and any claw, its tendon loop recolored |
+| `mod-integration #52` | Testing | SQ-FTH-60, SQ-FTH-61, CQ-FTH-56 | Flesh Bits merged into Flesh Slice (every source and use); raw meats decompose to 1 slice |
+| `mod-integration #54` | Testing | CQ-FTH-56 | Flesh recolors: Flesh Slice, Living Flesh (eye kept) and Elastic Fibers on the Biomes O' Plenty flesh palettes; Bile Gland keeps its color |
+| `mod-integration #55` | Testing | SQ-FTH-61, CQ-FTH-56 | Head and skull decomposition: Bone Fragments and Exotic Dust (wither skull Withering Ooze), no Flesh Slices; part of the approved Decomposer yields |
+| `mod-integration #56` | Testing | SQ-FTH-58, SQ-FTH-61, CQ-FTH-56 | Approved Decomposer yields: changed, new and removed inputs (teeth and claws to Sharp Fang and Claw, new Tough Fibers inputs, no golden or cooked food); any claw in the Tendon Whip |
 <!-- generated:status_index end open_work -->
 
 Owner notes of 2026-11-29 (chat, two rounds) turned into a plan. Nothing built; the development plan with its decision
@@ -216,8 +216,9 @@ mods' own models, so shading differs slightly from the game.
 | Elastic Fibers | [recolors/elastic_fibers.png](flesh_that_hates/recolors/elastic_fibers.png) | BOP Porous Flesh, even |
 | Bile Gland | upstream art (R28) | none |
 
-Made with `textureswapper/palette_swap.py`; commands in [texture_sources/sources.csv](texture_sources/sources.csv). When
-Creative Flesh copies them into its assets (under the upstream item ids), those paths get their own rows. Cooked Flesh
+Made with `textureswapper/palette_swap.py`; commands in [texture_sources/sources.csv](texture_sources/sources.csv). Shipped
+in D3 through the owner mods' own packs (creative_flesh.md 7.1), each copy with its own row; the Tendon Whip loop (R60)
+is `recolors/tendon_whip.png`. Cooked Flesh
 Slice keeps its upstream art. Biomancy art is CC BY-NC 4.0: the recolors carry the same license and a "modified" credit.
 
 ## 5. Flesh mob loot (approved)
@@ -421,10 +422,10 @@ names them.
   JEI, no log errors; Murmur drops Elastic Tendon and the Tendon Whip takes it.
 - [ ] **FTH-55 With CF:** boot -> Heap locates; removing FTH or Biomancy stops the load with a missing dependency screen.
 - [ ] **FTH-56 Slicing:** cutting board with a knife and a mechanical saw -> Flesh gives 4 Flesh Slices, Porous Flesh 2.
-- [ ] **FTH-57 Slice food:** eat both -> 4 hunger (Hunger effect about 80 %) and 8 hunger, saturation modifier 0.1; names
+- [ ] **FTH-57 Slice food:** eat both -> 4 hunger (Hunger effect about 80 %) and 4 hunger (R58), saturation modifier 0.1; names
   "Flesh Slice" and "Cooked Flesh Slice".
-- [ ] **FTH-58 Tendon swap:** with CF, 50 Murmurs -> Elastic Fibers, no Elastic Tendon; the whip crafts from Elastic
-  Fibers; JEI hides the tendon.
+- [ ] **FTH-58 Tendon swap:** with CF, 50 Murmurs -> Elastic Fibers, no Elastic Tendon; the whip crafts from Flesh
+  Tendons and any claw (R59); JEI hides the tendon.
 - [ ] **FTH-59 Loot:** kill each mob with and without Looting III and with a Harvesting Sickle -> only section 5 items plus
   Harvesting rolls; no Flesh, Porous Flesh or Entrails block.
 

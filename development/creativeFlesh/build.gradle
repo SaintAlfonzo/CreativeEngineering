@@ -2,6 +2,14 @@
 // Shared Forge setup comes from build-logic/src/main/groovy/ce.forge-mod.gradle; this file adds what is specific to Flesh.
 // Its presence is the switch for the Visceral Heap and the flesh recipes, which live in Creative Worldgen
 // (plan_creative_flesh.md A3): Creative Worldgen checks ModList / Platform.isLoaded('creativeflesh').
+// D3 adds:
+//   - the Flesh server script tree, authored in the pack folder so /reload picks it up without a rebuild, copied into the
+//     jar at the same resource path (Creative Worldgen's pattern):
+//       kubejs/data/creativeflesh/kubejs/    -> data/creativeflesh/kubejs/    (slicing, Tendon Whip, Murmur loot)
+//     Startup scripts live in this project (src/main/resources/kubejs_startup/creativeflesh/), loaded from the jar by
+//     Creative Common's startup loader.
+//   - cfoverlay/<modid>/: files served from another mod's own pack (pack/OverlayPackResources): Biomancy's Decomposer
+//     recipes (tools/gen_cf_decomposer.py) and the recolored textures.
 // Build: ./gradlew :creativeFlesh:build --offline   Install: ./gradlew :creativeFlesh:installToMods
 plugins {
 	id 'ce.forge-mod'
@@ -20,4 +28,30 @@ dependencies {
 	// Biomes O' Plenty and GeckoLib: the pack's jars shared with Creative Common (git-ignored libs/).
 	compileOnly fileTree(dir: rootProject.file('development/creativeCommon/libs'),
 			include: ['BiomesOPlenty-*.jar', 'geckolib-*.jar'])
+}
+
+def scriptTrees = ['data/creativeflesh/kubejs']
+
+tasks.named('processResources', ProcessResources).configure {
+	scriptTrees.each { tree ->
+		from(rootProject.file("kubejs/${tree}")) {
+			into tree
+			exclude '**/*.md'
+		}
+	}
+}
+
+// The scripts in the jar run only through KubeJS; a missing tree means the pack-folder path moved.
+tasks.named('jar', Jar).configure {
+	doLast {
+		def entries = new java.util.zip.ZipFile(archiveFile.get().asFile).withCloseable { z -> z.entries().collect { it.name } }
+		['kubejs_startup/creativeflesh/', 'data/creativeflesh/kubejs/'].each { dir ->
+			if (!entries.any { it.startsWith(dir) && it.endsWith('.js') }) {
+				throw new GradleException("creativeflesh jar has no scripts under ${dir}")
+			}
+		}
+		if (!entries.any { it.startsWith('cfoverlay/biomancy/data/biomancy/recipes/decomposing/') }) {
+			throw new GradleException('creativeflesh jar has no Decomposer recipes; run python3 tools/gen_cf_decomposer.py')
+		}
+	}
 }

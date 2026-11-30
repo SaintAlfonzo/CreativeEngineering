@@ -9,13 +9,20 @@ the biome: [visceral_heap.md](visceral_heap.md). Test prefix `FTH-` (rows `featu
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=6a0221c4f4b6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
+<!-- generated:status_index begin open_work sha1=4db74bc7bbaf -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 9 open TODO rows (In Progress 1, Testing 8), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
+| `mod-integration #53` | In Progress | SQ-FTH-62, CQ-FTH-56 | Sinew merged into Elastic Fibers (every source and use); mobs drop 1 to 3 fibers in its place |
 | `mod-integration #38` | Testing | SQ-FTH-32, SQ-FTH-33, SQ-FTH-34, SQ-FTH-34b, SQ-FTH-38, CQ-FTH-32 | Flesh That Hates P1: leave out every FTH block, the Bulwark, the Spawner, both effects, the potion and the Flesh Detector; no griefing, no /fill, no evolution, no incubator growth; flesh names without SCP; upstream bug fixes |
 | `mod-integration #47` | Testing | SQ-FTH-54, SQ-FTH-55, SQ-FTH-55b, CQ-FTH-55 | Creative Flesh mod: requires Creative Worldgen, Biomes O' Plenty, Flesh That Hates and Biomancy; the Visceral Heap and flesh features turn on only with it |
+| `mod-integration #48` | Testing | SQ-FTH-56, SQ-FTH-57 | Flesh Slice and Cooked Flesh Slice: names, food values, cutting Flesh into 4 and Porous Flesh into 2 on the cutting board and saw |
+| `mod-integration #49` | Testing | SQ-FTH-58, CQ-FTH-56 | With Creative Flesh, the Murmur drops 3 to 6 Elastic Fibers and Elastic Tendon is hidden; the Tendon Whip takes Flesh Tendons and any claw, its tendon loop recolored |
+| `mod-integration #52` | Testing | SQ-FTH-60, SQ-FTH-61, CQ-FTH-56 | Flesh Bits merged into Flesh Slice (every source and use); raw meats decompose to 1 slice |
+| `mod-integration #54` | Testing | CQ-FTH-56 | Flesh recolors: Flesh Slice, Living Flesh (eye kept) and Elastic Fibers on the Biomes O' Plenty flesh palettes; Bile Gland keeps its color |
+| `mod-integration #55` | Testing | SQ-FTH-61, CQ-FTH-56 | Head and skull decomposition: Bone Fragments and Exotic Dust (wither skull Withering Ooze), no Flesh Slices; part of the approved Decomposer yields |
+| `mod-integration #56` | Testing | SQ-FTH-58, SQ-FTH-61, CQ-FTH-56 | Approved Decomposer yields: changed, new and removed inputs (teeth and claws to Sharp Fang and Claw, new Tough Fibers inputs, no golden or cooked food); any claw in the Tendon Whip |
 <!-- generated:status_index end open_work -->
 
 - Requires Creative Common, Creative Compat, Creative Worldgen, Biomes O' Plenty, Architects' Palette, Flesh That Hates
@@ -23,12 +30,14 @@ the biome: [visceral_heap.md](visceral_heap.md). Test prefix `FTH-` (rows `featu
   `mods/`, never nested; both need GeckoLib 3.1.40 (`geckolib3`, already in the pack). Alex's Mobs and Creative
   Engineering stay optional.
 - D1 (2026-11-29): the jar is the switch. It registers nothing of its own; it ships the owner's Living Flesh art
-  (`assets/biomancy/textures/item/loot/living_flesh.png`, CC BY-NC 4.0 modified, `NOTICE-thirdparty-biomancy.txt`).
+  (since D3 in `cfoverlay/biomancy/`, section 7.1; CC BY-NC 4.0 modified, `NOTICE-thirdparty-biomancy.txt`).
 - D2 (2026-11-29, TODO `mod-integration #38`): Flesh That Hates trimmed at runtime (sections 4 to 6): no blocks,
   Bulwark, Spawner, infection, Call of the Hive, potion or detector; no griefing, no incubator growth or packs; the
   pack's names; uniform Flesh Humanoid models. 14 mixins (`creativeflesh.mixins.json`), no FTH code copied.
-- Phases D3 to D7 (items, Harvesting, mobs, conversions, incubators) add their code here
-  (plan section 12).
+- D3 (2026-11-29, TODO `mod-integration #48`, `#49`, `#52` to `#56`): Flesh Slices (values, slicing), the recolors,
+  Flesh Bits and Sinew merged into Flesh Slice and Elastic Fibers, the Tendon Whip and Murmur swap, the approved
+  Decomposer yields (section 7).
+- Phases D4 to D7 (Harvesting, mobs, conversions, incubators) add their code here (plan section 12).
 
 ## 1. The gate (A3)
 
@@ -64,7 +73,8 @@ Worldgen and the third-party jars in its git-ignored `libs/` (Flesh That Hates, 
 ## 3. Licenses
 
 Own code GPL-3.0-only. Flesh That Hates (Academic Free License 3.0) and Biomancy (MIT code, CC BY-NC 4.0 art) are
-dependencies, not copied in (plan section 11). Modified art ships under its source license with a notice.
+dependencies, not copied in (plan section 11). Modified art ships under its source license with a notice (7.1:
+Biomancy CC BY-NC 4.0, Flesh That Hates AFL 3.0, Alex's Mobs LGPL).
 
 ## 4. Flesh That Hates removals (D2)
 
@@ -139,7 +149,7 @@ Flesh That Hates' own mod pack is served through `FthPackResources` (`FthResourc
 - **Tags**: entries naming a left-out id are dropped from each tag file (FTH adds its blocks to `minecraft:logs`,
   `leaves`, `planks`, `fences`, `wooden_fences`, `climbable`, `mineable/*`; one missing entry would drop the whole vanilla
   tag). `flesh_that_hates:flesh_mob` keeps the 12 kept mobs.
-- **Recipes**: only Flesh -> Cooked Flesh (smelting, smoking, campfire); D3 changes the slice recipes.
+- **Recipes**: only Flesh -> Cooked Flesh (smelting, smoking, campfire); slicing is the pack's (7.2).
 - **Biome modifier** hidden: no natural Flesh Pillager spawn anywhere.
 
 Upstream bugs (report 3.6): B1 (malformed campfire and smoker recipes) hidden; B2 (Overworld Pillager spawns, 9999-block
@@ -148,7 +158,83 @@ blocks; B5 (`mods.toml` says 1.0.0) needs nothing, no mixin is version-gated; B6
 
 No pack script names a Flesh That Hates id (checked 2026-11-29), so nothing in KubeJS needed a change.
 
-## 7. Tests
+## 7. Items and Biomancy merges (D3)
+
+Plan: [plan_creative_flesh.md](plan_creative_flesh.md) sections 4, 6 and 8 (R4, R6, R18 to R24, R43 to R54, R58 to R60,
+A9, A10, A14, A15). Everything here is Creative Flesh's, so it is on only while the jar is loaded.
+
+### 7.1 Overlays: files served from another mod's pack
+
+Forge 1.19.2 serves one copy of a shared resource path, the first jar's (agent memory forge-shared-asset-path), so a
+texture or recipe this jar shipped under `assets/biomancy/` or `data/biomancy/` could lose to Biomancy's own copy by
+jar order (the open D1 question). Creative Flesh does not ship such paths. `pack/OverlayPackResources` wraps the owner
+mod's own pack (`ResourcePackLoader.createPackForMod`, the D2 pattern): a file at
+`cfoverlay/<modid>/<assets|data>/<namespace>/<path>` in this jar replaces or adds that resource of the owner's pack.
+`cfoverlay/` sits at the jar root, so no pack sees it directly.
+
+| Owner pack | Wrapper | Overlay files | Also |
+|---|---|---|---|
+| Flesh That Hates | `fth/FthPackResources` (D2, now on the overlay base) | `textures/items/flesh.png` (Flesh Slice recolor, R18, AFL 3.0 modified) | tags, recipes, biome modifier, names (section 6) |
+| Biomancy | `pack/BiomancyPackResources` | `textures/item/loot/living_flesh.png` (R19, R56), `textures/item/component/elastic_fibers.png` (R20), 84 Decomposer recipes (7.4) | every recipe JSON: `biomancy:flesh_bits` -> `flesh_that_hates:flesh`, `biomancy:mob_sinew` -> `biomancy:elastic_fibers` |
+| Alex's Mobs | `OverlayPackResources` | `textures/item/tendon_whip.png` (R60) | none |
+
+Mixin `pack/CfPackLoaderMixin` (Biomancy, Alex's Mobs) beside `fth/FthResourcePackLoaderMixin`. The art is
+`feature_writeup/flesh_that_hates/recolors/` copied in (rows in `texture_sources/sources.csv`); notices
+`NOTICE-thirdparty-biomancy.txt` (CC BY-NC 4.0), `-fleshthathates.txt` (AFL 3.0), `-alexsmobs.txt` (LGPL). Bile Gland
+keeps its art (R28). The Tendon Whip recolor is `palette_swap.py --even` on the BOP Flesh Tendons palette with the claw
+and handle colors kept (`--keep-source`); the active (thrown) texture has no loop and stays upstream.
+
+### 7.2 Flesh Slices (`#48`)
+
+| Item | Values | Recipes |
+|---|---|---|
+| Flesh Slice (`flesh_that_hates:flesh`) | 4 hunger, saturation modifier 0.1, meat, Hunger 30 s at 80 % (A4); food type `raw/meat/sliced` | Flesh -> 4, Porous Flesh -> 2 on the cutting board (knife) and the mechanical saw (R6) |
+| Cooked Flesh Slice (`flesh_that_hates:cooked_flesh`) | 4 hunger, saturation modifier 0.1, meat, no effect (R58); `cooked/meat/sliced` | 1 slice -> 1 in furnace, smoker, campfire (Flesh That Hates' own recipes) |
+
+Values: absolute rows of Creative Delight's food value applier from `kubejs_startup/creativeflesh/flesh_items.js` in this
+jar (the eat procedure was canceled in D2). Food types: `kubejs/generation_scripts/food/food_types.json` and its member
+script `kubejs/data/creativedelight/kubejs/flesh_that_hates/food_types.js` (Creative Delight jar). Slicing:
+`kubejs/data/creativeflesh/kubejs/flesh_slices.js` (NCH `fdCutting`, `createSaw`; ids `creativeflesh:...`). The server
+script tree `kubejs/data/creativeflesh/kubejs/` is copied into the jar (build.gradle, Creative Worldgen's pattern); each
+file says `// requires: creativeflesh`. Item dict keys (Creative Common): `flesh_slice`, `cooked_flesh_slice`,
+`flesh_bits`, `mob_sinew`, `elastic_fibers`, `t_mob_claws` (`#biomancy:claws`).
+
+### 7.3 Merges and the tendon swap (`#49`, `#52`, `#53`)
+
+| Purged | Survivor | Recipes | Code | Hidden |
+|---|---|---|---|---|
+| Flesh Bits | Flesh Slice | every Biomancy recipe (36 Bio-Forge, Malignant Flesh, the 2 Create compactings), same counts | Volatile Gland drop, cat gift, butcher Expert sale (R26: kept, merged item) | JEI, creative tabs, tags |
+| Sinew | Elastic Fibers | its Decomposer recipe removed (A10) | butcher Apprentice purchase | JEI, creative tabs, tags |
+| Elastic Tendon (Alex's Mobs) | Elastic Fibers (Murmur), Flesh Tendons (whip) | Tendon Whip: ` CC` / `TTC` / `ST ` with Flesh Tendons, any claw (`#biomancy:claws`: Sharp Claw, Dropbear Claw) and a stick (R59, R45) | Murmur: 3 to 6 Elastic Fibers, Looting +1 (`L.rewrite` of `alexsmobs:entities/murmur`) | JEI, creative tabs, tags |
+
+- Primordial Cradle: a Flesh Slice is a tribute with Flesh Bits' values (`BiomancyTributesMixin`, A9); Elastic Fibers
+  keep their own. Flesh Slice is not in `#biomancy:raw_meats`.
+- Code hand-outs: `mixin/biomancy/BiomancyVolatileGlandMixin`, `BiomancyCatGiftMixin`, `BiomancyButcherTradesMixin`
+  redirect the `ModItems.FLESH_BITS` / `MOB_SINEW` reads to the survivors (`biomancy/BiomancyMerges`).
+- Hidden: `global.removedItems` (JEI hide, item tags stripped) from `flesh_items.js`; creative tabs and search through
+  `mixin/items/HiddenItemsTabMixin` (`Item.getItemCategory` answers null, `items/HiddenItems`). The items stay
+  registered, so saves keep them; stacks already in a world are not converted.
+- Sinew still drops from Biomancy's Despoil until D4 replaces it with Harvesting (plan 6.2).
+- Whip and Murmur: `kubejs/data/creativeflesh/kubejs/alexsmobs.js` (`// requires: alexsmobs`). Without Creative Flesh
+  all three stay upstream.
+
+### 7.4 Decomposer yields (`#55`, `#56`)
+
+Source of truth [decomposer_yields.csv](flesh_that_hates/decomposer_yields.csv). `tools/gen_cf_decomposer.py`
+(`/cdevgen run cf_decomposer`, `--check`) reads it with Biomancy's own recipes from the jar and writes
+`development/creativeFlesh/src/main/resources/cfoverlay/biomancy/data/biomancy/recipes/decomposing/`:
+
+| Row `change` | Count | File |
+|---|---:|---|
+| changed | 47 | Biomancy's file name, upstream ingredient and conditions, cost, time and results from the row (upstream result order first) |
+| new | 22 | `<namespace>_<path>_decomposing.json`, a `forge:mod_loaded` condition; cost and time from the row, else from the closest upstream recipe (A15, `CLOSEST` in the tool: hides and furs from leather or rabbit hide, wings from phantom membrane, teeth from shark tooth, straw and hemp from sugar cane, bark from bamboo, dragon scales from scute, bones from fish bones) |
+| removed | 15 | Biomancy's file name with a `forge:false` condition |
+| unchanged | 121 | none; the tool fails if a row differs from the jar (Living Flesh's 3 to 6 bits become slices through the recipe swap) |
+
+Heads give Bone Fragments and Exotic Dust (wither skull Withering Ooze), no slices (R46, `#55`). The bark row is the tag
+`immersive_weathering:bark`. A rebuild and restart apply a change.
+
+## 8. Tests
 
 | ID | Check | Row |
 |---|---|---|
@@ -159,3 +245,9 @@ No pack script names a Flesh That Hates id (checked 2026-11-29), so nothing in K
 | FTH-33 | No "SCP", "610" or "Infected" in names, eggs, subtitles; flesh mob death message | SQ-FTH-33, CQ-FTH-32 |
 | FTH-34 | No griefing: Big Incubator spawn, incubator and Snatcher block conversion; no incubator growth | SQ-FTH-34, SQ-FTH-34b |
 | FTH-38 | Flesh Humanoid models 25 % each on both spawn paths | SQ-FTH-38 |
+| FTH-56 | Slicing: Flesh 4, Porous Flesh 2 on the cutting board and saw | SQ-FTH-56 |
+| FTH-57 | Slice food values and cooking | SQ-FTH-57 |
+| FTH-58 | Murmur drops Elastic Fibers; whip from Flesh Tendons and any claw | SQ-FTH-58 |
+| FTH-60 | Flesh Bits merged: recipes, tags, raw meats; Cradle tribute | SQ-FTH-60, CQ-FTH-56 |
+| FTH-61 | Decomposer yields as the table | SQ-FTH-61, CQ-FTH-56 |
+| FTH-62 | Sinew merged, Elastic Tendon hidden; recolors, hidden items in JEI and tabs | SQ-FTH-62, CQ-FTH-56 |

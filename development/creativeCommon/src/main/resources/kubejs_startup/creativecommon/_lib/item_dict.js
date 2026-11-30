@@ -12916,6 +12916,14 @@ i.eyebulb                     = 'biomesoplenty:eyebulb';
 i.blood_bucket                = 'biomesoplenty:blood_bucket';
 i.bone_chunk                  = 'philipsruins:bone_chunk';
 i.broken_bone                 = 'philipsruins:broken_bone';
+
+// ===== Creative Flesh items (plan_creative_flesh.md sections 4 and 6; Flesh That Hates, Biomancy, Alex's Mobs) =====
+i.flesh_slice                 = 'flesh_that_hates:flesh';          // Flesh Slice (FTH's flesh, renamed)
+i.cooked_flesh_slice          = 'flesh_that_hates:cooked_flesh';   // Cooked Flesh Slice
+i.flesh_bits                  = 'biomancy:flesh_bits';             // merged into flesh_slice with Creative Flesh (R21)
+i.mob_sinew                   = 'biomancy:mob_sinew';              // merged into elastic_fibers with Creative Flesh (R23)
+i.elastic_fibers              = 'biomancy:elastic_fibers';
+i.t_mob_claws                 = '#biomancy:claws';                 // any claw (Sharp Claw, Dropbear Claw): Tendon Whip (R45)
 i.steel_floor_grating         = 'engineersdecor:steel_floor_grating';
 i.steel_railing               = 'engineersdecor:steel_railing';
 i.iron_hatch                  = 'engineersdecor:iron_hatch';

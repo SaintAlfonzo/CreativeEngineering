@@ -630,6 +630,13 @@
 			"outputs": [],
 			"warnExit": [1],
 			"apply": "a check (plan_cb_publish.md 3.3): guard every row it lists in the Common, Compat, Calendar, Creative Delight and Creative Brewing scripts"
+		},
+		{
+			"id": "cf_decomposer",
+			"script": "tools/gen_cf_decomposer.py",
+			"groups": ["food"],
+			"outputs": ["development/creativeFlesh/src/main/resources/cfoverlay/biomancy/data/biomancy/recipes/decomposing"],
+			"apply": "a Creative Flesh rebuild, install and restart (Biomancy's Decomposer recipes from feature_writeup/flesh_that_hates/decomposer_yields.csv, creative_flesh.md 7)"
 		}
 	]
 }

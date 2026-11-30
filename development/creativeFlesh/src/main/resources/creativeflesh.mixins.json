@@ -19,7 +19,13 @@
 		"fth.FthMobAngerMixin",
 		"fth.FthMobAttacksMixin",
 		"fth.FthHumanoidSpawnMixin",
-		"fth.FthDeathMessageMixin"
+		"fth.FthDeathMessageMixin",
+		"pack.CfPackLoaderMixin",
+		"biomancy.BiomancyTributesMixin",
+		"biomancy.BiomancyVolatileGlandMixin",
+		"biomancy.BiomancyCatGiftMixin",
+		"biomancy.BiomancyButcherTradesMixin",
+		"items.HiddenItemsTabMixin"
 	],
 	"client": [
 		"fth.client.FthEntityRenderersMixin"

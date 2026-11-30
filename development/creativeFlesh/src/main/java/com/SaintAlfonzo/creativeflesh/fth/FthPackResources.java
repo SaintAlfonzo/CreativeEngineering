@@ -2,6 +2,7 @@
 package com.SaintAlfonzo.creativeflesh.fth;
 
 import com.SaintAlfonzo.creativeflesh.CreativeFlesh;
+import com.SaintAlfonzo.creativeflesh.pack.OverlayPackResources;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -10,21 +11,16 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.forgespi.language.IModFileInfo;
-import net.minecraftforge.forgespi.locating.IModFile;
-import net.minecraftforge.resource.PathPackResources;
 
 import java.io.ByteArrayInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Collection;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Predicate;
 
 /**
  * Flesh That Hates' mod pack as the pack serves it (plan_creative_flesh.md D2). The files stay in FTH's jar under its own
@@ -40,54 +36,36 @@ import java.util.function.Predicate;
  *   <li>{@code lang/en_us.json}: keys of left-out content dropped, then the pack's names laid over it from
  *   {@code assets/creativeflesh/fth/lang/en_us.json} in this jar (FTH plan 3.4: no "SCP", "610" or "Infected"). Served
  *   from FTH's own pack, so no jar order decides it (agent memory forge-shared-asset-path).</li>
+ *   <li>Overlay ({@link OverlayPackResources}, {@code cfoverlay/flesh_that_hates/} in this jar, D3): the recolored Flesh
+ *   Slice texture (R18).</li>
  * </ul>
  */
-public final class FthPackResources extends PathPackResources {
+public final class FthPackResources extends OverlayPackResources {
 
 	private static final Set<String> RECIPES = Set.of("recipes/flesh_cook.json", "recipes/flesh_smelt.json",
 			"recipes/flesh_smoke.json");
 	private static final String LANG = "lang/en_us.json";
 	private static final String[] OVERLAY = {"assets", CreativeFlesh.MOD_ID, "fth", "lang", "en_us.json"};
 
-	private final IModFile file;
-
 	public FthPackResources(IModFileInfo info) {
-		super(info.getFile().getFileName(), info.getFile().getFilePath());
-		this.file = info.getFile();
+		super(info, FthAllowlist.MOD_ID);
 	}
 
-	private static boolean visible(PackType type, String namespace, String path) {
+	@Override
+	protected boolean visible(PackType type, String namespace, String path) {
 		if (type != PackType.SERVER_DATA) return true;
 		if (path.startsWith("recipes/")) return RECIPES.contains(path);
 		return !path.startsWith("forge/biome_modifier/");
 	}
 
 	@Override
-	protected Path resolve(String... paths) {
-		return file.findResource(paths);
-	}
-
-	@Override
-	public boolean hasResource(PackType type, ResourceLocation location) {
-		return visible(type, location.getNamespace(), location.getPath()) && super.hasResource(type, location);
-	}
-
-	@Override
-	public InputStream getResource(PackType type, ResourceLocation location) throws IOException {
+	protected InputStream transform(PackType type, ResourceLocation location, InputStream original) throws IOException {
 		String path = location.getPath();
-		if (!visible(type, location.getNamespace(), path)) throw new FileNotFoundException(location.toString());
-		if (type == PackType.SERVER_DATA && path.startsWith("tags/")) return filteredTag(path, super.getResource(type, location));
+		if (type == PackType.SERVER_DATA && path.startsWith("tags/")) return filteredTag(path, original);
 		if (type == PackType.CLIENT_RESOURCES && FthAllowlist.MOD_ID.equals(location.getNamespace()) && LANG.equals(path)) {
-			return packLang(super.getResource(type, location));
+			return packLang(original);
 		}
-		return super.getResource(type, location);
-	}
-
-	@Override
-	public Collection<ResourceLocation> getResources(PackType type, String namespace, String path, Predicate<ResourceLocation> filter) {
-		return super.getResources(type, namespace, path, filter).stream()
-				.filter(location -> visible(type, location.getNamespace(), location.getPath()))
-				.toList();
+		return original;
 	}
 
 	private static JsonObject read(InputStream original) throws IOException {

@@ -20,6 +20,7 @@ Rules: status (built, deployed, tested, versions) lives in [README.md](../README
 - [Farmer's Structures donor](farmers-structures-donor.md) — ARR 1.0.6 jar read from farmers_upstream/, converted in memory by Creative Common
 - [Repack stale resources](repack-stale-resources.md) — clean-build a CD repack member after deleting overlay files; skip upstream-held paths
 - [ARR mod overrides](arr-mod-overrides-route.md) — Ender's, CfB: new ids via a CD additions member under its namespace; CfB forbids modified copies (code, not kubejs/assets)
+- [Mod pack overlay route](mod-pack-overlay-route.md) — our art/recipe for another mod's path: serve it from that mod's own pack (createPackForMod wrapper, Creative Flesh `cfoverlay/`), never ship the same path (jar order picks one)
 ## Crashes and bugs found (cause only)
 - [Crash triage 2026-09-29](server-crash-triage-0929.md), [2026-10-19](server-crash-triage-1019.md); [wind vane](supplementaries-breezy-wind-vane-crash.md); [D&D drill/saw](dnd-drill-saw-server-crash.md); [RecipeBookType kick](recipe-book-type-desync.md); [ghost blocks](ghost-blocks-null-state-packets.md); [axe tag ghosts](axe-tag-ghost-entries.md)
 - [Client exit hang](client-exit-hang-nvidia-gldebug.md); [Quark sort loss](quark-sort-item-loss.md); [pick-block desync](creative-pick-block-desync.md); [perf fixes](perf-known-issues-fixes.md)
