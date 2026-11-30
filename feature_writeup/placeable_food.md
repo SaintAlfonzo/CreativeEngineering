@@ -91,6 +91,11 @@ Data flow: `/dumpplaceable` -> `kubejs/exported/food/placeable.json` -> `tools/p
 - Removes DD's four placement lines (`item.displaydelight.tooltip.displayable`, `...can_placed_on`,
   `block.displaydelight.food_plate`, `block.displaydelight.small_food_plate`) and Fruits Delight's
   `fruitsdelight.tooltip.place` from every item except line 0, so the Food Plate items keep their names. DD's config is unchanged.
+- Drops Delightful's own "Placeable" line (`delightful.placeable.desc`, added by `PieEvents.onPieTooltip` to every Farmer's
+  Delight `PieBlock` item and every pie Delightful makes placeable). It is added in `ItemTooltipEvent` after KubeJS's
+  handlers, so the script cannot strip it by key: Creative Delight's mixin `mixin/delightful/PieTooltipPlaceableMixin`
+  cancels Delightful's handler while the `placeableTooltips` switch is on (off: Delightful's line stays, like the other
+  mods' lines). Before 2026-11-30 every pie read "Placeable" twice (TODO `placeable-food #5`).
 - Gives two items their first item_dict keys: `i.golden_cake`, `i.enchanted_golden_cake`, plus the tag keys `i.t_placeable*`.
   They sit in the generated "Placeable food" block.
 - **Coaster: only items with a coaster model** (owner, 2026-10-25, [food_families.md](food_families.md) 4.4). Every food of
@@ -138,6 +143,7 @@ Data flow: `/dumpplaceable` -> `kubejs/exported/food/placeable.json` -> `tools/p
 - [kubejs/generation_scripts/food/placeable.json](../kubejs/generation_scripts/food/placeable.json): generated tag lists
 - [kubejs/data/creativedelight/kubejs/creativedelight/placeable_tags.js](../kubejs/data/creativedelight/kubejs/creativedelight/placeable_tags.js) (Creative Delight since 2026-10-27): tags
 - [kubejs/assets/creativedelight/kubejs/_qol/placeable_tooltip.js](../kubejs/assets/creativedelight/kubejs/_qol/placeable_tooltip.js): lines and removals
+- [PieTooltipPlaceableMixin.java](../development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/delightful/PieTooltipPlaceableMixin.java): drops Delightful's pie line
 - [placeable_catalog.md](placeable_catalog.md): generated catalog
 - Tooltip record: [tooltips.md](tooltips.md)
 
@@ -165,8 +171,14 @@ Restart the game (new item_dict keys, new client script). Hover items in JEI or 
   coaster. -> Each shows as its own small 3D model, four to a coaster, and a right click takes them back. A Wood Cup's
   tooltip has "Placeable on a coaster"; a Handcrafted plate has no placeable line and the coaster refuses it. Queue
   SQ-PL-01 (tags), CQ-PL-02.
+- [ ] **PL-11 Pies once (2026-11-30):** hover Apple Pie, Chocolate Pie, Sweet Berry Pie and Pumpkin Pie. -> One
+  "Placeable" line each, right under the name (Delightful's second line is gone). With `[qol] placeableTooltips` off,
+  Delightful's own gray italic "Placeable" shows instead. Queue CQ-PL-03.
 
 ## 8. History
+
+- **2026-11-30:** Delightful's duplicate "Placeable" line on pies dropped (Creative Delight mixin), found by the judge of
+  scratch r1130pub (CQ-TT-07). Test PL-11, queue CQ-PL-03.
 
 - **2026-11-22:** other mods' non-food cups, bowls, tankards, chalices, bottles and the goblet on the coaster (26, own
   block models, `COASTER_TABLEWARE`); review list of other mods' non-food tableware in

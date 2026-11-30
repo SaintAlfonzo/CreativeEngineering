@@ -348,6 +348,7 @@
 ## Pies <!-- icon: hearthandharvest:raspberry_pie -->
 
 - **Changed:** Raspberry, Grape and Rotten Pie items have an adjusted crust.
+- **Fixed:** Pies showed the Placeable tooltip line twice.
 
 ## Smoothies <!-- icon: creativedelight:mixed_berry_smoothie -->
 

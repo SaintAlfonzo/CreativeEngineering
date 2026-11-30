@@ -16,6 +16,7 @@
     "farmersdelight.TomatoPickSoilYieldMixin",
     "neapolitan.StrawberryPickSoilYieldMixin",
     "delightful.SalmonberryPickSoilYieldMixin",
+    "delightful.PieTooltipPlaceableMixin",
     "fruitsdelight.FruitBushPickSoilYieldMixin",
     "nethersdelight.NethersPickSoilYieldMixin",
     "minecraft.SweetBerryPickSoilYieldMixin",

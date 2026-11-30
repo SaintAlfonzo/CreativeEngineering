@@ -32,3 +32,28 @@ look both tags list all three items; the [placeable] counts line has placeable_o
 @pass each sits on the coaster as its own small 3D model (not a flat sprite), four slots; right click takes them back; Wood Cup tooltip says "Placeable on a coaster"; the plate has no placeable line and the coaster refuses it
 @fails flat sprite = coaster file not in the Creative Brewing jar; refused = tag missing; no tooltip line = placeable tooltip reader
 @draft client row: steps written by the next client runner
+
+@@section 2
+@@title CQ-PL Pies show the Placeable line once, 2026-11-30 ([placeable_food.md](../placeable_food.md) 3, 7 PL-11, TODO `placeable-food #5`)
+@@date 2026-11-30
+@@reviewed 2026-11-30
+@@jars creativedelight
+@@sources development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/delightful/PieTooltipPlaceableMixin.java
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/delightful/PieTooltipPlaceableMixin.java development/creativeDelight/src/main/resources/creativedelight.mixins.json kubejs/assets/creativedelight/kubejs/_qol/placeable_tooltip.js
+@@text
+@@text Delightful added its own "Placeable" line to every Farmer's Delight pie after the pack's line, so pies read "Placeable" twice (judge finding, r1130pub CQ-TT-07). Needs the Creative Delight jar of 2026-11-30 or later.
+@@table
+## CQ-PL-03 | Apple Pie, Chocolate Pie and Pumpkin Pie show "Placeable" once
+@group client
+@commands Served client (`qrun.py client`); read the Apple Pie, Chocolate Pie, Sweet Berry Pie and Pumpkin Pie tooltips; `latest.log` has no mixin error for PieTooltipPlaceableMixin
+@pass each has exactly one "Placeable" line, line 1 (no other line above it); Pumpkin Pie also has "Placeable on plate" and "Placeable on a coaster" once each
+@fails Creative Delight jar older than the mixin, or Delightful renamed `PieEvents.onPieTooltip` (mixin not applied: two "Placeable" lines again)
+do {"tooltip_text": "farmersdelight:apple_pie", "reject": "apple_pie [2-9]: Placeable$"}
+expect READ tooltip_text farmersdelight:apple_pie 1: Placeable$
+do {"tooltip_text": "farmersdelight:chocolate_pie", "reject": "chocolate_pie [2-9]: Placeable$"}
+expect READ tooltip_text farmersdelight:chocolate_pie 1: Placeable$
+do {"tooltip_text": "farmersdelight:sweet_berry_cheesecake", "reject": "sweet_berry_cheesecake [2-9]: Placeable$"}
+expect READ tooltip_text farmersdelight:sweet_berry_cheesecake 1: Placeable$
+do {"tooltip_text": "minecraft:pumpkin_pie", "reject": "pumpkin_pie [2-9]: Placeable$"}
+expect READ tooltip_text minecraft:pumpkin_pie 1: Placeable$
+bootreject PieTooltipPlaceableMixin.*(InvalidInjectionException|could not find|failed)
