@@ -68,51 +68,93 @@ look the three entities lines (radius 32 around each pond's surface y): cod in s
 ## SQ-FSD-04
 @group B
 @commands `/place structure` each of `cacaos` (jungle), `fishs_stew`, `ratatouilles`, `squids`, `shepherd_farms`
-@pass All place; chests, item frames and cooking pots hold items; the cacao basement piece attaches; ratatouilles and squids sit below ground; the stew hut fish include salmon and pike / perch
+@pass All place; the containers of each start template are there (donor templates: cacaos 1 chest + 1 cooking pot, fishs_stew 1 pot (no chest), ratatouilles 4 chests + 1 pot, squids 1 pot, shepherd_farms 2 chests + 4 barrels); chests and item frames hold items; the cacao basement piece attaches; ratatouilles and squids sit below ground; the stew hut fish include salmon and pike / perch
 @fails
-@reviewed 2026-11-28
+@reviewed 2026-11-30
 # BF-FIX r1129cmr 2026-11-30: the count boxes were 81x81x57 (over the 262144 cap, error=box over 262144 blocks) -> 61x61x57 centered on each placement
 # r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): the 2026-11-26 run read entities only and no container; each structure now also gets a count of chests, barrels and cooking pots in its box (a container exists), and the contents are read by the look from the first block position the count prints
 @absent farmers_structures:cacaos farmers_structures:fishs_stew farmers_structures:ratatouilles farmers_structures:squids farmers_structures:shepherd_farms (structures the Farmer's Structures donor pack adds at load, registered after the last /dumpall)
-> forceload add 2000 2200 2400 2260
+> forceload add 1984 2192 2415 2271
 sleep 60
+# REWRITE r1129cmrr (2026-11-30, second fault): the 61x61x57 boxes (y 40 to 100) missed the pieces: a jigsaw start sits
+# at the chunk's min corner (2032, 2112, 2192, 2272, 2352 x 2224) at the surface plus the start offset (cacaos -2,
+# fishs_stew -4, ratatouilles -55, squids -40, shepherd_farms -9), rotated, up to 38 x 48 x 30 (cacao item frames
+# were at y 110). Now each structure is counted over x corner-38..corner+37, the whole forceloaded z 2192..2271 (a
+# /place needs every piece chunk loaded) and y -16..155 in four 43-high slices (76 x 80 x 43 = 261440, under the cap);
+# the expected containers per template were read from the donor jar's start templates.
 > place structure farmers_structures:cacaos 2040 70 2230
 waitlog Generated structure "farmers_structures:cacaos" 90
 > cdevtest entities 2040 70 2230 40
-> cdevtest count 2010 40 2202 2070 100 2258 minecraft:chest
-> cdevtest count 2010 40 2202 2070 100 2258 farmersdelight:cooking_pot
+> cdevtest count 1994 -16 2192 2069 26 2271 minecraft:chest
+> cdevtest count 1994 27 2192 2069 69 2271 minecraft:chest
+> cdevtest count 1994 70 2192 2069 112 2271 minecraft:chest
+> cdevtest count 1994 113 2192 2069 155 2271 minecraft:chest
+> cdevtest count 1994 -16 2192 2069 26 2271 farmersdelight:cooking_pot
+> cdevtest count 1994 27 2192 2069 69 2271 farmersdelight:cooking_pot
+> cdevtest count 1994 70 2192 2069 112 2271 farmersdelight:cooking_pot
+> cdevtest count 1994 113 2192 2069 155 2271 farmersdelight:cooking_pot
 > place structure farmers_structures:fishs_stew 2120 70 2230
 waitlog Generated structure "farmers_structures:fishs_stew" 90
 > cdevtest entities 2120 70 2230 40
-> cdevtest count 2090 40 2202 2150 100 2258 minecraft:chest
-> cdevtest count 2090 40 2202 2150 100 2258 farmersdelight:cooking_pot
+> cdevtest count 2074 -16 2192 2149 26 2271 minecraft:chest
+> cdevtest count 2074 27 2192 2149 69 2271 minecraft:chest
+> cdevtest count 2074 70 2192 2149 112 2271 minecraft:chest
+> cdevtest count 2074 113 2192 2149 155 2271 minecraft:chest
+> cdevtest count 2074 -16 2192 2149 26 2271 farmersdelight:cooking_pot
+> cdevtest count 2074 27 2192 2149 69 2271 farmersdelight:cooking_pot
+> cdevtest count 2074 70 2192 2149 112 2271 farmersdelight:cooking_pot
+> cdevtest count 2074 113 2192 2149 155 2271 farmersdelight:cooking_pot
 > place structure farmers_structures:ratatouilles 2200 70 2230
 waitlog Generated structure "farmers_structures:ratatouilles" 90
 > cdevtest entities 2200 70 2230 40
-> cdevtest count 2170 40 2202 2230 100 2258 minecraft:chest
-> cdevtest count 2170 40 2202 2230 100 2258 farmersdelight:cooking_pot
+> cdevtest count 2154 -16 2192 2229 26 2271 minecraft:chest
+> cdevtest count 2154 27 2192 2229 69 2271 minecraft:chest
+> cdevtest count 2154 70 2192 2229 112 2271 minecraft:chest
+> cdevtest count 2154 113 2192 2229 155 2271 minecraft:chest
+> cdevtest count 2154 -16 2192 2229 26 2271 farmersdelight:cooking_pot
+> cdevtest count 2154 27 2192 2229 69 2271 farmersdelight:cooking_pot
+> cdevtest count 2154 70 2192 2229 112 2271 farmersdelight:cooking_pot
+> cdevtest count 2154 113 2192 2229 155 2271 farmersdelight:cooking_pot
 > place structure farmers_structures:squids 2280 70 2230
 waitlog Generated structure "farmers_structures:squids" 90
 > cdevtest entities 2280 70 2230 40
-> cdevtest count 2250 40 2202 2310 100 2258 minecraft:chest
-> cdevtest count 2250 40 2202 2310 100 2258 farmersdelight:cooking_pot
+> cdevtest count 2234 -16 2192 2309 26 2271 minecraft:chest
+> cdevtest count 2234 27 2192 2309 69 2271 minecraft:chest
+> cdevtest count 2234 70 2192 2309 112 2271 minecraft:chest
+> cdevtest count 2234 113 2192 2309 155 2271 minecraft:chest
+> cdevtest count 2234 -16 2192 2309 26 2271 farmersdelight:cooking_pot
+> cdevtest count 2234 27 2192 2309 69 2271 farmersdelight:cooking_pot
+> cdevtest count 2234 70 2192 2309 112 2271 farmersdelight:cooking_pot
+> cdevtest count 2234 113 2192 2309 155 2271 farmersdelight:cooking_pot
 > place structure farmers_structures:shepherd_farms 2360 70 2230
 waitlog Generated structure "farmers_structures:shepherd_farms" 90
 > cdevtest entities 2360 70 2230 40
-> cdevtest count 2330 40 2202 2390 100 2258 minecraft:chest
-> cdevtest count 2330 40 2202 2390 100 2258 farmersdelight:cooking_pot
+> cdevtest count 2314 -16 2192 2389 26 2271 minecraft:chest
+> cdevtest count 2314 27 2192 2389 69 2271 minecraft:chest
+> cdevtest count 2314 70 2192 2389 112 2271 minecraft:chest
+> cdevtest count 2314 113 2192 2389 155 2271 minecraft:chest
+> cdevtest count 2314 -16 2192 2389 26 2271 farmersdelight:cooking_pot
+> cdevtest count 2314 27 2192 2389 69 2271 farmersdelight:cooking_pot
+> cdevtest count 2314 70 2192 2389 112 2271 farmersdelight:cooking_pot
+> cdevtest count 2314 113 2192 2389 155 2271 farmersdelight:cooking_pot
+> cdevtest count 2314 -16 2192 2389 26 2271 minecraft:barrel
+> cdevtest count 2314 27 2192 2389 69 2271 minecraft:barrel
+> cdevtest count 2314 70 2192 2389 112 2271 minecraft:barrel
+> cdevtest count 2314 113 2192 2389 155 2271 minecraft:barrel
 sleep 3
-count \[cdevtest\] verb=count block=minecraft:chest n=[1-9]\d* .* >= 1
+count \[cdevtest\] verb=count block=minecraft:chest n=[1-9]\d* >= 3
+count \[cdevtest\] verb=count block=farmersdelight:cooking_pot n=[1-9]\d* >= 4
+expect \[cdevtest\] verb=count block=minecraft:barrel n=[1-9]
 reject Failed to place structure
 reject Empty or non-existent pool.*farmers_structures
 reject \[cdevtest\] .*done=0
-look all five placed; the count lines show chests and cooking pots in the boxes (cacaos, fishs_stew, shepherd_farms hold chests), the entities lines item frames with items; /data get block on the first chest of a box reads its items; the cacao basement piece attaches; ratatouilles and squids sit below ground; the stew hut fish include salmon and pike / perch
+look all five placed; summed over its four slices each structure has its template containers (cacaos 1 chest + 1 pot, fishs_stew 1 pot, ratatouilles 4 chests + 1 pot, squids 1 pot, shepherd_farms 2 chests + 4 barrels; the count lines run in that order, 8 per structure, 12 for shepherd_farms), the entities lines item frames with items; /data get block on the first chest of a box reads its items; the cacao basement piece attaches; ratatouilles and squids sit below ground; the stew hut fish include salmon and pike / perch
 ## SQ-FSD-05
 @group B
 @commands `/place structure farmers_structures:cooks` 10 times
-@pass 6 to 10 of the 10 placements log "Generated structure" (a house whose start pool name is un-namespaced upstream fails to generate until `largecontent/mod-additions #30` is fixed; r1126q counted 6; then expect 10: tighten to == 10 after the fix); more varied houses than before; rope fences and gates present; azalea flower piles where pink petals were; Vinery cherry leaves; no air holes in walls
+@pass 6 to 10 of the 10 placements log "Generated structure" (a house whose start pool name is un-namespaced upstream fails to generate until `largecontent/mod-additions #30` is fixed; r1126q counted 6; then expect 10: tighten to == 10 after the fix); more varied houses than before; rope fences and gates present; azalea flower piles where pink petals were and Vinery cherry leaves (read on fixed cook_end_1_24, -25, -26 template placements); no air holes in walls
 @fails
-@reviewed 2026-11-28
+@reviewed 2026-11-30
 # r1126q I25 (plan_scratch_fixes_r1126q.md): the 2026-11-26 run waited 90 s for a Generated line after each placement and counted == 10; four placements never log it (cook house pool gap, known), so the waits timed out; the row sleeps 8 s per placement and counts 6 to 10
 @absent farmers_structures:cooks (structures the Farmer's Structures donor pack adds at load, registered after the last /dumpall)
 > forceload add 2000 2385 2800 2445
@@ -162,29 +204,27 @@ reject Failed to place structure
 > cdevtest count 2569 50 2385 2631 110 2445 farmersdelight:rope_fence_gate
 > cdevtest count 2649 50 2385 2711 110 2445 farmersdelight:rope_fence_gate
 > cdevtest count 2729 50 2385 2791 110 2445 farmersdelight:rope_fence_gate
-> cdevtest count 2009 50 2385 2071 110 2445 immersive_weathering:azalea_flower_pile
-> cdevtest count 2089 50 2385 2151 110 2445 immersive_weathering:azalea_flower_pile
-> cdevtest count 2169 50 2385 2231 110 2445 immersive_weathering:azalea_flower_pile
-> cdevtest count 2249 50 2385 2311 110 2445 immersive_weathering:azalea_flower_pile
-> cdevtest count 2329 50 2385 2391 110 2445 immersive_weathering:azalea_flower_pile
-> cdevtest count 2409 50 2385 2471 110 2445 immersive_weathering:azalea_flower_pile
-> cdevtest count 2489 50 2385 2551 110 2445 immersive_weathering:azalea_flower_pile
-> cdevtest count 2569 50 2385 2631 110 2445 immersive_weathering:azalea_flower_pile
-> cdevtest count 2649 50 2385 2711 110 2445 immersive_weathering:azalea_flower_pile
-> cdevtest count 2729 50 2385 2791 110 2445 immersive_weathering:azalea_flower_pile
-> cdevtest count 2009 50 2385 2071 110 2445 vinery:cherry_leaves
-> cdevtest count 2089 50 2385 2151 110 2445 vinery:cherry_leaves
-> cdevtest count 2169 50 2385 2231 110 2445 vinery:cherry_leaves
-> cdevtest count 2249 50 2385 2311 110 2445 vinery:cherry_leaves
-> cdevtest count 2329 50 2385 2391 110 2445 vinery:cherry_leaves
-> cdevtest count 2409 50 2385 2471 110 2445 vinery:cherry_leaves
-> cdevtest count 2489 50 2385 2551 110 2445 vinery:cherry_leaves
-> cdevtest count 2569 50 2385 2631 110 2445 vinery:cherry_leaves
-> cdevtest count 2649 50 2385 2711 110 2445 vinery:cherry_leaves
-> cdevtest count 2729 50 2385 2791 110 2445 vinery:cherry_leaves
+# REWRITE r1129cmrr (2026-11-30, second fault): the pile and cherry leaf counts over the ten random cook houses read
+# n=0 everywhere and could not be judged (only 4 of the 31 cook_end_1 pieces hold pink petals or cherry leaves, and the
+# row cannot tell which pieces placed). Those counts are gone; the translation is read on fixed template placements
+# instead (as SQ-FSD-08), whose box is the template size at the place point (no rotation): cook_end_1_24 (23 pink
+# petals), cook_end_1_26 (12 pink petals, 9 cherry leaves), cook_end_1_25 (8 cherry leaves), from the donor jar.
+> forceload add 2096 2496 2175 2527
+sleep 10
+> place template farmers_structures:cook_houses/cook_end_1_24 2100 100 2500
+> place template farmers_structures:cook_houses/cook_end_1_26 2120 100 2500
+> place template farmers_structures:cook_houses/cook_end_1_25 2140 100 2500
+> cdevtest count 2100 100 2500 2110 107 2510 immersive_weathering:azalea_flower_pile
+> cdevtest count 2120 100 2500 2131 107 2511 immersive_weathering:azalea_flower_pile
+> cdevtest count 2120 100 2500 2131 107 2511 vinery:cherry_leaves
+> cdevtest count 2140 100 2500 2151 107 2510 vinery:cherry_leaves
 sleep 5
 expect \[cdevtest\] verb=count block=farmersdelight:rope_fence n=[1-9]
-look 10 cook houses placed, more varied than before: the count lines show rope fences (and gates when a gate template placed), azalea flower piles where pink petals were, Vinery cherry leaves (n=0 for piles or cherry leaves is a fail only when the placed templates hold them); no air holes in walls (the 4 expansion connectors naming minecraft:cook_*_pool log "Empty or non-existent pool", known upstream gap, TODO largecontent/mod-additions #30)
+count Loaded template ".*cook_end_1_2[456]" == 3
+count \[cdevtest\] verb=count block=immersive_weathering:azalea_flower_pile n=[1-9]\d* == 2
+count \[cdevtest\] verb=count block=vinery:cherry_leaves n=[1-9]\d* == 2
+reject \[cdevtest\] verb=\S+ .*error=
+look 10 cook houses placed, more varied than before: the count lines show rope fences (and gates when a gate template placed); on the fixed templates the pile counts match the pink petals (23, 12) and the Vinery cherry leaves the template leaves (9, 8); no air holes in walls (the 4 expansion connectors naming minecraft:cook_*_pool log "Empty or non-existent pool", known upstream gap, TODO largecontent/mod-additions #30)
 ## SQ-FSD-06
 @group B
 @commands `/locate structure farmers_structures:aquacultures_carp`

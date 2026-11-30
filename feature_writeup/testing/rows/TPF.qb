@@ -114,7 +114,7 @@ expect (?i)no elements matching Passengers
 @commands batch row (MC-214147): skeleton with leather helmet and chestplate inside 2 blocks of powder snow, 30 s
 @pass base: a stray; fix: still a skeleton
 @fails base no stray: a mod changes skeleton freezing; fix stays off
-@reviewed 2026-11-16
+@reviewed 2026-11-30
 @from batches/r1115/p1_a1.qb passed
 @code config/debugify.json#MC-214147 tools/scratch_query/tpf_debugify_cfg.py
 # BF-FIX r1129cmr prescreen: forceload the row's own area (SQ-TPF-00's forceload is not in a run that starts here)
@@ -124,14 +124,21 @@ sleep 3
 > time set night
 > fill 1099 -60 999 1101 -57 1001 minecraft:glass
 > fill 1100 -59 1000 1100 -58 1000 minecraft:powder_snow
-> summon minecraft:skeleton 1100 -59 1000 {PersistenceRequired:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",Count:1b},{id:"minecraft:leather_helmet",Count:1b}]}
+# REWRITE r1129cmrr (2026-11-30, second fault): summoned at the block corner 1100 1000, the skeleton's box (0.6 wide)
+# and its eye box reached into the glass at x 1099 / z 999 and it suffocated (gone within 600 ticks, no conversion).
+# Now centered in the powder snow column (1100.5 1000.5), tagged, and checked alive before and after the warp.
+> summon minecraft:skeleton 1100.5 -59 1000.5 {PersistenceRequired:1b,Tags:["k13"],ArmorItems:[{},{},{id:"minecraft:leather_chestplate",Count:1b},{id:"minecraft:leather_helmet",Count:1b}]}
+> zpth mod k13
 > cdevtest tickwarp 600
 waitlog verb=tickwarp end= 60
 expect verb=tickwarp end=done ticks=600
 > execute positioned 1100 -59 1000 if entity @e[type=stray,distance=..3]
 > execute positioned 1100 -59 1000 if entity @e[type=skeleton,distance=..3]
+> zpth mod k13
+expect \[zpth\] mod k13 minecraft:skeleton .* pos=1100\.500 -59\.000 1000\.500
 expect Test failed
 expect Test passed, count: 1
+reject \[zpth\] mod k13 none found
 
 ## SQ-TPF-14 | MC-72151 a snow golem's snowball does not hurt a wolf (fixed: 8.0 health) or takes 0.5 (bug: 7.5)
 @group A

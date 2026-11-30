@@ -145,7 +145,7 @@ A **pass-through tier** is a block tag `blockrunner:passthrough/<tier>` (filled 
 | `walk` | horizontal speed multiplier while inside | 0.05-1.5 |
 | `fall` | multiplier on downward speed each tick, and on fall distance per block passed | 0.0-1.0 |
 | `growth` | `any`, `half` (own block half grown) or `tall_half` (lower block half grown, section 1.1) | enum |
-| `neighbours` | `none`, `sides` (the 4 side-adjacent cells, same layer) or `faces` (the 6 face-adjacent cells); was `ring` (8) / `cube` (26) until 2026-11-15, an old file is migrated | enum |
+| `neighbours` | `none`, `sides` (the 4 side-adjacent cells, same layer) or `faces` (the 6 face-adjacent cells); was `ring` (8) / `cube` (26) until 2026-11-15; an old file is not migrated (the table rewrite was dropped 2026-11-22, creative_compat.md "Config", PR-CP-17) | enum |
 | `denseFrom` | neighbor count at which the dense values apply (default 3) | 1-6 |
 | `surroundedAt` | count that makes a `surrounded = web` block surrounded, clamped to the shape's max (default 6) | 1-6 |
 | `denseWalk`, `denseFall` | values once dense | as above |
@@ -253,13 +253,13 @@ Create Deco coin stacks, Control Engineering logic cabinet, Copycats layers.
 - Two speeds per block (G7.4): **on top**, its BlockRunner material (snow layers -> `snow` 0.75, leaf piles and bamboo
   leaves -> `leaves` 0.78; BlockRunner reads the block under the feet, so it applies only when standing on the layer),
   and **through**, the height slowdown below.
-- `max` = the block's own highest `layers` value (snow 8, leaf piles 8, bamboo leaves 4). Highest walk-through layer
+- `max` = the block's own highest `layers` value (snow 8, leaf piles 8, bamboo leaves 8: Twigs bamboo leaves 1 to 4 and the full bamboo leaves 5 to 8 share one scale, owner ruling 2026-11-17, `PassGrowth.layersMax`). Highest walk-through layer
   `H`: leaf layers `H = max` (walk-through at every height, never solid); snow `H = max` with `snowFullEnterLayers` on (1 to 8,
   since 2026-11-30; a full layer is entered only from deep snow, 2.1a), else `H = max - 1` (1 to 7).
 - `walk(l) = 1 - (1 - maxSlow) * (l - 1) / (H - 1)` for `2 <= l <= H`; one layer 1.0; `H < 2` never slows. `maxSlow`
   is `snowMaxSlow` (default 0.4) for snow, `leafMaxSlow` (default 0.6) for leaf layers: snow slows harder. Snow: 1.0,
-  0.9, 0.8, 0.7, 0.6, 0.5, 0.4 for 1 to 7. Leaf piles: 1.0 down to 0.6 at 8 (steps of 0.4 / 7). Bamboo leaves: 0.867,
-  0.733, 0.6 at 2 to 4.
+  0.9, 0.8, 0.7, 0.6, 0.5, 0.4 for 1 to 7. Leaf piles and bamboo leaves: 1.0 down to 0.6 at 8 (steps of 0.4 / 7;
+  Twigs bamboo leaves 2 to 4 are 0.943, 0.886, 0.829).
 - Snow collision (`snowWalkThrough`, `surface/SnowLayers`, `mixin/SnowLayerPassMixin`): snow layers 1 to 7 have no
   collision for living entities, so they walk through at the height slowdown. Leather boots and light mobs stand on
   top at the full layer height and the `snow` surface speed; sneaking sinks in. Items, falling blocks, projectiles and
