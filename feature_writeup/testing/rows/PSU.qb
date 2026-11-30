@@ -1574,111 +1574,306 @@ look the 3x3 probe grid: the camp part reads box meta_camps with the camp_meta p
 ## SQ-PSM-05 | spawn boxes: pillager ship, villager ship, witch wagon, swamp hut, Terralith witch hut
 @phase long
 @group B
-@commands `/locate structure unwrecked_ships:ship` until one with pillager sailors, `/cwgspawnbox` on deck, same on a villager-crew ship; `/locate structure eugene:witch_wagon`, `minecraft:swamp_hut`, `terralith:underground/witch_hut`, `/cwgspawnbox` inside each
+@commands `/locate structure unwrecked_ships:ship` from 8 origins far apart (both crews among them), `/forceload add` each located chunk, a `say` marker waited for in the log, then `/cwgspawnbox` swept up the located column (ships y 54 to 84 by 3); `/locate structure eugene:witch_wagon` and `minecraft:swamp_hut` the same way (y 57 to 132 by 3), `terralith:underground/witch_hut` y -55 to 50 by 5
 @pass pillager ship `box unwrecked_pillager_ships` (boat pool); villager ship `no box`; wagon and swamp hut `box witch_huts_full`, Terralith hut `box witch_huts`, pool `[minecraft:witch 1 (1-1)]`
 @fails `requires_piece` ignored (`hasRequired`) or wrong bounding type
 @jars creativecommon
 @from batches/r1102b/s5_B.qb
 @absent unwrecked_ships:ship eugene:witch_wagon minecraft:swamp_hut (structure ids: in kubejs/exported/worldgen/structuregen.json)
-@reviewed 2026-11-28
-# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): the 2026-11-26 run probed one ship (villager crew, no box) and no pillager-crew ship; two more ships are located from 3000,3000 and -3000,-3000 and probed the same way (look: one with a pillager crew shows `box unwrecked_pillager_ships`, a villager one `no box`)
+@reviewed 2026-11-30
+# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): one ship probed (villager crew, no box), no pillager-crew ship
+# BF-FIX r1130pub (row fixer): (1) the ship probes ran at y 300/297: spreadplayers never places on water ("Could not
+# spread 1 entities"), so the armor stand stayed at its summon y; (2) the wagon's stand was not found ("No entity was
+# found"; the server was 11 s behind and the row slept a fixed 8 s); (3) all three ships had villager crews. Now no
+# armor stands: each probe sweeps a fixed y range at the located column (a lone ship's locate is its start chunk's
+# corner, the start piece's origin, so the shell's box holds that column from y 61 up; a part of a meta, as the wagon
+# and hut usually are, is located at its box center, so the full box holds the column), after a `say` marker proves the
+# server thread is past the forceload plus 10 s for the chunk to finish (`cdevtest chunk` logs loaded=). Eight ship
+# locates from origins 5600+ blocks apart (the pirate layout is 1 in 4 ships, plus pillager sailor pieces: 8 ships
+# miss a pillager crew about 1 time in 10); the shell names each ship's crew from its sweep. Waits and the reject are
+# anchored to command replies (a bare 'Could not find' matches boot lines)
 > locate structure unwrecked_ships:ship
-waitlog (The nearest unwrecked_ships:ship is at|Could not find) 900
-capture S5SH The nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {S5SH1-16} {S5SH3-16} {S5SH1+16} {S5SH3+16}
-sleep 8
-> summon minecraft:armor_stand {S5SH1} 300 {S5SH3} {Tags:["s5sh"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5SH1} {S5SH3} 0 1 false @e[tag=s5sh,limit=1]
-sleep 1
-> data get entity @e[tag=s5sh,limit=1] Pos
-capture S5SHY entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5sh]
-> cwgspawnbox {S5SH1} {S5SHY2} {S5SH3}
-> cwgspawnbox {S5SH1} {S5SHY2-3} {S5SH3}
+waitlog (The nearest unwrecked_ships:ship is at|Could not find a structure|unwrecked_ships:ship.*timed out) 900
+capture S5UA The nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {S5UA1} {S5UA3}
+> say s5 psm05 ship A forced
+waitlog \[Server\] s5 psm05 ship A forced 300
+sleep 10
+> cdevtest chunk {S5UA1} {S5UA3}
+> cwgspawnbox {S5UA1} 54 {S5UA3}
+> cwgspawnbox {S5UA1} 57 {S5UA3}
+> cwgspawnbox {S5UA1} 60 {S5UA3}
+> cwgspawnbox {S5UA1} 63 {S5UA3}
+> cwgspawnbox {S5UA1} 66 {S5UA3}
+> cwgspawnbox {S5UA1} 69 {S5UA3}
+> cwgspawnbox {S5UA1} 72 {S5UA3}
+> cwgspawnbox {S5UA1} 75 {S5UA3}
+> cwgspawnbox {S5UA1} 78 {S5UA3}
+> cwgspawnbox {S5UA1} 81 {S5UA3}
+> cwgspawnbox {S5UA1} 84 {S5UA3}
 sleep 2
-> forceload remove {S5SH1-16} {S5SH3-16} {S5SH1+16} {S5SH3+16}
-> execute positioned 3000 70 3000 run locate structure unwrecked_ships:ship
-waitlog (The nearest unwrecked_ships:ship is at|Could not find) 900
-capture S5SI The nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {S5SI1-16} {S5SI3-16} {S5SI1+16} {S5SI3+16}
-sleep 8
-> summon minecraft:armor_stand {S5SI1} 300 {S5SI3} {Tags:["s5si"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5SI1} {S5SI3} 0 1 false @e[tag=s5si,limit=1]
-sleep 1
-> data get entity @e[tag=s5si,limit=1] Pos
-capture S5SIY entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5si]
-> cwgspawnbox {S5SI1} {S5SIY2} {S5SI3}
-> cwgspawnbox {S5SI1} {S5SIY2-3} {S5SI3}
+> forceload remove {S5UA1} {S5UA3}
+> execute positioned 4000 70 4000 run locate structure unwrecked_ships:ship
+waitlog (The nearest unwrecked_ships:ship is at|Could not find a structure|unwrecked_ships:ship.*timed out) 900
+capture S5UB The nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {S5UB1} {S5UB3}
+> say s5 psm05 ship B forced
+waitlog \[Server\] s5 psm05 ship B forced 300
+sleep 10
+> cdevtest chunk {S5UB1} {S5UB3}
+> cwgspawnbox {S5UB1} 54 {S5UB3}
+> cwgspawnbox {S5UB1} 57 {S5UB3}
+> cwgspawnbox {S5UB1} 60 {S5UB3}
+> cwgspawnbox {S5UB1} 63 {S5UB3}
+> cwgspawnbox {S5UB1} 66 {S5UB3}
+> cwgspawnbox {S5UB1} 69 {S5UB3}
+> cwgspawnbox {S5UB1} 72 {S5UB3}
+> cwgspawnbox {S5UB1} 75 {S5UB3}
+> cwgspawnbox {S5UB1} 78 {S5UB3}
+> cwgspawnbox {S5UB1} 81 {S5UB3}
+> cwgspawnbox {S5UB1} 84 {S5UB3}
 sleep 2
-> forceload remove {S5SI1-16} {S5SI3-16} {S5SI1+16} {S5SI3+16}
-> execute positioned -3000 70 -3000 run locate structure unwrecked_ships:ship
-waitlog (The nearest unwrecked_ships:ship is at|Could not find) 900
-capture S5SJ The nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {S5SJ1-16} {S5SJ3-16} {S5SJ1+16} {S5SJ3+16}
-sleep 8
-> summon minecraft:armor_stand {S5SJ1} 300 {S5SJ3} {Tags:["s5sj"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5SJ1} {S5SJ3} 0 1 false @e[tag=s5sj,limit=1]
-sleep 1
-> data get entity @e[tag=s5sj,limit=1] Pos
-capture S5SJY entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5sj]
-> cwgspawnbox {S5SJ1} {S5SJY2} {S5SJ3}
-> cwgspawnbox {S5SJ1} {S5SJY2-3} {S5SJ3}
+> forceload remove {S5UB1} {S5UB3}
+> execute positioned -4000 70 -4000 run locate structure unwrecked_ships:ship
+waitlog (The nearest unwrecked_ships:ship is at|Could not find a structure|unwrecked_ships:ship.*timed out) 900
+capture S5UC The nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {S5UC1} {S5UC3}
+> say s5 psm05 ship C forced
+waitlog \[Server\] s5 psm05 ship C forced 300
+sleep 10
+> cdevtest chunk {S5UC1} {S5UC3}
+> cwgspawnbox {S5UC1} 54 {S5UC3}
+> cwgspawnbox {S5UC1} 57 {S5UC3}
+> cwgspawnbox {S5UC1} 60 {S5UC3}
+> cwgspawnbox {S5UC1} 63 {S5UC3}
+> cwgspawnbox {S5UC1} 66 {S5UC3}
+> cwgspawnbox {S5UC1} 69 {S5UC3}
+> cwgspawnbox {S5UC1} 72 {S5UC3}
+> cwgspawnbox {S5UC1} 75 {S5UC3}
+> cwgspawnbox {S5UC1} 78 {S5UC3}
+> cwgspawnbox {S5UC1} 81 {S5UC3}
+> cwgspawnbox {S5UC1} 84 {S5UC3}
 sleep 2
-> forceload remove {S5SJ1-16} {S5SJ3-16} {S5SJ1+16} {S5SJ3+16}
+> forceload remove {S5UC1} {S5UC3}
+> execute positioned 4000 70 -4000 run locate structure unwrecked_ships:ship
+waitlog (The nearest unwrecked_ships:ship is at|Could not find a structure|unwrecked_ships:ship.*timed out) 900
+capture S5UD The nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {S5UD1} {S5UD3}
+> say s5 psm05 ship D forced
+waitlog \[Server\] s5 psm05 ship D forced 300
+sleep 10
+> cdevtest chunk {S5UD1} {S5UD3}
+> cwgspawnbox {S5UD1} 54 {S5UD3}
+> cwgspawnbox {S5UD1} 57 {S5UD3}
+> cwgspawnbox {S5UD1} 60 {S5UD3}
+> cwgspawnbox {S5UD1} 63 {S5UD3}
+> cwgspawnbox {S5UD1} 66 {S5UD3}
+> cwgspawnbox {S5UD1} 69 {S5UD3}
+> cwgspawnbox {S5UD1} 72 {S5UD3}
+> cwgspawnbox {S5UD1} 75 {S5UD3}
+> cwgspawnbox {S5UD1} 78 {S5UD3}
+> cwgspawnbox {S5UD1} 81 {S5UD3}
+> cwgspawnbox {S5UD1} 84 {S5UD3}
+sleep 2
+> forceload remove {S5UD1} {S5UD3}
+> execute positioned -4000 70 4000 run locate structure unwrecked_ships:ship
+waitlog (The nearest unwrecked_ships:ship is at|Could not find a structure|unwrecked_ships:ship.*timed out) 900
+capture S5UE The nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {S5UE1} {S5UE3}
+> say s5 psm05 ship E forced
+waitlog \[Server\] s5 psm05 ship E forced 300
+sleep 10
+> cdevtest chunk {S5UE1} {S5UE3}
+> cwgspawnbox {S5UE1} 54 {S5UE3}
+> cwgspawnbox {S5UE1} 57 {S5UE3}
+> cwgspawnbox {S5UE1} 60 {S5UE3}
+> cwgspawnbox {S5UE1} 63 {S5UE3}
+> cwgspawnbox {S5UE1} 66 {S5UE3}
+> cwgspawnbox {S5UE1} 69 {S5UE3}
+> cwgspawnbox {S5UE1} 72 {S5UE3}
+> cwgspawnbox {S5UE1} 75 {S5UE3}
+> cwgspawnbox {S5UE1} 78 {S5UE3}
+> cwgspawnbox {S5UE1} 81 {S5UE3}
+> cwgspawnbox {S5UE1} 84 {S5UE3}
+sleep 2
+> forceload remove {S5UE1} {S5UE3}
+> execute positioned 8000 70 0 run locate structure unwrecked_ships:ship
+waitlog (The nearest unwrecked_ships:ship is at|Could not find a structure|unwrecked_ships:ship.*timed out) 900
+capture S5UF The nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {S5UF1} {S5UF3}
+> say s5 psm05 ship F forced
+waitlog \[Server\] s5 psm05 ship F forced 300
+sleep 10
+> cdevtest chunk {S5UF1} {S5UF3}
+> cwgspawnbox {S5UF1} 54 {S5UF3}
+> cwgspawnbox {S5UF1} 57 {S5UF3}
+> cwgspawnbox {S5UF1} 60 {S5UF3}
+> cwgspawnbox {S5UF1} 63 {S5UF3}
+> cwgspawnbox {S5UF1} 66 {S5UF3}
+> cwgspawnbox {S5UF1} 69 {S5UF3}
+> cwgspawnbox {S5UF1} 72 {S5UF3}
+> cwgspawnbox {S5UF1} 75 {S5UF3}
+> cwgspawnbox {S5UF1} 78 {S5UF3}
+> cwgspawnbox {S5UF1} 81 {S5UF3}
+> cwgspawnbox {S5UF1} 84 {S5UF3}
+sleep 2
+> forceload remove {S5UF1} {S5UF3}
+> execute positioned -8000 70 0 run locate structure unwrecked_ships:ship
+waitlog (The nearest unwrecked_ships:ship is at|Could not find a structure|unwrecked_ships:ship.*timed out) 900
+capture S5UG The nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {S5UG1} {S5UG3}
+> say s5 psm05 ship G forced
+waitlog \[Server\] s5 psm05 ship G forced 300
+sleep 10
+> cdevtest chunk {S5UG1} {S5UG3}
+> cwgspawnbox {S5UG1} 54 {S5UG3}
+> cwgspawnbox {S5UG1} 57 {S5UG3}
+> cwgspawnbox {S5UG1} 60 {S5UG3}
+> cwgspawnbox {S5UG1} 63 {S5UG3}
+> cwgspawnbox {S5UG1} 66 {S5UG3}
+> cwgspawnbox {S5UG1} 69 {S5UG3}
+> cwgspawnbox {S5UG1} 72 {S5UG3}
+> cwgspawnbox {S5UG1} 75 {S5UG3}
+> cwgspawnbox {S5UG1} 78 {S5UG3}
+> cwgspawnbox {S5UG1} 81 {S5UG3}
+> cwgspawnbox {S5UG1} 84 {S5UG3}
+sleep 2
+> forceload remove {S5UG1} {S5UG3}
+> execute positioned 0 70 8000 run locate structure unwrecked_ships:ship
+waitlog (The nearest unwrecked_ships:ship is at|Could not find a structure|unwrecked_ships:ship.*timed out) 900
+capture S5UH The nearest unwrecked_ships:ship is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {S5UH1} {S5UH3}
+> say s5 psm05 ship H forced
+waitlog \[Server\] s5 psm05 ship H forced 300
+sleep 10
+> cdevtest chunk {S5UH1} {S5UH3}
+> cwgspawnbox {S5UH1} 54 {S5UH3}
+> cwgspawnbox {S5UH1} 57 {S5UH3}
+> cwgspawnbox {S5UH1} 60 {S5UH3}
+> cwgspawnbox {S5UH1} 63 {S5UH3}
+> cwgspawnbox {S5UH1} 66 {S5UH3}
+> cwgspawnbox {S5UH1} 69 {S5UH3}
+> cwgspawnbox {S5UH1} 72 {S5UH3}
+> cwgspawnbox {S5UH1} 75 {S5UH3}
+> cwgspawnbox {S5UH1} 78 {S5UH3}
+> cwgspawnbox {S5UH1} 81 {S5UH3}
+> cwgspawnbox {S5UH1} 84 {S5UH3}
+sleep 2
+> forceload remove {S5UH1} {S5UH3}
+# each ship by its column: pillager = a probe says box unwrecked_pillager_ships; villager = every probe says no box and
+# references unwrecked_ships:ship; exit 1 unless both crews appear (a run with 8 villager crews is a fault to rerun)
+shell python3 -c 'import sys,re;L=[l for l in open("logs/latest.log",errors="replace") if "creativeworldgen/spawn-boxes/" in l];R=dict((c,[l for l in L if re.search(r"monster at %s -?\d+ %s: " % tuple(c.split(",")),l)]) for c in sys.argv[1:]);V=dict((c,"pillager" if any("box unwrecked_pillager_ships" in l for l in r) else "villager" if r and all("no box" in l and "unwrecked_ships:ship" in l for l in r) else "unprobed") for c,r in R.items());print(" ".join(c+"="+v for c,v in V.items()));sys.exit(0 if set(["pillager","villager"])<=set(V.values()) else 1)' {S5UA1},{S5UA3} {S5UB1},{S5UB3} {S5UC1},{S5UC3} {S5UD1},{S5UD3} {S5UE1},{S5UE3} {S5UF1},{S5UF3} {S5UG1},{S5UG3} {S5UH1},{S5UH3}
 > locate structure eugene:witch_wagon
-waitlog (The nearest eugene:witch_wagon is at|Could not find) 900
-capture S5WW The nearest eugene:witch_wagon is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {S5WW1-16} {S5WW3-16} {S5WW1+16} {S5WW3+16}
-sleep 8
-> summon minecraft:armor_stand {S5WW1} 300 {S5WW3} {Tags:["s5ww"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5WW1} {S5WW3} 0 1 false @e[tag=s5ww,limit=1]
-sleep 1
-> data get entity @e[tag=s5ww,limit=1] Pos
-capture S5WWY entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5ww]
-> cwgspawnbox {S5WW1} {S5WWY2} {S5WW3}
-> cwgspawnbox {S5WW1} {S5WWY2-3} {S5WW3}
+waitlog (The nearest eugene:witch_wagon is at|Could not find a structure|eugene:witch_wagon.*timed out) 900
+capture S5WG The nearest eugene:witch_wagon is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {S5WG1} {S5WG3}
+> say s5 psm05 wagon forced
+waitlog \[Server\] s5 psm05 wagon forced 300
+sleep 10
+> cdevtest chunk {S5WG1} {S5WG3}
+> cwgspawnbox {S5WG1} 57 {S5WG3}
+> cwgspawnbox {S5WG1} 60 {S5WG3}
+> cwgspawnbox {S5WG1} 63 {S5WG3}
+> cwgspawnbox {S5WG1} 66 {S5WG3}
+> cwgspawnbox {S5WG1} 69 {S5WG3}
+> cwgspawnbox {S5WG1} 72 {S5WG3}
+> cwgspawnbox {S5WG1} 75 {S5WG3}
+> cwgspawnbox {S5WG1} 78 {S5WG3}
+> cwgspawnbox {S5WG1} 81 {S5WG3}
+> cwgspawnbox {S5WG1} 84 {S5WG3}
+> cwgspawnbox {S5WG1} 87 {S5WG3}
+> cwgspawnbox {S5WG1} 90 {S5WG3}
+> cwgspawnbox {S5WG1} 93 {S5WG3}
+> cwgspawnbox {S5WG1} 96 {S5WG3}
+> cwgspawnbox {S5WG1} 99 {S5WG3}
+> cwgspawnbox {S5WG1} 102 {S5WG3}
+> cwgspawnbox {S5WG1} 105 {S5WG3}
+> cwgspawnbox {S5WG1} 108 {S5WG3}
+> cwgspawnbox {S5WG1} 111 {S5WG3}
+> cwgspawnbox {S5WG1} 114 {S5WG3}
+> cwgspawnbox {S5WG1} 117 {S5WG3}
+> cwgspawnbox {S5WG1} 120 {S5WG3}
+> cwgspawnbox {S5WG1} 123 {S5WG3}
+> cwgspawnbox {S5WG1} 126 {S5WG3}
+> cwgspawnbox {S5WG1} 129 {S5WG3}
+> cwgspawnbox {S5WG1} 132 {S5WG3}
 sleep 2
-> forceload remove {S5WW1-16} {S5WW3-16} {S5WW1+16} {S5WW3+16}
+> forceload remove {S5WG1} {S5WG3}
 > locate structure minecraft:swamp_hut
-waitlog (The nearest minecraft:swamp_hut is at|Could not find) 900
-capture S5SW The nearest minecraft:swamp_hut is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {S5SW1-16} {S5SW3-16} {S5SW1+16} {S5SW3+16}
-sleep 8
-> summon minecraft:armor_stand {S5SW1} 300 {S5SW3} {Tags:["s5sw"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5SW1} {S5SW3} 0 1 false @e[tag=s5sw,limit=1]
-sleep 1
-> data get entity @e[tag=s5sw,limit=1] Pos
-capture S5SWY entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5sw]
-> cwgspawnbox {S5SW1} {S5SWY2} {S5SW3}
-> cwgspawnbox {S5SW1} {S5SWY2-3} {S5SW3}
+waitlog (The nearest minecraft:swamp_hut is at|Could not find a structure|minecraft:swamp_hut.*timed out) 900
+capture S5HT The nearest minecraft:swamp_hut is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {S5HT1} {S5HT3}
+> say s5 psm05 swamp hut forced
+waitlog \[Server\] s5 psm05 swamp hut forced 300
+sleep 10
+> cdevtest chunk {S5HT1} {S5HT3}
+> cwgspawnbox {S5HT1} 57 {S5HT3}
+> cwgspawnbox {S5HT1} 60 {S5HT3}
+> cwgspawnbox {S5HT1} 63 {S5HT3}
+> cwgspawnbox {S5HT1} 66 {S5HT3}
+> cwgspawnbox {S5HT1} 69 {S5HT3}
+> cwgspawnbox {S5HT1} 72 {S5HT3}
+> cwgspawnbox {S5HT1} 75 {S5HT3}
+> cwgspawnbox {S5HT1} 78 {S5HT3}
+> cwgspawnbox {S5HT1} 81 {S5HT3}
+> cwgspawnbox {S5HT1} 84 {S5HT3}
+> cwgspawnbox {S5HT1} 87 {S5HT3}
+> cwgspawnbox {S5HT1} 90 {S5HT3}
+> cwgspawnbox {S5HT1} 93 {S5HT3}
+> cwgspawnbox {S5HT1} 96 {S5HT3}
+> cwgspawnbox {S5HT1} 99 {S5HT3}
+> cwgspawnbox {S5HT1} 102 {S5HT3}
+> cwgspawnbox {S5HT1} 105 {S5HT3}
+> cwgspawnbox {S5HT1} 108 {S5HT3}
+> cwgspawnbox {S5HT1} 111 {S5HT3}
+> cwgspawnbox {S5HT1} 114 {S5HT3}
+> cwgspawnbox {S5HT1} 117 {S5HT3}
+> cwgspawnbox {S5HT1} 120 {S5HT3}
+> cwgspawnbox {S5HT1} 123 {S5HT3}
+> cwgspawnbox {S5HT1} 126 {S5HT3}
+> cwgspawnbox {S5HT1} 129 {S5HT3}
+> cwgspawnbox {S5HT1} 132 {S5HT3}
 sleep 2
-> forceload remove {S5SW1-16} {S5SW3-16} {S5SW1+16} {S5SW3+16}
+> forceload remove {S5HT1} {S5HT3}
 > locate structure terralith:underground/witch_hut
-waitlog (The nearest terralith:underground/witch_hut is at|Could not find) 900
-capture S5TH The nearest terralith:underground/witch_hut is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {S5TH1-16} {S5TH3-16} {S5TH1+16} {S5TH3+16}
-sleep 8
-> cwgspawnbox {S5TH1} -40 {S5TH3}
-> cwgspawnbox {S5TH1} -30 {S5TH3}
-> cwgspawnbox {S5TH1} -20 {S5TH3}
-> cwgspawnbox {S5TH1} -10 {S5TH3}
-> cwgspawnbox {S5TH1} 0 {S5TH3}
-> cwgspawnbox {S5TH1} 10 {S5TH3}
-> cwgspawnbox {S5TH1} 20 {S5TH3}
-> cwgspawnbox {S5TH1} 30 {S5TH3}
-> cwgspawnbox {S5TH1} 40 {S5TH3}
-> cwgspawnbox {S5TH1} 50 {S5TH3}
-> cwgspawnbox {S5TH1} 60 {S5TH3}
+waitlog (The nearest terralith:underground/witch_hut is at|Could not find a structure|terralith:underground/witch_hut.*timed out) 900
+capture S5TW The nearest terralith:underground/witch_hut is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {S5TW1} {S5TW3}
+> say s5 psm05 terralith hut forced
+waitlog \[Server\] s5 psm05 terralith hut forced 300
+sleep 10
+> cdevtest chunk {S5TW1} {S5TW3}
+> cwgspawnbox {S5TW1} -55 {S5TW3}
+> cwgspawnbox {S5TW1} -50 {S5TW3}
+> cwgspawnbox {S5TW1} -45 {S5TW3}
+> cwgspawnbox {S5TW1} -40 {S5TW3}
+> cwgspawnbox {S5TW1} -35 {S5TW3}
+> cwgspawnbox {S5TW1} -30 {S5TW3}
+> cwgspawnbox {S5TW1} -25 {S5TW3}
+> cwgspawnbox {S5TW1} -20 {S5TW3}
+> cwgspawnbox {S5TW1} -15 {S5TW3}
+> cwgspawnbox {S5TW1} -10 {S5TW3}
+> cwgspawnbox {S5TW1} -5 {S5TW3}
+> cwgspawnbox {S5TW1} 0 {S5TW3}
+> cwgspawnbox {S5TW1} 5 {S5TW3}
+> cwgspawnbox {S5TW1} 10 {S5TW3}
+> cwgspawnbox {S5TW1} 15 {S5TW3}
+> cwgspawnbox {S5TW1} 20 {S5TW3}
+> cwgspawnbox {S5TW1} 25 {S5TW3}
+> cwgspawnbox {S5TW1} 30 {S5TW3}
+> cwgspawnbox {S5TW1} 35 {S5TW3}
+> cwgspawnbox {S5TW1} 40 {S5TW3}
+> cwgspawnbox {S5TW1} 45 {S5TW3}
+> cwgspawnbox {S5TW1} 50 {S5TW3}
 sleep 2
-> forceload remove {S5TH1-16} {S5TH3-16} {S5TH1+16} {S5TH3+16}
-expect \[spawn-boxes\] .*box witch_huts_full .*\[minecraft:witch 1 \(1-1\)\]
-expect \[spawn-boxes\] .*box witch_huts .*\[minecraft:witch 1 \(1-1\)\]
-reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
-look the three ship probes (S5SH, S5SI, S5SJ): box unwrecked_pillager_ships (boat pool) for a pillager-crew ship, no box for a villager-crew one (the row wants one of each: repeat the ship locate from another origin if this one is a villager ship); wagon and swamp hut witch_huts_full; Terralith hut witch_huts at the y it sits
+> forceload remove {S5TW1} {S5TW3}
+count \[spawn-boxes\] monster at -?\d+ -?\d+ -?\d+: box unwrecked_pillager_ships of unwrecked_ships:ship -> \[minecraft:pillager 3 \(1-1\), minecraft:vindicator 1 \(1-1\), minecraft:evoker 1 \(1-1\), minecraft:witch 1 \(1-1\)\] >= 1
+expect \[spawn-boxes\] monster at -?\d+ -?\d+ -?\d+: box witch_huts_full of (eugene:witch_wagon|creativeworldgen:meta/\S+, part eugene:witch_wagon) -> \[minecraft:witch 1 \(1-1\)\]
+expect \[spawn-boxes\] monster at -?\d+ -?\d+ -?\d+: box witch_huts_full of (minecraft:swamp_hut|creativeworldgen:meta/\S+, part minecraft:swamp_hut) -> \[minecraft:witch 1 \(1-1\)\]
+expect \[spawn-boxes\] monster at -?\d+ -?\d+ -?\d+: box witch_huts of (terralith:underground/witch_hut|creativeworldgen:meta/\S+, part terralith:underground/witch_hut) -> \[minecraft:witch 1 \(1-1\)\]
+reject \[spawn-boxes\] monster at .*: box unwrecked_pillager_ships of .* -> (?!\[minecraft:pillager 3 \(1-1\), minecraft:vindicator 1 \(1-1\), minecraft:evoker 1 \(1-1\), minecraft:witch 1 \(1-1\)\])
+reject \[Server thread/INFO\] \[net\.minecraft\.server\.MinecraftServer/\]: (Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|Too many chunks)
+look the shell line names each ship's crew by its located column: at least one `pillager` (its sweep shows `box unwrecked_pillager_ships` with the boat pool) and one `villager` (every probe `no box`, unwrecked_ships:ship referenced); `unprobed` = that locate failed or its chunk did not load (see its `cdevtest chunk` loaded=). The wagon (`eugene:witch_wagon`, lone or a `part` of meta/witch_cart_caravan or witch_coven) and the swamp hut show `box witch_huts_full` at some y of their sweep, the Terralith hut `box witch_huts`; each `cdevtest chunk` line says loaded=true
 
 ## SQ-PSM-06 | struck monument after a restart: 3 elder guardians, rooms, spawn_overrides box
 @group B
