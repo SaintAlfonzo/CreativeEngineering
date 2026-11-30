@@ -60,6 +60,11 @@ bootreject \[(CE|creativecommon) potions\] .* not present
 @pass `//set` or fill works; no WorldEdit mixin error; `full` start is not slower by the WorldEdit state-table stall
 @fails `WorldEditSkipStateIdInitMixin`, `WorldEditBlockStateIdAccessMixin`
 @from batches/r1107cco/b1_full.qb
+# r1130w2 (2026-11-30): no bot existed here (the row before spawns none), so execute at s5pb1 ran nothing and the say never came; spawn it first
+> pbot remove-all
+sleep 2
+> pbot spawn s5pb1 0 70 0 minecraft:overworld creative
+> forceload add 0 0
 > execute at s5pb1 run fill ~ 69 ~ ~4 69 ~4 minecraft:stone
 > execute at s5pb1 run say CCO03 fill done
 expect CCO03 fill done

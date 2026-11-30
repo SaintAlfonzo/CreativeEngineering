@@ -479,6 +479,32 @@ superseded and draft rows left out; cheapest first. Runs until the owner stops i
   #14; the expect accepts any verdict word).
 - 12:16 Main: a standing wave 2 row fixer has SQ-VP-06, SQ-SALT2-06, SQ-ATC-02; the runner keeps fixing simple batch
   faults in-run and sends the rest to main in batches.
+- 12:25 Successor runner took over (previous runner out of context). Judged steps 3, 4, 6 (s02, s03, s05: CBA
+  sections 1 A and B, 17 rows): PASS 17. LOOKs: SQ-CBA-16 68 mixes vs 45 (SQ-CBA-06), SQ-CBA-17 winemaker 34 vs 21
+  (chain boot), SQ-CBA-18 no quark / fruitsdelight / supplementaries in the 48 absent-mods lines. Main: SQ-CBA-14 was
+  a row fault (77f2cb96c, `bootreject Done`), queued in rerun.txt for pass w2r2.
+- 12:26 `w2_clean.py --apply` (s00, s02, s03, s05 `srv/` data), 28 GB free.
+- 12:43 Rerun pass w2r1 done (12:19 to 12:43, 4 steps), r1130w2 resumed at step 7 (CBB). Judged: PASS 5 of 5.
+  SQ-ATC-02, SQ-VTDA-11, SQ-VP-06 PASS by checks; SQ-SALT2-06 LOOK PASS (creativedelight-common.toml
+  `SaltBlockMeltingEnabled = false`); SQ-PSM-05 LOOK PASS (crews 7 villager, 1 pillager at -2832,10240, none unprobed;
+  wagon -307 75 3478 and swamp hut -2013 81 1140 `box witch_huts_full` as parts of meta/witch_cart_caravan and
+  meta/witch_coven; Terralith hut -48 -35 -48 `box witch_huts`; all 10 chunk reads loaded=true).
+- 12:58 Judged steps 7 to 12 (s06 to s11: CBB, CBC section 1, 15 rows): PASS 15. LOOKs: SQ-CBB-05 (kippers n=0,
+  `#forge:raw_fishes` holds `miners_delight:tentacles`), SQ-CBC-02 (9 skipped NCH lines left: pink_lemonade and
+  azalea_tea inputs, vdPickling leather_from_fermenting, 2 ceBaking cake_base, the seq test; `quark` not absent because
+  the chain set has Quark).
+- 13:15 Judged steps 13 to 18 (s12 to s17: CBC, CBO, CBP section 1, 23 rows; judge agent for the LOOKs): PASS 23.
+  Row text note for main: SQ-CBO-10 (CBO.qb, "all true except quark:resilience and restfulness") contradicts its own
+  parenthetical; both potions are registered (doc-only).
+- 12:43 Step 5 (SQ-CBA-14, row fixed in 77f2cb96c) rerun by the resumed drive: PASS (the failed boot is the
+  expected FML dependency stop); dropped from rerun.txt.
+- 13:55 Judged steps 19 to 27 (s18 to s26: CBP, CC, CC12, CCO, CDB, CDFL, CDFW, 59 rows; 2 judge agents): PASS 57,
+  BATCH-FAULT 2. BF-FIX SQ-CCO-03: no bot existed (SQ-CCO-01 spawns none), so `execute at s5pb1 run fill` ran nothing
+  -> the row spawns its own bot and forceloads 0 0 first (CCO.qb); queued. SQ-CBP-07 BATCH-FAULT, not simple: the
+  scratch server copies the already-migrated config/, so the `[swaps] config sections` carry-over never runs (its
+  end-state checks passed); siblings SQ-CAL-09, SQ-CBJ4-02 are @superseded by the 2026-11-18 owner ruling -> main.
+  Stale baselines in row text (SQ-CDB-01 49 merges / 52 recipes, SQ-CDFW-01 338 servings, SQ-CC12-01/-03 say 1.2.0)
+  -> main for a doc pass.
 
 ### 2.2 Resume note (for a successor runner)
 
