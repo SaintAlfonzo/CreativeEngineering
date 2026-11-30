@@ -596,7 +596,7 @@ save and load).
 | FTH-39 | Claims and subs: one main, 2 counted subs, 2 uncounted, capacity 400; a neighbor main takes only free chunks | SQ-FTH-39 |
 | FTH-40 | Persistence: claims, tanks and subs over a restart | SQ-FTH-40 |
 | FTH-41 | Lifeforce: a zombified piglin gives 20, a flesh mob half its cost; a despawn refunds the spawner | SQ-FTH-41 |
-| FTH-42 | Spawning: mobs emerge from flesh in the claim, under the cap, each debits its cost; Herpad summons paid | SQ-FTH-42, SQ-FTH-42b |
+| FTH-42 | Spawning: mobs emerge from flesh in the claim, under the cap, each debits its cost; Herpad summons paid | SQ-FTH-42 |
 | FTH-43 | Buffs: Strength I and Regeneration I at 10 blocks from a small main, nothing at 20 | SQ-FTH-43 |
 | FTH-44 | Promotion: a floating Big Incubator becomes main, claim 5 x 5, the small one its sub | SQ-FTH-44 |
 | FTH-45 | Floating: hovers 1 to 3 blocks up, no gravity, nudge at most 1 block per load, never into blocks | SQ-FTH-45 |
