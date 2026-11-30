@@ -327,7 +327,7 @@ public final class PassThrough {
 		int max = PassGrowth.layersMax(state);
 		if (l < 0 || max <= 0 || l < v.minLayers()) return Double.NaN;
 		boolean open = openLayers(state);
-		return PassRule.layerWalk(l, max, open, open ? v.leafMaxSlow() : v.snowMaxSlow());
+		return PassRule.layerWalk(l, max, open, open ? v.leafMaxSlow() : v.snowMaxSlow(), values.snowFullEnterLayers > 0);
 	}
 
 	/** A leaf layer block (walk-through at every height): {@code #creativecompat:passthrough_layers_open}. */

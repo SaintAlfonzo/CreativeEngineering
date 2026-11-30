@@ -1,5 +1,13 @@
 # Plan: pass-through blocks (walk-through and fall-through speed)
 
+<!-- generated:status_index begin open_work sha1=8dd4a41205fd -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `creative-compat-publish #31` | Testing | SQ-PS15B-28 | Full snow layer (8): walked into only from 4+ layers of snow beside it (wades at 0.40x), stood on from above by anyone (16 px, sneaking does not sink); snow walk values respread over 1 to 8 |
+<!-- generated:status_index end open_work -->
+
 Status: Built, awaiting the bulk scratch run (2026-11-15: phases 0 to 7 done, rework of plan_post_scratch_1115b.md built
 15:42; Creative Compat and Creative Devtools
 1.0.0 built 00:40, not installed; decisions settled 2026-11-14, seven passes). TODO
@@ -246,8 +254,8 @@ Create Deco coin stacks, Control Engineering logic cabinet, Copycats layers.
   leaves -> `leaves` 0.78; BlockRunner reads the block under the feet, so it applies only when standing on the layer),
   and **through**, the height slowdown below.
 - `max` = the block's own highest `layers` value (snow 8, leaf piles 8, bamboo leaves 4). Highest walk-through layer
-  `H`: leaf layers `H = max` (walk-through at every height, never solid); snow `H = max - 1` (1 to 7; a full layer
-  is stood on, below).
+  `H`: leaf layers `H = max` (walk-through at every height, never solid); snow `H = max` with `snowFullEnterLayers` on (1 to 8,
+  since 2026-11-30; a full layer is entered only from deep snow, 2.1a), else `H = max - 1` (1 to 7).
 - `walk(l) = 1 - (1 - maxSlow) * (l - 1) / (H - 1)` for `2 <= l <= H`; one layer 1.0; `H < 2` never slows. `maxSlow`
   is `snowMaxSlow` (default 0.4) for snow, `leafMaxSlow` (default 0.6) for leaf layers: snow slows harder. Snow: 1.0,
   0.9, 0.8, 0.7, 0.6, 0.5, 0.4 for 1 to 7. Leaf piles: 1.0 down to 0.6 at 8 (steps of 0.4 / 7). Bamboo leaves: 0.867,
@@ -264,10 +272,10 @@ Create Deco coin stacks, Control Engineering logic cabinet, Copycats layers.
   are in the snow (`snowMobClimb`). Paths: vanilla plans over the top (1 to 4 layers open, 5 to 7 a step up); a mob
   already sunk plans through (walk-through snow is air to its search, MCA villagers too), and a path that still steps
   up onto walk-through snow is recomputed once the mob sinks (`snowSunkPathing`).
-- Full layer (`snowFullBecomesBlock`, off since 2026-11-25 by [snow_real_magic.md](snow_real_magic.md) R5, confirmed by
-  the owner 2026-11-29): 8 layers stay a full layer with vanilla's collision (stood on, not waded). With the key on,
-  vanilla snow that reaches 8 layers becomes a snow block, on placement and on a random tick for one already in the
-  world; `SnowLayers.fullToBlock` is the seam for other stacking code (G7.5 falling layers).
+- Full layer: see 2.1a. `snowFullBecomesBlock` stays off (since 2026-11-25, [snow_real_magic.md](snow_real_magic.md)
+  R5, kept by the owner 2026-11-29): 8 layers stay a layer. With the key on, vanilla snow that reaches 8 layers becomes
+  a snow block, on placement and on a random tick for one already in the world; `SnowLayers.fullToBlock` is the seam
+  for other stacking code (G7.5 falling layers).
 - WTHIT: `Walk Through: 0.60x (5 of 8 layers)`; a player in leather boots sees the Run Speed line of the snow tier.
 - Jump and fall inside (G4c, G7.13; `surface/LayerMotion`, `mixin/LayerJumpMixin`, synced, format 4): from
   `snowJumpLayers` 6 snow layers the jump power is x `snowJumpFactor` 0.67 (powder snow's 0.63-block hop); from
@@ -310,6 +318,37 @@ Create Deco coin stacks, Control Engineering logic cabinet, Copycats layers.
   drops Twigs bamboo leaves on its free sides (`surface/BambooLeafDrops`, `bambooLeafChance` 0.0005 per random tick and
   side, piles up to `bambooLeafMaxLayers` 4).
 - Values marked assumed: plan_post_scratch_1115.md G10. Rows SQ-PS15B-13 to -22, CQ-PS15B-03.
+
+### 2.1a Full snow layer (owner, 2026-11-30, TODO `creative-compat-publish #31`, queue SQ-PS15B-28)
+
+Rule for a cell of 8 snow layers (`SnowLayers.collision`, full-layer branch), for every mob and player (no leather
+boots or light mob needed):
+
+1. Feet above its top -> solid at full block height (16 px, the outline); you stand on it, sneaking does not sink.
+2. On the ground inside snow of at least `snowFullEnterLayers` (4) layers beside it, feet below that cell's top, or
+   already inside it -> no collision; you wade in at `snowMaxSlow` 0.40x (`SnowLayers.entersFull`, `deepIn`).
+3. Anything else (bare ground, 1 to 3 layers, standing on top of snow, in the air) -> solid. A jump lands on top when
+   it clears the full height: from below `snowJumpLayers` (6) the normal jump does; from 6 or more, the powder snow hop
+   (about 0.63 blocks) does not. The on-ground condition keeps a running jump from deep snow from wading in on its
+   first tick.
+
+Snow walk values are spread over 1 to 8 (`PassRule.layerWalk` with `fullWalks`): 1.0, 0.91, 0.83, 0.74, 0.66, 0.57,
+0.49, 0.40. `snowFullEnterLayers = 0` gives the old rule (8 layers keep vanilla collision, 0.40x at 7). Synced to
+clients (`PassValues` format 5). Paths: a sunk mob plans through 8 layers like 1 to 7; one sunk in 1 to 3 layers that
+then meets the wall climbs onto it (`snowMobClimb`). WTHIT: anyone not deep in snow sees an 8-layer cell from on top.
+
+| # | Item (owner's words) | Class | Ruling | Date | Source |
+|---|---|---|---|---|---|
+| F1 | "allow entering 8 high snow layers without collision" | conflict (R5: 8 layers keep vanilla collision) | walk-through from deep snow (rule 2); R5's collision part replaced, its no-snow-block part kept | 2026-11-30 | AskUserQuestion 2026-11-30 |
+| F2 | slow inside 8 layers | open | respread: equal steps to 0.40x at 8 | 2026-11-30 | AskUserQuestion 2026-11-30 |
+| F3 | "jumping onto top of 8 layers to stand on (if jump is high enough through jump penalty)" | open | any jump from below lands on top when high enough (rule 3) | 2026-11-30 | AskUserQuestion 2026-11-30 |
+| F4 | "when a mob is 4+ layers deep in snow next to a 8 layer snow block" | open | the 4+ condition gates entering, not landing: "only pass through 8 layer block if walking through adjacent 4+ snow layer block" | 2026-11-30 | AskUserQuestion 2026-11-30 (free text) |
+| F5 | staying on top | open | "doesnt sink when sneaking" (rule 1) | 2026-11-30 | AskUserQuestion 2026-11-30 (free text) |
+| F6 | boots and light mobs at 8 | open | "boots or light not required": everyone follows rules 1 to 3 | 2026-11-30 | AskUserQuestion 2026-11-30 |
+| F7 | rules 1 to 3 as written, threshold a config value (default 4) | confirm | yes | 2026-11-30 | AskUserQuestion 2026-11-30 |
+| F8 | height of the top | open | full block, 16 px | 2026-11-30 | AskUserQuestion 2026-11-30 |
+| F9 | "leather boots after sinking into snow should still slow down, like the bug says" | clear | fix TODO `creative-compat-publish #30` (cause not found yet; probe in SQ-PS15B-11) | 2026-11-30 | chat 2026-11-30 |
+| F10 | on-ground condition for entering | agent default, unconfirmed | needed so a jump from 4 to 5 layers lands on top (F3) instead of wading in | 2026-11-30 | agent |
 
 ## 3. Leaf piles and ropes
 

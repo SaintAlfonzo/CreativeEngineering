@@ -645,6 +645,8 @@ public final class CompatConfig {
 			public ForgeConfigSpec.BooleanValue snowWalkThrough;
 			/** {@code [surface.passthrough.layers] snowFullBecomesBlock} (set by the layer tier's table). */
 			public ForgeConfigSpec.BooleanValue snowFullBecomesBlock;
+			/** {@code [surface.passthrough.layers] snowFullEnterLayers} (set by the layer tier's table). */
+			public ForgeConfigSpec.IntValue snowFullEnterLayers;
 			// [surface.passthrough.layers] jump and fall (synced, surface.LayerMotion; plan_post_scratch_1115.md G7.13)
 			public ForgeConfigSpec.IntValue snowJumpLayers;
 			public ForgeConfigSpec.DoubleValue snowJumpFactor;
@@ -774,7 +776,7 @@ public final class CompatConfig {
 						minLayers = b.comment("Piles with fewer layers than this are ignored (one layer never slows).")
 								.defineInRange("minLayers", d.minLayers(), 1, 16);
 						parent.snowWalkThrough = b.comment(
-								"Snow layers 1 to 7 have no collision for mobs and players: they walk through at the",
+								"Snow layers 1 to 7 have no collision for mobs and players (8: snowFullEnterLayers): they walk through at the",
 								"slowdown above. Leather boots and light mobs (snowLightVolume, entity tag",
 								"creativecompat:snow_layer_light) stand on top at the snow surface speed; sneaking sinks in.",
 								"Off: vanilla snow collision.")
@@ -782,6 +784,14 @@ public final class CompatConfig {
 						parent.snowFullBecomesBlock = b.comment(
 								"A snow layer that reaches 8 layers (placed, or found on a random tick) becomes a snow block.")
 								.define("snowFullBecomesBlock", true);
+						parent.snowFullEnterLayers = b.comment(
+								"A full snow layer (8 layers) is walk-through for a mob or player on the ground inside snow of",
+								"at least this many layers beside it (or already inside it), at snowMaxSlow; anyone else stands",
+								"on top of it at full block height, sneaking or not, so a jump from shallower snow lands on it.",
+								"Snow walks through in equal steps from 1 layer down to snowMaxSlow at 8.",
+								"0: a full layer keeps vanilla's collision (walk-through stays 1 to 7, snowMaxSlow at 7).")
+								.defineInRange("snowFullEnterLayers",
+										com.SaintAlfonzo.creativecompat.surface.PassValues.DEFAULT_FULL_ENTER, 0, 8);
 						com.SaintAlfonzo.creativecompat.surface.LayerMotion m =
 								com.SaintAlfonzo.creativecompat.surface.LayerMotion.DEFAULTS;
 						parent.snowJumpLayers = b.comment(

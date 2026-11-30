@@ -238,12 +238,12 @@ final class PassRework1115bTest {
 		for (PassTier t : PassTier.values()) m.put(t, t.defaults());
 		m.put(PassTier.LAYERS, PassTier.LAYERS.defaults().layers(0.3, 0.7));
 		LayerMotion motion = new LayerMotion(5, 0.6, 0.1, 4, 0.85, 0.3);
-		PassValues v = new PassValues(true, 12000, 128, 5, false, true, motion, m);
+		PassValues v = new PassValues(true, 12000, 128, 5, false, true, 6, motion, m);
 		FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
 		v.write(buf);
 		PassValues back = PassValues.read(buf);
-		check("G7.13 sync: format 4 round trip (breakStallTicks, snow switches, snow / leaf max slow, layer motion)",
-				PassValues.FORMAT == 4 && back.equals(v) && back.motion.equals(motion) && back.breakStallTicks == 5 && !back.snowWalkThrough
+		check("G7.13 sync: format 5 round trip (breakStallTicks, snow switches, snowFullEnterLayers, snow / leaf max slow, layer motion)",
+				PassValues.FORMAT == 5 && back.equals(v) && back.snowFullEnterLayers == 6 && back.motion.equals(motion) && back.breakStallTicks == 5 && !back.snowWalkThrough
 						&& back.snowFullBecomesBlock && near(back.tier(PassTier.LAYERS).snowMaxSlow(), 0.3)
 						&& near(back.tier(PassTier.LAYERS).leafMaxSlow(), 0.7) && buf.readableBytes() == 0);
 		FriendlyByteBuf old = new FriendlyByteBuf(Unpooled.buffer());
@@ -323,8 +323,25 @@ final class PassRework1115bTest {
 		boolean ok = true;
 		for (int l = 1; l <= 7; l++) ok &= near(PassRule.layerWalk(l, 8, false, 0.4), snow[l - 1]);
 		check("G7.4: snow 1 to 7 of 8: 1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4", ok);
-		check("G7.4: snow 8 of 8 acts whole (becomes a snow block)", Double.isNaN(PassRule.layerWalk(8, 8, false, 0.4))
+		check("G7.4: snow 8 of 8 acts whole with snowFullEnterLayers 0", Double.isNaN(PassRule.layerWalk(8, 8, false, 0.4))
 				&& PassRule.highestWalkThrough(8, false) == 7);
+		// plan_passthrough.md 2.1a: full snow walks through, equal steps 1.0 at 1 to 0.4 at 8
+		boolean full = PassRule.highestWalkThrough(8, false, true) == 8;
+		for (int l = 2; l <= 8; l++) full &= near(PassRule.layerWalk(l, 8, false, 0.4, true), 1.0 - 0.6 * (l - 1) / 7.0);
+		check("2.1a: snow with snowFullEnterLayers on: H 8, 7 layers 0.486, 8 layers 0.40", full
+				&& near(PassRule.layerWalk(8, 8, false, 0.4, true), 0.4) && near(PassRule.layerWalk(1, 8, false, 0.4, true), 1.0)
+				&& near(PassRule.layerWalk(7, 8, false, 0.4, true), 1.0 - 0.6 * 6 / 7.0));
+		check("2.1a: leaf layers unchanged by fullWalks", near(PassRule.layerWalk(8, 8, true, 0.6, true), 0.6)
+				&& near(PassRule.layerWalk(2, 4, true, 0.6, true), 1.0 - 0.4 / 3.0));
+		// deep in snow beside a full layer: at least snowFullEnterLayers layers and feet below their top
+		check("2.1a: deepEnough: 4 layers, feet on the ground -> deep", SnowLayers.deepEnough(64.0, 64, 4, 4));
+		check("2.1a: deepEnough: 3 layers -> not deep", !SnowLayers.deepEnough(64.0, 64, 3, 4));
+		check("2.1a: deepEnough: 5 layers, feet on top (64.625) -> not deep", !SnowLayers.deepEnough(64.625, 64, 5, 4));
+		check("2.1a: deepEnough: 6 layers, feet at 64.5 (inside) -> deep", SnowLayers.deepEnough(64.5, 64, 6, 4));
+		check("2.1a: deepEnough: 0 = off", !SnowLayers.deepEnough(64.0, 64, 8, 0));
+		check("2.1a: default snowFullEnterLayers 4, defaults() and the config default agree",
+				PassValues.DEFAULT_FULL_ENTER == 4 && PassValues.defaults().snowFullEnterLayers == 4
+						&& PassValues.mismatch().snowFullEnterLayers == 0);
 		// leaf layers (open) H = max, leafMaxSlow 0.6 at full
 		check("G7.4: leaf pile 8 of 8 walk-through at 0.6, 2 of 8 at 1 - 0.4 / 7",
 				near(PassRule.layerWalk(8, 8, true, 0.6), 0.6) && near(PassRule.layerWalk(2, 8, true, 0.6), 1.0 - 0.4 / 7.0)
@@ -342,18 +359,18 @@ final class PassRework1115bTest {
 		World w = new World();
 		PassValues d = PassValues.defaults();
 		PassRule.Cell five = PassThrough.cellAt(w, BlockPos.ZERO, Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 5), d);
-		check("G7.4: 5-layer snow -> walk 0.60, fall 1.0, no density", five != null && near(five.walk(), 0.6)
+		check("2.1a: 5-layer snow -> walk 0.657 (1 - 0.6 x 4/7), fall 1.0, no density", five != null && near(five.walk(), 1.0 - 0.6 * 4 / 7.0)
 				&& near(five.fall(), 1.0) && !five.dense());
 		PassRule.Cell seven = PassThrough.cellAt(w, BlockPos.ZERO, Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 7), d);
-		check("G7.4: 7-layer snow walk-through at 0.40; 8 acts whole; 1 layer below minLayers 2 (no rule)",
-				seven != null && near(seven.walk(), 0.4)
-						&& PassThrough.cellAt(w, BlockPos.ZERO, Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 8), d) == null
+		PassRule.Cell eight = PassThrough.cellAt(w, BlockPos.ZERO, Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 8), d);
+		check("2.1a: 7-layer snow at 0.486, 8-layer at 0.40; 1 layer below minLayers 2 (no rule)",
+				seven != null && near(seven.walk(), 1.0 - 0.6 * 6 / 7.0) && eight != null && near(eight.walk(), 0.4)
 						&& PassThrough.cellAt(w, BlockPos.ZERO, Blocks.SNOW.defaultBlockState(), d) == null);
 		check("G7.4: layers(state) = {5, 8}", java.util.Arrays.equals(PassThrough.layers(
 				Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 5)), new int[]{5, 8}));
 		List<String> t = PassThroughFormat.lines(five, PassTier.LAYERS.defaults(), 1.0, true, 5, 8).stream()
 				.map(l -> PassThroughFormat.english(l, false, null, null)).toList();
-		check("G7.4: WTHIT line 'Walk Through: 0.60x (5 of 8 layers)' " + t, t.equals(List.of("Walk Through: 0.60× (5 of 8 layers)")));
+		check("2.1a: WTHIT line 'Walk Through: 0.66x (5 of 8 layers)' " + t, t.equals(List.of("Walk Through: 0.66× (5 of 8 layers)")));
 
 		// snow walk-through and the full layer -> snow block (SnowLayers)
 		Map<PassTier, PassTier.Values> m = new EnumMap<>(PassTier.class);
@@ -361,9 +378,12 @@ final class PassRework1115bTest {
 		PassValues off = new PassValues(true, 12000, 128, 3, false, false, m);
 		BlockState s7 = Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 7);
 		BlockState s8 = Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 8);
-		check("G7.4: snow 1 to 7 walk-through, 8 not; switch off or system off: none",
+		PassValues r5 = new PassValues(true, 12000, 128, 3, true, false, 0, LayerMotion.DEFAULTS, m);
+		check("2.1a: snow 1 to 8 walk-through (8 by snowFullEnterLayers 4); 0: 8 not; switch off or system off: none",
 				SnowLayers.walkThrough(s7, d) && SnowLayers.walkThrough(Blocks.SNOW.defaultBlockState(), d)
-						&& !SnowLayers.walkThrough(s8, d) && !SnowLayers.walkThrough(s7, off)
+						&& SnowLayers.walkThrough(s8, d) && SnowLayers.walkThrough(s7, r5) && !SnowLayers.walkThrough(s8, r5)
+						&& near(PassThrough.layerWalk(s7, PassTier.LAYERS.defaults(), r5), 0.4)
+						&& !SnowLayers.walkThrough(s7, off)
 						&& !SnowLayers.walkThrough(s7, PassValues.mismatch()));
 		PassThrough.seedTier(Blocks.SNOW, null);
 		check("G7.4: a snow layer outside the layer tier keeps vanilla collision", !SnowLayers.walkThrough(s7, d));

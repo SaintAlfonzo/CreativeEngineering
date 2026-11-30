@@ -482,7 +482,8 @@
 - **Changed:** In a cobweb with webs on all 6 sides, falling stops; jump climbs slowly, sneak sinks slowly.
 - **Changed:** Taiga grape bushes, salmonberry bushes and cranberry bushes slow walking like sweet berry bushes [no slowdown].
 - **Changed:** Sweet berry bushes and the other berry bushes no longer cancel fall damage [sweet berry bushes did].
-- **Changed:** Snow layers up to 7 have no collision: you walk through them, 0.90x at 2 layers down to 0.40x at 7 [you stood on them, 0.75x from 3 layers].
+- **Changed:** Snow layers have no collision: you walk through them, 0.91x at 2 layers down to 0.40x at 8 [you stood on them, 0.75x from 3 layers].
+- **Changed:** A full snow layer (8 layers) is entered only from 4 or more layers of snow beside it; from anywhere else it is a block-high step you jump onto and stand on, sneaking or not.
 - **Changed:** Leather boots stand on top of snow layers at the snow walking speed; sneak to sink in [snow layers were solid for everyone].
 - **Changed:** Small mobs (rabbits, foxes, chickens, cats, spiders, birds, most baby animals) stand on top of snow layers; bigger mobs sink in and climb out when they walk into a block.
 - **Changed:** Mobs path over the top of snow layers, or through them once sunk in.

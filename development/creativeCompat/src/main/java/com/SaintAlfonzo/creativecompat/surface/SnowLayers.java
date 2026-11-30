@@ -15,6 +15,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -37,7 +39,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *       mob ({@link #light}, G11) above the layer's top and not sneaking stands on it instead, on the full layer height (the outline), at BlockRunner's snow surface speed:
  *       the "on top" speed. Sneaking sinks in, like powder snow. Items, falling blocks, projectiles and any
  *       context without an entity (pathfinding, placement checks) keep vanilla's collision.</li>
- *   <li><b>Full layer to snow block</b> ({@code snowFullBecomesBlock}): vanilla snow that reaches 8 layers becomes a
+ *   <li><b>Full layer</b> ({@code snowFullEnterLayers}, plan_passthrough.md 2.1a): 8 layers are stood on from above by
+ *       anyone (sneaking does not sink), and walked into only from the ground inside snow of at least that many layers
+ *       beside it ({@link #entersFull}); inside, it wades at {@code snowMaxSlow}. A jump from the snow lands on top
+ *       when it clears the full height (from {@code snowJumpLayers} up, the powder snow hop does not).</li>
+ *   <li><b>Full layer to snow block</b> ({@code snowFullBecomesBlock}, off in the pack, snow_real_magic.md R5): vanilla snow that reaches 8 layers becomes a
  *       snow block, on placement ({@code getStateForPlacement}) and on a random tick for one already in the world.
  *       {@link #fullToBlock} is the shared seam for any other code that stacks snow (falling layers merging).</li>
  *   <li><b>Mobs</b> (G11): light mobs stand on top, others sink in. A sunk mob climbs out when it walks
@@ -50,7 +56,7 @@ public final class SnowLayers {
 
 	private SnowLayers() {}
 
-	/** Vanilla snow's most layers; a full layer is not walk-through. */
+	/** Vanilla snow's most layers; a full layer is walk-through only from deep snow ({@code snowFullEnterLayers}). */
 	public static final int FULL = 8;
 
 	/**
@@ -62,11 +68,59 @@ public final class SnowLayers {
 		if (!(ctx instanceof EntityCollisionContext ec)) return null;
 		Entity e = ec.getEntity();
 		if (e == null && openForPath(state)) return Shapes.empty(); // a sunk mob's path search (floor heights)
-		if (!(e instanceof LivingEntity)) return null;
-		if (!walkThrough(state, PassValues.of(e.level.isClientSide))) return null;
+		if (!(e instanceof LivingEntity le)) return null;
+		PassValues values = PassValues.of(e.level.isClientSide);
+		if (!walkThrough(state, values)) return null;
 		VoxelShape top = state.getShape(level, pos);
+		if (state.getValue(SnowLayerBlock.LAYERS) >= FULL) {
+			// full layer (plan_passthrough.md 2.1a): stood on from above by anyone, sneaking or not; entered only from deep snow
+			if (ctx.isAbove(top, pos, false)) return top;
+			return entersFull(le, pos, values) ? Shapes.empty() : top;
+		}
 		if (standsOn(e) && ctx.isAbove(top, pos, false) && !ctx.isDescending()) return top;
 		return Shapes.empty();
+	}
+
+	/**
+	 * A full snow layer at {@code pos} is open to {@code e} (plan_passthrough.md 2.1a): its box already
+	 * reaches into the cell, or it is on the ground and deep in snow beside it ({@link #deepIn}). A mob in the air (a
+	 * jump from the snow) does not enter: it lands on top when the jump clears the full height, else falls back.
+	 */
+	static boolean entersFull(LivingEntity e, BlockPos pos, PassValues values) {
+		if (values.snowFullEnterLayers <= 0) return false;
+		AABB box = e.getBoundingBox().deflate(INSIDE_EPS);
+		if (box.intersects(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1)) return true;
+		return e.isOnGround() && deepIn(e, values);
+	}
+
+	/** Box shrink for "already inside a cell": touching faces do not count. */
+	static final double INSIDE_EPS = 1.0E-4;
+
+	/**
+	 * The entity's feet are below the top of a walk-through snow layer of at least {@code snowFullEnterLayers} layers,
+	 * in any cell its box covers at feet height.
+	 */
+	public static boolean deepIn(LivingEntity e, PassValues values) {
+		int need = values.snowFullEnterLayers;
+		if (need <= 0) return false;
+		AABB box = e.getBoundingBox().deflate(INSIDE_EPS, 0.0, INSIDE_EPS);
+		double feet = box.minY;
+		int y = Mth.floor(feet + INSIDE_EPS);
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		for (int x = Mth.floor(box.minX); x <= Mth.floor(box.maxX); x++) {
+			for (int z = Mth.floor(box.minZ); z <= Mth.floor(box.maxZ); z++) {
+				BlockState s = e.level.getBlockState(p.set(x, y, z));
+				if (!(s.getBlock() instanceof SnowLayerBlock) || !walkThrough(s, values)) continue;
+				int layers = s.getValue(SnowLayerBlock.LAYERS);
+				if (layers >= need && deepEnough(feet, y, layers, need)) return true;
+			}
+		}
+		return false;
+	}
+
+	/** Pure rule of {@link #deepIn} for one cell (headless tests): enough layers and the feet below their top. */
+	public static boolean deepEnough(double feet, int blockY, int layers, int need) {
+		return need > 0 && layers >= need && below(feet, blockY, layers);
 	}
 
 	/**
@@ -76,7 +130,7 @@ public final class SnowLayers {
 	public static boolean walkThrough(BlockState state, PassValues values) {
 		if (!values.enabled || !values.snowWalkThrough) return false;
 		if (!(state.getBlock() instanceof SnowLayerBlock) || PassThrough.tierOf(state) != PassTier.LAYERS) return false;
-		return state.getValue(SnowLayerBlock.LAYERS) < FULL;
+		return state.getValue(SnowLayerBlock.LAYERS) < FULL || values.snowFullEnterLayers > 0;
 	}
 
 	/**
@@ -197,7 +251,12 @@ public final class SnowLayers {
 	 * it is walk-through, the player can stand on it and is not sneaking.
 	 */
 	public static boolean viewedFromTop(BlockState state, Entity viewer, PassValues values) {
-		return walkThrough(state, values) && standsOn(viewer) && !viewer.isDescending();
+		if (!walkThrough(state, values)) return false;
+		if (state.getValue(SnowLayerBlock.LAYERS) >= FULL) {
+			// a full layer is stood on by anyone not already deep in the snow
+			return !(viewer instanceof LivingEntity le && deepIn(le, values));
+		}
+		return standsOn(viewer) && !viewer.isDescending();
 	}
 
 	/**

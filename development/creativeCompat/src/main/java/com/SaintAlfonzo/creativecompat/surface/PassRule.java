@@ -49,10 +49,15 @@ public final class PassRule {
 	/**
 	 * Highest walk-through layer H of a block whose layers run up to {@code max} (plan_post_scratch_1115.md G7.4):
 	 * leaf layers ({@code open}) walk through at every height, H = max; snow and any other layer block up to one layer
-	 * below full, H = max - 1 (a full snow layer becomes a snow block, {@link SnowLayers}).
+	 * below full, H = max - 1 (a full snow layer acts whole), or H = max with {@code snowFullEnterLayers} on ({@link SnowLayers}).
 	 */
 	public static int highestWalkThrough(int max, boolean open) {
-		return open ? max : max - 1;
+		return highestWalkThrough(max, open, false);
+	}
+
+	/** As above; {@code fullWalks}: snow walks through at full height too (snowFullEnterLayers, plan_passthrough.md 2.1a), H = max. */
+	public static int highestWalkThrough(int max, boolean open, boolean fullWalks) {
+		return open || fullWalks ? max : max - 1;
 	}
 
 	/**
@@ -62,7 +67,12 @@ public final class PassRule {
 	 * {@code maxSlow} is the tier's {@code snowMaxSlow} or, for leaf layers, {@code leafMaxSlow}.
 	 */
 	public static double layerWalk(int layers, int max, boolean open, double maxSlow) {
-		int h = highestWalkThrough(max, open);
+		return layerWalk(layers, max, open, maxSlow, false);
+	}
+
+	/** {@link #layerWalk(int, int, boolean, double)} with {@code fullWalks} ({@link #highestWalkThrough(int, boolean, boolean)}). */
+	public static double layerWalk(int layers, int max, boolean open, double maxSlow, boolean fullWalks) {
+		int h = highestWalkThrough(max, open, fullWalks);
 		if (h < 2 || layers > h) return Double.NaN;
 		if (layers < 2) return 1.0;
 		return 1.0 - (1.0 - maxSlow) * (layers - 1) / (double) (h - 1);
