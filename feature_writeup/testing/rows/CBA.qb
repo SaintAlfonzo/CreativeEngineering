@@ -244,10 +244,14 @@ bootreject Done \(
 ## SQ-CBA-14 | missing hard dependencies reported by FML
 @group A (chain)
 @commands own step (`@modset ... -GLOB`, was `DROP="kubejsdelight-*.jar SereneSeasons-*.jar morejs-forge-*.jar" port_chain.sh server OUT cba14 A chain`; boot
-@pass `bootexpect Missing or unsupported mandatory dependencies`; the list names `kubejsdelight` (for `creativedelight`), `sereneseasons` (for `creativecalendar`) and `morejs` (for `creativebrewing`); no `creativebrewing` / `creativedelight` / `creativecalendar` stack frame before that list
+@pass The server stops at FML's dependency check (no `Done (`): `bootexpect Missing or unsupported mandatory dependencies`; the list names `kubejsdelight` (for `creativedelight`), `sereneseasons` (for `creativecalendar`) and `morejs` (for `creativebrewing`); no `creativebrewing` / `creativedelight` / `creativecalendar` stack frame before that list
 @fails a jar's `mods.toml` lacks the dependency (the mod then crashes in its own code instead)
 @from batches/r1106cba/b5.qb passed
+@reviewed 2026-11-30
 @modset port_chain chain +creativedevtools-*.jar -kubejsdelight-*.jar -SereneSeasons-*.jar -morejs-forge-*.jar
+# r1130w2 (2026-11-30): the boot is meant to stop at FML's dependency check; without `bootreject Done` the drive
+# waited for Done for 600 s and never ran the row (qdrive expects_failed_boot)
+bootreject Done \(
 bootexpect Missing or unsupported mandatory dependencies
 bootexpect kubejsdelight
 bootexpect sereneseasons
