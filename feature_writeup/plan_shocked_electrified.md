@@ -73,16 +73,18 @@ Class per the intake skill: clear / open / conflict / premise.
 | R29 | "advanced mode will require voltage to be applied to the blocks, different calculations for damage based on conductivity, and block below entity touching side/bottom matter" | clear | Advanced: real voltage needed; damage from conductivity; the block under the entity (grounding) changes side and bottom shocks. Numbers from the S7 physics review | 2026-11-29 | chat 2026-11-29 |
 | R30 | "make a note to add electrified blocks" | clear | Electrified blocks (S3 to S6) are planned as notes and rows; the Shocked rework (S1, S2) comes first | 2026-11-29 | chat 2026-11-29 |
 
-### Agent defaults, unconfirmed
+### Rulings from the defaults round (AskUserQuestion 2026-11-29)
 
-| # | Default | Reason |
+| # | Item | Ruling |
 |---|---|---|
-| A1 | Zoom: FOV x 0.9 / 0.8 / 0.7 at I / II / III, in client config (visual only) | owner gave no amounts |
-| A2 | Lightning gives Shocked III for 5 s; revolver electro hit gives II for 3 s; IE wire contact gives the wire's tier for 2 s | owner gave no durations; levels follow R5 |
-| A3 | Push strength and damage per level in server config (start: I 2, II 4, III 6 damage; push 0.4 / 0.7 / 1.0) | balance pass later |
-| A4 | Blocked input enforced on both sides: client ignores the keys and mouse look, server drops movement, slot-click and use packets | a client-only block is easy to bypass |
-| A5 | Stone -> cobblestone counts as "not a block break" because the block stays in place (it is a state change, like stripping) | owner listed it as allowed |
-| A6 | Lane and pylon state is saved per chunk (SavedData), rebuilt on load; no ticking block entities on lane blocks | lanes can be long; R24 is about cost |
+| R31 (A1) | FOV zoom | x0.85 / 0.70 / 0.55 at I / II / III, client config, visual only |
+| R32 (A2) | Shocked duration | Lightning III for 5 s; revolver electro hit II for 3 s; IE and Power Grid wire contact at the wire's tier for 2 s |
+| R33 (A3) | Touch damage | Matches wire damage: the IE shocking-wire values per tier (LV 0.5, MV 1.0, HV 1.5, `0.5 * (1 + ordinal)`), server config. Push per level stays an agent default: 0.4 / 0.7 / 1.0, unconfirmed |
+| R34 (A4) | Enforcement | Client ignores keys and mouse look; server drops movement, slot-click and use packets |
+| R35 (A5) | Allowed random actions | Any interaction that changes a block in place or crafts without breaking or placing a block through the item: stripping, pathing, stone -> cobblestone, buttons, and also Immersive Weathering conversions (moss, sand, snow, and the like) and other in-place conversion or crafting interactions. The filter is "no block breaks, no block placements"; the exact allow-list is built from a dump of such interactions in S2b |
+| R36 (A6) | Storage | Lane and pylon state saved per chunk (SavedData), rebuilt on load, no ticking blocks on lanes |
+
+Agent default still unconfirmed: push per level (R33).
 
 ## 3. Development plan
 
@@ -102,11 +104,11 @@ Each phase gets its feature writeup, test list, queue rows and changelog bullets
 
 ## 4. Open items still waiting on the owner
 
-- S4: Faraday gloves texture source (copied art or palette_swap on an IE Faraday piece with your palette).
-- S5: insulated set source textures and rubber palette.
-- S6: pylon art pick from the preview sheet [todo/pylon_art_sheet.png](todo/pylon_art_sheet.png) (21 numbered candidates, copied art; untracked, delete after the pick).
+- S4: Faraday Gloves texture: pick from [glove_rubber_sheet.png](todo/glove_rubber_sheet.png) (Alex's Mobs falconry glove 7 is the only glove art in the pack; IE Faraday armor 9 to 12 as a palette base) and give the palette (untracked sheets, delete after the pick).
+- S5: insulated set source textures and rubber palette: sources on [metal_set_sheet.png](todo/metal_set_sheet.png) (Create Deco, Create, Dustrial Decor, IE sheetmetal) and rubber on glove_rubber_sheet.png (cells 1 to 6).
+- S6: pylon art pick from the preview sheet [todo/pylon_art_sheet.png](todo/pylon_art_sheet.png) (64 numbered candidates from IE, Create, Create Deco, Architect's Palette, Dustrial and Design Decor, Engineer's Decor, Twigs, Immersive Posts, Quark, AE2, others; untracked, delete after the pick).
 - S7: physics review rulings.
-- A1 to A6 above until confirmed.
+- Push strength per level (R33, default 0.4 / 0.7 / 1.0).
 
 ## 5. TODO rows
 
@@ -114,4 +116,5 @@ S1 `effects #29`, S2 `effects #30`, S2b `effects #31`, S3 `electrified-blocks #1
 
 ## 6. History
 
-- 2026-11-29: written from the owner's chat notes and three AskUserQuestion rounds (R1 to R30, A1 to A6).
+- 2026-11-29: written from the owner's chat notes and three AskUserQuestion rounds (R1 to R30, R31 to R36).
+- 2026-11-29: defaults round answered (R31 to R36); art sheets for pylons, gloves, rubber and metal sets made.
