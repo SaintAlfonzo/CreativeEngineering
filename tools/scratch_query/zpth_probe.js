@@ -19,6 +19,8 @@
 //   /zpth release NAME TICKS  releases a held use (bow, trident) as if charged TICKS ticks
 //   /zpth attrs NAME|TAG      every movement-speed modifier of a player/bot (or of each tagged entity): uuid, name,
 //                             amount, operation, then the attribute value (r1116 SQ-PS15B-11)
+//   /zpth pass NAME           a fresh pass-through evaluate of a player/bot (any, cells, walk, tier), last tick's
+//                             stored result, and shift, descending, pose, onGround, standsOn, box y (r1129cmr2)
 // Also available as Devtools verbs (creative_devtools.md): input NAME sneak -> /pbot sneak, states -> /cdevtest state.
 // Entity watches, jump input and the launch verbs stay here.
 (() => {
@@ -147,6 +149,25 @@
 				at.getModifiers().forEach(m => { n++; out('attrs ' + a[1] + ' ' + typeId(e) + ' mod id=' + m.getId() + ' name="' + m.getName() + '" amount=' + f(m.getAmount()) + ' op=' + m.getOperation()) })
 				out('attrs ' + a[1] + ' ' + typeId(e) + ' n=' + n + ' base=' + f(at.getBaseValue()) + ' value=' + f(at.getValue()) + ' pos=' + f(e.getX()) + ' ' + f(e.getY()) + ' ' + f(e.getZ()))
 			})
+		} else if (c == 'pass') {
+			// pass NAME: a fresh PassThrough.evaluate of a player/bot plus last tick's stored result and the
+			// inputs the snow layer rules read (r1129cmr2 SQ-PS15B-11, boots + sneak)
+			var pe = player(server, a[1])
+			if (pe == null) out('pass ' + a[1] + ' none found')
+			else {
+			var $PT = Java.loadClass('com.SaintAlfonzo.creativecompat.surface.PassThrough')
+			var $PR = Java.loadClass('com.SaintAlfonzo.creativecompat.surface.PassResult')
+			var $PV = Java.loadClass('com.SaintAlfonzo.creativecompat.surface.PassValues')
+			var $SL = Java.loadClass('com.SaintAlfonzo.creativecompat.surface.SnowLayers')
+			var r = $PT.evaluate(pe, $PV.of(false), new $PR())
+			var st = $PT.state(pe, false)
+			var bb = pe.getBoundingBox()
+			out('pass ' + a[1] + ' fresh any=' + r.any() + ' cells=' + r.cells() + ' walk=' + f(r.walk) + ' tier=' + r.walkTier
+				+ ' stored=' + (st == null ? 'none' : ('walk=' + f(st.result.walk) + ' cells=' + st.result.cells()))
+				+ ' shift=' + pe.isShiftKeyDown() + ' descending=' + pe.isDescending() + ' pose=' + pe.getPose()
+				+ ' onGround=' + pe.isOnGround() + ' standsOn=' + $SL.standsOn(pe) + ' minY=' + f(bb.minY) + ' maxY=' + f(bb.maxY)
+				+ ' tick=' + pe.tickCount)
+			}
 		} else if (c == 'count') {
 			out('count ' + a[1] + ' n=' + tagged(server, a[1]).filter(e => !e.isRemoved()).length)
 		} else out('error unknown ' + c)

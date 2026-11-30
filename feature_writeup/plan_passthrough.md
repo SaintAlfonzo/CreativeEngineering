@@ -247,7 +247,7 @@ Create Deco coin stacks, Control Engineering logic cabinet, Copycats layers.
   and **through**, the height slowdown below.
 - `max` = the block's own highest `layers` value (snow 8, leaf piles 8, bamboo leaves 4). Highest walk-through layer
   `H`: leaf layers `H = max` (walk-through at every height, never solid); snow `H = max - 1` (1 to 7; a full layer
-  becomes a snow block, below).
+  is stood on, below).
 - `walk(l) = 1 - (1 - maxSlow) * (l - 1) / (H - 1)` for `2 <= l <= H`; one layer 1.0; `H < 2` never slows. `maxSlow`
   is `snowMaxSlow` (default 0.4) for snow, `leafMaxSlow` (default 0.6) for leaf layers: snow slows harder. Snow: 1.0,
   0.9, 0.8, 0.7, 0.6, 0.5, 0.4 for 1 to 7. Leaf piles: 1.0 down to 0.6 at 8 (steps of 0.4 / 7). Bamboo leaves: 0.867,
@@ -264,9 +264,10 @@ Create Deco coin stacks, Control Engineering logic cabinet, Copycats layers.
   are in the snow (`snowMobClimb`). Paths: vanilla plans over the top (1 to 4 layers open, 5 to 7 a step up); a mob
   already sunk plans through (walk-through snow is air to its search, MCA villagers too), and a path that still steps
   up onto walk-through snow is recomputed once the mob sinks (`snowSunkPathing`).
-- Full layer (`snowFullBecomesBlock`): vanilla snow that reaches 8 layers becomes a snow block, on placement and on a
-  random tick for one already in the world. `SnowLayers.fullToBlock` is the seam for other stacking code (G7.5 falling
-  layers).
+- Full layer (`snowFullBecomesBlock`, off since 2026-11-25 by [snow_real_magic.md](snow_real_magic.md) R5, confirmed by
+  the owner 2026-11-29): 8 layers stay a full layer with vanilla's collision (stood on, not waded). With the key on,
+  vanilla snow that reaches 8 layers becomes a snow block, on placement and on a random tick for one already in the
+  world; `SnowLayers.fullToBlock` is the seam for other stacking code (G7.5 falling layers).
 - WTHIT: `Walk Through: 0.60x (5 of 8 layers)`; a player in leather boots sees the Run Speed line of the snow tier.
 - Jump and fall inside (G4c, G7.13; `surface/LayerMotion`, `mixin/LayerJumpMixin`, synced, format 4): from
   `snowJumpLayers` 6 snow layers the jump power is x `snowJumpFactor` 0.67 (powder snow's 0.63-block hop); from
@@ -299,7 +300,7 @@ Create Deco coin stacks, Control Engineering logic cabinet, Copycats layers.
   SQ-PTH-30); `DAMAGE_CACTUS` carries to the cell above, malus -1.
 - Falling layers (G7.5; `surface/FallingLayers`, `FallingLayerEntity`, tag `creativecompat:falling_layers`): snow,
   salt layers, Twigs bamboo leaves, the full bamboo leaves, IE sawdust and Supplementaries fodder fall when the block
-  below is free and stack where they land (capped at the most layers, the rest on top, snow at 8 -> snow block, items
+  below is free and stack where they land (capped at the most layers, the rest on top, snow at 8 stays a full layer (R5), items
   when they cannot land). Immersive Weathering's layers and Supplementaries ash fall by their own code. `layersFall`.
   With Snow! Real Magic loaded, snow (`minecraft:snow` and its `snowrealmagic` blocks) is left to its `snowGravity`
   (`FallingLayers.falls`, one INFO line at load; owner, 2026-11-24); salt and the other layers keep this fall
