@@ -1153,11 +1153,72 @@ reject (Unknown (item|block|block type|effect)|Incorrect argument for command|Un
 look shots: the sprint_jump view is only slightly wider than sprint_ground (fov 0.5 = half the Fleet-Footed shift); the feel is the owner's live check (CQ-RPI-76)
 ## CQ-RPI-95 | Fleet-Footed fix with two players and the FOV, now Compat's (food-tuning #43, #55; raspberry-pie-publish #25)
 @group client
+@superseded by SQ-RPI-97 (the two-player half, on the server with two perf bots; 2026-11-30) and CQ-RPI-94 / CQ-RPI-76 (the FOV half, already on Compat's `[fleet_footed] fov`)
 @commands rerun CQ-RPI-26 and CQ-RPI-76 with Creative Compat installed; the FOV key is `[fleet_footed] fov` in `config/creativecompat-common.toml`
 @pass as CQ-RPI-26 and CQ-RPI-76 (no walker modifier while the other jumps; fov 1.0 = vanilla shift)
 @fails `FleetFootedMixin` and `FleetFootedFov` in `creativecompat/mobs/`, gate in `CompatMixinPlugin` (alexsmobs [1.21.1,1.22) plus the member check)
-@draft needs two real players (the walker modifier appears on one player while the other jumps): run_captures.py serve drives one client; a second client or a client-side bot is not in the tooling (2026-11-24). The FOV half is CQ-RPI-94
-@reviewed 2026-11-24
+@reviewed 2026-11-30
+
+## SQ-RPI-97 | Fleet-Footed bonus is per player: a walker keeps no bonus while another player sprint-jumps (raspberry-pie-publish #25)
+@group A (full pack: Alex's Mobs and Creative Compat)
+@commands two perf bots with Fleet-Footed (`effect give BOT alexsmobs:fleet_footed 120 0 true`): ffa sprints down a lane of 1-high bumps (jumps at each), ffb sprint-jumps one bump, then walks on flat ground beside it; read both bots' `minecraft:generic.movement_speed` modifier 7e0292f2-9434-48d5-a29f-9583af7df29a 8 times, 1 s apart
+@pass the walker ffb never has the modifier during the walk (`Attribute Speed for entity ffb has no modifier`, 8 of 8); the jumper ffa has it (value 0.2) in at least one sample; no `Fleet-Footed fix failed` warning (raspberry_pie.md 12.2: the bonus and its 5-tick removal countdown are per entity, creative_compat.md 1)
+@fails ffb with the modifier: the countdown is shared again (`FleetFootedMixin` per-entity map; gate in `CompatMixinPlugin`); ffa never has it: the bot did not jump (`Bots.stepWalks` jumps on a horizontal collision) or the fix is off (boot log, `Fleet-Footed fix failed`)
+@jars creativecompat
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/FleetFootedMixin.java
+@reviewed 2026-11-30
+bootreject Fleet-Footed fix failed
+pace 0.2
+> forceload add 1990 1990 2070 2010
+sleep 30
+> fill 1995 -60 1998 2065 -56 2006 minecraft:air
+> fill 1995 -61 1998 2065 -61 2006 minecraft:stone
+> setblock 2004 -60 2000 minecraft:stone
+> setblock 2007 -60 2000 minecraft:stone
+> setblock 2010 -60 2000 minecraft:stone
+> setblock 2013 -60 2000 minecraft:stone
+> setblock 2016 -60 2000 minecraft:stone
+> setblock 2019 -60 2000 minecraft:stone
+> setblock 2022 -60 2000 minecraft:stone
+> setblock 2025 -60 2000 minecraft:stone
+> setblock 2028 -60 2000 minecraft:stone
+> setblock 2031 -60 2000 minecraft:stone
+> setblock 2034 -60 2000 minecraft:stone
+> setblock 2037 -60 2000 minecraft:stone
+> setblock 2040 -60 2000 minecraft:stone
+> setblock 2043 -60 2000 minecraft:stone
+> setblock 2046 -60 2000 minecraft:stone
+> setblock 2049 -60 2000 minecraft:stone
+> setblock 2052 -60 2000 minecraft:stone
+> setblock 2055 -60 2000 minecraft:stone
+> setblock 2004 -60 2004 minecraft:stone
+> pbot spawn ffa 2000.5 -60 2000.5 minecraft:overworld survival
+> pbot spawn ffb 2000.5 -60 2004.5 minecraft:overworld survival
+sleep 3
+> effect give ffa alexsmobs:fleet_footed 120 0 true
+> effect give ffb alexsmobs:fleet_footed 120 0 true
+# ffa sprint-jumps the whole lane; ffb sprint-jumps its one bump while ffa is jumping, then walks
+> pbot moveto ffa 2060.5 2000.5 sprint
+sleep 1
+> pbot moveto ffb 2009.5 2004.5 sprint
+sleep 2
+> pbot moveto ffb 2050.5 2004.5 walk
+repeat 8
+> say FF97 sample
+> attribute ffa minecraft:generic.movement_speed modifier value get 7e0292f2-9434-48d5-a29f-9583af7df29a
+> attribute ffb minecraft:generic.movement_speed modifier value get 7e0292f2-9434-48d5-a29f-9583af7df29a
+sleep 1
+end
+pace 2
+> pbot remove ffa
+> pbot remove ffb
+> forceload remove 1990 1990 2070 2010
+count FF97 sample == 8
+count Attribute \S+ for entity ffb has no modifier == 8
+reject Value of modifier \S+ on attribute \S+ for entity ffb is
+expect Value of modifier \S+ on attribute \S+ for entity ffa is 0\.2
+reject (Unknown (item|block|effect)|Incorrect argument for command|Unknown or incomplete command|No entity was found)
+
 ## SQ-RPI-96 | Raspberry Pie alone without Compat: boots clean, no Fleet-Footed fix (W2-3 accepted)
 @group A (Raspberry Pie + Alex's Mobs, no Compat)
 @commands boot Raspberry Pie with Alex's Mobs and without Creative Compat; grep latest.log for `FleetFooted` and mixin errors

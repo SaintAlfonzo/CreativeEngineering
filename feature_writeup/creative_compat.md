@@ -263,7 +263,7 @@ Jar-filled tags and pack-gated Cozy changes (2026-11-28, queue section 10, `crea
 (standalone tiers and deny tag), -44 (full pack counts against the last dump), -45 (Cozy trades with and without Creative
 Delight; draft).
 
-Wave 2 carve (2026-11-24, queue): SQ-MELT-21 and -22 (carry-over, merge and new file), -23 (new tag namespace), -24 (End no fire), CQ-MELT-02 (tooltip); SQ-GSH-10 to -12; SQ-SNP-06; SQ-CGE-17, -18; CQ-RPI-94 (fov carry-over), CQ-RPI-95 (Fleet-Footed fix and fov), SQ-RPI-96 (Raspberry Pie alone). Headless: `tools/test_melting.sh` 34/34.
+Wave 2 carve (2026-11-24, queue): SQ-MELT-21 and -22 (carry-over, merge and new file), -23 (new tag namespace), -24 (End no fire), CQ-MELT-02 (tooltip); SQ-GSH-10 to -12; SQ-SNP-06; SQ-CGE-17, -18; CQ-RPI-94 (fov carry-over), CQ-RPI-95 (Fleet-Footed fix and fov; superseded 2026-11-30 by SQ-RPI-97, the fix with two perf bots, and CQ-RPI-94), SQ-RPI-96 (Raspberry Pie alone). Headless: `tools/test_melting.sh` 34/34.
 
 ## 5. History
 

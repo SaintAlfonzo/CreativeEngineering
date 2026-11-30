@@ -107,22 +107,26 @@ look the shell line: cashier in dump True, NEA hits 0; whether cashiers offer en
 
 ## SQ-META31-04b | meteorite desert pyramid never placed short
 @phase worldgen
-@group C
-@commands `[worldgen.meta_structures] log` on, new world, `/locate structure creativeworldgen:meta/meteorite_desert_pyramid` a few times, grep `meteorite_desert_pyramid` in latest.log
-@pass every placed line `1/1 minecraft:desert_pyramid` plus a meteorite; short ones `not placed, core part ...` or `no satellite fitted`; none placed with `0/1 desert_pyramid`
-@fails Depends on: `structures/metas #11`
+@group B (fresh normal world with structures: the meta's anchor is a desert pyramid)
+@commands `[worldgen.meta_structures] log` on (restart), then `/locate structure creativeworldgen:meta/meteorite_desert_pyramid` from three spots; read the `[meta-structures] ... meteorite_desert_pyramid` lines in latest.log
+@pass at least one `meteorite_desert_pyramid at chunk` line; every placed line `1/1 [minecraft:desert_pyramid]` plus a meteorite; short ones `not placed, core part ...` or `no satellite fitted`; none placed with `0/1 [minecraft:desert_pyramid]` (a short core fails the meta even with keepShortParts: MetaStructure core part, meta_structures.json `replaces`)
+@fails Depends on: `structures/metas #11`; a placed line with 0/1: `MetaStructure` core check (`part == core`); no line at all: the log switch did not take (restart) or no desert near the three spots
+@reviewed 2026-11-30
 @jars creativecommon
 @from batches/r1101/w2_worldgen.qb
 @code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MetaStructure.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MetaSlots.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MeteoriteHeights.java kubejs/generation_scripts/worldgen/meta_structures.json#meteorite
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true
+restart
 > locate structure creativeworldgen:meta/meteorite_desert_pyramid
 waitlog nearest creativeworldgen:meta/meteorite_desert_pyramid is at|type "?creativeworldgen:meta/meteorite_desert_pyramid|creativeworldgen:meta/meteorite_desert_pyramid.*timed out 330
 > execute positioned 6000 70 -6000 run locate structure creativeworldgen:meta/meteorite_desert_pyramid
 sleep 240
 > execute positioned -6000 70 6000 run locate structure creativeworldgen:meta/meteorite_desert_pyramid
 sleep 240
+expect \[meta-structures\] creativeworldgen:meta/meteorite_desert_pyramid at chunk
+reject meteorite_desert_pyramid at chunk \[[^]]*\]: (?!not placed).*\b0/1 \[minecraft:desert_pyramid\]
 bootreject meteorite_desert_pyramid.*0/1.*desert_pyramid
-look every placed line 1/1 minecraft:desert_pyramid plus a meteorite; short ones "not placed, core part" or "no satellite fitted"
-
+look the meteorite_desert_pyramid lines: every placed line 1/1 [minecraft:desert_pyramid] plus a meteorite part; short ones "not placed, core part" or "no satellite fitted"
 ## SQ-WG30-C02b | census false negatives carry a diagnosis (long: Chunky r 400 + census r 96)
 @phase long
 @group C
@@ -145,15 +149,16 @@ look every biome false negative has a diagnosis string (regenerated point, biome
 
 ## SQ-TER-01b | ancient crypt sunk without warning; places on its own projection
 @phase worldgen
-@group A
-@commands boot, grep `latest.log` for the terrain adaptation load line; `/locate structure philipsruins:ancient_crypt` in new chunks
+@group B (fresh normal world with structures: the crypt is located in generated terrain)
+@commands boot a fresh normal world, grep `latest.log` for the terrain adaptation world load line; `/locate structure philipsruins:ancient_crypt` in new chunks, tp a bot there for the client tour
 @pass load line counts 7 sunk starts with no `ancient_crypt ... ignored` warning; the crypt places on its own terrain-matching projection
 @fails Depends on: `structures/earthfill #17`
+@reviewed 2026-11-30
 @jars creativecommon
 @from batches/r1101/w2_worldgen.qb
 @absent philipsruins:ancient_crypt (structure id: data/philipsruins/worldgen/structure/ancient_crypt.json in PhilipsRuins1.19.2-10.8.jar; the registry dumps list no structures)
 @code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/TerrainAdaptation.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/StructureTerrainAdaptationMixin.java kubejs/data/creativeworldgen/kubejs/worldgen/terrain_adaptation.js
-bootexpect \[terrain-adaptation\] world load
+bootexpect \[terrain-adaptation\] world load: .*\b7 sunk starts
 bootreject ancient_crypt.*ignored
 > locate structure philipsruins:ancient_crypt
 waitlog nearest philipsruins:ancient_crypt is at|type "?philipsruins:ancient_crypt|philipsruins:ancient_crypt.*timed out 330

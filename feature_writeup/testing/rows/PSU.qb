@@ -911,12 +911,13 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 look season left at mid_spring for the rest of the boot (SQ-PST rows end here)
 reject Enum constant must be one of
 
-## SQ-PST-12 | grass in a tropical (jungle) column spreads at about half the temperate spring rate, wet and dry season
+## SQ-PST-12 | grass in a tropical (jungle) column spreads at the temperate spring rate in the wet and dry seasons
 @phase worldgen
-@group A (tropical column: `/locate biome minecraft:jungle`, sky open)
-@commands **Owner: row text stale, see run r1114** (the current CropSeasons GRASS type is neutral in wet/dry biomes, farming/crops #28; the 0.35 to 0.70 expect below predates it). Owner rule 2026-11-03 (plan_scratch_bugfix_1103 4.3): grass spreads normally in spring, autumn and winter and at half speed (`[crop_seasons] grassOffPenalty` 0.5) in summer and in tropical (wet/dry) biomes. SQ-PST-03 setup in a jungle; 3 runs in the wet season and 3 in the dry season (`/season set` a tropical season, or the matching sub-season), plus 3 runs of the same pad in a temperate plains column in spring as the reference
-@pass jungle wet and dry both about 50 % of the temperate spring mean (35 to 70 %); `config/creativecalendar-common.toml` has `grassOffPenalty = 0.5`
-@fails grass type wet/dry slots not both off, or the jungle not tropical in Serene Seasons
+@group B (normal world: `/locate biome` finds a jungle and a plains; pads at y 200, sky open)
+@commands Rule (crops.md "Grasses", as shipped in 1.2.02; owner note r1114): grass is off in winter only, every other season, the tropical wet and dry seasons included, is neutral. SQ-PST-03 setup on a jungle pad and a plains pad at y 200; 3 runs on the jungle pad in one tropical season (`/season set MID_SUMMER`) and 3 in the other (`/season set MID_WINTER`), plus 3 runs on the plains pad in spring as the reference
+@pass jungle wet and dry both neutral: each jungle mean 0.6 to 1.6 of the plains spring mean (an off season compounds `grassOffPenalty` 0.5 per try and lands far below half, R5 2026-11-28); `config/creativecalendar-common.toml` has `grassOffPenalty = 0.5`
+@fails a jungle ratio far below 0.6: the jungle read as temperate (`/season set MID_WINTER` made it winter) or a grass-type wet/dry slot is off (`CropSeasons` GRASS, `GrassSpreadSeasonMixin`, `cropseasontags.js`); plains spring mean 0: no random ticks (bot missing)
+@reviewed 2026-11-30
 @jars creativecommon
 @from batches/r1113/c1_b1.qb
 @code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/GrassSpreadSeasonMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/GrassSeasonHook.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/CropSeasons.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java#grassOffPenalty kubejs/data/creativecalendar/kubejs/sereneseasons/cropseasontags.js kubejs/generation_scripts/worldgen/crop_seasons.json#grass
@@ -984,11 +985,11 @@ end
 > pbot remove c1pp
 > forceload remove {J1-24} {J3-24} {J1+24} {J3+24}
 > forceload remove {P1-24} {P3-24} {P1+24} {P3+24}
-shell python3 $INST/tools/scratch_query/s5_ratio.py logs/latest.log PST12S 0.35 0.70; echo "exit=$?"
-shell python3 $INST/tools/scratch_query/s5_ratio.py logs/latest.log PST12W 0.35 0.70; echo "exit=$?"
+shell python3 $INST/tools/scratch_query/s5_ratio.py logs/latest.log PST12S 0.6 1.6; echo "exit=$?"
+shell python3 $INST/tools/scratch_query/s5_ratio.py logs/latest.log PST12W 0.6 1.6; echo "exit=$?"
 count S5R PST12[SW] (spring|winter) == 12
 reject (Unknown or incomplete command|Incorrect argument for command|Could not find)
-look grassOffPenalty = 0.5 in the toml; both pad locates report (0 blocks away) or a few blocks (the pad is in its biome at y 200); shell: PST12S (jungle mid summer) and PST12W (jungle mid winter) each "winter"/spring ratio 0.35 to 0.70 with exit=0 ("winter" in the output = the jungle runs, "spring" = the plains reference; both jungle seasons are tropical seasons, one wet and one dry in Serene Seasons' tropical mapping: if both fall in the same tropical season, note which). Plains spring mean 0 = no random ticks (bot missing)
+look grassOffPenalty = 0.5 in the toml; both pad locates report (0 blocks away) or a few blocks (the pad is in its biome at y 200); shell: PST12S (jungle MID_SUMMER) and PST12W (jungle MID_WINTER) each "winter"/spring ratio 0.6 to 1.6 with exit=0 ("winter" in the output = the jungle runs, "spring" = the plains reference); both jungle seasons are tropical (wet or dry) and neutral for grass. Plains spring mean 0 = no random ticks (bot missing)
 
 ## CQ-PST-04
 @group client

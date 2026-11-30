@@ -172,14 +172,38 @@ reject \[cdevtest\] verb=(place|state|tagsof) .*(done=0|error=)
 look the makes line is the one splashing recipe (from design_decor:cardboard_box)
 
 ## SQ-CEN-10 | old save: boxes saved under the Compat id come back as the Engineering box
-@group Old save (Compat-id box fixture)
-@boot 2
-@commands Boot 1 on the a10d6a720 jars: place a box, put one in a chest, drop one on the ground, `/save-all flush`, stop. Boot 2 on the installed jars: read the block, the chest and the item entity
-@pass boot 2 log: a `[swaps]` remap of `creativecompat:weathered_cardboard_box` for blocks and items, nothing unresolved; the placed box, the chest stack and the dropped item read `creativeengineering:weathered_cardboard_box`
-@fails box gone or air: `compat_return.json` missing from the Engineering jar (`data/creativeengineering/swaps/`) or not read (`SwapLists`); unresolved: the survivor not registered (Engineering startup script failed)
-@absent creativecompat:weathered_cardboard_box (the old id, placed by boot 1 on the old jars)
-@draft needs the old-jar fixture (section text): the driver has no step yet that swaps mods/ between boots for a worktree build
-@reviewed 2026-11-24
+@group A (superflat; old save made in the row: a KubeJS fixture registers the old id for one boot)
+@commands Boot 2 with a fixture startup script registering `creativecompat:weathered_cardboard_box` (the box was a plain KubeJS block under that id before 2026-11-24; stands in for the a10d6a720 jars): place a box, put three in a chest, drop one (non-despawning item entity), `/save-all flush`. Boot 3 without the fixture on the installed jars: read the block, the chest and the item entity
+@pass boot 3 log: `[swaps] minecraft:block` and `[swaps] minecraft:item` remap lines, nothing unresolved; the placed box, the chest stack and the dropped item read `creativeengineering:weathered_cardboard_box`
+@fails box gone or air: `compat_return.json` missing from the Engineering jar (`data/creativeengineering/swaps/`) or not read (`SwapLists`, `SwapRemapper`); unresolved: the survivor not registered (Engineering startup script failed); `Unknown block type` on boot 2: the fixture script did not register the old id (logs/kubejs/startup.log)
+@absent creativecompat:weathered_cardboard_box creativeengineering:weathered_cardboard_box (the old id is registered by the row's fixture script on boot 2 only; the Engineering id was registered after the last /dumpall)
+@reviewed 2026-11-30
+> forceload add 3000 3000 3015 3015
+edit mkdir -p kubejs/startup_scripts && printf '%s\n' "StartupEvents.registry('block', e => { e.create('creativecompat:weathered_cardboard_box').displayName('Weathered Cardboard Box (old id)').material('wood').hardness(1.0) })" > kubejs/startup_scripts/zz_cen10_fixture.js
+restart
+sleep 30
+> setblock 3005 -60 3005 creativecompat:weathered_cardboard_box
+> setblock 3007 -60 3005 minecraft:chest
+> item replace block 3007 -60 3005 container.0 with creativecompat:weathered_cardboard_box 3
+> summon minecraft:item 3009.5 -60 3005.5 {Item:{id:"creativecompat:weathered_cardboard_box",Count:1b},Age:-32768s,PickupDelay:32767s,Tags:["cen10"]}
+> execute if block 3005 -60 3005 creativecompat:weathered_cardboard_box run say CEN10 fixture placed
+> save-all flush
+sleep 5
+edit rm -f kubejs/startup_scripts/zz_cen10_fixture.js
+restart
+sleep 30
+> execute if block 3005 -60 3005 creativeengineering:weathered_cardboard_box run say CEN10 block ok
+> data get block 3007 -60 3005 Items
+> data get entity @e[type=minecraft:item,tag=cen10,limit=1] Item.id
+> forceload remove 3000 3000 3015 3015
+expect CEN10 fixture placed
+expect \[swaps\] minecraft:block: \d+ id\(s\) remapped to their survivors
+expect \[swaps\] minecraft:item: \d+ id\(s\) remapped to their survivors
+expect CEN10 block ok
+expect has the following block data: .*creativeengineering:weathered_cardboard_box.*Count: 3b
+expect has the following entity data: "creativeengineering:weathered_cardboard_box"
+reject \[swaps\] .*(the survivor is not registered|had no survivor)
+reject (Unknown (item|block|block type)|Incorrect argument for command|Unknown or incomplete command|No entity was found)
 
 ## CQ-CEN-02 | the box looks as before under Creative Engineering
 @group client
