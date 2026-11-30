@@ -220,15 +220,17 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 > cdevtest recipes quiche_greens max=500
 > cdevtest recipes zucchini_quiche max=500
 expect verb=makes item=brewinandchewin:kimchi n=0
-expect verb=uses item=brewinandchewin:kimchi alone=0 shared=0
+expect verb=uses item=brewinandchewin:kimchi alone=0 shared=\d+
 expect verb=makes item=delightful:nut_butter_bottle n=0
-expect verb=uses item=delightful:nut_butter_bottle alone=0 shared=0
+expect verb=uses item=delightful:nut_butter_bottle alone=0 shared=\d+
 expect verb=makes item=delightful:nut_dough n=0
-expect verb=uses item=delightful:nut_dough alone=0 shared=0
+expect verb=uses item=delightful:nut_dough alone=0 shared=\d+
 expect verb=makes item=vintagedelight:nut_mash_bottle n=0
-expect verb=uses item=vintagedelight:nut_mash_bottle alone=0 shared=0
+expect verb=uses item=vintagedelight:nut_mash_bottle alone=0 shared=\d+
 # r1120fix (2026-11-20): 6 pack pickling kimchi_from_* plus upstream's vintagedelight:fermenting/kimchi_from_fermenting
 # kept (vintagedelight/recipes.js; 2026-11-19 recipe dump n=7)
+# r1130w2 (2026-11-30): shared=2 per item = the two catch-all any-food recipes (biomancy:digesting/nutrient_paste_from_digesting_*_food, solraspberrypie:diet_log), not takers; a real taker prints alone=true
+reject verb=uses id=\S+ alone=true
 expect verb=recipes text=kimchi_from_ n=7\b
 count verb=recipes id=creativedelight:pickling/kimchi_from_[a-z_]+ result= == 6
 expect verb=recipes text=nut_mash_jar n=[1-9]

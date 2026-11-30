@@ -451,3 +451,50 @@ Jars waiting to be installed (`python3 tools/jarstamp.py pending`, main installs
 | SQ-TPF-18 | PASS | r1130pub/s15_res | PASS |
 | SQ-TPF-19 | PASS | r1130pub/s34_res | PASS |
 | SQ-WT-02 | PASS | r1130pub/s17_res | PASS |
+
+## 2. r1130w2: wave 2, rows naming Common, Compat or Raspberry Pie with other jars (owner request, 2026-11-30)
+
+Owner instruction relayed by main (08:1x): after r1130pub, run `perf/runs/r1130pub/plan_wave2.json`: 1237 rows (181
+steps: 1073 server, 73 worldgen, 8 long or longwait, 83 client) whose `@@jars` name Common, Compat or Raspberry Pie
+alongside other jars (mostly Creative Delight, Brewing, Engineering, Worldgen), not in r1130pub's plan; owner,
+superseded and draft rows left out; cheapest first. Runs until the owner stops it. Same runner, unattended; estimate
+14 h to 84 h (row estimates). Results `perf/runs/r1130w2/`. No perf session. Jars: the build jars prep swaps in
+(Common, Compat, Delight ed36f14dd, Devtools d761b62d0 at the start); `mods/` unchanged until main installs.
+
+### 2.1 Run notes
+
+- 11:39 Pre-screen: 50 likely findings, all false positives (section 1.2, 11:39). 11:50 `qclean.py --old --apply`
+  2.4 GB, 30 GB free (the drive needs about 0.3 GB per step: finished, judged steps of this run get their `srv/` data
+  deleted by hand as the run goes, skill "Disk space and cleanup" step 3).
+- 11:50 Drive r1130w2 started: 284 steps (sections split by world group and boot), 1154 server rows, 83 client rows skipped for a later client block. RUNNER.md claimed by the drive.
+- 12:00 Main: SQ-PSM-05 rewritten (334e04a61: y sweeps, say-marker waits, 8 ship locates with a crew classifier, anchored reject); queued in perf/runs/r1130w2/rerun.txt for the first wave 2 rerun pass.
+- 12:03 Main: SQ-PSM-05 judging notes: no pillager-crew ship among the 8 locates (about 1 run in 10) = BATCH-FAULT, rerun once; a count failing only on the boat pool text -> quote the real line to main first.
+- 12:12 Judge w2-1 (steps 1, 2: ATC, BBQF section 1, 31 rows): PASS 28, BATCH-FAULT 3, FAIL 0. BF-FIX SQ-VTDA-11
+  (`shared=0` too strict: every item shares the catch-all any-food recipes biomancy:digesting/nutrient_paste_* and
+  solraspberrypie:diet_log -> `shared=\d+` plus a reject on `alone=true`; queued). SQ-SALT2-06 BATCH-FAULT, not proven
+  (salt block gone, snow stayed: probably Salt's Dissolving from the melt water at randomTickSpeed 1000; fix idea:
+  `randomtick ... nofluids` on the ice and snow cells plus state reads). SQ-VP-06 BATCH-FAULT: docs and data disagree
+  (pepper_jam / relish soft fluids list only the mason jar; the row fills a glass bottle) -> owner question, TODO
+  `ports/vintageport #1`. SQ-ATC-02's pass text is stale (probe prints FAIL with 50 entries, by design since gear/tuning
+  #14; the expect accepts any verdict word).
+- 12:16 Main: a standing wave 2 row fixer has SQ-VP-06, SQ-SALT2-06, SQ-ATC-02; the runner keeps fixing simple batch
+  faults in-run and sends the rest to main in batches.
+
+### 2.2 Resume note (for a successor runner)
+
+- Drive `r1130w2` runs detached (`qrun.py drive status r1130w2`; resume after a dead driver with `qrun.py drive resume
+  r1130w2`); it claims and releases RUNNER.md itself. Driver log `perf/runs/r1130pub/drive_w2.log`.
+- Judged so far: steps 1, 2 (s00_res, s01_res). Judge the next finished `perf/runs/r1130w2/sNN_res` dirs with
+  scratch-judge agents (a few steps each), queue simple fixes in `perf/runs/r1130w2/rerun.txt` and run them with `perf/runs/r1130pub/w2_rerun_chain.sh RID PLAN` (pass w2r1 took SQ-PSM-05 on
+  334e04a61 and SQ-VTDA-11), run it at a step boundary (`qrun.py drive stop r1130w2`, `qrerun.py
+  perf/runs/r1130w2/rerun.txt`, `qrun.py drive start r1130w2rN --plan-json ...`, then `drive resume r1130w2`).
+  SQ-PSM-05 judging notes: 12:03 line above.
+- Disk: about 0.3 GB per step; `python3 perf/runs/r1130pub/w2_clean.py [--apply] [--keep sNN,...]` deletes `srv/` data
+  (keeping logs and crash reports) of finished steps with no open LOOK; keep any folder a fixer reads.
+- Client rows (83) are skipped by the drive: run them as a client block at the end (section 1.2 notes, scripts in
+  `perf/runs/r1130pub/cli/`: `cli_full.sh` with `--jar` build jars, `pair_rps.sh`, `claim.sh` to hold RUNNER.md between
+  drives).
+- Memory: no boot below 2 GB MemAvailable; main messages on alerts.
+- 12:20 Row fixer batch 1 (188ee8be9, row faults only): SQ-VP-06 (BBQF.qb copy, mason jar only per owner ruling dishes/jams #1), SQ-SALT2-06 (dry salt block away from the melt water), SQ-ATC-02 (expect tightened) queued in rerun.txt.
+- 12:20 Rerun pass w2r1 (SQ-PSM-05, SQ-VTDA-11, SQ-VP-06, SQ-SALT2-06, SQ-ATC-02; list moved to perf/runs/r1130w2/rerun1.txt): `perf/runs/r1130pub/w2_rerun_chain.sh r1130w2r1 perf/runs/r1130w2/rerun.plan.json` writes drive/STOP, waits for the wave 2 driver to end after its step, runs the rerun drive, then resumes r1130w2 (log perf/runs/r1130pub/chain_r1130w2r1.log). New fixes go to perf/runs/r1130w2/rerun.txt.
+- 12:22 Step 5 (SQ-CBA-14, modset port_chain chain -kubejsdelight -SereneSeasons -morejs) failed at boot: crash-2026-11-30_12.15.55-fml (creativebrewing requires morejs 0.3.0+, creativedelight requires kubejsdelight 1.1.2+, creativecalendar requires sereneseasons): the row's reduced set drops jars the current Creative jars require. BATCH-FAULT (modset, not simple); sent to main. Step 6 (CBA group B) was cut by the STOP and resumes from its first row.
