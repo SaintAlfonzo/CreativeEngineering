@@ -1376,228 +1376,50 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 ## SQ-PSM-02 | meta pillager tower siege: every part gets the meta_tower_siege box
 @phase worldgen
 @group B
-@commands `/locate structure creativeworldgen:meta/pillager_tower_siege`; read its `[meta-structures] ... at chunk` line for the part positions; tp inside the anchor tower, on a camp, on a weapon; `/cwgspawnbox` at each
+@commands `/execute positioned 9104 64 -9104 run locate structure creativeworldgen:meta/pillager_tower_siege` (far from every loaded chunk); `/forceload add` the located chunk so the start is made with the log on; read its `[meta-structures] ... at chunk` line for the anchor and part positions; `/cwgspawnbox` at each logged box center, start y + 1
 @pass each line: `box meta_tower_siege (part box towers / camps / vehicles) of creativeworldgen:meta/pillager_tower_siege, part <id> -> [minecraft:pillager 7 (1-1), minecraft:vindicator 3 (1-1), minecraft:evoker 3 (1-1), minecraft:illusioner 3 (1-1), minecraft:witch 3 (1-1)]`
 @fails part's own pool: `inMeta` metaBox lost (pillagers #6 resolution bug); `no box`: part pieces do not cover that spot (step further in) or `MetaStructure.parts` null
 @jars creativecommon
 @from batches/r1102b/s5_B.qb
-@reviewed 2026-11-28
+@reviewed 2026-11-30
 # BF-FIX r1130pub (runner): the [meta-structures] part lines need the log switch, off by default and not in group B's
 # prep (rows/SQ-PSM-02.shell.txt was empty); the row turns it on for itself (as SQ-META31-04b) before the locate
+# BF-FIX r1130pubr2: (1) the line is printed once, when the start is created (MetaStructure.findGenerationPoint,
+# STRUCTURE_STARTS); /locate only predicts metas from anchors (StructureCheckMetaMixin) and creates nothing. The start
+# at [-384, ~, 32] lay within the starts made around spawn in boot 1 (log off), so no line came after the restart and
+# the 5x5 grid (y 300 where spreadplayers left the stand) hit one camp. Now the locate runs from a far point no other
+# row loads, one forceload makes that start (the line prints), and each part is probed at its logged box center and
+# start y + 1. (2) The generic reject matched the restart's boot line "Plugin ...GameStagesIntegration does not have
+# required mod gamestages loaded" (not a BENIGN_BOOT line): reject narrowed to this row's command replies.
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true
 restart
-> locate structure creativeworldgen:meta/pillager_tower_siege
-# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): the 2026-11-26 grid printed tower and camp lines and no weapon (vehicles) part line; the part ids of the start are printed from the log so the judge knows whether a weapon part exists at all in that start (none = the vehicles half is not applicable, then locate another start)
+> execute positioned 9104 64 -9104 run locate structure creativeworldgen:meta/pillager_tower_siege
 waitlog (The nearest creativeworldgen:meta/pillager_tower_siege is at|Could not find) 1800
 capture S5TS The nearest creativeworldgen:meta/pillager_tower_siege is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {S5TS1-64} {S5TS3-64} {S5TS1+64} {S5TS3+64}
-sleep 20
-shell grep -E '\[meta-structures\].*pillager_tower_siege' logs/latest.log | tail -3
-shell grep -E '\[meta-structures\].*pillager_tower_siege' logs/latest.log | tail -1 | grep -oE '[a-z_0-9]+:[a-z_0-9/]+' | sort -u | head -30
-> summon minecraft:armor_stand {S5TS1-48} 300 {S5TS3-48} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1-48} {S5TS3-48} 0 1 false @e[tag=s5tg,limit=1]
+# the located position is the start chunk's corner: loading that one chunk creates the start and prints its line
+> forceload add {S5TS1} {S5TS3}
+waitlog \[meta-structures\] creativeworldgen:meta/pillager_tower_siege at chunk \[ 300
+# anchor (the tower) and the first and last outworks part (the same one when 1 of 1-2 placed); a "not placed" line
+# (prediction from the anchor, assembly failed) leaves these captures unset: the row FAILs on the capture, a fault to rerun
+capture S5TA \[meta-structures\] creativeworldgen:meta/pillager_tower_siege at chunk \[-?\d+, -?\d+\]: anchor (\S+) at (-?\d+) (-?\d+) (-?\d+),
+capture S5TP \[meta-structures\] creativeworldgen:meta/pillager_tower_siege at chunk \[-?\d+, -?\d+\]: anchor \S+ at -?\d+ -?\d+ -?\d+, ([a-z0-9_.-]+:[a-z0-9_/.-]+) at (-?\d+) (-?\d+) (-?\d+),
+capture S5TQ \[meta-structures\] creativeworldgen:meta/pillager_tower_siege at chunk \[-?\d+, -?\d+\]: anchor .*, ([a-z0-9_.-]+:[a-z0-9_/.-]+) at (-?\d+) (-?\d+) (-?\d+), \d+/\d+
+# parts sit 24 to 64 blocks from the anchor: load 11x11 chunks around it so every part's chunks are full
+> forceload add {S5TA2-80} {S5TA4-80} {S5TA2+80} {S5TA4+80}
+sleep 40
+> cwgspawnbox {S5TA2} {S5TA3+1} {S5TA4}
 sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1-48} {S5TG2} {S5TS3-48}
+> cwgspawnbox {S5TP2} {S5TP3+1} {S5TP4}
 sleep 1
-> summon minecraft:armor_stand {S5TS1-48} 300 {S5TS3-24} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1-48} {S5TS3-24} 0 1 false @e[tag=s5tg,limit=1]
+> cwgspawnbox {S5TQ2} {S5TQ3+1} {S5TQ4}
 sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1-48} {S5TG2} {S5TS3-24}
-sleep 1
-> summon minecraft:armor_stand {S5TS1-48} 300 {S5TS3} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1-48} {S5TS3} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1-48} {S5TG2} {S5TS3}
-sleep 1
-> summon minecraft:armor_stand {S5TS1-48} 300 {S5TS3+24} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1-48} {S5TS3+24} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1-48} {S5TG2} {S5TS3+24}
-sleep 1
-> summon minecraft:armor_stand {S5TS1-48} 300 {S5TS3+48} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1-48} {S5TS3+48} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1-48} {S5TG2} {S5TS3+48}
-sleep 1
-> summon minecraft:armor_stand {S5TS1-24} 300 {S5TS3-48} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1-24} {S5TS3-48} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1-24} {S5TG2} {S5TS3-48}
-sleep 1
-> summon minecraft:armor_stand {S5TS1-24} 300 {S5TS3-24} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1-24} {S5TS3-24} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1-24} {S5TG2} {S5TS3-24}
-sleep 1
-> summon minecraft:armor_stand {S5TS1-24} 300 {S5TS3} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1-24} {S5TS3} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1-24} {S5TG2} {S5TS3}
-sleep 1
-> summon minecraft:armor_stand {S5TS1-24} 300 {S5TS3+24} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1-24} {S5TS3+24} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1-24} {S5TG2} {S5TS3+24}
-sleep 1
-> summon minecraft:armor_stand {S5TS1-24} 300 {S5TS3+48} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1-24} {S5TS3+48} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1-24} {S5TG2} {S5TS3+48}
-sleep 1
-> summon minecraft:armor_stand {S5TS1} 300 {S5TS3-48} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1} {S5TS3-48} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1} {S5TG2} {S5TS3-48}
-sleep 1
-> summon minecraft:armor_stand {S5TS1} 300 {S5TS3-24} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1} {S5TS3-24} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1} {S5TG2} {S5TS3-24}
-sleep 1
-> summon minecraft:armor_stand {S5TS1} 300 {S5TS3} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1} {S5TS3} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1} {S5TG2} {S5TS3}
-sleep 1
-> summon minecraft:armor_stand {S5TS1} 300 {S5TS3+24} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1} {S5TS3+24} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1} {S5TG2} {S5TS3+24}
-sleep 1
-> summon minecraft:armor_stand {S5TS1} 300 {S5TS3+48} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1} {S5TS3+48} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1} {S5TG2} {S5TS3+48}
-sleep 1
-> summon minecraft:armor_stand {S5TS1+24} 300 {S5TS3-48} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1+24} {S5TS3-48} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1+24} {S5TG2} {S5TS3-48}
-sleep 1
-> summon minecraft:armor_stand {S5TS1+24} 300 {S5TS3-24} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1+24} {S5TS3-24} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1+24} {S5TG2} {S5TS3-24}
-sleep 1
-> summon minecraft:armor_stand {S5TS1+24} 300 {S5TS3} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1+24} {S5TS3} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1+24} {S5TG2} {S5TS3}
-sleep 1
-> summon minecraft:armor_stand {S5TS1+24} 300 {S5TS3+24} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1+24} {S5TS3+24} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1+24} {S5TG2} {S5TS3+24}
-sleep 1
-> summon minecraft:armor_stand {S5TS1+24} 300 {S5TS3+48} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1+24} {S5TS3+48} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1+24} {S5TG2} {S5TS3+48}
-sleep 1
-> summon minecraft:armor_stand {S5TS1+48} 300 {S5TS3-48} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1+48} {S5TS3-48} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1+48} {S5TG2} {S5TS3-48}
-sleep 1
-> summon minecraft:armor_stand {S5TS1+48} 300 {S5TS3-24} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1+48} {S5TS3-24} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1+48} {S5TG2} {S5TS3-24}
-sleep 1
-> summon minecraft:armor_stand {S5TS1+48} 300 {S5TS3} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1+48} {S5TS3} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1+48} {S5TG2} {S5TS3}
-sleep 1
-> summon minecraft:armor_stand {S5TS1+48} 300 {S5TS3+24} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1+48} {S5TS3+24} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1+48} {S5TG2} {S5TS3+24}
-sleep 1
-> summon minecraft:armor_stand {S5TS1+48} 300 {S5TS3+48} {Tags:["s5tg"],NoGravity:1b,Invisible:1b}
-> spreadplayers {S5TS1+48} {S5TS3+48} 0 1 false @e[tag=s5tg,limit=1]
-sleep 1
-> data get entity @e[tag=s5tg,limit=1] Pos
-capture S5TG entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=s5tg]
-> cwgspawnbox {S5TS1+48} {S5TG2} {S5TS3+48}
-sleep 1
-> forceload remove {S5TS1-64} {S5TS3-64} {S5TS1+64} {S5TS3+64}
-expect \[spawn-boxes\] .*box meta_tower_siege \(part box (towers|camps|vehicles)\) of creativeworldgen:meta/pillager_tower_siege, part \S+ -> \[minecraft:pillager 7 \(1-1\), minecraft:vindicator 3 \(1-1\), minecraft:evoker 3 \(1-1\), minecraft:illusioner 3 \(1-1\), minecraft:witch 3 \(1-1\)\]
-reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
-look the [meta-structures] line (rows/SQ-PSM-02.shell.txt) gives the part chunks: the grid points inside a tower, a camp and a weapon each print the meta_tower_siege line with their part box; 'no box' only between parts
+> forceload remove {S5TA2-80} {S5TA4-80} {S5TA2+80} {S5TA4+80}
+> forceload remove {S5TS1} {S5TS3}
+count \[spawn-boxes\] monster at .*: box meta_tower_siege \(part box towers\) of creativeworldgen:meta/pillager_tower_siege, part \S+ -> \[minecraft:pillager 7 \(1-1\), minecraft:vindicator 3 \(1-1\), minecraft:evoker 3 \(1-1\), minecraft:illusioner 3 \(1-1\), minecraft:witch 3 \(1-1\)\] >= 1
+count \[spawn-boxes\] monster at .*: box meta_tower_siege \(part box (camps|vehicles)\) of creativeworldgen:meta/pillager_tower_siege, part \S+ -> \[minecraft:pillager 7 \(1-1\), minecraft:vindicator 3 \(1-1\), minecraft:evoker 3 \(1-1\), minecraft:illusioner 3 \(1-1\), minecraft:witch 3 \(1-1\)\] >= 2
+reject \[spawn-boxes\] monster at .*: (no box|box (?!meta_tower_siege )\S+|spawn_overrides)
+reject \[Server thread/INFO\] \[net\.minecraft\.server\.MinecraftServer/\]: (Unknown (item|block|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+look the [meta-structures] line names the start chunk (its x 16 = the located x {S5TS1}) and each placed part; the three probe lines (anchor, first and last outworks part; the same part twice when one was placed) each say `box meta_tower_siege (part box towers|camps|vehicles)`. A siege weapon part (illager_siege_weapons:*) should say `vehicles`, a camp `camps`; if this start placed only camps, the vehicles half is untested here (note it, not a FAIL)
 
 ## SQ-PSM-03 | lone birch pillager tower: box probe and illager spawns inside
 @phase worldgen
