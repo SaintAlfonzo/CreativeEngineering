@@ -602,3 +602,18 @@ superseded and draft rows left out; cheapest first. Runs until the owner stops i
   SQ-MDP-05; running since 15:20, the chain resumes wave 2 after it). rerun.txt empty. Wave 2 from step 44 and w2r3 run
   on the new Common/Devtools builds (15:18 line). EFX row text items not yet sent to main.
 - 15:50 Resume note (successor runner 4 handing back): judged through step 43 (s42) plus passes w2r1 to w2r3; wave 2 running at step 44 (EFX section 2), driver alive. Next to judge: s43_res onward. rerun.txt holds SQ-EFX-18 (new row, ddf6d41df; field-order miss on the first expect = BATCH-FAULT for the row fixer, look decides) for pass w2r4. Held for the end `/dumpall`: SQ-CDFW-02, SQ-CDJ-09, SQ-MDP-05 (miners_delight 51), SQ-DCM-02 recipe-count re-check. fgdtest Weak Stomach result (s36 log) still to report once its rows are judged.
+
+### 2.3 Stopped by the owner (2026-11-30 17:39)
+
+- The owner asked to stop testing gently and judge. `qrun.py drive stop r1130w2` at 17:38; the driver ended at a row
+  boundary in step 59 (MCL section 1, 2 of 4 rows run). Resumable: `qrun.py drive resume r1130w2` (steps 59 to 284,
+  83 client rows, then the end /dumpall). RUNNER.md idle, no game JVM.
+- Judged: steps 1 to 59 and rerun passes w2r1 to w2r5. Latest verdict per row: PASS 350, BATCH-FAULT 4, INCONCLUSIVE
+  3, FAIL 0. SQ-KT-25 reclassified BATCH-FAULT (oven chunk not ticking; row fixed 8c146c4b6). SQ-MCL-02 INCONCLUSIVE (no
+  monster count line in its log).
+- Rerun next run: SQ-KT-24, SQ-KT-25, SQ-MCL-02 and the two unrun MCL rows (step 59 resumes them).
+- Held for the end /dumpall: SQ-CDJ-09, SQ-MDP-05 (miners_delight = 51), SQ-CDFW-02, the SQ-DCM-02 recipe count.
+- Product fixes in wave 2, built and not installed: Common 1.3.0+89638bd4e.dirty-468167.2611301515 (Splash Milk recipe
+  namespace alias, SQ-DCM-02 PASS), Devtools 1.0.0+89638bd4e.dirty-df1ccd.2611301515 (rdetail step fluids, SQ-CEQ-04
+  PASS). Both built from a tree with other sessions' uncommitted work.
+- Owner questions: none open.
