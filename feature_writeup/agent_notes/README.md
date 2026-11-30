@@ -15,6 +15,7 @@ Rules: status (built, deployed, tested, versions) lives in [README.md](../README
 - [Loading perf hooks](perf-load-hooks-gotchas.md) — a canceling RETURN inject (Rails on NbtUtils.update) hides later RETURN injects: time from the callers; @MixinMerged names who hooks a method; Java 17 JFR filename has no %t
 - [Tools batch their git work](tool-git-batching.md) — one git call per commit, sorted index + bisect for path prefixes, never a per-row scan; A/B old vs new in one process (qplan 95 s -> 38 s, 2026-11-29)
 - [Helpers in a mixin package crash](mixin-package-helpers.md) — no nested/inner/helper classes under a mixins.json `package`; IllegalClassLoadError at load
+- [Name-only mixin selector](mixin-name-only-selector.md) — `method = "execute"` takes only the first overload (MCreator: the wrapper, not the event body); use `execute*` or a descriptor; javap the target before a boot
 - [Deploy pipeline](deploy-pipeline.md); [root Gradle](root-gradle-build.md); [patcherMod = Creative Common since 2026-11-04](creative-common-coremod.md)
 - [Jar startup scripts](kubejs-jar-startup-scripts.md): Creative Common loads `kubejs_startup/` from jars; each script pack has its own scope, only `global` is shared
 - [Farmer's Structures donor](farmers-structures-donor.md) — ARR 1.0.6 jar read from farmers_upstream/, converted in memory by Creative Common

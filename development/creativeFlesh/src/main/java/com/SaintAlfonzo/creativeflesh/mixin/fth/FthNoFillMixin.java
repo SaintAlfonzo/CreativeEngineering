@@ -20,7 +20,10 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 		SmallSCP6106RightClickedOnEntityProcedure.class}, remap = false)
 public abstract class FthNoFillMixin {
 
-	@Redirect(method = "execute", require = 1, at = @At(value = "INVOKE",
+	// "execute*": MobAngerProcedure has two overloads, the public wrapper first (no /fill) and the private event one (26
+	// /fill calls). A name-only selector takes only the first method of that name (Mixin 0.8.5), which crashed the
+	// load ("0/1 succeeded"); the wildcard scans both. require = 1 counts per target class.
+	@Redirect(method = "execute*", require = 1, at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/commands/Commands;m_230957_(Lnet/minecraft/commands/CommandSourceStack;Ljava/lang/String;)I"))
 	private static int creativeflesh$noFill(Commands commands, CommandSourceStack source, String command) {
 		String trimmed = command.startsWith("/") ? command.substring(1) : command;

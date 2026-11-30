@@ -56,7 +56,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 }, remap = false)
 public abstract class FthCancelProceduresMixin {
 
-	@Inject(method = "execute", at = @At("HEAD"), cancellable = true)
+	// "execute*": MobDiesWithInfectionProcedure and PlayerScrapsLogsProcedure have a public execute(...) wrapper first
+	// and a private execute(Event, ...) that their event handler calls; a name-only selector would cancel only the
+	// wrapper (Mixin 0.8.5 takes the first match), so the event path kept running. The wildcard cancels both.
+	@Inject(method = "execute*", at = @At("HEAD"), cancellable = true, require = 1)
 	private static void creativeflesh$off(CallbackInfo ci) {
 		ci.cancel();
 	}
