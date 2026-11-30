@@ -1964,56 +1964,48 @@ shell python3 -c "import math; q0=({S5QA1},{S5QA2},{S5QA3}); q1=({S5QB1},{S5QB2}
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
 look rows/SQ-PSM-08.shell.txt: at 30 the squid's movement is ordinary wandering; after the 12-block tp it moves away and stops past about 24
 
-## SQ-PSM-09 | natural squid, glow squid and dolphin babies, 2-6 %
+## SQ-PSM-09 | natural squid, glow squid and dolphin babies through the real natural spawner
 @phase long
 @group B
-@commands forceload an ocean area plus a cave-water area, qa there, `kill` squid / glow squid / dolphins, wait 600 s; `scoreboard objectives add age dummy`; `execute as @e[type=minecraft:squid] store result score @s age run data get entity @s Age` (same for glow_squid, dolphin); count all and `scores={age=..-1}`
-@pass natural babies seen, share about 2-5 % squid and glow squid, 2-6 % dolphins when 60+ of a type are counted; first of a pack never a baby
-@fails 0 babies among 60+: natural path differs from SQ-OM-13 (check `MobBabyMixin` in the class dump); few squid at all: water_creature cap held by Alex's Mobs (record counts for the owner)
-@jars creativecommon
+@commands locate an ocean and a deep ocean, a bot 40 blocks east of each; `/cdevtest natspawn X Z water_creature calls=50000` on the ocean chunk, `... underground_water_creature calls=50000` on the deep ocean chunk (vanilla `NaturalSpawner.spawnCategoryForChunk` without the mob cap; mobs discarded after each call)
+@pass squid n 1500+ with pct 1.2 to 3.8; dolphin n 1000+ with pct 1.2 to 4.8; glow squid n 1000+ with pct 1.8 to 5.5; first_baby 0 for every type (the first mob of a call is the first of its pack). Expected (baby_mobs.md "Babies never spawn": only pack members after the first roll; the vanilla pack loop also stops a call at 4 mobs, simulated 2026-11-30): squid about 2.5 %, dolphin 2.9 %, glow squid 3.7 %; the bands are about 3 sigma at the minimum n
+@fails first_baby above 0: the first of a pack rolled (BabyAges.rollBaby group size check); pct 0 with n in range: the natural path misses MobBabyMixin's finalizeSpawn hook (class dump); pct above the band: a chance config is not the 1.21.2 value (babymobs-common.toml); n under the minimum: the bot or the chunk is wrong (the summary line's biome and nearest_player, 24 to 128 needed), or raise calls: BATCH-FAULT, not a product fail
+@jars creativecommon creativeworldgen
 @from batches/r1102b/s5_B.qb
-@reviewed 2026-11-28
-# own capture (r1120fix 2026-11-20): {S5O} came from SQ-PSM-08; rows run alone
+@reviewed 2026-11-30
+# BF-FIX r1130pub (twice BATCH-FAULT): 3 x 12000 warped ticks in a deep ocean gave 5 glow squid, 0 squid, 0 dolphins. The water mob caps are 5 per category and deep_ocean's water_creature list is squid 1 and dolphin 1 of weight 18 (Alex's Mobs sharks, whales, giant squid), so 60 of a type never gather. Rewritten 2026-11-30 to run the real natural spawner many times on one chunk: minecraft:ocean (water_creature squid 1, dolphin 1, nothing else) and deep_ocean's underground_water_creature (glow squid only). A summon or a spawner passes no pack group to finalizeSpawn, so neither can test the baby roll
+# own captures: {S5P} ocean, {S5O} deep ocean (was SQ-PSM-08's capture before r1120fix); rows run alone
+> locate biome minecraft:ocean
+waitlog (The nearest minecraft:ocean is at|Could not find a biome of type "?minecraft:ocean) 600
+capture S5P The nearest minecraft:ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > locate biome minecraft:deep_ocean
 waitlog (The nearest minecraft:deep_ocean is at|Could not find a biome of type "?minecraft:deep_ocean) 600
 capture S5O The nearest minecraft:deep_ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {S5O1-48} {S5O3-48} {S5O1+48} {S5O3+48}
+> forceload add {S5P1-16} {S5P3-16} {S5P1+56} {S5P3+16}
+> forceload add {S5O1-16} {S5O3-16} {S5O1+56} {S5O3+16}
 sleep 10
-> setblock {S5O1} 64 {S5O3} minecraft:glass
-> pbot spawn s5sq {S5O1} 65 {S5O3} minecraft:overworld survival
+> setblock {S5P1+40} 64 {S5P3} minecraft:glass
+> setblock {S5O1+40} 64 {S5O3} minecraft:glass
+> pbot spawn s5sq {S5P1+40} 65 {S5P3} minecraft:overworld survival
+> pbot spawn s5gs {S5O1+40} 65 {S5O3} minecraft:overworld survival
 sleep 5
-> kill @e[type=minecraft:squid]
-> kill @e[type=minecraft:glow_squid]
-> kill @e[type=minecraft:dolphin]
-> scoreboard objectives add s5age dummy
-> scoreboard objectives add s5n dummy
-# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): one 12000-tick warp gave squid 0, glow squid 6, dolphin 0 (under the 60 needed for a share); three warps (36000 ticks) let more spawn before the count, and the counts still under 60 stay inconclusive with the mobcap line recorded
-repeat 3
-> cdevtest tickwarp 12000
-waitlog \[cdevtest\] verb=tickwarp end=done 900
-end
-> execute as @e[type=minecraft:squid] store result score @s s5age run data get entity @s Age
-> execute store result score #squid s5n if entity @e[type=minecraft:squid]
-> execute store result score #squid_baby s5n if entity @e[type=minecraft:squid,scores={s5age=..-1}]
-> scoreboard players get #squid s5n
-> scoreboard players get #squid_baby s5n
-> execute as @e[type=minecraft:glow_squid] store result score @s s5age run data get entity @s Age
-> execute store result score #glow_squid s5n if entity @e[type=minecraft:glow_squid]
-> execute store result score #glow_squid_baby s5n if entity @e[type=minecraft:glow_squid,scores={s5age=..-1}]
-> scoreboard players get #glow_squid s5n
-> scoreboard players get #glow_squid_baby s5n
-> execute as @e[type=minecraft:dolphin] store result score @s s5age run data get entity @s Age
-> execute store result score #dolphin s5n if entity @e[type=minecraft:dolphin]
-> execute store result score #dolphin_baby s5n if entity @e[type=minecraft:dolphin,scores={s5age=..-1}]
-> scoreboard players get #dolphin s5n
-> scoreboard players get #dolphin_baby s5n
-> cdevperf mobcap
+> cdevtest natspawn {S5P1} {S5P3} water_creature calls=50000
+waitlog \[cdevtest\] verb=natspawn done= 600
+> cdevtest natspawn {S5O1} {S5O3} underground_water_creature calls=50000
+waitlog \[cdevtest\] verb=natspawn done= 600
 sleep 2
 > pbot remove s5sq
-> forceload remove {S5O1-48} {S5O3-48} {S5O1+48} {S5O3+48}
-expect #squid has \d+ \[s5n\]
-reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
-look counts (#type has N): with 60+ of a type, babies about 2-5 % squid and glow squid, 2-6 % dolphins; few squid: record the mobcap line (water_creature cap held by Alex's Mobs?)
+> pbot remove s5gs
+> forceload remove {S5P1-16} {S5P3-16} {S5P1+56} {S5P3+16}
+> forceload remove {S5O1-16} {S5O3-16} {S5O1+56} {S5O3+16}
+expect \[cdevtest\] verb=natspawn calls=50000 mobs=\d+ chunk=\S+ category=water_creature biome=
+expect \[cdevtest\] verb=natspawn calls=50000 mobs=\d+ chunk=\S+ category=underground_water_creature
+expect \[cdevtest\] verb=natspawn type=minecraft:squid n=(1[5-9]\d\d|[2-9]\d{3}|\d{5,}) baby=\d+ pct=(1\.[2-9]\d*|2(\.\d+)?|3(\.[0-7]\d*)?) first=\d+ first_baby=0$
+expect \[cdevtest\] verb=natspawn type=minecraft:dolphin n=\d{4,} baby=\d+ pct=(1\.[2-9]\d*|[23](\.\d+)?|4(\.[0-7]\d*)?) first=\d+ first_baby=0$
+expect \[cdevtest\] verb=natspawn type=minecraft:glow_squid n=\d{4,} baby=\d+ pct=(1\.[89]\d*|[234](\.\d+)?|5(\.[0-4]\d*)?) first=\d+ first_baby=0$
+reject \[cdevtest\] verb=natspawn type=\S+ .*first_baby=[1-9]
+reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[cdevtest\] .*(done=0|error=))
+look the natspawn lines: n, baby, pct per type and the two summary lines (biome: the located point can sit on an ocean edge, any ocean has the same squid and dolphin pack sizes; nearest_player 24 to 128; ms); record the three shares for baby_mobs.md BM-06
 
 @@text
 @@text Results: not run yet.

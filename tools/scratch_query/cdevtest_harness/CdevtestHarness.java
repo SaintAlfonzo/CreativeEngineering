@@ -1,5 +1,6 @@
 import com.SaintAlfonzo.creativedevtools.test.GroundJudge;
 import com.SaintAlfonzo.creativedevtools.test.GroundJudge.Kind;
+import com.SaintAlfonzo.creativedevtools.test.SpawnTally;
 import com.SaintAlfonzo.creativedevtools.test.TestArgs;
 import com.SaintAlfonzo.creativedevtools.test.TestLine;
 
@@ -115,6 +116,19 @@ public class CdevtestHarness {
 		eq("floats first y", GroundJudge.floats("minecraft:sand", null), false);
 		eq("list", GroundJudge.list("minecraft:plains, minecraft:desert,,"), "[minecraft:plains, minecraft:desert]");
 		bad("list empty", () -> GroundJudge.list(" , "), "missing ids");
+		// natspawn tally: per type counts, first-of-call counts, pct to 3 decimals, sorted types
+		SpawnTally st = new SpawnTally();
+		st.add("minecraft:squid", false, true);
+		st.add("minecraft:squid", true, false);
+		st.add("minecraft:squid", false, false);
+		st.add("minecraft:dolphin", true, true);
+		SpawnTally.Row sq = st.rows().get("minecraft:squid");
+		eq("tally squid", sq.n + "/" + sq.baby + "/" + sq.first + "/" + sq.firstBaby, "3/1/1/0");
+		eq("tally pct", sq.pct(), 33.333);
+		eq("tally first baby", st.rows().get("minecraft:dolphin").firstBaby, 1);
+		eq("tally order", st.rows().keySet(), "[minecraft:dolphin, minecraft:squid]");
+		eq("tally mobs", st.mobs(), 4);
+		eq("tally empty pct", new SpawnTally.Row().pct(), 0.0);
 		System.out.println(fail == 0 ? "PASS " + pass : "FAILED " + fail + " of " + (pass + fail));
 		System.exit(fail == 0 ? 0 : 1);
 	}

@@ -80,7 +80,7 @@ world that loses the jar keeps every squid and dolphin, grown up (their `Age` ta
   vanilla (squid 1-4, glow squid 4-6, dolphin 1-2; `mob_spawns.json` has no rule for them). Babies are rare by design:
   only members after the first roll, so at full pack sizes about 1 squid in 33, 1 dolphin in 30 and 1 glow squid in 25 is a baby, and the
   `water_creature` cap (5 per player) is shared with Alex's Mobs' orcas, whales and sharks, so few squid packs spawn
-  at all. SQ-OM-13 / -14 only fed packs through `finalizeSpawn` by command; a natural-spawn count is queued (SQ-PSM).
+  at all. SQ-OM-13 / -14 only fed packs through `finalizeSpawn` by command; the natural-spawn count is SQ-PSM-09: since 2026-11-30 it runs vanilla's natural spawner on one ocean and one deep ocean chunk 50000 times each (`/cdevtest natspawn`, no mob cap) and checks the share against these pack rules (simulated about 2.5 % squid, 2.9 % dolphins, 3.7 % glow squid; a call also stops at 4 mobs).
   Raising the chances or letting the first of a pack roll too is an owner decision (the 1.21.2 values are vanilla).
 - **Spawn egg on an adult (fixed 2026-11-01):** vanilla's `spawnOffspringFromSpawnEgg` creates the mob, calls
   `Mob.setBaby(true)` and drops it unless `isBaby()` is then true. `Mob.setBaby` is empty in 1.19.2 and squid /
