@@ -716,7 +716,7 @@ Live rows are in [scratch_queue.md](testing/scratch_queue.md) section "SQ-RP" (f
 | RPI-10, RPI-31 death | CQ-RPI-10 | | RPI-29 respec grays its own slot | CQ-RPI-24 |
 | RPI-11 widget | CQ-RPI-11 | | RPI-30 panel lists losses | CQ-RPI-06 |
 | RPI-12 effect display | CQ-RPI-04, -12 | | RPI-32 paid-action red lines | CQ-RPI-07 |
-| RPI-13 potion of the same effect | CQ-RPI-13 | | RPI-33 Fleet-Footed two players (now Compat) | CQ-RPI-26, SQ-RPI-97 (two perf bots; replaces CQ-RPI-95, 2026-11-30) |
+| RPI-13 potion of the same effect | CQ-RPI-13 | | RPI-33 Fleet-Footed two players (now Compat) | SQ-RPI-97 (two perf bots; supersedes CQ-RPI-26 and CQ-RPI-95, 2026-11-30) |
 | RPI-14 message queue | CQ-RPI-03 | | RPI-34, RPI-38 covered slot line | CQ-RPI-23 |
 | RPI-15 Diet Log pages | CQ-RPI-14 | | RPI-35, RPI-20 missing-mod entry | SQ-RPI-03 |
 | RPI-16 Liquid Diet Log | CQ-RPI-15 | | RPI-36 book recipes | CQ-RPI-02, SQ-RPI-06 |

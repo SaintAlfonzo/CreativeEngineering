@@ -1,13 +1,13 @@
 # Plan: Raspberry Pie 2.0.0, XP from new foods (2026-11-28)
 
-<!-- generated:status_index begin open_work sha1=cc9c14c2154f -->
+<!-- generated:status_index begin open_work sha1=cac16261c1cc -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 3), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `food-tuning #70` | Planned | SQ-RPI-09 to SQ-RPI-13 | Raspberry Pie 2.0 P1: XP from new foods (hunger, saturation, diversity, effects; x 1.003^n, cap 1000; config; Carrot resetOnDeath default pinned false) |
 | `food-tuning #71` | Planned | CQ-RPI-94 | Raspberry Pie 2.0 P2: 'You got experience from eating a new food' message, XP green, waiting copies merge and move to the back |
-| `food-tuning #72` | Planned | CQ-RPI-95 | Raspberry Pie 2.0 P3: Food Dictionary Experience page after the stats page; mod version 2.0.0 |
+| `food-tuning #72` | Planned | CQ-RPI-98 | Raspberry Pie 2.0 P3: Food Dictionary Experience page after the stats page; mod version 2.0.0 |
 <!-- generated:status_index end open_work -->
 
 Owner notes from `todo/scratchpad.md` (block "xp from eating food?"), taken in 2026-11-28 with the intake skill.
@@ -96,7 +96,7 @@ average foods only near the end of the pack's list; packs with more foods hit it
 - SQ-RPI-12: Carrot clear then re-eat pays again (R6); `resetOnDeath` absent from a fresh `solcarrot-server.toml` defaults false.
 - SQ-RPI-13: `[newFoodXp] enabled = false` pays nothing.
 - CQ-RPI-94: message text, color, no amount; three new foods eaten quickly show one line, moved to the back of the queue.
-- CQ-RPI-95: Experience page sits after the stats page and is hidden when the feature is off.
+- CQ-RPI-98: Experience page sits after the stats page and is hidden when the feature is off.
 
 ## History
 

@@ -160,8 +160,8 @@ unchanged from Compat; credit and MIT text in `NOTICE-thirdparty-designdecor.txt
 `creativeengineering-NOTICE-thirdparty-designdecor.txt`). Texture: DR-C18 exemption (W2) moved with it, still `redo`
 in `texture_sources/sources.csv`. Saves: `data/creativeengineering/swaps/compat_return.json` turns
 `creativecompat:weathered_cardboard_box` (dev and test worlds since 2026-11-10) back into this id; Compat's own swap
-list no longer lists the box. Tests: SQ-CEN-09 (id, tags, recipe), SQ-CEN-10 (old save with the Compat id; draft, needs
-an old-jar fixture), CQ-CEN-02 (look); SQ-UPG-03 now expects the Engineering id.
+list no longer lists the box. Tests: SQ-CEN-09 (id, tags, recipe), SQ-CEN-10 (old save with the Compat id; superseded, owner
+2026-11-30: the carry-over test is dropped), CQ-CEN-02 (look); SQ-UPG-03 now expects the Engineering id.
 
 ## 5. Tests
 

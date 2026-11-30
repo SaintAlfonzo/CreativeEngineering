@@ -173,6 +173,7 @@ look the makes line is the one splashing recipe (from design_decor:cardboard_box
 
 ## SQ-CEN-10 | old save: boxes saved under the Compat id come back as the Engineering box
 @group A (superflat; old save made in the row: a KubeJS fixture registers the old id for one boot)
+@superseded none (owner 2026-11-30: old weathered box id carry-over dropped)
 @commands Boot 2 with a fixture startup script registering `creativecompat:weathered_cardboard_box` (the box was a plain KubeJS block under that id before 2026-11-24; stands in for the a10d6a720 jars): place a box, put three in a chest, drop one (non-despawning item entity), `/save-all flush`. Boot 3 without the fixture on the installed jars: read the block, the chest and the item entity
 @pass boot 3 log: `[swaps] minecraft:block` and `[swaps] minecraft:item` remap lines, nothing unresolved; the placed box, the chest stack and the dropped item read `creativeengineering:weathered_cardboard_box`
 @fails box gone or air: `compat_return.json` missing from the Engineering jar (`data/creativeengineering/swaps/`) or not read (`SwapLists`, `SwapRemapper`); unresolved: the survivor not registered (Engineering startup script failed); `Unknown block type` on boot 2: the fixture script did not register the old id (logs/kubejs/startup.log)
