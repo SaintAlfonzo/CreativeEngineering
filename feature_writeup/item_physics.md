@@ -2,7 +2,7 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=5616042648ce -->
+<!-- generated:status_index begin open_work sha1=f8591836cab1 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 12 open TODO rows (Planned 7, Testing 5), 0 Complete.
 
 | Id | Status | Tests | Change |
@@ -12,7 +12,7 @@
 | `item-physics #14` | Planned | S P T | Family rework from the 2026-11-28 rulings: lavaproof rename, storage forms, code fire-resistant items, coral, specials, leftovers by mod |
 | `item-physics #15` | Planned |  | Long-tail leftovers: agent proposes a family per item in the leftovers CSV for the owner to edit |
 | `item-physics #16` | Planned | S P T | Drinks sink and burn to their empty container; timed fire transforms (wood 1 s, glass 5 s, configurable per item); two random glass burn paths to dirty shards |
-| `item-physics #17` | Planned | S P | Glass recipes: furnace glass -> dirty glass -> dirty shards (Quark clean glass removed); blast furnace glass -> shards -> dirty shards; at most half value |
+| `item-physics #17` | Planned | S P | Glass recipes: furnace glass -> dirty glass -> dirty shard (Quark clean glass removed); blast furnace glass -> shard -> dirty shard; 1 shard per recipe |
 | `items/item-physics #7` | Planned | S P T | Player speed in lava; Lava Vision shown as Lava Swimmer: water-like lava movement and built-in fire immunity |
 | `items/item-physics #1` | Testing | S P | Fire / lava split, float / sink tags, burn transforms |
 | `items/item-physics #2` | Testing | S+ P | Classify modded items |
@@ -217,7 +217,7 @@ Replaces R8 of plan_scratch_fixes_r1126q.md (Rustic Delight coffees in the food 
   crafting value. Every glass shard burns to dirty shards after the delay.
 - Furnace: glass -> dirty glass, dirty glass -> dirty shards (replaces Quark's dirty glass -> clean glass recipe).
 - Blast furnace: glass -> clear or colored shards, shards -> dirty shards.
-- Shard outputs of both machines are at most half the input's glass value, and 1 where the recipe cannot give more.
+- Every furnace and blast furnace recipe that gives shards returns exactly 1 shard (owner, 2026-11-30).
 - Wood keeps its 25 % ash chance, after the 1 s delay (owner, 2026-11-30).
 - An empty glass bottle gives 0 to 2 shards.
 - Canned sodas pop after 5 s with `pneumaticcraft:short_hiss` (vanilla fire extinguish sound without

@@ -107,8 +107,11 @@ Push direction: ruled in R37.
 | R50 | Pylon defaults | 8 blocks per pylon; loss is IE's per-16-blocks wire loss of the tier, averaged over the pylon |
 | R51 | Insulated recipe | 1 metal block (any shape) + 1 rubber -> 1 insulated block of that shape |
 | R52 | Breaking and unhammering | Breaking a block in the row (not a state toggle) returns both connectors to the unembedded state. Unhammering one connector unembeds both. Mining the block a connector is supported by drops that connector and unembeds the other |
-| R53 | Faraday recycling | Each of the four armor pieces smelts into 1 aluminum ingot (replaces IE's nugget). The glove has no recycling ruled |
-| R54 | Collision with a shocked entity (2026-11-30) | Any shocked mob or player passes it on to any mob or player: III gives II for 2 s, II gives I for 1 s, I gives no effect, push only. Push 0.2 away from the shocked entity and back along the direction of approach (blocks and wires 0.4), no damage. A short per-pair cooldown stops bouncing back and forth. The full Faraday set blocks it |
+| R53 | Faraday recycling | Each of the four armor pieces smelts into 1 aluminum ingot (replaces IE's nugget). Glove recycling: R56 |
+| R54 | Collision with a shocked entity (2026-11-30) | Any shocked mob or player passes it on to any mob or player: III gives II for 2 s, II gives I for 1 s, I gives no effect, push only. Push 0.2 away from the shocked entity and back along the direction of approach (blocks and wires 0.4), no damage. Cooldown: R57. The full Faraday set blocks it |
+| R55 | Energy per shock (2026-11-30) | Each entity shocked by an electrified row or pylon uses a configurable amount of energy per voltage level, drawn as a live wire shock draws it |
+| R56 | Glove recycling (completes R53) | The Faraday Glove can be recycled, as the armor pieces (1 aluminum ingot) |
+| R57 | Contact cooldown and levels (completes R54) | An entity has a 1 s cooldown before it can pass Shocked back, and never passes it to an entity whose Shocked level is already equal to or higher than the level it would give |
 
 ## 3. Development plan
 
