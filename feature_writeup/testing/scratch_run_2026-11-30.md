@@ -578,3 +578,4 @@ superseded and draft rows left out; cheapest first. Runs until the owner stops i
   (step 44 up) and pass w2r3 (perf/runs/r1130w2r3, 7 rows: SQ-CDJ-09, SQ-CEN-01, -05, SQ-CEQ-04, SQ-CM-31, SQ-DCM-02,
   SQ-MDP-05; running since 15:20, the chain resumes wave 2 after it). rerun.txt empty. Wave 2 from step 44 and w2r3 run
   on the new Common/Devtools builds (15:18 line). EFX row text items not yet sent to main.
+- 15:50 Resume note (successor runner 4 handing back): judged through step 43 (s42) plus passes w2r1 to w2r3; wave 2 running at step 44 (EFX section 2), driver alive. Next to judge: s43_res onward. rerun.txt holds SQ-EFX-18 (new row, ddf6d41df; field-order miss on the first expect = BATCH-FAULT for the row fixer, look decides) for pass w2r4. Held for the end `/dumpall`: SQ-CDFW-02, SQ-CDJ-09, SQ-MDP-05 (miners_delight 51), SQ-DCM-02 recipe-count re-check. fgdtest Weak Stomach result (s36 log) still to report once its rows are judged.
