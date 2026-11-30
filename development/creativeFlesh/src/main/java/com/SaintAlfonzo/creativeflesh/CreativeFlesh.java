@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.creativeflesh;
 
+import com.SaintAlfonzo.creativeflesh.conversion.ConversionNet;
 import com.SaintAlfonzo.creativeflesh.entrails.Entrails;
 import com.SaintAlfonzo.creativeflesh.harvest.Harvesting;
 import com.mojang.logging.LogUtils;
@@ -34,6 +35,8 @@ public class CreativeFlesh {
 		// Flesh mob type, Entrails (D5): config, the wall vein feature, Entrails map color.
 		ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CFConfig.SPEC, MOD_ID + "-common.toml");
 		Entrails.register(modBus);
+		// Conversions in the Heap (D6): the effect and shake packets; the events are @EventBusSubscriber classes.
+		ConversionNet.register();
 		LOGGER.info("[creativeflesh] loaded: Visceral Heap and flesh content on");
 	}
 

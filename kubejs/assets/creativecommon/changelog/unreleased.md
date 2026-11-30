@@ -677,6 +677,13 @@
 - **New:** Flesh mobs drop Flesh Slices, Flesh Tendons, Hair, Pus Bubbles and Biomancy parts on a player kill, each mob from its own list; Living Flesh drops from every flesh mob, at 2.5% from most.
 - **New:** Each Looting or Harvesting level adds up to 2 more Flesh Slices and 1 more of each other drop; Harvesting also multiplies each drop chance by its level.
 - **New:** Flesh mobs drop no Flesh, Porous Flesh or Entrails blocks.
+- **New:** In the Visceral Heap, villagers, witches, wandering traders and pillagers standing on Flesh, Porous Flesh or Entrails shake like a curing zombie villager and after 10 seconds turn into Flesh Humanoids or Flesh Pillagers.
+- **New:** A mob converting on flesh stops shaking when it steps off; back on flesh its 10 seconds start over.
+- **New:** In the Visceral Heap, a mob killed by a flesh mob while not burning comes back as a flesh mob and still drops its normal loot.
+- **New:** Villagers, witches, zombies, husks, drowned, piglins and zombified piglins come back as Flesh Humanoids, pillagers as Flesh Pillagers.
+- **New:** Animals as wide as a cow or wider come back as Flesh Animals, smaller ones such as chickens and rabbits as Pinchers.
+- **New:** A player killed by a flesh mob in the Visceral Heap leaves the usual corpse, and a Flesh Humanoid rises at the spot.
+- **New:** A conversion bursts into a red cloud with large flesh chunks falling to the ground; the new mob keeps the old one's name.
 
 ## Harvesting <!-- icon: biomancy:despoil_sickle -->
 

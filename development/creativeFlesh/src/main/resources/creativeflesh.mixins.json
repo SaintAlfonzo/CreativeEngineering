@@ -34,7 +34,8 @@
 		"items.HiddenItemsTabMixin"
 	],
 	"client": [
-		"fth.client.FthEntityRenderersMixin"
+		"fth.client.FthEntityRenderersMixin",
+		"conversion.client.ConvertingShakeMixin"
 	],
 	"server": []
 }

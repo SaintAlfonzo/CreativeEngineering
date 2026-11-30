@@ -43,7 +43,10 @@ the biome: [visceral_heap.md](visceral_heap.md). Test prefix `FTH-` (rows `featu
 - D5 (2026-11-29, TODO `mod-integration #39`): the flesh mob type (Smite, fire x3, hazard AI), the Flesh Pillager's
   cutting hits, the flesh mob loot tables from flesh_loot.csv (section 9), Entrails as a Heap material (section 10);
   config `creativeflesh-common.toml`.
-- Phases D6 and D7 (conversions, incubators) add their code here (plan section 12).
+- D6 (2026-11-29, TODO `mod-integration #40`): conversions in the Heap: standing on flesh (villager, witch, wandering
+  trader, pillager), killed by a flesh mob (R9 humanoids, animals by width), players with a corpse plus a Flesh Humanoid,
+  the red cloud and falling flesh chunks (section 11).
+- Phase D7 (incubators) adds its code here (plan section 12).
 
 ## 1. The gate (A3)
 
@@ -386,7 +389,65 @@ the kept mobs' `awardKillScore` procedures (`SCP6101ThisEntityKillsAnotherOne`, 
 are canceled (section 4), so a death conversion goes on Forge's `LivingDeathEvent` (killer = `source.getEntity()`); the
 Flesh Pillager's kills come as msgId `creativeflesh.slash`, the others as `mob`.
 
-## 11. Tests
+## 11. Conversions in the Heap (D6, `#40`)
+
+Plan: [plan_flesh_that_hates.md](plan_flesh_that_hates.md) section 4 (R1, R3, R9, R10; intake 10 to 14, 24). Code in
+`conversion/`; config `[conversion]` in `config/creativeflesh-common.toml` (`CFConfig.CONVERSION`). Data-driven lists are
+Creative Flesh tags (A1: the plan's `creativeworldgen` namespace is `creativeflesh`).
+
+| Tag | Holds |
+|---|---|
+| `#creativeflesh:conversion_ground` (block) | BOP Flesh, Porous Flesh and the Entrails set (Entrails is a Heap flesh material since D5, so it counts) |
+| `#creativeflesh:flesh_converts/standing` | villager, witch, wandering trader, pillager (4.1) |
+| `#creativeflesh:flesh_converts/pillager` | pillager -> Flesh Pillager (both conversions) |
+| `#creativeflesh:flesh_converts/humanoid` | R9: player, villager, wandering trader, witch, zombie, husk, drowned, zombie villager, piglin, piglin brute, zombified piglin -> Flesh Humanoid |
+| `#creativeflesh:flesh_converts/large`, `/small` | empty overrides: -> Flesh Animal, -> Pincher (R3) |
+
+**Standing conversion (4.1, R10)** (`StandingConversion`, `LivingTickEvent`): every `standCheckTicks` (20, offset by
+entity id) a `/standing` mob on the ground on `conversion_ground` in `biomesoplenty:visceral_heap` starts or advances a
+timer; at `standConvertTicks` (200) it becomes a Flesh Pillager (`/pillager`) or a Flesh Humanoid and the old mob is
+discarded (a villager frees its job site, bed and meeting point first). Off the ground tag or out of the Heap the timer
+is dropped; back on flesh it starts at 0. The timer is `creativeflesh.standConvert` in the mob's Forge persistent data
+(`ForgeData`), saved with the mob, so a conversion carries over a save and reload. Shake: packet `Converting` to the
+mob's trackers at start and stop and on start of tracking; the client keeps a flag in its own copy's persistent data and
+`mixin/conversion/client/ConvertingShakeMixin` makes `LivingEntityRenderer.isShaking` true, the curing zombie villager's
+shake. FTH's own shake effect is a camera shake for players and is not used.
+
+**Death conversion (4.2, R1, R3, R9)** (`DeathConversion`, `LivingDeathEvent` at LOWEST, skipped when canceled): the
+killer `source.getEntity()` is a flesh mob (`FleshMobs.isFlesh`; melee `mob`, the Flesh Pillager's `creativeflesh.slash`,
+projectiles by owner), the victim is not a flesh mob, not burning (`isOnFire`) and inside the Heap. Target
+(`FleshConversions.targetOf`): `/pillager`, `/humanoid`, `/large`, `/small`, then any `Animal` by hitbox width against
+`largeAnimalWidth` (0.9). The death is only recorded; at the end of the server tick the flesh mob spawns at the death
+spot and rotation and a non-player victim's body is discarded. By then `die()` has dropped the victim's loot and XP as
+usual, so normal drops are kept (only the death animation is cut). Players: never discarded; the death, the respawn and
+the Corpse mod's corpse go on untouched, a Flesh Humanoid spawns at the death spot.
+
+**Effect (4.3)** (`FleshConversions.effect`, packet `Effect`, `client/ConversionClient`): one packet to the chunk's
+trackers with the old hitbox; red dust (`dustPerBlock` 40 per cubic block, `dustMin` 20, `dustMax` 400) and BOP Flesh
+item-break particles that fall with gravity (`chunksPerBlock` 8, `chunksMin` 6, `chunksMax` 80, `chunkScale` 2.0); sound
+`flesh_that_hates:block.flesh_block.break` (`sound`, `soundVolume` 1.0). The new mob takes the old one's custom name
+(and its visibility) and persistence, is finalized as a `CONVERSION` spawn (so the Humanoid gets a uniform model,
+section 4, and the Animal one of its 2) and fires `LivingConversionEvent.Post`. A player's Flesh Humanoid is unnamed.
+
+| Config key | Default | Use |
+|---|---|---|
+| `standingConversion`, `deathConversion` | true | switches |
+| `standConvertTicks` | 200 | 10 s on flesh |
+| `standCheckTicks` | 20 | check interval |
+| `largeAnimalWidth` | 0.9 | Flesh Animal at or above, Pincher below |
+| `dustPerBlock`, `dustMin`, `dustMax` | 40, 20, 400 | red dust |
+| `chunksPerBlock`, `chunksMin`, `chunksMax`, `chunkScale` | 8, 6, 80, 2.0 | falling flesh chunks |
+| `sound`, `soundVolume` | `flesh_that_hates:block.flesh_block.break`, 1.0 | squelch |
+
+**For D7** (incubators): every server death that does not convert (anywhere, flesh mobs and players included) posts
+`conversion/UnconvertedDeathEvent` (a `LivingEvent` with `getSource()`) on the Forge bus after the decision; lifeforce
+listens there and filters by the chunk's claimer. Incubator spawns reuse `FleshConversions.spawn(level, typeId, pos,
+yRot, xRot, MobSpawnType)` (create, finalize, add; null on failure) and `FleshConversions.effect(level, box)` (the cloud
+and squelch over any box); `FleshConversions.inHeap`, `GROUND` and `HEAP` are public. Channel
+`creativeflesh:conversion` (`ConversionNet`, messages 1 `Effect`, 2 `Converting`). Config: one nested class per toml
+section in `CFConfig` (`FLESH_MOBS`, `CONVERSION`); add `[incubators]` the same way.
+
+## 12. Tests
 
 | ID | Check | Row |
 |---|---|---|
@@ -414,3 +475,6 @@ Flesh Pillager's kills come as msgId `creativeflesh.slash`, the others as `mob`.
 | FTH-50 | Entrails tags, walk tier, tool; feel, sounds, drip, map color | SQ-FTH-50, CQ-FTH-50 |
 | FTH-51, -52 | Entrails veins and globs in the Heap | SQ-FTH-51, CQ-FTH-50 |
 | FTH-53 | Entrails recipes | SQ-FTH-53 |
+| FTH-35 | Standing conversion: villager, witch, pillager on flesh in the Heap; netherrack; stepping off restarts; shake and cloud | SQ-FTH-35, CQ-FTH-35 |
+| FTH-36 | Death conversion: Pincher kills of a villager, zombified piglin, husk, cow, chicken in the Heap; no conversion outside it or by a player | SQ-FTH-36 |
+| FTH-37 | Player death: corpse with the items and a Flesh Humanoid | SQ-FTH-37 |
