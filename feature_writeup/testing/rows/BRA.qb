@@ -36,11 +36,11 @@ look surface_audit.json: asphalt tier asphalt, soul_sand no tier speedFactor 0.4
 ## SQ-BRA-03 | blockrunner_scan.py --audit
 @group A
 @commands after 02: `python3 tools/blockrunner_scan.py --audit kubejs/exported/surface_audit.json` (BR-60)
-@pass untiered list holds only `minecraft:magma_block` (exit 3) or nothing; outlier list printed
+@pass untiered list empty, exit 0 (magma and soul soil tiered natural_rough, every door, small block and Create: Framed glass tiered since TODO blockrunner #20, owner, 2026-11-29); outlier list printed
 @fails listed blocks: tier them in the `blocktags.js` audit block
 @from batches/r1111/a1.qb
 shell python3 $INST/tools/blockrunner_scan.py --audit kubejs/exported/surface_audit.json 2>&1 | tail -40; echo "exit=${PIPESTATUS[0]}" 
-look untiered list only minecraft:magma_block (exit 3) or empty
+look untiered list empty (exit=0)
 
 ## SQ-BRA-04 | tier tag members
 @group A

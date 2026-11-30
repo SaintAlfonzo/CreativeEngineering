@@ -109,22 +109,22 @@ blocks that carry no tags (see 6). Tiers are listed fastest first; `[surface.spe
 | `asphalt` | 1.50 | 19 | Asphalt | IP asphalt + slab/stair, D&D Painted Asphalt (16 colors, renamed 2026-10-30; friction reset, see 3.5) |
 | `concrete` | 1.40 | 75 | Concrete | 16 vanilla concretes, IE concrete (leaded, tile, brick, sheet…) and hempcrete, Engineer's Decor rebar concrete, Dustrial Decor cinder blocks |
 | `grating` | 1.30 | 52 | See-through walkway floors | Create Deco / Design n' Decor catwalks, Engineer's Decor steel catwalks and floor grating, Quark grate, Everything is Copper grates, Create and IE metal scaffolding (grate-top + standard), Dustrial Decor chain and iron-bar trapdoors |
-| `metal` | 1.25 | 1261 | Solid metal | storage blocks, every copper stage incl. waxed, sheet metal and plating (IE, Create Deco, Design n' Decor, Dustrial Decor, Architect's Palette), Railways locometal, davebuildingmod steel and boilers, Create copper shingles/tiles, metal fences, gates and trapdoors, CE plate and coil blocks, Canned Goods' sealed canned dirt |
+| `metal` | 1.25 | 1261 | Solid metal | storage blocks, every copper stage incl. waxed, sheet metal and plating (IE, Create Deco, Design n' Decor, Dustrial Decor, Architect's Palette), Railways locometal, davebuildingmod steel and boilers, Create copper shingles/tiles, metal fences, gates and trapdoors, CE plate and coil blocks, Canned Goods' sealed canned dirt, Power Grid copper plating, slab and stairs |
 | `slippery` | 1.25 | 17 | Ice and soap | ice, packed/blue/frosted ice, Architect's Palette packed-ice family, Supplementaries soap block, IW thin ice |
 | `constructed_smooth` | 1.25 | 748 | Cut, polished and tiled stone | smooth stone, polished granite, quartz block, glazed terracotta, dark prismarine, diamond/emerald blocks, Quark pillars, Supplementaries checker + daub, Create polished cut limestone, Botania quartz, pavement and azulejo, AE2 quartz and fluix, Twigs polished stones and columns, kitchen floors |
 | `constructed_brick` | 1.25 | 1877 | Bricks and masonry | bricks, stone/nether/mud bricks, deepslate tiles, prismarine, purpur, Quark shingles, every modded brick and tile family (Create Deco, Architect's Palette, Botania, Twigs, Clayworks, Design n' Decor castel, PneumaticCraft incl. plastic bricks, IE alloy/blast/coke brick), Mosaic Masonry bonds, Engineer's Decor clinker bricks and shingle roofs |
 | `natural_path` | 1.15 | 135 | Trodden ground | dirt path, coarse dirt, gravel, IE slag gravel, raked gravel, every cobblestone family incl. Botania metamorphic cobble, ballast, rocky dirt, dense grit |
-| `wood` | 1.10 | 863 | Wood | planks, logs, stripped wood, wooden slabs/stairs, wooden fences, fence gates and trapdoors, vanilla scaffolding, IE treated wood, Quark vertical planks/hollow logs/crates, Architect's Palette boards, Decorative Blocks beams and palisades, drawer trims, food crates, log piles, timber frames |
+| `wood` | 1.10 | 863 | Wood | planks, logs, stripped wood, wooden slabs/stairs, wooden fences, fence gates and trapdoors, vanilla scaffolding, IE treated wood, Quark vertical planks/hollow logs/crates, bamboo, Architect's Palette boards, Decorative Blocks beams and palisades, drawer trims, food crates, log piles, timber frames |
 | `natural_smooth` | 1.05 | 657 | Raw rock | stone, deepslate, tuff, calcite, terracotta, every ore (`#forge:ores`), obsidian, amethyst and budding amethyst, bone blocks, bedrock, Quark jasper/limestone/corundum, Create asurine, D&D gabbro, Botania livingrock, AE2 sky stone, Twigs schist/rhyolite/bloodstone, geode crystal blocks |
-| `machinery` | 1.00 | 1178 | Machines, logic and electronics | Create, D&D, Create addons, IE, IP, PneumaticCraft, AE2, ComputerCraft and peripherals, pipes, belts, casings, tanks, gates, SecurityCraft devices, pistons, hoppers, observers, redstone lamp, Quark magnets and pipes |
-| `functional` | 1.00 | 1473 | Workstations and magic or utility blocks | crafting tables, furnaces, smokers, anvils, cauldrons, stoves, ovens, cooking pots, kegs, Botania apothecaries, pools and spreaders, waystones, Botany Pots, Lightman's Currency traders, Supplementaries, Blocky Siege weapons, beacon, spawner, TNT |
-| `decorative` | 1.00 | 1498 | Decor with no walk material of its own | trim, girders, supports, vents, lamps, statues, headstones, coin piles, Architect's Palette nubs and lamps, davebuildingmod signs and vanta/ultra blocks, what is left of the decor and food mods |
+| `machinery` | 1.00 | 1178 | Machines, logic and electronics | Create, D&D, Create addons, IE, IP, PneumaticCraft, AE2, ComputerCraft and peripherals, pipes, belts, casings, tanks, gates, SecurityCraft devices, pistons, hoppers, observers, redstone lamp, Quark magnets and pipes, the rest of Power Grid, Biomancy's machines |
+| `functional` | 1.00 | 1473 | Workstations and magic or utility blocks | crafting tables, furnaces, smokers, anvils, cauldrons, stoves, ovens, cooking pots, kegs, Botania apothecaries, pools and spreaders, waystones, Botany Pots, Lightman's Currency traders, Supplementaries, Blocky Siege weapons, beacon, spawner, TNT, campfires, every door not in camouflage or another 1.00 tier (Dramatic Doors, vanilla, Everything is Copper, Biomancy) |
+| `decorative` | 1.00 | 1498 | Decor with no walk material of its own | trim, girders, supports, vents, lamps, statues, headstones, coin piles, Architect's Palette nubs and lamps, davebuildingmod signs and vanta/ultra blocks, bars, chains, ladders, lanterns, candles, glass panes, lightning rod, Everything is Copper buttons, Biomancy's flesh blocks and membranes (no flesh ruling yet), what is left of the decor and food mods |
 | `furniture` | 1.00 | 1980 | Furniture and storage | Handcrafted, Fantasy Furniture, redeco, Another Furniture, Storage Delight, Storage Drawers, cabinets, chests, barrels, shulker boxes, bookshelves, Every Compat furniture, backpacks |
-| `flora` | 1.00 | 92 | Plants you can stand on | cactus, chorus plant, big dripleaf, cocoa, Botania floating flowers, mushroom colonies, Neapolitan fronds and beanstalks |
+| `flora` | 1.00 | 92 | Plants you can stand on | cactus, chorus plant, big dripleaf, cocoa, Botania floating flowers, mushroom colonies, Neapolitan fronds and beanstalks, sea pickles |
 | `camouflage` | 1.00* | 169 | Blocks that copy another block's look | all FramedBlocks (minus the framing saw and item frames), all Copycats+, Create copycat panel/step. *Uses the camo's speed instead, see 3.3 |
-| `glass` | 1.00 | 222 | Glass | `#forge:glass`, tinted glass, Quark/Create:Framed framed glass, AE2 quartz glass, IE insulating/slag glass, Crystal Clear glass casings, panzerglass, Create windows, glass trapdoors, sea lantern, crystallized honey |
+| `glass` | 1.00 | 222 | Glass | `#forge:glass`, tinted glass, Quark/Create:Framed framed glass, AE2 quartz glass, IE insulating/slag glass, Crystal Clear glass casings, panzerglass, Create windows, glass trapdoors, sea lantern, crystallized honey, all of Create: Framed (glass doors and panes too) |
 | `dirt` | 1.00 | 26 | Leftover `#minecraft:dirt` (added last) | grass block, dirt, rooted dirt, Botania grasses and enchanted soil, FD rich soil, dirt/grass/loam slabs |
-| `natural_rough` | 0.92 | 98 | Rough, crumbly ground | podzol, mycelium, nylium, netherrack, basalt, coral blocks, raw ore blocks, ancient debris, coal/charcoal/coke blocks, glowstone, mangrove roots, IW and Twigs silt, compost |
+| `natural_rough` | 0.92 | 98 | Rough, crumbly ground | podzol, mycelium, nylium, netherrack, basalt, coral blocks, raw ore blocks, ancient debris, coal/charcoal/coke blocks, glowstone, mangrove roots, IW and Twigs silt, compost, magma block, soul soil |
 | `soft` | 0.88 | 506 | Soft and fibrous | wool, sponge, hay, target, moss, mushroom blocks, sculk (not vein), every bed, pet beds, froglights, petal blocks, D&D velvet and padded rubber, padded and cardboard blocks, sacks/bags/bales, honeycomb and paraffin wax blocks, thatch |
 | `dust` | 0.85 | 67 | Loose powder | sand, red sand, concrete powder, gravisand, ash, IW sand layers, CE metal dust piles, flour and crushed-ore piles, powdered obsidian, gunpowder blocks, IE sawdust, Vintage Delight salt layers (since 2026-11-18); layers count at every height (3.11) |
 | `confectionery` | 0.85 | 630 | Edible blocks | Create Confectionery chocolate/caramel/gingerbread, cake, pies, feasts (pizza, quiche, pancakes), ice cream blocks, FD ham/roast blocks, AP bread, sugar cube, melon, pumpkins, chorus fruit block, Golden Food's golden and enchanted golden cakes |
@@ -142,14 +142,17 @@ one-off overrides. A block can only sit in one tier, so to override a block, rem
 tier first, or add a `"namespace:block": 1.2` key to the json (block-id keys always win).
 
 **Deliberately untiered:**
-- **Soul sand and soul soil:** a tier would stop Soul Speed from canceling the slowdown.
-- **Magma:** left out (`auditSkip` in blocktags.js) until decided; the audit (`--audit`, 6) lists it.
-- **Fluids, portals, moving pistons, SecurityCraft fake water/lava, reinforced soul soil:** `auditSkip`.
+- **Soul sand:** a tier would stop Soul Speed from canceling the slowdown. Soul soil has no slowdown of its own and
+  is `natural_rough` since 2026-11-30, magma too (owner, 2026-11-29; TODO blockrunner #20).
+- **Fluids, portals, moving pistons, SecurityCraft fake water/lava:** `auditSkip`.
 - **Anything too thin to register** (section 1), and plants with no collision (`#minecraft:flowers`,
   `#minecraft:crops` are kept out of the whole-mod entries).
 - Since the 2026-11-10 audit, blocks with no clear material go in a 1.00 tier (no speed change): Architect's
   Palette cod/salmon logs and scales and davebuildingmod vanta/ultra blocks in `decorative`, Botania's disguising
-  platforms in `functional`. Doors not in camouflage stay untiered (thin when open, never stood on when closed).
+  platforms in `functional`. Since 2026-11-30 (owner ruling 2026-11-29, TODO blockrunner #20) every walkable block
+  has a tier: doors 1.00 (`functional`), bars, chains, ladders, lanterns, candles, buttons and other small blocks 1.00,
+  Create: Framed glass in `glass`, azalea bushes in `leaves`, bamboo in `wood`. Framed and copycat blocks follow
+  their camo unless `[surface.camouflage] copyCamo = false` (then the flat 1.00 camouflage tier).
 
 **Helper tags** (pack-owned, read by Creative Common):
 - `#creativecompat:sinking` = soft + dust + spongy + very_sticky
@@ -924,7 +927,7 @@ into it. At full height it is a full block. The 2026-11-18 audit wrongly listed 
 - [ ] **BR-57 Visceral Heap flesh (2026-11-10):** after a restart, in the Heap (or placed): `M` on flesh -> **−0.04** (spongy); on porous flesh -> **−0.055** (very sticky). Jump on porous flesh -> about half a normal jump, no bounce when landing from a height. Both sink 2 px. Queue: CQ-VH-04.
 - [ ] **BR-58 Wall slide (3.9):** survival, build a 10-high porous flesh pillar beside a honey pillar. Jump off the top pressed against each side. -> Both slide down at the same slow speed with the slide sound and particles (flesh-colored on flesh), no fall damage at the bottom. Standing on top, or jumping next to it without touching -> no slide. A pig pushed off beside it slides too. Plain flesh -> no slide. A Banana Slug Slime Block pillar slides the same way, with yellow particles, no fall damage. Queue: CQ-VH-05.
 - [ ] **BR-59 Audit dump (2026-11-10):** after installing Creative Compat + Creative Devtools, `/dumpsurface`. -> `kubejs/exported/surface_audit.json` written, `errors` empty or listed. In it: `immersivepetroleum:asphalt` has tier `asphalt`; `minecraft:soul_sand` no tier, speedFactor 0.4; `minecraft:white_carpet` collisionTop 0.0625. Queue: SQ-BRA-02.
-- [ ] **BR-60 Watcher lists nothing:** `python3 tools/blockrunner_scan.py --audit kubejs/exported/surface_audit.json`. -> Only magma in the untiered list (exit 3 for it alone), or empty if magma has been decided. Every block in the outlier list gets a decision (reset in `block_properties.js`, or recorded in 3.5). Queue: SQ-BRA-03.
+- [ ] **BR-60 Watcher lists nothing:** `python3 tools/blockrunner_scan.py --audit kubejs/exported/surface_audit.json`. -> The untiered list is empty, exit 0 (since TODO blockrunner #20, 2026-11-30). Every block in the outlier list gets a decision (reset in `block_properties.js`, or recorded in 3.5). Queue: SQ-BRA-03.
 - [ ] **BR-61 Watcher catches a gap:** remove `upgrade_aquatic:*_beehive` from the wood entries, `/reload`, `/dumpsurface`, rerun `--audit`. -> The two beehives are listed under upgrade_aquatic. Put the line back.
 - [ ] **BR-62 Framed blocks copy their camo again:** a framed block with a stone camo and a Copycats+ block with planks. `M` on each -> stone's and wood's modifier (+0.005, +0.01), WTHIT "from camo". An empty framed block -> no modifier. (The `@mod` entries were dropped from every tag from 2026-11-06 until the `has.js` fix.) Queue: CQ-BRA-01.
 - [ ] **BR-63 New tiers feel right:** `M` on: a Neapolitan chocolate brick and a placed Display Delight plate -> −0.015 (confectionery); an Upgrade Aquatic coralstone -> +0.005 (natural smooth); a kelpy stone brick -> +0.025 (constructed brick); a Comforts sleeping bag -> −0.012 (soft) or, if it is too thin to register, the block under it; a Vintage jam block -> −0.055 (very sticky, honey jump kept); a Create mechanical press, a crafting table and a Handcrafted counter -> no modifier. WTHIT: `hideNormal = false` shows "1.00× (Machinery)", "(Functional)", "(Furniture)". Queue: SQ-BRA-04, SQ-BRA-05, CQ-BRA-01.
@@ -1062,6 +1065,16 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
 
 - **2026-11-19:** layer rulings (3.11): full fall damage on every surface layer, 9th layer -> sand, red sand, Salt Block (1 sand <-> 9 layers), only snow, leaf piles and bamboo leaves replaceable (up to `replaceMaxLayers` 3); audit corrected (Supplementaries ash cushioned too; mob pathing is the same for all). BR-92..94, CQ-SINK-07..09; ash queued as `gameplay/blockrunner #14`.
 - **2026-11-18:** layer blocks (3.11): surface layers (sand, ash, salt, sawdust, fodder) stand on their visible top, sink visually and walk at their tier at every layer count; salt joins dust; audit table. BR-89..91, CQ-SINK-04..06.
+
+- **2026-11-30:** last untiered walkable blocks tiered from the owner's ruling (TODO blockrunner #20, owner,
+  2026-11-29 and 2026-11-30): doors (Dramatic Doors, vanilla, Everything is Copper, Biomancy) `functional`; Create:
+  Framed `glass`; Power Grid copper plating, slab and stairs `metal`, the rest `machinery`; bars, chains, ladders,
+  lanterns, candles, glass pane, lightning rod and Everything is Copper buttons `decorative` (the buttons are added
+  after the button strip); campfires `functional`; sea pickle `flora`; magma block and soul soil `natural_rough`
+  (reinforced soul soil follows by mirror); azalea and flowering azalea `leaves`; bamboo `wood`. Biomancy, not in the
+  ruling: machines `machinery`, fleshkin chest `furniture`, the rest `decorative` (1.00, speed-neutral; flesh material
+  open for the owner). Sim against the r1130pub dump: 479 ids added, none moved, 0 overlaps, `--audit` exit 0.
+  `blockrunner_tag_sim.js` reads the Compat copy of `blocktags.js` again and takes `BR_TAGS_DIR` / `BR_AUDIT`.
 
 Scratchpad 2026-11-13: jello blocks are in the very sticky tier; they still bounce (SlimeBlock). Honey's jump factor for them is TODO `gameplay/blockrunner #9`.
 

@@ -3,16 +3,20 @@
 // dead patterns and cross-tier overlaps. No game needed. Re-run /dumptags after adding mods.
 //   node tools/blockrunner_tag_sim.js                 summary only
 //   node tools/blockrunner_tag_sim.js out.json        also write every tier's members
+//   BR_TAGS_DIR=<dir> node ...                      read the tag dumps from <dir> (a scratch server's kubejs/exported/tags)
+//   BR_AUDIT=<surface_audit.json> node ...           also take every block id of a /dumpsurface export (untagged blocks)
 // Node, not Rhino: catches pattern/overlap mistakes, not Rhino-only quirks.
 const fs = require('fs')
 const ROOT = require('path').resolve(__dirname, '..') + '/'
-const byBlock = JSON.parse(fs.readFileSync(ROOT + 'kubejs/exported/tags/block_tags_by_block.json'))
-const dumpTags = JSON.parse(fs.readFileSync(ROOT + 'kubejs/exported/tags/block_tags.json'))
+const TAGS = process.env.BR_TAGS_DIR ? process.env.BR_TAGS_DIR.replace(/\/?$/, '/') : ROOT + 'kubejs/exported/tags/'
+const byBlock = JSON.parse(fs.readFileSync(TAGS + 'block_tags_by_block.json'))
+const dumpTags = JSON.parse(fs.readFileSync(TAGS + 'block_tags.json'))
 const registry = []; Object.values(byBlock).forEach(m => Object.keys(m).forEach(id => registry.push(id)))
 // blocks with no tags aren't in the dump; tools/blockrunner_scan.py lists them from the jars
 const untaggedFile = ROOT + 'tools/blockrunner_untagged_blocks.json'
 if (fs.existsSync(untaggedFile)) JSON.parse(fs.readFileSync(untaggedFile)).forEach(id => registry.push(id))
 else console.log('no tools/blockrunner_untagged_blocks.json: run tools/blockrunner_scan.py to include untagged blocks')
+if (process.env.BR_AUDIT) JSON.parse(fs.readFileSync(process.env.BR_AUDIT)).blocks.forEach(r => registry.push(r.id))
 const regSet = new Set(registry)
 // start from dump but blockrunner tiers reset to jar seeds (kubejs adds get re-applied by the script)
 const entries = {}
@@ -59,8 +63,9 @@ eval(fs.readFileSync(ROOT + 'development/creativeCommon/src/main/resources/kubej
 { const loadedNs = new Set(registry.map(id => id.split(':')[0])); global.has.mod = ns => loadedNs.has(ns) || ['c', 'forge', 'minecraft'].includes(ns) }
 eval(fs.readFileSync(ROOT + 'development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js', 'utf8'))
 eval(fs.readFileSync(ROOT + 'development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/block_dict.js', 'utf8'))
+eval(fs.readFileSync(ROOT + 'development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/fluid_dict.js', 'utf8'))
 eval(fs.readFileSync(ROOT + 'development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js', 'utf8'))
-eval(fs.readFileSync(ROOT + 'kubejs/server_scripts/tags/blocktags.js', 'utf8'))
+eval(fs.readFileSync(ROOT + 'kubejs/data/creativecompat/kubejs/tags/blocktags.js', 'utf8'))
 handler(event)
 console.log(warnings.length ? 'WARNINGS:\n' + warnings.join('\n') : 'no dead patterns / unknown ids')
 const out = {}

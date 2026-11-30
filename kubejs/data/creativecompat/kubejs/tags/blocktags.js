@@ -424,15 +424,20 @@ ServerEvents.tags('block', e => {
 	// materials: families that walk like a tier above. Part 2, the 1.00 tiers: what is left of each
 	// mod goes in whole ('@mod'), minus blocks a tier already holds (auditLeft). Blocks with no
 	// collision ignore their tag, so whole-mod entries are safe for plants and pipes. Never tiered (a
-	// tier replaces the block's own speed): soul sand and soil, magma, fluids.
+	// tier replaces the block's own speed): soul sand (Soul Speed cancels its slowdown), fluids.
+	// Rulings for the last untiered blocks (TODO blockrunner #20): every door 1.00,
+	// Create: Framed glass in glass, Power Grid copper plating metal and the rest machinery, bars, chains, ladders,
+	// lanterns, candles, campfires, buttons and other small blocks 1.00, magma block and soul soil natural_rough,
+	// azalea bushes leaves, bamboo wood.
 	var auditSkip = [
-		item.soul_sand, item.soul_soil, 'securitycraft:reinforced_soul_soil', item.magma_block,
+		item.soul_sand,
 		global.fluid.water, global.fluid.lava, 'minecraft:bubble_column', 'minecraft:moving_piston',
 		item.structure_void, 'minecraft:end_gateway', 'minecraft:end_portal', 'minecraft:nether_portal',
 		'securitycraft:fake_water_block', 'securitycraft:fake_lava_block', global.fluid.blood,
 	]
 
 	// Part 1: real materials
+	if (global.has('powergrid')) t.addMatching(e, runner.metal, ['/^powergrid:copper_plating(_slab|_stairs)?$/'])
 	t.addMatching(e, runner.metal, [
 		'/^blocky_siege:(block_of_cast_iron[a-z_]*|cast_iron_fence)$/',   // leaves with Blocky Siege cast iron (plan note)
 		'/^lightmanscurrency:coinblock_(copper|iron|gold|emerald|diamond|netherite)$/',
@@ -473,8 +478,10 @@ ServerEvents.tags('block', e => {
 	t.addMatching(e, runner.natural_rough, [
 		'/^upgrade_aquatic:(dead_)?[a-z_]+_coral_block$/', 'fortuneonneterite_i_ig_z:*_block',
 		item.manure_block, 'blocky_siege:permafrost', item.leafcutter_ant_chamber,
-		item.fulgurite,
+		item.fulgurite, item.magma_block, item.soul_soil,   // SecurityCraft's reinforced soul soil follows (mirror below)
 	])
+	t.addMatching(e, runner.leaves, [item.azalea, item.flowering_azalea])
+	t.addMatching(e, runner.wood, [item.bamboo])
 	t.addMatching(e, runner.soft, [
 		// beds, bedrolls, sleeping bags, hammocks, pet beds
 		'upgrade_aquatic:*bedroll', 'comforts:*', 'redeco:*_pet_bed', item.cat_bed,
@@ -527,8 +534,10 @@ ServerEvents.tags('block', e => {
 		'botania:floating_*', '/^botania:[a-z_]+_floating_flower$/', 'neapolitan:*banana_frond', 'neapolitan:beanstalk*',
 		'neapolitan:mint', 'fungidelight:*_colony', 'farmersdelight:*_colony', item.chorus_succulent,
 		'nethersdelight:mimicarnation', item.lemon_tree, 'upgrade_aquatic:*_kelp_plant',
-		'@flowerpatch', '@bushierflowers', '/^farmersrespite:coffee_stem[a-z_]*$/',
+		'@flowerpatch', '@bushierflowers', '/^farmersrespite:coffee_stem[a-z_]*$/', item.sea_pickle,
 	], auditLeft(runner.flora))
+	// Create: Framed's glass doors and panes walk like glass (the doors' 1.00 too)
+	t.addMatching(e, runner.glass, ['@createframed', '/^philipsruins:frozen_sea_lantern$/'], auditLeft(runner.glass))
 	t.addMatching(e, runner.machinery, [
 		'@create', '@create_dd', '@createaddition', '@vintageimprovements', '@extendedgears', '@create_things_and_misc',
 		'@create_enchantment_industry', '@create_power_loader', '@creategoggles', '@sliceanddice', '@create_mechanical_extruder',
@@ -543,7 +552,8 @@ ServerEvents.tags('block', e => {
 		item.hopper, item.daylight_sensor, item.redstone_lamp, item.target,
 		'/^everythingcopper:[a-z_]*copper_hopper$/', item.magnet, item.pipe, item.encased_pipe, item.q_chute,
 		item.ender_watcher, item.redstone_randomizer, item.magnetized_block, 'sereneseasons:season_sensor',
-		'create_central_kitchen:blaze_stove', item.oven, 'immersive_weathering:*',
+		'create_central_kitchen:blaze_stove', item.oven, 'immersive_weathering:*', '@powergrid',
+		'/^biomancy:(bio_forge|bio_lab|decomposer|digester|maw_hopper|primordial_cradle|primal_orifice|storage_sac|tongue|vial_holder)$/',
 	], auditLeft(runner.machinery))
 	t.addMatching(e, runner.functional, [
 		'@botania', '@waystones', '@ftbquests', '@questsadditions', '@lootr', '@tempad', '@well', '@colored_water',
@@ -565,6 +575,10 @@ ServerEvents.tags('block', e => {
 		'supplementaries:*', item.pet_drum, item.jeweler_workbench, 'wares:delivery_table',
 		item.lightroom, 'projectred_fabrication:*_table', 'creativelabels:*', 'cookingforblockheads:cooking_table',
 		'neapolitan:*milk*_cauldron', 'myrtrees:tree_tap', item.framing_saw,
+		// every door not in camouflage or another 1.00 tier (TODO blockrunner #20)
+		'@dramaticdoors', 'minecraft:*_door', '/^everythingcopper:[a-z_]*copper_door$/', '/^biomancy:[a-z_]*door$/',
+		item.campfire, item.soul_campfire, item.shipping_bin, item.rabbit_trap, item.courier_spawn, item.cat_food_bowl,
+		'/^immersive_portals:portal_helper$/',
 	], auditLeft(runner.functional))
 	t.addMatching(e, runner.furniture, [
 		'@handcrafted', '@fantasyfurniture', '@redeco', '@another_furniture', '@storagedelight', '@storagedrawers',
@@ -575,7 +589,7 @@ ServerEvents.tags('block', e => {
 		'farmersdelight:*_cabinet', item.fd_basket, 'creativedelight:*', 'delightful:*_cabinet', 'vinery:*',
 		'neapolitan:*_basket', 'hearthandharvest:*_cabinet', item.sticky_basket, 'decorative_blocks:*_seat',
 		'immersiveengineering:*crate', 'immersiveengineering:*barrel', 'securitycraft:keypad_chest', 'securitycraft:keypad_barrel',
-		'securitycraft:reinforced_bookshelf', 'pneumaticcraft:*chest', 'ae2:*chest',
+		'securitycraft:reinforced_bookshelf', 'pneumaticcraft:*chest', 'ae2:*chest', 'biomancy:fleshkin_chest',
 	], auditLeft(runner.furniture))
 	t.addMatching(e, runner.decorative, [
 		'@davebuildingmod', '@design_decor', '@createdeco', '@bellsandwhistles', '@dustrial_decor', '@suppsquared',
@@ -588,6 +602,12 @@ ServerEvents.tags('block', e => {
 		'@nock_enough_arrows', 'everythingcopper:*copper_lamp',
 		item.dragon_egg, 'minecraft:*_head', 'minecraft:*_skull', item.flower_pot, item.end_rod,
 		'minecraft:*_stained_glass_pane', item.light, item.sculk_vein, item.glow_lichen,
+		// bars, chains, ladders, lanterns, candles and other small blocks (TODO blockrunner #20)
+		item.glass_pane, item.iron_bars, item.chain, item.ladder_oak, b.lantern, b.soul_lantern, 'minecraft:*candle',
+		item.lightning_rod, '/^everythingcopper:[a-z_]*copper_(bars|chain|ladder|lantern|soul_lantern)$/',
+		item.wayward_lantern, item.chimpanzee_head,
+		// Biomancy's flesh blocks, membranes, lanterns, ladder and chain (no ruling on a flesh material yet: 1.00)
+		'@biomancy',
 	], auditLeft(runner.decorative))
 
 	// Last: whatever's left of #minecraft:dirt (grass, dirt, rooted dirt, modded grasses/soils)
@@ -617,6 +637,8 @@ ServerEvents.tags('block', e => {
 
 	// wildcards like 'minecraft:polished_*' also catch the family's buttons and pressure plates
 	t.remove(e, runnerTags, '/_(button|pressure_plate)$/')
+	// Everything is Copper's buttons stand tall enough to walk on: 1.00 like other small blocks (TODO blockrunner #20)
+	t.addMatching(e, runner.decorative, ['/^everythingcopper:[a-z_]*copper_button$/'])
 
 	t.overlaps(e, runnerTags.concat(basicTiers), 'BlockRunner tier')
 
