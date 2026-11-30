@@ -227,6 +227,12 @@ def read_runs():
 			if date and (not run['date'] or date > run['date']):
 				run['date'] = date
 			row = d.get('id') or fn[:-5]
+			# a run with several RES dirs (reruns): the later verdict wins, not the walk order
+			when = d.get('started') or ''
+			times = run.setdefault('times', {})
+			if row in times and times[row] > when:
+				continue
+			times[row] = when
 			run['results'][row] = (d.get('verdict') or d.get('result') or 'OTHER').upper()
 	return runs
 

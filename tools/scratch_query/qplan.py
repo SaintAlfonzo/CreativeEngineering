@@ -123,11 +123,15 @@ def history():
 	import status_index
 	runs = status_index.read_runs()
 	out = {}
+	when = {}
 	for rid, run in runs.items():
 		for row, word in run['results'].items():
 			cur = out.get(row)
-			if not cur or run['date'] > cur[0]:
+			t = run.get('times', {}).get(row, '')
+			# same day: the row's later verdict wins (a rerun in another run), not the dict order
+			if not cur or run['date'] > cur[0] or (run['date'] == cur[0] and t > when.get(row, '')):
 				out[row] = (run['date'], rid, word, None)
+				when[row] = t
 	# verdict files written since jar pinning (P2.4) carry the stamps of the jars the run used
 	vroot = ROOT / 'perf/runs'
 	for p in vroot.glob('*/**/verdicts/*.json'):
@@ -140,11 +144,12 @@ def history():
 		row = d.get('id') or p.stem
 		day = (d.get('ended_at') or d.get('started') or '')[:10]
 		cur = out.get(row)
-		if not cur or day >= cur[0]:
-			try:
-				ended = time.mktime(time.strptime((d.get('ended_at') or '')[:19], '%Y-%m-%d %H:%M:%S'))
-			except ValueError:
-				ended = 0
+		try:
+			ended = time.mktime(time.strptime((d.get('ended_at') or '')[:19], '%Y-%m-%d %H:%M:%S'))
+		except ValueError:
+			ended = 0
+		# same day: the later verdict wins (a rerun after a batch-fault fix), not the glob order
+		if not cur or day > cur[0] or (day == cur[0] and ended >= (cur[4] if len(cur) > 4 else 0)):
 			out[row] = (day, p.relative_to(vroot).parts[0], (d.get('verdict') or d.get('result') or '').upper(),
 						d['stamps'], ended)
 	for a in accepted():
