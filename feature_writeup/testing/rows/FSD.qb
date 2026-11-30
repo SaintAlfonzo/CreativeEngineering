@@ -68,13 +68,13 @@ look the three entities lines (radius 32 around each pond's surface y): cod in s
 ## SQ-FSD-04
 @group B
 @commands `/place structure` each of `cacaos` (jungle), `fishs_stew`, `ratatouilles`, `squids`, `shepherd_farms`
-@pass All place; the containers of each start template are there (donor templates: cacaos 1 chest + 1 cooking pot, fishs_stew 1 pot (no chest), ratatouilles 4 chests + 1 pot, squids 1 pot, shepherd_farms 2 chests + 4 barrels); chests and item frames hold items; the cacao basement piece attaches; ratatouilles and squids sit below ground; the stew hut fish include salmon and pike / perch
+@pass All place; the containers of each start template are there (donor templates: cacaos 1 chest + 1 cooking pot, fishs_stew 1 pot (no chest), ratatouilles 4 chests + 1 pot, squids 1 pot, shepherd_farms 2 chests + 4 barrels, as vanilla or Lootr barrels); chests and item frames hold items; the cacao basement piece attaches; ratatouilles and squids sit below ground; the stew hut fish include salmon and pike / perch
 @fails
 @reviewed 2026-11-30
 # BF-FIX r1129cmr 2026-11-30: the count boxes were 81x81x57 (over the 262144 cap, error=box over 262144 blocks) -> 61x61x57 centered on each placement
 # r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): the 2026-11-26 run read entities only and no container; each structure now also gets a count of chests, barrels and cooking pots in its box (a container exists), and the contents are read by the look from the first block position the count prints
 @absent farmers_structures:cacaos farmers_structures:fishs_stew farmers_structures:ratatouilles farmers_structures:squids farmers_structures:shepherd_farms (structures the Farmer's Structures donor pack adds at load, registered after the last /dumpall)
-> forceload add 1984 2192 2415 2271
+> forceload add 1984 2176 2415 2271
 sleep 60
 # REWRITE r1129cmrr (2026-11-30, second fault): the 61x61x57 boxes (y 40 to 100) missed the pieces: a jigsaw start sits
 # at the chunk's min corner (2032, 2112, 2192, 2272, 2352 x 2224) at the surface plus the start offset (cacaos -2,
@@ -82,6 +82,11 @@ sleep 60
 # were at y 110). Now each structure is counted over x corner-38..corner+37, the whole forceloaded z 2192..2271 (a
 # /place needs every piece chunk loaded) and y -16..155 in four 43-high slices (76 x 80 x 43 = 261440, under the cap);
 # the expected containers per template were read from the donor jar's start templates.
+# BF-FIX r1130pub 2026-11-30: shepherd_farms counted 0 barrels. All four template barrels carry a LootTable, so
+# Lootr swaps each for lootr:lootr_barrel once its chunk is loaded (3 found that way at x 2371..2374, z 2192..2195),
+# and the fourth sat at z 2190, outside the z 2192 box edge and the forceload (still minecraft:barrel there). The
+# forceload now starts at z 2176, and the shepherd barrels are counted over z 2176..2271 for both ids in five
+# 35-high slices (76 x 96 x 35 = 255360, under the cap).
 > place structure farmers_structures:cacaos 2040 70 2230
 waitlog Generated structure "farmers_structures:cacaos" 90
 > cdevtest entities 2040 70 2230 40
@@ -137,18 +142,24 @@ waitlog Generated structure "farmers_structures:shepherd_farms" 90
 > cdevtest count 2314 27 2192 2389 69 2271 farmersdelight:cooking_pot
 > cdevtest count 2314 70 2192 2389 112 2271 farmersdelight:cooking_pot
 > cdevtest count 2314 113 2192 2389 155 2271 farmersdelight:cooking_pot
-> cdevtest count 2314 -16 2192 2389 26 2271 minecraft:barrel
-> cdevtest count 2314 27 2192 2389 69 2271 minecraft:barrel
-> cdevtest count 2314 70 2192 2389 112 2271 minecraft:barrel
-> cdevtest count 2314 113 2192 2389 155 2271 minecraft:barrel
+> cdevtest count 2314 -16 2176 2389 18 2271 minecraft:barrel
+> cdevtest count 2314 19 2176 2389 53 2271 minecraft:barrel
+> cdevtest count 2314 54 2176 2389 88 2271 minecraft:barrel
+> cdevtest count 2314 89 2176 2389 123 2271 minecraft:barrel
+> cdevtest count 2314 124 2176 2389 158 2271 minecraft:barrel
+> cdevtest count 2314 -16 2176 2389 18 2271 lootr:lootr_barrel
+> cdevtest count 2314 19 2176 2389 53 2271 lootr:lootr_barrel
+> cdevtest count 2314 54 2176 2389 88 2271 lootr:lootr_barrel
+> cdevtest count 2314 89 2176 2389 123 2271 lootr:lootr_barrel
+> cdevtest count 2314 124 2176 2389 158 2271 lootr:lootr_barrel
 sleep 3
 count \[cdevtest\] verb=count block=minecraft:chest n=[1-9]\d* >= 3
 count \[cdevtest\] verb=count block=farmersdelight:cooking_pot n=[1-9]\d* >= 4
-expect \[cdevtest\] verb=count block=minecraft:barrel n=[1-9]
+expect \[cdevtest\] verb=count block=(minecraft:|lootr:lootr_)barrel n=[1-9]
 reject Failed to place structure
 reject Empty or non-existent pool.*farmers_structures
 reject \[cdevtest\] .*done=0
-look all five placed; summed over its four slices each structure has its template containers (cacaos 1 chest + 1 pot, fishs_stew 1 pot, ratatouilles 4 chests + 1 pot, squids 1 pot, shepherd_farms 2 chests + 4 barrels; the count lines run in that order, 8 per structure, 12 for shepherd_farms), the entities lines item frames with items; /data get block on the first chest of a box reads its items; the cacao basement piece attaches; ratatouilles and squids sit below ground; the stew hut fish include salmon and pike / perch
+look all five placed; summed over its four slices each structure has its template containers (cacaos 1 chest + 1 pot, fishs_stew 1 pot, ratatouilles 4 chests + 1 pot, squids 1 pot, shepherd_farms 2 chests + 4 barrels, minecraft:barrel and lootr:lootr_barrel summed since Lootr swaps loot-table barrels; the count lines run in that order, 8 per structure, 18 for shepherd_farms), the entities lines item frames with items; /data get block on the first chest of a box reads its items; the cacao basement piece attaches; ratatouilles and squids sit below ground; the stew hut fish include salmon and pike / perch
 ## SQ-FSD-05
 @group B
 @commands `/place structure farmers_structures:cooks` 10 times
