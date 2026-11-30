@@ -237,9 +237,9 @@ reject \[cdevtest\] .*done=0
 ## SQ-DEP-02 | no Brewing: Done, no ERR line naming brewinandchewin or vinery, placed_vegetable_omelet absent, corn maze gives items
 @group A
 @commands Throwaway boot without `creativebrewing-*.jar` (CD and its deps only; expected to stop if something else needs Brewing, then note what)
-@pass no `CoasterBlockEntityRenderer` / `brewinandchewin` mixin error from Blockheads Additions; Forge does not list `brewinandchewin` as missing for `blockheads_additions`. Expected and not a FAIL: Create Central Kitchen's own optional `KegBlockEntityMixin` WARN, Common's `[item_dict] Missing/invalid item IDs` WARN (Brewing ids absent), the 8 grape bush wild-crops skip WARNs (TODO creativesplit/deps #27)
+@pass no `CoasterBlockEntityRenderer` / `brewinandchewin` mixin error from Blockheads Additions; Forge does not list `brewinandchewin` as missing for `blockheads_additions`. Expected and not a FAIL: Create Central Kitchen's own optional `KegBlockEntityMixin` WARN, Common's `[item_dict] Missing/invalid item IDs` WARN (Brewing ids absent), the 8 grape bush wild-crops skip WARNs (TODO creativesplit/deps #27). Also (folded in from SQ-DEP-02 (rerun) in HH.qb, 2026-11-30): no `Can't find block vinery:cherry_leaves`, and Creative Delight's `creativedelight:mods/vinery` compartment pack is not loaded (no `Found new data pack creativedelight:mods/vinery` line; with Brewing present that line is expected)
 @fails gate not applied (client list), optional dep written as mandatory
-@reviewed 2026-11-16
+@reviewed 2026-11-30
 @from batches/r1115/p7_nb.qb
 # r1118 R4 (2026-11-18): own section with @@prep rm mods/creativebrewing-*.jar (no manifest is the full pack minus one jar)
 bootreject CoasterBlockEntityRenderer|CoasterRendererOffset.*(rror|ail)
@@ -248,6 +248,9 @@ bootreject CoasterBlockEntityRenderer|CoasterRendererOffset.*(rror|ail)
 bootreject (?i)^(?!.*\[mixin/\]: Error loading class).*brewinandchewin.*(NoClassDefFoundError|ClassNotFoundException)
 bootreject @Mixin target umpaz\.brewinandchewin\.\S+ was not found (?!create_central_kitchen)
 bootreject Missing or unsupported mandatory
+# folded in 2026-11-30 from HH.qb SQ-DEP-02 (rerun): it ran three times on the full pack (no @@prep rm there), where Vinery is present and the pack loads by design
+bootreject Can't find block vinery:cherry_leaves
+bootreject creativedelight:mods/vinery\b
 shell test "$(ls mods | grep -c '^creativebrewing')" = 0 && echo "brewing jar gone"
 shell grep -nE "Failed to load datapacks|Couldn't parse loot table|Unknown registry key|Parsing error loading recipe|Couldn't load tag|Can't find block|Unknown item" logs/latest.log | grep -iE "brewinandchewin|vinery" | cut -c1-300 | head -8; echo "ERR lines naming brewinandchewin or vinery: $(grep -E "Failed to load datapacks|Couldn't parse loot table|Unknown registry key|Parsing error loading recipe|Couldn't load tag|Can't find block|Unknown item" logs/latest.log | grep -ciE "brewinandchewin|vinery")"
 shell test "$(grep -E "Failed to load datapacks|Couldn't parse loot table|Unknown registry key|Parsing error loading recipe|Couldn't load tag|Can't find block|Unknown item" logs/latest.log | grep -ciE "brewinandchewin|vinery")" = 0

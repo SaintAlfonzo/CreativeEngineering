@@ -12241,7 +12241,8 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @pass `Done (`; no `Can't find block vinery:cherry_leaves`; log line lists no `creativedelight:mods/vinery` pack
 @fails `packs/mods/vinery` in the CD jar; `CompartmentPacks.addModData`
 @jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
-@reviewed 2026-11-20
+@reviewed 2026-11-30
+@superseded SQ-DEP-02 in rows/DEP.qb (its section removes creativebrewing-*.jar; this row had no such boot and ran on the full pack, where the vinery pack loads by design: BATCH-FAULT r1120nv, 2026-11-21, r1130w2)
 bootexpect Done \(
 bootreject Can't find block vinery:cherry_leaves
 bootreject creativedelight:mods/vinery\b
