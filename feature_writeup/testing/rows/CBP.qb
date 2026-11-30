@@ -126,12 +126,13 @@ reject verb=\S+ .*done=0
 ## SQ-CBP-07 | config carry-over: effects and magic_resistance into Common, copper_poisoning into Equipment
 @group A (full pack, config)
 @commands boot with the current `config/`; diff `config/creativecommon-common.toml`, `config/creativeequipment-common.toml`, `config/creativebrewing-common.toml` against `configs_edited/root_config/`
-@pass `[effects]` and `[magic_resistance]` in the Common file with the edited values; `[copper_poisoning]` in the Equipment file; CB's file keeps `[members]`, `[alcohol]` only; one `[swaps] config sections ... merged` line each
-@fails carry-over did not run (Common or Equipment file already had the section)
-@reviewed 2026-11-20
+@pass End state only: `[effects]` and `[magic_resistance]` in the Common file with the edited values; `[copper_poisoning]` in the Equipment file; CB's file keeps `[members]`, `[alcohol]` only. The carry-over itself (its `[swaps] config sections ... merged` line) is not testable here: the scratch server copies the already-migrated `config/`, and the migration shipped in 1.2.00 and has run on both machines (owner, 2026-11-18, the ruling that superseded SQ-CAL-09 and SQ-CBJ4-02)
+@fails a section missing from Common or Equipment, or still in CB's file: the 1.2.00 migration result was lost (compare with `configs_edited/root_config/`)
+@reviewed 2026-11-30
 @from batches/r1106cbp/p8_full_new.qb
 @modset none
-shell grep -h "\[swaps\] config sections" logs/latest.log | sed -E 's/^\[[^]]*\] \[[^]]*\]: //'
+# r1130w2 (2026-11-30): the `[swaps] config sections` log check is gone; on a migrated config/ the carry-over never
+# runs (owner ruling 2026-11-18, see @pass), so the row checks the end state only
 shell for f in creativecommon creativeequipment creativebrewing; do echo "$f: $(grep -o '^\[[a-z_]*\]' config/$f-common.toml | tr '\n' ' ')"; done
 shell grep -q "^\[effects\]" config/creativecommon-common.toml && grep -q "^\[magic_resistance\]" config/creativecommon-common.toml && grep -q "^\[copper_poisoning\]" config/creativeequipment-common.toml
 shell ! grep -E "^\[(effects|magic_resistance|copper_poisoning)\]" config/creativebrewing-common.toml

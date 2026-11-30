@@ -14,13 +14,14 @@
 ## SQ-CDB-01
 @group A
 @commands Boot; `logs/latest.log`
-@pass No startup or server script error for `glow_calamari.js`, `veggies_items.js`, `vintage_items.js`, `minecraft/recipes.js`, `miners_delight/*.js`, `oceansdelight/recipes.js`; `[itemMerges]` count one higher
-@fails
-@reviewed 2026-11-16
+@pass No startup or server script error for `glow_calamari.js`, `veggies_items.js`, `vintage_items.js`, `minecraft/recipes.js`, `miners_delight/*.js`, `oceansdelight/recipes.js`; `[itemMerges] creativedelight: 49 merges` (the documented baseline, [item_merges.md](../item_merges.md) merge count 2026-11-23, calamari merge included; 52 recipes swapped on r1130w2)
+@fails a different merge count: a merge list edit since 2026-11-23 (update item_merges.md and this row), or a merge script error
+@reviewed 2026-11-30
 bootreject (?i)(glow_calamari|veggies_items|vintage_items|minecraft/recipes|miners_delight/\S+|oceansdelight/recipes)\.js.*(error|exception)
 kjsreject (?i)(glow_calamari|veggies_items|vintage_items|minecraft/recipes|miners_delight/\S+|oceansdelight/recipes)\.js.*(error|exception)
+# r1130w2 (2026-11-30): "one higher than the previous run" was relative to a run long past; pinned to the documented 49
 shell grep -h "\[itemMerges\]" logs/kubejs/*.log logs/latest.log | head -3; true
-look the [itemMerges] count is one higher than the previous run's (the calamari merge)
+bootexpect \[itemMerges\] creativedelight: 49 merges, \d+ recipes swapped
 ## SQ-CDB-02
 @group A
 @commands `/dumpall`; look up the four `#creativedelight:sweeteners` tags and sugar recipes

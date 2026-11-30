@@ -15,19 +15,20 @@
 ## SQ-CDFW-01 | CD framework counts at boot
 @group A
 @commands Boot; `grep -n "\[cans\]\|\[food types\]\|\[placeable\]\|\[can servings\]\|\[mortar\]\|genPut\|genMerge" logs/kubejs/startup.log logs/kubejs/server.log \| head -20`; `grep -n "Error occurred while handling event" logs/latest.log \| head`
-@pass `[cans] registered N generated cans` (307 on r1120lr); `[food types] ... in 32 types` (food_catalog.md); `[placeable]` counts; `[can servings] N cans` (344 on r1120lr 2026-11-20, after the post-2026-11-01 can additions; less any whose mod is absent); `[mortar] 6 of 6 catalog crafts`; no "no ... member scripts loaded" error
+@pass `[cans] registered N generated cans` (301 on r1130w2, 307 on r1120lr); `[food types] ... in 32 types` (food_catalog.md); `[placeable]` counts; `[can servings] 338 cans` (= the 338 keys of the record `kubejs/generation_scripts/food/can_servings.json`, written by `tools/gen_can_types.py`; 344 until the golden and gilded cans were removed 2026-11-23, food/types-and-tuning #26; fewer only if a can's mod is absent); `[mortar] 6 of 6 catalog crafts`; no "no ... member scripts loaded" error
 @fails a member script did not load: check its `// requires:` mod id and that the jar loader honors `requires`; rerun `tools/test_gen_members.py`
-@reviewed 2026-11-20
+@reviewed 2026-11-30
 # r1120lr batch fault: stale counts (row wanted 31 types and 31x servings); 32 types per food_catalog.md, servings 344 on 2026-11-20
 @from batches/r1102b/s3_A.qb
 bootexpect \[cans\] registered \d+ generated cans
 bootexpect \[food types\] \d+ foods in 32 types
 bootexpect \[placeable\]
-bootexpect \[can servings\] [1-9]\d\d cans
+# r1130w2 (2026-11-30): pinned to the record's 338 (recount: python3 -c on can_servings.json; a generator run changes both)
+bootexpect \[can servings\] 338 cans
 bootexpect \[mortar\] 6 of 6 catalog crafts
 bootreject (?i)no .* member scripts loaded
 shell grep -hn "\[cans\]\|\[food types\]\|\[placeable\]\|\[can servings\]\|\[mortar\]\|genPut\|genMerge" logs/kubejs/startup.log logs/kubejs/server.log | head -20; true
-look [can servings] is 344 (2026-11-20) less cans of absent mods (rows/SQ-CDFW-01.shell.txt); a different [cans] count after a later generator run is not a fail by itself
+look a different [cans] count after a later generator run is not a fail by itself (rows/SQ-CDFW-01.shell.txt)
 
 ## SQ-CDFW-02 | food type, canned source and servings tags unchanged
 @group A
@@ -39,7 +40,9 @@ look [can servings] is 344 (2026-11-20) less cans of absent mods (rows/SQ-CDFW-0
 > dumptags item
 waitlog \[dumptags\] wrote 600
 shell python3 -I $INST/tools/scratch_query/dumpq.py tagdiff $INST/kubejs/exported creativedelight:food_type creativedelight:canned_source creativedelight:cans/servings
-look sizes equal to the instance dump (kubejs/exported, 2026-11-19) except items of absent mods and the 2026-11-01 additions (test_gen_members.py: 46 tags, 2724 entries offline)
+# r1130w2 (2026-11-30): the instance tag dump (kubejs/exported/tags, 2026-11-19) predates the 2026-11-23 can removals
+# (golden and gilded cans, 344 -> 338 servings); needs a /dumpall refresh in the instance before this compare is clean
+look sizes equal to the instance dump (kubejs/exported, 2026-11-19) except items of absent mods, the 2026-11-01 additions and the 6 cans removed 2026-11-23 (test_gen_members.py: 46 tags, 2724 entries offline); needs a /dumpall refresh
 
 ## SQ-CDFW-03 | placeable tags unchanged (tooltips: client)
 @group A
