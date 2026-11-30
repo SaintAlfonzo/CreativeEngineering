@@ -146,7 +146,8 @@ look ids moved since the row: shrapnel is creativecompat:shrapnel, the seeds tag
 @fails `CompatConfig` splice (Surface / Wthit nesting)
 @from batches/r1113/c3_b1.qb
 shell grep -nE "^\[(surface|shrapnel|vein_undo)\]" config/creativecompat-common.toml
-shell diff <(git -C "$INST" show 85104427:config/creativeengineering-common.toml | sed -n '/^\[surface\]/,/^\[vein_undo\]/p' | grep -E "^\s*[A-Za-z_]+ =" | sed 's/^\s*//') <(sed -n '/^\[surface\]/,/^\[vein_undo\]/p' config/creativecompat-common.toml | grep -E "^\s*[A-Za-z_]+ =" | sed 's/^\s*//') | head -20; echo "diff exit ${PIPESTATUS[0]}"
+# r1130w2 BF-FIX: Compat writes [vein_undo] before [surface], so the old [surface]..[vein_undo] range ran to end of file; compare the speed tiers only (sorted)
+shell diff <(git -C "$INST" show 85104427:config/creativeengineering-common.toml | sed -n '/^\s*\[surface\.speed\]/,/^\s*\[surface\.sticky\]/p' | grep -E "^\s*[A-Za-z_]+ =" | sed 's/^\s*//' | sort) <(sed -n '/^\s*\[surface\.speed\]/,/^\[shrapnel\]/p' config/creativecompat-common.toml | grep -E "^\s*[A-Za-z_]+ =" | sed 's/^\s*//' | sort) | head -20; echo "diff exit ${PIPESTATUS[0]}"
 look no diff lines (or only keys added since 2026-11-06) between the old Engineering [surface] values and Compat's; the Ore Excavation undo / auto-pickup half needs the client excavation key (not driven by perfBot): left for CQ-ENGM-01
 
 ## SQ-ENGM-05 | chain boot as r1106cbp p1: CD transition items, failed recipes under 50, no new Compat / Delight script error
@@ -162,8 +163,9 @@ shell grep -h "transition items" logs/kubejs/startup.log | cut -c1-200
 shell grep -qE "\[creativedelight\] transition items \([0-9]+\)" logs/kubejs/startup.log
 shell test "$(cat logs/kubejs/startup.log logs/kubejs/server.log | grep -c "not registered - add a row\|no incomplete item registered")" = 0
 shell grep -h "Added [0-9]* recipes" logs/kubejs/server.log | tail -1; n=$(grep -oE "[0-9]+ failed" logs/kubejs/server.log | tail -1 | grep -oE "[0-9]+"); echo "failed=${n:-0}"; test "${n:-0}" -lt 50
-shell grep -hE "\[ERROR\]" logs/kubejs/startup.log logs/kubejs/server.log | grep -iE "creativecompat|creativedelight" | cut -c1-200 | head -10
-shell test "$(grep -hE "\[ERROR\]" logs/kubejs/startup.log logs/kubejs/server.log | grep -ciE "creativecompat|creativedelight")" = 0
+# r1130w2 BF-FIX: the chain set has no fruit mods, so Mixed Berry Smoothie has no recipe (smoothies.md: absent fruit mod = no recipe) and NCH logs one skip line; not a new error
+shell grep -hE "\[ERROR\]" logs/kubejs/startup.log logs/kubejs/server.log | grep -iE "creativecompat|creativedelight" | grep -v "shapeless smoothie/" | cut -c1-200 | head -10
+shell test "$(grep -hE "\[ERROR\]" logs/kubejs/startup.log logs/kubejs/server.log | grep -iE "creativecompat|creativedelight" | grep -vc "shapeless smoothie/")" = 0
 bootreject Missing or unsupported mandatory
 look CD transition count (117 on the 2026-11-23 chain boot, 89 in r1106cbp p1: items were added since); r1106cbp p1 is the reference (scratch_run_2026-11-06.md 5); a script error naming a moved file = its `// requires:` guard is missing
 

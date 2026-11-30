@@ -371,7 +371,8 @@ waitlog verb=tickwarp end=done ticks=\d+ asked=21\b 30
 expect verb=items items=(\S*,)?minecraft:honeycomb:6\b
 shell sed 's/^\(\s*honeycombMultiplier = \)2/\11/' config/creativedelight-common.toml > config/creativedelight-common.toml.tmp && cat config/creativedelight-common.toml.tmp > config/creativedelight-common.toml && rm config/creativedelight-common.toml.tmp && grep honeycombMultiplier config/creativedelight-common.toml
 sleep 5
-shell grep -c "creativedelight-common.toml changed" logs/debug.log; true
+# r1130w2: the reload line is "[creativecommon] creativedelight-common.toml reloaded" in latest.log, not "changed" in debug.log
+shell grep -c "creativedelight-common.toml reloaded" logs/latest.log; true
 > setblock 1051 -60 1080 minecraft:bee_nest[honey_level=5,facing=north]
 > setblock 1050 -60 1081 minecraft:redstone_block
 > cdevtest tickwarp 22
@@ -383,7 +384,7 @@ waitlog verb=tickwarp end=done ticks=\d+ asked=23\b 30
 expect verb=items items=(\S*,)?minecraft:honeycomb:3\b
 shell sed 's/^\(\s*honeycombMultiplier = \)1/\12/' config/creativedelight-common.toml > config/creativedelight-common.toml.tmp && cat config/creativedelight-common.toml.tmp > config/creativedelight-common.toml && rm config/creativedelight-common.toml.tmp && grep honeycombMultiplier config/creativedelight-common.toml
 reject \[cdevtest\] .*done=0
-look the debug.log count is >= 1 (the watcher saw the edit); honeycomb:6 again with a count >= 1 means the value is not read live (FAIL); count 0 = the edit was still not seen (batch)
+look the latest.log reload count is >= 1 (the watcher saw the edit); honeycomb:6 again with a count >= 1 means the value is not read live (FAIL); count 0 = the edit was still not seen (batch)
 
 ## SQ-FCK-14 | water bucket on dry soil soaks the 3x3 to 7, ring stays 0, bucket comes back empty
 @group A

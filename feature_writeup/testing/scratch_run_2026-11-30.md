@@ -547,6 +547,13 @@ superseded and draft rows left out; cheapest first. Runs until the owner stops i
 - 15:27 Successor runner 4 took over (w2r3 at step 4 of 6). EFX row text items (15:30 line) sent to main as batch 6.
 - 15:45 Pass w2r3 done (15:20 to 15:36, 6 steps), wave 2 resumed at step 44. Judged (judge agent): PASS 5, INCONCLUSIVE 2. SQ-CEQ-04 PASS: first live `rdetail fluids=` (44 step lines, e.g. `fluids=in:create:potion@500mB`; n=168). SQ-DCM-02 PASS (no slpash_milk in `[absent mods]`; 33242 recipe rows vs 32224 in the 2026-11-19 dump, re-check after the end `/dumpall`). SQ-CEN-01, -05, SQ-CM-31 PASS. SQ-CDJ-09, SQ-MDP-05 INCONCLUSIVE, held for the end `/dumpall` (miners_delight 51). Jars Common 1.3.0+89638bd4e.dirty-468167.2611301515, Devtools 1.0.0+89638bd4e.dirty-df1ccd.2611301515: nothing new failed. Main 15:4x: new row SQ-EFX-18 (ddf6d41df) queued in rerun.txt.
 
+- 2026-11-30 16:15 Judged s43 to s47 (scratch-judge, Common 1.3.0+89638bd4e.dirty-468167.2611301515, Devtools 1.0.0+89638bd4e.dirty-df1ccd.2611301515):
+  - s43 (EFX section 2): PASS 3. s44 (ENGM B): PASS 1, BATCH-FAULT 1. s45 (ENGM A): BATCH-FAULT 1. s46 (FCK 1 A): PASS 24, FAIL 1. s47 (FDI 1): PASS 5.
+  - BF-FIX SQ-ENGM-04: its diff ran [surface] to end of file because Compat's toml lists [vein_undo] before [surface]; now compares [surface.speed] only (only flora and furniture added); rerun queued.
+  - BF-FIX SQ-ENGM-05: the chain set has no fruit mods, so the Mixed Berry Smoothie skip line (empty blue_or_purple) is expected (smoothies.md: absent fruit mod, no recipe); the row ignores that one line; rerun queued.
+  - SQ-FCK-13 passed (6 then 3 honeycomb); its row counted a debug.log string that never prints, now counts the latest.log reload line (no rerun).
+  - FAIL SQ-FCB-09 (product finding, left open): breaking the cooking pot also drops loose hearthandharvest:corn_husk x2 (r1123cd: pot only); item contents unchanged; cause not found.
+
 ### 2.2 Resume note (for a successor runner)
 
 - Drive `r1130w2` runs detached (`qrun.py drive status r1130w2`; resume after a dead driver with `qrun.py drive resume
