@@ -40,6 +40,7 @@
 
 - **New:** Nut Milk is a fluid: Spouts fill and Item Drains empty Nut Milk bottles at 250 mB.
 - **Changed:** Goat milk and nut milk work in every recipe that takes milk: Create mixing, Cooking Pot, Kettle and Keg [cow milk only]. Cheese takes cow or goat milk, not nut milk.
+- **Fixed:** Splash Milk's Milk Bottle recipe (3 glass bottles and a milk bucket) took only the vanilla Milk Bucket.
 
 ## Hops <!-- icon: hearthandharvest:hops -->
 

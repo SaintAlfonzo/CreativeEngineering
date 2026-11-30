@@ -29,18 +29,21 @@ shell test "$(grep -cE "ReferenceError|is not defined" logs/kubejs/startup.log)"
 ## SQ-DCM-02 | rerun after /reload: no new KubeJS errors, recipe count vs the pack dump, [absent mods] names none of the 5 G5 mods
 @group A
 @commands Same boot: `/reload`; `grep -cE "error\|Error" logs/kubejs/server.log`; `/dumpall`, compare the recipe count with the last pre-migration dump; `grep "absent mods" logs/kubejs/server.log`
-@pass no new errors; recipe count equal; no `[absent mods]` line (every mod is present in the full pack)
+@pass no new errors; recipe count equal; no `[absent mods]` line names a data namespace of a present mod (the 5 G5 namespaces and, since 2026-11-30, `slpash_milk`, Splash Milk's recipe namespace; all aliased in Common `func/has.js` `_modOf`); lines for mods really absent from the scratch set are fine
 @fails `absent_mods.js` line names a mod: a namespace that is not a mod id (G5 false skip)
 @from batches/r1115/p3_a1b.qb
+@reviewed 2026-11-30
+@jars creativecommon
 shell grep -h "\[absent mods\]" logs/kubejs/server.log | sed -E 's/.*absent mods\] //' | sort | uniq | cut -c1-160 | head -40
 > reload
 sleep 40
 shell grep -cE "\[ERROR\]" logs/kubejs/server.log; grep -hE "\[ERROR\]" logs/kubejs/server.log | cut -c1-200 | head -8; true
 shell grep -h "\[absent mods\]" logs/kubejs/server.log | sed -E 's/.*absent mods\] //' | sort | uniq | cut -c1-160 | head -40
-shell ! grep -h "\[absent mods\]" logs/kubejs/server.log | grep -E "towns_and_towers|hopo|unwrecked_ships|yuushya|cozys-improved-cats"
+shell ! grep -h "\[absent mods\]" logs/kubejs/server.log | grep -E "towns_and_towers|hopo|unwrecked_ships|yuushya|cozys-improved-cats|slpash_milk"
 > dumprecipes
 sleep 60
 shell wc -l < kubejs/exported/recipes/all.csv; wc -l < $INST/kubejs/exported/recipes/all.csv; ls -l --time-style=+%m-%d_%H:%M $INST/kubejs/exported/recipes/all.csv
+# r1130w2 (2026-11-30): "absent slpash_milk" was a false skip (CD milk.js milk-bucket swap on slpash_milk:milk_bottle); fixed in Common has.js
 look 0 KubeJS errors after /reload; recipe count equal to the pack dump (or a listed small difference); [absent mods] lines name only mods not in srv/mods
 
 ## SQ-DCM-03

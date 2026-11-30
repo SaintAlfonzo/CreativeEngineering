@@ -20,18 +20,18 @@
 @@text `creativecommon-common.toml`. Recipe and registry dumps from both boots (`/dumpall`) for the diffs.
 @@text
 @@table
-## SQ-CEN-01 | Common 1.1.0 and Engineering 2.0.0 load; every jar finds creativecommon; mixins apply
+## SQ-CEN-01 | Common and Engineering load; every jar finds creativecommon; mixins apply
 @group A
 @commands Boot 2: mod list; `grep -E "creativecommon.mixins.json\|creativeengineering.mixins.json\|in both module\|split package" logs/latest.log`; `grep -c "from creativecommon.mixins.json" logs/debug.log`, same for `creativeengineering`
-@pass Server boots; `creativecommon` 1.0.0 and `creativeengineering` 2.0.0 in the list, no other jar missing its `creativecommon` dependency; Common's 74 and Engineering's 29 mixins apply (gated ones with their mod), no apply error
+@pass Server boots; `creativecommon` (1.3.0 on 2026-11-30) and `creativeengineering` 2.0.0 in the list, no other jar missing its `creativecommon` dependency; the mixins apply with no apply error. Declared in source on 2026-11-30: `creativecommon.mixins.json` 78 common + 1 server (24 client, not loaded on a server), `creativeengineering.mixins.json` 17 common (4 client); gated ones (`CommonMixinPlugin` `NEEDS_MOD`, `EngineeringMixinPlugin`) drop out with their mod. The debug.log count is of `from ... mixins.json` lines, one per target class, so it is not the mixin count (80 / 19 on r1130w2)
 @fails a jar still requires `creativeengineering [1.1.09,)`; package overlap between two jars; a gate id wrong (`EngineeringMixinPlugin`)
 @from batches/r1113/c2_a1.qb
-@reviewed 2026-11-20
+@reviewed 2026-11-30
 bootreject Missing or unsupported mandatory dependencies
 bootreject (creativecommon|creativeengineering)\.mixins\.json.*(rror|ailed|could not)
 bootreject in both module|split package
-shell grep -oE "creative[a-z]+-[0-9.]+\.jar" logs/latest.log | sort -u | tr '\n' ' '; echo; grep -cE "from (mixins\.)?creativecommon\.mixins\.json" logs/debug.log; grep -cE "from (mixins\.)?creativeengineering\.mixins\.json" logs/debug.log; true
-look jar list has creativecommon-1.1.0 and creativeengineering-2.0.0 (row said 1.0.0: Common is 1.1.0 since 2026-11-06); mixing counts: Common up to 46 common mixins, Engineering up to 17 (row's 74 / 29 predate later moves out); no apply error
+shell ls mods | grep -E "^creative(common|engineering)-" | tr '\n' ' '; echo; grep -cE "from (mixins\.)?creativecommon\.mixins\.json" logs/debug.log; grep -cE "from (mixins\.)?creativeengineering\.mixins\.json" logs/debug.log; true
+look jar list has creativecommon-<current> (1.3.0 on 2026-11-30) and creativeengineering-2.0.0; the two line counts are non-zero (per target class, see @pass); no apply error
 
 ## SQ-CEN-02 | Common's tables and the swaps file carried; interface tables reach Compat; values kept
 @group A
@@ -81,10 +81,10 @@ look 216 = 211 jar + 5 pack (and = the 2026-11-10 dump count from the shell line
 
 ## SQ-CEN-05
 @group A
-@commands Same save: `/data get block` the chest; `/summon minecraft:tnt ~ ~ ~ {Fuse:1}` near the bot, then count `creativecompat:shrapnel` entities over 5 ticks
-@pass Wooden water bucket, sawblade and sawdust keep their ids and NBT; shrapnel pieces per TNT = `[shrapnel] count` in `creativecompat-common.toml` (24 in the pack config; 12 when the save prep set it)
+@commands `/summon minecraft:tnt ~ ~ ~ {Fuse:1}`, then count `creativecompat:shrapnel` entities over 5 ticks. The chest half (wooden water bucket, sawblade, sawdust carried from the 1.1.09 save) is dropped: it needs the carried save, and old-id carry-over tests are dropped (owner, 2026-11-30; as SQ-CEN-02, superseded 2026-11-18)
+@pass Shrapnel pieces per TNT = `[shrapnel] count` in `creativecompat-common.toml` (24 in the pack config; 12 when the save prep set it)
 @fails Compat shrapnel registry not created (`ShrapnelEntities`); config not read. r1120nv batch fault: shrapnel moved to Creative Compat (`creativecompat:shrapnel`), the row counted `creativeengineering:shrapnel`
-@reviewed 2026-11-21
+@reviewed 2026-11-30
 # r1121b batch fault: at pace 2 the TNT blew 2 s before the count and the pieces (maxDistance 12 at 1.4 blocks/tick)
 # were gone; count within a few ticks of the blast as SQ-SPF-13 (pace 0.05), three reads, one must hit the full count
 > forceload add 0 0 15 15
@@ -100,7 +100,7 @@ shell c=$(awk '/^\[shrapnel\]/{f=1;next} /^\[/{f=0} f && $1=="count"{print $3}' 
 > kill @e[type=creativecompat:shrapnel]
 > forceload remove 0 0 15 15
 reject \[cdevtest\] .*(done=0|error=)
-look the carried chest (boot 1 save): `cdevtest inv X Y Z` at its position shows the wooden water bucket, sawblade and sawdust with their ids and NBT kept (position from the save prep)
+# r1130w2 (2026-11-30): the carried-chest look is gone (fresh world, no 1.1.09 save; owner 2026-11-30 dropped old-id carry-over tests)
 ## SQ-CEN-06
 @group A
 @commands Same save: an item on the belt under the dragon-head fan (dragon breathing recipe); the sawmill cutting a log; `grep -iE "FluidBridge\|liquid xp\|dragon_breathing" logs/latest.log`

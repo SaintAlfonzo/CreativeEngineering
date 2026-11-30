@@ -160,8 +160,10 @@ final class TestData {
 						for (Ingredient g : step.getIngredients()) gs.add(ingredient(g));
 					} catch (Throwable ignored) {
 					}
+					// fluid amounts per step (spout filling, r1130w2 SQ-CEQ-04): "in:#tag@250mB", as the recipe's own fluids line
+					String stepFluids = fluids(step);
 					c.emit(c.line().kv("id", id).kv("part", "step" + (k++)).kv("serializer", serializer(step))
-							.kv("value", String.join(",", gs)));
+							.kv("value", String.join(",", gs)).kv("fluids", stepFluids != null ? stepFluids : "-"));
 				}
 			}
 		}

@@ -168,10 +168,11 @@ reject verb=\S+ .*done=0
 ## SQ-CEQ-04 | Equipment recipes under creativeequipment:, felsic assembly reads its potion mB from the Equipment toml
 @group A
 @commands Recipe dump: `grep -c "creativeequipment:" ` in the recipe list; check felsic assembly, End gear, shield, stepstool, archery, bullets, camera bag, backpack skin recipes
-@pass All present under `creativeequipment:` ids; felsic assembly reads its potion mB from `creativeequipment-common.toml`
+@pass All present under `creativeequipment:` ids; felsic assembly reads its potion mB from `creativeequipment-common.toml`: the helmet's two filling steps print `fluids=in:...@500mB` and the sword's `@250mB` (the toml's `[crafting.felsic_helmet]` / `[crafting.felsic_sword]` `reachPotionMb` and `potionMb`, same as `configs_edited/root_config/` on 2026-11-30)
 @fails `CEQ.recipes` wrapper broken; `NCH.cfg` falls back to defaults
 @from batches/r1113/c2_a1.qb
-@reviewed 2026-11-20
+@reviewed 2026-11-30
+@jars creativedevtools
 > cdevtest recipes creativeequipment:
 > cdevtest rdetail felsic
 > cdevtest recipes stepstool
@@ -181,7 +182,11 @@ reject verb=\S+ .*done=0
 waitlog verb=recipes text=camera_bag n= 30
 shell grep -nE "felsic|potion" config/creativeequipment-common.toml | grep -vE "^\s*[0-9]+:\s*#" | head -8
 expect verb=recipes text=creativeequipment: n=\d{3}
-look count about 167 (r1106 SPF-50); felsic assembly (sequenced) has a create:filling step whose fluid amount equals the toml's felsic potion mB; end gear, shields, stepstools, archery, bullets, camera bag, backpack skin recipes present under creativeequipment:
+# r1130w2 (2026-11-30): rdetail printed no step fluid amounts; Creative Devtools since 2026-11-30 15:15 adds fluids= to each
+# step line, so the toml amounts are checked here (a toml change updates these four numbers)
+count felsic_helmet_sequenced_assembly part=step\d+ serializer=create:filling .*fluids=in:\S+@500mB == 2
+count felsic_sword_sequenced_assembly part=step\d+ serializer=create:filling .*fluids=in:\S+@250mB == 2
+look count about 167 (r1106 SPF-50); end gear, shields, stepstools, archery, bullets, camera bag, backpack skin recipes present under creativeequipment:
 reject verb=\S+ .*done=0
 
 ## SQ-CEQ-05 | needs_copper_tool tier tags; one harvest.js run; a copper pickaxe mines a copper-tier block

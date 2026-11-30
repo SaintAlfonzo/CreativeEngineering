@@ -45,6 +45,9 @@ global.has._modOf = {
 	'yuushya': 'yuushya_modelling',
 	'cozys-improved-cats': 'cozys_improved_cats',
 	'rare-ice': 'rare_ice',
+	// Splash Milk 1.4.0 ships its recipe as data/slpash_milk/ (sic), mod id splash_milk (r1130w2 SQ-DCM-02: CD milk.js's
+	// milk bucket swap on slpash_milk:milk_bottle was skipped as an absent mod)
+	'slpash_milk': 'splash_milk',
 	// Creative Delight's Shipping Bin port registers under Farming for Blockheads' namespace (FfB not installed)
 	'farmingforblockheads': 'creativedelight'
 }
