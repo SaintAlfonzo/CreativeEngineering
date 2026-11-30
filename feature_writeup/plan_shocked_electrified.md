@@ -1,7 +1,7 @@
 # Shocked rework and electrified blocks: plan (2026-11-29)
 
-<!-- generated:status_index begin open_work sha1=818cabb201bd -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Planned 8), 0 Complete.
+<!-- generated:status_index begin open_work sha1=3b1898579f17 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 9 open TODO rows (Planned 9), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -13,6 +13,7 @@
 | `electrified-blocks #3` | Planned | S C | Insulated metal blocks: full block, fence, bars, door, trapdoor and fence gate made from any metal one plus rubber; never conduct; no recipe back |
 | `electrified-blocks #4` | Planned | S C | Electrified pylons LV, MV and HV: powered from top or bottom, same voltage on every face, side connectors tap power out, rubber insulation per face (axe scrapes it off) |
 | `electrified-blocks #5` | Planned |  | Advanced mode shock physics review: touch voltage, grounding through the block below, conductivity, pylon unification and side taps on Power Grid |
+| `electrified-blocks #6` | Planned |  | Release blocker: before the final distribution switch the Faraday Glove texture option to the feet variant (shipped default is the original swap until then; dev instance runs the feet variant) |
 <!-- generated:status_index end open_work -->
 
 Owner notes of 2026-11-29 (chat) turned into a plan through the intake process; three AskUserQuestion rounds the same
@@ -128,3 +129,4 @@ S1 `effects #29`, S2 `effects #30`, S2b `effects #31`, S3 `electrified-blocks #1
 - 2026-11-29: pylon art round 7: pillar 36 gets the exact rubber border pixels of 38 (3 px) and 26 (4 px) as an overlay, shown with the metal swap before and after trimming; the 36 edit template removed.
 - 2026-11-29: pylon art final (round 8): side = nether brass pillar (36) with the 3 px mud strip as the rubber border (middle rows repeated, mirrored), top = IE coil_mv_top with a 3 px mud ring and the 6x6 brown-edged LV capacitor center; LV copper and MV electrum from the pack coils, HV steel from the IE steel coil; swap trimmed to the visible part. Textures in `development/creativeEngineering/.../textures/block/pylon/`; sources and steps: [texture_sources/pylon_textures.md](texture_sources/pylon_textures.md), rebuilt by `texture_sources/pylon/build_pylon_textures.py`.
 - 2026-11-29: Faraday Gloves recipe (owner): shaped, row 1 `L` (Immersive Engineering ersatz leather, `immersiveengineering:ersatz_leather`) in the middle, row 2 `PPP` (aluminum plates), row 3 `R` (rubber) in the middle, one glove. The gloves alone stop shocks from mining or using electrified metal blocks; the full armor set plus gloves is needed for other contact. The current glove texture (committed) is the default; one recolor per Faraday armor piece to pick from in `todo/faraday_glove_variants.png`.
+- 2026-11-29: Faraday Gloves texture switch (owner): a config option picks `feet` (owner edit + feet palette + feet outline) or `original` (untuned falconry glove recolor). Dev instance runs `feet`, the distribution ships `original`, and the final distribution must switch back to `feet` (release-blocker TODO row). Textures and steps: [texture_sources/faraday_glove.md](texture_sources/faraday_glove.md). The option is built with the glove item (S4); no config key exists yet, so the dev instance value is not set. The worn glove model needs its own 32x32 texture (the falconry glove's worn model is a 5x5x6 cuboid).
