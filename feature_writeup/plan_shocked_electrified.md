@@ -79,12 +79,12 @@ Class per the intake skill: clear / open / conflict / premise.
 |---|---|---|
 | R31 (A1) | FOV zoom | x0.85 / 0.70 / 0.55 at I / II / III, client config, visual only |
 | R32 (A2) | Shocked duration | Lightning III for 5 s; revolver electro hit II for 3 s; IE and Power Grid wire contact at the wire's tier for 2 s |
-| R33 (A3) | Touch damage | Matches wire damage: the IE shocking-wire values per tier (LV 0.5, MV 1.0, HV 1.5, `0.5 * (1 + ordinal)`), server config. Push per level stays an agent default: 0.4 / 0.7 / 1.0, unconfirmed |
+| R33 (A3) | Touch damage | Matches wire damage: the IE shocking-wire values per tier (LV 0.5, MV 1.0, HV 1.5, `0.5 * (1 + ordinal)`), server config. Push: the same as live wires (owner 2026-11-29): no custom push stat; the shock is an ordinary `hurt` with the wire-shock damage type, so the knockback is vanilla's (0.4 horizontal) with no attacker. Pushing away from the block, instead of vanilla's random direction, is an agent default, unconfirmed |
 | R34 (A4) | Enforcement | Client ignores keys and mouse look; server drops movement, slot-click and use packets |
 | R35 (A5) | Allowed random actions | Any interaction that changes a block in place or crafts without breaking or placing a block through the item: stripping, pathing, stone -> cobblestone, buttons, and also Immersive Weathering conversions (moss, sand, snow, and the like) and other in-place conversion or crafting interactions. The filter is "no block breaks, no block placements"; the exact allow-list is built from a dump of such interactions in S2b |
 | R36 (A6) | Storage | Lane and pylon state saved per chunk (SavedData), rebuilt on load, no ticking blocks on lanes |
 
-Agent default still unconfirmed: push per level (R33).
+Agent default still unconfirmed: push direction away from the block (R33).
 
 ## 3. Development plan
 
@@ -108,7 +108,7 @@ Each phase gets its feature writeup, test list, queue rows and changelog bullets
 - S5: insulated set source textures and rubber palette: sources on [metal_set_sheet.png](todo/metal_set_sheet.png) (Create Deco, Create, Dustrial Decor, IE sheetmetal) and rubber on glove_rubber_sheet.png (cells 1 to 6).
 - S6: pylon art pick from the preview sheet [todo/pylon_art_sheet.png](todo/pylon_art_sheet.png) (64 numbered candidates from IE, Create, Create Deco, Architect's Palette, Dustrial and Design Decor, Engineer's Decor, Twigs, Immersive Posts, Quark, AE2, others; untracked, delete after the pick).
 - S7: physics review rulings.
-- Push strength per level (R33, default 0.4 / 0.7 / 1.0).
+- Push direction (R33): away from the block, or vanilla's random direction like live wires.
 
 ## 5. TODO rows
 
@@ -118,3 +118,4 @@ S1 `effects #29`, S2 `effects #30`, S2b `effects #31`, S3 `electrified-blocks #1
 
 - 2026-11-29: written from the owner's chat notes and three AskUserQuestion rounds (R1 to R30, R31 to R36).
 - 2026-11-29: defaults round answered (R31 to R36); art sheets for pylons, gloves, rubber and metal sets made.
+- 2026-11-29: owner picked pillars 36, 29, 38, 26, 25 in copper, electrum and steel palettes (previews `todo/pylon_palette_preview.png`, palettes sampled from the IE copper, electrum and steel storage blocks); rubber 4 and 6 and Faraday 9 to 12 on the falconry glove (`todo/glove_preview.png`); rubber 4 and 6 on iron-type textures for the insulated set (`todo/rubber_insulated_preview.png`). Previews only: no texture is in the repo yet, so no `sources.csv` rows until one is adopted (S4 to S6).
