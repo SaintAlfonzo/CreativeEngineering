@@ -530,6 +530,21 @@ superseded and draft rows left out; cheapest first. Runs until the owner stops i
   `splash_milk`); stale row text SQ-CEN-01 (1.1.0, mixin counts), SQ-DCM-02 @pass. Two `[fgdtest] FAIL stomach ... Weak
   Stomach` lines from zz_fungi_probe.js sit in the s36 log (their rows run in a later step).
 
+- 15:18 Successor runner 3 took over. Judged steps 41, 42 (s40, s41: SQ-CBS-02, DEP, 8 rows; judge agent): PASS 8.
+  SQ-DEP-04 note: an unknown third-party mixin loads the client class BlockEntityRendererProvider$Context on the
+  server (s41 srv latest.log lines 79-80), the usual optional-class warning.
+- 15:18 Row fixer batch 4 (ed08320dc, e54f2630d): SQ-DCM-02, SQ-CEQ-04, SQ-CEN-01, SQ-CEN-05 plus SQ-CM-31 -> rerun pass
+  w2r3 (perf/runs/r1130w2/rerun3.txt, rerun3.plan.json, log perf/runs/r1130pub/chain_r1130w2r3.log), STOP written
+  15:18, runs after step 43 (EFX). New build jars from here on: Common 1.3.0+89638bd4e.dirty-468167.2611301515 (Splash
+  Milk alias in has.js), Devtools 1.0.0+89638bd4e.dirty-df1ccd.2611301515 (rdetail step fluids); built from a tree
+  dirty with other sessions' work: w2r3 is the first pass on them, and wave 2 from step 44 on uses them too.
+- 15:2x Row fixer batch 5 (fd9446641, Miner's Delight count 51): SQ-CDJ-09, SQ-MDP-05 added to w2r3 before it
+  started (7 rows in 6 sections).
+- 15:30 Judged step 43 (s42, EFX section 1, 12 rows; judge agent): PASS 12. Stale LOOK text in EFX.qb for main:
+  SQ-EFX-08 (Poison duration is phase-dependent, read 5 not about 200), SQ-EFX-07 (tickwarp 620 overshoots, read is
+  100 to 190 ticks after the reset), SQ-EFX-09 (Health read 5 s after the give includes 4 Poison ticks), SQ-EFX-13
+  (dragon horse armor gives Regeneration, Health Boost, Resistance, not Fire Resistance).
+
 ### 2.2 Resume note (for a successor runner)
 
 - Drive `r1130w2` runs detached (`qrun.py drive status r1130w2`; resume after a dead driver with `qrun.py drive resume
@@ -557,3 +572,7 @@ superseded and draft rows left out; cheapest first. Runs until the owner stops i
 - 15:22 Main: batch 2 items are with the row fixer (SQ-CEN-05, SQ-CEQ-04, SQ-DCM-02 slpash_milk, SQ-CEN-01 and SQ-DCM-02
   text, SQ-CDJ-09 count); main sends the rerun ids. Next runner: report the fgdtest Weak Stomach result to main when
   those rows are judged.
+- 15:35 Resume note (successor runner 3 handing back): judged through step 43 (s42); next to judge: s43 onward
+  (step 44 up) and pass w2r3 (perf/runs/r1130w2r3, 7 rows: SQ-CDJ-09, SQ-CEN-01, -05, SQ-CEQ-04, SQ-CM-31, SQ-DCM-02,
+  SQ-MDP-05; running since 15:20, the chain resumes wave 2 after it). rerun.txt empty. Wave 2 from step 44 and w2r3 run
+  on the new Common/Devtools builds (15:18 line). EFX row text items not yet sent to main.
