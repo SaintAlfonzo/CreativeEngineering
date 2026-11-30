@@ -40,8 +40,9 @@ import net.minecraftforge.event.ForgeEventFactory;
  *       breaks; a bobber just falls again;</li>
  *   <li>{@code linger}: in a surrounded web, held where it entered until the web breaks or its flight ends
  *       (fireworks explode or vanish on their own timer);</li>
- *   <li>{@code hang}: in a surrounded web an arrow goes into vanilla's stuck state with the web as its block
- *       ({@link PassArrow#creativecompat$hangInWeb}); its block-hit code never runs;</li>
+ *   <li>{@code hang}: once its own cell (the block at its position) is a surrounded web, an arrow goes into vanilla's
+ *       stuck state with that web as its block ({@link PassArrow#creativecompat$hangInWeb}), so it falls when that web
+ *       breaks; a box that only reaches into a surrounded web keeps flying (slowed); its block-hit code never runs;</li>
  *   <li>{@code slow}: nothing more; {@code exempt}: nothing at all.</li>
  * </ul>
  *
@@ -104,13 +105,15 @@ public final class PassProjectiles {
 	/** The counted cells of tiers with {@code projectiles = true}. */
 	static final class Web {
 		boolean any, surrounded;
+		/** The entity's own cell (its block position) is a surrounded web: the cell an arrow hangs in. */
+		boolean ownSurrounded;
 		double walk, fall;
 		/** The web cell to snag in: the entity's own cell when it is one, else the first. */
 		long cell;
 		long surroundedCell;
 
 		void reset() {
-			any = surrounded = false;
+			any = surrounded = ownSurrounded = false;
 			walk = fall = 1.0;
 			cell = surroundedCell = 0L;
 		}
@@ -119,8 +122,12 @@ public final class PassProjectiles {
 	private static final ThreadLocal<Web> WEB = ThreadLocal.withInitial(Web::new);
 
 	static Web web(Entity e, PassResult r, PassValues values, Web w) {
+		return web(e.blockPosition().asLong(), r, values, w);
+	}
+
+	/** {@link #web(Entity, PassResult, PassValues, Web)} for an entity whose own cell is {@code own}. */
+	static Web web(long own, PassResult r, PassValues values, Web w) {
 		w.reset();
-		long own = e.blockPosition().asLong();
 		boolean ownFound = false;
 		for (int i = 0; i < r.cells(); i++) {
 			PassRule.Cell c = r.cellRule(i);
@@ -137,6 +144,7 @@ public final class PassProjectiles {
 				w.surrounded = true;
 				w.surroundedCell = pos;
 			}
+			if (c.surrounded() && pos == own) w.ownSurrounded = true;
 		}
 		return w;
 	}
@@ -263,7 +271,9 @@ public final class PassProjectiles {
 				holdLinger(p, st);
 			}
 			case HANG -> {
-				if (p instanceof PassArrow a && !a.creativecompat$inGround()) a.creativecompat$hangInWeb();
+				// SQ-PTH-10: only in its own cell, so vanilla's stuck block is the surrounded web and breaking it drops the
+				// arrow; a box reaching in from the front cell (z 1000.99) would take the front web as its block
+				if (w.ownSurrounded && p instanceof PassArrow a && !a.creativecompat$inGround()) a.creativecompat$hangInWeb();
 			}
 			default -> { }
 		}

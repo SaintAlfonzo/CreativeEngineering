@@ -30,6 +30,39 @@ final class PassFixesTest {
 		regionCounts();
 		countCache();
 		leafExemptPathType();
+		arrowHangCell();
+	}
+
+	/**
+	 * creative-compat-publish #32 (SQ-PTH-10): a 3x3x3 web cube, an arrow at z 1000.9996 (its own cell the front web,
+	 * its box in the surrounded center). It hangs only once its own cell is the surrounded one, so vanilla's stuck block
+	 * is the center web and breaking that web drops it.
+	 */
+	static void arrowHangCell() {
+		PassThrough.seedTier(Blocks.COBWEB, PassTier.COBWEB);
+		BlockState web = Blocks.COBWEB.defaultBlockState();
+		World cube = new World();
+		for (int x = 0; x < 3; x++) for (int y = 0; y < 3; y++) for (int z = 0; z < 3; z++) cube.put(x, y, z, web);
+		BlockPos front = new BlockPos(1, 1, 0), center = new BlockPos(1, 1, 1);
+		PassValues v = PassValues.defaults();
+		PassResult r = new PassResult();
+		r.add(front.asLong(), PassThrough.cellAt(cube, front, web, v), true, true);
+		r.add(center.asLong(), PassThrough.cellAt(cube, center, web, v), true, true);
+		PassProjectiles.Web w = new PassProjectiles.Web();
+		long edgeOwn = new BlockPos(1.5, 1.44, 0.9996).asLong();
+		PassProjectiles.web(edgeOwn, r, v, w);
+		check("arrow hang: box in the surrounded center, own cell the front web: surrounded, no hang",
+				w.surrounded && !w.ownSurrounded && edgeOwn == front.asLong());
+		PassProjectiles.web(center.asLong(), r, v, w);
+		check("arrow hang: own cell the surrounded center: hangs", w.surrounded && w.ownSurrounded);
+		World broken = new World();
+		broken.blocks.putAll(cube.blocks);
+		broken.blocks.remove(center);
+		PassResult rb = new PassResult();
+		rb.add(front.asLong(), PassThrough.cellAt(broken, front, web, v), true, true);
+		PassProjectiles.web(center.asLong(), rb, v, w);
+		check("arrow hang: center broken: the front web (4 of 6) is not surrounded, nothing re-hangs",
+				w.any && !w.surrounded && !w.ownSurrounded);
 	}
 
 	/**
