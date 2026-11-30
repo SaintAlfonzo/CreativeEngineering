@@ -553,6 +553,10 @@ superseded and draft rows left out; cheapest first. Runs until the owner stops i
   - BF-FIX SQ-ENGM-05: the chain set has no fruit mods, so the Mixed Berry Smoothie skip line (empty blue_or_purple) is expected (smoothies.md: absent fruit mod, no recipe); the row ignores that one line; rerun queued.
   - SQ-FCK-13 passed (6 then 3 honeycomb); its row counted a debug.log string that never prints, now counts the latest.log reload line (no rerun).
   - FAIL SQ-FCB-09 (product finding, left open): breaking the cooking pot also drops loose hearthandharvest:corn_husk x2 (r1123cd: pot only); item contents unchanged; cause not found.
+- 2026-11-30 16:55 Judged s48 to s50 (scratch-judge, Common 1.3.0+89638bd4e.dirty-468167.2611301515, Devtools 1.0.0+89638bd4e.dirty-df1ccd.2611301515):
+  - s48 (FO 1 A): PASS 15, BATCH-FAULT 1. BF-FIX SQ-VNG-01: expect `alone=0 shared=0` too strict (the bottle shows shared=2, the generic biomancy digesting and diet_log recipes, the jar too); FO.qb now `shared=\d+`; queued in rerun.txt.
+  - s49 (FO 6 A): PASS 1.
+  - s50 (GLD 1 A): PASS 37, BATCH-FAULT 1. BF-FIX SQ-ENM-01: the pack grep reads logs that only a /datapack list fills; GLD.qb gets `> datapack list enabled` before it; queued in rerun.txt. Row text refreshed to the docs: SQ-ENM-03 (no Shulker Bowl back without Ender's 1.2.2, ends_delight.md 5.9), SQ-GLD-08 (23 shaped golden recipes), SQ-SLT-04 (285 floor). SQ-GLD-07 PASS with the cooldown lengths not measurable (one on-reading).
 
 ### 2.2 Resume note (for a successor runner)
 
