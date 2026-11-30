@@ -53,6 +53,8 @@ NAME_RE = re.compile(r"^effect\.([a-z0-9_]+)\.([a-z0-9_]+)$")
 DESC_RE = re.compile(r"^effect\.([a-z0-9_]+)\.([a-z0-9_]+)\.description$")
 
 PLACEHOLDER_MARKER = "TODO: write a description"
+# Removed effects hidden from JEED (config/jeed-client.toml hidden_effects): no description is written for them.
+NO_DESCRIPTION = {("alexsmobs", "power_down")}
 
 # Pack-original MobEffects registered via KubeJS/Java with no lang name key at all
 # (display name set directly via .displayName(Text.of(...)) or a Java Component).
@@ -139,7 +141,8 @@ def main():
 	names, descs = scan()
 	live = registered()
 
-	missing = sorted(k for k in names if k not in descs and (live is None or k in live))
+	missing = sorted(k for k in names if k not in descs and k not in NO_DESCRIPTION
+					 and (live is None or k in live))
 
 	if "--sources" in sys.argv:
 		with open(OUT_FILE, "r", encoding="utf-8") as f:

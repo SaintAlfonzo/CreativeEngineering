@@ -4,8 +4,8 @@ The level caps (section 3) ship in Creative Common 1.3.0 ([creative_engineering.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=1b192982f622 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 25 open TODO rows (Planned 4, In Progress 3, Testing 18), 2 Complete.
+<!-- generated:status_index begin open_work sha1=fa545949de4c -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 26 open TODO rows (Planned 4, In Progress 3, Testing 19), 2 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -17,6 +17,7 @@ The level caps (section 3) ship in Creative Common 1.3.0 ([creative_engineering.
 | `potions/potions #8` | In Progress | S P | Total-overlap effect groups |
 | `ui/effects #1` | In Progress | C | JEED descriptions for 11 effects |
 | `alcohol/vineryport #27` | Testing | S+ C P | Jellie Wine: the enchanted golden apple set |
+| `effect-text #2` | Testing | C | Dolphin's Grace, Shocked and Horse Boost descriptions; Power Outage description removed |
 | `interface #24` | Testing | C | Inventory effect list: permanent effects (armor, charm, beacon, diet) in a second column right of the timed ones |
 | `potions/effects #8` | Testing | C | Intoxicated visible in game; audit auto-hidden effects |
 | `potions/effects #9` | Testing | S+ C P | Effect swaps and removals |
@@ -138,7 +139,7 @@ Mods are in alphabetical order after vanilla. Numbers are per level unless state
 | Bad Luck `minecraft:unluck` | Minecraft | Y (Buzzier Bees, pack) | Y | Y | Y |  | Y | II (potion) | -1 luck per level | N |  |  | -1 luck. | Can reduce chances of high-quality and more loot; higher levels reduce the chance of good loot. |
 | Slow Falling `minecraft:slow_falling` | Minecraft | Y | Y | Y | Y |  | N | I (capped) |  | N |  | Sunbird's Blessing: total; Feather Feet: slight | Fall slowly, no fall damage. | Decreases falling speed and negates fall damage. |
 | Conduit Power `minecraft:conduit_power` | Minecraft | N | - | N | Y |  | Y | I | +20% mining speed per level (shares Haste's formula; the higher of the two counts); water breathing and night vision  | Y | Water Breathing, Night Vision, Haste (underwater only) | Water Breathing: total; Night Vision, Haste: total underwater | From an active conduit. | Increases underwater visibility and mining speed, prevents drowning. |
-| Dolphin's Grace `minecraft:dolphins_grace` | Minecraft | N | - | N | Y |  | N | I (capped) |  | N |  | Oiled: slight | Much faster swimming; from dolphins. | Drastically increases swimming speed. Effect given by dolphins |
+| Dolphin's Grace `minecraft:dolphins_grace` | Minecraft | N | - | N | Y |  | N | I (capped) |  | N |  | Oiled: slight | Much faster swimming; swim near a dolphin. | Greatly increases swimming speed. Applied by sprint swimming near a dolphin, and refreshed while you keep swimming with it. |
 | Bad Omen `minecraft:bad_omen` | Minecraft | N | - | N | Y |  | Y | V (raid captain kills stack) | Raid level = effect level (max V); II and up add one bonus wave; higher levels raise raider enchant chance; Hero of the Village after the raid has the same level | N |  | Thief: slight | Starts a raid when you enter a village. | Causes an illager raid to start upon entering a village; higher levels increase the raid difficulty. |
 | Hero of the Village `minecraft:hero_of_the_village` | Minecraft | N | - | N | Y |  | Y | V (raid at Bad Omen V) | Trade prices -30% of base at I; another -6.25% of base per level above I (min price 1) | N |  |  | Trade discounts and gifts after a raid. | Gives discounts on trades with villagers, and makes villagers throw items at the player depending on their profession. |
 | Darkness `minecraft:darkness` | Minecraft | Y (pack) | Y | Y | Y |  | N | I (capped) |  | N |  | Blindness: slight | Pulsing darkness. | Causes vision to temporarily deteriorate. |
@@ -155,7 +156,7 @@ Mods are in alphabetical order after vanilla. Numbers are per level unless state
 | Oiled `alexsmobs:oiled` | Alex's Mobs | N | - | N | Y |  | N | I (capped) |  | N |  | Water Walker: total; Dolphin's Grace: slight | Float up in water and rain; sneak to sink. | Oil floats on water. Cover yourself in oil to float on the surface of water and outside in the rain. |
 | Orca's Might `alexsmobs:orcas_might` | Alex's Mobs | N | - | N | Y |  | Y | I | +3 attack speed per level | N |  | Haste, Raging, Caffeinated: slight | +3 attack speed; from swimming with an orca. | Grants increased attack speed. Effect may be applied when swimming with an Orca. |
 | Poison Immunity (was Poison Resistance) `alexsmobs:poison_resistance` | Alex's Mobs | Y | Y | Y | Y |  | N | I (capped) |  | N |  | Recovering: total | Clears Poison every tick. | Grants immunity to poison. |
-| Power Outage `alexsmobs:power_down` | Alex's Mobs | N | - | N | Y (pack) |  | N | I (capped) |  (no walking at I) | N |  | Scared Still: total | Can't move or jump, plays a power-outage sound; April Fools grizzly only. | Freezes you in place (no walking or jumping) and plays a power-outage sound. Only from Alex's Mobs' April Fools grizzly bear. |
+| Power Outage `alexsmobs:power_down` | Alex's Mobs | N | - | - | Y (pack) |  | N | I (capped) |  (no walking at I) | N |  | Scared Still: total | Removed from the pack and hidden from JEI. | None (removed effect). |
 | Soulsteal `alexsmobs:soulsteal` | Alex's Mobs | Y | Y | Y | Y |  | Y | II (potion) | On hit: 50% chance at I; +25% per level (always from III); heals damage x level / 2; at most 2 + 2 x level HP | N |  | Soul Cross: slight | On hit: (25 + 25 x level)% chance to heal half the damage x level, at most 2 + 2 x level. | Grants the user attacks some life-steal. |
 | Sunbird's Blessing `alexsmobs:sunbird_blessing` | Alex's Mobs | N | - | N | Y |  | N | I (capped) |  | Y | Slow Falling (plus elytra lift) | Slow Falling: total; Feather Feet: slight | Slow fall, no fall damage, lift while gliding upward; near a Sunbird. | Decreases fall speed, prevents fall damage and makes it easier to fly with an Elytra or Tarantula Hawk Elytra. Effect is applied when near a Sunbird. |
 | Sunbird's Curse `alexsmobs:sunbird_curse` | Alex's Mobs | N | - | N | Y |  | N | I (capped) |  | N |  |  | Pulled down faster, elytra stops; from attacking a Sunbird. | Increases fall speed, causing the user to hit the ground quicker. This effectively impedes the use of an Elytra. Effect is applied when attacking a Sunbird. |
@@ -176,7 +177,7 @@ Mods are in alphabetical order after vanilla. Numbers are per level unless state
 | Sunny `buzzier_bees:sunny` | Buzzier Bees | N | - | N | Y (hidden in JEI) |  | N | I (capped) |  | N |  | Phantom Bane: slight | Acts as sunlight: undead burn, bees stay awake, phantoms leave you alone. Buttercup stew (12 s), mooblooms: both gone in this pack, and More Mooblooms denies the effect (F7). | Simulates sunlight. Phantoms won't attack mobs that have the effect, bees won't sleep if they have the effect, undead that have the effect will burn |
 | Rest `create_confectionery:rest` | Create Confectionery | N | - | N | Y |  | N | I (capped) |  | N |  | Phantom Bane: slight | Removes phantoms within 4 blocks every tick. Listed as harmful. | Makes phantoms disappear. |
 | Stimulation `create_confectionery:stimulation` | Create Confectionery | N | - | N | Y |  | N | I (capped) |  | Y | Refreshing, Sweetening (Fruits Delight) | Refreshing: total; Sweetening: total | Clears Slowness and Mining Fatigue every tick. | Removes mining fatigue and slowness |
-| Shocked `createaddition:shocking` | Create Crafts & Additions | N | - | N | Y (pack) |  | N | I (capped) |  (no walking at I; jumping still works) | N |  | Scared Still: total | No walking (jumping still works); from a Tesla coil. | Stops you walking while it lasts; you can still jump. From standing near a Tesla coil. |
+| Shocked `createaddition:shocking` | Create Crafts & Additions | N | - | N | Y (pack) |  | N | I (capped) |  (no walking at I; jumping still works) | N |  | Scared Still: total | No walking (jumping still works); from a Tesla coil. | Stops you walking while it lasts; you can still jump. Applied after taking electric damage from a Tesla coil. |
 | Magic Resistance `creativecommon:magic_resistance` | Creative Common | Y (pack) | Y | Y | N |  | Y | II (potion) | -20% magic damage per level; immune at V; cancels Poison and Wither ticks at or below its own level | N |  | Resistance: slight | -20% magic damage, immune at level V. Also felsic and dragon armor. | PROPOSED: Cuts damage from magic (Poison, Harming, evoker fangs, guardian beams, dragon's breath) by 20% per level; level V and above blocks it. |
 | Wither Immunity `creativecommon:wither_immunity` | Creative Common | N | - | N | Y |  | N | I | Wither not applicable while active; an existing Wither deals no damage (2026-11-22, TODO `food-tuning #47`, ruling P7) | N |  | Magic Resistance (Wither ticks): partial | Wither cannot be applied, and a Wither already present deals no damage. | Wither cannot be applied, and a Wither already present deals no damage. |
 | Ender Phasing `endersdelight:phasing` | Ender's Delight | N | - | N | Y |  | N | I (capped) |  | N |  | Chorus, Teleport (Vinery): slight | Rain and water hurt you; you teleport away when hit. | Imitates Endermen. (Water deals damage and teleports the user to a nearby location after taking damage) |
@@ -205,7 +206,7 @@ Mods are in alphabetical order after vanilla. Numbers are per level unless state
 | Burrowing `fungidelight:burrowing` | Fungi's Delight | Y | Y | Y | Y |  | Y | II (potion) | +50% mining speed per level on shovel blocks | N |  | Haste: slight | +50% mining speed on shovel blocks. | +50% Mining Speed on soil (level I), +100% (level II): blocks a shovel mines. |
 | Weak Stomach `fungidelight:weak_stomach` | Fungi's Delight | N | - | N | Y |  | N | I (capped) |  | N |  | Intoxication: slight | Drinking alcohol or a potion gives Nausea II, Poison II and Weakness II for 10 s. | Drinking alcohol or any potion other than water while it lasts gives Nausea II, Poison II and Weakness II for 10 seconds. |
 | Clarity `hearthandharvest:clarity` | Hearth & Harvest | N | - | N | Y | Glow Berries (wine) | N | I (capped) |  | N |  |  | Removes and blocks Blindness and Darkness. | Removes Blindness and Darkness and stops them from being applied. |
-| Horse Boost `hearthandharvest:horse_boost` | Hearth & Harvest | N | - | N | Y |  | Y | I | +25% speed and +25% jump strength per level | N |  | Speed, Jump Boost: slight | +25% speed and jump (horses). | Hidden horse effect from the Sugar Horse Treat: +25% speed and jump. |
+| Horse Boost `hearthandharvest:horse_boost` | Hearth & Harvest | N | - | N | Y |  | Y | I | +25% speed and +25% jump strength per level | N |  | Speed, Jump Boost: slight | +25% speed and jump (horses). | Hidden horse effect: +25% speed and jump. |
 | Pinned `hearthandharvest:pinned` | Hearth & Harvest | N | - | N | Y |  | N | I (capped) |  (no walking or jumping at I) | N |  | Sticky: slight; Slowness: slight | No walking or jumping. | Movement and jumping are stopped. |
 | Prickly `hearthandharvest:prickly` | Hearth & Harvest | N | - | N | Y | Raspberry | Y | I | 1 damage every 0.5 s to touching mobs at I; +1 damage per level | N |  |  | 1 damage every 0.5 s to mobs touching you; tamed animals spared. | Anything touching you takes damage every half second. Tamed animals are spared. |
 | Pungent `hearthandharvest:pungent` | Hearth & Harvest | Y | Y | Y | Y |  | Y | II (potion) | Mobs within 8 blocks flee at I; +4 blocks per level | N |  | Intimidation: slight | Mobs within 8 blocks flee; villagers and piglins ignore it. | Mobs within 8 blocks flee from you (12 at level II). Brain-driven mobs such as villagers and piglins ignore it. |
@@ -911,6 +912,9 @@ ingredient type.
 - [ ] **EF-33 Level caps:** hover Pond Water, an Ice Sickle and an aged Cristel Wine -> Blindness, Fire Resistance and
   Water Breathing show no level number (level I); a Strong Swiftness potion still shows Speed II. Drink the wine ->
   inventory list shows Water Breathing with no level number.
+- [ ] **EF-34 Description edits (2026-11-29):** after a restart, the JEI effect pages read: Dolphin's Grace names sprint
+  swimming near a dolphin; Shocked says it is applied after Tesla coil electric damage; Horse Boost names no item;
+  Power Outage has no page.
 
 ## 9. History
 

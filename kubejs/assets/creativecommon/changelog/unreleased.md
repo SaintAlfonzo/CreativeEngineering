@@ -577,6 +577,9 @@
 - **New:** Fleet-Footed also gives Feather Feet (no fall damage) for its duration; its tooltip lists it.
 - **Fixed:** The Frosty Armor description said freezing starts at level II; it starts at level I, and armor, damage and slowness scale per level.
 - **Fixed:** The Shocked description said it stops all movement; it stops walking, not jumping.
+- **Changed:** The Shocked description says it is applied after taking electric damage from a Tesla coil [from standing near one].
+- **Changed:** The Dolphin's Grace description says it comes from sprint swimming near a dolphin [Effect given by dolphins].
+- **Changed:** The Horse Boost description no longer names the Sugar Horse Treat.
 - **Fixed:** The Magic Resistance page in the effect list now shows the Felsic and Dragon armor that give it [no armor].
 
 ## Glass Shards <!-- icon: quark:clear_shard -->
