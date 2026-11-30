@@ -19,16 +19,16 @@ lifeforce system. Its section 8 lists which decisions below it replaces (D1 to D
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=f213fe4bcf13 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Planned 4, Testing 1), 0 Complete.
+<!-- generated:status_index begin open_work sha1=31b8c28b15d5 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Planned 3, Testing 2), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `mod-integration #30` | Planned | S C P | Biomancy 2 (2.3.2.0) blocks and mobs in the Visceral Heap |
-| `mod-integration #40` | Planned | S C | Flesh That Hates P3: conversions in the Visceral Heap (standing on flesh: pillagers, villagers, witches; killed by flesh mobs: humanoids, animals by size, players beside their corpse) with the red cloud and falling chunks |
 | `mod-integration #41` | Planned | S C | Flesh That Hates P4: incubators hold lifeforce, claim chunks, take subs, spawn flesh mobs from flesh walls and floors for a cost, buff flesh mobs, promote a floating Big Incubator |
 | `mod-integration #42` | Planned | S C | Flesh That Hates P5: natural flesh spawns in unclaimed Visceral Heap chunks, own solo-oriented pool (owner designs it) |
 | `mod-integration #39` | Testing | SQ-FTH-27, SQ-FTH-28, SQ-FTH-29, SQ-FTH-30, SQ-FTH-31, SQ-FTH-59, SQ-FTH-50, SQ-FTH-51, SQ-FTH-53, CQ-FTH-50 | Flesh That Hates P2: flesh mob type, Smite against it, fire and lava x3, mobs avoid fire and lava; per-mob loot tables (Flesh Slice, Flesh Tendons, Hair, Pus Bubble, Biomancy parts); Entrails (Architects Palette) as a Visceral Heap block with Porous Flesh's properties, veins, globs and recipes |
+| `mod-integration #40` | Testing | SQ-FTH-35, CQ-FTH-35, SQ-FTH-36, SQ-FTH-37 | Flesh That Hates P3: conversions in the Visceral Heap (standing on flesh: pillagers, villagers, witches; killed by flesh mobs: humanoids, animals by size, players beside their corpse) with the red cloud and falling chunks |
 <!-- generated:status_index end open_work -->
 
 | Part | Where | Status |
