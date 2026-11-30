@@ -633,6 +633,7 @@
 - **New:** A Flesh Humanoid has one of four looks, each equally likely.
 - **New:** Deaths to a flesh mob read "Steve was torn apart by a Herpad".
 - **New:** With Creative Flesh, the Visceral Heap biome generates in the Nether, about 5% of its area, made entirely of flesh, with blood lakes, eyebulbs, hair and flesh tendons. Nether ores do not generate in it.
+- **New:** Without Creative Flesh, the Visceral Heap's blocks and items are hidden in JEI and the creative menu.
 - **New:** Flesh slows walking to 0.6x. Porous Flesh slows walking to 0.45x, halves jump height and slides you down its sides, like a Honey Block.
 - **New:** Flesh Tendons can be climbed like a ladder.
 - **New:** Crushing Wheels and the Millstone crush Flesh and Porous Flesh into drops from four groups. In JEI each group is one slot that cycles its items.
@@ -688,7 +689,7 @@
 ## Incubators <!-- icon: flesh_that_hates:small_scp_6106_spawn_egg -->
 
 - **New:** An incubator claims the chunks around it, 3 x 3 for a Small Incubator and 5 x 5 for a Big Incubator; claims never overlap.
-- **New:** An incubator placed in another incubator's claim joins it as a sub. The first 2 subs of a Small Incubator and the first 5 of a Big Incubator raise its lifeforce capacity, gain and mob cap.
+- **New:** An incubator placed in another incubator's claim joins it as a sub. The first 5 subs of an incubator raise its lifeforce capacity, gain and mob cap.
 - **New:** Incubators store lifeforce: 200 for a Small Incubator and 1000 for a Big Incubator, plus 100 per small and 200 per big counted sub. They gain 2 or 6 per minute, plus 1 per counted sub, while loaded.
 - **New:** A mob or player that dies in a claim without converting gives the claiming incubator lifeforce equal to its max health; a flesh mob gives half its spawn cost.
 - **New:** Incubators spend lifeforce to spawn flesh mobs within 16 blocks while a player is within 64 blocks, up to 4 alive (Small) or 10 (Big), plus 2 per counted sub.
@@ -698,7 +699,8 @@
 - **New:** Herpad and Cradle summons cost the claiming incubator's lifeforce; outside a claim they summon nothing.
 - **New:** No flesh mob spawns naturally inside a claim.
 - **New:** Flesh mobs within 16 blocks of a Small Incubator get Strength I and Regeneration I; within 32 blocks of a Big Incubator Strength II, Regeneration I and Resistance I.
-- **New:** A Small Incubator with 2 subs, a tank at least 90% full and 2000 lifeforce spent pays 300 and spawns a Big Incubator, which takes over its claim and subs.
+- **New:** Incubators spawn no more incubators once they have 5 subs (Small) or 10 (Big).
+- **New:** A Small Incubator with 5 subs, a tank at least 90% full and 2000 lifeforce spent pays 500 and spawns a Big Incubator, which takes over its claim and subs.
 - **New:** Big Incubators float 1 to 3 blocks over the floor with their legs hanging and drift by up to a block when their chunk loads.
 - **New:** Incubators pulse with red dust like a heartbeat and drip blood; Big Incubators also drip flesh chunks, and the incubator that owns a claim has a dark red ring circling it.
 - **New:** When the incubator that owns a claim dies, its oldest sub takes over with the stored lifeforce.

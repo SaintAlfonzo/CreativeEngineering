@@ -7,7 +7,9 @@ Status: BUILT and installed 2026-11-09. Never booted; every live check is queued
 
 Since 2026-11-29 the Heap is Creative Flesh's switch ([creative_flesh.md](creative_flesh.md) 1, plan_creative_flesh.md A3):
 without `creativeflesh` the BOP containment stays, but the Heap leaves the Nether layout and its surface rule, biome tags,
-recipes, Ancient Remains and walk tiers are off. The rows below run on the full pack, which has Creative Flesh.
+recipes, Ancient Remains, walk tiers and axe, climbable and carver tags are off, and the BOP items are hidden from JEI,
+the creative tabs and the creative search (R64, 2026-11-29; still registered). The rows below run on the full pack,
+which has Creative Flesh.
 
 ## 0. At a glance
 
@@ -36,7 +38,8 @@ feature or recipe exists. TerraBlender is not installed; an empty mod with its i
 | Biome and worldgen tags, surface rule | `packs/biomesoplenty+creativeflesh/`, on only while BOP and Creative Flesh are loaded |
 | Surface rule generator | `tools/gen_visceral_heap.py`, input `vanilla_nether_noise_settings.json` |
 | Placement | Sixth entry of `VANILLA_NETHER` in `tools/gen_biome_config.py`, ``target_pct` per Nether biome in `biome_config.json` (section 4) |
-| Axe and climbable tags | `kubejs/data/creativeworldgen/kubejs/tags/visceral_heap.js`, ids in `block_dict.js` |
+| Axe, climbable and carver tags | `kubejs/data/creativeworldgen/kubejs/tags/visceral_heap.js` (`// requires: creativeflesh`), ids in `block_dict.js` |
+| Hidden without Creative Flesh (R64) | `kubejs_startup/creativeworldgen/visceral_heap_items.js` (JEI, tags), `visceralheap/HeapHiddenItems` + `mixin/visceralheap/HeapItemsTabMixin` (creative tabs) |
 | Recipes (crush, blood, cultivation) | `kubejs/data/creativeworldgen/kubejs/recipes/visceral_heap.js`; ids in `item_dict.js` / `fluid_dict.js`; result pools from Creative Engineering (`fan/ResultPools`, [engineering.md](engineering.md)) |
 
 A newer BOP jar fails the version gate, so the mixins are skipped with one warning and BOP then needs real TerraBlender. Bump

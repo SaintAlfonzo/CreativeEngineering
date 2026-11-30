@@ -283,8 +283,9 @@ Sausage Casing (R15): cutting Entrails into casings that sausage recipes need is
 
 ### 5.2 Subs
 
-- A sub belongs to the main that claims its chunk. Up to `maxCapacitySubs` subs add capacity (small main 2, big main 5);
-  further subs exist but add nothing.
+- A sub belongs to the main that claims its chunk. Up to `maxCapacitySubs` subs add capacity (small main 5, big main 5; R63
+  2026-11-29, was 2 for small); further subs exist but add nothing. A small main's own spawns pick no incubator once it
+  has 5 subs (R63, was 4); its sixth incubator is the Big Incubator of a promotion (5.8).
 - A sub that dies is removed from the main's list. When the main dies, the oldest sub becomes the new main (its own
   size's claim), and the rest re-defer to it, or become mains where its claim does not cover them.
 
@@ -292,7 +293,7 @@ Sausage Casing (R15): cutting Entrails into casings that sausage recipes need is
 
 | Value | Small main | Big main | Per sub (counted subs only) |
 |---|---|---|---|
-| Capacity (LF) | 200 | 1000 | +100 (small sub), +200 (big sub) |
+| Capacity (LF) | 200 (700 with 5 counted subs, R63) | 1000 | +100 (small sub), +200 (big sub) |
 | Passive gain (LF per minute, only while the main's chunk is loaded) | 2 | 6 | +1 |
 | Spawned cap (alive mobs it spawned) | 4 | 10 | +2 |
 
@@ -352,8 +353,8 @@ Applied every 40 ticks for 60 ticks to flesh mobs in range (ambient, no particle
 - The big one becomes the main (claim grows to 5 x 5, its tank starts with the small main's remaining LF); the old main
   becomes its sub, and the old subs become the big main's subs.
 - No growth with time.
-- D7 (2026-11-29): `promoteCost` defaults to 300, not 500: a small main's full tank is 400 (200 + 2 x 100 subs), so 500
-  could never be paid; owner tunes it in D11 (A4).
+- D7 (2026-11-29) shipped `promoteCost` 300 because a small main's full tank was 400 (200 + 2 x 100 subs). R63
+  (owner, 2026-11-29): 5 counted subs, so the full tank is 700, the fill needs 630 and `promoteCost` is 500 again.
 
 ### 5.9 Particles
 

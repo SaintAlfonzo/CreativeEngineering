@@ -190,11 +190,11 @@ public final class CFConfig {
 			bigClaimRadius = b.comment("Chunks claimed around a big main incubator's chunk (2 = 5 x 5).")
 					.defineInRange("bigClaimRadius", 2, 0, 6);
 			smallMaxCapacitySubs = b.comment("Subs that add capacity, gain and cap to a small main; further subs add nothing.")
-					.defineInRange("smallMaxCapacitySubs", 2, 0, 64);
+					.defineInRange("smallMaxCapacitySubs", 5, 0, 64);
 			bigMaxCapacitySubs = b.comment("Subs that add capacity, gain and cap to a big main.")
 					.defineInRange("bigMaxCapacitySubs", 5, 0, 64);
 			smallSubLimit = b.comment("A small main's own spawns pick no incubator once it has this many subs.")
-					.defineInRange("smallSubLimit", 4, 0, 64);
+					.defineInRange("smallSubLimit", 5, 0, 64);
 			bigSubLimit = b.comment("A big main's own spawns pick no incubator once it has this many subs.")
 					.defineInRange("bigSubLimit", 10, 0, 64);
 			smallCapacity = b.comment("Tank of a small main (LF).").defineInRange("smallCapacity", 200.0, 0.0, 1.0E6);
@@ -265,8 +265,8 @@ public final class CFConfig {
 			promoteSpent = b.comment("... with all its capacity subs and this much LF spent in total ...")
 					.defineInRange("promoteSpent", 2000.0, 0.0, 1.0E7);
 			promoteCost = b.comment("... and pays this much LF for it (paid from the tank, so it must stay under",
-					"promoteFill x the small main's capacity: 0.9 x 400 = 360 at the defaults).")
-					.defineInRange("promoteCost", 300.0, 0.0, 1.0E6);
+					"promoteFill x the small main's capacity: 0.9 x 700 = 630 at the defaults).")
+					.defineInRange("promoteCost", 500.0, 0.0, 1.0E6);
 			particles = b.comment("Incubator particles: heartbeat pulse, blood drips, chunk drips, the main's ring.")
 					.define("particles", true);
 			pulseInterval = b.comment("Ticks between heartbeat pulses of red dust.").defineInRange("pulseInterval", 40, 5, 1200);

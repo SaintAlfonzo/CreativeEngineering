@@ -20,7 +20,7 @@ import java.util.function.BiConsumer;
  * {@code /cflesh incubators} (op 2): one line per incubator of the source's level, for scratch tests and the D11 tuning;
  * {@code /cflesh incubator lf|spent <value>} sets the tank or the LF spent of the main claiming the source's chunk.
  *
- * <pre>cflesh incubator id=1a2b3c4d size=small role=main lf=12.0 capacity=400 spent=0 subs=4 counted=2 spawned=0 cap=8 claim=9 pos=1,64,2 main=-</pre>
+ * <pre>cflesh incubator id=1a2b3c4d size=small role=main lf=12.0 capacity=700 spent=0 subs=5 counted=5 spawned=0 cap=14 claim=9 pos=1,64,2 main=-</pre>
  */
 @Mod.EventBusSubscriber(modid = CreativeFlesh.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class IncubatorCommand {

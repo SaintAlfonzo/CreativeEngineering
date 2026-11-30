@@ -76,7 +76,8 @@
     "visceralheap.HeapResourcePackLoaderMixin",
     "visceralheap.HeapModBiomesMixin",
     "visceralheap.HeapModVanillaCompatMixin",
-    "visceralheap.HeapFleshTendonFeatureMixin"
+    "visceralheap.HeapFleshTendonFeatureMixin",
+    "visceralheap.HeapItemsTabMixin"
   ],
   "client": [
     "visceralheap.HeapColorHandlerMixin",

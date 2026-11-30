@@ -9,13 +9,13 @@ the biome: [visceral_heap.md](visceral_heap.md). Test prefix `FTH-` (rows `featu
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=60d15e6a102f -->
+<!-- generated:status_index begin open_work sha1=11655eddf569 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Testing 10), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `mod-integration #38` | Testing | SQ-FTH-32, SQ-FTH-33, SQ-FTH-34, SQ-FTH-34b, SQ-FTH-38, CQ-FTH-32 | Flesh That Hates P1: leave out every FTH block, the Bulwark, the Spawner, both effects, the potion and the Flesh Detector; no griefing, no /fill, no evolution, no incubator growth; flesh names without SCP; upstream bug fixes |
-| `mod-integration #47` | Testing | SQ-FTH-54, SQ-FTH-55, SQ-FTH-55b, CQ-FTH-55 | Creative Flesh mod: requires Creative Worldgen, Biomes O' Plenty, Flesh That Hates and Biomancy; the Visceral Heap and flesh features turn on only with it |
+| `mod-integration #47` | Testing | SQ-FTH-54, CQ-FTH-54, SQ-FTH-55, SQ-FTH-55b, CQ-FTH-55 | Creative Flesh mod: requires Creative Worldgen, Biomes O' Plenty, Flesh That Hates and Biomancy; the Visceral Heap and flesh features turn on only with it |
 | `mod-integration #48` | Testing | SQ-FTH-56, SQ-FTH-57 | Flesh Slice and Cooked Flesh Slice: names, food values, cutting Flesh into 4 and Porous Flesh into 2 on the cutting board and saw |
 | `mod-integration #49` | Testing | SQ-FTH-58, CQ-FTH-56 | With Creative Flesh, the Murmur drops 3 to 6 Elastic Fibers and Elastic Tendon is hidden; the Tendon Whip takes Flesh Tendons and any claw, its tendon loop recolored |
 | `mod-integration #51` | Testing | SQ-FTH-64, SQ-FTH-64b, SQ-FTH-64c, SQ-FTH-64d, SQ-FTH-64e, CQ-FTH-63 | Despoil renamed Harvesting (enchantment, effect, sickle): Uncommon, no empty-hand roll, chance per part from a table per mob, vanilla mobs drop fangs, claws, marrow, bone fragments and other parts |
@@ -64,10 +64,13 @@ TerraBlender stub) with or without Creative Flesh. Everything that makes the Hea
 | Heap Ancient Remains | `loot/loot_config.json` `ancient_corpses.remains` (Creative Loot) | `"requires": ["biomesoplenty", "creativeflesh"]` |
 | Flesh walk tiers (spongy, very sticky, wall slide) | `kubejs/data/creativecompat/kubejs/tags/blocktags.js` | `global.has('creativeflesh')` |
 | Porous flesh jump factor | `kubejs/startup_scripts/changes/block_properties.js` | `Platform.isLoaded('creativeflesh')` |
+| Heap axe, climbable and carver tags | `kubejs/data/creativeworldgen/kubejs/tags/visceral_heap.js` | `// requires: creativeflesh` (R64) |
+| BOP items hidden in JEI and the creative tabs (R64) | `kubejs_startup/creativeworldgen/visceral_heap_items.js` (`global.removedItems`), `visceralheap/HeapHiddenItems` + `mixin/visceralheap/HeapItemsTabMixin` (Creative Worldgen) | hidden while `creativeflesh` is not loaded |
 
 Without Creative Flesh the BOP blocks (flesh, porous flesh, tendons, eyebulb, hair, pus bubble, blood) and the Heap
-biome stay registered (containment unchanged) but never generate and have no recipes; flesh walks at the 1.00 tier of
-the rest of BOP. Their axe, climbable and carver tags stay on (`tags/visceral_heap.js`). New gates: Java checks
+biome stay registered (containment unchanged; BOP's renderers and color handlers look the blocks up) but never generate,
+have no recipes and no tags, and are hidden from JEI, the creative tabs and the creative search (R64, 2026-11-29: the
+removed-item route, item tags stripped too); flesh walks at the 1.00 tier of the rest of BOP. New gates: Java checks
 `CreativeFlesh.loaded()` or `ModList.get().isLoaded("creativeflesh")` (Creative Worldgen does not compile against
 Creative Flesh); KubeJS uses `// requires: creativeflesh`, `global.has('creativeflesh')` or `Platform.isLoaded`;
 worldgen data naming it goes in a `packs/<mod>+creativeflesh/` folder.
@@ -464,7 +467,7 @@ incubator (or one that changes dimension) is removed.
 
 **Claims and subs (5.1, 5.2):** a main claims the free chunks of a square around its own chunk (`smallClaimRadius` 1,
 `bigClaimRadius` 2); claims never overlap, so a main next to another gets fewer chunks. An incubator that joins in a
-claimed chunk becomes a sub of that chunk's claimer, whatever its size. The first `smallMaxCapacitySubs` 2 /
+claimed chunk becomes a sub of that chunk's claimer, whatever its size. The first `smallMaxCapacitySubs` 5 (R63; was 2) /
 `bigMaxCapacitySubs` 5 subs in join order count. When a main dies the oldest sub becomes the main with its own size's
 claim and the dead main's LF up to its capacity (`inheritTank`, a default chosen for D7); the other subs re-defer to
 whoever claims their chunk or become mains. A sub that dies leaves its main's list. Only mains hold LF.
@@ -484,8 +487,8 @@ capacity. Out: spawns, summons, promotion; all three add to LF spent.
 **Spawning (5.5, 5.6)** (`IncubatorSummons.trySpawn`, `IncubatorSpawning`): every `spawnInterval` 200 ticks each loaded
 incubator (a sub draws on its main) tries one spawn when a player is within `playerRange` 64, the group is below its cap
 and the main's LF covers the picked mob. Pick: weighted from `pool` (Big Incubators only for big mains,
-`bigMainOnly`; no incubator once the main has `smallSubLimit` 4 / `bigSubLimit` 10 subs, a default chosen so uncounted
-subs do not pile up). Spot: a random flesh face (`#creativeflesh:conversion_ground`) within `spawnRadius` 16 and inside
+`bigMainOnly`; no incubator once the main has `smallSubLimit` 5 (R63; was 4) / `bigSubLimit` 10 subs, so a small main grows to 5
+counted subs and its sixth incubator is the Big Incubator of a promotion). Spot: a random flesh face (`#creativeflesh:conversion_ground`) within `spawnRadius` 16 and inside
 the claim, a floor or a wall, a ceiling too for `ceilingMobs` (the Drifter), with room for the mob on the open side; the
 mob starts inside the face and moves out over `emergeTicks` 20 with block particles of the face, no AI, no physics, no
 damage (`LivingAttackEvent`); a mob saved mid-way gets its AI back on load (`creativeflesh.emerging` in ForgeData). No
@@ -522,8 +525,8 @@ claimed chunks. Natural flesh spawns are off since D2; this is the hook D10's na
 particles).
 
 **Promotion (5.8):** a loaded small main with LF at `promoteFill` 0.9 of capacity or more, `smallMaxCapacitySubs` counted
-subs and `promoteSpent` 2000 LF spent pays `promoteCost` 300 and spawns a floating Big Incubator in its claim (the
-plan's 500 is more than a small main's full tank of 400, so it could never fire; 300 is under the 360 the fill needs). It becomes
+subs and `promoteSpent` 2000 LF spent pays `promoteCost` 500 and spawns a floating Big Incubator in its claim (R63;
+D7 had 300 while a full small tank was 400; with 5 counted subs the tank is 700 and the fill needs 630). It becomes
 the main (5 x 5 of free chunks, the old LF minus the cost, the LF spent carried); the old main is its first sub, the old
 subs follow. No growth with time.
 
@@ -552,13 +555,13 @@ save and load).
 |---|---|---|
 | `enabled` | true | the whole system |
 | `smallClaimRadius`, `bigClaimRadius` | 1, 2 | claim squares |
-| `smallMaxCapacitySubs`, `bigMaxCapacitySubs` | 2, 5 | counted subs |
-| `smallSubLimit`, `bigSubLimit` | 4, 10 | no incubator spawns past this many subs |
+| `smallMaxCapacitySubs`, `bigMaxCapacitySubs` | 5, 5 | counted subs |
+| `smallSubLimit`, `bigSubLimit` | 5, 10 | no incubator spawns past this many subs |
 | `lfPerHealth`, `fleshDeathShare`, `despawnRefund`, `inheritTank` | 1.0, 0.5, 1.0, true | LF in and refunds |
 | `spawnInterval`, `playerRange`, `spawnRadius`, `placementTries`, `emergeTicks`, `fallbackSpawnRules` | 200, 64, 16, 24, 20, true | spawning |
 | `pool`, `bigMainOnly`, `ceilingMobs`, `summonsOutsideClaims` | the table above, Big Incubator, Drifter, false | pool and summons |
 | `small*` / `big*` `BuffRadius`, `Strength`, `Regeneration`, `Resistance`; `buffInterval`, `buffDuration` | 16 / 32, 1 / 2, 1 / 1, 0 / 1; 40, 60 | buffs |
-| `promoteFill`, `promoteSpent`, `promoteCost` | 0.9, 2000, 300 | promotion |
+| `promoteFill`, `promoteSpent`, `promoteCost` | 0.9, 2000, 500 | promotion |
 | `particles`, `pulseInterval`, `pulseCount`, `dripChance`, `bigDripInterval`, `bigChunkChance`, `ringInterval`, `ringPoints` | true, 40, 12, 0.25, 10, 0.3, 4, 2 | particles |
 | `hoverMin`, `hoverMax`, `wallClearance`, `nudge` | 1, 3, 3, 1.0 | floating |
 
@@ -566,7 +569,7 @@ save and load).
 
 | ID | Check | Row |
 |---|---|---|
-| FTH-54 | Without Creative Flesh: no Heap, no flesh recipes, no log errors, Tendon Whip unchanged | SQ-FTH-54 |
+| FTH-54 | Without Creative Flesh: no Heap, no flesh recipes, no Heap tags, BOP items hidden (R64), no log errors, Tendon Whip unchanged | SQ-FTH-54, CQ-FTH-54 |
 | FTH-55 | With Creative Flesh: loads, Heap pack on, Heap locates; client boots | SQ-FTH-55, CQ-FTH-55 |
 | FTH-55b | Flesh That Hates and Biomancy missing: FML names both | SQ-FTH-55b |
 | FTH-32 | Registry, tags and recipes without the left-out content; JEI shows none | SQ-FTH-32, CQ-FTH-32 |
@@ -593,11 +596,11 @@ save and load).
 | FTH-35 | Standing conversion: villager, witch, pillager on flesh in the Heap; netherrack; stepping off restarts; shake and cloud | SQ-FTH-35, CQ-FTH-35 |
 | FTH-36 | Death conversion: Pincher kills of a villager, zombified piglin, husk, cow, chicken in the Heap; no conversion outside it or by a player | SQ-FTH-36 |
 | FTH-37 | Player death: corpse with the items and a Flesh Humanoid | SQ-FTH-37 |
-| FTH-39 | Claims and subs: one main, 2 counted subs, 2 uncounted, capacity 400; a neighbor main takes only free chunks | SQ-FTH-39 |
+| FTH-39 | Claims and subs: one main, 5 counted subs, 1 uncounted, capacity 700; a neighbor main takes only free chunks | SQ-FTH-39 |
 | FTH-40 | Persistence: claims, tanks and subs over a restart | SQ-FTH-40 |
 | FTH-41 | Lifeforce: a zombified piglin gives 20, a flesh mob half its cost; a despawn refunds the spawner | SQ-FTH-41 |
 | FTH-42 | Spawning: mobs emerge from flesh in the claim, under the cap, each debits its cost; Herpad summons paid | SQ-FTH-42 |
 | FTH-43 | Buffs: Strength I and Regeneration I at 10 blocks from a small main, nothing at 20 | SQ-FTH-43 |
-| FTH-44 | Promotion: a floating Big Incubator becomes main, claim 5 x 5, the small one its sub | SQ-FTH-44 |
+| FTH-44 | Promotion: a small main with 5 counted subs, 630 LF and 2000 spent pays 500; a floating Big Incubator becomes main, claim 5 x 5, the small one its sub | SQ-FTH-44 |
 | FTH-45 | Floating: hovers 1 to 3 blocks up, no gravity, nudge at most 1 block per load, never into blocks | SQ-FTH-45 |
 | FTH-46 | Particles: pulse and drips on all, chunk drips on big ones, the ring only on mains; emerging looks | CQ-FTH-46 |

@@ -6,9 +6,10 @@
 @@title SQ-FTH Creative Flesh gate (D1), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) section 4, [plan_creative_flesh.md](../plan_creative_flesh.md) 12 and 14, TODO `mod-integration #47`)
 @@phase worldgen
 @@date 2026-11-29
-@@jars creativeflesh creativeworldgen creativecompat creativeloot
+@@reviewed 2026-11-30
+@@jars creativeflesh creativeworldgen creativecompat creativeloot creativecommon
 @@sources feature_writeup/creative_flesh.md feature_writeup/plan_creative_flesh.md feature_writeup/visceral_heap.md
-@@code development/creativeFlesh development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/BiomeLayoutTuner.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java development/creativeWorldgen/src/main/resources/packs/biomesoplenty+creativeflesh kubejs/data/creativeworldgen/kubejs/recipes/visceral_heap.js kubejs/data/creativecompat/kubejs/tags/blocktags.js kubejs/startup_scripts/changes/block_properties.js kubejs/data/creativeloot/kubejs/loot/loot_config.json
+@@code development/creativeFlesh development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/BiomeLayoutTuner.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java development/creativeWorldgen/src/main/resources/packs/biomesoplenty+creativeflesh kubejs/data/creativeworldgen/kubejs/recipes/visceral_heap.js kubejs/data/creativecompat/kubejs/tags/blocktags.js kubejs/startup_scripts/changes/block_properties.js kubejs/data/creativeloot/kubejs/loot/loot_config.json kubejs/data/creativeworldgen/kubejs/tags/visceral_heap.js development/creativeWorldgen/src/main/resources/kubejs_startup/creativeworldgen/visceral_heap_items.js development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap/HeapHiddenItems.java
 @@prep boot=2: fresh
 @@prep boot=2: rm mods/creativeflesh-*.jar
 @@text
@@ -43,11 +44,11 @@ bootreject Missing or unsupported mandatory|Mixin apply.*failed|InvalidMixinExce
 > say cqfth55
 look main menu reached and a world loaded; Living Flesh shows the owner's art in JEI (only a look: the recolors are D3)
 
-## SQ-FTH-54 | without Creative Flesh: no Heap, no flesh recipes, no errors
+## SQ-FTH-54 | without Creative Flesh: no Heap, no flesh recipes, no Heap tags, Heap items hidden, no errors
 @group B-nether, fresh world, separate boot
-@commands Boot 2: fresh world, the Creative Flesh jar removed (BOP, FTH, Biomancy stay); read `mod data packs on`; `/cdevtest tag biome minecraft:is_nether`; `locate biome biomesoplenty:visceral_heap`; `/cdevtest rdetail creativeworldgen:createcrushing/visceral_heap/`; `/cdevtest uses alexsmobs:elastic_tendon`
-@pass `biomesoplenty+creativeflesh` listed under off; `is_nether` holds the 5 vanilla biomes; locate finds no Heap; no flesh recipes (0); the Tendon Whip still takes Elastic Tendon; no ERROR naming `creativeworldgen`, `biomesoplenty` or `visceral`
-@fails `BiomeLayoutTuner.isAbsent` (Heap still in the layout); `ModDataPacks` (pack on without the mod); `recipes/visceral_heap.js` `// requires: creativeflesh`; the flesh tiers in `creativecompat/kubejs/tags/blocktags.js` and `startup_scripts/changes/block_properties.js` (an error naming `porous_flesh`)
+@commands Boot 2: fresh world, the Creative Flesh jar removed (BOP, FTH, Biomancy stay); read `mod data packs on`; `/cdevtest tag biome minecraft:is_nether`; `locate biome biomesoplenty:visceral_heap`; `/cdevtest rdetail creativeworldgen:createcrushing/visceral_heap/`; `/cdevtest uses alexsmobs:elastic_tendon`; `/cdevtest tag block minecraft:climbable`; grep the KubeJS startup log for the Heap hide line
+@pass `biomesoplenty+creativeflesh` listed under off; `is_nether` holds the 5 vanilla biomes; locate finds no Heap; no flesh recipes (0); `minecraft:climbable` holds no `biomesoplenty` block (R64); the startup log has `[creativeworldgen] Visceral Heap items hidden` (R64); the Tendon Whip still takes Elastic Tendon; no ERROR naming `creativeworldgen`, `biomesoplenty` or `visceral`
+@fails `BiomeLayoutTuner.isAbsent` (Heap still in the layout); `ModDataPacks` (pack on without the mod); `recipes/visceral_heap.js` `// requires: creativeflesh`; the flesh tiers in `creativecompat/kubejs/tags/blocktags.js` and `startup_scripts/changes/block_properties.js` (an error naming `porous_flesh`); R64: `tags/visceral_heap.js` `// requires: creativeflesh`, `kubejs_startup/creativeworldgen/visceral_heap_items.js` (Creative Worldgen jar)
 @boot 2
 bootexpect Done \(
 bootreject Missing or unsupported mandatory|Encountered an unexpected exception
@@ -58,14 +59,28 @@ shell grep -iE "ERROR.*(creativeworldgen|biomesoplenty|visceral|porous_flesh)" l
 waitlog (biomesoplenty:visceral_heap is at|Could not find) 120
 > cdevtest rdetail creativeworldgen:createcrushing/visceral_heap/
 > cdevtest uses alexsmobs:elastic_tendon
+> cdevtest tag block minecraft:climbable
+shell grep -h "Visceral Heap items hidden" logs/kubejs/startup.log | head -1 | cut -c1-200
 sleep 2
 expect off \(mod not loaded\): \[[^]]*biomesoplenty\+creativeflesh
 expect verb=tag kind=biome tag=minecraft:is_nether n=5 ids=minecraft:basalt_deltas,minecraft:crimson_forest,minecraft:nether_wastes,minecraft:soul_sand_valley,minecraft:warped_forest$
 expect Could not find
 expect verb=rdetail text=creativeworldgen:createcrushing/visceral_heap/ n=0\b
 expect verb=uses .*alexsmobs:tendon_whip
+expect \[creativeworldgen\] Visceral Heap items hidden: Creative Flesh not loaded
+expect verb=tag kind=block tag=minecraft:climbable n=
+reject verb=tag kind=block tag=minecraft:climbable .*biomesoplenty:
 reject biomesoplenty:visceral_heap is at
 look the ERROR grep printed nothing; a Murmur still drops Elastic Tendon (upstream, D3 changes it only with Creative Flesh)
+
+## CQ-FTH-54 | client without Creative Flesh: Heap items hidden in JEI and the creative tabs
+@group client
+@commands Client with the Creative Flesh jar removed from `mods/` (BOP, Flesh That Hates, Biomancy stay), creative world; JEI search `@biomesoplenty`, `flesh`, `blood`; creative search tab `flesh`; scroll the Biomes O' Plenty tab if it is listed; `/give @s biomesoplenty:flesh` and hover it; then put the jar back and repeat the JEI search
+@pass Without the jar: JEI shows no Flesh, Porous Flesh, Flesh Tendons, Flesh Tendons Strand, Pus Bubble, Hair, Eyebulb, Blood or Bucket of Blood; the creative search and every creative tab show none of them (the BOP tab, if listed, is empty); the given Flesh exists and places (still registered) with the removed-item tooltip. With the jar: all 9 are back in JEI and the creative search
+@fails JEI: `kubejs_startup/creativeworldgen/visceral_heap_items.js` (not loaded from the Worldgen jar, or `global.item` keys `flesh_tendons_strand`, `blood` missing in Creative Common's item_dict); creative tabs: `mixin/visceralheap/HeapItemsTabMixin`, `visceralheap/HeapHiddenItems`, `WorldgenMixinPlugin` (BOP version gate)
+bootreject Missing or unsupported mandatory|Mixin apply.*failed|InvalidMixinException|Critical injection failure
+> say cqfth54
+look RECORD: whether the BOP creative tab is listed and its icon without Creative Flesh
 
 @@section 2
 @@title SQ-FTH Creative Flesh missing dependencies, 2026-11-29 ([creative_flesh.md](../creative_flesh.md) section 4, TODO `mod-integration #47`)
@@ -855,19 +870,20 @@ look the death message names the Pincher; the Flesh Humanoid and the corpse at t
 @@section 8
 @@title SQ-FTH Incubators and lifeforce (D7), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) section 12, [plan_flesh_that_hates.md](../plan_flesh_that_hates.md) 5, R5 to R7, A3, A4, TODO `mod-integration #41`)
 @@date 2026-11-29
+@@reviewed 2026-11-30
 @@jars creativeflesh
 @@sources feature_writeup/creative_flesh.md feature_writeup/plan_flesh_that_hates.md
 @@code development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/incubator development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/mixin/fth/FthPaidSummonsMixin.java development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/CFConfig.java development/creativeFlesh/src/main/resources/creativeflesh.mixins.json
 @@prep difficulty=normal
 @@text
-@@text Targets Creative Flesh 1.0.0 (D7 build). Group B-nether (fresh world). `/cflesh incubators` prints one `cflesh incubator id=... size=... role=main|sub lf=... capacity=... spent=... subs=... counted=... spawned=... cap=... claim=... pos=... main=...` line per incubator of the source's level and a `cflesh incubators=N dim=...` total; `/cflesh incubator lf|spent <value>` sets the claiming main's tank or LF spent. SQ-FTH-39 builds in the Heap; SQ-FTH-41 to -45 use far-apart Overworld cells at y 200 (claims work in any level; no Heap conversions there). Incubator ids: Small `small_scp_6106`, Big `big_scp_6106`. SQ-FTH-40 is boot 2 of the same world.
+@@text Targets Creative Flesh 1.0.0 (D7 build, R63 defaults: small mains 5 counted subs, `promoteCost` 500). Group B-nether (fresh world). `/cflesh incubators` prints one `cflesh incubator id=... size=... role=main|sub lf=... capacity=... spent=... subs=... counted=... spawned=... cap=... claim=... pos=... main=...` line per incubator of the source's level and a `cflesh incubators=N dim=...` total; `/cflesh incubator lf|spent <value>` sets the claiming main's tank or LF spent. SQ-FTH-39 builds in the Heap; SQ-FTH-41 to -45 use far-apart Overworld cells at y 200 (claims work in any level; no Heap conversions there). Incubator ids: Small `small_scp_6106`, Big `big_scp_6106`. SQ-FTH-40 is boot 2 of the same world.
 @@text
 @@table
 
-## SQ-FTH-39 | claims and subs: one main, 2 counted subs, 2 uncounted, capacity 400; a neighbor main takes only free chunks
+## SQ-FTH-39 | claims and subs: one main, 5 counted subs, 1 uncounted, capacity 700; a neighbor main takes only free chunks
 @group B-nether, fresh world
-@commands Locate the Heap; a flesh floor at y 63 around the spot and 32 blocks east; a Small Incubator at the spot, 4 more within 2 blocks of it, one 32 blocks east (2 chunks over); set the main's LF to 123 (for SQ-FTH-40); `cflesh incubators` in the Nether
-@pass 6 incubators; the first is `role=main` with `subs=4 counted=2 capacity=400 cap=8 claim=9`; 4 lines `role=sub` naming it as main; the eastern one is `role=main` with `claim=6` (its square overlaps the first claim by 3 chunks); the main's `lf=123`
+@commands Locate the Heap; a flesh floor at y 63 around the spot and 32 blocks east; a Small Incubator at the spot, 6 more within 2 blocks of it, one 32 blocks east (2 chunks over); set the main's LF to 123 (for SQ-FTH-40); `cflesh incubators` in the Nether
+@pass 8 incubators; the first is `role=main` with `subs=6 counted=5 capacity=700 cap=14 claim=9` (R63); 6 lines `role=sub` naming it as main; the eastern one is `role=main` with `claim=6` (its square overlaps the first claim by 3 chunks); the main's `lf=123`
 @fails `incubator/IncubatorData.java` (`register`, `attach`, `claim`, `countedSubs`, `capacity`); `incubator/IncubatorEvents.java` (`onJoin`); `incubator/IncubatorCommand.java`; `[incubators]` claim radius and sub values
 @absent flesh_that_hates:small_scp_6106 biomesoplenty:flesh (Flesh That Hates was added 2026-11-29, after the last /dumpall)
 bootreject Mixin apply.*failed|InvalidMixinException|creativeflesh.*(Exception|failed)
@@ -886,21 +902,23 @@ sleep 1
 > execute in minecraft:the_nether run summon flesh_that_hates:small_scp_6106 {H1-2} 64 {H3} {CustomName:'"f39b"'}
 > execute in minecraft:the_nether run summon flesh_that_hates:small_scp_6106 {H1} 64 {H3+2} {CustomName:'"f39c"'}
 > execute in minecraft:the_nether run summon flesh_that_hates:small_scp_6106 {H1} 64 {H3-2} {CustomName:'"f39d"'}
+> execute in minecraft:the_nether run summon flesh_that_hates:small_scp_6106 {H1+2} 64 {H3+2} {CustomName:'"f39f"'}
+> execute in minecraft:the_nether run summon flesh_that_hates:small_scp_6106 {H1-2} 64 {H3-2} {CustomName:'"f39g"'}
 > execute in minecraft:the_nether run summon flesh_that_hates:small_scp_6106 {H1+32} 64 {H3} {CustomName:'"f39e"'}
 sleep 2
 > execute in minecraft:the_nether positioned {H1} 64 {H3} run cflesh incubator lf 123
 > execute in minecraft:the_nether run cflesh incubators
 sleep 2
-expect cflesh incubators=6 dim=minecraft:the_nether
-expect cflesh incubator id=\S+ size=small role=main lf=123\.\d capacity=400 spent=0 subs=4 counted=2 spawned=0 cap=8 claim=9
+expect cflesh incubators=8 dim=minecraft:the_nether
+expect cflesh incubator id=\S+ size=small role=main lf=123\.\d capacity=700 spent=0 subs=6 counted=5 spawned=0 cap=14 claim=9
 expect cflesh incubator id=\S+ size=small role=main .*subs=0 counted=0 .*claim=6
-look 4 `role=sub` lines with the same `main=` id, the first main's id; the eastern main 2 chunks from the first
+look 6 `role=sub` lines with the same `main=` id, the first main's id; the eastern main 2 chunks from the first
 
 ## SQ-FTH-40 | persistence: claims, tanks and subs over a restart
 @group B-nether, fresh world
 @boot 2
 @commands Boot 2 of the SQ-FTH-39 world (its chunks no longer forceloaded); `cflesh incubators` in the Nether without loading the chunks, then forceload them and list again
-@pass Before loading: the same 6 incubators, the main with `lf=12x` (123 plus at most a few LF of gain or deaths), `subs=4 counted=2 claim=9`, the eastern main `claim=6`, positions as in boot 1; after loading the chunks: still 6, no new main, same ids
+@pass Before loading: the same 8 incubators, the main with `lf=12x` (123 plus at most a few LF of gain or deaths), `subs=6 counted=5 claim=9`, the eastern main `claim=6`, positions as in boot 1; after loading the chunks: still 8, no new main, same ids
 @fails `incubator/IncubatorData.java` (`save`, `load`; chunk -> claimer rebuilt); `IncubatorEvents.onJoin` (a known UUID only updates its position)
 > execute in minecraft:the_nether run cflesh incubators
 sleep 2
@@ -911,10 +929,10 @@ capture H is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 sleep 10
 > execute in minecraft:the_nether run cflesh incubators
 sleep 2
-expect cflesh incubators=6 dim=minecraft:the_nether
-expect cflesh incubator id=\S+ size=small role=main lf=12\d\.\d capacity=400 .*subs=4 counted=2 .*claim=9
+expect cflesh incubators=8 dim=minecraft:the_nether
+expect cflesh incubator id=\S+ size=small role=main lf=12\d\.\d capacity=700 .*subs=6 counted=5 .*claim=9
 expect cflesh incubator id=\S+ size=small role=main .*claim=6
-reject cflesh incubators=[7-9] dim=minecraft:the_nether
+reject cflesh incubators=(9|\d\d) dim=minecraft:the_nether
 look the ids and positions match the boot 1 list of SQ-FTH-39 in both reads
 
 ## SQ-FTH-41 | lifeforce: a zombified piglin gives 20, a flesh mob half its cost; outside a claim nothing
@@ -1002,8 +1020,8 @@ look the near Scuttler's effects show `Ambient:1b` and `ShowParticles:0b`, ampli
 
 ## SQ-FTH-44 | promotion: a floating Big Incubator becomes main, claim 5 x 5, the small one its sub
 @group B-nether, fresh world
-@commands Overworld cell at 4000 200 4000: a flesh floor 41 x 41 at y 199, open sky; a Small Incubator and 2 more beside it; LF spent 2000 and LF 400 (full); wait 10 s; list; `data get entity` the Big Incubator `Pos` and `NoGravity`
-@pass 4 incubators: a `size=big role=main` with `lf=100.x capacity=1300 spent=2300 subs=3 counted=3 claim=25`; the old small main is `role=sub` with the big one as main, the 2 old subs too; the Big Incubator floats (`NoGravity` 1b) with its feet 1 to 3 blocks over the floor (y 201 to 203) and the promotion cloud played
+@commands Overworld cell at 4000 200 4000: a flesh floor 41 x 41 at y 199, open sky; a Small Incubator and 5 more beside it (R63: 5 counted subs); LF spent 2000 and LF 700 (full); wait 10 s; list; `data get entity` the Big Incubator `Pos` and `NoGravity`
+@pass 7 incubators: a `size=big role=main` with `lf=200.x capacity=1500 spent=2500 subs=6 counted=5 claim=25` (700 - `promoteCost` 500; 1000 + 5 x 100); the old small main is `role=sub` with the big one as main, the 5 old subs too; the Big Incubator floats (`NoGravity` 1b) with its feet 1 to 3 blocks over the floor (y 201 to 203) and the promotion cloud played
 @fails `incubator/IncubatorSummons.java` (`tryPromote`: fill, counted subs, spent, cost); `IncubatorData.promote`; `IncubatorSpawning.findFloating`; `IncubatorEvents.onJoin` (the PROMOTING path); `[incubators]` `promote*`, `hover*`, `wallClearance`
 @absent flesh_that_hates:small_scp_6106 flesh_that_hates:big_scp_6106 biomesoplenty:flesh (Flesh That Hates was added 2026-11-29, after the last /dumpall)
 > forceload add 3968 3968 4031 4031
@@ -1013,15 +1031,18 @@ sleep 5
 sleep 1
 > summon flesh_that_hates:small_scp_6106 4003 200 4000 {CustomName:'"f44a"'}
 > summon flesh_that_hates:small_scp_6106 3997 200 4000 {CustomName:'"f44b"'}
+> summon flesh_that_hates:small_scp_6106 4000 200 4003 {CustomName:'"f44c"'}
+> summon flesh_that_hates:small_scp_6106 4000 200 3997 {CustomName:'"f44d"'}
+> summon flesh_that_hates:small_scp_6106 4003 200 4003 {CustomName:'"f44e"'}
 sleep 1
 > execute positioned 4000 200 4000 run cflesh incubator spent 2000
-> execute positioned 4000 200 4000 run cflesh incubator lf 400
+> execute positioned 4000 200 4000 run cflesh incubator lf 700
 sleep 10
 > cflesh incubators
 > data get entity @e[type=flesh_that_hates:big_scp_6106,x=4000,y=200,z=4000,distance=..40,limit=1] Pos
 > data get entity @e[type=flesh_that_hates:big_scp_6106,x=4000,y=200,z=4000,distance=..40,limit=1] NoGravity
 sleep 2
-expect cflesh incubator id=\S+ size=big role=main lf=10\d\.\d capacity=1300 spent=2300 subs=3 counted=3 spawned=0 cap=\d+ claim=25
+expect cflesh incubator id=\S+ size=big role=main lf=20\d\.\d capacity=1500 spent=2500 subs=6 counted=5 spawned=0 cap=\d+ claim=25
 expect cflesh incubator id=\S+ size=small role=sub .*pos=4000,200,4000
 expect has the following entity data: \[-?\d+\.\d+d, 20[123]\.\d+d, -?\d+\.\d+d\]
 expect has the following entity data: 1b
@@ -1041,9 +1062,12 @@ sleep 5
 sleep 1
 > summon flesh_that_hates:small_scp_6106 5003 200 5000 {CustomName:'"f45a"'}
 > summon flesh_that_hates:small_scp_6106 4997 200 5000 {CustomName:'"f45b"'}
+> summon flesh_that_hates:small_scp_6106 5000 200 5003 {CustomName:'"f45c"'}
+> summon flesh_that_hates:small_scp_6106 5000 200 4997 {CustomName:'"f45d"'}
+> summon flesh_that_hates:small_scp_6106 5003 200 5003 {CustomName:'"f45e"'}
 sleep 1
 > execute positioned 5000 200 5000 run cflesh incubator spent 2000
-> execute positioned 5000 200 5000 run cflesh incubator lf 400
+> execute positioned 5000 200 5000 run cflesh incubator lf 700
 sleep 10
 > data get entity @e[type=flesh_that_hates:big_scp_6106,x=5000,y=200,z=5000,distance=..40,limit=1] Pos
 > forceload remove 4968 4968 5031 5031
@@ -1070,7 +1094,7 @@ look the 4 `Pos` reads: each differs from the one before by at most 1 block in x
 
 ## CQ-FTH-46 | client: incubator particles, emerging spawns, the main's ring
 @group client
-@commands Full pack, creative world; on a flesh floor in the open: a Small Incubator, then 2 more beside it (subs); 40 blocks away another Small Incubator with 2 subs, `cflesh incubator spent 2000` and `cflesh incubator lf 400` there (promotes a Big Incubator); `cflesh incubator lf 200` at the first; survival mode, watch 2 minutes from 10 blocks
+@commands Full pack, creative world; on a flesh floor in the open: a Small Incubator, then 2 more beside it (subs); 40 blocks away another Small Incubator with 5 subs, `cflesh incubator spent 2000` and `cflesh incubator lf 700` there (promotes a Big Incubator); `cflesh incubator lf 200` at the first; survival mode, watch 2 minutes from 10 blocks
 @pass Every incubator pulses red dust at its sac about every 2 s (a beat and a weaker second beat) and now and then a blood drip falls under it; the Big Incubator floats with its legs hanging, drips blood steadily and drops falling flesh chunks; only the two mains (the first small one, the Big Incubator) have a slow dark-red ring circling at mid height; spawned mobs rise out of the flesh floor or walls over about a second with flesh block particles, a red cloud and a squelch, and do not take damage meanwhile
 @fails `incubator/IncubatorParticles.java` (`pulse*`, `dripChance`, `bigDripInterval`, `bigChunkChance`, `ring*`); `incubator/IncubatorSpawning.java` (`addAt`, `tickEmerging`); `IncubatorEvents.onAttack`
 > say cqfth46
