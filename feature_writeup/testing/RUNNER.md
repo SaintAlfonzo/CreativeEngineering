@@ -1,11 +1,12 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-11-29 17:15
-State: idle
-ETA: -
-Phase: done: r1128q, r1129q3; r1129qr and r1129ccr stopped resumable (owner wind-down)
-Run: r1129ccr stopped 2026-11-29 17:09 at step 15 of 96 (owner wind-down); r1129qr stopped at step 6 of 41; resume commands in scratch_run_2026-11-28.md 8.6
+Updated: 2026-11-29 21:04
+State: running
+ETA: 02:56 (about 351 min left)
+Phase: step 10/33 MELT.qb section 3 group A (8 rows)
+Run: r1129cmr (qrun.py drive, state perf/runs/r1129cmr/drive/state.json)
+Previous: r1129ccr stopped 2026-11-29 17:09 at step 15 of 96 (owner wind-down); r1129qr stopped at step 6 of 41; resume commands in scratch_run_2026-11-28.md 8.6
 Previous: r1129pf finished 2026-11-29 07:34: PF rows PASS 16, BATCH-FAULT 1 (SQ-PF-13), LOOK 3 owner, deferred 2; SQ-PF-16 fixed in Common db1d73598
 Previous: r1129g finished 2026-11-29 03:55: wave 1 gate finish, 8 server rows PASS, 3 client rows checks passed, owner shots open
 Previous: r1126gp finished 2026-11-26 01:07: SQ-CMP-39, -40, SQ-IP-15, CQ-RPS-14, CQ-CMP-37, -41 PASS (scratch_run_2026-11-24.md 10)

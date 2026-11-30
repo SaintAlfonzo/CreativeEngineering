@@ -18,8 +18,8 @@ baseline `sp-20261128-234030-exit.md`, client `sp-20261129-0436-pf06-shallow.md`
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=0dde2f7ce7c5 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 22 open TODO rows (Bug 3, Planned 16, Testing 3), 1 Complete.
+<!-- generated:status_index begin open_work sha1=31ccb81338bc -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 21 open TODO rows (Bug 3, Planned 15, Testing 3), 2 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -41,7 +41,6 @@ baseline `sp-20261128-234030-exit.md`, client `sp-20261129-0436-pf06-shallow.md`
 | `performance-and-server #24` | Planned | S P | Creative Oxidation property check per random tick: cache per block state |
 | `performance-and-server #25` | Planned | C P | Entity costs in Workspace: Quark glass frames, Cloud Storage balloons and every water-pathing mob (deep capture, then a fix per mob) |
 | `performance-and-server #26` | Planned | C P | Serene Seasons melt interval: A/B 4, 8, 16 |
-| `performance-and-server #27` | Planned | C P | Render distance 8 in the dev instance; pack default stays vanilla 12 for new installs (owner, 2026-11-29) |
 | `new-blocks #1` | Testing | S | Scratch FAIL SQ-PS15-27 (r1128q step 44): stick use on ice gives no use line; dragon armor values read 9/12/11/8 |
 | `seasoning #30` | Testing | S | Scratch FAIL SQ-PS15-07 (r1128q step 42): Salt Melt use on ice, use-count line missing (0 of 1) |
 | `tooltips #21` | Testing | C | Duplicate mod name line in item tooltips (Sapling / Minecraft / Pottable / Minecraft) |

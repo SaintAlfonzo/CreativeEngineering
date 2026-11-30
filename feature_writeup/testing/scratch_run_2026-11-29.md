@@ -212,3 +212,44 @@ smaller sizes keep their limits. Rows that quote the 320 limit are reviewed firs
 | CQ-WGE-17 (`structures/testing #1`, `#3`) | draft client row, owner runs it in their world |
 | `creativedelight/framework #5` | SQ-CDQ-04, -07, -08 are draft client rows and the config key list is still unconfirmed |
 | `jei/jei-coverage #6` | code check and error gating come before any test |
+
+## 10. r1129cmr: Compat, Common and Raspberry Pie check-level rows (owner request, 2026-11-29)
+
+Owner request in the main session: a check-level scratch run of the queue rows that test only Creative Compat,
+Creative Common and Raspberry Pie (plus Creative Devtools). Runner: a subagent of the main session. Plan
+`perf/runs/r1129cmr/plan.json` (`qrun.py plan --check --json`, filtered to rows whose `@@jars` are a subset of
+creativecompat, creativecommon, solraspberrypie, creativedevtools): 94 rows in 27 steps (86 server, 7 worldgen,
+1 long). Results `perf/runs/r1129cmr/`. No perf session (targeted run, run default 4). Another session was doing code
+work in the tree during the run; its uncommitted `kubejs/` edits are in each srv copy (prep copies the tree).
+
+### 10.1 Jars
+
+| Jar | `mods/` | Build used | Note |
+|---|---|---|---|
+| creativecommon-1.3.0 | 1.3.0+db1d73598.2611290655 | 1.3.0+e6d99256d.2611292003 (build/libs, swapped in by prep_srv.sh) | built, not installed |
+| creativecompat-1.0.0 | 1.0.0+e6d99256d.2611292003 | same | installed 20:03 by the other session |
+| creativedevtools-1.0.0 | 1.0.0+a1ec37ac8.2611290258 | same | |
+| solRaspberryPie-1.0.0 | 1.0.0+40bc5af4f.2611290109 | same | |
+
+### 10.2 Run notes
+
+- 20:08 RUNNER.md claimed. `check_all.py --fast`: 2 FAIL, neither in scratch tooling the run uses:
+  `test_perf_gen` (light pass timing, 1012 / 19685 / 20935 us: a timing assertion) and `test_queue_rows` PROC-20 (a
+  queue rows block differs from its `.qb`: another session's uncommitted `VH.qb` edit not yet rendered by
+  `status_index.py`). Logged, run goes on. 45 GB free.
+- 20:20 Pre-screen: 10 likely findings on 9 rows. 8 are false positives (`zpth watchnew` arguments read as
+  coordinates, an awk `{exit}` read as a capture, markers set by `watchnew`, a `locate` from a position). BF-FIX
+  SQ-TPF-13, -14: the rows depend on SQ-TPF-00's forceload, which this plan does not run -> each row forceloads its own
+  area. 6 risk (cfgedit on rows that reload Compat's toml with `/cdevreload compat`), 72 stale (sources newer than
+  `@reviewed`; left for the judges).
+- 20:15 Drive started (`qrun.py drive start r1129cmr --plan-json`): 33 steps, 98 rows (the driver adds lower-boot
+  rows the planned rows need). Prep swaps in Common 1.3.0+e6d99256d.2611292003 and Calendar build jars.
+- 20:40 Judge 1 (steps 1 to 7, CDV and CMP): 15 PASS. Notes held for the owner: SQ-CMP-44 compares against a tag
+  dump from 2026-11-19 (9 tags differ, every compared id from a mod changed since); SQ-CMP-23 has no name-list baseline.
+- 20:41 to 21:00 ENV FAULT, steps 9 to 15 failed at boot: the other session installed a new Creative Flesh build
+  (`creativeflesh-1.0.0.jar` 1.0.0+eb6045930.dirty-b3108e.2611292033) into `mods/` at 20:41 mid-run. Every boot since
+  dies in mod loading: `InjectionError: Critical injection failure: Redirector creativeflesh$noFill(...) in
+  creativeflesh.mixins.json:fth.FthNoFillMixin failed` (reported as Flesh That Hates failing to load;
+  `perf/runs/r1129cmr/s08/srv/crash-reports/crash-2026-11-29_20.42.01-fml.txt`). A product finding for Creative
+  Flesh (not tested here). Fix for the run: drive stopped 21:00, resumed with `DROPJARS="creativeflesh-*.jar"` (no
+  planned row needs Creative Flesh); steps 1 to 8 ran with the 19:53 Creative Flesh build present.

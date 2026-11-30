@@ -117,6 +117,9 @@ expect (?i)no elements matching Passengers
 @reviewed 2026-11-16
 @from batches/r1115/p1_a1.qb passed
 @code config/debugify.json#MC-214147 tools/scratch_query/tpf_debugify_cfg.py
+# BF-FIX r1129cmr prescreen: forceload the row's own area (SQ-TPF-00's forceload is not in a run that starts here)
+> forceload add 1096 996 1104 1004
+sleep 3
 > fill 1099 -60 999 1101 -57 1001 minecraft:glass
 > fill 1100 -59 1000 1100 -58 1000 minecraft:powder_snow
 > summon minecraft:skeleton 1100 -59 1000 {PersistenceRequired:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",Count:1b},{id:"minecraft:leather_helmet",Count:1b}]}
@@ -135,6 +138,9 @@ expect Test passed, count: 1
 @fails Owner not resolved (both 8.0): summon the golem first, check its UUID with `data get`
 @from batches/r1115/p1_a1.qb passed
 @code config/debugify.json#MC-72151 tools/scratch_query/tpf_debugify_cfg.py
+# BF-FIX r1129cmr prescreen: forceload the row's own area (SQ-TPF-00's forceload is not in a run that starts here)
+> forceload add 1496 1006 1504 1018
+sleep 3
 > summon minecraft:snow_golem 1500 -60 1014 {NoAI:1b,UUID:[I;72151,1,2,3]}
 > summon minecraft:wolf 1500 -60 1010 {Health:8f,NoAI:1b,Tags:["w72151"]}
 sleep 1
