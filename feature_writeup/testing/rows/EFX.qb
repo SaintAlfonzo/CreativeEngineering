@@ -344,3 +344,29 @@ sleep 3
 expect Id: 12, Amplifier: 0b
 look Duration about 1180 (60 s less the ticks since); about 100 is the failure
 > effect clear qe
+
+## SQ-EFX-18 | dragon armor set: Fire Resistance stays hidden (ShowIcon 0b)
+@group A
+@commands Equip the four `dragonloot:dragon_*` pieces on a bot; wait 2 s (armor effects are re-added every player tick); `/data get entity <bot> ActiveEffects`
+@pass The dragon set's effects are present ([armor_effects.md](../armor_effects.md) Dragon row: Resistance, Magic Resistance, Fire Resistance, ...); Fire Resistance has `ShowIcon: 0b` (framework effects are hidden; the food icon fix, `LivingEntityUseItemIconMixin`, touches food only: [effects.md](../effects.md) EF-23, the check SQ-EFX-13 left out)
+@fails Fire Resistance missing: `global.armorEffects.set` dragon rows (Creative Equipment `gear_effects.js`) or the server apply (`PlayerEvents.tick`); `ShowIcon: 1b`: the icon fix reaches armor effects (`[effects] forceHudIconItems`, `LivingEntityUseItemIconMixin`)
+@jars creativeequipment creativecommon
+@reviewed 2026-11-30
+# new 2026-11-30 (r1130w2 batch 7): coverage gap found while fixing SQ-EFX-13's text; bot and armor pattern from SQ-AC-02
+> execute unless entity qdr run pbot spawn qdr -46 -60 -50 minecraft:overworld survival
+sleep 3
+> effect clear qdr
+> item replace entity qdr armor.head with dragonloot:dragon_helmet
+> item replace entity qdr armor.chest with dragonloot:dragon_chestplate
+> item replace entity qdr armor.legs with dragonloot:dragon_leggings
+> item replace entity qdr armor.feet with dragonloot:dragon_boots
+sleep 2
+> data get entity qdr ActiveEffects
+expect "minecraft:fire_resistance", Ambient: 0b, CurativeItems: \[[^\]]*\], ShowIcon: 0b
+reject "minecraft:fire_resistance", Ambient: \db, CurativeItems: \[[^\]]*\], ShowIcon: 1b
+expect has the following entity data: \[.*"minecraft:resistance"
+reject (No player was found|Unknown item)
+look the ActiveEffects line lists the dragon set's effects (up to 7), all ShowIcon 0b
+> clear qdr
+> effect clear qdr
+> pbot remove qdr

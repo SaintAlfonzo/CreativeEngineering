@@ -891,7 +891,7 @@ ingredient type.
 - [ ] **EF-23 Food icons:** eat Cocoa Fudge and a Baklava slice -> Speed and Haste icons on the HUD, no particles. Drink
   Builder's Tea, a Farmer's Respite tea, eat Canned Pufferfish and an Immersive Weathering food -> their effect icons show;
   with the dragon set on, its Fire Resistance stays without an icon. Stand under an open-ended pipe spilling Builder's
-  Tea -> Haste icon on the HUD.
+  Tea -> Haste icon on the HUD. Scratch: SQ-EFX-13 (food icons), SQ-EFX-18 (dragon set Fire Resistance stays hidden).
 - [ ] **EF-24 Compound tooltip:** hover a Coffee -> "When Applied:" lists Phantom Bane above the speed lines; a Stimulation
   chocolate bar lists Refreshing and Sweetening; Clark Wine lists Jump Boost and One Mid-Air Jump.
 - [ ] **EF-25 JEED page:** JEI -> Caffeinated effect -> text ends "Compound of: Phantom Bane."; hover the icon -> Phantom Bane
