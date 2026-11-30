@@ -41,6 +41,7 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
+import java.util.WeakHashMap;
 import java.util.function.Predicate;
 
 /**
@@ -54,7 +55,9 @@ import java.util.function.Predicate;
  * salt blocks) scans its own sphere, the chunk sections in reach checked by palette first. Each target found gets a
  * vanilla scheduled tick ({@code meltTickInterval}, saved with the chunk by the game); on that tick
  * ({@link #onScheduledTick}) it looks for a source again, rolls, melts one stage and schedules the next, until it is gone
- * or no source is in reach. No registry and no save data of our own.
+ * or no source is in reach. Only a tick {@link MeltTicks} says is ours and due melts (another mod's tick on the
+ * block, such as Snow! Real Magic's gravity tick, re-arms ours instead); that table is in memory, the tick itself is
+ * saved by the game, and a saved tick after a restart re-arms the melt ticks. No save data of our own.
  *
  * <p>Snow melts one layer per melt ({@code snowLayerMeltChance}); magma melts snow within {@code magmaInstantRange} at
  * once and stops snow forming and water freezing within {@code fireRange} ({@code mixin.BiomeMeltMixin}). Salt melts
@@ -313,6 +316,26 @@ public final class Melting {
 		}
 		if ((f & TARGET) == 0) return false;
 		if (!c.enabled() || state.getBlock() instanceof FrostedIceBlock) return false; // frosted ice runs its own ticks
+		// only a melt tick of ours melts (MeltTicks): Snow! Real Magic's gravity tick 2 ticks after each layer change
+		// used to melt the next layer at once, so a stack went in about a second (r1130pub SQ-PS15-17 to -19)
+		MeltTicks ticks = ticks(level);
+		long key = pos.asLong(), time = level.getGameTime();
+		int kind = ticks.kind(key, time);
+		if (kind == MeltTicks.EARLY) {
+			// another tick on this block before our melt tick (which it took the place of): keep ours
+			if (!level.getBlockTicks().hasScheduledTick(pos, state.getBlock()))
+				level.scheduleTick(pos.immutable(), state.getBlock(), ticks.left(key, time));
+			return false;
+		}
+		if (kind == MeltTicks.UNKNOWN) {
+			// not scheduled by us this session (saved before a restart, or another mod's): start the melt ticks when a
+			// source still reaches the target, melt on the next one
+			if (isHot(state, f, level, pos, c)) schedule(level, pos, state.getBlock(), random, c.hotMeltTickInterval());
+			else if (findSource(state, f, level, pos, true, new Hit()) != NONE)
+				schedule(level, pos, state.getBlock(), random, c.meltTickInterval());
+			return false;
+		}
+		ticks.consume(key);
 		if (isHot(state, f, level, pos, c)) return hotTick(state, f, level, pos, random, c);
 		Hit hit = new Hit();
 		if (findSource(state, f, level, pos, true, hit) == NONE) return false; // gone out of reach: no next tick
@@ -732,8 +755,19 @@ public final class Melting {
 	/** A scheduled melt tick at about {@code interval} (75 to 125 percent, so a field does not melt in lockstep). */
 	private static void schedule(ServerLevel level, BlockPos pos, Block block, RandomSource random, int interval) {
 		if (interval <= 0 || block instanceof FrostedIceBlock) return;
+		long now = level.getGameTime();
+		long at = ticks(level).arm(pos.asLong(), now, scheduleDelay(interval, random));
+		// another tick already pending on the block (vanilla keeps one per position and block): it comes first and
+		// re-arms this one (onScheduledTick, EARLY)
 		if (level.getBlockTicks().hasScheduledTick(pos, block)) return;
-		level.scheduleTick(pos.immutable(), block, scheduleDelay(interval, random));
+		level.scheduleTick(pos.immutable(), block, (int) Math.max(1, at - now));
+	}
+
+	/** Melt ticks scheduled per level (MeltTicks), in memory; dropped with the level. */
+	private static final Map<ServerLevel, MeltTicks> TICKS = new WeakHashMap<>();
+
+	private static MeltTicks ticks(ServerLevel level) {
+		return TICKS.computeIfAbsent(level, l -> new MeltTicks());
 	}
 
 	static int scheduleDelay(int interval, RandomSource random) {

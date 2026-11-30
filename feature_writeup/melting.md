@@ -85,8 +85,14 @@ melt ticks (about every 5 s), plus its random ticks.
   `block_ticks` by the game; one per position and block, so many sources do not stack) after 75 to 125 percent of
   `meltTickInterval`. On that tick (`MeltingBlockStateMixin` on `BlockStateBase.tick`, `m_222963_`,
   `Melting.onScheduledTick`) the target looks for a source again (also dim magma, without the light gate), rolls,
-  melts one stage, and schedules the next tick while it is still a target; with no source in reach it stops. No
-  per-chunk registry and no save data of our own. `meltTickInterval = 0` turns scheduling off (random ticks only, and
+  melts one stage, and schedules the next tick while it is still a target; with no source in reach it stops.
+  Only a melt tick melts (2026-11-30, r1130pub SQ-PS15-17 to -19): vanilla keys a scheduled tick by position and block
+  only, and Snow! Real Magic (`snowGravity`) schedules a tick 2 ticks after every snow layer change, which the handler
+  used to take as a melt tick, so a stack near a source went 8 to air in about a second (and a fresh stack near magma
+  started melting at once). `melting/MeltTicks` keeps, per level and in memory, the game time each melt tick is due:
+  a tick before that time re-arms the melt tick and lets the block's own tick run; a tick it does not know (another
+  mod's, or a melt tick saved before a restart) starts the melt ticks when a source still reaches the target and
+  melts on the next one; stale entries are dropped after 1200 ticks. No save data of our own. `meltTickInterval = 0` turns scheduling off (random ticks only, and
   a source's tick rolls and melts its targets directly, as on 2026-11-14). Frosted ice is never scheduled (it runs
   its own scheduled ticks). Lava skips its own scan in ultra-warm dimensions (lava seas; Nether ice still finds lava
   by its random tick). G11: in ultra-warm dimensions lava scans only its 6 touching blocks (blue ice beside Nether
@@ -302,8 +308,9 @@ the End; Molten Nether Bricks join magma; frozen decor melts (`meltProducts`, `s
 - Arid, dry and tropical biomes do not melt packed ice or cryosol (the ruling names ice and snow); rivers that take a
   desert's season type (Calendar's adaptive type) are not hot (the tag holds biomes only).
 - Layer falling (lane L2, Creative Compat): Melting schedules ticks on snow layers. A tick scheduled by a falling
-  check for the same position and block while a melt tick is pending is merged into the pending one (vanilla
-  dedup), so a fall check can wait up to `meltTickInterval`.
+  check (Snow! Real Magic's gravity tick) for the same position and block while a melt tick is pending is merged into
+  the pending one (vanilla dedup), so a fall check can wait up to `meltTickInterval`; the other way round the
+  pending gravity tick comes first and re-arms the melt tick (`MeltTicks`).
 
 ## 6. Other melt paths still live
 
@@ -322,8 +329,9 @@ Traced 2026-11-14 for "why did Nether ice melt in r1113":
 
 ## 7. Tests
 
-Headless: `tools/test_melting.sh` (`tools/melting_test/com/SaintAlfonzo/creativecompat/melting/MeltingTest.java`, adds Compat classes; 34/34 on 2026-11-24; spec defaults, snow by layer under heat and
-salt, snow block to 5 layers, products, shared property copy, melt tick delay range; part of `check_all.py`).
+Headless: `tools/test_melting.sh` (`tools/melting_test/com/SaintAlfonzo/creativecompat/melting/MeltingTest.java`, adds Compat classes; 45/45 on 2026-11-30; spec defaults, snow by layer under heat and
+salt, snow block to 5 layers, products, shared property copy, melt tick delay range, the melt tick table
+(`MeltTicks`: unknown, early, due, kept due time, purge); part of `check_all.py`).
 Scratch rows for the 2026-11-17 rework: SQ-PS15-17 to -23, CQ-PS15-04 (PS15.qb section 2; -22 superseded by
 SQ-MELT-11); perf SQ-MELT-P2 (queued for a later perf run, MELT.qb section 2). G11 and E1: SQ-MELT-11 to -20,
 CQ-MELT-01 (MELT.qb section 3; SQ-PS15-08 superseded). The headless test also covers the new defaults and the

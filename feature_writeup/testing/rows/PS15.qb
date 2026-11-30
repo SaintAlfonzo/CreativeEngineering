@@ -881,10 +881,10 @@ look tree placed (place feature reply in the log); logs = oak only; leaves = mul
 @@table
 ## SQ-PS15-17 | snow melts one layer at a time beside a torch, at a steady pace; ice beside a torch still melts to water
 @group A
-@reviewed 2026-11-26
-@commands `setblock X -60 Z minecraft:snow[layers=8]` on stone, a `minecraft:torch` 2 blocks away (lit room); a second spot: `minecraft:ice` 2 from a torch. Probe the layer count with `cdevtest state` every 20 s for 4 minutes
+@reviewed 2026-11-30
+@commands `setblock X -60 Z minecraft:snow[layers=8]` on stone under a glass roof, a `minecraft:torch` 2 blocks away (lit room); a second spot more than 8 blocks off: `minecraft:ice` 2 from a torch. Probe the layer count with `cdevtest state` every 20 s for 4 minutes
 @pass the layer count falls one at a time (8, 7, 6, ...; never a jump from several layers to air), first drop within about 70 s (target random tick or melt tick), then about one layer per 5 to 8 s; air within 2 minutes; the ice becomes `minecraft:water[level=0]` within 2 minutes
-@fails whole stack gone at once: `meltedState` layer path; no change after the first drop: melt tick not scheduled (`hasScheduledTick`, mixin `m_222963_` not applied: grep latest.log for `MeltingBlockStateMixin`)
+@fails whole stack gone at once: `meltedState` layer path; the rest gone within a second or two of the first drop: another mod's scheduled tick (Snow! Real Magic gravity, 2 ticks after each change) taken as a melt tick (`MeltTicks`); no change after the first drop: melt tick not scheduled (`hasScheduledTick`, mixin `m_222963_` not applied: grep latest.log for `MeltingBlockStateMixin`), or the torch is gone (`light_block` 0 on the snow line)
 > forceload add 400 500 440 540
 > gamerule randomTickSpeed 3
 > gamerule doFireTick false
@@ -892,31 +892,37 @@ look tree placed (place feature reply in the log); logs = oak only; leaves = mul
 > fill 400 -60 500 440 -50 540 minecraft:air
 > execute unless entity ps17 run pbot spawn ps17 420 -60 520 minecraft:overworld survival
 sleep 2
+# BF-FIX r1130pub s49 2026-11-30: the ice at 410 became a water source that spread 7 blocks and washed the snow's torch
+# at 404 away (light_block 0 on every snow line, stuck at 7 layers): the ice spot moves to 430 -60 530 (its water cannot
+# reach the snow, the torch or the bot); glass right above each target (Serene Seasons melts open-sky snow and ice whole)
 > setblock 402 -60 502 minecraft:snow[layers=8]
+> setblock 402 -59 502 minecraft:glass
 > setblock 404 -60 502 minecraft:torch
-> setblock 410 -60 502 minecraft:ice
-> setblock 412 -60 502 minecraft:torch
+> setblock 430 -60 530 minecraft:ice
+> setblock 430 -59 530 minecraft:glass
+> setblock 432 -60 530 minecraft:torch
 # one find per target (a random tick schedules the melt tick), then the pace is the melt tick's
 # BF-FIX r1128q judge: N random ticks each drop a snow layer (30 took all 8 inside the verb, block_ticks=8): one random tick, the melt ticks do the rest
 > cdevtest randomtick 402 -60 502 402 -60 502 1
-> cdevtest randomtick 410 -60 502 410 -60 502 30
+> cdevtest randomtick 430 -60 530 430 -60 530 30
 repeat 6
 > cdevtest tickwarp 400
 waitlog verb=tickwarp end=\S+ ticks=400 90
 > cdevtest state 402 -60 502
-> cdevtest state 410 -60 502
+> cdevtest state 430 -60 530
 end
+count \[cdevtest\] verb=state pos=402,-60,502 state="?minecraft:snow\[layers=[1-7]\]"? fluid=none be=none shape_top=\S+ random_ticking=\S+ light_block=1[1-4] >= 1
 expect \[cdevtest\] verb=state pos=402,-60,502 state="?minecraft:air
-expect \[cdevtest\] verb=state pos=410,-60,502 state="?minecraft:water\[level=0\]
+expect \[cdevtest\] verb=state pos=430,-60,530 state="?minecraft:water\[level=0\]
 > pbot remove ps17
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property|No player was found|no such bot)
 look the six snow state lines (every 20 s of game time): layers fall one at a time (8, 7, 6 ... never several at once), first drop within about 70 s, air within 2 minutes (the last lines); the ice line turns minecraft:water[level=0] within 2 minutes
 
 ## SQ-PS15-18 | a scheduled melt tick survives save and restart
 @group A
-@reviewed 2026-11-28
-@commands Snow `[layers=8]` 2 from a torch; wait for the first layer to go (SQ-PS15-17); `save-all`, `stop`, boot again on the same world, forceload the spot; probe the layer count every 20 s for 2 minutes
-@pass layers keep falling after the restart without any random tick roll first (first drop within about 8 s of the chunk loading); no ERR at load naming block_ticks
+@reviewed 2026-11-30
+@commands Snow `[layers=8]` 2 from a torch, under a glass roof; wait for the first layer to go (SQ-PS15-17); `randomTickSpeed 0`; `save-all`, `stop`, boot again on the same world, forceload the spot; probe the layer count every 20 s for 2 minutes
+@pass layers keep falling after the restart with random ticks off (the saved tick re-arms the melt ticks: first drop within about 15 s of the chunk loading); no ERR at load naming block_ticks
 @fails nothing for a minute, then a drop: the tick was not saved (only random ticks restarted it); the guard before the save fails (fewer than 2 layers): the setup melted the snow, not a restart fault (check `config/snowrealmagic-common.toml`)
 > forceload add 400 560 440 600
 > gamerule randomTickSpeed 3
@@ -926,6 +932,10 @@ look the six snow state lines (every 20 s of game time): layers fall one at a ti
 > execute unless entity ps18 run pbot spawn ps18 420 -60 580 minecraft:overworld survival
 sleep 2
 > setblock 402 -60 562 minecraft:snow[layers=8]
+# BF-FIX r1130pub s49 2026-11-30: the snow was air 200 ticks after 3 random ticks: Creative Compat took Snow! Real Magic's
+# 2-tick gravity ticks as melt ticks (fixed with MeltTicks); glass above against Serene Seasons' open-sky melt; random
+# ticks off over the restart so only the saved scheduled tick can restart the melt
+> setblock 402 -59 562 minecraft:glass
 > setblock 404 -60 562 minecraft:torch
 # r1126q I26 (plan_scratch_fixes_r1126q.md): the 2026-11-26 run captured nothing (30 random ticks and 200 ticks took all 8 layers, the placed snow was gone before the save: Snow! Real Magic melted it, I1), so the setup uses 6 random ticks and guards that at least 2 layers stand before the save
 # BF-FIX r1128q judge: 6 random ticks plus 200 ticks still left no layer (r1128q s42, air at the guard): 3 random ticks, 5 layers stand
@@ -936,24 +946,26 @@ waitlog verb=tickwarp end=\S+ ticks=200 60
 expect verb=state pos=402,-60,562 state="?minecraft:snow\[layers=[2-8]
 capture L0 \[cdevtest\] verb=state pos=402,-60,562 state="?minecraft:snow\[layers=(\d)
 > pbot remove ps18
+> gamerule randomTickSpeed 0
 sleep 1
 > save-all flush
 waitlog Saved the game 60
 restart
 > forceload add 400 560 440 600
 sleep 2
-> cdevtest tickwarp 300
-waitlog verb=tickwarp end=\S+ ticks=300 60
+> cdevtest tickwarp 500
+waitlog verb=tickwarp end=\S+ ticks=500 60
 > execute if block 402 -60 562 minecraft:snow[layers={L0}] run say PS18 unchanged after restart
 > cdevtest state 402 -60 562
+> gamerule randomTickSpeed 3
 reject PS18 unchanged after restart
 bootreject (ERR|ERROR).*block_ticks
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property|No player was found|no such bot)
-look the layer count after the restart is below the one before it (no layer left standing as the snapshot value): the saved scheduled melt tick ran within 15 s of game time of the chunk loading, without a random tick roll first
+look the layer count after the restart is below the one before it (no layer left standing as the snapshot value): the saved scheduled tick re-armed the melt ticks and a layer went within 25 s of game time of the chunk loading, with random ticks off
 
 ## SQ-PS15-19 | magma: snow within 2 melts at once (placed and existing); snow at 3 melts by layer
 @group A
-@reviewed 2026-11-26
+@reviewed 2026-11-30
 @commands `minecraft:magma_block` on stone. (1) `setblock` `minecraft:snow[layers=4]` 1 above it and 2 to the side (distance 2); (2) a `minecraft:snow_block` and `minecraft:powder_snow` at distance 2; (3) `minecraft:snow[layers=8]` at distance 3. Wait 3 minutes
 @pass (1) and (2) are air at once on placement (fizz); (3) starts at 8 layers, loses layers one at a time and is gone within about 4 minutes; no snow ever stays at distance 2 (melting.md section 1: magma instant range 2, fire range 3)
 @fails (1) stays: `onPlaced` magma path (`[melting] tags` line: magma count 1 or more); (3) gone at once: instant range read as fireRange
@@ -970,14 +982,18 @@ sleep 2
 > setblock 402 -60 624 minecraft:snow_block
 > setblock 400 -60 622 minecraft:powder_snow
 # (3) distance 3: by layer
+# BF-FIX r1130pub s49 2026-11-30: the stack was air 11 s after placement: Creative Compat took Snow! Real Magic's 2-tick
+# gravity ticks as melt ticks (the scheduled path counts dim magma; fixed with MeltTicks). Read it right after placement
+# (the melt ticks may start within 5 s), glass above against Serene Seasons' open-sky melt; one magma random tick finds
+# it (the snow's own random ticks do not see dim magma)
 > setblock 405 -60 622 minecraft:snow[layers=8]
-sleep 1
+> setblock 405 -59 622 minecraft:glass
+> cdevtest state 405 -60 622
 > cdevtest state 402 -59 622
 > cdevtest state 404 -60 622
 > cdevtest state 402 -60 624
 > cdevtest state 400 -60 622
-> cdevtest state 405 -60 622
-> cdevtest randomtick 405 -60 622 405 -60 622 30
+> cdevtest randomtick 402 -60 622 402 -60 622 1
 repeat 6
 > cdevtest tickwarp 500
 waitlog verb=tickwarp end=\S+ ticks=500 90
@@ -991,7 +1007,7 @@ count \[cdevtest\] verb=state pos=405,-60,622 state="?minecraft:snow\[layers=8 >
 expect \[cdevtest\] verb=state pos=405,-60,622 state="?minecraft:air
 > pbot remove ps19
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property|No player was found|no such bot)
-look the four distance-2 and above-the-magma snows are air straight after placement (the first four state lines); the distance-3 stack starts at 8 layers (placement does not remove it), then loses layers one at a time and the last state line is air within about 4 minutes of game time
+look the four distance-2 and above-the-magma snows are air straight after placement; the distance-3 stack reads 8 layers right after placement (placement does not remove it), then loses layers one at a time over the 500-tick reads (not 8 to air within one read) and the last state line is air within about 4 minutes of game time
 
 ## SQ-PS15-20 | magma: no snowfall and no freezing within 3; snow and ice form outside
 @group B
@@ -1001,7 +1017,7 @@ look the four distance-2 and above-the-magma snows are air straight after placem
 @draft runnable steps not written yet; the next runner writes them from @commands
 ## SQ-PS15-21 | snow on blue ice or IW permafrost ignores fire, lava and magma; salt still melts it
 @group A
-@reviewed 2026-11-26
+@reviewed 2026-11-30
 @commands `minecraft:snow[layers=8]` on `minecraft:blue_ice`, a torch 2 away and lava 3 away; the same on `immersive_weathering:permafrost`; the same on `minecraft:magma_block`-adjacent blue ice (magma 2 below the snow's side); a fourth stack on blue ice with a `salt:salt_block` touching it; wait 4 minutes
 @pass the first three stacks still 8 layers (magma's instant melt skipped too); the salted stack loses layers (one per melt) and is gone within about 4 minutes
 @fails heat melts the kept stacks: `keeps_snow` tag empty (`[melting] tags` line) or the check reads the wrong block; salted stack kept: salt path should ignore the rule
@@ -1030,6 +1046,13 @@ sleep 2
 > setblock 402 -61 694 minecraft:blue_ice
 > setblock 402 -60 694 minecraft:snow[layers=8]
 > setblock 403 -60 694 salt:salt_block
+# BF-FIX r1130pub s49 2026-11-30: A to C (keeps_snow, no Creative Compat melt path reaches them) were air after the
+# 800-tick warps under open sky: Serene Seasons melts open-sky snow whole outside winter (scratch-test gotchas.md):
+# glass right above every stack
+> fill 402 -59 682 402 -59 694 minecraft:glass
+> cdevtest state 402 -60 682
+> cdevtest state 402 -60 686
+> cdevtest state 402 -60 690
 > cdevtest randomtick 402 -60 682 402 -60 694 30
 > cdevtest randomtick 403 -60 694 403 -60 694 60
 repeat 6
@@ -1044,6 +1067,7 @@ end
 expect \[cdevtest\] verb=state pos=402,-60,682 state="?minecraft:snow\[layers=8
 expect \[cdevtest\] verb=state pos=402,-60,686 state="?minecraft:snow\[layers=8
 expect \[cdevtest\] verb=state pos=402,-60,690 state="?minecraft:snow\[layers=8
+reject \[cdevtest\] verb=state pos=402,-60,(682|686|690) state="?minecraft:(air|snow\[layers=[1-7]\])
 reject \[cdevtest\] verb=state pos=402,-60,694 state="?minecraft:snow\[layers=8
 > pbot remove ps21
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property|No player was found|no such bot)

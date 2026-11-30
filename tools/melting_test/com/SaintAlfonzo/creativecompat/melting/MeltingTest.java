@@ -71,6 +71,20 @@ public class MeltingTest {
 				&& Math.abs(counts[3] - 2000) < 300, "salt source odds 55/35/10 (" + counts[1] + "/" + counts[2] + "/" + counts[3] + ")");
 		check(Melting.rollLayers(new int[0], r) == 1 && Melting.rollLayers(new int[]{0, 0}, r) == 1, "empty odds -> 1 layer");
 
+		// melt tick table (r1130pub SQ-PS15-17 to -19): Snow! Real Magic's gravity tick 2 ticks after a melt is not a melt
+		MeltTicks mt = new MeltTicks();
+		check(mt.kind(5L, 1000) == MeltTicks.UNKNOWN, "melt ticks: unknown tick (fresh placement, restart) does not melt");
+		check(mt.arm(5L, 1000, 100) == 1100, "melt ticks: armed 100 ahead");
+		check(mt.kind(5L, 1002) == MeltTicks.EARLY && mt.left(5L, 1002) == 98, "melt ticks: a tick 2 after the melt is early, 98 left");
+		check(mt.arm(5L, 1002, 100) == 1100, "melt ticks: a second finder keeps the pending due time");
+		check(mt.kind(5L, 1100) == MeltTicks.MELT, "melt ticks: the due tick melts");
+		mt.consume(5L);
+		check(mt.kind(5L, 1102) == MeltTicks.UNKNOWN, "melt ticks: consumed");
+		mt.arm(6L, 1100, 50);
+		mt.arm(7L, 1100 + MeltTicks.STALE * 3, 50);
+		check(mt.size() == 1 && mt.kind(7L, 1100 + MeltTicks.STALE * 3) == MeltTicks.EARLY, "melt ticks: stale entry purged");
+		check(mt.arm(8L, 5000, 0) == 5001, "melt ticks: delay at least 1");
+
 		SharedConstants.tryDetectVersion();
 		Bootstrap.bootStrap();
 		BlockState snow5 = Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 5);
