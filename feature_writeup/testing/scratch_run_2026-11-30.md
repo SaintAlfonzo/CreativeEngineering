@@ -558,6 +558,7 @@ superseded and draft rows left out; cheapest first. Runs until the owner stops i
   - s49 (FO 6 A): PASS 1.
   - s50 (GLD 1 A): PASS 37, BATCH-FAULT 1. BF-FIX SQ-ENM-01: the pack grep reads logs that only a /datapack list fills; GLD.qb gets `> datapack list enabled` before it; queued in rerun.txt. Row text refreshed to the docs: SQ-ENM-03 (no Shulker Bowl back without Ender's 1.2.2, ends_delight.md 5.9), SQ-GLD-08 (23 shaped golden recipes), SQ-SLT-04 (285 floor). SQ-GLD-07 PASS with the cooldown lengths not measurable (one on-reading).
 
+- 2026-11-30 17:10 Judged pass w2r4 (perf/runs/r1130w2r4, scratch-judge): PASS 5 (SQ-EFX-18: 7 dragon-set effects, Fire Resistance ShowIcon 0b; SQ-ENGM-04: [surface.speed] differs only by added keys flora, furniture; SQ-ENGM-05: 117 transition items, 0 failed recipes, no Compat/Delight ERROR; SQ-FCB-09: pots and kettle keep contents, copper-pot bottle drops loose, no stray husks; SQ-FCK-18: n=0 top halves, drops corn 18, seeds 36, husk 3). No faults, no reruns queued.
 ### 2.2 Resume note (for a successor runner)
 
 - Drive `r1130w2` runs detached (`qrun.py drive status r1130w2`; resume after a dead driver with `qrun.py drive resume
