@@ -627,6 +627,12 @@
 ## Visceral Heap <!-- icon: biomesoplenty:flesh -->
 
 - **New:** Flesh That Hates and Biomancy are in the pack, with the new Creative Flesh mod.
+- **New:** Flesh That Hates comes without its blocks, the Bulwark, Flesh Infection, Call of the Hive, the Potion of Flesh Infection and the Flesh Detector.
+- **New:** Flesh That Hates adds 12 flesh mobs, each with a spawn egg: Flesh Pillager, Flesh Humanoid, Flesh Animal, Pincher, Snatcher, Small Incubator, Big Incubator, Drifter, Herpad, Scuttler, Cradle and Stretcher. None spawn naturally.
+- **New:** Flesh mobs break no blocks, turn no blocks into flesh and give no effect when they hit. Incubators do not grow, spawn mobs or explode while burning.
+- **New:** A Flesh Humanoid has one of four looks, each equally likely.
+- **New:** Flesh That Hates' Flesh and Cooked Flesh are called Flesh Slice and Cooked Flesh Slice.
+- **New:** Deaths to a flesh mob read "Steve was torn apart by a Herpad".
 - **New:** With Creative Flesh, the Visceral Heap biome generates in the Nether, about 5% of its area, made entirely of flesh, with blood lakes, eyebulbs, hair and flesh tendons. Nether ores do not generate in it.
 - **New:** Flesh slows walking to 0.6x. Porous Flesh slows walking to 0.45x, halves jump height and slides you down its sides, like a Honey Block.
 - **New:** Flesh Tendons can be climbed like a ladder.

@@ -88,3 +88,167 @@ look the ERROR grep printed nothing; a Murmur still drops Elastic Tendon (upstre
 bootexpect Missing or unsupported mandatory dependencies
 bootexpect flesh_that_hates
 bootexpect biomancy
+
+@@section 3
+@@title SQ-FTH Flesh That Hates removals, names and no griefing (D2), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) sections 4 to 7, [plan_flesh_that_hates.md](../plan_flesh_that_hates.md) 3.1 to 3.4, TODO `mod-integration #38`)
+@@date 2026-11-29
+@@jars creativeflesh
+@@sources feature_writeup/creative_flesh.md feature_writeup/plan_flesh_that_hates.md feature_writeup/plan_creative_flesh.md feature_writeup/flesh_that_hates.md
+@@code development/creativeFlesh
+@@prep difficulty=normal
+@@text
+@@text Targets Creative Flesh 1.0.0 (D2 build, installed 2026-11-29 20:41) with `FleshThatHates-forge-1.19.2-1.0.1.jar` in `mods/`: the Flesh That Hates registry allowlist, the procedure cancels, Flesh That Hates' pack served through `FthPackResources` (tags filtered, recipes and biome modifier hidden, names), the uniform Flesh Humanoid models and the flesh mob death message. Superflat world (group A), area x 5100 to 5260, z 5100 to 5260.
+@@text
+@@table
+
+## SQ-FTH-32 | removed content: registry, tags, recipes, boot log
+@group A
+@commands `cdevtest reg block/item/entity/effect/potion ^flesh_that_hates:`; `cdevtest tag block minecraft:logs`; `cdevtest tag entity flesh_that_hates:flesh_mob`; `cdevtest rdetail flesh_that_hates:`; boot log
+@pass blocks 0, items 14, entities 12, effects 1 (`shake`), potions 0; `minecraft:logs` still loads (n 10 or more); `flesh_mob` holds the 12 kept mobs; 3 recipes (Flesh Slice cooking); the allowlist lines `kept 0 of 39` (block), `14 of 55` (item), `12 of 14` (entity), `1 of 3` (effect), `0 of 1` (potion); no stack trace through `net.mcreator.fleshthathates`, no "Couldn't load tag" for a vanilla tag FTH adds to
+@fails `fth/FthAllowlist.java` (kept ids), `mixin/fth/FthDeferredRegisterMixin.java`; a dropped vanilla tag: `fth/FthPackResources.java` `filteredTag` (one missing entry drops the whole tag); a stack trace: the procedure that names a left-out id is missing from `FthCancelProceduresMixin` / `FthFalseProceduresMixin`
+@absent flesh_that_hates:scp_6104 flesh_that_hates:scp_610_spawner flesh_that_hates:flesh_detector flesh_that_hates:flesh_infection flesh_that_hates:call_of_the_hive (left out on purpose: the row checks they are gone)
+bootreject at net\.mcreator\.fleshthathates\.|Registry Object not present|Mixin apply.*failed|InvalidMixinException|Critical injection failure
+bootreject Couldn't load tag (flesh_that_hates|minecraft:(logs|leaves|planks|fences|wooden_fences|climbable|mineable))
+bootexpect \[creativeflesh\] Flesh That Hates: kept 0 of 39 entries in minecraft:block
+bootexpect \[creativeflesh\] Flesh That Hates: kept 14 of 55 entries in minecraft:item
+bootexpect \[creativeflesh\] Flesh That Hates: kept 12 of 14 entries in minecraft:entity_type
+bootexpect \[creativeflesh\] Flesh That Hates: kept 1 of 3 entries in minecraft:mob_effect
+bootexpect \[creativeflesh\] Flesh That Hates: kept 0 of 1 entries in minecraft:potion
+> cdevtest reg block ^flesh_that_hates:
+> cdevtest reg item ^flesh_that_hates:
+> cdevtest reg entity ^flesh_that_hates:
+> cdevtest reg effect ^flesh_that_hates:
+> cdevtest reg potion ^flesh_that_hates:
+> cdevtest tag block minecraft:logs
+> cdevtest tag entity flesh_that_hates:flesh_mob
+> cdevtest rdetail flesh_that_hates:
+sleep 2
+expect verb=reg kind=block regex=\S+ n=0\b
+expect verb=reg kind=item regex=\S+ n=14\b
+expect verb=reg kind=entity regex=\S+ n=12\b
+expect verb=reg kind=effect regex=\S+ n=1\b
+expect verb=reg kind=effect .*flesh_that_hates:shake
+expect verb=reg kind=potion regex=\S+ n=0\b
+expect verb=tag kind=block tag=minecraft:logs n=[1-9]\d
+expect verb=tag kind=entity tag=flesh_that_hates:flesh_mob n=12\b
+expect verb=rdetail text=flesh_that_hates: n=3\b
+reject flesh_that_hates:(scp_6104|scp_610_spawner|flesh_detector|flesh_infection|call_of_the_hive)\b
+
+## SQ-FTH-34 | no griefing: Big Incubator spawn, incubator and Snatcher block conversion, incubator growth
+@group A
+@commands `forceload add 5100 5100 5160 5160`; fill a 3 x 7 x 3 oak plank column at 5120 -60 5120 and `summon flesh_that_hates:big_scp_6106` inside it; 10 small incubators and 10 Snatchers (`{NoAI:1b}`) on grass at z 5140 and 5142; `cdevtest tickwarp 6000`; count planks and grass; read the entities
+@pass planks n=63 (upstream's spawn `/fill` cleared the column); grass n=98 in the incubator and Snatcher strip (upstream: about 24 and 48 conversions in 6000 ticks); 10 small incubators, 10 Snatchers, no Big Incubator besides the summoned one; no stack trace
+@fails `/fill` still runs: `mixin/fth/FthNoFillMixin.java` (the Commands SRG name `m_230957_`); grass converted: `FthCancelProceduresMixin` (incubator ticks) or `FthSnatcherTickMixin` (the `enableFleshGrow` read); a crash naming a flesh block: a tick procedure not canceled
+@absent flesh_that_hates:big_scp_6106 flesh_that_hates:small_scp_6106 flesh_that_hates:scp_6105 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> forceload add 5100 5100 5160 5160
+> fill 5119 -60 5119 5121 -54 5121 minecraft:oak_planks
+> summon flesh_that_hates:big_scp_6106 5120 -60 5120
+sleep 3
+> cdevtest count 5119 -60 5119 5121 -54 5121 minecraft:oak_planks
+> kill @e[type=flesh_that_hates:big_scp_6106]
+pace 0.2
+repeat 10
+> execute positioned 5140 -60 5140 run summon flesh_that_hates:small_scp_6106 ~ ~ ~ {NoAI:1b}
+end
+pace 2
+> summon flesh_that_hates:small_scp_6106 5142 -60 5140 {NoAI:1b}
+> summon flesh_that_hates:small_scp_6106 5144 -60 5140 {NoAI:1b}
+> summon flesh_that_hates:small_scp_6106 5146 -60 5140 {NoAI:1b}
+> summon flesh_that_hates:scp_6105 5140 -60 5142 {NoAI:1b}
+> summon flesh_that_hates:scp_6105 5142 -60 5142 {NoAI:1b}
+> summon flesh_that_hates:scp_6105 5144 -60 5142 {NoAI:1b}
+> summon flesh_that_hates:scp_6105 5146 -60 5142 {NoAI:1b}
+> summon flesh_that_hates:scp_6105 5148 -60 5142 {NoAI:1b}
+> summon flesh_that_hates:scp_6105 5150 -60 5142 {NoAI:1b}
+> summon flesh_that_hates:scp_6105 5150 -60 5143 {NoAI:1b}
+> summon flesh_that_hates:scp_6105 5148 -60 5143 {NoAI:1b}
+> summon flesh_that_hates:scp_6105 5146 -60 5143 {NoAI:1b}
+> summon flesh_that_hates:scp_6105 5144 -60 5143 {NoAI:1b}
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done 600
+> cdevtest count 5138 -61 5138 5151 -61 5144 minecraft:grass_block
+> cdevtest entities 5145 -60 5141 12
+sleep 2
+expect verb=count .*minecraft:oak_planks.* n=63\b
+expect verb=count .*minecraft:grass_block.* n=98\b
+expect by_type=.*flesh_that_hates:small_scp_6106=13\b
+expect by_type=.*flesh_that_hates:scp_6105=10\b
+reject flesh_that_hates:big_scp_6106=
+look RECORD: the count and entities lines; 13 small incubators (10 stacked at 5140 5140, 3 beside them)
+
+## SQ-FTH-34b | no growth: a small incubator alone for 50000 ticks stays small
+@group A
+@phase long
+@commands `forceload add 5180 5180`; `summon flesh_that_hates:small_scp_6106 5180 -60 5180 {NoAI:1b}`; `cdevtest tickwarp 25000` twice; read the entities and the grass under it
+@pass one small incubator, no Big Incubator (upstream queued a Big Incubator 48000 ticks after a growth roll when no player was within 24 blocks); grass under it
+@fails `FthCancelProceduresMixin` (SmallSCP6106OnEntityTickUpdateProcedure); the growth runs in a `queueServerWork` lambda queued from that tick, so a half-cancel leaves it
+@absent flesh_that_hates:small_scp_6106 flesh_that_hates:big_scp_6106 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> forceload add 5180 5180
+> summon flesh_that_hates:small_scp_6106 5180 -60 5180 {NoAI:1b}
+> cdevtest tickwarp 25000
+waitlog verb=tickwarp end=done 900
+> cdevtest tickwarp 25000
+waitlog verb=tickwarp end=done 900
+> cdevtest entities 5180 -60 5180 16
+> cdevtest state 5180 -61 5180
+sleep 2
+expect by_type=.*flesh_that_hates:small_scp_6106=1\b
+reject flesh_that_hates:big_scp_6106=
+expect verb=state .*minecraft:grass_block
+
+## SQ-FTH-33 | flesh mob melee death message
+@group A
+@commands `pbot spawn fth33 5220 -60 5220 minecraft:overworld survival`; `pbot vulnerable fth33 on`; `summon flesh_that_hates:scp_6108 5221 -60 5220`; wait for the death; `pbot remove fth33`
+@pass the death line uses the key `death.attack.creativeflesh.flesh_mob` (a dedicated server has no mod lang and prints the key); no "SCP" in it
+@fails `mixin/fth/FthDeathMessageMixin.java` (EntityDamageSource `m_6157_`, msgId `mob`); the Herpad never hit: the bot was not a target (NearestAttackableTargetGoal on Player, survival mode)
+@absent flesh_that_hates:scp_6108 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> forceload add 5220 5220
+> pbot spawn fth33 5220 -60 5220 minecraft:overworld survival
+sleep 3
+> pbot vulnerable fth33 on
+> summon flesh_that_hates:scp_6108 5221 -60 5220
+waitlog death\.attack\.creativeflesh\.flesh_mob 120
+> pbot remove fth33
+> kill @e[type=flesh_that_hates:scp_6108]
+reject fth33 .*SCP
+
+## SQ-FTH-38 | Flesh Humanoid models uniform on both spawn paths
+@group A
+@commands `gamerule maxEntityCramming 0`; 200 `summon flesh_that_hates:scp_6101` without NBT (finalizeSpawn path) and 200 with `{NoAI:1b}` (no finalizeSpawn: the join fallback); `cdevtest entities 5241 -60 5240 32 type=flesh_that_hates:scp_6101 nbt`
+@pass 400 Humanoids; each `Texture` humanoid1 to humanoid4 between 70 and 130 (25 % each, 3 sigma); none `invisible_texture`
+@fails `mixin/fth/FthHumanoidSpawnMixin.java` (upstream's chained coin flips: about 9, 28, 38, 25 %); `invisible_texture`: `fth/FthModels.java` join handler
+@absent flesh_that_hates:scp_6101 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> forceload add 5220 5220 5260 5260
+> gamerule maxEntityCramming 0
+pace 0.05
+repeat 200
+> summon flesh_that_hates:scp_6101 5240 -60 5240
+end
+repeat 200
+> summon flesh_that_hates:scp_6101 5242 -60 5240 {NoAI:1b}
+end
+pace 2
+sleep 3
+> cdevtest entities 5241 -60 5240 32 type=flesh_that_hates:scp_6101 nbt
+sleep 3
+count Texture:"humanoid1" >= 70
+count Texture:"humanoid1" <= 130
+count Texture:"humanoid2" >= 70
+count Texture:"humanoid2" <= 130
+count Texture:"humanoid3" >= 70
+count Texture:"humanoid3" <= 130
+count Texture:"humanoid4" >= 70
+count Texture:"humanoid4" <= 130
+reject invisible_texture
+expect by_type=.*flesh_that_hates:scp_6101=400\b
+> kill @e[type=flesh_that_hates:scp_6101]
+> gamerule maxEntityCramming 24
+look RECORD: the four counts
+
+## CQ-FTH-32 | client: names, JEI and renders
+@group client
+@commands Full pack, creative world; JEI search `@flesh that hates` (mod filter) and `flesh`; spawn one of each egg; F3+H off; let a Herpad kill the player once
+@pass JEI lists only Flesh Slice, Cooked Flesh Slice and 12 spawn eggs from Flesh That Hates (no blocks, no Flesh Detector, no Flesh Infection potions or arrows); names as plan_flesh_that_hates.md 3.1 (Flesh Pillager, Flesh Humanoid, ... Stretcher; eggs "<name> Spawn Egg"); no "SCP", "610" or "Infected" in any name, tooltip, subtitle or the chat death line "<player> was torn apart by a Herpad"; every mob renders (no missing renderer crash)
+@fails names: `assets/creativeflesh/fth/lang/en_us.json` or `FthPackResources.packLang`; a removed item in JEI: `FthAllowlist`; a crash on world load: `mixin/fth/client/FthEntityRenderersMixin.java`
+> say cqfth32
+look JEI and names as in Pass; subtitles on (Options, Music and Sounds, Show Subtitles): flesh mob sounds read "Herpad growls" style
