@@ -111,7 +111,7 @@ look Caffeinated and Phantom Bane durations equal (third field of each in the fi
 bootexpect Done \(
 bootreject NoClassDefFoundError|ClassNotFoundException|Mixin apply failed|InvalidMixinException
 shell ls mods
-look mods list: Common, Compat, Calendar, Serene Seasons, the KubeJS stack, perfBot only
+look mods list: Common, Compat, Calendar, Serene Seasons, Devtools, the KubeJS stack, perfBot only
 
 ## SQ-CIF-04b | Common + Compat + Equipment boot: no Equipment class missing in Common or Compat
 @group A (chain)

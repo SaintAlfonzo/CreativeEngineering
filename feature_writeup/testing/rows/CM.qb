@@ -416,7 +416,9 @@ reject verb=makes .*done=0
 > cdevtest makes tentacle
 expect creativedelight:shapeless/seagrass_salad
 # judge-5, 2026-11-18: cdevtest uses prints alone=N shared=N now
-count verb=uses item=\S+ alone=0 shared=0 == 6
+# r1130w2 judge: biomancy digesting and the Sol diet_log accept any food, so every tentacle shows shared=2; only a dish recipe is a fault
+count verb=uses item=\S+ alone=0 shared=\d+ == 6
+reject verb=uses id=(?!biomancy:|solraspberrypie:)
 expect verb=makes item=tentacle n=0
 look seagrass salad takes 2 minecraft:seagrass + bowl; the 4 tentacle-on-a-stick and grilled ids are covered by "makes tentacle"
 reject verb=\S+ .*done=0

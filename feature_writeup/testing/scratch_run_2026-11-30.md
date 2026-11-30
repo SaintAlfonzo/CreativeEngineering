@@ -498,13 +498,37 @@ superseded and draft rows left out; cheapest first. Runs until the owner stops i
   parenthetical; both potions are registered (doc-only).
 - 12:43 Step 5 (SQ-CBA-14, row fixed in 77f2cb96c) rerun by the resumed drive: PASS (the failed boot is the
   expected FML dependency stop); dropped from rerun.txt.
-- 13:55 Judged steps 19 to 27 (s18 to s26: CBP, CC, CC12, CCO, CDB, CDFL, CDFW, 59 rows; 2 judge agents): PASS 57,
+- 13:47 Judged steps 19 to 27 (s18 to s26: CBP, CC, CC12, CCO, CDB, CDFL, CDFW, 59 rows; 2 judge agents): PASS 57,
   BATCH-FAULT 2. BF-FIX SQ-CCO-03: no bot existed (SQ-CCO-01 spawns none), so `execute at s5pb1 run fill` ran nothing
   -> the row spawns its own bot and forceloads 0 0 first (CCO.qb); queued. SQ-CBP-07 BATCH-FAULT, not simple: the
   scratch server copies the already-migrated config/, so the `[swaps] config sections` carry-over never runs (its
   end-state checks passed); siblings SQ-CAL-09, SQ-CBJ4-02 are @superseded by the 2026-11-18 owner ruling -> main.
   Stale baselines in row text (SQ-CDB-01 49 merges / 52 recipes, SQ-CDFW-01 338 servings, SQ-CC12-01/-03 say 1.2.0)
   -> main for a doc pass.
+- 13:49 Main: the row fixer cuts SQ-CBP-07 to its end-state checks and fixes the stale texts (SQ-CBO-10, SQ-CDB-01,
+  SQ-CDFW-01, SQ-CC12-01, -03); main sends the ids to rerun. SQ-CDFW-02: `/dumpall` on a full-pack server if a later
+  step boots one anyway (copy back the server-safe dumps), otherwise at the end. CCO.qb fix committed in 1598a72c3.
+- 13:50 Row fixer batch 3 (2332d06b9, row text): SQ-CBP-07, SQ-CBO-10, SQ-CDB-01, SQ-CDFW-01, SQ-CC12-01, -03 queued;
+  SQ-CDFW-02 held until a `/dumpall`. Rerun pass w2r2 started (these 6 + SQ-CCO-03; list perf/runs/r1130w2/rerun2.txt,
+  plan rerun2.plan.json, log perf/runs/r1130pub/chain_r1130w2r2.log); wave 2 stops after step 28 and resumes after.
+- 14:17 Rerun pass w2r2 done (14:05 to 14:17), wave 2 resumed at step 29. Judged w2r2 and step 28 (s27, CDJ, 7
+  rows; judge agent): PASS 14 of 14. SQ-CBP-07 end-state diff vs configs_edited: identical except a generated
+  `levelCaps` default in `[effects]`. SQ-CCO-03 judged on the fill (25 blocks); `//set` needs a player. For the end
+  `/dumpall`: SQ-CDJ-09 read the 2026-11-19 instance dump (miners_delight 51 items vs 69 in creative_delight.md); SQ-CDJ-09
+  and -12 error baselines (r1101, r1102) are in no run doc, compared with r1120nv s10 (346 ERROR; now 379, third-party).
+- 15:05 Disk (main alert, 22 GB free, about 2 GB per half hour). `w2_clean.py` hung since 12:26: `shutil.rmtree` on the
+  step's `srv/in.fifo` blocks opening the FIFO, so nothing past the first step was deleted. Fixed (non-directories are
+  unlinked) and rerun: s00 to s26 except s01, s18, s23 (kept or open), plus s37: 22 -> 24 GB. Then by hand (list
+  perf/runs/r1130w2/cleanup_2026-11-30.txt, 1281 paths): `srv/` data except logs and crash-reports of r1130pub (written
+  back) and the judged passes r1130w2r1, r1130w2r2: 24 -> 35 GB. `qclean.py --old --need 20` found nothing to take.
+- 15:15 Judged steps 29 to 40 (s28 to s39 without s37: CDJ4, JSL, LEM, CEN, CEQ, CMG, CFR, CGE, CIF, CM, CMV, CSN,
+  DCM, 59 rows; 2 judge agents): PASS 56, INCONCLUSIVE 2, BATCH-FAULT 1. BF-FIX SQ-CM-31: biomancy digesting and
+  solraspberrypie:diet_log take any food, so each tentacle item shows `shared=2` -> `shared=\d+` plus a reject on any
+  other namespace (CM.qb, same cause as SQ-VTDA-11); queued. SQ-CEN-05 INCONCLUSIVE (chest half needs the carried
+  1.1.09 save, as on 2026-11-23) and SQ-CEQ-04 INCONCLUSIVE (`rdetail` prints no step fluid amounts) -> main. Main
+  items: SQ-DCM-02 `[absent mods] ... slpash_milk` (milk.js replaceInput uses `slpash_milk:` but the jar's mod id is
+  `splash_milk`); stale row text SQ-CEN-01 (1.1.0, mixin counts), SQ-DCM-02 @pass. Two `[fgdtest] FAIL stomach ... Weak
+  Stomach` lines from zz_fungi_probe.js sit in the s36 log (their rows run in a later step).
 
 ### 2.2 Resume note (for a successor runner)
 
