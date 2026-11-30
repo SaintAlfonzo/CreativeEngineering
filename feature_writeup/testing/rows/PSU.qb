@@ -403,6 +403,8 @@ look boards: cdevtest items drops plus s5cb Inventory = 2; the zq uses lines sho
 @jars creativecommon
 @from batches/r1102b/s5_A.qb passed
 @reviewed 2026-11-20
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/GrassSpreadSeasonMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/IWGrowthSeasonMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CalendarMixinPlugin.java#GrassSpreadSeasonMixin,IWGrowthSeasonMixin,SERENE kubejs/data/creativecalendar/kubejs/sereneseasons/cropseasontags.js kubejs/generation_scripts/worldgen/crop_seasons.json#grass
+@owns development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CalendarMixinPlugin.java
 shell grep -E 'GrassSpreadSeasonMixin|IWGrowthSeasonMixin' logs/debug.log | head -4
 shell grep -qE 'GrassSpreadSeasonMixin' logs/debug.log && grep -qE 'IWGrowthSeasonMixin' logs/debug.log
 bootreject (?i)mixin.*(GrassSpread|IWGrowthSeason).*(error|fail)
@@ -417,6 +419,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @jars creativecommon
 @from batches/r1102b/s5_A.qb passed
 @reviewed 2026-11-20
+@code kubejs/data/creativecalendar/kubejs/sereneseasons/cropseasontags.js kubejs/generation_scripts/worldgen/crop_seasons.json#grass
 # own home (r1120fix 2026-11-20): the s5home marker at spawn, captured here because rows run alone
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
 sleep 2
@@ -518,6 +521,7 @@ look the debug lines name IW ModGrassBlock, Botania BotaniaGrassBlock, Vinery Sp
 @jars creativecommon
 @from batches/r1102b/s5_A.qb passed
 @reviewed 2026-11-20
+@code kubejs/data/creativecalendar/kubejs/sereneseasons/cropseasontags.js kubejs/generation_scripts/worldgen/crop_seasons.json#grass
 # own home (r1120fix 2026-11-20): the s5home marker at spawn, captured here because rows run alone
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
 sleep 2
@@ -554,6 +558,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @jars creativecommon
 @from batches/r1102b/s5_R_A.qb
 @reviewed 2026-11-25
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/BotaniaGrassSeasonMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/GrassSeasonHook.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/CropSeasons.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java#grassOffPenalty development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CalendarMixinPlugin.java#BotaniaGrassSeasonMixin kubejs/data/creativecalendar/kubejs/sereneseasons/cropseasontags.js kubejs/generation_scripts/worldgen/crop_seasons.json#grass
+@owns development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java
 # own home (r1120fix 2026-11-20): the s5home marker at spawn, captured here because rows run alone
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
 sleep 2
@@ -804,6 +810,8 @@ reject Enum constant must be one of
 @jars creativecommon
 @from batches/r1102b/s5_R_A.qb
 @reviewed 2026-11-25
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/IWGrassSpreadSeasonMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/GrassSeasonHook.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/CropSeasons.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java#grassOffPenalty development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CalendarMixinPlugin.java#IWGrassSpreadSeasonMixin kubejs/data/creativecalendar/kubejs/sereneseasons/cropseasontags.js kubejs/generation_scripts/worldgen/crop_seasons.json#grass
+@owns development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java
 # own home (r1120fix 2026-11-20): the s5home marker at spawn, captured here because rows run alone
 > execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
 sleep 2
@@ -911,6 +919,8 @@ reject Enum constant must be one of
 @fails grass type wet/dry slots not both off, or the jungle not tropical in Serene Seasons
 @jars creativecommon
 @from batches/r1113/c1_b1.qb
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/GrassSpreadSeasonMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/GrassSeasonHook.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/CropSeasons.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java#grassOffPenalty kubejs/data/creativecalendar/kubejs/sereneseasons/cropseasontags.js kubejs/generation_scripts/worldgen/crop_seasons.json#grass
+@owns development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java
 bootexpect Done \(
 shell grep -n grassOffPenalty config/creativecalendar-common.toml
 > locate biome minecraft:jungle
@@ -1351,6 +1361,7 @@ look a 0 in one biome is not a fail by itself if the biome tag holds it (the row
 @jars creativecommon
 @from batches/r1102b/s5_A.qb passed
 @reviewed 2026-11-20
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/StructureStartMetaMonumentMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/AmGiantSquidAvoidWhalesMixin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/StructureSpawnBoxes.java
 bootreject (?i)(StructureStartMetaMonumentMixin|AmGiantSquidAvoidWhalesMixin).*(error|fail|failsoft|could not)
 shell grep -cE 'StructureStartMetaMonumentMixin|AmGiantSquidAvoidWhalesMixin' logs/debug.log; true
 > cwgspawnbox
@@ -1646,6 +1657,7 @@ look biome monsters (zombie/skeleton/creeper Pos lines) only outside the tower w
 @jars creativecommon
 @from batches/r1102b/s5_B.qb
 @reviewed 2026-11-20
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/StructureSpawnBoxes.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/ChunkGeneratorSpawnBoxesMixin.java kubejs/generation_scripts/worldgen/spawn_boxes.json kubejs/generation_scripts/worldgen/meta_structures.json#pillager_camp_ruin
 > locate structure creativeworldgen:meta/pillager_camp_ruin
 waitlog (The nearest creativeworldgen:meta/pillager_camp_ruin is at|Could not find) 1500
 capture S5CR The nearest creativeworldgen:meta/pillager_camp_ruin is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -1847,6 +1859,7 @@ look the three ship probes (S5SH, S5SI, S5SJ): box unwrecked_pillager_ships (boa
 @jars creativecommon
 @from batches/r1102b/s5_B2.qb
 @reviewed 2026-11-26
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/StructureStartMetaMonumentMixin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MetaStructure.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/StructureSpawnBoxes.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/ChunkGeneratorSpawnBoxesMixin.java kubejs/generation_scripts/worldgen/spawn_boxes.json#monument kubejs/generation_scripts/worldgen/meta_structures.json#struck_monument
 # the restart puts boot lines in the row log: KubeJS "does not have required mod" plugin WARN excluded (judge-7, r1120nv, 2026-11-21)
 # own capture (r1120fix 2026-11-20; was s5_B.qb's SQ-PSM-06a before a separate boot): locate, no tp, then restart
 > locate structure creativeworldgen:meta/struck_monument
@@ -1886,6 +1899,7 @@ look prismarine brick count well above 0 = interior rooms present (compare with 
 @from batches/r1102b/s5_B2.qb
 @reviewed 2026-11-20
 @absent minecraft:monument (structure id: in kubejs/exported/worldgen/structuregen.json, not the registry dump)
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/StructureSpawnBoxes.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/ChunkGeneratorSpawnBoxesMixin.java kubejs/generation_scripts/worldgen/spawn_boxes.json#monument
 # own capture (r1120fix 2026-11-20; was captured in s5_B.qb)
 > locate structure minecraft:monument
 waitlog (The nearest minecraft:monument is at|Could not find a structure of type "?minecraft:monument) 900

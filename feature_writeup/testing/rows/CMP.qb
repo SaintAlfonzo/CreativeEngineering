@@ -22,6 +22,8 @@
 @fails Jar missing, a gate id wrong in `CompatMixinPlugin`, or Creative Common still listing a moved mixin (applied twice)
 @from batches/r1101/cs2_boot2.qb
 @reviewed 2026-11-25
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCommon/src/main/resources/creativecommon.mixins.json tools/scratch_query/cmp_mixin_check.py
+@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCommon/src/main/resources/creativecommon.mixins.json
 bootexpect \[creativecompat\] loaded \(config/
 bootreject creativecompat\.mixins\.json.*(Error|error|failed)
 # r1123cx (2026-11-23): the pathfinding mixins (SnowPathMixin, LeafPilePathMixin) apply when the first mob paths, about 1 s after Done; a mob and a wait first
@@ -50,6 +52,7 @@ look Compat file rainOutTicks = 200; CE file lost the six sections (restart half
 @fails Startup tree not in the jar, or the ItemPhysic class names in `item_physics.js` wrong
 @from batches/r1101/cs2_boot2.qb
 @reviewed 2026-11-26
+@code development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/item_physics.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic/ItemPhysicSplit.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic/ItemBurnTransform.java kubejs/data/creativecompat/kubejs/_compat_core.js
 shell grep -E "startup script packs in order|jar-startup\] creativecompat|item_physics\.js#[0-9]+: \[item_physics\]" logs/kubejs/startup.log | cut -c1-220 | head -12
 kjsreject global\.itemPhysics missing|ItemPhysicSplit not on classpath
 look pack creativecompat loads; [item_physics] summary line as before
@@ -74,6 +77,7 @@ look rules listed
 @fails `BurnBursts` handler not registered by the shrapnel side
 @from batches/r1101/cs2_boot2.qb
 @reviewed 2026-11-25
+@code development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/item_physics.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic/ItemBurnTransform.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic/BurnBlastDamage.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic/ItemPhysicSplit.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/BurnBursts.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/shrapnel development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java#BurnBursts kubejs/data/creativecompat/kubejs/tags/item_physics_tags.js#fireproof,explosive
 # self-contained since r1118 (judge-5, 2026-11-18): the {H} home marker came from a lost setup row; fixed superflat spot
 > forceload add 200 200 232 232
 > execute unless entity @e[type=minecraft:marker,tag=cmphome] run summon minecraft:marker 200 -60 200 {Tags:["cmphome"]}
@@ -107,6 +111,7 @@ look the blast itself is not visible on a console; the TNT item is consumed and 
 @from batches/r1101/cs2_boot2.qb
 @absent creativeengineering:weathered_cardboard_box (registered by Engineering since 2026-11-24, after the last /dumpall)
 @reviewed 2026-11-26
+@code development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/items/decor_blocks.js development/creativeCompat/src/main/resources/data/creativecompat/loot_tables/misc/monster_box_reward.json kubejs/data/creativecompat/tags/items/physics kubejs/data/creativecompat/kubejs/tags/blocktags.js#weathered_cardboard_box
 # self-contained since r1118 (judge-5, 2026-11-18; ids creativecompat: since the 2026-11-09 move): the {H} home marker came from a lost setup row; fixed superflat spot
 > forceload add 200 200 232 232
 > execute unless entity @e[type=minecraft:marker,tag=cmphome] run summon minecraft:marker 200 -60 200 {Tags:["cmphome"]}
@@ -199,6 +204,8 @@ expect Changed the block
 @pass `CorpseDecayMixin` applies (no mixin error); the file has `[corpses]` with `skeletonTime = 168000`, `emptySkeletonTime = 600`, `emptyDespawnTime = 6000`, the four Nether times and both dimension lists
 @fails a target name in `CorpseDecayMixin` (m_8119_, m_7380_, m_7378_, m_8097_, m_5446_) no longer matches the Corpse jar
 @reviewed 2026-11-25
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseDecay.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseState.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseDecayMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Corpses,corpses,SkeletonTime,skeletonTime,emptyDespawnTime,WitherTime,netherDimensions,noDecayDimensions
+@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 bootreject CorpseDecayMixin.*(Error|error|failed)
 shell grep -nE "^\s*\[corpses\]|skeletonTime|emptyDespawnTime|netherWitherTime|noDecayDimensions" config/creativecompat-common.toml
 look the [corpses] section with the default values
@@ -211,6 +218,8 @@ look the [corpses] section with the default values
 @fails c11a stays 0: the decay check does not run (tick redirect or config gate); c11b turns skeleton at once: DeathTime defaulted to 0
 @reviewed 2026-11-25
 @absent creativecompat:corpse (an NBT compound key on the corpse entity, not a registry id)
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseDecay.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseState.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseDecayMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Corpses,corpses,skeletonTime
+@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 # r1120fix (2026-11-20): a negative DeathTime is the mixin's "unset" sentinel (CorpseDecayMixin: deathTime < 0 -> now - age),
 # so the r1120nv fixture read as just died. Now: skeletonTime 200 ticks (restart), the clock moved past 300 ticks, and a
 # positive DeathTime 1 (game tick 1); the default is put back at the end of the row
@@ -242,6 +251,8 @@ reject (Unknown or incomplete command|Incorrect argument for command|No entity w
 @pass Stage 0b at 10 s, 1b at 35 s; still there at 4 min 50 s; gone at 5 min 10 s (no item drops: it was empty)
 @fails gone after 30 s: the Corpse mod's own despawn still runs (redirect of m_146870_ in tick); never gone: emptiedAt never set
 @reviewed 2026-11-25
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseDecay.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseState.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseDecayMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Corpses,corpses,SkeletonTime,emptyDespawnTime,followContents
+@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 > forceload add 0 0
 sleep 3
 > summon corpse:corpse 6 -60 2 {Tags:["c12"],Death:{PlayerName:"Test"}}
@@ -266,6 +277,8 @@ expect Test failed
 @fails c13b 1b: the Nether list does not match the dimension id; c13c 1b: the End is not in `noDecayDimensions`
 @reviewed 2026-11-25
 @absent creativecompat:corpse (an NBT compound key on the corpse entity, not a registry id)
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseDecay.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseState.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseDecayMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Corpses,corpses,SkeletonTime,WitherTime,netherDimensions,noDecayDimensions
+@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 # r1120fix (2026-11-20): a negative DeathTime is the mixin's "unset" sentinel (CorpseDecayMixin: deathTime < 0 -> now - age),
 # so the r1120nv fixture read as just died. Now: Nether skeleton at 200 ticks, wither 200 ticks later (stand in for 1 + 1 days;
 # restart), the clock moved 600 ticks, positive DeathTimes; the defaults (24000 / 24000) are put back at the end of the row
@@ -304,6 +317,8 @@ reject (Unknown or incomplete command|Incorrect argument for command|No entity w
 @fails c16a still near the top: the `@ModifyArg` on `m_20334_` in `CorpseEntity.m_8119_` did not apply (look for a mixin warning); c16b sank too: the skeleton check is missing
 @absent creativecompat:corpse (an NBT compound key on the corpse entity, not a registry id)
 @reviewed 2026-11-25
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseDecay.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseState.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseDecayMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Corpses,corpses,skeletonsSink,sinkSpeed
+@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 > forceload add 16 16
 > fill 20 -59 20 22 -50 22 minecraft:water
 > fill 26 -59 20 28 -50 22 minecraft:water
@@ -471,6 +486,8 @@ look the player line in the row log: botania:dodge_ring sits in the Curios ring 
 @fails Stage 1b: section stacks were left out of the empty check (only the Additional Items checks may skip them); a mixin error naming `lambda$openCorpseGUI$1`, `m_38946_`, `transferItems`, `m_7648_` or `executeServerSide`: the Corpse jar changed
 @absent creativecompat:corpse creativecompat:curio (NBT keys on the corpse and on stacks, not registry ids)
 @reviewed 2026-11-25
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseDecay.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseState.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseDecayMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseSections.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseCurios.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/LooseAdditionalItems.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseInventoryContainerMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseContainerBaseMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseAdditionalContainerMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseGuisMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseTransferMessageMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Corpses,corpses,sectionedScreen,curioCap,SkeletonTime,emptyDespawnTime
+@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 bootreject Corpse(InventoryContainer|ContainerBase|AdditionalContainer|Guis|TransferMessage)Mixin.*(Error|error|failed)
 shell grep -nE "sectionedScreen|curioCap" config/creativecompat-common.toml
 look sectionedScreen = true and curioCap = 24
@@ -957,6 +974,8 @@ look (with the CQ-CMP-18 shots) skeleton_dressed: the skeleton wears the gold he
 @fails a range string wrong for the installed version (the mod's mixins go missing); the config spec missing `[mixins]`
 @boot 1
 @reviewed 2026-11-25
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SupplementariesBreezyCompatMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Mixins,MixinSwitches,mixins
+@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 bootexpect \[creativecompat\] loaded \(config/
 bootreject \[creativecompat\].*(outside the tested range|is not \[)
 # 2026-11-24 (r1124gate BATCH-FAULT): 36 keys since the four wave 2 melting switches (MeltingBlockState, BiomeMelt, VanillaLightMelt, EndFire)
@@ -1002,6 +1021,8 @@ look the hand-over line once (logged at mod construction); both layers landed at
 @fails a moved script read a name from Compat's script scope; the build no longer copies the recipe tree
 @boot 1
 @reviewed 2026-11-25
+@code kubejs/server_scripts/other/misc_mods.js kubejs/server_scripts/other/feature_ports.js kubejs/server_scripts/other/dead_recipe_removal.js kubejs/server_scripts/economy/coin.js kubejs/data/creativecompat/recipes/botanypots kubejs/data/creativecompat/tags/items/botany_pots development/creativeCompat/build.gradle#scriptTrees,recipes,tags
+@owns development/creativeCompat/build.gradle
 kjsreject Error occurred while handling event
 shell grep -cE "misc mods starting|feature ports \(tier 1\) starting|dead recipe removal starting|Coin starting" logs/kubejs/server.log; true
 # r1123cx (2026-11-23): the typed 41 came from the PR-CP-10 audit; gen_botany_crops.py now writes 39, so the jar is compared with the pack folder
@@ -1101,6 +1122,8 @@ look (with the CQ-CMP-18 shots; owner review 2026-11-28: the skeleton shots now 
 @fails no carry-over line: `JeiPageKeys.carryOver` not called before `registerConfig` in `CreativeCompat`, or the file has no `[jei]` table; old keys still there: Forge read the file before the carry-over
 @reviewed 2026-11-25
 @boot 1
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/JeiPageKeys.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java#JeiPageKeys,registerConfig development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#pagesOff,JeiPageKeys,JEI
+@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java
 # 2026-11-24 (r1124gate BATCH-FAULT): a bootexpect reads the boot after the restart; the first boot's line is checked in its kept log
 shell grep -nE "pagesOff|seasoningCategory|canCategories|potionBucketCategory|tippedArrowCategory" config/creativecompat-common.toml
 restart
@@ -1230,6 +1253,8 @@ look the parts (Jump Boost and the mid-air jump line) listed under "When Applied
 @fails raw lang key on the corpse: Compat's lang lacks `entity.creativecompat.ancient_corpse`; WTHIT reads "Corpse": `CorpseNameMixin` (getName) not applied (creative-compat-publish #22); cookies refused: `JarMixing.addFamilyNamespace` not called; barrier icon: `WorldTab.addTool` not called
 @reviewed 2026-11-24
 @absent creativecompat:corpse (an NBT compound key on the corpse entity, not a registry id)
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseNameMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseState.java development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json#entity.creativecompat.ancient development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/JarMixing.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/world/WorldTab.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/world/WorldInteractionJEI.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CompatRegistrations.java kubejs/data/creativedelight/kubejs/creativedelight/jar_tags.js#cookie,jar_family development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java#WorldTab,JarMixing development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java#CompatRegistrations
+@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java
 # drafted r1124gate (2026-11-24): single-player client (the cdevtest name is resolved by the integrated server's
 # language; on a dedicated server it is the raw key either way). Jar family: creativedelight:jar_family/cookies
 > fill -2 100 0 6 100 6 minecraft:stone
@@ -1433,6 +1458,8 @@ look item_can_sneak: the mod's own filter screen (one item filter slot, whitelis
 @pass server reaches `Done (`; no mixin error for TrashCansItemCanUseMixin; no ClassNotFound for `com.supermartijn642`
 @fails crash at mixin time: the gate entry `TrashCansItemCanUseMixin` -> `trashcans` missing in `CompatMixinPlugin.NEEDS_MOD`; NoClassDefFoundError: a Compat class other than the mixin names TrashCanScreen at load
 @reviewed 2026-11-25
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/TrashCanScreen.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/TrashCansItemCanUseMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java#TrashCan,trashcans development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java#TrashCan
+@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java
 # drafted r1124gate (2026-11-24): own section and boot so the other section 6 rows keep the jar
 bootexpect Done \(
 bootreject (TrashCansItemCanUseMixin.*(Error|error|failed)|NoClassDefFoundError: com/supermartijn642)
@@ -1463,6 +1490,8 @@ look first shell line 0 (no Trash Cans jar), second 0 (no mixin or Trash Cans cl
 @fails ClassCastException from a pass-through cast (a duck cast missed in surface/); the key not read (plugin reads before the file exists only on a first start); the snow fell: Snow! Real Magic in the set (the nosrm mod set did not drop it; with it loaded its snowGravity falls snow, SQ-CMP-38)
 @boot 1
 @reviewed 2026-11-25
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Mixins,MixinSwitches,mixins development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SnowLayerFallMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassThrough.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassChunkHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassCounts.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassState.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/InsideBlocksMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LevelChunkPassMixin.java
+@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java
 # r1124gate (2026-11-24): FAIL on the full pack: Snow! Real Magic fell the layer; owner ruling 2026-11-24 moves the row to a set without it
 bootexpect mixins switched off in \[mixins\]
 shell ls mods | grep -ci "^snowrealmagic"; true
@@ -1494,6 +1523,8 @@ look no cast errors; snow layer stayed; first shell line 0 (no Snow! Real Magic 
 @pass `[botany_pots] growthTicks scaled on` and `[botany_pots] 3 soils set` once each (Immersive Weathering in the pack), `flowers done` once; no script error; `creativecompat:shapeless/grown_allium` and `creativecompat:botany_soil/fertile_soil` present; no recipe makes `floralench:large_pot`; `minecraft:flowers` holds no `wild_` item, no flower crown and no leaf pile; the jar has no `data/creativecompat/kubejs/other/` and no `tags/flower_tags.js`
 @fails a log line twice: the old jar is still in mods/ next to the pack scripts; a log line missing: a moved script read a name from Compat's script scope; wild plants in the flower tag: flower_tags.js did not run from the pack folder
 @boot 1
+@code kubejs/server_scripts/other/botany_pots.js kubejs/server_scripts/other/flowers.js kubejs/server_scripts/tags/flower_tags.js development/creativeCompat/build.gradle#scriptTrees,kubejs
+@owns development/creativeCompat/build.gradle
 kjsreject Error occurred while handling event
 shell grep -cE "\[botany_pots\] growthTicks scaled on|\[botany_pots\] [0-9]+ soils set|flowers done" logs/kubejs/server.log; true
 > cdevtest rdetail creativecompat:shapeless/grown_allium
@@ -1516,6 +1547,8 @@ look 3 script lines (one each); the jar line prints 0
 @fails a nested or anonymous class back in a mixin (agent note mixin-package-helpers); `NetherFogColour` or `[nether_fog]` present: an old Compat jar, or the pack config still carries the section; portal fog section missing: the portal fog config was removed with it
 @reviewed 2026-11-28
 @boot 1
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/LooseAdditionalItems.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#ImmersivePortals,immersive_portals,Fog,fog,nether_fog,NetherFog
+@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 # 2026-11-28 (creative-compat-publish #26, ruling N1): the fog switch is removed, so the row checks it is gone
 shell unzip -Z1 mods/creativecompat-1.0.0.jar | grep -c 'mixin/.*\$'; unzip -Z1 mods/creativecompat-1.0.0.jar | grep -c "corpse/LooseAdditionalItems.class"; unzip -Z1 mods/creativecompat-1.0.0.jar | grep -c "NetherFogColour"; true
 shell grep -c '^\[nether_fog\]' config/creativecompat-common.toml; grep -c '\[immersive_portals\.fog\.nether\]' config/creativecompat-common.toml; true

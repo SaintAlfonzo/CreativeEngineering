@@ -66,6 +66,8 @@ look the ls count above is 0 (Create, IE, Fruits Delight, Immersive Portals, Hea
 @fails defaults still carrying the pack's lists in `CommonConfig`
 @reviewed 2026-11-16
 @modset cpp_chain compat
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java#"overrides","removed",gravityLimitDimensions,"enabled","disabled"
+@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
 shell grep -nE "^\s*(overrides|removed|gravityLimitDimensions|enabled|disabled) =" config/creativecommon-common.toml | cut -c1-120
 shell grep -qE "^\s*overrides = \[\]" config/creativecommon-common.toml && grep -qE "^\s*removed = \[\]" config/creativecommon-common.toml && echo "empty lists"
 shell grep -A8 "^\[advancements\]" config/creativecommon-common.toml | grep -qE "^\s*enabled = true" && echo "advancements enabled = true"

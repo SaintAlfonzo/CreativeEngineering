@@ -473,6 +473,8 @@ look no warning about EffectFleetFooted anywhere in latest.log; the mixin is lis
 @fails `default_ladder.json`, `LadderLoader` V14, `RpConfig` client defaults; Adjustment meal hover: `client/DietLogPages` `entry` (the window's own entry, not a fresh FoodInstance)
 @reviewed 2026-11-24
 @modset rps only +"creativecommon-*" +"creativedevtools-*" +"kubejs-forge-*" +"rhino-forge-*" +"architectury-*"
+@code development/solRaspberryPie/src development/solRaspberryPie/build.gradle
+@owns development/solRaspberryPie/src/main/resources/META-INF/mods.toml development/solRaspberryPie/build.gradle development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/RpMixinPlugin.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/RpConfig.java
 # steps written r1124gate 2026-11-24 (runner-4): pair run; diversity raised with `solrp diversity set` (no vanilla diet
 # reaches 30 within Apple Pie's 32-meal window), a picker shot after each of the 10 unlocks (5, 8.8, 12.8, 17.1, 21.5,
 # 26.3, 31.4, 36.9, 43, 50); the Choose button is the lowest empty slot's
@@ -775,6 +777,7 @@ look the crafting checks are in CQ-RPS-12 (a client is needed to craft without K
 @commands Pack server. `/cdevtest tag item solraspberrypie:diet_log_excluded` (RPS-13)
 @pass the tag lists `minecraft:carrot`, `minecraft:potion`, `minecraft:rotten_flesh`, `minecraft:spider_eye`, `minecraft:poisonous_potato`, `minecraft:pufferfish`, `solapplepie:lunchbox`, `creativedelight:cat_food` and `create_central_kitchen:incomplete_hamburger`; no KubeJS error from `diet_log.js`
 @fails `kubejs/data/creativedelight/kubejs/solapplepie/diet_log.js` (keys in `item_dict.js`, tags `#creativedelight:food_type/hazard`, `/drink`); the jar tag `data/solraspberrypie/tags/items/diet_log_excluded.json`
+@code kubejs/data/creativedelight/kubejs/solapplepie/diet_log.js kubejs/data/creativedelight/kubejs/solapplepie/no_diet.js kubejs/data/creativedelight/kubejs/creativedelight/food_type_tags.js kubejs/data/creativedelight/kubejs/minecraft/food_types.js#hazard,drink,pufferfish,rotten_flesh,spider_eye,poisonous_potato development/solRaspberryPie/src/main/resources/data/solraspberrypie/tags/items
 > cdevtest tag item solraspberrypie:diet_log_excluded
 expect verb=tag kind=item tag=solraspberrypie:diet_log_excluded .*ids=\S*minecraft:rotten_flesh
 expect verb=tag kind=item tag=solraspberrypie:diet_log_excluded .*ids=\S*minecraft:pufferfish
@@ -1110,6 +1113,7 @@ look nothing eaten, so every food is uneaten: hardest pages start with the encha
 @pass client log: one `Diversity table from the server: 1 values, 0 family members; 0 ids unknown to this client`; bread's tooltip diversity value is 7.25 (the server's), not Apple Pie's own; book + rotten flesh, cooked cod and golden carrot each give a Diet Log; book + carrot stays the Food Dictionary's recipe and book + potion gives the Liquid Diet Log; the Liquid Diet Log lists the drinks newest first, still after the food (the state sync without a drink list keeps the client's list) and with the third drink on top
 @fails `net/S2CDiversity.java`, `logic/Diversity.java` (`load` must not read the client's jars without an integrated server; `applyRemote`), `ServerEvents.datapackSync`; `recipe/EdibleIngredient.java`; `S2CState.hasDrinks` and `ClientState.setState` (drink list kept)
 @reviewed 2026-11-24
+@code development/solRaspberryPie/src
 # steps written r1124gate 2026-11-24 (runner-4): pair run; the server copy of the Raspberry Pie jar carries rps12.json
 # (section @@prep, by hand for a pair run: `qrun.py prep`), the client the plain jar
 cli:bootexpect Diversity table from the server: 1 values, 0 family members; 0 ids unknown to this client

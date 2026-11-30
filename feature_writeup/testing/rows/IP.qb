@@ -100,6 +100,8 @@ look audit header "dump yes", unclassified below 650, minecraft:netherite_scrap 
 @commands `/dumptags item`; on the host count `creativecompat:physics/family/*`, `physics/floats`, `physics/skims`, `physics/lavaproof`, `physics/lava_sinks` in `kubejs/exported/tags/item_tags.json`
 @pass 24 family tags present (wood and metal over 4,000 each); `physics/skims` over 1,500; `physics/floats` over 7,000; `physics/lava_sinks` over 2,000; no `item_physics_tags` error in latest.log
 @fails empty families: the jar lacks `data/creativecompat/tags/items/physics/family/` (build.gradle scriptTrees) or a tag JSON is malformed (grep `Couldn't load tag`)
+@code kubejs/data/creativecompat/kubejs/tags/item_physics_tags.js kubejs/data/creativecompat/tags/items/physics development/creativeCompat/build.gradle#scriptTrees,tags
+@owns development/creativeCompat/build.gradle
 > dumptags item
 waitlog \[dumptags\] wrote 120
 shell python3 -c "import json; t=json.load(open('kubejs/exported/tags/item_tags.json')); f=sorted(k for k in t if k.startswith('creativecompat:physics/family/')); print(len(f),'families'); [print(k, len(t[k])) for k in f]; [print(k, len(t.get('creativecompat:physics/'+k,[]))) for k in ('floats','skims','fireproof','lavaproof','lava_sinks','sinks')]; exit(0 if len(f)==24 and len(t.get('creativecompat:physics/skims',[]))>1500 else 1)"
@@ -112,6 +114,8 @@ look per-family counts near item_physics.md 9.7 (dump of 2026-11-19); a mod adde
 @commands build the water basin; summon `oak_leaves`, `oak_planks`, `cobblestone`, `string` items 3 blocks above the water; read each Pos after 5 s and 10 s
 @pass leaves and string rest at about -54.16 (surface -54.11, the source block's fluid height 8/9, less 0.05), planks at about -54.26, cobblestone on the floor (-63); the 5 s and 10 s heights equal (no bob)
 @fails no change from ItemPhysic's dive and bob: `ItemPhysicServerMixin` HEAD inject missing (grep the mixin apply line), `[item_physics] surfaceFloat` off, or the item is not in `physics/skims` (SQ-IP-17)
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic/ItemSurfaceFloat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/itemphysic/ItemPhysicSplit.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/ItemPhysicServerMixin.java development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/item_physics.js kubejs/data/creativecompat/kubejs/tags/item_physics_tags.js kubejs/data/creativecompat/tags/items/physics config/itemphysic.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#ItemPhysics,item_physics,ITEM_PHYSICS,surfaceFloat,damping,Motion,skim,float,maxPush,drag,spring,depth
+@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 > forceload add 288 288 352 320
 > fill 300 -64 300 306 -55 306 minecraft:glass
 > fill 301 -63 301 305 -55 305 minecraft:water

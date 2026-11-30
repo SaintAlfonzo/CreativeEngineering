@@ -131,6 +131,7 @@ look the grep prints both lines; any spyglass or bell tip seen in the bar matche
 @commands full pack client: F3+T; grep latest.log for `Loading tips:`; then a client with Creative Common and no pack folder tips (no `kubejs/assets/creativetips`): F3+T, same grep
 @pass full pack: `Loading tips: 213 tips from 3 files (210 replaced, 319 removed, 0 id clashes, 0 unmatched ids)`; Common alone: `396 tips from 2 files (0 replaced, 136 removed, 0 id clashes, 0 unmatched ids)`; no Mace, Trial Chamber or Breeze tip in either
 @fails `version_filter.json` missing from the jar (`resourcepacks/loading_tips/`), or a Creative Tips `remove` id that the filter already dropped (logged as unmatched)
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/loadingtips development/creativeCommon/src/main/resources/resourcepacks/loading_tips kubejs/assets/creativetips/loading_tips
 # the Common-alone half: Creative Tips' file moved aside in GAME (a copy of the instance's kubejs/), so the reload sees
 # only the jar's two files; put back at the end. If KubeJS does not rescan its assets folder on F3+T, the 396 wait fails.
 key F3+t

@@ -20,6 +20,8 @@
 @pass One `[farmers-donor] N files from Farmer's Structures 1.0.6 {...}` line; no `Could not translate`; the counts list `blocks mapped minecraft:pink_petals`, no `blocks to air` for a block you expect to exist (rope fence, gleaming salad, hanging canvas sign, basket)
 @fails Depends on: donor jar
 @reviewed 2026-11-26
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/donor development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java#FarmersDonor,donor
+@owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java
 bootexpect \[farmers-donor\] [0-9]+ files from Farmer's Structures 1\.0\.6
 bootreject Could not translate
 bootexpect blocks mapped minecraft:pink_petals=[0-9]+
@@ -167,6 +169,7 @@ expect The nearest farmers_structures:squids is at
 @fails
 @from batches/r1102b/s3_A.qb passed
 @reviewed 2026-11-20
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/donor kubejs/generation_scripts/worldgen/structure_groups.json#farmers_structures,remote development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/WorldgenConfig.java
 # r1120fix (2026-11-20): the group set moved to the Worldgen namespace (creativeworldgen:group/remote, structuregen.json)
 > dumpstructuregen
 waitlog structuregen\.json 300
@@ -203,6 +206,8 @@ reject \[cdevtest\] verb=\S+ .*error=
 @from batches/r1102b/s3_A2.qb
 @boot 2
 @absent farmers_structures:cooks (structure id: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/donor development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java#FarmersDonor,donor
+@owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java
 # r1120fix (2026-11-20): boot 2 of the step on a fresh world, section @@prep makes srv/farmers_upstream an empty folder
 # (the step booted with the donor in place); the forceload now covers the place spot (it was 96 96 127 127)
 bootexpect Done \(

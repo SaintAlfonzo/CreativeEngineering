@@ -113,6 +113,7 @@ look the shell line: cashier in dump True, NEA hits 0; whether cashiers offer en
 @fails Depends on: `structures/metas #11`
 @jars creativecommon
 @from batches/r1101/w2_worldgen.qb
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MetaStructure.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MetaSlots.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MeteoriteHeights.java kubejs/generation_scripts/worldgen/meta_structures.json#meteorite
 > locate structure creativeworldgen:meta/meteorite_desert_pyramid
 waitlog nearest creativeworldgen:meta/meteorite_desert_pyramid is at|type "?creativeworldgen:meta/meteorite_desert_pyramid|creativeworldgen:meta/meteorite_desert_pyramid.*timed out 330
 > execute positioned 6000 70 -6000 run locate structure creativeworldgen:meta/meteorite_desert_pyramid
@@ -151,6 +152,7 @@ look every biome false negative has a diagnosis string (regenerated point, biome
 @jars creativecommon
 @from batches/r1101/w2_worldgen.qb
 @absent philipsruins:ancient_crypt (structure id: data/philipsruins/worldgen/structure/ancient_crypt.json in PhilipsRuins1.19.2-10.8.jar; the registry dumps list no structures)
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/TerrainAdaptation.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/StructureTerrainAdaptationMixin.java kubejs/data/creativeworldgen/kubejs/worldgen/terrain_adaptation.js
 bootexpect \[terrain-adaptation\] world load
 bootreject ancient_crypt.*ignored
 > locate structure philipsruins:ancient_crypt

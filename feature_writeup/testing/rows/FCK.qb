@@ -571,6 +571,7 @@ look the count box is the top layer only (y -59): n=0 means no top halves left; 
 @fails `misc_mods.js` not in the Compat jar; Supplementaries' `doormat` flag off
 @jars creativecompat
 @draft no batch holds this row yet
+@code kubejs/server_scripts/other/misc_mods.js#doormat development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js#doormat development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js#shaped(
 > cdevtest makes supplementaries:doormat
 > cdevtest rdetail doormat_from_straw
 waitlog verb=rdetail text=doormat_from_straw 30
@@ -925,6 +926,7 @@ look the shell line lists only half=lower phases
 @fails 1200 / 1.25: NCH `scaleRecipeInt` / `setRecipeNumber` without `r.changed = true`, or botany_pots.js did not run (`grep "\[botany_pots\]" logs/kubejs/server.log`)
 @jars creativecommon creativecompat creativedevtools
 @from plan_bugfix_r1118.md B3
+@code kubejs/server_scripts/other/botany_pots.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js#scaleRecipeInt,setRecipeNumber
 > cdevtest rdetail botanypots:minecraft/crop/wheat
 expect id=botanypots:minecraft/crop/wheat part=numbers value=\S*getGrowthTicks=9600\b
 > cdevtest rdetail botanypots:farmersdelight/soil/rich_soil
@@ -943,6 +945,7 @@ look the numbers lines; record the Fertile Soil soil id
 @jars creativecommon creativecompat creativedevtools
 @from plan_owner_rows_1120.md G5 (farming/crops #36, R11)
 @reviewed 2026-11-22
+@code kubejs/server_scripts/other/botany_pots.js kubejs/data/creativecompat/recipes/botanypots/crop kubejs/data/creativecompat/tags/items/botany_pots kubejs/generation_scripts/recipes/botany_pot_crops.csv tools/gen_botany_crops.py development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js#scaleRecipeInt
 > cdevtest recipes creativecompat:botanypots/crop/
 expect verb=recipes text=creativecompat:botanypots/crop/ n=39\b
 > cdevtest rdetail creativecompat:botanypots/crop/broccoli_seeds
@@ -986,6 +989,7 @@ look no line says the mixin failed to apply; record the pot NBT keys for the gro
 @jars creativecommon creativecompat creativedevtools
 @from plan_owner_rows_1120.md R20 (crops #59)
 @reviewed 2026-11-28
+@code kubejs/server_scripts/other/botany_pots.js kubejs/data/creativecompat/recipes/botanypots/crop kubejs/generation_scripts/recipes/botany_pot_crops.csv tools/gen_botany_crops.py
 > cdevtest recipes botanypots:minecraft/crop/glow_berry_bush
 > cdevtest recipes botanypots:minecraft/crop/hanging_roots
 > cdevtest recipes botanypots:minecraft/crop/vines

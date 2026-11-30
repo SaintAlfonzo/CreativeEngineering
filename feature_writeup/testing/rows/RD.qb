@@ -1979,6 +1979,7 @@ reject (?i)\[wthit-silk-touch\].*error
 @fails the named file
 @jars creativecommon
 @reviewed 2026-11-16
+@code development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/potions.js development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potion_area.js kubejs/startup_scripts/changes/pnc_tooltips.js kubejs/data/creativeengineering/kubejs/wood/bark.js kubejs/server_scripts/other/misc_mods.js kubejs/server_scripts/cooking/cooking.js kubejs/data/creativebrewing/kubejs/creativebrewing/potion_bottling.js kubejs/data/creativebrewing/kubejs/creativebrewing/tipped_arrows.js kubejs/startup_scripts/removed/removed_items.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js#log_driftwood,bedroll development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/fluid_dict.js#orange_jam
 bootexpect Done \(
 bootreject Error occurred while handling event.*(potions|potion_area|pnc_tooltips|bark|misc_mods|cooking|potion_bottling|tipped_arrows)\.js
 kjsreject \[NCH\].*(log_driftwood|orange_jam|bedroll)
@@ -1991,6 +1992,7 @@ look the [jeiRemove] Registered count is 22 above the previous run's
 @fails `potions.js` section 2: MoreJS event timing (fires in client / dedicated setup)
 @jars creativecommon
 @from batches/r1102b/s1_A.qb
+@code development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js kubejs/data/creativebrewing/kubejs/creativebrewing/potion_bottling.js kubejs/data/creativebrewing/kubejs/creativebrewing/tipped_arrows.js
 bootexpect \[CE potions\] added \d+ item-agnostic potion mixes
 bootexpect potion bottling done \(\d+ recipes\)
 bootexpect tipped arrow tipping done
@@ -2041,6 +2043,7 @@ reject verb=recipes id=quarkengineering:sawmill/\S*_stairs
 @fails `potion_area.js` NBT test (`getOrCreateTag().contains`)
 @jars creativecommon
 @from batches/r1102b/s1_A.qb
+@code development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potion_area.js development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/potion/PotionBucketDispenser.java
 # BF-FIX r1124gate: own home capture (the H capture rows are not in this run selection)
 > execute unless entity @e[type=minecraft:marker,tag=s1home] run summon minecraft:marker ~ ~ ~ {Tags:["s1home"]}
 sleep 2
@@ -2063,6 +2066,7 @@ expect (?i)has the following entity data: .*(swiftness|minecraft:speed|Id: 1b)
 @jars creativecommon
 @from batches/r1102b/s1_A.qb
 @reviewed 2026-11-16
+@code development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js
 > cdevtest potion minecraft:awkward buzzier_bees:four_leaf_clover,buzzier_bees:silverfish_bottle
 > cdevtest potion minecraft:luck minecraft:redstone,minecraft:glowstone_dust,minecraft:fermented_spider_eye
 > cdevtest potion buzzier_bees:unluck minecraft:redstone,minecraft:glowstone_dust,minecraft:fermented_spider_eye
@@ -2084,6 +2088,7 @@ look the potion ids on the six output lines (luck / unluck and their long_ / str
 @fails `config/upgrade_aquatic-common.toml`
 @jars creativecommon
 @from batches/r1102b/s1_A.qb passed
+@code config/upgrade_aquatic-common.toml#bedrolls
 > ztrades leatherworker 1 15
 > ztrades leatherworker 2 15
 > ztrades leatherworker 3 15
@@ -2365,6 +2370,7 @@ reject Unknown item
 @jars creativecommon
 @from batches/r1102b/s1_A.qb passed
 @reviewed 2026-11-16
+@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/baking_ingredients.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js#dough_block
 bootreject (?i)(gingerdough|cookie_dough|sweet_potato_dough|oat_dough|cucumber_dough|sourdough)_block.*(error|missing|unknown)
 shell grep -iE "baking_ingredients\.js.*(error|exception)" logs/kubejs/startup.log | head -3; echo "startup errors naming baking_ingredients: $(grep -ciE 'baking_ingredients\.js.*(error|exception)' logs/kubejs/startup.log)"
 # id fix: creativeengineering: -> creativedelight: (ids follow the owning jar since 2026-11-09)
@@ -2381,6 +2387,7 @@ reject verb=item done=0
 @fails `cooking.js` dough block loop, item_dict keys
 @jars creativecommon
 @reviewed 2026-11-16
+@code kubejs/data/creativedelight/kubejs/creativedelight/recipes.js#dough development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js#dough_block development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js#shapeless(
 > cdevtest makes creativedelight:gingerdough_block
 > cdevtest makes creativedelight:cookie_dough_block
 > cdevtest makes creativedelight:sweet_potato_dough_block
@@ -2406,6 +2413,7 @@ look each uses list has the block -> 9 shapeless recipe (serializer=minecraft:cr
 @jars creativecommon
 @from batches/r1102b/s1_A.qb passed
 @reviewed 2026-11-16
+@code kubejs/data/creativedelight/kubejs/creativedelight/kitchen_tags.js#dough kubejs/data/creativecompat/kubejs/tags/blocktags.js#dough_block
 # id fix: creativeengineering: -> creativedelight: (ids follow the owning jar since 2026-11-09)
 > cdevtest tagsof creativedelight:gingerdough_block
 > cdevtest tagsof creativedelight:cookie_dough_block
@@ -2434,6 +2442,8 @@ count verb=tagsof id=creativedelight:[a-z_]+dough_block .*item_tags=\S*forge:sto
 @fails `creativeengineering.mixins.json` client list vs common list; `MossTint` registration guarded by `FMLEnvironment.dist`
 @jars creativecommon
 @reviewed 2026-11-21
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/XaeroTimeInfoMixin.java development/creativeCalendar/src/main/resources/creativecalendar.mixins.json#XaeroTimeInfoMixin development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/block/MossTint.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#moss,biomeTint,tintStrength
+@owns development/creativeCalendar/src/main/resources/creativecalendar.mixins.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 bootexpect Done \(
 bootreject (?i)XaeroTimeInfoMixin.*(error|fail|exception)
 # judge-7, 2026-11-21: another mod's optional-mixin WARN ("[mixin/]: Error loading class net/minecraft/client/...", gotchas.md "Not ours") excluded
@@ -2448,6 +2458,8 @@ look shell: a [moss] section with biomeTint and tintStrength (creativeengineerin
 @fails `TimeSettings.dayNumber` sunrise maths; TI-30
 @jars creativecommon
 @from batches/r1102b/s1_A.qb
+@code development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/time/TimeSettings.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java#"enabled",dayStart,nightStart,dayMinutes,nightMinutes
+@owns development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java
 > zti
 > zti off
 > zti on
@@ -5999,6 +6011,7 @@ expect verb=tag kind=biome tag=creativedelight:wild_crops/cotton n=\d+ ids=\S*mi
 @fails meta not staged: `[worldgen.systems] metaStructures`, or a typo in a placed feature id
 @jars creativecommon
 @from batches/r1102b/s2_B.qb
+@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MetaStructure.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MetaFeaturePiece.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/MetaSlots.java kubejs/generation_scripts/worldgen/meta_structures.json#deadwood kubejs/generation_scripts/worldgen/structure_groups.json#deadwood kubejs/generation_scripts/worldgen/structure_tags.json#deadwood development/creativeWorldgen/src/main/resources/data/creativeworldgen/worldgen/placed_feature/meta/deadwood_fallen_log_acacia.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/worldgen/placed_feature/meta/deadwood_fallen_log_birch.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/worldgen/placed_feature/meta/deadwood_fallen_log_cherry.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/worldgen/placed_feature/meta/deadwood_fallen_log_jungle.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/worldgen/placed_feature/meta/deadwood_fallen_log_oak.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/worldgen/placed_feature/meta/deadwood_fallen_log_spruce.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/worldgen/placed_feature/meta/deadwood_stump_acacia.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/worldgen/placed_feature/meta/deadwood_stump_birch.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/worldgen/placed_feature/meta/deadwood_stump_cherry.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/worldgen/placed_feature/meta/deadwood_stump_jungle.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/worldgen/placed_feature/meta/deadwood_stump_oak.json development/creativeWorldgen/src/main/resources/data/creativeworldgen/worldgen/placed_feature/meta/deadwood_stump_spruce.json
 bootreject (?i)deadwood.*(does not exist|staging error|unknown)
 bootexpect \[meta-structures\]
 shell grep -n -A12 "group/deadwood" kubejs/generation_scripts/worldgen/structure_tag_report.md | head -16
@@ -6672,6 +6685,8 @@ look offers: stockpile / recovery / cycle books are printed as minecraft:enchant
 @fails Old line `2 x 0.35`: old Creative Delight jar
 @jars creativecommon
 @reviewed 2026-11-16
+@code kubejs/data/creativedelight/kubejs/creativedelight/soil_yield.js development/creativeDelight/src/main/resources/creativedelight/soil_yield.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops/SoilYieldPicks.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java#CROPS,BUSHES,Bonus,soil_yield,"wheat","bell_peppers","broccoli","peanuts","nether_wart"
+@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 bootexpect \[soil-yield\] \d+ crops \(.*\), soils: rich farmland \+\d+%, fertile soil \+\d+%, rich soil \+\d+%
 bootreject \[soil-yield\].*ender_crop
 bootreject (?i)soil_yield\.js.*(error|exception)
@@ -6684,6 +6699,8 @@ look 26 crops; rich farmland +33%, fertile soil +66%, rich soil +33% (an old "2 
 @fails Above 2: pool n wrong
 @jars creativecommon
 @from batches/r1113/c1_a1.qb
+@code kubejs/data/creativedelight/kubejs/creativedelight/soil_yield.js development/creativeDelight/src/main/resources/creativedelight/soil_yield.json#wheat development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops/SoilYieldPicks.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java#Bonus
+@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 # soils: minecraft:farmland, farmersdelight:rich_soil_farmland, Fertile Soil = immersive_weathering:mulch_block (Common dicts)
 > setblock 1010 -61 1020 minecraft:farmland
 > setblock 1012 -61 1020 farmersdelight:rich_soil_farmland
@@ -6707,6 +6724,8 @@ look wheat means about 1.00 / 1.33 / 1.66 (farmland, rich farmland, mulch_block)
 @fails Same on every soil: base missing for the crop
 @jars creativecommon
 @from batches/r1113/c1_a1.qb
+@code kubejs/data/creativedelight/kubejs/creativedelight/soil_yield.js development/creativeDelight/src/main/resources/creativedelight/soil_yield.json#carrots development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops/SoilYieldPicks.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java#Bonus
+@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 > setblock 1016 -61 1020 minecraft:farmland
 > setblock 1018 -61 1020 farmersdelight:rich_soil_farmland
 > setblock 1020 -61 1020 immersive_weathering:mulch_block
@@ -6728,6 +6747,8 @@ look carrot means about 3.71 / 4.93 / 6.16 (farmland, rich farmland, mulch_block
 @fails Off by a ratio: base value in the script stale
 @jars creativecommon
 @from batches/r1113/c1_a1.qb
+@code kubejs/data/creativedelight/kubejs/creativedelight/soil_yield.js development/creativeDelight/src/main/resources/creativedelight/soil_yield.json#tobacco,adzuki development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/crops/SoilYieldPicks.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java#Bonus
+@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 # tobacco block = the_dirty_stuff:tobacco_seeds, ripe blockstate=7; adzuki = neapolitan:adzuki_sprouts, ripe age=6,
 # flowering=true (soil_yield.js ripe states, loot dump)
 > setblock 1022 -61 1020 minecraft:farmland
@@ -6764,6 +6785,7 @@ look tobacco_leafs means about 6.71 / 8.92 / 11.14; adzuki_beans about 2.50 / 3.
 @fails Extra pearls: Ender Crop still listed
 @jars creativecommon
 @from batches/r1113/c1_a1.qb
+@code kubejs/data/creativedelight/kubejs/creativedelight/soil_yield.js development/creativeDelight/src/main/resources/creativedelight/soil_yield.json#ender development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java#CROPS,ender
 > setblock 1036 -61 1020 minecraft:farmland
 > setblock 1038 -61 1020 farmersdelight:rich_soil_farmland
 > setblock 1040 -61 1020 immersive_weathering:mulch_block
@@ -6786,6 +6808,7 @@ look ender_pearl (and seed) means equal within noise on the three soils; the she
 @fails About 200: old Vintage member in the jar; about 1000: the 5% jar of 2026-11-03
 @jars creativecommon
 @from batches/r1113/c1_a1.qb
+@code development/creativeDelight/members/vintage/src/main/resources/data/vintagedelight/loot_tables/blocks/peanut_crop.json
 > setblock 1042 -61 1020 minecraft:farmland
 > setblock 1042 -60 1020 vintagedelight:peanut_crop[age=7]
 > syt roll 1042 -60 1020 10000 none

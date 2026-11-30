@@ -21,6 +21,8 @@
 @pass `[creativedevtools] loaded, members: [cdevperfbot, cdevcapture]` with no `NOT loaded`; startup log `[creativedevtools] core finished`; server log `[creativedevtools] server scripts ready`; no ERROR naming creativedevtools; `config/creativedevtools-common.toml` has `[debug.*]`, `[worldgen.mass_place]`, `[features]`, and the CE toml lost `[debug]` and `[worldgen.mass_place]` after Forge's correction
 @fails Creative Common jar older than the hooks (NoClassDefFoundError `BlockStateLookupHook`), or the script trees missing from the jar
 @from batches/r1106spf/b1.qb
+@code development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/DevtoolsConfig.java development/creativeDevtools/src/main/resources/kubejs_startup/creativedevtools/cdv_core.js kubejs/data/creativedevtools/kubejs/_core/cdv_server.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/BlockStateLookupHook.java
+@owns development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/DevtoolsConfig.java
 # judge-5, 2026-11-18: member names are cdevperfbot, cdevcapture since the cdev rename
 bootexpect \[creativedevtools\] loaded, members: \[cdevperfbot, cdevcapture\]
 bootreject \[creativedevtools\].*NOT loaded
@@ -56,6 +58,8 @@ look every command answered; /recipescan summary line; spawns.json written now; 
 @fails `java_guard.js` / `export_io.js` not exporting their globals
 @reviewed 2026-11-22
 @from batches/r1106spf/b1.qb passed
+@code kubejs/data/creativedevtools/kubejs/dump kubejs/data/creativedevtools/kubejs/_core/cdv_server.js kubejs/data/creativecommon/kubejs/_lib/java_guard.js kubejs/data/creativecommon/kubejs/_lib/export_io.js
+@owns kubejs/data/creativecommon/kubejs/_lib/java_guard.js kubejs/data/creativecommon/kubejs/_lib/export_io.js
 > dumpall
 waitlog \[dumpall\] (all \d+ dumps done|\d+/\d+ (dumps )?ok) 900
 # judge-5, 2026-11-18: plain /dumpall runs 20 dumps (the 6 worldgen ones only with /dumpall full)

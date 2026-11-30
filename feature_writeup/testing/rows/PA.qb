@@ -52,6 +52,8 @@ look path moved: kubejs/data/creativecompat/paintings/minecraft (row said creati
 @fails `PaintingPack.extraSources` path resolution (game folder = `srv/`)
 @from batches/r1113/c3_a2.qb
 @reviewed 2026-11-20
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/paintings/PaintingPack.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/paintings/PaintingArt.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#extraSources,Paintings,paintings
+@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 # r1120fix (2026-11-20): the stop, zip, toml edit and boot are steps now (the r1113 batch was its own boot)
 edit python3 "$INST/tools/scratch_query/painting_test_zip.py" pa_test.zip && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml paintings extraSources '["pa_test.zip", "no_such.zip"]'
 restart

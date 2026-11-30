@@ -44,6 +44,7 @@ look Done( \(|) line present, the Common startup files loaded line (`creativecom
 @pass both effects apply; Better Beacons' potions registered (`/give @p minecraft:potion{Potion:"creativecommon:magic_resistance"}` resolves)
 @fails `CommonPotions` row `needsMod`, effect registration
 @from batches/r1107cco/b1_full.qb passed
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/CommonPotions.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/PhantomBaneRules.java development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/magic_resistance.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/MagicResistanceEffect.java
 > pbot spawn s5pb1 0 70 0 minecraft:overworld creative
 > effect give s5pb1 creativecommon:magic_resistance 30 0
 > data get entity s5pb1 ActiveEffects
@@ -71,6 +72,8 @@ look //pos1 and //set stone from the console is not possible (needs a player); r
 @pass file written; `[mod_names] overrides = []`, `[effects] removed = []`, `[advancements] enabled = true`, `[creative_menu] disabled = false`, `[perf] gravityLimitDimensions = true`
 @fails `CommonConfig` defaults
 @from batches/r1107cco/b1_full.qb
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java#"overrides","removed",gravityLimitDimensions,"enabled","disabled"
+@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
 shell grep -nE "^\s*(overrides|removed|gravityLimitDimensions|enabled|disabled) =" config/creativecommon-common.toml
 shell test -f config/creativecommon-common.toml && echo CCO04 config present
 look shell.txt: config present and overrides = [], removed = [], gravityLimitDimensions = true, [advancements] enabled = true, [creative_menu] disabled = false (the shell output is not in the server log)
@@ -141,6 +144,8 @@ look seconds between the CCO07 start and arrived lines (vanilla /tp does not wai
 @pass no mixin error; the overworld entity is not ticked by Gravity's per-entity logic, the End entity is (`[perf] gravityLimitDimensions = true`); with `qrun.py toml srv/config/creativecommon-common.toml perf gravityLimitDimensions false` and a reboot both dimensions are ticked
 @fails `CreateGravityDimensionMixin`, config key
 @from batches/r1107cco/b2_console.qb
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/CreateGravityDimensionMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java#gravityLimitDimensions,gravityDimensions development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java#CreateGravityDimensionMixin,create_gravity
+@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
 # Gravity adds its low-gravity modifier only while the entity falls (removed on landing): read it mid-fall (r1126q2a: from y 200 with 2 s per command both had landed before the reads, so no modifier was left to read).
 # r1128g fix 2026-11-28: y 1900 is above the End build height (256), so the End zombie never existed; both start at y 250 (End over the main island at 0 0), pace 1 for the reads, overworld reads first (it lands in about 4.5 s, the End one falls at a fifth of that pace), attribute reads first in each pair (r1123ccr PASSED from y 200)
 # NoAI mobs do not move at all in 1.19, so these zombies have AI
@@ -176,6 +181,7 @@ look the End zombie's forge:entity_gravity reads about 0.016 (the low-gravity mo
 @pass no mixin error; the whistle search does not lag (tick time of the arrow's search under 5 ms, `/perf` or the JFR event)
 @fails `NeaWhistleGoalSkipMixin`
 @from batches/r1107cco/b2_console.qb
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/NeaWhistleGoalSkipMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/WhistleArrowTracker.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java#NeaWhistleGoalSkipMixin,nock_enough_arrows
 bootreject (?i)NeaWhistle.*(error|fail)
 > summon minecraft:pig 5 70 5 {NoAI:0b,PersistenceRequired:1b,Tags:["cco09"]}
 > summon minecraft:cow 6 70 5 {PersistenceRequired:1b,Tags:["cco09"]}
@@ -260,6 +266,8 @@ look conform count 1, Static binding violation count 1 (designed, MixinChunkMap_
 @fails missing `NEEDS_MOD` row, a Java or script path reaching the absent mod
 @from batches/r1107cco/b4_without.qb
 @modset cco_sets without_we
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/WorldEditSkipStateIdInitMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/WorldEditBlockStateIdAccessMixin.java development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/magic_resistance.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/MagicResistanceEffect.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java#WorldEdit,worldedit development/creativeCommon/src/main/resources/META-INF/mods.toml#worldedit
+@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml
 # r1118 R4 B1 (2026-11-18): one of the six SQ-CCO-12 sets; its own step and world (the old "reuse level cco1" does not hold)
 bootreject Mixin apply failed|InvalidMixinException|outside the tested range|^(?!.*Error loading class).*(ClassNotFoundException|NoClassDefFoundError)
 bootreject (?i)creativecommon.*(exception|error)
@@ -286,6 +294,8 @@ look KubeJS startup ERROR count 0 (or only absent-mod notes); [CE potions] skip 
 @fails missing `NEEDS_MOD` row, a Java or script path reaching the absent mod
 @from batches/r1107cco/b4_without.qb
 @modset cco_sets without_iw
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/IwServerLevelTickMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/IwBlockGrowthHandlerMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/IwBlockGrowthHolderMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/IwGrowthFast.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/IwGrowthHolder.java development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/magic_resistance.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/MagicResistanceEffect.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java#Iw,immersive_weathering development/creativeCommon/src/main/resources/META-INF/mods.toml#immersive_weathering
+@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml
 # r1118 R4 B1 (2026-11-18): one of the six SQ-CCO-12 sets; its own step and world (the old "reuse level cco1" does not hold)
 bootreject Mixin apply failed|InvalidMixinException|outside the tested range|^(?!.*Error loading class).*(ClassNotFoundException|NoClassDefFoundError)
 bootreject (?i)creativecommon.*(exception|error)
@@ -312,6 +322,8 @@ look KubeJS startup ERROR count 0 (or only absent-mod notes); [CE potions] skip 
 @fails missing `NEEDS_MOD` row, a Java or script path reaching the absent mod
 @from batches/r1107cco/b4_without.qb
 @modset cco_sets without_quark_gravity_nea
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/QuarkSpiralSpiresTeleportMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/CreateGravityDimensionMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/NeaWhistleGoalSkipMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/WhistleArrowTracker.java development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/magic_resistance.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/MagicResistanceEffect.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java#Quark,quark,CreateGravity,create_gravity,NeaWhistle,nock_enough_arrows development/creativeCommon/src/main/resources/META-INF/mods.toml#quark,create_gravity,nock_enough_arrows
+@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml
 # r1118 R4 B1 (2026-11-18): one of the six SQ-CCO-12 sets; its own step and world (the old "reuse level cco1" does not hold)
 bootreject Mixin apply failed|InvalidMixinException|outside the tested range|^(?!.*Error loading class).*(ClassNotFoundException|NoClassDefFoundError)
 bootreject (?i)creativecommon.*(exception|error)
@@ -338,6 +350,8 @@ look KubeJS startup ERROR count 0 (or only absent-mod notes); [CE potions] skip 
 @fails missing `NEEDS_MOD` row, a Java or script path reaching the absent mod
 @from batches/r1107cco/b4_without.qb
 @modset cco_sets without_beacons
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/CommonPotions.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/PhantomBaneRules.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/CompoundEffects.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/HeldEffectParts.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/PhantomSpawnerBaneSkipMixin.java development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/magic_resistance.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/MagicResistanceEffect.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java#PhantomSpawnerBaneSkipMixin,better_beacons development/creativeCommon/src/main/resources/META-INF/mods.toml#better_beacons
+@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml
 # r1118 R4 B1 (2026-11-18): one of the six SQ-CCO-12 sets; its own step and world (the old "reuse level cco1" does not hold)
 bootreject Mixin apply failed|InvalidMixinException|outside the tested range|^(?!.*Error loading class).*(ClassNotFoundException|NoClassDefFoundError)
 bootreject (?i)creativecommon.*(exception|error)
@@ -364,6 +378,8 @@ look KubeJS startup ERROR count 0 (or only absent-mod notes); [CE potions] skip 
 @fails missing `NEEDS_MOD` row, a Java or script path reaching the absent mod
 @from batches/r1107cco/b4_without.qb
 @modset cco_sets without_portals_heartstone_seasons
+@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/magic_resistance.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/MagicResistanceEffect.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java#immersive_portals,heartstone,Heartstone,HEARTSTONE,Portals development/creativeCommon/src/main/resources/META-INF/mods.toml#immersive_portals,heartstone
+@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml
 # r1118 R4 B1 (2026-11-18): one of the six SQ-CCO-12 sets; its own step and world (the old "reuse level cco1" does not hold)
 bootreject Mixin apply failed|InvalidMixinException|outside the tested range|^(?!.*Error loading class).*(ClassNotFoundException|NoClassDefFoundError)
 bootreject (?i)creativecommon.*(exception|error)
@@ -390,6 +406,8 @@ look KubeJS startup ERROR count 0 (or only absent-mod notes); [CE potions] skip 
 @fails missing `NEEDS_MOD` row, a Java or script path reaching the absent mod
 @from batches/r1107cco/b4_without.qb
 @modset cco_sets without_trims
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ArmorTrimsLargeItemListsMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/ArmorTrimsItemCache.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java#ArmorTrims development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/magic_resistance.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/MagicResistanceEffect.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java#ArmorTrims,armor_trims development/creativeCommon/src/main/resources/META-INF/mods.toml#armor_trims
+@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml
 # r1118 R4 B1 (2026-11-18): one of the six SQ-CCO-12 sets; its own step and world (the old "reuse level cco1" does not hold)
 bootreject Mixin apply failed|InvalidMixinException|outside the tested range|^(?!.*Error loading class).*(ClassNotFoundException|NoClassDefFoundError)
 bootreject (?i)creativecommon.*(exception|error)

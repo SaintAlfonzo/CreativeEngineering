@@ -20,6 +20,8 @@
 @pass `[golems]` enabled true, deaths 5, window 12000, cooldown 24000; `[boat_friction]` blocks blue ice 0.98, packed ice 0.96, ice 0.94; no `[boat_friction] skipped`; Quark `"Game Nerfs" = true`, `Disable Iron Farms` false, `Disable Ice Roads` false, `Non Griefing Entities` only the enderman; `VillagerGolemCooldownMixin` and `BoatIceFrictionMixin` applied, no mixin error
 @fails `CompatConfig` spec; Quark config not copied; mixin target names (`m_35397_`, `m_38377_`)
 @reviewed 2026-11-20
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/GolemCooldown.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/BoatFriction.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/VillagerGolemCooldownMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BoatIceFrictionMixin.java config/quark-common.toml#Nerfs,Iron_Farms,Farms,Roads,Griefing,Wool development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Golems,golems,GOLEMS,deaths,window,cooldown,BoatFriction,boat_friction,BOAT_FRICTION,_ice
+@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 bootreject \[boat_friction\] skipped
 bootreject (Mixin apply.*failed|InvalidInjectionException).*(VillagerGolemCooldownMixin|BoatIceFrictionMixin)
 shell grep -A12 '^\[golems\]' config/creativecompat-common.toml | grep -E 'enabled|deaths|window|cooldown'

@@ -190,6 +190,8 @@ reject \[cdevtest\] .*done=0
 @fails `kubejs/data/creativecompat/kubejs/tags/sneak_pickup_tags.js` not loaded; `SneakPickup` registration in `CreativeCompat.java`
 @absent creativecompat:sneak_pickup creativecommon:sneak_pickup (tag added 2026-11-24; the old one must be empty)
 @modset cpp_chain compat +supplementaries-* +moonlight-* +suppsquared-*
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/storage/SneakPickup.java kubejs/data/creativecompat/kubejs/tags/sneak_pickup_tags.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/block_dict.js#t_sneak_pickup,sack development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java#SneakPickup
+@owns development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/block_dict.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java
 # r1124gate (2026-11-24, runner-4): Common + Compat (+ Calendar, Serene Seasons) plus Supplementaries and Squared; the
 # set's kubejs/ holds only the probes, so the tag can come only from the script in Compat's jar
 # (data/creativecompat/kubejs/tags/sneak_pickup_tags.js). SQ-SNP-01 moved to group B, y 200 over the world.

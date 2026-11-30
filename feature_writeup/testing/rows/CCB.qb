@@ -34,6 +34,8 @@ look `[jeiOrder] defined N nodes` once (43 in the 2026-11-12 pack log); `item: N
 @pass no line from the grep (no `#creativedelight:stoves` WARN); potion names read "Potion of Magic Resistance" in the creative inventory or `/give`; the HUD and inventory show the purple Resistance-style icon, not the purple-black missing texture
 @fails icon path, the JEI guards
 @reviewed 2026-11-16
+@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/MagicResistanceEffect.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/CommonPotions.java development/creativeCommon/src/main/resources/assets/creativecommon/textures/mob_effect/magic_resistance.png development/creativeCommon/src/main/resources/assets/creativecommon/lang/en_us.json#item.minecraft.potion.effect.magic_resistance development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/damage/DamageTagLoader.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/damage/DamageTagLogger.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/damage/DamageTagSnapshot.java development/creativeCommon/src/main/resources/data/creativecommon/damage_tags development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/kubejs/JarStartupScripts.java kubejs/assets/creativecommon/kubejs/_lib/fluid_jei.js
+@owns kubejs/assets/creativecommon/kubejs/_lib/fluid_jei.js
 shell ! grep -nE "magic_resistance.png|JEIEvents|jei_order|damage-tags" logs/latest.log
 > item replace entity @s weapon.mainhand with minecraft:potion{Potion:"creativecommon:magic_resistance"}
 do {"tooltip_text": "held", "expect": "Potion of Magic Resistance"}

@@ -17,6 +17,7 @@
 @fails `plantabletags.js` rules; a Rhino `instanceof` on a class that failed to load
 @reviewed 2026-11-16
 @from batches/r1102b/s3_A.qb
+@code kubejs/data/creativecommon/kubejs/tags/plantabletags.js
 bootexpect \[plantable\] seed=\d+, crop=\d+, sapling=\d+, fungi_sapling=\d+, water=\d+, vine=\d+, vertical=\d+
 bootreject \[plantable\] no item_dict key
 > cdevtest tag item creativecommon:plantable/seed
