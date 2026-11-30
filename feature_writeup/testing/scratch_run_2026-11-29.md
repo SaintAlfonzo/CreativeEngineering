@@ -432,3 +432,56 @@ those judged here assert snow-layer modifiers; SQ-PTH-17, -18 assert leaf-layer 
 | SQ-TER-01b | BATCH-FAULT | reclassified from HARNESS: runner r1129cmr 2026-11-30: group A flat world: locate philipsruins:ancient_crypt answered Could not find in 11 ms (no worldgen), reply also landed in the previous row's log segment (waitlog timeout, empty log); needs a worldgen world (group B) or /place; not simple; timeout 330 s waiting for /nearest philipsruins:ancient_crypt is at/type "?philipsruins:ancient_crypt/philipsruins:ancient_crypt.*timed out/; capture AC: no line matches /is at \[(-?\d+), (~/-?\d+), (-?\d+)\]/; placeholder AC1, AC3 unset (no capture in this batch, not in RES/vars.json); boot log: no line matches /\[terrain-adaptation\] world load/; open look 1: load line: 7 sunk starts, no crypt warning; the crypt position goes to the client tour (sunk, not floating) |
 | SQ-CMP-12 | PASS | 4 checks passed |
 
+
+## 11. r1129cmr2: snow layer fixes and the full snow layer (fixer session, 2026-11-30)
+
+Fixer session creativeengineering2-11 (owner request: fix the r1129cmr snow FAILs, redesign SQ-MELT-19, then rerun;
+owner rulings 2026-11-29 R5 kept, 2026-11-30 full snow layer, plan_passthrough.md 2.1a). Plan
+`perf/runs/r1129cmr2/plan.json` (`qrerun.py` of `perf/runs/r1129cmr2/rerun.txt`): SQ-PS15B-10, -11, -13, -28,
+SQ-MELT-19, 5 rows in 4 sections. Results `perf/runs/r1129cmr2/`. No perf session (targeted run, run default 4).
+After it: TODO `creative-compat-publish #30` (sneaking in leather boots, no pass-through slow) from the SQ-PS15B-11
+`zpth pass P` probe lines, rerun r1129cmr3.
+
+### 11.1 Jars
+
+| Jar | `mods/` | Build used | Note |
+|---|---|---|---|
+| creativecompat-1.0.0 | 1.0.0+6f8805cf3.2611300113 | same | installed 01:15 (full snow layer 53e05026e, #32 arrow fix 6e57001d3); `-PskipChecks`: check_all FAILs only in other sessions' files |
+| creativecommon-1.3.0 | 1.3.0+47f25970b.dirty-f76642.2611300005 | 1.3.0+6f8805cf3.2611300113 (build/libs, swapped in by prep_srv.sh) | built with the Compat build, not installed |
+| creativedevtools-1.0.0 | as in r1129cmr | same | |
+
+### 11.2 Run notes
+
+- 01:16 RUNNER.md claimed. check_all --fast (00:20, --changed): FAILs comment_dates, iso_dates, spelling, tab_indent,
+  status_index, all in other sessions' files (texture scripts, Creative Flesh/worldgen comment, TODO #32 text, this
+  doc's section 10, SALT queue block); none in scratch tooling. 34 GB free (need about 2 GB). No game JVM.
+- 01:17 Pre-screen: 0 likely, 0 risk, 0 stale (SQ-PS15B-13 @reviewed 2026-11-30 after the 2.1a plan edit; it
+  tests falling layers, which keep vanilla collision).
+- 01:16 to 01:44 drive r1129cmr2 (4 steps). SQ-MELT-19 PASS (19 checks; burst bricks 4 of 16 left, blocks 0: bricks melted
+  faster than the 6-roll model, at the low edge of the pass range; watch it). SQ-PS15B-10 BATCH-FAULT: snow 2 and 4
+  zombies sampled mid-air (they bob, also r1128q) and a leftover snow-block expect (R5) -> 3 samples, `stays a full
+  layer`. SQ-PS15B-11 FAIL: probe shows the boots-sneak pass-through slow works on this jar (-0.343, fresh = stored;
+  the r1129cmr symptom is not reproduced: that step also ran SQ-PS15B-05, which toggles pass-through timing); bare
+  feet and the sunk boots player keep BlockRunner's snow modifier -0.025 (stale until a block change) -> product fix
+  `SurfaceLayers.sunkInSnow` (TODO #30). SQ-PS15B-13 FAIL: snow 7 + 3 gave 8 and nothing above: `FallingBlock.isFree`
+  counts a full snow layer as free, so the rest was dropped -> product fix `FallingLayers.free` / `fullSnow` (TODO
+  #31). SQ-PS15B-28 BATCH-FAULT (my row: `P[...]` no selector, jump input after the watch); behavior seen right:
+  from 4 layers P entered the 8 at y -60 with -0.600, from grass and 3 layers jumped on top at -59.0, sneaking on top
+  stayed at -59.0. Fixes 6945d7077, headless suite ALL 296 OK.
+- 01:46 Compat 1.0.0+6945d7077.2611300145 installed (`-PskipChecks`, same other-session lint FAILs). 01:47 drive
+  r1129cmr3: SQ-PS15B-10, -11, -13, -28 (3 steps).
+- 02:03 drive r1129cmr3 done (3 steps, 01:47 to 02:03): PASS 4. SQ-PS15B-11: bare feet only the pass-through
+  modifier, sunk boots only the pass-through modifier (BlockRunner snow modifier gone: #30 fixed); SQ-PS15B-13: snow
+  7 + 3 = 8 + 2; SQ-PS15B-28: all four say lines, jump from 6 layers peaks at y -59.372. RUNNER.md released 02:03 (by
+  the drive), last-run line 02:06.
+
+### 11.3 Verdicts
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-MELT-19 | PASS (r1129cmr2) | 19 checks; burst bricks 4 of 16, blocks 0 of 16 (bricks at the low edge of the range) |
+| SQ-PS15B-10 | PASS (r1129cmr3) | after BF-FIX (3 samples, snow 8 stays a layer); r1129cmr2 BATCH-FAULT |
+| SQ-PS15B-11 | PASS (r1129cmr3) | r1129cmr2 FAIL (stale BlockRunner snow modifier when sunk) -> SurfaceLayers.sunkInSnow, 6945d7077 |
+| SQ-PS15B-13 | PASS (r1129cmr3) | r1129cmr2 FAIL (rest of a merge onto 8 dropped) -> FallingLayers.free / fullSnow, 6945d7077 |
+| SQ-PS15B-28 | PASS (r1129cmr3) | after BF-FIX (selector, jump order); r1129cmr2 BATCH-FAULT with the behavior right |
+| SQ-PS15B-09 | not run | tests the config migration dropped 2026-11-22: supersede is the owner's call |
