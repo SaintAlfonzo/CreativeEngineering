@@ -560,6 +560,7 @@ expect verb=items items=(\S*,)?corn_delight:corn:
 > pbot use G 1055 -59 1045 north
 > cdevtest ages 1054 -60 1044 1056 -60 1046 corn_delight:corn_crop
 > cdevtest count 1054 -59 1044 1056 -59 1046 corn_delight:corn_crop
+> cdevtest items 1055 -60 1045 4
 expect verb=ages block=corn_delight:corn_crop prop=age n=9 mean=0.000
 expect verb=count block=corn_delight:corn_crop n=0\b
 reject \[cdevtest\] .*done=0
@@ -1013,10 +1014,11 @@ look the propelplant rdetail lists the growth ticks only (no drops: Botany Pots 
 @group A
 @commands Fake player in survival: `/setblock` a `farmersdelight:cooking_pot` with an ingredient in slot 0, bowls in slot 7, a meal in slot 6 (the item keeps it in slot 8), a glass bottle in its remainder buffer; break it; repeat for `miners_delight:copper_pot` (bottle in slot 7) and `farmersrespite:kettle` (tank fluid, item in slot 0); then the sneak right-click pickup on each; place each item; break one in creative
 @pass the item has `BlockEntityTag.Inventory` with every kept slot (pot 0-8, copper 0-6, kettle 0-4 plus `CETankLevel`); only the bottle drops; placing restores every slot and the tank; the creative break drops loose; `[qol] cookwareKeepContents = false` restores upstream drops and the #27 pickup (KT-26)
-@fails `CookwareContents` not registered (no mark); BreakEvent canceled by protection; loot run on another tick
+@fails `CookwareContents` not registered (no mark); BreakEvent canceled by protection; loot run on another tick; stray items in the 3-block drop box (r1130w2: corn husks left by SQ-FCK-18's uncollected 3x3 harvest, so both rows clear their items since 2026-11-30)
 @reviewed 2026-11-23
 @jars creativecommon creativedelight
 @from batches/r1113/fix_c3a1.qb
+> kill @e[type=minecraft:item,x=1070,y=-60,z=1050,distance=..20]
 > setblock 1060 -60 1050 farmersdelight:cooking_pot{Inventory:{Items:[{Slot:0b,id:"minecraft:carrot",Count:1b},{Slot:6b,id:"farmersdelight:vegetable_soup",Count:2b},{Slot:7b,id:"minecraft:bowl",Count:4b}]}}
 > cdevtest break 1060 -60 1050 held=minecraft:iron_pickaxe keep
 > execute positioned 1060.5 -60 1050.5 run data get entity @e[type=minecraft:item,nbt={Item:{id:"farmersdelight:cooking_pot"}},limit=1,sort=nearest,distance=..3] Item
