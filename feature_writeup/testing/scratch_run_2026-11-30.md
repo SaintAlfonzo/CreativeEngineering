@@ -159,3 +159,295 @@ their jars.
   r1130pub (drive, reruns, clients, long rows, write-back and commit), wave 2 runs as drive r1130w2 from
   `perf/runs/r1130pub/plan_wave2.json` (1237 rows) until the owner stops it. SQ-PS15B-23 rewritten by the snow fixer
   (d40b42bb4: Slowness 127, Jump Boost -10); added to rerun pass 2.
+- 08:20 Main drive stopped after step 59 (59/61, resumable; steps 60, 61 = SQ-DW-03, SQ-PSM-05 long rows). 08:20 rerun pass 2 r1130pubr2 started: 15 ids, 10 steps (Common/Compat 849d1fc07).
+- 08:31 Rerun pass 2 step 1: SQ-BRA-02 PASS (surface_audit.json from this server), SQ-BRA-03 PASS (walkable untiered 0 blocks, exit 0; blockrunner #20 tiers in Compat 849d1fc07).
+- 08:43 Judge (rerun pass 2 steps 2 to 4, main step 59): SQ-CGE-17, SQ-PF-10, SQ-PS15-17, -18, -19 PASS. FAIL
+  SQ-PS15-21 (fixture sound, Compat 849d1fc07): stack C (blue ice, magma 2 away at 404,-61,690) snow at
+  402,-60,690 is air 14 s after placement, before any warp, while A (682) and B (686) keep 8 layers and D (salt) goes
+  as expected; the pass says magma's instant melt is skipped on keeps_snow ground; suspect `melting/Melting.java` /
+  `MeltTicks.java`; sent to main. SQ-PSM-09 BATCH-FAULT (main step 59): after 3 x 12000 ticks in deep ocean 0 squid,
+  5 glow squid, 0 dolphins: the 60+ sample never formed and `cdevperf mobcap` prints no water_creature cap; needs a
+  row rewrite (forced sample or per-category caps).
+- 08:47 Main: SQ-PS15-21 back to the melting fixer (r1130pubr2/s03/srv kept); SQ-PSM-09 with a row fixer; rerun when main says.
+- 08:50 SQ-PS15-21 reclassified FAIL -> BATCH-FAULT (main fixer: roof placed 10 s after the snow, stack C removed whole in the gap; glass before snow in SQ-PS15-17 to -21 since 6a9f69c9e, no new build). All four queued in rerun3.txt (rerun on the new text).
+- 08:56 Rerun pass 2: SQ-PS15-27b PASS (6 checks; flint kept on ice and stone). SQ-PS15B-23 (snow fixer rewrite d40b42bb4) FAIL again: no cat line; cow at 1116.5 y -59.741 (still between top and floor), wolf y -59.348 (on top), expected -60; rabbit, fox, chicken, baby cow, booted zombie at -59.375 and zombie, tiger at -60 as expected. Sent to main for the snow fixer. Log perf/runs/r1130pubr2/s05_res/rows/SQ-PS15B-23.log.
+- 09:00 SQ-PS15B-23 reclassified FAIL -> BATCH-FAULT (snow fixer: Slowness from summon NBT adds no modifier in 1.19.2, the cow and wolf climbed the walls; speed base 0 via Attributes since 2ca9606b1); queued in rerun3.txt.
+- 09:05 Judge (rerun pass 2 steps 7 to 9): SQ-PTH-15 PASS on the cart fix (c15 stops at x 1011.899, NoGravity
+  throughout; the control still rolls; snowball unslowed). SQ-PS15B-28 BATCH-FAULT: every part behaves as documented
+  (A wades at -0.600 y -60; B, C, D on top y -59; E intact, peak -59.372) but the four say lines never fire: their
+  `@a[name=P,...,dy=0]` volumes only touch the bot's hitbox edge. SQ-PTH-02 BATCH-FAULT: the bot lanes read right
+  (q02m, q02w end=reached at 0.196 b/t, open lane 0.218), but z02r was knocked out of the razor wire (y -58.976,
+  airborne) before its read. Both sent to main (rows owned by the fixers) with the suggested fixes. SQ-PSM-09
+  rewritten by main (abdecd698, new `/cdevtest natspawn` verb, Devtools build 1.0.0+abdecd698.2611300901); queued.
+- 09:06 Main: SQ-PTH-02 fixed (z02r knockback_resistance 1), SQ-PS15B-28 say-line volumes fixed (79447e6b7); both added to rerun3.txt.
+- 09:22 Rerun pass 2 done (10/10). 09:23 `qclean.py --old --apply` 9.1 GB (23.9 -> 33 GB). 09:23 rerun pass 3 r1130pubr3 started: 8 ids (SQ-PS15-17, -18, -19, -21, SQ-PS15B-23, -28, SQ-PTH-02, SQ-PSM-09), 5 steps.
+- 09:24 Judge (rerun pass 2 step 10): SQ-PSM-03 PASS (box large_towers at 5200 73 -4816 with the documented list, 6
+  pillagers in the tower, stand found at y 72). SQ-PSM-02 BATCH-FAULT (second fault): its generic reject matched the
+  KubeJS GameStages plugin WARN of the row's own restart boot (`does not have required mod`), and no
+  `[meta-structures] ... pillager_tower_siege` line was printed for the located start (chunk -24, 2); of about 48
+  grid probes only the camp part gave a box (meta_tower_siege, documented list); no tower or vehicles part was hit.
+  Needs a rewrite (reject anchored to replies, probes aimed at the printed parts); sent to main.
+- 09:26 Main: SQ-PSM-02 with a row fixer (r1130pubr2/s09/srv kept).
+- 09:31 Main: SQ-PSM-02 rewritten (081e46578: locate from unexplored terrain, forceload the start chunk after the log switch, probes at the logged part centers, reject narrowed to replies); queued in rerun4.txt (group B, with the long rows).
+- 09:41 Rerun pass 3: SQ-PS15-17, -18, -19, -21 every check passed (LOOKs to judge). SQ-PS15B-23 (2ca9606b1) FAIL again, row causes: the cat is converted to cozys-improved-cats:improved_cat (row matches minecraft:cat; it reads y -59.58), and the tiger killed the wolf (damage-tags attacker alexsmobs:tiger victim minecraft:wolf). Sent to main.
+- 09:45 SQ-PS15B-23: product part (improved_cat missing from #creativecompat:snow_layer_light; owner ruled cats light) fixed in Compat build 1.0.0+e6ec141de.2611300942; row part (tiger in its own cell, cat read as improved_cat, 10 s wait) in e6ec141de. Reclassified BATCH-FAULT with both causes; queued in rerun4.txt for the e6ec141de jar.
+- 09:44 Judge (rerun pass 3 steps 1, 3): SQ-PS15-17, -18, -19, -21 PASS (glass-first text, Compat 849d1fc07; A to C keep 8 layers after ~10000 ticks, D salt air), SQ-PS15B-28 PASS (every intact line; A -0.600 at y -60; E -0.429, peak -59.372).
+- 09:47 SQ-PTH-02 PASS on main's moveto rewrite (rerun pass 3 step 4): web and wire lanes 0.196 b/t vs open 0.218, z02r -0.500 alive, z02b hurt by barbed wire.
+- 09:50 Rerun pass 3 done (5/5). SQ-PSM-09 (abdecd698 natspawn rewrite, Devtools abdecd698 first used in r1130pubr3 step 5) FAIL: ocean chunk -1,-3 water_creature 50000 calls -> 64 mobs (squid 36, dolphin 28, baby 0); deep ocean underground_water_creature glow squid 51558, baby 1793 (3.478 %). The squid and dolphin samples are far below the row's 1500+; sent to main (row fixer's).
+- 09:50 Rerun pass 4a (r1130pubr4a): SQ-PS15B-23 alone on Compat e6ec141de (first step on that jar), before the client block.
+- 09:57 SQ-PS15B-23 PASS (r1130pubr4a, Compat e6ec141de): light mobs and improved_cat -59.375, heavy mobs -60 after settling.
+- 09:58 Client block: full-pack capture client (cli/cli_full.sh: Distant Horizons dropped, Common and Compat build e6ec141de copied to cli/jars and passed as --jar, Devtools driver from build/libs), pid 1215388.
+- 10:03 Main memory alert: MemAvailable 1.1 GB with the capture client at 10 GB resident (swap 5.6 GB). Rows go on; a watcher reports MemAvailable below 700 MB (below 600 MB: JFR dump, close the client, tell main). Pair rows (Raspberry Pie, SQ-TSY-01) only when MemAvailable is above 3 GB, with a lower client -Xmx if the tool allows.
+- 10:15 Main: SQ-PSM-09 ocean half fixed (f1a684712: the located ocean was at world spawn, no vanilla spawns within 24 blocks; locate 400 blocks east, spawn_dist 40+), needs Devtools build 1.0.0+d761b62d0.2611301002; queued in rerun4.txt.
+- 10:16 Full-pack client rows done (10:00 to 10:16): BPT FAIL 1 (CQ-BPT-01 boot line), LOOK 2; CC13 LOOK 3; LT PASS 1,
+  LOOK 1; JC LOOK 2; TT PASS 1, FAIL 2 (CQ-TT-04, -07 tooltip reads), LOOK 1; SINK LOOK 2; PS15B LOOK 2; CMP FAIL 9,
+  LOOK 2. The Corpse rows (CQ-CMP-14, -15, -18 to -22) all fail the same way: `/kill PerfEval` replies "Killed
+  PerfEval" but no corpse appears at the death spot and no death message follows; "PerfEval fell out of the world"
+  comes about 30 s later and the server logs "Tries to send player pos packet to a removed player". Rerun of CQ-CMP-14
+  on the same client: same. Suspect `/kill` (out-of-world damage) caught by Forgiving Void (triggerAtDistanceBelow 32)
+  or Common's Forgiving Void pull; sent to main. CQ-CMP-36, -37: `trashcans:item_trash_can` target never found (Trash
+  Cans jar present). Client log copied to `perf/runs/r1130pub/cli/client_full_latest.log`.
+- 10:22 Client judge: PASS CQ-BPT-03, CQ-CC13-01, CQ-LTP-16, -17, CQ-TT-05; owner shots open CQ-TSL-02, CQ-CC13-02,
+  -03, CQ-SINK-02, -03, CQ-PS15B-01, -04, CQ-CMP-26, -41; hand looks open CQ-JC-02, -03, CQ-TT-06. BF-FIX CQ-BPT-01
+  (counts now 30 / 28 from 7 jars; regex widened) -> rerun PASS. BF-FIX CQ-TT-07 (READ lines carry color codes) ->
+  rerun FAIL on the apple pie line (same cause, the first fix missed it) -> runner fix `.*Farmer's Delight` -> rerun
+  PASS. BF-FIX CQ-CMP-36, -37 (the row teleported to y 102 before its platform fill; fall 151) -> rerun: every check
+  passed, LOOKs with owner shots. CQ-TT-04 BATCH-FAULT: needs a client boot with `paletteDemo = true` (own launch).
+  Corpse rows: main's fixer found NumaRevive downs the player on /kill; rows switch to creative around each kill since
+  d3db5f151; rerun on a fresh full-pack client.
+- 10:24 Full-pack client closed (JFR dump perf/runs/r1130pub/cli/client_full.jfr; channel stop). 10:25 relaunched (pid 1235868) for the Corpse rows on d3db5f151.
+- 10:31 Corpse rows rerun (d3db5f151, fresh full-pack client): CQ-CMP-14, -15, -18 to -22, -26 every check passed; LOOKs open (owner shots, text halves for the owner with them). Client closed (JFR dump cli/client_corpse.jfr).
+- 10:36 Config client (Delight build 1.1.0+ed36f14dd via --jar, `config/creativecommon-common.toml` paletteDemo true;
+  the first launch named the config files without `config/` and wrote them to the game root, relaunched): CQ-TT-04
+  PASS, CQ-PL-03 PASS (Apple, Chocolate, Sweet Berry and Pumpkin Pie show "Placeable" once; Creative Delight
+  ed36f14dd), CQ-RPI-94 BATCH-FAULT (the copied instance `creativecompat-common.toml` already has `[fleet_footed]`, so
+  the carry is skipped, as the row's header warns) -> relaunched 10:41 with `--file` a copy of the instance toml
+  without `[fleet_footed]` (`cli/creativecompat-common_nofleet.toml`).
+- 10:38 CQ-RPI-94 rerun: every check passed (carry line, Compat fov 0.5, Raspberry Pie key gone); LOOK with owner shots (sprint views). Client closed. Next: Common-alone bare client for CQ-CC13-05 (cli/cli_alone.sh).
+- 10:40 CQ-CC13-05 PASS (text: Potion of Health Boost resolved on the Common-alone bare client, 5 jars). Client closed.
+- 10:44 Raspberry Pie pair (cli/pair_rps.sh): server `qmodset.py build` rps only + Common, Devtools, KubeJS, Rhino,
+  Architectury in `perf/runs/r1130pub/rpsA`; bare client (rps drops) with the Common build jar e6ec141de via --jar.
+  Joined; CQ-RPS-05, -09, -14. Caveat (tooling finding): the modset server got the `mods/` Common
+  (1.3.0+47f25970b.dirty) and Devtools (a1ec37ac8), not the build jars: the pick's +GLOB adds link the instance's
+  `mods/` jars after prep_srv.sh's swaps. Raspberry Pie (the jar under test) is the same on both sides.
+- 10:48 Tool fix qmodset.py: a +GLOB add now keeps the jar prep_srv.sh swapped in (the keep-list prune spares add matches, the add skips a jar already there for a pack source); qtests 26/26 passed.
+- 11:00 First RPS pair done on the old-Common server: CQ-RPS-05, -09, -14 every check passed, LOOKs (owner shots). Rebuilt rpsA with the fixed qmodset (Common 1.3.0+ed36f14dd, Devtools d761b62d0 on the server; client Common ed36f14dd); rerunning CQ-RPS-05, -09, -14 on it (pair_rps2), then CQ-RPS-15 with its --config.
+- 11:03 RUNNER.md re-claimed for the client block (the drives release it at their end; main noticed it idle since 09:56 while clients ran). `perf/runs/r1130pub/claim.sh PHASE ETA` claims between drives; before each drive start the claim is set idle, the drive claims it itself.
+- 11:16 RPS pair on Common ed36f14dd (pair_rps2): CQ-RPS-05, -09, -14 every check passed, LOOKs (owner shots); CQ-RPS-15 (pair_rps15, dietLog extraWidth "x") every check passed, LOOK. 11:18 rpsB (same modset plus the rps12 diversity table added to the server's Raspberry Pie copy with rps_fixture.py, re-pinned) for CQ-RPS-12.
+- 11:20 CQ-RPS-12 every check passed (one "Diversity table from the server" line), LOOK. Judge of the RPS pairs: all five LOOKs rest on owner shots (test_captures/judgement/qrun_pair_rps2/, qrun_pair_rps15/, qrun_pair_rps12/); text halves consistent. Client block done; SQ-TSY-01 skipped (needs a full-pack dedicated server plus a full-pack client: memory, main agreed). 11:19 rerun pass 4 r1130pubr4 started (SQ-PSM-02, -09, group B).
+- 11:25 Late judge: SQ-CMP-12 PASS (step 47, long), SQ-PTH-26 PASS (step 48: pass-through off then on; z26m stuck at x 1009.96 while off). Dropped by the driver as superseded or draft since the plan: SQ-BOT-07, SQ-TN-11, -12, SQ-FCK-19, -20, -21.
+- 11:28 Rerun pass 4 step 1: SQ-PSM-02 (081e46578 text) HARNESS -> BATCH-FAULT: its waitlog alternative 'Could not find' matched the restart boot's 'Could not find parent' EventSubclassTransformer lines, so the capture ran before the locate reply ([9888, ~, -9376] after 51 s; the start was logged). Runner fix: waitlog anchored to the locate reply; queued in rerun5.txt.
+- 11:30 Rerun pass 4 step 2: SQ-PSM-09 PASS (natspawn rewrite f1a684712, Devtools d761b62d0): squid 2.583 % of 10763, dolphin 2.906 % of 7433, glow squid 3.491 % of 48465 (shares for baby_mobs.md BM-06).
+- 11:37 Rerun pass 5: SQ-PSM-02 PASS (located start chunk [618, -586] survives; tower part box towers, trebuchet part box vehicles, the documented list; camps seen in r1130pubr2). A different start at chunk [583, -491] was logged by [meta-structures] and then dropped by placement priority (within 5 chunks of a plains village); /locate did not point at it.
+- 11:39 Wave 2 pre-screen (`qprescreen.py --plan-json perf/runs/r1130pub/plan_wave2.json`, output perf/runs/r1130pub/prescreen_wave2.txt): 181 steps, 50 likely findings on 47 rows, all false positives on review (recipe, tag, structure and feature ids read as items; deliberate unloaded teleports; bot spawns that load their own chunks; grid sizes read as coordinates); 89 risk, 615 stale left to the judges. Known history: SQ-MG-18 (jungle locate timeout), SQ-FGD-12m, -15c (Chunky wait timeout) were BATCH-FAULT in r1126q.
+- 11:44 Step 60 (long): SQ-DW-03 PASS (deadwood_spruce 344 blocks from the taiga hit, spruce_log 53; deadwood_oak 234 blocks from the forest hit, oak_log 251 with forest trees). Step 61 (SQ-PSM-05) running.
+- 11:50 Main drive done (61/61). SQ-PSM-05 (step 61, long) BATCH-FAULT: the ship probes ran at y 300 / 297 (spreadplayers could not place the probe stand on ocean, so the captured y stayed 300) and the wagon stand was never found (server 11 s behind, 8 s sleep after forceload); swamp hut (box witch_huts_full) and Terralith hut (box witch_huts at y -30, -20) behave; the unwrecked_pillager_ships box was never exercised. Needs a row rewrite (fixed y sweep at the located x, z as the Terralith half does, longer wait for the wagon chunk); sent to main.
+
+### 1.3 Summary
+
+Drives: r1130pub (61 steps, 02:04 to 11:47, stopped 05:28 to 06:29 for reruns and 08:20 to 11:36 for reruns and the
+client block), reruns r1130pubr28, r1130pubr, r1130pubr2, r1130pubr3, r1130pubr4a, r1130pubr4, r1130pubr5; client block
+10:00 to 11:20 (full-pack capture clients with the build jars, a config client, a Common-alone bare client, Raspberry
+Pie isolated pairs on `perf/runs/r1130pub/rpsA`, `rpsB`). No perf session. Latest verdict per row (177 rows: the 182
+planned minus SQ-BOT-07, SQ-TN-11, -12, SQ-FCK-19, -20, -21 (superseded or draft since the plan) and SQ-TSY-01
+(skipped, memory), plus CQ-PL-03 and the lower-boot rows the driver added): **PASS 149, BATCH-FAULT 1 (SQ-PSM-05,
+rewrite pending), LOOK 27 (owner shots or hand looks), FAIL 0.**
+
+Product faults found and fixed by main's fixers during the run (each rerun PASS): Compat 07f473d6d (BlockRunner tiers for
+the last untiered walkable blocks, SQ-BRA-03), bb3e3268f (carts and boats took the web slowdown twice a tick,
+SQ-PTH-15), 849d1fc07 (Melting took Snow! Real Magic's gravity tick as a melt tick; dim magma counted, SQ-PS15-17 to
+-21), e6ec141de (Cozy's improved_cat missing from `#creativecompat:snow_layer_light`, SQ-PS15B-23); Creative Delight
+ed36f14dd (Apple Pie's doubled "Placeable" line, CQ-PL-03). Row faults fixed by main's fixers: SQ-FSD-04 (Lootr
+barrels), SQ-PS15-27 / -27b (Supplementaries stick), SQ-BRA-05 to -07 (perfBot fall re-read), SQ-PS15B-28 (strip
+fixture, say-line volumes), SQ-PTH-02 (bot lanes), SQ-PSM-02, -09 (rewrites, natspawn verb), Corpse rows CQ-CMP-14 to
+-26 (NumaRevive downs a survival player on /kill). Tool fixes by the runner: `qrerun.py` (same-id draft run-log entry),
+`qmodset.py` (+GLOB adds keep prep's dev-jar swap).
+
+Owner shots and hand looks left open: CQ-TSL-02, CQ-CC13-02, -03, CQ-SINK-02, -03, CQ-PS15B-01, -04, CQ-CMP-14, -15,
+-18, -19, -20, -21, -22, -26, -36, -37, -41, CQ-RPI-94, CQ-RPS-05, -09, -12, -14, -15 (shots under
+`test_captures/judgement/qrun_*`); hand: CQ-JC-02, -03, CQ-TT-06. Not run: SQ-TSY-01 (needs a full-pack dedicated
+server plus a full-pack client; memory), SQ-SV-01's Myalite viaduct half (by hand).
+
+Jars waiting to be installed (`python3 tools/jarstamp.py pending`, main installs them after RUNNER.md is released): Creative Common 1.3.0+ed36f14dd.2611301030, Creative Compat 1.0.0+ed36f14dd.2611301030 (contains e6ec141de), Creative Delight 1.1.0+ed36f14dd.2611301030, Creative Devtools 1.0.0+d761b62d0.2611301002. `mods/` still has Common 47f25970b.dirty, Compat 6945d7077, Delight 6ea2072a4, Devtools a1ec37ac8. Run steps used the build jars through prep_srv.sh swaps (per step in `sNN/pinned.json`): 6945d7077 to step 27, fa7473f6b 28 and 29, 07f473d6d 30 to 49, bb3e3268f 50 to 58, 849d1fc07 step 59, ed36f14dd steps 60 and 61; the rerun passes 849d1fc07, e6ec141de and ed36f14dd; clients took them with `--jar`.
+
+### 1.4 Verdicts
+
+| ID | Result | Latest RES | History |
+|---|---|---|---|
+| CQ-BPT-01 | PASS | r1130pub/cli/bpt_r | BATCH-FAULT, PASS |
+| CQ-BPT-03 | PASS | r1130pub/cli/bpt | PASS |
+| CQ-CC13-01 | PASS | r1130pub/cli/cc13 | PASS |
+| CQ-CC13-02 | LOOK | r1130pub/cli/cc13 | LOOK |
+| CQ-CC13-03 | LOOK | r1130pub/cli/cc13 | LOOK |
+| CQ-CC13-05 | PASS | r1130pub/cli/cc13_05 | PASS |
+| CQ-CMP-14 | LOOK | r1130pub/cli/cmp_corpse | FAIL, FAIL, LOOK |
+| CQ-CMP-15 | LOOK | r1130pub/cli/cmp_corpse | FAIL, LOOK |
+| CQ-CMP-18 | LOOK | r1130pub/cli/cmp_corpse | FAIL, LOOK |
+| CQ-CMP-19 | LOOK | r1130pub/cli/cmp_corpse | FAIL, LOOK |
+| CQ-CMP-20 | LOOK | r1130pub/cli/cmp_corpse | FAIL, LOOK |
+| CQ-CMP-21 | LOOK | r1130pub/cli/cmp_corpse | FAIL, LOOK |
+| CQ-CMP-22 | LOOK | r1130pub/cli/cmp_corpse | FAIL, LOOK |
+| CQ-CMP-26 | LOOK | r1130pub/cli/cmp_corpse | LOOK, LOOK |
+| CQ-CMP-36 | LOOK | r1130pub/cli/cmp_r2 | BATCH-FAULT, LOOK |
+| CQ-CMP-37 | LOOK | r1130pub/cli/cmp_r2 | BATCH-FAULT, LOOK |
+| CQ-CMP-41 | LOOK | r1130pub/cli/cmp | LOOK |
+| CQ-JC-02 | LOOK | r1130pub/cli/jc | LOOK |
+| CQ-JC-03 | LOOK | r1130pub/cli/jc | LOOK |
+| CQ-LTP-16 | PASS | r1130pub/cli/lt | PASS |
+| CQ-LTP-17 | PASS | r1130pub/cli/lt | PASS |
+| CQ-PL-03 | PASS | r1130pub/cli/pl03 | PASS |
+| CQ-PS15B-01 | LOOK | r1130pub/cli/ps15b | LOOK |
+| CQ-PS15B-04 | LOOK | r1130pub/cli/ps15b | LOOK |
+| CQ-RPI-94 | LOOK | r1130pub/cli/rpi94b | FAIL, LOOK |
+| CQ-RPS-05 | LOOK | r1130pub/cli/pair_rps2 | LOOK, LOOK |
+| CQ-RPS-09 | LOOK | r1130pub/cli/pair_rps2 | LOOK, LOOK |
+| CQ-RPS-12 | LOOK | r1130pub/cli/pair_rps12 | LOOK |
+| CQ-RPS-14 | LOOK | r1130pub/cli/pair_rps2 | LOOK, LOOK |
+| CQ-RPS-15 | LOOK | r1130pub/cli/pair_rps15 | LOOK |
+| CQ-SINK-02 | LOOK | r1130pub/cli/sink | LOOK |
+| CQ-SINK-03 | LOOK | r1130pub/cli/sink | LOOK |
+| CQ-TSL-02 | LOOK | r1130pub/cli/bpt | LOOK |
+| CQ-TT-04 | PASS | r1130pub/cli/tt04 | BATCH-FAULT, PASS |
+| CQ-TT-05 | PASS | r1130pub/cli/tt | PASS |
+| CQ-TT-06 | LOOK | r1130pub/cli/tt | LOOK |
+| CQ-TT-07 | PASS | r1130pub/cli/tt_r2 | BATCH-FAULT, FAIL, PASS |
+| SQ-BPT-01 | PASS | r1130pub/s00_res | PASS |
+| SQ-BRA-01 | PASS | r1130pub/s01_res | PASS |
+| SQ-BRA-02 | PASS | r1130pubr2/s00_res | PASS, PASS |
+| SQ-BRA-03 | PASS | r1130pubr2/s00_res | FAIL, BATCH-FAULT, PASS |
+| SQ-BRA-04 | PASS | r1130pub/s01_res | PASS |
+| SQ-BRA-05 | PASS | r1130pubr/s00_res | PASS, PASS |
+| SQ-BRA-06 | PASS | r1130pubr/s01_res | BATCH-FAULT, PASS |
+| SQ-BRA-07 | PASS | r1130pubr/s01_res | BATCH-FAULT, PASS |
+| SQ-CC13-07 | PASS | r1130pub/s36_res | PASS |
+| SQ-CC13-08 | PASS | r1130pub/s27_res | PASS |
+| SQ-CC13-09 | PASS | r1130pub/s27_res | PASS |
+| SQ-CC13-10 | PASS | r1130pub/s27_res | PASS |
+| SQ-CDV-02 | PASS | r1130pub/s22_res | PASS |
+| SQ-CDV-04 | PASS | r1130pub/s22_res | PASS |
+| SQ-CGE-17 | PASS | r1130pubr2/s01_res | BATCH-FAULT, PASS |
+| SQ-CGE-18 | PASS | r1130pub/s53_res | PASS |
+| SQ-CMP-04 | PASS | r1130pub/s02_res | PASS |
+| SQ-CMP-05 | PASS | r1130pub/s02_res | PASS |
+| SQ-CMP-07 | PASS | r1130pub/s02_res | PASS |
+| SQ-CMP-08 | PASS | r1130pub/s02_res | PASS |
+| SQ-CMP-12 | PASS | r1130pub/s46_res | PASS |
+| SQ-CMP-34 | PASS | r1130pub/s20_res | PASS |
+| SQ-CMP-35 | PASS | r1130pub/s03_res | PASS |
+| SQ-CMP-40 | PASS | r1130pub/s04_res | PASS |
+| SQ-CMP-45 | PASS | r1130pub/s56_res | PASS |
+| SQ-DB-00 | PASS | r1130pub/s08_res | PASS |
+| SQ-DB-01 | PASS | r1130pub/s08_res | PASS |
+| SQ-DW-02 | PASS | r1130pub/s55_res | PASS |
+| SQ-DW-03 | PASS | r1130pub/s59_res | PASS |
+| SQ-ENC-03 | PASS | r1130pub/s16_res | PASS |
+| SQ-ENC-04 | PASS | r1130pub/s24_res | PASS |
+| SQ-FSD-03 | PASS | r1130pub/s25_res | PASS |
+| SQ-FSD-04 | PASS | r1130pubr/s12_res | BATCH-FAULT, PASS |
+| SQ-FSD-05 | PASS | r1130pub/s25_res | PASS |
+| SQ-FSD-06 | PASS | r1130pub/s25_res | PASS |
+| SQ-FSD-08 | PASS | r1130pub/s25_res | PASS |
+| SQ-IP-19 | PASS | r1130pub/s28_res | PASS |
+| SQ-IP-20 | PASS | r1130pub/s28_res | PASS |
+| SQ-IP-21 | PASS | r1130pub/s28_res | PASS |
+| SQ-JC-01 | PASS | r1130pub/s06_res | PASS |
+| SQ-LE-06 | PASS | r1130pub/s55_res | PASS |
+| SQ-MELT-11 | PASS | r1130pub/s54_res | PASS |
+| SQ-MELT-19 | PASS | r1130pub/s54_res | PASS |
+| SQ-MELT-20 | PASS | r1130pub/s54_res | PASS |
+| SQ-META31-04b | PASS | r1130pub/s48_res | PASS |
+| SQ-MT-02 | PASS | r1130pub/s19_res | PASS |
+| SQ-MT-04 | PASS | r1130pub/s51_res | PASS |
+| SQ-MT-05 | PASS | r1130pub/s51_res | PASS |
+| SQ-MT-06 | PASS | r1130pub/s51_res | PASS |
+| SQ-NCH-02 | PASS | r1130pub/s06_res | PASS |
+| SQ-PA-01 | PASS | r1130pub/s07_res | PASS |
+| SQ-PA-02 | PASS | r1130pub/s07_res | PASS |
+| SQ-PA-03 | PASS | r1130pub/s07_res | PASS |
+| SQ-PA-04 | PASS | r1130pub/s07_res | PASS |
+| SQ-PF-07 | PASS | r1130pub/s18_res | PASS |
+| SQ-PF-08 | PASS | r1130pub/s18_res | PASS |
+| SQ-PF-09 | PASS | r1130pub/s18_res | PASS |
+| SQ-PF-10 | PASS | r1130pubr2/s02_res | BATCH-FAULT, BATCH-FAULT, PASS |
+| SQ-PF-11 | PASS | r1130pubr/s02_res | BATCH-FAULT, PASS |
+| SQ-PF-12 | PASS | r1130pubr/s02_res | BATCH-FAULT, PASS |
+| SQ-PF-13 | PASS | r1130pub/s18_res | PASS |
+| SQ-PFS-03 | PASS | r1130pub/s42_res | PASS |
+| SQ-PS15-17 | PASS | r1130pubr3/s00_res | FAIL, PASS, PASS |
+| SQ-PS15-18 | PASS | r1130pubr3/s00_res | BATCH-FAULT, PASS, PASS |
+| SQ-PS15-19 | PASS | r1130pubr3/s00_res | FAIL, PASS, PASS |
+| SQ-PS15-21 | PASS | r1130pubr3/s00_res | FAIL, BATCH-FAULT, PASS |
+| SQ-PS15-27 | PASS | r1130pubr/s03_res | PASS |
+| SQ-PS15-27b | PASS | r1130pubr2/s04_res | BATCH-FAULT, BATCH-FAULT, PASS |
+| SQ-PS15B-01 | PASS | r1130pub/s31_res | PASS |
+| SQ-PS15B-02 | PASS | r1130pub/s31_res | PASS |
+| SQ-PS15B-03 | PASS | r1130pub/s31_res | PASS |
+| SQ-PS15B-04 | PASS | r1130pub/s31_res | PASS |
+| SQ-PS15B-05 | PASS | r1130pubr/s05_res | BATCH-FAULT, PASS |
+| SQ-PS15B-06 | PASS | r1130pub/s31_res | PASS |
+| SQ-PS15B-07 | PASS | r1130pub/s31_res | PASS |
+| SQ-PS15B-08 | PASS | r1130pub/s31_res | PASS |
+| SQ-PS15B-10 | PASS | r1130pub/s31_res | PASS |
+| SQ-PS15B-11 | PASS | r1130pub/s31_res | PASS |
+| SQ-PS15B-13 | PASS | r1130pub/s39_res | PASS |
+| SQ-PS15B-23 | PASS | r1130pubr4a/s00_res | BATCH-FAULT, BATCH-FAULT, BATCH-FAULT, PASS |
+| SQ-PS15B-26 | PASS | r1130pub/s45_res | PASS |
+| SQ-PS15B-28 | PASS | r1130pubr3/s02_res | BATCH-FAULT, BATCH-FAULT, BATCH-FAULT, PASS |
+| SQ-PSM-02 | PASS | r1130pubr5/s00_res | BATCH-FAULT, BATCH-FAULT, BATCH-FAULT, PASS |
+| SQ-PSM-03 | PASS | r1130pubr2/s09_res | BATCH-FAULT, PASS |
+| SQ-PSM-04 | PASS | r1130pub/s50_res | PASS |
+| SQ-PSM-05 | BATCH-FAULT | r1130pub/s60_res | BATCH-FAULT |
+| SQ-PSM-09 | PASS | r1130pubr4/s01_res | BATCH-FAULT, FAIL, PASS |
+| SQ-PST-03 | PASS | r1130pub/s43_res | PASS |
+| SQ-PST-11b | PASS | r1130pub/s43_res | PASS |
+| SQ-PST-12 | PASS | r1130pub/s50_res | PASS |
+| SQ-PTH-02 | PASS | r1130pubr3/s03_res | BATCH-FAULT, BATCH-FAULT, BATCH-FAULT, PASS |
+| SQ-PTH-03 | PASS | r1130pub/s32_res | PASS |
+| SQ-PTH-09 | PASS | r1130pub/s33_res | PASS |
+| SQ-PTH-10 | PASS | r1130pub/s33_res | PASS |
+| SQ-PTH-11 | PASS | r1130pub/s33_res | PASS |
+| SQ-PTH-15 | PASS | r1130pubr2/s08_res | BATCH-FAULT, BATCH-FAULT, PASS |
+| SQ-PTH-17 | PASS | r1130pub/s33_res | PASS |
+| SQ-PTH-18 | PASS | r1130pub/s33_res | PASS |
+| SQ-PTH-21 | PASS | r1130pub/s23_res | PASS |
+| SQ-PTH-23 | PASS | r1130pubr/s08_res | BATCH-FAULT, PASS |
+| SQ-PTH-24 | PASS | r1130pub/s23_res | PASS |
+| SQ-PTH-26 | PASS | r1130pub/s47_res | PASS |
+| SQ-PTH-29 | PASS | r1130pub/s37_res | PASS |
+| SQ-RPI-09 | PASS | r1130pub/s09_res | PASS |
+| SQ-RPI-14 | PASS | r1130pub/s10_res | PASS |
+| SQ-RPI-92 | PASS | r1130pub/s38_res | PASS |
+| SQ-RPI-96 | PASS | r1130pub/s11_res | PASS |
+| SQ-RPI-97 | PASS | r1130pub/s38_res | PASS |
+| SQ-RPS-11 | PASS | r1130pub/s12_res | PASS |
+| SQ-RPS-16 | PASS | r1130pub/s13_res | PASS |
+| SQ-SG-01 | PASS | r1130pub/s14_res | PASS |
+| SQ-SG-02 | PASS | r1130pub/s14_res | PASS |
+| SQ-SG-03 | PASS | r1130pub/s14_res | PASS |
+| SQ-SNP-01 | PASS | r1130pub/s21_res | PASS |
+| SQ-SNP-02 | PASS | r1130pub/s21_res | PASS |
+| SQ-SNP-03 | PASS | r1130pub/s21_res | PASS |
+| SQ-SNP-04 | PASS | r1130pub/s21_res | PASS |
+| SQ-SNP-05 | PASS | r1130pub/s21_res | PASS |
+| SQ-SNP-06 | PASS | r1130pub/s35_res | PASS |
+| SQ-SV-01 | PASS | r1130pubr/s10_res | BATCH-FAULT, PASS |
+| SQ-SY-08 | PASS | r1130pub/s08_res | PASS |
+| SQ-SY-09 | PASS | r1130pubr/s09_res | BATCH-FAULT, PASS |
+| SQ-SY-10 | PASS | r1130pubr/s09_res | BATCH-FAULT, PASS |
+| SQ-SY-11 | PASS | r1130pubr/s09_res | BATCH-FAULT, PASS |
+| SQ-SY-12 | PASS | r1130pubr/s09_res | BATCH-FAULT, PASS |
+| SQ-TER-01b | PASS | r1130pub/s48_res | PASS |
+| SQ-TI-00 | PASS | r1130pubr/s09_res | BATCH-FAULT, PASS |
+| SQ-TL-10 | PASS | r1130pub/s06_res | PASS |
+| SQ-TPF-00 | PASS | r1130pub/s15_res | PASS |
+| SQ-TPF-01 | PASS | r1130pub/s15_res | PASS |
+| SQ-TPF-10 | PASS | r1130pub/s15_res | PASS |
+| SQ-TPF-11 | PASS | r1130pub/s15_res | PASS |
+| SQ-TPF-12 | PASS | r1130pub/s15_res | PASS |
+| SQ-TPF-13 | PASS | r1130pub/s15_res | PASS |
+| SQ-TPF-15 | PASS | r1130pubr/s11_res | BATCH-FAULT, PASS |
+| SQ-TPF-16 | PASS | r1130pub/s15_res | PASS |
+| SQ-TPF-17 | PASS | r1130pub/s15_res | PASS |
+| SQ-TPF-18 | PASS | r1130pub/s15_res | PASS |
+| SQ-TPF-19 | PASS | r1130pub/s34_res | PASS |
+| SQ-WT-02 | PASS | r1130pub/s17_res | PASS |

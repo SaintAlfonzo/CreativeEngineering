@@ -331,11 +331,17 @@ def pick(out, m, r, src, text=''):
 		if r['keep'] is not None:
 			n = 0
 			for j in sorted(mods.glob('*.jar')):
-				if not _match(j.name, r['keep']):
+				# a +GLOB add keeps the jar prep_srv.sh put there (its dev-jar swap), r1130pub: the add relinked the
+				# instance's older mods/ jar over the swapped build jar
+				if not _match(j.name, r['keep']) and not any(fnmatch.fnmatchcase(j.name, gl) for gl in r['add']):
 					j.unlink()
 					n += 1
 			log.append('pruned %d jars to the keep list' % n)
 	for gl in r['add']:
+		have = [j for j in sorted(mods.glob('*.jar')) if fnmatch.fnmatchcase(j.name, gl)] if src == 'pack' else []
+		if have:
+			log.append('added (kept from prep): %s' % have[0].name)
+			continue
 		hit = newest(source_dirs(m) + [INST / 'mods'], gl)
 		if hit is None:
 			raise RuntimeError('add: no jar for %r in %s or the pack' % (gl, ', '.join(str(d) for d in source_dirs(m))))

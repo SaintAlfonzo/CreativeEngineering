@@ -1394,7 +1394,9 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true
 restart
 > execute positioned 9104 64 -9104 run locate structure creativeworldgen:meta/pillager_tower_siege
-waitlog (The nearest creativeworldgen:meta/pillager_tower_siege is at|Could not find) 1800
+# BF-FIX r1130pub runner: the bare 'Could not find' matched the restart boot's EventSubclassTransformer lines
+# ('Could not find parent ...'), so the capture ran before the locate reply; anchored to the locate reply
+waitlog (The nearest creativeworldgen:meta/pillager_tower_siege is at|Could not find a structure|creativeworldgen:meta/pillager_tower_siege.*timed out) 1800
 capture S5TS The nearest creativeworldgen:meta/pillager_tower_siege is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 # the located position is the start chunk's corner: loading that one chunk creates the start and prints its line
 > forceload add {S5TS1} {S5TS3}

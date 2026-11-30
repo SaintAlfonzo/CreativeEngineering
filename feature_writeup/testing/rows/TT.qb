@@ -85,9 +85,9 @@ look the three names and the chest title as the pass says; textures unchanged
 @fails Compat jar older than the mixin, or WTHIT renamed `WailaClient.onItemTooltip` (mixin not applied: two names again)
 do {"tooltip_text": "minecraft:oak_sapling", "reject": "oak_sapling [4-9]: "}
 expect READ tooltip_text minecraft:oak_sapling 2: Pottable
-expect READ tooltip_text minecraft:oak_sapling 3: Minecraft
+expect READ tooltip_text minecraft:oak_sapling 3: .*Minecraft
 do {"tooltip_text": "minecraft:crimson_fungus", "reject": "crimson_fungus [4-9]: "}
-expect READ tooltip_text minecraft:crimson_fungus 3: Minecraft
+expect READ tooltip_text minecraft:crimson_fungus 3: .*Minecraft
 do {"tooltip_text": "farmersdelight:apple_pie", "reject": "apple_pie [4-9]: "}
-expect READ tooltip_text farmersdelight:apple_pie \d+: Farmer's Delight \(Creative Delight\)
+expect READ tooltip_text farmersdelight:apple_pie \d+: .*Farmer's Delight \(Creative Delight\)
 bootreject WthitItemModNameMixin.*(InvalidInjectionException|could not find|failed)

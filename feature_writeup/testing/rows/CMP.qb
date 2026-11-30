@@ -1362,15 +1362,15 @@ bootreject TrashCansItemCanUseMixin.*(Error|error|failed)
 # drafted r1124gate (2026-11-24): single-player client or pair. Chest menu: 0-26 the can, 27-53 player main, 54-62 hotbar
 > gamemode creative PerfEval
 > forceload add 5398 5198 5412 5212
-> tp PerfEval 5403.5 102 5201.5 0 35
 sleep 3
 > fill 5398 100 5198 5412 100 5212 minecraft:stone
 > fill 5398 101 5198 5412 104 5212 minecraft:air
 > setblock 5403 101 5203 trashcans:item_trash_can
-> clear PerfEval
-> gamemode survival PerfEval
 > tp PerfEval 5403.5 101 5201.5 0 35
 sleep 3
+> clear PerfEval
+> gamemode survival PerfEval
+sleep 2
 do {"target": true, "expect": "trashcans:item_trash_can"}
 do {"use": "block"}
 do {"wait": 10}
@@ -1416,7 +1416,6 @@ look can_filled: the cobblestone and the apples are in the can's slots; can_reop
 # drafted r1124gate (2026-11-24): single-player client or pair; sneak + right click = walk with sneak and use held
 > gamemode creative PerfEval
 > forceload add 5398 5198 5412 5212
-> tp PerfEval 5403.5 102 5201.5 0 35
 sleep 3
 > fill 5398 100 5198 5412 100 5212 minecraft:stone
 > fill 5398 101 5198 5412 104 5212 minecraft:air
@@ -1424,10 +1423,11 @@ sleep 3
 > setblock 5405 101 5203 trashcans:ultimate_trash_can
 > setblock 5407 101 5203 trashcans:liquid_trash_can
 > setblock 5409 101 5203 trashcans:energy_trash_can
-> clear PerfEval
-> gamemode survival PerfEval
 > tp PerfEval 5403.5 101 5201.5 0 35
 sleep 3
+> clear PerfEval
+> gamemode survival PerfEval
+sleep 2
 do {"target": true, "expect": "trashcans:item_trash_can"}
 do [{"walk": 3, "keys": "sneak use"}, {"wait": 10}]
 do {"screen_info": true, "reject": "ContainerScreen title \"Trash Can\""}

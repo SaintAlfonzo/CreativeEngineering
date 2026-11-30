@@ -28,10 +28,10 @@ bootreject creativecompat\.mixins\.json.*(fail|error)|Mixin apply failed.*creati
 ## CQ-BPT-01
 @group client
 @commands Launch the client to the title screen; `grep -n "banner_patterns" logs/latest.log`; `grep -n "TrashSlotGuiHandlerMixin" logs/latest.log logs/debug.log \| grep -i "error\|fail"`
-@pass one line `[banner_patterns] 27 Bedspreads and 25 Customizable Elytra pattern textures built from <n> jars`, no `[banner_patterns]` WARN; no TrashSlot mixin error
+@pass one line `[banner_patterns] <27 or more> Bedspreads and <25 or more> Customizable Elytra pattern textures built from <n> jars` (27 and 25 from 6 jars 2026-11-23; 30 and 28 from 7 jars 2026-11-30), no `[banner_patterns]` WARN; no TrashSlot mixin error
 @fails `banners/BannerPatternPack.patterns` (jar file system listing) or `BannerPatternArt`; WARN lines name the pattern
 @reviewed 2026-11-16
-bootexpect \[banner_patterns\] 27 Bedspreads and 25 Customizable Elytra pattern textures built from \d+ jars
+bootexpect \[banner_patterns\] (2[7-9]|[3-9]\d) Bedspreads and (2[5-9]|[3-9]\d) Customizable Elytra pattern textures built from \d+ jars
 bootreject \[banner_patterns\].*(WARN|warn)|WARN.*\[banner_patterns\]
 shell grep -n "TrashSlotGuiHandlerMixin" logs/latest.log logs/debug.log | grep -iE "error|fail" | head -5; true
 look the shell output is empty (no TrashSlot mixin error)

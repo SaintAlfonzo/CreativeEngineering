@@ -408,6 +408,9 @@ defaultconfigs, no-player gaps, KubeJS renames) are in
 - A bot within about 2 blocks picks up item entities and XP orbs, creative mode included: stand it 6+ blocks off when a
   row counts items on the ground or orbs, and read the bot's `Inventory` as well as `drops` (r1108hh, r1112, SQ-HH-461,
   -1529). Bots also get the starter kit a few seconds after spawn, off-hand item included: `clear` after a wait (r1108hh).
+- Slowness given in summon NBT (`ActiveEffects`) never adds its movement modifier in 1.19.2: the mob still walks
+  (r1130pub SQ-PS15B-23: a cow and a wolf walked into the pen walls and climbed). To pin a mob that must still fall,
+  set `Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]` in the summon NBT (NoAI mobs do not fall).
 - A perfBot sends no client move packet, so `doCheckFallDamage` never runs (`ServerPlayer.checkFallDamage` is empty):
   after a fall or a tp onto a full-height block nothing re-reads the block under it, and BlockRunner reports "no
   modifier" there (partial blocks and fences still read). Spawn the bot on top of the block (`pbot spawn ... X -60 Z`
