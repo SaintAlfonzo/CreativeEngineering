@@ -1012,7 +1012,8 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 > cdevtest randomtick 2192 -62 2199 2300 -60 2213 3000
 waitlog \[cdevtest\] verb=randomtick .*done=1 180
 # r1128g judge: slow-tier ice and the icicle have no random tick; the source only schedules their melt tick (100 ticks apart, 5% for the slow tier), and cdevtest randomtick advances no game time, so the 2026-11-28 rewrite never reached them (tickwarp did on 2026-11-26): run game ticks too
-> cdevtest tickwarp 6000
+# BF-FIX r1129cmr 2026-11-29: salt_pk missed (packed ice steps on slowMeltChance 0.05 per roll, one roll about every 100 ticks, so 6000 ticks leave each slow block a 4.6 % chance of no step; seven slow cells here, same as SQ-MELT-20); 24000 ticks = about 240 rolls
+> cdevtest tickwarp 24000
 waitlog verb=tickwarp end=done 600
 > execute if block 2200 -61 2200 minecraft:ice run say SQ-MELT-11-pk_lava2
 > execute if block 2200 -61 2200 minecraft:water run say SQ-MELT-11-pk_lava2
@@ -1409,10 +1410,10 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 
 ## SQ-MELT-19 | frozen decor (E1): snow bricks melt at a quarter of snow's pace and vanish in the Nether; coarse snow melts into gravel
 @group A
-@commands 8 `immersive_weathering:snow_bricks` and 8 `minecraft:snow_block` in two rows, each block with its own torch 2 away; 4 `architects_palette:coarse_snow` with torches 2 away. Count the remaining snow bricks and snow blocks every 30 s for 10 minutes. In the Nether: place a snow brick slab and a coarse snow block by `setblock`
-@pass snow blocks gone well before the snow bricks (mean time about 4x: bricks roll 0.1, blocks 0.4 per melt tick); snow bricks -> air; coarse snow -> `minecraft:gravel`; Nether snow brick slab air at once (fizz), Nether coarse snow -> gravel within about 1 minute
+@commands 16 `immersive_weathering:snow_bricks` and 16 `minecraft:snow_block` in two rows, each block with its own torch 2 away; 4 `architects_palette:coarse_snow` with torches 2 away. A 60-tick burst at randomTickSpeed 410 (about 6 random ticks per block, each rolling the melt; no scheduled melt tick is due before 75 ticks), then count the remaining snow bricks and snow blocks; then the long warp for the end state. In the Nether: place a snow brick slab and a coarse snow block by `setblock`
+@pass after the burst at least 4 of 16 snow bricks and at most 5 of 16 snow blocks left (melting.md: blocks roll `meltChance` 0.4, bricks 0.4 x `sluggishMeltFactor` 0.25 = 0.1; with 6 rolls a block stays with chance e^-2.4 = 0.09, a brick e^-0.6 = 0.55, so the check passes about 99.4 % of the time and passes about 5 % if `sluggish` is empty); snow bricks -> air; coarse snow -> `minecraft:gravel`; Nether snow brick slab air at once (fizz), Nether coarse snow -> gravel within about 1 minute
 @fails bricks as fast as blocks: `sluggish` tag empty; coarse snow -> air: `meltProducts` row missing
-@reviewed 2026-11-26
+@reviewed 2026-11-29
 # written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; sluggish check at 600 ticks (blocks roll 0.4, bricks 0.1 per melt tick: sixteen would be a bigger sample, eight give a margin of 3), then the end state at 12000
 > forceload add 2192 2192 2300 2340
 > gamerule doFireTick false
@@ -1473,6 +1474,54 @@ pace 0.2
 > setblock 2242 -61 2312 minecraft:snow_block
 > setblock 2242 -60 2312 minecraft:glass
 > setblock 2244 -61 2312 minecraft:torch
+> setblock 2248 -61 2300 immersive_weathering:snow_bricks
+> setblock 2248 -60 2300 minecraft:glass
+> setblock 2250 -61 2300 minecraft:torch
+> setblock 2248 -61 2312 minecraft:snow_block
+> setblock 2248 -60 2312 minecraft:glass
+> setblock 2250 -61 2312 minecraft:torch
+> setblock 2254 -61 2300 immersive_weathering:snow_bricks
+> setblock 2254 -60 2300 minecraft:glass
+> setblock 2256 -61 2300 minecraft:torch
+> setblock 2254 -61 2312 minecraft:snow_block
+> setblock 2254 -60 2312 minecraft:glass
+> setblock 2256 -61 2312 minecraft:torch
+> setblock 2260 -61 2300 immersive_weathering:snow_bricks
+> setblock 2260 -60 2300 minecraft:glass
+> setblock 2262 -61 2300 minecraft:torch
+> setblock 2260 -61 2312 minecraft:snow_block
+> setblock 2260 -60 2312 minecraft:glass
+> setblock 2262 -61 2312 minecraft:torch
+> setblock 2266 -61 2300 immersive_weathering:snow_bricks
+> setblock 2266 -60 2300 minecraft:glass
+> setblock 2268 -61 2300 minecraft:torch
+> setblock 2266 -61 2312 minecraft:snow_block
+> setblock 2266 -60 2312 minecraft:glass
+> setblock 2268 -61 2312 minecraft:torch
+> setblock 2272 -61 2300 immersive_weathering:snow_bricks
+> setblock 2272 -60 2300 minecraft:glass
+> setblock 2274 -61 2300 minecraft:torch
+> setblock 2272 -61 2312 minecraft:snow_block
+> setblock 2272 -60 2312 minecraft:glass
+> setblock 2274 -61 2312 minecraft:torch
+> setblock 2278 -61 2300 immersive_weathering:snow_bricks
+> setblock 2278 -60 2300 minecraft:glass
+> setblock 2280 -61 2300 minecraft:torch
+> setblock 2278 -61 2312 minecraft:snow_block
+> setblock 2278 -60 2312 minecraft:glass
+> setblock 2280 -61 2312 minecraft:torch
+> setblock 2284 -61 2300 immersive_weathering:snow_bricks
+> setblock 2284 -60 2300 minecraft:glass
+> setblock 2286 -61 2300 minecraft:torch
+> setblock 2284 -61 2312 minecraft:snow_block
+> setblock 2284 -60 2312 minecraft:glass
+> setblock 2286 -61 2312 minecraft:torch
+> setblock 2290 -61 2300 immersive_weathering:snow_bricks
+> setblock 2290 -60 2300 minecraft:glass
+> setblock 2292 -61 2300 minecraft:torch
+> setblock 2290 -61 2312 minecraft:snow_block
+> setblock 2290 -60 2312 minecraft:glass
+> setblock 2292 -61 2312 minecraft:torch
 > setblock 2200 -61 2324 architects_palette:coarse_snow
 > setblock 2200 -60 2324 minecraft:glass
 > setblock 2202 -61 2324 minecraft:torch
@@ -1488,20 +1537,26 @@ pace 0.2
 pace 2
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
 # BF-FIX judge-2a3 r1126q2a: at randomTickSpeed 1000 the random ticks (about 146 per block in 600 ticks) also roll the melt, so both bricks and blocks read 0 (melting.md: melt ticks about every 5 s plus random ticks); the 600-tick window runs at the default speed (about 6 melt ticks: blocks 0.4 per tick, bricks 0.1) and the speed goes up for the long warp
-> cdevtest tickwarp 600
-waitlog verb=tickwarp end=done 600
-> cdevtest count 2198 -61 2300 2250 -61 2300 immersive_weathering:snow_bricks
-waitlog verb=count block=immersive_weathering:snow_bricks n=\d+ 30
-capture BR1 verb=count block=immersive_weathering:snow_bricks n=(\d+)
-> cdevtest count 2198 -61 2312 2250 -61 2312 minecraft:snow_block
-waitlog verb=count block=minecraft:snow_block n=\d+ 30
-capture BL1 verb=count block=minecraft:snow_block n=(\d+)
-shell python3 -c "import sys; print('after 600 ticks bricks', {BR1}, 'blocks', {BL1}); sys.exit(0 if {BR1} >= {BL1} + 3 else 1)"
-> gamerule randomTickSpeed 1000
-> cdevtest tickwarp 11400
+# 2026-11-29 redesign (r1129cmr BATCH-FAULT: 600 ticks at speed 3 found only about a third of the targets, since a
+# torch does not random tick and a target is found by its own random tick, about 1365 ticks on average, melting.md 2):
+# a 60-tick burst at randomTickSpeed 410 gives each block about 6 random ticks, each finding the torch and rolling the
+# melt, before the first scheduled melt tick (75 to 125 ticks after finding); 16 of each for the sample size
+> gamerule randomTickSpeed 410
+> cdevtest tickwarp 60
 waitlog verb=tickwarp end=done 600
 > gamerule randomTickSpeed 3
-> cdevtest count 2198 -61 2300 2250 -61 2300 immersive_weathering:snow_bricks
+> cdevtest count 2198 -61 2300 2296 -61 2300 immersive_weathering:snow_bricks
+waitlog verb=count block=immersive_weathering:snow_bricks n=\d+ 30
+capture BR1 verb=count block=immersive_weathering:snow_bricks n=(\d+)
+> cdevtest count 2198 -61 2312 2296 -61 2312 minecraft:snow_block
+waitlog verb=count block=minecraft:snow_block n=\d+ 30
+capture BL1 verb=count block=minecraft:snow_block n=(\d+)
+shell python3 -c "import sys; print('after the 60-tick burst bricks', {BR1}, 'of 16, blocks', {BL1}, 'of 16'); sys.exit(0 if {BR1} >= 4 and {BL1} <= 5 else 1)"
+> gamerule randomTickSpeed 1000
+> cdevtest tickwarp 11940
+waitlog verb=tickwarp end=done 600
+> gamerule randomTickSpeed 3
+> cdevtest count 2198 -61 2300 2296 -61 2300 immersive_weathering:snow_bricks
 waitlog verb=count block=immersive_weathering:snow_bricks n=\d+ 30
 capture BR2 verb=count block=immersive_weathering:snow_bricks n=(\d+)
 > cdevtest count 2198 -61 2324 2250 -61 2324 minecraft:gravel

@@ -68,6 +68,9 @@ look hp (100 - hp = damage): plain about 16; lone web about x0.85; 3 stacked abo
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassThrough.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassTier.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassRule.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassResult.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassState.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassMath.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassValues.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassCounts.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassCountData.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassChunkHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassTierSlot.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassGrowth.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/InsideBlocksMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BlockStatePassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LevelChunkPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassProjectiles.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassGroup.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassImpact.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/ProjectilePassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/EntityPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Passthrough,Tier,breakStallTicks,projectiles,denseFrom,surrounded,neighbours kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js#break,cobweb,snowball,ender_pearl
 @owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 # forceload added (r1126q R2 prescreen, 2026-11-26): the batch boots without SQ-PS15B-01, whose forceload covered this
+# BF-FIX judge r1129cmr 2026-11-29: P did not exist (the batch boots without SQ-PS15B-01 and the row has no bot spawn: every zpth use failed with gameMode from null, count n=0 vacuous); spawn P at the first throw point
+> execute unless entity P run pbot spawn P 1091.5 -57 994.5 minecraft:overworld survival
+sleep 3
 > forceload add 1070 980 1110 1020
 > fill 1090 -57 1000 1092 -55 1002 minecraft:cobweb
 > fill 1091 -58 994 1091 -58 996 minecraft:stone
@@ -104,6 +107,10 @@ look 995.5 snowball and pearl: slow in the edge cell (z about 1000.7), gone abou
 @fails `PassThrough.neighbours` SIDES, `denseFrom` 3
 @from batches/r1116/ps15b_a.qb
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1116 ps15b_a P2-setup
+# BF-FIX judge r1129cmr 2026-11-29: the section server is peaceful (prep_srv default), which discards summoned zombies (probe: none found); difficulty normal and night (no daylight burn) for the row, as SQ-PS15B-01 (gotchas: Difficulty, spawning and mobs)
+> difficulty normal
+> time set night
+> gamerule doDaylightCycle false
 > forceload add 992 976 1231 1215
 > execute unless entity P run pbot spawn P 1000.5 -60 990.5 minecraft:overworld survival
 sleep 3
@@ -171,6 +178,8 @@ sleep 1
 > pbot moveto P 1006.5 1158.5 walk 400
 sleep 9
 look bot walk through the middle row (x 1002) vs open grass (x 1006): speed_bps about half inside the field (plus farmland); P standing mods above
+> gamerule doDaylightCycle true
+> time set noon
 
 ## SQ-PS15B-04 | webs: cross (3 faces) dense; cube center surrounded (hangs, bot jump climbs, sneak sinks); cube open above: dense, falls slowly
 @group A
@@ -179,6 +188,10 @@ look bot walk through the middle row (x 1002) vs open grass (x 1006): speed_bps 
 @fails `PassRule.cell` `surroundedCount`, `[surface.passthrough.cobweb] surroundedAt`
 @from batches/r1116/ps15b_a.qb
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1116 ps15b_a P2-setup
+# BF-FIX judge r1129cmr 2026-11-29: the section server is peaceful (prep_srv default), which discards summoned zombies (probe: none found); difficulty normal and night (no daylight burn) for the row, as SQ-PS15B-01 (gotchas: Difficulty, spawning and mobs)
+> difficulty normal
+> time set night
+> gamerule doDaylightCycle false
 > forceload add 992 976 1231 1215
 > execute unless entity P run pbot spawn P 1000.5 -60 990.5 minecraft:overworld survival
 sleep 3
@@ -220,6 +233,8 @@ sleep 3
 > tag P remove P
 > tp P 1000.5 -60 990.5
 look z04x -0.65 (0.35); z04c y stays about -59 (hangs); z04o falls slowly to the bottom (not hanging); P in the cube centre: y steady, jump climbs about 0.07 b/t, sneak sinks about 0.05 b/t
+> gamerule doDaylightCycle true
+> time set noon
 
 ## SQ-PS15B-05 | timing on: cows penned in a ripe 7x7 field 60 s, counts= near 0 after the first window; right-click harvest and replant do not raise it; young crops not slowed
 @group A
@@ -227,6 +242,14 @@ look z04x -0.65 (0.35); z04c y stays about -59 (hangs); z04o falls slowly to the
 @pass after the first window the `counts=` field stays near 0 (baked); harvest and replant do not raise it; the slowdown follows the growth (young crops not slowed)
 @fails `PassCounts.changesCounts` (same block = keep), `mixin/LevelChunkPassMixin` applied
 @from batches/r1116/ps15b_a.qb
+# BF-FIX judge r1129cmr 2026-11-29: prep servers run spawn-animals=false and discard every cow (probe: none found), and the srv toml has timing = false so no [passthrough-timing] line came: restart once with spawn-animals=true (as SQ-PS15B-23), timing on by toml + cdevreload; timing back off at the end
+edit sed -i -e 's/^spawn-animals=.*/spawn-animals=true/' server.properties
+restart
+bootexpect Done \(
+> forceload add 992 976 1231 1215
+sleep 3
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml debug.passthrough timing true
+> cdevreload compat
 > fill 1039 -60 1149 1047 -60 1157 minecraft:oak_fence
 > fill 1040 -60 1150 1046 -60 1156 minecraft:air
 > fill 1040 -61 1150 1046 -61 1156 minecraft:farmland[moisture=7]
@@ -252,6 +275,8 @@ count \[passthrough-timing\] side=server .*counts=0 >= 3
 sleep 25
 > zpth mod c05
 look timing lines: counts= high in the first window after the setup, then near 0 for the 60 s; after the harvest (row z 1153: ages reset) and the replant row (z 1155 age 0) counts stays near 0; cows on age-0 cells mod none (Create harvester pass not run)
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml debug.passthrough timing false
+> cdevreload compat
 
 ## SQ-PS15B-06 | 5x5 field: edge cell (3 of 4) dense; break its inner neighbour: 2 of 4 at once (0.75); plant it again: dense again with the seedling
 @group A
@@ -259,6 +284,13 @@ look timing lines: counts= high in the first window after the setup, then near 0
 @pass break: the neighbor drops to 3 of 4 or less at once (0.75 at 2); plant: back to dense at once, with the new seedling (age 0) counting
 @fails `PassCounts.blockChanged`, `PassCountData.remove`
 @from batches/r1116/ps15b_a.qb
+# BF-FIX judge r1129cmr 2026-11-29: the section server is peaceful (prep_srv default), which discards summoned zombies (probe: none found); difficulty normal and night (no daylight burn) for the row, as SQ-PS15B-01 (gotchas: Difficulty, spawning and mobs)
+> difficulty normal
+> time set night
+> gamerule doDaylightCycle false
+# forceload added (judge r1129cmr): the row had none and relied on an earlier row
+> forceload add 992 976 1231 1215
+sleep 3
 > fill 1060 -61 1150 1064 -61 1154 minecraft:farmland[moisture=7]
 > fill 1060 -60 1150 1064 -60 1154 minecraft:wheat[age=7]
 > summon minecraft:zombie 1060.5 -60 1152.5 {Tags:["z06","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:100d}],Health:100f}
@@ -276,6 +308,8 @@ sleep 0.3
 sleep 1
 > zpth mod z06
 look z06: -0.500, after the break -0.250 at once, after the planting -0.500 at once; state wheat[age=0]
+> gamerule doDaylightCycle true
+> time set noon
 
 ## SQ-PS15B-07 | one ripe wheat with 3 age-0 wheat on its sides: ripe dense 0.50x, seedling none
 @group A
@@ -284,6 +318,10 @@ look z06: -0.500, after the break -0.250 at once, after the planting -0.500 at o
 @fails `PassThrough.rule` (growth on the block itself only)
 @from batches/r1116/ps15b_a.qb passed
 # self-contained since r1118 (judge-10, 2026-11-18): forceload ("That position is not loaded")
+# BF-FIX judge r1129cmr 2026-11-29: the section server is peaceful (prep_srv default), which discards summoned zombies (probe: none found); difficulty normal and night (no daylight burn) for the row, as SQ-PS15B-01 (gotchas: Difficulty, spawning and mobs)
+> difficulty normal
+> time set night
+> gamerule doDaylightCycle false
 > forceload add 992 976 1231 1215
 sleep 3
 > fill 1079 -61 1151 1083 -61 1154 minecraft:farmland[moisture=7]
@@ -298,6 +336,8 @@ sleep 3
 > zpth mod z07s
 expect \[zpth\] mod z07r minecraft:zombie mod=-0\.500
 expect \[zpth\] mod z07s minecraft:zombie mod=(none|-?0\.000)
+> gamerule doDaylightCycle true
+> time set noon
 
 ## SQ-PS15B-08 | chunk border x 1007 / 1008: wheat field and web cube straddling it; same mods both sides; bot crosses; no moved wrongly
 @group A
@@ -306,6 +346,10 @@ expect \[zpth\] mod z07s minecraft:zombie mod=(none|-?0\.000)
 @fails `PassCounts.onChunkLoad` edge drops, `Saved` capability load
 @from batches/r1116/ps15b_a.qb
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1116 ps15b_a P2-setup
+# BF-FIX judge r1129cmr 2026-11-29: the section server is peaceful (prep_srv default), which discards summoned zombies (probe: none found); difficulty normal and night (no daylight burn) for the row, as SQ-PS15B-01 (gotchas: Difficulty, spawning and mobs)
+> difficulty normal
+> time set night
+> gamerule doDaylightCycle false
 > forceload add 992 976 1231 1215
 > execute unless entity P run pbot spawn P 1000.5 -60 990.5 minecraft:overworld survival
 sleep 3
@@ -346,9 +390,13 @@ sleep 12
 reject moved wrongly
 look z08c y about -59 (hangs); bot crossings end reached (or note); left/right mods equal
 > tp P 1000.5 -60 990.5
+> gamerule doDaylightCycle true
+> time set noon
 
 ## SQ-PS15B-09 | boot 1 on the instance (r1115-model) toml: migration line, new table shape
 @group A
+@superseded none (migration dropped 2026-11-22: creative_compat.md "Config", PR-CP-17)
+@reviewed 2026-11-30
 @commands Boot once with the r1115 srv toml (RING / CUBE, denseFrom 6, `[surface.passthrough.leaf_pile]`)
 @pass log line "pass-through tables moved to the 2026-11-15 model"; toml has SIDES / FACES, denseFrom 3, surroundedAt 6, `[surface.passthrough.layers]`, no leaf_pile; second boot: no line
 @fails `PassConfigMigration`
@@ -357,12 +405,12 @@ bootexpect pass-through tables moved to the 2026-11-15 model
 shell grep -c 'neighbours = "SIDES"' config/creativecompat-common.toml; grep -c 'neighbours = "FACES"' config/creativecompat-common.toml; grep -c 'neighbours = "RING"\|neighbours = "CUBE"' config/creativecompat-common.toml; grep -c 'denseFrom = 3' config/creativecompat-common.toml; grep -c 'surroundedAt = 6' config/creativecompat-common.toml; grep -c 'passthrough.layers\]' config/creativecompat-common.toml; grep -c 'passthrough.leaf_pile\]' config/creativecompat-common.toml; true
 look shell: SIDES >= 1, FACES >= 1, RING/CUBE 0, denseFrom 3 in every table, surroundedAt 6 in every table, layers 1, leaf_pile 0 (second boot: SQ-PS15B-09b)
 
-## SQ-PS15B-10 | layer tier (G7.4): snow 1-7 walk-through 1.0 to 0.4, 8 a snow block; leaf pile to 0.6 at 8; bamboo leaves and full bamboo leaves on one 8-layer scale to 0.6 at 8; sand, ashes, fodder, sawdust never
+## SQ-PS15B-10 | layer tier (G7.4, 2.1a): snow 1-7 walk-through 1.0 to 0.514 (0.40 at 8, entered from deep snow only: SQ-PS15B-28), 8 stays a layer; leaf pile to 0.6 at 8; bamboo leaves and full bamboo leaves on one 8-layer scale to 0.6 at 8; sand, ashes, fodder, sawdust never
 @group A
 @commands Layered blocks with a zombie (speed 0) in each height (setblock with `layers=`): snow 1 to 8, IW oak leaf pile 1 to 8, Twigs bamboo leaves 1 to 4, `creativecompat:bamboo_leaves_full` 5 to 8, IW sand layer, Supplementaries ash and fodder 1 to 8, IE sawdust 1 to 9; zombie y; then a random-tick burst on a lone 8-layer snow
-@pass snow modifier none, -0.1, -0.2 ... -0.6 for 1 to 7, the zombie stands at y -60 (inside, no collision), 8 none; leaf pile none at 1, -0.057 ... -0.4 at 8; bamboo (Twigs 1 to 4, then full 5 to 8) as the leaf pile: none at 1, -0.057, -0.114, -0.171, then -0.229, -0.286, -0.343, -0.4 (one rising scale, no step back at 5); sand, ash, fodder, sawdust: none at every height (not walk-through); the 8-layer snow becomes a snow block
+@pass snow modifier none, -0.086, -0.171, -0.257, -0.343, -0.429, -0.514 for 1 to 7 (2026-11-30 respread to 0.40 at 8, plan_passthrough.md 2.1a), the zombie stands at y -60 (inside, no collision), 8 none (dropped from above it lands on top: solid from above); leaf pile none at 1, -0.057 ... -0.4 at 8; bamboo (Twigs 1 to 4, then full 5 to 8) as the leaf pile: none at 1, -0.057, -0.114, -0.171, then -0.229, -0.286, -0.343, -0.4 (one rising scale, no step back at 5); sand, ash, fodder, sawdust: none at every height (not walk-through); the 8-layer snow stays a layer (R5)
 @fails `PassRule.layerWalk` (H = max for leaf layers, max - 1 for snow), tags `creativecompat:passthrough_layers` / `_open` (passthrough_tags.js), `SnowLayers.collision` / `SnowLayerPassMixin`
-@reviewed 2026-11-26
+@reviewed 2026-11-30
 # written 2026-11-17 for plan_post_scratch_1115.md G7.4 (replaces the r1116 D2 version); superflat group A, stand at -60
 # BF-FIX judge-3 r1124fx: the section's server is peaceful (prep_srv default), which discards the summoned zombies (probe: none found); difficulty normal for the row (gotchas: Difficulty, spawning and mobs; PTH.qb preps it)
 > difficulty normal
@@ -531,12 +579,12 @@ sleep 10
 > zpth mod z10sawdust8
 > zpth mod z10sawdust9
 expect \[zpth\] mod z10snow1 minecraft:zombie mod=(none|-?0\.000)
-expect \[zpth\] mod z10snow2 minecraft:zombie mod=-0\.100
-expect \[zpth\] mod z10snow3 minecraft:zombie mod=-0\.200
-expect \[zpth\] mod z10snow4 minecraft:zombie mod=-0\.300
-expect \[zpth\] mod z10snow5 minecraft:zombie mod=-0\.400
-expect \[zpth\] mod z10snow6 minecraft:zombie mod=-0\.500
-expect \[zpth\] mod z10snow7 minecraft:zombie mod=-0\.600
+expect \[zpth\] mod z10snow2 minecraft:zombie mod=-0\.086
+expect \[zpth\] mod z10snow3 minecraft:zombie mod=-0\.171
+expect \[zpth\] mod z10snow4 minecraft:zombie mod=-0\.257
+expect \[zpth\] mod z10snow5 minecraft:zombie mod=-0\.343
+expect \[zpth\] mod z10snow6 minecraft:zombie mod=-0\.429
+expect \[zpth\] mod z10snow7 minecraft:zombie mod=-0\.514
 expect \[zpth\] mod z10snow8 minecraft:zombie mod=(none|-?0\.000)
 expect \[zpth\] mod z10leaf1 minecraft:zombie mod=(none|-?0\.000)
 expect \[zpth\] mod z10leaf2 minecraft:zombie mod=-0\.057
@@ -601,12 +649,12 @@ expect ps15b10 snow8 became a snow block
 reject \[cdevtest\] .*done=0
 look z10snow5 Pos[1] is -60.0 (stands on the ground inside the snow, not on the 4-layer collision at -59.5)
 
-## SQ-PS15B-11 | snow layers on top vs through: leather boots stand on 5 layers (snow surface speed), sneak sinks; bare feet walk through (no BlockRunner modifier); sand layer only BlockRunner dust
+## SQ-PS15B-11 | snow layers on top vs through: leather boots stand on 5 layers (snow surface speed), sneak sinks; bare feet walk through (no BlockRunner modifier); an 8th layer placed by hand stays a layer (R5); sand layer only BlockRunner dust
 @group A
 @commands Bot P on snow layers 5 (x 1100 to 1104): bare feet attribute dump and y; leather boots: y and dump, then sneak 2 s: y; placing an 8th layer by hand on a 7-layer pile; sand layers 3 to 5: dump
-@pass bare feet: y -60, only the pass-through modifier (a1386f64-...) at -0.4, no BlockRunner modifier; leather boots: y -59.375 (5 of 8 layers), only BlockRunner's snow modifier (0.75), no pass-through modifier; sneaking in boots: y -60 and the pass-through modifier back; the 8th layer placed by hand gives a snow block; sand 3 to 5: only BlockRunner (dust 0.85), no pass-through modifier
-@fails `SnowLayers.collision` (standsOn, isAbove, isDescending), `SnowLayerPassMixin` getStateForPlacement, blocktags.js `runner.snow` with `b.snow`
-@reviewed 2026-11-17
+@pass bare feet: y -60, only the pass-through modifier (a1386f64-...) at -0.343 (5 layers, 2026-11-30 respread), no BlockRunner modifier (blockrunner.md tier table, snow row: wading is the layer tier); leather boots: y -59.375 (5 of 8 layers), only BlockRunner's snow modifier (0.75), no pass-through modifier; sneaking in boots: y -60 and the pass-through modifier back; the 8th layer placed by hand gives snow[layers=8], not a snow block (snow_real_magic.md R5, snowFullBecomesBlock = false since 2026-11-25); sand 3 to 5: only BlockRunner (dust 0.85), no pass-through modifier
+@fails `SnowLayers.collision` (standsOn, isAbove, isDescending), `PassThrough.evaluate` / `touchesOutline` for a sunk player in boots, `SnowLayerPassMixin` getStateForPlacement, blocktags.js `runner.snow` with `b.snow`
+@reviewed 2026-11-30
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassThrough.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassTier.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassRule.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassResult.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassState.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassMath.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassValues.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassCounts.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassCountData.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassChunkHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassTierSlot.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassGrowth.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/InsideBlocksMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BlockStatePassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LevelChunkPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/SnowLayers.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/SurfaceLayers.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/SurfaceSpeeds.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/SurfaceTier.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/LayerMotion.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SnowLayerPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SnowLayerReplaceMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SnowMobMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BlockRunnerBlockStateMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BlockRunnerSpeedConfigMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/IwLayerCollisionMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/IwLayerRulesMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Passthrough,Tier,snowLightVolume,snowMaxSlow,minLayers,snowWalkThrough,snowFullBecomesBlock,Surface,speed kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js#layers,snow_layer_light kubejs/data/creativecompat/kubejs/tags/blocktags.js#runner.snow,runner.dust,sand_layer,surface_layers,snow:,dust:
 @owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 # written 2026-11-17 for G7.4 (replaces the r1116 version: snow layers now have an on-top speed in leather boots)
@@ -626,11 +674,17 @@ sleep 2
 sleep 2
 > zpth attrs P
 > data get entity P Pos[1]
+> zpth pass P
 > pbot sneak P on
 sleep 2
 > zpth attrs P
 > data get entity P Pos[1]
+# diagnostic 2026-11-29 (r1129cmr: sunk in boots at y -60 had no pass-through modifier): fresh evaluate vs stored result
+> zpth pass P
 > pbot sneak P off
+sleep 1
+> zpth attrs P
+> zpth pass P
 > item replace entity P armor.feet with minecraft:air
 > setblock 1108 -60 1146 minecraft:snow[layers=7]
 > item replace entity P weapon.mainhand with minecraft:snow
@@ -638,7 +692,10 @@ sleep 2
 sleep 1
 > pbot use P 1108 -60 1146 up
 sleep 1
-> execute if block 1108 -60 1146 minecraft:snow_block run say ps15b11 placed 8th layer is a snow block
+# 2026-11-29 (owner, R5 stands): a full layer stays a layer; the snow block rule is off (snowFullBecomesBlock = false)
+> cdevtest state 1108 -60 1146
+> cdevtest state 1108 -59 1146
+> execute if block 1108 -60 1146 minecraft:snow[layers=8] if block 1108 -59 1146 minecraft:air run say ps15b11 placed 8th layer stays a full layer
 > setblock 1109 -60 1150 immersive_weathering:sand_layer_block[layers=3]
 > tp P 1109.5 -59 1150.5
 sleep 2
@@ -649,9 +706,9 @@ sleep 2
 > zpth attrs P
 > item replace entity P weapon.mainhand with minecraft:air
 > fill 1100 -60 1145 1112 -60 1150 minecraft:air
-expect ps15b11 placed 8th layer is a snow block
+expect ps15b11 placed 8th layer stays a full layer
 reject verb=pbot\.\S+ .*error=
-look attrs: bare feet only a1386f64 at -0.4 and Pos[1] -60.0; boots: no a1386f64, BlockRunner snow modifier, Pos[1] -59.375; sneaking: a1386f64 back and Pos[1] -60.0; sand 3 and 5: BlockRunner only (dust), no a1386f64.
+look attrs: bare feet only a1386f64 at -0.343 (no 23237052 Block speed boost) and Pos[1] -60.0; boots: no a1386f64, BlockRunner snow modifier, Pos[1] -59.375; sneaking: a1386f64 back and Pos[1] -60.0 (the second `[zpth] pass P` line: fresh any=true, walk below 1; if fresh is true and stored is not, the hook did not run that tick); sand 3 and 5: BlockRunner only (dust), no a1386f64.
 
 ## SQ-PS15B-12
 @group A
@@ -755,7 +812,7 @@ shell python3 -c "import json;d=json.load(open('kubejs/exported/perf/passthrough
 ## CQ-PS15B-01
 @group client
 @commands WTHIT on: the SQ-PS15B-03 field (middle, corner), the -04 webs, a 3-layer and a 6-layer snow pile
-@pass `Neighbors: 4 of 4` / `2 of 4`, `Neighbors: 3 of 6` / `6 of 6` with `Fall Through: stopped`; 3 layers: `Walk Through: 0.75x (3 of 8 layers)`; 6 layers: the Run Speed line, no Walk Through
+@pass `Neighbors: 4 of 4` / `2 of 4`, `Neighbors: 3 of 6` / `6 of 6` with `Fall Through: stopped`; 3 layers: `Walk Through: 0.83x (3 of 8 layers)` (2026-11-30 respread); 6 layers: the Run Speed line, no Walk Through
 @fails `PassThroughFormat`, `WthitRunSpeed.passThrough` layered branch
 @reviewed 2026-11-16
 # WTHIT text is drawn, not read back: shots for the judge, one per target
@@ -775,7 +832,7 @@ do {"look": {"from": "20.5 103.5 8", "at": "20.5 101.2 10.5"}}
 shot wthit_snow_3
 do {"look": {"from": "23.5 103.5 8", "at": "23.5 101.5 10.5"}}
 shot wthit_snow_6
-look middle `Neighbors: 4 of 4`, corner `2 of 4`; web cube `Neighbors: 6 of 6` with `Fall Through: stopped` (a 3-of-6 web cell: the cube face); snow 3: `Walk Through: 0.75x (3 of 8 layers)`; snow 6: the Run Speed line, no Walk Through
+look middle `Neighbors: 4 of 4`, corner `2 of 4`; web cube `Neighbors: 6 of 6` with `Fall Through: stopped` (a 3-of-6 web cell: the cube face); snow 3: `Walk Through: 0.83x (3 of 8 layers)` (2026-11-30 respread); snow 6: the Run Speed line, no Walk Through
 ## CQ-PS15B-02
 @group client
 @commands Client toml `[surface.wthit] passThrough = false` saved with `sed -i`, then the client-side reload of `/cdevreload compat`
@@ -797,8 +854,8 @@ look middle `Neighbors: 4 of 4`, corner `2 of 4`; web cube `Neighbors: 6 of 6` w
 @@text leafJumpLayers 5 / leafJumpFactor 0.9 / leafFallSpeed 0.24, thornChance 0.25 / thornLayers 6 / thornMinSpeed 1.0 /
 @@text thornCooldownTicks 20, pathBlockLayers 6, bambooLeafChance 0.0005 / bambooLeafMaxLayers 4, leafOverlay true (removed 2026-11-19).
 @@table
-## SQ-PS15B-13 | layers fall and stack: snow 3 onto 2 -> 5, snow 3 onto 7 -> snow block + 2 above, salt 2 onto 7 -> salt block (9 layers = 1 block), bamboo 3 onto 3 -> full 6, sawdust onto air -> lands, snow into water -> snowballs
-@reviewed 2026-11-20
+## SQ-PS15B-13 | layers fall and stack: snow 3 onto 2 -> 5, snow 3 onto 7 -> full layer (8) + 2 above (R5), salt 2 onto 7 -> salt block (9 layers = 1 block), bamboo 3 onto 3 -> full 6, sawdust onto air -> lands, snow into water -> snowballs
+@reviewed 2026-11-29
 @group A
 @commands Each pile sits on a stone block 4 above the ground (or over a water pool); the stone is removed and the pile falls onto the ground pile below
 @pass the merged states as in the title (one `say` line each); the water case leaves 3 snowballs as an item entity and no snow
@@ -827,13 +884,17 @@ sleep 1
 > fill 1300 -57 1300 1315 -57 1300 minecraft:air replace minecraft:stone
 sleep 4
 > execute if block 1300 -60 1300 minecraft:snow[layers=5] run say ps15b13 snow 2+3 = 5
-> execute if block 1303 -60 1300 minecraft:snow_block if block 1303 -59 1300 minecraft:snow[layers=2] run say ps15b13 snow 7+3 = block + 2
+# diagnostic added judge r1129cmr 2026-11-29 (snow 7+3 said nothing in r1129cmr, passed 2026-11-24): states of the two cells
+> cdevtest state 1303 -60 1300
+> cdevtest state 1303 -59 1300
+# 2026-11-29 (owner, R5 stands): the merge caps at 8 layers and stays a layer (snowFullBecomesBlock = false), the rest lands on top
+> execute if block 1303 -60 1300 minecraft:snow[layers=8] if block 1303 -59 1300 minecraft:snow[layers=2] run say ps15b13 snow 7+3 = 8 + 2
 > execute if block 1306 -60 1300 salt:salt_block if block 1306 -59 1300 minecraft:air run say ps15b13 salt 7+2 = block
 > cdevtest state 1309 -60 1300
 > execute if block 1312 -60 1300 immersiveengineering:sawdust[layers=4] run say ps15b13 sawdust landed
 > execute if entity @e[type=minecraft:item,x=1314,y=-62,z=1299,dx=3,dy=3,dz=3,nbt={Item:{id:"minecraft:snowball",Count:3b}}] run say ps15b13 water drop 3 snowballs
 expect ps15b13 snow 2\+3 = 5
-expect ps15b13 snow 7\+3 = block \+ 2
+expect ps15b13 snow 7\+3 = 8 \+ 2
 expect ps15b13 salt 7\+2 = block
 expect verb=state pos=1309,-60,1300 state="?creativecompat:bamboo_leaves_full\[.*layers=6
 expect ps15b13 sawdust landed
@@ -1163,3 +1224,81 @@ look shot before and restored: book button right of Back to Game; shot off: no b
 @pass walking: small dust puffs at the feet about every other tick, colored like the block (iron dust gray, sawdust tan, red powder red); standing still: none; landing: a burst of about 6 puffs; the cow puffs too; Supplementaries ash unchanged (its own ash particles, no doubles); off: no puffs
 @fails `DustParticles.onClientTick`, `DustParticles.dustPos` (in a layer vs on a full block), `DustParticles.color` (tint else map color), tag `creativecompat:dust_particles` (blocktags.js)
 @draft client shots
+
+@@section 6
+@@title SQ-PS15B-28 Full snow layer: entered only from deep snow, stood on from above, 2026-11-30 ([plan_passthrough.md](../plan_passthrough.md) 2.1a, owner 2026-11-30; TODO `creative-compat-publish #31`)
+@@date 2026-11-30
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/plan_passthrough.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/SnowLayers.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassRule.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassValues.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassThrough.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SnowLayerPassMixin.java
+
+## SQ-PS15B-28 | full snow layer (8): walked into from 4 layers (wades at 0.40x), a wall from bare ground or 3 layers (the bot jumps and stands on top at full block height), sneaking on top does not sink, 6 layers hop only 0.63
+@group A
+@commands Bare-feet bot P walks east from a 4-layer strip, from grass and from a 3-layer strip into 8-layer strips (moveto jumps when blocked); y and modifiers after each; tp on top of 8 layers and sneak 2 s; jump in place from 6 layers
+@pass from 4 layers: P ends inside the 8-layer strip at y -60.0 with the pass-through modifier a1386f64 at -0.600 (walk 0.40); from grass and from 3 layers: P ends on top of the 8-layer strip at y -59.0 (full block height, 16 px); sneaking on top of 8 layers: y stays -59.0; jump from 6 layers: highest y below -59.3 (the 0.63-block powder snow hop cannot reach the top)
+@fails `SnowLayers.collision` full-layer branch, `SnowLayers.entersFull` / `deepIn` (`snowFullEnterLayers` 4), `PassRule.layerWalk` fullWalks (H = 8), `PassValues` sync format 5
+@reviewed 2026-11-30
+> difficulty normal
+> time set noon
+> gamerule doDaylightCycle false
+> forceload add 992 976 1231 1215
+> execute unless entity P run pbot spawn P 1000.5 -60 990.5 minecraft:overworld survival
+sleep 3
+> pbot moveto-stop P
+> pbot sneak P off
+> item replace entity P armor.feet with minecraft:air
+> fill 1148 -61 1196 1170 -61 1212 minecraft:grass_block
+> fill 1148 -60 1196 1170 -55 1212 minecraft:air
+> fill 1150 -60 1200 1152 -60 1200 minecraft:snow[layers=4]
+> fill 1153 -60 1200 1158 -60 1200 minecraft:snow[layers=8]
+> fill 1153 -60 1203 1158 -60 1203 minecraft:snow[layers=8]
+> fill 1150 -60 1206 1152 -60 1206 minecraft:snow[layers=3]
+> fill 1153 -60 1206 1158 -60 1206 minecraft:snow[layers=8]
+> fill 1160 -60 1209 1164 -60 1211 minecraft:snow[layers=8]
+> setblock 1162 -60 1210 minecraft:snow[layers=6]
+# A: from 4 layers into 8 -> inside, wading
+> tp P 1150.5 -60 1200.5 -90 0
+sleep 2
+> pbot moveto P 1155.5 1200.5 walk 200
+waitlog verb=pbot\.moveto bot=P end= 30
+> execute if entity P[x=1153,y=-60,z=1200,dx=5,dy=0.4,dz=0.9] run say ps15b28 A entered 8 from 4
+> zpth attrs P
+> data get entity P Pos[1]
+# B: from grass -> blocked, the bot jumps onto the top
+> tp P 1150.5 -60 1203.5 -90 0
+sleep 2
+> pbot moveto P 1155.5 1203.5 walk 200
+waitlog verb=pbot\.moveto bot=P end= 30
+> execute if entity P[x=1153,y=-59.05,z=1203,dx=5,dy=0.1,dz=0.9] run say ps15b28 B on top from grass
+> data get entity P Pos
+# C: from 3 layers -> same as grass
+> tp P 1150.5 -60 1206.5 -90 0
+sleep 2
+> pbot moveto P 1155.5 1206.5 walk 200
+waitlog verb=pbot\.moveto bot=P end= 30
+> execute if entity P[x=1153,y=-59.05,z=1206,dx=5,dy=0.1,dz=0.9] run say ps15b28 C on top from 3
+> data get entity P Pos
+# D: sneaking on top of 8 layers does not sink
+> tp P 1161.5 -59 1209.5
+sleep 2
+> pbot sneak P on
+sleep 2
+> execute if entity P[x=1161,y=-59.05,z=1209,dx=0.9,dy=0.1,dz=0.9] run say ps15b28 D sneak stays on top
+> data get entity P Pos[1]
+> pbot sneak P off
+# E: jump in place from 6 layers (surrounded by 8): the hop stays below the top
+> tp P 1162.5 -60 1210.5
+sleep 2
+> tag P add P
+> zpth watch P 30 2
+> zpth input P jump
+sleep 1
+> zpth input P none
+sleep 2
+> fill 1148 -60 1196 1170 -60 1212 minecraft:air
+expect ps15b28 A entered 8 from 4
+expect ps15b28 B on top from grass
+expect ps15b28 C on top from 3
+expect ps15b28 D sneak stays on top
+reject verb=pbot\.\S+ .*error=
+look A: zpth attrs shows a1386f64 at -0.600; E: the watch lines' y stay below -59.3 while P jumps (no line at -59.0)
