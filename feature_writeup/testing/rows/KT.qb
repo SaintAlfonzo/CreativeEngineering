@@ -71,16 +71,25 @@ expect "minecraft:sugar"
 ## SQ-KT-25 | /kttest and /kctest against the moved code
 @group A
 @commands copy `tools/kitchen_probe/cfb_kitchen_probe.js` and `cfb_corner_probe.js`, `/kttest`, `/kctest`
-@pass same results as the last run (kt 30 of 34 with the known KT-15d / KT-17 expectation fails, kc 9 of 9)
+@pass kt 34 of 34 (2026-11-01; the old KT-15d / KT-17 expectation fails pass since), kc 9 of 9; the oven checks KT-01 and KT-04a/b need the oven's chunk ticking (forceload plus a bot, below)
 @fails probe updated 2026-10-31 (`BAConfig`); a class-not-found: the member jar not nested
 @from batches/r1101/p1_server.qb
+@reviewed 2026-11-30
+# r1130w2 (2026-11-30): the probes build at x -2..13, z -2..4 (chunks -1..0); with no player or forceload there the oven
+# never ticked (KT-01 burnTime 0/0, KT-04a/b no bottles); forceload and a bot keep the area ticking
+> forceload add -16 -16 15 15
+> execute unless entity kt25 run pbot spawn kt25 6 -60 10 minecraft:overworld survival
+sleep 3
 > kttest
 sleep 20
 > kctest
 sleep 10
-count \[kttest\] PASS >= 28
+count \[kttest\] PASS >= 34
+reject \[kttest\] FAIL
 count \[kctest\] PASS >= 9
-look kt 30 of 34 expected with the known KT-15d / KT-17 expectation fails; kc 9 of 9; any class-not-found = member jar not nested
+look kt 34 of 34, kc 9 of 9; a KT-01 / KT-04 FAIL on this ticking area is a product fault (CfB oven, Creative Delight `CfbOvenFuelMixin`); any class-not-found = member jar not nested
+> pbot remove kt25
+> forceload remove -16 -16 15 15
 
 ## CQ-KT-22 | Cooking for Blockheads member: fridge box and racks
 @group client

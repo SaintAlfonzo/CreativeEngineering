@@ -98,10 +98,11 @@ expect creativeengineering:phase": 1b
 @pass hardness 50, needs diamond pickaxe
 @fails startup modification or tags not loaded
 @from batches/r1106spf/b1.qb
+@reviewed 2026-11-30
 > execute if block 20 -60 -20 #minecraft:mineable/pickaxe
 > execute if block 20 -60 -20 #minecraft:needs_diamond_tool
 count Test passed == 2
-look hardness is a client check (CQ-MBX-08, WTHIT); docs disagree: changelog 1.1.05 says 25, the pass line and mob_block_tweaks.md say obsidian (50)
+look hardness is a client check (CQ-MBX-08, WTHIT). No disagreement: startup `changes/block_properties.js` sets 50 / 1200 and requires a tool (unchanged since 1.1.05, mob_block_tweaks.md 2.9); the 1.1.05 changelog's "(hardness 25, any tool)" is the old Quark value in brackets (changelog.md 3.6)
 
 ## SQ-MBX-06 | Create drill cannot break it
 @group A
