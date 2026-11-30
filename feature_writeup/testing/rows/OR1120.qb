@@ -118,6 +118,20 @@ expect verb=rdetail id=creativedelight:createsequencedassembly/suspiciousbaconan
 expect verb=rdetail id=hostiledelight:susbanderecp
 reject verb=\S+ .*done=0
 
+## SQ-HTD-04 | Frozen Flesh removed: no recipe, no food type tag
+@group A
+@commands `cdevtest recipes hostiledelight:ffleshrecp`; tag probe `creativedelight:food_type/hazard`
+@pass the recipe is absent; the hazard tag does not hold Frozen Flesh and still holds Rotten Ham
+@fails CD jar older than the `hostile_items.js` push (restart needed); `recipes.js` removal not reached
+@jars creativedelight
+> cdevtest recipes hostiledelight:ffleshrecp
+> cdevtest tag item creativedelight:food_type/hazard
+waitlog verb=tag kind=item tag=creativedelight:food_type/hazard 60
+expect verb=recipes text=hostiledelight:ffleshrecp n=0\b
+expect verb=tag kind=item tag=creativedelight:food_type/hazard n=\d+ ids=(\S*,)?hostiledelight:rottenham(,|$)
+reject verb=tag kind=item tag=creativedelight:food_type/hazard .*hostiledelight:frozen_flesh
+reject verb=\S+ .*done=0
+
 ## CQ-HTD-03 | names: Green Eggs and Ham, Magma Gummy, Slime Gummy, Guardian Shell
 @group client
 @commands JEI search: green eggs, gummy, guardian shell

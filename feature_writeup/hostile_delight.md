@@ -505,7 +505,9 @@ Notes, as rows:
   Guardian Ratty, Guardian Burger and Sandwich, Gazing, Vein, Trembling, Swelling and Crawling Cookies, Magical Butter, Soda,
   Blazing Ale, Marine Cocktail, Dragon Tonic, Sunset Ade. CD `baking.js` lines 84-86 still rebuild several of these cookies
   on dough (`cooking/oven #6`), and `items/jars #3` lists Hostile cookies for jars: both shrink. Guardian Ratty is on this list
-  and also has a recipe note (`#50`): open question.
+  and also has a recipe note (`#50`): open question. **Built 2026-11-29 (owner, chat), Frozen Flesh only:** a removed
+  item (CD startup `hostiledelight/hostile_items.js`) and its recipe `hostiledelight:ffleshrecp` removed in
+  `hostiledelight/recipes.js`; the rest of the list is open.
 - **Blazing line (`#45`):** Blazing Apple shows its effects and is marked for effect balancing (Fire Resistance). Ardent Sauce
   renamed Blazing Sauce: Apple Sauce jar, 2 Blaze Powder and a bowl, with the Blazing Apple's Fire Resistance effects, a more
   blaze-powder-efficient route than the apple. Emitting Cookie renamed Blazing Cookie, Blaze Rod swapped for Blaze Powder
@@ -627,6 +629,7 @@ All three raw items are cabbage roll ingredients. The pack's End barbecue stick 
 - [ ] **HTD-29:** Names: Silme Syrup, Guardian Ratty, Marine Cocktale, Soda -> fixed names
 - [ ] **HTD-30:** Guardian Soup -> Ocean's item only; Hostile's merged (held copies converted)
 - [ ] **HTD-31:** Drink Ghast Brew at 4 health -> heals 8 once, not to full (B12)
+- [ ] **HTD-32:** JEI search "Frozen Flesh", recipes of a snowball and rotten flesh -> hidden, no recipe, in no item tag
 
 ## 9. History
 

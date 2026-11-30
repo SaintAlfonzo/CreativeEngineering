@@ -7,6 +7,10 @@
 // data/creativedelight/kubejs/hostiledelight/recipes.js.
 global.removedItems.push(global.item.preparedseapickle)
 
+// Frozen Flesh is out (TODO largecontent/mod-additions #44): same handling; its snowball and rotten
+// flesh recipe is removed in the same recipes.js.
+global.removedItems.push(global.item.frozen_flesh)
+
 // Rotten foods (largecontent/mod-additions #48, plan_owner_rows_1120.md R1): food type hazard like rotten flesh and the
 // rotten apple (food_types.json), each with a 20% chance of Poison II for 5 s. Hunger and saturation stay.
 ItemEvents.modification(e => {

@@ -200,6 +200,7 @@
 - **Changed:** Suspicious Bacon and Eggs is named Green Eggs and Ham.
 - **Changed:** Magma Brownie and Slime Brownie are named Magma Gummy and Slime Gummy.
 - **Removed:** Salting Rotten Pie, Green Pie and Green Eggs and Ham.
+- **Removed:** Frozen Flesh and its recipe.
 
 ## Guardians <!-- icon: oceansdelight:guardian -->
 

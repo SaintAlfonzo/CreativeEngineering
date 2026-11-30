@@ -20,6 +20,9 @@ ServerEvents.recipes(e => {
 		// `preapredseapickle` (typo).
 		R.remove({ id: 'hostiledelight:ppicklerecp' }, e)
 
+		//######################### Removed items ######################### Frozen Flesh (#44)
+		R.remove({ id: 'hostiledelight:ffleshrecp' }, e)
+
 		//######################### Cooking trio ######################### Plain cooked meat and eggs are made in all three
 		// of smoker, furnace and campfire (food_families.md 3.1 `meat/cooked`, `meat/cooked_cut`, `egg/cooked`). The
 		// family calls (CD.FOOD values) replace Hostile's smoker and furnace recipes (1 xp) with all three.
