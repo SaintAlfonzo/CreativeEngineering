@@ -120,6 +120,8 @@ expect (?i)no elements matching Passengers
 # BF-FIX r1129cmr prescreen: forceload the row's own area (SQ-TPF-00's forceload is not in a run that starts here)
 > forceload add 1096 996 1104 1004
 sleep 3
+# BF-FIX r1129cmr judge: a skeleton in daylight loses its helmet and burns; night for the 600 ticks
+> time set night
 > fill 1099 -60 999 1101 -57 1001 minecraft:glass
 > fill 1100 -59 1000 1100 -58 1000 minecraft:powder_snow
 > summon minecraft:skeleton 1100 -59 1000 {PersistenceRequired:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",Count:1b},{id:"minecraft:leather_helmet",Count:1b}]}

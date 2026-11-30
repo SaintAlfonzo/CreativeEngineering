@@ -253,3 +253,182 @@ work in the tree during the run; its uncommitted `kubejs/` edits are in each srv
   `perf/runs/r1129cmr/s08/srv/crash-reports/crash-2026-11-29_20.42.01-fml.txt`). A product finding for Creative
   Flesh (not tested here). Fix for the run: drive stopped 21:00, resumed with `DROPJARS="creativeflesh-*.jar"` (no
   planned row needs Creative Flesh); steps 1 to 8 ran with the 19:53 Creative Flesh build present.
+- 21:01 Resumed; step 9 booted clean with Creative Flesh dropped. Steps 9 to 13 rerun and done by 21:49.
+- 21:55 Judge 2 (steps 8 to 13): PASS 12, BATCH-FAULT 2. BF-FIX SQ-MELT-11: slow melt tier at 0.05 per roll leaves a
+  slow cell unstepped in 6000 ticks about 4.6 % of the time (same cause as the SQ-MELT-20 fix in r1129gr2) ->
+  `tickwarp 24000`; queued in `perf/runs/r1129cmr/rerun.txt`. SQ-MELT-19 BATCH-FAULT, not fixed: the 600-tick sluggish
+  sample at randomTickSpeed 3 is under-powered (2 of 8 snow blocks melted, needs bricks >= blocks + 3); the right speed
+  or wait is a row design choice for a rewrite pass.
+- 22:30 Judge 3 (steps 14 to 19, PS15B and PSU): PASS 7, FAIL 2, BATCH-FAULT 8. BF-FIX SQ-PS15B-02 to -08: the rows
+  relied on SQ-PS15B-01's setup (difficulty normal, night, bot P spawn), and -01 is not in this plan -> each row sets
+  its own difficulty, time and bot (SQ-PS15B-01's lines); -06 also gets its own forceload; -05 restarts with
+  `spawn-animals=true` and turns passthrough timing on and off itself. SQ-PS15B-09 BATCH-FAULT, not fixed: it tests the
+  2026-11-15 config migration, dropped 2026-11-22 (creative_compat.md "Config", PR-CP-17): a supersede for the owner.
+  FAIL SQ-PS15B-13 (snow 7+3 never becomes block + 2; PASS 2026-11-24) and SQ-PS15B-11 (8th placed layer not a snow
+  block; sneaking in leather boots at y -60 has no pass-through modifier): same symptom in both, the 8th layer does not
+  turn into a snow block. Diagnostic `cdevtest state` lines added and both queued for rerun with -02 to -08 and
+  SQ-MELT-11.
+- 22:45 Judge 4 (step 20, PTH section 1): PASS 2, BATCH-FAULT 2. BF-FIX SQ-PTH-02, -03: summoned zombies burned in
+  daylight (`onFire` hits, dead zombies) -> `time set night` in the row; queued. Same line added ahead of the drive to
+  SQ-PTH-22, -23, -26, -27, -29 (sections 4, 5, 7, not started). Section 2 (SQ-PTH-09, -17, -18) was running: judged
+  after. Interim report sent to the main session (steps 1 to 20: PASS 36, FAIL 2, BATCH-FAULT 12).
+- 22:55 Main session: rerun.txt also holds SQ-TPF-13, -14, SQ-MELT-19 (added by main). A fixer session owns the
+  Compat snow-layer code (SnowLayers, FallingLayers, SnowLayerPassMixin) and SQ-MELT-19's row from now on; SQ-PS15B-09
+  stays off the list (supersede pending). DROPJARS="creativeflesh-*.jar" stays on until main reports a new Creative
+  Flesh install (the Flesh session is fixing FthNoFillMixin).
+- 22:59 Judge 5 (step 21, PTH section 2): PASS 7, FAIL 1, BATCH-FAULT 5. FAIL SQ-PTH-10: a no-pickup arrow at the
+  centre-cell edge (z 1001.000) stays at motion 0 for 5 s after the centre web is broken (row expects it to drop);
+  suspect `ArrowPassMixin` hang / `PassProjectiles` release. BF-FIX SQ-PTH-09 (sneak then jump from the floor, night),
+  SQ-PTH-15 (snowball watch 120 ticks), SQ-PTH-17 (expectations to the layer tier, plan_passthrough.md 2.1 and the
+  2026-11-17 bamboo ruling), SQ-PTH-18 (layer-tier modifiers; IW checks leggings for players only); all queued.
+  SQ-PTH-16 BATCH-FAULT not fixed: tests the leaf pile migration dropped 2026-11-22.
+- 23:09 Main: fixed Creative Flesh installed (1.0.0+e5c280854.dirty-60bb33.2611292301, 23:03). Wrote
+  `drive/STOP` without a signal, so the driver ends after step 24 (no running step changed); resume without DROPJARS
+  from step 25. Creative Flesh per step: steps 1 to 8 with the 19:53 build, 9 to 24 without it (DROPJARS).
+- 23:11 Driver ended after step 24 (24/33 done). 23:13 resumed without DROPJARS: steps 25 on boot with Creative
+  Flesh 1.0.0+e5c280854.dirty-60bb33.2611292301.
+- 23:13 Judge 6 (steps 22, 23, PTH sections 4, 5): PASS 5, BATCH-FAULT 4. BF-FIX SQ-PTH-21 (`pace 0.05` around the
+  short-lived summons: 2 s pace let them expire), SQ-PTH-23 (push loop so the spider and zombie reach the wire and
+  bush), SQ-PTH-24 (watches 45 -> 90 ticks), SQ-PTH-26 (watch 160 -> 520 ticks, awk reads anchored on the
+  `[surface.passthrough]` header); all queued. Notes: SQ-PTH-19 exempt count 34 vs the intro's 35 (no Creative Flesh
+  in that boot); SQ-PTH-25 bench has 13 cases (row says 10).
+- 23:16 Main: SQ-PS15B-11, -13 and SQ-MELT-19 taken off rerun.txt; the fixer session (creativeengineering2-11) reruns
+  them as r1129cmr2 on a new Compat jar after this run releases RUNNER.md. rerun.txt holds 20 ids.
+- 23:20 SQ-PS15B-11, -13 reclassified FAIL -> BATCH-FAULT (fixer session finding): the rows expect 8 snow layers to
+  become a snow block; owner ruling R5 keeps them a layer (`snowFullBecomesBlock = false` since 2026-11-25). The
+  boots-sneak miss in -11 is TODO `creative-compat-publish #30` already. The fixer owns both rows and PS15B.qb / MELT.qb
+  commits (this run's PS15B and MELT row fixes go in with them).
+- 23:50 Judge 7 (steps 24 to 29: PTH 6, 7, SQ-LE, SQ-DW, SQ-RPI, TPF): PASS 12, BATCH-FAULT 1. BF-FIX SQ-TPF-13: the
+  skeleton burned in daylight before the 600-tick read -> `time set night`; queued. Notes: SQ-LE-00 / -01 row
+  baselines are stale (current counts match r1129ccr, g, gr, q3, qr).
+- 2026-11-30 00:20 Judge 8 (steps 30 to 32: FSD section 1 group B, PSU/SSP worldgen rows): PASS 6, BATCH-FAULT 5.
+  BF-FIX SQ-FSD-04, -05: `cdevtest count` boxes over the 262144-block cap -> one box per placement under the cap;
+  queued. Deferred (not simple): SQ-PST-12, SQ-TER-01b, SQ-META31-04b ran their `locate` steps on superflat worlds
+  (their `@group` A / A / C; the driver gives the worldgen steps a flat world for those groups), so nothing could be
+  found. They need a group B / fresh normal world or a `/place` rewrite; SQ-PST-12's jungle ratio is also stale
+  (`farming/crops #28`). Owner questions.
+- 00:17 Main drive r1129cmr finished: 33/33 steps (SQ-CMP-12 long row PASS). 00:19 rerun drive `r1129cmrr` started
+  from `perf/runs/r1129cmr/rerun.plan.json` (22 rows in 8 steps; claims RUNNER.md itself).
+- 00:55 Rerun judge 1 (r1129cmrr steps 1 to 3): PASS 8 (SQ-MELT-11, SQ-PS15B-03 to -08, SQ-PTH-03), BATCH-FAULT 2
+  (second fault, not fixed again): SQ-PS15B-02 (`watchnew` follows only the first snowball; the breakStallTicks=0
+  restart half has no steps), SQ-PTH-02 (razor wire kills z02r before the read, z02m never walks into the web, z02b has
+  speed 0). Both for the rewrite pass.
+- 01:10 Rerun judge 2 (r1129cmrr steps 4 to 7): PASS 5 (SQ-PTH-17, -18, -24, -26, SQ-TPF-14), BATCH-FAULT 5 (second
+  fault, not fixed again): SQ-PTH-09 (watches start after the 2 s-paced inputs), SQ-PTH-15 (cart web at y -59 never
+  touches the cart), SQ-PTH-21 (short-lived entities still expire before the tag checks), SQ-PTH-23 (pushed spider
+  shoves z23a out of its web; z23m wanders off; barbed wire does hurt the spider), SQ-TPF-13 (skeleton gone after 600
+  ticks with no damage line; summoned on a block corner inside the glass). Rewrite pass.
+- 01:12 Rerun r1129cmrr finished (8/8 steps, 01:10; the driver released RUNNER.md). SQ-FSD-04, -05 judged by the
+  runner: BATCH-FAULT after one fix (FSD-04 boxes count 0 chests in all five placed structures, positions unverified;
+  FSD-05 cannot tell which cook template placed where). No JVM of this run left.
+
+### 10.3 Verdicts
+
+Latest verdict per row over r1129cmr and r1129cmrr (`qrun.py table perf/runs/r1129cmr/s*_res perf/runs/r1129cmrr/s*_res`):
+PASS 79, FAIL 1, BATCH-FAULT 17 (97 rows). The FAIL is `creative-compat-publish #32`. The BATCH-FAULTs that are not
+fixed go to the rewrite pass `tooling/generators-and-tests #40`; SQ-PS15B-11, -13 (owner ruling R5: 8 layers stay a
+layer) and SQ-MELT-19 belong to the fixer session's rerun r1129cmr2. SQ-PST-12, SQ-TER-01b, SQ-META31-04b are deferred
+(need a normal world). Rows that assert snow-walk numbers and need a values update after Compat 53e05026e: none of
+those judged here assert snow-layer modifiers; SQ-PTH-17, -18 assert leaf-layer modifiers (-0.114 / -0.171,
+-0.286 / -0.343) on the same layer tier and should be checked against 53e05026e.
+
+| ID | Result | Evidence |
+|---|---|---|
+| SQ-CDV-01 | PASS | startup core finished; creativedevtools toml has [debug.*] [worldgen.mass_place] [features]; CE toml has no debug/mass_place (file absent) |
+| SQ-CDV-03 | PASS | 5 checks passed |
+| SQ-CMP-01 | PASS | 3 checks passed |
+| SQ-CMP-06 | PASS | block+item+loot resolve (no Unknown); tagsof block_tags=blockrunner:surface/soft,creativecompat:sinking,minecraft:mineable/axe; item tags '-' not asserted |
+| SQ-CMP-10 | PASS | [corpses] at 442; skeletonTime=168000, emptyDespawnTime=6000, netherWitherTime=24000, noDecayDimensions=[the_end]; no mixin error |
+| SQ-CMP-11 | PASS | GT 438, c11b DeathTime 518L (within 80 ticks) |
+| SQ-CMP-13 | PASS | Stage lines 1b, 2b, 0b in order |
+| SQ-CMP-16 | PASS | PASS: skeleton y -60.0 (column floor); PASS: player-model corpse y -49.28 (water surface) |
+| SQ-CMP-17 | PASS | PASS: sectionedScreen=true (l453), curioCap=24 (l480); PASS: Stage 0b, EmptiedAt -1L |
+| SQ-CMP-23 | PASS | 36 true keys; no gate warning; cmp_mixin_check exit clean: listed 116, applied 103, skipped by gate 13 (all have gate entries: Corpse GUI client-only, absent-mod gates; SrmHooksMixin logs applied later in the same boot, lazy class load) |
+| SQ-CMP-25 | PASS | grep count 4; pack 39 = jar 39 crop recipes; 2 tags |
+| SQ-CMP-38 | PASS | hand-over line count 1; CMP38_SNOW_LANDED and CMP38_SALT_LANDED at y 116; no pack entity say |
+| SQ-CMP-24 | PASS | no ClassCast/NoClassDef (0); SNOW_STAYED; no SnowRealMagic jar (0) |
+| SQ-CMP-43 | PASS | all 9 expects ok: deny tag n=35 has spawner/budding_amethyst/diamond_ore; snow n=3, very_sticky honey+slime, slippery ice, concrete 16, sinking honey_block n=72; no script error |
+| SQ-CMP-44 | PASS | no script error; BlockRunner tier overlap count 0; 19 of 28 tags equal the 2026-11-19 dump; the 9 that differ are mod-set changes since the dump, not tag-order loss: confectionery -70 (displaydelight:ctd_* ids gone), wood -29/+25 (domum cactus out, flesh_that_hates in), leaves +2, functional -5/+4, machinery -2 (more_immersive_wires rs_*), natural_smooth and vein_undo -1 (diamethysts:budding_diamethyst_block), furniture +102, decorative +19 |
+| SQ-BOT-05 | PASS | wheat getGrowthTicks=9600; rich_soil and rich_soil_farmland 1.1; Fertile Soil soil id creativecompat:botany_soil/fertile_soil 1.2 |
+| SQ-IP-17 | PASS | 24 families; wood 3864, metal 4169; skims 1547, floats 7623, lava_sinks 2657; exit 0, no tag errors |
+| SQ-IP-18 | PASS | leaves -54.1617, planks -54.2612, string -54.1617, cobblestone -63.0; 5 s and 10 s reads equal |
+| SQ-MELT-11 | PASS | 20 checks passed |
+| SQ-MELT-12 | PASS | 9 checks passed |
+| SQ-MELT-14 | PASS | 10 checks passed |
+| SQ-MELT-15 | PASS | 16 checks passed |
+| SQ-MELT-16 | PASS | 7 checks passed |
+| SQ-MELT-17 | PASS | 11 checks passed |
+| SQ-MELT-18 | PASS | 13 checks passed |
+| SQ-MELT-19 | BATCH-FAULT | reclassified from HARNESS: judge r1129cmr 2026-11-29: 600-tick sluggish sample at randomTickSpeed 3 underpowered (torch is no random-ticking source, targets only start melt ticks on their own random tick, about 0.44 per block in 600 ticks); bricks 8 blocks 6; later end-state checks passed; not simple, not fixed; shell exit 1: after 600 ticks bricks 8 blocks 6 |
+| SQ-MT-01 | PASS | golems true/5/12000/24000; boat blocks 0.98/0.96/0.94; Game Nerfs true, Iron Farms false, Ice Roads false, Non Griefing only enderman; debug.log mixin count 2 |
+| SQ-POT-10 | PASS | sneak use left minecraft:flower_pot; PlantA poppy then PlantB dandelion; break drops flower_pot:2 + dandelion; no DoublePot exception in row log |
+| SQ-PS15-23 | PASS | snow 8 -> 4 -> air; snow block -> layers=4; blue ice unchanged; dust 8 -> 6 in snow dispenser (7 in blue ice one, 1 dust dropped) |
+| SQ-PS15B-02 | BATCH-FAULT | reclassified from FAIL: judge r1129cmrr 2026-11-30: 'zpth watchnew snowball s02 300 1' follows only the first thrown snowball (994.5), so the 995.5 and 996.2 snowballs are unobserved; the breakStallTicks=0 restart half has no steps; pearl half behaves (slow edge cell z 1000.42, gone t=131, P at pearl stop point); fix on rewrite: watchnew count 3 or one watch per throw, add the restart steps (second fault after the setup fix, not fixed again); FAIL: 95.5 snowball and 996.2 snowball not observed: watchnew s02 has count 1 and ended 'watch done s02' after the 994.5 throw; only the pearl (from 995.5) shows the edge cell: slowed at z 1000.42 mot 0.5, stops z 1000.69, gone t=131, P ends at 1091.487 -60 1000.687 (pearl stop point); the breakStallTicks=0 half has no steps in the row |
+| SQ-PS15B-03 | PASS | z03m0-4 -0.500, z03s0-4 and edge z03e -0.500, corner z03c -0.250; bot walk 12 blocks: 2.55 bps through the field (x 1002) vs 4.14 open grass (x 1006), ratio 0.62 (5 of 12 cells at 0.5 plus farmland) |
+| SQ-PS15B-04 | PASS | z04x -0.650; z04c hangs at y -59.000 ground=false across 60 ticks; z04o (summoned -58.9, open above) at -60 ground=true by t=5, not hanging; P in cube centre -59 hanging, jump lifts to -58 and holds, sneak drops to -60 (rates not measurable: watch starts about 2 s after the input, which covers the 0.05 b/t travel) |
+| SQ-PS15B-05 | PASS | timing windows counts= 16 (first window, 590 calls), then 5,1,3,5,5,0 over 1200 calls; after harvest and replant 2,2,1,1,0 (all single digits vs 2890 in the doc example); cows on age-0 cells mod none; ages after harvest mean 0.000 |
+| SQ-PS15B-06 | PASS | z06 -0.500; after break -0.250 (twice); after farmland use/planting -0.500; state wheat[age=0] |
+| SQ-PS15B-07 | PASS | 2 checks passed |
+| SQ-PS15B-08 | PASS | wl/wr -0.500, cl/cr -0.250, bl/br -0.650, z08c y -59.000 hangs; bot crossings end=reached both rows, 2.655 and 2.649 bps (equal both sides of x 1007/1008) |
+| SQ-PS15B-09 | BATCH-FAULT | reclassified from FAIL: judge r1129cmr 2026-11-29: row obsolete, not simple: Compat config migrations (PassConfigMigration, 'moved to the 2026-11-15 model') were dropped 2026-11-22 (creative_compat.md Config, PR-CP-17), srv toml is fresh (layers sections 2, no RING/CUBE); supersede -09 at write-back; boot log: no line matches /pass-through tables moved to the 2026-11-15 model/; open look 1: shell: SIDES >= 1, FACES >= 1, RING/CUBE 0, denseFrom 3 in every table, surroundedAt 6 in every table, layers 1, leaf_pile 0 (second boot: SQ-PS15B-09b) |
+| SQ-PS15B-11 | BATCH-FAULT | reclassified from FAIL: r1129cmr fixer session, 2026-11-29: row expects 8 snow layers -> snow block; owner ruling R5 keeps a layer (snowFullBecomesBlock = false since 2026-11-25); boots-sneak miss is TODO creative-compat-publish #30; no line matches /ps15b11 placed 8th layer is a snow block/; FAIL: bare feet a1386f64 -0.400 Pos -60.0 ok; boots only Block speed boost -0.025, Pos -59.375 ok; sneaking in boots Pos -60.0 but NO a1386f64 (expected back); sand 3/5: only Block speed boost -0.015, ok; 8th layer: no snow_block say (state unread, diagnostic added) |
+| SQ-PS15B-12 | PASS | z12x -0.650 -> -0.800 after denseWalk 0.2; z12s y -59.600 all 40 ticks (mod -0.800); P12 snow3 -0.200 -> -0.233 (snowMaxSlow 0.3) -> n=0 (minLayers 4); timing lines stop after timing false (22:02:18) through the 400-tick warp, back 22:02:33 after in-place save (watcher reload 22:02:25, no command) |
+| SQ-PTH-25c | PASS | 2 checks passed |
+| SQ-PS15B-13 | BATCH-FAULT | reclassified from FAIL: r1129cmr fixer session, 2026-11-29: row expects snow 7+3 -> block + 2; owner ruling R5 keeps 8 layers a layer (snowFullBecomesBlock = false since 2026-11-25); no line matches /ps15b13 snow 7\+3 = block \+ 2/ |
+| SQ-PS15B-21 | PASS | tick_field 400.2 ns, tick_web_cube 345.5 ns (both under 1000); tick_field_recount 502.0 and tick_web_cube_recount 1261.8 present (unbudgeted); 14 cases |
+| SQ-PS15B-27 | PASS | no reload line before 'ps15b27 touch done' (first creativecommon line 3 s after it, 1 value corrected); grep printed 1; srv config has creativecompat-common-1.toml.bak |
+| SQ-PSM-01 | PASS | 5 checks passed |
+| SQ-PST-01 | PASS | 5 checks passed |
+| SQ-PSM-06 | PASS | cdevtest count prismarine_bricks n=4014 (649 on prismarine_bricks, 1984 prismarine, 192 dark_prismarine): rooms present; 3 elders, spawn_overrides probe line present |
+| SQ-PTH-01 | PASS | shell: 11 [surface.passthrough.*] tables; enabled, arrowLifeTicks=3600, arrowLongLifeCap=3 under [surface.passthrough] |
+| SQ-PTH-02 | BATCH-FAULT | reclassified from FAIL: judge r1129cmrr 2026-11-30: z02r (summoned in IE razor wire, default 20 hp, speed 0) is killed by ieRazorWire hits (1.5 each) before the 4 s probe: 'mod z02r none found'; z02m never targets bot Q (idle then wanders, misses the web), z02b has speed 0 so barbed wire never hurts it; fix on rewrite: max_health 1000 for z02r, a Q position in line with the web, z02b with speed so it walks into the wire (second fault after the daylight fix, not fixed again); no line matches /\[zpth\] mod z02r .* mod=-0\.500/; FAIL: z02m idle 125 ticks then wandered toward 1010,1074 and never entered the web at z 1080 (no crossing shown); z02b stationary hp 20.0 (barbed wire hurts on movement only); z02w crossed barbed wire hp 8.48 |
+| SQ-PTH-03 | PASS | plain hp 84 (16 dmg), web 87 (13 = 0.81x), stack 90 (10 = 0.625x), cube 100 (0 dmg) with z03c mod -0.650 at y -58.025 ground=false (centre cell, one sample) |
+| SQ-PTH-04 | PASS | bP mod=none at z 1100.3 and 1101.1; bQ mod=-0.500 at z 1100.2 and 1101.0; block data owner: P |
+| SQ-PTH-05 | PASS | 4 checks passed |
+| SQ-PTH-06 | PASS | 15 stones and the diamond held at y -56.0..-56.97, ng=true, different heights; 3 dirt on the floor (row's 0.1 motions, judged by path) |
+| SQ-PTH-07 | PASS | after restart items still at the same cells ng=true; after the web break all at y -60 ng=false; diamond NoGravity:1b before |
+| SQ-PTH-08 | PASS | orbs held at -59.521 ng=true, count 0 around P before the walk; after: 2 levels 9 points |
+| SQ-PTH-09 | BATCH-FAULT | reclassified from FAIL: runner 2026-11-30 r1129cmrr: each command runs 2 s apart, so the sneak/jump watch starts after the 40-tick sink/climb ended; start the watch before pbot sneak on / zpth input jump. Product values seen: stops at y -58.066 vy -0.078, mod -0.650; FAIL: sneak and jump watches began 2 s (40 ticks) after the input: first sneak sample already on the floor y -60 (sink finished), jump sample y -57.97 already at the top; transitions unmeasured |
+| SQ-PTH-10 | FAIL | tipped and explosive arrows hang at the centre (vel 0, no blast), P picked up tipped_arrow slowness (and the explosive one, e10 none found); but the no-pickup arrow a10 at 1081.5 -58.557 1001.000 stays mot 0 for 5 s after the centre web is broken (row: breaking the web drops it); 11-15 run PASS dropped it a cell |
+| SQ-PTH-12 | PASS | bobber held at the web (1100.5 -58.6 1000.5), reel retrieved=0; k12 held, P inventory quark:pickarang Damage 0; k12b entity gone at the break with 2 item entities below; c12 held, P has botania:thorn_chakram |
+| SQ-PTH-13 | PASS | arrow stuck pickup 1b and skeleton arrow 0b; plain trident stuck at the wall (z 998.95); loyalty trident entity gone after returning to P |
+| SQ-PTH-14 | PASS | 3 arrows stuck at x 1140.5, 1142.5, 1144.5 y -59.95 |
+| SQ-PTH-15 | BATCH-FAULT | reclassified from FAIL: runner 2026-11-30 r1129cmrr: web setblock at y -59 is above the cart (box y -59.94..-59.24 on a rail at -60), so it never touches it; put the web at y -60. Snowball part passes: x 1013.28 at mot 1.41, tag exempt true; FAIL: c15 (web at y -59) moves exactly like control c15e: mot 0.384->0.184 vs 0.400->0.192, x 1014.9 vs 1014.7, no web slowdown |
+| SQ-PTH-16 | BATCH-FAULT | reclassified from FAIL: judge r1129cmr 2026-11-29: tests LeafPileMigration, dropped 2026-11-22 (creative_compat.md Config, PR-CP-17); no [leaf_piles] migration exists, row obsolete, not fixed (supersede for owner); boot log: no line matches /\[leaf_piles\] slowFromLayers \(6\) moved to \[surface\.passthrough\.leaf_pile\] minLayers \(6\)/ |
+| SQ-PTH-17 | PASS | 5 checks passed |
+| SQ-PTH-18 | PASS | hp z18a 10.7, z18b 1.2 (about double), z18c 11.5 / z18d 2.8 (slightly less, leggings do not stop thorns on zombies); mod -0.286 at 6 layers, -0.343 at 7 |
+| SQ-PTH-19 | PASS | bush 10 (8+2), cobweb 6 (5+razor wire), grass 194 (Botania 100 of them), projectile break 30 settle 5 snag 6 linger 1 hang 38, exempt 34 (35 in the intro: no creativeflesh jar), overlaps 0/0, no script error |
+| SQ-PTH-20 | PASS | 45 checks passed |
+| SQ-PTH-21 | BATCH-FAULT | reclassified from FAIL: runner 2026-11-30 r1129cmrr: the 110 tag checks run 2-7 s after the 11 summons; pickarang, firework, revolver_shot and mana_burst have expired (MISSING) before their checks; summon and check each entity back to back. Present entities all as expected (snowball break, potion settle, arrows hang, fire bomb exempt, spider cobweb, fox bush + leaf_layers); no line matches /PTH21-pickarang-IN-projectile/snag$/; count /PTH21-pickarang-IN-projectile// = 0, wanted == 1; no line matches /PTH21-firework-IN-projectile/linger$/; count /PTH21-firework-IN-projectile// = 0, wanted == 1; no line matches /PTH21-revolver_shot-IN-projectile/exempt$/; count /PTH21-revolver_shot-IN-projectile// = 0, wanted == 1; no line matches /PTH21-mana_burst-IN-projectile/exempt$/; count /PTH21-mana_burst-IN-projectile// = 0, wanted == 1; no line matches /PTH21-revolver_shot-IN-passthrough_exempt/all$/; no line matches /PTH21-mana_burst-IN-passthrough_exempt/all$/; /MISSING/ matched: [30Nov2026 00:52:07.719] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Server] PTH21-pickarang-MISSING |
+| SQ-PTH-22 | PASS | 5 checks passed |
+| SQ-PTH-23 | BATCH-FAULT | reclassified from FAIL: runner 2026-11-30 r1129cmrr: pushed spider s23b runs through the cell of z23a (x 1008) and shoves it out of its web (z23a x 1010.18 mod none); z23m (AI zombie) wandered -z to x 1003 and never reached the poppy bush at 1010,1176. Product seen: wire hurts spider (hp 8, barbed_wire damage 2.0), s23a none, z23b -0.500, fox none, z23c in poppy bush none; no line matches /\[zpth\] mod z23a .* mod=-0\.500/; FAIL: see reclassify |
+| SQ-PTH-24 | PASS | revolver shot x 1013.69 at mot 1.398 (full speed through the cube); cannon ball mot 1.426 at x 1011.85, falls to ground at 1016.5 (past the cube, gravity allowed); snowball gone at x 1011.675 (center) |
+| SQ-PTH-25 | PASS | 1M run: tagged/enabled true, tick_field 379 ns, tick_web_cube 774 ns, tick_air 91.7 ns lowest tick case, 13 cases (row says 10, stale), no fixtures left, no watchdog. The 200k run's json shows tick_air 1125 ns after a 7.7 s lag spike (cold JIT): noted, medians under 1000 ns |
+| SQ-PTH-26 | PASS | toml enabled false then true; z26a mod none while false, -0.500 after true; z26m crawls at about 0.06 b per push from x 1009.7 and stops at 1010.15 in the web; bench json enabled False, tick cases 14.5-33.8 ns (tick_air 6.5) |
+| SQ-PTH-27 | PASS | parser server block: 21 windows, 0.265% of tick, inside 8.57 per tick (peak 22), counts above 0 in 5 windows; no passthrough-timing line after the key went false |
+| SQ-PTH-06b | PASS | i6a/i6c ng=true same positions at both reads 30 s apart; i6b falls to y=-60 ng=false after the web break (mod lines) |
+| SQ-PTH-30 | PASS | 2 checks passed |
+| SQ-DB-02 | PASS | 4 checks passed |
+| SQ-LE-00 | PASS | boot checks passed (Done, no handler errors); row shell greps a stale pattern (log is '[jeiRemove] 392 removed items registered' in startup.log) and has no baseline; the +22 delta is not provable, stale row text |
+| SQ-LE-01 | PASS | 68 mixes, 2439 bottling recipes, 135 potions x 2 tipping; identical in r1129ccr/g/gr/q3/qr (row baseline 2026-10-31 is stale); luck mixes in LE-04 |
+| SQ-LE-04 | PASS | awkward+four_leaf_clover -> luck, +silverfish_bottle -> unluck; luck/unluck redstone -> long_, glowstone -> strong_, fermented_spider_eye -> nothing |
+| SQ-DW-01 | PASS | boot clean; [meta-structures] present; 6 of 6 members live check passed; spacing 16 / separation 5 matches structure_tuning.md |
+| SQ-RPI-10 | PASS | 13 checks passed |
+| SQ-RPI-11 | PASS | 20 checks passed |
+| SQ-RPI-12 | PASS | ForgeCaps: solraspberrypie:diet drinks=[hot_cocoa], slots empty; solapplepie:food (Diet Log) = apple only; diversity 1.03 unchanged after cocoa |
+| SQ-RPI-13 | PASS | rdetail chocolate_apple: result *2, ingredients apple,apple,bar_of_chocolate x3 |
+| SQ-TPF-13 | BATCH-FAULT | reclassified from FAIL: runner 2026-11-30 r1129cmrr: after the night fix the skeleton still vanishes: no skeleton and no stray within 3 blocks after 600 ticks, no damage-tag line; summon at the corner 1100 -59 1000 overlaps 3 glass columns and the row has no mid-run capture. Not proven product; needs a state read (data get / entity count at tick 100, 300) and summon at 1100.5 -59 1000.5; no line matches /Test passed, count: 1/ |
+| SQ-TPF-14 | PASS | 1 check passed |
+| SQ-FSD-01 | PASS | 5 checks passed |
+| SQ-FSD-02 | PASS | one missing-donor warning (warnings: 1), no 1.0.6 donor line, cooks Generated at 240 -60 600; Empty pool lines name minecraft:cook_*_pool, the known unnamespaced gap (#30), not 1.0.6 pieces |
+| SQ-FSD-03 | PASS | cod 3/1/3... entities n=15/19/15: cod in all three ponds, pike and perch in pond 2, perch in pond 3, none empty; no Empty pool for farmers_structures |
+| SQ-FSD-04 | BATCH-FAULT | reclassified from FAIL: runner r1129cmr, 2026-11-30: second fault after the box fix; the 61x61x57 boxes (x +-30, y 40 to 100) count 0 chests in all five and 1 cooking pot, while the structures placed: box positions not verified against the placed pieces (needs per-structure bounds from the place output); rewrite pass; count /\[cdevtest\] verb=count block=minecraft:chest n=[1-9]\d* .*/ = 0, wanted >= 1; see reclassify cause |
+| SQ-FSD-05 | BATCH-FAULT | rope fences in 4 of 10 spots (9 to 27) and gates in 3; azalea flower piles and Vinery cherry leaves 0 in all 10 boxes; the row cannot tell which cook template placed at each spot, so n=0 is not judgeable (rewrite: log the template per placement) |
+| SQ-FSD-06 | PASS | 5 checks passed |
+| SQ-FSD-07 | PASS | 3 checks passed |
+| SQ-FSD-08 | PASS | count n=1 sign placed; region_blocks: 1 of 1 sign with wood/stone neighbour (hanging from ceiling) |
+| SQ-PST-12 | BATCH-FAULT | reclassified from HARNESS: runner r1129cmr 2026-11-30: group A flat world has no jungle (Could not find a biome minecraft:jungle), J capture unset; row needs a normal world (group B) and its text is stale (owner note r1114: grass neutral in wet/dry); not a simple fix; capture J: no line matches /is at \[(-?\d+), (~/-?\d+), (-?\d+)\]/; placeholder J1, J3, J1, J3 unset (no capture in this batch, not in RES/vars.json); placeholder J1, J3 unset (no capture in this batch, not in RES/vars.json); placeholder J1, J3, J1, J3 unset (no capture in this batch, not in RES/vars.json); placeholder J1, J3, J1, J3 unset (no capture in this batch, not in RES/vars.json); placeholder J1, J3, J1, J3 unset (no capture in this batch, not in RES/vars.json); placeholder J1, J3, J1, J3 unset (no capture in this batch, not in RES/vars.json); placeholder J1, J3 unset (no capture in this batch, not in RES/vars.json); placeholder J1, J3, J1, J3 unset (no capture in this batch, not in RES/vars.json); placeholder J1, J3, J1, J3 unset (no capture in this batch, not in RES/vars.json); placeholder J1, J3, J1, J3 unset (no capture in this batch, not in RES/vars.json); placeholder J1, J3, J1, J3 unset (no capture in this batch, not in RES/vars.json); placeholder J1, J3, J1, J3 unset (no capture in this batch, not in RES/vars.json); placeholder J1, J3, J1, J3 unset (no capture in this batch, not in RES/vars.json); placeholder J1, J3, J1, J3 unset (no capture in this batch, not in RES/vars.json); placeholder J1, J3, J1, J3 unset (no capture in this batch, not in RES/vars.json); placeholder J1, J3, J1, J3 unset (no capture in this batch, not in RES/vars.json); /(Unknown or incomplete command/Incorrect argument for command/Could not find)/ matched: [29Nov2026 23:50:02.304] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Could not find a biome of type "minecraft:jungle" within reasonable distance; open look 1: grassOffPenalty = 0.5 in the toml; both pad locates report (0 blocks away) or a few blocks (the pad is in its biome at y 200); shell: PST12S (jungle mid summer) and PST12W (jungle mid winter) each "winter"/spring ratio 0.35 to 0.70 with exit=0 ("winter" in the output = the jungle runs, "spring" = the plains reference; both jungle seasons are tropical seasons, one wet and one dry in Serene Seasons' tropical mapping: if both fall in the same tropical season, note which). Plains spring mean 0 = no random ticks (bot missing) |
+| SQ-META31-04b | BATCH-FAULT | reclassified from FAIL: runner r1129cmr 2026-11-30: ran on a flat world; no desert_pyramid starts to locate, no placed lines; needs @group C real worldgen world; not simple; FAIL: flat world (group A, row says group C new world): locate meteorite_desert_pyramid answered Could not find x3 (5 ms), no placed lines to judge |
+| SQ-TER-01b | BATCH-FAULT | reclassified from HARNESS: runner r1129cmr 2026-11-30: group A flat world: locate philipsruins:ancient_crypt answered Could not find in 11 ms (no worldgen), reply also landed in the previous row's log segment (waitlog timeout, empty log); needs a worldgen world (group B) or /place; not simple; timeout 330 s waiting for /nearest philipsruins:ancient_crypt is at/type "?philipsruins:ancient_crypt/philipsruins:ancient_crypt.*timed out/; capture AC: no line matches /is at \[(-?\d+), (~/-?\d+), (-?\d+)\]/; placeholder AC1, AC3 unset (no capture in this batch, not in RES/vars.json); boot log: no line matches /\[terrain-adaptation\] world load/; open look 1: load line: 7 sunk starts, no crypt warning; the crypt position goes to the client tour (sunk, not floating) |
+| SQ-CMP-12 | PASS | 4 checks passed |
+

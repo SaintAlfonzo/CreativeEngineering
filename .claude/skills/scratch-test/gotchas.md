@@ -91,6 +91,7 @@ defaultconfigs, no-player gaps, KubeJS renames) are in
 - A modset variant's keep globs draw only from its source (`mods/` for `source = "pack"`): `rps loose` found no loose Apple Pie jar (it lives in `jar_archive/displaced/`) and booted without it. Copy such a jar in with a section `@@prep run cp`; `qpin.py verify` then refuses it for lacking a mod_sides.md row unless it is in qpin's EXTRAS (SQ-RPS-04, r1123rp 2026-11-23).
 - A stub class fixture that must fail a ClassNode member check: rename the member's CONSTANT_Utf8 (declaration and every Fieldref follow) instead of dropping the declaration; a constructor that writes the dropped field throws `NoSuchFieldError` at registry time and the boot dies (`rps_fixture.py stub`, SQ-RPS-08, r1123rp).
 
+- A drive's `DROPJARS` / `OVERRIDEJARS` come from the driver's environment at start or resume and cannot change while it runs. To change the jar set between steps without touching the running step, write `perf/runs/RUN/drive/STOP` by hand (no signal: `qrun.py drive stop` also sends SIGTERM and stops after the current row); the driver checks the file at each step start and ends there, then `drive resume` with the new environment. A jar another session installs mid-run (r1129cmr: a Creative Flesh build whose mixin failed every boot at 20:41) makes every later step fail at boot within 3 minutes; drop it with `DROPJARS` and resume (r1129cmr).
 ## Boot and shutdown
 - `run_captures.py serve` returns once the client is up: start it in a `systemd-run --user --scope`, never a service unit, or the unit stops and kills the client with it (r1125pub). A mod-construction crash (`Crash report saved to`) used to hold a drive step for its 600 s cap; qdrive.py now returns at that line and reboots once on the construction-time `ConcurrentModificationException` flake (r1125pub).
 
@@ -281,6 +282,7 @@ defaultconfigs, no-player gaps, KubeJS renames) are in
 
 - Common's `[swaps] load report: every listed id resolved` line is written at server stop (SwapReport onStopping), not
   at boot: a row reads it after a `restart`, from the newest `logs/qrun_bootN.log` (r1123cc SQ-SMK-01).
+- A plan that picks rows out of a section without its setup row loses that row's world state: SQ-TPF-00's forceload, SQ-PS15B-01's `difficulty normal`, night and bot spawn. Prescreen catches the unloaded coordinates but not difficulty, time or a missing bot. Rows run alone must set these themselves (r1129cmr: 10 batch faults). Group A superflat starts at day: summoned zombies and skeletons burn (`onFire` in DamageTagLogger, `[zpth] mod ... none found`); add `> time set night` (r1129cmr).
 ## Regexes and log matching
 
 - Enforced: a regex that does not compile, or with `(?i)` after its start (Python 3.10 warns and applies it to the whole
@@ -611,6 +613,7 @@ defaultconfigs, no-player gaps, KubeJS renames) are in
   probes out of an Overworld judge's log window. `/place structure` stores no start and runs no earth fill, so a placed
   structure is invisible to `/cdevtest under`; earth fill rows need natural starts.
 
+- `@phase worldgen` rows with `@group A` or `C` get a superflat world from the driver, so `locate` of a structure or biome answers "Could not find" in milliseconds (SQ-PST-12, SQ-TER-01b, SQ-META31-04b in r1129cmr). Such rows need `@group B` (or a fresh normal world) or a `/place` rewrite.
 ## Clients
 
 - Rows that need a client AND a dedicated server up together are run by the agent (owner ruling 2026-11-16; the

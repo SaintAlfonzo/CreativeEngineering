@@ -39,7 +39,9 @@ look shell: 11 tier tables; enabled, arrowLifeTicks, arrowLongLifeCap under [sur
 @fails `PassThrough.cancelsStuck`, the tag; `PassRule.cell`
 @from batches/r1115/pth_a1.qb
 # self-contained since r1118 (judge-10, 2026-11-18): forceload (rows here had no loaded chunks: "That position is not loaded")
+# BF-FIX judge r1129cmr 2026-11-29: daylight burned the zombies (SQ-PTH-02: z02a/z02r/z02b dead, `mod ... none found`, z02m fled the sun and lost hp; SQ-PTH-03: hp 68/70/82/83 include ~8 to 17 fire damage); night = no daylight burn (as SQ-PS15B-01, gotchas: Difficulty, spawning and mobs)
 > forceload add 992 976 1231 1215
+> time set night
 > execute unless entity Q run pbot spawn Q 1002.5 -60 990.5 minecraft:overworld survival
 sleep 3
 > setblock 1000 -60 1070 minecraft:cobweb
@@ -78,7 +80,9 @@ look z02m crosses x 1010..1011 without stopping (horizontal motion about half, n
 @fails `PassThrough.newCellsFallFactor`, `resetFall`
 @from batches/r1115/pth_a1.qb
 # self-contained since r1118 (judge-10, 2026-11-18): forceload (rows here had no loaded chunks: "That position is not loaded")
+# BF-FIX judge r1129cmr 2026-11-29: daylight burned the zombies (SQ-PTH-02: z02a/z02r/z02b dead, `mod ... none found`, z02m fled the sun and lost hp; SQ-PTH-03: hp 68/70/82/83 include ~8 to 17 fire damage); night = no daylight burn (as SQ-PS15B-01, gotchas: Difficulty, spawning and mobs)
 > forceload add 992 976 1231 1215
+> time set night
 sleep 3
 > setblock 1004 -60 1090 minecraft:cobweb
 > fill 1008 -60 1090 1008 -58 1090 minecraft:cobweb
@@ -263,12 +267,14 @@ look the three mod passes: orbs inside x 1000..1001 y -60..-59 z 1134..1135, sam
 ## SQ-PTH-09 | bot falls 3 blocks into a cube: stops; jump climbs about 0.07 b/t, sneak sinks about 0.05; zombie hangs
 @group A
 @commands Player falls 3 blocks into the cube; probe vertical motion each tick (`/data get entity @s Motion`) with no input, holding jump, sneaking; a zombie dropped in
-@pass stops falling in the center, no damage; jump climbs about 0.07 b/t, sneak sinks about 0.05 b/t; zombie hangs
+@pass stops falling in the center, no damage; sneak sinks about 0.05 b/t to the floor (y -60); then jump from the floor climbs about 0.07 b/t; zombie hangs
 @fails `LivingClimbMixin` (`m_21297_` RETURN), `PassThrough.surroundedMotion`, `PassResult.surroundedTier`
 @from batches/r1115/pth_a1.qb
 @reviewed 2026-11-16
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1115 pth_a0 P11-setup
 > forceload add 992 976 1231 1215
+# BF-FIX r1129cmr 2026-11-29 (judge s20): summoned zombies can burn in daylight -> night first
+> time set night
 > execute unless entity P run pbot spawn P 1000.5 -60 990.5 minecraft:overworld survival
 > tag P add bP
 sleep 3
@@ -279,16 +285,18 @@ sleep 3
 > summon minecraft:zombie 1005.5 -54 1110.5 {Tags:["z09","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 sleep 4
 > zpth mod z09
+# BF-FIX r1129cmr 2026-11-29 (judge s20): jump was held at the top layer and the sneak watch began on the floor, so neither was measured; order of the r1115 pass restored (sneak sinks from the top, then jump climbs from the bottom)
+> pbot sneak P on
+> zpth watch bP 20 1
+sleep 4
+> pbot sneak P off
+> zpth player P
 > zpth input P jump
 > zpth watch bP 20 1
 sleep 2
 > zpth input P none
-> pbot sneak P on
-> zpth watch bP 20 1
-sleep 2
-> pbot sneak P off
 > zpth player P
-look bP stops in the cube (y about -59, vy 0); jump: y rises about 0.07 per tick; sneak: falls about 0.05; z09 hangs (y about -59)
+look bP stops in the cube (y about -58.07, vy -0.078, top layer); sneak: y falls about 0.05 per tick to -60; jump from the floor: y rises about 0.07 per tick; z09 hangs (y about -58.07)
 reject \[cdevtest\] verb=pbot\.\S+ .*error=
 
 ## SQ-PTH-10 | cube: bot's tipped arrow, a no-pickup arrow, an explosive arrow hang at the center; bot picks up the tipped one; breaking the center drops the rest
@@ -525,6 +533,7 @@ look 3 arrows stuck at x 1140, 1142, 1144
 @from batches/r1115/pth_a2.qb
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassThrough.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassTier.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassRule.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassResult.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassState.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassMath.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassValues.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassCounts.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassCountData.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassChunkHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassTierSlot.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassGrowth.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/InsideBlocksMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BlockStatePassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LevelChunkPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassProjectiles.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassGroup.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassImpact.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/ProjectilePassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/EntityPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Passthrough,Tier,projectiles kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js#exempt,break,snowball,cobweb
 @owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
+# BF-FIX r1129cmr 2026-11-29 (judge s20): the snowball watch (45 ticks) ended at x 1010.4, before the web span 1010..1013; now 120 ticks
 # self-contained since r1118 (judge-10, 2026-11-18): forceload; body from r1115 SQ-PTH-15c (a world/datapacks pack is not seen by datapack enable on a live server: "Unknown data pack")
 > forceload add 992 976 1231 1215
 sleep 3
@@ -534,9 +543,9 @@ shell mkdir -p kubejs/data/creativecompat/tags/entity_types/passthrough/projecti
 sleep 25
 > summon minecraft:snowball 1004.5 -58.5 1180.5 {NoGravity:1b,Tags:["m15"]}
 > execute as @e[tag=m15] if entity @s[type=#creativecompat:passthrough_exempt/all] run say PTH15-snowball-exempt
-> zpth watch m15 45 1
+> zpth watch m15 120 1
 > zpth launch m15 none 1.5 0 0
-sleep 3
+sleep 6
 > fill 1000 -60 1190 1024 -60 1190 minecraft:rail[shape=east_west]
 > fill 1000 -60 1192 1024 -60 1192 minecraft:rail[shape=east_west]
 > setblock 1012 -59 1190 minecraft:cobweb
@@ -566,14 +575,17 @@ bootreject LeafPileSlowMixin
 bootreject Mixin apply failed
 shell grep -c '^\[leaf_piles\]' config/creativecompat-common.toml || true; awk '/\[surface\.passthrough\.leaf_pile\]/{f=1} f&&/minLayers/{print; exit}' config/creativecompat-common.toml; grep -n 'moved to' logs/latest.log | cut -c1-260
 
-## SQ-PTH-17 | leaf piles: 3 layers none, 4 layers -0.55 (oak and Twigs bamboo leaves), Depth Strider none
+## SQ-PTH-17 | leaf piles: modifier by height (3 layers -0.114, 4 layers -0.171; oak and Twigs bamboo leaves), Depth Strider none
 @group A
-@commands Default minLayers 4. Zombies in an oak leaf pile at 3 and 4 layers and in Twigs bamboo leaves at 3 and 4; one zombie with Depth Strider boots in the 4-layer pile; `/attribute @e[type=zombie,limit=1,sort=nearest] minecraft:generic.movement_speed modifier value get a1386f64-4583-4798-9b29-f040c59b8574` each
-@pass 3 layers: no modifier (both blocks; bamboo leaves no longer slow at 3); 4 layers: -0.55 (walk 0.45) for both; Depth Strider: no modifier
+@commands Layer tier defaults. Zombies in an oak leaf pile at 3 and 4 layers and in Twigs bamboo leaves at 3 and 4; one zombie with Depth Strider boots in the 4-layer pile; `/attribute @e[type=zombie,limit=1,sort=nearest] minecraft:generic.movement_speed modifier value get a1386f64-4583-4798-9b29-f040c59b8574` each
+@pass 3 layers: modifier -0.114 (walk 0.886) and 4 layers: -0.171 (walk 0.829), for oak piles and Twigs bamboo leaves alike (one 8-layer scale); Depth Strider: no modifier
 @fails `PassThrough.grown` minLayers, `PassGrowth.layers`, leaf_pile `depthStriderPasses`
 @from batches/r1115/pth_a1.qb passed
+# BF-FIX r1129cmr 2026-11-29 (judge s20): the leaf pile tier is the layer tier since 2026-11-15/17: walk by height (plan_passthrough.md 2.1: leafMaxSlow 0.6, steps 0.4 / 7 on the 8-layer scale; Twigs bamboo leaves on the same 8-layer scale, owner 2026-11-17), modifier 1 - walk: 3 layers -0.114, 4 layers -0.171; Depth Strider none
 # self-contained since r1118 (judge-10, 2026-11-18): forceload (rows here had no loaded chunks: "That position is not loaded")
 > forceload add 992 976 1231 1215
+# BF-FIX r1129cmr 2026-11-29 (judge s20): summoned zombies can burn in daylight -> night first
+> time set night
 sleep 3
 > setblock 1000 -60 1140 immersive_weathering:oak_leaf_pile[layers=3]
 > setblock 1004 -60 1140 immersive_weathering:oak_leaf_pile[layers=4]
@@ -591,20 +603,22 @@ sleep 3
 > zpth mod z17c
 > zpth mod z17d
 > zpth mod z17e
-expect \[zpth\] mod z17a .* mod=none
-expect \[zpth\] mod z17b .* mod=-0\.550
-expect \[zpth\] mod z17c .* mod=none
-expect \[zpth\] mod z17d .* mod=-0\.550
+expect \[zpth\] mod z17a .* mod=-0\.114
+expect \[zpth\] mod z17b .* mod=-0\.171
+expect \[zpth\] mod z17c .* mod=-0\.114
+expect \[zpth\] mod z17d .* mod=-0\.171
 expect \[zpth\] mod z17e .* mod=none
 
 ## SQ-PTH-18 | IW thorns in 6 and 7 layer spruce piles (moving zombies, no leggings vs leather leggings), modifier -0.55
 @group A
 @commands IW `leaf_piles_slow = true` (pack value). Bot player without leggings walks back and forth in a 6-layer and a 7-layer spruce leaf pile for 5 s each; then with leather leggings
-@pass damage while moving (0.5 per hit at 6, 1.0 at 7), none with leggings; the walk modifier -0.55 in both
+@pass IW thorns (0.5 per hit, from 6 layers): damage while moving, about double at 7 layers; the leggings check in IW's pile is for players only, so the zombies in leggings take it too (armor trims about 8 percent); walk modifier by height: -0.286 at 6, -0.343 at 7 (plan_passthrough.md 2.1)
 @fails IW thorns sit in its `entityInside` slowdown branch: `MakeStuckInBlockMixin` must cancel only `makeStuckInBlock`, not the rest of `entityInside`
 @from batches/r1115/pth_a1.qb
 # self-contained since r1118 (judge-10, 2026-11-18): forceload (rows here had no loaded chunks: "That position is not loaded")
 > forceload add 992 976 1231 1215
+# BF-FIX r1129cmr 2026-11-29 (judge s20): summoned zombies can burn in daylight -> night first
+> time set night
 sleep 3
 shell grep -n 'leaf_piles_slow' config/immersive_weathering*.toml config/immersive_weathering/*.json* 2>/dev/null | head -3
 > setblock 1000 -60 1150 immersive_weathering:spruce_leaf_pile[layers=6]
@@ -626,7 +640,7 @@ repeat 10
 > zpth motion z18 -0.15 0 0
 end
 > zpth mod z18
-look z18a hp 20 -> lower (0.5 per hit), z18b (1.0 per hit), z18c/z18d 20; all mod=-0.550
+look z18a hp 20 -> lower (0.5 per hit), z18b about double; z18c/z18d lose slightly less than z18a/z18b (not 0: leggings only stop thorns on players); mod -0.286 at 6 layers, -0.343 at 7
 
 ## CQ-PTH-03
 @group client
@@ -1029,6 +1043,7 @@ reject Unknown block|Incorrect argument|Unknown or incomplete
 # self-contained since r1118 (judge-10, 2026-11-18): forceload (rows here had no loaded chunks: "That position is not loaded")
 > forceload add 992 976 1231 1215
 sleep 3
+pace 0.05
 > summon minecraft:snowball 1000.5 -50 1060.5 {NoGravity:1b,Tags:["e21_snowball"]}
 > summon minecraft:potion 1002.5 -50 1060.5 {NoGravity:1b,Tags:["e21_potion"]}
 > summon quark:pickarang 1004.5 -50 1060.5 {NoGravity:1b,Tags:["e21_pickarang"]}
@@ -1163,6 +1178,7 @@ sleep 1
 > execute as @e[tag=e21_fox,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/leaf_layers] run say PTH21-fox-IN-passthrough_exempt/leaf_layers
 > execute as @e[tag=e21_fox,limit=1] if entity @s[type=#creativecompat:passthrough_exempt/layers] run say PTH21-fox-IN-passthrough_exempt/layers
 > execute unless entity @e[tag=e21_fox] run say PTH21-fox-MISSING
+pace 2
 expect PTH21-snowball-IN-projectile/break$
 count PTH21-snowball-IN-projectile/ == 1
 expect PTH21-potion-IN-projectile/settle$
@@ -1220,6 +1236,8 @@ sleep 3
 > setblock 1014 -60 1160 farmersrespite:coffee_stem[age=0]
 > setblock 1018 -61 1160 minecraft:grass_block
 > setblock 1018 -60 1160 vinery:taiga_grape_bush_red[age=3]
+# BF-FIX r1129cmr 2026-11-29 (prescreen from SQ-PTH-02, -03): summoned zombies burned in daylight -> night first
+> time set night
 > summon minecraft:zombie 1001.5 -60 1160.5 {Tags:["z22a","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > summon minecraft:zombie 1006.5 -60 1160.5 {Tags:["z22b","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > summon minecraft:zombie 1010.5 -60 1160.5 {Tags:["z22c","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
@@ -1257,6 +1275,8 @@ sleep 3
 > setblock 1020 -60 1170 floralench:poppy_bush[age=3]
 > summon minecraft:spider 1000.5 -60 1170.5 {Tags:["s23a","pth"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],PersistenceRequired:1b}
 > summon minecraft:spider 1004.5 -60 1170.5 {Tags:["s23b","pth"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],PersistenceRequired:1b}
+# BF-FIX r1129cmr 2026-11-29 (prescreen from SQ-PTH-02, -03): summoned zombies burned in daylight -> night first
+> time set night
 > summon minecraft:zombie 1008.5 -60 1170.5 {Tags:["z23a","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > summon minecraft:zombie 1012.5 -60 1170.5 {Tags:["z23b","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > summon minecraft:fox 1016.5 -60 1170.5 {Tags:["f23","pth"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],PersistenceRequired:1b}
@@ -1265,6 +1285,11 @@ sleep 3
 > setblock 1010 -60 1176 floralench:poppy_bush[age=3]
 > summon minecraft:zombie 1004.5 -60 1176.5 {Tags:["z23m","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b}
 > zpth watch z23m 160 2
+# BF-FIX r1129cmr 2026-11-29: z23m wandered off (+z, never reached the bush) and the speed 0 spider never moved in the wire; push both like SQ-PTH-26
+repeat 12
+> zpth motion z23m 0.25 0 0
+> zpth motion s23b 0.2 0 0
+end
 sleep 4
 > zpth mod s23a
 > zpth mod s23b
@@ -1295,16 +1320,17 @@ look s23b hp drops (barbed wire still hurts a spider); z23m slows hard in the po
 > forceload add 992 976 1231 1215
 sleep 3
 > fill 1010 -60 1179 1012 -58 1181 minecraft:cobweb
+# BF-FIX r1129cmr 2026-11-29: watches ended at t=45, 3 ticks after the 2 s command pace let the shot start; 90 ticks cover the cube
 # revolver shot: motion in the summon (it discards itself when summoned still, r1115 SQ-PTH-24s)
-> zpth watchnew immersiveengineering:revolver_shot m24a 45 1 1009 -58.5 1180.5 8
+> zpth watchnew immersiveengineering:revolver_shot m24a 90 1 1009 -58.5 1180.5 8
 > summon immersiveengineering:revolver_shot 1003.5 -58.5 1180.5 {Motion:[1.5d,0d,0d]}
 sleep 2
 > summon blocky_siege:projectile_cannon_ball_projectile_projectile 1004.5 -58.5 1180.5 {NoGravity:1b,Tags:["m24b"]}
-> zpth watch m24b 45 1
+> zpth watch m24b 90 1
 > zpth launch m24b none 1.5 0 0
 sleep 2
 > summon minecraft:snowball 1004.5 -58.5 1180.5 {NoGravity:1b,Tags:["m24c"]}
-> zpth watch m24c 45 1
+> zpth watch m24c 90 1
 > zpth launch m24c none 1.5 0 0
 sleep 2
 look m24a / m24b: x passes 1013 with mot x about 1.5 (ng off: gravity drop allowed); m24c gone near x 1011.5
@@ -1364,14 +1390,17 @@ look chat (console) 10 cases, tagged=true enabled=true; tick_field and tick_web_
 sleep 3
 > execute as P at P run cdevbench passthrough enabled false
 sleep 2
-shell grep -nE '^\s*enabled' config/creativecompat-common.toml | sed -n '1,12p'; awk '/\[surface\.passthrough\]/{f=1} f&&/enabled/{print; exit}' config/creativecompat-common.toml
+shell grep -nE '^\s*enabled' config/creativecompat-common.toml | sed -n '1,12p'; awk '/^[ \t]*\[surface\.passthrough\]/{f=1;next} f&&/^[ \t]*\[/{exit} f&&/^[ \t]*enabled/{print; exit}' config/creativecompat-common.toml
 > setblock 1000 -60 1070 minecraft:cobweb
 > setblock 1010 -60 1078 minecraft:cobweb
+# BF-FIX r1129cmr 2026-11-29 (prescreen from SQ-PTH-02, -03): summoned zombies burned in daylight -> night first
+> time set night
 > summon minecraft:zombie 1000.5 -60 1070.5 {Tags:["z26a"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > summon minecraft:zombie 1006.5 -60 1078.5 {Tags:["z26m"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 sleep 1
 > zpth mod z26a
-> zpth watch z26m 160 4
+# BF-FIX r1129cmr 2026-11-29: watch (160 ticks) ended after 4 of the 12 pushes, zombie stopped at x 1008.5 short of the web at 1010; the awk matched the header in a comment and read another key
+> zpth watch z26m 520 4
 repeat 12
 > zpth motion z26m 0.25 0 0
 end
@@ -1381,7 +1410,7 @@ waitlog \[cdevbench\] passthrough: .* calls per case 300
 shell python3 -c "import json;d=json.load(open('kubejs/exported/perf/passthrough_bench.json'));print('enabled',d.get('enabled'));print(d['cases'])" | cut -c1-2000
 > execute as P at P run cdevbench passthrough enabled true
 sleep 2
-shell awk '/\[surface\.passthrough\]/{f=1} f&&/enabled/{print; exit}' config/creativecompat-common.toml
+shell awk '/^[ \t]*\[surface\.passthrough\]/{f=1;next} f&&/^[ \t]*\[/{exit} f&&/^[ \t]*enabled/{print; exit}' config/creativecompat-common.toml
 > zpth mod z26a
 > kill @e[tag=z26m]
 look file false then true; z26a mod=none while false, -0.500 after true; z26m pushed: stops in the web at x 1010 (vanilla stuck) unlike SQ-PTH-02r; bench json enabled false, tick cases near tick_air
@@ -1397,6 +1426,8 @@ look file false then true; z26a mod=none while false, -0.500 after true; z26m pu
 sleep 3
 > fill 1039 -61 1199 1049 -61 1209 minecraft:farmland
 > fill 1040 -60 1200 1048 -60 1208 minecraft:wheat[age=7]
+# BF-FIX r1129cmr 2026-11-29 (prescreen from SQ-PTH-02, -03): summoned zombies burned in daylight -> night first
+> time set night
 > summon minecraft:zombie 1040.5 -60 1200.5 {Tags:["z27","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > summon minecraft:zombie 1042.5 -60 1200.5 {Tags:["z27","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > summon minecraft:zombie 1044.5 -60 1200.5 {Tags:["z27","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
@@ -1550,6 +1581,8 @@ sleep 3
 > setblock 1008 -60 1194 minecraft:snow[layers=5]
 > summon minecraft:fox 1000.5 -60 1190.5 {Tags:["f29l","pth"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],PersistenceRequired:1b}
 > summon minecraft:bee 1004.5 -60 1190.5 {Tags:["b29l","pth"],NoGravity:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}],PersistenceRequired:1b}
+# BF-FIX r1129cmr 2026-11-29 (prescreen from SQ-PTH-02, -03): summoned zombies burned in daylight -> night first
+> time set night
 > summon minecraft:zombie 1008.5 -60 1190.5 {Tags:["z29l","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > summon minecraft:fox 1000.5 -60 1194.5 {Tags:["f29s","pth"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}],PersistenceRequired:1b}
 > summon minecraft:bee 1004.5 -60 1194.5 {Tags:["b29s","pth"],NoGravity:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.flying_speed",Base:0d}],PersistenceRequired:1b}
