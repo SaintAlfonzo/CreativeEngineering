@@ -5,6 +5,7 @@ new,alexsmobs:cockroach_wing_fragment,,,,,,,,,,,0 to 1,,,,,,,,,,,,
 new,alexsmobs:serrated_shark_tooth,,,,,,,,,,,,,,,,,,,,1 to 2,,,
 new,alexsmobs:tarantula_hawk_wing,,,,,,,,,,,2 to 4,,,,,,,,,,,,
 new,alexsmobs:tarantula_hawk_wing_fragment,,,,,,,,,,,0 to 1,,,,,,,,,,,,
+new,architects_palette:withered_bone,,,,,,,,,3 to 6,,,,,,,,,,3 to 5,,,1,150
 new,createaddition:straw,,,,,,,,,,,0 to 1,,,,,,,,,,,,
 new,dragonloot:dragon_scale,,,,,,,,,,,8 to 12,,,,,,,,,,,,
 new,farmersdelight:straw,,,,,,,,,,,0 to 1,,,,,,,,,,,,
@@ -22,7 +23,7 @@ new,wardrobe:goat_fur,,,,,,,,,,,1 to 2,,,,,,,,,,,,
 new,wardrobe:snow_fox_hide,,,,,,,,,,,1 to 2,,,,,,,,,,,,
 changed,#forge:bones,,,,,,,,,3 to 6,,,,,,,,,,,,,1,150
 changed,#forge:feathers,,,,,,,,,,,1 to 2,,,,,,,,,,,1,100
-changed,alexsmobs:blobfish,2 to 4,1,,,,,,,,,,,,,,,,,,,,1,222
+changed,alexsmobs:blobfish,2 to 4,,,,,,,,1 to 2,,,,,,,,,,,,,1,222
 changed,alexsmobs:bone_serpent_tooth,,,,,,,,,,,,,,,,,,,,2 to 4,,1,310
 changed,alexsmobs:cachalot_whale_tooth,,,,,,,,,,,,,,,,,,,,4 to 6,,1,310
 changed,alexsmobs:centipede_leg,,,,,,,,,,6 to 10,4 to 7,,,,,1 to 2,,,,,,1,610
@@ -33,7 +34,7 @@ changed,alexsmobs:kangaroo_meat,2 to 4,1,,,,,,,,,,,,,,,,,,,,1,142
 changed,alexsmobs:komodo_spit,,,,,,,,1 to 2,,,,,,,,2 to 4,,,,,,1,60
 changed,alexsmobs:maggot,0 to 1,0 to 1,,,,,,,,,,,,,,,,,,,,1,18
 changed,alexsmobs:moose_ribs,2 to 4,1,,,,,,,,,,,,,,,,,,,,1,217
-changed,alexsmobs:raw_catfish,2 to 4,1,,,,,,,,,,,,,,,,,,,,1,142
+changed,alexsmobs:raw_catfish,2 to 4,,,,,,,,1 to 2,,,,,,,,,,,,,1,142
 changed,alexsmobs:roadrunner_feather,,,,,,,,,,,1 to 2,,,,,,,,,,,1,100
 changed,alexsmobs:shark_tooth,,,,,,,,,,,,,,,,,,,,1 to 2,,1,180
 changed,alexsmobs:void_worm_eye,,,,,4 to 7,3 to 5,,,,,,,,,,,,,,,,3,3170
@@ -45,7 +46,7 @@ changed,minecraft:beef,3 to 6,1,,,,,,,,,,,,,,,,,,,,1,108
 changed,minecraft:blaze_powder,,,,,,1 to 2,1,,,,,,,,,,0 to 1,,,,,1,94
 changed,minecraft:blaze_rod,,,,,,2 to 4,2,,,,,,,,,,1 to 2,,,,,1,188
 changed,minecraft:chicken,3 to 4,1,,,,,,,,,,,,,,,,,,,,1,202
-changed,minecraft:cod,2 to 4,1,,,,,,,,,,,,,,,,,,,,1,142
+changed,minecraft:cod,2 to 4,,,,,,,,1 to 2,,,,,,,,,,,,,1,142
 changed,minecraft:creeper_head,19 to 32,,,,,,1 to 3,,4 to 8,,,,,,,,,,,,,1,686
 changed,minecraft:dragon_head,50,,,,,,50,,50,,,,,,,,,,,,,6,6200
 changed,minecraft:fermented_spider_eye,1,,,,,,,,,,,,,,,1 to 3,,,,,,1,38
@@ -58,13 +59,13 @@ changed,minecraft:pufferfish,2 to 4,,,,,,,,,,,,,,,1 to 3,,,,,,1,202
 changed,minecraft:rabbit,3 to 6,1,,,,,,,,,,,,,,,,,,,,1,213
 changed,minecraft:redstone,,,,,,,,,,0 to 1,,,,,,,,,,,,1,62
 changed,minecraft:rotten_flesh,1 to 3,1,,,,,,,,,,,,,,,,,,,,1,64
-changed,minecraft:salmon,2 to 4,1,,,,,,,,,,,,,,,,,,,,1,142
+changed,minecraft:salmon,2 to 4,,,,,,,,1 to 2,,,,,,,,,,,,,1,142
 changed,minecraft:shulker_shell,,,,,,,0 to 1,,,6 to 10,,0 to 1,,,,,,,,,,1,670
 changed,minecraft:skeleton_skull,,,,,,,1 to 3,,4 to 8,,,,,,,,,,,,,2,1480
 changed,minecraft:slime_ball,,,,,,,,1 to 2,,,,,,0 to 1,,,,,,,,1,215
 changed,minecraft:slime_block,,,,,,,,9 to 18,,,,,,0 to 9,,,,,,,,2,1935
 changed,minecraft:spider_eye,1,,,,,,,,,,,,,,,1 to 3,,,,,,1,58
-changed,minecraft:tropical_fish,2 to 4,1,,,,,,,,,,,,,,,,,,,,1,142
+changed,minecraft:tropical_fish,2 to 4,,,,,,,,1 to 2,,,,,,,,,,,,,1,142
 changed,minecraft:wither_skeleton_skull,,,,,,,,,4 to 8,,,,,,,,,,8 to 16,,,2,1880
 changed,minecraft:zombie_head,14 to 24,,,,,,1 to 3,,4 to 8,,,,,,,,,,,,,1,542
 removed,#forge:string,,,,,,,,,,,,,,,,,,,,,,1,40

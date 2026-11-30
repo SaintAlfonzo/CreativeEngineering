@@ -128,6 +128,10 @@ Short names: **CF** Creative Flesh, **FTH** Flesh That Hates, **BOP** Biomes O' 
 | R50 | "halk wing and wing fragment decompose to tough fibers" | open | Both are inputs, with hides, furs, cockroach wings, dragon scales, straw, bark and hemp fiber | 2026-11-29 | AskUserQuestion 2026-11-29 |
 | R51 | Tough Fibers from mobs | open | With Harvesting, 1 to 3: heavy hides 30 %, leather stock 15 %, large Alex's Mobs 20 % | 2026-11-29 | AskUserQuestion 2026-11-29 |
 | R52 | New yield amounts | open | Approved as in decomposer_yields.csv | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R53 | "drop fish from counting as a flesh slice conversion" | open (outputs) | Fish give no Flesh Slice (replaces the fish in A8 and R43): cod, salmon, tropical fish, raw catfish and blobfish give Bone Fragments 1 to 2 only; pufferfish unchanged | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R54 | "ensure withered bones give weathered ooze" | open (amounts) | Withered Bone: Bone Fragments 3 to 6 and Withering Ooze 3 to 5 ("weathered" read as Withering Ooze); wither skull and Withered Bone Marrow already give it | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R55 | "drop frozen flesh from the pack" | open (timing) | Frozen Flesh is removed now: hidden, no tags, recipe removed (`largecontent/mod-additions #44`, test HTD-32) | 2026-11-29 | AskUserQuestion 2026-11-29 |
+| R56 | "ive updated the living flesh, apply this in the mod" | open (route) | The owner's edited Living Flesh replaces the R19 file; copied into the Creative Flesh source folder only, no build setup yet | 2026-11-29 | AskUserQuestion 2026-11-29 |
 
 Agent defaults, unconfirmed:
 
@@ -140,7 +144,7 @@ Agent defaults, unconfirmed:
 | A5 | Cooked Flesh Slice is 8 hunger (as Steak); 1 slice cooks to 1 in furnace, smoker and campfire |
 | A6 | The Murmur's Elastic Fibers keep the tendon's count (0 to 2, Looting +1); the whip keeps 2 |
 | A7 | Withdrawn 2026-11-29 (R26): trades and cat gifts stay upstream until the in-game analysis; they hand out the merged items |
-| A8 | (list confirmed by R43) "Raw meat" for R22: beef, porkchop, chicken, mutton, rabbit, cod, salmon, tropical fish, pufferfish, rotten flesh, and Alex's Mobs kangaroo meat, moose ribs, raw catfish, blobfish, maggot (stays 0 to 1) |
+| A8 | (list confirmed by R43) "Raw meat" for R22: beef, porkchop, chicken, mutton, rabbit, rotten flesh, and Alex's Mobs kangaroo meat, moose ribs, maggot (stays 0 to 1); fish left the list (R53) |
 | A9 | Flesh Slice takes Flesh Bits' Primordial Cradle tribute values and does not join `#biomancy:raw_meats`; Elastic Fibers keep their own tribute values (Sinew's are dropped) |
 | A10 | The Sinew decomposer recipe is removed, with its 1 to 2 slices |
 | A11 | Replaced 2026-11-29 by R34, R36, R37. Remaining default: with no Harvesting a flesh table's percentages apply once; capped at 100 % |
@@ -166,13 +170,17 @@ recipes ([plan_flesh_recipes.md](plan_flesh_recipes.md)), the Heap's Ancient Rem
 
 Overview (2026-11-29), in this order:
 
-- Biomes O' Plenty flesh items.
-- The Flesh That Hates items Creative Flesh keeps (its blocks, potion, detector and spawn eggs are not shown).
-- Every Biomancy item, simplest first: mob drops, then crafting steps (a step is one more than the deepest Biomancy
-  ingredient or machine it needs; the Decomposer's outputs follow the Decomposer), then items from world growth.
-  Developer, placeholder, unfinished and spawn egg items are not shown.
-- Vanilla and more: bones and skulls, teeth, claws and horns, organs and body parts, meat, hides, scales and feathers,
-  flesh blocks. A selection from vanilla and installed mods, not a ruling on any of them.
+- Mob drops: what the flesh loot tables (section 5) and Harvesting (section 7) drop, except bones, teeth and claws.
+- Bones (marrow and fragments included).
+- Teeth, claws and horns.
+- Heads and skulls.
+- Merged, removed and hidden: Flesh Bits, Sinew, Elastic Tendon, Frozen Flesh. The Flesh That Hates blocks, potion,
+  detector and spawn eggs are not drawn.
+- The rest: the remaining Biomes O' Plenty items and Cooked Flesh Slice; the remaining Biomancy items, simplest first
+  (a crafting step is one more than the deepest Biomancy ingredient or machine it needs; the Decomposer's outputs follow
+  the Decomposer), then items from world growth, with developer, placeholder, unfinished and spawn egg items left out;
+  organs and body parts, meat, hides, scales and feathers, and flesh blocks from vanilla and installed mods (a
+  selection, not a ruling on any of them).
 
 Flesh Slice, Living Flesh and Elastic Fibers show the chosen recolors (section 4.1). Block icons are projected from the
 mods' own models, so shading differs slightly from the game.
@@ -197,7 +205,7 @@ mods' own models, so shading differs slightly from the game.
 | Item | Chosen file | Palette |
 |---|---|---|
 | Flesh Slice | [recolors/flesh_slice.png](flesh_that_hates/recolors/flesh_slice.png) | BOP Flesh, even |
-| Living Flesh | [recolors/living_flesh.png](flesh_that_hates/recolors/living_flesh.png) | BOP Flesh, even, eye pixels kept |
+| Living Flesh | [recolors/living_flesh.png](flesh_that_hates/recolors/living_flesh.png) | BOP Flesh, even, then edited by the owner (R56); the mod copy is `development/creativeFlesh/.../textures/item/loot/living_flesh.png` |
 | Elastic Fibers | [recolors/elastic_fibers.png](flesh_that_hates/recolors/elastic_fibers.png) | BOP Porous Flesh, even |
 | Bile Gland | upstream art (R28) | none |
 
@@ -300,13 +308,15 @@ Despoil renamed (R13). Enchantment levels 1 to 3, Uncommon (R15), not with Silk 
 ## 8. Decomposer yields (approved)
 
 Source of truth: [decomposer_yields.csv](flesh_that_hates/decomposer_yields.csv); column `change` marks each input
-`changed` (47), `new` (21), `removed` (15) or `unchanged` (121). Output columns are what Creative Flesh ships;
+`changed` (47), `new` (22), `removed` (15) or `unchanged` (121). Output columns are what Creative Flesh ships;
 `flesh_bits_upstream` is kept for reference.
 
 | Group | Ruling |
 |---|---|
-| Raw meats | 1 Flesh Slice only (maggot 0 to 1); pufferfish Toxin Extract 1 to 3 only |
-| Slice sources left | Raw meats and Living Flesh (3 to 6) |
+| Raw meats (fish excluded, R53) | 1 Flesh Slice only (maggot 0 to 1) |
+| Fish | Cod, salmon, tropical fish, raw catfish and blobfish: Bone Fragments 1 to 2 only; pufferfish: Toxin Extract 1 to 3 only |
+| Slice sources left | Raw meats (no fish) and Living Flesh (3 to 6) |
+| Withered Bone (Architects Palette) | Bone Fragments 3 to 6 and Withering Ooze 3 to 5; kept out of the general `#forge:bones` input (R54) |
 | Glands | Fluid and Elastic Fibers, no slices |
 | Heads and skulls | Bone Fragments with Exotic Dust (wither skull: Withering Ooze) |
 | Teeth and claws | Sharp Fang or Sharp Claw by size (shark 1 to 2 up to cachalot whale 4 to 6) |
@@ -413,7 +423,7 @@ names them.
 
 - [ ] **FTH-60 Flesh Bits merge:** JEI -> no Flesh Bits; every former recipe takes or gives Flesh Slices; the Cradle
   accepts a slice.
-- [ ] **FTH-61 Decomposer yields:** 20 beef and 20 porkchop -> 20 slices each and nothing else; Living Flesh 3 to 6;
+- [ ] **FTH-61 Decomposer yields:** 20 beef and 20 porkchop -> 20 slices each and nothing else; 20 cod -> Bone Fragments only; Withered Bone -> Bone Fragments and Withering Ooze; Living Flesh 3 to 6;
   zombie head, spider eye, shark tooth, ghast tear and ravager hide give the CSV row; golden apple and cake are refused.
 - [ ] **FTH-62 Sinew merge and recolors:** no Sinew in JEI; Flesh Slice, Living Flesh (eye still light) and Elastic
   Fibers show the chosen art.
@@ -436,3 +446,5 @@ FTH-48 and FTH-49 of the FTH plan are replaced by FTH-59 and FTH-58.
 - 2026-11-29 (item overview): flesh item sheet added to section 4 (owner, chat 2026-11-29: BOP, FTH and Biomancy items
   in that order, Biomancy simplest to most complex, plus a "vanilla and more" section with bone chunks, broken bones and
   other body-themed items). Nothing built.
+- 2026-11-29 (item overview, second round): rulings R53 to R56; fish and Withered Bone yields in the CSV; Frozen Flesh
+  removed from the pack; owner's Living Flesh copied to `development/creativeFlesh`; sheet regrouped.
