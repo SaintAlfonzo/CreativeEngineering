@@ -1013,7 +1013,7 @@ look after_drop3: slots 1 and 2 keep their effects, slot 3 empty and grayed; dro
 @commands Client with `rps only`, fresh `config/` (jar defaults). Open the Diet Log; read `config/solraspberrypie-client.toml`; set `[foodDictionary] uneatenSort = "HARDEST"`, reopen the Food Dictionary uneaten pages; set `"EASIEST"`, reopen (RPS-15)
 @pass the generated config has `extraWidth = 48` and lists `HARDEST` after `EASIEST` in the uneatenSort comment and allowed values; Hardest lists the uneaten foods from the highest base diversity down (ties: more hunger first), Easiest the reverse order of base diversity; the Diet Log opens at the same about 25% extra width as before
 @fails `RpConfig.UneatenSort`, `client/FoodDictionarySort.uneaten`; `RpConfig` `extraWidth`
-@reviewed 2026-11-28
+@reviewed 2026-11-30
 @modset rps only +"creativecommon-*" +"creativedevtools-*" +"kubejs-forge-*" +"rhino-forge-*" +"architectury-*"
 # owner review 2026-11-28 (I5): the food dictionary shots were inconclusive because the page flip never happened (widget click on a
 # scaled button); flips are `scroll -1` now. hardest_p1..p4 and easiest_p1..p4 must each show a different page.
@@ -1076,7 +1076,10 @@ do {"scroll": -1}
 do {"wait": 5}
 shot easiest_p4
 do {"screen": "close"}
-# owner review 2026-11-29: the Already Tasted page showed no hover tooltip on a food while Not Yet Tried did (todo raspberry-pie-publish #39); the hover x,y are the gui-scaled first entry slot, adjust from the shot
+# owner review 2026-11-29: the Already Tasted page showed no hover tooltip on a food while Not Yet Tried did (todo raspberry-pie-publish #39)
+# 2026-11-30 (raspberry-pie-publish #39): no product fault; the p3/p4 shots never hovered, the cursor sat at the GUI center (320, 180), on
+# an empty slot of the 17-food page 3 and on a food of page 4. Both pages use Carrot's same item element. Page 3 (Already Tasted) is two
+# flips from page 1; the hover is the first entry slot at GUI scale 2 (shot meta: book item grid at x 280 + 20 i, y 126 + 20 j)
 srv> item replace entity @a hotbar.1 with minecraft:bread
 do {"slot": 1}
 do {"use": "item"}
@@ -1087,12 +1090,14 @@ do {"use": "item"}
 do {"wait": "screen:FoodBookScreen"}
 do {"scroll": -1}
 do {"wait": 5}
+do {"scroll": -1}
+do {"wait": 5}
 shot tasted_page
-do {"hover": {"x": 120, "y": 60}}
+do {"hover": {"x": 280, "y": 126}}
 shot tasted_hover
 do {"hover": "off"}
 do {"screen": "close"}
-look nothing eaten, so every food is uneaten: hardest pages start with the enchanted golden apple (10), golden apple (4), then the 2s (cooked beef and porkchop before golden carrot: more hunger first), then the 1.0 foods by hunger; easiest pages the reverse by base diversity; diet_log_width: the Diet Log about 25% wider than the plain book (same as before); the grep shows HARDEST after EASIEST in the comment and the allowed values; tasted_hover (Already Tasted page, bread eaten) shows the food tooltip like Not Yet Tried does
+look nothing eaten, so every food is uneaten: hardest pages start with the enchanted golden apple (10), golden apple (4), then the 2s (cooked beef and porkchop before golden carrot: more hunger first), then the 1.0 foods by hunger; easiest pages the reverse by base diversity; diet_log_width: the Diet Log about 25% wider than the plain book (same as before); the grep shows HARDEST after EASIEST in the comment and the allowed values; tasted_page is the Already Tasted page (bread among its foods); tasted_hover shows the first food's tooltip (name, diversity, an Eaten line) like Not Yet Tried does
 
 @@section 9
 @@title CQ-RPS-12 Raspberry Pie standalone, paired: the server's diversity table reaches the client, 2026-11-24 ([raspberry_pie.md](../raspberry_pie.md) section 13, TODO `raspberry-pie-publish #10`, `#13`)

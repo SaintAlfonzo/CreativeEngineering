@@ -500,7 +500,7 @@
 - **Changed:** Projectiles in a cobweb enclosed on every side by webs:
   - Thrown potions and bottles o' enchanting sink down the middle and break below.
   - Firework rockets stay until they explode.
-- **Changed:** Arrows, tridents and thrown tools hang in a cobweb enclosed on every side by webs, without their hit effect, and are picked up as the same item.
+- **Changed:** Arrows, tridents and thrown tools hang in a cobweb enclosed on every side by webs, without their hit effect, are picked up as the same item and drop when that web breaks.
 - **Changed:** Fishing bobbers, Feathers on a Stick, pickarangs and the Thorn Chakram snag in any cobweb; snagged pickarangs and chakrams are picked up by walking into them and drop when the web breaks.
 - **Changed:** Arrows, tridents and thrown tools players can pick up stay stuck for 10 minutes [1 minute], up to 128 per chunk; Loyalty tridents and tools still never despawn.
 - **Changed:** Walking through these blocks does not change the field of view.

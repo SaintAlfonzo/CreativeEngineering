@@ -450,8 +450,11 @@ Why the newly defined ones sit where they do:
 - Fast arrows can cross a single web in one tick and skip it: accepted (owner).
 
 ### 5.3 Arrows hanging in webs (`hang` group)
-- On the tick it is in a surrounded web, the arrow stops where it is and goes into vanilla's stuck-in-ground state
-  (`inGround`, `lastState` = the web): it falls when the web breaks.
+- On the tick its own cell (the block at its position) is a surrounded web, the arrow stops where it is and goes into
+  vanilla's stuck-in-ground state (`inGround`, `lastState` = that web): it falls when that web breaks. An arrow whose
+  box only reaches into a surrounded web from the cell in front keeps flying (slowed) until it is in it: hung there,
+  its stuck block would be the front web and breaking the surrounded web would not drop it (SQ-PTH-10, TODO
+  creative-compat-publish #32).
 - **No on-hit effect:** the arrow's block-hit code never runs (explosive, teleportation, hookshot, drill, growing,
   paint, party, rope arrows and the rest do nothing). The arrow stays whole.
 - **Not pickable:** arrows from skeletons (and other mobs), Infinity arrows and multishot side arrows stay
