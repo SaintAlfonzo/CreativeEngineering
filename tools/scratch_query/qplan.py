@@ -249,6 +249,24 @@ def _diff_files(commit):
 	return frozenset(l for l in _git('diff', '--name-only', '--no-renames', commit).split('\n') if l)
 
 
+@lru_cache(maxsize=None)
+def _diff_sorted(commit):
+	"""_diff_files(commit) sorted once, for prefix lookups by bisect (one git diff per commit, never per path)."""
+	return tuple(sorted(_diff_files(commit)))
+
+
+def under(sorted_paths, src):
+	"""The paths of a sorted tuple equal to src or below it (src/...), in order, found by bisect."""
+	import bisect
+	s = src.rstrip('/')
+	i = bisect.bisect_left(sorted_paths, s)
+	while i < len(sorted_paths) and sorted_paths[i].startswith(s):
+		f = sorted_paths[i]
+		if f == s or f.startswith(s + '/'):
+			yield f
+		i += 1
+
+
 def _pass_epoch(last):
 	"""When the row passed: the verdict's end time, else the start of the PASS day."""
 	if len(last) > 4 and last[4]:
@@ -256,6 +274,7 @@ def _pass_epoch(last):
 	return _day_end(last[0]) - 86400
 
 
+@lru_cache(maxsize=None)
 def jar_of_path(src):
 	"""The own jar a code path is built into (development/<project>, Common's kubejs helpers), else None (live files
     the run read from the instance: kubejs scripts, configs)."""
@@ -323,9 +342,8 @@ def code_changes(paths, last, central=False, owns=()):
 		if not base:
 			out.append(src + ' (no commit before the PASS)')
 			continue
-		s = src.rstrip('/')
-		for f in sorted(_diff_files(base)):
-			if f.endswith('.md') or not (f == s or f.startswith(s + '/')):
+		for f in under(_diff_sorted(base), src):
+			if f.endswith('.md'):
 				continue
 			if central and is_central(f) and not any(f == o or f.startswith(o + '/') for o in keep):
 				continue

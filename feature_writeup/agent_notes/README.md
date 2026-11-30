@@ -13,6 +13,7 @@ Rules: status (built, deployed, tested, versions) lives in [README.md](../README
 - [/cdevgen](cdevgen-generator-runner.md); [/dumpall refresh](dumpall-refresh-workflow.md); [/dumptags](dump-tags-script.md); [perf JFR](perf-profiling-jfr.md); [item-loss repro](item-loss-repro.md)
 - [@Overwrite drops @SubscribeEvent](overwrite-drops-subscribeevent.md) — repeat it on the mixin method; "channel already registered" x40 at load means a recovery reload, read the first resource pack error
 - [Loading perf hooks](perf-load-hooks-gotchas.md) — a canceling RETURN inject (Rails on NbtUtils.update) hides later RETURN injects: time from the callers; @MixinMerged names who hooks a method; Java 17 JFR filename has no %t
+- [Tools batch their git work](tool-git-batching.md) — one git call per commit, sorted index + bisect for path prefixes, never a per-row scan; A/B old vs new in one process (qplan 95 s -> 38 s, 2026-11-29)
 - [Helpers in a mixin package crash](mixin-package-helpers.md) — no nested/inner/helper classes under a mixins.json `package`; IllegalClassLoadError at load
 - [Deploy pipeline](deploy-pipeline.md); [root Gradle](root-gradle-build.md); [patcherMod = Creative Common since 2026-11-04](creative-common-coremod.md)
 - [Jar startup scripts](kubejs-jar-startup-scripts.md): Creative Common loads `kubejs_startup/` from jars; each script pack has its own scope, only `global` is shared

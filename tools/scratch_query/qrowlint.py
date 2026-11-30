@@ -268,14 +268,32 @@ def content_change(path):
 	return None
 
 
+@lru_cache(maxsize=1)
+def _tracked_sorted():
+	return tuple(sorted(git_times()))
+
+
+def _under_tracked(src):
+	"""git_times() paths equal to src or below it, by bisect on one sorted index (no scan per source)."""
+	import bisect
+	keys = _tracked_sorted()
+	i = bisect.bisect_left(keys, src)
+	while i < len(keys) and keys[i].startswith(src):
+		if keys[i] == src or keys[i].startswith(src + '/'):
+			yield keys[i]
+		i += 1
+
+
 @lru_cache(maxsize=None)
 def newest_change(src):
 	"""(time, path) of the newest change to src (file or directory), or None. A markdown file counts only changes
     outside its generated blocks and section 0 status paragraphs, so a status-only edit does not stale a row."""
 	src = src.rstrip('/')
 	best = None
-	for p, t in git_times().items():
-		if (p == src or p.startswith(src + '/')) and (best is None or t > best[0]):
+	times = git_times()
+	for p in _under_tracked(src):
+		t = times[p]
+		if best is None or t > best[0]:
 			if p.endswith('.md') and p == src:
 				t = content_change(p)
 				if t is None:
