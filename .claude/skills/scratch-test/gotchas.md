@@ -587,6 +587,9 @@ defaultconfigs, no-player gaps, KubeJS renames) are in
   `CreateGravity/]: Reloaded configuration`).
 - **Slow-tier melts are 5 % rolls** (r1129g): packed ice and shaped AP packed ice step on `slowMeltChance` 0.05 about
   every 100 ticks, so a 6000-tick wait misses a block about 4.6 % of the time; use 24000 for a row with several cells.
+- **Sticks and blaze rods are no use-probe items** (r1130pub SQ-PS15-27b): Supplementaries `[tweaks.placeable_sticks]`
+  places them as `supplementaries:stick` on the clicked face (use CONSUME, hand empty, target block unchanged). Probe a
+  "keeps the item" use with flint or an emerald; books and gunpowder are placeable too.
 
 ## Worldgen and structures
 

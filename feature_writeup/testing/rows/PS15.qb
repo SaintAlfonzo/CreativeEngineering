@@ -1201,9 +1201,9 @@ look off: the first campfire stays unlit and the torch count stays 2; on with to
 
 ## SQ-PS15-27 | dragon armor 9/12/11/8 = 40; Rare Ice takes no items
 @group A
-@reviewed 2026-11-29
-@commands A bot with the dragon armor pieces in the armor slots one at a time: `attribute <bot> minecraft:generic.armor get`; then the upgraded dragon chestplate; then a stick on `minecraft:ice`
-@pass helmet 9, chestplate 12 (upgraded 12), leggings 11, boots 8 = 40 for a full set (`config/dragonloot-common.toml`, `tune_armor.js`; the 8/13/11/8 of the 2026-11-17 plan became 9/12/11/8 in gear-tuning #2); the stick stays in hand and the ice stays ice (no Rare Ice)
+@reviewed 2026-11-30
+@commands A bot with the dragon armor pieces in the armor slots one at a time: `attribute <bot> minecraft:generic.armor get`; then the upgraded dragon chestplate; then a flint on `minecraft:ice` (a stick is no probe: Supplementaries places sticks as a block)
+@pass helmet 9, chestplate 12 (upgraded 12), leggings 11, boots 8 = 40 for a full set (`config/dragonloot-common.toml`, `tune_armor.js`; the 8/13/11/8 of the 2026-11-17 plan became 9/12/11/8 in gear-tuning #2); the flint stays in hand and the ice stays ice (no Rare Ice)
 @fails old values: `config/dragonloot-common.toml` not the one read; Rare Ice made: `allowInsertingItemsToIce` still true
 > forceload add 400 890 420 910
 > fill 400 -61 890 420 -61 910 minecraft:stone
@@ -1225,27 +1225,27 @@ sleep 2
 # ice (Rare Ice off, its listener returns first; consumer not found from the log). The use now runs as the bot, with a
 # stone control by the bot and the old fake-player use kept as a look-only diagnostic. Since 2026-11-29 Compat cancels
 # Rare Ice's insert listener outright (RareIceNoInsertMixin; SQ-PS15-27b runs with the setting on)
+# BF-FIX r1130pub 2026-11-30: the consumer was Supplementaries placeable sticks ([tweaks.placeable_sticks] sticks =
+# true): the r1130pub world holds supplementaries:stick on top of each used ice block. Probe item is now flint (not
+# placeable); the fake-player diagnostic is dropped
 > pbot inv ps27 clear
 > setblock 402 -61 892 minecraft:ice
 > setblock 404 -61 892 minecraft:stone
-> pbot inv ps27 set 0 minecraft:stick 1
+> pbot inv ps27 set 0 minecraft:flint 1
 > pbot inv ps27 select 0
 > cdevtest use 402 -61 892 as=ps27 face=up
-> pbot inv ps27 set 0 minecraft:stick 1
+> pbot inv ps27 set 0 minecraft:flint 1
 > cdevtest use 404 -61 892 as=ps27 face=up
-> say ps27 fake player diagnostic
-> setblock 402 -61 892 minecraft:ice
-> cdevtest use 402 -61 892 held=minecraft:stick face=up
 > pbot remove ps27
 expect Value of attribute Armor for entity ps27 is 9\.0$
 expect Value of attribute Armor for entity ps27 is 21\.0$
 expect Value of attribute Armor for entity ps27 is 32\.0$
 count Value of attribute Armor for entity ps27 is 40\.0$ == 2
-count \[cdevtest\] verb=use main=minecraft:stick\*1 off=empty state="?minecraft:ice == 1
-count \[cdevtest\] verb=use main=minecraft:stick\*1 off=empty state="?minecraft:stone == 1
+count \[cdevtest\] verb=use main=minecraft:flint\*1 off=empty state="?minecraft:ice == 1
+count \[cdevtest\] verb=use main=minecraft:flint\*1 off=empty state="?minecraft:stone == 1
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property|No player was found)
 reject \[cdevtest\] verb=\S+ .*error=
-look the five armor lines read 9, 21, 32, 40 (full set) and 40 with the upgraded chestplate (9 / 12 / 11 / 8; upgraded chestplate 12); the bot keeps its stick on ice and on stone and the ice stays minecraft:ice (no Rare Ice); after "ps27 fake player diagnostic", note what the fake player's use returned (diagnostic only)
+look the five armor lines read 9, 21, 32, 40 (full set) and 40 with the upgraded chestplate (9 / 12 / 11 / 8; upgraded chestplate 12); the bot keeps its flint on ice and on stone and the ice stays minecraft:ice (no Rare Ice)
 
 ## SQ-PS15-28 | canopy-proof switch off: wild crop features place as before (MOTION_BLOCKING)
 @group B
@@ -1349,9 +1349,11 @@ look the three End campfires are unlit within a tick (fizz sound and smoke); wit
 
 ## SQ-PS15-27b | with allowInsertingItemsToIce=true, a sneak-use with an item on ice puts nothing in (Rare Ice only from world generation)
 @group A
-@commands config/rare-ice.properties allowInsertingItemsToIce=true before boot; a bot sneak-uses a stick, then an emerald on plain ice, and uses a stick unsneaked
+@commands config/rare-ice.properties allowInsertingItemsToIce=true before boot; a bot sneak-uses a flint, then an emerald on plain ice, and uses a flint unsneaked (not a stick: Supplementaries places sticks as a block)
 @pass the bot keeps each item, the ice stays minecraft:ice every time; the boot log shows Rare Ice read true (grep of the file)
 @fails rare_ice:rare_ice placed and the item gone: RareIceNoInsertMixin not applied (CompatMixinPlugin rare_ice gate, mixin target RareIce.rightClickBlock renamed)
+# BF-FIX r1130pub 2026-11-30: the stick was placed by Supplementaries placeable sticks (supplementaries:stick on top of
+# the ice at 402 and 406 in the run world), not taken by Rare Ice; probe item is now flint
 > forceload add 400 930 420 950
 > fill 400 -61 930 420 -61 950 minecraft:stone
 > fill 400 -60 930 420 -50 950 minecraft:air
@@ -1361,17 +1363,17 @@ sleep 2
 > setblock 404 -61 932 minecraft:ice
 > setblock 406 -61 932 minecraft:ice
 > pbot inv ri27 clear
-> pbot inv ri27 set 0 minecraft:stick 1
+> pbot inv ri27 set 0 minecraft:flint 1
 > pbot inv ri27 select 0
 > cdevtest use 402 -61 932 as=ri27 face=up sneak
 > pbot inv ri27 set 0 minecraft:emerald 1
 > cdevtest use 404 -61 932 as=ri27 face=up sneak
-> pbot inv ri27 set 0 minecraft:stick 1
+> pbot inv ri27 set 0 minecraft:flint 1
 > cdevtest use 406 -61 932 as=ri27 face=up
 > pbot remove ri27
 shell grep -h allowInsertingItemsToIce config/rare-ice.properties
 expect allowInsertingItemsToIce=true
-count \[cdevtest\] verb=use main=minecraft:stick\*1 off=empty state="?minecraft:ice == 2
+count \[cdevtest\] verb=use main=minecraft:flint\*1 off=empty state="?minecraft:ice == 2
 expect \[cdevtest\] verb=use main=minecraft:emerald\*1 off=empty state="?minecraft:ice
 reject rare_ice:rare_ice
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found)
