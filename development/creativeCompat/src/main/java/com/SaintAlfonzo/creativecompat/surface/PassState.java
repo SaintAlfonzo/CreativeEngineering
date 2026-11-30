@@ -16,6 +16,9 @@ public final class PassState {
 	/** {@code tickCount} of the entity when {@link #result} was last filled (fireworks read it at their tick end). */
 	int resultTick = Integer.MIN_VALUE;
 
+	/** {@code tickCount} of the last web slowdown of a non-projectile, non-living entity (once a tick; minecarts and boats check twice). */
+	int otherSlowTick = Integer.MIN_VALUE;
+
 	// ---- items and orbs stuck in a web (plan 4.2; saved, PassSave) ----
 	boolean itemStuck;
 	long stuckCell;

@@ -35,8 +35,8 @@ look shell: 11 tier tables; enabled, arrowLifeTicks, arrowLongLifeCap under [sur
 ## SQ-PTH-02 | cobweb tier: lone web -0.5, cube center -0.65, keeps moving, barbed wire hurts (razor wire added)
 @group A
 @reviewed 2026-11-30
-@commands Datapack: cobweb tier = `minecraft:cobweb`, `createaddition:barbed_wire`. Zombie in a lone web, then in a 3x3x3 web cube; `/attribute @e[type=zombie,limit=1,sort=nearest] minecraft:generic.movement_speed modifier value get a1386f64-4583-4798-9b29-f040c59b8574`
-@pass value -0.5 in the lone web, -0.65 in the cube center; the zombie keeps moving (vanilla stuck canceled); barbed wire still hurts
+@commands Datapack: cobweb tier = `minecraft:cobweb`, `createaddition:barbed_wire`. Zombie in a lone web, then in a 3x3x3 web cube; `/attribute @e[type=zombie,limit=1,sort=nearest] minecraft:generic.movement_speed modifier value get a1386f64-4583-4798-9b29-f040c59b8574`; bot Q walks through a lone web and a barbed wire lane; a zombie rocked in barbed wire
+@pass value -0.5 in the lone web, -0.65 in the cube center; a walker keeps moving through the lone web and the barbed wire at about half speed (vanilla stuck canceled); barbed wire still hurts
 @fails `PassThrough.cancelsStuck`, the tag; `PassRule.cell`
 @from batches/r1115/pth_a1.qb
 # self-contained since r1118 (judge-10, 2026-11-18): forceload (rows here had no loaded chunks: "That position is not loaded")
@@ -46,10 +46,12 @@ look shell: 11 tier tables; enabled, arrowLifeTicks, arrowLongLifeCap under [sur
 > execute unless entity Q run pbot spawn Q 1002.5 -60 990.5 minecraft:overworld survival
 sleep 3
 # REWRITE r1129cmrr (2026-11-30, second fault): z02r (20 hp) died in the razor wire before the read (ieRazorWire 1.5
-# a hit; the wire hurting is the documented behavior), z02m never had a target (zombies ignore perfBot bots) and
-# wandered past the lone web, z02b (speed 0) never moved so the wire (hurts moving entities) never hit it. Now: z02r has
-# 1000 hp; a NoAI iron golem behind a stone wall is the target, the wall's only gaps are the lone web (z02m's lane) and
-# the barbed wire (z02w's lane), so the walkers must go through them; z02b only carries the -0.5 read.
+# a hit; the wire hurting is the documented behavior), so z02r has 1000 hp.
+# REWRITE fixer r1130pub (2026-11-30, fourth fault): AI zombies never targeted the NoAI golems down their lanes (three
+# layouts, r1129cmrr, r1130pub twice: mod=none, drift west), so the walk no longer relies on mob AI. Bot Q walks
+# (pbot moveto, the server's physics) through a lone web lane, a barbed wire lane and an open control lane; the watch
+# reads its modifier and position every tick. The wire hurting moving entities is read on z02b, rocked inside its wire
+# after its modifier read (as SQ-PTH-23's s23b; bots are invulnerable).
 > setblock 1000 -60 1070 minecraft:cobweb
 > fill 1004 -60 1069 1006 -58 1071 minecraft:cobweb
 > setblock 1010 -60 1070 immersiveengineering:razor_wire
@@ -58,38 +60,54 @@ sleep 3
 > summon minecraft:zombie 1005.5 -59 1070.5 {Tags:["z02c","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
 > summon minecraft:zombie 1010.5 -60 1070.5 {Tags:["z02r","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Health:1000f,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d},{Name:"minecraft:generic.max_health",Base:1000d}]}
 > summon minecraft:zombie 1014.5 -60 1070.5 {Tags:["z02b","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0d}]}
+sleep 3
 > zpth mod z02a
 > zpth mod z02c
 > zpth mod z02r
 > zpth mod z02b
-> fill 1010 -60 1076 1010 -58 1088 minecraft:stone
-> fill 1010 -60 1080 1010 -59 1080 minecraft:air
+pace 0.5
+repeat 3
+> zpth motion z02b 0.12 0 0
+> zpth motion z02b -0.12 0 0
+end
+pace 2
+> zpth mod z02b
+> fill 1003 -60 1079 1018 -58 1089 minecraft:air
+> fill 1003 -61 1079 1018 -61 1089 minecraft:stone
 > setblock 1010 -60 1080 minecraft:cobweb
-> fill 1010 -60 1084 1010 -59 1084 minecraft:air
 > setblock 1010 -60 1084 createaddition:barbed_wire
+> tag Q add q02m
+> tp Q 1004.5 -60 1080.5 -90 0
+sleep 1
+> zpth watch q02m 120 1
+> pbot moveto Q 1016.5 1080.5 walk 300
+waitlog verb=pbot\.moveto bot=Q end= 20
+> tag Q remove q02m
+> tag Q add q02w
+> tp Q 1004.5 -60 1084.5 -90 0
+sleep 1
+> zpth watch q02w 120 1
+> pbot moveto Q 1016.5 1084.5 walk 300
+waitlog verb=pbot\.moveto bot=Q end= 20
+> tag Q remove q02w
+> tp Q 1004.5 -60 1088.5 -90 0
+sleep 1
+> pbot moveto Q 1016.5 1088.5 walk 300
+waitlog verb=pbot\.moveto bot=Q end= 20
 > tp Q 1002.5 -60 990.5
-> summon minecraft:iron_golem 1016.5 -60 1082.5 {Tags:["g02","pth"],NoAI:1b,PersistenceRequired:1b,PlayerCreated:1b}
-> summon minecraft:zombie 1004.5 -60 1080.5 {Tags:["z02m","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b}
-> summon minecraft:zombie 1004.5 -60 1084.5 {Tags:["z02w","pth"],PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b}
-> zpth watch z02m 300 2
-> zpth watch z02w 300 2
-waitlog watch done z02w 40
-> zpth mod z02m
-> zpth mod z02w
-> zpth mod z02r
 expect \[zpth\] mod z02a .* mod=-0\.500
 expect \[zpth\] mod z02c .* mod=-0\.650
 expect \[zpth\] mod z02r .* mod=-0\.500
 expect \[zpth\] mod z02b .* mod=-0\.500
-expect \[zpth\] w z02m t=\d+ minecraft:zombie mod=-0\.500
-expect \[zpth\] w z02m t=\d+ minecraft:zombie .* pos=101[1-6]\.
-expect \[zpth\] w z02w t=\d+ minecraft:zombie .* pos=101[1-6]\.
+expect \[zpth\] mod z02b minecraft:zombie .* hp=(\d|1[0-9])\.
 expect \[damage-tags\] seen msgId='barbed_wire' .* victim=minecraft:zombie
-look z02m: inside the web (mod=-0.500 lines) its horizontal motion is about half its open-ground motion (not vanilla 0.25x) and it reaches x 1011+ without stopping; z02w loses hp in the barbed wire; z02r still alive (razor wire hits, ieRazorWire lines)
-> kill @e[tag=g02]
-> kill @e[tag=z02m]
-> kill @e[tag=z02w]
-> fill 1010 -60 1076 1010 -58 1088 minecraft:air
+expect \[zpth\] w q02m t=\d+ minecraft:player mod=-0\.500 .* pos=10(09|10|11)\.
+expect \[zpth\] w q02w t=\d+ minecraft:player mod=-0\.500 .* pos=10(09|10|11)\.
+expect verb=pbot\.moveto bot=Q end=reached .* z=1080\.5
+expect verb=pbot\.moveto bot=Q end=reached .* z=1084\.5
+expect verb=pbot\.moveto bot=Q end=reached .* z=1088\.5
+look q02m: per tick, the x step while mod=-0.500 (in the lone web) is about half the step on open ground before and after it (not vanilla 0.25x), and the bot never stops (end=reached); q02w the same in the barbed wire; the three end lines' speed_bpt: web and wire lanes a little below the open lane z 1088.5; z02b loses hp in the wire; z02r still alive (razor wire hits, ieRazorWire lines)
+> fill 1003 -60 1079 1018 -58 1089 minecraft:air
 
 ## SQ-PTH-03 | fall 20 blocks: plain, lone web, 3 stacked webs, cube (zombies, bots are invulnerable)
 @group A
@@ -559,8 +577,8 @@ look 3 arrows stuck at x 1140, 1142, 1144
 ## SQ-PTH-15 | scratch datapack exempt + snowball, /reload: snowball flies through the cube; minecart under a web is slowed, not stuck
 @group A
 @commands Datapack entity tag `passthrough/projectile/exempt` = `minecraft:snowball`; `/reload`; throw a snowball through the cube; then a NoGravity minecart pushed through a lone web in the air beside an open-lane control
-@pass snowball flies straight through unslowed; minecart slowed in the web (no longer vanilla's stuck slowdown, still slowed)
-@fails `PassProjectiles.groupOf` cache cleared on reload (`PassThrough.clearCache`), `otherEntity`
+@pass snowball flies straight through unslowed; minecart slowed once a tick by the lone web's walk 0.50 (plan 4.1, deviation 2 `slow`): motion halves a tick inside (0.31 -> 0.15 -> 0.07 -> 0.03), it stops at x 1011.90 inside the web, the control rolls past 1015
+@fails `PassProjectiles.groupOf` cache cleared on reload (`PassThrough.clearCache`), `otherEntity` / `firstSlowThisTick` (minecarts run checkInsideBlocks twice a tick)
 @from batches/r1115/pth_a2.qb
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassThrough.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassTier.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassRule.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassResult.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassState.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassMath.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassValues.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassCounts.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassCountData.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassChunkHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassTierSlot.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassGrowth.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/InsideBlocksMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BlockStatePassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/LevelChunkPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassProjectiles.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassGroup.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/PassImpact.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/ProjectilePassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/EntityPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#Passthrough,Tier,projectiles kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js#exempt,break,snowball,cobweb
 @owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
@@ -589,19 +607,27 @@ sleep 6
 pace 0.05
 > zpth watch c15 100 2
 > zpth watch c15e 100 2
-> zpth motion c15 0.4 0 0
-> zpth motion c15e 0.4 0 0
+# BF-FIX judge r1130pub 2026-11-30: `zpth motion` calls setNoGravity(false) (probe line 85), so both carts (ng=false at t=4) fell to
+# the floor and stopped alike at x 1012.207 (ground=true), the web never mattered; motion now set by NBT, keeping NoGravity
+> data merge entity @e[tag=c15,limit=1] {Motion:[0.4d,0d,0d],NoGravity:1b}
+> data merge entity @e[tag=c15e,limit=1] {Motion:[0.4d,0d,0d],NoGravity:1b}
 pace 2
 waitlog watch done c15e 20
 > zpth mod c15
 > zpth mod c15e
-expect \[zpth\] w c15 t=\d+ minecraft:minecart.* pos=1012\.\d+ \S+ \S+ mot=0\.(0[1-9]|[1-9])
+# FIX r1130pub 2026-11-30: the cart stopped at x 1011.715 (motion x0.25 a tick in the web): minecarts run checkInsideBlocks
+# twice a tick, so the lone web's 0.50 was applied twice (product bug, fixed in Compat: once a tick). A cart with no push
+# always stops inside the web (0.31 x 0.475 a tick from x 1011.62); the old expect (still moving at x 1012) was never
+# reachable. Now: moving at 1011.7..1011.9 (0.07 and 0.03 b/t; the double run had 0.018 and 0.004 there) and stopped
+# at x 1011.88..1011.91 (the double run: 1011.715).
+expect \[zpth\] w c15 t=\d+ minecraft:minecart.* pos=1011\.[78]\d+ \S+ \S+ mot=0\.0[1-9]
+expect \[zpth\] w c15 t=\d+ minecraft:minecart.* pos=1011\.(8[89]|9[01])\d \S+ \S+ mot=0\.000
 expect \[zpth\] w c15e t=\d+ minecraft:minecart.* pos=101[5-9]\.
 shell rm -f kubejs/data/creativecompat/tags/entity_types/passthrough/projectile/exempt.json
 > reload
 sleep 25
 expect PTH15-snowball-exempt$
-look m15 passes x 1013 at mot x about 1.4; c15 slowed in the web (x 1011.5..1013): motion falls faster than the control c15e (x0.95 a tick) but does not drop to 0 at once (not vanilla stuck), and its final x is short of c15e
+look m15 passes x 1013 at mot x about 1.4; c15 slowed in the web: motion about halves each tick inside (x0.475 with drag, the control c15e x0.95) and does not drop to 0 at once (not vanilla stuck); it stops at x about 1011.90, short of c15e
 
 ## SQ-PTH-16 | boot 2: [leaf_piles] slowFromLayers 6 moved to [surface.passthrough.leaf_pile] minLayers 6
 @group A

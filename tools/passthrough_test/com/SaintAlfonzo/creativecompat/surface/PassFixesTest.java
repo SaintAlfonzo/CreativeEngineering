@@ -31,6 +31,37 @@ final class PassFixesTest {
 		countCache();
 		leafExemptPathType();
 		arrowHangCell();
+		cartOncePerTick();
+	}
+
+	/**
+	 * SQ-PTH-15: a NoGravity minecart (drag x0.95 a tick) at 0.4 b/t from x 1009.5 into a lone web at x 1012. Minecarts
+	 * run checkInsideBlocks twice a tick; the slowdown counts once, so the lone web's walk 0.50 (plan 4.1) is the factor
+	 * (it stops at x 1011.90), not 0.25 (the double run: x 1011.72, the r1130pub result).
+	 */
+	static void cartOncePerTick() {
+		PassThrough.seedTier(Blocks.COBWEB, PassTier.COBWEB);
+		BlockState web = Blocks.COBWEB.defaultBlockState();
+		World lone = new World();
+		BlockPos pos = new BlockPos(1012, -59, 1190);
+		lone.put(pos.getX(), pos.getY(), pos.getZ(), web);
+		double walk = PassThrough.cellAt(lone, pos, web, PassValues.defaults()).walk();
+		check("cart: lone web walk 0.50 (" + walk + ")", near(walk, 0.5));
+		PassState st = new PassState();
+		double x = 1009.5, v = 0.4;
+		int slows = 0;
+		for (int tick = 1; tick <= 60; tick++) {
+			x += v;
+			for (int call = 0; call < 2; call++) {
+				if (x + 0.49 > 1012.0 && PassProjectiles.firstSlowThisTick(st, tick)) {
+					v *= walk;
+					slows++;
+				}
+			}
+			v *= 0.95;
+		}
+		check("cart: one slowdown a tick in the web, stops at x 1011.90 (" + x + ", " + slows + " slows)",
+				Math.abs(x - 1011.899) < 0.002 && slows == 60 - 5);
 	}
 
 	/**

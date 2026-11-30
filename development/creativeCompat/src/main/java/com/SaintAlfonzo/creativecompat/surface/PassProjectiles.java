@@ -391,7 +391,9 @@ public final class PassProjectiles {
 
 	/**
 	 * Any other non-living entity (minecarts, boats, falling blocks, primed TNT) lost vanilla's web slowdown to the
-	 * stuck cancel: it gets the {@code slow} treatment in projectile tiers. No per-entity state.
+	 * stuck cancel: it gets the {@code slow} treatment in projectile tiers, once a tick. Minecarts and boats run
+	 * {@code checkInsideBlocks} twice a tick (inside {@code move} and again at their tick end), which squared the walk
+	 * value (a lone web x0.25 a tick, not x0.50; SQ-PTH-15); the state, made only once one is in a web, keeps the tick.
 	 */
 	public static void otherEntity(Entity e) {
 		PassValues values = PassValues.of(e.level.isClientSide);
@@ -399,6 +401,13 @@ public final class PassProjectiles {
 		PassResult r = PassThrough.evaluate(e, values, PassThrough.scratch());
 		if (!r.any()) return;
 		Web w = web(e, r, values, WEB.get());
-		if (w.any) slow(e, w);
+		if (w.any && firstSlowThisTick(PassThrough.state(e, true), e.tickCount)) slow(e, w);
+	}
+
+	/** True on the first call for {@code tick}, false on a repeat in the same tick. */
+	static boolean firstSlowThisTick(PassState st, int tick) {
+		if (st.otherSlowTick == tick) return false;
+		st.otherSlowTick = tick;
+		return true;
 	}
 }

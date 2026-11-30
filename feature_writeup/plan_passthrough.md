@@ -751,7 +751,8 @@ parser over the jars plus the 1.19.2 SRG client jar, walking superclasses to `Pr
     `linger`, thrown potion and XP bottle `settle`, llama spit and shulker bullet `break`) and match Quark
     `AbstractPickarang` / Botania `ThornChakramEntity` by name (`snag`), so vanilla works before the tags; (2) other
     non-living entities (minecarts, boats, falling blocks, primed TNT) get the `slow` treatment in projectile tiers
-    (the stuck cancel took vanilla's web slowdown from them); (3) items react only to `items = stick` tiers; (4) item
+    (the stuck cancel took vanilla's web slowdown from them), applied once a tick (minecarts and boats run
+    `checkInsideBlocks` twice a tick, which squared the walk value until the SQ-PTH-15 fix 2026-11-30); (3) items react only to `items = stick` tiers; (4) item
     path = the entity's position point (an item whose box only grazes a web beside it does not stick); touching webs
     on the path are one run, the exit clamp is at the run's exit; a path over 8 blocks counts as a teleport; (5) a stuck
     item's position is held every tick, so stuck orbs do not home (collected on touch); the client keeps no stuck

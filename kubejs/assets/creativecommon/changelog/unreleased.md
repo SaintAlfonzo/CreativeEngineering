@@ -497,6 +497,7 @@
 - **Changed:** Villagers, horses and every mob are slowed by these blocks like players; flying, gliding and swimming are not.
 - **Changed:** Dropped items and experience orbs stop inside any cobweb and hang there until the web is broken [they sank slowly through].
 - **Changed:** Projectiles slow down in cobwebs [no effect]. Guns, turrets and siege munitions are not affected.
+- **Changed:** Minecarts, boats, falling blocks and primed TNT lose half their speed each tick in a cobweb, more in dense webs [moved at 0.25x and lost all speed each tick].
 - **Changed:** Snowballs, eggs, fireballs, ender pearls and similar break in the middle of a cobweb with webs on all 6 sides, and where they stop in any other cobweb; an ender pearl teleports you there.
 - **Changed:** Projectiles in a cobweb enclosed on every side by webs:
   - Thrown potions and bottles o' enchanting sink down the middle and break below.
