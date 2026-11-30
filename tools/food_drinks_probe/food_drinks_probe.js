@@ -278,6 +278,8 @@
 		PURGED.forEach(id => check('purged ' + id, removed.indexOf(id) >= 0, removed.indexOf(id) >= 0 ? 'in global.removedItems' : 'not listed'))
 		let hits = []
 		recipeKeys(server).forEach(id => {
+			// any-food catch-alls (Raspberry Pie diet_log, Biomancy nutrient paste by quality) match every edible item by design
+			if (id == 'solraspberrypie:diet_log' || id.indexOf('biomancy:digesting/nutrient_paste_from_digesting_') == 0) return
 			let r = recipes(server)[id]
 			let out = resultOf(r)
 			if (PURGED.some(p => out.indexOf(p + ' ') == 0)) hits.push(id + ' makes ' + out)

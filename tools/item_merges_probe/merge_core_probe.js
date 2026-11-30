@@ -72,7 +72,10 @@
 
 		// no recipe left with a purged item as result or ingredient
 		let hits = []
+		// any-food catch-alls name every edible item by design (Raspberry Pie diet_log, Biomancy nutrient paste by quality), not a purged id
+		const CATCH_ALL = id => id == 'solraspberrypie:diet_log' || id.indexOf('biomancy:digesting/nutrient_paste_from_digesting_') == 0
 		rm.getRecipes().forEach(r => {
+			if (CATCH_ALL(String(r.getId()))) return
 			let ids = []
 			try { ids.push(idOf(r.getResultItem())) } catch (err) {}
 			try { r.getIngredients().forEach(ing => { let it = ing.getStacks().iterator(); while (it.hasNext()) ids.push(idOf(it.next())) }) } catch (err) {}
