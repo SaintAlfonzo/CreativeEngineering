@@ -21,6 +21,7 @@
 		"fth.FthHumanoidSpawnMixin",
 		"fth.FthDeathMessageMixin",
 		"fth.FthMobTypeMixin",
+		"fth.FthPaidSummonsMixin",
 		"flesh.SmiteFleshMixin",
 		"flesh.FleshSlashMixin",
 		"entrails.EntrailsStepMixin",

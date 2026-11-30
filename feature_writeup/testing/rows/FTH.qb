@@ -851,3 +851,227 @@ expect verb=entities type=corpse:corpse
 expect verb=entities type=flesh_that_hates:scp_6101
 expect verb=entities type=corpse:corpse .*cobblestone
 look the death message names the Pincher; the Flesh Humanoid and the corpse at the same spot (x, z within 1 block)
+
+@@section 8
+@@title SQ-FTH Incubators and lifeforce (D7), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) section 12, [plan_flesh_that_hates.md](../plan_flesh_that_hates.md) 5, R5 to R7, A3, A4, TODO `mod-integration #41`)
+@@date 2026-11-29
+@@jars creativeflesh
+@@sources feature_writeup/creative_flesh.md feature_writeup/plan_flesh_that_hates.md
+@@code development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/incubator development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/mixin/fth/FthPaidSummonsMixin.java development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/CFConfig.java development/creativeFlesh/src/main/resources/creativeflesh.mixins.json
+@@prep difficulty=normal
+@@text
+@@text Targets Creative Flesh 1.0.0 (D7 build). Group B-nether (fresh world). `/cflesh incubators` prints one `cflesh incubator id=... size=... role=main|sub lf=... capacity=... spent=... subs=... counted=... spawned=... cap=... claim=... pos=... main=...` line per incubator of the source's level and a `cflesh incubators=N dim=...` total; `/cflesh incubator lf|spent <value>` sets the claiming main's tank or LF spent. SQ-FTH-39 builds in the Heap; SQ-FTH-41 to -45 use far-apart Overworld cells at y 200 (claims work in any level; no Heap conversions there). Incubator ids: Small `small_scp_6106`, Big `big_scp_6106`. SQ-FTH-40 is boot 2 of the same world.
+@@text
+@@table
+
+## SQ-FTH-39 | claims and subs: one main, 2 counted subs, 2 uncounted, capacity 400; a neighbor main takes only free chunks
+@group B-nether, fresh world
+@commands Locate the Heap; a flesh floor at y 63 around the spot and 32 blocks east; a Small Incubator at the spot, 4 more within 2 blocks of it, one 32 blocks east (2 chunks over); set the main's LF to 123 (for SQ-FTH-40); `cflesh incubators` in the Nether
+@pass 6 incubators; the first is `role=main` with `subs=4 counted=2 capacity=400 cap=8 claim=9`; 4 lines `role=sub` naming it as main; the eastern one is `role=main` with `claim=6` (its square overlaps the first claim by 3 chunks); the main's `lf=123`
+@fails `incubator/IncubatorData.java` (`register`, `attach`, `claim`, `countedSubs`, `capacity`); `incubator/IncubatorEvents.java` (`onJoin`); `incubator/IncubatorCommand.java`; `[incubators]` claim radius and sub values
+@absent flesh_that_hates:small_scp_6106 biomesoplenty:flesh (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+bootreject Mixin apply.*failed|InvalidMixinException|creativeflesh.*(Exception|failed)
+> execute in minecraft:the_nether positioned 0 64 0 run locate biome biomesoplenty:visceral_heap
+waitlog (is at \[|Could not find) 120
+capture H is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run forceload add {H1-24} {H3-24} {H1+56} {H3+24}
+sleep 10
+> execute in minecraft:the_nether run fill {H1-4} 63 {H3-4} {H1+4} 63 {H3+4} biomesoplenty:flesh
+> execute in minecraft:the_nether run fill {H1-4} 64 {H3-4} {H1+4} 67 {H3+4} minecraft:air
+> execute in minecraft:the_nether run fill {H1+28} 63 {H3-4} {H1+36} 63 {H3+4} biomesoplenty:flesh
+> execute in minecraft:the_nether run fill {H1+28} 64 {H3-4} {H1+36} 67 {H3+4} minecraft:air
+> execute in minecraft:the_nether run summon flesh_that_hates:small_scp_6106 {H1} 64 {H3} {CustomName:'"f39m"'}
+sleep 1
+> execute in minecraft:the_nether run summon flesh_that_hates:small_scp_6106 {H1+2} 64 {H3} {CustomName:'"f39a"'}
+> execute in minecraft:the_nether run summon flesh_that_hates:small_scp_6106 {H1-2} 64 {H3} {CustomName:'"f39b"'}
+> execute in minecraft:the_nether run summon flesh_that_hates:small_scp_6106 {H1} 64 {H3+2} {CustomName:'"f39c"'}
+> execute in minecraft:the_nether run summon flesh_that_hates:small_scp_6106 {H1} 64 {H3-2} {CustomName:'"f39d"'}
+> execute in minecraft:the_nether run summon flesh_that_hates:small_scp_6106 {H1+32} 64 {H3} {CustomName:'"f39e"'}
+sleep 2
+> execute in minecraft:the_nether positioned {H1} 64 {H3} run cflesh incubator lf 123
+> execute in minecraft:the_nether run cflesh incubators
+sleep 2
+expect cflesh incubators=6 dim=minecraft:the_nether
+expect cflesh incubator id=\S+ size=small role=main lf=123\.\d capacity=400 spent=0 subs=4 counted=2 spawned=0 cap=8 claim=9
+expect cflesh incubator id=\S+ size=small role=main .*subs=0 counted=0 .*claim=6
+look 4 `role=sub` lines with the same `main=` id, the first main's id; the eastern main 2 chunks from the first
+
+## SQ-FTH-40 | persistence: claims, tanks and subs over a restart
+@group B-nether, fresh world
+@boot 2
+@commands Boot 2 of the SQ-FTH-39 world (its chunks no longer forceloaded); `cflesh incubators` in the Nether without loading the chunks, then forceload them and list again
+@pass Before loading: the same 6 incubators, the main with `lf=12x` (123 plus at most a few LF of gain or deaths), `subs=4 counted=2 claim=9`, the eastern main `claim=6`, positions as in boot 1; after loading the chunks: still 6, no new main, same ids
+@fails `incubator/IncubatorData.java` (`save`, `load`; chunk -> claimer rebuilt); `IncubatorEvents.onJoin` (a known UUID only updates its position)
+> execute in minecraft:the_nether run cflesh incubators
+sleep 2
+> execute in minecraft:the_nether positioned 0 64 0 run locate biome biomesoplenty:visceral_heap
+waitlog (is at \[|Could not find) 120
+capture H is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run forceload add {H1-8} {H3-8} {H1+40} {H3+8}
+sleep 10
+> execute in minecraft:the_nether run cflesh incubators
+sleep 2
+expect cflesh incubators=6 dim=minecraft:the_nether
+expect cflesh incubator id=\S+ size=small role=main lf=12\d\.\d capacity=400 .*subs=4 counted=2 .*claim=9
+expect cflesh incubator id=\S+ size=small role=main .*claim=6
+reject cflesh incubators=[7-9] dim=minecraft:the_nether
+look the ids and positions match the boot 1 list of SQ-FTH-39 in both reads
+
+## SQ-FTH-41 | lifeforce: a zombified piglin gives 20, a flesh mob half its cost; outside a claim nothing
+@group B-nether, fresh world
+@commands Overworld cell at 1000 200 1000 (glass floor): a Small Incubator, LF set to 0; `kill` a zombified piglin beside it (max health 20), list; `kill` a Pincher beside it (cost 10), list; `kill` a zombified piglin 3 chunks away (no claim), list
+@pass After the piglin `lf=20.x`; after the Pincher `lf=25.x` (half of 10); the far piglin adds nothing (still 25.x)
+@fails `incubator/IncubatorEvents.java` (`onUnconvertedDeath`: claimer of the death chunk, `lfPerHealth`, `fleshDeathShare`); `conversion/DeathConversion.java` posts `UnconvertedDeathEvent`; `IncubatorPool` costs
+@absent flesh_that_hates:small_scp_6106 flesh_that_hates:scp_6103 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> forceload add 992 992 1063 1007
+sleep 5
+> fill 994 199 994 1006 199 1006 minecraft:glass
+> fill 1044 199 994 1056 199 1006 minecraft:glass
+> summon flesh_that_hates:small_scp_6106 1000 200 1000 {CustomName:'"f41i"'}
+sleep 1
+> execute positioned 1000 200 1000 run cflesh incubator lf 0
+> summon minecraft:zombified_piglin 1003 200 1003 {CustomName:'"f41y"',PersistenceRequired:1b}
+sleep 1
+> kill @e[name=f41y]
+sleep 1
+> cflesh incubators
+> summon flesh_that_hates:scp_6103 1003 200 997 {CustomName:'"f41p"',PersistenceRequired:1b,NoAI:1b}
+sleep 1
+> kill @e[name=f41p]
+sleep 1
+> cflesh incubators
+> summon minecraft:zombified_piglin 1050 200 1000 {CustomName:'"f41f"',PersistenceRequired:1b}
+sleep 1
+> kill @e[name=f41f]
+sleep 1
+> cflesh incubators
+sleep 2
+expect cflesh incubator id=\S+ size=small role=main lf=20\.\d .*pos=1000,200,1000
+expect cflesh incubator id=\S+ size=small role=main lf=25\.\d .*pos=1000,200,1000
+reject cflesh incubator id=\S+ size=small role=main lf=(4[5-9]|[5-9]\d)\.\d .*pos=1000,200,1000
+look three list reads in order: 20.x, 25.x, 25.x (the far piglin adds nothing)
+
+## SQ-FTH-42 | spawning: mobs emerge from flesh in the claim, under the cap, each debits its cost; a despawn refunds
+@group B-nether, fresh world
+@commands Overworld cell at 2000 200 2000: a flesh floor 21 x 21 at y 199 and a flesh wall on its north edge; a Small Incubator in the middle, LF 200; a creative bot 12 blocks away; wait 90 s; list and `cdevtest entities`; then teleport the bot 300 blocks away (far despawn), wait 5 s, list
+@pass After 90 s `spawned=` 1 to 4 (cap 4), `lf` below 200 by the summed costs, `spent` equal to that sum; flesh mobs stand inside the cell (none outside the claim); after the bot leaves `spawned=0` and `lf` back up by the despawned mobs' costs, `spent` unchanged
+@fails `incubator/IncubatorSummons.java` (`trySpawn`: player range, cap, pick, `spend`, `recordSpawn`); `incubator/IncubatorSpawning.java` (`findFace`, `findFallback`, `addAt`, emerging); `IncubatorEvents.onLeave` (DISCARDED refund); `[incubators]` `spawnInterval`, `pool`
+@absent flesh_that_hates:small_scp_6106 biomesoplenty:flesh (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> forceload add 1984 1984 2015 2015
+sleep 5
+> fill 1990 199 1990 2010 199 2010 biomesoplenty:flesh
+> fill 1990 200 1990 2010 204 1990 biomesoplenty:flesh
+> summon flesh_that_hates:small_scp_6106 2000 200 2000 {CustomName:'"f42i"'}
+sleep 1
+> execute positioned 2000 200 2000 run cflesh incubator lf 200
+> pbot spawn f42 2000 200 2012 minecraft:overworld creative
+sleep 90
+> cflesh incubators
+> cdevtest entities 2000 200 2000 24
+> tp f42 2000 200 2300
+sleep 5
+> cflesh incubators
+sleep 2
+expect cflesh incubator id=\S+ size=small role=main lf=\d+\.\d capacity=200 spent=[1-9]\d* subs=0 counted=0 spawned=[1-4] cap=4 claim=9 pos=2000,200,2000
+expect cflesh incubator id=\S+ size=small role=main .*spawned=0 cap=4 claim=9 pos=2000,200,2000
+expect verb=entities type=flesh_that_hates:
+reject cflesh incubator .*spawned=[5-9] cap=4
+look the second list's `lf` is the first's plus the costs of the mobs that despawned (pool costs: Pincher 10, Drifter 15, Flesh Animal 20, Flesh Humanoid 25, Snatcher 30, Scuttler 40, Stretcher 60, Herpad 80, Cradle 100); a spawned Small Incubator shows as a `role=sub` line and does not despawn
+
+## SQ-FTH-43 | buffs: Strength I and Regeneration I at 10 blocks from a small main, nothing at 20
+@group B-nether, fresh world
+@commands Overworld cell at 3000 200 3000 (glass floor): a Small Incubator; a NoAI Scuttler 10 blocks east and one 20 blocks east; wait 5 s; `data get entity` both `ActiveEffects`
+@pass The near Scuttler has Strength (Id 5) amplifier 0 and Regeneration (Id 10) amplifier 0, ambient, no particles; the far one has no effects
+@fails `incubator/IncubatorEvents.java` (`buffs`: radius from the incubator, `FleshMobs.isFlesh`); `[incubators]` `smallBuffRadius`, `smallStrength`, `smallRegeneration`, `buffInterval`
+@absent flesh_that_hates:small_scp_6106 flesh_that_hates:scp_6109 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> forceload add 2992 2992 3023 3007
+sleep 5
+> fill 2994 199 2994 3024 199 3006 minecraft:glass
+> summon flesh_that_hates:small_scp_6106 3000 200 3000 {CustomName:'"f43i"'}
+> summon flesh_that_hates:scp_6109 3010 200 3000 {CustomName:'"f43a"',NoAI:1b,PersistenceRequired:1b}
+> summon flesh_that_hates:scp_6109 3020 200 3000 {CustomName:'"f43b"',NoAI:1b,PersistenceRequired:1b}
+sleep 5
+> data get entity @e[name=f43a,limit=1] ActiveEffects
+> data get entity @e[name=f43b,limit=1] ActiveEffects
+sleep 1
+expect f43a has the following entity data: .*Id:5b
+expect f43a has the following entity data: .*Id:10b
+reject f43a has the following entity data: .*Id:11b
+reject f43b has the following entity data
+look the near Scuttler's effects show `Ambient:1b` and `ShowParticles:0b`, amplifier 0
+
+## SQ-FTH-44 | promotion: a floating Big Incubator becomes main, claim 5 x 5, the small one its sub
+@group B-nether, fresh world
+@commands Overworld cell at 4000 200 4000: a flesh floor 41 x 41 at y 199, open sky; a Small Incubator and 2 more beside it; LF spent 2000 and LF 400 (full); wait 10 s; list; `data get entity` the Big Incubator `Pos` and `NoGravity`
+@pass 4 incubators: a `size=big role=main` with `lf=100.x capacity=1300 spent=2300 subs=3 counted=3 claim=25`; the old small main is `role=sub` with the big one as main, the 2 old subs too; the Big Incubator floats (`NoGravity` 1b) with its feet 1 to 3 blocks over the floor (y 201 to 203) and the promotion cloud played
+@fails `incubator/IncubatorSummons.java` (`tryPromote`: fill, counted subs, spent, cost); `IncubatorData.promote`; `IncubatorSpawning.findFloating`; `IncubatorEvents.onJoin` (the PROMOTING path); `[incubators]` `promote*`, `hover*`, `wallClearance`
+@absent flesh_that_hates:small_scp_6106 flesh_that_hates:big_scp_6106 biomesoplenty:flesh (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> forceload add 3968 3968 4031 4031
+sleep 5
+> fill 3980 199 3980 4020 199 4020 biomesoplenty:flesh
+> summon flesh_that_hates:small_scp_6106 4000 200 4000 {CustomName:'"f44m"'}
+sleep 1
+> summon flesh_that_hates:small_scp_6106 4003 200 4000 {CustomName:'"f44a"'}
+> summon flesh_that_hates:small_scp_6106 3997 200 4000 {CustomName:'"f44b"'}
+sleep 1
+> execute positioned 4000 200 4000 run cflesh incubator spent 2000
+> execute positioned 4000 200 4000 run cflesh incubator lf 400
+sleep 10
+> cflesh incubators
+> data get entity @e[type=flesh_that_hates:big_scp_6106,x=4000,y=200,z=4000,distance=..40,limit=1] Pos
+> data get entity @e[type=flesh_that_hates:big_scp_6106,x=4000,y=200,z=4000,distance=..40,limit=1] NoGravity
+sleep 2
+expect cflesh incubator id=\S+ size=big role=main lf=10\d\.\d capacity=1300 spent=2300 subs=3 counted=3 spawned=0 cap=\d+ claim=25
+expect cflesh incubator id=\S+ size=small role=sub .*pos=4000,200,4000
+expect has the following entity data: \[-?\d+\.\d+d, 20[123]\.\d+d, -?\d+\.\d+d\]
+expect has the following entity data: 1b
+reject cflesh incubator id=\S+ size=small role=main .*pos=4000,200,4000
+look the Big Incubator stands at least 3 blocks from the cell edge on every side (the floor is 41 wide, so only the open-sky check matters here)
+
+## SQ-FTH-45 | floating: nudge at most 1 block per chunk load, never into blocks
+@group B-nether, fresh world
+@commands Overworld cell at 5000 200 5000 as SQ-FTH-44 (promotion), then a flesh pillar 5 blocks from the Big Incubator; read `Pos`; 3 times: release the forceload, wait 15 s, forceload again, wait 5 s, read `Pos`
+@pass Each read moves the Big Incubator by at most 1 block from the previous one, its feet stay 1 to 3 blocks over the floor (y 201 to 203; at least 1 over the floor after a downward nudge), never into the pillar; `NoGravity` stays 1b
+@fails `incubator/IncubatorSummons.java` (`nudge`, `gapBelow`); `IncubatorEvents.onJoin` (`loadedFromDisk` queues a nudge) and `nudges`; `[incubators]` `nudge`, `hoverMin`, `hoverMax`
+@absent flesh_that_hates:small_scp_6106 flesh_that_hates:big_scp_6106 biomesoplenty:flesh (Flesh That Hates was added 2026-11-29, after the last /dumpall)
+> forceload add 4968 4968 5031 5031
+sleep 5
+> fill 4980 199 4980 5020 199 5020 biomesoplenty:flesh
+> summon flesh_that_hates:small_scp_6106 5000 200 5000 {CustomName:'"f45m"'}
+sleep 1
+> summon flesh_that_hates:small_scp_6106 5003 200 5000 {CustomName:'"f45a"'}
+> summon flesh_that_hates:small_scp_6106 4997 200 5000 {CustomName:'"f45b"'}
+sleep 1
+> execute positioned 5000 200 5000 run cflesh incubator spent 2000
+> execute positioned 5000 200 5000 run cflesh incubator lf 400
+sleep 10
+> data get entity @e[type=flesh_that_hates:big_scp_6106,x=5000,y=200,z=5000,distance=..40,limit=1] Pos
+> forceload remove 4968 4968 5031 5031
+sleep 15
+> forceload add 4968 4968 5031 5031
+sleep 5
+> data get entity @e[type=flesh_that_hates:big_scp_6106,x=5000,y=200,z=5000,distance=..40,limit=1] Pos
+> forceload remove 4968 4968 5031 5031
+sleep 15
+> forceload add 4968 4968 5031 5031
+sleep 5
+> data get entity @e[type=flesh_that_hates:big_scp_6106,x=5000,y=200,z=5000,distance=..40,limit=1] Pos
+> forceload remove 4968 4968 5031 5031
+sleep 15
+> forceload add 4968 4968 5031 5031
+sleep 5
+> data get entity @e[type=flesh_that_hates:big_scp_6106,x=5000,y=200,z=5000,distance=..40,limit=1] Pos
+> data get entity @e[type=flesh_that_hates:big_scp_6106,x=5000,y=200,z=5000,distance=..40,limit=1] NoGravity
+sleep 2
+expect has the following entity data: \[-?\d+\.\d+d, 20[123]\.\d+d, -?\d+\.\d+d\]
+expect has the following entity data: 1b
+reject has the following entity data: \[-?\d+\.\d+d, (19\d|200|20[4-9])\.\d+d, -?\d+\.\d+d\]
+look the 4 `Pos` reads: each differs from the one before by at most 1 block in x, y and z combined length; if the chunks did not unload in 15 s (same Pos every time, no nudge), note it
+
+## CQ-FTH-46 | client: incubator particles, emerging spawns, the main's ring
+@group client
+@commands Full pack, creative world; on a flesh floor in the open: a Small Incubator, then 2 more beside it (subs); 40 blocks away another Small Incubator with 2 subs, `cflesh incubator spent 2000` and `cflesh incubator lf 400` there (promotes a Big Incubator); `cflesh incubator lf 200` at the first; survival mode, watch 2 minutes from 10 blocks
+@pass Every incubator pulses red dust at its sac about every 2 s (a beat and a weaker second beat) and now and then a blood drip falls under it; the Big Incubator floats with its legs hanging, drips blood steadily and drops falling flesh chunks; only the two mains (the first small one, the Big Incubator) have a slow dark-red ring circling at mid height; spawned mobs rise out of the flesh floor or walls over about a second with flesh block particles, a red cloud and a squelch, and do not take damage meanwhile
+@fails `incubator/IncubatorParticles.java` (`pulse*`, `dripChance`, `bigDripInterval`, `bigChunkChance`, `ring*`); `incubator/IncubatorSpawning.java` (`addAt`, `tickEmerging`); `IncubatorEvents.onAttack`
+> say cqfth46
+look pulse, drips, chunk drips, rings only on mains, emergence as in Pass

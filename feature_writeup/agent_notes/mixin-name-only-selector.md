@@ -13,6 +13,9 @@ Written 2026-11-29 (Creative Flesh D6 fix; crash in perf run r1129cmr s09).
   running, with no error (FthCancelProceduresMixin on MobDiesWithInfectionProcedure, PlayerScrapsLogsProcedure).
 - "Using refmap mixin.refmap.json" in that message is Mixin's default text when the config names no refmap; with
   `remap = false` no refmap is read, so it is not the cause.
-- Check before a boot: javap every target (`javap -c -p -s`), pick the method the selector really matches, and count the
-  INVOKE / FIELD targets in it. A scratchpad script that does this for a mixin source tree (mixin_audit.py, D6 session)
-  found exactly this crash; nothing in `tools/` does it yet.
+- Check before a boot: `python3 tools/mixin_audit.py [mod]` (check_all `mixin_audit`, Creative Flesh; since D7,
+  2026-11-29) javaps every target in the pack's jars (Forge client, SRG Minecraft, mods/), picks the methods each selector
+  really matches and counts the INVOKE / FIELD targets in them; it found exactly this crash. Add a mod by its folder name.
+- Lambda bodies (MCreator `queueServerWork(n, () -> ...)`) are synthetic `lambda$execute$N` methods: a regex selector
+  `method = "/^lambda\\$execute\\$\\d+$/"` takes them all (Mixin 0.8.7 `TargetSelector` sends a string ending in `/` to
+  `MemberMatcher`; bare `/.../` is the name). FthPaidSummonsMixin (D7) uses it; the audit understands it.

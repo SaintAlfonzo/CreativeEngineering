@@ -115,6 +115,7 @@ LINTS = {
 	# personal data in tracked files (feature_writeup/privacy.md PV-1 to PV-9); --jars adds own jars and deploy/latest
 	'privacy_lint': (['python3', 'tools/privacy_lint.py'], PRIVACY_INPUTS, 5, False),
 	'privacy_lint_jars': (['python3', 'tools/privacy_lint.py', '--jars'], PRIVACY_INPUTS + ['deploy/latest/'], 8, True),
+	'mixin_audit': (['python3', 'tools/mixin_audit.py', 'creativeFlesh', '-q'], ['development/creativeFlesh/src/main/java/', 'mods/'], 4, False),
 	'todo_rows': (['python3', 'tools/todo.py', 'lint', '--changed'], ['feature_writeup/todo/', 'feature_writeup/briefs/',
 																	 'tools/todo.py', 'tools/todo_rows.py'], 2, False),
 }

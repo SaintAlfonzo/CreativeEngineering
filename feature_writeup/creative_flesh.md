@@ -46,7 +46,9 @@ the biome: [visceral_heap.md](visceral_heap.md). Test prefix `FTH-` (rows `featu
 - D6 (2026-11-29, TODO `mod-integration #40`): conversions in the Heap: standing on flesh (villager, witch, wandering
   trader, pillager), killed by a flesh mob (R9 humanoids, animals by width), players with a corpse plus a Flesh Humanoid,
   the red cloud and falling flesh chunks (section 11).
-- Phase D7 (incubators) adds its code here (plan section 12).
+- D7 (2026-11-29, TODO `mod-integration #41`): incubators and lifeforce: claims, subs, the tank, paid spawns that
+  emerge from flesh, Herpad and Cradle summons paid from the claim, buffs, promotion to a floating Big Incubator,
+  particles (section 12); the `/cflesh` test command; mixin audit `tools/mixin_audit.py` in check_all.
 
 ## 1. The gate (A3)
 
@@ -133,8 +135,8 @@ is canceled before it can throw:
 | Burning flesh mob | 3 or 5 extra damage per tick | vanilla fire only (D5 adds fire x3 through the mob type) | `FthNoExtraFireMixin` |
 | Flesh mob hits | Flesh Infection (5 to 80 %) | no effect; the Drifter's attack animation stays | `FthMobAttacksMixin` |
 
-Still upstream until D7: the Herpad's Pincher summons and the Cradle's burst into mobs on target (free; FTH plan 5.6
-makes them cost lifeforce).
+Since D7 the Herpad's Pincher summons and the Cradle's burst cost lifeforce from the claim's tank (section 12); outside
+a claim they do not happen (`summonsOutsideClaims`).
 
 **Models** (intake 17): the Flesh Humanoid's four models are 25 % each (`FthHumanoidSpawnMixin`; upstream's chained
 coin flips gave about 9, 28, 38 and 25 %). A Humanoid or Flesh Animal that joins a server level still on the invisible
@@ -447,7 +449,120 @@ and squelch over any box); `FleshConversions.inHeap`, `GROUND` and `HEAP` are pu
 `creativeflesh:conversion` (`ConversionNet`, messages 1 `Effect`, 2 `Converting`). Config: one nested class per toml
 section in `CFConfig` (`FLESH_MOBS`, `CONVERSION`); add `[incubators]` the same way.
 
-## 12. Tests
+## 12. Incubators and lifeforce (D7, `#41`)
+
+Plan: [plan_flesh_that_hates.md](plan_flesh_that_hates.md) section 5 (intake 28 to 44, R5 to R7, A3, A4). Code in
+`incubator/`; config `[incubators]` in `config/creativeflesh-common.toml` (`CFConfig.INCUBATORS`). Every number is a
+config value (A4 first guesses, tuned in D11).
+
+**State** (`IncubatorData`, a `SavedData` per level, `data/creativeflesh_incubators.dat`): per incubator its UUID,
+position, size, LF, LF spent, subs (join order), claimed chunks and spawned mobs (UUID -> LF paid). The chunk -> claimer
+and mob -> spawner maps are rebuilt on load, so an incubator in an unloaded chunk keeps its claim and tank (5.11).
+Incubators are registered when they join a server level (egg, `/summon`, an incubator spawn, a loaded chunk) and are
+made persistent; unknown incubators in an old world register the first time their chunk loads. A killed or discarded
+incubator (or one that changes dimension) is removed.
+
+**Claims and subs (5.1, 5.2):** a main claims the free chunks of a square around its own chunk (`smallClaimRadius` 1,
+`bigClaimRadius` 2); claims never overlap, so a main next to another gets fewer chunks. An incubator that joins in a
+claimed chunk becomes a sub of that chunk's claimer, whatever its size. The first `smallMaxCapacitySubs` 2 /
+`bigMaxCapacitySubs` 5 subs in join order count. When a main dies the oldest sub becomes the main with its own size's
+claim and the dead main's LF up to its capacity (`inheritTank`, a default chosen for D7); the other subs re-defer to
+whoever claims their chunk or become mains. A sub that dies leaves its main's list. Only mains hold LF.
+
+| Value | Small main | Big main | Per counted sub |
+|---|---|---|---|
+| Capacity (`smallCapacity`, `bigCapacity`, `smallSubCapacity`, `bigSubCapacity`) | 200 | 1000 | +100 small, +200 big |
+| Passive gain per minute while the main's chunk is loaded (`smallGain`, `bigGain`, `subGain`) | 2 | 6 | +1 |
+| Spawned cap, alive mobs of the main and its subs (`smallSpawnCap`, `bigSpawnCap`, `subSpawnCap`) | 4 | 10 | +2 |
+
+**Lifeforce in and out (5.4, A3):** `UnconvertedDeathEvent` (section 11) in a claimed chunk gives the claimer the
+victim's max health x `lfPerHealth` 1.0 (a player 20), or for a flesh mob `fleshDeathShare` 0.5 x its pool cost, whoever
+spawned it. A spawned mob that is discarded (a despawn) refunds `despawnRefund` 1.0 x what it cost to its spawner's main;
+a killed one only drops its record; a Cradle that bursts (marked `creativeflesh.burst`) refunds nothing. LF is capped at
+capacity. Out: spawns, summons, promotion; all three add to LF spent.
+
+**Spawning (5.5, 5.6)** (`IncubatorSummons.trySpawn`, `IncubatorSpawning`): every `spawnInterval` 200 ticks each loaded
+incubator (a sub draws on its main) tries one spawn when a player is within `playerRange` 64, the group is below its cap
+and the main's LF covers the picked mob. Pick: weighted from `pool` (Big Incubators only for big mains,
+`bigMainOnly`; no incubator once the main has `smallSubLimit` 4 / `bigSubLimit` 10 subs, a default chosen so uncounted
+subs do not pile up). Spot: a random flesh face (`#creativeflesh:conversion_ground`) within `spawnRadius` 16 and inside
+the claim, a floor or a wall, a ceiling too for `ceilingMobs` (the Drifter), with room for the mob on the open side; the
+mob starts inside the face and moves out over `emergeTicks` 20 with block particles of the face, no AI, no physics, no
+damage (`LivingAttackEvent`); a mob saved mid-way gets its AI back on load (`creativeflesh.emerging` in ForgeData). No
+face: vanilla placement on flesh floor (`NaturalSpawner.isSpawnPositionOk`, the mob's spawn rules when
+`fallbackSpawnRules`). Every spawn gets the conversion cloud and squelch (`FleshConversions.effect`). Spawned incubators
+become subs by joining in the claim and are not counted in the cap. Spawns are `MOB_SUMMONED`.
+
+| Mob | Id | Weight | Cost (LF) |
+|---|---|---|---|
+| Pincher | `scp_6103` | 20 | 10 |
+| Drifter | `scp_6107` | 14 | 15 |
+| Flesh Animal | `scp_6102` | 16 | 20 |
+| Flesh Humanoid | `scp_6101` | 6 | 25 |
+| Snatcher | `scp_6105` | 10 | 30 |
+| Scuttler | `scp_6109` | 10 | 40 |
+| Herpad | `scp_6108` | 8 | 80 |
+| Stretcher | `scp_61011` | 3 | 60 |
+| Cradle | `scp_61010` | 3 | 100 |
+| Small Incubator | `small_scp_6106` | 2 | 150 |
+| Big Incubator (big mains) | `big_scp_6106` | 1 | 600 |
+| Flesh Pillager (conversions only) | `infected_pillager` | 0 | 25 (its kill share) |
+
+**Summons** (`mixin/fth/FthPaidSummonsMixin`): the Herpad's Pinchers and the Cradle's burst (Pinchers, Flesh Humanoids,
+Drifters, a Flesh Animal) run in `MobAngerProcedure`'s delayed lambdas; every `addFreshEntity` there goes through
+`IncubatorSummons.add`: the main claiming the spawn's chunk pays the mob's pool cost and records it as its spawn; too
+little LF, nothing spawns; outside any claim nothing spawns (`summonsOutsideClaims` false). The Cradle still bursts.
+The selector is a regex (`/^lambda\$execute\$\d+$/`, 82 methods, 74 spawn calls, 6 Cradle discards).
+
+**Natural spawns (R5):** `LivingSpawnEvent.CheckSpawn` denies `NATURAL` and `CHUNK_GENERATION` spawns of flesh mobs in
+claimed chunks. Natural flesh spawns are off since D2; this is the hook D10's natural pool runs through.
+
+**Buffs (5.7):** every `buffInterval` 40 ticks a loaded main gives flesh mobs within `smallBuffRadius` 16 /
+`bigBuffRadius` 32 Strength I / II, Regeneration I / I and Resistance none / I for `buffDuration` 60 ticks (ambient, no
+particles).
+
+**Promotion (5.8):** a loaded small main with LF at `promoteFill` 0.9 of capacity or more, `smallMaxCapacitySubs` counted
+subs and `promoteSpent` 2000 LF spent pays `promoteCost` 300 and spawns a floating Big Incubator in its claim (the
+plan's 500 is more than a small main's full tank of 400, so it could never fire; 300 is under the 360 the fill needs). It becomes
+the main (5 x 5 of free chunks, the old LF minus the cost, the LF spent carried); the old main is its first sub, the old
+subs follow. No growth with time.
+
+**Floating (5.10, R6):** a Big Incubator has no gravity from its first join (blocks still collide; knockback resistance
+1000 kept). Spawned or promoted ones take an open column over flesh floor, `hoverMin` 1 to `hoverMax` 3 blocks up, with
+`wallClearance` 3 blocks of air on the sides; an egg one keeps its spot. Each time its chunk loads from disk it drifts by
+up to `nudge` 1 block, only into free space and keeping at least `hoverMin` over the floor. The plan's nudge on unload
+too is not possible (the chunk is saved before the entity leaves), so it is one nudge per unload and load.
+
+**Particles (5.9, R7)** (`IncubatorParticles`, server-sent): every incubator a heartbeat of red dust at the sac every
+`pulseInterval` 40 ticks (a weaker second beat 6 ticks later) and at `dripChance` 0.25 a Biomes O' Plenty blood drip
+under it; big ones also a blood drip every `bigDripInterval` 10 ticks under the mass with a falling BOP Flesh chunk at
+`bigChunkChance` 0.3; mains also a ring of dark-red dust circling at mid height (`ringInterval` 4, `ringPoints` 2).
+
+**Test command:** `/cflesh incubators` (op 2) prints one `cflesh incubator id=... size=... role=main|sub lf=...
+capacity=... spent=... subs=... counted=... spawned=... cap=... claim=... pos=x,y,z main=...` line per incubator of the
+level; `/cflesh incubator lf <value>` and `/cflesh incubator spent <value>` set the tank and LF spent of the main
+claiming the source's chunk.
+
+**Load-time guard:** `tools/mixin_audit.py` (check_all `mixin_audit`) reads every mixin of the mod, picks its target
+methods as Mixin 0.8 does (name-only first overload, `name*`, descriptors, regex) and counts INVOKE and FIELD targets in
+the real jars' bytecode. Headless logic test: `tools/test_incubators.sh` (claims, subs, tank, promotion, a main's death,
+save and load).
+
+| Config key | Default | Use |
+|---|---|---|
+| `enabled` | true | the whole system |
+| `smallClaimRadius`, `bigClaimRadius` | 1, 2 | claim squares |
+| `smallMaxCapacitySubs`, `bigMaxCapacitySubs` | 2, 5 | counted subs |
+| `smallSubLimit`, `bigSubLimit` | 4, 10 | no incubator spawns past this many subs |
+| `lfPerHealth`, `fleshDeathShare`, `despawnRefund`, `inheritTank` | 1.0, 0.5, 1.0, true | LF in and refunds |
+| `spawnInterval`, `playerRange`, `spawnRadius`, `placementTries`, `emergeTicks`, `fallbackSpawnRules` | 200, 64, 16, 24, 20, true | spawning |
+| `pool`, `bigMainOnly`, `ceilingMobs`, `summonsOutsideClaims` | the table above, Big Incubator, Drifter, false | pool and summons |
+| `small*` / `big*` `BuffRadius`, `Strength`, `Regeneration`, `Resistance`; `buffInterval`, `buffDuration` | 16 / 32, 1 / 2, 1 / 1, 0 / 1; 40, 60 | buffs |
+| `promoteFill`, `promoteSpent`, `promoteCost` | 0.9, 2000, 300 | promotion |
+| `particles`, `pulseInterval`, `pulseCount`, `dripChance`, `bigDripInterval`, `bigChunkChance`, `ringInterval`, `ringPoints` | true, 40, 12, 0.25, 10, 0.3, 4, 2 | particles |
+| `hoverMin`, `hoverMax`, `wallClearance`, `nudge` | 1, 3, 3, 1.0 | floating |
+
+## 13. Tests
 
 | ID | Check | Row |
 |---|---|---|
@@ -478,3 +593,11 @@ section in `CFConfig` (`FLESH_MOBS`, `CONVERSION`); add `[incubators]` the same 
 | FTH-35 | Standing conversion: villager, witch, pillager on flesh in the Heap; netherrack; stepping off restarts; shake and cloud | SQ-FTH-35, CQ-FTH-35 |
 | FTH-36 | Death conversion: Pincher kills of a villager, zombified piglin, husk, cow, chicken in the Heap; no conversion outside it or by a player | SQ-FTH-36 |
 | FTH-37 | Player death: corpse with the items and a Flesh Humanoid | SQ-FTH-37 |
+| FTH-39 | Claims and subs: one main, 2 counted subs, 2 uncounted, capacity 400; a neighbor main takes only free chunks | SQ-FTH-39 |
+| FTH-40 | Persistence: claims, tanks and subs over a restart | SQ-FTH-40 |
+| FTH-41 | Lifeforce: a zombified piglin gives 20, a flesh mob half its cost; a despawn refunds the spawner | SQ-FTH-41 |
+| FTH-42 | Spawning: mobs emerge from flesh in the claim, under the cap, each debits its cost; Herpad summons paid | SQ-FTH-42, SQ-FTH-42b |
+| FTH-43 | Buffs: Strength I and Regeneration I at 10 blocks from a small main, nothing at 20 | SQ-FTH-43 |
+| FTH-44 | Promotion: a floating Big Incubator becomes main, claim 5 x 5, the small one its sub | SQ-FTH-44 |
+| FTH-45 | Floating: hovers 1 to 3 blocks up, no gravity, nudge at most 1 block per load, never into blocks | SQ-FTH-45 |
+| FTH-46 | Particles: pulse and drips on all, chunk drips on big ones, the ring only on mains; emerging looks | CQ-FTH-46 |

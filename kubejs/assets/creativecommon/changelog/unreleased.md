@@ -629,7 +629,7 @@
 - **New:** Flesh That Hates and Biomancy are in the pack, with the new Creative Flesh mod.
 - **New:** Flesh That Hates comes without its blocks, the Bulwark, Flesh Infection, Call of the Hive, the Potion of Flesh Infection and the Flesh Detector.
 - **New:** Flesh That Hates adds 12 flesh mobs, each with a spawn egg: Flesh Pillager, Flesh Humanoid, Flesh Animal, Pincher, Snatcher, Small Incubator, Big Incubator, Drifter, Herpad, Scuttler, Cradle and Stretcher. None spawn naturally.
-- **New:** Flesh mobs break no blocks, turn no blocks into flesh and give no effect when they hit. Incubators do not grow, spawn mobs or explode while burning.
+- **New:** Flesh mobs break no blocks, turn no blocks into flesh and give no effect when they hit. Incubators do not grow with time or explode while burning.
 - **New:** A Flesh Humanoid has one of four looks, each equally likely.
 - **New:** Deaths to a flesh mob read "Steve was torn apart by a Herpad".
 - **New:** With Creative Flesh, the Visceral Heap biome generates in the Nether, about 5% of its area, made entirely of flesh, with blood lakes, eyebulbs, hair and flesh tendons. Nether ores do not generate in it.
@@ -684,6 +684,24 @@
 - **New:** Animals as wide as a cow or wider come back as Flesh Animals, smaller ones such as chickens and rabbits as Pinchers.
 - **New:** A player killed by a flesh mob in the Visceral Heap leaves the usual corpse, and a Flesh Humanoid rises at the spot.
 - **New:** A conversion bursts into a red cloud with large flesh chunks falling to the ground; the new mob keeps the old one's name.
+
+## Incubators <!-- icon: flesh_that_hates:small_scp_6106_spawn_egg -->
+
+- **New:** An incubator claims the chunks around it, 3 x 3 for a Small Incubator and 5 x 5 for a Big Incubator; claims never overlap.
+- **New:** An incubator placed in another incubator's claim joins it as a sub. The first 2 subs of a Small Incubator and the first 5 of a Big Incubator raise its lifeforce capacity, gain and mob cap.
+- **New:** Incubators store lifeforce: 200 for a Small Incubator and 1000 for a Big Incubator, plus 100 per small and 200 per big counted sub. They gain 2 or 6 per minute, plus 1 per counted sub, while loaded.
+- **New:** A mob or player that dies in a claim without converting gives the claiming incubator lifeforce equal to its max health; a flesh mob gives half its spawn cost.
+- **New:** Incubators spend lifeforce to spawn flesh mobs within 16 blocks while a player is within 64 blocks, up to 4 alive (Small) or 10 (Big), plus 2 per counted sub.
+- **New:** Spawn costs: Pincher 10, Drifter 15, Flesh Animal 20, Flesh Humanoid 25, Snatcher 30, Scuttler 40, Stretcher 60, Herpad 80, Cradle 100, Small Incubator 150, Big Incubator 600. Only Big Incubators spawn Big Incubators.
+- **New:** Spawned mobs rise out of flesh floors and walls over a second, with flesh particles and a red cloud, and take no damage while rising.
+- **New:** A spawned flesh mob that despawns returns its full cost to its incubator.
+- **New:** Herpad and Cradle summons cost the claiming incubator's lifeforce; outside a claim they summon nothing.
+- **New:** No flesh mob spawns naturally inside a claim.
+- **New:** Flesh mobs within 16 blocks of a Small Incubator get Strength I and Regeneration I; within 32 blocks of a Big Incubator Strength II, Regeneration I and Resistance I.
+- **New:** A Small Incubator with 2 subs, a tank at least 90% full and 2000 lifeforce spent pays 300 and spawns a Big Incubator, which takes over its claim and subs.
+- **New:** Big Incubators float 1 to 3 blocks over the floor with their legs hanging and drift by up to a block when their chunk loads.
+- **New:** Incubators pulse with red dust like a heartbeat and drip blood; Big Incubators also drip flesh chunks, and the incubator that owns a claim has a dark red ring circling it.
+- **New:** When the incubator that owns a claim dies, its oldest sub takes over with the stored lifeforce.
 
 ## Harvesting <!-- icon: biomancy:despoil_sickle -->
 
