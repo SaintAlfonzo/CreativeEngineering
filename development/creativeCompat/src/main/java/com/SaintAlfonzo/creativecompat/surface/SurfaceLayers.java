@@ -106,6 +106,35 @@ public final class SurfaceLayers {
 		}
 	}
 
+	/**
+	 * End of each move of a living entity in a counted pass-through cell ({@link PassThrough#afterInsideBlocks}, only
+	 * with BlockRunner loaded): sunk in a walk-through snow layer, BlockRunner's modifier is the block under the snow,
+	 * not the snow surface (blockrunner.md tier table, snow row: wading is the layer tier). BlockRunner re-reads only
+	 * when the block position changes, so sinking inside one block (sneaking in leather boots, a fall that ends in the
+	 * same block) kept the on-top snow speed (TODO creative-compat-publish #30). Same modifier BlockRunner adds.
+	 */
+	public static void sunkInSnow(LivingEntity entity) {
+		if (entity instanceof Player player && player.getAbilities().flying) return;
+		if (!SnowLayers.sunkIn(entity)) return;
+		AttributeInstance speed = entity.getAttribute(Attributes.MOVEMENT_SPEED);
+		if (speed == null) return;
+		BlockState under = entity.level.getBlockState(entity.blockPosition().below());
+		double factor = BlockSpeedManager.INSTANCE.getSpeedFactor(under.getBlock());
+		AttributeModifier cur = speed.getModifier(BlockSpeedManager.SPEED_MODIFIER_BLOCK_SPEED_UUID);
+		if (factor == 1.0) {
+			if (cur != null) speed.removeModifier(BlockSpeedManager.SPEED_MODIFIER_BLOCK_SPEED_UUID);
+			return;
+		}
+		double base = speed.getBaseValue();
+		double amount = factor * base - base;
+		if (cur != null) {
+			if (cur.getAmount() == amount && cur.getOperation() == AttributeModifier.Operation.ADDITION) return;
+			speed.removeModifier(BlockSpeedManager.SPEED_MODIFIER_BLOCK_SPEED_UUID);
+		}
+		speed.addTransientModifier(new AttributeModifier(BlockSpeedManager.SPEED_MODIFIER_BLOCK_SPEED_UUID,
+				"Block speed boost", amount, AttributeModifier.Operation.ADDITION));
+	}
+
 	/** The full block a 9th layer turns this layer into, or null (no full block). */
 	@Nullable
 	public static BlockState fullBlock(BlockState layer) {

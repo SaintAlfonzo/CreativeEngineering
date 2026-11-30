@@ -23,6 +23,7 @@ import net.minecraft.world.item.context.DirectionalPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -113,7 +114,7 @@ public final class FallingLayers {
 		if (!(level instanceof ServerLevel sl)) return false;
 		if (!falls(state) || !enabled()) return false;
 		if (pos.getY() <= sl.getMinBuildHeight()) return false;
-		if (!FallingBlock.isFree(sl.getBlockState(pos.below()))) return false;
+		if (!free(sl.getBlockState(pos.below()))) return false;
 		queue(sl, pos);
 		return true;
 	}
@@ -149,7 +150,7 @@ public final class FallingLayers {
 	/** Starts the layer at {@code pos} falling when the block below is free. */
 	public static boolean tryFall(ServerLevel level, BlockPos pos, BlockState state) {
 		if (pos.getY() <= level.getMinBuildHeight()) return false;
-		if (!FallingBlock.isFree(level.getBlockState(pos.below()))) return false;
+		if (!free(level.getBlockState(pos.below()))) return false;
 		FallingLayerEntity.fall(level, pos, state);
 		return true;
 	}
@@ -284,8 +285,23 @@ public final class FallingLayers {
 				&& state.hasProperty(BlockStateProperties.WATERLOGGED))) {
 			return false;
 		}
-		if (FallingBlock.isFree(level.getBlockState(pos.below()))) return false;
+		if (free(level.getBlockState(pos.below()))) return false;
 		return state.canSurvive(level, pos);
+	}
+
+	/**
+	 * A layer above {@code below} falls ({@link FallingBlock#isFree}), except onto a full vanilla snow layer: vanilla
+	 * counts every snow layer as replaceable, but a full one (8) holds what lands on it now that it stays a layer
+	 * (snowFullBecomesBlock off, snow_real_magic.md R5); without this the rest of a merge onto 8 layers was dropped as
+	 * items and a layer resting on 8 would fall into it again.
+	 */
+	static boolean free(BlockState below) {
+		return FallingBlock.isFree(below) && !fullSnow(below);
+	}
+
+	/** Vanilla snow at its most layers (8). */
+	public static boolean fullSnow(BlockState state) {
+		return state.is(Blocks.SNOW) && state.getValue(SnowLayerBlock.LAYERS) >= SnowLayers.FULL;
 	}
 
 	/**

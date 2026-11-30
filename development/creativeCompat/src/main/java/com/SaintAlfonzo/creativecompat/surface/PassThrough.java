@@ -75,6 +75,9 @@ public final class PassThrough {
 	private static final String MODIFIER_NAME = "Pass-through block speed";
 
 	private static final double DEFLATE = 1.0E-7;
+	/** BlockRunner is optional: {@link SurfaceLayers#sunkInSnow} touches its classes. */
+	private static final boolean BLOCKRUNNER = net.minecraftforge.fml.ModList.get() != null
+			&& net.minecraftforge.fml.ModList.get().isLoaded("blockrunner");
 	/** Horizontal speed (squared, blocks per tick) below which an entity counts as standing still for walkOnlyMoving. */
 	private static final double MOVING_SQR = 1.0E-5;
 
@@ -681,6 +684,7 @@ public final class PassThrough {
 			leave(living, st);
 			return;
 		}
+		if (BLOCKRUNNER) SurfaceLayers.sunkInSnow(living);
 		apply(living, st, r);
 		st.rememberCells();
 	}

@@ -61,7 +61,8 @@ look hp (100 - hp = damage): plain about 16; lone web about x0.85; 3 stacked abo
 
 ## SQ-PS15B-02 | elevated cube: snowball from z 994.5 / 995.5 / 996.2, pearl from 995.5 (breakStallTicks 3)
 @group A
-@commands SQ-PTH-11 rerun from z 995.5, 994.5 and 996.2: snowball and ender pearl (bot thrower); then `breakStallTicks = 0` (restart) and the 995.5 snowball again
+@reviewed 2026-11-30
+@commands SQ-PTH-11 rerun from z 995.5, 994.5 and 996.2: snowball and ender pearl (bot thrower); then `breakStallTicks = 0` (toml + `/cdevreload compat`, back to 3 after) and the 995.5 snowball again
 @pass 995.5: snowball and pearl stop in the edge web and break about 3 ticks later where they stopped; the pearl teleports the bot there and is gone; 994.5 and 996.2 as SQ-PTH-11; with 0 the edge-cell snowball hangs (no break)
 @fails `PassProjectiles.stallBreaks`, `PassState.stallTicks`, `breakIn(.., false)`
 @from batches/r1116/ps15b_a.qb
@@ -69,35 +70,70 @@ look hp (100 - hp = damage): plain about 16; lone web about x0.85; 3 stacked abo
 @owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 # forceload added (r1126q R2 prescreen, 2026-11-26): the batch boots without SQ-PS15B-01, whose forceload covered this
 # BF-FIX judge r1129cmr 2026-11-29: P did not exist (the batch boots without SQ-PS15B-01 and the row has no bot spawn: every zpth use failed with gameMode from null, count n=0 vacuous); spawn P at the first throw point
+> forceload add 1070 980 1110 1020
 > execute unless entity P run pbot spawn P 1091.5 -57 994.5 minecraft:overworld survival
 sleep 3
-> forceload add 1070 980 1110 1020
+# REWRITE r1129cmrr (2026-11-30, second fault): one `watchnew s02 300` box followed only the first snowball (the watch
+# ended before the 995.5 and 996.2 throws), and the breakStallTicks 0 half had no steps. Now one watch per throw,
+# started after the bot is placed (one command before the use), each awaited before the next; the 0 half switches the
+# key by toml + /cdevreload compat (as SQ-PS15B-12) and back to 3 at the end.
 > fill 1090 -57 1000 1092 -55 1002 minecraft:cobweb
 > fill 1091 -58 994 1091 -58 996 minecraft:stone
-> zpth watchnew minecraft:snowball s02 300 1 1091.5 -56 999 7
+> kill @e[type=minecraft:snowball,x=1091,y=-56,z=999,distance=..10]
 > item replace entity P weapon.mainhand with minecraft:snowball
 > tp P 1091.5 -57 994.5 0 0
+> zpth watchnew minecraft:snowball s02a 120 1 1091.5 -56 999 7
 > zpth use P
-sleep 3
+waitlog \[zpth\] watch done s02a 30
 > item replace entity P weapon.mainhand with minecraft:snowball
 > tp P 1091.5 -57 995.5 0 0
+> zpth watchnew minecraft:snowball s02b 120 1 1091.5 -56 999 7
 > zpth use P
-sleep 3
+waitlog \[zpth\] watch done s02b 30
 > item replace entity P weapon.mainhand with minecraft:snowball
 > tp P 1091.5 -57 996.2 0 0
+> zpth watchnew minecraft:snowball s02c 120 1 1091.5 -56 999 7
 > zpth use P
-sleep 3
-> zpth watchnew minecraft:ender_pearl p02 200 1 1091.5 -56 999 7
+waitlog \[zpth\] watch done s02c 30
 > item replace entity P weapon.mainhand with minecraft:ender_pearl
 > tp P 1091.5 -57 995.5 0 0
+> zpth watchnew minecraft:ender_pearl p02 120 1 1091.5 -56 999 7
 > zpth use P
-sleep 4
+waitlog \[zpth\] watch done p02 30
 > zpth player P
-> zpth count s02
+> zpth count s02a
+> zpth count s02b
+> zpth count s02c
 > zpth count p02
-expect \[zpth\] count s02 n=0
+expect \[zpth\] w s02a t=\d+ new minecraft:snowball
+expect \[zpth\] w s02b t=\d+ new minecraft:snowball
+expect \[zpth\] w s02c t=\d+ new minecraft:snowball
+expect \[zpth\] w s02a t=\d+ gone minecraft:snowball at \S+ -5[5-7]\.\d+ 100[0-2]\.
+expect \[zpth\] w s02b t=\d+ gone minecraft:snowball at \S+ -5[5-7]\.\d+ 1000\.
+expect \[zpth\] w s02c t=\d+ gone minecraft:snowball at \S+ -5[5-7]\.\d+ 100[0-2]\.
+expect \[zpth\] w p02 t=\d+ gone minecraft:ender_pearl at \S+ -5[5-7]\.\d+ 1000\.
+expect \[zpth\] player P .* pos=1091\.\d+ -\d+\.\d+ 1000\.
+expect \[zpth\] count s02b n=0
 expect \[zpth\] count p02 n=0
-look 995.5 snowball and pearl: slow in the edge cell (z about 1000.7), gone about 3 ticks after stopping where they stopped; P ends at the pearl's stop point; 994.5 and 996.2 break as SQ-PTH-11 (centre)
+look 995.5 snowball and pearl: slow in the edge cell (z about 1000.7), gone about 3 ticks after stopping where they stopped; P ends at the pearl's stop point (x, z of the pearl's gone line); 994.5 and 996.2 break inside the cube as SQ-PTH-11
+# breakStallTicks 0: the 995.5 snowball stops in the edge web and hangs (no gone line in 100 ticks, still counted)
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough breakStallTicks 0
+> cdevreload compat
+sleep 3
+> item replace entity P weapon.mainhand with minecraft:snowball
+> tp P 1091.5 -57 995.5 0 0
+> zpth watchnew minecraft:snowball s02d 100 1 1091.5 -56 999 7
+> zpth use P
+waitlog \[zpth\] watch done s02d 30
+> zpth count s02d
+expect \[zpth\] w s02d t=\d+ new minecraft:snowball
+reject \[zpth\] w s02d t=\d+ gone
+expect \[zpth\] count s02d n=1
+look s02d: the snowball stops in the edge cell (z 1000 to 1001) and stays there (mot under 0.05) to the end of the watch
+> kill @e[type=minecraft:snowball,tag=s02d]
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough breakStallTicks 3
+> cdevreload compat
+sleep 3
 > tp P 1000.5 -60 990.5
 
 ## SQ-PS15B-03 | 5x5 ripe wheat field: middle row 0.50x, corner 0.75x; 3-wide strip middle row and edge 0.50x; bot standing and walking
@@ -533,6 +569,26 @@ sleep 10
 > zpth mod z10snow6
 > zpth mod z10snow7
 > zpth mod z10snow8
+# BF-FIX r1129cmr2 2026-11-30 (r1128q, r1129cmr2): sunk zombies bob up and down (snowMobClimb), one sample can catch
+# one in mid-air with no cell counted; two more samples, an expect matches any of them
+sleep 2
+> zpth mod z10snow1
+> zpth mod z10snow2
+> zpth mod z10snow3
+> zpth mod z10snow4
+> zpth mod z10snow5
+> zpth mod z10snow6
+> zpth mod z10snow7
+> zpth mod z10snow8
+sleep 3
+> zpth mod z10snow1
+> zpth mod z10snow2
+> zpth mod z10snow3
+> zpth mod z10snow4
+> zpth mod z10snow5
+> zpth mod z10snow6
+> zpth mod z10snow7
+> zpth mod z10snow8
 > zpth mod z10leaf1
 > zpth mod z10leaf2
 > zpth mod z10leaf3
@@ -633,14 +689,15 @@ expect \[zpth\] mod z10sawdust8 minecraft:zombie mod=(none|-?0\.000)
 expect \[zpth\] mod z10sawdust9 minecraft:zombie mod=(none|-?0\.000)
 > execute as @e[tag=z10snow5] run say z10snow5 y
 > data get entity @e[tag=z10snow5,limit=1] Pos[1]
-# a lone full snow layer: on a random tick it becomes a snow block
+# a lone full snow layer: random ticks leave it a full layer (R5, snowFullBecomesBlock = false; owner kept 2026-11-29)
 > setblock 1130 -60 1124 minecraft:snow[layers=8]
 > gamerule randomTickSpeed 4096
 sleep 2
 > gamerule randomTickSpeed 3
 # BF-FIX r1128q judge: the test block is at 1130 -60 1124 (the old 1124 -60 1100 is the snow8 zombie's layer)
-> execute if block 1130 -60 1124 minecraft:snow_block run say ps15b10 snow8 became a snow block
-expect ps15b10 snow8 became a snow block
+# BF-FIX r1129cmr2 2026-11-30: R5 since 2026-11-25, the full layer stays a layer
+> execute if block 1130 -60 1124 minecraft:snow[layers=8] run say ps15b10 snow8 stays a full layer
+expect ps15b10 snow8 stays a full layer
 > kill @e[tag=pth,type=minecraft:zombie]
 > gamerule doDaylightCycle true
 > time set noon
@@ -855,7 +912,7 @@ look middle `Neighbors: 4 of 4`, corner `2 of 4`; web cube `Neighbors: 6 of 6` w
 @@text thornCooldownTicks 20, pathBlockLayers 6, bambooLeafChance 0.0005 / bambooLeafMaxLayers 4, leafOverlay true (removed 2026-11-19).
 @@table
 ## SQ-PS15B-13 | layers fall and stack: snow 3 onto 2 -> 5, snow 3 onto 7 -> full layer (8) + 2 above (R5), salt 2 onto 7 -> salt block (9 layers = 1 block), bamboo 3 onto 3 -> full 6, sawdust onto air -> lands, snow into water -> snowballs
-@reviewed 2026-11-29
+@reviewed 2026-11-30
 @group A
 @commands Each pile sits on a stone block 4 above the ground (or over a water pool); the stone is removed and the pile falls onto the ground pile below
 @pass the merged states as in the title (one `say` line each); the water case leaves 3 snowballs as an item entity and no snow
@@ -1256,12 +1313,13 @@ sleep 3
 > fill 1153 -60 1206 1158 -60 1206 minecraft:snow[layers=8]
 > fill 1160 -60 1209 1164 -60 1211 minecraft:snow[layers=8]
 > setblock 1162 -60 1210 minecraft:snow[layers=6]
+# BF-FIX r1129cmr2 2026-11-30: `P[...]` is no selector (parse error, every say line lost) -> @a[name=P,...]
 # A: from 4 layers into 8 -> inside, wading
 > tp P 1150.5 -60 1200.5 -90 0
 sleep 2
 > pbot moveto P 1155.5 1200.5 walk 200
 waitlog verb=pbot\.moveto bot=P end= 30
-> execute if entity P[x=1153,y=-60,z=1200,dx=5,dy=0.4,dz=0.9] run say ps15b28 A entered 8 from 4
+> execute if entity @a[name=P,x=1153,y=-60,z=1200,dx=5,dy=0.4,dz=0.9] run say ps15b28 A entered 8 from 4
 > zpth attrs P
 > data get entity P Pos[1]
 # B: from grass -> blocked, the bot jumps onto the top
@@ -1269,32 +1327,34 @@ waitlog verb=pbot\.moveto bot=P end= 30
 sleep 2
 > pbot moveto P 1155.5 1203.5 walk 200
 waitlog verb=pbot\.moveto bot=P end= 30
-> execute if entity P[x=1153,y=-59.05,z=1203,dx=5,dy=0.1,dz=0.9] run say ps15b28 B on top from grass
+> execute if entity @a[name=P,x=1153,y=-59.05,z=1203,dx=5,dy=0.1,dz=0.9] run say ps15b28 B on top from grass
 > data get entity P Pos
 # C: from 3 layers -> same as grass
 > tp P 1150.5 -60 1206.5 -90 0
 sleep 2
 > pbot moveto P 1155.5 1206.5 walk 200
 waitlog verb=pbot\.moveto bot=P end= 30
-> execute if entity P[x=1153,y=-59.05,z=1206,dx=5,dy=0.1,dz=0.9] run say ps15b28 C on top from 3
+> execute if entity @a[name=P,x=1153,y=-59.05,z=1206,dx=5,dy=0.1,dz=0.9] run say ps15b28 C on top from 3
 > data get entity P Pos
 # D: sneaking on top of 8 layers does not sink
 > tp P 1161.5 -59 1209.5
 sleep 2
 > pbot sneak P on
 sleep 2
-> execute if entity P[x=1161,y=-59.05,z=1209,dx=0.9,dy=0.1,dz=0.9] run say ps15b28 D sneak stays on top
+> execute if entity @a[name=P,x=1161,y=-59.05,z=1209,dx=0.9,dy=0.1,dz=0.9] run say ps15b28 D sneak stays on top
 > data get entity P Pos[1]
 > pbot sneak P off
 # E: jump in place from 6 layers (surrounded by 8): the hop stays below the top
 > tp P 1162.5 -60 1210.5
 sleep 2
 > tag P add P
-> zpth watch P 30 2
+# BF-FIX r1129cmr2 2026-11-30: the jump input set after the watch started never registered (y stayed -60); the order
+# of SQ-PS15B-04 (input first, then the watch)
 > zpth input P jump
-sleep 1
+> zpth watch P 40 2
+sleep 3
 > zpth input P none
-sleep 2
+sleep 1
 > fill 1148 -60 1196 1170 -60 1212 minecraft:air
 expect ps15b28 A entered 8 from 4
 expect ps15b28 B on top from grass

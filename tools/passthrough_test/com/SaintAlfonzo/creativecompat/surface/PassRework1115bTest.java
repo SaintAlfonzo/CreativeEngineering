@@ -392,5 +392,10 @@ final class PassRework1115bTest {
 				SnowLayers.fullToBlock(s8, d).is(Blocks.SNOW_BLOCK) && SnowLayers.fullToBlock(s7, d) == s7
 						&& SnowLayers.fullToBlock(s8, off) == s8
 						&& SnowLayers.fullToBlock(Blocks.SNOW_BLOCK.defaultBlockState(), d).is(Blocks.SNOW_BLOCK));
+		// r1129cmr2 SQ-PS15B-13: a full snow layer holds the rest of a merge (it stays a layer under R5)
+		check("R5: falling layers: 8 snow layers support (not free); 7 layers, air free; snow block support",
+				!FallingLayers.free(s8) && FallingLayers.free(s7) && FallingLayers.free(Blocks.AIR.defaultBlockState())
+						&& !FallingLayers.free(Blocks.SNOW_BLOCK.defaultBlockState()) && FallingLayers.fullSnow(s8)
+						&& !FallingLayers.fullSnow(s7));
 	}
 }
