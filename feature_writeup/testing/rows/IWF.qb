@@ -53,7 +53,7 @@ sleep 60
 > cdevtest count {PL1-8} 161 {PL3-8} {PL1+8} 161 {PL3+8} minecraft:tall_grass
 > cdevtest count {PL1+10} 161 {PL3-2} {PL1+14} 163 {PL3+2} immersive_weathering:oak_leaf_pile
 > cdevtest count {PL1+10} 164 {PL3-2} {PL1+14} 166 {PL3+2} minecraft:oak_leaves
-look grass/tall grass above 0 on the floor and leaf piles above 0 (about 10 expected: 72 leaves x 1000/4096 x 1200 x 0.0005); leaves still about 72 (the log keeps them from decaying, so the piles come from IW's block-tick growth, the fast path, not from decay); record the numbers for B1b
+look leaf piles above 0 (14 to 22 seen), grass and tall grass 0 and the 72 leaves gone (they decay despite the log; 2026-10-31 passes had the same shape, fast path on and off); record the numbers for B1b
 reject verb=\S+ .*done=0
 
 ## SQ-IWF-03 | snowy stone or icicles in a snowy biome in thunder

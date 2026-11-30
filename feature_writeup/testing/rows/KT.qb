@@ -49,7 +49,7 @@ reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-KT-24 | oak spice rack block entity keeps and drops items
 @group A
-@commands `/setblock` an oak wall, `/setblock ~ ~ ~ cookingforblockheads:oak_spice_rack[facing=north]`; `/data get block ~ ~ ~`; put an item in through `/item replace block ~ ~ ~ container.0 with minecraft:sugar`; break it with a bot
+@commands `/setblock` an oak wall, `/setblock ~ ~ ~ cookingforblockheads:oak_spice_rack[facing=north]`; `/data get block ~ ~ ~`; put an item in through `/data merge block ~ ~ ~ {ItemHandler:{Items:[{Slot:0,id:"minecraft:sugar",Count:1b}]}}` (`/item replace` refuses it: not a Container); break it with a bot
 @pass block entity data present (CfB's spice rack items list); the sugar drops with the rack
 @fails no block entity: the BE type's valid blocks (SQ-KT-22 rack error)
 @from batches/r1101/p1_server.qb
@@ -57,7 +57,8 @@ reject \[cdevtest\] verb=\S+ .*error=
 # creativedelight:oak_spice_rack since r1118 (judge-8, 2026-11-18): the wood racks moved to Creative Delight's namespace
 > setblock 40 -60 0 creativedelight:oak_spice_rack[facing=north]
 > data get block 40 -60 0
-> item replace block 40 -60 0 container.0 with minecraft:sugar
+# BF-FIX judge r1130w2 2026-11-30: /item replace refuses the rack (Forge ItemHandler cap, not a Container: "not a container"); data merge sets the slot (as 2026-11-01 KT-24b)
+> data merge block 40 -60 0 {ItemHandler:{Items:[{Slot:0,id:"minecraft:sugar",Count:1b}]}}
 > data get block 40 -60 0
 expect minecraft:sugar
 > kill @e[type=item]

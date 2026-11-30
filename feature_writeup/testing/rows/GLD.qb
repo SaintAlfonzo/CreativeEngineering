@@ -259,7 +259,7 @@ shell ! unzip -l mods/creativedelight-*.jar | grep -q "jarjar/endersAdditions-"
 > datapack list enabled
 sleep 5
 shell grep -hoE "enders_upstream_(assets|data)" logs/latest.log logs/debug.log | sort -u
-look both mod ids from repackedEnds-...-03 only; both enders_upstream packs listed
+look both mod ids from the one repackedEnds-... jar only; `enders_upstream_data` listed (the assets pack is client-only)
 
 ## SQ-ENM-02 | old world: End plants, dishes and the End House keep their ids
 @group old world
