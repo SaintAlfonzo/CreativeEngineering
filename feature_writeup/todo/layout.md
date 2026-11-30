@@ -766,6 +766,12 @@ Create and Immersive Engineering content: the sawmill, components, Dreams and De
 
 <?todo rows Engineering Recipes?>
 
+## Electrified Blocks
+
+Electrified lanes, pylons, Faraday Gloves and the insulated metal set ([plan_shocked_electrified.md](../plan_shocked_electrified.md)).
+
+<?todo rows Electrified Blocks?>
+
 # Alcohol
 
 The Vinery and Brewin' ports and the pack's alcohol rules.
