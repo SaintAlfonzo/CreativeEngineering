@@ -1077,8 +1077,8 @@ look tick_field and tick_web_cube medians under 1000; the two _recount rows pres
 @@table
 ## SQ-PS15B-23 | light mobs stand on snow layers 5, heavy mobs sink: rabbit, fox, chicken, cat, baby cow on top; cow, zombie, wolf, Alex's Mobs tiger in
 @group A
-@reviewed 2026-11-26
-@commands A walled row of ten 2 x 3 cells of snow layers 5 (x 1100 to 1128, z 1160 to 1162, one mob per cell), one each of rabbit, fox, chicken, cat, baby cow (`{Age:-24000}`), cow, zombie (iron helmet), wolf, `alexsmobs:tiger`, a zombie in leather boots, all `{PersistenceRequired:1b}`; after 5 s read each mob's Y with `/cdevtest entities`
+@reviewed 2026-11-30
+@commands A walled row of ten 2 x 3 cells of snow layers 5 (x 1100 to 1128, z 1160 to 1162, one mob per cell), one each of rabbit, fox, chicken, cat, baby cow (`{Age:-24000}`), cow, zombie (iron helmet), wolf, `alexsmobs:tiger`, a zombie in leather boots, all `{PersistenceRequired:1b}` with Slowness 128 and Jump Boost -9 (they cannot walk or jump, only fall); after 5 s read each mob's Y with `/cdevtest entities`
 @pass rabbit, fox, chicken, cat, baby cow: Y -59.375 (on top of 5 layers); cow, zombie, wolf, tiger: Y -60 (sunk to the ground); a zombie in leather boots stands on top
 @fails `PassThrough` light-mob collision (`creativecompat:passthrough_exempt/layers` and the layer collision for living entities, plan_passthrough.md); a mob not found: it was discarded (the row restarts with spawn-animals=true) or walked more than 1 block from its spawn x
 # r1126q (2026-11-26): prep servers run spawn-animals=false and discard every Animal (gotchas, Difficulty, spawning and mobs), so the row restarts once with spawn-animals=true and spawn-npcs=true and puts them back at the end; night + difficulty normal so the zombies live
@@ -1103,17 +1103,21 @@ sleep 3
 > fill 1123 -59 1160 1123 -58 1162 minecraft:stone
 > fill 1126 -59 1160 1126 -58 1162 minecraft:stone
 > fill 1100 -60 1160 1128 -60 1162 minecraft:snow[layers=5]
+# BF-FIX r1130pub 2026-11-30: summoned 2 s apart with AI on, the mobs were read about 25 s after the first summon:
+# the cat left its cell (n=0) and the wolf hopped onto the 5-layer top (y -59.357). Each mob is summoned with
+# Slowness 128 (no walking) and Jump Boost -9 (no jump power) so it only settles under gravity; NoAI is not used
+# (it can stop the fall the row tests). The read stays 5 s after the last summon.
 > kill @e[tag=ps23]
-> summon minecraft:rabbit 1101.0 -58 1161.5 {Tags:["ps23"],PersistenceRequired:1b}
-> summon minecraft:fox 1104.0 -58 1161.5 {Tags:["ps23"],PersistenceRequired:1b}
-> summon minecraft:chicken 1107.0 -58 1161.5 {Tags:["ps23"],PersistenceRequired:1b}
-> summon minecraft:cat 1110.0 -58 1161.5 {Tags:["ps23"],PersistenceRequired:1b}
-> summon minecraft:cow 1113.0 -58 1161.5 {Age:-24000,Tags:["ps23"],PersistenceRequired:1b}
-> summon minecraft:cow 1116.0 -58 1161.5 {Tags:["ps23"],PersistenceRequired:1b}
-> summon minecraft:zombie 1119.0 -58 1161.5 {ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}],Tags:["ps23"],PersistenceRequired:1b}
-> summon minecraft:wolf 1122.0 -58 1161.5 {Tags:["ps23"],PersistenceRequired:1b}
-> summon alexsmobs:tiger 1125.0 -58 1161.5 {Tags:["ps23"],PersistenceRequired:1b}
-> summon minecraft:zombie 1128.0 -58 1161.5 {ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{},{id:"minecraft:iron_helmet",Count:1b}],Tags:["ps23"],PersistenceRequired:1b}
+> summon minecraft:rabbit 1101.0 -58 1161.5 {ActiveEffects:[{Id:2,Amplifier:127b,Duration:999999,ShowParticles:0b},{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],Tags:["ps23"],PersistenceRequired:1b}
+> summon minecraft:fox 1104.0 -58 1161.5 {ActiveEffects:[{Id:2,Amplifier:127b,Duration:999999,ShowParticles:0b},{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],Tags:["ps23"],PersistenceRequired:1b}
+> summon minecraft:chicken 1107.0 -58 1161.5 {ActiveEffects:[{Id:2,Amplifier:127b,Duration:999999,ShowParticles:0b},{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],Tags:["ps23"],PersistenceRequired:1b}
+> summon minecraft:cat 1110.0 -58 1161.5 {ActiveEffects:[{Id:2,Amplifier:127b,Duration:999999,ShowParticles:0b},{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],Tags:["ps23"],PersistenceRequired:1b}
+> summon minecraft:cow 1113.0 -58 1161.5 {ActiveEffects:[{Id:2,Amplifier:127b,Duration:999999,ShowParticles:0b},{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],Age:-24000,Tags:["ps23"],PersistenceRequired:1b}
+> summon minecraft:cow 1116.0 -58 1161.5 {ActiveEffects:[{Id:2,Amplifier:127b,Duration:999999,ShowParticles:0b},{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],Tags:["ps23"],PersistenceRequired:1b}
+> summon minecraft:zombie 1119.0 -58 1161.5 {ActiveEffects:[{Id:2,Amplifier:127b,Duration:999999,ShowParticles:0b},{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}],Tags:["ps23"],PersistenceRequired:1b}
+> summon minecraft:wolf 1122.0 -58 1161.5 {ActiveEffects:[{Id:2,Amplifier:127b,Duration:999999,ShowParticles:0b},{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],Tags:["ps23"],PersistenceRequired:1b}
+> summon alexsmobs:tiger 1125.0 -58 1161.5 {ActiveEffects:[{Id:2,Amplifier:127b,Duration:999999,ShowParticles:0b},{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],Tags:["ps23"],PersistenceRequired:1b}
+> summon minecraft:zombie 1128.0 -58 1161.5 {ActiveEffects:[{Id:2,Amplifier:127b,Duration:999999,ShowParticles:0b},{Id:8,Amplifier:-10b,Duration:999999,ShowParticles:0b}],ArmorItems:[{id:"minecraft:leather_boots",Count:1b},{},{},{id:"minecraft:iron_helmet",Count:1b}],Tags:["ps23"],PersistenceRequired:1b}
 sleep 5
 > cdevtest entities 1100 -60 1161 1 type=minecraft:rabbit
 > cdevtest entities 1103 -60 1161 1 type=minecraft:fox
