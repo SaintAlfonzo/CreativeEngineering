@@ -74,6 +74,7 @@ Clean shots (owner rule 2026-11-30): a client row that takes shots and does not 
 cycle or inventory contents starts with the `clean_shot` macro (effect clear, daylight cycle off, time set day, weather
 cycle off, weather clear, clear inventory) and ends with `clean_shot_end` (both cycles back on); `qrun.py client` rows
 write it as `do {"macro": "clean_shot"}` (inlined from `_macros.json`). Rule and exclusions: scratch-test gotchas.md, Clients.
+To hover an inventory effect icon whatever the window size, use `do {"hover": {"effect": 0}}` (step table above; CQ-CC13-03).
 
 ```json
 {
@@ -142,7 +143,7 @@ through `cmd`.
 | `attack` | Left-click on the target (one swing) |
 | `screen` | `inventory`, `creative:<tab>`, `jei_recipes:<item>`, `jei_uses:<item>`, `jei_category:<uid>`, `close` |
 | `tooltip` | Opens the driver's stage screen: flat `#202020` background, the item at the center, its tooltip drawn by the normal path (so Legendary Tooltips, AppleSkin, KubeJS and our tooltip lines all run). Options: `shift`, `ctrl`, `advanced` (F3+H) | Option `"at": [x, y]` places the item at that share of the screen (0 to 1), for edge cases such as a tooltip that must flip left.
-| `hover` | Puts the virtual mouse at GUI coords or on slot N of the open screen (2.7), for tooltips inside a real GUI |
+| `hover` | Puts the virtual mouse at GUI coords or on slot N of the open screen (2.7), for tooltips inside a real GUI. Relative forms (any window size, 2026-11-30): `{"anchor": "gui" \| "gui_right" \| "center" \| "screen", "x": dx, "y": dy}` (offset from the container image's top left / top right, the screen center or 0,0) and `{"effect": N}` (the icon of active effect N in an inventory screen's effect column, sorted as drawn; its tooltip shows when the column is compact, under 120 GUI px right of the image; wide, the names print the level). Math in `HoverMath`, harness `tools/client_capture/hover_math_check/run.sh` |
 | `key` | Holds a modifier (`shift`, `ctrl`, `alt`) for the next capture |
 | `reload` | F3+T resource reload, then waits `resources` |
 | `macro` | Inlines a step list from `_macros.json` |

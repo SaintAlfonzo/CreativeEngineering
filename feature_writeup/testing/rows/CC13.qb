@@ -113,10 +113,12 @@ look ice_tooltip: the gray "Saltable" line under the name; salt_tooltip and salt
 do {"macro": "clean_shot_end"}
 ## CQ-CC13-03 | level-capped effect tooltip: a capped effect shows level I everywhere
 @group client
+@owner true
 @commands Full pack client: apply a capped effect at level III (`/effect give @s <capped effect> 60 2`), look at the inventory effect list, a potion item or wine tooltip and the JEI page (the HUD draws icons only, never a level numeral: not a check)
 @pass the effect shows level I (no level numeral) in every place that draws a level (inventory effect list, potion tooltip); an uncapped effect keeps its level
 @fails `[effects] levelCaps` (getAmplifier, tooltip mixins); one display path not capped
 @reviewed 2026-11-30
+# owner 2026-11-30: hand check only
 # steps written r1124gate 2026-11-24 (runner-4): single-player full-pack capture client (`run_captures.py serve`, the run's usual unlisted-jar --drop set), flat creative world
 > effect clear @s
 > effect give @s minecraft:nausea 60 2
@@ -130,12 +132,20 @@ shot hud
 do {"screen": "inventory"}
 do {"wait": 10}
 shot inventory_effects
+# hover the first effect icon (sorted list; its tooltip shows when the column is compact): HoverMath, 2026-11-30
+do {"hover": {"effect": 0}}
+do {"wait": 5}
+shot inventory_effect_hover_0
+do {"hover": {"effect": 1}}
+do {"wait": 5}
+shot inventory_effect_hover_1
+do {"hover": "off"}
 do {"screen": "close"}
 do {"tooltip": "minecraft:potion", "nbt": "{CustomPotionEffects:[{Id:9b,Amplifier:2b,Duration:1200}]}"}
 shot potion_tooltip
 do {"screen": "close"}
 # r1130pub owner review (2026-11-30): the HUD never shows effect numerals, so the hud shot is context only
-look hud: context only (icons, no numerals anywhere); inventory_effects: Nausea without a level numeral, Speed shows III; potion_tooltip: "Nausea (1:00)" with no numeral; wine and JEI page not captured here (a JEED effect page has no driver screen; owner playtest)
+look hud: context only (icons, no numerals anywhere); inventory_effects: Nausea without a level numeral, Speed shows III; inventory_effect_hover_0 / _1: the hovered icon's tooltip (compact column) or the wide list, Nausea without a numeral, Speed III; potion_tooltip: "Nausea (1:00)" with no numeral; wine and JEI page not captured here (a JEED effect page has no driver screen; owner playtest)
 ## CQ-CC13-04 | wooden composters look right in the world (side texture palette)
 @group client
 @commands Full pack client: place the 12 wood composters empty, filling and ready in daylight next to their planks (also covered by CQ-CM-42)

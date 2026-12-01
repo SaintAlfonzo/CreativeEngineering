@@ -1612,10 +1612,12 @@ look the jar lines print 0, 1, 0; the config lines print 0, 1
 
 ## CQ-CMP-41 | Nether fog: each biome its own color, through a Nether portal too
 @group client
+@owner true
 @commands Creative client, pack config; `/execute in minecraft:the_nether run tp @s 0 70 0`, then a warped forest (`/locate biome minecraft:warped_forest`, tp there); screenshot each; back in the Overworld, a 4x5 obsidian frame lit with Dark Fire; look through the portal from 6 blocks (a stone platform at y 100: the capture world is a void world); screenshot
 @pass LOOK: the warped forest shows its own dark purple fog (vanilla 0x1A051A), the start place the fog of its own biome (Nether Wastes dark red 0x330808, or the biome there), not the removed one-color deep red (#3F0905) in both; the capture game's config has no `[nether_fog]` section; through the portal the Nether is clear for about 8 blocks past the portal plane and fully fogged by 32, in the far side biome's fog color
 @fails warped forest red: an old Compat jar with `NetherFogColour`; no fog through the portal: `[immersive_portals.fog.nether]` or `mixin/IPPortalFogMixin`; no portal: Dark Fire did not light the frame (`IPNetherPortalBridge`, SQ-PRT-02)
 @reviewed 2026-11-30
+# owner 2026-11-30: hand check only
 # rewritten 2026-11-28 (creative-compat-publish #26, ruling N1): the fog switch is removed; the off view is the only view, and a portal view checks the portal fog distance that stays
 # capture client (run_captures.py serve, full pack), flat creative world
 # r1130w2 batch 10 (2026-11-30, owner review of r1130pub): the shots were two Loading terrain screens and a You Died

@@ -9,6 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.server.IntegratedServer;
@@ -474,7 +475,12 @@ final class Steps {
 		}
 	}
 
-	/** {@code {"slot": N}} (slot index in the open container), {@code {"x": gx, "y": gy}} (GUI coords) or {@code "off"}. */
+	/**
+	 * {@code {"slot": N}} (slot index in the open container), {@code {"x": gx, "y": gy}} (GUI coords), {@code {"anchor":
+	 * "gui" | "gui_right" | "center" | "screen", "x": dx, "y": dy}} (offset from that point, whatever the window size),
+	 * {@code {"effect": N}} (the icon of active effect N in an inventory screen's effect column, sorted as drawn; the
+	 * tooltip shows when the column is compact) or {@code "off"}. Math in {@link HoverMath}.
+	 */
 	static class Hover extends Step {
 		final JsonElement arg;
 
@@ -501,6 +507,30 @@ final class Steps {
 					Slot s = slots.get(n);
 					gx = acs.getGuiLeft() + s.x + 8;
 					gy = acs.getGuiTop() + s.y + 8;
+				} else if (o.has("effect")) {
+					if (!(mc.screen instanceof EffectRenderingInventoryScreen<?> ers)) throw new StepFailed("hover effect: no inventory screen with an effect column");
+					int n = mc.player == null ? 0 : mc.player.getActiveEffects().size();
+					int idx = o.get("effect").getAsInt();
+					double[] p = HoverMath.effectIcon(ers.getGuiLeft(), ers.getGuiTop(), ers.getXSize(), ers.width, n, idx);
+					if (p == null) throw new StepFailed("hover effect: no icon " + idx + " (" + n + " effects, column needs 32 px right of the GUI)");
+					gx = p[0];
+					gy = p[1];
+					note = "effect " + idx + " of " + n + (HoverMath.effectCompact(ers.getGuiLeft(), ers.getXSize(), ers.width) ? " compact" : " wide (names, no tooltip)");
+				} else if (o.has("anchor")) {
+					Screen s = mc.screen;
+					if (s == null) throw new StepFailed("hover anchor: no screen open");
+					int left = 0, top = 0, iw = 0;
+					if (s instanceof AbstractContainerScreen<?> acs) {
+						left = acs.getGuiLeft();
+						top = acs.getGuiTop();
+						iw = acs.getXSize();
+					}
+					String an = o.get("anchor").getAsString();
+					if ((an.equals("gui") || an.equals("gui_right")) && !(s instanceof AbstractContainerScreen<?>)) throw new StepFailed("hover anchor " + an + ": no container screen");
+					double[] p = HoverMath.anchor(an, left, top, iw, s.width, s.height, o.has("x") ? o.get("x").getAsDouble() : 0, o.has("y") ? o.get("y").getAsDouble() : 0);
+					if (p == null) throw new StepFailed("hover anchor: unknown " + an + " (gui, gui_right, center, screen)");
+					gx = p[0];
+					gy = p[1];
 				} else {
 					gx = o.get("x").getAsDouble();
 					gy = o.get("y").getAsDouble();
@@ -509,7 +539,7 @@ final class Steps {
 				VirtualInput.mouseX = (gx + 0.5) * w.getScreenWidth() / w.getGuiScaledWidth();
 				VirtualInput.mouseY = (gy + 0.5) * w.getScreenHeight() / w.getGuiScaledHeight();
 				VirtualInput.mouseActive = true;
-				note = "gui " + (int) gx + "," + (int) gy;
+				note = (note == null || note.isEmpty() ? "" : note + ", ") + "gui " + (int) gx + "," + (int) gy;
 			}
 			return ticks >= 2;
 		}
