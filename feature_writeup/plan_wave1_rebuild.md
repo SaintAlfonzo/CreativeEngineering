@@ -227,3 +227,26 @@ Rulings (chat and AskUserQuestion, 2026-11-30):
 | CQ-RPS-12 | A dedicated server's diversity table reaches the client; Liquid Diet Log order | Prepared server and client pair (server jar carries a test table) |
 | CQ-RPS-15 | Food Dictionary Hardest and Easiest order the uneaten foods; Diet Log width | Standalone defaults |
 
+
+## 9. Release jars rebuilt (2026-12-01)
+
+Owner request (chat 2026-12-01): section 8 moved to [plan_wave1_update.md](plan_wave1_update.md); rebuild the jars,
+update the file changelogs, tag commands to the owner. Built from the clean commit `a45e4bc73` with checks on
+(`installToMods` ran `check_all --fast --changed`, no override) and installed. It carries every fix since the 2026-11-29
+set: Compat melting, snow layer, web and BlockRunner tier fixes (r1130pub), Common's Splash Milk namespace alias and
+plantable tooltip line, Raspberry Pie's `/solrp reset ... carrot`. These jars were not run through a scratch gate; the
+r1130pub and r1130w2 runs used builds of the same sources up to `ed36f14dd` (Raspberry Pie `aa7d35f00.dirty`).
+
+| Jar | Stamp | sha1 | Tag commit |
+|---|---|---|---|
+| `creativecommon-1.3.0.jar` | 1.3.0+a45e4bc73.2612010038 | `55e7883ec6750c1e67f3bec8416142f25da7314b` | `a45e4bc73` |
+| `creativecompat-1.0.0.jar` | 1.0.0+a45e4bc73.2612010038 | `587798a9bd9d46a278da51fcebae11f4d51bbcb4` | `a45e4bc73` |
+| `solRaspberryPie-1.0.0.jar` | 1.0.0+a45e4bc73.2612010038 | `64bfa65470239f113e3c818e3cfd95d57cca63c5` | `a45e4bc73` |
+
+Upload folder `deploy/wave1_upload/`: the three jars, SHA1SUMS.txt, the file changelogs and page texts as committed at
+`a45e4bc73`, the Raspberry Pie source zips (bundled libraries unchanged). The 2026-11-29 jars are kept in
+`deploy/wave1_upload/previous_2026-11-29/`. File changelogs updated: Common (plantable tooltip line, profiling events),
+Raspberry Pie (`reset` with `carrot`); Compat unchanged (first release, the later fixes are inside its summary lines).
+
+Owner steps: move and push the tags (commands in the hand-over), upload Common, Compat, Raspberry Pie, the Raspberry
+Pie GitHub release with the source zips, then the sha1s to the agent for release_ledger.csv.

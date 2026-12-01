@@ -31,6 +31,8 @@ Changes since 1.2.0. Creative jars that need Creative Common now require 1.3.0 o
 ### Settings and performance
 
 - Pack switch to block all recipe unlocks (off by default).
+- Items that plant something show a tooltip line naming their kind (seed, crop, sapling, fungi, water plant, vine, vertical crop).
+- Java Flight Recorder events also cover world generation, lighting, loading and client frames.
 - Items without a creative tab can be listed in a tab by id.
 - Changes saved to the pack's own config files apply while the game runs.
 - Blocks that can no longer change on a random tick stop asking for random ticks.
