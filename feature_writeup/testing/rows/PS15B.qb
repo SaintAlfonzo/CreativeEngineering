@@ -869,28 +869,45 @@ shell python3 -c "import json;d=json.load(open('kubejs/exported/perf/passthrough
 @draft perf suite row (suite P through tools/perf with PERF_JARS, JFR compare on minus off), not a qrun batch: run it from the perf suite, no /cdevtest readback replaces it
 ## CQ-PS15B-01
 @group client
-@commands WTHIT on: the SQ-PS15B-03 field (middle, corner), the -04 webs, a 3-layer and a 6-layer snow pile
-@pass `Neighbors: 4 of 4` / `2 of 4`, `Neighbors: 3 of 6` / `6 of 6` with `Fall Through: stopped`; 3 layers: `Walk Through: 0.83x (3 of 8 layers)` (2026-11-30 respread); 6 layers: the Run Speed line, no Walk Through
+@commands WTHIT on: the SQ-PS15B-03 field (an inner cell, the corner), the -04 web cube (a corner web from outside, the center from inside), a 3-layer and a 6-layer snow pile; every target from 2 to 3 blocks on a stone platform
+@pass field inner cell `Neighbors: 4 of 4`, corner `Neighbors: 2 of 4`; web cube corner `Neighbors: 3 of 6` (no `stopped`), center `Neighbors: 6 of 6` with `Fall Through: stopped`; 3 layers: `Walk Through: 0.83x (3 of 8 layers)` (2026-11-30 respread); 6 layers: the Run Speed line, no Walk Through
 @fails `PassThroughFormat`, `WthitRunSpeed.passThrough` layered branch
-@reviewed 2026-11-16
+@reviewed 2026-11-30
 # WTHIT text is drawn, not read back: shots for the judge, one per target
+# r1130w2 batch 10 (2026-11-30, owner review of r1130pub): the old aims were too far (middle hit an edge cell, 3 of 4),
+# the corner aim hit an inner cell, the web aim a corner web, and the snow had no floor. Geometry: 5x5 field x 0..4,
+# z 10..14 (inner cells x 1..3, z 11..13 have 4 of 4 sides; corners 2 of 4; edges 3 of 4); 3x3x3 web cube x 10..12,
+# y 101..103, z 10..12 (corner 3 of 6, edge 4, face center 5, center 6 of 6). `look from` is the eye (feet on the
+# platform top y 101: eye 102.62) and adds 0.5 to x and z; an eye inside a web targets that web
+do {"macro": "clean_shot"}
+> fill -4 101 5 26 105 16 minecraft:air
+> fill -4 100 5 26 100 16 minecraft:stone
 > fill 0 100 10 4 100 14 minecraft:farmland[moisture=7]
 > fill 0 101 10 4 101 14 minecraft:wheat[age=7]
 > fill 10 101 10 12 103 12 minecraft:cobweb
 > setblock 20 101 10 minecraft:snow[layers=3]
 > setblock 23 101 10 minecraft:snow[layers=6]
-do {"look": {"from": "2.5 103.5 7.5", "at": "2.5 101.5 12.5"}}
+do {"look": {"from": "2 102.62 9", "at": "2 101.5 12"}}
 do {"wait": "chunks"}
-shot wthit_field_middle
-do {"look": {"from": "-1.5 103.5 8.5", "at": "0.5 101.5 10.5"}}
+do {"wait": 20}
+shot wthit_field_inner
+do {"look": {"from": "-2 102.62 8", "at": "0 101.5 10"}}
+do {"wait": 20}
 shot wthit_field_corner
-do {"look": {"from": "11.5 104.5 7.5", "at": "11.5 102.5 11.5"}}
-shot wthit_web_cube
-do {"look": {"from": "20.5 103.5 8", "at": "20.5 101.2 10.5"}}
+do {"look": {"from": "8 102.62 8", "at": "10 101.5 10"}}
+do {"wait": 20}
+shot wthit_web_corner
+do {"look": {"from": "11 102.62 11", "at": "11 102.5 13"}}
+do {"wait": 20}
+shot wthit_web_center
+do {"look": {"from": "20 102.62 8", "at": "20 101.2 10"}}
+do {"wait": 20}
 shot wthit_snow_3
-do {"look": {"from": "23.5 103.5 8", "at": "23.5 101.5 10.5"}}
+do {"look": {"from": "23 102.62 8", "at": "23 101.5 10"}}
+do {"wait": 20}
 shot wthit_snow_6
-look middle `Neighbors: 4 of 4`, corner `2 of 4`; web cube `Neighbors: 6 of 6` with `Fall Through: stopped` (a 3-of-6 web cell: the cube face); snow 3: `Walk Through: 0.83x (3 of 8 layers)` (2026-11-30 respread); snow 6: the Run Speed line, no Walk Through
+look field inner `Neighbors: 4 of 4`, corner `2 of 4`; web corner `Neighbors: 3 of 6` without `stopped`, web center (camera inside the cube) `Neighbors: 6 of 6` with `Fall Through: stopped`; snow 3: `Walk Through: 0.83x (3 of 8 layers)`; snow 6: the Run Speed line, no Walk Through; each shot shows the crosshair on the named block close up
+do {"macro": "clean_shot_end"}
 ## CQ-PS15B-02
 @group client
 @commands Client toml `[surface.wthit] passThrough = false` saved with `sed -i`, then the client-side reload of `/cdevreload compat`
@@ -1253,7 +1270,9 @@ look no reload line between the touch and `ps15b27 touch done`; the grep printed
 @commands Client running (singleplayer): `sed -i` sets `[changelog] pauseButton = false` in `config/creativecommon-common.toml`; open the pause menu after 3 s; restore and reopen
 @pass the client log has one `[creativecommon] creativecommon-common.toml reloaded`; the pause menu has no changelog book button after the save and has it again after the restore
 @fails `OwnConfigWatcher` on the client (start at load complete), `ChangelogButtons` reading `pauseButton` live
-@reviewed 2026-11-17
+@reviewed 2026-11-30
+# clean shot prologue (owner rule 2026-11-30): no effects, day, clear weather, empty inventory; restored at the end
+do {"macro": "clean_shot"}
 shell cp config/creativecommon-common.toml .cqps15b04_common.toml
 key Escape
 sleep 1
@@ -1273,6 +1292,7 @@ shot restored
 key Escape
 expect \[creativecommon\] creativecommon-common.toml reloaded
 look shot before and restored: book button right of Back to Game; shot off: no book button
+do {"macro": "clean_shot_end"}
 
 @@section 5
 @@title CQ-PS15B-05, -06 Leaf pile inside faces and tall-pile texture, dust particles, 2026-11-19 ([plan_owner_notes_1119.md](../plan_owner_notes_1119.md) rulings 2 to 5)

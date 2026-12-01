@@ -334,6 +334,7 @@ shell grep -nE "skeletonsSink|sinkSpeed" config/creativecompat-common.toml
 
 ## CQ-CMP-14 | Corpse look: armor follows contents, wither skeleton in the Nether
 @group client
+@owner true
 @commands Survival client: die in the overworld wearing iron armor and holding a sword; open the corpse, take the helmet and the sword; close. Then summon the c13b corpse of SQ-CMP-13 in the Nether next to you with `ArmorInventory:[{Slot:3b,id:"minecraft:golden_helmet",Count:1b}]` in its `Death`
 @pass LOOK: within a second the corpse no longer wears the helmet or holds the sword, the rest of the armor stays; the Nether corpse is a normal-size skeleton with the dark wither skeleton texture, wearing the gold helmet
 @fails armor still shown: `followContents` off or the renderer still caches its dummy; wither corpse big: drawn with the wither skeleton renderer instead of the skeleton model
@@ -411,9 +412,11 @@ sleep 1
 > gamemode creative PerfEval
 look armor_before: the corpse wears the iron armor and holds the sword; armor_after: no helmet, no sword, chestplate, leggings and boots still on; wither_corpse: a normal-size skeleton with the dark wither skeleton texture wearing the gold helmet
 @reviewed 2026-11-22
+# owner 2026-11-30: hand check only, no shots
 
 ## CQ-CMP-15 | Cosmetic armor goes into the corpse and back
 @group client
+@owner true
 @commands Survival client: wear a cosmetic helmet (Cosmetic Armor Reworked slot) and a real chestplate, die; open the corpse; Transfer Items
 @pass the cosmetic helmet is not on the respawned player; the corpse holds it; after Transfer Items it is back in the cosmetic helmet slot, the chestplate in the armor slot; with Corpse Curios Compat, a curio worn at death returns to its curio slot the same way
 @fails the helmet stays on the player: `CosArmorKeepThroughDeath` still true (config not copied to the client or server folder); it lands in the inventory, not the cosmetic slot: Cosmetic Armor x Corpse Compat missing
@@ -483,6 +486,7 @@ sleep 1
 > gamemode creative PerfEval
 look the player line in the row log: botania:dodge_ring sits in the Curios ring handler (ForgeCaps curios:inventory, Identifier ring, slot 0), not in Inventory; the slot_item checks above already show the cosmetic helmet back in its slot and the chestplate in the armor slot
 @reviewed 2026-11-22
+# owner 2026-11-30: hand check only, no shots
 
 ## SQ-CMP-17 | Corpse sections: mixins apply, config keys, a corpse holding only section items is not empty
 @group A
@@ -504,11 +508,13 @@ look Stage: 0b and EmptiedAt: -1L
 
 ## CQ-CMP-18 | Corpse screen sections look-check (screenshot)
 @group client
+@owner true
 @commands Survival client with a few curios worn (a ring, a necklace, a belt, a back item) and a cosmetic helmet and boots (Cosmetic Armor Reworked); die; open the corpse; take a screenshot (F2) with nothing hovered and one with a curio hovered; for the two-column case summon or die with more than 12 curios (or set `curioCap` and use a Curios slot-heavy kit)
 @pass LOOK (screenshot to the owner before any polish): top row = 4 armor slots, 4 cosmetic slots (helmet leftmost, empty ones show the armor silhouettes), offhand at the right end; a Curios-style panel hugs the window's left edge with one slot per curio worn, in slot type order, a second column further left past 12; a hovered curio's tooltip names its slot type ("Curio: Ring"), a cosmetic piece says "Cosmetic armor"; no Additional Items button when every extra item is in a section
 @fails offhand still at x 98 with a gap at the end: the `<init>` TAIL hook did not run; slots drawn but empty: the client cap differs from the server's (synced section tag missing); curio slots without the panel: `curios:textures/gui/inventory.png` moved; an Additional Items button that opens empty pages: the button flag redirect in `Guis` did not apply
 @sources feature_writeup/plan_corpses.md
 @reviewed 2026-11-22
+# owner 2026-11-30: hand check only, no shots
 # drafted r1124gate (2026-11-24): single-player client (`qrun.py client`) or `qrun.py pair`; every command names
 # PerfEval (the capture client's player), none uses @s, so `>` runs as the player or on the server console alike.
 # Corpse menu indices (Corpse 1.0.17 + Compat): 0-3 armor helmet first, 4 offhand, 5-31 main, 32-40 hotbar,
@@ -607,11 +613,13 @@ look sections_idle: top row 4 armor, 4 cosmetic (gold helmet leftmost, gold boot
 
 ## CQ-CMP-19 | Corpse sections: take, shift-click and Transfer Items put each item back where it was
 @group client
+@owner true
 @commands Survival client, same kit as CQ-CMP-18 plus a stack of extra items that go to Additional Items (a modded drop, for example a backpack's spill); die; (a) open the corpse, shift-click one curio, drag another into the inventory, press a hotbar number over a cosmetic piece; (b) die again with the full kit, put a different ring in the first ring slot, then open the corpse and press Transfer Items
 @pass (a) each taken item stacks with a fresh copy of the same item (no hidden tags; F3+H shows no `creativecompat:curio` or `Cosmetic*` keys); the section slot empties; Additional Items holds only the extra items; (b) every curio returns to the exact slot type and index it was in at death, the ring whose slot is taken goes to another ring slot or the inventory; cosmetic pieces go back to their cosmetic slots; nothing keeps a section tag
 @fails a curio in the wrong index of its type: the transfer packet hook ran after Corpse Curios Compat; a taken item does not stack: the tag strip missed a path (shift-click is `m_7648_`, hotbar swap is `onTake`); section items also on the Additional Items pages: the filtered view did not replace the container's inventory; run alone in a fresh client the corpse opens Additional Items or logs `IndexOutOfBoundsException: Index 90` on content packets: the main-screen redirect in `CorpseGuisMixin` or the `setSlots` trim in `CorpseAdditionalContainerMixin` is missing (creative-compat-publish #20)
 @sources feature_writeup/plan_corpses.md
 @reviewed 2026-11-25
+# owner 2026-11-30: hand check only, no shots
 # drafted r1124gate (2026-11-24): single-player client (`qrun.py client`) or `qrun.py pair`; every command names
 # PerfEval (the capture client's player), none uses @s, so `>` runs as the player or on the server console alike.
 # Corpse menu indices (Corpse 1.0.17 + Compat): 0-3 armor helmet first, 4 offhand, 5-31 main, 32-40 hotbar,
@@ -723,11 +731,13 @@ look (a) the slot_item checks show the shift-clicked, dragged and hotbar-swapped
 
 ## CQ-CMP-20 | The corpse model wears its own cosmetic armor, not the player's current one
 @group client
+@owner true
 @commands Survival client: wear a gold cosmetic helmet over an iron helmet, die; respawn and put a different cosmetic helmet (leather) in the cosmetic slot; look at the corpse; then take the gold cosmetic helmet out of the corpse and look again
 @pass the corpse wears the gold helmet (its own cosmetic stack), not the leather one the player wears now; after it is taken (within a second) the corpse shows the iron helmet; the living player still shows the leather cosmetic helmet
 @fails the corpse shows the leather helmet: Cosmetic Armor Reworked's UUID swap still wins (the NORMAL `RenderPlayerEvent.Pre` listener did not run or ran first); the living player shows the corpse's helmet: the Post restore missed
 @sources feature_writeup/plan_corpses.md
 @reviewed 2026-11-22
+# owner 2026-11-30: hand check only, no shots
 # drafted r1124gate (2026-11-24): single-player client (`qrun.py client`) or `qrun.py pair`; every command names
 # PerfEval (the capture client's player), none uses @s, so `>` runs as the player or on the server console alike.
 # Corpse menu indices (Corpse 1.0.17 + Compat): 0-3 armor helmet first, 4 offhand, 5-31 main, 32-40 hotbar,
@@ -795,11 +805,13 @@ look corpse_gold: the corpse wears the gold helmet (its own cosmetic stack), not
 
 ## CQ-CMP-21 | Corpse player model wears the corpse's curios and an Elytra Slot elytra (look-check with CQ-CMP-18)
 @group client
+@owner true
 @commands Survival client, same kit as CQ-CMP-18 plus an elytra in the Elytra Slot back slot and one curio with its render toggled off (the eye button on its Curios slot); die; look at the corpse from the front and the back, take a screenshot (F2); then take the elytra and one visible curio out of the corpse and look again after a second; done together with the CQ-CMP-18 screenshot look-check
 @pass LOOK (screenshot to the owner with CQ-CMP-18): the corpse's player model shows the curios that draw on the player (belt, necklace, back items) and the elytra on its back over the chestplate, as the player looked before death; the render-toggled curio does not show; after the items are taken (within a second) they no longer show; the living player's own curios are unaffected
 @fails no curios on the model: the dummy player's curios handler was not filled (no `Curios` list in the synced section tag, or the `RenderPlayerEvent.Pre` listener did not reach `CorpseCuriosClient.fill`); the elytra missing while curios show: Elytra Slot's layer reads another source; the toggled curio shows: the `Hidden` flag was not recorded at death; taken items still show: the fill is not redone on a resync
 @sources feature_writeup/plan_corpses.md
 @reviewed 2026-11-28
+# owner 2026-11-30: hand check only, no shots
 # drafted r1124gate (2026-11-24): single-player client (`qrun.py client`) or `qrun.py pair`; every command names
 # PerfEval (the capture client's player), none uses @s, so `>` runs as the player or on the server console alike.
 # Corpse menu indices (Corpse 1.0.17 + Compat): 0-3 armor helmet first, 4 offhand, 5-31 main, 32-40 hotbar,
@@ -874,12 +886,14 @@ look (with the CQ-CMP-18 shots; owner review 2026-11-28: the old shots were 4 bl
 
 ## CQ-CMP-22 | Corpse skeleton wears its curios, an Elytra Slot elytra and its cosmetic armor (look-check with CQ-CMP-18)
 @group client
+@owner true
 @commands Survival client, the CQ-CMP-21 kit plus a cosmetic gold helmet over an iron helmet; die; set `[corpses] skeletonTime = 200` in `config/creativecompat-common.toml` before the death (or wait 7 days) so the corpse turns skeleton; look at it, screenshot (F2); take the gold cosmetic helmet and the elytra out, look again; repeat once in the Nether so the corpse turns wither skeleton
 @pass LOOK (screenshot to the owner with CQ-CMP-18): the skeleton wears the gold helmet (cosmetic over real), the visible curios and the elytra on its back; the render-toggled curio does not show; after taking, the iron helmet shows and the elytra is gone within a second; the wither skeleton shows the same; no warning `curio renderer for ... failed on a corpse skeleton` in `logs/latest.log` (if one is there, name the item: its renderer is player-only and is skipped)
 @fails nothing on the skeleton: `CorpseSkeletonLayer` not added (the AddLayers listener on the mod bus did not run) or the corpse pointer is not set while the skeleton draws; the real helmet shows: `withCosmetics` not applied; the wither skeleton bare while the plain one is dressed: the layer was not added to the wither look
 @absent creativecompat:corpse (an NBT compound key on the corpse entity, not a registry id)
 @sources feature_writeup/plan_corpses.md
 @reviewed 2026-11-22
+# owner 2026-11-30: hand check only, no shots
 # drafted r1124gate (2026-11-24): single-player client (`qrun.py client`) or `qrun.py pair`; every command names
 # PerfEval (the capture client's player), none uses @s, so `>` runs as the player or on the server console alike.
 # Corpse menu indices (Corpse 1.0.17 + Compat): 0-3 armor helmet first, 4 offhand, 5-31 main, 32-40 hotbar,
@@ -1053,6 +1067,7 @@ look 4 script lines; jar crop recipes = pack folder count, 2 tags
 
 ## CQ-CMP-26 | Corpse skeleton shows a Customizable Elytra elytra's dye and banner (look-check with CQ-CMP-18)
 @group client
+@owner true
 @commands Survival client; craft a Customizable Elytra elytra dyed one color with a banner on the other wing (split wings) and wear it in the Elytra Slot back slot; set `[corpses] skeletonTime = 200`; die; wait for the skeleton; screenshot (F2) from behind; then repeat with a plain vanilla elytra
 @pass LOOK (screenshot to the owner with CQ-CMP-18): the skeleton's wings show the dye color and the banner pattern as the player's did; the vanilla elytra shows the vanilla wings; no `CorpseSkeletonLayer custom elytra failed` line in `logs/latest.log`
 @fails vanilla wings for the customized elytra: `CorpseCustomElytra` not used (Customizable Elytra not detected, or the layer failed and fell back: read the log line)
@@ -1126,6 +1141,7 @@ sleep 1
 > gamemode creative PerfEval
 look (with the CQ-CMP-18 shots; owner review 2026-11-28: the skeleton shots now look from behind, 2 blocks out, since the wings are on its back) own_wings: the living player's wings, left red, right the banner; skeleton_custom: the skeleton's wings show the same dye and banner; skeleton_vanilla: plain vanilla elytra wings
 @reviewed 2026-11-28
+# owner 2026-11-30: hand check only, no shots
 
 @@section 5
 @@title SQ-CMP Compat and Common naming, 2026-11-23 ([creative_compat.md](../creative_compat.md) 3, TODO `creative-compat-publish #7`, `publish-readiness #6`; [plan_ready_now_1123.md](../plan_ready_now_1123.md) 4)
@@ -1203,9 +1219,11 @@ reject \[cdevtest\] .*done=0
 @commands Client on the SQ-CMP-27 config (`pagesOff = ["seasoning", "tipped_arrows"]`); open JEI on salt, an empty can, a potion bucket and a tipped arrow; then set `pagesOff = []` and `/reload`
 @pass with the list: no Seasoning or Tipped Arrows page (their recipes on Crafting / Mixing / Spout pages), Canning, Using Cans and Potion Buckets pages shown; with the empty list all six pages shown
 @fails a page shown while listed: its plugin still reads an old key, or the id is spelled differently from `CompatConfig.Jei.pageOn` callers (`FlavorJEI`, `CanPagesJEI`, `PotionPagesJEI`)
-@reviewed 2026-11-24
+@reviewed 2026-11-30
 # drafted r1124gate (2026-11-24): single-player client; the config is the client game dir's own Compat file (shared by
 # the integrated server); Common's own watcher reloads it, /reload restarts JEI. Hidden pages are judged from the shots
+# clean shot prologue (owner rule 2026-11-30): no effects, day, clear weather, empty inventory; restored at the end
+do {"macro": "clean_shot"}
 > fill -2 100 0 4 100 4 minecraft:stone
 > tp PerfEval 0.5 101 0.5 0 0
 shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml jei pagesOff '["seasoning", "tipped_arrows"]'
@@ -1234,14 +1252,17 @@ do {"screen": "jei_uses:vintagedelight:salt_dust"}
 shot salt_uses_on
 do {"screen": "close"}
 look salt_uses_off: no Seasoning page (salt's seasoning crafts on the Crafting / Mixing pages); tipped_arrow_off: no Tipped Arrows page (Crafting / Spout); canning and potion_buckets open; with the empty list the Seasoning and Tipped Arrows pages open too (a jei_category step that fails = page missing)
+do {"macro": "clean_shot_end"}
 
 ## CQ-CMP-31 | Powdered sugar block still shows its slowdown in the WTHIT speed line
 @group client
 @commands Client; stand inside a placed powdered sugar block (`creativedelight:powdered_sugar_block`) and look at it with WTHIT
 @pass the run speed line shows the 0.43x stuck multiplier (owner, 2026-11-25: 0.43x is correct) as before (StuckInBlock rule registered by Creative Delight)
 @fails no line: `StuckInBlock.register` not called, or the class name changed
-@reviewed 2026-11-25
+@reviewed 2026-11-30
 # drafted r1124gate (2026-11-24): single-player client or pair
+# clean shot prologue (owner rule 2026-11-30): no effects, day, clear weather, empty inventory; restored at the end
+do {"macro": "clean_shot"}
 > fill -2 100 0 4 100 4 minecraft:stone
 > fill -2 101 0 4 103 4 minecraft:air
 > setblock 0 101 2 creativedelight:powdered_sugar_block
@@ -1255,15 +1276,18 @@ sleep 2
 shot inside_block
 > setblock 0 101 2 minecraft:air
 look the WTHIT run speed line on the powdered sugar block shows the 0.43x stuck multiplier (owner, 2026-11-25) (look_at_block; inside_block if WTHIT shows it from inside)
+do {"macro": "clean_shot_end"}
 
 ## CQ-CMP-32 | A wine still lists its compound effect's parts under When Applied
 @group client
 @commands Client; hover a Vinery wine whose effect is a compound effect (see Creative Common `CompoundEffects`)
 @pass the effect's parts are listed under "When Applied:" as before (Creative Brewing registers `WineTooltipEffects` with `CompoundEffectTooltip.addEffectSource`)
 @fails no parts: the source was not registered on the client, or the Vinery `WineEffects` class moved
-@reviewed 2026-11-24
+@reviewed 2026-11-30
 # drafted r1124gate (2026-11-24): single-player client or pair. vinery:clark_wine carries vinery:double_jump
 # (WineEffects), a compound effect (CompoundEffects: Jump Boost part plus the mid-air jump text)
+# clean shot prologue (owner rule 2026-11-30): no effects, day, clear weather, empty inventory; restored at the end
+do {"macro": "clean_shot"}
 do {"tooltip_text": "vinery:clark_wine", "expect": "When Applied"}
 do {"tooltip_text": "vinery:clark_wine", "expect": "Jump Boost"}
 do {"tooltip": "vinery:clark_wine"}
@@ -1272,18 +1296,21 @@ do {"tooltip": "vinery:clark_wine", "shift": true}
 shot clark_wine_shift
 do {"screen": "close"}
 look the parts (Jump Boost and the mid-air jump line) listed under "When Applied:" as before
+do {"macro": "clean_shot_end"}
 
 ## CQ-CMP-33 | Ancient corpses keep their names; mixed jars and the Sample Syringe tab unchanged
 @group client
 @commands Client; look at an ancient corpse (`/locate` or SQ-LOOT-07's setup); put two cookie-family items in one Supplementaries jar; open the JEI world tab Sample Syringe
 @pass the corpse reads "Ancient Corpse" (or "Ancient Remains") in the kill reply and in the WTHIT tooltip name (shots); the two cookies share the jar (Creative Delight's `jar_family/` tags still count); the Sample Syringe tab shows the syringe as icon and catalyst
 @fails raw lang key on the corpse: Compat's lang lacks `entity.creativecompat.ancient_corpse`; WTHIT reads "Corpse": `CorpseNameMixin` (getName) not applied (creative-compat-publish #22); cookies refused: `JarMixing.addFamilyNamespace` not called; barrier icon: `WorldTab.addTool` not called
-@reviewed 2026-11-24
+@reviewed 2026-11-30
 @absent creativecompat:corpse (an NBT compound key on the corpse entity, not a registry id)
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseNameMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseState.java development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json#entity.creativecompat.ancient development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/JarMixing.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/world/WorldTab.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/world/WorldInteractionJEI.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CompatRegistrations.java kubejs/data/creativedelight/kubejs/creativedelight/jar_tags.js#cookie,jar_family development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java#WorldTab,JarMixing development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java#CompatRegistrations
 @owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java
 # drafted r1124gate (2026-11-24): single-player client (the cdevtest name is resolved by the integrated server's
 # language; on a dedicated server it is the raw key either way). Jar family: creativedelight:jar_family/cookies
+# clean shot prologue (owner rule 2026-11-30): no effects, day, clear weather, empty inventory; restored at the end
+do {"macro": "clean_shot"}
 > fill -2 100 0 6 100 6 minecraft:stone
 > fill -2 101 0 6 104 6 minecraft:air
 > gamemode creative PerfEval
@@ -1319,6 +1346,7 @@ do {"screen": "jei_uses:creativedelight:sample_syringe"}
 shot sample_syringe_tab
 do {"screen": "close"}
 look names "Ancient Corpse" / "Ancient Remains" (shots and the entities line); both cookies in one jar (be line); sample_syringe_tab: the world tab shows the syringe as its icon and catalyst, no barrier icon
+do {"macro": "clean_shot_end"}
 
 @@section 6
 @@title SQ-CMP Item Trash Can screen, 2026-11-23 ([creative_compat.md](../creative_compat.md) 1, TODO `storage-and-item-loss #17`; [plan_ready_now_1123.md](../plan_ready_now_1123.md) 8, R1)
@@ -1584,35 +1612,47 @@ look the jar lines print 0, 1, 0; the config lines print 0, 1
 
 ## CQ-CMP-41 | Nether fog: each biome its own color, through a Nether portal too
 @group client
-@commands Creative client, pack config; `/execute in minecraft:the_nether run tp @s 0 70 0`, then a warped forest (`/locate biome minecraft:warped_forest`, tp there); screenshot each; back in the Overworld, a 4x5 obsidian frame lit with Dark Fire; look through the portal from 6 blocks; screenshot
+@commands Creative client, pack config; `/execute in minecraft:the_nether run tp @s 0 70 0`, then a warped forest (`/locate biome minecraft:warped_forest`, tp there); screenshot each; back in the Overworld, a 4x5 obsidian frame lit with Dark Fire; look through the portal from 6 blocks (a stone platform at y 100: the capture world is a void world); screenshot
 @pass LOOK: the warped forest shows its own dark purple fog (vanilla 0x1A051A), the start place the fog of its own biome (Nether Wastes dark red 0x330808, or the biome there), not the removed one-color deep red (#3F0905) in both; the capture game's config has no `[nether_fog]` section; through the portal the Nether is clear for about 8 blocks past the portal plane and fully fogged by 32, in the far side biome's fog color
 @fails warped forest red: an old Compat jar with `NetherFogColour`; no fog through the portal: `[immersive_portals.fog.nether]` or `mixin/IPPortalFogMixin`; no portal: Dark Fire did not light the frame (`IPNetherPortalBridge`, SQ-PRT-02)
-@reviewed 2026-11-28
+@reviewed 2026-11-30
 # rewritten 2026-11-28 (creative-compat-publish #26, ruling N1): the fog switch is removed; the off view is the only view, and a portal view checks the portal fog distance that stays
 # capture client (run_captures.py serve, full pack), flat creative world
+# r1130w2 batch 10 (2026-11-30, owner review of r1130pub): the shots were two Loading terrain screens and a You Died
+# screen: the capture world is a void world with platforms near y 100, so the portal built at y -60 left the player
+# falling into the void once back in creative. Now every shot waits for the world after a teleport, the Nether part is
+# spectator (no damage) and the portal stands on a stone platform at y 100 with the player creative on it
+do {"macro": "clean_shot"}
 > gamemode spectator PerfEval
 > execute in minecraft:the_nether run tp PerfEval 0 70 0 0 0
-sleep 12
+do {"wait": "chunks"}
+do {"wait": 100}
 shot fog_start
 > execute in minecraft:the_nether run locate biome minecraft:warped_forest
 waitlog The nearest minecraft:warped_forest 300
 capture WF The nearest minecraft:warped_forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > execute in minecraft:the_nether run tp PerfEval {WF1} 70 {WF3} 0 0
-sleep 15
+do {"wait": "chunks"}
+do {"wait": 100}
 shot fog_warped
 shell grep -c '^\[nether_fog\]' config/creativecompat-common.toml; true
-> execute in minecraft:overworld run fill -3 -60 0 2 -55 0 minecraft:air
-> execute in minecraft:overworld run fill -2 -60 0 1 -56 0 minecraft:obsidian
-> execute in minecraft:overworld run fill -1 -59 0 0 -57 0 minecraft:air
-> execute in minecraft:overworld run setblock -1 -59 0 creativemagic:dark_fire
-> execute in minecraft:overworld run tp PerfEval 0 -58 -6 0 0
+> execute in minecraft:overworld run tp PerfEval 0 101 -6 0 0
 do {"wait": "chunks"}
-sleep 20
-do {"look": {"from": "0 -57.5 -6", "at": "0 -58 0"}}
-do {"wait": 10}
-shot portal_view
+do {"wait": 40}
 > gamemode creative PerfEval
-look fog_start and fog_warped: each its own biome's fog color, the warped forest dark purple; the shell line prints 0; portal_view: the Nether through the portal clear near the portal and fading to full fog within about 32 blocks, in the far biome's color (no hard cut, no deep red)
+> fill -4 101 -8 4 106 2 minecraft:air
+> fill -4 100 -8 4 100 2 minecraft:stone
+> fill -2 101 0 1 105 0 minecraft:obsidian
+> fill -1 102 0 0 104 0 minecraft:air
+> setblock -1 102 0 creativemagic:dark_fire
+> tp PerfEval 0 101 -6 0 0
+do {"wait": "chunks"}
+do {"wait": 200}
+do {"look": {"from": "0 102.62 -6", "at": "0 103 0"}}
+do {"wait": 20}
+shot portal_view
+look fog_start and fog_warped: each its own biome's fog color, the warped forest dark purple, no Loading terrain screen; the shell line prints 0; portal_view: the player alive on the platform, the Nether through the portal clear near the portal and fading to full fog within about 32 blocks, in the far biome's color (no hard cut, no deep red)
+do {"macro": "clean_shot_end"}
 
 ## CQ-CMP-42 | Corpse Additional Items opens without IllegalClassLoadError
 @group client

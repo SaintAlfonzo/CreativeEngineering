@@ -82,13 +82,15 @@ look the first reload line lands about 1 s after the edit (log timestamps agains
 @commands Full pack client: hover a salt item, an ice block and a snow block in the inventory
 @pass the saltable tooltip line shows on the blocks salt melts; Salt (the salt dust) and Salt Melt show a gray "Usable on ice and snow" line; no tooltip line on blocks it does not melt; The Salt's merged salt (`salt:salt`) shows the removed-item line (it merges into the salt dust, item_merges.md 2.9)
 @fails saltable tag, item tag `creativecompat:melting/salt_items` (`melting_tags.js`, key `i.t_melt_salt_items` in Common's item_dict.js), tooltip handler (`SaltableTooltip` in Creative Compat's `melting/`), Compat lang keys `creativecompat.tooltip.saltable`, `creativecompat.tooltip.salt_use`
-@reviewed 2026-11-24
+@reviewed 2026-11-30
 @jars creativecompat creativecommon
 @sources development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/SaltableTooltip.java
 @code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/SaltableTooltip.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/MeltTags.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js#t_melt_salt_items development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/block_dict.js#t_melt_saltable development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json#creativecompat.tooltip.salt
 # 2026-11-25 (creative-common-publish #22, #23): salt items get the "Usable on ice and snow" line; the standard salt is `vintagedelight:salt_dust`, `salt:salt` is the merged duplicate (removed-item line expected)
 # retargeted 2026-11-24 (r1124gate ruling): melting and the Saltable tooltip moved to Creative Compat in the wave 2 carve, so the row tests the Compat jar, not the Common 1.3.0 gate
 # steps written r1124gate 2026-11-24 (runner-4): single-player full-pack capture client (`run_captures.py serve`, the run's usual unlisted-jar --drop set), flat creative world
+# clean shot prologue (owner rule 2026-11-30): no effects, day, clear weather, empty inventory; restored at the end
+do {"macro": "clean_shot"}
 do {"tooltip_text": "minecraft:ice", "expect": ": Saltable$"}
 do {"tooltip_text": "minecraft:packed_ice", "expect": ": Saltable$"}
 do {"tooltip_text": "minecraft:snow", "expect": ": Saltable$"}
@@ -108,12 +110,13 @@ do {"tooltip": "salt:salt_melt"}
 shot salt_melt_tooltip
 do {"screen": "close"}
 look ice_tooltip: the gray "Saltable" line under the name; salt_tooltip and salt_melt_tooltip: a gray "Usable on ice and snow" line under the name, no removed-item line on the salt dust
+do {"macro": "clean_shot_end"}
 ## CQ-CC13-03 | level-capped effect tooltip: a capped effect shows level I everywhere
 @group client
-@commands Full pack client: apply a capped effect at level III (`/effect give @s <capped effect> 60 2`), look at the HUD, the inventory effect list, a potion item or wine tooltip and the JEI page
-@pass the effect shows level I (no level numeral) in every place; an uncapped effect keeps its level
+@commands Full pack client: apply a capped effect at level III (`/effect give @s <capped effect> 60 2`), look at the inventory effect list, a potion item or wine tooltip and the JEI page (the HUD draws icons only, never a level numeral: not a check)
+@pass the effect shows level I (no level numeral) in every place that draws a level (inventory effect list, potion tooltip); an uncapped effect keeps its level
 @fails `[effects] levelCaps` (getAmplifier, tooltip mixins); one display path not capped
-@reviewed 2026-11-24
+@reviewed 2026-11-30
 # steps written r1124gate 2026-11-24 (runner-4): single-player full-pack capture client (`run_captures.py serve`, the run's usual unlisted-jar --drop set), flat creative world
 > effect clear @s
 > effect give @s minecraft:nausea 60 2
@@ -131,18 +134,21 @@ do {"screen": "close"}
 do {"tooltip": "minecraft:potion", "nbt": "{CustomPotionEffects:[{Id:9b,Amplifier:2b,Duration:1200}]}"}
 shot potion_tooltip
 do {"screen": "close"}
-look hud and inventory_effects: Nausea without a level numeral, Speed shows III; potion_tooltip: "Nausea (1:00)" with no numeral; wine and JEI page not captured here (a JEED effect page has no driver screen; owner playtest)
+# r1130pub owner review (2026-11-30): the HUD never shows effect numerals, so the hud shot is context only
+look hud: context only (icons, no numerals anywhere); inventory_effects: Nausea without a level numeral, Speed shows III; potion_tooltip: "Nausea (1:00)" with no numeral; wine and JEI page not captured here (a JEED effect page has no driver screen; owner playtest)
 ## CQ-CC13-04 | wooden composters look right in the world (side texture palette)
 @group client
 @commands Full pack client: place the 12 wood composters empty, filling and ready in daylight next to their planks (also covered by CQ-CM-42)
 @pass the compost gaps take each plank's darkest shades; no missing texture; owner approves, then the `sources.csv` composter rows go from `confirm` to `ok`
 @fails the palette choice (rerun the swap with another palette; ask the owner which), model paths (Creative Delight `assets/creativedelight/models/block/`)
-@reviewed 2026-11-24
+@reviewed 2026-11-30
 @jars creativedelight
 @sources development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/composter/WoodComposterBlock.java
 # retargeted 2026-11-24 (r1124gate ruling): the wood composters are Creative Delight's since the wave 2 carve, so the row tests the Delight jar, not the Common 1.3.0 gate
 @absent creativedelight:spruce_composter creativedelight:birch_composter creativedelight:dark_oak_composter creativedelight:jungle_composter creativedelight:acacia_composter creativedelight:mangrove_composter creativedelight:twisted_composter creativedelight:ancient_composter creativedelight:blossom_composter creativedelight:azalea_composter creativedelight:crimson_composter creativedelight:warped_composter (registered by Creative Delight since the wave 2 carve, 2026-11-24, after the last /dumpall; were creativecommon:<wood>_composter)
 # steps written r1124gate 2026-11-24 (runner-4): single-player full-pack capture client (`run_captures.py serve`, the run's usual unlisted-jar --drop set), flat creative world
+# clean shot prologue (owner rule 2026-11-30): no effects, day, clear weather, empty inventory; restored at the end
+do {"macro": "clean_shot"}
 > fill -2 -60 1 26 -56 12 minecraft:air
 > setblock 0 -60 3 minecraft:spruce_planks
 > setblock 0 -60 5 creativedelight:spruce_composter[level=0]
@@ -205,17 +211,20 @@ do {"wait": 10}
 shot from_behind
 reject Unknown block type|Invalid block state|Incorrect argument
 look owner: per wood (planks row in front: spruce, birch, dark oak, jungle, acacia, mangrove, twisted, ancient, blossom, azalea, crimson, warped) the empty, filling (level 4) and ready (level 8) composters; the compost gaps take each plank's darkest shades, no missing texture; on approval the `sources.csv` composter rows go from `confirm` to `ok`
+do {"macro": "clean_shot_end"}
 ## CQ-CC13-05 | potion names in the jar: Creative Common alone names its 12 vanilla-effect potions
 @group client
 @commands Client with `cc_only alone` (no pack folder lang): hover a potion of each of the 12 vanilla-effect potions Creative Common registers (`creativecommon:<name>`), and a splash, lingering and tipped arrow form with a long or strong variant
 @pass every name reads "Potion of <effect>" ("Splash Potion of", "Lingering Potion of", "Arrow of"), Wither's "Decay" and Saturation's "Satiated"; no raw `item.minecraft.potion.effect.` key; Magic Resistance as before
 @fails the 120 names (12 potions, base / long / strong, 4 item forms) not in `assets/creativecommon/lang/en_us.json` of the jar (`creative-common-publish #24`; moved there from the pack's `kubejs/assets/kubejs/lang/en_us.json`); a potion missing: `kubejs_startup/creativecommon/effects/potions.js` did not register it
-@reviewed 2026-11-28
+@reviewed 2026-11-30
 @jars creativecommon
 @sources development/creativeCommon/src/main/resources/assets/creativecommon/lang/en_us.json
 @modset cc_only alone
 @code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects/potions.js development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect/CommonPotions.java development/creativeCommon/src/main/resources/assets/creativecommon/lang/en_us.json#potion.effect.,tipped_arrow.effect.
 # written 2026-11-28 (creative-common-publish #24): single-player capture client on the cc_only alone set, flat creative world
+# clean shot prologue (owner rule 2026-11-30): no effects, day, clear weather, empty inventory; restored at the end
+do {"macro": "clean_shot"}
 do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:resistance\"}", "expect": "Potion of Resistance", "reject": "item\\.minecraft\\."}
 do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:health_boost\"}", "expect": "Potion of Health Boost", "reject": "item\\.minecraft\\."}
 do {"tooltip_text": "minecraft:potion", "nbt": "{Potion:\"creativecommon:absorption\"}", "expect": "Potion of Absorption", "reject": "item\\.minecraft\\."}
@@ -236,6 +245,7 @@ do {"tooltip": "minecraft:potion", "nbt": "{Potion:\"creativecommon:health_boost
 shot potion_name
 do {"screen": "close"}
 look potion_name: "Potion of Health Boost" as the item name, not a raw key
+do {"macro": "clean_shot_end"}
 
 @@section 2
 @@title SQ-CC13 publish fixes on the 1.3.0 jar, 2026-11-22 ([publish_readiness.md](../publish_readiness.md) PR-CC-01, -02, -04, -05, -08, -10, ruling P7; TODO `creative-common-publish #10` to `#15`, `food-tuning #47`)

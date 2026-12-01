@@ -67,7 +67,9 @@ look the shell count is 1 before and after the reload (cached); patterns still d
 @commands Open a chest (slot shows), close; `/gamemode spectator`; open the inventory or a chest
 @pass no trash slot drawn in spectator; back to survival, chest shows the slot again
 @fails `creativecompat$spectatorClears` redirect
-@reviewed 2026-11-16
+@reviewed 2026-11-30
+# clean shot prologue (owner rule 2026-11-30): no effects, day, clear weather, empty inventory; restored at the end
+do {"macro": "clean_shot"}
 > setblock 0 101 0 minecraft:chest
 # r1123cx (2026-11-23): look adds 0.5 to x and z (block coordinates), so the old "0.5 ... -1.5" stood on the chest edge and missed it
 do {"look": {"from": "0 102.6 -2", "at": "0 101 0"}}
@@ -85,3 +87,4 @@ do {"wait": "screen:ContainerScreen"}
 shot chest_back
 do {"screen": "close"}
 look first and last shots show the trash slot; the spectator shot shows none
+do {"macro": "clean_shot_end"}
