@@ -75,3 +75,18 @@ kitchen.md, perf.md profiling sections, raspberry_pie.md the same commit as the 
   disk about 75 MB per step, `qclean.py --old --apply` when below 15 GB free; client rows and the held `/dumpall` rows
   (SQ-CDJ-09, SQ-MDP-05, SQ-CDFW-02, SQ-DCM-02) at the end; then tiers 3 (`qrun.py plan --never`) and 4.
 - Not yet done for tier 1: write-back (queue Run log entry, writeup test lists), because tier 2 is still running.
+
+### 1.5 Run notes (runner-2)
+
+- 02:03 runner-2 took over the runner role from runner-1 (handed back at its context limit); RUNNER.md `Runner` line
+  updated. r1130w2 driving step 59; disk 29 GB free; MemAvailable 6 GB, load5 2.8.
+- 02:05 `perf/runs/r1130w2/rerun.txt` cleared (SQ-KT-24 already rerun PASS in r1201t1). Steps 1 to 58 judged; next to judge s59_res onward.
+- judge r2-1 (s58_res MCL-03/-05, s59_res to s61_res):
+  - s58_res: SQ-MCL-03 PASS (578 chunks level 1 apart; 306 level 0 together). SQ-MCL-05 BATCH-FAULT: group A world is flat (every monster and qm at Y -60, no caves), the Y band cannot be tested; needs a cave world (`@group` change, not simple), not fixed.
+  - s59_res: SQ-MG-17 PASS. SQ-MG-20 FAIL -> BATCH-FAULT (regex only; item tags of spawn egg and head are empty, banner pattern registered, JEI half stays an owner look).
+  - BF-FIX SQ-MG-20: head tagsof line carries block_tags=blockrunner:surface/decorative, regex demanded block_tags=- -> block_tags=\S+ (item_tags=- kept); queued (rerun.txt)
+  - s60_res: SQ-PERFCFG-01 PASS (Done 9.8 s, ModernFix 5.18.1 config loaded, mixin WARNs only). SQ-PERFCFG-02 PASS (idle 4.826 ms <= 5.5; DH 1/256/256 kept).
+  - s61_res: SQ-PF16-01 PASS. SQ-PF16-02 INCONCLUSIVE (no mob reached the summoned arrow; known r1031 limit, real check is client CQ-PF16-02). SQ-PF16-03 BATCH-FAULT: no bee found in any of 6 Pos reads (0 `entity data` lines), cause not proven (bee gone or outside distance=..8); not simple, needs a probe (bee count / Pos without distance) in a later rewrite.
+- judge r2-2 (s62_res POT): PASS 4 (SQ-POT-01, -02, -03, -05), FAIL 2, no new rerun, LOOK 0 left except -04v's own look (row FAIL).
+  - SQ-POT-01 PASS (shell exit 0; 127 full pots, 11 quark: prefix); SQ-POT-02 PASS (PP-01/02 PASS, PP-SUM 557 live plants, vanilla/framed/hanging 124 each); SQ-POT-05 PASS (planter column clean; silt mismatches are Botania floating flowers + chorus_flower predictor artifacts).
+  - SQ-POT-04 FAIL, SQ-POT-04v FAIL (known, TODO `blocks/framed-and-decor #6`): PP-04 drops `[]` on all 8 pot holders incl. vanilla flower_pot (third run: r1124fx, r1126q, now); -04v `cdevtest break` no reply in 30 s, empty row log. r1126q ruled it environment (plan_scratch_fixes_r1126q I19) but the cause was never proven and it recurs, so kept FAIL (product until proven otherwise). Not a simple batch fault (row steps already carry the r1120fix large_pot allowance). Evidence logged on the TODO row.
