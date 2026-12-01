@@ -57,3 +57,5 @@ items on wool, sand and slime lie on top (first half of CQ-SINK-03), 6 and 7 sno
 ## 4. History
 
 - 2026-12-01: plan written (U1); section 2 moved from plan_wave1_rebuild.md section 8.
+- 2026-12-01: wave 1 published (owner). The update needs new version numbers in the three `gradle.properties` before
+  its first release build; 1.3.0 and 1.0.0 are now published versions.

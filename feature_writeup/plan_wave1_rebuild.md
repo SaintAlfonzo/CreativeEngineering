@@ -10,22 +10,16 @@ more. Inputs: [page audit](project_pages/page_audit_2026-11-26.md), scratch run 
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=15771801b87a -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 13 open TODO rows (Planned 2, In Progress 1, Testing 10), 1 Complete.
+<!-- generated:status_index begin open_work sha1=e3d602872149 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 1, Testing 6), 7 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `creative-common-publish #9` | Planned |  | P8 release: tag creativecommon-1.3.0, upload Common first, then the dependents |
 | `generators-and-tests #30` | Planned | CQ-MELT-02 CQ-CMP-21 CQ-CMP-26 CQ-RPS-14 CQ-RPS-15 | Row fixes from the owner screenshot review: CQ-MELT-02 capture shows no tooltip; CQ-CMP-21 belt and elytra not judgeable; CQ-RPS-15 food dict shots inconclusive |
-| `publish-readiness #4` | In Progress |  | Release ledger (version, tag, sha1, date, site); Common 1.2.0 recorded as published |
 | `creative-common-publish #24` | Testing | CQ-CC13-05 | Potion names missing from the Common jar |
-| `creative-common-publish #25` | Testing |  | Project page corrections from the 2026-11-26 audit |
 | `creative-compat-publish #26` | Testing | CQ-CMP-41 SQ-CMP-40 | Remove the one-color Nether fog from Creative Compat: [nether_fog] setting, NetherFogColour, pack config line and project page line; every Nether biome keeps its own fog color, through portals too |
 | `creative-compat-publish #27` | Testing | SQ-CMP-43 SQ-CMP-44 SQ-CMP-45 | Standalone features that depend on pack scripts |
-| `creative-compat-publish #28` | Testing |  | Project page corrections from the 2026-11-26 audit |
 | `creative-compat-publish #29` | Testing | S | Salt sources that do not random tick (The Salt's Salt Dust Block, the Hearth and Harvest salt licks) never melted packed ice beside them, and the Salt Dust Block never dissolved in water: added to [melting] extraRandomTickBlocks |
-| `publish-readiness #9` | Testing | CQ-CMP-21 CQ-CMP-26 CQ-RPS-15 | Wave 1 rebuild: release jars from a clean commit and the targeted gate on them (plan sections 3 and 4) |
-| `raspberry-pie-publish #36` | Testing |  | Project page corrections and Carrot hearts decision from the 2026-11-26 audit |
 | `raspberry-pie-publish #37` | Testing | CQ-RPS-14 | Drop confirm panel counts the lowered Adjustment entry and shows its icon, marked as lowered (it said 0 foods age out) |
 | `raspberry-pie-publish #38` | Testing | SQ-RPS-16 | Raspberry Pie jar turns Carrot Edition hearts and milestones off by default |
 <!-- generated:status_index end open_work -->
@@ -250,3 +244,9 @@ Raspberry Pie (`reset` with `carrot`); Compat unchanged (first release, the late
 
 Owner steps: move and push the tags (commands in the hand-over), upload Common, Compat, Raspberry Pie, the Raspberry
 Pie GitHub release with the source zips, then the sha1s to the agent for release_ledger.csv.
+
+## 10. Published (2026-12-01)
+
+Owner (chat 2026-12-01): all three published. P8 done: tags on `a45e4bc73` (on `origin`), ledger rows written with the
+section 9 sha1s. Open from this release: the in-game checks and error notes, in
+[plan_wave1_update.md](plan_wave1_update.md) (`publish-readiness #10`).

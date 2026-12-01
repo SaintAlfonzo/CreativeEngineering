@@ -7,6 +7,10 @@ after the owner rules on section 2.
 
 ## 0. At a glance
 
+Creative Common 1.3.0, Creative Compat 1.0.0 and Raspberry Pie 1.0.0 were published on 2026-12-01
+([release_ledger.csv](release_ledger.csv)). The table below is the 2026-11-22 audit as written; Creative Delight is
+still deferred (`publish-readiness #7`).
+
 | Mod | Version | Verdict | Blockers | High | What decides it |
 |---|---|---|---|---|---|
 | Creative Common | 1.3.0 | Not ready | 1 | 5 | Pack lists and pack defaults ship in the library; the project page understates what the jar does by default |

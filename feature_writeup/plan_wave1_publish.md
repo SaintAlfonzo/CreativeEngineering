@@ -142,3 +142,5 @@ path, push to `agent_staging`.
   not rerun after its fix, and cosmetic or old-save rows); Raspberry Pie 1.0.0 file changelog written, Compat's gains the End fire line, Common's checked
   against the 1.2.0 tag (unchanged). Release steps in section 3; tags are the owner's.
 - 2026-11-28: W-P8 replaced by [plan_wave1_rebuild.md](plan_wave1_rebuild.md) (owner, 2026-11-28): new rulings, rebuilt jars and a targeted gate; section 3 points there.
+- 2026-12-01: published (owner): Common 1.3.0, Compat 1.0.0, Raspberry Pie 1.0.0 on `a45e4bc73`
+  ([plan_wave1_rebuild.md](plan_wave1_rebuild.md) section 10).
