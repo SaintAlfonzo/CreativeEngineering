@@ -44,3 +44,20 @@ kitchen.md, perf.md profiling sections, raspberry_pie.md the same commit as the 
   (`forge:mulch/waste`), SQ-UPG-01 (merged `@absent`); `@absent` added on SQ-SPF-41, -83, SQ-CDFL-01, SQ-SPF-70,
   SQ-SPFX-07, SQ-NSM-08, SQ-ENGM-02, SQ-SPFX-03, SQ-STN-06, SQ-CM-06, SQ-CBO-35. Tool gaps (not changed): qlint
   ignores `dim=`; `zpth`/`zqb`/`randomtick` numbers read as coordinates.
+- 01:53 r1201t1 done (5 steps). SQ-KT-24 PASS (checks); SQ-KT-25 PASS (kttest 34/0, kctest 9/0 on the forceloaded
+  oven area); SQ-MCL-02 PASS (289 chunks, level 0, 70 hostiles in 128 blocks after 90 s of night); SQ-CDFL-05 PASS (no
+  dict_tag_check line, 0 duplicate-key lines); SQ-RPI-98 PASS (foodList [bread, apple] -> [] and unlockOrder -> []
+  after `/solrp reset carrot`); SQ-VP-06 (rerun) BATCH-FAULT.
+- BF-FIX SQ-VP-06 (rerun): the `be` NBT escapes the quotes (`Fluid:\"vintagedelight:pepper_jam\"}`), the expect took
+  one character each side -> `.{1,2}`; rerun r1201t1r 01:56 PASS (jars kept both jams, glass bottles stayed empty,
+  empty mason jars came back filled: the documented mason-jar-only behavior).
+- 01:57 to 01:59 Client block (`perf/runs/r1201t1/cli/cli_t1.sh`: full-pack capture client, mods/ release jars,
+  Devtools build jar, Distant Horizons dropped): CQ-SINK-02, -03, CQ-PS15B-01 every check passed, LOOK (owner shots in
+  `test_captures/judgement/qrun_sink/`, `qrun_ps15b/`, 01:59 files). Runner glance: SINK-03 now frames the three
+  stacks on wool, sand and slime (the batch 10 fix works). PS15B-01 `wthit_snow_3`: the crosshair is on stone, no snow
+  layer under it (player 20.5 101 8.5, pitch 24.7; the snow block in view is off to the left): likely a second aim
+  fault (or the 3-layer snow melted under Melting in a Plains spring day); not fixed in-run (second fault on the row),
+  owner to look; the other PS15B-01 shots not reviewed by the runner.
+- 01:58 Main resource alert: the capture client used 9.4 GB RSS, MemAvailable 2.3 GB. The client Xmx comes from the
+  owner's launcher args (`eval_client.py` copies `-Xmx` from `launch_client.logged_args()`); lowering it is a tool
+  change for the owner or main, not done in-run.
