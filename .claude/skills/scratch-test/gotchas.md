@@ -626,6 +626,13 @@ defaultconfigs, no-player gaps, KubeJS renames) are in
 - `@phase worldgen` rows with `@group A` or `C` get a superflat world from the driver, so `locate` of a structure or biome answers "Could not find" in milliseconds (SQ-PST-12, SQ-TER-01b, SQ-META31-04b in r1129cmr). Such rows need `@group B` (or a fresh normal world) or a `/place` rewrite.
 ## Clients
 
+- Clean shots (owner rule 2026-11-30, r1130pub review: pigs afloat under Nausea at night, a full hotbar in frame): every
+  client row that takes shots starts with `do {"macro": "clean_shot"}` (effect clear, `doDaylightCycle false`, `time set
+  day`, `doWeatherCycle false`, `weather clear`, `clear @s`; capture_specs/_macros.json, inlined by `qrun.py client`)
+  and ends with `do {"macro": "clean_shot_end"}` (both cycles back on). Not on rows that test effects, time or weather,
+  or inventory contents (CQ-CC13-03, CQ-RPS, CQ-RPI-94, the trash-can rows CQ-CMP-36/-37, Corpse rows); those set their
+  own state. The capture world is a void world with platforms near y 100: build a stone platform under anything a
+  shot needs to stand on, and never leave a creative player above the void (CQ-CMP-41 died there, r1130pub).
 - Rows that need a client AND a dedicated server up together are run by the agent (owner ruling 2026-11-16; the
   r1108cge2 note that they go to the owner is void): boot the run's own server, then the client with
   `eval_client.py launch ... ownsrv=PID` (r1115 phase 10), or `qrun.py pair` (qpair.py). Both JVMs are the run's own;

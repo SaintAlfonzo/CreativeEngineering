@@ -321,6 +321,27 @@ class Client:
 		self._x("mousemove", "--window", self.w, x, y, "click", "1")
 
 
+CAPTURE_MACROS = os.path.join(INST, "feature_writeup/testing/capture_specs/_macros.json")
+
+
+def expand_do_macros(steps, depth=0):
+	"""`do {"macro": NAME}` inlines the step list NAME of capture_specs/_macros.json (as run_captures.py specs do), so
+	client rows share one prologue (`clean_shot`, owner rule 2026-11-30). An unknown name raises ValueError."""
+	out = []
+	mac = None
+	for s in steps:
+		if isinstance(s, dict) and "macro" in s:
+			if mac is None:
+				with open(CAPTURE_MACROS) as f:
+					mac = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+			if depth > 5 or s["macro"] not in mac:
+				raise ValueError(f"macro {s['macro']!r} unknown in {os.path.relpath(CAPTURE_MACROS, INST)} or nested too deep")
+			out += expand_do_macros(mac[s["macro"]], depth + 1)
+		else:
+			out.append(s)
+	return out
+
+
 class DriverClient:
 	"""Client transport over the capture driver's file channel (TX-02). Each directive is one request; the call
     returns when the driver has run it, so no pace sleeps are needed."""
@@ -352,7 +373,7 @@ class DriverClient:
 
 	def do(self, arg):
 		steps = json.loads(arg)
-		steps = steps if isinstance(steps, list) else [steps]
+		steps = expand_do_macros(steps if isinstance(steps, list) else [steps])
 		walk = sum(int(s.get("walk", 0)) + int(s.get("after", 0)) for s in steps if isinstance(s, dict))
 		r = self.run(steps, timeout=300.0 + walk / 20.0)
 		return r.get("error", "") if r.get("status") != "ok" else ""
@@ -626,7 +647,10 @@ def run_row(t, row, res, checks=None):
 				chk("do", arg, False, "do needs the capture driver (qrun client on run_captures.py serve)")
 			else:
 				t.row = row["id"]
-				err = t.do(sub(arg))
+				try:
+					err = t.do(sub(arg))
+				except ValueError as e:  # an unknown macro name
+					err = str(e)
 				chk("do", arg, not err, err or "ok")
 	time.sleep(float(os.environ.get("QRUN_SETTLE", "2")))   # log flush before the checks; the offline tests use less
 	watch_check(t)

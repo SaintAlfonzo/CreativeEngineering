@@ -70,6 +70,11 @@ One JSON file per queue group in `feature_writeup/testing/capture_specs/` (`CQ-N
 to the queue that names them. Specs are test data, so they live with the tests. Shared step lists live in
 `capture_specs/_macros.json`.
 
+Clean shots (owner rule 2026-11-30): a client row that takes shots and does not test effects, the day/weather
+cycle or inventory contents starts with the `clean_shot` macro (effect clear, daylight cycle off, time set day, weather
+cycle off, weather clear, clear inventory) and ends with `clean_shot_end` (both cycles back on); `qrun.py client` rows
+write it as `do {"macro": "clean_shot"}` (inlined from `_macros.json`). Rule and exclusions: scratch-test gotchas.md, Clients.
+
 ```json
 {
   "group": "CQ-NEW",
