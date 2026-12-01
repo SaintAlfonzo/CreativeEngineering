@@ -1,0 +1,248 @@
+
+#Flesh mobs (the 12 kept Flesh That Hates mobs, tag #creativeflesh:flesh_mobs): the flesh mob type.
+[flesh_mobs]
+	#Fire, burning, lava and other fire damage to a flesh mob is multiplied by this.
+	#Range: 0.0 ~ 100.0
+	fireMultiplier = 3.0
+	#Extra damage per Smite level against flesh mobs (vanilla undead: 2.5).
+	#Range: 0.0 ~ 100.0
+	smiteBonusPerLevel = 2.5
+	#Flesh mobs flee fire and lava nearby (goal at priority 0). A restart or a
+	#reloaded mob applies a change.
+	hazardAvoidance = true
+	#A fire or lava block within this many blocks makes a flesh mob flee.
+	#Range: 1 ~ 8
+	hazardScanRadius = 4
+	#The flee target has no fire or lava within this many blocks.
+	#Range: 0 ~ 8
+	hazardSafeRadius = 2
+	#How far a flesh mob looks for a safe spot.
+	#Range: 2 ~ 16
+	hazardFleeDistance = 8
+	#Speed modifier while fleeing a hazard.
+	#Range: 0.1 ~ 4.0
+	hazardFleeSpeed = 1.2
+	#Path malus of blocks that burn (fire, campfires, magma). Vanilla: 16 for mobs
+	#that are not fire immune. Applied when the mob joins the level.
+	#Range: -1.0 ~ 64.0
+	malusDamageFire = 16.0
+	#Path malus next to burning blocks.
+	#Range: -1.0 ~ 64.0
+	malusDangerFire = 16.0
+	#Path malus of lava; -1 = never path through it.
+	#Range: -1.0 ~ 64.0
+	malusLava = -1.0
+
+#Conversions in the Visceral Heap (standing on flesh, killed by a flesh mob) and their effect.
+[conversion]
+	#Villagers, witches, wandering traders and pillagers standing on flesh in the Heap
+	#shake and turn into flesh mobs (tag #creativeflesh:flesh_converts/standing).
+	standingConversion = true
+	#Ticks on flesh before a standing conversion (20 = 1 second). Leaving flesh
+	#or the Heap cancels it; back on flesh starts the full time again.
+	#Range: 20 ~ 72000
+	standConvertTicks = 200
+	#How often (ticks) a mob's ground and biome are checked for a standing conversion.
+	#Range: 1 ~ 200
+	standCheckTicks = 20
+	#Mobs and players killed by a flesh mob in the Heap (not while burning) come back as flesh
+	#mobs.
+	deathConversion = true
+	#An animal at least this wide (blocks) becomes a Flesh Animal, a narrower one a
+	#Pincher. Tags #creativeflesh:flesh_converts/large and /small override it.
+	#Range: 0.0 ~ 16.0
+	largeAnimalWidth = 0.9
+	#Conversion effect: red dust particles per cubic block of the old mob's hitbox.
+	#Range: 0.0 ~ 1000.0
+	dustPerBlock = 40.0
+	#Fewest red dust particles per conversion.
+	#Range: 0 ~ 4000
+	dustMin = 20
+	#Most red dust particles per conversion.
+	#Range: 0 ~ 4000
+	dustMax = 400
+	#Falling flesh chunk particles per cubic block of the old mob's hitbox.
+	#Range: 0.0 ~ 1000.0
+	chunksPerBlock = 8.0
+	#Fewest flesh chunk particles per conversion.
+	#Range: 0 ~ 1000
+	chunksMin = 6
+	#Most flesh chunk particles per conversion.
+	#Range: 0 ~ 1000
+	chunksMax = 80
+	#Size of a flesh chunk particle against a normal item-break particle.
+	#Range: 0.1 ~ 8.0
+	chunkScale = 2.0
+	#Sound played at a conversion (a sound event id; empty = none).
+	sound = "flesh_that_hates:block.flesh_block.break"
+	#Volume of the conversion sound.
+	#Range: 0.0 ~ 4.0
+	soundVolume = 1.0
+
+#Incubators and lifeforce (LF): claims, the tank, spawning, buffs, promotion, particles, floating.
+[incubators]
+	#Incubators claim chunks, collect lifeforce and spawn flesh mobs from it. Off: incubators
+	#do nothing (as since the removal of their upstream ticks).
+	enabled = true
+	#Chunks claimed around a small main incubator's chunk (1 = 3 x 3).
+	#Range: 0 ~ 4
+	smallClaimRadius = 1
+	#Chunks claimed around a big main incubator's chunk (2 = 5 x 5).
+	#Range: 0 ~ 6
+	bigClaimRadius = 2
+	#Subs that add capacity, gain and cap to a small main; further subs add nothing.
+	#Range: 0 ~ 64
+	smallMaxCapacitySubs = 5
+	#Subs that add capacity, gain and cap to a big main.
+	#Range: 0 ~ 64
+	bigMaxCapacitySubs = 5
+	#A small main's own spawns pick no incubator once it has this many subs.
+	#Range: 0 ~ 64
+	smallSubLimit = 5
+	#A big main's own spawns pick no incubator once it has this many subs.
+	#Range: 0 ~ 64
+	bigSubLimit = 10
+	#Tank of a small main (LF).
+	#Range: 0.0 ~ 1000000.0
+	smallCapacity = 200.0
+	#Tank of a big main (LF).
+	#Range: 0.0 ~ 1000000.0
+	bigCapacity = 1000.0
+	#Capacity a counted small sub adds.
+	#Range: 0.0 ~ 1000000.0
+	smallSubCapacity = 100.0
+	#Capacity a counted big sub adds.
+	#Range: 0.0 ~ 1000000.0
+	bigSubCapacity = 200.0
+	#Passive LF per minute of a small main, only while the main's chunk is loaded.
+	#Range: 0.0 ~ 10000.0
+	smallGain = 2.0
+	#Passive LF per minute of a big main.
+	#Range: 0.0 ~ 10000.0
+	bigGain = 6.0
+	#Passive LF per minute each counted sub adds.
+	#Range: 0.0 ~ 10000.0
+	subGain = 1.0
+	#Alive mobs a small main's group may have spawned at once.
+	#Range: 0 ~ 256
+	smallSpawnCap = 4
+	#Alive mobs a big main's group may have spawned at once.
+	#Range: 0 ~ 256
+	bigSpawnCap = 10
+	#Spawned cap each counted sub adds.
+	#Range: 0 ~ 256
+	subSpawnCap = 2
+	#A death in a claimed chunk that does not convert gives the claimer the victim's max
+	#health times this (a player at 20 health: 20).
+	#Range: 0.0 ~ 100.0
+	lfPerHealth = 1.0
+	#A killed flesh mob gives this share of its spawn cost instead (A3).
+	#Range: 0.0 ~ 10.0
+	fleshDeathShare = 0.5
+	#A despawned flesh mob returns this share of its cost to the incubator that spawned it.
+	#Range: 0.0 ~ 10.0
+	despawnRefund = 1.0
+	#When a main dies, the promoted oldest sub keeps the dead main's LF (up to its capacity).
+	inheritTank = true
+	#Ticks between spawn tries of each incubator (a sub draws on its main's tank).
+	#Range: 20 ~ 72000
+	spawnInterval = 200
+	#An incubator spawns only with a player within this many blocks.
+	#Range: 1 ~ 256
+	playerRange = 64
+	#Spawns land within this many blocks of the incubator, inside its main's claim.
+	#Range: 2 ~ 48
+	spawnRadius = 16
+	#Random spots tried per spawn before giving up.
+	#Range: 1 ~ 256
+	placementTries = 24
+	#Ticks a mob takes to emerge from a flesh face (no damage meanwhile); 0 = appear at once.
+	#Range: 0 ~ 200
+	emergeTicks = 20
+	#The fallback placement (no free flesh face) also checks the mob's own spawn rules.
+	fallbackSpawnRules = true
+	#Spawn pool: "<mob id> <weight> <cost in LF>". The cost is also what a Herpad's or Cradle's
+	#summon draws from the claim's tank, half of it is the LF a killed one gives (fleshDeathShare).
+	pool = ["flesh_that_hates:scp_6103 20 10", "flesh_that_hates:scp_6107 14 15", "flesh_that_hates:scp_6102 16 20", "flesh_that_hates:scp_6101 6 25", "flesh_that_hates:scp_6105 10 30", "flesh_that_hates:scp_6109 10 40", "flesh_that_hates:scp_6108 8 80", "flesh_that_hates:scp_61011 3 60", "flesh_that_hates:scp_61010 3 100", "flesh_that_hates:small_scp_6106 2 150", "flesh_that_hates:big_scp_6106 1 600", "flesh_that_hates:infected_pillager 0 25"]
+	#Pool entries only a big main picks (small mains get big incubators by promotion).
+	bigMainOnly = ["flesh_that_hates:big_scp_6106"]
+	#Mobs that may also emerge from flesh ceilings (flyers).
+	ceilingMobs = ["flesh_that_hates:scp_6107"]
+	#Herpad and Cradle summons outside any claim happen free. Off: no tank, no summon.
+	summonsOutsideClaims = false
+	#A small main buffs flesh mobs within this many blocks.
+	#Range: 0 ~ 128
+	smallBuffRadius = 16
+	#A big main buffs flesh mobs within this many blocks.
+	#Range: 0 ~ 128
+	bigBuffRadius = 32
+	#Strength level from a small main (0 = none).
+	#Range: 0 ~ 5
+	smallStrength = 1
+	#Strength level from a big main.
+	#Range: 0 ~ 5
+	bigStrength = 2
+	#Regeneration level from a small main.
+	#Range: 0 ~ 5
+	smallRegeneration = 1
+	#Regeneration level from a big main.
+	#Range: 0 ~ 5
+	bigRegeneration = 1
+	#Resistance level from a small main.
+	#Range: 0 ~ 4
+	smallResistance = 0
+	#Resistance level from a big main.
+	#Range: 0 ~ 4
+	bigResistance = 1
+	#Ticks between buff refreshes.
+	#Range: 1 ~ 1200
+	buffInterval = 40
+	#Ticks each buff lasts (ambient, no particles).
+	#Range: 1 ~ 2400
+	buffDuration = 60
+	#A small main promotes a Big Incubator at this share of its capacity or more ...
+	#Range: 0.0 ~ 1.0
+	promoteFill = 0.9
+	#... with all its capacity subs and this much LF spent in total ...
+	#Range: 0.0 ~ 1.0E7
+	promoteSpent = 2000.0
+	#... and pays this much LF for it (paid from the tank, so it must stay under
+	#promoteFill x the small main's capacity: 0.9 x 700 = 630 at the defaults).
+	#Range: 0.0 ~ 1000000.0
+	promoteCost = 500.0
+	#Incubator particles: heartbeat pulse, blood drips, chunk drips, the main's ring.
+	particles = true
+	#Ticks between heartbeat pulses of red dust.
+	#Range: 5 ~ 1200
+	pulseInterval = 40
+	#Red dust particles per pulse.
+	#Range: 0 ~ 200
+	pulseCount = 12
+	#Chance per pulse of a Biomes O' Plenty blood drip under an incubator.
+	#Range: 0.0 ~ 1.0
+	dripChance = 0.25
+	#Ticks between the steady blood drips under a big incubator.
+	#Range: 1 ~ 1200
+	bigDripInterval = 10
+	#Chance per big drip of a falling flesh chunk as well.
+	#Range: 0.0 ~ 1.0
+	bigChunkChance = 0.3
+	#Ticks between steps of a main's ring of dark-red dust.
+	#Range: 1 ~ 200
+	ringInterval = 4
+	#Dust points of the ring per step.
+	#Range: 1 ~ 16
+	ringPoints = 2
+	#A Big Incubator floats at least this many blocks over the floor.
+	#Range: 0 ~ 16
+	hoverMin = 1
+	#... and at most this many.
+	#Range: 0 ~ 16
+	hoverMax = 3
+	#Blocks of air a floating Big Incubator keeps from walls on its sides.
+	#Range: 0 ~ 8
+	wallClearance = 3
+	#A Big Incubator drifts by up to this many blocks when its chunk loads, if the path is free.
+	#Range: 0.0 ~ 4.0
+	nudge = 1.0
+

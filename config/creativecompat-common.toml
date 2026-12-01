@@ -939,7 +939,7 @@
 			#From this many snow layers up, jumping from inside the snow is as weak as in powder snow.
 			#Range: 1 ~ 8
 			snowJumpLayers = 6
-			#Snow layers 1 to 7 have no collision for mobs and players: they walk through at the
+			#Snow layers 1 to 7 have no collision for mobs and players (8: snowFullEnterLayers): they walk through at the
 			#slowdown above. Leather boots and light mobs (snowLightVolume, entity tag
 			#creativecompat:snow_layer_light) stand on top at the snow surface speed; sneaking sinks in.
 			#Off: vanilla snow collision.
@@ -965,6 +965,13 @@
 			layersFall = true
 			#A snow layer that reaches 8 layers (placed, or found on a random tick) becomes a snow block.
 			snowFullBecomesBlock = false
+			#A full snow layer (8 layers) is walk-through for a mob or player on the ground inside snow of
+			#at least this many layers beside it (or already inside it), at snowMaxSlow; anyone else stands
+			#on top of it at full block height, sneaking or not, so a jump from shallower snow lands on it.
+			#Snow walks through in equal steps from 1 layer down to snowMaxSlow at 8.
+			#0: a full layer keeps vanilla's collision (walk-through stays 1 to 7, snowMaxSlow at 7).
+			#Range: 0 ~ 8
+			snowFullEnterLayers = 4
 
 		#Sugar cane, Nether's Delight propelplant.
 		[surface.passthrough.cane]

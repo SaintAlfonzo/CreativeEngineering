@@ -22,12 +22,12 @@ coffees give Caffeinated through `food_values.js`), the bell pepper survivor ove
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=9b120092c298 -->
+<!-- generated:status_index begin open_work sha1=2199680fa41c -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 18 open TODO rows (Planned 2, In Progress 1, Testing 15), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `farming/wild-crops #10` | Planned | S | Wild bell peppers never found in jungles (SQ-RD-26) |
+| `farming/wild-crops #10` | Planned | S | Move wild bell peppers from jungles (warm wet) to the warm dry grassy biomes |
 | `potions/effects #17` | Planned | S P T | One pack Haste potion line, replacing the Rustic and Miner's lines |
 | `farming/crops #16` | In Progress | S P T | Village farm crops audit |
 | `creativedelight/members #11` | Testing | S+ C P T | Coffee unification in Creative Delight |

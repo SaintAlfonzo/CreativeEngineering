@@ -18,11 +18,12 @@ One jar at a time, never while the game runs. Every item gets its changelog bull
 
 ## 0. Decisions taken in this plan (owner can override)
 
-<!-- generated:status_index begin open_work sha1=f65d7be7d3da -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (Testing 4), 3 Complete.
+<!-- generated:status_index begin open_work sha1=efdc37001edd -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Testing 5), 2 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
+| `creativecommon/publish #5` | Testing | S+ | SQ-DCM-02: `global.has` read five data namespaces as absent mods |
 | `dishes/ingredients #43` | Testing | S+ C | Vegetarian patty renamed Veggie patty; cave carrot makes patties |
 | `largecontent/mod-additions #72b` | Testing | S | Syrup to sugar: heated Create mixing recipe with a better yield |
 | `largecontent/mod-additions #81` | Testing | S+ C P | Debugify has no config in the instance: every fix runs and MC-121706 crashes a server boot |

@@ -14,10 +14,10 @@ work, decisions and pending tests: [todo/TODO.md](todo/TODO.md). Finished (Compl
 Test prefixes: every prefix, its owner doc and the renamed ones are in
 [testing/test_prefix_index.md](testing/test_prefix_index.md); a new prefix gets its row there before its first test.
 
-<!-- generated:status_index begin readme sha1=1aeaefdf3760 -->
+<!-- generated:status_index begin readme sha1=baf1d9a00191 -->
 | Feature | File | Test prefix | Status | Last run (per queue code) | Jars | Note |
 |---|---|---|---|---|---|---|
-| BlockRunner walk speed by surface | [blockrunner.md](blockrunner.md) | `BR-` | BROKEN | SQ-PTH r1130pubr3 2026-11-30: 1 PASS; SQ-BRA r1130pubr2 2026-11-30: 2 PASS; CQ-SINK r1130pub 2026-11-30: 2 LOOK; +1 codes | creativecompat pending, creativedevtools pending, creativedelight pending | DEPLOYED, in-game test pending |
+| BlockRunner walk speed by surface | [blockrunner.md](blockrunner.md) | `BR-` | BROKEN | SQ-PTH r1130pubr3 2026-11-30: 1 PASS; SQ-BRA r1130pubr2 2026-11-30: 2 PASS; CQ-SINK r1130pub 2026-11-30: 2 BATCH-FAULT; +1 codes | creativecompat pending, creativedevtools pending, creativedelight pending | DEPLOYED, in-game test pending |
 | Tooltips | [tooltips.md](tooltips.md) | `TT-` | BUILT | CQ-TT r1130pub 2026-11-30: 3 PASS, 1 LOOK | creativecompat pending, creativecommon pending | DEPLOYED (new removals), in-game test pending |
 | Structure tuning | [structure_tuning.md](structure_tuning.md) | `ST-` | BROKEN | SQ-PSM r1130w2r1 2026-11-30: 1 PASS; SQ-TER r1130pub 2026-11-30: 1 PASS; SQ-META31 r1130pub 2026-11-30: 1 PASS; +7 codes | creativeworldgen installed 2026-11-30 | DEPLOYED, in-game test pending (plans 7.1 to 7.4 went out INCOMPLETE with 1.0.6 |
 | Structure testing log | [00_plan.md](testing/structures/00_plan.md) | `ST-`, `LO-` | reference | none |  | scratch run 8.0.1 to 8.0.10 done 2026-10-19 (M1 build, M2, Phases 3 to 10), 11 (1.0.8 fixes) and 12 (earth ... |
@@ -34,7 +34,7 @@ Test prefixes: every prefix, its owner doc and the renamed ones are in
 | Stepstools | [stepstool.md](stepstool.md) | `STL-` | BUILT | SQ-STL r1031 2026-10-31: 2 PASS | creativeequipment installed 2026-11-23 | STL-01 to STL-16 pending in game |
 | Feature porting | [feature_porting.md](feature_porting.md) | `FP-` | BUILT | none | creativecompat pending | research 2026-10-18 |
 | Baby mobs | [baby_mobs.md](baby_mobs.md) | `BM-` | BUILT | SQ-BM r1128q 2026-11-29: 1 PASS | creativeworldgen installed 2026-11-30 | spawn egg on an adult fixed and milestone 2 BUILT 2026-11-01 (babyMobs 1.1.0, waits for the Creative Delight ... |
-| Trash slot | [trashslot.md](trashslot.md) | `TS-` | VERIFIED | CQ-TSL r1130pub 2026-11-30: 1 LOOK | creativecompat pending | DEPLOYED with 1.0.3, TS-01 to TS-13 pending |
+| Trash slot | [trashslot.md](trashslot.md) | `TS-` | VERIFIED | CQ-TSL r1130pub 2026-11-30: 1 PASS | creativecompat pending | DEPLOYED with 1.0.3, TS-01 to TS-13 pending |
 | Fridge sort item loss | [plan.md](testing/fridge_sort/plan.md) | `FS-` | BUILT | none | creativecompat pending | fix DEPLOYED with 1.0.7 (2026-10-18) |
 | Deploy pipeline | [deploy.md](deploy.md) | `DP-` | BUILT | none | tools | BUILT, used for the 1.0.3, 1.0.4, 1.0.6, 1.0.7, 1.0.8, 1.0.9, 1.1.01 to 1.1.06 and 1.2.00 deploys (server ... |
 | Vinery JEI pages | [vinery_jei.md](vinery_jei.md) | `VJ-` | reference | none |  | REMOVED 2026-10-27: Creative Common's 1.3.10 plugin deleted (pack_hygiene.md finding 6) |
@@ -124,7 +124,7 @@ Test prefixes: every prefix, its owner doc and the renamed ones are in
 | Storage audit | [storage_audit.md](storage_audit.md) | none | BUILT | SQ-SNP r1130pub 2026-11-30: 6 PASS | creativecompat pending | audit 2026-10-19, decisions open |
 | Backpack skins | [backpack_skins.md](backpack_skins.md) | `BP-` | BUILT | none | creativeequipment installed 2026-11-23 | DEPLOYED with 1.1.01, untested in game |
 | Lunchboxes | [lunchboxes.md](lunchboxes.md) | `LB-` | BUILT | CQ-LB r1101 2026-11-01: 1 PASS; SQ-LB r1031 2026-10-31: 3 PASS | creativedelight pending |  |
-| Raspberry Pie | [raspberry_pie.md](raspberry_pie.md) | `RPI-` | BROKEN | SQ-RPS r1130pub 2026-11-30: 2 PASS; SQ-RPI r1130pub 2026-11-30: 5 PASS; CQ-RPS r1130pub 2026-11-30: 5 LOOK; +1 codes | creativecommon pending, creativedelight pending, creativebrewing installed 2026-11-23, solraspberrypie installed 2026-11-29, creativecompat pending | 12.6 diet books polish BUILT 2026-11-19 (plan_diet_books.md, look-check pending); 12.4 owner notes BUILT 2026-11-13 (unique-food gate, reset command, windowed bar with icons, double page, ... |
+| Raspberry Pie | [raspberry_pie.md](raspberry_pie.md) | `RPI-` | BROKEN | SQ-RPS r1130pub 2026-11-30: 2 PASS; SQ-RPI r1130pub 2026-11-30: 5 PASS; CQ-RPS r1130pub 2026-11-30: 1 PASS, 4 OWNER; +1 codes | creativecommon pending, creativedelight pending, creativebrewing installed 2026-11-23, solraspberrypie installed 2026-12-01, creativecompat pending | 12.6 diet books polish BUILT 2026-11-19 (plan_diet_books.md, look-check pending); 12.4 owner notes BUILT 2026-11-13 (unique-food gate, reset command, windowed bar with icons, double page, ... |
 | Unused textures | [unused_textures.md](unused_textures.md) | none | reference | none |  | audit 2026-10-22, nothing added yet |
 | Crops | [crops.md](crops.md) | `CR-` | BUILT | SQ-PSD r1128q 2026-11-29: 2 PASS; SQ-CS r1128q 2026-11-29: 1 PASS; SQ-PSF r1126q2a 2026-11-27: 1 PASS | creativedelight pending, creativecalendar pending | reference + tobacco parity, per-hoe areas and wild-crop placement DEPLOYED with 1.0.4 |
 | Crop yields | [crop_yields.md](crop_yields.md), [plan_crop_yields_wave2.md](plan_crop_yields_wave2.md) | `SY-` | BUILT | SQ-SY r1130pubr 2026-11-30: 4 PASS; CQ-SY r1115 2026-11-15: 1 PASS | creativedelight pending | BUILT 2026-10-28, reworked 2026-11-03 (installed) |

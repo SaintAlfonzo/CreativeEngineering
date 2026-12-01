@@ -18,14 +18,13 @@ baseline `sp-20261128-234030-exit.md`, client `sp-20261129-0436-pf06-shallow.md`
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=31ccb81338bc -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 21 open TODO rows (Bug 3, Planned 15, Testing 3), 2 Complete.
+<!-- generated:status_index begin open_work sha1=a7c768bd0137 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 21 open TODO rows (Bug 2, Planned 15, Testing 4), 2 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `hearth-and-harvest #7` | Bug | S | Scratch FAIL SQ-HH-1563 (r1128q step 28): judged FAIL, cause not read yet |
 | `performance-and-server #19` | Bug | S P | Swap scan of new chunks: ItemMerges reads every container slot, which unpacks unopened loot chests and stalls the server tick |
-| `raspberry-pie-publish #39` | Bug | CQ-RPS-15 | Already Tasted page hover: verify and fix |
 | `generators-and-tests #32` | Planned | S | Reruns pull in what a row depends on: captures, bots, forceloads and toml edits made by earlier rows of its section |
 | `generators-and-tests #33` | Planned | S | perfBot bots acknowledge teleports as a client does |
 | `generators-and-tests #34` | Planned | S | Dated test baselines refreshed from a gate boot, diffs ignore absent mods |
@@ -34,7 +33,7 @@ baseline `sp-20261128-234030-exit.md`, client `sp-20261129-0436-pf06-shallow.md`
 | `generators-and-tests #37` | Planned | S | qrun reads a row's log across the midnight log rotation; wait-until-state verb instead of fixed tick warps |
 | `generators-and-tests #38` | Planned | S | Devtools verbs for mechanics rows: real villager sleep in a bed, read trade offers |
 | `generators-and-tests #39` | Planned | C | Capture driver: clicks on scaled screens, JEI search by API with a result count, sp.sh wait outside the instance, capture jars copied not hard-linked |
-| `generators-and-tests #40` | Planned | S C | Rewrite pass of the r1126q, r1128q and r1129pf not-simple batch faults after the tool fixes |
+| `generators-and-tests #40` | Planned | S C | Rewrite pass of the r1126q, r1128q, r1129pf and r1129cmr not-simple batch faults after the tool fixes |
 | `performance-and-server #20` | Planned | C P | JEI start 1 to 2 s slower on the perf jars: A/B the loading hooks (JEI stages, filter parts) |
 | `performance-and-server #21` | Planned | S C P | Perf hook overhead: entity and block entity hooks time every call; per-call counting; reload listener split and chunk wait totals in the report |
 | `performance-and-server #23` | Planned | S P | Creative Calendar season lookup loads chunks during random ticks |
@@ -42,6 +41,7 @@ baseline `sp-20261128-234030-exit.md`, client `sp-20261129-0436-pf06-shallow.md`
 | `performance-and-server #25` | Planned | C P | Entity costs in Workspace: Quark glass frames, Cloud Storage balloons and every water-pathing mob (deep capture, then a fix per mob) |
 | `performance-and-server #26` | Planned | C P | Serene Seasons melt interval: A/B 4, 8, 16 |
 | `new-blocks #1` | Testing | S | Scratch FAIL SQ-PS15-27 (r1128q step 44): stick use on ice gives no use line; dragon armor values read 9/12/11/8 |
+| `raspberry-pie-publish #39` | Testing | CQ-RPS-15 | Already Tasted page hover: verify and fix |
 | `seasoning #30` | Testing | S | Scratch FAIL SQ-PS15-07 (r1128q step 42): Salt Melt use on ice, use-count line missing (0 of 1) |
 | `tooltips #21` | Testing | C | Duplicate mod name line in item tooltips (Sapling / Minecraft / Pottable / Minecraft) |
 <!-- generated:status_index end open_work -->
