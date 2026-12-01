@@ -108,6 +108,7 @@ Village corn farms: handled elsewhere (not in this plan).
 
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): PASS SQ-CORN-01, -02, -03, -05, -06, -07; rerun pending (batch fault) SQ-CORN-04.
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-CORN-04b, -04, -07.
+- SQ-CORN-07 FAIL 2026-12-01 (r1130w2): farmer L2 tortilla trade never offered in 20 farmers (cornbread 8 times) (TODO `largecontent/mod-additions #24`)
 
 In game (client), after installing both jars and a restart. The server halves are queued as SQ-CN in
 [scratch_queue.md](testing/scratch_queue.md): SQ-CORN-00 PASS (r1101 boot), -01 to -03, -05 to -07 PASS r1102b 2026-11-02

@@ -139,6 +139,7 @@ tests.
 - [ ] **OXD-13 Machines:** a plain pipe by spout and fan -> exposed; weathered -> oxidized; waxed and staged items not
   taken by the plain recipe; the 30 old-jar recipes and Copper Splashing work; cut iron and an iron door rust one
   stage. (SQ-OXD-12 to -14)
+- SQ-OXD-14 FAIL 2026-12-01 (r1130w2): iron door through the fan lane gives dustrial_decor:rusty_iron_door, not exposed_iron_door (pack recipe iron_door_to_rusty_iron_door_by_splashing takes the same input) (TODO `mod-integration #34`)
 - [ ] **OXD-14 JEI:** Waxing and Scraping, Lightning Conversion and Soap Washing show staged rows; all 7 variants per
   block listed, plain items at their usual place, variants in Oxidized Copper. (CQ-OXD-03, -04)
 - [ ] **OXD-15 Recipes use plain:** a weathered waxed Fluid Pipe and an oxidized Copper Casing in their crafting and

@@ -177,6 +177,8 @@ Changelog: no bullet yet (plans only). The bullets come with the build.
 
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): rerun pending (batch fault) SQ-FN-03.
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-CDM2-01, -03, -04; SQ-CDM2-02 OPEN: no loaded-ground check (91 sand blocks in the box), not a valid sample; hand-check.
+- SQ-FN-02 FAIL 2026-12-01 (r1130w2): shrimp still 86 to 89 of about 430 in cold ocean and river, salmon eggs 0 in river, coral 0 everywhere (biome_tag condition) (TODO `dishes/ocean #1`)
+- SQ-FN-03 FAIL 2026-12-01 (r1130w2): river shrimp 62 to 147 of about 350, same biome_tag cause as SQ-FN-02 (TODO `dishes/ocean #1`)
 
 ### 5.1 Fishing net (2026-10-25, TODO `dishes/ocean #1`)
 

@@ -840,6 +840,8 @@ Worldgen had it), Devtools' two Worldgen dumps also `requires: creativeworldgen`
 set, mead, King Danis wine, IE JEI buckets, TMTED items, More Immersive Wires redstone parts, Create Questing blueprint)
 and the dict validators skip absent mods and globs; sky islands in group `sky`.
 
+- SQ-SPF-51 FAIL 2026-12-01 (r1130w2): wooden water bucket placed no water through `pbot use` (vanilla bucket behaves the same in SQ-FCK, bot aim unproven) (TODO `recipes/engineering #10`)
+
 ### 7.19 Interface carve and owner moves (2026-11-07; built, NOT installed by this session, not booted, not tested)
 
 Owner notes of 2026-11-07, with the answers to the conflicts found:

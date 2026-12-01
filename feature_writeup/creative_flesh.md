@@ -604,3 +604,5 @@ save and load).
 | FTH-44 | Promotion: a small main with 5 counted subs, 630 LF and 2000 spent pays 500; a floating Big Incubator becomes main, claim 5 x 5, the small one its sub | SQ-FTH-44 |
 | FTH-45 | Floating: hovers 1 to 3 blocks up, no gravity, nudge at most 1 block per load, never into blocks | SQ-FTH-45 |
 | FTH-46 | Particles: pulse and drips on all, chunk drips on big ones, the ring only on mains; emerging looks | CQ-FTH-46 |
+
+- SQ-FTH-59 FAIL 2026-12-01 (r1130w2): scp_6105 (Snatcher) `cdevtest kill n=20` killed 0, no drops; the other 14 kill lines killed 20 (TODO `mod-integration #39`)

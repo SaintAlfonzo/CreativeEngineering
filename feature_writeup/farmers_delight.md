@@ -178,6 +178,7 @@ Onion Soup is left out (owner, 2026-11-02). Build detail in section 4.
 
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): PASS SQ-FDB-02, -03, -10, -13, -14, -15; FAIL SQ-FDB-04: Gleaming Salad loses Nourishment: no rule in `tools/gen_comfort_nourishment.py` (check after the 19:50 regeneration); OPEN (no verdict, rerun row written) SQ-FDB-05, -06; rerun pending (batch fault) SQ-FDB-07, -09, -11.
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-FDB-09, -11; FAIL SQ-FDB-05: live `placeAs` toml edits never reload (no file-watcher reload; `FDBackportConfig.java`, `FDBackportEvents.java`); check by hand first; SQ-FDB-06 OPEN: the vanilla control farmland was not trampled either, so the row proves nothing; SQ-FDB-07 OPEN: MCA replaces summoned villagers and FD's farmland hook does not reach MCA brains; owner decision.
+- SQ-FDB-07 FAIL 2026-12-01 (r1130w2): no secondary job site memory on the vanilla farmer after the 600-tick warp (TODO `creativedelight/members #53`)
 
 Owner request 2026-10-25: execute the backport; keep Onion Soup for evaluation; add Gleaming Salad, the third placeable
 pumpkin pie with a way to compare all three in game, Rope Fence and Gate, the Rabbit Stew / Vegetable Noodles / Cabbage

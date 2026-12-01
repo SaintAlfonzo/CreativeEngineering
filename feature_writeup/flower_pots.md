@@ -389,3 +389,5 @@ Scratch server entries: SQ-POT-01 to SQ-POT-05 in [testing/scratch_queue.md](tes
 - 2026-11-22: Pottable tooltip on plant items a flower pot takes (3.5; `blocks/flower-pots #2`, D2 decided): Creative Compat `PottableTooltip`. CQ-POT-05.
 
 Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-PRI-02 PASS; SQ-POT-02 FAIL, known (framed pot takes azalea leaves, moss, pumpkin, melon, hamimelon; hanging pot 0 of 555; TODO decor-and-framed-blocks #1); SQ-POT-04 FAIL and SQ-POT-04v FAIL, known (every holder drops [] on the second pass, vanilla pot included, cause unproven; TODO framed-and-decor #6).
+- SQ-POT-04 FAIL 2026-12-01 (r1130w2): drops [] on all 8 pot holders incl. vanilla flower_pot, third run, cause unproven (TODO `blocks/framed-and-decor #6`)
+- SQ-POT-04v FAIL 2026-12-01 (r1130w2): `cdevtest break` no reply in 30 s, empty row log (TODO `blocks/framed-and-decor #6`)

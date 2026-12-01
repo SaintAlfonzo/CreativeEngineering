@@ -305,9 +305,9 @@ reject verb=\S+ .*done=0
 
 ## SQ-FF-12 | a placed pizza gives 2 slices a bite, by hand or knife; break loot 8/6/4/2
 @group A
-@reviewed 2026-11-26
+@reviewed 2026-12-01
 @commands place `vintagedelight:cheese_pizza`, `veggiesdelight:vegan_pizza`, `brewinandchewin:pizza`; a bot uses each once empty-handed and once with a knife; break a fresh and a twice-used cheese pizza and vegan pizza (vegan with a knife), and a Supreme with a knife
-@pass each use takes one bite (Supreme: one serving) and drops or hands 2 slice items; the bot's food level does not change on an empty-hand use; the 4th bite removes the block; break loot: fresh cheese 8, after 2 bites 4; vegan with a knife 8 / 4; Supreme with a knife 8; Apple Pie and the Food Dictionary record nothing for a hand use (`creativedelight:serves_slices` block tag)
+@pass each use takes one bite (Supreme: one serving) and drops or hands 2 slice items; the bot's food level does not change on an empty-hand use; the 4th bite removes the block; break loot: fresh cheese 8, after 2 bites 4; vegan with a knife 8/6/4/2 by bites (8 fresh, 6 after one bite); Supreme with a knife 8; Apple Pie and the Food Dictionary record nothing for a hand use (`creativedelight:serves_slices` block tag)
 @fails Vintage / Veggies `PizzaBlock.cutSlice` / `consumeBite` (CD member Java); Brewin' `PizzaBlock.takeServing` and `BnCSlicingModifier` (Creative Brewing); loot tables `vintagedelight/loot_tables/blocks/*_pizza.json`, `veggiesdelight/loot_tables/blocks/vegan_pizza.json`; `PlacedFoodSol.afterUse`
 > forceload add 400 960 420 980
 > fill 400 -61 960 420 -61 980 minecraft:stone
