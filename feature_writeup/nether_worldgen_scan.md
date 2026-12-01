@@ -67,7 +67,7 @@ Features an Overworld biome gets that have no json. Each mod's worldgen classes 
 | `incubation` | 1 | - | clean |
 | `moyai` | 2 | - | clean |
 | `mysticaloaktree` | 1 | - | clean |
-| `neapolitan` | 7 | - | clean |
+| `neapolitan` | 6 | - | clean |
 | `rare-ice` | 1 | - | clean |
 | `sky_structures` | 9 | - | clean |
 | `upgrade_aquatic` | 7 | PrismarineCoralFeature.class: magma_block; UAWorldCarvers$UAConfiguredWorldCarvers.class: warped_button; UnderwaterCanyonWorldCarver.class: magma_block | PrismarineCoralFeature only looks for magma/obsidian below (UnderwaterCanyonWorldCarver: CODE_ADDED) |

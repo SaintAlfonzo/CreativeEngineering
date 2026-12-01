@@ -7,19 +7,19 @@ Y = accepted, blank = refused, part = accepted by one variant only (rich vs plai
 
 ## Summary: accepted plants per holder and kind
 
-| Holder | flower (71) | tall flower (5) | botania (203) | sapling (33) | mushroom (13) | grass / fern (20) | vine (64) | crop / seed (45) | water (74) | cactus / cane (8) | hedge (0) | other (19) | All |
+| Holder | flower (71) | tall flower (5) | botania (203) | sapling (33) | mushroom (13) | grass / fern (20) | vine (65) | crop / seed (45) | water (74) | cactus / cane (8) | hedge (0) | other (20) | All |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Flower pot | 48 | 4 | 0 | 29 | 5 | 10 | 7 | 14 | 1 | 4 | 0 | 2 | 124 |
-| Framed pot | 49 | 4 | 0 | 29 | 5 | 10 | 7 | 17 | 1 | 4 | 0 | 3 | 129 |
-| Hanging pot (Supp.) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Framed pot | 48 | 4 | 0 | 29 | 5 | 10 | 7 | 14 | 1 | 4 | 0 | 2 | 124 |
+| Hanging pot (Supp.) | 48 | 4 | 0 | 29 | 5 | 10 | 7 | 14 | 1 | 4 | 0 | 2 | 124 |
 | Flower box (Supp.) | 42 | 5 | 48 | 31 | 11 | 10 | 5 | 10 | 5 | 4 | 0 | 2 | 173 |
 | Planter box (AF) | 64 | 4 | 32 | 31 | 9 | 6 | 3 | 7 | 1 | 3 | 0 | 0 | 160 |
 | Hanging pot (Beautify) | 13 | 4 | 0 | 0 | 0 | 2 | 5 | 1 | 0 | 0 | 0 | 0 | 25 |
 | Large pot (Floral) | 13 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 |
-| Vinery pot | 69 | 5 | 135 | 32 | 13 | 19 | 24 | 44 | 3 | 6 | 0 | 16 | 366 |
+| Vinery pot | 69 | 5 | 135 | 32 | 13 | 19 | 24 | 44 | 3 | 6 | 0 | 17 | 367 |
 | Vinery box | 64 | 4 | 32 | 31 | 7 | 6 | 3 | 7 | 1 | 3 | 0 | 0 | 158 |
 | Silt pot (Twigs) | 67 | 0 | 87 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 154 |
-| Planter (Supp.) | 70 | 4 | 203 | 33 | 11 | 13 | 18 | 37 | 0 | 4 | 0 | 10 | 403 |
+| Planter (Supp.) | 70 | 4 | 203 | 33 | 11 | 13 | 18 | 37 | 0 | 4 | 0 | 11 | 404 |
 
 ## Plants no flower pot takes
 
@@ -31,136 +31,89 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 - **sapling** (4): `myrtrees:rubberwood_sapling`, `vinery:apple_tree_sapling`, `vinery:cherry_sapling`, `vintagedelight:magic_peanut`
 - **mushroom** (8): `farmersdelight:brown_mushroom_colony`, `farmersdelight:red_mushroom_colony`, `fungidelight:inky_cap_mushroom`, `fungidelight:inky_cap_mushroom_colony`, `fungidelight:morel_mushroom`, `fungidelight:morel_mushroom_colony`, `nethersdelight:crimson_fungus_colony`, `nethersdelight:warped_fungus_colony`
 - **grass / fern** (10): `minecraft:hanging_roots`, `minecraft:small_dripleaf`, `biomesoplenty:eyebulb`, `farmersdelight:wild_rice`, `fruitsdelight:lemon_seeds`, `fruitsdelight:lemon_tree`, `immersive_weathering:frosty_fern`, `immersive_weathering:frosty_grass`, `upgrade_aquatic:beachgrass`, `upgrade_aquatic:tall_beachgrass`
-- **vine** (57): `minecraft:glow_lichen`, `minecraft:sculk_vein`, `alexsmobs:stink_bottle`, `biomesoplenty:flesh_tendons`, `biomesoplenty:flesh_tendons_strand`, `floralench:allium_bush`, `floralench:allium_vine`, `floralench:azure_bluet_bush`, `floralench:azure_bluet_vine`, `floralench:blue_orchid_bush`, `floralench:blue_orchid_vine`, `floralench:cornflower_bush`, `floralench:cornflower_vine`, `floralench:dandelion_bush`, `floralench:dandelion_vine`, `floralench:lilac_bush`, `floralench:lilac_vine`, `floralench:lily_of_the_valley_bush`, `floralench:lily_of_the_valley_vine`, `floralench:orange_tulip_bush`, `floralench:orange_tulip_vine`, `floralench:oxeye_daisy_bush`, `floralench:oxeye_daisy_vine`, `floralench:peony_bush`, `floralench:peony_vine`, `floralench:pink_tulip_bush`, `floralench:pink_tulip_vine`, `floralench:poppy_bush`, `floralench:poppy_vine`, `floralench:red_tulip_bush`, `floralench:red_tulip_vine`, `floralench:rose_bush_bush`, `floralench:rose_bush_vine`, `floralench:sunflower_bush`, `floralench:sunflower_vine`, `floralench:white_tulip_bush`, `floralench:white_tulip_vine`, `floralench:wither_rose_bush`, `floralench:wither_rose_vine`, `hearthandharvest:hops`, `immersive_weathering:frost`, `immersive_weathering:ivy`, `immersive_weathering:moss_clump`, `immersive_weathering:soot`, `quark:cut_vine`, `twigs:petrified_lichen`, `upgrade_aquatic:river_leaf_pile`, `vinery:grapevine_lattice`, `vinery:grapevine_stem`, `vinery:jungle_grape_seeds_red`, `vinery:jungle_grape_seeds_white`, `vinery:red_grape_seeds`, `vinery:savanna_grape_seeds_red`, `vinery:savanna_grape_seeds_white`, `vinery:taiga_grape_seeds_red`, `vinery:taiga_grape_seeds_white`, `vinery:white_grape_seeds`
+- **vine** (58): `minecraft:glow_lichen`, `minecraft:sculk_vein`, `alexsmobs:stink_bottle`, `biomancy:malignant_flesh_veins`, `biomesoplenty:flesh_tendons`, `biomesoplenty:flesh_tendons_strand`, `floralench:allium_bush`, `floralench:allium_vine`, `floralench:azure_bluet_bush`, `floralench:azure_bluet_vine`, `floralench:blue_orchid_bush`, `floralench:blue_orchid_vine`, `floralench:cornflower_bush`, `floralench:cornflower_vine`, `floralench:dandelion_bush`, `floralench:dandelion_vine`, `floralench:lilac_bush`, `floralench:lilac_vine`, `floralench:lily_of_the_valley_bush`, `floralench:lily_of_the_valley_vine`, `floralench:orange_tulip_bush`, `floralench:orange_tulip_vine`, `floralench:oxeye_daisy_bush`, `floralench:oxeye_daisy_vine`, `floralench:peony_bush`, `floralench:peony_vine`, `floralench:pink_tulip_bush`, `floralench:pink_tulip_vine`, `floralench:poppy_bush`, `floralench:poppy_vine`, `floralench:red_tulip_bush`, `floralench:red_tulip_vine`, `floralench:rose_bush_bush`, `floralench:rose_bush_vine`, `floralench:sunflower_bush`, `floralench:sunflower_vine`, `floralench:white_tulip_bush`, `floralench:white_tulip_vine`, `floralench:wither_rose_bush`, `floralench:wither_rose_vine`, `hearthandharvest:hops`, `immersive_weathering:frost`, `immersive_weathering:ivy`, `immersive_weathering:moss_clump`, `immersive_weathering:soot`, `quark:cut_vine`, `twigs:petrified_lichen`, `upgrade_aquatic:river_leaf_pile`, `vinery:grapevine_lattice`, `vinery:grapevine_stem`, `vinery:jungle_grape_seeds_red`, `vinery:jungle_grape_seeds_white`, `vinery:red_grape_seeds`, `vinery:savanna_grape_seeds_red`, `vinery:savanna_grape_seeds_white`, `vinery:taiga_grape_seeds_red`, `vinery:taiga_grape_seeds_white`, `vinery:white_grape_seeds`
 - **crop / seed** (31): `minecraft:melon`, `minecraft:pumpkin`, `corn_delight:corn_seeds`, `delightful:cantaloupe`, `delightful:cantaloupe_seeds`, `delightful:mini_melon`, `endercrop:ender_seeds`, `farmersdelight:cabbage_seeds`, `farmersdelight:onion`, `farmersdelight:tomato_seeds`, `fruitsdelight:hamimelon`, `fruitsdelight:hamimelon_seeds`, `hearthandharvest:raspberry_pips`, `immersive_weathering:weeds`, `miners_delight:cave_carrot`, `rusticdelight:bell_pepper_seeds`, `rusticdelight:coffee_beans`, `rusticdelight:cotton_seeds`, `rusticdelight:dark_bell_pepper_seeds`, `rusticdelight:pale_bell_pepper_seeds`, `veggiesdelight:broccoli_seeds`, `veggiesdelight:cauliflower_seeds`, `veggiesdelight:garlic_clove`, `veggiesdelight:sweet_potato`, `veggiesdelight:turnip_seeds`, `veggiesdelight:zucchini_seeds`, `vintagedelight:cucumber_seeds`, `vintagedelight:ghost_pepper`, `vintagedelight:ghost_pepper_seeds`, `vintagedelight:oat_seeds`, `vintagedelight:peanut`
 - **water** (73): `minecraft:brain_coral`, `minecraft:brain_coral_fan`, `minecraft:bubble_coral`, `minecraft:bubble_coral_fan`, `minecraft:dead_brain_coral`, `minecraft:dead_brain_coral_fan`, `minecraft:dead_bubble_coral`, `minecraft:dead_bubble_coral_fan`, `minecraft:dead_fire_coral`, `minecraft:dead_fire_coral_fan`, `minecraft:dead_horn_coral`, `minecraft:dead_horn_coral_fan`, `minecraft:dead_tube_coral`, `minecraft:dead_tube_coral_fan`, `minecraft:fire_coral`, `minecraft:fire_coral_fan`, `minecraft:horn_coral`, `minecraft:horn_coral_fan`, `minecraft:kelp`, `minecraft:lily_pad`, `minecraft:seagrass`, `minecraft:tube_coral`, `minecraft:tube_coral_fan`, `upgrade_aquatic:acan_coral`, `upgrade_aquatic:acan_coral_fan`, `upgrade_aquatic:branch_coral`, `upgrade_aquatic:branch_coral_fan`, `upgrade_aquatic:chrome_coral`, `upgrade_aquatic:chrome_coral_fan`, `upgrade_aquatic:dead_acan_coral`, `upgrade_aquatic:dead_acan_coral_fan`, `upgrade_aquatic:dead_branch_coral`, `upgrade_aquatic:dead_branch_coral_fan`, `upgrade_aquatic:dead_chrome_coral`, `upgrade_aquatic:dead_chrome_coral_fan`, `upgrade_aquatic:dead_finger_coral`, `upgrade_aquatic:dead_finger_coral_fan`, `upgrade_aquatic:dead_moss_coral`, `upgrade_aquatic:dead_moss_coral_fan`, `upgrade_aquatic:dead_petal_coral`, `upgrade_aquatic:dead_petal_coral_fan`, `upgrade_aquatic:dead_pillow_coral`, `upgrade_aquatic:dead_pillow_coral_fan`, `upgrade_aquatic:dead_rock_coral`, `upgrade_aquatic:dead_rock_coral_fan`, `upgrade_aquatic:dead_silk_coral`, `upgrade_aquatic:dead_silk_coral_fan`, `upgrade_aquatic:dead_star_coral`, `upgrade_aquatic:dead_star_coral_fan`, `upgrade_aquatic:elder_prismarine_coral`, `upgrade_aquatic:elder_prismarine_coral_fan`, `upgrade_aquatic:elder_prismarine_coral_shower`, `upgrade_aquatic:finger_coral`, `upgrade_aquatic:finger_coral_fan`, `upgrade_aquatic:moss_coral`, `upgrade_aquatic:moss_coral_fan`, `upgrade_aquatic:ochre_kelp`, `upgrade_aquatic:petal_coral`, `upgrade_aquatic:petal_coral_fan`, `upgrade_aquatic:pillow_coral`, `upgrade_aquatic:pillow_coral_fan`, `upgrade_aquatic:polar_kelp`, `upgrade_aquatic:prismarine_coral`, `upgrade_aquatic:prismarine_coral_fan`, `upgrade_aquatic:prismarine_coral_shower`, `upgrade_aquatic:rock_coral`, `upgrade_aquatic:rock_coral_fan`, `upgrade_aquatic:silk_coral`, `upgrade_aquatic:silk_coral_fan`, `upgrade_aquatic:star_coral`, `upgrade_aquatic:star_coral_fan`, `upgrade_aquatic:thorny_kelp`, `upgrade_aquatic:tongue_kelp`
 - **cactus / cane** (4): `minecraft:chorus_plant`, `endersdelight:chorusflame`, `ends_delight:chorus_succulent`, `twigs:bamboo_leaves`
-- **other** (17): `minecraft:big_dripleaf`, `minecraft:moss_block`, `minecraft:spore_blossom`, `alexsmobs:banana_peel`, `delightful:salmonberry_pips`, `endersdelight:amberveil`, `endersdelight:ethereal_saffron`, `farmersdelight:rice`, `farmersdelight:sandy_shrub`, `fruitsdelight:blueberry`, `fruitsdelight:blueberry_bush`, `fruitsdelight:cranberry`, `fruitsdelight:pineapple_sapling`, `fruitsdelight:wild_pineapple`, `neapolitan:strawberry_pips`, `nethersdelight:propelplant_cane`, `supplementaries:wild_flax`
+- **other** (18): `minecraft:big_dripleaf`, `minecraft:moss_block`, `minecraft:spore_blossom`, `alexsmobs:banana_peel`, `biomancy:primal_bloom`, `delightful:salmonberry_pips`, `endersdelight:amberveil`, `endersdelight:ethereal_saffron`, `farmersdelight:rice`, `farmersdelight:sandy_shrub`, `fruitsdelight:blueberry`, `fruitsdelight:blueberry_bush`, `fruitsdelight:cranberry`, `fruitsdelight:pineapple_sapling`, `fruitsdelight:wild_pineapple`, `neapolitan:strawberry_pips`, `nethersdelight:propelplant_cane`, `supplementaries:wild_flax`
 
 ## Probe against prediction
 
-- hanging: `minecraft:acacia_sapling` predicted yes, probe no
 - vpot: `minecraft:acacia_sapling` predicted no, probe yes
 - vbox: `minecraft:acacia_sapling` predicted no, probe yes
-- hanging: `minecraft:allium` predicted yes, probe no
 - vpot: `minecraft:allium` predicted no, probe yes
-- hanging: `minecraft:azalea` predicted yes, probe no
 - fbox: `minecraft:azalea` predicted yes, probe no
-- hanging: `minecraft:azure_bluet` predicted yes, probe no
 - vpot: `minecraft:azure_bluet` predicted no, probe yes
-- hanging: `minecraft:bamboo` predicted yes, probe no
 - vpot: `minecraft:bamboo` predicted no, probe yes
 - vbox: `minecraft:bamboo` predicted no, probe yes
-- hanging: `minecraft:beetroot_seeds` predicted yes, probe no
 - vpot: `minecraft:beetroot_seeds` predicted no, probe yes
 - vbox: `minecraft:beetroot_seeds` predicted no, probe yes
-- hanging: `minecraft:birch_sapling` predicted yes, probe no
 - vpot: `minecraft:birch_sapling` predicted no, probe yes
 - vbox: `minecraft:birch_sapling` predicted no, probe yes
-- hanging: `minecraft:blue_orchid` predicted yes, probe no
 - vpot: `minecraft:blue_orchid` predicted no, probe yes
-- hanging: `minecraft:brown_mushroom` predicted yes, probe no
 - vpot: `minecraft:brown_mushroom` predicted no, probe yes
 - vbox: `minecraft:brown_mushroom` predicted no, probe yes
-- hanging: `minecraft:cactus` predicted yes, probe no
 - vpot: `minecraft:cactus` predicted no, probe yes
 - vbox: `minecraft:cactus` predicted no, probe yes
-- hanging: `minecraft:carrot` predicted yes, probe no
 - vpot: `minecraft:carrot` predicted no, probe yes
 - vbox: `minecraft:carrot` predicted no, probe yes
-- hanging: `minecraft:chorus_flower` predicted yes, probe no
 - vbox: `minecraft:chorus_flower` predicted no, probe yes
 - silt: `minecraft:chorus_flower` predicted yes, probe no
-- hanging: `minecraft:cocoa_beans` predicted yes, probe no
 - vbox: `minecraft:cocoa_beans` predicted no, probe yes
-- hanging: `minecraft:cornflower` predicted yes, probe no
 - vpot: `minecraft:cornflower` predicted no, probe yes
-- hanging: `minecraft:crimson_fungus` predicted yes, probe no
 - vpot: `minecraft:crimson_fungus` predicted no, probe yes
 - vbox: `minecraft:crimson_fungus` predicted no, probe yes
-- hanging: `minecraft:crimson_roots` predicted yes, probe no
 - vpot: `minecraft:crimson_roots` predicted no, probe yes
 - vbox: `minecraft:crimson_roots` predicted no, probe yes
-- hanging: `minecraft:dandelion` predicted yes, probe no
 - vpot: `minecraft:dandelion` predicted no, probe yes
-- hanging: `minecraft:dark_oak_sapling` predicted yes, probe no
 - vpot: `minecraft:dark_oak_sapling` predicted no, probe yes
 - vbox: `minecraft:dark_oak_sapling` predicted no, probe yes
-- hanging: `minecraft:dead_bush` predicted yes, probe no
 - vpot: `minecraft:dead_bush` predicted no, probe yes
 - vbox: `minecraft:dead_bush` predicted no, probe yes
-- hanging: `minecraft:fern` predicted yes, probe no
 - vpot: `minecraft:fern` predicted no, probe yes
 - vbox: `minecraft:fern` predicted no, probe yes
-- hanging: `minecraft:flowering_azalea` predicted yes, probe no
 - fbox: `minecraft:flowering_azalea` predicted yes, probe no
-- framed: `minecraft:flowering_azalea_leaves` predicted no, probe yes
 - vbox: `minecraft:flowering_azalea_leaves` predicted no, probe yes
 - planter: `minecraft:flowering_azalea_leaves` predicted no, probe yes
-- hanging: `minecraft:glow_berries` predicted yes, probe no
 - fbox: `minecraft:glow_berries` predicted no, probe yes
 - vbox: `minecraft:glow_berries` predicted no, probe yes
 - fbox: `minecraft:glow_lichen` predicted no, probe yes
 - vbox: `minecraft:glow_lichen` predicted no, probe yes
-- hanging: `minecraft:grass` predicted yes, probe no
 - vpot: `minecraft:grass` predicted no, probe yes
 - vbox: `minecraft:grass` predicted no, probe yes
-- hanging: `minecraft:jungle_sapling` predicted yes, probe no
 - vpot: `minecraft:jungle_sapling` predicted no, probe yes
 - vbox: `minecraft:jungle_sapling` predicted no, probe yes
-- hanging: `minecraft:large_fern` predicted yes, probe no
 - vpot: `minecraft:large_fern` predicted no, probe yes
-- hanging: `minecraft:lilac` predicted yes, probe no
 - vbox: `minecraft:lilac` predicted no, probe yes
-- hanging: `minecraft:lily_of_the_valley` predicted yes, probe no
 - vpot: `minecraft:lily_of_the_valley` predicted no, probe yes
 - vpot: `minecraft:lily_pad` predicted no, probe yes
 - planter: `minecraft:lily_pad` predicted yes, probe no
-- hanging: `minecraft:mangrove_propagule` predicted yes, probe no
 - vpot: `minecraft:mangrove_propagule` predicted no, probe yes
 - vbox: `minecraft:mangrove_propagule` predicted no, probe yes
-- framed: `minecraft:melon` predicted no, probe yes
 - vpot: `minecraft:melon` predicted no, probe yes
-- hanging: `minecraft:melon_seeds` predicted yes, probe no
 - vpot: `minecraft:melon_seeds` predicted no, probe yes
 - vbox: `minecraft:melon_seeds` predicted no, probe yes
-- framed: `minecraft:moss_block` predicted no, probe yes
 - planter: `minecraft:moss_block` predicted no, probe yes
-- hanging: `minecraft:nether_sprouts` predicted yes, probe no
 - vpot: `minecraft:nether_sprouts` predicted no, probe yes
 - vbox: `minecraft:nether_sprouts` predicted no, probe yes
-- hanging: `minecraft:nether_wart` predicted yes, probe no
 - vpot: `minecraft:nether_wart` predicted no, probe yes
 - vbox: `minecraft:nether_wart` predicted no, probe yes
-- hanging: `minecraft:oak_sapling` predicted yes, probe no
 - vpot: `minecraft:oak_sapling` predicted no, probe yes
 - vbox: `minecraft:oak_sapling` predicted no, probe yes
-- hanging: `minecraft:orange_tulip` predicted yes, probe no
 - vpot: `minecraft:orange_tulip` predicted no, probe yes
-- hanging: `minecraft:oxeye_daisy` predicted yes, probe no
 - vpot: `minecraft:oxeye_daisy` predicted no, probe yes
-- hanging: `minecraft:peony` predicted yes, probe no
 - vbox: `minecraft:peony` predicted no, probe yes
-- hanging: `minecraft:pink_tulip` predicted yes, probe no
 - vpot: `minecraft:pink_tulip` predicted no, probe yes
-- hanging: `minecraft:poppy` predicted yes, probe no
 - vpot: `minecraft:poppy` predicted no, probe yes
-- hanging: `minecraft:potato` predicted yes, probe no
 - vpot: `minecraft:potato` predicted no, probe yes
 - vbox: `minecraft:potato` predicted no, probe yes
-- framed: `minecraft:pumpkin` predicted no, probe yes
 - vpot: `minecraft:pumpkin` predicted no, probe yes
-- hanging: `minecraft:pumpkin_seeds` predicted yes, probe no
 - vpot: `minecraft:pumpkin_seeds` predicted no, probe yes
 - vbox: `minecraft:pumpkin_seeds` predicted no, probe yes
-- hanging: `minecraft:red_mushroom` predicted yes, probe no
 - vpot: `minecraft:red_mushroom` predicted no, probe yes
 - vbox: `minecraft:red_mushroom` predicted no, probe yes
-- hanging: `minecraft:red_tulip` predicted yes, probe no
 - vpot: `minecraft:red_tulip` predicted no, probe yes
-- hanging: `minecraft:rose_bush` predicted yes, probe no
 - vbox: `minecraft:rose_bush` predicted no, probe yes
-- hanging: `minecraft:sea_pickle` predicted yes, probe no
 - vpot: `minecraft:sea_pickle` predicted no, probe yes
 - vbox: `minecraft:sea_pickle` predicted no, probe yes
 - planter: `minecraft:sea_pickle` predicted yes, probe no
@@ -168,40 +121,25 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 - planter: `minecraft:seagrass` predicted yes, probe no
 - vpot: `minecraft:small_dripleaf` predicted no, probe yes
 - planter: `minecraft:small_dripleaf` predicted yes, probe no
-- hanging: `minecraft:spruce_sapling` predicted yes, probe no
 - vpot: `minecraft:spruce_sapling` predicted no, probe yes
 - vbox: `minecraft:spruce_sapling` predicted no, probe yes
-- hanging: `minecraft:sugar_cane` predicted yes, probe no
 - vpot: `minecraft:sugar_cane` predicted no, probe yes
-- hanging: `minecraft:sunflower` predicted yes, probe no
 - vbox: `minecraft:sunflower` predicted no, probe yes
-- hanging: `minecraft:sweet_berries` predicted yes, probe no
 - vpot: `minecraft:sweet_berries` predicted no, probe yes
 - planter: `minecraft:sweet_berries` predicted yes, probe no
-- hanging: `minecraft:tall_grass` predicted yes, probe no
 - vpot: `minecraft:tall_grass` predicted no, probe yes
-- hanging: `minecraft:twisting_vines` predicted yes, probe no
-- hanging: `minecraft:vine` predicted yes, probe no
-- hanging: `minecraft:warped_fungus` predicted yes, probe no
 - vpot: `minecraft:warped_fungus` predicted no, probe yes
 - vbox: `minecraft:warped_fungus` predicted no, probe yes
-- hanging: `minecraft:warped_roots` predicted yes, probe no
 - vpot: `minecraft:warped_roots` predicted no, probe yes
 - vbox: `minecraft:warped_roots` predicted no, probe yes
-- hanging: `minecraft:weeping_vines` predicted yes, probe no
-- hanging: `minecraft:wheat_seeds` predicted yes, probe no
 - vpot: `minecraft:wheat_seeds` predicted no, probe yes
-- hanging: `minecraft:white_tulip` predicted yes, probe no
 - vpot: `minecraft:white_tulip` predicted no, probe yes
-- hanging: `minecraft:wither_rose` predicted yes, probe no
 - vpot: `minecraft:wither_rose` predicted no, probe yes
 - vpot: `alexsmobs:banana_peel` predicted no, probe yes
-- hanging: `architects_palette:twisted_sapling` predicted yes, probe no
 - vpot: `architects_palette:twisted_sapling` predicted no, probe yes
 - vbox: `architects_palette:twisted_sapling` predicted no, probe yes
-- hanging: `berry_good:glow_berry_pips` predicted yes, probe no
-- hanging: `berry_good:sweet_berry_pips` predicted yes, probe no
 - vpot: `berry_good:sweet_berry_pips` predicted no, probe yes
+- vpot: `biomancy:primal_bloom` predicted no, probe yes
 - vpot: `biomesoplenty:eyebulb` predicted no, probe yes
 - planter: `biomesoplenty:eyebulb` predicted yes, probe no
 - vpot: `botania:agricarnation` predicted no, probe yes
@@ -475,37 +413,21 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 - vpot: `botania:yellow_mystical_flower` predicted no, probe yes
 - vpot: `botania:yellow_petal` predicted no, probe yes
 - vpot: `botania:yellow_shiny_flower` predicted no, probe yes
-- hanging: `bushierflowers:grown_allium` predicted yes, probe no
 - vpot: `bushierflowers:grown_allium` predicted no, probe yes
-- hanging: `bushierflowers:grown_azure_bluet` predicted yes, probe no
 - vpot: `bushierflowers:grown_azure_bluet` predicted no, probe yes
-- hanging: `bushierflowers:grown_blue_orchid` predicted yes, probe no
 - vpot: `bushierflowers:grown_blue_orchid` predicted no, probe yes
-- hanging: `bushierflowers:grown_cornflower` predicted yes, probe no
 - vpot: `bushierflowers:grown_cornflower` predicted no, probe yes
-- hanging: `bushierflowers:grown_dandelion` predicted yes, probe no
 - vpot: `bushierflowers:grown_dandelion` predicted no, probe yes
-- hanging: `bushierflowers:grown_lily` predicted yes, probe no
 - vpot: `bushierflowers:grown_lily` predicted no, probe yes
-- hanging: `bushierflowers:grown_orange_tulip` predicted yes, probe no
 - vpot: `bushierflowers:grown_orange_tulip` predicted no, probe yes
-- hanging: `bushierflowers:grown_oxeye_daisy` predicted yes, probe no
 - vpot: `bushierflowers:grown_oxeye_daisy` predicted no, probe yes
-- hanging: `bushierflowers:grown_pink_tulip` predicted yes, probe no
 - vpot: `bushierflowers:grown_pink_tulip` predicted no, probe yes
-- hanging: `bushierflowers:grown_poppy` predicted yes, probe no
 - vpot: `bushierflowers:grown_poppy` predicted no, probe yes
-- hanging: `bushierflowers:grown_red_tulip` predicted yes, probe no
 - vpot: `bushierflowers:grown_red_tulip` predicted no, probe yes
-- hanging: `bushierflowers:grown_white_tulip` predicted yes, probe no
 - vpot: `bushierflowers:grown_white_tulip` predicted no, probe yes
-- hanging: `bushierflowers:grown_wither_rose` predicted yes, probe no
 - vpot: `bushierflowers:grown_wither_rose` predicted no, probe yes
-- hanging: `buzzier_bees:buttercup` predicted yes, probe no
 - vpot: `buzzier_bees:buttercup` predicted no, probe yes
-- hanging: `buzzier_bees:pink_clover` predicted yes, probe no
 - vpot: `buzzier_bees:pink_clover` predicted no, probe yes
-- hanging: `buzzier_bees:white_clover` predicted yes, probe no
 - vpot: `buzzier_bees:white_clover` predicted no, probe yes
 - vpot: `corn_delight:corn_seeds` predicted no, probe yes
 - vpot: `corn_delight:wild_corn` predicted no, probe yes
@@ -547,16 +469,12 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 - planter: `farmersdelight:wild_rice` predicted yes, probe no
 - vpot: `farmersdelight:wild_tomatoes` predicted no, probe yes
 - vbox: `farmersdelight:wild_tomatoes` predicted no, probe yes
-- hanging: `farmersrespite:coffee_beans` predicted yes, probe no
 - vpot: `farmersrespite:coffee_beans` predicted no, probe yes
 - planter: `farmersrespite:coffee_beans` predicted yes, probe no
-- hanging: `farmersrespite:tea_seeds` predicted yes, probe no
 - vpot: `farmersrespite:tea_seeds` predicted no, probe yes
 - planter: `farmersrespite:tea_seeds` predicted yes, probe no
-- hanging: `farmersrespite:wild_coffee_bush` predicted yes, probe no
 - vpot: `farmersrespite:wild_coffee_bush` predicted no, probe yes
 - planter: `farmersrespite:wild_coffee_bush` predicted yes, probe no
-- hanging: `farmersrespite:wild_tea_bush` predicted yes, probe no
 - vpot: `farmersrespite:wild_tea_bush` predicted no, probe yes
 - vpot: `fireflybushport:firefly_bush` predicted no, probe yes
 - vpot: `floralench:allium_bush` predicted no, probe yes
@@ -576,50 +494,36 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 - vpot: `floralench:sunflower_bush` predicted no, probe yes
 - vpot: `floralench:white_tulip_bush` predicted no, probe yes
 - vpot: `floralench:wither_rose_bush` predicted no, probe yes
-- hanging: `fruitsdelight:apple_sapling` predicted yes, probe no
 - vpot: `fruitsdelight:apple_sapling` predicted no, probe yes
-- hanging: `fruitsdelight:bayberry_sapling` predicted yes, probe no
 - vpot: `fruitsdelight:bayberry_sapling` predicted no, probe yes
 - vbox: `fruitsdelight:bayberry_sapling` predicted no, probe yes
 - vpot: `fruitsdelight:blueberry` predicted no, probe yes
 - vpot: `fruitsdelight:blueberry_bush` predicted no, probe yes
 - vpot: `fruitsdelight:cranberry` predicted no, probe yes
-- hanging: `fruitsdelight:durian_sapling` predicted yes, probe no
 - vpot: `fruitsdelight:durian_sapling` predicted no, probe yes
 - vbox: `fruitsdelight:durian_sapling` predicted no, probe yes
-- hanging: `fruitsdelight:fig_sapling` predicted yes, probe no
 - vpot: `fruitsdelight:fig_sapling` predicted no, probe yes
 - vbox: `fruitsdelight:fig_sapling` predicted no, probe yes
-- framed: `fruitsdelight:hamimelon` predicted no, probe yes
 - vpot: `fruitsdelight:hamimelon` predicted no, probe yes
 - vpot: `fruitsdelight:hamimelon_seeds` predicted no, probe yes
-- hanging: `fruitsdelight:hawberry_sapling` predicted yes, probe no
 - vpot: `fruitsdelight:hawberry_sapling` predicted no, probe yes
 - vbox: `fruitsdelight:hawberry_sapling` predicted no, probe yes
-- hanging: `fruitsdelight:kiwi_sapling` predicted yes, probe no
 - vpot: `fruitsdelight:kiwi_sapling` predicted no, probe yes
 - vbox: `fruitsdelight:kiwi_sapling` predicted no, probe yes
 - vpot: `fruitsdelight:lemon_seeds` predicted no, probe yes
 - vpot: `fruitsdelight:lemon_tree` predicted no, probe yes
-- hanging: `fruitsdelight:lychee_sapling` predicted yes, probe no
 - vpot: `fruitsdelight:lychee_sapling` predicted no, probe yes
 - vbox: `fruitsdelight:lychee_sapling` predicted no, probe yes
-- hanging: `fruitsdelight:mango_sapling` predicted yes, probe no
 - vpot: `fruitsdelight:mango_sapling` predicted no, probe yes
 - vbox: `fruitsdelight:mango_sapling` predicted no, probe yes
-- hanging: `fruitsdelight:mangosteen_sapling` predicted yes, probe no
 - vpot: `fruitsdelight:mangosteen_sapling` predicted no, probe yes
 - vbox: `fruitsdelight:mangosteen_sapling` predicted no, probe yes
-- hanging: `fruitsdelight:orange_sapling` predicted yes, probe no
 - vpot: `fruitsdelight:orange_sapling` predicted no, probe yes
 - vbox: `fruitsdelight:orange_sapling` predicted no, probe yes
-- hanging: `fruitsdelight:peach_sapling` predicted yes, probe no
 - vpot: `fruitsdelight:peach_sapling` predicted no, probe yes
 - vbox: `fruitsdelight:peach_sapling` predicted no, probe yes
-- hanging: `fruitsdelight:pear_sapling` predicted yes, probe no
 - vpot: `fruitsdelight:pear_sapling` predicted no, probe yes
 - vbox: `fruitsdelight:pear_sapling` predicted no, probe yes
-- hanging: `fruitsdelight:persimmon_sapling` predicted yes, probe no
 - vpot: `fruitsdelight:persimmon_sapling` predicted no, probe yes
 - vbox: `fruitsdelight:persimmon_sapling` predicted no, probe yes
 - vpot: `fruitsdelight:pineapple_sapling` predicted no, probe yes
@@ -632,75 +536,53 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 - vpot: `fungidelight:morel_mushroom` predicted no, probe yes
 - vbox: `fungidelight:morel_mushroom` predicted no, probe yes
 - vpot: `fungidelight:morel_mushroom_colony` predicted no, probe yes
-- hanging: `hearthandharvest:blue_mum` predicted yes, probe no
 - vpot: `hearthandharvest:blue_mum` predicted no, probe yes
-- hanging: `hearthandharvest:light_blue_mum` predicted yes, probe no
 - vpot: `hearthandharvest:light_blue_mum` predicted no, probe yes
-- hanging: `hearthandharvest:orange_mum` predicted yes, probe no
 - vpot: `hearthandharvest:orange_mum` predicted no, probe yes
-- hanging: `hearthandharvest:pink_mum` predicted yes, probe no
 - vpot: `hearthandharvest:pink_mum` predicted no, probe yes
-- hanging: `hearthandharvest:purple_mum` predicted yes, probe no
 - vpot: `hearthandharvest:purple_mum` predicted no, probe yes
 - vpot: `hearthandharvest:raspberry_pips` predicted no, probe yes
-- hanging: `hearthandharvest:red_mum` predicted yes, probe no
 - vpot: `hearthandharvest:red_mum` predicted no, probe yes
-- hanging: `hearthandharvest:white_mum` predicted yes, probe no
 - vpot: `hearthandharvest:white_mum` predicted no, probe yes
 - vpot: `hearthandharvest:wild_hops` predicted no, probe yes
-- hanging: `hearthandharvest:yellow_mum` predicted yes, probe no
 - vpot: `hearthandharvest:yellow_mum` predicted no, probe yes
 - vpot: `immersive_weathering:frosty_fern` predicted no, probe yes
 - vpot: `immersive_weathering:frosty_grass` predicted no, probe yes
 - vpot: `immersive_weathering:weeds` predicted no, probe yes
 - planter: `immersive_weathering:weeds` predicted yes, probe no
-- hanging: `immersiveengineering:seed` predicted yes, probe no
 - vpot: `immersiveengineering:seed` predicted no, probe yes
 - vpot: `miners_delight:cave_carrot` predicted no, probe yes
-- hanging: `miners_delight:gossypium` predicted yes, probe no
 - vpot: `miners_delight:gossypium` predicted no, probe yes
 - vpot: `miners_delight:wild_cave_carrots` predicted no, probe yes
 - vpot: `myrtrees:rubberwood_sapling` predicted no, probe yes
 - vbox: `myrtrees:rubberwood_sapling` predicted no, probe yes
-- hanging: `neapolitan:banana_frond` predicted yes, probe no
 - vpot: `neapolitan:banana_frond` predicted no, probe yes
 - planter: `neapolitan:banana_frond` predicted yes, probe no
-- hanging: `neapolitan:mint_sprout` predicted yes, probe no
 - vpot: `neapolitan:mint_sprout` predicted no, probe yes
 - vpot: `neapolitan:strawberry_pips` predicted no, probe yes
 - vpot: `nethersdelight:crimson_fungus_colony` predicted no, probe yes
 - planter: `nethersdelight:crimson_fungus_colony` predicted yes, probe no
-- hanging: `nethersdelight:mimicarnation` predicted yes, probe no
 - vpot: `nethersdelight:mimicarnation` predicted no, probe yes
 - vpot: `nethersdelight:propelplant_cane` predicted no, probe yes
 - planter: `nethersdelight:propelplant_cane` predicted yes, probe no
 - vpot: `nethersdelight:warped_fungus_colony` predicted no, probe yes
 - planter: `nethersdelight:warped_fungus_colony` predicted yes, probe no
-- hanging: `quark:ancient_sapling` predicted yes, probe no
 - vpot: `quark:ancient_sapling` predicted no, probe yes
 - vbox: `quark:ancient_sapling` predicted no, probe yes
-- hanging: `quark:blue_blossom_sapling` predicted yes, probe no
 - vpot: `quark:blue_blossom_sapling` predicted no, probe yes
 - vbox: `quark:blue_blossom_sapling` predicted no, probe yes
-- hanging: `quark:glow_lichen_growth` predicted yes, probe no
 - vpot: `quark:glow_lichen_growth` predicted no, probe yes
 - vbox: `quark:glow_lichen_growth` predicted no, probe yes
-- hanging: `quark:glow_shroom` predicted yes, probe no
 - vpot: `quark:glow_shroom` predicted no, probe yes
 - vbox: `quark:glow_shroom` predicted no, probe yes
-- hanging: `quark:lavender_blossom_sapling` predicted yes, probe no
 - vpot: `quark:lavender_blossom_sapling` predicted no, probe yes
 - vbox: `quark:lavender_blossom_sapling` predicted no, probe yes
-- hanging: `quark:orange_blossom_sapling` predicted yes, probe no
 - vpot: `quark:orange_blossom_sapling` predicted no, probe yes
 - vbox: `quark:orange_blossom_sapling` predicted no, probe yes
-- hanging: `quark:pink_blossom_sapling` predicted yes, probe no
 - vpot: `quark:pink_blossom_sapling` predicted no, probe yes
 - vbox: `quark:pink_blossom_sapling` predicted no, probe yes
-- hanging: `quark:red_blossom_sapling` predicted yes, probe no
 - vpot: `quark:red_blossom_sapling` predicted no, probe yes
 - vbox: `quark:red_blossom_sapling` predicted no, probe yes
-- hanging: `quark:yellow_blossom_sapling` predicted yes, probe no
 - vpot: `quark:yellow_blossom_sapling` predicted no, probe yes
 - vbox: `quark:yellow_blossom_sapling` predicted no, probe yes
 - vpot: `rusticdelight:bell_pepper_seeds` predicted no, probe yes
@@ -708,37 +590,27 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 - vpot: `rusticdelight:cotton_seeds` predicted no, probe yes
 - vpot: `rusticdelight:dark_bell_pepper_seeds` predicted no, probe yes
 - vpot: `rusticdelight:pale_bell_pepper_seeds` predicted no, probe yes
-- hanging: `rusticdelight:wild_bell_peppers` predicted yes, probe no
 - vpot: `rusticdelight:wild_bell_peppers` predicted no, probe yes
 - vbox: `rusticdelight:wild_bell_peppers` predicted no, probe yes
-- hanging: `rusticdelight:wild_coffee` predicted yes, probe no
 - vpot: `rusticdelight:wild_coffee` predicted no, probe yes
 - vbox: `rusticdelight:wild_coffee` predicted no, probe yes
-- hanging: `rusticdelight:wild_cotton` predicted yes, probe no
 - vpot: `rusticdelight:wild_cotton` predicted no, probe yes
 - vbox: `rusticdelight:wild_cotton` predicted no, probe yes
-- hanging: `rusticdelight:wild_dark_bell_peppers` predicted yes, probe no
 - vpot: `rusticdelight:wild_dark_bell_peppers` predicted no, probe yes
 - vbox: `rusticdelight:wild_dark_bell_peppers` predicted no, probe yes
-- hanging: `rusticdelight:wild_pale_bell_peppers` predicted yes, probe no
 - vpot: `rusticdelight:wild_pale_bell_peppers` predicted no, probe yes
 - vbox: `rusticdelight:wild_pale_bell_peppers` predicted no, probe yes
-- hanging: `supplementaries:flax_seeds` predicted yes, probe no
 - vpot: `supplementaries:flax_seeds` predicted no, probe yes
 - vpot: `supplementaries:wild_flax` predicted no, probe yes
-- hanging: `twigs:azalea_flowers` predicted yes, probe no
 - vpot: `twigs:bamboo_leaves` predicted no, probe yes
 - vpot: `upgrade_aquatic:beachgrass` predicted no, probe yes
 - planter: `upgrade_aquatic:beachgrass` predicted yes, probe no
 - planter: `upgrade_aquatic:flowering_rush` predicted yes, probe no
-- hanging: `upgrade_aquatic:pink_searocket` predicted yes, probe no
 - vpot: `upgrade_aquatic:pink_searocket` predicted no, probe yes
-- hanging: `upgrade_aquatic:river_sapling` predicted yes, probe no
 - vpot: `upgrade_aquatic:river_sapling` predicted no, probe yes
 - vbox: `upgrade_aquatic:river_sapling` predicted no, probe yes
 - vpot: `upgrade_aquatic:tall_beachgrass` predicted no, probe yes
 - planter: `upgrade_aquatic:tall_beachgrass` predicted yes, probe no
-- hanging: `upgrade_aquatic:white_searocket` predicted yes, probe no
 - vpot: `upgrade_aquatic:white_searocket` predicted no, probe yes
 - vpot: `veggiesdelight:broccoli_seeds` predicted no, probe yes
 - vpot: `veggiesdelight:cauliflower_seeds` predicted no, probe yes
@@ -805,96 +677,96 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 
 | Plant | Kind | Flower pot | Framed pot | Hanging pot (Supp.) | Flower box (Supp.) | Planter box (AF) | Hanging pot (Beautify) | Large pot (Floral) | Vinery pot | Vinery box | Silt pot (Twigs) | Planter (Supp.) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `acacia_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `allium` | flower | Y | Y |  | Y | Y | Y | Y | Y | Y | Y | Y |
-| `azalea` | sapling | Y | Y |  |  |  |  |  |  |  |  | Y |
-| `azure_bluet` | flower | Y | Y |  | Y | Y | Y | Y | Y | Y | Y | Y |
-| `bamboo` | cactus / cane | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `beetroot_seeds` | crop / seed | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
+| `acacia_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `allium` | flower | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| `azalea` | sapling | Y | Y | Y |  |  |  |  |  |  |  | Y |
+| `azure_bluet` | flower | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| `bamboo` | cactus / cane | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `beetroot_seeds` | crop / seed | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
 | `big_dripleaf` | other |  |  |  |  |  |  |  |  |  |  |  |
-| `birch_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `blue_orchid` | flower | Y | Y |  | Y | Y | Y | Y | Y | Y | Y | Y |
+| `birch_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `blue_orchid` | flower | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
 | `brain_coral` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `brain_coral_fan` | water |  |  |  |  |  |  |  |  |  |  |  |
-| `brown_mushroom` | mushroom | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
+| `brown_mushroom` | mushroom | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
 | `bubble_coral` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `bubble_coral_fan` | water |  |  |  |  |  |  |  |  |  |  |  |
-| `cactus` | cactus / cane | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `carrot` | crop / seed | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `chorus_flower` | cactus / cane | Y | Y |  | Y | Y |  |  |  | Y |  |  |
+| `cactus` | cactus / cane | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `carrot` | crop / seed | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `chorus_flower` | cactus / cane | Y | Y | Y | Y | Y |  |  |  | Y |  |  |
 | `chorus_plant` | cactus / cane |  |  |  |  |  |  |  |  |  |  |  |
-| `cocoa_beans` | crop / seed | Y | Y |  | Y | Y |  |  |  | Y |  |  |
-| `cornflower` | flower | Y | Y |  | Y | Y | Y | Y | Y | Y | Y | Y |
-| `crimson_fungus` | mushroom | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `crimson_roots` | grass / fern | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `dandelion` | flower | Y | Y |  | Y | Y | Y | Y | Y | Y | Y | Y |
-| `dark_oak_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
+| `cocoa_beans` | crop / seed | Y | Y | Y | Y | Y |  |  |  | Y |  |  |
+| `cornflower` | flower | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| `crimson_fungus` | mushroom | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `crimson_roots` | grass / fern | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `dandelion` | flower | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| `dark_oak_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
 | `dead_brain_coral` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `dead_brain_coral_fan` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `dead_bubble_coral` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `dead_bubble_coral_fan` | water |  |  |  |  |  |  |  |  |  |  |  |
-| `dead_bush` | grass / fern | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
+| `dead_bush` | grass / fern | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
 | `dead_fire_coral` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `dead_fire_coral_fan` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `dead_horn_coral` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `dead_horn_coral_fan` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `dead_tube_coral` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `dead_tube_coral_fan` | water |  |  |  |  |  |  |  |  |  |  |  |
-| `fern` | grass / fern | Y | Y |  | Y | Y | Y |  | Y | Y |  | Y |
+| `fern` | grass / fern | Y | Y | Y | Y | Y | Y |  | Y | Y |  | Y |
 | `fire_coral` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `fire_coral_fan` | water |  |  |  |  |  |  |  |  |  |  |  |
-| `flowering_azalea` | flower | Y | Y |  |  |  |  |  |  |  |  | Y |
-| `flowering_azalea_leaves` | flower |  | Y |  | Y | Y |  |  |  | Y |  | Y |
-| `glow_berries` | vine | Y | Y |  | Y | Y | Y |  |  | Y |  |  |
+| `flowering_azalea` | flower | Y | Y | Y |  |  |  |  |  |  |  | Y |
+| `flowering_azalea_leaves` | flower |  |  |  | Y | Y |  |  |  | Y |  | Y |
+| `glow_berries` | vine | Y | Y | Y | Y | Y | Y |  |  | Y |  |  |
 | `glow_lichen` | vine |  |  |  | Y | Y | Y |  |  | Y |  |  |
-| `grass` | grass / fern | Y | Y |  | Y | Y | Y |  | Y | Y |  | Y |
+| `grass` | grass / fern | Y | Y | Y | Y | Y | Y |  | Y | Y |  | Y |
 | `hanging_roots` | grass / fern |  |  |  |  |  |  |  |  |  |  |  |
 | `horn_coral` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `horn_coral_fan` | water |  |  |  |  |  |  |  |  |  |  |  |
-| `jungle_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
+| `jungle_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
 | `kelp` | water |  |  |  |  |  |  |  |  |  |  |  |
-| `large_fern` | grass / fern | Y | Y |  | Y |  |  |  | Y |  |  | Y |
-| `lilac` | tall flower | Y | Y |  | Y | Y | Y | Y | Y | Y |  | Y |
-| `lily_of_the_valley` | flower | Y | Y |  | Y | Y | Y | Y | Y | Y | Y | Y |
+| `large_fern` | grass / fern | Y | Y | Y | Y |  |  |  | Y |  |  | Y |
+| `lilac` | tall flower | Y | Y | Y | Y | Y | Y | Y | Y | Y |  | Y |
+| `lily_of_the_valley` | flower | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
 | `lily_pad` | water |  |  |  |  |  |  |  | Y |  |  |  |
-| `mangrove_propagule` | flower | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `melon` | crop / seed |  | Y |  |  |  |  |  | Y |  |  | Y |
-| `melon_seeds` | crop / seed | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `moss_block` | other |  | Y |  |  |  |  |  |  |  |  | Y |
-| `nether_sprouts` | grass / fern | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `nether_wart` | crop / seed | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `oak_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `orange_tulip` | flower | Y | Y |  | Y | Y | Y | Y | Y | Y | Y | Y |
-| `oxeye_daisy` | flower | Y | Y |  | Y | Y | Y | Y | Y | Y | Y | Y |
-| `peony` | tall flower | Y | Y |  | Y | Y | Y | Y | Y | Y |  | Y |
-| `pink_tulip` | flower | Y | Y |  | Y | Y | Y | Y | Y | Y | Y | Y |
-| `poppy` | flower | Y | Y |  | Y | Y | Y | Y | Y | Y | Y | Y |
-| `potato` | crop / seed | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `pumpkin` | crop / seed |  | Y |  |  |  |  |  | Y |  |  | Y |
-| `pumpkin_seeds` | crop / seed | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `red_mushroom` | mushroom | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `red_tulip` | flower | Y | Y |  | Y | Y | Y | Y | Y | Y | Y | Y |
-| `rose_bush` | tall flower | Y | Y |  | Y | Y | Y | Y | Y | Y |  | Y |
+| `mangrove_propagule` | flower | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `melon` | crop / seed |  |  |  |  |  |  |  | Y |  |  | Y |
+| `melon_seeds` | crop / seed | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `moss_block` | other |  |  |  |  |  |  |  |  |  |  | Y |
+| `nether_sprouts` | grass / fern | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `nether_wart` | crop / seed | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `oak_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `orange_tulip` | flower | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| `oxeye_daisy` | flower | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| `peony` | tall flower | Y | Y | Y | Y | Y | Y | Y | Y | Y |  | Y |
+| `pink_tulip` | flower | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| `poppy` | flower | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| `potato` | crop / seed | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `pumpkin` | crop / seed |  |  |  |  |  |  |  | Y |  |  | Y |
+| `pumpkin_seeds` | crop / seed | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `red_mushroom` | mushroom | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `red_tulip` | flower | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| `rose_bush` | tall flower | Y | Y | Y | Y | Y | Y | Y | Y | Y |  | Y |
 | `sculk_vein` | vine |  |  |  |  |  |  |  |  |  |  |  |
-| `sea_pickle` | water | Y | Y |  | Y | Y |  |  | Y | Y |  |  |
+| `sea_pickle` | water | Y | Y | Y | Y | Y |  |  | Y | Y |  |  |
 | `seagrass` | water |  |  |  |  |  |  |  | Y |  |  |  |
 | `small_dripleaf` | grass / fern |  |  |  |  |  |  |  | Y |  |  |  |
 | `spore_blossom` | other |  |  |  |  |  |  |  |  |  |  |  |
-| `spruce_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `sugar_cane` | cactus / cane | Y | Y |  | Y |  |  |  | Y |  |  | Y |
-| `sunflower` | tall flower | Y | Y |  | Y | Y | Y | Y | Y | Y |  | Y |
-| `sweet_berries` | crop / seed | Y | Y |  | Y |  | Y |  | Y |  |  |  |
-| `tall_grass` | grass / fern | Y | Y |  | Y |  |  |  | Y |  |  | Y |
+| `spruce_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `sugar_cane` | cactus / cane | Y | Y | Y | Y |  |  |  | Y |  |  | Y |
+| `sunflower` | tall flower | Y | Y | Y | Y | Y | Y | Y | Y | Y |  | Y |
+| `sweet_berries` | crop / seed | Y | Y | Y | Y |  | Y |  | Y |  |  |  |
+| `tall_grass` | grass / fern | Y | Y | Y | Y |  |  |  | Y |  |  | Y |
 | `tube_coral` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `tube_coral_fan` | water |  |  |  |  |  |  |  |  |  |  |  |
-| `twisting_vines` | vine | Y | Y |  | Y |  | Y |  |  |  |  |  |
-| `vine` | vine | Y | Y |  | Y |  | Y |  |  |  |  |  |
-| `warped_fungus` | mushroom | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `warped_roots` | grass / fern | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `weeping_vines` | vine | Y | Y |  | Y |  | Y |  |  |  |  |  |
-| `wheat_seeds` | crop / seed | Y | Y |  | Y |  |  |  | Y |  |  | Y |
-| `white_tulip` | flower | Y | Y |  | Y | Y | Y | Y | Y | Y | Y | Y |
-| `wither_rose` | flower | Y | Y |  | Y | Y | Y | Y | Y | Y | Y | Y |
+| `twisting_vines` | vine | Y | Y | Y | Y |  | Y |  |  |  |  |  |
+| `vine` | vine | Y | Y | Y | Y |  | Y |  |  |  |  |  |
+| `warped_fungus` | mushroom | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `warped_roots` | grass / fern | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `weeping_vines` | vine | Y | Y | Y | Y |  | Y |  |  |  |  |  |
+| `wheat_seeds` | crop / seed | Y | Y | Y | Y |  |  |  | Y |  |  | Y |
+| `white_tulip` | flower | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| `wither_rose` | flower | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
 
 ### alexsmobs (2)
 
@@ -907,14 +779,21 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 
 | Plant | Kind | Flower pot | Framed pot | Hanging pot (Supp.) | Flower box (Supp.) | Planter box (AF) | Hanging pot (Beautify) | Large pot (Floral) | Vinery pot | Vinery box | Silt pot (Twigs) | Planter (Supp.) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `twisted_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
+| `twisted_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
 
 ### berry_good (2)
 
 | Plant | Kind | Flower pot | Framed pot | Hanging pot (Supp.) | Flower box (Supp.) | Planter box (AF) | Hanging pot (Beautify) | Large pot (Floral) | Vinery pot | Vinery box | Silt pot (Twigs) | Planter (Supp.) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `glow_berry_pips` | vine | Y | Y |  |  |  |  |  |  |  |  |  |
-| `sweet_berry_pips` | crop / seed | Y | Y |  |  |  |  |  | Y |  |  | Y |
+| `glow_berry_pips` | vine | Y | Y | Y |  |  |  |  |  |  |  |  |
+| `sweet_berry_pips` | crop / seed | Y | Y | Y |  |  |  |  | Y |  |  | Y |
+
+### biomancy (2)
+
+| Plant | Kind | Flower pot | Framed pot | Hanging pot (Supp.) | Flower box (Supp.) | Planter box (AF) | Hanging pot (Beautify) | Large pot (Floral) | Vinery pot | Vinery box | Silt pot (Twigs) | Planter (Supp.) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `malignant_flesh_veins` | vine |  |  |  |  |  |  |  |  |  |  |  |
+| `primal_bloom` | other |  |  |  |  |  |  |  | Y |  |  | Y |
 
 ### biomesoplenty (3)
 
@@ -1136,27 +1015,27 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 
 | Plant | Kind | Flower pot | Framed pot | Hanging pot (Supp.) | Flower box (Supp.) | Planter box (AF) | Hanging pot (Beautify) | Large pot (Floral) | Vinery pot | Vinery box | Silt pot (Twigs) | Planter (Supp.) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `grown_allium` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
-| `grown_azure_bluet` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
-| `grown_blue_orchid` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
-| `grown_cornflower` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
-| `grown_dandelion` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
-| `grown_lily` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
-| `grown_orange_tulip` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
-| `grown_oxeye_daisy` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
-| `grown_pink_tulip` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
-| `grown_poppy` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
-| `grown_red_tulip` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
-| `grown_white_tulip` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
-| `grown_wither_rose` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
+| `grown_allium` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
+| `grown_azure_bluet` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
+| `grown_blue_orchid` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
+| `grown_cornflower` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
+| `grown_dandelion` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
+| `grown_lily` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
+| `grown_orange_tulip` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
+| `grown_oxeye_daisy` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
+| `grown_pink_tulip` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
+| `grown_poppy` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
+| `grown_red_tulip` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
+| `grown_white_tulip` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
+| `grown_wither_rose` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
 
 ### buzzier_bees (3)
 
 | Plant | Kind | Flower pot | Framed pot | Hanging pot (Supp.) | Flower box (Supp.) | Planter box (AF) | Hanging pot (Beautify) | Large pot (Floral) | Vinery pot | Vinery box | Silt pot (Twigs) | Planter (Supp.) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `buttercup` | flower | Y | Y |  |  |  |  |  | Y |  | Y | Y |
-| `pink_clover` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
-| `white_clover` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
+| `buttercup` | flower | Y | Y | Y |  |  |  |  | Y |  | Y | Y |
+| `pink_clover` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
+| `white_clover` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
 
 ### corn_delight (2)
 
@@ -1218,10 +1097,10 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 
 | Plant | Kind | Flower pot | Framed pot | Hanging pot (Supp.) | Flower box (Supp.) | Planter box (AF) | Hanging pot (Beautify) | Large pot (Floral) | Vinery pot | Vinery box | Silt pot (Twigs) | Planter (Supp.) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `coffee_beans` | crop / seed | Y | Y |  |  |  |  |  | Y |  |  |  |
-| `tea_seeds` | crop / seed | Y | Y |  |  |  |  |  | Y |  |  |  |
-| `wild_coffee_bush` | grass / fern | Y | Y |  |  |  |  |  | Y |  |  |  |
-| `wild_tea_bush` | grass / fern | Y | Y |  |  |  |  |  | Y |  |  | Y |
+| `coffee_beans` | crop / seed | Y | Y | Y |  |  |  |  | Y |  |  |  |
+| `tea_seeds` | crop / seed | Y | Y | Y |  |  |  |  | Y |  |  |  |
+| `wild_coffee_bush` | grass / fern | Y | Y | Y |  |  |  |  | Y |  |  |  |
+| `wild_tea_bush` | grass / fern | Y | Y | Y |  |  |  |  | Y |  |  | Y |
 
 ### fireflybushport (1)
 
@@ -1272,26 +1151,26 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 
 | Plant | Kind | Flower pot | Framed pot | Hanging pot (Supp.) | Flower box (Supp.) | Planter box (AF) | Hanging pot (Beautify) | Large pot (Floral) | Vinery pot | Vinery box | Silt pot (Twigs) | Planter (Supp.) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `apple_sapling` | sapling | Y | Y |  |  |  |  |  | Y |  |  | Y |
-| `bayberry_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
+| `apple_sapling` | sapling | Y | Y | Y |  |  |  |  | Y |  |  | Y |
+| `bayberry_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
 | `blueberry` | other |  |  |  |  |  |  |  | Y |  |  | Y |
 | `blueberry_bush` | other |  |  |  |  |  |  |  | Y |  |  | Y |
 | `cranberry` | other |  |  |  |  |  |  |  | Y |  |  | Y |
-| `durian_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `fig_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `hamimelon` | crop / seed |  | Y |  |  |  |  |  | Y |  |  | Y |
+| `durian_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `fig_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `hamimelon` | crop / seed |  |  |  |  |  |  |  | Y |  |  | Y |
 | `hamimelon_seeds` | crop / seed |  |  |  |  |  |  |  | Y |  |  | Y |
-| `hawberry_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `kiwi_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
+| `hawberry_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `kiwi_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
 | `lemon_seeds` | grass / fern |  |  |  |  |  |  |  | Y |  |  | Y |
 | `lemon_tree` | grass / fern |  |  |  |  |  |  |  | Y |  |  | Y |
-| `lychee_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `mango_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `mangosteen_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `orange_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `peach_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `pear_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `persimmon_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
+| `lychee_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `mango_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `mangosteen_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `orange_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `peach_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `pear_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `persimmon_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
 | `pineapple_sapling` | other |  |  |  |  |  |  |  | Y |  |  |  |
 | `wild_pineapple` | other |  |  |  |  |  |  |  | Y |  |  |  |
 
@@ -1308,17 +1187,17 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 
 | Plant | Kind | Flower pot | Framed pot | Hanging pot (Supp.) | Flower box (Supp.) | Planter box (AF) | Hanging pot (Beautify) | Large pot (Floral) | Vinery pot | Vinery box | Silt pot (Twigs) | Planter (Supp.) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `blue_mum` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
+| `blue_mum` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
 | `hops` | vine |  |  |  |  |  |  |  |  |  |  |  |
-| `light_blue_mum` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
-| `orange_mum` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
-| `pink_mum` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
-| `purple_mum` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
+| `light_blue_mum` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
+| `orange_mum` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
+| `pink_mum` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
+| `purple_mum` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
 | `raspberry_pips` | crop / seed |  |  |  |  |  |  |  | Y |  |  | Y |
-| `red_mum` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
-| `white_mum` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
+| `red_mum` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
+| `white_mum` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
 | `wild_hops` | flower |  |  |  |  |  |  |  | Y |  | Y | Y |
-| `yellow_mum` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
+| `yellow_mum` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
 
 ### immersive_weathering (7)
 
@@ -1336,14 +1215,14 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 
 | Plant | Kind | Flower pot | Framed pot | Hanging pot (Supp.) | Flower box (Supp.) | Planter box (AF) | Hanging pot (Beautify) | Large pot (Floral) | Vinery pot | Vinery box | Silt pot (Twigs) | Planter (Supp.) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `seed` | crop / seed | Y | Y |  |  |  |  |  | Y |  |  | Y |
+| `seed` | crop / seed | Y | Y | Y |  |  |  |  | Y |  |  | Y |
 
 ### miners_delight (3)
 
 | Plant | Kind | Flower pot | Framed pot | Hanging pot (Supp.) | Flower box (Supp.) | Planter box (AF) | Hanging pot (Beautify) | Large pot (Floral) | Vinery pot | Vinery box | Silt pot (Twigs) | Planter (Supp.) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `cave_carrot` | crop / seed |  |  |  |  |  |  |  | Y |  |  | Y |
-| `gossypium` | flower | Y | Y |  |  |  |  |  | Y |  | Y | Y |
+| `gossypium` | flower | Y | Y | Y |  |  |  |  | Y |  | Y | Y |
 | `wild_cave_carrots` | flower |  |  |  |  |  |  |  | Y |  | Y | Y |
 
 ### myrtrees (1)
@@ -1356,8 +1235,8 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 
 | Plant | Kind | Flower pot | Framed pot | Hanging pot (Supp.) | Flower box (Supp.) | Planter box (AF) | Hanging pot (Beautify) | Large pot (Floral) | Vinery pot | Vinery box | Silt pot (Twigs) | Planter (Supp.) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `banana_frond` | other | Y | Y |  | Y |  |  |  | Y |  |  |  |
-| `mint_sprout` | other | Y | Y |  | Y |  |  |  | Y |  |  | Y |
+| `banana_frond` | other | Y | Y | Y | Y |  |  |  | Y |  |  |  |
+| `mint_sprout` | other | Y | Y | Y | Y |  |  |  | Y |  |  | Y |
 | `strawberry_pips` | other |  |  |  |  |  |  |  | Y |  |  | Y |
 
 ### nethersdelight (4)
@@ -1365,7 +1244,7 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 | Plant | Kind | Flower pot | Framed pot | Hanging pot (Supp.) | Flower box (Supp.) | Planter box (AF) | Hanging pot (Beautify) | Large pot (Floral) | Vinery pot | Vinery box | Silt pot (Twigs) | Planter (Supp.) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `crimson_fungus_colony` | mushroom |  |  |  |  |  |  |  | Y |  |  |  |
-| `mimicarnation` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
+| `mimicarnation` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
 | `propelplant_cane` | other |  |  |  |  |  |  |  | Y |  |  |  |
 | `warped_fungus_colony` | mushroom |  |  |  |  |  |  |  | Y |  |  |  |
 
@@ -1373,16 +1252,16 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 
 | Plant | Kind | Flower pot | Framed pot | Hanging pot (Supp.) | Flower box (Supp.) | Planter box (AF) | Hanging pot (Beautify) | Large pot (Floral) | Vinery pot | Vinery box | Silt pot (Twigs) | Planter (Supp.) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `ancient_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `blue_blossom_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
+| `ancient_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `blue_blossom_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
 | `cut_vine` | vine |  |  |  |  |  |  |  |  |  |  |  |
-| `glow_lichen_growth` | vine | Y | Y |  |  | Y |  |  | Y | Y |  | Y |
-| `glow_shroom` | mushroom | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `lavender_blossom_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `orange_blossom_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `pink_blossom_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `red_blossom_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
-| `yellow_blossom_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
+| `glow_lichen_growth` | vine | Y | Y | Y |  | Y |  |  | Y | Y |  | Y |
+| `glow_shroom` | mushroom | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `lavender_blossom_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `orange_blossom_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `pink_blossom_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `red_blossom_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
+| `yellow_blossom_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
 
 ### rusticdelight (10)
 
@@ -1393,24 +1272,24 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 | `cotton_seeds` | crop / seed |  |  |  |  |  |  |  | Y |  |  | Y |
 | `dark_bell_pepper_seeds` | crop / seed |  |  |  |  |  |  |  | Y |  |  | Y |
 | `pale_bell_pepper_seeds` | crop / seed |  |  |  |  |  |  |  | Y |  |  | Y |
-| `wild_bell_peppers` | flower | Y | Y |  |  | Y |  |  | Y | Y | Y | Y |
-| `wild_coffee` | flower | Y | Y |  |  | Y |  |  | Y | Y | Y | Y |
-| `wild_cotton` | flower | Y | Y |  |  | Y |  |  | Y | Y | Y | Y |
-| `wild_dark_bell_peppers` | flower | Y | Y |  |  | Y |  |  | Y | Y | Y | Y |
-| `wild_pale_bell_peppers` | flower | Y | Y |  |  | Y |  |  | Y | Y | Y | Y |
+| `wild_bell_peppers` | flower | Y | Y | Y |  | Y |  |  | Y | Y | Y | Y |
+| `wild_coffee` | flower | Y | Y | Y |  | Y |  |  | Y | Y | Y | Y |
+| `wild_cotton` | flower | Y | Y | Y |  | Y |  |  | Y | Y | Y | Y |
+| `wild_dark_bell_peppers` | flower | Y | Y | Y |  | Y |  |  | Y | Y | Y | Y |
+| `wild_pale_bell_peppers` | flower | Y | Y | Y |  | Y |  |  | Y | Y | Y | Y |
 
 ### supplementaries (2)
 
 | Plant | Kind | Flower pot | Framed pot | Hanging pot (Supp.) | Flower box (Supp.) | Planter box (AF) | Hanging pot (Beautify) | Large pot (Floral) | Vinery pot | Vinery box | Silt pot (Twigs) | Planter (Supp.) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `flax_seeds` | crop / seed | Y | Y |  | Y |  |  |  | Y |  |  | Y |
+| `flax_seeds` | crop / seed | Y | Y | Y | Y |  |  |  | Y |  |  | Y |
 | `wild_flax` | other |  |  |  |  |  |  |  | Y |  |  | Y |
 
 ### twigs (3)
 
 | Plant | Kind | Flower pot | Framed pot | Hanging pot (Supp.) | Flower box (Supp.) | Planter box (AF) | Hanging pot (Beautify) | Large pot (Floral) | Vinery pot | Vinery box | Silt pot (Twigs) | Planter (Supp.) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `azalea_flowers` | vine | Y | Y |  |  |  |  |  |  |  |  |  |
+| `azalea_flowers` | vine | Y | Y | Y |  |  |  |  |  |  |  |  |
 | `bamboo_leaves` | cactus / cane |  |  |  |  |  |  |  | Y |  |  | Y |
 | `petrified_lichen` | vine |  |  |  |  |  |  |  |  |  |  |  |
 
@@ -1458,13 +1337,13 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 | `petal_coral_fan` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `pillow_coral` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `pillow_coral_fan` | water |  |  |  |  |  |  |  |  |  |  |  |
-| `pink_searocket` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
+| `pink_searocket` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
 | `polar_kelp` | water |  |  |  | Y |  |  |  |  |  |  |  |
 | `prismarine_coral` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `prismarine_coral_fan` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `prismarine_coral_shower` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `river_leaf_pile` | vine |  |  |  |  |  |  |  |  |  |  |  |
-| `river_sapling` | sapling | Y | Y |  | Y | Y |  |  | Y | Y |  | Y |
+| `river_sapling` | sapling | Y | Y | Y | Y | Y |  |  | Y | Y |  | Y |
 | `rock_coral` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `rock_coral_fan` | water |  |  |  |  |  |  |  |  |  |  |  |
 | `silk_coral` | water |  |  |  |  |  |  |  |  |  |  |  |
@@ -1474,7 +1353,7 @@ Plants the vanilla pot (and so the framed and hanging pots) refuses, by kind:
 | `tall_beachgrass` | grass / fern |  |  |  | Y |  |  |  | Y |  |  |  |
 | `thorny_kelp` | water |  |  |  | Y |  |  |  |  |  |  |  |
 | `tongue_kelp` | water |  |  |  | Y |  |  |  |  |  |  |  |
-| `white_searocket` | flower | Y | Y |  | Y | Y |  |  | Y | Y | Y | Y |
+| `white_searocket` | flower | Y | Y | Y | Y | Y |  |  | Y | Y | Y | Y |
 
 ### veggiesdelight (13)
 
