@@ -620,12 +620,15 @@ superseded and draft rows left out; cheapest first. Runs until the owner stops i
 
 ### 2.4 Owner shot review (2026-11-30, after the stop)
 
-- PASS (owner): CQ-TSL-02, CQ-CC13-02, CQ-PS15B-04, CQ-CMP-36, CQ-CMP-37, CQ-RPI-94, CQ-RPS-12.
+- PASS (owner): CQ-TSL-02, CQ-CC13-02, CQ-PS15B-04, CQ-CMP-36, CQ-CMP-37.
 - Test faults, to rerun after the row fixes (batch 10): CQ-SINK-02 and -03 (Nausea, night, full inventory; no items
-  visible), CQ-PS15B-01 (shots out of aim: middle too far, snow shots over the void; the WTHIT lines themselves were right),
-  CQ-CMP-41 (shots were two loading screens and a death screen). CQ-CC13-03 INCONCLUSIVE (potion hover right; the HUD never
+  visible), CQ-PS15B-01 (shots out of aim: middle too far, snow shots over the void; the WTHIT lines themselves were right).
+  CQ-CC13-03 INCONCLUSIVE (potion hover right; the HUD never
   shows numerals; the inventory shot needs a hover over the effect icon).
 - Owner hand checks, shots dropped (verdict OWNER): CQ-CMP-14, -15, -18, -19, -20, -21, -22, -26 (Corpse) and CQ-RPS-05,
   -09, -14, -15 (Raspberry Pie, reviewed by the owner earlier). CQ-CMP-15's text-evidence PASS was withdrawn.
+- Later the same day (owner, AskUserQuestion), replacing the earlier verdicts: CQ-RPI-94, CQ-RPS-12 and CQ-CMP-41 are
+  owner in-game checks (verdict OWNER); CQ-CMP-41 needs no rerun. These and the hand checks above gate the wave 1 upload
+  ([plan_wave1_rebuild.md](../plan_wave1_rebuild.md) section 8).
 - Standing rule (owner): client rows that do not test effects, time or weather, or inventory start with clear-effects,
   fixed day and clear weather, and an empty inventory (gotchas.md, memory `client-rows-clean-environment`).

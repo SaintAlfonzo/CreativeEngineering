@@ -206,7 +206,9 @@ Rulings (chat and AskUserQuestion, 2026-11-30):
 - Raspberry Pie rows CQ-RPI-94, CQ-RPS-05, -09, -12, -14, -15: screenshot checks closed; each needs an in-game check.
 - CQ-CMP-41: Compat's forced Distant Horizons Nether fog stays, in the biome's color; no code change
   (`config/DistantHorizons.toml` has `colorMode = "USE_WORLD_FOG_COLOR"`). Portal fog tint is checked in game.
-- CQ-CC13-02, -03: handled by another session.
+- CQ-CC13-02, -03: handled by another session (scratch_run_2026-11-30.md 2.4: -02 PASS, -03 INCONCLUSIVE).
+- CQ-RPI-94, CQ-RPS-12 and CQ-CMP-41 confirmed as in-game checks where the run doc had recorded otherwise; CQ-CMP-41
+  needs no rerun.
 - Every in-game check below passes before upload, on the rebuilt release jars.
 
 | Rows | In-game check | Setup |
