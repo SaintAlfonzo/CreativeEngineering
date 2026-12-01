@@ -92,9 +92,32 @@ items on wool, sand and slime lie on top (first half of CQ-SINK-03), 6 and 7 sno
 | U-P4 | Section 2 checks in game on the U-P3 jars, plus the scratch rows the fixes add | U-P3 |
 | U-P5 | Release (skill `release`), order Common, Compat, Raspberry Pie | U-P4 clean |
 
+## 3c. To prompt the owner (U-P1 open items)
+
+Asked with AskUserQuestion (skill `intake`, up to 4 per call, recommended option first) before the row's build; the
+answer goes into section 1 as a ruling and the row's `decisions`. Rows and the owner's words: [plan_1.3.1.md](plan_1.3.1.md)
+section 3.
+
+| # | Row | Class | Question to prompt | Options to offer |
+|---|---|---|---|---|
+| P1 | E5 `raspberry-pie-publish #40` | open | Ladder view: how do 5 and 6+ unlocks on one point lay out? | 5 = 2x3 with one empty cell, 6 = full 2x3, 7+ adds a column (recommended); 5 = 2x2 plus one below; ASCII preview of each |
+| P2 | E6 `raspberry-pie-publish #41` | open | New diversity level for each of Speed, Strength, Haste, Regeneration (later) and Jump Boost, Night Vision, Luck, Water Breathing (earlier) | Swap the two groups' current levels pairwise (recommended); owner gives a level per effect; fold into the ladder redesign `raspberry-pie-publish #34` |
+| P3 | E8 `raspberry-pie-publish #43` | open | 'rp effect window auto aligns on left of inventory, disables movable when the inventory is closed in the shortcut was used': is this the bug seen or the wanted behavior? | Wanted: docks left of the inventory, movable only when opened by the shortcut (recommended); bug: it should stay where the player put it |
+| P4 | E12 `raspberry-pie-publish #47` | open (texture) | Source for the Adjustment bread icon | Copy the vanilla bread item texture (recommended); another bread (owner names it); sources.csv row either way |
+| P5 | E15 `raspberry-pie-publish #50` | open (texture) | Liquid Diet Log overview page: source and palette of the new inside texture | Owner names the source and palette (no default: textures are never picked by the agent) |
+| P6 | E25 `creative-compat-publish #43` | open | 'auto fill armor to cosmetic armor when its window is open': which behavior? | Shift-click armor goes to the cosmetic slots while that screen is open (recommended); worn armor is copied into empty cosmetic slots on opening |
+| P7 | E26 `creative-compat-publish #44` | open | 'add engineers gui to curios, cosmetic armor, attributes tab screens': which button or screen is the engineer's GUI? | Premise check first (find the button on the inventory screen and name its mod), then confirm with a screenshot |
+| P8 | E31 `creative-compat-publish #49` | conflict + premise | Nether fog: the owner palette (wastes dark red, basalt black, crimson light red-orange, warped dark cyan, soul sand brown) replaces the 2026-11-28 ruling of vanilla per-biome fog (`creative-compat-publish #26`)? | Owner palette, vanilla fog off in the Nether, same colors through portals, soft from 6 chunks, hard cap 12 (recommended, as written); vanilla biome colors with only the distance cap. Ask after the premise check of why no fog shows |
+| P9 | `cooking/kitchen #35` | open | 'knife vanish is in creative mod': read as 'happens in creative mode'? | Creative mode only: low priority, survival check (recommended); it is in a Creative mod's code |
+
+Premise checks before their builds, prompted only when the finding leaves two readings: E22 `creative-compat-publish #40`
+(which mod registers the face and hands slots, their icons and names), E29 `creative-compat-publish #47` (which mod draws
+the Attributes screen and its shift tip), E34 `blockrunner #24` (whether one snow layer is excluded on purpose).
+
 ## 4. History
 
 - 2026-12-01: plan written (U1); section 2 moved from plan_wave1_rebuild.md section 8.
 - 2026-12-01: wave 1 published (owner). The update needs new version numbers in the three `gradle.properties` before
   its first release build; 1.3.0 and 1.0.0 are now published versions.
 - 2026-12-01: U-P1 split and classification done (U2); the update ships in pack 1.3.1.
+- 2026-12-01: section 3c lists the open items to prompt (P1 to P9) and the premise checks.
