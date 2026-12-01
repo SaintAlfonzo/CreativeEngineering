@@ -209,7 +209,9 @@ Rulings (chat and AskUserQuestion, 2026-11-30):
 - CQ-CC13-02, -03: handled by another session (scratch_run_2026-11-30.md 2.4: -02 PASS, -03 INCONCLUSIVE).
 - CQ-RPI-94, CQ-RPS-12 and CQ-CMP-41 confirmed as in-game checks where the run doc had recorded otherwise; CQ-CMP-41
   needs no rerun.
-- Every in-game check below passes before upload, on the rebuilt release jars.
+- Every in-game check below passes before upload, on the rebuilt release jars. **Superseded 2026-12-01 (owner, chat):**
+  the checks below moved to [plan_wave1_update.md](plan_wave1_update.md) and gate the next update of the three jars,
+  not the wave 1 upload. Release jars rebuilt on 2026-12-01 (section 9).
 
 | Rows | In-game check | Setup |
 |---|---|---|
