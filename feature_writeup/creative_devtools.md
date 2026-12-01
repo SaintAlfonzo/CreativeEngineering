@@ -3,14 +3,24 @@
 Written 2026-11-01 (Creative Split wave 1, [creative_split.md](creative_split.md) 2.1, 7.6; TODO `creativesplit/devtools #4`).
 
 **Status: INSTALLED 2026-11-01 (dev `mods/`), scratch-verified: SQ-CDV-01 to -04 PASS (run rcs1, [scratch_run_2026-11-01.md](testing/scratch_run_2026-11-01.md) 6); CDV-01 to -06 in game open.** `creativedevtools-1.0.0.jar`
-(`development/creativeDevtools/build/libs/`) nests perfBot (`cdevperfbot`) and clientCapture (`cdevcapture`). patcherMod
+(`development/creativeDevtools/build/libs/`) nests perfBot (`cdevperfbot`) and clientCapture (`cdevcapture`). Creative Common
 lost the moved code in the same pass, so `/cdevgen`, `/dumpall`, the `/dump*` commands, `/cdevperf`, `/cdevplace` and the
-probes are gone from the dev instance until this jar is installed beside a rebuilt patcherMod.
+probes are gone from the dev instance until this jar is installed beside a rebuilt Creative Common.
 
 Written for: the owner and the split agents, as the execution record of the Devtools carve. Same shape as
 [creative_brewing.md](creative_brewing.md); only what is specific to Devtools is here.
 
 ## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=de8848053419 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Testing 3), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `creativesplit/devtools #4` | Testing | none | Carve Creative Devtools |
+| `generators-and-tests #18` | Testing | CQ-TXP-01, CQ-TXP-02, CQ-TXC-11, TXQ-OFF-01 to -05 | Paired client + own server runs and mismatch matrix finished; experimental Xvfb display (scratch testing expansion item 5, TX-31, TX-07) |
+| `tooling/generators-and-tests #17` | Testing | SQ-TX-19 to -23, CDV-07 | `/cdevtest` probe verbs, tick warp, random ticks and perfBot test verbs (scratch testing expansion item 3) |
+<!-- generated:status_index end open_work -->
 
 | Piece | Gradle project | Folder | Mod id | Ships |
 |---|---|---|---|---|
@@ -27,7 +37,7 @@ always beats a nested copy (creative_delight.md 14.1 point 4).
 
 - **Build:** `ce.forge-bundle` like CB. `build.gradle` copies the pack-folder script trees
   (`kubejs/data/creativedevtools/kubejs/`, `kubejs/assets/creativedevtools/kubejs/`) into the jar at the same paths and
-  fails if the startup or server tree has no `.js`. `compileOnly project(':patcherMod')` plus patcherMod's `libs/`
+  fails if the startup or server tree has no `.js`. `compileOnly project(':creativeCommon')` plus Creative Common's `libs/`
   (the IE API for the recycling diagnostics). No mixins (`mixin_configs=none`, no gated plugin).
 - **Dependencies (`mods.toml`):** `creativeengineering` mandatory, `AFTER` (becomes `creativecommon` at the Q1 swap);
   `creativecompat` is added when Compat is carved (7.6). Worldgen is an optional dependency once it exists
@@ -54,7 +64,7 @@ always beats a nested copy (creative_delight.md 14.1 point 4).
 
 ## 2. What moved
 
-Package `com.SaintAlfonzo.creativedevtools` (PM = patcherMod's `com.SaintAlfonzo.creativeengineering`).
+Package `com.SaintAlfonzo.creativedevtools` (PM = Creative Common's `com.SaintAlfonzo.creativeengineering`).
 
 | From | To | Notes |
 |---|---|---|
@@ -92,9 +102,9 @@ Tooling repointed: `tools/generators.json` readme, `tools/perf/suite/server.py` 
 (perfBot path; prep_srv also swaps in the Devtools build jar), `tools/test_worldgen_tools.sh`, the docstrings of
 `name_audit.py`, `wthit_icon_audit.py`, `diff_block_state_ranges.py`.
 
-### Structure Catalogue (added 2026-11-09)
+### Structure Catalog (added 2026-11-09)
 
-World type "Structure Catalogue" (`data/creativedevtools/worldgen/world_preset/structure_catalogue.json`): on first start it lays out every structure by family. `/cdevplace catalogue build | preview | status | stop`, switch `[features] structureCatalogue`, rules `kubejs/generation_scripts/worldgen/structure_world.json`, report `kubejs/exported/structure_catalogue_report.json`. Details and tests: [plan_structure_catalogue.md](plan_structure_catalogue.md).
+World type "Structure Catalog" (`data/creativedevtools/worldgen/world_preset/structure_catalogue.json`): on first start it lays out every structure by family. `/cdevplace catalogue build | preview | status | stop`, switch `[features] structureCatalogue`, rules `kubejs/generation_scripts/worldgen/structure_world.json`, report `kubejs/exported/structure_catalogue_report.json`. Details and tests: [plan_structure_catalogue.md](plan_structure_catalogue.md).
 
 ### /cdevtest and the perfBot test verbs (added 2026-11-15)
 
@@ -121,7 +131,7 @@ strings (the splitter strips double quotes), `none`. Unknown options and extra w
 | place | `place X Y Z STATE [flags=3]` | setBlock with those flags (18 = no updates) |
 | items | `items X Y Z R [keep]` | item entities summed by id, XP orb value; discarded unless keep |
 | entities | `entities X Y Z R [type=ID\|#TAG] [nbt]` | one line per entity (type, uuid, pos, health, name, NBT), then `n`, `by_type` |
-| use | `use X Y Z [as=NAME] [held=ITEM] [face=up] [hit=dx,dy,dz] [hand=main\|off\|both\|client] [sneak]` | block right click per hand, then both hands and the block state |
+| use | `use X Y Z [as=NAME] [held=ITEM] [face=up] [hit=dx,dy,dz] [hand=main\|off\|both\|client] [sneak] [stand=x,y,z]` | block right click per hand, then both hands and the block state; the fake player stands on the clicked block unless `stand=` names the block its feet are in |
 | useair | `useair [as=NAME] [held=ITEM] [hand=both]` | the item's air use (`zq useitem`) |
 | break | `break X Y Z [as=NAME] [held=ITEM] [keep]` | survival break (BreakEvent, harvest check, tool damage), drops within 3 |
 | kill | `kill X Y Z TYPE [n=1] [held=ITEM] [as=NAME] [fire] [keep]` | N mobs summoned as /summon and killed by a player hit of 1000; drops within 4 (XP orbs come 20 ticks later) |
@@ -132,10 +142,15 @@ strings (the splitter strips double quotes), `none`. Unknown options and extra w
 | blocktick | `blocktick X Y Z [fluid]` | the scheduled tick run now; state before and after |
 | tickwarp | `tickwarp N` / `stop` / `status` | the next N server ticks back to back (full ticks: only the wait goes); end line `end=done ticks= ms= tps=` |
 | watch | `watch X Y Z TICKS EVERY [what=state\|inv\|tank\|be] [face=]` | a `t=` line every EVERY ticks, then `end=done` |
-| recipes, rdetail, bytype, uses, makes | as `/zq` (`TEXT`, `SERIALIZER`, `ITEM`; `max=`) | recipe lines (`part=results\|start\|fields\|stepN` extras in rdetail) |
+| recipes, rdetail, bytype, uses, makes | as `/zq` (`TEXT`, `SERIALIZER`, `ITEM`; `max=`) | recipe lines (`part=fluids\|numbers\|results\|start\|fields\|stepN` extras in rdetail; a `stepN` line carries `fluids=in:<id>@<n>mB` or `-`) |
 | food, item, attrs | `food ITEM` etc. | food values read stack-sensitive; item class, stack size, use ticks; attribute modifiers per slot |
 | reg, tag, tagsof | `reg KIND REGEX`, `tag KIND TAG`, `tagsof ID` | KIND item, block, fluid, entity, block_entity_type, effect, potion, enchantment, recipe_serializer, menu, sound, attribute, biome |
 | potion, states | `potion ID [ING,ING]`, `states` | registered and brewing outputs; block-state count against 2^20 |
+| season | `season BIOME[,BIOME...]` | one line per biome: `type` (Creative Calendar's cached season type, `SeasonTypes.tagged`, read reflectively; `null` = untagged), `enabled`; error `Creative Calendar not loaded` without the jar |
+| floating | `floating X Z R [dim=]` (R up to 64) | sand, red sand and gravel with air or cave air right below, y 0 to 140: up to 10 `block pos` lines, then `n`, `shown`, `skipped_columns` |
+| under | `under X Z RCHUNKS [IDTEXT\|-] [DIM] [earth=TAG]` (RCHUNKS up to 32) | per structure start in the loaded chunks (first 30, sorted by id in each chunk; the SQ-EFB judge, `efb_judge.py under` reads it): `id chunk box pieces cols unloaded_cols air_below air_max over6 water_below water_max base_water base_earth ring foreign`; then `starts`, `skipped_chunks`. Earth tag default `creativeworldgen:earth_fill/earth` |
+| nbt | `nbt ITEM` | `item has_tag tag share_tag potion`; a bare id gets `/zq nbt`'s fixed tag `{Potion:"minecraft:water",CustomPotionColor:1}`, `id{snbt}` its own |
+| natspawn | `natspawn X Z CATEGORY [calls=1000] [keep]` (calls up to 50000) | vanilla `NaturalSpawner.spawnCategoryForChunk` run CALLS times on the loaded chunk at X Z without the mob cap (spawn lists, spawn rules, Forge spawn events, player distance 24 to 128 and the pack's shared group data are the real path; a player or bot must stand in range); mobs discarded after each call unless `keep`. One line per type `type n baby pct first first_baby` (first = the first mob of a call, the first of its pack), then `calls mobs chunk category biome nearest_player spawn_dist ms` (vanilla spawns nothing within 24 blocks of the world spawn point, so a chunk there gives almost no mobs). Added 2026-11-30 for SQ-PSM-09 |
 | layerdump | `layerdump` | plan_post_scratch_1115b.md D0: every block with an integer `layers` / `layer` / `height` / `snow_layers` / `thickness` property, min, max, collision and outline height per value (pixels), class `in_tag` (`creativecompat:passthrough_layers`), `d1_out` (D1's out rows) or `new` (owner question); `tag_without_property` lines; file `kubejs/exported/passthrough_layers_dump.json` |
 
 Acting player: `as=NAME` is an online player or perfBot bot; without it a Forge fake player of that dimension (profile
@@ -162,10 +177,32 @@ command, the client's own config; registered on a client only) call `CompatConfi
 `[cdevreload] compat: <result>`. Forge's watcher misses a save by rename (`sed -i`, atomic-save editors). `/cdevbench
 passthrough` now names `Neighbours.SIDES` / `FACES` (Compat keeps `RING` / `CUBE` only as deprecated aliases).
 
+**Own config watcher** (Creative Common, not Devtools; plan_post_scratch_1115.md G11, cause in
+plan_post_scratch_1115b.md E3; built 2026-11-17). Forge's watcher (night-config 3.6.x) registers only MODIFY and skips
+events with a count over 1, so on Linux a hand save of a toml almost never reloads and a rename save never does.
+Common's `config/OwnConfigWatcher` starts at load complete (client and server), takes over every COMMON and CLIENT
+config file under `config/` whose mod id is in `OwnConfigLogic.OWN_MOD_IDS` (the Creative jars, Sol: Raspberry Pie,
+Exposure, Power Grid, Tempad and the bundle members with their own file: Farmer's Delight, Hearth and Harvest, Miner's,
+Rustic, Roll, Delightful, Salt, Vinery, Brewin', Baby Mobs, More Mooblooms; **assumed** list), removes night-config's
+watch on each of those files and watches their folder for MODIFY and CREATE. After 1 s without events on a file it runs
+`ConfigReload.reload` (Forge's path: load, back up and correct when out of spec then save, `afterReload`, dispatch
+`ModConfigEvent.Reloading` to the owning mod) and logs `[creativecommon] <file> reloaded`. No double reload: Forge no
+longer watches those files. Loop guard: the content applied at start and after each reload (correction save included)
+is remembered; a due file with that content is skipped (own save, touch). A file that fails to parse is logged and kept
+at its old values until the next save. Third-party configs and world server configs keep Forge's watcher. Off switch:
+JVM argument `-Dcreativecommon.configWatcher=false`. `ConfigReload.reloadMod(modId)` is public for a later general
+`/cdevreload <modid>`; `/cdevreload compat` still calls Compat's own `CompatConfigReload` (left as is). Headless test:
+`tools/test_config_watcher.sh` (debounce, guard, own ids, JDK watch sees in-place and rename saves). Queue rows:
+SQ-PS15B-26 (in-place and rename saves without a command), SQ-PS15B-27 (loop guard, touch, other mods), CQ-PS15B-04
+(client toml); SQ-PS15B-12 keeps the `/cdevreload compat` path.
+
 Moved from the KubeJS probes (D4): the reusable verbs of `zq_probe.js`, `c2`, `c3`, `zact`, `wo`, `zp`, `zsneak`,
 `leaf_pile`, `leaf_decay` and the generic verbs of the `hh_*`, `s5`, `zc4`, `zp9`, `pwg_p6/7/8`, `zpth`, `ztp` probes;
-each file's header names the replacing verb and what stays (a `MIGRATED 2026-11-15` line). Left as KubeJS: `zq season`
-(Creative Calendar), `floating`, `under` (SQ-EFB judges), `nbt` (how KubeJS sees NBT), and every feature reader.
+each file's header names the replacing verb and what stays (a `MIGRATED 2026-11-15` line). `season`, `floating`,
+`under` and `nbt` followed on 2026-11-16 (pure parts in `GroundJudge.java`, harness-tested; the verbs in
+`TestJudges.java`), and `zq_probe.js` is retired: `prep_srv.sh` no longer copies it, its header maps each `/zq` verb to
+its replacement. `nbt` prints the stack's tag as the game holds it; Rhino's view of a stack (`typeof getTag`) has no Java
+equivalent and stays a per-feature probe question. Every feature reader stays KubeJS.
 
 ## 3. Rules
 
@@ -188,16 +225,23 @@ Scratch server (SQ-CDV, [scratch_queue.md](testing/scratch_queue.md)) and in gam
 - [ ] **CDV-04 Probes:** with `[debug.block_state_sync] enabled = true` a dedicated server writes
   `logs/cdev_block_state_ranges_server.txt`; with `[debug.level_random] probe = true` the log shows no
   `[LevelRandomProbe]` error at world load. Both off again afterwards.
-- [ ] **CDV-05 Without Devtools:** with only patcherMod (no Devtools jar), the server starts, no `/dumpall`, no
+- [ ] **CDV-05 Without Devtools:** with only Creative Common (no Devtools jar), the server starts, no `/dumpall`, no
   `/cdevgen`, no Flower Test world type, removed items still lose their tags (`/recipescan` gone).
 - [ ] **CDV-06 Flower Test:** the world type "Flower Test" is listed on a dev client and builds its table.
 - [ ] **CDV-07 /cdevtest and bot verbs:** scratch rows SQ-TX-01 to -18, CQ-TXR-01 (layer dump, Compat reload) (queue section "Scratch testing tools, item 3").
   Headless: `bash tools/scratch_query/cdevtest_harness/run.sh` prints `PASS 27` (2026-11-15).
+- [ ] **CDV-08 Own config watcher (Creative Common):** a save of an own toml (in place or by rename) applies about 1 s
+  later with one `[creativecommon] <file> reloaded` line and no command; a touch or the reload's own correction save
+  adds none; third-party tomls unchanged. Rows SQ-PS15B-26, SQ-PS15B-27, CQ-PS15B-04. Headless:
+  `bash tools/test_config_watcher.sh` prints `ALL 23 OK` (2026-11-17).
+- [ ] **CDV-09 /dumpcropharvest:** writes `kubejs/exported/crops/crop_harvest_audit.json` with Quark read (`quark: true`,
+  replant and click counts above 0); also part of `/dumpall`. Row SQ-CDV-09. Offline: `python3 tools/crop_harvest_coverage.py`
+  (`/cdevgen run crop_harvest_coverage`) checks it against `tools/crop_harvest_rules.json` (crops.md 6, `farming/crops #3`).
 
 ## 5. Install (game closed)
 
 `./gradlew :creativeCommon:installToMods :creativeDevtools:installToMods --offline` together: patcherMod without Devtools
-loses the tools, Devtools without the new patcherMod fails on the missing hooks. Not part of any player payload.
+loses the tools, Devtools without the new Creative Common fails on the missing hooks. Not part of any player payload.
 
 ## 6. History
 
@@ -207,3 +251,17 @@ loses the tools, Devtools without the new patcherMod fails on the missing hooks.
   Protection exemption (scratch testing expansion item 3). Built, harness PASS, not installed or booted; SQ-TX queued.
   Same day 15:50: `/cdevtest layerdump` (pass-through D0), `/cdevreload compat` and `/cdevreloadclient compat` (E2),
   `/cdevbench` on `Neighbours.SIDES` / `FACES`.
+
+Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
+
+- 2026-10-19: 3000 until 2026-10-19: too coarse for rare biomes (1 sample = 0.033 %) (kubejs/data/creativedevtools/kubejs/dump/dump_climate.js)
+- 2026-11-07: interface APIs (JEI rows and pages, WTHIT lines, potion fluid tooltip) moved to Creative Compat 2026-11-07 (development/creativeDevtools/build.gradle)
+- 2026-11-09: /zq under's default earth tag, under its owning jar's namespace since 2026-11-09 (development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test/TestJudges.java)
+- 2026-11-15: D1 rows marked out (owner, 2026-11-15): Create Deco coin stacks, Control Engineering logic cabinet, Copycats (development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test/TestLayers.java)
+- 2026-11-16: The last verbs moved from {@code /zq} (tools/scratch_query/zq_probe.js, retired 2026-11-16): season (Creative Calendar's cached season type, read reflectively so Devtools loads without Calendar), floating (sand and gravel over air), under (structure starts judged on their placed blocks, the SQ-EFB judge) and nbt (an item stack's NBT as the game holds it) (development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test/TestJudges.java)
+- 2026-11-17: The [debug] and [worldgen.mass_place] config sections moved whole from creativeengineering-common.toml into the Devtools config, same keys and paths (DevtoolsConfig.java)
+- 2026-11-17: IE arc-recycling diagnostics moved from Creative Common's CreativeEngineering.onServerStarted into IeRecyclingDiagnostics (IeRecyclingDiagnostics.java)
+- 2026-11-17: The /zq data verbs (recipes, rdetail, bytype, uses, makes, food, item, attrs, reg, potion, tag, tagsof, states; owner decision D4) and the judge verbs season, floating, under, nbt moved into /cdevtest; the /zq probe is retired (TestData.java, TestJudges.java)
+- 2026-11-30: `/cdevtest natspawn` runs the real natural spawner on one chunk without the mob cap, for the baby squid, glow squid and dolphin share (SQ-PSM-09; the water mob caps of 5 never let 60 of a type gather); pure tally `SpawnTally` in the cdevtest harness (TestSpawns.java, SpawnTally.java)
+
+Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-CDV-04 PASS (30 createmechanicalcrafting recipes plus the sequenced assembly test).

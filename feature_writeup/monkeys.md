@@ -4,6 +4,12 @@ Reference for every monkey and ape mob in the pack, so each can be kept or cut. 
 ([brief](briefs/mobs_tweaks.md)). Spawn numbers are from [mob_spawns.md](mob_spawns.md) and the configs. Behavior marked
 "recalled" comes from memory of the mods, not a readable source.
 
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=ba133888da4a -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 0 Complete.
+<!-- generated:status_index end open_work -->
+
 ## Comparison
 
 | | Capuchin Monkey | Gorilla | Gelada Monkey | Chimpanzee |
@@ -51,5 +57,5 @@ and bananas with the capuchin but is a large defender, not a duplicate. The gela
 | Drop gorilla | `gorillaSpawnWeight = 0` | gorilla egg | the large jungle defender / pet |
 | Drop gelada | `geladaMonkeySpawnWeight = 0` | gelada egg | one rare herd animal, no overlap |
 
-Existing mobs stay in the world unless cancelled with `EntityEvents.spawned` (skip tamed with `isTame()`). Verify a
+Existing mobs stay in the world unless canceled with `EntityEvents.spawned` (skip tamed with `isTame()`). Verify a
 cut with `/dumpspawns` and MT-30. Hand-edited configs also go to `configs_edited/root_config/`.

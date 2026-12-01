@@ -20,3 +20,10 @@ scoreboard objectives add pig_ranger_hp dummy
 function eugene:loop_120s
 
 function eugene:load_firework
+
+# Perf (2026-11-29, plan_load_tick_perf.md P2): eugene:tick runs a boss, trader or llama function only while
+# eugene:check (once a second) has found one; the flags live in eugene_flags.
+scoreboard objectives add eugene_flags dummy
+bossbar set ser_marrow visible false
+bossbar set pig_ranger visible false
+function eugene:check

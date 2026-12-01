@@ -1,6 +1,6 @@
 package com.SaintAlfonzo.creativedelight.barbeques.item;
 
-import com.SaintAlfonzo.creativedelight.barbeques.compat.PackSeasonings;
+import com.SaintAlfonzo.creativedelight.barbeques.compat.PackFlavors;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -13,10 +13,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Kebab Wrap, Kebab Sandwich, Bibimbap (1.3.0 BBQSandwichItem). Since plan_meals_rolls_bbq.md C8 (2026-11-04) they are
- * plain foods made by shaped and meal recipes: their own values and effects, their own seasoning, nothing from the
- * skewers. The combine recipe's {@value #KEY} list (1.3.0's {@code content} component) is no longer read; stacks that
- * still carry it stay valid and simply ignore it (no conversion).
+ * Kebab Wrap, Kebab Sandwich, Bibimbap (1.3.0 BBQSandwichItem). Plain foods (plan_meals_rolls_bbq.md C8)
+ * made by shaped and meal recipes: their own values and effects, their own seasoning, nothing from the skewers. The
+ * combine recipe's {@value #KEY} list (1.3.0's {@code content} component) is no longer read; stacks that still carry
+ * it stay valid and simply ignore it (no conversion).
  */
 public class BBQSandwichItem extends FoodItem {
     public static final String KEY = "Skewers";
@@ -52,6 +52,6 @@ public class BBQSandwichItem extends FoodItem {
     @Nullable
     @Override
     public FoodProperties getFoodProperties(ItemStack stack, @Nullable LivingEntity entity) {
-        return PackSeasonings.foodProperties(stack, super.getFoodProperties(stack, entity));
+        return PackFlavors.foodProperties(stack, super.getFoodProperties(stack, entity));
     }
 }

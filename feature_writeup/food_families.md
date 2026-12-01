@@ -4,6 +4,104 @@ Test prefix **FF-** · Last updated **2026-11-02** · Overall status **Produce f
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=3b5856040697 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 91 open TODO rows (Planned 14, Pinned 7, In Progress 29, Testing 41), 6 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `baking/baked-goods #7` | Planned | S C P T | Sourdough chain |
+| `baking/baked-goods #8` | Planned | S P | Yeast |
+| `baking/baked-goods #12` | Planned | S C P | Durian and pineapple pie rework |
+| `baking/baked-goods #13` | Planned | S C P | Cherry pie |
+| `baking/baked-goods #14` | Planned | S C P | Unobtainable pie slices |
+| `baking/baked-goods #34` | Planned | S C P | Every cake as a sequenced assembly |
+| `dishes/meals #14` | Planned | S C P T | Patty food type |
+| `dishes/meals #20` | Planned | S C P | Feasts in ovens |
+| `dishes/meals #21` | Planned | S C P | Meal-specific ingredients audit |
+| `dishes/meals #24` | Planned | S C P | Extra veggie omelette recipe |
+| `dishes/meals #35` | Planned | S C P | Steak and broccoli sides |
+| `dishes/meals #37` | Planned | S C P | Pancake coverings review |
+| `dishes/pickles-and-ferments #5` | Planned | S C P | Enzymes from crushed or milled mushrooms |
+| `dishes/pickles-and-ferments #9` | Planned | S C P | Pickled egg for the century egg |
+| `baking/baked-goods #20` | Pinned | S C P | Pizza textures |
+| `baking/baked-goods #32` | Pinned | S C P | Merge muffin and cupcake |
+| `baking/baked-goods #36` | Pinned | S C P | Dessert cookware and recipe treatments |
+| `baking/sweets #3` | Pinned | S C P | Cold sweets variants |
+| `creativedelight/qol #3` | Pinned | S | QoL-3 Food types and the Quark saturation word |
+| `dishes/ingredients #7` | Pinned | S C P | Batter uses |
+| `dishes/ingredients #15` | Pinned | S C P | Butter |
+| `baking/baked-goods #2` | In Progress | S C P | Muffins as a decent food source |
+| `baking/baked-goods #4` | In Progress | S P | Pie sequenced assembly and chorus pie |
+| `baking/baked-goods #5` | In Progress | S C P T | Cakes |
+| `baking/baked-goods #6` | In Progress | S C P | Waffle recipes and tart variants |
+| `baking/baked-goods #10` | In Progress | S C P | Bread block |
+| `baking/baked-goods #17` | In Progress | S C P | Dough unification |
+| `baking/sweets #1` | In Progress | S C P T | Gummies |
+| `baking/sweets #2` | In Progress | S C P | Rock candy variants |
+| `baking/sweets #4` | In Progress | S C P T | Ice cream rework |
+| `cans/canning #8` | In Progress | S P | Canning automation |
+| `cooking/oven #7` | In Progress | S P | Cooking pot recipes that suit the oven |
+| `creativedelight/framework #11` | In Progress | S+ | Move members from `global.foodFamily` to `global.CD.food` |
+| `dishes/ingredients #9` | In Progress | S C P T | Cheese |
+| `dishes/ingredients #22` | In Progress | S C P | Honeycomb as sugar, honey and spread |
+| `dishes/jams #3` | In Progress | S C P | Recipes use jam, never bottled jam or jelly |
+| `dishes/meals #13` | In Progress | S C P T | Skewer food type |
+| `dishes/meals #15` | In Progress | S C P T | Salad and wrap food types |
+| `dishes/meals #29` | In Progress | S C P | Fermented veg in uncooked crafts |
+| `dishes/pickles-and-ferments #2` | In Progress | S C P | Pickle recipes take real pickles only |
+| `food/drinks #2` | In Progress | S C P | Tea cleanup |
+| `food/drinks #7` | In Progress | S C P T | Kettle recipes for the remaining drinks (Creamy Corn Drink, Cloud Latte) |
+| `food/placeable #3` | In Progress | S C P | Drinks placeable |
+| `food/seasoning #1` | In Progress | S P T | Salt system expansion |
+| `food/seasoning #5` | In Progress | S P T | Sugar as a seasoning |
+| `food/types-and-tuning #3` | In Progress | S P T | Golden food changes vanilla values |
+| `food/types-and-tuning #8` | In Progress | S P T | Soup and stew values from their ingredients |
+| `food/types-and-tuning #13` | In Progress | S P | Food families: one set of cooking rules per family |
+| `merges/dishes #8` | In Progress | S C P | Pizza and quiche |
+| `tooling/generators-and-tests #11` | In Progress | S | Food families: regenerate the outputs (no food left unsorted) |
+| `baking/baked-goods #15` | Testing | S+ P | Maple cookie |
+| `baking/baked-goods #18` | Testing | S C P | Brownie and cupcake baking types |
+| `baking/baked-goods #19` | Testing | S+ C P | Quiche baking type |
+| `baking/baked-goods #21` | Testing | S+ C P | Lasagna baking type |
+| `baking/baked-goods #22` | Testing | SQ-FF-22 OV-39 | Chorus cookie from the uncanny cookie |
+| `baking/baked-goods #23` | Testing | SQ-FF-22 SQ-FF-26 SQ-FF-27 | Oatmeal cookies from oat dough |
+| `baking/baked-goods #24` | Testing | C | No shapeless pie-to-crust recipes |
+| `baking/baked-goods #25` | Testing | S~ C P | Sponge cake becomes sponge pie |
+| `baking/baked-goods #26` | Testing | S+ P | Honey cake honey and comb split |
+| `baking/baked-goods #27` | Testing | S+ C P | Dough block for every dough |
+| `baking/baked-goods #35` | Testing | SQ-FF-25 OV-42 | Investigate brownie tray and adzuki bun family |
+| `baking/baked-goods #37` | Testing | S+ P | Zucchini quiche sequenced assembly fails to load |
+| `cans/canning #17` | Testing | S P | All feasts cannable |
+| `cooking/kitchen #21` | Testing | S+ C P | Coaster tag: models or cuts |
+| `creativedelight/framework #12` | Testing | S+ C | Hand-written family rows onto `global.CD.food` |
+| `dishes/ingredients #8` | Testing | SQ-FF-21 SQ-FF-26 | Produce fixes |
+| `dishes/ingredients #10` | Testing | S+ C P T | Fats and oils: animal fat, blubber, cooking oil |
+| `dishes/ingredients #18` | Testing | S C P | Cutting banana bunch |
+| `dishes/ingredients #20` | Testing | S~ C P | Sweet potato slices |
+| `dishes/ingredients #21` | Testing | S+ C P | Potato and sweet potato compatibility |
+| `dishes/jams #1` | Testing | S~ C P | Merge all jams into one jam jar |
+| `dishes/jams #2` | Testing | S C P | Jam crafting: 4 fruit, sugar, lemon slice for 2 jam |
+| `dishes/meals #12` | Testing | S+ C P T | Pancake food type |
+| `dishes/meals #18` | Testing | S+ C P | Cheese in nachos |
+| `dishes/meals #23` | Testing | S C P | Fried egg and omelette batches |
+| `dishes/meals #27` | Testing | S+ C P | Pineapple pizza |
+| `dishes/meals #46` | Testing | SQ-FF-30 | Skewer fold: the pack's skewers join the Barbeque's Delight system |
+| `dishes/ocean #2` | Testing | S+ C P | Fish egg roll accepts eggs |
+| `dishes/ocean #4` | Testing | S+ C P | Remove tentacles; all tentacles to calamari |
+| `dishes/ocean #5` | Testing | C P | Salmon eggs become caviar |
+| `dishes/pickles-and-ferments #1` | Testing | S+ C P | Remove pickled pickles; pickled sea pickle |
+| `dishes/pickles-and-ferments #6` | Testing | S C P | Vinegar craft |
+| `food/drinks #8` | Testing | S+ P T | Standard crafting rule for juices and teas |
+| `food/seasoning #4` | Testing | S+ P | Salt on more foods |
+| `food/stack-sizes #1` | Testing | S+ P | Consistent cooking stack sizes |
+| `food/types-and-tuning #6` | Testing | S+ P | Vanilla egg -> `#forge:eggs` in recipes |
+| `food/types-and-tuning #10` | Testing | S+ P | Remove unused meats from recipes and view |
+| `merges/dishes #3` | Testing | S+ C P | Stuffed peppers: remove Veggies Delight's |
+| `merges/dishes #7` | Testing | S+ C P | Merge nut butter and nut mash |
+| `merges/dishes #9` | Testing | S+ C P | Merge kimchis |
+| `merges/drinks #1` | Testing | S+ P | Dandelion juice and tea |
+<!-- generated:status_index end open_work -->
+
 Every food in the pack, plus every whole food block (cakes, pies, pizzas, feasts), sorted into **families** by culinary
 form (jam, pie slice, juice, burger), so one set of rules covers a whole family: should it be canned, where it can be
 put down, and what recipe shape it takes at each station. Families nest like food types do (`pie/slice` is in `pie`).
@@ -23,7 +121,7 @@ put down, and what recipe shape it takes at each station. Families nest like foo
 **Counts (2026-10-24 dumps, 2026-10-27 tree):** 1416 items in 33 families and 76 subfamilies, 22 without a family, 64
 skipped (sequenced assembly intermediates, lunchboxes, black powder cakes, removed and merged items); none unsorted.
 **Open first:** section 3.1, then 4.2 (4.4 for what the produce decision changed). To change a family or a rule, edit `RULES` / `classify()` in the tool; the tables follow.
-**Refresh:** `/dumpall` (needs `/dumpfood`, `/dumpplaceable`, `/dumptags item`) → `python3 tools/food_families.py`
+**Refresh:** `/dumpall` (needs `/dumpfood`, `/dumpplaceable`, `/dumptags item`) -> `python3 tools/food_families.py`
 (or `/cdevgen run food_families`). No reload: nothing in game reads it.
 
 ## 1. Overview
@@ -94,8 +192,8 @@ Family tree (subfamilies in brackets):
 
 <!-- FAMILIES:BEGIN (generated by tools/food_families.py, do not edit by hand) -->
 
-1373 items in 33 families and 78 subfamilies; 22 without a family (3.3); 99 skipped (3.3); unsorted 281.
-Rule rows: 107 stated, 80 planned, 80 decisions.
+1373 items in 34 families and 81 subfamilies; 22 without a family (3.3); 103 skipped (3.3); unsorted 285.
+Rule rows: 108 stated, 81 planned, 81 decisions.
 
 ### 3.1 Family rules
 
@@ -104,69 +202,72 @@ One row per family and subfamily. A field a subfamily does not set is its parent
 
 | Family | Parent | Criteria | Cannable | Placeable | Recipe shape by station | Other (values, uses) |
 |---|---|---|---|---|---|---|
-| **Fruit** `fruit` | - | A fruit, berry or nut eaten as harvested or cut, or only dried/baked. | **Rule:** Per item, can parity 2.2 (raw: Fruit Meal 5/3 x 3 servings, + sugar, honey or vinegar; pumpkin, melon, cantaloupe, hamimelon and pineapple canned from slices) and 2.6 (dried / baked) ([can_parity.md](can_parity.md)) | **Rule:** Placeable: at least on a coaster (every raw or cooked produce food, egg and cheese is in the coaster tag; one without its own coaster model is drawn flat) (owner 2026-10-25 (4.2 D1)) | **Rule:** none: gathered (owner 2026-10-25 (4.2 D1)) | Now: hunger 2 to 5 (median 3); saturation 0.3 to 6 (median 1.2); stack 64 x49<br>Used in: preserve 37; unsorted 35; salad 32; soup 27; skewer 26; drink 25; meal 22; fruit 20; pie 19; candy 16; 13 more |
+| **Fruit** `fruit` | - | A fruit, berry or nut eaten as harvested or cut, or only dried/baked. | **Rule:** Per item, can parity 2.2 (raw: Fruit Meal 5/3 x 3 servings, + sugar, honey or vinegar; pumpkin, melon, cantaloupe, hamimelon and pineapple canned from slices) and 2.6 (dried / baked) ([can_parity.md](can_parity.md)) | **Rule:** Placeable: at least on a coaster (every raw or cooked produce food, egg and cheese is in the coaster tag; one without its own coaster model is drawn flat) (owner 2026-10-25 (4.2 D1)) | **Rule:** none: gathered (owner 2026-10-25 (4.2 D1)) | Now: hunger 2 to 5 (median 3); saturation 0.3 to 6 (median 1.2); stack 64 x49<br>Used in: preserve 37; unsorted 35; salad 32; soup 27; skewer 26; drink 25; fruit 22; meal 22; pie 19; candy 17; 14 more |
 | **Whole fruit** `fruit/whole` | fruit | One whole tree or bush fruit (apple, orange, mango, banana). | as fruit | as fruit | as fruit | Now: hunger 2 to 4 (median 3); saturation 0.8 to 2.4 (median 1.8); stack 64 x11<br>Used in: preserve 11; skewer 11; soup 11; unsorted 11; salad 10; drink 8; fruit 6; pie 3; alcohol 2; cake 2; 9 more |
-| **Berry** `fruit/berry` | fruit | Small fruit picked by the bunch: berries, grapes, cherries. Nuts are not berries. | as fruit | as fruit | as fruit | Now: hunger 2 to 5 (median 2); saturation 0.3 to 6 (median 0.6); stack 64 x21<br>Used in: preserve 20; salad 13; drink 12; pie 12; skewer 12; soup 12; unsorted 12; candy 11; fruit 11; meal 11; 9 more |
+| **Berry** `fruit/berry` | fruit | Small fruit picked by the bunch: berries, grapes, cherries. Nuts are not berries. | as fruit | as fruit | as fruit | Now: hunger 2 to 5 (median 2); saturation 0.3 to 6 (median 0.6); stack 64 x21<br>Used in: preserve 20; salad 13; drink 12; pie 12; skewer 12; soup 12; unsorted 12; candy 11; fruit 11; meal 11; 10 more |
 | **Nut** `fruit/nut` | fruit | A nut or seed eaten as harvested (acorn, walnut, peanut). Canned with salt, not sugar. | **Rule:** Per item, can parity 2.2, but the additive is salt (or bone broth), not sugar, honey or vinegar ([can_parity.md](can_parity.md)) | as fruit | as fruit | Now: hunger 2; saturation 0.4 to 0.8 (median 0.6); stack 64 x2<br>Used in: fruit 2; ingredient 2; salad 2; drink 1; feast 1; meal 1; pie 1; pizza 1; roll 1; skewer 1; 1 more |
-| **Fruit slice** `fruit/slice` | fruit | A slice or the flesh of a larger fruit (pumpkin, melon, cantaloupe, hamimelon, pineapple, citrus slices, durian flesh). | as fruit | as fruit | **Rule:** Cutting Board: whole fruit -> slices (owner 2026-10-25 (4.2 D1))<br>**Planned:** A banana bunch cuts into bananas ([TODO](todo/TODO.md) dishes/ingredients #18) | Now: hunger 2 to 4 (median 2); saturation 1.2 to 2.4 (median 1.2); stack 64 x7<br>Used in: salad 7; unsorted 7; meal 6; preserve 6; drink 4; pie 3; soup 3; frozen 2; skewer 2; alcohol 1; 6 more |
+| **Fruit slice** `fruit/slice` | fruit | A slice or the flesh of a larger fruit (pumpkin, melon, cantaloupe, hamimelon, pineapple, citrus slices, durian flesh). | as fruit | as fruit | **Rule:** Cutting Board: whole fruit -> slices (owner 2026-10-25 (4.2 D1))<br>**Planned:** A banana bunch cuts into bananas ([TODO](todo/TODO.md) dishes/ingredients #18) | Now: hunger 2 to 4 (median 2); saturation 1.2 to 2.4 (median 1.2); stack 64 x7<br>Used in: salad 7; unsorted 7; meal 6; preserve 6; drink 4; fruit 3; pie 3; soup 3; candy 2; frozen 2; 6 more |
 | **Dried or baked fruit** `fruit/cooked` | fruit | A fruit only dried or baked, nothing added. | as fruit | as fruit | **Rule:** Smoker + Furnace + Campfire: whole fruit (owner 2026-10-25 (4.2 D1)) | Now: hunger 2 to 4 (median 4); saturation 1.2 to 4 (median 2.4); stack 64 x8<br>Used in: unsorted 5; candy 2; cookie 2; feast 2; ingredient 2; meal 2 |
-| **Vegetable** `veggie` | - | A vegetable, herb or fungus eaten on its own, raw or plainly cooked. | **Rule:** Per item, can parity 2.1 (raw: Baked Potato meal 5/6 x 2, + salt, broth or vinegar) and 2.6 (cooked: x2 x 4 servings, 6 or 5 + salt) ([can_parity.md](can_parity.md)) | **Rule:** Placeable: at least on a coaster (every raw or cooked produce food, egg and cheese is in the coaster tag; one without its own coaster model is drawn flat) (owner 2026-10-25 (4.2 D1)) | **Rule:** none: harvested (owner 2026-10-25 (4.2 D1)) | Now: hunger 1 to 7 (median 3); saturation 0 to 11.2 (median 1.6); stack 64 x100<br>Used in: meal 73; soup 70; pizza 60; feast 54; roll 48; salad 46; veggie 45; skewer 43; stuffed 38; unsorted 34; 22 more |
-| **Raw vegetable** `veggie/raw` | veggie | Whole, as harvested. | as veggie | as veggie | as veggie | Now: hunger 1 to 7 (median 2); saturation 0.1 to 11.2 (median 1.55); stack 64 x48<br>Used in: feast 33; meal 32; salad 31; soup 31; roll 29; pizza 26; skewer 25; veggie 21; stuffed 20; unsorted 18; 20 more |
-| **Cut vegetable** `veggie/raw_cut` | veggie | Cut on a board from a raw vegetable (slices, leaves, florets, diced). | as veggie | as veggie | **Rule:** Cutting Board: whole vegetable -> pieces (owner 2026-10-25 (4.2 D1))<br>**Planned:** Cut sweet potato gives 3 sweet potato slices; cabbage gives 3 leaves with a chance of a 4th ([TODO](todo/TODO.md) dishes/ingredients #20, dishes/ingredients #8) | Now: hunger 1 to 5 (median 1); saturation 0 to 6 (median 0.2); stack 64 x17<br>Used in: feast 15; meal 15; roll 15; salad 14; skewer 14; soup 14; pizza 13; veggie 13; ingredient 3; stuffed 3; 9 more |
-| **Cooked vegetable** `veggie/cooked` | veggie | A whole vegetable roasted, baked, boiled or grilled, nothing added. | as veggie | as veggie | **Rule:** Smoker + Furnace + Campfire: the raw vegetable; boiled ones in the Cooking Pot (owner 2026-10-25 (4.2 D1)) | Now: hunger 1 to 6 (median 5); saturation 0 to 9.6 (median 6.6); stack 64 x22<br>Used in: meal 22; soup 21; sandwich 13; stuffed 13; unsorted 12; egg 11; pizza 11; veggie 11; feast 5; roll 3; 16 more |
-| **Cooked cut vegetable** `veggie/cooked_cut` | veggie | A cut vegetable cooked, nothing added. | as veggie | as veggie | **Rule:** Smoker + Furnace + Campfire: the cut piece, or Cutting Board: the cooked whole (owner 2026-10-25 (4.2 D1)) | Now: hunger 2 to 3 (median 3); saturation 0.8 to 3.6 (median 3.6); stack 64 x13<br>Used in: pizza 10; meal 4; soup 4; egg 2; stuffed 2; bread 1; can 1; feast 1; lasagna 1; nofamily 1; 5 more |
-| **Meat** `meat` | - | Land animal meat, nothing added. | **Rule:** Per item, can parity 2.3 (raw: Meat Meal 5/3 x 4) and 2.7 (cooked: x2 x 3, 5 or 4 + broth; patties, bacon and exotic meats not canned) ([can_parity.md](can_parity.md)) | **Rule:** Placeable: at least on a coaster (every raw or cooked produce food, egg and cheese is in the coaster tag; one without its own coaster model is drawn flat) (owner 2026-10-25 (4.2 D1)) | **Rule:** none: dropped (owner 2026-10-25 (4.2 D1))<br>**Planned:** Patties become their own food type (recipes, which foods open) ([TODO](todo/TODO.md) dishes/meals #14)<br>**Rule:** Unused meats (venison, goat) are removed items; Abnormals Delight's duck line takes Untitled Duck Mod's raw duck ([TODO](todo/TODO.md) food/types-and-tuning #10) | Now: hunger 0 to 15 (median 4); saturation 0 to 20 (median 3.6); stack 64 x84<br>Used in: meat 49; nofamily 45; roll 45; meal 44; quiche 41; soup 27; feast 22; sandwich 22; skewer 11; stuffed 11; 13 more |
-| **Raw meat** `meat/raw` | meat | A whole raw cut as dropped by the animal. | as meat | as meat | as meat | Now: hunger 0 to 8 (median 3); saturation 0 to 9.6 (median 2.1); stack 64 x28<br>Used in: nofamily 28; roll 28; meat 26; meal 13; soup 11; feast 7; unsorted 6; sandwich 5; ingredient 4; lasagna 4; 6 more |
-| **Raw cut meat** `meat/raw_cut` | meat | Cut or minced from raw meat (chops, bacon, mince). | as meat | as meat | **Rule:** Cutting Board: raw cut -> pieces; a seasoned cut is crafted from its raw meat (mint chops); a mob drop is dropped (hoglin ear, strider slice) (owner 2026-10-25 (4.2 D1)) | Now: hunger 1 to 4 (median 2); saturation 0.4 to 5.6 (median 1.2); stack 64 x15<br>Used in: nofamily 15; roll 15; meat 13; meal 9; feast 6; soup 6; lasagna 4; stuffed 4; ingredient 1; sandwich 1; 1 more |
-| **Cooked meat** `meat/cooked` | meat | A whole cut cooked, glazed, smoked or dried. | as meat | as meat | **Rule:** Smoker + Furnace + Campfire: the raw cut; cured, smoked, dried or glazed cuts keep their own station (Keg, Smoker, Spout, a craft) (owner 2026-10-25 (4.2 D1)) | Now: hunger 3 to 15 (median 7); saturation 0.9 to 20 (median 9.6); stack 64 x29<br>Used in: quiche 29; meal 15; meat 9; sandwich 9; feast 7; skewer 6; soup 6; can 5; golden 5; unsorted 3; 7 more |
-| **Cooked cut meat** `meat/cooked_cut` | meat | A cut, minced or patty piece cooked. | as meat | as meat | **Rule:** Smoker + Furnace + Campfire: the raw piece (owner 2026-10-25 (4.2 D1)) | Now: hunger 3 to 7 (median 4); saturation 2.4 to 14 (median 4.8); stack 64 x12<br>Used in: quiche 12; meal 7; sandwich 7; skewer 4; soup 4; can 2; feast 2; stuffed 2; egg 1; lasagna 1; 6 more |
-| **Fish and seafood** `fish` | - | Fish, shellfish and squid, nothing added. | **Rule:** Per item, can parity 2.4 (raw: Fish Meal 4/2 x 4; slices share the whole fish's count) and 2.8 (cooked: x2 x 3, from the cut) ([can_parity.md](can_parity.md)) | **Rule:** Placeable: at least on a coaster (every raw or cooked produce food, egg and cheese is in the coaster tag; one without its own coaster model is drawn flat) (owner 2026-10-25 (4.2 D1)) | **Rule:** none: caught (owner 2026-10-25 (4.2 D1))<br>**Planned:** Fish eggs accepted in the fish egg roll; salmon eggs renamed caviar (caviar in the sea pickle roll); any tentacle cuts to calamari ([TODO](todo/TODO.md) dishes/ocean #2, dishes/ocean #5, dishes/ocean #4) | Now: hunger 1 to 10 (median 3); saturation 0.2 to 42 (median 1.8); stack 64 x55<br>Used in: meal 47; roll 35; fish 30; soup 30; nofamily 29; unsorted 28; pizza 22; feast 15; stuffed 14; preserve 9; 8 more |
-| **Raw fish** `fish/raw` | fish | A whole raw catch. | as fish | as fish | as fish | Now: hunger 1 to 10 (median 2); saturation 0.2 to 42 (median 0.9); stack 64 x21<br>Used in: meal 21; roll 21; fish 16; unsorted 12; nofamily 11; soup 11; feast 9; preserve 9; stuffed 9; salad 3; 5 more |
-| **Raw cut fish** `fish/raw_cut` | fish | Cut from a raw catch (slices, fillets). | as fish | as fish | **Rule:** Cutting Board: whole fish -> slices (salmon, cod, catfish 6); a mob drop is dropped (guardian fillet, squid tentacles) ([recipes_cooking.md](recipes_cooking.md) 2.1; owner 2026-10-25 (4.2 D1)) | Now: hunger 1 to 4 (median 1); saturation 0.2 to 4 (median 0.3); stack 64 x12<br>Used in: meal 12; roll 12; fish 8; soup 7; unsorted 6; feast 5; nofamily 5; stuffed 5; sandwich 2; cookie 1; 2 more |
-| **Cooked fish** `fish/cooked` | fish | A whole catch cooked or smoked. | as fish | as fish | **Rule:** Smoker + Furnace + Campfire: the raw fish; cured or fermented fish keeps its own station (Keg, Fermenting Jar) (owner 2026-10-25 (4.2 D1)) | Now: hunger 5 to 9 (median 6); saturation 4.8 to 15.3 (median 7.4); stack 64 x14<br>Used in: pizza 14; meal 9; nofamily 8; soup 7; fish 6; unsorted 6; skewer 3; can 2; golden 2; feast 1; 2 more |
-| **Cooked cut fish** `fish/cooked_cut` | fish | A cut piece cooked. | as fish | as fish | **Rule:** Smoker + Furnace + Campfire: the raw slice (owner 2026-10-25 (4.2 D1)) | Now: hunger 2 to 8 (median 3); saturation 1.8 to 11.2 (median 3.3); stack 64 x8<br>Used in: pizza 8; meal 5; nofamily 5; soup 5; unsorted 4; skewer 3; can 2; roll 1; sandwich 1 |
+| **Vegetable** `veggie` | - | A vegetable, herb or fungus eaten on its own, raw or plainly cooked. | **Rule:** Per item, can parity 2.1 (raw: Baked Potato meal 5/6 x 2, + salt, broth or vinegar) and 2.6 (cooked: x2 x 4 servings, 6 or 5 + salt) ([can_parity.md](can_parity.md)) | **Rule:** Placeable: at least on a coaster (every raw or cooked produce food, egg and cheese is in the coaster tag; one without its own coaster model is drawn flat) (owner 2026-10-25 (4.2 D1)) | **Rule:** none: harvested (owner 2026-10-25 (4.2 D1)) | Now: hunger 1 to 7 (median 3); saturation 0 to 11.2 (median 1.6); stack 64 x100<br>Used in: meal 73; soup 70; pizza 60; feast 55; roll 48; salad 46; veggie 45; skewer 43; stuffed 38; unsorted 36; 23 more |
+| **Raw vegetable** `veggie/raw` | veggie | Whole, as harvested. | as veggie | as veggie | as veggie | Now: hunger 1 to 7 (median 2); saturation 0.1 to 11.2 (median 1.55); stack 64 x48<br>Used in: feast 34; meal 32; salad 31; soup 31; roll 29; pizza 26; skewer 25; veggie 21; stuffed 20; unsorted 18; 20 more |
+| **Cut vegetable** `veggie/raw_cut` | veggie | Cut on a board from a raw vegetable (slices, leaves, florets, diced). | as veggie | as veggie | **Rule:** Cutting Board: whole vegetable -> pieces (owner 2026-10-25 (4.2 D1))<br>**Planned:** Cut sweet potato gives 3 sweet potato slices; cabbage gives 3 leaves with a chance of a 4th ([TODO](todo/TODO.md) dishes/ingredients #20, dishes/ingredients #8) | Now: hunger 1 to 5 (median 1); saturation 0 to 6 (median 0.2); stack 64 x17<br>Used in: feast 15; meal 15; roll 15; salad 14; skewer 14; soup 14; pizza 13; veggie 13; ingredient 4; stuffed 3; 9 more |
+| **Cooked vegetable** `veggie/cooked` | veggie | A whole vegetable roasted, baked, boiled or grilled, nothing added. | as veggie | as veggie | **Rule:** Smoker + Furnace + Campfire: the raw vegetable; boiled ones in the Cooking Pot (owner 2026-10-25 (4.2 D1)) | Now: hunger 1 to 6 (median 5); saturation 0 to 9.6 (median 6.6); stack 64 x22<br>Used in: meal 22; soup 21; sandwich 13; stuffed 13; unsorted 13; egg 11; pizza 11; veggie 11; feast 5; roll 3; 16 more |
+| **Cooked cut vegetable** `veggie/cooked_cut` | veggie | A cut vegetable cooked, nothing added. | as veggie | as veggie | **Rule:** Smoker + Furnace + Campfire: the cut piece, or Cutting Board: the cooked whole (owner 2026-10-25 (4.2 D1)) | Now: hunger 2 to 3 (median 3); saturation 0.8 to 3.6 (median 3.6); stack 64 x13<br>Used in: pizza 10; meal 4; soup 4; egg 2; stuffed 2; unsorted 2; bread 1; can 1; feast 1; lasagna 1; 5 more |
+| **Meat** `meat` | - | Land animal meat, nothing added. | **Rule:** Per item, can parity 2.3 (raw: Meat Meal 5/3 x 4) and 2.7 (cooked: x2 x 3, 5 or 4 + broth; patties, bacon and exotic meats not canned) ([can_parity.md](can_parity.md)) | **Rule:** Placeable: at least on a coaster (every raw or cooked produce food, egg and cheese is in the coaster tag; one without its own coaster model is drawn flat) (owner 2026-10-25 (4.2 D1)) | **Rule:** none: dropped (owner 2026-10-25 (4.2 D1))<br>**Planned:** Patties become their own food type (recipes, which foods open) ([TODO](todo/TODO.md) dishes/meals #14)<br>**Rule:** Unused meats (venison, goat) are removed items; Abnormals Delight's duck line takes Untitled Duck Mod's raw duck ([TODO](todo/TODO.md) food/types-and-tuning #10) | Now: hunger 0 to 15 (median 4); saturation 0 to 20 (median 3.6); stack 64 x82<br>Used in: meat 47; unsorted 45; nofamily 43; roll 43; meal 42; quiche 41; soup 25; feast 20; sandwich 20; skewer 12; 13 more |
+| **Raw meat** `meat/raw` | meat | A whole raw cut as dropped by the animal. | as meat | as meat | as meat | Now: hunger 0 to 8 (median 3); saturation 0 to 9.6 (median 1.8); stack 64 x27<br>Used in: nofamily 27; roll 27; unsorted 27; meat 25; meal 12; soup 10; feast 6; lasagna 4; sandwich 4; stuffed 4; 6 more |
+| **Raw cut meat** `meat/raw_cut` | meat | Cut or minced from raw meat (chops, bacon, mince). | as meat | as meat | **Rule:** Cutting Board: raw cut -> pieces; a seasoned cut is crafted from its raw meat (mint chops); a mob drop is dropped (hoglin ear, strider slice) (owner 2026-10-25 (4.2 D1)) | Now: hunger 1 to 4 (median 2); saturation 0.4 to 5.6 (median 1); stack 64 x14<br>Used in: nofamily 14; roll 14; unsorted 14; meat 12; meal 8; feast 5; soup 5; lasagna 4; stuffed 4 |
+| **Cooked meat** `meat/cooked` | meat | A whole cut cooked, glazed, smoked or dried. | as meat | as meat | **Rule:** Smoker + Furnace + Campfire: the raw cut; cured, smoked, dried or glazed cuts keep their own station (Keg, Smoker, Spout, a craft) (owner 2026-10-25 (4.2 D1)) | Now: hunger 3 to 15 (median 7); saturation 0.9 to 20 (median 9.6); stack 64 x29<br>Used in: quiche 29; meal 15; meat 9; sandwich 9; feast 7; skewer 7; soup 6; can 5; golden 5; unsorted 3; 7 more |
+| **Cooked cut meat** `meat/cooked_cut` | meat | A cut, minced or patty piece cooked. | as meat | as meat | **Rule:** Smoker + Furnace + Campfire: the raw piece (owner 2026-10-25 (4.2 D1)) | Now: hunger 3 to 7 (median 4); saturation 2.4 to 14 (median 4.8); stack 64 x12<br>Used in: quiche 12; meal 7; sandwich 7; skewer 4; soup 4; can 2; feast 2; pizza 2; stuffed 2; egg 1; 7 more |
+| **Fish and seafood** `fish` | - | Fish, shellfish and squid, nothing added. | **Rule:** Per item, can parity 2.4 (raw: Fish Meal 4/2 x 4; slices share the whole fish's count) and 2.8 (cooked: x2 x 3, from the cut) ([can_parity.md](can_parity.md)) | **Rule:** Placeable: at least on a coaster (every raw or cooked produce food, egg and cheese is in the coaster tag; one without its own coaster model is drawn flat) (owner 2026-10-25 (4.2 D1)) | **Rule:** none: caught (owner 2026-10-25 (4.2 D1))<br>**Planned:** Fish eggs accepted in the fish egg roll; salmon eggs renamed caviar (caviar in the sea pickle roll); any tentacle cuts to calamari ([TODO](todo/TODO.md) dishes/ocean #2, dishes/ocean #5, dishes/ocean #4) | Now: hunger 1 to 10 (median 3); saturation 0.2 to 42 (median 1.8); stack 64 x53<br>Used in: meal 46; unsorted 37; roll 34; soup 30; fish 29; nofamily 29; pizza 21; feast 15; stuffed 14; preserve 9; 9 more |
+| **Raw fish** `fish/raw` | fish | A whole raw catch. | as fish | as fish | as fish | Now: hunger 1 to 10 (median 2.5); saturation 0.2 to 42 (median 1.05); stack 64 x20<br>Used in: meal 20; roll 20; fish 15; unsorted 15; nofamily 11; soup 11; feast 9; preserve 9; stuffed 9; salad 3; 6 more |
+| **Raw cut fish** `fish/raw_cut` | fish | Cut from a raw catch (slices, fillets). | as fish | as fish | **Rule:** Cutting Board: whole fish -> slices (salmon, cod, catfish 6); a mob drop is dropped (guardian fillet, squid tentacles) ([recipes_cooking.md](recipes_cooking.md) 2.1; owner 2026-10-25 (4.2 D1)) | Now: hunger 1 to 4 (median 1); saturation 0.2 to 4 (median 0.3); stack 64 x12<br>Used in: meal 12; roll 12; fish 8; soup 7; unsorted 7; feast 5; nofamily 5; stuffed 5; sandwich 2; cookie 1; 3 more |
+| **Cooked fish** `fish/cooked` | fish | A whole catch cooked or smoked. | as fish | as fish | **Rule:** Smoker + Furnace + Campfire: the raw fish; cured or fermented fish keeps its own station (Keg, Fermenting Jar) (owner 2026-10-25 (4.2 D1)) | Now: hunger 5 to 9 (median 6); saturation 4.8 to 15.3 (median 7.8); stack 64 x13<br>Used in: pizza 13; meal 9; unsorted 9; nofamily 8; soup 7; fish 6; skewer 3; can 2; golden 2; feast 1; 2 more |
+| **Cooked cut fish** `fish/cooked_cut` | fish | A cut piece cooked. | as fish | as fish | **Rule:** Smoker + Furnace + Campfire: the raw slice (owner 2026-10-25 (4.2 D1)) | Now: hunger 2 to 8 (median 3); saturation 1.8 to 11.2 (median 3.3); stack 64 x8<br>Used in: pizza 8; unsorted 6; meal 5; nofamily 5; soup 5; skewer 3; can 2; roll 1; sandwich 1 |
 | **Egg** `egg` | - | Eggs as the main part of the food. | **Rule:** Never canned (precedent); per item, can parity 2.20 ([can_parity.md](can_parity.md)) | **Rule:** Placeable: at least on a coaster (every raw or cooked produce food, egg and cheese is in the coaster tag; one without its own coaster model is drawn flat) (owner 2026-10-25 (4.2 D1)) | **Rule:** Campfire / Skillet + Smoker + Furnace: one egg; scrambled eggs in the Cooking Pot; a cured egg (century egg) its own station (owner 2026-10-25 (4.2 D1))<br>**Planned:** Cooking oil + 3 eggs -> 3 fried eggs; Cooking Pot 4 fried eggs -> 4 omelettes ([TODO](todo/TODO.md) dishes/meals #23)<br>**Planned:** Any egg (`#forge:eggs`) in egg recipes via `R.replaceInput`; turtle and parrot eggs open ([TODO](todo/TODO.md) food/types-and-tuning #6) | Now: hunger 4 to 20 (median 10); saturation 3.2 to 20 (median 14.6); stack 32 x10, 64 x6; returns bowl 8<br>Used in: egg 3; sandwich 2; dessert 1; feast 1; meal 1; roll 1; soup 1 |
 | **Cooked egg** `egg/cooked` | egg | One egg fried, boiled or scrambled, nothing else. | as egg | as egg | as egg | Now: hunger 4 to 20 (median 5.5); saturation 3.2 to 20 (median 7.6); stack 64 x5, 32 x1; returns bowl 1<br>Used in: egg 2; sandwich 2; dessert 1; feast 1; meal 1; roll 1; soup 1 |
-| **Egg dish** `egg/dish` | egg | Eggs with other parts on a plate or bowl (omelet, shakshouka). | as egg | **Rule:** Display Delight placed (patcherMod adds a placed block for each dish Display Delight has none for) (owner 2026-10-25 (4.2 D1)) | **Rule:** Pot meal rule: Cooking Pot, plus a heatless `_manual_only` shapeless craft from cooked forms (one more main ingredient) ([recipes_cooking.md](recipes_cooking.md) heatless meal rule)<br>**Planned:** Veggie omelette: the omelette ingredient swapped for tomato, beetroot, any bell pepper or ghost pepper (exact recipe open) ([TODO](todo/TODO.md) dishes/meals #24) | Now: hunger 6 to 12 (median 10); saturation 7.2 to 19.2 (median 16); stack 32 x9, 64 x1; returns bowl 7<br>Used in: egg 1 |
-| **Dairy** `dairy` | - | Cheese and yogurt eaten on their own. | **Rule:** Cheese wedges, 4 per can in the Cooking Pot, x1.25 x 4 servings (can parity 2.20) ([can_parity.md](can_parity.md)) | **Rule:** Placeable: at least on a coaster (every raw or cooked produce food, egg and cheese is in the coaster tag; one without its own coaster model is drawn flat) (owner 2026-10-25 (4.2 D1)) | **Rule:** none: cut from a cheese wheel (owner 2026-10-25 (4.2 D1))<br>**Planned:** 9 cheese wedges craft back to the cheese block, for each cheese; more cheese types ([TODO](todo/TODO.md) dishes/ingredients #9) | **Planned:** Stack: cheese wheel 32 ([TODO](todo/TODO.md) food/stack-sizes #1)<br>Now: hunger 4; saturation 6.4 to 8 (median 7.2); stack 64 x4<br>Used in: egg 4; roll 4; soup 4; feast 3; meal 3; pizza 3; salad 3; sandwich 3; stuffed 3; unsorted 3; 2 more |
-| **Bread** `bread` | - | Baked plain or lightly flavoured dough with no filling. | **Rule:** x2 x 4 servings, 6 bread; slices, toast, tortilla and scones not canned (can parity 2.9) ([can_parity.md](can_parity.md)) | **Decision:** none required | **Rule:** Bread only: dough block smoked into a bread block, sawed or knifed into 16 bread ([recipes_cooking.md](recipes_cooking.md) 2.1)<br>**Decision:** Smoker + Furnace + Campfire: the dough<br>**Planned:** Bread block cut to a crustless bread block (standard slab recipe) ([TODO](todo/TODO.md) baking/baked-goods #10) | Now: hunger 2 to 9 (median 4.5); saturation 1.6 to 14 (median 4); stack 64 x12<br>Used in: sandwich 10; bread 9; dessert 9; feast 9; preserve 9; salad 9; soup 9; unsorted 9; meal 2; can 1; 3 more |
-| **Loaf** `bread/loaf` | bread | A whole loaf or round bread. | as bread | as bread | as bread | Now: hunger 4 to 9 (median 5); saturation 1.6 to 14 (median 6); stack 64 x9<br>Used in: unsorted 8; bread 7; dessert 7; feast 7; preserve 7; salad 7; sandwich 7; soup 7; meal 2; can 1; 1 more |
-| **Bread slice** `bread/slice` | bread | A slice of a loaf, toasted or not. | as bread | as bread | **Decision:** Cutting Board: the loaf -> slices; toast = slice in the trio<br>**Planned:** Honeycomb spreads on toast ([TODO](todo/TODO.md) dishes/ingredients #22) | **Rule:** Every toast eats fast (16 ticks, like dried kelp); CD moredelight/toast.js ([more_delight.md](more_delight.md) 2.3)<br>Now: hunger 2 to 3 (median 2.5); saturation 1.6 to 2.4 (median 2); stack 64 x2<br>Used in: bread 2; dessert 2; feast 2; preserve 2; salad 2; sandwich 2; soup 2; unsorted 1 |
+| **Egg dish** `egg/dish` | egg | Eggs with other parts on a plate or bowl (omelet, shakshouka). | as egg | **Rule:** Display Delight placed (Creative Common adds a placed block for each dish Display Delight has none for) (owner 2026-10-25 (4.2 D1)) | **Rule:** Pot meal rule: Cooking Pot, plus a heatless `_manual_only` shapeless craft from cooked forms (one more main ingredient) ([recipes_cooking.md](recipes_cooking.md) heatless meal rule)<br>**Planned:** Veggie omelette: the omelette ingredient swapped for tomato, beetroot, any bell pepper or ghost pepper (exact recipe open) ([TODO](todo/TODO.md) dishes/meals #24) | Now: hunger 6 to 12 (median 10); saturation 7.2 to 19.2 (median 16); stack 32 x9, 64 x1; returns bowl 7<br>Used in: egg 1 |
+| **Dairy** `dairy` | - | Cheese and yogurt eaten on their own. | **Rule:** Cheese wedges, 4 per can in the Cooking Pot, x1.25 x 4 servings (can parity 2.20) ([can_parity.md](can_parity.md)) | **Rule:** Placeable: at least on a coaster (every raw or cooked produce food, egg and cheese is in the coaster tag; one without its own coaster model is drawn flat) (owner 2026-10-25 (4.2 D1)) | **Rule:** none: cut from a cheese wheel (owner 2026-10-25 (4.2 D1))<br>**Planned:** 9 cheese wedges craft back to the cheese block, for each cheese; more cheese types ([TODO](todo/TODO.md) dishes/ingredients #9) | **Planned:** Stack: cheese wheel 32 ([TODO](todo/TODO.md) food/stack-sizes #1)<br>Now: hunger 4; saturation 6.4 to 8 (median 7.2); stack 64 x4<br>Used in: egg 4; lasagna 4; roll 4; soup 4; feast 3; meal 3; pizza 3; salad 3; sandwich 3; snack 3; 3 more |
+| **Bread** `bread` | - | Baked plain or lightly flavored dough with no filling. | **Rule:** x2 x 4 servings, 6 bread; slices, toast, tortilla and scones not canned (can parity 2.9) ([can_parity.md](can_parity.md)) | **Decision:** none required | **Rule:** Bread only: dough block smoked into a bread block, sawed or knifed into 16 bread ([recipes_cooking.md](recipes_cooking.md) 2.1)<br>**Decision:** Smoker + Furnace + Campfire: the dough<br>**Planned:** Bread block cut to a crustless bread block (standard slab recipe) ([TODO](todo/TODO.md) baking/baked-goods #10) | Now: hunger 2 to 9 (median 4.5); saturation 1.6 to 14 (median 4); stack 64 x12<br>Used in: sandwich 10; baked 9; bread 9; dessert 9; feast 9; preserve 9; salad 9; soup 9; unsorted 9; meal 2; 4 more |
+| **Loaf** `bread/loaf` | bread | A whole loaf or round bread. | as bread | as bread | as bread | Now: hunger 4 to 9 (median 5); saturation 1.6 to 14 (median 6); stack 64 x9<br>Used in: unsorted 8; baked 7; bread 7; dessert 7; feast 7; preserve 7; salad 7; sandwich 7; soup 7; meal 2; 2 more |
+| **Bread slice** `bread/slice` | bread | A slice of a loaf, toasted or not. | as bread | as bread | **Decision:** Cutting Board: the loaf -> slices; toast = slice in the trio<br>**Planned:** Honeycomb spreads on toast ([TODO](todo/TODO.md) dishes/ingredients #22) | **Rule:** Every toast eats fast (16 ticks, like dried kelp); CD moredelight/toast.js ([more_delight.md](more_delight.md) 2.3)<br>Now: hunger 2 to 3 (median 2.5); saturation 1.6 to 2.4 (median 2); stack 64 x2<br>Used in: baked 2; bread 2; dessert 2; feast 2; preserve 2; salad 2; sandwich 2; soup 2; unsorted 1 |
 | **Flatbread** `bread/flat` | bread | Tortillas and flatbreads baked as one piece (sweet buns are desserts). | as bread | as bread | as bread | Now: hunger 3; saturation 2.4; stack 64 x1<br>Used in: sandwich 1; snack 1; stuffed 1 |
-| **Kitchen ingredient** `ingredient` | - | Edible but made to go into other food, not to be eaten as a dish. | **Rule:** Per item, can parity 2.26 (Canned Dough: 8 dough, not edible; tomato sauce in the preserve section) ([can_parity.md](can_parity.md)) | **Decision:** none required | **Rule:** One flour and one dough (Create's) in every recipe that takes them ([recipes_cooking.md](recipes_cooking.md) 2.1)<br>**Rule:** Pie crust: 3 flour + egg + milk, or 3 dough + milk, manual craft -> 3 ([oven.md](oven.md) 2.6)<br>**Planned:** One dough system: Create dough, `#forge:dough`, sweet potato dough, sourdough and cookie dough count as dough; a texture for each dough and a recoloured dough block for each ([TODO](todo/TODO.md) baking/baked-goods #17, baking/baked-goods #27)<br>**Planned:** Sourdough chain (starter -> growing -> fermenting -> sourdough, timed) and a yeast recipe from mushrooms ([TODO](todo/TODO.md) baking/baked-goods #7, baking/baked-goods #8)<br>**Planned:** Batter from wheat flour or cornmeal, used in more fried foods and as a cake base route ([TODO](todo/TODO.md) dishes/ingredients #7)<br>**Planned:** Fats: animal fat (cows, pigs, nether cows) cooks into cooking oil, which takes animal oil's crafts; blubber and whale oil work the same; fish oil counts as cooking oil ([TODO](todo/TODO.md) dishes/ingredients #10)<br>**Planned:** Butter: a new item churned from milk or cream (open) ([TODO](todo/TODO.md) dishes/ingredients #15)<br>**Planned:** Vinegar: 3 apple mash + an enzyme (crushed fungus); foods with vinegar added carry Foul Taste ([TODO](todo/TODO.md) dishes/pickles-and-ferments #6, dishes/pickles-and-ferments #7) | **Planned:** Stack: bowl and bottle ingredients 64 ([TODO](todo/TODO.md) food/stack-sizes #1)<br>Now: hunger 0 to 14 (median 2); saturation 0 to 14 (median 1.2); stack 64 x37; returns bowl 4, empty_mason_jar 4, glass_bottle 1; block items 7<br>Used in: meal 14; dessert 10; ingredient 9; lasagna 7; soup 7; bread 6; roll 6; cake 5; cookie 5; drink 4; 18 more |
-| **Dough and batter** `ingredient/dough` | ingredient | Unbaked dough, batter and crust, edible or not. | as ingredient | as ingredient | as ingredient | as ingredient<br>Now: hunger 1 to 3 (median 2); saturation 0.4 to 1.2 (median 1); stack 64 x8; returns bowl 1; block items 7<br>Used in: bread 6; dessert 6; ingredient 5; meal 4; cake 3; lasagna 3; pizza 3; roll 3; snack 3; cookie 2; 5 more |
-| **Sauce and fat** `ingredient/sauce` | ingredient | Sauces, oils and fats. | as ingredient | as ingredient | as ingredient | as ingredient<br>Now: hunger 1 to 8 (median 3); saturation 1.2 to 11.2 (median 3); stack 64 x7; returns bowl 2, empty_mason_jar 1, glass_bottle 1<br>Used in: meal 4; candy 2; dessert 2; egg 2; feast 1; fish 1; hazard 1; ingredient 1; lasagna 1; meat 1; 9 more |
-| **Other ingredient** `ingredient/other` | ingredient | Leaves, beans, pods, mash, mince, raw pasta and noodles for other recipes. | as ingredient | as ingredient | as ingredient | as ingredient<br>Now: hunger 0 to 14 (median 2.5); saturation 0 to 14 (median 1.4); stack 64 x22; returns empty_mason_jar 3, bowl 1<br>Used in: meal 6; soup 6; drink 4; cookie 3; ingredient 3; lasagna 3; cake 2; dessert 2; egg 2; frozen 2; 11 more |
-| **Preserve** `preserve` | - | Fruit or vegetables kept in sugar, salt or brine. | **Rule:** Jams and sauces not canned (precedent); preserve section x1 x 4 (tomato sauce); per item, can parity 2.21 ([can_parity.md](can_parity.md)) | **Decision:** none required | **Decision:** Cooking Pot: fruit + sugar in a jar (Mixer mirrors it) | Now: hunger 2 to 12 (median 4); saturation 2.4 to 12.6 (median 2.4); stack 64 x47, 32 x1; returns empty_mason_jar 34, glass_bottle 1<br>Used in: ingredient 33; sandwich 31; preserve 26; salad 24; candy 22; soup 6; meal 3; dessert 2; unsorted 2 |
-| **Jam** `preserve/jam` | preserve | Fruit boiled with sugar, in a jar or bottle. | as preserve | **Rule:** Own block, while sneaking (Fruits Delight jams) ([placeable_food.md](placeable_food.md) 1) | **Decision:** Cooking Pot: fruit + sugar in a jar (Mixer mirrors it)<br>**Rule:** Every jam cooks 400 ticks in the Cooking Pot (Fruits Delight 200 raised) (owner 2026-11-04)<br>**Planned:** Pot recipe: 4 fruit + 1 sugar + 1 lemon slice -> 2 jam ([TODO](todo/TODO.md) dishes/jams #2)<br>**Planned:** One jam item (Fruits Delight) and one jam block (Vintage Delight), always a mason jar recoloured to the jam; recipes take jam, never bottled jam or jelly ([TODO](todo/TODO.md) dishes/jams #1, dishes/jams #3) | Now: hunger 4 to 9 (median 4); saturation 2.4 to 12.6 (median 2.4); stack 64 x33; returns empty_mason_jar 32<br>Used in: ingredient 32; sandwich 31; candy 22; preserve 22; salad 22; dessert 2 |
+| **Baked goods** `baked` | - | Baked goods that are neither plain bread nor a dessert family of their own. | - | - | - | Now: hunger 4 to 9 (median 5.5); saturation 0.5 to 9.6 (median 4.5); stack 64 x10<br>Used in: unsorted 2; dessert 1 |
+| **Misc baked** `baked/misc` | baked | Filled, glazed or sweet one-serving bakes: croissant, scones, buns, donut, sweet breads, eclair, waffle (owner, 2026-11-20). | - | - | - | Now: hunger 4 to 9 (median 5.5); saturation 0.5 to 9.6 (median 4.5); stack 64 x10<br>Used in: unsorted 2; dessert 1 |
+| **Kitchen ingredient** `ingredient` | - | Edible but made to go into other food, not to be eaten as a dish. | **Rule:** Per item, can parity 2.26 (Canned Dough: 8 dough, not edible; tomato sauce in the preserve section) ([can_parity.md](can_parity.md)) | **Decision:** none required | **Rule:** One flour and one dough (Create's) in every recipe that takes them ([recipes_cooking.md](recipes_cooking.md) 2.1)<br>**Rule:** Pie crust: 3 flour + egg + milk, or 3 dough + milk, manual craft -> 3 ([oven.md](oven.md) 2.6)<br>**Planned:** One dough system: Create dough, `#forge:dough`, sweet potato dough, sourdough and cookie dough count as dough; a texture for each dough and a recoloured dough block for each ([TODO](todo/TODO.md) baking/baked-goods #17, baking/baked-goods #27)<br>**Planned:** Sourdough chain (starter -> growing -> fermenting -> sourdough, timed) and a yeast recipe from mushrooms ([TODO](todo/TODO.md) baking/baked-goods #7, baking/baked-goods #8)<br>**Planned:** Batter from wheat flour or cornmeal, used in more fried foods and as a cake base route ([TODO](todo/TODO.md) dishes/ingredients #7)<br>**Planned:** Fats: animal fat (cows, pigs, nether cows) cooks into cooking oil, which takes animal oil's crafts; blubber and whale oil work the same; fish oil counts as cooking oil ([TODO](todo/TODO.md) dishes/ingredients #10)<br>**Planned:** Butter: a new item churned from milk or cream (open) ([TODO](todo/TODO.md) dishes/ingredients #15)<br>**Planned:** Vinegar: 3 apple mash + an enzyme (crushed fungus); foods with vinegar added carry Foul Taste ([TODO](todo/TODO.md) dishes/pickles-and-ferments #6, dishes/pickles-and-ferments #7) | **Planned:** Stack: bowl and bottle ingredients 64 ([TODO](todo/TODO.md) food/stack-sizes #1)<br>Now: hunger 0 to 14 (median 2); saturation 0 to 14 (median 1.2); stack 64 x37; returns bowl 4, empty_mason_jar 4, glass_bottle 1; block items 7<br>Used in: meal 15; ingredient 10; soup 8; bread 7; lasagna 7; baked 6; roll 6; cake 5; cookie 5; dessert 5; 19 more |
+| **Dough and batter** `ingredient/dough` | ingredient | Unbaked dough, batter and crust, edible or not. | as ingredient | as ingredient | as ingredient | as ingredient<br>Now: hunger 1 to 3 (median 2); saturation 0.4 to 1.2 (median 1); stack 64 x8; returns bowl 1; block items 7<br>Used in: bread 7; ingredient 5; baked 4; dessert 4; meal 4; cake 3; lasagna 3; pizza 3; roll 3; snack 3; 6 more |
+| **Sauce and fat** `ingredient/sauce` | ingredient | Sauces, oils and fats. | as ingredient | as ingredient | as ingredient | as ingredient<br>Now: hunger 1 to 8 (median 3); saturation 1.2 to 11.2 (median 3); stack 64 x7; returns bowl 2, empty_mason_jar 1, glass_bottle 1<br>Used in: meal 4; baked 2; candy 2; egg 2; feast 1; fish 1; hazard 1; ingredient 1; lasagna 1; meat 1; 9 more |
+| **Other ingredient** `ingredient/other` | ingredient | Leaves, beans, pods, mash, mince, raw pasta and noodles for other recipes. | as ingredient | as ingredient | as ingredient | as ingredient<br>Now: hunger 0 to 14 (median 2.5); saturation 0 to 14 (median 1.4); stack 64 x22; returns empty_mason_jar 3, bowl 1<br>Used in: meal 7; soup 7; drink 4; ingredient 4; cookie 3; lasagna 3; cake 2; candy 2; egg 2; frozen 2; 11 more |
+| **Preserve** `preserve` | - | Fruit or vegetables kept in sugar, salt or brine. | **Rule:** Jams and sauces not canned (precedent); preserve section x1 x 4 (tomato sauce); per item, can parity 2.21 ([can_parity.md](can_parity.md)) | **Decision:** none required | **Decision:** Cooking Pot: fruit + sugar in a jar (Mixer mirrors it) | Now: hunger 2 to 12 (median 4); saturation 2.4 to 12.6 (median 2.4); stack 64 x47, 32 x1; returns empty_mason_jar 34, glass_bottle 1<br>Used in: sandwich 31; preserve 26; salad 25; candy 22; soup 6; meal 3; unsorted 2; baked 1; dessert 1; ingredient 1 |
+| **Jam** `preserve/jam` | preserve | Fruit boiled with sugar, in a jar or bottle. | as preserve | **Rule:** Own block, while sneaking (Fruits Delight jams) ([placeable_food.md](placeable_food.md) 1) | **Decision:** Cooking Pot: fruit + sugar in a jar (Mixer mirrors it)<br>**Rule:** Every jam cooks 400 ticks in the Cooking Pot (Fruits Delight 200 raised) (owner, 2026-11-04)<br>**Planned:** Pot recipe: 4 fruit + 1 sugar + 1 lemon slice -> 2 jam ([TODO](todo/TODO.md) dishes/jams #2)<br>**Planned:** One jam item (Fruits Delight) and one jam block (Vintage Delight), always a mason jar recoloured to the jam; recipes take jam, never bottled jam or jelly ([TODO](todo/TODO.md) dishes/jams #1, dishes/jams #3) | Now: hunger 4 to 9 (median 4); saturation 2.4 to 12.6 (median 2.4); stack 64 x33; returns empty_mason_jar 32<br>Used in: sandwich 31; candy 22; preserve 22; salad 22; baked 1; dessert 1 |
 | **Spread** `preserve/spread` | preserve | A non-fruit spread in a jar (nut butter). | as preserve | as preserve | **Decision:** Cooking Pot: fruit + sugar in a jar (Mixer mirrors it)<br>**Planned:** Nut butter and nut mash merge into one item ([TODO](todo/TODO.md) dishes/jams #5) | Now: block items only<br>Used in: none |
-| **Pickle** `preserve/pickle` | preserve | Vegetables fermented or pickled (kimchi, pickles). | as preserve | as preserve | **Decision:** Keg: vegetable + salt / brine<br>**Planned:** Recipes take real pickles only (not Brewin's pickled pickles or raw sea pickles); a Pickled Sea Pickle without honey ([TODO](todo/TODO.md) dishes/pickles-and-ferments #1, dishes/pickles-and-ferments #2)<br>**Planned:** Enzymes from crushed or milled mushrooms ([TODO](todo/TODO.md) dishes/pickles-and-ferments #5)<br>**Planned:** Kimchi: Vintage Delight's, any pickleable vegetable as the base ([TODO](todo/TODO.md) dishes/pickles-and-ferments #8)<br>**Planned:** Century egg takes a pickled egg ([TODO](todo/TODO.md) dishes/pickles-and-ferments #9) | Now: hunger 2 to 12 (median 6); saturation 2.4 to 9.8 (median 4); stack 64 x14, 32 x1; returns empty_mason_jar 2, glass_bottle 1<br>Used in: soup 6; preserve 4; meal 3; salad 2; unsorted 2; ingredient 1 |
+| **Pickle** `preserve/pickle` | preserve | Vegetables fermented or pickled (kimchi, pickles). | as preserve | as preserve | **Decision:** Keg: vegetable + salt / brine<br>**Planned:** Recipes take real pickles only (not Brewin's pickled pickles or raw sea pickles); a Pickled Sea Pickle without honey ([TODO](todo/TODO.md) dishes/pickles-and-ferments #1, dishes/pickles-and-ferments #2)<br>**Planned:** Enzymes from crushed or milled mushrooms ([TODO](todo/TODO.md) dishes/pickles-and-ferments #5)<br>**Planned:** Kimchi: Vintage Delight's, any pickleable vegetable as the base ([TODO](todo/TODO.md) dishes/pickles-and-ferments #8)<br>**Planned:** Century egg takes a pickled egg ([TODO](todo/TODO.md) dishes/pickles-and-ferments #9) | Now: hunger 2 to 12 (median 6); saturation 2.4 to 9.8 (median 4); stack 64 x14, 32 x1; returns empty_mason_jar 2, glass_bottle 1<br>Used in: soup 6; preserve 4; meal 3; salad 3; unsorted 2; ingredient 1 |
 | **Jello** `jello` | - | A set gelatin dessert of one fruit (Fruits Delight jellos and the like). | **Rule:** Desserts section x1.25 x 8, + sugar; per item, can parity 2.22 ([can_parity.md](can_parity.md)) | **Decision:** Display Delight placed | **Decision:** Crafting: jam + gelatin in a bowl (Spout mirrors it) | **Planned:** Stack: bowl foods including jello 32 ([TODO](todo/TODO.md) food/stack-sizes #1)<br>Now: hunger 1 to 8 (median 1); saturation 0.6 to 11.2 (median 0.6); stack 32 x32, 8 x1, 64 x1; returns bowl 32<br>Used in: none |
 | **Pie** `pie` | - | A crust filled and baked; whole pies are blocks cut into slices. | **Rule:** 4 slices -> 1 filling can (4 slice-sized servings); crust + full can -> the whole pie; tart cans are pie fillings (can parity 2.13) ([can_parity.md](can_parity.md)) | **Decision:** none required | **Decision:** see subfamilies | Now: hunger 1 to 14 (median 3); saturation 0.6 to 32 (median 1.8); stack 64 x47, 16 x1; block items 16<br>Used in: pie 46; golden 1 |
 | **Whole pie** `pie/whole` | pie | The placed block, eaten or cut in slices. | as pie | **Rule:** Own block ([placeable_food.md](placeable_food.md) 1) | **Rule:** Oven (pie tin): pie crust + 2 fruit + 2 sugar (honey allowed) ([oven.md](oven.md) 2.6)<br>**Rule:** Oven or Crafting: pie crust + a full can of its filling (all but durian, pineapple, sponge and End's chorus fruit pie: Ender's chorus pie owns the chorus filling can) ([oven.md](oven.md) 2.6)<br>**Rule:** No other recipe (every other mod's pie recipe removed) ([oven.md](oven.md) 2.6)<br>**Planned:** Sequenced assembly for every pie ([TODO](todo/TODO.md) baked-goods #4)<br>**Planned:** No shapeless recipe turns a pie into a crust (none found 2026-10-24; check in JEI) ([TODO](todo/TODO.md) baking/baked-goods #24)<br>**Planned:** Durian and pineapple pies: a 4-slice placed pie, or a non-pie item with its own name, recipe and can ([TODO](todo/TODO.md) baking/baked-goods #12)<br>**Planned:** Cherry pie: an item placing `create_central_kitchen:cherry_pie`; crust + 2 cherries + 2 sugar, knife to 4 slices, a filling can ([TODO](todo/TODO.md) baking/baked-goods #13) | Now: block items only<br>Used in: pie 15; golden 1 |
 | **Pie slice** `pie/slice` | pie | One slice of a whole pie. | as pie | **Decision:** Small Food Plate | **Decision:** Cutting Board: whole pie -> slices<br>**Planned:** Slices whose whole pie is from a mod not in the pack: add the pie or hide the slice, per slice ([TODO](todo/TODO.md) baking/baked-goods #14) | Now: hunger 3 to 5 (median 3); saturation 0.6 to 4.8 (median 1.8); stack 64 x24<br>Used in: pie 16 |
 | **Tart and hand pie** `pie/small` | pie | A one-serving pie or tart sold as an item. | as pie | as pie | **Rule:** Tarts: Oven (baking sheet): fruit + pie crust + egg + sugar + milk -> 2 ([oven.md](oven.md) 2.6)<br>**Rule:** Hand pies: Oven only (baking sheet): pie crust + the filling -> 1 (CD handPieBake) ([oven.md](oven.md) 2.6)<br>**Planned:** Every tart becomes a pie (renamed, retextured) ([TODO](todo/TODO.md) baked-goods #6) | Now: hunger 1 to 14 (median 4.5); saturation 1.8 to 32 (median 4); stack 64 x23, 16 x1<br>Used in: pie 15 |
 | **Cake** `cake` | - | Sweet sponge with frosting; whole cakes are blocks cut into slices. | **Rule:** 1 cake, or 4 slices + sugar or honey -> 4 fast servings of 1.75 slices (can parity 2.23) ([can_parity.md](can_parity.md)) | **Decision:** none required | **Decision:** see subfamilies | Now: hunger 1 to 9 (median 1.5); saturation 0.2 to 10.8 (median 0.3); stack 64 x21, 32 x1; returns bowl 1; block items 13<br>Used in: cake 25; can 2; golden 1 |
-| **Whole cake** `cake/whole` | cake | The placed block, eaten or cut in slices. | as cake | **Rule:** Own block ([placeable_food.md](placeable_food.md) 1) | **Rule:** Cakes: Crafting (manual): baked cake base + frosting + 2 flavour ([oven.md](oven.md) 2.6)<br>**Rule:** Cakes: Oven (cake pan): raw cake base + frosting + 2 flavour ([oven.md](oven.md) 2.6)<br>**Rule:** Cakes: no other recipe (every other mod's cake recipe removed; `_from_slices` reassembly kept; plain and chocolate cake also spout onto a baked base) ([oven.md](oven.md) 2.6)<br>**Planned:** Every cake becomes a sequenced assembly (baked base, frosting, flavour), not only a grid or oven recipe; the existing spouts (plain, chocolate) need more steps ([TODO](todo/TODO.md) baking/baked-goods #28)<br>**Rule:** Honey cake: 1 honey bottle + 1 honeycomb as its 2 flavour ([TODO](todo/TODO.md) baking/baked-goods #26)<br>**Planned:** Mangosteen cake renamed (not a cake); a dragon egg cake ([TODO](todo/TODO.md) baking/baked-goods #5)<br>**Planned:** Cake paste goes into the Cooking Pot ([TODO](todo/TODO.md) baking/baked-goods #6) | Now: hunger 9; saturation 10.8; stack 32 x1; returns bowl 1; block items 13<br>Used in: cake 12; can 1; golden 1 |
+| **Whole cake** `cake/whole` | cake | The placed block, eaten or cut in slices. | as cake | **Rule:** Own block ([placeable_food.md](placeable_food.md) 1) | **Rule:** Cakes: Crafting (manual): baked cake base + frosting + 2 flavor ([oven.md](oven.md) 2.6)<br>**Rule:** Cakes: Oven (cake pan): raw cake base + frosting + 2 flavor ([oven.md](oven.md) 2.6)<br>**Rule:** Cakes: no other recipe (every other mod's cake recipe removed; `_from_slices` reassembly kept; plain and chocolate cake also spout onto a baked base) ([oven.md](oven.md) 2.6)<br>**Planned:** Every cake becomes a sequenced assembly (baked base, frosting, flavor), not only a grid or oven recipe; the existing spouts (plain, chocolate) need more steps ([TODO](todo/TODO.md) baking/baked-goods #28)<br>**Rule:** Honey cake: 1 honey bottle + 1 honeycomb as its 2 flavor ([TODO](todo/TODO.md) baking/baked-goods #26)<br>**Planned:** Mangosteen cake renamed (not a cake); a dragon egg cake ([TODO](todo/TODO.md) baking/baked-goods #5)<br>**Planned:** Cake paste goes into the Cooking Pot ([TODO](todo/TODO.md) baking/baked-goods #6) | Now: hunger 9; saturation 10.8; stack 32 x1; returns bowl 1; block items 13<br>Used in: cake 12; can 1; golden 1 |
 | **Cake slice** `cake/slice` | cake | One slice of a whole cake. | as cake | **Planned:** All slices placeable (method not stated; proposal: Small Food Plate) ([TODO](todo/TODO.md) baked-goods #5) | **Decision:** Cutting Board: whole cake -> slices<br>**Planned:** Unobtainable slices (7 Central Kitchen, its pumpkin pie slice, 6 Delightful) audited and removed ([TODO](todo/TODO.md) baking/baked-goods #5) | Now: hunger 1 to 3 (median 1); saturation 0.2 to 1.8 (median 0.2); stack 64 x18<br>Used in: cake 13; can 1 |
 | **Muffin and cupcake** `cake/muffin` | cake | A one-serving cake baked in a muffin tin: muffins, cupcakes (brownies are desserts). | as cake | as cake | **Rule:** Oven (muffin tin, on paper): 2 fruit + wheat flour + milk + egg + sugar -> 4; Cooking Pot: 2 fruit + dough + milk + egg + sugar -> 2 (CD muffinBake) ([oven.md](oven.md) 2.6)<br>**Planned:** Brownie and cupcake baking types: the muffin stays unfrosted, the cupcake is frosted ([TODO](todo/TODO.md) baking/baked-goods #18)<br>**Planned:** Muffin variants: fruit + milk + egg + sugar + flour or cornmeal, served on paper, sequenced assembly ([TODO](todo/TODO.md) baking/baked-goods #2) | Now: hunger 5 to 6 (median 5); saturation 4 to 6 (median 4); stack 64 x3<br>Used in: none |
-| **Cookie** `cookie` | - | A small flat baked biscuit. | **Rule:** x2 x 5 fast servings, 8 cookies or 6 + sugar (can parity 2.5) ([can_parity.md](can_parity.md)) | **Decision:** Supplementaries jar (`#supplementaries:cookies`) | **Rule:** Oven only (baking sheet): cookie dough + 2 flavour -> 12 ([oven.md](oven.md) 2.6)<br>**Rule:** No other recipe ([oven.md](oven.md) 2.6)<br>**Planned:** Oatmeal cookie takes oat dough; oatmeal raisin cookie: oat dough + 1 raw oat + 1 grape ([TODO](todo/TODO.md) baking/baked-goods #23)<br>**Planned:** Chorus cookie made from the uncanny cookie; a maple cookie next to the cherry cookie ([TODO](todo/TODO.md) baking/baked-goods #22, baking/baked-goods #15) | Now: hunger 1 to 10 (median 2); saturation 0.1 to 12 (median 0.8); stack 64 x42<br>Used in: cookie 12; can 1; candy 1; dessert 1; golden 1 |
-| **Dessert** `dessert` | - | Sweet bakes and set desserts that are not cake, pie, cookie, candy, jello or frozen; also the catchall for any sweet or baked food with no other family. | **Rule:** Per item, can parity 2.24 (sweets) ([can_parity.md](can_parity.md)) | **Decision:** Food Plate | **Decision:** Oven for the plain bake; toppings by Spout<br>**Planned:** More waffle recipes and uses ([TODO](todo/TODO.md) baking/baked-goods #6)<br>**Decision:** A dessert can get its own cookware or recipe treatment (a mould, a griddle, a press), not the cookie, cake or pie shape; Gingerbread is the first (Create Confectionery's gingerdough: furnace, smoker); the Gingerbread Man stays a cookie | Now: hunger 0 to 12 (median 6); saturation 0 to 19.2 (median 8); stack 64 x35, 32 x8; returns bowl 4, glass_bottle 3; block items 2<br>Used in: dessert 6; unsorted 3 |
-| **Brownie** `dessert/brownie` | dessert | A brownie, or the tray of brownies it is cut from. | as dessert | **Decision:** Tray: own block (cut into brownies) | **Decision:** Oven: the tray (cake pan); Cutting Board: tray -> brownies | Now: hunger 6; saturation 6 to 7.2 (median 6); stack 64 x3; block items 1<br>Used in: dessert 2 |
+| **Cookie** `cookie` | - | A small flat baked biscuit. | **Rule:** x2 x 5 fast servings, 8 cookies or 6 + sugar (can parity 2.5) ([can_parity.md](can_parity.md)) | **Decision:** Supplementaries jar (`#supplementaries:cookies`) | **Rule:** Oven only (baking sheet): cookie dough + 2 flavor -> 12 ([oven.md](oven.md) 2.6)<br>**Rule:** No other recipe ([oven.md](oven.md) 2.6)<br>**Planned:** Oatmeal cookie takes oat dough; oatmeal raisin cookie: oat dough + 1 raw oat + 1 grape ([TODO](todo/TODO.md) baking/baked-goods #23)<br>**Planned:** Chorus cookie made from the uncanny cookie; a maple cookie next to the cherry cookie ([TODO](todo/TODO.md) baking/baked-goods #22, baking/baked-goods #15) | Now: hunger 1 to 10 (median 2); saturation 0.1 to 12 (median 0.8); stack 64 x42<br>Used in: cookie 12; can 1; candy 1; dessert 1; golden 1 |
+| **Dessert** `dessert` | - | Sweet bakes and set desserts that are not cake, pie, cookie, candy, jello or frozen; also the catchall for any sweet or baked food with no other family. | **Rule:** Per item, can parity 2.24 (sweets) ([can_parity.md](can_parity.md)) | **Decision:** Food Plate | **Decision:** Oven for the plain bake; toppings by Spout<br>**Planned:** More waffle recipes and uses ([TODO](todo/TODO.md) baking/baked-goods #6)<br>**Decision:** A dessert can get its own cookware or recipe treatment (a mold, a griddle, a press), not the cookie, cake or pie shape; Gingerbread is the first (Create Confectionery's gingerdough: furnace, smoker); the Gingerbread Man stays a cookie | Now: hunger 0 to 12 (median 6); saturation 0 to 19.2 (median 8.4); stack 64 x24, 32 x8; returns bowl 4, glass_bottle 3; block items 2<br>Used in: dessert 5; unsorted 1 |
+| **Brownie** `dessert/brownie` | dessert | A brownie, or the tray of brownies it is cut from. | as dessert | **Decision:** Tray: own block (cut into brownies) | **Decision:** Oven: the tray (cake pan); Cutting Board: tray -> brownies | Now: hunger 6; saturation 6; stack 64 x1; block items 1<br>Used in: dessert 2 |
 | **Pudding** `dessert/pudding` | dessert | Soft set desserts in a bowl (custard, pudding, yogurt desserts) and steamed puddings cut in slices. | **Rule:** Desserts section x1.25 x 8, + sugar; per item, can parity 2.22 ([can_parity.md](can_parity.md)) | **Decision:** Display Delight placed | **Decision:** Bowl puddings: Cooking Pot (Mixer mirrors it); fig pudding: Oven, cut on the board | Now: hunger 3 to 10 (median 6.5); saturation 2.4 to 14.4 (median 8.4); stack 32 x7, 64 x1; returns bowl 3, glass_bottle 3; block items 1<br>Used in: dessert 2 |
-| **Pancake** `dessert/pancake` | dessert | Pancakes from every mod: single pancakes, pancake dishes and the pancake stack blocks. No base item: each pancake keeps its own recipes (owner 2026-11-02). | as dessert | **Rule:** Every pancake can be put down: Rustic's plates and Supplementaries' Pancake are their own stack blocks (a single Rustic pancake goes back on its plate with sneak-use), Sweet Potato Pancakes a Display Delight placed dish (owner 2026-11-02 ([TODO](todo/TODO.md) merges/baking #2, dishes/meals #12; 4.7)) | **Rule:** No base item: every pancake keeps its own recipes (Rustic plates: Cooking Pot, cut into single pancakes; Supplementaries' Pancake: by hand and the heated Mixer; Sweet Potato Pancakes: Cooking Pot) (owner 2026-11-02 ([TODO](todo/TODO.md) merges/baking #2, dishes/meals #12; 4.7))<br>**Rule:** Food type `sweet/pancake` for every pancake eaten as an item (food.md 2.1) (owner 2026-11-02 ([TODO](todo/TODO.md) merges/baking #2, dishes/meals #12; 4.7))<br>**Planned:** Cooking Pot for the Supplementaries Pancake (3 batter + 2 sugar + 1 egg -> 4) ([TODO](todo/TODO.md) merges/baking #1)<br>**Planned:** Coverings recoloured to the jam colour ([TODO](todo/TODO.md) dishes/meals #37) | Now: hunger 4 to 12 (median 4); saturation 3.6 to 19.2 (median 4.8); stack 64 x7, 32 x1; returns bowl 1<br>Used in: none |
-| **Pastry** `dessert/pastry` | dessert | Scones, eclairs, beignets and sweet buns. | as dessert | as dessert | as dessert | Now: hunger 5 to 10 (median 5); saturation 0.5 to 8 (median 4); stack 64 x5<br>Used in: dessert 1 |
+| **Pancake** `dessert/pancake` | dessert | Pancakes from every mod: single pancakes, pancake dishes and the pancake stack blocks. No base item: each pancake keeps its own recipes (owner, 2026-11-02). | as dessert | **Rule:** Every pancake can be put down: Rustic's plates and Supplementaries' Pancake are their own stack blocks (a single Rustic pancake goes back on its plate with sneak-use), Sweet Potato Pancakes a Display Delight placed dish (owner 2026-11-02 ([TODO](todo/TODO.md) merges/baking #2, dishes/meals #12; 4.7)) | **Rule:** No base item: every pancake keeps its own recipes (Rustic plates: Cooking Pot, cut into single pancakes; Supplementaries' Pancake: by hand and the heated Mixer; Sweet Potato Pancakes: Cooking Pot) (owner 2026-11-02 ([TODO](todo/TODO.md) merges/baking #2, dishes/meals #12; 4.7))<br>**Rule:** Food type `sweet/pancake` for every pancake eaten as an item (food.md 2.1) (owner 2026-11-02 ([TODO](todo/TODO.md) merges/baking #2, dishes/meals #12; 4.7))<br>**Planned:** Cooking Pot for the Supplementaries Pancake (3 batter + 2 sugar + 1 egg -> 4) ([TODO](todo/TODO.md) merges/baking #1)<br>**Planned:** Coverings recoloured to the jam color ([TODO](todo/TODO.md) dishes/meals #37) | Now: hunger 4 to 12 (median 4); saturation 4.8 to 19.2 (median 4.8); stack 64 x6, 32 x1; returns bowl 1<br>Used in: none |
+| **Pastry** `dessert/pastry` | dessert | Scones, eclairs, beignets and sweet buns. | as dessert | as dessert | as dessert | Now: hunger 10; saturation 8; stack 64 x1<br>Used in: none |
 | **Waffle** `dessert/waffle` | dessert | A waffle, plain or topped. | as dessert | as dessert | as dessert | Now: hunger 4 to 11 (median 9); saturation 3.2 to 15.4 (median 12.6); stack 64 x7<br>Used in: dessert 1 |
 | **Sweet roll** `dessert/roll` | dessert | A rolled sweet dough (sweet roll, chocolate roll). | as dessert | as dessert | as dessert | Now: hunger 6 to 8 (median 7); saturation 6 to 11.2 (median 8.4); stack 64 x7<br>Used in: unsorted 1 |
-| **Other dessert** `dessert/other` | dessert | A sweet or baked food that fits no other family. | as dessert | as dessert | as dessert | Now: hunger 0 to 9 (median 6); saturation 0 to 9.6 (median 7.2); stack 64 x5<br>Used in: unsorted 2 |
-| **Candy** `candy` | - | Sugar or chocolate confections. | **Rule:** Per item, can parity 2.24 (sweets) ([can_parity.md](can_parity.md)) | **Decision:** Supplementaries jar | **Decision:** Spout: coating or filling (chocolate, caramel, honey) over the base<br>**Planned:** Gummies for most fruits (slime balls and kelp allowed): a manual craft plus a more efficient pot / Create craft ([TODO](todo/TODO.md) baking/sweets #1)<br>**Planned:** 4 or 5 more rock candy variants from corundum; rose quartz kept ([TODO](todo/TODO.md) baking/sweets #2) | Now: hunger 1 to 10 (median 6); saturation 0 to 12.8 (median 6); stack 64 x70, 16 x3, 32 x1; returns stick 4, bowl 1<br>Used in: candy 12; drink 3; frozen 3; cake 2; pie 2; dessert 1; ingredient 1; soup 1; unsorted 1 |
+| **Other dessert** `dessert/other` | dessert | A sweet or baked food that fits no other family. | as dessert | as dessert | as dessert | Now: hunger 0; saturation 0; stack 64 x1<br>Used in: none |
+| **Candy** `candy` | - | Sugar or chocolate confections. | **Rule:** Per item, can parity 2.24 (sweets) ([can_parity.md](can_parity.md)) | **Decision:** Supplementaries jar | **Decision:** Spout: coating or filling (chocolate, caramel, honey) over the base<br>**Planned:** Gummies for most fruits (slime balls and kelp allowed): a manual craft plus a more efficient pot / Create craft ([TODO](todo/TODO.md) baking/sweets #1)<br>**Planned:** 4 or 5 more rock candy variants from corundum; rose quartz kept ([TODO](todo/TODO.md) baking/sweets #2) | Now: hunger 1 to 10 (median 6); saturation 0 to 12.8 (median 6); stack 64 x71, 16 x3, 32 x1; returns stick 4, bowl 1<br>Used in: candy 12; drink 3; frozen 3; cake 2; pie 2; ingredient 1; soup 1; unsorted 1 |
 | **Chocolate bar** `candy/bar` | candy | A bar of chocolate or caramel. | as candy | as candy | **Decision:** Press + Basin: the fluid into a bar | Now: hunger 4 to 6 (median 6); saturation 2 to 6.6 (median 3.6); stack 64 x8<br>Used in: candy 6; cake 2; drink 2; frozen 2; pie 2 |
-| **Candy piece** `candy/piece` | candy | A bite of candy, fudge, gummy, coin or leather. | as candy | as candy | as candy | Now: hunger 1 to 8 (median 5); saturation 0 to 12.8 (median 5); stack 64 x40, 16 x1; returns stick 2<br>Used in: candy 2; dessert 1; frozen 1; ingredient 1; soup 1 |
+| **Candy piece** `candy/piece` | candy | A bite of candy, fudge, coin or leather. | as candy | as candy | as candy | Now: hunger 1 to 8 (median 5); saturation 0.2 to 12.8 (median 6.45); stack 64 x35, 16 x1; returns stick 2<br>Used in: candy 2; frozen 1; ingredient 1; soup 1 |
+| **Gummy** `candy/gummy` | candy | A chewy gummy: fruit, slime or magma set with a sweetener (owner, 2026-11-20). | as candy | as candy | **Decision:** Today each gummy keeps its mod's recipe (food_families.md 4.8 lists the six patterns)<br>**Planned:** One gummy recipe pattern for every gummy, applied later (owner, 2026-11-20) ([TODO](todo/TODO.md) baking/sweets #1) | Now: hunger 2 to 6 (median 2); saturation 0 to 7.2 (median 0.2); stack 64 x6<br>Used in: none |
 | **Coated fruit** `candy/coated` | candy | A fruit or nut dipped in chocolate, caramel, honey or sugar. | as candy | as candy | as candy | Now: hunger 2 to 10 (median 7); saturation 0.8 to 12.8 (median 10.8); stack 64 x14, 32 x1; returns bowl 1<br>Used in: unsorted 1 |
 | **Marshmallow** `candy/marshmallow` | candy | Marshmallows, on a stick or in a s'more. | as candy | as candy | as candy | Now: hunger 2 to 8 (median 5); saturation 1.6 to 9.6 (median 6); stack 64 x8, 16 x2; returns stick 2<br>Used in: candy 4; drink 1 |
-| **Frozen dessert** `frozen` | - | Served frozen. | **Rule:** Desserts section x1.25 x 8, + sugar; per item, can parity 2.22 ([can_parity.md](can_parity.md)) | **Decision:** Display Delight placed (ice cream), Food Plate (popsicles) | **Rule:** Every ice food takes `#forge:ice_cubes` ([recipes_cooking.md](recipes_cooking.md) 2.1)<br>**Planned:** Ice cream: unified recipes, a fluid per flavour with mixing recipes, bowl spouting, an ice cream block per flavour (BlockRunner: sticky, sinks in); Truffle Ice Cream joins as a flavour ([TODO](todo/TODO.md) baking/sweets #4)<br>**Planned:** More custard, shaved ice and popsicle variants ([TODO](todo/TODO.md) baking/sweets #3) | Now: hunger 1 to 12 (median 6); saturation 0.4 to 12.8 (median 3.6); stack 32 x11, 64 x7, 16 x2; returns bowl 10, stick 2, glass_bottle 1<br>Used in: drink 7; frozen 1 |
+| **Frozen dessert** `frozen` | - | Served frozen. | **Rule:** Desserts section x1.25 x 8, + sugar; per item, can parity 2.22 ([can_parity.md](can_parity.md)) | **Decision:** Display Delight placed (ice cream), Food Plate (popsicles) | **Rule:** Every ice food takes `#forge:ice_cubes` ([recipes_cooking.md](recipes_cooking.md) 2.1)<br>**Planned:** Ice cream: unified recipes, a fluid per flavor with mixing recipes, bowl spouting, an ice cream block per flavor (BlockRunner: sticky, sinks in); Truffle Ice Cream joins as a flavor ([TODO](todo/TODO.md) baking/sweets #4)<br>**Planned:** More custard, shaved ice and popsicle variants ([TODO](todo/TODO.md) baking/sweets #3) | Now: hunger 1 to 12 (median 6); saturation 0.4 to 12.8 (median 3.6); stack 32 x11, 64 x7, 16 x2; returns bowl 10, stick 2, glass_bottle 1<br>Used in: drink 7; frozen 1 |
 | **Ice cream** `frozen/ice_cream` | frozen | Churned ice cream in a bowl. | as frozen | as frozen | as frozen | Now: hunger 6 to 12 (median 6); saturation 3.6 to 12.8 (median 4.8); stack 32 x10, 16 x1; returns bowl 10<br>Used in: drink 7; frozen 1 |
-| **Popsicle** `frozen/popsicle` | frozen | Frozen juice, fruit or flavour on a stick (every popsicle, melon and cantaloupe to corn and ender). | as frozen | as frozen | as frozen | Now: hunger 3 to 4 (median 3.5); saturation 1.2 to 3.2 (median 1.4); stack 64 x7, 16 x1; returns stick 2<br>Used in: none |
+| **Popsicle** `frozen/popsicle` | frozen | Frozen juice, fruit or flavor on a stick (every popsicle, melon and cantaloupe to corn and ender). | as frozen | as frozen | as frozen | Now: hunger 3 to 4 (median 3.5); saturation 1.2 to 3.2 (median 1.4); stack 64 x7, 16 x1; returns stick 2<br>Used in: none |
 | **Shaved ice** `frozen/shaved_ice` | frozen | Shaved ice with a fruit flavour. | as frozen | as frozen | as frozen | Now: hunger 1; saturation 0.4; stack 32 x1; returns glass_bottle 1<br>Used in: none |
 | **Sandwich** `sandwich` | - | Fillings held in bread or a wrap, eaten by hand. | **Rule:** Handhelds never canned (precedent); per item, can parity 2.25 ([can_parity.md](can_parity.md)) | **Decision:** Food Plate | **Decision:** Shaped crafting (no shapeless) + one sequenced assembly, as the burgers | Now: hunger 3 to 16 (median 10); saturation 1.2 to 28.5 (median 14.4); stack 64 x49<br>Used in: none |
 | **Square sandwich** `sandwich/square` | sandwich | Square bread slices around a filling (the sprite shows slices). | as sandwich | as sandwich | **Planned:** Nut butter sandwich: more jam options, square bread only ([TODO](todo/TODO.md) dishes/meals #31)<br>**Planned:** 2 bread slices (`#forge:bread_slices`, toast counts) in place of bread ([TODO](todo/TODO.md) baking/baked-goods #9, [brief](briefs/baking_baked-goods.md))<br>**Decision:** Shaped crafting (no shapeless) + one sequenced assembly, as the burgers | Now: hunger 7 to 11 (median 10); saturation 8.8 to 20 (median 16); stack 64 x7<br>Used in: none |
@@ -174,18 +275,18 @@ One row per family and subfamily. A field a subfamily does not set is its parent
 | **Burger** `sandwich/burger` | sandwich | A bun around a patty. | as sandwich | as sandwich | **Rule:** Shaped only: toppings top, patty middle, bread bottom ([recipes_cooking.md](recipes_cooking.md) 2.1)<br>**Rule:** Takes any `#forge:bread` ([recipes_cooking.md](recipes_cooking.md) 2.1)<br>**Rule:** One sequenced assembly each ([recipes_cooking.md](recipes_cooking.md) 2.1)<br>**Planned:** A bun (new item `burger_bun`, oven / smoker / knife on bread) in place of bread; Kangaroo Burger shows a long roll and keeps bread ([TODO](todo/TODO.md) baking/baked-goods #9, [brief](briefs/baking_baked-goods.md))<br>**Planned:** Fermented garlic and onion accepted in place of the raw ones in burgers ([TODO](todo/TODO.md) dishes/meals #29) | Now: hunger 7 to 15 (median 11.5); saturation 11.2 to 28.5 (median 18.95); stack 64 x14<br>Used in: none |
 | **Wrap** `sandwich/wrap` | sandwich | A tortilla or leaf rolled or folded around a filling (wraps, tacos). | as sandwich | as sandwich | **Planned:** A tortilla in place of bread (mutton wrap: TODO dishes/meals #2) ([TODO](todo/TODO.md) baking/baked-goods #9, [brief](briefs/baking_baked-goods.md))<br>**Decision:** Shaped crafting (no shapeless) + one sequenced assembly, as the burgers | Now: hunger 8 to 12 (median 10); saturation 12 to 19.2 (median 14.6); stack 64 x8<br>Used in: none |
 | **Open toast** `sandwich/toast` | sandwich | One slice of bread or toast with a topping. | as sandwich | as sandwich | **Decision:** Crafting: bread slice or toast + topping<br>**Planned:** Bruschetta: 2 toast in place of bread ([TODO](todo/TODO.md) baking/baked-goods #9, [brief](briefs/baking_baked-goods.md)) | **Rule:** Every toast eats fast (16 ticks, like dried kelp); CD moredelight/toast.js ([more_delight.md](more_delight.md) 2.3)<br>Now: hunger 4 to 10 (median 5); saturation 6 to 20 (median 6); stack 64 x7<br>Used in: none |
-| **Skewer** `skewer` | - | Pieces on a stick, eaten by hand; the stick is kept. | **Rule:** Handhelds never canned (precedent); per item, can parity 2.25 ([can_parity.md](can_parity.md)) | **Decision:** Food Plate | **Rule:** One line per skewer (CD F.skewer, plan_meals_rolls_bbq.md C2): a raw skewer (not a food; Barbeque's Delight basin, or by hand from raw ingredients) cooked on the Grill, furnace, smoker or campfire; a heatless craft from cooked ingredients where they have a cooked form; one sequenced assembly where one existed (barbequesdelight/skewers.js)<br>**Decision:** Shaped only + one sequenced assembly (as Crispy Skewer, [recipes_cooking.md](recipes_cooking.md) 2.1); the End Skewer is shapeless (owner 2026-11-04)<br>**Planned:** Skewers become their own food type (recipes, which foods open) ([TODO](todo/TODO.md) dishes/meals #13) | Now: hunger 2 to 12 (median 7); saturation 0.8 to 19.2 (median 11.2); stack 64 x20; returns stick 13, blaze_rod 1<br>Used in: meal 10; sandwich 10; skewer 1 |
+| **Skewer** `skewer` | - | Pieces on a stick, eaten by hand; the stick is kept. | **Rule:** Handhelds never canned (precedent); per item, can parity 2.25 ([can_parity.md](can_parity.md)) | **Decision:** Food Plate | **Rule:** One line per skewer (CD F.skewer, plan_meals_rolls_bbq.md C2): a raw skewer (not a food; Barbeque's Delight basin, or by hand from raw ingredients) cooked on the Grill, furnace, smoker or campfire; a heatless craft from cooked ingredients where they have a cooked form; one sequenced assembly where one existed (barbequesdelight/skewers.js)<br>**Decision:** Shaped only + one sequenced assembly (as Crispy Skewer, [recipes_cooking.md](recipes_cooking.md) 2.1); the End Skewer is shapeless (owner, 2026-11-04)<br>**Planned:** Skewers become their own food type (recipes, which foods open) ([TODO](todo/TODO.md) dishes/meals #13) | Now: hunger 2 to 12 (median 7); saturation 0.8 to 19.2 (median 11.2); stack 64 x20; returns stick 13, blaze_rod 1<br>Used in: meal 10; sandwich 10; skewer 1 |
 | **Roll and dumpling** `roll` | - | A filling rolled or folded in a wrapper: sushi rolls, cabbage rolls, dumplings. | **Rule:** Handhelds never canned (precedent); per item, can parity 2.25 ([can_parity.md](can_parity.md)) | **Decision:** Food Plate (whole roll), Small Food Plate (slice) | **Decision:** Crafting: wrapper + filling | Now: hunger 4 to 15 (median 7); saturation 2.4 to 30 (median 8.4); stack 64 x34, 32 x3; returns bowl 2<br>Used in: feast 10; roll 9; golden 1; unsorted 1 |
 | **Stuffed vegetable** `stuffed` | - | A vegetable hollowed and filled (stuffed potato, peppers). | **Rule:** Handhelds never canned (precedent); per item, can parity 2.25 ([can_parity.md](can_parity.md)) | **Decision:** Food Plate | **Decision:** Crafting + one sequenced assembly on the vegetable (as Stuffed Potato)<br>**Planned:** Stuffed pepper plate: red, yellow and green peppers + rice, meat and onion; sequenced assembly on a bowl plus a less efficient manual craft (or drop the dish) ([TODO](todo/TODO.md) dishes/meals #16) | Now: hunger 3 to 14 (median 10); saturation 1.2 to 25.2 (median 14); stack 64 x11, 32 x4; returns bowl 2<br>Used in: feast 7; stuffed 1 |
-| **Pizza** `pizza` | - | Dough topped with sauce, cheese and toppings, baked whole and cut. | **Rule:** Per item, can parity 2.25 ([can_parity.md](can_parity.md)) | **Decision:** see subfamilies | **Decision:** see subfamilies | Now: hunger 4 to 5 (median 5); saturation 5 to 10 (median 6.75); stack 64 x8; block items 4<br>Used in: pizza 8 |
-| **Whole pizza** `pizza/whole` | pizza | The placed block, cut in slices. | as pizza | **Rule:** Own block ([placeable_food.md](placeable_food.md) 1) | **Decision:** One shaped recipe + one sequenced assembly (as Brewin' pizza, [recipes_cooking.md](recipes_cooking.md) 2.1)<br>**Planned:** 8 slices per pizza, dearer dough and cheese; Brewin' pizzas merge into Deluxe Pizza, plus a Tropical Pizza (pineapple, bacon) ([TODO](todo/TODO.md) dishes/meals #5, dishes/meals #26, dishes/meals #27, baking/baked-goods #20) | Now: block items only<br>Used in: pizza 4 |
-| **Pizza slice** `pizza/slice` | pizza | One slice of a whole pizza. | as pizza | **Decision:** Small Food Plate | **Decision:** Cutting Board: whole pizza -> slices | Now: hunger 4 to 5 (median 5); saturation 5 to 10 (median 6.75); stack 64 x8<br>Used in: pizza 4 |
+| **Pizza** `pizza` | - | Dough topped with sauce, cheese and toppings, baked whole and cut. | **Rule:** Per item, can parity 2.25 ([can_parity.md](can_parity.md)) | **Decision:** see subfamilies | **Decision:** see subfamilies | Now: hunger 4 to 5 (median 5); saturation 5 to 10 (median 7.5); stack 64 x9; block items 5<br>Used in: pizza 10 |
+| **Whole pizza** `pizza/whole` | pizza | The placed block, cut in slices. | as pizza | **Rule:** Own block ([placeable_food.md](placeable_food.md) 1) | **Decision:** One shaped recipe + one sequenced assembly (as Brewin' pizza, [recipes_cooking.md](recipes_cooking.md) 2.1)<br>**Planned:** 8 slices per pizza (4 bites, each cut or bite gives 2 slices), 8 slices in a ring recraft one; a Tropical Pizza (pineapple, bacon); Brewin' pizza named Supreme Pizza ([TODO](todo/TODO.md) dishes/meals #5, dishes/meals #26, dishes/meals #27, baking/baked-goods #20) | Now: block items only<br>Used in: pizza 5 |
+| **Pizza slice** `pizza/slice` | pizza | One slice of a whole pizza. | as pizza | **Decision:** Small Food Plate | **Decision:** Cutting Board: whole pizza -> slices | Now: hunger 4 to 5 (median 5); saturation 5 to 10 (median 7.5); stack 64 x9<br>Used in: pizza 5 |
 | **Quiche** `quiche` | - | A savory egg and cheese custard baked in a pie crust. | **Rule:** Per item, can parity 2.25 ([can_parity.md](can_parity.md)) | **Decision:** see subfamilies | **Decision:** see subfamilies | Now: hunger 4 to 6 (median 5); saturation 6 to 6.4 (median 6.2); stack 64 x2; block items 2<br>Used in: quiche 4 |
-| **Whole quiche** `quiche/whole` | quiche | The placed block, cut in slices. | as quiche | **Rule:** Own block ([placeable_food.md](placeable_food.md) 1) | **Decision:** Shaped recipe on a pie crust + one sequenced assembly on a pie crust (as Brewin' quiche, [recipes_cooking.md](recipes_cooking.md) 2.1)<br>**Planned:** Quiche: a pie variant for vegetables ([TODO](todo/TODO.md) baking/baked-goods #19) | Now: block items only<br>Used in: quiche 2 |
+| **Whole quiche** `quiche/whole` | quiche | The placed block, cut in slices. | as quiche | **Rule:** Own block ([placeable_food.md](placeable_food.md) 1) | **Decision:** Oven only, pie tin: pie crust + cheese + milk + egg + 2 filling (Brewin' quiche: meat, fungus or greens); zucchini quiche: 2 cooked zucchini<br>**Planned:** Quiche: a pie variant for vegetables ([TODO](todo/TODO.md) baking/baked-goods #19) | Now: block items only<br>Used in: quiche 2 |
 | **Quiche slice** `quiche/slice` | quiche | One slice of a whole quiche. | as quiche | **Decision:** Small Food Plate | **Decision:** Cutting Board: whole quiche -> slices | Now: hunger 4 to 6 (median 5); saturation 6 to 6.4 (median 6.2); stack 64 x2<br>Used in: quiche 2 |
-| **Lasagna** `lasagna` | - | Layered pasta, sauce and cheese baked in a pan. | **Rule:** Per item, can parity 2.25 ([can_parity.md](can_parity.md)) | **Decision:** see subfamilies | **Decision:** see subfamilies | Now: hunger 14 to 16 (median 14); saturation 17.6 to 21 (median 21); stack 32 x2, 64 x1; returns bowl 2; block items 1<br>Used in: lasagna 1 |
+| **Lasagna** `lasagna` | - | Layered pasta, sauce and cheese baked in a pan. | **Rule:** Per item, can parity 2.25 ([can_parity.md](can_parity.md)) | **Decision:** see subfamilies | **Decision:** see subfamilies | Now: hunger 14 to 16 (median 15); saturation 17.6 to 22.5 (median 21); stack 32 x2, 64 x1; returns bowl 2; block items 1<br>Used in: lasagna 1 |
 | **Lasagna pan** `lasagna/whole` | lasagna | The placed pan, served in portions. | as lasagna | **Rule:** Own block ([placeable_food.md](placeable_food.md) 1) | **Decision:** Cooking Pot (Mixer mirrors it)<br>**Planned:** Lasagna needs a baking dish item ([TODO](todo/TODO.md) baking/baked-goods #21) | Now: block items only<br>Used in: lasagna 1 |
-| **Lasagna serving** `lasagna/serving` | lasagna | One portion of lasagna, from the pan or made on its own. | as lasagna | as lasagna | **Decision:** Taken from the pan, or Cooking Pot + heatless grid route | Now: hunger 14 to 16 (median 14); saturation 17.6 to 21 (median 21); stack 32 x2, 64 x1; returns bowl 2<br>Used in: none |
+| **Lasagna serving** `lasagna/serving` | lasagna | One portion of lasagna, from the pan or made on its own. | as lasagna | as lasagna | **Decision:** Taken from the pan, or Cooking Pot + heatless grid route | Now: hunger 14 to 16 (median 15); saturation 17.6 to 22.5 (median 21); stack 32 x2, 64 x1; returns bowl 2<br>Used in: none |
 | **Snack** `snack` | - | Fried or popped finger food: fries, chips, popcorn, nachos, crab sticks. | **Rule:** Per item, can parity 2.25 ([can_parity.md](can_parity.md)) | **Decision:** none required | **Decision:** none shared (fried, popped or boxed)<br>**Planned:** Nachos take cheese ([TODO](todo/TODO.md) dishes/meals #18) | Now: hunger 1 to 12 (median 5); saturation 0.2 to 24 (median 6); stack 64 x10, 16 x1, 32 x1; returns bowl 1, shulker_bowl 1; block items 2<br>Used in: snack 6; golden 1; meal 1; sandwich 1; soup 1 |
 | **Salad** `salad` | - | Raw or cold parts mixed in a bowl. | **Rule:** x1.25 x 8 fast servings, effects x0.75, 6 salads or 5 + vinegar; potato and maggot salads not canned (can parity 2.10) ([can_parity.md](can_parity.md)) | **Decision:** Display Delight placed | **Decision:** Crafting: raw parts + bowl<br>**Planned:** Salad becomes its own food type; field salad accepts more ingredient options (no fermented vegetables); the cucumber salad takes pickled options ([TODO](todo/TODO.md) dishes/meals #15, dishes/meals #29, dishes/pickles-and-ferments #2) | Now: hunger 2 to 14 (median 8); saturation 1.6 to 21 (median 9.6); stack 32 x23, 16 x2; returns bowl 18, shulker_shell 1<br>Used in: unsorted 16; salad 1 |
 | **Soup** `soup` | - | Liquid food in a bowl. | **Rule:** x1.25 x 8 servings, effects x0.75, 6 soups or 3 + salt or broth; 4 skipped (can parity 2.11) ([can_parity.md](can_parity.md)) | **Rule:** Supplementaries jar: every soup and stew is a jar fluid ([TODO](todo/TODO.md) dishes/ingredients #13)<br>**Decision:** Display Delight placed | **Rule:** Cooking Pot (Mixer mirrors it) ([recipes_cooking.md](recipes_cooking.md) heatless meal rule)<br>**Rule:** Heatless: shapeless `_manual_only` craft with bone broth, one more main ingredient than the pot ([recipes_cooking.md](recipes_cooking.md) heatless meal rule) | **Planned:** Base values adjusted from the inputs; outliers marked first ([TODO](todo/TODO.md) food/types-and-tuning #8)<br>Now: hunger 4 to 16 (median 10); saturation 2.4 to 27 (median 14); stack 32 x53, 16 x4, 64 x1; returns bowl 45, shulker_bowl 3<br>Used in: unsorted 44; can 3; soup 2; lasagna 1; meal 1 |
@@ -199,22 +300,23 @@ One row per family and subfamily. A field a subfamily does not set is its parent
 | **Feast** `feast` | - | A placed block that serves several portions. | **Rule:** 1 placed feast block -> 6 servings (placeholder; can parity 2.14) ([can_parity.md](can_parity.md))<br>**Planned:** Every feast cannable ([TODO](todo/TODO.md) cans/canning #17) | **Decision:** see subfamilies | **Decision:** see subfamilies | Now: hunger 8 to 15 (median 12); saturation 9.6 to 25.2 (median 19.2); stack 32 x18, 64 x2, 16 x1; returns bowl 19; block items 34<br>Used in: unsorted 22; feast 2; pie 2; dairy 1; veggie 1 |
 | **Feast block** `feast/whole` | feast | The placed block. | as feast | **Rule:** Own block ([placeable_food.md](placeable_food.md) 1) | **Planned:** Sequenced assembly (roast chicken, shepherd's pie, honey glazed ham...) ([TODO](todo/TODO.md) dishes/meals #5)<br>**Planned:** Cooked in the Oven (hoglin feast first; all feasts in the pot and oven?) ([TODO](todo/TODO.md) dishes/meals #20) | Now: block items only<br>Used in: unsorted 22; pie 2; dairy 1; veggie 1 |
 | **Feast serving** `feast/serving` | feast | One portion taken from a feast block. | as feast | **Decision:** Display Delight placed | **Decision:** none: taken from the feast block with a bowl | Now: hunger 8 to 15 (median 12); saturation 9.6 to 25.2 (median 19.2); stack 32 x18, 64 x2, 16 x1; returns bowl 19<br>Used in: feast 2 |
-| **Drink** `drink` | - | Non-alcoholic drinks. | **Rule:** 4 drinks -> 4 servings (placeholder); per item, can parity 2.15 ([can_parity.md](can_parity.md)) | **Decision:** Display Delight placed | **Decision:** Crafting + Cooking Pot (Mixer mirrors it) + Spout from the fluid<br>**Planned:** Kettle with 6 ingredient slots brews the pot drinks via `NCH.frBrewing` (5 Rustic Delight coffees, Apple Cider, Hot Cocoa, Creamy Corn Drink, Ender Nectar, Pickerelweed Juice, Cloud Latte, Mango Milkshake, teas, Chorus Juice); their pot recipes go, Bellini stays in the pot; grid crafts stay ([TODO](todo/TODO.md) food/drinks #7) | **Planned:** Stack: drinks and bottles (tea, juice, custard, shaved ice) 32 ([TODO](todo/TODO.md) food/stack-sizes #1)<br>Now: hunger 0 to 10 (median 0); saturation 0 to 10.4 (median 0); stack 32 x72, 16 x13, 64 x5; returns glass_bottle 73, empty_mason_jar 2<br>Used in: drink 10; meal 8; candy 6; cake 5; dessert 5; ingredient 5; salad 5; feast 4; frozen 4; snack 4; 18 more |
+| **Drink** `drink` | - | Non-alcoholic drinks. | **Rule:** 4 drinks -> 4 servings (placeholder); per item, can parity 2.15 ([can_parity.md](can_parity.md)) | **Decision:** Display Delight placed | **Decision:** Crafting + Cooking Pot (Mixer mirrors it) + Spout from the fluid<br>**Planned:** Kettle with 6 ingredient slots brews the pot drinks via `NCH.frBrewing` (5 Rustic Delight coffees, Apple Cider, Hot Cocoa, Creamy Corn Drink, Ender Nectar, Pickerelweed Juice, Cloud Latte, Mango Milkshake, teas, Chorus Juice); their pot recipes go, Bellini stays in the pot; grid crafts stay ([TODO](todo/TODO.md) food/drinks #7) | **Planned:** Stack: drinks and bottles (tea, juice, custard, shaved ice) 32 ([TODO](todo/TODO.md) food/stack-sizes #1)<br>Now: hunger 0 to 10 (median 0); saturation 0 to 10.4 (median 0); stack 32 x74, 16 x13, 64 x5; returns glass_bottle 75, empty_mason_jar 2<br>Used in: drink 10; meal 8; baked 6; cake 5; candy 5; salad 5; dessert 4; feast 4; frozen 4; ingredient 4; 18 more |
 | **Juice** `drink/juice` | drink | Pressed fruit or vegetable juice, smoothies, lemonade. | as drink | as drink | **Planned:** Inputs per bottle by hand, Kettle, Create mixing and IE Mixer; machines cheaper than hand ([TODO](todo/TODO.md) food/drinks #8)<br>**Planned:** Every drinkable juice gets a Kettle recipe more efficient than its manual one (Hamimelon, Kiwi, Lemon, Orange, Pear, Prickly Pear, Chorus); "more efficient" read as output per input ([TODO](todo/TODO.md) food/drinks #7, food/drinks #8) | as drink<br>Now: hunger 0 to 1 (median 0); saturation 0 to 0.4 (median 0); stack 32 x12, 16 x5, 64 x1; returns glass_bottle 15<br>Used in: meal 1; unsorted 1 |
 | **Tea** `drink/tea` | drink | Leaves or flowers steeped in hot water. | as drink | **Planned:** Placeable with Display Delight ([TODO](todo/TODO.md) food/drinks #2, placeable #3) | **Planned:** Inputs per bottle by hand, Kettle, Create mixing and IE Mixer; machines cheaper than hand ([TODO](todo/TODO.md) food/drinks #8)<br>**Planned:** Teas in both Kettle and pot: the Kettle recipe is 2x as efficient (output per input), the pot tea takes 2 fruit per tea, sugar / honey / honeycomb in the pot recipe only; Create mixing dearer than manual ([TODO](todo/TODO.md) food/drinks #8, food/drinks #7, food/drinks #2)<br>**Planned:** Farmer's Respite long and strong teas get their own names and textures ([TODO](todo/TODO.md) food/drinks #2) | as drink<br>Now: hunger 0 to 8 (median 0); saturation 0 to 10.4 (median 0); stack 32 x31; returns glass_bottle 30<br>Used in: drink 1 |
 | **Coffee** `drink/coffee` | drink | Coffee drinks. | as drink | as drink | as drink | as drink<br>Now: hunger 0 to 6 (median 0); saturation 0 to 1.2 (median 0); stack 32 x6, 16 x3; returns glass_bottle 8<br>Used in: drink 2; meal 2 |
 | **Milk drink** `drink/milk` | drink | Milkshakes and hot chocolate. | as drink | as drink | as drink | as drink<br>Now: hunger 0 to 6 (median 2); saturation 0 to 6 (median 6); stack 32 x9, 16 x3; returns glass_bottle 10<br>Used in: drink 1 |
-| **Soda and cider** `drink/soda` | drink | Fizzy or fermented-sweet soft drinks, sweet cider. | as drink | as drink | **Rule:** Ciders: a potion-like chain, base -> long (milk) -> strong (honey), each a fluid ([item_merges.md](item_merges.md) 2.x) | as drink<br>Now: hunger 0 to 2 (median 0); saturation 0 to 1.2 (median 0); stack 32 x5, 64 x2; returns glass_bottle 4<br>Used in: candy 1 |
-| **Other drink** `drink/other` | drink | Honey, water and drinks that fit no other group. | as drink | as drink | as drink | as drink<br>Now: hunger 0 to 10 (median 3); saturation 0 to 5.2 (median 1.6); stack 32 x9, 16 x2, 64 x2; returns glass_bottle 6, empty_mason_jar 2<br>Used in: drink 6; cake 5; candy 5; dessert 5; ingredient 5; meal 5; salad 5; feast 4; frozen 4; snack 4; 18 more |
+| **Soda and cider** `drink/soda` | drink | Fizzy or fermented-sweet soft drinks, sweet cider. | as drink | as drink | **Rule:** Ciders: a potion-like chain, base -> long (milk) -> strong (honey), each a fluid ([item_merges.md](item_merges.md) 2.x) | as drink<br>Now: hunger 0 to 2 (median 0); saturation 0 to 1.2 (median 0); stack 32 x4, 64 x2; returns glass_bottle 3<br>Used in: none |
+| **Warm drink** `drink/warm` | drink | Drunk warm: hot cocoa, warm apple cider (food/drinks #14). | as drink | as drink | as drink | **Rule:** Tea values: 1 hunger, 0.2 modifier, always drinkable, 32 per stack, the bottle comes back; own effects kept (CD startup creativedelight/drinks.js) ([TODO](todo/TODO.md) food/drinks #14)<br>Now: hunger 1; saturation 0.4; stack 32 x3; returns glass_bottle 3<br>Used in: baked 1 |
+| **Other drink** `drink/other` | drink | Honey, water and drinks that fit no other group. | as drink | as drink | as drink | as drink<br>Now: hunger 0 to 10 (median 3); saturation 0 to 5.2 (median 1.6); stack 32 x9, 16 x2, 64 x2; returns glass_bottle 6, empty_mason_jar 2<br>Used in: drink 6; baked 5; cake 5; candy 5; meal 5; salad 5; dessert 4; feast 4; frozen 4; ingredient 4; 18 more |
 | **Alcohol** `alcohol` | - | Drinks that make you tipsy. | **Rule:** Per item, can parity 2.16 (sheet only, no can section) ([can_parity.md](can_parity.md)) | **Decision:** Coaster | **Decision:** see subfamilies | **Rule:** Half a rotten shank (1 hunger), no saturation, always drinkable, Intoxication and Nausea ([alcohol.md](alcohol.md) 11)<br>Now: hunger 0 to 1 (median 1); saturation 0; stack 32 x45, 16 x7; returns tankard 16, glass_bottle 9<br>Used in: alcohol 4 |
 | **Wine** `alcohol/wine` | alcohol | Vinery barrel drinks: grape and fruit wines, ciders. | as alcohol | **Rule:** Own block, while sneaking (Vinery bottles) ([placeable_food.md](placeable_food.md) 1) | **Decision:** Fermentation Barrel (grapes: 12 grapes, 4 stomps -> 4 bottles, decided in [TODO](todo/TODO.md) alcohol) | as alcohol<br>Now: hunger 0 to 1 (median 1); saturation 0; stack 32 x26, 16 x6; returns glass_bottle 7<br>Used in: alcohol 4 |
 | **Brew** `alcohol/brew` | alcohol | Keg-fermented beer, ale, stout, mead, cider, rice wine. | as alcohol | as alcohol | **Decision:** Keg, poured into a tankard (Spout mirrors the pour) | as alcohol<br>Now: hunger 1; saturation 0; stack 32 x7, 16 x1; returns tankard 7, glass_bottle 1<br>Used in: none |
 | **Spirit** `alcohol/spirit` | alcohol | Distilled liquor (vodka, rum). | as alcohol | as alcohol | **Decision:** Keg | as alcohol<br>Now: hunger 1; saturation 0; stack 32 x4; returns tankard 3<br>Used in: none |
 | **Mixed drink** `alcohol/mixed` | alcohol | Cocktails and nogs made from other drinks. | as alcohol | as alcohol | **Decision:** Keg, from other drinks | as alcohol<br>Now: hunger 1; saturation 0; stack 32 x8; returns tankard 6, glass_bottle 1<br>Used in: none |
-| **Golden food** `golden` | - | A food wrapped in gold: same recipe shape (food + gold) for every base. | **Rule:** 2 golden + honey -> 10 servings at x0.25 (effects x0.333 decided, not built; can parity 2.17) ([can_parity.md](can_parity.md)) | **Decision:** none required | **Rule:** Crafting: the food in 8 gold (real gold only, rose gold counts); every golden food but the apple takes 8 gold nuggets (owner 2026-11-02, [food.md](food.md) 3.16; was 8 gold ingots) ([recipes_cooking.md](recipes_cooking.md) 2.4)<br>**Decision:** Heated Mixer: the food + 6 gold, and Arc Furnace: the food + 5 gold, for every golden food (stated only for carrot and apple, [recipes_cooking.md](recipes_cooking.md) 2.4; TODO dishes/meals #9 built it on every gold tag) | **Rule:** Hunger and saturation are the input food's times 2 (golden) or 4 (gilded), hunger capped at 20; effects kept; the cakes keep their own slices (owner 2026-11-02 ([food.md](food.md) 3.16, [golden_food.md](golden_food.md) 3.6))<br>Now: hunger 2 to 20 (median 10); saturation 0.8 to 128 (median 9.8); stack 16 x46, 8 x2; returns bucket 2, glass_bottle 2; block items 1<br>Used in: unsorted 41; cookie 2; feast 2; golden 2; pie 2; snack 1 |
-| **Enchanted golden food** `golden/enchanted` | golden | The enchanted tier of a golden food. | as golden | as golden | **Rule:** Gilded (enchanted golden) apple: sequenced assembly on a golden apple, 8 loops of 1 gold ingot, 125 mB liquid XP, pressing (owner 2026-11-03; was 4 loops of a gold block and 250 mB) ([recipes_cooking.md](recipes_cooking.md) 2.4)<br>**Rule:** Every other enchanted golden food but the cake: the same assembly on its golden form; the anvil and the Golden Food Enchantment are removed (owner 2026-11-02 ([golden_food.md](golden_food.md) 3.4))<br>**Rule:** Enchanted golden cake: no recipe (upstream had none) ([golden_food.md](golden_food.md) 3.4) | as golden<br>Now: hunger 4 to 20 (median 16); saturation 1.6 to 128 (median 19.2); stack 16 x21, 8 x1; returns bucket 1, glass_bottle 1<br>Used in: unsorted 20; cookie 1; golden 1; pie 1 |
+| **Golden food** `golden` | - | A food wrapped in gold: same recipe shape (food + gold) for every base. | **Rule:** 2 golden + honey -> 10 servings at x0.25 (effects x0.333 decided, not built; can parity 2.17) ([can_parity.md](can_parity.md)) | **Decision:** none required | **Rule:** Crafting: the food in 8 gold (real gold only, rose gold counts); every golden food but the apple takes 8 gold nuggets (owner, 2026-11-02, [food.md](food.md) 3.16; was 8 gold ingots) ([recipes_cooking.md](recipes_cooking.md) 2.4)<br>**Decision:** Heated Mixer: the food + 6 gold, and Arc Furnace: the food + 5 gold, for every golden food (stated only for carrot and apple, [recipes_cooking.md](recipes_cooking.md) 2.4; TODO dishes/meals #9 built it on every gold tag) | **Rule:** Hunger and saturation are the input food's times 2 (golden) or 4 (gilded), hunger capped at 20; effects kept; the cakes keep their own slices (owner 2026-11-02 ([food.md](food.md) 3.16, [golden_food.md](golden_food.md) 3.6))<br>Now: hunger 2 to 20 (median 10); saturation 0.8 to 128 (median 9.8); stack 16 x46, 8 x2; returns bucket 2, glass_bottle 2; block items 1<br>Used in: unsorted 41; cookie 2; feast 2; golden 2; pie 2; snack 1 |
+| **Enchanted golden food** `golden/enchanted` | golden | The enchanted tier of a golden food. | as golden | as golden | **Rule:** Gilded (enchanted golden) apple: sequenced assembly on a golden apple, 8 loops of 1 gold ingot, 125 mB liquid XP, pressing (owner, 2026-11-03; was 4 loops of a gold block and 250 mB) ([recipes_cooking.md](recipes_cooking.md) 2.4)<br>**Rule:** Every other enchanted golden food but the cake: the same assembly on its golden form; the anvil and the Golden Food Enchantment are removed (owner 2026-11-02 ([golden_food.md](golden_food.md) 3.4))<br>**Rule:** Enchanted golden cake: no recipe (upstream had none) ([golden_food.md](golden_food.md) 3.4) | as golden<br>Now: hunger 4 to 20 (median 16); saturation 1.6 to 128 (median 19.2); stack 16 x21, 8 x1; returns bucket 1, glass_bottle 1<br>Used in: unsorted 20; cookie 1; golden 1; pie 1 |
 | **Can** `can` | - | A food sealed in a can (multi-serving). | **Rule:** n/a: these are the cans | **Decision:** none required | **Rule:** Recipes that use a can are manual only: `_manual_only` id (NCH `cans` argument; Create and auto-crafters skip them) ([can_parity.md](can_parity.md) 8, 2026-10-21)<br>**Planned:** Canning automation: food effects carry over, bone broth returns its bowl ([TODO](todo/TODO.md) cans/canning #8) | Now: hunger 2 to 16 (median 5); saturation 0.7 to 25.6 (median 3); stack 64 x34<br>Used in: none |
-| **Hazard** `hazard` | - | Edible but harmful: rotten, poisonous, inedible things. | **Rule:** Meat Meal x 4, no additive (placeholder); per item, can parity 2.19 ([can_parity.md](can_parity.md)) | **Decision:** none required | **Decision:** none: dropped or found | Now: hunger 0 to 4 (median 2); saturation 0 to 3.2 (median 0.8); stack 64 x14, 16 x1; returns stick 2<br>Used in: can 4; hazard 2; pie 2; alcohol 1; candy 1; drink 1; egg 1; fish 1; meat 1; nofamily 1; 4 more |
+| **Hazard** `hazard` | - | Edible but harmful: rotten, poisonous, inedible things. | **Rule:** Meat Meal x 4, no additive (placeholder); per item, can parity 2.19 ([can_parity.md](can_parity.md)) | **Decision:** none required | **Decision:** none: dropped or found | Now: hunger 0 to 4 (median 2); saturation 0 to 3.2 (median 0.8); stack 64 x14, 16 x1; returns stick 2<br>Used in: can 4; hazard 2; pie 2; alcohol 1; candy 1; drink 1; egg 1; fish 1; meat 1; nofamily 1; 5 more |
 
 ### 3.2 Compliance
 
@@ -222,38 +324,40 @@ Members in line with the family's rows (inherited rows included), as passed/chec
 
 | Family | Members | Cannable | Placeable | Recipe shape | Other | Placeable now | Stations now |
 |---|---|---|---|---|---|---|---|
-| Fruit `fruit` | 49 | rule 45/45 | rule 25/49 | rule 15/15 | - | coaster 5; Supp. jar 23; none 24 | Campfire / Skillet 8 (8 cooked); Cutting Board 8 (7 slice, 1 nut); Furnace 8 (8 cooked); Slice and Dice 8 (7 slice, 1 nut); Smoker 8 (8 cooked); Mechanical Saw 4 (4 slice); Crafting 3 (2 slice, 1 berry); Mana Pool 3 (2 berry, 1 whole); Fan (haunting) 2 (2 berry); Metal Press 2 (2 slice); Mixer 1 (1 cooked); no recipe 28 |
-| Whole fruit `fruit/whole` | 11 | rule 11/11 | rule 1/11 | - | - | coaster 1; Supp. jar 1; none 10 | Mana Pool 1; no recipe 10 |
+| Fruit `fruit` | 49 | rule 45/45 | rule 25/49 | rule 15/15 | - | coaster 5; Supp. jar 23; none 24 | Cutting Board 9 (7 slice, 1 nut, 1 whole); Slice and Dice 9 (7 slice, 1 nut, 1 whole); Campfire / Skillet 8 (8 cooked); Furnace 8 (8 cooked); Smoker 8 (8 cooked); Crafting 5 (2 slice, 2 whole, 1 berry); Mechanical Saw 4 (4 slice); Mana Pool 3 (2 berry, 1 whole); Fan (haunting) 2 (2 berry); Metal Press 2 (2 slice); Mixer 1 (1 cooked); no recipe 25 |
+| Whole fruit `fruit/whole` | 11 | rule 11/11 | rule 1/11 | - | - | coaster 1; Supp. jar 1; none 10 | Crafting 2; Cutting Board 1; Mana Pool 1; Slice and Dice 1; no recipe 7 |
 | Berry `fruit/berry` | 21 | rule 20/20 | rule 20/21 | - | - | coaster 2; Supp. jar 20; none 1 | Fan (haunting) 2; Mana Pool 2; Crafting 1; no recipe 17 |
 | Nut `fruit/nut` | 2 | rule 2/2 | rule 0/2 | - | - | none 2 | Cutting Board 1; Slice and Dice 1; no recipe 1 |
 | Fruit slice `fruit/slice` | 7 | rule 7/7 | rule 2/7 | rule 7/7 | - | coaster 2; none 5 | Cutting Board 7; Slice and Dice 7; Mechanical Saw 4; Crafting 2; Metal Press 2 |
 | Dried or baked fruit `fruit/cooked` | 8 | rule 5/5 | rule 2/8 | rule 8/8 | - | Supp. jar 2; none 6 | Campfire / Skillet 8; Furnace 8; Smoker 8; Mixer 1 |
-| Vegetable `veggie` | 100 | rule 56/73 | rule 7/100 | rule 50/52 | - | Food Plate 1; coaster 7; none 93 | Cutting Board 45 (19 raw, 15 raw_cut, 11 cooked_cut); Slice and Dice 45 (19 raw, 15 raw_cut, 11 cooked_cut); Campfire / Skillet 33 (21 cooked, 12 cooked_cut); Furnace 33 (21 cooked, 12 cooked_cut); Smoker 33 (21 cooked, 12 cooked_cut); Crafting 14 (13 raw, 1 raw_cut); Mixer 13 (6 cooked, 5 raw, 2 raw_cut); Sequenced assembly 9 (9 raw); Millstone 4 (4 raw); IE Crusher 3 (3 raw); Crushing Wheels 2 (1 cooked, 1 raw); Mana Pool 2 (2 raw); Cooking Pot 1 (1 cooked); no recipe 19 |
-| Raw vegetable `veggie/raw` | 48 | rule 33/41 | rule 6/48 | - | - | coaster 6; none 42 | Cutting Board 19; Slice and Dice 19; Crafting 13; Sequenced assembly 9; Mixer 5; Millstone 4; IE Crusher 3; Mana Pool 2; Crushing Wheels 1; no recipe 18 |
+| Vegetable `veggie` | 100 | rule 56/73 | rule 7/100 | rule 50/52 | - | Food Plate 1; coaster 7; none 93 | Cutting Board 47 (20 raw, 15 raw_cut, 11 cooked_cut, 1 cooked); Slice and Dice 47 (20 raw, 15 raw_cut, 11 cooked_cut, 1 cooked); Campfire / Skillet 33 (21 cooked, 12 cooked_cut); Furnace 33 (21 cooked, 12 cooked_cut); Smoker 33 (21 cooked, 12 cooked_cut); Crafting 14 (13 raw, 1 raw_cut); Mixer 13 (6 cooked, 5 raw, 2 raw_cut); Sequenced assembly 9 (9 raw); Millstone 4 (4 raw); IE Crusher 3 (3 raw); Crushing Wheels 2 (1 cooked, 1 raw); Mana Pool 2 (2 raw); Cooking Pot 1 (1 cooked); no recipe 19 |
+| Raw vegetable `veggie/raw` | 48 | rule 33/41 | rule 6/48 | - | - | coaster 6; none 42 | Cutting Board 20; Slice and Dice 20; Crafting 13; Sequenced assembly 9; Mixer 5; Millstone 4; IE Crusher 3; Mana Pool 2; Crushing Wheels 1; no recipe 18 |
 | Cut vegetable `veggie/raw_cut` | 17 | rule 5/14 | rule 0/17 | rule 15/17 | - | none 17 | Cutting Board 15; Slice and Dice 15; Mixer 2; Crafting 1; no recipe 1 |
-| Cooked vegetable `veggie/cooked` | 22 | rule 15/15 | rule 1/22 | rule 22/22 | - | Food Plate 1; coaster 1; none 21 | Campfire / Skillet 21; Furnace 21; Smoker 21; Mixer 6; Cooking Pot 1; Crushing Wheels 1 |
+| Cooked vegetable `veggie/cooked` | 22 | rule 15/15 | rule 1/22 | rule 22/22 | - | Food Plate 1; coaster 1; none 21 | Campfire / Skillet 21; Furnace 21; Smoker 21; Mixer 6; Cooking Pot 1; Crushing Wheels 1; Cutting Board 1; Slice and Dice 1 |
 | Cooked cut vegetable `veggie/cooked_cut` | 13 | rule 3/3 | rule 0/13 | rule 13/13 | - | none 13 | Campfire / Skillet 12; Furnace 12; Smoker 12; Cutting Board 11; Slice and Dice 11 |
-| Meat `meat` | 84 | rule 50/52 | rule 10/84 | rule 56/56 | - | coaster 10; none 74 | Mixer 42 (27 cooked, 12 cooked_cut, 2 raw_cut, 1 raw); Smoker 38 (26 cooked, 12 cooked_cut); Campfire / Skillet 36 (24 cooked, 12 cooked_cut); Furnace 36 (24 cooked, 12 cooked_cut); Cutting Board 26 (12 raw_cut, 7 raw, 4 cooked_cut, 3 cooked); Slice and Dice 26 (12 raw_cut, 7 raw, 4 cooked_cut, 3 cooked); Crafting 5 (2 cooked, 2 raw, 1 raw_cut); Crushing Wheels 3 (2 raw, 1 raw_cut); Millstone 3 (2 raw, 1 raw_cut); Keg 1 (1 cooked); Spout 1 (1 cooked); no recipe 16 |
-| Raw meat `meat/raw` | 28 | rule 14/15 | rule 5/28 | - | - | coaster 5; none 23 | Cutting Board 7; Slice and Dice 7; Crafting 2; Crushing Wheels 2; Millstone 2; Mixer 1; no recipe 16 |
-| Raw cut meat `meat/raw_cut` | 15 | rule 9/10 | rule 0/15 | rule 15/15 | - | none 15 | Cutting Board 12; Slice and Dice 12; Mixer 2; Crafting 1; Crushing Wheels 1; Millstone 1 |
+| Meat `meat` | 82 | rule 50/50 | rule 10/82 | rule 55/55 | - | coaster 10; none 72 | Mixer 42 (27 cooked, 12 cooked_cut, 2 raw_cut, 1 raw); Smoker 38 (26 cooked, 12 cooked_cut); Campfire / Skillet 36 (24 cooked, 12 cooked_cut); Furnace 36 (24 cooked, 12 cooked_cut); Cutting Board 25 (11 raw_cut, 7 raw, 4 cooked_cut, 3 cooked); Slice and Dice 25 (11 raw_cut, 7 raw, 4 cooked_cut, 3 cooked); Crafting 5 (2 cooked, 2 raw, 1 raw_cut); Crushing Wheels 3 (2 raw, 1 raw_cut); Millstone 3 (2 raw, 1 raw_cut); Keg 1 (1 cooked); Spout 1 (1 cooked); no recipe 15 |
+| Raw meat `meat/raw` | 27 | rule 14/14 | rule 5/27 | - | - | coaster 5; none 22 | Cutting Board 7; Slice and Dice 7; Crafting 2; Crushing Wheels 2; Millstone 2; Mixer 1; no recipe 15 |
+| Raw cut meat `meat/raw_cut` | 14 | rule 9/9 | rule 0/14 | rule 14/14 | - | none 14 | Cutting Board 11; Slice and Dice 11; Mixer 2; Crafting 1; Crushing Wheels 1; Millstone 1 |
 | Cooked meat `meat/cooked` | 29 | rule 17/17 | rule 5/29 | rule 29/29 | - | coaster 5; none 24 | Mixer 27; Smoker 26; Campfire / Skillet 24; Furnace 24; Cutting Board 3; Slice and Dice 3; Crafting 2; Keg 1; Spout 1 |
 | Cooked cut meat `meat/cooked_cut` | 12 | rule 10/10 | rule 0/12 | rule 12/12 | - | none 12 | Campfire / Skillet 12; Furnace 12; Mixer 12; Smoker 12; Cutting Board 4; Slice and Dice 4 |
-| Fish and seafood `fish` | 55 | rule 35/37 | rule 5/55 | rule 33/34 | - | coaster 5; none 50 | Mixer 24 (14 cooked, 8 cooked_cut, 2 raw); Campfire / Skillet 19 (11 cooked, 8 cooked_cut); Cutting Board 19 (11 raw_cut, 5 cooked_cut, 2 raw, 1 cooked); Furnace 19 (11 cooked, 8 cooked_cut); Slice and Dice 19 (11 raw_cut, 5 cooked_cut, 2 raw, 1 cooked); Smoker 19 (11 cooked, 8 cooked_cut); Mana Pool 3 (3 raw); minecraft:blasting 2 (2 cooked); Cooking Pot 1 (1 cooked); Keg 1 (1 cooked); vintagedelight:fermenting 1 (1 cooked); no recipe 15 |
-| Raw fish `fish/raw` | 21 | rule 12/13 | rule 3/21 | - | - | coaster 3; none 18 | Mana Pool 3; Cutting Board 2; Mixer 2; Slice and Dice 2; no recipe 14 |
-| Raw cut fish `fish/raw_cut` | 12 | rule 6/7 | rule 0/12 | rule 12/12 | - | none 12 | Cutting Board 11; Slice and Dice 11; no recipe 1 |
-| Cooked fish `fish/cooked` | 14 | rule 11/11 | rule 2/14 | rule 13/14 | - | coaster 2; none 12 | Mixer 14; Campfire / Skillet 11; Furnace 11; Smoker 11; minecraft:blasting 2; Cooking Pot 1; Cutting Board 1; Keg 1; Slice and Dice 1; vintagedelight:fermenting 1 |
+| Fish and seafood `fish` | 53 | rule 37/37 | rule 5/53 | rule 31/33 | - | coaster 5; none 48 | Mixer 23 (13 cooked, 8 cooked_cut, 2 raw); Campfire / Skillet 18 (10 cooked, 8 cooked_cut); Cutting Board 18 (11 raw_cut, 5 cooked_cut, 1 cooked, 1 raw); Furnace 18 (10 cooked, 8 cooked_cut); Slice and Dice 18 (11 raw_cut, 5 cooked_cut, 1 cooked, 1 raw); Smoker 18 (10 cooked, 8 cooked_cut); Mana Pool 3 (3 raw); Cooking Pot 1 (1 cooked); Keg 1 (1 cooked); vintagedelight:fermenting 1 (1 cooked); no recipe 15 |
+| Raw fish `fish/raw` | 20 | rule 13/13 | rule 3/20 | - | - | coaster 3; none 17 | Mana Pool 3; Mixer 2; Cutting Board 1; Slice and Dice 1; no recipe 14 |
+| Raw cut fish `fish/raw_cut` | 12 | rule 7/7 | rule 0/12 | rule 11/12 | - | none 12 | Cutting Board 11; Slice and Dice 11; no recipe 1 |
+| Cooked fish `fish/cooked` | 13 | rule 11/11 | rule 2/13 | rule 12/13 | - | coaster 2; none 11 | Mixer 13; Campfire / Skillet 10; Furnace 10; Smoker 10; Cooking Pot 1; Cutting Board 1; Keg 1; Slice and Dice 1; vintagedelight:fermenting 1 |
 | Cooked cut fish `fish/cooked_cut` | 8 | rule 6/6 | rule 0/8 | rule 8/8 | - | none 8 | Campfire / Skillet 8; Furnace 8; Mixer 8; Smoker 8; Cutting Board 5; Slice and Dice 5 |
-| Egg `egg` | 16 | rule 11/11 | rule 11/16 | rule 10/10 | - | DD placed 10; coaster 3; none 5 | Crafting 9 (8 dish, 1 cooked); Mixer 8 (6 dish, 2 cooked); Campfire / Skillet 6 (4 cooked, 2 dish); Cooking Pot 6 (4 dish, 2 cooked); Furnace 6 (4 cooked, 2 dish); Smoker 6 (4 cooked, 2 dish); Sequenced assembly 1 (1 dish); vintagedelight:fermenting 1 (1 cooked) |
-| Cooked egg `egg/cooked` | 6 | rule 4/4 | rule 1/6 | rule 6/6 | - | coaster 1; none 5 | Campfire / Skillet 4; Furnace 4; Smoker 4; Cooking Pot 2; Mixer 2; Crafting 1; vintagedelight:fermenting 1 |
-| Egg dish `egg/dish` | 10 | rule 7/7 | rule 10/10 | rule 4/4 | - | DD placed 10; coaster 2 | Crafting 8; Mixer 6; Cooking Pot 4; Campfire / Skillet 2; Furnace 2; Smoker 2; Sequenced assembly 1 |
+| Egg `egg` | 16 | rule 11/11 | rule 11/16 | rule 6/11 | - | DD placed 10; coaster 3; none 5 | Crafting 9 (8 dish, 1 cooked); Mixer 9 (7 dish, 2 cooked); Cooking Pot 7 (5 dish, 2 cooked); Campfire / Skillet 6 (4 cooked, 2 dish); Smoker 6 (4 cooked, 2 dish); Sequenced assembly 1 (1 dish); vintagedelight:fermenting 1 (1 cooked) |
+| Cooked egg `egg/cooked` | 6 | rule 4/4 | rule 1/6 | rule 2/6 | - | coaster 1; none 5 | Campfire / Skillet 4; Smoker 4; Cooking Pot 2; Mixer 2; Crafting 1; vintagedelight:fermenting 1 |
+| Egg dish `egg/dish` | 10 | rule 7/7 | rule 10/10 | rule 4/5 | - | DD placed 10; coaster 2 | Crafting 8; Mixer 7; Cooking Pot 5; Campfire / Skillet 2; Smoker 2; Sequenced assembly 1 |
 | Dairy `dairy` | 4 | rule 3/3 | rule 2/4 | - | - | coaster 2; none 2 | Cutting Board 4; Slice and Dice 4; Mixer 2 |
-| Bread `bread` | 12 | rule 10/11 | - | rule 1/1; decision 4/11 | rule 1/1 | Food Plate 1; coaster 2; Supp. jar 1; none 9 | Mixer 10 (8 loaf, 2 slice); Crafting 5 (5 loaf); Smoker 5 (3 loaf, 1 flat, 1 slice); Campfire / Skillet 4 (2 loaf, 1 flat, 1 slice); Furnace 4 (2 loaf, 1 flat, 1 slice); Oven 4 (4 loaf); Cutting Board 2 (1 loaf, 1 slice); Slice and Dice 2 (1 loaf, 1 slice); Mechanical Saw 1 (1 loaf) |
-| Loaf `bread/loaf` | 9 | rule 7/8 | - | rule 1/1; decision 1/8 | - | Food Plate 1; coaster 2; none 7 | Mixer 8; Crafting 5; Oven 4; Smoker 3; Campfire / Skillet 2; Furnace 2; Cutting Board 1; Mechanical Saw 1; Slice and Dice 1 |
+| Bread `bread` | 12 | rule 11/12 | - | rule 1/1; decision 4/11 | rule 1/1 | Food Plate 1; coaster 2; Supp. jar 1; none 9 | Mixer 10 (8 loaf, 2 slice); Smoker 6 (4 loaf, 1 flat, 1 slice); Crafting 5 (5 loaf); Furnace 5 (3 loaf, 1 flat, 1 slice); Campfire / Skillet 4 (2 loaf, 1 flat, 1 slice); Oven 3 (3 loaf); Cutting Board 2 (1 loaf, 1 slice); Slice and Dice 2 (1 loaf, 1 slice); Mechanical Saw 1 (1 loaf) |
+| Loaf `bread/loaf` | 9 | rule 8/9 | - | rule 1/1; decision 1/8 | - | Food Plate 1; coaster 2; none 7 | Mixer 8; Crafting 5; Smoker 4; Furnace 3; Oven 3; Campfire / Skillet 2; Cutting Board 1; Mechanical Saw 1; Slice and Dice 1 |
 | Bread slice `bread/slice` | 2 | rule 2/2 | - | decision 2/2 | rule 1/1 | Supp. jar 1; none 1 | Mixer 2; Campfire / Skillet 1; Cutting Board 1; Furnace 1; Slice and Dice 1; Smoker 1 |
 | Flatbread `bread/flat` | 1 | rule 1/1 | - | decision 1/1 | - | none 1 | Campfire / Skillet 1; Furnace 1; Smoker 1 |
-| Kitchen ingredient `ingredient` | 44 | rule 27/27 | - | rule 1/1 | - | own block 4; coaster 5; Supp. jar 1; none 39 | Mixer 19 (7 other, 6 dough, 6 sauce); Crafting 18 (10 dough, 7 other, 1 sauce); Cooking Pot 12 (6 sauce, 5 other, 1 dough); Bottling Machine 4 (3 dough, 1 sauce); Cutting Board 4 (4 other); Slice and Dice 4 (4 other); Smoker 3 (3 other); Campfire / Skillet 2 (2 other); Fan (washing) 2 (2 dough); Furnace 2 (2 other); Apple Press 1 (1 other); Arc Furnace 1 (1 other); Metal Press 1 (1 other); Press 1 (1 dough); Spout 1 (1 sauce); vintagedelight:fermenting 1 (1 other); no recipe 3 |
+| Baked goods `baked` | 10 | - | - | - | - | Food Plate 1; coaster 1; none 9 | Crafting 6 (6 misc); Mixer 3 (3 misc); Oven 3 (3 misc); Cooking Pot 1 (1 misc); Spout 1 (1 misc) |
+| Misc baked `baked/misc` | 10 | - | - | - | - | Food Plate 1; coaster 1; none 9 | Crafting 6; Mixer 3; Oven 3; Cooking Pot 1; Spout 1 |
+| Kitchen ingredient `ingredient` | 44 | rule 27/27 | - | rule 1/1 | - | own block 4; coaster 5; Supp. jar 1; none 39 | Mixer 19 (7 other, 6 dough, 6 sauce); Crafting 18 (10 dough, 7 other, 1 sauce); Cooking Pot 12 (6 sauce, 5 other, 1 dough); Cutting Board 5 (4 other, 1 sauce); Slice and Dice 5 (4 other, 1 sauce); Bottling Machine 4 (3 dough, 1 sauce); Smoker 3 (3 other); Campfire / Skillet 2 (2 other); Fan (washing) 2 (2 dough); Furnace 2 (2 other); Spout 2 (2 sauce); Apple Press 1 (1 other); Arc Furnace 1 (1 other); Metal Press 1 (1 other); Press 1 (1 dough); vintagedelight:fermenting 1 (1 other); no recipe 2 |
 | Dough and batter `ingredient/dough` | 15 | rule 8/8 | - | rule 1/1 | - | none 15 | Crafting 10; Mixer 6; Bottling Machine 3; Fan (washing) 2; Cooking Pot 1; Press 1; no recipe 1 |
-| Sauce and fat `ingredient/sauce` | 7 | rule 4/4 | - | - | - | own block 1; coaster 2; Supp. jar 1; none 5 | Cooking Pot 6; Mixer 6; Bottling Machine 1; Crafting 1; Spout 1; no recipe 1 |
+| Sauce and fat `ingredient/sauce` | 7 | rule 4/4 | - | - | - | own block 1; coaster 2; Supp. jar 1; none 5 | Cooking Pot 6; Mixer 6; Spout 2; Bottling Machine 1; Crafting 1; Cutting Board 1; Slice and Dice 1 |
 | Other ingredient `ingredient/other` | 22 | rule 15/15 | - | - | - | own block 3; coaster 3; none 19 | Crafting 7; Mixer 7; Cooking Pot 5; Cutting Board 4; Slice and Dice 4; Smoker 3; Campfire / Skillet 2; Furnace 2; Apple Press 1; Arc Furnace 1; Metal Press 1; vintagedelight:fermenting 1; no recipe 1 |
 | Preserve `preserve` | 48 | rule 31/33 | rule 22/23 | decision 32/48 | - | own block 10; own block, sneak 22; coaster 10; Supp. jar 1; none 15 | Crafting 37 (33 jam, 4 pickle); Spout 33 (33 jam); Cooking Pot 32 (32 jam); Mixer 32 (32 jam); vintagedelight:fermenting 10 (10 pickle); no recipe 1 |
 | Jam `preserve/jam` | 33 | rule 24/24 | rule 22/23 | decision 32/33 | - | own block 10; own block, sneak 22; coaster 10; none 1 | Crafting 33; Spout 33; Cooking Pot 32; Mixer 32 |
@@ -269,17 +373,18 @@ Members in line with the family's rows (inherited rows included), as passed/chec
 | Cake slice `cake/slice` | 18 | rule 15/16 | planned 8/18 | decision 13/18 | - | Small Food Plate 8; coaster 8; none 10 | Cutting Board 13; Slice and Dice 13; Metal Press 1; no recipe 5 |
 | Muffin and cupcake `cake/muffin` | 3 | rule 3/3 | - | rule 3/3 | - | none 3 | Oven 3; Crafting 1 |
 | Cookie `cookie` | 42 | rule 14/14 | decision 26/42 | rule 28/42 | - | Food Plate 8; coaster 8; Supp. jar 26; none 16 | Oven 28; Crafting 14 |
-| Dessert `dessert` | 45 | rule 28/28 | rule 1/2; decision 5/34 | decision 21/37 | - | own block 2; DD placed 4; Food Plate 1; coaster 4; Supp. jar 1; none 37 | Crafting 22 (6 pancake, 6 pudding, 4 pastry, 3 brownie, 3 other); Spout 14 (7 roll, 6 waffle, 1 other); Mixer 9 (5 pudding, 2 pancake, 2 pastry); Cutting Board 8 (6 pancake, 1 brownie, 1 pudding); Slice and Dice 8 (6 pancake, 1 brownie, 1 pudding); Cooking Pot 6 (4 pudding, 2 pancake); Smoker 2 (1 other, 1 waffle); Furnace 1 (1 other); Mana Pool 1 (1 other); Oven 1 (1 pastry) |
-| Brownie `dessert/brownie` | 4 | rule 1/1 | decision 1/1 | decision 1/4 | - | own block 1; none 3 | Crafting 3; Cutting Board 1; Slice and Dice 1 |
+| Dessert `dessert` | 34 | rule 22/22 | rule 1/1; decision 4/26 | decision 19/27 | - | own block 2; DD placed 4; coaster 3; Supp. jar 1; none 27 | Crafting 14 (6 pancake, 6 pudding, 1 brownie, 1 pastry); Spout 13 (7 roll, 6 waffle); Cutting Board 8 (6 pancake, 1 brownie, 1 pudding); Slice and Dice 8 (6 pancake, 1 brownie, 1 pudding); Mixer 6 (5 pudding, 1 pancake); Cooking Pot 5 (4 pudding, 1 pancake); Mana Pool 1 (1 other); Smoker 1 (1 waffle) |
+| Brownie `dessert/brownie` | 2 | rule 1/1 | decision 1/1 | decision 1/2 | - | own block 1; none 1 | Crafting 1; Cutting Board 1; Slice and Dice 1 |
 | Pudding `dessert/pudding` | 9 | rule 5/5 | decision 3/9 | decision 5/9 | - | own block 1; DD placed 3; coaster 3; none 5 | Crafting 6; Mixer 5; Cooking Pot 4; Cutting Board 1; Slice and Dice 1 |
-| Pancake `dessert/pancake` | 8 | rule 1/1 | rule 1/2 | - | - | DD placed 1; none 7 | Crafting 6; Cutting Board 6; Slice and Dice 6; Cooking Pot 2; Mixer 2 |
-| Pastry `dessert/pastry` | 5 | rule 3/3 | decision 1/5 | decision 1/5 | - | Food Plate 1; coaster 1; none 4 | Crafting 4; Mixer 2; Oven 1 |
+| Pancake `dessert/pancake` | 7 | rule 1/1 | rule 1/1 | - | - | DD placed 1; none 6 | Crafting 6; Cutting Board 6; Slice and Dice 6; Cooking Pot 1; Mixer 1 |
+| Pastry `dessert/pastry` | 1 | - | decision 0/1 | decision 0/1 | - | none 1 | Crafting 1 |
 | Waffle `dessert/waffle` | 7 | rule 7/7 | decision 0/7 | decision 6/7 | - | none 7 | Spout 6; Smoker 1 |
 | Sweet roll `dessert/roll` | 7 | rule 7/7 | decision 0/7 | decision 7/7 | - | none 7 | Spout 7 |
-| Other dessert `dessert/other` | 5 | rule 4/4 | decision 0/5 | decision 1/5 | - | Supp. jar 1; none 4 | Crafting 3; Furnace 1; Mana Pool 1; Smoker 1; Spout 1 |
-| Candy `candy` | 74 | rule 66/66 | decision 51/74 | decision 40/74 | - | Food Plate 2; coaster 2; Supp. jar 51; none 21 | Spout 37 (17 piece, 14 coated, 4 marshmallow, 2 bar); Crafting 23 (16 piece, 3 marshmallow, 2 bar, 2 coated); Mixer 10 (8 piece, 1 coated, 1 marshmallow); Cooking Pot 6 (5 piece, 1 coated); Press + Basin 6 (5 bar, 1 piece); Campfire / Skillet 2 (2 marshmallow); Keg 1 (1 piece); Oven 1 (1 piece); Smoker 1 (1 marshmallow); no recipe 1 |
+| Other dessert `dessert/other` | 1 | rule 1/1 | decision 0/1 | decision 0/1 | - | Supp. jar 1 | Mana Pool 1 |
+| Candy `candy` | 75 | rule 66/66 | decision 51/75 | decision 40/69 | - | Food Plate 2; coaster 2; Supp. jar 51; none 22 | Spout 37 (17 piece, 14 coated, 4 marshmallow, 2 bar); Crafting 25 (15 piece, 3 gummy, 3 marshmallow, 2 bar, 2 coated); Mixer 10 (5 piece, 3 gummy, 1 coated, 1 marshmallow); Cooking Pot 6 (3 gummy, 2 piece, 1 coated); Press + Basin 6 (5 bar, 1 piece); Campfire / Skillet 2 (2 marshmallow); Keg 1 (1 piece); Smoker 1 (1 marshmallow); no recipe 1 |
 | Chocolate bar `candy/bar` | 8 | rule 8/8 | decision 8/8 | decision 5/8 | - | Supp. jar 8 | Press + Basin 5; Crafting 2; Spout 2; no recipe 1 |
-| Candy piece `candy/piece` | 41 | rule 33/33 | decision 25/41 | decision 17/41 | - | Supp. jar 25; none 16 | Spout 17; Crafting 16; Mixer 8; Cooking Pot 5; Keg 1; Oven 1; Press + Basin 1 |
+| Candy piece `candy/piece` | 36 | rule 32/32 | decision 24/36 | decision 17/36 | - | Supp. jar 24; none 12 | Spout 17; Crafting 15; Mixer 5; Cooking Pot 2; Keg 1; Press + Basin 1 |
+| Gummy `candy/gummy` | 6 | rule 1/1 | decision 1/6 | - | - | Supp. jar 1; none 5 | Cooking Pot 3; Crafting 3; Mixer 3 |
 | Coated fruit `candy/coated` | 15 | rule 15/15 | decision 13/15 | decision 14/15 | - | Supp. jar 13; none 2 | Spout 14; Crafting 2; Cooking Pot 1; Mixer 1 |
 | Marshmallow `candy/marshmallow` | 10 | rule 10/10 | decision 5/10 | decision 4/10 | - | Food Plate 2; coaster 2; Supp. jar 5; none 3 | Spout 4; Crafting 3; Campfire / Skillet 2; Mixer 1; Smoker 1 |
 | Frozen dessert `frozen` | 20 | rule 13/13 | decision 6/20 | rule 15/20 | - | DD placed 3; Food Plate 3; coaster 5; none 14 | Crafting 20 (11 ice_cream, 8 popsicle, 1 shaved_ice); Spout 6 (6 ice_cream); Sequenced assembly 1 (1 ice_cream) |
@@ -292,23 +397,23 @@ Members in line with the family's rows (inherited rows included), as passed/chec
 | Burger `sandwich/burger` | 14 | rule 11/11 | decision 6/14 | rule 11/14; planned 0/13 | - | Food Plate 6; coaster 6; none 8 | Crafting 14; Mixer 12; Sequenced assembly 11 |
 | Wrap `sandwich/wrap` | 8 | rule 4/4 | decision 4/8 | planned 5/8; decision 1/8 | - | Food Plate 4; coaster 4; none 4 | Crafting 8; Mixer 5; Sequenced assembly 4 |
 | Open toast `sandwich/toast` | 7 | rule 6/6 | decision 1/7 | planned 1/1; decision 7/7 | rule 6/6 | Food Plate 1; coaster 1; none 6 | Crafting 7; Mixer 1 |
-| Skewer `skewer` | 20 | rule 6/6 | decision 5/20 | rule 18/20; decision 3/20 | - | Food Plate 5; coaster 5; none 15 | Campfire / Skillet 18; Furnace 18; Smoker 18; barbequesdelight:grilling 18; Crafting 17; Mixer 9; Sequenced assembly 3; Cooking Pot 2 |
-| Roll and dumpling `roll` | 37 | rule 6/16 | decision 9/37 | decision 22/37 | - | DD placed 2; Food Plate 9; Small Food Plate 6; coaster 11; none 26 | Crafting 22; Mixer 20; Sequenced assembly 11; Cooking Pot 8; Cutting Board 7; Slice and Dice 7; no recipe 2 |
+| Skewer `skewer` | 20 | rule 6/6 | decision 5/20 | rule 18/20; decision 3/20 | - | Food Plate 5; coaster 5; none 15 | Campfire / Skillet 18; Crafting 18; Furnace 18; Smoker 18; barbequesdelight:grilling 18; Mixer 9; Sequenced assembly 3; Cooking Pot 2 |
+| Roll and dumpling `roll` | 37 | rule 6/11 | decision 9/37 | decision 22/37 | - | DD placed 2; Food Plate 9; Small Food Plate 6; coaster 11; none 26 | Crafting 22; Mixer 20; Sequenced assembly 11; Cooking Pot 8; Cutting Board 7; Slice and Dice 7; no recipe 2 |
 | Stuffed vegetable `stuffed` | 15 | rule 5/12 | decision 2/15 | decision 4/15 | - | Food Plate 2; Small Food Plate 1; coaster 2; none 13 | Mixer 14; Cooking Pot 10; Crafting 7; Sequenced assembly 4; Campfire / Skillet 1; Furnace 1; Smoker 1 |
-| Pizza `pizza` | 12 | rule 0/4 | rule 4/4; decision 0/8 | decision 6/12 | - | own block 4; none 8 | Crafting 8 (4 slice, 4 whole); Cutting Board 4 (4 slice); Slice and Dice 4 (4 slice); Sequenced assembly 2 (2 whole); Mixer 1 (1 slice) |
-| Whole pizza `pizza/whole` | 4 | - | rule 4/4 | decision 2/4 | - | own block 4 | Crafting 4; Sequenced assembly 2 |
-| Pizza slice `pizza/slice` | 8 | rule 0/4 | decision 0/8 | decision 4/8 | - | none 8 | Crafting 4; Cutting Board 4; Slice and Dice 4; Mixer 1 |
-| Quiche `quiche` | 4 | rule 2/2 | rule 2/2; decision 1/2 | decision 2/4 | - | own block 2; Small Food Plate 1; coaster 1; none 1 | Crafting 2 (2 whole); Cutting Board 2 (2 slice); Oven 2 (2 whole); Slice and Dice 2 (2 slice) |
-| Whole quiche `quiche/whole` | 2 | - | rule 2/2 | decision 0/2 | - | own block 2 | Crafting 2; Oven 2 |
+| Pizza `pizza` | 14 | rule 0/4 | rule 5/5; decision 0/9 | decision 7/14 | - | own block 5; none 9 | Crafting 9 (5 whole, 4 slice); Cutting Board 5 (5 slice); Slice and Dice 5 (5 slice); Sequenced assembly 2 (2 whole); Mixer 1 (1 slice) |
+| Whole pizza `pizza/whole` | 5 | - | rule 5/5 | decision 2/5 | - | own block 5 | Crafting 5; Sequenced assembly 2 |
+| Pizza slice `pizza/slice` | 9 | rule 0/4 | decision 0/9 | decision 5/9 | - | none 9 | Cutting Board 5; Slice and Dice 5; Crafting 4; Mixer 1 |
+| Quiche `quiche` | 4 | rule 2/2 | rule 2/2; decision 1/2 | decision 4/4 | - | own block 2; Small Food Plate 1; coaster 1; none 1 | Crafting 2 (2 whole); Cutting Board 2 (2 slice); Oven 2 (2 whole); Slice and Dice 2 (2 slice) |
+| Whole quiche `quiche/whole` | 2 | - | rule 2/2 | decision 2/2 | - | own block 2 | Crafting 2; Oven 2 |
 | Quiche slice `quiche/slice` | 2 | rule 2/2 | decision 1/2 | decision 2/2 | - | Small Food Plate 1; coaster 1; none 1 | Cutting Board 2; Slice and Dice 2 |
 | Lasagna `lasagna` | 4 | rule 1/2 | rule 1/1 | decision 3/4 | - | own block 1; DD placed 1; coaster 1; none 2 | Cooking Pot 2 (1 serving, 1 whole); Crafting 2 (2 serving); Mixer 2 (1 serving, 1 whole); Sequenced assembly 1 (1 serving); no recipe 1 |
 | Lasagna pan `lasagna/whole` | 1 | - | rule 1/1 | decision 1/1 | - | own block 1 | Cooking Pot 1; Mixer 1 |
 | Lasagna serving `lasagna/serving` | 3 | rule 1/2 | - | decision 2/3 | - | DD placed 1; coaster 1; none 2 | Crafting 2; Cooking Pot 1; Mixer 1; Sequenced assembly 1; no recipe 1 |
 | Snack `snack` | 14 | rule 4/4 | - | - | - | own block 2; DD placed 2; coaster 2; none 10 | Crafting 9; Cooking Pot 4; Mixer 4; Campfire / Skillet 1; Cutting Board 1; Furnace 1; Slice and Dice 1; Smoker 1; no recipe 1 |
 | Salad `salad` | 25 | rule 15/18 | decision 9/25 | decision 24/25 | - | DD placed 9; coaster 9; none 16 | Crafting 24; Mixer 5; Cooking Pot 1; Sequenced assembly 1; no recipe 1 |
-| Soup `soup` | 58 | rule 35/48 | rule 58/58; decision 31/58 | rule 28/58 | - | DD placed 31; coaster 32; Supp. jar 58 | Mixer 56 (31 soup, 25 stew); Cooking Pot 55 (31 soup, 24 stew); Crafting 41 (24 soup, 17 stew); Spout 1 (1 soup); fungidelight:effect_stew 1 (1 stew) |
+| Soup `soup` | 58 | rule 35/48 | rule 58/58; decision 31/58 | rule 28/58 | - | DD placed 31; coaster 32; Supp. jar 58 | Mixer 56 (31 soup, 25 stew); Cooking Pot 55 (31 soup, 24 stew); Crafting 42 (24 soup, 18 stew); Spout 1 (1 soup); fungidelight:effect_stew 1 (1 stew) |
 | Soup `soup/soup` | 32 | rule 17/26 | rule 32/32; decision 17/32 | rule 20/32 | - | DD placed 17; coaster 17; Supp. jar 32 | Cooking Pot 31; Mixer 31; Crafting 24; Spout 1 |
-| Stew `soup/stew` | 26 | rule 18/22 | rule 26/26; decision 14/26 | rule 8/26 | - | DD placed 14; coaster 15; Supp. jar 26 | Mixer 25; Cooking Pot 24; Crafting 17; fungidelight:effect_stew 1 |
+| Stew `soup/stew` | 26 | rule 18/22 | rule 26/26; decision 14/26 | rule 8/26 | - | DD placed 14; coaster 15; Supp. jar 26 | Mixer 25; Cooking Pot 24; Crafting 18; fungidelight:effect_stew 1 |
 | Bowl meal `meal` | 114 | rule 64/68 | decision 45/114 | rule 44/85; decision 85/114 | - | DD placed 45; Food Plate 3; coaster 48; none 66 | Mixer 99 (57 plate, 22 pasta, 12 rice, 8 fried); Cooking Pot 85 (43 plate, 22 pasta, 12 rice, 8 fried); Crafting 63 (36 plate, 18 pasta, 8 rice, 1 fried); Sequenced assembly 3 (3 plate); vintagedelight:fermenting 1 (1 plate); no recipe 9 |
 | Rice dish `meal/rice` | 15 | rule 10/10 | decision 4/15 | rule 6/12; decision 12/15 | - | DD placed 4; Food Plate 1; coaster 5; none 10 | Cooking Pot 12; Mixer 12; Crafting 8; no recipe 1 |
 | Pasta and noodles `meal/pasta` | 22 | rule 15/16 | decision 13/22 | rule 18/22; decision 22/22 | - | DD placed 13; coaster 13; none 9 | Cooking Pot 22; Mixer 22; Crafting 18 |
@@ -317,19 +422,20 @@ Members in line with the family's rows (inherited rows included), as passed/chec
 | Feast `feast` | 55 | rule 7/22 | rule 34/34; decision 18/21 | planned 0/34 | - | own block 34; DD placed 18; coaster 18; none 3 | Crafting 21 (21 whole); Mixer 21 (11 whole, 10 serving); Cooking Pot 13 (11 whole, 2 serving); Sequenced assembly 8 (8 whole); Oven 1 (1 whole); no recipe 18 |
 | Feast block `feast/whole` | 34 | rule 1/1 | rule 34/34 | planned 0/34 | - | own block 34 | Crafting 21; Cooking Pot 11; Mixer 11; Sequenced assembly 8; Oven 1; no recipe 7 |
 | Feast serving `feast/serving` | 21 | rule 6/21 | decision 18/21 | - | - | DD placed 18; coaster 18; none 3 | Mixer 10; Cooking Pot 2; no recipe 11 |
-| Drink `drink` | 90 | rule 62/62 | planned 12/31; decision 6/59 | planned 0/49; decision 13/34 | - | own block 2; DD placed 18; coaster 34; Supp. jar 19; none 45 | Spout 68 (29 tea, 16 juice, 8 coffee, 7 milk, 4 other, 4 soda); Kettle 54 (31 tea, 12 juice, 8 coffee, 3 soda); Cooking Pot 45 (13 tea, 12 juice, 9 coffee, 9 other, 1 milk, 1 soda); Crafting 32 (10 milk, 8 juice, 6 coffee, 4 other, 3 soda, 1 tea); Mixer 31 (10 tea, 9 coffee, 9 other, 1 juice, 1 milk, 1 soda); Bottling Machine 7 (4 juice, 3 soda); Apple Press 6 (5 juice, 1 other); minecraft:blasting 2 (1 other, 1 soda); Keg 1 (1 other); Keg (pouring) 1 (1 other) |
+| Drink `drink` | 92 | rule 62/62 | planned 12/31; decision 7/61 | planned 0/49; decision 13/37 | rule 3/3 | own block 2; DD placed 19; coaster 35; Supp. jar 20; none 46 | Spout 71 (29 tea, 16 juice, 8 coffee, 7 milk, 5 other, 3 soda, 3 warm); Kettle 56 (31 tea, 12 juice, 8 coffee, 3 warm, 2 soda); Cooking Pot 45 (13 tea, 12 juice, 9 coffee, 8 other, 2 warm, 1 milk); Crafting 32 (10 milk, 8 juice, 6 coffee, 4 other, 3 soda, 1 tea); Mixer 32 (10 tea, 9 coffee, 9 other, 2 warm, 1 juice, 1 milk); Bottling Machine 7 (4 juice, 2 soda, 1 warm); Apple Press 6 (5 juice, 1 other); minecraft:blasting 2 (1 other, 1 soda); Keg 1 (1 other); Keg (pouring) 1 (1 other) |
 | Juice `drink/juice` | 18 | rule 11/11 | decision 1/18 | planned 0/18 | - | DD placed 1; coaster 1; Supp. jar 4; none 13 | Spout 16; Cooking Pot 12; Kettle 12; Crafting 8; Apple Press 5; Bottling Machine 4; Mixer 1 |
 | Tea `drink/tea` | 31 | rule 27/27 | planned 12/31 | planned 0/31 | - | DD placed 12; coaster 23; Supp. jar 6; none 8 | Kettle 31; Spout 29; Cooking Pot 13; Mixer 10; Crafting 1 |
 | Coffee `drink/coffee` | 9 | rule 6/6 | decision 0/9 | decision 6/9 | - | none 9 | Cooking Pot 9; Mixer 9; Kettle 8; Spout 8; Crafting 6 |
 | Milk drink `drink/milk` | 12 | rule 9/9 | decision 2/12 | decision 6/12 | - | DD placed 2; coaster 2; Supp. jar 6; none 4 | Crafting 10; Spout 7; Cooking Pot 1; Mixer 1 |
-| Soda and cider `drink/soda` | 7 | rule 5/5 | decision 2/7 | - | - | DD placed 2; coaster 4; none 3 | Spout 4; Bottling Machine 3; Crafting 3; Kettle 3; Cooking Pot 1; Mixer 1; minecraft:blasting 1 |
-| Other drink `drink/other` | 13 | rule 4/4 | decision 1/13 | decision 1/13 | - | own block 2; DD placed 1; coaster 4; Supp. jar 3; none 8 | Cooking Pot 9; Mixer 9; Crafting 4; Spout 4; Apple Press 1; Keg 1; Keg (pouring) 1; minecraft:blasting 1 |
+| Soda and cider `drink/soda` | 6 | rule 4/4 | decision 1/6 | - | - | DD placed 1; coaster 3; none 3 | Crafting 3; Spout 3; Bottling Machine 2; Kettle 2; minecraft:blasting 1 |
+| Warm drink `drink/warm` | 3 | rule 1/1 | decision 2/3 | decision 0/3 | rule 3/3 | DD placed 2; coaster 2; Supp. jar 1; none 1 | Kettle 3; Spout 3; Cooking Pot 2; Mixer 2; Bottling Machine 1 |
+| Other drink `drink/other` | 13 | rule 4/4 | decision 1/13 | decision 1/13 | - | own block 2; DD placed 1; coaster 4; Supp. jar 3; none 8 | Mixer 9; Cooking Pot 8; Spout 5; Crafting 4; Apple Press 1; Keg 1; Keg (pouring) 1; minecraft:blasting 1 |
 | Alcohol `alcohol` | 52 | rule 44/44 | rule 25/25; decision 17/20 | decision 47/52 | rule 51/52 | own block, sneak 26; DD placed 1; coaster 43; none 9 | Fermentation Barrel 32 (31 wine, 1 mixed); Spout 25 (8 brew, 7 mixed, 7 wine, 3 spirit); Keg 17 (8 brew, 6 mixed, 3 spirit); Keg (pouring) 16 (7 brew, 6 mixed, 3 spirit); Cooking Pot 2 (1 mixed, 1 wine); Mixer 2 (1 mixed, 1 wine); Bottling Machine 1 (1 spirit) |
 | Wine `alcohol/wine` | 32 | rule 25/25 | rule 25/25 | decision 31/32 | rule 31/32 | own block, sneak 25; DD placed 1; coaster 26; none 6 | Fermentation Barrel 31; Spout 7; Cooking Pot 1; Mixer 1 |
 | Brew `alcohol/brew` | 8 | rule 7/7 | decision 7/8 | decision 7/8 | rule 8/8 | coaster 7; none 1 | Keg 8; Spout 8; Keg (pouring) 7 |
 | Spirit `alcohol/spirit` | 4 | rule 4/4 | decision 3/4 | decision 3/4 | rule 4/4 | coaster 3; none 1 | Keg 3; Keg (pouring) 3; Spout 3; Bottling Machine 1 |
 | Mixed drink `alcohol/mixed` | 8 | rule 8/8 | decision 7/8 | decision 6/8 | rule 8/8 | own block, sneak 1; coaster 7; none 1 | Spout 7; Keg 6; Keg (pouring) 6; Cooking Pot 1; Fermentation Barrel 1; Mixer 1 |
-| Golden food `golden` | 49 | rule 44/47 | - | rule 47/49; decision 23/27 | - | own block 1; coaster 5; Supp. jar 8; none 37 | Crafting 26; Arc Furnace 23; Mixer 23; Sequenced assembly 21 (21 enchanted); Cutting Board 1; Disenchanter 1; Slice and Dice 1; no recipe 1 |
+| Golden food `golden` | 49 | rule 44/46 | - | rule 47/49; decision 23/27 | - | own block 1; coaster 5; Supp. jar 8; none 37 | Crafting 26; Arc Furnace 23; Mixer 23; Sequenced assembly 21 (21 enchanted); Cutting Board 1; Disenchanter 1; Slice and Dice 1; no recipe 1 |
 | Enchanted golden food `golden/enchanted` | 22 | rule 22/22 | - | rule 21/22 | - | coaster 2; Supp. jar 4; none 17 | Sequenced assembly 21; no recipe 1 |
 | Can `can` | 34 | - | - | - | - | none 34 | Crafting 21; no recipe 13 |
 | Hazard `hazard` | 15 | rule 10/10 | - | - | - | coaster 2; none 13 | Crushing Wheels 3; Millstone 3; Mixer 3; Crafting 2; Campfire / Skillet 1; Cutting Board 1; Fan (haunting) 1; Furnace 1; Mana Pool 1; Slice and Dice 1; Smoker 1; no recipe 7 |
@@ -349,7 +455,7 @@ Foods no family rule should cover: magic and one-off foods (food type `special`)
 | Crab Bars | `quarkdelight:crab_bars` | handheld | snack | Cooking Pot, Crafting, Mixer, Sequenced assembly | - | no / no |
 | Dog Food | `farmersdelight:dog_food` | special | - | Cooking Pot, Crafting, Mixer | coaster | no / no |
 | Ender Substance | `hostiledelight:endersubstance` | special | - | Crafting | - | no row / no |
-| Fish Oil | `alexsmobs:fish_oil` | special | - | Crafting | Supp. jar | no / no |
+| Fish Oil | `alexsmobs:fish_oil` | special | - | Cooking Pot, Crafting, Mixer | Supp. jar | no / no |
 | Ghost Charcoal | `vintagedelight:ghost_charcoal` | special | - | Furnace, Smoker | - | no row / no |
 | Glowing Apple | `hostiledelight:glowapple` | special | - | Crafting | - | no row / no |
 | Ice Cubes | `neapolitan:ice_cubes` | special | - | Crafting, Crushing Wheels, Cutting Board, IE Crusher, Slice and Dice | - | no / no |
@@ -391,6 +497,7 @@ Skipped on purpose (not food for these rules):
 | Cooked Ancient Cod | `cozys-improved-cats:ancient_cooked_cod` | removed or merged |
 | Cooked Ancient Salmon | `cozys-improved-cats:ancient_cooked_salmon` | removed or merged |
 | Cooked Chevon | `delightful:cooked_goat` | removed or merged |
+| Cooked Guardian Tail | `oceansdelight:cooked_guardian_tail` | removed or merged |
 | Cooked Venison Chops | `delightful:cooked_venison_chops` | removed or merged |
 | Cooked Venison Shanks | `abnormals_delight:cooked_venison_shanks` | removed or merged |
 | Copper Lunchbox | `solapplepie:lunchbox` | removed or merged |
@@ -405,6 +512,7 @@ Skipped on purpose (not food for these rules):
 | Glow Berries Jam Jar | `vintagedelight:glow_berry_jam_jar` | removed or merged |
 | Glow Jam Jar | `delightful:glow_jelly_bottle` | removed or merged |
 | Grilled Squid Tentacles | `oceanic_delight:grilled_squid_tentacles` | removed or merged |
+| Guardian Tail | `oceansdelight:guardian_tail` | removed or merged |
 | Hamimelon Popsicle | `fruitsdelight:hamimelon_popsicle` | removed or merged |
 | Hamimelon Slice | `fruitsdelight:hamimelon_slice` | removed or merged |
 | High-Grade Black Powder Cake | `oldguns:high_grade_black_powder_cake` | not food (black powder) |
@@ -448,6 +556,8 @@ Skipped on purpose (not food for these rules):
 | Salted Cod | `vintagedelight:salted_cod` | removed or merged |
 | Salted Salmon | `vintagedelight:salted_salmon` | removed or merged |
 | Seared Venison | `abnormals_delight:seared_venison` | removed or merged |
+| Shulker Meat | `ends_delight:shulker_meat` | removed or merged |
+| Shulker Meat Slice | `ends_delight:shulker_meat_slice` | removed or merged |
 | Slice of Pumpkin Pie | `create_central_kitchen:pumpkin_pie_slice` | removed or merged |
 | Slice of Yucca Gateau | `abnormals_delight:yucca_gateau_slice` | removed or merged |
 | Squid Tentacles | `oceanic_delight:glow_squid_tentacles` | removed or merged |
@@ -733,6 +843,7 @@ Skipped on purpose (not food for these rules):
 | Canned White Strawberries | `creativedelight:canned_white_strawberry` | - |
 | Canned Zucchini | `creativedelight:canned_zucchini` | - |
 | Carrot Tea | `creativedelight:carrot_tea` | - |
+| Cat Food | `creativedelight:cat_food` | - |
 | Cheese Toast | `creativedelight:cheese_toast` | - |
 | Glowing Calamari | `creativedelight:glowing_calamari` | - |
 | Glowing Calamari Roll | `creativedelight:glowing_calamari_roll` | - |
@@ -752,6 +863,9 @@ Skipped on purpose (not food for these rules):
 | Pear Tea | `creativedelight:pear_tea` | - |
 | Sliced Sweet Potato | `creativedelight:sliced_sweet_potato` | - |
 | Turnip Tea | `creativedelight:turnip_tea` | - |
+| Pumpkin Seeds | `minecraft:pumpkin_seeds` | - |
+| Mixed Seeds | `vintagedelight:mixed_seeds` | - |
+| Oat Seeds | `vintagedelight:oat_seeds` | - |
 
 ### 3.4 Members by family
 
@@ -770,13 +884,13 @@ No direct members; see the subfamilies.
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|
 | Apple | `minecraft:apple` | ok | ok | - | yes / yes | coaster, Supp. jar | Mana Pool |
-| Banana | `neapolitan:banana` | ok | **no** | - | yes / yes | - | - |
+| Banana | `neapolitan:banana` | ok | **no** | - | yes / yes | - | Cutting Board, Slice and Dice |
 | Fig | `fruitsdelight:fig` | ok | **no** | - | yes / yes | - | - |
 | Kiwi | `fruitsdelight:kiwi` | ok | **no** | - | yes / yes | - | - |
-| Lemon | `fruitsdelight:lemon` | ok | **no** | - | yes / yes | - | - |
+| Lemon | `fruitsdelight:lemon` | ok | **no** | - | yes / yes | - | Crafting |
 | Mango | `fruitsdelight:mango` | ok | **no** | - | yes / yes | - | - |
 | Mangosteen | `fruitsdelight:mangosteen` | ok | **no** | - | yes / yes | - | - |
-| Orange | `fruitsdelight:orange` | ok | **no** | - | yes / yes | - | - |
+| Orange | `fruitsdelight:orange` | ok | **no** | - | yes / yes | - | Crafting |
 | Peach | `fruitsdelight:peach` | ok | **no** | - | yes / yes | - | - |
 | Pear | `fruitsdelight:pear` | ok | **no** | - | yes / yes | - | - |
 | Persimmon | `fruitsdelight:persimmon` | ok | **no** | - | yes / yes | - | - |
@@ -901,7 +1015,7 @@ No direct members; see the subfamilies.
 | Purple Bell Pepper | `rusticdelight:bell_pepper_purple` | ok | **no** | - | yes / yes | - | Cutting Board, Slice and Dice |
 | Purple Bell Pepper Roll | `rusticdelight:bell_pepper_roll_purple` | **no** | **no** | - | yes / no | - | Crafting, Sequenced assembly |
 | Raw Oats | `vintagedelight:raw_oats` | ok | **no** | - | no / no | - | Cutting Board, IE Crusher, Millstone, Slice and Dice |
-| Raw Veggie Patty | `veggiesdelight:raw_vegetarian_patty` | ok | **no** | - | no / no | - | Crafting |
+| Raw Veggie Patty | `veggiesdelight:raw_vegetarian_patty` | ok | **no** | - | no / no | - | Crafting, Cutting Board, Slice and Dice |
 | Red Bell Pepper | `rusticdelight:bell_pepper_red` | ok | **no** | - | yes / yes | - | Cutting Board, Slice and Dice |
 | Red Bell Pepper Roll | `rusticdelight:bell_pepper_roll_red` | ok | **no** | - | yes / yes | - | Crafting, Sequenced assembly |
 | Sea Grape | `oceanic_delight:sea_grape` | - | **no** | - | no row / no | - | Cutting Board, Slice and Dice |
@@ -958,7 +1072,7 @@ No direct members; see the subfamilies.
 | Boiled Purple Pickerelweed | `upgrade_aquatic:boiled_purple_pickerelweed` | ok | **no** | ok | yes / yes | - | Campfire / Skillet, Furnace, Mixer, Smoker |
 | Cactus Steak | `delightful:cactus_steak` | ok | **no** | ok | yes / yes | - | Campfire / Skillet, Furnace, Smoker |
 | Cooked Inky Cap | `fungidelight:cooked_cleaned_cap` | ok | **no** | ok | yes / yes | - | Campfire / Skillet, Furnace, Smoker |
-| Cooked Veggie Patty | `veggiesdelight:cooked_vegetarian_patty` | ok | **no** | ok | no / no | - | Campfire / Skillet, Furnace, Smoker |
+| Cooked Veggie Patty | `veggiesdelight:cooked_vegetarian_patty` | ok | **no** | ok | no / no | - | Campfire / Skillet, Cutting Board, Furnace, Slice and Dice, Smoker |
 | Dried Kelp | `minecraft:dried_kelp` | ok | **no** | ok | yes / yes | - | Campfire / Skillet, Crushing Wheels, Furnace, Smoker |
 | Grilled Corn | `corn_delight:grilled_corn` | ok | ok | ok | yes / yes | Food Plate, coaster | Campfire / Skillet, Furnace, Smoker |
 | Roasted Adzuki Beans | `neapolitan:roasted_adzuki_beans` | ok | **no** | ok | yes / yes | - | Campfire / Skillet, Furnace, Mixer, Smoker |
@@ -1032,7 +1146,6 @@ No direct members; see the subfamilies.
 | Raw Rabbit | `minecraft:rabbit` | ok | ok | - | yes / yes | coaster | Cutting Board, Slice and Dice |
 | Raw Rack of Mutton | `largemeals:raw_mutton_rack` | - | **no** | - | no row / no | - | - |
 | Raw Sausage | `hearthandharvest:raw_sausage` | - | **no** | - | no row / no | - | Crafting |
-| Shulker Meat | `ends_delight:shulker_meat` | **no** | **no** | - | no row / yes | - | - |
 | Silverfish Eggs | `miners_delight:silverfish_eggs` | - | **no** | - | no row / no | - | - |
 | Spider Leg | `miners_delight:spider_leg` | - | **no** | - | no row / no | - | Crushing Wheels, Millstone |
 
@@ -1057,7 +1170,6 @@ No direct members; see the subfamilies.
 | Raw Duck Fillet | `abnormals_delight:duck_fillet` | ok | **no** | ok | no / no | - | Cutting Board, Slice and Dice |
 | Raw Mint Chops | `neapolitan:mint_chops` | ok | **no** | ok | no / no | - | Crafting |
 | Raw Mutton Chops | `farmersdelight:mutton_chops` | ok | **no** | ok | yes / yes | - | Cutting Board, Slice and Dice |
-| Shulker Meat Slice | `ends_delight:shulker_meat_slice` | **no** | **no** | ok | no row / yes | - | Cutting Board, Slice and Dice |
 | Strider Slice | `nethersdelight:strider_slice` | ok | **no** | ok | no / no | - | Mixer |
 
 #### Cooked meat (`meat/cooked`)
@@ -1137,7 +1249,6 @@ No direct members; see the subfamilies.
 | Elder Guardian Eye | `oceanic_delight:elder_guardian_eye` | - | **no** | - | no row / no | - | - |
 | Flying Fish | `alexsmobs:flying_fish` | ok | **no** | - | yes / yes | - | - |
 | Glow Squid | `miners_delight:glow_squid` | - | **no** | - | no row / no | - | Mixer |
-| Guardian Tail | `oceansdelight:guardian_tail` | - | **no** | - | no row / no | - | Cutting Board, Slice and Dice |
 | Lobster Tail | `alexsmobs:lobster_tail` | ok | **no** | - | yes / yes | - | - |
 | Raw Calamari | `rusticdelight:calamari` | ok | **no** | - | yes / yes | - | Cutting Board, Slice and Dice |
 | Raw Catfish | `alexsmobs:raw_catfish` | ok | **no** | - | yes / yes | - | - |
@@ -1148,7 +1259,7 @@ No direct members; see the subfamilies.
 | Raw Pike | `upgrade_aquatic:pike` | ok | **no** | - | yes / yes | - | - |
 | Raw Salmon | `minecraft:salmon` | ok | ok | - | yes / yes | coaster | Mana Pool |
 | Shrimp | `oceanic_delight:shrimp` | - | **no** | - | no row / no | - | - |
-| Shulker Mollusk | `endersdelight:shulker_mollusk` | **no** | **no** | - | yes / no | - | - |
+| Shulker Mollusk | `endersdelight:shulker_mollusk` | ok | **no** | - | yes / yes | - | - |
 | Slab of Elder Guardian | `oceansdelight:elder_guardian_slab` | - | **no** | - | no row / no | - | - |
 | Squid | `miners_delight:squid` | - | **no** | - | no row / no | - | Mixer |
 | Tropical Fish | `minecraft:tropical_fish` | ok | ok | - | yes / yes | coaster | Mana Pool |
@@ -1162,7 +1273,7 @@ No direct members; see the subfamilies.
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|
 | Fugu Slice | `oceansdelight:fugu_slice` | - | **no** | ok | no row / no | - | Cutting Board, Slice and Dice |
-| Guardian Fillet | `hostiledelight:guardianfillet` | - | **no** | ok | no row / no | - | - |
+| Guardian Fillet | `hostiledelight:guardianfillet` | - | **no** | **no** | no row / no | - | - |
 | Guardian Ratty | `hostiledelight:guardianpatty` | - | **no** | ok | no row / no | - | Cutting Board, Slice and Dice |
 | Raw Calamari Slice | `rusticdelight:calamari_slice` | ok | **no** | ok | yes / yes | - | Cutting Board, Slice and Dice |
 | Raw Catfish Slice | `alexsdelight:raw_catfish_slice` | ok | **no** | ok | yes / yes | - | Cutting Board, Slice and Dice |
@@ -1171,7 +1282,7 @@ No direct members; see the subfamilies.
 | Raw Pike Slice | `abnormals_delight:pike_slice` | ok | **no** | ok | yes / yes | - | Cutting Board, Slice and Dice |
 | Raw Salmon Slice | `farmersdelight:salmon_slice` | ok | **no** | ok | yes / yes | - | Cutting Board, Slice and Dice |
 | Shrimp Slices | `oceanic_delight:shrimp_slices` | - | **no** | ok | no row / no | - | Cutting Board, Slice and Dice |
-| Shulker Filet | `endersdelight:shulker_filet` | **no** | **no** | ok | yes / no | - | Cutting Board, Slice and Dice |
+| Shulker Filet | `endersdelight:shulker_filet` | ok | **no** | ok | yes / yes | - | Cutting Board, Slice and Dice |
 | Slice of Elder Guardian | `oceansdelight:elder_guardian_slice` | - | **no** | ok | no row / no | - | Cutting Board, Slice and Dice |
 
 #### Cooked fish (`fish/cooked`)
@@ -1185,16 +1296,14 @@ No direct members; see the subfamilies.
 | Baked Squid | `miners_delight:baked_squid` | - | **no** | ok | no row / no | - | Campfire / Skillet, Furnace, Mixer, Smoker |
 | Cooked Calamari | `rusticdelight:cooked_calamari` | ok | **no** | ok | yes / yes | - | Campfire / Skillet, Cutting Board, Furnace, Mixer, Slice and Dice, Smoker |
 | Cooked Catfish | `alexsmobs:cooked_catfish` | ok | **no** | ok | yes / yes | - | Campfire / Skillet, Furnace, Mixer, Smoker |
-| Cooked Cod | `minecraft:cooked_cod` | ok | ok | ok | yes / yes | coaster | Campfire / Skillet, Furnace, Mixer, Smoker, minecraft:blasting |
+| Cooked Cod | `minecraft:cooked_cod` | ok | ok | ok | yes / yes | coaster | Campfire / Skillet, Furnace, Mixer, Smoker |
 | Cooked Crab Leg | `quark:cooked_crab_leg` | ok | **no** | ok | no / no | - | Campfire / Skillet, Furnace, Mixer, Smoker |
-| Cooked Guardian Tail | `oceansdelight:cooked_guardian_tail` | - | **no** | ok | no row / no | - | Campfire / Skillet, Furnace, Mixer, Smoker |
 | Cooked Lionfish | `upgrade_aquatic:cooked_lionfish` | ok | **no** | ok | yes / yes | - | Campfire / Skillet, Furnace, Mixer, Smoker |
 | Cooked Lobster Tail | `alexsmobs:cooked_lobster_tail` | ok | **no** | ok | no / no | - | Campfire / Skillet, Furnace, Mixer, Smoker |
 | Cooked Perch | `upgrade_aquatic:cooked_perch` | ok | **no** | ok | yes / yes | - | Campfire / Skillet, Furnace, Mixer, Smoker |
 | Cooked Pike | `upgrade_aquatic:cooked_pike` | ok | **no** | ok | yes / yes | - | Campfire / Skillet, Furnace, Mixer, Smoker |
-| Cooked Salmon | `minecraft:cooked_salmon` | ok | ok | ok | yes / yes | coaster | Campfire / Skillet, Furnace, Mixer, Smoker, minecraft:blasting |
+| Cooked Salmon | `minecraft:cooked_salmon` | ok | ok | ok | yes / yes | coaster | Campfire / Skillet, Furnace, Mixer, Smoker |
 | Fried Fish | `rusticdelight:fried_fish` | - | **no** | **no** | no row / no | - | Cooking Pot, Mixer |
-| Kippers | `brewinandchewin:kippers` | ok | **no** | ok | no / no | - | Keg, Mixer |
 | Surströmming | `vintagedelight:surstromming` | ok | **no** | ok | yes / yes | - | Mixer, vintagedelight:fermenting |
 
 #### Cooked cut fish (`fish/cooked_cut`)
@@ -1226,17 +1335,17 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|
-| Boiled Emu Egg | `alexsmobs:boiled_emu_egg` | ok | **no** | ok | no / no | - | Campfire / Skillet, Furnace, Smoker |
+| Boiled Emu Egg | `alexsmobs:boiled_emu_egg` | ok | **no** | **no** | no / no | - | Campfire / Skillet, Smoker |
 | Century Egg | `vintagedelight:century_egg` | ok | **no** | ok | no / no | - | vintagedelight:fermenting |
-| Fried Dragon Egg | `ends_delight:fried_dragon_egg` | - | **no** | ok | no row / no | - | Campfire / Skillet, Furnace, Smoker |
-| Fried Egg | `farmersdelight:fried_egg` | ok | ok | ok | no / no | coaster | Campfire / Skillet, Cooking Pot, Furnace, Mixer, Smoker |
-| Fried Turtle Egg | `hostiledelight:friedturtleegg` | - | **no** | ok | no row / no | - | Campfire / Skillet, Furnace, Smoker |
+| Fried Dragon Egg | `ends_delight:fried_dragon_egg` | - | **no** | **no** | no row / no | - | Campfire / Skillet, Smoker |
+| Fried Egg | `farmersdelight:fried_egg` | ok | ok | **no** | no / no | coaster | Campfire / Skillet, Cooking Pot, Mixer, Smoker |
+| Fried Turtle Egg | `hostiledelight:friedturtleegg` | - | **no** | **no** | no row / no | - | Campfire / Skillet, Smoker |
 | Scrambled Eggs | `incubation:scrambled_eggs` | ok | **no** | ok | no / no | - | Cooking Pot, Crafting, Mixer |
 
 #### Egg dish (`egg/dish`)
 
 - R1 (Cannable): **Rule:** Never canned (precedent); per item, can parity 2.20 ([can_parity.md](can_parity.md))
-- R2 (Placeable): **Rule:** Display Delight placed (patcherMod adds a placed block for each dish Display Delight has none for) (owner 2026-10-25 (4.2 D1))
+- R2 (Placeable): **Rule:** Display Delight placed (Creative Common adds a placed block for each dish Display Delight has none for) (owner 2026-10-25 (4.2 D1))
 - R3 (Recipe shape by station): **Rule:** Pot meal rule: Cooking Pot, plus a heatless `_manual_only` shapeless craft from cooked forms (one more main ingredient) ([recipes_cooking.md](recipes_cooking.md) heatless meal rule)
 
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
@@ -1246,9 +1355,9 @@ No direct members; see the subfamilies.
 | Dandelion Greens And Eggs | `veggiesdelight:dandelion_and_eggs` | ok | ok | - | no / no | DD placed | Crafting |
 | Diced Potatoes with Egg and Tomato | `moredelight:diced_potatoes_with_egg_and_tomato` | ok | ok | ok | no / no | DD placed | Cooking Pot, Crafting, Mixer |
 | Inky Cap Scrambled Eggs | `fungidelight:inky_cap_scrambled_eggs` | - | ok | - | no row / no | DD placed | Crafting |
-| Omelet | `moredelight:omelette` | ok | ok | - | no / no | DD placed | Campfire / Skillet, Furnace, Smoker |
+| Omelet | `moredelight:omelette` | ok | ok | **no** | no / no | DD placed | Campfire / Skillet, Cooking Pot, Mixer, Smoker |
 | Shakshouka | `veggiesdelight:shakshouka` | ok | ok | ok | no / no | DD placed | Cooking Pot, Crafting, Mixer |
-| Shulker Omelette | `ends_delight:shulker_omelette` | - | ok | - | no row / no | DD placed | Campfire / Skillet, Furnace, Smoker |
+| Shulker Omelette | `ends_delight:shulker_omelette` | - | ok | - | no row / no | DD placed | Campfire / Skillet, Smoker |
 | Suspicious Bacon And Eggs | `hostiledelight:suspiciousbaconandaggs` | - | ok | - | no row / no | DD placed | Crafting, Mixer |
 | Vegetable Omelet | `brewinandchewin:vegetable_omelet` | ok | ok | ok | no / no | DD placed, coaster | Cooking Pot, Crafting, Mixer |
 
@@ -1282,8 +1391,8 @@ No direct members; see the subfamilies.
 | Cantaloupe Bread | `delightful:cantaloupe_bread` | **no** | - | **no** | no row / yes | Food Plate, coaster | Crafting, Mixer |
 | Cauliflower Bread | `veggiesdelight:cauliflower_bread` | ok | - | **no** | yes / yes | - | Mixer, Oven |
 | Cornbread | `corn_delight:cornbread` | ok | - | ok | yes / yes | - | Campfire / Skillet, Furnace, Mixer, Smoker |
-| Croissant | `hearthandharvest:croissant` | - | - | **no** | no row / no | - | Oven |
 | Garlic Bread | `veggiesdelight:garlic_bread` | ok | - | **no** | yes / yes | - | Crafting, Mixer |
+| Gingerbread | `create_confectionery:gingerbread` | ok | - | **no** | no / no | - | Furnace, Smoker |
 | Nether Wart Sourdough | `farmersrespite:nether_wart_sourdough` | ok | - | **no** | yes / yes | - | Crafting, Mixer |
 | Sourdough Bread | `pneumaticcraft:sourdough_bread` | ok | - | **no** | yes / yes | - | Mixer, Oven, Smoker |
 
@@ -1308,6 +1417,26 @@ No direct members; see the subfamilies.
 |---|---|---|---|---|---|---|---|
 | Tortilla | `corn_delight:tortilla` | ok | - | ok | no / no | - | Campfire / Skillet, Furnace, Smoker |
 
+#### Baked goods (`baked`)
+
+No direct members; see the subfamilies.
+
+#### Misc baked (`baked/misc`)
+
+
+| Member | Id |  | Can | Placeable | Stations |
+|---|---|---|---|---|
+| Adzuki Bun | `neapolitan:adzuki_bun` |  | yes / yes | - | Crafting, Mixer |
+| Cider Donut | `hearthandharvest:cider_donut` |  | no row / no | - | Oven |
+| Croissant | `hearthandharvest:croissant` |  | no row / no | - | Oven |
+| Glowing Bread | `hostiledelight:glowbread` |  | no row / no | - | Crafting |
+| Honey Bread | `buzzier_bees:honey_bread` |  | yes / yes | - | Crafting, Spout |
+| Mulberry Bread | `upgrade_aquatic:mulberry_bread` |  | yes / yes | - | Crafting |
+| Raspberry Scone | `hearthandharvest:raspberry_scone` |  | no row / no | - | Oven |
+| Strange Eclair | `endersdelight:strange_eclair` |  | no / no | Food Plate, coaster | Crafting |
+| Strawberry Scones | `neapolitan:strawberry_scones` |  | no / no | - | Crafting, Mixer |
+| Waffle | `hearthandharvest:waffle` |  | no row / no | - | Cooking Pot, Mixer |
+
 #### Kitchen ingredient (`ingredient`)
 
 No direct members; see the subfamilies.
@@ -1323,7 +1452,6 @@ No direct members; see the subfamilies.
 | Cake Base | `createaddition:cake_base` | - | - | no row / no | - | Crafting |
 | Cake Paste | `create_factory:cake_paste` | - | - | no row / no | - | Mixer |
 | Cornbread Batter | `corn_delight:cornbread_batter` | ok | - | no / no | - | Crafting, Mixer |
-| Cucumber Dough | `vintagedelight:cucumber_dough` | ok | - | no / no | - | Crafting |
 | Dough | `create:dough` | ok | - | yes / yes | - | Bottling Machine, Crafting, Fan (washing), Mixer |
 | Gingerdough | `create_confectionery:gingerdough` | - | - | no row / no | - | Mixer |
 | Nut Dough | `delightful:nut_dough` | - | - | no row / no | - | - |
@@ -1333,6 +1461,7 @@ No direct members; see the subfamilies.
 | Sourdough | `pneumaticcraft:sourdough` | - | - | no row / no | - | Bottling Machine, Crafting, Mixer |
 | Sweet Potato Dough | `veggiesdelight:sweet_potato_dough` | ok | - | no / no | - | Crafting |
 | Uncooked Waffle | `create_factory:uncooked_waffle` | - | - | no row / no | - | Press |
+| Veggie Dough | `vintagedelight:cucumber_dough` | ok | - | no / no | - | Crafting |
 | creativedelight:cookie_dough | `creativedelight:cookie_dough` | - | - | no row / no | - | Crafting |
 
 #### Sauce and fat (`ingredient/sauce`)
@@ -1342,11 +1471,11 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|
-| Animal Fat | `delightful:animal_fat` | ok | - | no / no | - | - |
+| Animal Fat | `delightful:animal_fat` | ok | - | no / no | - | Cutting Board, Slice and Dice |
 | Apple Sauce Jar | `vintagedelight:apple_sauce_jar` | ok | - | no / no | own block, coaster | Cooking Pot, Mixer |
 | Ardent Sauce | `hostiledelight:ardentsauce` | - | - | no row / no | - | Cooking Pot, Mixer |
 | Chorus Sauce | `ends_delight:chorus_sauce` | - | - | no row / no | - | Cooking Pot, Mixer |
-| Cooking Oil | `rusticdelight:cooking_oil` | ok | - | no / no | - | Cooking Pot, Mixer |
+| Cooking Oil | `rusticdelight:cooking_oil` | ok | - | no / no | - | Cooking Pot, Mixer, Spout |
 | Glowing Sauce | `hostiledelight:glowingsauce` | - | - | no row / no | - | Cooking Pot, Mixer |
 | Tomato Sauce | `farmersdelight:tomato_sauce` | ok | - | yes / yes | coaster, Supp. jar | Bottling Machine, Cooking Pot, Crafting, Mixer, Spout |
 
@@ -1603,8 +1732,8 @@ No direct members; see the subfamilies.
 
 - R1 (Cannable): **Rule:** 1 cake, or 4 slices + sugar or honey -> 4 fast servings of 1.75 slices (can parity 2.23) ([can_parity.md](can_parity.md))
 - R2 (Placeable): **Rule:** Own block ([placeable_food.md](placeable_food.md) 1)
-- R3 (Recipe shape by station): **Rule:** Cakes: Crafting (manual): baked cake base + frosting + 2 flavour ([oven.md](oven.md) 2.6)
-- R4 (Recipe shape by station): **Rule:** Cakes: Oven (cake pan): raw cake base + frosting + 2 flavour ([oven.md](oven.md) 2.6)
+- R3 (Recipe shape by station): **Rule:** Cakes: Crafting (manual): baked cake base + frosting + 2 flavor ([oven.md](oven.md) 2.6)
+- R4 (Recipe shape by station): **Rule:** Cakes: Oven (cake pan): raw cake base + frosting + 2 flavor ([oven.md](oven.md) 2.6)
 - R5 (Recipe shape by station): **Rule:** Cakes: no other recipe (every other mod's cake recipe removed; `_from_slices` reassembly kept; plain and chocolate cake also spout onto a baked base) ([oven.md](oven.md) 2.6)
 
 | Member | Id | R1 | R2 | R3 | R4 | R5 | Can | Placeable | Stations |
@@ -1666,7 +1795,7 @@ No direct members; see the subfamilies.
 
 - R1 (Cannable): **Rule:** x2 x 5 fast servings, 8 cookies or 6 + sugar (can parity 2.5) ([can_parity.md](can_parity.md))
 - R2 (Placeable): **Decision:** Supplementaries jar (`#supplementaries:cookies`)
-- R3 (Recipe shape by station): **Rule:** Oven only (baking sheet): cookie dough + 2 flavour -> 12 ([oven.md](oven.md) 2.6)
+- R3 (Recipe shape by station): **Rule:** Oven only (baking sheet): cookie dough + 2 flavor -> 12 ([oven.md](oven.md) 2.6)
 - R4 (Recipe shape by station): **Rule:** No other recipe ([oven.md](oven.md) 2.6)
 
 | Member | Id | R1 | R2 | R3 | R4 | Can | Placeable | Stations |
@@ -1728,8 +1857,6 @@ No direct members; see the subfamilies.
 |---|---|---|---|---|---|---|---|
 | Beetroot Brownie | `veggiesdelight:beetroot_brownie` | ok | - | ok | no / no | - | Cutting Board, Slice and Dice |
 | Beetroot Brownie Tray | `veggiesdelight:beetroot_brownie_tray` | - | ok | **no** | no row / no | own block | Crafting |
-| Magma Brownie | `hostiledelight:magmabrownie` | - | - | **no** | no row / no | - | Crafting |
-| Slime Brownie | `hostiledelight:slimebrownie` | - | - | **no** | no row / no | - | Crafting |
 
 #### Pudding (`dessert/pudding`)
 
@@ -1763,7 +1890,6 @@ No direct members; see the subfamilies.
 | Pumpkin Pancake | `rusticdelight:pumpkin_pancake` | - | - | no row / no | - | Crafting, Cutting Board, Slice and Dice |
 | Sweet Potato Pancakes | `veggiesdelight:sweet_potato_pancakes` | ok | ok | no / no | DD placed | Cooking Pot, Mixer |
 | Vegetable Pancake | `rusticdelight:vegetable_pancake` | - | - | no row / no | - | Crafting, Cutting Board, Slice and Dice |
-| Waffle | `hearthandharvest:waffle` | - | **no** | no row / no | - | Cooking Pot, Mixer |
 
 #### Pastry (`dessert/pastry`)
 
@@ -1773,11 +1899,7 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|
-| Adzuki Bun | `neapolitan:adzuki_bun` | ok | **no** | **no** | yes / yes | - | Crafting, Mixer |
 | Canned Adzuki Bun | `creativedelight:canned_adzuki_bun` | - | **no** | **no** | no row / no | - | Crafting |
-| Raspberry Scone | `hearthandharvest:raspberry_scone` | - | **no** | ok | no row / no | - | Oven |
-| Strange Eclair | `endersdelight:strange_eclair` | ok | ok | **no** | no / no | Food Plate, coaster | Crafting |
-| Strawberry Scones | `neapolitan:strawberry_scones` | ok | **no** | **no** | no / no | - | Crafting, Mixer |
 
 #### Waffle (`dessert/waffle`)
 
@@ -1820,10 +1942,6 @@ No direct members; see the subfamilies.
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|
 | Biscuit of Totality | `botania:mana_cookie` | ok | **no** | **no** | no / no | Supp. jar | Mana Pool |
-| Gingerbread | `create_confectionery:gingerbread` | ok | **no** | **no** | no / no | - | Furnace, Smoker |
-| Glowing Bread | `hostiledelight:glowbread` | - | **no** | **no** | no row / no | - | Crafting |
-| Honey Bread | `buzzier_bees:honey_bread` | ok | **no** | ok | yes / yes | - | Crafting, Spout |
-| Mulberry Bread | `upgrade_aquatic:mulberry_bread` | ok | **no** | **no** | yes / yes | - | Crafting |
 
 #### Candy (`candy`)
 
@@ -1858,13 +1976,11 @@ No direct members; see the subfamilies.
 | Candy | `supplementaries:candy` | ok | ok | **no** | no / no | Supp. jar | Crafting |
 | Candy Cane | `create_confectionery:candy_cane` | ok | ok | **no** | no / no | Supp. jar | Mixer |
 | Candy Corn | `hearthandharvest:candy_corn` | - | **no** | **no** | no row / no | - | Cooking Pot, Mixer |
-| Cantaloupe Gummy | `delightful:cantaloupe_gummy` | - | **no** | **no** | no row / no | - | Cooking Pot, Mixer |
 | Chocolate Candy | `create_confectionery:chocolate_candy` | ok | ok | ok | no / no | Supp. jar | Spout |
 | Chocolate Candy | `create_confectionery:chocolate_candy_1` | ok | ok | ok | no / no | Supp. jar | Spout |
 | Chocolate Candy | `create_confectionery:chocolate_candy_2` | ok | ok | ok | no / no | Supp. jar | Spout |
 | Chocolate Candy | `create_confectionery:chocolate_candy_3` | ok | ok | ok | no / no | Supp. jar | Spout |
 | Chocolate Nut Granola Bar | `vintagedelight:chocolate_nut_granola_bar` | ok | **no** | **no** | no / no | - | Crafting |
-| Cider Donut | `hearthandharvest:cider_donut` | - | **no** | **no** | no row / no | - | Oven |
 | Cocoa Fudge | `brewinandchewin:cocoa_fudge` | ok | ok | **no** | no / no | Supp. jar | Keg |
 | Cotton Candy | `cloudstorage:cotton_candy` | ok | **no** | **no** | no / no | - | Crafting |
 | Dark Chocolate Candy | `create_confectionery:black_chocolate_candy` | ok | ok | ok | no / no | Supp. jar | Spout |
@@ -1873,21 +1989,18 @@ No direct members; see the subfamilies.
 | Dark Chocolate Candy | `create_confectionery:black_chocolate_candy_3` | ok | ok | ok | no / no | Supp. jar | Spout |
 | Deluxe Granola Bar | `vintagedelight:deluxe_granola_bar` | ok | **no** | **no** | no / no | - | Crafting |
 | Fruity Granola Bar | `vintagedelight:fruity_granola_bar` | ok | **no** | **no** | no / no | - | Crafting |
-| Glow Gummy | `hostiledelight:glowgummy` | - | **no** | **no** | no row / no | - | Crafting |
 | Glow Wax Shuffle | `hostiledelight:glowwaxshuffle` | - | **no** | **no** | no row / no | - | Crafting |
 | Hawberry Roll | `fruitsdelight:hawberry_roll` | ok | **no** | ok | no / no | - | Crafting, Spout |
 | Hawberry Sheet | `fruitsdelight:hawberry_sheet` | ok | **no** | **no** | no / no | - | Crafting, Press + Basin |
 | Hawberry Stick | `fruitsdelight:hawberry_stick` | ok | **no** | **no** | no / no | - | Crafting |
 | Honey Candy | `create_confectionery:honey_candy` | ok | ok | **no** | no / no | Supp. jar | Mixer |
 | Honey Roasted Peanut | `vintagedelight:honey_roasted_peanut` | ok | **no** | **no** | no / no | - | Crafting |
-| Matcha Gummy | `delightful:matcha_gummy` | - | **no** | **no** | no row / no | - | Cooking Pot, Mixer |
 | Mint Candies | `neapolitan:mint_candies` | ok | ok | **no** | no / no | Supp. jar | Crafting |
 | Rose Rock Candy | `delightful:rock_candy` | ok | ok | **no** | no / no | Supp. jar | Cooking Pot, Mixer |
 | Ruby Chocolate Candy | `create_confectionery:ruby_chocolate_candy` | ok | ok | ok | no / no | Supp. jar | Spout |
 | Ruby Chocolate Candy | `create_confectionery:ruby_chocolate_candy_1` | ok | ok | ok | no / no | Supp. jar | Spout |
 | Ruby Chocolate Candy | `create_confectionery:ruby_chocolate_candy_2` | ok | ok | ok | no / no | Supp. jar | Spout |
 | Ruby Chocolate Candy | `create_confectionery:ruby_chocolate_candy_3` | ok | ok | ok | no / no | Supp. jar | Spout |
-| Salmonberry Gummy | `delightful:salmonberry_gummy` | ok | ok | **no** | no / no | Supp. jar | Cooking Pot, Mixer |
 | Strawberry Bean Bonbons | `neapolitan:strawberry_bean_bonbons` | ok | ok | **no** | no / no | Supp. jar | Crafting |
 | Trail Mix | `hearthandharvest:trail_mix` | - | **no** | **no** | no row / no | - | Crafting |
 | Vanilla Fudge | `neapolitan:vanilla_fudge` | ok | ok | **no** | no / no | Supp. jar | Crafting, Mixer |
@@ -1895,6 +2008,20 @@ No direct members; see the subfamilies.
 | White Chocolate Candy | `create_confectionery:white_chocolate_candy_1` | ok | ok | ok | no / no | Supp. jar | Spout |
 | White Chocolate Candy | `create_confectionery:white_chocolate_candy_2` | ok | ok | ok | no / no | Supp. jar | Spout |
 | White Chocolate Candy | `create_confectionery:white_chocolate_candy_3` | ok | ok | ok | no / no | Supp. jar | Spout |
+
+#### Gummy (`candy/gummy`)
+
+- R1 (Cannable): **Rule:** Per item, can parity 2.24 (sweets) ([can_parity.md](can_parity.md))
+- R2 (Placeable): **Decision:** Supplementaries jar
+
+| Member | Id | R1 | R2 | Can | Placeable | Stations |
+|---|---|---|---|---|---|---|
+| Cantaloupe Gummy | `delightful:cantaloupe_gummy` | - | **no** | no row / no | - | Cooking Pot, Mixer |
+| Glow Gummy | `hostiledelight:glowgummy` | - | **no** | no row / no | - | Crafting |
+| Magma Brownie | `hostiledelight:magmabrownie` | - | **no** | no row / no | - | Crafting |
+| Matcha Gummy | `delightful:matcha_gummy` | - | **no** | no row / no | - | Cooking Pot, Mixer |
+| Salmonberry Gummy | `delightful:salmonberry_gummy` | ok | ok | no / no | Supp. jar | Cooking Pot, Mixer |
+| Slime Brownie | `hostiledelight:slimebrownie` | - | **no** | no row / no | - | Crafting |
 
 #### Coated fruit (`candy/coated`)
 
@@ -2101,13 +2228,13 @@ No direct members; see the subfamilies.
 - R1 (Cannable): **Rule:** Handhelds never canned (precedent); per item, can parity 2.25 ([can_parity.md](can_parity.md))
 - R2 (Placeable): **Decision:** Food Plate
 - R3 (Recipe shape by station): **Rule:** One line per skewer (CD F.skewer, plan_meals_rolls_bbq.md C2): a raw skewer (not a food; Barbeque's Delight basin, or by hand from raw ingredients) cooked on the Grill, furnace, smoker or campfire; a heatless craft from cooked ingredients where they have a cooked form; one sequenced assembly where one existed (barbequesdelight/skewers.js)
-- R4 (Recipe shape by station): **Decision:** Shaped only + one sequenced assembly (as Crispy Skewer, [recipes_cooking.md](recipes_cooking.md) 2.1); the End Skewer is shapeless (owner 2026-11-04)
+- R4 (Recipe shape by station): **Decision:** Shaped only + one sequenced assembly (as Crispy Skewer, [recipes_cooking.md](recipes_cooking.md) 2.1); the End Skewer is shapeless (owner, 2026-11-04)
 
 | Member | Id | R1 | R2 | R3 | R4 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|---|
 | Barbecue Skewer | `farmersdelight:barbecue_stick` | ok | ok | ok | ok | no / no | Food Plate, coaster | Campfire / Skillet, Crafting, Furnace, Mixer, Sequenced assembly, Smoker, barbequesdelight:grilling |
 | Beef Skewer | `barbequesdelight:grilled_beef_skewer` | - | **no** | ok | **no** | no row / no | - | Campfire / Skillet, Crafting, Furnace, Smoker, barbequesdelight:grilling |
-| Cave Skewer | `hostiledelight:caveskewer` | - | **no** | ok | **no** | no row / no | - | Campfire / Skillet, Furnace, Smoker, barbequesdelight:grilling |
+| Cave Skewer | `hostiledelight:caveskewer` | - | **no** | ok | **no** | no row / no | - | Campfire / Skillet, Crafting, Furnace, Smoker, barbequesdelight:grilling |
 | Chicken Skewer | `barbequesdelight:grilled_chicken_skewer` | - | **no** | ok | **no** | no row / no | - | Campfire / Skillet, Crafting, Furnace, Smoker, barbequesdelight:grilling |
 | Classic Corn Dog | `corn_delight:classic_corn_dog` | ok | ok | **no** | **no** | no / no | Food Plate, coaster | Cooking Pot, Crafting, Mixer |
 | Cod Skewer | `barbequesdelight:grilled_cod_skewer` | - | **no** | ok | **no** | no row / no | - | Campfire / Skillet, Crafting, Furnace, Smoker, barbequesdelight:grilling |
@@ -2135,7 +2262,7 @@ No direct members; see the subfamilies.
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|
 | Ancient Roll | `roll_delight:ancient_roll` | - | **no** | ok | no row / no | - | Crafting, Sequenced assembly |
-| Ancient Roll Slice | `roll_delight:ancient_roll_slice` | **no** | **no** | **no** | no row / yes | - | Cutting Board, Slice and Dice |
+| Ancient Roll Slice | `roll_delight:ancient_roll_slice` | - | **no** | **no** | no row / no | - | Cutting Board, Slice and Dice |
 | Bat Rolls | `miners_delight:bat_rolls` | - | **no** | **no** | no row / no | - | Cooking Pot, Mixer |
 | Cabbage Rolls | `farmersdelight:cabbage_rolls` | ok | ok | ok | no / no | Food Plate, Small Food Plate, coaster | Cooking Pot, Crafting, Mixer |
 | Cabbage Wrapped Elder Guardian | `oceansdelight:cabbage_wrapped_elder_guardian` | - | **no** | ok | no row / no | - | Crafting, Mixer |
@@ -2155,12 +2282,12 @@ No direct members; see the subfamilies.
 | Kelp Roll | `farmersdelight:kelp_roll` | ok | ok | ok | no / no | Food Plate, coaster | Crafting, Mixer, Sequenced assembly |
 | Kelp Roll Slice | `farmersdelight:kelp_roll_slice` | **no** | ok | **no** | no / yes | Food Plate, Small Food Plate, coaster | Cutting Board, Mixer, Slice and Dice |
 | Mushroom Roll | `roll_delight:mushroom_roll` | - | **no** | ok | no row / no | - | Crafting, Sequenced assembly |
-| Mushroom Roll Slice | `roll_delight:mushroom_roll_slice` | **no** | **no** | **no** | no row / yes | - | Cutting Board, Slice and Dice |
-| Nether Roll | `roll_delight:nether_roll` | **no** | **no** | ok | no row / yes | - | Crafting, Sequenced assembly |
+| Mushroom Roll Slice | `roll_delight:mushroom_roll_slice` | - | **no** | **no** | no row / no | - | Cutting Board, Slice and Dice |
+| Nether Roll | `roll_delight:nether_roll` | - | **no** | ok | no row / no | - | Crafting, Sequenced assembly |
 | Rice Roll | `roll_delight:rice_roll` | - | **no** | ok | no row / no | - | Crafting, Sequenced assembly |
 | Rice Roll Slice | `roll_delight:rice_roll_slice` | - | **no** | **no** | no row / no | - | Cutting Board, Slice and Dice |
 | Salmon Maki Roll | `roll_delight:amazing_salmon_roll` | - | **no** | ok | no row / no | - | Crafting, Sequenced assembly |
-| Salmon Maki Roll Slice | `roll_delight:amazing_salmon_roll_slice` | **no** | **no** | **no** | no row / yes | - | Cutting Board, Slice and Dice |
+| Salmon Maki Roll Slice | `roll_delight:amazing_salmon_roll_slice` | - | **no** | **no** | no row / no | - | Cutting Board, Slice and Dice |
 | Salmon Roll | `farmersdelight:salmon_roll` | **no** | ok | ok | no / yes | Food Plate, Small Food Plate, coaster | Crafting, Mixer, Sequenced assembly |
 | Scarlet Pierogi | `brewinandchewin:scarlet_pierogi` | ok | **no** | **no** | no / no | DD placed, coaster | Cooking Pot, Mixer |
 | Sea Pickle Roll | `oceanic_delight:sea_pickle_roll` | - | **no** | ok | no row / no | - | Crafting |
@@ -2170,7 +2297,7 @@ No direct members; see the subfamilies.
 | Stuffed Rice Cake | `ends_delight:stuffed_rice_cake` | - | ok | ok | no row / no | Food Plate, coaster | Crafting |
 | Takoyaki | `miners_delight:takoyaki` | - | **no** | **no** | no row / no | DD placed, coaster | Cooking Pot, Mixer |
 | Takoyaki | `oceanic_delight:takoyaki` | - | **no** | **no** | no row / no | - | Cooking Pot, Mixer |
-| Tobiko Roll | `roll_delight:tobiko_roll` | **no** | **no** | ok | no row / yes | - | Crafting, Sequenced assembly |
+| Tobiko Roll | `roll_delight:tobiko_roll` | - | **no** | ok | no row / no | - | Crafting, Sequenced assembly |
 
 #### Stuffed vegetable (`stuffed`)
 
@@ -2211,6 +2338,7 @@ No direct members; see the subfamilies.
 | Cheese Pizza | `vintagedelight:cheese_pizza` | - | ok | **no** | no row / yes | own block | Crafting |
 | Meat Pizza | `vintagedelight:meat_pizza` | - | ok | **no** | no row / yes | own block | Crafting |
 | Pizza | `brewinandchewin:pizza` | - | ok | ok | no row / yes | own block | Crafting, Sequenced assembly |
+| Tropical Pizza | `vintagedelight:tropical_pizza` | - | ok | **no** | no row / no | own block | Crafting |
 | Vegan Pizza | `veggiesdelight:vegan_pizza` | - | ok | ok | no row / yes | own block | Crafting, Sequenced assembly |
 
 #### Pizza slice (`pizza/slice`)
@@ -2228,6 +2356,7 @@ No direct members; see the subfamilies.
 | Cheese Pizza Slice | `vintagedelight:cheese_pizza_slice` | **no** | **no** | ok | no / yes | - | Cutting Board, Slice and Dice |
 | Meat Pizza Slice | `vintagedelight:meat_pizza_slice` | **no** | **no** | ok | no / yes | - | Cutting Board, Slice and Dice |
 | Pizza Slice | `brewinandchewin:pizza_slice` | **no** | **no** | ok | no / yes | - | Cutting Board, Mixer, Slice and Dice |
+| Tropical Pizza Slice | `vintagedelight:tropical_pizza_slice` | - | **no** | ok | no row / no | - | Cutting Board, Slice and Dice |
 | Vegan Pizza Slice | `veggiesdelight:vegan_pizza_slice` | **no** | **no** | ok | no / yes | - | Cutting Board, Slice and Dice |
 
 #### Quiche (`quiche`)
@@ -2238,12 +2367,12 @@ No direct members; see the subfamilies.
 
 - R1 (Cannable): **Rule:** Per item, can parity 2.25 ([can_parity.md](can_parity.md))
 - R2 (Placeable): **Rule:** Own block ([placeable_food.md](placeable_food.md) 1)
-- R3 (Recipe shape by station): **Decision:** Shaped recipe on a pie crust + one sequenced assembly on a pie crust (as Brewin' quiche, [recipes_cooking.md](recipes_cooking.md) 2.1)
+- R3 (Recipe shape by station): **Decision:** Oven only, pie tin: pie crust + cheese + milk + egg + 2 filling (Brewin' quiche: meat, fungus or greens); zucchini quiche: 2 cooked zucchini
 
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|
-| Quiche | `brewinandchewin:quiche` | - | ok | **no** | no row / no | own block | Crafting, Oven |
-| Zucchini Quiche | `veggiesdelight:zucchini_quiche` | - | ok | **no** | no row / no | own block | Crafting, Oven |
+| Quiche | `brewinandchewin:quiche` | - | ok | ok | no row / no | own block | Crafting, Oven |
+| Zucchini Quiche | `veggiesdelight:zucchini_quiche` | - | ok | ok | no row / no | own block | Crafting, Oven |
 
 #### Quiche slice (`quiche/slice`)
 
@@ -2268,7 +2397,7 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|---|
-| Lasagna Pan | `veggiesdelight:lasagna_pan` | - | ok | ok | no row / yes | own block | Cooking Pot, Mixer |
+| Lasagna | `veggiesdelight:lasagna_pan` | - | ok | ok | no row / yes | own block | Cooking Pot, Mixer |
 
 #### Lasagna serving (`lasagna/serving`)
 
@@ -2278,7 +2407,7 @@ No direct members; see the subfamilies.
 | Member | Id | R1 | R2 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|
 | Canned Lasagna | `creativedelight:canned_lasagna` | - | ok | no row / no | - | Crafting |
-| Horror Lasagna | `brewinandchewin:horror_lasagna` | ok | ok | no / no | DD placed, coaster | Cooking Pot, Crafting, Mixer, Sequenced assembly |
+| Crimson Lasagna | `brewinandchewin:horror_lasagna` | ok | ok | no / no | DD placed, coaster | Cooking Pot, Crafting, Mixer, Sequenced assembly |
 | Lasagna Slice | `veggiesdelight:lasagna_slice` | **no** | **no** | no / yes | - | - |
 
 #### Snack (`snack`)
@@ -2416,7 +2545,7 @@ No direct members; see the subfamilies.
 | Shrimp Stew | `oceanic_delight:shrimp_stew` | - | ok | **no** | ok | **no** | no row / no | Supp. jar | Cooking Pot, Mixer |
 | Sinigang | `delightful:sinigang` | ok | ok | ok | ok | **no** | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Slime Stew | `hostiledelight:slimestew` | - | ok | **no** | **no** | - | no row / no | Supp. jar | Crafting |
-| Strider Moss Stew | `nethersdelight:strider_moss_stew` | ok | ok | ok | ok | **no** | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Mixer |
+| Strider Moss Stew | `nethersdelight:strider_moss_stew` | ok | ok | ok | ok | **no** | yes / yes | DD placed, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Suspicious Stew | `minecraft:suspicious_stew` | **no** | ok | **no** | **no** | - | no / yes | coaster, Supp. jar | Mixer, fungidelight:effect_stew |
 | Turnip Beef Stew | `veggiesdelight:turnip_beef_stew` | ok | ok | **no** | ok | ok | yes / yes | Supp. jar | Cooking Pot, Crafting, Mixer |
 
@@ -2603,9 +2732,9 @@ No direct members; see the subfamilies.
 | Grilled Shulker | `ends_delight:grilled_shulker_block` | - | ok | **no** | **no** | no row / yes | own block | Crafting |
 | Guardian Soup | `oceansdelight:guardian_soup` | - | ok | **no** | **no** | no row / yes | own block | Cooking Pot, Mixer |
 | Honey Glazed Ham | `farmersdelight:honey_glazed_ham_block` | - | ok | **no** | **no** | no row / yes | own block | Crafting |
-| Legendary Roll Medley | `roll_delight:legendary_roll_medley` | - | ok | ok | **no** | no row / yes | own block | Crafting, Sequenced assembly |
+| Legendary Roll Medley | `roll_delight:legendary_roll_medley` | - | ok | ok | **no** | no row / no | own block | Crafting, Sequenced assembly |
 | Mushroom Pot Pie | `largemeals:mushroom_pot_pie_block` | - | ok | ok | **no** | no row / yes | own block | Cooking Pot, Crafting, Mixer, Sequenced assembly |
-| Mythical Roll Medley | `roll_delight:mythical_roll_medley` | - | ok | ok | **no** | no row / yes | own block | Crafting, Sequenced assembly |
+| Mythical Roll Medley | `roll_delight:mythical_roll_medley` | - | ok | ok | **no** | no row / no | own block | Crafting, Sequenced assembly |
 | Omurice | `largemeals:omurice_block` | - | ok | ok | **no** | no row / yes | own block | Cooking Pot, Crafting, Mixer, Sequenced assembly |
 | Pale Bell Pepper Medley | `rusticdelight:pale_bell_pepper_medley` | - | ok | **no** | **no** | no row / yes | own block | Crafting |
 | Pineapple Fried Rice | `fruitsdelight:pineapple_fried_rice` | - | ok | **no** | **no** | no row / yes | own block | Cooking Pot, Mixer |
@@ -2773,13 +2902,25 @@ No direct members; see the subfamilies.
 
 | Member | Id | R1 | R2 | Can | Placeable | Stations |
 |---|---|---|---|---|---|---|
-| Apple Cider | `farmersdelight:apple_cider` | ok | ok | no / no | DD placed, coaster | Bottling Machine, Cooking Pot, Kettle, Mixer, Spout |
 | Apple Cider | `farmersrespite:long_apple_cider` | ok | **no** | no / no | coaster | Bottling Machine, Kettle, Spout |
 | Apple Cider | `farmersrespite:strong_apple_cider` | ok | **no** | no / no | coaster | Bottling Machine, Kettle, Spout |
 | Dragon's Breath Soda | `ends_delight:dragon_breath_soda` | - | ok | no row / no | DD placed, coaster | Crafting, Spout |
 | Reef-Cola | `canned_goods:reef_cola` | ok | **no** | no / no | - | Crafting |
 | Soda | `canned_goods:soda` | ok | **no** | no / no | - | Crafting |
 | Soda | `hostiledelight:soda` | - | **no** | no row / no | - | minecraft:blasting |
+
+#### Warm drink (`drink/warm`)
+
+- R1 (Cannable): **Rule:** 4 drinks -> 4 servings (placeholder); per item, can parity 2.15 ([can_parity.md](can_parity.md))
+- R2 (Placeable): **Decision:** Display Delight placed
+- R3 (Recipe shape by station): **Decision:** Crafting + Cooking Pot (Mixer mirrors it) + Spout from the fluid
+- R4 (Other (values, uses)): **Rule:** Tea values: 1 hunger, 0.2 modifier, always drinkable, 32 per stack, the bottle comes back; own effects kept (CD startup creativedelight/drinks.js) ([TODO](todo/TODO.md) food/drinks #14)
+
+| Member | Id | R1 | R2 | R3 | R4 | Can | Placeable | Stations |
+|---|---|---|---|---|---|---|---|---|
+| Apple Cider | `farmersdelight:apple_cider` | ok | ok | **no** | ok | no / no | DD placed, coaster | Bottling Machine, Cooking Pot, Kettle, Mixer, Spout |
+| Hot Cocoa | `farmersdelight:hot_cocoa` | - | ok | **no** | ok | no row / no | DD placed, coaster, Supp. jar | Cooking Pot, Kettle, Mixer, Spout |
+| Hot Cocoa | `farmersrespite:strong_hot_cocoa` | - | **no** | **no** | ok | no row / no | - | Kettle, Spout |
 
 #### Other drink (`drink/other`)
 
@@ -2801,7 +2942,7 @@ No direct members; see the subfamilies.
 | Nut Milk Jar | `vintagedelight:nut_milk_jar` | - | **no** | **no** | no row / no | own block, coaster, Supp. jar | Cooking Pot, Crafting, Mixer |
 | Root Beer | `hearthandharvest:root_beer` | - | **no** | **no** | no row / no | - | Keg, Spout |
 | Sunset Ade | `hostiledelight:sunsetade` | - | **no** | **no** | no row / no | - | Cooking Pot, Mixer |
-| Syrup | `rusticdelight:syrup` | - | **no** | **no** | no row / no | - | Cooking Pot, Mixer |
+| Syrup | `rusticdelight:syrup` | - | **no** | **no** | no row / no | - | Mixer, Spout |
 
 #### Alcohol (`alcohol`)
 
@@ -2902,7 +3043,7 @@ No direct members; see the subfamilies.
 #### Golden food (`golden`)
 
 - R1 (Cannable): **Rule:** 2 golden + honey -> 10 servings at x0.25 (effects x0.333 decided, not built; can parity 2.17) ([can_parity.md](can_parity.md))
-- R2 (Recipe shape by station): **Rule:** Crafting: the food in 8 gold (real gold only, rose gold counts); every golden food but the apple takes 8 gold nuggets (owner 2026-11-02, [food.md](food.md) 3.16; was 8 gold ingots) ([recipes_cooking.md](recipes_cooking.md) 2.4)
+- R2 (Recipe shape by station): **Rule:** Crafting: the food in 8 gold (real gold only, rose gold counts); every golden food but the apple takes 8 gold nuggets (owner, 2026-11-02, [food.md](food.md) 3.16; was 8 gold ingots) ([recipes_cooking.md](recipes_cooking.md) 2.4)
 - R3 (Recipe shape by station): **Decision:** Heated Mixer: the food + 6 gold, and Arc Furnace: the food + 5 gold, for every golden food (stated only for carrot and apple, [recipes_cooking.md](recipes_cooking.md) 2.4; TODO dishes/meals #9 built it on every gold tag)
 
 | Member | Id | R1 | R2 | R3 | Can | Placeable | Stations |
@@ -2932,13 +3073,13 @@ No direct members; see the subfamilies.
 | Golden Nutritional Bar | `miners_delight:golden_nutritional_bar` | **no** | ok | **no** | no row / yes | - | Crafting |
 | Golden Pumpkin Pie | `goldenfood:golden_pumpkin_pie` | ok | ok | ok | yes / yes | - | Arc Furnace, Crafting, Mixer |
 | Golden Roll | `roll_delight:golden_roll` | - | ok | ok | no row / no | - | Arc Furnace, Crafting, Mixer |
-| Golden Roll Slice | `roll_delight:golden_roll_slice` | **no** | **no** | **no** | no row / yes | - | Cutting Board, Slice and Dice |
+| Golden Roll Slice | `roll_delight:golden_roll_slice` | - | **no** | **no** | no row / no | - | Cutting Board, Slice and Dice |
 | Golden Sweet Berries | `goldenfood:golden_sweet_berries` | ok | ok | ok | yes / yes | Supp. jar | Arc Furnace, Crafting, Mixer |
 
 #### Enchanted golden food (`golden/enchanted`)
 
 - R1 (Cannable): **Rule:** 2 golden + honey -> 10 servings at x0.25 (effects x0.333 decided, not built; can parity 2.17) ([can_parity.md](can_parity.md))
-- R2 (Recipe shape by station): **Rule:** Gilded (enchanted golden) apple: sequenced assembly on a golden apple, 8 loops of 1 gold ingot, 125 mB liquid XP, pressing (owner 2026-11-03; was 4 loops of a gold block and 250 mB) ([recipes_cooking.md](recipes_cooking.md) 2.4)
+- R2 (Recipe shape by station): **Rule:** Gilded (enchanted golden) apple: sequenced assembly on a golden apple, 8 loops of 1 gold ingot, 125 mB liquid XP, pressing (owner, 2026-11-03; was 4 loops of a gold block and 250 mB) ([recipes_cooking.md](recipes_cooking.md) 2.4)
 - R3 (Recipe shape by station): **Rule:** Every other enchanted golden food but the cake: the same assembly on its golden form; the anvil and the Golden Food Enchantment are removed (owner 2026-11-02 ([golden_food.md](golden_food.md) 3.4))
 - R4 (Recipe shape by station): **Rule:** Enchanted golden cake: no recipe (upstream had none) ([golden_food.md](golden_food.md) 3.4)
 
@@ -3087,12 +3228,12 @@ Delight placement for the egg dishes. The produce Decision rows became Rules (3.
 member's own criteria made the proposal wrong:
 
 - **Cured forms keep their own station.** Cooked meat, cooked fish and cooked egg: the cooking trio is for plainly
-  cooked ones; jerky, kippers, smoked ham, smoked dragon leg, glazed porkchop, century egg and surstromming keep the
+  cooked ones; jerky, smoked ham, smoked dragon leg, glazed porkchop, century egg and surstromming keep the
   Keg, Smoker, Spout, a craft or the Fermenting Jar. Boiled vegetables come from the Cooking Pot, scrambled eggs too.
 - **Dropped cuts.** Hoglin ear, strider slice, guardian fillet and the Oceanic squid tentacles are mob drops, not board
   cuts. A seasoned raw cut (mint chops) is crafted from its raw meat. A cooked cut vegetable can be cut from the
   cooked whole (vegan patty from a baked cave carrot).
-- **Placeable:** egg dishes get a Display Delight placed block (patcherMod `compat/DisplayDelightDishes`, 9 new
+- **Placeable:** egg dishes get a Display Delight placed block (Creative Common `compat/DisplayDelightDishes`, 9 new
   blocks). The produce briefly joined the coaster tag and lay flat without a model; owner 2026-10-25: cut every coaster
   item without its own model (done, placeable_food.md 3), or add a model for each (open).
 
@@ -3114,7 +3255,7 @@ Changes made to bring members in line (Creative Delight script tree, so they loa
 | Diced Potatoes with Egg and Tomato | heatless meal rule | `_manual_only` craft (`moredelight/recipes.js`) |
 | Venison, chevon | meat planned row | removed items, Delightful venison off in its config (types-and-tuning #10) |
 | Truffle, Truffle Slice, Cooked Inky Cap, the Vintage cans | cannable | can parity rows added for Fungi; `gen_can_types.py` run (20 Vintage and Fungi cans) |
-| 9 egg dishes | DD placed | Display Delight blocks (patcherMod) |
+| 9 egg dishes | DD placed | Display Delight blocks (Creative Common) |
 
 **Still open after the change:** Maple Glazed Bacon and Maple Cookie: owner 2026-10-25, they stay and take Rustic
 Delight's Syrup (cooked bacon + syrup; oven cookie dough + syrup + honey), [rustic_delight.md](rustic_delight.md) 5.2.
@@ -3136,9 +3277,9 @@ in `global.CD.FOOD` at the top of that file. The table below is the first helper
 |---|---|---|
 | `fruitSlice`, `veggieSlice`, `fishSlice`, `meatCut`, `pieSlice`, `cakeSlice` `(in, out, countOverride, id)` | Cutting Board, any knife | 4, 4, 6, 2, 4, 4 |
 | `fruitCook`, `veggieCook`, `meatCook`, `fishCook`, `eggCook` `(in, out, id, only, xpOverride)` | Furnace 200, Smoker 100, Campfire 600 ticks; `only` lists the stations a mod does not already ship | xp 0.1 fruit, 0.35 others |
-| `pieBake(flavour, pieKey, fillingKey, id)` | Oven, pie tin: crust + 2 flavour + 2 sweet; with a filling can: pot recipe and crust + can | |
-| `cakeBake(flavour, cakeKey, id)` | baked base + frosting + 2 flavour by hand; raw base in the cake pan | |
-| `cookieBake(flavour, cookieKey, count, id)` | Oven, baking sheet: dough + 2 flavour (or an array of slots) | 12 |
+| `pieBake(flavour, pieKey, fillingKey, id)` | Oven, pie tin: crust + 2 flavor + 2 sweet; with a filling can: pot recipe and crust + can | |
+| `cakeBake(flavour, cakeKey, id)` | baked base + frosting + 2 flavor by hand; raw base in the cake pan | |
+| `cookieBake(flavour, cookieKey, count, id)` | Oven, baking sheet: dough + 2 flavor (or an array of slots) | 12 |
 | `muffinBake(berry, key, count, id)`, `tartBake(fruit, key, count, id)` | muffin tin with paper; baking sheet | 4, 2 |
 
 Result keys are `global.item` keys or full ids; recipe ids are unchanged from the hand-written rows. Moved onto the
@@ -3176,7 +3317,7 @@ Applied (Creative Delight `creativedelight/baking.js` tables, so each family cal
 
 | Family | Members brought onto the rule | Recipe now |
 |---|---|---|
-| `cookie` | Bat, Chorus, Maple (had no recipe), Hostile's seven (Emitting, Swelling, Gazing, Magical Butter, Vein, Crawling, Trembling) | Oven, baking sheet: cookie dough + 2 flavour -> 12 (smoked bat wing, chorus fruit grain, Rustic syrup, blaze rod, ghast tentacle, guardian fillet, magical butter, magma cream, raw endermite, ender pearl). All in the Supplementaries jar tag. Gingerbread Man: gingerdough + sugar (was a press recipe). Gingerbread left the family for `dessert/other` and keeps its furnace / smoker recipes |
+| `cookie` | Bat, Chorus, Maple (had no recipe), Hostile's seven (Emitting, Swelling, Gazing, Magical Butter, Vein, Crawling, Trembling) | Oven, baking sheet: cookie dough + 2 flavor -> 12 (smoked bat wing, chorus fruit grain, Rustic syrup, blaze rod, ghast tentacle, guardian fillet, magical butter, magma cream, raw endermite, ender pearl). All in the Supplementaries jar tag. Gingerbread Man: gingerdough + sugar (was a press recipe). Gingerbread left the family for `dessert/other` and keeps its furnace / smoker recipes |
 | `cake/whole` | Honey Cake | baked base + frosting + honey bottle + honeycomb (oven: raw base) |
 | `pie/whole` | Chorus Fruit Pie, Sponge Pie | Oven, pie tin: crust + 2 chorus fruit grain + 2 sugar; Sponge Pie: crust + sponge + prismarine shard + 2 sugar |
 | `pie/small` | Rotten Pie, Green Pie, Chorus Flower Pie | `handPieBake` (new, CD jar): Oven, baking sheet, crust + the filling -> 1 |
@@ -3201,9 +3342,9 @@ Survey (dicts, the 2026-10-30 dumps, Creative Delight scripts and the Rustic por
 
 | Pancake | Id | Kind | Placeable | Recipes (unchanged) |
 |---|---|---|---|---|
-| Pancake (Supplementaries, named "Pancake" since 11-01) | `supplementaries:pancake` (`i.pancakes`) | block item, eaten placed (not a food item) | own stack block, up to 8 | grid 3, heated Mixer 5 (milk or egg solution) (CD `supplementaries/recipes.js`); the plain Rustic plate cuts into it |
+| Pancake (Supplementaries, named "Pancake" since 2026-11-01) | `supplementaries:pancake` (`i.pancakes`) | block item, eaten placed (not a food item) | own stack block, up to 8 | grid 3, heated Mixer 5 (milk or egg solution) (CD `supplementaries/recipes.js`); the plain Rustic plate cuts into it |
 | Rustic plates: Pancakes, Honey, Chocolate, Cherry Blossom, Vegetable, Pumpkin, Coffee | `rusticdelight:pancakes`, `<flavour>_pancakes` (`i.pancake_plate`, `i.<flavour>_pancake_plate`) | block items (PancakeStackBlock, 6 per plate, up to 12) | own block | Cooking Pot (Rustic port data) |
-| Rustic single pancakes, 6 flavours | `rusticdelight:<flavour>_pancake` (`i.<flavour>_pancake`) | food, 4 / 0.6 | back onto their plate (sneak-use) | taken from the plate; plate from 6 singles |
+| Rustic single pancakes, 6 flavors | `rusticdelight:<flavour>_pancake` (`i.<flavour>_pancake`) | food, 4 / 0.6 | back onto their plate (sneak-use) | taken from the plate; plate from 6 singles |
 | Sweet Potato Pancakes (Veggies) | `veggiesdelight:sweet_potato_pancakes` | food, 12 / 0.8, bowl, stack 32 | **new:** Display Delight placed dish | Cooking Pot (sweet potato dough, honey, milk, bowl) |
 
 Rustic's plain single `rusticdelight:pancake` is not registered (TODO `creativedelight/members #15`); the 2026-10-30
@@ -3231,13 +3372,46 @@ Data changed: `item_dict.js` (13 Rustic keys, `i.t_food_sweet_pancake`), `food_t
 `food_types.js` (`tools/food_catalog.py --members`), `food_families.json` (hand-synced, as 2026-10-28), `food_dict.js`
 (`f.pastry_<flavour>_pancake`, `tools/food_dict.py` FAMILY_KEY), Creative Delight `displaydelight_dishes.json` and the
 generated blockstate, model, loot table, `displayable` tag entry and name. Sections 3.1 and 3.4 here were hand-synced
-for the pancake rows; the rest of the generated block was not regenerated (it is already stale against the 10-30 dumps,
+for the pancake rows; the rest of the generated block was not regenerated (it is already stale against the 2026-10-30 dumps,
 94 unsorted).
 
 `tools/gen_dd_dishes.py` now reads item sprites from jars nested in a bundle (`META-INF/jarjar/`); before, every
 Creative Delight member food (Veggies, End's) stopped it. Found while doing this: a full run rewrites the nine older dish
 models onto the Display Delight 1.7.0 port's bowl (`salad_bowl` texture, new geometry); they were left as they were
 (only the new dish uses the port's bowl). Rerun the tool and look at the nine dishes before accepting that.
+
+### 4.8 Gummy family (2026-11-20)
+
+Owner, 2026-11-20 (plan_owner_rows_1120.md R5, TODO `largecontent/mod-additions #46`): Hostile Delight's Magma and Slime
+Brownies are gummies, renamed Magma Gummy and Slime Gummy (lang only; ids `hostiledelight:magmabrownie` and `slimebrownie`
+and their sprites stay). New family `candy/gummy` (tool `FAMILIES`, `classify()`: any food named "gummy", plus the two
+brownie ids in `FAMILY_OVERRIDE` until the dump carries the new names), out of `candy/piece` and `dessert/brownie`. The
+gummy recipe pattern is applied later (`baking/sweets #1`); the six keep these recipes (2026-10-30 dumps):
+
+| Gummy | Recipes today | Pattern |
+|---|---|---|
+| Glow Gummy (`hostiledelight:glowgummy`) | shapeless: 2 Glowing Sauce + Candied Slime + any sweetener -> 2 | manual craft, Hostile's sauce and slime base |
+| Magma Gummy (`hostiledelight:magmabrownie`) | shapeless: Blaze Powder + carrot + Magma Cream + Ardent Sauce -> 1 | manual craft, no sweetener, no gelling base |
+| Slime Gummy (`hostiledelight:slimebrownie`) | shapeless: Candied Slime + melon slice + 2 Gelatin -> 1 | manual craft, gelatin base |
+| Salmonberry Gummy (`delightful:salmonberry_gummy`) | Cooking Pot: salmonberries + any sweetener + honey bottle + kelp -> 1; Mixer (heated): the same with a honey block -> 9; Slice and Dice mirror of the pot (fruit + kelp + 2 x 250 mB honey -> 1) | Delightful's fruit gummy: fruit + sweetener + honey + kelp, pot x1, Mixer x9 |
+| Cantaloupe Gummy (`delightful:cantaloupe_gummy`) | as Salmonberry, fruit `#forge:fruits/cantaloupe` (pack recipes `creativedelight:farmersdelightcooking/`, `createmixing/`) | the same |
+| Matcha Gummy (`delightful:matcha_gummy`) | as Salmonberry, `#forge:matcha` in place of the fruit | the same |
+
+So two patterns exist: Delightful's fruit gummy (pot and heated Mixer, honey and kelp as the gelling base) and Hostile's
+manual crafts (each its own base). The family rule (3.1) records "own recipe" today and the pattern as planned.
+
+### 4.9 Misc baked family and gingerbread (2026-11-20)
+
+Owner, 2026-11-20 (plan_owner_rows_1120.md R8, R9, TODO `baking/baked-goods #39`): new family `baked/misc` (parent
+`baked`) for one-serving bakes that are neither plain bread nor a dessert family: Croissant (was `bread/loaf`), Raspberry
+Scone, Strawberry Scones, Adzuki Bun, Strange Eclair (were `dessert/pastry`), Cider Donut (was `candy/piece`), Honey
+Bread, Mulberry Bread, Glow Bread (were `dessert/other`) and the Hearth and Harvest Waffle (was `dessert/pancake`). By id
+(`MISC_BAKED` in the tool), ahead of the name rules. Gingerbread moves from `dessert/other` to `bread/loaf`
+(`FAMILY_OVERRIDE`) and bakes from gingerdough like a dough into bread ([oven.md](oven.md) 2.6 Gingerbread). No rule
+rows yet (3.1 shows `-`). The Plain Donut (`creativedelight:plain_donut`, 2026-11-22, D15) and the seven fruit scones
+(`baking/baked-goods #40`) join it by id. The family tags
+(`#creativedelight:food_family/baked/misc`) change with the jar; no flavor lists a family today, so nothing else
+follows. The fruit x family matrix the tool also writes is in [fruit.md](fruit.md) 4.1 (TODO `fruit #4`).
 
 ## 5. File map
 
@@ -3262,7 +3436,7 @@ models onto the Display Delight 1.7.0 port's bowl (`salad_bowl` texture, new geo
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): PASS SQ-FF-00, -02, SQ-FFB-00, SQ-RM-02, -03.
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-PCK-01, -02, -03, -04, -05.
 
-Needs the patcherMod and Creative Delight jars from this change installed and a restart. Then `/dumpall` and
+Needs the Creative Common and Creative Delight jars from this change installed and a restart. Then `/dumpall` and
 `python3 tools/food_families.py`: the produce rows of 3.2 read full, except Maple Glazed Bacon (4.4).
 
 - [ ] **FF-01 Furnace fruit:** a pear, a persimmon and durian flesh in a furnace -> Baked Pear, Dried Persimmon, Baked Durian
@@ -3275,17 +3449,29 @@ Needs the patcherMod and Creative Delight jars from this change installed and a 
 - [ ] **FF-08 Dish on a counter:** a placed egg dish on a Cooking for Blockheads counter sits on the worktop and breaks when the counter is removed
 - [ ] **FF-09 Helper parity:** no `Error occurred while handling event` in `logs/latest.log` after load; JEI shows the same recipes as before for Apple Pie (oven, filling can, crust + can), Carrot Cake, Cookie (12), Blueberry Muffin (4), Lemon Tart (2), Cooked Duck Fillet (furnace, smoker, campfire), Salmon on a board (6 slices + bone meal), Catfish (6)
 - [ ] **FF-10 CD.food callers (2026-10-27):** CD jar built 2026-10-27 installed, restart. No `Error occurred while handling event` and no `cd_food.js` error in `logs/latest.log`. JEI: Blueberry Muffin has one Cooking Pot recipe (2, from any dough) and the oven (4, on paper); a Culture of Beef on a board with a knife -> 4 raw beef, a Culture of Cod -> 8 Cod Slices and no bone meal; Maple Cookie and Syrup Cookie only in the oven (12); Syrup Cheesecake in the oven, and its 4 slices craft back; a Glowing Calamari in furnace, smoker and campfire -> Rustic's Cooked Calamari
-- [ ] **FF-11 Cookies (2026-10-27):** CD jar of this change installed, restart. JEI, Oven: Bat, Chorus, Maple, the seven Hostile cookies and the Gingerbread Man each show one oven recipe (cookie dough + 2 flavour, 12) and no crafting, furnace or press recipe; Gingerbread keeps its furnace / smoker recipes; a Hostile cookie goes into a Supplementaries jar
+- [ ] **FF-11 Cookies (2026-10-27):** CD jar of this change installed, restart. JEI, Oven: Bat, Chorus, Maple, the seven Hostile cookies and the Gingerbread Man each show one oven recipe (cookie dough + 2 flavor, 12) and no crafting, furnace or press recipe; Gingerbread keeps its furnace / smoker recipes; a Hostile cookie goes into a Supplementaries jar
 - [ ] **FF-12 Hand pies and cupcake:** JEI: Rotten Pie, Green Pie and Chorus Flower Pie only in the Oven (pie crust + filling, baking sheet); Sweet Potato Cupcake in the Oven (muffin tin, 4) and the Cooking Pot (2)
 - [ ] **FF-13 Pies and cakes:** Sponge Cake shows as Sponge Pie (slice: Sponge Pie Slice) and bakes in the pie tin from crust + sponge + prismarine shard + 2 sugar; Chorus Fruit Pie bakes from crust + 2 chorus fruit grain + 2 sugar; Honey Cake: baked cake base + frosting + honey bottle + honeycomb by hand, raw base in the oven; no other recipe for any of them except slices -> whole
-- [ ] **FF-14 Zucchini quiche assembly:** JEI shows a sequenced assembly on a pie crust: 3 roasted zucchini, cooked meat, 250 mB milk -> Zucchini Quiche; the incomplete item has a grey quiche sprite
+- [ ] **FF-14 Zucchini quiche assembly:** JEI shows a sequenced assembly on a pie crust: 3 roasted zucchini, cooked meat, 250 mB milk -> Zucchini Quiche; the incomplete item has a gray quiche sprite
 - [ ] **FF-15 Pancake food type (2026-11-02):** after `/dumpall`, `/dumpfood` and `/tags` show `#creativedelight:food_type/sweet/pancake` with Sweet Potato Pancakes and the six Rustic single pancakes; each is still in `#creativedelight:food_type/sweet`; `#creativedelight:food_family/dessert/pancake` holds the same seven
 - [ ] **FF-16 Sweet Potato Pancakes placed:** sneak + right click the top of a block with Sweet Potato Pancakes -> a bowl of pancakes, facing you, named Placed Sweet Potato Pancakes in WTHIT; empty hand takes it back; breaking it drops the pancakes, no bowl dupe; then `/dumpall` and `python3 tools/placeable_catalog.py` give it the "Placeable" tooltip line
 - [ ] **FF-17 Every pancake kept:** JEI: Pancake (Supplementaries), the seven Rustic plates, the six Rustic singles and Sweet Potato Pancakes each keep their recipes (no recipe removed or added by this change)
+- [ ] **FF-18 Potato Dough and Tofu (2026-11-22):** Common, CD and CB jars of the change installed, restart. JEI: Potato Dough from 2 potatoes + wheat flour + egg or water bucket (3), knife -> 2 Gnocchi; Tofu in the Cooking Pot from 2 mushrooms + Nut Milk, and in the Veggie Burger's patty slot, not in beef patty slots. Both show their stand-in sprites (wheat dough, animal fat) until the owner's own art. Queue SQ-FF-16, -17
+- [ ] **FF-19 Cheese milk (2026-11-22):** JEI: Flaxen and Scarlet cheese in the Keg and Cheese Curds in the Cooking Pot take cow or goat milk, never Nut Milk; Goat Cheese Wheel crafts from 4 slices. Queue SQ-FF-18, -19
+- [ ] **FF-20 Potato compat (2026-11-22):** JEI: Beef Stew, Potato Soup, Shepherd's Pie take a sweet potato or a baked sweet potato; Mashed Potatoes, potato slices and the Stuffed Potato unchanged. Queue SQ-FF-20
+- [ ] **FF-21 Produce fixes (2026-11-22):** a chorus crate on a Vibrating Table gives 9 chorus fruit; Melon Juice in a heated mixer from 2 slices + 250 mB water; Cake Base from 3 Batter + 2 sweeteners. Queue SQ-FF-21; JEI sliced potato barrier check CQ-FF-04
 - [ ] **FFH-03 (offline):** `tools/test_cd_food.sh` runs; the only ids not in the last recipe dump are `truffle_pie` (dead, `fungiport #3`), the 7 culture cuts and the 6 glowing calamari cooks
 
 
 ## 8. History
+
+- 2026-11-22: unblocked batch P2 (plan_unblocked_batch_1121.md): Potato Dough and Tofu (CD startup `produce.js`, stand-in
+  sprites read in place), `#creativedelight:veggie_patty`, `#creativedelight:baked_potatoes` and the potato compat swap
+  (`creativedelight/potato_compat.js`), animal milk tags for cheese, goat cheese from slices, chorus crate vibrating,
+  melon juice mixing on the juice rule, cake base from batter. FF-18 to FF-21, SQ-FF-16 to -21, CQ-FF-04.
+
+- 2026-11-20: `baked/misc` family and gingerbread to `bread/loaf` (4.9); the tool also writes the fruit x family
+  matrix into fruit.md 4.1. SQ-FF-15.
 
 - 2026-11-02: pancake family `dessert/pancake` and food type `sweet/pancake` (4.7): no base item, every pancake kept, Sweet Potato Pancakes a Display Delight placed dish; Veggies R7 folded; FF-15 to FF-17, SQ-PCK, CQ-PCK.
 - 2026-10-25: family recipe helpers (4.5): cut, cook and bake rows of the Creative Delight scripts go through `global.foodFamily`; FF-09.
@@ -3314,3 +3500,5 @@ Needs the patcherMod and Creative Delight jars from this change installed and a 
 ## Owner ideas (scratchpad 2026-10-26)
 
 - Coaster tag: cut every coaster item without its own model, or add a model for each (all raw, cooked, egg and dairy foods are in the tag now and those without a model lie flat; section 4.4): `cooking/kitchen #21`.
+
+Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-FF-15 PASS.

@@ -98,9 +98,9 @@ Verified in the Abnormals Delight 4.1.2 and CCK 1.3.11.c jars: item ids, the `at
 - item_dict and removed_items.js are startup scripts: restart, not `/reload`.
 
 ### Tests (EF-)
-- EF-12 (reworded): `/give @s abnormals_delight:passion_aloe_nectar` -> the item has the red REMOVED line; JEI search
+- [ ] **EF-12:** (reworded) `/give @s abnormals_delight:passion_aloe_nectar` -> the item has the red REMOVED line; JEI search
   "nectar" / "Passion" -> no Abnormals Delight entries; latest.log `[jeiRemove]` lists no recipe for it.
-- EF-20: JEI -> Slow Falling effect page -> Red Wine, no Cherry Cream Soda; `python3 tools/effect_audit.py` reports no
+- [ ] **EF-20:** JEI -> Slow Falling effect page -> Red Wine, no Cherry Cream Soda; `python3 tools/effect_audit.py` reports no
   `no JEI source` for `minecraft:slow_falling`.
 
 ---
@@ -156,17 +156,17 @@ JEED toml take raw ids anyway, so no dict key is needed.
 
 ### Gotchas
 - The JEED config is client-side and read at startup: restart after editing `hidden_effects`.
-- Don't hand-edit the placeholder text format: the generator recognises placeholders by the `TODO: write a description`
+- Don't hand-edit the placeholder text format: the generator recognizes placeholders by the `TODO: write a description`
   prefix only.
 
 ### Tests (EF-)
-- EF-02 (reworded): JEI -> Long Reach -> the new text; Patrol Nullifier, Phantom Bane, Magic Resistance, Copper
+- [ ] **EF-02:** (reworded) JEI -> Long Reach -> the new text; Patrol Nullifier, Phantom Bane, Magic Resistance, Copper
   Poisoning and the four World Map switches likewise; JEI effect search shows no blank-named entry (Anti-Fire hidden).
 
 ---
 
 ## effects #9: Potion bundles do not render in the effect provider
-Status **Bug** / Work patcherMod / TODO `ui/effects #9`
+Status **Bug** / Work Creative Common / TODO `ui/effects #9`
 
 ### Goal
 JEI effect pages (JEED's provider page) show the three potion bundle items with their potion, like the potion buckets.
@@ -183,7 +183,7 @@ JEI effect pages (JEED's provider page) show the three potion bundle items with 
    for JEED warnings.
 2. Read `PotionBundleUtils` for the NBT the bundle needs (decompile or `javap -p -c`).
 3. Fix by giving JEED fully formed stacks: either extend `NCH.jeedPotionProvider` (neoCraftHelper.js 1872) to accept
-   `{item, nbt}` templates with a placeholder, or a patcherMod hook that completes the stack (like the
+   `{item, nbt}` templates with a placeholder, or a Creative Common hook that completes the stack (like the
    `CraftableFirstRecipeLayoutList` style patches).
 
 ### Ids and data
@@ -193,12 +193,12 @@ JEI effect pages (JEED's provider page) show the three potion bundle items with 
 The potion buckets use the same list and work (EF-16); change only the bundle entries.
 
 ### Tests (EF-)
-- EF-21 (proposed): JEI -> Regeneration lists the three bundles with the Regeneration potion shown.
+- [ ] **EF-21:** (proposed) JEI -> Regeneration lists the three bundles with the Regeneration potion shown.
 
 ---
 
 ## effects #10: Hostile Mobs effect provider
-Status **Planned** / Work patcherMod / KubeJS / TODO `ui/effects #10`
+Status **Planned** / Work Creative Common / KubeJS / TODO `ui/effects #10`
 
 ### Goal
 The "Hostile Mobs" effect's provider page shows one grouped entry (a cycling slot or tag) instead of a long item list,
@@ -223,12 +223,12 @@ and the effect gets a description.
 Collapse by tag (one slot that cycles) or by a single stand-in item. Recommend tag, if JEED accepts it.
 
 ### Tests (EF-)
-- EF-22 (proposed): the effect's page shows one cycling slot; the hover text and description read well.
+- [ ] **EF-22:** (proposed) the effect's page shows one cycling slot; the hover text and description read well.
 
 ---
 
 ## effects #11: Weak Stomach effect provider
-Status **Planned** / Work patcherMod / KubeJS / TODO `ui/effects #11`
+Status **Planned** / Work Creative Common / KubeJS / TODO `ui/effects #11`
 
 ### Goal
 Weak Stomach (`fungidelight:weak_stomach`, Backported Fungi Delight) has an effect provider page, and its text no longer
@@ -257,7 +257,7 @@ Keys `i.cleaned_cap`, `i.inky_caps_salad`, `i.inky_cap_scrambled_eggs` exist (it
 `fruitsdelight:*` (check which durian item is in the tag).
 
 ### Tests (EF-)
-- EF-23 (proposed): JEI -> Weak Stomach lists the cap foods; the description names the cause and the trigger separately.
+- [ ] **EF-23:** (proposed) JEI -> Weak Stomach lists the cap foods; the description names the cause and the trigger separately.
 
 ---
 
@@ -268,8 +268,8 @@ Keys `i.cleaned_cap`, `i.inky_caps_salad`, `i.inky_cap_scrambled_eggs` exist (it
 | effects #2 | Wrong or partial JEED descriptions | Testing | Overlay holds the fixes (Comfort, Soul Cross, Teleport, etc.); EF-17 |
 | effects #3 | Merge backported effect descriptions with JEED | Testing | OK as described |
 | effects #4 | Effect providers in JEI | Testing | **Bug:** jeed_providers.js 106 lists `cherry_cream_soda` for Slow Falling, an item no one can make (needs Environmental); fixed in `#6` step 3 |
-| effects #5 | Sunny hidden from JEI | Testing | **Details stale:** Sunny is not on the HUD from anything. More Mooblooms (in the pack since 1.0.6, both sides) removes BB's moobloom on join, strips `buzzier_bees:buttercup` from every item tag (no Sunny suspicious stew) and, with `disableSunny = true` (`config/more_mooblooms-common.toml` line 62, same in configs_edited), denies `buzzier_bees:sunny` in `MobEffectEvent.Applicable` (`/effect give` too) and strips it on join (`compat/BuzzierBeesSet.java` 125-160; MB-82 passed on a scratch server). The "purge sunny" item (effects.md 7) is therefore done. The JEED hide is belt and braces |
-| effects #7 | Effect colour audit | Testing | OK as described (EF-18) |
+| effects #5 | Sunny hidden from JEI | Testing | **Details stale:** Sunny is not on the HUD from anything. More Mooblooms (in the pack since 1.0.6, both sides) removes BB's moobloom on join, strips `buzzier_bees:buttercup` from every item tag (no Sunny suspicious stew) and, with `disableSunny = true` (`config/moremooblooms-common.toml` line 62, same in configs_edited), denies `buzzier_bees:sunny` in `MobEffectEvent.Applicable` (`/effect give` too) and strips it on join (`compat/BuzzierBeesSet.java` 125-160; MB-82 passed on a scratch server). The "purge sunny" item (effects.md 7) is therefore done. The JEED hide is belt and braces |
+| effects #7 | Effect color audit | Testing | OK as described (EF-18) |
 | effects #8 | Effects reference tests | Testing | EF-01 describes the pre-fix state (raw keys); after `names #2` / `#4` it should expect names. EF-11 and EF-19 are the same check |
 
 ## Writeup corrections made

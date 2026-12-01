@@ -7,7 +7,7 @@
 	ends_delight = true
 	rusticdelight = true
 	delightful = true
-	enders_additions = true
+	endersadditions = true
 	hearthandharvest = true
 	nethersdelight = true
 	roll_delight = true
@@ -48,6 +48,10 @@
 	#skillet (#creativedelight:cookware_pickup) into the hand, as if broken; sneak left-click toggles the handle.
 	#Off: sneak right-click toggles the handle as in the original mods.
 	cookwarePickup = true
+	#QoL-8: a cooking pot, copper pot or kettle broken by a player (or picked up, QoL-7) keeps
+	#its ingredients, meal and output in the item, restored when placed; the leftover slots drop. Off: everything but
+	#the meal drops, as in the original mods (QoL-7 pickup then empties the station into the inventory).
+	cookwareKeepContents = true
 
 #One switch per Creative Delight worldgen system (feature_writeup/creative_delight.md 24). Rejoin the world
 #to apply; only chunks generated afterwards change.
@@ -55,6 +59,11 @@
 	#Which biomes each wild crop and fruit tree spawns in (_worldgen/wild_crops.json).
 	#Off: every crop as its mod ships it.
 	wildCrops = true
+	#Wild crop patches in #creativedelight:canopy_proof (placed features) that look for the
+	#surface with MOTION_BLOCKING look with MOTION_BLOCKING_NO_LEAVES instead, so a patch under a forest or jungle
+	#canopy lands on the ground, not on the leaves (plan_post_scratch_1115 C4, E2). Rejoin the world to apply;
+	#only chunks generated afterwards change.
+	wildCropCanopyProofHeightmap = false
 
 #WTHIT shows 'Growth: 60%' / 'Growth: Mature' only for CropBlock subclasses plus a few vanilla
 #plants. This adds the same line, with the same wording and the same 'Crop progress' toggle in
@@ -118,8 +127,10 @@
 	#Extra produce on better soil. A ripe crop whose block below is the soil gets one extra pool sized
 	#to 'bonus' x the crop's average produce (seeds are not included): 0.33 = about a third more.
 	#A crop that drops one item gets a 'bonus' chance of one more; a crop with a variable count gets
-	#its average raised by the same share. The crop's own drops are unchanged. 0 = nothing for that soil.
-	#Each crop is switched on in [crop_drops.soil_yield.crops].
+	#its average raised by the same share (the average rounded to the nearest 0.5). The crop's own drops
+	#are unchanged. 0 = nothing for that soil. Own right-click picks (tomato vines, cucumber, bushes)
+	#and fungus colony shearing get the same extra. Fortune never changes a crop's yield.
+	#Each crop is switched on in [crop_drops.soil_yield.crops], each bush in [crop_drops.soil_yield.bushes].
 	#feature_writeup/crop_yields.md lists every crop's drops.
 	[crop_drops.soil_yield]
 		#Vanilla farmland: share of extra produce.
@@ -131,7 +142,7 @@
 		#Fertile Soil (Immersive Weathering mulch): share of extra produce.
 		#Range: 0.0 ~ 4.0
 		fertileSoilBonus = 0.66
-		#Untilled Rich Soil (only rice and adzuki grow on it): share of extra produce.
+		#Untilled Rich Soil (rice, adzuki and bushes grow on it): share of extra produce. Equal to Rich Soil Farmland on purpose.
 		#Range: 0.0 ~ 4.0
 		richSoilBonus = 0.33
 		#Rich Soul Soil (nether crops): share of extra produce.
@@ -421,6 +432,25 @@
 	#spread over the period). 1 = every tick.
 	#Range: 1 ~ 200
 	comfortEveryTicks = 20
+	#A torch used on an unlit campfire lights it (campfire.CampfireTorch). Flint and steel is unchanged.
+	torchLights = true
+	#Lighting a campfire with a torch uses the torch up (not in creative mode).
+	torchConsumed = true
+	#A torch does not light a campfire that rain would put out (rainDouses, open rain, not on a
+	#rain_proof_fuel block): the extinguish sound plays and no torch is used.
+	torchRainRefuses = true
+	#Soul torches light only soul campfires and plain torches only the other campfires. Off: any torch
+	#lights any campfire.
+	soulflameRule = true
+	#Tooltip on campfires that Unlit Campfire places unlit: "Requires a spark or flame to light"
+	#("soulflame" on soul campfires), plus a torch line while torchLights is on. Shown only while Unlit
+	#Campfire is loaded. Read on the client from its own copy of this file.
+	unlitTooltip = true
+	#Campfires cannot burn in the End (campfire.CampfireEnd): torch, flint and steel and fire charge
+	#clicks are refused with the extinguish sound and nothing used, and a campfire lit any other way
+	#(placed lit, dispenser, burning projectile, commands, other mods) goes out on its next tick.
+	#Soul campfires are exempt.
+	endUnlightable = true
 
 #One switch per optional Creative Delight compartment (Java, assets and data folded into this jar).
 #Each works only with its mod installed; off = as if that mod were absent: no blocks, no changes to it,

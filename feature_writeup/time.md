@@ -5,23 +5,35 @@ One master section, `[time]` in `config/creativecalendar-common.toml` (Creative 
 length of the seasons (Serene Seasons and SeasonHUD) and how fast wine ages (Backported Vinery). It also covers how
 all three show up in the GUI. Every length is given in **world days**: one sunrise to the next, as the player sees it.
 
-Test prefix: `TI-`. Related: [alcohol.md](alcohol.md) B4.5 (the vintage clock), [weather.md](weather.md) (season
+Test prefix: `TI-`. Related: [alcohol_part_b.md](alcohol_part_b.md) 4.5 (the vintage clock), [weather.md](weather.md) (season
 types, SeasonHUD mixins), [weather_by_biome.md](weather_by_biome.md) (rain per sub-season).
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=01cf7e279d29 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Planned 1, Pinned 1, Testing 3), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `gameplay/time #3` | Planned | S | Offline checks |
+| `pack/release #2` | Pinned | T | Server `[time] preset` |
+| `alcohol/pack #2` | Testing | S+ P T | Wine boosts beyond the cellar (T5) |
+| `gameplay/time #1` | Testing | S C P T | Time master |
+| `gameplay/time #6` | Testing | S+ P | Admin time commands |
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
 | Findings on today's three clocks (2) | VERIFIED 2026-10-18 from the decompiled jars and the config files on disk |
-| Master `[time]` section and the push into the other mods (3.1, 3.2) | BUILT 2026-10-18 in patcherMod 1.0.8, DEPLOYED with pack 1.0.8 (2026-10-19 10:20); the push and the sun migration ran in single player 2026-10-19 (`[time]` log lines for every mod and dimension), not tested in game; changes from the design in 3.8 |
+| Master `[time]` section and the push into the other mods (3.1, 3.2) | BUILT 2026-10-18 in Creative Common 1.0.8, DEPLOYED with pack 1.0.8 (2026-10-19 10:20); the push and the sun migration ran in single player 2026-10-19 (`[time]` log lines for every mod and dimension), not tested in game; changes from the design in 3.8 |
 | Seasons that follow the sun (3.3) | BUILT 2026-10-18, DEPLOYED with 1.0.8, not tested |
 | Pause while the server is empty (3.4) | BUILT 2026-10-18, DEPLOYED with 1.0.8, not tested |
 | Wine aging lengths and boosts (3.5) | Lengths BUILT and pushed from the master. Boosts beyond the cellar (T5): cold x2.0 / warm x0.75 from Brewin' keg temperature BUILT 2026-10-19 ([alcohol.md](alcohol.md) 10.13, cellar now x2.0; Brewin' `-03` in the local `mods/` since 2026-10-20), not deployed, not tested; deep cellar and storage type not built (TODO `alcohol/pack #2`) |
-| Wine months, sun clock, x2.5 dark, calendar (3.7) | BUILT 2026-10-18, DEPLOYED with 1.0.8, not tested: port side in the Vinery port `-02` ([alcohol.md](alcohol.md) B7), calendar tooltip and "7:30 pm" clock in patcherMod |
+| Wine months, sun clock, x2.5 dark, calendar (3.7) | BUILT 2026-10-18, DEPLOYED with 1.0.8, not tested: port side in the Vinery port `-02` ([alcohol_part_b.md](alcohol_part_b.md) 7), calendar tooltip and "7:30 pm" clock in Creative Common |
 | GUI integration (3.6) | BUILT 2026-10-18, DEPLOYED with 1.0.8, not tested: `[time]` in Create's Configs screen, SeasonHUD "Day x/24" + time of day, calendar tooltip and action bar, `/ccaltime` |
 | Offline checks (6) | not built: `tools/time_table.py`, the SUN-counter GameTest |
 | Presets (3.9) | BUILT 2026-10-18, DEPLOYED with 1.0.8, not tested: SINGLEPLAYER (default) / SERVER / CUSTOM |
-| Admin date commands, year fix (3.11) | BUILT 2026-10-30 in patcherMod, installed 2026-10-31 00:44; scratch server PASSED r1031 (2026-10-31, SQ-TD-01 to -03, -05, SQ-GF31-04 = TI-37 server half); SQ-TD-04 (wine clock, `/wine time` prints bare lang keys on a dedicated server) client check pending; `add` takes singular units only, TI-32 writes `days`; TI-32 to TI-37 in game pending (TODO `gameplay/time #6`) |
+| Admin date commands, year fix (3.11) | BUILT 2026-10-30 in Creative Common, installed 2026-10-31 00:44; scratch server PASSED r1031 (2026-10-31, SQ-TD-01 to -03, -05, SQ-GF31-04 = TI-37 server half); SQ-TD-04 (wine clock, `/wine time` prints bare lang keys on a dedicated server) client check pending; `add` takes singular units only, TI-32 writes `days`; TI-32 to TI-37 in game pending (TODO `gameplay/time #6`) |
 | Decisions | DECIDED: T1 (A), T2, T3 (SUN), T4 (on), T6, T7 (rejoin), T8, T9, T10, T12, T5 (2026-10-19: cold / warm, 3.5); T11 dropped |
 
 **Files to open first:** `config/creativecalendar-common.toml` `[time]`, `config/betterdays-common.toml`,
@@ -44,12 +56,12 @@ Three mods each keep their own clock, and each is configured separately:
 | Better Days 3.3.4.3 | the sun: overworld `dayTime`, at its own speed by day and by night | `config/betterdays-common.toml` (WhiteNoise config, not Forge) | per instance |
 | Serene Seasons 8.1.0.24 | its own counter, `seasonCycleTicks`, saved per dimension | `<world>/serverconfig/sereneseasons-server.toml` | per world |
 | SeasonHUD 2.0.4 | nothing; it reads Serene Seasons, but keeps its own copy of the lengths | `<world>/serverconfig/seasonhud-server.toml` | per world |
-| Backported Vinery 1.5.5-ce | the vintage clock: real playtime (alcohol.md B4.5) | `config/vinery-common.toml` | per instance |
+| Backported Vinery 1.5.5-ce | the vintage clock: real playtime (alcohol_part_b.md 4.5) | `config/vinery-common.toml` | per instance |
 
 Today nothing ties these together. A "day" means something different in each one (section 2), and the per-world
 files mean every new single-player world starts on Serene Seasons' defaults.
 
-The plan: one `[time]` section is the only place lengths are set. patcherMod derives every other mod's value from it
+The plan: one `[time]` section is the only place lengths are set. Creative Common derives every other mod's value from it
 and pushes it in at startup, so the four files above stop being edited by hand.
 
 ## 2. Reference: what the three clocks do today
@@ -127,7 +139,7 @@ From `club/iananderson/seasonhud/forge/platform/ForgeSeasonHelper.java`:
 
 ### 2.4 Vinery port (the vintage clock)
 
-From `development/backportedVinery/.../core/wine/VintageClock.java` and `WineYears.java` (alcohol.md B4.5):
+From `development/backportedVinery/.../core/wine/VintageClock.java` and `WineYears.java` (alcohol_part_b.md 4.5):
 
 - `agingTicks` goes up by 1 per tick while a player is online (`clockMode = PLAYTIME`). Sleeping, `/time` and Better
   Days don't touch it.
@@ -224,20 +236,20 @@ which are ignored. The startup log says so, with both sets of values. `dayStart`
 restart, because `TimeService` caches them.
 
 **Serene Seasons and SeasonHUD:** both are Forge SERVER configs, loaded per world just before `ServerAboutToStartEvent`.
-In that event patcherMod calls `.set()` on each value. That saves the world's file, and Forge sends the saved file to
+In that event Creative Common calls `.set()` on each value. That saves the world's file, and Forge sends the saved file to
 every client at login, so the HUD sees the same numbers. The fields are public statics (`sereneseasons.config.ServerConfig`,
-`club.iananderson.seasonhud.config.SeasonHudServer`), reached by reflection, so patcherMod gets no compile dependency.
+`club.iananderson.seasonhud.config.SeasonHudServer`), reached by reflection, so Creative Common gets no compile dependency.
 Old worlds get the master values on their next start, and new worlds get them on their first.
 
 **Vinery port (since 2026-10-27, [pack_hygiene.md](pack_hygiene.md) finding 39):** nothing is pushed. Creative Calendar has
 a small public class `time/WineTime` (`active()`, `sunClock()`, `worldDayMinutes()`, `daysPerMonth()`,
 `monthsPerLevel()`, `maxLevel()`, `cellar` / `cold` / `warmMultiplier()`), and the port's `forge/PackTime` calls it
 directly (`compileOnly project(':creativeCalendar')`; Creative Brewing requires Calendar since 2026-11-01, before that a
-soft dependency on patcherMod). The port's `VineryConfig` getters
+soft dependency on Creative Common). The port's `VineryConfig` getters
 (`clockMode()`, `dayUnit()`, `daysPerYear()` and on) return the master's values while `[time] enabled`, else the port's
 own keys. So `vinery-common.toml` is never written by the pack, and its matching `[wine]` / `[aging]` keys are only
 used with the master off (their comments say so). The port's `VintageClockPacket` still carries
-the values to clients. Until 2026-10-27 patcherMod set the `VineryConfig` values by reflection (`TimePush.pushVinery`).
+the values to clients. Until 2026-10-27 Creative Common set the `VineryConfig` values by reflection (`TimePush.pushVinery`).
 
 **Live edits:** a change through Create's Configs screen fires CEConfig's reload, which pushes again. Better Days
 speeds and every Vinery value apply at once (the port reads them live). Serene Seasons / SeasonHUD lengths apply at once on the server, but a
@@ -300,7 +312,7 @@ world days, and a year is `daysPerYear` sun days long however the day speeds cha
 - `PLAYTIME` (recommended, B4.5): ages while a player is online. Sleeping doesn't age wine. A year of 16 "days" is 16
   world days of play, about 15 days of sun for a player who sleeps every night.
 - `SUN` (the port's `WORLD_TIME`): ages with `dayTime` like the seasons. Sleeping and `/time` age wine. This is the
-  1.3.10 behaviour, and the reason B4.5 moved away from it.
+  1.3.10 behavior, and the reason B4.5 moved away from it.
 
 **Boosts:** the boost is fixed when the bottle goes into storage (`storageRate`), so a boost has to depend only on the
 position, not on something that changes while the bottle sits there.
@@ -337,9 +349,9 @@ Deep cellar and storage type stay optional (T5).
 | **`/ccaltime`** (new, op 0) | none | one chat table: world day (day / night minutes, speeds, current time of day), season (sub-season, day x/y, real time to the next sub-season and to the next year, clock mode), wine (days per year, real time per year and per level, cellar and other boosts, clock mode), and which values the master pushed and which file each went to |
 | **`/ccaltime set day|season|wine ...`** (op 2) | none | shortcut that edits the `[time]` values and pushes them, for testing |
 
-### 3.7 Wine months and the calendar (alcohol.md B7.8)
+### 3.7 Wine months and the calendar (alcohol_part_b.md 7.8)
 
-Your Vinery lists of 2026-10-18 ([alcohol.md](alcohol.md) B7) set the time scale:
+Your Vinery lists of 2026-10-18 ([alcohol_part_b.md](alcohol_part_b.md) 7) set the time scale:
 
 | What | Value | Where |
 |---|---|---|
@@ -403,7 +415,7 @@ No conversions between versions: the ports are in development, so nothing below 
 
 | Where | Keys / place | How |
 |---|---|---|
-| Port's own lang (`vinery_backport`) | `tooltip.vinery_backport.age`, `command.vinery_backport.wine.time.units`, `jei.vinery_backport.wine_aging.year` / `.level`, `wthit.vinery_backport.wine` | edit the text |
+| Port's own lang (`vinerybackport`) | `tooltip.vinerybackport.age`, `command.vinerybackport.wine.time.units`, `jei.vinerybackport.wine_aging.year` / `.level`, `wthit.vinerybackport.wine` | edit the text |
 | Upstream lang (in the 1.5.5 jar, can't be edited) | `hud.vinery.wine.age` ("Aged %s Years"), `command.vinery.wine.info.age`, `command.vinery.wine.time`, `vinery.configuration.daysPerYear` / `yearsPerEffectLevel` / `durationPerYear`, `advancement.vinery.vintage_perfection.desc` ("aged ... for 15 years") | same keys in the port's own `assets/vinery/lang/en_us.json`, our own wording, which layers above the donor jar (B4.8, check with VB-43) |
 | Config | `[wine] daysPerYear`, `yearsPerEffectLevel`, `durationPerYear` | renamed as above; the master supplies `daysPerMonth` and `monthsPerEffectLevel` (the port reads `time.WineTime`) |
 | `/wine clock add <n> years` | command argument | `months` (keep `days`) |
@@ -418,7 +430,7 @@ No conversions between versions: the ports are in development, so nothing below 
 - The 45 real minutes of daylight cover 6:00 am to 8:42 pm, and the 15 min night covers the rest.
 - 12-hour format, lower-case am / pm, to the minute. One clock minute passes about every 3 real seconds by day and
   every 1.5 s at night.
-- One formatter in patcherMod, used by:
+- One formatter in Creative Common, used by:
   - the SeasonHUD line (T6): "Mid Spring (Day 3/24) 7:30 pm"
   - the calendar tooltip (below)
   - `/ccaltime`
@@ -431,10 +443,10 @@ No conversions between versions: the ports are in development, so nothing below 
   - No replacement item; nothing converts.
   - `legacyYearLengthDays` was then only used for reading 1.3.10 wine `Year` NBT; that conversion and the key were
     removed 2026-10-27 (pack_hygiene.md finding 10), so a 1.3.10 wine's `Year` is ignored and it ages as a fresh wine.
-- **The Serene Seasons calendar takes over its tooltip** (patcherMod, `ItemTooltipEvent` on `sereneseasons:calendar`):
+- **The Serene Seasons calendar takes over its tooltip** (Creative Common, `ItemTooltipEvent` on `sereneseasons:calendar`):
   - Line 1: season and day: "Mid Spring, day 3 of 8".
   - Line 2: year and time: "Year 2, 7:30 pm".
-  - Line 3 (grey): "Next: Late Spring in 5 days (about 5 h)".
+  - Line 3 (gray): "Next: Late Spring in 5 days (about 5 h)".
   - The same two lines show in the action bar while the calendar is held, as the Vinery calendar did.
   - The date comes from Serene Seasons' state (`SeasonHelper.getSeasonState`): sub-season, day within it, and
     year = cycle ticks / year length + 1. Arid, frozen and permanent-season biomes use the names from
@@ -443,7 +455,7 @@ No conversions between versions: the ports are in development, so nothing below 
 
 ### 3.8 Build status (2026-10-18, not tested in game)
 
-patcherMod **1.0.8** (bumped: 1.0.7 shipped in the pack's 1.0.7, so a rebuild under that name wouldn't reach clients)
+Creative Common **1.0.8** (bumped: 1.0.7 shipped in the pack's 1.0.7, so a rebuild under that name wouldn't reach clients)
 is in `mods/` and `server_mods/`. `creativeengineering-common.toml` gets `[time]` with the defaults on the next start.
 
 | Part | Where | Changes from the design |
@@ -451,10 +463,10 @@ is in `mods/` and `server_mods/`. `creativeengineering-common.toml` gets `[time]
 | `[time]` | `CEConfig.Time` | As 3.1, plus `hudTimeOfDay` (T6 as a switch). `startingSubSeason` 0 = random, as Serene Seasons |
 | Better Days | `BetterDaysConfigMixin` (`@Pseudo`, the four getters), log line at server start | none |
 | Push | `time/TimePush`: `ServerAboutToStartEvent` + every save of the toml (`ModConfigEvent.Reloading`), `/ccaltime push` | Serene Seasons and SeasonHUD are compiled against (both jars are in `libs/`); the Vinery port is not pushed to since 2026-10-27 (it reads `time/WineTime`). Each change is logged old -> new |
-| SUN seasons | `time/SeasonClock`, `SereneSeasonsClockMixin` (server), `SereneSeasonsClientClockMixin` (client mixin since 2026-10-19: as one common mixin its `Minecraft` reference crashed dedicated servers), `SereneSeasonsTimeSkipMixin` | Serene Seasons' +1 per tick **and** its time-skip handler stand down, and patcherMod counts every forward dayTime step itself (the design changed the skip threshold to 0, which needs the same cancel anyway). It syncs every second and at once after a jump. **Client:** between syncs Serene Seasons' client counter also ran +1 per tick, so by day it ran ahead about 3.7 times and snapped back each second, with a full chunk re-render whenever that crossed a sub-season. In SUN mode it follows the client's own dayTime |
+| SUN seasons | `time/SeasonClock`, `SereneSeasonsClockMixin` (server), `SereneSeasonsClientClockMixin` (client mixin since 2026-10-19: as one common mixin its `Minecraft` reference crashed dedicated servers), `SereneSeasonsTimeSkipMixin` | Serene Seasons' +1 per tick **and** its time-skip handler stand down, and Creative Common counts every forward dayTime step itself (the design changed the skip threshold to 0, which needs the same cancel anyway). It syncs every second and at once after a jump. **Client:** between syncs Serene Seasons' client counter also ran +1 per tick, so by day it ran ahead about 3.7 times and snapped back each second, with a full chunk re-render whenever that crossed a sub-season. In SUN mode it follows the client's own dayTime |
 | Sunrise offset | `SeasonClock.migrate` | the counter is lined up with `dayStart` once per level, so the day changes at 6:00 am |
 | Migration | `SeasonClock.Marker` (`data/creativeengineering_season_clock.dat` per level) | keeps sub-season and day number, read with Serene Seasons' lengths from **before** this start's push. Switching back to TICKS clears the marker, so a later switch migrates again |
-| Pause | `BetterDaysTimePauseMixin` (whole tick) + `ServerLevelTimePauseMixin` | Vanilla's `tickTime` isn't cancelled, only its `setDayTime`: cancelling it would also stop game time, and scheduled block ticks run on game time |
+| Pause | `BetterDaysTimePauseMixin` (whole tick) + `ServerLevelTimePauseMixin` | Vanilla's `tickTime` isn't canceled, only its `setDayTime`: canceling it would also stop game time, and scheduled block ticks run on game time |
 | Time of day | `TimeSettings.clock` | as 3.7 (T12) |
 | SeasonHUD | `SeasonHudCurrentSeasonMixin` appends the time; `config/seasonhud-client.toml` `enable_show_day = "SHOW_WITH_TOTAL_DAYS"` (backed up in `configs_edited/root_config/`) | not shown in dimensions with a fixed time (Nether, End) |
 | Calendar | `time/TimeClient`, `time/CalendarDate` | Serene Seasons' own two lines stay (sub-season, "Day x/8"); added: "Year N, 7:30 pm", "Next: Late Spring in 5 days (about 5 h)", and "Here: Arid, no seasons" style lines for the season types. The action bar shows the same while it is held. **Year:** Serene Seasons wraps its counter every year and keeps no year count, so the year is the world's sunrises since dayTime 0, less the day of the year. After a `/season set` it can read one off until the next new year. It shows only on the SUN clock |
@@ -641,7 +653,7 @@ TI-27 cover what the build added (3.8).
   biomes count through the 96-day year, 12 x 8 (SeasonHudHelperMixin)
 - [ ] **TI-09 Pause when empty:** dedicated server, note `/time query daytime`, `/season`, `/wine time`, everyone leaves
   for 5 min -> all three unchanged on rejoin
-- [ ] ~~**TI-10 Wine lengths unchanged**~~ retired 2026-10-18: lengths change on purpose (3.7), no conversions
+- [ ] ~~**TI-10 Wine lengths unchanged:**~~ retired 2026-10-18: lengths change on purpose (3.7), no conversions
 - [ ] **TI-11 Wine in world days:** `/wine clock add 1 days` -> the tooltip age goes up by one day; the JEI Wine Aging
   page shows 8 h per month
 - [ ] **TI-12 Cellar boost:** wine in a rack with no sky light -> WTHIT and tooltip show x2.0 (x2.5 until 2026-10-19, 3.5), `/wine info` shows the
@@ -656,7 +668,7 @@ TI-27 cover what the build added (3.8).
 - [ ] **TI-18 Month = sub-season (3.7):** `/wine clock add 8 days` -> the wine is 1 month older and the calendar is one sub-season on; the JEI Wine Aging page shows 8 h per month
 - [ ] **TI-19 Level every 3 months (3.7):** a fresh wine, `/wine clock add 24 days` -> level 1; the tooltip says months, not years
 - [ ] **TI-20 Dark x2.0 (3.7, x2.5 until 2026-10-19):** two fresh wines, one in a rack with no sky light, one under sky; after the same time the dark one is 2.0 times older; WTHIT shows x2.0
-- [ ] ~~**TI-21 Switch keeps ages**~~ retired 2026-10-18: no conversions
+- [ ] ~~**TI-21 Switch keeps ages:**~~ retired 2026-10-18: no conversions
 - [ ] **TI-22 Calendar (3.7):** no Vinery calendar in JEI or `/give`; hover and hold the Serene Seasons calendar -> season, day x of 8, year and time of day, matching SeasonHUD and `/ccaltime`; next sub-season line counts down
 - [ ] **TI-23 Clock format (3.7):** `/time set 22300` -> 6:00 am; `/time set 13000` -> 8:42 pm; `/time set 11800` -> 7:30 pm; the same on SeasonHUD, the calendar and `/ccaltime`
 - [ ] **TI-24 Day split (3.7):** time one sunrise to sunset and sunset to sunrise -> about 45 and 15 real minutes
@@ -682,7 +694,7 @@ TI-27 cover what the build added (3.8).
   MINUTES mode is wrong with the pack's sunrise / sunset; nothing pauses the sun on an empty server. Designed the
   `[time]` master, the push, SUN seasons, pause-when-empty, wine boost options and GUI integration. Decisions T1 to T7
   open. Nothing built.
-- 2026-10-18: added 3.7 from your Vinery list (alcohol.md B7): a wine month is one sub-season, wine ages on the sun
+- 2026-10-18: added 3.7 from your Vinery list (alcohol_part_b.md 7): a wine month is one sub-season, wine ages on the sun
   clock (sleeping counts; replaces B4.5 and 3.5's PLAYTIME), +1 level every 2 months, x2.5 in the dark, "year"
   -> "month" in every wine text, and the Vinery calendar showing the Serene Seasons date. 3.1, 3.2 and 3.5 updated;
   T8 to T11 added (T9 decided by your list); TI-17 to TI-22 added.
@@ -692,17 +704,17 @@ TI-27 cover what the build added (3.8).
   port's WORLD_TIME clock needs a DAYTIME day unit. T2, T6, T8, T10 decided; T12 added; TI-10 and TI-21 retired;
   TI-23, TI-24 added.
 - 2026-10-18: T12 decided (you): the clock reads sunrise as 6:00 am, so sunset reads 8:42 pm (3.7, TI-23).
-- 2026-10-18: built in patcherMod 1.0.8 (3.8): the `[time]` master, the push, SUN seasons with the sunrise offset
+- 2026-10-18: built in Creative Common 1.0.8 (3.8): the `[time]` master, the push, SUN seasons with the sunrise offset
   and migration, pause when empty, SeasonHUD totals and time of day, the calendar tooltip and action bar, `/ccaltime`.
   T1, T3, T4 and T7 built with the recommendation. Found while building:
   - Serene Seasons' client counter would run ahead between syncs, so in SUN mode it follows the client's dayTime.
-  - Cancelling `tickTime` would also stop game time, so only its dayTime step is skipped.
+  - Canceling `tickTime` would also stop game time, so only its dayTime step is skipped.
   - Serene Seasons keeps no year count, so the year comes from the world's day count.
   TI-25 to TI-27 added. Not built: `tools/time_table.py`, the GameTest, T5 boosts.
 - 2026-10-18 late: presets built (3.9): SINGLEPLAYER (default, 1 month per wine level) / SERVER (3) / CUSTOM, the
   label derived from the values. T1, T3, T4 and T7 decided as recommended. Found: the deploy ships one `config/` to
   both sides, so a SERVER preset doesn't survive a payload (open). TI-28, TI-29 added.
-- 2026-10-18: port side of 3.7 built in the Vinery port (alcohol.md B7): `[wine] daysPerMonth` 8,
+- 2026-10-18: port side of 3.7 built in the Vinery port (alcohol_part_b.md 7): `[wine] daysPerMonth` 8,
   `monthsPerEffectLevel` 3, `durationPerMonth`, `cellarAgingMultiplier` 2.5; `[aging] clockMode` WORLD_TIME with the new
   `dayUnit` DAYTIME (24000 units a day); real-time text uses the measured day-time pace; "month" in every wine text;
   the Vinery calendar removed. The master, the push, the Serene Seasons calendar tooltip and the clock format are
@@ -715,9 +727,9 @@ TI-27 cover what the build added (3.8).
 - 2026-10-19: DEPLOYED with pack 1.0.8 (10:20, server + clients). The server preset is still open (TODO `pack/release #2`); TI-01 to TI-29 pending.
 - 2026-10-23: 3.10 built: Xaero minimap time line on the pack clock (`XaeroTimeInfoMixin`, `TimeSettings.clock24` / `dayNumber`). Bed clock freeze (TODO time #4) investigated offline, no cause found; TI-30, TI-31 added.
 - 2026-10-27: the Vinery port owns its config (pack_hygiene.md finding 39). `TimePush.pushVinery` (reflection into
-  `VineryConfig`) is gone; the port reads the master through patcherMod's public `time/WineTime` (3.2). Same values
+  `VineryConfig`) is gone; the port reads the master through Creative Common's public `time/WineTime` (3.2). Same values
   and behaviour. The 1.3.10 wine `Year` conversion and `legacyYearLengthDays` were removed (finding 10).
-- 2026-10-30: 3.11 built in patcherMod (`time/TimeDate`): `/ccaltime date` reset / set / next / previous / restart / add,
+- 2026-10-30: 3.11 built in Creative Common (`time/TimeDate`): `/ccaltime date` reset / set / next / previous / restart / add,
   moving the sun, Serene Seasons in every level and the vintage clock together. The year now counts from the first
   sunrise and rounds up (`CalendarDate.year`), fixing a fresh world's two-year year 1. Compiles; TI-32 to TI-37 not run.
 - 2026-11-01: moved to Creative Calendar ([creative_calendar.md](creative_calendar.md)): the `time/` package, `[time]`
@@ -727,3 +739,5 @@ TI-27 cover what the build added (3.8).
   `gameplay/time #7`): a `/ccaltime date` jump was counted twice on the client and stuck with `doDaylightCycle false`
   (3.11). Compiles (`:creativeCalendar:compileJava`); SQ-PST row queued. `gameplay/time #4` (bed clock) rechecked: still
   no in-game evidence (TI-31 / CQ-NEW-01 not run yet), no change.
+
+Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-TD-04 PASS (+8.0 days then -8.0 days, wine clock follows, no WARN).

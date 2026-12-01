@@ -60,7 +60,7 @@ import java.util.function.Predicate;
 /**
  * Meta structures: one structure made of other structures and placed features. An optional anchor (a village)
  * spawns at the start chunk exactly as it would on its own; each part then places 'count' copies of a structure
- * or feature at 'distance' blocks from the anchor's centre (towers around the village, driftwood on the sea).
+ * or feature at 'distance' blocks from the anchor's center (towers around the village, driftwood on the sea).
  *
  * WHY ONE START: every chunk only looks 8 chunks around itself for structure starts that reach into it, so a
  * start's pieces must stay within 8 chunks of its start chunk. Satellites in starts of their own would need
@@ -79,21 +79,21 @@ import java.util.function.Predicate;
  * its rate and every group its slot count; the meta only adds parts around anchors that spawn anyway. Without a
  * slot behind it (/place structure), the anchor is drawn by its weight in the meta's set, as a group pick would.
  *
- * CHOICES: a part's structures come from a structure tag (creativeworldgen:meta/*, generated from
- * structure_tags.json) or ids, picked uniformly; each must pass its own biome list AND the meta's own valid-
- * biome predicate (which carries patcherMod's biome rules) at its start. Collisions are checked in x/z between
- * piece boxes grown by the part's margin ('overlap' parts skip it: an AE2 meteorite carves its crater through
- * whatever its part lands on, since a start places its pieces in order). Tries go from the near end of the distance range outwards, so
- * satellites sit just outside the anchor. A part short of its minimum count keeps what fitted (CWGConfig
- * [worldgen.meta_structures] keepShortParts, since 2026-10-30); the meta fails only when no satellite fitted at all
- * (without the switch: whenever a part is short), and the group's weighted pick falls through to its next member,
- * as for a wrong biome. A meta without an anchor whose first part sits on the start (distance [0, 0], chance 1) has
- * that part as its core ({@link #core}): a short core always fails the meta, and the core counts as the anchor, not
- * as a satellite (TODO structures/metas #11: a struck pyramid with no pyramid). Earth fill drops a satellite over its limits and prunes village parts the same way.
+ * CHOICES: a part's structures come from a structure tag (creativeworldgen:meta/*, generated from structure_tags.json)
+ * or ids, picked uniformly; each must pass its own biome list AND the meta's own valid-biome predicate (which carries
+ * Creative Common's biome rules) at its start. Collisions are checked in x/z between piece boxes grown by the part's margin
+ * ('overlap' parts skip it: an AE2 meteorite carves its crater through whatever its part lands on, since a start places
+ * its pieces in order). Tries go from the near end of the distance range outwards, so satellites sit just outside the
+ * anchor. A part short of its minimum count keeps what fitted (CWGConfig [worldgen.meta_structures] keepShortParts);
+ * the meta fails only when no satellite fitted at all (without the switch: whenever a part is short), and the group's
+ * weighted pick falls through to its next member, as for a wrong biome. A meta without an anchor whose first part sits
+ * on the start (distance [0, 0], chance 1) has that part as its core ({@link #core}): a short core always fails the
+ * meta, and the core counts as the anchor, not as a satellite (TODO structures/metas #11: a struck pyramid with no
+ * pyramid). Earth fill drops a satellite over its limits and prunes village parts the same way.
  *
- * COASTS AND RIVERS (CWGConfig [worldgen.meta_structures] avoidCoasts, on by default since 2026-10-30): no part may start in, or
- * reach with its box (centre and corners) into, a biome of creativeworldgen:coast_river. A satellite there is
- * tried elsewhere, an anchor there fails the meta (the slot is then the plain anchor). Metas in the structure tag
+ * COASTS AND RIVERS (CWGConfig [worldgen.meta_structures] avoidCoasts, on by default): no part may start in, or reach
+ * with its box (center and corners) into, a biome of creativeworldgen:coast_river. A satellite there is tried
+ * elsewhere, an anchor there fails the meta (the slot is then the plain anchor). Metas in the structure tag
  * creativeworldgen:meta/coast_ok (fleets, flotillas, wrecks, sunken ruins) and feature parts are not checked.
  *
  * The json lives in kubejs/generation_scripts/worldgen/meta_structures.json; structure_overrides.js adds it to
@@ -181,16 +181,19 @@ public final class MetaStructure extends Structure {
 
 	/**
 	 * One part: 'structures' or 'features' (placed features), placed 'count' times at 'distance' blocks from the
-	 * centre, with 'chance' of being tried at all (a part skipped by chance never fails the meta). 'overlap' lets its
+	 * center, with 'chance' of being tried at all (a part skipped by chance never fails the meta). 'overlap' lets its
 	 * copies stand on the pieces placed before (a meteorite striking the anchor): no margin check against them.
 	 * 'cluster' (structures, blocks, 0 = off) groups the copies: the first lands in the distance ring, every later
 	 * copy within 'cluster' blocks of the first (at least 'spacing' from it), not around the anchor.
 	 * 'punch' (overlap structure parts): an AE2 meteorite in the part strikes through what it lands on instead of
 	 * carving a crater: its crater type becomes NONE (the ocean meteorite: the sphere replaces the blocks it overlaps)
 	 * and a {@link MetaPunchPiece} column clears a shaft from the sphere up through the structures placed before.
+	 * 'dry' (structure parts): a copy stands only where the earth fill can carry it, at its box's center and corners
+	 * no water deeper than {@link #DRY_WATER} and no drop over {@link #DRY_GAP} from its base to the ground (the
+	 * SQ-SPF-70 limits; plan_scratch_fixes_r1126q.md B4). Off for water and sky parts (rafts, wrecks, clouds).
 	 */
 	record Part(Optional<List<String>> structures, Optional<List<String>> features, Range count, float chance, Range distance,
-			int spacing, int margin, int tries, int waterDepth, int radius, boolean overlap, int cluster, boolean punch) {
+			int spacing, int margin, int tries, int waterDepth, int radius, boolean overlap, int cluster, boolean punch, boolean dry) {
 		static final Codec<Part> CODEC = RecordCodecBuilder.<Part>create(i -> i.group(
 				strict(ENTRIES, "structures").forGetter(Part::structures),
 				strict(ENTRIES, "features").forGetter(Part::features),
@@ -204,7 +207,8 @@ public final class MetaStructure extends Structure {
 				strict(Codec.intRange(0, 16), "radius", 6).forGetter(Part::radius),
 				strict(Codec.BOOL, "overlap", false).forGetter(Part::overlap),
 				strict(Codec.intRange(0, REACH * 16), "cluster", 0).forGetter(Part::cluster),
-				strict(Codec.BOOL, "punch", false).forGetter(Part::punch)
+				strict(Codec.BOOL, "punch", false).forGetter(Part::punch),
+				strict(Codec.BOOL, "dry", false).forGetter(Part::dry)
 		).apply(i, Part::new)).flatXmap(Part::validate, DataResult::success);
 
 		DataResult<Part> validate() {
@@ -212,6 +216,7 @@ public final class MetaStructure extends Structure {
 			if (distance.max > REACH * 16) return DataResult.error("distance " + distance.max + " is past the reach of a structure start (" + REACH * 16 + ")");
 			if (cluster > 0 && features.isPresent()) return DataResult.error("\"cluster\" is for structure parts");
 			if (punch && (features.isPresent() || !overlap)) return DataResult.error("\"punch\" is for structure parts with \"overlap\"");
+			if (dry && features.isPresent()) return DataResult.error("\"dry\" is for structure parts");
 			return DataResult.success(this);
 		}
 
@@ -389,6 +394,7 @@ public final class MetaStructure extends Structure {
 				if (p == null) continue;
 				int[] c = {(p.box().minX() + p.box().maxX()) / 2, (p.box().minZ() + p.box().maxZ()) / 2};
 				if (!layout.inReach(p) || (!part.overlap() && layout.collides(p, part.margin())) || tooClose(centres, c[0], c[1], part.spacing())) continue;
+				if (part.dry() && !dryGround(p, ctx)) continue;
 				if (part.punch()) p = punch(p, layout, ctx, log);
 				layout.add(p);
 				centres.add(c);
@@ -398,6 +404,23 @@ public final class MetaStructure extends Structure {
 			}
 		}
 		return placed;
+	}
+
+	/** Dry part limits: water depth and the drop from a part's base to the ground, as the earth fill carries them. */
+	static final int DRY_WATER = 2, DRY_GAP = 6;
+
+	/** The part's box center and four corners: no water deeper than DRY_WATER, no drop from its base over DRY_GAP. */
+	private static boolean dryGround(Placed p, GenerationContext ctx) {
+		ChunkGenerator gen = ctx.chunkGenerator();
+		int base = p.box().minY();
+		int[][] at = {{(p.box().minX() + p.box().maxX()) / 2, (p.box().minZ() + p.box().maxZ()) / 2},
+				{p.box().minX(), p.box().minZ()}, {p.box().minX(), p.box().maxZ()}, {p.box().maxX(), p.box().minZ()}, {p.box().maxX(), p.box().maxZ()}};
+		for (int[] xz : at) {
+			int surface = gen.getBaseHeight(xz[0], xz[1], Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState());
+			int floor = gen.getBaseHeight(xz[0], xz[1], Heightmap.Types.OCEAN_FLOOR_WG, ctx.heightAccessor(), ctx.randomState());
+			if (surface - floor > DRY_WATER || base - floor > DRY_GAP) return false;
+		}
+		return true;
 	}
 
 	/** Feature spots: a random point in the distance ring, clear of every placed structure, over deep enough water. */
@@ -433,7 +456,7 @@ public final class MetaStructure extends Structure {
 	/**
 	 * The structure's own start at that chunk, or null when it can't: its own refusal, or a biome its list, its
 	 * biome rules (the water rule) or the meta's rejects. So a part only stands where it could stand alone. With
-	 * {@code avoid} (avoidCoasts), also null when its start or its box's centre or a corner is in an avoided biome.
+	 * {@code avoid} (avoidCoasts), also null when its start or its box's center or a corner is in an avoided biome.
 	 */
 	private static Placed generate(Structure s, GenerationContext ctx, ChunkPos at, Predicate<Holder<Biome>> avoid) {
 		Predicate<Holder<Biome>> biomes = StructureBiomeRules.filter(s, b -> ctx.validBiome().test(b) && s.biomes().contains(b) && (avoid == null || !avoid.test(b)));
@@ -465,7 +488,7 @@ public final class MetaStructure extends Structure {
 	 * A 'punch' part: every AE2 meteorite piece in it is rebuilt with crater type NONE (no crater, no fallout, no
 	 * crater lake; the sphere replaces whatever it overlaps), followed by a column of air from the sphere's top up to
 	 * the highest box of the pieces placed before that the column crosses. Rebuilt through the piece's own save tag
-	 * (keys of AE2 12.9: c centre, r radius, t crater type ordinal, p pure crater, l lake), so no AE2 class is linked.
+	 * (keys of AE2 12.9: c center, r radius, t crater type ordinal, p pure crater, l lake), so no AE2 class is linked.
 	 */
 	static Placed punch(Placed p, Layout layout, GenerationContext ctx, List<String> log) {
 		List<StructurePiece> out = new ArrayList<>(p.pieces().size() + 1);
@@ -495,7 +518,7 @@ public final class MetaStructure extends Structure {
 		return changed ? new Placed(p.structure(), p.position(), out, StructurePiece.createBoundingBox(out.stream())) : p;
 	}
 
-	/** Whether the box's centre or one of its corners, at height y, is in a biome the predicate matches. */
+	/** Whether the box's center or one of its corners, at height y, is in a biome the predicate matches. */
 	private static boolean reaches(BoundingBox box, int y, GenerationContext ctx, Predicate<Holder<Biome>> biomes) {
 		int[] xs = {box.minX(), box.maxX(), (box.minX() + box.maxX()) / 2}, zs = {box.minZ(), box.maxZ(), (box.minZ() + box.maxZ()) / 2};
 		for (int i = 0; i < 5; i++) {
@@ -885,7 +908,7 @@ public final class MetaStructure extends Structure {
 			for (net.minecraft.nbt.Tag t : tag.getList("parts", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
 				net.minecraft.nbt.CompoundTag c = (net.minecraft.nbt.CompoundTag) t;
 				ResourceLocation id = ResourceLocation.tryParse(c.getString("structure"));
-				ResourceLocation moved = LegacyIds.moved(c.getString("structure"), reg);   // saved before the 2026-11-10 move
+				ResourceLocation moved = LegacyIds.moved(c.getString("structure"), reg);   // an id saved under an old namespace
 				if (moved != null) id = moved;
 				Structure s = id == null ? null : reg.get(id);
 				es.add(new Entry(s, c.getInt("from"), c.getInt("to")));

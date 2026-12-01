@@ -3,6 +3,16 @@
 Generated 2026-10-03 from `loot_index.json`, `tools/.cache/template_loot.json` (container templates) and the loot-table graph. An **island** is a container table that only one or two structures use: it is not a sub-table of another table, is not borrowed by another mod, and is not a code-injection pool. "Templates" is the number of distinct structure templates whose chests name the table (a village house is one template, so a table with 1 to 2 templates is a single house or room kind).
 
 
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=8908a931904d -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Planned 1), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `loot/tables #2` | Planned | S | Fold island tables |
+<!-- generated:status_index end open_work -->
+
 ## A1. Placed by 1 to 2 templates
 
 97 tables, 16 mods.

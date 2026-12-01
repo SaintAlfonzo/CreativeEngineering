@@ -12,9 +12,9 @@ server". Plan and reference: [structure_tuning.md](../../structure_tuning.md) 7.
 
 | Issue | Fix | Files |
 |---|---|---|
-| Camps and ruins on shallow lakes pass earth fill ("0 over water": the beard fills water up to 6 deep, so the lake becomes an island under them) | Footprint water share: each earth piece's box, at the layer the start was set onto the surface with, read for water (filled by earth or the beard, or left standing) and dry ground (replaced or left alone). Cancel when water > ground x (1 + `maxWaterSurplus`), default 0.5. Seabed, air and spots under more than `baseLayers` blocks of terrain count as neither. Not for `water_fill/structures` | patcherMod `worldgen/EarthFill`, `CEConfig`, `WorldgenConfig` |
-| Campsite Structures' camps on a 4-block dirt plinth | The beard levels the ground to a piece's bottom layer; the camps' start height sinks a 4-layer dirt dome into the ground, so the beard dug the surface down around it. New structure tag `terrain_adaptation/sunk_start`: the beard is raised by the start's sink. The 6 camps tagged; start height -5 -> -4 (grass layer flush, the old features' -5 left a 1-block dip) | patcherMod `worldgen/TerrainAdaptation`, `kubejs/server_scripts/worldgen/terrain_adaptation.js`, `kubejs/data/campsite_structures/worldgen/structure/*.json` |
-| Metas on coasts and rivers | `[worldgen.meta_structures] avoidCoasts` (on by default since 2026-10-30): no part starts in or reaches into `creativeengineering:coast_river`; the 6 water metas in `meta/coast_ok` exempt | patcherMod `worldgen/MetaStructure`, `CEConfig`, `WorldgenConfig`; `biome_fits.json` (biome_tags `coast_river`), `structure_tags.json` (`meta/coast_ok`) |
+| Camps and ruins on shallow lakes pass earth fill ("0 over water": the beard fills water up to 6 deep, so the lake becomes an island under them) | Footprint water share: each earth piece's box, at the layer the start was set onto the surface with, read for water (filled by earth or the beard, or left standing) and dry ground (replaced or left alone). Cancel when water > ground x (1 + `maxWaterSurplus`), default 0.5. Seabed, air and spots under more than `baseLayers` blocks of terrain count as neither. Not for `water_fill/structures` | Creative Common `worldgen/EarthFill`, `CEConfig`, `WorldgenConfig` |
+| Campsite Structures' camps on a 4-block dirt plinth | The beard levels the ground to a piece's bottom layer; the camps' start height sinks a 4-layer dirt dome into the ground, so the beard dug the surface down around it. New structure tag `terrain_adaptation/sunk_start`: the beard is raised by the start's sink. The 6 camps tagged; start height -5 -> -4 (grass layer flush, the old features' -5 left a 1-block dip) | Creative Common `worldgen/TerrainAdaptation`, `kubejs/server_scripts/worldgen/terrain_adaptation.js`, `kubejs/data/campsite_structures/worldgen/structure/*.json` |
+| Metas on coasts and rivers | `[worldgen.meta_structures] avoidCoasts` (on by default since 2026-10-30): no part starts in or reaches into `creativeengineering:coast_river`; the 6 water metas in `meta/coast_ok` exempt | Creative Common `worldgen/MetaStructure`, `CEConfig`, `WorldgenConfig`; `biome_fits.json` (biome_tags `coast_river`), `structure_tags.json` (`meta/coast_ok`) |
 
 Offline: `./gradlew build` clean; `tools/test_worldgen_tools.sh` all 10 sections pass (earth fill 64 checks: 7 new
 footprint checks, 2 burial checks); `tools/test_structure_groups.sh` node and Rhino identical.
@@ -44,9 +44,9 @@ the top blocks of a column; `/zcfg`: live config values) read the results.
 
 **Footprint share (ST-201, ST-202).**
 - diag2: the fisher campsite at [-36, -7], kept by the old check, "footprint 169 water / 0 ground (too wet) ->
-  CANCELLED". Same run: false positives underground: Philip's ancient dungeon (bury) and Subterrestrial's cabins,
+  CANCELED". Same run: false positives underground: Philip's ancient dungeon (bury) and Subterrestrial's cabins,
   whose bottom layers lie deep under the sea (every solid there is seabed) or in aquifers. Fixed with the burial rule.
-- diag3, 2,601 inland chunks: 972 starts checked, 40 cancelled, 21 "too wet", 14 by the share alone: a T&T sunflower
+- diag3, 2,601 inland chunks: 972 starts checked, 40 canceled, 21 "too wet", 14 by the share alone: a T&T sunflower
   plains village (739 water / 0 ground) and a birch forest village (1,691 / 497) on one lake, two drum towers (2,123 /
   66), a windmill (255 / 0), a big horse stable (505 / 244), T&T outposts (old growth taiga x2, taiga, Tudor), the
   desert watchtower, a Mysticrift jungle tower. No underground structure. The drum tower spot, generated and probed:
@@ -68,7 +68,7 @@ assembled during the run. The switch did NOT reload live: Forge kept the old val
 (`/zcfg`); it took a restart.
 
 **Quark spire teleport (ST-205).** An armor stand teleported from spawn to 300016 100 300016:
-- Overworld (hook cancelled by `QuarkSpiralSpiresTeleportMixin`): done in 4 ms; no region file at the target.
+- Overworld (hook canceled by `QuarkSpiralSpiresTeleportMixin`): done in 4 ms; no region file at the target.
 - End (hook kept on purpose): 38 s server stall ("766 ticks behind"); the target regions r.585.585 to r.586.586 were
   generated. The first End try found no entity: the stand was summoned right after `forceload` into a chunk not yet
   entity-ticking.
@@ -81,16 +81,16 @@ DEPLOYED with pack 1.0.9 (2026-10-19 15:54, [plan_1.0.9.md](../../plan_1.0.9.md)
 
 ## 4. Still open
 
-- End teleports into unexplored terrain stalled on Quark's hook. BUILT 2026-10-26 (patcherMod 1.1.03, in `mods/`):
+- End teleports into unexplored terrain stalled on Quark's hook. BUILT 2026-10-26 (Creative Common 1.1.03, in `mods/`):
   in the End the hook is skipped when the 3 x 3 chunks around the target aren't loaded; other dimensions still skip
   it always. Not run (ST-232, scratch queue SQ-SV-01).
 - `maxWaterSurplus` 0.5 was a first value. 2026-10-30 (user: aggressive): set to 0 in the toml and the CEConfig
-  default (patcherMod built, not installed), so any start with more water than dry ground under its footprint is
-  cancelled; on the diag3 sample that adds the 470 / 425 shore village. A village on a lake still goes as a whole.
+  default (Creative Common built, not installed), so any start with more water than dry ground under its footprint is
+  canceled; on the diag3 sample that adds the 470 / 425 shore village. A village on a lake still goes as a whole.
   Reasoning: [briefs/structures_earthfill.md](../../briefs/structures_earthfill.md) #2. Test SQ-WG30-E01 PASSED 2026-10-30 (every line `surplus limit 0.0`; inland square 6 too-wet cancels, all
   share-only with water over 1.76x ground or more; coast square none; no kept start with more water than ground; the
   470 / 425 village is not picked in the stripped-weight world).
-- Sunk-start candidates: 2026-10-30 `ancient_crypt` tagged (dropped 2026-11-01: its start element is terrain matching too, TODO `structures/earthfill #17`); the terrain-matching `antiquus_crypta` and T&T nilotic village are refused by patcherMod; ocean fortress, ocean ruins and the -1 ruins wait for the look in SQ-EF-05 ([structure_tuning.md](../../structure_tuning.md) 3.28).
+- Sunk-start candidates: 2026-10-30 `ancient_crypt` tagged (dropped 2026-11-01: its start element is terrain matching too, TODO `structures/earthfill #17`); the terrain-matching `antiquus_crypta` and T&T nilotic village are refused by Creative Common; ocean fortress, ocean ruins and the -1 ruins wait for the look in SQ-EF-05 ([structure_tuning.md](../../structure_tuning.md) 3.28).
 - `avoidCoasts` on in a coastal area also stops land metas whose satellites can't avoid a nearby beach or river
   (at -104 -150, 32 blocks from a gravel beach, three land metas failed with it on; not compared with it off there).
   Accepted 2026-10-29: the switch is ON since 2026-10-30 (toml and CEConfig default). Near coasts and rivers such metas

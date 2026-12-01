@@ -1,10 +1,10 @@
 // requires: creativeengineering
-// Creative Engineering; moved from kubejs/server_scripts/engineering/process.js on 2026-11-04 (creative_split.md 7.13, wave 8), rows unchanged.
+// Creative Engineering.
 ServerEvents.recipes(e => {
 
 console.log('Hello! The create process event has started!')
 
-const R = global.NCH
+const R = global.NCH.forPack('creativeengineering')
 var i = global.item;
 
 // ############################## Blast Furnace ##############################
@@ -15,7 +15,7 @@ R.remove({id:'minecraft:blast_furnace'}, e)
 // ############################## Create Press ##############################
 
 //Mechanical Press
-//Replace brass w/ gold, more complex recipe
+//Stiff springs and an iron block instead of Create's recipe
 R.remove({id:'create:crafting/kinetics/mechanical_press'}, e)
 R.shaped(Item.of(i.mechanical_press, 1), [' A ','BCB', ' D '], {A: i.shaft, B: i.springs_stiff, C: i.andesite_casing, D: i.block_iron}, e)
 
@@ -35,9 +35,9 @@ R.createDeploying(Item.of(i.mechanical_saw, 1), [i.andesite_casing, i.sawblade],
 //Brass/gold hand
 //Change brass hand to gold hand, unlocking deployers earlier
 R.replaceInput(
-  { id: 'create:crafting/kinetics/brass_hand' },
-  i.plate_brass,
-  i.any_plate_gold, e
+	{ id: 'create:crafting/kinetics/brass_hand' },
+	i.plate_brass,
+	i.any_plate_gold, e
 )
 //IE Workbench recipe
 R.ieBlueprint(Item.of(i.gold_hand, 1), [{ id: i.any_plate_gold, count: 3 }, i.andesite_alloy], 'components', e, '3_plate_gold_to_1_brass_hand_by_components')
@@ -52,7 +52,7 @@ R.shaped(Item.of(i.vibrating_table, 1), ['ABA','ACA', 'DED'], {A: i.springs_stif
 // ############################## Mechanical Crafter ##############################
 
 //Mechanical crafter
-//Replace brass w/ gold, more complex recipe
+//Gold instead of brass, with a redstone mechanism and a crafting table; makes 2
 R.remove({id:'create:crafting/kinetics/mechanical_crafter'}, e)
 R.shaped(Item.of(i.mechanical_crafter, 2), ['GRG','CTC', 'GAG'], {G: i.any_ingot_gold, R: i.redstone_mechanism, C: i.cog, T: i.crafting_table, A: i.andesite_casing}, e)
 
@@ -78,9 +78,9 @@ R.shaped(Item.of(i.blastbrick, 3), ['ABA','BCB', 'ABA'], {A: i.nether_bricks, B:
 
 // Engineers workbench steel-locked
 R.replaceInput(
-  { id: 'immersiveengineering:crafting/workbench' },
-  i.ingot_iron,
-  i.ingot_steel, e
+	{ id: 'immersiveengineering:crafting/workbench' },
+	i.ingot_iron,
+	i.ingot_steel, e
 )
 
 // ############################## Buckets ##############################

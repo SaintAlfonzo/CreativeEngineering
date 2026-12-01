@@ -2,7 +2,7 @@
 
 Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# ui`, Sub `tooltips` (rows 2, 3 and 5 open; 1 Complete, 4 Testing).
 Feature writeup: [tooltips.md](../tooltips.md) (test prefix `TT-`, last id TT-30). Hand-written lines live in
-[tooltips.js](../../kubejs/client_scripts/tooltips.js) (helpers L1-86, colour legend `col.*` L95-125, sections from L153).
+[tooltips.js](../../kubejs/client_scripts/tooltips.js) (helpers L1-86, color legend `col.*` L95-125, sections from L153).
 
 ## Scope and order
 
@@ -10,9 +10,9 @@ Feature writeup: [tooltips.md](../tooltips.md) (test prefix `TT-`, last id TT-30
 |---|---|---|---|
 | A | `tooltips #2` parts a (straw / knives), d (chalk), e (Pretty Pipes cover), f (lunchboxes); `tooltips #3` (Botania, Cloud Storage) | KubeJS: `client_scripts/tooltips.js`, new item_dict keys | All plain text lines in one file, F3+T to reload; one helper extension (`addTooltipTags`) |
 | B | `tooltips #2` part b (food type line) | KubeJS: new `client_scripts/food_type_tooltip.js` | Reads `food_types.json`, its own file like the other framework tooltips (tooltips.md 4 "One file per framework") |
-| C | `tooltips #2` part c (can AppleSkin "x N"), `tooltips #5` (tall tooltips run off the bottom) | patcherMod: two client mixins, CEConfig keys | Both client render mixins; one patcherMod version bump and one deploy |
+| C | `tooltips #2` part c (can AppleSkin "x N"), `tooltips #5` (tall tooltips run off the bottom) | Creative Common: two client mixins, CEConfig keys | Both client render mixins; one Creative Common version bump and one deploy |
 
-Build order: A (needs the user's OK on the text, `tooltips #3` decision "the text"), then B, then C with the next patcherMod
+Build order: A (needs the user's OK on the text, `tooltips #3` decision "the text"), then B, then C with the next Creative Common
 build. A and B are client-only KubeJS (no restart, F3+T); C needs a client restart.
 
 Cross-family links:
@@ -28,7 +28,7 @@ Cross-family links:
 ---
 
 ## tooltips #2: Tooltips to add (items)
-Status **Planned** · Work: KubeJS / patcherMod · id `ui/tooltips #2`
+Status **Planned** · Work: KubeJS / Creative Common · id `ui/tooltips #2`
 
 ### Goal
 Six item families get lines that say what is not obvious in game: (a) straw and knives, (b) a food type line on every
@@ -49,7 +49,7 @@ the wrench, (f) lunchbox slot count.
   `#creativeengineering:food_type/<type>` (nested types also land in their parents) by
   [foodtypetags.js](../../kubejs/data/creativedelight/kubejs/creativedelight/food_type_tags.js). Type list and meaning: [food.md](../food.md) 2.1.
   Spice of Life: Apple Pie Edition 2.2.0 already adds its own diversity line (`tooltip.solapplepie.*`).
-- **(c) Cans.** Each serving is the full food value, so AppleSkin already draws one serving's bars. patcherMod
+- **(c) Cans.** Each serving is the full food value, so AppleSkin already draws one serving's bars. Creative Common
   `food/CanServingsTooltip` inserts "Servings: x / y" at line 1; `food/CanServings.servingsLeft(stack)` /
   `maxServings(stack)` give the counts (max from `#creativeengineering:cans/servings/<n>`, cached, cleared on
   `TagsUpdatedEvent`). AppleSkin 2.4.2 (verified, decompiled): `squeek.appleskin.client.TooltipOverlayHandler$FoodTooltip`
@@ -59,7 +59,7 @@ the wrench, (f) lunchbox slot count.
   20). AppleSkin itself writes "xN" only when a row would exceed 10 icons. It also posts its API event
   `squeek.appleskin.api.event.TooltipOverlayEvent.Render` (item, x, y, pose) before drawing.
 - **(d) Chalk (verified, Chalk 1.6.4 jar).** `ChalkItem.useOn`: right-click a block face draws a mark (a regular mark:
-  a dot or an arrow, depending on where on the face you click; the dot/arrow split is the mod's documented behaviour,
+  a dot or an arrow, depending on where on the face you click; the dot/arrow split is the mod's documented behavior,
   not read from code); **sneak + right-click opens the symbol picker** (`openSymbolSelectionScreen`). The TODO / tooltips.md
   wording "hold right click to change mark" was wrong (tooltips.md 8 corrected). Off hand is ignored when the main hand
   holds chalk. Uses: `ChalkUses = 64` ([chalk-common.toml](../../config/chalk-common.toml) line 3). Symbols unlock by
@@ -124,7 +124,7 @@ the wrench, (f) lunchbox slot count.
      one handler, one map lookup per tooltip. For cans, optionally add the source's type from `canned`
      ("Canned: Soup"), decision D2.
    - Log `[food type tooltip] N foods, M types`.
-7. **(c) Can "x N" (patcherMod):**
+7. **(c) Can "x N" (Creative Common):**
    - `mixin/AppleSkinFoodTooltipAccessor` (client, `@Mixin(targets = "squeek.appleskin.client.TooltipOverlayHandler$FoodTooltip", remap = false)`,
      `@Accessor("itemStack") ItemStack creativeengineering$getItemStack();`).
    - `mixin/AppleSkinCanServingsMixin` on `...TooltipOverlayHandler$FoodTooltipRenderer` (`remap = false`, SRG names as
@@ -141,7 +141,7 @@ the wrench, (f) lunchbox slot count.
      @Inject(method = "m_183452_", at = @At("TAIL"))                                // renderImage
      private void creativeengineering$draw(Font font, int x, int y, PoseStack pose, ItemRenderer ir, int z, CallbackInfo ci) { ... }
      ```
-     Draw the label once, vertically between the two rows (`y + 6`), right of the wider row, grey `0xAAAAAA` like
+     Draw the label once, vertically between the two rows (`y + 6`), right of the wider row, gray `0xAAAAAA` like
      AppleSkin's own "xN", with `pose.translate(0, 0, z)`. `CanServingsAppleSkin` (new, in `food/`) returns
      `"x" + CanServings.servingsLeft(stack)` when `maxServings > 1` and the `[canning] appleSkinServings` switch is on.
    - CEConfig `Canning`: `appleSkinServings` (boolean, default true, "client side: AppleSkin's bars on a can show one
@@ -161,7 +161,7 @@ the wrench, (f) lunchbox slot count.
 
 ### Decisions
 - **D1 Line text (a, d, e, f).** Proposed wording above; recommend the user reads all six in one pass (same as `#3`).
-- **D2 Food type line format.** Recommend just the label ("Feast"), grey, at the end of the tooltip; cans read
+- **D2 Food type line format.** Recommend just the label ("Feast"), gray, at the end of the tooltip; cans read
   "Canned: <source type>" from the `canned` map. Alternative: "Food type: Feast" (clearer, longer).
 - **D3 Can label: servings left or full count.** Recommend servings left ("x3" on a can with 3 of 4 left), matching the
   "Servings: 3 / 4" line; the bars are always one serving.
@@ -176,14 +176,14 @@ the wrench, (f) lunchbox slot count.
   drawn in AppleSkin's own component, so it only appears when they do).
 
 ### Tests (TT-)
-- TT-31 straw: hover Straw and an Iron Knife -> the lines above; break 20 grass with the knife -> a few straw.
-- TT-32 chalk: hover White Chalk -> both lines; sneak + right-click a block -> the symbol picker opens.
-- TT-33 pipes: hover an Item Pipe and the Item Pipe Wrench -> the cover lines; with stone in the off hand, right-click
+- [ ] **TT-31 straw:** hover Straw and an Iron Knife -> the lines above; break 20 grass with the knife -> a few straw.
+- [ ] **TT-32 chalk:** hover White Chalk -> both lines; sneak + right-click a block -> the symbol picker opens.
+- [ ] **TT-33 pipes:** hover an Item Pipe and the Item Pipe Wrench -> the cover lines; with stone in the off hand, right-click
   a pipe with the wrench -> stone cover; sneak + right-click -> cover back.
-- TT-34 lunchboxes: Lunchbag "Holds 5 foods", Lunchbox 9, Golden Lunchbox 14.
-- TT-35 food type: Roast Chicken (feast serving) "Feast", Cookie "Sweets", Bread "Baked", a Canned Beef Stew
+- [ ] **TT-34 lunchboxes:** Lunchbag "Holds 5 foods", Lunchbox 9, Golden Lunchbox 14.
+- [ ] **TT-35 food type:** Roast Chicken (feast serving) "Feast", Cookie "Sweets", Bread "Baked", a Canned Beef Stew
   "Canned: Soup", a lunchbox nothing; latest.log `[food type tooltip]` count equals food_types.json's typed keys.
-- TT-36 can bars: a full Canned Beef Stew -> AppleSkin bars of one serving and "x4" (or its count) right of them, inside
+- [ ] **TT-36 can bars:** a full Canned Beef Stew -> AppleSkin bars of one serving and "x4" (or its count) right of them, inside
   the tooltip box; eat one -> "x3"; `[canning] appleSkinServings = false` -> no label.
 
 ---
@@ -202,8 +202,8 @@ Botania and Cloud Storage get the practical lines a player needs without opening
   inputs). Open rows that will need a line later: `recipes/magic #3` (trinket case takes any item),
   `dishes/ingredients #11` (a use for the bowl of water).
 - **Cloud Storage 1.3.4 (verified, the mod's guide book `storage_clouds.txt`).** No pack lines. Mechanics: a Balloon
-  (dyeable, colour = cloud account) tied to a chest and released uploads that chest's space to the colour's cloud; a
-  Cloud Chest with a balloon of that colour opens it, needs sky access, not in the Nether, private to you (hoppers
+  (dyeable, color = cloud account) tied to a chest and released uploads that chest's space to the color's cloud; a
+  Cloud Chest with a balloon of that color opens it, needs sky access, not in the Nether, private to you (hoppers
   can't reach it); a Static Cloud Chest (from Static Cloud blocks) is shared, filled with static balloons (a balloon used
   on a Static Cloud block); Balloon Arrows (balloon + 8 arrows) fly straight and lift the mob hit; held balloons slow
   falls; the Cloud Blower runs on cloud bottles and changes mode on swing. Dict keys exist: `i.balloon` (1753),
@@ -212,24 +212,24 @@ Botania and Cloud Storage get the practical lines a player needs without opening
 
 ### Build
 1. tooltips.js: new "Cloud Storage" section after "Botania", `addTooltips` with `col.norm` / `col.uncm`. PROPOSED text:
-   - Balloon: "Tie it to a chest and let it go: the chest's space joins your cloud of that colour" / "Dye it to pick
+   - Balloon: "Tie it to a chest and let it go: the chest's space joins your cloud of that color" / "Dye it to pick
      the cloud"
-   - Cloud Chest: "Put a balloon on it to open that colour's cloud; needs open sky, not in the Nether" / "Only you can
+   - Cloud Chest: "Put a balloon on it to open that color's cloud; needs open sky, not in the Nether" / "Only you can
      open it; hoppers can't reach it"
    - Static Cloud Chest: "A cloud everyone shares; fill it with static balloons (a balloon used on a Static Cloud block)"
    - Balloon Arrow: "Flies straight; the mob it hits floats up"
-   - Balloon Stand: "Shows how many cloud slots each colour has" (from `cloudstorage.container.balloon_stand.*`)
+   - Balloon Stand: "Shows how many cloud slots each color has" (from `cloudstorage.container.balloon_stand.*`)
 2. Botania: recommend a short onboarding set, not one line per flower: Lexica Botania ("Botania's guide: start here"),
    mystical flowers and petals ("Petals go in a Petal Apothecary filled with water"), Petal Apothecary, Pure Daisy
    ("Turns the 8 blocks around it into living rock / wood"), Mana Spreader and Mana Pool ("Generating flowers fill
    spreaders; spreaders fill pools"), Wand of the Forest ("Links spreaders and flowers; sneak to switch mode"), using the
    dict keys `i.lexicon`, `i.white_mystical_flower` (pattern `botania:*_mystical_flower`), `i.white_petal` (pattern
    `botania:*_petal`), `i.apothecary_default`, `i.pure_daisy`, `i.mana_spreader`, `i.mana_pool`, `i.twig_wand`.
-   Use `addTooltipPattern` for the 16 colours (check the log line for the match count).
+   Use `addTooltipPattern` for the 16 colors (check the log line for the match count).
 3. tooltips.md 8 "Mods to Cover": tick both.
 
 ### Ids and data
-Cloud Storage facts from its jar's guide book (verified text, behaviour not tested in game). Botania facts from its
+Cloud Storage facts from its jar's guide book (verified text, behavior not tested in game). Botania facts from its
 lang and Lexicon (general knowledge, unverified against 440.2 code for the Pure Daisy count and wand modes).
 
 ### Decisions
@@ -242,15 +242,15 @@ lang and Lexicon (general knowledge, unverified against 440.2 code for the Pure 
   `'botania:*_petal'` with `{exclude: [...]}`, and check `[addTooltipPattern] ... -> N matches` (16 expected).
 
 ### Tests (TT-)
-- TT-37: hover a Balloon, Cloud Chest, Static Cloud Chest, Balloon Arrow -> the lines; a Cloud Chest placed underground
+- [ ] **TT-37:** hover a Balloon, Cloud Chest, Static Cloud Chest, Balloon Arrow -> the lines; a Cloud Chest placed underground
   with a balloon still says "Cloud Chest must be under the sky" (the line matches the mod).
-- TT-38: hover the Lexica, a white mystical flower, a white petal (not the petal block), Pure Daisy -> the lines;
+- [ ] **TT-38:** hover the Lexica, a white mystical flower, a white petal (not the petal block), Pure Daisy -> the lines;
   latest.log pattern lines report 16 matches.
 
 ---
 
 ## tooltips #5: Large tooltips run off the bottom
-Status **Testing** (BUILT 2026-11-02 as below with `index = 9`, the javap check: int locals x 3, y 4, width 6, height 7, tooltipX 8, tooltipY 9; [tooltips.md](../tooltips.md) 3 "Fixed") · Work: patcherMod · id `ui/tooltips #5`
+Status **Testing** (BUILT 2026-11-02 as below with `index = 9`, the javap check: int locals x 3, y 4, width 6, height 7, tooltipX 8, tooltipY 9; [tooltips.md](../tooltips.md) 3 "Fixed") · Work: Creative Common · id `ui/tooltips #5`
 
 ### Goal
 A tooltip taller than the screen keeps its top (name and first lines) on screen and runs off the bottom, instead of the
@@ -275,7 +275,7 @@ other way round.
    (with the two int parameters at 0 and 1 and the width at 2, as LT's ordinal shows, `y` is probably 5): **verify it
    first** with `javap -c -l -p` on `net/minecraft/client/gui/screens/Screen.class` from the Forge client jar
    (`~/.local/share/atlauncher/libraries/net/minecraftforge/forge/1.19.2-43.3.9/forge-1.19.2-43.3.9-client.jar`, the path
-   tools/lang_index.py uses) or from patcherMod's ForgeGradle cache. Use `require = 1` so a wrong target fails loudly.
+   tools/lang_index.py uses) or from Creative Common's ForgeGradle cache. Use `require = 1` so a wrong target fails loudly.
 2. Iceberg's `Tooltips.calculateRect` (`remap = false`, `@ModifyVariable` on its `tooltipY` before the `new Rect2i`) with
    the same rule, only if a test shows a tall tooltip going through that path (equipment comparison).
 3. CEConfig: new `Tooltips` section `[tooltips]` (client side, like `[toasts]`), `keepTopOnScreen = true`, comment
@@ -298,7 +298,7 @@ exact Forge 43.3.9 statement order (read from memory of Forge 43 sources).
   for a conflict.
 
 ### Tests (TT-)
-- TT-39: at GUI scale 4 (or a small window), hover an item with a very long tooltip (a shulker box full of named items,
+- [ ] **TT-39:** at GUI scale 4 (or a small window), hover an item with a very long tooltip (a shulker box full of named items,
   or a Botania Lexicon with Shift) -> the name is at the top of the screen, the end is cut off at the bottom; set
   `keepTopOnScreen = false` -> back to vanilla. A short tooltip near the bottom of the screen still moves up to fit.
 
@@ -309,7 +309,7 @@ exact Forge 43.3.9 statement order (read from memory of Forge 43 sources).
 | Row | Change | Status | Notes |
 |---|---|---|---|
 | tooltips #1 | Tooltip framework and lines | Complete | TT-01 to TT-18 still unticked. tooltips.md had two stale "not in `mods/`" notes (Brewin' lines, shield Shift lines), fixed below |
-| tooltips #4 | AppleSkin bars in more screens | Testing | Matches tooltips.md 3 "Fixed" (patcherMod 1.1.01, Brewin' `-03`, Vinery `-04`); TT-19 to TT-30 open. Not deployed yet (1.0.9 was deployed 2026-10-19, before the 10-20 build) |
+| tooltips #4 | AppleSkin bars in more screens | Testing | Matches tooltips.md 3 "Fixed" (Creative Common 1.1.01, Brewin' `-03`, Vinery `-04`); TT-19 to TT-30 open. Not deployed yet (1.0.9 was deployed 2026-10-19, before the 2026-10-20 build) |
 
 ## Writeup corrections made
 

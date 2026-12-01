@@ -1,5 +1,4 @@
-// Creative Engineering; moved from kubejs/startup_scripts/changes/transition_items.js on 2026-11-04 (creative_split.md 7.13, wave 8), rows unchanged.
-// One incomplete / transition item per sequenced assembly (and per Engineer's-Workbench chain
+// Creative Engineering. One incomplete / transition item per sequenced assembly (and per Engineer's-Workbench chain
 // that reuses the same "in-progress" sprite).
 //
 // Add a row here for each sequenced assembly, then reference it in the recipe by passing its key
@@ -11,7 +10,7 @@
 //   ], ['rose_gold_rod'], e, 'any_recipe_id_you_want')
 //
 // Row: [key, texture?, colorHex?]
-//   texture  - OMIT to auto-derive a grey-tinted copy of the output item's sprite
+//   texture  - OMIT to auto-derive a gray-tinted copy of the output item's sprite
 //              (global.item[key] -> '<ns>:item/<path>'). Pass a string when that guess is wrong:
 //              block items (-> '<ns>:block/<name>'), mods using 'items/', a stand-in sprite, etc.
 //   colorHex - tint applied to layer 0, defaults to '#808080'.
@@ -19,7 +18,7 @@
 // Registered item id is always 'kubejs:incomplete_<key>'.
 
 StartupEvents.registry('item', e => {
-	const R = global.NCH
+	const R = global.NCH.forPack('creativeengineering')
 	console.log('transition items starting')
 
 	// TODO
@@ -50,8 +49,8 @@ StartupEvents.registry('item', e => {
 		['budding_amethyst',         'minecraft:block/budding_amethyst'],
 		['echo_shard'],
 
-		// end gear (echo, felsic, dragon) and air brake rows: Creative Equipment's items/end_gear.js since 2026-11-06
-		// (TODO `creativebrewing/publish #22`).
+		// end gear (echo, felsic, dragon) and air brake rows: Creative Equipment's items/end_gear.js (TODO
+		// `creativebrewing/publish #22`).
 
 		// transport
 		['rail'],
@@ -75,8 +74,8 @@ StartupEvents.registry('item', e => {
 
 	// ---- wire coils + coil blocks + pack components ----------------------------------------
 	// Keep COIL_METALS in sync with server_scripts/metal/metal_base_materials.js.
-	//   coil_<m>       : wire-coil-in-progress  — grey-tint of the wire coil's item sprite, taken
-	//                    from i.wire_coil_<m> (the dict has one key per id since 2026-10-27, so
+	//   coil_<m>       : wire-coil-in-progress  — gray-tint of the wire coil's item sprite, taken
+	//                    from i.wire_coil_<m> (the dict has one key per id, so
 	//                    there is no i.coil_<m> to auto-derive from; the incomplete id stays
 	//                    kubejs:incomplete_coil_<m>). creativeengineering:* for the 9 pack coils,
 	//                    immersiveengineering:* for copper / steel / electrum.
@@ -90,7 +89,7 @@ StartupEvents.registry('item', e => {
 	const coilBlockSide = m =>
 		m === 'copper'   ? 'immersiveengineering:block/metal_decoration/coil_lv_side' :
 		m === 'electrum' ? 'immersiveengineering:block/metal_decoration/coil_mv_side' :
-		                   'creativeengineering:block/coil_block/coil_' + m + '_side'
+						   'creativeengineering:block/coil_block/coil_' + m + '_side'
 
 	COIL_METALS.forEach(m => {
 		SEQUENCED_ASSEMBLIES.push(['coil_' + m, coilSprite(m)])
@@ -104,7 +103,7 @@ StartupEvents.registry('item', e => {
 	SEQUENCED_ASSEMBLIES.push(['coil_block_hv', 'immersiveengineering:block/metal_decoration/coil_hv_side'])
 
 	// The 13 creativeengineering:component_<m> items (startup_scripts/items/components.js).
-	// Each has its own creativeengineering:item/component_<m> sprite → auto-derive is correct.
+	// Each has its own creativeengineering:item/component_<m> sprite -> auto-derive is correct.
 	// (iron + steel are IE items, handled as explicit rows above.)
 	const COMPONENT_METALS = ['copper', 'gold', 'diamond', 'zinc', 'netherite', 'aluminum',
 		'lead', 'silver', 'nickel', 'uranium', 'brass', 'electrum', 'constantan']

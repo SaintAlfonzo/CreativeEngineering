@@ -6,6 +6,12 @@ electricity, and the home for any later changes to that same core that do not ne
 ever added, a per-world switch picks basic or advanced (power_grid.md 5.1); in basic, **no Power Grid block or item
 is active**, so nothing in this file changes when it is added.
 
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=ba133888da4a -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 0 Complete.
+<!-- generated:status_index end open_work -->
+
 ## 1. What basic is today
 
 | Part | State |

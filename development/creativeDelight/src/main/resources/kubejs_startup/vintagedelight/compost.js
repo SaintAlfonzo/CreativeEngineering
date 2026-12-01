@@ -1,9 +1,8 @@
 // requires: vintagedelight
-// Vintage Delight compost values: Creative Delight QoL-4 (creative_delight.md 8). Moved 2026-10-25 from the pack's
-// startup_scripts/compost/compost_values.js, same rows and chances (22 items); the engine is patcherMod's
-// (global.compost, func/compost.js), tiers and rules are creativedelight/compost_rules.js here. Startup script in the CD jar: an edit needs a CD rebuild and restart.
-// The rows count only while [qol] compost is on (checked at every table rebuild, after the configs load); off, these
-// foods fall to the rules.
+// Vintage Delight compost values: Creative Delight QoL-4 (creative_delight.md 8). The engine is Creative Common's
+// (global.compost, func/compost.js), tiers and rules are creativedelight/compost_rules.js here. Startup script in the
+// CD jar: an edit needs a CD rebuild and restart. The rows count only while [qol] compost is on (checked at every table
+// rebuild, after the configs load); off, these foods fall to the rules.
 ;(function () {
 	var i = global.item
 	var C = global.compost
@@ -37,5 +36,8 @@
 		[i.pickled_egg,                        0.6],
 		[i.century_egg,                        0.9],
 		[i.magic_peanut,                       0.85],
+	], ON)
+	C.values('plant_matter', [   // the jam -> vinegar leftover, not compostable upstream (farming/composting #6)
+		[i.organic_mash,                       0.5],
 	], ON)
 })()

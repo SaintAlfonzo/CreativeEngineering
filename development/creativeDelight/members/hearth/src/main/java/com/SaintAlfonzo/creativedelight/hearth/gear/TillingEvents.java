@@ -120,8 +120,8 @@ public final class TillingEvents {
     }
 
     /**
-     * End stone tills only with a netherite or better hoe (owner 2026-11-14, plan_bugfix_1114 3.2): a TieredItem whose tier
-     * sorts at or above netherite in Forge's TierSortingRegistry, so modded tiers above netherite count.
+     * End stone tills only with a netherite or better hoe (owner, plan_bugfix_1114 3.2): a TieredItem whose tier sorts
+     * at or above netherite in Forge's TierSortingRegistry, so modded tiers above netherite count.
      */
     public static boolean netheriteOrBetter(ItemStack stack) {
         if (!(stack.getItem() instanceof TieredItem tiered)) {
@@ -152,7 +152,7 @@ public final class TillingEvents {
 
     /**
      * Ender Crop tills end stone itself in this event (its ForgeEventHandlers.onUseHoe, HOE_TILL, any hoe with Unbreaking
-     * by its config). Cancelled first, at HIGHEST, for a hoe below netherite: Ender Crop skips cancelled events and the hoe
+     * by its config). Canceled first, at HIGHEST, for a hoe below netherite: Ender Crop skips canceled events and the hoe
      * does nothing. Same gate as the Tilling enchantment's area till.
      */
     public static void onToolModification(BlockEvent.BlockToolModificationEvent event) {

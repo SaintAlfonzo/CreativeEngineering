@@ -116,9 +116,8 @@ public class LegacyLatticeStemBlock extends StemBlock {
    }
 
    /**
-    * Pack: a lattice planted with Hearth and Harvest hops before 2026-11-14 was its own block ({@code hearthandharvest:hops});
-    * the swap list loads it as this lattice with its age and facing but grape=none. Age above 0 with no grape only arises that
-    * way, so it becomes hops again here (on a random tick or a use).
+    * The swap list loads it as this lattice with its age and facing but grape=none. Age above 0 with no grape only
+    * arises that way, so it becomes hops again here (on a random tick or a use).
     */
    private static BlockState restoreHops(Level world, BlockPos pos, BlockState state) {
       if ((Integer)state.getValue(AGE) > 0 && state.getValue(GRAPE) == GrapeTypeRegistry.NONE && GrapeTypeRegistry.HOPS.getFruit() != Items.AIR) {
@@ -128,6 +127,26 @@ public class LegacyLatticeStemBlock extends StemBlock {
          }
       }
       return state;
+   }
+
+   /**
+    * Pack (R6, plan_small_fixes_1116.md, farming/crops #52): a planted lattice takes bone meal on its own, with no lattice
+    * below. The trunk rule (same block below) stays on the grapevine stem (StemBlock), so a lone jungle grape lattice grows.
+    */
+   @Override
+   public boolean isValidBonemealTarget(BlockGetter level, BlockPos pos, BlockState state, boolean isClient) {
+      return (Integer)state.getValue(AGE) > 0 && !this.isMature(state);
+   }
+
+   /**
+    * Pack (random_tick_audit.md row 10, farming/crops #15): a ripe lattice (stage 4 with a grape) has nothing left to do
+    * on a random tick, so it stops claiming them. Grape none at stage 4 keeps ticking so restoreHops still runs.
+    * Harvest or shears lower the stage and the lattice ticks again; a lost support schedules its own tick.
+    */
+   @Override
+   public boolean isRandomlyTicking(BlockState state) {
+      if (this.isMature(state) && state.getValue(GRAPE) != GrapeTypeRegistry.NONE) return false;
+      return super.isRandomlyTicking(state);
    }
 
    public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {

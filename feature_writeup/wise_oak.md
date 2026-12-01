@@ -1,4 +1,4 @@
-# Wise Oak (Mystical Oak Tree): behaviour breakdown, replacement plan, web-call audit
+# Wise Oak (Mystical Oak Tree): behavior breakdown, replacement plan, web-call audit
 
 Test prefix: `WO-`. TODO: `mobs/tweaks #19` (cooldown basis). Related: [time.md](time.md) (the pack's day length),
 [enchant_power.md](enchant_power.md) (the Wise Oak gives 15 enchanting power, finding F1),
@@ -6,9 +6,13 @@ Test prefix: `WO-`. TODO: `mobs/tweaks #19` (cooldown basis). Related: [time.md]
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=ba133888da4a -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 0 Complete.
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
-| Behaviour of the stock mod (section 2) | DONE 2026-11-09, read from the bytecode of `mysticaloaktree-1.19.2-1.10.jar` |
+| Behavior of the stock mod (section 2) | DONE 2026-11-09, read from the bytecode of `mysticaloaktree-1.19.2-1.10.jar` |
 | Web-call audit (section 3) | DONE 2026-11-09, every outbound call in the jar listed |
 | New sleep and anger loop (section 4.1 to 4.3) | BUILT 2026-11-09, installed in `mods/`, not tested in game |
 | Lightning growth (section 4.4) | defined from the stock code, no change made |
@@ -131,7 +135,7 @@ block**. Lightning lands on the top solid block, and a sapling has no collision,
    clients are notified (sendBlockUpdated).
 
 It does not look at the biome, the rarity, the soil or the light, and it only matches the **oak** sapling. A struck sapling
-that is not oak is ignored. The variant is picked by the biome (2.10). This is stock behaviour; nothing in the pack touches it.
+that is not oak is ignored. The variant is picked by the biome (2.10). This is stock behavior; nothing in the pack touches it.
 
 ### 2.10 Natural generation (stock)
 
@@ -242,7 +246,7 @@ No change. It is documented in 2.9 so that testing has a known target. It does *
   unused (mangrove swamps have no oak trees). The swamp and jungle vine variants apply only to the biomes the generator keeps.
 - **Existing worlds:** only newly generated chunks change. Existing trees stay.
 - **Lightning:** not gated by the tag (4.4).
-- **Result (generated 2026-11-09):** 42 included, 109 excluded of the 151 overworld biomes. `trees_meadow`, `trees_badlands`, `trees_savanna`, `trees_jungle` and `trees_water` are vanilla Java features and are modelled in the generator from vanilla.
+- **Result (generated 2026-11-09):** 42 included, 109 excluded of the 151 overworld biomes. `trees_meadow`, `trees_badlands`, `trees_savanna`, `trees_jungle` and `trees_water` are vanilla Java features and are modeled in the generator from vanilla.
 - **Denied (owner decision 2026-11-09):** 16 biomes that pass the rule only on a technicality, held in `DENY` in the generator: 9 ocean biomes (island oaks through `trees_water`), `river`, `frozen_river` and Terralith `warm_river`, and four cave biomes (`dripstone_caves`, Terralith `desert_caves`, `frostfire_caves`, `mantle_caves`).
 
 ### 4.6 Blocking the web calls
@@ -278,7 +282,7 @@ One of the four lists is picked evenly, then one item in it. Config: `[wise_oak.
   - Fruits Delight's apple sapling and leaves: the pack's only fruit tree overlap, merged into Vinery's.
   - Lemon and pineapple: crops.md has them as a bush and a plant, not among the 13 fruit trees.
   - Twisted and Magic Peanut saplings: not Overworld trees.
-- `quark:ancient_sapling` is in the sapling list at the same odds as the others, and its leaves stay off the leaves list (owner 2026-11-09).
+- `quark:ancient_sapling` is in the sapling list at the same odds as the others, and its leaves stay off the leaves list (owner, 2026-11-09).
 
 ### 4.8 Trust command
 
@@ -295,7 +299,7 @@ Out of implementation (owner, 2026-11-09):
 - **Insults when another oak dies** (TODO `mobs/tweaks #19`, second half). Needs the dormant dialogue types plus new lines. Stays open in the TODO.
 
 Nothing else is open.
-- **Rejected:** replace the block with our own (licence). KubeJS only (the sleep logic is private Java). A per-world opt-out for the web
+- **Rejected:** replace the block with our own (license). KubeJS only (the sleep logic is private Java). A per-world opt-out for the web
   calls (nobody wants them).
 
 ## 6. Where it lives and how (as built)
@@ -319,6 +323,8 @@ Nothing else is open.
 ## 8. In-game test suite (all open)
 
 Scratch run r1115 (2026-11-15, [scratch_run_2026-11-15.md](testing/scratch_run_2026-11-15.md) 8): SQ-WO-15 to -25 PASS (11 of 11), SQ-WO-31, -33 PASS (no gift with chance 0 / empty lists, no exception). Earlier runs: r1109wo, r1110wo.
+
+Scratch run r1124fx (2026-11-24, [scratch_run_2026-11-24.md](testing/scratch_run_2026-11-24.md) 1): SQ-WO-01, -02, -03, -05, -07 to -13, -15, -17, -18, -22 to -26, -28 to -32, -35 PASS; SQ-WO-34 FAIL (gift gave 3 oak saplings with saplingCount 1; TODO mob-and-block-tweaks #4); SQ-WO-04, -06 BATCH-FAULT (tired sleep inside the 2400-tick warp, row rewrite pending).
 
 - [ ] **WO-01 awake by day:** place a Wise Oak in the day, wait 2 minutes -> it blinks and never sleeps.
 - [ ] **WO-02 asleep by night:** `/time set night`, wait about a minute -> SLEEPING; `/time set day` -> wakes within about a minute.
@@ -348,7 +354,7 @@ Scratch run r1115 (2026-11-15, [scratch_run_2026-11-15.md](testing/scratch_run_2
 
 ## 10. History
 
-- 2026-11-09: stock behaviour decompiled; plan written. Owner decisions added: Creative Worldgen, storms are night, mirror the
+- 2026-11-09: stock behavior decompiled; plan written. Owner decisions added: Creative Worldgen, storms are night, mirror the
   right-click effects, oak-biome-only generation, web calls blocked, lightning growth defined, full web audit.
 - 2026-11-09: built: sleep and anger loop, config, oak-biome tag and modifier, web block. Creative Worldgen installed. Corrected the stock blink chance (always, not 1 in 100).
 - 2026-11-09: owner confirmed the timer defaults and denied 16 technicality biomes. High-trust gifts built.

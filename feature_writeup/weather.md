@@ -6,26 +6,36 @@ the decisions and the tests.
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=905626c8a3d1 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 1, Testing 2), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `seasons #3` | Planned | C P | Adaptive tint per position |
+| `seasons #1` | Testing | S+ C P | Season types |
+| `seasons #2` | Testing | C P | Cool Rain may ignore season types |
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
-| Season types (arid, frozen, dry, tropical, temperate, adaptive) | BUILT 2026-10-08, dry + temperate + oceans 2026-10-09, in patcherMod 1.0.5 (in `mods/`, md5 68509043), DEPLOYED with pack 1.0.6 (2026-10-14). Server side checked on scratch servers (sections 6.2, 6.3); client side (rendering, tint, HUD) not run yet |
+| Season types (arid, frozen, dry, tropical, temperate, adaptive) | BUILT 2026-10-08, dry + temperate + oceans 2026-10-09, in Creative Common 1.0.5 (in `mods/`, md5 68509043), DEPLOYED with pack 1.0.6 (2026-10-14). Server side checked on scratch servers (sections 6.2, 6.3); client side (rendering, tint, HUD) not run yet |
 | Biome lists | `kubejs/generation_scripts/worldgen/season_types.json` -> tags `creativeengineering:seasons/<type>` (`kubejs/data/creativecalendar/kubejs/sereneseasons/seasontags.js`, Creative Calendar) |
 | Arid | 15 sand/terracotta biomes: no rain all year, no seasonal temperature or tint, summer crops all year. HUD: "Arid", day N of the year |
 | Frozen | 24 cold land biomes plus frozen and deep frozen ocean: snow all year (held at 0.1 or colder), no melting, no seasonal tint, winter crops only. HUD: "Frozen", day N of the year |
 | Dry | 11 savannas, shrublands and hot grasslands (arid_highlands, savanna_badlands): Serene Seasons' wet/dry cycle, rain in Mid Wet only (Late Winter + Early Spring), as the mod does for a savanna |
 | Tropical | 11 jungles and swamps plus the warm and lukewarm oceans: wet/dry cycle, rain in every season but Mid Dry |
 | Temperate | ocean, deep ocean, temperate_highlands: Serene Seasons' temperate seasons, also above 0.8 |
-| Cold (3.4) | BUILT 2026-10-11, patcherMod 1.0.6. 22 biomes (taiga x4, windswept x4, highlands, forested_highlands, alpine_highlands, shield, shield_clearing, steppe, caldera, haze_mountain, yellowstone, yosemite cliffs/lowlands, cloud_forest, cold and deep cold ocean): temperate seasons, snow exactly Late Autumn to Early Spring, rain otherwise |
+| Cold (3.4) | BUILT 2026-10-11, Creative Common 1.0.6. 22 biomes (taiga x4, windswept x4, highlands, forested_highlands, alpine_highlands, shield, shield_clearing, steppe, caldera, haze_mountain, yellowstone, yosemite cliffs/lowlands, cloud_forest, cold and deep cold ocean): temperate seasons, snow exactly Late Autumn to Early Spring, rain otherwise |
 | Permanent seasons (3.4) | BUILT 2026-10-11, same jar. The four Terralith skylands: one season all year. Winter = frozen shown as "Winter"; summer never snows; spring/autumn split the year Early 1/4, Mid 1/2, Late 1/4 on the HUD and snow only in their Early Spring / Late Autumn (the world's winter) |
 | Adaptive | 7 rivers/beaches: each column takes the nearest land biome's type and temperature |
 | Untagged | Serene Seasons' own rules (tropical when on its list or warmer than 0.8, temperate otherwise; blacklisted = vanilla). Tagged biomes ignore the blacklist |
-| Snow line (3.4) | BUILT 2026-10-11, patcherMod 1.0.6 in `mods/`, not run in game. `snowLineY` 320 (build height): below it height alone never turns rain into snow; at and above it temperate and cold biomes always snow (a height gauge for flyers). Frozen and permanent seasons unaffected |
+| Snow line (3.4) | BUILT 2026-10-11, Creative Common 1.0.6 in `mods/`, not run in game. `snowLineY` 320 (build height): below it height alone never turns rain into snow; at and above it temperate and cold biomes always snow (a height gauge for flyers). Frozen and permanent seasons unaffected |
 | Snow seasons (3.4) | BUILT 2026-10-11, same jar. `season_types.json` `snow_seasons`: ocean, deep_ocean, meadow, basalt_cliffs, blooming_plateau, granite_cliffs, lush_valley, valley_clearing, white_cliffs snow in winter only |
 | Rain and cloud height (3.4) | 2026-10-11: Pretty Rain `cloudHeight` 191 -> 350 (`config/prettyrain.json5`); Rubidium Extra `cloud_height` 192 -> 350 (`config/sodium-extra-options.json`, vanilla clouds, which are off; Distant Horizons' clouds follow the same value via `DhCloudHeightMixin`). Both client, backed up in `configs_edited/root_config/` |
 
 **Files to open first:** `development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/SeasonTypes.java`
 (everything shared, with the design comment), then the mixins `Season*Mixin.java` in `mixin/` (Creative Calendar since
-2026-11-01, [creative_calendar.md](creative_calendar.md); before that patcherMod).
+2026-11-01, [creative_calendar.md](creative_calendar.md); before that Creative Common).
 
 **Knobs:** `season_types.json` (which biome is which, and `snow_seasons`, `/reload`); `config/creativecalendar-common.toml`
 `[seasons]`: `enabled` (false = Serene Seasons alone), `adaptiveRadius` (how far rivers/beaches look for land, default 64),
@@ -59,7 +69,7 @@ This is the mod alone, before the pack's season types. The per-biome result is s
 
 Serene Seasons has only two classes, tropical and temperate, plus blacklisted biomes where it does nothing. What a
 biome actually does also depends on two fields the class never looks at: its declared precipitation
-(`none` / `rain` / `snow`) and its base temperature. That splits the two classes into several behaviours (2.2 to 2.5).
+(`none` / `rain` / `snow`) and its base temperature. That splits the two classes into several behaviors (2.2 to 2.5).
 
 ### 2.1 Where in the code
 
@@ -148,7 +158,7 @@ look at temperature only.
 ### 2.6 Not weather, but by class too
 
 - **Grass and foliage tint:** tropical biomes use the wet/dry palette, temperate ones the sub-season palette. A
-  hardcoded list (swamp and some Biomes O' Plenty biomes) changes colour less.
+  hardcoded list (swamp and some Biomes O' Plenty biomes) changes color less.
 - **Crop fertility:** tropical biomes grow summer crops (and unlisted crops) all year; temperate biomes by season;
   anywhere below 0.15 right now grows winter crops only. A hardcoded infertile list names only a Biomes O' Plenty
   biome, so it does nothing here.
@@ -159,9 +169,9 @@ look at temperature only.
   spring cuts them to 0.5-4 days, summer brings thunder within 0.5-1.5 days.
 - **SeasonHUD** shows Wet/Dry in tropical biomes and the four seasons elsewhere.
 
-### 2.7 Summary: the effective behaviours
+### 2.7 Summary: the effective behaviors
 
-| Behaviour | Class | Weather over the year |
+| Behavior | Class | Weather over the year |
 |---|---|---|
 | tropical-wet | tropical, declares rain | rain except Mid Dry |
 | tropical-dry | tropical, declares none | dry except forced Mid Wet rain |
@@ -180,8 +190,8 @@ beaches off the gradient onto their land.
 
 | Type | Weather | Temperature | Tint | Crops (Serene Seasons fertility) | SeasonHUD |
 |---|---|---|---|---|---|
-| arid | none, all year (renderer and gameplay rain) | base, no seasonal offset | none | tropical rule: summer + unlisted crops, all year | Dry icon and colour, name "Arid", day N of the year / year length |
-| frozen | snow all year | at most 0.1, no offset; nothing melts | none | winter crops only | Winter icon and colour, name "Frozen", day N of the year |
+| arid | none, all year (renderer and gameplay rain) | base, no seasonal offset | none | tropical rule: summer + unlisted crops, all year | Dry icon and color, name "Arid", day N of the year / year length |
+| frozen | snow all year | at most 0.1, no offset; nothing melts | none | winter crops only | Winter icon and color, name "Frozen", day N of the year |
 | dry | wet/dry cycle, rain in Mid Wet only (Late Winter, Early Spring), whatever the biome declares | base | tropical | tropical rule | Dry / Wet |
 | tropical | wet/dry cycle, rain except Mid Dry (Serene Seasons' own rule for a biome that declares rain) | base | tropical | tropical rule | Dry / Wet |
 | temperate | Serene Seasons' temperate rain/snow by base temperature | seasonal offset, also above 0.8 | temperate | temperate rule | four seasons |
@@ -221,6 +231,7 @@ the call just before (`MutableBlockPos.set` in renderSnowAndRain, `getHeightmapP
 | `SeasonColorUtilMixin` | client | `SeasonColorUtil` | no tint for arid/frozen/permanent winter; permanent spring/summer/autumn tinted as their own sub-season |
 | `SeasonHudHelperMixin` | client | SeasonHUD `ForgeSeasonHelper` | adaptive biome; arid/frozen season, day of year, year length; permanent seasons: season, Early/Mid/Late part, day and length |
 | `SeasonHudCurrentSeasonMixin` | client | SeasonHUD `CurrentSeason.getTranslation(boolean)` | "Arid" / "Frozen" name (lang `desc.seasonhud.season.arid/.frozen`) |
+| `SereneSeasonsSrmMeltMixin` | server | Serene Seasons `RandomUpdateHandler` (@Pseudo, priority 1100) | with Snow! Real Magic loaded: `CalendarMixinPlugin.postApply` drops Snow! Real Magic's HEAD cancel of `onWorldTick` (call -> POP2), so Serene Seasons' snow and ice melt runs as before, `perf.seasonsMeltIntervalTicks` throttle included; its `meltInChunk` melts Snow! Real Magic's snowy plant to the plant ([snow_real_magic.md](snow_real_magic.md) R6, 2026-11-25) |
 | `PrettyRainSeasonMixin` | client | Pretty Rain `WeatherParticleSpawner` spawnParticle / getBiomeSound (@Pseudo) | both `getPrecipitation` reads answer from `SeasonTypes.precipitationAt`: adaptive column, season rule, rain or snow by seasonal temperature |
 
 ### 3.4 Snow line, cold, permanent seasons, snow seasons, rain and cloud height (2026-10-11)
@@ -292,7 +303,7 @@ melting sees 0.15 there whenever y80 rains, so those caps melt in the first warm
 (`WeatherParticleSpawner.update`). With `spawnAboveClouds` false it clamps the spawn y to `cloudHeight` (was 191).
 Above about y201 every particle then spawned more than 10 blocks below the camera, was flagged out of range on its
 first tick (`removeIfOOB`) and faded out at alpha 0, so nothing was visible. `cloudHeight` is now 350 (500 for a few
-hours on 10-11): rain is drawn up to about y360, and with the gauge, snow falls around a flyer between y320 and y360.
+hours on 2026-10-11): rain is drawn up to about y360, and with the gauge, snow falls around a flyer between y320 and y360.
 
 Performance: the number of spawn attempts per tick is the same at any height (`particleDensity` 75, storm 150, times
 the rain level). Each attempt does the same heightmap check, biome read and `SeasonTypes.precipitationAt` call wherever
@@ -311,7 +322,7 @@ Distant Horizons' `overrideVanillaGraphicsSettings`). The clouds on screen are D
 on every frame, ignoring the vanilla value. `DhCloudHeightMixin` (client, @Pseudo, require 1) redirects that
 `ILevelWrapper.getMaxHeight()` read in `CloudRenderHandler.preRender` to the vanilla cloud height - 200, so DH's clouds
 sit at the vanilla height (350, Rubidium Extra) and the one setting moves both layers. The same local drives DH's
-culling. Dimensions whose vanilla cloud height is NaN keep DH's own. DH's jar is in `patcherMod/libs/` for compiling;
+culling. Dimensions whose vanilla cloud height is NaN keep DH's own. DH's jar is in `creativeCommon/libs/` for compiling;
 a DH update that renames `preRender` will fail the mixin at startup (require 1), which is the signal to recheck.
 
 ## 4. Limits and decisions
@@ -326,7 +337,7 @@ a DH update that renames `preRender` will fail the mixin at startup (require 1),
   (terracotta, but a savanna), as is `arid_highlands` despite its name (packed mud and coarse dirt, no sand).
   `wooded_badlands` stays arid. `hot_shrubland` declares rain but is a dry grassland, so it rains in Mid Wet only.
 - **Savanna rain (decided 2026-10-09):** dry biomes rain in Mid Wet only, which is what Serene Seasons does for a
-  savanna (2 of 12 sub-seasons). The 10-08 build had them rain through all of Early, Mid and Late Wet; that was
+  savanna (2 of 12 sub-seasons). The 2026-10-08 build had them rain through all of Early, Mid and Late Wet; that was
   dropped. Jungles keep the mod's rule (rain except Mid Dry). How much rain that is: section 4.2.
 - **Oceans have seasonal weather, but only frozen oceans get seasonal ice (decided 2026-10-09).** Serene Seasons
   blacklists oceans by default because its temperature also drives freezing. Ocean and cold ocean (base 0.5) read
@@ -335,20 +346,20 @@ a DH update that renames `preRender` will fail the mixin at startup (require 1),
   (`shouldFreezeWarmEnoughToRainHook`, inside `Biome.shouldFreeze`) with vanilla's temperature for any ocean that is
   not frozen-tagged, so they never ice over. Frozen oceans keep the seasonal value, held at 0.1, so their open-water
   patches (temperature modifier `frozen`, 0.2) freeze over with time and never melt. Warm and lukewarm oceans never
-  cool. Rivers and beaches are not oceans: they freeze when their land does. Lukewarm, ocean and deep ocean were not in the request; they were tagged to match their neighbours
+  cool. Rivers and beaches are not oceans: they freeze when their land does. Lukewarm, ocean and deep ocean were not in the request; they were tagged to match their neighbors
   (lukewarm borders jungles and savannas, ocean borders plains and forests). Untag a list entry to give that ocean
   back to the blacklist.
 - **Frozen is capped, not offset:** frozen biomes read min(temperature, 0.1). Height still makes peaks colder.
   `siberian_taiga` and `skylands_winter` (base 0.2) now snow all year instead of raining in summer.
 - **Adaptive tint is per biome:** Serene Seasons' grass/foliage tint gets the biome but no position inside its
-  colour helpers (`SeasonColorUtil`), so river and beach grass keeps the temperate tint. The resolvers that do
+  color helpers (`SeasonColorUtil`), so river and beach grass keeps the temperate tint. The resolvers that do
   have x/z are Serene Seasons' own lambdas assigned to `BiomeColors.GRASS_COLOR_RESOLVER` / `FOLIAGE_COLOR_RESOLVER`
   at client setup; patching them means targeting synthetic `lambda$` methods, which is fragile. Not done.
 - **Adaptive on the renderer uses a recorded column:** the alternative, redirecting the biome lookup in
   LevelRenderer, collides with Serene Seasons' own @Redirect on the same call (a second redirect fails to apply).
 - **The HUD's own setting "show tropical seasons"** is not consulted for arid/frozen: they always show.
 - **SeasonHUD uses Dry/Winter icons:** its season enum can't take new entries; arid and frozen borrow the Dry and
-  Winter icon and colour, with their own names.
+  Winter icon and color, with their own names.
 - **Other dimensions:** Serene Seasons only runs in the overworld; the tags do nothing in the pack's own
   dimensions (vanilla rules there).
 - **Worldgen** (WorldGenRegion) keeps vanilla rules, as Serene Seasons does: freeze-top-layer and snow at
@@ -380,7 +391,7 @@ So:
 - **Volcanoes do sit among jungles.** volcanic_peaks borders jungles (21%) about as often as savannas and brushland
   (28%), plus badlands, and reaches into the temperate band (forest, spruce taiga) about a fifth of the time.
 - **stony_peaks is hot only.** All its samples are in the warm band, and it pairs with volcanic_peaks. Its
-  neighbours are jungles and savannas; it is never near snow apart from where a range runs into frozen peaks (2%).
+  neighbors are jungles and savannas; it is never near snow apart from where a range runs into frozen peaks (2%).
 - **The snowy peaks are not cold-band biomes.** jagged_peaks and frozen_peaks sit mostly in the temperate band, so
   half of what surrounds them is meadow, dark forest, plains and taiga, all untagged temperate, which rain in summer
   while the peaks snow all year. That's the "out of step" rows in weather_by_biome.md 2.3; height makes them cold
@@ -390,7 +401,7 @@ So:
 - **Peaks are picked by erosion and weirdness, temperature picks which peak.** The same mountain ridge changes name
   as it crosses bands: stony_peaks/volcanic_peaks in the warm band, rocky_mountains, jagged/frozen peaks in the
   temperate and cold bands, scarlet/emerald peaks in the frozen band. That's why volcanic_peaks shows frozen/jagged
-  peaks as a neighbour 5% of the time.
+  peaks as a neighbor 5% of the time.
 
 ### 4.2 How often it rains
 
@@ -503,7 +514,7 @@ Not covered by this: anything client side (what the renderer draws, splashes, ti
 
 ### 6.3 Scratch server probe (2026-10-09): dry, temperate, oceans
 
-Same setup with the 10-09 jar (pack server config, so oceans and `minecraft:river` stay on the blacklist). For each
+Same setup with the 2026-10-09 jar (pack server config, so oceans and `minecraft:river` stay on the blacklist). For each
 biome and sub-season: `BiomeConfig.usesTropicalSeasons`, `enablesSeasonalEffects`,
 `SeasonHooks.shouldRainInBiomeInSeason` and `getBiomeTemperatureInSeason` at y64 (each call at its own position:
 the temperature cache is keyed by position, so reusing one position returns the first biome's value). No mixin
@@ -539,44 +550,44 @@ Ice, same day after the ocean-ice change, at real ocean positions from the grid 
 
 Set the season with `/season set <SUB_SEASON>` (Serene Seasons takes the sub-season names: `EARLY_SPRING` ...
 `LATE_WINTER`; it jumps to the start of that sub-season) and force rain with `/weather rain`. The deployed pack
-(patcherMod 1.0.6 or later, live since pack 1.0.6) has everything below; no jar to install.
+(Creative Common 1.0.6 or later, live since pack 1.0.6) has everything below; no jar to install.
 
-- [ ] **WE-01 boot:** start the game and join a world → no mixin errors in `logs/latest.log` mentioning `Season` (grep `InvalidInjection\|Season.*Mixin`)
-- [ ] **WE-02 desert dry:** desert, rain, any season → no rain drawn, no rain sound, a fire on sand keeps burning
-- [ ] **WE-03 badlands dry:** eroded badlands, rain, `/season set spring` (Mid Wet early on) → no rain
-- [ ] **WE-04 savanna Mid Wet only (changed 10-09):** savanna, rain: `LATE_WINTER` and `EARLY_SPRING` → rain; `EARLY_WINTER`, `MID_SPRING`, `MID_SUMMER` → no rain
-- [ ] **WE-05 jungle:** jungle, rain, summer → rain except in late summer / early autumn (Mid Dry)
-- [ ] **WE-06 frozen summer:** snowy plains or siberian taiga, rain, `/season set summer` → snow falls; snow layers stay
-- [ ] **WE-07 temperate unchanged:** plains, rain → rain in summer, snow in winter
-- [ ] **WE-08 desert river:** river (or warm river) through a desert, rain, winter → no rain or snow over the water
-- [ ] **WE-09 jungle river:** river through a jungle, rain, winter → rain, no snow
-- [ ] **WE-10 plains river:** river through plains, rain, winter → snow, like the plains around it
-- [ ] **WE-11 beach:** beach next to a desert, rain → dry; beach next to plains in winter → snow
-- [ ] **WE-12 HUD arid:** SeasonHUD in a desert → Dry icon, "Arid", with day N / year length counting up
-- [ ] **WE-13 HUD frozen:** SeasonHUD in snowy plains → Winter icon, "Frozen", day N / year length
-- [ ] **WE-14 HUD river:** stand in a river in a desert → "Arid"; in a jungle river → Wet/Dry
-- [ ] **WE-15 tint:** badlands grass and savanna-badlands trees keep one colour through `/season set` changes; plains change
+- [ ] **WE-01 boot:** start the game and join a world -> no mixin errors in `logs/latest.log` mentioning `Season` (grep `InvalidInjection\|Season.*Mixin`)
+- [ ] **WE-02 desert dry:** desert, rain, any season -> no rain drawn, no rain sound, a fire on sand keeps burning
+- [ ] **WE-03 badlands dry:** eroded badlands, rain, `/season set spring` (Mid Wet early on) -> no rain
+- [ ] **WE-04 savanna Mid Wet only (changed 2026-10-09):** savanna, rain: `LATE_WINTER` and `EARLY_SPRING` -> rain; `EARLY_WINTER`, `MID_SPRING`, `MID_SUMMER` -> no rain
+- [ ] **WE-05 jungle:** jungle, rain, summer -> rain except in late summer / early autumn (Mid Dry)
+- [ ] **WE-06 frozen summer:** snowy plains or siberian taiga, rain, `/season set summer` -> snow falls; snow layers stay
+- [ ] **WE-07 temperate unchanged:** plains, rain -> rain in summer, snow in winter
+- [ ] **WE-08 desert river:** river (or warm river) through a desert, rain, winter -> no rain or snow over the water
+- [ ] **WE-09 jungle river:** river through a jungle, rain, winter -> rain, no snow
+- [ ] **WE-10 plains river:** river through plains, rain, winter -> snow, like the plains around it
+- [ ] **WE-11 beach:** beach next to a desert, rain -> dry; beach next to plains in winter -> snow
+- [ ] **WE-12 HUD arid:** SeasonHUD in a desert -> Dry icon, "Arid", with day N / year length counting up
+- [ ] **WE-13 HUD frozen:** SeasonHUD in snowy plains -> Winter icon, "Frozen", day N / year length
+- [ ] **WE-14 HUD river:** stand in a river in a desert -> "Arid"; in a jungle river -> Wet/Dry
+- [ ] **WE-15 tint:** badlands grass and savanna-badlands trees keep one color through `/season set` changes; plains change
 - [ ] **WE-16 crops:** superseded by crop seasons (crops.md CR-90, CR-96): wheat in a desert reads off in the dry season, wheat in snowy plains (frozen) off all year. Was: wheat on farmland in a desert in winter grows; wheat in snowy plains in summer does not (Serene Seasons fertility)
-- [ ] **WE-18 dry grasslands:** arid highlands and hot shrubland (declares rain), rain: `LATE_WINTER` → rain; `MID_SPRING` → none. HUD shows Wet/Dry
-- [ ] **WE-19 painted mountains:** rain, any sub-season → nothing falls; HUD "Arid"
-- [ ] **WE-20 temperate highlands:** rain, `MID_WINTER` → snow; `MID_SUMMER` → rain. HUD shows Winter/Summer, not Wet/Dry
-- [ ] **WE-21 cold ocean:** out at sea in a cold or plain ocean, rain, `MID_WINTER` → snow over the water, but no ice forms along the shore even after several minutes; `MID_SUMMER` → rain
-- [ ] **WE-22 warm ocean:** rain, `MID_WINTER` → rain (no snow, no ice); `LATE_SUMMER` → nothing (Mid Dry)
-- [ ] **WE-23 frozen ocean:** rain, `MID_SUMMER` → snow; open water between ice sheets freezes over with time
-- [ ] **WE-24 Pretty Rain:** warm river through a desert, rain, any season → no rain particles or rain sound over the water (sand dust where the bed is sand is fine); plains, rain, `MID_WINTER` → snow particles, not rain
-- [ ] **WE-25 Cool Rain:** Cool Rain (added in 1.0.5) plays its own per-block rain sounds from a HEAD inject in the client rain tick and reads the biome's own precipitation (`Biome.getPrecipitation`), not `SeasonTypes.precipitationAt`; not checked against the season types. Warm river through a desert, rain, any season → no rain sound over the water (if Cool Rain's sounds play there, it needs the same treatment as `PrettyRainSeasonMixin`); plains, rain, `MID_SUMMER` → Cool Rain's per-block sounds (leaves, metal, glass) play
-- [ ] **WE-26 skylands summer:** `terralith:skylands_summer` (`/locate biome`), rain, `EARLY_SPRING`, `MID_SPRING` and `MID_WINTER` → rain every time, never snow; HUD "Summer"
-- [ ] **WE-27 ocean winter only:** `minecraft:ocean` out at sea, rain: `EARLY_SPRING` and `LATE_AUTUMN` → rain; `EARLY_WINTER` → snow. `minecraft:cold_ocean` (cold): `EARLY_SPRING` and `LATE_AUTUMN` → snow, `MID_SPRING` → rain, no ice forms in any season
-- [ ] **WE-28 snow line:** plains or birch forest, rain, `MID_SUMMER`: stand on the highest ground below y320 → rain, not snow; generated snow on high ground (birch taiga) melts over time
-- [ ] **WE-29 frozen keeps snow:** frozen peaks or jagged peaks, rain, `MID_SUMMER` → snow at the summit
+- [ ] **WE-18 dry grasslands:** arid highlands and hot shrubland (declares rain), rain: `LATE_WINTER` -> rain; `MID_SPRING` -> none. HUD shows Wet/Dry
+- [ ] **WE-19 painted mountains:** rain, any sub-season -> nothing falls; HUD "Arid"
+- [ ] **WE-20 temperate highlands:** rain, `MID_WINTER` -> snow; `MID_SUMMER` -> rain. HUD shows Winter/Summer, not Wet/Dry
+- [ ] **WE-21 cold ocean:** out at sea in a cold or plain ocean, rain, `MID_WINTER` -> snow over the water, but no ice forms along the shore even after several minutes; `MID_SUMMER` -> rain
+- [ ] **WE-22 warm ocean:** rain, `MID_WINTER` -> rain (no snow, no ice); `LATE_SUMMER` -> nothing (Mid Dry)
+- [ ] **WE-23 frozen ocean:** rain, `MID_SUMMER` -> snow; open water between ice sheets freezes over with time
+- [ ] **WE-24 Pretty Rain:** warm river through a desert, rain, any season -> no rain particles or rain sound over the water (sand dust where the bed is sand is fine); plains, rain, `MID_WINTER` -> snow particles, not rain
+- [ ] **WE-25 Cool Rain:** Cool Rain (added in 1.0.5) plays its own per-block rain sounds from a HEAD inject in the client rain tick and reads the biome's own precipitation (`Biome.getPrecipitation`), not `SeasonTypes.precipitationAt`; not checked against the season types. Warm river through a desert, rain, any season -> no rain sound over the water (if Cool Rain's sounds play there, it needs the same treatment as `PrettyRainSeasonMixin`); plains, rain, `MID_SUMMER` -> Cool Rain's per-block sounds (leaves, metal, glass) play
+- [ ] **WE-26 skylands summer:** `terralith:skylands_summer` (`/locate biome`), rain, `EARLY_SPRING`, `MID_SPRING` and `MID_WINTER` -> rain every time, never snow; HUD "Summer"
+- [ ] **WE-27 ocean winter only:** `minecraft:ocean` out at sea, rain: `EARLY_SPRING` and `LATE_AUTUMN` -> rain; `EARLY_WINTER` -> snow. `minecraft:cold_ocean` (cold): `EARLY_SPRING` and `LATE_AUTUMN` -> snow, `MID_SPRING` -> rain, no ice forms in any season
+- [ ] **WE-28 snow line:** plains or birch forest, rain, `MID_SUMMER`: stand on the highest ground below y320 -> rain, not snow; generated snow on high ground (birch taiga) melts over time
+- [ ] **WE-29 frozen keeps snow:** frozen peaks or jagged peaks, rain, `MID_SUMMER` -> snow at the summit
 - [ ] **WE-30 rain height and gauge:** plains, rain, `MID_SUMMER`, fly (creative) up from the ground: rain around you up to y319, snow from y320 to about y360, nothing above. F3 particle count (`P:`) stays at or below the ground-level count
-- [ ] **WE-31 snow seasons reload:** move a biome into `snow_seasons` (e.g. `"minecraft:plains": ["mid_winter"]`), `/reload`, rain, `EARLY_WINTER` in plains → rain
-- [ ] **WE-32 cold:** taiga, rain: `LATE_AUTUMN`, `MID_WINTER`, `EARLY_SPRING` → snow; `MID_SPRING`, `MID_AUTUMN` → rain (before: snow). Windswept hills `LATE_SPRING` → rain. HUD shows the normal four seasons
-- [ ] **WE-33 skylands winter:** `terralith:skylands_winter`, rain, `MID_SUMMER` → snow; HUD shows "Winter" (not "Frozen") with day N of the year; grass keeps its colour across `/season set`; wheat does not grow, a winter crop does
-- [ ] **WE-34 skylands spring:** HUD with sub-seasons on: `/season set EARLY_WINTER` → "Early Spring", day 1 of 30 (24 in single-player), rain → snow; `/season set EARLY_SPRING` → "Mid Spring", day 1 of 60 (48), rain → rain; `/season set EARLY_AUTUMN` → "Late Spring", day 1 of 30 (24). Grass tint follows (Early Spring tint in world winter). Spring crops grow in world summer
-- [ ] **WE-35 skylands autumn:** `/season set EARLY_SPRING` → "Early Autumn" day 1 of 30 (24 in single-player), rain; `EARLY_SUMMER` → "Mid Autumn" day 1 of 60 (48); `EARLY_WINTER` → "Late Autumn" day 1 of 30 (24), snow. HUD with sub-seasons off: "Autumn", day N of 120 (96)
-- [ ] **WE-36 clouds:** overworld, look up from the ground and fly up: Distant Horizons' clouds at y350 (fly through them there; nothing at y520); rain particles reach the cloud layer. Turn vanilla clouds on (Video Settings) → vanilla layer at the same height
-- [ ] **WE-17 switch off:** `[seasons] enabled = false` in creativecalendar-common.toml, rejoin → deserts rain again in Mid Wet (Serene Seasons alone)
+- [ ] **WE-31 snow seasons reload:** move a biome into `snow_seasons` (e.g. `"minecraft:plains": ["mid_winter"]`), `/reload`, rain, `EARLY_WINTER` in plains -> rain
+- [ ] **WE-32 cold:** taiga, rain: `LATE_AUTUMN`, `MID_WINTER`, `EARLY_SPRING` -> snow; `MID_SPRING`, `MID_AUTUMN` -> rain (before: snow). Windswept hills `LATE_SPRING` -> rain. HUD shows the normal four seasons
+- [ ] **WE-33 skylands winter:** `terralith:skylands_winter`, rain, `MID_SUMMER` -> snow; HUD shows "Winter" (not "Frozen") with day N of the year; grass keeps its color across `/season set`; wheat does not grow, a winter crop does
+- [ ] **WE-34 skylands spring:** HUD with sub-seasons on: `/season set EARLY_WINTER` -> "Early Spring", day 1 of 30 (24 in single-player), rain -> snow; `/season set EARLY_SPRING` -> "Mid Spring", day 1 of 60 (48), rain -> rain; `/season set EARLY_AUTUMN` -> "Late Spring", day 1 of 30 (24). Grass tint follows (Early Spring tint in world winter). Spring crops grow in world summer
+- [ ] **WE-35 skylands autumn:** `/season set EARLY_SPRING` -> "Early Autumn" day 1 of 30 (24 in single-player), rain; `EARLY_SUMMER` -> "Mid Autumn" day 1 of 60 (48); `EARLY_WINTER` -> "Late Autumn" day 1 of 30 (24), snow. HUD with sub-seasons off: "Autumn", day N of 120 (96)
+- [ ] **WE-36 clouds:** overworld, look up from the ground and fly up: Distant Horizons' clouds at y350 (fly through them there; nothing at y520); rain particles reach the cloud layer. Turn vanilla clouds on (Video Settings) -> vanilla layer at the same height
+- [ ] **WE-17 switch off:** `[seasons] enabled = false` in creativecalendar-common.toml, rejoin -> deserts rain again in Mid Wet (Serene Seasons alone)
 
 ## 9. History
 
@@ -588,14 +599,14 @@ Set the season with `/season set <SUB_SEASON>` (Serene Seasons takes the sub-sea
   quirks, blacklist, tint/fertility/frequency, summary of effective behaviours. Savanna wet season marked as a design
   choice awaiting confirmation.
 - 2026-10-09: user decisions. New type **dry** (every savanna, shrublands, brushland, arid_highlands,
-  savanna_badlands): rain in Mid Wet only, Serene Seasons' own savanna behaviour; the three-wet-season rule is gone.
+  savanna_badlands): rain in Mid Wet only, Serene Seasons' own savanna behavior; the three-wet-season rule is gone.
   New type **temperate** (seasonal offset even above 0.8): temperate_highlands, ocean, cold ocean. painted_mountains
   arid. Oceans tagged (frozen -> frozen, warm/lukewarm -> tropical) and tagged biomes now override the blacklist.
-  Rain frequency, mountain neighbours and generation snow written up in section 4.1-4.3. Scratch probe 6.3. Then: rocky_mountains frozen, stony/volcanic peaks and crater tropical; jar installed in mods/.
+  Rain frequency, mountain neighbors and generation snow written up in section 4.1-4.3. Scratch probe 6.3. Then: rocky_mountains frozen, stony/volcanic peaks and crater tropical; jar installed in mods/.
   Then: cold and plain oceans no longer ice over (snow only); frozen oceans still freeze. Probe in 6.3, jar reinstalled.
 - 2026-10-09: "arid warm river rains" traced to Pretty Rain replacing the vanilla weather renderer (section 7).
   `PrettyRainSeasonMixin` + `SeasonTypes.precipitationAt`; jar built, not installed.
-- 2026-10-11: ships in pack 1.0.5 (staged, not deployed): patcherMod 1.0.5 in `mods/` holds the season types and
+- 2026-10-11: ships in pack 1.0.5 (staged, not deployed): Creative Common 1.0.5 in `mods/` holds the season types and
   `PrettyRainSeasonMixin`; Pretty Rain and Cool Rain are new mods in the same payload. Cool Rain's rain sounds come
   from its own client mixin that reads the biome's precipitation directly, so they may ignore the season types
   (WE-25 added, not fixed).
@@ -603,7 +614,7 @@ Set the season with `/season set <SUB_SEASON>` (Serene Seasons takes the sub-sea
   CEConfig `[seasons] snowLineMinY` (500), `season_types.json` `snow_seasons` -> tags `creativeengineering:snow/no_*`
   (seasontags.js, checked in the pack's Rhino). ocean and deep_ocean snow in winter only, skylands_summer never.
   Generator models both and lists the rest in weather_by_biome.md 2.8. Pretty Rain `cloudHeight` 191 -> 500.
-  patcherMod 1.0.6 built and installed in `mods/` (1.0.5 moved to jar_archive/displaced); not run in game
+  Creative Common 1.0.6 built and installed in `mods/` (1.0.5 moved to jar_archive/displaced); not run in game
   (WE-26..31).
 - 2026-10-11 (later still): user's picks from the 2.8 list. New type **cold** (21 biomes: snow Late Autumn to Early
   Spring only, `seasonTemperature` cap/floor); the rest of the list winter only via `snow_seasons`; skylands_summer
@@ -617,4 +628,7 @@ Set the season with `/season set <SUB_SEASON>` (Serene Seasons takes the sub-sea
   not run in game.
 - 2026-10-14: ships in pack **1.0.6** (DEPLOYED 2026-10-14, update from 1.0.4; 1.0.5 was never deployed): the season types
   and Pretty Rain mixin from 1.0.5 plus the 2026-10-11 snow line, snow seasons, cold type, permanent skylands seasons
-  and `DhCloudHeightMixin`, all in patcherMod 1.0.6. Not run in game (WE-26 to WE-36). [plan_1.0.6.md](plan_1.0.6.md).
+  and `DhCloudHeightMixin`, all in Creative Common 1.0.6. Not run in game (WE-26 to WE-36). [plan_1.0.6.md](plan_1.0.6.md).
+- 2026-11-25: Snow! Real Magic fold-in (`mod-integration #19`): Serene Seasons' melt kept under Snow! Real Magic, which
+  cancels it (`SereneSeasonsSrmMeltMixin`, 3.3); Snow! Real Magic's own season melt off by its config (`snowNeverMelt`)
+  and its ice melt by `SrmWorldTickMixin` (Compat), so snow and ice melt by the same rules as before it was added.

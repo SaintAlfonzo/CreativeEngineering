@@ -1,13 +1,30 @@
 # Hearth crow: spawn crash fix and the swap from Alex's Mobs' crow (2026-11-10)
 
-Status: **BUILT 2026-11-10, not installed (the game was running), not run.** Creative Delight and Creative Common jars built; scratch rows SQ-HCS-01 to -12, CQ-HCS-01, rewritten SQ-HH crow rows. Deviations in section 10. Was: PLANNED. One build (owner 2026-11-10): crash fix, H&H crow port, AM crow drop, nest-driven
+Status: **BUILT 2026-11-10, not installed (the game was running), not run.** Creative Delight and Creative Common jars built; scratch rows SQ-HCS-01 to -12, CQ-HCS-01, rewritten SQ-HH crow rows. Deviations in section 10. Was: PLANNED. One build (owner, 2026-11-10): crash fix, H&H crow port, AM crow drop, nest-driven
 spawning and the new nest placements land together. Supersedes the "mechanics on Alex's Mobs' crow" route (D2) in
 [plan_hearth_crow_salt.md](plan_hearth_crow_salt.md) and [hearth_and_harvest.md](hearth_and_harvest.md) 3.2 / 5.4, and
-settles the crow evaluation of N21 / N26-2 in favour of the Hearth and Harvest crow. TODO rows: `creativedelight/members #54`
+settles the crow evaluation of N21 / N26-2 in favor of the Hearth and Harvest crow. TODO rows: `creativedelight/members #54`
 (crash), `blocks/new #19` (crow mechanics), `largecontent/mod-additions #10` (H&H port), `#60` (nests), `mobs/tweaks #23`
 (crows and nests in villages).
 
 ## 0. Owner decisions 2026-11-10
+
+<!-- generated:status_index begin open_work sha1=3edf32c43ffd -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 4, Testing 6), 1 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `blocks/new #22` | Planned | S P T | Manure buildup system |
+| `gameplay/misc #17` | Planned | S C P | Feather fluff |
+| `gameplay/misc #18` | Planned | C P | Dreamcatcher: tooltip, placeable, sleep rewards |
+| `ui/names #11` | Planned | S C P | Wardrobe backpacks: rename, no slots tooltip, no storage |
+| `blocks/new #19` | Testing | S+ C P T | H&H scarecrow, salt lick, crow mechanics (on the H&H crow since 2026-11-10) |
+| `blocks/new #21` | Testing | S P | Pitchfork: Pinned rules (3 s on players; bosses, flying and swimming mobs exempt) |
+| `farming/crops #8` | Testing | S+ C P | Watering can |
+| `farming/crops #32` | Testing | S+ C P | Create spout gun wets farmland |
+| `largecontent/mod-additions #10` | Testing | none | Examine Hearth and Harvest in full |
+| `locate #6` | Testing | S+ P T | Corn maze cannot be located within the 120 s search deadline |
+<!-- generated:status_index end open_work -->
 
 | Id | Decision |
 |---|---|
@@ -72,7 +89,7 @@ crash. So "crows spawn near nests" cannot be built as a filter. It has to be inv
 - **Config** (`hearthandharvest-common.toml [crow]`): `nestFlockSize` 2 to 3, `nestCrowCap` 3, `nestCrowRange` 24,
   `nestRespawnMinutes` 5, `nestPlayerRange` 48, `playerNestsSpawnCrows` false. Removed: `spawnNearNests`, `spawnRadius`,
   `cropRequirement`, `denySpawnsElsewhere`.
-- **Crops** no longer affect spawning. They still draw crows through behaviour (`CrowEatCropsGoal`), and village roof nests
+- **Crops** no longer affect spawning. They still draw crows through behavior (`CrowEatCropsGoal`), and village roof nests
   put crows beside village farms.
 
 ## 3. O3 broken down: animations (resolved, no call needed)
@@ -198,7 +215,7 @@ jar in `downloads/` has no crow). Skill `port`. Ids: `hearthandharvest:crow`, `h
 | N1 | Numbers: flock 2 to 3, cap 3 within 24, refill every 5 min, player within 48 | as listed |
 | N2 | Tree nest rate 1 in 6 chunks of temperate forest; roof chance 25 percent per house | as listed |
 | N3 | Loot: two tables as 5.3, about half the nests empty | as listed |
-| N4 | TODO #60 rest: rename "Nest" to "Crow Nest" (lang) and the straw recipes in this build: crafting a nest gives 2 `i.straw`, milling it gives 3 (recipes through `global.NCH`, one-way, no nest from straw) | both in (owner 2026-11-10) |
+| N4 | TODO #60 rest: rename "Nest" to "Crow Nest" (lang) and the straw recipes in this build: crafting a nest gives 2 `i.straw`, milling it gives 3 (recipes through `global.NCH`, one-way, no nest from straw) | both in (owner, 2026-11-10) |
 
 ## 8. Scratch queue rows (add when built)
 

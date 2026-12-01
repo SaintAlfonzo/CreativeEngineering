@@ -8,6 +8,15 @@ count), `mobs/tweaks #7` (seagulls), scratchpad 2026-10-29 (reskinning).
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=235518adf4c7 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `items/storage-and-item-loss #9` | Testing | S+ C P | Lunchbox tiers, skins and dye |
+| `mobs/tweaks #7` | Testing | S~ P | Seagulls can't take lunchboxes |
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
 | Netherite Lunchbox (18 slots, 2 x 9, fire resistant) | BUILT 2026-10-29, scratch server PASSED r1031 (2026-10-31, SQ-LB-01), in game pending |
@@ -20,7 +29,7 @@ count), `mobs/tweaks #7` (seagulls), scratchpad 2026-10-29 (reskinning).
 | Food only through the item handler too (`LunchboxFoodOnlyMixin`) | BUILT 2026-11-15 (plan_post_scratch_1115.md D1), not installed; SQ-PS15-13 |
 | Seagulls ignore all lunchboxes (inventory and dropped) | BUILT 2026-10-29, untested (MT-26 in [mob_block_tweaks.md](mob_block_tweaks.md)) |
 
-- **Pending:** the in-game suite (section 7); the client checks are CQ-LB-01 (LB-01, -02, -07 to -11). Scratch rows SQ-LB-01, -02 PASSED r1031 (2026-10-31) with patcherMod
+- **Pending:** the in-game suite (section 7); the client checks are CQ-LB-01 (LB-01, -02, -07 to -11). Scratch rows SQ-LB-01, -02 PASSED r1031 (2026-10-31) with Creative Common
   1.1.04 and Creative Delight 1.0.0.
 - **Files to open:** section 5.
 - **Knobs:** none in config. The slot count of the new tier is fixed at registration (`LunchboxItems.NETHERITE_SLOTS`).
@@ -63,7 +72,7 @@ The ids keep Spice of Life's names so existing boxes and their contents carry ov
 
 ## 3. What the pack changes
 
-1. **Netherite tier.** patcherMod registers `creativedelight:netherite_lunchbox` (`LunchboxItems`), 18 slots, fire
+1. **Netherite tier.** Creative Common registers `creativedelight:netherite_lunchbox` (`LunchboxItems`), 18 slots, fire
    resistant, only when Spice of Life is loaded.
 2. **Looks.** New item models in `kubejs/assets/solapplepie/models/item/` point Lunchbox at the copper texture and
    Golden Lunchbox at the iron texture. Spice of Life's own `lunchbox.png` and `golden_lunchbox.png` are untouched:
@@ -95,7 +104,7 @@ The ids keep Spice of Life's names so existing boxes and their contents carry ov
 
 Rendering: two item properties, `creativeengineering:lunchbox_skin` (position in `Lunchboxes.SKINS` + 1) and
 `creativeengineering:lunchbox_dyed`, drive the model overrides. Each look has a plain model (the drawn texture) and a
-dyed model: layer 0 is a greyscale copy of the base (tinted by the item colour handler), layer 1 the outline and
+dyed model: layer 0 is a greyscale copy of the base (tinted by the item color handler), layer 1 the outline and
 latches. `tools/gen_lunchbox_looks.py` writes those textures and every model from the source art.
 
 ## 4. Limits and decisions
@@ -148,28 +157,28 @@ with no step for the skin, and Supplementaries' recipe would compete with the pa
 
 ## 7. In-game test suite
 
-- [ ] **LB-01 Names and looks:** JEI search "lunchbox" → Lunchbag (paper), Copper Lunchbox (copper), Iron Lunchbox
+- [ ] **LB-01 Names and looks:** JEI search "lunchbox" -> Lunchbag (paper), Copper Lunchbox (copper), Iron Lunchbox
   (iron), Netherite Lunchbox (netherite); open each: screen titles match, 5 / 9 / 14 / 18 slots, 18 = two rows of 9.
-- [ ] **LB-02 Tooltip:** hover each → `Food slots: 5` / `9` / `14` / `18` under the name.
-- [ ] **LB-03 Copper recipe:** 6 copper ingots + an empty Bundle → Copper Lunchbox. A Bundle holding items → no result.
-- [ ] **LB-04 Iron upgrade keeps food:** Copper Lunchbox with 3 foods + 6 iron ingots → Iron Lunchbox with the same 3
+- [ ] **LB-02 Tooltip:** hover each -> `Food slots: 5` / `9` / `14` / `18` under the name.
+- [ ] **LB-03 Copper recipe:** 6 copper ingots + an empty Bundle -> Copper Lunchbox. A Bundle holding items -> no result.
+- [ ] **LB-04 Iron upgrade keeps food:** Copper Lunchbox with 3 foods + 6 iron ingots -> Iron Lunchbox with the same 3
   foods in the same slots; rename the copper box first, the name stays.
 - [ ] **LB-05 Netherite upgrade:** smithing table, Iron Lunchbox (with food) in slot 0. Netherite Ingot without a
-  template → nothing; Netherite Upgrade template + ingot → Netherite Lunchbox, food kept, template used up.
-- [ ] **LB-06 Fire:** drop a Netherite Lunchbox in lava → it floats, not burnt. Iron Lunchbox → burns.
-- [ ] **LB-07 Skin, lower tier:** Iron Lunchbox in slot 0, empty Copper Lunchbox in slot 1 (no template) → Iron Lunchbox
-  with the copper look, still 14 slots, contents kept; the copper box is used up. Copper box with food in it → no
-  result. A Netherite Lunchbox as the skin on an Iron Lunchbox → no result.
-- [ ] **LB-08 Skin, basket:** Lunchbag + each berry basket → basket look in hand, inventory, dropped.
-- [ ] **LB-09 Dye:** Copper Lunchbox + red dye → red base, dark outline and gold latches unchanged; + blue dye again →
-  mixed color like leather armor; tooltip "Dyed". Basket-skinned box + dye → no result.
-- [ ] **LB-10 Dyed skin:** dye an Iron Lunchbox wearing the copper skin → copper-shaped box with dyed base.
-- [ ] **LB-11 Soap:** dyed and skinned box + Soap → dye gone, skin stays; + Soap again → own look; undyed unskinned box +
-  Soap → no result. Contents kept each time.
-- [ ] **LB-12 Seagulls:** stand on a beach with only lunchboxes (with food inside) and one Bread in the inventory →
-  gulls take the Bread, never a box. Drop a lunchbox near gulls → they ignore it (MT-26).
+  template -> nothing; Netherite Upgrade template + ingot -> Netherite Lunchbox, food kept, template used up.
+- [ ] **LB-06 Fire:** drop a Netherite Lunchbox in lava -> it floats, not burnt. Iron Lunchbox -> burns.
+- [ ] **LB-07 Skin, lower tier:** Iron Lunchbox in slot 0, empty Copper Lunchbox in slot 1 (no template) -> Iron Lunchbox
+  with the copper look, still 14 slots, contents kept; the copper box is used up. Copper box with food in it -> no
+  result. A Netherite Lunchbox as the skin on an Iron Lunchbox -> no result.
+- [ ] **LB-08 Skin, basket:** Lunchbag + each berry basket -> basket look in hand, inventory, dropped.
+- [ ] **LB-09 Dye:** Copper Lunchbox + red dye -> red base, dark outline and gold latches unchanged; + blue dye again ->
+  mixed color like leather armor; tooltip "Dyed". Basket-skinned box + dye -> no result.
+- [ ] **LB-10 Dyed skin:** dye an Iron Lunchbox wearing the copper skin -> copper-shaped box with dyed base.
+- [ ] **LB-11 Soap:** dyed and skinned box + Soap -> dye gone, skin stays; + Soap again -> own look; undyed unskinned box +
+  Soap -> no result. Contents kept each time.
+- [ ] **LB-12 Seagulls:** stand on a beach with only lunchboxes (with food inside) and one Bread in the inventory ->
+  gulls take the Bread, never a box. Drop a lunchbox near gulls -> they ignore it (MT-26).
 - [ ] **LB-14 Eaten food counts, not the box:** fill a Netherite Lunchbox with 3 foods never eaten, eat from it
-  3 times → the Spice of Life food book lists those 3 foods and never a lunchbox; diversity rises each time; a
+  3 times -> the Spice of Life food book lists those 3 foods and never a lunchbox; diversity rises each time; a
   seasoned food eaten from the box gives its seasoning bonus; a bowl food returns the bowl to the inventory.
 - [ ] **LB-15 Food only:** a pumpkin pie, an apple pie and a stick are refused by the screen and by a script insert
   through the item handler; cooked beef goes in both ways (SQ-PS15-13).
@@ -179,7 +188,7 @@ with no step for the skin, and Supplementaries' recipe would compete with the pa
 
 - 2026-10-29: built. Owner decisions in section 4. Textures from the owner's art (`copper_lunchbox.png`,
   `iron_lunchbox.png`, `netherite_lunchbox.png`, two outline masks; moved from `kubejs/assets/` into
-  `kubejs/assets/solapplepie/textures/items/`, the `ntherite` typo fixed). patcherMod and Creative Delight built and
+  `kubejs/assets/solapplepie/textures/items/`, the `ntherite` typo fixed). Creative Common and Creative Delight built and
   installed. Changelog bullets in `unreleased.md` (Food & Cooking, Mobs & Animals).
 - 2026-10-29: checked that eating from a lunchbox records the food in Spice of Life, not the box (section 2): already
   so in Spice of Life 2.2.0, covers the Netherite tier; no code change. LB-14 added.

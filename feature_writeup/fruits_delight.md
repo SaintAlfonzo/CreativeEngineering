@@ -11,6 +11,17 @@ Evaluated 2026-10-25 against `devmods/checkNewerVersionForContent/fruitsdelight-
 **Result in one line:** 1.1.3 is a 1.20 port of the same mod. No item, block, effect or worldgen value is new. What matters
 for the pack is one bug fix (placed Mangosteen Cake), two small recipe changes and two tags.
 
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=bc432e5bb9d4 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `food/types-and-tuning #15` | Testing | S+ C P T | Comfort vs Nourishment split |
+| `largecontent/mod-additions #20` | Testing | S+ C P | Fruits Delight 1.1.3 changes on the installed 0.5.11 |
+<!-- generated:status_index end open_work -->
+
 ## 1. How it was read
 
 - `python3 tools/jar_diff.py` (288 files added, 205 removed, 447 changed; en_us lang **+0 / -0 / ~0**, no new item or
@@ -18,7 +29,7 @@ for the pack is one bug fix (placed Mangosteen Cake), two small recipe changes a
 - Recipes and loot tables compared semantically (file moves, wrappers, `group`, `category`, `random_sequence`, list order
   ignored): 151 recipe files and 200 loot tables change on disk, **3 recipes and 0 loot tables change in content**.
 - Tags and loot modifiers compared by value.
-- Classes decompiled with Vineflower (`~/.cache/ce-tools/vineflower-1.10.1.jar`), registrate package rename normalised,
+- Classes decompiled with Vineflower (`~/.cache/ce-tools/vineflower-1.10.1.jar`), registrate package rename normalized,
   then diffed: food values (`FoodType`, `FDFood`, `FDJuice`, `FruitType`), effects, config, plants and worldgen
   (`FDTrees`, `FDBushes`, `FDMelons`, `FDPineapple`, `FDBiomeTagsProvider`), blocks, mixins.
 
@@ -32,7 +43,7 @@ The 1.20 share is almost all of it: worldgen moved from code to datapack JSON (s
 
 | Change | Detail | Proposed |
 |---|---|---|
-| Placed Mangosteen Cake: bites give no effects | `MangosteenCakeBlock.eat` in 0.5.11 builds each effect as `new MobEffectInstance(effect, amplifier, duration / 3)`, so the duration is the amplifier (0 ticks) and the amplifier is a third of the duration (Comfort 400, Sliding 800). The effect ends on the next tick. 1.1.3 passes `(effect, duration / 3, amplifier)`: a bite gives Comfort 20 s and Sliding 40 s (a third of the item's 60 s and 120 s) | **fix**: patcherMod mixin on `MangosteenCakeBlock.eat` swapping the two arguments; player-visible, gets a bullet when built |
+| Placed Mangosteen Cake: bites give no effects | `MangosteenCakeBlock.eat` in 0.5.11 builds each effect as `new MobEffectInstance(effect, amplifier, duration / 3)`, so the duration is the amplifier (0 ticks) and the amplifier is a third of the duration (Comfort 400, Sliding 800). The effect ends on the next tick. 1.1.3 passes `(effect, duration / 3, amplifier)`: a bite gives Comfort 20 s and Sliding 40 s (a third of the item's 60 s and 120 s) | **fix**: Creative Common mixin on `MangosteenCakeBlock.eat` swapping the two arguments; player-visible, gets a bullet when built |
 
 ### 2.2 Recipes on existing items (data only)
 
@@ -135,3 +146,14 @@ Bayberry Soup is renamed Bayberry Juice (item, Forge fluid and can; `namechanges
 (`food_types.json`, food dict `fruit_juice_bayberry`); ids and recipes unchanged. Its jar fluid
 (`kubejs/data/creativeengineering/moonlight/soft_fluids/bayberry_soup.json`) is hand-written now, with the potion still
 texture, so the soup fluid generator keeps it. Test RC-D2, MJ-14 (SQ-CDB-11).
+
+## History
+
+Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
+
+- 2026-10-25: The rows below moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/fruitsdelight/recipes.js)
+- 2026-10-25: Fruits Delight items in the pack's food item tags (moved from the pack's server_scripts/tags/cookingtags.js 2026-10-25, rows unchanged; split by the mod owning each entry) (kubejs/data/creativedelight/kubejs/fruitsdelight/tags.js)
+- 2026-10-29: Muffins: oven only, the muffin family call in creativedelight/baking.js; it removes Fruits Delight's Cooking Pot muffins (TODO cooking/oven #3, baking/baked-goods 2026-10-29) (kubejs/data/creativedelight/kubejs/fruitsdelight/recipes.js)
+- 2026-11-01: ######################### Cooked fruit ######################### Dried or baked fruit is made in all three of smoker, furnace and campfire (food_families.md 3.1 `fruit/cooked`): the family call (CD.FOOD values, 2026-11-01; Fruits Delight ships smoker and campfire only, at 0.1 xp) replaces the mod's two with all three (kubejs/data/creativedelight/kubejs/fruitsdelight/recipes.js)
+- 2026-11-02: ######################### Jams take slices ######################### Orange and lemon jam (TODO baking/sweets #6, dishes/jams #6, owner 2026-11-02): every whole-fruit slot of Fruits Delight's pot and heated mixing recipes also takes that fruit's slice, one for one (2 oranges or 2 orange slices, or one of each) (kubejs/data/creativedelight/kubejs/fruitsdelight/recipes.js)
+- 2026-11-04: ######################### Jam cook time ######################### Food family rule (food_families.md, preserve/jam, owner 2026-11-04): every jam cooks 400 ticks in the pot (kubejs/data/creativedelight/kubejs/fruitsdelight/recipes.js)

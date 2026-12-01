@@ -7,9 +7,15 @@ ServerEvents.recipes(e => {
 	if (!global.CD || !global.CD.on('vintagedelight')) return
 
 	var i = global.item
-	var R = global.NCH
+	var R = global.NCH.forPack('creativedelight')
 
 	global.CD.recipes(() => {
+
+		//######################### Compost #########################
+		// Organic mash is in #forge:mulch/waste (creativedelight/compost_tags.js), so the pack's Organic Compost recipes
+		// take it; the port's two mash compost recipes go (farming/composting #6). The tree fertilizer stays.
+		R.remove({ id: 'vintagedelight:organic_compost_from_rotten_flesh_mash' }, e)
+		R.remove({ id: 'vintagedelight:organic_compost_from_tree_bark_mash' }, e)
 
 		//######################### Pickling Jar #########################
 		// No slime block from the jar (vintageport #17); slime comes from Create (create/slime.js).
@@ -38,16 +44,16 @@ ServerEvents.recipes(e => {
 		// Pickle: upstream's 5 cucumbers + salt -> 5 pickles, each cucumber slot also takes a zucchini (the zucchini pickles into
 		// the standard pickle; Veggies Delight only).
 		R.remove({ id: 'vintagedelight:fermenting/pickle_from_fermenting' }, e)
-		var PICKLE_VEG = Platform.isLoaded('veggiesdelight') ? [i.cucumber, i.zucchini] : i.cucumber
+		var PICKLE_VEG = global.CD.on('veggiesdelight') ? [i.cucumber, i.zucchini] : i.cucumber
 		R.vdPickling(Item.of(i.pickle, 5), [PICKLE_VEG, PICKLE_VEG, PICKLE_VEG, PICKLE_VEG, PICKLE_VEG, i.salt], e,
 			'pickle_from_fermenting', { time: 2400 })
 
-		//######################### Kimchi #########################
-		// One kimchi (merges/dishes #9, owner 2026-11-02): Vintage's kimchi wins, Brewin's is removed (vintage_items.js). Beside
-		// upstream's ghost pepper recipe (kept), one recipe per pickleable in the pepper's slot: 4 cabbage leaves + salt + it
-		// -> 4 kimchi, upstream's time; no pickled pepper on the side (no pepper goes in).
+		//######################### Kimchi ######################### One kimchi (merges/dishes #9, owner): Vintage's kimchi
+		// wins, Brewin's is removed (vintage_items.js). Beside upstream's ghost pepper recipe (kept), one recipe per
+		// pickleable in the pepper's slot: 4 cabbage leaves + salt + it -> 4 kimchi, upstream's time; no pickled pepper on
+		// the side (no pepper goes in).
 		var kimchiBases = [
-			['cucumber', Platform.isLoaded('veggiesdelight') ? [i.cucumber, i.zucchini] : i.cucumber],
+			['cucumber', global.CD.on('veggiesdelight') ? [i.cucumber, i.zucchini] : i.cucumber],
 			['onion', i.onion],
 			['egg', i.eggs],
 			['sea_pickle', i.sea_pickle],
@@ -58,11 +64,10 @@ ServerEvents.recipes(e => {
 			R.vdPickling(Item.of(i.vintagedelight_kimchi, 4), [Item.of(i.cabbage_leaf, 4), i.salt, b[1]], e, 'kimchi_from_' + b[0])
 		})
 
-		//######################### Nut mash #########################
-		// One nut butter (merges/dishes #7, owner 2026-11-02): Vintage's nut mash, mason jar only. The bottle and Delightful's
-		// nut butter merge into the jar (swaps); the bottle <-> jar crafts go first, or the merge's swap would turn them into
-		// jar -> 3 jars. Pot: 5 nuts (acorn or peanut, raw or roasted) + sugar -> 3 jars, each in an empty mason jar
-		// (was 5 roasted peanuts -> 1).
+		//######################### Nut mash ######################### One nut butter (merges/dishes #7, owner): Vintage's nut
+		// mash, mason jar only. The bottle and Delightful's nut butter merge into the jar (swaps); the bottle <-> jar crafts
+		// go first, or the merge's swap would turn them into jar -> 3 jars. Pot: 5 nuts (acorn or peanut, raw or roasted) +
+		// sugar -> 3 jars, each in an empty mason jar (was 5 roasted peanuts -> 1).
 		;['vintagedelight:cooking/nut_mash_jar', 'vintagedelight:jam/nut_mash_jar', 'vintagedelight:jam/nut_mash_jar_deconstruct']
 			.forEach(id => R.remove({ id: id }, e))
 		var NUT = [i.t_nuts_acorn, i.roasted_acorn, i.peanut, i.roasted_peanut].filter(n => String(n).charAt(0) === '#' || Item.exists(n))
@@ -85,8 +90,7 @@ ServerEvents.recipes(e => {
 		R.remove({ id: 'vintagedelight:salt_from_smelting' }, e)
 		R.remove({ id: 'vintagedelight:salt_bucket_to_salt' }, e)
 
-		// The 3 froglight jar recipes took Vintage's salt block, which no longer exists as an item: rebuilt on The Salt's
-		// block (the merged one). Same inputs, time and outputs otherwise.
+		// The 3 froglight jar recipes use The Salt's salt block (Vintage's salt block is not an item here).
 		var froglights = [
 			['ochre', i.ochre_froglight, i.blaze_powder, i.magma_cream],
 			['verdant', i.verdant_froglight, i.glowstone, i.glow_berries],
@@ -118,7 +122,7 @@ ServerEvents.recipes(e => {
 		R.ieCrushing(Item.of(i.ghost_pepper_seeds, 3), i.wild_ghost_peppers, e, 'wild_ghost_pepper',
 			[{ chance: 1.0, output: i.cyan_dye }], 3200)
 
-		// Rows below: Creative Delight members #3, moved from the pack's server_scripts/cooking/cooking.js 2026-10-25, unchanged.
+		// Rows below: Creative Delight members #3.
 
 		//######################### Bread #########################
 		// Oat dough is a #forge:dough: no furnace, smoker or campfire bread (its 3 raw oats -> bread craft stays, as wheat). It bakes

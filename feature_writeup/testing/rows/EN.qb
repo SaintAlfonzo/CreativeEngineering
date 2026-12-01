@@ -1,0 +1,209 @@
+# Scratch queue rows EN (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/EN.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title End's and Ender's Delight, 2026-10-25 ([ends_delight.md](../ends_delight.md) 5.6)
+@@date 2026-10-25
+@@jars creativecommon creativecompat creativedelight creativeequipment creativeworldgen
+@@sources feature_writeup/ends_delight.md
+@@code development/creativeDelight/members/ends kubejs/data/creativedelight/kubejs/ends_delight kubejs/data/creativedelight/kubejs/endersdelight development/creativeDelight/src/main development/creativeMagic/src/main/java development/creativeMagic/src/main/resources/creativemagic.mixins.json kubejs/data/creativemagic/kubejs development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LevelThreadSafeRandomMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/LevelRandomHook.java development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/probe/LevelRandomProbe.java development/creativeDelight/build.gradle kubejs/data/creativeloot development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func
+@@text
+@@text Needs the CD jar built 2026-10-25 (`repackedEnds -02`, `endersAdditions -01`) and the Creative Common it needs, installed; full
+@@text restart (new items, member, worldgen). New End chunks for EDL-02, EDL-06, EDL-10. Then `/dumpall` and `/cdevgen run worldgen`.
+@@text
+@@text > Since 2026-11-02 the `enders_additions` mod is inside `repackedEnds-...-ce-19.2-03` (ends_delight.md 5.9). Rerun SQ-EDL-01 (boot: both `ends_delight` and `enders_additions` listed, from the one jar), SQ-EDL-03 (soils now tagged from `endersdelight/additions.js`), SQ-EDL-05 (the 5 dishes and Crushed Void Pepper in JEI; meal rows now gated on `endersdelight`) and SQ-EDL-07 (End House from the merged jar's donor pack) on that jar. SQ-EDL-02, -04, -06, -08 are End's or 1.2.2 content and unaffected.
+@@text
+@@table
+## SQ-EDL-01 | librarians: no Nock Enough Arrows enchantments in trades
+@group A
+@commands Boot; `logs/latest.log`
+@pass `enders_additions` and `ends_delight.ce.mixins.json` load; no missing model / texture for `endersdelight:` plants; no script error in `ends_delight/*.js`, `endersdelight/*.js`; wild-crops log lists the 5 End rules (EDL-16)
+@fails
+@from batches/r1101/w2_worldgen.qb
+@reviewed 2026-11-20
+@superseded duplicate of SQ-ENC-01 (rows/SSP.qb, same librarian NEA steps; the 2026-11-17 EN -> EDL/ENC prefix rename left this copy under EDL, its @pass cell is End's Delight EDL-01 text) (owner request, 2026-11-20)
+> forceload add -16 -16 16 16
+> setblock 2 100 2 minecraft:lectern
+> summon minecraft:villager 2 101 3 {VillagerData:{profession:"minecraft:librarian",level:1,type:"minecraft:plains"},NoAI:1b,Tags:["en1"]}
+> data get entity @e[tag=en1,limit=1] Offers
+> data merge entity @e[tag=en1,limit=1] {VillagerData:{level:5},Offers:{}}
+sleep 2
+> data get entity @e[tag=en1,limit=1] Offers
+> dumptrades
+sleep 5
+reject nock_enough_arrows:(stockpile|recovery|cycle)
+shell ! grep -rqE "nock_enough_arrows:(stockpile|recovery|cycle)" kubejs/exported/villager_trades.json
+look librarians offer enchanted books; Offers reset at a level change may need a trade-up; record what the level-5 librarian offered
+
+## SQ-EDL-02 | Lightman's Currency cashiers: no NEA enchantments
+@group A
+@commands `/dumptrades` on the server; read the `lightmanscurrency:cashier` profession in the server's `kubejs/exported/villager_trades.json`
+@pass the cashier profession is in the dump and none of its trades names `nock_enough_arrows:stockpile`, `recovery` or `cycle`
+@fails NEA enchantments not removed from the book pools the cashier draws on
+@from batches/r1101/w2_worldgen.qb
+@reviewed 2026-11-20
+@superseded duplicate of SQ-ENC-02 (rows/SSP.qb, same cashier check, which carries this fix; the 2026-11-17 EN -> EDL/ENC prefix rename left this copy under EDL) (owner request, 2026-11-20)
+# r1120lr batch fault: the summoned cashier (y 101, no NoAI) was swapped by MCA (profession none) and fell to its death; the row now reads the profession's trade table from /dumptrades instead of a live villager's Offers
+> dumptrades
+sleep 5
+shell python3 -c "import json,re,sys;d=json.load(open('kubejs/exported/villager_trades.json'));c=d['professions'].get('lightmanscurrency:cashier');print('cashier in dump:',c is not None);t=json.dumps(c);bad=re.findall(r'nock_enough_arrows:(?:stockpile|recovery|cycle)',t);print('NEA hits:',len(bad));sys.exit(1 if c is None or bad else 0)"
+look the shell line: cashier in dump True, NEA hits 0; whether cashiers offer enchanted books at all is in the same dump
+
+## SQ-EDL-03 | void pepper half: sprout count stays 1, origin fruits; fruiting sprout drops 3, plain sprout 1 (soils / growth passed in r1102b s3)
+@group A
+@commands Place the 4 plants on end stone, tilled end stone, dirt, farmland (EDL-03); random tick speed 100 on both soils (EDL-04, EDL-05)
+@pass Only the two soils; faster on tilled; void pepper does not spread (sprout count stays 1) and the origin fruits, 3 / 1 drops
+@fails
+@from batches/r1103/p2_R.qb
+@reviewed 2026-11-23
+# no bot here any more (randomtick needs no player), so the lane is forceloaded instead
+> forceload add 320 520 334 534
+sleep 2
+> fill 320 -61 520 334 -61 534 minecraft:end_stone
+> fill 320 -60 520 334 -57 534 minecraft:air
+> setblock 327 -60 527 endersdelight:voidpepper_block[down=true,spreading=true,pepper=false]
+# 30 random ticks per block = the old 20 s at tick speed 300 near a bot (randomtick needs no player). Since 2026-11-23 the sprout no longer spreads: one tick passing the soil chance fruits it
+> cdevtest randomtick 320 -60 520 334 -57 534 30
+> cdevtest count 320 -60 520 334 -57 534 endersdelight:voidpepper_block
+expect verb=count block=endersdelight:voidpepper_block n=1\b
+> execute if block 327 -60 527 endersdelight:voidpepper_block[spreading=false,pepper=true] run say EN03 origin fruited
+> execute unless block 327 -60 527 endersdelight:voidpepper_block[pepper=true] run say EN03 origin not fruited
+> fill 320 -60 520 334 -57 534 minecraft:air
+> setblock 322 -60 522 endersdelight:voidpepper_block[down=true,spreading=false,pepper=true]
+> cdevtest break 322 -60 522
+> setblock 324 -60 522 endersdelight:voidpepper_block[down=true,spreading=false,pepper=false]
+> cdevtest break 324 -60 522
+expect verb=break who=\S+ broken=true before="?endersdelight:voidpepper_block\S* after=minecraft:air
+expect verb=break drops=endersdelight:voidpepper:3 stacks=\d+\b
+expect verb=break drops=endersdelight:voidpepper:1 stacks=1\b
+> forceload remove 320 520 334 534
+look the sprout count (exactly 1 after 30 random ticks per block; more than 1 means it still spreads) and the origin line ("EN03 origin fruited" printed, "origin not fruited" is a fail)
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-EDL-04 | Ender Dragon drops bare hand, knife, machete
+@group A
+@commands Kill the Ender Dragon bare-handed, with a knife, with a machete (`/summon`) (EDL-07)
+@pass 5-7 meat, 2 legs, 1-2 teeth; +2 meat +1 tooth with knife or machete
+@fails
+@from batches/r1102b/s3_A.qb passed
+# BF-FIX judge-2a3 r1126q2a: the probe spawns and kills at 400 -60 400 and needs that chunk loaded (probe header: forceload add 400 400); unloaded, the dragon dropped nothing (meat 0, legs 0, teeth 0)
+> forceload add 400 400
+sleep 10
+> cbetest dragon
+waitlog \[cbetest\] done dragon 300
+expect \[cbetest\] PASS dragon dragon bare: 5-7 meat, 2 legs, 1-2 teeth per kill
+count \[cbetest\] PASS dragon dragon (knife|machete): \+2 meat, \+1 tooth per kill == 2
+
+## SQ-EDL-05
+@group A
+@commands JEI and tooltips: the 10 drop items; Dragon Tooth Knife; the 5 dishes; Crushed Void Pepper; crate unpack; End's grid meals (EDL-08, EDL-09, EDL-11 to EDL-14)
+@pass As ends_delight.md 5.6
+@fails Depends on: SQ-EDL-01
+@reviewed 2026-11-20
+@draft no batch holds this row yet
+## SQ-EDL-06 | Dragon Tooth Knife repairs with a Dragon Tooth
+@group A
+@commands Anvil: damaged Dragon Tooth Knife + Dragon Tooth (EDL-09)
+@pass Repairs
+@fails
+@from batches/r1102b/s3_A.qb passed
+@reviewed 2026-11-20
+> cbetest anvil
+waitlog \[cbetest\] done anvil 60
+expect \[cbetest\] PASS anvil dragon tooth knife repairs with a dragon tooth
+
+## SQ-EDL-07
+@group A
+@commands New End world: `/locate structure endersdelight:end_house`, fly the highlands; earth fill log ALL (EDL-06, EDL-02, EDL-10)
+@pass Houses only in highlands / midlands, on ground, no chests; plants and succulent wild on end stone
+@fails Depends on: SQ-EDL-01
+@reviewed 2026-11-20
+@draft no batch holds this row yet
+## SQ-EDL-08
+@group A
+@commands Look at the 25 retextured items; eat Stuffed Shulker with an empty hand (EDL-15)
+@pass New art; message names the Shulker Bowl
+@fails
+@reviewed 2026-11-20
+@draft no batch holds this row yet
+## SQ-LR-01
+@group A
+@commands Set `debug.level_random.probe = true`, play a session with Distant Horizons generating and mobs near (Regrowth); `grep LevelRandomProbe logs/latest.log`
+@pass No crash; each `[LevelRandomProbe]` entry names the off-thread caller (or none appears, then DH FEATURES mode was not the cause). Reset to false after
+@fails
+@reviewed 2026-11-20
+@draft no batch holds this row yet
+
+@@section 2
+@@title SQ-EN Sawmill recipes written at load through NCH sawmillRaw, 2026-11-21 ([engineering.md](../engineering.md) EN-25, F1; [plan_wood_bucket_batch_1121.md](../plan_wood_bucket_batch_1121.md) P2 item 4; TODO `engineering/sawmill-and-components #2`)
+@@date 2026-11-21
+@@jars creativecommon creativeengineering
+@@sources feature_writeup/engineering.md kubejs/data/creativeengineering/kubejs/wood/wood_types.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+@@code kubejs/data/creativeengineering/kubejs/wood development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeEngineering/build.gradle
+@@owns development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+@@text
+@@text Targets the Creative Common jar of 2026-11-21 (NCH `sawmillRaw`: raw JSON added in `ServerEvents.highPriorityData`, ids `creativeengineering:sawmill/<input>-<output>`) and `wood/wood_types.js`; the old `generation_scripts/sawmill.js` output and the 211 jar JSONs are gone. Checks that kubejs-immersive-engineering's recipe handling keeps the blade and the secondaries. Group A, recipe manager only; the machine runs and JEI are CQ-EN-25.
+@@text
+@@table
+## SQ-EN-25 | 211 IE sawmill recipes written and loaded; log, stripped stage, scales and roots, slabs, button and vertical slab blades; Create saw twisted button and pressure plate; kept over /reload
+@group A
+@commands boot logs; `/cdevtest bytype immersiveengineering:sawmill max=1000`; `/cdevtest rdetail` on `sawmill/oak_log-oak_planks`, `crimson_stem-crimson_planks`, `ancient_planks-ancient_planks_slab`, `twisted_planks-twisted_button`, `oak_planks-oak_vertical_slab`; `/cdevtest makes architects_palette:twisted_button` and `twisted_pressure_plate`; `/reload`; `bytype` again
+@pass KubeJS server log has `[wood] 211 IE sawmill recipes written`, no `[NCH]` error naming `sawmillRaw`; at least 211 `creativeengineering:sawmill/` recipes before and after the reload; the five named ones exist (fields: oak log -> 6 oak planks, bark and sawdust secondaries, stripped oak log stage; crimson stem -> crimson scales and crimson roots; ancient planks -> 2 slabs; twisted planks -> twisted button with the button blade; oak planks -> 2 oak vertical slabs with the vertical slab blade); Create cutting makes the twisted button and pressure plate from twisted planks
+@fails NCH `sawmillRaw` (`neoCraftHelper.js`, needs the event with `e.add`); `wood_types.js` species rows (`sawBlades`, `sawCounts`, `sawSecondary`); kubejs-immersive-engineering dropping a raw JSON field (blade, secondaries, stripped); the Create saw rows in the same script
+@reviewed 2026-11-26
+@absent creativeengineering:sawmill/oak_log-oak_planks creativeengineering:sawmill/crimson_stem-crimson_planks creativeengineering:sawmill/ancient_planks-ancient_planks_slab creativeengineering:sawmill/twisted_planks-twisted_button creativeengineering:sawmill/oak_planks-oak_vertical_slab (recipe ids)
+kjsexpect \[wood\] 211 IE sawmill recipes written
+kjsreject \[NCH\].*sawmillRaw
+bootreject \[NCH\].*sawmillRaw
+> cdevtest bytype immersiveengineering:sawmill max=1000
+count verb=bytype id=creativeengineering:sawmill/ >= 211
+> cdevtest rdetail creativeengineering:sawmill/oak_log-oak_planks
+expect verb=rdetail id=creativeengineering:sawmill/oak_log-oak_planks serializer=immersiveengineering:sawmill result=minecraft:oak_planks\*6 ingredients=input:minecraft:oak_log
+expect verb=rdetail text=creativeengineering:sawmill/oak_log-oak_planks n=1
+> cdevtest rdetail creativeengineering:sawmill/crimson_stem-crimson_planks
+expect verb=rdetail id=creativeengineering:sawmill/crimson_stem-crimson_planks serializer=immersiveengineering:sawmill result=minecraft:crimson_planks\*6 ingredients=input:minecraft:crimson_stem
+expect verb=rdetail text=creativeengineering:sawmill/crimson_stem-crimson_planks n=1
+> cdevtest rdetail creativeengineering:sawmill/ancient_planks-ancient_planks_slab
+expect verb=rdetail id=creativeengineering:sawmill/ancient_planks-ancient_planks_slab serializer=immersiveengineering:sawmill result=quark:ancient_planks_slab\*2 ingredients=input:quark:ancient_planks
+expect verb=rdetail text=creativeengineering:sawmill/ancient_planks-ancient_planks_slab n=1
+> cdevtest rdetail creativeengineering:sawmill/twisted_planks-twisted_button
+expect verb=rdetail id=creativeengineering:sawmill/twisted_planks-twisted_button serializer=immersiveengineering:sawmill result=architects_palette:twisted_button\*1 ingredients=input:architects_palette:twisted_planks
+expect verb=rdetail text=creativeengineering:sawmill/twisted_planks-twisted_button n=1
+> cdevtest rdetail creativeengineering:sawmill/oak_planks-oak_vertical_slab
+expect verb=rdetail id=creativeengineering:sawmill/oak_planks-oak_vertical_slab serializer=immersiveengineering:sawmill result=\S*oak_vertical_slab\*2 ingredients=input:minecraft:oak_planks
+expect verb=rdetail text=creativeengineering:sawmill/oak_planks-oak_vertical_slab n=1
+> cdevtest makes architects_palette:twisted_button
+expect verb=makes id=\S+ result=architects_palette:twisted_button\*\d+ serializer=create:cutting
+> cdevtest makes architects_palette:twisted_pressure_plate
+expect verb=makes id=\S+ result=architects_palette:twisted_pressure_plate\*\d+ serializer=create:cutting
+> reload
+waitlog (Reloaded|reload) 120
+sleep 5
+> cdevtest bytype immersiveengineering:sawmill max=1000
+waitlog verb=bytype 60
+count verb=bytype id=creativeengineering:sawmill/ >= 422
+reject \[cdevtest\] .*done=0
+look the five results and inputs above are hard-checked (oak log -> 6 oak planks, crimson stem -> 6 crimson planks, ancient planks -> 2 slabs, twisted planks -> the button, oak planks -> 2 oak vertical slabs). The IE sawmill fields (bark and sawdust secondaries, stripped stage, crimson scales and roots, the button and vertical slab blades) are not printed by any /cdevtest verb (rdetail reads only the input and the result of an IE sawmill recipe, r1124nwr): they are not judged by this row; read them from `kubejs/data/creativeengineering/kubejs/wood/wood_types.js` or extend rdetail (Java, not done here)
+@@section 3
+@@title CQ-EN Sawmill client half, 2026-11-21 (same section)
+@@date 2026-11-21
+@@jars creativecommon creativeengineering
+@@sources feature_writeup/engineering.md
+@@text
+@@table
+## CQ-EN-25 | hand: IE Sawmill runs and JEI shows the sawdust secondaries
+@group client
+@commands creative world: a powered IE Sawmill with a plain sawblade, feed an oak log, a crimson stem, ancient planks; swap to a `button` precision blade and feed twisted planks, a `vertical_slab` blade and oak planks; JEI U on oak planks
+@pass oak log -> 6 oak planks + oak bark + sawdust (the stripped stage shows on the belt); crimson stem -> crimson planks + scales + roots; ancient planks -> 2 slabs; twisted button; 2 oak vertical slabs; JEI lists the `creativeengineering:sawmill/` recipes with the sawdust secondary
+@fails as SQ-EN-25 (fields lost by kubejs-immersive-engineering); the precision blades come from IE's own items
+@draft a powered multiblock and blade swaps: a hand check until a runner writes the steps
+
+## CQ-EN-26 | JEI information pages on the sawblade and the precision sawblade (F2, D5)
+@group client
+@commands JEI: U (or the info tab) on `immersiveengineering:sawblade`, then on `creativeengineering:precision_sawblade` (any Profile); `grep jei_info logs/kubejs/client.log`
+@pass an Information page on each: the sawblade page (logs and wood -> 6 planks with bark and sawdust, planks -> 2 slabs, other shapes need a precision sawblade); the precision page lists the 12 shapes and the Engineer's Workbench recipe; no script error for `engineering/jei_info.js`
+@fails the Engineering jar lacks `assets/creativeengineering/kubejs/` (`build.gradle` scriptTrees), or a `requires` header names an absent mod; TODO `engineering/sawmill-and-components #3`
+@draft JEI screen by hand
+@reviewed 2026-11-22
+look both pages present and worded as the pass says

@@ -6,61 +6,53 @@
 // data/creativedelight/kubejs/vintagedelight/recipes.js. Surstromming stays.
 global.removedItems.push(global.item.salted_cod, global.item.salted_salmon)
 
-// One kimchi (merges/dishes #9, owner 2026-11-02): Vintage's kimchi wins. Brewin's kimchi is removed, not merged: hidden
-// in JEI, tags stripped, its recipes not carried over (Creative Brewing's alcohol.js drops the pack's jar recipe). The new
+// One kimchi (merges/dishes #9, owner): Vintage's kimchi wins. Brewin's kimchi is removed, not merged: hidden in JEI,
+// tags stripped, its recipes not carried over (Creative Brewing's alcohol.js drops the pack's jar recipe). The new
 // kimchi recipes are in data/creativedelight/kubejs/vintagedelight/recipes.js; the id is in Creative Brewing's
 // swaps/removed.json.
-if (Platform.isLoaded('brewinandchewin')) global.removedItems.push(global.item.kimchi)
+if (global.has('brewinandchewin')) global.removedItems.push(global.item.kimchi)
 
-// One nut butter (merges/dishes #7, owner 2026-11-02): Vintage's nut mash jar is the only one. The nut mash bottle,
+// One nut butter (merges/dishes #7, owner): Vintage's nut mash jar is the only one. The nut mash bottle,
 // Delightful's nut butter and its Nut Butter and Jelly Sandwich merge (swaps merges_vintagedelight.json,
 // merges_delightful.json); Delightful's nut dough is removed with its recipe (delightful/recipes.js).
-if (Platform.isLoaded('delightful')) global.removedItems.push(global.item.nut_dough)
+if (global.has('delightful')) global.removedItems.push(global.item.nut_dough)
 
 // Ghost charcoal is edible (vintageport #13): no hunger, eaten at any time, Wither I 5 s and Fire Resistance 3 min.
 // Still a furnace fuel.
-ItemEvents.modification(e => {
-	var $GhostFoodBuilder = Java.loadClass('net.minecraft.world.food.FoodProperties$Builder')
-	var $GhostEffectInstance = Java.loadClass('net.minecraft.world.effect.MobEffectInstance')
-	var $GhostRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
-	var $GhostRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
-	var mobEffect = id => $GhostRegistries.MOB_EFFECTS.getValue(new $GhostRL(id))
-
-	e.modify(global.item.ghost_charcoal, item => {
-		item.setFoodProperties(new $GhostFoodBuilder().nutrition(0).saturationMod(0).alwaysEat()
-			.effect(new $GhostEffectInstance(mobEffect('minecraft:wither'), 100, 0), 1.0)
-			.effect(new $GhostEffectInstance(mobEffect('minecraft:fire_resistance'), 3600, 0), 1.0)
-			.build())
-	})
-})
+// An absolute row of global.foodValueCopies (applied by creativedelight/food_value_copies.js).
+global.foodValueCopies = global.foodValueCopies || {}
+global.foodValueCopies.ghost_charcoal = { absolute: { nutrition: 0, saturationMod: 0, alwaysEat: true,
+	effects: [{ effect: 'wither', ticks: 100 }, { effect: 'fire_resistance', ticks: 3600 }] } }
 
 // Pickled Sea Pickle (TODO dishes/pickles-and-ferments #1): sea pickles from the Pickling Jar, no honey (recipe in
 // data/creativedelight/kubejs/vintagedelight/recipes.js). It replaces Brewin' and Chewin's Pickled Pickles, which merge
 // into it (the pair is in item_merges.js here; recipes, loot and inventories swap). Values: the Pickled
-// Pickles' 4 hunger, modifier 0.3, eaten fast like a Pickle. Art: Vintage's pickle (GPL) in the sea pickle's colours
+// Pickles' 4 hunger, modifier 0.3, eaten fast like a Pickle. Art: Vintage's pickle (GPL) in the sea pickle's colors
 // (textureswapper/palette_swap.py), kubejs/assets/creativeengineering/textures/item/pickled_sea_pickle.png (the owner's pick).
+var reg = global.reg.forPack('creativedelight')
 StartupEvents.registry('item', e => {
-	e.create(global.item.pickled_sea_pickle).displayName('Pickled Sea Pickle').food(f => {
+	reg.item(e, global.item.pickled_sea_pickle).displayName('Pickled Sea Pickle').food(f => {
 		f.hunger(4).saturation(0.3).fastToEat(true)
 	})
 })
 
 // One salt (TODO food/seasoning #6): Vintage's pink salt dust is the pack's salt, so The Salt's salt merges into it;
-// The Salt's Salt Block stays (its shape in Vintage's colours, textureswapper/salt/make_salt.py) and Vintage's merges
+// The Salt's Salt Block stays (its shape in Vintage's colors, textureswapper/salt/make_salt.py) and Vintage's merges
 // into it. The salt bucket is gone (no water bucket -> salt bucket smelt). The pairs: item_merges.js here; server
 // half: data/creativedelight/kubejs/vintagedelight/recipes.js.
 global.removedItems.push(global.item.salt_bucket)
 
-// Jams are mason jars only (TODO dishes/jams #1, #3, owner 2026-10-29): the jam and relish bottles are out, and Vintage's
-// sweet berry and glow berry jams go too (Fruits Delight has both). Hidden in JEI, tags stripped; their recipes are
-// removed in data/creativedelight/kubejs/vintagedelight/jams.js. The pepper jam jar and the relish jar stay; the relish
-// jar is an ingredient, not a jam. The grape and cherry jam jars are pack additions to the Vintage port.
+// Jams are mason jars only (TODO dishes/jams #1, #3, owner): the jam and relish bottles are out, and Vintage's sweet
+// berry and glow berry jams go too (Fruits Delight has both). Hidden in JEI, tags stripped; their recipes are removed
+// in data/creativedelight/kubejs/vintagedelight/jams.js. The pepper jam jar and the relish jar stay; the relish jar is
+// an ingredient, not a jam. The grape and cherry jam jars are pack additions to the Vintage port.
 global.removedItems.push(global.item.sweet_berry_jam_bottle, global.item.glow_berry_jam_bottle, global.item.pepper_jam_bottle,
 	global.item.relish_bottle, global.item.sweet_berry_jam_jar, global.item.glow_berry_jam_jar)
 
-// Mason jars only (decided 2026-11-02, TODO dishes/jams #1, items/jars #9): the vinegar and apple sauce bottles go too;
-// their jars stay with their own food values (the owner reverted the jam-value change, 2026-11-02). The bottles merge into the jars (item_merges.js here: recipes, loot and inventories swap; the merge also lists
-// them as removed items); their bottle <-> jar crafts are removed in data/creativedelight/kubejs/vintagedelight/jams.js.
+// Mason jars only (decided TODO dishes/jams #1, items/jars #9): the vinegar and apple sauce bottles go too; their jars
+// stay with their own food values. The bottles merge into the jars (item_merges.js here: recipes, loot and inventories
+// swap; the merge also lists them as removed items); their bottle <-> jar crafts are removed in
+// data/creativedelight/kubejs/vintagedelight/jams.js.
 
 // Bottle jams become mason jar jams (dishes/jams #1): Fruits Delight's 22 jams and Upgrade Aquatic's mulberry jam leave
 // an empty mason jar, eaten (Fruits Delight's FDFoodItem returns its crafting remainder) or used in a craft. Upgrade
@@ -77,9 +69,9 @@ ItemEvents.modification(e => {
 	})
 })
 
-// Vinegar (plan_scratch_bugfix_1103 5.5, owner 2026-11-03): drinking the vinegar jar gives Nausea 10 s. Its Nourishment is
-// removed by the comfort rule (comfort_nourishment.json `vinegar_jar: none`, which touches only Comfort / Nourishment, so
-// this effect stays). Vinegar used as an ingredient or can additive adds nothing to the dish; no Foul Taste effect.
+// Vinegar (plan_scratch_bugfix_1103 5.5, owner): drinking the vinegar jar gives Nausea 10 s. Its Nourishment is removed
+// by the comfort rule (comfort_nourishment.json `vinegar_jar: none`, which touches only Comfort / Nourishment, so this
+// effect stays). Vinegar used as an ingredient or can additive adds nothing to the dish; no Foul Taste effect.
 ItemEvents.modification(e => {
 	e.modify(global.item.vinegar_jar, item => item.setFoodProperties(fb => fb.effect(global.effect.nausea, 200, 0, 1.0)))
 })

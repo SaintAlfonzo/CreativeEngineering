@@ -2,8 +2,18 @@
 
 Written 2026-11-12. **Speculative; nothing built.** Reference for the **advanced** electricity mode, used only if Create:
 Power Grid ([power_grid.md](power_grid.md)) is ported and integrated. Basic mode is [energy_basic.md](energy_basic.md).
-Mode is chosen **per world**: advanced changes apply only when an advanced world is created or loaded; worlds can be
-upgraded or downgraded with a destructive clean-up (section 6).
+Mode is chosen **per world, at world creation**: advanced changes apply only to a world created as advanced. A world's mode
+cannot be changed in play; an admin can force a switch, which is a destructive clean-up (section 5).
+
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=78a154834b41 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Planned 1), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `mod-integration #46` | Planned | S C P T | Advanced mode: everything runs on Create: Power Grid energy, with other power mods folded in |
+<!-- generated:status_index end open_work -->
 
 ## 1. Principle (owner decisions, 2026-11-12)
 
@@ -47,11 +57,11 @@ PG's FE inverter computes `fe = ceil(forgeEnergyPerWatt * power)`, read as FE pe
 wire; one PG copper wire at 80 A and 258 V carries about 20 kW (about 200 000 FE/t). IE's tiers are two orders of magnitude
 smaller. Mapping by power would make PG machines absurdly expensive to feed from IE sources.
 
-**Decided (owner 2026-11-13):**
+**Decided (owner, 2026-11-13):**
 1. **`forgeEnergyPerWatt` = 0.1 for the mapping for now**, so a motor at rated speed costs about 260 FE/t, the same as one IE LV
    connector. Check against IE generator outputs (Dynamo, diesel, thermoelectric) and CC&A rates after the first
    running build.
-2. **LV / MV / HV bands are not fixed yet:** they are mapped to behaviour observed in a **bare PG port** (PWG tests with no
+2. **LV / MV / HV bands are not fixed yet:** they are mapped to behavior observed in a **bare PG port** (PWG tests with no
    integration). The bands below are a starting guess only: LV about 12 to 48 V, MV about 120 to 260 V, HV above 500 V.
    PG has no tiers itself; wire current limits and device ratings are the real limits.
 3. Machine sinks translate rated FE per tick into rated watts: `W = FE per tick / forgeEnergyPerWatt`. The converter
@@ -66,13 +76,15 @@ smaller. Mapping by power would make PG machines absurdly expensive to feed from
 - **Display:** WTHIT plugin, device GUIs and JEI energy bars and tooltips of every converted mod show V / A / W, never FE.
   This needs a per-mod list of FE displays; mods whose GUIs draw their own FE bar (IE, CC&A, PneumaticCraft) need a mixin
   or a resource override for the text.
-- Internal FE buffers are fine: the converter wraps the FE capability and the display shows the equivalent PG value (owner 2026-11-13). Only machines with no FE capability at all (AE2's AE units, PneumaticCraft air pressure) are outside the converter layer (power_grid.md N7).
+- Internal FE buffers are fine: the converter wraps the FE capability and the display shows the equivalent PG value (owner, 2026-11-13). Only machines with no FE capability at all (AE2's AE units, PneumaticCraft air pressure) are outside the converter layer (power_grid.md N7).
 
 ## 5. Mode and world handling
 
-- A per-world flag selects the mode (power_grid.md N1); the global config only sets the default for new worlds.
+- **The mode is a world creation value** (owner, 2026-11-16). A per-world flag holds it (power_grid.md N1); the global
+  config only sets the default offered for new worlds. No setting, config change or reload changes an existing world's mode.
 - A client joining a dedicated server checks the mode against the server (N2).
-- **Upgrade** (basic to advanced) and **downgrade** (advanced to basic) are destructive clean-ups that remove inconsistencies:
+- **Forced switch (admins only).** An admin can force an upgrade (basic to advanced) or a downgrade (advanced to basic).
+  Both are destructive clean-ups that remove inconsistencies:
   IE wires and connectors, CC&A Electric Motors and Alternators, PG blocks and items, converters, overheated components.
   A backup copy of the world is made first (N3). Item stacks and block entities that no longer exist are deleted, not
   converted; the exact removal list is built from the registry diff when the mode set is final.
@@ -109,7 +121,7 @@ marked "recorded".
 |---|---|---|---|---|---|---|
 | Wires and cords (copper, iron, golden, insulated wire; copper cord; cutters; connectors, socket, cord junction) | wire entities with resistance; the solver gives every node a voltage each tick | IE copper wire, CE iron and gold wire (D6, A3); IE wire cutter; IE connectors run a separate FE network | B5 (wire to ground ignored after the first solve) | copper drop matches 0.0015 ohm per item (SQ-PWG-16); burnt wire vanishes, no drop (-17); solver 0.11 ms per changed solve on a 1000-node ladder (offline harness) | | |
 | Sources, gauges, meters (creative sources and resistor, voltage / current / power gauge, energy meter, thermometer, multimeter, debug item, `/powergrid`) | creative test parts and readouts | multimeter name with IE, ProjectRed, D&D (D7) | B8 (`performance get` NPE) | gauges read V / R within rounding (-14) | | |
-| Overheated Component (port-only, D4) | an overheated device becomes a cracked block that keeps its data | none | none | drop chance 0 / 0.25 / 1 honoured (-18) | | |
+| Overheated Component (port-only, D4) | an overheated device becomes a cracked block that keeps its data | none | none | drop chance 0 / 0.25 / 1 honored (-18) | | |
 | Passive and switching (power resistor, fuse holder, LV / MV / HV switch, HV breaker, LV button, contactor, redstone converter, spark gap, carbon pile, grounding rod) | protection and control on the grid | IE breaker and redstone breaker (different network) | B6 (grounding rod damage grew with distance) | HV switch and breaker add 2 SU each; fuse cut (-30); carbon pile holds a generator within about 5 V under load (-44) | | |
 | Transformers (core, small, medium, nether; winding; variac) | step voltage by turns ratio; nether pair across a portal | IE transformers (FE tiers, a different system) | B19 (winding recursion crashed the server) | 1:10 small transformer: secondary 91.6 V for 100 V (-8.4 %), primary current 10.01 x secondary (-26) | | |
 | Storage (battery, potato battery) | simulated cell with EMF and internal resistance | CC&A accumulators, IE capacitors | none | battery 388 800 J (108 Wh) at 90 %, about 0.1 ohm internal, 11.52 V at 10.55 A (-31) | | |
@@ -166,6 +178,8 @@ the port, H5) becomes the default.
 
 ## 9. History
 
+- 2026-11-16: owner ruling: the mode is a world creation value, not changeable in play; admins can force a switch
+  with the destructive clean-up (sections 0 intro and 5). Recorded from plan_process_overhaul.md Phase 3 (D15).
 - 2026-11-13: section 8 (P11 evaluation scaffolding): keep / drop / merge table with our facts, H7 method on the bare
   port, D14 inputs.
 

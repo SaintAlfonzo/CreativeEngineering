@@ -5,6 +5,23 @@ Test prefix: `VH-` (scratch rows `SQ-VH-`, `CQ-VH-`). TODO: `worldgen/biomes #10
 
 Status: BUILT and installed 2026-11-09. Never booted; every live check is queued.
 
+Since 2026-11-29 the Heap is Creative Flesh's switch ([creative_flesh.md](creative_flesh.md) 1, plan_creative_flesh.md A3):
+without `creativeflesh` the BOP containment stays, but the Heap leaves the Nether layout and its surface rule, biome tags,
+recipes, Ancient Remains, walk tiers and axe, climbable and carver tags are off, and the BOP items are hidden from JEI,
+the creative tabs and the creative search (R64, 2026-11-29; still registered). The rows below run on the full pack,
+which has Creative Flesh.
+
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=aebe5b894205 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `worldgen/biomes #13` | Planned | C | Eyebulb animation: slower, offset per block |
+| `worldgen/biomes #15` | Testing | SQ-VH-13 | Broken bone and bone chunk: pressing, milling and crushing |
+<!-- generated:status_index end open_work -->
+
 ## 1. What it is
 
 The Biomes O' Plenty Visceral Heap generates in the Nether from the unmodified BOP jar. No other BOP block, item, biome,
@@ -18,10 +35,11 @@ feature or recipe exists. TerraBlender is not installed; an empty mod with its i
 | TerraBlender stub | Worldgen member `members/terrablenderstub`, id `terrablender`, version 2.0.1.128 |
 | Registry and file allowlists | `visceralheap/HeapAllowlist`, `visceralheap/HeapPackResources` |
 | Containment mixins | `mixin/visceralheap/`, gated on BOP 17.1.2.544 exactly in `WorldgenMixinPlugin` |
-| Biome and worldgen tags, surface rule | `packs/biomesoplenty/`, on only while BOP is loaded |
+| Biome and worldgen tags, surface rule | `packs/biomesoplenty+creativeflesh/`, on only while BOP and Creative Flesh are loaded |
 | Surface rule generator | `tools/gen_visceral_heap.py`, input `vanilla_nether_noise_settings.json` |
 | Placement | Sixth entry of `VANILLA_NETHER` in `tools/gen_biome_config.py`, ``target_pct` per Nether biome in `biome_config.json` (section 4) |
-| Axe and climbable tags | `kubejs/data/creativeworldgen/kubejs/tags/visceral_heap.js`, ids in `block_dict.js` |
+| Axe, climbable and carver tags | `kubejs/data/creativeworldgen/kubejs/tags/visceral_heap.js` (`// requires: creativeflesh`), ids in `block_dict.js` |
+| Hidden without Creative Flesh (R64) | `kubejs_startup/creativeworldgen/visceral_heap_items.js` (JEI, tags), `visceralheap/HeapHiddenItems` + `mixin/visceralheap/HeapItemsTabMixin` (creative tabs) |
 | Recipes (crush, blood, cultivation) | `kubejs/data/creativeworldgen/kubejs/recipes/visceral_heap.js`; ids in `item_dict.js` / `fluid_dict.js`; result pools from Creative Engineering (`fan/ResultPools`, [engineering.md](engineering.md)) |
 
 A newer BOP jar fails the version gate, so the mixins are skipped with one warning and BOP then needs real TerraBlender. Bump
@@ -53,7 +71,7 @@ hit the solver's penalty range (offset 0.6) and note as unreachable; SQ-VH-05 re
 **Run r1111 (2026-11-12):** SQ-VH-01 to -05, -07 to -09, -12 PASS; -06 batch fault (bedrock at 0 and 127 confirmed, floor/ceiling needs a per-column probe); -10 RECORD (a real TerraBlender 2.0.1.166 jar wins over the nested stub and boots; Quark then registers its own Overworld region); -11 not run. Heap result 5.0 % (target 5). Verdicts `perf/runs/r1111/verdicts/bw.md`, `vh10.md`, `wc.md`.
 **Run r1112 (2026-11-12):** SQ-VH-06 PASS with an owner look: per-surface probe `zq_heapcol.js` inside the Heap: flesh is the top floor (61.7 %) and ceiling (65 %) block, porous flesh +4 %, netherrack 10 % / 16 %, Better Fortresses bricks the rest; bedrock at 0 and 127 ([scratch_run_2026-11-12.md](testing/scratch_run_2026-11-12.md) 8; TODO `largecontent/mod-additions #73` (8)).
 
-**Run r1115 (2026-11-15, [scratch_run_2026-11-15.md](testing/scratch_run_2026-11-15.md) 8):** SQ-VH-06 PASS (all-flesh interior: netherrack 0 of 142461 in Heap cells, 945 only in border cells; bedrock at 0 and 127), -06b PASS (cave air in the Heap, flesh in `nether_carver_replaceables`), -06c PASS with a finding: Heap features spill up to 12 blocks into a neighbouring warped forest (2212 flesh blocks; surface rule fine; owner TODO); -11 RECORD (`locate biome` answers on the mods/ jars; the 1.2.02 fixture never generated the Nether).
+**Run r1115 (2026-11-15, [scratch_run_2026-11-15.md](testing/scratch_run_2026-11-15.md) 8):** SQ-VH-06 PASS (all-flesh interior: netherrack 0 of 142461 in Heap cells, 945 only in border cells; bedrock at 0 and 127), -06b PASS (cave air in the Heap, flesh in `nether_carver_replaceables`), -06c PASS with a finding: Heap features spill up to 12 blocks into a neighboring warped forest (2212 flesh blocks; surface rule fine; owner TODO); -11 RECORD (`locate biome` answers on the mods/ jars; the 1.2.02 fixture never generated the Nether).
 
 | ID | Check | Row |
 |---|---|---|
@@ -65,7 +83,7 @@ hit the solver's penalty range (offset 0.6) and note as unreachable; SQ-VH-05 re
 | VH-05 | `/dumpclimate` share near the target | SQ-VH-05 |
 | VH-06 | All flesh, no netherrack (cave walls included), bedrock intact | SQ-VH-06 |
 | VH-06b | Caves still carve inside the Heap | SQ-VH-06b |
-| VH-06c | Neighbouring Nether biomes unchanged | SQ-VH-06c |
+| VH-06c | Neighboring Nether biomes unchanged | SQ-VH-06c |
 | VH-07 | Features generate over many chunks, no exception | SQ-VH-07 |
 | VH-08 | Textures, blood, particles, music | CQ-VH-02 |
 | VH-09 | Vanilla `is_nether` intact, flesh drops, axe speed | SQ-VH-08 |
@@ -107,6 +125,23 @@ Heated mixing renders flesh (250 mB blood, bone at 25 %), porous flesh (500 mB) 
 2 porous + 2 flesh + 1000 mB of any `#forge:plantoil` gives 2 porous + 3 flesh; 2 tendons + 1 flesh + 250 mB blood gives
 1 porous flesh. Tendons and the strand are climbable (not villager ladders). Item physics for the Heap items stays
 deferred (plan section 6).
+
+Bone recipes (2026-11-22, [plan_easy_fixes_1122.md](plan_easy_fixes_1122.md) D2, TODO `worldgen/biomes #15`):
+`recipes/broken_bones.js` (`// requires: philipsruins`). Millstone, crushing wheels and the IE Crusher: Broken Bone -> 2 bone
+meal, Bone Chunk -> 1; crushing wheels and the Crusher add 1 bone meal at 25 %. Mechanical Press: bone -> Broken Bone. No
+other mod presses bones (jar scan 2026-11-22); a pressed bone gives at most 2.25 bone meal against 3 (Millstone) or 6 (Crusher)
+whole, so no loop. Test SQ-VH-13.
+
+Entrails (2026-11-29, Creative Flesh D5, TODO `mod-integration #39`; [creative_flesh.md](creative_flesh.md) 10): Architects'
+Palette Entrails are a Heap material with Creative Flesh. Thin lines on floors and ceilings (a noise band first in the
+Heap's surface rule) and on cave walls (Creative Flesh's `entrails_wall_veins` feature, same noise), globs inside flesh
+(ore feature, never touching air); all generated by `tools/gen_visceral_heap.py` into `packs/biomesoplenty+creativeflesh/`.
+The set takes Porous Flesh's properties; recipes: Porous Flesh + Flesh Tendons + 250 mB blood -> 2 Entrails, heated
+Entrails -> 100 mB blood. SQ-VH-06 counts Entrails as a Heap block. Tests SQ-FTH-50, -51, -53, CQ-FTH-50.
+
+Flesh That Hates (2026-11-25, report only, TODO `mod-integration #30`): its blocks and SCP-610 mobs are planned for the
+Heap only, with every spread path off; Heap features, spawns and the BOP flesh overlap in
+[flesh_that_hates.md](flesh_that_hates.md).
 
 ## 7. Owner notes (scratchpad 2026-11-13)
 

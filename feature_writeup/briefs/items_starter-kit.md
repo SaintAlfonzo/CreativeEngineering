@@ -9,7 +9,7 @@ New tests here are placeholders `FP-newN`, numbered when queued.
 
 | Step | Row | Work | Notes |
 |---|---|---|---|
-| 1 | `starter-kit #1` kit contents | KubeJS (+ patcherMod or KubeJS for consumable MCA tools) | Needs the "which books" answer first |
+| 1 | `starter-kit #1` kit contents | KubeJS (+ Creative Common or KubeJS for consumable MCA tools) | Needs the "which books" answer first |
 | - | `starter-kit #2` kit never given | Testing | Built, needs play (below) |
 
 ---
@@ -49,8 +49,8 @@ comb and needle and thread in the kit too, and made single-use.
    from `keep` any stack that is `#forge:books`-like or a `patchouli:guide_book` (`i.guide_book`); see Decisions.
 4. Consumable comb and needle: a KubeJS `ItemEvents.rightClicked` on `i.comb` / `i.needle_and_thread` (and
    `ItemEvents.entityInteracted` for the villager path) that shrinks the held stack by 1 on the server after MCA opens
-   its screen (`e.item.count--`, not cancelled). If KubeJS sees the event before MCA's `use` and the order matters,
-   move it to a patcherMod mixin on `NeedleAndThreadItem#use` / `CombItem#use` RETURN (and `interactLivingEntity`).
+   its screen (`e.item.count--`, not canceled). If KubeJS sees the event before MCA's `use` and the order matters,
+   move it to a Creative Common mixin on `NeedleAndThreadItem#use` / `CombItem#use` RETURN (and `interactLivingEntity`).
 5. Tooltips: one lang line each ("Single use") through the pack's tooltip route (`ui/tooltips`), so players know.
 6. Writeup: feature_porting.md 1.1 (kit contents), the starter_kit.js header comment line 13.
 
@@ -85,4 +85,4 @@ comb and needle and thread in the kit too, and made single-use.
 
 | Row | Change | Status | Note |
 |---|---|---|---|
-| #2 | Starter kit never given (bug since the 1.1.01 port) | Testing | Fixed 2026-10-28 in `starter_kit.js`; FP-10 PASSED on bots ([run log](../testing/scratch_queue_run_2026-10-28.md)). Shipped to the client in 1.1.04; the server runs 1.1.05 since 2026-10-31 (`deploy/DEPLOYED.json`), so server joins get the kit now. A real singleplayer join got the Default kit on 2026-10-31 17:19 (`logs/latest.log`). Open: a real client join on the server (FP-03, SQ-SK-01, -02) |
+| #2 | Starter kit never given (bug since the 1.1.01 port) | Testing | Fixed 2026-10-28 in `starter_kit.js`; FP-10 PASSED on bots ([run log](../testing/scratch_run_2026-10-28.md)). Shipped to the client in 1.1.04; the server runs 1.1.05 since 2026-10-31 (`deploy/DEPLOYED.json`), so server joins get the kit now. A real singleplayer join got the Default kit on 2026-10-31 17:19 (`logs/latest.log`). Open: a real client join on the server (FP-03, SQ-SK-01, -02) |

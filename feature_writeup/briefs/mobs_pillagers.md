@@ -86,13 +86,13 @@ Traits (wild_crops.json): `dark_oak` = dark_forest, temperate_highlands; `swamp`
 orchid_swamp; `icy` = ice_spikes, frozen_peaks, frozen_cliffs, glacial_chasm; `badlands` = 8 biomes. Drop
 `temperate_highlands` with `"except"` if only real dark forests are wanted.
 Then decide daylight (Decisions). If "night only": either
-- **(recommended) a `dark_only` spawn condition** in patcherMod `worldgen/SpawnConditions`: add `DARK_ONLY` to `Kind`
+- **(recommended) a `dark_only` spawn condition** in Creative Common `worldgen/SpawnConditions`: add `DARK_ONLY` to `Kind`
   (SpawnConditions.java 49-57, also the error text), a `case DARK_ONLY -> { if (!Monster.isDarkEnoughToSpawn(level,
   pos, level.getRandom())) return Boolean.FALSE; }` in `check` (108-127; returns FALSE or keeps `verdict`, so the
   pillager's own rule still runs), `CONDITIONS` in `mob_spawns.js` 41 and the message at 201, `CONDITIONS` in
   `tools/gen_spawn_table.py` 50 and its message at 422, a case in `tools/mob_spawns_test/rules_fixture.json`; then
   `{ "id": "lone_pillagers_dark", "condition": "dark_only", "mobs": ["minecraft:pillager"], "rules": ["lone_pillagers"] }`.
-  Needs a patcherMod build.
+  Needs a Creative Common build.
 - or, KubeJS only, `kubejs/server_scripts/mobs/pillagers.js`:
   `EntityEvents.checkSpawn('minecraft:pillager', e => { if (e.type == 'NATURAL' && e.level.isDay() && e.level.canSeeSky(e.block.pos)) e.cancel() })`
   (`EntityEvents.checkSpawn` and its `type` / `level` / `block` getters verified in `kubejs-forge-1902.6.2-build.73`
@@ -115,7 +115,7 @@ byte-exact round trips): a table of edits `{template path: [ops]}`, ops `swap_en
 templates for new pools: `--make-entity creativeengineering:pillagers/evoker minecraft:evoker` writes a 1x3x1 copy of
 T&T's `vindicator.nbt` with the id swapped and `HandItems` cleared.
 
-**Alternative to template copies (not recommended now):** a patcherMod structure processor
+**Alternative to template copies (not recommended now):** a Creative Common structure processor
 `creativeengineering:entity_swap` (`{from, to: weighted list, chance}`) using Forge's `StructureProcessor#processEntity`
 hook (exists in Forge 1.19.2 as far as I know; unverified), added to the pool elements' `processors`. Random per
 placement, no NBT editing, but can't do "at most one vindicator" and needs Java.
@@ -145,7 +145,7 @@ look; structure_tuning.md new subsection "3.20 Pillager garrisons" with the fina
 - **Weight.** Recommendation 3 (mob_spawns.md example used 2).
 - **Camps' vindicator cap.** Independent pool rolls can't cap at 2; a 3 : 1 camp pool gives about 1-2 on average.
   Recommendation: accept the average, or (exact) replace the camp grunt slots with fixed templates.
-- **Takes a Pillage lists.** Recommendation: leave (they are that mod's flavour, evoker already 1 in 44).
+- **Takes a Pillage lists.** Recommendation: leave (they are that mod's flavor, evoker already 1 in 44).
 
 ### Gotchas
 - **Bad Omen from lone pillagers:** natural pillagers become patrol captains with an ominous banner 6 % of the time
@@ -162,13 +162,13 @@ look; structure_tuning.md new subsection "3.20 Pillager garrisons" with the fina
   totem from box evokers ([structure_tuning.md](../structure_tuning.md) 3.32).
 
 ### Tests (MS- for the biome rule, ST- for structures; next free numbers)
-- **MS-32 lone pillagers load:** rejoin -> rule `lone_pillagers` matched about 19 biomes; `/dumpspawns` dark_forest
+- [ ] **MS-32 lone pillagers load:** rejoin -> rule `lone_pillagers` matched about 19 biomes; `/dumpspawns` dark_forest
   `monster` lists pillager 3 (1-1).
-- **MS-33 lone pillagers in play:** a night in a dark forest / badlands -> single pillagers appear, never by day (with
+- [ ] **MS-33 lone pillagers in play:** a night in a dark forest / badlands -> single pillagers appear, never by day (with
   `dark_only`); none in plains.
-- **ST-9x siege weapon mix:** `/cdevplace` each siege weapon template twice (both variants) -> variant A has no
+- [ ] **ST-9x siege weapon mix:** `/cdevplace` each siege weapon template twice (both variants) -> variant A has no
   vindicator, B exactly one; pillagers carry crossbows.
-- **ST-9x camp mix:** 5 new T&T beach camps -> vindicators 0-3, mostly 1-2.
+- [ ] **ST-9x camp mix:** 5 new T&T beach camps -> vindicators 0-3, mostly 1-2.
 
 ---
 
@@ -225,7 +225,7 @@ Single-mob spawn sources that only give pillagers (verified):
 - A spawn override replaces the box's whole monster list (no zombies or creepers inside), as now.
 
 ### Tests
-- **ST-9x outpost box mix:** at night inside a T&T tower outpost, kill the garrison and wait -> new pillagers and
+- [ ] **ST-9x outpost box mix:** at night inside a T&T tower outpost, kill the garrison and wait -> new pillagers and
   occasional vindicators; by day only pillagers.
 
 ---
@@ -277,7 +277,7 @@ evokers (vanilla).
   out of the small camps.
 
 ### Tests
-- **ST-9x casters:** `/cdevplace` the captain pool and a Mysticrift caster variant -> one evoker / illusioner present;
+- [ ] **ST-9x casters:** `/cdevplace` the captain pool and a Mysticrift caster variant -> one evoker / illusioner present;
   5 new T&T outposts -> about 2 with a caster.
 
 ---
@@ -339,15 +339,15 @@ Pillagers in the End (the Mysticrift End tower) wear Create diving gear, as if t
 ### Gotchas
 - The handler also runs for mobs loaded from disk; the flag keeps it to once, and mobs that already exist in the End
   get gear the next time they load (fine).
-- A pillager wearing a backtank shows the backtank model; armour-points: Create's diving gear gives 1-2 armour, so End
+- A pillager wearing a backtank shows the backtank model; armor-points: Create's diving gear gives 1-2 armor, so End
   pillagers get a little tougher.
 - Captains wear the ominous banner in the head slot; overwriting it would remove the raid captain. The sketch skips the
   helmet for captains.
 
 ### Tests
-- **MS-34 End divers:** `/execute in minecraft:the_end run summon minecraft:pillager ~ ~ ~` -> it has the copper helmet,
+- [ ] **MS-34 End divers:** `/execute in minecraft:the_end run summon minecraft:pillager ~ ~ ~` -> it has the copper helmet,
   backtank and boots; in the Overworld it doesn't. Kill it -> no gear drops (drop chance 0).
-- **MS-35 End tower garrison:** locate the End tower (ST-80 command), wait at night -> pillagers spawn in the box,
+- [ ] **MS-35 End tower garrison:** locate the End tower (ST-80 command), wait at night -> pillagers spawn in the box,
   all in diving gear.
 
 ---

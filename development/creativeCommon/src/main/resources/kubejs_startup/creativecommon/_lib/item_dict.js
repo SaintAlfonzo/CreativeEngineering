@@ -30,8 +30,8 @@ i.amethyst_dust = 'creativeengineering:amethyst_dust';
 i.amethyst_lens = 'creativeengineering:amethyst_lens';
 i.wood_pellets = 'creativeengineering:wood_pellets';
 i.layered_obsidian = 'creativeengineering:layered_obsidian';
-i.weathered_cardboard_box = 'creativecompat:weathered_cardboard_box';
-// Oven — FD cooking-pot style baking block. Java: patcherMod oven/ package (block, GUI, JEI, the
+i.weathered_cardboard_box = 'creativeengineering:weathered_cardboard_box';
+// Oven — FD cooking-pot style baking block. Java: Creative Common oven/ package (block, GUI, JEI, the
 // creativedelight:baking recipe type) | recipes: kubejs/data/creativedelight/kubejs/creativedelight/baking.js (NCH.ceBaking) |
 // bakeware items: Creative Delight kubejs_startup/creativedelight/bakeware.js | feature_writeup/oven.md
 i.oven = 'creativedelight:oven';
@@ -44,13 +44,40 @@ i.t_bakeware_baking_sheet = '#creativedelight:bakeware/baking_sheet';
 i.t_bakeware_cake_pan = '#creativedelight:bakeware/cake_pan';
 i.t_bakeware_pie_tin = '#creativedelight:bakeware/pie_tin';
 i.t_bakeware_muffin_tin = '#creativedelight:bakeware/muffin_tin';
+i.baking_dish = 'creativedelight:baking_dish';   // glass bakeware, baking/baked-goods #30 (CD bakeware.js)
+i.t_bakeware_baking_dish = '#creativedelight:bakeware/baking_dish';
+// Creative Delight baked goods and kitchen items of rulings S2 and F10 (CD kubejs_startup/creativedelight/new_foods.js; placeholder
+// textures listed in feature_writeup/texture_sources/art_needed_2026-11-22.csv)
+i.plain_donut = 'creativedelight:plain_donut';                   // baking/baked-goods #39 (F10)
+i.blueberry_scone = 'creativedelight:blueberry_scone';           // baking/baked-goods #40 fruit scones
+i.cranberry_scone = 'creativedelight:cranberry_scone';
+i.lemon_scone = 'creativedelight:lemon_scone';
+i.orange_scone = 'creativedelight:orange_scone';
+i.cherry_scone = 'creativedelight:cherry_scone';
+i.apple_scone = 'creativedelight:apple_scone';
+i.peach_scone = 'creativedelight:peach_scone';
+i.orange_cranberry_muffin = 'creativedelight:orange_cranberry_muffin';   // baking/baked-goods #2 muffins
+i.lemon_poppy_muffin = 'creativedelight:lemon_poppy_muffin';
+i.carrot_muffin = 'creativedelight:carrot_muffin';
+i.zucchini_muffin = 'creativedelight:zucchini_muffin';
+i.pumpkin_muffin = 'creativedelight:pumpkin_muffin';
+i.oatmeal_raisin_cookie = 'creativedelight:oatmeal_raisin_cookie';     // baking/baked-goods #23
+i.pickled_garlic = 'creativedelight:pickled_garlic';                   // dishes/pickles-and-ferments #17
+i.boxed_raw_pasta = 'creativedelight:boxed_raw_pasta';                 // dishes/ingredients #8 (block, 9 raw pasta)
+// Placeable popcorn boxes (food/seasoning #3; CD Java food/popcorn/PopcornBoxes, with Corn Delight only)
+i.plain_popcorn_box = 'creativedelight:plain_popcorn_box';
+i.cheese_popcorn_box = 'creativedelight:cheese_popcorn_box';
+i.onion_popcorn_box = 'creativedelight:onion_popcorn_box';
+i.garlic_popcorn_box = 'creativedelight:garlic_popcorn_box';
+i.ghost_pepper_popcorn_box = 'creativedelight:ghost_pepper_popcorn_box';
+i.void_pepper_popcorn_box = 'creativedelight:void_pepper_popcorn_box';
 i.catfish = 'alexsmobs:raw_catfish';
 i.component_diamond = 'creativeengineering:component_diamond';
 // Air Brake — hold-to-use elytra brake. Item: startup_scripts/items/air_brake.js |
-// deceleration physics: patcherMod gear/AirBrakeHandler.java | knobs: CEConfig.AirBrake
+// deceleration physics: Creative Common gear/AirBrakeHandler.java | knobs: CEConfig.AirBrake
 i.air_brake = 'creativeequipment:air_brake';
-// Stepstools — one per Another Furniture tall stool colour, worn in the Curios feet slot to stand a block higher.
-// Items: startup_scripts/items/stepstools.js | logic: patcherMod stepstool/ | knobs: CEConfig.Stepstool | feature_writeup/stepstool.md
+// Stepstools — one per Another Furniture tall stool color, worn in the Curios feet slot to stand a block higher.
+// Items: startup_scripts/items/stepstools.js | logic: Creative Common stepstool/ | knobs: CEConfig.Stepstool | feature_writeup/stepstool.md
 i.white_stepstool = 'creativeequipment:white_stepstool';
 i.orange_stepstool = 'creativeequipment:orange_stepstool';
 i.magenta_stepstool = 'creativeequipment:magenta_stepstool';
@@ -70,7 +97,7 @@ i.black_stepstool = 'creativeequipment:black_stepstool';
 i.t_stepstools = '#creativeequipment:stepstools';
 // Tier shields — copper..dragon (iron = minecraft:shield), vanilla's shield model with a texture
 // per tier (kubejs/assets/creativeengineering/textures/entity/shield/). Java items:
-// patcherMod shield/ package | every tunable (reduction per damage type, wear, effects,
+// Creative Common shield/ package | every tunable (reduction per damage type, wear, effects,
 // durability): CEConfig.SHIELDS = [shields] in config/creativeengineering-common.toml.
 // ce_-prefixed on purpose: i.copper_shield (below) is everythingcopper's removed shield.
 i.ce_copper_shield = 'creativeequipment:copper_shield';
@@ -85,15 +112,18 @@ i.ce_dragon_shield = 'creativeequipment:dragon_shield';
 i.ce_potion_bucket = 'creativebrewing:potion_bucket';
 i.ce_splash_potion_bucket = 'creativebrewing:splash_potion_bucket';
 i.ce_lingering_potion_bucket = 'creativebrewing:lingering_potion_bucket';
-// Wooden buckets - water-only, early game. Java items: patcherMod bucket/ package | recipe: server_scripts/engineering/process.js
-// (not the Myrtrees latex block myrtrees:wooden_bucket)
+// Wooden buckets and the wooden cauldron, early game farm fluids. Java: Creative Delight farm/bucket/ | recipes:
+// kubejs/data/creativedelight/kubejs/creativedelight/recipes.js (not the Myrtrees latex block myrtrees:wooden_bucket)
 i.wooden_bucket = 'creativedelight:wooden_bucket';
 i.wooden_water_bucket = 'creativedelight:wooden_water_bucket';
 i.wooden_sap_bucket = 'creativedelight:wooden_sap_bucket';
 i.wooden_milk_bucket = 'creativedelight:wooden_milk_bucket';
 i.wooden_honey_bucket = 'creativedelight:wooden_honey_bucket';
+i.wooden_goat_milk_bucket = 'creativedelight:wooden_goat_milk_bucket';
+i.wooden_nut_milk_bucket = 'creativedelight:wooden_nut_milk_bucket';
+i.wooden_cauldron = 'creativedelight:wooden_cauldron';
 // Watering cans - Hearth and Harvest's (copper keeps the upstream id; iron to dragon are pack tiers), Creative Delight
-// member hearthandharvest (hearth_and_harvest.md 4.0). Recipes and fertiliser tag: kubejs/data/creativedelight/kubejs/hearthandharvest/
+// member hearthandharvest (hearth_and_harvest.md 4.0). Recipes and fertilizer tag: kubejs/data/creativedelight/kubejs/hearthandharvest/
 i.watering_can = 'hearthandharvest:watering_can';
 i.iron_watering_can = 'hearthandharvest:iron_watering_can';
 i.golden_watering_can = 'hearthandharvest:golden_watering_can';
@@ -101,6 +131,7 @@ i.diamond_watering_can = 'hearthandharvest:diamond_watering_can';
 i.netherite_watering_can = 'hearthandharvest:netherite_watering_can';
 i.dragon_watering_can = 'hearthandharvest:dragon_watering_can';
 i.t_bonemeal_substitutes = '#hearthandharvest:bonemeal_substitutes';
+i.t_bonemeal_like = '#creativedelight:bonemeal_like'; // hops vine fertilizers besides bone meal and the substitutes (plan_small_fixes_1116.md R5)
 // Hearth and Harvest block machines (hearth_and_harvest.md 3.1, 3.2)
 i.fluid_jug = 'hearthandharvest:jug';
 i.water_trough = 'hearthandharvest:trough';
@@ -128,7 +159,6 @@ i.sugar_horse_treat = 'hearthandharvest:sugar_horse_treat';
 i.fertilizer_bag = 'hearthandharvest:fertilizer_bag';
 i.farmers_hat = 'hearthandharvest:farmers_hat';
 i.blueberry_pips = 'hearthandharvest:blueberry_pips';
-i.hops_crop = 'hearthandharvest:hops';
 i.t_farmers_hats = '#hearthandharvest:farmers_hats';
 i.farmerbrim = 'simplehats:farmerbrim';
 i.t_seeds_blueberry = '#forge:seeds/blueberry';
@@ -193,6 +223,7 @@ i.goat_milk_bucket = 'hearthandharvest:goat_milk_bucket';
 i.sap_bucket = 'hearthandharvest:sap_bucket';
 i.hay_rug = 'hearthandharvest:hay_rug';
 i.straw_rug = 'hearthandharvest:straw_rug';
+i.t_clip_break_overlay = '#creativedelight:clip_break_overlay'; // block tag: crack overlay drawn without quads outside the block (rugs, plan_small_fixes_1116.md R4)
 i.hops_bag = 'hearthandharvest:hops_bag';
 i.manure_bag = 'hearthandharvest:manure_bag';
 i.manure_block = 'hearthandharvest:manure_block';
@@ -229,6 +260,190 @@ i.dark_oak_half_cabinet = 'hearthandharvest:dark_oak_half_cabinet';
 i.mangrove_half_cabinet = 'hearthandharvest:mangrove_half_cabinet';
 i.crimson_half_cabinet = 'hearthandharvest:crimson_half_cabinet';
 i.warped_half_cabinet = 'hearthandharvest:warped_half_cabinet';
+
+// Storage Delight cabinets and their half cabinets (repackedStorage, storage_delight.md section 6; TODO kitchen #41).
+// Full <-> half recipes: kubejs/server_scripts/other/storage_delight.js
+i.glass_oak_cabinet = 'storagedelight:glass_oak_cabinet';
+i.glass_oak_half_cabinet = 'storagedelight:glass_oak_half_cabinet';
+i.oak_cabinet_with_glass_doors = 'storagedelight:oak_cabinet_with_glass_doors';
+i.oak_half_cabinet_with_glass_doors = 'storagedelight:oak_half_cabinet_with_glass_doors';
+i.oak_single_door_cabinet = 'storagedelight:oak_single_door_cabinet';
+i.oak_single_door_half_cabinet = 'storagedelight:oak_single_door_half_cabinet';
+i.oak_cabinet_with_polished_deepslate_countertop = 'storagedelight:oak_cabinet_with_polished_deepslate_countertop';
+i.oak_half_cabinet_with_polished_deepslate_countertop = 'storagedelight:oak_half_cabinet_with_polished_deepslate_countertop';
+i.oak_cabinet_with_polished_andesite_countertop = 'storagedelight:oak_cabinet_with_polished_andesite_countertop';
+i.oak_half_cabinet_with_polished_andesite_countertop = 'storagedelight:oak_half_cabinet_with_polished_andesite_countertop';
+i.oak_cabinet_with_polished_blackstone_countertop = 'storagedelight:oak_cabinet_with_polished_blackstone_countertop';
+i.oak_half_cabinet_with_polished_blackstone_countertop = 'storagedelight:oak_half_cabinet_with_polished_blackstone_countertop';
+i.oak_cabinet_with_polished_diorite_countertop = 'storagedelight:oak_cabinet_with_polished_diorite_countertop';
+i.oak_half_cabinet_with_polished_diorite_countertop = 'storagedelight:oak_half_cabinet_with_polished_diorite_countertop';
+i.oak_cabinet_with_stone_bricks_countertop = 'storagedelight:oak_cabinet_with_stone_bricks_countertop';
+i.oak_half_cabinet_with_stone_bricks_countertop = 'storagedelight:oak_half_cabinet_with_stone_bricks_countertop';
+i.oak_cabinet_with_polished_tuff_countertop = 'storagedelight:oak_cabinet_with_polished_tuff_countertop';
+i.oak_half_cabinet_with_polished_tuff_countertop = 'storagedelight:oak_half_cabinet_with_polished_tuff_countertop';
+i.glass_spruce_cabinet = 'storagedelight:glass_spruce_cabinet';
+i.glass_spruce_half_cabinet = 'storagedelight:glass_spruce_half_cabinet';
+i.spruce_cabinet_with_glass_doors = 'storagedelight:spruce_cabinet_with_glass_doors';
+i.spruce_half_cabinet_with_glass_doors = 'storagedelight:spruce_half_cabinet_with_glass_doors';
+i.spruce_single_door_cabinet = 'storagedelight:spruce_single_door_cabinet';
+i.spruce_single_door_half_cabinet = 'storagedelight:spruce_single_door_half_cabinet';
+i.spruce_cabinet_with_polished_deepslate_countertop = 'storagedelight:spruce_cabinet_with_polished_deepslate_countertop';
+i.spruce_half_cabinet_with_polished_deepslate_countertop = 'storagedelight:spruce_half_cabinet_with_polished_deepslate_countertop';
+i.spruce_cabinet_with_polished_andesite_countertop = 'storagedelight:spruce_cabinet_with_polished_andesite_countertop';
+i.spruce_half_cabinet_with_polished_andesite_countertop = 'storagedelight:spruce_half_cabinet_with_polished_andesite_countertop';
+i.spruce_cabinet_with_polished_blackstone_countertop = 'storagedelight:spruce_cabinet_with_polished_blackstone_countertop';
+i.spruce_half_cabinet_with_polished_blackstone_countertop = 'storagedelight:spruce_half_cabinet_with_polished_blackstone_countertop';
+i.spruce_cabinet_with_polished_diorite_countertop = 'storagedelight:spruce_cabinet_with_polished_diorite_countertop';
+i.spruce_half_cabinet_with_polished_diorite_countertop = 'storagedelight:spruce_half_cabinet_with_polished_diorite_countertop';
+i.spruce_cabinet_with_stone_bricks_countertop = 'storagedelight:spruce_cabinet_with_stone_bricks_countertop';
+i.spruce_half_cabinet_with_stone_bricks_countertop = 'storagedelight:spruce_half_cabinet_with_stone_bricks_countertop';
+i.spruce_cabinet_with_polished_tuff_countertop = 'storagedelight:spruce_cabinet_with_polished_tuff_countertop';
+i.spruce_half_cabinet_with_polished_tuff_countertop = 'storagedelight:spruce_half_cabinet_with_polished_tuff_countertop';
+i.glass_birch_cabinet = 'storagedelight:glass_birch_cabinet';
+i.glass_birch_half_cabinet = 'storagedelight:glass_birch_half_cabinet';
+i.birch_cabinet_with_glass_doors = 'storagedelight:birch_cabinet_with_glass_doors';
+i.birch_half_cabinet_with_glass_doors = 'storagedelight:birch_half_cabinet_with_glass_doors';
+i.birch_single_door_cabinet = 'storagedelight:birch_single_door_cabinet';
+i.birch_single_door_half_cabinet = 'storagedelight:birch_single_door_half_cabinet';
+i.birch_cabinet_with_polished_deepslate_countertop = 'storagedelight:birch_cabinet_with_polished_deepslate_countertop';
+i.birch_half_cabinet_with_polished_deepslate_countertop = 'storagedelight:birch_half_cabinet_with_polished_deepslate_countertop';
+i.birch_cabinet_with_polished_andesite_countertop = 'storagedelight:birch_cabinet_with_polished_andesite_countertop';
+i.birch_half_cabinet_with_polished_andesite_countertop = 'storagedelight:birch_half_cabinet_with_polished_andesite_countertop';
+i.birch_cabinet_with_polished_blackstone_countertop = 'storagedelight:birch_cabinet_with_polished_blackstone_countertop';
+i.birch_half_cabinet_with_polished_blackstone_countertop = 'storagedelight:birch_half_cabinet_with_polished_blackstone_countertop';
+i.birch_cabinet_with_polished_diorite_countertop = 'storagedelight:birch_cabinet_with_polished_diorite_countertop';
+i.birch_half_cabinet_with_polished_diorite_countertop = 'storagedelight:birch_half_cabinet_with_polished_diorite_countertop';
+i.birch_cabinet_with_stone_bricks_countertop = 'storagedelight:birch_cabinet_with_stone_bricks_countertop';
+i.birch_half_cabinet_with_stone_bricks_countertop = 'storagedelight:birch_half_cabinet_with_stone_bricks_countertop';
+i.birch_cabinet_with_polished_tuff_countertop = 'storagedelight:birch_cabinet_with_polished_tuff_countertop';
+i.birch_half_cabinet_with_polished_tuff_countertop = 'storagedelight:birch_half_cabinet_with_polished_tuff_countertop';
+i.glass_jungle_cabinet = 'storagedelight:glass_jungle_cabinet';
+i.glass_jungle_half_cabinet = 'storagedelight:glass_jungle_half_cabinet';
+i.jungle_cabinet_with_glass_doors = 'storagedelight:jungle_cabinet_with_glass_doors';
+i.jungle_half_cabinet_with_glass_doors = 'storagedelight:jungle_half_cabinet_with_glass_doors';
+i.jungle_single_door_cabinet = 'storagedelight:jungle_single_door_cabinet';
+i.jungle_single_door_half_cabinet = 'storagedelight:jungle_single_door_half_cabinet';
+i.jungle_cabinet_with_polished_deepslate_countertop = 'storagedelight:jungle_cabinet_with_polished_deepslate_countertop';
+i.jungle_half_cabinet_with_polished_deepslate_countertop = 'storagedelight:jungle_half_cabinet_with_polished_deepslate_countertop';
+i.jungle_cabinet_with_polished_andesite_countertop = 'storagedelight:jungle_cabinet_with_polished_andesite_countertop';
+i.jungle_half_cabinet_with_polished_andesite_countertop = 'storagedelight:jungle_half_cabinet_with_polished_andesite_countertop';
+i.jungle_cabinet_with_polished_blackstone_countertop = 'storagedelight:jungle_cabinet_with_polished_blackstone_countertop';
+i.jungle_half_cabinet_with_polished_blackstone_countertop = 'storagedelight:jungle_half_cabinet_with_polished_blackstone_countertop';
+i.jungle_cabinet_with_polished_diorite_countertop = 'storagedelight:jungle_cabinet_with_polished_diorite_countertop';
+i.jungle_half_cabinet_with_polished_diorite_countertop = 'storagedelight:jungle_half_cabinet_with_polished_diorite_countertop';
+i.jungle_cabinet_with_stone_bricks_countertop = 'storagedelight:jungle_cabinet_with_stone_bricks_countertop';
+i.jungle_half_cabinet_with_stone_bricks_countertop = 'storagedelight:jungle_half_cabinet_with_stone_bricks_countertop';
+i.jungle_cabinet_with_polished_tuff_countertop = 'storagedelight:jungle_cabinet_with_polished_tuff_countertop';
+i.jungle_half_cabinet_with_polished_tuff_countertop = 'storagedelight:jungle_half_cabinet_with_polished_tuff_countertop';
+i.glass_acacia_cabinet = 'storagedelight:glass_acacia_cabinet';
+i.glass_acacia_half_cabinet = 'storagedelight:glass_acacia_half_cabinet';
+i.acacia_cabinet_with_glass_doors = 'storagedelight:acacia_cabinet_with_glass_doors';
+i.acacia_half_cabinet_with_glass_doors = 'storagedelight:acacia_half_cabinet_with_glass_doors';
+i.acacia_single_door_cabinet = 'storagedelight:acacia_single_door_cabinet';
+i.acacia_single_door_half_cabinet = 'storagedelight:acacia_single_door_half_cabinet';
+i.acacia_cabinet_with_polished_deepslate_countertop = 'storagedelight:acacia_cabinet_with_polished_deepslate_countertop';
+i.acacia_half_cabinet_with_polished_deepslate_countertop = 'storagedelight:acacia_half_cabinet_with_polished_deepslate_countertop';
+i.acacia_cabinet_with_polished_andesite_countertop = 'storagedelight:acacia_cabinet_with_polished_andesite_countertop';
+i.acacia_half_cabinet_with_polished_andesite_countertop = 'storagedelight:acacia_half_cabinet_with_polished_andesite_countertop';
+i.acacia_cabinet_with_polished_blackstone_countertop = 'storagedelight:acacia_cabinet_with_polished_blackstone_countertop';
+i.acacia_half_cabinet_with_polished_blackstone_countertop = 'storagedelight:acacia_half_cabinet_with_polished_blackstone_countertop';
+i.acacia_cabinet_with_polished_diorite_countertop = 'storagedelight:acacia_cabinet_with_polished_diorite_countertop';
+i.acacia_half_cabinet_with_polished_diorite_countertop = 'storagedelight:acacia_half_cabinet_with_polished_diorite_countertop';
+i.acacia_cabinet_with_stone_bricks_countertop = 'storagedelight:acacia_cabinet_with_stone_bricks_countertop';
+i.acacia_half_cabinet_with_stone_bricks_countertop = 'storagedelight:acacia_half_cabinet_with_stone_bricks_countertop';
+i.acacia_cabinet_with_polished_tuff_countertop = 'storagedelight:acacia_cabinet_with_polished_tuff_countertop';
+i.acacia_half_cabinet_with_polished_tuff_countertop = 'storagedelight:acacia_half_cabinet_with_polished_tuff_countertop';
+i.glass_dark_oak_cabinet = 'storagedelight:glass_dark_oak_cabinet';
+i.glass_dark_oak_half_cabinet = 'storagedelight:glass_dark_oak_half_cabinet';
+i.dark_oak_cabinet_with_glass_doors = 'storagedelight:dark_oak_cabinet_with_glass_doors';
+i.dark_oak_half_cabinet_with_glass_doors = 'storagedelight:dark_oak_half_cabinet_with_glass_doors';
+i.dark_oak_single_door_cabinet = 'storagedelight:dark_oak_single_door_cabinet';
+i.dark_oak_single_door_half_cabinet = 'storagedelight:dark_oak_single_door_half_cabinet';
+i.dark_oak_cabinet_with_polished_deepslate_countertop = 'storagedelight:dark_oak_cabinet_with_polished_deepslate_countertop';
+i.dark_oak_half_cabinet_with_polished_deepslate_countertop = 'storagedelight:dark_oak_half_cabinet_with_polished_deepslate_countertop';
+i.dark_oak_cabinet_with_polished_andesite_countertop = 'storagedelight:dark_oak_cabinet_with_polished_andesite_countertop';
+i.dark_oak_half_cabinet_with_polished_andesite_countertop = 'storagedelight:dark_oak_half_cabinet_with_polished_andesite_countertop';
+i.dark_oak_cabinet_with_polished_blackstone_countertop = 'storagedelight:dark_oak_cabinet_with_polished_blackstone_countertop';
+i.dark_oak_half_cabinet_with_polished_blackstone_countertop = 'storagedelight:dark_oak_half_cabinet_with_polished_blackstone_countertop';
+i.dark_oak_cabinet_with_polished_diorite_countertop = 'storagedelight:dark_oak_cabinet_with_polished_diorite_countertop';
+i.dark_oak_half_cabinet_with_polished_diorite_countertop = 'storagedelight:dark_oak_half_cabinet_with_polished_diorite_countertop';
+i.dark_oak_cabinet_with_stone_bricks_countertop = 'storagedelight:dark_oak_cabinet_with_stone_bricks_countertop';
+i.dark_oak_half_cabinet_with_stone_bricks_countertop = 'storagedelight:dark_oak_half_cabinet_with_stone_bricks_countertop';
+i.dark_oak_cabinet_with_polished_tuff_countertop = 'storagedelight:dark_oak_cabinet_with_polished_tuff_countertop';
+i.dark_oak_half_cabinet_with_polished_tuff_countertop = 'storagedelight:dark_oak_half_cabinet_with_polished_tuff_countertop';
+i.glass_mangrove_cabinet = 'storagedelight:glass_mangrove_cabinet';
+i.glass_mangrove_half_cabinet = 'storagedelight:glass_mangrove_half_cabinet';
+i.mangrove_cabinet_with_glass_doors = 'storagedelight:mangrove_cabinet_with_glass_doors';
+i.mangrove_half_cabinet_with_glass_doors = 'storagedelight:mangrove_half_cabinet_with_glass_doors';
+i.mangrove_single_door_cabinet = 'storagedelight:mangrove_single_door_cabinet';
+i.mangrove_single_door_half_cabinet = 'storagedelight:mangrove_single_door_half_cabinet';
+i.mangrove_cabinet_with_polished_deepslate_countertop = 'storagedelight:mangrove_cabinet_with_polished_deepslate_countertop';
+i.mangrove_half_cabinet_with_polished_deepslate_countertop = 'storagedelight:mangrove_half_cabinet_with_polished_deepslate_countertop';
+i.mangrove_cabinet_with_polished_andesite_countertop = 'storagedelight:mangrove_cabinet_with_polished_andesite_countertop';
+i.mangrove_half_cabinet_with_polished_andesite_countertop = 'storagedelight:mangrove_half_cabinet_with_polished_andesite_countertop';
+i.mangrove_cabinet_with_polished_blackstone_countertop = 'storagedelight:mangrove_cabinet_with_polished_blackstone_countertop';
+i.mangrove_half_cabinet_with_polished_blackstone_countertop = 'storagedelight:mangrove_half_cabinet_with_polished_blackstone_countertop';
+i.mangrove_cabinet_with_polished_diorite_countertop = 'storagedelight:mangrove_cabinet_with_polished_diorite_countertop';
+i.mangrove_half_cabinet_with_polished_diorite_countertop = 'storagedelight:mangrove_half_cabinet_with_polished_diorite_countertop';
+i.mangrove_cabinet_with_stone_bricks_countertop = 'storagedelight:mangrove_cabinet_with_stone_bricks_countertop';
+i.mangrove_half_cabinet_with_stone_bricks_countertop = 'storagedelight:mangrove_half_cabinet_with_stone_bricks_countertop';
+i.mangrove_cabinet_with_polished_tuff_countertop = 'storagedelight:mangrove_cabinet_with_polished_tuff_countertop';
+i.mangrove_half_cabinet_with_polished_tuff_countertop = 'storagedelight:mangrove_half_cabinet_with_polished_tuff_countertop';
+i.glass_crimson_cabinet = 'storagedelight:glass_crimson_cabinet';
+i.glass_crimson_half_cabinet = 'storagedelight:glass_crimson_half_cabinet';
+i.crimson_cabinet_with_glass_doors = 'storagedelight:crimson_cabinet_with_glass_doors';
+i.crimson_half_cabinet_with_glass_doors = 'storagedelight:crimson_half_cabinet_with_glass_doors';
+i.crimson_single_door_cabinet = 'storagedelight:crimson_single_door_cabinet';
+i.crimson_single_door_half_cabinet = 'storagedelight:crimson_single_door_half_cabinet';
+i.crimson_cabinet_with_polished_deepslate_countertop = 'storagedelight:crimson_cabinet_with_polished_deepslate_countertop';
+i.crimson_half_cabinet_with_polished_deepslate_countertop = 'storagedelight:crimson_half_cabinet_with_polished_deepslate_countertop';
+i.crimson_cabinet_with_polished_andesite_countertop = 'storagedelight:crimson_cabinet_with_polished_andesite_countertop';
+i.crimson_half_cabinet_with_polished_andesite_countertop = 'storagedelight:crimson_half_cabinet_with_polished_andesite_countertop';
+i.crimson_cabinet_with_polished_blackstone_countertop = 'storagedelight:crimson_cabinet_with_polished_blackstone_countertop';
+i.crimson_half_cabinet_with_polished_blackstone_countertop = 'storagedelight:crimson_half_cabinet_with_polished_blackstone_countertop';
+i.crimson_cabinet_with_polished_diorite_countertop = 'storagedelight:crimson_cabinet_with_polished_diorite_countertop';
+i.crimson_half_cabinet_with_polished_diorite_countertop = 'storagedelight:crimson_half_cabinet_with_polished_diorite_countertop';
+i.crimson_cabinet_with_stone_bricks_countertop = 'storagedelight:crimson_cabinet_with_stone_bricks_countertop';
+i.crimson_half_cabinet_with_stone_bricks_countertop = 'storagedelight:crimson_half_cabinet_with_stone_bricks_countertop';
+i.crimson_cabinet_with_polished_tuff_countertop = 'storagedelight:crimson_cabinet_with_polished_tuff_countertop';
+i.crimson_half_cabinet_with_polished_tuff_countertop = 'storagedelight:crimson_half_cabinet_with_polished_tuff_countertop';
+i.glass_warped_cabinet = 'storagedelight:glass_warped_cabinet';
+i.glass_warped_half_cabinet = 'storagedelight:glass_warped_half_cabinet';
+i.warped_cabinet_with_glass_doors = 'storagedelight:warped_cabinet_with_glass_doors';
+i.warped_half_cabinet_with_glass_doors = 'storagedelight:warped_half_cabinet_with_glass_doors';
+i.warped_single_door_cabinet = 'storagedelight:warped_single_door_cabinet';
+i.warped_single_door_half_cabinet = 'storagedelight:warped_single_door_half_cabinet';
+i.warped_cabinet_with_polished_deepslate_countertop = 'storagedelight:warped_cabinet_with_polished_deepslate_countertop';
+i.warped_half_cabinet_with_polished_deepslate_countertop = 'storagedelight:warped_half_cabinet_with_polished_deepslate_countertop';
+i.warped_cabinet_with_polished_andesite_countertop = 'storagedelight:warped_cabinet_with_polished_andesite_countertop';
+i.warped_half_cabinet_with_polished_andesite_countertop = 'storagedelight:warped_half_cabinet_with_polished_andesite_countertop';
+i.warped_cabinet_with_polished_blackstone_countertop = 'storagedelight:warped_cabinet_with_polished_blackstone_countertop';
+i.warped_half_cabinet_with_polished_blackstone_countertop = 'storagedelight:warped_half_cabinet_with_polished_blackstone_countertop';
+i.warped_cabinet_with_polished_diorite_countertop = 'storagedelight:warped_cabinet_with_polished_diorite_countertop';
+i.warped_half_cabinet_with_polished_diorite_countertop = 'storagedelight:warped_half_cabinet_with_polished_diorite_countertop';
+i.warped_cabinet_with_stone_bricks_countertop = 'storagedelight:warped_cabinet_with_stone_bricks_countertop';
+i.warped_half_cabinet_with_stone_bricks_countertop = 'storagedelight:warped_half_cabinet_with_stone_bricks_countertop';
+i.warped_cabinet_with_polished_tuff_countertop = 'storagedelight:warped_cabinet_with_polished_tuff_countertop';
+i.warped_half_cabinet_with_polished_tuff_countertop = 'storagedelight:warped_half_cabinet_with_polished_tuff_countertop';
+i.glass_bamboo_cabinet = 'storagedelight:glass_bamboo_cabinet';
+i.glass_bamboo_half_cabinet = 'storagedelight:glass_bamboo_half_cabinet';
+i.bamboo_cabinet_with_glass_doors = 'storagedelight:bamboo_cabinet_with_glass_doors';
+i.bamboo_half_cabinet_with_glass_doors = 'storagedelight:bamboo_half_cabinet_with_glass_doors';
+i.bamboo_single_door_cabinet = 'storagedelight:bamboo_single_door_cabinet';
+i.bamboo_single_door_half_cabinet = 'storagedelight:bamboo_single_door_half_cabinet';
+i.bamboo_cabinet_with_polished_deepslate_countertop = 'storagedelight:bamboo_cabinet_with_polished_deepslate_countertop';
+i.bamboo_half_cabinet_with_polished_deepslate_countertop = 'storagedelight:bamboo_half_cabinet_with_polished_deepslate_countertop';
+i.bamboo_cabinet_with_polished_andesite_countertop = 'storagedelight:bamboo_cabinet_with_polished_andesite_countertop';
+i.bamboo_half_cabinet_with_polished_andesite_countertop = 'storagedelight:bamboo_half_cabinet_with_polished_andesite_countertop';
+i.bamboo_cabinet_with_polished_blackstone_countertop = 'storagedelight:bamboo_cabinet_with_polished_blackstone_countertop';
+i.bamboo_half_cabinet_with_polished_blackstone_countertop = 'storagedelight:bamboo_half_cabinet_with_polished_blackstone_countertop';
+i.bamboo_cabinet_with_polished_diorite_countertop = 'storagedelight:bamboo_cabinet_with_polished_diorite_countertop';
+i.bamboo_half_cabinet_with_polished_diorite_countertop = 'storagedelight:bamboo_half_cabinet_with_polished_diorite_countertop';
+i.bamboo_cabinet_with_stone_bricks_countertop = 'storagedelight:bamboo_cabinet_with_stone_bricks_countertop';
+i.bamboo_half_cabinet_with_stone_bricks_countertop = 'storagedelight:bamboo_half_cabinet_with_stone_bricks_countertop';
+i.bamboo_cabinet_with_polished_tuff_countertop = 'storagedelight:bamboo_cabinet_with_polished_tuff_countertop';
+i.bamboo_half_cabinet_with_polished_tuff_countertop = 'storagedelight:bamboo_half_cabinet_with_polished_tuff_countertop';
+
 i.hh_waffle = 'hearthandharvest:waffle';  // i.waffle is Create Factory's (compare, N20)
 i.hh_spool = 'hearthandharvest:spool';    // i.spool is Creative Engineering's (eval, N21)
 i.flint_cleaver = 'hearthandharvest:flint_cleaver';
@@ -314,6 +529,10 @@ i.bibimbap = 'barbequesdelight:bibimbap';
 i.cumin_powder = 'barbequesdelight:cumin_powder';
 i.pepper_powder = 'barbequesdelight:pepper_powder';
 i.chili_powder = 'barbequesdelight:chili_powder';
+// Milled powders, seasoning flavors (food/seasoning #28; CD kubejs_startup/creativedelight/flavors.js)
+i.onion_powder = 'creativedelight:onion_powder';
+i.garlic_powder = 'creativedelight:garlic_powder';
+i.ghost_pepper_powder = 'creativedelight:ghost_pepper_powder';
 i.honey_mustard_sauce = 'barbequesdelight:honey_mustard_sauce';
 i.buffalo_sauce = 'barbequesdelight:buffalo_sauce';
 i.barbeque_sauce = 'barbequesdelight:barbeque_sauce';
@@ -395,6 +614,23 @@ i.animal_fat = 'delightful:animal_fat';
 i.animal_oil_bottle = 'delightful:animal_oil_bottle';
 i.matcha = 'delightful:matcha';
 i.fish_oil = 'alexsmobs:fish_oil';
+// Fats and oils (dishes/ingredients #10; CD kubejs_startup/creativedelight/fats.js)
+i.blubber = 'creativedelight:blubber';
+i.whale_oil = 'creativedelight:whale_oil';
+i.whale_oil_lamp = 'creativedelight:whale_oil_lamp';   // dairy-fats-and-batter #1, CD fats/WhaleOilLamp.java
+// Shipping Bin port (mod-integration #7; CD farm/shippingbin/, under the Farming for Blockheads namespace)
+i.shipping_bin = 'farmingforblockheads:shipping_bin';
+i.courier_spawn = 'farmingforblockheads:courier_spawn';         // Courier Spawn Point (ruling D5b)
+i.any_trapdoor = '#minecraft:trapdoors';                         // wooden and iron (Courier Spawn Point recipe, D8)
+i.rabbit_trap = 'farmingforblockheads:rabbit_trap';             // rabbit trap port (mod-integration #10, CD farm/rabbittrap/)
+// Produce (plan_unblocked_batch_1121.md P2; CD kubejs_startup/creativedelight/produce.js)
+i.potato_dough = 'creativedelight:potato_dough';             // dishes/ingredients #27, mirrors Veggies' sweet potato dough
+i.tofu = 'creativedelight:tofu';                             // dishes/ingredients #17
+i.t_veggie_patty = '#creativedelight:veggie_patty';          // Veggies' cooked vegetarian patty and tofu (CD creativedelight/patties.js)
+i.t_baked_potatoes = '#creativedelight:baked_potatoes';      // baked potato and baked sweet potato (dishes/ingredients #21)
+i.t_animal_milk_buckets = '#creativedelight:animal_milk_buckets'; // full milk buckets without nut milk: cheese (dishes/ingredients #35)
+i.t_buckets_water = '#forge:buckets/water';                 // any full water bucket (Forge tag; potato dough)
+i.t_raw_fishes = '#forge:raw_fishes';
 i.flax_block = 'supplementaries:flax_block';
 i.rice_bale = 'farmersdelight:rice_bale';
 i.straw_bale = 'farmersdelight:straw_bale';
@@ -408,8 +644,8 @@ i.t_leather = '#forge:leather';
 i.t_obsidian = '#forge:obsidian';
 i.t_animal_fat = '#forge:animal_fat';
 i.t_chalks = '#chalk:chalks';
-i.t_loot_chalk = '#creativeworldgen:loot/chalk';
-i.t_loot_golden_food = '#creativeworldgen:loot/golden_food';
+i.t_loot_chalk = '#creativeloot:loot/chalk';
+i.t_loot_golden_food = '#creativeloot:loot/golden_food';
 i.t_trades_golden_food = '#creativecommon:trades/golden_food';
 i.t_trades_canned_golden = '#creativecommon:trades/canned_golden';
 i.t_cooking_oil_ingredients = '#rusticdelight:cooking_oil_ingredients';
@@ -478,6 +714,7 @@ i.fd_rope = 'farmersdelight:rope';
 i.any_wool = '#minecraft:wool';
 i.any_knife = '#forge:tools/knives';
 i.any_hoe = '#forge:tools/hoes';
+i.any_axe = '#forge:tools/axes';
 i.any_shears = '#forge:shears';
 i.t_forge_fences = '#forge:fences';
 i.t_forge_fence_gates = '#forge:fence_gates';
@@ -1185,9 +1422,6 @@ i.component_aluminum = 'creativeengineering:component_aluminum';
 i.any_ore_aluminum = "#forge:ores/aluminum";
 
 //Lead
-//None
-i.spring_lead = i.none;
-i.small_spring_lead = i.none;
 //Component Chain
 i.ore_lead = 'immersiveengineering:ore_lead';
 i.ds_ore_lead = 'immersiveengineering:deepslate_ore_lead';
@@ -1497,6 +1731,8 @@ i.tall_iron_door = 'dramaticdoors:tall_iron_door';
 
 // ########## Minecraft ##########
 
+i.air = 'minecraft:air'; // the empty stack's id (NCH treats it as a missing item)
+
 //Stone / Building
 i.cobblestone = 'minecraft:cobblestone';
 i.deepslate_cobble = 'minecraft:cobbled_deepslate';
@@ -1707,7 +1943,7 @@ i.spiky_bomb = 'supplementaries:bomb_spiky';
 i.antique_ink = 'supplementaries:antique_ink';
 i.candy = 'supplementaries:candy';
 i.t_jar_cookies = '#supplementaries:cookies';    // what a Supplementaries jar takes at all (kubejs/data/creativedelight/kubejs/creativedelight/jar_tags.js)
-// What may share one jar (patcherMod compat/JarMixing): two items mix when one jar_family tag holds both.
+// What may share one jar (Creative Common compat/JarMixing): two items mix when one jar_family tag holds both.
 i.t_jar_family_cookies = '#creativedelight:jar_family/cookies';
 i.t_jar_family_candied_apples = '#creativedelight:jar_family/candied_apples';
 i.t_jar_family_candied_berries = '#creativedelight:jar_family/candied_berries';
@@ -2084,7 +2320,7 @@ i.cornmeal = 'creativedelight:cornmeal';          // CD creativedelight/cornmeal
 // Corn Delight 1.2.11 items on 1.0.3 (feature_writeup/corn_delight.md 2). Items: CD corn_delight/corn_items.js
 i.corncob = 'creativedelight:corncob';
 i.corn_popsicle = 'creativedelight:corn_popsicle';
-i.cob_pipe = 'creativedelight:cob_pipe';          // head slot: patcherMod mixin/MobCobPipeSlotMixin, compat/CornDelightCompat
+i.cob_pipe = 'creativedelight:cob_pipe';          // head slot: Creative Common mixin/MobCobPipeSlotMixin, compat/CornDelightCompat
 i.cheese_toast = 'creativedelight:cheese_toast';          // CD moredelight/cheese_toast.js
 // Glowing calamari line (TODO dishes/ocean #3); it cooks into Rustic's cooked calamari. Items: CD rusticdelight/glowing_calamari.js
 i.glowing_calamari = 'creativedelight:glowing_calamari';
@@ -2092,6 +2328,7 @@ i.glowing_calamari_slice = 'creativedelight:glowing_calamari_slice';
 i.glowing_calamari_roll = 'creativedelight:glowing_calamari_roll';
 i.pickled_sea_pickle = 'creativedelight:pickled_sea_pickle';  // CD vintagedelight/vintage_items.js (TODO dishes/pickles-and-ferments #1)
 i.sliced_sweet_potato = 'creativedelight:sliced_sweet_potato';  // CD veggiesdelight/veggies_items.js (TODO dishes/ingredients #26)
+i.cat_food = 'creativedelight:cat_food';  // CD farmersdelight/cat_food.js (TODO dishes/meals #56)
 i.t_raw_calamari = '#forge:raw_fishes/calamari';
 i.t_cooked_calamari = '#forge:cooked_fishes/calamari';
 i.t_foods_tentacles = '#forge:foods/tentacles';      // Miner's takoyaki slot; its tentacles are removed, raw calamari fills it (CD oceansdelight/tags.js)
@@ -2099,14 +2336,14 @@ i.t_squid_tentacles = '#forge:squid_tentacles';     // Oceanic Delight's dish sl
 i.t_pickled_veg = '#creativedelight:pickled_veg';  // pickle soup's pickle slot (TODO dishes/pickles-and-ferments #3)
 i.t_mixed_seeds_plants = '#vintagedelight:mixed_seeds_plants';  // what Mixed Seeds plant, one picked per use (vintage_delight.md 2.3a)
 i.t_curios_head = '#curios:head';
-i.t_curios_face = '#curios:face';                     // pack slot: patcherMod compat/CuriosSlots (IMC)
-i.t_curios_hands = '#curios:hands';                   // pack slot: patcherMod compat/CuriosSlots (IMC)
-i.t_curios_feet = '#curios:feet';                     // pack slot: patcherMod compat/CuriosSlots (IMC)
-i.t_trimmable_armor = '#creativecommon:trimmable_armor';  // Armor Trims allowlist, patcherMod compat/ArmorTrimsItemCache (gear/tuning #14)
+i.t_curios_face = '#curios:face';                     // pack slot: Creative Common compat/CuriosSlots (IMC)
+i.t_curios_hands = '#curios:hands';                   // pack slot: Creative Common compat/CuriosSlots (IMC)
+i.t_curios_feet = '#curios:feet';                     // pack slot: Creative Common compat/CuriosSlots (IMC)
+i.t_trimmable_armor = '#creativecommon:trimmable_armor';  // Armor Trims allowlist, Creative Common compat/ArmorTrimsItemCache (gear/tuning #14)
 i.frosting = 'creativedelight:frosting';          // CD creativedelight/baking_ingredients.js
 i.cookie_dough = 'creativedelight:cookie_dough';  // CD creativedelight/baking_ingredients.js
 i.powdered_sugar = 'creativedelight:powdered_sugar';  // CD creativedelight/baking_ingredients.js
-i.powdered_sugar_bucket = 'creativedelight:powdered_sugar_bucket';  // patcherMod food/PowderedSugarRegistry.java
+i.powdered_sugar_bucket = 'creativedelight:powdered_sugar_bucket';  // Creative Common food/PowderedSugarRegistry.java
 // Dough blocks (9 dough each; Create's is i.dough_block). Blocks: CD creativedelight/baking_ingredients.js
 i.gingerdough_block = 'creativedelight:gingerdough_block';
 i.cookie_dough_block = 'creativedelight:cookie_dough_block';
@@ -2158,7 +2395,6 @@ i.potato = '#forge:crops/potato';
 i.beetroot = '#forge:crops/beetroot';
 i.onion = '#forge:crops/onion';
 i.t_crops_garlic = '#forge:crops/garlic';
-i.t_sea_pickles = '#forge:sea_pickles';            // sea pickle and Oceanic's sea pickle slices
 i.tomato = '#forge:crops/tomato';
 i.rice = '#forge:crops/rice';
 i.mushrooms = '#forge:mushrooms';
@@ -2167,6 +2403,7 @@ i.t_seeds = '#forge:seeds';
 i.t_seeds_c = '#c:seeds';
 i.t_seeds_rice = '#forge:seeds/rice';
 i.t_millable_seeds = '#creativedelight:millable_seeds';   // seeds the millstone turns into bone meal (composting #4)
+i.t_compost_dirt = '#creativedelight:compost_dirt';   // dirt slot of the Organic Compost recipes (composting #5)
 i.t_saplings = '#minecraft:saplings';
 i.t_leaves = '#minecraft:leaves';
 i.t_flowers = '#minecraft:flowers';
@@ -2196,6 +2433,37 @@ i.hawberry_juice = 'creativedelight:hawberry_juice';
 i.mango_juice = 'creativedelight:mango_juice';
 i.mangosteen_juice = 'creativedelight:mangosteen_juice';
 i.peach_juice = 'creativedelight:peach_juice';
+// Lemonade (food/drinks #1): plain, blue (blueberry) and pink (strawberry)
+i.lemonade = 'creativedelight:lemonade';
+i.blue_lemonade = 'creativedelight:blue_lemonade';
+i.pink_lemonade = 'creativedelight:pink_lemonade';
+// Smoothies (TODO sweets #8, feature_writeup/smoothies.md): table, items and fluids in Creative Delight's
+// kubejs_startup/creativedelight/smoothies.js; the tags in its server creativedelight/smoothie_tags.js
+i.mixed_berry_smoothie = 'creativedelight:mixed_berry_smoothie';
+i.cran_apple_smoothie = 'creativedelight:cran_apple_smoothie';
+i.orange_mango_smoothie = 'creativedelight:orange_mango_smoothie';
+i.kiwi_strawberry_smoothie = 'creativedelight:kiwi_strawberry_smoothie';
+i.glowberry_smoothie = 'creativedelight:glowberry_smoothie';
+i.chorus_smoothie = 'creativedelight:chorus_smoothie';
+i.peach_mango_smoothie = 'creativedelight:peach_mango_smoothie';
+i.mango_pineapple_smoothie = 'creativedelight:mango_pineapple_smoothie';
+i.melon_smoothie = 'creativedelight:melon_smoothie';
+i.cherry_lemon_smoothie = 'creativedelight:cherry_lemon_smoothie';
+i.blueberry_lemon_smoothie = 'creativedelight:blueberry_lemon_smoothie';
+i.pear_smoothie = 'creativedelight:pear_smoothie';
+i.cherry_smoothie = 'creativedelight:cherry_smoothie';
+i.raspberry_peach_smoothie = 'creativedelight:raspberry_peach_smoothie';
+i.orange_peach_smoothie = 'creativedelight:orange_peach_smoothie';
+i.hawberry_smoothie = 'creativedelight:hawberry_smoothie';
+i.t_smoothies = '#creativedelight:smoothies';
+i.t_berries_red = '#creativedelight:berries/red';                       // Mixed Berry Smoothie: 2 red
+i.t_berries_blue = '#creativedelight:berries/blue';
+i.t_berries_purple = '#creativedelight:berries/purple';
+i.t_berries_blue_or_purple = '#creativedelight:berries/blue_or_purple'; // Mixed Berry Smoothie: the third berry
+i.t_honey_drink_sound = '#creativedelight:honey_drink_sound';           // drunk with the honey bottle sound
+i.t_brain_freeze = '#creativecommon:brain_freeze';                      // cold foods (Creative Common BrainFreeze, sweets #9)
+i.t_food_family_frozen = '#creativedelight:food_family/frozen';         // ice cream, popsicles, shaved ice
+i.t_fruits_cherry = '#forge:fruits/cherry';                             // Vinery's cherry (smoothie_tags.js)
 i.t_fruits_kiwi = '#forge:fruits/kiwi';
 i.t_fruits_orange = '#forge:fruits/orange';
 i.t_azalea_flowers = '#creativedelight:azalea_flowers';         // Twigs' and Immersive Weathering's (flowers #5)
@@ -2207,7 +2475,7 @@ i.t_coffee_pumpkin = '#creativedelight:coffee_pumpkin';         // pumpkin coffe
 i.t_drink_fruits_lemon = '#creativedelight:drink_fruits/lemon';         // whole or sliced (drinks 0)
 i.t_drink_fruits_orange = '#creativedelight:drink_fruits/orange';
 i.t_drink_fruits_hamimelon = '#creativedelight:drink_fruits/hamimelon'; // hamimelon and mini cantaloupe slices
-i.t_sea_pickles = '#creativedelight:sea_pickles';               // sea pickle tea: whole or sliced
+i.t_sea_pickles = '#creativedelight:sea_pickles';               // sea pickle tea: whole sea pickle or Oceanic's sea pickle slices
 i.t_straw = '#minecraft:straw';
 i.t_botania_special_flowers = '#botania:special_flowers';
 i.t_botania_special_floating_flowers = '#botania:special_floating_flowers';
@@ -2224,6 +2492,8 @@ i.raw_chicken = '#forge:raw_chicken';
 i.cooked_chicken = '#forge:cooked_chicken';
 i.cooked_eggs = '#forge:cooked_eggs';
 i.eggs = '#forge:eggs';
+i.t_eggs_fryable = '#creativedelight:eggs/fryable';       // bird eggs that fry into the fried egg (CD farmersdelight/tags.js, rice-egg-and-sushi #1)
+i.t_raw_cooked_eggs = '#rusticdelight:raw_cooked_eggs';
 i.cooked_cod = '#forge:cooked_fishes/cod';
 i.cooked_salmon = '#forge:cooked_fishes/salmon';
 i.raw_fish = '#forge:raw_fishes';
@@ -2239,6 +2509,7 @@ i.t_bread_loaf = '#creativedelight:bread_loaves';
 i.t_tortilla = '#forge:tortilla';
 i.t_can_be_salted = '#salt:can_be_salted';  // The Salt's Salting craft takes any food in it (food/seasoning #1)
 i.t_salts = '#forge:salts';  // The Salt's salt tag (Salting craft, Create: The Salt mixes); salt dust only since the merge
+i.t_melt_salt_items = '#creativecompat:melting/salt_items';  // items that melt ice and snow (salt dust, Salt Melt): the "Usable on ice and snow" tooltip
 // frying (TODO dishes/meals #7): Rustic Delight's oil tag; sliced potatoes = Rustic's slices + More Delight's diced
 i.t_cooking_oil = '#rusticdelight:cooking_oil';
 i.t_sliced_potato = '#forge:sliced_potato';
@@ -2249,7 +2520,7 @@ i.t_vegetables_sweet_potato = '#forge:vegetables/sweet_potato';  // Veggies Deli
 // pack tags for meals (cookingtags.js, TODO dishes/meals #1, #2)
 i.t_soup_veggie_cooked = '#creativedelight:soup_veggie_cooked';
 i.t_patty = '#creativedelight:patty';   // any cooked patty: Farmer's beef, Veggies' vegetarian, Miner's vegan (CD creativeengineering/patties.js)
-i.t_roasted_bell_pepper = '#creativedelight:roasted_bell_pepper';   // Rustic's 9 colours with Creative Delight (3 before) (Veggies Delight's smoked pepper inputs)
+i.t_roasted_bell_pepper = '#creativedelight:roasted_bell_pepper';   // Rustic's 9 colors with Creative Delight (3 before) (Veggies Delight's smoked pepper inputs)
 // Rustic Delight 1.7.0 ids (Creative Delight member, feature_writeup/rustic_delight.md 5): only registered once the
 // Creative Delight jar replaces the 1.3.0 jar, so only Creative Delight's scripts use them.
 i.syrup                        = 'rusticdelight:syrup';
@@ -2307,13 +2578,13 @@ i.bell_pepper_roll_purple      = 'rusticdelight:bell_pepper_roll_purple';
 i.bell_pepper_roll_black       = 'rusticdelight:bell_pepper_roll_black';
 i.cherry_blossom_roll          = 'rusticdelight:cherry_blossom_roll';
 i.calamari_soup                = 'rusticdelight:calamari_soup';
-// Rustic Delight member items, 2026-11-01 (rustic_delight.md 5.10): roll assemblies, Supreme Pizza, golden coffee beans
+// Rustic Delight member items (rustic_delight.md 5.10): roll assemblies, Supreme Pizza, golden coffee beans
 i.rice_roll_royale             = 'rusticdelight:rice_roll_royale';
 i.glowing_calamari_crate       = 'rusticdelight:glowing_calamari_crate';   // the port's own block, not upstream's
 i.t_coffee_ingredients         = '#rusticdelight:coffee_ingredients';      // coffee beans, roasted coffee beans
 i.t_coffee_food_ingredients    = '#rusticdelight:coffee_food_ingredients'; // Coffee-Braised Beef's coffee slot
-i.t_vegetables_bell_pepper     = '#forge:vegetables/bell_pepper';          // raw bell peppers and slices, 9 colours
-i.t_roasted_bell_pepper_slice  = '#creativedelight:roasted_bell_pepper_slice';   // 9 colours (CD rusticdelight/tags.js)
+i.t_vegetables_bell_pepper     = '#forge:vegetables/bell_pepper';          // raw bell peppers and slices, 9 colors
+i.t_roasted_bell_pepper_slice  = '#creativedelight:roasted_bell_pepper_slice';   // 9 colors (CD rusticdelight/tags.js)
 i.bell_pepper_slice_green      = 'rusticdelight:bell_pepper_slice_green';
 i.bell_pepper_slice_red        = 'rusticdelight:bell_pepper_slice_red';
 i.bell_pepper_slice_yellow     = 'rusticdelight:bell_pepper_slice_yellow';
@@ -2332,9 +2603,9 @@ i.roasted_bell_pepper_slice_pink   = 'rusticdelight:roasted_bell_pepper_slice_pi
 i.roasted_bell_pepper_slice_blue   = 'rusticdelight:roasted_bell_pepper_slice_blue';
 i.roasted_bell_pepper_slice_purple = 'rusticdelight:roasted_bell_pepper_slice_purple';
 i.roasted_bell_pepper_slice_black  = 'rusticdelight:roasted_bell_pepper_slice_black';
-// Rustic Delight pancakes, 2026-11-02 (pancake family, food_families.md 4.7, TODO dishes/meals #12): the six flavoured
-// single pancakes (food type sweet/pancake) and the seven placed plates (block items, PancakeStackBlock). The plain
-// plate serves Supplementaries' pancake (i.pancakes); Rustic's plain single is not registered.
+// Rustic Delight pancakes (pancake family, food_families.md 4.7, TODO dishes/meals #12): the six flavored single
+// pancakes (food type sweet/pancake) and the seven placed plates (block items, PancakeStackBlock). The plain plate
+// serves Supplementaries' pancake (i.pancakes); Rustic's plain single is not registered.
 i.honey_pancake                = 'rusticdelight:honey_pancake';
 i.chocolate_pancake            = 'rusticdelight:chocolate_pancake';
 i.cherry_blossom_pancake       = 'rusticdelight:cherry_blossom_pancake';
@@ -2394,7 +2665,7 @@ i.rice_pudding                 = 'largemeals:rice_pudding';
 i.t_mushrooms_brown            = '#forge:mushrooms/brown';                  // minecraft brown mushroom (CD largemeals/tags.js, B4)
 i.t_chopstick_foods            = '#creativedelight:chopstick_foods';    // read by the member's tooltip and Finish hook (3.3)
 i.t_crops_nether_wart          = '#forge:crops/nether_wart';
-// Food family tags (CD creativeengineering/seasoning_tags.js from food_families.json)
+// Food family tags (CD creativedelight/flavor_tags.js from food_families.json)
 i.t_food_family_fish_raw        = '#creativedelight:food_family/fish/raw';
 i.t_food_family_fish_raw_cut    = '#creativedelight:food_family/fish/raw_cut';
 i.t_food_family_fish_cooked     = '#creativedelight:food_family/fish/cooked';
@@ -2438,6 +2709,8 @@ i.t_field_salad_nut   = '#creativedelight:field_salad/nut';
 i.t_field_salad_green = '#creativedelight:field_salad/green';
 // Vegetables for Veggie Noodles dough (dishes/meals #43; CD vintagedelight/tags.js)
 i.t_veggie_noodle_veg = '#creativedelight:veggie_noodle_veg';
+// Seeds eaten raw and used in edible-seed recipes (trail mix; dishes/ingredients #40; CD creativedelight/tags.js)
+i.t_edible_seeds = '#creativedelight:edible_seeds';
 i.t_shrimps = '#forge:shrimps'; // Oceanic Delight's shrimp and shrimp slices
 
 //Farmer's Delight
@@ -2629,6 +2902,21 @@ i.command_block = 'minecraft:command_block';
 i.command_block_minecart = 'minecraft:command_block_minecart';
 i.compass = 'minecraft:compass';
 i.composter = 'minecraft:composter';
+// Wood composters (Creative Delight farm/composter/WoodComposters, farming/composting #3; moved from Common, W2-9); oak is i.composter
+i.composter_oak = i.composter;
+i.composter_spruce = 'creativedelight:spruce_composter';
+i.composter_birch = 'creativedelight:birch_composter';
+i.composter_dark_oak = 'creativedelight:dark_oak_composter';
+i.composter_jungle = 'creativedelight:jungle_composter';
+i.composter_acacia = 'creativedelight:acacia_composter';
+i.composter_mangrove = 'creativedelight:mangrove_composter';
+i.composter_twisted = 'creativedelight:twisted_composter';
+i.composter_ancient = 'creativedelight:ancient_composter';
+i.composter_blossom = 'creativedelight:blossom_composter';
+i.composter_azalea = 'creativedelight:azalea_composter';
+i.composter_crimson = 'creativedelight:crimson_composter';
+i.composter_warped = 'creativedelight:warped_composter';
+i.t_composters = '#creativedelight:composters';             // minecraft:composter and the 12 wood composters (block + item)
 i.conduit = 'minecraft:conduit';
 i.cookie = 'minecraft:cookie';
 i.cornflower = 'minecraft:cornflower';
@@ -4630,7 +4918,7 @@ i.postbase = 'immersiveposts:postbase';
 i.asphalt = 'immersivepetroleum:asphalt';
 i.asphalt_slab = 'immersivepetroleum:asphalt_slab';
 i.asphalt_stair = 'immersivepetroleum:asphalt_stair';
-i.t_painted_asphalt = '#create_dd:asphalt_blocks';   // Create D&D's 16 coloured asphalt blocks, shown as Painted Asphalt
+i.t_painted_asphalt = '#create_dd:asphalt_blocks';   // Create D&D's 16 colored asphalt blocks, shown as Painted Asphalt
 i.auto_lubricator = 'immersivepetroleum:auto_lubricator';
 i.benzene_bucket = 'immersivepetroleum:benzene_bucket';
 i.bitumen = 'immersivepetroleum:bitumen';
@@ -5936,7 +6224,7 @@ i.cc_relay     = 'more_immersive_wires:cc_relay';
 // ===== tmted  -  1 new  (2 items, 1 already mapped) =====
 i.bottle_of_wodka = 'tmted:bottle_of_wodka';
 
-// ############################## Magic mods (generated 2026-09-08 by tools/gen_create_ie_dict.mjs) ##############################
+// ############################## Magic mods (generated by tools/gen_create_ie_dict.mjs) ##############################
 // botania / dragonloot / felsic_gear / heartstone / sculktransporting
 
 // ===== botania  -  842 new  (846 items, 4 already mapped) =====
@@ -6823,7 +7111,7 @@ i.speed_modifier_tier_2    = 'sculktransporting:speed_modifier_tier_2';
 i.speed_modifier_tier_3    = 'sculktransporting:speed_modifier_tier_3';
 i.speed_modifier_tier_4    = 'sculktransporting:speed_modifier_tier_4';
 
-// ############################## Worldgen mods (generated 2026-09-09) ##############################
+// ############################## Worldgen mods (generated) ##############################
 // geode  (Geodes+ / geodeforge)
 
 // ===== geode  -  96 new  (96 items, 0 already mapped) =====
@@ -6924,8 +7212,9 @@ i.wrappist_goat_horn                  = 'geode:wrappist_goat_horn';
 i.wrappist_pedestal                   = 'geode:wrappist_pedestal';
 i.wrappist_shard                      = 'geode:wrappist_shard';
 
-// ############################## Redstone mods (generated 2026-09-12) ##############################
-// Project Red (core/fabrication/integration/transmission/illumination) + Gates. controlengineering and more_immersive_wires already fully mapped above.
+// ############################## Redstone mods (generated) ############################## Project Red
+// (core/fabrication/integration/transmission/illumination) + Gates. controlengineering and more_immersive_wires already
+// fully mapped above.
 
 // ===== projectred_core  -  44 new  (53 items, 9 already mapped) =====
 i.anode                       = 'projectred_core:anode';
@@ -7270,11 +7559,11 @@ i.redstone_clock          = 'gates:redstone_clock';
 i.rotary_switch           = 'gates:rotary_switch';
 i.rs_flip_flop            = 'gates:rs_flip_flop';
 
-// ############################## Partial-mod completion (generated 2026-09-12) ##############################
-// Filling out mods that already had some curated entries elsewhere in this file: decor/furniture,
-// storage, PneumaticCraft, Alexs Mobs, farming/cooking addons, etc. kubejs namespace skipped —
-// its unmapped ids are all kubejs:incomplete_* placeholders (broken item/model registrations),
-// not real items; see memory for the list.
+// ############################## Partial-mod completion (generated) ############################## Filling
+// out mods that already had some curated entries elsewhere in this file: decor/furniture, storage,
+// PneumaticCraft, Alexs Mobs, farming/cooking addons, etc. kubejs namespace skipped — its unmapped ids are
+// all kubejs:incomplete_* placeholders (broken item/model registrations), not real items; see memory for the
+// list.
 
 // ===== createdeco  -  600 new  (615 items, 15 already mapped) =====
 i.andesite_bars_overlay                  = 'createdeco:andesite_bars_overlay';
@@ -12442,7 +12731,7 @@ i.stuffed_shulker_bowl = 'endersdelight:stuffed_shulker_bowl';
 i.twisted_cereal       = 'endersdelight:twisted_cereal';
 i.uncanny_cookies      = 'endersdelight:uncanny_cookies';
 
-// ===== endersdelight 1.1.4 content (Creative Delight member enders_additions, ends_delight.md 3.1) =====
+// ===== endersdelight 1.1.4 content (endersadditions, in the End's Delight member of Creative Delight, ends_delight.md 3.1) =====
 i.amberveil              = 'endersdelight:amberveil';
 i.ethereal_saffron       = 'endersdelight:ethereal_saffron';
 i.chorusflame            = 'endersdelight:chorusflame';
@@ -12525,14 +12814,14 @@ i.goose_nest        = 'creativedelight:goose_nest';
 i.duck_egg_crate    = 'creativedelight:duck_egg_crate';
 i.goose_egg_crate   = 'creativedelight:goose_egg_crate';
 
-// ===== more_mooblooms  -  1 new =====
+// ===== moremooblooms  -  1 new =====
 // One egg for every variant: the variant is EntityTag.Variant NBT (moreMooblooms item/MoobloomSpawnEggItem.java)
-i.more_moobloom_spawn_egg = 'more_mooblooms:moobloom_spawn_egg';
+i.more_moobloom_spawn_egg = 'moremooblooms:moobloom_spawn_egg';
 
 // ===== chalk  -  1 new  (17 items, 16 already mapped) =====
 i.chalk_box = 'chalk:chalk_box';
 
-// ############################## Armor mods (generated 2026-09-15) ##############################
+// ############################## Armor mods (generated) ##############################
 // immersive_armors, armor_trims, netherite_horse_armor were entirely unmapped (0 existing entries).
 
 // ===== immersive_armors  -  40 new  (40 items, 0 already mapped) =====
@@ -12601,6 +12890,7 @@ i.netherite_horse_armor = 'netherite_horse_armor:netherite_horse_armor';
 
 // ===== endercrop  -  1 new  (2 items, 0 already mapped) =====
 i.tilled_end_stone = 'endercrop:tilled_end_stone';
+i.ender_seeds = 'endercrop:ender_seeds';   // Botany Pots End-only gate (crops #59)
 
 // ===== BlockRunner: blocks tiered by single id in server_scripts/tags/blocktags.js =====
 i.create_dd_hazard_block      = 'create_dd:hazard_block';
@@ -12611,21 +12901,31 @@ i.stone_pillar                = 'decorative_blocks:stone_pillar';
 i.frozen_prismarine           = 'philipsruins:frozen_prismarine';
 i.frozen_dark_prismarine      = 'philipsruins:frozen_dark_prismarine';
 
-// ===== Earth fill sand base: Philip's desert brick blocks in server_scripts/tags/blocktags.js (2026-11-02) =====
+// ===== Earth fill sand base: Philip's desert brick blocks in server_scripts/tags/blocktags.js =====
 i.philips_sand_stone_brick     = 'philipsruins:sand_stone_brick';
 i.philips_red_sand_stone_brick = 'philipsruins:red_sand_stone_brick';
 i.philips_sandstone_tiles      = 'philipsruins:sandstone_tiles';
 
-// ===== Visceral Heap items (Biomes O' Plenty) and flesh crush drops (plan_flesh_recipes.md, 2026-11-10) =====
+// ===== Visceral Heap items (Biomes O' Plenty) and flesh crush drops (plan_flesh_recipes.md) =====
 i.flesh                       = 'biomesoplenty:flesh';
 i.porous_flesh                = 'biomesoplenty:porous_flesh';
 i.flesh_tendons               = 'biomesoplenty:flesh_tendons';
+i.flesh_tendons_strand        = 'biomesoplenty:flesh_tendons_strand';
 i.pus_bubble                  = 'biomesoplenty:pus_bubble';
 i.hair                        = 'biomesoplenty:hair';
 i.eyebulb                     = 'biomesoplenty:eyebulb';
+i.blood                       = 'biomesoplenty:blood';
 i.blood_bucket                = 'biomesoplenty:blood_bucket';
 i.bone_chunk                  = 'philipsruins:bone_chunk';
 i.broken_bone                 = 'philipsruins:broken_bone';
+
+// ===== Creative Flesh items (plan_creative_flesh.md sections 4 and 6; Flesh That Hates, Biomancy, Alex's Mobs) =====
+i.flesh_slice                 = 'flesh_that_hates:flesh';          // Flesh Slice (FTH's flesh, renamed)
+i.cooked_flesh_slice          = 'flesh_that_hates:cooked_flesh';   // Cooked Flesh Slice
+i.flesh_bits                  = 'biomancy:flesh_bits';             // merged into flesh_slice with Creative Flesh (R21)
+i.mob_sinew                   = 'biomancy:mob_sinew';              // merged into elastic_fibers with Creative Flesh (R23)
+i.elastic_fibers              = 'biomancy:elastic_fibers';
+i.t_mob_claws                 = '#biomancy:claws';                 // any claw (Sharp Claw, Dropbear Claw): Tendon Whip (R45)
 i.steel_floor_grating         = 'engineersdecor:steel_floor_grating';
 i.steel_railing               = 'engineersdecor:steel_railing';
 i.iron_hatch                  = 'engineersdecor:iron_hatch';
@@ -12731,6 +13031,9 @@ i.tortilla_chip      = 'corn_delight:tortilla_chip';
 // ===== create_central_kitchen (2) =====
 i.incomplete_chorus_flower_pie = 'create_central_kitchen:incomplete_chorus_flower_pie';
 i.incomplete_chorus_fruit_pie  = 'create_central_kitchen:incomplete_chorus_fruit_pie';
+
+// ===== creativedelight (1) =====
+i.netherite_lunchbox = 'creativedelight:netherite_lunchbox';  // registered by Creative Common lunchbox/
 
 // ===== ends_delight (47) =====
 i.assorted_salad                = 'ends_delight:assorted_salad';
@@ -12901,7 +13204,7 @@ i.pineapple_pie                = 'fruitsdelight:pineapple_pie';
 i.sweetberry_jello             = 'fruitsdelight:sweetberry_jello';
 i.sweetberry_jelly             = 'fruitsdelight:sweetberry_jelly';
 
-// ===== goldenfood (45) =====
+// ===== goldenfood (39) =====
 i.enchanted_golden_baked_potato    = 'goldenfood:enchanted_golden_baked_potato';
 i.enchanted_golden_beetroot        = 'goldenfood:enchanted_golden_beetroot';
 i.enchanted_golden_bread           = 'goldenfood:enchanted_golden_bread';
@@ -12917,9 +13220,7 @@ i.enchanted_golden_cooked_salmon   = 'goldenfood:enchanted_golden_cooked_salmon'
 i.enchanted_golden_cookie          = 'goldenfood:enchanted_golden_cookie';
 i.enchanted_golden_dried_kelp      = 'goldenfood:enchanted_golden_dried_kelp';
 i.enchanted_golden_glow_berries    = 'goldenfood:enchanted_golden_glow_berries';
-i.enchanted_golden_honey_bottle    = 'goldenfood:enchanted_golden_honey_bottle';
 i.enchanted_golden_melon_slice     = 'goldenfood:enchanted_golden_melon_slice';
-i.enchanted_golden_milk_bucket     = 'goldenfood:enchanted_golden_milk_bucket';
 i.enchanted_golden_pumpkin_pie     = 'goldenfood:enchanted_golden_pumpkin_pie';
 i.enchanted_golden_sweet_berries   = 'goldenfood:enchanted_golden_sweet_berries';
 i.golden_baked_potato              = 'goldenfood:golden_baked_potato';
@@ -12936,9 +13237,7 @@ i.golden_cooked_salmon             = 'goldenfood:golden_cooked_salmon';
 i.golden_cookie                    = 'goldenfood:golden_cookie';
 i.golden_dried_kelp                = 'goldenfood:golden_dried_kelp';
 i.golden_glow_berries              = 'goldenfood:golden_glow_berries';
-i.golden_honey_bottle              = 'goldenfood:golden_honey_bottle';
 i.golden_melon_slice               = 'goldenfood:golden_melon_slice';
-i.golden_milk_bucket               = 'goldenfood:golden_milk_bucket';
 i.golden_pumpkin_pie               = 'goldenfood:golden_pumpkin_pie';
 i.golden_sweet_berries             = 'goldenfood:golden_sweet_berries';
 
@@ -13102,7 +13401,7 @@ i.strider_slice                 = 'nethersdelight:strider_slice';
 i.stuffed_hoglin                = 'nethersdelight:stuffed_hoglin';  // feast block (canned hoglin feast input)
 i.warped_moldy_meat             = 'nethersdelight:warped_moldy_meat';
 
-// ===== oceansdelight (20) =====
+// ===== oceansdelight (21) =====
 i.baked_tentacle_on_a_stick      = 'oceansdelight:baked_tentacle_on_a_stick';
 i.bowl_of_guardian_soup          = 'oceansdelight:bowl_of_guardian_soup';
 i.braised_sea_pickle             = 'oceansdelight:braised_sea_pickle';
@@ -13116,6 +13415,7 @@ i.elder_guardian_slab            = 'oceansdelight:elder_guardian_slab';
 i.elder_guardian_slice           = 'oceansdelight:elder_guardian_slice';
 i.fugu_roll                      = 'oceansdelight:fugu_roll';
 i.fugu_slice                     = 'oceansdelight:fugu_slice';
+i.guardian_shell                 = 'oceansdelight:guardian';  // shown as Guardian Shell (dishes/ocean #11)
 i.guardian_tail                  = 'oceansdelight:guardian_tail';
 i.honey_fried_kelp               = 'oceansdelight:honey_fried_kelp';
 i.seagrass_salad                 = 'oceansdelight:seagrass_salad';
@@ -13165,18 +13465,10 @@ i.sweet_salad                     = 'rusticdelight:sweet_salad';
 i.syrup_cheesecake_slice          = 'rusticdelight:syrup_cheesecake_slice';
 i.syrup_sandwich                  = 'rusticdelight:syrup_sandwich';
 
-// ===== solapplepie (5) =====
-i.diet_log           = 'solapplepie:food_book';  // renamed Food Book -> Diet Log (names.js; was Diet Tracker)
-i.golden_lunchbox    = 'solapplepie:golden_lunchbox';
-i.lunchbag           = 'solapplepie:lunchbag';
-i.lunchbox           = 'solapplepie:lunchbox';
-i.netherite_lunchbox = 'creativedelight:netherite_lunchbox';  // registered by patcherMod lunchbox/
-
-// ===== solraspberrypie (1) =====
-i.liquid_diet_log    = 'solraspberrypie:liquid_diet_log';  // Spice of Life: Raspberry Pie Addition (raspberry_pie.md 7)
-
-// ===== solcarrot (1) =====
-i.food_dictionary    = 'solcarrot:food_book';  // Spice of Life: Carrot Edition, shown as Food Dictionary (names.js)
+// ===== solapplepie (3) =====
+i.golden_lunchbox = 'solapplepie:golden_lunchbox';
+i.lunchbag        = 'solapplepie:lunchbag';
+i.lunchbox        = 'solapplepie:lunchbox';
 
 // ===== untitledduckmod (4) =====
 i.cooked_duck  = 'untitledduckmod:cooked_duck';
@@ -13240,7 +13532,7 @@ i.t_canned_source             = '#creativedelight:canned_source';
 i.copper_lunchbox = i.lunchbox;         // renamed Copper Lunchbox (feature_writeup/lunchboxes.md)
 i.iron_lunchbox   = i.golden_lunchbox;  // renamed Iron Lunchbox
 
-// ===== can tags (kubejs/data/creativedelight/kubejs/creativedelight/can_tags.js, patcherMod food.CanServings) =====
+// ===== can tags (kubejs/data/creativedelight/kubejs/creativedelight/can_tags.js, Creative Common food.CanServings) =====
 i.t_cans                        = '#creativedelight:cans';
 i.t_can_servings                = '#creativedelight:cans/servings'; // + '/<n>' = cans holding n servings
 
@@ -13251,13 +13543,14 @@ i.salt                          = '#forge:salt';
 i.salt_item                     = 'salt:salt';
 i.raw_rock_salt                 = 'salt:raw_rock_salt'; // the salt crystals: cluster / ore drop, ground into salt
 i.salt_salt_block               = 'salt:salt_block';    // the one Salt Block (Vintage Delight's merges into it)
+i.raw_rock_salt_block         = 'salt:raw_rock_salt_block'; // block of raw salt crystals; Hearth and Harvest's lick chain starts on it
 i.salt_lamp                     = 'salt:salt_lamp';     // named Large Salt Lamp
 i.salt_melt                     = 'salt:salt_melt';     // 64 uses, melts ice and snow one stage (Creative Delight salt member)
 // ingredient groups (whole + sliced, or colours/varieties canned into one can)
 i.any_potato                    = '#forge:vegetables/potato';       // potato, potato slices
 i.any_bell_pepper               = '#forge:crops/bell_pepper';       // green, red, yellow
 // ===== BEGIN GENERATED CANS (tools/gen_can_types.py, do not edit) =====
-// 313 cans: raw veggie/fruit/meat/fish, hazard, special, cookies, cooked, bread, salad, soup, meal, pie, feast, drink, golden, dairy, preserve, dessert (kubejs/generation_scripts/food/can_types.json)
+// 311 cans: raw veggie/fruit/meat/fish, hazard, special, cookies, cooked, bread, salad, soup, meal, pie, feast, drink, golden, dairy, preserve, dessert (kubejs/generation_scripts/food/can_types.json)
 i.canned_beetroot                           = 'creativedelight:canned_beetroot';
 i.canned_cabbage                            = 'creativedelight:canned_cabbage';
 i.canned_carrot                             = 'creativedelight:canned_carrot';
@@ -13438,8 +13731,6 @@ i.canned_fake_meatloaf                      = 'creativedelight:canned_fake_meatl
 i.canned_glazed_arachnid_limbs              = 'creativedelight:canned_glazed_arachnid_limbs';
 i.canned_stuffed_squid                      = 'creativedelight:canned_stuffed_squid';
 i.canned_guardian_soup                      = 'creativedelight:canned_guardian_soup';
-i.canned_legendary_roll_medley              = 'creativedelight:canned_legendary_roll_medley';
-i.canned_mythical_roll_medley               = 'creativedelight:canned_mythical_roll_medley';
 i.canned_bell_pepper_medley                 = 'creativedelight:canned_bell_pepper_medley';
 i.canned_pale_bell_pepper_medley            = 'creativedelight:canned_pale_bell_pepper_medley';
 i.canned_dark_bell_pepper_medley            = 'creativedelight:canned_dark_bell_pepper_medley';
@@ -13537,9 +13828,7 @@ i.canned_golden_cooked_salmon               = 'creativedelight:canned_golden_coo
 i.canned_golden_cookie                      = 'creativedelight:canned_golden_cookie';
 i.canned_golden_dried_kelp                  = 'creativedelight:canned_golden_dried_kelp';
 i.canned_golden_glow_berries                = 'creativedelight:canned_golden_glow_berries';
-i.canned_golden_honey_bottle                = 'creativedelight:canned_golden_honey_bottle';
 i.canned_golden_melon_slice                 = 'creativedelight:canned_golden_melon_slice';
-i.canned_golden_milk_bucket                 = 'creativedelight:canned_golden_milk_bucket';
 i.canned_golden_moss_clump                  = 'creativedelight:canned_golden_moss_clump';
 i.canned_golden_pumpkin_pie                 = 'creativedelight:canned_golden_pumpkin_pie';
 i.canned_golden_sweet_berries               = 'creativedelight:canned_golden_sweet_berries';
@@ -13559,9 +13848,7 @@ i.canned_enchanted_golden_cooked_salmon     = 'creativedelight:canned_enchanted_
 i.canned_enchanted_golden_cookie            = 'creativedelight:canned_enchanted_golden_cookie';
 i.canned_enchanted_golden_dried_kelp        = 'creativedelight:canned_enchanted_golden_dried_kelp';
 i.canned_enchanted_golden_glow_berries      = 'creativedelight:canned_enchanted_golden_glow_berries';
-i.canned_enchanted_golden_honey_bottle      = 'creativedelight:canned_enchanted_golden_honey_bottle';
 i.canned_enchanted_golden_melon_slice       = 'creativedelight:canned_enchanted_golden_melon_slice';
-i.canned_enchanted_golden_milk_bucket       = 'creativedelight:canned_enchanted_golden_milk_bucket';
 i.canned_enchanted_golden_moss_clump        = 'creativedelight:canned_enchanted_golden_moss_clump';
 i.canned_enchanted_golden_pumpkin_pie       = 'creativedelight:canned_enchanted_golden_pumpkin_pie';
 i.canned_enchanted_golden_sweet_berries     = 'creativedelight:canned_enchanted_golden_sweet_berries';
@@ -13945,7 +14232,7 @@ i.white_searocket                  = 'upgrade_aquatic:white_searocket';
 
 // ===== end compost items (generated) =====
 
-// ===== bushierflowers (13) - craft-only, growth/worldgen disabled (patcherMod BushierFlowersDisableMixin) =====
+// ===== bushierflowers (13) - craft-only, growth/worldgen disabled (Creative Common BushierFlowersDisableMixin) =====
 i.grown_allium       = 'bushierflowers:grown_allium';
 i.grown_azure_bluet  = 'bushierflowers:grown_azure_bluet';
 i.grown_blue_orchid  = 'bushierflowers:grown_blue_orchid';
@@ -14029,9 +14316,9 @@ i.t_exposure_filters              = '#exposure:filters';
 i.t_exposure_flashes              = '#exposure:flashes';
 i.t_camera_equipment              = '#exposureextras:camera_equipment';
 
-// ############################## New mods 1.0.4 (generated 2026-10-02) ##############################
-// Every item of the mods added since 1.0.2 that no section above maps yet (from kubejs/exported/items_by_mod).
-// Key = bare leaf, else <ns>_leaf, else the full path, else <ns>_ + full path.
+// ############################## New mods 1.0.4 (generated) ############################## Every item of the
+// mods added since 1.0.2 that no section above maps yet (from kubejs/exported/items_by_mod). Key = bare leaf,
+// else <ns>_leaf, else the full path, else <ns>_ + full path.
 
 // ===== farmersrespite  -  12 new  (50 items, 38 already mapped) =====
 i.black_tea_leaves_sack       = 'farmersrespite:black_tea_leaves_sack';
@@ -14218,7 +14505,7 @@ i.well            = 'well:well';
 i.white_well      = 'well:white_well';
 i.yellow_well     = 'well:yellow_well';
 
-// ===== Wandering Trader stock (2026-10-03, economy/wandering_trades.js) =====
+// ===== Wandering Trader stock (economy/wandering_trades.js) =====
 i.rubberwood_sapling        = 'myrtrees:rubberwood_sapling';
 i.glow_squid_bucket         = 'upgrade_aquatic:glow_squid_bucket';
 i.jellyfish_bucket          = 'upgrade_aquatic:jellyfish_bucket';
@@ -14230,16 +14517,41 @@ i.sealed_delivery_agreement = 'wares:sealed_delivery_agreement';
 // Placeable foods that had no key elsewhere, plus the placeable tag keys
 // (data/creativedelight/kubejs/creativedelight/placeable_tags.js, assets/creativedelight/kubejs/_qol/placeable_tooltip.js). Re-run the tool to add more.
 
-i.chorus_fruit_pie         = 'ends_delight:chorus_fruit_pie';
-i.dragon_meat_stew_block   = 'ends_delight:dragon_meat_stew_block';
-i.grilled_shulker_block    = 'ends_delight:grilled_shulker_block';
-i.steamed_dragon_egg_block = 'ends_delight:steamed_dragon_egg_block';
-i.enchanted_golden_cake    = 'goldenfood:enchanted_golden_cake';
-i.golden_cake              = 'goldenfood:golden_cake';
-i.guardian_soup            = 'oceansdelight:guardian_soup';
-i.bell_pepper_medley       = 'rusticdelight:bell_pepper_medley';
-i.dark_bell_pepper_medley  = 'rusticdelight:dark_bell_pepper_medley';
-i.pale_bell_pepper_medley  = 'rusticdelight:pale_bell_pepper_medley';
+i.chorus_fruit_pie                   = 'ends_delight:chorus_fruit_pie';
+i.dragon_meat_stew_block             = 'ends_delight:dragon_meat_stew_block';
+i.grilled_shulker_block              = 'ends_delight:grilled_shulker_block';
+i.steamed_dragon_egg_block           = 'ends_delight:steamed_dragon_egg_block';
+i.decorations_bone_skeleton_chalices = 'fantasyfurniture:decorations/bone_skeleton_chalices';
+i.decorations_bone_wither_chalices   = 'fantasyfurniture:decorations/bone_wither_chalices';
+i.decorations_bowl_beetroot_soup     = 'fantasyfurniture:decorations/bowl_beetroot_soup';
+i.decorations_bowl_empty             = 'fantasyfurniture:decorations/bowl_empty';
+i.decorations_bowl_mushroom_stew     = 'fantasyfurniture:decorations/bowl_mushroom_stew';
+i.decorations_nordic_mead_bottles    = 'fantasyfurniture:decorations/nordic_mead_bottles';
+i.decorations_potion_bottles         = 'fantasyfurniture:decorations/potion_bottles';
+i.decorations_potion_bottles_dyeable = 'fantasyfurniture:decorations/potion_bottles_dyeable';
+i.decorations_royal_chalices         = 'fantasyfurniture:decorations/royal_chalices';
+i.decorations_tankards_empty         = 'fantasyfurniture:decorations/tankards_empty';
+i.decorations_tankards_honeymead     = 'fantasyfurniture:decorations/tankards_honeymead';
+i.decorations_tankards_milk          = 'fantasyfurniture:decorations/tankards_milk';
+i.decorations_tankards_sweetberry    = 'fantasyfurniture:decorations/tankards_sweetberry';
+i.decorations_venthyr_chalices       = 'fantasyfurniture:decorations/venthyr_chalices';
+i.decorations_venthyr_tea_cups       = 'fantasyfurniture:decorations/venthyr_tea_cups';
+i.enchanted_golden_cake              = 'goldenfood:enchanted_golden_cake';
+i.golden_cake                        = 'goldenfood:golden_cake';
+i.blue_bowl                          = 'handcrafted:blue_bowl';
+i.blue_cup                           = 'handcrafted:blue_cup';
+i.terracotta_bowl                    = 'handcrafted:terracotta_bowl';
+i.terracotta_cup                     = 'handcrafted:terracotta_cup';
+i.white_bowl                         = 'handcrafted:white_bowl';
+i.white_cup                          = 'handcrafted:white_cup';
+i.wood_bowl                          = 'handcrafted:wood_bowl';
+i.wood_cup                           = 'handcrafted:wood_cup';
+i.yellow_bowl                        = 'handcrafted:yellow_bowl';
+i.yellow_cup                         = 'handcrafted:yellow_cup';
+i.guardian_soup                      = 'oceansdelight:guardian_soup';
+i.bell_pepper_medley                 = 'rusticdelight:bell_pepper_medley';
+i.dark_bell_pepper_medley            = 'rusticdelight:dark_bell_pepper_medley';
+i.pale_bell_pepper_medley            = 'rusticdelight:pale_bell_pepper_medley';
 
 i.t_placeable                = '#creativedelight:placeable';
 i.t_placeable_sneak          = '#creativedelight:placeable/sneak';
@@ -14258,7 +14570,7 @@ i.t_plantable_water         = '#creativecommon:plantable/water';
 i.t_plantable_vine          = '#creativecommon:plantable/vine';
 i.t_plantable_vertical      = '#creativecommon:plantable/vertical';
 
-// ===== AE2 cables (2026-10-20, AE2 QoL Recipes port: creativecompat/kubejs/other/feature_ports.js) =====
+// ===== AE2 cables (AE2 QoL Recipes port: creativecompat/kubejs/other/feature_ports.js) =====
 i.black_covered_cable            = 'ae2:black_covered_cable';
 i.black_covered_dense_cable      = 'ae2:black_covered_dense_cable';
 i.black_glass_cable              = 'ae2:black_glass_cable';
@@ -14345,7 +14657,7 @@ i.yellow_glass_cable             = 'ae2:yellow_glass_cable';
 i.yellow_smart_cable             = 'ae2:yellow_smart_cable';
 i.yellow_smart_dense_cable       = 'ae2:yellow_smart_dense_cable';
 
-// ===== JEED effect providers (2026-10-20, CB creativeengineering/jeed_providers.js, effects.md 3) =====
+// ===== JEED effect providers (CB creativeengineering/jeed_providers.js, effects.md 3) =====
 i.any_sign                       = '#minecraft:signs';
 i.cherry_cream_soda              = 'abnormals_delight:cherry_cream_soda';
 i.pickerelweed_juice             = 'abnormals_delight:pickerelweed_juice';
@@ -14362,7 +14674,7 @@ i.jellyfish_spawn_egg            = 'upgrade_aquatic:jellyfish_spawn_egg';
 i.lionfish_spawn_egg             = 'upgrade_aquatic:lionfish_spawn_egg';
 i.flare_spawn_egg                = 'upgrade_aquatic:flare_spawn_egg';
 
-// ===== creativelabels  -  3 new  (development/creativeLabels, feature_writeup/sticky_notes.md; 2026-10-20) =====
+// ===== creativelabels  -  3 new  (development/creativeLabels, feature_writeup/sticky_notes.md) =====
 // One sticky note item (colour = display.color, text / special under the CreativeLabels compound), one label, one
 // eraser. Recipes: server_scripts/other/creative_labels.js (R.shaped + R.creativeLabelsSpecial).
 i.cl_sticky_note                 = 'creativelabels:sticky_note';
@@ -14373,7 +14685,7 @@ i.sticky_it_sticky_note          = 'sticky_it:sticky_note';
 i.sticky_it_eraser               = 'sticky_it:eraser';
 i.labels_label                   = 'labels:label';
 
-// ===== removed woods  -  130 new  (recipes/wood #3, feature_writeup/recipes_wood.md 2.6; 2026-10-22) =====
+// ===== removed woods  -  130 new  (recipes/wood #3, feature_writeup/recipes_wood.md 2.6) =====
 // Upgrade Aquatic's river wood set and every mod's river-wood variant (purged, removed_woods.js), then the oak twins
 // they merge into that no section above maps. The river blocks that stay (Mulberry in game): leaves, sapling and carpet
 // are mapped above, the hedge and leaf pile here.
@@ -14471,7 +14783,8 @@ i.hanging_sign_river               = 'supplementaries:upgrade_aquatic/hanging_si
 i.sign_post_river                  = 'supplementaries:upgrade_aquatic/sign_post_river';
 i.item_shelf_river                 = 'suppsquared:upgrade_aquatic/item_shelf_river';
 
-// ===== removed woods  -  Create: Dreams & Desires rose, rubber, spirit; 246 new (no tree, sapling or recipe makes a log; 2026-10-31) =====
+// ===== removed woods  -  Create: Dreams & Desires rose, rubber, spirit; 246 new (no tree, sapling or recipe makes a
+// log) =====
 i.cdd_rose_button                          = 'create_dd:rose_button';
 i.cdd_rose_door                            = 'create_dd:rose_door';
 i.cdd_rose_fence                           = 'create_dd:rose_fence';
@@ -14718,7 +15031,7 @@ i.track_create_dd_spirit_wide              = 'railways:track_create_dd_spirit_wi
 i.track_incomplete_create_dd_spirit        = 'railways:track_incomplete_create_dd_spirit';
 i.track_incomplete_create_dd_spirit_narrow = 'railways:track_incomplete_create_dd_spirit_narrow';
 i.track_incomplete_create_dd_spirit_wide   = 'railways:track_incomplete_create_dd_spirit_wide';
-// ===== removed woods  -  Quark azalea; 7 new (the rest already had keys; farming/trees #5, recipes_wood.md 2.6; 2026-11-02) =====
+// ===== removed woods  -  Quark azalea; 7 new (the rest already had keys; farming/trees #5, recipes_wood.md 2.6) =====
 i.abnormals_delight_azalea_cabinet         = 'abnormals_delight:azalea_cabinet';
 i.track_quark_azalea                       = 'railways:track_quark_azalea';
 i.track_quark_azalea_narrow                = 'railways:track_quark_azalea_narrow';
@@ -14768,10 +15081,10 @@ i.oak_half_drawers_2               = 'storagedrawers:oak_half_drawers_2';
 i.oak_half_drawers_4               = 'storagedrawers:oak_half_drawers_4';
 i.oak_trim                         = 'storagedrawers:oak_trim';
 
-// ############################## Veggies Delight backport (generated 2026-10-22) ##############################
-// ===== veggiesdelight (89) =====
-// Veggies Delight backport (development/creativeDelight/members/veggies, feature_writeup/veggies_delight.md). No bell pepper line:
-// Rustic Delight's peppers are i.bell_pepper_red / _green / _yellow.
+// ############################## Veggies Delight backport (generated) ############################## =====
+// veggiesdelight (89) ===== Veggies Delight backport (development/creativeDelight/members/veggies,
+// feature_writeup/veggies_delight.md). No bell pepper line: Rustic Delight's peppers are i.bell_pepper_red / _green /
+// _yellow.
 i.broccoli_crate                 = 'veggiesdelight:broccoli_crate';
 i.cauliflower_crate              = 'veggiesdelight:cauliflower_crate';
 i.garlic_crate                   = 'veggiesdelight:garlic_crate';
@@ -14862,7 +15175,7 @@ i.lasagna_slice                  = 'veggiesdelight:lasagna_slice';
 i.stuffed_bellpeppers_block      = 'veggiesdelight:stuffed_bellpeppers_block';
 i.stuffed_bellpepper             = 'veggiesdelight:stuffed_bellpepper';
 
-// ===== Food dict audit (2026-10-25): foods and kitchen ingredients with no key (tools/food_dict.py) =====
+// ===== Food dict audit: foods and kitchen ingredients with no key (tools/food_dict.py) =====
 i.dried_chorus_flower      = 'ends_delight:dried_chorus_flower';
 i.ender_pearl_grain        = 'ends_delight:ender_pearl_grain';
 i.non_hatchable_dragon_egg = 'ends_delight:non_hatchable_dragon_egg';
@@ -14921,7 +15234,7 @@ i.simplehats_hockeymask          = 'simplehats:hockeymask';
 i.simplehats_horsemask           = 'simplehats:horsemask';
 i.simplehats_sleepeyemask        = 'simplehats:sleepeyemask';
 
-// ===== vintagedelight (134) - development/creativeDelight/members/vintage, feature_writeup/vintage_delight.md; 2026-10-23 =====
+// ===== vintagedelight (134) - development/creativeDelight/members/vintage, feature_writeup/vintage_delight.md =====
 // Prefixed where the bare key was taken: kimchi, salt
 i.apple_sauce_bottle             = 'vintagedelight:apple_sauce_bottle';
 i.apple_sauce_jar                = 'vintagedelight:apple_sauce_jar';
@@ -14975,6 +15288,8 @@ i.magic_vine                     = 'vintagedelight:magic_vine';
 i.magic_vine_block               = 'vintagedelight:magic_vine_block';
 i.meat_pizza                     = 'vintagedelight:meat_pizza';
 i.meat_pizza_slice               = 'vintagedelight:meat_pizza_slice';
+i.tropical_pizza                 = 'vintagedelight:tropical_pizza';        // pack addition (dishes/meals #27)
+i.tropical_pizza_slice           = 'vintagedelight:tropical_pizza_slice';
 i.mixed_salt_brick_slab          = 'vintagedelight:mixed_salt_brick_slab';
 i.mixed_salt_brick_stairs        = 'vintagedelight:mixed_salt_brick_stairs';
 i.mixed_salt_brick_wall          = 'vintagedelight:mixed_salt_brick_wall';
@@ -15100,10 +15415,10 @@ i.wild_ghost_peppers             = 'vintagedelight:wild_ghost_peppers';
 i.wild_oats                      = 'vintagedelight:wild_oats';
 i.wild_peanuts                   = 'vintagedelight:wild_peanuts';
 i.yellow_chefs_hat               = 'vintagedelight:yellow_chefs_hat';
-i.vinegar                      = i.vinegar_jar;   // the pack vinegar: the mason jar since the 11-02 jar merge (vintage_delight.md S9, plan_scratch_bugfix_1103 1.1)
+i.vinegar                      = i.vinegar_jar;   // the pack vinegar: the mason jar (vintage_delight.md S9, plan_scratch_bugfix_1103 1.1)
 i.vinegar_bottle               = 'vintagedelight:vinegar_bottle';   // merged into the jar (merges_vintagedelight.json); only for removing its recipes
 
-// ===== fungidelight (32) - development/creativeDelight/members/fungi, feature_writeup/fungi_delight.md; 2026-10-23 =====
+// ===== fungidelight (32) - development/creativeDelight/members/fungi, feature_writeup/fungi_delight.md =====
 i.brown_mushroom_crate           = 'fungidelight:brown_mushroom_crate';
 i.cleaned_cap                    = 'fungidelight:cleaned_cap';            // Cleaned Inky Cap
 i.cooked_cleaned_cap             = 'fungidelight:cooked_cleaned_cap';     // Cooked Inky Cap
@@ -15143,8 +15458,8 @@ i.t_mushrooms_morel              = '#forge:mushrooms/morel';
 i.t_mushrooms_truffle            = '#forge:mushrooms/truffle';
 i.t_fungi_alcohol_reaction       = '#fungidelight:alcohol_reaction';  // foods that give Weak Stomach (inky caps, durian)
 
-// ===== miners_delight (69) - development/creativeDelight/members/miners, feature_writeup/miners_delight.md; 2026-10-24 =====
-// Merged 1.4.5 + 1.1.2 port (the 1.1.2 jar has 37 of these). Prefixed where the bare key was taken: moss
+// ===== miners_delight (69) - development/creativeDelight/members/miners, feature_writeup/miners_delight.md. Prefixed
+// where the bare key was taken: moss
 i.copper_pot                        = 'miners_delight:copper_pot';
 i.sticky_basket                     = 'miners_delight:sticky_basket';
 i.stuffed_squid                     = 'miners_delight:stuffed_squid';
@@ -15196,8 +15511,7 @@ i.takoyaki                          = 'miners_delight:takoyaki';
 i.bowl_of_stuffed_squid             = 'miners_delight:bowl_of_stuffed_squid';
 i.glow_ink_pasta                    = 'miners_delight:glow_ink_pasta';
 
-// ===== oceanic_delight (47) - ocean_delight.md; 2026-10-25 =====
-// Prefixed oceanic_ where the bare key was taken. salmon_eggs is keyed caviar (shown as Caviar, dishes/ocean #5).
+// ===== oceanic_delight (47) - ocean_delight.md.
 i.ancient_fish_eggs               = 'oceanic_delight:ancient_fish_eggs';
 i.bowl_of_paella                  = 'oceanic_delight:bowl_of_paella';
 i.caesar_salad                    = 'oceanic_delight:caesar_salad';
@@ -15247,8 +15561,8 @@ i.oceanic_takoyaki                = 'oceanic_delight:takoyaki';
 i.wild_sea_grape                  = 'oceanic_delight:wild_sea_grape';
 i.t_fishing_net_coral              = '#creativedelight:fishing_net/coral';  // live corals and fans the net drops in warm oceans
 
-// ===== Abnormals Delight 6.0.3 salvaging and recipes (abnormals_delight.md 3.1-3.4; 2026-10-25) =====
-// Driftwood set and Boatload boats for the cutting-board salvaging (farmersdelight/recipes.js), the pickerelweed tag
+// ===== Abnormals Delight 6.0.3 salvaging and recipes (abnormals_delight.md 3.1-3.4) ===== Driftwood set and
+// Boatload boats for the cutting-board salvaging (farmersdelight/recipes.js), the pickerelweed tag
 // (upgrade_aquatic/tags.js), Neapolitan's milk bucket tag and the raw pike tag.
 i.planks_driftwood                 = 'upgrade_aquatic:driftwood_planks';
 i.door_driftwood                   = 'upgrade_aquatic:driftwood_door';
@@ -15276,9 +15590,12 @@ i.boatload_crimson_chest_boat      = 'boatload:crimson_chest_boat';
 i.boatload_warped_chest_boat       = 'boatload:warped_chest_boat';
 i.t_pickerelweed                   = '#creativedelight:pickerelweed';  // blue and purple (1.21 Upgrade Aquatic has one)
 i.t_buckets_milk                   = '#forge:buckets/milk';
+// Any full bucket of milk: cow, goat or nut milk, iron or wooden (plan_wood_bucket_batch_1121.md R1, R11). A recipe that
+// took the vanilla Milk Bucket takes this; a wooden one hands back the empty wooden bucket. Contents: CD creativedelight/milk.js
+i.t_milk_buckets                   = '#creativedelight:milk_buckets';
 i.raw_pike                         = '#forge:raw_fishes/pike';
 
-// ===== Removed items with no other key (2026-10-23, removed_items.js) =====
+// ===== Removed items with no other key (removed_items.js) =====
 i.passion_aloe_nectar           = 'abnormals_delight:passion_aloe_nectar';  // needs Atmospheric (ui/effects #6)
 i.bedroll                       = 'upgrade_aquatic:bedroll';  // gameplay/misc #10
 i.white_bedroll                = 'upgrade_aquatic:white_bedroll';
@@ -15298,7 +15615,7 @@ i.green_bedroll                = 'upgrade_aquatic:green_bedroll';
 i.red_bedroll                  = 'upgrade_aquatic:red_bedroll';
 i.black_bedroll                = 'upgrade_aquatic:black_bedroll';
 
-// ===== JEI equipment tree (2026-10-26): gear with no key (startup_scripts/jei/order.js, jei_ordering.md) =====
+// ===== JEI equipment tree: gear with no key (startup_scripts/jei/order.js, jei_ordering.md) =====
 i.abnormals_delight_silver_knife   = 'abnormals_delight:silver_knife';
 i.necromium_knife                  = 'abnormals_delight:necromium_knife';
 i.certus_quartz_sword              = 'ae2:certus_quartz_sword';
@@ -15471,3 +15788,24 @@ i.blue_bottle_broom_item           = 'witchmobility:blue_bottle_broom_item';
 i.firebolt_broom_item              = 'witchmobility:firebolt_broom_item';
 i.wings_broom_item                 = 'witchmobility:wings_broom_item';
 i.silver_arrow_broom_item          = 'witchmobility:silver_arrow_broom_item';
+
+// ############################## Keys added by tools/literal_id_swap.py ##############################
+// Ids used two or more times as literals in scripts (plan_rules_fixes.md section 7).
+i.t_dirt = '#minecraft:dirt';
+i.t_gravel = '#forge:gravel';
+i.t_sand = '#forge:sand';
+i.t_small_flowers = '#minecraft:small_flowers';
+i.t_fence_gates_wooden = '#forge:fence_gates/wooden';
+i.t_terracotta = '#minecraft:terracotta';
+i.t_beds = '#minecraft:beds';
+i.t_concrete = '#forge:concrete';
+i.t_storage_blocks_diamond = '#forge:storage_blocks/diamond';
+i.t_storage_blocks_netherite = '#forge:storage_blocks/netherite';
+i.t_cobblestone = '#forge:cobblestone';
+i.t_boats = '#minecraft:boats';
+i.t_sandstone = '#forge:sandstone';
+i.t_raw_materials = '#forge:raw_materials';
+i.t_ingots = '#forge:ingots';
+i.t_nuggets = '#forge:nuggets';
+i.t_not_in_flower_boxes = '#creativecompat:not_in_flower_boxes';
+i.t_planter_box_placeables = '#another_furniture:planter_box_placeables';

@@ -29,11 +29,9 @@ import java.util.List;
  * client scripts under {@code data/} and {@code assets/creativedelight/kubejs/}) that call the pack's helpers, and
  * {@link CDConfig}.
  *
- * Since the Creative Split CD carve (2026-11-01, creative_delight.md 34) it also holds the kitchen and food Java that
- * was patcherMod's: the oven, lunchboxes, the remainder buffer, cans, seasonings, placed food, crops (stem fruit, crop
+ * It also holds the kitchen and food Java (creative_delight.md 34): the oven, lunchboxes, the remainder buffer, cans, flavors, placed food, crops (stem fruit, crop
  * parity, dandelions, hoe area), salt ticks, troughs and the food mod compat (Corn Delight, Display Delight dishes,
- * Respite potted tea bush, AppleSkin; the Canned Goods golem dye moved into the repackedCannedGoods member). Their ids moved to this mod's namespace on
- * 2026-11-10 (plan_cd_namespace.md).
+ * Respite potted tea bush, AppleSkin; the Canned Goods golem dye lives in the repackedCannedGoods member).
  */
 @Mod(CreativeDelight.MOD_ID)
 public class CreativeDelight {
@@ -42,30 +40,43 @@ public class CreativeDelight {
 	public static final Logger LOGGER = LogUtils.getLogger();
 
 	public CreativeDelight() {
-		// Mod id was creative_delight up to 2026-11-01 (creative_split.md 7.6): keep the player's values; ids remap through
-		// data/creativedelight/swaps/creative_split.json.
+		// Ids remap through data/creativedelight/swaps/creative_split.json.
 		com.SaintAlfonzo.creativecommon.swap.ConfigRename.carryOver("creative_delight-common.toml", "creativedelight-common.toml");
-		// [campfire] moved from creativecompat-common.toml (2026-11-04, CDConfig.COMPAT_SECTIONS): carried first, so Compat's
-		// value wins; Compat drops the section from its own file when Forge corrects it.
+		// Compat drops the section from its own file when Forge corrects it.
 		boolean campfireCarried = com.SaintAlfonzo.creativecommon.swap.ConfigRename.carrySections(
 				CDConfig.COMPAT_FILE, CDConfig.FILE, CDConfig.COMPAT_SECTIONS)
 				|| !com.SaintAlfonzo.creativecommon.swap.ConfigRename.mergeSections(
 				CDConfig.COMPAT_FILE, CDConfig.FILE, CDConfig.COMPAT_SECTIONS).isEmpty();
-		// The sections moved from creativeengineering-common.toml at the CD carve (CDConfig.MOVED_SECTIONS): the first boot
-		// copies the player's values in (carry when this file is new, merge when it exists); patcherMod drops them from its own file when
+		// The sections carried over from creativeengineering-common.toml (CDConfig.MOVED_SECTIONS): the first boot
+		// copies the player's values in (carry when this file is new, merge when it exists); Creative Common drops them from its own file when
 		// Forge corrects it. Must run before Forge reads the COMMON configs.
 		boolean carried = com.SaintAlfonzo.creativecommon.swap.ConfigRename.carrySections(
 				CDConfig.OLD_FILE, CDConfig.FILE, CDConfig.MOVED_SECTIONS)
 				|| !com.SaintAlfonzo.creativecommon.swap.ConfigRename.mergeSections(
 				CDConfig.OLD_FILE, CDConfig.FILE, CDConfig.MOVED_SECTIONS).isEmpty();
-		// A pack that skipped 1.2.00 still has [campfire] in patcherMod's file (Compat never carried it): take it from there.
+		// A pack that skipped 1.2.00 still has [campfire] in Creative Common's file (Compat never carried it): take it from there.
 		if (!campfireCarried) com.SaintAlfonzo.creativecommon.swap.ConfigRename.mergeSections(
 				CDConfig.OLD_FILE, CDConfig.FILE, CDConfig.COMPAT_SECTIONS);
 		// The Display and Vintage ports' own files, read once into [display] / [vintage] (plan_creative_delight.md A6).
 		com.SaintAlfonzo.creativedelight.compat.MemberConfigMove.run();
 		// M8: [members] blockheads_additions / incubation_additions became [compartments] switches; read raw below.
 		com.SaintAlfonzo.creativedelight.compat.MemberConfigMove.carryCompartmentSwitches();
+		// Ender's additions' mod id lost its underscore (enders_additions -> endersadditions, DR-C10): its
+		// config file moves to the new name and its [members] switch keeps the player's value. Its block and item ids are
+		// endersdelight:, so saves need no swap list.
+		com.SaintAlfonzo.creativecommon.swap.ConfigRename.carryOver("enders_additions-common.toml", "endersadditions-common.toml");
+		com.SaintAlfonzo.creativedelight.compat.MemberConfigMove.carryRenamedMemberSwitches();
+		// [bees] moved here from Creative Common (wave 2 carve, plan_wave2_publish.md W2-8): the player's value carried once.
+		// ConfigRename logs a [swaps] line when it copies.
+		if (!com.SaintAlfonzo.creativecommon.swap.ConfigRename.carrySections(CDConfig.COMMON_FILE, CDConfig.FILE, CDConfig.COMMON_SECTIONS))
+			com.SaintAlfonzo.creativecommon.swap.ConfigRename.mergeSections(CDConfig.COMMON_FILE, CDConfig.FILE, CDConfig.COMMON_SECTIONS);
 		ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CDConfig.SPEC, CDConfig.FILE);
+		// Hooks in Creative Common and Creative Compat (vine shearing, stuck-in-block speeds, jar families, the sample
+		// syringe JEI tab, idle random tick rules)
+		com.SaintAlfonzo.creativedelight.compat.CompatRegistrations.register();
+		// Global loot modifier fragments (data/<member>/glm_entries.json) of a member whose switch is off are skipped
+		// (Creative Loot's GlmMerge, plan_rules_fixes.md section 5, D17)
+		com.SaintAlfonzo.creativeloot.GlmMerge.gate(ns -> !CDConfig.isMember(ns) || CDConfig.member(ns));
 		// [salt] lives in this file, so its load events reach this bus, not Salt's: Salt rereads its food list here.
 		FMLJavaModLoadingContext.get().getModEventBus().addListener((net.minecraftforge.fml.event.config.ModConfigEvent.Loading e) -> {
 			if (e.getConfig().getSpec() == CDConfig.SPEC) com.SaintAlfonzo.creativedelight.compat.SaltConfigBridge.refresh();
@@ -78,8 +89,17 @@ public class CreativeDelight {
 		VillageFarmCrops.LEGACY_PROCESSORS.register(FMLJavaModLoadingContext.get().getModEventBus());
 		MinecraftForge.EVENT_BUS.addListener(VillageFarmCrops::onServerAboutToStart);
 		TreatedSticks.register(FMLJavaModLoadingContext.get().getModEventBus());
-		// Wooden bucket and its farm fluids (moved from Creative Equipment 2026-11-09; farm/bucket/)
+		// Wooden bucket and its farm fluids (farm/bucket/)
 		com.SaintAlfonzo.creativedelight.farm.bucket.WoodenBuckets.register(FMLJavaModLoadingContext.get().getModEventBus());
+		// Whale Oil Lamp (fats/)
+		com.SaintAlfonzo.creativedelight.fats.WhaleOilLamp.register(FMLJavaModLoadingContext.get().getModEventBus());
+		// Placeable plain and flavored popcorn boxes (food/seasoning #3), with Corn Delight only
+		com.SaintAlfonzo.creativedelight.food.popcorn.PopcornBoxes.register(FMLJavaModLoadingContext.get().getModEventBus());
+		// Wood composters, one per species (farm/composter/, feature_writeup/composting.md); moved from Creative Common (W2-9)
+		com.SaintAlfonzo.creativedelight.farm.composter.WoodComposters.register(FMLJavaModLoadingContext.get().getModEventBus());
+		// Shipping Bin port (farm/shippingbin/, farming_for_blockheads.md; needs blockheads_upstream/)
+		com.SaintAlfonzo.creativedelight.farm.shippingbin.ShippingBin.register(FMLJavaModLoadingContext.get().getModEventBus());
+		com.SaintAlfonzo.creativedelight.farm.rabbittrap.RabbitTrap.register(FMLJavaModLoadingContext.get().getModEventBus());
 		registerKitchen(FMLJavaModLoadingContext.get().getModEventBus());
 		registerCompartments(FMLJavaModLoadingContext.get().getModEventBus());
 
@@ -106,12 +126,12 @@ public class CreativeDelight {
 				com.SaintAlfonzo.creativedelight.compat.Compartments.on(com.SaintAlfonzo.creativedelight.compat.Compartments.INCUBATION) ? "on" : "off");
 	}
 
-	/** The kitchen and food Java moved from patcherMod (creative_delight.md 34), registered as patcherMod did. */
+	/** The kitchen and food Java (creative_delight.md 34). */
 	private static void registerKitchen(IEventBus modBus) {
 		ModList mods = ModList.get();
 		// Oven: FD cooking-pot style baking block + the creativedelight:baking recipe type (oven/; oven.md).
 		com.SaintAlfonzo.creativedelight.oven.OvenRegistry.register(modBus);
-		// creativedelight:biome_tag loot condition for the fishing net tables (from Creative Worldgen, 2026-11-06)
+		// creativedelight:biome_tag loot condition for the fishing net tables
 		com.SaintAlfonzo.creativedelight.loot.BiomeTagCondition.register(modBus);
 		// Powdered sugar block + bucket (food/PowderedSugarRegistry). Item and recipes are KubeJS.
 		com.SaintAlfonzo.creativedelight.food.PowderedSugarRegistry.register(modBus);
@@ -120,8 +140,8 @@ public class CreativeDelight {
 		// The oven's leftover slots show on WTHIT through Common's RemainderView (compat/WthitRemainderBuffer).
 		com.SaintAlfonzo.creativecompat.compat.RemainderView.addStation(
 				com.SaintAlfonzo.creativedelight.oven.OvenBlockEntity.class);
-		// Campfires: rain puts them out, Comfort nearby (campfire/, mixin.minecraft.CampfireRainMixin; moved from Compat
-		// 2026-11-04). patcherMod's WTHIT line reads the switch and ticks through Common's CampfireRainInfo holder.
+		// Campfires: rain puts them out, Comfort nearby (campfire/, mixin.minecraft.CampfireRainMixin). Creative Common's
+		// WTHIT line reads the switch and ticks through Common's CampfireRainInfo holder.
 		com.SaintAlfonzo.creativecommon.campfire.CampfireRainInfo.set(
 				() -> CDConfig.SPEC.isLoaded() && CDConfig.CAMPFIRE.rainDouses.get(),
 				() -> CDConfig.SPEC.isLoaded() ? CDConfig.CAMPFIRE.rainOutTicks.get() : 160);
@@ -137,7 +157,7 @@ public class CreativeDelight {
 			com.SaintAlfonzo.creativedelight.lunchbox.LunchboxRecipes.register(modBus);
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.lunchbox.LunchboxTooltip.class);
 		}
-		// Caffeinated adds a hidden Phantom Bane (from Creative Common's PhantomBaneRules, 2026-11-07).
+		// Caffeinated adds a hidden Phantom Bane (from Creative Common's PhantomBaneRules).
 		if (mods.isLoaded("farmersrespite")) {
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.compat.farmersrespite.CaffeinatedPhantomBane.class);
 		}
@@ -145,6 +165,11 @@ public class CreativeDelight {
 		if (mods.isLoaded("corn_delight")) {
 			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.compat.CornDelightCompat.class);
 		}
+		// Torches light campfires and the "placed unlit" campfire tooltip ([campfire], plan_post_scratch_1115 G3, G7.8).
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.campfire.CampfireTorch.class);
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.campfire.CampfireEnd.class);
+		// Canopy-proof wild crop heightmap ([worldgen] wildCropCanopyProofHeightmap, E2): tag cache cleared on tag reload.
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.crops.CanopyProofHeightmap.class);
 		// Remainder buffer: pot/kettle/oven keep ingredient leftovers (remainder_buffer.md). Saved as an attached cap.
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.cooking.RemainderBufferStorage.class);
 		// Cookware: sneak right-click picks up, sneak left-click toggles the handle (QoL-7, cooking/kitchen #27).
@@ -154,12 +179,14 @@ public class CreativeDelight {
 		// Multi-serving cans ([canning]): max-servings cache cleared on tag reload + the "Servings" tooltip line.
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.CanServings.class);
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.CanServingsTooltip.class);
-		// Pack seasonings (kubejs_startup/creativedelight/seasonings.js): the craft, the bonus and the tooltip lines.
-		com.SaintAlfonzo.creativedelight.food.SeasoningRecipe.register(modBus);
-		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.Seasonings.class);
-		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.SeasoningTooltip.class);
+		// "Can be eaten when full" on every always-edible food (food-tuning #62).
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.AlwaysEdibleTooltip.class);
+		// Pack flavors (kubejs_startup/creativedelight/flavors.js): the craft, the bonus and the tooltip lines.
+		com.SaintAlfonzo.creativedelight.food.FlavorRecipe.register(modBus);
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.Flavors.class);
+		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.FlavorTooltip.class);
 		if (mods.isLoaded("appleskin")) {
-			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.compat.AppleSkinSeasonings.class);
+			MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.compat.AppleSkinFlavors.class);
 		}
 		// Bites from placed pies and cakes count for Spice of Life (the bite is mixin.minecraft.ServerPlayerGameModePlacedFoodMixin).
 		MinecraftForge.EVENT_BUS.register(com.SaintAlfonzo.creativedelight.food.PlacedFoodSol.class);
@@ -215,6 +242,13 @@ public class CreativeDelight {
 			if (ModList.get().isLoaded("supplementaries")) {
 				com.SaintAlfonzo.creativedelight.compat.supplementaries.client.FaucetFitModel.wrap(event);
 			}
+		}
+
+		/** Wooden cauldron fluid surface (farm/bucket/). */
+		@SubscribeEvent
+		public static void onRegisterRenderers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+			event.registerBlockEntityRenderer(com.SaintAlfonzo.creativedelight.farm.bucket.WoodenBuckets.CAULDRON_BLOCK_ENTITY.get(),
+					com.SaintAlfonzo.creativedelight.farm.bucket.client.WoodenCauldronRenderer::new);
 		}
 
 		@SubscribeEvent

@@ -1,7 +1,15 @@
 # Plan: farming, cooking and homesteading batch (2026-11-07)
 
+<!-- generated:status_index begin open_work sha1=a32ef7ff77ae -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `farming/crops #4` | Testing | S+ P | Weeds behavior |
+<!-- generated:status_index end open_work -->
+
 **Status 2026-11-07 night: BUILT except `kitchen #36` (double fridges, not started) and F2 (random-tick audit done as a
-brief, [briefs/random_tick_audit.md](briefs/random_tick_audit.md), fixes await owner approval). Nothing installed, nothing
+brief, [random_tick_audit.md](random_tick_audit.md), fixes await owner approval). Nothing installed, nothing
 run in game. Jars to build and install at a restart: Common, Engineering, Delight (built), Compat (built), Brewing,
 Worldgen. Scratch rows: queue section "SQ-FCK farming and cooking batch". Open owner questions: Supplementaries Doormat
 has no recipe after the flax removal (give one or hide); Floral Enchantment flower bushes never grow naturally (stop ticks
@@ -31,7 +39,7 @@ session, L several sessions.
 | A10 | `farming/wild-crops #5` | Third, most common cantaloupe patch (normal and mini) | data (`wild_crops.json`) | S-M | Copy the existing cantaloupe rules, higher rate; scratch-queue a density check. Q8 |
 | A11 | `farming/crops #25` | Mini melon: note only | docs | S | Record: plant growth and seed shape mirror the Mini Cantaloupe. Row stays Planned, no build |
 | A12 | `cans/canning #17` | All current feasts cannable | tools + KubeJS | M | 20 missing feast blocks listed in [briefs/cans_canning.md](briefs/cans_canning.md): add one row each to `gen_can_types.py`, `/cdevgen`, restart. Sprites are a separate art task. Q9 |
-| A13 | `farming/crops #17` | Water bucket / bottle wets farmland, Rich Farmland, Fertile Soil | patcherMod or CD | M | Use on the block: bucket returns an empty bucket (water consumed), bottle returns a glass bottle. Same wetness mechanic as the watering can. Q10 |
+| A13 | `farming/crops #17` | Water bucket / bottle wets farmland, Rich Farmland, Fertile Soil | Creative Common or CD | M | Use on the block: bucket returns an empty bucket (water consumed), bottle returns a glass bottle. Same wetness mechanic as the watering can. Q10 |
 | A14 | `farming/crops #30` | Well vs watering can bug | none | S | Investigated, see Part D |
 | A15 | Botany Pots growth 8x slower | all Botany Pots crops | KubeJS recipes event | S-M | Details in Part C. Q15 to Q17 |
 
@@ -112,8 +120,8 @@ with the remainder buffers (`kitchen #1`..`#14`) and the cookware pickup toggle 
 
 | Item | Finding | Effort | Recommended |
 |---|---|---|---|
-| Double fridges connect (`kitchen #36`) | CfB fridge is a closed jar; "double" today is 2 tall. Needs a client-only wrapper on the baked model / renderer in the CD member, neighbour detection left and right, 2-4 new models, separate inventories kept | M-L | cosmetic only, shared door optional. Q27 |
-| Faucet lines up with non-full blocks (`kitchen #26`) | Supplementaries faucet (jar). Stream drawn at a fixed length by the tile renderer. A renderer mixin can shorten the stream by the target block's shape top. Depth / centring needs a table | S-M | shape-based height first. Q28 |
+| Double fridges connect (`kitchen #36`) | CfB fridge is a closed jar; "double" today is 2 tall. Needs a client-only wrapper on the baked model / renderer in the CD member, neighbor detection left and right, 2-4 new models, separate inventories kept | M-L | cosmetic only, shared door optional. Q27 |
+| Faucet lines up with non-full blocks (`kitchen #26`) | Supplementaries faucet (jar). Stream drawn at a fixed length by the tile renderer. A renderer mixin can shorten the stream by the target block's shape top. Depth / centering needs a table | S-M | shape-based height first. Q28 |
 | Wall-hung skillet (`kitchen #39`) | FD `SkilletBlock` cannot take a new property by mixin. Needs a new block `hanging_skillet` (facing, shape, model, loot, lang), a `SkilletItem.useOn` hook when a wall face is clicked and the space above is clear, item NBT round trip. Hung skillet does not cook | M | Q29 |
 
 ## Done-means checklist per task
@@ -164,3 +172,14 @@ row status, `configs_edited/` copy for any config. Jars wait for a restart windo
   you to approve before any change. Effort M.
 - **C6: Coffee merge.** FR coffee beans, bush, tea and coffee recipes remapped to Rustic Delight coffee; the Nether basalt
   spawn is already off. Same merge mechanism as the other item merges.
+
+### Owner rulings 2026-11-17
+
+- F2: random-tick audit fixes rows 1 to 12 of [random_tick_audit.md](random_tick_audit.md) approved (owner, 2026-11-17).
+  Built 2026-11-17 (lane M1b) in Creative Common: `[perf] idleRandomTicks` / `idleRandomTickRules` (35 rules, rows
+  1-7, 9, 11, 12 incl. the Floral Enchantment bushes; row 8 kept; row 10 left to Creative Brewing's Vinery source),
+  tomato climb kept by `+wake_above`; details in the audit's "Built" section; SQ-FCK-20 to -22.
+- Supplementaries Doormat gets a recipe; Floral Enchantment flower bushes stop random-ticking (owner, 2026-11-17, pack defaults).
+  Doormat built 2026-11-17 (lane F): 2 Farmer's Delight straw in a row, upstream's flax shape, in Creative Compat's
+  `misc_mods.js`; SQ-FCK-19, MG-51.
+- Order of execution: [plan_exec_1117.md](plan_exec_1117.md).

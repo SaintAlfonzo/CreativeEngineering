@@ -1,0 +1,110 @@
+# Scratch queue rows CBM (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/CBM.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title SQ-CBM Creative Brewing phase 1 script moves, 2026-11-01 ([creative_brewing.md](../creative_brewing.md) 4.2, 4.5, TODO `creativesplit/cdcb #7`)
+@@date 2026-11-01
+@@sources feature_writeup/creative_brewing.md
+@@text
+@@text Run 2026-11-01 (rcs234, [scratch_run_2026-11-01.md](scratch_run_2026-11-01.md) 7): SQ-CBM-01 to -05 PASS; -06 LOOK. Client rows open.
+@@text
+@@text Run after SQ-CS2 and SQ-CMP pass (waves 2 and 3 are the base), in the same boot as SQ-CBJ4 (the moved startup scripts
+@@text are in the rebuilt `creativebrewing-1.0.0.jar`; the server and client trees are copied into it from the pack folder).
+@@text
+@@table
+## SQ-CBM-01 | CB startup pack
+@group A
+@commands `grep -E "Error\|creativebrewing\|potion_area\|Tool Effects\|\[alcohol\]\|\[food values\]\|CE potions" logs/kubejs/startup.log \| head -40`
+@pass CB pack lists `creativebrewing/potions.js` ... `vinery/winemaker_trades.js` (the files are under `kubejs_startup/creativebrewing/`, `brewinandchewin/` and `vinery/` in the jar); `[alcohol] food values set on 51 of 51 drinks`; `[food values] N effect swaps` (12 before the move, 15 on 2026-11-23: a changed N is not a fault); no `could not install dispenser handler`; no `global.trades missing`
+@fails A moved startup file reads a pack top-level name at load (4.1 rule 3), or a renamed Java class (PotionBucketDispenser, DragonBreathBrewing, WinemakerTrades) is not in the CB jar
+@reviewed 2026-11-26
+@from batches/r1101/cs4_boot3.qb
+shell grep -E "Error|creativebrewing\]|potion_area|Tool Effects|\[alcohol\]|\[food values\]|CE potions|could not install|global.trades missing|jar-startup" logs/kubejs/startup.log | cut -c1-220 | head -40
+kjsreject could not install dispenser handler
+kjsreject global\.trades missing
+bootexpect \[alcohol\] food values set on 51 of 51 drinks|food values set on \d+ of 51 drinks
+look CB pack lists its startup files; [alcohol] food values set on 51 of 51 drinks (Kippers were removed 2026-11-23 and stay out of the count of 51); [food values] N effect swaps with N at least 12
+
+## SQ-CBM-02 | CB-registered items, effect, potion
+@group A
+@commands Same boot: `/give` `creativeengineering:potion_bucket`, `creativeengineering:magic_resistance` via `/effect give`, a `minecraft:potion{Potion:"creativeengineering:long_reach"}`
+@pass Items, effect and potion exist (registered from the CB startup pack)
+@fails Registry callbacks from jar packs not fired
+@reviewed 2026-11-26
+@from batches/r1101/cs4_boot3.qb passed
+# judge-3, 2026-11-18: ids follow the owning jar since 2026-11-09 (potion bucket creativebrewing:, potions and effect
+# creativecommon:); the qa bot came from the lost cs4_boot3 setup row, spawned here at the flat-world origin
+> execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld survival
+sleep 3
+> give qa creativebrewing:potion_bucket
+> effect give qa creativecommon:magic_resistance 10
+> give qa minecraft:potion{Potion:"creativecommon:long_reach"}
+reject Unknown (item|effect)
+expect Applied effect
+expect Gave 1 +\[.*\] to qa
+
+## SQ-CBM-03 | CB recipes and ids
+@group A
+@commands Same boot: `grep -E "potion bottling done\|tipped arrow\|alcohol recipes\|jeed_providers.js:" logs/kubejs/server.log`; `/kubejs dump_recipes`-style check or `/recipe` count of `creativebrewing:` ids
+@pass Same recipe counts as before the move; recipe ids now `creativebrewing:<type>/...` (were `creativeengineering:`); Brewin' upstream ids (`brewinandchewin:fermenting/beer_from_water` ...) still removed
+@fails `global.CB.recipes` missing, or a removal ran after its own add
+@from batches/r1101/cs4_boot3.qb
+@reviewed 2026-11-26
+shell grep -E "potion bottling done|tipped arrow|alcohol recipes|jeed_providers.js:" logs/kubejs/server.log | cut -c1-200 | head -10
+> cdevtest recipes creativebrewing: max=1
+waitlog \[cdevtest\] verb=recipes text=creativebrewing: n= 30
+expect \[cdevtest\] verb=recipes text=creativebrewing: n=[1-9]\d*
+> cdevtest recipes brewinandchewin:fermenting/beer_from_water
+waitlog \[cdevtest\] verb=recipes text=brewinandchewin:fermenting/beer_from_water n= 30
+expect \[cdevtest\] verb=recipes text=brewinandchewin:fermenting/beer_from_water n=0
+reject \[cdevtest\] .*(done=0|error=)
+look bottling 1710, tipped 94 x 2 as in boot 2; the `verb=recipes text=creativebrewing:` count is the CB recipe total (compare with the last dump); ids creativebrewing:<type>/...
+
+## SQ-CBM-04 | wandering trades after /reload
+@group A
+@commands Same boot: `/reload`; `grep "wandering trades" logs/kubejs/server.log`
+@pass `[wandering trades] common 184, rare 37` from the pack and `[wandering trades] winemaker 34` from CB (2026-11-26 boot: 184 / 37 / 34; 208 / 39 / 34 before the 2026-11-20 enchanted-book removal)
+@fails Winemaker helpers not added to `global.trades`
+@reviewed 2026-11-26
+@from batches/r1101/cs4_boot3.qb passed
+shell grep "wandering trades" logs/kubejs/server.log | cut -c1-200
+# judge-3, 2026-11-18: 208 / 37 / 34 on 2026-11-18 (the owner's own play log says rare 37 too); counts are recorded, the
+# check is that every pool still fills
+# r1126q2a batch fault (judge-2a1): 184 / 37 since the 2026-11-20 enchanted-book trade removal (the owner's own log reads 184 too)
+kjsexpect \[wandering trades\] common [1-9]\d\d, rare [1-9]\d
+kjsexpect \[wandering trades\] winemaker [1-9]\d
+
+## SQ-CBM-05 | CB fluid tags
+@group A
+@commands Same boot: `/dumptags` fluid `forge:fluid/potion`, `forge:fluid/dragon_breath`
+@pass `create:potion` in the first, IE's potion fluid not; dragon's breath in the second
+@fails CB fluid tag script not loaded
+@reviewed 2026-11-26
+@from batches/r1101/cs4_boot3.qb
+> dumptags
+waitlog (dumptags|tags).*(done|written|wrote) 300
+shell python3 -c "import json;d=json.load(open('kubejs/exported/tags/fluid_tags.json'));print({k:v for k,v in d.items() if k in ('forge:fluid/potion','forge:fluid/dragon_breath','forge:potion')})" 2>&1 | cut -c1-600
+look create:potion in forge:fluid/potion, IE potion fluid not; dragon's breath in the second
+
+## SQ-CBM-06 | tool and armor effects
+@group A
+@commands Same boot: hold a dragon sword (tool effects) and wear the echo armor set (armor effects) for 5 s; `/data get entity @p ActiveEffects`
+@pass Held and set effects applied as before
+@fails `global.armorEffects` / `toolEffects` missing in the CB server pack
+@from batches/r1101/cs4_boot3.qb
+> effect clear qa
+> item replace entity qa weapon.mainhand with dragonloot:dragon_sword
+> item replace entity qa armor.head with create_deep_dark:echo_armor_helmet
+> item replace entity qa armor.chest with create_deep_dark:echo_armor_chestplate
+> item replace entity qa armor.legs with create_deep_dark:echo_armor_leggings
+> item replace entity qa armor.feet with create_deep_dark:echo_armor_boots
+sleep 8
+> data get entity qa ActiveEffects
+look held and set effects present (compare tool_effects / armor_effects rows for the two)
+
+@@text
+@@text In game (client): CBM-C1 Vinery tooltips on a grapevine pot and the flower box (no "Can be placed" line from Vinery),
+@@text keg heat line on a heating cask; CBM-C2 names "Hard Cider", "Short Cherry Door", villager "Winemaker"; CBM-C3 a potion
+@@text bucket tooltip shows its scaled effects; armor and tool effect tooltips on dragon and echo gear; CBM-C4 JEI fluid list
+@@text has one `create:potion` stack per potion.

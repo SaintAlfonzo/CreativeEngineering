@@ -1,15 +1,15 @@
 // requires: creativedelight
-// requires: enders_additions
-// Recipes and tags for Ender's Delight 1.1.4's content, rebuilt as enders_additions inside the End's Delight member (ids
+// requires: endersadditions
+// Recipes and tags for Ender's Delight 1.1.4's content, rebuilt as endersadditions inside the End's Delight member (ids
 // stay endersdelight:*; ends_delight.md 3.1, 3.2, 5.9; TODO largecontent/mod-additions #28). It registers whether or not
-// the installed Ender's Delight 1.2.2 is loaded, so this file needs only enders_additions; the five dishes come in
+// the installed Ender's Delight 1.2.2 is loaded, so this file needs only endersadditions; the five dishes come in
 // 1.2.2's Shulker Bowl, so their rows also need endersdelight. Pot recipes as 1.1.4, plus the pack's heatless grid routes
 // and the void pepper grinding routes. Recipe ids are creativedelight:<type>/<suffix>.
 ServerEvents.recipes(e => {
-	if (!global.CD || !global.CD.on('enders_additions')) return
+	if (!global.CD || !global.CD.on('endersadditions')) return
 
 	var i = global.item
-	var R = global.NCH
+	var R = global.NCH.forPack('creativedelight')
 
 	global.CD.recipes(() => {
 
@@ -29,7 +29,7 @@ ServerEvents.recipes(e => {
 		R.fdCooking([i.amberveil, i.ethereal_saffron, i.chorus_flower], i.veil_of_flames_risotto, e, 'veil_of_flames_risotto', 1.0, 200, i.shulker_bowl)
 		R.fdCooking([i.amberveil, i.ethereal_saffron, i.crushed_voidpepper, i.chicken, i.chicken_cuts, i.rice], i.chicken_curry, e,
 			'ender_chicken_curry', 1.0, 200, i.shulker_bowl) // ender_ ids: Large Meals' curry owns chicken_curry (SQ-LGM-10)
-		R.fdCooking([i.crushed_voidpepper, i.beef, i.milk, i.potato], i.steak_fries, e, 'steak_fries', 1.0, 200, i.shulker_bowl)
+		R.fdCooking([i.crushed_voidpepper, i.beef, i.milk, i.any_potato], i.steak_fries, e, 'steak_fries', 1.0, 200, i.shulker_bowl)
 
 		// Heatless meal rule (farmersdelight/recipes.js "Meals"); like Ender's other stews (recipes.js) they come in the
 		// Shulker Bowl rather than with bone broth. One more main ingredient than the pot; meat cooked, rice cooked,
@@ -42,27 +42,27 @@ ServerEvents.recipes(e => {
 			e, 'veil_of_flames_risotto_cooked_manual_only')
 		R.shapeless(i.chicken_curry, [i.amberveil, i.ethereal_saffron, i.crushed_voidpepper, i.cooked_chicken, i.cooked_chicken, i.cooked_chicken,
 			i.cooked_rice, i.shulker_bowl], e, 'ender_chicken_curry_cooked_manual_only')
-		R.shapeless(i.steak_fries, [i.crushed_voidpepper, i.cooked_beef, i.cooked_beef, i.milk, i.baked_potato, i.shulker_bowl],
+		R.shapeless(i.steak_fries, [i.crushed_voidpepper, i.cooked_beef, i.cooked_beef, i.milk, i.t_baked_potatoes, i.shulker_bowl],
 			e, 'steak_fries_cooked_manual_only')
 	})
 })
 
 ServerEvents.tags('item', e => {
-	if (!global.CD || !global.CD.on('enders_additions')) return
+	if (!global.CD || !global.CD.on('endersadditions')) return
 	var t = global.tags
 	var i = global.item
 
-	// Void Pepper is the first spice (briefs/food_seasoning.md); saffron is not (owner, 2026-10-25)
+	// Void Pepper is the first spice (briefs/food_seasoning.md); saffron is not (owner)
 	t.add(e, i.t_spices, [i.voidpepper, i.crushed_voidpepper])
 })
 
 ServerEvents.tags('block', e => {
-	if (!global.CD || !global.CD.on('enders_additions')) return
+	if (!global.CD || !global.CD.on('endersadditions')) return
 	var t = global.tags
 	var b = global.blocks
 
 	// Soils of the End plants: survive on both, grow slowly on end stone, faster when tilled.
-	// Rates: config/enders_additions-common.toml [growth].
+	// Rates: config/endersadditions-common.toml [growth].
 	t.add(e, b.t_end_plant_soil_slow, b.end_stone)
 	if (Platform.isLoaded('endercrop')) t.add(e, b.t_end_plant_soil_fast, b.tilled_end_stone)
 })

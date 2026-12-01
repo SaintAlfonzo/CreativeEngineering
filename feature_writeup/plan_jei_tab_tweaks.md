@@ -1,6 +1,6 @@
 # Plan: custom JEI tab tweaks (2026-10-26)
 
-Status: **BUILT 2026-10-26** (owner confirmed "execute all"), not seen in game. patcherMod and moreMooblooms jars
+Status: **BUILT 2026-10-26** (owner confirmed "execute all"), not seen in game. Creative Common and moreMooblooms jars
 installed since and shipped in 1.1.04 (client instance 2026-10-29; the server is on 1.1.03). World-tab data regenerated
 (`python3 tools/gen_jei_world.py`, 3551 rows in 13 tabs). `jeed_providers.js` needs `/reload`. Tests: JW-19 to JW-27
 ([jei_world_tabs.md](jei_world_tabs.md) 4), JC-30, JC-31 ([jei_coverage.md](jei_coverage.md) 7), MB-105, EF-21; queued as
@@ -26,7 +26,7 @@ plus `mobs/mooblooms #6` and `ui/effects #9`. Rows that add new coverage (`jei/j
 `#15`) are out of scope. Per-row detail (file and line references, gotchas) is in
 [briefs/jei_jei-coverage.md](briefs/jei_jei-coverage.md); this file is the execution order and the decisions.
 
-Decisions (owner 2026-10-26):
+Decisions (owner, 2026-10-26):
 - `#28` Survivality row: **keep** (accurate while the jar is in `mods/`, drops out by `requires` if it goes). Close `#28` as not needed.
 - `#7` fluid amounts: **configurable, log or square root, log by default**.
 - `#22` mobs: **render mobs in every world tab** that shows a spawn egg, falling back to the egg when a mob can't render safely.
@@ -46,14 +46,14 @@ Applied by `python3 tools/gen_jei_world.py`, then F3+T in game. No jar.
 |---|---|---|
 | A1 | `#16` | Regenerate from the real `/dumpworldjei` dump (fixture rows go). Stripping: one row per log pair; check no `_group_by_target` merge reaches `_stripping`. |
 | A2 | `#17` | Soap Washing regenerates; keeps cycling dyed glass and copper per target. Record in the TODO that soap already removes oxidation (114 `unoxidise` pairs). |
-| A3 | `#18` | Block Dyeing regenerates (about 2,500 rows); add the undyed sail and `create:sail_frame` as cycling inputs in `dyeing/manual.json`. If the in-game load cost is over about 2 s, switch `_dyeing` to one row per colour set with the dye cycling (159 rows). The cost is measured in game (test JW-21). |
+| A3 | `#18` | Block Dyeing regenerates (about 2,500 rows); add the undyed sail and `create:sail_frame` as cycling inputs in `dyeing/manual.json`. If the in-game load cost is over about 2 s, switch `_dyeing` to one row per color set with the dye cycling (159 rows). The cost is measured in game (test JW-21). |
 | A4 | `#19` | Budding Blocks: the `minecraft:barrier` "Drops nothing" output (`tab_budding.py`) becomes the drawn "Nothing" slot. |
 | A5 | `#26` | `tab_drops.py` notes: "Cut with a knife.", cheese wheels "Cut with a knife; otherwise drops itself." shortened to fit, Grass Drops "Cut with shears.". |
 | A6 | `#21` | Lang: "Lava Generation" becomes "Lava Interactions". No new basalt row. |
 | A7 | `#11` | Text pass over every cut-off note (stripping, soap / wolf, mob transform, bucket and bottle, lightning, lava, knife and machete, jars, grass, dyeing) to the changelog style, 2 lines where possible. The arrow half of `#11` is already done (world tabs draw the Feast Plating arrow). |
 | A8 | `#28` | No change (kept). |
 
-## Part B: patcherMod Java
+## Part B: Creative Common Java
 
 Files: `development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/jei/` (and `world/`),
 `CEConfig.java`, one new IE mixin. One `./gradlew :creativeCommon:build --offline`, plus a headless harness check of the
@@ -63,7 +63,7 @@ pure logic (stand-in map, fluid scale curve, note joining).
 |---|---|---|
 | B1 | `#19` | `WorldRow.blockStack`: stand-in map before the Barrier fallback: `frosted_ice`, `rare-ice:rare_ice` to Ice; `*_candle_cake` to Cake; `bubble_column` to Water Bucket; hover keeps the block name. Rows whose only block is a crop with no item (rice panicles, FD tomatoes, `stick_tomatoes`, attached hamimelon stem) are dropped. Rows that become identical after the swap are merged. |
 | B2 | `#20` | `BurnRows`: one joined note string per row so the wrapped text stays within 3 lines. |
-| B3 | `#23` (+ `#10`) | New Java provider (like `BurnRows`, `WorldRows.add` at JEI start): one Jar Storage row per registered potion (skip water, awkward, thick, mundane): bottle / splash / lingering with the potion, the potion fluid with its `Potion` tag, jar coloured by `PotionUtils.getColor`. The generic "Any potion" row is removed from `tab_drops.py` (part A regenerate). `#10` (black jar liquid) was fixed 2026-10-22 and is in `mods/`; checked again on these rows. |
+| B3 | `#23` (+ `#10`) | New Java provider (like `BurnRows`, `WorldRows.add` at JEI start): one Jar Storage row per registered potion (skip water, awkward, thick, mundane): bottle / splash / lingering with the potion, the potion fluid with its `Potion` tag, jar colored by `PotionUtils.getColor`. The generic "Any potion" row is removed from `tab_drops.py` (part A regenerate). `#10` (black jar liquid) was fixed 2026-10-22 and is in `mods/`; checked again on these rows. |
 | B4 | `#24` | Shared arrow helper (the Feast Plating `GUI` sprite 82,128 24x17) used by `RowPagesCategory` (Tipped Arrows, Potion Buckets) and `SeasoningCategory`; arrow and output x shifted to fit the wider sprite. |
 | B5 | `#25` | Jar Storage and Jar Fluids category icon: a drawable of the jar item with the faucet item drawn small at its lower right (like the Canning icon). |
 | B6 | `#27` | Mixin on IE `ConcreteFluid` (javap first; `require = 0`, IE guard like the pack's other IE mixins): set timer 31 to 30. `concrete_hardening/manual.json` note becomes "Sets after about 30 s". |
@@ -75,7 +75,7 @@ pure logic (stand-in map, fluid scale curve, note joining).
 | Step | TODO | Change |
 |---|---|---|
 | C1 | `mobs/mooblooms #6` | Moobloom Conversion tab: the sunflower renders facing backwards. Fix the flower's rotation in moreMooblooms' JEI renderer; rebuild `:moreMooblooms:build`. |
-| C2 | `ui/effects #9` | Potion bundles missing from JEI effect provider pages: find why JEED's potion provider skips the bundle items (likely how the bundle stores its potion NBT, or the item isn't seen as a potion holder), then fix in `jeed_providers.js` (server script, `/reload`) or a patcherMod provider. |
+| C2 | `ui/effects #9` | Potion bundles missing from JEI effect provider pages: find why JEED's potion provider skips the bundle items (likely how the bundle stores its potion NBT, or the item isn't seen as a potion holder), then fix in `jeed_providers.js` (server script, `/reload`) or a Creative Common provider. |
 | C3 | `jei/jei-coverage #8` | Flower crown uses freeze the game for about 20 s: find the cause (likely a recipe lookup over a huge ingredient set, possibly the pack's cycling or world-tab code) from a JFR / thread dump on a scratch client when allowed, otherwise from the code. Fix if it is the pack's code; otherwise report what causes it. |
 
 ---
@@ -88,4 +88,4 @@ pure logic (stand-in map, fluid scale curve, note joining).
   [testing/scratch_queue.md](testing/scratch_queue.md) (no scratch server boot unless asked).
 - Player changelog bullets (JEI family) in `kubejs/assets/creativecommon/changelog/unreleased.md`;
   `python3 tools/changelog_lint.py`.
-- Hand over: test IDs and the jars waiting for `mods/` (patcherMod, moreMooblooms).
+- Hand over: test IDs and the jars waiting for `mods/` (Creative Common, moreMooblooms).

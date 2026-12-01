@@ -1,4 +1,4 @@
-# Plan: Structure Catalogue world type
+# Plan: Structure Catalog world type
 
 Owner request 2026-11-09 (scratchpad "all structures flatworld generation type"). **BUILT 2026-11-09, jar installed in `mods/`, scratch test queued** (`SQ-SCAT` / `CQ-SCAT`). Never run in the game yet: refusals, build time and meta structures are still unknown. Built notes in section 8.
 Home: Creative Devtools, beside Flower Test ([creative_devtools.md](creative_devtools.md)). TODO row `tooling/generators-and-tests #13`.
@@ -6,9 +6,19 @@ Every structure and piece by family: [structure_catalogue_map.md](structure_cata
 
 Dev-only: no player changelog bullet, no new `mod_sides.md` row.
 
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=c8c9da80ea47 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `tooling/generators-and-tests #13` | Testing | S+ C | Structure Catalog world type: flat world laying out every structure by family |
+<!-- generated:status_index end open_work -->
+
 ## 1. Goal
 
-A flat world type that lays out every structure in the pack as a browsable catalogue, sorted by family. It builds itself on the first start of such a world.
+A flat world type that lays out every structure in the pack as a browsable catalog, sorted by family. It builds itself on the first start of such a world.
 
 Owner decisions (2026-11-09):
 
@@ -22,7 +32,7 @@ Owner decisions (2026-11-09):
 | Height | Everything at ground level |
 | Ocean structures | Dried out |
 
-Owner decisions (2026-11-15): structures were too spaced out and most columns held one item. Gaps shrink to 20, 12, 6, 3 and 3. Biome columns fold into biome families whatever the mod or style (all savanna weaponsmiths in one column: vanilla Savanna, T&T Iberian and Mediterranean, acacia-named structures, savanna zombie). Ruined villages (T&T Forest Ruins) move from Village to Ruins. On the 11-09 dump: 622 mapped columns to 407, single-item columns 423 to 196.
+Owner decisions (2026-11-15): structures were too spaced out and most columns held one item. Gaps shrink to 20, 12, 6, 3 and 3. Biome columns fold into biome families whatever the mod or style (all savanna weaponsmiths in one column: vanilla Savanna, T&T Iberian and Mediterranean, acacia-named structures, savanna zombie). Ruined villages (T&T Forest Ruins) move from Village to Ruins. On the 2026-11-09 dump: 622 mapped columns to 407, single-item columns 423 to 196.
 
 Assumptions to overturn at review: unmapped columns are one per mod, each mod running +Z (section 3). Assembled copies of whole villages are not placed, since the decision was pieces only.
 
@@ -115,7 +125,7 @@ Village pieces, first match on the path:
 | Decor and Infrastructure | Lamps | `lamp`, `lantern`, `torch` |
 | Decor and Infrastructure | Trees | `/trees/`, `tree_`, `sapling` |
 | Decor and Infrastructure | Decor | `decor`, `deco_`, `accessory`, `/decays/`, `table` (not `stable`), `bench`, `fence`, `statue`, `sign`, `planter`, `plants_`, `waystone`, `wood_pile` |
-| Villager Structures | Town centres | `town_cent`, `center`, `meeting`, `fountain`, `well`, `plaza`, `square`, `base_plate`, `start_castle` |
+| Villager Structures | Town centers | `town_cent`, `center`, `meeting`, `fountain`, `well`, `plaza`, `square`, `base_plate`, `start_castle` |
 | Villager Houses | Armorer to Weaponsmith (profession words) | `armorer`, `butcher`, `cartograph`, `cleric`, `alchemist`, `farmer`, `fisher`, `fletcher`, `leather`, `tanner`, `librar`, `mason`, `shepherd`, `toolsmith`, `weaponsmith`, `blacksmith`, `forge`, `loom` |
 | Villager Structures | Temples | `temple`, `church`, `chapel`, `shrine` |
 | Villager Structures | Farms | `_farm`, `greenhouse`, `garden`, `orchard`, `vinery`, `winery` |
@@ -178,14 +188,14 @@ Any, Sky, Nether and End names, and the per-mod unmapped columns, are not folded
 
 Logic, in the plain Java harness:
 
-- [x] **SCAT-01** (2026-11-09, `tools/test_worldgen_tools.sh` 2b): resolver gives the section 4 home for one id per rule, and multi-type ids land by priority.
-- [x] **SCAT-02** (2026-11-09): an id with no `type/*` tag is unmapped; a `zpointer` id is skipped.
-- [x] **SCAT-03** (2026-11-15): layout gaps of 20, 12, 6, 3 and 3 at the right boundaries, with no overlapping boxes on a random tree.
-- [x] **SCAT-04** (2026-11-15): skipped levels and the street rule (no function split, zombie pieces in their base biome).
-- [x] **SCAT-12** (2026-11-15): biome families: vanilla, Iberian, and an acacia-named whole structure all land in Savanna; Terralith desert in Desert, pueblo in Badlands, Swiss meadow in Mountain; 13 street columns, longest 71.
-- [x] **SCAT-13** (2026-11-15): Forest Ruins pieces are in Ruins > Village ruins, function from their piece subfamily; 52 on the dump.
+- [x] **SCAT-01:** (2026-11-09, `tools/test_worldgen_tools.sh` 2b) resolver gives the section 4 home for one id per rule, and multi-type ids land by priority.
+- [x] **SCAT-02:** (2026-11-09) an id with no `type/*` tag is unmapped; a `zpointer` id is skipped.
+- [x] **SCAT-03:** (2026-11-15) layout gaps of 20, 12, 6, 3 and 3 at the right boundaries, with no overlapping boxes on a random tree.
+- [x] **SCAT-04:** (2026-11-15) skipped levels and the street rule (no function split, zombie pieces in their base biome).
+- [x] **SCAT-12:** (2026-11-15) biome families: vanilla, Iberian, and an acacia-named whole structure all land in Savanna; Terralith desert in Desert, pueblo in Badlands, Swiss meadow in Mountain; 13 street columns, longest 71.
+- [x] **SCAT-13:** (2026-11-15) Forest Ruins pieces are in Ruins > Village ruins, function from their piece subfamily; 52 on the dump.
 
-The harness's snapshot checks for whole (279), unmapped (44) and dried (35) counts fail on the 11-09 dump (244, 79, 33): it predates the 11-10 namespace move, so its `creativeengineering:meta/*` ids no longer match the tag file. Rerun `/dumpall` before reading those three.
+The harness's snapshot checks for whole (279), unmapped (44) and dried (35) counts fail on the 2026-11-09 dump (244, 79, 33): it predates the 2026-11-10 namespace move, so its `creativeengineering:meta/*` ids no longer match the tag file. Rerun `/dumpall` before reading those three.
 
 Live, queued in [scratch_queue.md](testing/scratch_queue.md) as `SQ-SCAT` / `CQ-SCAT`:
 

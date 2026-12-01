@@ -7,7 +7,7 @@
 //   zlp rt     the same 20 leaves, randomTick called on each now: vanilla's path, where IW's own LeavesMixin hook sits.
 //   zlp tree   minecraft:oak on a clear pad at (330, 0, 330), logs set to air (flags 3), result after 300 ticks.
 // Every result is one `[zlp] ...` line in logs/latest.log, with the live config it ran under.
-// MIGRATED 2026-11-15 in part: the rt path (random ticks without a player) is /cdevtest randomtick BOX N
+// Also available as a Devtools verb: the rt path (random ticks without a player) is /cdevtest randomtick BOX N
 // (creative_devtools.md); tick and tree stay here (they build their own fixtures).
 var ZLP_Leaves = Java.loadClass('net.minecraft.world.level.block.LeavesBlock')
 var ZLP_BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
@@ -35,7 +35,7 @@ function zlpCfg() {
 	return JSON.stringify(out)
 }
 
-// Stone at y-2, grass at y-1, air from y up; flags 2 | 16: no neighbour or shape updates, nothing queues a tick.
+// Stone at y-2, grass at y-1, air from y up; flags 2 | 16: no neighbor or shape updates, nothing queues a tick.
 function zlpFloor(level, x0, x1, z0, z1, y, top) {
 	var air = ZLP_Blocks.AIR.defaultBlockState()
 	for (var ax = x0; ax <= x1; ax++) for (var az = z0; az <= z1; az++) for (var ay = y - 2; ay <= y + top; ay++) {

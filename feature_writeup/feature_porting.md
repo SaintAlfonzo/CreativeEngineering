@@ -1,7 +1,7 @@
 # Feature porting: small mods the pack could absorb into its own code
 
 Test prefix `FP-`. Status: **research done 2026-10-18; ported: Fast Leaf Decay (2026-10-19), tier 1 (8 mods, 2026-10-20,
-KubeJS + data, section 1.1) and Glowing Illagers, Comfortable Campfires, Bottled Air (2026-10-20, patcherMod 1.1.01,
+KubeJS + data, section 1.1) and Glowing Illagers, Comfortable Campfires, Bottled Air (2026-10-20, Creative Common 1.1.01,
 section 2.4); all BUILT, scratch-tested where section 7 says so (tier 1 recipes, Glowing raiders, Bottled Air scratch server PASSED 2026-10-22, SQ-OM-00, SQ-OM-10 to SQ-OM-12, SQ-OM-14), deployed with 1.1.01 (2026-10-22). Book Fishing stays (1.1). Starter Kit: broken for every player from 1.1.01 until the 2026-10-28 fix (FP-10), which ships in 1.1.04.** TODO `ports/featureporting`. The first version of this file (a
 candidate list from mod names and configs) is replaced: every tier 1-3 mod was decompiled
 (`tools/decompile_mod.py`, jars fetched from the manifest links and checked against its sha1) and read, plus about 50
@@ -9,8 +9,25 @@ other small mods for the wider survey in section 3.
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=43f6a6d6a83c -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 5, In Progress 1, Testing 4), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `items/starter-kit #1` | Planned | S P | Starter kit contents |
+| `ports/featureporting #4` | Planned | S C P | Tier 3 batch |
+| `ports/featureporting #5` | Planned | S P | Drop Collective |
+| `ports/featureporting #6` | Planned | S C P | Tier 4 content mods and Survivality |
+| `ports/featureporting #7` | Planned | S C P | More ports: trials, Alex's mods |
+| `ports/featureporting #3` | In Progress | S~ C P | Tier 2 batch (Creative Common) |
+| `items/starter-kit #2` | Testing | S+ P | Starter kit never given (bug since the 1.1.01 port) |
+| `ports/featureporting #1` | Testing | S+ P | Remove rsec |
+| `ports/featureporting #2` | Testing | S+ P | Tier 1 batch (KubeJS / data) |
+| `ui/names #3` | Testing | C P | Death Knell on server and client |
+<!-- generated:status_index end open_work -->
+
 - **Where ports go:** recipes through `global.NCH`, tags through `global.tags`, item ids through `item_dict.js`
-  (CLAUDE.md). Event-only logic goes into KubeJS when it needs no mixin, otherwise into patcherMod
+  (CLAUDE.md). Event-only logic goes into KubeJS when it needs no mixin, otherwise into Creative Common
   (`development/creativeCommon`, one package per feature, knobs in `CEConfig`).
 - **The rule that decides the tier:** a mod that registers anything saved in the world (items, blocks, entities,
   enchantments, block-state properties) can't be removed without keeping its ids. Enchantment ids sit as strings in
@@ -20,7 +37,7 @@ other small mods for the wider survey in section 3.
   Rotten Flesh to Leather register items the pack uses (`i.nugget_netherite`, `i.fragment_netherite`, `i.prepared_flesh`
   ...), so they are tier 4, not tier 1. Witch Mobility is a GeckoLib broom-and-armor content mod (10 broom entities),
   not "one attribute change": not a candidate. Effishiency registers an enchantment: tier 4. Death Knell writes
-  flavour death messages, not death coordinates. Book Fishing spawns a separate book on a catch, it doesn't edit the
+  flavor death messages, not death coordinates. Book Fishing spawns a separate book on a catch, it doesn't edit the
   loot table. Unlit Campfire adds a block-state property (`infinite`) to every campfire: a medium port, not a tick check.
   Bushier Flowers registers the grown-flower blocks still in the world: tier 4. Bottled Air and Charm of Undying
   register nothing, so they move up (tiers 2 and 3).
@@ -42,7 +59,7 @@ other small mods for the wider survey in section 3.
 | Tier | Mods | Total new code | Removes |
 |---|---|---|---|
 | 1, data or KubeJS | 9 | ~300 KubeJS lines + recipe/loot files | 9 jars |
-| 2, one handler or mixin each | 16 | ~1,000 patcherMod lines, ~12 mixins | 16 jars (+ rsec for free) |
+| 2, one handler or mixin each | 16 | ~1,000 Creative Common lines, ~12 mixins | 16 jars (+ rsec for free) |
 | 3, already patched or bigger | 7 | ~1,200 lines, ~10 mixins, 2 with client parts | 7 jars and 5 of our own mixins into them |
 
 ## 1. Tier 1: recipes, loot or a KubeJS handler
@@ -68,11 +85,11 @@ enchanted-book loot rebalance ([loot.md](loot.md)); [TODO](todo/TODO.md) `ports/
 
 | Mod | Port | Where | Count | Notes |
 |---|---|---|---|---|
-| Name Tag Crafting Recipe | shaped recipe, leather + paper over 2 string | [feature_ports.js](../kubejs/server_scripts/other/feature_ports.js) | 1 | id `creativeengineering:shaped/name_tag` |
-| Create: Copper Splashing | `create:splashing`, each copper shape weathers one stage (plain, exposed, weathered, oxidized): copper block, cut copper + slab + stairs, Quark vertical slab, Create shingles / tiles + slabs + stairs | feature_ports.js | 33 | generated from the 11 shapes |
+| Name Tag Crafting Recipe | shaped recipe, leather + paper over 2 string | [feature_ports.js](../kubejs/data/creativecompat/kubejs/other/feature_ports.js) | 1 | id `creativecompat:shaped/name_tag` (`creativeengineering:` before 2026-11-17) |
+| Create: Copper Splashing | `create:splashing`, each copper shape weathers one stage (plain, exposed, weathered, oxidized): copper block, cut copper + slab + stairs, Quark vertical slab, Create shingles / tiles + slabs + stairs | Creative Oxidation (`kubejs/data/creativeengineering/kubejs/creativeoxidation/aging.js`, moved 2026-11-25, ids `creativeoxidation:createsplashing/`) | 33 | generated from the 11 shapes |
 | Furnace Recycle | smelting, 0.1 xp, 200 ticks: 13 items to an iron ingot, 9 to an iron nugget (lantern or soul lantern count as one recipe), anvils (3 states) to an iron block, bell and light weighted plate to a gold ingot, powered rail to a gold nugget | feature_ports.js | 26 | the mod was data only (its one class is empty); the old table above said "tools/armor to nuggets", it is blocks and tools to ingots or nuggets |
 | Create: Generators | **port removed 2026-10-21.** `resource_blocks.js` had removed 5 of its 6 recipes long before (cobblestone, stone, basalt, limestone, scoria: the pack's 3-heat generators replace them), and the port brought those 5 back. Only the one recipe players really had is kept: water + lava 250 mB each, heated, both used up -> obsidian, now `creativeengineering:obsidian_generation_heated` in [resource_blocks.js](../kubejs/data/creativeengineering/kubejs/engineering/resource_blocks.js) | resource_blocks.js | 1 | the jar was `create_generators-1.0.0` ("Easy Stone Generators" is its listing name); the port also dropped the obsidian recipe's heat. Jar deleted from `disabledmods/`, its `pack/` rows removed |
-| AE2 QoL Recipes | its 19 cable templates x 16 colours + 7 fluix: ring of 8 cables around a dye -> 8 coloured (5 kinds), cable + dye, covered from glass + wool, smart from fluix glass + redstone + glowstone + wool / own covered + dusts / any covered + dusts + dye, 2x2 thin -> dense, dense -> 4 thin, smart dense from covered dense + dusts, fluix by a water bucket (`#ae2:can_remove_color`) in the ring | feature_ports.js; tags in [feature_port_tags.js](../kubejs/server_scripts/tags/feature_port_tags.js); 85 `ae2:*_cable` keys added to item_dict | 311 | AE2 had no item_dict keys at all before this |
+| AE2 QoL Recipes | its 19 cable templates x 16 colors + 7 fluix: ring of 8 cables around a dye -> 8 colored (5 kinds), cable + dye, covered from glass + wool, smart from fluix glass + redstone + glowstone + wool / own covered + dusts / any covered + dusts + dye, 2x2 thin -> dense, dense -> 4 thin, smart dense from covered dense + dusts, fluix by a water bucket (`#ae2:can_remove_color`) in the ring | feature_ports.js; tags in [feature_port_tags.js](../kubejs/data/creativecompat/kubejs/tags/feature_port_tags.js); 85 `ae2:*_cable` keys added to item_dict | 311 | AE2 had no item_dict keys at all before this |
 | Copper Drops | `minecraft:copper_ore` and `deepslate_copper_ore` drop 1 raw copper (Fortune ore formula, silk touch gives the ore) instead of vanilla's 2-5 | [kubejs/data/minecraft/loot_tables/blocks/](../kubejs/data/minecraft/loot_tables/blocks/) | 2 of 6 | the mod's other 4 tables (Ad Astra, BNO, Deeper and Darker ores) target mods the pack doesn't have |
 | Starter Kit | `PlayerEvents.loggedIn`, 10 ticks later: one of the two active kits at random (Default: leather boots, shield, wooden sword, 9 bread; Engineer: leather boots, copper shield, copper pickaxe and axe, 8 bread), inventory emptied first and the player's items (books from other mods) given back after, effects cleared | [starter_kit.js](../kubejs/server_scripts/other/starter_kit.js) | 2 kits | see below |
 | Create Waystone Recipes | **not rebuilt** | | 0 | its one recipe overrode `waystones:warp_stone` with `createcasing:chorium_ingot` corners; Create Casing isn't in the pack, so the override could never load and Waystones' own recipe (amethyst corners) is what players had. Decision D6 |
@@ -93,7 +110,7 @@ Moved out of tier 1: JRFTL (`jrftl:prepared_flesh` is a pack ingredient in `mob_
 Everything (3 items, all mapped in `item_dict`), Create: Netherless (4 items), Death Knell and Glowing Illagers (now tier
 2, they need a mixin or an event in Java), Witch Mobility (content).
 
-## 2. Tier 2: one event handler or mixin each (patcherMod)
+## 2. Tier 2: one event handler or mixin each (Creative Common)
 
 ### 2.1 Candidates
 
@@ -101,10 +118,10 @@ Everything (3 items, all mapped in `item_dict`), Create: Netherless (4 items), D
 |---|---|---|---|---|---|
 | Ice Prevents Crop Growth | `CropGrowEvent.Pre` DENY when the block 2 below the crop (under the farmland) is ice, packed, blue or frosted ice | event in `crops/` | ~15 | server | `crops/CropGrowth` is the WTHIT growth-line logic, not a growth hook; the port could add a "won't grow: ice" WTHIT line there. Collective user |
 | Glowing Illagers | mixin `Raid#addWaveMob` HEAD: Glowing II forever on every raider | KubeJS `EntityEvents.spawned` (raider with `getCurrentRaid()` set) or the same 1-inject mixin | ~10 | server | |
-| Death Knell | mixin `CombatTracker#getDeathMessage` RETURN: random flavour messages by killer type (blaze, cave spider, slime, polar bear, drowned, guardian), weapon tags (`deathknell:cookies`, `books`, `axes`), falls and drowning | the mixin + `DeathKnellCommon` logic + the 3 lang files in patcherMod assets | ~200 + lang | both (lang) | fixes the raw-key bug above; keep the 3 item tags under our namespace |
+| Death Knell | mixin `CombatTracker#getDeathMessage` RETURN: random flavor messages by killer type (blaze, cave spider, slime, polar bear, drowned, guardian), weapon tags (`deathknell:cookies`, `books`, `axes`), falls and drowning | the mixin + `DeathKnellCommon` logic + the 3 lang files in Creative Common assets | ~200 + lang | both (lang) | fixes the raw-key bug above; keep the 3 item tags under our namespace |
 | Comfortable Campfires | mixin `CampfireBlockEntity#litServerTick` HEAD: every lit campfire, **every tick**, queries players in a 3-block box and gives FD Comfort (or Regeneration) for 5 s | mixin with a 20-tick gate per campfire | ~40 | server | the gate is a perf win over the mod |
 | Friendly Griefing | `EntityMobGriefingEvent`: only when gamerule `mobGriefing` is **false**, ALLOW villagers, DENY everyone else | event | ~15 | server | does nothing if the live server keeps `mobGriefing` true: confirm the gamerule first (FP-04) |
-| Golems Are Friends Not Fodder | armorer/toolsmith/weaponsmith work package gets a `RepairGolem` behaviour; a sensor (every 241 ticks) remembers a damaged golem; the villager walks to it and heals 25 | mixin on `VillagerGoalPackages#getWorkPackage` + our own memory and sensor types + `EntityJoinLevelEvent` | ~150 | server | memory/sensor ids aren't saved, so re-namespacing is safe |
+| Golems Are Friends Not Fodder | armorer/toolsmith/weaponsmith work package gets a `RepairGolem` behavior; a sensor (every 241 ticks) remembers a damaged golem; the villager walks to it and heals 25 | mixin on `VillagerGoalPackages#getWorkPackage` + our own memory and sensor types + `EntityJoinLevelEvent` | ~150 | server | memory/sensor ids aren't saved, so re-namespacing is safe |
 | Breedable Killer Rabbit | `BabyEntitySpawnEvent`: 5% of baby rabbits are type 99, name removed; golden carrot tames (stored as the carrot in its main hand); a tamed one doesn't attack | 5 events | ~80 | server | tamed state is vanilla NBT, so existing tamed rabbits keep working. Its "wants a golden carrot" message fires for the wrong rabbits (inverted check); fix it in the port. Collective user |
 | Cherished Items | mixin on the 3 `ItemEntity` constructors: renamed or enchanted items 6000 ticks, tag `shortened` 1200, `extended` 12000 | 1 mixin + accessor, 4 item tags | ~60 | server | check against ItemPhysic's own despawn handling ([item_physics.md](item_physics.md)) |
 | Loading Protection | on join: invulnerable, untargetable and harmless for 150 s or until moved 0.1 block; chat countdown; client part draws an icon by the name (own font, packet) | server events; drop the icon or keep it (needs a packet + font) | ~100 (+60 client) | server (+client) | uses wall-clock time, not ticks |
@@ -112,7 +129,7 @@ Everything (3 items, all mapped in `item_dict`), Create: Netherless (4 items), D
 | Don't Void Arrows | player-shot `Arrow`/`SpectralArrow` (bow without Piercing or Infinity) that hits a mob: 80% counted in the mob's persistent data, 20% breaks with a sound; on death the mob drops the count as plain arrows; gamerule `dropSpectralArrows` | `LivingAttackEvent` + `LivingDropsEvent` | ~60 | server | port improvement: any `AbstractArrow` via its pickup item, so tipped and Nock Enough Arrows arrows come back as themselves ([archery.md](archery.md)) |
 | Fast Leaf Decay | `NeighborNotifyEvent` on air: leaves next to it get a decay tick 4-11 ticks later through its own list | event + `level.scheduleTick` | ~30 | server | **PORTED 2026-10-19** into the pack's leaf decay ([mob_block_tweaks.md](mob_block_tweaks.md) 2.5): `block/FastLeafDecayPort` queues vanilla scheduled ticks (`[leaf_decay] decayMinTicks` / `decayMaxTicks`, 4 / 11) and the decay itself is `LeavesDecayRangeMixin`'s tick hook; jar in `disabledmods/`, MT-19 to MT-23 |
 | SwingThroughGrass | `LeftClickBlock` on a block with no collision shape: ray-trace 4.5 blocks for a living entity and attack it | event | ~50 | both (the event fires client and server; the attack runs server side) | |
-| Ice Boat Nerf | mixin `Boat#getGroundFriction` RETURN → **0.45 always** | 1 mixin | ~10 | both (boat physics run on the driver's client) | it sets every ground, not just ice: boats on land get slower than vanilla's 0.6 too. Port with "ice only" or as is (FP-05) |
+| Ice Boat Nerf | mixin `Boat#getGroundFriction` RETURN -> **0.45 always** | 1 mixin | ~10 | both (boat physics run on the driver's client) | it sets every ground, not just ice: boats on land get slower than vanilla's 0.6 too. Port with "ice only" or as is (FP-05) |
 | Bottled Air *(was tier 4)* | right-click a water bottle (or empty bottle with fire items) underwater to refill air; no items | `RightClickItem` | ~80 | server | Collective user |
 | Fuel Goes Here *(new)* | mixin `AbstractFurnaceMenu#quickMoveStack`: shift-click fuel into the fuel slot | 1 mixin | ~40 | both (menu) | |
 | Waystones Teleport Pets *(new)* | Waystones teleport event: brings the player's tamed pets along | event on the Waystones API | ~30 | server | needs Waystones on the compile classpath |
@@ -121,7 +138,7 @@ Everything (3 items, all mapped in `item_dict`), Create: Netherless (4 items), D
 
 Tax Free Levels moved to tier 3: it is 20 mixins, not one formula (2.3).
 
-### 2.4 Tier 2 ported (2026-10-20, BUILT, patcherMod 1.1.01)
+### 2.4 Tier 2 ported (2026-10-20, BUILT, Creative Common 1.1.01)
 
 User: "glowing illagers, comfortable campfires, bottled air can be ported in the same way". Three jars to
 `disabledmods/`, rows out of `mod_sides.md`, `config/bottledair.json5` and `config/comfortable_campfires.json`
@@ -131,12 +148,12 @@ removed, `server_mods/` and `pack/` regenerated.
 |---|---|---|---|
 | Glowing Illagers | `mixin/RaidGlowingMixin`: HEAD of `Raid#addWaveMob` (`m_37718_`), Glowing for `Integer.MAX_VALUE` ticks | `[raids] glowingRaiders` (true), `glowingAmplifier` (1, the mod's Glowing II) | no particles or icon on the raider (the mod showed both; Glowing has no particles to speak of) |
 | Comfortable Campfires | `campfire/CampfireComfort`, called from the existing `CampfireRainMixin` (RETURN of `cookTick`, so every lit campfire's server tick): players in a box `distance` out and up get Farmer's Delight's Comfort (or Regeneration) for `comfortSeconds`, refreshed when under 60 ticks remain | `[campfire] comfort` (true), `useComfort` (true), `comfortDistance` (3), `comfortSeconds` (5), `comfortEveryTicks` (20) | the mod queried players every tick per campfire; a campfire now checks once per `comfortEveryTicks`, spread by position. The mod took the effect from the config file `comfortable_campfires.json` (3 / 5 / true), same values |
-| Bottled Air | `item/BottledAir` on `RightClickItem`: glass bottle in water -> `airPerBottle` air, vanilla fills the bottle; a fire source in the other hand takes one water bottle back out of the inventory (highest slot first) and returns the glass bottle unless it breaks; a water bottle can't be drunk under water | `[bottled_air] enabled`, `airPerBottle` (150), `noDrinkingUnderwater` (true), `fireEvaporates` (true), `bottleBreakChance` (0.5) | the mod's fixed list (campfire, soul campfire, fire charge, lava bucket, magma block) is the item tag `#creativeequipment:bottled_air/fire_sources` (feature_port_tags.js). Collective stays for Breedable Killer Rabbit, Cycle Paintings, Easy Elytra Takeoff, Fish On The Line, Ice Prevents Crop Growth, Smaller Nether Portals |
+| Bottled Air | `item/BottledAir` on `RightClickItem`: glass bottle in water -> `airPerBottle` air, vanilla fills the bottle; a fire source in the other hand takes one water bottle back out of the inventory (highest slot first) and returns the glass bottle unless it breaks; a water bottle can't be drunk under water | `[bottled_air] enabled`, `airPerBottle` (150), `noDrinkingUnderwater` (true), `fireEvaporates` (true), `bottleBreakChance` (0.5) | the mod's fixed list (campfire, soul campfire, fire charge, lava bucket, magma block) is the item tag `#creativeequipment:bottled_air/fire_sources` (Creative Equipment tags/equipmenttags.js). Collective stays for Breedable Killer Rabbit, Cycle Paintings, Easy Elytra Takeoff, Fish On The Line, Ice Prevents Crop Growth, Smaller Nether Portals |
 
 ### 2.2 Rain Should Extinguish Campfires: remove, no port
 
 Mixin `CampfireBlockEntity#cookTick` TAIL with one **static** countdown shared by every campfire in the game (2-6 s),
-then: no non-air block in 64 above and 2 of 4 neighbours clear for 8 blocks → doused. Unlit Campfire already does the
+then: no non-air block in 64 above and 2 of 4 neighbors clear for 8 blocks -> doused. Unlit Campfire already does the
 same job per campfire with `isRainingAt(pos.above())` and `campfireRainUnlitTime = 160` (our default config). Two
 systems race; remove `rsec` from `mods/` and `mod_sides.md` (FP-06). Done 2026-10-19: jar in `disabledmods/`.
 
@@ -156,10 +173,10 @@ systems race; remove `rsec` from `mods/` and `mod_sides.md` (FP-06). Done 2026-1
 
 | Mod | What it does | What a port needs | Lines | Deletes |
 |---|---|---|---|---|
-| Forgiving Void | player tick: below min height - 32, not teleporting → Blindness, eject, teleport to y 500 at the same X/Z, flag `ForgivingVoidIsFalling` in persistent data, anti-cheat off while falling; on landing the fall damage is 30 (`preventDeath` false) | the ~70 lines of logic + 2 accessor mixins (`ServerPlayer#isChangingDimension`, `ServerGamePacketListenerImpl#awaitingPositionFromClient`); the anchor pull from `ForgivingVoidMixin` becomes plain code; config merges into the existing `CEConfig.ForgivingVoid` | ~120 | the jar, `ForgivingVoidMixin`, `ForgivingVoidBridge`. Keep the persistent-data key so a player mid-fall at the update lands safely. Balm stays (other mods) |
-| Responsive Shields | one `@ModifyConstant` on `LivingEntity#isBlocking` (5 → `Raise Time`, ours 0) | the same constant change in `shield/` (both sides: the client uses `isBlocking` for the raised pose) | ~15 | the jar. `ShieldBlocking` already documents the dependency |
-| Easy Elytra Takeoff | rocket right-click while standing (3x3 layer 2 below not all air) with an elytra (or a "flight modifier"/"elytra curio modifier" attribute) → lift 0.2, start gliding, fire the rocket next tick; boosters too | ~60 lines + a server tick; the two pack mixins (`EasyElytraTakeoffGroundCheckMixin`, `...HelperMixin`) become direct checks of `#creativeequipment:elytra_chestplates` | ~90 | the jar, 2 of our mixins; a Collective user. Key by UUID, not player name |
-| Second Chance | damage event: at ≥ 13.5 health, a hit that would kill from explosions or mobs leaves 1 health and plays `classic_hurt`; coyote time: a mixin on `LivingEntity#aiStep`/`jumpFromGround` allows a jump up to 10 ticks after leaving the ground | the event (~40 lines) + the mixin (3 injects) + the sound event and its `.ogg`/`sounds.json` in patcherMod assets | ~120 | the jar. The mixin hits **every** `LivingEntity`, so mobs get coyote jumps too; limit it to players in the port. Both sides (player movement is client-side) |
+| Forgiving Void | player tick: below min height - 32, not teleporting -> Blindness, eject, teleport to y 500 at the same X/Z, flag `ForgivingVoidIsFalling` in persistent data, anti-cheat off while falling; on landing the fall damage is 30 (`preventDeath` false) | the ~70 lines of logic + 2 accessor mixins (`ServerPlayer#isChangingDimension`, `ServerGamePacketListenerImpl#awaitingPositionFromClient`); the anchor pull from `ForgivingVoidMixin` becomes plain code; config merges into the existing `CEConfig.ForgivingVoid` | ~120 | the jar, `ForgivingVoidMixin`, `ForgivingVoidBridge`. Keep the persistent-data key so a player mid-fall at the update lands safely. Balm stays (other mods) |
+| Responsive Shields | one `@ModifyConstant` on `LivingEntity#isBlocking` (5 -> `Raise Time`, ours 0) | the same constant change in `shield/` (both sides: the client uses `isBlocking` for the raised pose) | ~15 | the jar. `ShieldBlocking` already documents the dependency |
+| Easy Elytra Takeoff | rocket right-click while standing (3x3 layer 2 below not all air) with an elytra (or a "flight modifier"/"elytra curio modifier" attribute) -> lift 0.2, start gliding, fire the rocket next tick; boosters too | ~60 lines + a server tick; the two pack mixins (`EasyElytraTakeoffGroundCheckMixin`, `...HelperMixin`) become direct checks of `#creativeequipment:elytra_chestplates` | ~90 | the jar, 2 of our mixins; a Collective user. Key by UUID, not player name |
+| Second Chance | damage event: at ≥ 13.5 health, a hit that would kill from explosions or mobs leaves 1 health and plays `classic_hurt`; coyote time: a mixin on `LivingEntity#aiStep`/`jumpFromGround` allows a jump up to 10 ticks after leaving the ground | the event (~40 lines) + the mixin (3 injects) + the sound event and its `.ogg`/`sounds.json` in Creative Common assets | ~120 | the jar. The mixin hits **every** `LivingEntity`, so mobs get coyote jumps too; limit it to players in the port. Both sides (player movement is client-side) |
 | Charm of Undying *(was tier 4)* | a totem in a Curios `charm` slot works from there: mixin on `checkTotemDeathProtection`, slot registered by IMC, a curio renderer | 2 injects + the IMC + optional renderer | ~150 | the jar; registers no items. Curios stays (Botania, Elytra Slot...) |
 | Sit *(new)* | right-click a slab or stair to sit: an invisible seat entity, removed when you stand | entity type + renderer + 2 events | ~250 | the jar; the seat entity isn't saved, so its id can change |
 | Bushier Flowers | | | | **tier 4 now**: `BushierFlowersDisableMixin` turns growth off, worldgen is off, but its grown-flower blocks are in the world and crafted in `flowers.js` |
@@ -174,7 +191,7 @@ while Placebo stays for others.
 **Tier 4 (content, only by keeping the ids or with a migration):** JRFTL, Create Recycle Everything, Create:
 Netherless, Effishiency, Bushier Flowers, XP Tome, Golden Foods, Simple Netherite Horse Armor, Ender Crop, Momentum
 Protection (enchantment), Iron Fishing Rods, Fortune on Netherite, Dreamcatcher, Create Compact Exp, Splash Milk, Potion
-Bundles. A content port means a startup-script or patcherMod registration **under the old namespace** (Forge allows it;
+Bundles. A content port means a startup-script or Creative Common registration **under the old namespace** (Forge allows it;
 the mod must be gone) so world data keeps working; it trades a jar for code we then maintain, worth it only where the
 pack already reworks the item.
 
@@ -192,7 +209,7 @@ mods (they cost the server nothing).
 
 1. Free: remove `rsec` (2.2). Confirm the Death Knell raw-key bug (FP-01); if real, move it to `both` now.
 2. Tier 1 KubeJS batch: Starter Kit, Book Fishing, the recipe and loot mods (one `/kubejs export` session).
-3. Tier 2 patcherMod batch, server-only first: Ice Prevents Crop Growth, Glowing Illagers, Comfortable Campfires,
+3. Tier 2 Creative Common batch, server-only first: Ice Prevents Crop Growth, Glowing Illagers, Comfortable Campfires,
    Friendly Griefing (after FP-04), Breedable Killer Rabbit, Cherished Items, Loading Protection, Don't Void Arrows,
    ~~Fast Leaf Decay~~ (ported 2026-10-19), Bottled Air, Fish On The Line; then the both-sided ones (Death Knell, SwingThroughGrass, Ice Boat
    Nerf, Fuel Goes Here).
@@ -219,23 +236,23 @@ the removal list of the next deploy ([deploy.md](deploy.md)), and a check that n
 ## 7. Tests
 
 - [ ] **FP-01 Death Knell lang [game]:** on the live server, die to a zombie and a fall a few times: the chat shows
-  Death Knell's flavour messages ("was bonked by", "fell victim to gravity"), no raw `message.deathknell.*` keys.
+  Death Knell's flavor messages ("was bonked by", "fell victim to gravity"), no raw `message.deathknell.*` keys.
   The jar is on both sides since 1.0.7, so raw keys would mean a client missed the update.
 - [ ] **FP-02 Book Fishing port [scratch]:** 500 catches with and without Luck III: book rates near the ladder in 1.
 - [ ] **FP-03 Starter Kit port [scratch]:** new player gets one of the two kits with boots and shield equipped and
   guide books kept; a player with tag `collective.firstJoin.starterkit` gets nothing.
 - [ ] **FP-04 mobGriefing [game]:** `/gamerule mobGriefing` on the live server; if true, Friendly Griefing is dead weight.
 - [ ] **FP-05 Ice boats [scratch]:** after the port a boat on ice and on grass matches the mod's speeds (or the D2 choice).
-- [x] **FP-06 rsec removed [scratch]:** campfire in the rain goes out via the pack's rain rule (patcherMod `CampfireRain`, 8 s; Unlit Campfire's own rain check is off since 2026-10-19); no rsec log line. *PASSED scratch 2026-10-20: `/weather rain`, lit campfire on stone at 0 151 0 -> `lit=false` within the first check (47 s later; the 8 s itself wasn't timed)*
+- [x] **FP-06 rsec removed [scratch]:** campfire in the rain goes out via the pack's rain rule (Creative Common `CampfireRain`, 8 s; Unlit Campfire's own rain check is off since 2026-10-19); no rsec log line. *PASSED scratch 2026-10-20: `/weather rain`, lit campfire on stone at 0 151 0 -> `lit=false` within the first check (47 s later; the 8 s itself wasn't timed)*
 - [x] **FP-08 Tier 1 recipes load [scratch]:** *PASSED scratch 2026-10-20: the 377 line, no `[NCH]` error, no `Parsing error loading recipe`.* boot log had `[feature-ports] tier 1: 377 recipes (1 name tag, 33 splashing, 26 recycle smelting, 6 generators, 311 AE2 cable)` (371 and no generators since 2026-10-21, FP-15) and no `[NCH]` error from feature_ports.js; `/kubejs export` lists `creativeengineering:shaped/name_tag`, `createsplashing/copper_block_exposed`, `smelting/recycle_anvil`, `createmixing/generator_cobblestone`, `shaped/ae2_black_smart_cable_ring`
 - [ ] **FP-09 Tier 1 in game [game]:** *Server half: scratch server PASSED 2026-10-22 (SQ-OM-12: 311 cable, 26 recycle, 33 splashing, name tag, copper ore drops).* craft a name tag (leather, paper, 2 string); a fan over water weathers a copper block to exposed; smelt a hopper -> iron ingot, a rail -> nugget, an anvil -> iron block; 8 smart cables around black dye -> 8 black smart cables, 8 black around a water bucket -> 8 fluix; mine copper ore -> 1 raw copper (silk touch: the ore)
-- [x] **FP-10 Starter Kit port [scratch]:** *FAILED then fixed, PASSED 2026-10-28 on bot players: the script threw on every first join since the port (`Path.resolve` overload, `isDedicatedServer` and `getStringUUID` not visible to Rhino, JsonIO given a File), so nobody got a kit; fixed in `starter_kit.js` without changing the logic ([run log](testing/scratch_queue_run_2026-10-28.md)). Real-client look (slot 1 selected, books given back) still open. The fix shipped only to the client in 1.1.04; the server (1.1.03) still gives no kit until its 1.1.04 update.* a new player on the scratch server gets Default or Engineer (boots and shield equipped, items in slots 1-3), log `[starter-kit] <kit> kit given to <name>`, `world/data/starterkit/tracking.json` lists the uuid and the player has tag `collective.firstJoin.starterkit`; relog -> nothing; a uuid pre-written into tracking.json -> nothing on first join
+- [x] **FP-10 Starter Kit port [scratch]:** *FAILED then fixed, PASSED 2026-10-28 on bot players: the script threw on every first join since the port (`Path.resolve` overload, `isDedicatedServer` and `getStringUUID` not visible to Rhino, JsonIO given a File), so nobody got a kit; fixed in `starter_kit.js` without changing the logic ([run log](testing/scratch_run_2026-10-28.md)). Real-client look (slot 1 selected, books given back) still open. The fix shipped only to the client in 1.1.04; the server (1.1.03) still gives no kit until its 1.1.04 update.* a new player on the scratch server gets Default or Engineer (boots and shield equipped, items in slots 1-3), log `[starter-kit] <kit> kit given to <name>`, `world/data/starterkit/tracking.json` lists the uuid and the player has tag `collective.firstJoin.starterkit`; relog -> nothing; a uuid pre-written into tracking.json -> nothing on first join
 - [ ] **FP-11 Glowing raiders [scratch]:** *Server half: scratch server PASSED 2026-10-22 (SQ-OM-10 Glowing on a wave pillager, no particles; SQ-OM-14 off: no Glowing).* `/raid start` (or a raid) -> every raider spawned has Glowing (`/effect` shows Glowing II, no icon); `[raids] glowingRaiders = false` + restart -> none
 - [ ] **FP-12 Campfire comfort [scratch]:** stand within 3 blocks of a lit campfire -> Comfort (Farmer's Delight) within a second, kept up while standing there, gone a few seconds after leaving; `useComfort = false` -> Regeneration instead; an unlit campfire gives nothing
-- [ ] **FP-13 Bottled Air [scratch]:** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-11: air 0 -> 150, lava-bucket bottle gone, under-water drink cancelled).* under water with a glass bottle: right-click -> air bar refills by half and the bottle fills with water; with a lava bucket in the other hand the water bottle is taken back and about half the time the empty bottle returns; a water bottle can't be drunk under water
+- [ ] **FP-13 Bottled Air [scratch]:** *Logic: scratch server PASSED 2026-10-22 (SQ-OM-11: air 0 -> 150, lava-bucket bottle gone, under-water drink canceled).* under water with a glass bottle: right-click -> air bar refills by half and the bottle fills with water; with a lava bucket in the other hand the water bottle is taken back and about half the time the empty bottle returns; a water bottle can't be drunk under water
 - [x] **FP-14 Jars gone [offline]:** *PASSED 2026-10-20 (11 jars in `disabledmods/`, 0 rows, 0 config files; 361 server jars).* `mods/` has none of the 11 retired jars, `mod_sides.md` has none of their rows, `server_mods/` and `pack/manifest.json` regenerated, `config/` has no starterkit / bottledair / comfortable_campfires files
 - [ ] **FP-15 Generators folded back [scratch]:** *Server half: scratch server PASSED 2026-10-22 (SQ-OM-00 371 line, SQ-OM-12 no generator ids, one heated obsidian).* boot log `[feature-ports] tier 1: 371 recipes (1 name tag, 33 splashing, 26 recycle smelting, 311 AE2 cable)`, no `[NCH]` error; `/kubejs export` has no `creativeengineering:createmixing/generator_*` and no `create_generators:*`, and has `creativeengineering:obsidian_generation_heated`; JEI obsidian -> mixing water + lava 250 mB each, heated; JEI cobblestone mixing shows only the 3 heat tiers (1 / 5 / 10)
-- [ ] **FP-07 each port [scratch]:** per ported mod, its behaviour from the tables above with the jar removed, and
+- [ ] **FP-07 each port [scratch]:** per ported mod, its behavior from the tables above with the jar removed, and
   existing world data intact (tamed killer rabbits, mid-fall void players, enchanted items untouched).
 
 ## 8. History
@@ -246,7 +263,7 @@ the removal list of the next deploy ([deploy.md](deploy.md)), and a check that n
 - Before: candidate list by mod name and config (tiers 1-4).
 - 2026-10-19: rsec removed (2.2), [plan_1.0.9.md](plan_1.0.9.md). FP-06 still to run.
 - 2026-10-20: tier 1 ported (1.1: 8 jars retired, Book Fishing kept, Create Waystone Recipes found dead, D6), Glowing
-  Illagers + Comfortable Campfires + Bottled Air ported (2.4, patcherMod 1.1.01); FP-08 to FP-14 added.
+  Illagers + Comfortable Campfires + Bottled Air ported (2.4, Creative Common 1.1.01); FP-08 to FP-14 added.
 - 2026-10-20 (later): the Death Knell raw-key bug was a stale read: the jar is `both` since 1.0.7 and every
   client gets it (section 0). FP-01 reworded as a confirmation.
 - 2026-10-19: Fast Leaf Decay ported as part of the leaf decay rework ([mob_block_tweaks.md](mob_block_tweaks.md) 2.5;

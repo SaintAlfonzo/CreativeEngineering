@@ -1,8 +1,8 @@
 # Barbeque's Delight: overlap and integration report
 
 Investigation written 2026-10-30 for TODO `largecontent/mod-additions #12` (the Barbeque's Delight part). **Port built
-2026-11-01** (section 4.0); in `mods/` since the Creative Delight jar of 11-02 14:01, scratch run r1102b (8), not played yet. Jar: `devmods/toBackport/barbequesdelight-1.3.0.jar` (NeoForge 1.21.1), unpacked and decompiled in
-`DecompiledMods/barbequesdelight-1.3.0/` (`jar/`, `src/`). Licence **LGPL-2.1** (`neoforge.mods.toml`), so the fork route
+2026-11-01** (section 4.0); in `mods/` since the Creative Delight jar of 2026-11-02 14:01, scratch run r1102b (8), not played yet. Jar: `devmods/toBackport/barbequesdelight-1.3.0.jar` (NeoForge 1.21.1), unpacked and decompiled in
+`DecompiledMods/barbequesdelight-1.3.0/` (`jar/`, `src/`). License **LGPL-2.1** (`neoforge.mods.toml`), so the fork route
 applies: a port is needed (1.21.1 NeoForge -> 1.19.2 Forge) and may reuse upstream code and assets with the notice kept.
 Short name in this file: **BBQ**. Test prefix: **BBQ-** (unused in `feature_writeup/`).
 
@@ -11,12 +11,38 @@ asks for it by name. Upstream bugs are fixed.
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=e74161d728ae -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 19 open TODO rows (Planned 3, Pinned 2, Testing 14), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `food/seasoning #12` | Planned | S P | Villager trades for the remaining flavors |
+| `food/seasoning #20` | Planned | C | Own seasoned icons for the Barbeque's Delight seasonings and `grilled` |
+| `food/types-and-tuning #19` | Planned | S P | Barbeque's Delight skewers: food and saturation investigation |
+| `food/placeable #5` | Pinned | C P | Barbeque's Delight placeables: model recolor review |
+| `food/seasoning #17` | Pinned | S P | Crafting recipe for each Barbeque's Delight seasoning |
+| `dishes/meals #46` | Testing | SQ-FF-30 | Skewer fold: the pack's skewers join the Barbeque's Delight system |
+| `dishes/meals #47` | Testing | S+ P | Kebab Wrap on a tortilla |
+| `dishes/meals #48` | Testing | S C P | Integrate Kebab Sandwich (Bibimbap dropped) |
+| `dishes/meals #49` | Testing | S+ P | Decide: smelt or smoke raw skewers |
+| `dishes/meals #50` | Testing | S~ C P T | Raw versions of the pack skewers |
+| `dishes/meals #62` | Testing | C P | Skewering QoL: basin grab, input tags, JEI, wood variants |
+| `food/seasoning #11` | Testing | S+ C P T | Seasoning fold: Barbeque's Delight seasonings into the pack system |
+| `food/seasoning #13` | Testing | S+ C P T | `grilled` seasoning type |
+| `food/seasoning #18` | Testing | S+ P | Restore the six Barbeque's Delight butcher trades |
+| `food/seasoning #21` | Testing | C | JEI titles, Burnt text, BBQ seasoned icons, seasoning trades in JER on the server |
+| `largecontent/mod-additions #12` | Testing | none | Overlap analysis of five small farming mods, then per-mod ports |
+| `largecontent/mod-additions #37` | Testing | S~ C P T | Barbeque's Delight: integrate skewers, combos, seasonings and blocks |
+| `largecontent/mod-additions #38` | Testing | C P | Barbeque's Delight Tray: evaluate |
+| `ui/wthit #13` | Testing | S C P | Barbeque's Delight grill line |
+<!-- generated:status_index end open_work -->
+
 | Part | Where | Status |
 |---|---|---|
 | Inventory | 36 items (33 plus 3 block items), 3 blocks, 0 effects, 0 potions, 26 recipes, 6 butcher trades, 1 mixin | surveyed (1, 3) |
 | Upstream bugs | B1-B5 | found (3.6) |
 | Overlap | skewer family (8 pack skewers), pack seasonings framework, wrap/sandwich rules, Create basin name | surveyed (2) |
-| Fold-in | steps 0-19 | built 2026-11-01 (4.0); in `mods/` (CD jar 11-02 14:01), not played |
+| Fold-in | steps 0-19 | built 2026-11-01 (4.0); in `mods/` (CD jar 2026-11-02 14:01), not played |
 | Decisions | O1-O9 (owner, 2026-10-31); D1-D10 | O1-O9 recorded (0.1); D1-D4, D7 answered by them, D5, D6, D8-D10 defaults stand (5) |
 | Fold (4.5) | seasoning fold, `grilled`, trades, furnace routes, cooked-ingredient craft, names | BUILT 2026-11-03, installed in the CD jar 2026-11-03 00:08, not booted; SQ-BBQF-01 to -07 queued (SQ-CDJ7) |
 | Tests | BBQ-01..BBQ-40; scratch SQ-BBQ-01..08, SQ-BBQF-01..07 | in game: none run. Scratch r1102b (2026-11-02): SQ-BBQ-01, -03, -04, -05 PASS; -02, -06, -07 OPEN (batch faults); -08 not run (needs a player) |
@@ -30,7 +56,7 @@ asks for it by name. Upstream bugs are fixed.
 - **Pack references:** none to `barbequesdelight` in `kubejs/`, `item_dict.js` or `development/*/src`. The `barbecue`
   hits in `backportedDisplay` are FD's and End's Delight's sticks. Dumps (2026-10-20) predate nothing here: the jar is
   not installed, so `/dumpall` comes after the port (step 0).
-- **Already live:** nothing played. Built 2026-11-01: the Creative Delight member `backportedBarbeques` (4.0), in `mods/` since 11-02 14:01.
+- **Already live:** nothing played. Built 2026-11-01: the Creative Delight member `backportedBarbeques` (4.0), in `mods/` since 2026-11-02 14:01.
 
 ## 0.1 Owner decisions (2026-10-31)
 
@@ -71,12 +97,12 @@ Recorded from the owner's notes. They set the scope of the port; where they diff
 | O30 | **A grilled and a crafted cooked skewer of the same line are the same item but do not stack**, because their seasonings differ (`grilled` present or absent) | Pack framework behaviour: seasonings are NBT, sorted, and stacks split on NBT. 4.3 #9 answered, no special code | none |
 | O31 | **Seasoning conversion (4.3 #1): 64 powders and 16 sauces.** One old durable powder becomes 64 single-use items and one sauce 16. When default crafting recipes for the seasonings are added, one craft gives 64 powders or 16 sauces | 4.3 #1 answered | `food/seasoning #11`, `#17` |
 | O32 | **Raw meat and raw skewers follow raw chicken** for the Hunger chance and the AppleSkin shank colour. **Chicken alone has the extra poison chance.** **No new "nasty" food type**: the downside is folded into the vanilla raw-chicken system | Supersedes O26 and O27 and 4.3 #4. Raw skewers carry the chance of their meat | `food/types-and-tuning #19`, [food.md](food.md) 3.17 |
-| O33 | **Raw skewers can be smelted, smoked or campfire-cooked** (cooked skewer, no `grilled`, so no +2 saturation); the campfire counts (owner 2026-11-02) | 4.3 #6 answered, O22 settled | `dishes/meals #49` |
+| O33 | **Raw skewers can be smelted, smoked or campfire-cooked** (cooked skewer, no `grilled`, so no +2 saturation); the campfire counts (owner, 2026-11-02) | 4.3 #6 answered, O22 settled | `dishes/meals #49` |
 | O34 | **Names.** A skewer is named **"Raw TYPE"** when uncooked and plain **"TYPE"** when cooked (no "Cooked" and no "Grilled" in the name). Seasoned items take the prefixes **Chili Flavored, Salted, Peppered, Garlic**. **"Grilled" appears only as a seasoning tooltip line, and only on a skewer that was grilled** | Supersedes O23 and the 3.9 "Cooked" column: the "Grilled X" names become plain "X". 4.3 #7 answered | `dishes/meals #50`, `#46` |
 | O35 | **Skewers as ingredients** (wrap, sandwich, bibimbap, other recipes) **do not carry `grilled`**, and are accepted grilled or not | Supersedes the 4.3 #10 default (combos no longer carry `grilled` saturation) | `dishes/meals #46`, `#48` |
 | O36 | **The `grilled` tooltip is shown exactly like the salt and other seasoning tooltips**: the same system, same line style and AppleSkin entry | 4.3 #12 answered | `food/seasoning #13` |
 | O37 | **4.3 #2, #3, #5, #8, #9, #11, #13, #14 follow their defaults** | Raw pack skewers: CD member under the original namespace, one basin recipe per skewer, stack 64. `grilled` +2 saturation points, capped. Sauces refused on raw skewers. `[food]` config section. Grilling JEI category name kept, raw pack skewers added. Tests BBQ-20 to BBQ-24 to be added | `dishes/meals #50`, `food/seasoning #13` |
-| O38 | **Section 5 answers.** D1: basin + grill, basin + furnace or smoker (no `grilled`), and an **expensive** shaped cooked-ingredient craft. D2: **re-add the six butcher seasoning trades** (reverses O6, 2026-11-02 second pass) and **mark an item for a crafting recipe for each seasoning**. D3: recommended (wrap on tortilla, shaped sandwich + one assembly, bibimbap takes and returns a bowl). D4: **map the six seasonings onto the pack seasoning framework**. D5: Mutton, Ingredients Basin kept. D6: the pack campfire rules (3.4.1: rain does not put out a signal fire; coal and charcoal blocks make one; no item fuelling). D7: **no placeables until models exist; pinned as a Display Delight item, not a Barbeque's Delight one**. D8: plain Forge rewrite. D9: upstream values until the skewer type lands. D10: tray marked for evaluation | O6 is reversed: the trades come back (row `food/seasoning #18`), so the source gap closes | `food/seasoning #12`, `#17`, `#18`, `food/placeable #5` |
+| O38 | **Section 5 answers.** D1: basin + grill, basin + furnace or smoker (no `grilled`), and an **expensive** shaped cooked-ingredient craft. D2: **re-add the six butcher seasoning trades** (reverses O6, 2026-11-02 second pass) and **mark an item for a crafting recipe for each seasoning**. D3: recommended (wrap on tortilla, shaped sandwich + one assembly, bibimbap takes and returns a bowl). D4: **map the six seasonings onto the pack seasoning framework**. D5: Mutton, Ingredients Basin kept. D6: the pack campfire rules (3.4.1: rain does not put out a signal fire; coal and charcoal blocks make one; no item fueling). D7: **no placeables until models exist; pinned as a Display Delight item, not a Barbeque's Delight one**. D8: plain Forge rewrite. D9: upstream values until the skewer type lands. D10: tray marked for evaluation | O6 is reversed: the trades come back (row `food/seasoning #18`), so the source gap closes | `food/seasoning #12`, `#17`, `#18`, `food/placeable #5` |
 | O39 | **A basin and a tray in every vanilla wood** (2026-11-04) | Basin from the wood's stripped log texture, tray from Farmer's Delight's crate bottom palette-swapped to the wood's planks. Partly reverses O5 ("no recipe changes"): one stonecutter pair per wood. Oak keeps the 1.3.0 ids. Built, see 3.11 | none |
 
 ## 1. Overview
@@ -125,7 +151,7 @@ into a Kebab Wrap, Kebab Sandwich or Bibimbap that carry the skewers' effects. A
 | `kebab_sandwich` | sandwich family | Shapeless `combine`; sandwich rule is shaped + one sequenced assembly | D3 |
 | `bibimbap` | meal family (bowl meals) | No bowl in or out, no Cooking Pot; name is new to the pack | D3: bowl + pot or heatless `_manual_only` route |
 | `chili_powder` | *overlaps w/* Vintage Ghost Pepper (`forge:chilipepper`, only member), Rustic bell peppers | No pack chili powder; the pack's only chili crop is the ghost pepper | D2 (source); keep item |
-| `pepper_powder` | *overlaps w/* Ender's Crushed Voidpepper (pepper powder from an End crop) | Different flavour; no black pepper crop in the pack | Keep |
+| `pepper_powder` | *overlaps w/* Ender's Crushed Voidpepper (pepper powder from an End crop) | Different flavor; no black pepper crop in the pack | Keep |
 | `cumin_powder` | none | No cumin crop in the pack | Keep |
 | `honey_mustard_sauce`, `buffalo_sauce`, `barbeque_sauce` | FD Tomato Sauce, Hostile Glowing/Ardent Sauce, End's Chorus Sauce, Vintage Apple Sauce | Those are food ingredients; BBQ's are durability seasoning tools | Keep |
 | `basin` "Ingredients Basin" | *overlaps w/* Create **Basin** (`create:basin`) | Name nearly the same; different block | D5: keep the "Ingredients Basin" name, never shorten |
@@ -150,7 +176,7 @@ into a Kebab Wrap, Kebab Sandwich or Bibimbap that carry the skewers' effects. A
 | Villager trades (`economy/trades.js`, MoreJS) | 6 seasonings added to the butcher's level-1 pool in Java | Pack trades are edited in KubeJS; Java trades are only visible to `forEachTrades` filters (precedent: the Canned Goods butcher filter) | Not ported (O6); a comprehensive seasoning trade pass comes later (`food/seasoning #12`) |
 | Compost ([composting.md](composting.md)) | `neoforge:compostables` data map | 1.21 only | Re-express as a hand `barbequesdelight/compost.js` (O7, 3.7) |
 | Display / placeable ([display_delight.md](display_delight.md)) | Skewer and sandwich families say Food Plate; FD and End's sticks already have plated models | BBQ has no placeables | None added (O8); recolor review in `food/placeable #5` |
-| Jade vs WTHIT | Jade grill tooltip | Pack runs WTHIT, not Jade | Port as a WTHIT provider in the port (O9, step 17; memory `wthit-plugin-patchermod`) |
+| Jade vs WTHIT | Jade grill tooltip | Pack runs WTHIT, not Jade | Port as a WTHIT provider in the port (O9, step 17; memory `wthit-plugin-creative-common`) |
 | CarryOn tag | `carryon:block_blacklist` | CarryOn not in the pack | Drop |
 | Cans | handhelds never canned | - | None |
 
@@ -225,11 +251,11 @@ Source: [food.md](food.md) 3.12 (built 2026-10-23, live since 1.1.03). It is sep
 
 | Part | How it works | Where |
 |---|---|---|
-| Storage | NBT on the food stack, `Seasonings:["creativeengineering:garlic", ...]`, kept sorted so application order does not split stacks | patcherMod `food/Seasonings` |
+| Storage | NBT on the food stack, `Seasonings:["creativeengineering:garlic", ...]`, kept sorted so application order does not split stacks | Creative Common `food/Seasonings` |
 | Definition | Each seasoning is written once: id, display name, grid item, **bonus** (`nutrition` hunger points, `saturation` points capped at the food's, `heal` health points, timed `effects`), `combines` (keys it may share a food with; one side listing the other is enough; unlisted pairs do not combine), `families`, `add`, `remove`, optional `needs` (member mod) | `creativeengineering/seasonings.js` (`global.seasoning`, startup, both sides) |
 | Craft | Special shapeless recipe type `creativeengineering:seasoning`: one food + one of each seasoning item gives the same food with those seasonings added, all other NBT kept. Refused if the food already has the seasoning, a pair does not combine, or the food is outside the seasoning's tag. Emitted by `NCH.season`; one craft per seasoning and per combining pair | `seasoning.js` (server), `SeasoningRecipe` |
 | Which foods | Item tag `#<ns>:seasonable/<path>` per seasoning, built from `families` (every member of each food family and subfamily), then `add`, then `remove`. A seasoning with no foods gets no craft. This is why skewers must join the skewer family before they can be seasoned by the pack system | `seasoning_tags.js`, `food_families.json` |
-| Eating | `Seasonings.onEaten` (`LivingEntityUseItemEvent.Finish`, server, players) applies each bonus after the food's own | patcherMod |
+| Eating | `Seasonings.onEaten` (`LivingEntityUseItemEvent.Finish`, server, players) applies each bonus after the food's own | Creative Common |
 | Display | Tooltip line per seasoning ("Garlic: Speed (0:10)"), AppleSkin hunger and saturation, Seasoned icon overlay, one JEI Seasoning page per craft | `SeasoningTooltip`, `AppleSkinSeasonings`, `SeasoningJEI` |
 
 Differences from BBQ's mechanic, which the fold has to close:
@@ -262,7 +288,7 @@ Differences from BBQ's mechanic, which the fold has to close:
 The port replaces the permanent `has_campfire` flag with a vanilla campfire's rules, so the grill with a campfire behaves
 as the pack's campfires do:
 
-| Rule | Behaviour |
+| Rule | Behavior |
 |---|---|
 | State | `lit` and `waterlogged` as a vanilla campfire; heat and light only while lit (light 15) |
 | Placed / merged | Unlit when placed, as the pack's campfires (Unlit Campfire default, kept); lit by flint and steel, fire charge or a fire arrow |
@@ -397,8 +423,8 @@ warped. Built 2026-11-04 (Creative Delight jar, not installed yet).
   Trays stack on any tray (was the same block only). JEI lists every basin as a skewering catalyst.
 - **Textures.** Basin: the vanilla stripped log (`stripped_<wood>_log`, `_stem` for the nether woods) on the
   unchanged `custom/basin` model. Tray: `textures/block/<wood>_tray.png`, Farmer's Delight's `crate_bottom` with its
-  4 wood tones mapped to the planks' 7-colour ramp (by brightness, positions 0, 2, 4, 6) and the frame the darkest plank
-  colour darkened by the crate's frame/wood ratio. The oak tray uses `oak_tray.png` too (the shared `custom/tray` and
+  4 wood tones mapped to the planks' 7-color ramp (by brightness, positions 0, 2, 4, 6) and the frame the darkest plank
+  color darkened by the crate's frame/wood ratio. The oak tray uses `oak_tray.png` too (the shared `custom/tray` and
   `custom/tray_support` models point at it), so no tray reads Farmer's Delight's crate any more. Generator:
   one-off palette swap, not in `tools/` (rerun from this description if the crate or a plank changes).
 - **Recipes.** Stonecutter, that wood's logs -> 2 basins / 4 trays (`#minecraft:<wood>_logs`, `_stems` for the nether
@@ -452,8 +478,8 @@ does).
 
 ### 4.0 Build record (2026-11-01)
 
-Built in one session, steps 0-19. Not installed (the game may be running): the Creative Delight jar and the patcherMod
-jar go to `mods/` together. Offline checks done: member, bundle and patcherMod compile; the bundle nests
+Built in one session, steps 0-19. Not installed (the game may be running): the Creative Delight jar and the Creative Common
+jar go to `mods/` together. Offline checks done: member, bundle and Creative Common compile; the bundle nests
 `backportedBarbeques-1.3.0-ce-19.2-01.jar` and carries the scripts; `recipes.js` run headless through the real NCH gives
 the 26 recipes with the inputs and times of 3.1; the item, block and food dicts load (food grammar check passes). The
 javac logic harness of 7 was not written: the grill tick needs a Level and recipe manager, so it is covered by SQ-BBQ-05
@@ -464,7 +490,7 @@ to -08 instead.
 | 0 Port | yes | `development/creativeDelight/members/barbeques` (project `backportedBarbeques`, mod id `barbequesdelight`, package `com.SaintAlfonzo.creativedelight.barbeques`), nested last in `bundle_members`. Not `development/backportedBarbeques` as planned: CD members live under `members/`. LGPL notice `NOTICE-upstream-LGPL.txt`. B1 fixed. Stack NBT: seasoning `BBQSeasoning` (string), combo contents `Skewers` (list), grill `Entries` |
 | 1 Ids | yes | `item_dict.js` (36 items + `t_raw_skewers`, `t_grilled_skewers`, `t_raw_cod`, `t_raw_bacon`; the blocks are `bbq_grill`, `bbq_basin`, `bbq_tray` because `i.basin` is Create's), `block_dict.js` (3 blocks), `food_dict.js` (34 keys) |
 | 2 Tags | yes | `kubejs/data/creativedelight/kubejs/barbequesdelight/tags.js`; skewer tags also in the port's data; mineable tags in the port's data; CarryOn tag dropped |
-| 3, 7 Recipes | yes | All 26 through `global.NCH` (`recipes.js`): new emitters `bbqSkewering`, `bbqGrilling`, `bbqCombine` in patcherMod's `neoCraftHelper.js`. The port ships **no** recipe data (step 3's "23 stay as data" dropped in favour of step 7) |
+| 3, 7 Recipes | yes | All 26 through `global.NCH` (`recipes.js`): new emitters `bbqSkewering`, `bbqGrilling`, `bbqCombine` in Creative Common's `neoCraftHelper.js`. The port ships **no** recipe data (step 3's "23 stay as data" dropped in favor of step 7) |
 | 8 Effects | none needed | |
 | 9 Food types | yes | `food_types.json`: 10 cooked skewers, wrap, sandwich `handheld` (where the pack skewers are; no skewer type yet), bibimbap `meal`, burnt skewer `hazard`; raw skewers are not food. SoL complexity: nothing to add (the tuning system of food.md 3.5 is not built, defaults apply) |
 | 10 Families | yes | `tools/food_families.py`: cooked skewers in `NO_FAMILY` (closest: skewer, waits for `dishes/meals #46`), bibimbap override `meal/rice`; wrap and sandwich by name (`sandwich/wrap`, `sandwich/roll`), burnt by type (`hazard`). `food_families.json` regenerates after `/dumpall` |
@@ -535,7 +561,7 @@ server `kubejs/data/creativedelight/kubejs/barbequesdelight/` (memory `creative-
 16. **Names and lang** ([names.md](names.md)): D5 (Lamb -> Mutton in lang only; Ingredients Basin kept); "Barbeque"
     spelling kept as the mod's own; `en_ud`, `uk_ua`, `zh_cn` carried.
 17. **Mob and block audit:** BlockRunner tier for grill (metal) and basin/tray (wood); mineable tags as upstream; Item
-    Physic fire behaviour for skewers; **WTHIT provider for grill progress, porting the Jade tooltip (O9, `ui/wthit #13`)**: `waila_plugins.json` entry, server half writes each slot's progress and flip state into the data tag, client half draws the countdown and Ready to Flip at half time (pattern: the hive plugin, memory `wthit-plugin-patchermod`).
+    Physic fire behavior for skewers; **WTHIT provider for grill progress, porting the Jade tooltip (O9, `ui/wthit #13`)**: `waila_plugins.json` entry, server half writes each slot's progress and flip state into the data tag, client half draws the countdown and Ready to Flip at half time (pattern: the hive plugin, memory `wthit-plugin-creative-common`).
 18. **Tooltips and JEI** ([tooltips.md](tooltips.md), [jei_coverage.md](jei_coverage.md)): keep BBQ's Skewering and
     Grilling JEI categories; seasoning tooltip line as upstream (O4), pack style at the fold; FD effect-tooltip gate kept.
 19. **Placeables and trades:** none now. BBQ has no placeables and none are added (O8); `food/placeable #5` reviews
@@ -681,11 +707,13 @@ plan from a basin recipe to a craft by hand.
 | Seafood Skewer (Oceanic) | shrimp, raw calamari, sea pickle | fried shrimp, cooked calamari, sea pickle (upstream) | 240 (cod) |
 | Turnip Mutton Skewer (Veggies) | raw mutton, turnip | cooked mutton, turnip; assembly kept | 320 (lamb) |
 | Crispy Skewer (Ender's) | mite crust, 2 chorus fruit | mite crust, chorus fruit, popped chorus fruit; assembly kept | 280 (chicken) |
-| Cave Skewer (Hostile) | glow berries, spider eye, rotten flesh | none (all raw already) | 280 (chicken) |
+| Cave Skewer (Hostile) | glow berries, Miner's spider leg, rotten flesh (spider eye without Miner's; `dishes/meals #58`, owner 2026-11-17: both skewers kept) | glow berries, baked spider leg, rotten flesh (none without Miner's) | 280 (chicken) |
 
-- **Shulker mollusk merge undone** (owner, End Skewer uses the mollusk only): the 11-02 merge (`dishes/ingredients #32`,
+- **Shulker mollusk merge undone** (owner, End Skewer uses the mollusk only): the 2026-11-02 merge (`dishes/ingredients #32`,
   [item_merges.md](item_merges.md) 2.14) is emptied for the mollusk and filet; Ender's knife drop and mollusk-to-filet cut are
   upstream's again; the stuffed shulker (pot and heatless) takes End's shulker meat, so every other recipe keeps End's meat.
+- **Combos dropped (owner, 2026-11-22, `skewers #1`):** Kebab Wrap, Kebab Sandwich and Bibimbap have no recipes and are
+  hidden (`removed_items.js`); they stay registered so saves keep them. The C8 text below is history.
 - **Combos** (C8): Kebab Wrap (shaped on a tortilla + assembly), Kebab Sandwich (shaped on whole bread + assembly; the long-roll
   sandwich family's bread, no separate bread-roll tag exists) and Bibimbap (heatless rice meal) from cooked BBQ skewers. No
   combine recipe, nothing stored, no skewer effects; `BBQSandwichItem` keeps only its own seasoning. Static values: Wrap
@@ -698,6 +726,29 @@ plan from a basin recipe to a craft by hand.
   Improvised Skewer (CD `creativedelight/names.js`; Display Delight plated names follow).
 - **Family and cans** (C5, C6): every cooked skewer is `skewer` (name rule also matches "barbecue stick" until the renames reach
   the dump); raw skewers are not foods, so no family; no skewer can row or type loop.
+
+### 4.8 Raw skewer sequenced assembly (2026-11-17, `dishes/meals #57`)
+
+Built 2026-11-17 into the CD jar; not run in game. `F.skewer` adds a Create sequenced assembly for every raw skewer, on the
+line's stick (the blaze rod for the Nether Skewer), one loop, result 1 raw skewer, id
+`creativedelight:createsequencedassembly/<raw path>_sequenced_assembly`. 18 recipes, 18 incomplete items in CD
+`cd_transition_items.js` (keyed by the raw item's id path; the ten BBQ lines use their raw sprite, the eight pack raws the
+raw cod skewer sprite as their models do).
+
+- **Barbeque's Delight lines:** the basin's inputs as deploy steps, main and side alternating, same counts (beef: beef,
+  cabbage, beef, cabbage; lamb, mushroom and pork: 4 of the one input). Same cost as the basin.
+- **Pack skewers:** the raw craft's inputs in order; Turnip Mutton deploys turnip then raw mutton and Crispy chorus fruit,
+  chorus fruit, mite crust, mirroring their cooked assemblies.
+- Option `rawSteps` on the helper overrides the steps (`false` for none). The cooked assemblies of the Barbecue, Turnip
+  Mutton and Crispy Skewers are unchanged; the ten BBQ lines still have no cooked assembly (family recipes later).
+
+### 4.9 Kebab Sandwich kept, Bibimbap dropped (2026-11-21, `dishes/meals #48`, plan_wood_bucket_batch_1121.md R18)
+
+- Kebab Sandwich: already met the sandwich rule since 4.7 (shaped `[' C ', 'KOK', ' B ']` on whole bread,
+  `_manual_only`, plus one Create sequenced assembly on bread). No change.
+- Bibimbap: dropped from the pack (owner, 2026-11-21). `i.bibimbap` is in Creative Common's `removed_items.js` (hidden,
+  its recipes removed) and its heatless grid recipe is gone from `recipes.js`. The item stays registered by the member,
+  so ones already in saves are kept.
 
 ### 4.6 Owner fixes (2026-11-03, after the 1.2.00 play)
 
@@ -767,51 +818,52 @@ OPEN, batch faults: SQ-BBQ-02 (skewering 10 and grilling 10 present; the combine
 the row's id pattern is stale), SQ-BBQ-06 and -07 (the bot's click lands outside the grill slot, nothing reached the
 grill). SQ-BBQ-08 not run (bots cannot craft).
 
-| ID | Test | Pass |
-|---|---|---|
-| BBQ-01 | Craft grill; stonecut a log into 2 basins and 4 trays | items appear |
-| BBQ-02 | Basin: beef x2 in a slot, stick in main hand, cabbage x2 in off hand, click | Raw Beef Skewer; 2 beef, 2 cabbage, 1 stick used |
-| BBQ-03 | Basin: mutton x4, off hand empty | Raw Lamb (Mutton) Skewer |
-| BBQ-04 | Grill over a lit FD stove; place raw skewer; WTHIT shows countdown (see BBQ-17) | "Ready to Flip" at half time |
-| BBQ-05 | Sneak-flip, wait | cooked skewer at full time |
-| BBQ-06 | Leave a skewer to 2x time | Burnt Skewer; no further block updates (B1, F3 debug / network) |
-| BBQ-07 | Place grill on a campfire, light it, break it | unlit when placed; lit gives light 15 and heat; drops grill + campfire |
-| BBQ-18 | Lit grill-campfire: water, splash water potion, shovel, rain (on stone, then on a coal block) | extinguished by the first three; out in rain on stone, stays lit on a coal block; relit by flint and steel |
-| BBQ-19 | Tray: place, fill 3 slots, stack trays, break the support | storage works, unsupported tray breaks (for the evaluation row) |
-| BBQ-08 | Grill with no heat after half cooking | progress falls back |
-| BBQ-09 | (retired 2026-11-03 by the fold, see BBQ-22, BBQ-28) | - |
-| BBQ-10 | Eat chili, buffalo, cumin, pepper seasoned skewers | 2 fire damage; 2 fire damage + amplifier +1; heal 2; fast eat |
-| BBQ-11 | Barbeque sauce on beef skewer | Strength 3:00 |
-| BBQ-12 | Eat a cooked skewer | stick returned |
-| BBQ-13 | Kebab wrap (on bread), sandwich, bibimbap by the upstream combine recipes | contents tooltip; skewer effects applied on eating; sticks returned from crafting |
-| BBQ-14 | JEI: Skewering and Grilling categories | pages present with times "each side"; no family mirror recipes |
-| BBQ-15 | (replaced 2026-11-03 by BBQ-27: trades restored) | - |
-| BBQ-16 | Compost a raw skewer, a cooked skewer, the sandwich, bibimbap; seasoning and tray | 25%, 50%, 75%, 100% chance; seasoning and tray not accepted; JEI/`/dumpcompost` lists 24 rows |
-| BBQ-20 | Sauce on a raw skewer by craft; powder on a raw skewer | sauce refused, powder accepted (O28, by seasonable tag since 4.5) |
-| BBQ-21 | Season a raw skewer with a powder, grill it | the cooked skewer keeps the seasoning and name prefix |
-| BBQ-17 | WTHIT on the grill with a skewer on each slot | countdown per slot, Ready to Flip at half time; no Jade needed |
-| BBQ-22 | Craft a cooked beef skewer with chili powder, then with honey mustard sauce; try a sauce on a raw skewer | one powder consumed, "Chili Flavored Beef Skewer", tooltip "Chili: edible when full, 1 heart of burn damage"; sauce craft on raw refused (4.5) |
-| BBQ-23 | Chili skewer + pepper craft; set `[food] maxSeasonings = 1` and retry | refused (no pair defined); with onion + garlic popcorn at cap 1 the pair craft is refused |
-| BBQ-24 | Grill a raw skewer seasoned with cumin | cooked skewer has Cumin and Grilled lines, AppleSkin +2 saturation; eating heals 1 heart |
-| BBQ-25 | Smelt, smoke and campfire-cook a raw beef skewer; craft one from 3 cooked beef, 2 cabbage, stick | Beef Skewer without a Grilled line; does not stack with a grilled one |
-| BBQ-26 | Kebab wrap from a grilled skewer | wrap's stored skewer has no Grilled line; a crafted (not grilled) skewer is accepted too |
-| BBQ-27 | Butcher level 1 offers | BBQ seasonings at 12 emeralds, 64 powders or 16 sauces, 4 uses |
-| BBQ-28 | Right-click a skewer on the grill or a cutting board with a seasoning | nothing happens (use retired); seasonings stack to 64 |
-| BBQ-29 | Eat pepper, buffalo, barbeque sauce beef skewers | eaten fast; Strength II 0:45 and 1 heart burn; Strength 3:00 |
-| BBQ-30 | Basin: 2 sweet potatoes, stick in main hand, 2 bacon in off hand; then 2 FD minced beef + 2 cabbage leaves | Raw Potato Skewer; Raw Beef Skewer |
-| BBQ-31 | Sneak + right click a filled basin well holding a stick (and an off-hand item); then with empty hands | one item into the inventory, hands unchanged; empty-handed: one item into the hand |
-| BBQ-32 | JEI Skewering page | off-hand shield icon left of the lower input slot; slots line up with their frames |
-| BBQ-33 | JEI Grilling page result; Kebab Sandwich with two different cooked skewers | result tooltip has the Grilled line; sandwich crafts |
-| BBQ-34 | Hover each of the six seasoning items, then a skewer seasoned with each | the item's line reads exactly as the food's seasoning line (name, colours, numbers) |
-| BBQ-35 | Each of the eight pack skewers: craft the raw one, then grill, smelt, smoke and campfire-cook it | the cooked pack skewer each time; Nether and Cave have no heatless craft, the other six do; End Skewer craft gives 1 |
-| BBQ-36 | Raw pack skewer + a powder, then + a sauce; grill the powdered one | powder accepted, sauce refused; the cooked skewer keeps the powder line |
-| BBQ-37 | Family dump and can list | every cooked skewer (10 BBQ + 8 pack) in `skewer`; no skewer can |
-| BBQ-38 | Craft Kebab Wrap, Kebab Sandwich, Bibimbap from seasoned skewers; eat each (AppleSkin) | normal JEI pages; no skewer names or effects on the result; 10 / 0.6, 16 / 0.6, 16 / 0.8 |
-| BBQ-39 | Recipe dump before and after: the ten BBQ lines | same ids (`creativedelight:` skewering, grilling, smelting, smoking, campfire, `_from_cooked_manual_only`) |
-| BBQ-40 | Kill a shulker with a knife; cut a Shulker Mollusk; JEI uses of the mollusk | mollusk drops (and End's meat); 2 filets; End Skewer and its heatless craft, stuffed shulker on End's meat |
+- [ ] **BBQ-01:** Craft grill; stonecut a log into 2 basins and 4 trays -> items appear
+- [ ] **BBQ-02:** Basin: beef x2 in a slot, stick in main hand, cabbage x2 in off hand, click -> Raw Beef Skewer; 2 beef, 2 cabbage, 1 stick used
+- [ ] **BBQ-03:** Basin: mutton x4, off hand empty -> Raw Lamb (Mutton) Skewer
+- [ ] **BBQ-04:** Grill over a lit FD stove; place raw skewer; WTHIT shows countdown (see BBQ-17) -> "Ready to Flip" at half time
+- [ ] **BBQ-05:** Sneak-flip, wait -> cooked skewer at full time
+- [ ] **BBQ-06:** Leave a skewer to 2x time -> Burnt Skewer; no further block updates (B1, F3 debug / network)
+- [ ] **BBQ-07:** Place grill on a campfire, light it, break it -> unlit when placed; lit gives light 15 and heat; drops grill + campfire
+- [ ] **BBQ-18:** Lit grill-campfire: water, splash water potion, shovel, rain (on stone, then on a coal block) -> extinguished by the first three; out in rain on stone, stays lit on a coal block; relit by flint and steel
+- [ ] **BBQ-19:** Tray: place, fill 3 slots, stack trays, break the support -> storage works, unsupported tray breaks (for the evaluation row)
+- [ ] **BBQ-08:** Grill with no heat after half cooking -> progress falls back
+- [ ] **BBQ-09:** (retired 2026-11-03 by the fold, see BBQ-22, BBQ-28) -> -
+- [ ] **BBQ-10:** Eat chili, buffalo, cumin, pepper seasoned skewers -> 2 fire damage; 2 fire damage + amplifier +1; heal 2; fast eat
+- [ ] **BBQ-11:** Barbeque sauce on beef skewer -> Strength 3:00
+- [ ] **BBQ-12:** Eat a cooked skewer -> stick returned
+- [ ] **BBQ-13:** Kebab wrap (on bread), sandwich, bibimbap by the upstream combine recipes -> contents tooltip; skewer effects applied on eating; sticks returned from crafting
+- [ ] **BBQ-14:** JEI: Skewering and Grilling categories -> pages present with times "each side"; no family mirror recipes
+- [ ] **BBQ-15:** (replaced 2026-11-03 by BBQ-27: trades restored) -> -
+- [ ] **BBQ-16:** Compost a raw skewer, a cooked skewer, the sandwich, bibimbap; seasoning and tray -> 25%, 50%, 75%, 100% chance; seasoning and tray not accepted; JEI/`/dumpcompost` lists 24 rows
+- [ ] **BBQ-20:** Sauce on a raw skewer by craft; powder on a raw skewer -> sauce refused, powder accepted (O28, by seasonable tag since 4.5)
+- [ ] **BBQ-21:** Season a raw skewer with a powder, grill it -> the cooked skewer keeps the seasoning and name prefix
+- [ ] **BBQ-17:** WTHIT on the grill with a skewer on each slot -> countdown per slot, Ready to Flip at half time; no Jade needed
+- [ ] **BBQ-22:** Craft a cooked beef skewer with chili powder, then with honey mustard sauce; try a sauce on a raw skewer -> one powder consumed, "Chili Flavored Beef Skewer", tooltip "Chili: edible when full, 1 heart of burn damage"; sauce craft on raw refused (4.5)
+- [ ] **BBQ-23:** Chili skewer + pepper craft; set `[food] maxSeasonings = 1` and retry -> refused (no pair defined); with onion + garlic popcorn at cap 1 the pair craft is refused
+- [ ] **BBQ-24:** Grill a raw skewer seasoned with cumin -> cooked skewer has Cumin and Grilled lines, AppleSkin +2 saturation; eating heals 1 heart
+- [ ] **BBQ-25:** Smelt, smoke and campfire-cook a raw beef skewer; craft one from 3 cooked beef, 2 cabbage, stick -> Beef Skewer without a Grilled line; does not stack with a grilled one
+- [ ] **BBQ-26:** Kebab wrap from a grilled skewer -> wrap's stored skewer has no Grilled line; a crafted (not grilled) skewer is accepted too
+- [ ] **BBQ-27:** Butcher level 1 offers -> BBQ seasonings at 12 emeralds, 64 powders or 16 sauces, 4 uses
+- [ ] **BBQ-28:** Right-click a skewer on the grill or a cutting board with a seasoning -> nothing happens (use retired); seasonings stack to 64
+- [ ] **BBQ-29:** Eat pepper, buffalo, barbeque sauce beef skewers -> eaten fast; Strength II 0:45 and 1 heart burn; Strength 3:00
+- [ ] **BBQ-30:** Basin: 2 sweet potatoes, stick in main hand, 2 bacon in off hand; then 2 FD minced beef + 2 cabbage leaves -> Raw Potato Skewer; Raw Beef Skewer
+- [ ] **BBQ-31:** Sneak + right click a filled basin well holding a stick (and an off-hand item); then with empty hands -> one item into the inventory, hands unchanged; empty-handed: one item into the hand
+- [ ] **BBQ-32:** JEI Skewering page -> off-hand shield icon left of the lower input slot; slots line up with their frames
+- [ ] **BBQ-33:** JEI Grilling page result; Kebab Sandwich with two different cooked skewers -> result tooltip has the Grilled line; sandwich crafts
+- [ ] **BBQ-34:** Hover each of the six seasoning items, then a skewer seasoned with each -> the item's line reads exactly as the food's seasoning line (name, colors, numbers)
+- [ ] **BBQ-35:** Each of the eight pack skewers: craft the raw one, then grill, smelt, smoke and campfire-cook it -> the cooked pack skewer each time; Nether and Cave have no heatless craft, the other six do; End Skewer craft gives 1
+- [ ] **BBQ-36:** Raw pack skewer + a powder, then + a sauce; grill the powdered one -> powder accepted, sauce refused; the cooked skewer keeps the powder line
+- [ ] **BBQ-37:** Family dump and can list -> every cooked skewer (10 BBQ + 8 pack) in `skewer`; no skewer can
+- [ ] **BBQ-38:** Craft Kebab Wrap, Kebab Sandwich, Bibimbap from seasoned skewers; eat each (AppleSkin) -> normal JEI pages; no skewer names or effects on the result; 10 / 0.6, 16 / 0.6, 16 / 0.8
+- [ ] **BBQ-39:** Recipe dump before and after: the ten BBQ lines -> same ids (`creativedelight:` skewering, grilling, smelting, smoking, campfire, `_from_cooked_manual_only`)
+- [ ] **BBQ-40:** Kill a shulker with a knife; cut a Shulker Mollusk; JEI uses of the mollusk -> mollusk drops (and End's meat); 2 filets; End Skewer and its heatless craft, stuffed shulker on End's meat
+- [ ] **BBQ-41:** JEI uses of a stick and a blaze rod, Create sequenced assembly tab -> one assembly per raw skewer (18), each ending in the raw skewer; beef shows beef, cabbage, beef, cabbage; the incomplete item shows the raw skewer sprite
 
 ## 9. History
 
+- 2026-11-21 (`dishes/meals #48`, 4.9): Bibimbap dropped from the pack (removed items); Kebab Sandwich unchanged.
+- 2026-11-17 (`dishes/meals #57`, 4.8): sequenced assembly for all 18 raw skewers; BBQ-41, SQ-BBQ-09.
 - 2026-11-04 (plan_meals_rolls_bbq.md C, 4.7): `F.skewer` for all 18 skewer lines, eight raw pack skewers, shulker mollusk merge undone, plain combos with static values, seasoning item tooltip, Skewer renames; BBQ-34..40.
 - 2026-10-30: investigation written (jar decompiled to `DecompiledMods/barbequesdelight-1.3.0/`), nothing built.
 - 2026-10-31: owner decisions O1-O9 recorded (0.1): all skewers and the three combos added without the family fold,
@@ -827,10 +879,19 @@ grill). SQ-BBQ-08 not run (bots cannot craft).
   compost, food types, family overrides, BlockRunner tiers, WTHIT and JEI. Scratch rows SQ-BBQ-01 to -08 queued. Not
   installed.
 - 2026-11-02: owner decisions O31-O38 recorded (0.1): 64 / 16 seasoning conversion, raw meat follows raw chicken with no nasty type, raw skewers smeltable or smokable, new naming rule, skewers as ingredients carry no `grilled`, 4.3 and section 5 answered. Nothing built.
-- 2026-11-02 (deep scan): member in `mods/` since the CD jar of 11-02 14:01; scratch r1102b: SQ-BBQ-01, -03 to -05 PASS, -02, -06, -07 OPEN (batch faults), -08 not run.
+- 2026-11-02 (deep scan): member in `mods/` since the CD jar of 2026-11-02 14:01; scratch r1102b: SQ-BBQ-01, -03 to -05 PASS, -02, -06, -07 OPEN (batch faults), -08 not run.
 - 2026-11-03: fold built (4.5): BBQ seasonings in the pack framework (new kinds, cap config, crafts, click use retired), `grilled`, butcher trades restored, furnace / smoker / campfire routes, shaped cooked-ingredient craft, O34 names, skewer family membership. Compiled; installed in the CD jar 2026-11-03 00:08, not booted. Tests BBQ-22 to BBQ-29, scratch SQ-BBQF-01 to -07.
 - 2026-11-04: skewer input tags (3.10) with sweet potato in `potato`; fixed `Item.of(tag, n)` collapsing every skewering
   input and the sandwich / bibimbap skewer to one item; basin sneak grab with items in hand; JEI off-hand icon and
   grilled result. Built and installed in the CD jar 2026-11-04. Tests BBQ-30 to BBQ-33, scratch SQ-BBQS-01 to -03.
 - 2026-11-14: basin stick fix (plan_bugfix_1114 4.6, TODO `dishes/meals #67`): a skewering tool (the stick) is never stored in a basin slot; without a matching recipe the click passes and the stick stays in the hand. Built and installed; rerun SQ-BBQW-02s.
 - 2026-11-15 (fix-2, r1115): the no-recipe stick click returns CONSUME, not PASS. PASS let the item's own use run, and Supplementaries placed the stick as a block on the basin (SQ-BBQW-02s FAIL); the stick now stays in the hand. CD built 03:19, not installed; rerun SQ-BBQW-02t.
+- 2026-11-17 (plan_rules_fixes.md V-05): `PackSeasonings` compiles against Creative Delight (`compileOnly
+  project(':creativeDelight')`) and calls `food.Seasonings` and `food.SeasoningTooltip` directly; the reflection and
+  the no-Delight fallback are gone. Queue SQ-RFX-15.
+
+Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
+
+- 2026-11-04: End Skewer (End's Delight end_barbecue_stick, owner 2026-11-04): 1 skewer, not 3; Ender's Delight's Shulker Mollusk only (no End's shulker meat, no shulker tag), no endermite meat (kubejs/data/creativedelight/kubejs/barbequesdelight/skewers.js)
+- 2026-11-04: Combos (plan_meals_rolls_bbq.md C8, 2026-11-04): ordinary shaped / meal recipes from cooked skewers, no stored skewers and no carried skewer effects; static values, 0.8 x the inputs (average cooked skewer 7.6 / 11.2 points) capped at 16 hunger (development/creativeDelight/members/barbeques/src/main/java/com/SaintAlfonzo/creativedelight/barbeques/registry/BBQItems.java)
+- 2026-11-04: Since plan_meals_rolls_bbq.md C8 (2026-11-04) they are plain foods made by shaped and meal recipes: their own values and effects, their own seasoning, nothing from the skewers (development/creativeDelight/members/barbeques/src/main/java/com/SaintAlfonzo/creativedelight/barbeques/item/BBQSandwichItem.java)

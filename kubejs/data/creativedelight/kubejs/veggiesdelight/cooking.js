@@ -1,16 +1,16 @@
 // requires: creativedelight
 // requires: veggiesdelight
-// Veggies Delight grid-meal moves and heatless routes: Creative Delight QoL-5 (creative_delight.md 8; moved from the pack's
-// server_scripts/cooking/cooking.js 2026-10-25, rows unchanged). Recipe ids are creativedelight:<type>/<suffix>
-// (global.CD.recipes). Switch [qol] manualOnlyRoutes: off skips this file, so the mod's own recipes stay. Rules and
-// helper recipes (bone broth, cooked forms) stay in the pack. Writeup: feature_writeup/veggies_delight.md 4.7.
+// Veggies Delight grid-meal moves and heatless routes: Creative Delight QoL-5 (creative_delight.md 8). Recipe ids are
+// creativedelight:<type>/<suffix> (global.CD.recipes). Switch [qol] manualOnlyRoutes: off skips this file, so the mod's
+// own recipes stay. Rules and helper recipes (bone broth, cooked forms) stay in the pack. Writeup:
+// feature_writeup/veggies_delight.md 4.7.
 ServerEvents.recipes(e => {
 	if (!global.CD || !global.CD.on('veggiesdelight') || !global.CD.qol('manualOnlyRoutes')) return
 
 	var i = global.item
 	// Food items by their food dict key (creative_delight.md 13; Veggies pilot, framework #4): fd is global.food
 	var fd = global.food
-	var R = global.NCH
+	var R = global.NCH.forPack('creativedelight')
 
 	global.CD.recipes(() => {
 
@@ -38,7 +38,7 @@ ServerEvents.recipes(e => {
 		R.shapeless(fd.salad_broccoli, [fd.veggie_broccoli, i.tomato, i.onion, i.bowl], e, 'broccoli_salad_manual_only')
 		// The one Caesar Salad (TODO merges/dishes #6; Oceanic's merged into it): lettuce (cabbage), tomato, cheese, bread
 		R.shapeless(fd.salad_cesar, [i.cabbage, i.tomato, i.any_cheese, i.t_bread, i.bowl], e, 'cesar_salad_manual_only')
-		R.shapeless(fd.salad_coleslaw, [fd.veggie_zucchini, i.potato, i.carrot, i.cabbage, i.bowl], e, 'coleslaw_manual_only')
+		R.shapeless(fd.salad_coleslaw, [fd.veggie_zucchini, i.any_potato, i.carrot, i.cabbage, i.bowl], e, 'coleslaw_manual_only')
 		R.shapeless(fd.salad_turnip, [i.salad_ingredients, fd.veggie_turnip, i.bowl], e, 'turnip_salad_manual_only')
 		R.shapeless(fd.dish_steak_and_broccoli, [i.cooked_beef, fd.veggie_broccoli, fd.grain_cooked_rice], e, 'steak_and_broccoli_cooked_manual_only')
 		R.shapeless(fd.dish_garlic_rice_with_cauliflower, [fd.veggie_cooked_garlic_clove, Item.of(fd.veggie_cooked_cauliflower_floret, 2), fd.grain_cooked_rice], e,
@@ -48,8 +48,9 @@ ServerEvents.recipes(e => {
 		R.shapeless(fd.dish_stuffed_zucchini_boat, [fd.veggie_cooked_zucchini, VD_COOKED_MEAT, [i.milk, i.any_cheese]], e, 'stuffed_zucchini_boat_cooked_manual_only')
 		R.shapeless(fd.sandwich_square_zucchini, [i.t_bread, fd.veggie_zucchini, i.salad_ingredients, i.tomato], e, 'zucchini_sandwich_cooked_manual_only')
 		// Turnip mutton skewer and vegetarian burger: skewer and burger family rules (recipes.js, creativedelight/members #30)
-		// Heatless routes for its pot meals
-		R.shapeless(fd.soup_broccoli, [fd.soup_bone_broth, Item.of(fd.veggie_broccoli, 3), i.milk], e, 'broccoli_soup_cooked_manual_only')
+		// Heatless routes for its pot meals. Broccoli soup and pasta with broccoli take cheese, not milk (TODO dishes/meals #45,
+		// plan_food_batch_1119.md A1): their milk pot recipes go (creativedelight/cheese_for_milk.js), the mod's Vintage compat cheese ones stay.
+		R.shapeless(fd.soup_broccoli, [fd.soup_bone_broth, Item.of(fd.veggie_broccoli, 3), i.any_cheese], e, 'broccoli_soup_cooked_manual_only')
 		R.shapeless(fd.soup_cauliflower, [fd.soup_bone_broth, Item.of(fd.veggie_cooked_cauliflower_floret, 5), i.milk], e, 'cauliflower_soup_cooked_manual_only')
 		R.shapeless(fd.soup_garlic_chicken_stew, [fd.soup_bone_broth, Item.of(fd.veggie_cooked_garlic_clove, 2), i.cooked_chicken, i.cooked_chicken, i.milk], e,
 			'garlic_chicken_stew_cooked_manual_only')
@@ -60,7 +61,7 @@ ServerEvents.recipes(e => {
 		// Mashed family (TODO merges/dishes #2): 3 baked sweet potatoes + milk + bowl (pot route: recipes.js)
 		R.shapeless(fd.dish_mashed_potatoes_veggiesdelight, [Item.of(fd.veggie_cooked_sweet_potato, 3), i.milk, i.bowl], e,
 			'mashed_sweet_potatoes_cooked_manual_only')
-		R.shapeless(fd.dish_pasta_with_broccoli, [i.pasta, Item.of(fd.veggie_broccoli, 2), i.milk, i.bowl], e, 'pasta_with_broccoli_cooked_manual_only')
+		R.shapeless(fd.dish_pasta_with_broccoli, [i.pasta, Item.of(fd.veggie_broccoli, 2), i.any_cheese, i.bowl], e, 'pasta_with_broccoli_cooked_manual_only')
 		R.shapeless(fd.dish_rice_and_vegetables, [fd.grain_cooked_rice, i.carrot, i.onion, fd.veggie_cooked_zucchini, i.t_soup_veggie_cooked, i.t_soup_veggie_cooked], e,
 			'rice_and_vegetables_cooked_manual_only')
 		R.shapeless(fd.dish_roasted_vegetables, [fd.veggie_cooked_potato, i.carrot, i.onion, fd.sauce_tomato, i.t_soup_veggie_cooked, i.t_soup_veggie_cooked,

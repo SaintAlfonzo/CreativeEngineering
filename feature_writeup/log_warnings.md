@@ -1,8 +1,8 @@
 # Log warnings and errors: what shows up every launch
 
-A catalogue of the warnings and errors that appear in every client startup, from any mod: what each message is,
+A catalog of the warnings and errors that appear in every client startup, from any mod: what each message is,
 which mods produce it, whether it matters, and how to acknowledge it. Written 2026-10-24 from a real client startup
-(`logs/latest.log`, 18071 lines, about 5700 WARN/ERROR lines; the two earlier 24 Oct launches match within a handful of lines).
+(`logs/latest.log`, 18071 lines, about 5700 WARN/ERROR lines; the two earlier 2026-10-24 launches match within a handful of lines).
 Section 10 adds a dedicated server startup on 1.2.00 (2026-11-03), split into pack-side and mod-side.
 
 Three files work together:
@@ -20,10 +20,18 @@ jumps, is worth a look. Crashes, `Error occurred while handling event` and `Exce
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=3ad3eb22198c -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Planned 1), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `textures/art #8` | Planned | C | Startup log missing-texture cases: play audit |
+<!-- generated:status_index end open_work -->
+
 | # | Message (shortened) | Lines | Cat. key | Biggest sources | Verdict |
 |---|---|---|---|---|---|
 | 1 | `Exception loading blockstate definition: '<mod>:blockstates/<block>.json' missing model for variant: ...` | 2950 | `blockstate` | redeco 1327, colored_water 1024, displaydelight 552, create_dd 48 | Ignore (A) |
-| 2 | `Unable to resolve texture reference: #missing in <model>` | 1302 | `texref` | redeco 941, interiors 306, vintageimprovements 24, alexsabnormalities 12, vinery_backport 10 | Mixed: check in game (B) |
+| 2 | `Unable to resolve texture reference: #missing in <model>` | 1302 | `texref` | redeco 941, interiors 306, vintageimprovements 24, alexsabnormalities 12, vinerybackport 10 | Mixed: check in game (B) |
 | 3 | `Unable to resolve texture due to reference chain X->X in <model>` | 897 | `chain` | flowerpatch 585, create_crystal_clear 144, gates 132, immersive_weathering 36 | Ignore (C) |
 | 4 | `Using missing texture, file <ns>:textures/... not found` (ERROR) | 118 | `missingfile` | supplementaries 37, bedspreads 25, customizableelytra 24, minecraft 9 | Ignore (D) |
 | 5 | `Unable to load model: '<model>' referenced from: <block>#...` | 90 | `modelload` | displaydelight 72, supplementaries 6, alexsabnormalities 4, blocky_siege 3 | Mixed (E) |
@@ -31,7 +39,7 @@ jumps, is worth a look. Crashes, `Error occurred while handling event` and `Exce
 | 7 | `Reference map '<x>.refmap.json' for <x>.mixins.json could not be read` | 35 | n/a | about 35 mods | Ignore (G) |
 | 8 | `defineId called for: class X from class Y` + `RuntimeException: null` trace | 40 | n/a | MCA 38, babyMobs 2 | Ignore (H) |
 | 9 | `Missing sound for event: ...` | 14 | n/a | twigs 10 | Ignore |
-| 10 | `DetailArmorBarCompat: '...' is not a registered ArmorItem, skipping` | 12 | n/a | our patcherMod | Ignore (expected) |
+| 10 | `DetailArmorBarCompat: '...' is not a registered ArmorItem, skipping` | 12 | n/a | our Creative Common | Ignore (expected) |
 | 11 | Mixin conflicts: `Shift.BY`, `@Final should be final`, `@Redirect conflict`, `Static binding violation`, `Method overwrite conflict` | about 30 | n/a | see 4.4 | Ignore |
 | 12 | `Error loading class: ... ClassNotFoundException` / `@Mixin target ... was not found` | 8+3 | n/a | mixin plugins probing for optional mods | Ignore |
 | 13 | `Failed to process update information` + `HttpConnectTimeoutException` | 7 | n/a | Forge update check | Ignore |
@@ -105,10 +113,10 @@ define that variable. The slot renders the checkerboard. `#missingno` is the sam
 | Mod | Lines | What is affected |
 |---|---|---|
 | redeco | 941 (221 unique) | Fences (`*_plank_fence_east/north/south/west`) and upholstered chairs (`<colour>_upholstered_<wood>_chair_back_<n>`) and `redeco:item` equivalents (16). Example from the jar: `acacia_plank_fence_east` supplies textures `0`, `3` and `particle` to a parent that also reads another slot. Likely a real visual flaw on the fence connections and chair backs. |
-| interiors | 306 (306 unique) | `block/chair/<colour>_chair_{none,left,right,both}` and the `_cropped` forms, `block/floor_chair/...` (128), 34 item models. Every colour of chair and floor chair. Likely a visual flaw unless the textures come from a block-entity renderer (not verified). |
+| interiors | 306 (306 unique) | `block/chair/<colour>_chair_{none,left,right,both}` and the `_cropped` forms, `block/floor_chair/...` (128), 34 item models. Every color of chair and floor chair. Likely a visual flaw unless the textures come from a block-entity renderer (not verified). |
 | vintageimprovements | 24 | `block/belt_grinder`, 16 of them from the `#missing` slot. Belt grinder block is a block-entity model; check in game. |
 | alexsabnormalities | 12 | whale tooth doors (`cachalot_whale_tooth_door_*`), uses `#missingno`. |
-| vinery_backport | 10 | `block/wine_box/*` - our own port; this one is ours to fix. |
+| vinerybackport | 10 | `block/wine_box/*` - our own port; this one is ours to fix. |
 | veggiesdelight 5, oceanic_delight 5, vinery 4, ae2 3, extendedgears 2, create_things_and_misc 2, create_dd 1, createaddition 1 | | one-off models |
 
 To confirm what is visible, place or hold the block. If it looks right, acknowledge the group.
@@ -197,7 +205,7 @@ named mod's mixin features visibly do nothing, this is the first line to check.
 ### H. defineId (item 8, 40 lines)
 
 ```
-defineId called for: class net.minecraft.world.entity.animal.Squid from class com.SaintAlfonzo.baby_mobs.age.BabyAges
+defineId called for: class net.minecraft.world.entity.animal.Squid from class com.SaintAlfonzo.babymobs.age.BabyAges
 java.lang.RuntimeException: null
 	at net.minecraft.network.syncher.SynchedEntityData.m_135353_(SynchedEntityData.java:46)
 ```
@@ -221,7 +229,7 @@ verdict.
 | 4 | Display Delight plates (E) | Fill an `ad_`/`cd_`/`ctd_`/`ed_`/`df_` plate to 2, 3, 4, 5, 6 servings |
 | 5 | blocky_siege cannon, spewer stand, brazier (E) | Place them (if obtainable) |
 | 6 | redeco shelf, rotating or waterlogged (A) | Place a shelf in water |
-| 7 | vinery_backport wine boxes (B) | Place one (our own port) |
+| 7 | vinerybackport wine boxes (B) | Place one (our own port) |
 | 8 | alexsabnormalities whale tooth door (B) | Place one |
 | 9 | Banner patterns on a Bedspreads bed / Customizable Elytra (D) | Apply a pattern from a non-vanilla mod |
 
@@ -264,11 +272,11 @@ railways-common` (the SecurityCraft camera tick redirect is skipped because Rail
 PRIVATE @Overwrite ... rubidium`, `Method overwrite conflict for setMaxUses` (asynclocator vs MoreJS) and `getPalettes`
 (immersiveengineering vs MoreJS), `Found problematic active MixinExtras instance at ca.fxco.memoryleakfix.mixinextras`.
 The conflict ones mean one of two mods did not get its mixin applied; the first mod loaded wins. Only worth following
-up if the feature of the losing mod is broken (SecurityCraft camera behaviour in a Railways world is the one case here).
+up if the feature of the losing mod is broken (SecurityCraft camera behavior in a Railways world is the one case here).
 
 ### 4.5 Our own mod lines
 
-- `DetailArmorBarCompat: '<id>' is not a registered ArmorItem, skipping` (12): patcherMod's armor-bar compat skipping
+- `DetailArmorBarCompat: '<id>' is not a registered ArmorItem, skipping` (12): Creative Common's armor-bar compat skipping
   non-armor entries in its list. Expected.
 
 ## 5. KubeJS logs (`logs/kubejs/startup.log`, `server.log`, `client.log`)
@@ -280,12 +288,12 @@ These are separate from `latest.log` and are where pack-script problems appear.
 | K1 | `[fluid_dict]` / `[block_dict] Tag entry "<key> -> #<tag>" is not validated (tag support not yet implemented)` (about 20) | startup | Our dictionaries do not check tags at that stage | Ignore |
 | K2 | `[item_dict] Missing/invalid item IDs:` then a list (35 entries on this run) | startup | Dead keys in `item_dict.js`: IE `jei_bucket_{bioethanol,ethanol,memory_essence,yeast_culture}`, `tmted:melon_juice`/`tomato_sauce`, `more_immersive_wires:rs_{coil,connector,relay}`, `everycomp:{af,fd,hc}/vinery/cherry_{drawer,cabinet}` and others | Real, low priority: prune or leave |
 | K3 | `sample_syringe: JEI world rows not added: InternalError: TypeError: redeclaration of var $WorldRows` | startup, `func/sample_syringe.js#71` | The class is loaded twice in one script; the syringe's JEI world rows are not registered | **Real bug of ours**; fix |
-| K4 | `Failed to parse recipe '<id>'! Falling back to vanilla: ItemStack 'result' can't be empty / Ingredient can't be empty / Recipe component key 'cookingtime' not found` (24 on the first 24 Oct launch) | server | rusticdelight `cherry_blossom_*` (result empty) and `cooking/*coffee*` (FD recipe key); other mods | Ignore: those recipes do not exist |
-| K5 | `Error parsing recipe <id>[<type>]: ... <reason>` | server | `dramaticdoors:tall_*_casing_door` (empty pattern), `design_decor:item_application/{millstones,crushing_wheels}/special_aluminum_*` (`Unknown item design_decor:aluminum_boiler`), `create:kjs_*[create:deploying]` with fluid `minecraft:empty` (4, scripted), `fulleng:block_requester_terminal_from_part`; seen 2026-10-20: `creativeengineering:fermenting/*` Brewin' and Chewin' recipes with `Fluid Ingredient amount must be at least 1` | Mod-side ones: ignore. Ours (`kjs_*` deploying, `fermenting/*`): check if they still appear |
+| K4 | `Failed to parse recipe '<id>'! Falling back to vanilla: ItemStack 'result' can't be empty / Ingredient can't be empty / Recipe component key 'cookingtime' not found` (24 on the first 2026-10-24 launch) | server | rusticdelight `cherry_blossom_*` (result empty) and `cooking/*coffee*` (FD recipe key); other mods | Ignore: those recipes do not exist |
+| K5 | `Error parsing recipe <id>[<type>]: ... <reason>` | server | `dramaticdoors:tall_*_casing_door` (empty pattern), `design_decor:item_application/{millstones,crushing_wheels}/special_aluminum_*` (`Unknown item design_decor:aluminum_boiler`), `create:kjs_*[create:deploying]` with fluid `minecraft:empty` (4, scripted), `fulleng:block_requester_terminal_from_part`; seen 2026-10-20: `creativeengineering:fermenting/*` Brewin' & Chewin' recipes with `Fluid Ingredient amount must be at least 1` | Mod-side ones: ignore. Ours (`kjs_*` deploying, `fermenting/*`): check if they still appear |
 | K6 | `[wild-crops] N overworld biomes are not in wild_crops.json and match no rule: terralith:cave/crystal...` | server | Our `worldgen/_biome_rules.js` | Informational |
 | K7 | `[loot-tuning] wares:agreement/wandering_trader/rare_ware: boosts ask for more than the pool has` | server | Our loot tuning | Informational |
 
-`server.log` is rewritten on each world load. The 24 Oct session where the K4/K5 counts came from was overwritten by a
+`server.log` is rewritten on each world load. The 2026-10-24 session where the K4/K5 counts came from was overwritten by a
 later load while this was written, so re-check K4, K5 against a fresh `server.log` before acting on them.
 
 ## 6. Ways to acknowledge a warning you will not fix
@@ -299,7 +307,7 @@ From least to most change. Pick per class; the default is 1 and 2.
 | 3 | **Filter the lines out of the log** | A Log4j2 `RegexFilter` (or `MarkerFilter`) so the lines never reach `latest.log` / console. The game still does the same thing. The launcher passes `-Dlog4j.configurationFile=.../assets/log_configs/client-1.19-debug.xml`; copy that XML into the repo, add filters, and point the Java argument at the copy | Edit the launcher's Java arguments (the instance setting is hand-edited, so back it up under `configs_edited/`); filtering hides a real regression of the same shape; filter by exact message prefix only, never by level | The biggest blocks, A to D (about 5400 lines of the 18000), the `Leaked resource` traces, the refmap lines | launcher setting + a repo copy |
 | 4 | **Fix with a resource override** | Add the missing blockstate / model / texture file in `kubejs/assets/<mod>/...` (or a pack) | Time per mod; you maintain it across updates | Cases that show in play (section 3) | `kubejs/assets/` |
 | 5 | **Fix in the mod's config** | A few mods log because of their own config (Philip's Ruins rewrites an invalid TOML each launch; Forgiving Void list types) | Low | Config warnings only | `config/` + `configs_edited/` |
-| 6 | **Patch the mod with a mixin** | Fix the cause from patcherMod | High; version-pinned; needs a [fixes_compat.md](fixes_compat.md) entry | A warning that is a real bug players see (blocky_siege `minecraft:` model path) | patcherMod |
+| 6 | **Patch the mod with a mixin** | Fix the cause from Creative Common | High; version-pinned; needs a [fixes_compat.md](fixes_compat.md) entry | A warning that is a real bug players see (blocky_siege `minecraft:` model path) | Creative Common |
 | 7 | **Remove or replace the mod** | The warnings go with the mod | Loses the content | A mod with a visible bug and no better fix | `mods/`, `mod_sides.md` |
 | 8 | **Report upstream** | The author fixes it; take the update later | No control over timing | Bugs in many logs: redeco shelf variants, interiors chairs, display delight stack models | the mod's tracker |
 
@@ -343,8 +351,8 @@ grep -c "" logs/latest.log                               # size
 grep -E "WARN|ERROR" logs/kubejs/startup.log logs/kubejs/server.log | cut -c1-200
 ```
 
-The three 24 Oct launches (`logs/2026-10-24-1.log.gz`, `-2.log.gz`, `latest.log`) and the 20 Oct `debug/10_20/kubejs/server.log`
-were compared; the WARN/ERROR line counts were 5722, 5722 and 5728 for the three 24 Oct logs.
+The three 2026-10-24 launches (`logs/2026-10-24-1.log.gz`, `-2.log.gz`, `latest.log`) and the 2026-10-20 `debug/10_20/kubejs/server.log`
+were compared; the WARN/ERROR line counts were 5722, 5722 and 5728 for the three 2026-10-24 logs.
 
 ## 9. Fixable now (small)
 
@@ -353,7 +361,7 @@ were compared; the WARN/ERROR line counts were 5722, 5722 and 5728 for the three
 | K3 sample syringe `$WorldRows` redeclaration | Load the Java class once in `func/sample_syringe.js` (line 71) |
 | `.DS_Store` in `resourcepacks/Lower Shield.zip` (item 25) | `zip -d "resourcepacks/Lower Shield.zip" .DS_Store` (a user file, not done) |
 | K2 dead `item_dict` keys | Prune the 35 ids |
-| vinery_backport `block/wine_box/*` `#missing` | Our own port; fix the model textures |
+| vinerybackport `block/wine_box/*` `#missing` | Our own port; fix the model textures |
 
 ## 10. Dedicated server startup, 1.2.00 (2026-11-03)
 
@@ -386,11 +394,11 @@ comes from another mod or Forge, but our change or script causes it; **Mod** = a
 | S12 | `Configuration file ./winecraft/serverconfig/oldguns-server.toml is not correct. Correcting` + 4 `Incorrect key ... was corrected from [X] to its default, [X]` | 5 | Mod | Old Guns list values fail Forge's list validation and are rewritten to the same values each start (same pattern as Philip's Ruins, item 26, also present here) | Ignore; self-heals every start |
 | S13 | `quark: Non-existant flag elder_prismarine_underground_biome being used` | 1 | Mod | A Quark recipe condition names a flag Quark no longer has; not in our data | Ignore |
 | S14 | `@Redirect conflict. Skipping securitycraft.mixins.json:camera.ChunkMapMixin ... already redirected by railways-common` | 1 | Mod | Second SecurityCraft camera redirect lost to Railways (server side of the 4.4 case) | Same as 4.4: only matters if SecurityCraft cameras misbehave near Railways conductors |
-| S15 | `[mod names] <modid> is not loaded; '<name>' not applied` (WARN) | 13 | Pack | patcherMod `ModDisplayNames`: display names for client-only mods (xaerolib, xaerozoomout, transition, notenoughanimations, just_enough_beacons, immediatelyfast, entityculling, enchdesc, ctm, create_questing, conditional_mixin, boatview360, betterf3) | Expected on a server. Fixable: log at INFO when the mod is client-only (10.3) |
+| S15 | `[mod names] <modid> is not loaded; '<name>' not applied` (WARN) | 13 | Pack | Creative Common `ModDisplayNames`: display names for client-only mods (xaerolib, xaerozoomout, transition, notenoughanimations, just_enough_beacons, immediatelyfast, entityculling, enchdesc, ctm, create_questing, conditional_mixin, boatview360, betterf3) | Expected on a server. Fixable: log at INFO when the mod is client-only (10.3) |
 | S16 | `[golden values] minecraft:pumpkin_pie is not a food` (KubeJS startup WARN) | 2 | Pack | `creativedelight` `goldenfood/golden_values.js#41`: the golden and enchanted golden pumpkin pie copy vanilla Pumpkin Pie's food values, but in the pack Pumpkin Pie has no food properties at that point, so those two keep their own values | Real, low priority (10.3) |
 | S17 | `[item_dict] Missing/invalid item IDs:` (23 entries) | 1 block | Pack | Dead keys in `item_dict.js`. Same as K2, now 23 [35]: IE `jei_bucket_{bioethanol,ethanol,memory_essence,yeast_culture}`, `tmted:{melon_juice,tomato_sauce}`, `more_immersive_wires:rs_{coil,connector,relay}`, `everycomp:{af,fd,hc}/vinery/cherry_*`, `dramaticdoors:{short,tall}_vinery_cherry_door`, `vinery:king_danis_wine`, `vinery:mead`, `physics_gun_mod:*` (4), `ricksportalgun:*` (3), and `create_questing:blueprint` (client-only mod, so expected on a server) | Real, low priority: prune (10.3) |
 | S18 | `[fluid_dict]` / `[block_dict] Tag entry ... is not validated` | 53 | Pack | Same as K1 | Ignore |
-| S19 | `defineId called for: ... Squid / Dolphin from class com.SaintAlfonzo.baby_mobs.age.BabyAges` | 2 | Pack | Baby Mobs (Creative Worldgen member); same as item 8 | Ignore |
+| S19 | `defineId called for: ... Squid / Dolphin from class com.SaintAlfonzo.babymobs.age.BabyAges` | 2 | Pack | Baby Mobs (Creative Worldgen member); same as item 8 | Ignore |
 | S20 | `defineId called for: ... VillagerEntityMCA / GrimReaperEntity` | 38 | Mod | MCA; same as item 8 | Ignore |
 | S21 | Already in section 0 and unchanged: refmaps (31, item 7), mixin optional-mod probes (`Error loading class` 9 and `@Mixin target ... was not found` 4: multimine, backpacked, aquaculture, botarium, sodium, overweightfarming, plus two client classes), `Shift.BY` / overwrite conflicts (11), `mods.toml` (4, item 15), trust worthiness (3 FATAL, item 14), `Assets URL` (2, item 16), update check (3, item 13), ATM icons (3, item 17), registered twice (2, item 18), Advanced Peripherals integrations (4, item 20), GameStages plugin (item 21), Forgiving Void list types (2, item 30), Philip's Ruins config (item 26) | about 80 | Mod | as listed there | Ignore |
 | S22 | `KubeJS: Plugin ...BuiltinKubeJSForgeClientPlugin does not load on server side`; `oldguns` banner lines and `Random UUID`; `Distant Horizons: G1 Garbage collector detected` | 5 | Mod | Informational at WARN level | Ignore |

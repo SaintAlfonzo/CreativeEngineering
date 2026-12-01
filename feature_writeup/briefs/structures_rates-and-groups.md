@@ -7,7 +7,7 @@ Written 2026-10-21 from [todo/TODO.md](../todo/TODO.md) `# structures`, rows `st
 Facts checked against jars (2026-10-21): Waystones 11.4.2 worldgen (`WaystonePlacement`, `ModWorldGen`,
 `SinglePoolElementMixin`, `WaystoneBlockEntityBase`), MES 1.3.1 `end_biomes` tag, YUNG's Better Nether Fortresses
 1.0.6 `fortress_avoid` tag, Towns & Towers 1.10 wreckage (for the metas brief). Everything else is from the repo
-(configs, `structure_groups.json`, `structure_config.json`, patcherMod source, the game-written reports).
+(configs, `structure_groups.json`, `structure_config.json`, Creative Common source, the game-written reports).
 
 Proposed test ids: **ST-210 to ST-239** for this brief (other worldgen briefs propose ST- ids too; renumber at build
 time so they stay unique; the last id in use is ST-205).
@@ -16,7 +16,7 @@ time so they stay unique; the last id in use is ST-205).
 
 | Step | Rows | Kind | Why this order |
 |---|---|---|---|
-| 0 | **#9 bug** (found 2026-10-21, see "Built, needs play") | patcherMod + data | 27 pools have permuted weights since 1.0.7; small fix, affects every new chunk now |
+| 0 | **#9 bug** (found 2026-10-21, see "Built, needs play") | Creative Common + data | 27 pools have permuted weights since 1.0.7; small fix, affects every new chunk now |
 | 1 | #8, #11 (lower the rate), #2a (shipwreck 40 %, fresh watchtower `--fit-rates`) | data / config | one-line changes, no design open |
 | 2 | #5 test overrides | KubeJS + config | makes #6 and every later rate test cheap |
 | 3 | #10 + #2b (jungle temple distance) | data | the same change: split `surface_dungeons` into temple groups |
@@ -24,7 +24,7 @@ time so they stay unique; the last id in use is ST-205).
 | 5 | #1 Nether / End / underground grouping | data | with `structures/contents #1` (move soul dungeons to the Nether) and the cave pass (7.3.3) |
 | 6 | #3 strip weights + #2c (sky village, settlements over water) | data + tool | one rate pass once every group exists; needs a census after |
 | 7 | #6 fortified metas vs `/locate` | config | uses #5; rate side waits for #3 |
-| any | #7 ocean geodes | patcherMod | independent |
+| any | #7 ocean geodes | Creative Common | independent |
 | later | #11 (waystones inside structures) | data | optional second half of #11; uses the metas brief |
 
 Every step: edit, then `python3 tools/gen_structure_groups.py` (sync) when tags changed, `--check` (rewrites
@@ -138,16 +138,16 @@ so structures of one kind keep apart and their rates are set in one place; decid
 - New chunks only: the server world's explored Nether/End keep today's layout.
 
 ### Tests
-- ST-210 Groups load: the `[structure-tuning]` line counts the new groups; `structure_tag_report.md` lists them with
+- [ ] **ST-210 Groups load:** the `[structure-tuning]` line counts the new groups; `structure_tag_report.md` lists them with
   members; no "structure in two groups" error.
-- ST-211 MES off the main island: in a new world `/locate structure mes:monolith` from 0 0 in the End answers more
+- [ ] **ST-211 MES off the main island:** in a new world `/locate structure mes:monolith` from 0 0 in the End answers more
   than 1000 blocks out; a Chunky pregen of radius 1000 blocks around 0 0 in the End has no MES start
   (`/dumpstructuregen` or a structure-start census).
-- ST-212 Fortress and bastion keep apart: `/cwglocate census` (locate.md) over a Nether square: no fortress start
+- [ ] **ST-212 Fortress and bastion keep apart:** `/cwglocate census` (locate.md) over a Nether square: no fortress start
   within 10 chunks of a bastion.
-- ST-213 Deep dungeons (retest of ST-115): skeleton dungeon, bone dungeon, lost soul city `/locate` answers in cave
+- [ ] **ST-213:** Deep dungeons (retest of ST-115): skeleton dungeon, bone dungeon, lost soul city `/locate` answers in cave
   biomes.
-- ST-214 Underground density: a pregenerated 64x64-chunk square has underground cabins and dungeons within x0.5 to
+- [ ] **ST-214 Underground density:** a pregenerated 64x64-chunk square has underground cabins and dungeons within x0.5 to
   x2 of `--check`'s estimate.
 
 ---
@@ -180,13 +180,13 @@ the sky village (lower it if common; maybe more settlements over water), and the
 2. Jungle temples: done by #10's split (a `jungle_temples` group with a bigger separation). Do them together.
 3. Fresh watchtower: `python3 tools/gen_structure_groups.py --fit-rates`, then `git diff
    kubejs/generation_scripts/worldgen/structure_groups.json`. The run re-solves every fitted structure; if more than
-   the watchtower moves, either accept (the others moved because 7.4 added neighbours) or revert all but the
+   the watchtower moves, either accept (the others moved because 7.4 added neighbors) or revert all but the
    watchtower's entry. Read its new "1 per" in `structure_group_estimates.md`.
 4. Sky village (after an in-game look, see Decisions): to lower it, its frequency (1.0 -> 0.5 halves it). For "more
    over water": the existing group-level `biome_frequency` would scale the meteorite and balloons too, so either
    - move the sky village into its own group `sky_villages` (tag + sync; give it the `sky` rank 50), then
      `"biome_frequency": {"#minecraft:is_ocean": 1.0, "default": 0.5}` on it (data only), or
-   - make `biome_frequency` per member (patcherMod `StructureFrequencies` stages factors per set today:
+   - make `biome_frequency` per member (Creative Common `StructureFrequencies` stages factors per set today:
      `stageBiomeFactors`, `Member.factors`; the JS `planBiomeFrequency` (`structure_overrides.js` ~633) and the
      estimator would need a member-level key). More work for the same result.
    Recommend the own group.
@@ -210,9 +210,9 @@ biome tag `#minecraft:is_ocean`. All in the repo's configs.
 - `--fit-rates` writes `fit_base` for structures that lack one; review those new fields in the diff.
 
 ### Tests
-- ST-215 Shipwreck rate: `--check` shows both wrecks at 0.4x the 2026-10-21 estimate; a scratch census of a
+- [ ] **ST-215 Shipwreck rate:** `--check` shows both wrecks at 0.4x the 2026-10-21 estimate; a scratch census of a
   pregenerated ocean square counts about 40 % of the wrecks of a run with the old values (same seed).
-- ST-216 Watchtower: `/locate structure watchtower_building:fresh_watchtower` answers; `--check` 1 per 67 +-5.
+- [ ] **ST-216 Watchtower:** `/locate structure watchtower_building:fresh_watchtower` answers; `--check` 1 per 67 +-5.
 
 ---
 
@@ -266,15 +266,15 @@ No ids beyond `structure_groups.json`. Code: `tools/gen_structure_groups.py` (`f
 - Do it after #1 and #10 so new groups are stripped the same way, and before the final `--check` of #2.
 
 ### Tests
-- ST-217 Strip report: the tool prints every changed member; `tuned` members, metas and replacements unchanged
+- [ ] **ST-217 Strip report:** the tool prints every changed member; `tuned` members, metas and replacements unchanged
   (diff of `structure_groups.json`); node sim clean.
-- ST-218 Census after the strip: per group, members sharing a biome start in about equal numbers (x0.7 to x1.4)
+- [ ] **ST-218 Census after the strip:** per group, members sharing a biome start in about equal numbers (x0.7 to x1.4)
   where their frequencies are equal.
 
 ---
 
 ## structures/rates-and-groups #4: Placement priority by importance
-Status Planned · Work patcherMod / data · TODO `structures/rates-and-groups #4`
+Status Planned · Work Creative Common / data · TODO `structures/rates-and-groups #4`
 
 ### Goal
 User (2026-10-19): "placement order doesnt work how i thought, amend placement order for importance and hard to place
@@ -338,8 +338,8 @@ at line 1878 is the pattern). No mod data.
 - Peaceful radius is separate from rank (a hostile landmark still drops near a village).
 
 ### Tests
-- ST-219 Ranks staged: the report's priority table lists the tiers; `[placement-priority] N structure(s) ranked`.
-- ST-220 Landmark wins: `/place structure minecraft:mansion` beside a predicted pillager tower slot is not the
+- [ ] **ST-219 Ranks staged:** the report's priority table lists the tiers; `[placement-priority] N structure(s) ranked`.
+- [ ] **ST-220 Landmark wins:** `/place structure minecraft:mansion` beside a predicted pillager tower slot is not the
   check (no prediction on `/place`); instead pregenerate a dark-forest square and read `[placement-priority]
   dropped` lines (`log = true`): no mansion is dropped for a lower tier; a drop line names a higher-ranked winner.
 
@@ -367,7 +367,7 @@ copy and remembering to put it back.
 2. Applier: after building `groupPlans` and `metaPlans`, apply the overrides; refuse any other key with an error
    that names the 7.4.8 rule (so `biomes`, `biome_rules`, `peaceful`, `priority`, earth fill keys can never sneak
    in). Log one loud warning per world load (`TEST OVERRIDES ACTIVE: ...`) and add a report section.
-3. CEConfig + `WorldgenConfig.testOverrides()` getter (patcherMod), `defineInRange`-style comment that it is for
+3. CEConfig + `WorldgenConfig.testOverrides()` getter (Creative Common), `defineInRange`-style comment that it is for
    scratch servers.
 4. Writeup: 7.4.8 points at the file; each test result line names the overrides it used.
 
@@ -384,8 +384,8 @@ None. Files: `kubejs/server_scripts/worldgen/structure_overrides.js`, `CEConfig.
   (one line in its preflight).
 
 ### Tests
-- ST-221 Overrides off: file with entries, switch off -> identical sim output.
-- ST-222 Overrides on: `meta/fortified_ruins` share 1.0 -> the report shows it, the warning logs once; a key like
+- [ ] **ST-221 Overrides off:** file with entries, switch off -> identical sim output.
+- [ ] **ST-222 Overrides on:** `meta/fortified_ruins` share 1.0 -> the report shows it, the warning logs once; a key like
   `biomes` is refused with the rule message and nothing is applied.
 
 ---
@@ -419,15 +419,15 @@ the peaceful radius ([plan_1.0.6.md](../plan_1.0.6.md) 2.1, [structure_tuning.md
 - Timeout 300 vs 600. Recommend 300 (a search of 30+ loads already means the structure is genuinely far).
 
 ### Tests
-- ST-135 rerun with the #5 overrides: both metas answer; the log lists a fortified village with 2 to 6 ruins / 2 to
+- [ ] **ST-135 rerun with the #5 overrides:** both metas answer; the log lists a fortified village with 2 to 6 ruins / 2 to
   4 camps 44 to 108 blocks out.
-- ST-223 Without overrides, `/locate structure creativeengineering:meta/fortified_camps` answers within 300 s or
+- [ ] **ST-223:** Without overrides, `/locate structure creativeengineering:meta/fortified_camps` answers within 300 s or
   reports the timeout cleanly (no stall, LO-05 style).
 
 ---
 
 ## structures/rates-and-groups #7: Ocean geodes drop does little
-Status Testing (built 2026-10-22) · Work patcherMod · TODO `structures/rates-and-groups #7`
+Status Testing (built 2026-10-22) · Work Creative Common · TODO `structures/rates-and-groups #7`
 
 **Built 2026-10-22 (user decision), not as planned below:** no FLOOR/FIXED mode and no cancel. A moved geode's
 origin goes to `lowestFloorY - clearance - maxGenOffset` (-8, 2, the config's own placement bound; amethyst 16), then
@@ -457,24 +457,24 @@ floors sit near y 0 (ST-133 partly, [testing/structures/03_phase_3.md](../testin
 3. CEConfig `[worldgen.ocean_geodes]`: `mode = "FLOOR" | "FIXED"` (default FLOOR), `clearance = 3`,
    `cancelIfNoRoom = true`; `WorldgenConfig` getters.
 4. Headless check in `tools/worldgen_test/` (a fake level column: floor y 2, origin y 20 -> target below or
-   cancelled).
+   canceled).
 
 ### Ids and data
-`minecraft:budding_amethyst`, `geode:budding_prismarine` (Geode Plus, untouched list). patcherMod files:
+`minecraft:budding_amethyst`, `geode:budding_prismarine` (Geode Plus, untouched list). Creative Common files:
 `worldgen/OceanGeodes.java`, `mixin/GeodeFeatureOceanDepthMixin.java`, `CEConfig.java` (`OceanGeodes`),
 `worldgen/WorldgenConfig.java`.
 
 ### Decisions
 - Retune (floor-relative) or drop the system. Recommend floor-relative with cancel: amethyst stays on land and in
-  shallow seas, and deep-sea floors stop showing shells. Cancelling some ocean geodes lowers amethyst under oceans
+  shallow seas, and deep-sea floors stop showing shells. Canceling some ocean geodes lowers amethyst under oceans
   only.
 
 ### Gotchas
 - Geode Plus geodes are not reproducible per seed (03_phase_3.md), compare distributions, not chunks.
-- The decision is per geode origin column; a geode near a shore may still reach a shallower neighbour column.
+- The decision is per geode origin column; a geode near a shore may still reach a shallower neighbor column.
 
 ### Tests
-- ST-133 rerun: shells reaching the floor in ocean chunks drop to under a quarter of the off-switch count; land
+- [ ] **ST-133 rerun:** shells reaching the floor in ocean chunks drop to under a quarter of the off-switch count; land
   geodes unchanged; prismarine geodes unchanged.
 
 ---
@@ -504,7 +504,7 @@ Advanced Peripherals' scientist houses are off by its config; the pool tag that 
   `"optional": true` (small `PoolTuner` change); not worth it for one mod.
 
 ### Tests
-- ST-224 `pool_tag_report.md` after a load: no Warnings section; no scientist house in 5 fresh villages (ST-12 still
+- [ ] **ST-224:** `pool_tag_report.md` after a load: no Warnings section; no scientist house in 5 fresh villages (ST-12 still
   passes).
 
 ---
@@ -558,11 +558,11 @@ Ids above (repo). New group set ids `creativeengineering:group/desert_temples`, 
 - The vanilla pyramid's "10 % of YUNG's slots" holds per group, so it follows.
 
 ### Tests
-- ST-225 Groups: report lists `desert_temples` (32/20) and `jungle_temples` (32/20) with their replacements; no
+- [ ] **ST-225 Groups:** report lists `desert_temples` (32/20) and `jungle_temples` (32/20) with their replacements; no
   config error.
-- ST-226 Distance: a census over a pregenerated desert square: no two desert temple / pyramid starts closer than 21
+- [ ] **ST-226 Distance:** a census over a pregenerated desert square: no two desert temple / pyramid starts closer than 21
   chunks; `--check` desert temple 1 per 60 +-5.
-- ST-227 Priority: a predicted temple drops an overlapping mimic (`[placement-priority] dropped
+- [ ] **ST-227 Priority:** a predicted temple drops an overlapping mimic (`[placement-priority] dropped
   towns_and_towers:mimic_desert ... overlaps betterdeserttemples:desert_temple`), never the reverse.
 
 ---
@@ -584,7 +584,7 @@ structures.
   `config/waystones-common.toml` (line 109, **25**). A chunk qualifies when `(chunkX + offX) % 25 == 0` and the same
   for z, with offsets drawn from a `java.util.Random` seeded by `seed * chunkX*13 * chunkZ*13`, i.e. a new offset per
   chunk: not a grid. Simulated for seed 8675309 (scratchpad script): about **1 per 684 chunks** (1 per 26 x 26), but
-  clustered: median nearest neighbour 7.8 chunks, 10 % within 2.8 chunks. At 50: 1 per 2,500 chunks, median 13.4.
+  clustered: median nearest neighbor 7.8 chunks, 10 % within 2.8 chunks. At 50: 1 per 2,500 chunks, median 13.4.
 - The rate is the same in every biome; deserts look worst because the sandy stone stands on open flat ground (and
   the row x = 0 / z = 0 chunks share one seed, a small artefact).
 - `dimensionAllowList = ["minecraft:overworld", "minecraft:the_nether", "minecraft:the_end"]`, `spawnInVillages = true`
@@ -625,9 +625,9 @@ templates `waystones:village/common/waystone`, `waystones:village/desert/wayston
 - Existing chunks keep their stones.
 
 ### Tests
-- ST-228 Density: a pregenerated 100 x 100-chunk square (scratch, same seed) has about a quarter of the lone stones
+- [ ] **ST-228 Density:** a pregenerated 100 x 100-chunk square (scratch, same seed) has about a quarter of the lone stones
   at 50 as at 25 (count `waystones:*waystone` blocks with a scratch KubeJS probe or a block census).
-- ST-229 (move variant) a `waysign_camps` meta with its waystone part: the stone is named and usable after first
+- [ ] **ST-229:** (move variant) a `waysign_camps` meta with its waystone part: the stone is named and usable after first
   right-click; `frequency = 0` places no lone stones.
 
 ---
@@ -666,6 +666,6 @@ Fix:
 - [structure_tuning.md](../structure_tuning.md) 2.4: "57 tech pieces ... Advanced Peripherals 5" -> 52, AP off by its
   config (matches `pool_tag_report.md`: `tech x0 (52 pieces)`).
 - [structure_tuning.md](../structure_tuning.md) 3.23 intro: "None is in `mods/` or a deploy yet" contradicted its own
-  heading (DEPLOYED with 1.0.7); now says shipped in patcherMod 1.0.7 / pack 1.0.7.
+  heading (DEPLOYED with 1.0.7); now says shipped in Creative Common 1.0.7 / pack 1.0.7.
 - [structure_tuning.md](../structure_tuning.md) 7 Todo, fresh watchtower: "from 1 per 75" -> 1 per 83 (the 2026-10-14
   estimates; 75 at the 3.20 fold).

@@ -1,6 +1,6 @@
 // priority: 1000
 // Creative Delight core: global.CD (creative_delight.md 10.6, 8.1). Startup script in the CD jar, loaded by
-// patcherMod's startup loader after the pack's startup_scripts folder, so global.NCH, global.tags and the dicts
+// Creative Common's startup loader after the pack's startup_scripts folder, so global.NCH, global.tags and the dicts
 // already exist here. Every other CD script reads global.CD.
 //
 //   global.CD.recipes(() => { R.shapeless(...) })   every recipe id the NCH helpers write inside is
@@ -12,6 +12,7 @@
 //                                                  [compartments] switch on (read at startup, so safe at top level)
 //   global.CD.qol('compost')                       [qol] switch on (creative_delight.md 8); same timing rule
 //   global.CD.worldgen('wildCrops')                [worldgen] switch on (creative_delight.md 24); same timing rule
+//   global.CD.fats('blubber')                      [fats] switch on (dishes/ingredients #10); same timing rule
 //   global.CD.members()                            the nested members' mod ids
 console.info('[creativedelight] core starting')
 
@@ -40,6 +41,11 @@ global.CD = {
 
 	worldgen(id) {
 		return !!$CDConfig.worldgen(id)
+	},
+
+	// [fats] switch on (TODO dishes/ingredients #10): 'blubber', 'whaleOil', 'animalFatOil', 'seedOil', 'fishOil'
+	fats(id) {
+		return !!$CDConfig.fats(id)
 	},
 
 	recipes(fn) {
@@ -83,7 +89,7 @@ global.CD = {
 	},
 }
 
-// The dial sections that moved from CEConfig at the CD carve ([cooking], [canning], [crop_drops], [crop_growth],
+// The dial sections ([cooking], [canning], [crop_drops], [crop_growth],
 // [stem_fruit], [dandelion_maturing]; creative_delight.md 34) are CDConfig's: NCH.cfg finds them by section name.
 global.NCH.registerConfig(global.CD.modId, 'com.SaintAlfonzo.creativedelight.CDConfig')
 

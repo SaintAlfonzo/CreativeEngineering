@@ -13,22 +13,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Special notes are not dyeable (sticky_notes.md 3.6). {@code NoteDyeRecipe} refuses them, but vanilla's
- * armour-dye recipe matches any {@link net.minecraft.world.item.DyeableLeatherItem} plus dyes, and the sticky note
+ * armor-dye recipe matches any {@link net.minecraft.world.item.DyeableLeatherItem} plus dyes, and the sticky note
  * is one so plain notes take {@code display.color}. This keeps that recipe off a grid holding a special note; the
- * grid then falls through to no result instead of storing a hidden colour on the special.
+ * grid then falls through to no result instead of storing a hidden color on the special.
  */
 @Mixin(ArmorDyeRecipe.class)
 public abstract class ArmorDyeRecipeMixin {
 
-    @Inject(method = "matches(Lnet/minecraft/world/inventory/CraftingContainer;Lnet/minecraft/world/level/Level;)Z",
-            at = @At("HEAD"), cancellable = true)
-    private void creativelabels$refuseSpecialNotes(CraftingContainer grid, Level level, CallbackInfoReturnable<Boolean> cir) {
-        for (int i = 0; i < grid.getContainerSize(); i++) {
-            ItemStack s = grid.getItem(i);
-            if (s.getItem() instanceof StickyNoteItem && NoteData.readSpecial(s) != null) {
-                cir.setReturnValue(false);
-                return;
-            }
-        }
-    }
+	@Inject(method = "matches(Lnet/minecraft/world/inventory/CraftingContainer;Lnet/minecraft/world/level/Level;)Z",
+			at = @At("HEAD"), cancellable = true)
+	private void creativelabels$refuseSpecialNotes(CraftingContainer grid, Level level, CallbackInfoReturnable<Boolean> cir) {
+		for (int i = 0; i < grid.getContainerSize(); i++) {
+			ItemStack s = grid.getItem(i);
+			if (s.getItem() instanceof StickyNoteItem && NoteData.readSpecial(s) != null) {
+				cir.setReturnValue(false);
+				return;
+			}
+		}
+	}
 }

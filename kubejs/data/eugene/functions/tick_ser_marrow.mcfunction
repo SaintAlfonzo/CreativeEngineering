@@ -19,10 +19,10 @@ execute at @a run execute as @e[tag=ser_marrow,tag=sword_fight,type=skeleton,dis
 #第一阶段
 # 1.19.2 port (2026-10-14): mounting moved to summon_skeleton -> mount_ser_marrow (no /ride before 1.19.4)
 # 1.19.2 port: no /damage before 1.19.4; standing at the steed withers instead (about 1 HP a second, like the 1 damage a tick through hurt frames)
-execute at @e[tag=marrow_steed] run effect give @a[distance=..1.5] minecraft:wither 2 1 true
+execute at @e[type=skeleton_horse,tag=marrow_steed] run effect give @a[distance=..1.5] minecraft:wither 2 1 true
 
-execute at @a run execute as @e[tag=marrow_steed,distance=..12] at @s run particle flame ^0.2 ^1.9 ^1
-execute at @a run execute as @e[tag=marrow_steed,distance=..12] at @s run particle flame ^-0.2 ^1.9 ^1
+execute at @a run execute as @e[type=skeleton_horse,tag=marrow_steed,distance=..12] at @s run particle flame ^0.2 ^1.9 ^1
+execute at @a run execute as @e[type=skeleton_horse,tag=marrow_steed,distance=..12] at @s run particle flame ^-0.2 ^1.9 ^1
 
 #第二阶段
 execute at @a run execute as @e[tag=ser_marrow,type=skeleton,distance=..64,scores={ser_marrow_hp=..49}] at @s if predicate eugene:chance_1 run particle flame ~0.7 ~2.2 ~0.9

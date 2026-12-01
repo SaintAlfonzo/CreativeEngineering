@@ -4,12 +4,14 @@
 // furnace / smoker / campfire to the cooked one, the heatless cooked-ingredient craft and the assembly. F.skewer is in
 // Creative Delight's cd_food.js. The ten Barbeque's Delight lines keep their recipe ids (BBQ-35); the eight pack skewers
 // get the raw items the member registers under their own namespaces (PackRawSkewers.java), crafted by hand from raw
-// ingredients. Recipe ids are creativedelight:<type>/<suffix>.
+// ingredients. Every raw skewer also has a sequenced assembly on its stick (dishes/meals #57): the Barbeque's Delight
+// lines deploy the basin's inputs (main and side alternating, same counts), the pack skewers their raw craft inputs.
+// Recipe ids are creativedelight:<type>/<suffix>.
 ServerEvents.recipes(e => {
 	if (!global.CD || !global.CD.on('barbequesdelight')) return
 
 	var i = global.item
-	var R = global.NCH
+	var R = global.NCH.forPack('creativedelight')
 	var on = id => global.CD.on(id)
 
 	global.CD.recipes(() => {
@@ -41,8 +43,8 @@ ServerEvents.recipes(e => {
 		//######################### Pack skewers #########################
 		// Raw craft from the raw ingredients (one of each, a diagonal skewer as the Crispy Skewer; the End Skewer
 		// shapeless), cooked by the Grill (ticks of the closest Barbeque's Delight line), furnace, smoker or campfire. The
-		// heatless craft from cooked ingredients stays where one exists; the Nether and Cave Skewers have no cooked form
-		// of their inputs, so their only route is cooking the raw skewer. Upstream crafts removed.
+		// heatless craft from cooked ingredients stays where one exists; the Nether Skewer has no cooked form of its
+		// inputs, so its only route is cooking the raw skewer. Upstream crafts removed.
 
 		// Barbecue Skewer (Farmer's Delight barbecue_stick): raw meat in place of the cooked meat; grill as beef
 		if (on('farmersdelight')) {
@@ -51,9 +53,9 @@ ServerEvents.recipes(e => {
 				rawInputs: [i.onion, i.tomato, i.t_food_raw_meat], cookedInputs: [i.onion, i.tomato, i.cooked_meat],
 				steps: [i.onion, i.tomato, i.cooked_meat] })
 		}
-		// End Skewer (End's Delight end_barbecue_stick, owner 2026-11-04): 1 skewer, not 3; Ender's Delight's Shulker
-		// Mollusk only (no End's shulker meat, no shulker tag), no endermite meat. The mollusk has no cooked form, so the
-		// heatless craft takes it too; the cooking step is the skewer's. Grill as lamb
+		// End Skewer (End's Delight end_barbecue_stick, owner): 1 skewer, not 3; Ender's Delight's Shulker Mollusk only
+		// (no End's shulker meat, no shulker tag), no endermite meat. The mollusk has no cooked form, so the heatless
+		// craft takes it too; the cooking step is the skewer's. Grill as lamb
 		if (on('ends_delight') && on('endersdelight')) {
 			R.remove({ id: 'ends_delight:food/end_barbecue_stick' }, e)
 			F.skewer({ raw: i.raw_end_barbecue_stick, cooked: i.end_barbecue_stick, grill: 320, shape: 'shapeless',
@@ -87,7 +89,7 @@ ServerEvents.recipes(e => {
 			R.remove({ id: 'veggiesdelight:turnip_mutton_skewer' }, e)
 			F.skewer({ raw: i.raw_turnip_mutton_skewer, cooked: i.turnip_mutton_skewer, grill: 320,
 				rawInputs: [i.raw_mutton, i.turnip], cookedInputs: [i.cooked_mutton, i.turnip],
-				steps: [i.turnip, i.cooked_mutton] })
+				steps: [i.turnip, i.cooked_mutton], rawSteps: [i.turnip, i.raw_mutton] })
 		}
 		// Crispy Skewer (Ender's Delight): the popped chorus fruit is the cooked part, so the raw skewer takes two chorus
 		// fruit; grill as chicken
@@ -96,14 +98,22 @@ ServerEvents.recipes(e => {
 			F.skewer({ raw: i.raw_crispy_skewer, cooked: i.crispy_skewer, grill: 280,
 				rawInputs: [i.mite_crust, i.chorus_fruit, i.chorus_fruit],
 				cookedInputs: [i.mite_crust, i.chorus_fruit, i.popped_chorus_fruit],
-				steps: [i.chorus_fruit, i.popped_chorus_fruit, i.mite_crust] })
+				steps: [i.chorus_fruit, i.popped_chorus_fruit, i.mite_crust],
+				rawSteps: [i.chorus_fruit, i.chorus_fruit, i.mite_crust] })
 		}
-		// Cave Skewer (Hostile Delight caveskewer): glow berries, spider eye, rotten flesh, all raw already; no heatless
-		// craft (dishes/meals #58 merges it with Miner's later). Grill as chicken
+		// Cave Skewer (Hostile Delight caveskewer; dishes/meals #58): kept beside the Improvised Skewer.
+		// Miner's Delight's spider leg in place of the spider eye; glow berries and rotten flesh have no cooked form, so the
+		// heatless craft swaps only the leg for the baked one. Without Miner's, upstream's spider eye and no heatless craft.
+		// Grill as chicken
 		if (on('hostiledelight')) {
 			R.remove({ id: 'hostiledelight:caveskewerrecp' }, e)
-			F.skewer({ raw: i.raw_caveskewer, cooked: i.caveskewer, grill: 280,
-				rawInputs: [i.glow_berries, i.spider_eye, i.rotten_flesh] })
+			if (on('miners_delight'))
+				F.skewer({ raw: i.raw_caveskewer, cooked: i.caveskewer, grill: 280,
+					rawInputs: [i.glow_berries, i.spider_leg, i.rotten_flesh],
+					cookedInputs: [i.glow_berries, i.baked_spider_leg, i.rotten_flesh] })
+			else
+				F.skewer({ raw: i.raw_caveskewer, cooked: i.caveskewer, grill: 280,
+					rawInputs: [i.glow_berries, i.spider_eye, i.rotten_flesh] })
 		}
 	})
 })

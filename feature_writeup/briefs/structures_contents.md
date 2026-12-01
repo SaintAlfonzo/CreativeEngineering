@@ -23,7 +23,7 @@ ST-296; renumber at build time if another brief took them first.
 
 Status Testing (built 2026-10-30) (as built: [structure_tuning.md](../structure_tuning.md) 3.32; the Build and Decisions below are
 the plan, superseded where 3.32 differs: one data file instead of structure JSON copies, mixes by class, no End tower
-box, box evokers drop no totem) · Work patcherMod / data · TODO `worldgen / structures/contents #3` · revised 2026-10-30 (verified
+box, box evokers drop no totem) · Work Creative Common / data · TODO `worldgen / structures/contents #3` · revised 2026-10-30 (verified
 vanilla mechanics, full audit, owner decision)
 
 ### Goal
@@ -57,7 +57,7 @@ the ForgeFlower jar in the same cache): `Structures`, `ChunkGenerator.getMobsAt`
   - `full` covers the whole bounding box, including the ground and caves under the structure and the air around it;
     `piece` keeps to the pieces. Attempts land at random heights, so a small, tall box catches few of them.
     *Correction 2026-11-02 (`structures/contents #6`): that starved the lone Mysticrift towers (no illager in SQ-SB-03);
-    patcherMod now starts half the attempts in a boxed column inside the box's height range ("Box spawn height",
+    Creative Common now starts half the attempts in a boxed column inside the box's height range ("Box spawn height",
     [structure_tuning.md](../structure_tuning.md) 3.32).*
   - Each mob still needs its own spawn rule. Pillager (`PatrollingMonster.checkPatrollingMonsterSpawnRules`): block
     light 8 or less, any sky light, so they spawn by day. Vindicator, evoker, illusioner, witch, ravager
@@ -67,7 +67,7 @@ the ForgeFlower jar in the same cache): `Structures`, `ChunkGenerator.getMobsAt`
     Bad Omen. Mobs saved in templates never roll.
   - Box mobs are not patrolling, so they despawn like any monster (`removeWhenFarAway`).
 - Besides overrides, only the Nether fortress has a hard-coded spawn path (`isInNetherFortressBounds`, on nether
-  bricks). Forge's `LevelEvent.PotentialSpawns` fires on the final list; patcherMod does not use it today. Patrols
+  bricks). Forge's `LevelEvent.PotentialSpawns` fires on the final list; Creative Common does not use it today. Patrols
   (`PatrolSpawner`) and raids are separate, not tied to structures. The pack's spawn rules and conditions
   (`mob_spawns.json`, `SpawnConditions`) have no illager entries and do not touch overrides.
 
@@ -193,7 +193,7 @@ code). Quark's Spawner Replacer module is off. Botania, PneumaticCraft, Create a
 5. **Pools** come from `mobs/pillagers #1` (camps 0-2 vindicators, towers + 0-1 evoker / illusioner, ...). Never put
    evokers in a repeating box (a Totem of Undying every time, see [mobs_pillagers.md](mobs_pillagers.md) Gotchas).
 6. Document in structure_tuning.md (a 3.x subsection "Spawners and spawn boxes") and in mob_spawns.md 9 (strike "remove
-   pillager spawners" once built). patcherMod rebuild; ships with the next pack version (jar on server and clients;
+   pillager spawners" once built). Creative Common rebuild; ships with the next pack version (jar on server and clients;
    the config key is common). Player changelog bullet then (spawners gone, pillagers respawn in all pillager
    structures).
 
@@ -228,12 +228,12 @@ code). Quark's Spawner Replacer module is off. Botania, PneumaticCraft, Create a
 
 ### Tests
 
-- **ST-290 Pillager spawners gone:** new world; `/cdevplace` (or `/locate`) a catapult, a Mysticrift oak tower and the
+- [ ] **ST-290 Pillager spawners gone:** new world; `/cdevplace` (or `/locate`) a catapult, a Mysticrift oak tower and the
   Blocky Siege ship -> no spawner where the template had one; log line with the removed count (22 if every template
   loads). `removeSpawners = []` brings them back in new chunks.
-- **ST-291 Pillager spawn box:** stand near a boxed Mysticrift tower at night and by day for a few minutes on Normal
+- [ ] **ST-291 Pillager spawn box:** stand near a boxed Mysticrift tower at night and by day for a few minutes on Normal
   -> pillagers spawn inside the box, no zombies inside it.
-- **ST-296 Box inside a meta:** `/locate` a `meta/pillager_tower_siege`; stand by the anchor tower and by one of its
+- [ ] **ST-296 Box inside a meta:** `/locate` a `meta/pillager_tower_siege`; stand by the anchor tower and by one of its
   siege weapons -> pillagers keep spawning at both (fails today: no pillager respawn at a meta anchor).
 
 ---
@@ -362,8 +362,8 @@ checked against a jar here; `check_worldgen_json.py` and a scratch world catch a
 
 ### Tests
 
-- **ST-292 River trees:** new world, a river -> trees with oak trunks, river leaves and mulberry vines.
-- **ST-293 Woods out of play:** JEI shows no river or driftwood planks / slabs / boats; a driftwood log crafts into 4
+- [ ] **ST-292 River trees:** new world, a river -> trees with oak trunks, river leaves and mulberry vines.
+- [ ] **ST-293 Woods out of play:** JEI shows no river or driftwood planks / slabs / boats; a driftwood log crafts into 4
   oak planks; breaking an old river log drops an oak log; the log has no `[jeiRemove]` line for these after `/reload`.
 
 ---
@@ -434,7 +434,7 @@ soul city, the rare ruin and the blackstone Nether ruin.
 ### Ids and data
 
 Structure ids, pools, template sizes and the jar jsons verified in `PhilipsRuins1.19.2-10.8.jar`. The Nether's
-`WORLD_SURFACE_WG` = roof behaviour is how Philip's existing Nether structures work (their -95 offset only makes
+`WORLD_SURFACE_WG` = roof behavior is how Philip's existing Nether structures work (their -95 offset only makes
 sense that way); confirm with `/locate` + F3 in game (ST-294).
 
 ### Decisions
@@ -463,10 +463,10 @@ sense that way); confirm with `/locate` + F3 in game (ST-294).
 
 ### Tests
 
-- **ST-294 Soul builds in the Nether:** new world, in the Nether `/locate structure philipsruins:lost_soul_city`,
+- [ ] **ST-294 Soul builds in the Nether:** new world, in the Nether `/locate structure philipsruins:lost_soul_city`,
   `lost_soul_dungeon`, `rare_ruin`, `start_nether_ruin` -> each found, in the planned biomes, at the planned height,
   not flooded by lava; in the Overworld `/locate` finds none of them.
-- **ST-295 Ruin metas without the rare ruin:** in the Overworld, `/locate structure creativeengineering:meta/ruin_cluster`
+- [ ] **ST-295 Ruin metas without the rare ruin:** in the Overworld, `/locate structure creativeengineering:meta/ruin_cluster`
   -> found, anchored on a level-three ruin, ancient towers or forgotten church.
 
 ---

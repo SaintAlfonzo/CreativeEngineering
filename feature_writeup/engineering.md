@@ -2,33 +2,53 @@
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=fdbdf3dffaa4 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 13 open TODO rows (Planned 8, Testing 5), 3 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `engineering/dreams-and-desires #7` | Planned | S P T | Tune milkshake lava generation |
+| `engineering/dreams-and-desires #8` | Planned | S P T | Tune sulfuric acid lava generation |
+| `engineering/sawmill-and-components #4` | Planned | S P | One center per component |
+| `engineering/sawmill-and-components #8` | Planned | S P | Metal component chains generated |
+| `engineering/sawmill-and-components #9` | Planned | S P | Wire alternatives by conductivity |
+| `engineering/sawmill-and-components #11` | Planned | S P | Electron and vacuum tube tag |
+| `engineering/sawmill-and-components #12` | Planned | S P T | Redstone mechanism |
+| `engineering/sawmill-and-components #13` | Planned | S P T | Gates and Project Red |
+| `engineering/dreams-and-desires #3` | Testing | S C P T | Rose quartz sand blasting |
+| `engineering/sawmill-and-components #1` | Testing | S C P | Engineering features |
+| `engineering/sawmill-and-components #2` | Testing | S | Sawmill recipes off the manual pipeline |
+| `engineering/sawmill-and-components #3` | Testing | CQ-EN-26 | JEI doesn't show the sawmill blade |
+| `tooling/conventions #1` | Testing | S | Raw `e.custom` and `e.add` against the helper rule |
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
 | IE Sawmill picks its recipe by the installed blade: `creativeengineering:precision_sawblade` with a `{Profile}` (stairs, door, fence, ...) | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3); the crash fix (late class load) never explicitly checked in game |
-| 12 precision-sawblade blueprints; 211 profiled sawmill recipes from a manual generator pipeline | DEPLOYED; generator still manual (F1) |
+| 12 precision-sawblade blueprints; 211 profiled sawmill recipes | DEPLOYED as jar JSONs; since 2026-11-21 written at load by [wood_types.js](../kubejs/data/creativeengineering/kubejs/wood/wood_types.js) (NCH `sawmillRaw`), built, in-game check EN- queue row (F1) |
 | Create fan processing "Dragon Breathing" (dragon head in front of an encased fan), 14 recipes, JEI page | DEPLOYED, in-game test pending |
 | 15 components (IE iron and steel plus 13 pack ones) by crafting, sequenced assembly and blueprint, with disassembly | DEPLOYED |
 | Wire coils and coil blocks for 12 metals plus the HV coil, by crafting, assembly and blueprint, with disassembly | DEPLOYED |
 | Sample syringe: empty + 7 filled variants, sample 8 mob types, feeds cultivated meat | DEPLOYED |
-| Exclusive chance outputs (`"exclusive_results"` on any Create processing recipe); rose quartz sand blasting 80 % rough / 20 % polished | BUILT 2026-10-30 (patcherMod 1.1.04, installed 2026-10-31 00:44); EN-21 recipe and log half scratch server PASSED r1031 (2026-10-31, SQ-EN-21, -21b); EN-19, EN-20 in game pending |
+| Exclusive chance outputs (`"exclusive_results"` on any Create processing recipe); rose quartz sand blasting 80 % rough / 20 % polished | BUILT 2026-10-30 (Creative Common 1.1.04, installed 2026-10-31 00:44); EN-21 recipe and log half scratch server PASSED r1031 (2026-10-31, SQ-EN-21, -21b); EN-19, EN-20 in game pending |
 | Result pools (`"result_pools"` on any Create processing recipe): several weighted-pick groups per recipe, JEI crushing and milling show one cycling slot per pool; crushing and milling take 24 outputs; crushing wheel inventory 32 slots | BUILT 2026-11-10 (plan_flesh_recipes.md 5.3), jar NOT installed (game open); EN-22 to EN-24 |
 
 - **Pending:** exclusive chance outputs and rose quartz sand blasting (built 2026-10-30, jar installed 2026-10-31 00:44; EN-21 server half PASSED
   r1031 2026-10-31; EN-19, EN-20 and the EN-21 JEI look in game). EN-01 to EN-18 have never been run. Findings F1 to F8 (section 4) are
   open; F2 and F4 need your call.
 - **Files to open:** [sawmill/SawbladeRouting.java](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/sawmill/SawbladeRouting.java),
-  [generation_scripts/sawmill.js](../kubejs/generation_scripts/sawmill.js),
+  [wood_types.js](../kubejs/data/creativeengineering/kubejs/wood/wood_types.js) (sawmill recipes),
   [fan/DragonBreathingFanProcessingType.java](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/fan/DragonBreathingFanProcessingType.java),
   [components.js](../kubejs/data/creativeengineering/kubejs/engineering/components.js),
   [metal_base_materials.js](../kubejs/data/creativeengineering/kubejs/metal/metal_base_materials.js) lines 687-760 (coils),
   [func/sample_syringe.js](../kubejs/startup_scripts/func/sample_syringe.js).
-- **Knobs:** none in the toml. Recipes are server scripts (`/reload`); the sawmill recipes are in the patcherMod jar
+- **Knobs:** none in the toml. Recipes are server scripts (`/reload`); the sawmill recipes are in the Creative Common jar
   (rebuild); the fan catalyst list is the block tag `#creativeengineering:fan_processing_catalysts/dragon_breathing`.
 
 ## 1. Overview
 
 - **IE Sawmill:** takes a log or plank and a sawblade, outputs the recipe's result plus sawdust. IE picks the first
-  recipe whose input matches and stops, so with several recipes for one input (planks → stairs, door, slab...) only
+  recipe whose input matches and stops, so with several recipes for one input (planks -> stairs, door, slab...) only
   one is reachable, and which one depends on recipe-map order.
 - **Create fans:** an encased fan blowing through a catalyst block (water, lava, fire, soul fire) processes items in
   its stream (washing, smelting, smoking, haunting). Create: Halitosis (1.20) added a dragon-head catalyst; it isn't
@@ -40,22 +60,22 @@
 
 ### 2.1 Sawblade routing
 
-- **Blade:** `creativeengineering:precision_sawblade` (patcherMod item, 5000 durability, not enchantable, not
+- **Blade:** `creativeengineering:precision_sawblade` (Creative Common item, 5000 durability, not enchantable, not
   repairable), in `#forge:sawblades` so the sawmill accepts it. Its `{Profile:"<shape>"}` NBT picks the recipe; a plain
   IE sawblade has none. The tooltip shows "Sawmill profile: Stairs" or "Unprogrammed".
 - **Rule** (`SawbladeRouting.route`): among recipes whose input matches,
   1. a recipe whose `"blade"` equals the blade's profile;
-  2. else the first recipe with no `"blade"` (the default, e.g. planks → slab);
+  2. else the first recipe with no `"blade"` (the default, e.g. planks -> slab);
   3. else nothing: the item passes through unchanged.
 - **Profiles** (from the generator's `profileFor`): `stairs`, `fence_gate`, `fence`, `door`, `trapdoor`,
   `pressure_plate`, `button`, `sign`, `railing`, `ladder`, `vertical_slab`, `vertical_planks`. Slabs and anything
   unrecognised are the default.
 - **Making a blade:** Engineer's Workbench, `precision_sawblades` blueprint (steel plate + sawblade + steel rod over
   blue dye and paper, or over an empty schematic): IE sawblade + a shape reference (any `#minecraft:wooden_stairs`,
-  `#creativeengineering:vertical_planks`, `#creativeengineering:railings`, ...) + 2 steel plates → precision sawblade
+  `#creativeengineering:vertical_planks`, `#creativeengineering:railings`, ...) + 2 steel plates -> precision sawblade
   with that profile. 12 recipes, one per profile.
-- **Recipes:** 211 sawmill JSONs in patcherMod's `data/creativeengineering/recipes/sawmill/` (800 RF, sawdust
-  secondary, optional `"blade"`), plus 2 non-wood ones in `kubejs/data/creativeengineering/recipes/sawmill/` (layered
+- **Recipes:** 211 sawmill recipes `creativeengineering:sawmill/<input>-<output>` (800 RF, sawdust
+  secondary, optional `"blade"`), written at load by [wood_types.js](../kubejs/data/creativeengineering/kubejs/wood/wood_types.js), plus 2 non-wood ones in `kubejs/data/creativeengineering/recipes/sawmill/` (layered
   obsidian, rose quartz).
 
 ### 2.2 Dragon Breathing (Create fan processing)
@@ -66,7 +86,7 @@
 - **Priority 500**, above washing (400), so a dragon head standing in water still breathes.
 - **Effects:** purple dust and dragon's breath particles in the stream; mobs and players in it take 4 dragon's breath
   damage per hit (ignores armor).
-- **Recipes** ([dragon_breathing.js](../kubejs/server_scripts/magic/dragon_breathing.js), `R.dragonBreathing`):
+- **Recipes** ([dragon_breathing.js](../kubejs/data/creativemagic/kubejs/magic/dragon_breathing.js), `R.dragonBreathing`):
 
 | In | Out |
 |---|---|
@@ -85,11 +105,11 @@
 
 ### 2.3 Components
 
-Every component has three recipes and a disassembly. Crafting: 4 of the part (`P P / _C_ / P P`) around a centre;
-sequenced assembly: the centre as base, deploy 1 part, 3 loops; blueprint (`components`): 2 parts + the centre.
-Disassembly (`disassembly_components` blueprint): component → 2 parts, centre lost.
+Every component has three recipes and a disassembly. Crafting: 4 of the part (`P P / _C_ / P P`) around a center;
+sequenced assembly: the center as base, deploy 1 part, 3 loops; blueprint (`components`): 2 parts + the centre.
+Disassembly (`disassembly_components` blueprint): component -> 2 parts, center lost.
 
-| Component | Name | Part | Centre (crafting / assembly) | Centre (blueprint) |
+| Component | Name | Part | Center (crafting / assembly) | Center (blueprint) |
 |---|---|---|---|---|
 | iron (IE) | Iron Mechanical | iron plate | copper rod | **copper ingot** (F4) |
 | steel (IE) | Steel Mechanical | steel plate | iron rod | iron rod |
@@ -117,10 +137,10 @@ blocks are IE's LV and MV; the pack adds 9 coil items and 10 coil blocks).
 
 | Make | Crafting | Sequenced assembly | Blueprint (`electricalcomponents`) | Disassembly blueprint |
 |---|---|---|---|---|
-| Wire coil | 4 wire + spool → 4 | spool, deploy wire, 3 loops → 4 | 6 wire + spool → 8 | 4 coils → 3 wire (`disassembly_wire_coils`) |
-| Coil block | 8 coils around an iron rod | iron rod, deploy coil, 6 loops | 4 coils + iron rod | block → 4 coils (`disassembly_coil_blocks`) |
-| HV wire coil (`immersiveengineering:wirecoil_steel`) | 2 steel + 2 aluminum wire + spool → 4 | spool, steel then aluminum wire, 3 loops → 8 | 3 steel + 3 aluminum wire + spool → 8 | 8 coils → 3 steel or 3 aluminum wire |
-| HV coil block (`immersiveengineering:coil_hv`) | 8 HV coils around an iron rod | 6 loops | 4 HV coils + iron rod | wirecutter + block → 4 HV coils |
+| Wire coil | 4 wire + spool -> 4 | spool, deploy wire, 3 loops -> 4 | 6 wire + spool -> 8 | 4 coils -> 3 wire (`disassembly_wire_coils`) |
+| Coil block | 8 coils around an iron rod | iron rod, deploy coil, 6 loops | 4 coils + iron rod | block -> 4 coils (`disassembly_coil_blocks`) |
+| HV wire coil (`immersiveengineering:wirecoil_steel`) | 2 steel + 2 aluminum wire + spool -> 4 | spool, steel then aluminum wire, 3 loops -> 8 | 3 steel + 3 aluminum wire + spool -> 8 | 8 coils -> 3 steel or 3 aluminum wire |
+| HV coil block (`immersiveengineering:coil_hv`) | 8 HV coils around an iron rod | 6 loops | 4 HV coils + iron rod | wirecutter + block -> 4 HV coils |
 
 Coil blocks are KubeJS blocks ([coil_blocks.js](../development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/items/coil_blocks.js)): metal, hardness
 3, pickaxe, iron tier.
@@ -130,7 +150,7 @@ Coil blocks are KubeJS blocks ([coil_blocks.js](../development/creativeEngineeri
 - **Items:** `creativeengineering:sample_syringe` (empty) and 7 filled ones (cow, pig, chicken, sheep, rabbit, cod,
   salmon), all unstackable, filled ones glinting; filled ones leave the empty syringe behind when used in crafting.
   Separate items rather than NBT so recipes can match by plain id.
-- **Use:** right-click or hit a sampleable mob with the empty syringe in the main hand → it becomes the matching filled
+- **Use:** right-click or hit a sampleable mob with the empty syringe in the main hand -> it becomes the matching filled
   syringe, bottle-fill sound, "Sampled Cow." in chat. A filled syringe says "This syringe already has a sample."
 - **Mobs:** cow, pig, chicken, sheep, rabbit, cod, salmon, and a More Mooblooms moobloom (gives a cow sample).
 - **Recipe:** iron rod + 4 glass panes + iron plate. Filled syringes start the cultivated meat cultures
@@ -149,9 +169,13 @@ Coil blocks are KubeJS blocks ([coil_blocks.js](../development/creativeEngineeri
     recipe.
   - The routing classes are force-loaded at startup (`CreativeEngineering.java` lines 262-269): the mixin applies on the
     first sawmill tick, and a late class load there once crashed.
-- **Sawmill recipes:** [generation_scripts/sawmill.js](../kubejs/generation_scripts/sawmill.js) is a node script that
-  writes JSONs into `generation_scripts/recipes/sawmill/`, copied by hand into patcherMod and rebuilt. They're JSON, not
-  `NCH.ieSawmill`, because kubejs-immersive-engineering's sawmill schema breaks secondaries.
+- **Sawmill recipes:** [wood_types.js](../kubejs/data/creativeengineering/kubejs/wood/wood_types.js) walks its species table in `ServerEvents.highPriorityData` and calls NCH `sawmillRaw`
+  (Creative Common), which adds each recipe as raw datapack JSON (`creativeengineering:recipes/sawmill/<input>-<output>.json`,
+  with `forge:mod_loaded` conditions). Raw JSON, not the recipe event, because kubejs-immersive-engineering's sawmill schema
+  breaks secondaries and the `blade` field. Logs and wood: 6 planks, 1600 RF, bark (stripping) plus sawdust (nether: roots);
+  stripped: 6 planks, 800 RF; planks: one recipe per form, blade profile from the form (`sawBlades`); vanilla-shaped species
+  keep IE's own planks -> slab. Replaced the node generator `generation_scripts/sawmill.js` and its 211 jar JSONs on
+  2026-11-21 (Rhino harness: 211 of 211 identical).
 - **Fan type:** ported from Create: Halitosis. `DragonBreathingFanProcessingType` registers into Create's
   `FanProcessingTypeRegistry` at common setup; `DragonBreathingRecipe` / `DragonBreathingRecipeType` are a
   `ProcessingRecipe` type `creativeengineering:dragon_breathing`; `CatalystUtils` reads the skull's direction.
@@ -196,22 +220,27 @@ Coil blocks are KubeJS blocks ([coil_blocks.js](../development/creativeEngineeri
 
 ### Findings (2026-10-18)
 
-- **F1. The sawmill recipes are on a manual pipeline.** `node sawmill.js` → hand copy into patcherMod → jar rebuild,
-  211 copies. The file's TODO plans an NCH helper adding them as raw JSON from `ServerEvents.highPriorityData`.
+- **F1. The sawmill recipes were on a manual pipeline.** `node sawmill.js` -> hand copy -> jar rebuild, 211 copies. Moved
+  2026-11-21 to NCH `sawmillRaw` in `ServerEvents.highPriorityData` (section 3); in-game check pending (blade and secondaries).
   In [TODO](todo/TODO.md) `engineering/sawmill-and-components #2`.
 - **F2. JEI probably can't tell which blade a sawmill recipe needs. Your call.** The `"blade"` field is the pack's; IE's
   JEI page shows input and output only, so oak planks shows a dozen outputs with no hint which blade makes which.
   Check in game (EN-04); a tooltip line or a JEI info page would fix it.
+  Ruling (owner, 2026-11-22, plan_easy_fixes_1122.md D5): a JEI info page per blade, no tooltip line. Built 2026-11-22:
+  `kubejs/assets/creativeengineering/kubejs/engineering/jei_info.js` (pages on the sawblade and the precision sawblade; JEI
+  shows every Profile as one item, so one page lists all 12 shapes); the Engineering jar now copies that client tree
+  (`build.gradle` scriptTrees). Test CQ-EN-26.
 - **F3. Raw JSON and literal ids:** the 12 blueprint recipes are hand-written files in
   `kubejs/data/creativeengineering/recipes/blueprint/`, and the `vertical_planks` / `railings` shape tags in
   [engineeringtags.js](../kubejs/data/creativeengineering/kubejs/tags/engineeringtags.js) list literal ids, against the NCH /
   item-dictionary rules (`R.ieBlueprint` handles NBT outputs).
-- **F4. Component centres differ by route. Your call.** The iron component's blueprint takes a copper ingot where
+- **F4. Component centers differ by route. Your call.** The iron component's blueprint takes a copper ingot where
   crafting and assembly take a copper rod; the diamond component's blueprint takes a gold component where the others
-  take an electrum one. Pick one centre each. The comments are off too ("4 plates around a copper ingot", "deploy 3
+  take an electrum one. Pick one center each. The comments are off too ("4 plates around a copper ingot", "deploy 3
   plates onto a copper ingot", "2 plates + 1 copper ingot"). Owner asked for more info 2026-10-30 (brief recommends the copper rod and the electrum
   component).
-- **F5. Component tier names are decided in the item names but not in the code comments.** `components.js` lines 18 and
+- **F5.** FIXED 2026-11-21 (TODO `engineering/sawmill-and-components #6`, plan_owner_rows_1120.md D2): the comments in
+  `kubejs/data/creativeengineering/kubejs/engineering/components.js` read `--- Light ---` / `--- Heavy ---`. Was: **Component tier names are decided in the item names but not in the code comments.** `components.js` lines 18 and
   22 still say `--- Light? ---` / `--- Dense? ---`; the items are already "Aluminum Light Component" and "Uranium Heavy
   Component". [TODO](todo/TODO.md) `engineering/sawmill-and-components #6` lists this as undecided; it can be closed by deleting the comments, or the
   names changed. DECIDED 2026-10-29: rename to Light / Heavy when usage becomes clear, keeping the adjective order
@@ -220,7 +249,7 @@ Coil blocks are KubeJS blocks ([coil_blocks.js](../development/creativeEngineeri
   disassembly comments say a screwdriver or wire cutters is spent per craft; only the HV coil block's recipe lists the
   wirecutter. The wire-coil one also says "6 wire coils" (code: 4), and the HV assembly comment says 4 coils (code:
   8). Either add the tool or fix the comments.
-- **F7. The bucket → shulker shell fan recipe eats buckets** 3 times in 4. Intended as a cost, or add the bucket back as
+- **F7. The bucket -> shulker shell fan recipe eats buckets** 3 times in 4. Intended as a cost, or add the bucket back as
   a 75% output. DECIDED 2026-10-29: keep (3 in 4 eaten); nothing to build.
 - **F8. `cultivated_meat.js` redefines `i.culture_base`** (line 18) although `item_dict.js` already has it. Harmless
   (same value), against the define-once rule. Belongs to backlog row 20.
@@ -267,63 +296,71 @@ Brief: [briefs/engineering_dreams-and-desires.md](briefs/engineering_dreams-and-
 
 ## 5. File map
 
-- Sawmill: patcherMod [sawmill/](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/sawmill/) (`SawbladeRouting`, `duck/SawmillProcessExt`, `duck/SawmillRecipeExt`), mixins `SawmillProcessMixin`, `SawmillRecipeMixin`, `SawmillRecipeSerializerMixin`, [item/PrecisionSawbladeItem.java](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/item/PrecisionSawbladeItem.java), `data/forge/tags/items/sawblades.json`, `data/creativeengineering/recipes/sawmill/` (211); [generation_scripts/sawmill.js](../kubejs/generation_scripts/sawmill.js); `kubejs/data/creativeengineering/recipes/{blueprint,sawmill}/`; [blueprints.js](../kubejs/data/creativeengineering/kubejs/engineering/blueprints.js) (blueprint item); [tooltips.js](../kubejs/client_scripts/tooltips.js) line 446.
-- Fan: patcherMod [fan/](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/fan/), [compat/DragonBreathingJEI.java](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/compat/DragonBreathingJEI.java), `data/creativeengineering/tags/blocks/fan_processing_catalysts/dragon_breathing.json`; [dragon_breathing.js](../kubejs/server_scripts/magic/dragon_breathing.js); `NCH.dragonBreathing`.
+- Sawmill: Creative Common [sawmill/](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/sawmill/) (`SawbladeRouting`, `duck/SawmillProcessExt`, `duck/SawmillRecipeExt`), mixins `SawmillProcessMixin`, `SawmillRecipeMixin`, `SawmillRecipeSerializerMixin`, [item/PrecisionSawbladeItem.java](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/item/PrecisionSawbladeItem.java), `data/forge/tags/items/sawblades.json`, [wood_types.js](../kubejs/data/creativeengineering/kubejs/wood/wood_types.js) (sawmill recipes, NCH `sawmillRaw`); `kubejs/data/creativeengineering/recipes/{blueprint,sawmill}/`; [blueprints.js](../kubejs/data/creativeengineering/kubejs/engineering/blueprints.js) (blueprint item); [tooltips.js](../kubejs/client_scripts/tooltips.js) line 446.
+- Fan: Creative Common [fan/](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/fan/), [compat/DragonBreathingJEI.java](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/compat/DragonBreathingJEI.java), `data/creativeengineering/tags/blocks/fan_processing_catalysts/dragon_breathing.json`; [dragon_breathing.js](../kubejs/data/creativemagic/kubejs/magic/dragon_breathing.js); `NCH.dragonBreathing`.
 - Components and coils: [items/components.js](../development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/items/components.js), [items/coil_blocks.js](../development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/items/coil_blocks.js), [components.js](../kubejs/data/creativeengineering/kubejs/engineering/components.js), [metal_base_materials.js](../kubejs/data/creativeengineering/kubejs/metal/metal_base_materials.js), [transition_items.js](../development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/changes/transition_items.js).
-- Exclusive outputs: patcherMod [fan/ExclusiveResults.java](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/fan/ExclusiveResults.java), `fan/duck/ProcessingRecipeExt`, mixins `ProcessingRecipeMixin`, `ProcessingRecipeSerializerMixin`; `NCH.ddSanding`; rose quartz recipe in [redstone.js](../kubejs/data/creativeengineering/kubejs/engineering/redstone.js).
+- Exclusive outputs: Creative Common [fan/ExclusiveResults.java](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/fan/ExclusiveResults.java), `fan/duck/ProcessingRecipeExt`, mixins `ProcessingRecipeMixin`, `ProcessingRecipeSerializerMixin`; `NCH.ddSanding`; rose quartz recipe in [redstone.js](../kubejs/data/creativeengineering/kubejs/engineering/redstone.js).
 - Result pools: [fan/ResultPools.java](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/fan/ResultPools.java), [compat/ResultPoolsJei.java](../development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/compat/ResultPoolsJei.java), mixins `ProcessingRecipeMixin`, `ProcessingRecipeSerializerMixin`, `CrushingOutputCapMixin`, `ProcessingInventoryMixin`, `JeiCrushingPoolsMixin`, `JeiMillingPoolsMixin`; helper `_pooledProcessing` in neoCraftHelper.js
 - Syringe: [items/sample_syringe.js](../kubejs/startup_scripts/items/sample_syringe.js), [func/sample_syringe.js](../kubejs/startup_scripts/func/sample_syringe.js), [server_scripts/engineering/sample_syringe.js](../kubejs/data/creativeengineering/kubejs/engineering/sample_syringe.js).
 
 ## 6. Offline checks
 
-None scripted. `node kubejs/generation_scripts/sawmill.js` regenerates the sawmill JSONs; diff them against
-patcherMod's copies to see whether the jar is current.
+None scripted. The sawmill recipes are written at load (no generated files to diff).
 
 ## 7. In-game test suite
 
-- [ ] **EN-01 Plain blade default:** IE Sawmill with a plain sawblade, feed oak planks → oak slabs (and sawdust).
+- [ ] **EN-01 Plain blade default:** IE Sawmill with a plain sawblade, feed oak planks -> oak slabs (and sawdust).
 - [ ] **EN-02 Profiled blade:** make a stairs precision sawblade (blueprint: sawblade + any wooden stairs + 2 steel
-  plates), install it, feed oak planks → oak stairs. Tooltip says "Sawmill profile: Stairs".
-- [ ] **EN-03 Fallback:** install a `sign` blade, feed something with no sign recipe but a default (e.g. a log) → the
+  plates), install it, feed oak planks -> oak stairs. Tooltip says "Sawmill profile: Stairs".
+- [ ] **EN-03 Fallback:** install a `sign` blade, feed something with no sign recipe but a default (e.g. a log) -> the
   default output.
-- [ ] **EN-04 JEI (F2):** JEI on oak planks (U) → note whether the sawmill pages say which blade each output needs.
-- [ ] **EN-05 Client matches:** watch items in the running sawmill with a door blade → the item shown on the saw is the
+- [ ] **EN-04 JEI (F2):** JEI on oak planks (U) -> note whether the sawmill pages say which blade each output needs. Since 2026-11-22 the answer is the blade info pages: CQ-EN-26.
+- [ ] **EN-05 Client matches:** watch items in the running sawmill with a door blade -> the item shown on the saw is the
   door path's, and the output is a door.
-- [ ] **EN-06 Reload mid-cut:** `/reload` (or leave and rejoin) while planks are in a profiled sawmill → they finish as
+- [ ] **EN-06 Reload mid-cut:** `/reload` (or leave and rejoin) while planks are in a profiled sawmill -> they finish as
   the profiled output; no crash.
-- [ ] **EN-07 Dragon Breathing:** encased fan blowing into the back of a dragon head, drop cobblestone in the stream →
+- [ ] **EN-07 Dragon Breathing:** encased fan blowing into the back of a dragon head, drop cobblestone in the stream ->
   end stone; purple particles.
-- [ ] **EN-08 Thick potion → dragon's breath:** throw a thick potion into the stream → dragon's breath bottle.
-- [ ] **EN-09 Orientation:** rotate the head so it faces sideways to the fan → no processing.
-- [ ] **EN-10 Over water:** dragon head in a water source in the stream → still Dragon Breathing, not washing.
-- [ ] **EN-11 Stream damage:** stand in the stream → about 4 damage at a time, armor doesn't reduce it.
-- [ ] **EN-12 JEI page:** JEI shows "Dragon Breathing" with the fan and dragon head as catalysts, bucket → shulker shell
+- [ ] **EN-08 Thick potion -> dragon's breath:** throw a thick potion into the stream -> dragon's breath bottle.
+- [ ] **EN-09 Orientation:** rotate the head so it faces sideways to the fan -> no processing.
+- [ ] **EN-10 Over water:** dragon head in a water source in the stream -> still Dragon Breathing, not washing.
+- [ ] **EN-11 Stream damage:** stand in the stream -> about 4 damage at a time, armor doesn't reduce it.
+- [ ] **EN-12 JEI page:** JEI shows "Dragon Breathing" with the fan and dragon head as catalysts, bucket -> shulker shell
   at 25%.
-- [ ] **EN-13 Component routes:** JEI on the gold component → crafting (4 gold plates + copper wire), sequenced assembly
+- [ ] **EN-13 Component routes:** JEI on the gold component -> crafting (4 gold plates + copper wire), sequenced assembly
   (3 loops), blueprint (2 plates + copper wire), disassembly (2 plates).
-- [ ] **EN-14 IE components replaced:** JEI on the iron mechanical component → only the pack's recipes, not IE's.
-- [ ] **EN-15 Coils:** 4 aluminum wire + spool → 4 aluminum wire coils; 8 around an iron rod → an aluminum coil block;
+- [ ] **EN-14 IE components replaced:** JEI on the iron mechanical component -> only the pack's recipes, not IE's.
+- [ ] **EN-15 Coils:** 4 aluminum wire + spool -> 4 aluminum wire coils; 8 around an iron rod -> an aluminum coil block;
   the workbench disassembly gives 4 coils back.
-- [ ] **EN-16 HV coil:** 2 steel + 2 aluminum wire + spool → 4 HV wire coils.
-- [ ] **EN-17 Syringe:** right-click a cow with an empty syringe → glinting Sample Syringe (Cow), "Sampled Cow."; a
-  moobloom gives the cow one too; right-click a zombie → nothing. Hitting a cow with the empty syringe samples it too
+- [ ] **EN-16 HV coil:** 2 steel + 2 aluminum wire + spool -> 4 HV wire coils.
+- [ ] **EN-17 Syringe:** right-click a cow with an empty syringe -> glinting Sample Syringe (Cow), "Sampled Cow."; a
+  moobloom gives the cow one too; right-click a zombie -> nothing. Hitting a cow with the empty syringe samples it too
   (F10, fixed 2026-10-22).
-- [ ] **EN-18 Syringe used up:** cow syringe + culture base + slimeball → culture beef, empty syringe left in the grid.
-- [ ] **EN-19 Sanding split:** encased fan through sand onto a belt, 64 rose quartz through it → exactly 64 items out,
+- [ ] **EN-18 Syringe used up:** cow syringe + culture base + slimeball -> culture beef, empty syringe left in the grid.
+- [ ] **EN-19 Sanding split:** encased fan through sand onto a belt, 64 rose quartz through it -> exactly 64 items out,
   about 51 rose quartz and 13 polished; no stack ever grows or loses items.
-- [ ] **EN-20 Loop:** feed the rough output back through the fan (funnel loop) until none is left → 64 polished.
-- [ ] **EN-21 JEI and log:** *Recipe and log half: scratch server PASSED r1031 (2026-10-31, SQ-EN-21, -21b).* JEI on rose quartz (U) → the D&D sanding page shows only the pack recipe (80 % / 20 %), not
+- [ ] **EN-20 Loop:** feed the rough output back through the fan (funnel loop) until none is left -> 64 polished.
+- [ ] **EN-21 JEI and log:** *Recipe and log half: scratch server PASSED r1031 (2026-10-31, SQ-EN-21, -21b).* JEI on rose quartz (U) -> the D&D sanding page shows only the pack recipe (80 % / 20 %), not
   D&D's 100 % one; `latest.log` has no `[exclusive-results]` warning.
-- [ ] **EN-22 Pools roll:** crushing wheels, 200 flesh in stacks of 64 → every crush gives exactly 1 meat-pool item, the
+- [ ] **EN-22 Pools roll:** crushing wheels, 200 flesh in stacks of 64 -> every crush gives exactly 1 meat-pool item, the
   totals match [plan_flesh_recipes.md](plan_flesh_recipes.md) section 3 within sampling error, nothing is lost (count the
   output); repeat on a millstone with a few flesh. Run as VH-17.
-- [ ] **EN-23 Pools JEI:** JEI on flesh (R) → crushing page with 4 output slots (meat, bone, eye, misc) cycling their items,
+- [ ] **EN-23 Pools JEI:** JEI on flesh (R) -> crushing page with 4 output slots (meat, bone, eye, misc) cycling their items,
   the shown item's tooltip has its chance and the pool line ("1 pick from this group", "75% chance of 1 pick from this
   group"); the millstone page shows the same 4 slots in a 2x2 grid; JEI on hoglin ear (R) finds both pages; other
   crushing and milling pages (e.g. any ore) are unchanged. Run as VH-18.
 - [ ] **EN-24 No regressions:** rose quartz sanding (EN-19) still exclusive; a crushing wheel with a stack of a normal
   ore still outputs all of it; a crushing wheel or saw placed before the update loads with its items; no `[result-pools]`
   line or Create "has more outputs" warning in `latest.log`.
+
+Sawmill recipes written at load (F1, 2026-11-21):
+
+- [ ] **EN-25 Raw sawmill recipes survive kubejs-immersive-engineering:** `latest.log` has `[wood] 211 IE sawmill recipes
+  written` and no NCH error from `sawmillRaw`; `/kubejs reload server_scripts` or `/reload` keeps them. IE Sawmill with a
+  plain sawblade: oak log -> 6 oak planks, oak bark and sawdust, stripped oak log as the stripped stage; crimson stem ->
+  crimson scales and crimson roots; ancient planks -> 2 ancient planks slabs. A `button` precision sawblade on twisted
+  planks -> twisted button, a `vertical_slab` blade on oak planks -> 2 oak vertical slabs. JEI on oak planks (U) lists the
+  `creativeengineering:sawmill/` recipes with their sawdust secondary. Queue SQ-EN-25 (Create saw rows included), CQ-EN-25.
 
 ## 8. History
 
@@ -338,7 +375,11 @@ patcherMod's copies to see whether the jar is current.
   `coil_block_<metal>`); the coil transition items keep their `kubejs:incomplete_coil_<metal>` ids and now take their
   sprite from `i.wire_coil_<metal>` (`transition_items.js`). No recipe change.
 - 2026-10-30: exclusive chance outputs for Create processing recipes and rose quartz sand blasting
-  (`engineering/dreams-and-desires #3`); tests EN-19 to EN-21. patcherMod 1.1.04 built, not installed.
+  (`engineering/dreams-and-desires #3`); tests EN-19 to EN-21. Creative Common 1.1.04 built, not installed.
+- 2026-11-21: F5 fixed: component tier comments read Light / Heavy (plan_owner_rows_1120.md D2). No recipe change.
+- 2026-11-21: F1: sawmill recipes written at load by `wood_types.js` through NCH `sawmillRaw` (`engineering/sawmill-and-components #2`,
+  plan_wood_bucket_batch_1121.md P2 item 4); `generation_scripts/sawmill.js` and the 211 jar JSONs deleted. Rhino harness: 211 of
+  211 recipes identical to the old JSONs. Create saw rows gained twisted button and pressure plate. Test EN-25.
 
 ## Owner notes (scratchpad 2026-11-07)
 

@@ -21,10 +21,35 @@ rename the two books.
   Files: `defaultconfigs/solcarrot-server.toml`, `config/solcarrot-client.toml` (copies under `configs_edited/`).
 - Names: `kubejs/assets/creativedelight/kubejs/creativedelight/names.js` (food code lives in the Creative Delight tree).
   No resource-pack zip sets either mod's lang.
-- Jar: `~/.local/share/atlauncher/downloads/SoL-Carrot-1.19.2-1.14.0.jar` -> `mods/`: copied 2026-11-13 (it was never copied on 11-10, which caused the "carrot book not found" report, TODO `food/types-and-tuning #34`).
+- Jar: `~/.local/share/atlauncher/downloads/SoL-Carrot-1.19.2-1.14.0.jar` -> `mods/`: copied 2026-11-13 (it was never copied on 2026-11-10, which caused the "carrot book not found" report, TODO `food/types-and-tuning #34`).
   `mod_sides.md` row added (both).
 - Placed pie and cake bites unlock their slice in both books (plan P1, `PlacedFoodSol$CarrotBridge`). Unlock ignores
   Apple Pie's complexity config.
+
+## Sorting (Raspberry Pie, built 2026-11-19)
+
+Plan: [plan_diet_books.md](plan_diet_books.md) phase 2 (TODO `food-tuning #12` to `#15`). Code in Raspberry Pie
+(`development/solRaspberryPie`), mixins gated on `solcarrot` 1.19.2-1.14.0. Carrot itself sorts both lists by one
+fixed key (its own name lookup) and stores eaten foods without order.
+
+- **Uneaten foods:** client config `[foodDictionary] uneatenSort` in `solraspberrypie-client.toml`: `MOD_NAME`
+  (default: mod id, then name), `NAME` (A-Z), `EASIEST` (lowest Apple Pie complexity first, then lower nutrition),
+  `HIGHEST_FOOD` (nutrition), `HIGHEST_SATURATION` (saturation points: nutrition x modifier x 2), `HIGHEST_DIVERSITY`
+  (complexity; was `HARDEST`), `CUSTOM` (since 2026-11-20, plan_diet_books_r2.md A8). A config still on a removed value
+  resets to the default.
+- **Custom order:** `[foodDictionary] customOrder`, item ids listed first in their order, the rest after (uneaten
+  order; mod and name when that is `CUSTOM` too). Empty (default) = `CUSTOM` hidden: the button skips it and a config
+  on it sorts as the uneaten order. To be filled with the JEI food family order (`food-tuning #15`).
+- **Eaten foods:** a sort button at the top right of the eaten-foods pages (after Sophisticated Backpacks' sort-type
+  button, own code: a click steps to the next state, the tooltip names it, an item icon per state): newest unlock
+  first (golden carrot), latest eaten first (clock; Apple Pie's meal memory, foods it no longer remembers last),
+  highest food (cooked beef), highest saturation (rabbit stew), highest diversity (suspicious stew), custom (book and
+  quill, only while configured); ties in the uneaten order. The old "uneaten order" state is gone (2026-11-20). The state is `[foodDictionary] eatenSort`. Unlock order is stored from the first eat after
+  2026-11-19 (NBT `solrp_unlockOrder` on Carrot's list, synced and kept through death); older unlocks sort after the
+  ordered ones, in the uneaten order.
+- **Mouse wheel** flips one page per notch.
+- Later: a hand-made type sort mirroring the JEI food family order (`food-tuning #15`).
+- Tests: CQ-FDI-01 to -04 (drafts until the owner's look-check).
 
 ## Tests (prefix FDI)
 
@@ -32,13 +57,11 @@ Scratch run r1115 (2026-11-15, [scratch_run_2026-11-15.md](testing/scratch_run_2
 
 Scratch run r1114 (2026-11-14, [scratch_run_2026-11-14.md](testing/scratch_run_2026-11-14.md) 8): SQ-FDI-01, -02 PASS (no Carrot hearts; max health 22 is the Raspberry Pie rung; the batch's 20th food, pumpkin pie, is not edible in this pack: swap it); SQ-FDI-03 FAIL: bitten cakes become Supplementaries directional cakes and count in neither book (TODO `food/types-and-tuning #39`).
 
-| ID | Test | Pass |
-|---|---|---|
-| FDI-01 | Boot with the jar; `grep -n "solcarrot\|Failed to parse" logs/latest.log` | mod listed, no errors |
-| FDI-02 | Craft book + potato and book + carrot | Diet Tracker and Food Dictionary; names right in JEI, tooltip and the keybind screen ("Open Diet Tracker") |
-| FDI-03 | Open the Food Dictionary, eat a new food | it moves to Already Tasted; no chat message, particles, sound or tooltip line; max health stays 10 hearts after 20 foods |
-| FDI-04 | Food Dictionary lists modded foods (Creative Delight, Rustic Delight) and not lunchboxes or cans' containers | listed as expected; note foods that should not be there |
-| FDI-05 | Diet Tracker still works and its benefits are unchanged | as before |
+- [ ] **FDI-01:** Boot with the jar; `grep -n "solcarrot|Failed to parse" logs/latest.log` -> mod listed, no errors
+- [ ] **FDI-02:** Craft book + potato and book + carrot -> Diet Tracker and Food Dictionary; names right in JEI, tooltip and the keybind screen ("Open Diet Tracker")
+- [ ] **FDI-03:** Open the Food Dictionary, eat a new food -> it moves to Already Tasted; no chat message, particles, sound or tooltip line; max health stays 10 hearts after 20 foods
+- [ ] **FDI-04:** Food Dictionary lists modded foods (Creative Delight, Rustic Delight) and not lunchboxes or cans' containers -> listed as expected; note foods that should not be there
+- [ ] **FDI-05:** Diet Tracker still works and its benefits are unchanged -> as before
 
 ## Plan 2026-11-10: world slices, lunchboxes (BUILT 2026-11-10, not installed, not run)
 
@@ -105,13 +128,11 @@ and make food eaten out of a lunchbox register as the food.
 
 ### Plan tests
 
-| ID | Test | Pass |
-|---|---|---|
-| FDI-06 | Bite a placed Farmer's Delight pie, a vanilla cake, a Creative Delight cake | each unlocks its slice (cake: D1) in the Food Dictionary; Diet Tracker still records it |
-| FDI-07 | Cut a pie with a knife | nothing unlocks until the slice is eaten |
-| FDI-08 | Open both books | no lunchbox, lunchbag or other lunchbox tier listed |
-| FDI-09 | Eat a food out of a lunchbox | the food, not the lunchbox, is tasted in both books; Diet Tracker queue gets one entry |
-| FDI-10 | Put each food kind into a lunchbox | the blacklist did not change what the lunchbox accepts |
+- [ ] **FDI-06:** Bite a placed Farmer's Delight pie, a vanilla cake, a Creative Delight cake -> each unlocks its slice (cake: D1) in the Food Dictionary; Diet Tracker still records it
+- [ ] **FDI-07:** Cut a pie with a knife -> nothing unlocks until the slice is eaten
+- [ ] **FDI-08:** Open both books -> no lunchbox, lunchbag or other lunchbox tier listed
+- [ ] **FDI-09:** Eat a food out of a lunchbox -> the food, not the lunchbox, is tasted in both books; Diet Tracker queue gets one entry
+- [ ] **FDI-10:** Put each food kind into a lunchbox -> the blacklist did not change what the lunchbox accepts
 
 ## History
 

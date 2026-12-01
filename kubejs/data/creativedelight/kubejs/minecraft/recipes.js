@@ -1,11 +1,11 @@
 // requires: creativedelight
 // Vanilla food and kitchen recipe changes. Non-member file: recipe ids are creativedelight:<type>/<suffix>
-// (global.CD.recipes). Moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged.
+// (global.CD.recipes).
 ServerEvents.recipes(e => {
 	if (!global.CD) return
 
 	var i = global.item
-	var R = global.NCH
+	var R = global.NCH.forPack('creativedelight')
 
 	global.CD.recipes(() => {
 
@@ -16,13 +16,16 @@ ServerEvents.recipes(e => {
 		// Bamboo bowl: the vanilla bowl shape in bamboo, 1 bowl (planks give 4, so bamboo isn't the cheap route).
 		// TODO cooking/kitchen #10
 		R.shaped(i.bowl, ['B B', ' B '], { B: i.bamboo }, e, 'bowl_from_bamboo')
+		// Glass bottle: 3 glass give 4 bottles [3], as the mason jar (items/jars #12, plan_small_fixes_1116.md P2)
+		R.remove({ id: 'minecraft:glass_bottle' }, e)
+		R.shaped(Item.of(i.glass_bottle, 4), ['G G', ' G '], { G: i.glass }, e, 'glass_bottle')
 
 		//######################### Sugar #########################
 		// Every sugar slot takes a sweetener tag by kind of recipe (TODO dishes/ingredients #3; tags in creativedelight/tags.js):
 		//   brewing (keg, wine)   sugar, powdered sugar, honey bottle, honeycomb
 		//   plain (not food)      sugar, powdered sugar: Botania, speed modules and upgrades, ethanol, potions, spider eye, blaze cake
 		//   drinks                sugar, powdered sugar, honey bottle (no honeycomb)
-		//   cooking (the rest)    sugar, powdered sugar, honey bottle, honeycomb (glycerol is no sugar since 2026-11-02)
+		//   cooking (the rest)    sugar, powdered sugar, honey bottle, honeycomb (glycerol is no sugar)
 		// The four passes are disjoint (a swapped slot holds a tag with sugar in it, so a later pass would match it again).
 		// Drinks: the drink food type, plus fluid drinks and the two drinks with no food type, by recipe id. Recipes that need
 		// real sugar (powdered sugar, sugar cube, powdered sugar bucket) are script-added on i.sugar, so no pass sees them.
@@ -32,7 +35,7 @@ ServerEvents.recipes(e => {
 		var PLAIN = [
 			{ mod: 'botania' }, { mod: 'prettypipes' }, { mod: 'securitycraft' },
 			{ id: 'pneumaticcraft:speed_upgrade' }, { type: 'pneumaticcraft:thermo_plant' }, { id: 'createaddition:mixing/bioethanol' },
-			{ id: 'create:compacting/blaze_cake' }, { output: 'minecraft:potion' }, { output: 'minecraft:fermented_spider_eye' },
+			{ id: 'create:compacting/blaze_cake' }, { output: i.potion }, { output: i.fermented_spider_eye },
 		]
 		var DRINK = [{ output: i.t_food_drink }].concat([
 			'create_confectionery:hot_chocolate_recipe', 'tmted:mixer/apple_cider',

@@ -313,7 +313,7 @@
 		"Check Hotbar" = false
 		"Unstackables Only" = false
 		#Any items you place in this list will be ignored by the restock feature
-		"Ignored Items" = ["botania:exchange_rod", "botania:dirt_rod", "botania:skydirt_rod", "botania:cobble_rod", "more_mooblooms:moobloom_spawn_egg"]
+		"Ignored Items" = ["botania:exchange_rod", "botania:dirt_rod", "botania:skydirt_rod", "botania:cobble_rod", "moremooblooms:moobloom_spawn_egg"]
 
 	[management.expanded_item_interactions]
 		"Enable Armor Interaction" = true
@@ -509,7 +509,7 @@
 		"Deepslate Tweak" = true
 		"Deepslate Tweak Needs Haste2" = true
 		#Master Librarians will offer to exchange Ancient Tomes, provided you give them a max-level Enchanted Book of the Tome's enchantment too.
-		"Librarians Exchange Ancient Tomes" = true
+		"Librarians Exchange Ancient Tomes" = false
 		#Applying a tome will also randomly curse your item
 		"Curse Gear" = false
 		#Allows combining tomes with normal books
@@ -540,7 +540,7 @@
 	"Renewable Spore Blossoms" = true
 	"Coral On Cactus" = true
 	"Glass Shard" = true
-	"Pig Litters" = true
+	"Pig Litters" = false
 	"Campfires Boost Elytra" = true
 	"Dyeable Item Frames" = true
 	"Slabs To Blocks" = true
@@ -1548,7 +1548,7 @@
 
 	[client.improved_tooltips]
 		"Attribute Tooltips" = true
-		"Food Tooltips" = true
+		"Food Tooltips" = false
 		"Shulker Tooltips" = true
 		"Map Tooltips" = true
 		"Enchanting Tooltips" = true
@@ -1643,7 +1643,7 @@
 	"Narrator Readout" = false
 	"Climate Control Remover" = false
 	"Enchantments Begone" = false
-	"Game Nerfs" = false
+	"Game Nerfs" = true
 	"Spawner Replacer" = false
 	"Adjustable Chat" = false
 	"Villager Rerolling Rework" = false
@@ -1724,9 +1724,9 @@
 		#Resets all villager discounts when zombified to prevent reducing prices to ridiculous levels
 		"Nerf Villager Discount" = true
 		#Makes Iron Golems not drop Iron Ingots
-		"Disable Iron Farms" = true
+		"Disable Iron Farms" = false
 		#Makes Boats not glide on ice
-		"Disable Ice Roads" = true
+		"Disable Ice Roads" = false
 		#Makes Sheep not drop Wool when killed
 		"Disable Wool Drops" = true
 		#Disables mob griefing for only specific entities
@@ -1741,7 +1741,7 @@
 		"Disable Mushroom Block Removal" = true
 		#Makes tripwire hooks unable to be duplicated
 		"Disable Tripwire Hook Dupe" = true
-		"Non Griefing Entities" = ["minecraft:creeper", "minecraft:enderman"]
+		"Non Griefing Entities" = ["minecraft:enderman"]
 		"Elytra Allowed Dimensions" = ["minecraft:the_end"]
 
 	[experimental.spawner_replacer]

@@ -5,9 +5,15 @@ ServerEvents.recipes(e => {
 	if (!global.CD) return
 
 	var i = global.item
-	var R = global.NCH
+	var R = global.NCH.forPack('creativedelight')
 
 	global.CD.recipes(() => {
+
+		//######################### Omelette #########################
+		// R13 (dishes/meals #23, plan_small_fixes_1116.md): 4 fried eggs -> 4 omelettes in the cooking pot; no furnace
+		// omelette (the smoker and campfire forms stay, so the skillet cooks it)
+		R.remove({ id: 'moredelight:omelette_smelting' }, e)
+		R.fdCooking([i.cooked_eggs, i.cooked_eggs, i.cooked_eggs, i.cooked_eggs], Item.of(i.omelette, 4), e, 'omelettes_from_fried_eggs', 0.35, 200)
 
 		//######################### Toast #########################
 		// Cheese Toast (more_delight.md 2.5): toast + a Flaxen Cheese Wedge, as the other toppings.
@@ -28,10 +34,10 @@ ServerEvents.recipes(e => {
 		// pot (sliced potatoes -> 2 baked potatoes; the tomato sauce's bowl is the dish's).
 		R.shapeless(i.diced_potatoes_with_egg_and_tomato, [Item.of(i.baked_potato, 2), i.cooked_eggs, i.tomato_sauce,
 			i.onion], e, 'diced_potatoes_with_egg_and_tomato_cooked_manual_only')
-		// Moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged: bone broth routes
+		// Bone broth routes
 		// (TODO dishes/ingredients #4) and pastas (no broth: the pot's bowl), same rule.
 		R.shapeless(i.carrot_soup, [i.bone_broth, i.milk, i.carrot, i.carrot, i.carrot], e, 'carrot_soup_cooked_manual_only')
-		R.shapeless(i.creamy_pasta_with_chicken_cuts, [i.milk, i.pasta, i.chicken_cuts_cooked, i.chicken_cuts_cooked, i.onion, i.bowl], e, 'creamy_pasta_with_chicken_cuts_cooked_manual_only')
-		R.shapeless(i.creamy_pasta_with_ham, [i.milk, i.pasta, i.smoked_ham, i.onion, i.onion, i.bowl], e, 'creamy_pasta_with_ham_cooked_manual_only')
+		R.shapeless(i.creamy_pasta_with_chicken_cuts, [i.any_cheese, i.pasta, i.chicken_cuts_cooked, i.chicken_cuts_cooked, i.onion, i.bowl], e, 'creamy_pasta_with_chicken_cuts_cooked_manual_only')
+		R.shapeless(i.creamy_pasta_with_ham, [i.any_cheese, i.pasta, i.smoked_ham, i.onion, i.onion, i.bowl], e, 'creamy_pasta_with_ham_cooked_manual_only')
 	})
 })

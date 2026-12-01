@@ -7,8 +7,8 @@ GR-30), [shields.md](../shields.md) (2.7 recipes, F5 banners, F8 Armor Trims smi
 (effects on this gear). Code: [end_gear.js](../../kubejs/server_scripts/equipment/end_gear.js),
 [tune_tools.js](../../kubejs/startup_scripts/func/tune_tools.js), [tune_armor.js](../../kubejs/startup_scripts/func/tune_armor.js),
 [equipmenttags.js](../../kubejs/server_scripts/tags/equipmenttags.js), [neoCraftHelper.js](../../development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js)
-(in the patcherMod jar since 2026-10; `cfg` 725-758, `echoAssembly` 1507, `felsicAssembly` 1520, `dragonAssembly` 1531),
-patcherMod `CEConfig.java` (`Crafting` 376-438, `DragonGear` 226-240), `mixin/SequencedAssemblyRecipeMixin.java`,
+(in the Creative Common jar since 2026-10; `cfg` 725-758, `echoAssembly` 1507, `felsicAssembly` 1520, `dragonAssembly` 1531),
+Creative Common `CEConfig.java` (`Crafting` 376-438, `DragonGear` 226-240), `mixin/SequencedAssemblyRecipeMixin.java`,
 `gear/AirBrakeHandler.java`. New test ids are placeholders (`GR-newN`), numbered when queued; GR-31 to GR-42 below are
 this brief's own proposals from 2026-10-21 (not in the writeup or the queue yet).
 
@@ -21,15 +21,15 @@ brief does not depend on them.
 | Row | Status | Work | Group |
 |---|---|---|---|
 | #20 Dragon set gives 33 armor, not 36 | Bug | config (`dragonloot-common.toml`) | 0, any time |
-| #6 Felsic `potionMb` feeds both fills | Bug | patcherMod + KubeJS | 1 |
-| #15 Dragon hoe doesn't consume tree fertilizer | Bug | patcherMod mixin | 1 |
-| #4 Gear upgrades keep every NBT | Planned | patcherMod (+ NCH) | 1 |
-| #12 End gear recipes configurable | Planned | patcherMod + KubeJS | 1 |
-| #10 Fortune on shears | Planned (decided: allow) | patcherMod (+ moreMooblooms) | 1 |
-| #5 Untuned dragon bow, crossbow, trident, horse armor | Planned | KubeJS (+ patcherMod) | 2 |
+| #6 Felsic `potionMb` feeds both fills | Bug | Creative Common + KubeJS | 1 |
+| #15 Dragon hoe doesn't consume tree fertilizer | Bug | Creative Common mixin | 1 |
+| #4 Gear upgrades keep every NBT | Planned | Creative Common (+ NCH) | 1 |
+| #12 End gear recipes configurable | Planned | Creative Common + KubeJS | 1 |
+| #10 Fortune on shears | Planned (decided: allow) | Creative Common (+ moreMooblooms) | 1 |
+| #5 Untuned dragon bow, crossbow, trident, horse armor | Planned | KubeJS (+ Creative Common) | 2 |
 | #7 Small gear findings | Planned | KubeJS | 2 |
 | #17 Rebalance the end knife damage | Planned | KubeJS | 2 |
-| #14 Armor trims limited to standard armor | Planned | KubeJS tag + patcherMod | 3 (with #16) |
+| #14 Armor trims limited to standard armor | Planned | KubeJS tag + Creative Common | 3 (with #16) |
 | #16 Audit trimmable armors and trim render cost | Planned | client audit, then #14 | 3 |
 | #8 Hardened leather uses | Planned (decided 2026-10-30) | KubeJS | 3 (with #19) |
 | #19 Bound leather automated recipe | Planned | KubeJS | 3 |
@@ -65,7 +65,7 @@ brief does not depend on them.
 **Build groups and order:**
 
 0. **Config, any time:** #20 (two toml values and the `configs_edited` copy; restart).
-1. **patcherMod batch (one jar build):** #6 + #12 together (both reshape `CEConfig.Crafting`; do #6's split as part
+1. **Creative Common batch (one jar build):** #6 + #12 together (both reshape `CEConfig.Crafting`; do #6's split as part
    of the new piece classes), #4 (carry list, one array), #15 (tree fertilizer refund mixin), #10 (Fortune on shears),
    #7 F8 (`hurtMarked`) if GR-24 shows stutter, #5's enchantability bridge if wanted. Regenerate the `[crafting]` block
    of `config/creativeengineering-common.toml` in the same change.
@@ -83,7 +83,7 @@ Trims list cache) and `gear/tuning #18`; #17 pairs with `jei/jei-ordering #8` (k
 ---
 
 ## tuning #6: Felsic `potionMb` feeds both fills
-Status **BUILT 2026-11-01** (patcherMod built, not installed; steps 1-4 below done, toml in `config/` and `configs_edited/`; test GR-31) · Work: patcherMod / config · id `gear/tuning #6`
+Status **BUILT 2026-11-01** (Creative Common built, not installed; steps 1-4 below done, toml in `config/` and `configs_edited/`; test GR-31) · Work: Creative Common / config · id `gear/tuning #6`
 
 ### Goal
 The config says what it does: either the toml comment is right, or the Long Reach fill and the final fill have
@@ -128,13 +128,13 @@ Java field names are what `R.cfg` reads (`mb`, `reachMb`), toml keys are labels 
 - Player-visible only if a default changes; with today's defaults no changelog bullet (dev-only config split).
 
 ### Tests
-- GR-31: `[crafting.felsic_helmet] reachPotionMb = 100`, `/reload` → log line `CRAFTING.FELSIC_HELMET.reachMb
+- [ ] **GR-31:** `[crafting.felsic_helmet] reachPotionMb = 100`, `/reload` -> log line `CRAFTING.FELSIC_HELMET.reachMb
   overridden: default 500 -> 100`; JEI shows 100 mB Long Reach, 500 mB Magic Resistance. Put it back.
 
 ---
 
 ## tuning #4: Gear upgrades keep every NBT
-Status **Planned** · Work: patcherMod · id `gear/tuning #4` (checked 2026-10-31: carry list unchanged)
+Status **Planned** · Work: Creative Common · id `gear/tuning #4` (checked 2026-10-31: carry list unchanged)
 
 ### Goal
 Every upgrade path keeps the piece's identity: enchantments, name, repair cost, Unbreakable, attribute modifiers,
@@ -149,7 +149,7 @@ armor trim, Quark rune glint, banner pattern; and damage by decision.
 | Path | Recipes | Keeps |
 |---|---|---|
 | Create sequenced assembly | echo / felsic / dragon gear and shields, air brake, dragon anvil ([end_gear.js](../../kubejs/server_scripts/equipment/end_gear.js)) | the 6 keys above only |
-| Vanilla smithing (`UpgradeRecipe.assemble` copies the base's whole tag) | diamond → netherite gear, shield ladder ([shield.js](../../kubejs/server_scripts/equipment/shield.js) 27+), camera bags, Iron Fishing Rods smithing route, DragonLoot `upgraded_dragon_chestplate` (dragon chestplate + elytra, generated in code by `RecipeGenerator`) | everything, Damage too |
+| Vanilla smithing (`UpgradeRecipe.assemble` copies the base's whole tag) | diamond -> netherite gear, shield ladder ([shield.js](../../kubejs/server_scripts/equipment/shield.js) 27+), camera bags, Iron Fishing Rods smithing route, DragonLoot `upgraded_dragon_chestplate` (dragon chestplate + elytra, generated in code by `RecipeGenerator`) | everything, Damage too |
 | Armor Trims' smithing menu (`SmithingMenuNew.createResult`) | same smithing recipes, template in slot 1 | delegates to `UpgradeRecipe.assemble` (verified), so everything |
 | Crafting grid | Iron Fishing Rods `*_fishing_rod_recipe` (rod + 2 ingots, shaped), PneumaticCraft `pneumatic_*` (`crafting_shaped_pressurizable`, output from template, only air summed; verified), PNC `compressed_iron_*` from leather armor (vanilla shaped) | nothing |
 | Create Goggles backtanks / goggle helmets | `creategoggles:crafting_nbt` | everything (by design) |
@@ -158,7 +158,7 @@ armor trim, Quark rune glint, banner pattern; and damage by decision.
   `quark:RuneColor` (ItemStack compound), shield banner `BlockEntityTag`.
 
 ### Build
-1. patcherMod `SequencedAssemblyRecipeMixin` line 40-42: add `"trim"`, `"quark:RuneAttached"`, `"quark:RuneColor"`,
+1. Creative Common `SequencedAssemblyRecipeMixin` line 40-42: add `"trim"`, `"quark:RuneAttached"`, `"quark:RuneColor"`,
    `"BlockEntityTag"`, and `"Damage"` if D1 says carry. One array edit. Update the class javadoc.
 2. Crafting-grid upgrades: give `NCH.shaped` (NCH line 798) an option to copy NBT from one ingredient. KubeJS 1902.6 has
    `recipe.modifyResult((grid, result) => ...)` with `grid.find(Ingredient)` (verified in the jar):
@@ -172,14 +172,14 @@ armor trim, Quark rune glint, banner pattern; and damage by decision.
    ```
    Then re-add the Iron Fishing Rods shaped recipes through it (with #13) and the PNC compressed iron armor (with #9).
 3. PneumaticCraft pressurizable armor: `modifyResult` doesn't exist for the custom type. Either replace the four
-   recipes with a pressure chamber recipe (#9 decides), or add a patcherMod mixin at `RETURN` of
+   recipes with a pressure chamber recipe (#9 decides), or add a Creative Common mixin at `RETURN` of
    `me.desht.pneumaticcraft.api.crafting.ShapedPressurizableRecipe#m_5874_` (`assemble`, SRG name, so `remap` true or
    target `m_5874_` with `remap = false`) that copies the gear keys from the `A` ingredient.
 4. Update gear_tuning.md 2.7 and F5, shields.md F5.
 
 ### Decisions
 - D1: carry damage over: **no** for assembly (an upgrade is a new piece; full durability is a small reward and keeps
-  the 2501 → 3350 jumps clean). Smithing already carries it; leave vanilla alone.
+  the 2501 -> 3350 jumps clean). Smithing already carries it; leave vanilla alone.
 - D2: whitelist vs carry everything except `SequencedAssembly` / `CEStash` / `Damage`: **whitelist** (other
   assemblies with NBT inputs exist, e.g. potion fluids are fluids but filled items are not; a blacklist would start
   firing on non-gear recipes).
@@ -194,11 +194,11 @@ armor trim, Quark rune glint, banner pattern; and damage by decision.
 - Changelog bullet: upgrades keep trims, rune glint and banners (Gear family).
 
 ### Tests
-- GR-33: trim a netherite chestplate (Armor Trims), run it to echo → trim kept (`/data get entity @s SelectedItem`
+- [ ] **GR-33:** trim a netherite chestplate (Armor Trims), run it to echo -> trim kept (`/data get entity @s SelectedItem`
   shows `trim`).
-- GR-34: rune a netherite sword (Quark), echo assembly → glint kept.
-- SH-27 (update): bannered netherite shield → echo assembly → banner kept.
-- GR-35: enchanted iron fishing rod in the grid → gold rod keeps the enchantments (after #13).
+- [ ] **GR-34:** rune a netherite sword (Quark), echo assembly -> glint kept.
+- [ ] **SH-27:** (update) bannered netherite shield -> echo assembly -> banner kept.
+- [ ] **GR-35:** enchanted iron fishing rod in the grid -> gold rod keeps the enchantments (after #13).
 
 ---
 
@@ -212,7 +212,7 @@ The four specials sit on the ladder like the rest of the dragon gear.
 
 | Item | Durability | Damage | Ench. | Rarity | Fireproof |
 |---|---|---|---|---|---|
-| `dragonloot:dragon_bow` (`DragonBowItem extends BowItem`) | 3350 (67 x 50) | arrow base damage x1.25 + 1 (vanilla 2.0 → 3.5) | 1 (BowItem) | common | yes |
+| `dragonloot:dragon_bow` (`DragonBowItem extends BowItem`) | 3350 (67 x 50) | arrow base damage x1.25 + 1 (vanilla 2.0 -> 3.5) | 1 (BowItem) | common | yes |
 | `dragonloot:dragon_crossbow` (`extends CrossbowItem`) | 3350 | vanilla crossbow | 1 | common | yes |
 | `dragonloot:dragon_trident` (`DragonTridentItem`) | 3350 | melee vanilla 8 + 1.2 (tooltip ~10.2), thrown flat 8 (`DragonTridentEntity`) | 1 | common | yes |
 | `dragonloot:dragon_horse_armor` (`HorseArmorItem(18, "dragon", ...)`) | none | protection 18 | n/a | common | yes |
@@ -226,12 +226,12 @@ armor is assembled from **diamond** horse armor (end_gear.js 131), skipping neth
 1. [tune_tools.js](../../kubejs/startup_scripts/func/tune_tools.js) 137-143 (replace the comment block):
    `tune(i.dragon_bow, { rarity: 'epic' })`, same for crossbow, trident (`damage`, `attackSpeed` only if D2), and
    `tune(i.dragon_horse_armor, { rarity: 'epic' })`. Durability is already 3350, equal to the dragon tools.
-2. Enchantability 25 for the three (optional, D1): patcherMod mixin `@Inject(method = "m_6473_", at = HEAD,
+2. Enchantability 25 for the three (optional, D1): Creative Common mixin `@Inject(method = "m_6473_", at = HEAD,
    cancellable = true)` on `BowItem`, `CrossbowItem`, `TridentItem` reading a new `CEConfig [item_enchantability]
    overrides` list (`"dragonloot:dragon_bow:25"`), same shape as `ArmorEnchant` (CEConfig.java 533+) and its
    `ArmorEnchantabilityBridge`. Also fixes the Iron Fishing Rods if wanted (they override it themselves, so their
    classes would need the same, see #13).
-3. Horse armor protection, if D3 changes it: patcherMod mixin on `HorseArmorItem#m_41368_` (`getProtection`) keyed
+3. Horse armor protection, if D3 changes it: Creative Common mixin on `HorseArmorItem#m_41368_` (`getProtection`) keyed
    by item id from the same kind of config list. `tuneArmor` can't reach it (not an `ArmorItem`).
 4. Dragon horse armor base: switch end_gear.js line 131 (still `i.diamond_horse_armor`, 2026-10-31) to
    `i.netherite_horse_armor` (D4). The dragon horse armor has no durability: its autorepair branch was dropped
@@ -254,8 +254,8 @@ armor is assembled from **diamond** horse armor (end_gear.js 131), skipping neth
   `durability` on the ranged items shows in game before trusting it.
 
 ### Tests
-- GR-36: hover the three ranged items and the horse armor → purple name. Enchanting table at 30 levels with the dragon
-  bow (if D1) → enchants comparable to the dragon sword.
+- [ ] **GR-36:** hover the three ranged items and the horse armor -> purple name. Enchanting table at 30 levels with the dragon
+  bow (if D1) -> enchants comparable to the dragon sword.
 
 ---
 
@@ -274,7 +274,7 @@ Close F6, F8 and the F11 tag question (F9 is done).
   drop all three from the tag (the tag then means "repairs itself"). `/reload`.
 - **F8 air brake echo** (`AirBrakeHandler.java` 140-143): the handler runs on both sides and sets
   `player.hurtMarked = true` every braking tick. On the server that makes `ServerEntity` send the player their own
-  motion packet every tick (vanilla behaviour, from memory), which can fight client prediction. Fix: only set it when
+  motion packet every tick (vanilla behavior, from memory), which can fight client prediction. Fix: only set it when
   the server stalls the player (`stopFallFlying`), or drop the line; the client computes the same velocity itself and
   other players see position updates. Watch GR-24 first; if no stutter, leave it.
 - **F11 Alex's Mobs elytra:** the only one in Alex's Mobs 1.21.1 is `alexsmobs:tarantula_hawk_elytra`
@@ -292,7 +292,7 @@ Close F6, F8 and the F11 tag question (F9 is done).
 - `global.tags.remove` only removes direct members; editing the `add` list is simpler here.
 
 ### Tests
-- GR-23 with the tarantula hawk elytra; JEI tag view of `#creativeengineering:dragon_gear` without anvil, air brake
+- [ ] **GR-23:** with the tarantula hawk elytra; JEI tag view of `#creativeengineering:dragon_gear` without anvil, air brake
   and horse armor.
 
 ---
@@ -312,7 +312,7 @@ armor need.
 - **`wardrobe:bound_leather` and `wardrobe:hardened_leather` are still not in item_dict.js** (the wardrobe block at
   item_dict.js 14854-14895 has the armor, hats and backpacks only). No pack script touches the two items.
 - Ersatz leather: `i.ersatz_leather` (`immersiveengineering:ersatz_leather`, item_dict.js 1604); the pack's recipe is
-  honeycomb + hemp fabric (shapeless and Create deploying, [mob_resources.js](../../kubejs/data/creativeengineering/kubejs/engineering/mob_resources.js) 11-14).
+  honeycomb + hemp fabric (shapeless and Create deploying, [mob_resources.js](../../kubejs/data/creativeengineering/kubejs/engineering/mob_resources.js) 2026-11-14).
 - Targets (verified in jars 2026-10-21): Sophisticated Backpacks `sophisticatedbackpacks:backpack`
   (`i.sophisticatedbackpacks_backpack`; type `sophisticatedbackpacks:basic_backpack`, `L` = `#forge:leather` x4) and
   `sophisticatedbackpacks:upgrade_base` (vanilla shaped, 1 leather); `minecraft:leather_horse_armor`
@@ -357,7 +357,7 @@ Recipe ids removed: `sophisticatedbackpacks:backpack`, `minecraft:leather_horse_
 - Leather is common here (rotten flesh to leather); the cost is the string and the time.
 
 ### Tests
-- **GR-37** (this brief's proposal): JEI on the backpack, saddle and leather horse armor shows only the new recipes,
+- [ ] **GR-37:** (this brief's proposal) JEI on the backpack, saddle and leather horse armor shows only the new recipes,
   each accepting hardened or ersatz leather; the old horse armor recipe is gone; a crafted backpack keeps its default
   colours.
 
@@ -377,7 +377,7 @@ Pneumatic armor is made through PneumaticCraft machines, not a plain grid, and k
   `pneumaticcraft:crafting_shaped_pressurizable`, `CPC / CAC / CCC` with air canisters, a printed circuit board and
   the steel piece; drops the steel piece's NBT (see #4).
 - PNC is barely edited in the pack ([pneumatic.js](../../kubejs/data/creativeengineering/kubejs/engineering/pneumatic.js): compressed
-  iron → steel swap). NCH has `pcPressureChamber` (2341), `pcExplosionCrafting` (2362), `pcThermoPlant` (2381); no
+  iron -> steel swap). NCH has `pcPressureChamber` (2341), `pcExplosionCrafting` (2362), `pcThermoPlant` (2381); no
   PNC assembly-line or amadron helper.
 
 ### Build (a sketch; D1 picks)
@@ -397,16 +397,16 @@ Pneumatic armor is made through PneumaticCraft machines, not a plain grid, and k
 
 ### Gotchas
 - Pneumatic armor starts empty of air when not made through the pressurizable recipe (the pressurizable type sums
-  canister air into the output). Fine for a chamber recipe (the chamber is already pressurised), but say so in a
+  canister air into the output). Fine for a chamber recipe (the chamber is already pressurized), but say so in a
   tooltip or JEI note.
 
 ### Tests
-- GR-38: JEI on each pneumatic armor piece shows only the new recipe; craft one in a pressure chamber.
+- [ ] **GR-38:** JEI on each pneumatic armor piece shows only the new recipe; craft one in a pressure chamber.
 
 ---
 
 ## tuning #10: Fortune on shears
-Status **Planned** (decided 2026-10-29: allow Fortune on shears) · Work: KubeJS / patcherMod · id `gear/tuning #10`
+Status **Planned** (decided 2026-10-29: allow Fortune on shears) · Work: KubeJS / Creative Common · id `gear/tuning #10`
 
 ### Goal
 Shears take Fortune at the table and the anvil, and the level does something.
@@ -421,10 +421,10 @@ Shears take Fortune at the table and the anvil, and the level does something.
   (development/moreMooblooms/.../entity/Moobloom.java 426-429) also ignores it; it's the one place the pack could use
   the number for free.
 
-- Nothing built (no `ShearsItem` mixin in patcherMod, checked 2026-10-31).
+- Nothing built (no `ShearsItem` mixin in Creative Common, checked 2026-10-31).
 
 ### Build
-1. patcherMod mixin on `Enchantment#m_6081_` (`canEnchant(ItemStack)`): return true for `Enchantments.BLOCK_FORTUNE`
+1. Creative Common mixin on `Enchantment#m_6081_` (`canEnchant(ItemStack)`): return true for `Enchantments.BLOCK_FORTUNE`
    and `stack.getItem() instanceof ShearsItem`. Table: Forge's `canApplyAtEnchantingTable` default calls the
    category check, so also `@Inject` into `ShearsItem` for `canApplyAtEnchantingTable` (IForgeItem default method;
    add the override via mixin).
@@ -440,7 +440,7 @@ Shears take Fortune at the table and the anvil, and the level does something.
   Leaves and other shear-only block drops stay as they are (they drop the block itself).
 
 ### Tests
-- GR-39 (this brief's proposal): enchanting table and anvil offer Fortune on shears; Fortune III shears on a sheep, 20 shears → average wool above 2.
+- [ ] **GR-39:** (this brief's proposal) enchanting table and anvil offer Fortune on shears; Fortune III shears on a sheep, 20 shears -> average wool above 2.
 
 ---
 
@@ -465,7 +465,7 @@ Diving helmet, backtank and boots for the echo, felsic and dragon tiers, made by
 - KubeJS can't make these (no backtank builder; needs a block, block entity and renderer).
 
 ### Build
-1. patcherMod (or a new small mod, `development/`): register per tier T in {echo, felsic, dragon}:
+1. Creative Common (or a new small mod, `development/`): register per tier T in {echo, felsic, dragon}:
    `T_diving_helmet` (`DivingHelmetItem`), `T_backtank` (`BacktankItem`) + `T_backtank_placeable`
    (`BacktankItem.BacktankBlockItem`) + block (`BacktankBlock` subclass returning own BE type, as `CGBacktankBlock`),
    `T_diving_boots` (`DivingBootsItem`); one `BlockEntityType<BacktankBlockEntity>` with the three blocks; client:
@@ -491,13 +491,15 @@ Diving helmet, backtank and boots for the echo, felsic and dragon tiers, made by
 - Big art load; split code and art into two sessions.
 
 ### Tests
-- GR-40: full echo diving set in lava → netherite-style lava vision and no burning while air lasts. Backtank refills at
+- [ ] **GR-40:** full echo diving set in lava -> netherite-style lava vision and no burning while air lasts. Backtank refills at
   a Create air compressor setup (placed backtank).
 
 ---
 
 ## tuning #12: End gear recipes configurable
-Status **Planned** · Work: KubeJS / config · id `gear/tuning #12` (checked 2026-10-31: only the felsic pieces read CEConfig)
+Built 2026-11-21 (plan_owner_rows_1120.md G4; status in the TODO row) · Work: KubeJS / config · id `gear/tuning #12`. As built: the
+config is `CEQConfig` (Creative Equipment), NCH takes trailing amount args (no `opts` object), echo has separate
+`potionAMb` / `potionBMb`, the air brake section is `crafting.air_brake`; no `_potionExists` warning. Test GR-45.
 
 ### Goal
 Every recipe above netherite reads its numbers from CEConfig through `R.cfg`, like the felsic assemblies.
@@ -535,7 +537,7 @@ Every recipe above netherite reads its numbers from CEConfig through `R.cfg`, li
   felsic `potion`).
 
 ### Tests
-- GR-41: `[crafting.dragon_helmet] loops = 3`, `/reload` → log override line; JEI shows 3 loops. Same for
+- [ ] **GR-41:** `[crafting.dragon_helmet] loops = 3`, `/reload` -> log override line; JEI shows 3 loops. Same for
   `[crafting.echo_sword] lavaMb = 500`. Put them back.
 
 ---
@@ -544,7 +546,7 @@ Every recipe above netherite reads its numbers from CEConfig through `R.cfg`, li
 Status **Planned** · Work: KubeJS / new item · id `gear/tuning #13`
 
 ### Goal
-One rod ladder: vanilla → iron → gold → diamond → netherite (Iron Fishing Rods) → dragon (new), each step more
+One rod ladder: vanilla -> iron -> gold -> diamond -> netherite (Iron Fishing Rods) -> dragon (new), each step more
 durability and enchantability, the dragon rod with its own bonus.
 
 ### Now (verified in `Iron Fishing Rods 1.0.0 - 1.19.2.jar`)
@@ -577,7 +579,7 @@ durability and enchantability, the dragon rod with its own bonus.
    hard-coded in each rod class's `getEnchantmentValue`, so it needs #5's `[item_enchantability]` mixin (target
    `FishingRodItem#m_6473_` plus the four Iron Fishing Rods classes, which override it). Proposed: iron 270 / 10,
    gold 400 / 22, diamond 1693 / 12, netherite 2139 / 15 fireproof, dragon 3350 / 25.
-4. Dragon rod (patcherMod): `class DragonFishingRodItem extends FishingRodItem`, durability 3350, fireproof, epic,
+4. Dragon rod (Creative Common): `class DragonFishingRodItem extends FishingRodItem`, durability 3350, fireproof, epic,
    repair dragon scale; item model with the `cast` predicate (copy vanilla `fishing_rod.json` / `fishing_rod_cast`);
    recipe `dragonAssembly` from the netherite rod (one `transition_items.js` row, config via #12). Add it to
    `#creativeengineering:dragon_gear` (autorepair).
@@ -597,7 +599,7 @@ durability and enchantability, the dragon rod with its own bonus.
 - Removing the `*_upgrade` items' recipes leaves the items in JEI; hide them (jei hide list) or leave.
 
 ### Tests
-- GR-42: JEI chain vanilla → dragon rod, one recipe per step; an enchanted diamond rod keeps its enchantments through
+- [ ] **GR-42:** JEI chain vanilla -> dragon rod, one recipe per step; an enchanted diamond rod keeps its enchantments through
   netherite and dragon; the dragon rod repairs itself (autorepair).
 
 ---
@@ -652,20 +654,26 @@ No ids. Config keys verified in the installed toml; the client reads its own cop
 ---
 
 ## tuning #15: Dragon hoe doesn't consume tree fertilizer
-Status **Bug** · Work: KubeJS / patcherMod · id `gear/tuning #15`
+Status **Built 2026-11-16** · Work: Creative Equipment mixin · id `gear/tuning #15`
 
 ### Goal
 Settle what the owner's note means, then make the dragon hoe treat Create's tree fertilizer the way it treats bone
 meal.
 
 ### Now
+- **Built 2026-11-16 (owner ruling R7, [plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P4; Creative Equipment
+  installed, not run; no test).** Reading A is retired: the charm keeps its refund for vanilla bone meal only.
+  `BonemealCharmMixin` (Creative Equipment) refunds only when the used item is `minecraft:bone_meal`, so a
+  `BoneMealItem` subclass from another mod is never refunded; tree fertilizer, manure, IE and Botania fertilizer and
+  organic mash were already always consumed (not `BoneMealItem`). The Build and Decisions below are the old proposal,
+  not built. The points that follow describe the state before the change, with the ids corrected.
 - Source: gear_tuning.md "Owner ideas (scratchpad 2026-10-26)": "The dragon hoe does not consume tree fertilizer
   either".
-- The dragon hoe's only fertilizer link is the bone meal charm: `#creativeengineering:bonemeal_charms` = `[i.dragon_hoe]`
-  ([equipmenttags.js](../../kubejs/server_scripts/tags/equipmenttags.js) 32).
-  [BonemealCharmMixin](../../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BonemealCharmMixin.java)
+- The dragon hoe's only fertilizer link is the bone meal charm: `#creativeequipment:bonemeal_charms` = `[i.dragon_hoe]`
+  ([equipmenttags.js](../../kubejs/data/creativeequipment/kubejs/tags/equipmenttags.js) 48, Creative Equipment).
+  [BonemealCharmMixin](../../development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin/BonemealCharmMixin.java)
   injects at `RETURN` of `BoneMealItem#useOn` (`m_6225_`): with a charm in the other hand, `chance` 0.5 refunds the
-  bone meal, `damageChance` 0.1 costs the charm 1 durability (`[bonemeal_charm]` in the instance toml, line 1023). So
+  bone meal, `damageChance` 0.1 costs the charm 1 durability (`CEQConfig`, Creative Equipment config). So
   with the dragon hoe held, bone meal is often "not consumed".
 - Create's `create:tree_fertilizer` (`i.tree_fertilizer`, item_dict.js 5082) is `TreeFertilizerItem extends Item`, not
   `BoneMealItem` (bytecode, Create 0.5.1.i): its own `useOn` grows the sapling, calls `shrink(1)` and returns `SUCCESS`
@@ -673,11 +681,11 @@ meal.
 - The hoe's area use ([hoe area](../crops.md), `crops.HoeHarvestArea`) harvests and replants; it does not use
   fertilizer items.
 
-### Build (reading A, recommended)
+### Build (reading A; retired 2026-11-16, not built)
 1. `BonemealCharms`: move the refund / damage logic out of the mixin into `static void afterUse(UseOnContext ctx)`.
 2. New `mixin/TreeFertilizerCharmMixin`: `@Mixin(value = TreeFertilizerItem.class, remap = false)`, `@Inject(method =
    "m_6225_", at = @At("RETURN"))`; when the result is `SUCCESS` and `!level.isClientSide`, call
-   `BonemealCharms.afterUse`. Register in `creativeengineering.mixins.json`; the class is Create's (hard dependency is
+   `BonemealCharms.afterUse`. Register in the Creative Equipment mixins json; the class is Create's (hard dependency is
    fine, Create is always present).
 3. Tooltip / JEED wording of the charm: "bone meal and tree fertilizer". gear_tuning.md and [fixes_compat.md](../fixes_compat.md) FX-12.
 4. Changelog bullet: the Dragon Hoe also saves Tree Fertilizer.
@@ -694,13 +702,13 @@ meal.
 - Keep the catch-all `try` as in `BonemealCharmMixin`.
 
 ### Tests
-- **GR-new1** (proposed, numbered when queued): dragon hoe in the off hand, 20 tree fertilizer on saplings -> about 10
+- **GR-new1** (dropped 2026-11-16 with reading A; R7 asks for no test): dragon hoe in the off hand, 20 tree fertilizer on saplings -> about 10
   left; the hoe loses about 2 durability. Without the hoe: all 20 used.
 
 ---
 
 ## tuning #14: Armor trims limited to standard armor
-Status **Planned** · Work: KubeJS / patcherMod · id `gear/tuning #14` · Do after #16 (the audit names the list)
+Status **Planned** · Work: KubeJS / Creative Common · id `gear/tuning #14` · Do after #16 (the audit names the list)
 
 ### Goal
 Only standard armor (the pieces that render on the vanilla armor model) can be trimmed; and check how trims look on
@@ -715,14 +723,14 @@ what is left.
   item ids only (no tags; `ArmortrimsApi.getItem(ResourceLocation)`), read by `Config.jeiTrimBlacklist()` and used by
   `SmithingMenuNew` and the JEI recipe maker; active because `Armortrims.isModpack()` is "more than 15 mods". It does
   not shrink `LargeItemLists.getAllTrimmable`, which the item decorator and the untrimming recipe also read.
-- patcherMod already wraps that list: `mixin/ArmorTrimsLargeItemListsMixin` + `compat/ArmorTrimsItemCache` (108 lines;
+- Creative Common already wraps that list: `mixin/ArmorTrimsLargeItemListsMixin` + `compat/ArmorTrimsItemCache` (108 lines;
   `putTrimmable` line 65, rebuilt on `TagsUpdatedEvent`), perf.md 10.3.
 - Materials already cut to 8 (`gear/tuning #18`, Testing).
 
 ### Build
 1. Tag through `global.tags` in equipmenttags.js: `creativeengineering:trimmable_armor`, built from whole sets (dict
    keys), per the #16 list.
-2. patcherMod `ArmorTrimsItemCache.putTrimmable`: when the tag is non-empty, keep only items in it (one filter before
+2. Creative Common `ArmorTrimsItemCache.putTrimmable`: when the tag is non-empty, keep only items in it (one filter before
    caching). That narrows the smithing table, JEI pages, the decorator and untrimming in one place, follows `/reload`,
    and needs no generated id list.
 3. Fallback with no Java: write the excluded ids into `"Untrimmable Items"` (generated by a small tool from
@@ -749,7 +757,7 @@ what is left.
 ---
 
 ## tuning #16: Audit trimmable armors and their trim render cost
-Status **Planned** · Work: patcherMod / KubeJS · id `gear/tuning #16` · Feeds #14
+Status **Planned** · Work: Creative Common / KubeJS · id `gear/tuning #16` · Feeds #14
 
 ### Goal
 A list of every trimmable armor with "renders right / wrong / invisible", and a measurement of what trims cost in
@@ -759,7 +767,7 @@ client memory, so #14 cuts where it pays.
 - 226 trimmable items (see #14 Now; list in `kubejs/exported/gear/armor.csv`, refreshed by `/dumpall`).
 - Client cost candidates (Armor Trims 1.3.3 classes): `model/TrimDecorationBaker` (one baked decoration model per
   item in `customModels`, plus `other`), `model/TrimRenderLayer` (armor-layer trim textures), `util/GetAvgColor`
-  (material colours). perf.md 10.2 #3: heap 6.6-9.0 GB of 10 GB while exploring; Armor Trims was not singled out.
+  (material colors). perf.md 10.2 #3: heap 6.6-9.0 GB of 10 GB while exploring; Armor Trims was not singled out.
 - The JEI cost (finding 1, 58 s) is fixed by the cache (perf.md 10.3; CQ-ATC-01 PASS, JEI start 16-19 s); CQ-ATC-02 /
   -03 (trim rendering in a client) not run.
 
@@ -862,7 +870,7 @@ by hand.
 
 | Row | Change | Status | Note |
 |---|---|---|---|
-| `gear/tuning #2` | Dragon set over the 30 armor cap | Testing | `ArmorCapMixin`, `[dragon_gear] armorCap` 50, built 2026-10-30 (patcherMod 1.1.04); [gear_tuning.md](../gear_tuning.md) F13. Scratch r1031: SQ-AC-01, -03 PASS, SQ-AC-02 FAIL (33, not 36: `gear/tuning #20`). Open: SQ-AC-04 / GR-02 in a client (C P) |
+| `gear/tuning #2` | Dragon set over the 30 armor cap | Testing | `ArmorCapMixin`, `[dragon_gear] armorCap` 50, built 2026-10-30 (Creative Common 1.1.04); [gear_tuning.md](../gear_tuning.md) F13. Scratch r1031: SQ-AC-01, -03 PASS, SQ-AC-02 FAIL (33, not 36: `gear/tuning #20`). Open: SQ-AC-04 / GR-02 in a client (C P) |
 | `gear/tuning #3` | Mining level 5 probably does nothing | Testing | Every dragon tool `miningLevel: 4` (tune_tools.js 125-129), 2026-10-30; [gear_tuning.md](../gear_tuning.md) F4. Open: GR-05 (echo pickaxe on a `#forge:needs_netherite_tool` block) (S P) |
 | `gear/tuning #18` | Armor trims limited to eight materials | Testing | `config/armor_trims.toml` materials: copper, iron, gold, diamond, netherite, echo ingot, felsic ingot, dragon scale (checked 2026-10-31); deployed 1.1.04. Built 2026-10-29; fold into a new gear_tuning.md Armor Trims section (with #14 / #16). Open: smithing table and JEI trim pages in a client (C P) |
 | tuning #1 | Gear tuning ladder | Complete | GR-01 to GR-30 never run. gear_tuning.md's "Pending" line said F1 to F13 open; F1, F3, F7, F12 are fixed (corrected). 2.7 / F5 named the Armor Trims tag `Trim`; it is `trim` (corrected). |
@@ -871,6 +879,6 @@ by hand.
 
 - [gear_tuning.md](../gear_tuning.md) section 0 "Pending": open findings list now excludes the fixed F1, F3, F7, F12;
   added a link to this brief.
-- [gear_tuning.md](../gear_tuning.md) 2.7 and F5: Armor Trims tag `Trim` → `trim` (verified in the jar), Quark rune keys
+- [gear_tuning.md](../gear_tuning.md) 2.7 and F5: Armor Trims tag `Trim` -> `trim` (verified in the jar), Quark rune keys
   named.
-- [gear_tuning.md](../gear_tuning.md) section 5: NCH assembly helpers' line range `~1061-1110` → `~1159-1207`.
+- [gear_tuning.md](../gear_tuning.md) section 5: NCH assembly helpers' line range `~1061-1110` -> `~1159-1207`.

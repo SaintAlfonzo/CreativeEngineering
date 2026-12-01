@@ -108,7 +108,7 @@ The zucchini quiche assembly the 1.1.04 changelog announced loads: pie crust -> 
 - Strings have no `fill`, so tag and item steps are safe; only arrays hit the branch.
 
 ### Tests
-- FF-14 (exists): JEI shows the assembly; a Create line makes one quiche. Queue a boot grep for
+- [ ] **FF-14:** (exists) JEI shows the assembly; a Create line makes one quiche. Queue a boot grep for
   `zucchini_quiche_sequenced_assembly` errors (SQ-FFB-00 already greps CD script errors).
 
 ---
@@ -151,8 +151,8 @@ Every baked recipe takes flour (or cornmeal), every pie sits on a pie crust, eve
   prices the missing egg and sugar at about 2 dough each).
 
 ### Tests (proposed)
-- RC-176 Crust press: a dough under a Create press gives a pie crust; JEI lists it with the two grid crusts.
-- RC-177 Dough block bases: Create's, sweet potato and oat dough blocks on a cutting board with a knife give 3 raw cake
+- [ ] **RC-176 Crust press:** a dough under a Create press gives a pie crust; JEI lists it with the two grid crusts.
+- [ ] **RC-177 Dough block bases:** Create's, sweet potato and oat dough blocks on a cutting board with a knife give 3 raw cake
   bases; the other dough blocks have no such recipe.
 
 ---
@@ -167,7 +167,7 @@ poppy), "fruit, milk, egg, sugar, flour", served on paper, a sequenced assembly,
 ### Now
 - `F.muffinBake(fruit, output)` ([cd_food.js](../../development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_food.js)
   160-164): oven only, muffin tin, plated on paper, `[2 fruit, i.flour, i.t_milk_bottle, i.eggs, i.any_sweetener]` -> 4
-  (`V.muffinsOven`, line 53). It removes the mods' Cooking Pot recipes (owner 2026-10-29, shipped in 1.1.05; Slice &
+  (`V.muffinsOven`, line 53). It removes the mods' Cooking Pot recipes (owner, 2026-10-29, shipped in 1.1.05; Slice &
   Dice's mixer copies go with them). Takes **wheat flour only** (`i.flour`, line 163): the cornmeal ask is not built.
 - Three muffins ([baking.js](../../kubejs/data/creativedelight/kubejs/creativedelight/baking.js) 143-145): Fruits
   Delight blueberry (5 / 0.4, night vision + brightening 20 s) and cranberry (5 / 0.4, shrinking 80 s), Veggies Delight's
@@ -185,7 +185,7 @@ poppy), "fruit, milk, egg, sugar, flour", served on paper, a sequenced assembly,
    - `lemon_poppy_muffin`: lemon + poppy; haste 10 s + refreshing 10 s.
    - veggie muffins from row #32: carrot, zucchini, pumpkin (and the existing sweet potato).
    Dict keys next to `i.blueberry_muffin` (item_dict 12411); Fruits Delight effects as `ef.fd_<name>` in effect_dict.js.
-3. Recipes: one `F.muffinBake` per single-fruit muffin; two-fruit muffins need a 2-flavour form: extend `muffinBake(fruit,
+3. Recipes: one `F.muffinBake` per single-fruit muffin; two-fruit muffins need a 2-flavor form: extend `muffinBake(fruit,
    output, second)` the way `cakeBake` takes `second` (cd_food.js 136-143).
 4. Assembly: add to `muffinBake`: `F.assemble(i.paper, [flour-or-cornmeal, i.eggs, SWEET, fruit, fruit or second,
    { fill: Fluid.of(global.fluid.milk, 250) }], output)` -> yields 1 by the helper; for 4 per run pass the output as
@@ -202,8 +202,8 @@ poppy), "fruit, milk, egg, sugar, flour", served on paper, a sequenced assembly,
 - KubeJS food effects take ticks (20 per second).
 
 ### Tests (proposed)
-- OV-38 Muffin cornmeal: each muffin bakes with cornmeal in the flour slot.
-- FF-15 New muffins: each new muffin bakes 4 on paper and assembles from paper; the two-fruit ones give both effects at
+- [ ] **OV-38 Muffin cornmeal:** each muffin bakes with cornmeal in the flour slot.
+- [ ] **FF-15 New muffins:** each new muffin bakes 4 on paper and assembles from paper; the two-fruit ones give both effects at
   the shorter length.
 
 ---
@@ -222,7 +222,7 @@ juice.
   recipe" and the planned R6 "assembly for every pie" (food_families.md `pie/whole`) are this row.
 - `PIES` ([baking.js](../../kubejs/data/creativedelight/kubejs/creativedelight/baking.js) 57-71): apple, chocolate,
   chorus, mulberry, pumpkin, rose hip, salmonberry, durian, pineapple, sweet berry cheesecake (Sweet Berry Pie), sweet
-  potato, truffle, End's chorus fruit pie; oven: crust + 2 flavour + 2 sugar. Sponge Pie is a one-off (154-155).
+  potato, truffle, End's chorus fruit pie; oven: crust + 2 flavor + 2 sugar. Sponge Pie is a one-off (154-155).
 - Chorus juice is a fluid now (`f.chorus_juice` `creativeengineering:chorus_juice`, fluid_dict 89; mixing, spout,
   drain and IE bottler in `endersdelight/recipes.js` 19-26; `food/drinks #4` built 2026-10-22).
 - `F.assemble` (cd_food.js 183-193) builds an assembly from a step list; it needs #37's fix for list steps.
@@ -254,12 +254,12 @@ items are unused and could be hidden.
 
 ### Gotchas
 - Two assemblies on one input whose first step is the same item shadow each other in Create: every pie starts with its
-  own flavour, so never start one with the sweetener.
+  own flavor, so never start one with the sweetener.
 
 ### Tests (proposed)
-- FF-16 Pie assembly: every `PIES` pie assembles from a crust in a Create line (2 loops, flavour + sweetener); JEI lists
+- [ ] **FF-16 Pie assembly:** every `PIES` pie assembles from a crust in a Create line (2 loops, flavor + sweetener); JEI lists
   one assembly per pie.
-- FF-17 Chorus pie spout: the chorus pie assembly takes a chorus fruit and 250 mB chorus juice per loop.
+- [ ] **FF-17 Chorus pie spout:** the chorus pie assembly takes a chorus fruit and 250 mB chorus juice per loop.
 
 ---
 
@@ -274,7 +274,7 @@ the spout 129).
 
 ### Now
 - Cakes: `CAKES` ([baking.js](../../kubejs/data/creativedelight/kubejs/creativedelight/baking.js) 48-56) through
-  `F.cakeBake` (cd_food.js 136-143): baked base + frosting + 2 flavour by hand, raw base in the oven (cake pan).
+  `F.cakeBake` (cd_food.js 136-143): baked base + frosting + 2 flavor by hand, raw base in the oven (cake pan).
 - (b) `fruitsdelight:mangosteen_cake` (`i.mangosteen_cake` 12461) is a sneak-placed bowl food, now a `CAKES` row (54);
   no rename in any lang file (grep 2026-10-31).
 - (c) Cake slices with no cake in the pack: CCK `aloe_cake_slice`, `passionfruit_cake_slice`, `yucca_cake_slice`,
@@ -296,16 +296,16 @@ the spout 129).
 3. (d) Placement: the cheap route is a coaster model per slice (format of
    `kubejs/assets/creativeengineering/brewinandchewin/coaster/farmersdelight__apple_pie_slice.json`, parent a Display
    Delight `plated_*` model with the pie's block textures), then rerun `tools/placeable_catalog.py`. The family rule asks
-   for the Small Food Plate, which needs new placed blocks (CD or patcherMod, placeable_food.md 2): decide with
+   for the Small Food Plate, which needs new placed blocks (CD or Creative Common, placeable_food.md 2): decide with
    `food/placeable`.
 4. (a) Dragon egg cake: a CD startup item `creativeengineering:dragon_egg_cake` (`i.dragon_egg_cake`), a `CAKES`-style
    oven line `R.ceBaking([i.cake_base, i.frosting, i.dragon_breath, i.dragon_scale], ...)` with `F.ware.cake`, and a
    hand line on the baked base. A placeable cake block needs Java (a `CakeBlock` subclass in CD); flight needs a
-   patcherMod `MobEffect` (sets `abilities.mayfly` while active, clears it on expiry unless creative or spectator).
+   Creative Common `MobEffect` (sets `abilities.mayfly` while active, clears it on expiry unless creative or spectator).
 
 ### Decisions
 - **Dragon egg cake effects** (TODO decision). Recommendation: no dragon egg in the recipe (one per world); regeneration
-  II 30 s, resistance 120 s, slow falling 300 s; flight 60 s only if a patcherMod effect is wanted.
+  II 30 s, resistance 120 s, slow falling 300 s; flight 60 s only if a Creative Common effect is wanted.
 - **Mangosteen name.** Recommendation "Mangosteen Platter" (the sprite is fruit on a plate), out of the cake family.
 - **Slice placement route.** Recommendation coaster now, Small Food Plate later with `food/placeable`.
 
@@ -314,10 +314,10 @@ the spout 129).
 - Placed non-vanilla cakes don't count for Spice of Life (`food/types-and-tuning #5`).
 
 ### Tests (proposed)
-- FF-18 Dead cake slices: the five CCK cake slices are absent from JEI.
-- FF-19 Mangosteen: JEI and the tooltip show the new name; its recipe follows the decision.
-- FF-20 Dragon egg cake: bakes in the cake pan, eats with the chosen effects, never takes the dragon egg.
-- PL-15 Slices placed: each slice in (d) sits on a coaster with its pie's or cake's look.
+- [ ] **FF-18 Dead cake slices:** the five CCK cake slices are absent from JEI.
+- [ ] **FF-19 Mangosteen:** JEI and the tooltip show the new name; its recipe follows the decision.
+- [ ] **FF-20 Dragon egg cake:** bakes in the cake pan, eats with the chosen effects, never takes the dragon egg.
+- [ ] **PL-15 Slices placed:** each slice in (d) sits on a coaster with its pie's or cake's look.
 
 ---
 
@@ -331,7 +331,7 @@ retextured, owner 2026-10-21), with more variants.
 ### Now
 - `create_factory:cake_paste` (`i.cake_paste` 5348): only Create Factory's heated mixing (sugar, `create:dough`, egg,
   250 mB milk) **(jar)**; nothing in the pack touches it (grep 2026-10-31). `uncooked_waffle` presses from paste
-  (`create_factory:uncooked_waffle`, dump), `waffle` smokes, flavoured waffles spout 250 mB onto a waffle.
+  (`create_factory:uncooked_waffle`, dump), `waffle` smokes, flavored waffles spout 250 mB onto a waffle.
 - Tarts: `F.tartBake` ([baking.js](../../kubejs/data/creativedelight/kubejs/creativedelight/baking.js) 149-150,
   cd_food.js 170-173): fruit + crust + egg + sugar + milk bottle -> 2 on the baking sheet; the Fruits Delight pot
   recipes stay. No rename yet (no lang entry). The filling cans are already Canned Fig / Lemon Pie Filling.
@@ -357,15 +357,15 @@ retextured, owner 2026-10-21), with more variants.
 - Which new fruits. Recommendation: blueberry, peach, orange.
 
 ### Tests (proposed)
-- RC-178 Cake paste pot: sweetener, dough, egg and milk bottle in the Cooking Pot give cake paste; JEI shows no new mixer
+- [ ] **RC-178 Cake paste pot:** sweetener, dough, egg and milk bottle in the Cooking Pot give cake paste; JEI shows no new mixer
   copy.
-- OV-39 Oven waffle: uncooked waffle (or cake paste) + baking sheet -> waffle.
-- FF-21 Tarts as pies: Lemon and Fig show their pie names and sprites; each new fruit pie bakes 2 per batch.
+- [ ] **OV-39 Oven waffle:** uncooked waffle (or cake paste) + baking sheet -> waffle.
+- [ ] **FF-21 Tarts as pies:** Lemon and Fig show their pie names and sprites; each new fruit pie bakes 2 per batch.
 
 ---
 
 ## baked-goods #7: Sourdough chain
-Status In Progress / Work KubeJS / patcherMod / TODO `baking/baked-goods #7` (cooking plan baked/sourdough, [food_families.md](../food_families.md) 3.1)
+Status In Progress / Work KubeJS / Creative Common / TODO `baking/baked-goods #7` (cooking plan baked/sourdough, [food_families.md](../food_families.md) 3.1)
 
 ### Goal
 Starter -> growing -> fermenting -> sourdough with a timed wait between steps; the sprite grows through the chain;
@@ -380,7 +380,7 @@ sourdough made from it. Sourdough counts as any dough in recipes (scratchpad 202
 - Sourdough is **not** in `#forge:dough` (dump: Create, sweet potato, oat only). Owner rule 2026-10-28 (row #31): only
   doughs with no bread of their own bake into plain bread; putting sourdough in `#forge:dough` would make
   `bread_from_dough_1/3/6` turn it into plain bread.
-- Tools: KubeJS `modifyResult` on crafting recipes (returns empty to block a craft); patcherMod's
+- Tools: KubeJS `modifyResult` on crafting recipes (returns empty to block a craft); Creative Common's
   `CalendarDate.worldDay(Level)` (time.md 3.7) through `Java.loadClass`; the Brewin' keg (`R.bncFermenting`).
 
 ### Build (recommended route: KubeJS, lazy timestamps)
@@ -408,9 +408,9 @@ sourdough made from it. Sourdough counts as any dough in recipes (scratchpad 202
 - `getPlayer()` is null for autocrafters: treat null as "block" so the chain stays hand-made.
 
 ### Tests (proposed)
-- RC-179 Starter: crafting stamps the day; feeding the same day gives nothing; a day later it works and keeps the name.
-- RC-180 Sourdough from a starter: 8 sourdough named after the starter; the starter stays in the grid.
-- RC-181 Sourdough hand craft: yeast bucket + 8 dough gives 8 (or the recipe is gone).
+- [ ] **RC-179 Starter:** crafting stamps the day; feeding the same day gives nothing; a day later it works and keeps the name.
+- [ ] **RC-180 Sourdough from a starter:** 8 sourdough named after the starter; the starter stays in the grid.
+- [ ] **RC-181 Sourdough hand craft:** yeast bucket + 8 dough gives 8 (or the recipe is gone).
 
 ---
 
@@ -447,17 +447,17 @@ join), `i.water_bucket` 201.
 - Yield. Recommendation 1 colony -> 1 bucket by hand, 500 mB per batch in the mixer.
 
 ### Tests (proposed)
-- RC-182 Yeast crafting: colony + water bucket + sugar gives one yeast culture bucket and no spare empty bucket.
-- RC-183 In-world yeast: sugar in a culture pool and water placed next to it turns the water to culture.
+- [ ] **RC-182 Yeast crafting:** colony + water bucket + sugar gives one yeast culture bucket and no spare empty bucket.
+- [ ] **RC-183 In-world yeast:** sugar in a culture pool and water placed next to it turns the water to culture.
 
 ---
 
 ## baked-goods #9: Sliced bread / toast in recipes
 Status In Progress / Work KubeJS / TODO `baking/baked-goods #9` (cooking plan baked/sliced bread, scratchpad 2026-10-21)
 
-Superseded by row #28 (owner 2026-10-29, built, shipped in 1.1.05): any bread works in any bread recipe, no burger, bun or
+Superseded by row #28 (owner, 2026-10-29, built, shipped in 1.1.05): any bread works in any bread recipe, no burger, bun or
 square-slice restrictions. [bread_recipes.js](../../kubejs/data/creativedelight/kubejs/creativedelight/bread_recipes.js)
-swaps every vanilla-bread / bread-slice slot for `#forge:bread` (loaves, flavoured breads, slice, toast); toast-only slots
+swaps every vanilla-bread / bread-slice slot for `#forge:bread` (loaves, flavored breads, slice, toast); toast-only slots
 stay toast; RC-170, RC-171 ([recipes_cooking.md](../recipes_cooking.md)). The 2026-10-21 per-sandwich audit (slices vs
 rolls vs buns) is dropped. What could remain: a burger bun item (oven, dough + egg -> 4 on the baking sheet, in
 `#forge:bread`), only if the owner wants one for looks; it would not be required by any recipe. Recommendation: close the
@@ -490,7 +490,7 @@ block -> slab (27), -> crustless block (28), slab -> nub (29).
   wants dough blocks in the oven too.
 
 ### Tests (proposed)
-- RC-184 Bread block: a knife on a bread block on the cutting board gives a crustless bread block; 3 bread blocks make
+- [ ] **RC-184 Bread block:** a knife on a bread block on the cutting board gives a crustless bread block; 3 bread blocks make
   6 slabs; the saw still gives 16 bread.
 
 ---
@@ -524,13 +524,13 @@ Fruits Delight's durian and pineapple "pies" (hand-held items, no placed block o
 - **Yield and can.** Recommendation 2 per crust; a full can bakes 4.
 
 ### Tests (proposed)
-- FF-22 Durian and pineapple: each bakes 2 on the baking sheet from crust + 2 fruit + 2 sugar; a full filling can + crust
+- [ ] **FF-22 Durian and pineapple:** each bakes 2 on the baking sheet from crust + 2 fruit + 2 sugar; a full filling can + crust
   gives 4; the pie tin recipe is gone.
 
 ---
 
 ## baked-goods #13: Cherry pie
-Status In Progress / Work patcherMod / KubeJS / TODO `baking/baked-goods #13` ([oven.md](../oven.md) 2.6, [food_families.md](../food_families.md) 3.1; decided 2026-10-29: add item, slice, block)
+Status In Progress / Work Creative Common / KubeJS / TODO `baking/baked-goods #13` ([oven.md](../oven.md) 2.6, [food_families.md](../food_families.md) 3.1; decided 2026-10-29: add item, slice, block)
 
 ### Goal
 A whole cherry pie that places Create Central Kitchen's `create_central_kitchen:cherry_pie` block (the whole pie is
@@ -566,13 +566,13 @@ cherry jelly / jam share the cherry route (jam: `dishes/jams #4`).
   a full pie give the new item (the truffle pie needs the same check).
 
 ### Tests (proposed)
-- FF-23 Cherry pie: bakes in the pie tin from crust + 2 cherries + 2 sugar; places CCK's block; a knife cuts 4 slices;
+- [ ] **FF-23 Cherry pie:** bakes in the pie tin from crust + 2 cherries + 2 sugar; places CCK's block; a knife cuts 4 slices;
   the filling can bakes back into a pie.
 
 ---
 
 ## baked-goods #14: Unobtainable pie slices
-Status In Progress / Work KubeJS / patcherMod / TODO `baking/baked-goods #14` ([oven.md](../oven.md) 2.6, [can_parity.md](../can_parity.md), [food_families.md](../food_families.md) 3.1)
+Status In Progress / Work KubeJS / Creative Common / TODO `baking/baked-goods #14` ([oven.md](../oven.md) 2.6, [can_parity.md](../can_parity.md), [food_families.md](../food_families.md) 3.1)
 
 ### Goal
 Every pie slice in the pack can be obtained, or is hidden.
@@ -603,7 +603,7 @@ Every pie slice in the pack can be obtained, or is hidden.
   hide crimson berry, nightshade berry, green apple, gloomgourd and source berry.
 
 ### Tests (proposed)
-- FF-24 Pie slices: the blueberry pie bakes, places and cuts into 4 slices; the five hidden slices are absent from JEI.
+- [ ] **FF-24 Pie slices:** the blueberry pie bakes, places and cuts into 4 slices; the five hidden slices are absent from JEI.
 
 ---
 
@@ -638,7 +638,7 @@ block.
 - Sweet potato dough smelting routes: recommendation remove (oven only, as the owner ruled for oat dough).
 
 ### Tests (proposed)
-- RC-185 Doughs: JEI `#forge:dough` lists Create, sweet potato and oat dough; sourdough fills a dough slot where the
+- [ ] **RC-185 Doughs:** JEI `#forge:dough` lists Create, sweet potato and oat dough; sourdough fills a dough slot where the
   decision allows; no furnace, smoker or campfire recipe makes bread from sweet potato dough.
 
 ---
@@ -659,7 +659,7 @@ merged cupcakes into muffins (decided 2026-10-29).
 
 ### Build
 1. cd_food.js: `brownieBake(flavours, output)`: sweep, oven `[i.t_flour_or_cornmeal, i.eggs, SWEET, n(i.cocoa_beans, 2)]
-   .concat(flavours)` within 6 slots, `ware.cake` (or `ware.dish` once #30 lands), 1 tray; hand route `_manual_only` on the
+   .concat(flavors)` within 6 slots, `ware.cake` (or `ware.dish` once #30 lands), 1 tray; hand route `_manual_only` on the
    same inputs if the family keeps a grid recipe.
 2. Beetroot: `F.brownieBake([i.beetroot], i.beetroot_brownie_tray)` (one beetroot slot; the 3 beetroot of the original
    need `F.slot(i.beetroot, 3)` and 1 cocoa to fit 6 slots).
@@ -670,7 +670,7 @@ merged cupcakes into muffins (decided 2026-10-29).
   bakes; no new textures (all three have sprites).
 
 ### Tests (proposed)
-- FF-25 Brownies: the beetroot tray bakes in the oven and cuts into brownies; the two Hostile brownies bake on the
+- [ ] **FF-25 Brownies:** the beetroot tray bakes in the oven and cuts into brownies; the two Hostile brownies bake on the
   baking sheet; their grid recipes follow the decision.
 
 ---
@@ -681,24 +681,14 @@ Status In Progress / Work KubeJS / data / TODO `baking/baked-goods #19` (scratch
 ### Goal
 Quiche as a baking type: a pie variant for vegetables and eggs, with its own family rule and more variants.
 
-### Now
-- Family `quiche` exists (food_families.md 4.6, applied 2026-10-27): rule "shaped recipe on a pie crust + one sequenced
-  assembly on a pie crust (as Brewin' quiche)"; slices cut on the board, Small Food Plate planned.
-- Members: Brewin' `quiche` (shaped `quiche_manual_only` and two assemblies, `brewinandchewin/recipes.js` 20-26, 58-73);
-  Veggies Delight `zucchini_quiche` (shaped VD recipes + the assembly that fails, #37). No oven route.
-
-### Build
-1. Fix #37.
-2. Optional oven route per quiche: pie tin, crust + 2 eggs + milk + cheese + 2 filling (6 slots), through a new
-   `F.quicheBake(fillings, output)` in cd_food.js beside `pieBake`.
-3. New variants (decision): each a CD startup block item needs a placed block, so variants come from mods first.
-
-### Decisions
-- **Recipes, textures** (TODO decision). Recommendation: keep the family rule (grid + assembly), add the oven route for
-  both quiches, no new quiche items until a mod brings one.
+### Now (checked 2026-11-19)
+- Both quiches are oven-only with a pie tin. Brewin' `quiche`: crust + cheese wedge + milk + any egg + 2 filling, one
+  recipe per filling (any cooked meat, any fungus, a leafy green; `brewinandchewin/recipes.js`, filling doubled
+  2026-11-19, plan_food_batch_1119.md A8). Veggies Delight `zucchini_quiche`: 2 cooked zucchini (counts as doubled).
+- Left: new variants (each needs a placed block, so variants come from mods first).
 
 ### Tests (proposed)
-- FF-26 Quiche oven: both quiches bake in the pie tin from crust, eggs, milk, cheese and filling.
+- [ ] **FF-26 Quiche oven:** both quiches bake in the pie tin from crust, eggs, milk, cheese and filling.
 
 ---
 
@@ -727,7 +717,7 @@ Pizza as a food type with one recipe shape across the four pizzas.
 - Textures: none needed for existing pizzas.
 
 ### Tests (proposed)
-- FF-27 Pizza: each pizza assembles on a dough in a Create line; the shaped recipes stay.
+- [ ] **FF-27 Pizza:** each pizza assembles on a dough in a Create line; the shaped recipes stay.
 
 ---
 
@@ -755,7 +745,7 @@ Lasagna as a baking type, baked in the baking dish (#30).
 - Keep the Cooking Pot route? Recommendation: remove it (baked families are oven-made).
 
 ### Tests (proposed)
-- FF-28 Lasagna: the lasagna pan bakes in the oven with a baking dish in the tool slot and serves slices with a bowl.
+- [ ] **FF-28 Lasagna:** the lasagna pan bakes in the oven with a baking dish in the tool slot and serves slices with a bowl.
 
 ---
 
@@ -782,7 +772,7 @@ baking sheet, `[n(i.uncanny_cookies, 4), i.chorus_fruit_grain]` -> 4 (a dip, not
   pattern; cookies stay oven-made at the base).
 
 ### Tests (proposed)
-- RC-186 Chorus cookie: 8 uncanny cookies + a chorus fruit grain craft 8 chorus cookies; the cookie dough recipe is gone.
+- [ ] **RC-186 Chorus cookie:** 8 uncanny cookies + a chorus fruit grain craft 8 chorus cookies; the cookie dough recipe is gone.
 
 ---
 
@@ -812,7 +802,7 @@ cookie.
 - Grape: either. Recommendation: either grape (a list slot).
 
 ### Tests (proposed)
-- RC-187 Oatmeal cookie bakes from oat dough, 2 sugar and 2 raw oats. RC-188 Oatmeal raisin cookie bakes from oat dough,
+- [ ] **RC-187:** Oatmeal cookie bakes from oat dough, 2 sugar and 2 raw oats. RC-188 Oatmeal raisin cookie bakes from oat dough,
   2 sugar, a raw oat and a grape, and goes in a jar.
 
 ---
@@ -833,7 +823,7 @@ None. Close the row after one JEI look (pie crust -> R: the two grid crafts only
 scratch queue ask the same scan and can be marked answered.
 
 ### Tests
-- RC-189 (proposed) JEI on pie crust: only the flour and the dough grid crafts.
+- [ ] **RC-189:** (proposed) JEI on pie crust: only the flour and the dough grid crafts.
 
 ---
 
@@ -855,7 +845,7 @@ Status In Progress / Work KubeJS / lang / resource pack / TODO `baking/baked-goo
 3. TODO #18: drop its cupcake half (the main session).
 
 ### Tests (proposed)
-- FF-29 Sweet Potato Muffin sprite: the item shows the muffin sprite in hand, inventory and JEI.
+- [ ] **FF-29 Sweet Potato Muffin sprite:** the item shows the muffin sprite in hand, inventory and JEI.
 
 ---
 
@@ -888,15 +878,15 @@ A glass baking dish next to the baking sheet, muffin tin, pie tin and cake pan, 
 - **Craft recipe** (TODO decision). Recommendation: shaped 5 glass, the bowl shape; not hammered (glass can't be).
 
 ### Tests (proposed)
-- OV-40 Baking dish: crafts from 5 glass, sits in the oven tool slot, is not used up by a dish bake.
+- [ ] **OV-40 Baking dish:** crafts from 5 glass, sits in the oven tool slot, is not used up by a dish bake.
 
 ---
 
 ## baked-goods #34: Every cake as a sequenced assembly
-Status Planned / Work KubeJS / TODO `baking/baked-goods #34` (owner 2026-10-27, [food_families.md](../food_families.md) 4.6)
+Status Planned / Work KubeJS / TODO `baking/baked-goods #34` (owner, 2026-10-27, [food_families.md](../food_families.md) 4.6)
 
 ### Goal
-Every cake can be assembled on a baked base (frosting, flavour steps); the two existing spouts get more steps.
+Every cake can be assembled on a baked base (frosting, flavor steps); the two existing spouts get more steps.
 
 ### Now
 - Cakes: `CAKES` (baking.js 48-56: adzuki, banana, chocolate, honey, mint, strawberry, vanilla, coffee, mangosteen,
@@ -907,7 +897,7 @@ Every cake can be assembled on a baked base (frosting, flavour steps); the two e
 
 ### Build
 1. cd_food.js: `cakeAssemble(flavour, output, second)`: `F.assemble(i.cake_base_baked, [{ fill:
-   Fluid.of(global.fluid.frosting, 250) }, flavour, second || flavour], output)`; call it from `cakeBake`.
+   Fluid.of(global.fluid.frosting, 250) }, flavor, second || flavor], output)`; call it from `cakeBake`.
 2. Replace the two spouts with assemblies: plain cake = frosting 250 mB x3 steps (or frosting + red berry); chocolate
    cake = 250 mB frosting, 500 mB chocolate.
 3. Transition rows per cake (cakes are block items: pass `<ns>:item/<cake>` texture overrides where the auto sprite is
@@ -915,11 +905,11 @@ Every cake can be assembled on a baked base (frosting, flavour steps); the two e
 4. Needs #37's fix only if a step is a list (the red berry choice is one).
 
 ### Decisions
-- **Transition item per cake** (TODO decision). Recommendation: one per cake (each shows its own grey sprite), not the
+- **Transition item per cake** (TODO decision). Recommendation: one per cake (each shows its own gray sprite), not the
   shared `i.incomplete`.
 
 ### Tests (proposed)
-- FF-30 Cake assembly: each cake assembles on a baked base (frosting fill, two flavour deploys); plain and chocolate cake
+- [ ] **FF-30 Cake assembly:** each cake assembles on a baked base (frosting fill, two flavor deploys); plain and chocolate cake
   show their new steps.
 
 ---
@@ -972,14 +962,14 @@ of cookie / cake / pie shapes.
   rolls use the baking sheet.
 
 ### Tests (proposed)
-- FF-31 Desserts: each family member listed above has its oven recipe on the stated bakeware; the spout toppings stay.
+- [ ] **FF-31 Desserts:** each family member listed above has its oven recipe on the stated bakeware; the spout toppings stay.
 
 ---
 
 ## Built, needs play
 
-- `baked-goods #3` Cookie recipes: oven only, cookie dough + 2 flavour -> 12 ([oven.md](../oven.md) 2.6, OV-30); open S P.
-- `baked-goods #11` Mixed cookie jars (patcherMod, every cookie jarable): [mixed_jars.md](../mixed_jars.md), MJ-01 to MJ-10;
+- `baked-goods #3` Cookie recipes: oven only, cookie dough + 2 flavor -> 12 ([oven.md](../oven.md) 2.6, OV-30); open S P.
+- `baked-goods #11` Mixed cookie jars (Creative Common, every cookie jarable): [mixed_jars.md](../mixed_jars.md), MJ-01 to MJ-10;
   scratch passed (`/jartest`); open C P.
 - `baked-goods #15` Maple cookie: cookie dough + 2 Rustic syrup -> 12 (baking.js 82), [food_families.md](../food_families.md)
   4.6, FF-11, SQ-FFB; open S P.

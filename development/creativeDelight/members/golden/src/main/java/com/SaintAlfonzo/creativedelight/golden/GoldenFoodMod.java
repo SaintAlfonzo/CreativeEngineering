@@ -15,7 +15,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Golden Food 2.0.0 rebuilt as a Creative Delight member (feature_writeup/golden_food.md). All code here is our own,
- * written from the mod's behaviour; art and data come from the unmodified upstream jar in {@code goldenfood_upstream/} at
+ * written from the mod's behavior; art and data come from the unmodified upstream jar in {@code goldenfood_upstream/} at
  * runtime (GoldenTranslator). Same mod id, item and block ids as upstream (including its three replacements of vanilla
  * items), so old worlds load as they are. Upstream's Golden Food Enchantment and its anvil recipe are removed (owner,
  * 2026-11-02): enchanted golden foods are made by the Creative Delight sequenced assembly (kubejs goldenfood/golden.js),
@@ -23,21 +23,21 @@ import org.slf4j.LoggerFactory;
  */
 @Mod(GoldenFoodMod.MODID)
 public class GoldenFoodMod {
-    public static final String MODID = "goldenfood";
-    public static final Logger LOGGER = LoggerFactory.getLogger(MODID);
+	public static final String MODID = "goldenfood";
+	public static final Logger LOGGER = LoggerFactory.getLogger(MODID);
 
-    public GoldenFoodMod() {
-        UpstreamJars.verifyOrFail();
-        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
-        GoldenBlocks.BLOCKS.register(bus);
-        GoldenItems.ITEMS.register(bus);
-        GoldenItems.VANILLA_ITEMS.register(bus);
-        // Upstream art and data as built-in packs, always on and at the bottom (datapacks and KubeJS still override).
-        bus.addListener((AddPackFindersEvent event) -> BuiltInPacks.addUpstream(event, "goldenfood_upstream",
-                "Golden Food: art and data read from the upstream jar", GoldenTranslator::assets, GoldenTranslator::data));
-    }
+	public GoldenFoodMod() {
+		UpstreamJars.verifyOrFail();
+		IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+		GoldenBlocks.BLOCKS.register(bus);
+		GoldenItems.ITEMS.register(bus);
+		GoldenItems.VANILLA_ITEMS.register(bus);
+		// Upstream art and data as built-in packs, always on and at the bottom (datapacks and KubeJS still override).
+		bus.addListener((AddPackFindersEvent event) -> BuiltInPacks.addUpstream(event, "goldenfood_upstream",
+				"Golden Food: art and data read from the upstream jar", GoldenTranslator::assets, GoldenTranslator::data));
+	}
 
-    public static ResourceLocation path(String path) {
-        return new ResourceLocation(MODID, path);
-    }
+	public static ResourceLocation path(String path) {
+		return new ResourceLocation(MODID, path);
+	}
 }

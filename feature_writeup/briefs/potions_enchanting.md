@@ -17,7 +17,7 @@ What the pack has today (all verified against jars or the repo on 2026-10-21 unl
 | Villager trade edits | MoreJS 0.3.0, [trades.js](../../kubejs/server_scripts/economy/trades.js) | `MoreJSEvents.villagerTrades` (line 12); no librarian section; cleric sells Bottle o' Enchanting at master (line 94) |
 | Enchantment filters | [enchants.js](../../kubejs/server_scripts/magic/enchants.js) | MoreJS `filterEnchantedBookTrade` / `filterAvailableEnchantments` drop NEA Stockpile, Recovery, Cycle |
 | XP storage item | XP Tome 2.1.7 (`xpbook`), item `xpbook:xp_tome` | In the pack since the first commit (2026-09-28); not in item_dict; see #2 |
-| Liquid XP | CEI `create_enchantment_industry:experience` (`f.experience` / `f.xp`, fluid_dict.js:79-80), 1 mB = 1 XP point | patcherMod `XpHelperMixin`, `XPFluidManagerMixin`, `fluid/FluidBridge.java` |
+| Liquid XP | CEI `create_enchantment_industry:experience` (`f.experience` / `f.xp`, fluid_dict.js:79-80), 1 mB = 1 XP point | Creative Common `XpHelperMixin`, `XPFluidManagerMixin`, `fluid/FluidBridge.java` |
 | Extra enchanting power | Supplementaries 2.4.20, Botania, Quark, Blueprint, Create | see #4 |
 
 ## Scope and order
@@ -25,13 +25,13 @@ What the pack has today (all verified against jars or the repo on 2026-10-21 unl
 | Row | Status | Size |
 |---|---|---|
 | `potions/enchanting #1` Enchanted books out of villager trades | Planned | small: ~6 lines in `trades.js` plus the LC cashier (see Now), plus a decision on already-spawned librarians |
-| `potions/enchanting #3` Enchanting overhaul | Planned | medium: one patcherMod mixin + CEConfig section, Easy Magic config, tooltips, a dump command |
-| `potions/enchanting #4` Enchanting power item audit | Planned | medium: a power table (patcherMod mixin + CEConfig list), one tag fix, two Supplementaries config values |
+| `potions/enchanting #3` Enchanting overhaul | Planned | medium: one Creative Common mixin + CEConfig section, Easy Magic config, tooltips, a dump command |
+| `potions/enchanting #4` Enchanting power item audit | Planned | medium: a power table (Creative Common mixin + CEConfig list), one tag fix, two Supplementaries config values |
 | `potions/enchanting #2` XP tomes | Planned | medium-large: recipe, stack size, tooltip, config, fluid capability, book-pile power |
 
 Build order:
 1. **#1** first: independent, `/reload`-only, and it also closes the NEA-books-through-DVT hole (see #1 Now).
-2. **#3 + #4 together** in one patcherMod build: both are "how much power does a table see, and what does it buy".
+2. **#3 + #4 together** in one Creative Common build: both are "how much power does a table see, and what does it buy".
    Decide the top cost (#3 Decisions) before the power values (#4), because the values only mean something against
    the cap. Add `/dumpenchants` (#3 step 1) before deciding.
 3. **#2** last: its storage cap follows #3's top cost, and its "enchanting power by stored XP" is a #4 entry. The
@@ -58,7 +58,7 @@ printing (the Printer copies a book for liquid XP, recipe in [xp.js:19-20](../..
   whose `isTradeable()` (`m_6594_`) is true**. Its offer bypasses vanilla's `EnchantBookForEmeralds.getOffer`, which
   is where MoreJS's `filterEnchantedBookTrade` hooks in. Consequences:
   - `enchants.js`'s trade filter doesn't reach DVT librarians. NEA's three enchantment classes don't override
-    `isTradeable` (checked in `nock_enough_arrows-1.19.2-1.2.0.jar`), and patcherMod's
+    `isTradeable` (checked in `nock_enough_arrows-1.19.2-1.2.0.jar`), and Creative Common's
     `StockpileEnchantmentMixin` / `RecoveryEnchantmentMixin` / `CycleEnchantmentMixin` only override
     `isDiscoverable` (`m_6592_`), `canApplyAtEnchantingTable` and `isAllowedOnBooks`. **So DVT librarians can
     probably sell Stockpile, Recovery and Cycle books today** (unverified in game). Same for any other tradeable
@@ -74,11 +74,11 @@ printing (the Printer copies a book for liquid XP, recipe in [xp.js:19-20](../..
 - Wandering trader and Winemaker pools have no enchanted books ([wandering_trader_catalog.md](../wandering_trader_catalog.md)).
 - MCA Reborn villagers use the vanilla profession tables (unverified whether DVT's `VillagerEntityMixin` applies to
   them; the removal covers both).
-- Enchanted tools / armour (`EnchantedItemForEmeralds`: armorer, weaponsmith, toolsmith, fletcher) are not books
+- Enchanted tools / armor (`EnchantedItemForEmeralds`: armorer, weaponsmith, toolsmith, fletcher) are not books
   and are out of this row's scope (see Decisions).
 
 ### Update 2026-11-01 (`loot/tables #10`)
-- The NEA hole is closed at the source, independently of this row: patcherMod's three NEA mixins now also override
+- The NEA hole is closed at the source, independently of this row: Creative Common's three NEA mixins now also override
   `isTradeable` (SRG `m_6594_`) to false, so DVT librarians and Lightman's Currency cashiers skip them. Built, not
   installed. This row (all books out of trades) is still Planned; nothing in `trades.js` was changed.
 - Not in this brief before: **Lightman's Currency cashiers** sell random books too (`lightmanscurrency:enchanted_book_for_coins`
@@ -87,6 +87,29 @@ printing (the Printer copies a book for liquid XP, recipe in [xp.js:19-20](../..
   entries (and back the file up in `configs_edited/root_config/trades/lightmanscurrency/`).
 - Other book trades the row should decide on: LC banker Money Mending (levels 4, 5), Domestication Innovation animal
   tamer pet books (level 5), Quark tome exchange.
+
+### Built 2026-11-20 (plan_owner_rows_1120.md G0; R14, R15, D6)
+- [trades.js](../../kubejs/server_scripts/economy/trades.js), top of `MoreJSEvents.villagerTrades`: one
+  `e.forEachTrades((listings, level, profession) => ...)` over every profession removes listings whose class is
+  `VillagerTrades$EnchantBookForEmeralds` or Domestication Innovation's `SellingEnchantedBook`, and logs
+  `[trades] enchanted book listings removed: N`. Class-name strings, like the butcher Canned Food removal below it.
+- **MCA uses the vanilla tables** (checked 2026-11-20, MCA 7.5.20 forge classes): `VillagerEntityMCA extends Villager` and
+  does not override `updateTrades` (`m_7604_`), so it rolls from `VillagerTrades.TRADES`; MCA's own professions are
+  put into that map (`TradeOffersMCA`).
+- **Domestication Innovation** (1.6.1, `CommonProxy.onVillagerTrades`): the animal tamer has one book listing, Charisma
+  at level 5 (`SellingEnchantedBook`); the other pet enchantments come only from loot. Its three `EnchantItemTrade`
+  listings sell enchanted collar tags, not books, and stay (like the enchanted tools and armor).
+- **Lightman's Currency:** the four cashier `enchanted_book_for_coins` entries (levels 1 to 4) and the two banker Money
+  Mending books (levels 4 and 5, `lightmanscurrency:simple` selling an enchanted book) are deleted from
+  `config/trades/lightmanscurrency/custom_cashier_trades.json` / `custom_banker_trades.json`; backups in
+  `configs_edited/root_config/trades/lightmanscurrency/`. Cashier enchanted items stay.
+- **Quark tome exchange off:** `"Librarians Exchange Ancient Tomes" = false` (quark-common.toml:512, backed up),
+  replacing the Decisions recommendation below. Over-leveled books come only from the anvil route.
+- Already-spawned villagers keep their saved offers (D6); step 3 (`playerStartTrading`) is not built.
+- `filterEnchantedBookTrade` in Creative Magic's `enchants.js` is left as it is (a fallback; no book listing reaches it now).
+- Tests: SQ-ENC-03 (dump of every profession), SQ-ENC-04 (fresh librarian levels 1 to 5), rows/ENC.qb. ENC-02 is
+  dropped with D6; ENC-03's tome half no longer applies.
+- Needs a full restart (Quark config, LC trade files); the trades.js half also runs on `/reload`.
 
 ### Build
 1. In [trades.js](../../kubejs/server_scripts/economy/trades.js), inside `MoreJSEvents.villagerTrades` (line 12), add
@@ -126,7 +149,7 @@ printing (the Printer copies a book for liquid XP, recipe in [xp.js:19-20](../..
   villager books would otherwise be the cheapest route to every enchantment including Mending.
 - **Existing librarians on the live world.** Recommend cleaning them with the `playerStartTrading` handler (step 3),
   otherwise the change only affects villagers that level up or get a profession after the update.
-- **Enchanted tools / armour trades.** Recommend leaving them for now (one random enchant at modest levels); revisit
+- **Enchanted tools / armor trades.** Recommend leaving them for now (one random enchant at modest levels); revisit
   with #3 if they undercut the table.
 - **Quark tome exchange.** Recommend keep (needs a max-level book you already have).
 
@@ -139,17 +162,17 @@ printing (the Printer copies a book for liquid XP, recipe in [xp.js:19-20](../..
 - Don't use `removeVanillaTrades` for librarians: it would also drop paper, bookshelves, lanterns, glass, etc.
 
 ### Tests
-- **EN-01 No books:** spawn a librarian, give it a lectern, trade it up to master (`/data merge entity` its
-  `VillagerData.level`, or trade) → no enchanted book at any level; paper, bookshelf, compass, clock etc. still there.
-- **EN-02 Old villager:** a librarian that had a book offer before the update → the offer is gone or disabled (if
+- [ ] **ENC-01 No books:** spawn a librarian, give it a lectern, trade it up to master (`/data merge entity` its
+  `VillagerData.level`, or trade) -> no enchanted book at any level; paper, bookshelf, compass, clock etc. still there.
+- [ ] **ENC-02 Old villager:** a librarian that had a book offer before the update -> the offer is gone or disabled (if
   step 3 is built).
-- **EN-03 Other paths intact:** the CEI Printer still copies an enchanted book; Quark's master-librarian tome exchange
+- [ ] **ENC-03 Other paths intact:** the CEI Printer still copies an enchanted book; Quark's master-librarian tome exchange
   still shows when holding an Ancient Tome.
 
 ---
 
 ## enchanting #3: Enchanting overhaul
-Status **Planned** · Work: config / KubeJS (+ patcherMod) · id `potions/enchanting #3`
+Status **Planned** · Work: config / KubeJS (+ Creative Common) · id `potions/enchanting #3`
 
 ### Goal
 From the row: "Easy Magic's max-enchantment limit makes max-level enchants need a higher level (documented in
@@ -168,7 +191,7 @@ curve is chosen against the enchantments actually in the pack.
   `max(j, 2*power)` for the top slot with `j = rand(8) + 1 + power/2 + rand(power+1)` (so 30 at power 15; slot 0 is
   `max(j/3, 1)`, slot 1 `j*2/3 + 1`). Raising `max_enchanting_power` alone only makes 30 need more shelves; it can't
   push the cost past 30.
-- With `max_enchanting_power = 15` the normalisation is the identity (power = summed bonus).
+- With `max_enchanting_power = 15` the normalization is the identity (power = summed bonus).
 - MoreJS's enchanting-table events (`enchantmentTableChanged` etc.) hook `EnchantmentMenu.slotsChanged`, which Easy
   Magic overrides without calling super: **don't plan on them**. `filterAvailableEnchantments` hooks
   `EnchantmentHelper.getAvailableEnchantmentResults` and still works (Easy Magic calls the vanilla list method).
@@ -184,7 +207,7 @@ curve is chosen against the enchantments actually in the pack.
    (`/dumpgear` already exports it), which max levels are reachable at a given top cost (modified level
    `m = cost + 1 + rand(e/4+1) + rand(e/4+1)`, times 1 ± 0.15; level `l` qualifies when
    `minCost(l) <= m <= maxCost(l)`). A small table in the new writeup is enough.
-2. **patcherMod mixin `EnchantmentCostCapMixin`** on `net.minecraft.world.item.enchantment.EnchantmentHelper`,
+2. **Creative Common mixin `EnchantmentCostCapMixin`** on `net.minecraft.world.item.enchantment.EnchantmentHelper`,
    method `m_220287_` (`getEnchantmentCost(RandomSource, int, int, ItemStack)`), `remap = false` (the
    `SkullBlockEntityMixin` / `ArmorMaterialEnchantabilityMixin` idiom: SRG names, no refmap). `@ModifyConstant(
    constant = @Constant(intValue = 15))` on both clamp constants (`if (power > 15) power = 15`) returning
@@ -213,7 +236,7 @@ curve is chosen against the enchantments actually in the pack.
 - `i.enchanting_table` (item_dict.js:2251), `i.bookshelf` (2071).
 
 ### Decisions
-- **Top cost ("levels").** Recommend `powerCap = 20` → top cost 40: max-level Protection IV / Sharpness V on diamond
+- **Top cost ("levels").** Recommend `powerCap = 20` -> top cost 40: max-level Protection IV / Sharpness V on diamond
   become regular instead of lucky, the jump is visible, and the 32-position ring can still reach it with plain
   bookshelves (20 of 32 slots), so #4's extras are a convenience, not a gate. Confirm with the step-1 table.
 - **What the player pays.** Vanilla consumes only 1 / 2 / 3 levels (slot + 1) even at cost 40; the cost is a
@@ -232,15 +255,15 @@ curve is chosen against the enchantments actually in the pack.
 - The client draws whatever costs the server sends; no client change needed.
 
 ### Tests
-- **EN-10 Cap:** 15 bookshelves → top cost 30 (as now); 20 → 40 with `powerCap = 20`; 25 → still 40.
-- **EN-11 Easy Magic:** re-roll still works and its costs are as configured.
-- **EN-12 Tooltip:** table and bookshelf tooltips show the configured numbers.
-- **EN-13 Dump:** `/dumpenchants` writes the file; spot-check Sharpness's min/max costs.
+- [ ] **ENC-10 Cap:** 15 bookshelves -> top cost 30 (as now); 20 -> 40 with `powerCap = 20`; 25 -> still 40.
+- [ ] **ENC-11 Easy Magic:** re-roll still works and its costs are as configured.
+- [ ] **ENC-12 Tooltip:** table and bookshelf tooltips show the configured numbers.
+- [ ] **ENC-13 Dump:** `/dumpenchants` writes the file; spot-check Sharpness's min/max costs.
 
 ---
 
 ## enchanting #4: Enchanting power item audit
-Status **Planned** · Work: data / KubeJS (+ patcherMod) · id `potions/enchanting #4`
+Status **Planned** · Work: data / KubeJS (+ Creative Common) · id `potions/enchanting #4`
 
 ### Goal
 Decide and set an enchanting-power value for each candidate the row names (ender crystals, books and enchanted
@@ -274,7 +297,7 @@ The tooltips in [tooltips.js:411-412](../../kubejs/client_scripts/tooltips.js) a
 pile and pedestal values.
 
 ### Build
-1. **Power table mixin** (same patcherMod build as #3). Add `getEnchantPowerBonus(LevelReader, BlockPos)` to
+1. **Power table mixin** (same Creative Common build as #3). Add `getEnchantPowerBonus(LevelReader, BlockPos)` to
    `net.minecraft.world.level.block.state.BlockState` through a mixin class (`EnchantPowerOverrideMixin`, a plain
    added method with the Forge name, no remap): look the state's block up in a table built from
    `CEConfig.ENCHANTING.powerOverrides`; if found return that value, else return
@@ -331,15 +354,15 @@ pile and pedestal values.
 - Easy Magic floors the summed power (int cast).
 
 ### Tests
-- **EN-20 Values:** for each source, a table with only that source in the ring; read the power with a Create Display
+- [ ] **ENC-20 Values:** for each source, a table with only that source in the ring; read the power with a Create Display
   Link "enchant power" source on the table (Create ships `EnchantPowerDisplaySource`) and compare with the config.
-- **EN-21 Book pile:** 3 enchanted books in one pile → power 1 (after step 3); 4 plain books → 1.
-- **EN-22 Lit candles:** unlit candle → 0, lit → its value.
+- [ ] **ENC-21 Book pile:** 3 enchanted books in one pile -> power 1 (after step 3); 4 plain books -> 1.
+- [ ] **ENC-22 Lit candles:** unlit candle -> 0, lit -> its value.
 
 ---
 
 ## enchanting #2: XP tomes
-Status **Planned** · Work: KubeJS / patcherMod · id `potions/enchanting #2`
+Status **Planned** · Work: KubeJS / Creative Common · id `potions/enchanting #2`
 
 ### Goal
 From the row: new recipe; stack like books and enchanted books; enchanting power by stored XP; maybe a crafting
@@ -351,7 +374,7 @@ automation recipe; storage cap tuned for enchanting, crafting and player-to-play
   RIGHTCLICK TO CONVERT"). Verified by decompiling `bl4ckscor3.mod.xptome`:
   - Registered `stacksTo(1)`. Stored XP is the int NBT `xp` (points, not levels). `use`: sneak + right-click stores
     as much of the player's XP as fits, right-click returns all (config switches below); returns early if the stack
-    count is > 1. Glint when `xp > 0`; durability bar shows fill; anvils refuse it (`AnvilUpdateEvent` cancelled);
+    count is > 1. Glint when `xp > 0`; durability bar shows fill; anvils refuse it (`AnvilUpdateEvent` canceled);
     not enchantable or repairable.
   - Tooltip: `xpbook.tooltip.1/2` (use lines) and `xpbook.tooltip.3` = `"%1$s/%2$s XP stored"` (points).
   - Recipe `data/xpbook/recipes/xp_tome.json` (id `xpbook:xp_tome`): shaped `_E_ / EBE / _E_`, E = ender pearl,
@@ -360,7 +383,7 @@ automation recipe; storage cap tuned for enchanting, crafting and player-to-play
     `max_xp = 1395` (30 levels from 0), `retrieval_percentage = 1.0`, `retrieve_until_next_level = false`,
     `retrieve_xp_orbs = false`, `store_until_previous_level = false`.
 - Not in item_dict, not in `stack_sizes.json`, no recipe edits, no tooltips in the pack.
-- Liquid XP is CEI's fluid at 1 mB per point (patcherMod `XpHelperMixin`, `XPFluidManagerMixin`); `FluidBridge`
+- Liquid XP is CEI's fluid at 1 mB per point (Creative Common `XpHelperMixin`, `XPFluidManagerMixin`); `FluidBridge`
   (`fluid/FluidBridge.java:14, 27`) has `LIQUID_XP_ID` and `getTargetFluidNow()`.
 - Create's spout fills any item with a `FLUID_HANDLER_ITEM` capability: `GenericItemFilling.canItemBeFilled` /
   `fillItem` (decompiled Create 0.5.1.i) split one item off the stack, fill it up to what the spout holds, and
@@ -381,21 +404,21 @@ automation recipe; storage cap tuned for enchanting, crafting and player-to-play
    - Base size: add `'xpbook:xp_tome'` to a new `MISC_16` list (or `BOTTLES_16`) in
      [tools/gen_stack_sizes.py](../../tools/gen_stack_sizes.py) (lists at lines 85-97), rerun, restart
      (`stack_sizes.js` applies it).
-   - Filled = 1: patcherMod mixin `XpTomeStackMixin` on `bl4ckscor3.mod.xptome.XPTomeItem` (`remap = false`) adding
+   - Filled = 1: Creative Common mixin `XpTomeStackMixin` on `bl4ckscor3.mod.xptome.XPTomeItem` (`remap = false`) adding
      Forge's `getMaxStackSize(ItemStack)` (an `IForgeItem` default that `XPTomeItem` doesn't override): return 1
      when `stack.getTag()` has `xp > 0`, else the item's base size. Without this mixin, two tomes with identical
      `xp` would also stack (harmless: the mod refuses to use a stack, so no dupe, but confusing).
 4. **Tooltip in levels** (client, [tooltips.js](../../kubejs/client_scripts/tooltips.js), dynamic like the
    `precision_sawblade` entry at line 446): `e.addAdvanced(i.xp_tome, (item, adv, text) => { ... })` reading
-   `item.nbt?.xp`, converting points → level from 0 (total points to reach level L: `L²+6L` up to 16,
+   `item.nbt?.xp`, converting points -> level from 0 (total points to reach level L: `L²+6L` up to 16,
    `2.5L²-40.5L+360` up to 31, `4.5L²-162.5L+2220` above), and replacing the mod's points line (find the line whose
    string ends with "XP stored", or blank `xpbook.tooltip.3` via a `kubejs/assets/xpbook/lang/en_us.json` override)
    with "Stored: 12.4 / 30 levels (from 0)". The max comes from the server config; the client can't read it, so
    hard-code it next to the config default with a comment (or derive it from `getBarWidth` if wanted).
 5. **Cap:** ship `defaultconfigs/xptome-server.toml` with `max_xp` = points for #3's top cost from level 0
-   (30 → 1395, 40 → 2920, 50 → 5345). Existing worlds already have `serverconfig/xptome-server.toml` generated:
+   (30 -> 1395, 40 -> 2920, 50 -> 5345). Existing worlds already have `serverconfig/xptome-server.toml` generated:
    edit the live server's copy too (deploy note).
-6. **Filling automation:** patcherMod `AttachCapabilitiesEvent<ItemStack>` for `xp_tome` providing an
+6. **Filling automation:** Creative Common `AttachCapabilitiesEvent<ItemStack>` for `xp_tome` providing an
    `IFluidHandlerItem` (one tank, capacity `Configuration.CONFIG.maxXP`, contents `FluidStack(FluidBridge
    target, xp)`, fill → `XPTomeItem.addXP`, drain → `removeXP`, only when the stack count is 1). Spouts fill partial
    tomes with liquid XP, the item drain empties them, CEI / Create pipes work as is. No recipe JSON. The static
@@ -403,14 +426,14 @@ automation recipe; storage cap tuned for enchanting, crafting and player-to-play
    Fluid.of(f.experience, 1395)], e, 'xp_tome_fill')`) only does empty → full and breaks when `max_xp` changes;
    recommend the capability.
 7. **Enchanting power by stored XP:** add `i.xp_tome` to `#supplementaries:placeable_books` (same tag call as #4
-   step 3) so book piles accept it, and a patcherMod mixin on
+   step 3) so book piles accept it, and a Creative Common mixin on
    `net.mehvahdjukaar.supplementaries.common.block.tiles.BookPileBlockTile.updateTileOnInventoryChanged`
    (`@Inject` at `TAIL`, `remap = false`, `@Shadow private float enchantPower`) that, for each tome in the pile's 4
    slots, subtracts the plain-book share the tag gave it (`book_power / 4`) and adds
    `tomePower * xp / max_xp` (`tomePower` a CEConfig value, recommend 1.0 per full tome). Placement itself:
    Supplementaries attaches its book-pile placement per item at startup (Quark tomes get
    `SimplePlacement(BOOK_PILE)` in `InteractEventOverrideHandler`); the tag alone may not make tomes placeable.
-   If it doesn't, register the same `SimplePlacement` for `xp_tome` from patcherMod (Moonlight's `IExtendedItem`).
+   If it doesn't, register the same `SimplePlacement` for `xp_tome` from Creative Common (Moonlight's `IExtendedItem`).
    Unverified; check in game first.
 8. **Ingredient use** (optional): full tomes only, as a `forge:partial_nbt` ingredient
    `{type: 'forge:partial_nbt', item: i.xp_tome, nbt: '{xp:1395}'}` (the form `engineering/dust.js:24` uses with
@@ -442,12 +465,12 @@ automation recipe; storage cap tuned for enchanting, crafting and player-to-play
   tooltip if players ask.
 
 ### Tests
-- **EN-30 Recipe:** the new recipe makes an empty tome; the old pearl recipe is gone (JEI).
-- **EN-31 Stack:** 16 empty tomes stack; a filled one doesn't stack with anything; a stack can't be used.
-- **EN-32 Tooltip:** a tome holding 315 points reads "15.0 / 30 levels"; full reads "30 / 30".
-- **EN-33 Spout / drain:** a spout with liquid XP fills an empty tome (two passes for 1395); an item drain empties it
+- [ ] **ENC-30 Recipe:** the new recipe makes an empty tome; the old pearl recipe is gone (JEI).
+- [ ] **ENC-31 Stack:** 16 empty tomes stack; a filled one doesn't stack with anything; a stack can't be used.
+- [ ] **ENC-32 Tooltip:** a tome holding 315 points reads "15.0 / 30 levels"; full reads "30 / 30".
+- [ ] **ENC-33 Spout / drain:** a spout with liquid XP fills an empty tome (two passes for 1395); an item drain empties it
   into a tank; amounts match 1 mB per point.
-- **EN-34 Book pile:** a full tome in a book pile in the ring adds 1 power (EN-20 Display Link method); an empty tome
+- [ ] **ENC-34 Book pile:** a full tome in a book pile in the ring adds 1 power (ENC-20 Display Link method); an empty tome
   adds 0.
 
 ---
@@ -461,3 +484,5 @@ No enchanting row is at Testing or Complete.
 - [archery.md](../archery.md) 2.5 (NEA enchantments): added that the MoreJS book-trade filter doesn't reach Dynamic
   Villager Trades librarians, which can probably still sell Stockpile / Recovery / Cycle (DVT builds its offers from
   `isTradeable`, which the mixins don't override).
+
+Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](../testing/scratch_run_2026-11-26.md) 7.2): SQ-ENC-03 PASS (note: trades.js logged 5 removals, pass text says at least 6); SQ-ENC-04 PASS (levels 1/3/5 populated, enchanted book and ancient tome rejected).

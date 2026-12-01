@@ -15,27 +15,27 @@ placeholders `BL-new1` to `BL-new9`, numbered when queued) until one exists; rar
 | 2 | `new #5` lit fel pumpkin | KubeJS | One `cardinal` block in decor_blocks.js, one texture |
 | 3 | `new #11` flower bale | KubeJS + texture | One block, recipe, compost entry (Creative Delight tree) |
 | 4 | `new #9` more seashells | KubeJS + textures | Twigs is ARR: own blocks and own drawings, not recolours of its pngs |
-| 5 | `new #10` wet sponge | patcherMod | Two small mixins (vanilla farmland, Farmer's Delight rich farmland) |
-| 6 | `new #6` wall mushrooms | mods/ or KubeJS + patcherMod | Search first; no wall mushroom exists in the pack's 415 jars |
-| 7 | `new #1` 3-long curtains | patcherMod | Subclass of Another Furniture's curtain (MIT) |
-| 8 | `new #2` collapsible ladders | patcherMod | Own blocks; climbable only when extended |
-| 9 | `new #8` scarecrow | patcherMod (entity) | From the dummy mod's public-domain code, own model; Alex's Mobs crow tags |
-| 10 | `new #3` chiseled bookshelf | patcherMod (port skill) | Block + block entity; framed / copycat later |
-| 11 | `new #4` sculk sensor | patcherMod (port skill) | Calibrated sensor only; 1.19.2 already has the plain sensor |
+| 5 | `new #10` wet sponge | Creative Common | Two small mixins (vanilla farmland, Farmer's Delight rich farmland) |
+| 6 | `new #6` wall mushrooms | mods/ or KubeJS + Creative Common | Search first; no wall mushroom exists in the pack's 415 jars |
+| 7 | `new #1` 3-long curtains | Creative Common | Subclass of Another Furniture's curtain (MIT) |
+| 8 | `new #2` collapsible ladders | Creative Common | Own blocks; climbable only when extended |
+| 9 | `new #8` scarecrow | Creative Common (entity) | From the dummy mod's public-domain code, own model; Alex's Mobs crow tags |
+| 10 | `new #3` chiseled bookshelf | Creative Common (port skill) | Block + block entity; framed / copycat later |
+| 11 | `new #4` sculk sensor | Creative Common (port skill) | Calibrated sensor only; 1.19.2 already has the plain sensor |
 
-Steps 5, 7 to 11 are patcherMod and can share one build. Every new player-visible block needs a changelog bullet, a
+Steps 5, 7 to 11 are Creative Common and can share one build. Every new player-visible block needs a changelog bullet, a
 `mod_sides.md` row only if a new jar is added (#6), and its WTHIT name check.
 
 ---
 
 ## new #1: 3-long curtain blocks
-Status **Planned** / Work patcherMod / TODO `blocks/new #1`
+Status **Planned** / Work Creative Common / TODO `blocks/new #1`
 
 ### Goal
 Curtains that hang three blocks tall (top with the rod, middle, bottom), opening and closing as one.
 
 ### Now
-- The pack's only curtains are Another Furniture's: `another_furniture-forge-1.19.2-2.1.4.jar` (licence MIT), 16
+- The pack's only curtains are Another Furniture's: `another_furniture-forge-1.19.2-2.1.4.jar` (license MIT), 16
   `another_furniture:<colour>_curtain`, class `com.starfish_studios.another_furniture.block.CurtainBlock` (properties
   `facing`, `type` single / left / middle / right, `open`, `powered`, `facing_vertical`, `waterlogged`). Placement
   (`setPlacedBy`) adds a second block below, so one curtain item is two blocks: the top has `facing_vertical=down` (it
@@ -51,16 +51,16 @@ Curtains that hang three blocks tall (top with the rod, middle, bottom), opening
 
 ### Build
 1. Copy the jar to `development/creativeCommon/libs/` (compileOnly `fileTree`, build.gradle line 22).
-2. patcherMod `block/curtain/LongCurtainBlock extends CurtainBlock`: an own `EnumProperty<Part>` `part` = top /
+2. Creative Common `block/curtain/LongCurtainBlock extends CurtainBlock`: an own `EnumProperty<Part>` `part` = top /
    middle / bottom (keep `facing_vertical` fixed, it is shared through Another Furniture's `ModBlockStateProperties`).
    Override placement (needs two free blocks below), `setPlacedBy` (place middle and bottom), `updateShape` (survive
    only with the partner above / below), `playerWillDestroy` (break all three, drop once from the top), and
    `toggleVertical` (open or close all three).
 3. Register 16 `creativeengineering:<colour>_long_curtain` blocks and block items (`CreativeEngineering.BLOCKS`, as
-   `CreativeEngineeringBlocks` does). Blockstates and models in patcherMod resources reuse Another Furniture's
-   curtain textures by id (MIT: add its notice to patcherMod's NOTICE); the middle piece uses the bottom textures.
+   `CreativeEngineeringBlocks` does). Blockstates and models in Creative Common resources reuse Another Furniture's
+   curtain textures by id (MIT: add its notice to Creative Common's NOTICE); the middle piece uses the bottom textures.
 4. KubeJS: `i.<colour>_long_curtain` keys in item_dict (and the 16 Another Furniture curtains as `i.<colour>_curtain`),
-   recipe through `global.NCH` (`R.shapeless`: 3 curtains of a colour -> 2 long curtains, same cloth), tags through
+   recipe through `global.NCH` (`R.shapeless`: 3 curtains of a color -> 2 long curtains, same cloth), tags through
    `global.tags` (`another_furniture:curtains` block and item, `minecraft:mineable/axe` like the source), lang names
    "Long <Colour> Curtain".
 5. Drop the dead `handcrafted:white_curtain` line in fabric.js.
@@ -69,7 +69,7 @@ Curtains that hang three blocks tall (top with the rod, middle, bottom), opening
 New: 16 `creativeengineering:<colour>_long_curtain`. Uses `another_furniture:<colour>_curtain` (verified in the jar).
 
 ### Decisions
-- Source mod: Another Furniture (the only curtains in the pack, MIT). **Recommend a subclass in patcherMod**, not a
+- Source mod: Another Furniture (the only curtains in the pack, MIT). **Recommend a subclass in Creative Common**, not a
   mixin that turns every curtain into three blocks (the property cannot gain a value, and old two-block curtains would
   break).
 - Fixed three tall, or "as tall as the space" (2 to 4)? **Recommend fixed three** (one item = one shape).
@@ -81,12 +81,12 @@ New: 16 `creativeengineering:<colour>_long_curtain`. Uses `another_furniture:<co
 
 ### Tests (BL-, proposed)
 - BL-new1 Place a long curtain under a ceiling: three blocks; right-click any part opens all three and its side
-  neighbours; breaking the bottom drops one item; placing with only one free block below fails.
+  neighbors; breaking the bottom drops one item; placing with only one free block below fails.
 
 ---
 
 ## new #2: Collapsible ladders
-Status **Planned** / Work patcherMod / TODO `blocks/new #2`
+Status **Planned** / Work Creative Common / TODO `blocks/new #2`
 
 ### Goal
 A ladder that is placed folded at the top and unrolls downward (like a curtain opening); climbable only when
@@ -100,7 +100,7 @@ extended. The iron one extends and retracts by redstone.
   the row means.
 
 ### Build
-1. patcherMod `block/ladder/CollapsibleLadderBlock` (ladder shape, `facing`, `extended`, `head` booleans). The head is
+1. Creative Common `block/ladder/CollapsibleLadderBlock` (ladder shape, `facing`, `extended`, `head` booleans). The head is
    the placed block; extending places segment blocks downward until a non-replaceable block or the length limit;
    retracting removes them back to the head.
 2. Wooden `creativeengineering:collapsible_ladder`: right-click the head toggles. Iron
@@ -133,7 +133,7 @@ folded-ladder head, segments reuse the ladder look).
 ---
 
 ## new #3: Chiseled bookshelf backport
-Status **Planned** / Work patcherMod / TODO `blocks/new #3`
+Status **Planned** / Work Creative Common / TODO `blocks/new #3`
 
 ### Goal
 The 1.20 chiseled bookshelf on 1.19.2: six book slots, picked by where you click, comparator output for the last
@@ -144,12 +144,12 @@ slot used. Decide whether framed and copycat versions come too.
   Quark's wood bookshelves (`i.acacia_bookshelf` ... item_dict line 2911 on).
 - FramedBlocks 6.8.6 (LGPL v3) has no framed bookshelf of either kind; Copycats+ 2.2.2 is all rights reserved (own
   code only, on Create's MIT copycat base).
-- patcherMod precedent for a block with a block entity: `oven/OvenBlock.java`, `oven/OvenRegistry.java`.
+- Creative Common precedent for a block with a block entity: `oven/OvenBlock.java`, `oven/OvenRegistry.java`.
 
 ### Build
-Follow the `port` skill (licence route: Mojang's 1.20 code and textures are not copied; own code, own or user-drawn
+Follow the `port` skill (license route: Mojang's 1.20 code and textures are not copied; own code, own or user-drawn
 textures).
-1. patcherMod `block/bookshelf/ChiseledBookshelfBlock` + block entity (6-slot `NonNullList`, one book each), the
+1. Creative Common `block/bookshelf/ChiseledBookshelfBlock` + block entity (6-slot `NonNullList`, one book each), the
    1.20 slot-from-hit-position rule (2 rows x 3 columns on the front face), `facing`, six `slot_N_occupied` booleans,
    comparator = last slot touched + 1.
 2. Multipart blockstate (one model per slot, occupied / empty), so no block entity renderer.
@@ -165,7 +165,7 @@ New: `creativeengineering:chiseled_bookshelf` (not the `minecraft` namespace).
 
 ### Decisions
 - Framed / copycat versions: **recommend not in the first pass**; a framed one later is a FramedBlocks-style block in
-  patcherMod (LGPL upstream code may be ported with notice), a copycat one is own code on Create's copycat base.
+  Creative Common (LGPL upstream code may be ported with notice), a copycat one is own code on Create's copycat base.
 - Enchanting power: vanilla gives none; recommend none.
 - Per-wood variants (Quark woods): recommend oak only first.
 - Hopper access: recommend yes (matches vanilla 1.20).
@@ -182,7 +182,7 @@ New: `creativeengineering:chiseled_bookshelf` (not the `minecraft` namespace).
 ---
 
 ## new #4: Sculk sensor backport
-Status **Planned** / Work patcherMod / TODO `blocks/new #4`
+Status **Planned** / Work Creative Common / TODO `blocks/new #4`
 
 ### Goal
 The 1.20 calibrated sculk sensor (listens only to the frequency set by a redstone signal on its back), if the scope
@@ -195,7 +195,7 @@ decision keeps it.
 
 ### Build
 Follow the `port` skill (own code, no Mojang 1.20 code or textures copied).
-1. patcherMod `block/sculk/CalibratedSculkSensorBlock` (+ block entity whose vibration listener config rejects events
+1. Creative Common `block/sculk/CalibratedSculkSensorBlock` (+ block entity whose vibration listener config rejects events
    whose frequency differs from the input strength on the back face; 0 = listen to all), `facing`, the sensor's own
    phase / power properties.
 2. Own textures (amethyst-topped sensor), blockstates, models.
@@ -238,7 +238,7 @@ A lit fel pumpkin, as the jack o'lantern is to the carved pumpkin.
 1. decor_blocks.js: `e.create('creativeengineering:lit_fel_pumpkin', 'cardinal')`, material / sound like the pumpkin,
    hardness 1, `.lightLevel(1.0)` (KubeJS scales 0-1 to 0-15; check in game), mineable axe.
 2. Model `orientable` with front `creativeengineering:block/lit_fel_pumpkin` (a lit face, drawn in the user's texture
-   flow; base it on the Botania face only if its licence allows: check), sides and top vanilla pumpkin.
+   flow; base it on the Botania face only if its license allows: check), sides and top vanilla pumpkin.
 3. `i.lit_fel_pumpkin` in item_dict; recipe through `global.NCH`: fel pumpkin + torch -> lit fel pumpkin (shapeless,
    like the jack o'lantern); tags through `global.tags`: `alexsmobs:crow_fears` (recommend), `minecraft:mineable/axe`.
 
@@ -264,17 +264,17 @@ Mushrooms that grow off the sides of blocks (logs, cave walls), with slightly al
 ### Now
 - No wall or shelf mushroom in any of the pack's 415 jars (searched block states for wall / shelf mushroom and fungus).
 - Mushrooms in worldgen: the pack's mushroom spawn system
-  ([mushroom_spawns.json](../../kubejs/generation_scripts/worldgen/mushroom_spawns.json), `rules`, read by patcherMod
+  ([mushroom_spawns.json](../../kubejs/generation_scripts/worldgen/mushroom_spawns.json), `rules`, read by Creative Common
   `CEConfig`; `tools/test_mushroom_spawns.sh`), Fungi Delight's inky cap and morel (`backportedFungi`).
 - Web leads (2026-10-31, unverified): Mushroom Quest (Forge, a 1.19.2 build "v4.1.0", MCreator, adds bracket and shelf
-  fungi, each edible with effects); Extended Mushrooms 1.19.2-3.0.3.0 (behaviour changes, no wall mushrooms).
+  fungi, each edible with effects); Extended Mushrooms 1.19.2-3.0.3.0 (behavior changes, no wall mushrooms).
 
 ### Build
-1. Check Mushroom Quest (licence, block list, whether its fungi attach to sides, food values). Its edible fungi would
+1. Check Mushroom Quest (license, block list, whether its fungi attach to sides, food values). Its edible fungi would
    go through the `integration-report` skill (food overlap, Spice of Life).
 2. If no mod fits (recommend own blocks): KubeJS `cardinal` blocks `creativeengineering:wall_brown_mushroom` and
    `wall_red_mushroom` in decor_blocks.js (no collision, a thin box per facing, light like vanilla mushrooms, drop the
-   vanilla mushroom); patcherMod survival rule (attached face solid, light 12 or less, as vanilla mushrooms) and
+   vanilla mushroom); Creative Common survival rule (attached face solid, light 12 or less, as vanilla mushrooms) and
    placement (a mushroom item used on a block side places the wall form).
 3. Worldgen: a rule beside the mushroom spawn rules (cave walls, dark forest and swamp logs), so the counts stay in one
    file.
@@ -294,15 +294,15 @@ A wall form must not count as the mushroom for recipes or compost (it drops the 
 ---
 
 ## new #8: Scarecrow
-Status **Planned** / Work new jar / patcherMod / TODO `blocks/new #8`
+Status **Planned** / Work new jar / Creative Common / TODO `blocks/new #8`
 
 ### Goal
-An armor-stand-like scarecrow for fields: placed from an item, dressable with armour and a pumpkin head, with a default
+An armor-stand-like scarecrow for fields: placed from an item, dressable with armor and a pumpkin head, with a default
 clothes look.
 
 ### Now
-- MmmMmmMmmMmm `dummmmmmy-1.19.2-1.7.1.jar` (target dummy; licence "code: Public Domain, assets: ARR",
-  `mod_sides.md` line 204): an armour-stand-like entity placed from an item. Its code may be reused, its model and
+- MmmMmmMmmMmm `dummmmmmy-1.19.2-1.7.1.jar` (target dummy; license "code: Public Domain, assets: ARR",
+  `mod_sides.md` line 204): an armor-stand-like entity placed from an item. Its code may be reused, its model and
   textures may not.
 - Alex's Mobs crows (`crowSpawnWeight = 10`, `config/alexsmobs.toml` line 314) eat `#minecraft:crops`
   (`alexsmobs:crow_foodblocks`), fear blocks in `alexsmobs:crow_fears` (carved pumpkin, jack o'lantern) and scatter
@@ -310,10 +310,10 @@ clothes look.
 - Rebirth Paintings has a "Scarecrow" painting; some Kaisyn village farms have scarecrow decorations (pool_config.json).
 
 ### Build
-1. patcherMod `entity/scarecrow/Scarecrow extends ArmorStand` (or the dummy's approach): placed by
-   `creativeengineering:scarecrow` item on farmland or a fence post, holds armour slots and a head slot, no gravity
+1. Creative Common `entity/scarecrow/Scarecrow extends ArmorStand` (or the dummy's approach): placed by
+   `creativeengineering:scarecrow` item on farmland or a fence post, holds armor slots and a head slot, no gravity
    when on a fence.
-2. Default clothes: an own model layer (straw body, burlap shirt, hat) drawn when the slots are empty; armour renders
+2. Default clothes: an own model layer (straw body, burlap shirt, hat) drawn when the slots are empty; armor renders
    over it. Model built in Blockbench, own textures.
 3. Entity type tag `alexsmobs:scatters_crows` through `global.tags` (entity type tags), so crows flee from it.
 4. KubeJS: `i.scarecrow`, recipe through `global.NCH` (sticks, hay bale, carved pumpkin; recommendation), lang.
@@ -322,13 +322,13 @@ clothes look.
 New: entity `creativeengineering:scarecrow`, item `creativeengineering:scarecrow`.
 
 ### Decisions
-- Model: armour-stand proportions (recommend; armour fits) or the target dummy's shape (its model is ARR: own redraw
+- Model: armor-stand proportions (recommend; armor fits) or the target dummy's shape (its model is ARR: own redraw
   only).
 - Function beyond decor: crows scatter (recommend, one tag line); no mob spawn blocking.
 
 ### Gotchas
-- A new entity needs a renderer registration on the client side only (patcherMod client class), and a WTHIT name.
-- If it is an `ArmorStand` subclass, other mods' armour-stand handling (Quark's armour stand arms, MCA) may apply.
+- A new entity needs a renderer registration on the client side only (Creative Common client class), and a WTHIT name.
+- If it is an `ArmorStand` subclass, other mods' armor-stand handling (Quark's armor stand arms, MCA) may apply.
 
 ### Tests (BL-, proposed)
 - BL-new7 Place a scarecrow on farmland and on a fence; dress it (helmet, pumpkin); empty slots show the clothes; a crow
@@ -343,7 +343,7 @@ Status **Planned** / Work resource pack / data / TODO `blocks/new #9`
 More seashell variety: recoloured shells beside Twigs' four.
 
 ### Now
-- Twigs 3.0.1 (licence all rights reserved): `twigs:{bronzed,opaline,roseate,tangerine}_seashell` (item_dict lines
+- Twigs 3.0.1 (license all rights reserved): `twigs:{bronzed,opaline,roseate,tangerine}_seashell` (item_dict lines
   619-622), class `SeashellBlock` (waterloggable), item tag `twigs:seashells`, bone meal recipe from the tag, worldgen
   `twigs:patch_seashell` (weights opaline 20, tangerine 20, roseate 15, bronzed 8) placed by
   `data/twigs/forge/biome_modifier/add_land_sea_shells.json`.
@@ -351,7 +351,7 @@ More seashell variety: recoloured shells beside Twigs' four.
   each).
 
 ### Build
-1. KubeJS blocks in decor_blocks.js: `creativeengineering:<name>_seashell` (4 to 6 new colours), `.waterlogged()`,
+1. KubeJS blocks in decor_blocks.js: `creativeengineering:<name>_seashell` (4 to 6 new colors), `.waterlogged()`,
    `.noCollision()`, a flat `box`, instant break; models shaped like a shell, own textures (drawn fresh; Twigs' pngs
    are ARR, so no recolours of them).
 2. Tags through `global.tags`: `twigs:seashells` (so the bone meal recipe and any shell use takes them).
@@ -373,7 +373,7 @@ Overriding Twigs' `patch_seashell` changes its weights for every beach; a separa
 ---
 
 ## new #10: Wet sponge
-Status **Planned** / Work patcherMod / TODO `blocks/new #10`
+Status **Planned** / Work Creative Common / TODO `blocks/new #10`
 
 ### Goal
 A wet sponge keeps the farmland above it moist, permanently.
@@ -387,7 +387,7 @@ A wet sponge keeps the farmland above it moist, permanently.
 - `i.wet_sponge` = `minecraft:wet_sponge` (item_dict line 2868).
 
 ### Build
-1. patcherMod `FarmBlockWetSpongeMixin`: inject at HEAD of `isNearWater` (SRG name to check, likely `m_53258_`),
+1. Creative Common `FarmBlockWetSpongeMixin`: inject at HEAD of `isNearWater` (SRG name to check, likely `m_53258_`),
    return true when the block below is in a new block tag `creativeengineering:moistens_soil_above` (holds
    `minecraft:wet_sponge`).
 2. Same for `RichSoilFarmlandBlock.hasWater` (string target, `remap = false`). Check the other soils in
@@ -455,7 +455,7 @@ Status **Planned** / Work KubeJS / config / TODO `blocks/new #12`
 Rare Ice is harder to stumble on (its visible sources removed) and its generation can be configured.
 
 ### Now
-- Mod `rare-ice-0.5.1.jar` (licence CC BY-NC 4.0): block `rare-ice:rare_ice` with **no item** (the loot table gives
+- Mod `rare-ice-0.5.1.jar` (license CC BY-NC 4.0): block `rare-ice:rare_ice` with **no item** (the loot table gives
   `minecraft:ice` with Silk Touch), a block entity holding an item, a chest loot table `chests/rare_ice`. Its block tag
   `minecraft:ice` adds `rare-ice:rare_ice`.
 - **Generation (read from the classes 2026-10-31):** the configured and placed features `rare-ice:rare_ice` are

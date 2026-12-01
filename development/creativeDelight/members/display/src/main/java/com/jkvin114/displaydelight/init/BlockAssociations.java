@@ -107,6 +107,13 @@ public class BlockAssociations {
       smallplateItemMap.putIfAbsent(b, i);
    }
 
+   /**
+    * Port change (owner ruling R3, plan_scratch_fixes_r1126q.md B6): display blocks that keep their
+    * registration (saves keep them) but link no food, because a Creative Delight dish block places that food. The
+    * maps keep the first link, so without this Display Delight's block would win.
+    */
+   private static final Set<String> LINKED_ELSEWHERE = Set.of("bnc_vegetable_omelet");
+
    public static void addToMap(Item i, Block b, boolean isPlated) {
       if (isPlated) {
          plateBlockMap.putIfAbsent(i, b);
@@ -159,6 +166,7 @@ public class BlockAssociations {
          if (item instanceof FoodBlockItem && !item.equals(DisplayItems.PLATE.get()) && !item.equals(DisplayItems.SMALL_PLATE.get())) {
             try {
                String itemId = ForgeRegistries.ITEMS.getKey(item).getPath();
+               if (LINKED_ELSEWHERE.contains(itemId)) continue;
                String foodName = removeFirstPrefix(itemId, allPrefixes);
                String foodNameWithPlate = removeFirstPrefix(itemId, COMPAT_NAMESPACES.keySet());
                String fullNamespace = getNamespace(itemId);

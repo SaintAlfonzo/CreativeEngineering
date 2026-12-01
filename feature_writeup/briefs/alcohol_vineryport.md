@@ -2,7 +2,7 @@
 
 Written 2026-10-24 from [todo/TODO.md](../todo/TODO.md) `# alcohol`, Sub `vineryport` (row 26); extended 2026-10-31 to every
 open row (3, 4, 5, 8, 15, 22, 24, 25, 26, 28) and checked against the pack. Layout per [README.md](README.md). Writeups:
-[alcohol.md](../alcohol.md) Part B (test prefix `VB-`, last id VB-98), [vinery.md](../vinery.md) (1.3.10 reference, `VN-`),
+[alcohol_part_b.md](../alcohol_part_b.md) (test prefix `VB-`, last id VB-98), [vinery.md](../vinery.md) (1.3.10 reference, `VN-`),
 [jei_world_tabs.md](../jei_world_tabs.md) (Grape Planting page, `JW-`, last JW-27), [vinery_jei.md](../vinery_jei.md)
 (history only since 2026-10-27), [creative_brewing.md](../creative_brewing.md) (the bundle).
 
@@ -25,7 +25,7 @@ still holds the older Vinery rows until `creativebrewing/move #1`.
 | 5 | `#5` `#missing` models | new jar | 14 WARN lines now, not 4; I25 belongs to `pack/release #5` |
 | 6 | `#15` ingredient audit | KubeJS | Candidate list below from the 2026-10-30 recipe dump |
 | 7 | `#22` cellar audit and player docs | docs / maybe lang | Most player text exists already (JEI Wine Aging page, rack tooltips, WTHIT) |
-| 8 | `#8` 1.3.10 reference tests | docs | Recommend retiring VN- and VJ-, carrying 6 behaviours into VB- |
+| 8 | `#8` 1.3.10 reference tests | docs | Recommend retiring VN- and VJ-, carrying 6 behaviors into VB- |
 | 9 | `#4` upstream jars on publish | tool | Only when the pack is published |
 | - | `#3` wine effect reshuffle | Pinned | Waits for `alcohol/decisions #2`; the multi-effect format is already built |
 | - | `#1`, `#2`, `#6`, `#7`, `#9`, `#10`, `#13`, `#14`, `#16`, `#23`, `#27` | play | Built, needs play (table at the end) |
@@ -44,7 +44,7 @@ Shearing a planted grapevine stem should give the seed back once and empty the s
   (`StemBlock.java` line 37, `AGE_4`). So a ripe stem sheared four times gives 4 seeds and 2 grape drops, and the seed
   that was planted is still "in" it until age 0: confirmed duplication, no game check needed to know it happens.
 - The JEI Grape Planting page says "Shears give the seed back; breaking the block loses it"
-  (`members/vinery/resources/assets/vinery_backport/lang/en_us.json` line 49), which is the intended rule.
+  (`members/vinery/resources/assets/vinerybackport/lang/en_us.json` line 49), which is the intended rule.
 
 ### Build
 1. In `PaleStemBlock#useItemOn`, the shears branch: drop grapes if `age > 2`, drop one seed, then set the stem to age 0
@@ -56,7 +56,7 @@ Shearing a planted grapevine stem should give the seed back once and empty the s
 - Ripe stem: grapes and the seed together on one shear (recommend yes, same as harvesting then shearing).
 
 ### Tests
-- **VB-99 (proposed) Stem shearing:** shear a ripe red grape stem: grapes and one seed drop, the stem is empty (age 0, no
+- [ ] **VB-99 (proposed) Stem shearing:** shear a ripe red grape stem: grapes and one seed drop, the stem is empty (age 0, no
   grapes). Shear again: nothing. An unripe stem: one seed, empty.
 
 ---
@@ -101,7 +101,7 @@ Vinery apple and cherry trees seem to grow on top of themselves; check it and st
 - `fruit leaves` crop seasons (`farming/crops #5`) key on the leaves blocks, not the feature: unaffected.
 
 ### Tests
-- **VB-100 (proposed) Tree shape:** an apple and a cherry sapling each grow one trunk with one crown; wild trees in new
+- [ ] **VB-100 (proposed) Tree shape:** an apple and a cherry sapling each grow one trunk with one crown; wild trees in new
   chunks match; apples and cherries still grow on the leaves.
 
 ---
@@ -140,11 +140,11 @@ Ground grape bushes plant only on soil (today any full solid block), and the JEI
   (savanna bushes generate on grass, not sand).
 
 ### Gotchas
-- A bush already standing on stone pops off on its next neighbour update once this ships (it fails `canSurvive`); mention
+- A bush already standing on stone pops off on its next neighbor update once this ships (it fails `canSurvive`); mention
   it in the changelog bullet.
 
 ### Tests
-- **VB-101 (proposed) Grape soil:** red grape seeds plant on dirt, grass, farmland, rich soil and moss; not on stone, planks or
+- [ ] **VB-101 (proposed) Grape soil:** red grape seeds plant on dirt, grass, farmland, rich soil and moss; not on stone, planks or
   sand; the taiga rule still applies; JEI says "any soil".
 
 ---
@@ -158,7 +158,7 @@ Shorten the JEI description texts of the Vinery backport items (see `jei/jei-cov
 ### Now (checked 2026-10-31)
 - The only JEI texts the port has are its three own pages; there are no JEI item-info pages for Vinery items (no
   `addIngredientInfo` in `VineryJEIPlugin`, none in the pack's lang). The texts are lang keys in
-  `members/vinery/resources/assets/vinery_backport/lang/en_us.json` lines 19-49: `jei.vinery_backport.grape_stomping.*`,
+  `members/vinery/resources/assets/vinerybackport/lang/en_us.json` lines 19-49: `jei.vinerybackport.grape_stomping.*`,
   `wine_aging.*` (year, level, cellar, cold, warm) and `grape_planting.*` (where.bush / vine / stem / lattice, slow, fast,
   taiga, vine_shears, leaves, support.*, grapes.*, seeds.*). `support.*`, `grapes.*` and `seeds.*` are slot tooltips, not page
   text (`GrapePlantingCategory.java` lines 114-146).
@@ -182,7 +182,7 @@ Shorten the JEI description texts of the Vinery backport items (see `jei/jei-cov
 - Order with `#25`: change the soil text once, after the soil tag is decided (recommend `#25` first, then this pass).
 
 ### Tests
-- **JW-28 (proposed):** the Grape Planting, Grape Stomping and Wine Aging pages show all their text with no cut-off at the
+- [ ] **JW-28 (proposed):** the Grape Planting, Grape Stomping and Wine Aging pages show all their text with no cut-off at the
   default GUI scale; no line wraps more than twice.
 
 ---
@@ -194,16 +194,16 @@ Status **Planned** / Work: tool / new jar / id `alcohol/vineryport #5`
 Rerun the generators after the port (I25), and stop the `#missing` texture faces on the wine models.
 
 ### Now
-- **I25 is `pack/release #5`'s work.** alcohol.md B3.4 I25 lists `crop_growth_coverage.py`, `placeable_catalog.py`,
+- **I25 is `pack/release #5`'s work.** alcohol_part_b.md 3.4 I25 lists `crop_growth_coverage.py`, `placeable_catalog.py`,
   `stack_sizes.py`, `gen_spawn_table.py`, `food_catalog.py` and `/dumpall`. The dumps with the port exist (2026-10-26 scratch,
   2026-10-30 client), and the generated files already carry Vinery keys (37 in food_types.json, 28 in stack_sizes.json). The
   last four tools are in `tools/generators.json` (`/cdevgen`); `crop_growth_coverage.py` is not.
 - **`#missing` is 14 WARN lines now, not 4.** `logs/latest.log` (boot 2026-10-31 17:16): `Unable to resolve texture
   reference: #missing in` the four upstream models `vinery:block/{aegis, glowing, stal, strad}_wine` and ten port-built
-  models `vinery_backport:block/wine_box/{aegis_wine, apple_cider, chenet_wine, creepers_crush, eiswein, glowing_wine,
+  models `vinerybackport:block/wine_box/{aegis_wine, apple_cider, chenet_wine, creepers_crush, eiswein, glowing_wine,
   magnetic_wine, mellohi_wine, stal_wine, strad_wine}`. The wine box models are copies of Strad's model
   (`members/vinery/java/net/satisfy/vinery/forge/upstream/BottleLooks.java`, `BOX_SHAPE = "strad_wine"`), so they inherit
-  its `#missing` faces. In Stal / Strad the faces are the zero-thick label's underside (alcohol.md B4.9).
+  its `#missing` faces. In Stal / Strad the faces are the zero-thick label's underside (alcohol_part_b.md 4.9).
 
 ### Build
 1. I25: drop it from this row and leave it with `pack/release #5` (CQ-DUMP-04). Run `python3 tools/crop_growth_coverage.py`
@@ -218,7 +218,7 @@ Rerun the generators after the port (I25), and stop the `#missing` texture faces
   `#missing` faces are not known to be label undersides).
 
 ### Tests
-- **VB-102 (proposed) No missing faces:** no `#missing in vinery` line in `latest.log`; Stal, Strad, Aegis and Glowing
+- [ ] **VB-102 (proposed) No missing faces:** no `#missing in vinery` line in `latest.log`; Stal, Strad, Aegis and Glowing
   wines placed, in the single rack and in the wine box show no black-purple face from below.
 
 ---
@@ -252,8 +252,8 @@ Non-Vinery ingredients by family, with the audit question each raises:
    `!global.CB || !global.CB.on('vinery')`, rows inside `global.CB.recipes`).
 2. For each accepted change: `R.remove({ id: 'vinery:<id>' }, e)` and rebuild with the matching `global.NCH` helper
    (`R.shaped`, `R.shapeless`; the wine fermentation and apple press types need a `vineryFermenting` / `vineryPress` helper
-   in neoCraftHelper.js if any of those change: patcherMod rebuild). Tags (cherry) through `global.tags`.
-3. Record the outcome in alcohol.md B3.4 (pack integration).
+   in neoCraftHelper.js if any of those change: Creative Common rebuild). Tags (cherry) through `global.tags`.
+3. Record the outcome in alcohol_part_b.md 3.4 (pack integration).
 
 ### Decisions
 - Sugar in wines: `#forge:sugar` minus glycerol, i.e. a pack key for sugar + powdered sugar (recommend), or leave plain sugar.
@@ -264,7 +264,7 @@ Non-Vinery ingredients by family, with the audit question each raises:
   one, else rebuild those rows.
 
 ### Tests
-- **VB-103 (proposed) Ingredients:** an Apple Cider ferments with powdered sugar; the straw hat crafts from FD straw; JEI
+- [ ] **VB-103 (proposed) Ingredients:** an Apple Cider ferments with powdered sugar; the straw hat crafts from FD straw; JEI
   shows the changed rows once.
 
 ---
@@ -300,7 +300,7 @@ Audit how the Vinery cellar works and write it up somewhere players see it.
 - If "sampled once" surprises players: re-sample on a slow block tick (recommend leaving it; say it on the page).
 
 ### Tests
-- **VB-104 (proposed) Cellar rules:** a wine racked in a lit room then darkened keeps "sunny"; removed and reinserted it
+- [ ] **VB-104 (proposed) Cellar rules:** a wine racked in a lit room then darkened keeps "sunny"; removed and reinserted it
   reads "cellar"; a wine in a chest shows no storage line; the JEI page line is there.
 
 ---
@@ -309,7 +309,7 @@ Audit how the Vinery cellar works and write it up somewhere players see it.
 Status **Planned** / Work: docs / id `alcohol/vineryport #8`
 
 ### Goal
-Settle VN-01 to VN-20 (1.3.10) and VJ-01 to VJ-10 (patcherMod's deleted Vinery pages).
+Settle VN-01 to VN-20 (1.3.10) and VJ-01 to VJ-10 (Creative Common's deleted Vinery pages).
 
 ### Now
 - [vinery.md](../vinery.md) 7 still lists VN-01 to VN-20 as open; [vinery_jei.md](../vinery_jei.md) is marked history
@@ -318,12 +318,12 @@ Settle VN-01 to VN-20 (1.3.10) and VJ-01 to VJ-10 (patcherMod's deleted Vinery p
   soil), VN-18 (VB-17 fruit leaves), VN-19 (the aging block of VB-). Unchecked against VB-: VN-02, VN-04, VN-06, VN-07
   (pot type lock, press and barrel timing, barrel output). VN-20 (kitchen sink) is gone with the removed block (alcohol.md 10.10).
 - Not covered by any VB- test: VN-03 mob stomp, VN-09 / VN-10 stem pair and harvest, VN-15 savanna light, VN-16 bush seed
-  drop, VN-17 sterilised vine, VN-12 taiga seed on a stem. VN-11 (stem seed loss) becomes #24's VB-99.
+  drop, VN-17 sterilized vine, VN-12 taiga seed on a stem. VN-11 (stem seed loss) becomes #24's VB-99.
 
 ### Build
 1. Decide `alcohol/decisions #12` (recommend A, retire).
 2. vinery.md 7: mark every VN- row retired with its VB- replacement; vinery_jei.md 7: mark VJ- retired.
-3. alcohol.md B8: add VB-105 (proposed) "Port behaviours from 1.3.10" covering mob stomping, stem pair and harvest,
+3. alcohol_part_b.md 8: add VB-105 (proposed) "Port behaviors from 1.3.10" covering mob stomping, stem pair and harvest,
    savanna bush light 14, bush seed drop by stage, vine shears toggle, taiga seeds on a stem (no soil rule).
 
 ### Decisions
@@ -359,7 +359,7 @@ payload.
 - None until publish (D14 decided). Whether the 1.3.10 jar can be dropped as a donor by then would remove the manual step.
 
 ### Tests
-- **DP-11 (proposed, deploy.md):** a `--publish` build has no `vinery_upstream/` jars; `apply.sh` on a clean folder downloads
+- [ ] **DP-11 (proposed, deploy.md):** a `--publish` build has no `vinery_upstream/` jars; `apply.sh` on a clean folder downloads
   the 1.5.5 jar, checks its sha1, and stops with a clear message for 1.3.10.
 
 ---
@@ -379,7 +379,7 @@ Two effects per wine, food-mod effects with fallbacks, picked with a `tools/wine
 - **No fallbacks:** if any effect id in an entry is not registered, the whole entry is dropped with a WARN (lines 98-107).
 - `tools/wine_effect_candidates.py` does not exist. The effect data it would read: `kubejs/exported/mob_effects.json`
   (2026-10-30) and the JEED texts in `kubejs/assets/creativeengineering/lang/en_us.json`.
-- VB-52 (effect fallbacks) is struck out as pinned in alcohol.md B8.
+- VB-52 (effect fallbacks) is struck out as pinned in alcohol_part_b.md 8.
 
 ### Build (when unpinned)
 1. Fallback syntax: `a|b` is taken, so use `effect?fallback` per slot (`fruitsdelight:x?minecraft:y`); the parser takes the
@@ -402,11 +402,11 @@ Two effects per wine, food-mod effects with fallbacks, picked with a `tools/wine
 
 | Row | Change | Status | Note |
 |---|---|---|---|
-| vineryport #1 | Vinery 1.5.5 port | Testing | alcohol.md Part B; VB-01 to VB-98; open S~ C~ P. Now `-08` nested in Creative Brewing 1.0.0, booted 2026-10-31 17:15 (the row still says `-06` not booted) |
-| vineryport #2 | Decisions built with the recommendation (D4, D5, D7, D8, D9, D10, D12) | Testing | alcohol.md B5; open S~ C~ P |
+| vineryport #1 | Vinery 1.5.5 port | Testing | alcohol_part_b.md; VB-01 to VB-98; open S~ C~ P. Now `-08` nested in Creative Brewing 1.0.0, booted 2026-10-31 17:15 (the row still says `-06` not booted) |
+| vineryport #2 | Decisions built with the recommendation (D4, D5, D7, D8, D9, D10, D12) | Testing | alcohol_part_b.md 5; open S~ C~ P |
 | vineryport #6 | Grass slab biome tint | Testing | alcohol.md 10.16; `#c:blendable_blocks` in blocktags.js; open C P |
 | vineryport #7 | Hopper jams | Testing | vinery.md 4, alcohol.md 10.19; VB-93, VB-94; open S+ C P (SQ-OM-07 PASSED) |
-| vineryport #9 | Grape stomping: 12 grapes, 4 stomps, 4 bottles | Testing | alcohol.md B7.14; VB-10; open S C P T |
+| vineryport #9 | Grape stomping: 12 grapes, 4 stomps, 4 bottles | Testing | alcohol_part_b.md 7.14; VB-10; open S C P T |
 | vineryport #10 | Wine case and rack fit bugs | Testing | alcohol.md 10.9 to 10.14, 10.18; VB-67, VB-71, VB-72 still unreported; open C~ P |
 | vineryport #13 | Duplicate blocks removed, "Cherry" names | Testing | alcohol.md 10.10, 10.11; VB-68 to VB-72; open S C P |
 | vineryport #14 | Vinery village houses | Testing | alcohol.md 13; VB-95 to VB-98; open S+ C P (SQ-OM-08, -14, -15 PASSED) |

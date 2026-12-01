@@ -36,10 +36,10 @@ port phases), and reruns that wait for an owner answer or an unbuilt fix (c4_tri
 
 | Jar | `mods/` | build/libs used | Rows |
 |---|---|---|---|
-| Creative Common | 11-12 18:55 | 11-12 20:46 | all |
-| Creative Compat, Calendar, Brewing | 11-10 | 11-12 20:46 to 20:47 | all |
-| Creative Delight | 11-10 21:20 | 11-11 16:52 | all |
-| Creative Engineering, Devtools | 11-10 21:11, 21:23 | 11-10 23:06, 22:38 | all |
+| Creative Common | 2026-11-12 18:55 | 2026-11-12 20:46 | all |
+| Creative Compat, Calendar, Brewing | 2026-11-10 | 2026-11-12 20:46 to 20:47 | all |
+| Creative Delight | 2026-11-10 21:20 | 2026-11-11 16:52 | all |
+| Creative Engineering, Devtools | 2026-11-10 21:11, 21:23 | 2026-11-10 23:06, 22:38 | all |
 | Power Grid port | never in `mods/` | `jar_archive/pwg_gate/` by the name the orchestrator sends | SQ-PWG |
 
 Scratch servers get COPIES of the build jars (`COPYDEV=1`).
@@ -106,7 +106,7 @@ Write-back per skill part B5; client rows and hand steps listed in section 8 for
   mixin or packet errors, P2 blocks and wires render; creative tab and hand steps left for the owner). CQ-PWG-06 not
   run: needs server + client together (one-JVM rule), owner row. Client killed by pid (own, throwaway world).
 - 02:17 c3a1 boot, c3_a1.qb (46 rows) to 02:34. Judged (`verdicts/c3a1.md`): PASS 30, FAIL 3 (AZW-01 item_dict
-  lists `hearthandharvest:sunflower_stem`, a block without an item; T1-04 vanilla golden tools and armour accept the
+  lists `hearthandharvest:sunflower_stem`, a block without an item; T1-04 vanilla golden tools and armor accept the
   rose gold ingot; DCM-02 `[absent mods]` skips 5 installed mods whose data namespace differs from the mod id),
   BATCH-FAULT 13 (bot aim `setYRot` missing on BotPlayer; `sed -i` config edits not seen by Forge's watcher; ids).
   Rerun batch `fix_c3a1.qb`; `zact_probe.js` gained `break ... keep`. c3_a2's portal rows have nothing to read (no
@@ -132,7 +132,7 @@ Write-back per skill part B5; client rows and hand steps listed in section 8 for
 - 03:34 pwg6/pwg6b judged (`verdicts/pwg6.md`): every row PASS except SQ-PWG-43 servo (batch ran the old 120 V text),
   SQ-PWG-45 PASS with the expected table wrong (3 upstream-same files). Reported to main 03:40.
 - 03:45 c3a1 restarted for c3_a2.qb, then c3_a3.qb (configs from git 85104427, paintings off): SQ-PA-03, -04,
-  SQ-CIF-01 PASS (CIF-01's last grep exits 1 on the expected 0: batch), SQ-PG-01b, SQ-IP-05b BATCH-FAULT (no pair from
+  SQ-CIF-01 PASS (CIF-01's last grep exits 1 on the expected 0: batch), SQ-PG-01b, SQ-IP-05b (now SQ-PRT-05b) BATCH-FAULT (no pair from
   c3_a1). An API outage stopped this session 03:48 to about 08:50; the batch had finished on its own.
 - 08:50 orchestrator: -08 (sha1 08533f728ab4, P6, zap.json added). 09:04 pwg8 boot (pwg8.qb by a subagent: SQ-PWG-46 to
   -54, reruns -32, -37 AC, -43 servo 40 V, -28, -30, -31, -36; -45 superseded by -47).
@@ -168,7 +168,7 @@ pwg10b, pwg12, pwg15, pwg16 for Power Grid; SQ-PWG-09 to -23 judged in section 7
 
 Queue rows (124 judged): PASS 91, FAIL 6, BATCH-FAULT 25, INCONCLUSIVE 2.
 - FAIL: SQ-AZW-01 (item_dict lists `hearthandharvest:sunflower_stem`, a block without an item); SQ-T1-04 (vanilla golden
-  tools and armour accept the rose gold ingot); SQ-DCM-02 (`[absent mods]` skips 5 installed mods whose data namespace
+  tools and armor accept the rose gold ingot); SQ-DCM-02 (`[absent mods]` skips 5 installed mods whose data namespace
   differs from the mod id); SQ-CBW-03 (pumpkin pie placed as Delightful's block on a cutting board); SQ-LGM-13
   (block-form food families empty); SQ-ROLL-12 (two roll medley cans exist against ROLL-27: owner).
 - INCONCLUSIVE: SQ-ROLL-11 (every eat gave 4 more food than the item), SQ-SALT2-06 (no end-state probe).
@@ -199,7 +199,7 @@ lines change). Batches: `tools/scratch_query/batches/r1113pwg/` (headers hold pr
 Every row block is copied unchanged from the latest r1113 batch that ran it with fixed probes (the source is named
 above each block), apart from the SQ-PWG-68 regex and the SQ-PWG-06 thyratron heater (6.5 V) from `verdicts/pwg12.md`
 and the level-name paths in shell steps. `pwg_p8_probe.js` now calls `BlockState.use` directly for the modular display:
-Create 0.5.1's value box handler takes every fake-player click and replays it at the block centre, so all clicks went
+Create 0.5.1's value box handler takes every fake-player click and replays it at the block center, so all clicks went
 to slot 3 (SQ-PWG-63, not a port fault).
 
 | Boot | World | Batch | Rows | Est. time |
@@ -356,3 +356,9 @@ waits for the owner to raise it.
    ch2 + ch2b, ch3, group B (c3_b1 + c1_b1, c3_b2, c3_cdw1 to 3, rerun_b + c4_b).
 5. P11 regression (section 9). Pending batch fixes listed in section 10 still apply (pwgr1.qb row fixes, c3_a3 SQ-CIF-01
    grep, SQ-PWG-90 files=57).
+
+## Queue banner lines
+
+Moved from scratch_queue.md 2026-11-20 (five newest runs kept there):
+
+- r1113 continuation (PAUSED 19:22; resume point section 12; STOPPED for a fresh agent: queue group A part and Power Grid gates P0 to P9d; resume point in [scratch_run_2026-11-13.md](scratch_run_2026-11-13.md) 10)

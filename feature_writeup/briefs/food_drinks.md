@@ -21,18 +21,18 @@ bunch; #11 and #12 are new sections. Status per TODO.
 
 | Row | Status | Size | Build with |
 |---|---|---|---|
-| `food/drinks #12` Spout filling for Kettle drinks fails to load | Bug | small, patcherMod (NCH) | first: every Kettle drink pair and the Kettle tank's Spout half wait on it |
+| `food/drinks #12` Spout filling for Kettle drinks fails to load | Bug | small, Creative Common (NCH) | first: every Kettle drink pair and the Kettle tank's Spout half wait on it |
 | `food/drinks #3` Merges (banana bunch left) | In Progress | small | any time |
 | `food/drinks #7` Kettle drinks: the rest of the move | In Progress | medium | after #12; with #8 |
 | `food/drinks #8` Juice and tea rule | In Progress | medium | with #7 (one table) |
 | `food/drinks #10` Azalea tea and tea audit | Planned | small | with #7 / #8 (the audit table) |
-| `food/drinks #2` Tea cleanup | In Progress | medium | names and colours any time; mixing with #8 |
+| `food/drinks #2` Tea cleanup | In Progress | medium | names and colors any time; mixing with #8 |
 | `food/drinks #1` Lemonade | Planned | medium (3 fluids, 3 items) | after #12 (it needs bottle pairs) |
 | `food/drinks #11` Cherry Cream Soda and fruit sodas | Planned | small to medium | after the decisions |
 
 **Shared pieces (state 2026-10-31):**
 - **NCH Kettle helper `frBrewing` exists** ([neoCraftHelper.js:1113](../../development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js#L1113);
-  the shared helpers live in patcherMod's jar, so an edit needs a patcherMod rebuild and restart). It writes Creative
+  the shared helpers live in Creative Common's jar, so an edit needs a Creative Common rebuild and restart). It writes Creative
   Delight's tank format (farmers_respite.md K8): 1-2 ingredients, `opts.base` (the tank fluid one brew uses, 250 mB,
   default water, `'none'` for none), `container` (glass bottle), `time` 200, `exp` 0.35, one result. Drink tiers are the
   drink's fluid as base plus one ingredient.
@@ -43,7 +43,7 @@ bunch; #11 and #12 are new sections. Status per TODO.
   shorthand at line 25 for Kettle drinks; ids in [fluid_dict.js](../../kubejs/startup_scripts/_lib/fluid_dict.js)
   ("Pack fluids", e.g. `f.chorus_juice` line 89, `f.milk_coffee` 102), `forge:fluid/<name>` tags in
   [fluidtags.js](../../kubejs/data/creativeengineering/kubejs/tags/fluidtags.js). JEI shows a bottle's effects on its fluid through the
-  emptying recipe (patcherMod `compat/DrinkFluidEffects.java`), so a drink fluid needs a working `createBottle` pair.
+  emptying recipe (Creative Common `compat/DrinkFluidEffects.java`), so a drink fluid needs a working `createBottle` pair.
 - **Kettle recipes** live in Creative Delight's
   [farmersrespite/kettle.js](../../kubejs/data/creativedelight/kubejs/farmersrespite/kettle.js) (109 lines: section 1
   the mods' recipes rewritten on a base, 2 Rustic coffees and Fruits Delight teas, 3 the `createBottle` pairs at 98-107).
@@ -69,7 +69,7 @@ A lemonade fluid with pink and blue variants; their effects come from what goes 
 - No lemonade. Fruits Delight has Lemon Juice: item `fruitsdelight:lemon_juice` (`i.lemon_juice`, item_dict.js:12449;
   1 / 0.2, Haste 10 s + Refreshing 10 s, bottle) and fluid `fruitsdelight:lemon_juice` (250 mB per bottle). Recipes
   (verified): shapeless `[water bottle (l2library:potion water), sugar, #forge:fruits/lemon x2]`; Create mixing
-  `fruitsdelight:mixing/flowing_lemon_juice` `[sugar, 2 lemons, 250 mB water]` → 250 mB; emptying / filling.
+  `fruitsdelight:mixing/flowing_lemon_juice` `[sugar, 2 lemons, 250 mB water]` -> 250 mB; emptying / filling.
 - Canned Goods' "Oculemonade" (`canned_goods:oculemonade`, `i.oculemonade`) is an unrelated can drink (name only).
   Fruits Delight's `fruitsdelight:lemonade_cauldron` (`i.lemonade_cauldron`, lang "Lemonade Cauldron") is its cauldron
   of lemon juice; the name overlaps a pack lemonade.
@@ -85,7 +85,7 @@ A lemonade fluid with pink and blue variants; their effects come from what goes 
 3. Recipes in a Creative Delight tree (food code routes there, memory `creative-delight-routing`; e.g.
    `kubejs/data/creativedelight/kubejs/fruitsdelight/` for the lemon routes, Kettle ones in `farmersrespite/kettle.js`):
    - Create: `R.createMixing(Fluid.of(f.lemonade, 500), [Fluid.of(f.lemon_juice, 250), Fluid.of(f.water, 250), i.any_sugar], e, 'lemonade')`;
-     pink: `[Fluid.of(f.lemonade, 500), i.t_fruits_strawberry]` → 500 pink; blue: `[Fluid.of(f.lemonade, 500), i.t_fruits_blueberry]` → 500 blue.
+     pink: `[Fluid.of(f.lemonade, 500), i.t_fruits_strawberry]` -> 500 pink; blue: `[Fluid.of(f.lemonade, 500), i.t_fruits_blueberry]` -> 500 blue.
    - Spout / drain per variant: `R.createBottle(i.lemonade, f.lemonade, e, 'lemonade')` (after #12 is fixed).
    - Kettle (water base): `R.frBrewing([i.t_fruits_lemon, i.t_fruits_lemon], i.lemonade, e, 'lemonade')`; pink / blue as
      tiers on the lemonade in the tank: `R.frBrewing([i.t_fruits_strawberry], i.pink_lemonade, e, 'pink_lemonade',
@@ -112,9 +112,9 @@ Verified: lemon juice item / fluid / recipes above. New: 3 fluids, 3 items under
   `i.water_bottle`; leave that recipe alone.
 
 ### Tests
-- RC-33 kettle: 2 lemon + sugar → lemonade; lemonade + strawberry / blueberry → pink / blue.
-- RC-34 mixer → lemonade fluid; spout fills a bottle, drain empties it, for all three.
-- RC-35 drinking: drink animation, effects, bottle back.
+- [ ] **RC-33 kettle:** 2 lemon + sugar -> lemonade; lemonade + strawberry / blueberry -> pink / blue.
+- [ ] **RC-34:** mixer -> lemonade fluid; spout fills a bottle, drain empties it, for all three.
+- [ ] **RC-35 drinking:** drink animation, effects, bottle back.
 
 ---
 
@@ -130,14 +130,14 @@ bottle or need plating by hand.
 - **"Duplicates" are FR's own tiers.** Each FR drink has base, `long_` (+ `#forge:milk`) and `strong_` (+ honey bottle)
   versions (verified recipes `farmersrespite:brewing/<x>`, 2400 ticks). The long and strong items use the **same name**
   (FR lang: `item.farmersrespite.long_green_tea = Green Tea`) and the **same model and texture** as the base
-  (`models/item/long_green_tea.json` → `farmersrespite:item/green_tea`, mug parent). Nothing tells them apart but the
+  (`models/item/long_green_tea.json` -> `farmersrespite:item/green_tea`, mug parent). Nothing tells them apart but the
   tooltip effect. That is the "duplicate" and "recolour" problem.
 - Other teas: Delightful lavender and azalea tea (kettle), Fruits Delight hawberry / lychee cherry / mango / mangosteen /
   peach tea (shapeless and Fruits Delight fluids), Create builder's tea. Delightful's own green tea leaf is switched off
   (`green_tea_leaf = false`, delightful-common.toml:104), so FR's leaves are the only ones.
 - **Create mixing already exists** for the base FR teas via CCK's built-in `datapacks/farmersrespite`:
   `create_central_kitchen:mixing/{green,yellow,black,dandelion,rose_hip,purulent}_tea`, `coffee`,
-  `builders_tea_from_tea_leaves` (green tea checked: heated, 2 leaves + 250 mB water → 250 mB = one bottle, **the same
+  `builders_tea_from_tea_leaves` (green tea checked: heated, 2 leaves + 250 mB water -> 250 mB = one bottle, **the same
   cost as the kettle**; read the others before rewriting them),
   plus filling / emptying for every FR drink and fluids `create_central_kitchen:<drink>` (all registered: FR is loaded).
   No mixing for long / strong tiers. CCK also has `mixing/apple_cider`, `melon_juice`, `hot_cocoa` (FD datapack).
@@ -147,12 +147,12 @@ bottle or need plating by hand.
   leftover.
 - **Upgrade plating (2.0 design, superseded by the tank):** `KettleRecipe` (verified) uses the recipe's `container`, or the result's crafting remainder when
   that is empty, and every FR drink has a glass-bottle remainder. So a drink always waits to be plated; a recipe change
-  can't remove that. The built remainder buffer (patcherMod `KettleRemainderMixin`, remainder_buffer.md 3.1) recycles
+  can't remove that. The built remainder buffer (Creative Common `KettleRemainderMixin`, remainder_buffer.md 3.1) recycles
   one of the two returned bottles into the container slot, so the drink plates itself and the second bottle waits in
   the buffer. Nothing is thrown and the player supplies no bottle. Not yet seen in game (RB-03).
 - Placing: none of the FR drinks is placeable; the [food_placeable brief](food_placeable.md) (`placeable #3`) covers
   the Display Delight blocks for all bottled drinks.
-- Fluid tooltips: **built 2026-10-22** (patcherMod `compat/DrinkFluidEffects.java`: JEI fluid tooltips list the drink
+- Fluid tooltips: **built 2026-10-22** (Creative Common `compat/DrinkFluidEffects.java`: JEI fluid tooltips list the drink
   item's effects, item_merges.md 2.6, MG-20). Step 6 below is done.
 - Names and colours: not done (no `long_*` / `strong_*` lang keys in namechanges.js, no `kubejs/assets/farmersrespite/`
   textures). CCK tea mixing untouched.
@@ -163,19 +163,19 @@ bottle or need plating by hand.
    `'Strong Green Tea'`, likewise for yellow, black, rose hip, dandelion, purulent, gambler's tea, coffee, apple cider,
    strong hot cocoa, strong melon juice (19 keys, listed in the FR lang file). Keep the item ids.
 2. **Recolour.** Give long and strong their own sprites and models: `kubejs/assets/farmersrespite/models/item/long_<x>.json`
-   → `farmersrespite:item/long_<x>` with a lighter (milk) / darker (honey) liquid, sprites in
+   -> `farmersrespite:item/long_<x>` with a lighter (milk) / darker (honey) liquid, sprites in
    `kubejs/assets/farmersrespite/textures/item/`. Display Delight models from `placeable #3` then pick up the colour.
 3. **Dearer mixing.** Remove CCK's 7 tea mixing recipes (`R.remove({ id: 'create_central_kitchen:mixing/green_tea' })` ...)
    and re-add through NCH at 3 leaves per 250 mB:
    `R.createMixing(Fluid.of('create_central_kitchen:green_tea', 250), [Item.of(i.green_tea_leaves, 3), Fluid.of(f.water, 250)], e, 'green_tea', 'heated')`
    (keys exist: `f.green_tea`, `f.black_tea` ... fluid_dict.js lines 71-72). Upgrades by fluid: `[Fluid.of(green_tea, 250), Fluid.of(f.milk, 250)]`
-   → 250 long green tea (half the milk is lost, so it stays dearer than the kettle's 1 tea + 1 milk bottle); honey
+   -> 250 long green tea (half the milk is lost, so it stays dearer than the kettle's 1 tea + 1 milk bottle); honey
    `Fluid.of(f.honey, 250)` for strong. CCK's filling recipes then bottle them.
 4. **Upgrade plating.** No code. Run RB-03; if it passes, the remainder half of this row is done.
 5. **Placeable:** build in `food/placeable #3`.
-6. ~~**Fluid effect tooltip**~~ (done 2026-10-22, `DrinkFluidEffects`; text kept for reference): a patcherMod client hook. JEI draws fluid tooltips through its Forge fluid helper
+6. ~~**Fluid effect tooltip**~~ (done 2026-10-22, `DrinkFluidEffects`; text kept for reference): a Creative Common client hook. JEI draws fluid tooltips through its Forge fluid helper
    (`mezz.jei.forge.platform.FluidHelper#getTooltip`, unverified, decompile the JEI jar first). Append the effect lines
-   of the item the fluid fills: build a fluid → item map from `create:filling` recipes whose input is a glass bottle (or
+   of the item the fluid fills: build a fluid -> item map from `create:filling` recipes whose input is a glass bottle (or
    bowl), then reuse vanilla `PotionUtils.addPotionTooltip` style lines from the item's `FoodProperties` effects.
 
 ### Ids and data
@@ -199,9 +199,9 @@ bottle or need plating by hand.
   row's merges so each tea is checked once.
 
 ### Tests
-- RC-36 JEI: long and strong teas show their own names and colours.
-- RC-37 mixer: 3 leaves + 250 mB water heated → 250 mB tea; tea + milk → long tea fluid; spout bottles both.
-- RC-38 (= RB-03) kettle strong green tea: no item thrown, the drink plates itself, one bottle in the buffer.
+- [ ] **RC-36 JEI:** long and strong teas show their own names and colours.
+- [ ] **RC-37 mixer:** 3 leaves + 250 mB water heated -> 250 mB tea; tea + milk -> long tea fluid; spout bottles both.
+- [ ] **RC-38:** (= RB-03) kettle strong green tea: no item thrown, the drink plates itself, one bottle in the buffer.
 
 ---
 
@@ -229,10 +229,10 @@ One item per drink or crop where two mods add the same thing; the last open part
 - Counts: recommendation 2 by hand, 3 on the board (the right-click average is 2).
 
 ### Tests
-- RC-41 (proposed 2026-10-21, keep): banana bunch crafts into 2 / cuts into 3 Neapolitan bananas; JEI shows both.
+- [ ] **RC-41:** (proposed 2026-10-21, keep) banana bunch crafts into 2 / cuts into 3 Neapolitan bananas; JEI shows both.
 
 ## drinks #7: Kettle with 6 ingredient slots; drinks move to the Kettle
-Status **In Progress** · Work: patcherMod / KubeJS · id `food/drinks #7`
+Status **In Progress** · Work: Creative Common / KubeJS · id `food/drinks #7`
 
 ### State 2026-10-31 (read first; the tables below are the 2026-10-22 audit)
 - The Kettle is now Creative Delight's **tank Kettle** (built 2026-10-25, [farmers_respite.md](../farmers_respite.md)
@@ -265,10 +265,10 @@ Status **In Progress** · Work: patcherMod / KubeJS · id `food/drinks #7`
 ### Goal
 Drinks brew in the Kettle, not the Cooking Pot. Blocked by the Kettle's 2 ingredient slots (`KettleRecipe.matches`
 reads slots 0-1 only, one item each, and ignores the container and water, so two recipes with the same pair clash).
-Planned: 6 slots like the pot and oven (patcherMod), then the recipes with `NCH.frBrewing`. Until then every drink
+Planned: 6 slots like the pot and oven (Creative Common), then the recipes with `NCH.frBrewing`. Until then every drink
 below keeps its current recipes. Grid (manual) crafts stay either way.
 
-### Decided (user 2026-10-22)
+### Decided (owner, 2026-10-22)
 - **Move to the Kettle** (pot recipe removed when the Kettle one goes in): Coffee, Milk / Honey / Chocolate / Dark
   Coffee, Apple Cider, Hot Cocoa, Creamy Corn Drink, Ender Nectar, Pickerelweed Juice, Cloud Latte, Mango Milkshake,
   Hawberry / Lychee Cherry / Mango / Mangosteen / Peach Tea, Chorus Juice. Apple Cider and Hot Cocoa already have
@@ -446,7 +446,7 @@ Verified: item id, removed recipe JSON, empty cherry tag, `i.dried_vanilla_pods`
 - Pot (the original) or Kettle: recommendation pot, as upstream, so the soda stays a cheap side drink.
 - Fruit sodas: recommendation 3 to 4 bottled sodas (cherry, orange, lemon-lime, grape) and no new cans (the can family
   already has Soda and Reef-Cola); effects none or a 5 s Speed, saturation below the juices.
-- Dyes: recommendation only as colour hints in the recipe (one dye each), not a dye-to-variant system.
+- Dyes: recommendation only as color hints in the recipe (one dye each), not a dye-to-variant system.
 
 ### Gotchas
 - `removedItems` strips tags and hides JEI entries; after un-removing, `/reload` is not enough (startup list): restart.
@@ -459,7 +459,7 @@ Verified: item id, removed recipe JSON, empty cherry tag, `i.dried_vanilla_pods`
 ---
 
 ## drinks #12: Spout filling for Kettle drinks and the water cup fails to load
-Status **Bug** · Work: patcherMod (NCH) · id `food/drinks #12` · blocks the Kettle tank's Spout half (farmers_respite.md K10)
+Status **Bug** · Work: Creative Common (NCH) · id `food/drinks #12` · blocks the Kettle tank's Spout half (farmers_respite.md K10)
 
 ### Goal
 Every `NCH.createBottle` pair loads, so the Spout bottles and the Item Drain empties each Kettle drink and the water cup.
@@ -494,7 +494,7 @@ Every `NCH.createBottle` pair loads, so the Spout bottles and the Item Drain emp
    (`e.custom({ type: 'create:filling', ingredients: [_itemJson(container), _fluidJson(fluid with mb)], results: [...] })`),
    which needs no FluidStackJS at all; and make `_validateAny` / `_ingredientLike` return early for fluid-likes
    (`_isFluidLike` first) so other helpers are not hit. Apply the same to the sequenced-assembly `fill` step.
-3. patcherMod rebuild and install (the helper is in its jar), restart; grep latest.log for `Error parsing recipe
+3. Creative Common rebuild and install (the helper is in its jar), restart; grep latest.log for `Error parsing recipe
    creativedelight:create` -> none.
 4. Then run SQ-RSP-09; close the Spout half of K10 in farmers_respite.md.
 
@@ -508,7 +508,7 @@ None (row says none). Recommendation for the fix shape: JSON via `_fluidJson` (s
 ### Gotchas
 - The error is a KubeJS recipe-parse warning, not an `Error occurred while handling event`; grep `Error parsing recipe`.
 - Fixing NCH changes every helper that validates fluids; rerun the NCH harness tests (memory
-  `patchermod-headless-smoke-test`) and check the potion sequenced recipes still load.
+  `creative-common-headless-smoke-test`) and check the potion sequenced recipes still load.
 
 ### Tests
 - SQ-RSP-09 (in the scratch queue): Spout and Item Drain for Milk Coffee, Lavender Tea, Matcha Latte, Coffee; cup <-> water;

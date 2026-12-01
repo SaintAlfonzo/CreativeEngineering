@@ -10,6 +10,19 @@ heater, "unheated mixing" = Create mixer without heat (shapeless craft where the
 sugar tag family (sugar, honey, honeycomb as the pack already treats them). Every input that has a slice form is accepted
 whole or sliced in every recipe below.
 
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=223ba0587e0a -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (Pinned 1, Testing 3), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `food/drinks #13` | Pinned | none | Milkshake family |
+| `food/drinks #9` | Testing | S+ C P | Bayberry soup becomes juice |
+| `food/drinks #14` | Testing | S+ P | Hot cocoa and apple cider review |
+| `food/drinks #15` | Testing | S~ C P | Build the drink rules (juice, tea, coffee, new ids) |
+<!-- generated:status_index end open_work -->
+
 ## 1. Fruit juice rule
 
 | Where | Inputs | Output |
@@ -87,20 +100,20 @@ already merges into it).
 
 Ingredient per flavour: chocolate = chocolate or cocoa, pumpkin = pumpkin, syrup = Rustic syrup, honey = honey.
 
-### 4.1 Coffee in the Kettle and the flavour chain (owner, 2026-11-02)
+### 4.1 Coffee in the Kettle and the flavor chain (owner, 2026-11-02)
 
-The Kettle makes the same milk coffee and flavoured coffees as the pot, by any number of steps. A flavoured coffee is
+The Kettle makes the same milk coffee and flavored coffees as the pot, by any number of steps. A flavored coffee is
 reached three ways, all giving the same item:
 
 | Route | Kettle | Pot (hand) |
 |---|---|---|
-| Step by step | coffee tank + milk -> milk coffee; milk coffee tank + additive -> flavoured | 3 roasted beans + 1 milk, then the additive on that |
-| Straight from plain coffee | coffee tank + milk + additive -> flavoured (one craft, 5 ingredients counting the beans) | 3 roasted beans + 1 milk + additive (the table in 4) |
+| Step by step | coffee tank + milk -> milk coffee; milk coffee tank + additive -> flavored | 3 roasted beans + 1 milk, then the additive on that |
+| Straight from plain coffee | coffee tank + milk + additive -> flavored (one craft, 5 ingredients counting the beans) | 3 roasted beans + 1 milk + additive (the table in 4) |
 | Straight from beans | 2 roasted beans + 250 mb water + milk + additive | same |
 
-Built today (`farmersrespite/kettle.js` section 2): coffee from beans on water, milk coffee from the coffee tank, the flavours only
-from the milk coffee tank, dark coffee from the coffee tank. To add: the flavours from the plain coffee tank with milk +
-additive in the same craft, and (mixing) the same chain below. Dark coffee keeps its own line (not a flavour base).
+Built today (`farmersrespite/kettle.js` section 2): coffee from beans on water, milk coffee from the coffee tank, the flavors only
+from the milk coffee tank, dark coffee from the coffee tank. To add: the flavors from the plain coffee tank with milk +
+additive in the same craft, and (mixing) the same chain below. Dark coffee keeps its own line (not a flavor base).
 
 ### 4.2 Fluids and mixing
 
@@ -110,9 +123,17 @@ additive in the same craft, and (mixing) the same chain below. Dark coffee keeps
 - Every coffee gets a **heated** Create mixing recipe (confirmed 2026-11-02). Coffee and dark coffee need +3 roasted beans
   over their kettle cost.
 - Coffee + milk mixes to milk coffee. Milk coffee + the additive (honey, chocolate, syrup, pumpkin, sweet blossom and
-  cherry leaves) mixes to that flavour; coffee + milk + additive mixes to the flavour straight; plain coffee to flavoured in
+  cherry leaves) mixes to that flavor; coffee + milk + additive mixes to the flavor straight; plain coffee to flavored in
   one mixer step is allowed (any number of steps).
-- A flavour made from another flavour is not a route: flavours branch off milk coffee or coffee, never off each other.
+- A flavor made from another flavor is not a route: flavors branch off milk coffee or coffee, never off each other.
+
+### 4.3 Warm drinks (`food/drinks #14`, owner 2026-11-19, plan_food_batch_1119.md R11)
+
+Family `drink/warm` (food_families.py `WARM_DRINKS`): Farmer's Delight hot cocoa, Farmer's Respite strong hot cocoa and
+Farmer's Delight apple cider (out of `drink/soda`). Tea values: 1 hunger, 0.2 modifier, always drinkable, 32 per stack,
+the bottle back; their own effects stay (hot cocoa clears a bad effect, cider gives Absorption). Values: CD startup
+`creativedelight/drinks.js` (rows read by `food_value_copies.js`). Respite's long and strong apple cider are not in the
+family (not named in the ruling). Test: SQ-FF-10.
 
 ## 5. Parked
 
@@ -194,7 +215,7 @@ Build choices (not decided by the owner; change freely):
 Not built:
 
 - **Plain matcha**: settled 2026-11-02 (owner): plain matcha is the input drink of Ice Berry Matcha, i.e. the Matcha Latte (`delightful:matcha_latte`), which already has the +1 powder. No new item.
-- **Kettle "straight from beans" flavours** (beans + water + milk + additive): the Kettle takes two ingredients.
+- **Kettle "straight from beans" flavors** (beans + water + milk + additive): the Kettle takes two ingredients.
 - **Serene blossom leaves** for lavender tea: no such item found; lavender takes amethyst shards and `#forge:lavender` (Quark
   lavender blossom leaves).
 - **`flowers #5` item merge**: only the recipe side (`#creativedelight:azalea_flowers` holds both); the two flower items
@@ -204,3 +225,55 @@ Not built:
 
 Tests: SQ-DRK-01 to -06, CQ-DRK-01 ([scratch_queue.md](testing/scratch_queue.md)); Bayberry Juice (the renamed `fruitsdelight:bayberry_soup`, TODO `food/drinks #9`): SQ-DRK-07, CQ-DRK-02.
 
+
+## 9. Lemonade (`food/drinks #1`, built 2026-11-21, plan_wood_bucket_batch_1121.md R7, R13, D5)
+
+Three drinks with a fluid each: Lemonade, Blue Lemonade, Pink Lemonade (`creativedelight:lemonade`, `blue_lemonade`,
+`pink_lemonade`; item and fluid ids are the same). Drink values (1 hunger, 0.2 modifier, always drinkable, 32 per stack,
+the bottle back) plus effects, amplifier I:
+
+| Drink | Effects | Made from |
+|---|---|---|
+| Lemonade | Haste 30 s (lemon juice's 10 s x3) | mixer: 250 mB lemon juice + 250 mB water + a sugar-like -> 500 mB (unheated); Kettle: a lemon + a sugar-like on water |
+| Blue Lemonade | Haste 30 s, Night Vision 20 s | mixer: 500 mB lemonade + 2 blueberries -> 500 mB; Kettle: a blueberry on lemonade |
+| Pink Lemonade | Haste 30 s, Jump Boost 20 s | mixer: 500 mB lemonade + 2 strawberries -> 500 mB; Kettle: a strawberry on lemonade |
+
+Every variant has its bottle pair (Spout, Item Drain, and so the Kettle pours and fills it). Two lemons on water in the
+Kettle stay lemon juice; the lemonade Kettle recipe takes one lemon and a sugar-like instead. Fruits Delight's Refreshing
+and Brightening effects from the brief are not used (R7).
+
+| Part | Where |
+|---|---|
+| Items and fluids | CD `kubejs_startup/creativedelight/drinks.js`; ids `item_dict.js` (`i.lemonade` ...), `fluid_dict.js` (`f.lemonade` ...), food dict `drink_lemonade` ..., food type `drink` |
+| Recipes | `kubejs/data/creativedelight/kubejs/creativedelight/drinks.js` section 5 |
+| Art | Fruits Delight's lemon juice glass with each fluid tint painted into its liquid (`combine_tex.py --mode paint`, `creativedelight:item/<name>`; sources.csv row). Tints plain 0xF3E99A, blue 0x8FB4E6, pink 0xF2A7B8, owner-approved 2026-11-21 |
+
+Pending in game: `/dumpfood` -> `tools/food_catalog.py`, `tools/gen_stack_sizes.py`, Display Delight names (`food/placeable #3`).
+Tests: SQ-DRK-09 (recipes), SQ-DRK-10 (Item Drain), SQ-DRK-11 (effects, bottle, stack), CQ-DRK-03 (art, mixer and Kettle by hand).
+Scratch run r1124nw (2026-11-24, [scratch_run_2026-11-24.md](testing/scratch_run_2026-11-24.md) 2): SQ-DRK-09, -11 PASS after row fixes.
+
+## 10. Any milk (plan_wood_bucket_batch_1121.md R1, R11, built 2026-11-21)
+
+Cow, goat and nut milk are all milk. Nut milk is a fluid now (`creativedelight:nut_milk`, color of the Nut Milk bottle's
+liquid, D8), 250 mB per Vintage Delight Nut Milk bottle (Spout and Item Drain), no iron bucket (the wooden nut milk
+bucket and the wooden cauldron carry it), and the Nut Milk jar soft fluid takes it from a pipe.
+
+- Fluid tag `#forge:milk` (`f.t_milk`): cow, goat, nut. Pack recipes that took milk fluid take the tag: heated coffee
+  and chorus milk tea mixing (`creativedelight/drinks.js`), egg solution, frosting, ruby chocolate, cornbread batter,
+  pancakes, the stuffed zucchini boat's milk step, Brewin's flaxen cheese keg.
+- Kettle: the tank matches one fluid exactly, so its milk recipes (hot cocoa, Builder's Tea from leaves, matcha latte,
+  chorus fruit milk tea) come once per milk (`frBrewing` base list, ids `<id>`, `<id>_goat_milk`, `<id>_nut_milk`).
+- Slice & Dice's mixer copies of pot recipes (51 took cow milk only) take the tag through Creative Delight's
+  `mixin/sliceanddice/SliceAndDiceMilkTagMixin`.
+- Item tag `#forge:milk` holds the three wooden milk buckets (every pot, grid, Kettle and basin recipe with a milk item
+  slot); `#forge:buckets/milk` and `#creativedelight:cow_milk` the wooden cow milk bucket. A wooden bucket comes back
+  empty (its crafting remainder).
+- Recipes that named the vanilla Milk Bucket take `#creativedelight:milk_buckets` (any full milk bucket, iron or
+  wooden): Cooking for Blockheads' milk jar, Engineer's Decor's milking machine, Hostile Delight's magical butter,
+  Vintage Delight's cheese curds (and its Slice & Dice copy), Canned Powdered Milk (generator row). Splash Milk's
+  bottles take cow milk only (`#forge:buckets/milk`). The golden milk bucket was removed (owner, 2026-11-22); no
+  recipe takes it.
+- Files: `kubejs/data/creativedelight/kubejs/creativedelight/milk.js` (tags, nut milk bottle pair, bucket swaps).
+
+Tests: SQ-RE-45 (tags, nut milk bottle, Item Drain), SQ-RE-46 (milk recipe inputs; the golden milk bucket is rejected), SQ-RE-47 (Slice &
+Dice mixin), CQ-RE-02 (machine and grid runs by hand); jar by pipe SQ-MJ-04.

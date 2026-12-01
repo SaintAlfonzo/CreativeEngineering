@@ -1,6 +1,6 @@
 # Creative Delight execution plan (2026-11-02)
 
-Status: G steps 1 to 3 BUILT 2026-11-02 (see section H); fix plan I built 2026-11-02 afternoon (I progress), rerun queued; plan J and the remaining open rows built 2026-11-02 night (section K), not booted. **Deep scan 2026-11-02:** the installed CD jar (11-02 14:01) nests Veggies `-05`, Vintage `-13`, Fungi `-02`, Miner's `-05`, Display `-03` (later than the H and I progress lists); the 21:10 build (copper cup removal) is not installed. Rerun status (r1102b, judged): SQ-CDJ-12 (I8) and SQ-MDP-18 (I7) PASS, SQ-VTD8-02 (b) PASS; the other I reruns (SQ-CDJ-05 / SQ-DDP-01, SQ-MDP-13, -14, -16 / -09, SQ-LOOT-FD1, SQ-VTD8-01 rewrite) were not in the r1102b scope, and SQ-FGD-14 / SQ-FGDC sit in its postponed worldgen slice. Only owner decisions already on record are listed as work; open questions are listed in
+Status: G steps 1 to 3 BUILT 2026-11-02 (see section H); fix plan I built 2026-11-02 afternoon (I progress), rerun queued; plan J and the remaining open rows built 2026-11-02 night (section K), not booted. **Deep scan 2026-11-02:** the installed CD jar (2026-11-02 14:01) nests Veggies `-05`, Vintage `-13`, Fungi `-02`, Miner's `-05`, Display `-03` (later than the H and I progress lists); the 21:10 build (copper cup removal) is not installed. Rerun status (r1102b, judged): SQ-CDJ-12 (I8) and SQ-MDP-18 (I7) PASS, SQ-VTD8-02 (b) PASS; the other I reruns (SQ-CDJ-05 / SQ-DDP-01, SQ-MDP-13, -14, -16 / -09, SQ-LOOT-FD1, SQ-VTD8-01 rewrite) were not in the r1102b scope, and SQ-FGD-14 / SQ-FGDC sit in its postponed worldgen slice. Only owner decisions already on record are listed as work; open questions are listed in
 section F and not resolved here. Row ids refer to [todo/TODO.md](todo/TODO.md); background is
 [creative_delight.md](creative_delight.md) (sections 35 to 38). Every change that touches game data adds its live checks to
 [testing/scratch_queue.md](testing/scratch_queue.md) (no scratch boot until the owner says so) and a bullet to
@@ -8,6 +8,20 @@ section F and not resolved here. Row ids refer to [todo/TODO.md](todo/TODO.md); 
 `configs_edited/root_config/`. Never replace a jar while the game runs.
 
 ## 0. Standing rules for this plan (owner)
+
+<!-- generated:status_index begin open_work sha1=ebc20ceada21 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Testing 7), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `creativedelight/members #47` | Testing | S+ P | Salt repacked as a CD member |
+| `creativedelight/members #48` | Testing | S+ P | Create: The Salt repacked as a CD member |
+| `creativedelight/members #49` | Testing | S+ C P | Canned Goods repacked as a CD member |
+| `creativedelight/members #51` | Testing | S | Miner's loot rebuilt on the pack loot system |
+| `creativedelight/swappers #2` | Testing | S+ P | Swapper script half (recipes, loot, tags) |
+| `creativedelight/swappers #3` | Testing | S~ P | Swapper world half and triggers |
+| `dishes/meals #12` | Testing | S+ C P T | Pancake food type |
+<!-- generated:status_index end open_work -->
 
 | # | Rule | Source |
 |---|---|---|
@@ -65,7 +79,7 @@ No decision is open on these; each needs a jar copied to `mods/` or a test run (
 | D3 | `members #11` | Coffee merge: CD and CB jars built, not installed; SQ-RDX-01 and following |
 | D4 | `members #23`, `#24`, `#28`, `#29` | Open client / server checks SQ-CM-32, -33, -34, -35, CQ-UI-02 |
 | D5 | `members #14`-`#17`, `#19`-`#22`, `#25`, `#26` | Rustic: SQ-RD, SQ-RDX-01 to -14 |
-| D6 | `members #7`, `#9`, `#6` | End's SQ-EN-05, -08 and the earth-fill half of -07; Oceanic donor checks SQ-DNR |
+| D6 | `members #7`, `#9`, `#6` | End's SQ-EDL-05, -08 and the earth-fill half of -07; Oceanic donor checks SQ-DNR |
 | D7 | `members #2`-`#5`, `#12`, `#13` | Moved rows: SQ-CDM queued runs |
 | D8 | `qol #1`-`#6`, `framework #5`, `#8` | SQ-CDQ-03 (boot without Farmer's Respite) and -04, per-key switch checks (SQ-CDQ); headless check that CD boots with each optional mod absent |
 | D9 | `framework #1` | SQ-CDT-07, SQ-CDJ-03, -04, SQ-FN-02, -03; SQ-CDJ-02 rewritten, not rerun |
@@ -80,7 +94,7 @@ No decision is open on these; each needs a jar copied to `mods/` or a test run (
 | E2 | `framework #6` | The dump half of the move-diff harness: registry names, recipe ids and counts, tags, loot table ids |
 | E3 | `members #6` | Guardian food (Elder Guardian Eye vs Ocean's and Hostile Delight lines); waits on `mod-additions #5`, see F |
 | E4 | `members #25` | Final art for the Glowing Calamari Crate (placeholder in) |
-| E5 | `swappers #3` | World half and triggers in patcherMod (`onWorldLoad`, `onPlayerDataLoad`, `onContainerOpen`, `onCommand`, `onceWhenUpdated`) |
+| E5 | `swappers #3` | World half and triggers in Creative Common (`onWorldLoad`, `onPlayerDataLoad`, `onContainerOpen`, `onCommand`, `onceWhenUpdated`) |
 | E6 | `swappers #2` | Script half (recipes, loot, tags) feeding `global.itemMerges`; follows `swappers #1` |
 | E7 | `members #1` | Freeze and bundle the ports: Veggies, Vintage, Fungi, Miner's, plus Display (A). Land each port's open work first: Fungi SQ-FGD, Miner's SQ-MDP / SQ-MD-01, `vintageport #18` and `#4`. Then per port: `bundle_members`, `bundled_in=creativeDelight`, display name, version bump, `replaces_jars`, drop `IN_TREE_MODS` row, grep old names. SQ-CDJ-05 |
 | E8 | `members #34` | The survey is done (38.2); the per-mod calls are F1 |
@@ -89,7 +103,7 @@ No decision is open on these; each needs a jar copied to `mods/` or a test run (
 
 | # | Question | Row |
 |---|---|---|
-| F1 | Which of the other cooking mods become members, donors or stay separate (Hostile, Chefs, Engineers, KubeJSDelight; Fruits, Respite, Corn, More, Abnormals, Alex's, Quark, Storage). Per-mod licence check first | `members #34` |
+| F1 | Which of the other cooking mods become members, donors or stay separate (Hostile, Chefs, Engineers, KubeJSDelight; Fruits, Respite, Corn, More, Abnormals, Alex's, Quark, Storage). Per-mod license check first | `members #34` |
 | F2 | Stackable Pancake as family base; blocks the pancake family rule and Veggies R7 | `merges/baking #2` |
 | F3 | Guardian food lines | `members #6`, `mod-additions #5` |
 | F4 | Final crate art | `members #25` |
@@ -119,7 +133,7 @@ Miner's `-03`, Display `-02`) and `mods/creativebrewing-1.0.0.jar`. Old port jar
 | A3 | Done | With C3 |
 | A4 | Done | No "(Backport)" name in scripts; `pack.mcmeta` of the five ports and Miner's donor-missing message now "(Creative Delight)" |
 | A5 | Done | Premise wrong: no pack or CD script writes a Display recipe; `md_` entries are blockstates and loot only. Registry namespace unchanged |
-| A6 | Done | CD `[display]` with nine positive switches; port reads them through `development/shared/cdconfig` (`CdSettings`). Old `displaydelight-common.toml` read once by `compat/MemberConfigMove` ("Disable..." keys inverted), renamed `.moved`. Not `ConfigRename.mergeSections` (patcherMod untouched) |
+| A6 | Done | CD `[display]` with nine positive switches; port reads them through `development/shared/cdconfig` (`CdSettings`). Old `displaydelight-common.toml` read once by `compat/MemberConfigMove` ("Disable..." keys inverted), renamed `.moved`. Not `ConfigRename.mergeSections` (Creative Common untouched) |
 | A7 | Done | Switch generated from `bundle_members`; no CD script rows to gate |
 | A8 | Partial | DDP-13 added in display_delight.md; runs queued in scratch_queue.md section SQ-CDJ5 (boots 0 to 5 and a client block; new rows SQ-CDJ-09 to -11, CQ-CDJ-01, SQ-DDP-06, -07, SQ-VTD8-01, SQ-MDP-17, SQ-CDFW-10, -11; older rows marked RERUN) |
 | A9 | Done | display_delight.md, creative_delight.md 38.4, README, TODO |
@@ -135,7 +149,7 @@ Miner's `-03`, Display `-02`) and `mods/creativebrewing-1.0.0.jar`. Old port jar
 | D3 | Done | CD and CB installed |
 | E1 | Done | `tool_dict.js` (108 keys), `misc_dict.js` (227), `tools/kitchen_dicts.py`; Veggies pilot reads 119 refs as `fd.<key>`, recipe calls byte-identical (CDT-09 offline) |
 | E2 | Done | `cd_move_diff.py dump-snapshot` / `dump-diff`; baseline taken on stale dumps (refresh with `/dumpall` + `/cedumpnames` before the next move) |
-| E5, E6 | Open | Not started (E5 is patcherMod Java; wait for the other patcherMod work to settle) |
+| E5, E6 | Open | Not started (E5 is Creative Common Java; wait for the other Creative Common work to settle) |
 | E7 | Done | Five ports bundled; Veggies, Vintage, Fungi, Miner's folders stay under `development/` |
 
 Manual, not done: server `mods/` gets the new CD and CB jars and loses the five `backported*` jars; server `miners_upstream/`
@@ -163,7 +177,7 @@ only, never while the game runs. Player changelog bullet for each player-visible
 | I3 | `members #38` | Cave Hamburger with a calamari recipe | In CD `kubejs/data/creativedelight/kubejs/miners_delight/recipes.js`: the tentacle removal block (`R.remove({input: ...})`) also removed `cave_hamburger`. Add the recipe back through `global.NCH` with `rusticdelight:calamari` (via `global.item` key) in the slot that took baked tentacles, keeping the brown mushroom option as upstream had it | SQ-MDP-13 (count 11 becomes 12), SQ-MDP-06-style `zq makes` check |
 | I4 | `members #39` | Stop the Copper Pot cooking when the leftover slot is full | `CopperPotBlockEntity.canCook`: check `leftoversFit()` before returning true when the meal slot is empty, so `stallWhenFull` holds in both cases. File: `development/backportedMiners/.../copper_pot/CopperPotBlockEntity.java` (around line 327) | SQ-MDP-14 (the "slot 7 full" pot must not cook and must keep its milk bucket) |
 | I5 | `members #40` | Add the cave carrot crate loot rule | Make the rule apply: `kubejs/server_scripts/loot/loot_index.json` has no miners_delight tables because Miner's data comes from the donor jar. Have `tools/gen_loot_config.py` read the donor jar (`miners_upstream/`) or the `/dumploot` tables, regenerate the index, then confirm `L.pack` in CD `miners_delight/loot.js` rewrites the table | SQ-MDP-16 (300 rolls, crates appear), SQ-MDP-09 |
-| I6 | `members #42` | Truffle dirt and rooted dirt patches in forests | Worldgen features: rooted dirt patches and `fungidelight:truffle_dirt` generate in forest biomes (dark forest, taiga/cold forest, birch). Order the modifiers so the truffle ore runs inside the rooted dirt blob (`wild/truffle_dirt_ore`, `wild_crops.json`, or merge the two rules). r1102 scan: rooted dirt present everywhere, truffle dirt 0 in all four squares. Worldgen registry change: fresh world needed | SQ-FGD-14 on a fresh group B world (radius 300 is enough for DF/TA/BI/SW; mushroom fields needs a located square, not centred radius), SQ-FGD-13 |
+| I6 | `members #42` | Truffle dirt and rooted dirt patches in forests | Worldgen features: rooted dirt patches and `fungidelight:truffle_dirt` generate in forest biomes (dark forest, taiga/cold forest, birch). Order the modifiers so the truffle ore runs inside the rooted dirt blob (`wild/truffle_dirt_ore`, `wild_crops.json`, or merge the two rules). r1102 scan: rooted dirt present everywhere, truffle dirt 0 in all four squares. Worldgen registry change: fresh world needed | SQ-FGD-14 on a fresh group B world (radius 300 is enough for DF/TA/BI/SW; mushroom fields needs a located square, not centered radius), SQ-FGD-13 |
 | I7 | `members #41` (spider half) | Patch the spider burning-kill bug | Upstream `scavenging_spider` lacks `is_on_fire:false` that `scavenging_spider_leg` has: add it in `MinersTranslator.PATCH_DATA`. Cheese blast drop closed 2026-11-02: tables keep `survives_explosion`, VTD-54 reworded | SQ-MDP-08c |
 | I8 | (folders) | Fold the four port folders into the member setup | Move `development/backportedVeggies`, `backportedVintage`, `backportedFungi`, `backportedMiners` to `development/creativeDelight/members/{veggies,vintage,fungi,miners}/` as was done for Display (`ce.forge-mod` shape of `members/rustic`, `bundled_in=creativeDelight`). Update root `settings.gradle` and the member map in `creativeDelight/build.gradle`, `tools/` that name the old paths (`build_deploy.py`, `port_resources.py`, `check_donor.py`, `check_vintage*`, `prep_srv.sh` drop list names stay), CLAUDE.md layout line (ports are members), memory notes naming `development/backported*`. Run `:creativeDelight:build --offline` and the ports' resource guards; clean-build after deleting overlay files (memory repack-stale-resources). Do this first so the fixes below land in the final paths | SQ-CDJ-09 (members line, item counts), SQ-CDJ-05 |
 | I9 | decisions | Dictionary category names, Display config key names | Confirmed as built: tool and misc dict category names and the `item_` catch-all (`tool_dict.js`, `misc_dict.js`), Display `[display]` keys with inverted "Disable..." keys. Record in creative_delight.md 13.4 / 38.4 and display_delight.md; nothing to change | none |
@@ -171,14 +185,14 @@ only, never while the game runs. Player changelog bullet for each player-visible
 ### I progress (2026-11-02 afternoon, implementation run)
 
 All of I1 to I8 built; `mods/creativedelight-1.0.0.jar` installed 13:06 (Veggies `-05`, Vintage `-12`, Fungi `-02`, Miner's
-`-04`, Display `-03`). patcherMod `creativeengineering-1.1.07` rebuilt 13:04 (swap-list `removed` key) and left in
+`-04`, Display `-03`). Creative Common `creativeengineering-1.1.07` rebuilt 13:04 (swap-list `removed` key) and left in
 `build/libs` (it also carries the not-yet-installed SQ-EFB work). Nothing booted, nothing committed. Queue: "SQ-CDJ5 fix
 rerun" in scratch_queue.md. Changelog bullets added for I1, I2, I3, I6, I7 and the FD loot side effect of I5; I4 and I5 fix
 unreleased bullets (Copper Pot leftover slot, Cave Carrot Crates), so no new bullet.
 
 | # | Status | Result |
 |---|---|---|
-| I1 | Built | Swap lists gained `"removed": [ids]` (patcherMod `SwapLists.isRemoved`, `SwapRemapper` calls Forge `ignore()`); CD `data/creativedelight/swaps/removed.json`; Display `plate_displayable.json` entry dropped. Takes effect only with the new patcherMod |
+| I1 | Built | Swap lists gained `"removed": [ids]` (Creative Common `SwapLists.isRemoved`, `SwapRemapper` calls Forge `ignore()`); CD `data/creativedelight/swaps/removed.json`; Display `plate_displayable.json` entry dropped. Takes effect only with the new Creative Common |
 | I2 | Built | `FermentingRecipe.assignSlots` (one slot per ingredient entry, distinct slots first, backtracking; 2026-11-04 Vintage `-18`: strict, filled slots = entries, no shared slot) drives match, consume and `remaindersFit`; thrown leftovers queue for CD `[vintage.pickling_jar] overflowEjectDelayTicks` (default 20, saved in the block entity, dropped when the jar breaks); `CdSettings.number` added. The duplicate bottle has no code path left (one leftover per consumed item); offline assignment harness passes (split 4, stacked, 2+2, greedy trap, too few, stray slot) |
 | I3 | Built | `creativedelight:shapeless/cave_hamburger` |
 | I4 | Built | Empty meal slot returns `leftoversFit()` |
@@ -250,7 +264,7 @@ References to `salt` and `create__the_salt` found 2026-11-02 (these must keep wo
 | CD scripts | `creativedelight/salt.js` (removes `salt:salt_from_raw_rock_salt` and three `create__the_salt:` recipes by id, rebuilds 4 salt per raw rock salt), `seasoning_tags.js`, `vintagedelight/recipes.js`, startup `vintagedelight/item_merges.js` | Recipe ids unchanged; rows under `creativedelight:` (R2) |
 | Vintage member | its own `salt`, `salt_block`, `evaporator`, `SaltBlock`, `SaltLayerBlock` (not Salt's `ISaltBlock`); salt merge (food/seasoning #6) makes Vintage's salt dust the one salt | No change; both stay members of one jar, so the "only if Vintage is off" fallback in `salt.js` stays |
 | Pack KubeJS | `item_dict.js` (`t_can_be_salted` = `#salt:can_be_salted`), `server_scripts/tags/blocktags.js` (`salt:salt_block`, `salt:raw_rock_salt_block`), `assets/creativecommon/jei_world/salt/manual.json` | Stay; ids unchanged |
-| patcherMod | `WorldTab.SALT` (JEI world tab names `salt:salt_block`, `salt:salt`), `CEConfig` mod-name override `create__the_salt` and the seasoning JEI text | Stay; mod-name override changes to the "(Creative Delight)" name |
+| Creative Common | `WorldTab.SALT` (JEI world tab names `salt:salt_block`, `salt:salt`), `CEConfig` mod-name override `create__the_salt` and the seasoning JEI text | Stay; mod-name override changes to the "(Creative Delight)" name |
 | Config | `config/salt-common.toml` (salting nutrition, saturation, food values) | Move into `creativedelight-common.toml` `[salt]` with `ConfigRename.mergeSections` (R3), old file read once and renamed; copy to `configs_edited/` |
 | Creative Brewing, Calendar, Compat | none found (an earlier grep hit was `basalt`) | none |
 | Recipe ids and tag | `salt:salting` recipe type, `#salt:can_be_salted`, `salt:` loot and worldgen | Kept by id; a move-diff harness run (framework #6) must show them unchanged |
@@ -276,7 +290,7 @@ Owner asked to execute every open Creative Delight change, Golden Food included.
 and bundled by the main session. Installed 23:16 to 23:20 with this instance's game closed: `mods/creativedelight-1.0.0.jar`
 (23 members as written; the jar reinstalled 2026-11-03 00:08 nests 22, Ender's additions being inside End's), `mods/creativeengineering-1.1.08.jar`, `mods/creativeworldgen-1.0.0.jar` (first install of Creative
 Worldgen, wave 5, see creative_split.md history). Displaced: `salt-1.19.2-1.2.4.1.jar`, `create_salt 1.19.2-1.1.0.jar`,
-`CannedGoods-1.19.2-3.jar`, `goldenfood-1.19.2-2.0.0.jar`, patcherMod 1.1.07, `moreMooblooms-1.1.0.jar`. Nothing booted,
+`CannedGoods-1.19.2-3.jar`, `goldenfood-1.19.2-2.0.0.jar`, Creative Common 1.1.07, `moreMooblooms-1.1.0.jar`. Nothing booted,
 nothing committed. Queue: SQ-CDJ6 in testing/scratch_queue.md.
 
 | # | Row | Status | Result |
@@ -305,7 +319,7 @@ Scratch run r1114 (2026-11-14, [scratch_run_2026-11-14.md](testing/scratch_run_2
 Deploy tooling fixed in the same run: `build_deploy.py` `CATEGORIES` lacked `oceanic_upstream` and `enders_upstream`
 (KeyError on any deploy build) and now carries them plus `goldenfood_upstream`, with server and client copy steps;
 `gen_structure_config.py` reads the End House from `enders_upstream/` (it had dropped the set since the member began
-reading the donor on 11-01); `structure_config.json` regenerated, identical apart from that source line. The dry run's
+reading the donor on 2026-11-01); `structure_config.json` regenerated, identical apart from that source line. The dry run's
 only remaining preflight error is three FTB jars with no `mod_sides.md` row (not from this run).
 
 Later the same night (owner): Golden Food Q2, the enchantment, its anvil route and the village books removed; 23 enchanted

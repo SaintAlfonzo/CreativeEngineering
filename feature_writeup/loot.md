@@ -6,6 +6,28 @@ offline sim but are untested in game)
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=6924b0e3ff8a -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 15 open TODO rows (Planned 10, In Progress 2, Testing 3), 2 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `loot/lootr #1` | Planned | S P | Missed Lootr chests and fixed-loot chests |
+| `loot/tables #1` | Planned | S P T | Comprehensive loot table system |
+| `loot/tables #3` | Planned | S P T | Chalk frequency |
+| `loot/tables #4` | Planned | S P T | Crates and sacks |
+| `loot/tables #5` | Planned | S P T | Cans in loot |
+| `loot/tables #6` | Planned | S P | MCA items in village houses |
+| `loot/tables #11` | Planned | S P | Enchanted book tiers in loot |
+| `loot/tables #14` | Planned | S P | Seed, crate and raw food loot by biome |
+| `loot/tables #17` | Planned | S P | Remove Exposure filters from chest loot except specific places |
+| `loot/tables #19` | Planned | S P | Gun loot: lower the note rate, full guns, more ammo |
+| `loot/lootjs-layer #1` | In Progress | S P | LootJS-only scripts |
+| `loot/lootjs-layer #2` | In Progress | none | Legacy loot dump |
+| `loot-tables #3` | Testing | SQ-CBA-03 SQ-CBO-32 | Creative Loot ban warns on every boot when the banned mod is absent (PneumaticCraft, Lightman's) |
+| `loot/tables #7` | Testing | S P | Coins and PneumaticCraft loot |
+| `loot/tables #18` | Testing | S+ P | Remove Lexica Botania from loot |
+<!-- generated:status_index end open_work -->
+
 The pack has about 12,400 loot tables, but only 384 matter for chest loot. The rest are block drops (11,682)
 and mob drops (242), which nothing here touches. Chest loot is edited by one framework with two stages, both
 rebuilt by `/reload`:
@@ -31,9 +53,9 @@ about 20 mod configs with their own loot knobs.
 | Post-roll pass + `/loottuning` | LootJS `LootType.CHEST` modifier in `05_tuning.js` | DEPLOYED; nothing logged or tested yet |
 | PneumaticCraft / Lightman chest loot off at the source | `pneumaticcraft-common.toml`, `lightmanscurrency-common.lcconfig` | DEPLOYED 2026-09-27, guarded by bans |
 | LootJS-only scripts + `global.LOOT` | `00_lib.js`, `10`-`40`, `99_debug.js` | DEPLOYED as scaffolding (commented examples of LootJS-only edits) |
-| `/dumploot` | `_lib/loot_dump.js` | Works; last run 2026-11-05 22:44 via `/dumpall` (12,931 live tables). Two tables can't be serialised and are skipped with a warning: `farmersrespite:blocks/kettle` (custom copy function with no serializer), `myrtrees:blocks/wooden_bucket` (block-state condition on a missing property). The Brewin' port's keg serialises since the port |
+| `/dumploot` | `_lib/loot_dump.js` | Works; last run 2026-11-05 22:44 via `/dumpall` (12,931 live tables). Two tables can't be serialized and are skipped with a warning: `farmersrespite:blocks/kettle` (custom copy function with no serializer), `myrtrees:blocks/wooden_bucket` (block-state condition on a missing property). The Brewin' port's keg serializes since the port |
 | Census (this writeup's numbers) | `tools/loot_census.py` -> `loot_census.md` | BUILT; re-run 2026-10-26 (TODO `loot/lootjs-layer #3`, done): 12,342 distinct tables, 472 chest tables; the section 2 numbers below are still the 2026-10-02 run. It lists 1 "unindexed" table, `botania:inject/village_chest`: the pool the pack's own `restoreInjection` puts back, which the generator ignores on purpose |
-| Lootr container swaps | patcherMod | See [structure_tuning.md](structure_tuning.md) 3.6 / ST-14 |
+| Lootr container swaps | Creative Common | See [structure_tuning.md](structure_tuning.md) 3.6 / ST-14 |
 | Loot catalog (every container table entry by entry, structures, hand-placed containers) | `tools/loot_breakdown.py` -> [loot_catalog/](loot_catalog/README.md) | BUILT 2026-10-03: 383 tables in 47 namespaces, 963 hand-placed containers; read-only reference for writing replacement tables |
 
 **Findings** (details in 4.2). Fixed 2026-09-27: 1 stale index, 2 scope missed 39 container tables, 3 injected
@@ -41,10 +63,10 @@ entries not cataloged, 4 goldenfood dropped village injections, 5 always-empty c
 7 root rule. Open: 8 housekeeping (legacy `loot_table_dump/`, 40 MB, local only, superseded; not deleted; the
 script left the repo in `d0d572c`).
 
-**Open first:** [07_rules.js](../kubejs/server_scripts/loot/07_rules.js) (the rules),
-[loot_config.json](../kubejs/server_scripts/loot/loot_config.json) (per-item knobs),
-[loot_census.md](../kubejs/server_scripts/loot/loot_census.md) (per-mod tables),
-[loot/README.md](../kubejs/server_scripts/loot/README.md) (API + LootJS cheatsheet).
+**Open first:** [07_rules.js](../kubejs/data/creativeloot/kubejs/loot/07_rules.js) (the rules),
+[loot_config.json](../kubejs/data/creativeloot/kubejs/loot/loot_config.json) (per-item knobs),
+[loot_census.md](../kubejs/data/creativeloot/kubejs/loot/loot_census.md) (per-mod tables),
+[loot/README.md](../kubejs/data/creativeloot/kubejs/loot/readme.md) (API + LootJS cheatsheet).
 
 **Knobs:**
 - Per item: `"remove": true` or `"frequency": 0..100` under `items` in `loot_config.json` (above 1 boosts).
@@ -98,7 +120,7 @@ Any `!!!` banner in the log is a ban alarm (3.8).
 
 All numbers come from `python3 tools/loot_census.py` (sources: vanilla jar, `mods/*.jar`, `kubejs/data`, the
 12:08 `/dumploot` export, and a scan of every structure template). The full per-namespace tables are in
-[loot_census.md](../kubejs/server_scripts/loot/loot_census.md).
+[loot_census.md](../kubejs/data/creativeloot/kubejs/loot/loot_census.md).
 
 ### 2.1 Totals
 
@@ -166,7 +188,7 @@ processor assigns it (MES, YUNG's) or when another mod's structure places it.
 | Botania | | 6 | `inject/` | | code pools (+ black lotus entries) |
 | Old Guns | | 6 | top level | | GLM sub-tables (shipwrecks, dungeon, weaponsmith) |
 | Chalk, Immersive Weathering, CC:Tweaked, the_dirty_stuff | | 3 / 3 / 1 / 1 | | | code pools / GLM |
-| Sky Villages | 12 | | `chests/`, `chests/supplementaries/` | 0 (assigned in code) | 1 untyped. Added since the 09-27 census |
+| Sky Villages | 12 | | `chests/`, `chests/supplementaries/` | 0 (assigned in code) | 1 untyped. Added since the 2026-09-27 census |
 | It Takes A Pillage | 5 | | `chests/bastille/` | 17 (own) | 1 untyped |
 | Villages & Pillages | 3 | | `village_witch/house/` | 21 (own) | |
 | Watchtower Building / Illager Viking Longship / Villager Gold Washing Facility / Rare Ice | 2 / 1 / 1 / 1 | | `chests/` | 0 | `rare-ice` untyped |
@@ -385,7 +407,7 @@ LootJS gotcha: `LootEntry.withChance(int)` is a misnamed alias of `withWeight`; 
 |---|---|---|
 | `/dumploot` (`/dumploot all` also samples villager trades) | `kubejs/exported/loot_tables/<ns>.json` | the live tables, including code pools and the pre-roll rewrite; the generator needs it for code pools. Never deletes files of removed mods |
 | `/loottuning` | chat | what the last reload did |
-| `python3 tools/loot_census.py` (~30 s) | `kubejs/server_scripts/loot/loot_census.md` | the census behind section 2; flags index drift, out-of-scope tables, dead references |
+| `python3 tools/loot_census.py` (~30 s) | `kubejs/data/creativeloot/kubejs/loot/loot_census.md` | the census behind section 2; flags index drift, out-of-scope tables, dead references |
 | `python3 tools/audit_loot_containers.py` | `kubejs/generation_scripts/worldgen/loot_container_audit.md` | which containers Lootr converts, swaps or misses |
 | Just Enough Resources | JEI "Dungeon" tab | shows chest tables from the server's loot manager: pre-roll edits yes, GLMs / post-roll no |
 
@@ -427,7 +449,7 @@ too.
 same as `patterns` (`'ns:id'`, `'@mod'`, `'/regex/'`, `'#ns:tag'`, a JS regex, a list), written as `global.item`
 keys; table filters take ids, `@mod`, regexes or lists. Precedence: bans, then an item's own `loot_config.json`
 entry, then JSON patterns in file order, then script rules in call order. The full API is in
-[loot/README.md](../kubejs/server_scripts/loot/README.md).
+[loot/README.md](../kubejs/data/creativeloot/kubejs/loot/readme.md).
 
 **Bans.** `L.ban(target, { name, why, modLootOn, ownTables })` removes the item like `remove`, and assumes the mod's
 own loot switch already keeps it out. It raises a loud warning (a `!!!` banner at ERROR level in
@@ -440,6 +462,8 @@ three cases:
 | pre-roll | a banned entry in a table outside `ownTables` (default for `'@mod'`: that mod's own tables) | another mod or datapack ships the item |
 | post-roll | a chest roll produced a banned stack (it's stripped) | a GLM or code pool added it after the pre-roll pass |
 
+Since 2026-11-23 (`loot-tables #3`) a ban records its mod (option `mod`, default from an `@mod` target) and the every-reload switch check skips a ban whose mod is not loaded, with one INFO line instead of the warning.
+
 Live bans: `@pneumaticcraft` (switch: `enable_dungeon_loot = false`) and Lightman's coins, coin piles and coin blocks
 including the chocolate ones (switches: `[loot.chests]` and `[loot.entities] enabled=false`; `ownTables`
 `@lightmanscurrency`). Pre-roll still strips the 36 entries of PneumaticCraft's own 4 tables quietly; that's expected.
@@ -450,9 +474,9 @@ is last) copies the members of every tag a rule names. It also reads during Kube
 re-run (see `tag_helper.js`). If the capture didn't run, the runtime falls back to the registry's bound tags (last
 reload's; empty on a fresh start) and warns. Two meta tags in `tags/loottags.js`:
 
-- `#creativeworldgen:loot/chalk` (`i.t_loot_chalk`) = `#chalk:chalks` (nested, so new colours follow) + the chalk
+- `#creativeloot:loot/chalk` (`i.t_loot_chalk`) = `#chalk:chalks` (nested, so new colors follow) + the chalk
   box. `L.frequency(i.t_loot_chalk, 0.5)`: 8 of its 17 members show up in chest loot.
-- `#creativeworldgen:loot/golden_food` (`i.t_loot_golden_food`) = golden apple, golden carrot and Golden Food's
+- `#creativeloot:loot/golden_food` (`i.t_loot_golden_food`) = golden apple, golden carrot and Golden Food's
   23 plain `golden_*` foods (the enchanted ones and the notch apple are left out as the rare tier). Only the golden
   apple and carrot are in chest loot today.
 
@@ -561,13 +585,13 @@ two mod configs from disk, so a switched-on config shows up as an alarm there to
 - **`#tag` rules via a capture, not the registry.** Tags aren't bound while loot tables load, but the same reload's
   tag event has already run, so `95_tag_capture.js` copies the members there. Rejected: resolving tags offline in
   the generator from `/dumptags` (stale until the next dump); post-roll-only tag rules (empty-slot semantics).
-- **Packed food is a split of the loose entry (user, 2026-09-27).** A low roll within the entry gives loose food, a
+- **Packed food is a split of the loose entry (owner, 2026-09-27).** A low roll within the entry gives loose food, a
   high one crates, the highest the most crates; no other entry changes. This replaced the first version (an extra
   crate entry beside the loose one, which diluted the rest of the pool). A rate can't pass 0.9, so the village boost
   tops out there.
 - **goldenfood: revert and restore rather than edit the jar.** Deleting its tables from the jar would bring
   back every injection automatically, but the pack manifest rebuilds mods from their download source, so a
-  modified jar wouldn't survive a rebuild. A patcherMod mixin that makes Forge fire the event anyway was the other
+  modified jar wouldn't survive a rebuild. A Creative Common mixin that makes Forge fire the event anyway was the other
   option. It would also restore injectors nobody knows about, but the bytecode audit found only three, so data
   rules cover it without a Java change.
 - **Bans live in script, next to the config check.** The mod's own switch is the real removal; the ban is the
@@ -605,17 +629,17 @@ two mod configs from disk, so a switched-on config shows up as an alarm there to
 
 ## 5. File map
 
-- Config and data: [loot_config.json](../kubejs/server_scripts/loot/loot_config.json),
-  [loot_index.json](../kubejs/server_scripts/loot/loot_index.json) (generated),
-  [loot_census.md](../kubejs/server_scripts/loot/loot_census.md) (generated),
-  [README.md](../kubejs/server_scripts/loot/README.md)
-- Runtime: [05_tuning.js](../kubejs/server_scripts/loot/05_tuning.js), [07_rules.js](../kubejs/server_scripts/loot/07_rules.js),
-  [95_tag_capture.js](../kubejs/server_scripts/loot/95_tag_capture.js), [loottags.js](../kubejs/server_scripts/tags/loottags.js),
-  [00_lib.js](../kubejs/server_scripts/loot/00_lib.js),
-  [06_dead_maps.js](../kubejs/server_scripts/loot/06_dead_maps.js),
-  [10_removals.js](../kubejs/server_scripts/loot/10_removals.js), [20_frequency.js](../kubejs/server_scripts/loot/20_frequency.js),
-  [30_redistribute.js](../kubejs/server_scripts/loot/30_redistribute.js), [40_targeted.js](../kubejs/server_scripts/loot/40_targeted.js),
-  [99_debug.js](../kubejs/server_scripts/loot/99_debug.js), [_lib/loot_dump.js](../kubejs/server_scripts/_lib/loot_dump.js) (`/dumploot`)
+- Config and data: [loot_config.json](../kubejs/data/creativeloot/kubejs/loot/loot_config.json),
+  [loot_index.json](../kubejs/data/creativeloot/kubejs/loot/loot_index.json) (generated),
+  [loot_census.md](../kubejs/data/creativeloot/kubejs/loot/loot_census.md) (generated),
+  [README.md](../kubejs/data/creativeloot/kubejs/loot/readme.md)
+- Runtime: [05_tuning.js](../kubejs/data/creativeloot/kubejs/loot/05_tuning.js), [07_rules.js](../kubejs/data/creativeloot/kubejs/loot/07_rules.js),
+  [95_tag_capture.js](../kubejs/data/creativeloot/kubejs/loot/95_tag_capture.js), [loottags.js](../kubejs/data/creativeloot/kubejs/tags/loottags.js),
+  [00_lib.js](../kubejs/data/creativeloot/kubejs/loot/00_lib.js),
+  [06_dead_maps.js](../kubejs/data/creativeloot/kubejs/loot/06_dead_maps.js),
+  [10_removals.js](../kubejs/data/creativeloot/kubejs/loot/10_removals.js), [20_frequency.js](../kubejs/data/creativeloot/kubejs/loot/20_frequency.js),
+  [30_redistribute.js](../kubejs/data/creativeloot/kubejs/loot/30_redistribute.js), [40_targeted.js](../kubejs/data/creativeloot/kubejs/loot/40_targeted.js),
+  [99_debug.js](../kubejs/data/creativeloot/kubejs/loot/99_debug.js), [_lib/loot_dump.js](../kubejs/server_scripts/_lib/loot_dump.js) (`/dumploot`)
 - Tools: [gen_loot_config.py](../tools/gen_loot_config.py), [loot_census.py](../tools/loot_census.py),
   [loot_breakdown.py](../tools/loot_breakdown.py) + [loot_breakdown_scan.py](../tools/loot_breakdown_scan.py) (output: [loot_catalog/](loot_catalog/README.md)),
   [loot_tuning_sim.js](../tools/loot_tuning_sim.js),
@@ -635,7 +659,7 @@ two mod configs from disk, so a switched-on config shows up as an alarm there to
 ## 6. Offline checks
 
 - In game, `/cdevgen run loot dumps` runs `/dumploot` + `/dumptags item`, then `gen_loot_config.py`, the audit and the
-  census, and says in chat which files changed (patcherMod `/cdevgen`, list in `tools/generators.json`). `/cdevgen run
+  census, and says in chat which files changed (Creative Common `/cdevgen`, list in `tools/generators.json`). `/cdevgen run
   loot_config` alone is about 2 s. Full output lands in `logs/cdevgen/<id>.log`.
 - `python3 tools/gen_loot_config.py` prints scope / GLM / item counts. On 2026-09-27 (evening): `scope: 376 tables
   (309 roots, 237 placed by templates, 2 code-rolled orphans, 19 with code-added pools, 10 with code-injected
@@ -731,7 +755,7 @@ Revert every temporary edit and `/reload` afterwards.
   entries; packed 99 loose entries into 146 crate entries; 0 companions, 0 items + 0 pools added, 8 injections
   restored, 16 reverted to vanilla, 11 aliases)` (2026-10-03 sim: 128 tables, 94 entries into 137 crate entries; what `node tools/loot_tuning_sim.js` prints), no `!!!` banner, no
   "tag rules resolved from the registry" warning, and `kubejs/exported/loot_runtime_additions.json` is fresh.
-- [ ] **LT-15 Chalk tag:** `/kubejs hand` on a chalk box and on red chalk -> both list `creativeworldgen:loot/chalk`.
+- [ ] **LT-15 Chalk tag:** `/kubejs hand` on a chalk box and on red chalk -> both list `creativeloot:loot/chalk`.
   `/dumploot`, then `chalk.json` -> `village_chalk_loot` etc. show the halved chalk weights, same as LT-06.
 - [ ] **LT-16 Packed food split, in the export:** `/dumploot`, then in `minecraft.json` ->
   `chests/village/village_plains_house` has potato 353, potato crate 101, potato crate x2 51, apple 353, apple crate
@@ -786,7 +810,7 @@ Revert every temporary edit and `/reload` afterwards.
   `tools/loot_census.py` added, this writeup written. Found the 8 items in 4.2. Confirmed in bytecode that LootJS
   types rolls by caller, that Forge skips `LootTableLoadEvent` for overridden vanilla tables, and that KubeJS's
   pre-roll edit doesn't trigger that.
-- **2026-09-27:** `/cdevgen` (patcherMod `devtools/GeneratorRunner`) runs the loot generators from in game or at
+- **2026-09-27:** `/cdevgen` (Creative Common `devtools/GeneratorRunner`) runs the loot generators from in game or at
   startup (`[debug.generators] runAtStartup`). BUILT, not in mods/ yet. Its first scratch run showed `loot_config.json`
   and `loot_index.json` are behind SimplyHouses.
 - **2026-09-27:** `06_dead_maps.js` strips Monobank's ruined-portal explorer map from its 5 vault tables (ruined
@@ -815,13 +839,13 @@ Revert every temporary edit and `/reload` afterwards.
   in the outpost's crossbow pool (`add` now picks the main pool) and a companion diluting the igloo's guaranteed
   golden apple (anchor-only pools skipped). Section 4.1 now spells out KubeJS vs LootJS strengths and weaknesses.
   Tests LT-21 to LT-27; LT-02/10/11/13/14/16/17/20 updated.
-- **2026-10-02** Refresh after the mods added since 09-27 (Exposure backport + Expanded, Corn Delight, Sky Villages, It
+- **2026-10-02** Refresh after the mods added since 2026-09-27 (Exposure backport + Expanded, Corn Delight, Sky Villages, It
   Takes A Pillage, Villages & Pillages, Unwrecked Ships, watchtowers, Improved Pillager Outpost and others; The
   Missing Villages removed). `/dumploot` re-run via `/dumpall`, `gen_loot_config.py` regenerated (383 tables, 659
   items; new: corn, Exposure films/filters/photographs, Upgrade Aquatic fish, Neapolitan treats), census and container
   audit re-run (3,874 template containers; the one new unconverted kind is Unwrecked Ships' trap dispensers). Sim and
   scratch server agree: `4 rules -> rewrote 184 tables`. Section 2.1 totals and the 2.3 table refreshed; 2.4 to 2.9
-  still read as of 09-27 (the census has the current lists).
+  still read as of 2026-09-27 (the census has the current lists).
 - **2026-10-03:** TODO 1: the Golden Food enchantment book is in no loot table (companion and village/camp `L.add` rules
   removed from `07_rules.js`; `tools/loot_tuning_sim.js` now fails if it shows up anywhere). Sim: `rewrote 128 tables`,
   all checks passed. TODO 4 list: [loot_islands.md](loot_islands.md), analysis only.
@@ -829,6 +853,10 @@ Revert every temporary edit and `/reload` afterwards.
   with rolls, entries (id, count, weight, chance, functions), structures and templates; hand-placed containers
   (no table) with positions and fixed contents; a by-structure index; dead references (11 missing tables, 17 containers
   that always open empty). Reference only, nothing applied.
+- **2026-11-17:** the framework moved from Creative Worldgen to the new Creative Loot jar ([creative_loot.md](creative_loot.md)):
+  scripts and tables under `kubejs/data/creativeloot/kubejs/`, `global.CWG.lootRules` became `global.LOOT.rules`,
+  links above repointed (they still named the pre-carve `server_scripts/loot/`). `tools/loot_tuning_sim.js` runs the
+  new tree with `09_drops.js` and passes.
 
 ## Owner ideas (scratchpad 2026-10-26)
 
@@ -843,5 +871,5 @@ Revert every temporary edit and `/reload` afterwards.
 TODO `loot/tables #17` to `#19`.
 
 - Remove Exposure and Exposure Expanded filter sub-tables from chests except in named instances (GLM pulls them in, see the section 2 inventory).
-- Remove the Lexica Botania book from loot (Botania `inject/` pools).
+- Remove the Lexica Botania book from loot (Botania `inject/` pools). Built 2026-11-21 (`loot/tables #18`): `"remove": true` on `botania:lexicon` in `loot_config.json`, so the pre-roll framework drops it from `botania:inject/simple_dungeon` and `inject/spawn_bonus_chest`; `gen_loot_config.py` keeps the flag (an edited entry survives regeneration). Test SQ-LOOT-13.
 - Guns: lower the "gun note" rate, keep full gun rates, raise ammo rates. Wording unclear; confirm before building.

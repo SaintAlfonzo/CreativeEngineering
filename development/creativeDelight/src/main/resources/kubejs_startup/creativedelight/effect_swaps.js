@@ -7,12 +7,12 @@
 
 // Effect swaps: on each food, the `from` effects go and `to` takes the first one's duration and level. Other effects,
 // hunger and flags stay.
-//   Rustic Delight's coffees: Speed + Haste -> Caffeinated (Farmer's Respite's), the pack's only coffee family since
+// Rustic Delight's coffees: Speed + Haste -> Caffeinated (Farmer's Respite's), the pack's only coffee family since
 //   Respite's coffee merged into it (item_merges.js). Coffee 1:30, milk 1:00, honey / chocolate 0:45, dark II 0:45;
-//   syrup / pumpkin / cherry blossom 0:45 like the other bean + milk + flavour coffees (owner 2026-11-01, TODO
-//   creativedelight/members #11; the durations are set in the CD Rustic member's RDFoods).
-//   Neapolitan's Agility -> Vinery's Climbing, same durations (potions/effects #9). The banana cake blocks and anything
-//   else that gives Agility are swapped when applied by Creative Brewing ([effects] remap); this fixes the tooltips.
+//   syrup / pumpkin / cherry blossom 0:45 like the other bean + milk + flavor coffees (owner, TODO
+//   creativedelight/members #11; the durations are set in the CD Rustic member's RDFoods). Neapolitan's Agility ->
+//   Vinery's Climbing, same durations (potions/effects #9). The banana cake blocks and anything else that gives Agility
+//   are swapped when applied by Creative Brewing ([effects] remap); this fixes the tooltips.
 var ef = global.effect
 global.foodEffectSwaps = []
 if (global.has('farmersrespite')) {
@@ -32,7 +32,7 @@ ItemEvents.modification(e => {
 	var $SwapRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
 	var done = 0
 	global.foodEffectSwaps.forEach(swap => {
-		var fromEffects = swap.from.map(id => $SwapRegistries.MOB_EFFECTS.getValue(new $SwapRL(id)))
+		var fromEffects = swap.from.map(id => global.effect.resolve(id))
 		swap.items.forEach(key => {
 			var id = i[key]
 			var item = typeof id === 'string' ? $SwapRegistries.ITEMS.getValue(new $SwapRL(id)) : null
@@ -62,15 +62,13 @@ ItemEvents.modification(e => {
 ItemEvents.modification(e => {
 	if (!global.has('farmersrespite')) return
 	var i = global.item
-	var $SliceRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
-	var $SliceRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
-	var effect = id => $SliceRegistries.MOB_EFFECTS.getValue(new $SliceRL(id))
+	var effect = global.effect.resolve
 	e.modify(i.coffee_cake_slice, it => it.setFoodProperties(fb => {
-		fb.removeEffect(effect('minecraft:speed'))
-		fb.removeEffect(effect('farmersrespite:caffeinated'))
-		fb.effect('farmersrespite:caffeinated', 600, 0, 1.0)
+		fb.removeEffect(effect(ef.speed))
+		fb.removeEffect(effect(ef.caffeinated))
+		fb.effect(ef.caffeinated, 600, 0, 1.0)
 	}))
-	e.modify(i.rose_hip_pie_slice, it => it.setFoodProperties(fb => fb.removeEffect(effect('minecraft:speed'))))
+	e.modify(i.rose_hip_pie_slice, it => it.setFoodProperties(fb => fb.removeEffect(effect(ef.speed))))
 })
 
 // Street Corn gains Fire Resistance 30 s (TODO dishes/meals #63; its Nourishment and Haste stay as HHFoods sets them).

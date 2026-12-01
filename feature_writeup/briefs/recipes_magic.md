@@ -15,7 +15,7 @@ Geode+ (`geodeforge-1.1.8-1.19.2`), Botania 1.19.2-440.2 (`BaubleBoxItem`, `Baub
 | Row | Change | Status | Size |
 |---|---|---|---|
 | #1 | Explorer's Compass recipe | Planned | tiny KubeJS, one decision |
-| #3 | Botania trinket case takes any item | BUILT 2026-10-22 ([fixes_compat.md](../fixes_compat.md) 2.25) | small **patcherMod** (not KubeJS: the check is Java) |
+| #3 | Botania trinket case takes any item | BUILT 2026-10-22 ([fixes_compat.md](../fixes_compat.md) 2.25) | small **Creative Common** (not KubeJS: the check is Java) |
 | #4 | Magical components | Planned | medium: new items, textures, NCH Botania helpers, recipes; mostly design |
 | #2 | New geode shard uses | Planned | small once #4 is designed. The potion half is already built |
 
@@ -28,10 +28,10 @@ Geode+ (`geodeforge-1.1.8-1.19.2`), Botania 1.19.2-440.2 (`BaubleBoxItem`, `Baub
 - **#1: the compass is safe to hand out.** Explorer's Compass searches through `ChunkGenerator.getPlacementsForStructure`
   (SRG `m_223138_`), the method the pack's `ChunkGeneratorLocateMixin` filters. So removed and frequency-0 structures
   have no placements and can't hang a search (verified in the decompiled `SearchWorkerManager.createWorkers`).
-- **#3 has to be patcherMod.** The case's filter is `EquipmentHandler.isAccessory`: `#botania:rods`, a `BaubleItem`, a
+- **#3 has to be Creative Common.** The case's filter is `EquipmentHandler.isAccessory`: `#botania:rods`, a `BaubleItem`, a
   mana item, or a Curios capability. That is code, and three call sites check it.
 
-Build order: #1 (one `/reload`). #3 rides the next patcherMod build. #4 and #2 together, after a design pass (both
+Build order: #1 (one `/reload`). #3 rides the next Creative Common build. #4 and #2 together, after a design pass (both
 are "what for" decisions), with a restart for the new items.
 
 Related rows: `potions/potions #4` (placeholder reagents: Magic Resistance on amethyst) and `#7` (potions for unbrewable
@@ -89,7 +89,7 @@ leave `i.explore_compass` for the dict-duplicate cleanup.
 ### Decisions
 - **Recipe or loot only.** Recommendation: the recipe above. Loot only would need a loot entry (none exists), and the
   structure-heavy pack is where the compass earns its place.
-- **Centre item.** Nature's Compass (recommended, reuses the terrasteel gate) or a magical component from #4 once it
+- **Center item.** Nature's Compass (recommended, reuses the terrasteel gate) or a magical component from #4 once it
   exists (swap `C` then).
 
 ### Gotchas
@@ -98,15 +98,15 @@ leave `i.explore_compass` for the dict-duplicate cleanup.
   setup isn't involved (the compass doesn't call `/locate`), so a long search costs server time. Watch the first use.
 
 ### Tests
-- **RA-07** (existing, expected answer): JEI Explorer's Compass -> one recipe, cobwebs and cracked stone bricks around
+- [ ] **RA-07:** (existing, expected answer) JEI Explorer's Compass -> one recipe, cobwebs and cracked stone bricks around
   a Nature's Compass.
-- **RA-09 Compass search:** use it, pick a common structure (a village) -> points to one; pick a structure the pack
+- [ ] **RA-09 Compass search:** use it, pick a common structure (a village) -> points to one; pick a structure the pack
   removed -> "not found" within a few seconds, no tick lag.
 
 ---
 
 ## magic #3: Botania trinket case takes any item
-Status BUILT 2026-10-22 (fixes_compat 2.25, tests FX-21 to FX-24) / Work patcherMod / TODO `recipes/magic #3` (scratchpad 2026-10-19)
+Status BUILT 2026-10-22 (fixes_compat 2.25, tests FX-21 to FX-24) / Work Creative Common / TODO `recipes/magic #3` (scratchpad 2026-10-19)
 
 ### Goal
 Botania's Trinket Case (`botania:bauble_box`) accepts any item, not just trinkets, rods and mana items.
@@ -125,7 +125,7 @@ Botania's Trinket Case (`botania:bauble_box`) accepts any item, not just trinket
   A KubeJS tag (`#botania:rods`) could let chosen items in, but not "any item", and the rods tag has other uses in
   Botania. So: mixin.
 - `BaubleBoxItem.SIZE = 24`. The case drops its contents when the item entity is destroyed (`onDestroyed`).
-- patcherMod mixins against mod classes: `creativeengineering.mixins.json` (package `...creativeengineering.mixin`,
+- Creative Common mixins against mod classes: `creativeengineering.mixins.json` (package `...creativeengineering.mixin`,
   e.g. `QuarkSortingHandlerMixin`), mod jars on the compile classpath from `development/creativeCommon/libs/` (copied from
   `mods/`, git-ignored, build.gradle 17). No refmap: vanilla members by SRG name with `remap = false`.
 
@@ -172,10 +172,10 @@ Botania's Trinket Case (`botania:bauble_box`) accepts any item, not just trinket
   case, but only trinkets equip.
 
 ### Tests
-- **FX-21 Trinket case, any item:** put cobblestone, a sword and a stack of food in a trinket case by clicking, by
+- [ ] **FX-21 Trinket case, any item:** put cobblestone, a sword and a stack of food in a trinket case by clicking, by
   shift-click and by clicking the stack onto the case item in the inventory -> all accepted; a shulker box and a
   second trinket case -> refused.
-- **FX-22 Config off:** `trinketCaseAnyItem = false`, `/reload` is not enough (restart) -> only trinkets, rods and
+- [ ] **FX-22 Config off:** `trinketCaseAnyItem = false`, `/reload` is not enough (restart) -> only trinkets, rods and
   mana items fit, as in Botania.
 
 ---
@@ -235,12 +235,12 @@ made from magic materials. They gate magic-side recipes the way the metal compon
      | terrasteel | terrasteel nugget (terrasteel is costly) | mana diamond |
      | celestite | celestite shard | manasteel component |
      | wrappist | wrappist shard | elementium component |
-   - sequenced assembly: centre as base, deploy 1 part, 3 loops (`R.createSequencedAssembly(..., ['component_<m>'],
+   - sequenced assembly: center as base, deploy 1 part, 3 loops (`R.createSequencedAssembly(..., ['component_<m>'],
      e, 'component_<m>_sequenced_assembly', 3)`), transition rows in transition_items.js.
-   - runic altar: 2 parts + centre + a rune at about 5000 mana -> 2 (the efficient magic route, as the blueprint is
+   - runic altar: 2 parts + center + a rune at about 5000 mana -> 2 (the efficient magic route, as the blueprint is
      for metals).
 4. **Uses** (pick per the decision): disenchanter and printer take an arcane component in place of one experience
-   block; Ender Storage pouch / chest / tank a manasteel component; Explorer's Compass centre (#1); the felsic or
+   block; Ender Storage pouch / chest / tank a manasteel component; Explorer's Compass center (#1); the felsic or
    dragon armor assemblies a warding component (that's #2's "armor uses").
 5. Docs: a new section in [recipes_magic.md](../recipes_magic.md) (2.5 "Magical components"), the RA tests.
 
@@ -259,15 +259,15 @@ geodes, by `data/geode/tags/worldgen/biome/has_{celestite,wrappist}_geode.json`)
 - **Botania route.** Runic altar (recommended: it's the Botania crafting station) or mana infusion (cheaper, one input).
 
 ### Gotchas
-- New items need a restart and textures. Ship them with a patcherMod or pack build that has a restart anyway.
+- New items need a restart and textures. Ship them with a Creative Common or pack build that has a restart anyway.
 - Every new sequenced assembly needs its `transition_items.js` row, or the incomplete item is missing at startup.
 - Keep the part counts in step with the metal components (1 ingot per part), or the three routes drift as metal F4 did
   ([engineering.md](../engineering.md) F4).
 
 ### Tests
-- **RA-10 Arcane components:** JEI each new component -> crafting, sequenced assembly and runic altar recipes; craft a
+- [ ] **RA-10 Arcane components:** JEI each new component -> crafting, sequenced assembly and runic altar recipes; craft a
   manasteel component by hand and on the altar.
-- **RA-11 Gated recipes:** JEI the disenchanter (or whatever the decision picks) -> needs an arcane component.
+- [ ] **RA-11 Gated recipes:** JEI the disenchanter (or whatever the decision picks) -> needs an arcane component.
 
 ---
 
@@ -288,7 +288,7 @@ Armor and potion uses for the Geode+ shards.
   with redstone / glowstone steps; [potions.md](../potions.md) 80-81, test PO-04. Magic Resistance still uses
   amethyst as a placeholder (potions.js 72, `potions/potions #4`).
 - **Armor:** Armor Trims 1.3.3 has no data-driven trim materials (only templates and loot modifiers in its jar). The
-  shards can't become trim colours without a mixin.
+  shards can't become trim colors without a mixin.
 
 ### Build
 1. Fold the armor half into #4: the two "warding" components (celestite, wrappist) go into armor recipes. Which armor
@@ -309,7 +309,7 @@ As above (verified). No new ids beyond #4's.
   a long hunt; keep the counts low.
 
 ### Tests
-- **RA-12 Shard armor:** JEI the chosen armor piece -> takes a warding component; craft it with celestite from a
+- [ ] **RA-12 Shard armor:** JEI the chosen armor piece -> takes a warding component; craft it with celestite from a
   swamp geode.
 
 ---

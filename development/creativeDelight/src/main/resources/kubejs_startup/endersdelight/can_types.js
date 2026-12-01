@@ -4,6 +4,88 @@
 // Generated cans (values, effects, recipes), endersdelight part. Readers merge every part with global.CD.genMerge('can_types') (creative_delight.md 28.2).
 if (global.CD) global.CD.genPut('can_types', 'endersdelight', {
  "cans": {
+  "canned_shulker": {
+   "section": "raw_meat",
+   "existing": false,
+   "name": "Canned Shulker Flesh",
+   "servings": 4,
+   "hunger": 2,
+   "modifier": 0.25,
+   "meat": true,
+   "fast": false,
+   "always": false,
+   "glow": false,
+   "effects": [
+    {
+     "effect": global.effect.nausea,
+     "ticks": 200,
+     "amp": 0,
+     "chance": 1
+    },
+    {
+     "effect": global.effect.levitation,
+     "ticks": 80,
+     "amp": 1,
+     "chance": 0.5
+    }
+   ],
+   "sources": [
+    "shulker_mollusk",
+    "shulker_filet"
+   ],
+   "recipes": [
+    {
+     "suffix": "",
+     "inputs": [
+      {
+       "any": [
+        "shulker_mollusk",
+        "shulker_filet"
+       ],
+       "n": 8
+      }
+     ]
+    },
+    {
+     "suffix": "_broth",
+     "inputs": [
+      {
+       "any": [
+        "shulker_mollusk",
+        "shulker_filet"
+       ],
+       "n": 6
+      },
+      {
+       "any": [
+        "salt",
+        "bone_broth"
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "suffix": "_vinegar",
+     "inputs": [
+      {
+       "any": [
+        "shulker_mollusk",
+        "shulker_filet"
+       ],
+       "n": 6
+      },
+      {
+       "any": [
+        "vinegar"
+       ],
+       "n": 1
+      }
+     ]
+    }
+   ],
+   "texture": "creativedelight:item/canned_raw_beef"
+  },
   "canned_uncanny_cookie": {
    "section": "cookies",
    "existing": false,
@@ -17,7 +99,7 @@ if (global.CD) global.CD.genPut('can_types', 'endersdelight', {
    "glow": false,
    "effects": [
     {
-     "effect": "minecraft:nausea",
+     "effect": global.effect.nausea,
      "ticks": 600,
      "amp": 0,
      "chance": 1
@@ -101,7 +183,7 @@ if (global.CD) global.CD.genPut('can_types', 'endersdelight', {
    "glow": false,
    "effects": [
     {
-     "effect": "minecraft:speed",
+     "effect": global.effect.speed,
      "ticks": 600,
      "amp": 0,
      "chance": 1
@@ -139,19 +221,19 @@ if (global.CD) global.CD.genPut('can_types', 'endersdelight', {
    "glow": false,
    "effects": [
     {
-     "effect": "minecraft:levitation",
+     "effect": global.effect.levitation,
      "ticks": 400,
      "amp": 2,
      "chance": 1
     },
     {
-     "effect": "minecraft:resistance",
+     "effect": global.effect.resistance,
      "ticks": 1800,
      "amp": 0,
      "chance": 1
     },
     {
-     "effect": "farmersdelight:nourishment",
+     "effect": global.effect.nourishment,
      "ticks": 6000,
      "amp": 0,
      "chance": 1
@@ -188,13 +270,13 @@ if (global.CD) global.CD.genPut('can_types', 'endersdelight', {
    "glow": false,
    "effects": [
     {
-     "effect": "minecraft:regeneration",
+     "effect": global.effect.regeneration,
      "ticks": 450,
      "amp": 0,
      "chance": 1
     },
     {
-     "effect": "minecraft:speed",
+     "effect": global.effect.speed,
      "ticks": 1800,
      "amp": 0,
      "chance": 1
@@ -249,7 +331,7 @@ if (global.CD) global.CD.genPut('can_types', 'endersdelight', {
    "glow": false,
    "effects": [
     {
-     "effect": "endersdelight:phasing",
+     "effect": global.effect.phasing,
      "ticks": 150,
      "amp": 0,
      "chance": 1
@@ -304,7 +386,7 @@ if (global.CD) global.CD.genPut('can_types', 'endersdelight', {
    "glow": false,
    "effects": [
     {
-     "effect": "minecraft:strength",
+     "effect": global.effect.strength,
      "ticks": 450,
      "amp": 0,
      "chance": 1

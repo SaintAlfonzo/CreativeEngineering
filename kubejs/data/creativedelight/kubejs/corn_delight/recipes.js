@@ -1,20 +1,42 @@
 // requires: creativedelight
 // requires: corn_delight
 // Corn Delight recipe changes: kernels, raw tortilla and cornbread batter on the pack's cornmeal, the corn soup grid
-// route. Non-member file: recipe ids are creativedelight:<type>/<suffix> (global.CD.recipes). Moved from the pack's
-// kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged.
+// route. Non-member file: recipe ids are creativedelight:<type>/<suffix> (global.CD.recipes).
 ServerEvents.recipes(e => {
 	if (!global.CD) return
 
 	var i = global.item
 	var f = global.fluid
-	var R = global.NCH
+	var R = global.NCH.forPack('creativedelight')
 
 	global.CD.recipes(() => {
 
+		//######################### Popcorn box #########################
+		// Feast assembly (dishes/meals #5; owner ruling R26): on a paper, 4 caramel popcorn; the upstream craft stays
+		global.CD.food(e).assemble(i.paper, [i.caramel_popcorn, i.caramel_popcorn, i.caramel_popcorn, i.caramel_popcorn], i.popcorn_box)
+		// Placeable plain and flavored popcorn boxes (food/seasoning #3, owner ruling): 4 popcorn carrying the flavor + paper
+		// (partial NBT: popcorn with that flavor among others matches too); plain takes any popcorn. A flavor whose
+		// member is off gets no box recipe.
+		// [box, global.flavor key or null for plain]: the variants of CD Java food/popcorn/PopcornBoxes
+		;[
+			[i.plain_popcorn_box, null], [i.cheese_popcorn_box, 'cheese'], [i.onion_popcorn_box, 'onion'],
+			[i.garlic_popcorn_box, 'garlic'], [i.ghost_pepper_popcorn_box, 'ghost_pepper'],
+			[i.void_pepper_popcorn_box, 'void_pepper'],
+		].forEach(row => {
+			var box = row[0], key = row[1]
+			if (!box || !Item.exists(box)) return
+			var popcorn = i.popcorn
+			if (key) {
+				var fl = global.flavor[key]
+				if (!fl || (fl.needs && !global.CD.on(fl.needs))) return
+				popcorn = Item.of(i.popcorn, '{Flavors:["' + fl.id + '"]}')
+			}
+			R.shapeless(box, [popcorn, popcorn, popcorn, popcorn, i.paper], e, box.split(':')[1])
+		})
+
 		//######################### Taco #########################
 		// One taco recipe (TODO dishes/meals #51): Corn Delight's took an onion, Veggies Delight's a roasted red, green or
-		// yellow bell pepper; the one recipe takes an onion or any roasted bell pepper (9 colours). No roasted onion
+		// yellow bell pepper; the one recipe takes an onion or any roasted bell pepper (9 colors). No roasted onion
 		// item exists in the pack.
 		R.remove({ id: 'corn_delight:taco' }, e)
 		R.remove({ id: 'veggiesdelight:compat/corndelight/taco' }, e)
@@ -26,7 +48,7 @@ ServerEvents.recipes(e => {
 		// the one recipe takes either. Time and xp as upstream.
 		R.remove({ id: 'corn_delight:cooking/cornbread_stuffing' }, e)
 		R.remove({ id: 'veggiesdelight:compat/corndelight/cooking/cornbread_stuffing' }, e)
-		var bakedPotato = Platform.isLoaded('veggiesdelight') ? [i.baked_potato, i.baked_sweet_potato] : i.baked_potato
+		var bakedPotato = global.CD.on('veggiesdelight') ? [i.baked_potato, i.baked_sweet_potato] : i.baked_potato
 		R.fdCooking([i.cornbread, i.vegetables, bakedPotato, i.sweet_berries], i.cornbread_stuffing, e, 'cornbread_stuffing', 0.5, 200)
 
 		//######################### Egg solution #########################
@@ -63,7 +85,7 @@ ServerEvents.recipes(e => {
 		R.remove({ id: 'corn_delight:integration/create/mixing/cornbread_batter_from_mixing' }, e)
 		R.shapeless(Item.of(i.cornbread_batter, 3), [Item.of(i.cornmeal, 2), i.milk, i.eggs], e, 'cornbread_batter')
 		if (Platform.isLoaded('create')) {
-			R.createMixing(Item.of(i.cornbread_batter, 3), [Item.of(i.cornmeal, 2), Fluid.of(f.milk, 250), i.eggs], e,
+			R.createMixing(Item.of(i.cornbread_batter, 3), [Item.of(i.cornmeal, 2), R.createFluidTag(f.t_milk, 250), i.eggs], e,
 				'cornbread_batter', 'n/a')
 		}
 

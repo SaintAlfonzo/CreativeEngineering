@@ -10,16 +10,16 @@ queue sections SQ-CDJ6, SQ-CDJ7. Displaced 2026-11-02: the Salt, Create: The Sal
 **Deep scan 2026-11-02:** the five ports (Veggies `-05`, Vintage `-13`, Fungi `-02`, Miner's `-05`, Display `-03`) are nested members (`development/creativeDelight/members/`), in the installed `mods/creativedelight-1.0.0.jar` (2026-11-02 14:01; the 21:10 build with the copper cup removal is not installed); `server_mods/` and the deployed 1.1.05 / 1.1.06 still hold the standalone jars. Scratch r1102 and r1102b (sections 19.3, 22, 35 tests): see TODO `creativedelight/*` rows. The paragraph below is the 2026-10-31 state.
 
 Written 2026-10-25, scope revised 2026-10-25 (owner). **Status: framework built, scratch test queued (2026-10-25, section 19):**
-startup loader and helpers in patcherMod, NCH namespace option, repack and bundle build, the Farmer's Delight / Ocean's /
+startup loader and helpers in Creative Common, NCH namespace option, repack and bundle build, the Farmer's Delight / Ocean's /
 Oceanic / End's repacks nested in `creativedelight-1.0.0.jar`, Oceanic fishing net overlay; FD staged for the 1.3.4
 backports (section 21). Live since 1.1.03 (deployed 2026-10-26); the latest build (Delightful HUD effect icons, Kettle bar, banana forage mixins, Ender's chorus flame seasons) installed in `mods/` 2026-10-31 00:29, not yet booted (scan 2026-10-31). The four ports, the QoL moves, the
 member script rows, the tool and misc dicts and swappers are not done (section 19.3); the food dict is built (13.5, 2026-10-25). Goal (owner):
 fold the Delight add-ons the pack owns into a single Forge 1.19.2 jar, **Creative Delight**, "multiple jars in a trenchcoat".
 Members: four ports from `development/backported*` (Veggies, Vintage, Fungi, Miner's), four third-party native 1.19.2
-Delight jars (End's, Ender's, Ocean's, Oceanic), and the Delight-specific pack Java that today sits in patcherMod.
+Delight jars (End's, Ender's, Ocean's, Oceanic), and the Delight-specific pack Java that today sits in Creative Common.
 **Backported Brewin and Backported Vinery are out of this plan for now** (parked, section 7). This file compiles what
 changed in each port (read from the writeups, the `gradle.properties` / `mods.toml` of each project, and `mod_sides.md`),
-what KubeJS and patcherMod do to each Delight mod, the things that constrain a merge, and a proposed merge process. Status of
+what KubeJS and Creative Common do to each Delight mod, the things that constrain a merge, and a proposed merge process. Status of
 each member stays in its own writeup; this file does not repeat build records.
 
 Written for: the owner, as the working reference for the merge session.
@@ -28,15 +28,61 @@ Written for: the owner, as the working reference for the merge session.
 where they differ: 3.1 rule 1 and 3.2 (what moves), 2.1 and Q2 (Ender's), 6.1 and 6.2 (flat jar, build, bake), and 0.3
 (naming). Sections 0 to 2 are provisional until the overlap analysis fixes the member list (section 16).
 
-**Revision note (third round, 2026-10-25): KubeJS scripts in the jar.** CD requires KubeJS through patcherMod, and KubeJS
+**Revision note (third round, 2026-10-25): KubeJS scripts in the jar.** CD requires KubeJS through Creative Common, and KubeJS
 1902.6.2 already loads server and client scripts from any mod jar (section 10.2, read from the bytecode). So CD's pack
 integration is written as **KubeJS scripts shipped in the CD jar that call the pack helpers** (`global.NCH`,
 `global.tags`, `global.LOOT`, the compost helper, the dicts). The Java rules engine of the second round (old 10.2 option
-B, the `ce_rules` schema, the engine work list) is **dropped**; patcherMod only has to add a startup-script loader
+B, the `ce_rules` schema, the engine work list) is **dropped**; Creative Common only has to add a startup-script loader
 (10.5). Sections 3.1, 4, 6, 8, 10, 11, 12, 13.3 and 17 are rewritten to match; older text that mentions "rule data" or "the
 engine" now means these scripts.
 
 ## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=7afe08f09bad -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 39 open TODO rows (Pinned 2, In Progress 4, Testing 33), 15 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `creativedelight/framework #9` | Pinned | none | Donor jars downloaded by the build |
+| `creativedelight/qol #3` | Pinned | S | QoL-3 Food types and the Quark saturation word |
+| `creativedelight/framework #4` | In Progress | S+ | Build the food dict (category, form, state keys with subdict masks) |
+| `creativedelight/framework #5` | In Progress | S+ | CD config keys and the `global.CD` API |
+| `creativedelight/framework #6` | In Progress | none | Move-diff harness: no id, recipe or tag lost |
+| `creativedelight/members #2` | In Progress | S+ | Move Veggies Delight rows into the CD trees |
+| `baking/baked-goods #37` | Testing | S+ P | Zucchini quiche sequenced assembly fails to load |
+| `creativebrewing/move #1` | Testing | S P | Move potion brewing, alcohol, Vinery and effect content into Creative Brewing |
+| `creativedelight/framework #1` | Testing | S~ C | Run the framework scratch tests |
+| `creativedelight/framework #3` | Testing | none | Check the MIT notices |
+| `creativedelight/framework #7` | Testing | none | Generators write into the CD script tree |
+| `creativedelight/framework #8` | Testing | S~ | Compartment pattern for Java (loaded only when a mod is) |
+| `creativedelight/framework #10` | Testing | S | Stale upstream member jar beside CD wins |
+| `creativedelight/framework #12` | Testing | S+ C | Hand-written family rows onto `global.CD.food` |
+| `creativedelight/members #1` | Testing | S~ P | Freeze and bundle the four ports |
+| `creativedelight/members #3` | Testing | S~ | Move Vintage Delight rows into the CD trees |
+| `creativedelight/members #4` | Testing | S~ | Move Fungi Delight rows into the CD trees |
+| `creativedelight/members #9` | Testing | S~ C P | Ender's Delight compliant rebuild |
+| `creativedelight/members #10` | Testing | S P | Cutover release |
+| `creativedelight/members #12` | Testing | S~ P T | Wild crop system into Creative Delight |
+| `creativedelight/members #13` | Testing | S~ P | Move all pack food and cooking KubeJS into the CD trees, by mod |
+| `creativedelight/members #23` | Testing | C | Storage Delight: name tag and JEI order |
+| `creativedelight/members #24` | Testing | S+ C P | Ocean's Delight: seagrass salad and tentacles |
+| `creativedelight/members #25` | Testing | S+ C P | Rustic: crate, renames and removals |
+| `creativedelight/members #26` | Testing | S+ C P | Rustic: sequenced assembly sushi and heated manual recipes |
+| `creativedelight/members #28` | Testing | C | Ender's Delight: item names not rendering |
+| `creativedelight/members #29` | Testing | S+ C P | Calamari swap runs after the tentacle recipes are removed |
+| `creativedelight/members #35` | Testing | S~ C P | Display Delight as a Creative Delight member |
+| `creativedelight/members #44` | Testing | S P | Compost values missing for 21 Rustic, pickle and Fruits items |
+| `creativedelight/members #46` | Testing | S~ P | Ender's content folded into End's Delight (no donor, Ender's stays its own jar) |
+| `creativedelight/members #47` | Testing | S+ P | Salt repacked as a CD member |
+| `creativedelight/qol #1` | Testing | S+ C P | QoL-1 Remainder buffer into a CD compartment |
+| `creativedelight/qol #2` | Testing | C | QoL-2 Placeable-food tooltip lines |
+| `creativedelight/qol #6` | Testing | C | QoL-6 Crop-growth WTHIT line and JEI info pages |
+| `creativedelight/swappers #2` | Testing | S+ P | Swapper script half (recipes, loot, tags) |
+| `creativedelight/swappers #3` | Testing | S~ P | Swapper world half and triggers |
+| `creativesplit/cdcb #7` | Testing | S+ C | CB phases 1-3 and the CD-bound Java, troughs and members |
+| `farming/wild-crops #8` | Testing | S+ P | Pack rubber tree never places in jungles |
+| `licence/cd #1` | Testing | C | CfB fruit basket and rack textures copy other mods' planks |
+<!-- generated:status_index end open_work -->
 
 ### 0.1 Ports (own projects under `development/`)
 
@@ -49,13 +95,13 @@ engine" now means these scripts.
 
 ### 0.2 Third-party native 1.19.2 jars (no port; today only pack integration)
 
-| Mod | Jar in `mods/` | Mod id | Licence (from `mods.toml`) | Writeup | Integration so far |
+| Mod | Jar in `mods/` | Mod id | License (from `mods.toml`) | Writeup | Integration so far |
 |---|---|---|---|---|---|
 | End's Delight | `ends_delight-1.19.2-2.1.jar` | `ends_delight` | MIT (FoggyHillside) | [ends_delight.md](ends_delight.md) | CD member `repackedEnds` -03 (overlay: dragon loot, tooth tier mixin, 13 textures; since 2026-11-02 also the `enders_additions` code, ends_delight.md 5.9) and rows in CD `ends_delight/`, BUILT 2026-10-25, -03 installed 2026-11-02 23:16, not booted |
 | Nether's Delight | `NethersDelight-1.19-3.1.jar` (until the CD install moves it out) | `nethersdelight` | MIT (Umpaz) | [nethers_delight.md](nethers_delight.md) | CD member `repackedNethers` -01 (overlay: Potted Mimicarnation, Fungus Colony 4.0 rules mixin, 4.0 recipe paths) and rows in CD `nethersdelight/`, BUILT 2026-11-01, nested in the installed CD jar (2026-11-02; the standalone jar is out of `mods/`) (nethers_delight.md 4.9) |
 | Ender's Delight | `endersdelight-1.19-1.2.2.jar` (to leave `mods/`; donor `enders_upstream/endersdelight-1.2.2.jar`) | `endersdelight` | **All rights reserved** (Ax3dgaming, Furti Two) | [ends_delight.md](ends_delight.md) | dict, cooking, potions, `end.js`, shield and damage tags. **Owner 2026-11-02: becomes a donor-route member nested in CD (section 38.1, `members #33`), not built**; later 2026-11-02 the donor route was DROPPED (section 38.5): Ender's stays its own jar in `mods/`, pack changes fold into the End's member |
-| Ender's Delight Additions | in `creativedelight` (inside member `repackedEnds` since 2026-11-02; was `endersAdditions`) | `enders_additions` (registers `endersdelight:` ids) | MIT art and data from Ender's 1.1.4 (Axedgaming); code GPL3 | [ends_delight.md](ends_delight.md) 5.3, 5.9 | BUILT 2026-10-25: 4 End plants, 6 items, End House, Chorus Crate and Endstone Stove loot tables. Since 2026-11-02 overlay code of `repackedEnds` (second `[[mods]]` entry); member `endersAdditions` deleted |
-| Cooking for Blockheads Additions | in `creativedelight`'s own jar (optional compartment since M8 2026-11-04; was member `blockheadsAdditions`); Cooking for Blockheads itself stays `cookingforblockheads-forge-1.19.2-13.3.4.jar` | none since M8 (registers `creativedelight:` ids; was `blockheads_additions` with `cookingforblockheads:` ids) | Cooking for Blockheads **All rights reserved** (BlayTheNinth; modpack use only, no rehosting or published modified files), so not repacked; member code, art and data ours, GPL3 | [kitchen.md](kitchen.md) 9 | BUILT 2026-10-31: 40 wood racks, the CfB mixins, corner storage and counter toppers from patcherMod, fridge fill in code |
+| Ender's Delight Additions | in `creativedelight` (inside member `repackedEnds` since 2026-11-02; was `endersAdditions`) | `endersadditions` (`enders_additions` until 2026-11-23; registers `endersdelight:` ids) | MIT art and data from Ender's 1.1.4 (Axedgaming); code GPL3 | [ends_delight.md](ends_delight.md) 5.3, 5.9 | BUILT 2026-10-25: 4 End plants, 6 items, End House, Chorus Crate and Endstone Stove loot tables. Since 2026-11-02 overlay code of `repackedEnds` (second `[[mods]]` entry); member `endersAdditions` deleted |
+| Cooking for Blockheads Additions | in `creativedelight`'s own jar (optional compartment since M8 2026-11-04; was member `blockheadsAdditions`); Cooking for Blockheads itself stays `cookingforblockheads-forge-1.19.2-13.3.4.jar` | none since M8 (registers `creativedelight:` ids; was `blockheads_additions` with `cookingforblockheads:` ids) | Cooking for Blockheads **All rights reserved** (BlayTheNinth; modpack use only, no rehosting or published modified files), so not repacked; member code, art and data ours, GPL3 | [kitchen.md](kitchen.md) 9 | BUILT 2026-10-31: 40 wood racks, the CfB mixins, corner storage and counter toppers from Creative Common, fridge fill in code |
 | Ocean's Delight | `oceansdelight-1.0.2-1.19.2.jar` | `oceansdelight` | MIT (Scouter456) | [ocean_delight.md](ocean_delight.md) | names (caviar) only |
 | Oceanic Delight | donor `oceanic_upstream/oceanic_delight-1.0.1-forge-1.19.2.jar` (not in `mods/`) | `oceanic_delight` | MIT upstream; our code GPL3 | [ocean_delight.md](ocean_delight.md) 5.6 | CD member `portedOceanic` `-02` on the donor route (section 36): own code for every upstream id, art and data read from the donor jar; fishing net, dict block, loot tables |
 
@@ -117,7 +163,7 @@ the goose golden egg
   (8 configured features ship), `has_*` biome tags.
 - **Pack-owned systems it introduced:** the **mushroom spawn system** (`mushroom_spawns.json`, surface and cave modes,
   CEConfig `[worldgen.systems] mushroomSpawns`; later reused for Miner's cave carrots), a **mooshroom family** in
-  patcherMod (breeding any two of red, brown, inky, morel; Brown spawn chance per biome; mixins
+  Creative Common (breeding any two of red, brown, inky, morel; Brown spawn chance per biome; mixins
   `MushroomCowBreedingMixin`, `AnimalCanMateMooshroomMixin`), truffle dirt through `wild_crops.json` with a new `step`
   key, pig digging and wolf hunt, mob spawn rows for the four cows, the pack's first JEI info pages.
 - **Build tooling:** `port_resources.py`, README; 35 Java files; Hoglin mixin; MIT, notice kept. **Hard dependency:** the
@@ -125,10 +171,11 @@ the goose golden egg
 
 ### 1.4 Miner's Delight (Backported Miners)
 
-- **A merge, not just a port:** the live 1.1.2 (Forge 1.19.2) and 1.4.5 in one jar, mod id `miners_delight`; 69 items,
-  10 blocks, 4 potions, 18 loot modifiers; Union of ids, 1.4.5 wins; `hot_cocoa_cup` dropped (not in 1.4.5, no art).
+- **A merge, not just a port:** the live 1.1.2 (Forge 1.19.2) and 1.4.5 in one jar, mod id `miners_delight`; 51 items in the namespace since the copper cup family was removed
+  (2026-11-02, [miners_delight.md](miners_delight.md); was 69): 50 in the member's `MDItems` plus
+  `raw_improvised_barbecue_stick` from CD's `cd_transition_items.js`; 10 blocks, 4 potions, 18 loot modifiers; Union of ids, 1.4.5 wins; `hot_cocoa_cup` dropped (not in 1.4.5, no art).
 - **Licence: all rights reserved, code too.** The strictest of the six: the jar holds only a fresh implementation (about
-  3,100 lines written from behaviour, not translated) and reads art, data, recipes, loot and lang from the donor
+  3,100 lines written from behavior, not translated) and reads art, data, recipes, loot and lang from the donor
   `miners_upstream/miners_delight-1.20.1-1.4.5-backport.jar` (sha1-pinned in `UpstreamJars`). Pack data changes go through
   a translator, never a file at an upstream path.
 - **Mechanics kept intact on purpose:** class names `CopperPotBlockEntity` and `StickyBasketBlockEntity` and method shapes,
@@ -152,7 +199,7 @@ the goose golden egg
   implementation that reads art and data from the unmodified donor jar. Recommended: (a) for the first release; revisit
   after the Delight-end tags (ends_delight.md) are decided, since a merged End food set could retire Ender's overlap.
 - Pack Java touching Ender's today: `ShieldConfig`, `damage_tags/burn_tick.json`, `damage_tags/fire.json` (data keyed on
-  `endersdelight` ids). These stay in patcherMod under (a).
+  `endersdelight` ids). These stay in Creative Common under (a).
 
 ### 2.2 Ocean's Delight 1.0.2 and Oceanic Delight 1.0.1
 
@@ -167,11 +214,11 @@ the goose golden egg
 
 ## 3. Pack-side code touching Delight mods: what moves, what stays
 
-Widened scope (owner): every Delight mod KubeJS or patcherMod touches is in this plan, and each piece is assigned either to
-the Creative Delight jar or to patcherMod. Counts below are literal `namespace:` strings in `kubejs/**/*.js` outside
-`generation_scripts` and `exported` (the dictionary file `item_dict.js` dominates every row), plus patcherMod references.
+Widened scope (owner): every Delight mod KubeJS or Creative Common touches is in this plan, and each piece is assigned either to
+the Creative Delight jar or to Creative Common. Counts below are literal `namespace:` strings in `kubejs/**/*.js` outside
+`generation_scripts` and `exported` (the dictionary file `item_dict.js` dominates every row), plus Creative Common references.
 
-| Delight mod | KubeJS (files, besides `item_dict.js`) | patcherMod | Member of the jar? |
+| Delight mod | KubeJS (files, besides `item_dict.js`) | Creative Common | Member of the jar? |
 |---|---|---|---|
 | Farmer's Delight | everywhere (base mod) | 23 files | No, the dependency |
 | Veggies, Vintage, Fungi, Miner's | recipes, tags, cooking, loot, dicts (the ports' pack integration, section 1) | mooshroom family (Fungi), `MushroomTypeSetter`, `SpawnTuning` mushroom rows | Yes |
@@ -194,10 +241,10 @@ the Creative Delight jar or to patcherMod. Counts below are literal `namespace:`
    (`tools/*.py` output) are generated into CD's script tree instead of the pack's.
 2. **Java moves only if its target is a member of the jar and it is specific to that member.** Then it is part of the member
    it patches, so the mixin no longer needs `@Pseudo` and the refmap lives with it. Java aimed at a non-member (Fruits,
-   Nether's, Display, Corn) stays in patcherMod.
+   Nether's, Display, Corn) stays in Creative Common.
 3. **Shared hooks stay.** Generic pack machinery that members merely call (`CEConfig`, `SpawnTuning`, the placement
-   system, `CounterToppers`, `FeastPlatingCategory`, the goose egg in `incubationAdditions`, and the KubeJS helpers CD scripts call) stays in patcherMod or the pack; the jar then
-   reads its switches through patcherMod's config the way the ports already do.
+   system, `CounterToppers`, `FeastPlatingCategory`, the goose egg in `incubationAdditions`, and the KubeJS helpers CD scripts call) stays in Creative Common or the pack; the jar then
+   reads its switches through Creative Common's config the way the ports already do.
 4. **Reserved for future own mods.** Potion brewing, alcohol, Vinery and effect content stay in the pack for Creative
    Brewing (29.3). Cultivated meat (sample syringe, cultures, culture blocks, their recipes, tags, lang, textures) is
    reserved for Creative Cultivation (29.5): it lives in CD's `creativeengineering/` trees until then, each file headed
@@ -207,14 +254,14 @@ the Creative Delight jar or to patcherMod. Counts below are literal `namespace:`
 
 | Piece | Today | Proposed home | Why / open point |
 |---|---|---|---|
-| `OceanicDelightFishingNetMixin` | patcherMod | **Creative Delight** (Oceanic member) | Targets only Oceanic's MCreator procedure; the tags it reads are KubeJS (`loottags.js`); under 3.1 rule 1 they move to the Oceanic folder of CD's scripts |
-| `loot/BiomeTagCondition` | patcherMod | patcherMod unless only the fishing-net tables use it | It is a loot condition type under the pack namespace; check other users before moving |
-| Mooshroom family (`MooshroomFamily`, `MushroomTypeSetter`, `MushroomCowBreedingMixin`, `AnimalCanMateMooshroomMixin`, `MushroomCowWalkTargetMixin`) | patcherMod | **Creative Delight** (Fungi member), or stay | Fungi-specific breeding, but it edits vanilla mooshrooms and uses `SpawnTuning` and `CEConfig`; moving needs those hooks exposed. Owner call |
+| `OceanicDelightFishingNetMixin` | Creative Common | **Creative Delight** (Oceanic member) | Targets only Oceanic's MCreator procedure; the tags it reads are KubeJS (`loottags.js`); under 3.1 rule 1 they move to the Oceanic folder of CD's scripts |
+| `loot/BiomeTagCondition` | Creative Common | Creative Common unless only the fishing-net tables use it | It is a loot condition type under the pack namespace; check other users before moving |
+| Mooshroom family (`MooshroomFamily`, `MushroomTypeSetter`, `MushroomCowBreedingMixin`, `AnimalCanMateMooshroomMixin`, `MushroomCowWalkTargetMixin`) | Creative Common | **Creative Delight** (Fungi member), or stay | Fungi-specific breeding, but it edits vanilla mooshrooms and uses `SpawnTuning` and `CEConfig`; moving needs those hooks exposed. Owner call |
 | Fungi pig-digging and wolf goals, Hoglin mixin | the Fungi port | Creative Delight | Already part of the port |
-| Ender's shield and damage tags | patcherMod | patcherMod, or Creative Equipment if it becomes a mod | Not food (section 9); Ender's is not a member under 2.1 (a) |
-| `CounterToppers` Display Delight blocks, `FeastPlatingCategory` | patcherMod | patcherMod | Targets are not members |
-| Mushroom spawn system (`mushroom_spawns.json`, `[worldgen.systems] mushroomSpawns`) | KubeJS data + patcherMod | patcherMod | Shared: Fungi built it, Miner's cave carrots use it |
-| Wild crop system (`wild_crops.json`, its applier, the crop features, the `wildCrops` switch) | KubeJS data + patcherMod | **Creative Delight** (moved 2026-10-25, section 24) | Owner call: all 63 rules, vanilla included; the biome trait table and `_biome_rules.js` stay in the pack (shared) |
+| Ender's shield and damage tags | Creative Common | Creative Common, or Creative Equipment if it becomes a mod | Not food (section 9); Ender's is not a member under 2.1 (a) |
+| `CounterToppers` Display Delight blocks, `FeastPlatingCategory` | Creative Common | Creative Common | Targets are not members |
+| Mushroom spawn system (`mushroom_spawns.json`, `[worldgen.systems] mushroomSpawns`) | KubeJS data + Creative Common | Creative Common | Shared: Fungi built it, Miner's cave carrots use it |
+| Wild crop system (`wild_crops.json`, its applier, the crop features, the `wildCrops` switch) | KubeJS data + Creative Common | **Creative Delight** (moved 2026-10-25, section 24) | Owner call: all 63 rules, vanilla included; the biome trait table and `_biome_rules.js` stay in the pack (shared) |
 | Placed features in `kubejs/data` that name `fungidelight:*` | KubeJS data | stay, with the existing hard-dependency rule | See section 4 (Fungi dependency) |
 
 ## 4. What the members have in common (the shared method)
@@ -253,7 +300,7 @@ the Creative Delight jar or to patcherMod. Counts below are literal `namespace:`
 |---|---|---|
 | Namespaces | `veggiesdelight`, `vintagedelight`, `fungidelight`, `miners_delight`, `ends_delight`, `oceansdelight`, `oceanic_delight` are used by worlds, scripts and other mods | Each stays a mod id (or at least the registry namespace); no renames, no conversions. Only display names gain " (Creative Delight)" |
 | Precedent | Vinery's jar already holds two `[[mods]]` entries (`vinery`, `foundation`) with own `@Mod` classes | One jar with several `[[mods]]` and `@Mod` classes is a pattern this pack already ships |
-| Licences | Veggies, Fungi MIT; Vintage MIT 0.1.6 / GPL-3.0 KOTS; End's, Ocean's, Oceanic MIT; Miner's all rights reserved (code too); Ender's all rights reserved | Merged jar is GPLv3 with the MIT notices kept (per-source `NOTICE-upstream-MIT.txt`); it **may not contain** Miner's or Ender's upstream assets, data or code |
+| Licenses | Veggies, Fungi MIT; Vintage MIT 0.1.6 / GPL-3.0 KOTS; End's, Ocean's, Oceanic MIT; Miner's all rights reserved (code too); Ender's all rights reserved | Merged jar is GPLv3 with the MIT notices kept (per-source `NOTICE-upstream-MIT.txt`); it **may not contain** Miner's or Ender's upstream assets, data or code |
 | Donors | `miners_upstream/` (one jar), outside `mods/`, sha1-pinned, own deploy category (Ender's would need one under route 2.1 b) | Unchanged by a merge; `UPSTREAM_DONORS` in `tools/build_deploy.py` keys donors to the port name `backportedMiners` |
 | Build | `ce.forge-mod` assumes one `mod_id` per project; mixin configs, refmaps and ATs are per project | Flat shape: a multi-mod variant with merged refmaps and ATs. **Nested shape (14.1 to 14.3): not needed**, each member keeps its own; new work is the repack and bundle plugins |
 | Scripts | CD's KubeJS scripts live in the jar (section 10.3) and are authored in the pack's `kubejs/data/creativedelight/kubejs/` and `kubejs/assets/creativedelight/kubejs/` (10.4) | The build copies those two trees into the jar at the same paths; a script error is a KubeJS error in `server.log` / `client.log`, never a crash |
@@ -263,7 +310,7 @@ the Creative Delight jar or to patcherMod. Counts below are literal `namespace:`
 | Fungi dependency | Pack `kubejs/data` placed features need `fungidelight:*` | A merged jar must never ship without Fungi content |
 | Not in mods/ | (2026-10-25) all four ports are in `mods/` now (Veggies `-02`, Vintage `-03`, Fungi `-01`, Miner's `-01`), plus the three third-party native jars | First release replaces up to seven live jars in one pack version; Miner's also replaces the third-party 1.1.2 jar |
 
-### 6.2 Proposed merge process (draft; read with sections 10, 14 and 15: nested bundles, patcherMod dependency)
+### 6.2 Proposed merge process (draft; read with sections 10, 14 and 15: nested bundles, Creative Common dependency)
 
 1. **Freeze.** Land or park each member's open work first (Fungi scratch test SQ-FGD, Miner's SQ-MDP/SQ-MD-01; the unwritten
    End's and Ocean's integration passes in the TODO rows). A merge on top of unfinished members makes regressions hard to
@@ -290,22 +337,22 @@ the Creative Delight jar or to patcherMod. Counts below are literal `namespace:`
    plus a check that the mod list, JEI and WTHIT show "(Creative Delight)".
 8. **Cutover.** `installToMods` moves the old jars to `jar_archive/displaced/`; never while the game runs.
 
-## 7. Parked: Brewin' and Chewin' and Let's Do Vinery
+## 7. Parked: Brewin' & Chewin' and Let's Do Vinery
 
 **Superseded 2026-10-31:** both ports are now members of their own bundle, Creative Brewing ([creative_brewing.md](creative_brewing.md)),
 built on the same `ce.forge-bundle` plugin; CB depends on CD (Farmer's Delight, `global.CD`). The text below is the 2026-10-25 record.
 
 Removed from this plan on 2026-10-25 (owner). They stay separate jars (`backportedBrewin`, `backportedVinery`) with their own
-projects, `IN_TREE_MODS` entries and writeups ([alcohol.md](alcohol.md) Parts A and B, tests `AL-` and `VB-`). Facts kept here so
+projects, `IN_TREE_MODS` entries and writeups ([alcohol.md](alcohol.md) and [alcohol_part_b.md](alcohol_part_b.md), tests `AL-` and `VB-`). Facts kept here so
 a later plan can pick them up without re-reading everything:
 
-- Vinery's second mod id `foundation`, and its licence split (code MIT, assets and data All Rights Reserved, runtime donors in
+- Vinery's second mod id `foundation`, and its license split (code MIT, assets and data All Rights Reserved, runtime donors in
   `vinery_upstream/`), is the reason the merge process needs the donor path anyway.
 - Brewin' is MIT with notice; `replaces_jars=BrewinAndChewin-1.19-*.jar`; Vinery replaces Vinery 1.3.10 and `doapi-*`.
 - Brewin', Vinery and Vintage share the heat/cold and storage-temperature tags, and Vintage's pickling jar takes Brewin's
   pickled foods; both must still load beside Creative Delight unchanged.
 
-### P.1 Brewin' and Chewin' (Backported Brewin)
+### P.1 Brewin' & Chewin' (Backported Brewin)
 
 - **Base:** full port of 4.5.0+1.21.1 over the pack's 1.19-2.0. Where the versions differ the port follows 4.5.0, except
   the owner's deviations: scrambling (chat, signs, name tags) client-side only, Dread Nog takes a poison potion, no jams,
@@ -315,7 +362,7 @@ a later plan can pick them up without re-reading everything:
   running machines; snow, powder snow, IW ice).
 - **Effects and drinks:** Tipsy rework, Intoxication / Raging, Tipsy and Intoxicated visuals; every alcoholic drink is half
   a rotten shank with Intoxication + Nausea ("Intoxicating Drink" in Quark's saturation word).
-- **Pack side:** coasters as modelled items with Display Delight models and WTHIT, compost and BlockRunner rows, tooltips,
+- **Pack side:** coasters as modeled items with Display Delight models and WTHIT, compost and BlockRunner rows, tooltips,
   all advancements dropped, recipe changes in the pack not the jar, village houses in vanilla villages (port `-04` per
   alcohol.md 13).
 - **Build tooling:** `tools/check_data.py`, `gen_at.py`, `port_resources.py`; 139 Java files; MIT upstream, notice kept.
@@ -329,7 +376,7 @@ a later plan can pick them up without re-reading everything:
 - **Mechanics:** Aging Barrel holds juice as a fluid level (6000 ticks per wine), two-stage Apple Press, wines age in
   storage blocks (faster in the dark) on the sun clock (months; sleep ages wine), cold/warm storage kinds, wine racks
   merged, sizes from the per-block limit, hopper jams on press and cask, village houses in vanilla villages.
-- **Licence handling, the one that constrains the merge:** code MIT, assets and data **All Rights Reserved** (Satisfy
+- **License handling, the one that constrains the merge:** code MIT, assets and data **All Rights Reserved** (Satisfy
   refused redistribution). So the jar ships only our code and reads art and data from the **unmodified upstream jars in
   `vinery_upstream/`** at runtime (`UpstreamJars` sha1 pins, `UpstreamTranslator`, `checkNoUpstreamResources`). Deploy
   has a `vinery_upstream` category; the game stops with a message if the donors are missing.
@@ -352,18 +399,18 @@ classes, lives in a compartment that loads only when that mod is present (sectio
 
 | ID | Feature | Writeup | Today | Becomes |
 |---|---|---|---|---|
-| QoL-1 | Remainder buffer: bottles, bowls, buckets stay in the Farmer's Delight pot and kettle (take-only leftover slots, stall when full, automation) | [remainder_buffer.md](remainder_buffer.md) | patcherMod mixins on FD; the oven half is native pack code for the Cooking for Blockheads oven | CD compartment `farmersdelight`; the oven half is a compartment `cooking_for_blockheads` (loaded only when that mod is). Keg is parked with Brewin' |
+| QoL-1 | Remainder buffer: bottles, bowls, buckets stay in the Farmer's Delight pot and kettle (take-only leftover slots, stall when full, automation) | [remainder_buffer.md](remainder_buffer.md) | Creative Common mixins on FD; the oven half is native pack code for the Cooking for Blockheads oven | CD compartment `farmersdelight`; the oven half is a compartment `cooking_for_blockheads` (loaded only when that mod is). Keg is parked with Brewin' |
 | QoL-2 | Placeable-food tooltip lines | [placeable_food.md](placeable_food.md) | KubeJS + `/dumpplaceable` | CD client scripts (`assets/creativedelight/kubejs/`); lines for non-member mods are files with `// requires:` |
 | QoL-3 | Food types and the Quark saturation word (rules in development) | [food_families.md](food_families.md) | KubeJS tables | CD scripts, tables keyed by the food dict (section 13); startup tables need the startup loader (10.5) |
 | QoL-4 | Compost rows for member foods | compost framework (README index) | KubeJS | CD startup script calling the pack's compost helper (needs 10.5; until then the rows stay in `compost_rules.js`) |
 | QoL-5 | Heatless pot routes and grid-meal moves (`_manual_only`) | member writeups | KubeJS cooking rules | CD server scripts through `global.NCH`, as today |
-| QoL-6 | Crop-growth WTHIT line, JEI info pages | member writeups | patcherMod / KubeJS | WTHIT line: CD Java, soft dependency; JEI info pages: CD client scripts with `// requires: jei` |
+| QoL-6 | Crop-growth WTHIT line, JEI info pages | member writeups | Creative Common / KubeJS | WTHIT line: CD Java, soft dependency; JEI info pages: CD client scripts with `// requires: jei` |
 | QoL-7 | Cookware pickup (sneak right-click) and handle toggle (sneak left-click), 2026-11-02, TODO `cooking/kitchen #27` | [kitchen.md](kitchen.md) 2.9 | CD Java | `cooking/CookwareHandling`, tag `#creativedelight:cookware_pickup`, `[qol] cookwarePickup` |
 | QoL-8 | Cooking pot, copper pot and kettle keep their contents in the item (player break, QoL-7 pickup), 2026-11-07, TODO `cooking/kitchen #40` | [kitchen.md](kitchen.md) 2.12 | CD Java | `cooking/CookwareContents`, mixins `*KeepContentsMixin`, copper pot in the Miner's member, `[qol] cookwareKeepContents` |
 
 ### 8.1 Creative Delight config (Q21, proposal)
 
-One common config file for the jar, read through patcherMod's `CEConfig`, all booleans unless noted, default on:
+One common config file for the jar, read through Creative Common's `CEConfig`, all booleans unless noted, default on:
 
 - `qol.<id>` one switch per accepted QoL feature (`remainderBuffer`, `placeableTooltips`, `foodTypes`, `compost`,
   `manualOnlyRoutes`, `wthitCropLine`, `jeiInfoPages`). A switch off skips that feature's script or compartment entirely.
@@ -373,34 +420,34 @@ One common config file for the jar, read through patcherMod's `CEConfig`, all bo
 - Scripts read the values through a small `global.CD.config` object; startup scripts see the file as it was at boot, so a
   change needs a restart, server scripts re-read on `/reload`.
 
-Consequence: QoL-1 (Java) moves **out of patcherMod** into a CD compartment; QoL-2 to QoL-5 move **out of the pack's
-`kubejs/` folder** into CD's scripts (patcherMod and the pack keep no copy). patcherMod is then a dependency of CD for
+Consequence: QoL-1 (Java) moves **out of Creative Common** into a CD compartment; QoL-2 to QoL-5 move **out of the pack's
+`kubejs/` folder** into CD's scripts (Creative Common and the pack keep no copy). Creative Common is then a dependency of CD for
 KubeJS, `CEConfig`, the startup loader and (stage 2) the helper scripts (section 10), not for these features' code.
 
 ## 9. Non-food integrations (owner, 2026-10-25)
 
-Creative Delight is **food only**. Non-food behavior (shield and damage tags, armor and tool effects) lives in patcherMod, or
+Creative Delight is **food only**. Non-food behavior (shield and damage tags, armor and tool effects) lives in Creative Common, or
 in the mod that adds the behavior: Creative Equipment, if it becomes a mod (no work implied).
 
-- Ender's Delight shield and damage tags (`ShieldConfig`, `damage_tags/burn_tick.json`, `damage_tags/fire.json`): patcherMod
+- Ender's Delight shield and damage tags (`ShieldConfig`, `damage_tags/burn_tick.json`, `damage_tags/fire.json`): Creative Common
   now, Creative Equipment later.
-- **Decided:** the Oceanic fishing net mixin and its loot stay with CD (moved from patcherMod into the Oceanic member).
+- **Decided:** the Oceanic fishing net mixin and its loot stay with CD (moved from Creative Common into the Oceanic member).
 - **Decided:** the mooshroom family moves **into moreMooblooms**, behind a check that `fungidelight` is loaded. Facts for
-  that move: moreMooblooms today has no dependency on patcherMod (its `mods.toml` lists forge, minecraft and soft Buzzier
-  Bees, JEI, Blueprint, Alex's Mobs), and the family uses `SpawnTuning` and `CEConfig`, which stay in patcherMod. So
-  moreMooblooms gains a hard patcherMod dependency for the spawning systems (decided, Q13). Files:
+  that move: moreMooblooms today has no dependency on Creative Common (its `mods.toml` lists forge, minecraft and soft Buzzier
+  Bees, JEI, Blueprint, Alex's Mobs), and the family uses `SpawnTuning` and `CEConfig`, which stay in Creative Common. So
+  moreMooblooms gains a hard Creative Common dependency for the spawning systems (decided, Q13). Files:
   `MooshroomFamily`, `MushroomTypeSetter`, `MushroomCowBreedingMixin`, `AnimalCanMateMooshroomMixin`,
-  `MushroomCowWalkTargetMixin`. The mushroom spawn system data (`mushroom_spawns.json`) stays in patcherMod; Fungi's cow
+  `MushroomCowWalkTargetMixin`. The mushroom spawn system data (`mushroom_spawns.json`) stays in Creative Common; Fungi's cow
   rows move with the family.
 
 ## 10. Runtime architecture: KubeJS scripts in the jar, calling the pack helpers (third round, 2026-10-25)
 
 ### 10.1 What changed
 
-- Creative Delight **depends on patcherMod** (mod id `creativeengineering`, mandatory), and patcherMod **requires KubeJS**
+- Creative Delight **depends on Creative Common** (mod id `creativeengineering`, mandatory), and Creative Common **requires KubeJS**
   (`mods.toml`, `[1902.6.0,)`, loads after KubeJS; it already uses KubeJS classes in `KubeJSVirtualDataPackListMixin` and
   `KubeJSCanAction`). So KubeJS is always present where CD loads. CD's `mods.toml` does not list KubeJS separately, and its
-  patcherMod range must not allow a patcherMod that requires an older KubeJS than CD's scripts need.
+  Creative Common range must not allow a Creative Common that requires an older KubeJS than CD's scripts need.
 - CD is therefore **not a standalone Delight bundle**: it loads only in this pack (Q23, Q14).
 - Owner goal: CD's recipes and changes are written by calling the same helpers the pack uses, not a second system.
 
@@ -409,8 +456,8 @@ in the mod that adds the behavior: Creative Equipment, if it becomes a mod (no w
 Where the helpers are today: `global.NCH` ([neoCraftHelper.js](../kubejs/startup_scripts/func/neoCraftHelper.js), 2,248
 lines), `global.tags` ([tag_helper.js](../kubejs/startup_scripts/func/tag_helper.js)), the compost helper
 (`startup_scripts/func/compost.js`), `global.LOOT`, and the dicts (`global.item`, `global.fluid`, ...) are **KubeJS
-scripts in the pack's `kubejs/` folder, not Java in patcherMod**. patcherMod has no Java recipe API. "patcherMod's
-helpers" in this plan means these scripts, which travel with patcherMod as CD's dependency (10.5 stage 2 makes that
+scripts in the pack's `kubejs/` folder, not Java in Creative Common**. Creative Common has no Java recipe API. "Creative Common's
+helpers" in this plan means these scripts, which travel with Creative Common as CD's dependency (10.5 stage 2 makes that
 literal).
 
 How KubeJS 1902.6.2-build.73 finds scripts (read from `ScriptManager` bytecode, 2026-10-25; live check SQ-KS):
@@ -418,8 +465,8 @@ How KubeJS 1902.6.2-build.73 finds scripts (read from `ScriptManager` bytecode, 
 | Script type | Read from | From a mod jar? |
 |---|---|---|
 | Server | `kubejs/server_scripts/`, then every `data/<ns>/kubejs/**/*.js` in the server resources (`loadFromResources`: one script pack per namespace) | **Yes, native.** Also from world datapacks and `kubejs/data/` |
-| Client | `kubejs/client_scripts/`, then every `assets/<ns>/kubejs/**/*.js` in the client resources | **Only on F3+T natively.** KubeJS's first load runs in the mod constructor with no resource manager, so the resource scripts were not loaded at game start (found 2026-10-31: seasoning names, placeable lines and every other CD client script were missing until F3+T). patcherMod `KubeJSClientResourceScriptsMixin` loads them once on the first client pack load, from the mod packs plus the `kubejs/` folder (folder copies win) |
-| Startup | `kubejs/startup_scripts/` only (`KubeJS` calls `reload(null)`, so `loadFromResources` is skipped) | **No.** Needs a patcherMod loader (10.5) |
+| Client | `kubejs/client_scripts/`, then every `assets/<ns>/kubejs/**/*.js` in the client resources | **Only on F3+T natively.** KubeJS's first load runs in the mod constructor with no resource manager, so the resource scripts were not loaded at game start (found 2026-10-31: seasoning names, placeable lines and every other CD client script were missing until F3+T). Creative Common `KubeJSClientResourceScriptsMixin` loads them once on the first client pack load, from the mod packs plus the `kubejs/` folder (folder copies win) |
+| Startup | `kubejs/startup_scripts/` only (`KubeJS` calls `reload(null)`, so `loadFromResources` is skipped) | **No.** Needs a Creative Common loader (10.5) |
 
 Facts that make the server and client halves work:
 - **`global` is one object for every script type.** The pack's server scripts already call `global.NCH`, defined in a
@@ -430,7 +477,7 @@ Facts that make the server and client halves work:
 - **`// requires: <modid>`** at the top of a file makes KubeJS skip it when that mod is absent
   (`ScriptFileInfo.skipLoading`). That is the compartment mechanism for scripts (section 12), with no code of ours.
 - `/reload` reloads server scripts from jars too; client scripts reload on F3+T (KubeJS's `KeyboardHandlerMixin`), not on
-  other resource reloads. Game start: patcherMod `KubeJSClientResourceScriptsMixin` (table above).
+  other resource reloads. Game start: Creative Common `KubeJSClientResourceScriptsMixin` (table above).
 
 Not planned: **calling the helpers from Java.** NCH is a JavaScript object in the Rhino scope; Java could reach it only
 through KubeJS's script context, which is fragile. CD's Java (mixins, block entities, QoL-1, WTHIT) does not make
@@ -441,7 +488,7 @@ recipes; it reads switches through `CEConfig` as the ports do.
 | | Approach | Status |
 |---|---|---|
 | A | **CD ships KubeJS scripts that call the pack helpers** | **Chosen.** Server and client native (10.2); startup through the loader (10.5) |
-| B | patcherMod Java rules engine, CD ships `ce_rules` JSON | **Dropped.** It would rewrite NCH and `tags` in Java and give the pack two schemas |
+| B | Creative Common Java rules engine, CD ships `ce_rules` JSON | **Dropped.** It would rewrite NCH and `tags` in Java and give the pack two schemas |
 | C | Build-time bake of KubeJS output into plain data | Ruled out (owner, second round) |
 
 What goes where in the CD jar:
@@ -460,7 +507,7 @@ What goes where in the CD jar:
   `creativedelight:<type>/<suffix>` (decided, Q24). Existing ids that players or JEI bookmarks know keep their old names until the
   move; a move changes the id, not the recipe.
 - **Ids in scripts.** CD scripts use dict keys (`i.x`, `f.x`), never literal `ns:id`, the same rule as the pack.
-- **Config values.** `NCH.cfg()` already reads `CEConfig` from patcherMod; CD scripts get pack-wide values the same way.
+- **Config values.** `NCH.cfg()` already reads `CEConfig` from Creative Common; CD scripts get pack-wide values the same way.
 - **Generators.** `tools/*.py` that write rows for members get an output path in the CD tree (`tools/generators.json`
   entry per generator); `/cdevgen` unchanged.
 - **Two front ends become one.** The second round's stage 2 (NCH writing a `ce_rules` schema) is gone: NCH is the only
@@ -481,24 +528,24 @@ What goes where in the CD jar:
 - **Offline tests:** the headless Rhino harness (memory `kubejs-headless-rhino-harness`) loads NCH, the dicts and a CD
   script file, as for pack scripts today.
 
-### 10.5 What patcherMod must provide (replaces the engine work list)
+### 10.5 What Creative Common must provide (replaces the engine work list)
 
 1. **Startup script loader** (the one gap in 10.2). A mixin on `ScriptManager.loadFromDirectory` for
    `ScriptType.STARTUP`: at RETURN, for every loaded mod file with a `kubejs_startup/` folder, add a `ScriptPack` named
    after the mod id and load its files through a `ScriptSource` that reads from the mod file (an `@Invoker` for the
    private `loadFile`). Pack folder first, jars after, as for server scripts. Same file-header rules (`priority`,
-   `requires`). patcherMod already mixes into KubeJS, so this is the existing pattern.
+   `requires`). Creative Common already mixes into KubeJS, so this is the existing pattern.
 2. **Helper extensions** that CD needs: the NCH namespace option (Q24); any helper that today exists only inline in one
    pack script (move it into `func/` first).
-3. **The helpers live in patcherMod's jar, written once (decided, Q26).** `neoCraftHelper.js`, `tag_helper.js`,
+3. **The helpers live in Creative Common's jar, written once (decided, Q26).** `neoCraftHelper.js`, `tag_helper.js`,
    `compost.js` and the other shared `func/` helpers move to `development/creativeCommon/src/main/resources/kubejs_startup/`
    as the same JavaScript (no translation to Java; KubeJS runs them from the jar). The pack folder keeps no copy. The
-   loader adds patcherMod's pack at HEAD (before the pack folder), every other mod's pack after it. Consequences:
+   loader adds Creative Common's pack at HEAD (before the pack folder), every other mod's pack after it. Consequences:
    - NCH must read `global.item` / `global.fluid` lazily (at call time), since the dicts load after it; the dicts stay in the pack folder (decided, Q27).
-   - patcherMod's Java cannot call the helpers; only scripts can (patcherMod's own, CD's, the pack's).
-   - A helper edit needs a patcherMod rebuild and restart; a dev switch letting a pack-folder copy replace the jar
+   - Creative Common's Java cannot call the helpers; only scripts can (Creative Common's own, CD's, the pack's).
+   - A helper edit needs a Creative Common rebuild and restart; a dev switch letting a pack-folder copy replace the jar
      copy is optional.
-   - CD and patcherMod ship together, so the helpers carry no version for callers to check; the `mods.toml`
+   - CD and Creative Common ship together, so the helpers carry no version for callers to check; the `mods.toml`
      range is the only check (see 10.6; version gate removed 2026-10-27, pack_hygiene.md finding 1).
 4. A headless check of the loader (javac harness) and SQ-KS live.
 
@@ -526,12 +573,12 @@ ServerEvents.recipes(e => {
 
 The function names above are placeholders for the real NCH signatures. Rules: call helpers inside event callbacks (all
 startup scripts have run by then); use dict keys, not literal ids; a startup file that needs the helpers at load time
-relies on patcherMod's pack loading first. CD and patcherMod ship together; the `mods.toml` range is the only check
+relies on Creative Common's pack loading first. CD and Creative Common ship together; the `mods.toml` range is the only check
 (no version field on NCH, no class or version probes in scripts or Java).
 
 ## 11. Swappers: retained replacement lists (owner, 2026-10-25)
 
-Unlike patcherMod, Creative Delight runs **swappers** on removed or replaced items. No notes yet on when they run.
+Unlike Creative Common, Creative Delight runs **swappers** on removed or replaced items. No notes yet on when they run.
 
 **Built 2026-11-01 (registry half):** the lists and their world half live in Common, not CD: `swap/SwapLists` reads
 `data/<modid>/swaps/*.json` from every loaded jar and `swap/SwapRemapper` remaps them on Forge's `MissingMappingsEvent`
@@ -554,7 +601,7 @@ with no snapshot entry, and no later boot remaps them.
   and feeds the existing item-merge path (`global.itemMerges`, `server_scripts/other/item_merges.js`), so the pack's merge
   rows for CD members become list entries. The world half (inventories, containers, dropped items) needs events KubeJS
   covers only partly (player login and inventory yes, containers in unloaded chunks no); if it is needed it is Java in
-  patcherMod, reading the same lists. Who reads the JSON from scripts: a small reader in patcherMod exposed to scripts,
+  Creative Common, reading the same lists. Who reads the JSON from scripts: a small reader in Creative Common exposed to scripts,
   or the lists written as a CD startup script instead of JSON (decide with Q19).
 - **Not decided here:** triggers, timing, which containers, block/entity swaps (owner: no notes for now).
 - Tie-in: ids that currently appear as `removed_items.js` entries for a member also get a swap line, if a survivor exists.
@@ -571,19 +618,19 @@ Delight, ...) are **applied if those mods are loaded and skipped if not**, never
   `GatedMixinPlugin`, [pack_tooling.md](pack_tooling.md) 2.8), never a static reference on the main path.
 - Naming: a mod that is **shipped as a submod or backport** carries the " (Creative Delight)" display suffix; a compartment
   that only changes someone else's mod carries no name change and is simply inactive when that mod is absent.
-- Pack-wide effects (config-driven values from `NCH.cfg`) stay in patcherMod's config and are read through it.
+- Pack-wide effects (config-driven values from `NCH.cfg`) stay in Creative Common's config and are read through it.
 
 **Built 2026-10-25 (first Java compartment):** `creativedelight.mixins.json` with `compat/CDMixinPlugin`. A mixin in
 `com.SaintAlfonzo.creativedelight.mixin.<modid>.` applies only when `<modid>` is loaded (`LoadingModList`), and only at
 the version in `FOR_VERSION` when the compartment fixes one jar's bugs. First user: `mixin/fruitsdelight/` (Fruits Delight
 0.5.11 fixes, [fruits_delight.md](fruits_delight.md) 5). Compile-only jars for compartments go in CD's own `libs/`
-(git-ignored). A new compartment: a subpackage under `mixin/`, its entries in the config, a `FOR_VERSION` line if needed.
+(git-ignored). A new compartment: a subpackage under `mixin/`, its entries in the config, a `FOR_VERSION` line if needed. Packages carry no underscore (DR-C10, since 2026-11-23): a mod id with one gets a `PACKAGE_MOD_IDS` row (`immersiveweathering` -> `immersive_weathering`, likewise `createcentralkitchen`, `mysteriousmountainlib`, `thedirtystuff`, `upgradeaquatic`).
 Since 2026-10-27 the gate itself is the shared `GatedMixinPlugin` ([pack_tooling.md](pack_tooling.md) 2.8, also used by
 More Mooblooms, Incubation Additions and Creative Labels); `CDMixinPlugin` adds the Fruits Delight bytecode edits as a
-table (anchor mixin -> edit). Moved in from patcherMod the same day: the Fruits Delight leaf check
+table (anchor mixin -> edit). Moved in from Creative Common the same day: the Fruits Delight leaf check
 (`mixin/fruitsdelight/FruitsDelightLeafCheckMixin`, [perf.md](perf.md)) and the finished-meal tooltip mixins
 `mixin/farmersdelight/CookingPotMealTooltipMixin` and `mixin/farmersrespite/KettleMealTooltipMixin` (client; they still
-call patcherMod's `compat/MealSlotTooltip`, which the Create Central Kitchen guide mixins there share).
+call Creative Common's `compat/MealSlotTooltip`, which the Create Central Kitchen guide mixins there share).
 
 ## 13. The food dict (owner pattern: category, form, state)
 
@@ -678,7 +725,7 @@ Final lists (the open part of Q15, settled while building; change them in `food_
 
 Decisions for the owner (defaults taken; renaming is a find-and-replace while nothing reads `f`):
 
-- Juices are `fruit_juice_<name>` (owner 2026-11-01; were `drink_juice_<name>`), beside the jams (`fruit_jam_<name>`).
+- Juices are `fruit_juice_<name>` (owner, 2026-11-01; were `drink_juice_<name>`), beside the jams (`fruit_jam_<name>`).
   All 26 juice keys, carrot, dandelion and the grape wines included, are under `fruit` as the jams are.
 - `f` names items only. Tag values (`i.milk = '#forge:milk'`, `i.flour`) stay in `i` / `global.tags`.
 - Exotic mob ingredients from End's and Hostile Delight stay under their meat or fish family names (`meat_ghasttentacle`);
@@ -689,7 +736,7 @@ Decisions for the owner (defaults taken; renaming is a find-and-replace while no
 Members that ship as upstream Forge 1.19.2 jars: End's Delight 2.1 (MIT, 64 items), Ocean's Delight 1.0.2 (MIT), Oceanic
 Delight 1.0.1 (MIT, MCreator build). Ender's Delight (all rights reserved) is outside this question (section 15).
 
-| | Approach | What is in our tree | Edits to upstream behavior | Licence work | Risk |
+| | Approach | What is in our tree | Edits to upstream behavior | License work | Risk |
 |---|---|---|---|---|---|
 | 1 | **Decompile to source** | Java we own, Mojmap names | Free | Source is a derivative of MIT code: keep notice, our changes GPLv3 | Decompiler errors; MCreator output is generated, ugly code and a pile of `Procedure` classes; large diff; must recompile and re-test every item, block and loot table |
 | 2 | **Binary repack** (copy classes and resources unchanged into the bundle at build time from a sha1-pinned upstream jar) | Only the pin, build script and our overlay | Only by overlay (extra mixins, replaced resource files, new classes) | Keep upstream MIT notice per source; our overlay GPLv3 | Cannot fix an upstream bug in a class except by a mixin; refmaps and `mods.toml` need merging |
@@ -701,7 +748,7 @@ Per-jar notes:
   it. Repack plus overlay (tags and the Ender's overlap decisions are data, not class edits).
 - **Ocean's Delight:** repack; the only class-level need is none today. Tentacle tags are data.
 - **Oceanic Delight (MCreator):** `net.mcreator.oceanicdelight.*`. The fishing net lives in `FishingNetExtractingProcedure`;
-  the existing patcherMod mixin becomes a normal (non-`@Pseudo`) mixin in the Oceanic bundle, a good test of the overlay
+  the existing Creative Common mixin becomes a normal (non-`@Pseudo`) mixin in the Oceanic bundle, a good test of the overlay
   approach. Check which of its listed dependencies (AppleSkin, JEED, JEI, "delight") are mandatory before merging
   `mods.toml`.
 
@@ -756,7 +803,7 @@ decompiling (End's and Ocean's: none; Oceanic's fishing net is a mixin, an overl
    forge, minecraft, farmersdelight `[1.19-1.2.4,)` AFTER. No `updateJSONURL` in any of them.
 7. **Miner's donor is unaffected:** `UpstreamJars` resolves `FMLPaths.GAMEDIR/miners_upstream`, not its own jar's path.
 8. **Split packages are fatal** (module layer): two jars may not hold the same package. A decompiled replacement class must
-   go **into that member's own nested jar**, never into the CD outer jar or patcherMod. CD's own code keeps its own package.
+   go **into that member's own nested jar**, never into the CD outer jar or Creative Common. CD's own code keeps its own package.
 9. **ForgeGradle 6.0.54 has a `jarJar` task, not used here:** it nests a project's `jar` artifact, which this build reobfs
    in place in `reobfJar` (a finalizer, so a consumer may pick up the Mojmap jar), and the repacks are not Maven artifacts.
    A small own bundle task is simpler and deterministic.
@@ -781,13 +828,13 @@ step 3) is not needed. A port project stays a separate Gradle project (no `git m
 
 | # | Piece | Where | Content |
 |---|---|---|---|
-| B1 | `ce.forge-repack` convention plugin | `build-logic` | For a native member. Reads `upstream_jar`, `upstream_sha1`, `upstream_version` from the member's `gradle.properties` and refuses a jar with another sha1. Upstream jar on `compileOnly` (as patcherMod's `libs/`) for overlay code. `repackJar`: upstream entries minus `META-INF/mods.toml`, `MANIFEST.MF` and the classes listed in `replaced` (with their `$` inner classes), plus the reobfed overlay jar, a `mods.toml` from the project's template (display name suffix, our version, dependencies cleaned), a manifest (`Implementation-Version`, `MixinConfigs` from the overlay) and the NOTICE. **Fails on any path collision not listed in `replaced`** |
+| B1 | `ce.forge-repack` convention plugin | `build-logic` | For a native member. Reads `upstream_jar`, `upstream_sha1`, `upstream_version` from the member's `gradle.properties` and refuses a jar with another sha1. Upstream jar on `compileOnly` (as Creative Common's `libs/`) for overlay code. `repackJar`: upstream entries minus `META-INF/mods.toml`, `MANIFEST.MF` and the classes listed in `replaced` (with their `$` inner classes), plus the reobfed overlay jar, a `mods.toml` from the project's template (display name suffix, our version, dependencies cleaned), a manifest (`Implementation-Version`, `MixinConfigs` from the overlay) and the NOTICE. **Fails on any path collision not listed in `replaced`** |
 | B2 | Repack projects | `development/creativeDelight/members/{ends,oceans,oceanic}`, in root `settings.gradle` | `gradle.properties` (version rule 14.1.4), `mods.toml` template, `NOTICE-upstream-MIT.txt`, `src/` for overlay only. Upstream jars in `development/creativeDelight/upstream/` (git-ignored, sha1-pinned; build-time only, so no deploy category, unlike donors) |
 | B3 | Decompile per class | guard in B1 now; `tools/decompile_class.py` later | The guard: `replaced` lists each class with the sha1 of the upstream bytes it replaces, so an upstream bump fails the build. The tool (decompile the deobfed upstream with the decompiler FG already caches, write Mojmap source into the member's `src/`, add the `replaced` row) waits until a class needs it; none does today |
 | B4 | `ce.forge-bundle` plugin | `build-logic` | `bundle_members` (project paths). `bundleJar`: the reobfed own jar plus each member's shipped jar into `META-INF/jarjar/`, `metadata.json` generated from each member's `mod_group_id`, `jar_name`, `mod_version`. Depends on the members' `reobfJar` / `repackJar`. Reproducible like every jar |
 | B5 | `ce.forge-mod` changes | `build-logic` | A "shipped jar" indirection (default `jar`, `bundleJar` for CD) used by `archiveJar` and `installToMods`; `bundled_in=creativeDelight` makes a member's `installToMods` refuse and name CD's task. CD's `replaces_jars` is the union: the four `backported*-*.jar`, `ends_delight-*`, `oceansdelight-*`, `oceanic_delight-*`, `miners_delight-*` |
 | B6 | `development/creativeDelight` | new project | `ce.forge-mod-refmap` + `ce.forge-bundle`; `@Mod` class, the script trees (10.4), swaps, QoL code. Member ports: `mod_name` gets " (Creative Delight)" instead of " (Backport)", version bump |
-| B7 | Oceanic overlay | `members/oceanic/src` | `OceanicDelightFishingNetMixin` moves from patcherMod as a normal mixin (no `@Pseudo`; target on the compile classpath), own config `oceanic_delight.ce.mixins.json`; patcherMod's copy and its mixin-json entry removed in the same release. `loot/BiomeTagCondition` stays in patcherMod (CD depends on it) |
+| B7 | Oceanic overlay | `members/oceanic/src` | `OceanicDelightFishingNetMixin` moves from Creative Common as a normal mixin (no `@Pseudo`; target on the compile classpath), own config `oceanic_delight.ce.mixins.json`; Creative Common's copy and its mixin-json entry removed in the same release. `loot/BiomeTagCondition` stays in Creative Common (CD depends on it) |
 | B8 | `tools/build_deploy.py` | | `IN_TREE_MODS`: the member rows become one `('creativeDelight', 'creativedelight', True)` (note: `backportedMiners` is missing from the list today). Mod id reading looks into `metadata.json` too, so the duplicate-id check catches a stale upstream jar beside CD (the trap in 14.1.4) and the release diff shows member versions, not seven removed mods. Freshness check also covers the members' `src/` |
 | B9 | `mod_sides.md` | | One `creativedelight` row (both) naming the members; the seven member rows removed; nested ids take the outer jar's side |
 | B10 | Checks | `creativeDelight/tools/` + scratch queue | Offline: every `metadata.json` path exists, each nested jar's `mods.toml` has the expected id and version, each repack version newer than its upstream. Live: SQ-CDJ ([testing/scratch_queue.md](testing/scratch_queue.md)) |
@@ -810,7 +857,7 @@ the Creative Delight jar itself follows the pack's own scheme: starts at 1.0.0, 
 - **Donor jars** (Vinery 1.3.10/1.5.5 sources, Ender's Delight, Miner's upstream): copied by hand into the donor folder today;
   later downloaded from their source by the build/launch step. The existing `UpstreamJars` sha1 pin and `UPSTREAM_DONORS` in
   `tools/build_deploy.py` stay the mechanism; a download step would verify the same sha1 and refuse otherwise.
-- **Ender's Delight:** any needed code is **rebuilt licence-compliant** (fresh implementation, no upstream code), as a later
+- **Ender's Delight:** any needed code is **rebuilt license-compliant** (fresh implementation, no upstream code), as a later
   submod. It is **left until later**; the earlier "leave it a separate jar for the first release" stands in the meantime.
   Found 2026-10-25 (devmods evaluation, [ends_delight.md](ends_delight.md) 3.2): the 1.20.1 build `endersdelight-1.1.4`
   declares MIT (author Axedgaming only), while the installed 1.2.2 is ARR. If upstream confirms the grant covers the shared
@@ -833,19 +880,19 @@ Answered:
 - Q7 display name: every shipped submod or backport gets the suffix; compartmentalized changes to other mods do not
   and load only when that mod is loaded (decided).
 - Q8 dict pattern category / form / state with the owner's category list (decided; section 13).
-- Q23 CD depends on patcherMod and thus on KubeJS (decided 2026-10-25; section 10.1). Not a standalone jar.
+- Q23 CD depends on Creative Common and thus on KubeJS (decided 2026-10-25; section 10.1). Not a standalone jar.
 - Q11 QoL-1 to QoL-6 all in CD; the baked-data approach is replaced by section 10 (decided).
-- K1/K2 (can a mod jar host KubeJS scripts): server and client yes, natively; startup no, patcherMod loader needed (read
+- K1/K2 (can a mod jar host KubeJS scripts): server and client yes, natively; startup no, Creative Common loader needed (read
   from KubeJS bytecode 2026-10-25, section 10.2; live check SQ-KS).
 - Q20 (third round): no Java rules engine; CD ships KubeJS scripts calling the pack helpers (section 10.3).
-- Q26 The shared KubeJS helpers live in patcherMod's jar as JavaScript, written once, loaded first (decided 2026-10-25,
+- Q26 The shared KubeJS helpers live in Creative Common's jar as JavaScript, written once, loaded first (decided 2026-10-25,
   section 10.5 item 3; 10.6 shows how another mod calls them).
 - Q12 Creative Equipment: placeholder only.
 - Q6 Native jars: hybrid, repack by default, decompile per class only when needed (owner, 2026-10-25; section 14).
 
 Answered (third pass, 2026-10-25):
 - Q9 one pack-wide `f`; CD reads a member view of it.
-- Q13 moreMooblooms takes a hard patcherMod dependency for the spawning systems (`SpawnTuning`, `CEConfig`).
+- Q13 moreMooblooms takes a hard Creative Common dependency for the spawning systems (`SpawnTuning`, `CEConfig`).
 - Q14 CD does not load without KubeJS (already settled by Q23).
 - Q15 extra food categories accepted as the starting list; building the food dict is a TODO row (`creativedelight/framework #4`).
 - Q16 nested, already answered by 14.1 to 14.3 and Q6. Spikes SQ-CDJ-01 to 03 stay queued.
@@ -854,7 +901,7 @@ Answered (third pass, 2026-10-25):
 - Q19 swappers still later. When built, every trigger is a config boolean: on world load, on player data load, on container
   open, on command, and once when the swap list was updated.
 - Q21 yes, CD gets its own config; defined in 8.1.
-- Q22 hard cut at the CD release; no deprecation step and no duplicate patcherMod copy.
+- Q22 hard cut at the CD release; no deprecation step and no duplicate Creative Common copy.
 - Q24 recipe id namespace is CD's own (`creativedelight:`), not each member's.
 - Q25 CD scripts ship only in the jar.
 - Q27 dicts stay in the pack folder; NCH reads them lazily.
@@ -873,14 +920,14 @@ Open:
   and Oceanic added (section 2); scope widened to Delight mods touched by KubeJS, with a move-or-stay split (section 3).
 - 2026-10-25: owner direction, round 1: QoL marking, food-only rule, baked suite and masked food dict. (Superseded in part.)
 - 2026-10-25: owner direction, round 2 (this revision): swappers with retained replacement lists, optional integrations,
-  patcherMod as a dependency (bake replaced by a rules engine, section 10), QoL-1 to QoL-6 accepted, mooshrooms to
+  Creative Common as a dependency (bake replaced by a rules engine, section 10), QoL-1 to QoL-6 accepted, mooshrooms to
   moreMooblooms, fishing net with CD, GPLv3, donors, Q6 detail, dict grammar and categories, open-question scan.
   Plan only, nothing built.
-- 2026-10-25: owner decision: Creative Delight depends on patcherMod and thus on KubeJS (section 10.1, Q23); option table
+- 2026-10-25: owner decision: Creative Delight depends on Creative Common and thus on KubeJS (section 10.1, Q23); option table
   and Q14 adjusted to match.
 - 2026-10-25: third round (owner: call the pack helpers from CD): KubeJS script loading checked in the 1902.6.2 bytecode;
   CD ships server and client scripts in the jar that call `global.NCH` / `global.tags` / `global.LOOT`; Java rules
-  engine dropped; patcherMod adds a startup-script loader; sections 3.1, 6, 8, 10 to 13 and 17 rewritten; SQ-KS queued.
+  engine dropped; Creative Common adds a startup-script loader; sections 3.1, 6, 8, 10 to 13 and 17 rewritten; SQ-KS queued.
   Plan only, nothing built.
 - 2026-10-25: Q6 decided (hybrid). Nested shape investigated from the Forge 43.3.9 loader, Mixin 0.8.5 and this pack's
   log (14.1): nested mods, mixins, refmaps and ATs load; repack version rule added (Ocean's trap); build list B1 to B10
@@ -894,19 +941,223 @@ Open:
   food mods"): grammar file, mask check, `food_dict.js` with 1542 keys, audit of the food mods' non-edible ingredients,
   `tools/food_dict.py` lint/coverage/index, CDT-08 and CDT-10 passed offline. Section 13.4, 13.5.
 
+Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
+
+- 2026-10-13: Not canned (removed 2026-10-13): mint, acorn, grapes, mite crust, raw ham/chevon/hoglin/kangaroo/moose/bison/bunfungus (kubejs/data/creativedelight/kubejs/creativedelight/canning.js)
+- 2026-10-20: Comfortable Campfires port (feature_writeup/feature_porting.md 2.1, jar retired 2026-10-20): players near a lit campfire get Farmer's Delight's Comfort (Regeneration when the effect is missing or {@code useComfort} is off) for {@code durationSeconds}, refreshed while under 3 s left (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/campfire/CampfireComfort.java)
+- 2026-10-20: Goal: (Fish Meal- 4, 2) sized meals, 4 Meals/Can, salt or bone broth (since 2026-10-20; was the Meat Meal 5, 3) (kubejs/data/creativedelight/kubejs/creativedelight/canning.js)
+- 2026-10-21: Duck shades and goose shades are the owner's picks of 2026-10-21 (nests.md 4) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/art/ArtRecipes.java)
+- 2026-10-22: Sources (read 2026-10-22): <ul> (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/jei/CampfireRows.java)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/creativedelight/recipes.js)
+- 2026-10-25: Quark items in the pack's food and cooking item tags (moved from the pack's server_scripts/tags/cookingtags.js 2026-10-25, rows unchanged; split by the mod owning each entry) (kubejs/data/creativedelight/kubejs/quark/tags.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/quark/recipes.js)
+- 2026-10-25: Moved from the pack's startup_scripts/cooking/food_values.js 2026-10-25, rows unchanged (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/food_value_copies.js)
+- 2026-10-25: Moved from the pack's server_scripts/tags/jartags.js 2026-10-25, rows unchanged: one table, kept whole here (kubejs/data/creativedelight/kubejs/creativedelight/jar_tags.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/cultivated_meat.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/creativedelight/cultivated_meat.js)
+- 2026-10-25: Moved from the pack's startup_scripts/compost/compost_rules.js 2026-10-25, rules unchanged (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/compost_rules.js)
+- 2026-10-25: Moved from the pack's startup_scripts/cooking/food_values.js 2026-10-25, rows unchanged (development/creativeDelight/src/main/resources/kubejs_startup/delightful/delightful_foods.js)
+- 2026-10-25: Vanilla items in the pack's food and cooking item tags (moved from the pack's server_scripts/tags/cookingtags.js 2026-10-25, rows unchanged) (kubejs/data/creativedelight/kubejs/minecraft/tags.js)
+- 2026-10-25: Moved from the pack's server_scripts/cooking/baking.js 2026-10-25, rows unchanged; recipe ids are creativedelight:<type>/<suffix> (global.CD.recipes) (kubejs/data/creativedelight/kubejs/creativedelight/baking.js)
+- 2026-10-25: Neapolitan items in the pack's food and cooking item tags (moved from the pack's server_scripts/tags/cookingtags.js 2026-10-25, rows unchanged; split by the mod owning each entry) (kubejs/data/creativedelight/kubejs/neapolitan/tags.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/endersdelight/recipes.js)
+- 2026-10-25: Placeable food tooltip lines: Creative Delight QoL-2 (creative_delight.md 8; moved from client_scripts/ 2026-10-25), switch [qol] placeableTooltips (off: no lines and the mods' own lines stay) (kubejs/assets/creativedelight/kubejs/_qol/placeable_tooltip.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/buzzier_bees/recipes.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/architects_palette/recipes.js)
+- 2026-10-25: Moved from the pack's server_scripts/tags/cookingtags.js 2026-10-25, rows unchanged; shared tags are split by the mod owning each entry (the other entries are in that mod's tags.js beside this folder). flour / dough cleanup (the PneumaticCraft flour: pneumaticcraft/tags.js) (kubejs/data/creativedelight/kubejs/farmersdelight/tags.js)
+- 2026-10-25: Pack-native food and cooking item tags: powdered sugar, cornmeal, bakeware (moved from the pack's server_scripts/tags/cookingtags.js 2026-10-25, rows unchanged) (kubejs/data/creativedelight/kubejs/creativedelight/tags.js)
+- 2026-10-25: Village farms grow more crops (owner, 2026-10-25, feature_writeup/crops.md 2.11, creative_delight.md 25) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/VillageFarmCrops.java)
+- 2026-10-25: Create items in the pack's food and cooking item tags (moved from the pack's server_scripts/tags/cookingtags.js 2026-10-25, rows unchanged) (kubejs/data/creativedelight/kubejs/create/tags.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/farmersrespite/recipes.js)
+- 2026-10-25: Moved from the pack's startup_scripts/items/cans.js 2026-10-25, rows unchanged (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cans.js)
+- 2026-10-25: Creative Delight QoL-6 (creative_delight.md 8; moved from client_scripts/jei_info.js 2026-10-25), switch [qol] jeiInfoPages (kubejs/assets/creativedelight/kubejs/fungidelight/jei_info.js)
+- 2026-10-25: Void Pepper is the first spice (briefs/food_seasoning.md); saffron is not (owner, 2026-10-25) (kubejs/data/creativedelight/kubejs/endersdelight/additions.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/immersiveengineering/recipes.js)
+- 2026-10-25: Moved 2026-10-25 from the pack's startup_scripts/compost/compost_values.js, same rows and chances (19 items); the engine is Creative Common's (global.compost, func/compost.js), tiers and rules are creativedelight/compost_rules.js here (development/creativeDelight/src/main/resources/kubejs_startup/fungidelight/compost.js)
+- 2026-10-25: Reference: feature_writeup/food.md Moved from the pack's server_scripts/tags/cantags.js 2026-10-25, rows unchanged; the JSON stays in the pack folder (kubejs/data/creativedelight/kubejs/creativedelight/can_tags.js)
+- 2026-10-25: Supreme Pizza (owner, 2026-10-25, rustic_delight.md 5.5; slots owner 2026-11-01, creativedelight/members #20, merges/dishes #8) (kubejs/data/creativedelight/kubejs/brewinandchewin/recipes.js)
+- 2026-10-25: Alex's Mobs items in the pack's food and cooking item tags (moved from the pack's server_scripts/tags/cookingtags.js 2026-10-25, rows unchanged; split by the mod owning each entry) (kubejs/data/creativedelight/kubejs/alexsmobs/tags.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/neapolitan/recipes.js)
+- 2026-10-25: The rows below moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/farmersdelight/recipes.js)
+- 2026-10-25: Creative Delight QoL-1 compartment (moved from Creative Common 2026-10-25): applies only with this mod loaded (compat.CDMixinPlugin); new leftovers are stored only while {@code [qol] remainderBuffer} is on (qol.RemainderBufferQol) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite/KettleRemainderMixin.java)
+- 2026-10-25: Moved from the pack's startup_scripts/cooking/bakeware.js 2026-10-25, rows unchanged (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/bakeware.js)
+- 2026-10-25: PneumaticCraft items in the pack's food and cooking item tags (moved from the pack's server_scripts/tags/cookingtags.js 2026-10-25, rows unchanged; split by the mod owning each entry) (kubejs/data/creativedelight/kubejs/pneumaticcraft/tags.js)
+- 2026-10-25: Moved from the pack's server_scripts/cooking/canning.js 2026-10-25, rows unchanged; recipe ids are creativedelight:<type>/<suffix> (global.CD.recipes). canSection() serves every mod's cans, so the file stays whole (kubejs/data/creativedelight/kubejs/creativedelight/canning.js)
+- 2026-10-25: Moved from the pack's startup_scripts/cooking/seasonings.js 2026-10-25, rows unchanged (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/seasonings.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/powdered_sugar.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/creativedelight/powdered_sugar.js)
+- 2026-10-25: <p>Creative Delight QoL-6 (moved from Creative Common's {@code crops/} 2026-10-25): registered through CD's {@code waila_plugins.json}, so it loads only with WTHIT; switch {@code [qol] wthitCropLine} (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/wthit/WthitCropGrowth.java)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/mortar.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/creativedelight/mortar.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/seasoning.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/creativedelight/seasoning.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/minecraft/recipes.js)
+- 2026-10-25: Moved from the pack's startup_scripts/cooking/fluids.js 2026-10-25, rows unchanged (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/fluids.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/milk_jar.js 2026-10-25, handler unchanged (kubejs/data/creativedelight/kubejs/cookingforblockheads/milk_jar.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/quarkdelight/recipes.js)
+- 2026-10-25: Moved from the pack's startup_scripts/cooking/baking_ingredients.js 2026-10-25, rows unchanged (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/baking_ingredients.js)
+- 2026-10-25: Reference: feature_writeup/food.md Moved from the pack's server_scripts/tags/foodtypetags.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/creativedelight/food_type_tags.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/golden.js 2026-10-25; on the family calls since 2026-11-01 (framework #12), which folded in create/golden.js and immersiveengineering/golden.js (kubejs/data/creativedelight/kubejs/minecraft/golden.js)
+- 2026-10-25: Alex's Delight items in the pack's food and cooking item tags (moved from the pack's server_scripts/tags/cookingtags.js 2026-10-25, rows unchanged; split by the mod owning each entry) (kubejs/data/creativedelight/kubejs/alexsdelight/tags.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/create/recipes.js)
+- 2026-10-25: Moved from the pack's startup_scripts/cooking/cornmeal.js 2026-10-25, rows unchanged (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cornmeal.js)
+- 2026-10-25: Upgrade Aquatic items in the pack's food and cooking item tags (moved from the pack's server_scripts/tags/cookingtags.js 2026-10-25, rows unchanged; split by the mod owning each entry) (kubejs/data/creativedelight/kubejs/upgrade_aquatic/tags.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/supplementaries/recipes.js)
+- 2026-10-25: Moved 2026-10-25 from the pack's startup_scripts/compost/compost_values.js, same rows and chances (48 items); the engine is Creative Common's (global.compost, func/compost.js), tiers and rules are creativedelight/compost_rules.js here (development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight/compost.js)
+- 2026-10-25: Creative Delight QoL-1 compartment (moved from Creative Common 2026-10-25): applies only with this mod loaded (compat.CDMixinPlugin); new leftovers are stored only while {@code [qol] remainderBuffer} is on (qol.RemainderBufferQol) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersdelight/CookingPotRemainderMixin.java)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/salt.js 2026-10-25 (kubejs/data/creativedelight/kubejs/creativedelight/salt.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/alexsdelight/recipes.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/pneumaticcraft/recipes.js)
+- 2026-10-25: Moved from the pack's startup_scripts/cooking/food_values.js 2026-10-25, rows unchanged (development/creativeDelight/src/main/resources/kubejs_startup/minecraft/food_values.js)
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/chocolate.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/create_confectionery/chocolate.js)
+- 2026-10-27: Mortar and pestle: the food grinding tool (NCH.mortar / foodGrinding, TODO cooking/kitchen #10; moved from the pack's startup_scripts/items/misc_items.js 2026-10-27, id unchanged) (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/bakeware.js)
+- 2026-10-27: Delightful client rows, moved from the pack's client_scripts/ 2026-10-27, rows unchanged (kubejs/assets/creativedelight/kubejs/delightful/client.js)
+- 2026-10-27: Fish Tempura and Raw Fish Tempura are out (owner 2026-10-27 / 2026-11-02, TODO merges/dishes #11): hidden in JEI, tags stripped; fried fish stays (Fish and Chips) (development/creativeDelight/src/main/resources/kubejs_startup/pneumaticcraft/pneumatic_items.js)
+- 2026-10-27: Domestication Innovation food tooltips, moved from the pack's client_scripts/tooltips.js 2026-10-27, rows unchanged (kubejs/assets/creativedelight/kubejs/domesticationinnovation/client.js)
+- 2026-10-27: Moved from the pack's client_scripts/seasoning_lang.js 2026-10-27, rows unchanged (kubejs/assets/creativedelight/kubejs/creativedelight/seasoning_lang.js)
+- 2026-10-27: the rest of the cookie family (food_families.md `cookie`, baking audit 2026-10-27) (kubejs/data/creativedelight/kubejs/creativedelight/jar_tags.js)
+- 2026-10-27: Cultivated meat tags, moved from the pack 2026-10-27, rows unchanged: the culture base (what a sample is grown on, server_scripts/tags/engineeringtags.js) and the 7 culture storage blocks (server_scripts/tags/storageblocktags.js, soft storage: hand-breakable, the hoe is the fast tool, like prepared_flesh_block) (kubejs/data/creativedelight/kubejs/creativedelight/cultivated_meat_tags.js)
+- 2026-10-27: Moved from the pack's startup_scripts/items/cultures.js 2026-10-27, ids unchanged (they come from the item dict) (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cultures.js)
+- 2026-10-27: In patcherMod until 2026-10-27 (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/fruitsdelight/FruitsDelightLeafCheckMixin.java)
+- 2026-10-27: Rustic Delight block and item names, moved from the pack's client_scripts/namechanges.js 2026-10-27, rows unchanged (kubejs/assets/creativedelight/kubejs/rusticdelight/client.js)
+- 2026-10-27: Canned Goods names, moved from the pack's client_scripts/namechanges.js 2026-10-27, rows unchanged (kubejs/assets/creativedelight/kubejs/canned_goods/client.js)
+- 2026-10-27: Moved from the pack's server_scripts/other/item_merges.js 2026-10-27, rows unchanged (kubejs/data/creativedelight/kubejs/neapolitan/item_merges.js)
+- 2026-10-27: Callers: Creative Common's {@code CckCookingGuideMealTooltipMixin} / {@code CckBrewingGuideMealTooltipMixin}, and Creative Delight's {@code farmersdelight.CookingPotMealTooltipMixin} / {@code farmersrespite.KettleMealTooltipMixin} (moved there 2026-10-27, CD hard-depends on Creative Common) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/MealSlotTooltip.java)
+- 2026-10-27: Baking audit 2026-10-27 (food_families.md `cookie`): each was a grid or furnace recipe -> 8 (the butter cookie 3) (kubejs/data/creativedelight/kubejs/creativedelight/baking.js)
+- 2026-10-27: Vanilla food tooltips, moved from the pack's client_scripts/tooltips.js 2026-10-27, rows unchanged (kubejs/assets/creativedelight/kubejs/minecraft/client.js)
+- 2026-10-27: Cooking for Blockheads kitchen tooltips, moved from the pack's client_scripts/tooltips.js 2026-10-27, rows unchanged (kubejs/assets/creativedelight/kubejs/cookingforblockheads/client.js)
+- 2026-10-27: Moved from the pack's server_scripts/other/item_merges.js 2026-10-27, rows unchanged (kubejs/data/creativedelight/kubejs/alexsmobs/item_merges.js)
+- 2026-10-27: Moved from the pack's client_scripts/tooltips.js 2026-10-27, rows unchanged (kubejs/assets/creativedelight/kubejs/oceanic_delight/client.js)
+- 2026-10-27: Supplementaries food tooltips, moved from the pack's client_scripts/tooltips.js 2026-10-27, rows unchanged (kubejs/assets/creativedelight/kubejs/supplementaries/client.js)
+- 2026-10-27: PneumaticCraft food client rows, moved from the pack's client_scripts/ 2026-10-27, rows unchanged (kubejs/assets/creativedelight/kubejs/pneumaticcraft/client.js)
+- 2026-10-27: Farmer's Delight client rows, moved from the pack's client_scripts/ 2026-10-27, rows unchanged (kubejs/assets/creativedelight/kubejs/farmersdelight/client.js)
+- 2026-10-27: Moved from the pack's server_scripts/tags/placeabletags.js 2026-10-27, rows unchanged; the tags are not switched by [qol] placeableTooltips (Brewin' and Chewin's coaster reads one of them): (kubejs/data/creativedelight/kubejs/creativedelight/placeable_tags.js)
+- 2026-10-27: FRUITS DELIGHT LEAF CHECK (perf.md; moved from Creative Common 2026-10-27): (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java)
+- 2026-10-27: Neapolitan client rows, moved from the pack's client_scripts/ 2026-10-27, rows unchanged (kubejs/assets/creativedelight/kubejs/neapolitan/client.js)
+- 2026-10-29: Muffins bake in the oven only: the mod's Cooking Pot recipe goes and none replaces it (baking/baked-goods, owner 2026-10-29) (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_food.js)
+- 2026-10-29: Batter takes wheat flour, cornmeal or rice in each grain slot (TODO dishes/ingredients #24, 2026-10-29; was wheat flour, before that wheat) (kubejs/data/creativedelight/kubejs/creativedelight/baked_goods.js)
+- 2026-10-29: ============================================================ Powdered sugar (TODO dishes/ingredients #16, feature_writeup/food.md 3.13) ============================================================ Item: ground sugar (TODO dishes/ingredients #23, 2026-10-29) (kubejs/data/creativedelight/kubejs/creativedelight/powdered_sugar.js)
+- 2026-10-29: ######################### Muffins (muffin tin, paper) ######################### The family call bakes 4 in the oven (flour, one paper each) and removes the mods' Cooking Pot recipes: muffins are not made in the pot (owner, 2026-10-29) (kubejs/data/creativedelight/kubejs/creativedelight/baking.js)
+- 2026-10-30: Dish renames (scratchpad 2026-10-30) (kubejs/assets/creativedelight/kubejs/creativedelight/names.js)
+- 2026-10-31: Moved from the pack's server_scripts/tags/cookingtags.js 2026-10-31, rows unchanged (kubejs/data/creativedelight/kubejs/brewinandchewin/tags.js)
+- 2026-10-31: Moved from the pack's server_scripts/cooking/cooking.js 2026-10-31, rows unchanged (kubejs/data/creativedelight/kubejs/brewinandchewin/recipes.js)
+- 2026-10-31: Storage in Cooking for Blockheads' kitchen corner (TODO cooking/kitchen #15; moved from Creative Common 2026-10-31) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads/kitchen/CornerStorage.java)
+- 2026-10-31: Kept from patcherMod, where this lived until 2026-10-31, so corners already filled keep their contents (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads/kitchen/CornerStorage.java)
+- 2026-10-31: Farmer's Respite's Caffeinated is a compound with Phantom Bane as a part ({@code potions/effects #10}, decided 2026-10-31): adding Caffeinated adds a hidden Better Beacons Phantom Bane for the same time, so the phantom spawner skips the player (Common's {@code effect.PhantomBaneRules} and {@code PhantomSpawnerBaneSkipMixin}) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/farmersrespite/CaffeinatedPhantomBane.java)
+- 2026-10-31: The tool breaks brightness ties in Python set order; this rule matches the owner's 2026-10-31 rack art for 20 of its 21 woods (the 21st differs only between equally bright colors) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/art/Recolour.java)
+- 2026-10-31: The kitchen code lived in patcherMod until 2026-10-31; its saved data and tag ids keep their creativeengineering names (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads/CfbCompartment.java)
+- 2026-10-31: Counter toppers (moved from the pack's blocktags.js 2026-10-31, rows unchanged) (kubejs/data/creativedelight/kubejs/cookingforblockheads/kitchen.js)
+- 2026-10-31: Its quads are added to the fridge's baked model for every {@code model_type=large_upper} state; CfB's own models are not touched (until 2026-10-31 this was a copy of CfB's fridge_large_upper model in kubejs/assets, which an All Rights Reserved file may not be) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads/client/FridgeTopFill.java)
+- 2026-10-31: {@code [cookingforblockheads]}: the counter-top offsets of {@code compat.cookingforblockheads.kitchen.CounterToppers} (were blockheads_additions-common.toml {@code [kitchen]}, and before 2026-10-31 creativeengineering-common.toml; same keys and defaults, TODO cooking/kitchen #8, #20) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java)
+- 2026-10-31: Brewin' and Chewin' item tags for its dishes (owner, 2026-10-31: Brewin' dishes stay in Creative Delight, see recipes.js here) (kubejs/data/creativedelight/kubejs/brewinandchewin/tags.js)
+- 2026-10-31: Brewin' and Chewin' dishes (owner, 2026-10-31: the dishes stay in Creative Delight, added only while Brewin' is loaded; Brewin' itself is a Creative Brewing member, feature_writeup/creative_brewing.md 4.4 Q1) (kubejs/data/creativedelight/kubejs/brewinandchewin/recipes.js)
+- 2026-11-01: Cans: the generated food cans (tools/gen_can_types.py -> the CD jar's kubejs_startup/<mod>/can_types.js member scripts, put into global.CD at startup; framework #7 2026-11-01), the empty can recipes and the Canned Goods removals (kubejs/data/creativedelight/kubejs/creativedelight/canning.js)
+- 2026-11-01: The kitchen and food Java moved from patcherMod at the CD carve (2026-11-01, creative_delight.md 34): the mods it touches (Quark, Spice of Life, Corn Delight, Canned Goods, The Salt, Immersive Weathering, AppleSkin, Curios, KubeJS, The Dirty Stuff, ...) from Creative Common's git-ignored libs/, and the Display Delight port for the placed dishes (development/creativeDelight/build.gradle)
+- 2026-11-01: Moved from the pack's server_scripts/tags/loottags.js 2026-11-01 (creative_split.md 7.6, wave 4), rows unchanged (kubejs/data/creativedelight/kubejs/oceanic_delight/fishing_net_tags.js)
+- 2026-11-01: Every can is generated by tools/gen_can_types.py (record generation_scripts/food/can_types.json) into one <mod>/can_types.js startup member script per source food's mod in this jar (`// requires: <mod>`, framework #7 2026-11-01; this file read the JSON by instance path before) and registered below: one meal = a fixed meal (raw veggie Baked Potato 5/6, raw fruit Fruit Meal 5/3, raw meat Meat Meal 5/3, raw fish Fish Meal 4/2) or the food it holds x the section multiplier, effects copied with scaled durations (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cans.js)
+- 2026-11-01: Moved from the pack's server_scripts/engineering/sample_syringe.js 2026-11-01 (creative_split.md 7.6, wave 4), unchanged (kubejs/data/creativedelight/kubejs/creativedelight/sample_syringe.js)
+- 2026-11-01: Every dough, as Farmer's Delight's wheat dough and raw pasta (owner, 2026-11-01): Create, oat, cucumber, sweet potato, sourdough, cookie and ginger doughs (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/compost_rules.js)
+- 2026-11-01: Moved from the pack's server_scripts/tags/blocktags.js and equipmenttags.js 2026-11-01 (wave 4), rows unchanged (kubejs/data/creativedelight/kubejs/creativedelight/crop_tags.js)
+- 2026-11-01: Bowl, basket and soil lines (moved from the pack's client_scripts/tooltips.js 2026-11-01, rows unchanged; the helpers and palette come through global.tooltips), then the farmer villager line: Creative Delight's Farmer's Delight repack, config/farmersdelight-ce-common.toml [villagers] farmlandBlocks (feature_writeup/farmers_delight.md 3), after the soil lines as before (kubejs/assets/creativedelight/kubejs/farmersdelight/client.js)
+- 2026-11-01: Mod id was creative_delight up to 2026-11-01 (creative_split.md 7.6): keep the player's values; ids remap through data/creativedelight/swaps/creative_split.json (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java)
+- 2026-11-01: owner 2026-11-01 (creativedelight/members #15): "Pancake", the tooltip says stackable (supplementaries/client.js); was Stackable Pancake (merges/baking #1) (kubejs/assets/creativedelight/kubejs/creativedelight/names.js)
+- 2026-11-01: Coffee 1:30, milk 1:00, honey / chocolate 0:45, dark II 0:45; syrup / pumpkin / cherry blossom 0:45 like the other bean + milk + flavor coffees (owner, 2026-11-01, TODO creativedelight/members #11; the durations are set in the CD Rustic member's RDFoods) (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/effect_swaps.js)
+- 2026-11-01: Moved from the pack's startup_scripts/func/sample_syringe.js 2026-11-01 (creative_split.md 7.6, wave 4), unchanged; CD rebuild + restart (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/sample_syringe.js)
+- 2026-11-01: PneumaticCraft's Chips (Fries) are removed (owner, 2026-11-01, CD startup pneumaticcraft/pneumatic_items.js), so the Fries + fish grid route went with them (kubejs/data/creativedelight/kubejs/pneumaticcraft/recipes.js)
+- 2026-11-01: Mortar and pestle (Old Guns) grinding for other mods' food recipes (TODO cooking/kitchen #10): one shapeless craft per catalog entry, written by tools/gen_mortar_catalog.py from the /dumpfood recipe export (Create milling and crushing whose main output is a food ingredient) into one <mod>/mortar_catalog.js member script per source recipe's mod (`// requires: <mod>`, framework #7 2026-11-01; was the JSON read by instance path) (kubejs/data/creativedelight/kubejs/creativedelight/mortar.js)
+- 2026-11-01: Moved from the pack's server_scripts/tags/fluidtags.js 2026-11-01 (creative_split.md 7.6, wave 4), rows unchanged (kubejs/data/creativedelight/kubejs/creativedelight/fluid_tags.js)
+- 2026-11-01: Moved from the pack's client_scripts/namechanges.js 2026-11-01 (creative_split.md 7.6, wave 4), rows unchanged; no pack or CD script names these keys, so running after the pack's lang pass gives the same names (kubejs/assets/creativedelight/kubejs/creativedelight/names.js)
+- 2026-11-01: The game reads the <mod>/food_types.js member scripts the tool writes from the JSON, one per item namespace (`// requires: <mod>`, framework #7 2026-11-01; this file read the JSON by instance path before) (kubejs/data/creativedelight/kubejs/creativedelight/food_type_tags.js)
+- 2026-11-01: The lists (tag -> item_dict keys) are generated by python3 tools/placeable_catalog.py from /dumpplaceable into one <mod>/placeable.js member script per item namespace (`// requires: <mod>`, framework #7 2026-11-01; was kubejs/generation_scripts/food/placeable.json read by instance path, which stays the tool's record) (kubejs/data/creativedelight/kubejs/creativedelight/placeable_tags.js)
+- 2026-11-01: Drink rules: juice, tea, latte and coffee (feature_writeup/creative_delight_drinks.md, owner 2026-11-01 and 2026-11-02; TODO food/drinks #15, folding #8, #10, merges/drinks #1, flowers #5) (kubejs/data/creativedelight/kubejs/creativedelight/drinks.js)
+- 2026-11-01: Chips (shown as Fries) are out (owner, 2026-11-01, TODO merges/dishes #1): hidden in JEI, tags stripped (development/creativeDelight/src/main/resources/kubejs_startup/pneumaticcraft/pneumatic_items.js)
+- 2026-11-01: Can tags: #creativedelight:cans/servings/<n> for every can in the <mod>/can_servings.js startup member scripts of the CD jar (item_dict key -> servings; record kubejs/generation_scripts/food/can_servings.json, written by tools/gen_can_types.py; framework #7 2026-11-01, read by instance path before), chained up to #creativedelight:cans/servings and #creativedelight:cans. Creative Common food.CanServings reads the servings count from the tag path: eating or crafting takes a serving, the bar shows what's left, the last one rolls empty/crushed/nothing (CEConfig [canning]) (kubejs/data/creativedelight/kubejs/creativedelight/can_tags.js)
+- 2026-11-01: Moved from the pack's startup_scripts/items/sample_syringe.js 2026-11-01 (creative_split.md 7.6, wave 4), unchanged; CD rebuild + restart (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/sample_syringe_items.js)
+- 2026-11-01: Since the Creative Split CD carve (2026-11-01, creative_delight.md 34) it also holds the kitchen and food Java that was patcherMod's: the oven, lunchboxes, the remainder buffer, cans, seasonings, placed food, crops (stem fruit, crop parity, dandelions, hoe area), salt ticks, troughs and the food mod compat (Corn Delight, Display Delight dishes, Respite potted tea bush, AppleSkin; the Canned Goods golem dye moved into the repackedCannedGoods member) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java)
+- 2026-11-01: Moved from the pack's server_scripts/tags/blocktags.js and storageblocktags.js 2026-11-01 (wave 4), rows unchanged (kubejs/data/creativedelight/kubejs/creativedelight/kitchen_tags.js)
+- 2026-11-01: delightful/delightful_foods.js   cantaloupe_slice; absolute: the 3.8.1 hunger and saturation (delightfulFoodValues) fruitsdelight/fruits_foods.js    absolute: bellini_cocktail (dedupeEffects) vintagedelight/vintage_items.js  absolute: ghost_charcoal Creative Brewing creativebrewing/alcohol_drinks.js  absolute: every alcoholic drink (global.alcohol) minecraft/food_values.js         glistering_melon_slice The effect swaps and Farmer's Respite cake slice effects: Creative Brewing's kubejs_startup/creativeengineering/ effect_swaps.js (moved from the pack's cooking/food_values.js 2026-11-01) (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/food_value_copies.js)
+- 2026-11-01: Moved from creativeengineering-common.toml at the CD carve (2026-11-01, creative_delight.md 34): same keys, comments and defaults, in the old order; ConfigRename carries the player's values over on the first boot (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java)
+- 2026-11-01: Sections moved here from creativeengineering-common.toml (2026-11-01, creative_delight.md 34), for the carry-over and the leftover WARN. {@code perf} carries only {@code troughMissCooldownTicks}: Forge drops the other old keys when it corrects this file (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java)
+- 2026-11-01: Creative Brewing's alcohol_drinks.js rebuilds the Bellini after this (CB loads after CD since 2026-11-01); the result is the same either way (it keeps every non-Nausea effect, this keeps the longest of each) (development/creativeDelight/src/main/resources/kubejs_startup/fruitsdelight/fruits_foods.js)
+- 2026-11-01: Targeted Mob until 2026-11-01: never applied in Creative Common (no defaultRequire), crashed the server under CD (defaultRequire 1) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/MobCobPipeSlotMixin.java)
+- 2026-11-02: Fruits Delight's teas ######################### Moved to the standard tea rule 2026-11-02 (juice tank + any tea leaf + one extra): creativedelight/drinks.js (kubejs/data/creativedelight/kubejs/farmersrespite/kettle.js)
+- 2026-11-02: Golden and gilded food values (food.md 3.16, golden_food.md 3.6; TODO food/types-and-tuning #3, owner 2026-11-02) (development/creativeDelight/src/main/resources/kubejs_startup/goldenfood/golden_values.js)
+- 2026-11-02: CfB's own Spice Rack, Tool Rack and Fruit Basket are merged into the oak versions (TODO cooking/kitchen #24, 2026-11-02; CD startup cookingforblockheads/item_merges.js): their recipes go, so only the 20 wood versions are made (kubejs/data/creativedelight/kubejs/cookingforblockheads/kitchen.js)
+- 2026-11-02: - Stone (TODO cooking/kitchen #25, 2026-11-02; kitchen.md 2.8): granite, andesite, diorite; the polished stone for the planks (kubejs/data/creativedelight/kubejs/farmersdelight/cutting_boards.js)
+- 2026-11-02: <li>{@code [display]}, {@code [vintage]}, {@code [salt]}: the settings of the Display Delight and Vintage Delight ports and of Salt, one section per member (plan_creative_delight.md R3, B1; 2026-11-02) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java)
+- 2026-11-02: Gilded food names (food.md 3.16, golden_food.md 3.7; TODO food/types-and-tuning #23, owner 2026-11-02) (kubejs/assets/creativedelight/kubejs/goldenfood/names.js)
+- 2026-11-02: Jams are mason jars ({@code dishes/jams #1}, decided 2026-11-02): Upgrade Aquatic 5.1.0's {@code MulberryJamBottleItem} hands back a hard-coded glass bottle when eaten ({@code finishUsingItem}, two {@code Items.GLASS_BOTTLE} reads: the last-item case and the add-to-inventory case) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/upgrade_aquatic/MulberryJamMasonJarMixin.java)
+- 2026-11-02: Glycerol is not a sugar (TODO dishes/ingredients #29, 2026-11-02): out of #forge:sugar and so out of every sweetener slot (kubejs/data/creativedelight/kubejs/pneumaticcraft/tags.js)
+- 2026-11-02: A right click puts it in the pack's Curios Face slot (curios_slots.md; the mouth slot of 1.2.11's plan, dropped 2026-11-02, gameplay/misc #19), else the empty head slot, else a free Curios head slot (1.2.11: the head curio only while a helmet is worn) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CornDelightCompat.java)
+- 2026-11-02: brewing (keg, wine)   sugar, powdered sugar, honey bottle, honeycomb plain (not food)      sugar, powdered sugar: Botania, speed modules and upgrades, ethanol, potions, spider eye, blaze cake drinks                sugar, powdered sugar, honey bottle (no honeycomb) cooking (the rest)    sugar, powdered sugar, honey bottle, honeycomb (glycerol is no sugar since 2026-11-02) The four passes are disjoint (a swapped slot holds a tag with sugar in it, so a later pass would match it again) (kubejs/data/creativedelight/kubejs/minecraft/recipes.js)
+- 2026-11-02: Fish Tempura and Raw Fish Tempura are removed items (TODO merges/dishes #11, 2026-11-02; CD startup pneumaticcraft/pneumatic_items.js): no recipe makes them (kubejs/data/creativedelight/kubejs/pneumaticcraft/recipes.js)
+- 2026-11-02: Prepared Sea Pickle is out (TODO dishes/pickles-and-ferments #12, 2026-11-02): hidden in JEI, tags stripped (development/creativeDelight/src/main/resources/kubejs_startup/hostiledelight/hostile_items.js)
+- 2026-11-02: Patty rule (TODO dishes/meals #55, 2026-11-02): any cooked patty fills a beef patty slot. #creativedelight:patty holds Farmer's Delight's beef patty, Veggies Delight's cooked vegetarian patty and Miner's Delight's vegan patty; every recipe that takes the beef patty takes the tag instead, data and script-added (late by priority so the CD scripts' recipes are already in) (kubejs/data/creativedelight/kubejs/creativedelight/patties.js)
+- 2026-11-02: Quiche (merges/dishes #8, owner 2026-11-02): baking type, oven only with a pie tin, no plating (the grid recipe and both sequenced assemblies are gone) (kubejs/data/creativedelight/kubejs/brewinandchewin/recipes.js)
+- 2026-11-02: CfB's own spice rack, tool rack and fruit basket are merged into the oak versions (cooking/kitchen #24, 2026-11-02): their recipes are removed (kubejs/data/creativedelight/kubejs/cookingforblockheads/kitchen.js)
+- 2026-11-03: Gilded (enchanted golden) food: sequenced assembly loops, each 1 gold ingot + this much liquid XP and a press (owner, 2026-11-03, food.md 3.16; was a gold block + 250 mB, 4 loops) (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_food.js)
+- 2026-11-03: Cooking for Blockheads' oven draws its cook surface at the top of the block (TODO cooking/kitchen, scratchpad 2026-11-03) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads/client/OvenRaise.java)
+- 2026-11-03: Golden foods (food_families.md 4.5 `golden`, creative_delight.md 30): the golden family calls of global.CD.food for vanilla's three. goldenGild = the food in a ring of 8 gold by hand (vanilla's shaped recipe replaced), a heated Create mixer with 6 gold and an Immersive Engineering Arc Furnace with 5 (each only when that mod is loaded); goldenEnchant = a Create sequenced assembly on the golden apple (1 gold ingot, 125 mB liquid experience, press, 8 loops; owner 2026-11-03, was a gold block, 250 mB, 4 loops) (kubejs/data/creativedelight/kubejs/minecraft/golden.js)
+- 2026-11-04: [campfire] moved from creativecompat-common.toml (2026-11-04, CDConfig.COMPAT_SECTIONS): carried first, so Compat's value wins; Compat drops the section from its own file when Forge corrects it (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java)
+- 2026-11-04: - Wood (TODO cooking/kitchen #38, 2026-11-04; kitchen.md 2.11): the 8 vanilla woods other than spruce; that wood's planks (kubejs/data/creativedelight/kubejs/farmersdelight/cutting_boards.js)
+- 2026-11-04: ######################### Shulker meat ######################### Ender's mollusk and filet are back as their own items (plan_meals_rolls_bbq.md C3, 2026-11-04: the End Skewer takes the mollusk only; the 2026-11-02 merge, dishes/ingredients #32, is undone for these two) (kubejs/data/creativedelight/kubejs/endersdelight/recipes.js)
+- 2026-11-04: The compartment textures that were copies or recolours of other mods' art, built in memory from the installed jars when the resource pack loads (like Creative Brewing's Vinery bottle looks), so CD's jar ships none of it (license audit 2026-11-04, TODO licence/cd #1 and mobs/nests #2) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/art/CompartmentArt.java)
+- 2026-11-04: Campfires: rain puts them out, Comfort nearby (campfire/, mixin.minecraft.CampfireRainMixin; moved from Compat 2026-11-04). patcherMod's WTHIT line reads the switch and ticks through Common's CampfireRainInfo holder (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java)
+- 2026-11-04: The Cooking for Blockheads compartment of Creative Delight (feature_writeup/kitchen.md 9; plan_cb_publish.md 3b): the pack's Cooking for Blockheads additions and changes, the blockheads_additions member until M8 (2026-11-04) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads/CfbCompartment.java)
+- 2026-11-04: The Incubation compartment of Creative Delight (feature_writeup/mobs/nests.md; plan_cb_publish.md 3b): the pack's additions to Incubation (Team Abnormals), the incubation_additions member until M8 (2026-11-04) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/incubation/IncubationCompartment.java)
+- 2026-11-04: Moved from Creative Compat's file 2026-11-04 ({@link #COMPAT_SECTIONS}) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java)
+- 2026-11-04: Sections moved here from Creative Compat's file (2026-11-04, creative_split.md 7.9 step 1): {@code [campfire]}, keys, comments and defaults unchanged (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java)
+- 2026-11-04: Moved from Creative Compat 2026-11-04 (creative_split.md 7.9 step 1); the JSON helpers are copies of Compat's {@code BurnRows} ones, so CD has no class edge to Compat (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/jei/CampfireRows.java)
+- 2026-11-04: ######################### Shulker meat ######################### Ender's mollusk and filet are back as their own items (plan_meals_rolls_bbq.md C3, 2026-11-04: the End Skewer takes the mollusk only; the merge, dishes/ingredients #32, is undone for these two) (kubejs/data/creativedelight/kubejs/endersdelight/recipes.js)
+- 2026-11-05: Output paths are the ones the compartment packs' models name, so nothing else changed when the copied PNGs left the jar (2026-11-05); kubejs/assets can still override any of them (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/art/ArtRecipes.java)
+- 2026-11-06: Moved from Creative Engineering's server scripts (wood/ash.js) 2026-11-06, rows unchanged (kubejs/data/creativedelight/kubejs/creativedelight/animal_fat_torch.js)
+- 2026-11-06: Moved from Creative Engineering's changes/transition_items.js on 2026-11-06 (plan_cb_publish.md 15): CD's assemblies looked them up there, so without the Engineering jar every one failed (`incomplete('...') not registered`) (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_transition_items.js)
+- 2026-11-06: Moved from Creative Engineering's server scripts (wood/compost.js) 2026-11-06, row unchanged (kubejs/data/creativedelight/kubejs/create/seed_milling.js)
+- 2026-11-06: Moved from Creative Engineering's server scripts (tags/wood_tags.js) 2026-11-06, rows and tag ids unchanged (kubejs/data/creativedelight/kubejs/creativedelight/compost_tags.js)
+- 2026-11-06: Cooking mods Creative Delight integrates with but does not nest or repack (2026-11-06, owner): each is optional, CD boots and runs its scripts without it (scratch r1106cba: the Creative Brewing chain had none of them, no script error), and its rows are guarded by global.has / requires (development/creativeDelight/src/main/resources/META-INF/mods.toml)
+- 2026-11-06: creativedelight:biome_tag loot condition for the fishing net tables (from Creative Worldgen, 2026-11-06) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java)
+- 2026-11-06: Moved from Creative Worldgen on 2026-11-06: Creative Delight does not need Worldgen, and the tables failed to parse without it (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/loot/BiomeTagCondition.java)
+- 2026-11-07: Table rows with a tested version range (the compartment gate has none): Farmer's Respite's Caffeinated tick fix, moved from Creative Common with its range (2026-11-07) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java)
+- 2026-11-07: Double fridges (TODO cooking/kitchen #36, owner Q27 2026-11-07): two Cooking for Blockheads fridges side by side join like a double door (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads/kitchen/FridgePairs.java)
+- 2026-11-07: Moved from Creative Common's PhantomBaneRules 2026-11-07 (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/farmersrespite/CaffeinatedPhantomBane.java)
+- 2026-11-07: interface APIs (JEI rows and pages, WTHIT lines, potion fluid tooltip) moved to Creative Compat 2026-11-07 (development/creativeDelight/build.gradle)
+- 2026-11-07: Caffeinated adds a hidden Phantom Bane (from Creative Common's PhantomBaneRules, 2026-11-07) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java)
+- 2026-11-07: Farming batch 2026-11-07 (plan_farming_cooking_batch.md C1, Q1, Q13; briefs/farming_crops.md G8, G15, crops #4) (kubejs/data/creativedelight/kubejs/creativedelight/crop_tags.js)
+- 2026-11-07: Moved from Creative Common 2026-11-07; the {@code fruitsdelight.} compartment applies it only with Fruits Delight 0.5.11 (CDMixinPlugin) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/fruitsdelight/FruitsDelightEffectFuncMixin.java)
+- 2026-11-09: Wooden bucket, a farm tool (moved from Engineering's process.js 2026-11-09): water, sap, milk, honey (kubejs/data/creativedelight/kubejs/creativedelight/recipes.js)
+- 2026-11-09: The wooden bucket, a farming tool (moved from Creative Equipment 2026-11-09 as {@code creativedelight:wooden_*}; the old {@code creativeengineering} ids are remapped by swaps/wooden_buckets.json) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/bucket/WoodenBuckets.java)
+- 2026-11-09: Wooden bucket and its farm fluids (moved from Creative Equipment 2026-11-09; farm/bucket/) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java)
+- 2026-11-10: Their ids moved to this mod's namespace on 2026-11-10 (plan_cd_namespace.md) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java)
+- 2026-11-10: Registered under {@code creativedelight:} (was {@code solapplepie:} until 2026-11-10; the swap list carries saves) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox/LunchboxItems.java)
+- 2026-11-14: Always false since 2026-11-14: Creative Common's melting system melts ice and snow (plan_bugfix_1114 3.8) (development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt/SaltBlockTicks.java)
+- 2026-11-17: The pack's startup_scripts/compost/compost_values.js rows moved unchanged into per-mod kubejs_startup/<mod>/compost_values.js member scripts of the CD jar (compost_values files)
+
+Lines moved out of code comments (2026-11-22, plan_rules_fixes.md section 17):
+
+- 2026-11-01: Not swapped (owner 2026-11-01: the mashed family keeps the two apart; a potato's own lines stay its own): mashed potatoes, potato slices and baked potato slices cutting, potato dough, crates, the Stuffed Potato (made on the baked potato), the golden baked potato, salting, cans, gnocchi, non-food recipes (Botania, Quark, Power Grid, machines' fuels) (kubejs/data/creativedelight/kubejs/creativedelight/potato_compat.js)
+- 2026-11-19: Recipes that named the vanilla Milk Bucket (recipe dump 2026-11-19) (kubejs/data/creativedelight/kubejs/creativedelight/milk.js)
+- 2026-11-19: Tofu (TODO dishes/ingredients #17, owner 2026-11-19): stands in for the cooked vegetarian patty only, not the beef patty: #creativedelight:veggie_patty holds both and replaces the vegetarian patty in recipes below (kubejs/data/creativedelight/kubejs/creativedelight/patties.js)
+- 2026-11-22: Data recipes by id below (recipe dump of the jars 2026-11-22); the pack's own script recipes name i.any_potato themselves (kubejs/data/creativedelight/kubejs/creativedelight/potato_compat.js)
+
+Lines moved out of code comments (2026-11-24, plan_rules_fixes.md section 17):
+
+- 2026-11-17: Pear (owner, 2026-11-17): the "eat at any hunger" drink (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/smoothies.js)
+- 2026-11-18: Sprites: every smoothie is a copy of Neapolitan's strawberry_banana_smoothie.png under its own id (placeholder, owner 2026-11-18; feature_writeup/texture_sources/sources.csv), so the per-flavor swap (sweets #10) replaces files only (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/smoothies.js)
+- 2026-11-18: #creativedelight:smoothies                 the 16 smoothies #creativedelight:honey_drink_sound         drunk with the honey bottle sounds (mixin ItemStackHoneyDrinkMixin) #creativedelight:berries/red, blue, purple Mixed Berry's slots by berry color (fruit.md section 4); the third #creativedelight:berries/blue_or_purple    slot takes blue or purple #creativecommon:brain_freeze               cold foods: Creative Common's BrainFreeze rolls on them (owner 2026-11-18: smoothies, ice cream, popsicles, shaved ice, cold milkshakes, Iced Berry Matcha Latte, ice cubes; not Frozen Flesh, not the Ice Sickle) #forge:fruits/cherry                       gets Vinery's cherry (it was empty) (kubejs/data/creativedelight/kubejs/creativedelight/smoothie_tags.js)
+- 2026-11-22: The golden milk bucket and honey bottle sets were removed 2026-11-22 (development/creativeDelight/src/main/resources/kubejs_startup/goldenfood/golden_values.js)
+
+
+
+
 ## 19. Built 2026-10-25: the framework
 
 ### 19.1 What exists
 
 | Piece (plan ref) | Where | Notes |
 |---|---|---|
-| Startup loader (10.5.1) | patcherMod `compat/kubejs/JarStartupScripts`, mixins `KubeJSStartupJarScriptsMixin` (RETURN of `ScriptManager.loadFromDirectory`, require = 1) and `KubeJSScriptManagerInvoker` (`loadFile`) | Every mod jar with a root `kubejs_startup/` folder becomes a startup script pack named after its first mod id; order patcherMod, pack folder, other jars in mod-list order. Headers (`priority`, `requires`, `packmode`) go through KubeJS's own `loadFile`. Each pack has its own scope: shared code goes through `global` |
+| Startup loader (10.5.1) | Creative Common `compat/kubejs/JarStartupScripts`, mixins `KubeJSStartupJarScriptsMixin` (RETURN of `ScriptManager.loadFromDirectory`, require = 1) and `KubeJSScriptManagerInvoker` (`loadFile`) | Every mod jar with a root `kubejs_startup/` folder becomes a startup script pack named after its first mod id; order Creative Common, pack folder, other jars in mod-list order. Headers (`priority`, `requires`, `packmode`) go through KubeJS's own `loadFile`. Each pack has its own scope: shared code goes through `global` |
 | Helpers in patcherMod's jar (10.5.3, Q26) | `development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/` | `neoCraftHelper.js`, `tag_helper.js`, `compost.js` moved with `git mv` (backups in 19.4). The pack folder keeps no copy. NCH reads `global.item` at call time now (six lines). The other `func/` helpers stay in the pack (they are pack-specific or read the dicts at load) |
 | NCH namespace (10.3, Q24) | NCH `ns()`, `withNamespace(ns, fn)` (`apiVersion` removed 2026-10-27) | Scoped (answers the open Q24 detail): every recipe ID the helpers write uses `ns()`, recipe TYPES keep `modId` (`creativeengineering:seasoning`, ...). Restores after an error and when nested |
 | Build (14.3 B1, B3, B4, B5) | `build-logic`: `ce.forge-repack`, `ce.forge-bundle`; `ce.forge-mod` gains `shipped_jar_task`, `bundled_in`, `mixin_configs=none` | A repack refuses another upstream sha1 and any path the overlay and upstream both hold; `replaced_classes` is the B3 guard (no class replaced today). A member's `installToMods` refuses and names CD's task |
 | Repacks (B2) | `development/creativeDelight/members/{oceans,oceanic,ends}`, projects `repackedOceans`, `repackedOceanic`, `repackedEnds` | Versions `1.0.2-1.19.2-ce-19.2-01`, `1.0.1-ce-19.2-01`, `1.19.2-2.1-ce-19.2-01` (14.1.4). Upstream entries checked byte-identical (CRC) apart from `mods.toml` and the manifest. Upstream jars in `development/creativeDelight/upstream/` (git-ignored, copied from `mods/`). MIT notices written from the `mods.toml` data, since the jars ship none; years and sources checked against upstream 2026-10-25 (28.1) |
-| Oceanic overlay (B7) | `members/oceanic/src`, package `com.SaintAlfonzo.creativedelight.oceanic.mixin`, config `oceanic_delight.ce.mixins.json` | Moved from patcherMod: normal mixin, `@Mixin(FishingNetExtractingProcedure.class)`, SRG names with `remap = false` (checked reobfed). Tag ids stay `creativedelight:fishing_net/*` (filled by `loottags.js`, not moved). `loot/BiomeTagCondition` stays in patcherMod |
-| CD jar (B6) | `development/creativeDelight`: `@Mod creativedelight`, `CDConfig`, `kubejs_startup/creativedelight/cd_core.js` (`global.CD`) | `creativedelight-1.0.0.jar` (Q17), reproducible. Dependencies: patcherMod `[1.1.02,)` and Farmer's Delight; at boot it logs an error when the installed patcherMod has no loader. `replaces_jars` = the three upstream jars and stray repacks |
+| Oceanic overlay (B7) | `members/oceanic/src`, package `com.SaintAlfonzo.creativedelight.oceanic.mixin`, config `oceanic_delight.ce.mixins.json` | Moved from Creative Common: normal mixin, `@Mixin(FishingNetExtractingProcedure.class)`, SRG names with `remap = false` (checked reobfed). Tag ids stay `creativedelight:fishing_net/*` (filled by `loottags.js`, not moved). `loot/BiomeTagCondition` stays in Creative Common |
+| CD jar (B6) | `development/creativeDelight`: `@Mod creativedelight`, `CDConfig`, `kubejs_startup/creativedelight/cd_core.js` (`global.CD`) | `creativedelight-1.0.0.jar` (Q17), reproducible. Dependencies: Creative Common `[1.1.02,)` and Farmer's Delight; at boot it logs an error when the installed Creative Common has no loader. `replaces_jars` = the three upstream jars and stray repacks |
 | CD config (8.1, Q21) | `config/creativedelight-common.toml` | Only `[members]` (one switch per member, default on); `qol`, `integrations`, `swappers` keys come with the first feature that moves. Scripts: `global.CD.on(id)` inside callbacks (COMMON config loads after startup scripts) |
 | CD script trees (10.4) | `kubejs/data/creativedelight/kubejs/`, `kubejs/assets/creativedelight/kubejs/` | Only `_core/` checks so far (warn when `global.CD` is missing). The jar build copies both trees and fails if a tree has no script. `build_deploy.py` classes both trees `dev` (Q25) |
 | Deploy (B8) | `tools/build_deploy.py` | `('creativeDelight', 'creativedelight', True)` in `IN_TREE_MODS`; freshness covers the members and the script trees; nested mod ids join the duplicate-id check (a stale upstream jar beside CD is an error); a jar holding `_cdtest/` is refused. The port rows stay until the ports join |
@@ -918,10 +1169,10 @@ Not changed: `mod_sides.md` gets the `creativedelight` row now; the three member
 
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): PASS SQ-CDF-01, -02, -04, -05, SQ-CDFW-01, -02, -03, -04, -05, -08, -09, SQ-CDJ-07, -12, SQ-CDJ4-08b, SQ-CDQ-01, -02, -03, -05, -05b, -06, -06b, SQ-FFH-02, SQ-WCD-01, -03, -06; FAIL SQ-CDF-08: `gen_compost_values.py --check` found 21 compostables without a row; owner ran `--add-new` 19:50, rerun pending (waits for rebuilt CD / CB jars); FAIL SQ-LEM-01: right-click pick gives about 1.4 lemons, not 2 to 5 (the pick path ignores `lemon_tree.json`); FAIL SQ-LEM-02: knife and saw give 4 slices, not 8 (`fruitsdelight/recipes.js` 16-17 `replaceOutput` is a no-op); OPEN (no verdict, rerun row written) SQ-CDF-06, SQ-CDFW-07, SQ-WCD-02, -04; rerun pending (batch fault) SQ-CDFW-06, SQ-WCD-07.
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-JSL-01, -02, SQ-CDF-06, SQ-CDFW-06, SQ-WCD-07; FAIL SQ-CDFW-07: a duck fillet cuts into 2 fillets, a dupe loop: `#forge:raw_duck` holds the fillet (`abnormals_delight/recipes.js` 20); FAIL SQ-WCD-02: no wild melons in 98 jungle chunks (`placed_feature/wild/melon.json`, `minecraft` `patch_melon.json` override); SQ-WCD-04 OPEN: 0 FD wild cabbages on one beach box with wildCrops false, weak evidence; needs a larger beach box on a B world.
-- r1103 boot fix (runner, 2026-11-03): boot crash in `LemonTreePickYieldMixin` fixed (the handler now takes `(ItemLike, int)`); in the CD build of 11-03 00:48, NOT installed to `mods/` (TODO `farming/trees #3`).
+- r1103 boot fix (runner, 2026-11-03): boot crash in `LemonTreePickYieldMixin` fixed (the handler now takes `(ItemLike, int)`); in the CD build of 2026-11-03 00:48, NOT installed to `mods/` (TODO `farming/trees #3`).
 
 Offline, run 2026-10-25: every new or moved script compiles in KubeJS's Rhino; NCH loads with no dicts and `ns()` /
-`withNamespace` scope, nest, restore after an error and reject a bad name (headless Rhino); patcherMod, the three repacks and
+`withNamespace` scope, nest, restore after an error and reject a bad name (headless Rhino); Creative Common, the three repacks and
 CD build; repack bytes match upstream; overlay reobfed; normal CD jar unchanged by a test-suite build; `build_deploy.py` reads
 the nested ids. Two offline sims that load `tag_helper.js` from its new path ran.
 
@@ -932,7 +1183,7 @@ the nested ids. Two offline sims that load `tag_helper.js` from its new path ran
 | CDT-03 | NCH namespace, compartments, tags, members config | SQ-CDT-04, -08 |
 | CDT-04 | Existing cooking calls from the CD tree give identical recipes | SQ-CDT-05 |
 | CDT-05 | `/reload`, client tree, folder dev path | SQ-CDT-06, -07, -09 |
-| CDT-06 | CD with an old patcherMod reports it | SQ-CDT-10 |
+| CDT-06 | CD with an old Creative Common reports it | SQ-CDT-10 |
 | CDT-07 | Nested members load, names, stale jar, Oceanic overlay, End's | SQ-CDJ-01 to -04, -06; SQ-FN (setup changed) |
 | CDT-08 | Food dict load check passes; three bad lines (missing general key, key outside the grammar, item named twice) make it throw | `tools/test_food_dict.sh` (PASSED offline 2026-10-25); SQ-FD-01 |
 | CDT-09 | Veggies pilot recipes identical through `f` | PASSED offline 2026-11-02 (119 refs as `fd.<key>`, recipe calls byte-identical; plan_creative_delight.md H E1) |
@@ -958,7 +1209,7 @@ New changes for members are written in the CD trees, one folder per mod (owner, 
 row, `// requires: create`, `create_compressed`) in `kubejs/data/creativedelight/kubejs/`, and the jar startup script
 `kubejs_startup/vintagedelight/vintage_items.js`. Recipe files run inside `global.CD.recipes` (ids
 `creativedelight:<type>/<suffix>`) and return early without `global.CD` or with the member switched off; the loot files
-only need `global.lootTuning`. Until CD and its patcherMod are installed none of this runs (startup half) or the recipe
+only need `global.lootTuning`. Until CD and its Creative Common are installed none of this runs (startup half) or the recipe
 files return early, and the deploy ships the trees only in the jar (Q25). Contents: [vintage_delight.md](vintage_delight.md)
 4.0b, [kitchen.md](kitchen.md) 3. The Java parts of the same rows went into the port projects (`backportedVintage -04`,
 `backportedVeggies -03`), which join CD when the ports are bundled (19.3).
@@ -966,8 +1217,8 @@ files return early, and the deploy ships the trees only in the jar (Q25). Conten
 ### 19.4 Backups of moved code
 
 `development/creativeDelight/moved_code_backup/2026-10-25/` holds each moved file at its old path, as it was before the move:
-`kubejs/startup_scripts/func/{neoCraftHelper,tag_helper,compost}.js`, patcherMod's `OceanicDelightFishingNetMixin.java` and
-`creativeengineering.mixins.json`. Old to new: the three helpers to patcherMod `src/main/resources/kubejs_startup/creativeengineering/func/`;
+`kubejs/startup_scripts/func/{neoCraftHelper,tag_helper,compost}.js`, Creative Common's `OceanicDelightFishingNetMixin.java` and
+`creativeengineering.mixins.json`. Old to new: the three helpers to Creative Common `src/main/resources/kubejs_startup/creativeengineering/func/`;
 the mixin to `members/oceanic/src/main/java/com/SaintAlfonzo/creativedelight/oceanic/mixin/`.
 
 ### 19.5 Install (done before the 1.1.03 build, 2026-10-26; never while the game runs)
@@ -1007,14 +1258,14 @@ Owner: repack Farmer's Delight (MIT) into Creative Delight so the few 1.3.4 feat
   (Supplementaries, optional), `[1.19-1.2.1,)`, `[1.19-1.2.4,)`, `[1.19.2-1.2.2,)`, `[1.19.2-1.2.4,)` (the five ports),
   `[1.2.0,)`, `[1.2.3,)`. The one unparsable range, Ocean's `[1.19-1.2.0)`, is the upstream jar the Ocean's repack replaces.
   The repack version is newer than the upstream one.
-- **Builds unaffected.** The ports and patcherMod compile against their own `libs/` copies of FD, not `mods/`, so the
+- **Builds unaffected.** The ports and Creative Common compile against their own `libs/` copies of FD, not `mods/`, so the
   install moving FD out of `mods/` breaks no build. `:repackedOceans`, `:repackedOceanic`, `:repackedEnds` and
   `:creativeDelight` build with the plugin change; `metadata.json` lists the four members, `creativedelight_members.txt`
   starts with `farmersdelight`.
 - **Deploy.** `build_deploy.py` reads `mods/`, so the standalone FD jar drops out of the payload once CD is installed (removal by
   file name); a stale FD jar beside CD is caught by the nested duplicate-id check (and would win at runtime, 14.1 point 4).
 
-Live checks: SQ-CDJ-07 (server: loads, FD and patcherMod mixins, dependents, old world, config) and SQ-CDJ-08 (client) in
+Live checks: SQ-CDJ-07 (server: loads, FD and Creative Common mixins, dependents, old world, config) and SQ-CDJ-08 (client) in
 [testing/scratch_queue.md](testing/scratch_queue.md), queued.
 
 **First features in (2026-10-25):** repack `-02`, [farmers_delight.md](farmers_delight.md) 4. The overlay registers through
@@ -1036,8 +1287,8 @@ FD's `lang/en_us.json` and `sounds.json` (`replaced_resources`). Member scripts:
 ## 22. Built 2026-10-25: the QoL moves (QoL-1, 2, 4, 5, 6)
 
 Owner: "build all of the QoL changes as part of Creative Delight". QoL-3 stays pinned (owner, same day: the food type
-rules are still in development and its tables are to be keyed by the food dict). Behaviour is meant to be unchanged with
-every switch on; nothing here is installed (19.5: patcherMod and CD go in together).
+rules are still in development and its tables are to be keyed by the food dict). Behavior is meant to be unchanged with
+every switch on; nothing here is installed (19.5: Creative Common and CD go in together).
 
 ### 22.1 Config (framework #5) and compartments (framework #8)
 
@@ -1050,33 +1301,33 @@ every switch on; nothing here is installed (19.5: patcherMod and CD go in togeth
 - Compartments: `compat/CDMixinPlugin` (written the same day for the Fruits Delight fixes) applies a mixin in
   `mixin.<modid>.` only when that mod is loaded. QoL-1 adds `mixin.farmersdelight` and `mixin.farmersrespite`.
   WTHIT needs no mixin: its plugin is in CD's `waila_plugins.json`, which WTHIT reads only when it is installed.
-  CD's mixin json has `defaultRequire: 1` (patcherMod's has none): every pot and kettle injection target was checked
+  CD's mixin json has `defaultRequire: 1` (Creative Common's has none): every pot and kettle injection target was checked
   with javap against Farmer's Delight 1.2.4 and Farmer's Respite 2.0.
-- Build: CD compiles against `project(':patcherMod')` (buffer API, `CEConfig`, `CropGrowth`) and the FD, Farmer's Respite
-  and WTHIT jars in `development/creativeDelight/libs/` (git-ignored, copied from `patcherMod/libs/`).
+- Build: CD compiles against `project(':creativeCommon')` (buffer API, `CEConfig`, `CropGrowth`) and the FD, Farmer's Respite
+  and WTHIT jars in `development/creativeDelight/libs/` (git-ignored, copied from `creativeCommon/libs/`).
 
 ### 22.2 What moved
 
 | QoL | From | To (CD) | Switch off |
 |---|---|---|---|
-| 1 Remainder buffer, pot + kettle | patcherMod `mixin/{CookingPot,Kettle}{,Menu,Screen}RemainderMixin` | `mixin/farmersdelight/`, `mixin/farmersrespite/` (git mv), gate `qol/RemainderBufferQol` | new leftovers are thrown as upstream; held ones still show, drop and can be pulled |
-| 1 Remainder buffer, oven | stays | patcherMod (see below) | patcherMod `[cooking] remainderBuffer` (now oven only) |
+| 1 Remainder buffer, pot + kettle | Creative Common `mixin/{CookingPot,Kettle}{,Menu,Screen}RemainderMixin` | `mixin/farmersdelight/`, `mixin/farmersrespite/` (git mv), gate `qol/RemainderBufferQol` | new leftovers are thrown as upstream; held ones still show, drop and can be pulled |
+| 1 Remainder buffer, oven | stays | Creative Common (see below) | Creative Common `[cooking] remainderBuffer` (now oven only) |
 | 2 Placeable tooltips | `kubejs/client_scripts/placeable_tooltip.js` | `kubejs/assets/creativedelight/kubejs/_qol/placeable_tooltip.js` | no lines; the mods' own lines are not stripped |
 | 4 Compost rows | 101 Farmer's, Fungi, Veggies and Vintage Delight rows of `startup_scripts/compost/compost_values.js` | jar startup scripts `kubejs_startup/{farmersdelight,fungidelight,veggiesdelight,vintagedelight}/compost.js` (48 + 19 + 12 + 22) | rows skipped, the foods fall to the pack's rules |
 | 5 Grid-meal moves, heatless routes, wraps | Veggies, Vintage, Fungi blocks of `server_scripts/cooking/cooking.js` | `kubejs/data/creativedelight/kubejs/{veggiesdelight,vintagedelight,fungidelight}/cooking.js` | file skipped: the mods' own recipes stay |
-| 6 WTHIT crop line | patcherMod `crops/WthitCropGrowth`, `assets/creativeengineering/crop_growth.json`, lang key | `compat/wthit/WthitCropGrowth`, `assets/creativedelight/crop_growth.json`, `creativedelight.wthit.crop_harvestable` | no line |
+| 6 WTHIT crop line | Creative Common `crops/WthitCropGrowth`, `assets/creativeengineering/crop_growth.json`, lang key | `compat/wthit/WthitCropGrowth`, `assets/creativedelight/crop_growth.json`, `creativedelight.wthit.crop_harvestable` | no line |
 | 6 JEI info pages | `kubejs/client_scripts/jei_info.js` (Fungi's) | `kubejs/assets/creativedelight/kubejs/fungidelight/jei_info.js` (`// requires: jei`, `fungidelight`) | no pages |
 
 Notes:
-- **Oven stays in patcherMod.** The plan had an oven compartment `cooking_for_blockheads`, but the oven is patcherMod's
+- **Oven stays in Creative Common.** The plan had an oven compartment `cooking_for_blockheads`, but the oven is Creative Common's
   own block (`creativeengineering:oven`) and its buffer is native code in `OvenBlockEntity`, not a hook into Cooking for
   Blockheads. Moving it would mean moving the block and its registry ids. The buffer API (`cooking/Remainder*`) stays in
-  patcherMod as shared API (the brief's recommendation), with `RemainderBufferStorage` and `WthitRemainderBuffer`.
+  Creative Common as shared API (the brief's recommendation), with `RemainderBufferStorage` and `WthitRemainderBuffer`.
 - The kettle is Farmer's Respite's, so its compartment is `farmersrespite`, not `farmersdelight`.
 - WTHIT dials `fallback` and `showHarvestable` stay in `creativeengineering-common.toml [crop_growth]` (pack-wide
   values, section 12); its `enabled` key is gone (the CD switch replaces it; Forge drops the stale line on load).
-  `CropGrowth` (format, globs) stays in patcherMod: `StateLines` uses it. `tools/crop_growth_coverage.py` reads the new path.
-- Compost: patcherMod's engine gained `values(category, rows, { when })`; `when` is checked at every table rebuild, so
+  `CropGrowth` (format, globs) stays in Creative Common: `StateLines` uses it. `tools/crop_growth_coverage.py` reads the new path.
+- Compost: Creative Common's engine gained `values(category, rows, { when })`; `when` is checked at every table rebuild, so
   the CD rows follow the switch without the config being loaded at script time. `sandy_shrub` (a Farmer's Delight item)
   was filed under the Fungi rows; it is in the FD file now. The pack file's header said 745 items, it held 744; 643 now.
 - QoL-5 recipe ids change namespace (`creativeengineering:` to `creativedelight:`, Q24); outputs and inputs unchanged.
@@ -1085,20 +1336,20 @@ Notes:
 - Backups of every moved or edited file at their old paths: `development/creativeDelight/moved_code_backup/2026-10-25/`
   (`*.before_qol` for files that stay but changed).
 - `tools/remainder_buffer_test` now syncs the pot and kettle mixins (and `CDConfig`, `RemainderBufferQol`) from CD. The
-  harness does not compile today for an older reason: patcherMod's `oven/BakingRecipe` imports `food.CanServings`, which
+  harness does not compile today for an older reason: Creative Common's `oven/BakingRecipe` imports `food.CanServings`, which
   the harness does not sync (already so at HEAD).
 
 ### 22.3 Install caveat
 
-The rebuilt patcherMod (still 1.1.02) has no pot and kettle hooks; the installed CD jar does not yet have them either.
-Install both together (19.5). An old patcherMod jar beside the new CD would apply the pot and kettle mixins twice (CD's
-`[1.1.02,)` range does not catch it): bump patcherMod's version and CD's range at the cutover release.
+The rebuilt Creative Common (still 1.1.02) has no pot and kettle hooks; the installed CD jar does not yet have them either.
+Install both together (19.5). An old Creative Common jar beside the new CD would apply the pot and kettle mixins twice (CD's
+`[1.1.02,)` range does not catch it): bump Creative Common's version and CD's range at the cutover release.
 
 ### 22.4 Tests (CDQ-)
 
-Offline 2026-10-25: patcherMod and CD build; CD's own jar holds the six mixins, `waila_plugins.json`, the rules file, the
+Offline 2026-10-25: Creative Common and CD build; CD's own jar holds the six mixins, `waila_plugins.json`, the rules file, the
 lang file, the four compost scripts and the five moved scripts, manifest `MixinConfigs: creativedelight.mixins.json`;
-patcherMod's jar has none of them; every moved or edited script compiles in KubeJS's Rhino; the compost `when` gate
+Creative Common's jar has none of them; every moved or edited script compiles in KubeJS's Rhino; the compost `when` gate
 tested in node (on, off, throwing). Live checks are queued (scratch_queue.md SQ-CDQ). **Deep scan 2026-11-02:** r1102b s2 (perf/runs/r1102b/s2/judged.md) PASSED the server rows: CDQ-02 (pot half; oven half not run), CDQ-03, CDQ-05 (SQ-CDQ-05, -05b), CDQ-06 (SQ-CDQ-06, -06b), and SQ-CDQ-01's server half; CDQ-01 look, CDQ-04, CDQ-07, CDQ-08 wait for the client round.
 
 | ID | Test | Where |
@@ -1169,7 +1420,7 @@ mushroom script from `kubejs/data/creativeworldgen/kubejs/worldgen/` (it still p
 
 Offline 2026-10-25: `tools/test_wild_crops.sh` passes (63 crop tags match the generator; 62 add modifiers, 49 `forge:none`,
 1 remove modifier; switch off: nothing; Neapolitan missing: its rows skipped); `test_mushroom_spawns.sh`, `test_wild_flowers.sh`,
-`test_bee_nests.sh` pass on `biome_traits.json`; patcherMod and CD build; the CD jar holds the script, the rules, the 15 features and
+`test_bee_nests.sh` pass on `biome_traits.json`; Creative Common and CD build; the CD jar holds the script, the rules, the 15 features and
 `CDResources`. Live checks are queued (scratch_queue.md SQ-WCD).
 
 | ID | Test | Where |
@@ -1183,13 +1434,15 @@ Offline 2026-10-25: `tools/test_wild_crops.sh` passes (63 crop tags match the ge
 | WCD-07 | Any optional mod absent: datapack loads, world creates; its rules skipped, one line each | SQ-CDW-01, -03, -04 |
 | WCD-08 | All mods present: every worldgen pack on, rubber trees still generate | SQ-CDW-02 |
 
-Install: patcherMod and CD together (19.5). Until then the folder trees run with the installed jars (WCD-04), except
+Install: Creative Common and CD together (19.5). Until then the folder trees run with the installed jars (WCD-04), except
 `VillageFarmCrops` in the installed CD 1.0.0, which still reads the old `creativeengineering:` tags and finds them empty: no
 Rustic crops in village farms until the new CD jar is in.
 
 ### 24.4 Worldgen files gated on their mods (2026-11-06, framework #13)
 
 Scratch run r1114 (2026-11-14, [scratch_run_2026-11-14.md](testing/scratch_run_2026-11-14.md) 8): SQ-CDW-01b, -01c, -03, -03c PASS; SQ-CDW-01 FAIL: instance `kubejs/data` still holds ungated `wild/rubber_tree` copies (TODO `creativedelight/framework #16`); SQ-CDW-03b FAIL minor: 16 fruitsdelight rules without `requires` (`#17`); SQ-CDW-02 FAIL: the pack rubber tree never places in jungles (`farming/wild-crops #8`). SQ-MIN-01, -06, -07 PASS; SQ-MIN-03 FAIL: `placed_corn_popsicle` loot table not gated on Corn Delight (`creativedelight/members #58`).
+
+Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-CDFW-07 LOOK, rows fixed (4 rdetail steps added), rerun queued; SQ-PRI-01 BATCH-FAULT (not judged, tag expects now use cooked beef and mutton, Brewin' kimchi removed, rerun queued).
 
 Seen in CEPortTesting (no Myrtrees): `Unknown registry key in minecraft:worldgen/trunk_placer_type:
 myrtrees:rubber_trunk_placer` from `wild/rubber_tree.json`, and the whole datapack failed on world select. Forge 1.19.2-43.3.9
@@ -1329,7 +1582,7 @@ scripted reads). The repacks ship the notice as `<project>-NOTICE-upstream-MIT.t
 Oceanic is the open point: the jar we repack says MIT, its own author's listing says ARR. The `mods.toml` field is the
 only grant in the file we redistribute, but the conflict means the grant may be an MCreator default rather than a choice.
 Options: ask DariusZeBaguette; or drop the repack and keep Oceanic as its own upstream jar (the fishing net overlay then
-goes back to a `@Pseudo` mixin in patcherMod or CD). Recorded in TODO `creativedelight/framework #3`.
+goes back to a `@Pseudo` mixin in Creative Common or CD). Recorded in TODO `creativedelight/framework #3`.
 
 ### 28.2 Generator output roots (framework #7)
 
@@ -1437,12 +1690,12 @@ world on a CD jar built before this move.
 
 ### 29.3 Left for Creative Brewing (TODO `creativebrewing/move #1`)
 
-**2026-10-31 (owner):** the Brewin' and Chewin' food rows and tags below stay in CD after all: moved to
+**2026-10-31 (owner):** the Brewin' & Chewin' food rows and tags below stay in CD after all: moved to
 `kubejs/data/creativedelight/kubejs/brewinandchewin/recipes.js` and `tags.js` (`// requires: brewinandchewin`, ids
 `creativedelight:`). The rest goes to Creative Brewing ([creative_brewing.md](creative_brewing.md) 4).
 
 `startup_scripts/cooking/potions.js`, `alcohol_drinks.js`, `server_scripts/cooking/alcohol.js`; the effect swaps and
-Farmer's Respite cake-slice effects (`startup_scripts/cooking/food_values.js`); the Brewin' and Chewin' food rows in
+Farmer's Respite cake-slice effects (`startup_scripts/cooking/food_values.js`); the Brewin' & Chewin' food rows in
 `server_scripts/cooking/cooking.js` (pierogi, pizza, ham and cheese sandwich, quiches with the egg-solution assembly,
 horror lasagna, creamy onion soup, cheesy pasta, vegetable omelet: their egg solution now comes from CD's
 `create/recipes.js`); the Brewin' tags (`tags/cookingtags.js`: lasagna meats, kimchi and pickled pickles as cooked soup
@@ -1477,7 +1730,7 @@ in the pack folder until 2026-11-01, moved with Creative Split wave 4). Every sc
   the culture keys in `item_dict.js`.
 
 Cooking pot growth (2026-10-27): one `R.fdCooking` row per mixer row, culture + bone meal + Rustic Delight cooking oil
-→ 3 cultures, 0.35 xp, 200 ticks, ids `creativedelight:farmersdelightcooking/<animal>_culture_cooking` (beef, pork,
+-> 3 cultures, 0.35 xp, 200 ticks, ids `creativedelight:farmersdelightcooking/<animal>_culture_cooking` (beef, pork,
 poultry, mutton, rabbit, cod, salmon); only with `global.CD.on('rusticdelight')`. Bone meal stands in for diluted
 bonemeal, cooking oil for plant oil. Test RC-82 ([recipes_cooking.md](recipes_cooking.md)).
 
@@ -1486,7 +1739,7 @@ bonemeal, cooking oil for plant oil. Test RC-82 ([recipes_cooking.md](recipes_co
 Backups of every source file: `development/creativeDelight/moved_code_backup/2026-10-27/`. Rows unchanged unless noted.
 Client scripts are in `kubejs/assets/creativedelight/kubejs/<mod>/` (bundled by the CD build like the server tree);
 they use KubeJS's own `e.add(id, Text.<colour>(...))` and `e.renameItem` because the pack's `tooltips.js` helpers
-(`addTooltips`, `col`) are top-level functions CD cannot see (finding 33); colours kept (`uncm` green, `norm` gray,
+(`addTooltips`, `col`) are top-level functions CD cannot see (finding 33); colors kept (`uncm` green, `norm` gray,
 `rare` dark blue, `epic` dark purple, `warn` dark red).
 
 | From | To |
@@ -1521,15 +1774,15 @@ Read from this file, `todo/TODO.md`, `mod_sides.md` and `mods/` on 2026-10-25. T
 
 - **Installed and deployed with 1.1.03 (2026-10-26); played since 2026-10-27** (TODO `creativedelight/framework #2` done). `creativedelight-1.0.0.jar` (rebuilt and reinstalled 2026-10-27 after the compost, `cd_food` and Rustic translator edits) is in `mods/` and is byte-identical to
   `development/creativeDelight/build/libs/creativedelight-1.0.0.jar`, beside `creativeengineering-1.1.03.jar`
-  (patcherMod). The standalone Farmer's, Ocean's, Oceanic, End's, Rustic and Delightful jars are gone from `mods/`
+  (Creative Common). The standalone Farmer's, Ocean's, Oceanic, End's, Rustic and Delightful jars are gone from `mods/`
   (nested). Older text in this file, `mod_sides.md` and TODO framework #2 still says "not installed": out of date.
 - **Scratch server (2026-10-25):** server halves PASSED; SQ-CDJ-02 (stale jar) FAILED, rewritten, needs a re-run; client
   and biome rows open. Nothing checked in the real client.
-- **Built:** startup loader and helpers in patcherMod, NCH namespace, repack and bundle build, Oceanic fishing-net
+- **Built:** startup loader and helpers in Creative Common, NCH namespace, repack and bundle build, Oceanic fishing-net
   overlay, config keys, compartment pattern, QoL-1, 2, 4, 5, 6, food dict (1542 keys), wild crops, village farm crops,
   all pack food and cooking scripts in the CD trees, offline move-diff harness, generator `outRoot`, stale member jar warning.
 - **Open framework:** #1 scratch tests, #2 formal install (row and table disagree with the install above), #3 Oceanic
-  licence (jar says MIT, Modrinth says All Rights Reserved), #4 and #6 (dict remainder, harness dump half), #9 donor download (pinned).
+  license (jar says MIT, Modrinth says All Rights Reserved), #4 and #6 (dict remainder, harness dump half), #9 donor download (pinned).
 - **Open members:** #1 bundle the four ports, #6 Ocean's / Oceanic pass, #7 End's pass, #8 mooshroom family into
   moreMooblooms, #10 cutover release.
 
@@ -1541,18 +1794,18 @@ Read from this file, `todo/TODO.md`, `mod_sides.md` and `mods/` on 2026-10-25. T
 | Rustic Delight | Nested in CD (1.7.0 port) | Member, installed, not run |
 | Delightful | Nested in CD (3.4.1 plus 3.8.1 items) | Member, installed, not run |
 | Ocean's Delight | Nested in CD | Member; only caviar names done; pass planned (members #6) |
-| Oceanic Delight | Nested in CD (fishing-net overlay) | Member; licence conflict open; fishing tags and loot still in the pack (members #6) |
+| Oceanic Delight | Nested in CD (fishing-net overlay) | Member; license conflict open; fishing tags and loot still in the pack (members #6) |
 | End's Delight | Nested in CD | Member; pass planned (members #7) |
 | Veggies Delight | Own port, `backportedVeggies-...-03.jar` in `mods/` | Rows moved into CD trees; jar not bundled (members #1) |
 | Vintage Delight | Own port, `backportedVintage-...-04.jar` in `mods/` | Rows moved into CD trees; jar not bundled (members #1) |
-| Fungi Delight | Own port, `backportedFungi-...-01.jar` in `mods/` | Tags moved; jar not bundled; mooshroom Java still in patcherMod (members #8) |
+| Fungi Delight | Own port, `backportedFungi-...-01.jar` in `mods/` | Tags moved; jar not bundled; mooshroom Java still in Creative Common (members #8) |
 | Miner's Delight | Own port, `backportedMiners-...-01.jar` in `mods/` | Cup conversion moved; jar not bundled; Haste overlap waits for MND-40 |
 | Ender's Delight 1.2.2 | Third-party jar, stays out (All Rights Reserved) | Rows stay in the pack; some CD `endersdelight/` rows; 1.1.4 evaluation planned (TODO #28) |
 | Fruits Delight 0.5.11 | Separate jar | Built (TODO #20): 1.1.3 changes in CD, active only beside Fruits Delight |
 | Farmer's Respite 2.0 | Separate jar | Built (TODO #21): 2.1.2 changes, not run |
 | Corn Delight 1.0.3 | Separate jar | Built (TODO #24): 1.2.11 changes |
-| Display Delight | Own port, `backportedDisplay-...-01.jar` | Produce-family dish blocks built in patcherMod, not run |
-| Brewin' and Chewin' | Own port, `backportedBrewin-...-03.jar` | Parked out of CD (section 7); future Creative Brewing |
+| Display Delight | Own port, `backportedDisplay-...-01.jar` | Produce-family dish blocks built in Creative Common, not run |
+| Brewin' & Chewin' | Own port, `backportedBrewin-...-03.jar` | Parked out of CD (section 7); future Creative Brewing |
 | Let's Do Vinery | Own port, `backportedVinery-...-04.jar` | Parked, same |
 | More Delight 25.07.28 | Separate jar | 26.05.20 changes built 2026-10-25 (TODO #25, more_delight.md), not run: knives retuned, every toast fast, Cheese Toast added; CD folder `moredelight/` (recipes) |
 | Abnormals Delight 4.1.2 | Separate jar | 6.0.3 evaluated 2026-10-25, nothing built (abnormals_delight.md); CD folder `abnormals_delight/` (recipes) |
@@ -1587,7 +1840,7 @@ are in `global.CD.FOOD` at the top of the file.
   `_cooked_manual_only` / `_manual_only` keep Create's basin and crafter off them); hand food (`burgerAssemble`,
   `skewerAssemble`, `sandwichAssemble`, `wrapAssemble`: shaped by hand plus one sequenced assembly on the base; `assemble`
   alone takes deploy, `{ fill }` and `{ press }` steps); golden food (`goldenGild`: ring of 8 gold, heated mixer + 6, Arc
-  Furnace + 5; `goldenEnchant`: gold block, 250 mB liquid XP, press, 4 loops). Oven parts for one-off recipes: `F.slot`,
+  Furnace + 4 (5 before 2026-11-16); `goldenEnchant`: gold block, 250 mB liquid XP, press, 4 loops). Oven parts for one-off recipes: `F.slot`,
   `F.ware`, `F.SWEET`.
 - **Culture family** (owner 2026-10-27: meat cultures are their own family): `cultureCut(culture, meat, count)`, knife on
   the board, 4 unless given, no bone meal from the fish cultures (`creativedelight/cultivated_meat.js`).
@@ -1630,7 +1883,7 @@ SQ-CM-33, -34 (Storage Delight JEI order and name) not run: repack jar not insta
 - Ocean's Delight: disable all tentacles (`dishes/ocean #4`); seagrass salad takes 2 sea grass.
 - Rustic Delight: glow calamari crate; sequenced assembly for every sushi craft; rename Coffee Cheesecake to Coffee Pie;
   remove fried dough (the note had a question mark: confirm first); retexture the current single pancakes and put each
-  pancake colour on the Supplementaries pancake item (`merges/baking #1`); pepper blocks may not connect; the bell
+  pancake color on the Supplementaries pancake item (`merges/baking #1`); pepper blocks may not connect; the bell
   pepper medley plate block renders as the missing texture; add heated manual recipes; remove Veggies Delight's stuffed
   peppers (`merges/dishes #3`).
 - Ender's Delight: names do not render for most items.
@@ -1668,18 +1921,18 @@ Recorded in the Decisions column of each TODO row; this is the index. Nothing he
 | Vintage | Only nut mash, renamed Nut Butter, takes peanuts or acorns. Mason jar is the only jam jar. Pickled Sea Pickle = 5 sea pickles + salt. Fermented garlic honey 4 hearts = Health Boost II (already built) | `merges/dishes #7`, `dishes/jams #1`, `pickles-and-ferments #1 #10` |
 | Miner's | Before / after comparison graphic made (miners_delight.md 11). Haste: one Creative Engineering effect shared by all haste sources | `potions/effects #17` |
 | Rustic | Rustic pancake dropped for Supplementaries' (Stackable Pancake), which is an ingredient of the Rustic pancake plate. Cherry blossom foods take both leaf kinds. Pizza: dough - tomato sauce - dough; Supreme has topping slots (cheese, non-fish meat, fish, any mushroom, bell pepper in any raw / sliced / roasted form, onion). Maple foods: 50/50 maple syrup and honey split as the main ingredient type, per the food families. Fried dough removed. Pepper blocks do not connect (as is); medley plate renders correctly. New coffees' Caffeinated durations match the bean-input coffees | `members #11 #15 #16 #19 #20 #25 #27`, `merges/baking #1`, `merges/dishes #8`, `baking/baked-goods #15` |
-| Ender's | Donor-jar route (Miner's method) in case of licence issues; the shipped `enders_additions` member (MIT 1.1.4 art and data in our jar) is to be reviewed against this | `members #9` |
+| Ender's | Donor-jar route (Miner's method) in case of license issues; the shipped `enders_additions` member (MIT 1.1.4 art and data in our jar) is to be reviewed against this | `members #9` |
 | Ocean's | Calamari swaps run before the tentacle recipes are removed: already so in `oceansdelight/recipes.js`; retest SQ-CM-32 | `members #29` |
 
 Durian and pineapple pie (`baking/baked-goods #12`): retextured, block texture, rebuilt as pie block items. Pepper blocks stay unconnected and the medley plate renders correctly today (`members #27` closed).
 
-## 34. Creative Split CD carve: kitchen and food Java out of patcherMod (2026-11-01)
+## 34. Creative Split CD carve: kitchen and food Java out of Creative Common (2026-11-01)
 
 Creative Split wave 4 ([creative_split.md](creative_split.md) 7.6 step 4, TODO `creativesplit/cdcb #7`). **Status: built
-2026-11-01 (patcherMod 1.1.07, CD 1.0.0); not installed, nothing booted, waves 2 and 3 untested.** Same behaviour as
+2026-11-01 (Creative Common 1.1.07, CD 1.0.0); not installed, nothing booted, waves 2 and 3 untested.** Same behavior as
 before: no gameplay change, so no changelog bullet.
 
-### 34.1 What moved (patcherMod -> CD, `com.SaintAlfonzo.creativedelight`)
+### 34.1 What moved (Creative Common -> CD, `com.SaintAlfonzo.creativedelight`)
 
 - **Java (59 classes)**, same subpackages: `oven/` (with `client/`, `jei/`), `lunchbox/` (with `client/`), `cooking/`
   (remainder buffer, with `client/`), `food/` (cans, seasonings, placed-food Spice of Life, powdered sugar), `crops/`
@@ -1712,7 +1965,7 @@ before: no gameplay change, so no changelog bullet.
   - Scripts: `cd_core.js` registers CDConfig with `global.NCH.registerConfig`, so `NCH.cfg(..., 'COOKING')` (oven
     ingredient counts) and `'CROP_DROPS'` resolve unchanged; `soil_yield.js` loads `CDConfig` directly.
 - **Since 2026-11-02 (Creative Split wave 5, [creative_worldgen.md](creative_worldgen.md)): Baby Mobs left CD for Creative Worldgen** (`development/creativeWorldgen/members/babymobs`); the row below is the wave 4 record. Incubation Additions stays.
-- **Members**: Baby Mobs (`baby_mobs`) and Incubation Additions (`incubation_additions`) are nested
+- **Members**: Baby Mobs (`babymobs`) and Incubation Additions (`incubation_additions`) are nested
   (`development/creativeDelight/members/babymobs`, `.../incubation`; Gradle projects `:babyMobs`, `:incubationAdditions`
   unchanged, `bundled_in=creativeDelight`). `replaces_jars` moves their standalone jars out of `mods/` at install; their
   `IN_TREE_MODS` rows and `mod_sides.md` rows are gone. Both get a `[members]` switch in CD's config (CD scripts have no
@@ -1748,11 +2001,24 @@ from `creativecompat-common.toml`, else `creativeengineering-common.toml`). CD f
 WTHIT line; `CampfireRainTicks`, `WthitCampfire` and the `#creativecommon:campfire/*` tags stay in Common. The
 Ender's endstone stove damage id is CD's tag `creativedelight:stoves` (`data/creativedelight/damage_tags/`), included
 by Common's `fire` and `burn_tick`. Tests SQ-CFR-01 to -08, CQ-CFR-01.
+Since 2026-11-17 (plan_post_scratch_1115 G3, G7.8, G7.13, G7.14) `campfire/CampfireTorch`: a torch (a `TorchBlock`
+item, not redstone) lights an unlit dry campfire and is used up; soul torches only soul campfires (registry path
+"soul"); refused with the extinguish sound where `CampfireRain` would douse it; tooltip "Requires a spark or flame to
+light" ("soulflame") on every `CampfireBlock` item while Unlit Campfire is loaded, plus a torch line. Switches
+`[campfire] torchLights`, `torchConsumed`, `torchRainRefuses`, `soulflameRule`, `unlitTooltip`. Tests SQ-PS15-24 to
+-26, CQ-PS15-05.
+Since 2026-11-17 (plan_post_scratch_1115 G11, TODO `#22`) `campfire/CampfireEnd`: campfires cannot burn in the End.
+Flint and steel or a fire charge on an unlit dry campfire there is refused at the click (extinguish sound, no durability
+or charge used, `RightClickBlock` at HIGH); a torch is refused the same way inside `CampfireTorch`; a campfire lit any
+other way (placed lit, dispenser, burning projectile, commands, other mods) is put out on its first lit server tick
+(`CampfireRainMixin` calls `CampfireEnd.tick` before the rain rule: fizz, dowse smoke, unlit; food stays). Soul
+campfires (registry path "soul") are exempt. Switch `[campfire] endUnlightable` (default true). Ordinary fire blocks in
+the End are Creative Common's. Tests SQ-PS15-30, -31.
 
 ### 34.3 Install and tests
 
 Install with the game closed, all together: `./gradlew :creativeCommon:installToMods :creativeCompat:installToMods
-:creativeCalendar:installToMods :creativeDelight:installToMods :creativeBrewing:installToMods --offline` (patcherMod
+:creativeCalendar:installToMods :creativeDelight:installToMods :creativeBrewing:installToMods --offline` (Creative Common
 1.1.07 with CB phases 2 and 3 and this carve; CD requires `[1.1.07,)`). Scratch SQ-CDJ4-01 to -08
 ([scratch_queue.md](testing/scratch_queue.md)), after SQ-CS2, SQ-CMP and SQ-CBJ4 pass. In game: CDJ4-C1 oven (bake,
 leftover slot, WTHIT "Holding" line), CDJ4-C2 lunchbox (Netherite upgrade, dye, Slots line), CDJ4-C3 seasoning and an
@@ -1767,10 +2033,10 @@ were repointed to the new class names but not rerun.
 
 Recorded from the owner's notes; none of it is built yet. TODO rows carry the same text.
 
-- **Oceanic Delight** becomes a donor jar (Miner's route, section 15): the upstream jar is read at runtime, nothing of it in the CD jar. Removes the licence conflict of 28.1 (`framework #3`). The fishing net overlay is redone as our own code.
+- **Oceanic Delight** becomes a donor jar (Miner's route, section 15): the upstream jar is read at runtime, nothing of it in the CD jar. Removes the license conflict of 28.1 (`framework #3`). The fishing net overlay is redone as our own code.
 - **Food dict:** fruit juice keys are `fruit_juice_` (`framework #4`).
 - **Generators:** cans, food types, placeable and mortar all move into the CD tree, can startup data included (`framework #7`).
-- **Rustic:** every pepper colour and pepper medley stays; the Veggies Delight peppers and stuffed peppers are dropped (`members #14`, `#30`). Fried foods and calamari have no overlap now (`members #18`). The Rustic pancake block and Supplementaries' pancake stay; only Rustic's single pancake item is removed (`members #15`).
+- **Rustic:** every pepper color and pepper medley stays; the Veggies Delight peppers and stuffed peppers are dropped (`members #14`, `#30`). Fried foods and calamari have no overlap now (`members #18`). The Rustic pancake block and Supplementaries' pancake stay; only Rustic's single pancake item is removed (`members #15`).
 - **Vintage Mixed Seeds** are built as written in vintage_delight.md 2.3a (`members #32`).
 - **Floral enchantment pot** is hosted in Creative Compat ([creative_compat.md](creative_compat.md); `potions/enchanting #7`).
 - **Just a Well tank** (`farming/crops #30`) waits for the Hearth and Harvest port.
@@ -1852,7 +2118,7 @@ Keep-or-convert list (files under `kubejs/data/creativedelight/kubejs/`; `rustic
 | `delightful/recipes.js` | Roasted Acorn: `fruitCook` (nuts are in the raw/fruit type); Sinigang grid: `mealCraft` | Baklava (owner: not a family row), milkshakes, nut dough, knives |
 | `alexsdelight/recipes.js` | catfish: `fishSlice`; acacia blossom soup, kangaroo stew: `soupCraft`; kangaroo and lobster pasta: `mealCraft` | none |
 | `farmersdelight/recipes.js` | fried egg: `eggCook`; salmon, cod: `fishSlice`; 6 broth soups and stews: `soupCraft`; 10 meals (fried rice, mushroom rice, fish stew, pasta with mutton, vegetable noodles, ratatouille, pasta with meatballs, dumplings, squid ink pasta, dog food): `mealCraft`; fruit salad: `saladCraft` + `assemble`; mutton wrap: `wrapAssemble`; 11 assemblies (barbecue stick, grilled salmon, bacon and eggs, salmon, cod and kelp rolls, rice medley, roasted mutton chops, shepherd's pie, stuffed potato, steak and potatoes): `assemble` | bread from dough (bread is not a family), salvaging cuts (owner), bone broth and cooked rice from broth (ingredients), cabbage rolls (raw, no bowl), barbecue stick shapeless (the skewer family is shaped: a recipe change), shepherd's pie shapeless and steak and potatoes shaped (no hand call for a bowl meal), gleaming salad feast, pumpkin pie from FD slices, machine and fluid rows |
-| `minecraft/golden.js` | golden carrot, golden apple: `goldenGild` (grid ring, heated mixer 6, Arc Furnace 5); enchanted golden apple: `goldenEnchant` | none; `create/golden.js` and `immersiveengineering/golden.js` folded in and deleted (copies in `development/creativeDelight/moved_code_backup/2026-11-01-framework12/`) |
+| `minecraft/golden.js` | golden carrot, golden apple: `goldenGild` (grid ring, heated mixer 6, Arc Furnace 4 since 2026-11-16); enchanted golden apple: `goldenEnchant` | none; `create/golden.js` and `immersiveengineering/golden.js` folded in and deleted (copies in `development/creativeDelight/moved_code_backup/2026-11-01-framework12/`) |
 
 Not converted, not named in the row: heatless and wrap rows of `veggiesdelight/cooking.js` and `fungidelight/cooking.js`
 (QoL-5 files), `corn_delight/recipes.js` corn soup, `endersdelight/` (being reworked by the Ender's stream the same day),
@@ -1879,7 +2145,7 @@ Live: SQ-CDFW-05 to -08 (a removal by tag input, as for pear and persimmon, is t
 
 ## 36. Oceanic and Ender's Delight on the donor route (2026-11-01)
 
-Owner decisions of 33.1 (Oceanic, `framework #3`) and `members #9` (Ender's, "in case of licence issues"), built the same day.
+Owner decisions of 33.1 (Oceanic, `framework #3`) and `members #9` (Ender's, "in case of license issues"), built the same day.
 Both follow section 15 and the Miner's method: the unmodified upstream jar sits in a donor folder of the game directory,
 sha1-pinned in the member's `upstream/UpstreamJars`, read at load into two bottom built-in packs (`DonorJars`, `BuiltInPacks`,
 `MemoryPackResources` from `development/shared/`); nothing of it is in our jar (`checkNoUpstreamResources` on the build,
@@ -1891,7 +2157,7 @@ sha1-pinned in the member's `upstream/UpstreamJars`, read at load into two botto
 | `endersAdditions`, mod id `enders_additions`, `1.1.4-ce-19.2-03` (since 2026-11-02 inside `repackedEnds` -03, `1.1.4-ce-19.2-04`; section 39) | `enders_upstream/endersdelight-1.1.4.jar` | `d1541d70...` | Modrinth 2uEhdGKt / Jaf9wxnO |
 
 - **Oceanic** (ocean_delight.md 5.6): the repack is replaced by our own code (47 items, 8 blocks, Instant Breath, three
-  potions, the loot modifier type, all upstream ids). The licence conflict of 28.1 no longer matters: no upstream class or
+  potions, the loot modifier type, all upstream ids). The license conflict of 28.1 no longer matters: no upstream class or
   file ships, and the MIT notice is dropped with them. The fishing net is our own item reading the pack's tags; its five loot
   tables moved to `kubejs/data/creativedelight/loot_tables/gameplay/fishing_net/` (a new CD `dataTrees` entry), ids
   `creativedelight:gameplay/fishing_net/*`. Project renamed in root `settings.gradle` and `bundle_members`.
@@ -1926,7 +2192,7 @@ Plan, nothing built:
    server and clients get `enders_upstream/` with the 1.2.2 file.
 5. Same checks as Oceanic: SQ-DNR rows for a missing and a wrong jar, an old world with End plants.
 
-The 1.2.2 licence stays ARR; this is the Miner's method, no copied file. The open question from `members #9` (does the 1.1.4
+The 1.2.2 license stays ARR; this is the Miner's method, no copied file. The open question from `members #9` (does the 1.1.4
 MIT grant cover shared content) becomes moot for the new member.
 
 ### 38.2 Cooking and food mods not in Creative Delight
@@ -1939,7 +2205,7 @@ Harvest, Roll, Large Meals, Barbeque's, Cooking for Blockheads Additions, Baby M
 |---|---|---|
 | Veggies, Vintage, Fungi, Miner's, Display Delight ports (`backported*`) | Own jars, pack rows already in CD trees | Bundling is `members #1`; Display is not in that list |
 | Ender's Delight 1.2.2 | Standalone ARR jar | To become a member (38.1) |
-| Fruits Delight, Farmer's Respite, Corn Delight, More Delight, Abnormals Delight, Alex's Delight, Quark Delight, Hostile Delight | Standalone jars, CD script folders for their rows | Third-party; can only nest if MIT/repack-able or by donor route; licences not yet checked per mod |
+| Fruits Delight, Farmer's Respite, Corn Delight, More Delight, Abnormals Delight, Alex's Delight, Quark Delight, Hostile Delight | Standalone jars, CD script folders for their rows | Third-party; can only nest if MIT/repack-able or by donor route; licenses not yet checked per mod |
 | Chefs Delight, Engineers Delight, KubeJSDelight | Standalone | No CD folder and no integration found |
 | Storage Delight | `repackedStorage` own jar, not a member | Built but not nested |
 | Cooking for Blockheads | Standalone, ARR | Stays; `blockheads_additions` is the member |
@@ -1951,8 +2217,8 @@ the first to decide.
 
 **Owner note 2026-11-06 (repack investigation, Fruits / Hostile / More):**
 - **More Delight: repack** (MIT; 6 classes, no mixins, Ocean's pattern). `TierRegistry` replaced for the knife stats (fixes SQ-MRD-01), `ItemRegistry` for fast toasts and the Cheese Toast. Do first.
-- **Hostile Delight: repack** (AFL 3.0, Canned Goods precedent: `replaced_classes`, AFL section 6 marks, overlay GPL-3.0-only). Needed for `mod-additions #43` (native tooltips, effects as food properties) and B4/B11; the rest of the 11-04 plan stays KubeJS/data. Upstream `mods.toml` says 1.0.0, so the repack version must sort above it.
-- **Fruits Delight: status quo.** Standalone ARR jar plus the CD fix mixins (version-gated to 0.5.11). Revisit only if its Java behaviour must change; then prefer an LGPL-2.1 port of 1.1.3 (Barbeque's precedent; 1.20.1, bundles Registrate/MixinExtras/l2serial) over the donor route.
+- **Hostile Delight: repack** (AFL 3.0, Canned Goods precedent: `replaced_classes`, AFL section 6 marks, overlay GPL-3.0-only). Needed for `mod-additions #43` (native tooltips, effects as food properties) and B4/B11; the rest of the 2026-11-04 plan stays KubeJS/data. Upstream `mods.toml` says 1.0.0, so the repack version must sort above it.
+- **Fruits Delight: status quo.** Standalone ARR jar plus the CD fix mixins (version-gated to 0.5.11). Revisit only if its Java behavior must change; then prefer an LGPL-2.1 port of 1.1.3 (Barbeque's precedent; 1.20.1, bundles Registrate/MixinExtras/l2serial) over the donor route.
 
 
 ### 38.3 Drinks, pancakes, reviews, release numbers
@@ -1987,11 +2253,11 @@ Question: does a `portedEnders` donor member help the mod or make changes easier
 
 - Ender's 1.2.2 has 30 classes, **no mixins, no entities**. Every pack change to it today is data: dict rows, recipes, tags,
   loot, merges, cans, compost (CD `kubejs_startup/endersdelight/`, `endersdelight/*.js`), plus damage tags and the
-  `ShieldConfig` default naming `endersdelight:phasing` in patcherMod. None edits its code.
+  `ShieldConfig` default naming `endersdelight:phasing` in Creative Common. None edits its code.
 - The donor route would rewrite those 30 classes (stove block entity and renderer, Phasing effect, `wasWatered`,
   JEI plugin) with old-world risk, and the unmodified jar would still have to be on every client and server as the
   `enders_upstream/` file. The jar leaves `mods/` but nothing leaves the install.
-- The only gain is freedom to change Java. A mixin does that without a licence problem (the pack already mixes into
+- The only gain is freedom to change Java. A mixin does that without a license problem (the pack already mixes into
   ARR Cooking for Blockheads), and nothing planned needs it.
 
 Decision (final, owner 2026-11-02): no donor member. Ender's stays its own ARR jar in `mods/`. The `enders_additions` content (1.1.4:
@@ -2003,17 +2269,17 @@ TODO `members #46`. Nothing built.
 
 ### 38.6 Salt, Create: The Salt, Canned Goods and Golden Food into CD (owner, 2026-11-02)
 
-| Mod | Jar | Licence | Size | Route | Pack code already in CD |
+| Mod | Jar | License | Size | Route | Pack code already in CD |
 |---|---|---|---|---|---|
 | Salt | `salt-1.19.2-1.2.4.1.jar` (`salt`) | MIT | 76 classes, access transformer | repack member (references checked: plan J2) | `salt/SaltBlockTicks`, 3 salt mixins |
 | Create: The Salt | `create_salt 1.19.2-1.1.0.jar` (`create__the_salt`) | MIT | 1 class, data | repack member, loads only with Create | none found |
-| Canned Goods | `CannedGoods-1.19.2-3.jar` (`canned_goods`) | AFL 3.0 (keep notice, mark changes) | 87 classes | repack member | golem colour and renderer mixins, `CanPagesJEI`, can types |
+| Canned Goods | `CannedGoods-1.19.2-3.jar` (`canned_goods`) | AFL 3.0 (keep notice, mark changes) | 87 classes | repack member | golem color and renderer mixins, `CanPagesJEI`, can types |
 | Golden Food | `goldenfood-1.19.2-2.0.0.jar` (`goldenfood`) | **All rights reserved** | 17 classes (cakes, enchanted foods, anvil event) | donor route (Miner's method) or own rewrite; cannot be repacked | `goldenfood/` scripts only (placeable, food types) |
 
 Mod ids and registry namespaces stay (old worlds), display names "<Name> (Creative Delight)", rows merged into the CD row of
 `mod_sides.md`, old jars displaced by `:creativeDelight:installToMods`, same `members #10` cutover. Golden Food is the one
 place the donor route earns its cost: folding an ARR mod in leaves no other route. The Salt references were checked (plan_creative_delight.md J2): Creative Brewing and the surface code do not use Salt (that grep hit was
-`basalt`); users are CD, the Vintage member, pack KubeJS, patcherMod's JEI world tab and `salt-common.toml`. Golden Food is a donor member
+`basalt`); users are CD, the Vintage member, pack KubeJS, Creative Common's JEI world tab and `salt-common.toml`. Golden Food is a donor member
 (owner: yes). Rows `members #47` to `#50`; plan J2 to J4. Built and installed 2026-11-02 night (section 39).
 
 ## 39. Built 2026-11-02 night: Salt, Create: The Salt, Canned Goods, Golden Food, the Ender's fold
@@ -2024,19 +2290,19 @@ repack plugin's `replaced_classes` is now used for direct edits of upstream clas
 entity and renderer). Swap lists carry CD's item merges (`merges`, `requires`; [item_merges.md](item_merges.md) 6). Run
 record, install state and follow-ups: [plan_creative_delight.md](plan_creative_delight.md) section K.
 
-## 40. Licence audit (2026-11-04, plan_cb_publish.md Step 2)
+## 40. License audit (2026-11-04, plan_cb_publish.md Step 2)
 
 Audit of `creativedelight-1.1.0.jar` (23:35) and its 20 nested members, every file hash-compared against the
 `*_upstream/` donors, the CfB, Incubation and Ender's 1.2.2 jars and every jar in `mods/`. Summary row in
 [creative_brewing.md](creative_brewing.md) 9.2. The CfB and Incubation members were folded into CD's own jar (M8) as
 code plus built-in packs `packs/cookingforblockheads/`, `packs/incubation/`.
 
-| Part | Source licence | In the jar | Verdict |
+| Part | Source license | In the jar | Verdict |
 |---|---|---|---|
 | CD own code (182 classes) | own, GPLv3 | `creativedelight-LICENSE.txt`, `GPL-3.0-only` | OK |
 | CfB pack: 19 fruit basket textures | were byte copies of planks (Quark, Botania, Architects Palette, myrtrees, IE, Upgrade Aquatic, D&D, vanilla) | **no: built on the client since 2026-11-05** (`compat/art/CompartmentArt`) | OK |
 | CfB pack: 38 rack textures | were recolours of CfB's rack art with plank palettes | **no: built on the client since 2026-11-05** | OK |
-| Incubation pack: 11 nest, egg and crate PNGs | were 6 copies and 5 colour-mapped Incubation textures (Abnormals License) | **no: built on the client since 2026-11-05**; the owner's 2 egg item PNGs stay | OK |
+| Incubation pack: 11 nest, egg and crate PNGs | were 6 copies and 5 color-mapped Incubation textures (Abnormals License) | **no: built on the client since 2026-11-05**; the owner's 2 egg item PNGs stay | OK |
 | `powdered_sugar_block.png` | IW `vitrified_sand` recolour (LGPLv3; owner confirmed 2026-11-05, `make_moss_candidates.py` output) | yes | OK: IW notice added 2026-11-05 |
 | `powdered_sugar_bucket.png` | `make_psugar.py` `bucket_soft` (byte-identical): vanilla powder snow bucket recoloured | yes | low ([creative_brewing.md](creative_brewing.md) 9.3) |
 | display | Display Delight LGPLv3, 5 Farmers 3D models (MIT); tray textures are FD's (MIT) | LICENSE + NOTICE (LGPL text, MIT) | OK; NOTICE names FD's tray textures (2026-11-05) |
@@ -2053,7 +2319,7 @@ code plus built-in packs `packs/cookingforblockheads/`, `packs/incubation/`.
 | hearth (port) | Hearth and Harvest 1.4.1, MIT | MIT NOTICE; `mod_license` `MIT (upstream assets) / GPL-3.0-only` (2026-11-05) | OK |
 
 Repacks: every upstream entry is byte-identical or a listed replacement; no upstream ships a LICENSE file, so our NOTICE is
-the only licence text. No member needs removing. Pack folder, not audited: the 12 Ender's retextures in
+the only license text. No member needs removing. Pack folder, not audited: the 12 Ender's retextures in
 `kubejs/assets/endersdelight/`.
 
 Fixes: TODO `licence/cd #1` (CfB baskets and racks), `#2` (Rustic crate placeholders), `#3` (notices and the sugar
@@ -2071,14 +2337,14 @@ vanilla pack), and serves them as the hidden resource pack `creativedelight_comp
 (added in `CompartmentPacks`; resource packs and kubejs/assets still override). Recipes in `compat/art/ArtRecipes`:
 
 - 19 fruit baskets: the wood's planks as they are.
-- 19 spice racks: CfB's `spicerack.png` palette-swapped with the planks' colours (textureswapper/palette_swap.py's default
+- 19 spice racks: CfB's `spicerack.png` palette-swapped with the planks' colors (textureswapper/palette_swap.py's default
   mode, ported in `Recolour`); 19 tool racks: CfB's `tool_rack.png` the same way, its 6 hook pixels kept.
 - Incubation: duck and goose nests (block, item) = `hay_nest`, duck eggs = `duck_eggs`, goose eggs = `turkey_eggs`; emu
-  eggs and the 4 duck / goose crate faces = Incubation's turkey eggs and chicken crate through a fixed colour map.
+  eggs and the 4 duck / goose crate faces = Incubation's turkey eggs and chicken crate through a fixed color map.
 - A wood whose mod is missing falls back to oak planks; an Incubation row only builds with its mod loaded.
 
 Checked offline: 66 of 68 equal the removed PNGs byte for byte; the two vertical treated wood racks differ in 30 and 20
-pixels between equally bright colours (Python set order broke the tie in the owner's art). The 68 PNGs left the source
+pixels between equally bright colors (Python set order broke the tie in the owner's art). The 68 PNGs left the source
 tree; `gen_cfb_racks.py` no longer copies rack art; `textureswapper/rack/` keeps the reference art. Tests CQ-LCA-01 to -04.
 
 
@@ -2114,7 +2380,11 @@ looks in every in-tree jar's assets for a KubeJS item's sprite. Jar built, not i
   `data/creativeengineering/moonlight/soft_fluids/`, ids unchanged: Moonlight 2.3.7 `SoftFluidRegistry.get` has no alias
   (only `selene`/`minecraft` to `moonlight`), so a namespace change would empty filled jars in saves (as found in 27). The three
   hand-written drink soft fluids now name `creativedelight:` in `equivalent_fluids`. `tools/gen_soup_soft_fluids.py`
-  writes there and ignores its own files when it scans installed jars for coverage.
+  writes there and ignores its own files when it scans installed jars for coverage. A Forge fluid with the same id as a
+  soft fluid must be in that soft fluid's `equivalent_fluids` (the tool's `EQUIVALENT` map): Moonlight registers a soft
+  fluid for every Forge fluid no soft fluid lists, under the fluid's id, and a clash logs `Adding duplicate key
+  moonlight:soft_fluids / <id>` at load and at each login. Bone broth (Forge fluid since 2026-11-20) is listed since
+  2026-11-29 (TODO dishes/ingredients #36).
 - **Startup folder:** `kubejs_startup/creativeengineering/` merged into `kubejs_startup/creativedelight/` (13 files). The
   whole `kubejs_startup/` tree of a jar is one script pack (`JarStartupScripts`), so the folder name changes no scope or
   pack order; same-priority files keep their walk order. `gen_out.py` (member scripts) and `gen_compost_values.py` put
@@ -2124,3 +2394,27 @@ looks in every in-tree jar's assets for a KubeJS item's sprite. Jar built, not i
   (`global.has('neapolitan', ef.climbing)`), so CD alone skips it.
 - Built 2026-11-06 (Common and CD in build/libs), not installed. Tests SQ-CDFL-01 to -04, CQ-CDFL-01.
   Scratch r1106cbp 2026-11-06: SQ-CDFL-01 to -04 PASS (-04 static: soft fluid JSONs); CQ-CDFL-01 open.
+- 2026-11-17 (plan_rules_fixes.md P3b): every server and client script binds `global.NCH.forPack('creativedelight')`
+  (ids unchanged, `CD.recipes` already bound them); LootJS names `CD/` through `R.logName`; startup registrations through
+  `global.reg.forPack`; dict keys for literals; Java member checks ask `CDConfig.member` or the new `CDConfig.on` (Farmer's
+  Delight checks deleted, it is mandatory); scripts use `global.CD.on` for members and `global.has` for Creative Brewing's;
+  14 trades through `global.trades.villager`; food rebuilds as absolute rows; Engineer's Delight flour merged into
+  Create's (`swaps/merges_tmted.json`); its crusher flour recipes removed by script; Vintage advancements dropped; Oven
+  and Copper Pot pop XP without unlocking recipes; Barbeques calls the seasoning framework directly; requires Creative
+  Loot. Queue SQ-RFX-07 to -15, CQ-RFX-03, SQ-AV-02, -03, SQ-PST-10c.
+
+## 41. Wave 2 carve: wood composters and honeycomb shearing from Creative Common (2026-11-24)
+
+TODO `creative-common-publish #18`, rulings W2-8 and W2-9 ([plan_wave2_publish.md](plan_wave2_publish.md)).
+
+- **Wood composters:** `farm/composter/` (`WoodComposters`, `WoodComposterBlock`, `WoodComposterItem`), registered from the
+  constructor. Ids `creativedelight:<wood>_composter` for the 12 woods (twisted, ancient, blossom and azalea only with
+  their mods); blockstates, models, textures (copied unchanged; provenance row in `texture_sources/sources.csv`), loot
+  tables and lang moved with them. Recipes and tags: `kubejs/data/creativedelight/kubejs/creativedelight/composters.js`
+  (`#creativedelight:composters`); dict keys `i.composter_<wood>` and `i.t_composters` kept with the new values. Old
+  `creativecommon:` ids: `swaps/common_composters.json`. Texture credit (Quark and Architect's Palette plank palettes,
+  ruling W1): Delight's `NOTICE-thirdparty-various.txt`. Mechanics: [composting.md](composting.md) section 3.
+- **Honeycomb shearing:** `mixin/minecraft/BeehiveHoneycombMixin`, `CDConfig.BEES` `[bees] honeycombMultiplier` (default
+  1, the pack 2). The constructor copies an old `[bees]` from `creativecommon-common.toml` once before registering the
+  config (`CDConfig.COMMON_FILE`, `COMMON_SECTIONS`). Mechanics: [bee_nests.md](bee_nests.md) section 4.
+- Tests: CM-16 (SQ-CM-42 old-save swap, SQ-CM-43), SQ-FCK-24 and SQ-FCK-25 (carry-over); SQ-FCK-12, -13 read Delight's file.

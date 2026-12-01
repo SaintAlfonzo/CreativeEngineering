@@ -1,11 +1,11 @@
 # Large Meals: overlap and integration report
 
 Investigation written 2026-10-30 for TODO `largecontent/mod-additions #12` (the Large Meals part). **BUILT 2026-11-01** (build notes in
-section 4.2): member `backportedLargeMeals 1.3.0-ce-19.2-01` nested in the Creative Delight jar; installed in `mods/` (CD jar 11-02 14:01), scratch run r1102b (8), not played (deep scan 2026-11-02).
+section 4.2): member `backportedLargeMeals 1.3.0-ce-19.2-01` nested in the Creative Delight jar; installed in `mods/` (CD jar 2026-11-02 14:01), scratch run r1102b (8), not played (deep scan 2026-11-02).
 **Owner decisions D1-D9 answered 2026-11-01** (section 5); the sections below are updated to match.
 Jar: `devmods/toBackport/largemeals-1.20.1-1.3.0.jar`, unpacked to `DecompiledMods/largemeals-1.3.0/`, code in
-`DecompiledMods/largemeals-1.3.0-src/` (7 classes). Forge 1.20.1 only, so a **port is needed**. Licence **All Rights
-Reserved**: donor-jar route (jar kept unmodified in `largemeals_upstream/`, our code written from behaviour). The code
+`DecompiledMods/largemeals-1.3.0-src/` (7 classes). Forge 1.20.1 only, so a **port is needed**. License **All Rights
+Reserved**: donor-jar route (jar kept unmodified in `largemeals_upstream/`, our code written from behavior). The code
 is thin: every class extends Farmer's Delight (MIT) `FeastBlock` / `ConsumableItem`, and FD 1.19.2-1.2.4 has the same
 constructors and `ModItems.foodItem / bowlFoodItem / basicItem` helpers (checked with `javap`). "Large Meals" is not
 abbreviated in this file. Test prefix `LGM-`.
@@ -16,6 +16,16 @@ asks for it by name. Upstream bugs are fixed (3.5).
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=aac6635185ce -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Testing 3), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `largecontent/mod-additions #12` | Testing | none | Overlap analysis of five small farming mods, then per-mod ports |
+| `largecontent/mod-additions #40` | Testing | S~ C P T | Large Meals 1.3.0 port |
+| `mod-updates #1` | Testing | SQ-LGM-07 | Full omurice block drops the block and a bowl |
+<!-- generated:status_index end open_work -->
+
 | Part | Where | Status |
 |---|---|---|
 | Inventory: 18 items + 3 feast blocks, no effects of its own (FD Comfort / Nourishment, vanilla Regeneration), 16 recipes, 2 GLMs, 3 block loot tables, 5 Diet tags, 15 advancements | 1, 3 | read from jar and code |
@@ -24,7 +34,7 @@ asks for it by name. Upstream bugs are fixed (3.5).
 | Already wired in the pack | 2.2 | 13 Display Delight `lm_` blocks (excluded prefix), 4 Spice of Life complexity entries (dead today) |
 | Fold-in | 4 | 21 steps planned |
 | Decisions | 5 | D1-D9 answered 2026-11-01 |
-| Build | 4.2 | BUILT 2026-11-01 (member + CD scripts + Display Delight `lm_`); in `mods/` since the CD jar of 11-02 14:01, not played; `/dumpall`, can generator, compost and `/cdevgen` wait on the game |
+| Build | 4.2 | BUILT 2026-11-01 (member + CD scripts + Display Delight `lm_`); in `mods/` since the CD jar of 2026-11-02 14:01, not played; `/dumpall`, can generator, compost and `/cdevgen` wait on the game |
 | Tests | 8 | LGM-01..24 in game: none run. Scratch r1102b (2026-11-02): SQ-LGM-01 to -09 PASS; SQ-LGM-10 FAIL (Chicken Curry recipe ids clash with Ender's, 8); CQ-LGM-11 waits for the client round |
 
 - **Jar:** 156 files, no jarjar. `mods.toml` authors FoundWiz, jamb.
@@ -312,40 +322,40 @@ crafts; Large Meals Chicken Curry has no recipe at all: `creativedelight:farmers
 `endersdelight/additions.js`, KubeJS keeps the last (`Duplicate recipe for id`). Needs a distinct id (for example
 `lm_chicken_curry`); LGM-12 and LGM-13 wait on it.
 
-| ID | Test | Pass |
-|---|---|---|
-| LGM-01 | Boot with the CD jar | no `Failed to parse` naming `largemeals`; no `Item is not food: largemeals` from Spice of Life |
-| LGM-02 | JEI search "@largemeals" | 18 items, each with a recipe or a loot / info source |
-| LGM-03 | Cook Potato Soup in the pot with a bowl | soup out; without a bowl the pot holds the meal |
-| LGM-04 | Cook Sweet Berry Custard | needs a glass bottle; stacks to the D-rule size |
-| LGM-05 | Kill 20 sheep with a knife | about half drop a raw rack; with a non-knife none |
-| LGM-06 | Kill a burning sheep with a knife | cooked rack |
-| LGM-07 | Cut raw and cooked rack | 4 mutton chops / 4 cooked mutton chops |
-| LGM-08 | Cook raw rack in furnace and on campfire | cooked rack (B2) |
-| LGM-09 | Place Omurice, serve 4 with bowls | 4 Bowl of Omurice, then leftovers bowl |
-| LGM-10 | Break a full and a part-eaten feast | full: the feast item; part-eaten: a bowl |
-| LGM-11 | Feast Plating JEI tab | three Large Meals pages |
-| LGM-12 | Hover both curries | "Chicken Curry" (Large Meals) and "End Chicken Curry" (Ender's); Ender's recipes and old saves unaffected |
-| LGM-13 | Heatless crafts in JEI | one `_manual_only` per pot meal, absent from the mechanical crafter |
-| LGM-14 | Display Delight: place a Rice Pudding | placed block shows, picks back up |
-| LGM-15 | Eat Hearty Lunch | Regeneration 5 s and Nourishment 3 min; Spice of Life counts complexity 6 |
-| LGM-16 | Eat the four complexity foods and the other 14 | no `Item is not food` warning; SoL food list shows each once; the three feast servings count from the placed block and from the hand |
-| LGM-17 | Roasted Rack feast: both pot recipes | raw-rack and cooked-rack recipes each give the feast; the grid craft appears as heatless only |
-| LGM-18 | Egg recipes with a duck, goose, parrot and turtle egg; a dragon egg | the four accepted by Tomato Egg Soup, Omurice, Sweet Berry Custard; the dragon egg rejected |
-| LGM-19 | Sheep kill with a knife | rack drop listed in the Knife and Machete Drops JEI tab |
-| LGM-20 | Display Delight: all 13 `lm_` blocks | each places and picks back up |
-| LGM-21 | Hover all 13 Large Meals foods that have an `lm_` block | each shows the placeable tooltip line |
-| LGM-22 | Eat Pufferfish Broth | Comfort 1 min and Nausea about 5 s; no poison |
-| LGM-23 | Can Omurice, Mushroom Pot Pie and Roasted Rack of Mutton (placed block + cans), then open each can | can crafts; uncanning gives servings |
-| LGM-24 | JEI uses of the raw and cooked mutton rack | no can recipe |
+- [ ] **LGM-01:** Boot with the CD jar -> no `Failed to parse` naming `largemeals`; no `Item is not food: largemeals` from Spice of Life
+- [ ] **LGM-02:** JEI search "@largemeals" -> 18 items, each with a recipe or a loot / info source
+- [ ] **LGM-03:** Cook Potato Soup in the pot with a bowl -> soup out; without a bowl the pot holds the meal
+- [ ] **LGM-04:** Cook Sweet Berry Custard -> needs a glass bottle; stacks to the D-rule size
+- [ ] **LGM-05:** Kill 20 sheep with a knife -> about half drop a raw rack; with a non-knife none
+- [ ] **LGM-06:** Kill a burning sheep with a knife -> cooked rack
+- [ ] **LGM-07:** Cut raw and cooked rack -> 4 mutton chops / 4 cooked mutton chops
+- [ ] **LGM-08:** Cook raw rack in furnace and on campfire -> cooked rack (B2)
+- [ ] **LGM-09:** Place Omurice, serve 4 with bowls -> 4 Bowl of Omurice, then leftovers bowl
+- [ ] **LGM-10:** Break a full and a part-eaten feast -> full: the feast item; part-eaten: a bowl
+- [ ] **LGM-11:** Feast Plating JEI tab -> three Large Meals pages
+- [ ] **LGM-12:** Hover both curries -> "Chicken Curry" (Large Meals) and "End Chicken Curry" (Ender's); Ender's recipes and old saves unaffected
+- [ ] **LGM-13:** Heatless crafts in JEI -> one `_manual_only` per pot meal, absent from the mechanical crafter
+- [ ] **LGM-14:** Display Delight: place a Rice Pudding -> placed block shows, picks back up
+- [ ] **LGM-15:** Eat Hearty Lunch -> Regeneration 5 s and Nourishment 3 min; Spice of Life counts complexity 6
+- [ ] **LGM-16:** Eat the four complexity foods and the other 14 -> no `Item is not food` warning; SoL food list shows each once; the three feast servings count from the placed block and from the hand
+- [ ] **LGM-17:** Roasted Rack feast: both pot recipes -> raw-rack and cooked-rack recipes each give the feast; the grid craft appears as heatless only
+- [ ] **LGM-18:** Egg recipes with a duck, goose, parrot and turtle egg; a dragon egg -> the four accepted by Tomato Egg Soup, Omurice, Sweet Berry Custard; the dragon egg rejected
+- [ ] **LGM-19:** Sheep kill with a knife -> rack drop listed in the Knife and Machete Drops JEI tab
+- [ ] **LGM-20:** Display Delight: all 13 `lm_` blocks -> each places and picks back up
+- [ ] **LGM-21:** Hover all 13 Large Meals foods that have an `lm_` block -> each shows the placeable tooltip line
+- [ ] **LGM-22:** Eat Pufferfish Broth -> Comfort 1 min and Nausea about 5 s; no poison
+- [ ] **LGM-23:** Can Omurice, Mushroom Pot Pie and Roasted Rack of Mutton (placed block + cans), then open each can -> can crafts; uncanning gives servings
+- [ ] **LGM-24:** JEI uses of the raw and cooked mutton rack -> no can recipe
 
 ## 9. History
 
 - 2026-11-04 (plan_meals_rolls_bbq.md A): Pufferfish Broth Nausea 5 s; feast cans for the three feasts; pot pie and plate-meal family overrides; LGM-21..24 added. Built into the CD jar; generator output waits for `/dumpall`.
-- 2026-11-02 (deep scan): CD jar with the member in `mods/` since 11-02 14:01; scratch r1102b: SQ-LGM-01 to -09 PASS, SQ-LGM-10 FAIL (curry recipe id clash with Ender's).
+- 2026-11-02 (deep scan): CD jar with the member in `mods/` since 2026-11-02 14:01; scratch r1102b: SQ-LGM-01 to -09 PASS, SQ-LGM-10 FAIL (curry recipe id clash with Ender's).
 - 2026-11-02: Roasted Rack pot recipes: a carrot added to each, both at 6 ingredients (dearer one loses a rice); deviation accepted.
 - 2026-11-01: BUILT (4.2): member, scripts, Display Delight `lm_`, names, changelog family, scratch SQ-LGM-01..10; Roasted Rack pot recipes shrunk to the 6-slot limit.
 - 2026-11-01: owner decisions D1-D9 answered and folded into sections 2-5 and 8 (LGM-16..20 added); nothing built.
 - 2026-11-01: dragon eggs kept out of `#forge:eggs`; Q2 and Q3 accepted.
 - 2026-10-30: investigation written (jar inventory, decompiled code, FD 1.19.2 API and pot container checked with
-  `javap`, overlap against the 10-24 item dump), nothing built.
+  `javap`, overlap against the 2026-10-24 item dump), nothing built.
+
+Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-LGM-07 FAIL, known (a full omurice block drops block and bowl, 2 stacks, row wants 1; TODO mod-updates #1).

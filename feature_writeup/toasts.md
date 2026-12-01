@@ -6,9 +6,18 @@ mixin, driven by two CEConfig switches. Every other toast is left alone. Test pr
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=41bc67ae68ff -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `ui/toasts #1` | Testing | C P | Disable tutorial toasts |
+| `ui/toasts #2` | Testing | C P | Advancement toasts |
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
-| `[toasts] tutorial / advancement` + `ToastFilterMixin` | DEPLOYED with patcherMod 1.1.01 (2026-10-22); TO-01 to TO-07 not run |
+| `[toasts] tutorial / advancement` + `ToastFilterMixin` | DEPLOYED with Creative Common 1.1.01 (2026-10-22); TO-01 to TO-07 not run |
 | Rubidium Extra `tutorial_toast` / `advancement_toast` = `false` | already set in this instance before this feature; player file, never shipped (3.2) |
 | Every other toast | on, unchanged (2) |
 | In-game tests | TO-01 to TO-07 pending |
@@ -22,11 +31,11 @@ mixin, driven by two CEConfig switches. Every other toast is left alone. Test pr
 ## 1. Overview
 
 Every toast in the game, vanilla's and the mods', is queued through `ToastComponent.addToast` (`m_94922_`). The mixin
-injects at its head and cancels the call when the toast belongs to a family that is switched off. A cancelled toast
+injects at its head and cancels the call when the toast belongs to a family that is switched off. A canceled toast
 never takes one of the five slots and never plays its sound. The code that made it keeps the object and may still
 call `hide()` on it, which does nothing for a toast that was never added.
 
-Vanilla classes are matched with `instanceof`. Mod classes are matched by class name, so patcherMod needs no mod jar
+Vanilla classes are matched with `instanceof`. Mod classes are matched by class name, so Creative Common needs no mod jar
 to compile and a missing mod is simply no match.
 
 The user asked for this on 2026-10-19 (scratchpad: "disable tutorial toasts", "advancement toasts").
@@ -45,7 +54,7 @@ Found 2026-10-19 by scanning vanilla 1.19.2 and every jar in `mods/` for classes
 | `ClientAdvancements$LexiconToast` | Patchouli | Book entry unlocked by an advancement | **hidden** (`advancement`); also dead without advancements |
 | `RecipeToast` | vanilla | Recipe unlocked | shown, but effectively never fires: unlocks come from advancements |
 | `SystemToast` | vanilla | Narrator toggled (Ctrl+B), world backup, world-gen settings import, pack load / copy failure, world access failure, insecure server, chat preview, periodic notifications | shown |
-| `SystemToast` | Advanced Peripherals, MCA, Quests Additions, Quark (automatic recipe unlock), WTHIT (config / theme screens), Yuushya (show block screen), Do a Barrel Roll (config), Item Filters | Short notices from their screens and modules | shown |
+| `SystemToast` | Advanced Peripherals, MCA, Quests Additions, Quark (automatic recipe unlock), WTHIT (config / theme screens), Yuushya Modelling (Entity Block and Item Block screens: share code copied or applied, work saved or not), Do a Barrel Roll (config), Item Filters | Short notices from their screens and modules | shown |
 | `FinishedJobToast` | AE2 | A long autocrafting job finished (`config/ae2/client.json` `notifyForFinishedCraftingJobs = true`) | shown |
 | `ItemToast` | CC: Tweaked | Computer screen notices (e.g. a file uploaded) | shown |
 | `RewardToast`, `CustomToast`, `ToastQuestObject` | FTB Quests | Task / quest complete, reward received, quest-defined toasts | shown |
@@ -112,24 +121,24 @@ Those toggles still work on top of the filter, per player.
 Before testing, set Rubidium Extra's `tutorial_toast` and `advancement_toast` back to `true` (Video Settings > Extras)
 so only the filter is being tested; put them back afterwards if wanted.
 
-- [ ] **TO-01 Config section:** launch → `[toasts]` in `creativeengineering-common.toml` with `tutorial = false`,
+- [ ] **TO-01 Config section:** launch -> `[toasts]` in `creativeengineering-common.toml` with `tutorial = false`,
   `advancement = false`; no mixin error in `latest.log`.
-- [ ] **TO-02 Vanilla tutorial:** set `tutorialStep:movement` in `options.txt`, start a world → no "Move" / "Look
-  around" toast; walk, look, punch a tree → no toasts.
+- [ ] **TO-02 Vanilla tutorial:** set `tutorialStep:movement` in `options.txt`, start a world -> no "Move" / "Look
+  around" toast; walk, look, punch a tree -> no toasts.
 - [ ] **TO-03 Exposure hints:** set `attachments_show_info_toast = true` in `exposure-client.toml`, open a camera's
-  attachments screen → no hint toast. Develop film in the lightroom → no "develop film" toast.
-- [ ] **TO-04 Fairy Lights:** set `progress = "none"` in `fairylights-client.toml`, pick up a light item → no
+  attachments screen -> no hint toast. Develop film in the lightroom -> no "develop film" toast.
+- [ ] **TO-04 Fairy Lights:** set `progress = "none"` in `fairylights-client.toml`, pick up a light item -> no
   "craft hanging lights" balloon.
-- [ ] **TO-05 Switch back on:** set `[toasts] tutorial = true`, repeat TO-02 → the movement toast shows; set it back to
+- [ ] **TO-05 Switch back on:** set `[toasts] tutorial = true`, repeat TO-02 -> the movement toast shows; set it back to
   `false`.
 - [ ] **TO-06 Other toasts still show:** press Ctrl+B twice (narrator toast), finish a long AE2 autocraft, complete an
-  FTB quest task → each toast shows.
-- [ ] **TO-07 Dedicated server:** join the updated server → no error; the server log has no `ToastFilterMixin` line
+  FTB quest task -> each toast shows.
+- [ ] **TO-07 Dedicated server:** join the updated server -> no error; the server log has no `ToastFilterMixin` line
   (client-only mixin).
 
 ## 8. History
 
 - 2026-10-19: built at the user's request (TODO `ui/toasts #1`, `#2`): `ToastFilterMixin` + `CEConfig.Toasts`, into
-  the patcherMod 1.0.9 jar in `build/libs/` without a version bump. Every toast class in the pack catalogued (2). The
+  the Creative Common 1.0.9 jar in `build/libs/` without a version bump. Every toast class in the pack catalogued (2). The
   user kept KubeJS, Do a Barrel Roll, FTB, FTB Quests, WTHIT, CC: Tweaked and AE2 toasts on. TO-01 to TO-07 added,
   none run.

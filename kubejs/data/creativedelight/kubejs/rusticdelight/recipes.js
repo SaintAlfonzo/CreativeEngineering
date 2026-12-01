@@ -8,17 +8,16 @@ ServerEvents.recipes(e => {
 
 	var i = global.item
 	var f = global.fluid
-	var R = global.NCH
+	var R = global.NCH.forPack('creativedelight')
 	var F = global.CD.food(e)
 
 	global.CD.recipes(() => {
 
-		//######################### Baking (oven.md 2.6) #########################
-		// The new cookies and cheesecakes join the pack's baking overhaul: upstream's grid recipes out, oven only.
-		// Cookies: cookie dough + 2 flavour -> 12. Maple Cookie (Abnormals Delight, its Autumnity syrup is not in the
-		// pack): maple foods take half Rustic's syrup, half honey as their main flavour (owner 2026-11-01, TODO
-		// creativedelight/members #16), so one syrup and one honey; it does not clash with the Syrup Cookie. Each family
-		// call sweeps the cookie's and cheesecake's other recipes.
+		//######################### Baking (oven.md 2.6) ######################### The new cookies and cheesecakes join
+		// the pack's baking overhaul: upstream's grid recipes out, oven only. Cookies: cookie dough + 2 flavor -> 12.
+		// Maple Cookie (Abnormals Delight, its Autumnity syrup is not in the pack): maple foods take half Rustic's
+		// syrup, half honey as their main flavor (owner, TODO creativedelight/members #16), so one syrup and one honey;
+		// it does not clash with the Syrup Cookie. Each family call sweeps the cookie's and cheesecake's other recipes.
 		var COOKIES = [ // G5 begin (family calls only)
 			[i.syrup_cookie, i.syrup],
 			[i.coffee_cookie, i.roasted_coffee_beans],
@@ -26,29 +25,26 @@ ServerEvents.recipes(e => {
 			[i.maple_cookie, i.syrup, i.honey_bottle],
 		] // G5 end
 		COOKIES.forEach(c => F.cookieBake(c[1], c[0], c[2]))
-		// Cheesecakes are pies here (as Sweet Berry Cheesecake): pie crust + 3 flavour + 2 sweet. Slices back to a
-		// whole cheesecake stay.
+		// Cheesecakes bake like pies with a cheese or a milk: pie crust + 3 flavor + 1 sweet + a cheese wedge or slice,
+		// milk bottle or milk bucket (F.cheesecakeBake; owner ruling F4). Slices back to a whole cheesecake stay.
 		var CHEESECAKES = [
 			[i.syrup_cheesecake, i.syrup],
 			[i.coffee_cheesecake, i.roasted_coffee_beans],
 			[i.cherry_blossom_cheesecake, i.t_cherry_blossom],
 		]
-		CHEESECAKES.forEach(c => F.pieBake(c[1], c[0]))
+		CHEESECAKES.forEach(c => F.cheesecakeBake(c[1], c[0]))
 
-		//######################### Maple foods #########################
-		// Abnormals Delight's maple foods stay; Rustic's syrup stands in for Autumnity's (owner 2026-10-25). Maple is half
-		// syrup, half honey (owner 2026-11-01, creativedelight/members #16): the bacon takes one of each (was syrup only),
-		// the Maple Cookie above too.
+		//######################### Maple foods ######################### Abnormals Delight's maple foods stay; Rustic's
+		// syrup stands in for Autumnity's (owner). Maple is half syrup, half honey (owner, creativedelight/members #16):
+		// the bacon takes one of each the Maple Cookie above too.
 		R.shapeless(i.maple_glazed_bacon, [i.cooked_bacon, i.syrup, i.honey_bottle], e, 'maple_glazed_bacon')
 
-		// The rows below moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged.
 
-		//######################### Potato Salad #########################
-		// One Potato Salad (TODO merges/dishes #4, owner 2026-11-02; item_merges.md 2.17): Rustic Delight's stays, with its
-		// texture; More Delight's and Oceanic Delight's merge into it (CD swap lists merges_moredelight.json,
-		// merges_oceanic_delight_potato.json). Their recipes go (Oceanic's pickle and cabbage input with them). Cooking
-		// Pot: 2 potatoes of any kind (potato, sweet potato, or their slices), 1 egg, 1 milk, 1 onion or garlic, in a bowl;
-		// by hand the same plus 1 more potato.
+		//######################### Potato Salad ######################### One Potato Salad (TODO merges/dishes #4, owner;
+		// item_merges.md 2.17): Rustic Delight's stays, with its texture; More Delight's and Oceanic Delight's merge into
+		// it (CD swap lists merges_moredelight.json, merges_oceanic_delight_potato.json). Their recipes go (Oceanic's
+		// pickle and cabbage input with them). Cooking Pot: 2 potatoes of any kind (potato, sweet potato, or their slices),
+		// 1 egg, 1 milk, 1 onion or garlic, in a bowl; by hand the same plus 1 more potato.
 		var POTATO_ANY = [i.any_potato, i.t_vegetables_sweet_potato]
 		var ONION_OR_GARLIC = [i.onion, i.t_crops_garlic]
 		;['rusticdelight:potato_salad', 'moredelight:cooking/potato_salad', 'oceanic_delight:potato_salad'] // G5 (R.remove ids)
@@ -87,7 +83,7 @@ ServerEvents.recipes(e => {
 		//######################### Heatless meals #########################
 		// Heatless meal rule: farmersdelight/recipes.js "Meals" (CD.food mealCraft / soupCraft: ids end _cooked_manual_only).
 		// Pastas take no broth: the pot's bowl.
-		// Bell pepper pasta: any 3 roasted peppers, as Rustic Delight 1.7.0's pot recipe takes any 3 peppers (was one of each colour)
+		// Bell pepper pasta: any 3 roasted peppers, as Rustic Delight 1.7.0's pot recipe takes any 3 peppers (was one of each color)
 		F.mealCraft([i.pasta, i.t_roasted_bell_pepper, i.t_roasted_bell_pepper, i.t_roasted_bell_pepper, i.t_soup_veggie_cooked,
 			i.bowl], i.bell_pepper_pasta)
 		// The other Rustic pot meals (creativedelight/members #26, "heated manual recipes"): the cooked form of each raw part,
@@ -95,8 +91,8 @@ ServerEvents.recipes(e => {
 		// stuffed peppers and pancakes keep the pot only: frying and stuffing need the heat.
 		F.soupCraft([i.t_roasted_bell_pepper, i.t_roasted_bell_pepper, i.t_roasted_bell_pepper, i.t_roasted_bell_pepper],
 			i.bell_pepper_soup)   // pot: 3 peppers
-		F.soupCraft([i.t_cooked_calamari, i.t_cooked_calamari, i.baked_potato, i.onion, i.milk], i.calamari_soup)   // pot: calamari, potato, onion, milk
-		F.mealCraft([i.cooked_beef, i.cooked_beef, i.t_coffee_food_ingredients, i.carrot, i.baked_potato, i.bowl],
+		F.soupCraft([i.t_cooked_calamari, i.t_cooked_calamari, i.t_baked_potatoes, i.onion, i.milk], i.calamari_soup)   // pot: calamari, potato, onion, milk
+		F.mealCraft([i.cooked_beef, i.cooked_beef, i.t_coffee_food_ingredients, i.carrot, i.t_baked_potatoes, i.bowl],
 			i.coffee_braised_beef)   // pot: raw beef, a coffee, carrot, potato
 
 		//######################### Roll assemblies #########################
@@ -132,6 +128,15 @@ ServerEvents.recipes(e => {
 			R.createMixing(Item.of(i.cooking_oil, 1), [i.t_cooking_oil_ingredients, i.t_cooking_oil_ingredients,
 				i.t_cooking_oil_ingredients, i.glass_bottle], e, 'cooking_oil_heated_mixing', 'heated')
 		}
+
+		//######################### Fried eggs #########################
+		// R13 (dishes/meals #23, plan_small_fixes_1116.md): Rustic's 1:1 oil fried egg becomes a batch, oil + 3 eggs -> 3
+		// fried eggs. Slice & Dice copies the pot recipes left after KubeJS, so its mirror of the old one goes too and the
+		// new one gets its own. Omelettes: moredelight/recipes.js.
+		R.remove({ id: 'rusticdelight:fried_egg_from_cooking_oil' }, e)
+		// Any bird egg (#creativedelight:eggs/fryable, rice-egg-and-sushi #1)
+		var FRY = i.t_eggs_fryable || i.minecraft_egg
+		R.fdCooking([i.t_cooking_oil, FRY, FRY, FRY], Item.of(i.farmersdelight_fried_egg, 3), e, 'fried_eggs_from_cooking_oil', 0.35, 200)
 
 		//######################### Potato slices #########################
 		// A potato cuts into 3 slices (upstream 2; TODO dishes/ingredients #26), as a sweet potato into 3 sliced sweet

@@ -6,20 +6,30 @@
   "refmap": "solraspberrypie.refmap.json",
   "plugin": "com.SaintAlfonzo.solraspberrypie.RpMixinPlugin",
   "mixins": [
+    "ApplePieConfigPatternMixin",
     "BenefitsHandlerMixin",
-    "FleetFootedMixin",
+    "CarrotConfigDefaultsMixin",
+    "CarrotConfigPatternMixin",
+    "CarrotFoodListMixin",
+    "FoodInstanceMixin",
     "FoodListAccessor",
     "FoodListMixin",
     "FoodTrackerMixin",
-    "MobEffectInstanceAccessor"
+    "MobEffectInstanceAccessor",
+    "RecipeManagerMixin"
   ],
   "client": [
+    "client.AppleSkinTooltipRendererMixin",
+    "client.CarrotBookScreenMixin",
+    "client.CarrotFoodDataMixin",
+    "client.ClientLanguageMixin",
     "client.DiversityPageMixin",
     "client.EffectRenderingInventoryScreenMixin",
     "client.FoodBookScreenAccessor",
     "client.FoodBookScreenMixin",
     "client.GuiAccessor",
-    "client.GuiMixin"
+    "client.GuiMixin",
+    "client.UIElementAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

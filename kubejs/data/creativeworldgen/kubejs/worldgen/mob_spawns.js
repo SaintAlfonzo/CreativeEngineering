@@ -9,7 +9,7 @@
 // Per rule in the config:
 //   - biome tag creativeworldgen:mob_spawns/<id> = the biomes it matches (ServerEvents.tags, via global.tags);
 //   - every rule goes into ONE biome modifier, creativeworldgen:forge/biome_modifier/mob_spawns.json, of
-//     patcherMod's type creativeworldgen:tune_spawns (worldgen/SpawnTuning), which runs the rules in file order
+//     Creative Common's type creativeworldgen:tune_spawns (worldgen/SpawnTuning), which runs the rules in file order
 //     after every mod's modifiers (Forge phase AFTER_EVERYTHING). One modifier keeps the order deterministic;
 //   - disable_modifiers: the mods' own biome modifiers, each replaced by forge:none.
 // Per spawn condition (conditions list: light_only, water_only; Creative Worldgen worldgen/SpawnConditions):
@@ -53,7 +53,7 @@
 	var $SpawnTuning = Java.loadClass(TUNING_CLASS)
 
 	function enabled() {
-		return Java.loadClass('com.SaintAlfonzo.creativeworldgen.worldgen.WorldgenConfig').mobSpawnsEnabled() == true
+		return global.NCH.cfgClass('creativeworldgen', 'worldgen.WorldgenConfig').mobSpawnsEnabled() == true
 	}
 
 	function readJson(path) {
@@ -125,9 +125,10 @@
 		return c < 0 ? 'minecraft' : s.substring(0, c)
 	}
 
+	// the id's mod is loaded and, for a creativeworldgen id defined only in an optional packs/<modid>/ folder, that
+	// pack is on (global.CWG.idLoaded; a namespace check alone passed those and broke datapack validation)
 	function modLoaded(id) {
-		var ns = namespace(id)
-		return ns === 'minecraft' || ns === 'creativeworldgen' || Platform.isLoaded(ns)
+		return global.CWG.idLoaded(id)
 	}
 
 	// problems that make a rule unusable -> null when fine
@@ -284,7 +285,7 @@
 		})
 	})
 
-	// Ground blocks for spawn rules. Plain block tags, but patcherMod's walk-value mixins (same jar as SpawnTuning)
+	// Ground blocks for spawn rules. Plain block tags, but Creative Common's walk-value mixins (same jar as SpawnTuning)
 	// must read them too, or night spawns on the new blocks fail.
 	ServerEvents.tags('block', function (event) {
 		var cfg = readConfig()

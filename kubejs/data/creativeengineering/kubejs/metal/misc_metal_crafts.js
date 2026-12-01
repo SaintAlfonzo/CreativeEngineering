@@ -1,10 +1,10 @@
 // requires: creativeengineering
-// Creative Engineering; moved from kubejs/server_scripts/metal/misc_metal_crafts.js on 2026-11-04 (creative_split.md 7.13, wave 8), rows unchanged.
+// Creative Engineering.
 ServerEvents.recipes(e => {
 
 console.log('Hello! The metal base event has started!')
 
-const R = global.NCH
+const R = global.NCH.forPack('creativeengineering')
 var f = global.fluid
 var i = global.item;
 

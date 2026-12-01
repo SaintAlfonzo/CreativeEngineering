@@ -19,74 +19,74 @@ import net.minecraftforge.items.wrapper.RecipeWrapper;
  * A single-input Create processing recipe consumed by {@link DragonBreathingFanProcessingType}
  * (the dragon-head fan catalyst). Datapack / KubeJS type id: {@code creativeengineering:dragon_breathing}.
  *
- * <p>Modelled on Create's own {@code SplashingRecipe}. Create's {@code ProcessingRecipe}
+ * <p>Modeled on Create's own {@code SplashingRecipe}. Create's {@code ProcessingRecipe}
  * already implements every {@code Recipe} method, but this project compiles against the
  * reobfuscated (SRG) Create jar, so javac cannot see those inherited implementations as
  * satisfying the Mojmap {@code Recipe} interface. The thin overrides below re-declare them
  * under their Mojmap names purely so the class compiles; {@code reobfJar} renames them back
- * onto {@code ProcessingRecipe}'s slots and behaviour is unchanged. Fan processing itself
+ * onto {@code ProcessingRecipe}'s slots and behavior is unchanged. Fan processing itself
  * only uses {@code getRollableResults()} (inherited, Create-named, unaffected).
  */
 public class DragonBreathingRecipe extends ProcessingRecipe<DragonBreathingRecipe.Wrapper> {
 
-    public DragonBreathingRecipe(ProcessingRecipeBuilder.ProcessingRecipeParams params) {
-        super(DragonBreathingRecipeType.INSTANCE, params);
-    }
+	public DragonBreathingRecipe(ProcessingRecipeBuilder.ProcessingRecipeParams params) {
+		super(DragonBreathingRecipeType.INSTANCE, params);
+	}
 
-    @Override
-    public boolean matches(@Nonnull Wrapper inv, @Nonnull Level level) {
-        return !inv.isEmpty() && ingredients.get(0).test(inv.getItem(0));
-    }
+	@Override
+	public boolean matches(@Nonnull Wrapper inv, @Nonnull Level level) {
+		return !inv.isEmpty() && ingredients.get(0).test(inv.getItem(0));
+	}
 
-    @Override
-    protected int getMaxInputCount() {
-        return 1;
-    }
+	@Override
+	protected int getMaxInputCount() {
+		return 1;
+	}
 
-    @Override
-    protected int getMaxOutputCount() {
-        return 12;
-    }
+	@Override
+	protected int getMaxOutputCount() {
+		return 12;
+	}
 
-    // --- Mojmap Recipe methods (compile-time only; see class javadoc) ---
+	// --- Mojmap Recipe methods (compile-time only; see class javadoc) ---
 
-    @Override
-    public ResourceLocation getId() {
-        return id;
-    }
+	@Override
+	public ResourceLocation getId() {
+		return id;
+	}
 
-    @Override
-    public RecipeType<?> getType() {
-        return DragonBreathingRecipeType.INSTANCE.getType();
-    }
+	@Override
+	public RecipeType<?> getType() {
+		return DragonBreathingRecipeType.INSTANCE.getType();
+	}
 
-    @Override
-    public RecipeSerializer<?> getSerializer() {
-        return DragonBreathingRecipeType.INSTANCE.getSerializer();
-    }
+	@Override
+	public RecipeSerializer<?> getSerializer() {
+		return DragonBreathingRecipeType.INSTANCE.getSerializer();
+	}
 
-    @Override
-    public boolean canCraftInDimensions(int width, int height) {
-        return true;
-    }
+	@Override
+	public boolean canCraftInDimensions(int width, int height) {
+		return true;
+	}
 
-    @Override
-    public ItemStack getResultItem() {
-        // Mirror ProcessingRecipe's own behaviour (first rollable result) without
-        // naming its reobfuscated m_8043_(); getRollableResultsAsItemStacks() is
-        // Create's own, un-obfuscated method.
-        List<ItemStack> results = getRollableResultsAsItemStacks();
-        return results.isEmpty() ? ItemStack.EMPTY : results.get(0);
-    }
+	@Override
+	public ItemStack getResultItem() {
+		// Mirror ProcessingRecipe's own behavior (first rollable result) without
+		// naming its reobfuscated m_8043_(); getRollableResultsAsItemStacks() is
+		// Create's own, un-obfuscated method.
+		List<ItemStack> results = getRollableResultsAsItemStacks();
+		return results.isEmpty() ? ItemStack.EMPTY : results.get(0);
+	}
 
-    @Override
-    public ItemStack assemble(@Nonnull Wrapper inv) {
-        return getResultItem();
-    }
+	@Override
+	public ItemStack assemble(@Nonnull Wrapper inv) {
+		return getResultItem();
+	}
 
-    public static class Wrapper extends RecipeWrapper {
-        public Wrapper() {
-            super(new ItemStackHandler(1));
-        }
-    }
+	public static class Wrapper extends RecipeWrapper {
+		public Wrapper() {
+			super(new ItemStackHandler(1));
+		}
+	}
 }

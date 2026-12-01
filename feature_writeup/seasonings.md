@@ -1,5 +1,8 @@
 # Seasonings and sauces: catalog
 
+**Renamed 2026-11-19: the mechanic is Flavor** (section 7, `food/seasoning #25`): a flavor is a *seasoning* (a dust or
+whole spice) or a *sauce*. Sections 1 to 6 keep their wording from before the rename.
+
 Written 2026-10-31. Every seasoning and sauce in the pack today, the ones Barbeque's Delight (BBQ) adds, and the one
 planned (`grilled`). Nothing here is built beyond what the Now columns say. Mechanism docs: [food.md](food.md) 3.12 (pack
 framework), [barbeques_delight.md](barbeques_delight.md) 3.3 and 4.1 (BBQ and the fold design), brief
@@ -9,6 +12,21 @@ framework), [barbeques_delight.md](barbeques_delight.md) 3.3 and 4.1 (BBQ and th
 *Seasoning*: everything else (adds a bonus or a flag). Pack seasonings are all seasonings; BBQ's three powders are
 seasonings, its three sauces are sauces.
 
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=54f89990b92c -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Planned 4, Testing 2), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `dishes/meals #61` | Planned | S C P | Any item in the off hand or basin for skewering |
+| `food/seasoning #22` | Planned | S C P | Grill raw meat for the grilled effect; burnt meat |
+| `food/seasoning #23` | Planned | S C P | Sauces on more meat-like foods |
+| `textures/food #11` | Planned | C | Cumin, pepper and chili powder as dusts |
+| `dishes/meals #46` | Testing | SQ-FF-30 | Skewer fold: the pack's skewers join the Barbeque's Delight system |
+| `dishes/meals #62` | Testing | C P | Skewering QoL: basin grab, input tags, JEI, wood variants |
+<!-- generated:status_index end open_work -->
+
 ## 1. Catalog (current state)
 
 **Fold built 2026-11-03** (barbeques_delight.md 4.5; in the Creative Delight jar installed 2026-11-03 00:08, not booted; SQ-BBQF-01 to -07): the six BBQ rows below are pack seasonings now (`barbequesdelight:<name>` in `seasonings.js`), put on by a
@@ -17,7 +35,7 @@ creativedelight-common.toml; `grilled` is built as a station seasoning; the butc
 powders or 16 sauces, level 1, 4 uses). The "System now" and "Obtained now" text of the BBQ rows reads as of that build.
 
 "Now" = what the pack does today for pack and Salt rows, and what the upstream jar does for BBQ rows (the port is nested in the
-Creative Delight jar in `mods/` as `backportedBarbeques-1.3.0-ce-19.2-01`, upstream behaviour unchanged; the fold of section 4 is not built; deep scan 2026-11-02).
+Creative Delight jar in `mods/` as `backportedBarbeques-1.3.0-ce-19.2-01`, upstream behavior unchanged; the fold of section 4 is not built; deep scan 2026-11-02).
 Mutex = may not share a food with. Complementary: **live** = defined in the pack's `combines`; **proposed** = pairing
 suggested for the fold (4), not decided.
 
@@ -112,3 +130,49 @@ Checked against the code 2026-11-04. "Built" items are in the CD jar installed 2
 | Grilled icon in JEI grilling | Built | `dishes/meals #62` |
 | Effect chances used more in skewers | Planned | `food/types-and-tuning #19` |
 | Grilled icon or line missing | In Progress: the line is built (`food/seasoning #13`), the icon is the salt placeholder | `food/seasoning #20` |
+
+## 7. Flavor (2026-11-19, plan_food_batch_1119.md wave E; `food/seasoning #3`, `#25` to `#28`)
+
+Owner rulings R3 to R7, R20, R24.
+
+- **Rename** (`#25`): Seasoning -> Flavor in player text (tooltips, JEI page "Flavor"), code (Creative Delight
+  `food/Flavors`, `FlavorRecipe`, `FlavorTooltip`, `FlavoredItemModel`, `AppleSkinFlavors`, JEI `FlavorCategory` /
+  `FlavorJEI`; Barbeque's member `compat/PackFlavors`), NBT (`Flavors:[...]`; the old `Seasonings` key is not read,
+  R4), recipe type `creativedelight:flavor` with ids `creativedelight:shapeless/flavor/<keys>`, `global.NCH.flavor`,
+  tags `#<ns>:flavorable/<path>`, lang keys `flavor.<ns>.<path>` and `creativedelight.flavor.*`, config `[food]
+  maxFlavors`. Scripts: CD startup `creativedelight/flavors.js` (`global.flavor`, `global.flavorPairs`), data
+  `creativedelight/flavor.js`, `flavor_tags.js`, assets `creativedelight/flavor_lang.js`. Kept: the overlay asset
+  path `<ns>:item/seasoned/<path>` and `textureswapper/seasoning/`, the TODO family `food/seasoning`, Barbeque's own
+  seasoning items (`SeasoningItem`, `BBQSeasoning`, its `seasoning.*` lang), and Compat's `[jei] seasoningCategory`
+  switch (Compat config, owned by another session).
+- **Kinds** (`kind`): sauces are Barbeque's honey mustard, buffalo and barbeque, plus End's Delight chorus sauce,
+  Hostile Delight glowing and ardent sauce and Vintage Delight relish (`#27`, on cooked skewers like the BBQ sauces);
+  everything else is a seasoning. Tomato sauce and apple sauce are not flavors.
+- **Values**: every flavor +2 saturation points, no nutrition or healing (cumin's heal, onion's and void pepper's
+  nutrition went); effects and kinds stay. Grilled gives no saturation and adds `[food] grilledFlavorSlots` (default 2)
+  slots past `[food] maxFlavors` (default 2) (R20).
+- **Pairs** (`#26`): garlic + onion, Salt's Salted + pepper, sugar + ghost pepper: +1 saturation point together (5 in
+  all), shown as a tooltip line "A + B: +1 saturation" and in AppleSkin. Sugar and ghost pepper both take the dessert
+  families waffle, pancake (every one; owner R28), roll and brownie (minus the placed Beetroot Brownie Tray), so the
+  pair has foods. Cookies, scones and misc baked goods wait on the owner's exemptions.
+- **Skewers** (`dishes/meals #46`, plan_meals_rolls_bbq.md ruling 5): every raw and grilled skewer takes onion, garlic,
+  sugar and ghost pepper besides the Barbeque's Delight flavors, so all three pairs go on a skewer.
+- **Cream and Onion** (R29): removed again (owner, 2026-11-23: not a popcorn flavor); dill also stays out.
+- **Popcorn boxes** (R30): `creativedelight:<variant>_popcorn_box` for plain popcorn and five popcorn flavors (cheese, onion, garlic, ghost pepper, void pepper) (CD
+  `food/popcorn/PopcornBoxes`, `PopcornBoxBlock`, a Farmer's Delight `FeastBlock`; with Corn Delight only). Corn
+  Delight's popcorn box models and texture, 4 servings of popcorn carrying the flavor, taken by hand; the empty box
+  gives a paper. Crafted from 4 popcorn with the flavor (partial NBT) + paper; item keys in Common's item_dict. Tests
+  SQ-FF-31, CQ-FF-06.
+- **Sugar on bakes** (R31, owner 2026-11-23): sugar alone, not ghost pepper, also goes on every cookie, scone and misc
+  baked good: the `cookie` and `baked/misc` families minus their cans, plus the Creative Delight plain donut, oatmeal
+  raisin cookie and seven fruit scones until the next food_families run files them. Test SQ-FF-32.
+- **Ice** (`#3` leftovers, R26): Neapolitan's Ice Cubes (`#forge:ice_cubes`) as the Ice flavor on `drink/juice` and
+  `drink/soda`; +2 saturation like every flavor, no overlay icon yet (art list). Dill, cream and onion and placeable
+  popcorn variants are still open on the row. Test SQ-FF-30.
+- **Powders** (`#28`): Onion Powder, Garlic Powder, Ghost Pepper Powder (`creativedelight:*_powder`), 2 from one crop by
+  the pack's food grinding (crushing wheels, millstone, mortar). Onion and garlic powder put on the onion and garlic
+  flavors (the whole crops still do); ghost pepper powder is the new Ghost Pepper flavor (popcorn for now). Art:
+  `palette_swap.py --invert` on Barbeque's chili powder with each crop's sprite (texture_sources/sources.csv); the
+  crops' green stems came into the palettes. Pepper powder stays trade-only (R7, `#12`).
+- Tests: SQ-FO-12 to SQ-FO-15, CQ-FO-62.
+

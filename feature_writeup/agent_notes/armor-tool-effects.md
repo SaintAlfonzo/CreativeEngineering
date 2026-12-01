@@ -41,7 +41,7 @@ of strings) directly, proven by this same file's own `addTooltips()` helper alre
 raw array through.
 
 **Tooltip header text is copied verbatim from CDD**: set bonuses get `"§7With full set on:"` —
-the exact string still present in `EchoArmorItem`'s own tooltip (patcherMod's
+the exact string still present in `EchoArmorItem`'s own tooltip (Creative Common's
 `EchoArmorTooltipMixin` only swapped the two effect-name constants, not this header — see
 [echo-tier-gear](echo-tier-gear.md)). Per-piece (non-set) effects get `"§7When worn:"` (author's choice —
 CDD has no single-piece example to copy, since all 4 echo pieces only ever grant the FULL-set
@@ -59,13 +59,13 @@ effect id's path if omitted; an explicit name matching vanilla's real wording is
 **Set bonuses actually registered (2026-09-12), bottom of armor_effects.js** (needed
 `// priority: -100` added to the file once it started reading `global.item` at top level — same
 load-order gotcha as tune_tools.js/tune_armor.js):
-- gold (`golden_helmet/chestplate/leggings/boots`) → Luck.
-- netherite → Fire Resistance + `alexsmobs:knockback_resistance` (vanilla has no "knockback
+- gold (`golden_helmet/chestplate/leggings/boots`) -> Luck.
+- netherite -> Fire Resistance + `alexsmobs:knockback_resistance` (vanilla has no "knockback
   resistance" MobEffect at all — Alex's Mobs does, and it's already a live dependency of this
   pack per `am-potion-brewing-fix`/potions.js's `AM_POTION_MIXES`).
-- felsic (`felsic_gear:felsic_*`) → `better_beacons:long_reach` (real effect, see
+- felsic (`felsic_gear:felsic_*`) -> `better_beacons:long_reach` (real effect, see
   `CEPotions.java` / potions.js) + Jump Boost.
-- dragon (`dragonloot:dragon_*`) → Resistance + Fire Resistance + `alexsmobs:poison_resistance` +
+- dragon (`dragonloot:dragon_*`) -> Resistance + Fire Resistance + `alexsmobs:poison_resistance` +
   `alexsmobs:knockback_resistance`. Registered as **two** `.set()` calls sharing one
   `dragonEffects` array — once with `dragon_chestplate`, once with `upgraded_dragon_chestplate`
   (the elytra-capable variant, see [dragon-gear-notes](dragon-gear-notes.md)) — since a player wears one
@@ -124,14 +124,14 @@ same wall for stat tuning — see its own comment at the dragon_horse_armor line
 - `server_scripts/magic/armor_effects.js` gained a second handler, `LevelEvents.tick`,
   that walks `level.getAllEntities()`, filters `instanceof AbstractHorse`, reads the
   armor stack via `entity.getSlot(401).get()`, and applies effects the same way
-  `applyEffects()` already did for players (renamed param `player` → `target` since it's
+  `applyEffects()` already did for players (renamed param `player` -> `target` since it's
   now called with either a Player or an AbstractHorse).
 - dragon_horse_armor is registered with `minecraft:regeneration` (amplifier 0). UPDATE 2026-10-03: it was registered as `minecraft:strong_regeneration` (a potion id) until then, so it never worked; and the per-tick walk was disabled for perf, now back as a pass every `perf.mountEffectIntervalTicks` (100) ticks. See [perf-known-issues-fixes](perf-known-issues-fixes.md).
 
 **How to apply:** any other mob-worn (not player-worn) equipment — future horse/wolf/
 llama armor — should go through `.mount()`, not `.piece()`. If a future case needs a
 mob type without a `getSlot()`-style public accessor, that's a strong signal to check
-patcherMod mixins instead, per memory `centralize-recipes-tags-items` preferring KubeJS-first
+Creative Common mixins instead, per memory `centralize-recipes-tags-items` preferring KubeJS-first
 but falling back to Java when reflection can't reach a protected field.
 
 ## tool-effects-framework
@@ -187,13 +187,13 @@ refund it — pure post-hoc refund, no vanilla bonemeal logic touched. A second 
 roll damages the "responsible" item as the cost (Vinery: all 4 armor pieces; ours: the charm).
 
 **Our implementation** (2026-09-24):
-- `patcherMod/.../mixin/BonemealCharmMixin.java` — targets `BoneMealItem`, SRG method id
-  `m_6225_` (= `useOn`, looked up in `patcherMod/build/reobfJar/mappings.tsrg`) with
+- `creativeCommon/.../mixin/BonemealCharmMixin.java` — targets `BoneMealItem`, SRG method id
+  `m_6225_` (= `useOn`, looked up in `creativeCommon/build/reobfJar/mappings.tsrg`) with
   `remap = false`, same idiom as `LivingEntityShieldMixin`/`VanillaShieldDurabilityMixin`
-  ("no refmap; the pack only runs reobfuscated" — see [patchermod-coremod](patchermod-coremod.md)). Since bone
+  ("no refmap; the pack only runs reobfuscated" — see [creative-common-coremod](creative-common-coremod.md)). Since bone
   meal occupies whichever hand triggered `useOn` (`context.getHand()`), the charm is checked
   in the OTHER hand.
-- `patcherMod/.../util/BonemealCharms.java` — holds the `TagKey<Item>` for
+- `creativeCommon/.../util/BonemealCharms.java` — holds the `TagKey<Item>` for
   `#creativeengineering:bonemeal_charms`, mirrors `ElytraChestplates.java`'s pattern exactly.
 - `CEConfig.BonemealCharm` — `enabled`/`chance`/`damageChance`/`damagePerUse`, same
   category-class pattern as `CEConfig.Shrapnel`.
@@ -206,4 +206,4 @@ roll damages the "responsible" item as the cost (Vinery: all 4 armor pieces; our
 **How to extend:** to add the charm effect to another item, just add it to the
 `bonemeal_charms` tag call above — no rebuild needed (tag is data-driven, reload-able).
 
-**Verified:** `./gradlew compileJava` passes clean. NOT yet smoke-tested in-game.
+Status and in-game tests: [armor_effects.md](../armor_effects.md) section 0.

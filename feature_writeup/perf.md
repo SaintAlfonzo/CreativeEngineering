@@ -6,6 +6,38 @@ The pack's own JFR events (3.6, 2026-10-26) are built, headless-tested, scratch 
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=6ecd3e8c1582 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 25 open TODO rows (Bug 1, Planned 3, Pinned 1, In Progress 2, Testing 18), 3 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `pack/server #25` | Bug | S~ P | Generated falling blocks fall on first tick |
+| `gear/tuning #16` | Planned | S C | Audit trimmable armors and their trim render cost |
+| `pack/server #12` | Planned | S P T | Heap near the cap (server 6 GB, client 10 GB) |
+| `tooling/generators-and-tests #8` | Planned | S | Feature tests for Creative Common and the in-tree mods |
+| `structures/terrain #4` | Pinned | S C P | Avoid straight lines in worldgen noise |
+| `pack/server #21` | In Progress | S~ P | Block state count |
+| `pack/server #38` | In Progress | C | Client swapping, Nether DH, season color cost, log spam (live client recording 2026-11-07) |
+| `pack/server #9` | Testing | S~ | Performance tooling gaps |
+| `pack/server #10` | Testing | S+ C~ P | Armor Trims JEI page costs 58 s per world join |
+| `pack/server #11` | Testing | S+ P T | Distant Horizons cost on server and client |
+| `pack/server #13` | Testing | S~ C P | Worldgen 3.5x slower than 2026-09-28 |
+| `pack/server #14` | Testing | S+ C P | Cave plants drop as items when chunks first tick |
+| `pack/server #15` | Testing | S+ P | KubeJS per-dimension tick handlers |
+| `pack/server #16` | Testing | C~ P | CTM model bake at client startup |
+| `pack/server #17` | Testing | S+ P | WorldEdit init on every server start |
+| `pack/server #18` | Testing | S+ P | Stronghold rings recomputed every start |
+| `pack/server #19` | Testing | S+ P | Biome tuner solve on every launch |
+| `pack/server #20` | Testing | S+ P | Item merge swap passes in the recipe event |
+| `pack/server #22` | Testing | S+ C~ P | ModernFix evaluation |
+| `pack/server #24` | Testing | S+ C P | Season tint cost in client chunk meshing |
+| `pack/server #26` | Testing | S+ P | Copycats occlusion check throws on unkeyed holders |
+| `pack/server #29` | Testing | S+ P | Immersive Weathering random-tick dispatch |
+| `pack/server #30` | Testing | S~ P | Whistle goal and underground bees |
+| `pack/server #31` | Testing | S+ P T | Mob cap levels, spawn radius and vertical band |
+| `pack/server #36` | Testing | S P | Forced mob-cap level 2 spawns no monsters on a superflat |
+<!-- generated:status_index end open_work -->
+
 The server records what it spends CPU time on, all the time, at a cost too small to measure: Java Flight
 Recorder (JFR), built into Java, no mod. When it lags, `perf/dump.sh` on the server saves the last minutes to a
 `.jfr` file. On the dev machine, `tools/perf/perf_report.py` turns that file into one HTML page that answers
@@ -22,8 +54,8 @@ Recorder (JFR), built into Java, no mod. When it lags, `perf/dump.sh` on the ser
 | Server report (crash/lag bundle) | `server/perf/report.sh` | BUILT 2026-09-30; live, crashed and watchdog paths tested on a scratch server; Linux only |
 | Report intake | `tools/perf/ingest_report.py` | BUILT 2026-09-30; tested on the three scratch archives |
 | Dump on exit | `dumponexit=true,filename=perf/exit` in the `JVMARGS` line | BUILT 2026-09-30; watchdog crash wrote a 254 MB recording |
-| Pack events (exact tick, dimension, chunk-wait, KubeJS-script, entity-type times) | patcherMod `perf/` + 9 mixins, `ce-server.jfc` (3.6) | BUILT 2026-10-26 (patcherMod 1.1.03); JFR logic and report tested headless; scratch test queued (SQ-PF) |
-| `/cdevperf status`, `/cdevperf dump [tag]` | patcherMod `perf/PerfCommand` (3.6) | BUILT 2026-10-26; scratch test queued |
+| Pack events (exact tick, dimension, chunk-wait, KubeJS-script, entity-type times) | Creative Common `perf/` + 9 mixins, `ce-server.jfc` (3.6) | BUILT 2026-10-26 (Creative Common 1.1.03); JFR logic and report tested headless; scratch test queued (SQ-PF) |
+| `/cdevperf status`, `/cdevperf dump [tag]` | Creative Common `perf/PerfCommand` (3.6) | BUILT 2026-10-26; scratch test queued |
 
 **After a crash or lag (preferred):** on the server, `perf/report.sh` (section 3.5). Copy the zip here and run
 `python3 tools/perf/ingest_report.py <zip>`, then open `perf/incoming/<name>/index.html`.
@@ -52,7 +84,7 @@ Sections, in page order:
 1. **Tiles**: tick time (median, p95, max of Minecraft's 100-tick average), estimated server-thread busy share,
    sample count, GC pauses, allocation rate.
 2. **Timelines**: tick time, per-second busy share (estimate), CPU (JVM vs whole machine), heap after GC.
-3. **Measured by the pack's hooks** (recordings from patcherMod 1.1.03 on; section 3.6): exact single-tick times
+3. **Measured by the pack's hooks** (recordings from Creative Common 1.1.03 on; section 3.6): exact single-tick times
    (median, p95, p99, longest per second) and busy share, each dimension's share of the tick, chunk waits with
    the mod and call site that asked, KubeJS handlers by script and line, entity and block entity time by registered
    type with the positions of slow single ticks.
@@ -190,14 +222,14 @@ doesn't exist, JFR writes a *file* named `exit`. The launch scripts create the f
   - Lag lines.
   - Crash report heads: description, exception plus 16 frames with the transformer lists stripped, and the
     mod jars named in the stack. On the 7 external-server reports in `debug/` this named Regrowth for the RNG
-    crash and Collective + nohostilesaroundcampfire for the 09-28 hang, as the hand triage did.
+    crash and Collective + nohostilesaroundcampfire for the 2026-09-28 hang, as the hand triage did.
   - `hs_err` heads, KubeJS "Error occurred while handling event" grouped, exceptions by type, ERROR lines by
     logger with numbers normalised.
   - The Server thread from each live thread dump, and system.txt.
 
-### 3.6 The pack's own events (patcherMod, 2026-10-26)
+### 3.6 The pack's own events (Creative Common, 2026-10-26)
 
-Closes the blind spots of sampling (section 4) with measured times. patcherMod defines ten JFR events
+Closes the blind spots of sampling (section 4) with measured times. Creative Common defines ten JFR events
 (`perf/PerfJfrEvents`), fired by mixins; `ce-server.jfc` enables them all. They show in the report's
 "Measured by the pack's hooks" section, and in JDK Mission Control under Creative Engineering / Performance.
 
@@ -239,9 +271,395 @@ Closes the blind spots of sampling (section 4) with measured times. patcherMod d
   table on a synthetic 20 s recording and still renders a 1.0.x recording with a note. Mixin application, the SRG
   targets in a live JVM and the overhead need the scratch server (SQ-PF).
 
+### 3.7 Markdown report and `sp.sh wait` (2026-11-29, T1 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #14`)
+
+`perf_report.py` writes `perf/reports/<name>.md` next to the HTML report (unchanged; `--no-html` skips it). Code:
+`tools/perf/report_md.py`. Sections, in order:
+
+1. **Header**: 100-tick average and measured single-tick times. **Run conditions**: window, sampling, level (normal /
+   deep windows and deep cost, from T2's `PerfLevel` event), render and simulation distance (T2's `RunConditions`
+   event, else the `sp.sh wait` sidecar, else `options.txt` with whether it held during the recording), loaded chunks
+   per dimension, entities and block entities ticked per tick (top types), heap, RAM, swap (sidecar), other game JVMs
+   (the recording's `jdk.SystemProcess` list, own pid left out), JVM, CPU, OS, jar set.
+2. **Top causes: server tick**: one row shape (scope, mod, feature, where, ms/tick, share, measured or sampled). Sampled
+   rows are tick phase x the mod whose code ran, with the 95% range, times the mean tick; measured rows are entity and
+   block entity types, KubeJS handlers, chunk waits and GC pauses. Measured rows overlap the sampled ones (an entity
+   type sits inside `entity tick`). **Top causes: loading**: log stages and log timings over 5 s (the idle title screen
+   left out).
+3. **Slow ticks** (`--slow-tick MS`, default 100): every measured tick over the threshold with the GC pauses, slow
+   entity and block entity ticks, chunk waits and slow KubeJS calls inside it, the time per dimension, and the samples
+   inside it (phases, mods, top method). JFR samples a few threads per period, so a slow tick gets few server-thread
+   samples (the report states how many per second the thread got); those columns are hints.
+4. **Server tick by dimension**, **tick phases (sampled)**, then one section per scope in `report_md.SCOPES`:
+   entities, block entities, KubeJS, chunk waits (built, 3.6); random ticks and weather, spawning, datapack functions,
+   scheduled ticks and neighbor updates, event listeners, AI and pathfinding (T2); world generation, lighting (T3);
+   client frames (T4); loading (T5). Each scope names its pack events; one without data says why, per reason: **old
+   jar** (the recording does not define the event type), **off in the recording settings** (`.jfc`), **deep level off**
+   (a deep event outside a deep window), **hook not applied or never ran**, or recorded outside the window. It then shows
+   the sampled stand-in: the matching tick phase, frame matches (`pathfinder.*`, `ai.goal.*`, `lighting.*`), the Forge
+   handler table, `minecraft.ChunkGeneration` and the worldgen threads, or the render thread's mods.
+5. **Loading**: the measured T5 tables (3.9) when the recording has them, then the coarse timeline: stages from the log (mod loading, resource reload, title screen, world datapacks,
+   integrated server start, spawn area, server ready, player joined, JEI start, JEI ingredient filter, JEI done) plus the
+   JVM start time and the first tick from the recording; per stage the longest log timings (`... took N s`) and the
+   sampled mods per thread; spans (start to title, world opened to join, server start to join, JEI). The log is found
+   by time for a `sp-*.jfr` recording (`logs/latest.log` or `logs/<date>-N.log.gz`), else `--log FILE`. Lines with a
+   token or a player name are never quoted.
+6. **Threads**, **memory and GC**, drill-downs, **method and limits**.
+
+**Contract for T2 to T5.** The event names in `SCOPES` are the planned ones (`RandomTickStats`, `SpawnStats`,
+`FunctionStats`, `ListenerStats`, `PathfindStats`, `ChunkStatusStats`, `FeatureStats`, `LightStats`, `ClientFrame`,
+`RenderStageStats`, `LoadStage`, `ReloadListener`, `JeiStage`, ...; deep ones `RandomTickSlow`, `SpawnAttempt`,
+`FunctionLine`, `ListenerSlow`, `DensityFunctionStats`, ...). A row that builds a hook keeps the name or renames it in
+`SCOPES`. An event that is present but has no renderer yet is shown by a generic table (grouped by its text fields,
+counts and `time` added up, `longest*` the maximum, ms/s), so a new hook shows up without report code.
+
+**Drill-down.** `--stacks <phase|mod|method>` (repeatable) prints and appends the call chains behind a share: a tick
+phase name (server thread), a mod id (anchored at its outermost frame), or any `class#method` substring. It lists the
+callers outward from the anchor and a call tree inward from it (branches under 2% left out). Add `--include-startup`
+to drill into loading.
+
+**Parse cache.** `PerfParse` writes `types.tsv` (every `creativecommon.*` type the recording defines, with its enabled
+setting) and `version`; a cache with another version is parsed again. It keeps `jdk.ContainerMemoryUsage` and, from
+`jdk.SystemProcess`, only the pid and whether it is a game JVM. It drops `jdk.JVMInformation`'s application arguments:
+a client's hold its login token, which earlier caches stored (scrubbed from `perf/parsed/` 2026-11-29).
+
+**`tools/perf/sp.sh wait [30m] [tag]`** replaces the hand-run attach watcher. It waits for a java process whose
+working folder is this instance (pids only), attaches as soon as `jcmd` answers (`stackdepth=256`), starts recording
+`ce` with `ce-server.jfc`, the given `maxage`, `maxsize=1g` and `dumponexit=true,filename=perf/recordings/sp-<time>[-tag]-exit.jfr`,
+writes the run-conditions sidecar `<name>.cond.json` (`tools/perf/run_conditions.py`: render and simulation distance,
+RAM and swap, other game JVMs by pid) and again after the exit, then builds both reports. Mod construction before
+the attach is not covered; `sp.sh launch-args` (3.9) records from launch.
+
+Checked on the 2026-11-28 baseline (`sp-20261128-234030-exit.jfr`): single ticks median 48.3 ms (100-tick average
+49.3), command functions 10.3% +/- 0.5, Room For Two 3.6% (drill-down: `getExpandedSleepingBox` -> `isSleeping` ->
+the synced-data read lock), JEI 34.2 s with the ingredient filter 18.8 s, server start to join 56 s with Steam 'n'
+Rails the top sampled mod on the server thread; 71 ticks over 100 ms, most of them hammerhead shark ticks up to 986 ms
+and one 950 ms GC pause.
+
+Tests:
+
+- [x] **PF-23 Markdown report offline:** `tools/test_perf_report.sh` (in `check_all.py`): sections, top cause, a slow
+  tick explained by GC and a slow entity, the four missing-event reasons, a T2-style event in the generic table,
+  loading timeline and spans from a log, drill-down, nothing quoted from a token or join line; `PerfParse` on a real
+  recording of a JVM started with a fake token writes `types.tsv` and `version` and no token (2026-11-29).
+- [ ] **PF-24 `sp.sh wait` live:** recording from attach to exit, sidecar written twice, both reports built, the
+  Loading section covers the stages after the attach (CQ-PF-03).
+
+### 3.8 Server tick hooks, normal and deep level (2026-11-29, T2 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #15`)
+
+Measured times for the parts of the server tick that 3.6 only saw in CPU samples. Code in Creative Common
+`perf/` (`PerfTickEvents` the events, `PerfT2` switching, levels and the per-second flush, `PerfTimer` nested timers,
+`PerfStat` the per-second tables, `PerfTicks`, `PerfSpawns`, `PerfFunctions`, `PerfAi`, `PerfListeners`) and ten mixins
+(`*PerfMixin`, all `require = 0`). The Markdown report (3.7) shows each scope as "Normal level" and "Deep level" tables
+per id, and the biggest ids join the top causes (by self time where the hook has one).
+
+| Scope | Hook (SRG) | Normal level (per second) | Deep level adds |
+|---|---|---|---|
+| Random ticks | `BlockStateBase#randomTick` (m_222972_), `FluidState#randomTick` (m_230562_) | `RandomTickStats`: calls, time, self, longest per block or fluid and dimension | `RandomTickSlow`: ticks over 0.5 ms with the position |
+| Chunk ticks, weather | `ServerLevel#tickChunk` (m_8714_), split at the profiler's `tickBlocks` mark | `WeatherStats`: chunks, time in thunder, ice and snow, precipitation; time in the random tick loop, per dimension | (per block changed: deferred) |
+| Spawning | `NaturalSpawner#spawnCategoryForChunk` (m_47045_) and the checks inside `spawnCategoryForPosition`; `ServerLevel#tickCustomSpawners` (m_8799_) around each `CustomSpawner#tick` | `SpawnStats`: chunks, attempts (a position with a player in range), spawns, time per dimension and category; custom spawners as `custom: <class>` | `SpawnAttempt`: per entity type the result (too close or not loaded, no spawn entry, failed placement or spawn rules, failed the mob's position check, spawned, passed the rules then capped, too dense or denied by Forge) |
+| Datapack functions, command blocks | `ServerFunctionManager#execute` (m_179960_), `BaseCommandBlock#performCommand` (m_45414_) | `FunctionStats`: calls, commands, time per outermost function (nested calls are inside it); `CommandBlockStats` per position and command | `FunctionLine`: per command line (entry number, comments left out) of `QueuedCommand#execute` (m_179985_), the line's own time |
+| Scheduled ticks, neighbor updates | `ServerLevel#tickBlock` (m_184112_) / `tickFluid` (m_184076_), `BlockStateBase#neighborChanged` (m_60690_) | `ScheduledTickStats`, `NeighborUpdateStats`: per id and dimension, with self time | `ScheduledTickSlow`: calls over 0.5 ms with the position |
+| Event listeners | Forge's main event bus, wrapped after load (spike below) | `ListenerStats`: calls, time per event class, listener (`class#method`, or `class (lambda)`) and module, server thread | `ListenerSlow`: calls over 2 ms on any thread, with the stack (the report names who posted the event) |
+| AI and pathfinding | `PathFinder#findPath` (m_77427_) | `PathfindStats`: searches, searches without a path, time per entity type | `GoalStats`: `WrappedGoal#canUse` (m_8036_) and `#tick` (m_8037_) per entity type and goal class; `PathSlow`: searches over 2 ms with the position |
+
+- **Levels.** Normal events are on in `ce-server.jfc`; deep events are `@Enabled(false)` and off there too. The deep
+  level is a second recording `ce-deep` that enables only them, for a window: `/cdevperf deep <seconds>` (and
+  `/cdevperf deep off`; Creative Devtools), `tools/perf/sp.sh deep [60] | off` on a client, or on a server `jcmd <pid>
+  JFR.start name=ce-deep settings=perf/ce-deep.jfc duration=60s`. JFR records the union of the running recordings'
+  settings, so a dump of the main recording holds the deep events of the window (checked headless). With no other
+  recording running, `/cdevperf deep` writes its own `perf/recordings/deep-<time>.jfr`. The hooks read which events
+  are enabled once a second, as in 3.6. `/cdevperf status` shows the level, the listener wrapping and the T2 hooks
+  that never ran.
+- **PerfLevel and RunConditions events** (the ones T1 reads): `PerfLevel` `normal` when a recording is first seen,
+  `deep-start` when a window opens (`until` = its planned end), `deep` when it closes (start time = window start,
+  `until` = end, `deepCostPct`). `RunConditions` once a minute: view and simulation distance, players, dedicated,
+  `timerPairNanos`, `strides`. The report's Run conditions show the deep windows, their cost and the hook timer line.
+- **Self time.** Hooks that nest (a neighbor update inside a scheduled or random tick, a function inside a command
+  block) share one timer stack (`PerfTimer`): `time` is the total, `self` leaves out timed hooks inside it. Starts and
+  ends pair by key identity, so a start whose end never ran (another mod canceled the method after our HEAD inject,
+  an exception) is dropped, and the stack is cleared at the end of every server tick.
+- **The clock is not free.** `System.nanoTime()` costs about 1.2 us on the dev machine (its clock source is HPET;
+  2026-11-29, `/sys/devices/system/clocksource/clocksource0/current_clocksource`), tens of nanoseconds with TSC.
+  Timing every random tick, neighbor update or listener call would then cost milliseconds per tick. Each
+  high-frequency hook kind (random ticks, chunk ticks, scheduled ticks, neighbor updates, spawning, listeners, goals)
+  spends at most 50 us of clock reads per tick: once a second its stride (time one call in 2^k) is set from the last
+  second's calls per tick and the clock cost measured at load. Every call is still counted; time and self are scaled
+  up to all calls; the events carry `timed`, and the report says "measured on N% of the calls" (or "N% timed" in the
+  top causes). A call inside an already timed hook is always timed, so self times stay exact; listener calls are the exception (they keep their own stride: no parent subtracts them, and with the nested rule events posted inside timed entity ticks made about 1,000 listener calls a tick timed, 2.8 ms per tick with HPET; fixed 2026-11-29, SQ-PF-16). Path searches,
+  functions and command blocks are rare and always timed. The deep level times every call of its hooks; its cost
+  estimate (deep timer calls x clock pair cost / server tick time of the window) is in the report header.
+  The 3.6 entity and block entity hooks time every tick, so on this machine they cost about 2.4 us per entity tick:
+  a follow-up, not changed here.
+- **Overhead with recording off:** one static boolean per hook call (0.6 ns per random tick start and end pair,
+  headless). At the normal level on the HPET machine: about 165 ns per random tick at a 1/16 stride, headless; the
+  live A/B is SQ-PF-16.
+- **Random ticks after the idle rules.** `IdleRandomTickMixin` answers `isRandomlyTicking` first, so `tickChunk` never
+  calls `randomTick` for a state the idle rules stop: the hooks measure what is left. Random ticks a mod calls itself
+  (growth accelerators) count too.
+- **Event listener spike (done first):** the event bus loads before mixins, so no mixin can time it. Wrapping works
+  and is built: once a recording enables `ListenerStats` or `ListenerSlow`, `PerfListeners` replaces every listener
+  of Forge's main bus with a timing wrapper in both places the bus keeps it (`EventBus.listeners`, which `unregister`
+  reads, and each event's `ListenerListInst.priorities` under its write lock, then `forceRebuild`), so unregistering
+  still works; listeners added later are wrapped by the next scan (once a second when the bus's target count changed,
+  and every 30 s); `EventPriority` markers are left alone. Checked headless on eventbus 6.0.3 (the pack's version):
+  calls timed once each, unregister removes a wrapped listener, a late listener gets wrapped. If the bus internals
+  differ (another eventbus), nothing is wrapped, `/cdevperf status` says why, and the report keeps the sampled handler
+  table. Mod buses (FML lifecycle) are not wrapped. On a client the same bus carries client events: other threads are
+  timed only for the deep slow-call event; render-thread calls have their own totals since T4 (3.11).
+- **Not built (deferred):** weather "per block changed" at the deep level (it needs the precipitation call's
+  arguments; the chunk tick split above stands); villager and piglin brain behaviors (CPU samples, `ai.behavior`
+  frames); spawn counts of custom spawners (their time only).
+
+Tests:
+
+- [x] **PF-26 Hooks headless:** `tools/test_perf_hooks.sh` (in `check_all.py`; `PerfHooksTest` on Creative Common's
+  build/classes after `Bootstrap.bootStrap()`, a real JFR recording): nested timers and self time, orphan starts,
+  tables and stride scaling, strides from the last second's calls, flags following the recording, `RandomTickStats`
+  and `NeighborUpdateStats` with ids, the deep level from a second recording landing in the main one with the
+  `PerfLevel` marks and cost, the Forge bus wrapping (eventbus 6.0.3), listener names, the cost with recording off
+  (2026-11-29). `tools/test_perf_report.sh` covers the report side (T2 tables, deep window and cost, top causes, slow
+  places, who posted a slow listener call).
+- [x] **PF-27 Normal level live:** mixins apply, every T2 hook runs, the `.md` tables fill (SQ-PF-14). PASS r1129pf 2026-11-29.
+- [x] **PF-28 Deep level live:** `/cdevperf deep 60`, the window and cost in the report, the deep tables (SQ-PF-15). PASS r1129pf 2026-11-29.
+- [x] **PF-29 Normal-level cost A/B:** within run-to-run noise (SQ-PF-16). PASS r1129pf 2026-11-29 after the listener stride fix (db1d73598): mean tick 18.5, 17.2 ms on vs 17.0, 16.8 ms off; before it 19.8, 19.1 vs 17.0, 16.2.
+
+### 3.9 Loading events and recording from launch (2026-11-29, T5 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #18`)
+
+Measured times for loading, which 3.7's Loading section only had from log lines and samples. Code in Creative Common
+`perf/` (`PerfLoadEvents` the events, `PerfLoad` the logic, `PerfLoadStages` the stage marks on both sides) and
+`client/PerfLoadClient` (client marks), eight mixins (all `require = 0`; KubeJS and JEI ones gated in
+`CommonMixinPlugin`, JEI `[11.8.1.1034,11.9)`). The events are on in `ce-server.jfc` (threshold 0); loading is rare
+work, so every call is timed, except the JEI filter parts (below). The hooks ask JFR on each call whether their event is
+on (`EventType.isEnabled`, a field read), because loading runs before the first server tick where 3.6 and 3.8 refresh
+their flags.
+
+| Event | Hook (SRG) | What it records |
+|---|---|---|
+| `LoadStage` | Common's constructor, `FMLCommonSetupEvent`, `FMLLoadCompleteEvent`, `ServerAboutToStartEvent`, `ServerStartingEvent`, `ServerStartedEvent`, the first `PlayerLoggedInEvent`, `ServerStoppedEvent`; client: `FMLClientSetupEvent`, the first `TitleScreen` init, `ClientPlayerNetworkEvent.LoggingIn`, the first client tick after it with a player and no screen | stage, time since JVM start, world number, side. Stages: mods constructing (a point inside it: mods construct in parallel), common setup, client setup, mods loaded, title screen, world open, server starting, server started, first player joined (server), join, ready (client: after the level screen and JEI's start; dedicated server: server started), world closed |
+| `ReloadListener` | `SimpleReloadInstance.<init>` around `StateFactory#create` (m_10863_): the listener's background and game-thread executors wrapped (as vanilla's `ProfiledReloadInstance` does; the listener itself is not replaced) | per listener of each reload when it is done: name, class, kind (`resource packs` when a listener is a client class, else `data packs`), prepare CPU time and tasks (worker threads, overlapping other listeners), apply time and tasks (game thread), the reload's time from start to done as the duration |
+| `ScriptLoad` | KubeJS `ScriptFile#load` | script type, pack, file, time to evaluate the file (its event handlers run later and are 3.6's `KubeJSHandler`) |
+| `SavedDataRead` | `DimensionDataStorage#readTagFromDisk` (m_78158_) | per saved-data file: id, read and parse time, data fixer time with the vanilla DataFixerUpper part apart, data versions, and the mixins that hook the data fixer |
+| `DataFixStats` | callers of `NbtUtils#update` (m_129213_, m_129218_): saved data, `ChunkStorage#upgradeChunkTag` (m_188288_), `EntityStorage#upgradeChunkTag` (m_156572_), `PlayerDataStorage#load` (m_78435_), `StructureTemplateManager#readStructure` (m_230404_), `StructureCheck#tryLoadFromStorage` (m_226733_); the vanilla part around `DataFixer#update` inside m_129218_ | per fix type, written at every stage and once a second while the server ticks: calls, calls on older data, time, vanilla time, longest, fixers |
+| `JeiStage` | JEI `LoggedTimer#start`/`stop` (both copies, `mezz.jei.core.util` and `mezz.jei.common.util`); `PluginCaller#callOnPlugins` (the per-plugin function wrapped) | JEI's start steps (Starting JEI, Building ingredient list, Building ingredient filter, Building runtime, Building recipe registry, Rebuilding ingredient filter) and each plugin's part of a plugin step with its uid |
+| `JeiFilterPart` | JEI `PrefixInfo#getStrings` while "Building ingredient filter" runs, on that thread only | per search prefix (name, `@` mod name, `#` tooltip, `$` tag, `^` color, `&` resource id): calls, strings made, time, longest; the rest of the filter step is the search tree |
+
+- **Data fixer from the caller side.** Steam 'n' Rails hooks `NbtUtils.update` at RETURN and cancels with its own
+  result, which skips any RETURN inject applied after it, so the time is taken around the call in each caller (a
+  pass-through `@ModifyArg` on the fix type starts it, an inject after the call stops it). Fixers are named from the
+  `@MixinMerged` annotations on `NbtUtils` methods with a `DataFixer` or `DataFixTypes` parameter (our own left out);
+  the report maps each mixin class to its mod. The time minus the vanilla part is what the hooks cost.
+- **JEI filter parts on a slow clock.** About 200,000 `getStrings` calls per build: with the HPET clock (3.8) one call
+  in 4 is timed per prefix (a shared counter would time the same prefixes every time, as JEI calls them in a fixed
+  order) and the time is scaled up; `timed` says how many.
+- **`/cdevperf status`** lists the seven events under "recorded" with a `loading:` label, and the loading hooks under
+  "not run yet" until they ran (the JEI ones never run on a dedicated server).
+- **Recording from launch: `tools/perf/sp.sh launch-args`** prints the Java argument
+  `-XX:FlightRecorderOptions=stackdepth=256 -XX:StartFlightRecording=name=ce,settings=<instance>/server/perf/ce-server.jfc,disk=true,maxsize=1g,dumponexit=true,filename=<instance>/perf/recordings/sp-launch-exit.jfr`
+  and where it goes (ATLauncher: the instance's Settings, Java/Minecraft tab, Java Arguments; added by hand, the tool
+  never edits the launcher's files). `launch-args off` prints it again to take out, `launch-args check` reads whether
+  `instance.json` has it (yes or no only). The recording is named `ce`, so `dump`, `deep` and `stop` work as usual; do
+  not also run `wait`. It keeps up to 1 GB, so the loading part goes after a few hours of play. Java 17 does not expand
+  `%t` in the file name, so every launch writes `sp-launch-exit.jfr`; `sp.sh report` renames it to
+  `sp-<time>-launch-exit.jfr` first. Dedicated servers already record from launch (3.2); the loading events are in a
+  dump taken within 30 minutes of the start.
+- **Report** (Loading section of 3.7): with T5 events, first **measured spans** (JVM start to title screen, world open to
+  join, join to ready, world open to ready), the **stage table** (stage, side, world, start since JVM start, length to
+  the next mark, the biggest measured items inside, sampled mods; a "JVM start" row covers launcher and mod discovery
+  before the first mark), then **Reload listeners** (per reload: listeners, time to done, prepare and apply in all;
+  the 15 biggest listeners with their mod), **KubeJS script files** (per type and the biggest files), **Saved-data
+  files** (reads, read and parse, fixer, vanilla and hook seconds, the fixer mixins with their mod; ids grouped with
+  numbers as `#`), **Data fixes by type**, **JEI steps**, **JEI plugins** and **JEI ingredient filter parts** (share of
+  the filter step). The log timeline of 3.7 follows as "From the log (coarse)", and stays the whole section when the
+  events are missing (the reason line says why; "recording started N s after JVM start" when it was attached late, "JEI
+  runs on clients only" on a dedicated server). **Top causes: loading** takes the measured stages (instead of the log
+  stages), the measured items over 1 s and the log timings JEI's own events do not cover.
+- **Not built (deferred):** per-mod construction times (FML constructs mods in parallel inside ModLauncher, before any
+  mixin can apply; samples from launch show them); the time of KubeJS `ServerEvents.tags` and recipe handlers during a
+  reload (3.6's handler totals refresh on server ticks, so the first load reaches only the slow-call event); a reload
+  listener's wait inside the preparation barrier.
+
+Tests:
+
+- [x] **PF-30 Loading hooks headless:** `tools/test_perf_hooks.sh` runs `PerfLoadTest` (in `check_all.py`): once-only
+  stages and world numbers, reload executors timed per listener and written when the reload is done, a script event, a
+  saved-data read with fixer time split into vanilla and hooks and the Rails mixin named from `@MixinMerged` (a class
+  built with ASM), data fix totals per type, JEI steps, plugins and filter parts with the per-prefix stride, everything
+  passed through with recording off (a data fix hook pair about 11 ns). `tools/test_perf_report.sh` covers the report
+  side (stage table, spans, saved data with the fixer's mod, data fixes, JEI parts, the loading causes) (2026-11-29).
+- [x] **PF-31 Server boot capture:** a dump after boot has the measured Loading section (SQ-PF-17). PASS r1129pf 2026-11-29.
+- [ ] **PF-32 Client from launch:** `sp.sh launch-args`, the whole timeline from JVM start to ready, JEI plugins and
+  filter parts (CQ-PF-05). partial r1129pf 2026-11-29: the capture client records from JVM start (eval_client.py), Loading timeline, JEI steps, plugins and filter parts all filled; `sp.sh launch-args` itself not used (the owner's launcher config is not edited unattended).
+
+### 3.10 World generation and lighting (2026-11-29, T3 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #16`)
+
+Measured times for chunk generation and the light engine, which 3.6 to 3.8 only saw as the `Worker-Main` share of the
+samples and vanilla's `minecraft.ChunkGeneration`. Code in Creative Common `perf/` (`PerfGenEvents` the events, `PerfGen`
+worldgen hooks, switching, strides and the flush of every T3 event, `PerfLight` lighting, `PerfDensity` noise detail,
+`PerfGenStat` thread-safe totals, `PerfGenTimer` per-thread timer stacks) and eighteen mixins (`*PerfMixin`, all
+`require = 0`; Blueprint's gated in `CommonMixinPlugin`, `[6.2.0,6.3)`). Report: `tools/perf/report_t3.py`, called by
+`report_md.py` for the World generation and Lighting sections.
+
+| Scope | Hook (SRG) | Normal level (per second) | Deep level adds |
+|---|---|---|---|
+| Chunk statuses | `ChunkStatus#generate` (m_223279_) | `ChunkStatusStats`: chunks per dimension, status and thread group; time on the calling thread; wall time until the status is done (`whenComplete` on the returned future: the async noise fill and the wait for a worker included); longest of each | |
+| Queues | sampled each server tick | `ChunkQueueStats`: per dimension, chunk statuses in flight (our own count), main-thread chunk tasks (`ServerChunkCache#getPendingTasksCount`), light tasks waiting; the worker pool's queued tasks (`Util.backgroundExecutor()`) | |
+| Placed features | `PlacedFeature#placeWithBiomeCheck` (m_226377_): the top level of the features status only | `FeatureStats`: calls, placed, time per dimension and placed feature id | |
+| Carvers | `ConfiguredWorldCarver#carve` (m_224898_) | `CarverStats`: calls, carved, time per configured carver | |
+| Structures | `ChunkGenerator#tryGenerateStructure` (m_223104_, priority 900), `StructureStart#placeInChunk` (m_226850_) | `StructureStats`: `start` (calls, made, canceled) and `place` per structure | |
+| Surface | `NoiseBasedChunkGenerator#buildSurface` (m_214194_) | `SurfaceStats`: chunks, time per noise settings | |
+| Biome lookups | `getNoiseBiome(int, int, int, Sampler)` (m_203407_) of `MultiNoiseBiomeSource`, `TheEndBiomeSource` and Blueprint's `ModdedBiomeSource` | `BiomeLookupStats`: calls and time per source class, outermost call only (Blueprint's wraps the vanilla one) | |
+| Noise | `NoiseChunk#fillSlice` (m_209220_) and `#getInterpolatedState` (m_209247_), `Aquifer$NoiseBasedAquifer#computeSubstance` (m_207104_), the ore vein filler `OreVeinifier` m_209660_ (lambda), `Beardifier#compute` (m_207386_) | sampled: the report's share of worker samples per density function class (innermost on the stack, with the part inside `levelgen.synth` noise sampling) | `NoiseRouterStats`: cell corners, block states, aquifer, ore veins, structure terrain shaping, with self times; **launch switch**: `DensityFunctionStats` per named density function (compute and fillArray) |
+| Lighting | `ThreadedLevelLightEngine#runUpdate` (m_9366_), `#addTask` (m_9317_), `LayerLightEngine#runUpdates` (m_5738_) | `LightStats`: batches, tasks queued, time, block and sky pass apart, longest batch, longest queue at a batch start | `LightCause`: per block placed by `Level#setBlock` (m_6933_) when it queues a light check (the `checkBlock` m_7174_ call), per dimension |
+
+- **Off the server thread.** Worldgen runs on the worker pool and the server thread at once, lighting on the light
+  mailbox; T2's `PerfStat` tables and `PerfTimer` are server-thread only, so T3 keeps `LongAdder` totals per id (one
+  thread-local identity cache per thread in front of one shared map by name) and a timer stack per thread. The flush
+  runs once a second from `PerfT2.second` and, while no server tick runs (world creation, a stalled tick), from a chunk
+  status hook at most every 2 s; the flags refresh there too, so a recording from launch sees the spawn area. Queue
+  samples come from `PerfT2.tickEnded`. The report gives these sections in milliseconds per second of the window,
+  summed over threads, and they join no tick top causes (they are not part of the server tick).
+- **Strides.** Features, carvers, structures, biome lookups, the noise parts and density functions are counted on every
+  call and timed on one call in 2^k of each id (a per-id counter: features run in the same order in every chunk, so a
+  shared counter would always time the same ones); k is set once a second so each kind spends at most 5 ms of clock
+  reads per second across all threads (deep kinds 50 ms), from 3.8's measured clock cost. Statuses, surface building and
+  light batches are few and always timed. The events carry `timed`; the report says "measured on N% of the calls".
+  Inside the noise stack a call within a timed one is always timed, so the deep self times are exact.
+- **Structures and Creative Worldgen.** Our `tryGenerateStructure` HEAD runs before the structure frequency mixin's
+  cancelable HEAD (priority 900 against 1000), so a vetoed attempt is counted (`canceled` = calls that never reached
+  RETURN) and takes no time; the time is scaled to the attempts that ran. Creative Worldgen's ground match
+  (`StructureStart`), DistantClip and sky islands (`ConfiguredFeature#place`, inside our feature hook), Beardifier and
+  NoiseChunk mixins sit inside or beside these hooks and are timed as part of them; BiomeLayoutTuner is not touched.
+- **Density function spike (done first): named functions need the world load.** A named density function is a registry
+  reference (`DensityFunctions.HolderHolder` over a `Holder.Reference`, or a spline coordinate's holder) in the noise
+  settings. `RandomState` wires the router once per level when the level loads, and `HolderHolder.mapAll` and
+  `Spline.Coordinate.mapAll` replace each reference by a direct holder there: every router a chunk sees has no names
+  left (checked headless: 30 named functions in the vanilla overworld settings, 0 in the router `RandomState.create`
+  returns). Wrapping them later would mean swapping the level's `RandomState` under running worldgen, so this part of the
+  deep level is a **launch switch**: `-Dcreativecommon.perf.densityFunctions=true` (or a recording that enables
+  `DensityFunctionStats` when the world loads) marks `RandomState`'s visitor (`@ModifyArg` on `NoiseRouter.mapAll`
+  m_224412_ in its constructor), and the `HolderHolder` (m_207456_) and `Spline$Coordinate` (m_224127_) hooks wrap each
+  named function in `PerfDensity.Timed` while the names exist. The wrapper delegates `compute`, `fillArray`, min and max
+  (same values, checked headless) and keeps itself through `NoiseChunk`'s `mapAll`; with the deep level off it costs one
+  flag read per call; `codec()` throws as vanilla's `HolderHolder` does. Without the switch nothing is wrapped and the
+  report says "Named density functions: not wrapped" with the argument. The router parts (`NoiseRouterStats`) are method
+  hooks and work in any deep window.
+- **Deep cost** is worker time, not tick time: the report's "Deep worldgen timers" line is timed calls x clock pair cost
+  per second of the window. 3.8's `deepCostPct` covers the T2 hooks only.
+- **`/cdevperf status`** lists the T3 events under "recorded" (`worldgen:`, `lighting:`, `deep:` labels) and the T3
+  hooks under "not run yet" until they ran; `/cdevperf deep` and `ce-deep.jfc` switch the three deep events.
+- **Not built (deferred):** positions of slow features or chunks (a slow-call event per call over a threshold); time per
+  biome of surface rules (one call covers a chunk); light time per triggering block (the deep level counts the checks a
+  block queued, the batch that runs them is shared); the old block of a light change (a local of `setBlock`).
+
+Tests:
+
+- [x] **PF-36 Worldgen hooks headless:** `tools/test_perf_gen.sh` (in `check_all.py`; `PerfGenTest` on Creative Common's
+  build/classes, a real JFR recording): 4 threads on one id counted exactly, per-id strides and scaling, flags following
+  the recording, biome lookups at the outermost call, a light batch with block and sky passes apart, nested noise parts
+  with self times, the density spike (names in the settings, none in the wired router), the marked visitor, the timed
+  wrapper's values, fills and `mapAll`, a hook pair with recording off about 6 ns; then `perf_tests_t3.py` renders both
+  report sections from a synthetic parse cache (statuses in pipeline order, queues, features, canceled starts, the
+  wrapping biome source's mod, deep router parts, named functions and the not-wrapped line, light per dimension, light
+  causes, sampled density function classes) (2026-11-29).
+- [x] **PF-37 Normal level live:** a pregen square fills World generation and Lighting (SQ-PF-18). PASS r1129pf 2026-11-29.
+- [x] **PF-38 Deep level live:** router parts and light causes in a deep window, the not-wrapped line (SQ-PF-19). PASS r1129pf 2026-11-29.
+- [x] **PF-39 Launch switch:** named density functions timed, no codec exception (SQ-PF-20). PASS r1129pf 2026-11-29.
+- [x] **PF-40 Normal-level cost A/B:** pregen rate within run-to-run noise (SQ-PF-21). PASS r1129pf 2026-11-29: 729 chunks in 57, 54 s with the hooks, 55, 53 s without (same-setting spread 2 to 3 s).
+
+### 3.11 Client frames (2026-11-29, T4 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #17`)
+
+Measured frame times on a client, which 3.7's Client frames section only had from render-thread samples. Code in
+Creative Common `perf/` (`PerfFrameEvents` the events, `PerfFrames` the logic, `PerfMixinScan` the other-mixin names),
+`client/PerfFramesClient` (renderer and layer names, client conditions) and six client mixins (`*FramePerfMixin`,
+`RubidiumChunkBuildPerfMixin`), all `require = 0` and at priority 1500, so they apply after the default-priority
+mixins of the rendering mods. Nothing runs on a dedicated server; the events are on in `ce-server.jfc` (threshold 0),
+so `sp.sh wait`, `sp.sh launch-args` and `sp.sh start` record them.
+
+**Stages from the profiler sections.** The client mixins pass every `ProfilerFiller` push, popPush and pop inside the
+hooked methods to one stack of sections; each clock read gives the time since the last one to the section on top, so a
+section's time is its self time and a frame's sections add up to the frame. A hooked method opens a context (its base
+cannot be popped by its own sections), and its end pops down to that base, so a section left open by a canceled or
+thrown call ends with its method. A few single calls are measured parts: the buffer swap, the frame limiter, the
+screen, the loading overlay and each chunk layer.
+
+| Context (hook, SRG) | Sections and parts | Report group |
+|---|---|---|
+| frame: `Minecraft#runTick` (m_91383_) | scheduledExecutables, tick, sound, render, display, gameRenderer, toasts, fpsPie, blit, updateDisplay, yield; parts `buffer swap` (`Window#updateDisplay` m_85435_), `frame limiter` (`RenderSystem#limitDisplayFPS` m_69830_) | tasks, swap, frame limiter, GUI (toasts), other |
+| client tick: `Minecraft#tick` (m_91398_) | gui, gameMode, textures, Keybindings, gameRenderer, levelRenderer, level, animateTick, particles, pendingConnection, keyboard | client tick |
+| game render: `GameRenderer#render` (m_109093_) | level, gui; parts `screen` (`ForgeHooksClient#drawScreen`), `loading overlay` (`Overlay#render` m_6305_) | GUI, other |
+| world render: `GameRenderer#renderLevel` (m_109089_) | pick, center, camera, hand | other (inside level) |
+| level render: `LevelRenderer#renderLevel` (m_109599_) | light_update_queue, light_updates, culling, captureFrustum, clear, sky, fog, terrain_setup, compilechunks, terrain, entities, blockentities, destroyProgress, outline, translucent, string, particles, clouds, weather, ...; parts `layer <type>` around each `renderChunkLayer` call (m_172993_) | lighting, chunk setup, chunk layers, entities, block entities, particles, sky and weather, other |
+
+| Event | Level | What it records |
+|---|---|---|
+| `ClientFrame` | normal, one per frame | interval since the previous frame start, frame time, CPU (frame minus swap and frame limiter), client ticks and their time, tasks, level renders and level time, the groups above (they add up to the frame), and on frames over 50 ms the biggest sections (`context/section ms; ...`) |
+| `RenderStageStats` | normal, per second | per context and section: group, calls, self time, longest, frames it ran in |
+| `RendererStats` | normal, per second | per entity and block entity type (`id`, mod, renderer class): render calls that completed (`EntityRenderDispatcher#render` m_114384_, `BlockEntityRenderDispatcher#render` m_112267_), timed calls, time scaled up, longest |
+| `ClientTickStats` | normal, per second | client ticks, time, longest, frames, most ticks in one frame |
+| `ClientListenerStats` | normal, per second | Forge bus listener calls on the render thread per event class and listener (the T2 wrapping of 3.8, extended): calls, timed, time scaled up, longest |
+| `ChunkBuildStats` | normal, per second | Rubidium chunk section meshes built on the builder threads (`ChunkRenderRebuildTask#performBuild`): builds, time summed, longest, threads |
+| `ClientHooks` | normal, when a recording is first seen and once a minute | frames and frames in a level, the T4 hooks that never ran, the other mods' mixins on the hooked methods (`PerfMixinScan`, from `@MixinMerged` at our postApply), render and simulation distance, frame rate limit, vsync, graphics, window size and GUI scale, integrated server, clock cost, strides |
+| `RendererSlow` | deep (`ce-deep.jfc`, `/cdevperf deep`, `sp.sh deep`) | one entity or block entity render call over 1 ms with type, renderer and position; at the deep level every render call is timed, and `ListenerSlow` (3.8) covers slow render-thread listener calls |
+
+- **GPU time is not measured.** `swap` is the CPU waiting in `Window#updateDisplay` (glfwSwapBuffers: the wait for
+  vsync, or the driver waiting for the GPU when the GPU is the bottleneck), `fpsWait` the frame limiter's sleep, `cpu`
+  the rest. A GPU-bound frame shows as a long swap; GL calls that sync with the GPU elsewhere land in their section.
+- **Clock and strides.** One section transition is one `System.nanoTime()` read: 1.26 us on the dev machine (HPET,
+  timer pair 2.49 us; headless 2026-11-29), so a frame of about 45 transitions costs about 60 us. Renderers and
+  render-thread listeners use strides as in 3.8: per kind (entity renderers, block entity renderers, listeners) at most
+  40 us of clock reads per frame, the stride set once a second from the last second's calls per frame; every call is
+  counted, times are scaled, the events carry `timed`. With no recording every hook reads one static boolean (0.9 ns
+  per push and pop pair, headless); while off, the frame hook reads the event switches every 32 frames.
+- **Deep level.** `RendererSlow` is a "deep:" event in `PerfT2` (so `/cdevperf deep` enables it) and in `ce-deep.jfc`.
+  With an integrated server its PerfLevel marks are the server's (3.8); on a remote server the client writes them and
+  the cost estimate is client timer pairs over frame time.
+- **`/cdevperf status`** lists the seven normal events under "recorded" as `client: ...` and the client hooks that
+  never ran (only once a frame ran), next to T2's and T5's.
+
+**Rendering mods on the hooked methods** (read from the jars in `mods/`, 2026-11-29; `ClientHooks` names them live):
+
+| Mod | What it does on the hooked methods | Effect on the hooks |
+|---|---|---|
+| Rubidium 0.6.2c | overwrites `renderChunkLayer`, `setupRender`, `renderClouds`; injects its block entity pass into `renderLevel` at the `globalBlockEntities` field; HEAD inject on `runTick`, cancellable HEAD on `renderSky` | layers are timed around the call in `renderLevel` (the call stays), so they cover Sodium's chunk drawing; `terrain_setup` holds Sodium's culling, rebuild scheduling and uploads; its block entities go through `BlockEntityRenderDispatcher#render` (hooked); mesh builds hooked on its builder threads |
+| Immersive Portals 2.3.7 | redirects `GameRenderer#render`'s call to `renderLevel` and renders the world and each portal view itself; injects and redirects all over `LevelRenderer#renderLevel` (renderEntity, chunk updates, layer begin and end); cancellable HEAD on `setupRender`, `renderSky`, `BlockEntityRenderDispatcher#render` | contexts come from the HEAD and RETURN of both `renderLevel` methods, so every view is counted (`levelRenders` above 1, sections add up across views); a canceled call is popped by its context |
+| Flywheel 0.6.11 (inside Create) | HEAD on `setupRender` and TAIL on `renderChunkLayer` post `BeginFrameEvent` and `RenderLayerEvent` on the Forge bus; instanced block entities are taken out of the vanilla list | instanced rendering is in the chunk layer times and named as render-thread listeners (module `flywheel`); instanced block entities never reach the block entity renderer hook |
+| Distant Horizons 3.0.2 | cancellable HEAD on `renderChunkLayer` (its LOD pass) and `renderClouds` | the LOD pass is inside the layer part (timed in the caller) |
+| Entity Culling 1.6.1 | cancellable HEAD on `LevelRenderer#renderEntity` and `BlockEntityRenderDispatcher#render` | culled calls are not counted (renderer hooks count at RETURN) |
+| ImmediatelyFast 1.4.0, Rubidium Extra 0.4.19, ModernFix 5.18.1 | HUD batching in `Gui`/`ForgeGui` methods, sky redirects inside `renderSky`, an INVOKE inject around `renderLevel` in `GameRenderer#render`, `Minecraft#tick` HEAD | inside the sections; none removes a hooked call |
+
+Oculus, Embeddium and OptiFine are not in the pack. If a mod redirects or removes a call a hook needs, the hook
+does not apply (require 0) and shows in "Hooks that never ran".
+
+- **Report** (Client frames section of 3.7, `report_md.render_client`; `--slow-frame MS`, default 50): client
+  conditions from `ClientHooks`; **Frames**: fps mean and 1% low, interval median, p90, p99, p99.9, longest, level
+  renders per frame; CPU against waiting (swap, frame limiter) and the frame split table; **Long frames**: each frame
+  over the threshold with its three biggest parts, GC pauses inside it, slow render and listener calls (deep), its top
+  sections and the render-thread samples inside it (mods, top method); **Render stages** per context and section;
+  **Renderers** per type with the stride; **Client ticks**; **Event listeners on the render thread**; **Chunk builds**;
+  the deep slow render calls; the hooks that never ran and the other mixins. **Top causes: client frame** ranks stages
+  (self time), renderers and listeners by milliseconds per frame, waiting left out. A dedicated server recording says
+  so instead of listing missing events.
+- **Field names:** no pack event field may be called `type` (PerfParse writes the event type under that key, and the
+  field would replace it): the renderer events use `id`.
+- **Not built (deferred):** the vanilla chunk builder's worker time without Rubidium (only its render-thread side is
+  measured, in `compilechunks`); per-renderer time of Flywheel instances (their listeners only); GPU timer queries;
+  the normal-level client cost A/B (FPS with and without the recording at one spot) has no queue row yet.
+
+Tests:
+
+- [x] **PF-33 Frame hooks headless:** `tools/test_perf_hooks.sh` runs `PerfFramesTest` (in `check_all.py`): self times
+  that add up to the frame, popPush at a context base, a section left open by a canceled call popped by its context,
+  parts that only close themselves, ClientFrame groups with swap and frame limiter apart, a long frame's sections,
+  per-type renderer totals with ids and the stride, client ticks, render-thread listener totals on a wrapped bus, the
+  other-mixin names from `@MixinMerged` (overwrite and handler, ours left out), the cost with recording off.
+  `tools/test_perf_report.sh` (`test_report_t4`) covers the report side (2026-11-29).
+- [x] **PF-34 Normal level live:** the mixins apply in the full pack, every hook runs, the Client frames section fills (CQ-PF-06). PASS r1129pf 2026-11-29 (capture client, Workspace copy).
+- [x] **PF-35 Deep level live:** `sp.sh deep 60` during play, slow render calls and every renderer call timed (CQ-PF-07). PASS r1129pf 2026-11-29 (`/cdevperf deep 60` in game).
+
 ## 4. Limits and decisions
 
-**Blind spots of sampling, and what patches them (3.6, patcherMod 1.1.03 on):**
+**Blind spots of sampling, and what patches them (3.6, Creative Common 1.1.03 on):**
 
 - **Waiting.** Waiting on the server thread isn't sampled. It waits for chunks in 0.1 ms parks, which also stay
   under the park threshold. Patched for chunk waits (`ChunkWait`); other waits (a mod's `join()` on a future)
@@ -267,7 +685,7 @@ Closes the blind spots of sampling (section 4) with measured times. patcherMod d
   position", and it is not in this pack's mods.
 - **Vanilla `/jfr start`.** Its settings take a stop-the-world heap census (`jdk.ObjectCount`) and log every
   file read and write.
-- **patcherMod JFR events (the user's option 3).** Deferred on 2026-09-28, built 2026-10-26 (3.6): per-tick
+- **Creative Common JFR events (the user's option 3).** Deferred on 2026-09-28, built 2026-10-26 (3.6): per-tick
   and per-dimension timing, chunk-wait events with stacks, KubeJS handler timing by script, entity and block
   entity totals by type, `/cdevperf status` and `/cdevperf dump`.
 
@@ -278,6 +696,9 @@ Closes the blind spots of sampling (section 4) with measured times. patcherMod d
 - [../server/perf/dump.sh](../server/perf/dump.sh), [../server/perf/dump.bat](../server/perf/dump.bat), [../server/perf/dump.ps1](../server/perf/dump.ps1)
 - [../server/perf/report.sh](../server/perf/report.sh), [../tools/perf/ingest_report.py](../tools/perf/ingest_report.py)
 - [../tools/perf/perf_report.py](../tools/perf/perf_report.py), [../tools/perf/PerfParse.java](../tools/perf/PerfParse.java), [../tools/perf/modindex.py](../tools/perf/modindex.py), [../tools/perf/report_html.py](../tools/perf/report_html.py)
+- Markdown report and client recording (3.7): [../tools/perf/report_md.py](../tools/perf/report_md.py),
+  [../tools/perf/run_conditions.py](../tools/perf/run_conditions.py), [../tools/perf/sp.sh](../tools/perf/sp.sh),
+  tests [../tools/perf/perf_tests.py](../tools/perf/perf_tests.py) via [../tools/test_perf_report.sh](../tools/test_perf_report.sh)
 - [../tools/build_deploy.py](../tools/build_deploy.py) (`server` category)
 - patcherMod: [perf/](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/) (`PerfJfrEvents`,
   `PerfEvents`, `PerfStatsHolder`, `KubeJSHandlerTiming`, `PerfCommand`) and the mixins `ServerTickPerfMixin`,
@@ -290,6 +711,29 @@ Closes the blind spots of sampling (section 4) with measured times. patcherMod d
   [../tools/perf/log_timings.py](../tools/perf/log_timings.py) (startup and join times from any `logs/` folder)
 - Perf session (section 14): [../tools/perf/session/perf_session.sh](../tools/perf/session/perf_session.sh),
   [../tools/perf/session/collect.sh](../tools/perf/session/collect.sh), [../tools/perf/session/session_report.py](../tools/perf/session/session_report.py)
+- Server tick hooks (3.8): Creative Common `perf/` (`PerfTickEvents`, `PerfT2`, `PerfTimer`, `PerfStat`, `PerfTicks`,
+  `PerfSpawns`, `PerfFunctions`, `PerfAi`, `PerfListeners`) and the mixins `RandomTickPerfMixin`,
+  `FluidRandomTickPerfMixin`, `ServerLevelT2PerfMixin`, `NaturalSpawnerPerfMixin`, `FunctionPerfMixin`,
+  `FunctionLinePerfMixin`, `CommandBlockPerfMixin`, `PathFinderPerfMixin`, `WrappedGoalPerfMixin`,
+  `LevelEntityGoalScopePerfMixin`; [../server/perf/ce-deep.jfc](../server/perf/ce-deep.jfc); `/cdevperf deep` in
+  Creative Devtools `perf/PerfCommand`; tests [../tools/test_perf_hooks.sh](../tools/test_perf_hooks.sh)
+  ([../tools/perf_hooks_test/](../tools/perf_hooks_test/))
+- Loading events (3.9): Creative Common `perf/` (`PerfLoadEvents`, `PerfLoad`, `PerfLoadStages`), `client/PerfLoadClient`
+  and the mixins `ReloadListenerPerfMixin`, `SavedDataReadPerfMixin`, `DataFixCallerPerfMixin`, `DataFixVanillaPerfMixin`,
+  `KubeJSScriptLoadPerfMixin`, `JeiLoggedTimerPerfMixin`, `JeiPluginCallerPerfMixin`, `JeiPrefixInfoPerfMixin`;
+  `sp.sh launch-args`; tests `PerfLoadTest` in [../tools/perf_hooks_test/](../tools/perf_hooks_test/)
+- World generation and lighting (3.10): Creative Common `perf/` (`PerfGenEvents`, `PerfGen`, `PerfLight`, `PerfDensity`,
+  `PerfGenStat`, `PerfGenTimer`) and the mixins `ChunkStatusPerfMixin`, `PlacedFeaturePerfMixin`, `ConfiguredCarverPerfMixin`,
+  `ChunkGeneratorStructurePerfMixin`, `StructureStartPerfMixin`, `NoiseSurfacePerfMixin`, `BiomeSourcePerfMixin`,
+  `BlueprintBiomeSourcePerfMixin`, `NoiseChunkPerfMixin`, `AquiferPerfMixin`, `OreVeinPerfMixin`, `BeardifierPerfMixin`,
+  `RandomStateDensityPerfMixin`, `HolderHolderPerfMixin`, `SplineCoordinatePerfMixin`, `LightEnginePerfMixin`,
+  `LayerLightEnginePerfMixin`, `LevelLightCausePerfMixin`; [../tools/perf/report_t3.py](../tools/perf/report_t3.py); tests
+  [../tools/test_perf_gen.sh](../tools/test_perf_gen.sh) (`PerfGenTest`, [../tools/perf/perf_tests_t3.py](../tools/perf/perf_tests_t3.py))
+- Client frames (3.11): Creative Common `perf/` (`PerfFrameEvents`, `PerfFrames`, `PerfMixinScan`, the render-thread part
+  of `PerfListeners`), `client/PerfFramesClient` and the client mixins `MinecraftFramePerfMixin`,
+  `GameRendererFramePerfMixin`, `LevelRendererFramePerfMixin`, `EntityRenderFramePerfMixin`,
+  `BlockEntityRenderFramePerfMixin`, `RubidiumChunkBuildPerfMixin`; `report_md.render_client`; tests `PerfFramesTest` in
+  [../tools/perf_hooks_test/](../tools/perf_hooks_test/) and `test_report_t4` in [../tools/perf/perf_tests.py](../tools/perf/perf_tests.py)
 - Untracked output: `perf/recordings/`, `perf/parsed/`, `perf/reports/`, `perf/incoming/`, `perf/.cache/`, `perf/sessions/`
 
 ## 6. Offline checks (done 2026-09-28, scratch server from `deploy/latest`, 338 jars)
@@ -313,7 +757,7 @@ Closes the blind spots of sampling (section 4) with measured times. patcherMod d
 
 ## 7. Known issues: third-party hot spots (fixed 2026-10-03)
 
-Found in the first server profile. Each is a throttle in patcherMod (the jar, 1.0.4, built, not in `mods/`) or
+Found in the first server profile. Each is a throttle in Creative Common (the jar, 1.0.4, built, not in `mods/`) or
 a KubeJS change, with its dial in `config/creativeengineering-common.toml` under `[perf]` (read live).
 Checked on a scratch dedicated server (all 347 server jars, new jar): it booted, the mixin export shows every
 one applied, and there are no errors from them in the log. None of it is tested under real load.
@@ -322,7 +766,7 @@ one applied, and there are no errors from them in the log. None of it is tested 
 |---|---|---|---|
 | Horse armor effect used too many resources, was disabled | Back on, but the all-entities walk runs once per interval (not every tick) and effects last interval + 40 ticks. **Also fixed:** the registration used `minecraft:strong_regeneration`, a potion id, so the horse never got any effect even before it was disabled; now `minecraft:regeneration`; since 2026-10-31 Regeneration II, Health Boost II and Resistance II (armor_effects.md F9) | `server_scripts/magic/armor_effects.js`, `startup_scripts/func/armor_effects.js` | `mountEffectIntervalTicks` = 100 |
 | Quark feeding trough re-searched constantly | After a miss (no trough, no real player tempting) the goal skips the search for 30 s. Hits are never stamped, so cached troughs are unchanged | `FeedingTroughModuleMixin`, `TemptGoalTroughRetryMixin`, `compat/TroughRetryAccess` | `troughMissCooldownTicks` = 600 |
-| Create: Gravity ran for every entity in every dimension | `ForgeEvents#handleLogic` is cancelled outside the listed dimensions (the End). An entity still carrying the low-gravity modifier runs it once more so the modifier is removed | `CreateGravityDimensionMixin` | `gravityLimitDimensions` = true, `gravityDimensions` = the End |
+| Create: Gravity ran for every entity in every dimension | `ForgeEvents#handleLogic` is canceled outside the listed dimensions (the End). An entity still carrying the low-gravity modifier runs it once more so the modifier is removed | `CreateGravityDimensionMixin` | `gravityLimitDimensions` = true, `gravityDimensions` = the End |
 | Serene Seasons melt check every tick | `RandomUpdateHandler#onWorldTick` runs every 4th tick and the melt chance roll gets 4x the chance (`nextInt(bound / 4)`); same average rate for the mod's bounds 16/12/8/4 | `SereneSeasonsMeltThrottleMixin` | `seasonsMeltIntervalTicks` = 4 |
 | Fruits Delight leaves tested the tag on every collision query | The handler's `is(BlockTags.LEAVES)` is rewritten to a projectile-first test (`FruitsDelightHooks.isLeafForProjectile`); same result. Mixin cannot inject into another mixin's handler, so this is a bytecode edit in a mixin config plugin. Moved to Creative Delight's `fruitsdelight` compartment 2026-10-27 (applies with Fruits Delight 0.5.11 only) | CD `mixin/fruitsdelight/FruitsDelightLeafCheckMixin` (empty anchor), CD `compat/CDMixinPlugin`, CD `compat/FruitsDelightHooks` | none (applies at launch) |
 
@@ -397,14 +841,14 @@ Pack events (3.6), scratch-queue rows SQ-PF-01 to -06:
 
 - 2026-10-26: Pack events built (3.6, TODO `server #9`): ten `creativecommon.*` JFR events from 9 patcherMod
   mixins, `/cdevperf status|dump`, the events in `ce-server.jfc`, `PerfParse` and `perf_report.py` read them (new
-  "Measured by the pack's hooks" section). Headless JFR and report tests pass; patcherMod 1.1.03 rebuilt;
+  "Measured by the pack's hooks" section). Headless JFR and report tests pass; Creative Common 1.1.03 rebuilt;
   live checks queued as SQ-PF-01 to -06.
 - 2026-10-26 (scratch run nb2): the 9 perf mixins were in the `client` list of `creativeengineering.mixins.json`, so a
   dedicated server never applied them (`/cdevperf status`: no hook run, 0 handlers wrapped); moved to the common list,
-  patcherMod 1.1.03 rebuilt and installed 15:54. PF-14, PF-15, PF-18 PASSED, PF-16 partial; PF-17, PF-19 open.
+  Creative Common 1.1.03 rebuilt and installed 15:54. PF-14, PF-15, PF-18 PASSED, PF-16 partial; PF-17, PF-19 open.
 
-- 2026-10-03: Known issues (section 7) fixed: 5 throttles in patcherMod `[perf]` plus the horse armor pass, and a
-  wrong effect id found while doing it. Scratch-server boot and mixin export checked. patcherMod 1.0.4 jar built, not
+- 2026-10-03: Known issues (section 7) fixed: 5 throttles in Creative Common `[perf]` plus the horse armor pass, and a
+  wrong effect id found while doing it. Scratch-server boot and mixin export checked. Creative Common 1.0.4 jar built, not
   installed to `mods/`.
 
 - 2026-09-30: Server report built (3.5): `server/perf/report.sh`, `tools/perf/ingest_report.py`,
@@ -424,7 +868,7 @@ Pack events (3.6), scratch-queue rows SQ-PF-01 to -06:
 
 ## 10. Pack evaluation, 2026-10-27
 
-One session, the `mods/` jars of 2026-10-27 00:14 (patcherMod 1.1.03 23:36, CD 22:30; 368 server jars, 413 client
+One session, the `mods/` jars of 2026-10-27 00:14 (Creative Common 1.1.03 23:36, CD 22:30; 368 server jars, 413 client
 jars), Ryzen 5 5600H (12 threads), 14.5 GB RAM, Java 17. Server: three scratch dedicated servers on seed
 -8188900049893920259 (`tools/perf/eval/eval_server.sh`, normal world with structures, `-Xmx6G` as shipped, JFR with
 `ce-server.jfc`). Client: a throwaway client with the user's options (windowed, FPS uncapped, no pause on lost focus),
@@ -455,7 +899,7 @@ server script idled at spawn, then teleported the player 6 times 1500 blocks apa
 | Single player integrated server, idle at spawn | median 26.5 ms, p95 48.5 ms, 73 ticks over 50 ms in 95 s | |
 | Single player, exploring (6 teleports to new land) | 11.8 TPS, median 23.9 ms, 129 ticks over 50 ms, one 29 s tick; heap after GC 6.6-9.0 GB of 10 GB | |
 | Single player, back at spawn | 20 TPS, median 12.0 ms, p95 14.3 ms | |
-| Probe suites run (`/fdtest all`, `/cdjtest`, `/fgdtest all`, `/kttest`, `/sntest`, `/vtdtest all`, `/mgtest`) | median tick 15.7 ms, 15 ticks over 50 ms, longest 5.7 s (`/vtdtest` serialising 12,683 loot tables) | |
+| Probe suites run (`/fdtest all`, `/cdjtest`, `/fgdtest all`, `/kttest`, `/sntest`, `/vtdtest all`, `/mgtest`) | median tick 15.7 ms, 15 ticks over 50 ms, longest 5.7 s (`/vtdtest` serializing 12,683 loot tables) | |
 | Block states | 770,959 of 1,048,576 | same as 2026-10-26 |
 
 Client startup and join times come from `python3 tools/perf/log_timings.py --months logs` (user's real launches, by
@@ -469,7 +913,7 @@ load and the JEI start: a real join is about 3x what the log says.
    `LargeItemLists.getAllTrimmable` -> `getAllItemsOfType` -> `getAllItems`, which rebuilds a list of every registered
    item each time (92% of the render thread in the JEI window; 110 MB/s allocation). It makes only 288 trim recipes.
    Fix: cache `LargeItemLists.getAllItems` / `getAllItemsOfType` (the item registry is frozen by then) with a
-   patcherMod mixin, or build the 288 recipes from the pack's own list. Expected: join about 60 s shorter.
+   Creative Common mixin, or build the 288 recipes from the pack's own list. Expected: join about 60 s shorter.
 2. **Distant Horizons.** Server, no player: the DH LOD builder takes 71% of all CPU samples and 72 MB/s of
    allocation while idle; during pregen 37% of samples, 211 MB/s, and the longest tick 664 ms (62 ms without DH);
    pregen 25% slower (5:26 vs 4:21); boot 12 s slower. Single player: DH's world-gen thread is 42% of all client JVM
@@ -554,7 +998,7 @@ What uses CTM in this pack:
   Compat ships CTM metadata for Chipped variants (Chipped is not installed); Fantasy Furniture's
   `mod_support/ctm` pack is not enabled in `options.txt`.
 
-Options were: remove CTM (those two blocks lose connected textures, about 20 s back), or a patcherMod mixin caching
+Options were: remove CTM (those two blocks lose connected textures, about 20 s back), or a Creative Common mixin caching
 `getMaterials` / `getDependencies` per unbaked model inside `onModelBake`. No 1.19.2 Forge replacement found.
 
 **Done 2026-10-27: CTM removed.** Jar moved to `disabledmods/`, `mod_sides.md` row deleted, `pack/manifest.json` and
@@ -576,7 +1020,7 @@ files; scripts in the session scratchpad):
 - 389 water marks or ticks border open space (367 below y 50); a flood fill from them inside each chunk reaches
   100 grass, 62 moss carpet, 22 azalea / flowering azalea, 10 cave vines: the same mix as the eval's items.
 
-Fix (patcherMod `worldgen/FirstTickWater`, `LevelChunkFirstTickWaterMixin`, `FlowingFluidSettleMixin`,
+Fix (Creative Common `worldgen/FirstTickWater`, `LevelChunkFirstTickWaterMixin`, `FlowingFluidSettleMixin`,
 `BlockPopResourceSettleMixin`). The water moves as in vanilla; only the items are dropped:
 - `postProcessGeneration` HEAD opens a settling window on the chunk when it has `PostProcessing` marks or
   `InhabitedTime` 0;
@@ -641,14 +1085,14 @@ structures 1.1%, and an unknown part of `JigsawStructure` (2.1%, assembles befor
 
 **Options, best first:**
 
-1. **Skip impossible structures (patcherMod, exact).** HEAD of `tryGenerateStructure` (beside `skipVetoedSlot`):
+1. **Skip impossible structures (Creative Common, exact).** HEAD of `tryGenerateStructure` (beside `skipVetoedSlot`):
    return false when the structure's biome set has no biome in the generator's `possibleBiomes()`. The weighted pick
    still rolls the same randoms, so every world generates the same. About 7.5% of worker CPU, plus jigsaw time.
 2. **Cache the cliffs noise (datapack override of `tectonic:overworld/legacy/cliffs`).** Wrap the offset sum and the
    rarity noise in `interpolated(flat_cache(...))`, keep `y` exact. 2D noise drops from per block to per column;
    up to 13.5% of worker CPU, about a third of the noise stage. Not exact: cliff tops move by a fraction of a block,
    so new chunks next to old ones can show a seam at cliffs. Needs a decision for existing worlds.
-3. **Shared EarthFill column cache (patcherMod).** One bounded cache per `RandomState` and grid cell, shared by
+3. **Shared EarthFill column cache (Creative Common).** One bounded cache per `RandomState` and grid cell, shared by
    predictions, retries and the real start, storing only what `Terrain` needs (top, top-is-water, air/water/solid
    runs) instead of a 384-entry `NoiseColumn`. Exact. Removes the repeat reads (at least the 28% from predictions
    and retries). Twigs / MES `getBaseColumn` could go through the same cache with a redirect.
@@ -679,7 +1123,7 @@ rest of EarthFill's cold reads. Measured 2026-10-27 (10.9): pregen 5:26 -> 3:50,
 
 **`sampleGrid` 4 vs 2 offline** (`GRID=2|4 tools/earth_fill_sim.sh 4242 60`, vanilla terrain, 60 sites each, 2026-10-27):
 cancel rates at every candidate limit pair moved by at most 4 points (1-2 starts of 60); medians and p90 of earth over
-water / air moved by at most 7 blocks. Cancelled % at (24, 64) / (48, 128), grid 2 -> 4: plains 67/35 -> 70/33, desert
+water / air moved by at most 7 blocks. Canceled % at (24, 64) / (48, 128), grid 2 -> 4: plains 67/35 -> 70/33, desert
 77/48 -> 77/52, savanna 95/88 -> 95/90, snowy 77/48 -> 78/45, taiga 78/45 -> 75/45, mansion 13/0 -> 12/0; outpost and
 igloo 0 in both. No family shifts one way, so grid 4 is kept.
 
@@ -687,7 +1131,7 @@ igloo 0 in both. No family shifts one way, so grid 4 is kept.
 
 Yes. Same seed, square, jar set and machine as the 10.1 evaluation; one scratch server per world, one at a time
 (`tools/perf/eval/wgp_run.sh`, series and group A run in [testing/scratch_queue.md](testing/scratch_queue.md) Run log).
-Jar: patcherMod 1.1.03 built 13:45 (options 1-4, Armor Trims cache, first-tick water), installed 15:14 and hard-linked
+Jar: Creative Common 1.1.03 built 13:45 (options 1-4, Armor Trims cache, first-tick water), installed 15:14 and hard-linked
 into every world, so all seven ran the same build. DH on in all. `wgp_old` = every new option off and first-tick water
 off: the same-day "before"; `wgp_new` = as shipped.
 
@@ -752,7 +1196,7 @@ Pregen 21% faster than the same-day all-off world and 29% faster than the mornin
    written. The chunk file was then unreadable (`Failed to read chunk`) and Chunky waited on it forever (stalled at
    513 of 2601). Once in 7 worlds, never in the user's logs; no pack code hooks chunk saving. Suspects: DH's server-side
    LOD builder, mods that write into the chunk tag on save. Trace in `perf/wgp/wgp_cl_stalled/latest.log.gz`. TODO `perf #23`.
-2. The parallel session's patcherMod installed 17:47 crashes at mod loading: `ImmersivePostsValidItemMixin` uses
+2. The parallel session's Creative Common installed 17:47 crashes at mod loading: `ImmersivePostsValidItemMixin` uses
    `@Redirect(method = "*")` with a static handler, which also matches instance methods of `PostBaseBlock`. Reported to
    that work (TODO `perf #21`); it blocked the `wgp_cl` rerun.
 
@@ -783,10 +1227,10 @@ named threads in the window. Nothing was changed; status: INVESTIGATED.
    WorldEdit 7.2.12's `Capability.WORLD_EDITING` init walks `getAllStates` of every block type to register internal
    ids (`BlockState#generateStateMap` / `populate`): 63% of the server thread in the eval's start window. It scales
    with the state count. Options: A, leave WorldEdit out of the player and server jar sets and keep it in the dev
-   instance (`mod_sides.md` lists it `both`); B, a patcherMod mixin that defers the registration to first use.
+   instance (`mod_sides.md` lists it `both`); B, a Creative Common mixin that defers the registration to first use.
    B BUILT 2026-10-27 (TODO server #17). How the init works: `Capability$4.ready` loops `BlockType.REGISTRY`,
    calls `getAllStates()` (which runs `BlockState.generateStateMap`: a cartesian product of property values, a
-   `TreeMap` and an `ImmutableMap` key and a `populate` neighbour table per state), then for each state
+   `TreeMap` and an `ImmutableMap` key and a `populate` neighbor table per state), then for each state
    `ForgeBlockRegistry.getInternalBlockStateId`, which maps it back to the vanilla state through
    `ForgeTransmogrifier` and returns `Block.getId`. The stored id is only vanilla's `BLOCK_STATE_REGISTRY` id, so
    the table can be filled on demand. Both `ForgeAdapter.adapt` directions already fall back to
@@ -799,7 +1243,7 @@ named threads in the window. Nothing was changed; status: INVESTIGATED.
    recomputes the 128 ring positions on each start (`ChunkGenerator#generateRingPositions`, a `findBiomeHorizontal`
    per stronghold through Blueprint's `ModdedBiomeSource` and the Tectonic climate noise). It blocks the first chunk
    that needs structure starts, so a new world's "Preparing level" waits on it (29% of that gap in 10.1). Fix: a
-   patcherMod cache of the positions in the world's data, keyed by seed, the stronghold structure set and a biome
+   Creative Common cache of the positions in the world's data, keyed by seed, the stronghold structure set and a biome
    source fingerprint. Exact. BUILT 2026-10-27 (TODO server #18): `ChunkGeneratorRingCacheMixin` on
    `generateRingPositions` (`m_223148_`); HEAD returns a completed future when `RingPositionCache` has the key,
    RETURN chains a store onto vanilla's future on a miss. File: `<world>/data/creativeengineering_ring_positions.json`
@@ -873,7 +1317,7 @@ is `maxTrussLength`).
 Kept: wood, aluminium, steel, iron, copper, nickel (29,952 states). Dropped: nether brick, gold, lead, silver,
 constantan, electrum, uranium, concrete, leaded concrete (44,928 states, about 5.8% of the pack's 770,959).
 
-patcherMod 1.1.03:
+Creative Common 1.1.03:
 - `ImmersivePostsRegistrationMixin` redirects `EnumPostMaterial.values()` in the static-init lambdas of
   `IPOContent$Blocks$Posts` and `$HorizontalTruss` to the kept list, so the dropped blocks are never registered.
   `Posts.get` / `HorizontalTruss.get` already return null for a material missing from their map.
@@ -901,8 +1345,8 @@ Worldgen and runtime: section 10 (options 1-4 of 10.7 built, Distant Horizons de
 ## 12. Overall measurement, 2026-10-27 night (all changes together)
 
 Owner request: one overall before/after, no per-fix worlds. Same seed (-8188900049893920259), square, machine and
-`-Xmx6G` / client arguments as 10.1. Jars: `mods/` at 18:29 for the first boot (patcherMod with the fixes below,
-Creative Delight 17:20), then the 18:44 patcherMod and 18:43 Creative Delight (same tree plus a parallel session's
+`-Xmx6G` / client arguments as 10.1. Jars: `mods/` at 18:29 for the first boot (Creative Common with the fixes below,
+Creative Delight 17:20), then the 18:44 Creative Common and 18:43 Creative Delight (same tree plus a parallel session's
 changes) for boots 2-5 and the client. Includes everything in 10.3-10.8 and 11.2-11.3: ModernFix 5.18.1, Distant
 Horizons `numberOfThreads = 1` / request distances 256, CTM removed, WorldEdit lazy ids, stored ring positions, biome
 tuner disk cache, item merge split, Immersive Posts cut. Kit: `tools/perf/eval/overall_run.sh` (boot, idle, pregen,
@@ -983,7 +1427,7 @@ Reading it:
 - Resource packs were not measured here (the eval client ran them all, unsplit). Per-pack cost: [perf_rpack.md](perf_rpack.md)
   (built 2026-10-29, client run CQ-RP queued).
 
-## 13. Follow-ups to the overall run (built 2026-10-27 late, patcherMod 1.1.03, installed 20:44)
+## 13. Follow-ups to the overall run (built 2026-10-27 late, Creative Common 1.1.03, installed 20:44)
 
 From the ranking of the overall run (`ov1-idle`, `ov1-pregen`, and `ov1-client` made from `perf/overall/ov1/client.jfr`
 with `--mods mods`). Scratch tests SQ-STC-01/02, SQ-GFB-01 to -04, SQ-HRU-01/02; client check CQ-STC-01. TODO
@@ -992,7 +1436,7 @@ with `--mods mods`). Scratch tests SQ-STC-01/02, SQ-GFB-01 to -04, SQ-HRU-01/02;
 ### 13.1 Season type cache (client chunk meshing)
 
 `SeasonTypes.tagged` was 20% of the client's `Chunk Render Task Executor` (95% of the pack's share there) and showed on
-the render thread: Serene Seasons' grass and foliage colour handlers reach it through `SeasonColorUtilMixin` and
+the render thread: Serene Seasons' grass and foliage color handlers reach it through `SeasonColorUtilMixin` and
 `SeasonBiomeConfigMixin` once per tinted block, and each call ran up to ten biome tag lookups. Now the result is cached
 per biome holder (`TYPE_CACHE`, a `ConcurrentHashMap` keyed by registry references; direct holders are not cached).
 `TagsUpdatedEvent` (server reload and the client's tag packet) swaps in a new map, so a lookup racing the reload lands
@@ -1004,7 +1448,7 @@ The entity census of the overall run found 193 `minecraft:falling_block` (69 san
 spawn. Generation never makes them fall; they fall when the chunk first ticks, and in the outer ring of loaded chunks
 block ticks run but entities do not, so the falling entity never lands and stays saved. Three triggers:
 `LevelChunk.postProcessGeneration` re-running `updateShape` on marked positions (blocks above carvers and lakes),
-generated water settling (10.6 window) and updating its neighbours, and ticks a feature scheduled during generation.
+generated water settling (10.6 window) and updating its neighbors, and ticks a feature scheduled during generation.
 
 `worldgen/GeneratedFallingBlocks` (`[worldgen.systems] holdGeneratedFallingBlocks`, default on):
 - `FallingBlockHoldMixin`: `FallingBlock.updateShape` (m_7417_) HEAD returns the state without scheduling the fall
@@ -1063,11 +1507,11 @@ copy (the new boot owns the file), so the earlier boot's Ended column reads "no 
 real end is in the rotated `srv/logs/*.log.gz`.
 
 Tests (live, next bulk run):
-- [x] **PS-01** *(PASSED 2026-10-28, session q1028)* `perf_session.sh start`, run the queue, `stop`, `report --prune` -> one `boots/` folder per boot, each
+- [x] **PS-01:** *(PASSED 2026-10-28, session q1028)* `perf_session.sh start`, run the queue, `stop`, `report --prune` -> one `boots/` folder per boot, each
   with a recording before `report` and a `report.html` after; `summary.md` lists every entry that was marked.
-- [x] **PS-02** *(PASSED 2026-10-28)* a boot stopped with `scratch_server.sh stop` -> "clean stop"; the `hotspot-pid-*.jfr` was moved out
+- [x] **PS-02:** *(PASSED 2026-10-28)* a boot stopped with `scratch_server.sh stop` -> "clean stop"; the `hotspot-pid-*.jfr` was moved out
   of `srv/perf/exit/`.
-- [x] **PS-03** *(PASSED 2026-10-28; the earlier boot's Ended column reads "no clean stop" because its final latest.log copy is skipped, cosmetic)* two boots of one `srv/` back to back -> two boot folders, each with its own `latest.log`.
+- [x] **PS-03:** *(PASSED 2026-10-28; the earlier boot's Ended column reads "no clean stop" because its final latest.log copy is skipped, cosmetic)* two boots of one `srv/` back to back -> two boot folders, each with its own `latest.log`.
 
 ## 15. Immersive Weathering cost in perf suite g1 (studied 2026-10-28)
 
@@ -1077,7 +1521,7 @@ mean MSPT is a fair ms estimate). Classes read with vineflower from the jar.
 
 ### 15.1 Numbers
 
-| Scenario | MSPT | tickChunk | IW total | IW `tickBlock` (random tick) | sky tick | `MossyBlock` isRandomlyTicking | Growth work done | Mossable neighbour cascade |
+| Scenario | MSPT | tickChunk | IW total | IW `tickBlock` (random tick) | sky tick | `MossyBlock` isRandomlyTicking | Growth work done | Mossable neighbor cascade |
 |---|---|---|---|---|---|---|---|---|
 | G03a one bot, day | 18.5 | 16.8% | 3.31% | 2.57% | 0.10% | 0.22% | 0.08% | 0 |
 | G03b one bot, night | 16.3 | 19.5% | 3.00% | 2.26% | 0.16% | 0.31% | 0.07% | 0 |
@@ -1106,8 +1550,8 @@ IW is about 17% of the random-tick phase in every scenario with players, about 0
    lightning), so every block without an owner-listed growth can return before any of this.
 2. **`MossyBlock#isRandomlyTicking` (0.2 to 0.3%).** Vanilla asks it on every random-tick position that lands on a
    mossy block; IW answers with `hasProperty` + `getValue` (FerriteCore `FastMap#getKeyFor`) instead of a cached flag.
-3. **Mossable neighbour cascade (1.35% in G05a only).** Scheduled ticks left in pregenerated chunks fire when a
-   player first loads them: `MossableBlock#tick` calls `updateNeighborsAt`, each mossable neighbour runs
+3. **Mossable neighbor cascade (1.35% in G05a only).** Scheduled ticks left in pregenerated chunks fire when a
+   player first loads them: `MossableBlock#tick` calls `updateNeighborsAt`, each mossable neighbor runs
    `updateWeatheredStateOnNeighborChanged` -> `PatchSpreader#getWantedWeatheringState` (scans faces), and a state
    change schedules the next tick. A one-off per chunk; gone in G05b and the soak.
 4. **Sky-access tick (0.1%), grass spreading (`ModGrassBlock` randomTick, mostly the vanilla `super` call),
@@ -1115,18 +1559,18 @@ IW is about 17% of the random-tick phase in every scenario with players, about 0
 
 ### 15.3 Candidates
 
-| # | Change | Expected | Behaviour change |
+| # | Change | Expected | Behavior change |
 |---|---|---|---|
-| A | patcherMod mixin on `BlockGrowthHandler.tickBlock`: cache `block_growths` (refresh on config load), look up the block's growth set and the source's universal set first, return when both are empty, only then build the biome supplier | most of item 1: about 1.5 to 2% of the Server thread (0.5 to 1 ms per tick with players), most of IW's allocation | none |
+| A | Creative Common mixin on `BlockGrowthHandler.tickBlock`: cache `block_growths` (refresh on config load), look up the block's growth set and the source's universal set first, return when both are empty, only then build the biome supplier | most of item 1: about 1.5 to 2% of the Server thread (0.5 to 1 ms per tick with players), most of IW's allocation | none |
 | B | A plus a precomputed per-block flag (an `IdentityHashMap` set at rebuild, or a field on the block) so the early return skips the hash lookup too | a further share of the 15% lookup | none |
 | C | Replace IW's `callTick` injection (mixin plugin cancel in the coremod) with one that only calls when the block has growths for `block_tick`, skipping the palette re-read | the remaining PalettedContainer re-read (2 to 4% of IW) | none if the re-read is kept for blocks that have growths |
 | D | `MossyBlock` / `MossableBlock` `isRandomlyTicking`: read a precomputed per-state boolean | item 2, 0.2 to 0.3% | none |
 | E | Mossable cascade: leave | one-off per chunk | |
 
-A is the clear first step: small, no behaviour change, and it applies to every scenario with players. Measure with
+A is the clear first step: small, no behavior change, and it applies to every scenario with players. Measure with
 the suite (G03a, G04, G12) against `g1`. TODO `server #29`.
 
-### 15.4 Built: A, B and C (2026-10-28, patcherMod 1.1.03, installed in `mods/` 2026-10-28)
+### 15.4 Built: A, B and C (2026-10-28, Creative Common 1.1.03, installed in `mods/` 2026-10-28)
 
 - `perf/IwGrowthFast`: `tickBlock` reads the block's growth sets from a field on the block (B), returns when neither
   the block nor the tick source has growths, reads `block_growths` once per game tick, and only then builds the
@@ -1145,11 +1589,11 @@ the suite (G03a, G04, G12) against `g1`. TODO `server #29`.
 - Off switch for A/B measurements: JVM property `-Dcreativecommon.iwFastTick=false` (all three parts).
 - Checked headless (scratchpad harness): the rewrite on IW's real `callTick` bytecode gives a 9-instruction body that
   passes ASM's type-aware verifier as a ServerLevel method; another mixin's handler and other post-applies are left
-  alone. Mixin application, growth behaviour and the gain need a server: SQ-IWF-01 to -05 (scratch_queue.md).
+  alone. Mixin application, growth behavior and the gain need a server: SQ-IWF-01 to -05 (scratch_queue.md).
   Scratch r1031 (2026-10-31): SQ-IWF-01, -02, -02b, -03, -04b PASSED (fast path on and off grow the same: 15 / 14 leaf
   piles; growths off grows nothing; caveat: -04b used persistent leaves). SQ-IWF-05 (the gain) not run.
 
-## 16. Four spread-out players: whistle goal and underground bees (built 2026-10-28, patcherMod 1.1.03 installed)
+## 16. Four spread-out players: whistle goal and underground bees (built 2026-10-28, Creative Common 1.1.03 installed)
 
 Suite `g1` G04 (four bots 600 apart, 50.1 ms mean) had the server at its tick budget (scratch run 2026-10-28,
 finding 10). Inclusive shares of the 18,725 Server thread samples in `perf/suite/g1/jfr/G04-1.jfr`:
@@ -1163,7 +1607,7 @@ finding 10). Inclusive shares of the 18,725 Server thread samples in `perf/suite
 
 The mob cap is not changed here; section 17 adds cap levels.
 
-### 16.1 Whistle goal skip (no behaviour change)
+### 16.1 Whistle goal skip (no behavior change)
 
 `perf.WhistleArrowTracker` keeps the server's live whistling arrows (weak set, join and leave events, matched by class
 name). `NeaWhistleGoalSkipMixin` (Pseudo, `m_8036_` HEAD) returns false while the set is empty, before the query.
@@ -1174,7 +1618,7 @@ name). `NeaWhistleGoalSkipMixin` (Pseudo, `m_8036_` HEAD) returns false while th
 
 `MobBeeIdleMixin` (`Mob.serverAiStep`, `m_6140_` HEAD): a `Bee` below y 32 with no living player within 32 blocks
 skips its AI step (goals, sensing, navigation, move and look controls). Travel, gravity and damage still tick; the
-bee resumes when a player comes within 32 blocks. Behaviour change: an underground bee farm below y 32 does not
+bee resumes when a player comes within 32 blocks. Behavior change: an underground bee farm below y 32 does not
 pollinate or return to its hive while nobody is near. Bees inside hives are block entity data and unaffected.
 Expected: up to about 65% of the bee cost for bees below y 32 (the census has no bee heights, so the share of
 underground bees is not known).
@@ -1183,7 +1627,7 @@ Tests: scratch queue "Whistle goal skip and underground bees" (SQ-PF16-01 to 04)
 (2026-10-31): SQ-PF16-01 (mixins), -03 (underground bee frozen with no player near, moves again) PASSED; -02 (whistling
 arrow still pulls) client check pending; -04 not run.
 
-## 17. Mob cap levels by spawnable chunks, spawn edge and vertical limits (BUILT 2026-10-28, patcherMod 1.1.03 installed; BROKEN: SQ-MCL-04 FAIL r1031)
+## 17. Mob cap levels by spawnable chunks, spawn edge and vertical limits (BUILT 2026-10-28, Creative Common 1.1.03 installed; BROKEN: SQ-MCL-04 FAIL r1031)
 
 Follows section 16 and finding 10: in G04 four spread-out players ran four full monster caps (about 310 hostiles, 22.0%
 of the Server thread, plus 5.3% natural spawning). Nothing in the pack changes caps or despawn today; they are vanilla.
@@ -1316,7 +1760,7 @@ and the local-cap path in `MobCapMixin`. Note: `#forge:monsters` does not hold z
 - Distant Horizons: `distantGeneratorMode = "FEATURES"` with `lodChunkRenderDistanceRadius = 192` (about 147,000
   chunks of pack worldgen to generate around the player).
 - Debug log config still on (11.2 #8): 163 MB `debug.log` and 5,903 dumped classes for the session; disk 98% full.
-- Xaero's World Map, accurate colours (`block_colors = 0`): 666 texture PNGs read and decoded on the render thread
+- Xaero's World Map, accurate colors (`block_colors = 0`): 666 texture PNGs read and decoded on the render thread
   (`MapWriter.loadBlockColourFromTexture`), each leaving the resource stream open (the 1,292 "Leaked resource ...
   Finalizer" warnings, 703 from Xaero, the rest from reload listeners).
 
@@ -1366,7 +1810,7 @@ and the local-cap path in `MobCapMixin`. Note: `#forge:monsters` does not hold z
 - **Log spam**: Compat `compat/LogSpamFilter`, a config-level filter on the running log4j context (installed in the
   Compat constructor). Each listed message passes once per session after an info note, the rest are denied. Listed:
   Better Fortresses' and Better Dungeons' `NoBasaltColumnsInStructuresMixin` warning ("Detected a mod with a broken
-  basalt columns configuredfeature"): their check asks the WorldGenRegion for the neighbour chunk, which DH's
+  basalt columns configuredfeature"): their check asks the WorldGenRegion for the neighbor chunk, which DH's
   generator regions do not have. YUNG's check itself still runs.
 - **No DH generation in the Nether**: Compat `mixin/DhNoGenerationMixin` (common list, gated on distanthorizons,
   @Pseudo) cancels `AbstractDhServerLevel.shouldDoWorldGen()` with false for the dimensions in
@@ -1377,22 +1821,22 @@ and the local-cap path in `MobCapMixin`. Note: `#forge:monsters` does not hold z
   `farFogEndDistance` 1.0, `farFogMaxThickness` 1.0; any other level and logout clear them. API overrides are not
   written to `DistantHorizons.toml`. DH scales far-fog distances by the LOD radius (fog shader reads
   `lodChunkRenderDistanceRadius`), so the fog edge follows the radius; start (0.4), falloff (EXPONENTIAL_SQUARED),
-  density (2.5) and colour stay configured, about 99.8% thick at the edge.
-- **Xaero biome colour time**: 85% of `BiomeColorCalculator.getBiomeColor` was Serene Seasons' grass/foliage
+  density (2.5) and color stay configured, about 99.8% thick at the edge.
+- **Xaero biome color time**: 85% of `BiomeColorCalculator.getBiomeColor` was Serene Seasons' grass/foliage
   resolver, which Xaero calls up to 9 times per pixel (biome blending) and chunk meshing once per tinted block. Per
-  call it scanned the biome blacklist, tropical list, less-colour list and dimension whitelist and read two
+  call it scanned the biome blacklist, tropical list, less-color list and dimension whitelist and read two
   ForgeConfigSpec values. Calendar `seasons/SeasonAnswers` keeps those answers per biome holder (references only) and
   per dimension: `SeasonBiomeConfigMixin` (HEAD returns a known answer, RETURN stores; the tag overrides store too),
   new `SeasonServerConfigMixin` (`isDimensionWhitelisted`), `SeasonColorUtilMixin` @Redirect of the two
   `BooleanValue.get()` (require 2). Cleared on TagsUpdatedEvent (`SeasonTypes.onTagsUpdated`) and on
   ModConfigEvent Loading/Reloading of Creative Calendar and of Serene Seasons (its own mod bus through
   `FMLModContainer.getEventBus()`). Season and sub-season are still read live. Expected: about 350 of the 546
-  getBiomeColor samples gone; the rest is Xaero's registry lookup (`MappedRegistry.get`, 44) and the colour math.
+  getBiomeColor samples gone; the rest is Xaero's registry lookup (`MappedRegistry.get`, 44) and the color math.
   Not changed: Xaero `biome_blending` (true); turning it off would cut the calls 9x more but gives hard biome edges.
 - **Recording**: `server/perf/ce-server.jfc` `jdk.Deoptimization` disabled.
 - Tests: CQ-PNE-01..07 (scratch_queue.md). Changelog: 4 bullets under Performance & Stability. TODO `pack/server #38`.
 
-### 19.2 Rubidium on the render thread (2026-11-07 recording, categorised)
+### 19.2 Rubidium on the render thread (2026-11-07 recording, categorized)
 
 699 render-thread samples (11.4%) had Rubidium as the innermost mod frame (vanilla callees counted to it). By
 Rubidium entry point; "via portals" = inside Immersive Portals' world-through-portal render (29% of the total):
@@ -1401,26 +1845,79 @@ Rubidium entry point; "via portals" = inside Immersive Portals' world-through-po
 |---|---|---|---|---|
 | Chunk visibility and render lists (`updateChunks`) | 234 | 3.8 | 48 | the section-graph walk (`DirectionUtil.getOpposite` 91), render-list building (`addAll` 63), `tickVisibleRenders` 20 |
 | Block entities (`renderTileEntities`) | 221 | 3.6 | 55 | vanilla BE renderers, mostly **signs** (`SignRenderer` 111, 1.8% alone, text drawn every frame), model quads 31, banners |
-| Fog colour sampling (`FastCubicSampler.sampleColor`) | 93 | 1.5 | 77 | Sodium's smooth fog colour (biome sample per frame); repeated for every portal view |
+| Fog color sampling (`FastCubicSampler.sampleColor`) | 93 | 1.5 | 77 | Sodium's smooth fog color (biome sample per frame); repeated for every portal view |
 | Terrain draw calls (`drawChunkLayer`) | 72 | 1.2 | 1 | uploading uniforms and issuing the chunk-layer draws |
 | Entity vertex output (`VertexDrain`) | 44 | 0.7 | 6 | entity and item vertex writes |
 | Other | 35 | 0.6 | | rebuild scheduling, entity visibility |
 
 Candidates (not built): sign text culling by distance (a mod such as a sign-render-distance option, or a mixin
 skipping text past N blocks); Immersive Portals' portal render limits (another session's `IPPortalRenderLimitsMixin`
-work) cut the "via portals" share, fog colour sampling most of all.
+work) cut the "via portals" share, fog color sampling most of all.
 
-### 19.3 Sign text distance and Nether fog colour (built 2026-11-07 evening, Compat, not installed)
+### 19.3 Sign text distance and Nether fog color (built 2026-11-07 evening, Compat, not installed)
 
 - **Sign text**: Compat `mixin/SignTextDistanceMixin` (client list, SRG names, remap off): `SignRenderer.m_6922_`
-  (render) cancels at the `SignBlockEntity.m_155717_` (getRenderMessages) call when the sign centre is more than 24
+  (render) cancels at the `SignBlockEntity.m_155717_` (getRenderMessages) call when the sign center is more than 24
   blocks from the camera, popping the one outer pose still open (the model's inner pose is already popped). The sign
   model is still drawn; text stays while scoping (`isScoping`, as vanilla's glowing outline). Covers modded wood signs
   that use the vanilla renderer. The cost was about 80% text (line widths through `StringSplitter`, glyphs) and 20%
   model. Test CQ-PNE-08.
-- **Nether fog colour**: Compat `compat/NetherFogColour` (client, Forge bus, LOW): `ViewportEvent.ComputeFogColor` sets
+- **Nether fog color** (removed 2026-11-28, `creative-compat-publish #26`, owner ruling N1: each Nether biome keeps its own fog color): Compat `compat/NetherFogColour` (client, Forge bus, LOW): `ViewportEvent.ComputeFogColor` sets
   #3F0905 when the drawn level (`Minecraft.level`, so also Immersive Portals' Nether views) is the Nether, the camera is
-  in no fluid and the camera entity has neither Blindness nor Darkness. Clear colour, terrain fog and DH's world-coloured
+  in no fluid and the camera entity has neither Blindness nor Darkness. Clear color, terrain fog and DH's world-colored
   far fog follow. The biome fog sample (Rubidium's `FastCubicSampler`, 19.2) still runs; skipping it would need a second
   redirect on a call Rubidium already redirects. Owner request 2026-11-07. Test CQ-PNE-09.
 
+Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-HT-02 BATCH-FAULT (not judged: scratch server spawn-animals=false discards summoned horses; needs @@prep spawn-animals=true on HT.qb section 1, rerun in R2); SQ-IPO-01 BATCH-FAULT (not judged, stale 770,959 baseline in the shell guard, now the 2^20 ceiling, rerun queued); SQ-IPO-02 BATCH-FAULT (not judged: no truss formed at 2706 -57, needs Immersive Posts truss mechanics, rewrite pass).
+
+## 20. World load and server tick fixes (2026-11-29, [plan_load_tick_perf.md](plan_load_tick_perf.md))
+
+Design, baseline and rulings are in the plan; status in the TODO rows `performance-and-server #9` to `#11`.
+
+- **Steam 'n' Rails data fixer off** (P1): `disableDatafixer = true` in `config/railways-common.toml` (backup in
+  `configs_edited/root_config/`). Rails 1.6.6 ran its own fixer from version 0 on every tag without
+  `Railways_DataVersion`, and saved-data files (1,761 Immersive Petroleum reservoir files in `Workspace`) never get that
+  tag, so they paid on every load. The file is a functional config: `build_deploy.py` ships it to client and server.
+  Accepted limit (owner): pre-Create 0.5.1 monobogeys and the old smokestack / smokebox facing fixes are not converted.
+- **eugene ticks only when needed** (P2, `kubejs/data/eugene/functions/`): `check.mcfunction` (started by `load`,
+  rescheduled every second) sets `#ser_marrow`, `#pig_ranger`, `#fake_trader`, `#lost_llama` in objective
+  `eugene_flags` from typed `limit=1` selectors (`#lost_llama`: a wandering trader with `lost_llama`, `llama_quest` or
+  `llama_found`) and hides a boss bar once when its flag goes 1 -> 0. `tick.mcfunction` holds only
+  `execute if score` lines; `tick_lost_llama_trader` runs once, not once per wandering trader. `summon_pig_ranger` and
+  `mount_ser_marrow` set their flag at once. Entity types from the summons and structure NBT: `ser_marrow` skeleton,
+  `marrow_steed` skeleton horse, `pig_ranger` piglin (the hoglin carries only team `ranger`), `fake` / `lost_llama` /
+  `llama_quest` / `llama_found` wandering trader, `the_lost_llama` trader llama. Every selector is typed except the
+  llama quest's spawn anchor (any entity 96 to 128 blocks from the trader, kept as upstream).
+- **Villager sleeping flag cached** (P3): Compat `mixin/VillagerSleepCacheMixin` on `LivingEntity`, gated on Room For
+  Two. HEAD of `onSyncedDataUpdated` (`m_7350_`) stores whether `SLEEPING_POS_ID` (`f_20942_`) is present; HEAD of
+  `isSleeping` (`m_5803_`) returns it for villagers. Room For Two 0.2.0's `EntityMixin` (`getBoundingBox` TAIL) calls
+  `Villager.isSleeping` on every box read; MCA's `VillagerEntityMCA` extends `Villager` and its `onSyncedDataUpdated`
+  calls super, so both kinds are covered.
+- **JEI start cheap fixes** (P4, row `#12`; measured in the final pass):
+  - The plantable tooltip line moved from `kubejs/client_scripts/plantable_tooltip.js` (now an empty stub, so a pack
+    update overwrites it) to Common `client/PlantableTooltip`, run by `client/AllItemTooltips` through
+    `mixin/KubeJSAllItemTooltipsMixin`: injected in KubeJS 1902.6.2 `KubeJSClientEventHandler.itemTooltip` before the
+    first `staticItemTooltips.getOrDefault`, the spot where KubeJS runs `addAdvancedToAll` handlers, so line order is
+    kept. Handlers run by `order` (plantable 100; Creative Delight's placeable lines are to take 200, they loaded after
+    it). Creative Delight's `_qol/placeable_tooltip.js` is not moved yet.
+  - Creative Labels `DonorItems.resolve()` on common setup resolves the three donor items once; `isHidden` then compares
+    references (the registry name lookup stays only for calls before setup).
+  - Raspberry Pie `logic/PatternMemo` with `mixin/ApplePieConfigPatternMixin` and `CarrotConfigPatternMixin`: the
+    nested Spice of Life configs' `matchesAnyPattern(id, patterns)` answered once per item id and pattern list (keyed by
+    the list's identity, which Forge's ConfigValue cache replaces on load and reload), cleared on `onConfigReload`.
+
+Measured 2026-11-29 (r1129pf, numbers in [plan_load_tick_perf.md](plan_load_tick_perf.md) 4.1): server start to join
+56 -> 12 s, command functions 10.3% -> 0.1%, Room For Two hook gone from the sampled mods; P4 gave no measurable JEI
+gain (filter about 12 s either way, JEI start 1 to 2 s slower on the perf hold jars).
+
+Tests (queue PF.qb section 2):
+
+- [ ] **PF-20 Rails fixer off:** config shipped and read; Rails blocks survive a restart (SQ-PF-07); `Workspace` start
+  to join about 30 s shorter, no reservoir samples under `updateWithAllFixers` (CQ-PF-01). partial r1129pf 2026-11-29: SQ-PF-07 PASS; start to join 56 -> 12 s on a Workspace copy, fixer 0.0 s; the old Rails blocks in Workspace not looked at.
+- [x] **PF-21 eugene:** flags 0 with nothing present and command functions near zero in a recording (SQ-PF-08); pig
+  ranger, Ser Marrow (also after a restart), fake trader and lost llama quest work from summon or structure
+  (SQ-PF-09 to -12). PASS r1129pf 2026-11-29 (functions 10.3% -> 0.1%).
+- [ ] **PF-22 villager sleep cache:** the flag follows NBT load and waking for vanilla and MCA villagers (SQ-PF-13);
+  sleeping, waking and Room For Two's share-a-bed look as before on the client (CQ-PF-02). partial r1129pf 2026-11-29: SQ-PF-13 batch fault (vanilla NBT-summoned villagers wake within 2 s with or without the mixin), MCA part as designed; Room For Two gone from the sampled mods; CQ-PF-02 not run.
+- [ ] **PF-25 JEI cheap fixes:** tooltips, `#sapling` / `#placeable` / `^red` results and the hidden donor items the
+  same on the release and the held jars, filter and JEI start times noted (CQ-PF-04, queue section 4). partial r1129pf 2026-11-29: tooltip lines of 1,549 items identical; filter and JEI start times in plan_load_tick_perf.md 4.1 (no gain); JEI search results and donor items not compared (needs typing into the JEI field).

@@ -1,4 +1,6 @@
 {
+  "creativecompat.tooltip.saltable": "Saltable",
+  "creativecompat.tooltip.salt_use": "Usable on ice and snow",
   "chat.creativeengineering.monster_box.sneak": "Breaking the monster box destroys it for good. Sneak while mining to break it.",
   "creativeengineering.mca_eyes.shape": "Eye Shape %s",
   "creativeengineering.mca_eyes.colour.brown": "Brown Eyes",
@@ -10,7 +12,7 @@
   "creativeengineering.mca_eyes.colour.magenta": "Magenta Eyes",
   "creativeengineering.mca_eyes.colour.cyan": "Cyan Eyes",
   "creativeengineering.mca_eyes.colour.red": "Red Eyes",
-  "creativeengineering.mca_eyes.colour.grey": "Grey Eyes",
+  "creativeengineering.mca_eyes.colour.grey": "Gray Eyes",
   "creativeengineering.mca_eyes.colour.yellow": "Yellow Eyes",
   "creativeengineering.tooltip.walk_speed.camo": "Speed Multiplier: matches its camo",
   "creativeengineering.tooltip.walk_speed.newest_camo": "Speed Multiplier: matches its camo (newest camo sets walk behaviors for hybrid blocks)",
@@ -20,6 +22,8 @@
   "creativeengineering.wthit.run_speed.block_below": "block below",
   "creativeengineering.wthit.run_speed.source.native": "own speed",
   "creativeengineering.wthit.run_speed.source.in_block": "walking through",
+  "container.creativecompat.trash_can": "Trash Can",
+  "creativecompat.wthit.snowy": "Snowy %s",
   "creativecompat.wthit.pass_through.walk": "Walk Through: %s",
   "creativecompat.wthit.pass_through.fall": "Fall Through: %s",
   "creativecompat.wthit.pass_through.stopped": "stopped",
@@ -125,5 +129,14 @@
   "creativecommon.wthit.rich_pot": "Rich Pot",
   "creativecommon.wthit.rooted_dirt": "Rooted Dirt",
   "creativecommon.wthit.yes": "Yes",
-  "creativecommon.wthit.no": "No"
+  "creativecommon.wthit.no": "No",
+  "block.creativecompat.bamboo_leaves_full": "Bamboo Leaves",
+  "block.creativecompat.double_flower_pot": "Flower Pots",
+  "entity.creativecompat.falling_layer": "Falling Layer",
+  "entity.creativecompat.ancient_corpse": "Ancient Corpse",
+  "entity.creativecompat.ancient_remains": "Ancient Remains",
+  "tooltip.creativecompat.corpse.curio": "Curio: %s",
+  "tooltip.creativecompat.corpse.curio_cosmetic": "Curio: %s (cosmetic)",
+  "tooltip.creativecompat.corpse.cosmetic": "Cosmetic armor",
+  "tooltip.creativecompat.pottable": "Pottable"
 }

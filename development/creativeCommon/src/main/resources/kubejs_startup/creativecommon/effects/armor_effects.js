@@ -1,14 +1,13 @@
 // priority: -100
-// Creative Common since 2026-11-06 (plan_cb_polish.md 2: the effect frameworks live in Common, the rows with the jar
-// that owns the gear: Creative Equipment's kubejs_startup/creativeequipment/gear_effects.js). Was Creative Brewing's,
-// before that the pack's startup_scripts/func/armor_effects.js. Common rebuild + restart.
+// Creative Common (plan_cb_polish.md 2: the effect frameworks live in Common, the rows with the jar that owns the
+// gear: Creative Equipment's kubejs_startup/creativeequipment/gear_effects.js). Common rebuild + restart.
 //   ^ load after _lib/item_dict.js (priority 0). KubeJS startup-script order is
 //   directory-walk order, not alphabetical, and func/ walks before _lib/ — so
 //   without this, `global.item` is undefined when the set bonuses below read i.*
 //   (same gotcha as tune_tools.js / tune_armor.js — see [[tune-tools-func]]).
 // ─────────────────────────────────────────────────────────────────────────────
 //  Armor Effects — generic "grant potion effects while worn" framework, styled
-//  after Create: Deep Dark's echo-armor set-bonus tooltip (see patcherMod's
+//  after Create: Deep Dark's echo-armor set-bonus tooltip (see Creative Common's
 //  EchoArmorTooltipMixin / EchoArmorEffectProcedureMixin — CDD's own version is
 //  hardcoded Java against ITS OWN items; this is the from-scratch KubeJS
 //  equivalent for OUR OWN and/or vanilla/modded armor).
@@ -99,11 +98,11 @@ console.log('Armor Effects framework loading')
 	// never at registration time. See header comment on why.
 	const RESOLVED = {}
 
+	// One lookup for every script: global.effect.resolve (effect_dict.js). A miss is cached here, so a missing
+	// effect is skipped without a lookup per tick.
 	function resolveEffect(id) {
 		if (id in RESOLVED) return RESOLVED[id]
-		var me = null
-		try { me = $ForgeRegistries.MOB_EFFECTS.getValue(new $ResourceLocation(id)) } catch (err) {}
-		if (!me) console.warn('[armorEffects] effect "' + id + '" is not registered (bad id, or that mod isn\'t installed) - skipped')
+		var me = global.effect.resolve(id)
 		RESOLVED[id] = me
 		return me
 	}
@@ -138,12 +137,19 @@ console.log('Armor Effects framework loading')
 	// Common client effects/armor_effects_tooltip.js — kept here so the exact formatting
 	// (matching EchoArmorTooltipMixin) lives in one place.
 	function buildTooltipLines(header, effects) {
-		var lines = ['§7' + header + ':']
+		var text = textCode()
+		var lines = [text + header + ':']
 		effects.forEach(spec => {
 			var d = describe(spec)
-			lines.push('§7- §' + d.color + d.name + ' §7(infinite)')
+			lines.push(text + '- §' + d.color + d.name + ' ' + text + '(infinite)')
 		})
 		return lines
+	}
+
+	// Formatting code of the tooltip text role (global.tooltips.col.text, gray), read at tooltip time on the client,
+	// where Creative Common's client tooltip lib defines global.tooltips.
+	function textCode() {
+		return global.tooltips ? global.tooltips.code('text') : ''
 	}
 
 	function clampEffects(context, effects) {
@@ -179,6 +185,7 @@ console.log('Armor Effects framework loading')
 		// internals, exposed for the tooltip/tick consumers - not meant to be called directly
 		_resolveEffect: resolveEffect,
 		_describe: describe,
+		_textCode: textCode,
 		_buildTooltipLines: buildTooltipLines,
 	}
 })()

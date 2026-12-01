@@ -1,10 +1,10 @@
 # generated-per-type-cans
 
-> tools/gen_can_types.py -> can_types.json drives EVERY can (hand-written raw cans migrated 10-21), Canned Goods orphan values (norecipe), family sprites per section, pot (Cooking Pot) sections
+> tools/gen_can_types.py -> can_types.json drives EVERY can (hand-written raw cans migrated 2026-10-21), Canned Goods orphan values (norecipe), family sprites per section, pot (Cooking Pot) sections
 
 Moved from agent memory 2026-11-16 (last edited there unknown). Repo status docs win over any status line here.
 
-Built 2026-10-04, needs a restart (new items + dict keys). Sections/multipliers live in SECTIONS/EXPLICIT in `tools/gen_can_types.py` (mirror the Goal comments in canning.js); it reads `kubejs/exported/food/catalog.json` and writes can_types.json, a marked block in item_dict.js, can_servings.json, food_types.json (via food_catalog.write_types).
+Built 2026-10-04 (new items and dict keys: a change needs a restart). Sections/multipliers live in SECTIONS/EXPLICIT in `tools/gen_can_types.py` (mirror the Goal comments in canning.js); it reads `kubejs/exported/food/catalog.json` and writes can_types.json, a marked block in item_dict.js, can_servings.json, food_types.json (via food_catalog.write_types).
 
 - One meal = source hunger and sat points x mult, effects copied with duration scaled; "existing" cans are Canned Goods items whose food is overridden in cans.js ItemEvents.modification (setFoodProperties).
 - Recipes: canning.js `canSection('x')` loops the json; multi-alternative ingredients repeat the array n times (no tags). Recipe id = can key + suffix.
@@ -18,7 +18,7 @@ Built 2026-10-04, needs a restart (new items + dict keys). Sections/multipliers 
   "texture" field (null when kubejs/assets/.../item/<key>.png exists). Stale generated keys are dropped from
   can_servings/food_types on rerun. 381 recipes, node dry-run clean; not in game. Placeholder values in can_parity.md 3.1.
 - Not built: salad vinegar additive, suspicious stew can, 6 unobtainable pie slices.
-- After restart: /dumpfood then `python3 tools/food_catalog.py --check` (it flags the new cans as not installed until then).
+- After restart: /dumpfood then `python3 tools/food_catalog.py --check` (it flags the new cans as absent until then).
 
 - 2026-10-21: the 26 hand-written raw veggie/fruit/meat cans moved in (section raw_veggie + EXPLICIT rows; `input` opt =
   recipe keys/tags vs catalog value sources; Cactus Flesh `adv=0.5` keeps 4/2+1). Verified identical to the old
@@ -39,6 +39,6 @@ Built 2026-10-04, needs a restart (new items + dict keys). Sections/multipliers 
 - NCH `cans` arg is the can-recipe guard: auto `_manual_only` id (Create's shouldIgnoreInAutomation: mixer, mech
   crafter, JEI) + modifyResult refusing grids with no player (menu without player-inventory slots = IE Assembler, AE2
   assembler); `{ whole: id }` = used up whole, must be full (CanServings.isPartial). ItemStack.getTag is invisible in
-  Rhino, so the check calls patcherMod's CanServings.
+  Rhino, so the check calls Creative Common's CanServings.
 
 Related: [multi-serving-cans](multi-serving-cans.md), [food-tuning-system](food-tuning-system.md), memory `centralize-recipes-tags-items`.

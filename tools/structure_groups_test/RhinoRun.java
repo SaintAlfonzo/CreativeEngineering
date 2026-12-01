@@ -5,7 +5,7 @@ import java.util.*;
 /**
  * Runs kubejs/data/creativeworldgen/kubejs/worldgen/structure_overrides.js in the pack's own Rhino fork with the KubeJS
  * globals stubbed, and writes what it would add: every structure_set json, frequencies.json (the table handed
- * to patcherMod), rules.raw.json / fits.raw.json (the biome rules and biome fits staged), report.md, tags.raw.json
+ * to Creative Common), rules.raw.json / fits.raw.json (the biome rules and biome fits staged), report.md, tags.raw.json
  * (the creativeengineering:meta/* and fit structure tags its ServerEvents.tags handler adds) and biome_tags.raw.json
  * (the fit biome tags), replacements.raw.json (the replacement table staged to MetaSlots), biome_frequency.raw.json
  * (the group biome factors staged to StructureFrequencies). Usage: RhinoRun <instance root> <out dir> [nopatcher] [density=X] [groupsoff] [testoverrides]
@@ -22,6 +22,7 @@ public class RhinoRun {
 
 	public static class Host {
 		public String read(String p) throws Exception { return Files.readString(root.resolve(p)); }
+		public String readOrNull(String p) throws Exception { Path f = root.resolve(p); return Files.exists(f) ? Files.readString(f) : null; }
 		public void writeText(String p, String t) { report = t; }
 		public void stage(String j) { staged = j; }
 		public void stageBiomeFactors(String j) { biomeFactors = j; }
@@ -52,10 +53,12 @@ public class RhinoRun {
 		ScriptableObject.putProperty(scope, "__HOST", Context.javaToJS(cx, new Host(), scope), cx);
 		String prelude = String.join("\n",
 			"var __cb = null, __tagsCb = null, __biomeTagsCb = null;",
-			"var global = { tags: { add: function (e, t, ids) { [].concat(ids).forEach(function (id) { e.add(t, id) }) } } };",
+			"var global = { tags: { add: function (e, t, ids) { [].concat(ids).forEach(function (id) { e.add(t, id) }) } },",
+			"  genText: function (p) { return __HOST.readOrNull(String(p)) } };",
 			"var console = { info: function (m) { __HOST.log('', String(m)) }, log: function (m) { __HOST.log('', String(m)) },",
 			"  warn: function (m) { __HOST.log('WARN ', String(m)) }, error: function (m) { __HOST.log('ERROR ', String(m)) } };",
 			"var JsonIO = { readString: function (p) { return __HOST.read(p) } };",
+			"global.NCH = { cfgClass: function (m, c) { try { return Java.loadClass('com.SaintAlfonzo.' + m + '.' + c) } catch (err) { return null } } };",
 			"var Java = { loadClass: function (n) {",
 			"  if (n.indexOf('StructureBiomeFits') >= 0) { if (__HOST.noPatcher()) throw new Error('Class not found ' + n); return { stage: function (j) { __HOST.stageFits(j) } } }",
 			"  if (n.indexOf('StructureBiomeRules') >= 0) { if (__HOST.noPatcher()) throw new Error('Class not found ' + n); return { stage: function (j) { __HOST.stageRules(j) } } }",
@@ -63,11 +66,13 @@ public class RhinoRun {
 			"  if (n.indexOf('MetaStructure') >= 0) { if (__HOST.noPatcher()) throw new Error('Class not found ' + n); return {} }",
 			"  if (n.indexOf('PlacementPriority') >= 0) { if (__HOST.noPatcher()) throw new Error('Class not found ' + n); return { stage: function (j) { __HOST.stagePriority(j) } } }",
 			"  if (n.indexOf('MetaSlots') >= 0) { if (__HOST.noPatcher()) throw new Error('Class not found ' + n); return { stageReplacements: function (j) { __HOST.stageReplacements(j) } } }",
+			"  if (n.indexOf('StructurePresence') >= 0) return { capture: function () { return true }, release: function () {},",
+			"    structure: function () { return true }, placementType: function () { return true } };",
 			"  if (n.indexOf('WorldgenConfig') >= 0) { if (__HOST.noPatcher()) throw new Error('Class not found ' + n);",
 			"    return { structureDensity: function () { return __HOST.density() }, structureGroupsEnabled: function () { return __HOST.groups() },",
 			"      metaStructuresEnabled: function () { return true }, structureReplacementsEnabled: function () { return true },",
 			"      testOverrides: function () { return __HOST.testOverrides() } } }",
-			"  return { writeText: function (p, t) { __HOST.writeText(p, t) } } } };",
+			"  return { writeText: function (p, t) { __HOST.writeText(p, t) }, readText: function (p) { return __HOST.readOrNull(String(p)) } } } };",
 			"var ServerEvents = { highPriorityData: function (fn) { __cb = fn }, tags: function (t, fn) { if (t == 'worldgen/structure') __tagsCb = fn; if (t == 'worldgen/biome') __biomeTagsCb = fn } };");
 		cx.evaluateString(scope, prelude, "prelude", 1, null);
 		cx.evaluateString(scope, Files.readString(root.resolve("kubejs/data/creativeworldgen/kubejs/worldgen/structure_overrides.js")), "structure_overrides.js", 1, null);

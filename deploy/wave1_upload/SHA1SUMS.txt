@@ -1,0 +1,3 @@
+55e7883ec6750c1e67f3bec8416142f25da7314b  creativecommon-1.3.0.jar
+587798a9bd9d46a278da51fcebae11f4d51bbcb4  creativecompat-1.0.0.jar
+64bfa65470239f113e3c818e3cfd95d57cca63c5  solRaspberryPie-1.0.0.jar

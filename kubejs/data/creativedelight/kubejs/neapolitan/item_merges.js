@@ -1,13 +1,12 @@
 // requires: creativedelight
 // requires: neapolitan
 // Milk bottle and chocolate cake merges (feature_writeup/item_merges.md 2.2, 2.3). Non-member file: recipe ids are
-// creativedelight:<type>/<suffix> (global.CD.recipes). Moved from the pack's server_scripts/other/item_merges.js
-// 2026-10-27, rows unchanged.
+// creativedelight:<type>/<suffix> (global.CD.recipes).
 ServerEvents.recipes(e => {
 	if (!global.CD) return
 
 	var i = global.item
-	var R = global.NCH
+	var R = global.NCH.forPack('creativedelight')
 
 	global.CD.recipes(() => {
 		// Milk bottle. Abnormals Delight turns Farmer's Delight's bucket <-> bottle recipes off while Neapolitan is

@@ -19,6 +19,35 @@ cannot be copied; its item ids and facts are only referenced (the item dictionar
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=086cc1a20d7f -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 22 open TODO rows (Planned 3, Pinned 1, In Progress 4, Testing 14), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `dishes/ocean #6` | Planned | S C P | Caviar use audit |
+| `dishes/ocean #13` | Planned | S P | Fugu poisoning chance |
+| `largecontent/mod-additions #14` | Planned | S C P | Roll recipes across mods and new placeable roll blocks |
+| `dishes/ocean #14` | Pinned | S C | Elder guardian chunk source |
+| `creativedelight/members #6` | In Progress | S C P | Ocean's and Oceanic: fishing tags and integration pass |
+| `largecontent/mod-additions #5` | In Progress | S C P | Integrate Ocean's Delight and Oceanic Delight |
+| `largecontent/mod-additions #7` | In Progress | S~ C P T | Miner's Delight: merged backport (1.1.2 + 1.4.5 in one 1.19.2 jar, Vinery donor-jar method) |
+| `largecontent/mod-additions #9` | In Progress | S C | Add `mod_sides.md` rows and common integration for the five 2026-10-23 jars |
+| `dishes/ocean #1` | Testing | S~ C P T | Fishing net: cooldown, tooltips, loot by biome |
+| `dishes/ocean #2` | Testing | S+ C P | Fish egg roll accepts eggs |
+| `dishes/ocean #3` | Testing | S+ C P | Squid and glow squid items, calamari chain |
+| `dishes/ocean #4` | Testing | S+ C P | Remove tentacles; all tentacles to calamari |
+| `dishes/ocean #5` | Testing | C P | Salmon eggs become caviar |
+| `dishes/ocean #7` | Testing | S+ C P T | Kelp Encrusted Cod |
+| `dishes/ocean #8` | Testing | C | Oceanic Delight JEED Nourishment list |
+| `dishes/ocean #11` | Testing | S+ C P | Guardian Shell: guardian drop and cutting |
+| `dishes/ocean #12` | Testing | S+ P | Guardian Soup recipe |
+| `dishes/pickles-and-ferments #4` | Testing | S+ C P | Braised sea pickle accepts slices |
+| `farming/crops #27` | Testing | S+ P | Sea grape plant mineable with a hoe |
+| `farming/wild-crops #6` | Testing | S P T | Wild sea grape under the pack's placement system |
+| `largecontent/mod-additions #4` | Testing | S~ C P | Integrate End's Delight (alongside Ender's Delight) |
+| `largecontent/mod-additions #15` | Testing | S C P | End's Delight: succulent and fungus options |
+<!-- generated:status_index end open_work -->
+
 | Mod | Jar | Version | Items | Loot / worldgen | Verdict so far |
 |---|---|---|---|---|---|
 | Oceanic Delight | `oceanic_delight-1.0.1-forge-1.19.2.jar` | 1.0.1 | 47 | Squid / elder guardian / salmon drops; wild sea grape worldgen; fishing net | Bigger crop-and-shrimp mod; see section 1 |
@@ -56,7 +85,7 @@ drop modifiers wins), or drop Ocean's Delight (smallest, most overlapped).
 
 ## 2. Integration checklist (ocean rows of `mod-additions #5` / `#9`)
 
-## 3. Integration work common to all five (checklist for `mod-additions #4`)
+### 2.1 Integration work common to all five (checklist for `mod-additions #4`)
 
 | `mod_sides.md` rows | One row per jar: all five are `both`, none has a library dependency beyond Farmer's Delight (Oceanic: check AppleSkin / JEED / JEI entries) |
 | Tag unification | Squid tentacles, shulker meat, sea pickles, shrimp, chorus pie slices; add through `global.tags` |
@@ -77,7 +106,7 @@ Rows added to [TODO](todo/TODO.md) on 2026-10-24.
 - [TODO](todo/TODO.md) `dishes/ocean #1`: fishing net with a cooldown, tooltips and a loot table, drops by biome (shrimp in the
   ocean, boosted; salmon eggs in rivers and lakes). The net is Oceanic Delight's `fishing_net` (the row says Ocean's), with two
   gameplay loot tables today. Investigate the mechanic first.
-- [TODO](todo/TODO.md) `dishes/ocean #2`: fish egg roll accepts fish eggs. Open: salmon and ancient fish eggs only, or chicken eggs too.
+- [TODO](todo/TODO.md) `dishes/ocean #2`: fish egg roll accepts fish eggs: salmon or ancient fish eggs, no chicken eggs (owner, 2026-11-17); `kubejs/data/creativedelight/kubejs/oceanic_delight/recipes.js`. Ancient fish eggs come only from buried treasure chests (Oceanic's `ancient_fish_eggs_loot_modifier`: 0 to 2 rolls of 1 to 5); no recipe, trade or mob drop.
 - [TODO](todo/TODO.md) `dishes/ocean #3`: keep the squid and glow squid items (Miner's Delight); a cut squid gives calamari and ink
   sacs; add glowing calamari, cooked glow calamari and a glow calamari roll. Open: drop rates.
 - [TODO](todo/TODO.md) `dishes/ocean #4`: remove the tentacle items of the three mods; any tentacle cuts to calamari. This answers
@@ -95,7 +124,7 @@ Rows added to [TODO](todo/TODO.md) on 2026-10-24.
 Plans only; nothing here is built. The newer jars sit in `DecompiledMods/` as references and are **not** 1.19.2 builds, so
 nothing is installed from them: `oceanic_delight-1.0.4-forge-1.20.1.jar` (installed is 1.0.1) and
 `oceansdelight-neoforge-1.0.4-1.21.1.jar` (installed is 1.0.2). Both are MIT. Anything adopted is rebuilt in the pack
-(KubeJS, or a pack-namespace item), same behaviour, no old-version conversions. The diff was made against the installed jars.
+(KubeJS, or a pack-namespace item), same behavior, no old-version conversions. The diff was made against the installed jars.
 
 **Unchanged in the newer jars (no work):** Oceanic's fishing net recipe and loot (so section 5.1 stands), caviar toast,
 sea grape / sea pickle crates and unpacking, sea grape juice, sponge cake, seafood skewer, sea salad, caesar salad.
@@ -140,7 +169,7 @@ Changelog: no bullet yet (plans only). The bullets come with the build.
 | Overlap survey (section 1) | Written 2026-10-23 |
 | Integration | Partly started (fishing net, item dictionary); rest is `largecontent/mod-additions #5` and `dishes/ocean` |
 | Fishing net, caviar names, squid chain (section 5) | DEPLOYED 1.1.03 (server and players, 2026-10-26); SQ-FN-01, SQ-FN-04 and the squid half SQ-CDB-03, -04 PASSED 2026-10-25; SQ-CDB-05 (glowing calamari recipes, server half) PASSED r1102b; SQ-FN-03 LOOK in r1102b (junk share to judge), SQ-FN-02 (biome loot, group B) not run (deep scan 2026-11-02) |
-| Oceanic donor route (section 5.6) | BUILT 2026-11-01 (`portedOceanic` -02 in the CD jar; in `mods/` since the CD jar of 11-02 14:01, not played); needs `oceanic_upstream/` on server and clients; SQ-DNR-O-01 to -05 queued, not run (not in r1102b's scope) |
+| Oceanic donor route (section 5.6) | BUILT 2026-11-01 (`portedOceanic` -02 in the CD jar; in `mods/` since the CD jar of 2026-11-02 14:01, not played); needs `oceanic_upstream/` on server and clients; SQ-DNR-O-01 to -05 queued, not run (not in r1102b's scope) |
 | Tentacles removed, seagrass salad (section 5.5) | Shipped 1.1.05; SQ-CM-31 PASSED r1031; SQ-CM-32 FAILED r1031 (calamari dishes missing), fix PASSED r1101 (SQ-CM-32, SQ-CM-35), unreleased |
 | Test list | Section 6 (DA-01 to DA-03, DA-08 to DA-11); `DA-04` to `DA-07` stay proposed in the dishes_ocean brief; boot check `SQ-AD-00` |
 
@@ -159,12 +188,12 @@ with the block's position as the loot origin. The existing 2.5 s cooldown is the
 `DecompiledMods/`) changes nothing here.
 
 **What the pack changes.**
-- Blocks: patcherMod `OceanicDelightFishingNetMixin` redirects the procedure's four `getBlock()` reads. A block in
+- Blocks: Creative Common `OceanicDelightFishingNetMixin` redirects the procedure's four `getBlock()` reads. A block in
   `#creativedelight:fishing_net/kelp` reads as a kelp stalk, a block in `#creativedelight:fishing_net/sea_grass`
   as tall seagrass. Kelp tag: vanilla kelp and Upgrade Aquatic's ochre, polar, thorny and tongue kelp (top and stalk
   blocks). Sea grass tag: seagrass, tall seagrass, wild sea grape, the sea grape crop, blue and purple pickerelweed (short
   and tall). The "kelp above" rule reads through the same tags. Tags: `server_scripts/tags/loottags.js`.
-- Biomes: 1.19.2 `location_check` takes one biome id, so patcherMod adds the loot condition
+- Biomes: 1.19.2 `location_check` takes one biome id, so Creative Common adds the loot condition
   `creativeengineering:biome_tag` (`loot/BiomeTagCondition`, reads the loot origin). Biome tags (loottags.js):
   `fishing_net/warm_ocean` (warm, lukewarm, deep lukewarm, Terralith's deep warm), `fishing_net/shrimp_ocean` (those plus
   ocean and deep ocean), `fishing_net/ocean` (`#minecraft:is_ocean` plus deep warm, which Terralith leaves out of it),
@@ -223,12 +252,28 @@ their name. Caviar in the sea pickle roll was deferred by the user to the caviar
   (owner, 2026-10-25): glowing calamari and its slice cook into Rustic's Cooked Calamari and Cooked Calamari Slice (cooking
   trio, CD `rusticdelight/recipes.js`). Knife cut 2 slices + bone meal; roll from 2 raw slices + cooked rice -> 2. In
   `#forge:raw_fishes/calamari`, so Fried Calamari, Calamari Soup and the plain roll take it.
-- Open: Rustic's licence file (the sprites are recolours of its art); glowing cans (need `/dumpfood`, then the can generator).
+- Open: Rustic's license file (the sprites are recolours of its art); glowing cans (need `/dumpfood`, then the can generator).
 
 ### 5.4 Braised sea pickle from slices (2026-10-25, TODO `dishes/pickles-and-ferments #4`)
 
 CD `oceansdelight/recipes.js`: a second pot recipe, 2 Sea Pickle Slices + 2 brown mushrooms + bowl (Ocean's own
 one-pickle recipe stays). Only with Oceanic Delight on (the slices are its item).
+
+### 5.5 Tentacles removed, seagrass salad (2026-10-29, TODO `dishes/ocean #4`, `creativedelight/members #24`)
+
+- The ten tentacle items of Miner's (`tentacles`, `baked_tentacles`, `tentacles_on_a_stick`), Ocean's (`tentacles`, `cut_tentacles`,
+  `tentacle_on_a_stick`, `baked_tentacle_on_a_stick`) and Oceanic (`squid_tentacles`, `glow_squid_tentacles`, `grilled_squid_tentacles`)
+  are in `removed_items.js` (hidden, tags stripped). Their recipes are removed by output and input (CD `oceansdelight/recipes.js`,
+  `miners_delight/recipes.js`). Hostile Delight's ghast tentacle and Alex's Mobs' lost tentacle are not touched.
+- Dishes: Squid Rings takes raw calamari in place of cut tentacles; Glow Squid Stew raw calamari (the tag holds glowing and every slice); Sea Pickle Roll, Shrimp Rice,
+  Squid Salad and Takoyaki raw calamari (were `#forge:squid_tentacles`); Seafood Skewer and Squid and Pickles cooked calamari (the grilled tentacle slot).
+- Fix 2026-10-31 (SQ-CM-32 FAILED in scratch r1031): the removal by input ran before the swaps and took Squid Rings,
+  Glow Squid Stew, Seafood Skewer and Squid and Pickles; it now runs after them. The tentacle tags are empty once the items
+  are stripped, so a `replaceInput` on them cannot match (NCH error at boot); instead raw calamari is added to
+  `#forge:squid_tentacles` (Oceanic's four dishes) and `#forge:foods/tentacles` (Miner's Takoyaki, two slots) in CD
+  `oceansdelight/tags.js`. Rebuilt and installed 2026-10-31 12:32; recheck SQ-CM-32 and SQ-CM-35.
+- Seagrass Salad: 2 seagrass + bowl.
+- Not done: generated files still list the removed items (`food_types.json`, the can and compost outputs); the generators drop them on the next `/dumpall` and `/cdevgen` run.
 
 ### 5.6 Oceanic Delight on the donor route (2026-11-01, TODO `creativedelight/framework #3`, `members #6`)
 
@@ -249,7 +294,7 @@ data are read at load from the unmodified upstream jar:
 - **Ids:** the 47 items, 8 blocks (same block state properties), Instant Breath, the three Mining Fatigue potions and the loot
   modifier type `oceanic_delight:oceanic_delight_loot_modifier` keep upstream's ids, so old worlds and upstream's data load
   unchanged. `tools/check_donor.py` (in the member) compares them with the last dump and the donor (0 problems 2026-11-01).
-- **Behaviour kept:** food values, stack sizes, rarities and eating times; containers (bowl, glass bottle, stick, nautilus
+- **Behavior kept:** food values, stack sizes, rarities and eating times; containers (bowl, glass bottle, stick, nautilus
   shell); Comfort / Nourishment 3:00 or 5:00 on the eight dishes (dropped from the code 2026-11-02, section 8: the pack's Comfort / Nourishment rule sets them now), Instant Breath on Sea Grape, Sea Grape Juice and Squid Salad,
   and their blue tooltip lines; the sea grape crop (grows 1 tick in 10 into still water above, the third plant tops out with a
   fruit, bone meal adds a plant), wild sea grape, the two placed dishes (bowl needed, four servings; the paella pan stays empty
@@ -287,26 +332,10 @@ Tests: SQ-DNR-O-01 to -05 (scratch queue). Old-world check: a 1.1.03+ world with
 | DA-06 | Glow squids | Kill one; cut the item; cut, cook and roll the glowing calamari | Glow squid item; glowing calamari and glow ink sacs; slices, Cooked Calamari from cooking, and 2 rolls |
 | VTD-58 | A cooking pot | 2 sea pickle slices + 2 brown mushrooms + a bowl | Braised sea pickle |
 | DA-08 | JEI | Look up Caviar, the roll, the slice, the noodle soup; open the Caviar and Shrimp info pages | Names read Caviar, Caviar Roll, Caviar Roll Slice, Caviar Noodle Soup; Ancient Fish Eggs unchanged; the pages name the knife, the net and the biomes |
-| DA-09 | Upgrade Aquatic kelp (any colour) with kelp above; tall seagrass; wild sea grape; pickerelweed | Search each | Kelps give the kelp table (kelp item, clay); the others the sea grass table (no kelp item, scute possible) |
+| DA-09 | Upgrade Aquatic kelp (any color) with kelp above; tall seagrass; wild sea grape; pickerelweed | Search each | Kelps give the kelp table (kelp item, clay); the others the sea grass table (no kelp item, scute possible) |
 | DA-10 | A stack of nets, an ocean | Search about 200 times | A few nautilus shells; a heart of the sea is rare; junk about 1 in 20; never a lily pad, water bottle, rod or ink sacs |
 | DA-11 | `latest.log` after start and `/reload` | grep `fishing_net`, `biome_tag`, `oceanic_upstream` | No loot table parse error; both upstream packs listed (the mixin is gone since 5.6) |
 
-
-### 5.5 Tentacles removed, seagrass salad (2026-10-29, TODO `dishes/ocean #4`, `creativedelight/members #24`)
-
-- The ten tentacle items of Miner's (`tentacles`, `baked_tentacles`, `tentacles_on_a_stick`), Ocean's (`tentacles`, `cut_tentacles`,
-  `tentacle_on_a_stick`, `baked_tentacle_on_a_stick`) and Oceanic (`squid_tentacles`, `glow_squid_tentacles`, `grilled_squid_tentacles`)
-  are in `removed_items.js` (hidden, tags stripped). Their recipes are removed by output and input (CD `oceansdelight/recipes.js`,
-  `miners_delight/recipes.js`). Hostile Delight's ghast tentacle and Alex's Mobs' lost tentacle are not touched.
-- Dishes: Squid Rings takes raw calamari in place of cut tentacles; Glow Squid Stew raw calamari (the tag holds glowing and every slice); Sea Pickle Roll, Shrimp Rice,
-  Squid Salad and Takoyaki raw calamari (were `#forge:squid_tentacles`); Seafood Skewer and Squid and Pickles cooked calamari (the grilled tentacle slot).
-- Fix 2026-10-31 (SQ-CM-32 FAILED in scratch r1031): the removal by input ran before the swaps and took Squid Rings,
-  Glow Squid Stew, Seafood Skewer and Squid and Pickles; it now runs after them. The tentacle tags are empty once the items
-  are stripped, so a `replaceInput` on them cannot match (NCH error at boot); instead raw calamari is added to
-  `#forge:squid_tentacles` (Oceanic's four dishes) and `#forge:foods/tentacles` (Miner's Takoyaki, two slots) in CD
-  `oceansdelight/tags.js`. Rebuilt and installed 2026-10-31 12:32; recheck SQ-CM-32 and SQ-CM-35.
-- Seagrass Salad: 2 seagrass + bowl.
-- Not done: generated files still list the removed items (`food_types.json`, the can and compost outputs); the generators drop them on the next `/dumpall` and `/cdevgen` run.
 
 ## 7. Built 2026-11-02 (food and cooking batch, [plan_food_cooking_batch.md](plan_food_cooking_batch.md))
 
@@ -334,7 +363,7 @@ Tests: SQ-DNR-O-01 to -05 (scratch queue). Old-world check: a 1.1.03+ world with
   in code, so the dump showed no container and the rule never ruled them. Built: the nine Comfort / Nourishment bonuses removed
   from `OceanicItems` (Instant Breath kept); `tools/gen_comfort_nourishment.py` treats the 13 Oceanic bowl foods as bowls
   (`CODE_CONTAINERS`) and the paella and stuffed pufferfish servings as feast servings (`CODE_FEASTS`). The effects are now
-  FoodProperties, so JEED lists them by itself (no `jeed_providers.js` row needed). Result (dump of 10-30):
+  FoodProperties, so JEED lists them by itself (no `jeed_providers.js` row needed). Result (dump of 2026-10-30):
 
 | Food | Was (code) | Now (rule) |
 |---|---|---|
@@ -361,13 +390,38 @@ Install: `portedOceanic-1.0.1-ce-19.2-02` and the CD scripts are in the CD jar i
 
 ## 9. Planned (scratchpad 2026-11-04)
 
-Owner notes for both mods, together with the Hostile Delight notes ([hostile_delight.md](hostile_delight.md) 5.1). None built
-(checked 2026-11-04: Hostile Delight's own guardian loot table is still live, no guardian, fugu or guardian soup code in the pack).
+Owner notes for both mods, together with the Hostile Delight notes ([hostile_delight.md](hostile_delight.md) 5.1). Guardian
+Shell and Guardian Soup built 2026-11-20 (marked below); the rest not built (checked 2026-11-04: Hostile Delight's own guardian loot table is still live, no guardian, fugu or guardian soup code in the pack).
 
 - **Guardian Shell** ([TODO](todo/TODO.md) `dishes/ocean #11`): guardians drop Ocean's whole guardian item, renamed Guardian
   Shell; Prismarine Shards and Crystals still drop. Cutting the shell gives 1 to 3 raw guardian fillets and a chance of a
   Prismarine Shard. Replaces D3's "3 fillets" in hostile_delight.md 5.
+  Ruled 2026-11-20 (owner, plan_owner_rows_1120.md R6): Hostile's `guardianfillet` is the one raw guardian fillet; Ocean's
+  `guardian_tail` merges onto it. **Built 2026-11-20 (G2a, D12):**
+  - Drop: Hostile's whole-table `minecraft:entities/guardian` (2 rolls) keeps its Prismarine Shard 1-4 and Crystals 0-2
+    entries; its fillet entry (1-3) is now 1 Guardian Shell (CD `oceansdelight/loot.js`, Creative Loot `L.rewrite`, pre-roll).
+    Ocean's `farmersdelight:guardian_drop` loot modifier is left out of the repack's global list (members/oceans overlay
+    `data/forge/loot_modifiers/global_loot_modifiers.json`, `replaced_resources`, version `-ce-19.2-02`), so no second shell.
+    Elder guardians are untouched.
+  - Name: `oceansdelight:guardian` shows as Guardian Shell (CD `assets/creativedelight/kubejs/oceansdelight/names.js`); id and
+    sprite stay; dict key `i.guardian_shell` (Common).
+  - Cutting (CD `oceansdelight/recipes.js`): shell + knife -> 1 fillet, 2 more at 50% each (1 to 3) and a 30% Prismarine
+    Shard; Ocean's tail and bone meal cut is removed.
+  - Merge (`swaps/merges_oceansdelight.json`, item_merges.md 2.24): `guardian_tail` -> `guardianfillet` and
+    `cooked_guardian_tail` -> `cookedguardianfillet` (the cooked pair added so the furnace has one result per input); Ocean's
+    three cooked tail recipes are removed, Hostile's fillet cooks in all three.
 - **Guardian Soup** (`dishes/ocean #12`): Ocean's soup only (Hostile's removed), from a Guardian Shell, 2 guardian fillets, a
-  tomato, an onion and an Elder Guardian Eye.
+  tomato, an onion and an Elder Guardian Eye. **Built 2026-11-20 (G2a, D13):** cooking pot, those six and a bowl -> the
+  Guardian Soup feast block (CD `oceansdelight/recipes.js`, upstream's shell + onion + 2 eggs + 2 tomatoes removed; only with
+  Oceanic Delight, which has the eye).
 - **Fugu** (`dishes/ocean #13`): eating any fugu food has a 0.5% chance of Wither III and Poison III for 10 s.
 - **Elder guardian chunk** (`dishes/ocean #14`, open): a source for the elder guardian chunk; the mob-drop JEI tab updated with it.
+
+## History
+
+Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
+
+- 2026-11-02: Comfort / Nourishment are not applied here: the pack's Comfort / Nourishment rule sets them on the bowls' food properties (tools/gen_comfort_nourishment.py, comfort_nourishment.md 10; dishes/ocean #8, 2026-11-02) (development/creativeDelight/members/oceanic/src/main/java/com/SaintAlfonzo/creativedelight/oceanic/registry/OceanicItems.java)
+- 2026-11-17: the second section 3 ("Integration work common to all five") is now 2.1; 5.5 moved before 5.6 (numbers unchanged; plan_rules_fixes.md V-53).
+
+Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-DA-01 PASS (bot-kill half not driven), SQ-DA-02 PASS, SQ-DA-03 PASS (DA-01 to DA-03).

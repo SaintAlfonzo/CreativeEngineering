@@ -5,7 +5,7 @@ creative delight, called creative brewing ... eventually all of the potion chang
 moved here too, so plan the infrastructure for that as well").
 
 **Status: phases 2 and 3 (potion, effect and machine Java, mixins, config) BUILT 2026-11-01 (Creative Split wave 4, 4.6),
-not installed, not booted; install with patcherMod 1.1.07 (section 5). Earlier status: bundle BUILT 2026-10-31.**
+not installed, not booted; install with Creative Common 1.1.07 (section 5). Earlier status: bundle BUILT 2026-10-31.**
 `creativebrewing-1.0.0.jar`
 
 > **Testing rule (owner, 2026-11-01):** Vinery and Brewin' are a package deal under Creative Brewing. They are never booted or tested separately: no without-Brewin' / without-Vinery boot, no per-member switch check (`[members]` toggles), no standalone port jars. The pack does not start without Vinery anyway (`startup_scripts/_lib/effect_dict.js` needs `vinery:climbing_effect`). Scratch rows SQ-CDF-07 (second half) and SQ-CBJ-05 were dropped for this reason.
@@ -16,14 +16,28 @@ later moves (section 2) is in place with no feature moved yet; the move plan is 
 
 Written for: the owner, as the working reference for the Creative Brewing moves. Same shape as Creative Delight
 ([creative_delight.md](creative_delight.md)); this file only records where CB differs or what is specific to it.
-Ports' own content and tests stay in [alcohol.md](alcohol.md) (Part A Brewin', `AL-`; Part B Vinery, `VB-`).
+Ports' own content and tests stay in [alcohol.md](alcohol.md) (Brewin', `AL-`) and [alcohol_part_b.md](alcohol_part_b.md) (Vinery, `VB-`).
 
 ## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=515bb672fc41 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (In Progress 1, Testing 6), 5 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `creativebrewing/publish #3` | In Progress | none | Publish Creative Brewing on CurseForge |
+| `creativebrewing/bundle #2` | Testing | S+ C | Creative Brewing bundle jar nesting the Vinery and Brewin' ports, plus the framework for the moves |
+| `creativebrewing/move #1` | Testing | S P | Move potion brewing, alcohol, Vinery and effect content into Creative Brewing |
+| `creativebrewing/publish #5` | Testing | S | Creative Worldgen breaks world creation without YUNG's Better Jungle Temples |
+| `creativesplit/cdcb #7` | Testing | S+ C | CB phases 1-3 and the CD-bound Java, troughs and members |
+| `gear/tuning #23` | Testing | S+ T | Felsic block scrap: loot table gives 1-2, its comment and SQ-CBP-11 say 2-4 |
+| `potions #11` | Testing | SQ-CBO-02 SQ-CBO-32 | potions.js mix hearthandharvest:strong_bad_omen -> buzzier_bees:strong_luck warns when Buzzier Bees is absent |
+<!-- generated:status_index end open_work -->
 
 | Member | Gradle project | Folder | Mod ids | Display name | Version |
 |---|---|---|---|---|---|
 | Let's Do Vinery 1.5.5 port | `:backportedVinery` | `development/creativeBrewing/members/vinery` | `vinery`, `foundation` | "Vinery (Creative Brewing)", "Foundation (Creative Brewing)" (the `foundation` id; both renamed 2026-11-04, plan_cb_publish.md M5) | `1.5.5-ce-19.2-08` |
-| Brewin' and Chewin' 4.5.0 port | `:backportedBrewin` | `development/creativeBrewing/members/brewin` | `brewinandchewin` | "Brewin' & Chewin' (Creative Brewing)" | `4.5.0-ce-19.2-05` |
+| Brewin' & Chewin' 4.5.0 port | `:backportedBrewin` | `development/creativeBrewing/members/brewin` | `brewinandchewin` | "Brewin' & Chewin' (Creative Brewing)" | `4.5.0-ce-19.2-05` |
 | (the bundle itself) | `:creativeBrewing` | `development/creativeBrewing` | `creativebrewing` | "Creative Brewing" | `1.0.0` |
 
 Version bumps: Vinery `-07` was already built (in `jar_archive/`, never installed) and the tree has uncommitted work since,
@@ -33,7 +47,7 @@ on top of their last builds.
 ## 1. What moved (2026-10-31)
 
 - `development/backportedVinery` -> `development/creativeBrewing/members/vinery`, `development/backportedBrewin` ->
-  `.../members/brewin`. Gradle project names unchanged, so `compileOnly project(':backportedBrewin')` in patcherMod and
+  `.../members/brewin`. Gradle project names unchanged, so `compileOnly project(':backportedBrewin')` in Creative Common and
   Blockheads Additions still works and `./gradlew :backportedBrewin:compileJava` still runs. A member's own
   `installToMods` now stops with "ships nested in creativeBrewing's jar" (ce.forge-mod, `bundled_in`).
 - Each member: `bundled_in=creativeBrewing`; `mod_name` "(Creative Brewing)" label (0.3 of creative_delight.md, same rule);
@@ -72,8 +86,8 @@ moves `backportedVinery-*`, `backportedBrewin-*` out of `mods/` (to `development
 `mods.toml`: `creativeengineering` (KubeJS, helpers, startup loader), `creativecalendar` (the `[time]` master the Vinery
 member's `PackTime` calls, since 2026-11-01, [creative_calendar.md](creative_calendar.md)) and `creativedelight` (nests
 Farmer's Delight, Brewin's base; defines `global.CD`), all mandatory, all `ordering="AFTER"`; and MoreJS (`morejs`, mandatory since 2026-11-06,
-ordering NONE: `potions.js` adds every brewing mix through `MoreJSEvents.registerPotionBrewing`). patcherMod's startup
-loader runs jar packs in mod-list order, so the startup order is: patcherMod's pack, `startup_scripts/`, Calendar, CD,
+ordering NONE: `potions.js` adds every brewing mix through `MoreJSEvents.registerPotionBrewing`). Creative Common's startup
+loader runs jar packs in mod-list order, so the startup order is: Creative Common's pack, `startup_scripts/`, Calendar, CD,
 CB. Check
 `[jar-startup] startup script packs in order:` in `logs/kubejs/startup.log` (SQ-CBJ-02). Server and client script packs
 from jars run in resource order, one pack per namespace, after the pack folder; event callbacks of all packs run in the
@@ -94,7 +108,7 @@ same passes (creative_delight.md 10.2). If a CB server script ever needs a CD ro
   (`CBConfig.MOVED_SECTIONS`). `[alcohol]` and `[effects]` also hold that family's feature switches. On the first boot
   `CreativeBrewing` copies the four tables with the player's values from `creativeengineering-common.toml`
   (`ConfigRename.carrySections` when the CB file is new, else `ConfigRename.mergeSections`, which adds only the tables
-  the CB file lacks); patcherMod then drops them from its file. When nothing was carried and the CE file still has them,
+  the CB file lacks); Creative Common then drops them from its file. When nothing was carried and the CE file still has them,
   CB logs a WARN naming them. `[coaster]` stays in patcherMod (WthitCoaster stays Common, creative_split.md 7.6), as do
   `[jei] potionBucketCategory` / `tippedArrowCategory` (CB's PotionPagesJEI reads them from `CEConfig`, a downward
   call) and `[perf] mountEffectIntervalTicks`.
@@ -128,15 +142,15 @@ and armor or tool mod), `effect_swaps.js` (Farmer's Respite, Neapolitan), `wande
 Package `com.SaintAlfonzo.creativebrewing`. `CreativeBrewing` (the `@Mod`: config, member log, the stale-jar ERROR line
 of creative_delight.md 28.3), `CBConfig`, `compat/CBMixinPlugin` (the shared `GatedMixinPlugin`: a mixin in
 `mixin.<modid>.` applies only when that mod is loaded; vanilla targets in `mixin.minecraft.`).
-Mixins use SRG names with `remap = false` (no refmap), as patcherMod's do, so a mixin moves over unchanged apart from its
-package. `compileOnly project(':patcherMod')` is there for CEConfig and pack APIs, plus patcherMod's `libs/` (the target
+Mixins use SRG names with `remap = false` (no refmap), as Creative Common's do, so a mixin moves over unchanged apart from its
+package. `compileOnly project(':creativeCommon')` is there for CEConfig and pack APIs, plus Creative Common's `libs/` (the target
 mods' jars); add `:creativeDelight` the first time a compartment needs CD Java.
 
 Since phase 2 (2026-11-01): `potion/` (CommonPotions, CompoundEffects, CompoundEffectTooltip, CopperPoisoningHandler,
 EffectCategories, EffectRules, MagicResistanceEffect, PhantomBaneRules, PotionBucketDispenser), `fluidbrewing/`
 (DragonBreathBrewing, Lingerification, PotionMixDedup), `compat/jei/` (AutomatedPotionMixingCategory,
 LingerificationCategory, PotionPagesJEI, and `PotionMachinesJEI`, the `@JeiPlugin` that registers the first two, split
-out of patcherMod's DragonBreathingJEI), `alcohol/IntoxicatingDrinkTooltip`, `trader/WinemakerTrades`. Ids are `creativebrewing:` (`CreativeBrewing.NS` = the
+out of Creative Common's DragonBreathingJEI), `alcohol/IntoxicatingDrinkTooltip`, `trader/WinemakerTrades`. Ids are `creativebrewing:` (`CreativeBrewing.NS` = the
 mod id since 2026-11-04, plan_cb_publish.md M4; they were `creativeengineering:`, and the 30 KubeJS potions `kubejs:`).
 The 41 old -> new entries (1 effect, 38 potions, 3 buckets; Magic Resistance's effect and potion share one) are in
 `data/creativebrewing/swaps/creative_split.json`. Potion ids saved as NBT strings (bottles, tipped arrows, bucket
@@ -157,7 +171,7 @@ Deploy now ties the folder to the `creativebrewing` jar (`UPSTREAM_DONORS`).
 
 ## 4. Move plan: potion, alcohol and effect code into CB
 
-Inventory taken 2026-10-31 (read-only sweep of patcherMod and the pack folders; full list in section 7). Owner decision
+Inventory taken 2026-10-31 (read-only sweep of Creative Common and the pack folders; full list in section 7). Owner decision
 2026-10-25 (TODO `creativebrewing/move #1`): potion brewing, alcohol, Vinery, effect descriptions, changes and swaps go
 to Creative Brewing. Phases 2 and 3 were built on 2026-11-01 (4.6); phase 1 runs in the same wave (4.5 log).
 
@@ -172,7 +186,7 @@ to Creative Brewing. Phases 2 and 3 were built on 2026-11-01 (4.6); phase 1 runs
    `global.effect`) stay in the pack dicts (one place per item).
 3. **Top-level names.** Before moving a startup script into the jar, grep the pack for its top-level `var` names: each
    jar pack has its own scope, only `global` is shared (note [kubejs-jar-startup-scripts](agent_notes/kubejs-jar-startup-scripts.md)). Known globals that cross:
-   `global.alcohol` (read by patcherMod `IntoxicatingDrinkTooltip`), `global.potionArea` (patcherMod
+   `global.alcohol` (read by Creative Common `IntoxicatingDrinkTooltip`), `global.potionArea` (Creative Common
    `PotionBucketDispenser`, server `potion_buckets.js`), `global.foodEffectSwaps`, `global.effect`.
 4. **Each moved file leaves no copy behind** and its old path gets a one-line entry in this section's log (4.5), so a
    later grep finds where it went. Mixed files are split: the potion rows move, the rest stays.
@@ -181,7 +195,7 @@ to Creative Brewing. Phases 2 and 3 were built on 2026-11-01 (4.6); phase 1 runs
 
 ### 4.2 Phases
 
-**Phase 1: KubeJS only** (CB rebuild + restart; no patcherMod change). **Done 2026-11-01 (wave 4, move log 4.5; scratch
+**Phase 1: KubeJS only** (CB rebuild + restart; no Creative Common change). **Done 2026-11-01 (wave 4, move log 4.5; scratch
 SQ-CBM).** Whole files:
 `startup_scripts/cooking/potions.js`, `cooking/alcohol_drinks.js`, `cooking/food_values.js` (effect swaps and Respite
 cake slices), `items/potion_buckets.js`, `func/potion_area.js`, `magic/magic_resistance.js`;
@@ -198,27 +212,27 @@ effects (owner, 2026-10-31: to CB): `startup_scripts/func/armor_effects.js`, `fu
 so both sides end up in CB). Generators whose output roots move (`gen_effect_descriptions.py`,
 `gen_coaster_models.py`) get an `outRoot` in `tools/generators.json` (creative_delight.md 28.2).
 
-**Phase 2: patcherMod Java** (patcherMod and CB rebuilds, both installed together). Whole packages `potion/` and
+**Phase 2: Creative Common Java** (Creative Common and CB rebuilds, both installed together). Whole packages `potion/` and
 `fluidbrewing/`; `compat/` AutomatedPotionMixingCategory, LingerificationCategory, DragonBreathingJEI (the JEI page
 part), PotionFluidTooltip, WthitCoaster, `jei/PotionPagesJEI`, `jei/world/PotionRows`; `food/IntoxicatingDrinkTooltip`;
 the effect mixins (EffectRemap, UseItemIcon, GuiEffectIcon, MobEffectCategory, JeedEffectInfo, JeedEffectRenderer,
 CaffeinatedEffect, CopperPoisoningEffect, CreateTeaPipeIcon, FruitsDelightEffectFunc, EchoArmorEffectProcedure,
 EchoArmorTooltip), `potion/CopperPoisoningHandler` (gear effect, 4.4 Q3), `trader/WinemakerTrades` (owner,
-2026-10-31; it calls the trader system's TradeListings, which stays: CB calls it, patcherMod gains no CB reference),
+2026-10-31; it calls the trader system's TradeListings, which stays: CB calls it, Creative Common gains no CB reference),
 the potion machine mixins
 (PotionRecipeGenerators, PotionHelper, PotionMixingRecipes, MechanicalMixerBlockEntity, PotionFluidHandler) and the
 JEI potion mixins (Spout, ItemDrain, JEIHelper, Mixer, Refinery, BottlingMachine categories) into CB compartments
 (`mixin.minecraft.`, `mixin.immersiveengineering.`, `mixin.create.`, `mixin.jei.`, `mixin.jeed.`, ...). CB then needs
 its own `@JeiPlugin` and a `waila_plugins.json`. Registrations at `CreativeEngineering.java` 84-86, 156-165 and 376-379
-move to `CreativeBrewing`. A Java class another patcherMod class still calls stays, or moves with an interface left in
-patcherMod (patcherMod must not depend on CB: CB is optional to it).
+move to `CreativeBrewing`. A Java class another Creative Common class still calls stays, or moves with an interface left in
+Creative Common (Creative Common must not depend on CB: CB is optional to it).
 
 **Phase 3: config.** `[effects]`, `[magic_resistance]`, `[alcohol]`, `[coaster]`, `[copper_poisoning]` leave `CEConfig` for `creativebrewing-common.toml` with the same keys. Edited values in
 `config/creativeengineering-common.toml` and `configs_edited/` are copied over by hand in the same session (Forge would
 otherwise write defaults), plus a startup WARN in CB when the old keys are still in the CE file.
 
-**Stays in patcherMod (shared with other systems):** `shield/EffectTickContext` and `MobEffectTickContextMixin`
-(shields; copper poisoning and the gear effects read it as a patcherMod API), the trader system (`TradeListings`,
+**Stays in Creative Common (shared with other systems):** `shield/EffectTickContext` and `MobEffectTickContextMixin`
+(shields; copper poisoning and the gear effects read it as a Creative Common API), the trader system (`TradeListings`,
 `global.trades`), the Dragon Breathing fan type (potions.md lists it as not potions), `FluidTagInputMixin` (every IE fluid machine), `DisplayNameDump` (dev tool), `DrinkFluidEffects` /
 `JeiFluidHelperTooltipMixin` (all drinks, not only alcohol), Central Kitchen's brewing guide tooltip (shares
 `MealSlotTooltip` with the cooking guide). Each stays unless the owner says otherwise (4.4 Q4).
@@ -243,21 +257,21 @@ directly (`compileOnly project(':creativeCalendar')`).
 |---|---|---|
 | Q1 | Brewin' dishes and their food tags: CB or CD? | **Decided 2026-10-31 (owner): CD**, added only while Brewin' is loaded. Moved: CD `brewinandchewin/recipes.js` and `tags.js` (`// requires: brewinandchewin`), 4.5. |
 | Q2 | Ciders (CD `farmersdelight/recipes.js` 142-155) and the sweetener passes that list `vinery:wine_fermentation` / `brewinandchewin:fermenting` (CD `minecraft/recipes.js` 18-40) | Leave in CD: not alcohol, and the sweetener pass must see every recipe type in one place. |
-| Q3 | Copper poisoning (oxidised copper gear rolls Poison): effects (CB) or gear (stays)? | **Follows the gear effects into CB** (inferred from the 2026-10-31 decision that gear effects go to CB; confirm). |
+| Q3 | Copper poisoning (oxidized copper gear rolls Poison): effects (CB) or gear (stays)? | **Follows the gear effects into CB** (inferred from the 2026-10-31 decision that gear effects go to CB; confirm). |
 | Q4 | Anything in the "stays" list of 4.2 to move anyway? | **Decided 2026-10-31 (owner):** Winemaker trades, Vinery effects and gear effects move to CB; the wine clock goes to Creative Calendar. The rest stays. |
-| Q5 | Effects unrelated to potions or drinks (echo armor set bonus, AM effects, mob effect text in `jeed_providers.js` 35-59): all effect text to CB? | Yes: JEED providers move whole, and with the 2026-10-31 decision gear behaviour moves too. |
+| Q5 | Effects unrelated to potions or drinks (echo armor set bonus, AM effects, mob effect text in `jeed_providers.js` 35-59): all effect text to CB? | Yes: JEED providers move whole, and with the 2026-10-31 decision gear behavior moves too. |
 
 ### 4.5 Move log
 
-One line per moved file, `old path -> new path, date`. `PM` = patcherMod's Java root, `CB` = `development/creativeBrewing/
+One line per moved file, `old path -> new path, date`. `PM` = Creative Common's Java root, `CB` = `development/creativeBrewing/
 src/main/java/com/SaintAlfonzo/creativebrewing/`.
 
 - Phase 2, 2026-11-01: `PM/potion/*` (9) -> `CB/potion/`; `PM/fluidbrewing/*` (3) -> `CB/fluidbrewing/`;
   `PM/compat/AutomatedPotionMixingCategory`, `LingerificationCategory`, `PM/compat/jei/PotionPagesJEI` -> `CB/compat/jei/`
   (new `PotionMachinesJEI` there holds the two pages' registration cut from `PM/compat/DragonBreathingJEI`);
   `PM/food/IntoxicatingDrinkTooltip` -> `CB/alcohol/`; `PM/trader/WinemakerTrades` -> `CB/trader/`; 25 `PM/mixin/*Mixin`
-  -> `CB/mixin/<modid>/` (list in 2.5); patcherMod lang keys (10) -> CB `assets/creativeengineering/lang/en_us.json`;
-  patcherMod `data/creativeengineering/recipes/lingerification_list.json` -> CB same path.
+  -> `CB/mixin/<modid>/` (list in 2.5); Creative Common lang keys (10) -> CB `assets/creativeengineering/lang/en_us.json`;
+  Creative Common `data/creativeengineering/recipes/lingerification_list.json` -> CB same path.
 - Phase 3, 2026-11-01: `CEConfig` `Alcohol`, `Effects`, `Magic`, `CopperPoisoning` -> `CBConfig` (same keys).
 - Phase 1 (scripts), 2026-11-01. `KJ` = `kubejs/`, `CBS` = `development/creativeBrewing/src/main/resources/kubejs_startup/`,
   `CBD` = `kubejs/data/creativebrewing/kubejs/`, `CBA` = `kubejs/assets/creativebrewing/kubejs/`. Recipe ids written by
@@ -324,7 +338,7 @@ Phases 2 and 3 (2026-11-01): install patcherMod 1.1.07 and CB together (`./gradl
 The instance's config was moved by hand: the four sections are in `config/creativebrewing-common.toml` (backup in
 `configs_edited/root_config/`) and gone from the CE file.
 
-patcherMod is unchanged. Run `./gradlew :creativeBrewing:installToMods --offline`. It moves `backportedVinery-1.5.5-ce-19.2-06.jar` and
+Creative Common is unchanged. Run `./gradlew :creativeBrewing:installToMods --offline`. It moves `backportedVinery-1.5.5-ce-19.2-06.jar` and
 `backportedBrewin-4.5.0-ce-19.2-04.jar` out of `mods/` and copies `creativebrewing-1.0.0.jar` in. Creative Delight must
 be installed (it is). The pack's dedicated server (CreEngServer) needs the same swap at the next deploy.
 
@@ -411,6 +425,8 @@ Paths: `PM` = `development/creativeCommon/src/main/java/com/SaintAlfonzo/creativ
 
 ## 8. History
 
+- 2026-11-23 (`creative-brewing #1`, `potions #11`, `creativebrewing/publish #4`, `#13`): Kippers removed (the Brewin' port still registers the item; hidden through `kubejs_startup/brewinandchewin/removed_items.js`, id in `swaps/removed.json`, fermenting recipe and origins meat tag entry deleted, food dict line and food type out). Strong Bad Omen -> strong Luck mix only with Buzzier Bees loaded. Pale Jane (`fermenting/pale_jane_from_rice_wine`) takes Farmer's Delight tree bark when `#creativecommon:bark` is empty (chain alone, no Immersive Weathering). Four modded composter loot tables carry a `forge:conditions` mod_loaded.
+- 2026-11-17: P3c of plan_rules_fixes.md: scripts bound with `global.NCH.forPack('creativebrewing')` (ids unchanged), 139 dict-key swaps after review (potion ids and an NBT string kept literal), JEED effect keys (V-30), Chorus Wine line `col.strange` (V-44), `global.CB.on('vinery')` (V-48), `global.effect.resolve` (V-35), alcohol food as absolute rows (V-36); Brewin': the temperature advancement scan deleted (V-01), advancements dropped and the port script skips them (V-03), the Keg pops XP without unlocking recipes (12e), the coaster renderer shifts itself on a Cooking for Blockheads counter (12f step 4), the loot modifier list is a fragment; Vinery: the grass slab asks `GrassSeasonHook` and the clock registers with Calendar's `DateMoves` (12f steps 1, 3); requires Creative Loot (D25), `GlmMerge.gate` with the member switches. Queue SQ-RFX-16 to -24, CQ-RFX-04, SQ-AV-04, SQ-PST-09c.
 - 2026-11-06 (plan_cb_polish.md, all sections built, not installed): the potions, Magic Resistance, the effect rules,
   categories, compound lines, Phantom Bane rules, their ten mixins, `[effects]` and `[magic_resistance]` and the armor
   and tool effect frameworks moved to Creative Common (ids `creativecommon:`, remap list moved with them); the gear rows,
@@ -431,14 +447,55 @@ Paths: `PM` = `development/creativeCommon/src/main/java/com/SaintAlfonzo/creativ
 - 2026-10-31: bundle built with the two ports nested, framework (config, core scripts, mixin plugin), tooling repointed,
   inventory and move plan written. Not installed.
 
-## 9. Publishing on CurseForge (licence audit 2026-11-01)
+Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
+
+- 2026-11-01: Moved from the pack's server_scripts/engineering/potion_bottling.js 2026-11-01 (creative_brewing.md 4.5), rows unchanged; recipe ids are creativebrewing:<type>/<suffix> (were creativeengineering:) (kubejs/data/creativebrewing/kubejs/creativebrewing/potion_bottling.js)
+- 2026-11-01: Moved from the pack's client_scripts/potion_buckets.js 2026-11-01 (creative_brewing.md 4.5), unchanged (kubejs/assets/creativebrewing/kubejs/creativebrewing/potion_buckets.js)
+- 2026-11-01: What CB adds is KubeJS scripts (startup scripts in {@code kubejs_startup/}, server and client scripts under {@code data/} and {@code assets/creativebrewing/kubejs/}) that call the pack's helpers, {@link CBConfig}, and the potion, effect, potion machine and alcohol Java moved here from Creative Common on 2026-11-01 (creative_brewing.md 4.2 phases 2 and 3) (development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/CreativeBrewing.java)
+- 2026-11-01: Moved from the pack's server_scripts/engineering/potion_buckets.js 2026-11-01 (creative_brewing.md 4.5), unchanged (kubejs/data/creativebrewing/kubejs/creativebrewing/potion_buckets.js)
+- 2026-11-01: Moved from the pack's server_scripts/tags/fluidtags.js 2026-11-01 (creative_brewing.md 4.5), rows unchanged; ink and XP stay there (kubejs/data/creativebrewing/kubejs/creativebrewing/fluid_tags.js)
+- 2026-11-01: Mod id was creative_brewing up to 2026-11-01 (creative_split.md 7.6): keep the player's values (development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/CreativeBrewing.java)
+- 2026-11-01: Moved from the pack's client_scripts/fluid_jei.js 2026-11-01 (creative_brewing.md 4.5), unchanged (kubejs/assets/creativebrewing/kubejs/creativebrewing/potion_fluid_jei.js)
+- 2026-11-01: Moved from the pack's server_scripts/equipment/tipped_arrows.js 2026-11-01 (creative_brewing.md 4.5), rows unchanged; recipe ids are creativebrewing:<type>/<suffix> (were creativeengineering:) (kubejs/data/creativebrewing/kubejs/creativebrewing/tipped_arrows.js)
+- 2026-11-01: Registered by patcherMod's DragonBreathingJEI until 2026-11-01, when they moved here with the potion code (creative_brewing.md 4.2 phase 2). mixin/immersiveengineering/JEIHelperMixin keeps these recipes out of IE's own Mixer and Refinery pages while {@link AutomatedPotionMixingCategory#ACTIVE} / {@link LingerificationCategory#ACTIVE} are set (development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/compat/jei/PotionMachinesJEI.java)
+- 2026-11-01: Startup script in the CB jar (moved from CD's tree 2026-11-01; the rules file above is in CD's tree): CB rebuild + restart. brewinandchewin: The 4.5.0 port's own chances (BrewinAndChewinForge.commonSetup) (development/creativeBrewing/src/main/resources/kubejs_startup/brewinandchewin/compost_values.js)
+- 2026-11-01: Moved from trade_helper.js 2026-11-01 (creative_brewing.md 4.5), unchanged apart from the class lookup: WinemakerTrades is CB Java (com.SaintAlfonzo.creativebrewing.trader), TradeListings stays in Creative Common and goes through global.trades._java (development/creativeBrewing/src/main/resources/kubejs_startup/vinery/winemaker_trades.js)
+- 2026-11-01: A section is written only once it has a switch.</li> </ul> Dials moved from creativeengineering-common.toml keep their keys, comments and defaults (creative_brewing.md 4.3): {@code [alcohol]}, {@code [effects]}, {@code [magic_resistance]}, {@code [copper_poisoning]} ({@link #MOVED_SECTIONS}, phase 3, 2026-11-01). {@code [alcohol]} and {@code [effects]} also take that family's feature switches (development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/CBConfig.java)
+- 2026-11-01: Moved from the pack's startup_scripts/cooking/alcohol_drinks.js 2026-11-01 (creative_brewing.md 4.5) (development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/alcohol_drinks.js)
+- 2026-11-01: Moved from the pack's client_scripts/tooltips.js 2026-11-01 (creative_brewing.md 4.5), rows unchanged; the helpers and palette are read through global.tooltips at event time (kubejs/assets/creativebrewing/kubejs/brewinandchewin/tooltips.js)
+- 2026-11-01: Moved from the pack's startup_scripts/cooking/potions.js 2026-11-01 (creative_brewing.md 4.5) (development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js)
+- 2026-11-01: Moved from the pack's server_scripts/cooking/alcohol.js 2026-11-01 (creative_brewing.md 4.5), rows unchanged; the Vinery rows went to ../vinery/alcohol.js (kubejs/data/creativebrewing/kubejs/brewinandchewin/alcohol.js)
+- 2026-11-01: Moved from creativeengineering-common.toml on 2026-11-01 (creative_brewing.md 4.2 phase 3): same keys, comments and defaults; ConfigRename.mergeSections carries the player's values over on the first boot (development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/CBConfig.java)
+- 2026-11-01: Moved from the pack's startup_scripts/items/potion_buckets.js 2026-11-01 (creative_brewing.md 4.5) (development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potion_buckets.js)
+- 2026-11-01: Moved from the pack's startup_scripts/func/potion_area.js 2026-11-01 (creative_brewing.md 4.5) (development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potion_area.js)
+- 2026-11-01: Moved from the pack's server_scripts/magic/lava_vision.js 2026-11-01 (creative_brewing.md 4.5), rows unchanged; recipe ids are creativebrewing:<type>/<suffix> (were creativeengineering:) (kubejs/data/creativebrewing/kubejs/alexsmobs/lava_vision.js)
+- 2026-11-01: Moved from the pack's server_scripts/other/jeed_providers.js 2026-11-01 (creative_brewing.md 4.5), rows unchanged; recipe ids are creativebrewing:<type>/<suffix> (were creativeengineering:) (kubejs/data/creativebrewing/kubejs/creativebrewing/jeed_providers.js)
+- 2026-11-01: Startup script in the CB jar (moved from CD's tree 2026-11-01; the rules file above is in CD's tree): CB rebuild + restart (development/creativeBrewing/src/main/resources/kubejs_startup/vinery/compost_values.js)
+- 2026-11-02: Owner (potion_buckets.md F6, {@code potions/potion-buckets #3}, decided 2026-11-02): a dispenser placed by a player keeps that player's UUID in its block entity's Forge persistent data ({@link #onPlace}); a bucket it fires spawns its clouds owned by that player while they are online in the same level, so kills credit them as for a thrown bucket (development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/potion/PotionBucketDispenser.java)
+- 2026-11-02: Brewin's kimchi is removed (merges/dishes #9, owner 2026-11-02): Vintage Delight's kimchi wins and this recipe is not carried over; Creative Delight's vintagedelight/recipes.js has the kimchi recipes (kubejs/data/creativebrewing/kubejs/brewinandchewin/alcohol.js)
+- 2026-11-04: normal    -> creativebrewing:potion_bucket splash    -> creativebrewing:splash_potion_bucket       (bigger area, longer effects) lingering -> creativebrewing:lingering_potion_bucket    (bigger still) (creativeengineering:* up to 2026-11-04; the swap list carries old buckets over, plan_cb_publish.md M4) (development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potion_buckets.js)
+- 2026-11-04: Ids: everything CB registers or names (the potion buckets, JEI recipe types,  lang keys, the lingerification list) is under {@code creativebrewing} ({@link #NS}, the mod id) since 2026-11-04 (plan_cb_publish.md M4; they were {@code creativeengineering:} and {@code kubejs:}) (development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/CreativeBrewing.java)
+- 2026-11-06: Optional (owner, 2026-11-06): mods CB's scripts, mixin compartments or JEI pages use when present; each is guarded (global.has, CBMixinPlugin compartments) (development/creativeBrewing/src/main/resources/META-INF/mods.toml)
+- 2026-11-06: Pack gear (the armor and tool effect frameworks) and the echo armor set: Creative Equipment's equipment/gear_jeed.js, with the gear rows (plan_cb_polish.md 1, 2026-11-06) (kubejs/data/creativebrewing/kubejs/creativebrewing/jeed_providers.js)
+- 2026-11-06: MoreJS: potions.js adds every brewing-stand mix (and through them Create's Automatic Brewing and the IE Mixer list) with MoreJSEvents.registerPotionBrewing; without it the CB potions exist but cannot be brewed (owner, 2026-11-06) (development/creativeBrewing/src/main/resources/META-INF/mods.toml)
+- 2026-11-06: ── 2. brewing mixes (brewing stand + every mixer) ────────────────────────── MoreJS supplies the event; it is a hard dependency of Creative Brewing (mods.toml, owner 2026-11-06) (development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js)
+- 2026-11-06: The potions, Magic Resistance and Phantom Bane rules moved to Creative Common (plan_cb_polish.md 2, 2026-11-06) (development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/CreativeBrewing.java)
+- 2026-11-07: Moved from Creative Common's CommonPotions 2026-11-07 (owner: Better Beacons potions belong to Creative Brewing; the creativecommon: ids are remapped by data/creativebrewing/swaps/better_beacons_potions.json) (development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/potion/BetterBeaconsPotions.java)
+- 2026-11-07: interface APIs (JEI rows and pages, WTHIT lines, potion fluid tooltip) moved to Creative Compat 2026-11-07 (development/creativeBrewing/build.gradle)
+- 2026-11-07: Better Beacons potions (creativebrewing:long_reach, phantom_bane and variants), from Creative Common 2026-11-07 (development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/CreativeBrewing.java)
+- 2026-11-07: Creative Engineering's {@code FluidTagInputMixin} (optional, since 2026-11-07) relaxes it to a subset match, so stacks with extra keys also match there; nothing here needs it (development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/fluidbrewing/Lingerification.java)
+- 2026-11-17: The pack's startup_scripts/compost/compost_values.js rows for Brewin' and Chewin' and Vinery moved unchanged into the CB jar's kubejs_startup/<mod>/compost_values.js (compost_values files)
+- 2026-11-17: Potion, effect, potion machine and alcohol Java, the Winemaker spawner and the Brewin' kubejs rows moved into Creative Brewing from Creative Common / patcherMod / the pack folder (CBConfig, CreativeBrewing)
+
+
+## 9. Publishing on CurseForge (license audit 2026-11-01)
 
 Audit of the built `creativebrewing-1.0.0.jar` and its two nested members (TODO `creativebrewing/publish #3`).
 
-| Part | Source licence | In the jar | Verdict |
+| Part | Source license | In the jar | Verdict |
 |---|---|---|---|
 | CB's own jar (Java, config, 3 KubeJS scripts) | own, GPLv3 | `creativebrewing-LICENSE.txt` | OK |
-| Vinery member: code (port of Let's Do Vinery 1.5.5 / 1.3.10 + Foundation) | MIT code; upstream `*/src/main/resources/` All Rights Reserved (Satisfy, 2022) | GPLv3 `LICENSE` + `backportedVinery-NOTICE-upstream-MIT.txt` (CurseForge licence text verbatim: ARR scope and both MIT notices); same file copied to `creativebrewing-NOTICE-vinery-upstream.txt` in the outer jar | OK. No upstream resources shipped (read from `vinery_upstream/` at runtime); NOTICE updated 2026-11-05 |
+| Vinery member: code (port of Let's Do Vinery 1.5.5 / 1.3.10 + Foundation) | MIT code; upstream `*/src/main/resources/` All Rights Reserved (Satisfy, 2022) | GPLv3 `LICENSE` + `backportedVinery-NOTICE-upstream-MIT.txt` (CurseForge license text verbatim: ARR scope and both MIT notices); same file copied to `creativebrewing-NOTICE-vinery-MIT.txt` in the outer jar | OK. No upstream resources shipped (read from `vinery_upstream/` at runtime); NOTICE updated 2026-11-05 |
 | Brewin' member: code, textures, models, data, `logo.png` | Brewin' And Chewin' 4.5.0, MIT (Umpaz; checked against upstream `LICENSE`) | GPLv3 `LICENSE` + MIT notice in `backportedBrewin-NOTICE-upstream-MIT.txt` | OK. NeoForge milk textures (LGPL 2.1) left out |
 | Brewin' `fd_tray.png` | Farmer's Delight 1.21, MIT (vectorwing) | named in the same NOTICE | OK |
 | Vinery member: code (Vinery 1.5.5, 1.3.10 blocks, Foundation 1.0.1) | MIT (satisfy, Cristelknight) | GPLv3 `LICENSE` + both MIT notices | OK |
@@ -451,7 +508,7 @@ Open before upload:
 - **Pack deploy still ships the two ARR Vinery jars** in the payload (`deploy.md`, `vinery_upstream_jars`). Fine for a
   private server; a public pack must make players download them instead.
 - GPLv3: the upload must link the source (the GitHub repo, public, with the commit or tag of each released file).
-- Hard dependencies `creativeengineering` (patcherMod) and `creativedelight` must be published too, or CB can't be
+- Hard dependencies `creativeengineering` (Creative Common) and `creativedelight` must be published too, or CB can't be
   installed outside the pack. CD carries ARR overrides of its own (note [arr-mod-overrides-route](agent_notes/arr-mod-overrides-route.md)); audit it separately.
 - The Vinery donor jars can't be CurseForge "Required dependencies": CurseForge would put Vinery 1.3.10 in `mods/`
   (same mod id `vinery`, duplicate-id crash) and can't install a Fabric 1.21.1 file into a Forge 1.19.2 profile. The
@@ -466,7 +523,7 @@ Audit of the jars built 2026-11-04 after Step 1: `creativebrewing-1.0.0.jar` (23
 nested) and `-own.jar` (271 KB). Same method as 9; textures pixel-compared against the vanilla 1.19.2 client, every jar
 in `mods/` and the donor folders. Supersedes the 2026-11-01 verdict for the own jar; the members' verdicts hold.
 
-| Part | Source licence | In the jar | Verdict |
+| Part | Source license | In the jar | Verdict |
 |---|---|---|---|
 | Java, 49 classes (33 mixins) | own, GPLv3; no `@Overwrite`, no upstream method bodies (IE, Create, vanilla); the JEI categories extend IE's, not copy | `com/SaintAlfonzo/creativebrewing/**` | OK |
 | KubeJS scripts (12 startup, 11 server, 8 client), lang, swap lists, mixin json | own | yes | OK |
@@ -505,16 +562,16 @@ Kristoffer Zetterstrand, shipped as a set) stay in `licence/compat #1`.
 
 ### 9.4 Readiness review 2026-11-05 (owner: "is creative brewing ready to publish")
 
-Verdict: **not ready.** Licences of CB's own jar and members pass (9, 9.1). What blocks it is the chain around it,
+Verdict: **not ready.** Licenses of CB's own jar and members pass (9, 9.1). What blocks it is the chain around it,
 verification, and what a public install looks like. Checked against the jar built 2026-11-05 00:05 and the tree.
 
 **Blockers**
 
 | # | Gap | Evidence | Fix |
 |---|---|---|---|
-| R1 | The 4 hard dependencies are unpublished; Compat and CD still have open licence rows | `mods.toml`: Common, Compat, Calendar, CD mandatory; 9.2 rows `licence/compat #1` (built, not installed), `#2`, `#3` (TrashSlot `@Overwrite`), `licence/cd #2`, `mobs/nests #2` | Finish those rows; publish Common, Compat, Calendar, CD first |
+| R1 | The 4 hard dependencies are unpublished; Compat and CD still have open license rows | `mods.toml`: Common, Compat, Calendar, CD mandatory; 9.2 rows `licence/compat #1` (built, not installed), `#2`, `#3` (TrashSlot `@Overwrite`), `licence/cd #2`, `mobs/nests #2` | Finish those rows; publish Common, Compat, Calendar, CD first |
 | R2 | A public install must hand-place 10 jars, from 3 loaders and 3 MC versions | CB: `vinery_upstream/` (Vinery 1.5.5 Fabric 1.21.1, 1.3.10 Forge). CD: 7 members call `UpstreamJars.verifyOrFail()` in their constructor with no switch (enders, golden, largemeals, miners x2, oceanic, roll, rustic) | Install guide with links and sha1s on the project page; consider making CD's donor members skip (not crash) when their folder is absent; confirm the current CurseForge and Modrinth rules on required files not hosted as dependencies |
-| R3 | Step 1 builds were never booted | `mods/creativebrewing-1.0.0.jar` is the 11-03 build (sha1 differs from build/libs); SQ-DCM, SQ-CBS (the minimal-chain gate, plan_cb_publish.md M7), SQ-CDFO not run; CBR-01 to -06 open | Install with the game closed, run SQ-DCM, SQ-CBS-01/02, SQ-CDFO, then CBR |
+| R3 | Step 1 builds were never booted | `mods/creativebrewing-1.0.0.jar` is the 2026-11-03 build (sha1 differs from build/libs); SQ-DCM, SQ-CBS (the minimal-chain gate, plan_cb_publish.md M7), SQ-CDFO not run; CBR-01 to -06 open | Install with the game closed, run SQ-DCM, SQ-CBS-01/02, SQ-CDFO, then CBR |
 | R4 | 25 mixins into 8 optional mods apply at any version, and `defaultRequire 1` turns a changed target into a boot crash | `CBMixinPlugin.FOR_VERSION` empty; targets Create, IE, JEED, Create: Deep Dark, Everything Copper, Farmer's Respite, Fruits Delight, Better Beacons. The pack pins versions, public players will not | Gate each compartment on the tested version range (plugin, or optional `[[dependencies]]` with `versionRange`), or `require = 0` on the cosmetic (JEI, tooltip) injects |
 | R5 | Members claim upstream mod ids `vinery`, `foundation`, `brewinandchewin` | Brewin' And Chewin' 1.19.2 Forge and Vinery 1.3.10 Forge are on CurseForge for the same MC version; the pack removes them only through `replaces_jars` at install. Jar-in-Jar ranges are exact (`[1.5.5-ce-19.2-09]`, `[4.5.0-ce-19.2-05]`) | Scratch test CB plus each upstream jar in `mods/` (what FML resolves, crash text); state the conflict on the project page; tell satisfy and Umpaz before publishing (9) |
 | R6 | GPL source for the released file is not pushed | Repo public, but `origin/main` is at 2026-11-01; 262 uncommitted paths in CB's trees | Commit, push, tag; link the tag from each upload |
@@ -522,7 +579,7 @@ verification, and what a public install looks like. Checked against the jar buil
 **Should fix before upload**
 
 - `mods.toml`: description says "Needs the pack (Creative Common and KubeJS)"; header comments are stale ("no registry
-  content yet", "patcherMod"); no `issueTrackerURL`, `displayURL` or `logoFile` on CB itself (the members have them).
+  content yet", "Creative Common"); no `issueTrackerURL`, `displayURL` or `logoFile` on CB itself (the members have them).
 - `creativedelight` range is `[1.0.0,)` while the jar was built and checked against CD 1.1.0; raise it if CB needs 1.1.0.
 - Project page must list KubeJS, Rhino and Architectury (reached only through Common's dependency).
 - Vinery's donor error message names "Let's Do Vinery (Backport)" (old name).
@@ -544,12 +601,12 @@ verification, and what a public install looks like. Checked against the jar buil
 
 | Item | Decision |
 |---|---|
-| Publish order | Common, Compat, Calendar and Creative Delight (CD) are published first; Creative Brewing (CB) is the goal. R1 stands: their open licence rows gate it |
+| Publish order | Common, Compat, Calendar and Creative Delight (CD) are published first; Creative Brewing (CB) is the goal. R1 stands: their open license rows gate it |
 | R2 donor jars | The 10 jars are a manual download from a list of URLs on the project page and README first (names and sha1s from each `UpstreamJars`). A download script comes later. Future design: the player downloads the upstream mods from any source into `mods/`, and a startup script moves them into the shared upstream folder |
 | R4 mixin versions | Closed for now: the pack is static for mod updates, so versions are pinned and a version gate is not needed. Reopen if the mod list ever updates |
 | R5 ids | The ports keep the original ids (`vinery`, `foundation`, `brewinandchewin`). Duplicate-jar handling (real Vinery or Brewin' also in `mods/`) is later work; the project page states the conflict meanwhile |
 | R6 source | The whole project is one public repo, not split per submod: https://github.com/SaintAlfonzo/CreativeEngineering . Tag the release there and link the tag from the upload |
-| Textures | Vanilla textures and edits of them are wanted for visual consistency, and are not treated as a licence issue (supersedes 9.3's "optional cleanup"). `licence/cb #1` and `#2` are closed as accepted; no vanilla-art replacement work anywhere |
+| Textures | Vanilla textures and edits of them are wanted for visual consistency, and are not treated as a license issue (supersedes 9.3's "optional cleanup"). `licence/cb #1` and `#2` are closed as accepted; no vanilla-art replacement work anywhere |
 | Manifest | Done 2026-11-05, built: CB requires CD `[1.1.0,)`; CB and CD descriptions rewritten; CB has `issueTrackerURL` and `displayURL` (the repo); stale header comments fixed |
 
 **2026-11-06 (plan_cb_publish.md 15):** Vinery's donor message and both members' pack descriptions use the Creative

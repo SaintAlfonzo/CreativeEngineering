@@ -2,6 +2,10 @@
 
 Report: pressing Quark's sort button in a 2-tall Cooking for Blockheads fridge deleted items.
 
+## 0. At a glance
+
+**README index entry, moved here 2026-11-16 (owner ruling D6).** Feature: Fridge sort item loss (Quark's sort deleted oversized stacks and everything after them in any sorted inventory, worst in 2-tall fridges; `QuarkSortingHandlerMixin` replaces the sort; cause, fix and test plan). Status: fix DEPLOYED with 1.0.7 (2026-10-18); FS-01 to FS-05 not run
+
 ## Cause
 
 Not the 2-tall fridge itself. CFB joins the two fridges with Balm's `CombinedContainer` (top 0-26,
@@ -24,7 +28,7 @@ also where old food stacks are kept, which is why the report came from a fridge.
 Headless check (Forge InvWrapper + Balm CombinedContainer 27+27, Quark's original code): stock sort
 turned 5 stew (max 1) + 7 apples into 1 stew, with the apples gone. The patched sort kept everything.
 
-## Fix (patcherMod 1.0.7, built 2026-10-14; DEPLOYED with pack 1.0.7 on 2026-10-18)
+## Fix (Creative Common 1.0.7, built 2026-10-14; DEPLOYED with pack 1.0.7 on 2026-10-18)
 
 `mixin/QuarkSortingHandlerMixin` replaces `SortingHandler.sortInventory(IItemHandler, int, int, int[])`.
 Every Quark sort goes through that method: player inventory, chests, fridges and backpacks. It now

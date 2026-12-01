@@ -1,7 +1,6 @@
 // requires: creativedelight
 // requires: veggiesdelight
-// Veggies Delight items in the pack's food and cooking item tags (Creative Delight member #2, moved from the pack's
-// server_scripts/tags/cookingtags.js 2026-10-25, rows unchanged; split by the mod owning each entry).
+// Veggies Delight items in the pack's food and cooking item tags (split by the mod owning each entry).
 ServerEvents.tags('item', e => {
 	if (!global.CD || !global.CD.on('veggiesdelight')) return
 	var t = global.tags
@@ -11,13 +10,15 @@ ServerEvents.tags('item', e => {
 	t.add(e, i.t_soup_veggie_cooked, [i.baked_sweet_potato, i.roasted_zucchini])
 	// Gnocchi is a raw pasta: every pasta recipe takes it (TODO dishes/meals #38, farmersdelight/recipes.js)
 	t.add(e, i.pasta, i.potato_noodle)
+	// Potato Dough (TODO dishes/ingredients #27) is a dough like the sweet potato dough
+	t.add(e, i.any_dough, i.potato_dough)
 	// Sliced sweet potato (TODO dishes/ingredients #26): the sliced potato tags (More Delight's dishes, the pack's frying)
 	// beside Rustic's potato slices, and its whole sweet potato's vegetable tags, as the slices sit in the potato's
 	t.add(e, i.t_sliced_potato, i.sliced_sweet_potato)
 	t.add(e, i.t_sliced_potatoes, i.sliced_sweet_potato)
 	t.add(e, i.t_vegetables_sweet_potato, i.sliced_sweet_potato)
 	t.add(e, i.any_potato, i.sliced_sweet_potato)
-	// Mashed Sweet Potatoes take salt like More Delight's Mashed Potatoes (merges/dishes #2, owner 2026-11-01)
+	// Mashed Sweet Potatoes take salt like More Delight's Mashed Potatoes (merges/dishes #2, owner)
 	t.add(e, i.t_can_be_salted, i.veggiesdelight_mashed_potatoes)
 })
 

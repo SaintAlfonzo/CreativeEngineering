@@ -135,11 +135,11 @@ variants.
 - Two villagers live in the template; a lone house with villagers is in `mod/villager_houses` style (fine).
 
 ### Tests
-- ST-260 Load: every family's structure and processor list loads (no "unknown block" / codec errors);
+- [ ] **ST-260 Load:** every family's structure and processor list loads (no "unknown block" / codec errors);
   `/cdevplace structures creativeengineering:greenhouse/*` builds one of each in rows.
-- ST-261 Plants: the spruce greenhouse holds only spruce wood and cold-family plants; 5 placements of one family give
+- [ ] **ST-261 Plants:** the spruce greenhouse holds only spruce wood and cold-family plants; 5 placements of one family give
   different pot contents.
-- ST-262 Biomes: `/locate structure creativeengineering:greenhouse/jungle` answers in a jungle-family biome.
+- [ ] **ST-262 Biomes:** `/locate structure creativeengineering:greenhouse/jungle` answers in a jungle-family biome.
 
 ---
 
@@ -166,7 +166,7 @@ frames, Polaroid instant camera, Expanded lenses and filters).
    entries (ids from item_dict; check the backport's registry names in `development/exposureBackport` before
    writing). Then add the table to the loot catalog (`tools/gen_loot_config.py`, loot.md).
 4. Optional later: a village version (a house piece in the vanilla village pools) needs a pool injection, which
-   PoolTuner can't do today (it only reweights); a small patcherMod addition "inject" in `pool_config.json`, or the
+   PoolTuner can't do today (it only reweights); a small Creative Common addition "inject" in `pool_config.json`, or the
    Waystones approach. Not recommended for the first build.
 
 ### Ids and data
@@ -187,9 +187,9 @@ missing ones under the dict's `exposure_*` / mod-prefixed key style (repo, not r
   `loot_container_swaps.json` entry (`tools/audit_loot_containers.py` flags it).
 
 ### Tests
-- ST-263 `/cdevplace structures creativeengineering:camera_shop` builds it intact; its chest rolls from the new table
+- [ ] **ST-263:** `/cdevplace structures creativeengineering:camera_shop` builds it intact; its chest rolls from the new table
   (`/loot spawn ~ ~ ~ loot creativeengineering:chests/camera_shop`).
-- ST-264 `/locate structure creativeengineering:camera_shop` answers in a fitted biome.
+- [ ] **ST-264:** `/locate structure creativeengineering:camera_shop` answers in a fitted biome.
 
 ---
 
@@ -237,8 +237,8 @@ chosen.
   size class read once with `log = ALL`, 7.4.7 step 4).
 
 ### Tests
-- ST-265 Both kinds build intact with `/cdevplace`, `/locate` answers each, chests roll the new tables.
-- ST-266 A `waysign_camps` meta can pick a pioneer camp as a part (log line names it).
+- [ ] **ST-265:** Both kinds build intact with `/cdevplace`, `/locate` answers each, chests roll the new tables.
+- [ ] **ST-266:** A `waysign_camps` meta can pick a pioneer camp as a part (log line names it).
 
 ---
 

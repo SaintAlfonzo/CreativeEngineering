@@ -7,6 +7,7 @@
 
 # --- repo meta / notes ---
 !/.gitignore
+!/.editorconfig
 !/README.md
 !/CLAUDE.md
 !/mod_sides.md
@@ -15,14 +16,29 @@
 !/value.ods
 !/dump_loot_tables.sh
 !/pack/
-# Screenshots of licence / permission replies from mod authors
-!/communications/
+# Screenshots of license / permission replies from mod authors: kept locally, never tracked (privacy rules,
+# feature_writeup/privacy.md); the NOTICE files cite them as private replies
 # Deploy record from tools/build_deploy.py (DEPLOY_LOG.md + history/); the staged payload isn't committed
 !/deploy/
 /deploy/latest/
 !/feature_writeup/
 !/todo/
 !/tools/
+
+# --- texture tools (owner 2026-11-21): the scripts only, not the source or output images ---
+!/textureswapper/
+/textureswapper/*
+!/textureswapper/*.py
+!/textureswapper/wooden_bucket/
+/textureswapper/wooden_bucket/*
+!/textureswapper/wooden_bucket/masks/
+/textureswapper/wooden_bucket/masks/*
+!/textureswapper/wooden_bucket/masks/derive_masks.py
+# Texture tools package and Kivy app (plan_texture_tools_gui.md): code, tests and packaging only, no images
+!/texturetools/
+# PyInstaller venv, work dir, bundle and tarball (texturetools/packaging/build.sh): never committed
+/texturetools/packaging/build/
+/texturetools/packaging/dist/
 !/.claude/
 
 # --- pack content ---
@@ -86,6 +102,11 @@
 /config/creativecommon/changelog_seen.txt
 # Claude Code per-machine settings
 /.claude/settings.local.json
+# Personal data never tracked (feature_writeup/privacy.md PV-3): JEI per-world bookmarks are named after the worlds
+# and servers a player joined; Simple Hats' downloaded supporter UUID list; perf reports pulled from a server
+/config/jei/world/
+/config/simplehats_hatdl/
+/server/perf/reports/
 
 __pycache__/
 *.pyc

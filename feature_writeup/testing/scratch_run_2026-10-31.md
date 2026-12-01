@@ -1,4 +1,4 @@
-# Scratch run 2026-10-31: everything queued since the 10-28 night run
+# Scratch run 2026-10-31: everything queued since the 2026-10-28 night run
 
 Owner request (2026-10-31): comprehensive scratch tests for every feature added since the last scratch test, fake
 player and client testing included. Order: server checks, then the worldgen changes, then the client block, then the
@@ -24,14 +24,14 @@ queue sections newer than SQ-EFX.
 
 ## 1. Scope
 
-Every queue row added after the 10-28 night run started (2026-10-28 01:10) that has no result, plus the retest of
-that run's SQ-SALT-01 fix (SQ-CM-10), the Botanist workbench row SQ-POT-06 (10-29) and new rows for changelog bullets
+Every queue row added after the 2026-10-28 night run started (2026-10-28 01:10) that has no result, plus the retest of
+that run's SQ-SALT-01 fix (SQ-CM-10), the Botanist workbench row SQ-POT-06 (2026-10-29) and new rows for changelog bullets
 that had none (SQ-GF31-01 to -06, SQ-RW-28). 202 rows in 11 batch files.
 
 Not in this run:
-- SQ-WG30 rows that PASSED on 10-30; SQ-WG30-D03 FAILED and has no fix yet (TODO `structures/terrain #7`); the
+- SQ-WG30 rows that PASSED on 2026-10-30; SQ-WG30-D03 FAILED and has no fix yet (TODO `structures/terrain #7`); the
   PARTIAL A02, A03, C02, E03 stay as they are.
-- Rows queued before 10-28 01:10 and never run (SQ-PR, SQ-OPEN, the 10-25 to 10-27 Creative Delight, flower pot,
+- Rows queued before 2026-10-28 01:10 and never run (SQ-PR, SQ-OPEN, the 2026-10-25 to 2026-10-27 Creative Delight, flower pot,
   perf-fix and hygiene sections): the older backlog, a separate run.
 - Bugs found but not fixed: `food/drinks #12` (Kettle spout fillings), `baking/baked-goods #37` (zucchini quiche).
 - SQ-EFX-12 (jump height) has no server probe: its check is in the client block (CQ-EFX), as are SQ-EFX-13 and -14
@@ -57,15 +57,15 @@ prep_srv.sh swaps a build jar in only when it is newer than the `mods/` jar it r
 
 | Jar | `mods/` | build/libs | Rows that need the build |
 |---|---|---|---|
-| patcherMod 1.1.04 | 10-31 00:44 | same | all patcherMod rows (effects batch included) |
-| creative_delight 1.0.0 | 10-31 00:29 | same | CD rows, monkey merge, Baklava icon |
-| backportedBrewin -04 | 10-31 00:30 | **00:43** | SQ-EFX-13 food icons |
-| backportedVintage | -08 | **-09** (10-29 20:24) | SQ-BJ-01 to -03 |
-| backportedVeggies -03 | 10-25 | **10-30 18:32** | SQ-DM (mature dandelion) |
-| repackedStorage | 10-25 | **10-29 23:54** | SQ-CM-34 (client mod list) |
-| backportedVinery -06 | 10-31 00:41 | same | crop seasons, vine shearing, SQ-EFX-10, -12 |
-| backportedDisplay -01 | 10-27 | 10-31 00:43 | none queued: not swapped (ask the owner before adding it) |
-| perfBot 0.1.0 | never in `mods/` | 10-28 02:24 | every bot row |
+| Creative Common 1.1.04 | 2026-10-31 00:44 | same | all Creative Common rows (effects batch included) |
+| creative_delight 1.0.0 | 2026-10-31 00:29 | same | CD rows, monkey merge, Baklava icon |
+| backportedBrewin -04 | 2026-10-31 00:30 | **00:43** | SQ-EFX-13 food icons |
+| backportedVintage | -08 | **-09** (2026-10-29 20:24) | SQ-BJ-01 to -03 |
+| backportedVeggies -03 | 2026-10-25 | **2026-10-30 18:32** | SQ-DM (mature dandelion) |
+| repackedStorage | 2026-10-25 | **2026-10-29 23:54** | SQ-CM-34 (client mod list) |
+| backportedVinery -06 | 2026-10-31 00:41 | same | crop seasons, vine shearing, SQ-EFX-10, -12 |
+| backportedDisplay -01 | 2026-10-27 | 2026-10-31 00:43 | none queued: not swapped (ask the owner before adding it) |
+| perfBot 0.1.0 | never in `mods/` | 2026-10-28 02:24 | every bot row |
 
 The client block uses the instance's `mods/` (eval_client.py hard-links them): the three bold jars are only in it if
 the owner installs them first. Otherwise SQ-BJ looks, the mature dandelion look and CQ-CM-33's mod name wait.
@@ -122,9 +122,9 @@ with `[worldgen.debug] testOverrides = true` (share 1 for the meta), as the META
 
 | Step | What | Rows |
 |---|---|---|
-| L1 | SQ-WGP-07 pregen recipe (2601 chunks) on the current jar, JFR on: pregen time against 3:50, `[earth-fill]` CANCELLED count against SQ-WG30-E01 (15 inland) | SQ-EF-07 |
+| L1 | SQ-WGP-07 pregen recipe (2601 chunks) on the current jar, JFR on: pregen time against 3:50, `[earth-fill]` CANCELED count against SQ-WG30-E01 (15 inland) | SQ-EF-07 |
 | L2 | Perf suite on the current jars: `python3 tools/perf/suite/perf_suite.py selftest` style check first (`tools/perf/suite/selftest/selftest.py`, 12/12), then `setsid nohup python3 tools/perf/suite/perf_suite.py run general g2 > /dev/null 2>&1 &` (about 2 h 15), `perf_suite.py report g2`, compare with `g1`. The G04 four-bot scenario covers SQ-PF16-04 and SQ-MCL-06 (run G04 again with `mobCapForceLevel` 1 and 2 for MCL-06's per-level numbers), G03a / G04 / G12 cover SQ-IWF-05 | SQ-PF16-04, SQ-MCL-06, SQ-IWF-05 |
-| L3 | Resource pack bench (client, about 1 h): `python3 tools/perf/rpack/selftest/run_selftest.py` (4/4), then CQ-RP-01 to -03 as queued | CQ-RP-01 to -03 |
+| L3 | Resource pack bench (client, about 1 h): `python3 tools/perf/rpack/selftest/run_selftest.py` (4/4), then CQ-RP-01 (now CQ-RPB-01) to -03 as queued | CQ-RP-01 to -03 |
 | L4 | DH flight in the Nether and the End with DH generating (client) | CQ-WG30-A04 |
 
 ## 5. Row map
@@ -137,11 +137,11 @@ with `[worldgen.debug] testOverrides = true` (share 1 for the meta), as the META
 | CD members 22 to 24 | SQ-CM-30 to -34 | a1_data; c1 CQ-CM-33 |
 | Buckets | RE-28; RE-29, -30 | a1_data; c1 CQ-RE-29 |
 | Rose quartz | EN-21; EN-19, -20 | a1_boot, a1_data; c1 CQ-EN-19 |
-| SQ-EFX effect changes (10-31 00:44) | SQ-EFX-01 to -11; -12 to -14 and EF-22 to EF-30 in the client | a1_effects; c1 CQ-EFX |
+| SQ-EFX effect changes (2026-10-31 00:44) | SQ-EFX-01 to -11; -12 to -14 and EF-22 to EF-30 in the client | a1_effects; c1 CQ-EFX |
 | D&D woods removed (recipes_wood.md 2.6) | SQ-RW-28 (new row); RW-28 | a1_effects; c1 CQ-RW-28 |
 | Gap fill | SQ-SPC-01, -02, SQ-RW-23 to -27, SQ-DD-08, SQ-CP-01; CQ-SPC-01, CQ-RW-23 | a1_data; c1 |
-| 10-28: WTHIT silk touch, whistle and bees, mob cap, IW growth, UA coral, sheared grass, falling block splash | SQ-WT-01, SQ-PF16-01 to -04, SQ-MCL-01 to -06, SQ-IWF-01 to -05, SQ-UC-01 to -03, SQ-SG-01 to -03, CQ-FBS-01 to -03 | a1_boot, a1_world, a2, b1, b1_iwf, L2; c1 CQ-FBS |
-| 10-28 retest | SQ-CM-10 (salt); SALT-02/-03 halves | a1_data; c1 CQ-SALT |
+| 2026-10-28: WTHIT silk touch, whistle and bees, mob cap, IW growth, UA coral, sheared grass, falling block splash | SQ-WT-01, SQ-PF16-01 to -04, SQ-MCL-01 to -06, SQ-IWF-01 to -05, SQ-UC-01 to -03, SQ-SG-01 to -03, CQ-FBS-01 to -03 | a1_boot, a1_world, a2, b1, b1_iwf, L2; c1 CQ-FBS |
+| 2026-10-28 retest | SQ-CM-10 (salt); SALT-02/-03 halves | a1_data; c1 CQ-SALT |
 | Flower potting | SQ-POT-06; CQ-POT-02 | a1_boot, a1_world; c1 |
 | Named mobs, gates, ladders | SQ-NM-01 to -03, SQ-VG-00 to -03, SQ-VL-00 to -02 | b1, a1_boot, a1_world |
 | Sky Village addons | SQ-SVA-01 to -04 | a1_boot, a1_world, w3; c1 CQ-SVA |
@@ -157,7 +157,7 @@ with `[worldgen.debug] testOverrides = true` (share 1 for the meta), as the META
 | Armor cap | SQ-AC-01 to -04 | a1_boot, a1_world (bot); c1 CQ-AC-04 |
 | Crop seasons | SQ-CS-01 to -09, CQ-CS-07 | a1_boot, a1_world, a2, b1; c1 |
 | Watering can | SQ-WC-01 to -05 | a1_boot, a1_data, a1_world (bot); c1 CQ-WC-04 |
-| Monster boxes | SQ-MB-01 to -07, CQ-MB-08 | a1_boot, a1_world (bot), a2; c1 |
+| Monster boxes | SQ-MB-01 (now SQ-MBX-01) to -07, CQ-MB-08 (now CQ-MBX-08) | a1_boot, a1_world (bot), a2; c1 |
 | Vine shearing | SQ-VS-01 to -08 (05 to 08 new: the shears interaction on a bot) | a1_boot, a1_world; c1 CQ-VS-09 |
 | Resource pack bench | CQ-RP-01 to -03 | L3 |
 | New gap rows | SQ-GF31-01 to -06, SQ-RW-28 (section "Gap fill, 2026-10-31" in the queue) | a1_data, a1_world, a1_effects, b1; c1 |
@@ -173,7 +173,7 @@ ground, no monsters); SQ-MCL-05 and SQ-PF16-03 need caves (B1).
 2. Move results into each feature writeup's test list (the IDs in brackets in each row) and the status words
    ("built, scratch server PASSED") in `feature_writeup/README.md`.
 3. Copy the server-safe dumps back if a `/dumpall` was taken (setup notes in the queue).
-4. FAILs: debug from `RES/rows/<ID>.log` and the perf segment of that row; a fix that changes behaviour goes to the
+4. FAILs: debug from `RES/rows/<ID>.log` and the perf segment of that row; a fix that changes behavior goes to the
    owner first.
 
 ## 7. Run notes (execution, started 2026-10-31 01:05)
@@ -187,7 +187,7 @@ Running log of the execution: steps done, problems met, decisions. Results per r
     terrain_adaptation/sunk_start but its start pool has a terrain_matching piece; ignored`. The crypt was added to
     `sunk_start` in batch 3 (structure_tuning.md "Sunk starts (#3)") and is now refused by the same jar's guard, so
     the crypt is not sunk (ST-238 expects no warning). Counts: 109 tagged, 99 trimmed, 1 air-trimmed, 7 sunk starts.
-    Not fixed here (worldgen behaviour, owner decides: drop the tag or narrow the guard to the start element).
+    Not fixed here (worldgen behavior, owner decides: drop the tag or narrow the guard to the start element).
 - 01:20 a1_data: PASS 31 after re-judging, LOOK 17 (judged at the end). SQ-STL-02 and SQ-DD-08 failed on batch
   regexes (recipe ids contain a digit, `_seat_to_1_`; `/zq` prints output ids without namespace): fixed in
   `a1_data.qb`, rerun PASS (16 stepstool recipes, both tags 16; 16 painted asphalt + soap recipe, no D&D decor asphalt).
@@ -208,9 +208,9 @@ Running log of the execution: steps done, problems met, decisions. Results per r
     grew 9 blocks, age 25 none: PASS), SQ-VS-02 (unsheared poppy vine spread to 19 blocks: PASS).
   - SQ-GF31-03: the bot's use on the barrel opened it (no sneak), nothing placed. Row now places the pumpkin by
     `setblock` (same `CarvedPumpkinBlock.onPlace` pattern check). Rerun.
-  - SQ-MB-03: 3 items = mob loot from the killed wave; rerun with `doMobLoot false` found 0 because the bot, still
+  - SQ-MB-03 (now SQ-MBX-03): 3 items = mob loot from the killed wave; rerun with `doMobLoot false` found 0 because the bot, still
     beside the box, picked the reward up (its inventory: raw gold 4, raw copper 5 = one reward per wave). Reward
-    works: PASS on judgment. SQ-MB-04: cooldown (200 ticks) ran out with the bot beside the box -> re-armed; row now
+    works: PASS on judgment. SQ-MB-04 (now SQ-MBX-04): cooldown (200 ticks) ran out with the bot beside the box -> re-armed; row now
     moves the bot away before the kill: rerun PASS.
   - SQ-VG-01 PASS was void (`fill ... hollow` one block high is solid: villager inside a fence square). SQ-VG-02 / -03:
     Dramatic Doors tall doors have `third=lower|middle|upper`, not `half`; both setblocks failed (open doorway, no
@@ -218,14 +218,14 @@ Running log of the execution: steps done, problems met, decisions. Results per r
   - SQ-WC-03 / -05: see next note (bot use path).
 - 02:10 More batch fixes, all rerun on A1:
   - Bot use path: `pbot use` is a block use only (`useItemOn`); the client follows a PASS with an air use, the bot
-    does not. The watering can loads fertiliser in `Item.use` (air use), so SQ-WC-03 never loaded. Added
+    does not. The watering can loads fertilizer in `Item.use` (air use), so SQ-WC-03 never loaded. Added
     `/zq useitem <player>` to `tools/scratch_query/zq_probe.js` (scratch-only; perfBot is another session's tool, left
     alone). SQ-WC-03 rerun: BonemealLevel 3, bone meal 61 (LOOK -> PASS).
   - SQ-WC-05: mature wheat takes the right-click as a harvest (CONSUME) before the can's `useOn`; the row now uses
-    age 0 wheat (no fertiliser in the can, so age is irrelevant). Dry farmland drops 7 -> 6 by random tick within
+    age 0 wheat (no fertilizer in the can, so age is irrelevant). Dry farmland drops 7 -> 6 by random tick within
     seconds (vanilla), so the check now runs at `randomTickSpeed 0`; the count was also wrong (4 setup fills also log
     "filled 9"). Rerun: 9 farmland and 9 mulch soaked, WaterLevel 15, second use spends nothing: PASS.
-  - SQ-VG-01 / -02: zombies from the SQ-MB waves killed the villager; VG rows now set Peaceful (villager AI is the
+  - SQ-VG-01 / -02: zombies from the SQ-MB (now SQ-MBX) waves killed the villager; VG rows now set Peaceful (villager AI is the
     same) and clear mobs, select `#zq:villagers` (new scratch-only tag in `tools/scratch_query/datapack/zq`, copied by
     prep_srv.sh: vanilla + MCA villagers). VG-01 PASS (stayed in with the gate closed and open), VG-03 PASS (iron door
     kept it out). VG-02: the villager started outside (z -58) and ended at its bed inside: it went through the closed
@@ -234,15 +234,15 @@ Running log of the execution: steps done, problems met, decisions. Results per r
     SQ-EFX-02, -03, -09 now read Health on a NoAI pillager (queue setup note: no Poison on undead). Results: EFX-02
     24 -> 24 PASS; EFX-03 Poison II control drop 13.0, with Magic Resistance 10.4 (0.80 x) PASS, Wither I 24 -> 24
     PASS; EFX-09 six ticks after the give: Poison I, Duration 155 (160 at start), Health 24 (no direct damage) PASS.
-  - SQ-MB rows on A1 ran at Normal (SQ-MB-02 sets it); the A1 world is now Normal again after the VG rows.
+  - SQ-MB (now SQ-MBX) rows on A1 ran at Normal (SQ-MB-02 (now SQ-MBX-02) sets it); the A1 world is now Normal again after the VG rows.
 - 02:40 A1 LOOK rows judged offline (subagent; table in `perf/runs/r1031/judged_a1.md`): PASS 17, FAIL 6, OPEN 9.
-  Real pack problems (not fixed here: recipe and tag behaviour, owner decides):
+  Real pack problems (not fixed here: recipe and tag behavior, owner decides):
   - SQ-CM-32 (+ SQ-R31-BOOT / -KJS): `kubejs/data/creative_delight/kubejs/oceansdelight/recipes.js` removes every
     recipe with a tentacle input (line 39) BEFORE the tentacle -> calamari `replaceInput`s (41 to 47): squid_rings,
     glow_squid_stew, seafood_skewer, squid_and_pickles are gone; sea_pickle_roll, shrimp_rice, squid_salad,
     oceanic_delight:takoyaki keep an empty `#forge:squid_tentacles` slot; `miners_delight:cooking/takoyaki` has two
     empty slots. `[NCH] replaceInput ... "#forge:squid_tentacles" does not exist or is empty` 16 times in the A1 log
-    (new against 10-28). Checked the line order myself.
+    (new against 2026-10-28). Checked the line order myself.
   - SQ-RW-23: `#creativeengineering:smokable/planks` holds 9 Botania planks and `upgrade_aquatic:driftwood_planks`;
     `tags/wood_tags.js` excludes them only from the log and wood tags.
   - Seen in passing: six moredelight potato recipes (mashed_potatoes, potato_salad, four diced_potatoes_with_*) have
@@ -267,7 +267,7 @@ Running log of the execution: steps done, problems met, decisions. Results per r
   - SQ-CS-03 / -04: ripe counts after 2 min at speed 30 were 0 to 3 (noise). New `/zq ages` (mean age per field) in
     zq_probe.js; rows rewritten. Winter open 2.30 vs glass 2.84 (0.81, expected 0.75): PASS. Spring vs summer, open
     fields, 6 and 5 field runs: mean 3.27 vs 2.78 (1.17; the clean replicate 3.30 vs 2.73 = 1.21, expected 1.25):
-    PASS. Spring glass 2.95 (neutral, about the summer level): bonus cancelled under glass.
+    PASS. Spring glass 2.95 (neutral, about the summer level): bonus canceled under glass.
   - SQ-EFX-04 (rerun here, animals kept): Regeneration II, Resistance II, Health Boost II; Health 61.0 before and
     after the 5 s refresh: PASS.
   - Follow-ups (`a1_followup.qb`, new): RW-23b confirms the RW-23 FAIL (13 smoked-shape recipes; botania, driftwood,
@@ -360,7 +360,7 @@ Log kept as perf/runs/r1031/w1a_latest.log.
 - SQ-EF-05 FAIL, same cause as SQ-TER-01 (ancient_crypt "ignored" at boot); "7 sunk starts" present. Crypt and
   ocean_ruins placed; ocean_fortress printed no "Generated" line. Seabed look stays for the client block.
 - SQ-EF-06 LOOK, below the bar: the highlands square had no undead castle; across the world 3 castles, 1 kept
-  (mound 275), 2 CANCELLED for over-air-after-beard 708 and 562 (limit 320). Row wants at least half kept: owner call
+  (mound 275), 2 CANCELED for over-air-after-beard 708 and 562 (limit 320). Row wants at least half kept: owner call
   whether the 320 air limit is too tight for huge castles.
 - SQ-EF-08 PASS after a rerun: the row's coordinates (x -80..-40, z -16..100) are ocean and beach on this seed, so
   all four "no anchor fits" were correct. Rerun on plains near 1762 -3249: farmers_camp, house_camp, ruin_scatter
@@ -381,14 +381,14 @@ Log kept as perf/runs/r1031/w1a_latest.log.
 
 **10:55. W1c.** SQ-TER-05 LOOK, calibration table (beardFootprint = true, windswept hills square, unique real starts;
 "newly over" = mound columns over the limit only because of the columns under built floors):
-| family | starts | cancelled | newly over by floors | sim (tools/earth_fill_sim.sh) |
+| family | starts | canceled | newly over by floors | sim (tools/earth_fill_sim.sh) |
 |---|---|---|---|---|
 | outposts / pillager towers | 51 | 6 | 3 (6%) | 23% |
 | villages | 21 | 17 | 1 (5%) | 2 to 18% |
 | other | 669 | 53 | 24 (4%) | - |
 88 "under built floors" lines. Outposts come in well under the sim's 23%; villages inside its range. 17 of 21
-villages cancelled in this mountain square (mostly over the mound limit even without the floor columns). The 3
-cancelled + 3 kept look goes to the client block. Calibration only; the switch lived only in the W1c scratch copy.
+villages canceled in this mountain square (mostly over the mound limit even without the floor columns). The 3
+canceled + 3 kept look goes to the client block. Calibration only; the switch lived only in the W1c scratch copy.
 
 **11:00. Scope cut (user, relayed by the main session).** Client block (c1_client.qb, 32 rows) and long operations
 L1 to L4 (SQ-WGP-07, the perf suite, the rpack bench, CQ-WG30-A04 DH flight) are DEFERRED, not run in r1031. Rows
@@ -424,9 +424,9 @@ Counts: BATCH-FAULT 5, FAIL 10, OPEN 18, PASS 134 (total 167 row results, reruns
 | FAIL | SQ-TER-01 | philipsruins:ancient_crypt refused by terrain adaptation (terrain_matching start piece) |
 | OPEN | SQ-EF-02 | client look deferred |
 | OPEN | SQ-EF-03 | client look deferred |
-| OPEN | SQ-EF-06 | 1 of 3 castles kept; 2 cancelled over-air 708/562 vs limit 320: owner call |
+| OPEN | SQ-EF-06 | 1 of 3 castles kept; 2 canceled over-air 708/562 vs limit 320: owner call |
 | OPEN | SQ-EF-10 | needs a hand-made shore case (deferred) |
-| OPEN | SQ-MB-05 | judged_a1.md: `#minecraft:mineable/pickaxe` and `#minecraft:needs_diamond_tool` both Test passed. |
+| OPEN | SQ-MB-05 (now SQ-MBX-05) | judged_a1.md: `#minecraft:mineable/pickaxe` and `#minecraft:needs_diamond_tool` both Test passed. |
 | OPEN | SQ-MG-18 | judged_b1.md: Kill -> `No entity was found` (no chimpanzees: that half passes). 3 gorillas summoned, time set. |
 | OPEN | SQ-MG-19 | judged_b1.md: 3 sugar gliders summoned; both `execute at qa if entity` checks sent, no output logged (same ano |
 | OPEN | SQ-PF16-02 | client look deferred |
@@ -445,9 +445,17 @@ Counts: BATCH-FAULT 5, FAIL 10, OPEN 18, PASS 134 (total 167 row results, reruns
 | BATCH-FAULT | SQ-R31-KJS | NCH errors log to latest.log, not server.log; needs bootreject [NCH] |
 | BATCH-FAULT | SQ-SB-02 | judged_w2.md: Row window: `[ceplace] done: 3 of 3 placed ... 0 failed` (catapult, Mysticrift oak tower, Blocky |
 | BATCH-FAULT | SQ-UC-02c | control: brain coral 0 too |
-| PASS | CQ-FF-01, SQ-A2-BOOT, SQ-AC-01, SQ-AC-03, SQ-B1-BOOT, SQ-BJ-01, SQ-BJ-01b, SQ-BJ-02, SQ-BJ-02b, SQ-BJ-03, SQ-CM-10, SQ-CM-20, SQ-CM-21, SQ-CM-22, SQ-CM-23, SQ-CM-24, SQ-CM-30, SQ-CM-31, SQ-CP-01, SQ-CS-01, SQ-CS-02, SQ-CS-03, SQ-CS-04, SQ-CS-05, SQ-CS-06, SQ-CS-08, SQ-CS-09, SQ-DD-08, SQ-DM-01, SQ-DM-02, SQ-DM-03, SQ-DM-03b, SQ-EF-01, SQ-EF-04, SQ-EF-08, SQ-EF-09, SQ-EF-11, SQ-EFX-01, SQ-EFX-02, SQ-EFX-03, SQ-EFX-04, SQ-EFX-05, SQ-EFX-06, SQ-EFX-07, SQ-EFX-08, SQ-EFX-08b, SQ-EFX-09, SQ-EFX-10, SQ-EFX-11, SQ-EN-21, SQ-EN-21b, SQ-FF-01, SQ-GF31-01, SQ-GF31-02, SQ-GF31-03, SQ-GF31-04, SQ-IWF-01, SQ-IWF-02, SQ-IWF-02b, SQ-IWF-03, SQ-IWF-04b, SQ-KT-21, SQ-KT-21b, SQ-LB-01, SQ-LB-01b, SQ-LB-02, SQ-MB-01, SQ-MB-02, SQ-MB-03, SQ-MB-04, SQ-MB-06, SQ-MB-07, SQ-MCL-01, SQ-MCL-02, SQ-MCL-03, SQ-MCL-05, SQ-META31-01, SQ-META31-04b, SQ-META31-08, SQ-META31-09, SQ-MG-17, SQ-NM-01, SQ-NM-02, SQ-NM-03, SQ-PF16-01, SQ-PF16-03, SQ-POT-06b, SQ-R31-BOT, SQ-RE-28, SQ-RW-25, SQ-RW-26, SQ-RW-27, SQ-RW-27b, SQ-RW-28, SQ-SB-01, SQ-SB-01b, SQ-SG-01, SQ-SG-02, SQ-SG-03, SQ-SPC-01, SQ-SPC-02, SQ-STL-01, SQ-STL-02, SQ-SVA-01, SQ-SVA-02, SQ-TD-01, SQ-TD-02, SQ-TD-03, SQ-TD-05, SQ-TER-05, SQ-UC-01, SQ-UC-03, SQ-VG-00, SQ-VG-01, SQ-VG-02, SQ-VG-03, SQ-VL-00, SQ-VL-00b, SQ-VL-01, SQ-VL-02, SQ-VS-01, SQ-VS-02, SQ-VS-03, SQ-VS-04, SQ-VS-05, SQ-VS-06, SQ-VS-07, SQ-VS-08, SQ-WC-01, SQ-WC-01b, SQ-WC-02, SQ-WC-03, SQ-WC-05, SQ-WT-01 | |
+| PASS | CQ-FF-01, SQ-A2-BOOT, SQ-AC-01, SQ-AC-03, SQ-B1-BOOT, SQ-BJ-01, SQ-BJ-01b, SQ-BJ-02, SQ-BJ-02b, SQ-BJ-03, SQ-CM-10, SQ-CM-20, SQ-CM-21, SQ-CM-22, SQ-CM-23, SQ-CM-24, SQ-CM-30, SQ-CM-31, SQ-CP-01, SQ-CS-01, SQ-CS-02, SQ-CS-03, SQ-CS-04, SQ-CS-05, SQ-CS-06, SQ-CS-08, SQ-CS-09, SQ-DD-08, SQ-DM-01, SQ-DM-02, SQ-DM-03, SQ-DM-03b, SQ-EF-01, SQ-EF-04, SQ-EF-08, SQ-EF-09, SQ-EF-11, SQ-EFX-01, SQ-EFX-02, SQ-EFX-03, SQ-EFX-04, SQ-EFX-05, SQ-EFX-06, SQ-EFX-07, SQ-EFX-08, SQ-EFX-08b, SQ-EFX-09, SQ-EFX-10, SQ-EFX-11, SQ-EN-21, SQ-EN-21b, SQ-FF-01, SQ-GF31-01, SQ-GF31-02, SQ-GF31-03, SQ-GF31-04, SQ-IWF-01, SQ-IWF-02, SQ-IWF-02b, SQ-IWF-03, SQ-IWF-04b, SQ-KT-21, SQ-KT-21b, SQ-LB-01, SQ-LB-01b, SQ-LB-02, SQ-MB-01, SQ-MB-02, SQ-MB-03, SQ-MB-04, SQ-MB-06 (now SQ-MBX-06), SQ-MB-07 (now SQ-MBX-07), SQ-MCL-01, SQ-MCL-02, SQ-MCL-03, SQ-MCL-05, SQ-META31-01, SQ-META31-04b, SQ-META31-08, SQ-META31-09, SQ-MG-17, SQ-NM-01, SQ-NM-02, SQ-NM-03, SQ-PF16-01, SQ-PF16-03, SQ-POT-06b, SQ-R31-BOT, SQ-RE-28, SQ-RW-25, SQ-RW-26, SQ-RW-27, SQ-RW-27b, SQ-RW-28, SQ-SB-01, SQ-SB-01b, SQ-SG-01, SQ-SG-02, SQ-SG-03, SQ-SPC-01, SQ-SPC-02, SQ-STL-01, SQ-STL-02, SQ-SVA-01, SQ-SVA-02, SQ-TD-01, SQ-TD-02, SQ-TD-03, SQ-TD-05, SQ-TER-05, SQ-UC-01, SQ-UC-03, SQ-VG-00, SQ-VG-01, SQ-VG-02, SQ-VG-03, SQ-VL-00, SQ-VL-00b, SQ-VL-01, SQ-VL-02, SQ-VS-01, SQ-VS-02, SQ-VS-03, SQ-VS-04, SQ-VS-05, SQ-VS-06, SQ-VS-07, SQ-VS-08, SQ-WC-01, SQ-WC-01b, SQ-WC-02, SQ-WC-03, SQ-WC-05, SQ-WT-01 | |
 
 **12:10. Wrap-up done.** Perf report written (no prune). Results moved into the feature writeups, README status
 words (BROKEN where a FAIL applies) and TODO.md (8 new Bug rows). Open point for the owner: SQ-RW-23 recorded as
 Botania + driftwood wrongly smokable; whether crimson / warped should smoke is the owner's call (RW-23 expects crimson).
 All scratch servers stopped; scratch worlds stay in the session scratchpad until it is cleared.
+
+## Queue banner lines
+
+Moved from the top of [scratch_queue.md](scratch_queue.md) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
+
+- the 2026-10-31 bulk run r1031 ([scratch_run_2026-10-31.md](scratch_run_2026-10-31.md) sections 7-8; client block, L1-L4, W2 rest and W3 deferred)
+- Gap-fill rows (seed pouch, smoked wood) added 2026-10-30 at the bottom. Refreshed 2026-10-27 against the unreleased changelog: new section "Texture fixes, 2026-10-27" at the bottom (crop, platter and fridge missing textures), moreMooblooms 1.1.0 rebuilt 2026-10-27 00:14 (needed for CQ-JT-09). Earlier refresh 2026-10-25: new entries SQ-MDP-05 to -13, SQ-RM, SQ-SK, CQ-NEW-04 to -06; SQ-FN and the Round 0 / jar-state notes corrected. Every change a player can notice in `unreleased.md` now has a row.
+- **Run the "Priority run" section below first.** Then the **next bulk run (built 2026-10-31, not run):** [scratch_run_2026-10-31.md](scratch_run_2026-10-31.md): every row queued since the 2026-10-28 night run, 202 rows in `tools/scratch_query/batches/r1031/` (server with fake players, then worldgen, then the client, then the longest operations).

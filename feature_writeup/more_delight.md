@@ -13,6 +13,16 @@ Owner's decisions: knives retuned, every toast eats fast (a family rule), Carrot
 `forge:sliced_potato`, the pack's own meat / fruit / vegetable tags are singular, and a Cheese Toast is added. Built in
 section 5; tests in section 4.
 
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=a3a4a817a6ed -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `largecontent/mod-additions #25` | Testing | S+ C P T | More Delight 26.05.20 changes on the installed 25.07.28 |
+<!-- generated:status_index end open_work -->
+
 ## 1. How it was read
 
 - `python3 tools/jar_diff.py` (214 files each side; 7 added, 7 removed, 104 changed; en_us lang **+0 / -1 / ~0**, the
@@ -64,7 +74,7 @@ All other hunger, saturation and effects are unchanged.
 
 | Change | Proposed |
 |---|---|
-| Pot meals name the bowl container | skip: same behaviour on FD 1.2.4 (remainder fallback) |
+| Pot meals name the bowl container | skip: same behavior on FD 1.2.4 (remainder fallback) |
 | Create cutting: Potato -> 2 Diced Potatoes, Bread -> 4 Bread Slices. The installed jar has both in `data/create/cutting/` (never loaded) with the potato recipe on the crop block | skip: Slice and Dice already turns the cutting-board Bread -> slices recipe into a slicer recipe, and diced potatoes are merged into Rustic's slices |
 | Tag `forge:sliced_potatoes` renamed `forge:sliced_potato` | **Decided: follow it** (section 5.3). Correction 2026-11-01: the installed 25.07.28 cooking recipes (mashed potatoes, potato salad, the four diced potatoes with ...) read the plural `forge:sliced_potatoes`; with the diced potatoes merged it was empty, so CD fills it with Rustic's slices too (`dishes/ingredients #26`) |
 | Brewin' cheese recipes for Hamburger with Cheese and Toast with Cheese | skip as is (items need Casualness Delight). **Decided:** the Cheese Toast is added (section 5.1), no Casualness Delight items. The cheeseburger exists twice already (Delightful, Vintage) |
@@ -127,3 +137,11 @@ recipes stay on that tag. Since 2026-11-01 the Sliced Sweet Potato (veggies_deli
 ### 5.4 Not touched
 
 Nothing else from the 26.05.20 diff.
+
+## History
+
+Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
+
+- 2026-10-25: Moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged: bone broth routes (TODO dishes/ingredients #4) and pastas (no broth: the pot's bowl), same rule (kubejs/data/creativedelight/kubejs/moredelight/recipes.js)
+- 2026-10-27: Moved from the pack's server_scripts/other/item_merges.js 2026-10-27, rows unchanged (kubejs/data/creativedelight/kubejs/moredelight/item_merges.js)
+- 2026-11-01: Mashed Potatoes take salt (The Salt's Salting craft), as Veggies Delight's Mashed Sweet Potatoes do (merges/dishes #2, owner 2026-11-01; veggiesdelight/tags.js) (kubejs/data/creativedelight/kubejs/moredelight/tags.js)

@@ -1,11 +1,11 @@
 // requires: creativedelight
 // requires: farmersrespite
-// Drink rules: juice, tea, latte and coffee (feature_writeup/creative_delight_drinks.md, owner 2026-11-01 and
-// 2026-11-02; TODO food/drinks #15, folding #8, #10, merges/drinks #1, flowers #5). Non-member file: recipe ids are
-// creativedelight:<type>/<suffix> (global.CD.recipes). Items and fluids: CD kubejs_startup/creativedelight/drinks.js.
-// The Kettle is Creative Delight's patched one (farmersrespite/kettle.js header): two ingredients, one 250 mB unit of
-// its base fluid, one result. Pot recipes that have a mixer route of their own are re-id'd _manual_only so Slice & Dice
-// does not copy them into a second (bottle) mixer recipe.
+// Drink rules: juice, tea, latte and coffee (feature_writeup/creative_delight_drinks.md, owner; TODO food/drinks #15,
+// folding #8, #10, merges/drinks #1, flowers #5). Non-member file: recipe ids are creativedelight:<type>/<suffix>
+// (global.CD.recipes). Items and fluids: CD kubejs_startup/creativedelight/drinks.js. The Kettle is Creative Delight's
+// patched one (farmersrespite/kettle.js header): two ingredients, one 250 mB unit of its base fluid, one result. Pot
+// recipes that have a mixer route of their own are re-id'd _manual_only so Slice & Dice does not copy them into a
+// second (bottle) mixer recipe.
 //
 // 1  Juices: pot 4 fruit + 1 sugar-like (glass bottle) -> 1; Kettle 2 fruit on water. Exceptions: dandelion, nautilus,
 //    pickerelweed, sea grape. New juices also mix heated at the Kettle's cost.
@@ -13,14 +13,15 @@
 //    tea, chorus fruit milk tea, chorus fruit bubble tea, Builder's Tea). Heated mixing: the tea's cost + one more tea
 //    leaf + one sugar-like (2.2), or + one more of its own ingredient where 2.3 says so.
 // 3  Lattes: cloud latte, matcha latte, ice berry matcha.
-// 4  Coffee: roasted beans only; Kettle flavours straight from the plain coffee tank; heated mixing for every coffee.
+// 4  Coffee: roasted beans only; Kettle flavors straight from the plain coffee tank; heated mixing for every coffee.
+// 5  Lemonade (food/drinks #1): plain, blue and pink; mixer and Kettle.
 // Tags the rules read: creativedelight/drink_tags.js.
 ServerEvents.recipes(e => {
 	if (!global.CD) return
 
 	var i = global.item
 	var f = global.fluid
-	var R = global.NCH
+	var R = global.NCH.forPack('creativedelight')
 	var on = m => global.CD.on(m)
 	var leaf = i.t_respite_tea_leaves     // any tea leaf: green, yellow, black
 	var sweet = i.any_sweetener_drink     // sugar-like
@@ -29,6 +30,7 @@ ServerEvents.recipes(e => {
 	var pot = (input, output, id, container) => R.fdCooking(input, output, e, id, 0.35, 200, container || bottle)
 	var mixHot = (output, input, id) => R.createMixing(output, input, e, id, 'heated')
 	var mb = (fluid) => global.CD.fluidOf(fluid, 250)   // an absent fluid skips the NCH call (G5)
+	var milk = () => R.createFluidTag(f.t_milk, 250)    // any milk: cow, goat, nut (plan_wood_bucket_batch_1121.md R11)
 	var x = (ing, n) => { var a = []; for (var k = 0; k < n; k++) a.push(ing); return a }
 
 	global.CD.recipes(() => {
@@ -170,7 +172,7 @@ ServerEvents.recipes(e => {
 			var chorusPick = [i.chorus_fruit, i.chorus_fruit_grain, i.dried_chorus_flower]
 			R.remove({ id: 'ends_delight:food/chorus_fruit_milk_tea' }, e)
 			pot([i.milk, chorusPick, i.dried_chorus_flower], i.chorus_fruit_milk_tea, 'chorus_fruit_milk_tea_manual_only')
-			mixHot(mb(f.chorus_fruit_milk_tea), [mb(f.milk), chorusPick, leaf, sweet], 'chorus_fruit_milk_tea')
+			mixHot(mb(f.chorus_fruit_milk_tea), [milk(), chorusPick, leaf, sweet], 'chorus_fruit_milk_tea')
 			// Chorus Fruit Bubble Tea (was Bubble Tea): the milk tea + 2 ender pearl grain in the heated mixer; the pot
 			// recipe (milk tea craft with ender pearl grain) and the Kettle (milk tea tank + grain) stay
 			mixHot(mb(f.chorus_fruit_bubble_tea), [mb(f.chorus_fruit_milk_tea), i.ender_pearl_grain, i.ender_pearl_grain], 'chorus_fruit_bubble_tea')
@@ -194,14 +196,14 @@ ServerEvents.recipes(e => {
 			// Matcha latte: honey is any sugar-like; pot milk + 2 matcha + sugar-like (Kettle: farmersrespite/kettle.js)
 			pot([i.milk, i.matcha, i.matcha, sweet], i.matcha_latte, 'matcha_latte')
 			// Ice Berry Matcha (was Berry Matcha Latte): the matcha latte + 2 ice + 2 berries, shapeless or in the
-			// unheated mixer (delightful/recipes.js no longer adds its grid recipe)
+			// unheated mixer (delightful/recipes.js adds no grid recipe)
 			R.shapeless(i.berry_matcha_latte, [i.matcha_latte, i.t_ice_cubes, i.t_ice_cubes, i.t_fruits_berries, i.t_fruits_berries], e, 'berry_matcha_latte')
 			R.createMixing(mb(f.berry_matcha_latte), [mb(f.matcha_latte), i.t_ice_cubes, i.t_ice_cubes, i.t_fruits_berries, i.t_fruits_berries], e, 'berry_matcha_latte', 'n/a')
 		}
 
 		//######################### 4. Coffee #########################
 		if (on('rusticdelight')) {
-			// Pot: Rustic's own recipes, already the rule's counts (3 beans, 6 for dark; + milk; + flavour), on roasted
+			// Pot: Rustic's own recipes, already the rule's counts (3 beans, 6 for dark; + milk; + flavor), on roasted
 			// beans only; chocolate takes cocoa or a chocolate bar, pumpkin a pumpkin or a slice
 			var COFFEE_POTS = ['rusticdelight:coffee', 'rusticdelight:dark_coffee', 'rusticdelight:milk_coffee',
 				'rusticdelight:honey_coffee', 'rusticdelight:chocolate_coffee', 'rusticdelight:syrup_coffee',
@@ -222,16 +224,37 @@ ServerEvents.recipes(e => {
 			]
 			var beans = i.roasted_coffee_beans
 			// Heated mixing (4.2): coffee and dark coffee are the Kettle cost + 3 roasted beans; milk coffee is coffee +
-			// milk; a flavour branches off milk coffee or straight off coffee (+ milk), never off another flavour
+			// milk; a flavor branches off milk coffee or straight off coffee (+ milk), never off another flavor
 			mixHot(mb(f.coffee), x(beans, 5).concat([mb(f.water)]), 'coffee')
 			mixHot(mb(f.dark_coffee), x(beans, 5).concat([mb(f.coffee)]), 'dark_coffee')
-			mixHot(mb(f.milk_coffee), [mb(f.coffee), mb(f.milk)], 'milk_coffee')
+			mixHot(mb(f.milk_coffee), [mb(f.coffee), milk()], 'milk_coffee')
 			FLAVOURS.forEach(c => {
 				kettle([i.milk, c[3]], c[1], c[0] + '_coffee_from_coffee', f.coffee)
 				mixHot(mb(c[2]), [mb(f.milk_coffee), c[3]], c[0] + '_coffee')
-				mixHot(mb(c[2]), [mb(f.coffee), mb(f.milk), c[3]], c[0] + '_coffee_from_coffee')
+				mixHot(mb(c[2]), [mb(f.coffee), milk(), c[3]], c[0] + '_coffee_from_coffee')
 			})
 			// G5 end
 		}
+
+		//######################### 5. Lemonade (food/drinks #1) #########################
+		// Plain: 250 mB lemon juice + 250 mB water + a sugar-like in the mixer -> 500 mB (2 bottles); the Kettle brews one
+		// bottle from a lemon and a sugar-like on water (2 lemons on water stay lemon juice). Blue and pink: one blueberry
+		// or strawberry per bottle on lemonade, in the mixer or the Kettle (lemonade in the tank). Unheated: a cold drink.
+		// Every variant has its bottle pair (Spout, Item Drain, Kettle pour and fill).
+		// G5 begin: NCH calls through kettle and R; mb skips an absent fluid
+		if (on('fruitsdelight')) {
+			R.createMixing(Fluid.of(f.lemonade, 500), [mb(f.lemon_juice), mb(f.water), sweet], e, 'lemonade')
+			kettle([i.t_drink_fruits_lemon, sweet], i.lemonade, 'lemonade', f.water)
+			R.createBottle(i.lemonade, f.lemonade, e, 'lemonade')
+			;[
+				['blue_lemonade', i.blue_lemonade, f.blue_lemonade, i.t_fruits_blueberry],
+				['pink_lemonade', i.pink_lemonade, f.pink_lemonade, i.t_fruits_strawberry],
+			].forEach(v => {
+				R.createMixing(Fluid.of(v[2], 500), [Fluid.of(f.lemonade, 500), v[3], v[3]], e, v[0])
+				kettle([v[3]], v[1], v[0], f.lemonade)
+				R.createBottle(v[1], v[2], e, v[0])
+			})
+		}
+		// G5 end
 	})
 })

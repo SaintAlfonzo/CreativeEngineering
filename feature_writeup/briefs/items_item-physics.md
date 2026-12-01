@@ -16,7 +16,7 @@ SRG names. "Verified" means read from one of them.
 
 | Row | Change | Status | Size |
 |---|---|---|---|
-| #2 | Classify modded items (families) | Planned | medium: rerun the audit on the 10-30 dump, settle 9.6, then a generator mode writes `physics/family/*` tags; KubeJS maps families to behaviour |
+| #2 | Classify modded items (families) | Planned | medium: rerun the audit on the 2026-10-30 dump, settle 9.6, then a generator mode writes `physics/family/*` tags; KubeJS maps families to behavior |
 | #6 | Light items skim on water; lavaproof items float on lava | Planned | small-medium: one `Buoyancy` query, extend the existing `updatePre` TAIL inject, a new tag, a config section |
 | #5 | Golden egg gets gravity | Planned | tiny once reproduced: one tag line; folds into #2 (egg -> `organic` family) |
 | #7 | Player speed in lava; Lava Vision speed | Planned | investigation, then a small `LivingEntity#travel` mixin |
@@ -27,7 +27,7 @@ Build order:
 
 1. **#2 first**: it decides which items skim (foliage, fibre, light_powder) and which float on lava (refractory), so #6
    reads its tags. #5 rides along (one manual override or the `organic` family).
-2. **#6** in one patcherMod build; **#7** can share that build if its investigation is done by then.
+2. **#6** in one Creative Common build; **#7** can share that build if its investigation is done by then.
 
 Related rows: `farming/composting` ([farming_composting.md](farming_composting.md): `#creativeengineering:composters` in
 the floats list), `baking/baked-goods` ([baking_baked-goods.md](baking_baked-goods.md): sugar may move to floats),
@@ -40,7 +40,7 @@ Status **Planned** / Work KubeJS / tools / TODO `items/item-physics #2` (item_ph
 
 ### Goal
 Every item gets exactly one of the 21 material families of [item_physics.md](../item_physics.md) 9.2, and the family
-fixes its water and fire behaviour through the existing four physics tags. Nothing falls to the default by accident:
+fixes its water and fire behavior through the existing four physics tags. Nothing falls to the default by accident:
 89% of items (17,650 of 19,743 in the tag-only run) are in no physics tag today and sink and burn.
 
 ### Now
@@ -63,7 +63,7 @@ fixes its water and fire behaviour through the existing four physics tags. Nothi
 ### Build
 1. **Rerun the audit** on the existing dump (`/cdevgen run item_physics_audit`, or `python3 tools/item_physics_audit.py`)
    and check the IP-21 / SQ-IP-16 pass line: header "dump yes", unclassified below 650, `minecraft:netherite_scrap`
-   under `fire_resistant_item`. If the dump is stale against `mods/` (new jars since 10-30), `/dumpphysics` again first.
+   under `fire_resistant_item`. If the dump is stale against `mods/` (new jars since 2026-10-30), `/dumpphysics` again first.
 2. **Settle 9.6 with the user** (nether wood fireproof, ice floats, machines fireproof, skim, stone scope) and add the
    user's own adjustments from lines 91-92 as manual overrides (totem, crossbow, armor stand, shield sink; trident
    fireproof). Record each in item_physics.md 9.6.
@@ -71,7 +71,7 @@ fixes its water and fire behaviour through the existing four physics tags. Nothi
    `apply`): one JSON item tag per family, `creativecompat:physics/family/<family>`, under
    `kubejs/data/creativeengineering/tags/items/physics/family/`; reads the manual-override list so every item is in
    exactly one family tag. Write ids, not nested tags, so a reload never depends on tag order.
-4. **Map families to behaviour** in `item_physics_tags.js` through `global.tags` only:
+4. **Map families to behavior** in `item_physics_tags.js` through `global.tags` only:
    `t.add(e, PHYSICS_TAG.floats, ['#creativecompat:physics/family/wood', ...])`, sinks / fireproof / lavaproof the
    same way (table 9.2); skim families go to the new `physics/skims` tag of #6 (and to floats until #6 ships). Replace
    `physicsFromTag` (F6) and shrink the hand lists to the override list.
@@ -84,9 +84,8 @@ fixes its water and fire behaviour through the existing four physics tags. Nothi
   2760, `i.totem_of_undying` 2821, `i.trident` 2824.
 
 ### Decisions
-- The five in 9.6: recommendations stand (yes, yes, fireproof, skim for foliage / fibre / light powder, keep stone).
-- **Ids or nested tags in the family files:** recommend ids (generated, so size is not a cost; no ordering risk).
-- **Ship families before #6?** Recommend yes: skim families simply float until #6 lands.
+- Ruled 2026-11-24: [item_physics.md](../item_physics.md) 9.6 (R1 to R20, defaults D1 to D4, confirmed 2026-11-24). It replaces the earlier
+  recommendations and any step above that differs.
 
 ### Gotchas
 - Rhino: no spread in array literals; build lists with `.concat()` (the file notes it).
@@ -96,7 +95,7 @@ fixes its water and fire behaviour through the existing four physics tags. Nothi
   losing tag's source, not only add it to the winner.
 
 ### Tests
-- IP-21 (exists; SQ-IP-16): dump + audit pass line.
+- [ ] **IP-21:** (exists; SQ-IP-16) dump + audit pass line.
 - **IP-new1 Families applied:** after the generator, drop one item per family (oak log, iron ingot, AE2 drive, brick,
   sand, amethyst, glass, potion, redstone, ice, crimson planks, carrot, bread, bone, oak leaves, wool, flour) into water,
   a campfire and lava; each matches table 9.2.
@@ -105,7 +104,7 @@ fixes its water and fire behaviour through the existing four physics tags. Nothi
 ---
 
 ## item-physics #6: Light items skim on water; lavaproof items float on lava
-Status **Planned** / Work patcherMod / TODO `items/item-physics #6` (item_physics.md 10)
+Status **Planned** / Work Creative Common / TODO `items/item-physics #6` (item_physics.md 10)
 
 ### Goal
 Light items (foliage, fibre, light powder) land on water and stay on the surface (dip about 0.1 block, no bob); the
@@ -138,7 +137,7 @@ other floaters settle without bobbing forever; items that survive lava float on 
    to `configs_edited/root_config/creativeengineering-common.toml`.
 4. KubeJS: fill `physics/skims` from the foliage / fibre / light_powder families (#2) or, if #2 is not in yet, from the
    leaves / flowers / wool / paper / feathers lines of the floats list, through `global.tags`.
-5. Writeup: item_physics.md 10 (built), 2.1 (third water behaviour), 5 (file map).
+5. Writeup: item_physics.md 10 (built), 2.1 (third water behavior), 5 (file map).
 
 ### Ids and data
 - New tag `creativecompat:physics/skims` (item). Existing `physics/lavaproof`.
@@ -146,10 +145,8 @@ other floaters settle without bobbing forever; items that survive lava float on 
   `CommonPhysic.getFluid(ItemEntity, boolean)`.
 
 ### Decisions
-- **Damped float for the other floaters:** recommend on (it ends the endless bob; heavier floaters still dip and rise).
-- **Lava float for every lavaproof item:** recommend yes (lava is dense; the refractory family is the lavaproof set).
-- **Skim on currents:** keep ItemPhysic's 0.3 inflate in `updateFluidHeightAndDoFluidPushing`, so currents still push
-  skimmers (10.3). Recommend keep.
+- Ruled 2026-11-24 ([item_physics.md](../item_physics.md) 9.6): build it (R4); damping of ordinary floaters is a config
+  switch, default on (R16); on lava, lavaproof items skim except heavy mineral blocks, which sink (R17).
 
 ### Gotchas
 - The inject runs on both sides (item ticks are simulated on the client and tags are synced): keep it deterministic,
@@ -169,7 +166,7 @@ other floaters settle without bobbing forever; items that survive lava float on 
 ---
 
 ## item-physics #7: Player speed in lava; Lava Vision gives water-like lava speed
-Status **Planned** / Work patcherMod / TODO `items/item-physics #7` (item_physics.md 10.4)
+Status **Planned** / Work Creative Common / TODO `items/item-physics #7` (item_physics.md 10.4)
 
 ### Goal
 Investigate, then possibly: players move slower in lava than today, and Lava Vision (`alexsmobs:lava_vision`) lets them
@@ -185,7 +182,7 @@ move through lava about as fast as through water.
   0.5 (0.5 / 0.8 / 0.5 when shallow); in water by 0.8 (0.9 sprinting) plus Depth Strider and Forge's `SWIM_SPEED`
   attribute on the water branch. Whether Forge 1.19.2 also applies `SWIM_SPEED` in lava, or routes lava through
   `FluidType#move`, is unverified.
-- Nothing in patcherMod touches player fluid movement (grep `SWIM_SPEED`, `isInLava` in mixins: none).
+- Nothing in Creative Common touches player fluid movement (grep `SWIM_SPEED`, `isInLava` in mixins: none).
 
 ### Build
 1. **Read** the Forge-patched `LivingEntity#travel` (SRG `m_7023_`) in the 1.19.2 Forge jar: the lava branch, whether
@@ -193,7 +190,7 @@ move through lava about as fast as through water.
 2. **Lava Vision speed:** a common mixin on `LivingEntity#travel`, `@ModifyArg` on the lava branch's `moveRelative`
    speed and `@ModifyConstant` on its 0.5 drag: when the entity has `alexsmobs:lava_vision` (resolved once from
    `ForgeRegistries.MOB_EFFECTS`, null when AM is absent), use the water values (0.02 * swim speed, drag 0.8).
-   If Forge's `FluidType` path applies, hook `ForgeMod.LAVA_TYPE` behaviour there instead.
+   If Forge's `FluidType` path applies, hook `ForgeMod.LAVA_TYPE` behavior there instead.
 3. **Slower lava without it (optional, per decision):** scale the lava drag by a config factor `[lava_movement]
    playerDrag` (default 0.5 = vanilla), players only.
 4. Config switch `[lava_movement] lavaVisionSwimming = true`; writeup section 10.4 -> built.
@@ -219,12 +216,12 @@ move through lava about as fast as through water.
 ### Tests
 - **IP-new7 Lava Vision swim:** in a lava pool with Fire Resistance, time 10 blocks of swimming without and with Lava
   Vision: with it, about the water time.
-- **IP-new8 Netherite set:** full netherite armour in lava: same speed as IP-new7 with the effect.
+- **IP-new8 Netherite set:** full netherite armor in lava: same speed as IP-new7 with the effect.
 
 ---
 
 ## item-physics #5: Golden egg gets gravity
-Status **Planned** / Work patcherMod / tags / TODO `items/item-physics #5`
+Status **Planned** / Work Creative Common / tags / TODO `items/item-physics #5`
 
 ### Goal
 The goose's golden egg item (`vintagedelight:golden_egg`, `i.golden_egg`) behaves as an ordinary dropped item: it falls

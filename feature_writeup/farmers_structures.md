@@ -15,6 +15,17 @@ copying ARR files into the pack (see open question 1).
 by a cod pond, the cook house pool grown from 33 to 78 templates. No item, no lang, no code. Almost every new template is
 a 1.21 save, so its chest, item frame and cooking pot contents load empty on 1.19.2 unless converted.
 
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=7e5971e7cf6c -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `largecontent/mod-additions #27` | Testing | S+ C P | Farmer's Structures 1.0.6 donor |
+| `largecontent/mod-additions #30` | Testing | S | Farmer's Structures cook house pool names |
+<!-- generated:status_index end open_work -->
+
 ## 1. How it was read
 
 - `python3 tools/jar_diff.py` (152 files added, 57 removed, 20 changed; no lang). 50 of the removed files are the
@@ -52,7 +63,7 @@ they never spawn. **Skip.** Same reason the pack already empties `aethers_with_a
 
 | Change | Proposed |
 |---|---|
-| Pools grow: start 4 -> 7, additions 5 / 4 / 5 / 5 -> 7 / 10 / 9 / 14, ends 10 -> 31 templates (45 new). 3 old templates changed slightly (`cook_additions_2_1`, `4_4`, `cook_end_1_2`), 33 unchanged | owner's call; the most visible gain (more varied farmer houses), but the largest conversion job |
+| Pools grow (the donor's `minecraft:cook_*_pool` jigsaw pool names are rewritten to `farmers_structures:` by `FarmersTranslator`, all 9; `angler_additions_3_pool` is not in the donor and stays; built 2026-11-28, B9): start 4 -> 7, additions 5 / 4 / 5 / 5 -> 7 / 10 / 9 / 14, ends 10 -> 31 templates (45 new). 3 old templates changed slightly (`cook_additions_2_1`, `4_4`, `cook_end_1_2`), 33 unchanged | owner's call; the most visible gain (more varied farmer houses), but the largest conversion job |
 | `random_crates` processor: moss -> dirt 30%; obsidian placeholders become cobblestone or iron / gold / copper / lapis / diamond ore (a small mine in a new template) | carry over with the new templates (they rely on it) |
 | Cherry Grove houses use a new `moss_random_crates` processor | skip: the pack has no Cherry Grove, so `cooks_moss` never spawns here (it still holds weight 100 in `remote`, see 2.6) |
 
@@ -121,7 +132,7 @@ and override the jar's pools by id.
 
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): PASS SQ-FSD-07, -08; FAIL SQ-FSD-02: without `farmers_upstream` the world does not load: 6 unbound `farmers_structures:` structures.
 
-Section "Farmer's Structures donor" of [testing/scratch_queue.md](testing/scratch_queue.md) (SQ-FSD-01 to 08). 2026-10-26 scratch run: SQ-FSD-01, -03, -04 (placement) and -06 PASSED (donor 177 files, all 7 kinds place, carp not locatable, squids at 552 blocks). SQ-FSD-05 and -08 found that 4 cook house expansion connectors and the back-connectors name `minecraft:cook_*_pool` (no namespace): `Empty or non-existent pool`, those 4 never expand (same upstream on 1.21); TODO `largecontent/mod-additions #30` (owner decision). r1102b 2026-11-02 (`perf/runs/r1102b/s3/judged.md`, deep scan): SQ-FSD-07 (sets in the dump) and -08 (hanging canvas sign) PASS. **SQ-FSD-02 FAIL:** with the donor jar renamed the one warning is logged, but the world does not load (`Unbound values in registry worldgen/structure: [farmers_structures:aquacultures_cod, cacaos, fishs_stew, ratatouilles, shepherd_farms, squids]`): something outside the donor pack still names the six 1.0.6-only structures (candidates: `structure_tags.json`, `structure_groups.json`, `structure_config.json` and the patcherMod readers), so the "runs on 1.0.0 data" fallback does not hold. The test world was made with the donor: confirm on a fresh world before fixing. Still open: that, and the client checks (chest / frame / pot contents, cook variety): CQ-FSD-01 (deep scan 2026-11-02).
+Section "Farmer's Structures donor" of [testing/scratch_queue.md](testing/scratch_queue.md) (SQ-FSD-01 to 08). 2026-10-26 scratch run: SQ-FSD-01, -03, -04 (placement) and -06 PASSED (donor 177 files, all 7 kinds place, carp not locatable, squids at 552 blocks). SQ-FSD-05 and -08 found that 4 cook house expansion connectors and the back-connectors name `minecraft:cook_*_pool` (no namespace): `Empty or non-existent pool`, those 4 never expand (same upstream on 1.21); TODO `largecontent/mod-additions #30` (owner decision). r1102b 2026-11-02 (`perf/runs/r1102b/s3/judged.md`, deep scan): SQ-FSD-07 (sets in the dump) and -08 (hanging canvas sign) PASS. **SQ-FSD-02 FAIL:** with the donor jar renamed the one warning is logged, but the world does not load (`Unbound values in registry worldgen/structure: [farmers_structures:aquacultures_cod, cacaos, fishs_stew, ratatouilles, shepherd_farms, squids]`): something outside the donor pack still names the six 1.0.6-only structures (candidates: `structure_tags.json`, `structure_groups.json`, `structure_config.json` and the Creative Common readers), so the "runs on 1.0.0 data" fallback does not hold. The test world was made with the donor: confirm on a fresh world before fixing. Still open: that, and the client checks (chest / frame / pot contents, cook variety): CQ-FSD-01 (deep scan 2026-11-02).
 Needs `farmers_upstream/` in the game folder (and on the server) and the Creative Delight jar for the sign; both jars shipped in 1.1.03.
 
 ## 5. How it is built

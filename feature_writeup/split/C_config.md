@@ -4,7 +4,7 @@ Audit of `CEConfig.java` (`PM/CEConfig.java`, 3639 lines) for [creative_split.md
 Read-only, 2026-11-01. Targets use the vocabulary of [README.md](README.md).
 
 Method: sections are the 50 top-level tables of `config/creativeengineering-common.toml` (one `public static final class`
-each; `[worldgen]` is 17 classes, `[crop_drops]` 2). Readers: `grep CEConfig.<FIELD>` over patcherMod Java, Creative
+each; `[worldgen]` is 17 classes, `[crop_drops]` 2). Readers: `grep CEConfig.<FIELD>` over Creative Common Java, Creative
 Delight, Creative Brewing, `kubejs/`, the jar `kubejs_startup/` folders and `tools/`; indirect readers through
 `WorldgenConfig`, `ShieldConfig`, `SurfaceSpeeds`, `MobCapLevels`, `EffectRules`, `TimeSettings`, `ModDisplayNames`
 were followed one hop. Key counts are keys in the toml (394 define calls in the class). Edited values: a script
@@ -22,7 +22,7 @@ Facts that frame every row:
   identical (2654 lines). The working tree has an uncommitted edit to both that only adds the new `reachPotionMb`
   keys at their defaults (`[crafting]`).
 - CD and CB already depend on the class: `creativeDelight/build.gradle:23`, `creativeBrewing/build.gradle:17`
-  ("patcherMod is a hard dependency"). `CDConfig.java:72,79` and `BAConfig.java:7` point players at
+  ("Creative Common is a hard dependency"). `CDConfig.java:72,79` and `BAConfig.java:7` point players at
   `creativeengineering-common.toml [cooking]`, `[crop_growth]` and the already-moved `[kitchen]`.
 
 ## 1. Section table
@@ -51,7 +51,7 @@ Facts that frame every row:
 | `leaf_piles` (LeafPiles) | 903-927 | 1 | Compat | mixin/LeafPileSlowMixin; surface/StuckInBlock (Run Speed line) | Compat; Engineering | SPLIT (one key read from two jars; see 2) |
 | `dandelion_maturing` (DandelionMaturing) | 928-949 | 2 | CD? | crops/DandelionMaturing | CD (`crops/` routes to CD; dandelions are a wild flower, Worldgen is the alternative) | |
 | `moss` (Moss) | 950-975 | 2 | Worldgen? | block/MossTint | Worldgen? (biome-tinted vanilla block, client only; Common is the alternative) | |
-| `vine_shearing` (VineShearing) | 976-1004 | 3 | Worldgen? | block/VineShearing, block/VineShearingClient | Worldgen? (plant behaviour; the sheared state's WTHIT line is `[wthit] sheared`) | |
+| `vine_shearing` (VineShearing) | 976-1004 | 3 | Worldgen? | block/VineShearing, block/VineShearingClient | Worldgen? (plant behavior; the sheared state's WTHIT line is `[wthit] sheared`) | |
 | `campfire` (Campfire) | 1005-1049 | 7 | CD | campfire/CampfireComfort, campfire/CampfireRain, compat/WthitCampfire, compat/jei/world/CampfireRows | CD (the WTHIT and JEI rows show only campfire data) | |
 | `raids` (Raids) | 1050-1066 | 2 | Worldgen | mixin/RaidGlowingMixin | Worldgen | |
 | `monster_box` (MonsterBox) | 1067-1098 | 6 | Worldgen? | mobs/MonsterBoxVault | Worldgen (`mobs/`); Compat if the owner treats it as a Quark tweak | |
@@ -168,7 +168,7 @@ and follow their feature.
 |---|---|---|
 | `shields` | `reduction.physical` in copper 20 [default 40], gold 30 [50], iron 40 [60], diamond 50 [70], netherite 60 [80], echo 70 [90], felsic 80 [95]; dragon 100 = default | defaults are `ShieldTier` enum columns. `durability`, `repairItem`, copper `elemental_breakdown` match; `unblockableEffectTicks` matches `UNBLOCKABLE_EFFECT_TICKS_DEFAULT`. The remaining per-tier keys (`durabilityCost`, effects, `knockbackThreshold`, `blocks*Ticks`, magic/elemental reduction) come from tier maps and were not checked one by one |
 | `damage_tags` | `logSeenSources = true` [false] | debug logging left on in the play config |
-| `mod_names` | `overrides` list: 113 entries vs 117 defaults; the file lacks the "(Alfonzo)" suffixes of `baby_mobs`, `brewinandchewin`, `creative_labels`, `creativeengineering`, `exposure` and adds `exposure_catalog`, `exposure_expanded` | the toml list is older than the Java default; decide which wins before the move |
+| `mod_names` | `overrides` list: 113 entries vs 117 defaults; the file lacks the "(Alfonzo)" suffixes of `babymobs`, `brewinandchewin`, `creative_labels`, `creativeengineering`, `exposure` and adds `exposure_catalog`, `exposure_expanded` | the toml list is older than the Java default; decide which wins before the move |
 
 Every other section matches its defaults: 46 sections checked fully by script; `crafting` (felsic defaults equal the
 toml values 250/500 mB, loops 1, blows 3/5/8), `surface.speed` (26 tiers equal `SurfaceTier`), `crop_drops.soil_yield.crops`

@@ -8,7 +8,7 @@ ServerEvents.recipes(e => {
 
 	var i = global.item
 	var f = global.fluid
-	var R = global.NCH
+	var R = global.NCH.forPack('creativedelight')
 
 	global.CD.recipes(() => {
 		var F = global.CD.food(e)
@@ -107,7 +107,6 @@ ServerEvents.recipes(e => {
 				R.fdCutting(i.driftwood_furnace_boat, i.any_hoe, [i.driftwood_boat, i.furnace], e, 'salvaging/driftwood_furnace_boat')
 		}
 
-		// The rows below moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged.
 
 		//######################### Soups and bases #########################
 		//Bone broth
@@ -115,9 +114,11 @@ ServerEvents.recipes(e => {
 		R.remove({ id: 'farmersdelight:cooking/bone_broth' }, e)
 		R.fdCooking([[i.bone, i.bonemeal], [i.glow_berries, i.mushrooms, i.hanging_roots, i.glow_lichen]], Item.of(i.bone_broth, 2), e, undefined, 1, 200, i.bowl)
 		R.shapeless(Item.of(i.bone_broth, 1), [[i.bone, i.bonemeal], [i.glow_berries, i.hanging_roots, i.glow_lichen, i.mushrooms], i.bowl], e, 'bone_broth_manual_only')
-		// Stews with bone broth (heatless meal rule: see "Meals" below; soupCraft adds the broth)
-		F.soupCraft([i.cooked_beef, i.carrot, i.baked_potato], i.beef_stew)
-		F.soupCraft([i.cooked_cod, i.cooked_eggs, i.baked_potato, i.tomato_sauce], i.baked_cod_stew)
+		// Bone broth fluid (dishes/ingredients #36): Spout fills a bowl with 250 mB, the Item Drain empties it
+		if (f.bone_broth) R.createBottle(i.bone_broth, f.bone_broth, e, 'bone_broth', { container: i.bowl })
+		// Stews with bone broth (heatless meal rule: see "Meals" below; soupCraft adds the broth, or the fluid in a basin)
+		F.soupCraft([i.cooked_beef, i.carrot, i.t_baked_potatoes], i.beef_stew)
+		F.soupCraft([i.cooked_cod, i.cooked_eggs, i.t_baked_potatoes, i.tomato_sauce], i.baked_cod_stew)
 		F.soupCraft([i.cooked_pork, i.cooked_eggs, i.pasta, i.dried_kelp], i.noodle_soup)
 		// the raw carrot is gone (no cooked carrot); salad stays raw
 		F.soupCraft([i.cooked_chicken, i.t_soup_veggie_cooked, i.salad_ingredients, i.t_soup_veggie_cooked], i.chicken_soup)
@@ -126,7 +127,7 @@ ServerEvents.recipes(e => {
 		//Cooked rice
 		// Shapeless craft rice dishes w/ cooked_rice (Delightful's sinigang: delightful/recipes.js)
 		F.mealCraft([i.cooked_rice, i.cooked_eggs, i.cooked_eggs, i.carrot, i.onion], i.fried_rice)
-		F.mealCraft([i.cooked_rice, i.brown_mushroom, i.brown_mushroom, i.red_mushroom, i.baked_potato], i.mushroom_rice)
+		F.mealCraft([i.cooked_rice, i.brown_mushroom, i.brown_mushroom, i.red_mushroom, i.t_baked_potatoes], i.mushroom_rice)
 
 		//######################### Fluids #########################
 
@@ -153,7 +154,9 @@ ServerEvents.recipes(e => {
 				R.ieSqueezing(Fluid.of(f.melon_juice, 1250), i.melon_block, e, undefined, undefined, 6400)
 				R.ieBottling(i.melon_juice, f.t_melon_juice, i.glass_bottle, e, undefined, 250)
 			}
-			R.createMixing(Fluid.of(f.melon_juice, 250), [i.any_sweetener_drink, Item.of(i.melon, 3)], e, undefined, 'n/a')
+			// Heated mixing on the juice rule (creativedelight/drinks.js): 2 slices + 250 mB water -> 250 mB, as the IE
+			// Squeezer's 125 mB a slice (TODO dishes/ingredients #8; was 3 slices + a sweetener, unheated)
+			R.createMixing(Fluid.of(f.melon_juice, 250), [i.melon, i.melon, Fluid.of(f.water, 250)], e, 'melon_juice', 'heated')
 		}
 
 		//Apple cider
@@ -233,7 +236,7 @@ ServerEvents.recipes(e => {
 		// abnormals_delight, delightful); Brewin' and Chewin's stay in the pack's cooking.js.
 
 		// Pot meals with no grid route yet
-		F.soupCraft([i.carrot, i.baked_potato, i.beetroot, i.salad_ingredients, i.t_soup_veggie_cooked], i.vegetable_soup)
+		F.soupCraft([i.carrot, i.t_baked_potatoes, i.beetroot, i.salad_ingredients, i.t_soup_veggie_cooked], i.vegetable_soup)
 		F.mealCraft([i.carrot, i.brown_mushroom, i.pasta, i.salad_ingredients, i.t_soup_veggie_cooked, i.t_soup_veggie_cooked, i.bowl], i.vegetable_noodles)
 		F.mealCraft([i.tomato_sauce, i.onion, i.beetroot, i.t_soup_veggie_cooked, i.t_soup_veggie_cooked], i.ratatouille)
 
@@ -254,6 +257,10 @@ ServerEvents.recipes(e => {
 
 		// Dog food: two cooked meats for the pot's one raw; cooked rice brings the bowl (TODO dishes/meals #8)
 		F.mealCraft([i.rotten_flesh, i.bonemeal, i.cooked_meat, i.cooked_meat, i.cooked_rice], i.dog_food)
+		// Cat food (TODO dishes/meals #56): the dog food with a raw and a cooked fish for the rotten flesh
+		// and bone meal. Pot as Farmer's Delight's dog food (100 ticks, bowl), and the grid meal above.
+		R.fdCooking([i.raw_fish, i.cooked_fish, i.t_food_raw_meat, i.rice], i.cat_food, e, 'cat_food', 0.2, 100, i.bowl)
+		F.mealCraft([i.raw_fish, i.cooked_fish, i.cooked_meat, i.cooked_meat, i.cooked_rice], i.cat_food)
 
 		// Mutton wrap: a tortilla, not bread (FD's grid recipe and CCK's assembly both took bread). TODO dishes/meals #2
 		R.remove({ id: 'farmersdelight:mutton_wrap' }, e)
@@ -271,24 +278,37 @@ ServerEvents.recipes(e => {
 		// Assembly meals (TODO dishes/meals #3)
 		// Shepherd's pie: a cheese wedge in place of milk
 		R.remove({ id: 'farmersdelight:shepherds_pie_block' }, e)
-		R.shapeless(i.shepherds_pie_block, [i.baked_potato, i.baked_potato, i.t_cheese_wedge, i.cooked_mutton, i.cooked_mutton,
+		R.shapeless(i.shepherds_pie_block, [i.t_baked_potatoes, i.t_baked_potatoes, i.t_cheese_wedge, i.cooked_mutton, i.cooked_mutton,
 			i.cooked_mutton, i.onion, i.onion, i.bowl], e, 'shepherds_pie_manual_only')
-		F.assemble(i.bowl, [i.cooked_mutton, i.cooked_mutton, i.cooked_mutton, i.onion, i.onion, i.baked_potato, i.baked_potato,
+		F.assemble(i.bowl, [i.cooked_mutton, i.cooked_mutton, i.cooked_mutton, i.onion, i.onion, i.t_baked_potatoes, i.t_baked_potatoes,
 			i.t_cheese_wedge], i.shepherds_pie_block)
-		// Stuffed potato: FD's shapeless stays
-		F.assemble(i.baked_potato, [i.cooked_beef, { fill: Fluid.of(f.milk, 250) }], i.stuffed_potato)
+		// Feast assemblies (dishes/meals #5; owner ruling R26): FD's shapeless crafts stay; one assembly each on a
+		// bowl with the craft's ingredients in order
+		F.assemble(i.bowl, [i.cooked_chicken, i.t_bread, i.eggs, i.onion, i.carrot, i.carrot, i.baked_potato, i.baked_potato],
+			i.roast_chicken_block)
+		F.assemble(i.bowl, [i.smoked_ham, i.cooked_rice, i.cooked_rice, i.sweet_berries, i.sweet_berries, i.sweet_berries,
+			i.sweet_berries, i.honey_bottle], i.honey_glazed_ham_block)
+		// Stuffed pumpkin (TODO dishes/meals #44): one pot recipe in place of FD's and Corn Delight's, in a pumpkin
+		R.remove({ id: 'farmersdelight:cooking/stuffed_pumpkin_block' }, e)
+		if (global.has('corn_delight')) R.remove({ id: 'corn_delight:cooking/stuffed_pumpkin_from_cornbread' }, e)
+		R.fdCooking([i.tomato_sauce, [i.potato].concat(global.has(i.sweet_potato) ? [i.sweet_potato] : []), i.t_bread, i.t_berries,
+			i.mushrooms, i.vegetables], Item.of(i.stuffed_pumpkin_block, 1), e, 'stuffed_pumpkin_block', 2.0, 400, i.pumpkin)
+		// Stuffed potato: FD's shapeless stays, its milk is cheese (creativedelight/cheese_for_milk.js, TODO dishes/meals #45)
+		F.assemble(i.baked_potato, [i.cooked_beef, i.any_cheese], i.stuffed_potato)
 		// Steak and potatoes: shaped
 		R.remove({ id: 'farmersdelight:steak_and_potatoes' }, e)
-		R.shaped(i.steak_and_potatoes, ['ROP', ' B ', ' W '], { R: i.cooked_rice, O: i.onion, P: i.baked_potato, B: i.cooked_beef, W: i.bowl },
+		R.shaped(i.steak_and_potatoes, ['ROP', ' B ', ' W '], { R: i.cooked_rice, O: i.onion, P: i.t_baked_potatoes, B: i.cooked_beef, W: i.bowl },
 			e, 'steak_and_potatoes_manual_only')
-		F.assemble(i.bowl, [i.cooked_rice, i.baked_potato, i.cooked_beef, i.onion], i.steak_and_potatoes)
+		F.assemble(i.bowl, [i.cooked_rice, i.t_baked_potatoes, i.cooked_beef, i.onion], i.steak_and_potatoes)
 
 		//######################### Protein #########################
 		//Egg
 		// Abnormals Delight overrides Farmer's Delight's three fried egg recipes with copies that don't load when
 		// Incubation is installed, which left only the cooking oil recipe. The egg cooking trio puts all three back
-		// (Incubation's own fried egg recipes are removed in incubation/recipes.js).
-		F.eggCook(i.minecraft_egg, i.farmersdelight_fried_egg)
+		// (Incubation's own fried egg recipes are removed in incubation/recipes.js). Every bird egg fries
+		// (#creativedelight:eggs/fryable, farmersdelight/tags.js; rice-egg-and-sushi #1); the vanilla egg alone while
+		// the Creative Common jar has no t_eggs_fryable dict key.
+		F.eggCook(i.t_eggs_fryable || i.minecraft_egg, i.farmersdelight_fried_egg)
 
 		//Fish
 		// Fish slice family (CD.FOOD: 6 slices and a bone meal; FD: 2), replacing FD's cuts (Alex's Delight's catfish:

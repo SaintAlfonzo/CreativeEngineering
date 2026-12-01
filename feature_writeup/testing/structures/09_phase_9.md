@@ -5,7 +5,7 @@
 
 ## 1. Setup
 
-- **Server:** the same scratch server (patcherMod 1.0.7 jar, the same `MassPlacer` as 1.0.8), seed 8675309,
+- **Server:** the same scratch server (Creative Common 1.0.7 jar, the same `MassPlacer` as 1.0.8), seed 8675309,
   `generate-structures=false`.
 - **The flat world took four tries** (3.2):
 
@@ -30,7 +30,7 @@
 
 ST-40 details:
 - **The failure:** `towns_and_towers:village_ocean: did not generate here (the structure turned this terrain down:
-  height, water or room)`. It is an ocean village on dry land, the same as on 09-27.
+  height, water or room)`. It is an ocean village on dry land, the same as on 2026-09-27.
 - **Overlaps:** none among the 55 boxes.
 - **Signs:** one in front of each of the 7 rows ("row type/camp 5 items" ...), and one with the id at the front
   corner of all 55 structures.
@@ -56,14 +56,14 @@ ST-40 details:
   accessor. I didn't pin down which one.
 - **Fix idea:** `MassPlacer.templateIds` lists the templates itself: per pack, keeping only paths under
   `structures/`, plus the generated folder. It then no longer depends on `listTemplates()`.
-- **Background:** the 09-27 notes say the templates mode had never been run.
+- **Background:** the 2026-09-27 notes say the templates mode had never been run.
 
 ### 3.2 No flat world in this pack
 
 - **Symptom:** with `level-type=minecraft:flat`, with explicit flat settings, or with a world datapack defining a
   flat overworld, the overworld is created as `minecraft:noise`. `/cdevplace` says so ("Not a flat world: everything
   is built at this spot's height"), so the rows climb over hills.
-- **Cause 1:** patcherMod's `BiomeLayoutTuner` (`biome_overrides.js`, `[worldgen.systems] biomeLayout`) puts a full
+- **Cause 1:** Creative Common's `BiomeLayoutTuner` (`biome_overrides.js`, `[worldgen.systems] biomeLayout`) puts a full
   `minecraft:dimension/overworld.json` into KubeJS's top-priority virtual datapack. That ranks above every world
   datapack and every preset.
 - **Cause 2:** Terralith and Tectonic each ship their own `data/minecraft/dimension/overworld.json`. These are mod

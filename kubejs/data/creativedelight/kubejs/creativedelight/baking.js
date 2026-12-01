@@ -1,23 +1,23 @@
 // requires: creativedelight
-// Oven: creativedelight:baking recipes (NCH.ceBaking) and the oven / bakeware recipes. Moved from the pack's
-// server_scripts/cooking/baking.js 2026-10-25, rows unchanged; recipe ids are creativedelight:<type>/<suffix>
-// (global.CD.recipes). The cake / pie / cookie tables stay whole here (they span many mods); each row is one
+// Oven: creativedelight:baking recipes (NCH.ceBaking) and the oven / bakeware recipes. Recipe ids are
+// creativedelight:<type>/<suffix> (global.CD.recipes). The cake / pie / cookie tables stay whole here (they
+// span many mods); each row is one
 // global.CD.food family call, which also sweeps that output's other recipes.
-// Block, GUI and recipe type: patcherMod oven/ package. Design and tests: feature_writeup/oven.md.
+// Block, GUI and recipe type: Creative Common oven/ package. Design and tests: feature_writeup/oven.md.
 //
 // Baking overhaul (oven.md 2.6): every cake, pie and cookie recipe of every mod is removed (slice -> whole recipes
-// stay) and each family is rebuilt on one shared base, flavoured by 2 of its fruit or flavour item:
+// stay) and each family is rebuilt on one shared base, flavored by 2 of its fruit or flavor item:
 //   cake base    raw: 3 flour/cornmeal + 2 egg + 2 sugar, or 3 dough + egg + 2 sugar (manual craft)
 //                baked: 2 flour/cornmeal + 2 egg + 2 sugar, or 2 dough + egg + 2 sugar, or a raw base (oven)
 //   pie crust    3 flour/cornmeal + egg + milk, or 3 dough + milk -> 3 (manual craft)
 //   frosting     sugar + 2 milk -> 2 (manual craft), or the frosting fluid (mixer, compactor, spout)
 //   cookie dough dough + 2 sugar (manual craft)
-//   cake         baked base + frosting + 2 flavour (manual craft), or raw base + frosting + 2 flavour (oven).
+//   cake         baked base + frosting + 2 flavor (manual craft), or raw base + frosting + 2 flavor (oven).
 //                Plain cake: 3 frosting, or 2 frosting + a red berry.
 //   pie          oven: crust + 3 fruit + 2 sugar (honey bottles count as sugar), or crust + a full can of that
 //                pie's filling. Filling: 3 fruit + 2 sugar in the cooking pot, an empty can in the container slot.
 //                Filling + crust also crafts by hand (creativedelight/canning.js, from the can json's "pie" field).
-//   cookie       oven only: cookie dough + 2 flavour -> 12
+//   cookie       oven only: cookie dough + 2 flavor -> 12
 //   hand pie     oven only: pie crust + the mod's filling -> 1 (baking sheet)
 // "Manual craft" = an NCH id ending in _manual_only, which Create's mixer and mechanical crafter skip. The bases have
 // no Create or IE machine recipe (every other mod's is removed below), except frosting through its fluid.
@@ -31,12 +31,13 @@
 //   pie tin       pies
 //   cake pan      cakes, cake base
 //   muffin tin    muffins, plated on paper
+//   cake pan      also the brownie tray
 
 ServerEvents.recipes(e => {
 	if (!global.CD) return
 
 	var i = global.item
-	var R = global.NCH
+	var R = global.NCH.forPack('creativedelight')
 	var F = global.CD.food(e)
 
 	global.CD.recipes(() => {
@@ -45,7 +46,7 @@ ServerEvents.recipes(e => {
 
 		var CAKE = { exp: 0.1, time: 200, tool: i.t_bakeware_cake_pan }
 
-		// [result key, flavour (2 per cake / pie / batch of cookies), pie filling can key (null: none) or a second cake / cookie flavour]
+		// [result key, flavor (2 per cake / pie / batch of cookies), pie filling can key (null: none) or a second cake / cookie flavor]
 		// G5 begin: CAKES, PIES and COOKIES only reach the global.CD.food family calls below, which skip absent mods' ids
 		var CAKES = [
 			['adzuki_cake', i.roasted_adzuki_beans], ['banana_cake', i.t_fruits_banana],
@@ -77,15 +78,12 @@ ServerEvents.recipes(e => {
 			['cranberry_cookie', i.t_fruits_cranberry], ['persimmon_cookie', i.dried_persimmon],
 			['lemon_cookie', i.t_fruits_lemon], ['mulberry_cookie', i.mulberry], ['uncanny_cookies', i.mite_crust],
 			['cherry_cookie', i.cherry],                     // abnormals_delight, Vinery's cherry
-			['oatmeal_cookie', i.raw_oats],                  // Vintage Delight (was 2 raw oats + honey -> 8 in the grid)
-			// Baking audit 2026-10-27 (food_families.md `cookie`): each was a grid or furnace recipe -> 8 (the butter cookie 3)
 			['bat_cookie', i.smoked_bat_wing],               // Miner's Delight
-			['chorus_cookie', i.chorus_fruit_grain],         // End's Delight
 			// Maple Cookie (Abnormals Delight's): rusticdelight/recipes.js, syrup + honey (creativedelight/members #16)
 			['blazecookie', i.blaze_rod], ['ghastcookie', i.ghasttentacle], ['guardiancookie', i.guardianfillet],
 			['magicbuttercookie', i.magicalbutter], ['magmacookie', i.magma_cream], ['mitecookie', i.rawendermite],
 			['pearlcookie', i.ender_pearl],                  // Hostile Delight's seven
-			// Create Confectionery's Gingerbread Man (was pressed from gingerdough); Gingerbread itself is a dessert
+			// Create Confectionery's Gingerbread Man (was pressed from gingerdough); Gingerbread itself is a bread (below)
 			['gingerbread_man', i.gingerdough, i.any_sweetener],
 
 		]
@@ -97,11 +95,37 @@ ServerEvents.recipes(e => {
 		var REMOVED_OUTPUTS = [i.cake, i.neapolitan_chocolate_cake, i.cake_base, i.cake_base_baked, i.pie_crust] // G5 (R.remove filters)
 		REMOVED_OUTPUTS.forEach(id => R.remove({ output: id, not: [{ id: /_from_slices$/ }, { mod: 'creativeengineering' }] }, e))
 
+		//######################### Gingerbread #########################
+		// Gingerbread is a bread (baking/baked-goods #39, food_families.md): gingerdough bakes into it like a dough into
+		// bread (farmersdelight/recipes.js "Bread from dough"), 1 / 3 / 6 on a baking sheet. Gingerdough is not in
+		// #forge:dough, so it never bakes into plain bread. The upstream furnace and smoker recipes stay.
+		if (Platform.isLoaded('create_confectionery')) {
+			;[1, 3, 6].forEach(k => {
+				R.ceBaking([k > 1 ? n(i.gingerdough, k) : i.gingerdough], Item.of(i.gingerbread, k), e, 'gingerbread_' + k,
+					{ exp: 0.1, time: 200, tool: i.t_bakeware_baking_sheet })
+			})
+			// Gingerbread block (baking-types-and-bakeware #1; owner ruling F8): 9 gingerbread <-> 1 block, and the
+			// gingerdough block (9 gingerdough) smokes or bakes into one, as gingerdough does into gingerbread (smoker 1
+			// xp, 9x the upstream 200 ticks, the same rate; oven 400 ticks on the baking sheet, faster than six loose gingerdough).
+			// Confectionery's other recipes stay, except its 4 gingerdough -> gingerbread block craft: with the 9-way
+			// uncraft it would turn 4 gingerdough into 9 gingerbread.
+			R.remove({ id: 'create_confectionery:gingerbread_block_recipe' }, e)
+			R.shapeless(i.gingerbread_block, [Item.of(i.gingerbread, 9)], e, 'gingerbread_block_from_gingerbread')
+			R.shapeless(Item.of(i.gingerbread, 9), [i.gingerbread_block], e, 'gingerbread_from_gingerbread_block')
+			R.smoking(i.gingerbread_block, i.gingerdough_block, e, 'gingerbread_block_from_gingerdough_block', 1, 1800)
+			R.ceBaking([i.gingerdough_block], Item.of(i.gingerbread_block, 1), e, 'gingerbread_block',
+				{ exp: 0.9, time: 400, tool: i.t_bakeware_baking_sheet })
+		}
+
 		//######################### Bases #########################
 		// Cake base: crafted raw by hand, baked in the oven.
 		R.shapeless(i.cake_base, [i.t_flour_or_cornmeal, i.t_flour_or_cornmeal, i.t_flour_or_cornmeal, i.eggs, i.eggs, i.any_sweetener, i.any_sweetener], e,
 			'cake_base_flour_manual_only')
 		R.shapeless(i.cake_base, [i.any_dough, i.any_dough, i.any_dough, i.eggs, i.any_sweetener, i.any_sweetener], e, 'cake_base_dough_manual_only')
+		// Batter (flour and egg already in it; TODO dishes/ingredients #7): 3 batter + 2 sweetener, the bowls come back
+		if (global.CD.on('rusticdelight')) {
+			R.shapeless(i.cake_base, [i.batter, i.batter, i.batter, i.any_sweetener, i.any_sweetener], e, 'cake_base_batter_manual_only')
+		}
 		R.ceBaking([n(i.t_flour_or_cornmeal, 2), n(i.eggs, 2), n(i.any_sweetener, 2)], Item.of(i.cake_base_baked, 1), e,
 			'cake_base_baked_flour', CAKE)
 		R.ceBaking([n(i.any_dough, 2), i.eggs, n(i.any_sweetener, 2)], Item.of(i.cake_base_baked, 1), e,
@@ -116,7 +140,7 @@ ServerEvents.recipes(e => {
 		R.shapeless(Item.of(i.frosting, 2), [i.any_sweetener, i.milk, i.milk], e, 'frosting_manual_only')
 		// Frosting fluid (TODO dishes/ingredients #2): the Create route. Heated mixer sugar + 250 mB milk -> 500 mB, the
 		// grid's 2 frosting; the compactor presses 250 mB into 1 frosting; a spout tops a baked base with 750 mB (below).
-		R.createMixing(Fluid.of(global.fluid.frosting, 500), [i.any_sweetener, Fluid.of(global.fluid.milk, 250)], e, 'frosting', 'heated')
+		R.createMixing(Fluid.of(global.fluid.frosting, 500), [i.any_sweetener, R.createFluidTag(global.fluid.t_milk, 250)], e, 'frosting', 'heated')
 		R.createCompacting(i.frosting, [Fluid.of(global.fluid.frosting, 250)], e, 'frosting')
 		R.shapeless(i.cookie_dough, [i.any_dough, i.any_sweetener, i.any_sweetener], e, 'cookie_dough_manual_only')
 
@@ -139,13 +163,25 @@ ServerEvents.recipes(e => {
 
 		//######################### Cookies (baking sheet) #########################
 		COOKIES.forEach(c => F.cookieBake(c[1], i[c[0]], c[2]))
+		// Vintage Delight's Oatmeal Cookie bakes from oat dough, not cookie dough (baking/baked-goods #23; was cookie
+		// dough + 2 raw oats, before that 2 raw oats + honey -> 8 in the grid)
+		F._sweep(i.oatmeal_cookie)
+		R.ceBaking([i.oat_dough, F.SWEET, F.SWEET, n(i.raw_oats, 2)], Item.of(i.oatmeal_cookie, 12), e, 'oatmeal_cookie', F.ware.sheet)
+		// End's Delight's Chorus Cookie bakes like the other cookies (baking/baked-goods #22, owner; was 8 Uncanny
+		// Cookies + a chorus fruit grain -> 8 by hand): cookie dough + 2 chorus fruit grain on the baking sheet
+		F.cookieBake(i.chorus_fruit_grain, i.chorus_cookie)
 
-		//######################### Muffins (muffin tin, paper) #########################
-		// The family call bakes 4 in the oven (flour, one paper each) and removes the mods' Cooking Pot recipes: muffins
-		// are not made in the pot (owner 2026-10-29).
+		//######################### Muffins (muffin tin, paper) ######################### The family call bakes 4 in the
+		// oven (flour, one paper each), assembles 6 on paper, and removes the mods' Cooking Pot recipes: muffins are
+		// not made in the pot (owner).
 		F.muffinBake(i.t_fruits_blueberry, i.blueberry_muffin) // G5
 		F.muffinBake(i.t_fruits_cranberry, i.cranberry_muffin) // G5
 		F.muffinBake(i.baked_sweet_potato, i.sweet_potato_cupcake)   // Veggies Delight's, named Sweet Potato Muffin (its sweet potato dough craft stays)
+
+		//######################### Brownies (cake pan) #########################
+		// Veggies Delight's Beetroot Brownie Tray (baking/baked-goods #18; was 3 beetroot + 2 cocoa + 2 sugar + 2 eggs by
+		// hand). Cut into 4 brownies on the board or with a knife in the world; 4 brownies craft back to the tray.
+		F.brownieBake([n(i.beetroot, 2), i.any_sugar, i.eggs, i.any_dough, i.cocoa_beans], i.beetroot_brownie_tray)
 
 		//######################### Tarts (baking sheet) #########################
 		// Fruits Delight pot recipes.

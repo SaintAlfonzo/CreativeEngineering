@@ -1,5 +1,28 @@
 # Post-scratch plan, run r1115 (written 2026-11-15)
 
+<!-- generated:status_index begin open_work sha1=8f30754823a0 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 16 open TODO rows (Planned 1, Pinned 2, Testing 13), 9 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `tooling/scratch-1115-follow-ups #16` | Planned | C | Heap spill into warped forest: look in game |
+| `gameplay/tnt-and-portal #38` | Pinned | C P | Lighting a Flint and Terrasteel Nether portal kills the client |
+| `tooling/scratch-1115-follow-ups #2` | Pinned | C | Flint and Terrasteel portal crashes AMD clients |
+| `tooling/scratch-1115-follow-ups #1` | Testing | C | Wall exit lift: floor portal to wall portal stuck in floor |
+| `tooling/scratch-1115-follow-ups #5` | Testing | S | Salt layer may vanish when it melts a frozen block |
+| `tooling/scratch-1115-follow-ups #8` | Testing | S C | New item: Salt Melt |
+| `tooling/scratch-1115-follow-ups #9` | Testing | P | Investigate frozen decor melting |
+| `tooling/scratch-1115-follow-ups #13` | Testing | S P | Fix wild hops trunk search |
+| `tooling/scratch-1115-follow-ups #14` | Testing | S P | Investigate missing wild crop placements and missing crops |
+| `tooling/scratch-1115-follow-ups #18` | Testing | S | Acid from rotten flesh and spider eyes in water |
+| `tooling/scratch-1115-follow-ups #19` | Testing | S | Upgrade Aquatic guard for river tree worldgen files |
+| `tooling/scratch-1115-follow-ups #20` | Testing | S C | Melting: 5x speed, magma snow guard, snow on blue ice and permafrost, IW cryosol and permafrost melt, snow melts by layer |
+| `tooling/scratch-1115-follow-ups #21` | Testing | S C | Salt redesign: rock salt names, rock salt lick root and refill, water-salt recipe swap, lamp recipe, Salt Melt stacking, JEI yield |
+| `tooling/scratch-1115-follow-ups #22` | Testing | S C | Small fixes: campfire light tooltip, torches light campfires, dragon armor +4, Rare Ice worldgen only |
+| `tooling/scratch-1115-follow-ups #23` | Testing | S C | Layers: BlockRunner materials, full snow to powder snow, jump and fall in layers, leather boots, leaf thorns and overlay, bamboo leaves drop |
+| `tooling/scratch-1115-follow-ups #24` | Testing | S C | Raspberry Pie: single page, book scale 125%, horizontal buff slots and progress bar, icon swaps |
+<!-- generated:status_index end open_work -->
+
 Source: [scratch_run_2026-11-15.md](testing/scratch_run_2026-11-15.md) section 9 (findings routing) and the owner's
 decisions of 2026-11-15 on each open finding. TODO rows: family `tooling/scratch-1115-follow-ups` in
 [TODO.md](todo/TODO.md) (rows move into their feature families when a family is next swept). Test rows:
@@ -47,11 +70,11 @@ ice, packed ice, blue ice, snow layers, snow block, powder snow, and whatever B8
 | Step | Decision | Notes |
 |---|---|---|
 | B1 | Salt placed on a frozen block does not melt it; it places a salt layer (what salt dust does today). | The old writeup (salt.md, plan 3.8) said the click goes through `meltStep`; rewrite it. SQ-MELT-08 closes as "by design, writeup fixed". **Built 2026-11-15** (no code change: salt dust's own click already places a layer; the Salt member's `tryMeltFromItem` is now only the dispenser path; salt.md 7.1, melting.md rewritten). Verify SQ-PS15-01. |
-| B2 | Dispenser, salt dust: on air (nothing to melt in front) it places a layer; facing a frozen block it makes **one melt action** and spends 1 salt. | Today the dispenser behaviour is registered for `salt:salt` and returns unless the stack is in `#forge:salts`, so it does nothing. Register it on the real item, route to `meltStep`. **Built 2026-11-15**: Salt member `Melting.SaltItemDispenseBehavior` (no `#forge:salts` gate; melt one stage or place a layer on air or onto a layer below 8, else drop), registered on `vintagedelight:salt_dust` by CD `salt/SaltLayerMelt` (common setup); `[salt.Melting] SaltItemMeltingEnabled` now governs this. Verify SQ-PS15-02. |
+| B2 | Dispenser, salt dust: on air (nothing to melt in front) it places a layer; facing a frozen block it makes **one melt action** and spends 1 salt. | Today the dispenser behavior is registered for `salt:salt` and returns unless the stack is in `#forge:salts`, so it does nothing. Register it on the real item, route to `meltStep`. **Built 2026-11-15**: Salt member `Melting.SaltItemDispenseBehavior` (no `#forge:salts` gate; melt one stage or place a layer on air or onto a layer below 8, else drop), registered on `vintagedelight:salt_dust` by CD `salt/SaltLayerMelt` (common setup); `[salt.Melting] SaltItemMeltingEnabled` now governs this. Verify SQ-PS15-02. |
 | B3 | A salt layer has a small chance, **configurable**, of disappearing when it melts a frozen block. | New key in the CD salt config, **default 5 percent** (owner, 2026-11-15). Applies only to salt layers: salt blocks that are not made of layers (Salt Block, Raw Rock Salt Block, other full blocks) never vanish. Backup in `configs_edited/`. **Built 2026-11-15**: `[salt.Melting] SaltLayerVanishChance = 0.05` (Salt member `Configuration`, mirrored); Common `Melting.setSaltMeltListener` (called after a salt source melts by random tick), CD `salt/SaltLayerMelt` removes one layer from a `SnowLayerBlock` salt source by chance (the last layer leaves air). Verify SQ-PS15-03. |
 | B4 | A falling salt layer (layers obey gravity) that lands on a salt lick moves into the lick and refills it. | Lick refill path shared with B7. **Open, waiting for owner**: salt layers do not fall today (Vintage's `SaltLayerBlock` is a `SnowLayerBlock`, no gravity; a layer without support breaks on the next block update). Either make salt layers fall like sand (then the landing hook) or drop B4. Placed and dispensed layers on a worn lick already refill it (B7). SQ-PS15-04 waits. |
 | B5 | A lick with salt layers on top pulls a layer from the top when it is licked, instead of shrinking the lick. | The lick size stays; layers are consumed first, top down. **Built 2026-11-15**: hearth `SaltLick.wear` takes one layer from the topmost salt layer resting on the lick (a stack of full layer blocks counts, top block first) before it wears a stage; players and animals both go through `wear`. Verify SQ-PS15-05. |
-| B6 | New item **Salt Melt**: 64 uses, crafted from 2 salt dust and 2 rock salt; right click on any frozen block melts it for 1 durability; works in a dispenser. | Needs: item registration in the CD salt member, recipe through `global.NCH`, lang, JEI text, id via `global.item`, texture: the Salt mod's salt crystal texture (owner, 2026-11-15), copied as-is from `assets/salt/textures/item/salt.png` (human art, no edit; if the owner meant `block/salt_cluster.png`, switch) with a row in `texture_sources/sources.tsv` and `python3 tools/texture_provenance.py`, changelog bullet. **Built 2026-11-15**: `salt:salt_melt` (Salt member overlay `ce/SaltMeltItem`, `ce/SaltMeltRegistry`; 64 durability; click and dispenser go through Common `meltStep`); recipe in CD `creativedelight/salt.js` (shapeless 2 salt + 2 raw rock salt); lang (overlay `en_us.json`, `replaced_resources`), JEI page `kubejs/assets/creativedelight/kubejs/salt/jei_info.js`, `i.salt_melt`. Texture: the item model points at upstream `salt:item/salt` in the same jar, so no file is copied and no `sources.tsv` row is needed (plain upstream use). Verify SQ-PS15-07. |
+| B6 | New item **Salt Melt**: 64 uses, crafted from 2 salt dust and 2 rock salt; right click on any frozen block melts it for 1 durability; works in a dispenser. | Needs: item registration in the CD salt member, recipe through `global.NCH`, lang, JEI text, id via `global.item`, texture: the Salt mod's salt crystal texture (owner, 2026-11-15), copied as-is from `assets/salt/textures/item/salt.png` (human art, no edit; if the owner meant `block/salt_cluster.png`, switch) with a row in `texture_sources/sources.csv` and `python3 tools/texture_provenance.py`, changelog bullet. **Built 2026-11-15**: `salt:salt_melt` (Salt member overlay `ce/SaltMeltItem`, `ce/SaltMeltRegistry`; 64 durability; click and dispenser go through Common `meltStep`); recipe in CD `creativedelight/salt.js` (shapeless 2 salt + 2 raw rock salt); lang (overlay `en_us.json`, `replaced_resources`), JEI page `kubejs/assets/creativedelight/kubejs/salt/jei_info.js`, `i.salt_melt`. Texture: the item model points at upstream `salt:item/salt` in the same jar, so no file is copied and no `sources.csv` row is needed (plain upstream use). Verify SQ-PS15-07. |
 | B7 | Salt dust refills a salt lick when dispensed onto it, placed by hand onto it, or reaching it as a layer above it. | One method, three entry points. Salt dust on a **full** lick places a layer (owner, 2026-11-15), the same layer that then refills it as it is used (B5). SQ-HH-474 (salt dust on an unworn salt block) stays open: assume a layer (B1) unless the owner says otherwise. **Built 2026-11-15**: hearth `SaltLick.refill` is the one refill (hand, dispenser, layer above via `LickableSaltBlock.neighborChanged`); the dispenser also refills waxed stages now (hand already did) and puts a layer on top of a full lick (`SaltLick.addLayerOnTop`); a hand click on a full lick is salt dust's own layer place. Verify SQ-PS15-06. |
 | B8 | **Investigate** frozen decor: do frozen bricks, icy and snowy blocks from Immersive Weathering and other mods exist in the pack, and what should melt them. | Report first (dump the block tags, grep the Immersive Weathering and Architect's Palette ids, read `[melting]` tags). Then decide per block: melt tier, melt into what, whether salt, fire or both. No code before the report. **Reported 2026-11-15** (B8 findings below); build rows wait on owner questions 1 to 4. |
 | B9 | Drop `architects_palette:glowstone_cage_lantern` from the fire tag. | Closes SQ-MELT-10. Data edit plus tag helper; changelog line already says lanterns melt, so adjust wording if the list names it. **Built 2026-11-15**: dropped from `tags/melting_tags.js` and `b.melt_fire_ap_glowstone_cage_lantern` removed from the block dict; melting.md table updated. No changelog line named it. Verify SQ-PS15-09. |
@@ -71,7 +94,7 @@ Immersive Weathering 1.2.10, Architect's Palette 1.3.5 jars, `melting_tags.js`, 
   The product is a `slowSteps` row (slow tier only, the target's **default** state), else water for `#minecraft:ice`
   outside ultra-warm, else air. There is no "melts into X" for the fast tier and no property copy, so a stair, slab or
   wall cannot keep its shape.
-- Immersive Weathering melts its own blocks already: snowy blocks un-snow on a random tick when a neighbour has block
+- Immersive Weathering melts its own blocks already: snowy blocks un-snow on a random tick when a neighbor has block
   light above 11 and on water or lava contact (they drop a snowball); frosty blocks un-frost from block light; thin ice
   natural melting is off in our IW config. This runs whatever `vanillaLightMelting` says (the toml comment notes it).
 - No mod in the pack has "frozen bricks" as such; the nearest are IW's snow bricks and snowy stone bricks (rows 1, 6).
@@ -163,9 +186,9 @@ coffee and cotton JSONs say `MOTION_BLOCKING`; Neapolitan adzuki uses `HEIGHTMAP
 Ruled out: biome tags (r1115 probe: carrot tag 25 biomes, adzuki 18, both with forest; bell pepper tag 11 with every
 jungle); the Rustic chance (`ChanceFilter` holds 15 for peppers and coffee in code; `config/rusticdelight-common.toml`
 is a leftover upstream file the port never reads); peppers versus coffee (same block class, rarity, heightmap and
-ground rule: the jungle split 0 versus 5 is one coffee patch in a clearing, chance). Also: the r1115 boxes were centred on
+ground rule: the jungle split 0 versus 5 is one coffee patch in a clearing, chance). Also: the r1115 boxes were centered on
 `/locate` results and nobody counted their biome make-up, so "N chunks" below is an upper bound on tag chunks.
-`crop_worldgen.json` (11-14) lacks the four Rustic features although the generator knows them: stale export, rerun
+`crop_worldgen.json` (2026-11-14) lacks the four Rustic features although the generator knows them: stale export, rerun
 `gen_crop_worldgen_table.py`.
 
 | Crop | Rule (where) | Heightmap | Observed r1115 (N chunks) | Expected | Cause / risk |
@@ -193,7 +216,7 @@ ground rule: the jungle split 0 versus 5 is one coffee patch in a clearing, chan
 
 Fix rows that follow (not built; owner to confirm): give every surface wild crop feature that the rules add to
 forest, jungle, swamp or taiga biomes a canopy-proof heightmap (`MOTION_BLOCKING_NO_LEAVES`, as rubber and hops),
-the way `wild/melon` was fixed on 11-03: JSON features (Rustic, Veggies, Vintage members, CD `wild/*`) by editing
+the way `wild/melon` was fixed on 2026-11-03: JSON features (Rustic, Veggies, Vintage members, CD `wild/*`) by editing
 their `heightmap`; Java-registered ones (FD, Delightful, Farmer's Respite, Corn Delight; no placed-feature JSON in
 their jars) by a CD `wild/*` copy with the new heightmap (the cabbage pattern) or a placement override. No rarity change before the census (SQ-PS15-12b, -12c).
 
@@ -249,6 +272,8 @@ proposal (rows 2 to 5: frosty glass, pane, grass, fern, frost, thin ice, icicle)
 
 ### E2. C4 fix: canopy-proof heightmap for wild crops, config switch, default off
 
+**Built 2026-11-17 (lane M2), not installed:** CD mixin `HeightmapPlacementCanopyMixin` (redirect of the heightmap read in `getPositions`, `PlacementContext.topFeature()` checked on 1.19.2 Mojmap), `crops/CanopyProofHeightmap`, tag `creativedelight:canopy_proof` in the CD jar, key `[worldgen] wildCropCanopyProofHeightmap = false` (mirrored); crops.md 2.8. Assumed: the tag also takes the Vintage, Delightful, Respite and Corn Delight patches of the C4 table (harmless where no leaves). Rows SQ-PS15-28, -29.
+
 - What: a switch that makes the surface wild crop features of forest, jungle, swamp and taiga rules use
   `MOTION_BLOCKING_NO_LEAVES` instead of `MOTION_BLOCKING`. Placed-feature JSON cannot read a config, so the switch is a
   small hook on the heightmap placement modifier of the `creativedelight:wild/*` placed features (mixin or swapped modifier
@@ -262,7 +287,7 @@ proposal (rows 2 to 5: frosty glass, pane, grass, fern, frost, thin ice, icicle)
 ### E3. B6 icon change
 
 Switch the Salt Melt model `layer0` from `salt:item/salt` to `salt:item/raw_rock_salt` (upstream, used as is; no copy, so
-no `sources.tsv` row). Files: `development/creativeDelight/members/salt/src/main/resources/assets/salt/models/item/salt_melt.json`,
+no `sources.csv` row). Files: `development/creativeDelight/members/salt/src/main/resources/assets/salt/models/item/salt_melt.json`,
 salt.md 7.2, SQ-PS15-07 icon text. TODO row in family `tooling/scratch-1115-follow-ups`: new own texture for Salt Melt (owner's
 tools only, per the texture rule). State: planned, not built.
 
@@ -315,13 +340,15 @@ permafrost and cryosol out as soils; E1 makes blue ice lava-only.
 
 ### G2. Salt redesign (Creative Delight salt, Vintage and hearth members; lang; `salt.js`)
 
+**Built 2026-11-17 (lane M2), not installed** with G7.6, G7.7 and the lick part of G7.5: salt.md 8, rows SQ-SALT2-10 to -18, CQ-SALT2-01. Assumed: Vintage's merged `salt_block` is named Salt Dust Block (it follows the block it merges into, not Chiseled); Rock Salt on a full lick does nothing; natural Rock Salt Blocks (caves, beaches) are licks too (G6-10 accepted); the JEI page reads the loot tables only when the server runs in the same process and shows 8, 5, 3 on a dedicated server's client. Open: 1115b `#13` cause is in Common `Melting` (target melted before the salt listener).
+
 Facts (2026-11-16): the lick chain is `salt:salt_block` (stage 0) -> lightly, well, heavily licked (hearth `SaltLick`,
 4 stages; the last wear removes the block and drops 1 salt). The licked stages already look like rock salt (changelog:
 "Licked salt blocks are rock salt layers 12, 8 and 4 pixels high"). Refill today is salt dust (hand, dispenser) and salt
 layers above (B7). Licking eats layers on top first (B5). Names: `salt:raw_rock_salt` "Raw Rock Salt",
 `salt:raw_rock_salt_block` "Block of Raw Rock Salt", **`salt:rock_salt_ore` is already "Rock Salt"**,
 `salt:salt_block` "Salt Block", `vintagedelight:salt_dust` "Salt", `salt:salt_lamp` "Large Salt Lamp" (namechanges.js)
-next to Vintage's "Salt Lamp" and its 16 coloured lamps. Recipes (`creativedelight/salt.js`): raw rock salt -> 4 salt;
+next to Vintage's "Salt Lamp" and its 16 colored lamps. Recipes (`creativedelight/salt.js`): raw rock salt -> 4 salt;
 heated mixing 1000 mB water -> 2 salt (`water_salt`); Large Salt Lamp = 7 Salt Block + glowstone + deepslate tiles.
 
 | Step | What | Notes |
@@ -329,13 +356,15 @@ heated mixing 1000 mB water -> 2 salt (`water_salt`); Large Salt Lamp = 7 Salt B
 | G2a | Renames: Raw Rock Salt -> **Rock Salt**; Block of Raw Rock Salt -> **Rock Salt Block**; Salt Block -> **Salt Dust Block**; licks -> "{Waxed} {Lightly/Well/Heavily} Licked Rock Salt Block" (waxed stage 0 "Waxed Rock Salt Block"); Vintage salt decor (Salt Bricks, Salt Brick Slab/Stairs/Wall, Salt Pillar) -> "Smooth Salt ..."; Mixed Salt names unchanged. | Lang only, ids unchanged (CD lang overlays and namechanges.js). **Clash:** the ore is already "Rock Salt" (G6-7). "Salt Dust Block" is made of an item named "Salt" (G6-8). The Vintage decor list and whether "Smooth Salt Block" and the lamps are in it: G6-9. JEI info text, salt.md, the changelog and tooltips that name these blocks all need the new names. |
 | G2b | The lick's root block becomes the **Rock Salt Block**; a Rock Salt Block is **4 Rock Salt**. Rock Salt (the item) refills a lick by hand or dispenser. **Salt layer refilling is removed.** | `SaltLick.SALT_BLOCK_ID` -> `salt:raw_rock_salt_block`, `isSalt` -> rock salt item, waxing applies to the new root. 4 stages = 4 Rock Salt, so one wear = one Rock Salt and one refill = one stage. Check the current Rock Salt Block recipe (upstream may be 9) and change it to 4 both ways. **Conflicts with built and planned steps:** B7 (salt dust and layer refill, built), B5 (licking eats layers on top first, built), E4 (falling layers exist mainly to refill licks), and changelog bullets "A salt layer placed on a licked salt block refills it", "Salt in a dispenser restores a licked salt block", "Licking a salt block with salt layers on top eats the top layer". Decision G6-10 covers B5, E4, the last-wear drop (salt or rock salt) and existing Salt Dust Block licks in worlds (they stop being licks). |
 | G2c | Salt / acid: remove `water_salt` (heated water -> 2 salt); add heated water + Rock Salt Block -> Rock Salt Block + 2 salt. | Through `global.NCH` (`createMixing` with the block both in and out). **Integration with D4:** acid-in-water was made unheated only because heated `water_salt` used up water poured first. With `water_salt` gone that reason ends: keep D4 unheated, or make it heated like #82 (G6-11). Check that no heated recipe with flesh or redstone and a Rock Salt Block in the basin matches both. Amount: 1000 mB per 2 salt as now unless the owner says otherwise. Cauldron evaporation (8, 5, 3) is unchanged. |
-| G2d | Large Salt Lamp takes the Rock Salt item instead of Salt Block, and a wooden slab instead of deepslate tiles. | Same 3x3 shape, `S` = rock salt, `D` = `#minecraft:wooden_slabs`. Only The Salt's lamp; Vintage's coloured lamps are unchanged unless G6-9 says otherwise. |
+| G2d | Large Salt Lamp takes the Rock Salt item instead of Salt Block, and a wooden slab instead of deepslate tiles. | Same 3x3 shape, `S` = rock salt, `D` = `#minecraft:wooden_slabs`. Only The Salt's lamp; Vintage's colored lamps are unchanged unless G6-9 says otherwise. |
 | G2e | Salt Melt stacks to 16 when its uses match. | Vanilla never stacks a damageable item (`Item.Properties.durability` forces stack size 1). Move uses to an NBT counter with its own durability bar (`isBarVisible`, `getBarWidth`), max stack 16, so equal counters stack through NBT equality. **Hole:** using one item from a stack of 16 has to split it off (like a potion) or the whole stack shares one counter (G6-12). The dispenser path needs the same split. Existing Salt Melts with vanilla damage need a one-time convert on load (inventory tick). |
 | G2f | Salt Melt and its mechanics apply to IW snowy blocks (the "snowy" forms that only exist under snow). | Covered by E1 row 1 once built: `meltStep` and the Salt Melt use the same tags. Add explicit rows (Salt Melt on snowy stone stairs keeps its shape) to SQ-PS15-08. Nothing extra to build. |
 | G2g | Salt JEI: displayed yield follows the configured yield; refresh other out-of-date JEI tabs, salt's included. | **Which yield and which tab is not known** (G6-13): the CD salt config has no yield key; yields live in `salt.js` (4 per rock salt, 2 per 1000 mB) and the evaporation loot tables (8, 5, 3). JEI recipe pages already read recipes, so the stale one is probably an info page or The Salt's evaporation category. Needs a list of tabs from the owner, or a JEI sweep against the recipes as its own investigation row. |
-| G2h | "Where did the Salt Melt texture come from?" Answered: the model points at `salt:item/salt`, and KubeJS assets outrank the jar, so it renders `kubejs/assets/salt/textures/item/salt.png`. That file is the pack's recolour (The Salt's shape, Vintage Delight's pink palette, `palette_swap.py` via `textureswapper/salt/make_salt.py`; its row is `kubejs/assets/salt/textures/*` in sources.tsv). | B6 and E3 said "plain upstream use"; that is wrong for both `item/salt` and `item/raw_rock_salt` (both recoloured in kubejs/assets). Fix B6/E3 wording in salt.md 7.2 at build; no new sources.tsv row is needed because the existing row covers the folder. |
+| G2h | "Where did the Salt Melt texture come from?" Answered: the model points at `salt:item/salt`, and KubeJS assets outrank the jar, so it renders `kubejs/assets/salt/textures/item/salt.png`. That file is the pack's recolour (The Salt's shape, Vintage Delight's pink palette, `palette_swap.py` via `textureswapper/salt/make_salt.py`; its row is `kubejs/assets/salt/textures/*` in sources.csv). | B6 and E3 said "plain upstream use"; that is wrong for both `item/salt` and `item/raw_rock_salt` (both recoloured in kubejs/assets). Fix B6/E3 wording in salt.md 7.2 at build; no new sources.csv row is needed because the existing row covers the folder. |
 
 ### G3. Small fixes (independent)
+
+**Built 2026-11-17 (lane M2), not installed:** CD `campfire/CampfireTorch`, `[campfire]` switches (mirrored), dragon armor 8/13/11/8 and Rare Ice `allowInsertingItemsToIce=false` (both mirrored). Assumed: a torch is any `TorchBlock` item but the redstone torch, "soul" read from the registry path; rain refuses only where `CampfireRain` would put the campfire out (not soul campfires, not on a fuel block); the tooltip's torch line is a second line ("A torch lights it"). Rows SQ-PS15-24 to -27, CQ-PS15-05.
 
 | Step | What | Notes |
 |---|---|---|
@@ -368,7 +397,7 @@ netherite chestplate for toughness and the shield for knockback resistance; the 
 | G5a | Back to a single page: `doublePage` default off. | Existing clients keep their own config value; the owner's client needs it set by hand (mirror to `configs_edited/`). Should the "Counting foods" and "Older foods" split go back too? (G6-23). |
 | G5b | Book page size scaled by config, default **125%**. Icons and text that run off the book are fixed by the scale. | Client config `[dietLog] bookScale = 1.25`. Apple Pie's UI kit draws in fixed pixels, so this is a pose-stack scale around the whole page. Check narrow screens (the 380 px rule of #31). |
 | G5c | Diet buffs screen: slots laid out horizontally; space between the permanent buffs and their label; the "needs diversity" line replaced by a progress bar across the full width of the slots, with tick marks and diversity labels at each slot. A green fill runs from 0 to the current diversity and is full at the highest slot's diversity on that screen. | "Diet buffs screen" is assumed to be the effect screen (11.2, P key). If it is the Diet Log ladder page instead, say so (G6-24). The new bar is separate from the windowed Diet Log bar (#32). |
-| G5d | Icons: permanent unlock = Monobank `replacement_lock` if loaded, else an awkward potion (configurable); permanent buff = Create Recycling `diamond_shard` (mod id `create_crush_everything`) if loaded, else a diamond; knockback resistance = shield, shown in the key; toughness = netherite armour; unlockable slot = Supplementaries Squared `metal_frame` if loaded, else an item frame. | Shield and netherite already used (#37); "show in key" means adding the shield to the legend. All three mods are in the pack today. Item ids go through the client config with a fallback, not `global.item` (Java client code). |
+| G5d | Icons: permanent unlock = Monobank `replacement_lock` if loaded, else an awkward potion (configurable); permanent buff = Create Recycling `diamond_shard` (mod id `create_crush_everything`) if loaded, else a diamond; knockback resistance = shield, shown in the key; toughness = netherite armor; unlockable slot = Supplementaries Squared `metal_frame` if loaded, else an item frame. | Shield and netherite already used (#37); "show in key" means adding the shield to the legend. All three mods are in the pack today. Item ids go through the client config with a fallback, not `global.item` (Java client code). |
 
 ### G6. Decisions (owner round 2026-11-16; G7 holds the design that follows)
 
@@ -461,14 +490,25 @@ cryosol). Gated on G7.1's method choice.
 - Holes: snow layer 8 -> snow block also fires on layers made by snowfall and by G7.5 merges; a snow block keeps
   melting as a full block (whole block per melt). 1115b F2 (snow keeps `solidBelowFull`) and its default overrides are
   dropped for snow. Rewrite the D table, harness cases and SQ-PS15B-10/-11 at build.
+- **State: built 2026-11-17** (Creative Compat, lane L1 of plan_exec_1117.md; not installed). `surface/SnowLayers` +
+  `mixin/SnowLayerPassMixin`: snow layers 1 to 7 have no collision for living entities; an entity that can walk on
+  powder snow (leather boots, `#minecraft:powder_snow_walkable_mobs`) stands on the full layer height while above it
+  and not sneaking; items, falling blocks, projectiles and contexts without an entity keep vanilla collision. Layer 8
+  -> snow block on placement (`getStateForPlacement`) and on a random tick; `SnowLayers.fullToBlock` is the seam for
+  G7.5 merges and snowfall stacking (vanilla 1.19.2 snowfall only places 1 layer). Config `[surface.passthrough.layers]`
+  `snowMaxSlow`, `leafMaxSlow`, `snowWalkThrough`, `snowFullBecomesBlock` (sync format 3); `solidBelowFull` and its
+  overrides removed. **Assumed** (plan proposals, not ruled): `snowMaxSlow` 0.4 and `leafMaxSlow` 0.6; the two
+  switches; mobs vanilla lets walk on powder snow (rabbits, foxes) stand on snow layers like leather boots; mob
+  pathfinding still sees vanilla snow collision (a mob may aim to step onto a pile it then sinks into).
 
-**G7.5 All layers fall and stack (E4 generalised).** Every layer block (snow layers, leaf piles, bamboo leaves and its
+**G7.5 All layers fall and stack (E4 generalized).** Every layer block (snow layers, leaf piles, bamboo leaves and its
 full version, salt, IW sand, red sand and ash, Supplementaries ash and fodder, IE sawdust) falls when unsupported and
 merges on landing, like IW's falling layers. E4's rules apply to all of them (merge capped at max, remainder above, item drop
 if it cannot place, pistons, chunk load, `layersFall` switch). Snow merging to 8 becomes a snow block (G7.4). The salt
 lick hook in E4 is dropped (layers no longer refill). Holes: does IW already make its own layers fall (reuse its
 falling entity if so; check at build); snow on leaves (leaves are not full blocks, so does snow fall through
 canopies?). Perf: falling entities from big snowfall on unsupported spots; watch TPS (E4's 200-layer row, extended to snow).
+**State: built 2026-11-17 (lane L2, G10; not installed).**
 
 **G7.6 Salt Melt stacks when undamaged.** Keep vanilla durability and override Forge's `Item.getMaxStackSize(ItemStack)`:
 16 when undamaged, 1 when damaged (vanilla `isStackable` already refuses damaged stacks). Using or dispensing one from a
@@ -485,7 +525,7 @@ torchConsumed = true`). In rain (exposed to sky, raining): the extinguish sound,
 lit state is set the way flint and steel does it.
 
 **G7.9 Bamboo leaf drops and full bamboo leaves.**
-- Source: grown bamboo's leafy top blocks (`leaves` = small or large). The 4 horizontal neighbours of each leafy block are
+- Source: grown bamboo's leafy top blocks (`leaves` = small or large). The 4 horizontal neighbors of each leafy block are
   "pseudo leaf" positions that behave like a leaf block for IW's leaf pile drops: periodic drop with the same chance as
   other trees, dropping Twigs bamboo leaves. A position occupied by any block other than air does not drop.
 - Trigger: bamboo random-ticks only while it can grow (stage 0), so a grown stalk never ticks. Hook IW's leaf-pile timer,
@@ -493,8 +533,9 @@ lit state is set the way flint and steel does it.
   reading IW's leaf pile code.
 - Full block: a new 8-layer block whose layers 5 to 8 are the 4-layer model stacked on a full 4-layer base (model JSONs
   only, no new texture). Placing a 5th layer on 4 Twigs bamboo leaves converts to the new block; it fills and walks like any
-  leaf stack (G7.4). Id in Creative Compat's namespace (ids follow the owning mod; check Twigs' licence before copying
+  leaf stack (G7.4). Id in Creative Compat's namespace (ids follow the owning mod; check Twigs' license before copying
   its models).
+- **State: built 2026-11-17 (lane L2, G10; not installed).**
 
 **G7.10 Snow melts by layer.** A melt removes one snow layer; the chance per layer is its own key (`[melting]
 snowLayerMeltChance`, higher than `meltChance`; proposal 0.8). Open decision 6 covers the Salt Melt and dispenser.
@@ -548,6 +589,7 @@ shield icon missing from the key (the knockback resistance entry); the effect sc
   Foxes and bees stay exempt from the slowdown; whether they also avoid piles, check at build (foxes hide in berry
   bushes; proposal: they may path through). Hole: mobs already standing in a pile, and piles across a whole forest
   floor, can leave mobs stuck in place; watch for it in the scratch run.
+- **State: jump, fall, thorns, overlay and pathing built 2026-11-17 (lane L2, G10; not installed).**
 
 **G7.14 Third-round answers (2026-11-16).**
 - Salt lamps (Vintage's 17 and The Salt's Large Salt Lamp) keep their names; only the decor in G7.13 becomes Chiseled.
@@ -577,8 +619,8 @@ shield icon missing from the key (the knockback resistance entry); the effect sc
     owns seasons and time; memory `creative-delight-routing`) and weather (rain, clear sun). Covers: hook point (random
     tick target side, or G7.1's chosen method), cost per tick, what is readable on the server (season API, sky light, day
     time), interaction with snowfall placing snow back, and with vanilla light melting (off).
-  - Audit 2 (behaviour): a table of every biome in the pack (vanilla and Terralith and the rest) with today's melting and
-    freezing behaviour (snowfall, ice formation, the IW snowy and frosty ticks, Melting's tags) and what ambient melting
+  - Audit 2 (behavior): a table of every biome in the pack (vanilla and Terralith and the rest) with today's melting and
+    freezing behavior (snowfall, ice formation, the IW snowy and frosty ticks, Melting's tags) and what ambient melting
     would change there.
   - Until the audits are done and approved: packed ice, blue ice, cryosol and IW permafrost **never melt from ambient
     conditions**, and no ambient melt path is added for any block. Heat-source melting (G7.3) is unaffected.
@@ -589,15 +631,263 @@ melting except from salt**: no fire, no lava, no ambient, no heat-source (G7.3) 
 sources. Salt keeps the rules already decided: packed ice and cryosol are saltable (a step down: ice, dirt); blue ice
 and permafrost are not saltable (E1, G7.11), so in practice they do not melt at all until the audit. Build: drop them
 from the fire and lava target path (a `salt_only` flag on `meltable_slow`, or move the fire and lava tiers off them),
-and keep them out of `extraRandomTickBlocks` (nothing needs to tick them). Current behaviour changes: packed and blue
+and keep them out of `extraRandomTickBlocks` (nothing needs to tick them). Current behavior changes: packed and blue
 ice stop melting beside fire and lava (today `slowFireRange` 1, `slowLavaRange` 2). Changelog bullet at build.
+
+### G8. Rulings of 2026-11-17
+
+- G7.1 method (owner, 2026-11-17): **sources find, targets schedule** ((c) without a registry, plus (d)). Heat sources
+  (fire tag, lava, magma) scan their reach on their own tick, as magma does today; each target found schedules its own
+  melt ticks (vanilla scheduled ticks, saved by the game) at a configurable interval until it is gone or out of reach.
+  No per-chunk source set, no new save data. G7.3 builds on it: packed ice, blue ice, cryosol and permafrost leave
+  `extraRandomTickBlocks`. The perf comparison of G7.1 is queued for a later run, not run before the build.
+- Order of execution: [plan_exec_1117.md](plan_exec_1117.md).
+
+### G9. Melting build of 2026-11-17 (lane M1; Creative Common)
+
+Built in Creative Common (`melting/Melting.java`, `MeltTags`, `SaltableTooltip`, `mixin/BiomeMeltMixin`,
+`MeltingBlockStateMixin` scheduled tick, `[melting]` keys, `melting_tags.js`): G8 method, G7.2 and G6 A (magma),
+G7.3 with G7.15 (slow tier on the source path, heat off), G7.10 and G6 6 (snow by layer, 3 per salt use), G7.11
+(saltable tag, saltProducts, tooltip), G6 4b (keeps_snow). Writeup [melting.md](melting.md); rows SQ-PS15-17 to -23,
+CQ-PS15-04, perf SQ-MELT-P2 (queued). Points the plan left open, built as proposed and **assumed** (owner to confirm):
+- **assumed:** `meltTickInterval = 200` (10 s, each tick 75 to 125 percent of it), and each melt tick rolls the
+  chance (`meltChance` 0.4, `snowLayerMeltChance` 0.8, `slowMeltChance` 0.05) instead of melting for certain.
+- **assumed:** G7.15 against G8: the four slow blocks leave `extraRandomTickBlocks` and sit on the source path, but
+  heat skips the whole slow tier while `[melting] slowHeatMelting = false` (default). Salt blocks scan on their own
+  random tick so they still find packed ice and cryosol. With the switch on, a fire that does not tick (torch) next to
+  them still melts nothing.
+- **assumed:** lava scans on its own tick except in ultra-warm dimensions (lava seas; Nether ice still finds lava on
+  its random tick).
+- **assumed:** magma's instant zone (2) fires on snow placement, on magma's tick and on the snow's melt tick, not on
+  every snow random tick (a magma check per snow random tick costs too much in snowy biomes). The snow and ice guard
+  uses the `fireRange` sphere on the server only; world generation is not checked. The magma tag holds only
+  `minecraft:magma_block`.
+- **assumed:** a salt block's tick removes 1 snow layer; a snow block hit by salt (tick or use) first becomes 8 layers
+  (heat still melts it whole). "Snow" for keeps_snow and the instant zone is `#minecraft:snow` (layers, snow block,
+  powder snow).
+- **assumed:** saltable = the meltable set (ice, frosted ice, Rare Ice, snow, snow block, powder snow) plus packed ice
+  and cryosol. The tooltip line is gray (`col.norm` role).
+- Not built: IW snowy conversion near magma (G7.2), E1 frozen decor (row `#9`), the ambient audits (G7.14).
+
+### G10. Layers build of 2026-11-17 (lane L2; Creative Compat, Creative Devtools)
+
+Built in Creative Compat (`surface/FallingLayers`, `FallingLayerEntity`, `FullBambooLeavesBlock`, `BambooLeafDrops`,
+`LayerMotion`, `LeafThorns`, `LeafOverlay`; mixins `SnowLayerFallMixin`, `TwigsBambooLeavesMixin`, `IeSawdustFallMixin`,
+`SuppFodderFallMixin`, `BambooLeafDropMixin`, `LeafPilePathMixin`, `McaLeafPilePathMixin`, `LayerJumpMixin`; keys in
+`[surface.passthrough.layers]`, sync format 4) and Creative Devtools (bench cold case, optional Compat). Rows
+SQ-PS15B-13 to -22, CQ-PS15B-03. Not installed.
+- G7.5: Immersive Weathering's sand, red sand, ash layers and leaf piles are already `FallingBlock`s with their own
+  stacking falling entity, and Supplementaries ash is a `FallingBlock`: left alone. The rest (tag
+  `creativecompat:falling_layers`: snow, `vintagedelight:salt`, Twigs bamboo leaves, the full bamboo leaves, IE
+  sawdust, Supplementaries fodder) keep their state in `updateShape` when the block below is free and fall at the
+  end of the level tick (no scheduled tick: G9's melt ticks own that slot); snow and salt also on a random tick
+  (floating layers in old chunks). Landing merges up to the most layers, the rest on top; snow at 8 goes through
+  `SnowLayers.fullToBlock`; items drop when it cannot land (snow as snowballs). Snow on leaves stays (leaves are not
+  free); it falls when the leaves go. Switch `layersFall`.
+- G7.9: `creativecompat:bamboo_leaves_full` (layers 5 to 8, no item, drops Twigs bamboo leaves per layer in code).
+  Twigs is All Rights Reserved: own model JSONs (a 5 px base and Twigs' 1 to 4 layer heights on top) that reference
+  Twigs' textures; no file of Twigs copied. Leafy bamboo random-ticks (mixin) and drops on free sides.
+- **assumed:** `snowJumpFactor` 0.67 (a 0.63-block hop, powder snow's), `snowFallSpeed` 0.12 (powder snow's fall);
+  `leafJumpLayers` 5 (G4c's "above half height"), `leafJumpFactor` 0.9 (about 1.05 blocks, clears a 1-block step),
+  leaf fall as a cap `leafFallSpeed` 0.24 instead of the plan's `leafFallFactor` (a per-tick multiplier compounds below
+  snow's speed); both leaf values wait for the G7.13 eval (SQ-PS15B-16).
+- **assumed:** `thornChance` 0.25 (no value in the plan); thorns are checked once per `thornCooldownTicks` while the
+  speed test passes; speed is the tick-to-tick distance of the server player with a 10 percent margin. Immersive
+  Weathering's own spruce pile thorns still apply on top (leggings stop those).
+- **assumed:** mobs see a deep pile as `DAMAGE_OTHER` (a berry bush: impassable at the default malus, foxes path it).
+  The exempt tag is per tier, so rabbits and cats are also exempt from snow layers' slowdown.
+- **assumed:** `bambooLeafMaxLayers` 4 for natural drops (IW's own piles stop at 3); 5 to 8 by hand. The overlay
+  shows in first person in a leaf pile of 2 or more layers, opacity 0.7 x layers / max, tiled 64 GUI px.
+- Owner ruling 2026-11-17: Twigs bamboo leaves use the same rising 8-layer scale as the full block (`PassGrowth.layersMax`
+  returns 8 for them), so 1 to 4 Twigs layers walk, overlay and show as 1 to 4 of 8 and the speed falls steadily to 0.60x
+  at 8 (was 0.60x at 4 Twigs layers, 0.77x at 5 of the full block).
+- Not built: seeing out from inside a leaf pile (render without face culling, G4e). Devtools: `/cdevreload compat`
+  existed (E2); 1115b #10 (in-place save not seen by Forge's watcher) is unchanged and still the owner's question.
+
+### G11. Owner rulings on the assumptions, 2026-11-17 (planned, not built)
+
+Answers to the assumptions of G7.4, G9, G10, raspberry_pie.md 12.5 and lane F2. Each item names its TODO row.
+
+- **Config reload (1115b `#10`, Common):** Creative Common runs its own watcher on `config/` (MODIFY and CREATE, so
+  rename saves are seen), debounced 1 s, and runs each Creative mod's reload path (the `CompatConfigReload` way: re-read,
+  correct, reset caches, post `ModConfigEvent.Reloading`) for our own config files only. Cause: plan_post_scratch_1115b.md E3.
+- **Melt pace (`#20`, Common):** `meltTickInterval` 100 (was 200), chance roll kept.
+- **Slow tier (`#20`, Common; replaces G7.15 and the G9 "salt only" build):** packed ice, blue ice and IW cryosol and
+  permafrost melt only from lava and magma, and from salt for packed ice and cryosol. Packed ice and cryosol melt within a
+  close range of lava or magma; blue ice and permafrost only in direct contact with lava, and step down one tier (blue ->
+  packed, permafrost -> cryosol). Salt keeps stepping packed ice and cryosol down; blue ice and permafrost are not saltable.
+- **Hot places (`#20`, Common):** in the Nether, packed ice and everything below it (ice, snow, cryosol and the IW
+  counterparts) take melt ticks rapidly and skip the other melt checks (no heat source needed); ice and snow in arid and
+  tropical biomes do the same. Blue ice and permafrost still melt only next to lava, Nether included.
+- **The End (`#20`, Common):** melting there happens only through direct block contact: a source melts only the
+  blocks touching it (no reach, no scan range), salt and lava included.
+- **Fire in the End (`#22`; Common for the fire block, Creative Delight for campfires):** ordinary fire
+  (`minecraft:fire`) cannot exist in the End: flint and steel, fire charges, lava spread and lightning place none, and
+  any that appears goes out at once. Campfires cannot be lit in the End (torch, flint and steel, fire charge, placed lit,
+  dispensers). Soul fire and soul campfires are exempt.
+- **Magma (`#20`, Common):** built zone kept; modded magma-like blocks join the magma tag (list from the dump at build).
+- **Thorns (`#23`, Compat):** a prick needs speed: walking or sprinting speed in a full pile, sprinting speed in a
+  partial pile; chance 0.25 and the armor rule kept.
+- **Mobs and snow (`#23`, Compat):** light mobs stand on top, other mobs sink; mobs can climb out of snow layers, and
+  pathfinding plans over the top of snow layers unless the mob has already sunk in.
+- **Kept as built:** snow and leaf slowdown 0.40 / 0.60, snow jump and fall at powder snow's values, leaf jump and fall
+  until eval SQ-PS15B-16, the salt, campfire, layer and melting detail bundles of G9, G10 and the M2 notes.
+- **Cooked Nether Wart (`dishes/meals #59`, Creative Delight):** its bowl is carried into the dish: no crafting
+  remainder in Warped Moldy Meat and the heatless Strider Moss Stew craft.
+- **Licks (`#21`, Creative Delight):** any placement after world generation makes a lick (player, dispenser,
+  schematicannon, deployer); only world-generated Rock Salt Blocks are not licks.
+- **Diet Log (`#24`, solRaspberryPie):** item icons for one-time unlocks and permanent buffs; slot rungs keep the chosen
+  effect's sprite; the key's effect-slot entry scrolls through the effects.
+  Built 2026-11-17 (solRaspberryPie jar, not installed; [raspberry_pie.md](raspberry_pie.md) 12.5, CQ-RPI-46): unlock and
+  buff rungs keep the configured items; a filled slot rung draws its chosen effect's sprite and names it in hover and
+  list text, an empty slot keeps the `[icons] slot` item; the key's Effect slot icon cycles through the loaded pool
+  effects. **assumed:** cycle period 1 second, fixed (no config). **assumed:** pool order as in the ladder file.
+  **assumed:** "scrolls" = the icon steps in place, not a sliding strip. **assumed:** empty slot rungs keep the slot item.
+
+**Lane D build, 2026-11-17 (Creative Delight, built, not installed; campfire `#22`, licks `#21`, `dishes/meals #59`, E3):**
+campfires in the End: `campfire/CampfireEnd` refuses flint and steel and fire charge clicks, `CampfireTorch` refuses
+torches, and the lit tick (`CampfireRainMixin`) puts out a campfire lit any other way; switch `[campfire] endUnlightable`
+(mirrored). Licks: hearth `mixin/BlockPlaceLickMixin` on `BlockBehaviour.onPlace` swaps every Rock Salt Block set in a
+loaded chunk for the placed twin (player, dispenser, Deployer, Schematicannon, commands); the player-only place event is
+gone. Cooked Nether Wart: Warped Moldy Meat and the heatless Strider Moss Stew `consumeIngredient` the Cooked Nether
+Wart (no bowl back); CD `mealCraft` returns its recipe. E3: Salt Melt `layer0` `salt:item/raw_rock_salt`, salt.md 7.2 per
+G2h. Writeups: salt.md 7.2, 8.1; creative_delight.md 34 (campfire). Rows SQ-PS15-30, -31; SQ-SALT2-19 (rewritten), -22;
+SQ-BBQ-12 (pass changed), -13; SQ-PS15-07 icon text.
+- **assumed:** a campfire lit by a route other than a player click (placed lit, dispenser, burning projectile, command,
+  other mods) is put out on its first lit tick (fizz and dowse smoke) rather than blocked at each source.
+- **assumed:** campfire click refusal covers flint and steel and fire charge items by class (`FlintAndSteelItem`,
+  `FireChargeItem`); modded igniters fall to the tick rule.
+- **assumed:** "soul" campfire = registry path contains "soul" (as `CampfireTorch`).
+- **assumed:** switch `[campfire] endUnlightable`, default true.
+- **assumed:** lick mechanism: `BlockBehaviour.onPlace` (never called by world generation, which writes proto chunks);
+  `/setblock`, `/fill` and structures placed after generation (`/place`, structure blocks, mods writing into loaded
+  chunks) make licks; piston pushes (old state `moving_piston`) and Create contraptions (moving flag) do not.
+- **assumed:** the bowl suppression is per recipe (`consumeIngredient`), not a change to Cooked Nether Wart's remainder;
+  other recipes (Nether Roll) still hand the bowl back.
+
+**Lane P build, 2026-11-17 (Creative Compat, built, not installed; thorns and mobs in snow, `#23`):**
+thorns: `LeafThorns` divides the tick-to-tick speed by the walk factor of the pile the player is in (not the 8-layer
+factor) and asks `LayerMotion.thornPrick`: a full pile (layers at the pile's maximum) needs `thornMinSpeed` 1.0, a pile
+of `thornLayers` 6 to 7 needs new `thornPartialMinSpeed` 1.3; chance, armor rule, cooldown unchanged. Snow:
+`SnowLayers.standsOn` = leather boots (any wearer) or a light mob; `mixin/SnowMobMixin` (LivingEntity
+`handleRelativeFrictionAndCalculateMovement` RETURN) makes a sunk mob climb at 0.2 blocks per tick on a horizontal
+collision and recomputes a path whose next node steps up onto walk-through snow; `mixin/SnowPathMixin` (NodeEvaluator
+`prepare` / `done`, so MCA's node maker too) marks a sunk mob's search, during which `LeafPilePathMixin` /
+`McaLeafPilePathMixin` return `OPEN` for walk-through snow and `SnowLayers.collision` gives null-entity contexts no
+shape (floor heights). New keys in `[surface.passthrough.layers]` (server side, not in the sync packet, format stays 4):
+`thornPartialMinSpeed`, `snowLightVolume`, `snowMobClimb`, `snowSunkPathing`; entity tag `creativecompat:snow_layer_light`.
+Writeups: plan_passthrough.md 2.1, blockrunner.md 3.10 table row and limits. Rows SQ-PS15B-17 (rewritten), -23 to -25.
+Headless `tools/test_passthrough.sh` ALL 306 OK (5 new G11 cases).
+- **assumed:** "light" = entity tag `creativecompat:snow_layer_light` (fox, rabbit, endermite, silverfish) or a hitbox
+  width x width x height of at most `snowLightVolume` 0.3 cubic blocks (rabbit, fox, cat, ocelot, chicken, parrot, frog,
+  most babies light; wolf 0.31, pig, sheep, players and zombies heavy). Players are never light (leather boots only).
+- **assumed:** `#minecraft:powder_snow_walkable_mobs` no longer makes a mob stand on top (in this pack it holds Alex's
+  Mobs tigers, bison and snow leopards); powder snow itself is unchanged.
+- **assumed:** "sprinting speed" = 1.3 x walking (vanilla's +30 percent), 10 percent margin kept; in a partial pile the
+  server's sprint flag also passes from walking speed up, so a slowed sprint still counts. "Full pile" = the pile's own
+  maximum (8 on the shared scale; Twigs bamboo leaves at 4 are partial).
+- **assumed:** sunk = feet in a walk-through snow layer more than 0.05 below its top. Climbing out: mobs only (players
+  keep the weaker jump), ladder speed 0.2, only while the feet are in the snow (at most one block up), switch
+  `snowMobClimb` true.
+- **assumed:** "plans over the top" = vanilla's own snow pathing for mobs that are not sunk (1 to 4 layers open, 5 to 7 a
+  block to step onto); no change for them. A stale over-the-top path of a sunk mob is recomputed through vanilla's
+  `recomputePath` (at most once per second). Switch `snowSunkPathing` true.
+- **assumed:** `snowLightVolume` is read from each side's own toml (not synced): only server mobs use it, the client
+  moves only the player, who is never light.
+
+**Lane C1 build (G12), 2026-11-17 (Creative Common, built, not installed; melting `#20`, End fire `#22`, E1 `#9`):**
+`melting/Melting.java`, `MeltTags` (tags `lava_only`, `sluggish`, biome tag `creativecommon:melting/hot`), new
+`mixin/EndFireMixin`, `CommonConfig` `[melting]`, `melting_tags.js`, block_dict keys; instance toml and
+`configs_edited/` rewritten with the new defaults. Pace: `meltTickInterval` 100. Slow tier: G7.15's salt-only freeze
+and `slowHeatMelting` / `slowFireRange` removed; packed ice and cryosol take magma within new `slowMagmaRange` 2 and
+lava within `slowLavaRange` 2, blue ice and permafrost (tag `lava_only`) only touching lava, one `slowSteps` step;
+fire that is not magma never melts the slow tier; salt unchanged. Hot places: `isHot` / `hotTick`, new
+`hotMeltTickInterval` 20; packed ice and cryosol placed in the Nether start ticking from `onPlaced`. The End: every
+reach clamped to 1 (`endContactOnly`). End fire: `Level.setBlock` refuses `minecraft:fire` in the End (`endNoFire`),
+old fire goes out on its scheduled tick. Magma tag: AP Molten Nether Bricks (the dump's only magma-like block; light 3,
+given random ticks). E1: `meltProducts` (22 rows: 16 IW snowy -> plain, the 4 frosty, thin ice -> water, coarse snow ->
+gravel; frost, icicle, snow bricks -> air), shared properties now copied by name too (Quark vertical slab types), salt
+falls back to the heat product, `sluggish` snow bricks at `sluggishMeltFactor` 0.25 and in `ultrawarm_instant`, AP
+packed ice family (7) in the slow tier with `slowSteps` rows for the 3 full blocks, frozen prismarine left out; all
+decor saltable. The Salt's `salt:meltables` already follows `saltable` (Creative Delight `salt/block_tags.js`, M2), so
+E1's tag edit there is done. Fix found on the way: vanilla stairs pass their random tick to the base block's state, so
+the target path now checks the ticked state is the one in the world. Writeup [melting.md](melting.md) 1 to 7; rows
+SQ-MELT-11 to -20, CQ-MELT-01 (MELT.qb section 3); SQ-PS15-22 and -08 superseded. Headless `tools/test_melting.sh` ALL 34 OK.
+- **assumed:** hot interval `hotMeltTickInterval` 20 ticks (1 s, each 15 to 25), the usual chance rolled on each.
+- **assumed:** "arid and tropical biomes" = Creative Calendar's `arid` and `tropical` season types (tags
+  `creativecalendar:seasons/arid`, `/tropical`); `dry` (savannas, shrublands) is not included; without Creative Calendar
+  no biome is hot. Read at the target's noise biome (no biome blending).
+- **assumed:** in arid and tropical biomes only the meltable tier is hot (ice, snow, frozen decor); packed ice and cryosol
+  there still need lava or magma. In the Nether every target but blue ice and permafrost is hot.
+- **assumed:** snow resting on blue ice or permafrost is not melted by a hot place (G6 4b's ambient rule kept), Nether
+  snow still vanishes on placement.
+- **assumed:** "close range" for packed ice and cryosol = 2 for both lava and magma (the old `slowLavaRange`); magma
+  does not count as "direct contact" for blue ice and permafrost (lava only).
+- **assumed:** in ultra-warm dimensions lava scans only its touching blocks (the old rule skipped the scan entirely; blue
+  ice beside Nether lava needs the touch).
+- **assumed:** the End: magma's instant zone shrinks to touching; magma's snow and ice guard to 1; `endContactOnly`
+  switch, default true. Only `minecraft:the_end` counts (no modded End-like dimension).
+- **assumed:** End fire is refused at `Level.setBlock` on both sides with no sound or message (a fizz there would play
+  every tick under each End crystal); a player's flint and steel still loses durability. `endNoFire` switch, default
+  true; independent of `[melting] enabled`. Other fire blocks (Architect's Palette nether brass fire, Creative Magic
+  dark fire, MCA infernal flame) are not covered; only `minecraft:fire` is named in the ruling.
+- **assumed:** Molten Nether Bricks join both the magma and fire tags and get random ticks (`extraRandomTickBlocks`), so
+  they melt like magma (snow within 2 at once, snow and ice guard); no other block in the dump is magma-like (Create
+  scorchia, Dustrial Decor cinder blocks are plain stone).
+- **assumed:** E1 decor products: snowy walls -> Immersive Weathering's `stone_wall` (IW's own un-snow map), snowy
+  vertical slabs -> Quark's plain vertical slabs (not in IW's map); a missing product mod leaves air. Thin ice, frost,
+  icicle and the frosty blocks melt to their row or air in the Nether as a hot place. IW thin ice gets forced random
+  ticks; frost, icicle, snowy and frosty blocks are left to their own (IW random ticks them).
+- **assumed:** all frozen decor and the AP packed ice family are saltable (B8 "both"); salt on an AP shaped packed ice
+  block leaves air, on a full one ice.
+
+**Lane C2 build, 2026-11-17 (Creative Common, built, not installed; config reload, 1115b `#10`):** new package
+`config/`: `OwnConfigWatcher` (started at load complete on both sides) takes every COMMON and CLIENT file under
+`config/` whose mod id is ours, removes night-config's watch on it and watches its folder for MODIFY and CREATE;
+`OwnConfigLogic` (Forge-free: own ids, 1 s debounce per file, content guard); `ConfigReload` (Forge's watcher path:
+load, back up and correct, save, `afterReload`, dispatch Reloading to the owning mod; `reloadMod(modId)` public).
+Compat's `CompatConfigReload` and `/cdevreload compat` left as they are. Writeup creative_devtools.md "Own config
+watcher", CDV-08; rows SQ-PS15B-26, -27, CQ-PS15B-04 (PS15B.qb section 4; SQ-PS15B-12 note); skill gotcha updated.
+Headless `tools/test_config_watcher.sh` ALL 23 OK. Changelog bullet under Performance & Stability.
+- **assumed:** own mod ids = the Creative jars (common, compat, delight, brewing, equipment, engineering, magic, labels,
+  worldgen, calendar, devtools, loot), solraspberrypie, exposure, powergrid, tempad and the in-tree members with their
+  own toml (farmersdelight, hearthandharvest, miners_delight, rusticdelight, roll_delight, delightful, salt, vinery,
+  brewinandchewin, babymobs, moremooblooms). Third-party mods (exposureextras, exposure_polaroid, Quark, ...) keep
+  Forge's watcher.
+- **assumed:** double reloads are avoided by taking the file away from Forge (`FileWatcher.removeWatch`), not by
+  matching Forge's events; world server configs (`serverconfig/`) are not covered (Forge's watcher as before).
+- **assumed:** loop guard = content fingerprint (CRC32 + length) of what was last applied, recorded at start and after
+  every reload, including the correction save; an unchanged file (touch, own save) does not reload.
+- **assumed:** a file that fails to parse is logged and keeps its old values (Forge would throw on its watcher thread);
+  no retry until the next save.
+- **assumed:** off switch is a JVM argument `-Dcreativecommon.configWatcher=false` (no toml key, so the watcher never
+  depends on a file it reloads).
+
+### G13. Owner follow-ups of 2026-11-17 (built)
+
+- Packed ice -> ice and cryosol -> dirt confirmed on every path (heat and hot places use `slowSteps`, salt
+  `saltProducts` then `slowSteps`); no change needed.
+- Packed ice and the slow tier melt rapidly in the Nether: hot ticks roll `meltChance` (0.4) for the slow tier, not
+  `slowMeltChance` (0.05), so a step takes about 2.5 s instead of about 20 s.
+- Dry biomes join the hot group: `#creativecalendar:seasons/dry` (savannas, shrublands) in `#creativecommon:melting/hot`
+  (block_dict `b.t_biome_seasons_dry`). Ice and snow only there, as in arid and tropical.
+- Salt Melt icon back to `salt:item/salt`: `kubejs/assets/salt/textures/item/salt.png` is the pack's recolor of The
+  Salt's salt item (its shape, Vintage Delight's pink palette, `palette_swap.py`), and `salt:salt` is merged into
+  Vintage's Salt and hidden, so the texture is free. Supersedes E3.
+- Light mobs (`#creativecompat:snow_layer_light`): cats, ocelots, spiders and cave spiders, Neapolitan plantain spider,
+  every bird (chicken, parrot, Alex's Mobs bald eagle, blue jay, crow, hummingbird, potoo, roadrunner, seagull,
+  soul vulture, sunbird, toucan; ducks and geese), bat, bee, allay, frog, and small modded mobs picked from
+  the entity dump: Alex's banana slug, capuchin monkey, cockroach, crimson mosquito, fly, jerboa, leafcutter ant,
+  mudskipper, platypus, raccoon, rain frog, rattlesnake, skunk, sugar glider, tarantula hawk, terrapin, Tasmanian
+  devil; Quark crab and stoneling; gingerbread man. Emu and shoebill are heavy (owner, 2026-11-17, though they are
+  birds); monkeys bigger than a capuchin, anteater, maned wolf, kangaroo and gazelle stay heavy.
 
 ## Not decided or not in this pass
 
 Still on the owner list, unchanged: SQ-QN-02 elytra feel (LOOK), CQ-PWG-66 hookup rewrite, SQ-NSM-04 fixture (tooling),
 SQ-RDX-13 (needs a pre-11-02 save), Power Grid client joining a server without it (registry crash, owner note),
 SQ-CDNS-12 / CQ-HOP-01 notes, SQ-HH-474 (see B7). SQ-HOP-05 waits on the pass-through session (Compat owner).
-Behaviour-neutral fixes from the run (SQ-MELT-09, -P1, SQ-SPD-08, SQ-BBQW-02s, SQ-SLK-01) are already built and re-run.
+Behavior-neutral fixes from the run (SQ-MELT-09, -P1, SQ-SPD-08, SQ-BBQW-02s, SQ-SLK-01) are already built and re-run.
 The write-back of the run's "to write back" rows (row text fixes) is separate.
 
 ## Done means (per step)

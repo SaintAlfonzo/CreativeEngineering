@@ -16,16 +16,15 @@ import java.util.List;
  * the one slot that always holds food. The mixins redirect that call here: same lines and position, drawn
  * with Forge's overload that carries the hovered slot's stack.
  *
- * Callers: patcherMod's {@code CckCookingGuideMealTooltipMixin} / {@code CckBrewingGuideMealTooltipMixin}, and Creative
- * Delight's {@code farmersdelight.CookingPotMealTooltipMixin} / {@code farmersrespite.KettleMealTooltipMixin}
- * (moved there 2026-10-27, CD hard-depends on patcherMod).
+ * Callers: Creative Common's {@code CckCookingGuideMealTooltipMixin} / {@code CckBrewingGuideMealTooltipMixin}, and Creative
+ * Delight's {@code farmersdelight.CookingPotMealTooltipMixin} / {@code farmersrespite.KettleMealTooltipMixin}.
  */
 public final class MealSlotTooltip {
 
-    private MealSlotTooltip() {}
+	private MealSlotTooltip() {}
 
-    public static void render(AbstractContainerScreen<?> screen, PoseStack poseStack, List<Component> lines, int x, int y) {
-        Slot slot = screen.getSlotUnderMouse();
-        screen.renderComponentTooltip(poseStack, lines, x, y, slot != null ? slot.getItem() : ItemStack.EMPTY);
-    }
+	public static void render(AbstractContainerScreen<?> screen, PoseStack poseStack, List<Component> lines, int x, int y) {
+		Slot slot = screen.getSlotUnderMouse();
+		screen.renderComponentTooltip(poseStack, lines, x, y, slot != null ? slot.getItem() : ItemStack.EMPTY);
+	}
 }

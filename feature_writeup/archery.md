@@ -2,14 +2,24 @@
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=4f1f9fb3f1fd -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Testing 3), 3 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `gear/archery #2` | Testing | S+ P | Dragon scale bullets unreachable |
+| `gear/archery #5` | Testing | S+ P | Archery leftovers |
+| `loot/tables #10` | Testing | S+ P | NEA quiver enchanted books still in loot |
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
 | Nock Enough Arrows' own recipes removed; every arrow re-made at the fletching table (head + shaft + fin) and on an IE `archery` blueprint | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3, live in 1.0.6); no test ids before this writeup |
 | Shaft tags `#forge:arrow_shaft[/wooden|light|quick|metal|heavy|blazing]` and `#forge:fletching` | DEPLOYED |
-| Fletching from feathers (knife), emu feather → feathers | DEPLOYED |
+| Fletching from feathers (knife), emu feather -> feathers | DEPLOYED |
 | Torch arrow on Quark's item (5 recipes), NEA's torch arrow and quiver hidden; Supplementaries quiver recipe; slingshot takes leather / hemp fabric / canvas | DEPLOYED |
 | `archery` and `bullet` blueprints | DEPLOYED; the archery blueprint needs the trader-only Ethereal Arrow, kept on purpose (F3) |
-| NEA's Stockpile, Recovery and Cycle enchantments taken out (mixins, MoreJS filters, red tooltip on books) | DEPLOYED; the `isDiscoverable` override (F6) fixed in 1.0.9 (SRG `m_6592_`), not yet checked in game (`pack/release #4`); trade leak (F9) FIXED 2026-11-01 (`isTradeable` override, patcherMod built, not installed; `loot/tables #10`) |
+| NEA's Stockpile, Recovery and Cycle enchantments taken out (mixins, MoreJS filters, red tooltip on books) | DEPLOYED; the `isDiscoverable` override (F6) fixed in 1.0.9 (SRG `m_6592_`), not yet checked in game (`pack/release #4`); trade leak (F9) FIXED 2026-11-01 (`isTradeable` override, Creative Common built, not installed; `loot/tables #10`) |
 | IE armor-piercing bullets from a dragon scale (64 per scale) | DEPLOYED unreachable; moved to the `bullet` blueprint (F1), BUILT 2026-10-22, not run |
 | Dedicated-server join kick from NEA's fletching recipe book (`NockRecipeBookSync`) | DEPLOYED; belongs to fixes and compat (backlog row 10), noted here because it's NEA |
 
@@ -40,7 +50,7 @@ material classes (wooden, light, quick, metal, heavy) that gate the better arrow
 
 ### 2.1 Arrows
 
-Fletching table: head + shaft + fin → count. The IE `archery` blueprint takes the same three items for the same
+Fletching table: head + shaft + fin -> count. The IE `archery` blueprint takes the same three items for the same
 count. "Any" shaft = `#forge:arrow_shaft`; fin is `#forge:fletching` unless stated.
 
 | Arrow | Mod | Head | Shaft | Fin | Count | Other routes |
@@ -48,7 +58,7 @@ count. "Any" shaft = `#forge:arrow_shaft`; fin is `#forge:fletching` unless stat
 | Arrow | vanilla | flint | any | | 6 | vanilla grid recipe (4) kept |
 | Spectral Arrow | vanilla | glowstone dust | an arrow | glowstone dust | 2 | vanilla grid recipe kept |
 | Shark Tooth Arrow | Alex's Mobs | shark tooth | any | kelp | 10 | AM's own recipe kept |
-| Torch Arrow | Quark | coal | wooden | | 4 | smelt or campfire an arrow (1); arrow + flint and steel (flint and steel kept, damaged) shapeless or by Deployer; 3 arrows + torch → 3 |
+| Torch Arrow | Quark | coal | wooden | | 4 | smelt or campfire an arrow (1); arrow + flint and steel (flint and steel kept, damaged) shapeless or by Deployer; 3 arrows + torch -> 3 |
 | Redstone Torch Arrow | NEA | redstone torch | any | | 2 | |
 | Soul Torch Arrow | NEA | soul torch | any | | 2 | |
 | Blossom Arrow | NEA | bone meal | wooden | | 3 | |
@@ -70,7 +80,7 @@ count. "Any" shaft = `#forge:arrow_shaft`; fin is `#forge:fletching` unless stat
 | Paint Arrow | NEA | white wool | any | | 6 | NEA's dye recipe |
 | Dousing Arrow | NEA | water bottle | metal | | 3 | |
 | Drill Arrow | NEA | iron / steel drill head (IE) | heavy | | 32 / 64 | |
-| Split Arrow | NEA | | | | | grid: 6 arrows + electrum or brass wire → 2; blueprint: **4** arrows + wire → 2 (F2) |
+| Split Arrow | NEA | | | | | grid: 6 arrows + electrum or brass wire -> 2; blueprint: **4** arrows + wire -> 2 (F2) |
 | Balloon Arrow | Cloud Storage | | | | | balloon + arrow, shapeless |
 | Cupid, Ethereal, Growing | NEA | | | | | wandering trader only |
 
@@ -89,7 +99,7 @@ count. "Any" shaft = `#forge:arrow_shaft`; fin is `#forge:fletching` unless stat
 
 The shaft class only decides which recipe accepts it; it doesn't change the arrow.
 
-Fletching: feather on a cutting board with any knife → 2 arrow fletchings. Emu feather on a cutting board → 2
+Fletching: feather on a cutting board with any knife -> 2 arrow fletchings. Emu feather on a cutting board -> 2
 feathers. So one feather makes 12 arrows at the fletching table (4 in the crafting grid).
 
 ### 2.3 Blueprints (IE Engineer's Workbench)
@@ -99,12 +109,12 @@ feathers. So one feather makes 12 arrows at the fletching table (4 in the crafti
 | `archery` | echoing + ethereal + reinforced arrow over 3 blue dye + 3 paper, or over an empty schematic | every arrow in 2.1 |
 | `bullet` | gunpowder + empty casing + gunpowder over an empty schematic | IE's own cartridges, the dragon scale armor-piercing recipe |
 
-Any blueprint + an empty schematic → 2 copies.
+Any blueprint + an empty schematic -> 2 copies.
 
 ### 2.4 Bullets
 
 [bullets.js](../kubejs/server_scripts/equipment/bullets.js) adds one recipe: 64 empty casings + 32 gunpowder + a dragon
-scale → 64 armor-piercing cartridges, in blueprint category `bullet` (was `projectiles`, which nothing made; F1).
+scale -> 64 armor-piercing cartridges, in blueprint category `bullet` (was `projectiles`, which nothing made; F1).
 IE's own cartridge recipes are untouched.
 
 ### 2.5 Removed or hidden
@@ -115,7 +125,7 @@ IE's own cartridge recipes are untouched.
   quiver and Quark's torch arrow are used instead). Supplementaries quiver recipe: `TCT / TCT / _T_`, T = leather,
   hemp fabric or canvas, C = copper ingot.
 - Enchantments: Stockpile, Recovery, Cycle.
-  - patcherMod mixins make each one not discoverable, not appliable at the enchanting table and not allowed on books.
+  - Creative Common mixins make each one not discoverable, not appliable at the enchanting table and not allowed on books.
   - MoreJS filters drop them from the enchanting table's offers and from librarian book trades
     ([enchants.js](../kubejs/server_scripts/magic/enchants.js)). The trade filter only reaches vanilla's
     `EnchantBookForEmeralds`; Dynamic Villager Trades builds librarian book offers itself from every enchantment
@@ -167,13 +177,13 @@ IE's own cartridge recipes are untouched.
   recipe for the quiver (it is loot-only there); AR-15 only confirms that JEI shows one recipe.
 - **F9. The books came from trades, not loot.** FIXED 2026-11-01 (`loot/tables #10`).
   No loot table in the dumps or `kubejs/data` names Stockpile, Recovery or Cycle; the random-enchant functions
-  (`enchant_randomly`, `enchant_with_levels`) honour the F6 override (present in the installed patcherMod jar). The
+  (`enchant_randomly`, `enchant_with_levels`) honor the F6 override (present in the installed Creative Common jar). The
   `/dumptrades` dump (2026-10-30) had NEA books in two trade paths the MoreJS filter in `enchants.js` never sees:
   Dynamic Villager Trades librarians (one offer per enchantment whose `isTradeable()` is true, built from vanilla's
   `EnchantBookForEmeralds` listing) and Lightman's Currency cashiers (`enchanted_book_for_coins`, levels 1 to 4, which
   filters the registry on `Enchantment::isTradeable`, javap). Fix at the source: the three NEA mixins also override
   `isTradeable` (SRG `m_6594_`) to false. Every other book trade stays. Villagers that already rolled an NEA book keep
-  that offer (saved in their NBT). Built in patcherMod (`creativeengineering-1.1.04.jar` in `build/libs`), not installed.
+  that offer (saved in their NBT). Built in Creative Common (`creativeengineering-1.1.04.jar` in `build/libs`), not installed.
 
 ### Known limits
 
@@ -197,7 +207,7 @@ IE's own cartridge recipes are untouched.
 - [startup_scripts/items/misc_items.js](../development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/items/misc_items.js) (`creativeequipment:arrow_fletching`), [startup_scripts/_lib/removed_items.js](../kubejs/startup_scripts/_lib/removed_items.js) (NEA quiver and torch arrow).
 - [client_scripts/tooltips.js](../kubejs/client_scripts/tooltips.js) lines 592-618 and 673: one line per arrow.
 - patcherMod: [CycleEnchantmentMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/CycleEnchantmentMixin.java), [StockpileEnchantmentMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/StockpileEnchantmentMixin.java), [RecoveryEnchantmentMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/RecoveryEnchantmentMixin.java), [compat/NockRecipeBookSync.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/NockRecipeBookSync.java) (`CreativeEngineering.java` line 291).
-- `NCH.fletching` (~line 888) and `NCH.ieBlueprint` (~line 1787) in [neoCraftHelper.js](../kubejs/startup_scripts/func/neoCraftHelper.js).
+- `NCH.fletching` (~line 1323) and `NCH.ieBlueprint` (~line 2898) in [neoCraftHelper.js](../development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js) (Creative Common jar). Since 2026-11-16 `ieBlueprint` merges identical inputs (same item or tag and NBT, compared on the emitted JSON) into one counted ingredient through `_mergeBlueprintInputs` (~line 2885); the recipe id is computed before the merge. IE's workbench gives each ingredient the whole pool of its item, so repeated single inputs (2 glowstone, 4 arrows) made the recipe uncraftable. Two different tags that overlap can still starve each other. Headless test: `tools/test_nch_blueprint.sh`.
 - Not here: tipped arrows ([potion_buckets.md](potion_buckets.md) 2.5); the dragon bow and crossbow ([gear_tuning.md](gear_tuning.md), [armor_effects.md](armor_effects.md)).
 
 ## 6. Offline checks
@@ -208,42 +218,46 @@ replacement or a hidden item.
 
 ## 7. In-game test suite
 
-- [ ] **AR-01 Fletching:** cutting board, feather + knife → 2 arrow fletchings; emu feather → 2 feathers.
-- [ ] **AR-02 Plain arrows:** fletching table, flint + stick + fletching → 6 arrows; flint + iron rod + feather → 6.
+- [ ] **AR-01 Fletching:** cutting board, feather + knife -> 2 arrow fletchings; emu feather -> 2 feathers.
+- [ ] **AR-02 Plain arrows:** fletching table, flint + stick + fletching -> 6 arrows; flint + iron rod + feather -> 6.
 - [ ] **AR-03 Shaft gates:** echoing arrow needs an aluminum rod (a stick or iron rod is refused); teleportation needs a
   silver / electrum / gold / rose gold rod; drill arrow a lead or uranium rod; dousing a metal rod.
-- [ ] **AR-04 Torch arrows:** smelt an arrow → Quark torch arrow; campfire → same; arrow + flint and steel in the grid →
-  torch arrow, flint and steel stays with 1 durability less; Deployer with flint and steel on an arrow → same; 3 arrows +
-  torch → 3.
-- [ ] **AR-05 NEA recipes gone:** JEI on a slime arrow → only the pack's fletching and blueprint recipes; the NEA quiver
+- [ ] **AR-04 Torch arrows:** smelt an arrow -> Quark torch arrow; campfire -> same; arrow + flint and steel in the grid ->
+  torch arrow, flint and steel stays with 1 durability less; Deployer with flint and steel on an arrow -> same; 3 arrows +
+  torch -> 3.
+- [ ] **AR-05 NEA recipes gone:** JEI on a slime arrow -> only the pack's fletching and blueprint recipes; the NEA quiver
   and NEA torch arrow don't show in JEI.
-- [ ] **AR-06 Big yields:** reinforced arrow from a dragon scale + steel rod + fletching → 32; drill arrow from a steel
-  drill head → 64.
+- [ ] **AR-06 Big yields:** reinforced arrow from a dragon scale + steel rod + fletching -> 32; drill arrow from a steel
+  drill head -> 64.
 - [ ] **AR-07 Explosive arrow (F5):** TNT + blaze rod (any `#forge:arrow_shaft/blazing`, only the blaze rod today) +
-  fletching → 4, at the fletching table and the archery blueprint; JEI shows the shaft slot as the tag. Recipes:
+  fletching -> 4, at the fletching table and the archery blueprint; JEI shows the shaft slot as the tag. Recipes:
   scratch server PASSED 2026-10-22 (SQ-GM-04, blueprint and fletching take a blaze rod); the JEI view: client.
-- [ ] **AR-08 Split arrow:** grid, 6 arrows around electrum wire → 2; brass wire works too. Workbench with the archery
-  blueprint: 4 arrows + wire → 2 (F2).
-- [ ] **AR-09 Balloon arrow:** grid, balloon + arrow → balloon arrow.
-- [ ] **AR-10 Archery blueprint:** echoing + ethereal + reinforced arrow over an empty schematic → archery blueprint;
-  blueprint + empty schematic → 2 blueprints.
+- [ ] **AR-08 Split arrow:** grid, 6 arrows around electrum wire -> 2; brass wire works too. Workbench with the archery
+  blueprint: 4 arrows + wire -> 2 (F2).
+- [ ] **AR-09 Balloon arrow:** grid, balloon + arrow -> balloon arrow.
+- [ ] **AR-10 Archery blueprint:** echoing + ethereal + reinforced arrow over an empty schematic -> archery blueprint;
+  blueprint + empty schematic -> 2 blueprints.
 - [ ] **AR-11 Workbench arrows:** Engineer's Workbench with the archery blueprint lists every arrow in 2.1; flint +
-  stick + feather → 6 arrows.
-- [ ] **AR-12 Bullet blueprint:** gunpowder + empty casing + gunpowder over an empty schematic → bullet blueprint; the
+  stick + feather -> 6 arrows.
+- [ ] **AR-12 Bullet blueprint:** gunpowder + empty casing + gunpowder over an empty schematic -> bullet blueprint; the
   workbench shows IE's cartridges.
 - [ ] **AR-13 Dragon scale bullets (F1)** (recipe category and input match: scratch server PASSED 2026-10-22, SQ-GM-04, `bullet` only, 64 out; the workbench
-  screen: in game): Engineer's Workbench with the bullet blueprint → the dragon scale recipe is
-  listed; 64 casings + 32 gunpowder + a dragon scale → 64 armor-piercing cartridges.
-- [ ] **AR-14 Enchantments gone:** enchanting table with a book at level 30, many rolls → never Stockpile, Recovery or
-  Cycle; new librarians and cashiers still sell enchanted books, never one of these three (F9); an anvil refuses a book of one. `/give` an enchanted book with Cycle → red "REMOVED
+  screen: in game): Engineer's Workbench with the bullet blueprint -> the dragon scale recipe is
+  listed; 64 casings + 32 gunpowder + a dragon scale -> 64 armor-piercing cartridges.
+- [ ] **AR-14 Enchantments gone:** enchanting table with a book at level 30, many rolls -> never Stockpile, Recovery or
+  Cycle; new librarians and cashiers still sell enchanted books, never one of these three (F9); an anvil refuses a book of one. `/give` an enchanted book with Cycle -> red "REMOVED
   ITEM: DO NOT USE".
-- [ ] **AR-15 Quiver:** JEI on the Supplementaries quiver → the pack's copper recipe; note whether Supplementaries' own
+- [ ] **AR-15 Quiver:** JEI on the Supplementaries quiver -> the pack's copper recipe; note whether Supplementaries' own
   recipe is also listed (F8).
 - [ ] **AR-16 Slingshot:** the Supplementaries slingshot recipe accepts leather, hemp fabric or canvas where it had
   rabbit hide.
-- [ ] **AR-17 Dedicated server join:** join the dedicated server with NEA installed → no
+- [ ] **AR-17 Dedicated server join:** join the dedicated server with NEA installed -> no
   `DecoderException ... readerIndex` kick; the log has `[nock-recipe-book] added server-side RecipeBookType`.
-- [ ] **AR-18 Arrow tooltips:** hover a seeker, split and drill arrow → one line each ("Homes in on entities", ...).
+- [ ] **AR-18 Arrow tooltips:** hover a seeker, split and drill arrow -> one line each ("Homes in on entities", ...).
+- [ ] **AR-19 Repeated blueprint inputs (`tooling/conventions #7`):** Engineer's Workbench with the archery blueprint:
+  2 glowstone dust + 1 arrow -> 2 spectral arrows; 4 arrows + electrum wire -> 2 split arrows (both uncraftable before
+  2026-11-16). Redstone components blueprint: 4 of one stone kind + quartz + redstone -> observer; 3 oak planks +
+  amethyst shard + redstone -> note block. Queue: SQ-AR-01 (recipe JSON), CQ-AR-01 (workbench).
 
 ## 8. History
 
@@ -251,11 +265,16 @@ replacement or a hidden item.
   bullets; shipped with 1.0.3. `NockRecipeBookSync` was first committed 2026-10-02; when it was first built isn't
   recorded.
 - 2026-10-18: this writeup; findings F1 to F8; tests AR-01 to AR-18. No code changed.
-- 2026-10-19: F6 confirmed with `javap` and fixed in patcherMod 1.0.9 (SRG name `m_6592_` in the three NEA mixins, [plan_1.0.9.md](plan_1.0.9.md)). Not run in game.
+- 2026-10-19: F6 confirmed with `javap` and fixed in Creative Common 1.0.9 (SRG name `m_6592_` in the three NEA mixins, [plan_1.0.9.md](plan_1.0.9.md)). Not run in game.
 - 2026-10-22: F1 (`bullet` category), F5 (blazing shaft tag on the explosive arrow) and F7 (`bullets.js` cleanup)
   fixed; F3 kept (Ethereal Arrow stays in the archery blueprint); AR-07, AR-13 updated.
 - 2026-10-22 (second bulk run): SQ-GM-04 PASS on the scratch server; JEI and the workbench screen stay in game.
 - 2026-11-01: F9 found and fixed (`loot/tables #10`): loot already clean; the three NEA mixins now also override
-  `isTradeable` (`m_6594_`), so no librarian (vanilla or DVT) or LC cashier offers them. AR-14 updated. patcherMod built,
+  `isTradeable` (`m_6594_`), so no librarian (vanilla or DVT) or LC cashier offers them. AR-14 updated. Creative Common built,
   not installed; needs install + restart. Not run in game.
 - 2026-11-04: archery recipes and shaft / fletching tags moved to Creative Equipment (`kubejs/data/creativeequipment/kubejs/equipment/archery.js`, `tags/equipmenttags.js`); `NockRecipeBookSync` too. The NEA enchantment mixins and filters moved to Creative Magic ([creative_magic.md](creative_magic.md)). Same behaviour.
+- 2026-11-16: `NCH.ieBlueprint` merges repeated inputs into one counted ingredient (`tooling/conventions #7`); 9 recipes
+  become craftable (spectral and split arrows, dropper, observer, piston, thunder detector, note block, jukebox). Headless
+  test `tools/test_nch_blueprint.sh`; AR-19 added; queue SQ-AR-01, CQ-AR-01 (plan_small_fixes_1116.md).
+
+Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-AR-01 BATCH-FAULT (not judged: IE blueprint rdetail prints ingredients=-, needs a new probe or a headless NCH check; rewrite pass).

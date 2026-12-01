@@ -1,7 +1,6 @@
 // requires: creativedelight
-// Kitchen block tags: oven heat, bakeware hammering, dough storage blocks.
-// Moved from the pack's server_scripts/tags/blocktags.js and storageblocktags.js 2026-11-01 (wave 4), rows
-// unchanged. Only adds: running after the pack's tag scripts gives the same contents (nothing removes from these tags).
+// Kitchen block tags: oven heat, bakeware hammering, dough storage blocks. Only adds: running after the pack's tag
+// scripts gives the same contents (nothing removes from these tags).
 ;(function () {
 	// dough blocks: shovel, like Create Compressed's dough block
 	var i = global.item
@@ -19,7 +18,7 @@
 		var t = global.tags
 		var b = global.blocks
 
-		// Oven (patcherMod oven/, feature_writeup/oven.md 2.4, 3.1). What heats it from below: FD's open-fire
+		// Oven (Creative Common oven/, feature_writeup/oven.md 2.4, 3.1). What heats it from below: FD's open-fire
 		// sources (fire, campfires, lava; nested, so it stays live) + magma, lava cauldron, blaze burners and
 		// the blaze lantern. Every stove and oven is left out on purpose ("non-stove" rule). OvenHeat gates
 		// lit blocks by `lit` and idle blaze burners by heat level.
@@ -31,13 +30,13 @@
 		t.mineable(e, 'pickaxe', null, b.oven)
 
 		// Bakeware is hammered on the cutting board (NCH.hammering); without this the IE hammer rotates the board
-		// instead of cutting (patcherMod IECompat.registerHammerNoRotate).
+		// instead of cutting (Creative Common IECompat.registerHammerNoRotate).
 		t.add(e, b.t_hammer_no_rotate, b.cutting_board)
 
 		// Cookware picked up by sneak right-click, handle toggled by sneak left-click (TODO cooking/kitchen #27, CD Java
 		// cooking/CookwareHandling, QoL-7). Each mod's block only while it is loaded.
 		t.add(e, b.t_cookware_pickup, [b.cooking_pot, b.skillet])
-		if (Platform.isLoaded('miners_delight')) t.add(e, b.t_cookware_pickup, b.copper_pot)
+		if (global.CD.on('miners_delight')) t.add(e, b.t_cookware_pickup, b.copper_pot)
 		if (Platform.isLoaded('farmersrespite')) t.add(e, b.t_cookware_pickup, b.kettle)
 
 		for (var mat in doughStorage) t.storageBlock(e, mat, doughStorage[mat], { tool: 'shovel' })

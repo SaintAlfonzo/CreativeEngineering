@@ -17,7 +17,8 @@ import java.util.function.Consumer;
 
 /**
  * Mixin config plugin for creativedelight.mixins.json: the Java compartments of creative_delight.md 12. A mixin in
- * {@code mixin.<modid>.} applies only when that mod is loaded (and, for a mod in {@link #FOR_VERSION}, only at that
+ * {@code mixin.<modid>.} (the mod id without underscores, {@link #PACKAGE_MOD_IDS}) applies only when that mod is
+ * loaded (and, for a mod in {@link #FOR_VERSION}, only at that
  * version: those mixins fix bugs of one jar and would undo the upstream fix on a newer one). Nothing outside the
  * compartment's package references the mod, so CD boots the same without it. The gate is the shared
  * {@link GatedMixinPlugin} (development/shared/mixinplugin).
@@ -36,7 +37,7 @@ import java.util.function.Consumer;
  *   applied, {@link #postApply} swaps that interface call for {@link FruitsDelightHooks#setPlayer}, which skips a
  *   null FoodData. If the call is not found a warning is logged.
  *
- * FRUITS DELIGHT LEAF CHECK (perf.md; moved from patcherMod 2026-10-27):
+ * FRUITS DELIGHT LEAF CHECK (perf.md):
  *   Fruits Delight's BlockStateBaseMixin merges {@code handler$<id>$fruitsdelight$getCollisionShape$passableLeave}
  *   into {@code BlockStateBase}, called at the head of every collision-shape query. It starts with
  *   {@code this.is(BlockTags.LEAVES)}, a tag lookup run for every query in the game, before it looks at who is asking.
@@ -72,8 +73,8 @@ public class CDMixinPlugin extends GatedMixinPlugin {
 			"FruitsDelightLeafCheckMixin", CDMixinPlugin::patchLeafCheckHandler);
 
 	/**
-	 * Table rows with a tested version range (the compartment gate has none): Farmer's Respite's Caffeinated tick fix,
-	 * moved from Creative Common with its range (2026-11-07). Outside the range the mixin is skipped with one warning.
+	 * Table rows with a tested version range (the compartment gate has none): Farmer's Respite's Caffeinated tick fix.
+	 * Outside the range the mixin is skipped with one warning.
 	 */
 	private static final Map<String, java.util.List<String>> NEEDS_MOD = Map.of(
 			"CaffeinatedEffectMixin", java.util.List.of("farmersrespite"));
@@ -84,13 +85,28 @@ public class CDMixinPlugin extends GatedMixinPlugin {
 	}
 
 	/**
+	 * Compartment packages carry no underscore (DR-C10, publish_readiness.md PR-CM-14): package segment -> the mod id it
+	 * serves, for the mods whose ids have one. Any other segment is its mod id.
+	 */
+	private static final Map<String, String> PACKAGE_MOD_IDS = Map.of(
+			"createcentralkitchen", "create_central_kitchen",
+			"immersiveweathering", "immersive_weathering",
+			"mysteriousmountainlib", "mysterious_mountain_lib",
+			"thedirtystuff", "the_dirty_stuff",
+			"upgradeaquatic", "upgrade_aquatic");
+
+	@Override
+	protected String compartmentModId(String segment) {
+		return PACKAGE_MOD_IDS.getOrDefault(segment, segment);
+	}
+
+	/**
 	 * Mixins of the M8 compartments (plan_cb_publish.md 3b) that need more than their package's mod: the compartment
 	 * ({@link Compartments}, mods and switch) as well. Package {@code cookingforblockheads.} and {@code incubation.} mixins
 	 * need their compartment too; the incubation nest goal needs a bird mod with nests (emus or ducks and geese).
 	 */
 	private static final Map<String, String> NEEDS_COMPARTMENT = Map.of(
 			"CuttingBoardRendererOffsetMixin", Compartments.CFB,
-			"CoasterRendererOffsetMixin", Compartments.CFB,
 			"EntityEmuEggLayerMixin", Compartments.INCUBATION,
 			"DuckEntityEggLayerMixin", Compartments.INCUBATION,
 			"GooseEntityEggLayerMixin", Compartments.INCUBATION);

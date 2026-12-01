@@ -68,6 +68,7 @@
     "MobCapLevelTickMixin",
     "MobCapMixin",
     "MobCapSpawnAreaMixin",
+    "SpawnerDataMiscMixin",
     "NaturalSpawnerBoxHeightMixin",
     "wiseoak.WiseOakTileMixin",
     "wiseoak.TreeLoreManagerMixin",
@@ -75,7 +76,8 @@
     "visceralheap.HeapResourcePackLoaderMixin",
     "visceralheap.HeapModBiomesMixin",
     "visceralheap.HeapModVanillaCompatMixin",
-    "visceralheap.HeapFleshTendonFeatureMixin"
+    "visceralheap.HeapFleshTendonFeatureMixin",
+    "visceralheap.HeapItemsTabMixin"
   ],
   "client": [
     "visceralheap.HeapColorHandlerMixin",

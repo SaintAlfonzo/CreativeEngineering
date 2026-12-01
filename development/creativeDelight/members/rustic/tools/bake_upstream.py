@@ -36,10 +36,10 @@ DONOR_URL = 'https://cdn.modrinth.com/data/foa4fGIH/versions/z29Gd3ec/' + DONOR_
 EXPORTED = os.path.join(INSTANCE, 'kubejs', 'exported')
 
 NS = 'rusticdelight'
-# Upstream ids the port does not register: Fruit Beignet (owner 2026-10-25), the plain single Pancake and Fried Dough
-# (owner 2026-11-01, TODO creativedelight/members #15, #25). Files and data naming one are dropped, after REPLACED.
+# Upstream ids the port does not register: Fruit Beignet (owner), the plain single Pancake and Fried Dough (owner,
+# TODO creativedelight/members #15, #25). Files and data naming one are dropped, after REPLACED.
 REMOVED = {'fruit_beignet', 'pancake', 'fried_dough'}
-# The plain plate's recipes, cut and loot use Supplementaries' pancake instead (owner 2026-11-01).
+# The plain plate's recipes, cut and loot use Supplementaries' pancake instead (owner).
 REPLACED = {'pancake': 'supplementaries:pancake'}
 # Advancements (the pack drops them all), biome modifiers (Creative Delight's wild_crops.json places every wild plant),
 # upstream's 1.20 edits of five Farmer's Delight recipes.
@@ -69,9 +69,8 @@ KNOWN_SERIALIZERS = {'forge:conditional'}
 
 # ----------------------------------------------------------------------------------------------------------- rules
 
-# Files named like a removed id that other kept files need: the coaster pancake model is the parent of the six flavoured
-# pancake coaster models, and its texture is their particle (the runtime translator dropped both; missing model fixed
-# 2026-11-10).
+# Files named like a removed id that other kept files need: the coaster pancake model is the parent of the six flavored
+# pancake coaster models, and its texture is their particle (the runtime translator dropped both).
 KEPT_SHARED = {'assets/rusticdelight/models/coaster/pancake.json', 'assets/rusticdelight/textures/block/coaster/pancake.png'}
 
 
@@ -151,7 +150,7 @@ def cherry_blossoms(tag):
 
 
 def base_patch(e):
-    """Keep the base-colour entries of a patch's weighted state provider."""
+    """Keep the base-color entries of a patch's weighted state provider."""
     if isinstance(e, list):
         out = []
         for x in e:
@@ -255,7 +254,11 @@ def recipe_rule(recipe, reg):
     return out, 'mod_loaded:' + mod
 
 
+FRAGMENT = 'data/rusticdelight/glm_entries.json'
+
+
 def drop_dangling_loot_modifiers(files):
+    """The Forge list becomes the member's fragment, less the entries whose definition is not baked."""
     path = 'data/forge/loot_modifiers/global_loot_modifiers.json'
     if path not in files:
         return
@@ -265,9 +268,10 @@ def drop_dangling_loot_modifiers(files):
         ns, p = entry.split(':', 1)
         if 'data/%s/loot_modifiers/%s.json' % (ns, p) in files:
             kept.append(entry)
-    if kept != lst['entries']:
-        lst['entries'] = kept
-        files[path] = (dump(lst), files[path][1], files[path][2] + ['dangling_loot_modifiers'])
+    rules = files[path][2] + (['dangling_loot_modifiers'] if kept != lst['entries'] else [])
+    # The pack's jars ship no Forge list: a fragment Creative Loot's GlmMerge reads (plan_rules_fixes.md section 5)
+    files[FRAGMENT] = (dump({'entries': kept}), files[path][1], rules + ['glm_fragment'])
+    del files[path]
 
 
 def dump(obj):
@@ -470,7 +474,8 @@ def selftest():
     files = {'data/forge/loot_modifiers/global_loot_modifiers.json': (b'{"replace": false, "entries": ["rusticdelight:a", "rusticdelight:b"]}', 's', []),
              'data/rusticdelight/loot_modifiers/a.json': (b'{}', 's', [])}
     drop_dangling_loot_modifiers(files)
-    assert json.loads(files['data/forge/loot_modifiers/global_loot_modifiers.json'][0])['entries'] == ['rusticdelight:a']
+    assert 'data/forge/loot_modifiers/global_loot_modifiers.json' not in files
+    assert json.loads(files[FRAGMENT][0]) == {'entries': ['rusticdelight:a']}
     print('selftest ok')
 
 

@@ -16,11 +16,14 @@
 //                   pieSlice (whole, slice, count): board cut plus slices -> whole by hand (`<whole>_from_slices`)
 //                   cultureCut (culture, meat, count): a meat culture is its own family; raw meat or fish, no bone meal
 //   cooking trio    fruitCook, veggieCook, meatCook, fishCook, eggCook (input, output): furnace, smoker and campfire
-//   oven            cakeBake (flavour, cake, second)  baked base + frosting + 2 flavour (or flavour + second) by hand; raw base in the oven
-//                   pieBake (flavour, pie, can)       crust + 3 flavour + 2 sweet; with a filling can key also the pot
+//   oven            cakeBake (flavor, cake, second)  baked base + frosting + 2 flavor (or flavor + second) by hand; raw base in the oven
+//                   pieBake (flavor, pie, can)       crust + 3 flavor + 2 sweet; with a filling can key also the pot
 //                                                     filling and crust + full can
-//                   cookieBake (flavour, cookie, second)  cookie dough + 2 flavour (or flavour + second) -> 12
-//                   muffinBake (fruit, muffin)        oven 4 on paper; no Cooking Pot route (the mod's pot recipe goes)
+//                   cheesecakeBake (flavor, cheesecake)  crust + 3 flavor + 1 sweet + a cheese or a milk (bottle or bucket)
+//                   cookieBake (flavor, cookie, second)  cookie dough + 2 flavor (or flavor + second) -> 12
+//                   muffinBake (fruit, muffin, second)  oven 4 on paper; no Cooking Pot route (the mod's pot recipe goes)
+//                                                     plus a sequenced assembly on paper (4); flour or cornmeal
+//                   brownieBake (inputs, tray)        one tray in the cake pan; the placed tray cuts into brownies
 //                   tartBake (fruit, tart)            crust + fruit + egg + sugar + milk -> 2, baking sheet
 //                   handPieBake (fillings, pie)       crust + fillings -> 1, baking sheet, oven only
 //   heatless grid   mealCraft (inputs, meal)          a pot meal's grid route from cooked forms (`_cooked_manual_only`)
@@ -34,7 +37,7 @@
 //                   or an array of choices (deploy), { fill: Fluid.of(...) } (spout) or { press: true } (press)
 //   golden          goldenGild (food, golden, gold)   food in a ring of 8 gold; heated mixer + 6; Arc Furnace + 5
 //                   goldenEnchant (golden, gilded) assembly: gold ingot, 125 mB liquid XP, press, 8 loops
-//   oven parts      F.slot(id, count), F.ware.sheet / pie / cake / muffin, F.SWEET for one-off oven recipes
+//   oven parts      F.slot(id, count), F.ware.sheet / pie / cake / muffin / dish, F.SWEET for one-off oven recipes
 
 global.CD.FOOD = {
 	// Cutting board: pieces per whole when the call gives no count
@@ -47,20 +50,21 @@ global.CD.FOOD = {
 		veggie: { xp: 0.35, furnace: 200, smoker: 100, campfire: 600 },
 		meat: { xp: 0.35, furnace: 200, smoker: 100, campfire: 600 },
 		fish: { xp: 0.35, furnace: 200, smoker: 100, campfire: 600 },
-		egg: { xp: 0.35, furnace: 200, smoker: 100, campfire: 600 },
+		// eggs: no furnace (R13, plan_small_fixes_1116.md): the smoker and the campfire (so the skillet) cook them
+		egg: { xp: 0.35, furnace: 0, smoker: 100, campfire: 600 },
 	},
 	// Oven: xp and ticks for every baked family; output counts
 	bake: { exp: 0.1, time: 200 },
-	cookies: 12, muffinsOven: 4, tarts: 2,
+	cookies: 12, muffinsOven: 4, muffinsPaper: 6, tarts: 2,
 	// Golden food: gold in the heated mixer and the Arc Furnace (the grid is a ring of 8)
-	gold: { mixer: 6, arc: 5 },
+	gold: { mixer: 6, arc: 4 },
 	// Gilded (enchanted golden) food: sequenced assembly loops, each 1 gold ingot + this much liquid XP and a press
-	// (owner 2026-11-03, food.md 3.16; was a gold block + 250 mB, 4 loops)
+	// (owner, food.md 3.16)
 	gilded: { loops: 8, xp: 125 },
 }
 
 global.CD.food = function (e) {
-	var R = global.NCH
+	var R = global.NCH.forPack('creativedelight')
 	var i = global.item
 	var V = global.CD.FOOD
 	var n = (id, count) => ({ id: id, count: count })
@@ -69,6 +73,7 @@ global.CD.food = function (e) {
 		pie: { exp: V.bake.exp, time: V.bake.time, tool: i.t_bakeware_pie_tin },
 		cake: { exp: V.bake.exp, time: V.bake.time, tool: i.t_bakeware_cake_pan },
 		muffin: { exp: V.bake.exp, time: V.bake.time, tool: i.t_bakeware_muffin_tin, container: i.paper },
+		dish: { exp: V.bake.exp, time: V.bake.time, tool: i.t_bakeware_baking_dish },   // glass baking dish (baking/baked-goods #30)
 	}
 	var SWEET = i.any_sweetener   // one sweet slot: any sweetener (sugar, powdered sugar, honey bottle, honeycomb)
 	// Recipes the pack and CD add themselves are never swept by a family's removal
@@ -124,7 +129,7 @@ global.CD.food = function (e) {
 			;['minecraft:smelting', 'minecraft:smoking', 'minecraft:campfire_cooking'].forEach(t =>
 				R.remove({ type: t, input: input, output: output, not: OURS }, e))
 			var s = suffix(output, '_from_' + pathOf(input))
-			R.smelting(output, input, e, s, c.xp, c.furnace)
+			if (c.furnace) R.smelting(output, input, e, s, c.xp, c.furnace) // furnace 0 = smoker and campfire only (eggs)
 			R.smoking(output, input, e, s, c.xp, c.smoker)
 			R.campfireCooking(output, input, e, s, c.xp, c.campfire)
 		},
@@ -154,17 +159,39 @@ global.CD.food = function (e) {
 			R.fdCooking([flavour, flavour, flavour, SWEET, SWEET], Item.of(i[can], 1), e, can + '_pot', V.bake.exp, V.bake.time, i.empty_can)
 			R.ceBaking([i.pie_crust, i[can]], Item.of(output, 1), e, s + '_from_filling', ware.pie)
 		},
+		// Cheesecakes (Rustic Delight's three; owner ruling F4): a pie with a cheese wedge or slice, a milk bottle or a
+		// milk bucket in one slot; one sweet so it fits the oven's 6 slots (crust, 3 flavor, sweet, cheese or milk).
+		// Sweet Berry Cheesecake is the pack's Sweet Berry Pie and stays a plain pie.
+		cheesecakeBake(flavour, output) {
+			F._sweep(output)
+			R.ceBaking([i.pie_crust, n(flavour, 3), SWEET, [i.any_cheese, i.t_cheese_wedge, i.t_milk_bottle, i.t_milk_buckets]],
+				Item.of(output, 1), e, suffix(output, ''), ware.pie)
+		},
 		cookieBake(flavour, output, second) {
 			F._sweep(output)
 			var flavours = second ? [flavour, second] : [n(flavour, 2)]
 			R.ceBaking([i.cookie_dough].concat(flavours), Item.of(output, V.cookies), e, suffix(output, ''), ware.sheet)
 		},
 		// Muffins bake in the oven only: the mod's Cooking Pot recipe goes and none replaces it (baking/baked-goods,
-		// owner 2026-10-29). Removing it also drops Slice & Dice's mixer copy, which is built from the loaded pot recipes.
-		muffinBake(fruit, output) {
+		// owner). Removing it also drops Slice & Dice's mixer copy, which is built from the loaded pot recipes.
+		// Wheat flour or cornmeal (baking/baked-goods #2). The sequenced assembly on paper takes the oven's ingredients,
+		// the milk as 250 mB of any milk, and gives 6 (owner; was the oven's 4).
+		// second: a second fruit in place of the second of the two (orange cranberry, lemon poppy)
+		muffinBake(fruit, output, second) {
 			var s = suffix(output, '')
 			R.remove({ type: 'farmersdelight:cooking', output: output, not: OURS }, e)
-			R.ceBaking([n(fruit, 2), i.flour, i.t_milk_bottle, i.eggs, i.any_sweetener], Item.of(output, V.muffinsOven), e, s, ware.muffin)
+			var fruits = second ? [fruit, second] : [n(fruit, 2)]
+			R.ceBaking(fruits.concat([i.t_flour_or_cornmeal, i.t_milk_bottle, i.eggs, i.any_sweetener]), Item.of(output, V.muffinsOven), e, s, ware.muffin)
+			var fl = global.fluid
+			if (fl && fl.t_milk)
+				F.assemble(i.paper, [i.t_flour_or_cornmeal, i.eggs, SWEET, fruit, second || fruit, { fill: R.createFluidTag(fl.t_milk, 250) }],
+					Item.of(output, V.muffinsPaper))
+		},
+		// Brownie tray (dessert/brownie, baking/baked-goods #18): every other recipe of the tray goes; slices -> tray
+		// stays. Cake pan; the placed tray is cut with a knife (board or world).
+		brownieBake(inputs, output) {
+			F._sweep(output)
+			R.ceBaking(inputs, Item.of(output, 1), e, suffix(output, ''), ware.cake)
 		},
 		// A one-serving pie: every other recipe of it goes, as for whole pies. fillings: slots (F.slot for a count)
 		handPieBake(fillings, output) {
@@ -179,8 +206,16 @@ global.CD.food = function (e) {
 		//######################### Heatless grid meals #########################
 		// Heatless meal rule (farmersdelight/recipes.js "Meals"): the grid route from cooked forms, at least one more
 		// main ingredient than the pot. _manual_only keeps Create's basin and mechanical crafter off it.
-		mealCraft(inputs, output) { R.shapeless(output, inputs, e, suffix(output, '_cooked_manual_only')) },
-		soupCraft(inputs, output) { R.shapeless(output, [i.bone_broth].concat(inputs), e, suffix(output, '_cooked_manual_only')) },
+		// Returns the recipe, so a caller can add an ingredient action (nethersdelight/recipes.js consumes a bowl food whole).
+		mealCraft(inputs, output) { return R.shapeless(output, inputs, e, suffix(output, '_cooked_manual_only')) },
+		// The grid takes a Bone Broth bowl; the Create basin takes 250 mB of bone broth fluid and an empty bowl instead
+		// (dishes/ingredients #36). No spout route: a soup has several ingredients.
+		soupCraft(inputs, output) {
+			R.shapeless(output, [i.bone_broth].concat(inputs), e, suffix(output, '_cooked_manual_only'))
+			var fl = global.fluid
+			if (fl.t_bone_broth && Platform.isLoaded('create'))
+				R.createMixing(output, [R.createFluidTag(fl.t_bone_broth, 250), i.bowl].concat(inputs), e, suffix(output, '_bone_broth_mixing'))
+		},
 		saladCraft(inputs, output) { R.shapeless(output, inputs.concat([i.bowl]), e, suffix(output, '_manual_only')) },
 
 		//######################### Hand food #########################
@@ -212,12 +247,15 @@ global.CD.food = function (e) {
 		//   cookedInputs     1 to 3 cooked ingredient groups: the heatless craft straight to the cooked skewer
 		//                    (`_from_cooked_manual_only`); none when no input has a cooked form (the raw craft would clash)
 		//   steps            the cooked skewer's sequenced assembly on the stick (cooked ingredients, in order)
+		//   rawSteps         the raw skewer's sequenced assembly on the stick (dishes/meals #57); default the basin's
+		//                    inputs (main and side alternating, counts kept) or else rawInputs in order. false: none
 		//   shape            'bbq' 5 A or 3 A + 2 B (the Barbeque's Delight lines), 'diagonal' one of each (default),
 		//                    'shapeless' one of each, any layout
 		//   stick            the stick item (default the stick; the Nether Skewer's is a blaze rod)
 		// The furnace, smoker and campfire cook raw to cooked too (0.35 xp, the vanilla times); vanilla cooking keeps no
 		// NBT, so only the Grill carries a raw skewer's seasonings over. Ids: raw path (basin, raw craft), cooked path
-		// (grill), cooked path + _from_smelting / _from_smoking / _from_campfire / _from_cooked_manual_only.
+		// (grill), cooked path + _from_smelting / _from_smoking / _from_campfire / _from_cooked_manual_only, raw path +
+		// _sequenced_assembly.
 		skewer(o) {
 			var stick = o.stick || i.stick
 			var rawPath = pathOf(o.raw), cookedPath = pathOf(o.cooked)
@@ -239,6 +277,18 @@ global.CD.food = function (e) {
 			R.campfireCooking(o.cooked, o.raw, e, cookedPath + '_from_campfire', 0.35)
 			if (o.cookedInputs) craft(o.cooked, o.cookedInputs, cookedPath + '_from_cooked_manual_only')
 			if (o.steps) F.assemble(stick, o.steps, o.cooked)
+			var rawSteps = o.rawSteps
+			if (rawSteps === undefined && o.skewering) {
+				var m = o.skewering.main, sd = o.skewering.side
+				rawSteps = []
+				for (var k = 0; k < Math.max(m.count, sd ? sd.count : 0); k++) {
+					if (k < m.count) rawSteps.push(m.id)
+					if (sd && k < sd.count) rawSteps.push(sd.id)
+				}
+			}
+			if (rawSteps === undefined) rawSteps = o.rawInputs
+			// Incomplete item keyed by the raw skewer's id path (cd_transition_items.js)
+			if (rawSteps) F.assemble(stick, rawSteps, o.raw)
 		},
 		sandwichAssemble(pattern, keys, output, steps, base) { F._shapedAssemble(pattern, keys, output, steps, base || i.t_bread) },
 		wrapAssemble(fillings, output) {

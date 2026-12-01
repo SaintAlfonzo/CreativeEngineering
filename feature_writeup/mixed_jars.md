@@ -2,17 +2,32 @@
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=910694190943 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Bug 1, Planned 4, Testing 3), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `items/jars #7` | Bug | S P | Create pump does not fill the Supplementaries jar |
+| `items/jars #1` | Planned | S C P T | Jar capacity rework |
+| `items/jars #2` | Planned | C P | New jar contents |
+| `items/jars #3` | Planned | S C P | More foods in jars |
+| `items/jars #5` | Planned | S C P | Pickled veg storage |
+| `baking/baked-goods #11` | Testing | S+ C P | Mixed cookie jars |
+| `items/jars #4` | Testing | C P | Soups and stews take 1 jar space |
+| `items/jars #6` | Testing | C | Reword the Jar Storage "one kind per jar" JEI row (hyperxp and toast) |
+<!-- generated:status_index end open_work -->
+
 | Part | Status | Where |
 |---|---|---|
 | Jar families (tags), every cookie and the families below jarable | BUILT 2026-10-21 | `kubejs/data/creativedelight/kubejs/creativedelight/jar_tags.js`, dict keys `i.t_jar_cookies`, `i.t_jar_family_*` (item_dict, next to `i.candy`) |
-| Mixing in a placed jar (one item per slot, filled bottom to top) | BUILT 2026-10-21 | patcherMod `mixin/SupplementariesJarTileMixin`, `mixin/ItemDisplayTileAccessor`, rules in `compat/JarMixing` |
+| Mixing in a placed jar (one item per slot, filled bottom to top) | BUILT 2026-10-21 | Creative Common `mixin/SupplementariesJarTileMixin`, `mixin/ItemDisplayTileAccessor`, rules in `compat/JarMixing` |
 | Layers drawn per item (placed jar, jar item) | BUILT 2026-10-21 | `mixin/SupplementariesJarRendererMixin`, `mixin/SupplementariesJarItemRendererMixin` (client) |
 | Jar item tooltip, one line per kind | BUILT 2026-10-21 | `mixin/SupplementariesJarItemTooltipMixin` |
 | WTHIT "Contents" line lists kinds | BUILT 2026-10-21 | `compat/WthitHolderContents` ([wthit_lines.md](wthit_lines.md) 2.3) |
-| Every soup and stew as a jar soft fluid (section 9) | built, scratch server PASSED 2026-10-22 (SQ-MJ-01, SQ-MJ-02: registry, pour in and out, containers; data, KubeJS tree); in game: colours and WTHIT (MJ-11, MJ-12) | `kubejs/data/creativeengineering/moonlight/soft_fluids/`, `tools/gen_soup_soft_fluids.py` |
+| Every soup and stew as a jar soft fluid (section 9) | built, scratch server PASSED 2026-10-22 (SQ-MJ-01, SQ-MJ-02: registry, pour in and out, containers; data, KubeJS tree); in game: colors and WTHIT (MJ-11, MJ-12) | `kubejs/data/creativeengineering/moonlight/soft_fluids/`, `tools/gen_soup_soft_fluids.py` |
 
 Scratch server 2026-10-21: `/jartest` 18 pass, 0 fail (server side: tags, storage, item handler, comparator, old jars,
-jar item). patcherMod jar installed in `mods/` 2026-10-21. In game: MJ-01 to MJ-10 pending (rendering, tooltip, WTHIT are
+jar item). Creative Common jar installed in `mods/` 2026-10-21. In game: MJ-01 to MJ-10 pending (rendering, tooltip, WTHIT are
 client-only and untested).
 TODO `baking/baked-goods #11`. Knobs: Supplementaries `[functional.jar]` capacity (12) and jar_cookies; which items
 mix = the family tags.
@@ -109,7 +124,9 @@ Brief: [briefs/items_jars.md](briefs/items_jars.md). Nothing here is built.
   ones glint in the jar. Open: 1 of 12 or 5 of 60 once `#1` lands.
 - [TODO](todo/TODO.md) `items/jars #5`: storage for pickled veg: a crate or large jars. Open: recommended a crate.
 - [TODO](todo/TODO.md) `items/jars #6`: why hyperxp and toast look like a family: they are in `#supplementaries:cookies` but in no family; the Jar Storage
-  tab's last "one kind per jar" row cycles every such item. Reword that row.
+  tab's last "one kind per jar" row cycles every such item. Reword that row. Built 2026-11-20: the row's note now reads
+  "These don't mix: one kind per jar." (`tools/jei_world/tab_drops.py` `cookie_rows`, regenerated into Creative Common's
+  `jei_world/jar_storage/generated.json`). Test MJ-19, queue CQ-JC-03.
 
 ## 5. File map
 
@@ -137,43 +154,44 @@ item keeps layers). Rendering, tooltip and WTHIT need a client (section 7).
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): PASS SQ-JFP-03, -04, -05; rerun pending (batch fault) SQ-JFP-01, -02.
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-JFP-01, -02.
 
-- [ ] **MJ-01 Cookies mix:** right-click an empty jar with a cookie, a lemon cookie, a golden cookie → three layers,
+- [ ] **MJ-01 Cookies mix:** right-click an empty jar with a cookie, a lemon cookie, a golden cookie -> three layers,
   each its own cookie, in that order.
-- [ ] **MJ-02 Other family refused:** jar with cookies, right-click with an apple → nothing goes in.
-- [ ] **MJ-03 Take top:** empty hand on the MJ-01 jar → you get the golden cookie, then the lemon cookie.
+- [ ] **MJ-02 Other family refused:** jar with cookies, right-click with an apple -> nothing goes in.
+- [ ] **MJ-03 Take top:** empty hand on the MJ-01 jar -> you get the golden cookie, then the lemon cookie.
 - [ ] **MJ-04 Each family:** a jar each of candied apples (caramel + honeyed apple), candied berries (two glazed
   berries), candies (candy cane + honey candy), marshmallows, chocolate bars, apples, berries (sweet berries + a
-  grape), dried fruit → each mixes, and an item from another family is refused.
+  grape), dried fruit -> each mixes, and an item from another family is refused.
 - [ ] **MJ-05 Every cookie jarable:** each cookie in the cookies row of section 2 goes into an empty jar and stacks to
   12 (was BG-J1 in the brief).
 - [ ] **MJ-06 Look:** the MJ-04 jars render layer by layer; apples and bars look acceptable stacked flat.
-- [ ] **MJ-07 Jar item:** break the MJ-01 jar → the item shows the three layers in hand and in the inventory, the
-  tooltip reads "Cookie x1 / Lemon Cookie x1 / Golden Cookie x1"; place it again → same layers.
-- [ ] **MJ-08 WTHIT:** look at a mixed jar → "Contents: 1 Cookie, 1 Lemon Cookie, 1 Golden Cookie (3 / 12)"; a one-kind
-  jar → "Contents: Cookie (5 / 12)".
-- [ ] **MJ-09 Hopper:** a hopper with 20 mixed cookies above an empty jar → the jar fills to 12 in order; a
+- [ ] **MJ-07 Jar item:** break the MJ-01 jar -> the item shows the three layers in hand and in the inventory, the
+  tooltip reads "Cookie x1 / Lemon Cookie x1 / Golden Cookie x1"; place it again -> same layers.
+- [ ] **MJ-08 WTHIT:** look at a mixed jar -> "Contents: 1 Cookie, 1 Lemon Cookie, 1 Golden Cookie (3 / 12)"; a one-kind
+  jar -> "Contents: Cookie (5 / 12)".
+- [ ] **MJ-09 Hopper:** a hopper with 20 mixed cookies above an empty jar -> the jar fills to 12 in order; a
   comparator next to it reads 15. An apple in the hopper stays there.
 - [ ] **MJ-10 Old jar:** a cookie jar filled before this update (one kind, 5 cookies) still shows 5 and gives 5 back.
-- [ ] **MJ-11 Soup in, soup out** (counts: scratch server PASSED 2026-10-22, SQ-MJ-02; client: the colour and the WTHIT line): right-click an empty jar with a bowl of Corn Soup → soup-coloured liquid, one bowl
-  back in hand; right-click with an empty bowl → Corn Soup. Six bowls fill it; a seventh stays in hand. WTHIT reads
+- [ ] **MJ-11 Soup in, soup out:** (counts: scratch server PASSED 2026-10-22, SQ-MJ-02; client: the color and the WTHIT line) right-click an empty jar with a bowl of Corn Soup -> soup-colored liquid, one bowl
+  back in hand; right-click with an empty bowl -> Corn Soup. Six bowls fill it; a seventh stays in hand. WTHIT reads
   "Contents: Corn Soup (2 / 12)" after one bowl.
-- [ ] **MJ-12 Every soup** (in and out: scratch server PASSED 2026-10-22, SQ-MJ-01 / SQ-MJ-02, all 24 as themselves; client: the colours): each soup in section 9 goes into an empty jar, and each shows a colour close to its texture
-  (none black, purple-black or grey). Golden and Enchanted Golden soups come back out as the same item.
-- [x] **MJ-13 Shulker bowl only** (scratch server PASSED 2026-10-22, SQ-MJ-02; nothing client-only): Chorus Stew into a jar, one bowl → the shulker bowl comes back; an empty wooden
+- [ ] **MJ-12 Every soup:** (in and out: scratch server PASSED 2026-10-22, SQ-MJ-01 / SQ-MJ-02, all 24 as themselves; client: the colors) each soup in section 9 goes into an empty jar, and each shows a color close to its texture
+  (none black, purple-black or gray). Golden and Enchanted Golden soups come back out as the same item.
+- [x] **MJ-13 Shulker bowl only:** (scratch server PASSED 2026-10-22, SQ-MJ-02; nothing client-only) Chorus Stew into a jar, one bowl -> the shulker bowl comes back; an empty wooden
   bowl on the jar does nothing; an empty shulker bowl takes the Chorus Stew out and the jar is empty again (2 units in,
   2 out, no extra stew).
-- [ ] **MJ-14 Bottle soup** (one bottle: scratch server PASSED 2026-10-22, SQ-MJ-02; 12 bottles: client): a Bayberry Soup bottle pours 1 unit (12 bottles fill a jar); an empty glass bottle takes
+- [ ] **MJ-14 Bottle soup:** (one bottle: scratch server PASSED 2026-10-22, SQ-MJ-02; 12 bottles: client) a Bayberry Soup bottle pours 1 unit (12 bottles fill a jar); an empty glass bottle takes
   one back.
 
 ## 8. History
 
+- 2026-11-20: Jar Storage lone-cookie row reworded ("These don't mix: one kind per jar.", was "Only one kind per jar."), `items/jars #6`.
 - 2026-10-24: planned from the scratchpad: capacity 60, new contents, more foods, soup space, pickle storage, the toast / hyperxp row (`items/jars #1` to `#6`). No code changed.
 - 2026-10-23: 8 more soup fluids (Veggies, Vintage) and 5 hand-written drink fluids; the generator keeps the
   hand-written ones (its delete pass would have removed `nut_milk.json`). Not run in game (VTD-53).
 - 2026-10-22: soups and stews in jars (section 9, TODO `dishes/ingredients #13`): 24 generated soft fluids, own
-  colour each. Data only; not tested in game (MJ-11 to MJ-14).
+  color each. Data only; not tested in game (MJ-11 to MJ-14).
 - 2026-10-22 (doc audit): soups in jars not run yet; scratch checks queued (SQ-MJ-01, SQ-MJ-02,
-  `tools/food_drinks_probe/food_drinks_probe.js`, `/fdtest soupjar`), colours and WTHIT stay in game.
+  `tools/food_drinks_probe/food_drinks_probe.js`, `/fdtest soupjar`), colors and WTHIT stay in game.
 - 2026-10-22 (second bulk run): SQ-MJ-01, SQ-MJ-02 PASS on the scratch server (24 soups; the first try failed only
   because Moonlight's soft-fluid map is empty before a player joins, probe fixed). MJ-13 done; MJ-11, MJ-12, MJ-14
   client halves stay in game.
@@ -184,9 +202,9 @@ item keeps layers). Rendering, tooltip and WTHIT need a client (section 7).
 ## 9. Soups and stews in jars
 
 Supplementaries jars hold liquids as Moonlight *soft fluids*, data files at
-`data/<ns>/moonlight/soft_fluids/<name>.json`. A bowl of soup on a jar pours in 2 units (a jar holds 12, so 6 bowls);
-an empty bowl on the jar takes one bowl (2 units) back out. In and out move the same amount, so a jar
-cannot duplicate soup (a bottle soup is 1 unit both ways). Moonlight and Supplementaries ship 11 soups (beetroot soup, mushroom,
+`data/<ns>/moonlight/soft_fluids/<name>.json`. A bowl of soup on a jar pours in 1 unit (a jar holds 12, so 12 bowls;
+2 units and 6 bowls before 2026-11-21, `items/jars #4`); an empty bowl on the jar takes one bowl (1 unit) back out. In
+and out move the same amount, so a jar cannot duplicate soup (a bottle soup is 1 unit both ways). Moonlight and Supplementaries ship 11 soups (beetroot soup, mushroom,
 rabbit and suspicious stew; beef stew, baked cod stew, chicken soup, fish stew, pumpkin soup, vegetable soup, sopa de
 macaco). The pack adds the other 24, so every item in `#creativedelight:food_type/soup` and every Golden Food
 soup and stew goes in a jar:
@@ -202,15 +220,20 @@ soup and stew goes in a jar:
 
 Bottled drinks of the two ports are hand-written files in the same folder, kept by the generator (`HAND_WRITTEN`):
 Vintage's Nut Milk, Veggies' Carrot Juice, Dandelion Juice and Turnip Water (their tank fluids count as the same
-liquid, `equivalent_fluids`) and Fermented Garlic Honey. Vintage's own jar contents ship in its jar.
+liquid, `equivalent_fluids`; nut milk's Forge fluid `creativedelight:nut_milk` since 2026-11-21) and Fermented Garlic Honey. Vintage's own jar contents ship in its jar.
 
 **Generator:** `python3 tools/gen_soup_soft_fluids.py` (`/cdevgen run soup_soft_fluids`, reads `/dumpfood`'s
 foods.json for each item's empty container) writes one json per uncovered soup and deletes stale ones; the folder is
-the tool's, except the `HAND_WRITTEN` drink files. A soup a mod already covers is skipped (its colour stays the mod's). New soups: put the key in the soup
+the tool's, except the `HAND_WRITTEN` drink files. A soup a mod already covers keeps the mod's json (its color stays the
+mod's), but the tool writes a copy with the pack's bowl capacity to `kubejs/data/<ns>/moonlight/soft_fluids/` (KubeJS
+data outranks the jars; 11 files, listed in `kubejs/generation_scripts/food/soup_soft_fluid_overrides.txt` so a rerun
+removes only its own). The jar space a serving fills is a value in the tool: `BOWL_SPACES` (1) and `SPACES` (bottle 1)
+times `JAR_UNIT` (1 while a jar holds 12; `items/jars #1` capacity 60 sets it to 5 and nothing else changes). No glint
+on enchanted soups in the jar (dropped, plan_wood_bucket_batch_1121.md R6). New soups: put the key in the soup
 type in food_types.json and rerun. Applies on `/reload`.
 
-**Colour:** each soup its own, decided 2026-10-22 (not one shared soup colour). The tool takes the largest
-one-colour patch of the item texture that is not the bowl's colours; `COLOR_OVERRIDE` in the tool fixes the eight
+**Colour:** each soup its own, decided 2026-10-22 (not one shared soup color). The tool takes the largest
+one-color patch of the item texture that is not the bowl's colors; `COLOR_OVERRIDE` in the tool fixes the eight
 where that picked garnish, shadow or a gold bowl (acacia blossom, bone broth, blazing chili, chorus, endermite,
 sinigang, both golden mushroom stews). Contact sheet checked against the textures.
 
@@ -233,14 +256,32 @@ Moonlight soft-fluid tank block entity: the jar and the goblet. Any Forge fluid 
   when the jar is picked up). Pipes see tank + buffer; the jar draws only whole bottles. Pouring a different liquid into
   the emptied jar by hand drops the buffer.
 - **Refused:** a jar with items or a mob, the pony jar, or `jar_liquids` off.
+- **Before the first player joins (fixed 2026-11-29, `items/jars #15`):** Moonlight 2.3.7 fills its Forge fluid -> soft
+  fluid map only on a data sync to a player (`OnDatapackSyncEvent`: a join or /reload). On a server nobody had joined yet
+  every fluid read as no soft fluid and the jar refused every pipe (scratch rows SQ-JFP-01 to -04 failed from r1124fx on;
+  r1121b passed because bots were online). `JarFluidPipes` now calls Moonlight's `SoftFluidRegistry.onDataLoad()` at
+  `ServerStartedEvent` when the map is empty and logs `jar fluid pipes: soft fluid map filled at server start`.
 
 Tests (in game; server half in the scratch queue, SQ-JFP-):
 
-- [ ] **MJ-15 Pump in:** Create pump from a water tank into an empty jar → the jar fills to 12 bottles and stops; a
+- [ ] **MJ-15 Pump in:** Create pump from a water tank into an empty jar -> the jar fills to 12 bottles and stops; a
   glass bottle on it gives water bottles.
-- [ ] **MJ-16 Pump out:** jar of 12 honey bottles, pump pulling from it into a Fluid Tank → the tank gets 3000 mB of
+- [ ] **MJ-16 Pump out:** jar of 12 honey bottles, pump pulling from it into a Fluid Tank -> the tank gets 3000 mB of
   honey, the jar empties.
-- [ ] **MJ-17 Potion:** Spout or pump of Create potion fluid (Swiftness) into a jar → bottles out are Potions of
+- [ ] **MJ-17 Potion:** Spout or pump of Create potion fluid (Swiftness) into a jar -> bottles out are Potions of
   Swiftness; a jar filled with Swiftness by hand also takes the piped Swiftness.
-- [ ] **MJ-18 Refused:** jar holding cookies next to a pumping pipe → nothing goes in; jar of soup → a pump pulls
+- [ ] **MJ-18 Refused:** jar holding cookies next to a pumping pipe -> nothing goes in; jar of soup -> a pump pulls
   nothing.
+- [ ] **MJ-19 Lone-cookie row wording (`items/jars #6`):** JEI, Jar Storage tab, the row of cookies in no family ->
+  the note reads "These don't mix: one kind per jar." Queue: CQ-JC-03.
+- [ ] **MJ-20 One space per bowl (`items/jars #4`, 2026-11-21):** 12 bowls of Corn Soup fill an empty jar, a 13th stays in
+  the hand; each pour gives the bowl back and an empty bowl takes one serving out. Farmer's Delight pumpkin soup (a
+  mod-shipped soup, the pack's KubeJS copy) the same. Queue SQ-MJ-03.
+- [ ] **MJ-21 Nut milk by pipe (2026-11-21):** a Create pump moves `creativedelight:nut_milk` from a tank into an empty jar
+  (the Nut Milk soft fluid). Queue SQ-MJ-04 (after SQ-JFP-01b, TODO `jars #15`).
+
+r1120nv (2026-11-21): SQ-JFP-01 to -04 moved no water either way with the pump touching the jar; the code shows no
+defect (capability attached, pump turning). Diagnostic rows SQ-JFP-01b (a pipe segment between pump and jar) and
+SQ-JFP-01c (the same layout tank to tank) come first (plan_scratch_findings_1121 F7, TODO `jars #15`).
+
+Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-JFP-01 to -04 FAIL, known (jar pump moves no fluid: jar empty, tank stays 4000; TODO jars #15); SQ-JFP-05 PASS but vacuous until the pump is fixed.

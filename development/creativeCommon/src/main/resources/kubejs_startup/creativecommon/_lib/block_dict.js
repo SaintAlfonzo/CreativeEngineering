@@ -12,13 +12,18 @@ b.sunflower_stem = 'hearthandharvest:sunflower_stem'; // Sunflower Stem block (H
 b.sweet_berry_bush = 'minecraft:sweet_berry_bush'; // block id (the item is sweet_berries)
 b.emu_nest = 'creativedelight:emu_nest';         // Creative Delight compat/incubation/nest/EmuNests.java
 b.emu_egg_nest = 'creativedelight:emu_egg_nest'; // the 1-6 egg state; no item
+b.whale_oil_lamp = 'creativedelight:whale_oil_lamp';   // dairy-fats-and-batter #1, CD fats/WhaleOilLamp.java
+b.shipping_bin = 'farmingforblockheads:shipping_bin';   // mod-integration #7, CD farm/shippingbin/
+b.courier_spawn = 'farmingforblockheads:courier_spawn';
+b.rabbit_trap = 'farmingforblockheads:rabbit_trap';   // mod-integration #10, CD farm/rabbittrap/
+b.boxed_raw_pasta = 'creativedelight:boxed_raw_pasta';   // dishes/ingredients #8, CD new_foods.js
 b.duck_nest = 'creativedelight:duck_nest';         // Creative Delight compat/incubation/nest/WaterfowlNests.java
 b.duck_egg_nest = 'creativedelight:duck_egg_nest'; // the 1-6 egg state; no item
 b.goose_nest = 'creativedelight:goose_nest';
 b.goose_egg_nest = 'creativedelight:goose_egg_nest';
 b.duck_egg_crate = 'creativedelight:duck_egg_crate';   // Creative Delight compat/incubation/crate/WaterfowlEggCrates.java
 b.goose_egg_crate = 'creativedelight:goose_egg_crate';
-b.oven = 'creativedelight:oven';                 // patcherMod oven/OvenBlock.java
+b.oven = 'creativedelight:oven';                 // Creative Common oven/OvenBlock.java
 // Oven heat (feature_writeup/oven.md 2.4): non-stove sources below the oven
 b.magma_block = 'minecraft:magma_block';
 b.lava_cauldron = 'minecraft:lava_cauldron';
@@ -31,11 +36,14 @@ b.skillet = 'farmersdelight:skillet';
 b.copper_pot = 'miners_delight:copper_pot';
 b.kettle = 'farmersrespite:kettle';
 b.t_cookware_pickup = '#creativedelight:cookware_pickup';   // CD CookwareHandling: sneak right-click picks up, sneak left-click toggles the handle
+b.t_sneak_pickup = '#creativecompat:sneak_pickup';   // Compat storage/SneakPickup: sneak right-click, empty hand, picks up with contents
+b.sack = 'supplementaries:sack';
+b.suppsquared_sacks = 'suppsquared:sack_*';          // Supplementaries Squared's 16 dyed sacks
 b.stone_cutting_boards = ['farmersdelight:granite_cutting_board', 'farmersdelight:andesite_cutting_board', 'farmersdelight:diorite_cutting_board'];  // cooking/kitchen #25
 b.wood_cutting_boards = ['farmersdelight:oak_cutting_board', 'farmersdelight:birch_cutting_board', 'farmersdelight:jungle_cutting_board', 'farmersdelight:acacia_cutting_board', 'farmersdelight:dark_oak_cutting_board', 'farmersdelight:mangrove_cutting_board', 'farmersdelight:crimson_cutting_board', 'farmersdelight:warped_cutting_board'];  // cooking/kitchen #38
 b.cfb_counter = 'cookingforblockheads:counter';   // 15 px worktops: cutting board support (TODO cooking/kitchen #8)
 b.cfb_corner = 'cookingforblockheads:corner';
-// Counter toppers (patcherMod CounterToppers, TODO cooking/kitchen #20): plates, plated foods, coaster on a counter
+// Counter toppers (Creative Common CounterToppers, TODO cooking/kitchen #20): plates, plated foods, coaster on a counter
 b.dd_food_plate = 'displaydelight:food_plate';
 // FD 1.3.4 backports in the Creative Delight repack (farmers_delight.md 3); unresolved until CD is installed
 b.fd_pumpkin_pie = 'farmersdelight:pumpkin_pie';        // placed vanilla pie; no item ([pumpkin_pie] placeAs)
@@ -86,7 +94,7 @@ b.botania_blaze_block = 'botania:blaze_block';       // Blaze Mesh fuel block, a
 b.snow = 'minecraft:snow';                             // snow layers
 b.snow_block = 'minecraft:snow_block';
 b.powder_snow = 'minecraft:powder_snow';
-b.powdered_sugar_block = 'creativedelight:powdered_sugar_block'; // patcherMod food/PowderedSugarBlock.java
+b.powdered_sugar_block = 'creativedelight:powdered_sugar_block'; // Creative Common food/PowderedSugarBlock.java
 b.thin_ice = 'immersive_weathering:thin_ice';
 b.iw_permafrost = 'immersive_weathering:permafrost';
 b.iw_cryosol = 'immersive_weathering:cryosol';
@@ -107,7 +115,7 @@ b.tongue_kelp_plant = 'upgrade_aquatic:tongue_kelp_plant';
 b.corn_crop = 'corn_delight:corn_crop';            // knife harvest Corncob (CD corn_delight/loot.js)
 b.tall_blue_pickerelweed ='upgrade_aquatic:tall_blue_pickerelweed';
 b.tall_purple_pickerelweed = 'upgrade_aquatic:tall_purple_pickerelweed';
-// Crops with their own ripe right-click pick (crops.md 2.2, patcherMod QuarkOwnPickMixin)
+// Crops with their own ripe right-click pick (crops.md 2.2, Creative Common QuarkOwnPickMixin)
 b.cucumber_crop = 'vintagedelight:cucumber_crop';
 b.ghost_pepper_crop = 'vintagedelight:ghost_pepper_crop';
 b.zucchini_crop = 'veggiesdelight:zucchini_crop';
@@ -206,7 +214,7 @@ b.t_ghost_pepper_soil = '#vintagedelight:ghost_pepper_soil'; // Vintage port: wh
 b.t_create_non_movable = '#create:non_movable';    // contraptions can't pick these up
 b.t_ice = '#minecraft:ice';                          // ice, packed, blue, frosted, rare-ice
 b.t_hammer_no_rotate = '#creativedelight:hammer_no_rotate'; // IECompat.HAMMER_NO_ROTATE: the IE hammer won't turn these
-b.t_end_plant_soil_slow = '#creativedelight:end_plant_soil_slow'; // enders_additions: End plants survive here, grow slowly (ends_delight.md 3.1)
+b.t_end_plant_soil_slow = '#creativedelight:end_plant_soil_slow'; // endersadditions: End plants survive here, grow slowly (ends_delight.md 3.1)
 b.t_end_plant_soil_fast = '#creativedelight:end_plant_soil_fast'; // same, grow fast
 b.t_mineable_axe = '#minecraft:mineable/axe';
 b.t_mineable_pickaxe = '#minecraft:mineable/pickaxe';
@@ -242,14 +250,43 @@ b.t_fishing_net_kelp = '#creativedelight:fishing_net/kelp';           // Oceanic
 b.t_fishing_net_sea_grass = '#creativedelight:fishing_net/sea_grass'; // OceanicDelightFishingNetMixin: net uses the sea grass table
 b.t_blendable_blocks = '#c:blendable_blocks';       // Rubidium: per-vertex biome tint blending (vanilla grass gets it built in)
 
-// Melting (Creative Common melting/, feature_writeup/melting.md, plan_bugfix_1114.md 3.8). The tags are filled by
-// Creative Common's tags/melting_tags.js; the Java side reads them (melting/MeltTags.java). Mod globs match block ids.
-b.t_melt_salt = '#creativecommon:melting/salt';                 // salt sources: melt adjacent targets
-b.t_melt_fire = '#creativecommon:melting/fire';                 // fire sources; a block with a lit property counts only while lit
-b.t_melt_lava = '#creativecommon:melting/lava';                 // lava sources besides any block holding lava fluid
-b.t_meltable = '#creativecommon:melting/meltable';              // ice and frosted ice -> water (air when ultra-warm), snow -> air
-b.t_meltable_slow = '#creativecommon:melting/meltable_slow';    // packed and blue ice: one tier down, low chance
-b.t_melt_ultrawarm_instant = '#creativecommon:melting/ultrawarm_instant'; // air the moment it is placed in the Nether
+// Melting (Creative Compat melting/, feature_writeup/melting.md, plan_bugfix_1114.md 3.8). The tags are filled by
+// Creative Compat's tags/melting_tags.js; the Java side reads them (melting/MeltTags.java). Mod globs match block ids.
+b.t_melt_salt = '#creativecompat:melting/salt';                 // salt sources: melt adjacent targets
+b.t_melt_fire = '#creativecompat:melting/fire';                 // fire sources; a block with a lit property counts only while lit
+b.t_melt_lava = '#creativecompat:melting/lava';                 // lava sources besides any block holding lava fluid
+b.t_meltable = '#creativecompat:melting/meltable';              // ice and frosted ice -> water (air when ultra-warm), snow -> air
+b.t_meltable_slow = '#creativecompat:melting/meltable_slow';    // packed and blue ice: one tier down, low chance
+b.t_melt_ultrawarm_instant = '#creativecompat:melting/ultrawarm_instant'; // air the moment it is placed in the Nether
+b.t_melt_saltable = '#creativecompat:melting/saltable';        // the only targets salt melts ([melting] saltProducts)
+b.t_melt_keeps_snow = '#creativecompat:melting/keeps_snow';    // snow resting on these ignores heat and light, not salt
+b.t_melt_magma = '#creativecompat:melting/magma';              // melts snow within 2 at once, stops snow and ice forming
+b.t_melt_lava_only = '#creativecompat:melting/lava_only';      // slow targets only touching lava melts (blue ice, IW permafrost; G11)
+b.t_melt_sluggish = '#creativecompat:melting/sluggish';        // melt at [melting] sluggishMeltFactor of their chance (snow bricks; E1)
+b.t_melt_hot_biomes = '#creativecompat:melting/hot';           // BIOME tag: ice and snow melt there with no source (G11)
+b.t_biome_seasons_arid = '#creativecalendar:seasons/arid';      // BIOME tag, Creative Calendar sereneseasons/seasontags.js
+b.t_biome_seasons_tropical = '#creativecalendar:seasons/tropical'; // BIOME tag, as above
+b.t_biome_seasons_dry = '#creativecalendar:seasons/dry';            // BIOME tag, as above
+// Frozen decor (plan_post_scratch_1115 B8, E1): melts by [melting] meltProducts (fast tier) or slowSteps (AP packed ice)
+b.melt_iw_snowy = 'immersive_weathering:snowy_*';               // the 16 snowy stone, cobblestone, stone brick blocks -> plain
+b.melt_iw_frosty = 'immersive_weathering:frosty_*';             // frosty glass, pane, grass, fern -> glass, pane, grass, fern
+b.iw_frost = 'immersive_weathering:frost';                      // wall and floor frost layer -> air
+b.iw_icicle = 'immersive_weathering:icicle';                    // -> air
+b.melt_iw_snow_bricks = 'immersive_weathering:snow_brick*';     // snow bricks, slab, stairs, wall, vertical slab -> air, sluggish
+b.melt_ap_packed_ice = 'architects_palette:*packed_ice*';       // polished (block, slab, stairs, wall, vertical slab), chiseled, pillar
+b.ap_coarse_snow = 'architects_palette:coarse_snow';            // -> gravel
+b.ap_molten_nether_bricks = 'architects_palette:molten_nether_bricks'; // magma-like (light 3): fire and magma tags (G11)
+// Snow! Real Magic (snow_real_magic.md 4): its seven blocks hold another block (no items). Melting, walk-through and
+// BlockRunner read the held block (Creative Compat compat/SnowRealMagic).
+b.srm_snow = 'snowrealmagic:snow';                              // a snow layer holding a plant (snowy plant)
+b.srm_fence = 'snowrealmagic:fence';                            // snow-topped wooden fence
+b.srm_fence2 = 'snowrealmagic:fence2';                          // snow-topped other fence
+b.srm_fence_gate = 'snowrealmagic:fence_gate';
+b.srm_wall = 'snowrealmagic:wall';
+b.srm_slab = 'snowrealmagic:slab';                              // bottom slab
+b.srm_stairs = 'snowrealmagic:stairs';                          // bottom stairs
+b.t_srm_not_containables = '#snowrealmagic:not_containables';  // blocks SRM never snows in place (by hand or snowfall)
+b.t_salt_meltables = '#salt:meltables';                         // The Salt's own melt tag (item click, no-Common fallback); Creative Delight salt/block_tags.js follows melting/saltable
 b.t_fire = '#minecraft:fire';                                   // fire, soul fire, modded fires
 b.t_campfires = '#minecraft:campfires';
 b.ice = 'minecraft:ice';
@@ -271,7 +308,8 @@ b.vintage_salt_blocks = 'vintagedelight:*salt*';                // salt, salt bl
 b.vintage_evaporator = 'vintagedelight:evaporator';
 b.hh_salt_lick_stages = 'hearthandharvest:*licked_salt_block';  // lightly / well / heavily licked, waxed or not (HHSaltRegistry)
 b.hh_waxed_salt_block = 'hearthandharvest:waxed_salt_block';
-// Modded flame lights counted as fire (plan 3.8 table, 2026-11-13 dump); the non-flame ones of the same mods are left out
+b.placed_rock_salt_block = 'hearthandharvest:placed_rock_salt_block';  // player-placed Rock Salt Block, lick stage 0 (placed-only licks)
+// Modded flame lights counted as fire (plan 3.8 table, dump); the non-flame ones of the same mods are left out
 b.melt_fire_supplementaries_sconces = 'supplementaries:sconce*';  // every sconce and wall sconce, the sconce lever
 b.melt_fire_supplementaries_lanterns = 'supplementaries:*lantern'; // brass, copper, crimson, lead, silver, wall lantern
 b.melt_fire_everythingcopper_lanterns = 'everythingcopper:*lantern'; // 16 copper and copper soul lanterns, all stages
@@ -307,44 +345,80 @@ b.melt_fire_ff_necrolord_candelabra = 'fantasyfurniture:decorations/necrolord_ca
 b.melt_fire_ff_royal_candelabra = 'fantasyfurniture:decorations/royal_candelabra';
 b.melt_fire_di_wayward_lantern = 'domesticationinnovation:wayward_lantern';
 
+// Pass-through tier blocks with no item (Creative Compat tags/passthrough_tags.js, plan_passthrough.md); unresolved
+// when their mod is absent
+b.reinforced_cobweb = 'securitycraft:reinforced_cobweb';
+b.spider_web_small = 'fantasyfurniture:decorations/spider_web_small';
+b.spider_web_wide = 'fantasyfurniture:decorations/spider_web_wide';
+b.budding_tomatoes = 'farmersdelight:budding_tomatoes';
+b.propelplant_stem = 'nethersdelight:propelplant_stem';
+b.propelplant_berry_stem = 'nethersdelight:propelplant_berry_stem';
+b.propelplant_berry_cane = 'nethersdelight:propelplant_berry_cane';
+b.raspberry_bush = 'hearthandharvest:raspberry_bush';
+b.red_grape_bush = 'vinery:red_grape_bush';
+b.white_grape_bush = 'vinery:white_grape_bush';
+b.savanna_grape_bush_red = 'vinery:savanna_grape_bush_red';
+b.savanna_grape_bush_white = 'vinery:savanna_grape_bush_white';
+b.taiga_grape_bush_red = 'vinery:taiga_grape_bush_red';
+b.taiga_grape_bush_white = 'vinery:taiga_grape_bush_white';
+b.salmonberry_bush = 'delightful:salmonberry_bush';
+b.bamboo_leaves_full = 'creativecompat:bamboo_leaves_full';
+b.twisting_vines_plant = 'minecraft:twisting_vines_plant';
+b.weeping_vines_plant = 'minecraft:weeping_vines_plant';
+b.cave_vines = 'minecraft:cave_vines';
+b.cave_vines_plant = 'minecraft:cave_vines_plant';
+b.solid_vine = 'botania:solid_vine';
+b.attached_melon_stem = 'minecraft:attached_melon_stem';
+b.attached_pumpkin_stem = 'minecraft:attached_pumpkin_stem';
+b.coffee_bush = 'farmersrespite:coffee_bush';
+b.coffee_bush_top = 'farmersrespite:coffee_bush_top';
+b.coffee_stem = 'farmersrespite:coffee_stem';
+b.coffee_stem_middle = 'farmersrespite:coffee_stem_middle';
+b.coffee_stem_double = 'farmersrespite:coffee_stem_double';
+b.tea_bush = 'farmersrespite:tea_bush';
+b.small_tea_bush = 'farmersrespite:small_tea_bush';
+b.cantaloupe_plant = 'delightful:cantaloupe_plant';
+b.mint_plant = 'neapolitan:mint';
+b.hanging_roots_wall = 'immersive_weathering:hanging_roots_wall';
+b.wither_roots = 'farmersrespite:wither_roots';
+b.wither_roots_plant = 'farmersrespite:wither_roots_plant';
+
 // ############################## Validation ##############################
 
 StartupEvents.postInit(() => {
-    var $ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries');
-    var $ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
+	var $ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries');
+	var $ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
 
-    function blockExists(id) {
-        try {
-            return $ForgeRegistries.BLOCKS.containsKey($ResourceLocation.of(id, ':'));
-        } catch (err) {
-            return false;
-        }
-    }
+	function blockExists(id) {
+		try {
+			return $ForgeRegistries.BLOCKS.containsKey($ResourceLocation.of(id, ':'));
+		} catch (err) {
+			return false;
+		}
+	}
 
-    let missing = [];
-    let tagEntries = 0;
-    for (let key in b) {
-        let id = b[key];
-        if (typeof id !== 'string') {
-            // Object-shaped block matchers (state predicates, etc.) — skip validation
-            continue;
-        }
-        // A glob ('displaydelight:*plated_*') is a matcher, and ids of a mod that is not loaded are guarded where they
-        // are used: neither is a dict error (scratch r1106spf).
-        if (id.indexOf('*') >= 0 || !global.has(id)) continue;
-        if (id.startsWith('#')) {
-            // Tag-based block entries aren't validated yet — verify these manually.
-            // Forge block tag validation requires a TagKey<Block> lookup that hasn't
-            // been implemented/tested here; flagging rather than guessing at it.
-            tagEntries++;
-            continue;
-        }
-        if (!blockExists(id)) {
-            missing.push(key + ' -> ' + id);
-        }
-    }
-    if (tagEntries > 0) console.info('[block_dict] ' + tagEntries + ' tag entries not checked (tags load after startup)');
-    if (missing.length > 0) {
-        console.warn('[block_dict] Missing/invalid block IDs:\n' + missing.join('\n'));
-    }
+	let missing = [];
+	let tagEntries = 0;
+	for (let key in b) {
+		let id = b[key];
+		if (typeof id !== 'string') {
+			// Object-shaped block matchers (state predicates, etc.) — skip validation
+			continue;
+		}
+		// A glob ('displaydelight:*plated_*') is a matcher, and ids of a mod that is not loaded are guarded where they
+		// are used: neither is a dict error (scratch r1106spf).
+		if (id.indexOf('*') >= 0 || !global.has(id)) continue;
+		if (id.startsWith('#')) {
+			// Tag entries are checked after the server starts (server script _lib/dict_tag_check.js, tooling/dictionaries #2).
+			tagEntries++;
+			continue;
+		}
+		if (!blockExists(id)) {
+			missing.push(key + ' -> ' + id);
+		}
+	}
+	if (tagEntries > 0) console.info('[block_dict] ' + tagEntries + ' tag entries checked after server start (dict_tag_check)');
+	if (missing.length > 0) {
+		console.warn('[block_dict] Missing/invalid block IDs:\n' + missing.join('\n'));
+	}
 });

@@ -10,7 +10,7 @@ Perf session `r1103` (`perf/sessions/r1103/`), opened 00:43, JFR on, `JFR_MAX=20
 ## 1. Scope
 
 Taken:
-- Boot 0: smoke boot of the never-booted jars (wave 5 Creative Worldgen, patcherMod 1.1.08, CD and CB 00:08), dumps.
+- Boot 0: smoke boot of the never-booted jars (wave 5 Creative Worldgen, Creative Common 1.1.08, CD and CB 00:08), dumps.
 - Slice A: the 78 never-run server rows of SQ-CWG, SQ-CDJ6 (Salt, SQ-CNG, End's member, SQ-GLD, SQ-MDL, Pancake,
   Swappers) and SQ-CDJ7 (`tools/scratch_query/batches/r1103/sliceA_sections.txt`).
 - Slice B: the 96 other never-run server rows (`sliceB_sections.txt`); 38 batched, 58 skipped (`sB_skip.md`).
@@ -36,14 +36,14 @@ Checked 00:43. `prep_srv.sh` swaps in build jars newer than `mods/`; the srv jar
 
 | Jar | `mods/` | build/libs | Rows |
 |---|---|---|---|
-| creativeengineering-1.1.08 (patcherMod) | 11-02 23:20 | 11-03 00:08 | all |
-| creativedelight-1.0.0 | 11-03 00:08 | 11-03 00:48 (runner rebuild, LemonTreePickYieldMixin fix) | food, CD members |
-| creativebrewing-1.0.0 | 11-03 00:08 | 11-03 00:08 | brewing |
-| creativeworldgen-1.0.0 | 11-02 23:16 | 11-02 23:16 | SQ-CWG, loot |
-| creativecalendar-1.0.0 | 11-02 18:41 | 11-03 00:09 | seasons, time |
-| creativecompat-1.0.0 | 11-02 18:41 | 11-02 23:17 | compat |
-| creativedevtools-1.0.0 | 11-01 12:49 | 11-02 22:46 | dumps, cegen |
-| creativeLabels | 1.0.0 (10-27) | 1.0.1 (11-02 22:46) | SQ-LBS |
+| creativeengineering-1.1.08 (Creative Common) | 2026-11-02 23:20 | 2026-11-03 00:08 | all |
+| creativedelight-1.0.0 | 2026-11-03 00:08 | 2026-11-03 00:48 (runner rebuild, LemonTreePickYieldMixin fix) | food, CD members |
+| creativebrewing-1.0.0 | 2026-11-03 00:08 | 2026-11-03 00:08 | brewing |
+| creativeworldgen-1.0.0 | 2026-11-02 23:16 | 2026-11-02 23:16 | SQ-CWG, loot |
+| creativecalendar-1.0.0 | 2026-11-02 18:41 | 2026-11-03 00:09 | seasons, time |
+| creativecompat-1.0.0 | 2026-11-02 18:41 | 2026-11-02 23:17 | compat |
+| creativedevtools-1.0.0 | 2026-11-01 12:49 | 2026-11-02 22:46 | dumps, cegen |
+| creativeLabels | 1.0.0 (2026-10-27) | 1.0.1 (2026-11-02 22:46) | SQ-LBS |
 
 ## 4. Order
 
@@ -111,7 +111,7 @@ so they run first; the time total is unchanged.
   `goldenfood:gf_enchantment` book in the saved chest), SQ-CWG-08o FAIL ("That position is not loaded" at the village
   place): their boot-2 read-backs are setup gaps. 01:30 boot 2 (current jars on sAo) preparing.
 - 01:42 slice B judged (`perf/runs/r1103/sB/judged.md`): PASS 29, FAIL 1 (SQ-VNG-01: four pickling recipes still
-  take `vintagedelight:vinegar_bottle`; `i.vinegar` in item_dict.js names the bottle), BATCH-FAULT 2 (SQ-CN-04b: same
+  take `vintagedelight:vinegar_bottle`; `i.vinegar` in item_dict.js names the bottle), BATCH-FAULT 2 (SQ-CN-04b (now SQ-CORN-04b): same
   dimension bug in zsb_probe.js, fixed; SQ-WCT-08: bot aim, fixed in `sB_R.qb`), RERUN pending 7 (SQ-LBS). Owner
   decisions: SQ-FO-02, SQ-CNS-03, SQ-FFB-02 (judged.md). `chain3.sh` runs sB_R.qb after chain2.
 - 01:31 slice A boot 2 up on the 1.1.06 world with current jars (no event errors: the upgrade path loads). 02:06
@@ -185,8 +185,8 @@ worldgen set. Disk: the owner OK'd clearing old session scratchpads (11 GB freed
   `tools/structure_tuning_sim.js`, the four `tools/test_*.sh` Rhino harness headers and `RhinoRun`, `RhinoBeeNests`,
   `RhinoMobSpawns`, `RhinoWildFlowers` read the scripts from `kubejs/data/creativeworldgen/kubejs/worldgen/`
   (they still read `kubejs/server_scripts/worldgen/`, removed by the carve). `test_worldgen_tools.sh` then passes all 12 groups.
-- Jars: patcherMod 1.1.08 build 11-03 01:30, CD build 01:31, Devtools build 11-02 22:46, Creative Labels 1.0.1
-  (prep_srv.sh swaps, newer than `mods/`); Creative Worldgen 11-02 23:16 (= `mods/`, source unchanged since).
+- Jars: Creative Common 1.1.08 build 2026-11-03 01:30, CD build 01:31, Devtools build 2026-11-02 22:46, Creative Labels 1.0.1
+  (prep_srv.sh swaps, newer than `mods/`); Creative Worldgen 2026-11-02 23:16 (= `mods/`, source unchanged since).
 - Perf session `r1103w`, JFR on with `JFR_MAX=200m` per boot (disk).
 
 ### 9.1 Run notes
@@ -312,3 +312,10 @@ agent, regex fix applied): PASS 73, FAIL 10, BATCH-FAULT 4, OPEN 7, LOOK-client 
 
 Perf session `r1103w` (4 boots, JFR 200 MB cap, no prune): `perf/sessions/r1103w/summary.md`. W1 boot 1 OOM
 recording `w1/srv/perf/exit/w1_oom.jfr` (scratchpad) and histogram `perf/runs/r1103w/w1_oom_histo.txt`.
+
+## Queue banner lines
+
+Moved from the top of [scratch_queue.md](scratch_queue.md) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
+
+- the 2026-11-03 worldgen run r1103w ([scratch_run_2026-11-03.md](scratch_run_2026-11-03.md) section 9, stopped by the owner after W1c)
+- the 2026-11-03 run r1103 ([scratch_run_2026-11-03.md](scratch_run_2026-11-03.md), FAILs in perf/runs/r1103/FINAL.md)

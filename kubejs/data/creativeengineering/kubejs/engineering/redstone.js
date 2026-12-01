@@ -1,12 +1,12 @@
 // requires: creativeengineering
-// Creative Engineering; moved from kubejs/server_scripts/engineering/redstone.js on 2026-11-04 (creative_split.md 7.13, wave 8), rows unchanged.
+// Creative Engineering.
 ServerEvents.recipes(e => {
 
 console.log('Hello! The redstone event has started!')
 
 var i = global.item
 var f = global.fluid
-var R = global.NCH
+var R = global.NCH.forPack('creativeengineering')
 
 // ############################## Vanilla ##############################
 
@@ -225,7 +225,7 @@ R.shaped(Item.of(i.thunder_detector), ['ggg', 'ppp', ' r '], {
 }, e, 'thunder_detector')
 const incThunderDetector = R.incomplete('thunder_detector')
 R.createSequencedAssembly(Item.of(i.thunder_detector, 1), i.rain_detector, [
-	e.recipes.create.filling(incThunderDetector, [incThunderDetector, Fluid.of(f.create_potion, 250, '{Potion:"minecraft:mundane"}')]),
+	e.recipes.create.filling(incThunderDetector, [incThunderDetector, Fluid.of(f.create_potion, 250, '{Bottle:"REGULAR",Potion:"minecraft:mundane"}')]),
 	e.recipes.create.deploying(incThunderDetector, [incThunderDetector, i.glass])
 ], ['thunder_detector'], e, 'thunder_detector_sequenced_assembly', 2)
 R.ieBlueprint(Item.of(i.thunder_detector, 1), [i.rain_detector, i.mundane_potion, i.mundane_potion, Item.of(i.glass, 2)], 'redstonecomponents', e, 'thunder_detector_ie_workbench')

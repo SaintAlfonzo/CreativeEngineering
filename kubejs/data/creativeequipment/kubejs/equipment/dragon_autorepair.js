@@ -1,21 +1,18 @@
 // requires: creativeequipment
-// Creative Equipment; moved from kubejs/server_scripts/equipment/dragon_autorepair.js on 2026-11-04 (creative_split.md 7.6, wave 7), rows unchanged.
-// Passive slow self-repair for dragon-tier gear (#creativeequipment:dragon_gear -
-// server_scripts/tags/equipmenttags.js) while worn/held - the same "repairs very slowly
-// over time when in use" idiom as Allurement's `allurement:reforming` enchantment, but
-// built in-house rather than silently forcing that mod's real enchantment onto our gear:
-// it's a REAL enchantment level (would surface in the item's enchant tooltip unless we
-// then did MORE work to hide it), its rate is that mod's own config (shared with any
-// real reforming book a player finds/crafts, so retuning one retunes both), and it
-// stops working the moment Allurement isn't installed. ItemStack's damage is a plain
-// public field via getDamageValue()/setDamageValue() - no read-only-event problem like
-// magic_resistance's damage reduction had, so this needs no patcherMod/Java at all.
+// Creative Equipment. Passive slow self-repair for dragon-tier gear (#creativeequipment:dragon_gear -
+// server_scripts/tags/equipmenttags.js) while worn/held - the same "repairs very slowly over time when in use" idiom as
+// Allurement's `allurement:reforming` enchantment, but built in-house rather than silently forcing that mod's real
+// enchantment onto our gear: it's a REAL enchantment level (would surface in the item's enchant tooltip unless we then
+// did MORE work to hide it), its rate is that mod's own config (shared with any real reforming book a player
+// finds/crafts, so retuning one retunes both), and it stops working the moment Allurement isn't installed. ItemStack's
+// damage is a plain public field via getDamageValue()/setDamageValue() - no read-only-event problem like
+// magic_resistance's damage reduction had, so this needs no creativeCommon/Java at all.
 //
 // dragon_horse_armor is not repaired: as in vanilla, HorseArmorItem has no durability
 // (max damage 0). Its Regeneration comes from armor_effects.js mount().
 //
 // Knobs live in config/creativeengineering-common.toml under [dragon_gear.autorepair],
-// via patcherMod's CEConfig (Forge's native config format - editable live through
+// via Creative Common's CEConfig (Forge's native config format - editable live through
 // Create's in-game Configs screen, no restart needed).
 
 // Rhino gotcha (documented elsewhere in this pack): ALL server_scripts share one
@@ -25,11 +22,9 @@
 // stay unique rather than risk a collision.
 
 ;(function () {
-	let CFG = null
-	try {
-		CFG = Java.loadClass('com.SaintAlfonzo.creativeequipment.CEQConfig')
-	} catch (err) {
-		console.warn('[dragon_autorepair] Creative Equipment CEQConfig not on classpath - autorepair disabled: ' + err)
+	const CFG = global.NCH.cfgClass('creativeequipment', 'CEQConfig')
+	if (!CFG) {
+		console.warn('[dragon_autorepair] Creative Equipment CEQConfig not on classpath - autorepair disabled')
 		return
 	}
 

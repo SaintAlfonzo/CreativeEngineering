@@ -2,11 +2,15 @@
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=ba133888da4a -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 0 Complete.
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
 | Audit of every jar's `getEnchantPowerBonus` override (section 2) | DONE 2026-10-31, read from bytecode of 417 jars |
 | Findings F1 to F4 (section 4) | open, need a decision |
-| Proposed system (section 5): one block-tag family hooked through patcherMod | proposal, nothing built |
+| Proposed system (section 5): one block-tag family hooked through Creative Common | proposal, nothing built |
 
 - **Pending:** nothing built. No script or in-tree mod touches enchanting power today.
 - **Files to open:** none yet. Easy Magic's config is `config/easymagic-server.toml` (backup in
@@ -72,7 +76,7 @@ Found by scanning every jar for classes declaring `getEnchantPowerBonus`, then r
 
 ## 5. Proposed system
 
-1. patcherMod adds a block-tag family, for example `creativeengineering:enchant_power/quarter`, `/half`, `/one`,
+1. Creative Common adds a block-tag family, for example `creativeengineering:enchant_power/quarter`, `/half`, `/one`,
    `/four`, filled through `global.tags`.
 2. The coremod patches `IForgeBlockState.getEnchantPowerBonus`: return the tag value if the block has one, otherwise
    the block's own value. This serves both new sources and rebalances (Wise Oak, pylons).
@@ -88,10 +92,10 @@ Open decisions: which families to take, and the pylon and Wise Oak values.
 
 ## 6. In-game test suite (proposed, `EP-`)
 
-- [ ] EP-01: ring of 15 vanilla shelves gives the level 30 offer; 14 gives lower.
-- [ ] EP-02: Wise Oak and each pylon give the agreed value (Display Link readout).
-- [ ] EP-03: each newly tagged family gives its value; fractions add (four quarter blocks = 1).
-- [ ] EP-04: a copycat panel of a tagged block copies its power.
+- [ ] **EP-01:** ring of 15 vanilla shelves gives the level 30 offer; 14 gives lower.
+- [ ] **EP-02:** Wise Oak and each pylon give the agreed value (Display Link readout).
+- [ ] **EP-03:** each newly tagged family gives its value; fractions add (four quarter blocks = 1).
+- [ ] **EP-04:** a copycat panel of a tagged block copies its power.
 
 ## 7. History
 

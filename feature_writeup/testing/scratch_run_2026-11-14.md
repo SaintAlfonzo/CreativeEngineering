@@ -19,7 +19,7 @@ Taken, in order:
 2. r1113 resume steps 1 to 3 ([scratch_run_2026-11-13.md](scratch_run_2026-11-13.md) 12): fix_c2a1, fix_c3a1, c4_ar2,
    pwg17r, cq_pwg17.
 3. r1113 resume step 4: c2_l1 onward through group B (rerun_b + c4_b).
-4. SQ-CC12 Creative Common 1.2.0 publish re-check (build/libs 11-13 23:12, scratch mods only).
+4. SQ-CC12 Creative Common 1.2.0 publish re-check (build/libs 2026-11-13 23:12, scratch mods only).
 5. P11 Power Grid regression ([scratch_run_2026-11-13.md](scratch_run_2026-11-13.md) 9) with the pending batch fixes
    from its section 10.
 
@@ -32,8 +32,8 @@ As r1113 (section 2 there), plus the TPF scripts `tools/scratch_query/tpf_*.{py,
 ## 3. Jars
 
 `mods/` vs build/libs at 00:00: build newer than mods for creativecommon (1.2.0 23:12 vs 1.1.0), creativecompat
-(11-13 17:58), creativebrewing and creativecalendar (11-12 20:47), creativeengineering (11-10 23:06),
-creativeworldgen-own (11-10 22:38). prep_srv.sh swaps newer build jars into scratch srv only. Power Grid -17 in
+(2026-11-13 17:58), creativebrewing and creativecalendar (2026-11-12 20:47), creativeengineering (2026-11-10 23:06),
+creativeworldgen-own (2026-11-10 22:38). prep_srv.sh swaps newer build jars into scratch srv only. Power Grid -17 in
 `mods/` (dropped by prep_srv.sh unless PGJAR set).
 
 ## 4. Order
@@ -54,7 +54,7 @@ Per phase, written by its runner.
   `s19.qb` (P3b, two group B levels); results `perf/runs/r1114/tpf/{p1_base,p2_fix,p3_all,p3b_base,p3b_fix}`.
 - Phase 2: r1113 resume steps 1 to 3, batches in `batches/r1113/`: `fix_c2a1.qb` + `fix_c2a1r.qb` (SQ-PJL-04, CFS-02b,
   STN-02k, -03, -06, CBW-02, BBQW-02, -02s, -03, ROLL-11, -12b, BBQ2-03, -05, -06), `fix_c3a1.qb` + `c3_a2.qb --rows
-  SQ-PG-01b,SQ-IP-05b` + `fix_c3a1r.qb` (SQ-MG-22, AZW-03, BOT-03, FCK-09, -11, -13, -16, FCB-09, -10, IP-01, -04, -05,
+  SQ-PG-01b,SQ-IP-05b (now SQ-PRT-05b)` + `fix_c3a1r.qb` (SQ-MG-22, AZW-03, BOT-03, FCK-09, -11, -13, -16, FCB-09, -10, IP-01, -04, -05,
   -05b, PG-01a, -01b), `c4_a.qb --rows SQ-FDI-01` + `c4_ar.qb --rows SQ-FDI-02` (setup) + `c4_ar2.qb` + `c4_ar3.qb`
   (SQ-FLR-02b to -05, BREED-03, FDI-02, -03), `pwg17r.qb` + `pwg17r2.qb` + `pwg17.qb --rows SQ-PWG-SHOW17` (SQ-PWG-73,
   -76, -78 to -82, -90, -91, -94, -95), `cq_pwg17.qb` (CQ-PWG-22, -24, -26 to -29); results
@@ -178,14 +178,14 @@ Done 2026-11-14 by the write-back agent (documentation only, nothing booted):
   (c1+ are client rows), so every phase 2 server is `tpf_srv.sh OUT LEVEL A shipped @s1 -- spawn-animals=true
   spawn-npcs=true ...` (Packet Fixer = the instance file), COPYDEV=1. Results under `perf/runs/r1114/<batch>/`.
 - 01:16 fix_c2a1 boot (`tpf_srv.sh $S/fixc2a1 fixc2a1 A shipped @s1 -- spawn-animals=true spawn-npcs=true`, probes c2, zp,
-  zact): Debugify "Enabled 10/34", Packet Fixer applied, Done 10.0 s. SoL Carrot is now in the instance mods/ (11-13 17:57,
+  zact): Debugify "Enabled 10/34", Packet Fixer applied, Done 10.0 s. SoL Carrot is now in the instance mods/ (2026-11-13 17:57,
   has a mod_sides.md row), so every srv carries it. fix_c2a1.qb 01:17 to 01:24: PASS 2, FAIL 2, LOOK 11. Stopped.
 - 01:27 judged by a subagent (`perf/runs/r1114/verdicts/fix_c2a1.md`): PASS 11, FAIL 2 (BBQW-02s stick loss, ROLL-12b
   medley cans exist), BATCH-FAULT 2 (ROLL-11, BBQ2-05: the "+4 food per eat" of c2a1 is peaceful regen, 1 food per 10
   ticks during the 2 s pace; fix: `gamerule naturalRegeneration false`, rerun batch `fix_c2a1r.qb`, same world).
 - 01:25 fix_c3a1 boot (`tpf_srv.sh $S/fixc3a1 fixc3a1 A shipped @s1 -- difficulty=normal`, probes c3, zp, zact with keep),
   Done 10.0 s; fix_c3a1.qb from 01:27.
-- 01:35 fix_c3a1.qb done: FAIL 2 (FCK-13, PG-01a), LOOK 12. PG-01a/IP-04/IP-05 read "portals: 0" while the console
+- 01:35 fix_c3a1.qb done: FAIL 2 (FCK-13, PG-01a), LOOK 12. PG-01a/IP-04 (now PRT-04)/IP-05 (now PRT-05) read "portals: 0" while the console
   counted 4 `portalgun:custom_portal`: c3_probe.js matched the type with `Registry.ENTITY_TYPE.getKey(e.getType())`
   (KubeJS remaps getType: r1113 gotcha) and then threw on `level.dimension()`. Probe fixed (getEncodeId, dimension
   fallback), /reload, `zc3 portals` lists 4. First try kept in `perf/runs/r1114/fix_c3a1_try1/`; rerun 01:39 of
@@ -231,7 +231,7 @@ Done 2026-11-14 by the write-back agent (documentation only, nothing booted):
   circuit at progress 0.5 then done), -80 PASS (items first: acid 250 + water 750, etch to incomplete_circuit with
   Schematic, acid 1000 -> 750), -82 INCONCLUSIVE (assembly on the belt done: circuit_board x1 Schematic components=3,
   B25 stone depot skipped; the arm left the part stacks loose on the belt, x6 connectors and x7 resistors, instead of in
-  their depots: upstream Create arm behaviour not checked). pwg17r2 stopped 02:47.
+  their depots: upstream Create arm behavior not checked). pwg17r2 stopped 02:47.
 - 02:48 cq_pwg17 client: `eval_client.py setup $S/cli17` (instance mods/: Common 1.1.0 on the client), -17 jar copied into
   the client's mods only, `config/debugify.json` = @s1 (without it Debugify runs all 69, MC-121706 crashed the server
   boot), sp copy of the pwg17r world with the SHOW17 showcase (`sp_world.py`), launch with JFR.
@@ -271,18 +271,18 @@ Done 2026-11-14 by the write-back agent (documentation only, nothing booted):
   Log `$S/c2nb/latest_try1.log`. 03:28 reboot with a scratch-only override of that file in srv/kubejs/data (impossible
   condition): Done 10.5 s, no other blocker; only Brewin' class miss is Create Central Kitchen's own optional mixin
   WARN (qrun's bootreject matched it); worldgen grape rules and the Raspberry Pie ladder skip vinery entries cleanly.
-- 03:30 c1_g1 old-save pair: the header's premise is stale (mods/ CD is now the 11-13 jar without the stews). Boot 1
+- 03:30 c1_g1 old-save pair: the header's premise is stale (mods/ CD is now the 2026-11-13 jar without the stews). Boot 1
   `NOSWAP=1 tpf_srv.sh $S/c1g c1g A shipped @s1 -- spawn-animals=false` with the CD jar swapped for
-  `jar_archive/cdns_full/creativedelight-1.1.0.jar` (11-10 01:04, has the stews and jar fluid but NOT the golden cans,
+  `jar_archive/cdns_full/creativedelight-1.1.0.jar` (2026-11-10 01:04, has the stews and jar fluid but NOT the golden cans,
   so the can expect FAILed: fixture has stews, keepers and a filled jar, no cans). 03:32 `oldsave_swap.sh`, boot 2 on
-  build jars (Common 1.2.0, CD 11-13): c1_g2 FAIL was the bootreject matching the batch's own `give` "Unknown item"
+  build jars (Common 1.2.0, CD 2026-11-13): c1_g2 FAIL was the bootreject matching the batch's own `give` "Unknown item"
   reply (BATCH-FAULT; regex now excludes console replies). Substance: chest keeps golden bread, beef, canned bread,
   mushroom stew only; jar `moonlight:empty`; bot inventory empty; both gives Unknown item; no missing-id lines.
 - 03:35 c3_co (`cc_only_srv.sh alone`, Common 1.2.0 + KubeJS stack), Done 24 s, reload clean, clean stop. 03:36 c3_co2
   (Armor Trims relabelled 1.4.0): one WARN, PASS. Reduced sets (cc_only, cpp_chain) carry no Debugify / Packet Fixer.
 - 03:37 c3_cc1 (Common + Compat + Calendar + Serene Seasons) Done 24 s clean; 03:38 c3_cc2 (+ Equipment, nothing else
   needed) Done 24 s clean.
-- 03:39 c3_ch1 FML stop: Creative Worldgen declares 18 worldgen mods mandatory (owner 11-06; Terralith, YUNG's,
+- 03:39 c3_ch1 FML stop: Creative Worldgen declares 18 worldgen mods mandatory (owner, 2026-11-06; Terralith, YUNG's,
   Towns and Towers ...). Rebuilt with them in EXTRA (header updated), Done 52 s. ENGM-05 shell FAIL was Worldgen's
   `[wild-crops] could not read ... or kubejs/generation_scripts/worldgen/biome...` (the biome list is an instance
   file, absent in a jar-only set; the line names the creativedelight path); transition items 86, failed recipes 1.
@@ -347,7 +347,7 @@ Done 2026-11-14 by the write-back agent (documentation only, nothing booted):
   block. SQ-NSM-08r: meta/waystone_ruins at -464 -192 (422 blocks); `/cwglocate census 32` done in 10 s, 273 starts,
   0 false negatives, 16 creativeworldgen:group/* sets, none under creativeengineering. SQ-HH-328r: corn maze found from
   spawn after 424 s (16 misses, 1681 candidates) at 7457 7455, 10612 blocks away: corn 350, oak fence 8, two Lootr
-  chests, centre table hearthandharvest:chests/corn_maze_center. With the shipped 120 s deadline a player's /locate
+  chests, center table hearthandharvest:chests/corn_maze_center. With the shipped 120 s deadline a player's /locate
   from spawn fails. 09:57 stopped; game_jvms.sh empty.
 - Coverage check: every row of the phase 3 batches (c2_l1, c2_l1b, c2_l2, c2_nobrew, c1_g1/g2, c3_co, c3_co2, c3_cc1,
   c3_cc2, c3_ch1, ch2, ch2b, ch3, c3_b1, c3_b1r, c1_b1, c3_b2, c3_cdw1 to 3, rerun_b, c4_b, c4_br) has a verdict in
@@ -355,7 +355,7 @@ Done 2026-11-14 by the write-back agent (documentation only, nothing booted):
 
 ### Phase 4 SQ-CC12
 
-- Jar: `development/creativeCommon/build/libs/creativecommon-1.2.0.jar` (11-13 23:12), in scratch srv only (instance
+- Jar: `development/creativeCommon/build/libs/creativecommon-1.2.0.jar` (2026-11-13 23:12), in scratch srv only (instance
   `mods/` keeps 1.1.0). Batches `batches/r1114cc12/cc12_01.qb` to `cc12_03.qb`, results `perf/runs/r1114/cc12_0N/`
   (`latest_stop.log` = the full log after the stop). Short targeted boots inside perf session r1114.
 - 09:57 cc12a (`cc_only_srv.sh $S/cc12a cc12a full spawn-monsters=true`), Done 27.4 s: SQ-CC12-01. Swap summary
@@ -521,11 +521,11 @@ Detail per row: `perf/runs/r1114/verdicts/fix_c2a1.md`, `fix_c3a1.md`; reruns ju
 | SQ-FCK-16 | PASS | sneaking use: moisture 0 both reads; water placed above after the item use |
 | SQ-FCB-09 | PASS | cooking pot, copper pot, kettle items keep their contents (carrot, bowls, soup; bone, lichen; tea) |
 | SQ-FCB-10 | PASS | hung skillet (named, Sharpness II) drops when the wall goes |
-| SQ-IP-01 | PASS | five frames: crying obsidian edges, soul fire, no portal entity, no vanilla portal blocks |
-| SQ-PG-01a | FAIL | flag reads by colour, not geometry: wall-to-wall blue 0b / orange 1b (both should be false); wall portal with floor partner 0b (should be true). Creative Compat `portalgun/PortalGunExitLift.java` rotates the already rotated content direction; `mixin/PortalGunExitLiftMixin.java` misses portals linked in PortalGunItem (default 1b) |
+| SQ-IP-01 (now SQ-PRT-01) | PASS | five frames: crying obsidian edges, soul fire, no portal entity, no vanilla portal blocks |
+| SQ-PG-01a | FAIL | flag reads by color, not geometry: wall-to-wall blue 0b / orange 1b (both should be false); wall portal with floor partner 0b (should be true). Creative Compat `portalgun/PortalGunExitLift.java` rotates the already rotated content direction; `mixin/PortalGunExitLiftMixin.java` misses portals linked in PortalGunItem (default 1b) |
 | SQ-PG-01b | FAIL | after the restart pg's blue wall portal (floor partner) recomputes to 0b (should be true): same cause. qa's pair went at the stop (logout dissolve) |
-| SQ-IP-04 | PASS | 4 -> 2 on qa's logout, new pair 4, 2 after the Nether tp, 4 after a new pair |
-| SQ-IP-05 | PASS | distance half (fix_c3a1): 4 at 120 blocks, 2 at 140 after 12 s; `fix_c3a1r` boot r1 heartbeat 2: 2 then 0 five s after the move to 140; boot r2 despawnDistance 0: 2 after 14 s at 300 blocks |
+| SQ-IP-04 (now SQ-PRT-04) | PASS | 4 -> 2 on qa's logout, new pair 4, 2 after the Nether tp, 4 after a new pair |
+| SQ-IP-05 (now SQ-PRT-05) | PASS | distance half (fix_c3a1): 4 at 120 blocks, 2 at 140 after 12 s; `fix_c3a1r` boot r1 heartbeat 2: 2 then 0 five s after the move to 140; boot r2 despawnDistance 0: 2 after 14 s at 300 blocks |
 | SQ-IP-05b | PASS | pg's saved blue portal present 17.5 s after Done, 0 at 91 s with the owner offline (60 s beat) |
 | SQ-FLR-03 | PASS | millstone drained by a hopper: chest meat=20 bone=15 eye=8 misc=8 other=0, millstone empty |
 | SQ-FLR-02b | PASS | rig built by the batch on the fresh world; invalid before the motor swap, valid ok after |
@@ -544,7 +544,7 @@ Detail per row: `perf/runs/r1114/verdicts/fix_c2a1.md`, `fix_c3a1.md`; reruns ju
 | SQ-PWG-79 | PASS | unetched circuit made on the belt (progress 0.5 then done) |
 | SQ-PWG-80 | PASS | `pwg17r2` items before water: acid 250 + water 750; etch: incomplete_circuit with Schematic, acid 1000 -> 750. pwg17r finding: water first lets Creative Delight's heated water-to-salt mixing (2 salt dust) take the water: pack recipe clash a player can hit (TODO candidate) |
 | SQ-PWG-81 | PASS | cog -64, arm 64; depot result circuit_board x1 Schematic components=3; parts 8 -> 6 and 8 -> 7 |
-| SQ-PWG-82 | INCONCLUSIVE | assembly on the belt works (circuit_board x1 components=3, lockedExternally, B25 stone depot skipped); the arm drops the part stacks loose on the belt (x6, x7) instead of leaving them in their depots: compare with upstream Create arm behaviour |
+| SQ-PWG-82 | INCONCLUSIVE | assembly on the belt works (circuit_board x1 components=3, lockedExternally, B25 stone depot skipped); the arm drops the part stacks loose on the belt (x6, x7) instead of leaving them in their depots: compare with upstream Create arm behavior |
 | CQ-PWG-22 | PASS (automatable part) | ponder scenes (resistor, triode, potentiometer, display module, via, encased fan) play with traces; "Received 28 component items"; board shots BATCH-FAULT (pitch puts them behind the WTHIT tooltip) |
 | CQ-PWG-24 | BATCH-FAULT | unpowered-table shot taken after the perfeval teleport (table out of frame); SQ-PWG-73 frame inconclusive; editor steps are owner hand steps |
 | CQ-PWG-26 | PASS (automatable part) | acid overlay from inside, survival damage, bucket icon; flow and pool shot spoiled by the perfeval teleport |
@@ -573,7 +573,7 @@ cpp_chain: no Debugify / Packet Fixer). Common 1.2.0 (build/libs) on every set.
 | SQ-CEN-02b | PASS | c2_l1b: count 12, PERCENT, tutorial true, CD rainOutTicks 120, Compat has no [campfire] |
 | SQ-CFR-03 | PASS | c2_l2: carry line before merge; CD rainOutTicks = 100; Compat [campfire] 0 (qrun FAIL = grep -c exit 1, batch fixed) |
 | SQ-DEP-02 | FAIL | c2_nobrew: datapack load fails without Creative Brewing: CD Hearth and Harvest member loot modifier `hearthandharvest:cherries_from_cherry_leaves` names vinery:cherry_leaves / vinery:cherry unguarded. With that file overridden (scratch only) the boot is clean: no Brewin'/Vinery class error from our jars (CCK's own optional mixin WARN), grape rules and the Raspberry Pie ladder skip cleanly |
-| SQ-GLD-16 | PASS | c1_g1/g2: old stews and jar fluid gone (jar moonlight:empty, chest keeps golden bread, beef, canned bread, mushroom stew), both gives Unknown item, golden bread nutrition 10, canned bread made, stew eat leaves 2 + bowl, no script error. Cans half not covered: the only stew-era CD jar left (jar_archive/cdns_full, 11-10 01:04) predates the golden cans. qrun FAIL = bootreject matched the batch's own give reply (batch fixed) |
+| SQ-GLD-16 | PASS | c1_g1/g2: old stews and jar fluid gone (jar moonlight:empty, chest keeps golden bread, beef, canned bread, mushroom stew), both gives Unknown item, golden bread nutrition 10, canned bread made, stew eat leaves 2 + bowl, no script error. Cans half not covered: the only stew-era CD jar left (jar_archive/cdns_full, 2026-11-10 01:04) predates the golden cans. qrun FAIL = bootreject matched the batch's own give reply (batch fixed) |
 | SQ-CMV-02 | PASS | c3_co: Common alone Done 24 s, reload clean, 0 KubeJS errors, clean stop |
 | SQ-CMV-03 | PASS | c3_co2: one "armor_trims 1.4.0 is outside the tested range" WARN, no mixin error |
 | SQ-CIF-04 | PASS | c3_cc1: Common + Compat + Calendar + Serene Seasons + KubeJS stack, clean |
@@ -613,14 +613,14 @@ cpp_chain: no Debugify / Packet Fixer). Common 1.2.0 (build/libs) on every set.
 | SQ-RD-10 | INCONCLUSIVE | c4_br (c4_b capture BATCH-FAULT: waitlog took rerun_b's pending corn maze reply): farm line "63 pool elements of 54 templates"; two savanna villages (272 -1312, 880 2640) carry warm_dry crops (tomatoes, cabbages, onions, peanut, corn, tea) but no cotton; cotton is 1 of 11 crops per rolled field, too rare to show in two villages |
 | SQ-NSM-08 | PASS | c4_b + c4_br: 11 creativeworldgen dimensions load full chunks; dimensions/ has creativeworldgen, ae2, l2library (no creativeengineering); level.dat's 641 creativeengineering strings are Forge registry aliases only; sky_island, meta/waystone_ruins (c4_br; c4_b used `#` on a structure id: BATCH-FAULT) and a settlements member (village_savanna) locate; census (c4_br, radius 32) lists 16 group sets; 0 worldgen/calendar tags under creativeengineering. Flower Test preset is client (CQ) |
 | SQ-GAP-03 | PASS | c4_b: 5 Bushier Flowers modifiers each forge:none; 0 bushierflowers blocks in 1444 pregenerated chunks |
-| SQ-HH-328 | PASS (finding) | c4_br with searchTimeoutSeconds 600 (scratch only): corn maze found from spawn after 424 s, 10612 blocks away, 1681 candidates; generated with corn 350, oak fence 8 (row: 16; the 38-block box may clip), Lootr centre chest with table corn_maze_center. rerun_b: three locates hit the shipped 120 s deadline (BATCH-FAULT for the row's longer budget). Finding: with the shipped config a player's /locate and maps cannot reach a corn maze from this spawn |
+| SQ-HH-328 | PASS (finding) | c4_br with searchTimeoutSeconds 600 (scratch only): corn maze found from spawn after 424 s, 10612 blocks away, 1681 candidates; generated with corn 350, oak fence 8 (row: 16; the 38-block box may clip), Lootr center chest with table corn_maze_center. rerun_b: three locates hit the shipped 120 s deadline (BATCH-FAULT for the row's longer budget). Finding: with the shipped config a player's /locate and maps cannot reach a corn maze from this spawn |
 
 Phase 3 totals: 49 rows, PASS 41 (SQ-PST-12 row stale, SQ-HH-328 with a finding), FAIL 6 (SQ-DEP-02, MIN-03, CDW-02, CDW-01,
 CDW-03b minor, CBP-11 owner call), INCONCLUSIVE 2 (SQ-FCK-08b, RD-10), BATCH-FAULT 0 left (all rerun), not run 0.
 
 ### Phase 4 SQ-CC12
 
-Common 1.2.0 (build/libs 11-13 23:12) in scratch srv only. Results `perf/runs/r1114/cc12_0N/`.
+Common 1.2.0 (build/libs 2026-11-13 23:12) in scratch srv only. Results `perf/runs/r1114/cc12_0N/`.
 
 | ID | Result | Evidence |
 |---|---|---|
@@ -629,3 +629,9 @@ Common 1.2.0 (build/libs 11-13 23:12) in scratch srv only. Results `perf/runs/r1
 | SQ-CC12-03 | PASS | cc12_03 (full pack, group A): no mixin or class error from our jars; 739 permanent aliases, 4 capability keys, no unresolved; Common 22 of 22, 0 startup ERROR; stop: every listed id resolved |
 
 Phase 4 totals: PASS 3, FAIL 0.
+
+## Queue banner lines
+
+Moved from the top of [scratch_queue.md](scratch_queue.md) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
+
+- Jars in `mods/` now (refreshed 2026-11-14 22:30): creativecommon-1.2.0 2026-11-14 16:02 (build/libs has 22:22, not installed), creativedelight-1.1.0 2026-11-13 17:58, solRaspberryPie 2026-11-13 22:53, packetfixer 3.3.2 2026-11-13 23:20, every other Creative jar 2026-11-10 19:54 to 21:23; build/libs newer than `mods/`: Compat 2026-11-13 17:58, Brewing and Calendar 2026-11-12 20:47, Engineering 2026-11-10 23:06, Worldgen 2026-11-10 22:38 (prep_srv.sh swaps them into scratch srv). Earlier (refreshed 2026-11-07 19:38, after r1107cc): all ten Creative jars installed from build/libs (Common 19:35 with the r1107cc NCH fixes, Brewing / Equipment / Engineering / Magic 19:37, Calendar 19:35, Compat 18:03, Delight 17:03, Devtools 15:15, Worldgen 15:14), `creativeLabels-1.0.1`; `repackedStorage` -01 (a -02 build of 2026-11-07 14:39 is not installed). Earlier: refreshed 2026-11-06 22:44, after r1106spfx): all ten Creative jars of 2026-11-06 22:07-22:43 (`creativecommon-1.1.0`, `creativecompat`, `creativecalendar`, `creativemagic`, `creativeequipment`, `creativeengineering-2.0.0`, `creativedevtools`, `creativeworldgen`, `creativedelight-1.1.0`, `creativebrewing-1.0.0`), `creativeLabels-1.0.1` (2026-11-03; build/libs has an 2026-11-04 build), exposureBackport -04, repackedStorage -01. Unlisted in mod_sides.md: Immersive Portals 2.3.7, Portal Gun, Portal Gels (crash with Serene Seasons, leave out of srv), `loadingscreentips` (Fabric, does nothing). Donor folders beside `mods/`: enders, farmers, goldenfood, largemeals, miners, oceanic, roll, rustic, vinery `_upstream/`. The instance `server_mods/` is stale: build scratch servers with `prep_srv.sh`.

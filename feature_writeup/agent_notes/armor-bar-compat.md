@@ -10,11 +10,11 @@ Merged 2026-10-19 from 2 memories (index compaction).
 
 DetailArmorBar (modid `detailab`, jar in `mods/`, client-side only) ships a real public
 extension point, `com.redlimerl.detailab.api.DetailArmorBarAPI` — decompiled with CFR (jar
-copied to `patcherMod/libs/DetailArmorBar-2.6.4+1.19.2-forge.jar`, compileOnly) to confirm this
+copied to `creativeCommon/libs/DetailArmorBar-2.6.4+1.19.2-forge.jar`, compileOnly) to confirm this
 before building against it. Its `ArmorBarRenderManager` color arg is a straight RGBA tint
 (`RenderSystem#setShaderColor` under the draw call) — any `java.awt.Color` works, it's not a
 fixed palette. Proof: DetailArmorBar's own leather-armor entry reads the dye color off the
-ItemStack and tints its neutral grey icon with it. One quirk: alpha divides by 100, not 255 —
+ItemStack and tints its neutral gray icon with it. One quirk: alpha divides by 100, not 255 —
 values above ~100 just clamp to fully opaque.
 
 `DetailArmorBarCompat.recolor()` tints the plain IRON icon (sheet coords x=63 full / x=54 half
@@ -22,14 +22,14 @@ in the 128x128 `armor_bar.png` — the same offset `CustomArmorBar.DEFAULT` itse
 for unregistered armor), not leather's own slot (x=117/108) — switched 2026-09-17 on request,
 since leather's icon carries an "unranked" connotation iron's plain/default one doesn't. Full
 tile-by-tile mapping of the sheet (visually confirmed via ImageMagick crops at y=9, THEN verified
-authoritative by resolving each SRG field against patcherMod's own `build/createMcpToSrg/output.tsrg`
+authoritative by resolving each SRG field against Creative Common's own `build/createMcpToSrg/output.tsrg`
 — e.g. `f_42480_` = `Items.NETHERITE_HELMET` — rather than trusting the visual guess alone): x=9
 netherite (dark/black), x=27 diamond (cyan), x=45 turtle (green, single-item group), x=63 iron
-(white/silver, = DEFAULT), x=81 chainmail (grey checkered), x=99 gold (yellow), x=117 leather
+(white/silver, = DEFAULT), x=81 chainmail (gray checkered), x=99 gold (yellow), x=117 leather
 (plain white/grey, dynamically tinted from dye color). `NETHERITE_ICON_X/HALF_X` constants reuse
 x=9/x=0 untinted for "matches real netherite" cases (Create's netherite diving gear, below).
 
-Built `patcherMod/.../compat/DetailArmorBarCompat.java` (parallels `IECompat`'s style/package)
+Built `creativeCommon/.../compat/DetailArmorBarCompat.java` (parallels `IECompat`'s style/package)
 with two entry points, called from `CreativeEngineering.ClientModEvents#onClientSetup`
 (guarded by `ModList.get().isLoaded("detailab")`, same optional-dependency pattern as
 `create_deep_dark`/`easyelytratakeoff` in mods.toml — `detailab` entry added there too,
@@ -45,9 +45,9 @@ with two entry points, called from `CreativeEngineering.ClientModEvents#onClient
 
 `register()` now has 3 real `recolor()` calls, all texture-reuse (default sheet's neutral icon,
 no new art), colors sampled from each mod's own item texture with ImageMagick histograms:
-- `felsic_gear:felsic_{helmet,chestplate,leggings,boots}` → `0xB89B6A` khaki/tan (felsic_chestplate.png averages ~#585639)
-- `create_deep_dark:echo_armor_{helmet,chestplate,leggings,boots}` → `0x17A8B8` teal (echo_shard_chestplate.png averages ~#0D626C)
-- `dragonloot:dragon_{chestplate,leggings,boots}` + `dragonloot:upgraded_dragon_chestplate` → `0x9B30FF` Ender-purple (its own texture is near-black/grey and unreadable against the dark HUD, so this leans into End/Ender Dragon branding instead of sampling the item texture directly)
+- `felsic_gear:felsic_{helmet,chestplate,leggings,boots}` -> `0xB89B6A` khaki/tan (felsic_chestplate.png averages ~#585639)
+- `create_deep_dark:echo_armor_{helmet,chestplate,leggings,boots}` -> `0x17A8B8` teal (echo_shard_chestplate.png averages ~#0D626C)
+- `dragonloot:dragon_{chestplate,leggings,boots}` + `dragonloot:upgraded_dragon_chestplate` -> `0x9B30FF` Ender-purple (its own texture is near-black/grey and unreadable against the dark HUD, so this leans into End/Ender Dragon branding instead of sampling the item texture directly)
 - `dragonloot:dragon_helmet` deliberately pulled OUT of that recolor (2026-09-17, on request) as a
   worked `texture()` example: same plain-iron coordinates `recolor()` itself uses (x=63/54) but
   untinted `Color.WHITE`, i.e. renders exactly like `CustomArmorBar.DEFAULT`'s own fallback —
@@ -78,8 +78,8 @@ memory `centralize-recipes-tags-items` style, add calls to `register()` one line
 dragon-only bespoke sheet, and added Botania (manasteel/elementium/terrasteel) + Immersive Armors
 (bone/slime/wither) - 9 sets total, each its own hand-painted `<name>_tint.png` (user staged them
 loose at `kubejs/` root; real destination is
-`patcherMod/src/main/resources/assets/creativeengineering/textures/gui/`, matching the pre-existing
-`dragon_armor_bar.png` convention - bespoke GUI sheets are patcherMod resources, not KubeJS-managed
+`creativeCommon/src/main/resources/assets/creativeengineering/textures/gui/`, matching the pre-existing
+`dragon_armor_bar.png` convention - bespoke GUI sheets are Creative Common resources, not KubeJS-managed
 item/block textures). Added a shared `tintedArmor(ResourceLocation, String...)` helper + `TINT_*`
 constants instead of one-off per-set offsets.
 - **The user's art was 18x9 (half+full icon, 9x9 each, tightly packed) with no blank tile for the
@@ -97,8 +97,8 @@ constants instead of one-off per-set offsets.
   pattern), `immersive_armors:bone_helmet/chestplate/leggings/boots` (+ slime/wither, same pattern).
 - Old `dragon_armor_bar.png` (20x16, the original one-off bespoke sheet) deleted along with its
   now-unused `DRAGON_SHEET_WIDTH/HEIGHT`/`DRAGON_ICON_FULL/HALF`/`DRAGON_NO_OUTLINE` constants -
-  confirmed zero other references first (`grep -rn` across `patcherMod/src` and `kubejs`).
-- This session's crash-debugging also reconfirmed [patchermod-coremod](patchermod-coremod.md)'s "never overwrite `mods/`
+  confirmed zero other references first (`grep -rn` across `creativeCommon/src` and `kubejs`).
+- This session's crash-debugging also reconfirmed [creative-common-coremod](creative-common-coremod.md)'s "never overwrite `mods/`
   while the game is running" rule end-to-end: checked `pgrep` for a live Minecraft process (none)
   before `cp build/libs/... ../mods/...`, then verified by `md5sum` - same discipline that would
   have prevented that crash in the first place.
@@ -124,17 +124,17 @@ robes - confirmed real via lang keys + `models/item/manaweave_*.json`, distinct 
 manasteel/elementium/terrasteel above). Staged this time at `kubejs/assets/manaweave_tint.png`
 (not loose at `kubejs/` root like the original 9) - same destination and pad-to-27x9 treatment
 regardless of where the user drops the original; the real home is always
-`patcherMod/src/main/resources/assets/creativeengineering/textures/gui/`. `MANAWEAVE_ARMOR_BAR` +
+`creativeCommon/src/main/resources/assets/creativeengineering/textures/gui/`. `MANAWEAVE_ARMOR_BAR` +
 one `tintedArmor()` call, same pattern as every other bespoke set in this file.
 
 2026-09-17 (third follow-up): added `creategoggles`'s "Goggle Helmet" family - confirmed via
 `javap -p -c` on `com/robocraft999/creategoggles/registry/CGItems.class` that each one is built
 directly on a REAL vanilla `ArmorMaterials` value (not its own material), same 1:1-reuse pattern
-as the backtanks already in this file: `goggle_chainmail_helmet`→CHAIN, `goggle_diamond_helmet`→
-DIAMOND, `goggle_golden_helmet`→GOLD, `goggle_turtle_helmet`→TURTLE (new `TURTLE_ICON_X=45`/
+as the backtanks already in this file: `goggle_chainmail_helmet`->CHAIN, `goggle_diamond_helmet`->
+DIAMOND, `goggle_golden_helmet`->GOLD, `goggle_turtle_helmet`->TURTLE (new `TURTLE_ICON_X=45`/
 `TURTLE_ICON_HALF_X=36` constants, straight off this file's own documented tile map - turtle was
-listed there but never had constants until now), `goggle_netherite_helmet`→NETHERITE,
-`goggle_leather_helmet`→`DyableGoggleHelmet implements DyeableLeatherItem` (dynamic dye path, not
+listed there but never had constants until now), `goggle_netherite_helmet`->NETHERITE,
+`goggle_leather_helmet`->`DyableGoggleHelmet implements DyeableLeatherItem` (dynamic dye path, not
 fixed). `goggle_iron_helmet` needs no entry (IRON, matches the DEFAULT fallback already).
 `goggle_diving_helmet`/`goggle_netherite_diving_helmet` are `DivingGoggleHelmet` on Create's own
 `AllArmorMaterials.COPPER` / vanilla NETHERITE respectively (mirrors `create:copper_diving_helmet`/
@@ -169,7 +169,7 @@ DetailArmorBar (detailab)'s own `ArmorBarRenderer#render` only ever draws one ro
 armor-point icons and collapses anything past 20 armor points into tiny 3px tick marks to the
 left of the bar (`if (armorPoints.size() > 20) { ... CustomArmorBar.DEFAULT.draw(...) }`). No
 detailab-compatible "armor overflow" mod exists (checked), so
-`patcherMod/.../compat/ArmorOverflowRenderer.java` adds one: real extra rows of the same
+`creativeCommon/.../compat/ArmorOverflowRenderer.java` adds one: real extra rows of the same
 textured/recolored icons ([armor-bar-compat](armor-bar-compat.md)) stacked above row 0.
 
 Mechanism (zero touches to detailab's own render method):

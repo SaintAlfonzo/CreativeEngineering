@@ -182,7 +182,6 @@
    "ends_delight:raw_dragon_meat",
    "ends_delight:raw_ender_mite_meat",
    "ends_delight:raw_ender_sausage",
-   "ends_delight:shulker_meat",
    "farmersdelight:ham",
    "hearthandharvest:raw_sausage",
    "hostiledelight:ghasttentacle",
@@ -208,7 +207,6 @@
    "alexsdelight:loose_moose_rib",
    "alexsdelight:raw_bunfungus_drumstick",
    "ends_delight:raw_dragon_meat_cuts",
-   "ends_delight:shulker_meat_slice",
    "farmersdelight:bacon",
    "farmersdelight:chicken_cuts",
    "farmersdelight:minced_beef",
@@ -280,7 +278,6 @@
    "oceanic_delight:salmon_eggs",
    "oceanic_delight:shrimp",
    "oceansdelight:elder_guardian_slab",
-   "oceansdelight:guardian_tail",
    "quark:crab_leg",
    "rusticdelight:calamari",
    "upgrade_aquatic:lionfish",
@@ -308,7 +305,6 @@
    "minecraft:cooked_cod",
    "minecraft:cooked_salmon",
    "miners_delight:baked_squid",
-   "oceansdelight:cooked_guardian_tail",
    "quark:cooked_crab_leg",
    "rusticdelight:cooked_calamari",
    "rusticdelight:fried_fish",
@@ -357,9 +353,9 @@
   "bread": [],
   "bread/loaf": [
    "corn_delight:cornbread",
+   "create_confectionery:gingerbread",
    "delightful:cantaloupe_bread",
    "farmersrespite:nether_wart_sourdough",
-   "hearthandharvest:croissant",
    "minecraft:bread",
    "neapolitan:banana_bread",
    "pneumaticcraft:sourdough_bread",
@@ -372,6 +368,19 @@
   ],
   "bread/flat": [
    "corn_delight:tortilla"
+  ],
+  "baked": [],
+  "baked/misc": [
+   "buzzier_bees:honey_bread",
+   "endersdelight:strange_eclair",
+   "hearthandharvest:cider_donut",
+   "hearthandharvest:croissant",
+   "hearthandharvest:raspberry_scone",
+   "hearthandharvest:waffle",
+   "hostiledelight:glowbread",
+   "neapolitan:adzuki_bun",
+   "neapolitan:strawberry_scones",
+   "upgrade_aquatic:mulberry_bread"
   ],
   "ingredient": [],
   "ingredient/dough": [
@@ -666,8 +675,6 @@
   ],
   "dessert": [],
   "dessert/brownie": [
-   "hostiledelight:magmabrownie",
-   "hostiledelight:slimebrownie",
    "veggiesdelight:beetroot_brownie",
    "veggiesdelight:beetroot_brownie_tray"
   ],
@@ -683,7 +690,6 @@
    "neapolitan:vanilla_pudding"
   ],
   "dessert/pancake": [
-   "hearthandharvest:waffle",
    "rusticdelight:cherry_blossom_pancake",
    "rusticdelight:chocolate_pancake",
    "rusticdelight:coffee_pancake",
@@ -693,11 +699,7 @@
    "veggiesdelight:sweet_potato_pancakes"
   ],
   "dessert/pastry": [
-   "creativedelight:canned_adzuki_bun",
-   "endersdelight:strange_eclair",
-   "hearthandharvest:raspberry_scone",
-   "neapolitan:adzuki_bun",
-   "neapolitan:strawberry_scones"
+   "creativedelight:canned_adzuki_bun"
   ],
   "dessert/waffle": [
    "create_factory:caramel_waffle",
@@ -718,11 +720,7 @@
    "create_factory:white_chocolate_roll"
   ],
   "dessert/other": [
-   "botania:mana_cookie",
-   "buzzier_bees:honey_bread",
-   "create_confectionery:gingerbread",
-   "hostiledelight:glowbread",
-   "upgrade_aquatic:mulberry_bread"
+   "botania:mana_cookie"
   ],
   "candy": [],
   "candy/bar": [
@@ -756,18 +754,13 @@
    "create_confectionery:white_chocolate_candy_1",
    "create_confectionery:white_chocolate_candy_2",
    "create_confectionery:white_chocolate_candy_3",
-   "delightful:cantaloupe_gummy",
-   "delightful:matcha_gummy",
    "delightful:rock_candy",
-   "delightful:salmonberry_gummy",
    "fruitsdelight:hawberry_roll",
    "fruitsdelight:hawberry_sheet",
    "fruitsdelight:hawberry_stick",
    "hearthandharvest:candy_corn",
-   "hearthandharvest:cider_donut",
    "hearthandharvest:trail_mix",
    "hostiledelight:candiedslime",
-   "hostiledelight:glowgummy",
    "hostiledelight:glowwaxshuffle",
    "neapolitan:mint_candies",
    "neapolitan:strawberry_bean_bonbons",
@@ -777,6 +770,14 @@
    "vintagedelight:deluxe_granola_bar",
    "vintagedelight:fruity_granola_bar",
    "vintagedelight:honey_roasted_peanut"
+  ],
+  "candy/gummy": [
+   "delightful:cantaloupe_gummy",
+   "delightful:matcha_gummy",
+   "delightful:salmonberry_gummy",
+   "hostiledelight:glowgummy",
+   "hostiledelight:magmabrownie",
+   "hostiledelight:slimebrownie"
   ],
   "candy/coated": [
    "create:chocolate_glazed_berries",
@@ -977,7 +978,8 @@
    "brewinandchewin:pizza",
    "veggiesdelight:vegan_pizza",
    "vintagedelight:cheese_pizza",
-   "vintagedelight:meat_pizza"
+   "vintagedelight:meat_pizza",
+   "vintagedelight:tropical_pizza"
   ],
   "pizza/slice": [
    "brewinandchewin:pizza_slice",
@@ -987,7 +989,8 @@
    "creativedelight:canned_vegan_pizza",
    "veggiesdelight:vegan_pizza_slice",
    "vintagedelight:cheese_pizza_slice",
-   "vintagedelight:meat_pizza_slice"
+   "vintagedelight:meat_pizza_slice",
+   "vintagedelight:tropical_pizza_slice"
   ],
   "quiche": [],
   "quiche/whole": [
@@ -1379,10 +1382,14 @@
    "canned_goods:reef_cola",
    "canned_goods:soda",
    "ends_delight:dragon_breath_soda",
-   "farmersdelight:apple_cider",
    "farmersrespite:long_apple_cider",
    "farmersrespite:strong_apple_cider",
    "hostiledelight:soda"
+  ],
+  "drink/warm": [
+   "farmersdelight:apple_cider",
+   "farmersdelight:hot_cocoa",
+   "farmersrespite:strong_hot_cocoa"
   ],
   "drink/other": [
    "corn_delight:creamy_corn_drink",
@@ -1476,9 +1483,7 @@
    "goldenfood:golden_cookie",
    "goldenfood:golden_dried_kelp",
    "goldenfood:golden_glow_berries",
-   "goldenfood:golden_honey_bottle",
    "goldenfood:golden_melon_slice",
-   "goldenfood:golden_milk_bucket",
    "goldenfood:golden_pumpkin_pie",
    "goldenfood:golden_sweet_berries",
    "immersive_weathering:golden_moss_clump",
@@ -1505,9 +1510,7 @@
    "goldenfood:enchanted_golden_cookie",
    "goldenfood:enchanted_golden_dried_kelp",
    "goldenfood:enchanted_golden_glow_berries",
-   "goldenfood:enchanted_golden_honey_bottle",
    "goldenfood:enchanted_golden_melon_slice",
-   "goldenfood:enchanted_golden_milk_bucket",
    "goldenfood:enchanted_golden_pumpkin_pie",
    "goldenfood:enchanted_golden_sweet_berries",
    "immersive_weathering:enchanted_golden_moss_clump",

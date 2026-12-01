@@ -6,14 +6,40 @@ can be potted, a tooltip label on every flower pot, every pot distinct, pots hol
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=1f0b473634bc -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 18 open TODO rows (Planned 1, In Progress 1, Testing 16), 1 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `blocks/framed-and-decor #11` | Planned | C P | Random flower block position |
+| `blocks/flower-pots #10` | In Progress | S C P | Hanging pots place as wall lanterns: remove |
+| `blocks/flower-pots #1` | Testing | S+ C P | Flower pots placeable like candles |
+| `blocks/flower-pots #2` | Testing | CQ-POT-05 | Pottable tooltip and Contains line on every flower pot |
+| `blocks/flower-pots #3` | Testing | S+ P | Remove Handcrafted flower pots from the flower pot world |
+| `blocks/flower-pots #4` | Testing | S+ C P | Framed pots accept flowers before framing |
+| `blocks/flower-pots #5` | Testing | S+ C P | Beautify hanging pot becomes lush hanging pot |
+| `blocks/flower-pots #6` | Testing | C | Rename the Supplementaries flower box to large flower box |
+| `blocks/flower-pots #7` | Testing | C | Vinery flower box centered on the ground |
+| `blocks/flower-pots #8` | Testing | C | 'Can be placed on walls' tooltip on flower boxes |
+| `blocks/flower-pots #9` | Testing | S P | Exclude melon, moss and pumpkin blocks from the flower pot world |
+| `blocks/flower-pots #11` | Testing | S+ C P | Another Furniture flower boxes: missing plants |
+| `blocks/flower-pots #12` | Testing | S+ C P | Floral Enchantment large pot and Vinery flower box: missing models |
+| `blocks/flower-pots #13` | Testing | C | Silt pot and Vinery pot models |
+| `blocks/flower-pots #15` | Testing | C | Glow berries: missing flower box models |
+| `blocks/flower-pots #16` | Testing | C | Glow lichen: missing pot and box models |
+| `blocks/framed-and-decor #5` | Testing | S C P | Botanist workbench as a flower pot |
+| `blocks/framed-and-decor #6` | Testing | S~ C P | Flower potting audit |
+<!-- generated:status_index end open_work -->
+
 | Part | Status | Open |
 |---|---|---|
 | Audit: every holder's accept rule, read from bytecode (section 2) | DONE 2026-10-27 (static); live run 2026-10-27 evening | SQ-POT-05 analysis, CQ-POT-01 |
 | `/dumppots` (`kubejs/server_scripts/_lib/dump_flower_pots.js`, in `/dumpall`) | BUILT 2026-10-27; SQ-POT-01 PASS 2026-10-27 evening (after two fixes: 121 potted, 101 pot-like, 543 plants) | none |
 | Probe `/pottest` (`tools/flower_pot_test/pot_probe.js`, scratch-only) | BUILT 2026-10-27; SQ-POT-02 to -04 ran 2026-10-27 evening (427 probe mismatches, 6 probe exceptions: `minecraft:hanging_roots` in 6 holders; the F1 `ClassCastException` did not show) | read the mismatches (SQ-POT-05) |
 | Matrix generator `tools/flower_pot_audit.py` -> [flower_pots_matrix.md](flower_pots_matrix.md) | BUILT 2026-10-27; regenerated from both dumps 2026-10-27 evening | stale since the 3.2 tweaks (2026-10-31, 1.1.06 changed planter box, Vinery box / pot and silt pot lists): rerun `/dumppots`, `/pottest all`, the audit (deep scan 2026-11-02) |
-| Botanist workbench as a flower pot (section 3.1, TODO `#5`) | BUILT 2026-10-29, installed 2026-10-29 (patcherMod 1.1.04), shipped 1.1.05; r1031 (2026-10-31): mixins and own block entity PASSED (SQ-POT-06b), a placed bench holds no plant; the flower in the house benches not read, SQ-POT-06 open (client check pending) | POT-08, SQ-POT-06, CQ-POT-02 |
-| Flower pot tweaks (section 3.2: framed pot before framing, Rich Hanging Pot, Large Flower Box, wall tooltips, WTHIT "Contains", box plant lists and models, silt pot and Vinery pot as planters, Vinery box centred on floors) | BUILT 2026-10-31 (patcherMod 1.1.04, backportedVinery `-07`), shipped 1.1.06 (Flower Pots bullets, with the Flower Test world type: SQ-POT-07 PASS); SQ-POT-08 PASSED r1101 (tags, recipe); in game not seen (deep scan 2026-11-02) | POT-10 to POT-16, SQ-POT-08; Floral pot rebuild planned (3.2.8) |
+| Botanist workbench as a flower pot (section 3.1, TODO `#5`) | BUILT 2026-10-29, installed 2026-10-29 (Creative Common 1.1.04), shipped 1.1.05; r1031 (2026-10-31): mixins and own block entity PASSED (SQ-POT-06b), a placed bench holds no plant; the flower in the house benches not read, SQ-POT-06 open (client check pending) | POT-08, SQ-POT-06, CQ-POT-02 |
+| Flower pot tweaks (section 3.2: framed pot before framing, Rich Hanging Pot, Large Flower Box, wall tooltips, WTHIT "Contains", box plant lists and models, silt pot and Vinery pot as planters, Vinery box centered on floors) | BUILT 2026-10-31 (Creative Common 1.1.04, backportedVinery `-07`), shipped 1.1.06 (Flower Pots bullets, with the Flower Test world type: SQ-POT-07 PASS); SQ-POT-08 PASSED r1101 (tags, recipe); in game not seen (deep scan 2026-11-02) | POT-10 to POT-16, SQ-POT-08; Floral pot rebuild planned (3.2.8) |
+| Two flower pots in one block (section 3.4, TODO `#1`) | BUILT 2026-11-22 (Creative Compat) | POT-20, SQ-POT-10, CQ-POT-04 (look-check of the model) |
 | Bugs found (section 3) | F12 and F13 fixed 2026-11-03 (plan_scratch_bugfix_1103 2.4, 2.5; CD jar 19:43 and pack loot tables, not installed); F14 was a probe fault, not a bug; F1 struck (did not reproduce in r1102b) | rerun SQ-POT-03, -04, -04v; decisions D1 to D5 |
 | Tooltip labels, "every pot distinct", "pots hold every flower" | not started | decisions D1, D2, D6 |
 
@@ -68,7 +94,7 @@ Not plant holders: Handcrafted's 16 `*_pot` (decorative, no `use`), Botania apot
 
 Vanilla map contents (static count): 33 vanilla + Quark 35 (`MorePottedPlantsModule` plus Chorus Vegetation, Glimmering
 Weald, Ancient Wood, Blossom Trees) + Fruits Delight 13 saplings + Bushier Flowers 13 + Upgrade Aquatic 5 + Buzzier
-Bees 3 + Neapolitan 3 + Rustic (CD) 5 + Respite wild tea bush (patcherMod `RespitePottedTeaBush`) + Supplementaries
+Bees 3 + Neapolitan 3 + Rustic (CD) 5 + Respite wild tea bush (Creative Common `RespitePottedTeaBush`) + Supplementaries
 flax + Twigs azalea flowers + IE hemp + Architects' twisted sapling + Nether's Delight mimicarnation + Miner's
 gossypium. `/dumppots` replaces this count with the live map.
 
@@ -102,16 +128,18 @@ adds `EntityBlock`, `use` and `onRemove`; the block entity `creativecompat:botan
   any item that is not pottable) on a full bench takes the plant back; breaking the bench drops it.
 - **Look:** `compat/BotanistPotClient` wraps every workbench state model at bake time. For the stored plant it takes
   the quads of the map's `potted_*` block model, drops those whose sprite is used by the empty `minecraft:flower_pot`
-  model (pot and dirt), scales them to 2/3 about the plant base (pot centre, y4) and moves that point onto the bench's
+  model (pot and dirt), scales them to 2/3 about the plant base (pot center, y4) and moves that point onto the bench's
   pot (x11.5 y15 z10.5 in the north model), then turns it with the bench's facing. Models come from the current bake
   and the quad cache dies with the wrapper, so resource-pack potted models show after F3+T. Tinted plants (fern,
-  grass) keep their colour: plant tint indices are moved up by 1000 and handed to the potted block's colour handler.
+  grass) keep their colour: plant tint indices are moved up by 1000 and handed to the potted block's color handler.
 - **Structures:** `mixin/StructureTemplateBotanistPotMixin` (on Forge's 6-argument `processBlockInfos`, like the loot
   swap) gives each template workbench without NBT a random flower: map keys in the `minecraft` namespace, in
   `#minecraft:flowers`, with a pot entry, not the wither rose. Benches in chunks generated before this change stay
   empty.
 - **Not covered:** the `flower_pot_audit.py` matrix and `/pottest` have no workbench column (it takes exactly the
   vanilla pot's column).
+
+Probe finding (2026-11-28, row decor-and-framed-blocks #1, plan_scratch_fixes_r1126q.md B7): the earlier "known issue" premise was false. Both the framed pot (`FramedFlowerPotBlock.getFlowerPotState`) and the hanging pot (Supplementaries `FlowerPotHandler.getFullPot`) already read the vanilla full-pots map. The framed pot's extra plants were framing (camo) counted as potting; the hanging pot's 0 was the probe placing it without the held empty pot. `tools/flower_pot_test/pot_probe.js` now compares only the framed pot's plant and gives the hanging pot a held empty pot. No Compat code change.
 
 ### 3.2 Flower pot tweaks (scratchpad 2026-10-31, built 2026-10-31)
 
@@ -138,9 +166,9 @@ adds `EntityBlock`, `use` and `onRemove`; the block entity `creativecompat:botan
    item plus `#minecraft:tall_flowers`, never azalea; non-double plants are no longer forced to the upper half.
 6. **Vinery flower box** (port `-07`): state `wall` (default true, so placed boxes keep their look), false when placed
    on a floor: shape, model (`vinery:block/flower_box_centered`, built in memory by `UpstreamTranslator`) and plants
-   move 4.5 px forward to the centre of the block.
+   move 4.5 px forward to the center of the block.
 7. **Names, looks, tooltips.** Supplementaries' Flower Box is the Large Flower Box; Beautify's hanging pot is the Rich
-   Hanging Pot (`namechanges.js`), its soil repainted in Farmer's Delight rich soil colours on all 51 pot textures
+   Hanging Pot (`namechanges.js`), its soil repainted in Farmer's Delight rich soil colors on all 51 pot textures
    (`kubejs/assets/beautify/textures/blocks/`, generated from the 1.4.3 textures: the 6x6 soil patch at x0-5 y32-37),
    recipe rope / flower pot / rich soil (`other/flowers.js`; was rope over a flower pot), and WTHIT names it "Rich Pot"
    when it stands on the ground. "Can be placed on walls" on the Large Flower Box, the Vinery box (replacing Vinery's
@@ -155,17 +183,66 @@ adds `EntityBlock`, `use` and `onRemove`; the block entity `creativecompat:botan
    texture that takes small flowers inside like the flower box (box logic, Supplementaries models) and grows tall
    flowers on top like a planter. Estimate in TODO `potions/enchanting #7`.
 
+### 3.3 Small fixes 2026-11-16 ([plan_small_fixes_1116.md](plan_small_fixes_1116.md) P6, P7)
+
+1. **Whole blocks out of every box** (`blocks/flower-pots #9`, R12): melon, pumpkin, carved pumpkin, jack o'lantern,
+   moss block and moss carpet join `#creativecompat:not_in_flower_boxes` (beside azalea and flowering azalea;
+   `kubejs/data/creativecompat/kubejs/tags/misctags.js`, Creative Compat jar). So the Large Flower Box refuses them
+   (`SuppFlowerBoxPlantsMixin`), Another Furniture's planter box refuses them (`planter_box_banned`), and the Vinery box
+   refuses them (`flower_box_plants` excludes the tag). No tag lists them as box plants: the box that took them did so
+   in its own code. The Flower Test world leaves them out of its table (`EXCLUDE` in `flower_world.js`). `#14` (box
+   accepted whole blocks) was the same request and was already built (`not_in_flower_boxes`, POT-12): closed.
+2. **Rich Hanging Pot on a wall, for review** (`blocks/flower-pots #10`, R11): the Flower Test world has a 13th column
+   right after `beautify:hanging_pot`: a `supplementaries:wall_lantern[facing=south]` on glass holding a copy of the
+   Beautify cell's state (the plant it took). The Beautify pot counts as a lantern, so Supplementaries already hangs it
+   on walls; the column only shows what that looks like with each plant. No placement change. The owner looks and rules
+   keep or remove (POT-19).
+
+### 3.4 Two flower pots in one block (2026-11-22, [plan_unblocked_batch_1121.md](plan_unblocked_batch_1121.md) P1)
+
+TODO `blocks/flower-pots #1`; rulings R3 (owner 2026-11-21: the second pot is 2 px taller) and R4 (agent default,
+unconfirmed: two offset vanilla pot cuboids, no new art, height a constant). Creative Compat `compat/DoublePot`,
+`DoublePotBlock`, `DoublePotBlockEntity`, `DoublePotClient`.
+
+1. **Making one.** A flower pot item used on a placed flower pot of the vanilla family (the vanilla pot or any mod's
+   `potted_*` on the vanilla empty pot; not while sneaking) turns that block into `creativecompat:double_flower_pot`
+   ("Flower Pots"), like a second candle. The old pot and its plant become pot A (vanilla height, x/z 2-8); pot B
+   (x/z 8-14) is `DoublePot.TALL_RISE_PX` = 2 px taller. One pot item is used (none in creative). A third pot does
+   not join: the item then places against the block as usual. A pot holding a plant the vanilla map no longer lists
+   is left alone (its plant would be lost).
+2. **Plants.** Each pot takes its own plant by the vanilla pot's rules (the live `getFullPotsView()` map, glow lichen
+   as in the botanist workbench); the clicked half of the block (split along the diagonal) picks the pot. Empty hand
+   or a non-plant item on a full pot takes its plant back; a click that changes nothing passes.
+3. **Look.** Model `creativecompat:block/double_flower_pot`: pot A is the vanilla pot's elements moved 3 px toward
+   -x -z; pot B is the same elements moved 3 px toward +x +z on a 2 px base of the pot's own side texture (bottom
+   rows), so both use only `minecraft:block/flower_pot` and `dirt`. Plants are drawn like the botanist workbench's
+   (3.1): the potted model's quads minus the pot and dirt sprites, moved onto each pot (pot B 2 px up); fern and grass
+   keep their tint (tint index +1000 pot A, +2000 pot B). Retuning the height: change `TALL_RISE_PX` and pot B's y
+   values in the model together.
+4. **Break and pick.** Breaking drops 2 flower pots (loot table, survives-explosion rule as the vanilla pot) and both
+   plants. Pick block gives the plant of the half looked at, else a flower pot. WTHIT "Contains:" lists both plants
+   (`PottedPlantHolder.plants()`). No item, so nothing in JEI or creative search.
+5. **Not covered:** `/dumppots`, `/pottest` and the Flower Test world have no column for it; structures never place it.
+
+### 3.5 Pottable tooltip (2026-11-22, [plan_unblocked_batch_1121.md](plan_unblocked_batch_1121.md) R11)
+
+TODO `blocks/flower-pots #2`; owner 2026-11-22: a "Pottable" line on every plant item that can go in a pot, none on pot
+items. Creative Compat `compat/PottableTooltip` (client `ItemTooltipEvent`): a block item whose block the vanilla pot's
+live map lists (`BotanistPot.pottedFor`: `getFullPotsView()`, so every mod's `potted_*` plant counts, and glow lichen,
+which the botanist workbench and the two-pot block take) gets "Pottable" (lang `tooltip.creativecompat.pottable`) in dark
+green, the color of the plantable lines ([plantable.md](plantable.md)). Plants only the boxes, planters or the silt pot
+take (tall flowers, crops) get no line. CQ-POT-05.
+
 ## 4. Decisions (open, owner)
 
 - **D1 "pots hold every flower":** which plants get a vanilla `potted_*` block (map entry + model)? Options: (a) all
-  F3/F5/F7/F11 plants in a new patcherMod or CD registration pass (Botania alone is 170 blocks plus models), (b) only
+  F3/F5/F7/F11 plants in a new Creative Common or CD registration pass (Botania alone is 170 blocks plus models), (b) only
   small flowers and saplings (mystical 16, shiny 16, special flowers, wild crops), (c) leave it to the flower box.
-- **D2 tooltip label on every pot:** one line per holder naming what it takes (for example "Holds 1 flower or sapling",
-  "Holds 3 plants", "Tall flowers only"), through the tooltip system (`tooltips.md`). Needs the wording per holder.
+- **D2 tooltip label:** decided 2026-11-22 (owner): a "Pottable" line on the plant items, not a label on the pots (3.5).
 - **D3 buttercup tag:** add `buzzier_bees:buttercup` to `#minecraft:small_flowers` (via `global.tags`)? It would then
   enter the boxes, the silt pot, bee breeding and anything else that reads the tag.
 - **D4 Floral tall-flower pots:** disable the 4 tall-flower variants or the whole large pot (enchanting #7).
-- **D5 soul planter:** register it ourselves (patcherMod mixin on Supplementaries' compat check) or drop it.
+- **D5 soul planter:** register it ourselves (Creative Common mixin on Supplementaries' compat check) or drop it.
 - **D6 F1 fix:** add the four Fungi Delight items to `#another_furniture:planter_box_banned` (smallest), or take them
   out of `#forge:mushrooms` (affects recipes).
 - **Botanist workbench (`#5`):** decided 2026-10-29 and built (section 3.1): the plant model only (Beautify's pot
@@ -179,11 +256,11 @@ adds `EntityBlock`, `use` and `onRemove`; the block entity `creativecompat:botan
   world builder (every plant some holder takes x one block per holder type, one table along +z, axis of plants on
   grass, hanging holders one block up under glass). Runs by itself on the first start of a world made with the
   "Flower Test" world type; `/flowerworld` (op) rebuilds it in any world
-- patcherMod `compat/PlantBoxModels`, `PlantBoxModelsClient`, `SuppFlowerBox`, `WthitPotContents`; mixins
+- Creative Common `compat/PlantBoxModels`, `PlantBoxModelsClient`, `SuppFlowerBox`, `WthitPotContents`; mixins
   `FramedFlowerPotUnframedMixin`, `SuppFlowerBoxPlantsMixin`, `SiltPotSoilMixin`, `AnotherFurniturePlanterRenderMixin`
   (client); models `assets/creativeengineering/models/block/flower_box/` (section 3.2)
 - backportedVinery `legacy/block/LegacyFlowerBoxBlock`, `LegacyFlowerPotBlock`, `legacy/client/PlantRenderer`,
-  `SupplementariesFlowerModels`, `forge/upstream/UpstreamTranslator` (centred box model)
+  `SupplementariesFlowerModels`, `forge/upstream/UpstreamTranslator` (centered box model)
 - [../kubejs/server_scripts/tags/misctags.js](../kubejs/server_scripts/tags/misctags.js) flower box tags;
   [../kubejs/client_scripts/tooltips.js](../kubejs/client_scripts/tooltips.js) Flower Pots;
   [../kubejs/client_scripts/namechanges.js](../kubejs/client_scripts/namechanges.js); Rich Hanging Pot recipe in
@@ -193,9 +270,12 @@ adds `EntityBlock`, `use` and `onRemove`; the block entity `creativecompat:botan
   the builder checks for), listed in the World Type button through `#minecraft:normal`
 - [../tools/flower_pot_audit.py](../tools/flower_pot_audit.py): matrix generator, holder rules as data
 - [flower_pots_matrix.md](flower_pots_matrix.md): generated matrix
-- Botanist workbench pot: patcherMod `compat/BotanistPot.java`, `BotanistPotBlockEntity.java`, `BotanistPotClient.java`,
+- Botanist workbench pot: Creative Common `compat/BotanistPot.java`, `BotanistPotBlockEntity.java`, `BotanistPotClient.java`,
   `mixin/BotanistWorkbenchPotMixin.java`, `mixin/StructureTemplateBotanistPotMixin.java`
-- Pack code touching pots: patcherMod `compat/RespitePottedTeaBush.java`, CD rustic `logic/RDEvents.java`, backportedMiners
+- Two flower pots in one block: Creative Compat `compat/DoublePot.java`, `DoublePotBlock.java`, `DoublePotBlockEntity.java`,
+  `DoublePotClient.java`; `assets/creativecompat/models/block/double_flower_pot.json`, loot table
+  `data/creativecompat/loot_tables/blocks/double_flower_pot.json` (3.4)
+- Pack code touching pots: Creative Common `compat/RespitePottedTeaBush.java`, CD rustic `logic/RDEvents.java`, backportedMiners
   `logic/MDSetup.java`, backportedVinery `core/registry/ObjectRegistry.java` (F2), `legacy/block/LegacyFlowerPotBlock.java`
 
 ## 6. Offline checks
@@ -214,9 +294,9 @@ Scratch server entries: SQ-POT-01 to SQ-POT-05 in [testing/scratch_queue.md](tes
   unbroken table (header signs at z = -2, rows every 2 blocks along +z, no second section); the Supplementaries and
   Beautify hanging pots hang one block above the grass under glass; no Handcrafted pot column; no melon, pumpkin or
   moss rows, no Floral large pot column; the silt pot column is filled with rooted dirt and has plants on top; no
-  animals in the table; leave and rejoin → no rebuild message; a normal Superflat world gets no table.
-- [ ] **POT-10 framed pot before framing:** place a framed flower pot, click it with a poppy → the poppy goes in (no
-  "block not valid" message); then frame it with a block → frame applied, poppy stays; empty hand takes the poppy out.
+  animals in the table; leave and rejoin -> no rebuild message; a normal Superflat world gets no table.
+- [ ] **POT-10 framed pot before framing:** place a framed flower pot, click it with a poppy -> the poppy goes in (no
+  "block not valid" message); then frame it with a block -> frame applied, poppy stays; empty hand takes the poppy out.
 - [ ] **POT-11 planter box plants:** an oak planter box takes beetroot seeds, cactus, carrot, chorus flower, cocoa
   beans, crimson roots, dead bush, grass, lilac, nether wart, glow berries, glow lichen; each looks like the same plant
   in the Large Flower Box (no tiny seedling, no missing-model cube; lilac whole, not two halves); grass is green.
@@ -238,15 +318,27 @@ Scratch server entries: SQ-POT-01 to SQ-POT-05 in [testing/scratch_queue.md](tes
 - [ ] **POT-15 Vinery box and pot:** a Vinery flower box placed on the floor sits in the middle of the block (model,
   outline, plants), against a wall at the back as before; an old box keeps its place; it takes everything the planter
   box takes. The Vinery flower pot takes an oak sapling, wheat seeds, cactus, a fern, a rose bush (both halves).
+- [ ] **POT-18 whole blocks out of boxes:** (3.3, SQ-POT-09) a melon, pumpkin, carved pumpkin, jack o'lantern, moss block
+  and moss carpet are each refused by the Large Flower Box, an oak planter box and the Vinery flower box (hand keeps
+  the item, the box stays empty); a poppy still goes into each.
+- [ ] **POT-19 wall-hung Rich Hanging Pot (owner):** (3.3, CQ-POT-03) in a fresh Flower Test world, the column after the
+  Rich Hanging Pot holds a wall lantern on glass with the same plant in every row that took one; the owner rules keep
+  (a wall placement for the pot) or remove.
+- [ ] **POT-20 two flower pots in one block:** (3.4, SQ-POT-10 PASS r1124nw 2026-11-24, CQ-POT-04) place a flower pot with a poppy, use a
+  flower pot on it -> one block with two pots, the poppy in the short pot, the second pot 2 px taller and empty; one
+  pot item used; click the taller half with a dandelion and the short half with a fern -> each goes in its own pot
+  (fern green); empty hand on each half takes that plant back; a third flower pot places beside the block instead;
+  sneaking with a pot places it against the pot as before; WTHIT says "Flower Pots" and "Contains: Poppy, Dandelion";
+  break it -> 2 flower pots and both plants drop; F3+T keeps both plants drawn.
 - [ ] **POT-16 silt pot as soil:** fill a silt pot with rooted dirt; wheat seeds, an oak sapling, sugar cane, cactus and
   a poppy each plant on top and stay after a block update; an unfilled silt pot takes none.
-- [ ] **POT-01 vanilla pot map:** with the matrix open, put 10 plants marked Y in a flower pot and 5 marked blank → Y ones
+- [ ] **POT-01 vanilla pot map:** with the matrix open, put 10 plants marked Y in a flower pot and 5 marked blank -> Y ones
   plant, blank ones do nothing.
 - [ ] **POT-02 framed and hanging pots:** the same 5 Y plants in a framed pot and a Supplementaries hanging pot (empty
-  pot clicked under a ceiling); break each → pot and plant drop.
+  pot clicked under a ceiling); break each -> pot and plant drop.
 - [ ] **POT-03 flower box:** a Botania mystical flower, a sapling and a sunflower in the 3 slots; empty hand takes one
   back; the sunflower shows both halves.
-- [ ] **POT-04 planter box:** 2 flowers; a truffle on it → nothing happens and latest.log has no `ClassCastException`
+- [ ] **POT-04 planter box:** 2 flowers; a truffle on it -> nothing happens and latest.log has no `ClassCastException`
   (fails until D6).
 - [ ] **POT-05 Beautify and Floral:** a rose bush in each; a modded flower in each is refused.
 - [ ] **POT-06 Vinery pot and box:** a Botania double flower and wild rice in the pot (client draws both, no crash);
@@ -254,14 +346,14 @@ Scratch server entries: SQ-POT-01 to SQ-POT-05 in [testing/scratch_queue.md](tes
 - [ ] **POT-08 botanist workbench:** a poppy, an oak sapling, a fern and a Quark-potted lilac each go in (one at a
   time, empty hand takes each back); the plant sits in the bench's small pot at 2/3 size, turns with all four
   facings, the fern is green; a Botania mystical flower is refused and still places as a block against the bench;
-  break a filled bench → bench and plant drop; F3+T keeps the plant; a botanist house in new chunks has a flower in
+  break a filled bench -> bench and plant drop; F3+T keeps the plant; a botanist house in new chunks has a flower in
   its bench.
 - [ ] **POT-07 silt pot and planters:** rooted dirt into a silt pot, a Botania mystical flower on top; wheat, cactus,
   sugar cane and nether wart on a planter survive.
 
 ## 8. History
 
-- 2026-10-29: botanist workbench made a flower pot (section 3.1), patcherMod 1.1.04 built and installed. POT-08,
+- 2026-10-29: botanist workbench made a flower pot (section 3.1), Creative Common 1.1.04 built and installed. POT-08,
   SQ-POT-06, CQ-POT-02 added.
 
 - 2026-10-27: audit. Holder rules read from bytecode (Supplementaries, FramedBlocks, Beautify, Another Furniture, Floral
@@ -278,17 +370,22 @@ Scratch server entries: SQ-POT-01 to SQ-POT-05 in [testing/scratch_queue.md](tes
   hanging pot takes the vanilla map (115) once its block entity holds an empty pot (the probe's 0 was its setup)
   and the botanist workbench takes the same 115.
 - 2026-10-31: scratchpad notes translated into TODO rows (`blocks/framed-and-decor #11`). No code changed.
-- 2026-10-31: Flower Test world type (patcherMod preset, builds on first start), builder moved from
+- 2026-10-31: Flower Test world type (Creative Common preset, builds on first start), builder moved from
   `tools/flower_pot_test/` into `kubejs/server_scripts/_lib/` so it ships. Table is one line along +z (was 6 sections
   of 48 rows along +x); hanging holders and their glass one block up; rows no longer need the dev-only
   `pot_probe.json` (bush-type block items, cactus, bamboo, hanging roots added as candidates, a candidate no
-  non-planter holder takes is cleared); generated mobs killed at the end. patcherMod 1.1.04 built, not installed
+  non-planter holder takes is cleared); generated mobs killed at the end. Creative Common 1.1.04 built, not installed
   (game was running). POT-09, SQ-POT-07 added.
-- 2026-10-31 (later): flower pot tweaks from the scratchpad (section 3.2) built: patcherMod 1.1.04 and backportedVinery
+- 2026-10-31 (later): flower pot tweaks from the scratchpad (section 3.2) built: Creative Common 1.1.04 and backportedVinery
   `-07`, neither installed (game running). Flower Test world: Handcrafted pots out, melon / pumpkin / moss blocks out
   (13 holders). Candle-like pot placement skipped (user). POT-10 to POT-16, SQ-POT-08 added.
 - 2026-10-31 (later): Flower Test silt pot filled by a rooted dirt click before planting; Floral large pots hidden and
   out of the Flower Test world (12 holders); sunflower in the planter box list; silt pot tooltip and WTHIT
-  "Rooted Dirt" line. patcherMod 1.1.04 rebuilt, not installed. POT-17 added.
+  "Rooted Dirt" line. Creative Common 1.1.04 rebuilt, not installed. POT-17 added.
 - 2026-11-01: the Flower Test world builder, its preset and lang key moved to Creative Devtools (dev only,
   creative_devtools.md 2); players no longer get the world type.
+- 2026-11-16: melon, pumpkin, carved pumpkin, jack o'lantern, moss block and moss carpet refused by every box (`#creativecompat:not_in_flower_boxes`); Flower Test world column of wall-hung Rich Hanging Pots for the owner (3.3; `blocks/flower-pots #9`, `#10`, `#14` closed as built). POT-18, POT-19; queue SQ-POT-09, CQ-POT-03 (plan_small_fixes_1116.md). Not run.
+- 2026-11-22: two flower pots in one block, like candles (3.4; `blocks/flower-pots #1`): Creative Compat built (`jarstamp.py pending`; its working-tree mods.toml needs Creative Common 1.3.0, so it waits for that jar). POT-20; queue SQ-POT-10, CQ-POT-04. Rows `#3` to `#5`, `#7`, `#8`, `#11` to `#13`, `#15`, `#16` were the 2026-10-31 tweaks already built (3.2): set to Testing. `#2`: the pottable tooltip waits on D2.
+- 2026-11-22: Pottable tooltip on plant items a flower pot takes (3.5; `blocks/flower-pots #2`, D2 decided): Creative Compat `PottableTooltip`. CQ-POT-05.
+
+Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-PRI-02 PASS; SQ-POT-02 FAIL, known (framed pot takes azalea leaves, moss, pumpkin, melon, hamimelon; hanging pot 0 of 555; TODO decor-and-framed-blocks #1); SQ-POT-04 FAIL and SQ-POT-04v FAIL, known (every holder drops [] on the second pass, vanilla pot included, cause unproven; TODO framed-and-decor #6).

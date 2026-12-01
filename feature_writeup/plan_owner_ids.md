@@ -1,5 +1,20 @@
 # Plan: ids that name the wrong owner jar (2026-11-07)
 
+<!-- generated:status_index begin open_work sha1=f2ab195651d3 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Planned 1, Testing 7), 3 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `creativesplit/deps #27` | Planned | S C | Audit leftovers: soft Java references, assets, pack files naming Creative jars |
+| `creativesplit/audit #1` | Testing | none | Audit patcherMod and the pack folders for the split: carve Engineering, Equipment, Worldgen, Compat, Calendar, Devtools (and CD / CB rows) first, the remainder becomes Creative Common |
+| `creativesplit/deps #26` | Testing | S | Data that names an optional mod sits behind a guard (audit) |
+| `creativesplit/ids #23` | Testing | S+ C | Ids that name the wrong owner jar: event subscriber mod ids, WTHIT plugin and option ids, JEI plugin uids and category ids, network channels; `ce` / `CE` commands, classes, member mod ids and constants outside Engineering |
+| `creativesplit/ids #24` | Testing | S~ C P | Creative Delight content to the `creativedelight` namespace |
+| `creativesplit/ids #25` | Testing | S+ C P | Other jars to their own namespaces |
+| `creativesplit/namespace #13` | Testing | S~ | Move Creative Common's data to the `creativecommon` namespace; meal tooltips to CD, two fixes to Compat, Curios slots to Equipment |
+| `creativesplit/regression #14` | Testing | S~ C | Feature regression of every Creative jar after the split |
+<!-- generated:status_index end open_work -->
+
 Status: BUILT 2026-11-07 (all of section 5; nine jars built, NOT installed, not booted, not tested). TODO row
 `creativesplit/ids #23`. What was done and where it differs from this plan: section 8. Old names below are the audit
 record and stay as written.
@@ -191,7 +206,7 @@ Engineering's own `ce_BladeProfile` / `ce_ResolvedRecipe` are correct. `CEI` (Cr
 5. Add `tools/id_owner_lint.py` so this does not come back: for each in-tree jar, flag any `@Mod.EventBusSubscriber`
    modid, `waila_plugins.json` key, `getPluginUid` / `RecipeType.create` namespace or channel name that is not the
    jar's own mod id (resolving `X.NS` / `X.MOD_ID` constants), and any `literal("ce...")` command, `CE*` / `Ce*` class
-   or `CE_` constant outside Engineering. Allow-list the section 4 rows and the G kept NBT keys. The 11-07 audit
+   or `CE_` constant outside Engineering. Allow-list the section 4 rows and the G kept NBT keys. The 2026-11-07 audit
    script is the starting point.
 6. Build `:creativeCommon:`, `:creativeCompat:`, `:creativeCalendar:`, `:creativeDelight:`, `:creativeEquipment:`,
    `:creativeWorldgen:`, `:creativeMagic:` (comments only), `:creativeBrewing:` (CEPotions import), `:creativeDevtools:`

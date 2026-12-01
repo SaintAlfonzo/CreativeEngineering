@@ -2,6 +2,7 @@ package com.SaintAlfonzo.creativecompat.mixin;
 
 import com.SaintAlfonzo.creativecompat.surface.CamoSpeed;
 import com.SaintAlfonzo.creativecompat.surface.StickyFacing;
+import com.SaintAlfonzo.creativecompat.surface.SurfaceLayers;
 
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -12,7 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * Makes BlockRunner's per-block speeds blockstate / block-entity aware. Every time BlockRunner
  * (re)applies its speed modifier this runs {@link StickyFacing} (sticky pistons only count face
- * up) and {@link CamoSpeed} (framed / copycat blocks walk like their camo).
+ * up), {@link CamoSpeed} (framed / copycat blocks walk like their camo) and {@link SurfaceLayers} (a thin surface
+ * layer under the feet counts, not the block beneath).
  *
  * <p>The target, {@code blockrunner$tryAddBlockSpeed}, is not vanilla: BlockRunner's own
  * {@code fuzs.blockrunner.mixin.LivingEntityMixin} merges it into {@code LivingEntity} (it is
@@ -25,18 +27,26 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LivingEntity.class, priority = 1500)
 public abstract class BlockRunnerBlockStateMixin {
 
-    @Inject(method = "blockrunner$tryAddBlockSpeed", at = @At("RETURN"), remap = false, require = 0)
-    private void creativeengineering$blockStateSpeed(CallbackInfo ci) {
-        LivingEntity self = (LivingEntity) (Object) this;
-        try {
-            StickyFacing.afterBlockRunner(self);
-        } catch (Throwable ignored) {
-            // leave BlockRunner's modifier as it is
-        }
-        try {
-            CamoSpeed.afterBlockRunner(self);
-        } catch (Throwable ignored) {
-            // leave BlockRunner's modifier as it is
-        }
-    }
+	@Inject(method = "blockrunner$tryAddBlockSpeed", at = @At("RETURN"), remap = false, require = 0)
+	private void creativeengineering$blockStateSpeed(CallbackInfo ci) {
+		LivingEntity self = (LivingEntity) (Object) this;
+		try {
+			StickyFacing.afterBlockRunner(self);
+		} catch (Throwable t) {
+			com.SaintAlfonzo.creativecompat.compat.HookFaults.once("BlockRunnerBlockStateMixin#1", t);
+			// leave BlockRunner's modifier as it is
+		}
+		try {
+			CamoSpeed.afterBlockRunner(self);
+		} catch (Throwable t) {
+			com.SaintAlfonzo.creativecompat.compat.HookFaults.once("BlockRunnerBlockStateMixin#2", t);
+			// leave BlockRunner's modifier as it is
+		}
+		try {
+			SurfaceLayers.afterBlockRunner(self);
+		} catch (Throwable t) {
+			com.SaintAlfonzo.creativecompat.compat.HookFaults.once("BlockRunnerBlockStateMixin#3", t);
+			// leave BlockRunner's modifier as it is
+		}
+	}
 }

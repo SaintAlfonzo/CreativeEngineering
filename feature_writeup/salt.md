@@ -9,8 +9,14 @@ are nested in `mods/creativedelight-1.0.0.jar` (installed 2026-11-02 23:16; the 
 Last game boot 2026-10-31. Scratch test queued: SQ-CDJ6 (section 4), SQ-CDJ7 (SQ-SALT2-01 to -07). Salt `-03` (Melting S8, config move S10, section 6)
 built 2026-11-03 in the CD jar, not installed. Open salt work and its plan: section 6.
 Plan: [plan_creative_delight.md](plan_creative_delight.md) J2; TODO `creativedelight/members #47`, `#48`.
-Salt behaviour in the pack (one salt, melting, dissolving): [item_merges.md](item_merges.md) 2.9;
+Salt behavior in the pack (one salt, melting, dissolving): [item_merges.md](item_merges.md) 2.9;
 seasonings: [seasonings.md](seasonings.md).
+
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
+<!-- generated:status_index end open_work -->
 
 ## 1. What was built
 
@@ -57,7 +63,7 @@ Our overlay is GPLv3.
 1. **Rock salt exemption moved into Salt.** CD's `SaltRockNoDissolveMixin` (on Salt's `Dissolving`) is gone. The
    Salt member ships an edited `Dissolving` (a decompiled copy, `replaced_classes` with the upstream sha1 pin): both
    `maybeDissolve` and `maybeDissolveInRain` return false for `salt:raw_rock_salt_block` (the in-rain check reads the
-   block at the position, as the mixin did). Same behaviour, no mixin. CD's `SaltBlockTicks` lost its
+   block at the position, as the mixin did). Same behavior, no mixin. CD's `SaltBlockTicks` lost its
    `NO_DISSOLVE` set and `noDissolve()`; its Vintage calls into `Dissolving.maybeDissolve` are unchanged.
 2. **`SaltBlockRandomTickMixin` and `SaltLayerRandomTickMixin` stay.** They target vanilla `BlockBehaviour` and
    `SnowLayerBlock` for Vintage Delight's salt family, not Salt classes. Vintage's salt brick stairs, slabs and
@@ -70,7 +76,7 @@ Our overlay is GPLv3.
    `Configuration` with a rewrite that builds its values into Creative Delight's spec (a cross-member dependency on
    CD's main code) or a `MemberConfigMove` that only Display's own source tree can host. That is a rewrite of Salt
    classes, which J2 rules out; the hand-edited copies in `configs_edited/root_config/salt-*.toml` stay valid.
-4. **Mod-name override.** patcherMod `CEConfig` `[mod_names] overrides` default now has
+4. **Mod-name override.** Creative Common `CEConfig` `[mod_names] overrides` default now has
    `create__the_salt=Create: The Salt (Creative Delight)`. The live `config/creativeengineering-common.toml` and its
    `configs_edited/` copy still carry the old value until edited by hand (the default does not rewrite an existing
    list). Salt has no override entry: its mods.toml name shows.
@@ -134,16 +140,16 @@ on crushing wheels and the millstone (S6). A Salt Block unpacks to 9.
 | Step | Change | Where | Status | Decision |
 |---|---|---|---|---|
 | S1 | Cauldron boiled dry gives 8 salt (full), 5 (two thirds), 3 (one third) [1 + 50 %, 90 %, 75 %] | `kubejs/data/salt/loot_tables/cauldron_evaporation/` (3 tables, `set_count`) | BUILT 2026-11-03, `/reload`; SQ-SALT2-02 | partial levels scaled 8 x 1/3 and 2/3 (owner gave the 8) |
-| S2 | Heated basin 1000 mB water -> 2 salt [200 mB -> 60 %] | CD `creativedelight/salt.js` `water_salt` | BUILT 2026-11-03, `/reload`; SQ-SALT2-03 | owner 11-03: 2 per bucket |
+| S2 | Heated basin 1000 mB water -> 2 salt [200 mB -> 60 %] | CD `creativedelight/salt.js` `water_salt` | BUILT 2026-11-03, `/reload`; SQ-SALT2-03 | owner 2026-11-03: 2 per bucket |
 | S3 | Raw Rock Salt Block surface `natural_rough` 0.92x [soft 0.88x]; The Salt's Salt Block stays soft | `kubejs/server_scripts/tags/blocktags.js` | BUILT 2026-11-03, `/reload`; SQ-SALT2-04 | none |
 | S4 | Dict key `i.t_salts = '#forge:salts'` | `kubejs/startup_scripts/_lib/item_dict.js` | BUILT 2026-11-03, restart | none |
 | S5 | Create salting matches the grid: one unheated mix per `#salt:can_be_salted` food Create: The Salt does not cover; its mixes for foods outside the tag removed | CD `kubejs/salt/create_salting.js` (65 upstream outputs listed from the jar) | BUILT 2026-11-03, needs S4 (restart); SQ-SALT2-05 | none |
-| S6 | Raw Rock Salt: smashed with the Engineer's Hammer 4 (cutting board and grid, `NCH.hammering`; was a knife on the board, owner 11-03); crushing and milling 4 + 1 at 50 % | CD `creativedelight/salt.js` | BUILT 2026-11-03, `/reload`; SQ-SALT2-03 | owner 11-03: 0.5 extra, hammer |
-| S7 | Capped salting nutrition: generator writes `SaltingFoodValues` (+25 % of hunger, 1 to 2) | `tools/gen_salt_values.py`, `config/salt-common.toml` + `configs_edited/` copy; restart | Blocked on `food/types-and-tuning #1` (Planned) | D1 cap accepted (owner 11-03) |
-| S8 | Melting: ice -> water outside ultra-warm dimensions, everything -> air in them; snow -> air. Upstream had the check inverted (`DimensionType.ultraWarm`), so it placed water only in the Nether | Salt member: decompiled `Melting` overlay, `replaced_classes` pin, member `-02` | BUILT 2026-11-03 (CD jar built, not installed); SQ-SALT2-06 | owner 11-03 |
-| S9 | Butcher level 1: 12 emeralds -> 64 salt, 4 uses, 4 XP, as the BBQ powders; Salt's four trades off | CD `kubejs/salt/trades.js`; `salt-common.toml` `ButcherSaltTradesEnabled = false` (+ `configs_edited/`); restart | BUILT 2026-11-03; SQ-SALT2-07 | owner 11-03 |
-| S10 | Salt's COMMON config into `creativedelight-common.toml` `[salt]` (same sub-sections and keys); salt-common.toml carried once and renamed `.moved`; pack defaults (rain dissolving off, Salt's trades off); `salt-client.toml` stays (CD has no client config) | Salt member `Configuration` overlay (`-03`); CD `compat/SaltConfigBridge`, `CDConfig` (`[salt]`, `MEMBER_FILES`), `MemberConfigMove` (now any value type), `CreativeDelight` (reload hook) | BUILT 2026-11-03 (headless spec test PASS both init orders; not booted); SQ-SALT2-08 | owner 11-03: move |
-| S11 | One JEI category per seasoning, salt first | patcherMod `SeasoningJEI` | Future (waits for seasonings to settle) | none |
+| S6 | Raw Rock Salt: smashed with the Engineer's Hammer 4 (cutting board and grid, `NCH.hammering`; was a knife on the board, owner 2026-11-03); crushing and milling 4 + 1 at 50 % | CD `creativedelight/salt.js` | BUILT 2026-11-03, `/reload`; SQ-SALT2-03 | owner 2026-11-03: 0.5 extra, hammer |
+| S7 | Capped salting nutrition: generator writes `SaltingFoodValues` (+25 % of hunger, 1 to 2) | `tools/gen_salt_values.py`, `config/salt-common.toml` + `configs_edited/` copy; restart | Blocked on `food/types-and-tuning #1` (Planned) | D1 cap accepted (owner, 2026-11-03) |
+| S8 | Melting: ice -> water outside ultra-warm dimensions, everything -> air in them; snow -> air. Upstream had the check inverted (`DimensionType.ultraWarm`), so it placed water only in the Nether | Salt member: decompiled `Melting` overlay, `replaced_classes` pin, member `-02` | BUILT 2026-11-03 (CD jar built, not installed); SQ-SALT2-06 | owner 2026-11-03 |
+| S9 | Butcher level 1: 12 emeralds -> 64 salt, 4 uses, 4 XP, as the BBQ powders; Salt's four trades off | CD `kubejs/salt/trades.js`; `salt-common.toml` `ButcherSaltTradesEnabled = false` (+ `configs_edited/`); restart | BUILT 2026-11-03; SQ-SALT2-07 | owner 2026-11-03 |
+| S10 | Salt's COMMON config into `creativedelight-common.toml` `[salt]` (same sub-sections and keys); salt-common.toml carried once and renamed `.moved`; pack defaults (rain dissolving off, Salt's trades off); `salt-client.toml` stays (CD has no client config) | Salt member `Configuration` overlay (`-03`); CD `compat/SaltConfigBridge`, `CDConfig` (`[salt]`, `MEMBER_FILES`), `MemberConfigMove` (now any value type), `CreativeDelight` (reload hook) | BUILT 2026-11-03 (headless spec test PASS both init orders; not booted); SQ-SALT2-08 | owner 2026-11-03: move |
+| S11 | One JEI category per seasoning, salt first | Creative Common `SeasoningJEI` | Future (waits for seasonings to settle) | none |
 
 Not planned until a mod lands: Unusual Delight's salt from quartz and from smelting Soggy Flesh ([unusual_delight.md](unusual_delight.md)).
 
@@ -161,17 +167,85 @@ Status: BUILT 2026-11-15, not installed: Creative Common 1.2.0 (`Melting` listen
 | B1 | Salt dust clicked on ice or snow places a salt layer on top (as on any block); the click never melts. The layer is a salt source, so the ice under it melts at the melting system's block rate. | Vintage `SaltDustItem` (unchanged). The Salt's own `salt:salt` item would still melt by click, but it is merged into salt dust and never in play |
 | B2 | Salt dust (and `salt:salt`) in a dispenser: a melting target in front melts one stage (packed and blue ice step down a tier) for 1 salt; air in front (with support below) gets a salt layer, a salt layer below 8 gets one more, for 1 salt; anything else: the salt is dropped. `[salt.Melting] SaltItemMeltingEnabled = false` turns the melt off (the layer place stays). | Salt member `Melting.SaltItemDispenseBehavior`; CD `salt/SaltLayerMelt` registers it on `vintagedelight:salt_dust` at common setup |
 | B3 | Each time a salt layer melts ice or snow by the melting system's random tick, it loses one layer with chance `[salt.Melting] SaltLayerVanishChance` (default 0.05); the last layer leaves air. Only `SnowLayerBlock` salt sources (Vintage Delight's salt layer); the Salt Block, Raw Rock Salt Block, salt lick stages and other full blocks never vanish. | Common `Melting.setSaltMeltListener` (after a salt-source melt in `targetTick`); CD `salt/SaltLayerMelt` |
-| B4 | Open, waiting for owner: salt layers have no gravity in the pack (plan B4). | none |
-| B5 | A lick with salt layers on top gives up one layer per lick (player or animal), from the topmost layer block down; the lick keeps its stage until no layer is left. | hearth `SaltLick.wear`, `topLayer` |
+| B4 | Dropped for licks (G7.5): salt layers fall as part of Creative Compat's general layer fall; no lick hook. | none |
+| B5 | Removed 2026-11-17 (section 8). Was: a lick with salt layers on top gives up one layer per lick (player or animal), from the topmost layer block down; the lick keeps its stage until no layer is left. | hearth `SaltLick.wear`, `topLayer` |
 | B6 | Salt Melt (`salt:salt_melt`, Tools tab): 64 uses; right click on any melting target melts it one stage for 1 durability (packed and blue ice step down a tier); in a dispenser the same on the block in front (nothing in front to melt: the dispenser fails and keeps it). Recipe: shapeless, 2 salt + 2 raw rock salt. | Salt member overlay `ce/SaltMeltItem`, `ce/SaltMeltRegistry` (Forge annotation scan, `RegisterEvent`); CD `creativedelight/salt.js`; JEI `kubejs/assets/creativedelight/kubejs/salt/jei_info.js` |
-| B7 | One refill, `SaltLick.refill`: each salt (hand or dispenser) or salt layer (placed on top) restores one stage of a worn lick, waxed or not; leftover layers stay on the full lick. Salt on a full lick puts a layer on top: by hand salt dust's own click, by dispenser `SaltLick.addLayerOnTop`. The dispenser now also refills waxed stages (was unwaxed only). | hearth `SaltLick`, `SaltEvents`, `LickableSaltBlock` |
+| B7 | Superseded 2026-11-17 by Rock Salt refill (section 8). Was: one refill, `SaltLick.refill`: each salt (hand or dispenser) or salt layer (placed on top) restores one stage of a worn lick, waxed or not; leftover layers stay on the full lick. Salt on a full lick puts a layer on top: by hand salt dust's own click, by dispenser `SaltLick.addLayerOnTop`. The dispenser now also refills waxed stages (was unwaxed only). | hearth `SaltLick`, `SaltEvents`, `LickableSaltBlock` |
 | B9 | Glowstone cage lantern is no longer a fire source (light 3, no random tick). | Common `tags/melting_tags.js` |
 
 ### 7.2 Notes
 
-- Salt Melt texture: the item model is `salt:item/salt` from the same jar (upstream human art, used as is; no file
-  copied, so no `sources.tsv` row). If the owner meant `block/salt_cluster`, change the model's `layer0`.
+- Salt Melt texture: the item model's `layer0` is `salt:item/salt` again (owner, 2026-11-17, after E3 had switched it to
+  `salt:item/raw_rock_salt`). KubeJS assets outrank the jar, so it renders `kubejs/assets/salt/textures/item/salt.png`,
+  the texture of The Salt's own salt item, which is merged into Vintage's Salt and hidden, so no visible item shares it;
+  the pack's recolor
+  (The Salt's shape, Vintage Delight's pink palette, `palette_swap.py` via `textureswapper/salt/make_salt.py`), not
+  upstream art used as is (G2h). The `kubejs/assets/salt/textures/*` row in `sources.csv` covers it. An own Salt Melt
+  texture is open (owner's tools only).
 - Creative Delight compiles against the upstream Salt jar, so `SaltLayerMelt` reads `SaltLayerVanishChance` by
   reflection; a Creative Delight jar without the `-04` Salt member reads chance 0 (no layer vanishes).
 - Salt member `-04`: `replaced_resources` now lists `assets/salt/lang/en_us.json` (upstream copy plus `item.salt.salt_melt`).
 - SQ-HH-474 (salt dust on an unworn salt block places a layer): by design under B1 and B7 unless the owner says otherwise.
+
+## 8. Salt redesign (plan_post_scratch_1115 G2, G6, G7.5 to G7.7, G7.13, G7.14; built 2026-11-17)
+
+Status: built in the Creative Delight jar (Salt member `-04`, hearth `-04`, Vintage member, CD main), not installed, not
+booted. Queue: SQ-SALT2-10 to -21, CQ-SALT2-01, -02 (rows/SALT.qb section 3). TODO `tooling/scratch-1115-follow-ups #21`, `#6`; 1115b
+`#12`, `#13`. Supersedes 7.1 B4 (salt lick hook), B5 and the layer part of B7.
+
+| Step | Rule | Where |
+|---|---|---|
+| Names | Raw Rock Salt -> Rock Salt; Block of Raw Rock Salt -> Rock Salt Block; Salt Block -> Salt Dust Block (Vintage's merged `salt_block` too); ores -> Rock Salt Vein, Deepslate Rock Salt Vein; licks -> "{Waxed} {Lightly/Well/Heavily} Licked Rock Salt Block", stage 0 waxed "Waxed Rock Salt Block"; Vintage decor -> Chiseled Salt Block, Pillar, Bricks, Brick Slab/Stairs/Wall. Ids unchanged; salt lamps and Mixed Salt Bricks keep their names; the item stays "Salt" | Salt member `assets/salt/lang/en_us.json`, hearth and Vintage lang files |
+| Lick root | Stage 0 is a Rock Salt Block placed after world generation (`hearthandharvest:placed_rock_salt_block`, 8.1); the POI, the waxed stage 0 model (Rock Salt Block texture, referenced in place) and the JEI lick page follow. Salt Dust Blocks are no longer licks | hearth `SaltLick.SALT_BLOCK_ID`, `PlacedRockSaltBlock`, `models/block/waxed_salt_block.json` |
+| Refill | Rock Salt (`salt:raw_rock_salt`) restores one stage of a worn lick by hand or dispenser, waxed or not; on a full lick it does nothing. Salt, salt dust and salt layers no longer refill; licks no longer eat layers on top first; the dispenser no longer puts a layer on a full lick | hearth `SaltLick.isSalt`, `refill`, `SaltEvents` (dispenser on Rock Salt only), `LickableSaltBlock` (layer hook removed) |
+| Last wear | The heavily licked stage wears away and drops 1 Salt (salt dust; The Salt's salt without Vintage) | `SaltLick.wear` |
+| Recipes | Rock Salt Block = 4 Rock Salt (2x2), back to 4 (upstream 9 both ways, removed); heated mixing 1000 mB water + Rock Salt Block -> Rock Salt Block + 2 Salt (`rock_salt_water_salt`; `water_salt` removed); Large Salt Lamp = 7 Rock Salt, glowstone, wooden slab | CD `creativedelight/salt.js` |
+| Acid | One acid recipe in a heated basin (`powergrid_acid`); the in-water variant `powergrid_acid_in_water` is dropped (owner, 2026-11-17). Water poured first no longer becomes salt because the heated water -> salt mixing needs a Rock Salt Block in the basin | `server_scripts/other/power_grid.js` |
+| Hand click | Salt dust used on a saltable block (ice, snow; the clicked block, else the block in front of the clicked face) melts it one stage through Common's `Melting.meltStep` and spends 1 dust; a salt layer is placed only when the block is not saltable (owner, 2026-11-17). Dispenser does the same | CD `salt/SaltLayerMelt.onUseSalt`; SQ-MELT-08, SQ-MELT-08b |
+| Salt Melt | Undamaged Salt Melts stack to 16 (`getMaxStackSize(ItemStack)`), damaged ones to 1; a use from a stack splits one off, damages it and hands it back (inventory, else dropped; a dispenser keeps it in a free slot, else spits it out). It and the salt dispenser act only on saltable blocks (Common `isSaltable`; older Common: `isTarget`) | Salt member `ce/SaltMeltItem`, `Melting.CommonMelting` |
+| `salt:meltables` | Follows `#creativecommon:melting/saltable` (wiped, then the tag added), so The Salt's own paths refuse Blue Ice and reinforced snow | CD `salt/block_tags.js`; needs block_dict key `b.t_salt_meltables` (inert until it exists) |
+| JEI | Water Evaporation page with the pack's yields (8, 5, 3 from the loot tables when the server runs in the same process; pack defaults on a dedicated server's client), The Salt's own page hidden | CD `compat/jei/SaltEvaporationJEI` |
+| Rare Ice | `allowInsertingItemsToIce=false`: Rare Ice no longer takes the right click on plain ice, so salt dust and the Salt Melt act on it (1115b `#12`) | `config/rare-ice.properties` (+ `configs_edited/`) |
+
+Notes:
+- A salt layer needs a full top face below it: a worn lick (a stage below full) refuses the layer.
+- Natural Rock Salt Blocks (salt caves, beach patches) are not licks (owner, 2026-11-17, 8.1; the G6-10 "messy path"
+  that let animals wear them is withdrawn).
+- 1115b `#13` (a salt layer on melting ice drops as dust before the vanish roll): the cause is in Creative Common
+  `Melting` (the target is melted before the salt listener runs, so the layer above loses support first). Not fixed here.
+- Salt layers falling (E4, G7.5) is Creative Compat's general layer fall; the lick hook of E4 is dropped. Vintage's salt
+  layer is `vintagedelight:salt` (a `SnowLayerBlock`, layers 1 to 8, loot 1 salt dust per layer).
+
+### 8.1 Placed-only licks (owner, 2026-11-17; every placement since G11)
+
+Every Rock Salt Block placed after world generation is a salt lick: by a player, a fake player (Create's Deployer), a
+dispenser, Create's Schematicannon, `/setblock` or `/fill`. Only Rock Salt Blocks generated with the world (salt caves,
+beach patches, structures generated with their chunk) are never lick targets and never wear (G11 `#21`; first build
+2026-11-17 counted player placement only).
+
+| Part | Rule | Where |
+|---|---|---|
+| Placed twin | When `salt:raw_rock_salt_block` is set in a loaded chunk on the server, it is swapped for `hearthandharvest:placed_rock_salt_block`: same models (The Salt's four random variants), named "Rock Salt Block", drops and picks `salt:raw_rock_salt_block`, no item of its own. The hook is `BlockBehaviour.onPlace`, which world generation never calls (it writes proto chunks); for an item placement Forge calls it after the place event. Not a placement: a piston push (old state `moving_piston`) and Create contraptions setting blocks with the moving flag keep the block they carry | hearth `mixin/BlockPlaceLickMixin` (HEAD of `m_6807_`), `SaltEvents.afterPlace`, `PlacedRockSaltBlock`, blockstate and loot table under the hearth member |
+| Lick chain | Stage 0 of the chain (wax, unwax, refill back to full) is the placed twin; The Salt's block is out of the chain and out of the `salt_lick` POI type, so animals never look for it and player licks, honeycomb and Rock Salt do nothing on it | hearth `SaltLick` (plain[0]), `HHSaltRegistry.createPoi` |
+| Tooltip | The Rock Salt Block item keeps the "Animals lick this" line (placing it makes a lick); the JEI lick page names the placements | `SaltEvents.onTooltip`, hearth lang |
+| Tags | Pickaxe tag and salt melting source (`#creativecommon:melting/salt`, as the Rock Salt Block) through `crow_salt_tags.js`, inert until Creative Common's block dict has `b.placed_rock_salt_block`; until then it breaks by hand at the same hardness and does not melt ice. Blockrunner surface tags of the Rock Salt Block are not copied | CD `hearthandharvest/crow_salt_tags.js` |
+
+Assumed (G11 build, 2026-11-17): `/setblock`, `/fill` and structures placed later (`/place`, structure blocks) count
+as placements; a structure that a mod writes into an already loaded chunk turns its Rock Salt Blocks into licks too.
+
+Save safety: the new block id is additive and no id is removed or renamed. Worn and waxed stages in older saves stay
+licks; unwaxing waxed stage 0 or refilling a heavily licked stage to full gives the placed twin. A POI record a save kept
+on a block that is no lick any more (Salt Dust Blocks from before section 8) is skipped by the block check in
+`StayNearSaltGoal.findSalt`, and vanilla drops records whose state left the type when the section reloads. A Rock Salt
+Block placed before this change counts as natural; break and place it again to make it a lick. Section 8 was never
+installed, so no save holds such a block as a lick. Queue: SQ-SALT2-10, -19 (generated and pushed blocks, /setblock),
+-20, -21, -22 (dispenser, Deployer, Schematicannon), CQ-SALT2-02 (rows/SALT.qb section 3).
+
+## History
+
+Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
+
+- 2026-10-26: Creative Delight: rock salt stays, beach patches are built on it (owner, 2026-10-26) (development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Dissolving.java)
+- 2026-11-03: Create salting for every saltable food (salt.md 6 S5, TODO food/seasoning #1, 2026-11-03) (kubejs/data/creativedelight/kubejs/salt/create_salting.js)
+- 2026-11-03: The Salt's saltable tag (#salt:can_be_salted, i.t_can_be_salted): the Salting craft takes any food in it (salt.md 5, TODO food/seasoning #4 and #1, 2026-11-03) (kubejs/data/creativedelight/kubejs/salt/tags.js)
+- 2026-11-03: Salt's butcher trade, mirroring the Barbeque's Delight seasoning powders (barbequesdelight/trades.js): level 1, 12 emeralds for 64 salt, 4 uses, 4 XP, price multiplier 0.05 (salt.md 6 S9, TODO food/seasoning #12, 2026-11-03) (kubejs/data/creativedelight/kubejs/salt/trades.js)

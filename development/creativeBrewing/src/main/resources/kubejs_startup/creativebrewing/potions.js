@@ -1,4 +1,3 @@
-// Moved from the pack's startup_scripts/cooking/potions.js 2026-11-01 (creative_brewing.md 4.5).
 // Startup script in the CB jar: runs after the pack folder and CD; CB rebuild + restart.
 // ============================================================================
 //  ALL custom-potion + potion-brewing logic for the pack lives in this one file.
@@ -9,7 +8,7 @@
 //        the Create Mechanical Mixer, and the IE Mixer multiblock — none of those
 //        need their own recipes)
 //   3. StartupEvents.postInit              — drop Create's dragon's-breath
-//        Automatic-Brewing recipe (patcherMod does that conversion as a fluid brew)
+//        Automatic-Brewing recipe (Creative Common does that conversion as a fluid brew)
 //
 //  Machine coverage (nothing else to write anywhere):
 //   • Brewing stand       — the Mix entries below.
@@ -17,11 +16,11 @@
 //        .POTION_MIXES after common setup (1000 mB, automatic, shows in JEI).
 //   • Create Mechanical Mixer — same list.
 //   • IE Mixer multiblock — IE's mixer_potion_list is generated from the same
-//        PotionBrewing.POTION_MIXES; patcherMod PotionRecipeGeneratorsMixin
+//        PotionBrewing.POTION_MIXES; Creative Common PotionRecipeGeneratorsMixin
 //        redirects its fluid in/out to create:potion @ 1000 mB, and
 //        PotionHelperMixin un-skips the thick / mundane base potions so brews
 //        from those bases are craftable on the multiblock too.
-//   • Splash / lingering  — vanilla CONTAINER_MIXES (universal) + patcherMod's
+//   • Splash / lingering  — vanilla CONTAINER_MIXES (universal) + Creative Common's
 //        dragon-breath fluid brew. Nothing to add.
 //
 //  Not here (separate machines, separate files / memory):
@@ -36,19 +35,19 @@
 //   reagent     : brewing-stand ingredient for the base brew
 // lengthen step is always redstone, amplify step is always glowstone dust.
 const CUSTOM_POTIONS = {
-	resistance:     { base: 'awkward', reagent: 'minecraft:iron_block' },
-	health_boost:   { base: 'thick',   reagent: 'minecraft:golden_apple' },
-	absorption:     { base: 'mundane', reagent: 'minecraft:golden_apple' },
+	resistance:     { base: 'awkward', reagent: global.item.block_iron },
+	health_boost:   { base: 'thick',   reagent: global.item.golden_apple },
+	absorption:     { base: 'mundane', reagent: global.item.golden_apple },
 	// no haste here: Rustic Delight already registers rusticdelight:haste (see RD_POTION_MIXES)
-	glowing:        { base: 'awkward', reagent: 'minecraft:glow_ink_sac' },
-	saturation:     { base: 'thick',   reagent: 'minecraft:golden_carrot' },
-	wither:         { base: 'mundane', reagent: 'minecraft:wither_rose' },
-	levitation:     { base: 'awkward', reagent: ['ends_delight:shulker_meat_slice', 'minecraft:shulker_shell'] },
-	mining_fatigue: { base: 'awkward', reagent: 'minecraft:prismarine_crystals' },
-	hunger:         { base: 'thick',   reagent: 'minecraft:rotten_flesh' },
-	nausea:         { base: 'thick',   reagent: 'minecraft:pufferfish' },
-	blindness:      { base: 'mundane', reagent: 'minecraft:ink_sac' },
-	darkness:       { base: 'mundane', reagent: 'minecraft:echo_shard' },
+	glowing:        { base: 'awkward', reagent: global.item.glow_ink },
+	saturation:     { base: 'thick',   reagent: global.item.golden_carrot },
+	wither:         { base: 'mundane', reagent: global.item.wither_rose },
+	levitation:     { base: 'awkward', reagent: [global.item.shulker_meat_slice, global.item.shulker_shell] },
+	mining_fatigue: { base: 'awkward', reagent: global.item.prismarine_crystals },
+	hunger:         { base: 'thick',   reagent: global.item.rotten_flesh },
+	nausea:         { base: 'thick',   reagent: global.item.pufferfish },
+	blindness:      { base: 'mundane', reagent: global.item.ink_sac },
+	darkness:       { base: 'mundane', reagent: global.item.echo_shard },
 }
 
 // long_reach / phantom_bane use a modded effect (better_beacons:*) — KubeJS's own
@@ -62,27 +61,27 @@ const CB_POTION_MIXES = [
 	// above since KubeJS's own 'potion' registry runs too early to see even its own
 	// 'mob_effect' registrations - see magic_resistance.js). amethyst_shard is a placeholder
 	// reagent - retune later.
-	['minecraft:amethyst_shard', 'minecraft:thick',                    'creativecommon:magic_resistance'],
-	['minecraft:redstone',       'creativecommon:magic_resistance',   'creativecommon:long_magic_resistance'],
-	['minecraft:glowstone_dust', 'creativecommon:magic_resistance',   'creativecommon:strong_magic_resistance'],
+	[global.item.amethyst_shard, 'minecraft:thick',                    'creativecommon:magic_resistance'],
+	[global.item.redstone,       'creativecommon:magic_resistance',   'creativecommon:long_magic_resistance'],
+	[global.item.glowstone, 'creativecommon:magic_resistance',   'creativecommon:strong_magic_resistance'],
 ]
 // Long Reach / Phantom Bane exist only with Better Beacons (CommonPotions skips them otherwise); their base brews use
 // Geode's shards.
 if (global.has('better_beacons')) {
 	CB_POTION_MIXES.push(
-		['minecraft:redstone',       'creativebrewing:long_reach',   'creativebrewing:long_long_reach'],
-		['minecraft:glowstone_dust', 'creativebrewing:long_reach',   'creativebrewing:strong_long_reach'],
-		['minecraft:redstone',       'creativebrewing:phantom_bane', 'creativebrewing:long_phantom_bane'])
+		[global.item.redstone,       'creativebrewing:long_reach',   'creativebrewing:long_long_reach'],
+		[global.item.glowstone, 'creativebrewing:long_reach',   'creativebrewing:strong_long_reach'],
+		[global.item.redstone,       'creativebrewing:phantom_bane', 'creativebrewing:long_phantom_bane'])
 	// no glowstone step: Phantom Bane is levelless (CommonPotions, like Night Vision)
 	if (global.has('geode')) {
 		CB_POTION_MIXES.push(
-			['geode:wrappist_shard',  'minecraft:thick', 'creativebrewing:long_reach'],
-			['geode:celestite_shard', 'minecraft:thick', 'creativebrewing:phantom_bane'])
+			[global.item.wrappist_shard,  'minecraft:thick', 'creativebrewing:long_reach'],
+			[global.item.celestite_shard, 'minecraft:thick', 'creativebrewing:phantom_bane'])
 	}
 }
 
-const LENGTHEN_REAGENT = 'minecraft:redstone'
-const AMPLIFY_REAGENT = 'minecraft:glowstone_dust'
+const LENGTHEN_REAGENT = global.item.redstone
+const AMPLIFY_REAGENT = global.item.glowstone
 
 // Luck / Unluck: the potion types are vanilla minecraft:luck plus buzzier_bees's unluck and long_ variants (no
 // CUSTOM_POTIONS registration needed). Buzzier Bees brews them itself (clover base, redstone / glowstone steps,
@@ -127,8 +126,8 @@ if (global.has('upgrade_aquatic')) {
 // (same reagents as RD). [reagent, fromPotion, toPotion]
 const RD_POTION_MIXES = [
 	[global.item.golden_coffee_beans, 'minecraft:awkward',     'rusticdelight:haste'],
-	['minecraft:redstone',            'rusticdelight:haste',   'rusticdelight:long_haste'],
-	['minecraft:glowstone_dust',      'rusticdelight:haste',   'rusticdelight:strong_haste'],
+	[global.item.redstone,            'rusticdelight:haste',   'rusticdelight:long_haste'],
+	[global.item.glowstone,      'rusticdelight:haste',   'rusticdelight:strong_haste'],
 ]
 
 // Alex's Mobs modifier steps. AM locks its own brews to the regular potion item +
@@ -138,21 +137,21 @@ const RD_POTION_MIXES = [
 const AM_POTION_MIXES = []
 if (global.has('alexsmobs')) {
 	AM_POTION_MIXES.push(
-	['minecraft:redstone',       'alexsmobs:knockback_resistance', 'alexsmobs:long_knockback_resistance'],
-	['minecraft:redstone',       'alexsmobs:lava_vision',          'alexsmobs:long_lava_vision'],
-	['minecraft:redstone',       'alexsmobs:bug_pheromones',       'alexsmobs:long_bug_pheromones'],
-	['minecraft:redstone',       'alexsmobs:soulsteal',            'alexsmobs:long_soulsteal'],
-	['minecraft:redstone',       'alexsmobs:clinging',             'alexsmobs:long_clinging'],
-	['alexsmobs:komodo_spit',    'alexsmobs:poison_resistance',    'alexsmobs:long_poison_resistance'],
-	['minecraft:glowstone_dust', 'alexsmobs:knockback_resistance', 'alexsmobs:strong_knockback_resistance'],
-	['minecraft:glowstone_dust', 'alexsmobs:soulsteal',            'alexsmobs:strong_soulsteal'],
-	['alexsmobs:gazelle_horn',   'minecraft:strong_swiftness',     'alexsmobs:speed_iii'],
+	[global.item.redstone,       'alexsmobs:knockback_resistance', 'alexsmobs:long_knockback_resistance'],
+	[global.item.redstone,       'alexsmobs:lava_vision',          'alexsmobs:long_lava_vision'],
+	[global.item.redstone,       'alexsmobs:bug_pheromones',       'alexsmobs:long_bug_pheromones'],
+	[global.item.redstone,       'alexsmobs:soulsteal',            'alexsmobs:long_soulsteal'],
+	[global.item.redstone,       'alexsmobs:clinging',             'alexsmobs:long_clinging'],
+	[global.item.komodo_spit,    'alexsmobs:poison_resistance',    'alexsmobs:long_poison_resistance'],
+	[global.item.glowstone, 'alexsmobs:knockback_resistance', 'alexsmobs:strong_knockback_resistance'],
+	[global.item.glowstone, 'alexsmobs:soulsteal',            'alexsmobs:strong_soulsteal'],
+	[global.item.gazelle_horn,   'minecraft:strong_swiftness',     'alexsmobs:speed_iii'],
 
 	// AM brews poison_resistance from an alexsmobs:poison_bottle item — the mixers can't see a
-	// non-potion base (patcherMod cancels the broken auto-generated {Potion:empty} recipe).
+	// non-potion base (Creative Common cancels the broken auto-generated {Potion:empty} recipe).
 	// Re-base it onto Potion of Poison II so it brews everywhere (stand + both mixers) and
 	// picks up splash/lingering parity for free. AM's poison-bottle stand recipe still works.
-	['alexsmobs:centipede_leg',  'minecraft:strong_poison',        'alexsmobs:poison_resistance'])
+	[global.item.centipede_leg,  'minecraft:strong_poison',        'alexsmobs:poison_resistance'])
 	// crab shell: Quark's Resilience reagent, now a second Knockback Resistance base next to AM's Strength + bear fur
 	if (global.has('quark')) {
 		AM_POTION_MIXES.push([global.item.crab_shell, 'minecraft:awkward', 'alexsmobs:knockback_resistance'])
@@ -161,8 +160,8 @@ if (global.has('alexsmobs')) {
 
 // 1. The potions are registered by Creative Common (kubejs_startup/creativecommon/effects/potions.js).
 
-// ── 2. brewing mixes (brewing stand + every mixer) ──────────────────────────
-// MoreJS supplies the event; it is a hard dependency of Creative Brewing (mods.toml, owner 2026-11-06).
+// ── 2. brewing mixes (brewing stand + every mixer) ────────────────────────── MoreJS supplies the
+// event; it is a hard dependency of Creative Brewing (mods.toml, owner).
 MoreJSEvents.registerPotionBrewing(event => {
 	const Registry = Java.loadClass('net.minecraft.core.Registry')
 	const ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
@@ -210,7 +209,7 @@ MoreJSEvents.registerPotionBrewing(event => {
 	// Alex's Mobs modifier steps
 	AM_POTION_MIXES.forEach(row => mix(row[0], row[1], row[2]))
 
-	// patcherMod-registered potions (modded effect, can't go through CUSTOM_POTIONS — see above)
+	// Creative Common-registered potions (modded effect, can't go through CUSTOM_POTIONS — see above)
 	CB_POTION_MIXES.forEach(row => mix(row[0], row[1], row[2]))
 
 	// Luck / Unluck — Buzzier Bees' own mixes out (MoreJS fires in client / dedicated-server setup, after
@@ -234,8 +233,9 @@ MoreJSEvents.registerPotionBrewing(event => {
 		[I.crow_feather, 'minecraft:awkward', 'hearthandharvest:bad_omen'],
 		[I.glowstone, 'hearthandharvest:bad_omen', 'hearthandharvest:strong_bad_omen'],
 		[I.fermented_spider_eye, 'hearthandharvest:bad_omen', 'minecraft:luck'],
-		[I.fermented_spider_eye, 'hearthandharvest:strong_bad_omen', 'buzzier_bees:strong_luck']
 	].forEach(row => mix(row[0], row[1], row[2]))
+	// strong Luck is Buzzier Bees's potion: only with it loaded (potions #11, no warn on the chain set)
+	if (global.has('buzzier_bees')) mix(I.fermented_spider_eye, 'hearthandharvest:strong_bad_omen', 'buzzier_bees:strong_luck')
 
 	// Resilience, Restfulness, Insomnia: out (REMOVED_POTIONS)
 	REMOVED_POTIONS.forEach(id => {
@@ -258,7 +258,7 @@ MoreJSEvents.registerPotionBrewing(event => {
 // postInit (FMLLoadComplete) is always after common setup, so here we reflectively
 // re-run PotionMixingRecipes.createRecipes() / sortRecipesByItem() against the now-
 // complete PotionBrewing state and swap the results in. Then apply the dragon's-breath
-// blacklist (lingering conversion — patcherMod does that as a fluid brew instead).
+// blacklist (lingering conversion — Creative Common does that as a fluid brew instead).
 // Create supplies PotionMixingRecipes; without it (minimal instances) there is nothing to rebuild.
 if (!Platform.isLoaded('create')) console.warn('[CE potions] create not present - skipping the Automatic Brewing rebuild')
 else StartupEvents.postInit(() => {
@@ -289,7 +289,7 @@ else StartupEvents.postInit(() => {
 		PMR.BY_ITEM.putAll(freshByItem)
 		console.log(`[CE potions] Automatic Brewing: rebuilt ${PMR.ALL.size()} recipes from PotionBrewing`)
 
-		// patcherMod's DragonBreathBrewing appended its splash-fluid + dragon's-breath-fluid
+		// Creative Common's DragonBreathBrewing appended its splash-fluid + dragon's-breath-fluid
 		// -> lingering-fluid recipes to PMR.ALL during commonSetup — the clear() above (postInit,
 		// runs later) just wiped them, so the dragon-breath lingering brews vanished from the
 		// JEI "Automatic Brewing" category. FLUID_BREWING still holds them; re-append so JEI
@@ -307,7 +307,7 @@ else StartupEvents.postInit(() => {
 	}
 
 	// reagent ids whose Automatic-Brewing recipes should be removed
-	const BLACKLIST = ['minecraft:dragon_breath'] // lingering — replaced by patcherMod's fluid brew
+	const BLACKLIST = [global.item.dragon_breath] // lingering — replaced by Creative Common's fluid brew
 
 	const stacks = BLACKLIST.map(id => Item.of(id))
 

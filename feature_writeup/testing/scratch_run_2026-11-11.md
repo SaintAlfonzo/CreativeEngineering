@@ -28,11 +28,11 @@ Not taken: client rows (owner list in section 8); SQ-FDI (Spice of Life: Carrot 
 
 | Jar | `mods/` | build/libs used | Rows |
 |---|---|---|---|
-| Creative Common | 11-10 21:20 | 11-10 23:26 | all |
-| Creative Compat | 11-10 21:11 | 11-10 23:25 | SQ-BRA |
-| Creative Devtools | 11-10 21:23 | 11-10 22:38 | SQ-BRA-02 (`/dumpsurface`) |
-| Creative Engineering | 11-10 21:11 | 11-10 23:06 | SQ-FLR |
-| Creative Delight | 11-10 21:20 | **11-11 16:52 rebuild** (the 11-10 23:24 jar does not boot, section 7 17:00) | SQ-HCS, SQ-RDB, SQ-NSM |
+| Creative Common | 2026-11-10 21:20 | 2026-11-10 23:26 | all |
+| Creative Compat | 2026-11-10 21:11 | 2026-11-10 23:25 | SQ-BRA |
+| Creative Devtools | 2026-11-10 21:23 | 2026-11-10 22:38 | SQ-BRA-02 (`/dumpsurface`) |
+| Creative Engineering | 2026-11-10 21:11 | 2026-11-10 23:06 | SQ-FLR |
+| Creative Delight | 2026-11-10 21:20 | **2026-11-11 16:52 rebuild** (the 2026-11-10 23:24 jar does not boot, section 7 17:00) | SQ-HCS, SQ-RDB, SQ-NSM |
 
 Scratch servers get COPIES of the build jars.
 
@@ -42,12 +42,12 @@ Scratch servers get COPIES of the build jars.
 - 02:06 A1 boot 1 CRASHED in mod loading: `NoSuchMethodError IntegerProperty.create(String,int,int)` in
   `roll_delight` `RollMedleyBlock.<clinit>`. The FML crash left the JVM up and the runner did not notice until 16:48
   (the boot was started in the background and nothing waited on it): 14 h lost.
-- 16:50 Cause: the Creative Delight 11-10 23:24 jar nests `backportedRoll` before its reobf (55737 bytes, Mojmap names;
+- 16:50 Cause: the Creative Delight 2026-11-10 23:24 jar nests `backportedRoll` before its reobf (55737 bytes, Mojmap names;
   the reobfed member jar is 56265 bytes, 23:25). `ce.forge-bundle.gradle` `bundleJar` depended on each member's `jar`
   task only; ForgeGradle's `reobfJar` rewrites that same file afterwards as a finalizer, so a bundle can pack the
   un-reobfed file. Fix (build logic only): `bundleJar` also depends on each member's `reobfJar`. Delight rebuilt 16:52,
   Roll nested at 56265. The `mods/` Delight (21:20) is not affected. Other bundles (Brewing, Worldgen) have the same
-  race in their 11-10 builds unless rebuilt: check with the nested jar sizes before installing.
+  race in their 2026-11-10 builds unless rebuilt: check with the nested jar sizes before installing.
 - 16:53 A1 boot 1 again: Done 10.7 s. `a1.qb`.
 - 17:00 SQ-BRA-05 to -07: full-height blocks read "no modifier", short ones the exact value. Probes: the perfBot does
   not collide with blocks (stops at the superflat floor y -60, inside a block placed at -60); with the block as the
@@ -86,7 +86,7 @@ Scratch servers get COPIES of the build jars.
   fixture: backpack skins and `creativeengineering:iron_camera_bag` (not in 1.2.02), sky island / meta structure /
   waystone (superflat has no Overworld structures; a 1.2.02 normal world risks the r1110 crow chunk crash), seasoned
   food and paintings (client rows). Fixture world, manifest, old configs and both logs: `perf/runs/r1111/nsm/`.
-- 21:08 New jars (prep_srv swaps: Common 11-11 16:50, Compat 16:51, Delight 16:52, Engineering 11-10 23:06, Brewing,
+- 21:08 New jars (prep_srv swaps: Common 2026-11-11 16:50, Compat 16:51, Delight 16:52, Engineering 2026-11-10 23:06, Brewing,
   Worldgen, Devtools; the rest `mods/`) on a copy of the fixture, old-named Labels / Exposure configs only. Done 4.3 s.
   Probe `tools/scratch_query/nsm_probe.js` (login dimension, shrapnel spawns, `/nsmprobe recipes`). Reads in
   `perf/runs/r1111/nsm/nsm02_reads.txt`.
@@ -133,7 +133,7 @@ Scratch servers get COPIES of the build jars.
 | SQ-NSM-03 | PASS | box `creativecompat:weathered_cardboard_box`; pot block entity `creativecompat:botanist_pot` with `Plant: minecraft:poppy`; jar water kept, cap key `creativecompat:jar_fluid_pipes`; nightstand items kept; 24 `creativecompat:shrapnel` per TNT; `creativecompat:misc/monster_box_reward` drops (cobweb, creeper head, raw gold) |
 | SQ-NSM-05 | PARTIAL | lunchbox contents intact as `creativedelight:netherite_lunchbox`; `creativedelight:lunchbox/lunchbox_dye` and `smithing/lunchbox_skin` recipes loaded. Eating, the crafts and the model need a client |
 | SQ-NSM-07 | PARTIAL | dimension half PASS: 11 `[dimension-move]` lines, `[legacy-ids]` dimension key line; nsmY logs in at its spot in `creativeworldgen:yellowstone` with the bed respawn there, nsmH in `creativeworldgen:hub`; `execute in creativeworldgen:yellowstone run say ok` works; after stop only `dimensions/creativeworldgen/`, level.dat names only `creativeworldgen:` dimensions; no Unknown structure / WorldGenSettings error. Not run: sky island, meta structure, waystone (not in the superflat fixture), the respawn walk (perfBot respawns by re-login), Xaero (client) |
-| SQ-NSM-09 | PASS | `[creativelabels] config creative_labels-common.toml carried over` (and -client): new files hold 20 and 10.0, old files gone; no face_paper load error; notes keep text, colour, special and order (green spot 0 over red spot 2), erased note keeps its colour with no text; label keeps the diamond; chest reads `creativelabels:sticky_note` with `CreativeLabels.Text` and `creativelabels:eraser`. `/give` not run |
+| SQ-NSM-09 | PASS | `[creativelabels] config creative_labels-common.toml carried over` (and -client): new files hold 20 and 10.0, old files gone; no face_paper load error; notes keep text, color, special and order (green spot 0 over red spot 2), erased note keeps its color with no text; label keeps the diamond; chest reads `creativelabels:sticky_note` with `CreativeLabels.Text` and `creativelabels:eraser`. `/give` not run |
 | SQ-NSM-10 | PASS (partial) | bags read `exposureextras:{leather,iron,netherite}_camera_bag` with the same `CameraBag` items and the iron bag's dye; `[exposureextras] config exposure_extras-common.toml carried over`, leatherSlots 6. Slot count on screen and tag acceptance not checked (client / hand). No `creativeengineering:iron_camera_bag` existed in 1.2.02 |
 | SQ-HCS-09 | PASS | boot clean (no `CrowAccess`, no `crow_wariness` error); tamed AM crow keeps its Owner, carrier holds its gold nugget; the ground nest set `LastCrow` and a `hearthandharvest:crow` appeared at random tick speed 300 |
 - 00:34 (2026-11-12) Session 86146d18 resumes step 5 (RUNNER.md claimed). SQ-HH Machines boot 1 on group A `hhm`, batch `batches/r1111/hh_mach.qb` (`fix_hh_mach.py` applies the r1108hh resume-point batch fixes). Done 10.0 s.
@@ -143,11 +143,11 @@ Scratch servers get COPIES of the build jars.
 - 02:24 Crow D rerun: 22 FAIL left (judge running). Boot 3 of hhm: Boot F crow and salt numbers (SQ-HH-466) and saltCaves, cornMaze false (SQ-HH-320) in one restart. Runs hh_b3, hh_crow_f, hh_gear_b, hh_mach_fix.
 - 03:06 hhm boot 3 done (hh_b3, hh_crow_f, hh_mach_fix, hh_gear_b; judges running). hhm stopped. Fresh group B world `bw` (level hhbw, seed 8675309, spawn-animals, Loading Protection 1 s in srv only): bw.qb (SQ-VH-01..09, SQ-OB), hh_wgb.qb, hh_crow_b.qb.
 - 03:29 bw: SQ-VH-09 fortress = betterfortresses:fortress (vanilla id redirects), located -944 -416 once the Async Locator thread was free of villager treasure-map locates; SQ-HH-464 rerun with a waitlog (Async Locator answers late). bw stopped.
-- 03:05 Boot 3 of hhm CRASHED during SQ-HH-1574 (Quark seed pouch in a dispenser: StackOverflowError in Creative Delight hearth `gear/QuarkCompat.java:44`, the anonymous behaviour calls its own dispense). Rows -1575 on did not run on that boot; queued for hhm boot 4 (`hh_boot4.qb`, -1574 left out). Judged as a crash.
+- 03:05 Boot 3 of hhm CRASHED during SQ-HH-1574 (Quark seed pouch in a dispenser: StackOverflowError in Creative Delight hearth `gear/QuarkCompat.java:44`, the anonymous behavior calls its own dispense). Rows -1575 on did not run on that boot; queued for hhm boot 4 (`hh_boot4.qb`, -1574 left out). Judged as a crash.
 - 03:30 World wc (hhwc, BOP removed, salt toml rarity 1, -40..30): `vh12.qb`, `hh_wgc.qb` (generator had dropped the captures; written in with waitlogs), then `hh_wgb.qb` reruns (same seed; BOP only adds Nether content). Generator gap for the queue's write-back: `hh_queue_to_qb.py` drops every `capture` written as prose (qrun `capture ...` with an escaped pipe), and locates answer late through Async Locator, so every locate needs a waitlog before its capture.
 - Verdict files per block: `perf/runs/r1111/verdicts/*.md` (judged by subagents from the row logs, checked by the runner).
 - 03:52 hhm boot 4 CRASHED again at SQ-HH-1575 (seed pouch with cobblestone in a dispenser, same QuarkCompat recursion); both dispenser rows dropped. Boot 5 with `hh_boot5.qb` (fixtures cleared first). Gear probe: shod read fixed, hand read fixed, hurt via KubeJS attack.
-- 04:00 SQ-VH-10 on vh10 (A + real TerraBlender) recorded. Structure Catalogue boot `scat` (level scat1, level-type creativedevtools:structure_catalogue), batch `scat.qb`.
+- 04:00 SQ-VH-10 on vh10 (A + real TerraBlender) recorded. Structure Catalog boot `scat` (level scat1, level-type creativedevtools:structure_catalogue), batch `scat.qb`.
 - 04:06 SQ-SCAT done (all PASS, build 281 s). All scratch JVMs stopped; perf session r1111 stopped, report without `--prune`.
 
 ## 8. Step 5 verdicts (session 86146d18, 2026-11-12 00:32 to 04:10)
@@ -178,3 +178,9 @@ Findings (TODO `largecontent/mod-additions #65` to `#73`, `dishes/ingredients #4
 Tooling fixed on the way: `hh_crow_probe.js` (distance overload, goal names), `hh_gear_probe.js` (hand NBT, Forge persistent data, hurt via KubeJS attack); batches written out in `batches/r1111/` (`fix_hh_*.py`, `split_hh_m2wg.py`, hand-written `bw.qb`, `vh12.qb`, `scat*.qb`). Generator gaps for the next SQ-HH run: `hh_queue_to_qb.py` drops prose `capture` lines and prose fixture steps ("hold X", "sneak", "N times", placeholders); every Async Locator locate needs a waitlog before its capture. Queue rows with stale ids or text (batch faults above) are listed per row in the verdict files, not yet rewritten in the queue.
 
 Not run: every client row (CQ-); SQ-VH-11, SQ-OB-11 (no suitable old save); SQ-FDI (Spice of Life: Carrot Edition jar not in `mods/`); SQ-FLR-02 to -05 (Create rig); SQ-BREED-01 (`/dumpbreeding` not written); the SQ-HH batch-fault reruns listed in the verdict files.
+
+## Queue banner lines
+
+Moved from the top of [scratch_queue.md](scratch_queue.md) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
+
+- r1111 (steps 1 to 5 done, step 5 = SQ-HH rest, SQ-VH, SQ-OB, SQ-SCAT; [scratch_run_2026-11-11.md](scratch_run_2026-11-11.md))

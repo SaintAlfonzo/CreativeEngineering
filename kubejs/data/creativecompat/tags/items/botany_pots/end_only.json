@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "endercrop:ender_seeds",
+      "required": false
+    },
+    {
+      "id": "endersdelight:chorusflame",
+      "required": false
+    },
+    {
+      "id": "ends_delight:chorus_succulent",
+      "required": false
+    },
+    {
+      "id": "minecraft:chorus_fruit",
+      "required": false
+    }
+  ]
+}

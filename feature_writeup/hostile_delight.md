@@ -23,6 +23,24 @@ This file has three parts, as asked:
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=a445939443f5 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 11 open TODO rows (Planned 5, Pinned 1, In Progress 1, Testing 4), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `largecontent/mod-additions #43` | Planned | C P | Hostile Delight: no native tooltips, eaten effects on every food |
+| `largecontent/mod-additions #44` | Planned | S C P | Hostile Delight: remove items |
+| `largecontent/mod-additions #45` | Planned | S C P | Hostile Delight: Blazing Apple, Blazing Sauce, Blazing Cookie |
+| `largecontent/mod-additions #50` | Planned | S P | Hostile Delight: guardian dishes |
+| `largecontent/mod-additions #51` | Planned | S P | Hostile Delight: Spiked Tartare, Slime Syrup, Candied Salad |
+| `hostile-delight #1` | Pinned | none | Endermite meats: pick which raw and which cooked item survive |
+| `largecontent/mod-additions #6` | In Progress | S C P T | Integrate Hostile Delight |
+| `largecontent/mod-additions #46` | Testing | S P | Hostile Delight: Magma and Slime Brownies |
+| `largecontent/mod-additions #47` | Testing | S P | Hostile Delight: rotten ham tags |
+| `largecontent/mod-additions #48` | Testing | S+ P | Hostile Delight: rotten foods hunger type, not saltable |
+| `largecontent/mod-additions #49` | Testing | S+ P | Hostile Delight: Suspicious Bacon and Eggs assembly |
+<!-- generated:status_index end open_work -->
+
 | Part | Where | Status |
 |---|---|---|
 | Mod inventory (68 items + 1 block, 2 effects, 1 potion with splash / lingering / arrow, 74 recipe files, 3 replaced vanilla mob loot tables, 65 advancements, no tags, no worldgen, no entities) | section 2 | reference, from `Hostile_Delight_0.2.2_1.19.2.jar` |
@@ -35,13 +53,13 @@ This file has three parts, as asked:
 - **Jar:** `mods/Hostile_Delight_0.2.2_1.19.2.jar` (`mods.toml` version string says 1.0.0). Decompile with
   `python3 tools/decompile_mod.py <jar> <out dir>` (123 classes; 45 are on-eat procedures).
 - **Licence:** Academic Free License v3.0. AFL is not GPL-compatible, so the plan keeps Hostile as an untouched jar and
-  does everything in KubeJS and patcherMod (our own code, GPLv3). No fork.
+  does everything in KubeJS and Creative Common (our own code, GPLv3). No fork.
 - **Dependencies:** Minecraft 1.19.2 and Farmer's Delight (mandatory; the other two FD entries in `mods.toml` are
   duplicate optional rows). Recipes use FD's `cooking` and `cutting` types, `farmersdelight:raw_pasta`,
   `cooked_rice`, `cabbage`.
 - **Pack references (2026-11-02):** CD `kubejs_startup/hostiledelight/hostile_items.js`, `data/creativedelight/kubejs/hostiledelight/` (`recipes.js`, `food_types.js`), item and food dict keys. Earlier (2026-10-23): no KubeJS script, tag or dict named `hostiledelight`. No Display
   Delight compat (Display Delight has Ocean's Delight placeables, not Hostile's). The dumps in `kubejs/exported/`
-  (2026-10-20 to 10-22) predate the jar, so `/dumpall` is step 0.
+  (2026-10-20 to 2026-10-22) predate the jar, so `/dumpall` is step 0.
 - **Already live in play:** the game has run with it (`logs/latest.log`). Its three loot table overrides are active
   now (2.6), and `SQ-AD-00` ("no `Failed to parse`") will see Hostile's two known roll recipe warnings (2.8 B1).
 
@@ -70,7 +88,7 @@ Candied Slime Block (9 candied slime). Raw meat comes from three replaced vanill
 | Tags | none |
 | Advancements | 65 (the pack drops all advancements at load) |
 | Lang | `en_us`, `ko_kr` |
-| Tooltips | every item adds one hard-coded English flavour line (`Component.literal`, no lang key) |
+| Tooltips | every item adds one hard-coded English flavor line (`Component.literal`, no lang key) |
 | Config | none |
 
 Effect notation below: MCreator passes the amplifier, so "Levitation VI 3 s" is amplifier 5 for 60 ticks. Values are
@@ -122,7 +140,7 @@ nutrition / saturation modifier. Stack is the item's own max stack. "Returns" is
 | Glimmering Chowder (`glimmeringchowder`) | 8 / 1.0, drink | 16, bowl | Regeneration IV 6 s | pot: popped chorus fruit + raw endermite + ender pearl |
 | Crawling Cookie (`mitecookie`) | 2 / 0.3 | 64 | removes Levitation | 2 wheat + raw endermite -> 8 |
 | Dragon Tonic (`dragontonic`) | 2 / 1.3, always edible, epic, foil | 16, bottle | Blindness II 3 s, Strength IV 30 s, Regeneration III 30 s | pot: chorus fruit + amethyst + Magical Butter, container dragon's breath |
-| Ender Substance (`endersubstance`) | 3 / 0.3, always edible | 1, bowl | 8 void damage (ignores armour, can kill), Resistance IV 30 s | Dragon Tonic + ender pearl + Magical Butter + cooked endermite + 2 bowls -> 2 |
+| Ender Substance (`endersubstance`) | 3 / 0.3, always edible | 1, bowl | 8 void damage (ignores armor, can kill), Resistance IV 30 s | Dragon Tonic + ender pearl + Magical Butter + cooked endermite + 2 bowls -> 2 |
 | Ender Pearlsicle (`enderpop`) | 4 / 0.3, always edible | 64 | | 2 sugar + 2 ender pearls + 2 ice + stick. *overlaps w/ the popsicle family and the ice cube rule* |
 | Trembling cookie (`pearlcookie`) | 2 / 0.3 | 64 | **spawns an endermite** at the eater | 2 wheat + ender pearl -> 8 |
 
@@ -190,7 +208,7 @@ nutrition / saturation modifier. Stack is the item's own max stack. "Returns" is
 
 ### 2.3 Effects and potion
 
-| Effect | Category, colour | What it does | Sources |
+| Effect | Category, color | What it does | Sources |
 |---|---|---|---|
 | Dioxide (`hostiledelight:dioxide`) | harmful | Sets air to 2 every tick. On land: the air bar shows empty, no damage. In water: drowning damage within about a second. Water Breathing stops the damage (air never drops below 2) | raw fillet 30 s, patty 3 s, Dioxiding potion 3:00 (splash, lingering, arrow) |
 | Collapsing (`hostiledelight:collapsing`) | harmful, `#333333` | A global `LivingHurtEvent` handler: while it lasts, every hit also sets health to health - 3 (B4) | none: nothing applies it; only `/effect` |
@@ -239,7 +257,7 @@ override is checked in game (HTD-05).
 - No tags at all: no `#forge:` meat, egg, sauce or storage block tags, no FD tags, no `#forge:storage_blocks/*` for the
   slime block.
 - 65 advancements (`data/hostiledelight/advancements`), dropped by the pack at load.
-- One literal flavour line per item ("A body of well-roasted endermite. It's surprisingly crispy."). Without a lang
+- One literal flavor line per item ("A body of well-roasted endermite. It's surprisingly crispy."). Without a lang
   key, `removeTooltipKey` cannot target them (D11).
 - Own creative tab.
 
@@ -250,7 +268,7 @@ override is checked in game (HTD-05).
 | B1 | `grolllrecp` (Ghast Roll) and `grollrecp` (Guardian Roll) are `crafting_shapeless` with `pattern` / `key` | Fail at load (`latest.log` line 30515-30516); both rolls have no recipe | Remove, re-add through `global.NCH` by the roll rule (step 6) |
 | B2 | `ppicklerecp` outputs `hostiledelight:preapredseapickle` (typo) | Prepared Sea Pickle has no working recipe | Remove, re-add with the right id. **Built 2026-10-25** (Creative Delight `hostiledelight/recipes.js`, with the campfire recipes the family rule wants; [food_families.md](food_families.md) 4.4, FF-02, FF-04) |
 | B3 | Lang key `item.hostile_delight.blazingale` (wrong namespace) beside the right one | Harmless duplicate | none |
-| B4 | Collapsing's handler calls `setHealth(health - 3)` on any hurt event | Bypasses armour, absorption and the death path (no damage source; `die()` is not called if it reaches 0) | patcherMod: cancel the handler, or route it through a real damage source (D9) |
+| B4 | Collapsing's handler calls `setHealth(health - 3)` on any hurt event | Bypasses armor, absorption and the death path (no damage source; `die()` is not called if it reaches 0) | Creative Common: cancel the handler, or route it through a real damage source (D9) |
 | B5 | Gazing cookie sets air to 20 (of 300) | Under water it empties the air bar instead of filling it (the tooltip reads as a breathing food) | Set to max air (D9) |
 | B6 | Silme Syrup: the honey bottle's crafting remainder (glass bottle) comes back and the syrup also returns a bottle when drunk | One glass bottle gained per syrup | Recipe takes a glass bottle too, or drop the remainder (step 6) |
 | B7 | No item sets a crafting remainder | Bowls and bottles vanish when Glowing / Ardent Sauce (4 recipes), Silme Syrup (2), Ghast Blood (1), Dragon Tonic (1), Bone Gelatin (smoker) are used as ingredients | Crafting remainders in `ItemEvents.modification` (step 6) |
@@ -287,7 +305,7 @@ literally; every overlap is a concept.
 | Turtle Egg Sandwich | FD egg sandwich (bread + 2 fried eggs) | Sandwich rule; keep both items |
 | Suspicious Bacon And Eggs | FD bacon and eggs (shapeless + assembly) | Same rule; keep both |
 | Fried Turtle Egg | Pack fried egg rule (smoking, cooking oil, NCH `smoking` xp / time); `#forge:eggs` migration TODO (food.md 3.8) | Same routes; not in `#forge:eggs` (turtle eggs are a breeding block) |
-| 9 cookies | Baking overhaul: every cookie is oven only, cookie dough + flavour (oven.md) | Rebuild on cookie dough (D12) |
+| 9 cookies | Baking overhaul: every cookie is oven only, cookie dough + flavor (oven.md) | Rebuild on cookie dough (D12) |
 | Rotten Pie, Green Pie | Same overhaul: pies on pie crust, oven only | Rebuild on pie crust (D12) |
 | Slime Brownie, Magma Brownie | No brownie in the pack; `bake/slice` or `cake` family | Oven like the other bakes (D12) |
 | Glowing Bread | One dough rule (all bread from dough) | Dough + Glowing Sauce in the oven (D12) |
@@ -379,8 +397,8 @@ with broken loot in the pack meanwhile. TODO row: `mod-additions #8` (integrate 
    other modifiers then sit on the vanilla table again. Rows in [loot.md](loot.md) 2.6 (override) and 2.4.
 4. **Item merges** ([item_merges.md](item_merges.md) section 1): Hostile `guardiansoup` -> Ocean's `guardian_soup`
    (D3); raw endermite per D2. Purge, survivor takes recipes, tags, loot, held copies.
-5. **Potion.** Dioxiding as `PotionBrewing.addMix` (patcherMod, as Fungi's Burrowing) for bottle; splash
-   and lingering follow by vanilla's container mixes; drop Hostile's `IBrewingRecipe` (patcherMod mixin on
+5. **Potion.** Dioxiding as `PotionBrewing.addMix` (Creative Common, as Fungi's Burrowing) for bottle; splash
+   and lingering follow by vanilla's container mixes; drop Hostile's `IBrewingRecipe` (Creative Common mixin on
    `DioxidingpotrecpBrewingRecipe.init`). Then [potions.md](potions.md) 2.3 row, `PotionMixDedup` check, Create / IE
    mixers, bottling and the potion fluid, [potion_buckets.md](potion_buckets.md), `tipped_arrows.js`.
 6. **Recipes by the pack rules**, all through `global.NCH`:
@@ -393,7 +411,7 @@ with broken loot in the pack meanwhile. TODO row: `mod-additions #8` (integrate 
      Mitey Meal, Glowing Ink Pasta): a cooked-input grid recipe, one more main ingredient, id `_manual_only`; soups
      with bone broth. Hostile's grid meals (Sashimi, Tartare, Carrotmite, Candied Salad, Slime Stew, Glow Wax Shuffle,
      Ghast Pudding, Ender Substance) re-id'd `_manual_only` so the unheated basin skips them.
-   - **Baking** (D12): 9 cookies on cookie dough + flavour in the oven; Rotten Pie and Green Pie on pie crust; the two
+   - **Baking** (D12): 9 cookies on cookie dough + flavor in the oven; Rotten Pie and Green Pie on pie crust; the two
      brownies and Glowing Bread in the oven on dough. Hostile's grid recipes added to `baking.js` `REMOVED_OUTPUTS`.
    - **Ice foods**: Ender Pearlsicle and Popsiclime take `#forge:ice_cubes`.
    - **Fried Turtle Egg**: the fried egg routes (smoking with NCH xp / time, cooking oil pan route as the fried egg).
@@ -411,7 +429,7 @@ with broken loot in the pack meanwhile. TODO row: `mod-additions #8` (integrate 
 9. **Food types, values, code effects.** `food_types.json` rows for 68 foods; `/dumpfood`, `food_catalog.py`, tune
    against the type bands (Mitey Meal 10 / 1.3 is above every `meal` median; Ghast Tentacle 0 / 1.0). Code effects
    (D10): the 33 items whose procedure only adds lasting effects get those effects as food properties and their
-   procedure cancelled by a patcherMod mixin; the 9 others keep their procedure (XP, endermite spawn, void damage, air,
+   procedure canceled by a Creative Common mixin; the 9 others keep their procedure (XP, endermite spawn, void damage, air,
    effect removal, Ghast Brew's heal applied once, B12), each with a pack tooltip line. Values then match AppleSkin, JEED and cans.
 10. **Food families.** `tools/food_families.py` rules so every Hostile food lands in a family (`--check` fails closed on
     unsorted): raw meats -> `meat/raw` or `hazard` (Ghast Tentacle, Raw Endermite, Rotten Ham, Frozen Flesh), cooked ->
@@ -443,7 +461,7 @@ before step 6 (recipes name the survivors).
 
 | # | Question | Recommendation | Default if not answered |
 |---|---|---|---|
-| D1 | Integrate now, or hold for an Unusual Delight port? | Integrate now, KubeJS + patcherMod only (AFL licence, no fork). An Unusual port later merges onto these items | integrate now |
+| D1 | Integrate now, or hold for an Unusual Delight port? | Integrate now, KubeJS + Creative Common only (AFL license, no fork). An Unusual port later merges onto these items | integrate now |
 | D2 | Which raw endermite item does an endermite drop? | One: End's `raw_ender_mite_meat` survives (knife drop, machete set, own tag), Hostile `rawendermite` merged into it; Hostile Cooked Endermite stays as its cooked form; Ender's `mite_crust` kept (knife, separate part). Decide together with `mod-additions #4` | End's survives, knife only |
 | D3 | Guardian meat | Ocean's whole `guardian` stays the drop; cutting board: guardian -> 3 Hostile fillets; Hostile's always-drop removed. Hostile Guardian Soup merged into Ocean's `guardian_soup` | as recommended |
 | D4 | Ghast tentacle rate | 0-2 + looting 0-1, no knife (ghasts are shot); tear and gunpowder back to vanilla | 0-2 + looting |
@@ -452,8 +470,8 @@ before step 6 (recipes name the survivors).
 | D7 | Trembling cookie spawns an endermite | Keep (it is the joke); it feeds the endermite line, 8 mites per pearl | keep |
 | D8 | Ender Substance 8 void damage | Keep as the cost of Resistance IV; JEI page and tooltip warn | keep |
 | D9 | Collapsing and the Gazing cookie | Collapsing: cancel the `setHealth` handler and leave the effect unsourced (hidden), or make it 3 magic damage per hit if a source is ever wanted. Gazing cookie: fill air (B5) | cancel handler; fill air |
-| D10 | Code-side effects | Food properties for the 33 plain-effect foods (procedures cancelled), code kept for the 9 others (food.md D4) | as recommended |
-| D11 | 69 literal flavour lines | Remove them (pack style, as Vinery's): needs a literal-text helper beside `removeTooltipKey`, or a patcherMod mixin cancelling Hostile's `appendHoverText` | remove |
+| D10 | Code-side effects | Food properties for the 33 plain-effect foods (procedures canceled), code kept for the 9 others (food.md D4) | as recommended |
+| D11 | 69 literal flavor lines | Remove them (pack style, as Vinery's): needs a literal-text helper beside `removeTooltipKey`, or a Creative Common mixin canceling Hostile's `appendHoverText` | remove |
 | D12 | Grid cookies, pies, brownies, bread vs the baking overhaul | Rebuild on the pack bases, oven only | rebuild |
 | D13 | Guardian Burger on a raw patty | The burger takes Cooked Guardian Fillet in place of the raw patty (a cooked patty would be a new item) | cooked fillet |
 | D14 | Prepared Sea Pickle (no use anywhere) | Fix the recipe and give it no use (scope rule), or remove the item through `removed_items.js` | fix, keep |
@@ -463,7 +481,7 @@ before step 6 (recipes name the survivors).
 ### 5.1 Owner notes (scratchpad 2026-11-04)
 
 Translated into the `## Hostile Delight` table of [TODO](todo/TODO.md) (`largecontent/mod-additions #6`, `#43` to `#51`).
-Nothing below is built yet (checked 2026-11-04: only `hostiledelight/recipes.js`, the generated food types, `hostile_items.js`
+Built since: `#46`, `#48`, `#49` (2026-11-20, marked below). The rest was not built (checked 2026-11-04: only `hostiledelight/recipes.js`, the generated food types, `hostile_items.js`
 removing the prepared sea pickle, the cookie and pie rebuilds in CD `baking.js` and the Cave Skewer line in
 `barbequesdelight/skewers.js` exist).
 
@@ -487,25 +505,71 @@ Notes, as rows:
   Guardian Ratty, Guardian Burger and Sandwich, Gazing, Vein, Trembling, Swelling and Crawling Cookies, Magical Butter, Soda,
   Blazing Ale, Marine Cocktail, Dragon Tonic, Sunset Ade. CD `baking.js` lines 84-86 still rebuild several of these cookies
   on dough (`cooking/oven #6`), and `items/jars #3` lists Hostile cookies for jars: both shrink. Guardian Ratty is on this list
-  and also has a recipe note (`#50`): open question.
+  and also has a recipe note (`#50`): open question. **Built 2026-11-29 (owner, chat), Frozen Flesh only:** a removed
+  item (CD startup `hostiledelight/hostile_items.js`) and its recipe `hostiledelight:ffleshrecp` removed in
+  `hostiledelight/recipes.js`; the rest of the list is open.
 - **Blazing line (`#45`):** Blazing Apple shows its effects and is marked for effect balancing (Fire Resistance). Ardent Sauce
   renamed Blazing Sauce: Apple Sauce jar, 2 Blaze Powder and a bowl, with the Blazing Apple's Fire Resistance effects, a more
   blaze-powder-efficient route than the apple. Emitting Cookie renamed Blazing Cookie, Blaze Rod swapped for Blaze Powder
   (today `baking.js:84` rebuilds it on dough with a rod).
 - **Brownies (`#46`):** Magma Brownie baking only, carrot swapped for any nether fungus, effects shown and balanced. Slime
-  Brownie oven only, recipe kept. Both join the brownie unification.
+  Brownie oven only, recipe kept. Both join the brownie unification. Superseded 2026-11-20 (owner, plan_owner_rows_1120.md
+  R5): they are gummies. **Built 2026-11-20 (G2a):** renamed Magma Gummy and Slime Gummy (lang only, CD
+  `assets/creativedelight/kubejs/hostiledelight/names.js`; ids and sprites stay) and sorted into the new `candy/gummy` family
+  with the Glow, Salmonberry, Cantaloupe and Matcha gummies (food_families.md 4.8, which records the six recipe patterns;
+  none changed yet).
 - **Rotten foods (`#47`, `#48`):** Rotten Ham and Cooked Rotten Ham leave the normal meat tags for new raw and cooked rotten
   meat tags; the raw one counts as rotten flesh, the cooked one as meat in dog food (`dishes/meals #8`). Every rotten food and
   the Green Pie get the hunger food type with a 20% chance of Poison II for 5 s. Rotten Pie, Green Pie and Suspicious Bacon and
-  Eggs are not saltable (today they are in the salt tag, `food/seasoning #4`).
-- **Assembly (`#49`):** Suspicious Bacon and Eggs follows the bacon and eggs sequenced assembly.
+  Eggs are not saltable (today they are in the salt tag, `food/seasoning #4`). Ruled 2026-11-20 (owner, R1 to R3): there is
+  no hunger type; Rotten Ham, Cooked Rotten Ham, Rotten Pie, Green Pie, Fried Turtle Egg and Suspicious Bacon and Eggs are
+  `hazard`, like rotten flesh and the rotten apple, and Suspicious Bacon and Eggs is renamed Green Eggs and Ham. **Built
+  2026-11-20 (G2a):** the six moved to `hazard` in `food_types.json` (CD `hostiledelight/food_types.js` regenerated); each has a
+  20% chance of Poison II for 5 s (CD startup `hostiledelight/hostile_items.js`, hunger and saturation unchanged); the rename is
+  lang only (`names.js`); Rotten Pie, Green Pie and Green Eggs and Ham left the salt list (CD `salt/tags.js`; Cooked Rotten Ham
+  stays saltable). Their food families follow the hazard type at the next `/dumpall` and `food_families.py` run.
+- **Assembly (`#49`):** Suspicious Bacon and Eggs follows the bacon and eggs sequenced assembly. **Built 2026-11-20 (G2a,
+  D11):** `F.assemble(i.bowl, [i.cookedrottenham, i.friedturtleegg], i.suspiciousbaconandaggs, 2)` in CD
+  `hostiledelight/recipes.js`, incomplete item `kubejs:incomplete_suspiciousbaconandaggs` on Hostile's sprite
+  (`cd_transition_items.js`); the upstream shapeless recipe stays.
 - **Guardian dishes (`#50`):** Guardian Roll gets a recipe in line with the roll family; Guardian Ratty takes raw guardian fillet
   for every meat input; Guardian Ross and Sashimi keep their recipes, a more complex and rewarding craft later.
 - **Recipe tweaks (`#51`):** Spiked Tartare takes any cactus steak; Slime Syrup cooking gives 2x; Candied Salad swaps ferns for
   any cabbage-leaf-like green (dandelion included).
 - **Elsewhere:** Refined Gelatin renamed Gelatin, new texture (`dishes/ingredients #30`); Cave Skewer in the skewer family (built
   2026-11-04, `dishes/meals #50`), merge with Miner's Delight (`dishes/meals #58`); guardian shell, soup and fugu notes in
-  [ocean_delight.md](ocean_delight.md) 9.
+  [ocean_delight.md](ocean_delight.md) 9. Hostile's guardian table now drops the Guardian Shell in place of its fillets, and
+  Ocean's guardian tail merged onto Hostile's guardian fillet (built 2026-11-20, ocean_delight.md 9).
+
+### 5.2 Owner rulings (2026-11-25)
+
+Where these differ from 5.1, these apply. Nothing here is built.
+
+| # | Item | Class | Ruling | Date | Source |
+|---|---|---|---|---|---|
+| H1 | Guardian Ratty: removal list or new recipe | conflict | "drop guardian ratty, use the guardian fillet in any recipes the ratty is currently used for" | 2026-11-25 | AskUserQuestion 2026-11-25 |
+| H2 | D2, which endermite item survives | open | Not ruled: "do an audit of the recipes that use each, then present me with the textures for each ender mite food and their uses" ([sheet](endermite_foods_sheet.png)); pinned as TODO `hostile-delight #1` | 2026-11-25 | AskUserQuestion 2026-11-25 |
+| H3 | Ender Substance after its ingredients' removal | premise | "keep magic butter and call it ender cream, use ender cream in ender substance, and dragon breath instead of tonic" (Magical Butter leaves the removal list; Dragon Tonic stays on it) | 2026-11-25 | AskUserQuestion 2026-11-25 |
+| H4 | Guardian vanilla cod and fish drops | open | Leave as is: not restored | 2026-11-25 | AskUserQuestion 2026-11-25 |
+| H5 | Spiked Tartare without Guardian Ratty | open | 2 guardian fillets | 2026-11-25 | AskUserQuestion 2026-11-25 |
+| H6 | D6, Ender Cream XP | open | "keep a flat xp value gain on the cream, break down current crafting recipe" (amount not yet ruled) | 2026-11-25 | AskUserQuestion 2026-11-25 |
+| H7 | Magical Butter Cookie | open | Not ruled: "break down all end cookies, crafting recipes, and textures" ([sheet](end_cookies_sheet.png), local and untracked) | 2026-11-25 | AskUserQuestion 2026-11-25 |
+| H8 | D8, D16, Ender Substance damage and stack | open | Keep both: 8 void damage, stack 1, with the tooltip and JEI warning | 2026-11-25 | AskUserQuestion 2026-11-25 |
+
+### 5.3 Endermite items and their uses (2026-11-25, for TODO `hostile-delight #1`)
+
+[Texture sheet](endermite_foods_sheet.png) (a local review image, untracked: some sprites on it are Ender's Delight 1.2.2
+art, all rights reserved). Read from the installed jars' recipes and the pack scripts; canned versions left out.
+
+| Item | Source | Used in |
+|---|---|---|
+| Raw Endermite (Hostile) | always 1, any kill | Cooked Endermite, Aurora Soup, Glimmering Chowder, Mitey Meal, Ender Cream (Magical Butter), Crawling Cookie (on the removal list) |
+| Cooked Endermite (Hostile) | smelting, smoking, campfire | Carrotmite, Ender Substance |
+| Raw Endermite Meat (End's) | knife or machete kill | Dried Endermite Meat |
+| Dried Endermite Meat (End's) | cooking, or a knife kill while burning | Ender Congee, Ender Noodle |
+| Mite Crust (Ender's) | knife kill | Endermite Stew, Crawling Sandwich, Crispy Skewer, Uncanny Cookie |
+
+All three raw items are cabbage roll ingredients. The pack's End barbecue stick takes no endermite meat.
 
 ## 6. File map (planned)
 
@@ -530,43 +594,42 @@ Notes, as rows:
   recipe or a loot source except the drops.
 - Loot dump: `minecraft:entities/ghast` and `guardian` equal the 2026-10-22 vanilla rows; `endermite` empty.
 - `python3 tools/changelog_lint.py`.
-- patcherMod: headless harness for the Dioxiding mix (memory `patchermod-headless-smoke-test`).
+- Creative Common: headless harness for the Dioxiding mix (memory `creative-common-headless-smoke-test`).
 
 ## 8. In-game test suite (drafted)
 
-| ID | Test | Pass |
-|---|---|---|
-| HTD-01 | Boot | No `Failed to parse` naming `hostiledelight`; no unknown item or tag |
-| HTD-02 | JEI: Ghast Roll, Guardian Roll | roll recipes x2 and assembly x3 shown |
-| HTD-03 | JEI: Prepared Sea Pickle | cutting board recipe gives it |
-| HTD-04 | Kill 10 ghasts (no looting) | tears 0-1, gunpowder 0-2, tentacles 0-2 each |
-| HTD-05 | Kill 10 guardians | vanilla drops (shards, cod / crystals) + Ocean's guardian + Upgrade Aquatic spine; no Hostile fillet |
-| HTD-06 | Cut Ocean's guardian on a cutting board | 3 Guardian Fillets |
-| HTD-07 | Kill endermites with and without a knife | per D2: survivor meat only with a knife; mite crust with a knife |
-| HTD-08 | Brew awkward + fillet in a stand | Potion of Dioxiding; splash and lingering by gunpowder / dragon's breath |
-| HTD-09 | Dioxiding in Create mixer and IE mixer | potion fluid of Dioxiding |
-| HTD-10 | Arrow of Dioxiding | craftable with lingering Dioxiding, applies Dioxide |
-| HTD-11 | Drink Dioxiding, stand on land, then swim | land: no damage; water: drowning; with Water Breathing: no damage |
-| HTD-12 | `/effect give @s hostiledelight:collapsing`, take a hit | per D9 (no extra 3 health lost) |
-| HTD-13 | Eat Gazing cookie under water with low air | air bar full |
-| HTD-14 | Craft Silme Syrup | glass bottle count unchanged overall |
-| HTD-15 | Use Glowing Sauce in Glowing Apple | bowl returned |
-| HTD-16 | Eat Magical Butter | per D6 |
-| HTD-17 | Eat Trembling cookie | an endermite appears |
-| HTD-18 | Eat Ender Substance at 20 health | 8 damage, Resistance IV 30 s |
-| HTD-19 | AppleSkin / JEED on Blazing Apple, Glow Wax Shuffle | the effects show (D10) |
-| HTD-20 | Eat Blazing Apple | Fire Resistance and Absorption apply once each (no double from procedure and properties) |
-| HTD-21 | Tooltips on 5 Hostile items | no flavour line (D11); effect lines present |
-| HTD-22 | Cookies in JEI | oven only, on cookie dough; no grid recipe |
-| HTD-23 | Rotten / Green Pie | oven on pie crust |
-| HTD-24 | Pearlsicle, Popsiclime | accept ice cubes and ice |
-| HTD-25 | Guardian Burger | shaped on cooked fillet + assembly |
-| HTD-26 | Mitey Meal, Glowing Ink Pasta | pot + `_manual_only` grid; unheated basin does not make the grid version |
-| HTD-27 | Stack sizes of Carrotmite, Sunset Ade, Dragon Tonic | 32 / 32 / 16 |
-| HTD-28 | Candied Slime Block | hoe fastest, drops itself, 9 <-> 1 |
-| HTD-29 | Names: Silme Syrup, Guardian Ratty, Marine Cocktale, Soda | fixed names |
-| HTD-30 | Guardian Soup | Ocean's item only; Hostile's merged (held copies converted) |
-| HTD-31 | Drink Ghast Brew at 4 health | heals 8 once, not to full (B12) |
+- [ ] **HTD-01:** Boot -> No `Failed to parse` naming `hostiledelight`; no unknown item or tag
+- [ ] **HTD-02:** JEI: Ghast Roll, Guardian Roll -> roll recipes x2 and assembly x3 shown
+- [ ] **HTD-03:** JEI: Prepared Sea Pickle -> cutting board recipe gives it
+- [ ] **HTD-04:** Kill 10 ghasts (no looting) -> tears 0-1, gunpowder 0-2, tentacles 0-2 each
+- [ ] **HTD-05:** Kill 10 guardians -> vanilla drops (shards, cod / crystals) + Ocean's guardian + Upgrade Aquatic spine; no Hostile fillet
+- [ ] **HTD-06:** Cut Ocean's guardian on a cutting board -> 3 Guardian Fillets
+- [ ] **HTD-07:** Kill endermites with and without a knife -> per D2: survivor meat only with a knife; mite crust with a knife
+- [ ] **HTD-08:** Brew awkward + fillet in a stand -> Potion of Dioxiding; splash and lingering by gunpowder / dragon's breath
+- [ ] **HTD-09:** Dioxiding in Create mixer and IE mixer -> potion fluid of Dioxiding
+- [ ] **HTD-10:** Arrow of Dioxiding -> craftable with lingering Dioxiding, applies Dioxide
+- [ ] **HTD-11:** Drink Dioxiding, stand on land, then swim -> land: no damage; water: drowning; with Water Breathing: no damage
+- [ ] **HTD-12:** `/effect give @s hostiledelight:collapsing`, take a hit -> per D9 (no extra 3 health lost)
+- [ ] **HTD-13:** Eat Gazing cookie under water with low air -> air bar full
+- [ ] **HTD-14:** Craft Silme Syrup -> glass bottle count unchanged overall
+- [ ] **HTD-15:** Use Glowing Sauce in Glowing Apple -> bowl returned
+- [ ] **HTD-16:** Eat Magical Butter -> per D6
+- [ ] **HTD-17:** Eat Trembling cookie -> an endermite appears
+- [ ] **HTD-18:** Eat Ender Substance at 20 health -> 8 damage, Resistance IV 30 s
+- [ ] **HTD-19:** AppleSkin / JEED on Blazing Apple, Glow Wax Shuffle -> the effects show (D10)
+- [ ] **HTD-20:** Eat Blazing Apple -> Fire Resistance and Absorption apply once each (no double from procedure and properties)
+- [ ] **HTD-21:** Tooltips on 5 Hostile items -> no flavor line (D11); effect lines present
+- [ ] **HTD-22:** Cookies in JEI -> oven only, on cookie dough; no grid recipe
+- [ ] **HTD-23:** Rotten / Green Pie -> oven on pie crust
+- [ ] **HTD-24:** Pearlsicle, Popsiclime -> accept ice cubes and ice
+- [ ] **HTD-25:** Guardian Burger -> shaped on cooked fillet + assembly
+- [ ] **HTD-26:** Mitey Meal, Glowing Ink Pasta -> pot + `_manual_only` grid; unheated basin does not make the grid version
+- [ ] **HTD-27:** Stack sizes of Carrotmite, Sunset Ade, Dragon Tonic -> 32 / 32 / 16
+- [ ] **HTD-28:** Candied Slime Block -> hoe fastest, drops itself, 9 <-> 1
+- [ ] **HTD-29:** Names: Silme Syrup, Guardian Ratty, Marine Cocktale, Soda -> fixed names
+- [ ] **HTD-30:** Guardian Soup -> Ocean's item only; Hostile's merged (held copies converted)
+- [ ] **HTD-31:** Drink Ghast Brew at 4 health -> heals 8 once, not to full (B12)
+- [ ] **HTD-32:** JEI search "Frozen Flesh", recipes of a snowball and rotten flesh -> hidden, no recipe, in no item tag
 
 ## 9. History
 
@@ -574,3 +637,12 @@ Notes, as rows:
   2026-10-20 name dump and the four other 2026-10-23 jars, 12 upstream bugs, D1 to D16; later the same day: counts corrected, B12 added). Nothing built.
 - 2026-10-31: scratchpad notes translated into TODO rows (ghast foods removal added to `largecontent/mod-additions #6`). No code changed.
 - 2026-11-04: owner scratchpad notes added as 5.1 (settles D3, D6, D7, D9, D11, D12, D13, D15) and TODO rows `largecontent/mod-additions #43` to `#51` in a new `## Hostile Delight` table. No code changed.
+- 2026-11-17: the integration-report skill now cites this file as a content example (inventory, fold-in steps), not as a layout model (design_rules.md V-62c).
+
+Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
+
+- 2026-11-01: The family calls (CD.FOOD values, 2026-11-01) replace Hostile's smoker and furnace recipes (1 xp) with all three (kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js)
+- 2026-11-02: Prepared Sea Pickle is a removed item since 2026-11-02 (TODO dishes/pickles-and-ferments #12, CD startup hostiledelight/hostile_items.js): no recipe makes it (kubejs/data/creativedelight/kubejs/hostiledelight/recipes.js)
+- 2026-11-04: Rotten meat (TODO largecontent/mod-additions #47, owner 2026-11-04): one item tag for everything rotten and meaty (kubejs/data/creativedelight/kubejs/hostiledelight/tags.js)
+
+Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-HTD-01 PASS (six foods poison, hazard tag complete); SQ-HTD-02 BATCH-FAULT (not judged, recipe ids and rdetail fixed, rerun queued).

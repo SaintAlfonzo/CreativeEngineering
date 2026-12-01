@@ -1,0 +1,25 @@
+placeSnowInBlock = true
+placeSnowInBlockNaturally = true
+snowGravity = true
+snowAlwaysReplaceable = false
+snowAccumulationDuringSnowstorm = true
+snowAccumulationDuringSnowfall = false
+snowAccumulationMaxLayers = 8
+thinnerBoundingBox = false
+snowMakingIce = true
+snowNeverMelt = true
+snowAndIceMeltInWarmBiomes = false
+snowNaturalMelt = true
+snowReduceFallDamage = false
+replaceWorldFeature = true
+sustainGrassIfLayerMoreThanOne = true
+retainOriginalBlocks = false
+sneakSnowball = true
+mobSpawningMaxLayers = 8
+
+[integration]
+accumulationWinterOnly = false
+
+[debug]
+weatherTickSlowness = 16
+mobSpawningCommand = false

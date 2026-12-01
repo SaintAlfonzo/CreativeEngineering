@@ -62,7 +62,7 @@ Nothing. Delete the row (or fold its Decisions "shares" into #3, which is where 
 
 Not a TODO row; listed so a session doesn't build on stale numbers.
 
-1. Join the world with the current pack (patcherMod 1.0.5+ has `SpawnTuning`), check latest.log:
+1. Join the world with the current pack (Creative Common 1.0.5+ has `SpawnTuning`), check latest.log:
    `[mob-spawns] 12 of 12 rules and 3 of 3 conditions` (MS-13).
 2. `/dumpspawns` (or `/cdevgen run spawns_by_biome dumps`), then `python3 tools/gen_spawn_table.py`; the WARNING lines at
    the top of spawns_by_biome.md (lines 11 and 30) must be gone (MS-14). Commit the regenerated report.
@@ -135,11 +135,11 @@ biome type: no single wild animal swamping a biome's creature picks, waterfowl a
 - More Mooblooms converts cows after the pick (mob_spawns.md 3.1 Interplay): cow changes move moobloom numbers.
 
 ### Tests
-- **MS-24 parity rules load:** rejoin -> `[mob-spawns] N of N rules`, no errors; spawns_by_biome.md section 1 lists the
+- [ ] **MS-24 parity rules load:** rejoin -> `[mob-spawns] N of N rules`, no errors; spawns_by_biome.md section 1 lists the
   new rules with biomes matched > 0.
-- **MS-25 savanna mix:** new savanna chunks -> herds of cows/sheep/pigs/rabbits appear alongside gazelles and elephants,
+- [ ] **MS-25 savanna mix:** new savanna chunks -> herds of cows/sheep/pigs/rabbits appear alongside gazelles and elephants,
   not mostly gazelles (compare 3 fresh savanna areas).
-- **MS-26 waterfowl:** a swamp, a plains lake and a beach each show ducks and geese within a few hundred blocks.
+- [ ] **MS-26 waterfowl:** a swamp, a plains lake and a beach each show ducks and geese within a few hundred blocks.
 
 ---
 
@@ -191,14 +191,14 @@ Now and then a single villager wanders the open countryside: plains, temperate h
 
 ### Gotchas
 - Villagers count toward the creature cap (10 per player area); a lone villager is persistent once spawned.
-- A villager far from a village has no bed or job site and is zombie food at night; that is the flavour, but MCA may
+- A villager far from a village has no bed or job site and is zombie food at night; that is the flavor, but MCA may
   try to give it a home (it can claim beds in player bases). Check in play.
 - MCA's `overwriteOriginalZombieVillagers` is also on; nothing to do here.
 
 ### Tests
-- **MS-27 lone villager rule:** rejoin -> rule `lone_villagers` matched N biomes; `/dumpspawns` -> plains `creature` lists
+- [ ] **MS-27 lone villager rule:** rejoin -> rule `lone_villagers` matched N biomes; `/dumpspawns` -> plains `creature` lists
   `minecraft:villager` 1 (1-1).
-- **MS-28 lone villager in play:** explore new plains / meadow chunks in daylight -> occasionally one MCA villager alone,
+- [ ] **MS-28 lone villager in play:** explore new plains / meadow chunks in daylight -> occasionally one MCA villager alone,
   never in a cave; it is an MCA villager (name tag, MCA interaction screen), not a vanilla one.
 
 ---
@@ -226,7 +226,7 @@ Blocky Siege, Villages & Pillages and Unwrecked Ships jars):
   villager 3, clay golem 3; `ModLists.PRISONER_LIST`, decompiled): no allays without a mixin.
 - No biome spawner (spawns_by_biome.md 7: "pillager outposts, woodland mansions (placed)"). The allay is category
   creature; it has no `SpawnPlacements` entry, so placement is `NO_RESTRICTIONS` and the rule always passes (vanilla
-  behaviour from memory; the dump's section 6 lists only mobs with a spawner, so check `spawns.json` `entities` after
+  behavior from memory; the dump's section 6 lists only mobs with a spawner, so check `spawns.json` `entities` after
   adding the rule).
 
 ### Build
@@ -244,7 +244,7 @@ Blocky Siege, Villages & Pillages and Unwrecked Ships jars):
 2. **Pillager cages (pool weights, `pool_config.json`):** in
    `kubejs/generation_scripts/worldgen/pool_config.json`, pool `minecraft:pillager_outpost/features`, raise
    `minecraft:pillager_outpost/feature_cage_with_allays` `current` 1 -> 3 (1 in 14 -> 3 in 16 per feature roll). PoolTuner
-   (patcherMod `worldgen/PoolTuner`) applies it at world load; no new files.
+   (Creative Common `worldgen/PoolTuner`) applies it at world load; no new files.
 3. **More structures (template entities):** the two T&T camps without allays, and the 7 Mysticrift towers without
    them, would need edited template copies (same tooling as `mobs/pillagers #1` and `#3`: copy the template NBT under
    `kubejs/data/<ns>/structures/...` and append an allay entity). Do this with the pillagers overhaul so each template
@@ -271,9 +271,9 @@ Blocky Siege, Villages & Pillages and Unwrecked Ships jars):
   despawn anyway (unverified for allays specifically; watch in play).
 
 ### Tests
-- **MS-29 allay rule:** `/dumpspawns` -> moonlight_grove `creature` lists `minecraft:allay` 3 (1-2).
-- **MS-30 allays in play:** a moonlight grove in daylight -> allays appear over a few minutes of exploring new chunks.
-- **MS-31 outpost cages:** `/locate structure minecraft:pillager_outpost` x3 in new chunks -> at least one allay cage
+- [ ] **MS-29 allay rule:** `/dumpspawns` -> moonlight_grove `creature` lists `minecraft:allay` 3 (1-2).
+- [ ] **MS-30 allays in play:** a moonlight grove in daylight -> allays appear over a few minutes of exploring new chunks.
+- [ ] **MS-31 outpost cages:** `/locate structure minecraft:pillager_outpost` x3 in new chunks -> at least one allay cage
   (the generated pool_tag_report.md shows the new weight).
 
 ---
@@ -356,7 +356,7 @@ Fireflies the player notices at night near firefly bushes, and a way to catch th
 ### Gotchas
 - **Perf:** every firefly bush in loaded chunks reschedules a block tick every tick at night and sends a particle packet
   each time. A swamp with dozens of bushes near a player is dozens of ticks + packets per tick. If the server shows it
-  (spark profile at night in a swamp), a patcherMod mixin on `FireflyBushBlock#tick` to reschedule every 5-10 ticks would
+  (spark profile at night in a swamp), a Creative Common mixin on `FireflyBushBlock#tick` to reschedule every 5-10 ticks would
   fix it; note it in [perf](../perf.md) if seen.
 - `BlockEvents.rightClicked` fires for both hands; check `e.hand == 'main_hand'` or the item check covers it.
 - An empty Supplementaries jar item may carry an empty `BlockEntityTag`; test what `item.nbt` is for a fresh crafted

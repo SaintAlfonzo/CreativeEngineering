@@ -1,0 +1,81 @@
+# Scratch queue rows AC (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/AC.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title Armor cap 50 (gear/tuning #2), 2026-10-30 ([gear_tuning.md](../gear_tuning.md) F13)
+@@date 2026-10-30
+@@jars creativeequipment
+@@sources feature_writeup/gear_tuning.md
+@@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/mixin development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/compat development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQConfig.java development/creativeEquipment/src/main/resources/creativeequipment.mixins.json config/dragonloot-common.toml development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/func/tune_armor.js
+@@owns development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQConfig.java
+@@text
+@@text Needs Creative Common 1.1.04 built 2026-10-30 after 21:47 (ArmorCapMixin).
+@@text
+@@table
+## SQ-AC-01 | armor cap mixin
+@group server
+@commands Boot; grep latest.log for `ArmorCapMixin`, `Mixin apply`
+@pass No mixin apply error
+@fails SRG name wrong for `RangedAttribute.sanitizeValue` / `getMaxValue`
+@from batches/r1031/a1_boot.qb passed
+@reviewed 2026-11-20
+bootreject (Mixin apply failed|InvalidInjectionException).*ArmorCapMixin
+
+## SQ-AC-02 | dragon set 40 armor, 18 toughness
+@group server
+@commands Give a bot player the full dragon set (helmet, chestplate, leggings, boots) and equip it; `/attribute <bot> minecraft:generic.armor get`
+@pass 40 (dragonloot-common.toml protection 8 + 13 + 11 + 8; was 36), toughness 18.0
+@fails mixin not applied, config `[dragon_gear] armorCap` below 40, or `dragonloot-common.toml` `[dragonloot.armor]` values changed
+@from batches/r1101/p1_server.qb
+@reviewed 2026-11-20
+# self-contained since r1118 (judge-3, 2026-11-18): bot spawn from r1101 p1_server / r1031 a1_world, a2_variants bot row
+> execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld survival
+sleep 3
+> item replace entity qa armor.head with dragonloot:dragon_helmet
+> item replace entity qa armor.chest with dragonloot:dragon_chestplate
+> item replace entity qa armor.legs with dragonloot:dragon_leggings
+> item replace entity qa armor.feet with dragonloot:dragon_boots
+sleep 2
+> attribute qa minecraft:generic.armor get
+> attribute qa minecraft:generic.armor_toughness get
+# r1118 R1 (2026-11-18): 40 is right (dragonloot-common.toml 8/13/11/8, armorCap 50); the toughness line reads "Armor Toughness"
+expect Value of attribute Armor for entity qa is 40\.0
+expect Armor Toughness for entity qa is 18\.0
+> clear qa
+
+## SQ-AC-03 | armor capped at 50
+@group server
+@commands `/attribute <bot> minecraft:generic.armor base set 100`; `/attribute <bot> minecraft:generic.armor get`
+@pass 50 (the cap), not 100
+@fails sanitizeValue inject missing
+@from batches/r1031/a1_world.qb passed
+@reviewed 2026-11-20
+# self-contained since r1118 (judge-3, 2026-11-18): bot spawn from r1101 p1_server / r1031 a1_world, a2_variants bot row
+> execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld survival
+sleep 3
+> attribute qa minecraft:generic.armor base set 100
+sleep 1
+> attribute qa minecraft:generic.armor get
+> attribute qa minecraft:generic.armor base set 0
+> clear qa
+expect for entity qa is 50
+
+## SQ-AC-04
+@group client
+@client true
+@commands Wear the full dragon set
+@pass HUD armor bar shows 40 (one extra row past 20; dragonloot-common.toml 8/13/11/8, was 36)
+@fails client-side config or mixin. Client row (`@s`, `do`, `shot`): r1120lr ran it on a server-only boot (batch fault); the server half (attribute 40) is SQ-AC-02
+@reviewed 2026-11-16
+> gamemode survival
+> item replace entity @s armor.head with dragonloot:dragon_helmet
+> item replace entity @s armor.chest with dragonloot:dragon_chestplate
+> item replace entity @s armor.legs with dragonloot:dragon_leggings
+> item replace entity @s armor.feet with dragonloot:dragon_boots
+do {"wait": 20}
+> attribute @s minecraft:generic.armor get
+expect is 40
+shot hud_armor_bar
+> gamemode creative
+look the HUD armor bar shows 40 (one extra row past 20; Detail Armor Bar style)

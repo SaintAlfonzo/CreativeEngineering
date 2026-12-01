@@ -8,7 +8,7 @@ ServerEvents.recipes(e => {
 	if (!global.CD || !global.CD.on('delightful') || !Item.exists(global.item.cantaloupe_seeds)) return
 
 	var i = global.item
-	var R = global.NCH
+	var R = global.NCH.forPack('creativedelight')
 	var n = (id, count) => ({ id: id, count: count })
 	// as cooking/baking.js
 	var PIE = { exp: 0.1, time: 200, tool: i.t_bakeware_pie_tin }
@@ -20,13 +20,13 @@ ServerEvents.recipes(e => {
 		//######################### Cantaloupe #########################
 		// Cantaloupe merge (item_merges.md 2.10): this Cantaloupe is the Mini Cantaloupe, its seeds the Mini Cantaloupe
 		// Seeds; the slice gives Fruits Delight's seeds. This popsicle is the one popsicle (fruitsdelight/item_merges.js)
-		R.shaped(i.cantaloupe, ['cc', 'cc'], { c: i.cantaloupe_slice }, e, 'mini_cantaloupe')
+		// whole from 4 slices and the knife cut: creativedelight/fruit_cuts.js (TODO fruit #3)
 		R.shapeless(i.cantaloupe_bread, [i.any_dough, i.t_fruits_cantaloupe, i.any_sweetener], e, 'cantaloupe_bread')
 		R.shapeless(i.wrapped_cantaloupe, [i.t_fruits_cantaloupe, i.cooked_bacon], e, 'wrapped_cantaloupe')
 		R.shaped(i.cantaloupe_popsicle, [' cc', 'icc', 'si '], { c: i.t_fruits_cantaloupe, i: i.t_ice_cubes, s: i.any_stick }, e, 'cantaloupe_popsicle')
 		R.shaped(i.cantaloupe_popsicle, ['im', 'si'], { m: i.cantaloupe, i: i.t_ice_cubes, s: i.any_stick }, e, 'cantaloupe_popsicle_from_cantaloupe')
 		// Served from a whole Cantaloupe (the pot's container slot), placed as a feast of 4
-		R.fdCooking([i.rice, i.cooked_mutton, i.onion, i.t_berries, i.t_seeds], i.stuffed_cantaloupe_block, e, 'stuffed_cantaloupe', 0.35, 400, i.cantaloupe)
+		R.fdCooking([i.rice, i.cooked_mutton, i.onion, i.t_berries, i.t_edible_seeds], i.stuffed_cantaloupe_block, e, 'stuffed_cantaloupe', 0.35, 400, i.cantaloupe)
 
 		//######################### Field salad #########################
 		// (TODO dishes/meals #39) Upstream: 2 salad ingredients, cactus steak, carrot, salmonberries, acorn, bowl. Each
@@ -68,8 +68,8 @@ ServerEvents.recipes(e => {
 		//######################### Nuts #########################
 		// Nuts cook in the fruit family's trio (food type raw/fruit holds nuts; CD.FOOD values)
 		F.fruitCook(i.t_nuts_acorn, i.roasted_acorn)
-		// Nut mash (merges/dishes #7, owner 2026-11-02): nut dough is removed (vintage_items.js) and has no recipe; nut
-		// butter and the Nut Butter and Jelly Sandwich merge into Vintage's nut mash jar and sandwich (swaps
+		// Nut mash (merges/dishes #7, owner): nut dough is removed (vintage_items.js) and has no recipe; nut butter and
+		// the Nut Butter and Jelly Sandwich merge into Vintage's nut mash jar and sandwich (swaps
 		// merges_delightful.json). Their own recipes go first, so the merge does not carry them over; the nut mash and
 		// sandwich recipes are in vintagedelight/recipes.js and cooking.js.
 		;['delightful:food/cooking/nut_butter_bottle', 'delightful:food/nut_butter_and_jelly_sandwich',
@@ -84,7 +84,6 @@ ServerEvents.recipes(e => {
 			R.smithing(i.fluix_knife, i.certus_quartz_knife, i.fluix_block, e, 'fluix_knife')
 		}
 
-		// The rows below moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged.
 
 		//######################### Cooked rice #########################
 		// Shapeless craft rice dishes w/ cooked_rice (heatless meal rule, farmersdelight/recipes.js "Meals")

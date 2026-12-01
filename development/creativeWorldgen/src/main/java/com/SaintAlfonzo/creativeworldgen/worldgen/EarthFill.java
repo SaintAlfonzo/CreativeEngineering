@@ -124,7 +124,7 @@ public final class EarthFill {
 	/** Structures built on a stone or brick base (the drum tower's andesite plate): their base blocks count as earth too. */
 	static final TagKey<Structure> STONE_BASE = TagKey.create(Registry.STRUCTURE_REGISTRY, new ResourceLocation(CreativeWorldgen.NS, "earth_fill/stone_base"));
 	static final TagKey<Block> STONE_BLOCKS = BlockTags.create(new ResourceLocation(CreativeWorldgen.NS, "earth_fill/stone_base"));
-	/** Desert and badlands structures on sandstone or terracotta floors: those blocks count as earth too (2026-11-02). */
+	/** Desert and badlands structures on sandstone or terracotta floors: those blocks count as earth too. */
 	static final TagKey<Structure> SAND_BASE = TagKey.create(Registry.STRUCTURE_REGISTRY, new ResourceLocation(CreativeWorldgen.NS, "earth_fill/sand_base"));
 	static final TagKey<Block> SAND_BLOCKS = BlockTags.create(new ResourceLocation(CreativeWorldgen.NS, "earth_fill/sand_base"));
 	static final TagKey<Structure> WATER_STRUCTURES = TagKey.create(Registry.STRUCTURE_REGISTRY, new ResourceLocation(CreativeWorldgen.NS, "water_fill/structures"));
@@ -275,7 +275,7 @@ public final class EarthFill {
 				Kind kind = terrain.at(x, y, z);
 				if (kind == Kind.WATER || kind == Kind.AIR) {
 					// open down to the piece's bottom (y - bottom of its own layers), then more than 'fills' below it;
-					// water by its own, shorter reach (waterReach, 2026-11-02)
+					// water by its own, shorter reach (waterReach)
 					int f = kind == Kind.WATER ? fillsWater : fills;
 					int deeper = f + (y - piece.bottom()) + 2;
 					if (f < 0 || terrain.openBelow(x, y, z, deeper) >= deeper) {
@@ -917,7 +917,7 @@ public final class EarthFill {
 				earthUnlimited(structure), structure.value().step() == GenerationStep.Decoration.SURFACE_STRUCTURES, pieces);
 	}
 
-	/** " (predicted)" on a line logged while PlacementPriority replays a neighbour on a scratch chunk (E10). */
+	/** " (predicted)" on a line logged while PlacementPriority replays a neighbor on a scratch chunk (E10). */
 	private static String predictedTag() {
 		return PlacementPriority.predicting() ? " (predicted)" : "";
 	}
@@ -1015,7 +1015,7 @@ public final class EarthFill {
 			r = withBaseMound(r, baseMound, limits);
 			// the water share: only when the limits kept it (or everything is logged)
 			Footprint f = surplus >= 0 && (!r.cancelled() || log == EarthFillLog.ALL) ? footprint(layers, spans, terrain, WorldgenConfig.earthBaseLayers()) : null;
-			// an all-off override is only measured under log = ALL, never cancelled (as at log = CANCELLED, where it is skipped)
+			// an all-off override is only measured under log = ALL, never canceled (as at log = CANCELLED, where it is skipped)
 			boolean unlimited = earthUnlimited(structure);
 			int minWater = WorldgenConfig.earthFootprintMinWater();
 			boolean wet = !unlimited && f != null && f.tooWet(surplus, minWater);
@@ -1053,7 +1053,7 @@ public final class EarthFill {
 
 		/**
 		 * The start without its offending pieces and everything attached below them, or the start itself when none
-		 * offends. The first piece (the town centre) is never dropped: the whole-start check judges it.
+		 * offends. The first piece (the town center) is never dropped: the whole-start check judges it.
 		 */
 		StructureStart prune(StructureStart start, Holder<Structure> structure, Terrain terrain, ChunkPos chunkPos) {
 			List<StructurePiece> pieces = start.getPieces();
@@ -1212,9 +1212,9 @@ public final class EarthFill {
 		if (!WorldgenConfig.earthFillEnabled() || structure.is(EXEMPT)) return null;
 		EarthFillLog log = WorldgenConfig.earthLog();
 		if (log != EarthFillLog.ALL && earthUnlimited(structure)) return null;
-		// a stone base counts too: its size and its overhang (02_new_mods_tests.md 4.2: the drum tower's 49x45
-		// andesite plate was "small, 10 earth" and could hang over a cliff unchecked)
-		// and a sandstone or terracotta floor in the desert and badlands (2026-11-02, earth_base_scan.py)
+		// a stone base counts too: its size and its overhang (e.g. the drum tower's 49x45
+		// andesite plate) and a sandstone or
+		// terracotta floor in the desert and badlands (earth_base_scan.py)
 		List<TagKey<Block>> earth = withBases(earthTags(), structure.is(STONE_BASE), structure.is(SAND_BASE));
 		if (earth.isEmpty()) return null;
 		int layers = WorldgenConfig.earthBaseLayers();

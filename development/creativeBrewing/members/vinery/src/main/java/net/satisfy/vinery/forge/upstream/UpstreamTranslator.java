@@ -229,9 +229,9 @@ public final class UpstreamTranslator {
     private static final Pattern WINE_RACK = Pattern.compile("block\\.vinery\\.([a-z_]+)_wine_rack_(big|small|mid)");
 
     /**
-     * alcohol/vineryport #16 (test updates 2026-10-20): racks by how many they hold, "Single / Small / Big Oak Wine
-     * Rack" (1, 4, 9 bottles), so the wines' "Fits in" lines can name them. Upstream says "Big Oak Wine Bottle Storage",
-     * "Oak Wine Rack", "Small Oak Wine Bottle Storage".
+     * alcohol/vineryport #16 (test updates): racks by how many they hold, "Single / Small / Big Oak Wine Rack" (1, 4, 9
+     * bottles), so the wines' "Fits in" lines can name them. Upstream says "Big Oak Wine Bottle Storage", "Oak Wine
+     * Rack", "Small Oak Wine Bottle Storage".
      */
     private static void renameWineRacks(JsonObject lang) {
         for (Map.Entry<String, JsonElement> entry : lang.entrySet()) {
@@ -421,7 +421,7 @@ public final class UpstreamTranslator {
             return null; // the village house NBTs aren't json; VillageHouses serves them with rewritten palettes
         }
         if (rest.equals("advancements/main/vintage_perfection.json")) {
-            return null; // alcohol.md B7: it checks 1.3.10's Year NBT, which the port's wines never carry (user: drop it)
+            return null; // alcohol.md B7: it checks 1.3.10's Year NBT, which the port's wines never carry (owner: drop it)
         }
         if (parts[1].equals("vinery") && rest.startsWith("loot_tables/blocks/")) {
             String name = fileName(rest);

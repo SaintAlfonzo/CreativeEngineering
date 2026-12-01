@@ -2,10 +2,10 @@
 
 ## State (keep current)
 
-- Constraints (user 2026-10-14): ignore Nether/End; ignore structure-to-structure rates; correctness only.
+- Constraints (owner, 2026-10-14): ignore Nether/End; ignore structure-to-structure rates; correctness only.
 - Milestone: M8. Tests: ST-144 (order independence), ST-148 (shaping off), ST-157 second half (peaceful off), ST-145
   (placementPriority off, overlap count; the "about a third" estimate is a rate: skipped).
-- Server: same as M7 (session 5 scratchpad srv/, patcherMod 1.0.7 jar = 1.0.8 worldgen; 374 mods). The M7 scratch tag
+- Server: same as M7 (session 5 scratchpad srv/, Creative Common 1.0.7 jar = 1.0.8 worldgen; 374 mods). The M7 scratch tag
   patch is REVERTED (srv kubejs/server_scripts = instance copy): Phase 8 runs as shipped (pruning dead).
 - Toml = scratchpad toml_m7_base_107.toml (instance + density 4, earth/water fill log ALL, meta + priority logs on).
 - Areas: S1 = Chunky square r 400 at -1400 -2592 (inner main square of M7; villages, peaceful drops known).
@@ -36,7 +36,7 @@
 - ST-144: p8.py same a_s1.json b_s1.json: 674 vs 674, same id+chunk 674, only A 0, only B 0, same start with
   different piece boxes 0. PASSED (two JVM runs, opposite approach, identical starts and pieces).
 - 05:20 st_8cd: srv kubejs/generation_scripts/worldgen/structure_groups.json priority.shape = [] and priority.peaceful
-  deleted (re-serialised with json.dumps indent 2; restore = copy the instance file back). Boot; then S1 + S2.
+  deleted (re-serialized with json.dumps indent 2; restore = copy the instance file back). Boot; then S1 + S2.
 - 05:26:49 st_8cd Done (298 s); no "[placement-priority] N peaceful structure(s)" line (A had "104 peaceful ... keep 70
   hostile ... radius up to 8"). Chunky S1 (-05:35:46), S2 (-05:41:34). latest_8cd.log, cd_s1.json 676, cd_s2.json 221.
 - ST-157 (p8.py peace latest_8a.log cd_*.json): A's peaceful drop lines name every candidate a slot tried (several per
@@ -60,7 +60,7 @@
   towns = peaceful off). Same 5 companions. Overlap check A S3: 9 settlements / 59 ranked others: 0.
 - ST-148 so far INCONCLUSIVE: across S2 + S3 (8 towns, 9 companion villages, ~15 grid villages) every village is
   piece-identical with shaping on and off, and no village is dropped with it off: no village ever reached a town.
-- Side finding: srv pool_config.json "original" weight 2 (instance file, written by the client 10-18: 1) for 5
+- Side finding: srv pool_config.json "original" weight 2 (instance file, written by the client 2026-10-18: 1) for 5
   beautify:botanist_house_* entries; "current" 1 in both. Beautify seems to inject them twice on a dedicated server.
 - Plan for ST-148: soft-rule loosening (spacing-type, 7.4.8): meta/town_villages companions distance [112, 160] ->
   [64, 96] in srv meta_structures.json, two fresh worlds st_8f (shape on) / st_8g (shape off), S3 in each.

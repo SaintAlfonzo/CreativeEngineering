@@ -1,0 +1,61 @@
+# r1129g CQ-CMP-21 / -26 diagnostic (scratch_run_2026-11-28.md 8.2): in r1128g the client's `/kill PerfEval` made no
+# corpse (cdevtest entities n=0). Reads right after the kill: Health, Pos, corpses near the death spot, and the log of that
+# second. Full-pack capture client, before CQ-CMP-21 and -26. Run: qrun.py client GAME THIS RES.
+
+## PRB-CMPKILL-01 | /kill PerfEval makes a death and a corpse
+@group client
+> gamerule keepInventory false
+> gamerule doImmediateRespawn true
+> fill -4 100 -4 6 100 8 minecraft:stone
+> fill -4 101 -4 6 104 8 minecraft:air
+> kill @e[type=corpse:corpse]
+sleep 1
+> clear PerfEval
+> spawnpoint PerfEval 0 101 0
+> gamemode survival PerfEval
+> tp PerfEval 0.5 101 2.5 0 0
+sleep 2
+> item replace entity PerfEval armor.chest with minecraft:iron_chestplate
+> data get entity PerfEval Health
+> kill PerfEval
+> data get entity PerfEval Health
+> data get entity PerfEval Pos
+sleep 3
+> data get entity PerfEval Health
+> data get entity PerfEval Pos
+> cdevtest entities 0 101 2 64 type=corpse:corpse nbt
+look after the kill: Health drops to 0 or the player respawns (Pos near 0 101 0) and one corpse:corpse is listed near 0 101 2 holding the iron chestplate; if Health stays full, something absorbed the outOfWorld kill
+> kill @e[type=corpse:corpse]
+
+## PRB-CMPKILL-02 | /kill without armor, then instant damage: which deaths go through
+@group client
+> clear PerfEval
+> gamemode survival PerfEval
+> tp PerfEval 0.5 101 2.5 0 0
+sleep 2
+> kill PerfEval
+sleep 1
+> data get entity PerfEval Health
+> data get entity PerfEval Invulnerable
+> data get entity PerfEval playerGameType
+> effect give PerfEval minecraft:instant_damage 1 10
+sleep 2
+> data get entity PerfEval Health
+> data get entity PerfEval Pos
+> cdevtest entities 0 101 2 64 type=corpse:corpse
+look which of /kill (no armor) and instant damage kill the player (Health 0 or respawn, corpse listed)
+> kill @e[type=corpse:corpse]
+
+## PRB-CMPKILL-03 | player abilities, effects and a mob kill
+@group client
+> data get entity PerfEval abilities
+> data get entity PerfEval ActiveEffects
+> data get entity PerfEval DeathTime
+> data get entity PerfEval AbsorptionAmount
+> gamerule naturalRegeneration
+> summon minecraft:pig 3 101 3 {Tags:["killdiag"]}
+sleep 1
+> kill @e[tag=killdiag]
+sleep 1
+> cdevtest entities 3 101 3 4 type=minecraft:pig
+look abilities.invulnerable 0b; the pig dies (n=0 after the kill)

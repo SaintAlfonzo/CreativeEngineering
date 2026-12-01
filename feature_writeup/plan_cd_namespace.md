@@ -6,6 +6,21 @@ first id moved this way).
 
 ## 0. The rule (owner, 2026-11-09)
 
+<!-- generated:status_index begin open_work sha1=f2ab195651d3 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Planned 1, Testing 7), 3 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `creativesplit/deps #27` | Planned | S C | Audit leftovers: soft Java references, assets, pack files naming Creative jars |
+| `creativesplit/audit #1` | Testing | none | Audit patcherMod and the pack folders for the split: carve Engineering, Equipment, Worldgen, Compat, Calendar, Devtools (and CD / CB rows) first, the remainder becomes Creative Common |
+| `creativesplit/deps #26` | Testing | S | Data that names an optional mod sits behind a guard (audit) |
+| `creativesplit/ids #23` | Testing | S+ C | Ids that name the wrong owner jar: event subscriber mod ids, WTHIT plugin and option ids, JEI plugin uids and category ids, network channels; `ce` / `CE` commands, classes, member mod ids and constants outside Engineering |
+| `creativesplit/ids #24` | Testing | S~ C P | Creative Delight content to the `creativedelight` namespace |
+| `creativesplit/ids #25` | Testing | S+ C P | Other jars to their own namespaces |
+| `creativesplit/namespace #13` | Testing | S~ | Move Creative Common's data to the `creativecommon` namespace; meal tooltips to CD, two fixes to Compat, Curios slots to Equipment |
+| `creativesplit/regression #14` | Testing | S~ C | Feature regression of every Creative jar after the split |
+<!-- generated:status_index end open_work -->
+
 **Content is registered under the id of the mod it belongs to.** This replaces rule 1 of
 [creative_split.md](creative_split.md) section 3 ("ids stay on `creativeengineering` whichever jar registers them").
 Registered content, tags and data ids all follow the owning jar. Saves carry over through the swap lists, and the
@@ -107,7 +122,7 @@ name) moves in the same change. Decided by the owner 2026-11-09. Consequence: an
 stops loading those recipes or loot entries; step 7 greps the world `datapacks/` and `kubejs/` folders for old ids so
 nothing in the pack itself is left behind.
 
-**D5. Smokable and plantable tags** go to `creativecommon:` (owner 2026-11-10), their fillers to
+**D5. Smokable and plantable tags** go to `creativecommon:` (owner, 2026-11-10), their fillers to
 `kubejs/data/creativecommon/kubejs/tags/`. Section 1.3 listed them as Creative Delight's, but neither is filled by it.
 
 **D6. Seasoning ids move to `creativedelight:` with no swapper (owner, 2026-11-10).** `creativeengineering:cheese`, `onion`,

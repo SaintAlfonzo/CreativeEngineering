@@ -16,13 +16,13 @@ the same facts.
 
 | Step | Row | Work | Notes |
 |---|---|---|---|
-| 1 | `kitchen #16` scythe | patcherMod (one item class) + KubeJS tags and recipes | Mostly data: Quark's hoe harvesting and the pack's `hoe_harvest/NxN` tags already do area harvest up to 9x9 |
+| 1 | `kitchen #16` scythe | Creative Common (one item class) + KubeJS tags and recipes | Mostly data: Quark's hoe harvesting and the pack's `hoe_harvest/NxN` tags already do area harvest up to 9x9 |
 | 2 | `kitchen #11` decor | art + KubeJS blocks | Needs a source decision and owner art; no jar in the pack has a grinder, cutlery or baking-sheet block |
 
 ---
 
 ## kitchen #16: Scythe
-Status Planned / Work patcherMod / TODO `cooking/kitchen #16` (split from #10, 2026-10-21)
+Status Planned / Work Creative Common / TODO `cooking/kitchen #16` (split from #10, 2026-10-21)
 
 ### Goal
 A scythe per tier that only harvests: right-click ripe crops in an N x N square and replant them, with a bigger
@@ -71,7 +71,7 @@ New: `creativeengineering:{wooden,iron,diamond,netherite}_scythe`. Existing: tag
 
 ### Decisions
 - Areas per tier (row: "areas per tier vs the hoe_harvest tags"): **the row's 3 / 5 / 7 / 9** (each two sizes above
-  the same tier's hoe, odd so it centres). Copper / gold / end-gear scythes: not now.
+  the same tier's hoe, odd so it centers). Copper / gold / end-gear scythes: not now.
 - KubeJS item in `#forge:tools/hoes` instead of a Java class: **no**. It needs no Java, but every `i.any_hoe` recipe
   slot (FD salvaging, `farmersdelight/recipes.js` 64-74) would take it, and other mods treat that tag as tilling hoes.
 - Durability: **1 per harvest click** (a 9x9 netherite scythe lasts 2031 clicks); Quark's own setting stays off for hoes.

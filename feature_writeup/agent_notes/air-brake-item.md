@@ -1,6 +1,6 @@
 # air-brake-item
 
-> creativeengineering:air_brake - hold-to-use elytra brake item + why its physics live in patcherMod, not KubeJS
+> creativeengineering:air_brake - hold-to-use elytra brake item + why its physics live in Creative Common, not KubeJS
 
 Moved from agent memory 2026-11-16 (last edited there 2026-09-13). Repo status docs win over any status line here.
 
@@ -9,7 +9,7 @@ bow while gliding to bleed off speed. Horizontal + upward motion decelerate at a
 flat rate; downward (falling) motion is only slowed slightly, multiplicatively, with an
 optional terminal-speed cap applied first.
 
-**Why the physics are in patcherMod, not KubeJS:** elytra flight is client-predicted;
+**Why the physics are in Creative Common, not KubeJS:** elytra flight is client-predicted;
 vanilla is deliberately lenient about a gliding player's reported position (see
 `isFallFlying()`'s carve-out in `ServerGamePacketListenerImpl`'s movement checks). KubeJS
 `server_scripts` only ever run on the logical server, so a `PlayerEvents.tick`-based
@@ -23,7 +23,7 @@ player - so a `@SubscribeEvent` handler registered on `MinecraftForge.EVENT_BUS`
 common code runs deterministically on both, no Mixin needed.
 
 **How to apply:**
-- `patcherMod/src/main/java/.../gear/AirBrakeHandler.java` - the `TickEvent.PlayerTickEvent`
+- `creativeCommon/src/main/java/.../gear/AirBrakeHandler.java` - the `TickEvent.PlayerTickEvent`
   listener (END phase). Looks up the KubeJS-registered item lazily by ResourceLocation
   (same lazy-cache pattern as [magic-resistance-effect](magic-resistance-effect.md)'s `effect()`), checks
   `isUsingItem() + getUseItem().getItem() == brake` and (config-gated) `isFallFlying()`,
@@ -32,7 +32,7 @@ common code runs deterministically on both, no Mixin needed.
   for negative-Y (falling) speed after an optional terminal-speed clamp. Sets
   `hurtMarked = true` afterward purely so other observing clients get the new velocity
   synced (irrelevant to the owning client, which is authoritative over its own motion).
-- `CEConfig.AirBrake` (new section in `CEConfig.java`, [patchermod-coremod](patchermod-coremod.md)) - EVERY
+- `CEConfig.AirBrake` (new section in `CEConfig.java`, [creative-common-coremod](creative-common-coremod.md)) - EVERY
   deceleration number is a config knob: `enabled`, `useDurationTicks` (baked into the item
   at registration - needs a restart, not just a config save, see its own comment),
   `requireFallFlying`, `horizontalDecelerationPerTick`, `minHorizontalSpeed`,
@@ -69,7 +69,7 @@ is `protected`, and `AirBrakeHandler` isn't a subclass, so `stopFallFlying()` re
 one `Method` reflectively once (cached, `setAccessible(true)`) rather than adding a mixin for
 it. Flag bit index (7) confirmed by javap-ing `LivingEntity#isFallFlying()`'s bytecode.
 
-Compiles clean with `cd patcherMod && ./gradlew build --offline`; jar copied over
+Compiles clean with `cd Creative Common && ./gradlew build --offline`; jar copied over
 `mods/creativeengineering-1.0.0.jar`. The `.use()` fix above was confirmed working
 in-game (slowdown works); the stall effect was not, at first - see next entry.
 
@@ -78,13 +78,13 @@ in-game (slowdown works); the stall effect was not, at first - see next entry.
 thrown from `AirBrakeHandler`'s static initializer at game load (caught, logged, silently
 disabled the whole stall feature from then on - deceleration kept working since that's a
 separate code path). Root cause, and a genuinely new lesson beyond what
-[patchermod-coremod](patchermod-coremod.md) already documents about Mixin targets needing SRG names: **reobfJar
+[creative-common-coremod](creative-common-coremod.md) already documents about Mixin targets needing SRG names: **reobfJar
 only rewrites actual bytecode symbolic references** (the `invokevirtual`/`getfield` constant-
 pool entries behind ordinary compiled calls like `isFallFlying()`/`getDeltaMovement()` in
 this same class, which line up fine) **- it cannot touch a plain String argument handed to
 reflection** (`Class#getDeclaredMethod("setSharedFlag", ...)`). This runtime is SRG-
 obfuscated underneath despite the dev-time jar being named `..._mapped_official_...`, so the
-real member is `m_20115_`, found by grepping `patcherMod/build/reobfJar/mappings.tsrg` for
+real member is `m_20115_`, found by grepping `creativeCommon/build/reobfJar/mappings.tsrg` for
 the Mojmap name. Fixed by reflecting on `"m_20115_"` instead, with a comment recording the
 general rule: **any reflection by name against a vanilla MC class in this codebase must use
 the SRG name from mappings.tsrg, never the Mojmap/source name** - ordinary compiled calls

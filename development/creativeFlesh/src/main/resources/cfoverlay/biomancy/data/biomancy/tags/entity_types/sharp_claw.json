@@ -1,0 +1,96 @@
+{
+	"replace": false,
+	"values": [
+		"minecraft:bat",
+		"minecraft:cat",
+		"minecraft:chicken",
+		"minecraft:ender_dragon",
+		"minecraft:fox",
+		"minecraft:ocelot",
+		"minecraft:panda",
+		"minecraft:parrot",
+		"minecraft:phantom",
+		"minecraft:polar_bear",
+		"minecraft:wolf",
+		{
+			"id": "alexsmobs:anteater",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:bald_eagle",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:crocodile",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:crow",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:dropbear",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:emu",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:grizzly_bear",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:komodo_dragon",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:lobster",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:maned_wolf",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:platypus",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:raccoon",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:roadrunner",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:sea_bear",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:seagull",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:shoebill",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:snow_leopard",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:soul_vulture",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:tasmanian_devil",
+			"required": false
+		},
+		{
+			"id": "alexsmobs:tiger",
+			"required": false
+		}
+	]
+}

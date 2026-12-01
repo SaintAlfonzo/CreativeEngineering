@@ -1,14 +1,13 @@
 // requires: creativedelight
 // requires: farmersrespite
 // Farmer's Respite's long and strong apple cider in Create and IE machines. Non-member file: recipe ids are
-// creativedelight:<type>/<suffix> (global.CD.recipes). Moved from the pack's kubejs/server_scripts/cooking/cooking.js
-// 2026-10-25, rows unchanged.
+// creativedelight:<type>/<suffix> (global.CD.recipes).
 ServerEvents.recipes(e => {
 	if (!global.CD) return
 
 	var i = global.item
 	var f = global.fluid
-	var R = global.NCH
+	var R = global.NCH.forPack('creativedelight')
 
 	global.CD.recipes(() => {
 

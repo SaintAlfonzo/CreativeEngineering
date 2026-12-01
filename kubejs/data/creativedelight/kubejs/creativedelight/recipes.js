@@ -1,13 +1,12 @@
 // requires: creativedelight
 // The pack's own food items and food rules: the mortar and pestle, dough blocks, cornmeal grinding and the burger
 // rule (a table over Farmer's, Delightful, More Delight, Alex's Delight and Alex's Mobs burgers). Non-member file:
-// recipe ids are creativedelight:<type>/<suffix> (global.CD.recipes). Moved from the pack's
-// kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged.
+// recipe ids are creativedelight:<type>/<suffix> (global.CD.recipes).
 ServerEvents.recipes(e => {
 	if (!global.CD) return
 
 	var i = global.item
-	var R = global.NCH
+	var R = global.NCH.forPack('creativedelight')
 
 	global.CD.recipes(() => {
 
@@ -16,8 +15,10 @@ ServerEvents.recipes(e => {
 		// TODO cooking/kitchen #10
 		R.shaped(i.mortar_and_pestle, [' L ', 'G G', ' G '], { L: i.lever, G: i.polished_granite }, e, 'mortar_and_pestle')
 
-		// Wooden bucket, a farm tool (moved from Engineering's process.js 2026-11-09): water, sap, milk, honey
+		// Wooden bucket, a farm tool: water, sap, milk, honey
 		R.shaped(Item.of(i.wooden_bucket, 1), ['P P', ' P '], { P: i.planks }, e, 'wooden_bucket')
+		// Wooden cauldron: the vanilla cauldron shape in spruce planks (water, milks, honey; plan_wood_bucket_batch_1121 D3)
+		R.shaped(Item.of(i.wooden_cauldron, 1), ['P P', 'P P', 'PPP'], { P: i.planks_spruce }, e, 'wooden_cauldron')
 
 		//######################### Dough blocks #########################
 		// Dough block for every other dough (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/baking_ingredients.js, TODO baking/baked-goods #27):
@@ -80,7 +81,7 @@ ServerEvents.recipes(e => {
 			var burgerCheese = i.t_cheese_wedge
 			// Patty rule (creativedelight/members #30 R11): Veggies Delight's cooked vegetarian patty fills the patty slot of
 			// the three More Delight burgers it had shapeless versions of (veggiesdelight/recipes.js removes those)
-			var mdPatty = Platform.isLoaded('veggiesdelight') ? [i.beef_patty, i.cooked_vegetarian_patty] : i.beef_patty
+			var mdPatty = global.CD.on('veggiesdelight') ? [i.beef_patty, i.cooked_vegetarian_patty] : i.beef_patty
 			// Vintage Delight's two burgers follow the same rule: Creative Delight members #3 (vintagedelight/recipes.js)
 			;[
 				// [key, pattern, keys, assembly base, deploy steps in order]

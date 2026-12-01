@@ -3,7 +3,7 @@
 When a Farmer's Delight style station finishes a recipe, it throws each ingredient's leftover container (glass
 bottle, bowl, bucket) out of the block as an item. With this feature the leftovers stay in the station: in its
 container slot when the waiting meal is served in them, otherwise in two leftover slots right of the output.
-Java in patcherMod (mixins for the FD cooking pot and the Farmer's Respite kettle, native code in the oven); the
+Java in Creative Common (mixins for the FD cooking pot and the Farmer's Respite kettle, native code in the oven); the
 keg's is native code in the `backportedBrewin` port (3.6). Test prefix `RB-` (the keg's: AL-79 to AL-81, AL-84 in
 [alcohol.md](alcohol.md)).
 
@@ -12,16 +12,31 @@ cooking pot?", and drink > tea "integrate with later bottle/bowl output buffer s
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=40907420df74 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (In Progress 1, Testing 7), 1 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `food/drinks #2` | In Progress | S C P | Tea cleanup |
+| `alcohol/brewinport #6` | Testing | S~ C P | Remainder buffer on the keg |
+| `cooking/kitchen #1` | Testing | S+ C P | Remainder buffer on pot, kettle, oven |
+| `cooking/kitchen #3` | Testing | S+ C P | Remainder buffer WTHIT line "Holding: ..." |
+| `cooking/kitchen #4` | Testing | S+ P | Duplicate bowl when popping into the buffer |
+| `cooking/kitchen #13` | Testing | S+ C P | Short delay before the bowl pops into the buffer |
+| `cooking/kitchen #14` | Testing | S+ C P | Oven overflow buffer loses bottles and buckets |
+| `creativedelight/qol #1` | Testing | S+ C P | QoL-1 Remainder buffer into a CD compartment |
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
 | Feasibility study (1, 2) | DONE 2026-10-18, from the decompiled jars the pack uses |
 | Design (3) | DECIDED 2026-10-18: D1-D5 as recommended (5) |
-| Cooking pot + kettle (mixins), oven (native), config `[cooking]` | BUILT 2026-10-18: patcherMod compiles and builds (reobf checked); 10 GameTests pass (6). DEPLOYED with 1.0.7; one leftover per item used (for the oven's ingredient counts) DEPLOYED with 1.0.8 (2026-10-19); not run in game (RB-01 to RB-11) |
+| Cooking pot + kettle (mixins), oven (native), config `[cooking]` | BUILT 2026-10-18: Creative Common compiles and builds (reobf checked); 10 GameTests pass (6). DEPLOYED with 1.0.7; one leftover per item used (for the oven's ingredient counts) DEPLOYED with 1.0.8 (2026-10-19); not run in game (RB-01 to RB-11) |
 | Keg | BUILT 2026-10-19 in the port's `-03` (now the jar in `pack/manifest.json`), see 3.6; not tested |
-| WTHIT line "Holding: ..." | BUILT 2026-10-21 (patcherMod 1.1.01, `compat/WthitRemainderBuffer`, 3.3), deployed with 1.1.01 (2026-10-22); not seen in game (WL-31) |
-| Oven client sync (leftovers vanished from the GUI) | FIXED 2026-10-21 (patcherMod 1.1.01, 3.4), deployed with 1.1.01; GameTest RB-T11; not seen in game (RB-12) |
+| WTHIT line "Holding: ..." | BUILT 2026-10-21 (Creative Common 1.1.01, `compat/WthitRemainderBuffer`, 3.3), deployed with 1.1.01 (2026-10-22); not seen in game (WL-31) |
+| Oven client sync (leftovers vanished from the GUI) | FIXED 2026-10-21 (Creative Common 1.1.01, 3.4), deployed with 1.1.01; GameTest RB-T11; not seen in game (RB-12) |
 | Bowl count ("duplicate bowl", [TODO](todo/TODO.md) `cooking/kitchen #4`) | no duplication: RB-T13 counts bowls before and after on the pot (4 ways) and oven, all equal (3.1) |
-| Plating delay: a recycled container shows in the container slot before plating (`[cooking] recycleShowTicks`, [TODO](todo/TODO.md) `cooking/kitchen #13`) | BUILT 2026-10-21 (patcherMod 1.1.01, deployed 2026-10-22); GameTests RB-T14, RB-T15; not seen in game (RB-14) |
+| Plating delay: a recycled container shows in the container slot before plating (`[cooking] recycleShowTicks`, [TODO](todo/TODO.md) `cooking/kitchen #13`) | BUILT 2026-10-21 (Creative Common 1.1.01, deployed 2026-10-22); GameTests RB-T14, RB-T15; not seen in game (RB-14) |
 
 Files to open first:
 
@@ -31,11 +46,12 @@ Files to open first:
 - Creative Delight (QoL-1 since 2026-10-25, creative_delight.md 22): `mixin/farmersdelight/` `CookingPotRemainderMixin`,
   `CookingPotMenuRemainderMixin`, `CookingPotScreenRemainderMixin`; `mixin/farmersrespite/` `KettleRemainderMixin`,
   `KettleMenuRemainderMixin`, `KettleScreenRemainderMixin`; switch `creativedelight-common.toml [qol] remainderBuffer`
-  (`qol/RemainderBufferQol`). patcherMod's `[cooking] remainderBuffer` is the oven's only; the other dials are shared
+  (`qol/RemainderBufferQol`). Creative Common's `[cooking] remainderBuffer` is the oven's only; the other dials are shared
 - `oven/OvenBlockEntity`, `OvenMenu`, `client/OvenScreen` (native buffer)
 - `compat/WthitRemainderBuffer` (the WTHIT "Holding" / "Waiting" lines, 3.3)
 - `CEConfig.Cooking`; `config/creativeengineering-common.toml` `[cooking]`
-- `tools/test_remainder_buffer.sh` + `tools/remainder_buffer_test/` (GameTests, 6)
+- `tools/test_remainder_buffer.sh` (headless `LeftoverPlan` / `OverflowPull`, 6); `tools/gametest_remainder_buffer.sh` +
+  `tools/remainder_buffer_test/` (GameTests, stale since the carve, 6)
 
 Config knobs (`creativeengineering-common.toml`, `[cooking]`): `remainderBuffer` (default true; off = thrown as in
 the original mods), `stallWhenFull` (default true; off = craft anyway and throw what doesn't fit), `recycleShowTicks`
@@ -51,9 +67,9 @@ bottle, stews and soups -> bowl, buckets -> bucket).
 |---|---|---|---|---|
 | Cooking pot | FD 1.19.2-1.2.4 | `CookingPotBlockEntity.ejectIngredientRemainder(ItemStack)` (protected), called for ingredient slots 0-5 from `processCooking` | `@Inject` at HEAD, cancellable | none |
 | Kettle | Farmer's Respite 1.19-2.0 | inline `ItemUtils.spawnItemEntity(...)` in `KettleBlockEntity.processBrewing`, ingredient slots 0-1 | `@Redirect` on that call | none |
-| Keg (current jar) | Brewin' and Chewin' 1.19-2.0 | inline `ItemUtils.spawnItemEntity(...)` in `KegBlockEntity.processFermenting`, ingredient slots 0-3 | `@Redirect` on that call | slot 8 already holds the **fluid-item** slot's (4) leftovers, but ingredient leftovers still fly out |
+| Keg (current jar) | Brewin' & Chewin' 1.19-2.0 | inline `ItemUtils.spawnItemEntity(...)` in `KegBlockEntity.processFermenting`, ingredient slots 0-3 | `@Redirect` on that call | slot 8 already holds the **fluid-item** slot's (4) leftovers, but ingredient leftovers still fly out |
 | Keg (port) | `development/backportedBrewin` (4.5.0 port, in progress) | `KegBlockEntity.ejectIngredientRemainder(ItemStack)`, line ~757 | edit our own source | none |
-| Oven | patcherMod `oven/` | `OvenBlockEntity.ejectIngredientRemainder(ItemStack)` (private) | edit our own source | none |
+| Oven | Creative Common `oven/` | `OvenBlockEntity.ejectIngredientRemainder(ItemStack)` (private) | edit our own source | none |
 
 Not in scope, checked: the FD skillet and stove grill (they pop the **finished food**, not leftovers), the
 Nether's / Ender's Delight stoves (subclasses of the grill), Create Central Kitchen's blaze stove, Cooking for
@@ -70,7 +86,7 @@ Create Central Kitchen 1.3.11.c (`create_central_kitchen.mixins.json`) is the on
 - `KegBlockEntityMixin`: `@ModifyExpressionValue` in `updateTemperature`. Unrelated.
 
 No conflict. MixinExtras 0.2.0 is in the pack (CCK jar-in-jar), but plain `@Inject` / `@Redirect` is enough here
-and patcherMod doesn't use MixinExtras yet.
+and Creative Common doesn't use MixinExtras yet.
 
 ### 1.2 How often it happens (recipe scan of the jars)
 
@@ -149,7 +165,7 @@ unplated meal).
 current ingredients' leftovers are simulated through steps 1 and 2 (`RemainderBuffer.fits`). If they don't all
 fit, it returns false. The station then holds its progress at 0, as it already does when the meal slot is full,
 and resumes as soon as a slot is emptied. A hopper or funnel on an output face keeps it running indefinitely.
-`stallWhenFull = false` skips the check: the station crafts and throws what doesn't fit (the old behaviour, only
+`stallWhenFull = false` skips the check: the station crafts and throws what doesn't fit (the old behavior, only
 once the buffer is full).
 
 ### 3.3 Getting the items out
@@ -190,7 +206,7 @@ items, so bottles and buckets seemed to vanish ([TODO](todo/TODO.md) `cooking/ki
 carries `Remainders`, `load` only reads it when present, and a buffer change sends a block update like any oven slot
 change (RB-T11).
 
-### 3.5 Mixins (patcherMod `creativeengineering.mixins.json`)
+### 3.5 Mixins (Creative Common `creativeengineering.mixins.json`)
 
 | Mixin | Target | Injections |
 |---|---|---|
@@ -199,7 +215,7 @@ change (RB-T11).
 | `CookingPotMenuRemainderMixin`, `KettleMenuRemainderMixin` | `CookingPotMenu`, `KettleMenu` | main constructor TAIL (`addSlot` x2), `quickMoveStack` HEAD for the new slots |
 | `CookingPotScreenRemainderMixin`, `KettleScreenRemainderMixin` (client list) | `CookingPotScreen`, `KettleScreen` | `renderBg` TAIL (frames) |
 
-All `remap = false` with SRG names, as the rest of patcherMod. `quickMoveStack` and `renderBg` are listed under both
+All `remap = false` with SRG names, as the rest of Creative Common. `quickMoveStack` and `renderBg` are listed under both
 names (`m_7648_`/`quickMoveStack`, `m_7286_`/`renderBg`, `require = 1`) so the same mixins also apply in a dev run.
 The menu and screen mixins extend the vanilla menu/screen class to call `addSlot`, `moveItemStackTo`, `slots`,
 `leftPos`/`topPos`; the reobfuscated jar was checked to carry the SRG names (`m_38897_`, `m_38903_`, `f_38839_`,
@@ -208,7 +224,7 @@ The menu and screen mixins extend the vanilla menu/screen class to call `addSlot
 ### 3.6 Keg (BUILT 2026-10-19 in the port, slot rules scratch server PASSED 2026-10-22, not tested in game)
 
 Native code in `development/backportedBrewin` (D5), its own copy of the routing rather than a dependency on
-patcherMod; full description in [alcohol.md](alcohol.md) 10.16. Differences from the pot:
+Creative Common; full description in [alcohol.md](alcohol.md) 10.16. Differences from the pot:
 
 - **Slots:** one new take-only slot (8) right of the output, plus the keg's existing empty-container slot (7, under
   the fluid slot), which already holds the same kind of item. There is no room for a second new slot: the right
@@ -216,7 +232,7 @@ patcherMod; full description in [alcohol.md](alcohol.md) 10.16. Differences from
 - **No recycle step:** the keg's container slot is for pouring drinks out of a tank, not for plating one waiting
   meal, so leftovers never go there.
 - **Settings:** the port's own `brewinandchewin-common.toml [keg] remainderBuffer` / `stallWhenFull` (defaults
-  true), not patcherMod's `[cooking]`, so the port doesn't depend on patcherMod.
+  true), not Creative Common's `[cooking]`, so the port doesn't depend on Creative Common.
 - **Automation and breaking:** the sides and bottom extract slot 8 with the output and slot 7; it is part of the
   keg inventory, so it drops on break and saves with it.
 
@@ -304,7 +320,7 @@ or pulled over for the waiting meals (and same-kind leftovers once it holds that
 
 ## 4. Risks
 
-- **Menu sync**: the extra slots exist only where patcherMod is loaded. It is `both` in
+- **Menu sync**: the extra slots exist only where Creative Common is loaded. It is `both` in
   [mod_sides.md](../mod_sides.md) and required on both sides, so this is fine.
 - **Removing the mod** drops nothing: items in the buffer are lost with the NBT key. Same as any modded
   inventory.
@@ -334,7 +350,7 @@ or pulled over for the waiting meals (and same-kind leftovers once it holds that
 - `./gradlew :creativeCommon:build`: compiles (the whole mod, against the pack's 414 jars in `libs/`) and reobfuscates;
   the reobf jar's mixin classes carry SRG names for the inherited menu/screen members (3.5).
 - GameTests: `tools/test_remainder_buffer.sh` (harness in `tools/remainder_buffer_test/`: builds the `cooking/`
-  classes, the pot/kettle BE + menu mixins and `oven/` straight from patcherMod's source, with FD 1.2.4 and Respite
+  classes, the pot/kettle BE + menu mixins and `oven/` straight from Creative Common's source, with FD 1.2.4 and Respite
   2.0 deobfuscated at runtime, a stand-in main class/config and a small test datapack). **All 10 pass.** The first
   run failed RB-T9: both bottles went to the kettle's container slot, leaving a spare there after plating. That
   led to the "only as many as needed" rule in 3.1.
@@ -373,7 +389,7 @@ SRG-named jar in game, Create Central Kitchen alongside.
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): rerun pending (batch fault) SQ-RB-21, -21b, -22.
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-RB-21; FAIL SQ-RB-21b: the copper pot stalls when a recipe leaves two kinds of leftover and slot 5 already holds the container (`CopperPotBlockEntity.leftoversFit` 334-364; the bowl-only rerun passes); SQ-RB-22 OPEN: no fermenting recipe returns a container, so N/A; owner to confirm none is meant to exist.
 
-In patcherMod 1.0.7 and later (pack 1.0.7, DEPLOYED 2026-10-18).
+In Creative Common 1.0.7 and later (pack 1.0.7, DEPLOYED 2026-10-18).
 
 - [ ] **RB-01 Pot recycle:** hot cocoa with a milk bottle. Nothing on the ground; the cocoa comes out plated.
 - [ ] **RB-02 Pot bucket:** a milk-bucket recipe. The bucket is in a leftover slot (right of the output).
@@ -391,16 +407,16 @@ In patcherMod 1.0.7 and later (pack 1.0.7, DEPLOYED 2026-10-18).
 - [ ] **RB-09 CCK:** Create Central Kitchen's blaze stove under the pot and kettle still signals.
 - [ ] **RB-10 Oven:** a baking recipe with a milk bottle (muffin): bottle in a leftover slot.
 - [ ] **RB-11 Server:** the same on a dedicated server with a client (slots sync, shift-click works).
-- [ ] **RB-12 Oven leftovers stay visible** (patcherMod 1.1.01): bake blueberry muffins (milk bottle) with the GUI
+- [ ] **RB-12 Oven leftovers stay visible:** (Creative Common 1.1.01) bake blueberry muffins (milk bottle) with the GUI
   open, take the muffins out: the bottle stays in the leftover slot. Close and reopen: still there. Take it with a
   click.
-- [ ] **RB-13 Bowl count** (patcherMod 1.1.01): 10 bowls in the pot's plating slot, cook 5 of a tomato-sauce bowl
+- [ ] **RB-13 Bowl count:** (Creative Common 1.1.01) 10 bowls in the pot's plating slot, cook 5 of a tomato-sauce bowl
   meal: bowls in the slot + leftover slots + meals add up to 15. Once with Create Central Kitchen's blaze stove under
   the pot.
-- [ ] **RB-14 Recycle shows** (patcherMod 1.1.01): watch an FD pot cook a tomato-sauce bowl meal with the plating
+- [ ] **RB-14 Recycle shows:** (Creative Common 1.1.01) watch an FD pot cook a tomato-sauce bowl meal with the plating
   slot empty: the bowl appears in the plating slot for half a second, then the meal is plated. The same with hot
   cocoa and a milk bottle in the pot, and strong green tea in the kettle.
-- [ ] **RB-15 Copper pot recycle** (rule of 3.8, CD jar of 2026-11-03 19:13+): a Miner's copper pot over heat, plating
+- [ ] **RB-15 Copper pot recycle:** (rule of 3.8, CD jar of 2026-11-03 19:13+) a Miner's copper pot over heat, plating
   slot empty, a bowl-served recipe with a bowl-food ingredient (tomato sauce): the bowl lands in the container slot and
   the meal comes out plated after about 1 s (bowl in the leftover slot for 0.5 s, then in the container slot for
   0.5 s); nothing on the ground; with 1 bowl already in the container slot the recycled bowl stacks there at once, and
@@ -409,23 +425,23 @@ In patcherMod 1.0.7 and later (pack 1.0.7, DEPLOYED 2026-10-18).
   one in JEI) with one container in the container slot and ingredients for 3 batches: all 3 batches run, the container
   slot ends with 1, nothing thrown.
 
-- [ ] **RB-17 Containers only in the container slot** (3.8): on each of the five stations, try a valid container (a bowl
+- [ ] **RB-17 Containers only in the container slot:** (3.8) on each of the five stations, try a valid container (a bowl
   on the pot, a glass bottle on the kettle, paper on the oven for muffins, a mason jar on the Pickling Jar) in each
   ingredient slot by hand: refused; shift-click a stack of it: it all goes to the container slot and, with that slot
   full, stays in the inventory. A non-container (a carrot) cannot be placed in the container slot. Check latest.log
   for the `[stations] ... also used as an ingredient` lines and that every item listed there still goes in an
   ingredient slot.
-- [ ] **RB-18 Automation faces** (3.8): on the pot, copper pot, kettle and Pickling Jar, a hopper feeding a mix of
+- [ ] **RB-18 Automation faces:** (3.8) on the pot, copper pot, kettle and Pickling Jar, a hopper feeding a mix of
   ingredients and containers into the top and into a side: containers end in the container slot, ingredients in the
   ingredient slots, from both faces. A hopper under each pulls the outputs, then the leftovers, never the container
   slot. On the Pickling Jar a hopper on a side face also pulls the pickles.
-- [ ] **RB-20 Overflow pull** (3.8): FD pot, plating slot empty, a bowl in a leftover slot, a bowl-served meal cooks:
+- [ ] **RB-20 Overflow pull:** (3.8) FD pot, plating slot empty, a bowl in a leftover slot, a bowl-served meal cooks:
   the bowl stays in the leftover slot for 0.5 s, moves to the container slot, stays 0.5 s, then the meal is plated;
   with 3 meals waiting and 5 bowls in a leftover slot, 3 move and 2 stay. A glass bottle in the leftover slot never
   moves for a bowl meal. Same on the kettle (bottle drink), oven (muffins and paper) and copper pot. Pickling Jar: a
   container-recipe's ingredients, container slot empty, the container in slot 9: it moves to slot 6 after 0.5 s and
   the batch starts.
-- [ ] **RB-19 Pickling Jar progress per recipe** (3.8): start pickles (2 min), wait until the arrow is past half, swap
+- [ ] **RB-19 Pickling Jar progress per recipe:** (3.8) start pickles (2 min), wait until the arrow is past half, swap
   the inputs for kimchi: the arrow restarts and the kimchi takes the full 2 min.
 
 ## 8. History
@@ -433,9 +449,9 @@ In patcherMod 1.0.7 and later (pack 1.0.7, DEPLOYED 2026-10-18).
 - 2026-10-18: feasibility study (1-5 as a proposal).
 - 2026-10-18: built as decided (D1-D5 as recommended). `cooking/` package, six mixins (pot and kettle: block entity,
   menu, screen), native oven buffer, `[cooking]` config, GameTest harness; container-slot recycle capped at what
-  the waiting meals need after the first test run. patcherMod compiles and builds; 10 GameTests pass.
+  the waiting meals need after the first test run. Creative Common compiles and builds; 10 GameTests pass.
 - 2026-10-19: keg built in the Brewin' port `-03` (3.6); compiles, no GameTest (in-game tests in alcohol.md).
-- 2026-10-21 (patcherMod 1.1.01, not deployed): oven client sync fixed (3.4, `cooking/kitchen #14`); "duplicate bowl"
+- 2026-10-21 (Creative Common 1.1.01, not deployed): oven client sync fixed (3.4, `cooking/kitchen #14`); "duplicate bowl"
   checked and found to be the designed recycle (3.1, `cooking/kitchen #4`); WTHIT "Holding" / "Waiting" line built
   (3.3, `cooking/kitchen #3`). GameTests 17, harness stand-in config resynced.
 - 2026-10-21 (later): plating delay `[cooking] recycleShowTicks` (3.1, `cooking/kitchen #13`); GameTests 19.
@@ -444,194 +460,10 @@ In patcherMod 1.0.7 and later (pack 1.0.7, DEPLOYED 2026-10-18).
 - 2026-11-03: one rule on all five stations (3.8): shared `LeftoverPlan` (container slot up to a stack, then
   overflow, then wait; fixes SQ-RB-21b), containers only in the container slot (hand, shift-click, automation), one
   automation face layout, Pickling Jar progress per recipe. Headless check of `LeftoverPlan` 10 of 10 (the SQ-RB-21b
-  case included). The GameTest harness (`tools/remainder_buffer_test`) still compiles patcherMod's pre-carve copies
+  case included). The GameTest harness (`tools/remainder_buffer_test`) still compiles Creative Common's pre-carve copies
   of `cooking/` and `oven/`, not Creative Delight's: not run.
-
-> **Superseded copy below (noted 2026-10-21):** everything from here on is the 2026-10-18 feasibility draft, left in
-> the file by mistake. Sections 0-8 above are current; delete the copy once checked.
-
-# Remainder buffer: keep bottles, bowls and buckets in FD-style cooking stations
-
-When a Farmer's Delight style station finishes a recipe, it throws each ingredient's leftover container (glass
-bottle, bowl, bucket) out of the block as an item. This writeup looks at whether those leftovers can go into a
-buffer slot on the station instead. Java in patcherMod (and in our own `oven/` and `backportedBrewin` source).
-Test prefix `RB-`.
-
-From cooking.md (the cooking plans, folded into [todo/TODO.md](todo/TODO.md) and removed 2026-10-19): kitchen > stove "bottle/bucket output slot for ingredient inputs in upgraded
-cooking pot?", and drink > tea "integrate with later bottle/bowl output buffer system?".
-- 2026-10-19: one leftover per item used DEPLOYED with pack 1.0.8 (10:20). RB-01 to RB-11 pending.
-
-## 0. At a glance
-
-| Part | Status |
-|---|---|
-| Feasibility study (this file) | DONE 2026-10-18, from the decompiled jars the pack uses (1) |
-| Design | PROPOSED (3), open decisions in 5 |
-| Code | not started |
-
-**Verdict: feasible, medium size, low risk.** Every station in scope sends its leftovers through one call site,
-so each can be redirected with a single injection. No other mod in the pack hooks those call sites. Most of the
-work is the GUI slot (a menu mixin and a screen mixin per station), not the buffer.
-
-## 1. Which stations throw leftovers, and how (1.19.2 jars in the pack)
-
-Read from the decompiled jars listed in `pack/manifest.json` (Vineflower). "Leftover" means the ingredient's
-crafting remainder, plus FD's `INGREDIENT_REMAINDER_OVERRIDES` (potions and water/milk/honey bottles -> glass
-bottle, stews and soups -> bowl, buckets -> bucket).
-
-| Station | Jar | Where the leftover is thrown | Hook | Existing slot for it |
-|---|---|---|---|---|
-| Cooking pot | FD 1.19.2-1.2.4 | `CookingPotBlockEntity.ejectIngredientRemainder(ItemStack)` (protected), called for ingredient slots 0-5 from `processCooking` | `@Inject` at HEAD, cancellable | none |
-| Kettle | Farmer's Respite 1.19-2.0 | inline `ItemUtils.spawnItemEntity(...)` in `KettleBlockEntity.processBrewing`, ingredient slots 0-1 | `@Redirect` on that call | none |
-| Keg (current jar) | Brewin' and Chewin' 1.19-2.0 | inline `ItemUtils.spawnItemEntity(...)` in `KegBlockEntity.processFermenting`, ingredient slots 0-3 | `@Redirect` on that call | slot 8 already holds the **fluid-item** slot's (4) leftovers, but ingredient leftovers still fly out |
-| Keg (port) | `development/backportedBrewin` (4.5.0 port, in progress) | `KegBlockEntity.ejectIngredientRemainder(ItemStack)`, line ~757 | edit our own source | none |
-| Oven | patcherMod `oven/` | `OvenBlockEntity.ejectIngredientRemainder(ItemStack)` (private) | edit our own source | none |
-
-Not in scope, checked: the FD skillet and stove grill (they pop the **finished food**, not leftovers), the
-Nether's / Ender's Delight stoves (subclasses of the grill), Create Central Kitchen's blaze stove, Cooking for
-Blockheads and Applied Cooking (crafting-grid style, no station inventory). Vinery's fermentation barrel takes a
-wine bottle as input and gives nothing back.
-
-### 1.1 Other mods' mixins on these classes
-
-Create Central Kitchen 1.3.11.c (`create_central_kitchen.mixins.json`) is the only jar in the list that hooks them:
-
-- `CookingPotBlockEntityMixin` and `KettleBlockEntityMixin`: `@Inject` at the `setRecipeUsed` call in
-  `processCooking` / `processBrewing`, to signal the blaze stove. They run before the leftover loop and don't
-  touch it.
-- `KegBlockEntityMixin`: `@ModifyExpressionValue` in `updateTemperature`. Unrelated.
-
-No conflict. MixinExtras 0.2.0 is in the pack (CCK jar-in-jar), but plain `@Inject` / `@Redirect` is enough here
-and patcherMod doesn't use MixinExtras yet.
-
-### 1.2 How often it happens (recipe scan of the jars)
-
-| Recipe type | Recipes | With a leftover-bearing ingredient | Typical leftovers |
-|---|---|---|---|
-| `farmersdelight:cooking` | 156 | 48 | `#forge:milk` (milk bucket -> bucket, milk bottle -> bottle), tomato sauce -> bowl, honey bottle, Fruits Delight `#forge:milk/milk_bottle` |
-| `farmersrespite:brewing` | 30 | 25 | every "strong" / "long" upgrade: a bottled drink + honey bottle or milk. By the code that's **two** bottles per brew (both FD and Respite drinks have a glass bottle remainder). cooking.md says only one is thrown for melon juice + honey: check in game (RB-03) |
-| `brewinandchewin:fermenting` | 23 | 4 | honey bottle (pale jane), ink sacs give none |
-
-Pack recipes from `kubejs/server_scripts/cooking/cooking.js` and the oven's baking recipes add more (milk bottles
-in muffins and tarts).
-
-### 1.3 Bug found on the way: Brewin' 2.0 keg duplicates bottles
-
-`KegBlockEntity.processFermenting` (1.19-2.0): when slot 8 already holds the fluid item's leftover, it grows it by
-`resultStack.getCount()`, not by 1. `pickled_pickles` (honey bottle fluid item, result count 2) gives back 2 glass
-bottles per honey bottle after the first brew. Only that recipe is affected (the other count-2/3 keg recipes have
-no fluid item). It goes away when the 4.5.0 port replaces the keg; until then a one-line `@ModifyArg` would fix it.
-
-## 2. What the stations look like today
-
-- **Pot** (`CookingPotMenu`): ingredients 3x2 at (30,17), meal display (124,26), container (92,55), output
-  (124,55). Free space right of the output, where the keg puts its own container output slot. Automation
-  (`CookingPotItemHandler`): top inserts/extracts ingredients 0-5; the other faces insert into the container slot
-  7 and extract from the output 8.
-- **Kettle** (`KettleMenu`): ingredients at the left, meal display (118,26), container, output (118,55). Same face
-  rules as the pot.
-- **Keg 2.0** (`KegMenu`): output (117,55), fluid-item leftovers (143,55). Its item handler lets the non-top faces
-  extract both 7 and 8. This is the model for the design below.
-- **Oven**: copies the pot layout and draws FD's `cooking_pot.png`.
-
-Leftovers are thrown left of the pot's facing (the oven: out of the front), at y + 0.7 with an upward kick, so
-they often land on the counter or roll off it.
-
-## 3. Proposed design
-
-### 3.1 The buffer
-
-A small shared class in patcherMod (`cooking/RemainderBuffer`): an `ItemStackHandler` with **2 slots** at
-normal stack limits (buckets 16), saved under its own NBT key
-(`CERemainders`). Two slots cover the mixed cases (a milk bucket and a honey bottle in one pot recipe).
-
-Each station's leftover call goes through one routine:
-
-1. **Recycle.** If the leftover is the item the current meal is served in and the container slot is empty or
-   holds that item, put it in the container slot. "Served in" is the station's own `isContainerValid` test: the
-   recipe's `container` (`mealContainerStack` / `drinkContainerStack`, set just before the loop), or else the
-   result's crafting remainder (hot cocoa has no `container` field; it is served in its remainder, a bottle). The next tick plates the meal with it. Example: kettle strong
-   green tea takes green tea + honey bottle, and is served in a glass bottle. Both leftover bottles come back:
-   one plates the drink, one goes to the buffer. This answers the tea item in cooking.md without touching the
-   recipes.
-2. **Buffer.** Otherwise put it in the buffer.
-3. **Full.** See 3.2.
-
-### 3.2 When the buffer is full
-
-Recommended: **the station stalls** like it does when its meal slot is full. Inject at RETURN of `canCook` /
-`canBrew` / `canFerment`: if the result is true, work out this craft's leftovers (the same rule as the loop: the
-stack's crafting remainder, else the override map) and simulate steps 1 and 2. If they don't all fit, return
-false. The station then holds its progress at 0, as FD already does when the output is full. A hopper or funnel
-pulling from the side keeps it running indefinitely.
-
-Alternative: throw the extra item as it does now (no stall). Cheaper (no `canCook` hook) but it brings the
-problem back once the buffer fills.
-
-### 3.3 Getting the items out
-
-- **GUI**: two take-only slots right of the output, column x = 150 (pot) / 144 (kettle) / oven same as the pot,
-  rows y = 37 and 55. The slot frame comes from blitting the container slot's own 18x18 from the station's
-  texture (no new texture). Shift-click moves them to the player inventory. Menu mixin: `addSlot` at the end of
-  the constructor (indexes after the player inventory, so FD's index maths stay valid) plus a `quickMoveStack`
-  HEAD inject for those indexes. Screen mixin: one blit per slot in `renderBg`.
-- **Automation**: the non-top faces can extract the buffer, after the output slot, as on the 2.0 keg. Pot and
-  kettle: wrap the side/bottom capability in `getCapability` (cached `LazyOptional`, invalidated in
-  `invalidateCaps`). A hopper under a pot then pulls meals and bottles alike, so filter it if needed.
-- **Breaking**: inject at RETURN of `getDroppableInventory` so the buffer drops with the rest. The pot's item form
-  only keeps the meal, as now.
-- **Optional**: a WTHIT/Jade line "Holding: 3 Glass Bottle" (patcherMod already has `waila_plugins.json`).
-
-### 3.4 Size of the job
-
-| Station | Pieces | Notes |
-|---|---|---|
-| Shared | `RemainderBuffer`, a `RemainderBufferHolder` duck interface, the routing + simulate helper, CEConfig switch | ~150 lines |
-| Pot | BE mixin (field, load/save, eject HEAD, canCook RETURN, drops, capability), menu mixin, screen mixin | 3 mixins |
-| Kettle | same, with `@Redirect` instead of the HEAD inject | 3 mixins |
-| Keg | do it in `backportedBrewin` source, not as a mixin on the 2.0 jar that the port replaces | native; port not compiling yet |
-| Oven | native: inventory slots 10-11, menu, screen, item handler | own code |
-
-About 7 mixins and 400-600 lines in total. The oven's GameTest setup (8 server tests) can be reused: craft with a
-milk bottle, check the bottle is in the buffer, fill the buffer, check the station stalls, pull with a hopper.
-
-## 4. Risks
-
-- **Menu sync**: the extra slots exist only where patcherMod is loaded. It is `both` in
-  [mod_sides.md](../mod_sides.md) and required on both sides, so this is fine.
-- **Removing the mod** drops nothing: items in the buffer are lost with the NBT key. Same as any modded
-  inventory.
-- **Stall surprises**: a player who never empties the slot gets a pot that stops after 32-128 crafts. The stalled
-  station should say why (a tooltip on the slot, or a WTHIT line).
-- **FD/Respite updates**: the pack pins its versions. The HEAD inject on `ejectIngredientRemainder` is stable; the
-  two `@Redirect`s depend on the inline code staying the same.
-- **Other mixins**: only the jars listed in 1 were checked. Run a quick `javap` scan of `mods/` for other targets
-  on `CookingPotBlockEntity` / `KettleBlockEntity` / `CookingPotMenu` before building.
-
-## 5. Decisions needed
-
-| # | Question | Recommendation |
-|---|---|---|
-| D1 | Buffer full: stall, or throw the extra? | stall (3.2), with a CEConfig switch |
-| D2 | Recycle leftovers into the container slot when they match? | yes (3.1 step 1) |
-| D3 | Slots per station | 2 |
-| D4 | Bottom/side automation can pull the buffer? | yes, after the output slot |
-| D5 | Keg: wait for the port, or mixin the 2.0 keg now (and fix 1.3)? | wait for the port; fix 1.3 only if the port slips past 1.0.7 |
-
-## 6. Tests (drafted, not run)
-
-| Id | Check |
-|---|---|
-| RB-01 | Pot: hot cocoa with a milk bottle. No item on the ground; the bottle plates the cocoa (recycle) |
-| RB-02 | Pot: a milk-bucket recipe. The bucket is in a buffer slot |
-| RB-03 | Kettle: strong green tea, then strong melon juice. One bottle plates the drink, one is in the buffer. Also count what stock throws for melon juice + honey (code says 2, cooking.md says 1) |
-| RB-04 | Fill both slots with different items, then a third kind: the station stalls; empty a slot and it resumes |
-| RB-05 | Hopper under the pot pulls meals and then the buffer |
-| RB-06 | Break the pot: buffer contents drop |
-| RB-07 | Shift-click a buffer slot: moves to the player inventory; nothing can be placed into it |
-| RB-08 | Save, quit, reload: buffer contents kept |
-| RB-09 | CCK blaze stove under the pot and kettle still signals |
-| RB-10 | Oven: muffin with milk bottle, bottle buffered |
-- 2026-10-19: shipped in pack 1.0.7 (DEPLOYED 2026-10-18 19:43). For 1.0.8, `RemainderBuffer.leftovers` takes a per-slot
-  count, so an oven slot that gives up n items (`[cooking] ovenIngredientCounts`) leaves n containers. The keg is
-  still not covered: the Brewin' port `-02` ships in 1.0.8 without a remainder buffer.
+- 2026-11-16: `tools/test_remainder_buffer.sh` is now a headless check of `LeftoverPlan` and `OverflowPull` against
+  Creative Delight's build/classes (15 checks, `tools/remainder_buffer_test/headless/`, about 3 s), so the install gate
+  can run it. The GameTest runner moved to `tools/gametest_remainder_buffer.sh`; it boots a server and still needs
+  retargeting from Creative Common's copies to Creative Delight before it is trusted.
+- 2026-11-17: the 2026-10-18 feasibility draft that was pasted below this History moved to [plan_remainder_buffer_old.md](plan_remainder_buffer_old.md) (design_rules.md V-52).

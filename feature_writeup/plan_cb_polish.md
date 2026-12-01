@@ -1,5 +1,15 @@
 # Creative Brewing publish polish plan (2026-11-06, from scratch run r1106cbo)
 
+<!-- generated:status_index begin open_work sha1=47677daf688b -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Testing 3), 10 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `creativebrewing/publish #18` | Testing | S+ P | All effects into Creative Common: frameworks, rules, categories, Magic Resistance, potion registrations, `[effects]` config |
+| `creativedelight/framework #14` | Testing | S | Culture and dough blocks show the missing texture outside the pack |
+| `creativeengineering/carve #1` | Testing | M | Non-engineering content out of Creative Engineering |
+<!-- generated:status_index end open_work -->
+
 Follows [plan_cb_publish.md](plan_cb_publish.md) (sections 14 and 15) and the run [scratch_run_2026-11-06.md](testing/scratch_run_2026-11-06.md) 4.
 Owner request 2026-11-06: write these notes as a new plan; echo tools and the effects go in Equipment, not Engineering;
 fix the absent-mods print; fix the 77 "Empty array?" failures; merge food fluids into Creative Delight; all effects into
@@ -21,7 +31,7 @@ echo tools) is in Equipment's `kubejs_startup/creativeequipment/gear_effects.js`
 `CopperPoisoningHandler` (`effect/`, registered only with Everything Copper), `CopperPoisoningEffectMixin`,
 `EchoArmorEffectProcedureMixin`, `EchoArmorTooltipMixin` are Equipment's (gated in `EquipmentMixinPlugin`;
 `create_deep_dark` optional in its `mods.toml`). `[copper_poisoning]` moved to `creativeequipment-common.toml` (carried
-over from CB's file, then patcherMod's). The gear JEED block (frameworks plus echo armor) is Equipment's
+over from CB's file, then Creative Common's). The gear JEED block (frameworks plus echo armor) is Equipment's
 `equipment/gear_jeed.js`. `lava_vision.js` stays in CB (a potion-machine brew). CB's `mods.toml` lost its now unused
 optional dependencies `create_deep_dark`, `everythingcopper`, `farmersrespite`, `dragonloot`.
 
@@ -96,7 +106,7 @@ Tests: SQ-CBO-12, -13, -15 rerun on the chain, plus a Common + Compat + Equipmen
 (guard `forge:ingots/zinc`, output `forge:plates/zinc` etc.) have empty output tags in the cooking set, and every
 output-filtered remove tests every recipe. NCH `_pruneEmptyIeOutputs` removes such IE recipes by id once per recipe
 event before the first filter (one `[NCH] removed N ...` line). (3) Loot tables: new Common `LootTablesOptionalModsMixin`
-honours a top-level `forge:conditions` and drops item entries of absent mods (one `[absent mods] loot tables:` line);
+honors a top-level `forge:conditions` and drops item entries of absent mods (one `[absent mods] loot tables:` line);
 no JSON edits needed. Horror lasagna: `createSequencedAssembly` skips (counted) an assembly whose step has an empty
 fluid and drops its steps. Compost: values for items of absent mods, or of an absent compat folder
 (`immersive_weathering:<mod>/...`), are counted, not warned.
@@ -232,7 +242,7 @@ Scratch run r1114 (2026-11-14, [scratch_run_2026-11-14.md](testing/scratch_run_2
 Built 18:51-18:54, not installed (TODO `creativeengineering/carve #1`, tests SQ-ENGM). Owner targets: XP to Magic;
 BlockRunner walk speeds, Ore Excavation, TNT shrapnel to Compat; wooden bucket, arrow fletching to Equipment; Vinery tags
 to Brewing; animal-fat torch, seed milling, mulch to Delight; prepared flesh and hemp-for-wool stay in Engineering;
-paintings to Compat (NOT done: vanilla Mojang art, kept pack-only by the licence audit, owner to confirm); sky islands,
+paintings to Compat (NOT done: vanilla Mojang art, kept pack-only by the license audit, owner to confirm); sky islands,
 waystone ruins, driftwood, deadwood, Scarlet mountains, Moobloom, azalea, wild mushrooms, cave carrots, ghost peppers to
 Worldgen (optional-mod files in `packs/<modid>/`, `compat/ModDataPacks`); seasoned and culture models to Delight; all
 Engineering assets into its jar (229 files). Generators repointed: `gen_nether_worldgen.py` writes into the Worldgen

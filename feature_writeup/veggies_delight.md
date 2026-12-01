@@ -20,6 +20,27 @@ This file has four parts:
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=ab8e292ee1a5 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 14 open TODO rows (Planned 3, Pinned 1, In Progress 2, Testing 8), 1 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `dishes/meals #35` | Planned | S C P | Steak and broccoli sides |
+| `mobs/tweaks #13` | Planned | S P | Mob food overhaul |
+| `textures/food #2` | Planned | C P | Retexture cauliflower soup |
+| `ports/culturalport #1` | Pinned | S C P | Cultural Delights as a possible addition |
+| `baking/baked-goods #17` | In Progress | S C P | Dough unification |
+| `dishes/meals #33` | In Progress | S+ C P | Potato noodles become creamy gnocchi |
+| `creativedelight/members #30` | Testing | S+ C P | Fold the remaining Veggies Delight overlaps into their food families |
+| `dishes/ingredients #20` | Testing | S~ C P | Sweet potato slices |
+| `dishes/ingredients #21` | Testing | S+ C P | Potato and sweet potato compatibility |
+| `merges/dishes #1` | Testing | S+ C P | Fish and chips |
+| `merges/dishes #2` | Testing | S+ C P | Mashed potatoes: split, not merged |
+| `ports/veggiesport #1` | Testing | S~ C P | Veggies Delight backport and integration |
+| `ports/veggiesport #3` | Testing | C P | Upstream 1.9.3 carry-over |
+| `ports/veggiesport #4` | Testing | S+ C P | Mature dandelion: grows from a Dandelion on rich soils, shears or a knife revert it |
+<!-- generated:status_index end open_work -->
+
 | Part | Where | Status |
 |---|---|---|
 | Mod inventory (7 crops, 8 wild plants, 72 items, 29 blocks, 215 recipe files, worldgen, loot, village houses, trades, mob food, config) | §2 | reference 2026-10-22, from `VeggiesDelight-1.20.1-1.9.2.jar` |
@@ -27,13 +48,13 @@ This file has four parts:
 | Port jar `backportedVeggies-1.9.2-ce-19.2-05.jar` | §4.1 | `-01` BUILT 2026-10-22, live since 1.1.01; `-03` (carrot cake cut face) live since 1.1.03 (still in `server_mods/`). `-04` BUILT 2026-11-01 (the mature dandelion revert, §2.2). **Deep scan 2026-11-02:** `-05` is a nested Creative Delight member (`development/creativeDelight/members/veggies`), in the installed `mods/creativedelight-1.0.0.jar` (2026-11-02 14:01); not deployed |
 | Implementation description (port, wild plants, mature dandelion, seasons, food, cooking rules, baking, drinks, jars, mob food, loot, houses, trades, compost, UI) | §4 | BUILT 2026-10-22 except the dump-driven steps (§4.0) |
 | Marked merges and pins (Fish and Chips, Mashed Potatoes, Stuffed Bell Peppers; Cultural Delight; Vintage and Cultural recipes; doughs; mob food; seasons; tea audit) | §5 | marked 2026-10-22; M1 to M3 BUILT 2026-11-01 (§5.1); §3.3 folds R4 to R8, R10, R11 BUILT 2026-11-01, R2 closed (three flowers, no fold), R3 open (§3.3) |
-| Mature dandelion maturing on rich / fertile soil and shear / knife revert (TODO `ports/veggiesport #4`) | §2.2 | BUILT 2026-10-30: patcherMod part in 1.1.04 (installed 2026-10-31 00:44, not yet booted); port part in `-05`, nested in the installed CD jar (deep scan 2026-11-02); SQ-DM-01 to -03 PASS r1031 |
-| Tests | §8 | VD-01 to VD-54 drafted (not all numbers used). Deep scan 2026-11-02: SQ-VP-00 to -12 PASS (10-23 / 10-25); r1102b s1 (judged) SQ-VP-03, -05, -05b, -09, -10, -11, -16 PASS, SQ-VP-06 FAIL (pepper jam and relish soft fluids in `kubejs/data/vintagedelight/`), -04, -07 batch faults, -15 LOOK; SQ-DM-01 to -03 PASS r1031; SQ-VDF r1102b s3 mostly PASS (-04 open); SQ-VP-14 and the CQ-VP client rows not run |
+| Mature dandelion maturing on rich / fertile soil and shear / knife revert (TODO `ports/veggiesport #4`) | §2.2 | BUILT 2026-10-30: Creative Common part in 1.1.04 (installed 2026-10-31 00:44, not yet booted); port part in `-05`, nested in the installed CD jar (deep scan 2026-11-02); SQ-DM-01 to -03 PASS r1031 |
+| Tests | §8 | VD-01 to VD-54 drafted (not all numbers used). Deep scan 2026-11-02: SQ-VP-00 to -12 PASS (2026-10-23 / 2026-10-25); r1102b s1 (judged) SQ-VP-03, -05, -05b, -09, -10, -11, -16 PASS, SQ-VP-06 FAIL (pepper jam and relish soft fluids in `kubejs/data/vintagedelight/`), -04, -07 batch faults, -15 LOOK; SQ-DM-01 to -03 PASS r1031; SQ-VDF r1102b s3 mostly PASS (-04 open); SQ-VP-14 and the CQ-VP client rows not run |
 
 - **Source to port from:** `~/.local/share/atlauncher/downloads/VeggiesDelight-1.20.1-1.9.2.jar` (Forge, closest API to
   1.19.2). `DecompiledMods/VeggiesDelight-1.21.1-1.9.3.jar` is the NeoForge build, not decompiled, same content.
   Re-decompile with `python3 tools/decompile_mod.py <jar> <out dir>` (36 classes).
-- **Licence:** MIT (owner-supplied 2026-10-25; `mods.toml` agrees) for the whole mod (code and assets; unlike Vinery's split licence there is no
+- **Licence:** MIT (owner-supplied 2026-10-25; `mods.toml` agrees) for the whole mod (code and assets; unlike Vinery's split license there is no
   separate assets clause). A GPLv3 port may include MIT code and assets as long as the MIT notice is kept.
 - **Dependencies:** Forge and Farmer's Delight only (`farmersdelight [1.2.3,)`). Every FD type it uses exists in the
   pack's FD 1.19.2-1.2.4: `WildCropBlock` / `wild_crop` feature, `add_features_by_filter` biome modifier,
@@ -89,7 +110,7 @@ Eight wild plants. Seven `wild_*` blocks are `FlowerBlock`s; the mature dandelio
 | Wild Zucchinis | `#forge:is_hot/overworld` | seeds; knife: seeds |
 | Mature Dandelion | `#forge:is_plains` | dandelion leaf; knife: leaves; yellow dye by hand |
 
-**Mature dandelion maturing and reverting (2026-10-30).** Plain dandelion -> mature: patcherMod `crops/DandelionMaturing`,
+**Mature dandelion maturing and reverting (2026-10-30).** Plain dandelion -> mature: Creative Common `crops/DandelionMaturing`,
 called from the random tick of Rich Soil, Rich Soil Farmland and Fertile Soil (`mixin/Dandelion*Mixin`); odds are
 `[dandelion_maturing] richSoilTicks / fertileSoilTicks` in creativeengineering-common.toml (average soil random ticks per
 conversion, default 10 / 5 since 2026-11-07 (plan_farming_cooking_batch.md Q3; was 20 / 10 from 2026-10-31, 10 / 20 before; Fertile Soil is the faster one), 0 = off; the setting now lives in creativedelight-common.toml). Mature -> plain: `DandelionBlock.use` with `#forge:shears` or `#forge:tools/knives`
@@ -189,13 +210,13 @@ port `1.9.2-ce-19.2-03` (in `mods/`); VD-41.
 
 ## 3. Part 2: overlap with what the pack already has
 
-### 3.1 Item overlaps, as decided (user 2026-10-22)
+### 3.1 Item overlaps, as decided (owner, 2026-10-22)
 
 | VD item(s) | Pack item(s) already there | Decision |
 |---|---|---|
-| Bell pepper, seeds, crop, crate, wild bell peppers | Rustic Delight red / green / yellow peppers, seeds, crop, crates, wild bell peppers (`#forge:crops/bell_pepper`); colour split CEConfig `[crop_drops.bell_peppers]` ([crops.md](crops.md) §3) | **Dropped** (overlap). Every VD input of `#forge:crops/bellpepper` or `veggiesdelight:bellpepper` takes Rustic's `#forge:crops/bell_pepper` |
-| Smoked Bell Pepper | Rustic Roasted Bell Pepper (3 colours) | **Dropped** (decided 2026-10-22, user). Every VD input of the smoked pepper takes Rustic's roasted pepper of any colour |
-| Stuffed Bell Peppers feast + Stuffed Bell Pepper serving | Rustic Stuffed Bell Pepper (3 colours, single items) | **Kept** (placed feast and serving), made from Rustic peppers. **Marked merge** with Rustic's (§5.1) |
+| Bell pepper, seeds, crop, crate, wild bell peppers | Rustic Delight red / green / yellow peppers, seeds, crop, crates, wild bell peppers (`#forge:crops/bell_pepper`); color split CEConfig `[crop_drops.bell_peppers]` ([crops.md](crops.md) §3) | **Dropped** (overlap). Every VD input of `#forge:crops/bellpepper` or `veggiesdelight:bellpepper` takes Rustic's `#forge:crops/bell_pepper` |
+| Smoked Bell Pepper | Rustic Roasted Bell Pepper (3 colors) | **Dropped** (decided 2026-10-22, user). Every VD input of the smoked pepper takes Rustic's roasted pepper of any color |
+| Stuffed Bell Peppers feast + Stuffed Bell Pepper serving | Rustic Stuffed Bell Pepper (3 colors, single items) | **Kept** (placed feast and serving), made from Rustic peppers. **Marked merge** with Rustic's (§5.1) |
 | Fish and Chips | PneumaticCraft Cod 'n' Chips, named Fish and Chips by the pack, fried in the pot with cooking oil ([recipes_cooking.md](recipes_cooking.md) §2.3) | **Kept, marked merge** (§5.1) |
 | Mashed Potatoes | More Delight Mashed Potatoes | **Pinned, marked merge** (§5.1); both stay |
 | Sweet Potato Dough | Create dough, `#forge:dough` | **Kept as is** (VD recipes); marked for the dough unification (§5.2) |
@@ -266,7 +287,7 @@ Folds as built 2026-11-01 (CD `veggiesdelight/recipes.js` unless named; tests VD
 | 4.3 Wild crops | BUILT | 6 rules in `wild_crops.json`. No `disable_modifiers`: the port ships no biome modifiers. Turnip patch takes sand or dirt below (the pack's sea beet feature does the same). `gen_crop_worldgen_table.py` knows the 6 wild blocks; `test_wild_crops.sh` passes. `gen_soil_compat.py`: nothing to do (VD's features test `#minecraft:dirt`) |
 | 4.4 Mature dandelion | BUILT | `wild_flowers.json` entry with `follows`; the generator writes the resolved list into `flower_features.json` (`follows`), `wild_flowers.js` reads it. 61 biomes (no snowy, desert, bare badlands, swamp). New loot table in the port. `test_wild_flowers.sh` passes |
 | 4.5 Crops, seasons | seasons BUILT (VD's tags, bell pepper entries stripped); crops.md rows and coverage OPEN | WTHIT coverage (`/dumpcropgrowth`) needs the game |
-| 4.6 Food types, cans, jars, stacks | types, jars, cans BUILT; stacks, placeables OPEN | 64 foods typed by hand in `food_types.json` (checked 2026-10-23: none missing); the 5 soups have soft fluids (`gen_soup_soft_fluids.py`). 2026-10-23: `food_catalog.py` rerun from the 10-22 dump, 24 cans generated (broccoli, cauliflower with florets, sweet potato, turnip, zucchini with slices; baked sweet potato, roasted zucchini, roasted florets; 2 pastas; 3 breads, 4 salads, 5 soups by type; sweet potato pie filling, also baked into the pie). Not canned: garlic, dandelion leaf, patties, roasted garlic, handhelds, sweets, drinks, other meals ([can_parity.md](can_parity.md), CP-27 to CP-29). `gen_stack_sizes.py`, `placeable_catalog.py` still to run |
+| 4.6 Food types, cans, jars, stacks | types, jars, cans BUILT; stacks, placeables OPEN | 64 foods typed by hand in `food_types.json` (checked 2026-10-23: none missing); the 5 soups have soft fluids (`gen_soup_soft_fluids.py`). 2026-10-23: `food_catalog.py` rerun from the 2026-10-22 dump, 24 cans generated (broccoli, cauliflower with florets, sweet potato, turnip, zucchini with slices; baked sweet potato, roasted zucchini, roasted florets; 2 pastas; 3 breads, 4 salads, 5 soups by type; sweet potato pie filling, also baked into the pie). Not canned: garlic, dandelion leaf, patties, roasted garlic, handhelds, sweets, drinks, other meals ([can_parity.md](can_parity.md), CP-27 to CP-29). `gen_stack_sizes.py`, `placeable_catalog.py` still to run |
 | 4.7 Cooking rules | BUILT | (Since 2026-10-25 the grid-meal moves, heatless routes and wraps are Creative Delight QoL-5: `kubejs/data/creativedelight/kubejs/veggiesdelight/cooking.js`, ids `creativedelight:`, switch `[qol] manualOnlyRoutes`.) `cooking.js` Meals: 12 VD grid meals re-id'd `_manual_only`, 15 heatless pot-meal routes; wraps on `#forge:tortilla` (manual only) plus two sequenced assemblies; cauliflower bread in the oven (`baking.js`, on dough). Tag `#creativedelight:roasted_bell_pepper`; baked sweet potato and roasted zucchini joined `soup_veggie_cooked`. 2026-10-23, with the Vintage port: its compat grid recipes folded in (Cesar salad garlic or cheese, zucchini boat milk or cheese, vegetarian patty in Vintage's burgers, roasted pepper in the burrito), the dough fajitas wrap removed; the pot versions stay ([vintage_delight.md](vintage_delight.md) step 9) |
 | 4.8 Baking | BUILT | Carrot cake in `CAKES` (2 carrots), sweet potato pie in `PIES` (2 baked sweet potatoes, no filling can). The removal sweep takes VD's own recipes, slices-to-whole stay |
 | 4.9 Drinks | BUILT | Fluids `creativeengineering:carrot_juice`, `dandelion_juice`, `turnip_water`; pot route `_manual_only` (VD's inputs), heated mixer = the same inputs + 250 mB water, spout, drain, bottler at 250 mB. Jar soft fluids (2026-10-23) for the 3 juices (tank fluid as equivalent) and fermented garlic honey, hand-written beside `nut_milk.json` |
@@ -337,7 +358,7 @@ Breaking a wild plant keeps VD's drops: the planting item plus a 20 % roll of th
   `wild_flowers.js` places the entry from that list. Rate 1/8 (one patch per 8 chunks), above every wild crop above.
   No Flower Patch share (no patch block exists for it).
 - **Drops (new loot table):** always 1 dandelion and 0 to 3 dandelion leaves (uniform), any tool. Shears give the
-  block, as for every other wild plant (VD's own behaviour).
+  block, as for every other wild plant (VD's own behavior).
 - Bone meal on one pops another Mature Dandelion item (VD, kept). Luck in suspicious stew (VD, kept).
 
 ### 4.5 Crops and seasons
@@ -354,7 +375,7 @@ Breaking a wild plant keeps VD's drops: the planting item plus a 20 % roll of th
 - Cans: `tools/gen_can_types.py` picks up the new raw and cooked veggies by type.
 - **Every soup and stew jarable:** broccoli soup, cauliflower soup, garlic chicken stew, turnip beef stew and
   cacciatore get `food_type/soup`; `/cdevgen run soup_soft_fluids` (`tools/gen_soup_soft_fluids.py`) then gives each a
-  Supplementaries soft fluid with its own colour ([mixed_jars.md](mixed_jars.md), `dishes/ingredients #13`).
+  Supplementaries soft fluid with its own color ([mixed_jars.md](mixed_jars.md), `dishes/ingredients #13`).
 - Stack sizes by `gen_stack_sizes.py` rules (bowl meals 32, drinks 32, placed cakes and feasts 8); placeables through
   `/dumpplaceable` + `placeable_catalog.py`; feasts in the Feast Plating JEI tab.
 - Own values (Creative Delight `veggiesdelight/veggies_foods.js`, 2026-10-28, owner): Coleslaw 11 hunger (was 8),
@@ -368,9 +389,11 @@ Breaking a wild plant keeps VD's drops: the planting item plus a 20 % roll of th
 Where a pack rule exists ([recipes_cooking.md](recipes_cooking.md)), the VD recipe follows it:
 
 - **Bell pepper inputs:** raw -> `#forge:crops/bell_pepper` (Rustic); VD's smoked pepper (dropped) -> Rustic's roasted
-  bell peppers (any colour). Stuffed Bell Peppers feast: 3 Rustic peppers.
+  bell peppers (any color). Stuffed Bell Peppers feast: 3 Rustic peppers.
 - **Wraps require a tortilla:** Chicken Fajitas Wrap and Vegetables Wrap take `corn_delight:tortilla` in place of
   `#forge:dough` (VD's Corn Delight compat recipes, made the only ones), plus a sequenced assembly like the Mutton Wrap.
+- **Garlic cloves** (`dishes/ingredients #34`, owner 2026-11-17): a garlic gives 2 cloves crafted, 5 on the cutting board,
+  Slice and Dice and the Create mixer (all 3 upstream); 6 cloves craft back into a garlic (`garlic_from_cloves`). Test RC-191.
 - **Fermented garlic honey:** Vintage Delight's Pickling Jar, 4 garlic cloves + honey bottle, 600 ticks (VD's compat
   recipe, since `-02`, 2026-10-23; was the FD cooking pot); the hand recipe is removed.
 - **Heatless grid routes** from cooked ingredients for pot meals, `_manual_only` where Slice and Dice must not copy;
@@ -563,84 +586,84 @@ Rows added to [TODO](todo/TODO.md) on 2026-10-24; nothing is built. Plans: [dish
 
 Crops and worldgen
 
-- [ ] VD-01 Each of the 6 kept crops plants on farmland, Rich Farmland and Fertile Soil, grows to max age, and drops
+- [ ] **VD-01:** Each of the 6 kept crops plants on farmland, Rich Farmland and Fertile Soil, grows to max age, and drops
   produce (and seeds where it has them).
-- [ ] VD-02 Right-click on a ripe VD crop harvests and replants; a hoe does the same over its area.
-- [ ] VD-03 WTHIT shows a growth percentage on every VD crop.
-- [ ] VD-04 Wild broccoli, cauliflower and garlic appear (rarely) only in temperate grassy biomes; wild sweet potato and
+- [ ] **VD-02:** Right-click on a ripe VD crop harvests and replants; a hoe does the same over its area.
+- [ ] **VD-03:** WTHIT shows a growth percentage on every VD crop.
+- [ ] **VD-04:** Wild broccoli, cauliflower and garlic appear (rarely) only in temperate grassy biomes; wild sweet potato and
   zucchini only in warm dry grassy biomes; wild turnips only where sea beets grow (`/cdevplace` or locate).
-- [ ] VD-05 Wild VD crops also generate on Immersive Weathering soils.
-- [ ] VD-06 Mature dandelions generate in every biome with dandelions and nowhere else, more often than the wild crops.
-- [ ] VD-07 Breaking a mature dandelion drops 1 dandelion and 0 to 3 leaves (any tool but shears); shears give the
+- [ ] **VD-05:** Wild VD crops also generate on Immersive Weathering soils.
+- [ ] **VD-06:** Mature dandelions generate in every biome with dandelions and nowhere else, more often than the wild crops.
+- [ ] **VD-07:** Breaking a mature dandelion drops 1 dandelion and 0 to 3 leaves (any tool but shears); shears give the
   block; bone meal pops another.
-- [ ] VD-08 No VD bell pepper, seeds, crate or wild patch exists; Rustic peppers work in every VD recipe.
-- [ ] VD-09 VD crops follow the copied seasons.
-- [ ] VD-42 *Scratch server PASSED r1031 (2026-10-31, SQ-DM-01, -02).* Plant a vanilla Dandelion on Rich Soil and one on Fertile Soil; `/tick` or wait: each turns into a Mature
+- [ ] **VD-08:** No VD bell pepper, seeds, crate or wild patch exists; Rustic peppers work in every VD recipe.
+- [ ] **VD-09:** VD crops follow the copied seasons.
+- [ ] **VD-42:** *Scratch server PASSED r1031 (2026-10-31, SQ-DM-01, -02).* Plant a vanilla Dandelion on Rich Soil and one on Fertile Soil; `/tick` or wait: each turns into a Mature
   Dandelion (about 10 and 5 minutes since 2026-11-07); `[dandelion_maturing] richSoilTicks = 0` stops it (TODO `ports/veggiesport #4`).
-- [ ] VD-43 *Scratch server PASSED r1031 (2026-10-31, SQ-DM-03, -03b drop rate).* Right-click a Mature Dandelion with shears, then another with a knife: each becomes a plain Dandelion, drops
+- [ ] **VD-43:** *Scratch server PASSED r1031 (2026-10-31, SQ-DM-03, -03b drop rate).* Right-click a Mature Dandelion with shears, then another with a knife: each becomes a plain Dandelion, drops
   2-3 Dandelion Leaves (a Dandelion about half the time) and takes 1 durability; other items do nothing. Scratch: SQ-DM-01 to -03.
 
 Food and recipes
 
-- [ ] VD-10 Every VD food has a food type tag and the type's values.
-- [ ] VD-11 No smoked bell pepper exists; VD recipes that used it take any Rustic roasted bell pepper.
-- [ ] VD-12 Carrot cake and sweet potato pie use the baking families (base / crust, oven); VD's own recipes are gone.
-- [ ] VD-13 Each VD pot meal has a heatless grid route and no Slice and Dice mixer copy where the rule says so.
-- [ ] VD-14 Carrot juice, dandelion juice and turnip water come from the heated mixer, spout, drain and bottler as fluids.
-- [ ] VD-15 Fish and Chips is Veggies Delight's only (PneumaticCraft's merged in, VD-47); Mashed Potatoes (More Delight)
+- [ ] **VD-10:** Every VD food has a food type tag and the type's values.
+- [ ] **VD-11:** No smoked bell pepper exists; VD recipes that used it take any Rustic roasted bell pepper.
+- [ ] **VD-12:** Carrot cake and sweet potato pie use the baking families (base / crust, oven); VD's own recipes are gone.
+- [ ] **VD-13:** Each VD pot meal has a heatless grid route and no Slice and Dice mixer copy where the rule says so.
+- [ ] **VD-14:** Carrot juice, dandelion juice and turnip water come from the heated mixer, spout, drain and bottler as fluids.
+- [ ] **VD-15:** Fish and Chips is Veggies Delight's only (PneumaticCraft's merged in, VD-47); Mashed Potatoes (More Delight)
   and Mashed Sweet Potatoes (Veggies) both exist (VD-48); only Rustic's stuffed bell peppers exist, no VD feast or
   serving in JEI (VD-49).
-- [ ] VD-16 Fermented garlic honey is made in the Pickling Jar (VTD-15); not in the cooking pot; no hand recipe.
-- [ ] VD-17 Placed VD pies, cake, tray, lasagna and stuffed peppers show the placeable tooltip and serve correctly.
-- [ ] VD-18 Stack sizes follow the policy (bowl meals 32, drinks 32, placed cakes and feasts 8).
-- [ ] VD-19 New raw and cooked veggies have cans.
-- [ ] VD-20 Both wraps need a tortilla; no dough route.
-- [ ] VD-21 Every VD soup and stew goes into a Supplementaries jar with its own colour.
-- [ ] VD-22 Sweet potato dough crafts as in VD (the mhadjeb is removed, 5.5).
-- [ ] VD-23 Cauliflower Bread bakes in the Oven from dough and 2 cauliflowers; no grid recipe.
-- [ ] VD-24 VD grid meals and the heatless pot-meal routes are not offered by the Create mixer or mechanical crafter.
-- [ ] VD-25 A ripe zucchini plant gives 1 or 2 zucchinis on right-click and drops back 3 ages.
-- [ ] VD-44 Knife on a sweet potato on a cutting board gives 3 Sliced Sweet Potatoes, a potato 3 Potato Slices; a Slice &
+- [ ] **VD-16:** Fermented garlic honey is made in the Pickling Jar (VTD-15); not in the cooking pot; no hand recipe.
+- [ ] **VD-17:** Placed VD pies, cake, tray, lasagna and stuffed peppers show the placeable tooltip and serve correctly.
+- [ ] **VD-18:** Stack sizes follow the policy (bowl meals 32, drinks 32, placed cakes and feasts 8).
+- [ ] **VD-19:** New raw and cooked veggies have cans.
+- [ ] **VD-20:** Both wraps need a tortilla; no dough route.
+- [ ] **VD-21:** Every VD soup and stew goes into a Supplementaries jar with its own colour.
+- [ ] **VD-22:** Sweet potato dough crafts as in VD (the mhadjeb is removed, 5.5).
+- [ ] **VD-23:** Cauliflower Bread bakes in the Oven from dough and 2 cauliflowers; no grid recipe.
+- [ ] **VD-24:** VD grid meals and the heatless pot-meal routes are not offered by the Create mixer or mechanical crafter.
+- [ ] **VD-25:** A ripe zucchini plant gives 1 or 2 zucchinis on right-click and drops back 3 ages.
+- [ ] **VD-44:** Knife on a sweet potato on a cutting board gives 3 Sliced Sweet Potatoes, a potato 3 Potato Slices; a Slice &
   Dice slicer with a knife does the same; JEI shows both at 3 (5.6, RD-34).
-- [ ] VD-45 Sliced Sweet Potato: shows the potato slices sprite and its name, eats for 1 hunger, composts (50%); JEI lists it
+- [ ] **VD-45 Sliced Sweet Potato:** shows the potato slices sprite and its name, eats for 1 hunger, composts (50%); JEI lists it
   in fries, fish and chips, Mashed Sweet Potatoes, potato salad and diced potato dishes, and the Canned Sweet Potato; not in
   More Delight's Mashed Potatoes (VD-48).
-- [ ] VD-46 `/dumptags`: the Sliced Sweet Potato is in `forge:sliced_potato`, `forge:sliced_potatoes`,
+- [ ] **VD-46:** `/dumptags`: the Sliced Sweet Potato is in `forge:sliced_potato`, `forge:sliced_potatoes`,
   `forge:vegetables/sweet_potato`, `forge:vegetables/potato` and `creativedelight:food_type/raw/veggie/sliced`.
-- [ ] VD-47 Fish and Chips (5.1 M1, item_merges.md 2.13, MG-48): JEI shows one, Veggies Delight's, with the pot frying
+- [ ] **VD-47:** Fish and Chips (5.1 M1, item_merges.md 2.13, MG-48): JEI shows one, Veggies Delight's, with the pot frying
   route (cooking oil, any raw fish, 2 sliced potatoes, bowl) and Fries + cooked fish + bowl; VD's egg pot recipes gone.
-- [ ] VD-48 Mashed family (5.1 M2): Mashed Potatoes from the pot with 2 potatoes or potato slices + milk (bowl) and by
+- [ ] **VD-48:** Mashed family (5.1 M2): Mashed Potatoes from the pot with 2 potatoes or potato slices + milk (bowl) and by
   hand from 3 baked potatoes or baked potato slices + milk + bowl; Mashed Sweet Potatoes (renamed) the same with sweet
   potatoes or sliced sweet potatoes, by hand 3 baked sweet potatoes; neither takes the other type.
-- [ ] VD-49 Stuffed Bell Peppers (5.1 M3): the VD feast and serving are hidden in JEI and have no recipe; Rustic's
+- [ ] **VD-49:** Stuffed Bell Peppers (5.1 M3): the VD feast and serving are hidden in JEI and have no recipe; Rustic's
   stuffed bell peppers are unchanged.
-- [ ] VD-50 Sweet potato dough gives no bread in a furnace, smoker or campfire; it bakes to bread in the Oven on a
+- [ ] **VD-50:** Sweet potato dough gives no bread in a furnace, smoker or campfire; it bakes to bread in the Oven on a
   baking sheet (1, 3, 6).
-- [ ] VD-51 Zucchini Quiche (3.3 R4): one shaped recipe on a pie crust (roasted zucchini x3, milk or any cheese, cooked
+- [ ] **VD-51:** Zucchini Quiche (3.3 R4): one shaped recipe on a pie crust (roasted zucchini x3, milk or any cheese, cooked
   meat), not in the mechanical crafter; the assembly on a pie crust still works. Vegan Pizza (R5): bottom row dough,
   tomato sauce, dough with bell pepper, vegetable, onion above (any dough); an assembly on dough makes it.
-- [ ] VD-52 Stuffed zucchinis (R6): an assembly on a roasted zucchini makes the boat (cooked meat, 250 mB milk) and the
+- [ ] **VD-52:** Stuffed zucchinis (R6): an assembly on a roasted zucchini makes the boat (cooked meat, 250 mB milk) and the
   bowl (2 roasted zucchini, cooked meat, tomato sauce); the grid and pot recipes are unchanged.
-- [ ] VD-53 Turnip Mutton Skewer (R10): shaped diagonal (stick, turnip, cooked mutton), no shapeless; assembly on a
+- [ ] **VD-53:** Turnip Mutton Skewer (R10): shaped diagonal (stick, turnip, cooked mutton), no shapeless; assembly on a
   stick. Vegetarian Burger (R11): shaped cabbage and tomato over the patty over bread; assembly on the cooked
   vegetarian patty. Simple, Egg and Loaded Hamburgers take the vegetarian patty in their shaped recipe; VD's shapeless
   versions gone. Raw vegetarian patty cooks in furnace, smoker, campfire.
-- [ ] VD-54 Fermented Garlic Honey is in `#creativedelight:food_family/preserve/pickle` (R8) after `/reload`.
+- [ ] **VD-54:** Fermented Garlic Honey is in `#creativedelight:food_family/preserve/pickle` (R8) after `/reload`.
 
 World and economy
 
-- [ ] VD-30 Depot houses appear in the 5 vanilla village styles at the pool weight set; their chests are Lootr chests.
-- [ ] VD-31 VD produce appears in the 9 chest types only as the pack's loot config adds it.
-- [ ] VD-32 The farmer buys VD produce; the wandering trader sells VD seeds, clove, sweet potato and leaf.
-- [ ] VD-33 Pigs and chickens breed with VD produce and seeds; parrots tame with VD seeds; villagers pick up VD produce.
-- [ ] VD-34 Every VD crop, seed and food composts.
-- [ ] VD-35 No VD advancement exists.
+- [ ] **VD-30:** Depot houses appear in the 5 vanilla village styles at the pool weight set; their chests are Lootr chests.
+- [ ] **VD-31:** VD produce appears in the 9 chest types only as the pack's loot config adds it.
+- [ ] **VD-32:** The farmer buys VD produce; the wandering trader sells VD seeds, clove, sweet potato and leaf.
+- [ ] **VD-33:** Pigs and chickens breed with VD produce and seeds; parrots tame with VD seeds; villagers pick up VD produce.
+- [ ] **VD-34:** Every VD crop, seed and food composts.
+- [ ] **VD-35:** No VD advancement exists.
 
 UI
 
-- [ ] VD-40 Names follow the pack's rules (Caesar Salad, Zucchini Seeds); every VD item in JEI has a
+- [ ] **VD-40:** Names follow the pack's rules (Caesar Salad, Zucchini Seeds); every VD item in JEI has a
   recipe or a use.
-- [ ] VD-41 Place a carrot cake and eat one slice, then more: the cut face shows the cake's inside texture, not the
+- [ ] **VD-41:** Place a carrot cake and eat one slice, then more: the cut face shows the cake's inside texture, not the
   frosted top.
 
 ## 9. History
@@ -665,7 +688,7 @@ UI
 - 2026-10-25: carrot cake cut face carried over from 1.9.3 (§2.7, port `-03`, VD-41).
 - 2026-10-29: coleslaw 12 hunger / 0.6 (14.4 saturation), above its inputs' 9 / 8.2 (CD `veggies_foods.js`;
   briefs/dishes_meals.md meals #42, RC-161).
-- 2026-10-30: mature dandelion maturing (patcherMod `crops/DandelionMaturing`, soil mixins, `[dandelion_maturing]`) and
+- 2026-10-30: mature dandelion maturing (Creative Common `crops/DandelionMaturing`, soil mixins, `[dandelion_maturing]`) and
   shear / knife revert (`DandelionBlock.use`, port rebuilt as `-03` in `build/libs/`, not installed); VD-42, VD-43;
   TODO `ports/veggiesport #4` (scan 2026-10-31).
 - 2026-11-01: Sliced Sweet Potato (5.6): sweet potato -> 3 on the board and the slicer, potato -> 3 Rustic slices [2]; sliced
@@ -680,6 +703,24 @@ UI
 
 - R7 pancake family moves out of Veggies to the food family rules (TODO `dishes/meals #12`, `food/types-and-tuning #13`); no base item.
 - Cucumber dough becomes veggie dough, recoloured to the veggie noodles palette (`dishes/ingredients #33`).
+
+Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
+
+- 2026-10-25: Veggies Delight trades (Creative Delight members #2, moved from the pack's economy/trades.js and economy/wandering_trades.js 2026-10-25, rows unchanged): feature_writeup/veggies_delight.md 4.13 (kubejs/data/creativedelight/kubejs/veggiesdelight/trades.js)
+- 2026-10-25: Moved 2026-10-25 from the pack's startup_scripts/compost/compost_values.js, same rows and chances (12 items); the engine is Creative Common's (global.compost, func/compost.js), tiers and rules are creativedelight/compost_rules.js here (development/creativeDelight/src/main/resources/kubejs_startup/veggiesdelight/compost.js)
+- 2026-10-25: Veggies Delight grid-meal moves and heatless routes: Creative Delight QoL-5 (creative_delight.md 8; moved from the pack's server_scripts/cooking/cooking.js 2026-10-25, rows unchanged) (kubejs/data/creativedelight/kubejs/veggiesdelight/cooking.js)
+- 2026-10-25: Veggies Delight recipe rows (Creative Delight members #2, creative_delight.md 27; moved from the pack's server_scripts/cooking/cooking.js and baking.js 2026-10-25, rows unchanged) (kubejs/data/creativedelight/kubejs/veggiesdelight/recipes.js)
+- 2026-10-25: Veggies Delight loot rows: its crop crates and 9 chest entries (Creative Delight members #2, moved from the pack's loot/07_rules.js 2026-10-25, rows unchanged), and Rustic Delight's bell pepper crates (vintageport #5): its bell pepper is Rustic's, whose crates and seed bag had no pack rule (kubejs/data/creativedelight/kubejs/veggiesdelight/loot.js)
+- 2026-10-25: Veggies Delight items in the pack's food and cooking item tags (Creative Delight member #2, moved from the pack's server_scripts/tags/cookingtags.js 2026-10-25, rows unchanged; split by the mod owning each entry) (kubejs/data/creativedelight/kubejs/veggiesdelight/tags.js)
+- 2026-10-27: Coleslaw: 12 hunger, modifier 0.6 kept = 14.4 saturation (upstream 8 / 9.6; 11 from 2026-10-27) (development/creativeDelight/src/main/resources/kubejs_startup/veggiesdelight/veggies_foods.js)
+- 2026-10-27: Fermented Garlic Honey: Regeneration II 5 s and Health Boost II 30 s (were Regeneration I 5 s, Health Boost I 5 s; TODO dishes/pickles-and-ferments #10, owner 2026-10-27: Health Boost II) (development/creativeDelight/src/main/resources/kubejs_startup/veggiesdelight/veggies_foods.js)
+- 2026-10-28: Rule (TODO dishes/meals #42, owner 2026-10-28): both above the sum of its inputs, zucchini 3 / 2.4 + potato 1 / 0.6 + carrot 3 / 3.6 + cabbage 2 / 1.6 = 9 / 8.2 (development/creativeDelight/src/main/resources/kubejs_startup/veggiesdelight/veggies_foods.js)
+- 2026-11-01: ######################### Vegan pizza ######################### Pizza family rule (food_families.md `pizza/whole`; owner 2026-11-01, creativedelight/members #20, #30 R5): base row any dough, tomato sauce, any dough; toppings above (VD's own: bell pepper, a vegetable, onion) (kubejs/data/creativedelight/kubejs/veggiesdelight/recipes.js)
+- 2026-11-01: Mashed Sweet Potatoes take salt like More Delight's Mashed Potatoes (merges/dishes #2, owner 2026-11-01) (kubejs/data/creativedelight/kubejs/veggiesdelight/tags.js)
+- 2026-11-01: ######################### Sweet potato dough ######################### Dough-for-bread rule (owner, 2026-11-01, TODO baking/baked-goods #17, #31): like every plain dough it bakes into bread only in the oven on a baking sheet (#forge:dough, farmersdelight/recipes.js); VD's furnace, smoker and campfire bread go (kubejs/data/creativedelight/kubejs/veggiesdelight/recipes.js)
+- 2026-11-02: ######################### Zucchini quiche ######################### Quiche (merges/dishes #8, owner 2026-11-02): baking type, oven only with a pie tin, no plating, as Brewin's quiche (brewinandchewin/recipes.js): pie crust + cheese wedge + milk + egg + 2 roasted zucchini (kubejs/data/creativedelight/kubejs/veggiesdelight/recipes.js)
+- 2026-11-02: A Creative Delight member (folder moved here 2026-11-02): build and install through `:creativeDelight:` only (development/creativeDelight/members/veggies/build.gradle)
+
 
 ## Owner notes (scratchpad 2026-11-09)
 

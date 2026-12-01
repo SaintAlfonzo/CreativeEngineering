@@ -5,6 +5,25 @@ feature are documented with that feature and only pointed to here.
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=98c1ae15209d -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 12 open TODO rows (Planned 2, In Progress 1, Testing 9), 4 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `tooling/patchermod-cleanup #2` | Planned | none | Banner compat needs a jar rebuild per pattern mod |
+| `ui/misc #5` | Planned | C | Symbols on Xaero's maps |
+| `pack/server #8` | In Progress | S | Off-thread `Level.random` caller never identified |
+| `gameplay/misc #8` | Testing | S+ C | Every chalk symbol unlocked |
+| `gameplay/misc #11` | Testing | C T | Hot air balloon wind particle frequency |
+| `gameplay/misc #12` | Testing | S+ P | Undo vein mine command |
+| `gameplay/misc #13` | Testing | C P T | Biome-tinted moss |
+| `gameplay/misc #15` | Testing | S~ P | Immersive Weathering on Upgrade Aquatic coral |
+| `pack/server #6` | Testing | C P | Ghost-block fix ceiling |
+| `recipes/magic #3` | Testing | S+ C P | Botania trinket case takes any item, plus Quark sort/search |
+| `ui/misc #3` | Testing | C P | Disable wide JEI search |
+| `ui/tooltips #4` | Testing | C~ P | AppleSkin bars in more screens |
+<!-- generated:status_index end open_work -->
+
 | # | Fix | Where | Status |
 |---|---|---|---|
 | 2.1 | Forgiving Void: each void fall lands you closer to (or farther from) an anchor | `ForgivingVoidMixin`, `[forgiving_void]` | DEPLOYED (since 1.0.3) |
@@ -29,14 +48,14 @@ feature are documented with that feature and only pointed to here.
 | 2.20 | Quark's sort button deletes items from containers holding stacks over the max size | `QuarkSafeSort`, `QuarkSortingHandlerMixin` | DEPLOYED with 1.0.7, see [testing/fridge_sort/plan.md](testing/fridge_sort/plan.md) (FS-01 to FS-05) |
 | 2.21 | Exposure viewfinder outlives its player and eats clicks inside screens | exposureBackport `-04` | DEPLOYED with 1.0.7, see [exposure.md](exposure.md) |
 | 2.22 | IE Engineer's Hammer rotates the FD cutting board instead of running a hammer cutting recipe | `IECompat.registerHammerNoRotate`, `#creativedelight:hammer_no_rotate` | DEPLOYED with 1.0.8, see [oven.md](oven.md) 2.5 |
-| 2.23 | Server crash: bonemealing a Vinery grass slab with Immersive Weathering (`fertile` property) | Vinery port `SpreadableGrassSlabBlock` | DEPLOYED with 1.0.7 (hotfix), see [alcohol.md](alcohol.md) Part B |
+| 2.23 | Server crash: bonemealing a Vinery grass slab with Immersive Weathering (`fertile` property) | Vinery port `SpreadableGrassSlabBlock` | DEPLOYED with 1.0.7 (hotfix), see [alcohol_part_b.md](alcohol_part_b.md) |
 | 2.24 | AppleSkin bars missing in cooking/meal slots, keg tank, recipe books, TrashSlot, Pretty Pipes, FTB Quests, Wares, Patchouli, AE2 | `MealSlotTooltip`, `FtbTooltipStacks`, `AeTooltipStacks` + client mixins; Brewin' and Vinery ports | BUILT 2026-10-20, not tested, see [tooltips.md](tooltips.md) (TT-19 to TT-30) |
 | 2.25 | Botania Trinket Case holds any item; Quark sort, transfer and search in its screen | `TrinketCaseRules`, 3 `TrinketCase*Mixin`s, `ItemBackedInventoryAccessor`, `[botania]`, Quark `Allowed Screens` | built, scratch server PASSED 2026-10-22 (rules, slots, shift-click, sort, config off); FX-21 to FX-23 client halves in game |
-| 2.26 | Ore Excavation undo: cooldown, denied blocks, drops into the inventory, XP taken once | `excavation/VeinUndo`, 5 `OreExcavation*Mixin`s, `#creativecompat:vein_undo_denied`, `[vein_undo]`, OE `Auto Pickup = true` | built 2026-10-22, patcherMod 1.1.01 in `mods/`, built, scratch server PASSED 2026-10-22 for the refusal rules, cooldown, Auto Pickup, the offline guard and both config keys (SQ-GM-08, SQ-GM-05); FX-29 to FX-33 in game |
+| 2.26 | Ore Excavation undo: cooldown, denied blocks, drops into the inventory, XP taken once | `excavation/VeinUndo`, 5 `OreExcavation*Mixin`s, `#creativecompat:vein_undo_denied`, `[vein_undo]`, OE `Auto Pickup = true` | built 2026-10-22, Creative Common 1.1.01 in `mods/`, built, scratch server PASSED 2026-10-22 for the refusal rules, cooldown, Auto Pickup, the offline guard and both config keys (SQ-GM-08, SQ-GM-05); FX-29 to FX-33 in game |
 | 2.27 | Config-only (2026-10-22): JEI tooltip search behind `$`, Breezy wind particles x3, every Chalk symbol unlocked; Cosmetic Armor keep-on-death checked, unchanged | `jei-client.ini`, `breezy-client.toml`, `chalk-common.toml` (all in `configs_edited/root_config/`) | done, not deployed, untested: FX-25, FX-26 client only; FX-27 server half scratch server PASSED 2026-10-22 (SQ-GM-06); FX-28 in game |
 | 2.28 | Polymorph recipe choice in the Sophisticated Backpacks crafting upgrade | `compat/SophisticatedPolymorphCompat`, `compat/SophisticatedPolymorphClient`, `SophisticatedCraftingPolymorphMixin`, `SophisticatedUpgradeOpenMixin`, `PolymorphRecipeSelectionPacketMixin` | built 2026-10-22, jar not yet in `mods/`, untested: FX-35 to FX-38 in game |
 | 2.29 | Polymorph recipe choice in the IE Engineer's Crafting Table and the Pretty Pipes Crafting Terminal | `compat/CraftingMenuPolymorphCompat`, `compat/CraftingMenuPolymorphClient`, `IECraftingTablePolymorphMixin`, `PrettyPipesCraftingTerminalPolymorphMixin` | built 2026-10-22, jar not yet in `mods/`, untested: FX-39 to FX-42 in game |
-| 2.31 | Upgrade Aquatic coral grows like vanilla coral (Immersive Weathering growths) | [tools/gen_ua_coral_growths.py](../tools/gen_ua_coral_growths.py), `kubejs/data/immersive_weathering/block_growths/ua_*` | BUILT 2026-10-28; scratch r1031 (2026-10-31): growth files parse (SQ-UC-01), prismarine grows in a cold ocean (SQ-UC-03, weak PASS); acan growth unproven, the setup grew no vanilla coral either (SQ-UC-02 client check pending); FX-48 |
+| 2.31 | Upgrade Aquatic coral grows like vanilla coral (Immersive Weathering growths) | [tools/gen_ua_coral_growths.py](../tools/gen_ua_coral_growths.py), Creative Worldgen `packs/immersive_weathering+upgrade_aquatic/` (was `kubejs/data/immersive_weathering/block_growths/ua_*` until 2026-11-17) | BUILT 2026-10-28; scratch r1031 (2026-10-31): growth files parse (SQ-UC-01), prismarine grows in a cold ocean (SQ-UC-03, weak PASS); acan growth unproven, the setup grew no vanilla coral either (SQ-UC-02 client check pending); FX-48 |
 | 2.32 | Falling blocks (anvil, sand, gravel) splash on entering water via Effective | `mixin/FallingBlockWaterSplashMixin` | BUILT 2026-10-28, untested (FX-49) |
 | 2.33 | Opening chat with / (or T) sometimes typed the key into the box ("//"), MC-122477 | `ChatOpenArmMixin`, `ChatOpenCharDropMixin`, `util.ChatOpenKeyGuard` | BUILT 2026-11-12, in `mods/`; FX-50 PASS (owner observed 2026-11-13) |
 
@@ -127,7 +146,7 @@ Create update: [deploy.md](deploy.md) "Mod updates". Used by e.g. `[crafting.fel
 
 ### 2.9 Bonemeal charm
 
-Lets Do: Vinery's Winemaker set refunds bone meal; the pack generalises it to one held item. Using bone meal with an
+Lets Do: Vinery's Winemaker set refunds bone meal; the pack generalizes it to one held item. Using bone meal with an
 item from `#creativeequipment:bonemeal_charms` in the **other** hand: `chance` 0.5 to give the bone meal back,
 `damageChance` 0.1 to take `damagePerUse` 1 durability from the charm. Today the tag holds only the dragon hoe
 ([gear_tuning.md](gear_tuning.md)). Any error falls back to vanilla bone meal.
@@ -167,7 +186,7 @@ Lightman's Currency's cashier maps and Cloud Storage's balloon salesman maps sea
 thread when the offer was made: a 60 s freeze until the watchdog killed the server on a scratch run. `AsyncMapTrades`
 (with `LCItemsForMapTradeMixin`, `CSSellingMapMixin`) does what Async Locator does for vanilla maps: hand out a
 "Working..." map at once, search on Async Locator's thread, then fill the map in (and apply each mod's lock or
-colour). See [locate.md](locate.md) and [plan_1.0.3.md](plan_1.0.3.md) AM.
+color). See [locate.md](locate.md) and [plan_1.0.3.md](plan_1.0.3.md) AM.
 
 ### 2.14 to 2.17
 
@@ -195,7 +214,7 @@ vanilla's label drawing are touched. `[gui_title] stretchPlaque`, `logOverflow` 
 | Fix | What |
 |---|---|
 | `CreativeMenuDisableMixin` | creative players get the survival inventory: the creative tab screen builds a cache of every item on first open (a multi-second freeze in this pack); JEI's cheat mode covers giving items |
-| XP fluid merge: `XpHelperMixin`, `XpPumpUpgradeWrapperMixin`, `XPFluidManagerMixin`, `MemoryStickItemMixin`, `PneumaticCraftUtilsMixin` | every liquid XP is Create: Enchantment Industry's experience (Sophisticated Backpacks' ratio 20 → 1 mB per point, its XP pump fills the CEI fluid, PneumaticCraft's memory stick and orb absorber use it without dividing by zero) |
+| XP fluid merge: `XpHelperMixin`, `XpPumpUpgradeWrapperMixin`, `XPFluidManagerMixin`, `MemoryStickItemMixin`, `PneumaticCraftUtilsMixin` | every liquid XP is Create: Enchantment Industry's experience (Sophisticated Backpacks' ratio 20 -> 1 mB per point, its XP pump fills the CEI fluid, PneumaticCraft's memory stick and orb absorber use it without dividing by zero) |
 | `IETagUtilsMixin` | IE's recycling picked a material from an item's tags in hash order, so `forge:rods/all_metal` could win over `forge:rods/iron` and recycle to air; now the first candidate with a real ingot tag wins |
 | `CopperPickaxeItemMixin` | Everything Copper's copper pickaxe gets the pack's copper tier instead of stone (`CEQTiers.COPPER`) |
 
@@ -249,7 +268,7 @@ Each is documented where it belongs; one line each here.
 - **Fix:** `mixin/OreExcavationCommandUndoMixin` runs `excavation/VeinUndo.refusal` at the head of the command:
   a per-player cooldown after each successful undo (`[vein_undo] cooldownSeconds`, default 5; a normal return from
   OE's command is a success, every failure throws) and a refusal when the newest vein mine broke a block in
-  `#creativecompat:vein_undo_denied` (KubeJS blocktags.js: `#forge:ores`, `#forge:storage_blocks`, ancient
+  `#creativecompat:vein_undo_denied` (Compat jar KubeJS blocktags.js since 2026-11-28, was the pack's: `#forge:ores`, `#forge:storage_blocks`, ancient
   debris, spawner, every `*:budding_*`) or, with `denyBlockEntities` (default on), any block with a block entity.
   The message names the block. OE's `Auto Pickup = true` (`oreexcavation-common.toml`, backed up in
   `configs_edited/`); OE alone only spawns the drops at the player's feet, so `mixin/OreExcavationMiningAgentMixin`
@@ -277,7 +296,9 @@ Each is documented where it belongs; one line each here.
   (Cross and Check were already empty). Chalk's `SymbolUnlocking.getUnlockedSymbols` adds a symbol whose advancement
   string is empty without asking for the advancement, so every symbol is on for everyone. The pack drops every
   advancement at load, so the four could never unlock before. Server side (the server sends the list), common config.
-- **Cosmetic armor on death** (`gameplay/misc #3`): checked, no change (history 2026-10-22, FX-28).
+- **Cosmetic armor on death** (`gameplay/misc #3`): checked, no change (history 2026-10-22, FX-28). Replaced 2026-11-18
+  (plan_corpses.md ruling 9, TODO `corpses #4`): `CosArmorKeepThroughDeath = false`, cosmetic armor goes into the corpse
+  and Cosmetic Armor x Corpse Compat puts it back in the cosmetic slots on Transfer Items (CQ-CMP-15).
 
 ### 2.28 Polymorph in the Sophisticated crafting upgrade
 
@@ -325,13 +346,13 @@ but changed nothing on the server.
 
 ### 2.30 Biome-tinted moss
 
-Moss Block and Moss Carpet take the biome's grass colour (`gameplay/misc #13`), client only. Vanilla moss has no tint
+Moss Block and Moss Carpet take the biome's grass color (`gameplay/misc #13`), client only. Vanilla moss has no tint
 index, so with `[moss] biomeTint` on (default) `block/MossTint` swaps every moss block / carpet state and item model at
 bake time for `creativecompat:block/moss_block_tinted` / `moss_carpet_tinted` (tint index 0 on a grayscale copy of
 the vanilla texture). Off: nothing is swapped, moss is vanilla. Read at model load (F3+T or restart).
 
 - Tint = `0x738E3A` (the fit that turns the grayscale texture back into vanilla moss, max 13 per channel off on the
-  6 texture colours) times biome grass / Lush Caves grass per channel, scaled by `[moss] tintStrength` (0-1, default
+  6 texture colors) times biome grass / Lush Caves grass per channel, scaled by `[moss] tintStrength` (0-1, default
   1). Moss in Lush Caves stays vanilla green; elsewhere it moves as far as grass does (yellower in deserts and
   savannas, darker in swamps). Uses `BiomeColors.getAverageGrassColor`, so the biome blend radius and anything that
   recolours grass applies.
@@ -344,7 +365,10 @@ the vanilla texture). Off: nothing is swapped, moss is vanilla. Read at model lo
 Immersive Weathering grows fans, wall fans, coral and rarely wet sponge into the water around each vanilla coral
 block (`gameplay/misc #15`). It does this with one data file per kind, `block_growths/<kind>_coral.json`, and the five
 files differ only in the kind name. `tools/gen_ua_coral_growths.py` (`/cdevgen run ua_coral_growths`) copies IW's
-`brain_coral.json` once per living UA coral kind into `kubejs/data/immersive_weathering/block_growths/ua_<kind>_coral.json`.
+`brain_coral.json` once per living UA coral kind into `data/immersive_weathering/block_growths/ua_<kind>_coral.json` of
+Creative Worldgen's `packs/immersive_weathering+upgrade_aquatic/` (since 2026-11-17; before that `kubejs/data/`, which
+logged 11 unknown block id errors in a pack without Upgrade Aquatic, r1116 SQ-PS15-16). That data pack is added only
+while both mods are loaded (`ModDataPacks`), so a change needs a Worldgen rebuild, install and restart.
 It finds the kinds from the UA jar: every kind with a block, coral, fan and wall fan, dead kinds excluded. That gives 11
 kinds: acan, branch, chrome, finger, moss, petal, pillow, prismarine, rock, silk, star.
 
@@ -355,7 +379,7 @@ kinds: acan, branch, chrome, finger, moss, petal, pillow, prismarine, rock, silk
   biome modifier, no mixin), so they only exist where players place them. Prismarine coral generates in every ocean
   (UA's `prismarine_coral` feature, `#minecraft:is_ocean`), so its growth uses that tag.
 - Recipes: UA already turns 4 corals or fans of a kind into its block, so IW's coral block recipes are not copied.
-- Dead coral blocks do not grow, as in IW. Elder prismarine coral is prismarine coral's dead form (user 2026-10-28), so
+- Dead coral blocks do not grow, as in IW. Elder prismarine coral is prismarine coral's dead form (owner, 2026-10-28), so
   it gets no growth either (`DEAD` in the generator).
 - The Weathering and Growth JEI tab picks the files up after `/cdevgen run jei_world` (82 rows before this).
 
@@ -390,7 +414,7 @@ works). Every other character types normally; holding `/` still repeats as in va
 
 ## 3. What the pack changes
 
-Every entry above is a patcherMod mixin or class except 2.6 (KubeJS tag script), 2.14 (exposureBackport) and 2.27 (config only). Mixins on
+Every entry above is a Creative Common mixin or class except 2.6 (KubeJS tag script), 2.14 (exposureBackport) and 2.27 (config only). Mixins on
 mod classes use `remap = false` with the mod's own names; mixins on vanilla classes use SRG names (the pack runs
 reobfuscated with no refmap).
 
@@ -414,7 +438,7 @@ reobfuscated with no refmap).
   `debug.level_random.probe` (default off) swaps in `LevelRandomProbe`, which logs `[LevelRandomProbe]` stack traces of
   off-thread callers (max 20 distinct). Test SQ-LR-01 in [scratch_queue.md](testing/scratch_queue.md). Close F4 once a
   caller is named and fixed, or a long probe session logs none.
-- **F5. Banner compat textures need a jar rebuild** for a new pattern mod: both generators write patcherMod resources,
+- **F5. Banner compat textures need a jar rebuild** for a new pattern mod: both generators write Creative Common resources,
   so they're deliberately not in `/cdevgen` (`generators.json` `_readme`).
 - **F6.** FIXED 2026-10-19 (javadoc added). **`CopperPickaxeItemMixin` had no javadoc**, unlike every other mixin.
 
@@ -430,7 +454,7 @@ reobfuscated with no refmap).
 
 ## 5. File map
 
-All in patcherMod `src/main/java/com/SaintAlfonzo/creativeengineering/` unless noted:
+All in Creative Common `src/main/java/com/SaintAlfonzo/creativeengineering/` unless noted:
 - 2.32 `mixin/FallingBlockWaterSplashMixin`
 - 2.1 `mixin/ForgivingVoidMixin`, `forgivingvoid/ForgivingVoidBridge`; 2.2 `mixin/BedspreadsBannerPatternMixin`, `mixin/CustomizableElytraBannerPatternMixin`, `compat/BannerPatternAtlasCompat`, [tools/gen_bedspreads_pattern_compat.py](../tools/gen_bedspreads_pattern_compat.py), [tools/gen_elytra_pattern_compat.py](../tools/gen_elytra_pattern_compat.py); 2.3 `mixin/ExcavationDrillItemMixin`, `mixin/DeforesterSawItemMixin`; 2.4 `mixin/SyncGlDebugOutputMixin`.
 - 2.6 [blocktags.js](../kubejs/server_scripts/tags/blocktags.js) lines 6-16; 2.7 `compat/DetailArmorBarCompat`, `compat/ArmorOverflowRenderer`, `mixin/ArmorBarRendererAccessor`, `mixin/ArmorBarRendererOverflowTickMixin`; 2.8 `mixin/SubMenuConfigScreenMixin`, `compat/StringEntry`; 2.9 `mixin/BonemealCharmMixin`, `util/BonemealCharms`, [equipmenttags.js](../kubejs/server_scripts/tags/equipmenttags.js).
@@ -450,113 +474,114 @@ All in patcherMod `src/main/java/com/SaintAlfonzo/creativeengineering/` unless n
 
 ## 7. In-game test suite
 
-- [ ] **FX-01 Forgiving void:** jump into the void at 1000, 0, 1000 in the Overworld → land 20-25 blocks closer to 0, 0;
-  repeat → closer again.
-- [ ] **FX-02 Forgiving void config:** `direction = "AWAY"` → each fall lands farther. Put it back.
-- [ ] **FX-03 Bed patterns:** a bed decorated with a Botania and an IE banner pattern → the patterns show on the bed; a
+- [ ] **FX-01 Forgiving void:** jump into the void at 1000, 0, 1000 in the Overworld -> land 20-25 blocks closer to 0, 0;
+  repeat -> closer again.
+- [ ] **FX-02 Forgiving void config:** `direction = "AWAY"` -> each fall lands farther. Put it back.
+- [ ] **FX-03 Bed patterns:** a bed decorated with a Botania and an IE banner pattern -> the patterns show on the bed; a
   vanilla creeper pattern still looks right.
-- [ ] **FX-04 Elytra patterns:** a Customizable Elytra with a Buzzier Bees banner → the pattern shows on the wings.
+- [ ] **FX-04 Elytra patterns:** a Customizable Elytra with a Buzzier Bees banner -> the pattern shows on the wings.
 - [ ] **FX-05 D&D drill on the server:** on the dedicated server, break any block, then mine with the excavation drill
-  → no crash; the drill vein-mines unless sneaking.
-- [ ] **FX-06 D&D saw on the server:** fell a tree with the deforester saw on the dedicated server → whole tree, no crash.
-- [ ] **FX-07 Client exits:** quit the game (NVIDIA, Distant Horizons on) → the Java process ends and ATLauncher comes back.
-- [ ] **FX-08 Axes work:** an iron axe on an oak log → fast; WTHIT shows the axe.
-- [ ] **FX-09 Armor bar icons:** wear terrasteel armor → coloured icons, not grey.
-- [ ] **FX-10 Armor overflow:** a full dragon set → a second row of armor icons above the first; `compact = true` tucks it.
-- [ ] **FX-11 Config text field:** Create's config screen, `[crafting.felsic_sword] potion` → editable text.
-- [ ] **FX-12 Bonemeal charm:** dragon hoe in the off hand, bone meal on saplings 20 times → about half refunded; the hoe
+  -> no crash; the drill vein-mines unless sneaking.
+- [ ] **FX-06 D&D saw on the server:** fell a tree with the deforester saw on the dedicated server -> whole tree, no crash.
+- [ ] **FX-07 Client exits:** quit the game (NVIDIA, Distant Horizons on) -> the Java process ends and ATLauncher comes back.
+- [ ] **FX-08 Axes work:** an iron axe on an oak log -> fast; WTHIT shows the axe.
+- [ ] **FX-09 Armor bar icons:** wear terrasteel armor -> colored icons, not grey.
+- [ ] **FX-10 Armor overflow:** a full dragon set -> a second row of armor icons above the first; `compact = true` tucks it.
+- [ ] **FX-11 Config text field:** Create's config screen, `[crafting.felsic_sword] potion` -> editable text.
+- [ ] **FX-12 Bonemeal charm:** dragon hoe in the off hand, bone meal on saplings 20 times -> about half refunded; the hoe
   loses a little durability.
 - [ ] **FX-13 Ghost blocks:** on the dedicated server, break and place Quark and Every Compat blocks in a section with
-  other changes (an explosion near them) → every change shows; no "Error executing task on Client" in the client log.
-- [ ] **FX-14 Wind vane:** place a Supplementaries wind vane with Breezy installed → it turns, no crash.
-- [ ] **FX-15 Random:** a few hours on the server with Distant Horizons generating → no LegacyRandomSource crash.
-- [ ] **FX-16 Map trades:** level a Lightman's Currency cashier to its map trade in unexplored land → "Working..." map,
+  other changes (an explosion near them) -> every change shows; no "Error executing task on Client" in the client log.
+- [ ] **FX-14 Wind vane:** place a Supplementaries wind vane with Breezy installed -> it turns, no crash.
+- [ ] **FX-15 Random:** a few hours on the server with Distant Horizons generating -> no LegacyRandomSource crash.
+- [ ] **FX-16 Map trades:** level a Lightman's Currency cashier to its map trade in unexplored land -> "Working..." map,
   then a real map, no server freeze.
-- [ ] **FX-17 Title plaque:** rename a chest to a 30-character name, open it with the GUI pack → the plaque stretches;
+- [ ] **FX-17 Title plaque:** rename a chest to a 30-character name, open it with the GUI pack -> the plaque stretches;
   `latest.log` has the overflow line.
-- [ ] **FX-18 Creative inventory:** creative mode, press E → the survival inventory, no freeze.
-- [ ] **FX-19 XP fluid:** fill a Sophisticated Backpack XP pump, drain to a Create tank → Create's liquid experience, 1 mB
+- [ ] **FX-18 Creative inventory:** creative mode, press E -> the survival inventory, no freeze.
+- [ ] **FX-19 XP fluid:** fill a Sophisticated Backpack XP pump, drain to a Create tank -> Create's liquid experience, 1 mB
   per point.
-- [ ] **FX-20 IE recycling:** recycle an iron rod in the IE arc furnace (or JEI) → iron, never air.
+- [ ] **FX-20 IE recycling:** recycle an iron rod in the IE arc furnace (or JEI) -> iron, never air.
 - [ ] **FX-21 Trinket case, any item:** put cobblestone, a sword and a stack of food in a Trinket Case by clicking in
-  its screen, by shift-click and by clicking the stack onto the case item in the inventory → all accepted, a shulker
+  its screen, by shift-click and by clicking the stack onto the case item in the inventory -> all accepted, a shulker
   box and a second Trinket Case too. With the case open, hover an empty case slot and press the hotbar key of the
-  case itself → nothing moves. Close and reopen → contents kept. (Scratch server 2026-10-22: canPlaceItem, slot
+  case itself -> nothing moves. Close and reopen -> contents kept. (Scratch server 2026-10-22: canPlaceItem, slot
   mayPlace and shift-click PASS for every item, the open case refused; the clicks themselves need a client.)
-- [ ] **FX-22 Trinket case sort and search:** open the case with mixed items → Quark's sort button and search bar
-  show; sort → items grouped, none lost; the sort keybind works; search dims non-matching slots; the deposit /
+- [ ] **FX-22 Trinket case sort and search:** open the case with mixed items -> Quark's sort button and search bar
+  show; sort -> items grouped, none lost; the sort keybind works; search dims non-matching slots; the deposit /
   restock buttons move items in and out. (Scratch server: menu is `IQuarkButtonAllowed`, Quark's transfer handler
   accepts it, a sort keeps every count and packs to the front, NBT read back 132 of 132: PASS.)
 - [ ] **FX-23 Trinket case equip:** a trinket in the case still quick-equips from its screen; cobblestone doesn't.
-- [x] **FX-24 Config off:** `trinketCaseAnyItem = false`, restart → only trinkets, rods, mana items and curios
+- [x] **FX-24 Config off:** `trinketCaseAnyItem = false`, restart -> only trinkets, rods, mana items and curios
   (shulker boxes, through Shulker Box Slot) fit; the open case still refused. Scratch server PASS 2026-10-22.
-- [ ] **FX-25 JEI tooltip search needs `$`** (client only): in JEI type `edible`: no items match by tooltip text alone; `$edible`
+- [ ] **FX-25 JEI tooltip search needs `$`:** (client only) in JEI type `edible`: no items match by tooltip text alone; `$edible`
   matches. Name search still works without a prefix. `jei-client.ini TooltipSearchMode = REQUIRE_PREFIX`
   (2026-10-22).
-- [ ] **FX-26 Breezy wind particles** (client only): above y 83 in the open (sea level + 20), wind particles show about 3 times as
+- [ ] **FX-26 Breezy wind particles:** (client only) above y 83 in the open (sea level + 20), wind particles show about 3 times as
   often as before (`breezy-client.toml` frequencies x3: 0.015 / 0.03 / 0.045, 2026-10-22).
 - [ ] **FX-27 Chalk symbols unlocked** (the server's unlock list: scratch server PASSED 2026-10-22, SQ-GM-06, every special symbol unlocked for a new fake player; the symbol screen and drawing:
   client): a new player with no advancements opens the chalk symbol menu (sneak-use
   chalk): Skull, Cross, Heart, Check, Pickaxe and House are all selectable and draw. `chalk-common.toml` every
   `*UnlockAdvancement = ""` (2026-10-22).
-- [ ] **FX-28 Cosmetic armor kept on death** (real player death, in game): wear a cosmetic helmet, die: it is still in the cosmetic slot after
+- [ ] **FX-28 Cosmetic armor kept on death:** (real player death, in game) wear a cosmetic helmet, die: it is still in the cosmetic slot after
   respawn, not in the corpse. Then set `CosArmorKeepThroughDeath = false`, restart, die: it is in the corpse and goes
   back to the cosmetic slot when the corpse is opened (no config change shipped; checks the existing setup).
+  Superseded 2026-11-18: the keep option is off (plan_corpses.md ruling 9); CQ-CMP-15 checks the new setup.
 - [ ] **FX-29 Drops into the inventory** (vein mining needs the client keybind: in game; Auto Pickup on: scratch server PASSED 2026-10-22,
   SQ-GM-08): vein-mine 20 stone or dirt with room in the inventory: every drop is in the
   inventory, none on the ground. With a full inventory: the drops lie at your feet.
-- [ ] **FX-30 Undo works** (in game): right after FX-29 (inventory case), `/undo_excavation`: the blocks come back and the
+- [ ] **FX-30 Undo works:** (in game) right after FX-29 (inventory case), `/undo_excavation`: the blocks come back and the
   drops leave the inventory; message "Excavation undone" (OE's text).
-- [ ] **FX-31 Cooldown** (rule and message: scratch server PASSED 2026-10-22, SQ-GM-08; the real command: in game): vein-mine twice, undo, undo again at once: refused, "You can undo another vein mine in 5 s"
+- [ ] **FX-31 Cooldown:** (rule and message: scratch server PASSED 2026-10-22, SQ-GM-08; the real command: in game) vein-mine twice, undo, undo again at once: refused, "You can undo another vein mine in 5 s"
   (or 4). After 5 s it works. A refused undo (FX-32) starts no cooldown.
-- [ ] **FX-32 Denied blocks** (rule and message per block: scratch server PASSED 2026-10-22, SQ-GM-08, iron ore, deepslate coal ore, diamond block, budding amethyst, spawner, ancient debris, chest refused; the real command: in game): vein-mine iron ore (or coal ore, deepslate ores), undo: refused, "This vein mine can't
+- [ ] **FX-32 Denied blocks:** (rule and message per block: scratch server PASSED 2026-10-22, SQ-GM-08, iron ore, deepslate coal ore, diamond block, budding amethyst, spawner, ancient debris, chest refused; the real command: in game) vein-mine iron ore (or coal ore, deepslate ores), undo: refused, "This vein mine can't
   be undone: it broke Iron Ore." Same with a few Blocks of Iron, budding amethyst (silk-touch-free mining, it
   drops nothing), and two chests side by side.
-- [ ] **FX-33 XP once** (in game; the offline-player guard on the same restore: scratch server PASSED 2026-10-22, SQ-GM-08): note your XP, vein-mine sculk without Silk Touch (not denied, drops XP; ores are denied),
+- [ ] **FX-33 XP once:** (in game; the offline-player guard on the same restore: scratch server PASSED 2026-10-22, SQ-GM-08) note your XP, vein-mine sculk without Silk Touch (not denied, drops XP; ores are denied),
   note the gain, undo: your XP drops by that gain once, not more (a large vein mine restores over several ticks).
-- [x] **FX-34 Config** (both keys: scratch server PASSED 2026-10-22, SQ-GM-05, chest allowed and no cooldown after the restart): `[vein_undo] cooldownSeconds = 0` in `creativeengineering-common.toml`, restart: undos back to
+- [x] **FX-34 Config:** (both keys: scratch server PASSED 2026-10-22, SQ-GM-05, chest allowed and no cooldown after the restart) `[vein_undo] cooldownSeconds = 0` in `creativeengineering-common.toml`, restart: undos back to
   back work. `denyBlockEntities = false`: two chests can be undone.
-- [ ] **FX-35 Backpack Polymorph choice** (in game): backpack with a crafting upgrade, open its tab, fill the grid with
+- [ ] **FX-35 Backpack Polymorph choice:** (in game) backpack with a crafting upgrade, open its tab, fill the grid with
   a recipe that has two outputs (e.g. a conflicting plank or slab recipe; JEI shows both). The Polymorph button
   shows right of the result slot; pick the other output: the result slot changes, taking it gives that item and
   uses the grid as that recipe does. Shift-click crafts the picked one repeatedly.
-- [ ] **FX-36 Button follows the tab** (in game): close the crafting tab: the button is gone and its spot takes no
+- [ ] **FX-36 Button follows the tab:** (in game) close the crafting tab: the button is gone and its spot takes no
   clicks. Reopen: button back next to the result slot. With an unambiguous recipe the button stays hidden.
-- [ ] **FX-37 Reopen and second upgrade** (in game): leave a conflicting recipe in the grid, close and reopen the
+- [ ] **FX-37 Reopen and second upgrade:** (in game) leave a conflicting recipe in the grid, close and reopen the
   backpack: button and list come back without touching the grid. With two crafting upgrades holding different
   conflicting grids, switching tabs shows each grid's own list.
-- [ ] **FX-38 No regressions** (in game): normal crafting in the upgrade (including a recipe with a remainder, e.g. a
+- [ ] **FX-38 No regressions:** (in game) normal crafting in the upgrade (including a recipe with a remainder, e.g. a
   bucket recipe), the vanilla crafting table's Polymorph button, and JEI transfer into the upgrade grid all work.
-- [ ] **FX-39 Engineer's Crafting Table choice** (in game): fill the IE Engineer's Crafting Table grid with a recipe
+- [ ] **FX-39 Engineer's Crafting Table choice:** (in game) fill the IE Engineer's Crafting Table grid with a recipe
   that has two outputs (JEI shows both). The Polymorph button shows right of the result frame, clear of the title;
   pick the other output: the result changes, taking it gives that item. Shift-click crafts the picked one repeatedly.
   Close and reopen with the grid still filled: the button and list come back without touching the grid.
-- [ ] **FX-40 Crafting Terminal choice** (in game): same in a Pretty Pipes Crafting Terminal (needs a pipe network).
+- [ ] **FX-40 Crafting Terminal choice:** (in game) same in a Pretty Pipes Crafting Terminal (needs a pipe network).
   The button sits right of the result frame and covers no grid slot or the Request button. Reopen with the grid
   filled: the list comes back.
-- [ ] **FX-41 Shared terminal** (in game, two players): both open one Crafting Terminal with a conflicting grid; each
+- [ ] **FX-41 Shared terminal:** (in game, two players) both open one Crafting Terminal with a conflicting grid; each
   picks a different output: each sees and takes their own pick.
-- [ ] **FX-42 No regressions** (in game): plain crafting in both (no button with an unambiguous recipe), the vanilla
+- [ ] **FX-42 No regressions:** (in game) plain crafting in both (no button with an unambiguous recipe), the vanilla
   crafting table's Polymorph button, JEI transfer into both grids, Crafting Terminal ghost items and Request button.
-- [ ] **FX-43 Moss follows the biome** (in game, client): place moss block and moss carpet in Plains, Desert, Swamp
+- [ ] **FX-43 Moss follows the biome:** (in game, client) place moss block and moss carpet in Plains, Desert, Swamp
   and Lush Caves: they match the grass shade of each (desert yellower, swamp darker, Lush Caves the vanilla green).
-  Across a biome border the colour blends like grass. Breaking particles share the tint.
-- [ ] **FX-44 Moss items and off switch** (in game, client): moss in the inventory, JEI and in hand is the vanilla
+  Across a biome border the color blends like grass. Breaking particles share the tint.
+- [ ] **FX-44 Moss items and off switch:** (in game, client) moss in the inventory, JEI and in hand is the vanilla
   green, not gray. Set `[moss] biomeTint = false`, F3+T: placed moss is vanilla everywhere. `tintStrength = 0.5`, F3+A:
   moss shifts half as far.
-- [ ] **FX-45 Moss renders with shaders and Embeddium** (in game, client): no z-fighting, no missing texture, carpet
+- [ ] **FX-45 Moss renders with shaders and Embeddium:** (in game, client) no z-fighting, no missing texture, carpet
   sides still 1 px.
-- [ ] **FX-47 Ghost blocks after the long-shift encoder** (scratch server + client, then the live server): repeat
+- [ ] **FX-47 Ghost blocks after the long-shift encoder:** (scratch server + client, then the live server) repeat
   FX-13 (an explosion among Quark / Every Compat blocks, high state ids) and a few vanilla blocks (low ids): every
   change shows; no "Error executing task on Client"; with `[debug.block_state_sync] enabled` no unresolved id.
-- [ ] **FX-48 Upgrade Aquatic coral grows** (scratch server, then in game): in a warm ocean, `/gamerule randomTickSpeed
+- [ ] **FX-48 Upgrade Aquatic coral grows:** (scratch server, then in game) in a warm ocean, `/gamerule randomTickSpeed
   1000`, place an acan coral block under water with open water around it: within a few minutes acan wall fans appear
   on its sides and acan fans or acan coral on top, rarely a wet sponge; growth stops once 6 or more surround it. A
   prismarine coral block in a cold or plain ocean grows prismarine fans the same way; an acan block there does not.
   A dead acan coral block and an elder prismarine coral block grow nothing. After `/cdevgen run jei_world`, the Weathering and Growth tab has a row per UA
   kind.
-- [ ] **FX-49 Falling block splash** (in game, client): over a pool, drop an anvil from height (`/summon falling_block ~ ~20 ~ {BlockState:{Name:"minecraft:anvil"},HurtEntities:1b}`) and sand from 2 blocks up. Each splashes once on entering the water (Effective splash model, droplets, splash sound) and the high drop splashes larger. No splash when it lands on dry ground; the block is not pushed sideways by the water.
-- [x] **FX-50 Chat key not typed** (PASS, owner observed in play 2026-11-13: no doubled key; the hold and rebind sub-checks were not reported separately) (in game, client): press `/` 30 times to open chat (Escape between), at normal
+- [ ] **FX-49 Falling block splash:** (in game, client) over a pool, drop an anvil from height (`/summon falling_block ~ ~20 ~ {BlockState:{Name:"minecraft:anvil"},HurtEntities:1b}`) and sand from 2 blocks up. Each splashes once on entering the water (Effective splash model, droplets, splash sound) and the high drop splashes larger. No splash when it lands on dry ground; the block is not pushed sideways by the water.
+- [x] **FX-50 Chat key not typed:** (PASS, owner observed in play 2026-11-13: no doubled key; the hold and rebind sub-checks were not reported separately) (in game, client): press `/` 30 times to open chat (Escape between), at normal
   and fast tapping. Chat always opens with a single `/`. Same with T: always empty. Type `/` again in an open chat:
   a second `/` appears. Hold `/` in an open chat: it repeats. Rebind Command to `.` in Controls: `.` opens chat with
   `/` and no `.`. No error naming `ChatOpen` in `logs/latest.log`.
@@ -567,15 +592,15 @@ All in patcherMod `src/main/java/com/SaintAlfonzo/creativeengineering/` unless n
   armor bar, config text field, bonemeal charm, thread-safe random, creative menu, XP merge, IE tags, copper pickaxe;
   shipped with 1.0.3.
 - 2026-10-02: map trades through Async Locator (1.0.3); Exposure kick and refmap (1.0.4).
-- 2026-10-05 to 10-11: ghost blocks, Breezy compat, tooltip fixes, title plaque (staged for 1.0.5, shipped in 1.0.6).
+- 2026-10-05 to 2026-10-11: ghost blocks, Breezy compat, tooltip fixes, title plaque (staged for 1.0.5, shipped in 1.0.6).
 - 2026-10-18: this writeup; findings F1 to F6; tests FX-01 to FX-20. No code changed.
-- 2026-10-19: catalogue entries 2.20 to 2.23 for the fixes in 1.0.7 (Quark sort, Exposure viewfinder, grass slab
+- 2026-10-19: catalog entries 2.20 to 2.23 for the fixes in 1.0.7 (Quark sort, Exposure viewfinder, grass slab
   crash) and 1.0.8 (IE hammer); each keeps its tests in its own writeup.
-- 2026-10-19: F1 and F6 fixed (ForgivingVoidMixin javadoc, CopperPickaxeItemMixin javadoc; source only, ship with the next patcherMod build).
+- 2026-10-19: F1 and F6 fixed (ForgivingVoidMixin javadoc, CopperPickaxeItemMixin javadoc; source only, ship with the next Creative Common build).
 - 2026-10-22: 2.25 Trinket Case any item plus Quark sort / search (`recipes/magic #3`); tests FX-21 to FX-24.
 - 2026-10-22: 2.25 scratch server run (`tools/trinket_case_probe.js`): shulker boxes were accepted even with the
   exclusion, through Botania's curio check. User decision: any item, shulker boxes and other cases included. The open
-  case's own stack is refused instead (hotbar-swap loss). patcherMod 1.1.01 md5 37bb7049, all checks PASS, config
+  case's own stack is refused instead (hotbar-swap loss). Creative Common 1.1.01 md5 37bb7049, all checks PASS, config
   on and off.
 - 2026-10-22: chalk symbols always unlocked (`gameplay/misc #8`): Chalk's unlock advancements never fire because the
   pack drops every advancement, so Skull, Heart, Pickaxe and House could not be unlocked. Config only; FX-27.
@@ -583,6 +608,8 @@ All in patcherMod `src/main/java/com/SaintAlfonzo/creativeengineering/` unless n
   `CosArmorKeepThroughDeath` (on) is the keep option; when off, its drops join `LivingDropsEvent` before Corpse
   collects at LOWEST, and Cosmetic Armor x Corpse Compat puts them back in the cosmetic slots. User decision: no
   second "corpse takes it anyway" option, keep the default. FX-28.
+- 2026-11-18: FX-28 superseded (owner): cosmetic armor goes into the corpse (`CosArmorKeepThroughDeath = false`, not
+  applied yet), shown on the corpse model and in its own corpse screen section; plan_corpses.md section 3.3, `corpses #4`.
 - 2026-10-22: 2.26 Ore Excavation undo rules (`gameplay/misc #12`): cooldown, denied-block tag, block-entity
   refusal, Auto Pickup on with drops inserted straight into the inventory, XP taken once, offline-player crash
   guard. Built, not run in game; FX-29 to FX-34.
@@ -593,10 +620,10 @@ All in patcherMod `src/main/java/com/SaintAlfonzo/creativeengineering/` unless n
 - 2026-10-22: 2.28 Polymorph in the Sophisticated crafting upgrade; tests FX-35 to FX-38. Built, not run in game.
 - 2026-10-22: 2.29 Polymorph in the IE Engineer's Crafting Table and the Pretty Pipes Crafting Terminal, after an audit of
   crafting screens Polymorph misses (gaps listed in 2.29); tests FX-39 to FX-42. Built, not run in game.
-- 2026-10-23: 2.30 biome-tinted moss (patcherMod 1.1.02, in `mods/`); tests FX-43 to FX-45. Built, not run in game.
+- 2026-10-23: 2.30 biome-tinted moss (Creative Common 1.1.02, in `mods/`); tests FX-43 to FX-45. Built, not run in game.
 - 2026-10-24: planned from the scratchpad: IW growths for Upgrade Aquatic coral (`gameplay/misc #15`). No code changed.
 - 2026-10-26: F2 fixed (TODO `server #6`): `SectionUpdateEncodeFixMixin` writes the multi-block packet with a long
-  shift instead of masking, no 2^20 ceiling. patcherMod 1.1.03 in `mods/`, not run; FX-47.
+  shift instead of masking, no 2^20 ceiling. Creative Common 1.1.03 in `mods/`, not run; FX-47.
 - 2026-10-26: F3 closed: version-pinned fixes tracked in [deploy.md](deploy.md) "Mod updates" plus a staging warning; 2.8 corrected (the text-field mixin is silent on a renamed lambda, not loud).
 - 2026-10-28: 2.31 Upgrade Aquatic coral growth (`gameplay/misc #15`): 11 IW growth files from a `/cdevgen` generator; prismarine in every ocean, elder prismarine treated as dead. Data only, not run; FX-48.
 - 2026-10-28: 2.32 falling block water splash: client mixin calls `doWaterSplashEffect` once on entering water (Effective draws it); FallingBlockEntity only. Built, not run; FX-49.
@@ -630,4 +657,4 @@ client, `/reload` is not enough. `[-]` and `[/]` are the owner's partial marks, 
 - [ ] **N-08 Quark Engineering stairs:** the sawmill recipes for the quark trio (blossom, ancient, azalea) stairs in JEI are the
   pack's only ones; the bookshelf recipes remain.
 - [ ] **N-09 Food types:** Cheese Pasta and the sweet entries changed in `food_types.json`: hover them, the type line and AppleSkin
-  values match their neighbours (spot check three).
+  values match their neighbors (spot check three).

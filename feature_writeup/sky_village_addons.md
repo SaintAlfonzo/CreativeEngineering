@@ -5,6 +5,16 @@ Status: BUILT 2026-10-30 (templates, pools, swap table; data only, `/reload` is 
 Goal: the Sky Villages addon houses spawn in the pack's existing sky villages (`skyvillages:skyvillage`), built from
 blocks the pack has, with no new structure, structure set or biome change.
 
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=2fbdbf5701c6 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `skyvillages #1` | Testing | S~ C P | Sky Villages addon support (Brewin, Vinery, Farmer's Delight) |
+<!-- generated:status_index end open_work -->
+
 ## 1. What is there (read 2026-10-30)
 
 - Sky Villages is a datapack in `kubejs/data/skyvillages/` (ported 2026-09-27 from
@@ -19,7 +29,7 @@ blocks the pack has, with no new structure, structure set or biome change.
 | --- | --- | --- | --- | --- |
 | `SkyVillages-FarmersDelightCompat-1.20.1-1.0.3` | 3 houses (`farmersdelight/sky_village_farmersdelight_farm_0..2`) | 3120 (1.19.2) | `farmersdelight` (24 ids) | all 24 exist (CD member `repackedFarmers`) |
 | `SkyVillages-LetsDoVinery-1.20.1-1.0.4` | 3 houses (`letsdo_vinery/sky_village_letsdo_vinery_0..2`) | 3465 (1.20.1) | `vinery` (32 ids) | 21 exist; 11 are 1.5.5 names the port registers under 1.3.10 ids (2.2) |
-| `SkyVillages-LetsDoBrewery-1.20.1-1.0.4.1` | 2 houses + 9 deco pieces (2x2x2) | 3465 | `brewery` (31 ids) | **none**: Let's Do Brewery is not in the pack (Brewin' and Chewin' is a different mod) |
+| `SkyVillages-LetsDoBrewery-1.20.1-1.0.4.1` | 2 houses + 9 deco pieces (2x2x2) | 3465 | `brewery` (31 ids) | **none**: Let's Do Brewery is not in the pack (Brewin' & Chewin' is a different mod) |
 
 - Every house has the same jigsaws as the base houses (`skyvillages:house` to bridges, `villager_1` to the villager
   pool, and some `deco_part_0` to `skyvillage_deco`), so they drop into the existing pools without edits.
@@ -92,15 +102,15 @@ New house entries use `skyvillages:house_processor` like the 13 base houses; dec
 
 Placed foods are set full. Facing on the Brewery bench to Vinery chair swap is unchecked (SVA-05).
 
-Hops (user, 2026-10-30): ripe jungle red grape lattices. A lattice only survives with a full face behind it (opposite
-its `facing`; any neighbour update otherwise breaks it and drops grapes), so the `attach` rule sets facing per block:
-away from an adjacent full block, else back to back with a neighbouring lattice (each panel holds the other; a maximum
+Hops (owner, 2026-10-30): ripe jungle red grape lattices. A lattice only survives with a full face behind it (opposite
+its `facing`; any neighbor update otherwise breaks it and drops grapes), so the `attach` rule sets facing per block:
+away from an adjacent full block, else back to back with a neighboring lattice (each panel holds the other; a maximum
 matching, wall-backed lattices may partner the rest), else air. In `letsdo_brewery_0`: 24 hops blocks, 20 lattices
 (16 back to back, 4 on a wall), 4 air (7 lattices in the y 18 layer leave one over; three are boxed in by air or the
 keg). Set `"unsupported": "keep"` to keep those as fragile lattices. Every lattice in the new templates (the Vinery
 houses' too) passes the survival rule offline.
 
-Dried barley and corn (user, 2026-10-30): hanging herbs wanted, from Dusty Decorations if it is in the pack. It is not
+Dried barley and corn (owner, 2026-10-30): hanging herbs wanted, from Dusty Decorations if it is in the pack. It is not
 (`disabledmods/`), and it has no herb block anyway (its hanging pieces are cod, salmon, knives, pans and a lasso).
 2026-10-31 (user, TODO scratchpad "hanging herb variations (fantasy furniture)"): both now become Fantasy Furniture
 6.7.0's `fantasyfurniture:decorations/hanging_herbs`, its only herb block (one look, no variants), facing kept. Six

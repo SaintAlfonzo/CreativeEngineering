@@ -1,8 +1,7 @@
 // requires: creativedelight
-// Food and drink fluid subtags (forge:fluid + forge:fluid/<subtag>).
-// Moved from the pack's server_scripts/tags/fluidtags.js 2026-11-01 (creative_split.md 7.6, wave 4), rows
-// unchanged. Only adds: running after the pack's tag scripts gives the same contents (nothing removes from these tags).
-// The pack's dead-placeholder clearAll there names none of these fluids.
+// Food and drink fluid subtags (forge:fluid + forge:fluid/<subtag>). Only adds: running after the pack's tag scripts
+// gives the same contents (nothing removes from these tags). The pack's dead-placeholder clearAll there names none of
+// these fluids.
 ServerEvents.tags('fluid', e => {
 	if (!global.CD) return
 	var t = global.tags
@@ -28,6 +27,8 @@ ServerEvents.tags('fluid', e => {
 		['forge:fluid/turnip_water', f.turnip_water],
 		['forge:fluid/egg_solution', f.egg_solution],
 		['forge:fluid/frosting', f.frosting],
+		['forge:fluid/syrup', f.syrup],
+		['forge:fluid/bone_broth', f.bone_broth],
 		['forge:fluid/milk_coffee', f.milk_coffee],
 		['forge:fluid/honey_coffee', f.honey_coffee],
 		['forge:fluid/chocolate_coffee', f.chocolate_coffee],
@@ -40,5 +41,5 @@ ServerEvents.tags('fluid', e => {
 		['forge:fluid/berry_matcha_latte', f.berry_matcha_latte],
 		['forge:fluid/yeast_culture', f.yeast_culture],
 		// G5 end
-	].forEach(([tag, fluid]) => t.addFluid(e, tag, fluid))
+	].forEach(([tag, fluid]) => { if (fluid) t.addFluid(e, tag, fluid) })  // f.syrup, f.bone_broth are absent until Common's dict has them
 })

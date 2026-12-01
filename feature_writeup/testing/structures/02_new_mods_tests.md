@@ -12,7 +12,7 @@ correctness part was run.
 
 - Scratch dedicated server in the session scratchpad: Trash `CreEngServer` libraries; instance `kubejs/`,
   `config/`, `defaultconfigs/` copied; 373 mods symlinked (mod_sides.md server/both rows plus the 4 unlisted jars
-  `campsite_structures`, `restApi`, `rsec`, `unlitcampfire`). patcherMod = `development/patcherMod/build/libs/
+  `campsite_structures`, `restApi`, `rsec`, `unlitcampfire`). Creative Common = `development/creativeCommon/build/libs/
   creativeengineering-1.0.6.jar` built 2026-10-14 01:28. The jar in `mods/` was not used.
 - Seed 8675309, `max-tick-time=-1`, view distance 6, `asyncLocatorThreads = 4`.
 - Scratch toml (server copy only): earth fill `log = ALL`, meta structures `log = true`, placement priority
@@ -25,7 +25,7 @@ correctness part was run.
     (92% land, 35 biomes).
 - Offline analysis (scratchpad scripts, not in the repo):
   - The structure starts, entities and biomes were read straight from the region files.
-  - Biome checks use the point vanilla checks: the centre of the jigsaw start piece, at its floor.
+  - Biome checks use the point vanilla checks: the center of the jigsaw start piece, at its floor.
   - The peaceful-radius check reimplements `PlacementPriority.withinRadius`: piece boxes, radius x 16 blocks, XZ
     only, touching counts.
 
@@ -38,8 +38,8 @@ correctness part was run.
 | ST-172 | PASSED | Each camp kind only ever uses its own templates; mobs present |
 | ST-173 | PASSED | Passive camps keep a witch hut, dungeons, a vehicle, outposts and hostile camps out at 3 chunks; 0 violations over 78 peaceful / 26 hostile starts |
 | ST-174 | PASSED | Hostile camps dropped at 3 (houses/camps), 5 (villages) and 8 chunks (town metas); 0 violations |
-| ST-175 | PASSED | 0 out-of-fit starts of 5,530; every kept camp 0 over water, 0 over air; fisher on a beach, one shore fisher cancelled |
-| ST-176 | PARTLY | Sizes sensible; undead castle cancelled 4 of 5 over slopes; drum tower "small" (stone base, see 4) |
+| ST-175 | PASSED | 0 out-of-fit starts of 5,530; every kept camp 0 over water, 0 over air; fisher on a beach, one shore fisher canceled |
+| ST-176 | PARTLY | Sizes sensible; undead castle canceled 4 of 5 over slopes; drum tower "small" (stone base, see 4) |
 | ST-177 | PASSED, [game] part left | No `eugene:castle` start; all three castles generate correctly (boss bar needs a client) |
 | ST-178 | PASSED | Undead castle in `surface_dungeons`, kept away by the peaceful radius |
 | ST-179 | PASSED | Red roof castle: no hostile within 8 chunks, no overlap, not pruned, way-sign destination |
@@ -67,14 +67,14 @@ correctness part was run.
 
 ## 4. Open issues (for you)
 
-1. **The undead castle rarely survives:** in area 2, 4 of 5 rolled castles were cancelled by earth fill (huge,
+1. **The undead castle rarely survives:** in area 2, 4 of 5 rolled castles were canceled by earth fill (huge,
    bearded, on slopes in its plains/highlands/taiga fits). The terrain under two of them varies by 30 and 12-15
    blocks. The fifth was dropped by the peaceful radius. Earth fill is doing its job; the options are to narrow
    the fits (for example drop `land/highlands`) or relax its mound limit. Your call.
 2. **Earth fill can't see stone bases:** size and checks count only earth base blocks
    (dirt/sand/gravel/clay/path). The drum tower's 49x45 polished andesite base counts as "small, 10 earth", so it
    could hang over a cliff unchecked. Same family as the piglin camp note from M1.
-   **Fixed in source 2026-10-18** (patcherMod 1.0.7, DEPLOYED 2026-10-18): opt-in structure tag `earth_fill/stone_base` (the drum tower) counts stone and brick
+   **Fixed in source 2026-10-18** (Creative Common 1.0.7, DEPLOYED 2026-10-18): opt-in structure tag `earth_fill/stone_base` (the drum tower) counts stone and brick
    bases too. [structure_tuning.md](../../structure_tuning.md) 3.23 item 6, ST-197.
 3. **Census reports every slot "known":** `/cwglocate census` on fresh land showed no prediction path, so its
    false-negative column means nothing yet. Check before Phase 6.
@@ -95,6 +95,6 @@ correctness part was run.
 - `/reload` removes Chunky's commands; restart the server instead.
 - In chunks that stopped at `structure_starts` (/locate answers), the region biomes are placeholders. Read the
   biome source instead (a scratch probe calling `getNoiseBiome`, no chunk load).
-- Jigsaw starts are biome-checked at the centre of the start piece, not the chunk corner.
+- Jigsaw starts are biome-checked at the center of the start piece, not the chunk corner.
 - A Chunky square of radius 800 takes 25-34 min in this pack (5-12 chunks/s).
 - Send console commands one at a time to a busy server. 15 commands sent 1 s apart lost the last 6.

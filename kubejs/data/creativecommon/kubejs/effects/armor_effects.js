@@ -1,13 +1,12 @@
-// Creative Common since 2026-11-06 (plan_cb_polish.md 2), from Creative Brewing; before that the pack's server_scripts/magic/armor_effects.js.
-// Applies global.armorEffects (Common startup effects/armor_effects.js; rows in Equipment gear_effects.js) piece()/set()
-// effects every tick to whichever players have the matching armor equipped, and its
-// mount() effects to whichever horses have the matching horse armor equipped.
+// Creative Common (plan_cb_polish.md 2). Applies global.armorEffects (Common startup
+// effects/armor_effects.js; rows in Equipment gear_effects.js) piece()/set() effects every tick to whichever players
+// have the matching armor equipped, and its mount() effects to whichever horses have the matching horse armor equipped.
 // Tooltip text for the same data lives in Common client effects/armor_effects_tooltip.js.
 //
 // Each matching effect is (re)applied every tick as a short, continuously-refreshed
 // MobEffectInstance — same "while worn, effectively infinite" idiom Create: Deep
 // Dark's own echo-armor set bonus uses (EchoArmorEffectProcedure, reapplied every
-// tick at a fixed 60-tick duration — see patcherMod's EchoArmorEffectProcedureMixin).
+// tick at a fixed 60-tick duration — see Creative Common's EchoArmorEffectProcedureMixin).
 // ambient=false, visible=false by default (spec.visible: true opts back in) so the
 // bonus doesn't spam a HUD potion icon — the tooltip is the intended indicator,
 // same as CDD's own hidden set-bonus effects.
@@ -15,6 +14,9 @@
 const $MobEffectInstance = Java.loadClass('net.minecraft.world.effect.MobEffectInstance')
 const $EquipmentSlot = Java.loadClass('net.minecraft.world.entity.EquipmentSlot')
 const $AbstractHorse = Java.loadClass('net.minecraft.world.entity.animal.horse.AbstractHorse')
+// Marks each effect applied to a player as gear-held, so the inventory effect list shows it in its permanent column
+// (plan_diet_books_r2.md B2; mark() ignores horses). Own name: all server scripts share one top-level scope.
+const $ArmorGearMarks = Java.loadClass('com.SaintAlfonzo.creativecommon.effect.GearEffectMarks')
 
 const ARMOR_SLOTS = [$EquipmentSlot.HEAD, $EquipmentSlot.CHEST, $EquipmentSlot.LEGS, $EquipmentSlot.FEET]
 const REFRESH_TICKS = 40 // 2 sec — reapplied every tick, just a buffer against a brief server hiccup
@@ -26,15 +28,8 @@ const REFRESH_TICKS = 40 // 2 sec — reapplied every tick, just a buffer agains
 // uses, so it's stable across mods without needing a mixin.
 const HORSE_ARMOR_SLOT = 401
 
-// patcherMod's CEConfig, for perf.mountEffectIntervalTicks (how often the horse pass below runs).
-// Null if the mod isn't on the classpath; the pass then uses MOUNT_INTERVAL_DEFAULT.
-const $ArmorFxCEConfig = (function () {
-	try {
-		return Java.loadClass('com.SaintAlfonzo.creativecommon.CommonConfig')
-	} catch (err) {
-		return null
-	}
-})()
+// [perf] mountEffectIntervalTicks in creativecommon-common.toml: how often the horse pass below runs. Read through
+// global.NCH.cfgValue; MOUNT_INTERVAL_DEFAULT when the value cannot be read.
 const MOUNT_INTERVAL_DEFAULT = 100
 
 // A refresh that extends an effect re-runs its attribute modifiers (LivingEntity.onEffectUpdated),
@@ -46,6 +41,7 @@ function applyEffects(target, effects, durationTicks) {
 		var me = global.armorEffects._resolveEffect(spec.effect)
 		if (!me) return
 		target.addEffect(new $MobEffectInstance(me, durationTicks || REFRESH_TICKS, spec.amplifier || 0, false, spec.visible === true))
+		$ArmorGearMarks.mark(target, me)
 	})
 	if (target.getHealth() < health) target.setHealth(Math.min(health, target.getMaxHealth()))
 }
@@ -55,7 +51,8 @@ PlayerEvents.tick(event => {
 	if (!player || player.getLevel().isClientSide()) return
 
 	var AE = global.armorEffects
-	if (!AE) return
+	// nothing registered (Common alone): no slot reads or strings per player per tick (publish_readiness.md PR-CC-16)
+	if (!AE || (!AE.SETS.length && !Object.keys(AE.PIECES).length)) return
 
 	var worn = []
 	ARMOR_SLOTS.forEach(slot => {
@@ -93,7 +90,7 @@ ServerEvents.tick(event => {
 	if (!AE || !Object.keys(AE.MOUNTS).length) return
 
 	var server = event.getServer()
-	var interval = $ArmorFxCEConfig ? $ArmorFxCEConfig.PERF.mountEffectIntervalTicks.get() : MOUNT_INTERVAL_DEFAULT
+	var interval = global.NCH.cfgValue('creativecommon:PERF.mountEffectIntervalTicks', MOUNT_INTERVAL_DEFAULT)
 	if (server.getTickCount() % interval !== 0) return
 
 	server.getAllLevels().forEach(level => {

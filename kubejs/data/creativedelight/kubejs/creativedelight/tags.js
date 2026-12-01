@@ -1,7 +1,6 @@
 // requires: creativedelight
-// Pack-native food and cooking item tags: powdered sugar, cornmeal, bakeware (moved from the pack's
-// server_scripts/tags/cookingtags.js 2026-10-25, rows unchanged). Shared tags are split by the mod owning each
-// entry: the other entries are in that mod's tags.js beside this folder.
+// Pack-native food and cooking item tags: powdered sugar, cornmeal, bakeware. Shared tags are split by the mod
+// owning each entry: the other entries are in that mod's tags.js beside this folder.
 ServerEvents.tags('item', e => {
 	if (!global.CD) return
 	var t = global.tags
@@ -17,6 +16,9 @@ ServerEvents.tags('item', e => {
 	t.add(e, i.any_sweetener_brewing, [i.sugar, i.powdered_sugar, i.honey_bottle, i.honeycomb])
 	t.add(e, i.any_sweetener_plain, [i.sugar, i.powdered_sugar])
 
+	// edible seeds (dishes/ingredients #40): eaten raw (values: CD startup creativedelight/edible_seeds.js) and taken by
+	// recipes that need a seed for a food (trail mix, stuffed cantaloupe). Corn: Corn Delight's kernels.
+	t.add(e, i.t_edible_seeds, [i.sunflower_seeds, i.pumpkin_seeds, i.oat_seeds, i.mixed_seeds, i.corn_seeds]) // G5
 	// cornmeal: its own flour tag, plus the "flour or cornmeal" tag pancakes, pies and cakes take (TODO dishes/ingredients #1)
 	t.add(e, i.t_flour_corn, i.cornmeal)
 	t.add(e, i.t_flour_or_cornmeal, [i.flour, i.t_flour_corn])
@@ -26,7 +28,9 @@ ServerEvents.tags('item', e => {
 	t.add(e, i.t_bakeware_cake_pan, i.cake_pan)
 	t.add(e, i.t_bakeware_pie_tin, i.pie_tin)
 	t.add(e, i.t_bakeware_muffin_tin, i.muffin_tin)
+	t.add(e, i.t_bakeware_baking_dish, i.baking_dish)   // glass, baking/baked-goods #30
 	t.add(e, i.t_bakeware, [
 		i.t_bakeware_baking_sheet, i.t_bakeware_cake_pan, i.t_bakeware_pie_tin, i.t_bakeware_muffin_tin,
+		i.t_bakeware_baking_dish,
 	])
 })

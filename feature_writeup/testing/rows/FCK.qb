@@ -1,0 +1,1278 @@
+# Scratch queue rows FCK (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/FCK.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title SQ-FCK farming and cooking batch, 2026-11-07 ([plan_farming_cooking_batch.md](../plan_farming_cooking_batch.md); jars to build and install first: Common, Engineering, Delight, Compat, Brewing, Worldgen; none installed)
+@@date 2026-11-07
+@@jars creativecommon creativedelight creativeworldgen powergrid
+@@sources feature_writeup/plan_farming_cooking_batch.md
+@@prep difficulty=normal spawn-animals=true spawn-npcs=true
+@@text
+@@text Double fridges (`kitchen #36`) not built, no row. Moobloom rules: no row (generator output identical). SQ-FCB-08 (cookware pickup) needs `[qol] cookwareKeepContents = false` now, or expect the stocked item.
+@@text
+@@table
+## SQ-FCK-01 | weeds blacklisted, Rich Farmland fertile; clicks on weeds change nothing; weeds place on three soils
+@group A
+@commands Tag probe `#quark:simple_harvest_blacklisted`, `#immersive_weathering:fertile_blocks`; fake player right-clicks `immersive_weathering:weeds[age=7]` on farmland (empty hand, then iron hoe); places the weeds item on `farmersdelight:rich_soil_farmland`, `farmersdelight:rich_soil`, `immersive_weathering:mulch_block`
+@pass weeds in the blacklist, Rich Farmland in fertile_blocks; the right-clicks change nothing; the weed places on all three soils (CR-108, CR-109 placement half)
+@fails `crop_tags.js` not in the CD jar; `global.has(item.weeds)` false
+@reviewed 2026-11-16
+@from batches/r1113/c3_a1.qb
+# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
+> forceload add 1000 1000 1480 1080
+> execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
+sleep 3
+> cdevtest tag item quark:simple_harvest_blacklisted
+> cdevtest tag block quark:simple_harvest_blacklisted
+> cdevtest tag block immersive_weathering:fertile_blocks
+expect verb=tag kind=(item|block) tag=quark:simple_harvest_blacklisted n=\d+ ids=\S*immersive_weathering:weeds
+expect verb=tag kind=block tag=immersive_weathering:fertile_blocks n=\d+ ids=\S*farmersdelight:rich_soil_farmland
+> setblock 1000 -61 1070 minecraft:farmland[moisture=7]
+> setblock 1000 -60 1070 immersive_weathering:weeds[age=7]
+> clear G
+> pbot use G 1000 -60 1070 up
+> pbot hold G minecraft:iron_hoe 1
+> pbot use G 1000 -60 1070 up
+> cdevtest state 1000 -60 1070
+expect verb=state pos=1000,-60,1070 state="immersive_weathering:weeds\[age=7\]"
+> setblock 1002 -61 1070 farmersdelight:rich_soil_farmland
+> setblock 1004 -61 1070 farmersdelight:rich_soil
+> setblock 1006 -61 1070 immersive_weathering:mulch_block
+> pbot hold G immersive_weathering:weeds 3
+> pbot use G 1002 -61 1070 up
+> pbot use G 1004 -61 1070 up
+> pbot use G 1006 -61 1070 up
+> cdevtest state 1002 -60 1070
+> cdevtest state 1004 -60 1070
+> cdevtest state 1006 -60 1070
+expect verb=state pos=1002,-60,1070 state="?immersive_weathering:weeds\b
+expect verb=state pos=1004,-60,1070 state="?immersive_weathering:weeds\b
+expect verb=state pos=1006,-60,1070 state="?immersive_weathering:weeds\b
+reject \[cdevtest\] .*done=0
+look the blacklist tag the row means may be the item or the block tag (both printed)
+
+## SQ-FCK-02 | pack config: [dandelion_maturing] richSoilTicks = 10, fertileSoilTicks = 5 (fresh-config half: c3_ch1.qb)
+@group A
+@commands `grep -A6 "dandelion_maturing" config/creativedelight-common.toml` on a fresh config dir and on the pack config
+@pass `richSoilTicks = 10`, `fertileSoilTicks = 5`
+@fails old CD jar (defaults 20 / 10)
+@from batches/r1113/c3_a1.qb passed
+shell grep -A6 "dandelion_maturing" config/creativedelight-common.toml | grep -E "richSoilTicks|fertileSoilTicks"
+shell grep -qE "^\s*richSoilTicks = 10" config/creativedelight-common.toml && grep -qE "^\s*fertileSoilTicks = 5" config/creativedelight-common.toml
+
+## SQ-FCK-03 | copper pot on a lit campfire cooks bone broth from bone + glow lichen
+@group A
+@commands Copper pot on a lit campfire; `/data merge block` slot 0 `minecraft:bone`, slot 1 `minecraft:glow_lichen`, container slot `minecraft:bowl`; wait 15 s
+@pass bone broth x2 in the output (the recipe has 2 ingredients, under the pot's 4)
+@fails owner's report stands: find which recipe check rejects it (`CopperPotBlockEntity.getMatchingRecipe`)
+@from batches/r1113/c3_a1.qb
+> setblock 1010 -60 1080 minecraft:campfire[lit=true]
+> setblock 1010 -59 1080 miners_delight:copper_pot
+> data merge block 1010 -59 1080 {Inventory:{Items:[{Slot:0b,id:"minecraft:bone",Count:1b},{Slot:1b,id:"minecraft:glow_lichen",Count:1b},{Slot:5b,id:"minecraft:bowl",Count:2b}]}}
+> data get block 1010 -59 1080
+sleep 20
+> data get block 1010 -59 1080
+expect farmersdelight:bone_broth
+look the second data get shows bone broth in the meal or output slot (row says x2: one bone and one lichen make one cook; judge the count against the recipe yield). If the first data get shows the items under another key than Inventory.Items, the merge missed: BATCH-FAULT
+
+## SQ-FCK-04 | canned oatmeal: two recipes (6 oatmeal; 3 oatmeal + sugar), none with salt or bone broth
+@group A
+@commands Recipe probe for output `creativeengineering:canned_oatmeal`
+@pass two recipes: 6 oatmeal; 3 oatmeal + 1 sugar (`_sugar`); none with salt or bone broth (CN-12)
+@fails old CD jar (can_types member script)
+@reviewed 2026-11-16
+@from batches/r1113/c3_a1.qb
+> cdevtest rdetail canned_oatmeal
+> cdevtest makes creativedelight:canned_oatmeal
+waitlog verb=makes item=creativedelight:canned_oatmeal n=\d+ 30
+expect verb=makes item=creativedelight:canned_oatmeal n=2$
+reject verb=rdetail id=\S*canned_oatmeal.*(salt|bone_broth)
+reject \[cdevtest\] .*done=0
+look two crafting recipes (plain and `_sugar`): 6 oatmeal; 3 oatmeal + sugar
+
+## SQ-FCK-05 | peanut crop age 7: magic peanut about 10 in 20000 rolls, never over 30
+@group A
+@commands Loot probe `vintagedelight:blocks/peanut_crop` with `age=7`, 20000 rolls
+@pass magic peanut about 10 times (0.05 %), never more than 30
+@fails old CD jar (0.01 loot table)
+@reviewed 2026-11-16
+@from batches/r1113/c3_a1.qb
+> setblock 1012 -61 1070 minecraft:farmland[moisture=7]
+> setblock 1012 -60 1070 vintagedelight:peanut_crop[age=7]
+> cdevtest loot 1012 -60 1070 rolls=20000
+waitlog verb=loot (done|error)= 300
+expect verb=loot state="vintagedelight:peanut_crop\[age=7\]" tool=empty rolls=20000 drops=\S*vintagedelight:magic_peanut:([1-9]|[12]\d|30)\b
+reject verb=loot .*done=0
+look magic peanut about 10 (0.05 %)
+
+## SQ-FCK-06 | 3 rich soil -> 1 mulch block, id fertile_soil_from_rich_soil_manual_only
+@group A
+@commands Recipe probe for output `immersive_weathering:mulch_block`
+@pass a shapeless 3 `farmersdelight:rich_soil` -> 1, id `..._fertile_soil_from_rich_soil_manual_only` (RW-31)
+@fails old Engineering jar
+@reviewed 2026-11-16
+@from batches/r1113/c3_a1.qb
+> cdevtest makes immersive_weathering:mulch_block
+> cdevtest rdetail fertile_soil_from_rich_soil_manual_only
+waitlog verb=rdetail text=fertile_soil_from_rich_soil_manual_only n=1 30
+expect verb=makes id=\S*fertile_soil_from_rich_soil_manual_only result=immersive_weathering:mulch_block\*1
+expect verb=rdetail id=\S*fertile_soil_from_rich_soil_manual_only serializer=minecraft:crafting_shapeless result=immersive_weathering:mulch_block\*1 ingredients=farmersdelight:rich_soil,farmersdelight:rich_soil,farmersdelight:rich_soil$
+reject \[cdevtest\] .*done=0
+
+## SQ-FCK-07 | glow lichen in a 9x9-chunk plains box about 3x the control boot (c3_b2.qb, SQ-FCK-07c); no lichen codec error
+@phase worldgen
+@group B (fresh world)
+@commands Fresh world, pregen a 9x9 chunk area around 0,0 in a plains / forest seed; count `minecraft:glow_lichen` blocks (`tools/farm_worldgen_probe.js` block census or WorldEdit `//count`); same on a control boot with the two `kubejs/data/minecraft/worldgen/*/glow_lichen.json` files moved out
+@pass about 3x the control count or more; no `glow_lichen` codec error in latest.log (FL-15)
+@fails JSON codec error (1.19.2 IntProvider shape); a mod's biome lists a different lichen feature
+@reviewed 2026-11-16
+@from batches/r1113/c3_b1.qb
+bootreject glow_lichen.*([Cc]odec|[Ee]rror|Failed)|Failed to parse.*glow_lichen
+> locate biome minecraft:plains
+waitlog nearest minecraft:plains is at|Could not find 300
+capture PL minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {PL1-72} {PL3-72} {PL1+71} {PL3+71}
+sleep 90
+# a count box is at most 262144 blocks (64x64x64): the box runs as slices; the shell prints the summed n per block
+> say FCK07 begin
+> cdevtest count {PL1-72} -64 {PL3-72} {PL1+71} 70 {PL3-61} minecraft:glow_lichen
+> cdevtest count {PL1-72} -64 {PL3-60} {PL1+71} 70 {PL3-49} minecraft:glow_lichen
+> cdevtest count {PL1-72} -64 {PL3-48} {PL1+71} 70 {PL3-37} minecraft:glow_lichen
+> cdevtest count {PL1-72} -64 {PL3-36} {PL1+71} 70 {PL3-25} minecraft:glow_lichen
+> cdevtest count {PL1-72} -64 {PL3-24} {PL1+71} 70 {PL3-13} minecraft:glow_lichen
+> cdevtest count {PL1-72} -64 {PL3-12} {PL1+71} 70 {PL3-1} minecraft:glow_lichen
+> cdevtest count {PL1-72} -64 {PL3} {PL1+71} 70 {PL3+11} minecraft:glow_lichen
+> cdevtest count {PL1-72} -64 {PL3+12} {PL1+71} 70 {PL3+23} minecraft:glow_lichen
+> cdevtest count {PL1-72} -64 {PL3+24} {PL1+71} 70 {PL3+35} minecraft:glow_lichen
+> cdevtest count {PL1-72} -64 {PL3+36} {PL1+71} 70 {PL3+47} minecraft:glow_lichen
+> cdevtest count {PL1-72} -64 {PL3+48} {PL1+71} 70 {PL3+59} minecraft:glow_lichen
+> cdevtest count {PL1-72} -64 {PL3+60} {PL1+71} 70 {PL3+71} minecraft:glow_lichen
+> say FCK07 end
+waitlog FCK07 end 900
+shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);print(a,'totals',t,'skipped_columns',s);z=[b for b in sys.argv[2:] if not t.get(b)];print('zero:',z);sys.exit(1 if z else 0)" FCK07
+reject verb=count .*skipped_columns=[1-9]
+> forceload remove {PL1-72} {PL3-72} {PL1+71} {PL3+71}
+look the shell's summed glow_lichen total here vs SQ-FCK-07c (same seed and box): about 3x or more. The plains spot is the same in both boots (same seed); note both counts
+
+## SQ-FCK-08 | hamimelon and Mini Cantaloupe in desert and badlands about 2.5x the control (c3_b2.qb, SQ-FCK-08c); rules list the _common features
+@phase worldgen
+@group B (fresh world)
+@commands Pregen 25x25 chunks in `minecraft:desert` and `minecraft:badlands` (two seeds); count `fruitsdelight:hamimelon` and the Mini Cantaloupe block; control with the two `_common` placed features removed from wild_crops.json
+@pass about 2.5x the control count of each (CR-111); log lists the two new features in the hamimelon / cantaloupe rules
+@fails rule `requires` gate moved only the old files (`packs/worldgen/<mod>/` in the built CD jar)
+@reviewed 2026-11-16
+@from batches/r1113/c3_b1.qb
+shell grep -oE "(hamimelon|mini_cantaloupe)_common" kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json | sort | uniq -c
+> locate biome minecraft:desert
+waitlog nearest minecraft:desert is at|Could not find 300
+capture DS minecraft:desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {DS1-112} {DS3-112} {DS1+111} {DS3+111}
+sleep 150
+# a count box is at most 262144 blocks (64x64x64): the box runs as slices; the shell prints the summed n per block
+> say FCK08 begin
+> cdevtest count {DS1-112} 40 {DS3-112} {DS1+111} 65 {DS3-68} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 66 {DS3-112} {DS1+111} 91 {DS3-68} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 92 {DS3-112} {DS1+111} 117 {DS3-68} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 118 {DS3-112} {DS1+111} 140 {DS3-68} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 40 {DS3-67} {DS1+111} 65 {DS3-23} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 66 {DS3-67} {DS1+111} 91 {DS3-23} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 92 {DS3-67} {DS1+111} 117 {DS3-23} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 118 {DS3-67} {DS1+111} 140 {DS3-23} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 40 {DS3-22} {DS1+111} 65 {DS3+22} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 66 {DS3-22} {DS1+111} 91 {DS3+22} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 92 {DS3-22} {DS1+111} 117 {DS3+22} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 118 {DS3-22} {DS1+111} 140 {DS3+22} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 40 {DS3+23} {DS1+111} 65 {DS3+67} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 66 {DS3+23} {DS1+111} 91 {DS3+67} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 92 {DS3+23} {DS1+111} 117 {DS3+67} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 118 {DS3+23} {DS1+111} 140 {DS3+67} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 40 {DS3+68} {DS1+111} 65 {DS3+111} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 66 {DS3+68} {DS1+111} 91 {DS3+111} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 92 {DS3+68} {DS1+111} 117 {DS3+111} fruitsdelight:hamimelon
+> cdevtest count {DS1-112} 118 {DS3+68} {DS1+111} 140 {DS3+111} fruitsdelight:hamimelon
+# r1114: the patch places delightful:cantaloupe (the fruit block), not cantaloupe_plant
+> cdevtest count {DS1-112} 40 {DS3-112} {DS1+111} 65 {DS3-68} delightful:cantaloupe
+> cdevtest count {DS1-112} 66 {DS3-112} {DS1+111} 91 {DS3-68} delightful:cantaloupe
+> cdevtest count {DS1-112} 92 {DS3-112} {DS1+111} 117 {DS3-68} delightful:cantaloupe
+> cdevtest count {DS1-112} 118 {DS3-112} {DS1+111} 140 {DS3-68} delightful:cantaloupe
+> cdevtest count {DS1-112} 40 {DS3-67} {DS1+111} 65 {DS3-23} delightful:cantaloupe
+> cdevtest count {DS1-112} 66 {DS3-67} {DS1+111} 91 {DS3-23} delightful:cantaloupe
+> cdevtest count {DS1-112} 92 {DS3-67} {DS1+111} 117 {DS3-23} delightful:cantaloupe
+> cdevtest count {DS1-112} 118 {DS3-67} {DS1+111} 140 {DS3-23} delightful:cantaloupe
+> cdevtest count {DS1-112} 40 {DS3-22} {DS1+111} 65 {DS3+22} delightful:cantaloupe
+> cdevtest count {DS1-112} 66 {DS3-22} {DS1+111} 91 {DS3+22} delightful:cantaloupe
+> cdevtest count {DS1-112} 92 {DS3-22} {DS1+111} 117 {DS3+22} delightful:cantaloupe
+> cdevtest count {DS1-112} 118 {DS3-22} {DS1+111} 140 {DS3+22} delightful:cantaloupe
+> cdevtest count {DS1-112} 40 {DS3+23} {DS1+111} 65 {DS3+67} delightful:cantaloupe
+> cdevtest count {DS1-112} 66 {DS3+23} {DS1+111} 91 {DS3+67} delightful:cantaloupe
+> cdevtest count {DS1-112} 92 {DS3+23} {DS1+111} 117 {DS3+67} delightful:cantaloupe
+> cdevtest count {DS1-112} 118 {DS3+23} {DS1+111} 140 {DS3+67} delightful:cantaloupe
+> cdevtest count {DS1-112} 40 {DS3+68} {DS1+111} 65 {DS3+111} delightful:cantaloupe
+> cdevtest count {DS1-112} 66 {DS3+68} {DS1+111} 91 {DS3+111} delightful:cantaloupe
+> cdevtest count {DS1-112} 92 {DS3+68} {DS1+111} 117 {DS3+111} delightful:cantaloupe
+> cdevtest count {DS1-112} 118 {DS3+68} {DS1+111} 140 {DS3+111} delightful:cantaloupe
+> say FCK08 end
+waitlog FCK08 end 900
+shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);print(a,'totals',t,'skipped_columns',s);z=[b for b in sys.argv[2:] if not t.get(b)];print('zero:',z);sys.exit(1 if z else 0)" FCK08
+reject verb=count .*done=0
+look desert totals from the shell line (15x15 chunks: the row's 25x25 is over the 256-chunk forceload cap; the same box in both boots); skipped_columns 0
+
+## SQ-FCK-09 | each of the 21 A12 feast cans has one recipe: its feast block item plus an empty can
+@group A
+@commands Recipe probe for each of the 21 new feast cans (`canned_pizza` ... `canned_stuffed_bell_peppers`); `[cans] registered N generated cans` in the startup log
+@pass each of the 19 feast cans has one recipe: its feast block item + an empty can (the legendary and mythical roll medley cans were removed, 21 -> 19); `[cans] registered N generated cans` prints N (301 in r1126q; the 2026-11-12 baseline of 307 predates the 2026-11-22 removals and is not asserted) (CN-10)
+@fails item_dict not rebuilt in Common; feast block key wrong in `gen_can_types.py`
+@from batches/r1113/fix_c3a1.qb
+@reviewed 2026-11-28
+shell grep -h "\[cans\] registered" logs/kubejs/startup.log | cut -c1-200
+> cdevtest makes creativedelight:canned_pizza
+> cdevtest rdetail creativedelight:shapeless/canned_pizza
+> cdevtest makes creativedelight:canned_cheese_pizza
+> cdevtest rdetail creativedelight:shapeless/canned_cheese_pizza
+> cdevtest makes creativedelight:canned_meat_pizza
+> cdevtest rdetail creativedelight:shapeless/canned_meat_pizza
+> cdevtest makes creativedelight:canned_vegan_pizza
+> cdevtest rdetail creativedelight:shapeless/canned_vegan_pizza
+> cdevtest makes creativedelight:canned_stuffed_cantaloupe
+> cdevtest rdetail creativedelight:shapeless/canned_stuffed_cantaloupe
+> cdevtest makes creativedelight:canned_dragon_meat_stew
+> cdevtest rdetail creativedelight:shapeless/canned_dragon_meat_stew
+> cdevtest makes creativedelight:canned_grilled_shulker
+> cdevtest rdetail creativedelight:shapeless/canned_grilled_shulker
+> cdevtest makes creativedelight:canned_steamed_dragon_egg
+> cdevtest rdetail creativedelight:shapeless/canned_steamed_dragon_egg
+> cdevtest makes creativedelight:canned_rice_roll_medley
+> cdevtest rdetail creativedelight:shapeless/canned_rice_roll_medley
+> cdevtest makes creativedelight:canned_fake_meatloaf
+> cdevtest rdetail creativedelight:shapeless/canned_fake_meatloaf
+> cdevtest makes creativedelight:canned_glazed_arachnid_limbs
+> cdevtest rdetail creativedelight:shapeless/canned_glazed_arachnid_limbs
+> cdevtest makes creativedelight:canned_stuffed_squid
+> cdevtest rdetail creativedelight:shapeless/canned_stuffed_squid
+> cdevtest makes creativedelight:canned_guardian_soup
+> cdevtest rdetail creativedelight:shapeless/canned_guardian_soup
+> cdevtest makes creativedelight:canned_legendary_roll_medley
+> cdevtest rdetail creativedelight:shapeless/canned_legendary_roll_medley
+> cdevtest makes creativedelight:canned_mythical_roll_medley
+> cdevtest rdetail creativedelight:shapeless/canned_mythical_roll_medley
+> cdevtest makes creativedelight:canned_bell_pepper_medley
+> cdevtest rdetail creativedelight:shapeless/canned_bell_pepper_medley
+> cdevtest makes creativedelight:canned_pale_bell_pepper_medley
+> cdevtest rdetail creativedelight:shapeless/canned_pale_bell_pepper_medley
+> cdevtest makes creativedelight:canned_dark_bell_pepper_medley
+> cdevtest rdetail creativedelight:shapeless/canned_dark_bell_pepper_medley
+> cdevtest makes creativedelight:canned_rice_roll_royale
+> cdevtest rdetail creativedelight:shapeless/canned_rice_roll_royale
+> cdevtest makes creativedelight:canned_lasagna
+> cdevtest rdetail creativedelight:shapeless/canned_lasagna
+> cdevtest makes creativedelight:canned_stuffed_bell_peppers
+> cdevtest rdetail creativedelight:shapeless/canned_stuffed_bell_peppers
+waitlog verb=rdetail text=creativedelight:shapeless/canned_stuffed_bell_peppers n=\d+ 30
+# judge-4 2026-11-23: the legendary and mythical roll medley cans are removed (owner ruling, removed.json), their makes lines read n=0: 19 feast cans
+count verb=makes item=creativedelight:canned_[a-z_]+ n=1$ >= 19
+count verb=rdetail id=creativedelight:shapeless/canned_[a-z_]+ serializer=\S+ result=creativedelight:canned_[a-z_]+\*1 ingredients=\S*canned_goods:empty_can >= 19
+reject verb=(makes|rdetail) .*done=0
+look 19 `verb=makes ... n=1` lines (the legendary and mythical roll medley cans were dropped by owner ruling, swaps/removed.json, plan_easy_fixes_1122.md: 21 -> 19); each rdetail line takes the empty can and one feast block item (Brewin' pizza, stuffed cantaloupe, dragon meat stew, ...); N in the shell line is printed, no baseline compared (the 2026-11-12 log's 307 is stale since the 2026-11-22 removals; r1126q read 301)
+
+## SQ-FCK-10 | #fruitsdelight:pineapple_grows_on holds the farmland soils; pineapple places on all three
+@group A
+@commands Tag probe `#fruitsdelight:pineapple_grows_on`; place pineapple seeds (or the plant) on farmland, rich soil farmland, mulch block
+@pass tag holds the three farmland soils besides sand; placement works on all three (CR-110)
+@fails tag nesting through `global.tags` not expanded
+@reviewed 2026-11-16
+@from batches/r1113/c3_a1.qb
+# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
+> forceload add 1000 1000 1480 1080
+> execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
+sleep 3
+> cdevtest tag block fruitsdelight:pineapple_grows_on
+expect verb=tag kind=block tag=fruitsdelight:pineapple_grows_on n=\d+ ids=\S*minecraft:farmland
+expect verb=tag kind=block tag=fruitsdelight:pineapple_grows_on n=\d+ ids=\S*farmersdelight:rich_soil_farmland
+expect verb=tag kind=block tag=fruitsdelight:pineapple_grows_on n=\d+ ids=\S*immersive_weathering:mulch_block
+> setblock 1020 -61 1070 minecraft:farmland[moisture=7]
+> setblock 1022 -61 1070 farmersdelight:rich_soil_farmland[moisture=7]
+> setblock 1024 -61 1070 immersive_weathering:mulch_block
+> pbot hold G fruitsdelight:pineapple_sapling 3
+> pbot use G 1020 -61 1070 up
+> pbot use G 1022 -61 1070 up
+> pbot use G 1024 -61 1070 up
+> cdevtest state 1020 -60 1070
+> cdevtest state 1022 -60 1070
+> cdevtest state 1024 -60 1070
+count verb=state pos=10(20|22|24),-60,1070 state="?fruitsdelight:pineapple == 3
+reject \[cdevtest\] .*done=0
+
+## SQ-FCK-11 | Just a Well: a watering can fill drains the well, then it refills
+@group A
+@commands Just a Well filled (`Amount` read from block data); fake player fills an iron watering can from it; read `Amount` again; wait 60 s, read again
+@pass Amount drops by what the can took, then rises again (refill)
+@fails the can does not drain the well: `farming/crops #30` back to Bug
+@from batches/r1113/fix_c3a1.qb
+# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
+> forceload add 1000 1000 1480 1080
+> execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
+sleep 3
+> setblock 1030 -60 1080 well:well
+> tp G 1030.5 -60 1078.5 0 30
+sleep 30
+> pbot hold G hearthandharvest:iron_watering_can 1
+> data get entity G SelectedItem
+# judge-6, 2026-11-18: the two well reads sit right around the use (r1118 had 200 ticks between them, one refill of
+# about 180 ticks fell inside and hid the drain: Amount 3000 -> 3000, FillTick 42 -> 28)
+> data get block 1030 -60 1080
+> pbot use G 1030 -60 1080 north
+> data get block 1030 -60 1080
+> data get entity G SelectedItem
+sleep 60
+> data get block 1030 -60 1080
+> tp G 1000 -60 1000
+expect has the following entity data: .*WaterLevel
+look Amount falls by 1000 after the use (FillTick not wrapped between the two reads), the second SelectedItem has WaterLevel at the tier capacity, then Amount rises again; WaterLevel set with Amount unchanged = FAIL (farming/crops #30); no WaterLevel and use PASS = the click missed, note it
+
+## SQ-FCK-12 | sheared full beehive drops 6 honeycomb; honeycombMultiplier = 2
+@group A
+@commands `/setblock ~ ~ ~ minecraft:beehive[honey_level=5]`; fake player with shears uses it; count honeycomb item entities
+@pass one stack of 6; `[bees] honeycombMultiplier = 2` in `config/creativedelight-common.toml` (BN-HC-01)
+@fails `BeehiveHoneycombMixin` not applied (Creative Delight's `mixin/minecraft/` since the wave 2 carve, 2026-11-24; latest.log, `m_49600_`)
+@reviewed 2026-11-16
+@from batches/r1113/c3_a1.qb passed
+# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
+> forceload add 1000 1000 1480 1080
+> execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
+sleep 3
+shell grep -A4 "^\[bees\]" config/creativedelight-common.toml | grep honeycombMultiplier
+shell grep -qE "^\s*honeycombMultiplier = 2" config/creativedelight-common.toml
+> setblock 1040 -60 1080 minecraft:beehive[honey_level=5,facing=north]
+> pbot hold G minecraft:shears 1
+> pbot use G 1040 -60 1080 north
+> cdevtest tickwarp 20
+waitlog verb=tickwarp end=done 30
+> cdevtest items 1040 -60 1080 3
+expect verb=items items=(\S*,)?minecraft:honeycomb:6\b
+reject \[cdevtest\] .*done=0
+
+## SQ-FCK-13 | dispenser shears a full nest: 6 honeycomb, then 3 with the multiplier at 1 (read live)
+@group A
+@commands Dispenser with shears facing `bee_nest[honey_level=5]`, pulse; set the key to 1, refill, pulse
+@pass 6 honeycombs, then 3
+@fails dispenser path not through `dropHoneycomb`; config not read live
+@reviewed 2026-11-16
+@from batches/r1113/fix_c3a1.qb
+> setblock 1050 -60 1080 minecraft:dispenser[facing=east]{Items:[{Slot:0b,id:"minecraft:shears",Count:1b}]}
+> setblock 1051 -60 1080 minecraft:bee_nest[honey_level=5,facing=north]
+> setblock 1050 -60 1081 minecraft:redstone_block
+> cdevtest tickwarp 20
+waitlog verb=tickwarp end=done ticks=\d+ asked=20\b 30
+> setblock 1050 -60 1081 minecraft:air
+> cdevtest tickwarp 21
+waitlog verb=tickwarp end=done ticks=\d+ asked=21\b 30
+> cdevtest items 1051 -60 1080 3
+expect verb=items items=(\S*,)?minecraft:honeycomb:6\b
+shell sed 's/^\(\s*honeycombMultiplier = \)2/\11/' config/creativedelight-common.toml > config/creativedelight-common.toml.tmp && cat config/creativedelight-common.toml.tmp > config/creativedelight-common.toml && rm config/creativedelight-common.toml.tmp && grep honeycombMultiplier config/creativedelight-common.toml
+sleep 5
+# r1130w2: the reload line is "[creativecommon] creativedelight-common.toml reloaded" in latest.log, not "changed" in debug.log
+shell grep -c "creativedelight-common.toml reloaded" logs/latest.log; true
+> setblock 1051 -60 1080 minecraft:bee_nest[honey_level=5,facing=north]
+> setblock 1050 -60 1081 minecraft:redstone_block
+> cdevtest tickwarp 22
+waitlog verb=tickwarp end=done ticks=\d+ asked=22\b 30
+> setblock 1050 -60 1081 minecraft:air
+> cdevtest tickwarp 23
+waitlog verb=tickwarp end=done ticks=\d+ asked=23\b 30
+> cdevtest items 1051 -60 1080 3
+expect verb=items items=(\S*,)?minecraft:honeycomb:3\b
+shell sed 's/^\(\s*honeycombMultiplier = \)1/\12/' config/creativedelight-common.toml > config/creativedelight-common.toml.tmp && cat config/creativedelight-common.toml.tmp > config/creativedelight-common.toml && rm config/creativedelight-common.toml.tmp && grep honeycombMultiplier config/creativedelight-common.toml
+reject \[cdevtest\] .*done=0
+look the latest.log reload count is >= 1 (the watcher saw the edit); honeycomb:6 again with a count >= 1 means the value is not read live (FAIL); count 0 = the edit was still not seen (batch)
+
+## SQ-FCK-14 | water bucket on dry soil soaks the 3x3 to 7, ring stays 0, bucket comes back empty
+@group A
+@commands 5x5 `farmland[moisture=0]`, no water; fake player (not sneaking) uses a water bucket on the top of the centre; check moisture of the 3x3 and the ring; held item; repeat on `rich_soil_farmland` and `mulch_block[moisture=0]`
+@pass 3x3 at 7, ring at 0, holds `minecraft:bucket` (CR-105)
+@fails `WaterOnSoil` not registered; event canceled too late
+@from batches/r1113/c3_a1.qb passed
+@reviewed 2026-11-26
+# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
+> forceload add 1000 1000 1480 1080
+> execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
+sleep 3
+# BF-FIX judge r1128q s22: a dry farmland cell (1021,-61,1021) turned to dirt by a random tick in the ~4 s between the fill and the use (r1128q: dirt in the 3x3 corner, not soakable); random ticks off for the row
+> gamerule randomTickSpeed 0
+> fill 1018 -61 1018 1022 -61 1022 minecraft:farmland[moisture=0]
+> pbot hold G minecraft:water_bucket 1
+> pbot use G 1020 -61 1020 up
+> cdevtest state 1019 -61 1019
+> cdevtest state 1021 -61 1021
+# judge-4 2026-11-23: the centre is read third (about 80 ticks after the use) and a farmland random tick may drop it from 7 to 6 (r1123cd: 6): accept 6 or 7
+> cdevtest state 1020 -61 1020
+> cdevtest state 1018 -61 1018
+> cdevtest state 1022 -61 1020
+# BF-FIX judge-2a3 r1126q2a: any 3x3 cell may drop 7 -> 6 by a random tick before it is read (same cause as the centre, judge-4), and an unsoaked dry ring cell may revert to dirt by a random tick; the row checks soaked vs not soaked
+expect verb=state pos=1019,-61,1019 state="minecraft:farmland\[moisture=[67]\]"
+expect verb=state pos=1021,-61,1021 state="minecraft:farmland\[moisture=[67]\]"
+expect verb=state pos=1020,-61,1020 state="minecraft:farmland\[moisture=[67]\]"
+expect verb=state pos=1018,-61,1018 state=("minecraft:farmland\[moisture=0\]"|minecraft:dirt)
+expect verb=state pos=1022,-61,1020 state=("minecraft:farmland\[moisture=0\]"|minecraft:dirt)
+> cdevtest player G
+expect verb=player name=G .* main=minecraft:bucket\*1\b
+> fill 1028 -61 1018 1032 -61 1022 farmersdelight:rich_soil_farmland[moisture=0]
+> pbot hold G minecraft:water_bucket 1
+> pbot use G 1030 -61 1020 up
+> fill 1038 -61 1018 1042 -61 1022 immersive_weathering:mulch_block[moisture=0]
+> pbot hold G minecraft:water_bucket 1
+> pbot use G 1040 -61 1020 up
+> cdevtest state 1029 -61 1019
+> cdevtest state 1028 -61 1018
+> cdevtest state 1039 -61 1019
+> cdevtest state 1038 -61 1018
+expect verb=state pos=1029,-61,1019 state=.*moisture=7
+expect verb=state pos=1028,-61,1018 state=.*moisture=0
+expect verb=state pos=1039,-61,1019 state=.*moisture=7
+expect verb=state pos=1038,-61,1018 state=.*moisture=0
+> gamerule randomTickSpeed 3
+reject \[cdevtest\] .*done=0
+
+## SQ-FCK-15 | water bottle soaks one dry block; no change on moist soil; bucket on ripe wheat soaks, wheat stays 7
+@group A
+@commands Water bottle on one dry farmland; another bottle on moist farmland; bucket on ripe `wheat[age=7]` over dry farmland
+@pass first: one block at 7, holds glass bottle; second: no change (drink path); third: the 3x3 soaks, wheat stays age 7 (CR-106)
+@fails bottle check wrong; Quark harvest ran first
+@reviewed 2026-11-16
+@from batches/r1113/c3_a1.qb
+# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
+> forceload add 1000 1000 1480 1080
+> execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
+sleep 3
+> fill 1018 -61 1028 1022 -61 1028 minecraft:farmland[moisture=0]
+> item replace entity G weapon.mainhand with minecraft:potion{Potion:"minecraft:water"}
+> pbot use G 1020 -61 1028 up
+> cdevtest state 1020 -61 1028
+> cdevtest state 1019 -61 1028
+expect verb=state pos=1020,-61,1028 state="minecraft:farmland\[moisture=7\]"
+expect verb=state pos=1019,-61,1028 state="minecraft:farmland\[moisture=0\]"
+> cdevtest player G
+expect verb=player name=G .* main=minecraft:glass_bottle\*1\b
+> setblock 1024 -61 1028 minecraft:farmland[moisture=7]
+> item replace entity G weapon.mainhand with minecraft:potion{Potion:"minecraft:water"}
+> pbot use G 1024 -61 1028 up
+> cdevtest player G
+expect verb=player name=G .* main="?minecraft:potion\*1\{Potion:
+> fill 1018 -61 1032 1022 -61 1036 minecraft:farmland[moisture=0]
+> setblock 1020 -60 1034 minecraft:wheat[age=7]
+> pbot hold G minecraft:water_bucket 1
+> pbot use G 1020 -60 1034 up
+> cdevtest state 1020 -60 1034
+> cdevtest state 1019 -61 1033
+> cdevtest state 1021 -61 1035
+expect verb=state pos=1020,-60,1034 state="minecraft:wheat\[age=7\]"
+expect verb=state pos=1019,-61,1033 state=.*moisture=7
+expect verb=state pos=1021,-61,1035 state=.*moisture=7
+reject \[cdevtest\] .*done=0
+
+## SQ-FCK-16 | sneaking bucket use: moisture unchanged by the click, water placed above as vanilla
+@group A
+@commands Sneaking fake player uses a water bucket on dry farmland
+@pass a water source placed above as vanilla; moisture unchanged by the click (CR-107)
+@fails sneak not respected
+@reviewed 2026-11-16
+@from batches/r1113/fix_c3a1.qb
+> fill 1028 -61 1032 1028 -61 1032 minecraft:farmland[moisture=0]
+> pbot spawn W 1028.5 -60 1032.5 minecraft:overworld survival
+sleep 2
+> pbot hold W minecraft:water_bucket 1
+> pbot sneak W on
+> pbot use W 1028 -61 1032 up
+> cdevtest state 1028 -61 1032
+> pbot look W 0 90
+> cdevtest useair as=W hand=both
+> cdevtest state 1028 -61 1032
+> cdevtest state 1028 -60 1032
+> pbot sneak W off
+> pbot remove W
+expect verb=pbot.sneak bot=W shift=true
+count verb=state pos=1028,-61,1032 state="minecraft:farmland\[moisture=0\]" >= 2
+expect verb=state pos=1028,-60,1032 state="?minecraft:water\b
+reject \[cdevtest\] .*done=0
+look `pbot use` PASS, farmland moisture 0 both times, water source above after the item use
+
+## SQ-FCK-17 | tea seeds place on farmland, rich farmland, mulch; a full tea bush on farmland stays
+@group A
+@commands Place `farmersrespite:tea_seeds` on farmland, rich soil farmland, mulch block; `/setblock` a full tea bush on farmland and update a neighbour
+@pass small bushes placed on all three; the full bush stays (CR-31)
+@fails `TeaBushSoilMixin` not applied
+@reviewed 2026-11-16
+@from batches/r1113/c3_a1.qb
+# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
+> forceload add 1000 1000 1480 1080
+> execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
+sleep 3
+> setblock 1040 -61 1030 minecraft:farmland[moisture=7]
+> setblock 1042 -61 1030 farmersdelight:rich_soil_farmland[moisture=7]
+> setblock 1044 -61 1030 immersive_weathering:mulch_block
+> pbot hold G farmersrespite:tea_seeds 3
+> pbot use G 1040 -61 1030 up
+> pbot use G 1042 -61 1030 up
+> pbot use G 1044 -61 1030 up
+> cdevtest state 1040 -60 1030
+> cdevtest state 1042 -60 1030
+> cdevtest state 1044 -60 1030
+expect verb=state pos=1040,-60,1030 state="?farmersrespite:small_tea_bush\b
+expect verb=state pos=1042,-60,1030 state="?farmersrespite:small_tea_bush\b
+expect verb=state pos=1044,-60,1030 state="?farmersrespite:small_tea_bush\b
+> setblock 1046 -61 1030 minecraft:farmland[moisture=7]
+> setblock 1046 -60 1030 farmersrespite:tea_bush[half=lower,age=2]
+> setblock 1046 -59 1030 farmersrespite:tea_bush[half=upper,age=2]
+> setblock 1047 -60 1030 minecraft:stone
+> setblock 1047 -60 1030 minecraft:air
+> cdevtest state 1046 -60 1030
+> cdevtest state 1046 -59 1030
+expect verb=state pos=1046,-60,1030 state="?farmersrespite:tea_bush\b
+reject \[cdevtest\] .*done=0
+look if tea_bush has no age=2 the setblock fails (log says so): BATCH-FAULT, rerun with the default state
+
+## SQ-FCK-18 | corn top click harvests from the bottom; hoe harvests a 3x3 of ripe corn
+@group A
+@commands Farmland with `corn_delight:corn_crop[age=7,upper=false]` and the upper half; empty hand uses the top; repeat with an iron hoe on a 3x3 of ripe corn, clicking a top half
+@pass lower half back to age 0, top gone, corn dropped; with the hoe every corn in the area replanted (CR-33)
+@fails tag `creativeengineering:crops/harvest_from_bottom` empty; `QuarkTopHalfHarvestMixin` not applied
+@reviewed 2026-11-16
+@from batches/r1113/c3_a1.qb
+# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
+> forceload add 1000 1000 1480 1080
+> execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
+sleep 3
+> setblock 1050 -61 1040 minecraft:farmland[moisture=7]
+> setblock 1050 -60 1040 corn_delight:corn_crop[age=7,upper=false]
+> setblock 1050 -59 1040 corn_delight:corn_crop[age=7,upper=true]
+> clear G
+> pbot use G 1050 -59 1040 north
+> cdevtest state 1050 -60 1040
+> cdevtest state 1050 -59 1040
+expect verb=state pos=1050,-60,1040 state="corn_delight:corn_crop\[age=0,upper=false\]"
+expect verb=state pos=1050,-59,1040 state=minecraft:air
+> cdevtest items 1050 -60 1040 3
+expect verb=items items=(\S*,)?corn_delight:corn:
+> fill 1054 -61 1044 1056 -61 1046 minecraft:farmland[moisture=7]
+> fill 1054 -60 1044 1056 -60 1046 corn_delight:corn_crop[age=7,upper=false]
+> fill 1054 -59 1044 1056 -59 1046 corn_delight:corn_crop[age=7,upper=true]
+> pbot hold G minecraft:iron_hoe 1
+> pbot use G 1055 -59 1045 north
+> cdevtest ages 1054 -60 1044 1056 -60 1046 corn_delight:corn_crop
+> cdevtest count 1054 -59 1044 1056 -59 1046 corn_delight:corn_crop
+> cdevtest items 1055 -60 1045 4
+expect verb=ages block=corn_delight:corn_crop prop=age n=9 mean=0.000
+expect verb=count block=corn_delight:corn_crop n=0\b
+reject \[cdevtest\] .*done=0
+look the count box is the top layer only (y -59): n=0 means no top halves left; tag is creativedelight:crops/harvest_from_bottom since 2026-11-09
+
+## SQ-FCK-19 | Supplementaries Doormat: one recipe, two straw in a row
+@group A
+@commands `cdevtest makes supplementaries:doormat`; `cdevtest rdetail doormat_from_straw`
+@pass one recipe makes the doormat, `creativecompat:shaped/doormat_from_straw` (or the id NCH gives), ingredients 2 `farmersdelight:straw` (owner, 2026-11-17)
+@fails `misc_mods.js` not in the Compat jar; Supplementaries' `doormat` flag off
+@jars creativecompat
+@draft no batch holds this row yet
+@code kubejs/server_scripts/other/misc_mods.js#doormat development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js#doormat development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js#shaped(
+> cdevtest makes supplementaries:doormat
+> cdevtest rdetail doormat_from_straw
+waitlog verb=rdetail text=doormat_from_straw 30
+expect verb=makes item=supplementaries:doormat n=1$
+expect verb=rdetail id=\S*doormat_from_straw serializer=\S+ result=supplementaries:doormat\*1 ingredients=farmersdelight:straw,farmersdelight:straw$
+reject \[cdevtest\] .*done=0
+
+## SQ-FCK-20 | idle random ticks: grown or finished states claim no random ticks; their growing states still do
+@group A
+@commands Row z 1200 (stopped): tomato vines age 3 (FD, Supplementaries rope and stick, treated stick), rice age 3 with panicles above, the six colonies age 3, hemp `growth=top0`, strawberry bush age 6, adzuki age 6, waxed stone lantern, fully mossed deepslate lantern, poppy and wither rose bushes; row z 1203 (growing): tomato age 2, rice without panicles, brown colony age 2, hemp `bottom4`, strawberry age 5, adzuki age 5, bare stone lantern; `cdevtest randomtick` once over each row; grep latest.log `[perf] idle random ticks`
+@pass stopped row `block_ticks=0`, growing row `block_ticks=7`; one `[perf] idle random ticks: 35 rules on 33 blocks` line (34 on 32 plus Delight's own `1 rules ... creativedelight=1` line once the treated-stick rule is Delight's), no `idleRandomTickRules: skipped` (random_tick_audit.md rows 1-7, 9, 11, 12)
+@fails stopped row ticks: Common jar without `IdleRandomTickMixin` or `[perf] idleRandomTicks` off; fewer than 35 rules: a block id or property renamed (the skipped line names it); growing row below 7: one of them never random-ticked (the audit's unconfirmed "flag" rows), note which in random_tick_audit.md
+@jars creativecommon
+@draft no batch holds this row yet
+@reviewed 2026-11-26
+shell grep -h "\[perf\] idle random ticks\|idleRandomTickRules: skipped" logs/latest.log | cut -c1-300
+# 35 rules on 33 blocks: redeco stone_lantern and deepslate_lantern carry two rules each (IdleTickRules defaults, rule 11)
+# 2026-11-26 (writer-3): the treated-stick rule is Creative Delight's (addModRule, own log line "1 rules ... creativedelight=1") since
+# 2026-11-25; Common's config-lines line counts 34 or 35 rules on 32 or 33 blocks depending on the config's lines
+shell grep -Eq "\[perf\] idle random ticks: 3[45] rules on 3[23] blocks" logs/latest.log
+shell test "$(grep -c "idleRandomTickRules: skipped" logs/latest.log)" = 0
+# forceload (r1120fix, 2026-11-20): r1120nv batch fault, the row area was not loaded
+> forceload add 1196 1196 1240 1208
+sleep 3
+> setblock 1200 -60 1200 farmersdelight:tomatoes[age=3]
+> setblock 1202 -60 1200 supplementaries:rope_tomatoes[age=3]
+> setblock 1204 -60 1200 supplementaries:stick_tomatoes[age=3]
+> setblock 1206 -60 1200 creativedelight:treated_stick_tomatoes[age=3]
+> setblock 1208 -60 1200 farmersdelight:rice[age=3]
+> setblock 1208 -59 1200 farmersdelight:rice_panicles[age=3]
+> setblock 1210 -60 1200 farmersdelight:brown_mushroom_colony[age=3]
+> setblock 1212 -60 1200 farmersdelight:red_mushroom_colony[age=3]
+> setblock 1214 -60 1200 fungidelight:inky_cap_mushroom_colony[age=3]
+> setblock 1216 -60 1200 fungidelight:morel_mushroom_colony[age=3]
+> setblock 1218 -60 1200 nethersdelight:crimson_fungus_colony[age=3]
+> setblock 1220 -60 1200 nethersdelight:warped_fungus_colony[age=3]
+> setblock 1222 -60 1200 immersiveengineering:hemp[growth=top0]
+> setblock 1224 -60 1200 neapolitan:strawberry_bush[age=6]
+> setblock 1226 -60 1200 neapolitan:adzuki_sprouts[age=6]
+> setblock 1228 -60 1200 redeco:stone_lantern[waxed=1]
+> setblock 1230 -60 1200 redeco:deepslate_lantern[mossing=3]
+> setblock 1232 -60 1200 floralench:poppy_bush
+> setblock 1234 -60 1200 floralench:wither_rose_bush
+> setblock 1200 -60 1203 farmersdelight:tomatoes[age=2]
+> setblock 1202 -60 1203 farmersdelight:rice[age=3]
+> setblock 1204 -60 1203 farmersdelight:brown_mushroom_colony[age=2]
+> setblock 1206 -60 1203 immersiveengineering:hemp[growth=bottom4]
+> setblock 1208 -60 1203 neapolitan:strawberry_bush[age=5]
+> setblock 1210 -60 1203 neapolitan:adzuki_sprouts[age=5]
+> setblock 1212 -60 1203 redeco:stone_lantern
+> cdevtest state 1208 -60 1200
+> cdevtest randomtick 1200 -60 1200 1236 -59 1200 1 nofluids
+> cdevtest randomtick 1200 -60 1203 1236 -59 1203 1 nofluids
+expect verb=state pos=1208,-60,1200 state="?farmersdelight:rice\[.*supporting=true
+expect verb=randomtick rounds=1 block_ticks=0\b
+expect verb=randomtick rounds=1 block_ticks=7\b
+reject \[cdevtest\] .*done=0
+look the two randomtick lines come in command order: the first (stopped row) must read block_ticks=0, the second 7
+
+## SQ-FCK-21 | idle random ticks: a grown tomato vine still climbs a rope placed above later; a picked vine ticks again
+@group A
+@commands Noon; farmland, `farmersdelight:tomatoes[age=3]` on it, `farmersdelight:rope` placed above; `cdevtest blocktick` on the vine up to 10 times (each runs one wake try); then a bot picks a second grown vine with an empty hand and `cdevtest randomtick` over it
+@pass the block above the first vine becomes a rope-logged tomato vine (`ropelogged=true`); the picked vine is younger than age 3 and `block_ticks=1`
+@fails rope stays: the +wake_above line missing from `idleRandomTickRules` or the updateShape hook not applied; picked vine `block_ticks=0`: the rule matches below age 3 (`age=max` lost)
+@jars creativecommon
+@draft no batch holds this row yet
+@reviewed 2026-11-26
+> time set noon
+# forceload (r1120fix, 2026-11-20): r1120nv batch fault, the row area was not loaded
+> forceload add 1246 1196 1258 1204
+sleep 3
+> setblock 1250 -61 1200 minecraft:farmland[moisture=7]
+> setblock 1250 -60 1200 farmersdelight:tomatoes[age=3]
+> setblock 1250 -59 1200 farmersdelight:rope
+repeat 10
+> cdevtest blocktick 1250 -60 1200
+end
+> cdevtest state 1250 -59 1200
+expect verb=state pos=1250,-59,1200 state="?farmersdelight:tomatoes\[.*ropelogged=true
+> setblock 1254 -61 1200 minecraft:farmland[moisture=7]
+> setblock 1254 -60 1200 farmersdelight:tomatoes[age=3]
+# own bot (r1120fix): rows run alone, G may not exist; stand it within reach of the vine
+> execute unless entity G run pbot spawn G 1254 -60 1202 minecraft:overworld survival
+sleep 2
+> tp G 1254.5 -60 1202.5
+> clear G
+> pbot use G 1254 -60 1200 up
+> cdevtest state 1254 -60 1200
+> cdevtest randomtick 1254 -60 1200 1254 -60 1200 1 nofluids
+expect verb=state pos=1254,-60,1200 state="?farmersdelight:tomatoes\[age=[0-2]
+expect verb=randomtick rounds=1 block_ticks=1\b
+reject \[cdevtest\] .*done=0
+look a climb is 30% per try: 10 tries miss about 3 runs in 100; a rope still there after 10 is a rerun, after two reruns a FAIL
+
+## SQ-FCK-22 | perf suite C04 crop growth, before and after idle random ticks
+@group perf
+@commands Perf suite C04 (perf_suite.md: 4096 farmland crops, mixed vanilla and modded, bot present, `randomTickSpeed` 3) with the field fully grown plus full-size colonies, waxed lanterns and Floral Enchantment bushes; run once with `[perf] idleRandomTicks = false` (before) and once `true` (after), same seed and window, JFR
+@pass after: `ServerLevel.tickChunk` random-tick share and MSPT below before; sections holding only grown crops skipped (no `randomTick` frames of the stopped blocks); growing crops grow at the same rate
+@fails no difference: rules not loaded (`[perf] idle random ticks` line) or the field not fully grown; record the numbers in perf.md
+@jars creativecommon
+@draft perf suite row (C04 scenario, two runs with the config key flipped and a restart between): a perf session, not a qrun batch
+
+## SQ-AZW-01 | rerun: azalea trees grow quark:azalea_log; logs stay azalea; 4 woods merged into oak; no item_dict Missing (sunflower_stem)
+@phase worldgen
+@group A
+@commands `/place feature minecraft:azalea_tree` x3; bone meal a `minecraft:azalea` on moss; `/give @p quark:azalea_log 4`; grep latest.log `[removedWoods]`
+@pass trunks `quark:azalea_log`; the logs stay azalea; `4 woods merged into oak`, no `[item_dict] Missing`
+@fails Quark config line 796 false; old Common jar still lists `removedWoods.azalea`
+@jars creativedelight powergrid
+@reviewed 2026-11-16
+@from batches/r1115/p3_a1b.qb
+# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1115 p3_a1 P3-00
+> forceload add 1984 1984 2143 2143
+> execute unless entity m3 run pbot spawn m3 2060 -60 2060 minecraft:overworld survival
+sleep 3
+shell grep -h "\[removedWoods\]" logs/kubejs/startup.log | cut -c1-200
+shell grep -qE "\[removedWoods\] 4 woods merged into oak" logs/kubejs/startup.log
+shell grep -h "\[item_dict\] Missing" logs/kubejs/startup.log | head -5; test "$(grep -c "\[item_dict\] Missing" logs/kubejs/startup.log)" = 0
+shell test "$(grep -c "sunflower_stem" logs/kubejs/startup.log)" = 0 || grep -h sunflower_stem logs/kubejs/startup.log | head -3
+> place feature minecraft:azalea_tree 2105 -60 2130
+> place feature minecraft:azalea_tree 2115 -60 2130
+> place feature minecraft:azalea_tree 2125 -60 2130
+> setblock 2135 -61 2130 minecraft:moss_block
+> setblock 2135 -60 2130 minecraft:azalea
+> clear m3
+> pbot hold m3 minecraft:bone_meal 32
+repeat 8
+> pbot use m3 2135 -60 2130 up
+end
+> cdevtest count 2100 -61 2125 2140 -40 2135 quark:azalea_log
+> cdevtest count 2100 -61 2125 2140 -40 2135 minecraft:oak_log
+expect verb=count block=quark:azalea_log n=[1-9]\d*
+expect verb=count block=minecraft:oak_log n=0\b
+> clear m3
+> give m3 quark:azalea_log 4
+sleep 2
+> pbot inv m3 get
+expect verb=pbot.inv bot=m3 slot=\d+ item=quark:azalea_log\*4
+reject \[cdevtest\] .*done=0
+
+## SQ-AZW-02 | each azalea output has a recipe; Azalea Spice Rack places and drops itself
+@group A
+@commands Recipe probe outputs `quark:azalea_planks`, `quark:vertical_azalea_planks`, `everycomp:bd/quark/azalea_picture_frame`, `creativedelight:azalea_spice_rack`, `_tool_rack`, `_fruit_basket`, `railways:track_quark_azalea`; give, place and break an Azalea Spice Rack
+@pass each has a recipe; the rack places and drops itself
+@fails old Engineering or Delight jar; `RackWoods` / `kitchen.js` out of step; `removedWoodTracks` still has the tracks
+@jars creativedelight powergrid
+@reviewed 2026-11-16
+@from batches/r1113/c3_a1.qb
+# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
+> forceload add 1000 1000 1480 1080
+> execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
+sleep 3
+> cdevtest makes quark:azalea_planks
+> cdevtest makes quark:vertical_azalea_planks
+> cdevtest makes everycomp:bd/quark/azalea_picture_frame
+> cdevtest makes creativedelight:azalea_spice_rack
+> cdevtest makes creativedelight:azalea_tool_rack
+> cdevtest makes creativedelight:azalea_fruit_basket
+> cdevtest makes railways:track_quark_azalea
+waitlog verb=makes item=railways:track_quark_azalea n=\d+ 30
+count verb=makes item=\S+ n=[1-9]\d*$ == 7
+> setblock 1050 -60 1060 minecraft:stone
+> pbot hold G creativedelight:azalea_spice_rack 1
+> pbot use G 1050 -60 1060 north
+> cdevtest state 1050 -60 1059
+> cdevtest break 1050 -60 1059
+expect verb=state pos=1050,-60,1059 state="?creativedelight:azalea_spice_rack\b
+expect verb=break drops=(\S*,)?creativedelight:azalea_spice_rack:1\b
+reject \[cdevtest\] .*done=0
+look if the rack does not place on a wall face, retry is a batch fault (rack wants a floor or counter): judge from `use` result
+
+## SQ-AZW-03 | azalea log on the cutting board strips to the stripped log plus Immersive Weathering azalea bark
+@group A
+@commands Give an oak log then an azalea log; strip an azalea log on the Cutting Board with an axe
+@pass no swap either way; stripping gives Immersive Weathering azalea bark (RW-29)
+@fails `bark.js` azalea row missing
+@jars creativedelight powergrid
+@reviewed 2026-11-16
+@from batches/r1113/fix_c3a1.qb
+> cdevtest rdetail azalea_log_to
+waitlog verb=rdetail text=azalea_log_to n=\d+ 30
+expect verb=rdetail id=\S*azalea_log_to\S* part=results value=\S*immersive_weathering:quark/azalea_bark
+reject verb=rdetail .*done=0
+look the line for the quark:azalea_log input (not the hollow log) lists the stripped log and the bark (chance 0.5)
+
+## SQ-MG-22 | coffee bush on basalt breaks on its first random tick, wheat untouched, no Wither Roots
+@group A
+@commands Grep latest.log for `CoffeeBushRemovedMixin`; `/setblock` `farmersrespite:coffee_bush` on basalt with wheat 1 block away; `randomTickSpeed 300`, wait 10 s
+@pass no mixin error; the bush is gone, Rustic Delight coffee items (or nothing for a young bush) on the ground, the wheat untouched, no Wither Roots (MG-49)
+@fails mixin skipped (rusticdelight gate) or FR method names differ
+@jars creativecommon creativedelight
+@reviewed 2026-11-16
+@from batches/r1113/fix_c3a1.qb
+> fill 1000 -61 1040 1004 -61 1040 minecraft:basalt
+> setblock 1002 -60 1040 farmersrespite:coffee_bush[half=lower]
+> setblock 1002 -59 1040 farmersrespite:coffee_bush[half=upper]
+> setblock 1004 -61 1041 minecraft:farmland[moisture=7]
+> setblock 1004 -60 1041 minecraft:wheat[age=3]
+> cdevtest state 1002 -60 1040
+> cdevtest state 1002 -59 1040
+expect verb=state pos=1002,-60,1040 state="farmersrespite:coffee_bush\[
+> cdevtest randomtick 1002 -60 1040 1002 -59 1040 3
+waitlog verb=randomtick (done|error)= 60
+> cdevtest state 1002 -60 1040
+> cdevtest state 1002 -59 1040
+> cdevtest state 1004 -60 1041
+> cdevtest items 1002 -60 1040 4
+count verb=state pos=1002,-60,1040 state=minecraft:air >= 1
+expect verb=state pos=1004,-60,1041 state="minecraft:wheat\[age=3\]"
+reject verb=state .*wither
+reject \[cdevtest\] .*done=0
+look the randomtick box is the bush only (the wheat stays age 3); items: Rustic Delight coffee items or none
+
+## SQ-MG-23 | 2 pack merges; Twigs azalea flowers turn into IW flowers; no recipe makes Twigs' item
+@group A
+@commands Grep logs for `[itemMerges] 4 pack merges registered`, `IwAzaleaFlowersPlaceMixin`; recipe probe output `immersive_weathering:azalea_flowers` and any `twigs:azalea_flowers`; give 3 `twigs:azalea_flowers`
+@pass 4 pack merges (rocky dirt, azalea flowers, two Little Logistics components); no mixin error; Twigs' flowering-azalea recipes make IW flowers; no recipe makes Twigs' item; the stack becomes 3 IW flowers
+@fails pair skipped (`already merged`); dict key changed
+@jars creativecommon creativedelight
+@reviewed 2026-11-20
+@from batches/r1113/c3_a1.qb
+# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
+> forceload add 1000 1000 1480 1080
+> execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
+sleep 3
+# 4 pack merges since Little Logistics receiver and transmitter components -> create:redstone_link (Common _lib/item_merges.js)
+shell grep -qE "\[itemMerges\] 4 pack merges registered" logs/kubejs/startup.log
+bootreject IwAzaleaFlowersPlaceMixin.*(fail|error|Exception)
+> cdevtest makes immersive_weathering:azalea_flowers
+> cdevtest makes twigs:azalea_flowers
+waitlog verb=makes item=twigs:azalea_flowers n=\d+ 30
+expect verb=makes item=twigs:azalea_flowers n=0$
+> clear G
+> give G twigs:azalea_flowers 3
+sleep 3
+> pbot inv G get
+expect verb=pbot.inv bot=G slot=\d+ item=immersive_weathering:azalea_flowers\*3
+reject verb=pbot.inv .*twigs:azalea_flowers
+reject \[cdevtest\] .*done=0
+look the IW-flowers makes list holds Twigs' flowering-azalea recipes
+
+## SQ-MG-24 | flax items unused and unmade; rope only from 3 string, sack only wheat + string; no flax seeds in two chest tables
+@group A
+@commands Recipe probe naming `supplementaries:flax`, `flax_seeds`, `flax_block`; outputs `supplementaries:rope`, `sack`; loot probe `chests/pillager_outpost` and `underground_bunkers:chests/underground_bunker/underground_bunker_treasure`, 20 rolls each
+@pass no recipe uses or makes the flax items; rope only from 3 string, sack only wheat + string; no flax seeds in either table (MG-51)
+@fails Supplementaries reverted `[functional.flax]`; `misc_mods.js` not in the Compat jar
+@jars creativecommon creativedelight
+@reviewed 2026-11-21
+@from batches/r1113/c3_a1.qb
+> cdevtest uses supplementaries:flax
+> cdevtest uses supplementaries:flax_seeds
+> cdevtest uses supplementaries:flax_block
+> cdevtest makes supplementaries:flax_block
+> cdevtest makes supplementaries:rope
+> cdevtest makes supplementaries:sack
+> cdevtest rdetail supplementaries:rope
+> cdevtest rdetail supplementaries:sack
+waitlog verb=rdetail text=supplementaries:sack n=\d+ 30
+expect verb=uses item=supplementaries:flax alone=0 shared=0
+expect verb=uses item=supplementaries:flax_seeds alone=0 shared=0
+expect verb=uses item=supplementaries:flax_block alone=0 shared=0
+expect verb=makes item=supplementaries:flax_block n=0$
+expect verb=makes item=supplementaries:rope n=1$
+expect verb=makes item=supplementaries:sack n=1$
+expect verb=rdetail id=supplementaries:rope(?:_2)? serializer=\S+ result=supplementaries:rope\*\d+ ingredients=(?:empty,)*minecraft:string,(?:empty,)*minecraft:string,(?:empty,)*minecraft:string(?:,empty)*$
+> forceload add 1076 996 1084 1004
+sleep 3
+repeat 20
+> loot spawn 1080 -60 1000 loot minecraft:chests/pillager_outpost
+> loot spawn 1080 -60 1000 loot underground_bunkers:chests/underground_bunker/underground_bunker_treasure
+end
+> cdevtest tickwarp 20
+waitlog verb=tickwarp end=done 30
+> cdevtest items 1080 -60 1000 3
+expect verb=items items=\S+ stacks=[1-9]
+reject verb=items .*supplementaries:flax
+reject \[cdevtest\] .*done=0
+look sack: one recipe, wheat + string (rdetail ingredients line). If the bunker table id is unknown (`loot spawn` error), only the outpost half counts
+
+## SQ-BOT-01 | [botany_pots] growthTicks scaled line, no scaleRecipeInt missing
+@group A
+@commands Boot after the Common rebuild; `grep "\[botany_pots\]" logs/kubejs/server.log`
+@pass "growthTicks scaled on ~212 pot crops (49 flowers x2, the rest x8); pot fertilizers removed" (2026-11-23; the crop total grows with added mods, the flower count stays 49); no "scaleRecipeInt missing"
+@fails installed Common lacks `scaleRecipeInt`; KubeJS json write-back on `botanypots:crop`
+@reviewed 2026-11-23
+@from batches/r1113/c3_a1.qb
+kjsexpect \[botany_pots\] growthTicks scaled on \d+ pot crops \(\d+ flowers x2, the rest x8\); pot fertilizers removed
+kjsreject scaleRecipeInt missing
+shell grep -h "\[botany_pots\]" logs/kubejs/server.log | cut -c1-200
+look count near 212 with 49 flowers (175 crops on 2026-11-12, 212 on 2026-11-23: added mods)
+
+## SQ-BOT-02 | pot crop growthTicks wheat 9600, poppy 2400, wild tomatoes 9600
+@group A
+@commands Recipe JSON of `botanypots:minecraft/crop/wheat`, `.../crop/poppy`, `botanypots:farmersdelight/crop/wild_tomatoes`
+@pass growthTicks 9600, 2400, 9600
+@fails flower set or wild-crop exclusion wrong (`botany_pots.js`)
+@from batches/r1113/c3_a1.qb passed
+> zc3 pot botanypots:minecraft/crop/wheat
+> zc3 pot botanypots:minecraft/crop/poppy
+> zc3 pot botanypots:farmersdelight/crop/wild_tomatoes
+waitlog \[c3\] pot botanypots:farmersdelight/crop/wild_tomatoes 20
+expect pot botanypots:minecraft/crop/wheat: growthTicks 9600\b
+expect pot botanypots:minecraft/crop/poppy: growthTicks 2400\b
+expect pot botanypots:farmersdelight/crop/wild_tomatoes: growthTicks 9600\b
+
+## SQ-BOT-03 | bone meal on a growing pot is not taken and does not speed growth (pot fertilizer recipe gone)
+@group A
+@commands `botanypots:minecraft/fertilizer/bonemeal` absent; fake player uses bone meal on a pot with dirt and wheat seeds
+@pass recipe gone; growth unchanged, bone meal not used
+@fails `R.remove({type:'botanypots:fertilizer'})` did not match
+@from batches/r1113/fix_c3a1.qb
+@reviewed 2026-11-16
+# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
+> forceload add 1000 1000 1480 1080
+> execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
+sleep 3
+> cdevtest recipes botanypots:minecraft/fertilizer/bonemeal
+expect verb=recipes text=botanypots:minecraft/fertilizer/bonemeal n=0\b
+> setblock 1060 -60 1060 botanypots:terracotta_botany_pot
+> data merge block 1060 -60 1060 {Inventory:{Items:[{Slot:0b,id:"minecraft:dirt",Count:1b},{Slot:1b,id:"minecraft:wheat_seeds",Count:1b}]}}
+sleep 3
+> data get block 1060 -60 1060
+> pbot hold G minecraft:bone_meal 5
+> pbot use G 1060 -60 1060 up
+> data get entity G SelectedItem
+> data get block 1060 -60 1060
+expect has the following entity data: .*(Count: 5b.*minecraft:bone_meal|minecraft:bone_meal.*Count: 5b)
+expect block data: .*minecraft:wheat_seeds
+look both block reads hold dirt and wheat seeds with GrowthTime >= 0; the second GrowthTime is the first plus about 3 s of ticks (60), not a jump; if GrowthTime stays -1 the merge did not set the crop: note it (then a client row)
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-BOT-04 | fruitsdelight:botanypots/lemon: every display phase half=lower, growthTicks 9600
+@group A
+@commands Recipe JSON of `fruitsdelight:botanypots/lemon`
+@pass every display phase `half: lower`; growthTicks 9600
+@fails kubejs/data override not loaded
+@from batches/r1113/c3_a1.qb
+@reviewed 2026-11-20
+> zc3 pot fruitsdelight:botanypots/lemon
+waitlog \[c3\] pot fruitsdelight:botanypots/lemon 20
+expect pot fruitsdelight:botanypots/lemon: growthTicks 9600\b
+# r1120fix (2026-11-20): zz_c3_probe prints the display as TransitionalDisplayState@hash (no block states), so a
+# half=upper reject passed vacuously. growthTicks 9600 (the override's 1200 x 8) proves the override loaded; the
+# phases are read from the same override file the server loaded
+shell python3 -I -c "import json,sys;d=json.load(open('kubejs/data/fruitsdelight/recipes/botanypots/lemon.json'));h=[p.get('properties',{}).get('half') for p in d['display']['phases']];print('lemon phases half:',h);sys.exit(0 if h and all(x=='lower' for x in h) else 1)"
+look the shell line lists only half=lower phases
+
+## SQ-BOT-05 | Botany Pots recipe values reach the loaded recipes: wheat growthTicks 9600, Rich Soil Farmland 1.1
+@group A
+@commands `/cdevtest rdetail` on the wheat crop and the two Rich Soil pot soils (r1118 F12: the json edits were dropped, values at the mod's defaults)
+@pass wheat `getGrowthTicks=9600` (1200 x8); `botanypots:farmersdelight/soil/rich_soil` and `rich_soil_farmland` `getGrowthModifier=1.1`; the Fertile Soil soil `getGrowthModifier=1.2`
+@fails 1200 / 1.25: NCH `scaleRecipeInt` / `setRecipeNumber` without `r.changed = true`, or botany_pots.js did not run (`grep "\[botany_pots\]" logs/kubejs/server.log`)
+@jars creativecommon creativecompat creativedevtools
+@from plan_bugfix_r1118.md B3
+@code kubejs/server_scripts/other/botany_pots.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js#scaleRecipeInt,setRecipeNumber
+> cdevtest rdetail botanypots:minecraft/crop/wheat
+expect id=botanypots:minecraft/crop/wheat part=numbers value=\S*getGrowthTicks=9600\b
+> cdevtest rdetail botanypots:farmersdelight/soil/rich_soil
+expect id=botanypots:farmersdelight/soil/rich_soil_farmland part=numbers value=\S*getGrowthModifier=1\.1\b
+expect id=botanypots:farmersdelight/soil/rich_soil part=numbers value=\S*getGrowthModifier=1\.1\b
+> cdevtest rdetail fertile_soil
+expect part=numbers value=\S*getGrowthModifier=1\.2\b
+reject \[cdevtest\] .*done=0
+look the numbers lines; record the Fertile Soil soil id
+
+## SQ-BOT-06 | the 39 generated pot crops load, scaled x8 (colonies x8 of 1400), and the two dimension tags hold their seeds
+@group A
+@commands `/cdevtest recipes creativecompat:botanypots/crop/`; `/cdevtest rdetail` on broccoli seeds and the inky cap colony; `/cdevtest tag item` on both dimension tags; `/cdevtest makes` on two seeds
+@pass 39 recipes (Mixed Seeds and glow berry pips have none since 2026-11-22, crops #59); broccoli `getGrowthTicks=9600`, inky cap colony 11200; both tags list their seeds (nether: nether wart, propelplant, crimson and warped colonies, crimson and warped fungus and roots; end: chorus fruit, chorusflame, chorus succulent, ender seeds); log has no recipe parse error for `creativecompat:botanypots`
+@fails n=0: the pack datapack folder not loaded or a mod_loaded condition false; growthTicks 1200: botany_pots.js ran before the datapack (load order) or `scaleRecipeInt` missing; a parse error names the bad JSON (rerun `python3 tools/gen_botany_crops.py --check`)
+@jars creativecommon creativecompat creativedevtools
+@from plan_owner_rows_1120.md G5 (farming/crops #36, R11)
+@reviewed 2026-11-22
+@code kubejs/server_scripts/other/botany_pots.js kubejs/data/creativecompat/recipes/botanypots/crop kubejs/data/creativecompat/tags/items/botany_pots kubejs/generation_scripts/recipes/botany_pot_crops.csv tools/gen_botany_crops.py development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js#scaleRecipeInt
+> cdevtest recipes creativecompat:botanypots/crop/
+expect verb=recipes text=creativecompat:botanypots/crop/ n=39\b
+> cdevtest rdetail creativecompat:botanypots/crop/broccoli_seeds
+expect part=numbers value=\S*getGrowthTicks=9600\b
+> cdevtest rdetail creativecompat:botanypots/crop/inky_cap_mushroom_colony
+expect part=numbers value=\S*getGrowthTicks=11200\b
+> cdevtest tag item creativecompat:botany_pots/nether_only
+expect verb=tag kind=item tag=creativecompat:botany_pots/nether_only n=8\b
+> cdevtest tag item creativecompat:botany_pots/end_only
+expect verb=tag kind=item tag=creativecompat:botany_pots/end_only n=4\b
+shell grep -c "creativecompat:botanypots" logs/latest.log; true
+look the shell count is 0 (no parse or condition error names a generated crop)
+
+## SQ-BOT-07 | Nether and End pot crops grow only in their dimension (BotanyPotDimensionMixin)
+@group B
+@commands Needs the Nether and the End loaded (forceload one chunk in each). In the Overworld, the Nether and the End: place a `botanypots:terracotta_botany_pot`, fill it (fake player use: soul sand then nether wart; end stone then chorus fruit; dirt then wheat seeds as the control), forceload, wait 2 minutes of game time with `/tick`-style random ticks or real time at the scratch server's rate, then read the pot's growth time (`/data get block` on the pot)
+@pass Overworld: the wheat pot's growth time rises, the nether wart and chorus pots stay at 0; Nether: nether wart rises, chorus stays 0; End: chorus rises, nether wart stays 0; the mixin line `BotanyPotDimensionMixin` is in the applied mixins (no "Mixin apply failed" for it)
+@fails every pot grows: the mixin was not applied (CompatMixinPlugin gate `botanypots`, or Botany Pots renamed `canCropGrow`); none grows: the tag check inverted or the seed stack read empty
+@jars creativecompat
+@from plan_owner_rows_1120.md G5 (farming/crops #36, R11)
+@draft the pot's NBT field names (Bookshelf InventoryBlockEntity) and the fill commands are fixed at the first run; no batch holds this row yet
+@reviewed 2026-11-21
+shell grep -c "BotanyPotDimensionMixin" logs/latest.log; true
+look no line says the mixin failed to apply; record the pot NBT keys for the growth time
+
+## CQ-BOT-01 | generated pot crops render and harvest: one seed, one produce, one colony, one End plant
+@group client
+@commands JEI uses of `veggiesdelight:broccoli_seeds`, `veggiesdelight:garlic_clove`, `fungidelight:morel_mushroom_colony`, `ends_delight:chorus_succulent`, `vinery:red_grape_seeds`, `endersdelight:chorusflame` on the Botany Pots page; plant each in a pot on its soil and watch one growth cycle (creative, a pot near the player)
+@pass each JEI page shows the soils (dirt or farmland; mushroom soils for the colony; end stone for the End plants) and the drops; the pot shows the growing plant, no purple-black missing model (Vinery grape bushes, cave carrot and chorusflame have no blockstate in mods/, look at them); harvest gives the listed drops
+@fails a missing model in the pot: wrong display block or property; no JEI page: recipe not loaded (SQ-BOT-06)
+@jars creativecompat
+@from plan_owner_rows_1120.md G5 (farming/crops #36, R11)
+@draft client row: the JEI and pot looks are judged by eye; no batch holds this row yet
+@reviewed 2026-11-21
+
+## SQ-BOT-08 | not pottable: glow berries, hanging roots, vines, Mixed Seeds; propelplant cane back at 0.05
+@group A
+@commands recipe probes on the five removed Botany Pots crops and the two dropped generated ones; rdetail of the propelplant pot crop
+@pass `botanypots:minecraft/crop/glow_berry_bush`, `hanging_roots`, `vines`, `twisting_vines`, `weeping_vines` are gone, and no `creativecompat:botanypots/crop/mixed_seeds` or `glow_berry_pips`; `creativecompat:botanypots/crop/propelplant_cane` drops propelpearl at 1.0 (1-2) and the cane at 0.05
+@fails `kubejs/data/creativecompat/kubejs/other/botany_pots.js` removal line; `botany_pot_crops.csv` rows and `gen_botany_crops.py` output
+@jars creativecommon creativecompat creativedevtools
+@from plan_owner_rows_1120.md R20 (crops #59)
+@reviewed 2026-11-28
+@code kubejs/server_scripts/other/botany_pots.js kubejs/data/creativecompat/recipes/botanypots/crop kubejs/generation_scripts/recipes/botany_pot_crops.csv tools/gen_botany_crops.py
+> cdevtest recipes botanypots:minecraft/crop/glow_berry_bush
+> cdevtest recipes botanypots:minecraft/crop/hanging_roots
+> cdevtest recipes botanypots:minecraft/crop/vines
+> cdevtest recipes botanypots:minecraft/crop/twisting_vines
+> cdevtest recipes botanypots:minecraft/crop/weeping_vines
+> cdevtest recipes creativecompat:botanypots/crop/mixed_seeds
+> cdevtest rdetail creativecompat:botanypots/crop/propelplant_cane
+waitlog verb=rdetail id=creativecompat:botanypots/crop/propelplant_cane 30
+expect verb=recipes text=botanypots:minecraft/crop/glow_berry_bush n=0\b
+expect verb=recipes text=botanypots:minecraft/crop/hanging_roots n=0\b
+expect verb=recipes text=botanypots:minecraft/crop/vines n=0\b
+expect verb=recipes text=botanypots:minecraft/crop/twisting_vines n=0\b
+expect verb=recipes text=botanypots:minecraft/crop/weeping_vines n=0\b
+expect verb=recipes text=creativecompat:botanypots/crop/mixed_seeds n=0\b
+# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): rdetail prints growth ticks only for Botany Pots crops (result=empty), so the drops are read from the generated crop file
+shell python3 -I -c "import json,sys; d=json.load(open('kubejs/data/creativecompat/recipes/botanypots/crop/propelplant_cane.json')); s=json.dumps(d); print(s[:600]); sys.exit(0 if 'propelpearl' in s and '0.05' in s else 1)"
+look the propelplant rdetail lists the growth ticks only (no drops: Botany Pots recipes print result=empty); the shell line above shows propelpearl at 1.0 and the cane at 0.05 in the generated file
+
+## SQ-FCB-09 | survival break of cooking pot, copper pot, kettle keeps the contents in the item; leftover bottle drops loose (break half)
+@group A
+@commands Fake player in survival: `/setblock` a `farmersdelight:cooking_pot` with an ingredient in slot 0, bowls in slot 7, a meal in slot 6 (the item keeps it in slot 8), a glass bottle in its remainder buffer; break it; repeat for `miners_delight:copper_pot` (bottle in slot 7) and `farmersrespite:kettle` (tank fluid, item in slot 0); then the sneak right-click pickup on each; place each item; break one in creative
+@pass the item has `BlockEntityTag.Inventory` with every kept slot (pot 0-8, copper 0-6, kettle 0-4 plus `CETankLevel`); only the bottle drops; placing restores every slot and the tank; the creative break drops loose; `[qol] cookwareKeepContents = false` restores upstream drops and the #27 pickup (KT-26)
+@fails `CookwareContents` not registered (no mark); BreakEvent canceled by protection; loot run on another tick; stray items in the 3-block drop box (r1130w2: corn husks left by SQ-FCK-18's uncollected 3x3 harvest, so both rows clear their items since 2026-11-30)
+@reviewed 2026-11-23
+@jars creativecommon creativedelight
+@from batches/r1113/fix_c3a1.qb
+> kill @e[type=minecraft:item,x=1070,y=-60,z=1050,distance=..20]
+> setblock 1060 -60 1050 farmersdelight:cooking_pot{Inventory:{Items:[{Slot:0b,id:"minecraft:carrot",Count:1b},{Slot:6b,id:"farmersdelight:vegetable_soup",Count:2b},{Slot:7b,id:"minecraft:bowl",Count:4b}]}}
+> cdevtest break 1060 -60 1050 held=minecraft:iron_pickaxe keep
+> execute positioned 1060.5 -60 1050.5 run data get entity @e[type=minecraft:item,nbt={Item:{id:"farmersdelight:cooking_pot"}},limit=1,sort=nearest,distance=..3] Item
+> setblock 1070 -60 1050 miners_delight:copper_pot{Inventory:{Items:[{Slot:0b,id:"minecraft:bone",Count:1b},{Slot:1b,id:"minecraft:glow_lichen",Count:1b},{Slot:7b,id:"minecraft:glass_bottle",Count:1b}]}}
+> cdevtest break 1070 -60 1050 held=minecraft:iron_pickaxe keep
+> execute positioned 1070.5 -60 1050.5 run data get entity @e[type=minecraft:item,nbt={Item:{id:"miners_delight:copper_pot"}},limit=1,sort=nearest,distance=..3] Item
+> setblock 1080 -60 1050 farmersrespite:kettle{Inventory:{Items:[{Slot:0b,id:"farmersrespite:green_tea_leaves",Count:2b}]}}
+> cdevtest break 1080 -60 1050 held=minecraft:iron_pickaxe keep
+> execute positioned 1080.5 -60 1050.5 run data get entity @e[type=minecraft:item,nbt={Item:{id:"farmersrespite:kettle"}},limit=1,sort=nearest,distance=..3] Item
+> kill @e[type=minecraft:item,x=1070,y=-60,z=1050,distance=..15]
+expect verb=break drops=farmersdelight:cooking_pot:1 stacks=1
+expect verb=break drops=(\S*,)?miners_delight:copper_pot:1\b
+reject verb=break drops=\S*minecraft:(bone|glow_lichen):
+expect has the following entity data: .*BlockEntityTag.*minecraft:carrot
+expect has the following entity data: .*BlockEntityTag.*minecraft:glow_lichen
+expect has the following entity data: .*BlockEntityTag.*farmersrespite:green_tea_leaves
+count verb=break .*broken=true >= 3
+reject \[cdevtest\] .*done=0
+look cooking pot item keeps slot 0 (carrot), slot 7 (bowls) and slot 8 (soup); copper pot item keeps bone and lichen, the glass bottle (slot 7) drops loose beside it; kettle item keeps the leaves. Place-back, sneak pickup, creative break and the remainder-buffer bottle stay
+
+## SQ-FCB-10 | removing the wall drops the hung skillet (wall-removal case only)
+@group A
+@commands Fake player sneaking with an enchanted, renamed `farmersdelight:skillet` uses the north face of stone with air above; again with stone above; break the hung one; set the wall to air
+@pass air above: `farmersdelight:hanging_skillet[facing=north]` holding the skillet; stone above: a standing skillet; breaking drops the same enchanted renamed skillet; removing the wall drops it; no block-entity warning (KT-27)
+@fails `SkilletHangMixin` not applied (member mixin config); skillet block entity rejects the block
+@jars creativecommon creativedelight
+@reviewed 2026-11-16
+@from batches/r1113/fix_c3a1.qb
+# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
+> forceload add 1000 1000 1480 1080
+> execute unless entity G run pbot spawn G 1000 -60 1000 minecraft:overworld survival
+sleep 3
+> setblock 1074 -60 1031 minecraft:stone
+> fill 1074 -60 1030 1074 -58 1030 minecraft:air
+> item replace entity G weapon.mainhand with farmersdelight:skillet{display:{Name:'{"text":"PanC3"}'},Enchantments:[{id:"minecraft:sharpness",lvl:2s}]}
+> pbot sneak G on
+> pbot use G 1074 -60 1031 north
+> pbot sneak G off
+> cdevtest state 1074 -60 1030
+expect verb=state pos=1074,-60,1030 state="farmersdelight:hanging_skillet\[facing=north\]"
+> setblock 1074 -60 1031 minecraft:air
+> cdevtest tickwarp 20
+waitlog verb=tickwarp end=done 30
+> cdevtest state 1074 -60 1030
+> execute positioned 1074.5 -60 1030.5 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
+expect verb=state pos=1074,-60,1030 state=minecraft:air
+expect has the following entity data: .*farmersdelight:skillet.*PanC3|PanC3.*farmersdelight:skillet
+reject block entity.*(warn|error)|Skipping BlockEntity
+reject \[cdevtest\] .*done=0
+
+## CQ-FCK-01
+@group client
+@commands Hover a Copper Pot; JEI uses of Bone Broth
+@pass tooltip "Cooks some of what a Cooking Pot can, only fits 4 ingredients"; Copper Pot listed as a catalyst for the bone broth recipe
+@fails CD client script not in the jar
+@draft no batch holds this row yet
+## CQ-FCK-02
+@group client
+@commands Hover `vinery:red_grape_seeds`, `white_grape_seeds`, the savanna and taiga ones, a jungle seed
+@pass the six ground seeds say "Grows on a full solid block such as grass or dirt, not on farmland"; jungle seeds do not
+@fails Creative Brewing jar not rebuilt
+@draft no batch holds this row yet
+## CQ-AZW-01
+@group client
+@commands JEI search `azalea`, `rack`; WTHIT on an azalea tree; look at a placed Azalea Spice Rack and Tool Rack
+@pass the full azalea set and the three racks listed; trunk reads Azalea Log; racks show azalea planks
+@fails Common merge still hiding (old jar); `ArtRecipes.PLANKS` lacks azalea
+@jars creativedelight powergrid
+@draft no batch holds this row yet
+## CQ-MG-50
+@group client
+@commands Place IW azalea flowers on a floor, a wall and a ceiling; right-click a plain azalea with them
+@pass Twigs' flower block on all three faces; the azalea still re-flowers (MG-50)
+@fails Compat mixin missing
+@jars creativecommon creativedelight
+@draft no batch holds this row yet
+## CQ-FCB-05
+@group client
+@commands Stocked cooking pot, copper pot and kettle items in the inventory; place them and open the GUI
+@pass glint and "Holds:" lines; the GUI shows the same contents
+@fails glint mixin or tooltip missing
+@jars creativecommon creativedelight
+@draft no batch holds this row yet
+## CQ-FCB-06
+@group client
+@commands A hung skillet on all four wall faces; hold raw food near it
+@pass handle up, textures fine, flush on the wall; food does not cook
+@fails model or UV wrong
+@jars creativecommon creativedelight
+@draft no batch holds this row yet
+## CQ-FAU-01
+@group client
+@commands Faucet on the side of a Supplementaries jar, a kettle and a cooking pot used as the source
+@pass the faucet touches the side, no gap (KT-28)
+@fails `FaucetFitModel` not applied (chunk rebuild needed after the drained block changes)
+@jars creativecommon creativedelight
+@draft no batch holds this row yet
+## CQ-FAU-02
+@group client
+@commands Open faucet over a carpet, a cooking pot, a kettle, a full block, air
+@pass the stream ends on the carpet, on the pot and kettle tops, at the full block's top; upstream length over air
+@fails `FaucetStreamFitMixin` not applied
+@jars creativecommon creativedelight
+@draft no batch holds this row yet
+## SQ-T1-01 | no event errors; Gelatin and Empty Terrarium ids exist (names are a client check)
+@group A
+@commands Boot; grep latest.log `Error occurred while handling event`; give `hostiledelight:refinedgelatin` and `redeco:jar`; read names in lang dump
+@pass no event errors; item shows Gelatin, block shows Empty Terrarium
+@fails names.js not loaded (`requires` key)
+@jars creativedelight powergrid
+@reviewed 2026-11-16
+@from batches/r1113/c3_a1.qb
+bootreject Error occurred while handling event
+> cdevtest item hostiledelight:refinedgelatin
+> cdevtest item redeco:jar
+expect verb=item item=hostiledelight:refinedgelatin class=
+expect verb=item item=redeco:jar class=\S+ .*block=redeco:jar
+reject \[cdevtest\] .*done=0
+look names half (Gelatin, Empty Terrarium) needs the client lang dump: leave for a client run; this row only checks event errors and the ids
+
+## SQ-T1-02
+@group A
+@commands Tag probe `forge:rotten_meat`; `creativeengineering:food_type/raw/meat`, `.../cooked/meat`, `.../hazard`
+@pass rotten_meat = rotten flesh, rottenham, cookedrottenham; both hams in hazard only
+@fails hams still in the meat types (food_types.js stale)
+@jars creativedelight powergrid
+@reviewed 2026-11-20
+> cdevtest tag item forge:rotten_meat
+> cdevtest tag item creativedelight:food_type/raw/meat
+> cdevtest tag item creativedelight:food_type/cooked/meat
+> cdevtest tag item creativedelight:food_type/hazard
+expect verb=tag kind=item tag=forge:rotten_meat n=3 ids=\S*hostiledelight:cookedrottenham,hostiledelight:rottenham,minecraft:rotten_flesh$
+# each id on its own: hostiledelight:frozen_flesh sorts between them (r1120nv)
+expect verb=tag kind=item tag=creativedelight:food_type/hazard n=\d+ ids=(\S*,)?hostiledelight:cookedrottenham(,|$)
+expect verb=tag kind=item tag=creativedelight:food_type/hazard n=\d+ ids=(\S*,)?hostiledelight:rottenham(,|$)
+reject verb=tag kind=item tag=creativedelight:food_type/(raw|cooked)/meat .*hostiledelight:(cooked)?rottenham
+reject \[cdevtest\] .*done=0
+
+## SQ-T1-03 | create:cutting/diced_potatoes gone; no barrier input on any More Delight dish
+@group A
+@commands Recipe probe: `create:cutting/diced_potatoes` absent; every recipe with input `#forge:sliced_potatoes` and a barrier-input scan over `moredelight:*` dishes
+@pass recipe absent; no barrier ingredient on any dish
+@fails a dish recipe still lists the merged diced potatoes
+@jars creativedelight powergrid
+@reviewed 2026-11-16
+@from batches/r1113/c3_a1.qb
+> cdevtest recipes create:cutting/diced_potatoes
+> cdevtest uses creativedelight:sliced_sweet_potato
+> cdevtest rdetail moredelight: max=2000
+waitlog verb=rdetail text=moredelight: n=\d+ 60
+expect verb=recipes text=create:cutting/diced_potatoes n=0\b
+expect verb=uses item=creativedelight:sliced_sweet_potato alone=\d+ shared=\d+
+reject verb=rdetail id=moredelight:.*minecraft:barrier
+reject \[cdevtest\] .*done=0
+look `#forge:sliced_potatoes` = Creative Delight sliced sweet potato and Rustic potato slices; the uses list holds the dishes that took the merged diced potatoes
+
+## SQ-T1-04 | tag probe and recipe probes: gold components and golden pickaxe/apple take the gold tag; gold block and bars literal
+@group A
+@commands Tag probe `forge:plates/gold`, `forge:wires/gold`; recipe probes for `minecraft:clock`, `minecraft:powered_rail`, `creativeengineering:mechanical_crafter`, a component_gold craft; and for `minecraft:gold_block`, `gold_bars`, `golden_pickaxe`, `golden_apple`
+@pass first group accepts `#forge:ingots/gold` etc. (rose gold fits); gold block and gold bars still the literal gold item; golden pickaxe and golden apple take the gold tag (rewritten 2026-11-14, plan_bugfix_1114.md 4.2: golden tools, armor and food take rose gold)
+@fails replaceInput threw (regex/array filter) or a raw gold form takes rose gold
+@jars creativedelight powergrid
+@reviewed 2026-11-16
+@from batches/r1115/p1_a1.qb
+> cdevtest tag item forge:plates/gold
+> cdevtest tag item forge:wires/gold
+> cdevtest uses mca:rose_gold_ingot
+waitlog verb=uses item=mca:rose_gold_ingot alone= 60
+expect verb=uses id=minecraft:clock alone=
+# judge-6, 2026-11-18: the pack's powered rail (creativeengineering:shaped/rail_to_6_powered_rail_by_shaped) takes gold rods, not ingots: no ingot-tag use to expect
+expect verb=uses id=\S*mechanical_crafter\S* alone=
+expect verb=uses id=minecraft:golden_pickaxe alone=
+# judge-6, 2026-11-18: the golden apple craft is creativedelight:shaped/golden_apple since the 2026-11-09 namespace move
+expect verb=uses id=creativedelight:shaped/golden_apple alone=
+reject verb=uses id=minecraft:gold_block alone=
+reject verb=uses id=\S*gold_bars\S* alone=
+> cdevtest uses vintageimprovements:rose_gold_sheet
+waitlog verb=uses item=vintageimprovements:rose_gold_sheet alone= 60
+reject \[cdevtest\] .*done=0
+look uses lines name recipe ids (the old probe printed results): a recipe whose id differs from its result shows under its own id; component_gold craft takes the plate or wire tag; gold block and gold bars not in the rose gold uses
+
+## SQ-FCK-23 | idle random ticks: a ripe grapevine stem and lattice claim no random ticks; unripe ones still do
+@group A
+@commands Row z 1240 (stopped): `vinery:grapevine_stem[age=4,grape=savanna_red]`, `vinery:grapevine_lattice[age=4,grape=jungle_red,facing=north]`; row z 1243 (growing): stem age 3 savanna_red, lattice age 3 jungle_red, lattice age 4 `grape=none` (the hops restore case); stone on both sides of each lattice; `cdevtest randomtick` once over each row
+@pass stopped row `block_ticks=0`, growing row `block_ticks=3`; the grape=none lattice now holds `grape=hops` (random_tick_audit.md row 10)
+@fails stopped row ticks: Creative Brewing jar without the `isRandomlyTicking` override in PaleStemBlock / LegacyLatticeStemBlock; growing row below 3: the override matches below age 4 or with grape none
+@jars creativebrewing
+@draft no batch holds this row yet
+@reviewed 2026-11-26
+# forceload (r1120fix, 2026-11-20): r1120nv batch fault, the row area was not loaded
+> forceload add 1254 1236 1270 1248
+sleep 3
+> fill 1258 -60 1239 1266 -60 1239 minecraft:stone
+> fill 1258 -60 1241 1266 -60 1241 minecraft:stone
+> fill 1258 -60 1242 1266 -60 1242 minecraft:stone
+> fill 1258 -60 1244 1266 -60 1244 minecraft:stone
+> setblock 1260 -60 1240 vinery:grapevine_stem[age=4,grape=savanna_red]
+> setblock 1262 -60 1240 vinery:grapevine_lattice[age=4,grape=jungle_red,facing=north]
+> setblock 1260 -60 1243 vinery:grapevine_stem[age=3,grape=savanna_red]
+> setblock 1262 -60 1243 vinery:grapevine_lattice[age=3,grape=jungle_red,facing=north]
+> setblock 1264 -60 1243 vinery:grapevine_lattice[age=4,grape=none,facing=north]
+> cdevtest randomtick 1258 -60 1240 1266 -60 1240 1 nofluids
+> cdevtest randomtick 1258 -60 1243 1266 -60 1243 1 nofluids
+> cdevtest state 1264 -60 1243
+expect verb=randomtick rounds=1 block_ticks=0\b
+expect verb=randomtick rounds=1 block_ticks=3\b
+expect verb=state pos=1264,-60,1243 state="?vinery:grapevine_lattice\[.*grape=hops
+reject \[cdevtest\] .*done=0
+look the two randomtick lines come in command order: the first (stopped row) must read block_ticks=0, the second 3; savanna_red keeps the stem's leaf placement (red and white only) out of the test
+
+@@section 2
+@@title SQ-FCK wave 2 carve: [bees] honeycombMultiplier moved to Creative Delight, config carry-over, 2026-11-24 ([bee_nests.md](../bee_nests.md); [plan_wave2_publish.md](../plan_wave2_publish.md) W2-8; TODO `creative-common-publish #18`)
+@@date 2026-11-24
+@@jars creativecommon creativedelight
+@@sources feature_writeup/bee_nests.md development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/BeehiveHoneycombMixin.java
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/BeehiveHoneycombMixin.java development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap
+@@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
+@@prep copy tools/scratch_query/fixtures/wave2_carry/old_common_bees_trader.toml config/creativecommon-common.toml
+@@prep copy tools/scratch_query/fixtures/wave2_carry/delight_without_bees.toml config/creativedelight-common.toml
+@@text `[bees] honeycombMultiplier` lives in `config/creativedelight-common.toml` since 2026-11-24; Delight's constructor copies an old `[bees]` from `creativecommon-common.toml` once (ConfigRename carry for a new file, merge for an existing one). Fixtures: `tools/scratch_query/fixtures/wave2_carry/` (`old_common_bees_trader.toml`, `delight_without_bees.toml`).
+@@table
+## SQ-FCK-24 | carry-over, merge: old Common [bees] copied into an existing Delight toml without [bees]
+@group A (full pack, fixture tomls)
+@commands before boot put `old_common_bees_trader.toml` as `config/creativecommon-common.toml` and `delight_without_bees.toml` as `config/creativedelight-common.toml`; boot; read both files and the log; shear a full beehive (SQ-FCK-12 steps)
+@pass `config/creativedelight-common.toml` `[bees] honeycombMultiplier = 3`; `config/creativecommon-common.toml` has no `[bees]` after the boot; latest.log has `[swaps] config sections [bees] merged from creativecommon-common.toml`; the hive drops 9 honeycomb
+@fails the carry in `CreativeDelight` constructor (must run before `registerConfig`); Common still declaring `[bees]`; `BeehiveHoneycombMixin` not in `creativedelight.mixins.json`
+@modset none
+@reviewed 2026-11-25
+bootexpect \[swaps\] config sections \[bees\] merged from creativecommon-common\.toml into creativedelight-common\.toml
+bootreject \[swaps\] could not (carry|merge) config sections .*bees
+shell awk '/^\[bees\]/{f=1;next} /^\[/{f=0} f' config/creativedelight-common.toml | grep -E '^\s*honeycombMultiplier = 3\s*$'
+shell ! grep -n '^\[bees\]' config/creativecommon-common.toml
+> forceload add 1100 1100 1120 1120
+> execute unless entity G run pbot spawn G 1100 -60 1100 minecraft:overworld survival
+sleep 3
+> setblock 1104 -60 1104 minecraft:beehive[honey_level=5,facing=north]
+> pbot hold G minecraft:shears 1
+> pbot use G 1104 -60 1104 north
+> cdevtest tickwarp 20
+waitlog verb=tickwarp end=done 30
+> cdevtest items 1104 -60 1104 3
+expect verb=items items=(\S*,)?minecraft:honeycomb:9\b
+reject \[cdevtest\] .*done=0
+## SQ-FCK-25 | carry-over, new file: no Delight toml, Common's [bees] carried whole
+@group A (full pack, fixture tomls)
+@commands as SQ-FCK-24 but only `old_common_bees_trader.toml` is put in `config/` (no `creativedelight-common.toml`)
+@pass Delight's new toml has `[bees] honeycombMultiplier = 3` and every other Delight section at its default; latest.log has `[swaps] config sections [bees] carried over` (or merged, when an earlier carry in the same constructor wrote the file first)
+@fails `ConfigRename.carrySections` new-file path; the earlier Delight carries (campfire, creativeengineering sections) wrote the file first, then the merge path is the one taken
+@modset none
+@reviewed 2026-11-25
+edit rm -f config/creativedelight-common.toml && cp "$INST/tools/scratch_query/fixtures/wave2_carry/old_common_bees_trader.toml" config/creativecommon-common.toml
+restart
+bootexpect \[swaps\] config sections (\[bees\]|\[[^]]*\bbees\b[^]]*\]) (carried over from creativecommon-common\.toml to|merged from creativecommon-common\.toml into) creativedelight-common\.toml
+bootreject \[swaps\] could not (carry|merge) config sections .*bees
+shell awk '/^\[bees\]/{f=1;next} /^\[/{f=0} f' config/creativedelight-common.toml | grep -E '^\s*honeycombMultiplier = 3\s*$'
+shell ! grep -n '^\[bees\]' config/creativecommon-common.toml
+shell grep -n '^\[' config/creativedelight-common.toml; grep -n 'config sections' logs/latest.log

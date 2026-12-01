@@ -17,10 +17,21 @@ standalone `-01`; mod id `displaydelight`, display name "Display Delight (Creati
 **Licence:** LGPLv3 for the mod code and models (Copyright (c) 2024 jkvin114), with a third-party MIT notice (owner-supplied
 2026-10-25). 5 models are derived from the Farmers 3D resource pack by Pder (MIT, Copyright (c) 2024 Pder; the notice must stay
 with copies). The port is GPLv3 (LGPLv3 section 2 / GPLv3 section 7 allow it); both upstream notices and the LGPLv3 text
-are in `development/creativeDelight/members/display/NOTICE-upstream.txt`, shipped in the jar.
+are in `development/creativeDelight/members/display/NOTICE-upstream-LGPL.txt`, shipped in the jar.
 
 **Result in one line:** 210 food display blocks and the 2 plates (1.2.0: 191 and 2). 101 are new, 93 of them for foods the
 pack has today (95 with Creative Delight's Farmer's Delight 1.3.4 foods); every 1.2.0 block for a mod in the pack keeps its id, so placed blocks stay.
+
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=8e46b1edbfd8 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `creativedelight/members #36` | Testing | S | Display tentacle plate id lost in old worlds |
+| `largecontent/mod-additions #22` | Testing | S~ C P | Display Delight 1.7.0 port |
+<!-- generated:status_index end open_work -->
 
 ## 1. How it was read
 
@@ -54,7 +65,7 @@ Port: `md_` maps to the pack's `miners_delight` (1.7.0 says `minersdelight`), in
 | Ender's Delight 1.2.2 | 17 | 12 | Chorus Stew, Ender Paella, Pearl Pasta, Twisted Cereal; 5 are 1.20-only foods |
 | Farmer's Respite 2.0 | 14 | 14 | the 8 teas, Coffee, Blazing Chili, Tea Curry, Black Cod, Coffee Cake and Rose Hip Pie slices |
 | Miner's Delight (port) | 12 | 12 | Cave Soup, Takoyaki, Glow Ink Pasta, Vegan Hamburger, Squid Sandwich, Fake Meatloaf |
-| Brewin' and Chewin' (port) | 8 | 8 | Cheesy Pasta, Creamy Onion Soup, Fiery Fondue, Horror Lasagna, Scarlet Pierogi |
+| Brewin' & Chewin' (port) | 8 | 8 | Cheesy Pasta, Creamy Onion Soup, Fiery Fondue, Horror Lasagna, Scarlet Pierogi |
 | Nether's Delight 3.1 | 7 | 7 | Grilled Strider, Strider Moss Stew, 3 stuffed hoglin plates |
 | Farmer's Delight | 4 | 1 (+2) | Nether Salad; Gleaming Salad and Slice of Pumpkin Pie link once Creative Delight's FD 1.3.4 items are in the dump (they are in the release); Onion Soup has no item |
 | **Total** | **101** | **93 (95 with Creative Delight)** | |
@@ -66,7 +77,7 @@ Bamboo Shoots, Seared Venison, Yucca Gateau slice; `removed_items.js`).
 Kept although nothing links to them today: 5 Ender's and 8 Delightful blocks for 1.20-only foods (Delightful 3.8.1,
 `mod-additions #23`), Onion Soup. They link by themselves if the food ever arrives.
 
-### 2.3 Interaction and behaviour changes (all taken with the port)
+### 2.3 Interaction and behavior changes (all taken with the port)
 
 | Change | As built |
 |---|---|
@@ -83,7 +94,7 @@ Kept although nothing links to them today: 5 Ender's and 8 Delightful blocks for
 
 Pack interactions checked:
 
-- patcherMod `compat/DisplayDelightDishes` (9 egg dishes) calls `FoodBlock(Properties)` and
+- Creative Common `compat/DisplayDelightDishes` (9 egg dishes) calls `FoodBlock(Properties)` and
   `BlockAssociations.addToMap(Item, Block, boolean)`: both kept with the same signatures. The dishes ship loot tables;
   the port drops only the loot table's items when a block has one, so they do not drop twice.
 - Those dishes' models use three 1.2.0 textures 1.7.0 dropped (`displaydelight:block/bowl`,
@@ -94,6 +105,9 @@ Pack interactions checked:
 
 ### 2.4 Removed and unused
 
+- `displaydelight:onion_soup` (unregistered 2026-11-19, `dishes/meals #54`): its source food, Farmer's Delight's onion
+  soup, does not exist on 1.19.2 (FD 1.2.4), so the block could never be placed. Creamy onion soup keeps
+  `bnc_creamy_onion_soup`. Test SQ-FF-14.
 - Three 1.2.0 block ids are gone in 1.7.0 (`ctd_small_plated_rice_ball`, `ed_plated_peanut_butter_honey_sandwich`,
   `pd_small_plated_pineapple_pie_slice`): all for mods not in the pack.
 - `glass_showcase` and `wood_showcase` ship a blockstate and model but are not registered: not copied.
@@ -105,7 +119,7 @@ Pack interactions checked:
 | Part | Where | Notes |
 |---|---|---|
 | Gradle project | `development/backportedDisplay` (root `settings.gradle`) | `ce.forge-mod`; `replaces_jars=displaydelight-*.jar`; no compile dependency (DD has no FD code link) |
-| Java | `src/main/java/com/jkvin114/displaydelight/` | 1.7.0's classes, upstream package kept (patcherMod links against it). 1.19.2 API: `Material.WOOD` properties, piston override, `CreativeModeTab` subclass and `itemGroup.displaydelight` lang key, `LootContext.Builder` drops, `ModelEvent.BakingCompleted` for the plate-hiding model wrapper, `ForgeRegistries`, `ToolActions.AXE_DIG`. One block register (1.7.0 had three). Config built after its keys (the decompiled 1.7.0 builds the spec first). Dropped: trades, `DisplayVillagerEvents`, Expanded Delight compat class, `RegisterHelper`, "HELLO" log lines |
+| Java | `src/main/java/com/jkvin114/displaydelight/` | 1.7.0's classes, upstream package kept (Creative Common links against it). 1.19.2 API: `Material.WOOD` properties, piston override, `CreativeModeTab` subclass and `itemGroup.displaydelight` lang key, `LootContext.Builder` drops, `ModelEvent.BakingCompleted` for the plate-hiding model wrapper, `ForgeRegistries`, `ToolActions.AXE_DIG`. One block register (1.7.0 had three). Config built after its keys (the decompiled 1.7.0 builds the spec first). Dropped: trades, `DisplayVillagerEvents`, Expanded Delight compat class, `RegisterHelper`, "HELLO" log lines |
 | Block table | `tools/display_blocks.json` (380 rows, 1.7.0's item order) -> generated `init/DisplayFoods.java` | Type per block: food, wide, drink, hot drink, fiery x4, plated, stackable (with max stacks), small plated |
 | Resources | `python3 development/backportedDisplay/tools/port_resources.py` rewrites `src/main/resources/{assets,data}` and `DisplayFoods.java` | Upstream jar sha1-pinned in `gradle.properties`. Only the blockstates, item models, block models (followed through parents) and textures the kept blocks use: 212 blockstates, 302 block models, 203 textures. 19 model faces on the undefined `#missing` texture take the element's top texture. Tags: `minersdelight:` -> `miners_delight:`, entries of the section 4 mods dropped. Recipes / loot lose 1.20 fields. Lang keys of left-out blocks dropped |
 | Pack names | `tools/gen_display_delight_names.py` | Names every food block after its food in game ("Placed Beef Stew", "Plated Slice of Sweet Berry Pie"; 1.7.0's own lang says "Beef Stew Block"): 210 names, 14 from the block id (foods not in the pack) |
@@ -192,7 +206,7 @@ queue section SQ-CDJ5.
 - [ ] **DDP-07 Particles:** place Blazing Chili and Hot Cocoa. -> Flames above the chili, steam above the cocoa.
 - [ ] **DDP-08 Legs:** place a stew on a fence and on a slab. -> Wooden leg under it. On a Kitchen Counter. -> No leg,
   sits on the worktop.
-- [ ] **DDP-09 Pack dishes:** place Shakshouka and Omelette (patcherMod dishes), break each. -> Bowl and tray textures
+- [ ] **DDP-09 Pack dishes:** place Shakshouka and Omelette (Creative Common dishes), break each. -> Bowl and tray textures
   (no purple / black), one food each.
 - [ ] **DDP-10 Pistons:** push a plated food with a piston. -> It breaks and drops.
 - [ ] **DDP-11 Names and icons:** JEI and WTHIT on 5 new blocks. -> "Placed ..." / "Plated ..." names, 3D icons (no
@@ -207,6 +221,12 @@ queue section SQ-CDJ5.
   CD's `[display]`.
 - **2026-11-02 (afternoon):** `-03`. The baked tentacle on a stick plate stays dropped (owner, plan_creative_delight.md I1):
   `od_plated_baked_tentacle_on_a_stick` is listed in CD `data/creativedelight/swaps/removed.json`, a new swap-list key
-  (patcherMod `SwapLists`) that makes Forge ignore the old id, so an old world loads without the missing-registry warning
+  (Creative Common `SwapLists`) that makes Forge ignore the old id, so an old world loads without the missing-registry warning
   and the placed plates are gone; its `plate_displayable.json` entry removed. Rerun SQ-CDJ-05 / SQ-DDP-01 with the new
-  patcherMod.
+  Creative Common.
+
+Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
+
+- 2026-11-02: A Creative Delight member since 2026-11-02 (plan_creative_delight.md A2): build from the instance root (`./gradlew :backportedDisplay:build`); it ships only through `:creativeDelight:installToMods` (development/creativeDelight/members/display/build.gradle)
+- 2026-11-02: Since the port became a Creative Delight member (2026-11-02, plan_creative_delight.md A6) they are keys of Creative Delight's config, section {@code [display]} (CD's CDConfig defines them, comments and defaults); the port registers no config file of its own (development/creativeDelight/members/display/src/main/java/com/jkvin114/displaydelight/init/DisplayConfig.java)
+- 2026-11-02: development/creativeDelight/members/display (a Creative Delight member since 2026-11-02) (development/creativeDelight/members/display/tools/port_resources.py)

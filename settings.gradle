@@ -8,41 +8,41 @@
 // Shared versions (Minecraft, Forge, mappings, Java home) are in the root gradle.properties;
 // mod_id / mod_version / ... are in each mod's own gradle.properties.
 pluginManagement {
-    includeBuild 'build-logic'
-    repositories {
-        gradlePluginPortal()
-        maven {
-            name = 'MinecraftForge'
-            url = 'https://maven.minecraftforge.net/'
-        }
-        maven {
-            name = 'Sponge'
-            url = 'https://repo.spongepowered.org/repository/maven-public/'
-        }
-    }
+	includeBuild 'build-logic'
+	repositories {
+		gradlePluginPortal()
+		maven {
+			name = 'MinecraftForge'
+			url = 'https://maven.minecraftforge.net/'
+		}
+		maven {
+			name = 'Sponge'
+			url = 'https://repo.spongepowered.org/repository/maven-public/'
+		}
+	}
 }
 
 plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.7.0'
+	id 'org.gradle.toolchains.foojay-resolver-convention' version '0.7.0'
 }
 
 rootProject.name = 'CreativeEngineering'
 
 // The mod folders live under development/; project names (and :task paths) stay the bare mod names.
-['creativeCommon', 'exposureBackport', 'creativeLabels', 'repackedStorage', 'creativeCalendar', 'creativeCompat', 'creativeMagic', 'creativeEquipment', 'creativeEngineering'].each { name ->
-    include name
-    project(":${name}").projectDir = file("development/${name}")
+['creativeCommon', 'exposureBackport', 'creativeLabels', 'repackedStorage', 'creativeCalendar', 'creativeCompat', 'creativeLoot', 'creativeMagic', 'creativeEquipment', 'creativeEngineering', 'creativeFlesh'].each { name ->
+	include name
+	project(":${name}").projectDir = file("development/${name}")
 }
 
 // Creative Delight (feature_writeup/creative_delight.md 14.3): the bundle, and its repacked members (ce.forge-repack)
 // under development/creativeDelight/members/. Project name = the member's jar_name. The Veggies, Vintage, Fungi,
-// Miner's and Display ports are members too (bundle_members, 2026-11-02; folders moved here the same day). Salt, Create:
-// The Salt, Canned Goods (repacks) and Golden Food (donor port) joined 2026-11-02 (plan_creative_delight.md J2 to J4).
+// Miner's and Display ports are members too (bundle_members). Salt, Create: The Salt,
+// Canned Goods (repacks) and Golden Food (donor port) are members as well (plan_creative_delight.md J2 to J4).
 include 'creativeDelight'
 project(':creativeDelight').projectDir = file('development/creativeDelight')
 ['repackedFarmers': 'farmers', 'repackedOceans': 'oceans', 'portedOceanic': 'oceanic', 'repackedEnds': 'ends', 'repackedNethers': 'nethers', 'backportedRustic': 'rustic', 'backportedRoll': 'roll', 'backportedLargeMeals': 'largemeals', 'repackedDelightful': 'delightful', 'backportedHearth': 'hearth', 'backportedBarbeques': 'barbeques', 'backportedDisplay': 'display', 'backportedVeggies': 'veggies', 'backportedVintage': 'vintage', 'backportedFungi': 'fungi', 'backportedMiners': 'miners', 'repackedSalt': 'salt', 'repackedCreateSalt': 'createsalt', 'repackedCannedGoods': 'cannedgoods', 'portedGolden': 'golden'].each { name, dir ->
-    include name
-    project(":${name}").projectDir = file("development/creativeDelight/members/${dir}")
+	include name
+	project(":${name}").projectDir = file("development/creativeDelight/members/${dir}")
 }
 
 // Creative Brewing (feature_writeup/creative_brewing.md): the bundle, and its members under
@@ -50,8 +50,8 @@ project(':creativeDelight').projectDir = file('development/creativeDelight')
 include 'creativeBrewing'
 project(':creativeBrewing').projectDir = file('development/creativeBrewing')
 ['backportedVinery': 'vinery', 'backportedBrewin': 'brewin'].each { name, dir ->
-    include name
-    project(":${name}").projectDir = file("development/creativeBrewing/members/${dir}")
+	include name
+	project(":${name}").projectDir = file("development/creativeBrewing/members/${dir}")
 }
 
 // Creative Devtools (feature_writeup/creative_devtools.md): the dev-only bundle, and its members under
@@ -59,8 +59,8 @@ project(':creativeBrewing').projectDir = file('development/creativeBrewing')
 include 'creativeDevtools'
 project(':creativeDevtools').projectDir = file('development/creativeDevtools')
 ['perfBot': 'perfbot', 'clientCapture': 'capture'].each { name, dir ->
-    include name
-    project(":${name}").projectDir = file("development/creativeDevtools/members/${dir}")
+	include name
+	project(":${name}").projectDir = file("development/creativeDevtools/members/${dir}")
 }
 
 // Creative Worldgen (feature_writeup/creative_worldgen.md): world generation and fauna, and its members under
@@ -68,15 +68,27 @@ project(':creativeDevtools').projectDir = file('development/creativeDevtools')
 include 'creativeWorldgen'
 project(':creativeWorldgen').projectDir = file('development/creativeWorldgen')
 ['moreMooblooms': 'mooblooms', 'babyMobs': 'babymobs', 'terrablenderStub': 'terrablenderstub'].each { name, dir ->
-    include name
-    project(":${name}").projectDir = file("development/creativeWorldgen/members/${dir}")
+	include name
+	project(":${name}").projectDir = file("development/creativeWorldgen/members/${dir}")
 }
 
-// Tempad 3.0.4 port: its own jar (nested in Creative Compat until 2026-11-07; planned to fold into Creative Computing).
+// Creative Engineering's members (the bundle itself is in the list at the top), under
+// development/creativeEngineering/members/: Creative Oxidation (plan_creative_oxidation.md).
+['creativeOxidation': 'creativeoxidation'].each { name, dir ->
+	include name
+	project(":${name}").projectDir = file("development/creativeEngineering/members/${dir}")
+}
+
+// Tempad 3.0.4 port: its own jar (planned to fold into Creative Computing).
 include 'backportedTempad'
 project(':backportedTempad').projectDir = file('development/backportedTempad')
 
-// Spice of Life: Raspberry Pie Addition (feature_writeup/raspberry_pie.md): selectable diet bonuses on top of Apple Pie.
+// Yuushya Modelling 2.4.1 backport (feature_writeup/plan_yuushya_backport.md): its own jar, mod id yuushya_modelling;
+// replaces yuushya-modelling-1.19.2-forge-2.2.0.jar.
+include 'backportedYuushyaModelling'
+project(':backportedYuushyaModelling').projectDir = file('development/backportedYuushyaModelling')
+
+// Spice of Life: Raspberry Pie Edition (feature_writeup/raspberry_pie.md): selectable diet bonuses on top of Apple Pie.
 include 'solRaspberryPie'
 project(':solRaspberryPie').projectDir = file('development/solRaspberryPie')
 

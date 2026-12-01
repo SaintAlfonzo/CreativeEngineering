@@ -261,6 +261,8 @@ public record SpawnTuning(List<Rule> rules, List<SpawnConditions.Condition> cond
 		}
 		int min = rule.min().orElse(first != null ? first.minCount : 1);
 		int max = Math.max(min, rule.max().orElse(first != null ? first.maxCount : min));
+		// Vanilla's SpawnerData turns a MISC type into a pig; a rule that spawns one in another category keeps it (R1)
+		if (type.getCategory() == MobCategory.MISC && rule.category().filter(c -> c != MobCategory.MISC).isPresent()) MiscSpawnTypes.keep(type);
 		MobSpawnSettings.SpawnerData data = new MobSpawnSettings.SpawnerData(type, rule.weight(), min, max);
 		if (first == null) {
 			MobCategory cat = rule.category().orElse(type.getCategory());

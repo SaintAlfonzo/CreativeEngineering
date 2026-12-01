@@ -101,7 +101,7 @@ public class StructureCatalogueTest {
 		piece("minecraft:village/plains/houses/plains_small_house_1", "Villager Houses", "Small homes", "Plains");
 		piece("minecraft:village/plains/houses/plains_butcher_shop_1", "Villager Houses", "Butcher", "Plains");
 		piece("minecraft:village/desert/houses/desert_temple_1", "Villager Structures", "Temples", "Desert");
-		piece("minecraft:village/desert/town_centers/desert_fountain_01", "Villager Structures", "Town centres", "Desert");
+		piece("minecraft:village/desert/town_centers/desert_fountain_01", "Villager Structures", "Town centers", "Desert");
 		piece("kaisyn:village/exclusives/iberian/houses/iberian_temple_1", "Villager Structures", "Temples", "Savanna");
 		piece("kaisyn:village/flower_forest_japanese/houses/flower_forest_stable_1", "Villager Structures", "Animal pens", "Flower Forest");
 		piece("wares:village/houses/plains_warehouse", "Villager Structures", "Workplaces", "Plains");
@@ -219,7 +219,15 @@ public class StructureCatalogueTest {
 		Path dump = root.resolve("kubejs/exported/structures.json");
 		if (!Files.isRegularFile(dump)) { System.out.println("ok   snapshot skipped: no dump"); return; }
 		JsonObject d = CatalogueRules.parseLenient(Files.readString(dump));
-		List<String> structures = ids(d.getAsJsonObject("worldgen")), templates = ids(d.getAsJsonObject("templates"));
+		// An older dump lists the pack's own structures (meta/*, sky_island) under
+		// creativeengineering; structure_tags.json names them creativeworldgen. Read them under the new namespace until a
+		// /dumpall refreshes the dump, or 35 of them fall into unmapped.
+		JsonObject wg = d.getAsJsonObject("worldgen");
+		if (wg.has("creativeengineering") && !wg.has("creativeworldgen")) {
+			System.out.println("note snapshot: dump " + d.get("generated") + " predates the creativeworldgen namespace, read as creativeworldgen (/dumpall refreshes it)");
+			wg.add("creativeworldgen", wg.remove("creativeengineering"));
+		}
+		List<String> structures = ids(wg), templates = ids(d.getAsJsonObject("templates"));
 		JsonObject tagFile = CatalogueRules.parseLenient(Files.readString(root.resolve("kubejs/generation_scripts/worldgen/structure_tags.json")));
 		Plan p = rules.build(structures, templates, CatalogueRules.resolveTags(tagFile.getAsJsonObject("tags"), structures));
 		eq(p.mapped().stream().filter(c -> "Village ruins".equals(c.path().get(1))).mapToInt(c -> c.items().size()).sum(), 52, "SCAT-13 snapshot Forest Ruins pieces in Ruins");

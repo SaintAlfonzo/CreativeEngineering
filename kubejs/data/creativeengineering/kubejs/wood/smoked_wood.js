@@ -1,9 +1,9 @@
 // requires: creativeengineering
-// Creative Engineering; moved from kubejs/server_scripts/wood/smoked_wood.js on 2026-11-04 (creative_split.md 7.13, wave 8), rows unchanged.
+// Creative Engineering.
 ServerEvents.recipes(e => {
 	console.log('Smoked wood starting')
 
-	const R = global.NCH
+	const R = global.NCH.forPack('creativeengineering')
 	var i = global.item
 	var f = global.fluid
 

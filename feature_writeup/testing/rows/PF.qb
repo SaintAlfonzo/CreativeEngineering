@@ -1,0 +1,604 @@
+# Scratch queue rows PF (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/PF.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title Pack perf events, 2026-10-26 (TODO `server #9`, perf.md 3.6)
+@@date 2026-10-26
+@@jars creativecommon creativeworldgen
+@@text
+@@text Needs Creative Common 1.1.03 rebuilt 2026-10-26 (the perf mixins) and the server booted with the recording, which
+@@text `scratch_server.sh setup` now adds by itself (2026-10-28; `/cdevperf dump` still works, its window is the whole boot). Grep `latest.log` for
+@@text `Perf` / `KubeJSEventHandler` mixin warnings first.
+@@text
+@@table
+## SQ-PF-01
+@group A
+@commands Boot; `/cdevperf status` (PF-14)
+@pass Recording `ce` running; all 10 events recorded; hooks: all run except possibly chunk wait; KubeJS handlers wrapped > 0; no mixin warning for the 9 perf mixins
+@fails
+@reviewed 2026-11-16
+bootreject Mixin apply failed.*(?i:perf)
+# an idle flat world has no ticking entity or block entity, so those two hooks never ran (judge-7, r1120nv, 2026-11-21)
+> forceload add 0 0
+> summon minecraft:pig 0 -60 0 {Tags:["pf01"]}
+> setblock 1 -60 0 minecraft:hopper
+sleep 3
+> cdevperf status
+> kill @e[tag=pf01]
+> setblock 1 -60 0 minecraft:air
+expect recording '
+expect hooks: (all have run|not run yet: [^,]*chunk[^,]*;)
+expect [1-9]\d* KubeJS handlers wrapped
+expect (?<!not )recorded: \S
+look the recorded list holds all 10 events (no "not recorded:" line); a hooks line naming only the chunk wait is fine
+## SQ-PF-02 | /cdevperf dump and the perf report
+@group A
+@commands After 2 min, `/cdevperf dump smoke`; copy the file here, `python3 tools/perf/perf_report.py <file>` (PF-15)
+@pass Chat says saved; the report's "Measured by the pack's hooks" has ticks, a row per dimension, handlers as `server_scripts:<file>:<line>`, entity and block entity types
+@fails Depends on: SQ-PF-01
+@reviewed 2026-11-21
+@from batches/r1102b/s3_A.qb
+# judge-7, r1120nv, 2026-11-21: a pig and a hopper tick during the recording (the idle flat world has none); the report is
+# HTML now (perf/reports/, path on the `report:` line), so the shell prints its text
+> forceload add 0 0
+> summon minecraft:pig 0 -60 0 {Tags:["pf02"]}
+> setblock 1 -60 0 minecraft:hopper
+sleep 5
+> cdevperf status
+expect recording '
+> cdevperf dump smoke
+waitlog \[cdevperf\] recording saved to 300
+capture PFF recording saved to (\S+)
+shell python3 -I $INST/tools/perf/perf_report.py {PFF} > ../pf02_report.txt 2>&1; echo "exit $?"; cat ../pf02_report.txt; r=$(grep -o "report: .*" ../pf02_report.txt | cut -d" " -f2); python3 -I -c "import re,sys,html; t=open(sys.argv[1]).read(); t=re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S); t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',t))); i=t.find('Measured by the pack'); print(t[i:i+5000])" "$r"
+> kill @e[tag=pf02]
+> setblock 1 -60 0 minecraft:air
+look rows/SQ-PF-02.shell.txt: ticks, a row per dimension, handlers as <script pack>:<file>:<line> (jar scripts since the carve), entity and block entity types (the pig, the hopper)
+
+## SQ-PF-03
+@group B
+@commands New world: `/tp` 5 times to unexplored land 2000+ blocks apart, then `/cdevperf dump tp` and report (PF-16)
+@pass Chunk waits lists waits over 1 ms with a caller and phase; totals non-zero
+@fails Depends on: SQ-PF-01
+@reviewed 2026-11-16
+> pbot spawn pf3 0 100 0 minecraft:overworld creative
+sleep 5
+> tp pf3 2000 120 0
+sleep 20
+> tp pf3 4000 120 2000
+sleep 20
+> tp pf3 6000 120 4000
+sleep 20
+> tp pf3 8000 120 6000
+sleep 20
+> tp pf3 10000 120 8000
+sleep 20
+> cdevperf dump tp
+waitlog \[cdevperf\] recording saved to 300
+capture PFT recording saved to (\S+)
+> pbot remove pf3
+# the report is HTML now (perf/reports/, path on the `report:` line); judge-7, r1120nv, 2026-11-21
+shell python3 -I $INST/tools/perf/perf_report.py {PFT} --mods $INST/mods > ../pf03_report.txt 2>&1; echo "exit $?"; cat ../pf03_report.txt; r=$(grep -o "report: .*" ../pf03_report.txt | cut -d" " -f2); python3 -I -c "import re,sys,html; t=open(sys.argv[1]).read(); t=re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S); t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',t))); i=t.find('Chunk waits'); print(t[i:i+2500])" "$r"
+look rows/SQ-PF-03.shell.txt: chunk waits over 1 ms with a caller and phase; totals non-zero
+## SQ-PF-04
+@group B
+@commands Chunky pregen 2601 chunks with the jfc as is, then with every `creativecommon.*` set to `enabled=false` (PF-17)
+@pass Same time within noise (1:34 in the 2026-09-28 A/B)
+@fails Depends on: SQ-PF-01
+@draft two Chunky pregens of 2601 chunks on the same seed, the second after a stop with every creativecommon.* JFR event set to enabled=false in the jfc: two boots and a jfc edit between them, timed by wall clock against the 2026-09-28 A/B (1:34); a runner script, not one batch
+## SQ-PF-05 | /reload twice keeps the wrapped KubeJS handler count
+@group A
+@commands `/reload` twice, `/cdevperf status` (PF-18)
+@pass Wrapped-handler count unchanged; no KubeJS errors
+@fails Depends on: SQ-PF-01
+@reviewed 2026-11-16
+@from batches/r1102b/s3_A.qb passed
+> cdevperf status
+capture PFW (\d+) KubeJS handlers wrapped
+> reload
+waitlog Loaded \d+ pocket computer upgrades 300
+sleep 10
+> reload
+sleep 60
+count Loaded \d+ pocket computer upgrades >= 2
+> cdevperf status
+sleep 2
+shell n=$(grep -o "[0-9]* KubeJS handlers wrapped" logs/latest.log | tail -1 | cut -d" " -f1); echo "before {PFW} after $n"; [ "$n" = "{PFW}" ]
+reject /ERROR\] \[KubeJS Server
+
+## SQ-PF-06
+@group client
+@commands Single player without a recording: play a minute, `/cdevperf status` (PF-19)
+@pass No errors; "no JFR recording is running"; events listed as not recorded
+@fails
+@draft no batch holds this row yet
+
+@@section 2
+@@title World load and server tick fixes, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) section 4, [perf.md](../perf.md) 20, TODO `performance-and-server #9` to `#11`)
+@@date 2026-11-29
+@@jars creativecompat
+@@sources config/railways-common.toml kubejs/data/eugene/functions development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/VillagerSleepCacheMixin.java
+@@code config/railways-common.toml kubejs/data/eugene/functions development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/VillagerSleepCacheMixin.java
+@@text
+@@text P1 is a config switch (Steam 'n' Rails), P2 a KubeJS datapack rewrite (eugene), P3 a Creative Compat mixin
+@@text (perf hold jar in `jar_archive/perf_hold/`, not in `mods/` until the wave 1 release gate has run: the scratch
+@@text server takes it with `PGJAR` or a copy into srv/mods). Group A rows share one flat world; a creative bot `qa` stands in for
+@@text a player.
+@@text
+@@table
+## SQ-PF-07 | Steam 'n' Rails data fixer off, Rails blocks survive a restart
+@group A
+@commands Boot; read the config; place a smokestack and a bogey, restart, read them back (PF-20)
+@pass `disableDatafixer = true`; no Rails datafixer error at boot; both blocks still there after the restart
+@fails Config not shipped (build_deploy.py config classes) or the fixer still registers
+bootreject (?i)railways.*datafix.*(error|exception)
+shell grep -n "^disableDatafixer" config/railways-common.toml; grep -q "^disableDatafixer = true" config/railways-common.toml
+> forceload add 0 0
+> setblock 2 -60 2 railways:smokestack_coalburner
+> setblock 4 -60 2 railways:medium_bogey
+restart
+> forceload add 0 0
+> execute if block 2 -60 2 railways:smokestack_coalburner
+> execute if block 4 -60 2 railways:medium_bogey
+count Test passed >= 2
+
+## SQ-PF-08 | eugene functions load; with nothing present every flag is 0
+@group A
+@commands Boot; read the four flags and both boss bars (PF-21)
+@pass No function load error; `#ser_marrow`, `#pig_ranger`, `#fake_trader`, `#lost_llama` have 0; both boss bars hidden
+@fails Name the function from the load error (a selector typo makes the whole function fail to load)
+bootreject Failed to load function eugene:
+> scoreboard players get #ser_marrow eugene_flags
+> scoreboard players get #pig_ranger eugene_flags
+> scoreboard players get #fake_trader eugene_flags
+> scoreboard players get #lost_llama eugene_flags
+> bossbar get ser_marrow visible
+> bossbar get pig_ranger visible
+count has 0 \[eugene_flags\] >= 4
+reject has 1 \[eugene_flags\]
+count is currently hidden >= 2
+look with a perf recording running (SQ-PF-01), the report shows command functions near zero (2026-11-28 baseline: 10% of server-thread samples)
+
+## SQ-PF-09 | Pig ranger: flag at summon, boss bar near a player, hidden after death
+@group A
+@commands Summon through `eugene:summon_pig_ranger` next to the bot, read the flag and bar; kill it, read them after 3 s (PF-21)
+@pass Flag 1 at once, bar shown with the bot within 32 blocks; flag 0 and bar hidden after the kill
+@fails Flag 0 at once: summon_pig_ranger lost its scoreboard line; bar stays shown: check.mcfunction's 1 -> 0 hide
+@absent eugene:summon_pig_ranger (a datapack function, not a registry id)
+> forceload add 0 0
+> execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 -60 8 run function eugene:summon_pig_ranger
+> scoreboard players get #pig_ranger eugene_flags
+expect #pig_ranger has 1 \[eugene_flags\]
+sleep 2
+> bossbar get pig_ranger visible
+expect is currently shown
+> execute if entity @e[type=piglin,tag=pig_ranger]
+expect Test passed
+> kill @e[type=piglin,tag=pig_ranger]
+> kill @e[type=hoglin]
+sleep 3
+> scoreboard players get #pig_ranger eugene_flags
+expect #pig_ranger has 0 \[eugene_flags\]
+> bossbar get pig_ranger visible
+expect is currently hidden
+
+## SQ-PF-10 | Ser Marrow from his structure: flag, steed, phases, after a restart
+@group A
+@commands At midnight `/place template eugene:ser_marrow` by the bot; after 8 s read the flag and look for the steed; restart, read the flag; kill, read flag and bar (PF-21)
+@pass Flag 1 within 2 s; a `marrow_steed` skeleton horse carries him within 6 s; flag 1 again after the restart; flag 0 and bar hidden after the kill
+@fails No steed: summon_skeleton or mount_ser_marrow selector (typed skeleton / skeleton_horse)
+@absent eugene:ser_marrow (a datapack structure template, not a registry id)
+# r1130pub BF-FIX 2 (runner): spawn-animals=false discards the skeleton_horse steed, and the mid-row restart read
+# difficulty=peaceful before the row's `difficulty normal` ran; both now set in server.properties for the row (as
+# SQ-PF-12) and restored at its end
+edit sed -i -e 's/^spawn-animals=false/spawn-animals=true/' -e 's/^difficulty=peaceful/difficulty=normal/' server.properties
+restart
+> forceload add 0 0
+# scratch servers run peaceful, which discards the summoned skeletons at once (r1130pub judge, 2026-11-30)
+> difficulty normal
+> time set midnight
+> gamerule doDaylightCycle false
+> execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld creative
+sleep 3
+> place template eugene:ser_marrow 0 -60 10
+sleep 8
+> scoreboard players get #ser_marrow eugene_flags
+expect #ser_marrow has 1 \[eugene_flags\]
+> execute if entity @e[type=skeleton_horse,tag=marrow_steed]
+> execute if entity @e[type=skeleton,tag=ser_marrow]
+count Test passed >= 2
+> bossbar get ser_marrow visible
+expect is currently shown
+restart
+> forceload add 0 0
+# the restart reads difficulty=peaceful from server.properties again
+> difficulty normal
+sleep 3
+> scoreboard players get #ser_marrow eugene_flags
+> kill @e[type=skeleton,tag=ser_marrow]
+> kill @e[type=skeleton_horse,tag=marrow_steed]
+sleep 3
+> scoreboard players get #ser_marrow eugene_flags
+> bossbar get ser_marrow visible
+expect #ser_marrow has 0 \[eugene_flags\]
+expect is currently hidden
+> difficulty peaceful
+edit sed -i -e 's/^spawn-animals=true/spawn-animals=false/' -e 's/^difficulty=normal/difficulty=peaceful/' server.properties
+restart
+look after the restart line the first flag read says has 1 (the segment holds both boots)
+
+## SQ-PF-11 | Fake wandering trader from its camp
+@group A
+@commands `/place template eugene:trader_camp_fake`, read the flag; tp the bot to the trader; look for the illusioner; read the flag after 3 s (PF-21)
+@pass Flag 1; an illusioner appears and the trader drops out of the world; flag 0 after it is gone
+@fails No illusioner: tick_fake_trader not gated on (check.mcfunction fake_trader line)
+@absent eugene:trader_camp_fake (a datapack structure template)
+> forceload add 0 0
+> forceload add 0 32
+# scratch servers run peaceful, which discards the illusioner at once (r1130pub judge, 2026-11-30)
+> difficulty normal
+> execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld creative
+sleep 3
+> place template eugene:trader_camp_fake 0 -60 20
+sleep 2
+> scoreboard players get #fake_trader eugene_flags
+expect #fake_trader has 1 \[eugene_flags\]
+> execute at @e[type=wandering_trader,tag=fake,limit=1] run tp qa ~ ~ ~
+sleep 2
+> execute if entity @e[type=illusioner]
+expect Test passed
+sleep 3
+> scoreboard players get #fake_trader eugene_flags
+expect #fake_trader has 0 \[eugene_flags\]
+> kill @e[type=illusioner]
+> difficulty peaceful
+
+## SQ-PF-12 | Trader's Lost Llama quest from its camp, once per tick
+@group A
+@commands `/place template eugene:trader_camp_lost_llama`; an armor stand 100 blocks away as the llama anchor; bot to the trader; then the llama and the bot to the trader (PF-21)
+@pass Flag 1; one `the_lost_llama` trader llama appears 96 to 128 blocks away and the trader takes `llama_quest`; with the llama back the bot gets 32 emeralds (once, not once per trader) and the tags clear; flag 0
+@fails Two llamas or 64 emeralds: the quest ran per trader again
+@absent eugene:trader_camp_lost_llama (a datapack structure template)
+# r1130pub BF-FIX: group A has spawn-animals=false, which discards the trader llama (an Animal) on its first tick;
+# the row turns animals on for itself (in-row restart) and back off at its end
+edit sed -i 's/^spawn-animals=false/spawn-animals=true/' server.properties
+restart
+> forceload add 0 0
+> forceload add 0 32
+> forceload add 112 32
+> execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld creative
+sleep 3
+> place template eugene:trader_camp_lost_llama 0 -60 20
+> summon armor_stand 110 -60 25 {Tags:["pf12"],NoGravity:1b}
+sleep 2
+> scoreboard players get #lost_llama eugene_flags
+expect #lost_llama has 1 \[eugene_flags\]
+> execute at @e[type=wandering_trader,tag=lost_llama,limit=1] run tp qa ~ ~ ~
+sleep 3
+> execute store result score #pf12_llamas eugene_flags if entity @e[type=trader_llama,tag=the_lost_llama]
+> scoreboard players get #pf12_llamas eugene_flags
+expect #pf12_llamas has 1 \[eugene_flags\]
+> execute if entity @e[type=wandering_trader,tag=llama_quest]
+expect Test passed
+> clear qa
+> execute at @e[type=wandering_trader,tag=llama_quest,limit=1] run tp @e[type=trader_llama,tag=the_lost_llama] ~1 ~ ~
+> execute at @e[type=wandering_trader,tag=llama_quest,limit=1] run tp qa ~ ~ ~1
+sleep 3
+> execute store result score #pf12_em eugene_flags run clear qa emerald 0
+> scoreboard players get #pf12_em eugene_flags
+expect #pf12_em has 32 \[eugene_flags\]
+sleep 2
+> scoreboard players get #lost_llama eugene_flags
+expect #lost_llama has 0 \[eugene_flags\]
+> kill @e[tag=pf12]
+> kill @e[type=trader_llama]
+> kill @e[type=wandering_trader]
+edit sed -i 's/^spawn-animals=true/spawn-animals=false/' server.properties
+restart
+
+## SQ-PF-13 | Villager sleeping flag follows NBT load and waking (vanilla and MCA)
+@group A
+@commands At midnight, a bed and a villager loaded asleep in it (SleepingX/Y/Z), then the bed removed; the same for an MCA villager (PF-22)
+@pass Each starts with SleepingX present and has none 3 s after its bed is gone (it woke: isSleeping read true from the cached flag); no VillagerSleepCacheMixin error at boot
+@fails SleepingX stays: the cache missed the NBT load (onSyncedDataUpdated hook)
+bootreject (?i)VillagerSleepCache.*(error|fail|exception)
+# BF-FIX r1129pf 2026-11-29: the "vanilla" villager lost SleepingX within 2 s with the bed in place, also on the release Compat and with NoAI, and was gone by the end (kill pf13v: "No entity was found"; an awake MCA villager died at -1 26): MCA `overwriteOriginalVillagers` true (config/mca.json) replaces a summoned vanilla villager by an MCA one, which does not carry the sleeping position; the runner's reading "not vanilla behavior" was the replacement -> the vanilla half runs on a restart with overwriteOriginalVillagers false (the SQ-FGD / RD.qb pattern), the flag is restored true and the server restarted before the MCA half
+edit sed -i 's/"overwriteOriginalVillagers": true/"overwriteOriginalVillagers": false/' config/mca.json
+restart
+bootexpect Done \(
+shell grep -q '"overwriteOriginalVillagers": false' config/mca.json
+> forceload add 0 0
+> time set midnight
+> gamerule doDaylightCycle false
+> setblock 6 -60 6 minecraft:red_bed[facing=south,part=head]
+> setblock 6 -60 5 minecraft:red_bed[facing=south,part=foot]
+> summon minecraft:villager 6 -59.4 6 {Tags:["pf13v"],NoAI:0b,PersistenceRequired:1b,SleepingX:6,SleepingY:-60,SleepingZ:6}
+sleep 2
+> data get entity @e[tag=pf13v,limit=1] SleepingX
+expect has the following entity data: 6
+> setblock 6 -60 6 minecraft:air
+> setblock 6 -60 5 minecraft:air
+sleep 3
+> data get entity @e[tag=pf13v,limit=1] SleepingX
+expect Found no elements matching SleepingX
+> kill @e[tag=pf13v]
+edit sed -i 's/"overwriteOriginalVillagers": false/"overwriteOriginalVillagers": true/' config/mca.json
+restart
+bootexpect Done \(
+shell grep -q '"overwriteOriginalVillagers": true' config/mca.json
+> time set midnight
+> setblock 12 -60 6 minecraft:red_bed[facing=south,part=head]
+> setblock 12 -60 5 minecraft:red_bed[facing=south,part=foot]
+> summon mca:female_villager 12 -59.4 6 {Tags:["pf13m"],PersistenceRequired:1b,SleepingX:12,SleepingY:-60,SleepingZ:6}
+sleep 2
+> data get entity @e[tag=pf13m,limit=1] SleepingX
+expect has the following entity data: 12
+> setblock 12 -60 6 minecraft:air
+> setblock 12 -60 5 minecraft:air
+sleep 3
+> data get entity @e[tag=pf13m,limit=1] SleepingX
+count Found no elements matching SleepingX >= 2
+> kill @e[tag=pf13v]
+> kill @e[tag=pf13m]
+
+## CQ-PF-01 | World load without the Rails data fixer
+@group client SP
+@commands Dev instance copy of world `Workspace` (render distance as the 2026-11-28 baseline): join three times; time server start to join from `latest.log`; with a recording, look for `ReservoirRegionDataStorage` under `updateWithAllFixers`; look at a Rails smokestack and bogey placed before the change (PF-20)
+@pass Start to join about 30 s shorter than the baseline (about 56 s); no reservoir samples under the fixer; the smokestack and bogey look as before
+@fails Fixer still runs: the client's config/railways-common.toml did not take the switch
+@draft multi-launch runner, not one batch: tools/scratch_query/batches/r1129pf/joins.sh (capture client, `run_captures.py serve --world-src saves/Workspace --option renderDistance=32`), times by compare_pass.py; the old Rails blocks stay a LOOK for the owner (r1129pf)
+
+## CQ-PF-02 | Villagers sleep, wake and share a bed as before
+@group client
+@commands At night, a vanilla and an MCA villager in beds; watch them sleep and wake at dawn (`/time set day`); Room For Two's share-a-bed with a villager (PF-22)
+@pass Both lie in the bed with Room For Two's offset, stand up at dawn; the share-a-bed action works; no client log error
+@fails Villager floats or stands in the bed: the client flag missed a synced update (assignValues)
+@draft no batch holds this row yet; the next runner writes the steps (shots of the two sleeping villagers and the shared bed)
+
+@@section 3
+@@title Perf report tools, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) 3b T1, [perf.md](../perf.md) 3.7, TODO `performance-and-server #14`)
+@@date 2026-11-29
+@@jars creativecommon
+@@sources tools/perf/sp.sh tools/perf/report_md.py tools/perf/run_conditions.py tools/perf/perf_report.py
+@@table
+
+## CQ-PF-03 | `sp.sh wait` records a client from attach to exit
+@group client SP
+@commands In the instance folder run `tools/perf/sp.sh wait 30m pf03`, then launch the client from the launcher, open any single-player world, wait 60 s after the join, quit the game (PF-24)
+@pass The script prints the pid and "Recording", then after the exit "Saved ... sp-<time>-pf03-exit.jfr" and the report paths; `perf/recordings/sp-<time>-pf03-exit.cond.json` has a `start` and an `end` snapshot; the `.md` Run conditions show render distance "(options.txt at recording start)" and a swap line; its Loading section lists the stages from resource reload to JEI done with sampled mods, and says how many seconds after JVM start the recording began; no line of the `.md` holds the login token or the player name
+@fails "The game exited before it could be attached": the attach listener came up later than 30 s; no `.jfr` after the exit: the JVM was killed (no exit dump)
+@draft needs the owner's launcher (a scratch client launched by script also works if its java process runs in this instance folder); the next runner writes the steps
+
+@@section 4
+@@title JEI start cheap fixes, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) 3 Phase 2, [perf.md](../perf.md) 20, TODO `performance-and-server #12`)
+@@date 2026-11-29
+@@jars creativecommon creativelabels solraspberrypie
+@@sources development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/AllItemTooltips.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/PlantableTooltip.java development/creativeLabels/src/main/java/com/SaintAlfonzo/creativelabels/compat/DonorItems.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/logic/PatternMemo.java
+@@text
+@@text Same output before and after: the baseline is taken on the release jars (before the held Creative Common and
+@@text Raspberry Pie builds from `jar_archive/perf_hold/` are installed), the second pass on the held builds.
+@@text
+@@table
+## CQ-PF-04 | Tooltips and JEI searches unchanged after the Java tooltip move
+@group client SP
+@commands Same single-player world twice (release jars, then the perf hold jars): F3+H off and on, hover an oak sapling, wheat seeds, a crimson fungus, a lily pad, a placeable food (Farmer's Delight apple pie) and a Display Delight Food Plate item, shot each tooltip; in JEI type `#sapling`, `#placeable`, `^red`, note the result count and the first page; open the creative search for "sticky" and "label"; hover a cooked food for the Spice of Life lines (PF-25)
+@pass Every tooltip has the same lines in the same order and colors ("Sapling" etc. dark green, "Placeable" lines gray, Display Delight's own placement lines absent); the three JEI searches give the same counts and first pages; Sticky It's note and eraser and Labels' label are absent from the creative tabs and search; the food lines match; `Building ingredient filter took` and `Starting JEI took` in `latest.log` noted for both passes; no client log error naming AllItemTooltips or PatternMemo
+@fails Plantable line missing or doubled: the KubeJS hook did not apply or the old script still runs; a donor item shows in creative: DonorItems resolved before registration
+@draft multi-launch runner, not one batch: per pass `run_captures.py serve` (pass A with `--jar` release jars and `--file` the release plantable script), then `qrun.py client GAME tools/scratch_query/batches/r1129pf/jei_pass.qb RES`, diff by compare_pass.py; the JEI searches need typing into JEI's field, which the driver cannot reach (r1129pf)
+
+@@section 5
+@@title Server tick hooks, normal and deep level, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) 3b T2, [perf.md](../perf.md) 3.8, TODO `performance-and-server #15`)
+@@date 2026-11-29
+@@jars creativecommon creativedevtools
+@@sources development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/perf/PerfCommand.java server/perf/ce-server.jfc server/perf/ce-deep.jfc tools/perf/report_md.py
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/PerfFramesClient.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/PerfLoadClient.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/AquiferPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BeardifierPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BiomeSourcePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BlockEntityRenderFramePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BlockEntityTickPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BlockEntityTypePerfStatsMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BlueprintBiomeSourcePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ChunkGeneratorStructurePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ChunkStatusPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/CommandBlockPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ConfiguredCarverPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/DataFixCallerPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/DataFixVanillaPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/EntityRenderFramePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/EntityTypePerfStatsMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/FluidRandomTickPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/FunctionLinePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/FunctionPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/GameRendererFramePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/HolderHolderPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/JeiLoggedTimerPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/JeiPluginCallerPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/JeiPrefixInfoPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/KubeJSScriptLoadPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LayerLightEnginePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LevelEntityGoalScopePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LevelEntityTickPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LevelLightCausePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LevelRendererFramePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LightEnginePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/MinecraftFramePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/NaturalSpawnerPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/NoiseChunkPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/NoiseSurfacePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/OreVeinPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/PathFinderPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/PlacedFeaturePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/RandomStateDensityPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/RandomTickPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ReloadListenerPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/RubidiumChunkBuildPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SavedDataReadPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ServerChunkCacheWaitPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ServerLevelT2PerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ServerLevelTickPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ServerTickPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SplineCoordinatePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/StructureStartPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/WrappedGoalPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/KubeJSEventHandlerContainerMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/KubeJSEventHandlerListenMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/IdleRandomTickMixin.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/perf development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java tools/perf
+@@text
+@@text Needs the held Creative Common build with the T2 hooks (`jar_archive/perf_hold/`, owner R12) and a Creative Devtools
+@@text build with `/cdevperf deep`. Grep `latest.log` for mixin warnings naming `PerfMixin` (RandomTickPerfMixin,
+@@text ServerLevelT2PerfMixin, NaturalSpawnerPerfMixin, ...) and for `[perf] event listener timing off` first.
+@@text
+@@table
+## SQ-PF-14 | Server tick hooks at the normal level, in the recording and the Markdown report
+@group A
+@commands A bot in a forceloaded area with a wheat plot, an observer clock, a repeating command block and three zombies chasing the bot, at night; 90 s; `/cdevperf status`; `/cdevperf dump t2`; `perf_report.py` on it (PF-27)
+@pass status: the hooks line names none of random tick, chunk tick (weather), natural spawning, scheduled ticks, neighbor updates, pathfinding, command blocks, event listeners; "event listeners: wrapped N listeners" with N over 100; the `.md` report: Random ticks and weather shows "Normal level" with `minecraft:grass_block` and `minecraft:wheat` rows and the chunk ticks table, Scheduled ticks and neighbor updates has `minecraft:observer`, Spawning has rows per category (monster), Entity AI and pathfinding has `minecraft:zombie`, Event listeners has listener rows with modules, Datapack functions and command blocks has the command block at 10 -60 10; Run conditions has a "hook timer" line; no "Measured data missing" for those events except the deep ones
+@fails a hook in "not run yet": its mixin did not apply (latest.log mixin warning) or nothing of that kind ran; "event listeners: not wrapped": the event bus internals differ from eventbus 6.0.3 (perf.md 3.8)
+@draft the runner checks the qrun steps on the first run (flat world heights, the bot following, command block output)
+bootreject Mixin apply failed.*(?i:perf)
+> forceload add 0 0 15 15
+> time set midnight
+> pbot spawn pf14 8 -60 8 minecraft:overworld survival
+> setblock 2 -61 2 minecraft:farmland
+> setblock 3 -61 2 minecraft:water
+> setblock 2 -60 2 minecraft:wheat
+> setblock 6 -60 6 minecraft:observer[facing=east]
+> setblock 7 -60 6 minecraft:observer[facing=west]
+> setblock 10 -60 10 minecraft:repeating_command_block[facing=up]{Command:"time query gametime",auto:1b}
+> summon minecraft:zombie 14 -60 14 {PersistenceRequired:1b,Tags:["pf14"]}
+> summon minecraft:zombie 14 -60 2 {PersistenceRequired:1b,Tags:["pf14"]}
+> summon minecraft:zombie 2 -60 14 {PersistenceRequired:1b,Tags:["pf14"]}
+sleep 90
+> cdevperf status
+expect recording '
+expect event listeners: wrapped [1-9]\d* listeners
+> cdevperf dump t2
+waitlog \[cdevperf\] recording saved to 300
+capture PFT2 recording saved to (\S+)
+shell python3 -I $INST/tools/perf/perf_report.py {PFT2} --mods $INST/mods > ../pf14_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf14_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## Run conditions/,/^## Top causes: loading/p;/^## Random ticks and weather/,/^## World generation/p' "$r"
+look rows/SQ-PF-14.shell.txt: the Normal level tables named in the pass column, ids and dimensions filled in, timed share stated when a stride applied; the hooks line of the status output
+## SQ-PF-15 | Deep window: `/cdevperf deep 60` and the deep sections of the report
+@group A
+@commands After SQ-PF-14 (same area, bot and zombies): `/cdevperf deep 60`, status after 5 s and after 70 s, `/cdevperf dump t2deep`, `perf_report.py` on it (PF-28)
+@pass The command says "deep level on for 60 s; the deep events go into the running recording's dumps"; status says "level: deep" during the window and "level: normal" after it; the `.md` Run conditions show "normal, deep for <start> to <end>" and a "deep cost" percentage; Spawning has a "Deep level" table of spawn attempts by entity type and result; Entity AI and pathfinding has AI goal rows for `minecraft:zombie` (canUse and tick); the T2 sections no longer say "deep level off" for their deep events (a slow-call table may be empty when nothing passed its threshold)
+@fails "deep level off" with a window shown: the deep events did not land in the main recording (JFR union of settings), so the `ce-deep` recording would need its own dump; no window at all: the PerfLevel marks were not written (PerfT2.second never saw the flags)
+@draft the runner checks the qrun steps on the first run
+> cdevperf deep 60
+expect deep level on for 60 s
+sleep 5
+> cdevperf status
+expect level: deep
+sleep 70
+> cdevperf status
+expect level: normal
+> cdevperf dump t2deep
+waitlog \[cdevperf\] recording saved to 300
+capture PFT2D recording saved to (\S+)
+> kill @e[tag=pf14]
+> pbot remove pf14
+shell python3 -I $INST/tools/perf/perf_report.py {PFT2D} --mods $INST/mods > ../pf15_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf15_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## Run conditions/,/^## Top causes: server tick/p;/^## Random ticks and weather/,/^## World generation/p' "$r"
+look rows/SQ-PF-15.shell.txt: the deep window and cost in Run conditions, the Deep level tables named in the pass column
+## SQ-PF-16 | Normal-level cost of the server tick hooks (A/B)
+@group B
+@commands Same seed and bot load as SQ-PF-04, 5 minutes each: once with `ce-server.jfc` as is, once with the eleven T2 normal events (RandomTickStats to RunConditions) set to `enabled=false`; compare the mean of `creativecommon.ServerTick` and the report's "hook timer" line (PF-29)
+@pass The two means differ by less than the run-to-run noise of two runs with the same settings; the hook timer line names the clock cost and the strides
+@fails Depends on: SQ-PF-14
+@draft runner script, not one batch: tools/scratch_query/batches/r1129pf/ab_ticks.sh OUTBASE on off on off (fresh group B world per variant, four standing bots, `forge tps` every 10 s for 240 s; r1129pf)
+
+@@section 6
+@@title Loading events, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) 3b T5, [perf.md](../perf.md) 3.9, TODO `performance-and-server #18`)
+@@date 2026-11-29
+@@jars creativecommon creativedevtools
+@@sources development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfLoad.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfLoadEvents.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfLoadStages.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/PerfLoadClient.java development/creativeCommon/src/main/resources/creativecommon.mixins.json server/perf/ce-server.jfc tools/perf/report_md.py tools/perf/sp.sh
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/PerfFramesClient.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/PerfLoadClient.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/AquiferPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BeardifierPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BiomeSourcePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BlockEntityRenderFramePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BlockEntityTickPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BlockEntityTypePerfStatsMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BlueprintBiomeSourcePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ChunkGeneratorStructurePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ChunkStatusPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/CommandBlockPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ConfiguredCarverPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/DataFixCallerPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/DataFixVanillaPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/EntityRenderFramePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/EntityTypePerfStatsMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/FluidRandomTickPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/FunctionLinePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/FunctionPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/GameRendererFramePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/HolderHolderPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/JeiLoggedTimerPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/JeiPluginCallerPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/JeiPrefixInfoPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/KubeJSScriptLoadPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LayerLightEnginePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LevelEntityGoalScopePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LevelEntityTickPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LevelLightCausePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LevelRendererFramePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LightEnginePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/MinecraftFramePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/NaturalSpawnerPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/NoiseChunkPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/NoiseSurfacePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/OreVeinPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/PathFinderPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/PlacedFeaturePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/RandomStateDensityPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/RandomTickPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ReloadListenerPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/RubidiumChunkBuildPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SavedDataReadPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ServerChunkCacheWaitPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ServerLevelT2PerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ServerLevelTickPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ServerTickPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SplineCoordinatePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/StructureStartPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/WrappedGoalPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/KubeJSEventHandlerContainerMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/KubeJSEventHandlerListenMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/IdleRandomTickMixin.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/perf development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java tools/perf
+@@text
+@@text Needs the held Creative Common build with the T5 hooks (`jar_archive/perf_hold/`, owner R12). The scratch server records
+@@text from launch already (`scratch_server.sh setup`); the client row needs the launch argument from `tools/perf/sp.sh launch-args`.
+@@text Grep `latest.log` for mixin warnings naming ReloadListenerPerfMixin, SavedDataReadPerfMixin, DataFixCallerPerfMixin,
+@@text DataFixVanillaPerfMixin, KubeJSScriptLoadPerfMixin or the three Jei*PerfMixin first.
+@@text
+@@table
+## SQ-PF-17 | Server boot capture: the Loading section from the pack's loading events
+@group C
+@commands Fresh boot of the scratch server (recording from launch), on a world with saved-data files (Immersive Petroleum reservoirs from a first boot are enough); after "Done": `/cdevperf status`, `/cdevperf dump t5boot`, `perf_report.py` on it (PF-31)
+@pass status "recorded:" names the seven loading events; the `.md` Loading section has the measured stage table with mods constructing, common setup, mods loaded, world open, server starting, server started and ready, side "dedicated server"; a Reload listeners table for "data packs" with recipe and tag listeners; KubeJS script files for startup and server; a Saved-data files line with read, fixer, vanilla and hook seconds and a fixer named (Steam 'n' Rails while its fixer runs, else "none"); Data fixes by type; "JEI runs on clients only" for the JEI events; Top causes: loading lists measured rows
+@fails no measured table: the events are missing (the reason line says which: old jar, off in the .jfc, hook not applied); "Saved-data files" missing with reservoirs present: SavedDataReadPerfMixin did not apply (m_78158_); a fix time of 0 everywhere: DataFixCallerPerfMixin did not apply
+@draft the runner checks the qrun steps on the first run (the dump window holds the boot only if dumped within 30 minutes of start)
+bootreject Mixin apply failed.*(?i:perf)
+> cdevperf status
+expect recorded: .*loading: saved-data reads
+> cdevperf dump t5boot
+waitlog \[cdevperf\] recording saved to 300
+capture PFT5 recording saved to (\S+)
+shell python3 -I $INST/tools/perf/perf_report.py {PFT5} --mods $INST/mods > ../pf17_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf17_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## Top causes: loading/,/^## Slow ticks/p;/^## Loading/,/^## Threads/p' "$r"
+look rows/SQ-PF-17.shell.txt: the measured stage table, reload listeners, scripts, saved data with the fixer line, data fixes, the JEI client-only note
+## CQ-PF-05 | Client capture from launch: `sp.sh launch-args`, the whole loading timeline
+@group client SP
+@commands `tools/perf/sp.sh launch-args`, add the printed argument to the instance's Java arguments in the launcher, start the game, open a single-player world, wait 60 s after the join, quit; `tools/perf/sp.sh report`; then `tools/perf/sp.sh launch-args off`, take the argument out and check `launch-args check` says "no" (PF-30, PF-32)
+@pass `perf/recordings/sp-<time>-launch-exit.jfr` exists after the report (renamed from `sp-launch-exit.jfr`); the `.md` Loading section's measured stage table runs from "JVM start" through mods constructing, common setup, client setup, mods loaded, title screen, world open, server started, join and ready; Reload listeners has a "resource packs" reload with the model and texture listeners and a "data packs" reload for the world; JEI steps name Starting JEI and Building ingredient filter with seconds close to the log's "took" lines; JEI plugins lists plugin uids; JEI ingredient filter parts has tooltip and color rows with a share of the filter step; Top causes: loading lists measured rows; no line of the `.md` holds the login token or the player name
+@fails no recording file after the exit: the argument was not saved in the launcher or the JVM was killed; only the log timeline: the T5 events are missing (the reason line says which); filter parts missing with JEI steps present: JeiPrefixInfoPerfMixin did not apply or JEI's low-memory search is on
+@draft needs the owner's launcher (the argument goes into the instance's Java arguments by hand); the next runner writes the steps
+
+@@section 7
+@@title Client frames, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) 3b T4, [perf.md](../perf.md) 3.11, TODO `performance-and-server #17`)
+@@date 2026-11-29
+@@jars creativecommon creativedevtools
+@@sources development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfFrames.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfFrameEvents.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfMixinScan.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfListeners.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/PerfFramesClient.java development/creativeCommon/src/main/resources/creativecommon.mixins.json server/perf/ce-server.jfc server/perf/ce-deep.jfc tools/perf/report_md.py
+@@text
+@@text Needs the held Creative Common build with the T4 hooks (`jar_archive/perf_hold/`, owner R12) in the full pack (Rubidium,
+@@text Immersive Portals, Flywheel inside Create, Distant Horizons, Entity Culling: the hooks have to apply after their
+@@text mixins). Grep the client `latest.log` for `Mixin apply failed`, `InvalidInjectionException` or warnings naming a
+@@text `FramePerfMixin` or `RubidiumChunkBuildPerfMixin` first. The deep row needs a Creative Devtools build with
+@@text `/cdevperf deep` or uses `tools/perf/sp.sh deep`.
+@@text
+@@table
+## CQ-PF-06 | Client frames at the normal level: hooks apply, the Client frames section fills
+@group client SP
+@commands In the instance folder `tools/perf/sp.sh wait 30m pf06`, launch the client, open a single-player world at a base with Create machines, animals and chests; stand 30 s, turn on the spot for 30 s, open the inventory for 10 s, F3 on for 10 s; quit the game (PF-34)
+@pass The `.md` (report path printed after the exit) has "## Top causes: client frame" and a Client frames section with: the client line (render distance, frame rate limit, vsync, window, integrated server); a Frames line with fps and interval percentiles; a frame split whose rows include chunk layers, entities, block entities, GUI and buffer swap; a Long frames table or "None of the N frames"; Render stages with `level render / layer solid`, `entities`, `blockentities`, `terrain_setup` and `client tick / level`; Renderers with entity and block entity types and their mods; Client ticks near 20 per second; Event listeners on the render thread naming `flywheel` listeners; a Chunk builds line; "Hooks that never ran" with at most the frame limiter, the loading overlay and the chunk builds; "Other mods' mixins" naming `sodium...` (overwrite) on `LevelRenderer.renderChunkLayer` and `imm_ptl...` on `LevelRenderer.renderLevel`; no line of the `.md` holds the login token or the player name
+@fails a hook listed as never run: its mixin did not apply (a rendering mod changed the target; the client log names the mixin); Render stages missing with Frames present: the profiler ModifyArgs did not apply; Renderers empty: the dispatcher hooks did not apply or every call was canceled before them; Event listeners empty: the listener wrapping failed (`/cdevperf status` says why)
+@draft steps in tools/scratch_query/batches/r1129pf/client_frames.qb (capture client recording from launch; the shallow dump is `jcmd <client pid> JFR.dump name=ce` after the row, r1129pf)
+## CQ-PF-07 | Deep client capture: every render call timed, slow render calls by place
+@group client SP
+@commands As CQ-PF-06 with `tools/perf/sp.sh wait 30m pf07`; 30 s after the join run `tools/perf/sp.sh deep 60` in a second terminal (or `/cdevperf deep 60` in game), walk past many block entities (Create contraptions, chests, signs, item displays) during the window, quit after it ends (PF-35)
+@pass The Client frames section has "Deep level (HH:MM:SS to HH:MM:SS)" with a "Slow render calls (over 1 ms), by place" table, or the deep window line and no slow calls when none took 1 ms; the run conditions show the deep window and its cost; Renderers say "measured" or a stride share above the normal-level one; Long frames inside the window list "slow renders" when a slow call fell in them; the frame rate during the window stays within a few frames of the rest (the deep cost line)
+@fails no Deep level line: RendererSlow is not enabled by the deep recording (ce-deep.jfc or PerfT2's deep list); the window present but renderers still at the normal stride: PerfFrames did not see the deep switch (it reads it once a second)
+@draft steps in tools/scratch_query/batches/r1129pf/client_frames.qb row CQ-PF-07 (`/cdevperf deep 60` in game; the exit dump holds the window, r1129pf)
+
+@@section 8
+@@title World generation and lighting hooks, 2026-11-29 ([plan_load_tick_perf.md](../plan_load_tick_perf.md) 3b T3, [perf.md](../perf.md) 3.10, TODO `performance-and-server #16`)
+@@date 2026-11-29
+@@jars creativecommon creativedevtools
+@@phase worldgen
+@@sources development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfGen.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfGenEvents.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfLight.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/PerfDensity.java development/creativeCommon/src/main/resources/creativecommon.mixins.json server/perf/ce-server.jfc server/perf/ce-deep.jfc tools/perf/report_t3.py
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/PerfFramesClient.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/client/PerfLoadClient.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/AquiferPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BeardifierPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BiomeSourcePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BlockEntityRenderFramePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BlockEntityTickPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BlockEntityTypePerfStatsMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BlueprintBiomeSourcePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ChunkGeneratorStructurePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ChunkStatusPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/CommandBlockPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ConfiguredCarverPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/DataFixCallerPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/DataFixVanillaPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/EntityRenderFramePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/EntityTypePerfStatsMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/FluidRandomTickPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/FunctionLinePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/FunctionPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/GameRendererFramePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/HolderHolderPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/JeiLoggedTimerPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/JeiPluginCallerPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/JeiPrefixInfoPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/KubeJSScriptLoadPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LayerLightEnginePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LevelEntityGoalScopePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LevelEntityTickPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LevelLightCausePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LevelRendererFramePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/LightEnginePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/MinecraftFramePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/NaturalSpawnerPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/NoiseChunkPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/NoiseSurfacePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/OreVeinPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/PathFinderPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/PlacedFeaturePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/RandomStateDensityPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/RandomTickPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ReloadListenerPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/RubidiumChunkBuildPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SavedDataReadPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ServerChunkCacheWaitPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ServerLevelT2PerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ServerLevelTickPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ServerTickPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SplineCoordinatePerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/StructureStartPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/WrappedGoalPerfMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/KubeJSEventHandlerContainerMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/KubeJSEventHandlerListenMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/IdleRandomTickMixin.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/perf development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java tools/perf
+@@prep B: boot=2: run echo "-Dcreativecommon.perf.densityFunctions=true" >> user_jvm_args.txt
+@@text
+@@text Needs the held Creative Common build with the T3 hooks (`jar_archive/perf_hold/`, owner R12) and Chunky (in the pack) for fresh
+@@text chunks. Grep `latest.log` for mixin warnings naming any `*PerfMixin` of perf.md 3.10 first, and for "Calling .codec() on a timed
+@@text density function" (group B: the launch switch must not change what the game does).
+@@text
+@@table
+## SQ-PF-18 | Normal level: a pregen square fills World generation and Lighting
+@group B
+@commands Fresh normal world (group B, boot 1: a superflat has no noise, carvers or surface); `/cdevperf status`; Chunky square radius 200 at 3000 3000 (625 new chunks); `/cdevperf status`; `/cdevperf dump t3`; `perf_report.py` on it
+@pass status "recorded:" names the worldgen and lighting events; after the pregen the hooks line names none of the worldgen: and lighting: hooks (the deep: ones may stay); the `.md` World generation section shows "Normal level" with Chunk statuses (structure_starts to full in pipeline order, `noise` with an "until done" longer than "on thread", `full` on Server thread), Chunk task queues, Placed features with ids and mods, Structures (start and place rows), Configured carvers, Surface building for `minecraft:overworld`, Biome source lookups (Blueprint's source with mod blueprint when Blueprint wraps the overworld); the Sampled line of density function classes; Lighting has a light engine row for `minecraft:overworld` with block and sky ms apart; no "Measured data missing" for the normal T3 events
+@fails a hook in "not run yet": its mixin did not apply (latest.log) or its SRG target differs; chunk statuses missing but features present: ChunkStatusPerfMixin (m_223279_); structures without `start` rows: ChunkGeneratorStructurePerfMixin did not apply or Creative Worldgen's HEAD cancel ran first (canceled column); lighting empty: the light batches run outside ThreadedLevelLightEngine.runUpdate (another light engine mod)
+@draft the runner checks the qrun steps on the first run (Chunky speed on the scratch server; the waitlog timeout)
+bootreject Mixin apply failed.*(?i:perf)
+> cdevperf status
+expect recorded: .*worldgen: chunk statuses
+> chunky shape square
+> chunky world minecraft:overworld
+> chunky center 3000 3000
+> chunky radius 200
+> chunky start
+waitlog Task finished 2400
+> cdevperf status
+expect hooks:
+> cdevperf dump t3
+waitlog \[cdevperf\] recording saved to 300
+capture PFT3 recording saved to (\S+)
+shell python3 -I $INST/tools/perf/perf_report.py {PFT3} --mods $INST/mods > ../pf18_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf18_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## World generation/,/^## Client frames/p' "$r"
+look rows/SQ-PF-18.shell.txt: the Normal level tables named in the pass column, ids with mods, the chunk summary line; the hooks line of the second status
+## SQ-PF-19 | Deep window over a pregen: noise router parts, light update causes, the launch switch line
+@group B
+@commands After SQ-PF-18: `/cdevperf deep 120`; Chunky square radius 120 at -3000 3000 (225 new chunks); fill a 16 x 16 layer of glowstone at y 100 over spawn and clear it again; after the window `/cdevperf dump t3deep`; `perf_report.py` on it
+@pass the `.md` World generation section shows "Deep level" with Noise router parts (cell corners, block states, aquifer, ore veins, structure terrain shaping; self below time for block states), the line "Named density functions: not wrapped" naming `-Dcreativecommon.perf.densityFunctions=true`, and a "Deep worldgen timers" line; Lighting shows Block changes that queued a light check with `minecraft:glowstone` and `minecraft:air` in `minecraft:overworld`
+@fails no Noise router parts with a deep window shown: ce-deep.jfc or PerfT2's deep list lacks NoiseRouterStats, or NoiseChunkPerfMixin did not apply (m_209220_ / m_209247_); light causes missing: LevelLightCausePerfMixin did not find the checkBlock call in Level.setBlock (m_6933_ / m_7174_)
+@draft the runner checks the qrun steps on the first run (the pregen must end inside the deep window)
+> cdevperf deep 120
+expect deep level on for 120 s
+> chunky center -3000 3000
+> chunky radius 120
+> chunky start
+> fill 0 100 0 15 100 15 minecraft:glowstone
+> fill 0 100 0 15 100 15 minecraft:air
+waitlog Task finished 1200
+sleep 120
+> cdevperf dump t3deep
+waitlog \[cdevperf\] recording saved to 300
+capture PFT3D recording saved to (\S+)
+shell python3 -I $INST/tools/perf/perf_report.py {PFT3D} --mods $INST/mods > ../pf19_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf19_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## World generation/,/^## Client frames/p' "$r"
+look rows/SQ-PF-19.shell.txt: the Deep level tables named in the pass column, the not-wrapped line, the light cause rows
+## SQ-PF-20 | Launch switch: named density functions timed in a deep window
+@group B
+@boot 2
+@commands Boot 2 of the SQ-PF-18 world with `-Dcreativecommon.perf.densityFunctions=true` (section prep boot=2; new chunks at 3000 -3000); `/cdevperf deep 120`; Chunky square radius 120 at 3000 -3000; after the window `/cdevperf dump t3named`; `perf_report.py` on it; grep latest.log for "timed density function"
+@pass the World generation section's Deep level has Named density functions with `minecraft:` and `tectonic:` (Tectonic's terrain) functions, both compute and fillArray kinds, self at or below time; `/cdevperf status` lists no "deep: named density functions" hook as not run; no "Calling .codec() on a timed density function" in latest.log; the pregen finishes as in group A (no worldgen exception)
+@fails no table and the not-wrapped line: the switch did not reach the JVM (user_jvm_args.txt) or RandomStateDensityPerfMixin did not apply (the ModifyArg on NoiseRouter.mapAll m_224412_ in RandomState.<init>); a codec exception: a mod encodes the wired router, the wrapper must not be used with that mod (perf.md 3.10)
+@draft the runner checks the qrun steps on the first run
+bootreject Mixin apply failed.*(?i:perf)
+> cdevperf deep 120
+expect deep level on for 120 s
+> chunky shape square
+> chunky world minecraft:overworld
+> chunky center 3000 -3000
+> chunky radius 120
+> chunky start
+waitlog Task finished 1200
+sleep 100
+> cdevperf status
+> cdevperf dump t3named
+waitlog \[cdevperf\] recording saved to 300
+capture PFT3N recording saved to (\S+)
+shell grep -c "timed density function" logs/latest.log || true
+shell python3 -I $INST/tools/perf/perf_report.py {PFT3N} --mods $INST/mods > ../pf20_report.txt 2>&1; echo "exit $?"; r=$(sed -nE "s/^report: ([^,]+\.md).*/\1/p" ../pf20_report.txt | head -1); [ -n "$r" ] || r=$(ls -t $INST/perf/reports/*.md | head -1); echo "md: $r"; sed -n '/^## World generation/,/^## Lighting/p' "$r"
+look rows/SQ-PF-20.shell.txt: the Named density functions table with minecraft: and tectonic: rows, the codec grep count 0
+## SQ-PF-21 | Normal-level cost of the worldgen hooks (A/B)
+@group C
+@commands Same seed, the same Chunky square (radius 200) on a fresh world twice: once with `ce-server.jfc` as is, once with the eight T3 normal events (ChunkStatusStats to LightStats) set to `enabled=false`; compare Chunky's chunks per second and the worldgen worker share of samples
+@pass the two pregen rates differ by less than the run-to-run noise of two runs with the same settings
+@fails Depends on: SQ-PF-18
+@draft runner script, not one batch: tools/scratch_query/batches/r1129pf/ab_worldgen.sh OUTBASE on off on off (fresh group B world per variant, Chunky's total time; r1129pf)

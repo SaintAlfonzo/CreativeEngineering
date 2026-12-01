@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "biomesoplenty:visceral_heap"
+  ],
+  "features": [
+    "creativeflesh:entrails_globs",
+    "creativeflesh:entrails_wall_veins"
+  ],
+  "step": "underground_ores"
+}

@@ -12,6 +12,17 @@ DF- rows not run in game. Member `-01` with the Cactus Soup Cup removed (copper 
 **Result in one line:** about 37 new foods and 30 new knives, but most need mods the pack does not have. About 18 items
 would be enabled here, and 25 existing foods have new values or effects.
 
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=1487fefca6e5 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `drinks #19` | Planned | S C | Prickly Pear Juice only when a prickly pear is present |
+| `largecontent/mod-additions #23` | Testing | S~ C P | Delightful 3.8.1 changes on the installed 3.4.1 |
+<!-- generated:status_index end open_work -->
+
 ## 1. How it was read
 
 - `python3 tools/jar_diff.py` (1685 files added, 285 removed, 576 changed; en_us lang **+147 / -34 / ~4**).
@@ -128,8 +139,10 @@ the food catalog and the can generators (`/cdevgen`) so the new values reach the
   (optional), and Ecologics is not installed; Delightful's Prickly Pear Juice recipe needs the Ecologics cooked-pear
   tag, so the juice cannot be made in survival today. The Long Prickly Pear Juice needs the same tag. **Decided 2026-10-25:** Prickly Pear Juice is removed
   (`prickly_pear_juice = false` in `delightful-common.toml`, in `removed_items.js`); the Long Prickly Pear Juice is not added.
+  **Ruling 2026-11-28 (owner):** keep the juice tags and food families; the juice is dropped only while no prickly pear is
+  present. The condition is not built: TODO `drinks #19`.
 - **Miner's Delight Copper Cup:** it was **not** removed. The port dropped only the **Hot Cocoa Cup** (in upstream 1.1.2
-  but not the 1.4.5 donor; licence is all rights reserved and the donor jar has no art for it,
+  but not the 1.4.5 donor; license is all rights reserved and the donor jar has no art for it,
   [miners_delight.md](miners_delight.md) D2/D3). The earlier line saying the cup items needed a cup the port dropped
   was wrong. The empty Copper Cup is registered with a stack size of 16 (filled water, milk and powder snow cups 1,
   soup cups 16), from the port's code in `MDItems.java`; no pack stack-size row overrides it.
@@ -230,3 +243,10 @@ namespace (3-argument `e.add` in CD `assets/creativedelight/kubejs/creativedelig
 into the minecraft lang, which the mod's own file can beat (the `ui/names #12` cause). Client restart (or F3+T).
 In the CD jar installed 2026-11-03 00:08, not booted; client row CQ-CDM2-01 (queue section SQ-CDJ7).
 
+## History
+
+Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
+
+- 2026-10-25: The rows below moved from the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged (kubejs/data/creativedelight/kubejs/delightful/recipes.js)
+- 2026-10-25: Delightful items in the pack's food and cooking item tags (moved from the pack's server_scripts/tags/cookingtags.js 2026-10-25, rows unchanged; split by the mod owning each entry) (kubejs/data/creativedelight/kubejs/delightful/tags.js)
+- 2026-11-02: Nut mash (merges/dishes #7, owner 2026-11-02): nut dough is removed (vintage_items.js) and has no recipe; nut butter and the Nut Butter and Jelly Sandwich merge into Vintage's nut mash jar and sandwich (swaps merges_delightful.json) (kubejs/data/creativedelight/kubejs/delightful/recipes.js)

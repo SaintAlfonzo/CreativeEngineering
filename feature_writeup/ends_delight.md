@@ -1,6 +1,6 @@
 # End's Delight and Ender's Delight
 
-**Built 2026-10-25, Shipped in 1.1.03 (deployed to server and players 2026-10-26)** (section 5); scratch SQ-EN-01 to -04, -06 PASSED 2026-10-26 (SQ-EN-04, -06 again r1102b; SQ-EN-03 OPEN in r1102b: void pepper spread not probed), SQ-EN-07 partial; EN- rows not run in game. Shulker meat merge (Ender's into End's) BUILT 2026-11-02, scratch PASSED r1102b (5.8). End's Delight 2.1 is a Creative Delight member
+**Built 2026-10-25, Shipped in 1.1.03 (deployed to server and players 2026-10-26)** (section 5); scratch SQ-EDL-01 to -04, -06 PASSED 2026-10-26 (SQ-EDL-04, -06 again r1102b; SQ-EDL-03 OPEN in r1102b: void pepper spread not probed), SQ-EDL-07 partial; EN- rows not run in game. Shulker meat merge (Ender's into End's) BUILT 2026-11-02, scratch PASSED r1102b (5.8). End's Delight 2.1 is a Creative Delight member
 (`repackedEnds`, now `-ce-19.2-03`); Ender's Delight 1.2.2 stays its own ARR jar, and its 1.1.4 content (mod id
 `enders_additions`) is rebuilt inside the End's member (`development/creativeDelight/members/ends/`, merged 2026-11-02,
 section 5.9; built, not in a CD jar yet). Decision rows: `largecontent/mod-additions
@@ -15,6 +15,18 @@ jars' `mods.toml` as described in 3.2).
 Related pages: [ocean_delight.md](ocean_delight.md), [hostile_delight.md](hostile_delight.md), [miners_delight.md](miners_delight.md).
 
 ## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=676bc74f3ef2 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Planned 1, Testing 4), 1 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `gear/tuning #22` | Planned | S C P | Rework the Dragon Tooth Knife, remove the Dragon Egg Shell Knife |
+| `creativedelight/members #7` | Testing | S~ C P | End's Delight integration pass |
+| `dishes/ingredients #32` | Testing | S+ P | Shulker Mollusk is the shulker meat (End's meat merged onto it) |
+| `largecontent/mod-additions #28` | Testing | S~ C P | Ender's Delight 1.1.4 changes on the installed 1.2.2 |
+| `largecontent/mod-additions #29` | Testing | S~ C P T | End's Delight 2.6.1 changes on the installed 2.1 |
+<!-- generated:status_index end open_work -->
 
 | Mod | Jar | Version | Items | Loot / worldgen | Verdict so far |
 |---|---|---|---|---|---|
@@ -48,7 +60,7 @@ let the owner pick which chorus pie the pack's fruit/jam recipes use.
 
 ## 2. Integration checklist (End's rows of `mod-additions #4` / `#9`)
 
-## 3. Integration work common to all five (checklist for `mod-additions #4`)
+### 2.1 Integration work common to all five (checklist for `mod-additions #4`)
 
 | `mod_sides.md` rows | One row per jar: all five are `both`, none has a library dependency beyond Farmer's Delight (Oceanic: check AppleSkin / JEED / JEI entries) |
 | Tag unification | Squid tentacles, shulker meat, sea pickles, shrimp, chorus pie slices; add through `global.tags` |
@@ -75,7 +87,7 @@ Plans only; nothing here is built. The newer jars sit in `DecompiledMods/` as re
 nothing is installed from them: `endersdelight-1.1.4.jar` (1.20.1; installed is 1.2.2, whose number is higher only because the
 1.20 line is numbered separately) and `ends_delight-2.6.1+forge.1.20.1.jar` (installed is 2.1). Both newer jars declare MIT
 (`mods.toml`, no LICENSE file); the installed Ender's 1.2.2 declares **All rights reserved** (see 3.2). Anything adopted is
-rebuilt in the pack, same behaviour, no old-version or cross-mod conversions. The diff was made against the installed jars.
+rebuilt in the pack, same behavior, no old-version or cross-mod conversions. The diff was made against the installed jars.
 
 Real new content is in Ender's Delight only (4 End plants, 6 items, 1 structure, 2 block loot tables). End's Delight 2.6.1 has
 no new items; its changes are drops, recipes and tags.
@@ -88,7 +100,7 @@ no new items; its changes are drops, recipes and tags.
 |---|---|---|
 | 4 new End plants: **Amberveils** (`amberveil_mushroom`, drops `amberveil`), **Ethereal Saffron** (`ethereal_saffron_bush`, drops `ethereal_saffron`), **Chorusflame** (`chorus_flame_block`, age 0 to 2, drops `chorusflame`: 1 / 2 / 3 by age, Fortune adds), **Void Pepper Sprout** (`voidpepper_block`, drops `voidpepper`) | Fold into the pack's wild plant generation | One rule per plant in `wild_crops.json` ([briefs/farming_wild-crops.md](briefs/farming_wild-crops.md), applier `wild_crops.js`), End land biomes only (the mod used barrens, highlands, midlands, small islands; chance 1 in 10 / 15 / 15 / 25 per chunk for amberveil / chorusflame / void pepper / saffron). Do not ship the mod's four biome modifiers (they would double the generation). Densities go in the generator's table like the other wild crops |
 | **Void Pepper** is a spice | Mark it for the spice work | `crushed_voidpepper` (and `voidpepper`) are the first members of a `#creativedelight:spices` tag, created with the spice work in [briefs/food_seasoning.md](briefs/food_seasoning.md) (it says there is no pepper or spice item in the dictionary today). Until then it is only an ingredient. Saffron is a spice candidate too: see "needs a decision" |
-| Void Pepper **behaviour** | Implement it | The sprout is a multiface block (one boolean per face, glow-lichen style, per-face collision shape) with `spreading` and `pepper` states. Random tick while spreading: 2/3 spread to a free spot within 7 blocks that touches end stone (up to 15 tries), 1/3 stop spreading and fruit. A fruiting sprout drops 3 `voidpepper`, a non-fruiting one 1 (Fortune adds to both). Needs Java (multiface shapes, a block entity that stores its origin), so a small in-tree mod in the `incubationAdditions` pattern, e.g. `development/endersDelightAdditions`, plus a `mod_sides.md` row. The `end_flames` particle (Chorusflame) comes with it. Confirm the in-tree mod route before building |
+| Void Pepper **behavior** | Implement it | The sprout is a multiface block (one boolean per face, glow-lichen style, per-face collision shape) with `spreading` and `pepper` states. Random tick (2026-11-23, `creative-delight-members #4`): a tick that passes the soil tier's chance fruits an unfruited sprout; it no longer spreads (was: 2/3 spread to a free spot within 7 blocks that touches end stone, 1/3 fruit). The `spreading` state stays and drives nothing. A fruiting sprout drops 3 `voidpepper`, a non-fruiting one 1 (Fortune adds to both). Needs Java (multiface shapes, a block entity that stores its origin), so a small in-tree mod in the `incubationAdditions` pattern, e.g. `development/endersDelightAdditions`, plus a `mod_sides.md` row. The `end_flames` particle (Chorusflame) comes with it. Confirm the in-tree mod route before building |
 | **Ground rule** for all 4 plants | Survive and grow only on **end stone** (slower) and **tilled end stone** (faster) | Tilled end stone is Endercrop's `endercrop:tilled_end_stone` (installed; a `FarmBlock`, dry and moist textures). The mod's bush base class also allowed any farmland: drop that. Put the two soils in tags (e.g. `end_plant_soil_slow`, `end_plant_soil_fast`) so a third soil can be added without code, and the growth chance per tier in CEConfig. Amberveils and Ethereal Saffron have **no growth stage** in the mod (place and pick), so "grow" needs a design: give them an age stage with a random-tick growth like Chorusflame, wild ones spawning mature. Open: does Endercrop's moist / dry state count as two speeds |
 | **Fertile end stone** | Mark as future | A new block above tilled end stone. **Craft and texture are not designed**; role beyond "best soil" is open. Listed here so the soil tags leave room for it |
 
@@ -168,16 +180,16 @@ Through the item dictionary, `global.NCH`, food tuning and a can decision like a
 
 | ID | Check |
 |---|---|
-| EN-01 | A broken Chorus Crate and End Stone Stove drop themselves (first run on the unchanged pack to confirm they drop nothing today) |
-| EN-02 | The 4 plants generate wild in the End on end stone only, at the table's density; none generates twice |
-| EN-03 | Each plant places and survives only on end stone and tilled end stone; breaks on farmland, dirt, grass |
-| EN-04 | Growth is slower on end stone than on tilled end stone (measure over 20 random-tick samples) |
-| EN-05 | Void Pepper Sprout spreads to end-stone-adjacent spots within 7 blocks, then fruits; drops 3 when fruiting, 1 when not |
-| EN-06 | End House generates in the chosen biomes, on the chosen pool's spacing; no chests; never over the void or below y 50 |
-| EN-07 | Dragon killed bare-handed drops meat, leg and tooth; with a knife it drops extra meat and an extra tooth |
-| EN-08 | Tooltips and JEI pages on the knife drops (6 items) and on the dragon drops |
-| EN-09 | Dragon Tooth Knife smithed from the egg shell knife and a tooth; the shapeless craft is gone |
-| EN-10 | Chorus Succulent generates in the End (and whether it did before) |
+| EDL-01 | A broken Chorus Crate and End Stone Stove drop themselves (first run on the unchanged pack to confirm they drop nothing today) |
+| EDL-02 | The 4 plants generate wild in the End on end stone only, at the table's density; none generates twice |
+| EDL-03 | Each plant places and survives only on end stone and tilled end stone; breaks on farmland, dirt, grass |
+| EDL-04 | Growth is slower on end stone than on tilled end stone (measure over 20 random-tick samples) |
+| EDL-05 | Void Pepper Sprout does not spread (2026-11-23, was: spreads within 7 blocks); a random tick fruits it; drops 3 when fruiting, 1 when not |
+| EDL-06 | End House generates in the chosen biomes, on the chosen pool's spacing; no chests; never over the void or below y 50 |
+| EDL-07 | Dragon killed bare-handed drops meat, leg and tooth; with a knife it drops extra meat and an extra tooth |
+| EDL-08 | Tooltips and JEI pages on the knife drops (6 items) and on the dragon drops |
+| EDL-09 | Dragon Tooth Knife smithed from the egg shell knife and a tooth; the shapeless craft is gone |
+| EDL-10 | Chorus Succulent generates in the End (and whether it did before) |
 
 Changelog: no bullet yet (plans only). The bullets come with the build.
 
@@ -190,11 +202,11 @@ message) and adds the following. TODO: `largecontent/mod-additions #28`.
 
 | Finding | Class | Decision |
 |---|---|---|
-| **Licence:** 1.1.4 declares `license="MIT"` (author Axedgaming); the installed 1.2.2 declares "All rights reserved" (Ax3dgaming and Furti Two). The MIT grant covers what 1.1.4 ships, which includes art for all 28 existing items | licence | owner's call: this may open a third route beside [creative_delight.md](creative_delight.md) 2.1 (a) / (b): a 1.19.2 build made from the MIT 1.1.4 sources and assets. Open question: does Furti Two's part of 1.2.2 appear in 1.1.4 (1.1.4 lists only Axedgaming)? Ask upstream before relying on it |
+| **Licence:** 1.1.4 declares `license="MIT"` (author Axedgaming); the installed 1.2.2 declares "All rights reserved" (Ax3dgaming and Furti Two). The MIT grant covers what 1.1.4 ships, which includes art for all 28 existing items | license | owner's call: this may open a third route beside [creative_delight.md](creative_delight.md) 2.1 (a) / (b): a 1.19.2 build made from the MIT 1.1.4 sources and assets. Open question: does Furti Two's part of 1.2.2 appear in 1.1.4 (1.1.4 lists only Axedgaming)? Ask upstream before relying on it |
 | Food values of the 13 existing food definitions (finger, meal, feast, pasta, diet and the rest) | value change | none: identical. Only the 5 new dish foods are added (values in the dish table above) |
 | The 5 wooden-bowl variants (`chorus_stew_wood`, `endermite_stew_wood`, `ender_paella_wood`, `pearl_pasta_wood`, `twisted_cereal_wood`) are no longer registered | removal | none: the pack already removes all five (`removed_items.js`, `cooking.js`) |
 | 12 retextured items: Strange Eclair, Mite Crust, Shulker Bowl, Pearl Pasta, Ender Paella, Chorus Stew, Stuffed Shulker (block item and bowl), Sight Fragment, Enderman Sight, Twisted Cereal, Endermite Stew. Most are small touch-ups; Mite Crust is reshaped, and the Stuffed Shulker bowl item goes from a wooden bowl to a Shulker Bowl | art | proposed: carry over at least the Stuffed Shulker bowl (matches the "Shulker Bowl" lang fix above) as a resource-pack override, MIT notice with it; the other 11 owner's call |
-| **End House structure type** (open in 3.1): `EndHouseStructure` is plain jigsaw (same fields as `minecraft:jigsaw`, size 1, max distance 64) plus one check: skip unless the world-surface height at the chunk centre is 50 or more, so it never spawns over the void | code | use `minecraft:jigsaw` and rebuild the height check in the pack (ground matching, [structure_tuning.md](structure_tuning.md) 3.8, only swaps base blocks and does not reject a void start): check first whether an existing biome-fit or placement filter already covers it, else a small patcherMod check; add the void case to EN-06 |
+| **End House structure type** (open in 3.1): `EndHouseStructure` is plain jigsaw (same fields as `minecraft:jigsaw`, size 1, max distance 64) plus one check: skip unless the world-surface height at the chunk center is 50 or more, so it never spawns over the void | code | use `minecraft:jigsaw` and rebuild the height check in the pack (ground matching, [structure_tuning.md](structure_tuning.md) 3.8, only swaps base blocks and does not reject a void start): check first whether an existing biome-fit or placement filter already covers it, else a small Creative Common check; add the void case to EDL-06 |
 | End House template: `end_house.nbt` is a 1.20.1 save (DataVersion 3465), 9 x 6 x 16, no entities, no containers. It places `amberveil_mushroom`, `chorus_flame_block`, `voidpepper_block` and `endstone_stove`, plus a Farmer's Delight skillet; all vanilla blocks exist in 1.19.2 | format | the house ships only after the plants exist (else those blocks load as air); re-save at 1.19.2 DataVersion through `port_structure_jars.py` |
 | `examplemod.mixins.json` (empty, its one client mixin class is not in the jar), `accesstransformer.cfg`, particle and block entity registries, `ModTags` dropped (tags now data-only) | code-only | skip |
 
@@ -211,10 +223,10 @@ author FoggyHillside. TODO: `largecontent/mod-additions #29`.
 |---|---|---|
 | **Tea recipes** (correction to 3.1): 2.1 already ships Cooking Pot recipes for Bubble Tea, Chorus Fruit Milk Tea and Chorus Flower Tea, identical in 2.6.1; 2.6.1 only removes the three Respite brewing recipes. The pot Bubble Tea takes milk + chorus fruit or grain + ender pearl grain, so it does not need a Milk Tea as the Respite one does | data | 3.1 decision stands (Respite keeps the original); "pot costs more" means changing the live pot recipes, with `food/drinks #7` |
 | **Knife tiers:** Dragon Egg Shell mining speed 4 -> 6, enchantability 5 -> 14. Dragon Tooth mining speed 4 -> 8, harvest level 2 -> 3, enchantability 5 -> 10, repair item Bone Block -> Dragon Tooth (the Bone Block looks like an upstream slip). Durability and damage unchanged; End Stone and Purpur unchanged. `tuneTools` does not touch these knives today | value change (Java tier) | proposed: carry over the Dragon Tooth repair fix; the speed / level / enchantability values go to the End gear review (`gear #12`) with the smithing recipe |
-| **Dragon Breath and Chorus Soup:** 2.1 teleports and clears one milk-curable harmful effect; 2.6.1 only teleports (now a drink), while its tooltip still says it clears a debuff | behaviour | keep 2.1 (2.6.1 looks like a regression) |
+| **Dragon Breath and Chorus Soup:** 2.1 teleports and clears one milk-curable harmful effect; 2.6.1 only teleports (now a drink), while its tooltip still says it clears a debuff | behavior | keep 2.1 (2.6.1 looks like a regression) |
 | 13 retextures: Shulker Meat and Slice, Roasted Shulker Meat and Slice, Stir-Fried Shulker Meat, Shulker Omelette, Raw Ender Sausage, Ender Sausage, Dragon Leg, Smoked Dragon Leg, Chorus Fruit Wine, and the Dragon Meat Stew / Steamed Dragon Egg feast detail. Redraws of the same items (sausages and the omelette reshaped, the rest touch-ups) | art | owner's call; MIT, so a resource-pack override with the notice is possible |
 | Food values (all 46 definitions), stack sizes, bowl / bottle remainders, sneak-to-teleport on the cookie, rice cake and pies, Enderman Gristle teleport, config options | none | unchanged (the gristle items gain FD's effect tooltip only) |
-| End Stove rebuilt on FD 1.3's `AbstractStoveBlockEntity` (same 6 slots, campfire recipes); chorus pie model parent `pie` -> `template_pie`; `enderman_gristle_teleport` damage type; package rename; `zh_tw` lang; advancement root | code-only / format | skip (same behaviour, or 1.20 only) |
+| End Stove rebuilt on FD 1.3's `AbstractStoveBlockEntity` (same 6 slots, campfire recipes); chorus pie model parent `pie` -> `template_pie`; `enderman_gristle_teleport` damage type; package rename; `zh_tw` lang; advancement root | code-only / format | skip (same behavior, or 1.20 only) |
 
 ## 4. Status
 
@@ -225,7 +237,7 @@ author FoggyHillside. TODO: `largecontent/mod-additions #29`.
 | End's 2.6.1 changes, Ender's 1.1.4 content, End House, integration rows (section 5) | BUILT 2026-10-25 in the CD jar (`creativedelight-1.0.0.jar` with `repackedEnds-1.19.2-2.1-ce-19.2-02`, `endersAdditions-1.1.4-ce-19.2-01`); shipped 1.1.03; scratch per 5.6; EN- rows not run in game (deep scan 2026-11-02) |
 | Food tuning, cans, names audit for the new items | Open: needs `/dumpall` after install (section 5.5) |
 | Tower spacing / End grouping pass; strict y 50 House check | Open decisions (section 5.5) |
-| Ender's 1.1.4 art and data via donor jar (`members #9`, section 5.3) | BUILT 2026-11-01, folded into `repackedEnds` -03 on 2026-11-02 (row below; donor read unchanged) (`endersAdditions-1.1.4-ce-19.2-03` in the CD jar; in `mods/` since the CD jar of 11-02 14:01, not played); needs `enders_upstream/endersdelight-1.1.4.jar` on server and clients; SQ-DNR-E queued, not run (not in r1102b's scope); donor route kept, member merged into End's (5.9) |
+| Ender's 1.1.4 art and data via donor jar (`members #9`, section 5.3) | BUILT 2026-11-01, folded into `repackedEnds` -03 on 2026-11-02 (row below; donor read unchanged) (`endersAdditions-1.1.4-ce-19.2-03` in the CD jar; in `mods/` since the CD jar of 2026-11-02 14:01, not played); needs `enders_upstream/endersdelight-1.1.4.jar` on server and clients; SQ-DNR-E queued, not run (not in r1102b's scope); donor route kept, member merged into End's (5.9) |
 | Ender's 1.1.4 content merged into the End's member (`members #46`, plan J1, section 5.9) | BUILT 2026-11-02 (`repackedEnds-1.19.2-2.1-ce-19.2-03`, two mods in one jar); nested in the CD jar installed 2026-11-02 23:16 (and 2026-11-03 00:08); old member `members/enders` deleted; not booted; SQ-ENM-01 to -05 queued (SQ-CDJ6) |
 
 ## 5. Built 2026-10-25
@@ -257,12 +269,12 @@ Mysticrift End tower in `type/end_constructed`; mortar route for Crushed Void Pe
 | 12 retextures from 1.1.4 (MIT notice beside them) | `kubejs/assets/endersdelight/textures/item/` (the KubeJS pack sits above mod jars; a member jar cannot override the ARR jar's paths) |
 | Knife drop tooltips and JEI pages (sight, crust, mollusk); "You need a Shulker Bowl to eat this" | `kubejs/assets/creativedelight/kubejs/endersdelight/client.js` |
 
-### 5.3 Ender's 1.1.4 content (member `enders_additions`)
+### 5.3 Ender's 1.1.4 content (mod `endersadditions`, `enders_additions` before 2026-11-23)
 
 **Owner decision 2026-11-02 (superseding): the 1.2.2 donor route is dropped (creative_delight.md 38.5). Ender's 1.2.2 stays its own jar; this member's content folds into the End's member (done 2026-11-02, section 5.9) and registers whether or not `endersdelight` is present (plan J1.2; old worlds without Ender's may lose the 1.2.2 items, accepted).** Earlier decision, void: Owner decision 2026-11-02: Ender's Delight 1.2.2 itself is also nested in Creative Delight on the Oceanic donor route** (our own code for every upstream id, art and data read from the unmodified `enders_upstream/endersdelight-1.2.2.jar`, nothing of it shipped, the installed jar leaves `mods/`), absorbing this member. TODO `creativedelight/members #33`; plan in creative_delight.md 38.1. Not built.
 
 
-Mod id `enders_additions`, registers under `endersdelight:` (Forge may log an "alternative prefix" warning); hard
+Mod id `endersadditions` (`enders_additions` until 2026-11-23, renamed for DR-C10; see 5.9), registers under `endersdelight:` (Forge may log an "alternative prefix" warning); hard
 dependency on `farmersdelight`, optional (load-after) on `endersdelight` since the merge (5.9; before: hard). Build guard `checkNoArrResources` fails on any path the ARR jar has.
 Blocks `amberveil_mushroom`, `ethereal_saffron_bush`, `chorus_flame_block` (age 0 to 2), `voidpepper_block` (multiface,
 no block entity: 1.1.4's was dead code); items `amberveil`, `ethereal_saffron`, `chorusflame`, `voidpepper`,
@@ -270,9 +282,9 @@ no block entity: 1.1.4's was dead code); items `amberveil`, `ethereal_saffron`, 
 the pepper item reads "Void Pepper", the spice "Crushed Void Pepper" (1.1.4: "Void Pepper Sprout" / "Void Pepper").
 
 - Soil: all four survive only on `#creativedelight:end_plant_soil_slow` (end stone) or `_fast` (Endercrop's tilled end
-  stone); the void pepper on any attached face. Growth chances in `config/enders_additions-common.toml [growth]`:
-  `chorusflameGrowthSlow` 0.1, `chorusflameGrowthFast` 0.2 (1.1.4: 1/5), `voidpepperTickSlow` 0.5, `voidpepperTickFast` 1.0.
-- Void pepper blockstate fixed so the plain and fruiting vines no longer overlap; spread waits for loaded chunks.
+  stone); the void pepper on any attached face. Growth chances in `config/endersadditions-common.toml [growth]`:
+  `chorusflameGrowthSlow` 0.1, `chorusflameGrowthFast` 0.2 (1.1.4: 1/5), `voidpepperTickSlow` 0.5, `voidpepperTickFast` 1.0 (since 2026-11-23: the chance per random tick to fruit; the sprout no longer spreads).
+- Void pepper blockstate fixed so the plain and fruiting vines no longer overlap. (Spread, and its wait for loaded chunks, removed 2026-11-23.)
 - Recipes (`endersdelight/additions.js`): 1.1.4's five pot recipes; heatless grid routes; knife 1 -> 2 crushed;
   `foodGrinding` (milling 2 + 30%, mortar 2; no crushing wheel). Spice tag `#creativedelight:spices` = the two peppers.
 - Wild: `end_amberveil` (1 in 10), `end_chorusflame` (15), `end_saffron` (25), `end_voidpepper` (15), 1.1.4's patches
@@ -281,7 +293,7 @@ the pepper item reads "Void Pepper", the spice "Crushed Void Pepper" (1.1.4: "Vo
   five End crops.
 - Not ported: the `end_flames` particle (1.1.4 uses it on its own stove only).
 
-**Donor jar (2026-11-01, TODO `creativedelight/members #9`, owner: donor route in case of licence issues).** The member
+**Donor jar (2026-11-01, TODO `creativedelight/members #9`, owner: donor route in case of license issues).** The member
 jar (`endersAdditions-1.1.4-ce-19.2-03`) no longer carries any 1.1.4 file. The art and data are read at load from the
 unmodified `endersdelight-1.1.4.jar` (sha1 `d1541d70c7dbae71c2a7e1693f512f2166908802`) in `<game dir>/enders_upstream/`
 (`upstream/UpstreamJars`, shared `DonorJars` / `BuiltInPacks`), as two always-on bottom packs `enders_upstream_assets` /
@@ -312,10 +324,50 @@ now scans jars nested in `META-INF/jarjar/`. The Mysticrift End tower is in `typ
 ### 5.5 Open
 
 - Tower: keep on the pillager grid (now), standalone set, or a new `group/end_constructed` (the pending End pass).
-- Strict y 50 House check (patcherMod `min_surface` tag proposal, ~40 lines) or earth fill only.
+- Strict y 50 House check (Creative Common `min_surface` tag proposal, ~40 lines) or earth fill only.
 - After install: `/dumpall`, then the food tuning (`food_types.json`), can decision, names and JEI audits for the 10
   new items and End's integration rows; `/cdevgen run worldgen` (or `gen_structure_config.py` + `gen_structure_groups.py`).
 - `food/drinks #7` (pot teas cost more), machete review, End gear values (`gear #12`) unchanged.
+
+### 5.6 Tests
+
+- **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): PASS SQ-EDL-04, -06; OPEN (no verdict, rerun row written) SQ-EDL-03.
+- **plan_scratch_bugfix_1103 2026-11-03 (built, CD jar 19:43 and Creative Brewing jar 19:45, not installed):** the switch is back:
+  `members/ends/gradle.properties` `bundle_extra_mods=enders_additions`, and `writeMembersList` (CD and Creative Brewing
+  `build.gradle`) writes every member's extra mod ids, so `creativedelight_members.txt` lists `enders_additions` and
+  `CDConfig` gives it a `[members]` switch. Levitation: the reagent is `ends_delight:shulker_meat_slice` (shulker shell if
+  the slice is missing), and `mix()` skips an unknown or empty reagent with a warning, so no boot stops without Ender's 1.2.2.
+  Rerun SQ-ENM-03, -04b, -05b.
+- **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-ENM-02o, -01, -02, -04, -05, SQ-EDL-03; FAIL SQ-ENM-04b: the `[members] enders_additions` switch is gone: no row in `creativedelight_members.txt`, so always on (`CDConfig.readMembers`; build-logic members task); FAIL SQ-ENM-03: without endersdelight-1.19-1.2.2.jar, `MoreJSEvents.registerPotionBrewing` throws "Ingredient must have at least one item" and startup stops (Creative Brewing `potions.js` line 47, levitation reagent `endersdelight:shulker_filet`, no mod-loaded guard); SQ-ENM-05b OPEN: unrun, needs the boot without Ender's 1.2.2, blocked by SQ-ENM-03.
+
+| ID | Check |
+|---|---|
+| EDL-01 | A broken Chorus Crate and Endstone Stove drop themselves; axe / pickaxe mine them faster |
+| EDL-02 | The 4 plants generate wild in End land biomes on end stone only; none twice (no 1.1.4 modifiers) |
+| EDL-03 | Each plant places and survives only on end stone and tilled end stone; breaks on farmland, dirt, grass, and when its soil goes |
+| EDL-04 | Chorusflame and Void Pepper grow slower on end stone than tilled (config values to 0 stop growth) |
+| EDL-05 | Void Pepper does not spread (2026-11-23; was: spreads within 7 blocks); a random tick fruits the sprout; drops 3 fruiting, 1 not (+Fortune); right face, no z-fighting |
+| EDL-06 | End House in end highlands / midlands, no chests, floor on end stone, never over the void (earth fill log CANCELED); tower rate unchanged |
+| EDL-07 | Dragon bare-handed: 5-7 meat, 2 legs, 1-2 teeth; knife and machete: +2 meat, +1 tooth |
+| EDL-08 | Tooltips and JEI pages on the 7 End's and 3 Ender's drops |
+| EDL-09 | Dragon Tooth Knife smithed from the egg shell knife and a tooth; no shapeless craft; repairs with a Dragon Tooth in the anvil |
+| EDL-10 | Chorus Succulent generates in new End Highlands chunks at the old density, not twice |
+| EDL-11 | The 5 dishes: pot and grid recipes, Shulker Bowl back, effects, steak fries no effect line |
+| EDL-12 | Crushed Void Pepper by knife (2), Millstone (2 + 30%), mortar (2) |
+| EDL-13 | Both crates unpack to 9 chorus fruit through one recipe; End's shulker-meat pot recipes take a Shulker Filet; fungus recipes take warped / inky cap / morel / truffle |
+| EDL-14 | End's 9 heatless grid routes craft; Create does not auto-craft them |
+| EDL-15 | 25 retextures show (Stuffed Shulker bowl item purple); Stuffed Shulker message names the Shulker Bowl |
+| EDL-16 | Boot: `enders_additions` and `repackedEnds` mixin load, no missing model / texture for `endersdelight:` plants |
+
+Scratch server 2026-10-26 ([scratch_queue.md](testing/scratch_queue.md) run log): EDL-01, EDL-03, EDL-04, EDL-07, EDL-09 (anvil) and
+EDL-16 (server half) PASSED (`tools/cdb_en_probe/cdb_en_probe.js`). The boot first failed on the Chorus Succulent configured
+feature (type `ends_delight:chorus_succulent_feature`; registered id `ends_delight:chorus_succulent`), fixed. EDL-06 partial (house
+located, ground check not run); EDL-02, EDL-05, EDL-08, EDL-10 to EDL-15 open.
+
+Changelog: bullets added 2026-10-25 (Farming, Food, World Generation, Loot, Gear, Interface families).
+
+Scratch r1102b (2026-11-02, `perf/runs/r1102b/s3/`): SQ-EDL-04 (dragon drops) and SQ-EDL-06 (knife repair) PASS again;
+SQ-EDL-03 OPEN (soils and growth PASS; void pepper spreading, fruiting and the 3 / 1 drops not probed). Since 2026-11-23 the row checks that the sprout count stays 1 and the origin fruits.
 
 ### 5.7 Ender's Delight 1.2.2 inventory (`creativedelight/members #33` step 1, 2026-11-02)
 
@@ -326,14 +378,14 @@ Read from the installed `mods/endersdelight-1.19-1.2.2.jar` (ARR, mod id `enders
 |---|---|---|
 | Items (24 + 4 block items) | chorus_juice, chorus_pie_slice, chorus_stew(_wood), crawling_sandwich, crispy_skewer, ender_paella(_wood), ender_shard, enderman_sight, endermite_stew(_wood), mite_crust, pearl_pasta(_wood), shulker_bowl, shulker_filet, shulker_mollusk, sight_fragment, strange_eclair, stuffed_shulker_bowl, twisted_cereal(_wood), uncanny_cookies | `item_dict.js` (41 `endersdelight:` keys, 1.1.4 content included), `food_dict.js`, `tool_dict.js` / `misc_dict.js` (shulker_bowl, the `_wood` stews, ender_shard, enderman_sight, sight_fragment, chorus_crate, endstone_stove), CD `endersdelight/food_types.js`, `placeable.js`, startup `endersdelight/can_types.js`, `creativedelight/baked_goods.js` (strange_eclair), Moonlight soft fluids (`chorus_stew`, `endermite_stew`) |
 | Blocks (4) | chorus_crate, chorus_pie, endstone_stove, stuffed_shulker_block (blockstates: the same four) | `block_dict.js` (chorus_crate, endstone_stove); the stove is in Farmer's `heat_sources` block tag (upstream data) |
-| Block entity (1) | endstone stove (FD stove behaviour: cooks up to 6 items on top, burns entities standing on it), with its renderer | patcherMod damage tags `burn_tick`, `fire` name the `endersdelight.endstone_stove` damage |
-| Effect (1) | `endersdelight:phasing` (acts when the player is attacked, class `WhenPlayerIsAttacked`; exact behaviour to read in game); damage source `wasWatered` | `ShieldConfig` default list (`endersdelight:phasing`), damage tags `armor_piercing`, `environmental` (`wasWatered`) |
+| Block entity (1) | endstone stove (FD stove behaviour: cooks up to 6 items on top, burns entities standing on it), with its renderer | Creative Common damage tags `burn_tick`, `fire` name the `endersdelight.endstone_stove` damage |
+| Effect (1) | `endersdelight:phasing` (acts when the player is attacked, class `WhenPlayerIsAttacked`; exact behavior to read in game); damage source `wasWatered` | `ShieldConfig` default list (`endersdelight:phasing`), damage tags `armor_piercing`, `environmental` (`wasWatered`) |
 | Recipes (21) | chorus_crate, chorus_fruit_from_crate, chorus_juice, chorus_pie, chorus_pie_slice, cooking/{chorus_stew, ender_paella, endermite_stew, pearl_pasta, stuffed_shulker}, crawling_sandwich, crispy_skewer, cutting/{ender_shard, shulker_filet, sight_fragment}, endstone_stove, shulker_bowl, strange_eclair, twisted_cereal, twisted_cereal_wood, uncanny_cookies | CD `endersdelight/recipes.js` removes and rebuilds 5 (chorus_fruit_from_crate, shulker_bowl, crispy_skewer, crawling_sandwich, twisted_cereal_wood) and adds the rest of its rows under `creativedelight:`; `ends_delight/recipes.js` shares the chorus crate unpack |
 | Loot modifiers (4) | scavenging enderman sight (enderman), mite crust (endermite), shulker mollusk (shulker); slicing chorus pie | none in the pack (loot overhaul does not name them) |
 | Tags (4 files) | `endersdelight:items/enderman_loot`, `enderman_sight`, `shulker_loot`; `farmersdelight:blocks/heat_sources` | CD `endersdelight/tags.js` and `ends_delight/tags.js` (End's shulker meat in `#endersdelight:shulker_loot`) |
 | Lang (4 non-item keys) | `death.attack.wasWatered`, `effect.endersdelight.phasing`, `endersdelight.block.stuffed_shulker.use_shulker_bowl`, `itemGroup.endersdelighttab` | CD client `creativedelight/names.js` renames the 1.1.4 blocks only |
 | Art | 51 textures, 46 models (28 item), 5 blockstates | read from the donor jar by the member, never copied (ARR) |
-| Classes (30) | blocks (stove, pie, stuffed shulker feast), the stove block entity and renderer, items (consumable, drinkable, chorus juice, stew), foods, creative tab, JEI plugin, effect and attack hook, damage source, tags, data generator, text util | the member writes its own for each, from behaviour |
+| Classes (30) | blocks (stove, pie, stuffed shulker feast), the stove block entity and renderer, items (consumable, drinkable, chorus juice, stew), foods, creative tab, JEI plugin, effect and attack hook, damage source, tags, data generator, text util | the member writes its own for each, from behavior |
 
 - **Overlap with `enders_additions` (1.1.4 member):** none by id. 1.1.4's 14 registrations (amberveil, amberveil_mushroom,
   amberveil_stew, amberveiled_curry, chicken_curry, chorusflame, chorus_flame_block, crushed_voidpepper, ethereal_saffron,
@@ -345,46 +397,6 @@ Read from the installed `mods/endersdelight-1.19-1.2.2.jar` (ARR, mod id `enders
   Phasing effect and `wasWatered`; 1.2.2 art, models, lang, recipes, loot modifiers and tags read from
   `enders_upstream/endersdelight-1.2.2.jar` (sha1 to pin) beside the 1.1.4 file; then the standalone jar leaves `mods/`.
 
-### 5.6 Tests
-
-- **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): PASS SQ-EN-04, -06; OPEN (no verdict, rerun row written) SQ-EN-03.
-- **plan_scratch_bugfix_1103 2026-11-03 (built, CD jar 19:43 and Creative Brewing jar 19:45, not installed):** the switch is back:
-  `members/ends/gradle.properties` `bundle_extra_mods=enders_additions`, and `writeMembersList` (CD and Creative Brewing
-  `build.gradle`) writes every member's extra mod ids, so `creativedelight_members.txt` lists `enders_additions` and
-  `CDConfig` gives it a `[members]` switch. Levitation: the reagent is `ends_delight:shulker_meat_slice` (shulker shell if
-  the slice is missing), and `mix()` skips an unknown or empty reagent with a warning, so no boot stops without Ender's 1.2.2.
-  Rerun SQ-ENM-03, -04b, -05b.
-- **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-ENM-02o, -01, -02, -04, -05, SQ-EN-03; FAIL SQ-ENM-04b: the `[members] enders_additions` switch is gone: no row in `creativedelight_members.txt`, so always on (`CDConfig.readMembers`; build-logic members task); FAIL SQ-ENM-03: without endersdelight-1.19-1.2.2.jar, `MoreJSEvents.registerPotionBrewing` throws "Ingredient must have at least one item" and startup stops (Creative Brewing `potions.js` line 47, levitation reagent `endersdelight:shulker_filet`, no mod-loaded guard); SQ-ENM-05b OPEN: unrun, needs the boot without Ender's 1.2.2, blocked by SQ-ENM-03.
-
-| ID | Check |
-|---|---|
-| EN-01 | A broken Chorus Crate and Endstone Stove drop themselves; axe / pickaxe mine them faster |
-| EN-02 | The 4 plants generate wild in End land biomes on end stone only; none twice (no 1.1.4 modifiers) |
-| EN-03 | Each plant places and survives only on end stone and tilled end stone; breaks on farmland, dirt, grass, and when its soil goes |
-| EN-04 | Chorusflame and Void Pepper grow slower on end stone than tilled (config values to 0 stop growth) |
-| EN-05 | Void Pepper spreads to end-stone-adjacent spots within 7 blocks, then fruits; drops 3 fruiting, 1 not (+Fortune); right face, no z-fighting |
-| EN-06 | End House in end highlands / midlands, no chests, floor on end stone, never over the void (earth fill log CANCELLED); tower rate unchanged |
-| EN-07 | Dragon bare-handed: 5-7 meat, 2 legs, 1-2 teeth; knife and machete: +2 meat, +1 tooth |
-| EN-08 | Tooltips and JEI pages on the 7 End's and 3 Ender's drops |
-| EN-09 | Dragon Tooth Knife smithed from the egg shell knife and a tooth; no shapeless craft; repairs with a Dragon Tooth in the anvil |
-| EN-10 | Chorus Succulent generates in new End Highlands chunks at the old density, not twice |
-| EN-11 | The 5 dishes: pot and grid recipes, Shulker Bowl back, effects, steak fries no effect line |
-| EN-12 | Crushed Void Pepper by knife (2), Millstone (2 + 30%), mortar (2) |
-| EN-13 | Both crates unpack to 9 chorus fruit through one recipe; End's shulker-meat pot recipes take a Shulker Filet; fungus recipes take warped / inky cap / morel / truffle |
-| EN-14 | End's 9 heatless grid routes craft; Create does not auto-craft them |
-| EN-15 | 25 retextures show (Stuffed Shulker bowl item purple); Stuffed Shulker message names the Shulker Bowl |
-| EN-16 | Boot: `enders_additions` and `repackedEnds` mixin load, no missing model / texture for `endersdelight:` plants |
-
-Scratch server 2026-10-26 ([scratch_queue.md](testing/scratch_queue.md) run log): EN-01, EN-03, EN-04, EN-07, EN-09 (anvil) and
-EN-16 (server half) PASSED (`tools/cdb_en_probe/cdb_en_probe.js`). The boot first failed on the Chorus Succulent configured
-feature (type `ends_delight:chorus_succulent_feature`; registered id `ends_delight:chorus_succulent`), fixed. EN-06 partial (house
-located, ground check not run); EN-02, EN-05, EN-08, EN-10 to EN-15 open.
-
-Changelog: bullets added 2026-10-25 (Farming, Food, World Generation, Loot, Gear, Interface families).
-
-Scratch r1102b (2026-11-02, `perf/runs/r1102b/s3/`): SQ-EN-04 (dragon drops) and SQ-EN-06 (knife repair) PASS again;
-SQ-EN-03 OPEN (soils and growth PASS; void pepper spreading, fruiting and the 3 / 1 drops not probed).
-
 ### 5.8 Shulker meat from End's Delight only (2026-11-02, TODO `dishes/ingredients #32`)
 
 BUILT 2026-11-02 (food and cooking batch, [plan_food_cooking_batch.md](plan_food_cooking_batch.md)): Ender's
@@ -392,6 +404,15 @@ BUILT 2026-11-02 (food and cooking batch, [plan_food_cooking_batch.md](plan_food
 `endersdelight/item_merges.js`); Ender's knife loot modifier off, the filet cut removed, Canned Shulker Flesh on End's
 meat. End's own textures kept; the owner updates them later. Scratch r1102b: SQ-FCB-04e (knife kills: End's meat in 46
 of 50 rolls, never 2, no mollusk) and SQ-FCB-05 (old items in an inventory turn into the survivors) PASS. Not played.
+
+**Reversed 2026-11-18** (owner, 2026-11-17, [plan_misc_1117.md](plan_misc_1117.md) 2; the 2026-11-04 partial undo had
+left only the End Skewer on the mollusk): Ender's Shulker Mollusk and Filet are the shulker meat. End's `shulker_meat`
+merges onto `shulker_mollusk` and `shulker_meat_slice` onto `shulker_filet` (CD swap list `merges_ends_delight.json`;
+recipes, loot, tags and stacks in the world follow). Ender's knife drop and mollusk-to-filet cut stay; End's knife drop
+is off (overlay `loot_modifiers/add_shulker_meat.json`, a chance 0 condition), its Nether's Delight machete drop gives
+the mollusk (`nd_add_shulker_meat.json`), and End's meat-to-slice cut is removed. The stuffed shulker (pot and heatless)
+and Canned Shulker Flesh take the mollusk and filet; the can's values follow the mollusk's food (8 pieces a can [1],
+Nausea (10 s), plus a 50% chance of Levitation II for 4 s (owner, 2026-11-18) [Levitation II every time]). End's roasted shulker meat now cooks from the mollusk. SQ-BBQ2-08, SQ-FCB-05.
 
 ### 5.9 Ender's 1.1.4 content merged into the End's member (2026-11-02, plan_creative_delight.md J1, TODO `creativedelight/members #46`)
 
@@ -411,6 +432,11 @@ Ender's Delight 1.2.2 stays its own jar in `mods/`. Not booted (last boot 2026-1
   `[members] enders_additions` switch, `global.CD.on('enders_additions')`, the wild-crops `requires`, `seasonings.js`
   `needs`, and the startup error text. Registry ids unchanged (`endersdelight:`), so old worlds keep every 1.1.4 block
   and item. `endersdelight` is now `mandatory=false`, `ordering=AFTER`.
+- **Rename 2026-11-23** (publish-readiness #6, PR-CM-14, DR-C10): the mod id is `endersadditions` (version
+  `1.1.4-ce-19.2-05`, inside `repackedEnds` `-04`). Creative Delight's constructor carries `config/enders_additions-common.toml`
+  to `endersadditions-common.toml` (Common's `ConfigRename.carryOver`) and the `[members] enders_additions` value to
+  `[members] endersadditions` (`MemberConfigMove.carryRenamedMemberSwitches`); scripts, the wild-crops `requires` and
+  `flavors.js` `needs` use the new id. Registry ids stay `endersdelight:`, so saves need no swap list (SQ-RFX-34).
 - **Without Ender's 1.2.2:** the 14 registrations, End House, donor packs and wild plants still load. The five dishes
   return 1.2.2's Shulker Bowl when present (`ShulkerBowlDishItem` looks it up at use) and nothing otherwise; their pot
   and grid recipes need the bowl, so they run only with `endersdelight`.
@@ -428,17 +454,26 @@ Ender's Delight 1.2.2 stays its own jar in `mods/`. Not booted (last boot 2026-1
   together (2026-11-02 night, plan K), and `tools/build_deploy.py` `UPSTREAM_DONORS['enders_upstream']` now points at
   `members/ends`; the installed CD jar nests `enders_additions` once (inside `repackedEnds`).
 
-Tests (scratch queue SQ-ENM-01 to -05; SQ-DNR-E-01 to -04 and SQ-EN-01, -03, -05, -07 rerun on the merged jar):
+Tests (scratch queue SQ-ENM-01 to -05; SQ-DNR-E-01 to -04 and SQ-EDL-01, -03, -05, -07 rerun on the merged jar):
 
 | ID | Check |
 |---|---|
-| ENM-01 | Boot with Ender's 1.2.2: mod list shows `ends_delight` and `enders_additions` once each, from the CD jar; no duplicate-mod error |
+| ENM-01 | Boot with Ender's 1.2.2: mod list shows `ends_delight` and `endersadditions` once each, from the CD jar; no duplicate-mod error |
 | ENM-02 | Old world (1.1.03+) with the 1.1.4 plants, dishes and an End House: no missing ids, art and models as before |
 | ENM-03 | Boot without Ender's 1.2.2: the 14 `endersdelight:` ids register, End plants grow, no meal recipe errors; dishes eat with no bowl back |
-| ENM-04 | `config/enders_additions-common.toml` still read; `[members] enders_additions = false` skips the 1.1.4 recipes and tags |
+| ENM-04 | `config/endersadditions-common.toml` read; `[members] endersadditions = false` skips the 1.1.4 recipes and tags |
+| ENM-06 | Old save and configs from the release jars (`enders_additions`): blocks and items stay, the config file and `[members]` switch carry over to `endersadditions` (queue SQ-RFX-34) |
 | ENM-05 | Spice and soil tags present with and without Ender's 1.2.2 |
 
 
 ## Owner note (scratchpad 2026-11-13, not built)
 
 TODO `gear/tuning #22`: rework the Dragon Tooth Knife and remove the Dragon Egg Shell Knife. This replaces the decision in `devmods_evaluation.md` 3.1 to smith the tooth knife from the egg shell knife.
+
+## History
+
+Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
+
+- 2026-11-01: <p> Changes made in memory (the same edits the member shipped as files until 2026-11-01): <ul> (development/creativeDelight/members/ends/src/main/java/com/SaintAlfonzo/creativedelight/enders/upstream/EndersTranslator.java)
+- 2026-11-02: Since 2026-11-02 (plan J1, ends_delight.md 5.9) the overlay also holds the enders_additions mod (Ender's Delight 1.1.4's End plants and dishes, our code, package com.SaintAlfonzo.creativedelight.enders), folded in from the former endersAdditions member; its art and data are read at runtime from enders_upstream/ (development/creativeDelight/members/ends/build.gradle)
+- 2026-11-17: the second section 3 ("Integration work common to all five") is now 2.1; 5.6 Tests moved before 5.7 (numbers unchanged; plan_rules_fixes.md V-53).

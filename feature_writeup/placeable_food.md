@@ -1,10 +1,23 @@
 # Placeable food
 
-Test prefix **PL-** · Last updated **2026-10-30** · Overall status **DEPLOYED with 1.0.6 (2026-10-14), coaster line with 1.0.8 (2026-10-19), not run in game; 2026-10-25 produce on the coaster and 9 Display Delight egg dishes shipped with 1.1.03 (2026-10-26); coaster contents limited to modelled items 2026-10-29 ([kitchen.md](kitchen.md) 2.3, TODO `cooking/kitchen #21`)** (catalog rerun on the 2026-10-24 live `/dumpplaceable`; a newer `placeable.json` export came with the 2026-10-30 00:42 `/dumpall`, catalog not rerun)
+Test prefix **PL-** · Last updated **2026-11-22** · Overall status **DEPLOYED with 1.0.6 (2026-10-14), coaster line with 1.0.8 (2026-10-19), not run in game; 2026-10-25 produce on the coaster and 9 Display Delight egg dishes shipped with 1.1.03 (2026-10-26); coaster contents limited to modeled items 2026-10-29 ([kitchen.md](kitchen.md) 2.3, TODO `cooking/kitchen #21`)** (catalog rerun on the 2026-10-24 live `/dumpplaceable`; a newer `placeable.json` export came with the 2026-10-30 00:42 `/dumpall`, catalog not rerun)
 live `/dumpplaceable` export of 2026-10-18, rerun 2026-10-20; the tags and client script loaded
 without errors in single player 2026-10-11)
 
 ## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=9d4a9c6d7c4c -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Planned 2, In Progress 2, Testing 2), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `baking/baked-goods #38` | Planned | S C P | Full candle integration with every cake |
+| `tooling/generators-and-tests #10` | Planned | C | `gen_dd_dishes.py` full run rewrites 9 older dish models onto the newer bowl |
+| `food/placeable #2` | In Progress | none | Placeable catalog review pass |
+| `food/placeable #4` | In Progress | S C P | Dough blocks for every dough |
+| `creativedelight/qol #2` | Testing | C | QoL-2 Placeable-food tooltip lines |
+| `food/placeable #1` | Testing | C P | Placeable tooltip lines and coaster line |
+<!-- generated:status_index end open_work -->
 
 Every food that can be put down in the world gets one, two or three tooltip lines, for any mod's placement
 mechanic: "Placeable" (with "(while sneaking)" when sneaking is required), "Placeable on plate", "Placeable on small plate"
@@ -13,13 +26,13 @@ and "Placeable on a coaster". The lines come from five item tags generated from 
 | Part | Where | Status |
 |---|---|---|
 | `/dumpplaceable` (live Display Delight links + every food-looking block item) | [dump_placeable.js](../kubejs/server_scripts/_lib/dump_placeable.js), also in `/dumpall` | DEPLOYED with 1.0.6, run 2026-10-18 |
-| Catalog + tag lists generator | [tools/placeable_catalog.py](../tools/placeable_catalog.py) → [placeable_catalog.md](placeable_catalog.md), [placeable.json](../kubejs/generation_scripts/food/placeable.json) | BUILT, run on the 2026-10-18 live dump |
+| Catalog + tag lists generator | [tools/placeable_catalog.py](../tools/placeable_catalog.py) -> [placeable_catalog.md](placeable_catalog.md), [placeable.json](../kubejs/generation_scripts/food/placeable.json) | BUILT, run on the 2026-10-18 live dump |
 | Tags `#creativedelight:placeable`, `placeable/sneak`, `placeable_on_plate`, `placeable_on_small_plate`, `placeable_on_coaster` | [placeable_tags.js](../kubejs/data/creativedelight/kubejs/creativedelight/placeable_tags.js) | DEPLOYED with 1.0.6 (coaster tag 2026-10-18, with 1.0.8) |
 | Tooltip lines + removal of DD / Fruits Delight placement lines | [placeable_tooltip.js](../kubejs/assets/creativedelight/kubejs/_qol/placeable_tooltip.js) | DEPLOYED with 1.0.6 (coaster line with 1.0.8); moved into Creative Delight 2026-10-25 (QoL-2, switch `[qol] placeableTooltips`, in the `mods/` Creative Delight jar; creative_delight.md 22, SQ-CDQ-04 client) |
 
-**Counts (live dump of 2026-10-24, catalog of 2026-10-25):** 507 items. 161 placeable (103 only while sneaking), 34 on a Food Plate, 13 on a Small Food Plate, 392 on a coaster (every raw, cooked, egg and dairy food). 9 patcherMod Display Delight egg dishes join "placeable" after the next dump.
+**Counts (live dump of 2026-10-24, catalog of 2026-10-25):** 507 items. 161 placeable (103 only while sneaking), 34 on a Food Plate, 13 on a Small Food Plate, 392 on a coaster (every raw, cooked, egg and dairy food). 9 Creative Common Display Delight egg dishes join "placeable" after the next dump.
 **Open first:** the rules at the top of `tools/placeable_catalog.py` (`INCLUDE`, `EXCLUDE`, `SNEAK_ITEM_CLASSES`).
-**Refresh:** `/dumpplaceable` (or `/dumpall`) in game → `python3 tools/placeable_catalog.py` (or `/cdevgen run placeable_catalog`) →
+**Refresh:** `/dumpplaceable` (or `/dumpall`) in game -> `python3 tools/placeable_catalog.py` (or `/cdevgen run placeable_catalog`) ->
 `/reload` for the tags (restart if the tool added item_dict keys).
 
 ## 1. Overview
@@ -36,15 +49,15 @@ There are three ways to put food down in this pack:
    while sneaking. Vinery bottles (backport 1.5.5, `DrinkBlockItem`) also place only while sneaking; in the air you drink them.
 3. **Edible plants** (carrot, potato, sweet berries, glow berries, onion, corn kernels, blueberry, cranberry,
    mulberry) plant a crop. They are listed but get no line.
-4. **Brewin' and Chewin' coaster** (backport, [alcohol.md](alcohol.md) 8.3, 12): right click a coaster to put an item on
+4. **Brewin' & Chewin' coaster** (backport, [alcohol.md](alcohol.md) 8.3, 12): right click a coaster to put an item on
    it, up to 4. Since 2026-10-20 it takes only items with a coaster model (`#brewinandchewin:placeable_on_coaster`,
    port setting `[coaster] taggedItemsOnly`): the port's 96 (vanilla foods, Farmer's Delight meals and drinks, every
    Brewin drink) and the 56 Display Delight foods `tools/gen_coaster_models.py` gives one. "Placeable on a coaster"
    goes on exactly those; the Vinery and Farmer's Respite drinks lost it. A sneak right click with an item
    skips the coaster, so a Display Delight food then tries to put its own display block on top (AL-52).
 
-Data flow: `/dumpplaceable` → `kubejs/exported/food/placeable.json` → `tools/placeable_catalog.py` →
-`generation_scripts/food/placeable.json` (item_dict keys) → CD `creativedelight/placeable_tags.js` (tags) → `placeable_tooltip.js` (lines).
+Data flow: `/dumpplaceable` -> `kubejs/exported/food/placeable.json` -> `tools/placeable_catalog.py` ->
+`generation_scripts/food/placeable.json` (item_dict keys) -> CD `creativedelight/placeable_tags.js` (tags) -> `placeable_tooltip.js` (lines).
 
 ## 2. Reference
 
@@ -78,20 +91,33 @@ Data flow: `/dumpplaceable` → `kubejs/exported/food/placeable.json` → `tools
 - Removes DD's four placement lines (`item.displaydelight.tooltip.displayable`, `...can_placed_on`,
   `block.displaydelight.food_plate`, `block.displaydelight.small_food_plate`) and Fruits Delight's
   `fruitsdelight.tooltip.place` from every item except line 0, so the Food Plate items keep their names. DD's config is unchanged.
+- Drops Delightful's own "Placeable" line (`delightful.placeable.desc`, added by `PieEvents.onPieTooltip` to every Farmer's
+  Delight `PieBlock` item and every pie Delightful makes placeable). It is added in `ItemTooltipEvent` after KubeJS's
+  handlers, so the script cannot strip it by key: Creative Delight's mixin `mixin/delightful/PieTooltipPlaceableMixin`
+  cancels Delightful's handler while the `placeableTooltips` switch is on (off: Delightful's line stays, like the other
+  mods' lines). Before 2026-11-30 every pie read "Placeable" twice (TODO `placeable-food #5`).
 - Gives two items their first item_dict keys: `i.golden_cake`, `i.enchanted_golden_cake`, plus the tag keys `i.t_placeable*`.
   They sit in the generated "Placeable food" block.
-- **Coaster: only items with a coaster model** (owner 2026-10-25, [food_families.md](food_families.md) 4.4). Every food of
+- **Coaster: only items with a coaster model** (owner, 2026-10-25, [food_families.md](food_families.md) 4.4). Every food of
   the `raw/*`, `cooked/*`, `egg` and `dairy` food types had joined `#creativedelight:placeable_on_coaster` and the ones
   without a coaster model lay flat on the tray; that step was cut from `tools/placeable_catalog.py` the same day, so the
   tag holds the Brewin' port's and the pack's coaster models only (152). Adding models for the produce stays open.
-- **Display Delight blocks for foods DD has none for** (patcherMod `compat/DisplayDelightDishes`, list
+- **Other mods' tableware on the coaster** (owner, 2026-11-21, ruling R2 of
+  [plan_unblocked_batch_1121.md](plan_unblocked_batch_1121.md), TODO `food/placeable #6`): 26 non-food items, Handcrafted's
+  cups and bowls (10), Fantasy's Furniture's chalices, tea cups, tankards, bowls and bottles (15) and Supplementaries'
+  goblet, go on a coaster drawn as their own block model (`COASTER_TABLEWARE` in `tools/placeable_catalog.py`, coaster
+  files from `tools/gen_coaster_models.py`, no new art). They get only `#creativedelight:placeable_on_coaster` ("Placeable on a
+  coaster"), never the placeable tags. Plates, platters and trays stay off the coaster: every other mod's non-food plate,
+  cup, bowl and tray is listed for the owner in [non_food_tableware_review.csv](non_food_tableware_review.csv)
+  (`placeable-food #1`, `owner_decision` column; nothing removed). No other mod adds a coaster.
+- **Display Delight blocks for foods DD has none for** (Creative Common `compat/DisplayDelightDishes`, list
   `creativeengineering/displaydelight_dishes.json` in the jar): 9 egg dishes (Vegetable Omelet, Shulker Omelette, Inky
   Cap Scrambled Eggs, Suspicious Bacon And Eggs, Diced Potatoes with Egg and Tomato, Omelet, Cauliflower Kuku, Dandelion
-  Greens And Eggs, Shakshouka). Each is a DD `FoodBlock` named `creativeengineering:placed_<dish>`, linked into DD's
+  Greens And Eggs, Shakshouka). Display Delight's own `bnc_vegetable_omelet` block stays registered (saves) but links no food (R3, owner, 2026-11-28; `BlockAssociations` LINKED_ELSEWHERE), so the Brewin' vegetable omelet places this pack's `placed_vegetable_omelet`. The dish blocks have no block item: the Display Delight member's `InterationManager.tryPlaceItem` places them itself (`placeItemless`, 2026-11-29; before that nothing was placed, scratch r1128q SQ-CDNS-11). Each is a DD `FoodBlock` named `creativeengineering:placed_<dish>`, linked into DD's
   item <-> block map on server world load the way DD links its own, with the food in `#displaydelight:displayable`
   (jar data). Bowl dishes are DD's bowl with a food surface cut from the item sprite; plated ones the sprite flat on
   DD's food plate. `tools/gen_dd_dishes.py` writes the blockstates, models, loot tables, tag and "Placed ..." names
-  from the list (output in the patcherMod jar: rebuild after a run). `/dumpplaceable` reads DD's live map, so they show
+  from the list (output in the Creative Common jar: rebuild after a run). `/dumpplaceable` reads DD's live map, so they show
   in the catalog after the next dump.
 
 ## 4. Limits and decisions
@@ -117,6 +143,7 @@ Data flow: `/dumpplaceable` → `kubejs/exported/food/placeable.json` → `tools
 - [kubejs/generation_scripts/food/placeable.json](../kubejs/generation_scripts/food/placeable.json): generated tag lists
 - [kubejs/data/creativedelight/kubejs/creativedelight/placeable_tags.js](../kubejs/data/creativedelight/kubejs/creativedelight/placeable_tags.js) (Creative Delight since 2026-10-27): tags
 - [kubejs/assets/creativedelight/kubejs/_qol/placeable_tooltip.js](../kubejs/assets/creativedelight/kubejs/_qol/placeable_tooltip.js): lines and removals
+- [PieTooltipPlaceableMixin.java](../development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/delightful/PieTooltipPlaceableMixin.java): drops Delightful's pie line
 - [placeable_catalog.md](placeable_catalog.md): generated catalog
 - Tooltip record: [tooltips.md](tooltips.md)
 
@@ -131,20 +158,35 @@ Data flow: `/dumpplaceable` → `kubejs/exported/food/placeable.json` → `tools
 
 Restart the game (new item_dict keys, new client script). Hover items in JEI or the inventory.
 
-- [ ] **PL-01 Load** (server half: scratch r1031 SQ-KT-21 PASS, the `[placeable]` counts line with no `not item ids` warning; r1102b SQ-CDFW-03 PASS, tags; deep scan 2026-11-02)**:** `logs/latest.log` has `[placeable] placeable=161, placeable/sneak=103, placeable_on_plate=34, placeable_on_small_plate=13, placeable_on_coaster=392` (2026-10-24 dump; the 9 egg dishes add to `placeable` after the next dump) and no `[placeable]` warning. No `Error occurred while handling event 'item.tooltip'`.
-- [ ] **PL-02 DD placed:** hover Beef Stew. → "Placeable (while sneaking)" in gray, and no "Can be placed while sneaking" line. Sneak + right click a block top places it.
-- [ ] **PL-03 DD plate:** hover Hamburger. → "Placeable on plate" only; no "Can be plated on:" / "Food Plate" lines. Right click an empty Food Plate plates it.
-- [ ] **PL-04 DD small plate:** hover Cake Slice. → "Placeable on small plate". Right click an empty Small Food Plate plates it.
-- [ ] **PL-05 Both plates:** hover Stuffed Potato. → "Placeable on plate" and "Placeable on small plate".
-- [ ] **PL-06 Own block:** hover Cake, Apple Pie and Pizza. → "Placeable" each, no "(while sneaking)". Cherry Wine → "Placeable (while sneaking)"; it places only on a sneak right click.
-- [ ] **PL-07 Jam:** hover Apple Jam. → "Placeable (while sneaking)", and Fruits Delight's "Shift right click to place down" is gone.
-- [ ] **PL-08 Not tagged:** hover a Handcrafted plate and the Food Plate item. → No placeable line; the Food Plate still shows its name. Carrot and Sweet Berries show only "Placeable on a coaster" (2026-10-25).
-- [ ] **PL-09 Dump:** run `/dumpplaceable`. → Chat reports about 50 + 29 + 11 = 90 Display Delight links. Then `python3 tools/placeable_catalog.py` prints `[dump]` and the catalog's source line says "/dumpplaceable (live)". Review the "Review" section.
+- [ ] **PL-01 Load:** (server half: scratch r1031 SQ-KT-21 PASS, the `[placeable]` counts line with no `not item ids` warning; r1102b SQ-CDFW-03 PASS, tags; deep scan 2026-11-02)**:** `logs/latest.log` has `[placeable] placeable=161, placeable/sneak=103, placeable_on_plate=34, placeable_on_small_plate=13, placeable_on_coaster=392` (2026-10-24 dump; the 9 egg dishes add to `placeable` after the next dump) and no `[placeable]` warning. No `Error occurred while handling event 'item.tooltip'`.
+- [ ] **PL-02 DD placed:** hover Beef Stew. -> "Placeable (while sneaking)" in gray, and no "Can be placed while sneaking" line. Sneak + right click a block top places it.
+- [ ] **PL-03 DD plate:** hover Hamburger. -> "Placeable on plate" only; no "Can be plated on:" / "Food Plate" lines. Right click an empty Food Plate plates it.
+- [ ] **PL-04 DD small plate:** hover Cake Slice. -> "Placeable on small plate". Right click an empty Small Food Plate plates it.
+- [ ] **PL-05 Both plates:** hover Stuffed Potato. -> "Placeable on plate" and "Placeable on small plate".
+- [ ] **PL-06 Own block:** hover Cake, Apple Pie and Pizza. -> "Placeable" each, no "(while sneaking)". Cherry Wine -> "Placeable (while sneaking)"; it places only on a sneak right click.
+- [ ] **PL-07 Jam:** hover Apple Jam. -> "Placeable (while sneaking)", and Fruits Delight's "Shift right click to place down" is gone.
+- [ ] **PL-08 Not tagged:** hover a Handcrafted plate and the Food Plate item. -> No placeable line; the Food Plate still shows its name. Carrot and Sweet Berries show only "Placeable on a coaster" (2026-10-25).
+- [ ] **PL-09 Dump:** run `/dumpplaceable`. -> Chat reports about 50 + 29 + 11 = 90 Display Delight links. Then `python3 tools/placeable_catalog.py` prints `[dump]` and the catalog's source line says "/dumpplaceable (live)". Review the "Review" section.
+- [ ] **PL-10 Tableware on a coaster (2026-11-22):** put a Wood Cup, Milk Tankards, a Goblet and Venthyr Tea Cups on a
+  coaster. -> Each shows as its own small 3D model, four to a coaster, and a right click takes them back. A Wood Cup's
+  tooltip has "Placeable on a coaster"; a Handcrafted plate has no placeable line and the coaster refuses it. Queue
+  SQ-PL-01 (tags), CQ-PL-02.
+- [ ] **PL-11 Pies once (2026-11-30):** hover Apple Pie, Chocolate Pie, Sweet Berry Pie and Pumpkin Pie. -> One
+  "Placeable" line each, right under the name (Delightful's second line is gone). With `[qol] placeableTooltips` off,
+  Delightful's own gray italic "Placeable" shows instead. Queue CQ-PL-03.
 
 ## 8. History
 
+- **2026-11-30:** Delightful's duplicate "Placeable" line on pies dropped (Creative Delight mixin), found by the judge of
+  scratch r1130pub (CQ-TT-07). Test PL-11, queue CQ-PL-03.
+
+- **2026-11-22:** other mods' non-food cups, bowls, tankards, chalices, bottles and the goblet on the coaster (26, own
+  block models, `COASTER_TABLEWARE`); review list of other mods' non-food tableware in
+  [non_food_tableware_review.csv](non_food_tableware_review.csv). Catalog rerun on the current dump: 469 items, 365 on a
+  coaster. Test PL-10, queue SQ-PL-01, CQ-PL-02.
+
 - **2026-10-25:** every raw, cooked, egg and dairy food on the coaster (`add_coaster_produce()`), and 9 Display Delight
-  egg-dish blocks in patcherMod (`compat/DisplayDelightDishes`, `tools/gen_dd_dishes.py`), for the produce family rule
+  egg-dish blocks in Creative Common (`compat/DisplayDelightDishes`, `tools/gen_dd_dishes.py`), for the produce family rule
   ([food_families.md](food_families.md) 4.4). Rerun on the 2026-10-24 dump: 507 items, 392 on a coaster. Tests FF-06 to
   FF-08 in food_families.md; PL-08 updated.
 
@@ -159,7 +201,7 @@ Restart the game (new item_dict keys, new client script). Hover items in JEI or 
   Respite drinks. Rerun on today's live `/dumpplaceable`: 269 items, 160 on a coaster. Test AL-52 in alcohol.md.
 - 2026-10-19: coaster tag and line STAGED in pack 1.0.8 ([plan_1.0.8.md](plan_1.0.8.md) PL).
 - 2026-10-19: status sweep: pack 1.0.6 was DEPLOYED 2026-10-14 and 1.0.8 (coaster line and tag) 2026-10-19 10:20. PL-01 to PL-09 pending.
-- **2026-10-20:** coaster tag = modelled items only (alcohol.md 12): `add_coaster()` reads the port's coaster files and
+- **2026-10-20:** coaster tag = modeled items only (alcohol.md 12): `add_coaster()` reads the port's coaster files and
   the pack's generated Display Delight ones; `COASTER_DRINK_MODS` removed. Rerun on the last dump: 152 on a coaster
   (60 Vinery / Farmer's Respite drinks out, 56 DD foods in). Tests AL-91 to AL-93.
 - **2026-10-27:** the tag script moved into Creative Delight as `kubejs/data/creativedelight/kubejs/creativedelight/placeable_tags.js`

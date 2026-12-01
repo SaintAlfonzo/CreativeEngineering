@@ -41,7 +41,7 @@ import net.minecraftforge.fml.ModList;
  * biome makes it lose exactly the samples where it was winning by less than P, and a negative P
  * lets it win samples where it was losing by less than |P|. One scalar per tuned biome; the
  * solver picks each one against the /dumpclimate sample set so the biome's share of its layer
- * lands on multiplier x original share. Negative penalties are realised by adding the same
+ * lands on multiplier x original share. Negative penalties are realized by adding the same
  * constant to every entry in the dimension (argmin-invariant), so every written offset is a real
  * non-negative number.
  *
@@ -55,17 +55,22 @@ import net.minecraftforge.fml.ModList;
  * /dumpclimatecaves exists, its points replace the main dump's underground layer (deeper, denser cave
  * coverage), so the two can be dumped separately.
  *
- * Stats (layer / share_pct / result_pct / note, per dimension samples + model_agreement_pct) are
- * written back into biome_config.json, only when they changed. Results are cached on the input
- * files' contents, so a /reload with nothing edited costs a hash, not a solve. The cache is also kept on
- * disk (biome_layout_cache.json.gz, ships with the pack), so the first datapack load of a new JVM reads it
- * back instead of re-solving (10-11 s). Its key adds a hash of this solver's own class files, so a changed
- * solver never reads a layout an older one wrote.
+ * Stats (layer / share_pct / result_pct / note, per dimension samples + model_agreement_pct) are written
+ * back into biome_config.json, only when they changed. Results are cached on the input files' contents, so
+ * a /reload with nothing edited costs a hash, not a solve. The cache is also kept on disk
+ * (biome_layout_cache.json.gz, ships with the pack), so the first datapack load of a new JVM reads it back
+ * instead of re-solving. Its key adds a hash of this solver's own class files, so a changed solver
+ * never reads a layout an older one wrote.
  */
 public final class BiomeLayoutTuner {
 
-	/** Namespaces of baseline biomes that exist only while their mod is loaded. */
-	private static final Set<String> OPTIONAL_NAMESPACES = Set.of("biomesoplenty");
+	/**
+	 * Namespaces of baseline biomes that are placed only while every listed mod is loaded. Biomes O' Plenty's only kept
+	 * biome is the Visceral Heap, which Creative Flesh turns on (plan_creative_flesh.md A3): without either mod the Heap
+	 * leaves the Nether layout. Creative Worldgen keeps the BOP containment either way.
+	 */
+	private static final Map<String, List<String>> OPTIONAL_NAMESPACES = Map.of(
+			"biomesoplenty", List.of("biomesoplenty", "creativeflesh"));
 
 
 	public static final String WORLDGEN_DIR = "kubejs/generation_scripts/worldgen/";
@@ -749,12 +754,17 @@ public final class BiomeLayoutTuner {
 	}
 
 	/**
-	 * A baseline entry from an optional mod whose biome does not exist in this install (the Worldgen jar without Biomes O'
-	 * Plenty). Namespace, not registry, on purpose: the pack's data pack biomes are in no static registry at this point.
+	 * A baseline entry from an optional mod whose biome is not placed in this install (the Worldgen jar without Biomes O'
+	 * Plenty or without Creative Flesh). Namespace, not registry, on purpose: the pack's data pack biomes are in no static registry at this point.
 	 */
 	private static boolean isAbsent(String biome) {
-		String namespace = biome.substring(0, biome.indexOf(':'));
-		return OPTIONAL_NAMESPACES.contains(namespace) && !ModList.get().isLoaded(namespace);
+		return absentNamespace(biome.substring(0, biome.indexOf(':')));
+	}
+
+	/** An optional namespace one of whose required mods is not loaded. */
+	private static boolean absentNamespace(String namespace) {
+		List<String> mods = OPTIONAL_NAMESPACES.get(namespace);
+		return mods != null && !mods.stream().allMatch(ModList.get()::isLoaded);
 	}
 
 	private static String fingerprint(String cfgText, Set<String> dimIds, Map<String, String> baselines, Map<String, String> samples) throws Exception {
@@ -763,7 +773,7 @@ public final class BiomeLayoutTuner {
 		if (solver != null) md.update(solver);
 		md.update(("solver " + maxCandidates + " " + rounds + "\0").getBytes(StandardCharsets.UTF_8));
 		md.update(cfgText.getBytes(StandardCharsets.UTF_8));
-		md.update(("absent " + OPTIONAL_NAMESPACES.stream().filter(n -> !ModList.get().isLoaded(n)).toList() + "\0").getBytes(StandardCharsets.UTF_8));
+		md.update(("absent " + OPTIONAL_NAMESPACES.keySet().stream().filter(BiomeLayoutTuner::absentNamespace).sorted().toList() + "\0").getBytes(StandardCharsets.UTF_8));
 		for (String d : dimIds) {
 			md.update(("\0" + d + "\0").getBytes(StandardCharsets.UTF_8));
 			md.update(baselines.get(d).getBytes(StandardCharsets.UTF_8));

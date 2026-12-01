@@ -286,7 +286,7 @@
         "terralith:highlands"
       ],
       "label": "spawns #4",
-      "notes": "Now and then one villager alone in plains, sunflower plains, steppe, valley clearing, meadow, blooming plateau and the highlands (MCA turns it into an MCA villager). Creature category: misc never spawns. The lone_villagers_daylight condition keeps it out of caves."
+      "notes": "Now and then one villager alone in plains, sunflower plains, steppe, valley clearing, meadow, blooming plateau and the highlands (MCA turns it into an MCA villager). The villager keeps its type through a Creative Worldgen mixin (SpawnerDataMiscMixin, MiscSpawnTypes). The lone_villagers_daylight condition keeps it out of caves."
     },
     {
       "id": "allay_mystical",

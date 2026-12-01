@@ -35,7 +35,7 @@ Counts are from the scan, not exact; step 1 of the work re-counts with `tools/cd
 |---|---|---|
 | Creative Equipment | 7 tier shields (`ShieldItems`, `CreativeEquipment.NS`); `backpack_skin`, `backpack_skin_clear` and `elytra_duplication` recipe serializers; 16 stepstools; `air_brake`; echo tools (`echo_pickaxe/axe/shovel/hoe`); `arrow_fletching`; `felsic_scrap`; entity textures for the shields | `CreativeEquipment.NS = "creativeengineering"`; `assets/creativeengineering/` in the jar; `item_dict.js` rows 51-82, 5776-5779 |
 | Creative Magic | `dark_fire` block, `flint_and_terrasteel` item (`CreativeMagic.NS`) | `CreativeMagic.java:42`; `block_dict.js:9`, `item_dict.js:995` |
-| Creative Compat | `shrapnel` entity type, `botanist_pot` block entity type (`CreativeCompat.NS`), `weathered_cardboard_box` block and item, `layered_obsidian`; the painting and banner-pattern output namespace (`PaintingArt.OUT_NAMESPACE`, `BannerPatternArt.OUT_NS`) | Compat `NS` and `OUT_*` constants. Paintings: memory says built ids must not change, so decide before touching. |
+| Creative Compat | `shrapnel` entity type, `botanist_pot` block entity type (`CreativeCompat.NS`), `weathered_cardboard_box` block and item (moved back to Creative Engineering 2026-11-24, ruling W16, `creative-compat-publish #8`; reverse swap `compat_return.json`), `layered_obsidian`; the painting and banner-pattern output namespace (`PaintingArt.OUT_NAMESPACE`, `BannerPatternArt.OUT_NS`) | Compat `NS` and `OUT_*` constants. Paintings: memory says built ids must not change, so decide before touching. |
 | Creative Worldgen | `meta` structure type and 3 piece types, `tune_spawns` and `bee_nests` biome-modifier serializers; data ids `sky_island` structure, structure set and pool, `waystone_ruin_part`, 3 noise settings (`y208void`, `y32plus`, `y40plus`), 12+ placed features under `meta/`, 3 biome modifiers, dimensions (`yellowstone`, `wintersky`, `summersky`, `springsky`, `shield`), `hub_type` dimension type. Dimensions and structure ids are saved in world data. | `CreativeWorldgen.NS`; `data/creativeengineering/` in the jar, plus the `packs/*/data/creativeengineering` overlays |
 | Creative Devtools | the world preset | `data/creativeengineering/worldgen/world_preset` |
 | Creative Calendar | `crop_seasons` ids and the biome season tags (`SeasonTypes`) built from `CreativeCalendar.NAMESPACE`; the class javadoc still says "ids stay" | `CreativeCalendar.java:22-30` |
@@ -82,8 +82,9 @@ Rule: own mod ids, packages, config files and script folders carry no underscore
   it against the rule before renaming).
 - **Creative Delight**: `CfbCompartment.MODID = "creativedelight/cookingforblockheads"` has a slash; `VillageFarmCrops`
   keeps `creative_delight:` with a load alias (plan_cd_namespace.md).
-- Ports keep upstream ids on purpose (`roll_delight`, `oceanic_delight`, `miners_delight`, `vinery_backport` and the
-  rest); not violations.
+- Ports keep upstream ids on purpose (`roll_delight`, `oceanic_delight`, `miners_delight` and the
+  rest); not violations. The Vinery port's own lang namespace was `vinery_backport` until 2026-11-17 (now `vinerybackport`,
+  plan_rules_fixes.md section 14).
 
 ### 2.5 Config files
 
@@ -183,7 +184,7 @@ Corrections to the scan (section 2):
   registration script sits in the pack's `kubejs/startup_scripts/items/decor_blocks.js`.
 - D-LUNCH covers one id. `lunchbag`, `lunchbox` and `golden_lunchbox` are Spice of Life's own items; only
   `netherite_lunchbox` was registered by Creative Delight under `solapplepie:`. It moved to `creativedelight:`.
-- The 15 textures in `kubejs/assets/creativeengineering/` were the Canned Golem dye colours (Creative Delight), not
+- The 15 textures in `kubejs/assets/creativeengineering/` were the Canned Golem dye colors (Creative Delight), not
   shield art; they moved to `kubejs/assets/creativedelight/`.
 - Section 2.5 was already done: `config/creativeengineering-common.toml` no longer exists.
 - Paintings: Immersive Paintings stores the full png id only on the placed entity (the item has none), so D-PAINT is a

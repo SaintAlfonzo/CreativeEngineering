@@ -25,13 +25,12 @@ versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="BOTH"
 # patcherMod: KubeJS, the shared helpers, the startup script loader and the Common APIs this jar calls
-# (swap/ConfigRename, the damage tag framework, shield/EffectTickContext). Becomes creativecommon at the final swap
-# (creative_split.md 7.6 Q1). The range must exclude every patcherMod that still carries the Equipment classes and mixins
+# (swap/ConfigRename, the damage tag framework, shield/EffectTickContext). The range must exclude every Creative Common version that still carries the Equipment classes and mixins
 # (1.1.08 and older: they would register twice).
 [[dependencies.creativeequipment]]
 modId="creativecommon"
 mandatory=true
-versionRange="[1.1.0,)"
+versionRange="[1.3.0,)"
 ordering="AFTER"
 side="BOTH"
 # Creative Compat: required by every other Creative jar (creative_split.md 7.6).
@@ -42,7 +41,7 @@ versionRange="[1.0.0,)"
 ordering="AFTER"
 side="BOTH"
 # The mods the gated mixins and listeners target: optional, each mixin is gated on its mod (EquipmentMixinPlugin) and
-# each listener on ModList. No ordering: patcherMod never declared them either, so the load order stays as it was.
+# each listener on ModList. No ordering: Creative Common never declared them either, so the load order stays as it was.
 [[dependencies.creativeequipment]]
 modId="sophisticatedbackpacks"
 mandatory=false
@@ -81,8 +80,8 @@ versionRange="*"
 ordering="NONE"
 side="BOTH"
 
-# --- Detail Armor Bar from Creative Common, 2026-11-07 ---
-# armor bar overflow rows and modded armor icons (API plus 2 mixins)
+# --- Detail Armor Bar, --- armor bar overflow rows and modded armor icons (API
+# plus 2 mixins)
 [[dependencies.creativeequipment]]
 modId="detailab"
 mandatory=false

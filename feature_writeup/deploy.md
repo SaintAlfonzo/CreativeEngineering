@@ -1,29 +1,44 @@
 # Deploy pipeline: update payloads, deployment snapshots, kubejs classes
 
-BUILT 2026-09-30. Offline checks passed (section 6). Used for real deploys: 1.0.3 (2026-10-02) and 1.0.4 (2026-10-04) went out as
-update payloads; 1.0.5 was staged (2026-10-11) but never copied out; 1.0.6 (2026-10-14, update from 1.0.4, folds in 1.0.5),
-1.0.7 (2026-10-18), 1.0.8 (2026-10-19 10:20), 1.0.9 (2026-10-19 15:54), 1.1.01 (2026-10-22 22:39) and 1.1.02
-(2026-10-23, recorded 2026-10-24) and 1.1.03 (2026-10-26 19:04, server and players) went out as update payloads too;
-1.1.05 (update from 1.1.04, 108 files, 18.8 MB) was applied to the CreativeEngineeringClient instance 2026-10-31 12:51 with `--force`
-(verify showed EXTRA on four same-named 1.1.04 jars that the payload replaces: backportedVeggies -03, creativedelight, creativeengineering-1.1.04, repackedStorage; old copies in the session scratchpad). The server is recorded at 1.1.04 (user's word, 2026-10-31) and
-1.1.05 is not applied there yet ([deploy/DEPLOYED.json](../deploy/DEPLOYED.json)).
+BUILT 2026-09-30; offline checks passed (section 6). Every deploy is a bullet in [section 8](#8-history) and an
+entry in [deploy/DEPLOY_LOG.md](../deploy/DEPLOY_LOG.md). Deployed now (generated from
+[deploy/DEPLOYED.json](../deploy/DEPLOYED.json) by `tools/status_index.py`; never hand-edited):
+
+<!-- generated:status_index begin deploy sha1=502b96d0d995 -->
+| Side | Version | Since |
+|---|---|---|
+| server | 1.2.02 | 2026-11-09 17:59 |
+| client | 1.2.02 | 2026-11-09 17:46 |
+
+Last marks: 1.2.02 2026-11-09 17:59 (server); 1.2.02 2026-11-09 17:46 (client); 1.2.01 2026-11-04 22:15 (server); 1.2.01 2026-11-04 22:15 (client); 1.2.00 2026-11-03 20:55 (server)
+<!-- generated:status_index end deploy -->
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=b7e8d36ae7e4 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 3 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `alcohol/vineryport #4` | Planned | none | Upstream jars on publish |
+| `pack/release #6` | Testing | S+ C P | World serverconfig payload in every build |
+<!-- generated:status_index end open_work -->
+
 | Part | Status | Open |
 |---|---|---|
-| Deployment snapshot (`--snapshot`, `deploy/DEPLOYED.json`) | BUILT; server 1.1.03 (2026-10-26 19:04), client 1.1.04 (2026-10-29 17:16); 1.1.02 on both sides before (2026-10-23) | [tools/build_deploy.py](../tools/build_deploy.py), [deploy/DEPLOYED.json](../deploy/DEPLOYED.json) |
+| Deployment snapshot (`--snapshot`, `deploy/DEPLOYED.json`) | BUILT; the deployed versions are the generated block at the top | [tools/build_deploy.py](../tools/build_deploy.py), [deploy/DEPLOYED.json](../deploy/DEPLOYED.json) |
 | `update` / `install` payload modes | BUILT; scratch-tested (DP-01..DP-04 offline) | `select_payload`, `render_readme` |
 | `verify.sh` / `verify.ps1` | BUILT; sh tested, ps1 not run (no PowerShell here). 2026-10-22: `--installed` / `-Installed` checks against the new version (`verify/<target>.installed.*`, both modes); ps1 usage line no longer has a tab for `\t` | `VERIFY_SH`, `VERIFY_PS1` |
 | `apply.sh` / `apply.ps1`: verify (update; stops on DRIFT unless `--force`), removals, copy each folder to its place per target (`CATEGORIES`), `world_serverconfig/` into the server's `level-name` world or the client's `--world` saves, keeps `MEMORY`/`JAVAPATH` (`.bat`: `maxmemory`/`javapath`), verify `--installed`. Install mode moves old jars to `mods_before_<version>/` | BUILT 2026-10-22; sh scratch-tested (synthetic payload: update server + client, rerun refused as DRIFT, install mode, unsafe removal path skipped), ps1 not run | `APPLY_SH`, `APPLY_PS1`, `write_scripts` |
 | kubejs file classes (`KUBEJS_CLASSES`) | BUILT; every kubejs file classified (2026-10-11: 9 new worldgen files, 6 runtime + 3 dev; 2026-10-14: block swap tables, 2 runtime + 1 dev) | `KUBEJS_CLASSES` |
 | Mod sides (`mod_sides.md`): a jar with no row stops the build; a row whose side changed is listed under "Mods whose side changed" and the jar moves between `mods/` and `client_mods/` | BUILT; 2026-10-11: 4 rows added (Breedable Killer Rabbit server, Cool Rain both, MEED both, Pretty Rain client), JEED moved client -> both; 2026-10-14: 4 rows (Campsite Structures, restApi, Unlit Campfire both; rsec server), 417 rows | [mod_sides.md](../mod_sides.md) |
 | Display Delight item models: preflight warns when `gen_display_delight_models.py --check` fails or the DD export is older than the jar ([wthit_lines.md](wthit_lines.md) F3) | BUILT 2026-10-20; passes | `check_display_delight_models` |
-| In-tree mods (`IN_TREE_MODS`): patcherMod, exposureBackport, incubationAdditions, moreMooblooms, backportedVinery and backportedBrewin (2026-10-18; the two ports replaced by the `creativeBrewing` bundle 2026-10-31, which nests them); preflight checks `mods/` equals the build, the shipped jar is archived | BUILT; two jars with one mod id in `mods/` stop the build since 1.0.9 (4) | `IN_TREE_MODS` |
-| Vinery donor jars (`vinery_upstream` category, both sides; [alcohol.md](alcohol.md) B4.8, D14): the two unmodified Vinery jars ship in the payload for now (a published pack downloads them from Modrinth / CurseForge instead, not built). Preflight: while the port is in `mods/` (since 2026-10-31: the `creativebrewing` jar that nests it), each jar must exist with the sha1 `UpstreamJars.java` pins. README step: copy `vinery_upstream/` next to `mods/` | BUILT 2026-10-18, not run (the port isn't in `mods/` yet) | `vinery_upstream_jars`, `collect` |
+| In-tree mods (`IN_TREE_MODS`): Creative Common, exposureBackport, incubationAdditions, moreMooblooms, backportedVinery and backportedBrewin (2026-10-18; the two ports replaced by the `creativeBrewing` bundle 2026-10-31, which nests them); preflight checks `mods/` equals the build, the shipped jar is archived | BUILT; two jars with one mod id in `mods/` stop the build since 1.0.9 (4) | `IN_TREE_MODS` |
+| Vinery donor jars (`vinery_upstream` category, both sides; [alcohol_part_b.md](alcohol_part_b.md) 4.8, D14): the two unmodified Vinery jars ship in the payload for now (a published pack downloads them from Modrinth / CurseForge instead, not built). Preflight: while the port is in `mods/` (since 2026-10-31: the `creativebrewing` jar that nests it), each jar must exist with the sha1 `UpstreamJars.java` pins. README step: copy `vinery_upstream/` next to `mods/` | BUILT 2026-10-18, not run (the port isn't in `mods/` yet) | `vinery_upstream_jars`, `collect` |
+| Raspberry Pie nested jars ([plan_rp_standalone.md](plan_rp_standalone.md) P1, A1): Apple Pie 2.2.0 and Carrot 1.14.0 ship inside `solRaspberryPie-<ver>.jar` (Jar-in-Jar, unmodified, LGPL-2.1, sha1-pinned in its `bundle_external_jars`), the recorded exception to the no-hosting rule ([upstream-jar-distribution-policy](agent_notes/upstream-jar-distribution-policy.md)). A loose `solapplepie` or `SoL-Carrot` jar beside it is a duplicate mod id and stops the stage; `gen_pack_manifest.py` lists them under the bundle ("nested") and leaves a loose copy out | BUILT 2026-11-21, not run | `collect` (duplicate ids), `gen_pack_manifest.py` `nested_mods` |
 | `world_serverconfig/` payload folder: the full serverconfig set every build, with README steps to copy it into existing worlds (server and single-player saves) | BUILT 2026-10-21; scratch server PASSED 2026-10-22 (SQ-OM-17 scratch build, SQ-OM-18 world boot); a real release build and a single-player save in game (DP-08) | `main` (after `select_payload`), `render_readme` |
 | Mod-update checklist: [Mod updates](#mod-updates-version-pinned-fixes) lists the version-pinned fixes; preflight warns when a pinned jar in `mods/` changed (`PINNED_MODS`, `check_pinned_mods`) | BUILT 2026-10-26; the check passes on the current `mods/` and warns on a changed file (offline) | `PINNED_MODS` |
-| Climate samples gzipped and moved out of `exported/` | BUILT (patcherMod 1.0.3, copied to `mods/`); tuner output byte-identical | [BiomeLayoutTuner.java](../development/patcherMod/src/main/java/com/SaintAlfonzo/creativeengineering/worldgen/BiomeLayoutTuner.java), [dump_climate.js](../kubejs/server_scripts/_lib/dump_climate.js) |
+| Climate samples gzipped and moved out of `exported/` | BUILT (Creative Common 1.0.3, copied to `mods/`); tuner output byte-identical | [BiomeLayoutTuner.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativeengineering/worldgen/BiomeLayoutTuner.java), [dump_climate.js](../kubejs/server_scripts/_lib/dump_climate.js) |
 
 **Day to day:**
 
@@ -130,7 +145,7 @@ Runtime inputs in `generation_scripts/`, with their readers:
 | `food/food_types.json`, `food/can_servings.json` | `tags/foodtypetags.js`, `tags/cantags.js` |
 | `food/can_types.json` | `items/cans.js` (generated per-type cans) |
 | `food/mortar_catalog.json` | `cooking/mortar.js` (added 2026-10-22) |
-| `food/placed_food_slices.json` | patcherMod `PlacedFoodSol` (added 2026-10-22) |
+| `food/placed_food_slices.json` | Creative Common `PlacedFoodSol` (added 2026-10-22) |
 | `food/placeable.json` | `tags/placeabletags.js` |
 | `stacks/stack_sizes.json` | `changes/stack_sizes.js` |
 | `worldgen/wild_crops.json` | `worldgen/wild_crops.js` |
@@ -152,7 +167,7 @@ an unmatched file is functional.
 | Class | Ships | Paths |
 |---|---|---|
 | functional | always | everything not listed below, incl. `jei/blacklist.cfg`, the three JEI sort orders (`recipe-category-sort-order.ini`, `ingredient-list-mod-sort-order.ini`, `ingredient-list-type-sort-order.ini`) and Xaero's server side (`xaero/*/common.cfg`, `xaero/*/server_profiles/`, `*_server.json`) |
-| player | `--config full` only | `*-client.*` / `*_client.*` (every mod's client config), `jei/` (options, colours, per-world bookmarks), `xaero/` (minimap and world map), `waila/`, `pneumaticcraft/PneumaticArmorHUDLayout.cfg`, `presencefootsteps/`, `spyglass-improvements/`, `betterf3.toml`, `betterthirdperson-common.toml`, `detailarmorbar.json`, `enchdesc.json`, `MouseTweaks.cfg`, `notenoughanimations.json`, `panorama.json`, `rubidium-options.json`, `sodium-extra-options.json`, `sidebar_buttons.json`, `transition.json`, `trender.json` |
+| player | `--config full` only | `*-client.*` / `*_client.*` (every mod's client config), `jei/` (options, colors, per-world bookmarks), `xaero/` (minimap and world map), `waila/`, `pneumaticcraft/PneumaticArmorHUDLayout.cfg`, `presencefootsteps/`, `spyglass-improvements/`, `betterf3.toml`, `betterthirdperson-common.toml`, `detailarmorbar.json`, `enchdesc.json`, `MouseTweaks.cfg`, `notenoughanimations.json`, `panorama.json`, `rubidium-options.json`, `sodium-extra-options.json`, `sidebar_buttons.json`, `transition.json`, `trender.json` |
 | player, one-off | functional mode too, up to the version in the rule's third field | `trashslot-common.toml` (through 1.0.3) |
 
 - A player file is never a removal. When the pack stops shipping one, the changelog lists it as "no longer
@@ -186,7 +201,7 @@ nobody online. Steps in `deploy/RUNBOOK.md` section 7 (shipped in every payload)
 
 ### Mod updates (version-pinned fixes)
 
-Some patcherMod fixes target one exact third-party jar. Before an updated jar of one of these mods goes into `mods/`,
+Some Creative Common fixes target one exact third-party jar. Before an updated jar of one of these mods goes into `mods/`,
 recheck its fix here, rerun the listed tests, then update `PINNED_MODS` in build_deploy.py (prefix -> pinned file).
 Preflight warns while `mods/` holds anything other than the pinned file for a prefix (`check_pinned_mods`), so an
 update is flagged at staging. "Loud" = the game stops at launch with a mixin error; "silent" = it starts and the fix
@@ -217,6 +232,11 @@ just stops working (at most a log warning) or breaks later in play. The pack's m
 
 ## 4. Limits and decisions
 
+- **Owner rule (2026-09-30): no content test before a deploy.** Stage, copy the deploy folder out, record the
+  snapshot; content is tested in the scratch queue, not as a release gate.
+- **Owner rule (2026-10-04): Distant Horizons settings are player config.** `DistantHorizons.toml` shipped once in
+  1.0.4 and is classed `player` in `CONFIG_CLASSES` since; it is never pushed again.
+
 - **The samples ship rather than being dumped at runtime.** They depend on the seed, but the solver only
   needs the climate distribution, which is the same for any seed at 3000 columns. A runtime dump can't
   serve the first world creation anyway: the tuner runs at datapack load, before any level exists. The
@@ -246,8 +266,8 @@ just stops working (at most a log warning) or breaks later in play. The pack's m
 
 - [tools/build_deploy.py](../tools/build_deploy.py): `KUBEJS_CLASSES`, `snapshot`, `load_base`, `select_payload`, `write_scripts`, `render_readme`
 - [deploy/DEPLOYED.json](../deploy/DEPLOYED.json), [deploy/DEPLOY_LOG.md](../deploy/DEPLOY_LOG.md), `deploy/history/<ver>.json`
-- [WorldgenFiles.java](../development/patcherMod/src/main/java/com/SaintAlfonzo/creativeengineering/worldgen/WorldgenFiles.java): gzip read/write
-- [BiomeLayoutTuner.java](../development/patcherMod/src/main/java/com/SaintAlfonzo/creativeengineering/worldgen/BiomeLayoutTuner.java): `readSamples`, `SAMPLE_DIR`, `LEGACY_SAMPLE_DIR`
+- [WorldgenFiles.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativeengineering/worldgen/WorldgenFiles.java): gzip read/write
+- [BiomeLayoutTuner.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativeengineering/worldgen/BiomeLayoutTuner.java): `readSamples`, `SAMPLE_DIR`, `LEGACY_SAMPLE_DIR`
 - [dump_climate.js](../kubejs/server_scripts/_lib/dump_climate.js)
 - [kubejs/generation_scripts/worldgen/climate/](../kubejs/generation_scripts/worldgen/climate/)
 
@@ -276,18 +296,22 @@ just stops working (at most a log warning) or breaks later in play. The pack's m
 
 ## 8. History
 
-- 2026-09-30: built. Deployment snapshot + update/install modes + verify scripts; kubejs classes; climate samples gzipped into `generation_scripts/worldgen/climate/` (patcherMod 1.0.3 rebuilt and copied to `mods/`). 1.0.2 snapshotted as deployed on both sides ("last night", the 00:14 staging).
+`--snapshot` appends its own bullet here (date, version, targets, the DEPLOY_LOG payload line, stamp count, notes)
+from the DEPLOYED.json mark it writes; `--backfill-history VERSION...` adds missing ones once (1.2.00 to 1.2.02 added
+2026-11-16). Other bullets (staging, tool changes) are still written by hand.
+
+- 2026-09-30: built. Deployment snapshot + update/install modes + verify scripts; kubejs classes; climate samples gzipped into `generation_scripts/worldgen/climate/` (Creative Common 1.0.3 rebuilt and copied to `mods/`). 1.0.2 snapshotted as deployed on both sides ("last night", the 00:14 staging).
 - 2026-10-02: the server never got 1.0.2, so DEPLOYED.json marks the server 1.0.1 and the client 1.0.2. Payload
   files come from the older mark, but removals and verify lists are per target (`fromByTarget`,
   `verify/<target>.version`). `deploy/RUNBOOK.md` ships in every payload. Config classes added
   (`--config functional|full`, default functional).
-- 2026-10-02: `--snapshot 1.0.3 --target both --date 2026-10-02T15:55` recorded the 1.0.3 deploy (it had been copied out without a snapshot). `--version 1.0.4 --dry-run` then said `update from 1.0.3`: 26 files, 5.7 MB, removals = the two old in-tree jars + the T&T waystones patch zip. In-tree mods bumped to patcherMod 1.0.4 / exposureBackport `-02`.
+- 2026-10-02: `--snapshot 1.0.3 --target both --date 2026-10-02T15:55` recorded the 1.0.3 deploy (it had been copied out without a snapshot). `--version 1.0.4 --dry-run` then said `update from 1.0.3`: 26 files, 5.7 MB, removals = the two old in-tree jars + the T&T waystones patch zip. In-tree mods bumped to Creative Common 1.0.4 / exposureBackport `-02`.
 - 2026-10-11: 1.0.5 restaged (`--version 1.0.5`, it was never copied out): update from 1.0.4, 146 files / 13.7 MB (mods 8,
   client_mods 1, kubejs 126, config 10, resourcepacks 1); removals 3 per side. Preflight first stopped on 4 jars with no
   mod_sides row and 9 unclassified worldgen files; rows and `KUBEJS_CLASSES` rules added (runtime: bee_nests,
   biome_fits, meta_structures, season_types, wild_flowers, flower_features; dev: bee_nests_baseline,
   soil_compat_manifest, terrain_adaptation_scan). JEED moved client -> both so its recipe types (and MEED's data) exist
-  on a dedicated server. Afterwards patcherMod `mod_version` -> 1.0.6 for the next build (not built).
+  on a dedicated server. Afterwards Creative Common `mod_version` -> 1.0.6 for the next build (not built).
 - 2026-10-14: **1.0.6 staged** (`--version 1.0.6`): update from 1.0.4 (both sides still run it), 1255 files / 23.2 MB
   (mods 28, client_mods 4, kubejs 1205, config 16, defaultconfigs 1, resourcepacks 1), removals 5 per side. Folds in the
   never-deployed 1.0.5 (its history json stays as an undeployed version; the changelog counts from it). Structure tuning
@@ -305,7 +329,7 @@ just stops working (at most a log warning) or breaks later in play. The pack's m
   `pack/manifest.json` regenerated first. Found while writing [plan_1.0.7.md](plan_1.0.7.md): 1.0.7 shipped two
   Brewin' jars with one mod id unnoticed (4, not fixed). Next: copy out, then `--snapshot 1.0.8`.
 - 2026-10-19: preflight error for two jars with one mod id in `mods/` ([plan_1.0.9.md](plan_1.0.9.md)).
-- 2026-10-19: 1.0.8 restaged 10:06 (replaces the 01:16 staging, whose patcherMod jar could not boot a dedicated server),
+- 2026-10-19: 1.0.8 restaged 10:06 (replaces the 01:16 staging, whose Creative Common jar could not boot a dedicated server),
   copied out and recorded 10:20 (both sides). 1.0.9 staged and deployed 15:54 (update from 1.0.8, 35 files, 5.5 MB;
   both sides), with the warning that `pack/manifest.json` is out of date with `mods/` (TODO `pack/release #1`).
 - 2026-10-20: preflight warning `check_display_delight_models`: runs `tools/gen_display_delight_models.py --check` and
@@ -329,7 +353,7 @@ just stops working (at most a log warning) or breaks later in play. The pack's m
   recorded; DEPLOYED.json and the DEPLOY_LOG "Deployed" line say 2026-10-23). It froze `changelog/1.1.02.md` (the text that
   shipped) and flagged `unreleased.md` as edited since staging; the shipped bullets were removed from it by hand, the
   post-1.1.02 bullets stay (next version is 1.1.03). Next update builds from 1.1.02.
-- 2026-10-26: "Mod updates" checklist for the version-pinned patcherMod fixes (D&D, Supplementaries + Breezy, Create,
+- 2026-10-26: "Mod updates" checklist for the version-pinned Creative Common fixes (D&D, Supplementaries + Breezy, Create,
   Easy Elytra Takeoff) and preflight `check_pinned_mods` (`PINNED_MODS`): warns when the jar in `mods/` for a pinned
   prefix is not the pinned file ([TODO](todo/TODO.md) `pack/server #7`, closes [fixes_compat.md](fixes_compat.md) F3).
 - 2026-10-26: 1.1.03 staged (undistributed; server and players are on 1.1.02). Update from 1.1.02: 267 files / 22.0 MB
@@ -347,11 +371,11 @@ just stops working (at most a log warning) or breaks later in play. The pack's m
   The changelog gained a WorldEdit start-time bullet before the build; `unreleased.md` was restarted.
 - 2026-10-30 00:49: 1.1.04 re-staged as an update from 1.1.03 for the server (DEPLOY_LOG: 410 files, 16.2 MB; notes
   "re-staged from the client instance state actually deployed"; `history/1.1.04.json` rewritten), not copied, no
-  server snapshot. Built with warnings (patcherMod and Vintage sources newer than the jars in `mods/`). Found by the
+  server snapshot. Built with warnings (Creative Common and Vintage sources newer than the jars in `mods/`). Found by the
   2026-10-31 TODO scan: the payload's `creativeengineering-1.1.04.jar` (2026-10-29 22:02, 3,283,729 bytes) and
   `creativedelight-1.0.0.jar` (2026-10-29 18:18) are not the jars in the client instance (both 2026-10-29 17:16), so
   this payload would give the server a different 1.1.04 than the client: check before copying ([TODO](todo/TODO.md)
-  `pack/release #7`). Since then patcherMod 1.1.04 (2026-10-31 00:44), Creative Delight (00:29), Vinery `-06` (00:41),
+  `pack/release #7`). Since then Creative Common 1.1.04 (2026-10-31 00:44), Creative Delight (00:29), Vinery `-06` (00:41),
   Brewin' `-04` (00:30) and three new third-party jars (Botany Pots, Cozy's Improved Cats, Room for Two) went into
   `mods/`; they belong to the next version.
 
@@ -366,12 +390,25 @@ just stops working (at most a log warning) or breaks later in play. The pack's m
   `creativedelight-1.0.0.jar`, `creativeengineering-1.1.08.jar`, `creativeworldgen-1.0.0.jar` (and `creativebrewing-1.0.0.jar`
   of 2026-11-03). None of these has booted in the dev instance yet (last boot 2026-10-31).
 - 2026-11-03: 1.2.00 staged as a full install payload (`--version 1.2.00 --mode install`, config functional): 2870 files,
-  549.2 MB; removals 1102 per side. Every in-tree mod (patcherMod, exposureBackport, creativeLabels, the five Creative
+  549.2 MB; removals 1102 per side. Every in-tree mod (Creative Common, exposureBackport, creativeLabels, the five Creative
   bundles, creativeDevtools) rebuilt from source and installed first (Vinery and Brewin' members clean-built for the
   missing refmap). Preflight warnings left: Display Delight dump older than the CD jar (model check passes), 67 uncommitted
   changes. Applied 2026-11-03 20:40 to CreativeEngineeringClient (`apply.sh client --no-world`: old jars to
   `mods_before_1.2.00/`, 1085 removals, verify --installed OK, 407 jars); snapshot client 1.2.00, server still 1.1.05. The dev
   instance is the build source (already 1.2.00). Not booted on these jars yet.
+- 2026-11-03 20:55: 1.2.00 recorded as deployed with `--snapshot` (server, client). Payload: install, config functional: 2870 files, 549.2 MB.
+- 2026-11-04 22:15: 1.2.01 recorded as deployed with `--snapshot` (server, client). Payload: update from 1.2.00, config functional: 65 files, 15.9 MB.
+- 2026-11-09 17:46: 1.2.02 recorded as deployed with `--snapshot` (client). Payload: update from 1.2.01, config functional: 191 files, 32.9 MB.
+- 2026-11-09 17:59: 1.2.02 recorded as deployed with `--snapshot` (server). Payload: update from 1.2.01, config functional: 191 files, 32.9 MB.
+- 2026-10-22 22:39: 1.1.01 recorded as deployed with `--snapshot` (server, client). Payload: update from 1.0.9, config functional: 245 files, 11.2 MB.
+- 2026-10-26 19:04: 1.1.03 recorded as deployed with `--snapshot` (server, client). Payload: update from 1.1.02, config functional: 267 files, 22.0 MB.
+- 2026-10-31 12:42: 1.1.04 recorded as deployed with `--snapshot` (server). Payload: update from 1.1.03, config functional: 410 files, 16.2 MB.
+- 2026-10-31 12:51: 1.1.05 recorded as deployed with `--snapshot` (client). Payload: update from 1.1.04, config functional: 108 files, 18.8 MB.
+- 2026-10-31 12:52: 1.1.05 recorded as deployed with `--snapshot` (server, client). Payload: update from 1.1.04, config functional: 108 files, 18.8 MB.
+- 2026-10-31 17:58: 1.1.06 recorded as deployed with `--snapshot` (client). Payload: install, config functional: 3798 files, 547.9 MB.
+- 2026-11-22: `resourcepacks/Copycat Framed Block.zip` rewritten without `assets/framedblocks/lang/en_us.json` (the other 60
+  entries byte-identical; backup in `configs_edited/resourcepacks/`), so framed blocks keep their Framed Blocks names
+  (`blocks/framed-and-decor #2`, D4 in plan_easy_fixes_1122.md). The next client payload carries it as 1 resource pack file.
 
 ## Owner notes (scratchpad 2026-11-07)
 

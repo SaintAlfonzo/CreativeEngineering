@@ -7,15 +7,54 @@ fixes in [food.md](food.md); the sample syringe in [engineering.md](engineering.
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=707d20c5ce50 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 32 open TODO rows (Planned 3, In Progress 3, Testing 26), 2 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `dishes/meals #21` | Planned | S C P | Meal-specific ingredients audit |
+| `dishes/meals #24` | Planned | S C P | Extra veggie omelette recipe |
+| `dishes/meals #37` | Planned | S C P | Pancake coverings review |
+| `dishes/jams #3` | In Progress | S C P | Recipes use jam, never bottled jam or jelly |
+| `merges/dishes #5` | In Progress | S C P | Merge cheesy pastas |
+| `merges/dishes #8` | In Progress | S C P | Pizza and quiche |
+| `baking/baked-goods #22` | Testing | SQ-FF-22 OV-39 | Chorus cookie from the uncanny cookie |
+| `baking/baked-goods #23` | Testing | SQ-FF-22 SQ-FF-26 SQ-FF-27 | Oatmeal cookies from oat dough |
+| `baking/baked-goods #24` | Testing | C | No shapeless pie-to-crust recipes |
+| `baking/baked-goods #25` | Testing | S~ C P | Sponge cake becomes sponge pie |
+| `baking/baked-goods #26` | Testing | S+ P | Honey cake honey and comb split |
+| `baking/baked-goods #27` | Testing | S+ C P | Dough block for every dough |
+| `cooking/kitchen #10` | Testing | S+ P | Bamboo bowl, mortar and pestle grinding |
+| `dishes/ingredients #1` | Testing | S+ C P | Cornmeal |
+| `dishes/ingredients #14` | Testing | S+ C P | Cornmeal fixes (priority) |
+| `dishes/ingredients #25` | Testing | S+ P | Cabbage cutting gives 4 leaves |
+| `dishes/jams #2` | Testing | S C P | Jam crafting: 4 fruit, sugar, lemon slice for 2 jam |
+| `dishes/jams #4` | Testing | S+ C P | Grape and cherry jam |
+| `dishes/jams #8` | Testing | S+ C P | Pack jam line: new jars, jam and jello blocks, jellos, cauldrons |
+| `dishes/meals #9` | Testing | S+ C P T | Gold food cheap in machines |
+| `dishes/meals #22` | Testing | S+ C P | Overnight oats |
+| `dishes/meals #23` | Testing | S C P | Fried egg and omelette batches |
+| `dishes/meals #27` | Testing | S+ C P | Pineapple pizza |
+| `dishes/meals #32` | Testing | S+ C P | Remove mhadjeb |
+| `dishes/meals #36` | Testing | S+ C P | Cacciatore takes chicken cuts |
+| `food/drinks #9` | Testing | S+ C P | Bayberry soup becomes juice |
+| `food/drinks #10` | Testing | S~ P | Azalea tea and tea audit |
+| `merges/dishes #6` | Testing | S+ C P | Merge Caesar salads |
+| `recipes/cooking #1` | Testing | S+ P | Smoker recipe |
+| `recipes/cooking #2` | Testing | S+ P | Vanilla cake removed |
+| `recipes/cooking #3` | Testing | S+ P | Comment and id fixes |
+| `recipes/cooking #4` | Testing | S+ P | 12 shulker bowls from a shell |
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
 | One flour and one dough (Create's), from crushing, pressure chamber, explosions; dough from water or eggs; bread blocks | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3) |
 | Cornmeal (new item): from corn and kernels on every crusher and PNC; required in tortillas and cornbread batter; a flour in pancakes, pies and cakes. Pie crust from 3 flour + milk by hand and compacting (×2 when built; the 2026-10-22 baking overhaul makes 3, [oven.md](oven.md)) | DEPLOYED (built 2026-10-19, shipped in 1.0.8; 2.1); recipe level scratch server PASSED 2026-10-22 (SQ-OF-04), RC-15 to RC-17 in game |
-| Fluids: tomato sauce and melon juice by squeezer and bottler; sugar → `#forge:sugar` in every recipe | DEPLOYED |
+| Fluids: tomato sauce and melon juice by squeezer and bottler; sugar -> `#forge:sugar` in every recipe | DEPLOYED |
 | Prepared food: about 25 meals get shapeless, sequenced assembly or mixing routes; FD's shaped ones removed | DEPLOYED |
 | Golden carrot / apple by heated mixing and arc furnace; enchanted golden apple by assembly | DEPLOYED |
 | Ruby chocolate with dragon's breath | DEPLOYED |
-| Cultivated meat: sample syringe → culture → ×3 by mixing → raw meat on the cutting board | DEPLOYED |
+| Cultivated meat: sample syringe -> culture -> ×3 by mixing -> raw meat on the cutting board | DEPLOYED |
 | Removals: vanilla smoker and cake, Quark crop crates, duplicate pie, egg, bread recipes | DEPLOYED; smoker made by Quark's deepslate / blackstone smoker recipes (F1), cake by the baking overhaul's recipes and slice reassembly (F2); both closed 2026-10-22 |
 | Meals (TODO `dishes/meals` #1 to #3): heatless grid routes from cooked ingredients (rule in 2.3), all `_manual_only`; per-meal fixes (cooked eggs, tortilla wrap, dearer scrambled eggs, fruit tags, shaped burgers, one quiche); assemblies for 8 burgers, mutton wrap, fruit salad, shepherd's pie, horror lasagna, stuffed potato, crispy skewer, crawling sandwich, steak and potatoes | built, scratch server PASSED 2026-10-22 (SQ-OF-07, SQ-OF-08: ids, inputs, removed ids, one grid recipe per burger), DEPLOYED 1.1.01 (2.3); in game RC-55 to RC-64 |
 | Meals (TODO `dishes/meals` #4, #7, #8): grid routes for 8 more pot meals plus dog food; squid ink pasta by two-fluid heated mixing; fish frying in the pot with cooking oil for any whole fish (Fish Tempura, Fries, Fish and Chips), PneumaticCraft's Thermopneumatic frying removed | built, scratch server PASSED 2026-10-22 (SQ-OF-09 to SQ-OF-11), DEPLOYED 1.1.01 (2.3); in game RC-66 to RC-69 |
@@ -24,7 +63,7 @@ fixes in [food.md](food.md); the sample syringe in [engineering.md](engineering.
 | Cooking fluids (TODO `dishes/ingredients #2`): egg solution (1 egg + 250 mB milk -> 500 mB) with Create routes for dough, cornbread batter, pancakes, batter, scrambled eggs, vegetable omelet, potato salad, two custards, vanilla pudding and quiche; frosting fluid (mixer, compactor, cake spout) | built, scratch server PASSED 2026-10-22 (SQ-FL-01, SQ-FL-02), DEPLOYED 1.1.01 (2.2); in game RC-77, RC-78. Needs a restart (new fluids) |
 | Golden food real gold only, smaller machine discount (TODO `dishes/meals #9`) | BUILT 2026-10-21, scratch probe PASSED 2026-10-22, DEPLOYED 1.1.01 (2.4); RC-70 |
 | Feast Plating JEI tab (TODO `dishes/meals #5` part a): what a placed feast gives per right-click, the container it takes and its leftovers | BUILT 2026-10-21, DEPLOYED 1.1.01 (2.3); RC-65 |
-| Food grinding by hand: every grinding recipe of the pack's own goes through NCH `foodGrinding` (crushing wheels + Millstone + a mortar and pestle craft with the pack's own mortar); other mods' food milling gets mortar crafts from a generated catalogue; hay bale on the Millstone | BUILT 2026-10-21, `mortar_probe.js` 33 checks pass, DEPLOYED 1.1.01 (2.1; the mortar and the catalogue are written up in [kitchen.md](kitchen.md) 2.6) |
+| Food grinding by hand: every grinding recipe of the pack's own goes through NCH `foodGrinding` (crushing wheels + Millstone + a mortar and pestle craft with the pack's own mortar); other mods' food milling gets mortar crafts from a generated catalog; hay bale on the Millstone | BUILT 2026-10-21, `mortar_probe.js` 33 checks pass, DEPLOYED 1.1.01 (2.1; the mortar and the catalog are written up in [kitchen.md](kitchen.md) 2.6) |
 
 - **Pending:** everything built up to 2026-10-22 (cornmeal millstone mirrors, `foodGrinding` mortar crafts, F8
   cornmeal fixes, the meals, fluids, bone broth and ice rows above) DEPLOYED with 1.1.01 (2026-10-22); later rows
@@ -49,10 +88,10 @@ loops of its own: gilding food with gold in machines, and growing meat from mob 
 
 - **One flour, one dough:** tmted's flour and FD's dough are replaced by Create's in every recipe's inputs and outputs
   (`i.in_flour`, `#forge:flour/wheat`, `#forge:dough/wheat`).
-- **Flour:** IE crusher wheat → 2, hay bale → 18; crushing wheels and (since 2026-10-21) the Millstone hay bale → 13 +
-  25 % 2; mortar and pestle hay bale → 13, wheat → 1 (Create's own wheat milling, through the mortar catalogue); PNC
-  pressure chamber wheat → 3 at 1.5 bar; explosion crafting 1 per wheat (loss rate 50).
-- **Dough:** flour + water bucket; Bottler 250 mB water per flour, 1000 mB per flour pile → dough block; 3 flour + egg → 6.
+- **Flour:** IE crusher wheat -> 2, hay bale -> 18; crushing wheels and (since 2026-10-21) the Millstone hay bale -> 13 +
+  25 % 2; mortar and pestle hay bale -> 13, wheat -> 1 (Create's own wheat milling, through the mortar catalog); PNC
+  pressure chamber wheat -> 3 at 1.5 bar; explosion crafting 1 per wheat (loss rate 50).
+- **Dough:** flour + water bucket; Bottler 250 mB water per flour, 1000 mB per flour pile -> dough block; 3 flour + egg -> 6.
   FD's, tmted's and Create Central Kitchen's dough recipes and tmted's slime ball from dough are removed.
 - **Cornmeal** (`creativeengineering:cornmeal`, KubeJS item `development/creativeDelight/src/main/resources/kubejs_startup/creativeengineering/cornmeal.js`, recolored-flour texture;
   tags `#forge:flour/corn` and `#creativedelight:flour_or_cornmeal` = wheat flour or cornmeal). From cooking.md:
@@ -84,16 +123,16 @@ loops of its own: gilding food with gold in machines, and growing meat from mob 
 - **Pie crust:** 3 flour or cornmeal in a bowl shape with milk (bucket or bottle) in the middle -> 2; unheated
   compacting 3 flour or cornmeal + 250 mB milk -> 2. FD's 3 wheat + milk -> 1 stays. (An egg in place of the milk was
   asked first; it was dropped because the shapeless 3 flour + egg -> 6 dough craft matches the same grid.)
-- **Bread:** FD's furnace and smoker bread removed; dough block → smoke to bread block → saw or knife to 16 bread;
+- **Bread:** FD's furnace and smoker bread removed; dough block -> smoke to bread block -> saw or knife to 16 bread;
   stonecutter for slab, crustless block, nub (Architect's Palette's own recipes replaced).
-- **Sourdough (PNC):** 8 dough + yeast culture bucket; mixer 500 mB yeast culture + 8 dough heated → 8; Bottler 50 mB per
+- **Sourdough (PNC):** 8 dough + yeast culture bucket; mixer 500 mB yeast culture + 8 dough heated -> 8; Bottler 50 mB per
   dough; smoke to sourdough bread, knife to 3 bread.
-- **Pasta:** IE press with the wire mold, dough → 2 pasta.
+- **Pasta:** IE press with the wire mold, dough -> 2 pasta.
 
 ### 2.2 Fluids and sugar
 
 - **Tomato sauce:** IE squeezer 250 mB per tomato, Bottler into a bowl; 4 tomatoes + bowl shapeless. tmted's removed.
-- **Melon juice:** squeezer 125 mB per slice, 1250 per melon; Bottler 250 mB per bottle; unheated mixing sugar + 3 slices →
+- **Melon juice:** squeezer 125 mB per slice, 1250 per melon; Bottler 250 mB per bottle; unheated mixing sugar + 3 slices ->
   250 mB. tmted's and Create Central Kitchen's removed.
 - **Chorus juice** (TODO `food/drinks #4`): the pack's first own fluid, `creativeengineering:chorus_juice`
   (`development/creativeDelight/src/main/resources/kubejs_startup/creativeengineering/fluids.js`; no block, no bucket, like Central Kitchen's drink fluids; `f.chorus_juice`,
@@ -117,8 +156,17 @@ loops of its own: gilding food with gold in machines, and growing meat from mob 
 - **Frosting fluid** (TODO `dishes/ingredients #2`): `creativeengineering:frosting` (tank-only, `#forge:fluid/frosting`),
   the Create route to oven.md 2.6's frosting item (baking.js): heated mixer sugar + 250 mB milk -> 500 mB (the grid's
   sugar + 2 milk -> 2); compacting 250 mB -> 1 frosting (fluid-only, like Create's chocolate bar); spout 750 mB on a
-  baked cake base -> plain cake (`cake_frosting_spout`, beside the chocolate cake spout). Flavoured cakes stay on the
+  baked cake base -> plain cake (`cake_frosting_spout`, beside the chocolate cake spout). Flavored cakes stay on the
   item. Beetroot soup as an efficient beetroot was deferred to `ingredients #13` (the user, 2026-10-22).
+- **Bone broth fluid** (2026-11-20, TODO `dishes/ingredients #36`, owner R10): `creativedelight:bone_broth` (CD
+  `fluids.js`, no bucket, no block; `f.bone_broth`, `#forge:fluid/bone_broth` in CD `fluid_tags.js`). Spout bowl + 250
+  mB -> Bone Broth, Item Drain the reverse (`createfilling/bone_broth`, `createemptying/bone_broth`, CD
+  `farmersdelight/recipes.js`). Every `soupCraft` soup (`cd_food.js`; 15 soups and stews: FD's beef, cod, noodle,
+  chicken, vegetable and pumpkin, Large Meals' four, Rustic's two, Alex's two, fig chicken stew) also gets an unheated
+  Create basin recipe: 250 mB bone broth + bowl + the grid's ingredients (`createmixing/<soup>_bone_broth_mixing`). No
+  spout route for soups (several ingredients). The Moonlight soft fluid stays for jars; the Forge fluid uses that soft
+  fluid's sprites (Moonlight `soft_fluids/soup_liquid`, `potion_flow`) and its tint `#c8b48a` (KubeJS thin texture in
+  the same tint without Moonlight). Tests SQ-CDFL-05, CQ-CDFL-02, RC-192.
 - **Berry matcha latte** (TODO `food/drinks #5`): with Farmer's Respite loaded Delightful drops its grid lattes, so the
   berry latte had only `food/berry_matcha_latte_from_matcha_latte_neapolitan` (bottle + latte + berries + ice), which
   ate an extra bottle. Removed. New: kettle tier `farmersrespitebrewing/berry_matcha_latte` (latte +
@@ -137,9 +185,9 @@ loops of its own: gilding food with gold in machines, and growing meat from mob 
 
 | Food | Pack routes |
 |---|---|
-| Bone broth | pot: bone or bone meal + glow berries / mushrooms / hanging roots / glow lichen → 2; shapeless 1 |
+| Bone broth | pot: bone or bone meal + glow berries / mushrooms / hanging roots / glow lichen -> 2; shapeless 1 |
 | Beef stew, baked cod stew, noodle soup, chicken soup, cooked rice | shapeless with bone broth; since 2026-10-21 baked cod stew takes a fried egg, baked potato and tomato sauce, chicken soup two cooked veggies (`#creativedelight:soup_veggie_cooked`) in place of the raw veggie and carrot |
-| Orange and lemon jam | Fruits Delight's pot (2 fruit + sugar + lemon slice, mason jar) and heated mixing (+ 100 mB water → 125 mB) recipes; since 2026-11-02 each whole-fruit slot also takes that fruit's slice, one for one (orange or orange slice; lemon or lemon slice). The separate from-slices recipes (orange 4 slices 2026-10-23, lemon 5 slices) are removed (TODO `baking/sweets #6`, `dishes/jams #6`) |
+| Orange and lemon jam | Fruits Delight's pot (2 fruit + sugar + lemon slice, mason jar) and heated mixing (+ 100 mB water -> 125 mB) recipes; since 2026-11-02 each whole-fruit slot also takes that fruit's slice, one for one (orange or orange slice; lemon or lemon slice). The separate from-slices recipes (orange 4 slices 2026-10-23, lemon 5 slices) are removed (TODO `baking/sweets #6`, `dishes/jams #6`) |
 | Fruit beignet | removed item since 2026-10-23 (TODO `dishes/meals #19`): every recipe with it as output removed |
 | Fried rice, mushroom rice, sinigang | shapeless with cooked rice; fried rice takes 2 fried eggs, mushroom rice a baked potato and a second brown mushroom, sinigang a second cooked fish, so each costs one more than the pot (2026-10-21) |
 | Vegetable soup, vegetable noodles, ratatouille, corn soup | heatless shapeless from cooked ingredients (2026-10-21) |
@@ -149,6 +197,7 @@ loops of its own: gilding food with gold in machines, and growing meat from mob 
 | Ice cubes | Engineer's Hammer on ice on a cutting board, or hammer + ice in the grid -> 4; IE crusher 3; Create's own crushing 3 + 25 % 3; 9 -> 1 ice (Neapolitan). Neapolitan's pickaxe cutting recipe (named a missing item) removed. Every ice food (Neapolitan ice creams, melon / chocolate / kiwi / hamimelon popsicles, hamimelon shaved ice, bellini in pot and mixer) takes `#forge:ice_cubes`, which holds ice and cubes, so the CfB fridge's ice unit counts (2026-10-22) |
 | Squid ink pasta ×2 | heated mixing: 250 mB ink + 250 mB tomato sauce, 2 pasta, any raw fish, 2 bowls |
 | Dog food | shapeless: rotten flesh, bone meal, 2 cooked meat, cooked rice (brings the bowl) |
+| Cat food (`creativedelight:cat_food`, dishes/meals #56) | pot: raw fish, cooked fish, raw meat, rice, bowl, 100 ticks; shapeless: raw fish, cooked fish, 2 cooked meat, cooked rice. Dog food sprite and food values; fed to a tamed cat: full health, Speed, Strength, Resistance 5 min, bowl back |
 | Mutton wrap | shapeless or assembly on a tortilla (FD's bread recipe and CCK's bread assembly removed) |
 | Scrambled eggs (Incubation) | 3 eggs + milk + bowl (was 2 eggs) |
 | Vegetable omelet (Brewin') | pot takes 2 fried eggs (`R.replaceInput`); shapeless 2 omelettes + cheese wedge + onion + carrot + bowl |
@@ -169,7 +218,7 @@ loops of its own: gilding food with gold in machines, and growing meat from mob 
 | Kelp roll, rice roll medley, roasted mutton chops | assembly |
 | Fish stew, cabbage rolls, horror lasagna, pasta with mutton (and heated mixing ×4) | shapeless from cooked ingredients |
 | Fish Tempura (PneumaticCraft salmon tempura, renamed) | raw: any whole fish (`#creativedelight:food_type/raw/fish`) + batter (was salmon + sourdough); pot: cooking oil + raw tempura. PneumaticCraft's Thermopneumatic recipe and the pack's plant-oil mixing removed |
-| Fries (PneumaticCraft chips, renamed) | pot: cooking oil + 2 `#forge:sliced_potato` (Rustic Delight slices, More Delight diced potatoes) → 2. Thermopneumatic chips removed |
+| Fries (PneumaticCraft chips, renamed) | pot: cooking oil + 2 `#forge:sliced_potato` (Rustic Delight slices, More Delight diced potatoes) -> 2. Thermopneumatic chips removed |
 | Fish and Chips (PneumaticCraft cod 'n' chips, renamed) | pot: cooking oil + any whole fish + 2 sliced potatoes, plated on paper; shapeless fries + cooked fish + paper (`_manual_only`). Tooltip: the chips are fries |
 | Blueberry and cranberry muffins | pot recipes on `#forge:dough` ([oven.md](oven.md)) |
 | Stuffed shulker, ender paella, pearl pasta (Ender's Delight) | shapeless |
@@ -188,7 +237,7 @@ A sequenced assembly's first step is checked before plain spout and deployer rec
 with a step that is also an ordinary recipe on its base (the horror lasagna does not start by spouting tomato sauce into
 a bowl, which would take over the bowl-filling recipe).
 
-**Feast Plating JEI tab** (patcherMod `compat/jei/FeastPlatingJEI`, `FeastPlatingCategory`). Plating a placed feast
+**Feast Plating JEI tab** (Creative Common `compat/jei/FeastPlatingJEI`, `FeastPlatingCategory`). Plating a placed feast
 is a block interaction, not a recipe, so JEI showed nothing. The tab has one page per feast: feast item, what to hold
 (the container, one per serving and consumed; a knife, kept; or nothing), the servings with counts, and the leftovers.
 - Every Farmer's Delight `FeastBlock` in any mod (FD, Corn Delight nachos, Fruits Delight pineapple rice, KubeJS
@@ -202,15 +251,15 @@ is a block interaction, not a recipe, so JEI showed nothing. The tab has one pag
   left).
 - Not on the tab: pies and Rustic Delight pancakes (eaten or cut in place; FD's cutting-board recipes show pie slices).
 
-Fish on the cutting board give more: salmon and cod → 6 slices + bone meal, catfish → 6 slices.
+Fish on the cutting board give more: salmon and cod -> 6 slices + bone meal, catfish -> 6 slices.
 
 ### 2.4 Golden food (`golden.js`)
 
 | Output | Grid | Heated mixing | Arc furnace |
 |---|---|---|---|
-| Golden carrot | carrot in 8 gold nuggets | carrot + 6 nuggets | carrot + 5 nuggets |
-| Golden apple | vanilla's 8 ingots | apple + 6 gold ingots | apple + 5 ingots |
-| Enchanted golden (gilded) apple | | assembly on a golden apple, 8 loops of 1 gold ingot, 125 mB liquid XP and pressing (owner 2026-11-03; was 4 loops of a gold block and 250 mB) | |
+| Golden carrot | carrot in 8 gold nuggets | carrot + 6 nuggets | carrot + 4 nuggets (5 before 2026-11-16) |
+| Golden apple | vanilla's 8 ingots | apple + 6 gold ingots | apple + 4 ingots (5 before 2026-11-16) |
+| Enchanted golden (gilded) apple | | assembly on a golden apple, 8 loops of 1 gold ingot, 125 mB liquid XP and pressing (owner, 2026-11-03; was 4 loops of a gold block and 250 mB) | |
 
 Since 2026-10-21 (TODO `dishes/meals #9`) the machine discount went from 3 and 5 (of 8) to 2 and 3; revisit with food
 tuning (`food/types-and-tuning #1`, #3). Rose gold counts as gold in every golden food recipe (decided 2026-10-22: the
@@ -219,18 +268,32 @@ reverted.
 
 ### 2.5 Ruby chocolate and cultivated meat
 
-- **Ruby chocolate** (Create Confectionery): heated mixing 250 mB milk + 250 mB dragon's breath + cocoa beans + sugar →
+- **Ruby chocolate** (Create Confectionery): heated mixing 250 mB milk + 250 mB dragon's breath + cocoa beans + sugar ->
   250 mB (the mod's own recipe removed).
 - **Cultivated meat:** sample syringe (iron rod, 4 glass panes, iron plate); a filled syringe + `#creativedelight:culture_base`
-  + slime ball → a culture (beef, pork, poultry, mutton, rabbit, cod, salmon); heated mixing culture + 250 mB diluted
-  bone meal + 250 mB plant oil → 3; knife on the cutting board → 4 raw beef / pork / mutton, 3 chicken / rabbit, 8 cod or
+  + slime ball -> a culture (beef, pork, poultry, mutton, rabbit, cod, salmon); heated mixing culture + 250 mB diluted
+  bone meal + 250 mB plant oil -> 3; knife on the cutting board -> 4 raw beef / pork / mutton, 3 chicken / rabbit, 8 cod or
   salmon slices. Culture blocks 9 ↔ 1. Since 2026-10-27 the cooking pot grows them too: culture + bone meal + Rustic
-  Delight cooking oil → 3 (0.35 xp, 200 ticks; `creativedelight:farmersdelightcooking/<animal>_culture_cooking`, only
+  Delight cooking oil -> 3 (0.35 xp, 200 ticks; `creativedelight:farmersdelightcooking/<animal>_culture_cooking`, only
   with Rustic Delight on).
 - **Creative Cultivation reservation (2026-10-27):** all cultivated-meat code (sample syringe, cultures, culture blocks,
   recipes, tags, lang, textures) is marked for a future own mod, Creative Cultivation, the way brewing and alcohol are
   marked for Creative Brewing ([creative_delight.md](creative_delight.md) 29.5). Items and blocks:
   CD `kubejs_startup/creativeengineering/cultures.js`; tags: `creativedelight/cultivated_meat_tags.js`.
+
+### 2.6 Small fixes 2026-11-16
+
+[plan_small_fixes_1116.md](plan_small_fixes_1116.md) P2; Creative Delight jar, built and installed, not run.
+
+- **Arc Furnace gilding 4** (`food/types-and-tuning #27`): every `goldenGild` food (2.4 and Golden Food's 23) takes the food
+  + 4 gold in the Arc Furnace (was 5); CD `cd_food.js` `gold: { mixer: 6, arc: 4 }`. RC-186.
+- **Jars and bottles 4 per craft** (`items/jars #12`): Vintage Delight's mason jar recipe gives 4 (was 3; the vintage
+  member's `mason_jar.json`); the glass bottle gives 4 (was 3): `minecraft:glass_bottle` removed, replaced by
+  `creativedelight:shaped/glass_bottle` (CD `minecraft/recipes.js`). RC-187.
+- **Banana bunch** (`dishes/ingredients #18`): knife on the Cutting Board, 1 Neapolitan banana bunch -> 6 bananas
+  (`creativedelight:fdcutting/banana_bunch`, CD `neapolitan/recipes.js`). Neapolitan's own right-click opening of the bunch
+  is unchanged. RC-188.
+- Egg recipes of the same batch: [food.md](food.md) 3.7. Vinegar: [vintage_delight.md](vintage_delight.md).
 
 ## 3. What the pack changes
 
@@ -367,7 +430,7 @@ until a row is built.
 - [TODO](todo/TODO.md) `baking/baked-goods #24`: remove the shapeless pie-to-crust recipes. No such recipe was found in the
   dumps or jars; check in game first.
 - [TODO](todo/TODO.md) `baking/baked-goods #25`: sponge cake renamed sponge pie (Oceanic Delight; its recipe already uses a pie crust).
-- [TODO](todo/TODO.md) `baking/baked-goods #26`: honey cake flavour split between honey and honeycomb, 50 / 50.
+- [TODO](todo/TODO.md) `baking/baked-goods #26`: honey cake flavor split between honey and honeycomb, 50 / 50.
 - [TODO](todo/TODO.md) `baking/baked-goods #27`: a recoloured dough block and a dough texture for each dough (with `#17`).
 
 **Other**
@@ -383,7 +446,7 @@ until a row is built.
   (`/fdtest fluids|recipes|ice|milkjar|soupjar|sol|coffee|all`), scratch-only.
 - NCH `foodGrinding` / `mortar` / `frBrewing` in [neoCraftHelper.js](../kubejs/startup_scripts/func/neoCraftHelper.js).
 - Tags: `tags/cookingtags.js` (food tags these recipes read; [food.md](food.md)).
-- patcherMod `compat/jei/FeastPlatingJEI.java`, `FeastPlatingCategory.java` (Feast Plating tab; lang keys
+- Creative Common `compat/jei/FeastPlatingJEI.java`, `FeastPlatingCategory.java` (Feast Plating tab; lang keys
   `creativeengineering.jei.feast_plating*`).
 
 ## 6. Offline checks
@@ -394,26 +457,26 @@ None.
 
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-RCO-01, -02.
 
-- [ ] **RC-01 Smoker (F1):** (recipe level: SQ-RCO-01) JEI `minecraft:smoker` → Quark's deepslate and blackstone smoker (furnace in a plus of 4
+- [ ] **RC-01 Smoker (F1):** (recipe level: SQ-RCO-01) JEI `minecraft:smoker` -> Quark's deepslate and blackstone smoker (furnace in a plus of 4
   logs) and Nether's Delight's nether brick smoker; no vanilla cobblestone recipe.
-- [ ] **RC-02 Cake (F2):** (recipe level: SQ-RCO-02) JEI `minecraft:cake` → oven (cake base + 3 frosting, or + 2 frosting + red berry), the same
-  two by hand from a baked cake base, and 7 cake slices → cake; no vanilla, FD milk-bottle, Neapolitan or Create grid cake.
-- [ ] **RC-03 One flour:** JEI wheat flour → only Create's; tmted's flour absent from recipes.
-- [ ] **RC-04 Flour machines:** IE crusher on a hay bale → 18 flour; crushing wheels → 13-15.
-- [ ] **RC-05 Dough:** 3 flour + an egg → 6 dough; Bottler with water on a flour pile → dough block.
-- [ ] **RC-06 Bread block:** smoke a dough block → bread block; saw → 16 bread.
-- [ ] **RC-07 Sourdough:** heated mixer, 8 dough + 500 mB yeast culture → 8 sourdough.
-- [ ] **RC-08 Tomato sauce:** squeezer on a tomato → 250 mB; Bottler into a bowl → tomato sauce.
+- [ ] **RC-02 Cake (F2):** (recipe level: SQ-RCO-02) JEI `minecraft:cake` -> oven (cake base + 3 frosting, or + 2 frosting + red berry), the same
+  two by hand from a baked cake base, and 7 cake slices -> cake; no vanilla, FD milk-bottle, Neapolitan or Create grid cake.
+- [ ] **RC-03 One flour:** JEI wheat flour -> only Create's; tmted's flour absent from recipes.
+- [ ] **RC-04 Flour machines:** IE crusher on a hay bale -> 18 flour; crushing wheels -> 13-15.
+- [ ] **RC-05 Dough:** 3 flour + an egg -> 6 dough; Bottler with water on a flour pile -> dough block.
+- [ ] **RC-06 Bread block:** smoke a dough block -> bread block; saw -> 16 bread.
+- [ ] **RC-07 Sourdough:** heated mixer, 8 dough + 500 mB yeast culture -> 8 sourdough.
+- [ ] **RC-08 Tomato sauce:** squeezer on a tomato -> 250 mB; Bottler into a bowl -> tomato sauce.
 - [ ] **RC-09 Sugar tag:** a recipe asking for sugar accepts another `#forge:sugar` item.
-- [ ] **RC-10 Assembly meal:** bacon and eggs by sequenced assembly on a bowl → 1 after 2 loops.
-- [ ] **RC-11 Golden carrot:** arc furnace, carrot + 3 gold nuggets → golden carrot.
-- [ ] **RC-12 Enchanted golden apple:** assembly on a golden apple, 4 loops → enchanted golden apple.
-- [ ] **RC-13 Ruby chocolate:** heated mixer with milk, dragon's breath, cocoa beans, sugar → 250 mB ruby chocolate.
-- [ ] **RC-15 Cornmeal item** (tag: scratch server PASSED 2026-10-22, SQ-OF-04; name and texture: in game): shows as "Cornmeal" with the yellow flour texture; in `#forge:flour/corn`.
-- [ ] **RC-16 Cornmeal machines** (knife, IE crusher, PNC recipes, Corn Delight ids gone: scratch server PASSED 2026-10-22, SQ-OF-04; crushing wheels, millstone, JEI: in game): crushing wheels on corn give 1-2 cornmeal and sometimes a kernel; the millstone
+- [ ] **RC-10 Assembly meal:** bacon and eggs by sequenced assembly on a bowl -> 1 after 2 loops.
+- [ ] **RC-11 Golden carrot:** arc furnace, carrot + 3 gold nuggets -> golden carrot.
+- [ ] **RC-12 Enchanted golden apple:** assembly on a golden apple, 4 loops -> enchanted golden apple.
+- [ ] **RC-13 Ruby chocolate:** heated mixer with milk, dragon's breath, cocoa beans, sugar -> 250 mB ruby chocolate.
+- [ ] **RC-15 Cornmeal item:** (tag: scratch server PASSED 2026-10-22, SQ-OF-04; name and texture: in game) shows as "Cornmeal" with the yellow flour texture; in `#forge:flour/corn`.
+- [ ] **RC-16 Cornmeal machines:** (knife, IE crusher, PNC recipes, Corn Delight ids gone: scratch server PASSED 2026-10-22, SQ-OF-04; crushing wheels, millstone, JEI: in game) crushing wheels on corn give 1-2 cornmeal and sometimes a kernel; the millstone
   gives the same (from the 2026-10-20 change; on 1.0.9 it may take no corn); a knife on corn gives 2 kernels and no straw; IE crusher on corn -> 2 cornmeal (+ kernel half the time), on a crate
   -> 18; PNC pressure chamber 4 kernels -> 3. JEI shows no Corn Delight corn -> kernels IE crusher recipe.
-- [ ] **RC-17 Corn recipes** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-04, no raw tortilla or batter recipe takes corn; crafting and washing: in game): raw tortilla and cornbread batter need cornmeal (corn no longer works); splashing corn
+- [ ] **RC-17 Corn recipes:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-04, no raw tortilla or batter recipe takes corn; crafting and washing: in game) raw tortilla and cornbread batter need cornmeal (corn no longer works); splashing corn
   gives nothing, washing cornmeal gives a raw tortilla; pancakes accept cornmeal.
 - [ ] **RC-18 Pie crust:** milk bucket (and a milk bottle) in a bowl of 3 flour -> 2 crusts, bucket returned; works with
   cornmeal; compacting 3 flour + 250 mB milk -> 2; 3 flour + egg still makes 6 dough.
@@ -424,81 +487,86 @@ None.
 - [ ] **RC-54 Cornmeal mortar and washing:** 2 corn or 2 wild corn + mortar -> 3 cornmeal (1 corn: no recipe), mortar
   back with 1 damage; a corn crate or kernel bag + mortar: no recipe; cornmeal through a fan in water -> raw tortillas
   1:1; wild corn on crushing wheels and the Millstone -> 1-2 cornmeal, sometimes a kernel.
-- [ ] **RC-55 Heatless meals** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game): JEI shows the shapeless routes for vegetable soup, vegetable noodles, ratatouille and
+- [ ] **RC-55 Heatless meals:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game) JEI shows the shapeless routes for vegetable soup, vegetable noodles, ratatouille and
   corn soup; each crafts by hand; the same items in a basin under an unheated mixer do nothing.
-- [ ] **RC-56 Cooked inputs** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game): fried rice, baked cod stew, chicken soup and mushroom rice need the cooked ingredients
+- [ ] **RC-56 Cooked inputs:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game) fried rice, baked cod stew, chicken soup and mushroom rice need the cooked ingredients
   (fried egg, baked potato, tomato sauce, cooked veggie); the raw ones no longer craft them.
-- [ ] **RC-57 Mutton wrap** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game): needs a tortilla in the grid and on the deployer belt; bread no longer works.
-- [ ] **RC-58 Omelet and eggs** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game): vegetable omelet pot needs fried eggs; omelette + cheese + onion + carrot + bowl crafts
+- [ ] **RC-57 Mutton wrap:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game) needs a tortilla in the grid and on the deployer belt; bread no longer works.
+- [ ] **RC-58 Omelet and eggs:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game) vegetable omelet pot needs fried eggs; omelette + cheese + onion + carrot + bowl crafts
   one from 2 omelettes; scrambled eggs take 3 eggs.
-- [ ] **RC-59 Fruit bowls** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game): exotic fruits accept a lemon in place of melon; fruit salad accepts a pineapple slice;
+- [ ] **RC-59 Fruit bowls:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game) exotic fruits accept a lemon in place of melon; fruit salad accepts a pineapple slice;
   fruit salad assembly on a bowl gives 2.
-- [ ] **RC-60 Burgers** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game): each burger has only a shaped grid recipe; JEI shows no milk cheeseburger; each assembly on
+- [ ] **RC-60 Burgers:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game) each burger has only a shaped grid recipe; JEI shows no milk cheeseburger; each assembly on
   bread works (the egg burger on a beef patty); a mechanical crafter with a burger pattern does nothing; CCK's bacon,
   chicken and egg sandwich assemblies still work.
-- [ ] **RC-61 Quiche** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game): one shaped recipe in JEI cycling bacon / mushroom; one assembly; mushrooms first works.
-- [ ] **RC-62 Shepherd's pie** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-08; crafting and JEI: in game): 3 cooked mutton chops + a cheese wedge craft it; milk no longer works.
-- [ ] **RC-63 Meal assemblies** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-08; crafting and JEI: in game): shepherd's pie, horror lasagna (2), stuffed potato, crispy skewer, crawling sandwich and
+- [ ] **RC-61 Quiche:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-07; crafting and JEI: in game) one shaped recipe in JEI cycling bacon / mushroom; one assembly; mushrooms first works.
+- [ ] **RC-62 Shepherd's pie:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-08; crafting and JEI: in game) 3 cooked mutton chops + a cheese wedge craft it; milk no longer works.
+- [ ] **RC-63 Meal assemblies:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-08; crafting and JEI: in game) shepherd's pie, horror lasagna (2), stuffed potato, crispy skewer, crawling sandwich and
   steak and potatoes each run on a belt with deployers / spout; a bowl under a spout of tomato sauce still gives tomato
   sauce.
-- [ ] **RC-64 Shaped only** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-08; crafting and JEI: in game): crispy skewer, crawling sandwich and steak and potatoes have only shaped grid recipes.
+- [ ] **RC-64 Shaped only:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-08; crafting and JEI: in game) crispy skewer, crawling sandwich and steak and potatoes have only shaped grid recipes.
 - [ ] **RC-65 Feast Plating tab:** JEI "Feast Plating" tab lists roast chicken, honey glazed ham, shepherd's pie, rice
   roll medley, stuffed pumpkin, nachos, popcorn box, pineapple fried rice, pizza and stuffed hoglin (2 pages), plus any
   KubeJS Delight feast. Roast chicken: 4 bowls -> 4 roast chicken, leftovers bowl + bone meal; popcorn box: empty
   hand, 4 caramel popcorn, paper "given"; pizza: any hand, 4 slices. Uses (U) on a bowl shows the tab; R on a roast
   chicken plate shows it. One plating in game matches the page. `latest.log` has `[jei] Feast Plating: N page(s)`.
-- [ ] **RC-66 Expensive meals** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-09; crafting and JEI: in game): JEI shows a shapeless grid recipe from cooked ingredients for chorus stew, endermite
+- [ ] **RC-66 Expensive meals:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-09; crafting and JEI: in game) JEI shows a shapeless grid recipe from cooked ingredients for chorus stew, endermite
   stew, crab pasta, pumpkin soup, pasta with meatballs, dumplings (1), cavern explorer stew, squid ink pasta; none
   runs in an unheated basin. Craft one (pasta with meatballs: 2 beef patties + pasta + tomato sauce).
-- [ ] **RC-67 Squid ink pasta mixing** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-09; crafting and JEI: in game): heated basin with 250 mB ink + 250 mB tomato sauce, 2 pasta, a raw cod, 2
+- [ ] **RC-67 Squid ink pasta mixing:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-09; crafting and JEI: in game) heated basin with 250 mB ink + 250 mB tomato sauce, 2 pasta, a raw cod, 2
   bowls -> 2 squid ink pasta.
-- [ ] **RC-68 Dog food** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-11; crafting and JEI: in game): rotten flesh + bone meal + 2 cooked meat + cooked rice crafts dog food; not in an unheated basin.
-- [ ] **RC-69 Frying** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-10; crafting and JEI: in game): JEI shows no Thermopneumatic chips or tempura and no plant-oil tempura mixing; names read Fish
+- [ ] **RC-191 Garlic cloves:** a garlic crafts into 2 cloves, cuts into 5 on a board (knife) and in Slice and Dice, mixes into 5 in a Create mixer; 6 cloves craft into a garlic; JEI shows no 3-clove recipe.
+- [ ] **RC-192 Bone broth fluid:** (ids: SQ-CDFL-05; client: CQ-CDFL-02) a Spout over an empty bowl with 250 mB bone broth
+  -> Bone Broth; an Item Drain empties it back; a basin with 250 mB bone broth, a bowl, cooked beef, a carrot and a baked
+  potato mixes Beef Stew (no heat). JEI lists the Bone Broth fluid with the soup look.
+- [ ] **RC-190 Cat food:** both recipes craft cat food (dog food sprite, name Cat Food); eating it gives a bowl back; used on a tamed cat it heals fully, gives Speed, Strength and Resistance for 5 minutes and hands back a bowl; an untamed cat is unaffected.
+- [ ] **RC-68 Dog food:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-11; crafting and JEI: in game) rotten flesh + bone meal + 2 cooked meat + cooked rice crafts dog food; not in an unheated basin.
+- [ ] **RC-69 Frying:** (recipe level: scratch server PASSED 2026-10-22, SQ-OF-10; crafting and JEI: in game) JEI shows no Thermopneumatic chips or tempura and no plant-oil tempura mixing; names read Fish
   Tempura, Raw Fish Tempura, Fries, Fish and Chips. Raw tempura from a pufferfish + batter. Pot: cooking oil + raw
   tempura -> Fish Tempura; cooking oil + 2 potato slices (Rustic) -> 2 Fries, also with diced potatoes; cooking oil +
   a raw cod + 2 slices with paper in the plate slot -> Fish and Chips; fries + cooked fish +
   paper in the grid -> Fish and Chips; its tooltip reads "The chips are fries. Don't tell the British."
-- [ ] **RC-70 Gold food in machines:** golden carrot (grid, mixer with 6 nuggets, arc with 5) and golden apple (mixer 6,
-  arc 5 ingots) accept rose gold nuggets / MCA rose gold ingots as well as gold; enchanted golden apple assembly accepts
+- [ ] **RC-70 Gold food in machines:** golden carrot (grid, mixer with 6 nuggets, arc with 4) and golden apple (mixer 6,
+  arc 4 ingots; both 5 before 2026-11-16) accept rose gold nuggets / MCA rose gold ingots as well as gold; enchanted golden apple assembly accepts
   a rose gold block. (Scratch server 2026-10-22, `tools/golden_food_probe.js`: every gold input of these recipes
   accepts its rose gold twin, 16 of 16; the crafting itself in game.)
-- [ ] **RC-71 Chorus juice fluid** (recipe ids: scratch server PASSED 2026-10-22, SQ-DR-01; client: JEI, the basin and spout runs): JEI shows the Chorus Juice fluid with an Absorption line. Heated basin: chorus
+- [ ] **RC-71 Chorus juice fluid:** (recipe ids: scratch server PASSED 2026-10-22, SQ-DR-01; client: JEI, the basin and spout runs) JEI shows the Chorus Juice fluid with an Absorption line. Heated basin: chorus
   fruit + sugar + 250 mB water -> 250 mB; spout fills a bottle, drain empties one, Bottling Machine fills one.
-- [ ] **RC-72 Chorus juice pot** (id: scratch server PASSED 2026-10-22, SQ-DR-01; client: pot and JEI): Cooking Pot, 2 chorus fruit + sugar with bottles -> 2 Chorus Juice; not in a basin
+- [ ] **RC-72 Chorus juice pot:** (id: scratch server PASSED 2026-10-22, SQ-DR-01; client: pot and JEI) Cooking Pot, 2 chorus fruit + sugar with bottles -> 2 Chorus Juice; not in a basin
   as a Slice & Dice recipe.
-- [ ] **RC-73 Berry matcha latte** (ids, ice tag, bottle remainder: scratch server PASSED 2026-10-22, SQ-DR-02, exactly 2 berry latte recipes; client: JEI, kettle screen, the grid bottle): JEI has no recipe that takes a glass bottle plus a latte. Kettle: matcha latte +
+- [ ] **RC-73 Berry matcha latte:** (ids, ice tag, bottle remainder: scratch server PASSED 2026-10-22, SQ-DR-02, exactly 2 berry latte recipes; client: JEI, kettle screen, the grid bottle) JEI has no recipe that takes a glass bottle plus a latte. Kettle: matcha latte +
   sweet berries (no water) with a glass bottle -> berry matcha latte, the leftover bottle goes to the leftover slot.
   Grid: latte + berries + ice -> berry latte and one glass bottle back.
-- [ ] **RC-74 Milk from jars** (tank and inventory part: scratch server PASSED 2026-10-22, SQ-DR-03, both jars 1000 -> 750 mB and back; client: sound, a real player, creative): glass bottle on a Cow in a Jar with 250 mB or more -> Farmer's Delight milk bottle,
+- [ ] **RC-74 Milk from jars:** (tank and inventory part: scratch server PASSED 2026-10-22, SQ-DR-03, both jars 1000 -> 750 mB and back; client: sound, a real player, creative) glass bottle on a Cow in a Jar with 250 mB or more -> Farmer's Delight milk bottle,
   bottle fill sound; on an empty Milk Jar nothing happens. Milk bottle on a Milk Jar adds 250 mB (refused when
   full). Buckets still fill and empty both jars. Creative keeps the bottle.
-- [ ] **RC-75 Broth soups and pastas** (ids: scratch server PASSED 2026-10-22, SQ-IN-01, 13 ids; client: crafting, the basin): grid: bone broth + 2 cooked kangaroo + carrot + beetroot -> kangaroo stew; bone
+- [ ] **RC-75 Broth soups and pastas:** (ids: scratch server PASSED 2026-10-22, SQ-IN-01, 13 ids; client: crafting, the basin) grid: bone broth + 2 cooked kangaroo + carrot + beetroot -> kangaroo stew; bone
   broth + milk + 3 carrots -> carrot soup; 2 cooked lobster tails + pasta + tomato sauce -> lobster
   pasta; 2 cooked duck + pasta + carrot + baked potato + bowl -> duck noodles. The kangaroo stew items in an unheated
   basin do nothing.
-- [ ] **RC-76 Ice cubes** (ids and ice inputs: scratch server PASSED 2026-10-22, SQ-IN-02; client: JEI, the hammer on the board, the CfB book): JEI shows no pickaxe ice cutting. Hammer on ice on a cutting board -> 4 ice cubes (hammer
+- [ ] **RC-76 Ice cubes:** (ids and ice inputs: scratch server PASSED 2026-10-22, SQ-IN-02; client: JEI, the hammer on the board, the CfB book) JEI shows no pickaxe ice cutting. Hammer on ice on a cutting board -> 4 ice cubes (hammer
   loses 1); hammer + ice in the grid -> 4; IE crusher ice -> 3. Vanilla ice crafts a Neapolitan ice cream and a melon
   popsicle (Abnormals Delight's recipe) takes ice cubes; an ice cream crafts in the CfB crafting book with ice only from a fridge with the ice unit.
   9 cubes still make 1 ice.
-- [ ] **RC-77 Egg solution** (fluid, tag and ids: scratch server PASSED 2026-10-22, SQ-FL-01; client: JEI, the machine runs): after a restart JEI shows the Egg Solution fluid. Unheated basin: egg + 250 mB milk ->
+- [ ] **RC-77 Egg solution:** (fluid, tag and ids: scratch server PASSED 2026-10-22, SQ-FL-01; client: JEI, the machine runs) after a restart JEI shows the Egg Solution fluid. Unheated basin: egg + 250 mB milk ->
   500 mB. Unheated: 3 flour + 250 mB -> 6 dough; 2 cornmeal + 250 mB -> 3 cornbread batter. Heated: sugar + flour +
   250 mB -> 5 pancakes; bowl + 750 mB -> scrambled eggs. Quiche assembly in JEI has a second recipe with one egg
   solution spout step; run it on a pie crust -> quiche. No KubeJS errors for cooking.js in `logs/kubejs/server.log`.
-- [ ] **RC-78 Frosting fluid** (fluid, tag and ids: scratch server PASSED 2026-10-22, SQ-FL-02; client: the machine runs, JEI): heated basin sugar + 250 mB milk -> 500 mB frosting; compactor over a basin with
+- [ ] **RC-78 Frosting fluid:** (fluid, tag and ids: scratch server PASSED 2026-10-22, SQ-FL-02; client: the machine runs, JEI) heated basin sugar + 250 mB milk -> 500 mB frosting; compactor over a basin with
   250 mB -> 1 Frosting item; spout 750 mB on a Baked Cake Base -> Cake. JEI lists the Frosting fluid next to the item.
-- [ ] **RC-14 Cultivated beef:** cow sample syringe + culture base + slime ball → beef culture; heated mixer with diluted
-  bone meal and plant oil → 3; knife → 4 raw beef.
-- [ ] **RC-82 Culture in the cooking pot:** JEI beef culture → U: a cooking pot recipe beef culture + bone meal +
-  cooking oil → 3 beef cultures (`creativedelight:farmersdelightcooking/beef_culture_cooking`); same for the other 6
-  cultures. Cook one on a lit stove → 3 cultures.
-- [ ] **RC-79 Orange and lemon jam from slices (reworked 2026-11-02):** JEI orange jam → R: the pot recipe cycles
+- [ ] **RC-14 Cultivated beef:** cow sample syringe + culture base + slime ball -> beef culture; heated mixer with diluted
+  bone meal and plant oil -> 3; knife -> 4 raw beef.
+- [ ] **RC-82 Culture in the cooking pot:** JEI beef culture -> U: a cooking pot recipe beef culture + bone meal +
+  cooking oil -> 3 beef cultures (`creativedelight:farmersdelightcooking/beef_culture_cooking`); same for the other 6
+  cultures. Cook one on a lit stove -> 3 cultures.
+- [ ] **RC-79 Orange and lemon jam from slices (reworked 2026-11-02):** JEI orange jam -> R: the pot recipe cycles
   Orange / Orange Slice in both fruit slots (mason jar container), no separate 4-slice recipe; the heated mixing recipe
   the same. Lemon jam: both lemon slots cycle Lemon / Lemon Slice, the extra Lemon Slice slot stays; no 5-slice recipe.
   Cook 2 Orange Slices + Sugar + Lemon Slice in the pot: Orange Jam.
-- [ ] **RC-80 FD ids and crab bars:** JEI grilled salmon, bacon and eggs, salmon roll, cod roll → one shapeless recipe
+- [ ] **RC-80 FD ids and crab bars:** JEI grilled salmon, bacon and eggs, salmon roll, cod roll -> one shapeless recipe
   each under `farmersdelight:` (F3 + advanced tooltips show the id), plus the sequenced assembly; crab bars: shapeless
   `creativeengineering:shapeless/crab_bars_manual_only` (2), not offered by a Create mixer.
-- [ ] **RC-81 Beignet gone, egg fried rice:** JEI search "beignet" → nothing; `/give` one → red REMOVED line. Fried
+- [ ] **RC-81 Beignet gone, egg fried rice:** JEI search "beignet" -> nothing; `/give` one -> red REMOVED line. Fried
   rice shows as "Egg Fried Rice", placed on a block as "Placed Egg Fried Rice".
 
 - [ ] **RC-170 Any bread (baking/baked-goods #28):** (recipe level: scratch server PASSED r1031 2026-10-31, SQ-BJ-02, -02b; JEI: in game) JEI `#forge:bread` -> U: the burgers, FD chicken / egg / bacon
@@ -537,7 +605,7 @@ None.
   jello with bowls. A jam block slows you and you slide down its side; a jello block bounces; a piston moves a jam block with
   a jello block of the same jam stuck to it, not one of another jam.
 - [ ] **RC-182 Jam cauldrons:** (in game) a water cauldron + a Lemon Slice -> Lemonade Cauldron; over a lit campfire, 12
-  cherries -> a full Cherry Cauldron (water in the jam colour); sugar -> Cherry Jam Cauldron; 3 Empty Mason Jars take 3
+  cherries -> a full Cherry Cauldron (water in the jam color); sugar -> Cherry Jam Cauldron; 3 Empty Mason Jars take 3
   Cherry Jam Jars and leave a cauldron. Again with a Slime Ball before emptying: Cherry Jello Cauldron, 3 bowls -> 3 Cherry
   Jello. Fruits Delight's Apple Jam Cauldron fills an Empty Mason Jar, not a glass bottle; JEI's cauldron pages show both.
 - [ ] **RC-183 Create jams:** (SQ-PJL-04) Spout an Empty Mason Jar with 125 mB cherry jam -> Cherry Jam Jar, drain it back;
@@ -549,8 +617,16 @@ None.
 - [ ] **RC-185 Nut milk jar and one-bottle jars:** (SQ-PJL-05) pot 2 peanuts + sugar in an Empty Mason Jar -> Nut Milk Jar;
   bottle + empty jar <-> jar + glass bottle 1 to 1; drinking it removes one curable effect and leaves the jar.
   Supplementaries jar: one Cherry Jam Jar fills one unit of the jar's contents [3].
+- [ ] **RC-186 Arc gilding 4:** (SQ-RC-01) Arc Furnace, a carrot + 4 gold nuggets -> golden carrot, an apple + 4 gold
+  ingots -> golden apple; a goldenfood food the same with 4 nuggets; JEI shows 4, not 5.
+- [ ] **RC-187 Jars and bottles 4:** (SQ-RC-02) crafting a mason jar gives 4 Empty Mason Jars, 3 glass in a V gives 4
+  Glass Bottles; JEI shows one glass bottle recipe (Creative Delight's), not vanilla's 3.
+- [ ] **RC-188 Banana bunch:** (SQ-RC-03) a knife on a Cutting Board holding a Banana Bunch gives 6 bananas; right-clicking
+  a bunch in hand still opens it as Neapolitan does.
 
 Scratch run r1114 (2026-11-14, [scratch_run_2026-11-14.md](testing/scratch_run_2026-11-14.md) 8): SQ-PJL-04 PASS (one Creative Delight filling and emptying recipe per jam jar and jello).
+
+Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-CDFL-05 PASS (no bone_broth dict_tag_check line).
 
 ## 8. History
 
@@ -564,7 +640,7 @@ Scratch run r1114 (2026-11-14, [scratch_run_2026-11-14.md](testing/scratch_run_2
 - 2026-10-20 (c82dd31): millstone mirrors of the four corn crushing recipes; not shipped.
 - 2026-10-21: the pack's own food grinding (corn, crate, kernels, bag, hay bale) moved to NCH `foodGrinding`:
   crushing wheels + Millstone + a mortar and pestle craft; the hay bale gained its Millstone recipe; other mods' food
-  milling got mortar crafts from a catalogue ([kitchen.md](kitchen.md) 2.6, TODO `cooking/kitchen #10`). RC-19. Not
+  milling got mortar crafts from a catalog ([kitchen.md](kitchen.md) 2.6, TODO `cooking/kitchen #10`). RC-19. Not
   shipped.
 - 2026-10-21: cornmeal fixes (`dishes/ingredients #14`, F8): raw tortilla takes a water bottle, washing cornmeal ->
   raw tortilla, Bottler cornmeal + 250 mB water -> raw tortilla, mortar corn 2 -> 3 (the Create machines' average),
@@ -573,7 +649,7 @@ Scratch run r1114 (2026-11-14, [scratch_run_2026-11-14.md](testing/scratch_run_2
 - 2026-10-21: meals (TODO `dishes/meals` #1 to #3, [brief](briefs/dishes_meals.md)): heatless meal rule and `_manual_only`
   ids, four new heatless meals, per-meal fixes, shaped burgers, merged quiche, 16 new assemblies (2.3); tags
   `soup_veggie_cooked`, `exotic_fruit`, `fruit_salad_slice`. RC-55 to RC-64. Not shipped.
-- 2026-10-21: Feast Plating JEI tab (TODO `dishes/meals #5` part a; patcherMod 1.1.01, not deployed): every FD
+- 2026-10-21: Feast Plating JEI tab (TODO `dishes/meals #5` part a; Creative Common 1.1.01, not deployed): every FD
   feast block plus popcorn box, pizza and stuffed hoglin, leftovers from the loot table (2.3). Loot evaluation
   checked headless (roast chicken -> bowl + bone meal, hoglin -> 2 bones). RC-65.
 - 2026-10-21: meals #4, #7, #8, #9 ([brief](briefs/dishes_meals.md)): grid routes for 8 pot meals and dog food, squid
@@ -612,7 +688,7 @@ Scratch run r1114 (2026-11-14, [scratch_run_2026-11-14.md](testing/scratch_run_2
   ids unchanged), their tags in `creativedelight/cultivated_meat_tags.js`; cooking pot culture growth added (7 rows);
   all cultivated-meat code reserved for Creative Cultivation (creative_delight.md 29.5). Test RC-82. Not run in game.
 
-- 2026-10-28: planned from the scratchpad: raise coleslaw nutrition (TODO `dishes/meals #42`), rename cucumber pasta to Veggie Pasta with more vegetables and a less minty colour (`dishes/meals #43`). Tropical Pizza stays `dishes/meals #27`. No code changed.
+- 2026-10-28: planned from the scratchpad: raise coleslaw nutrition (TODO `dishes/meals #42`), rename cucumber pasta to Veggie Pasta with more vegetables and a less minty color (`dishes/meals #43`). Tropical Pizza stays `dishes/meals #27`. No code changed.
 
 - 2026-10-29: any bread in any bread recipe (`baking/baked-goods #28`, CD `creativedelight/bread_recipes.js`; ham and
   cheese sandwich in cooking.js). Jams: the jam and relish bottles and Vintage's sweet berry and glow berry jams removed,
@@ -627,3 +703,7 @@ Scratch run r1114 (2026-11-14, [scratch_run_2026-11-14.md](testing/scratch_run_2
 - 2026-11-02: deep scan 2026-11-02: RC-176 to RC-179 annotated with the r1102b results (SQ-PSU-06 FAIL: lemon and
   orange jam from slices still bottle; SQ-PSU-07, -08 PASS; SQ-PSU-09 open); RC-01, RC-02 given scratch rows
   SQ-RCO-01, -02.
+- 2026-11-16: Arc Furnace gilding takes 4 gold (was 5); mason jar and glass bottle crafts give 4 (were 3); banana bunch on the
+  Cutting Board -> 6 bananas (2.6). RC-186 to RC-188; queue SQ-RC-01 to -03 (plan_small_fixes_1116.md). Not run.
+- 2026-11-20: bone broth fluid, 250 mB per bowl both ways, soups in the Create basin (2.2 Bone broth fluid;
+  plan_owner_rows_1120.md G2b). RC-192, SQ-CDFL-05, CQ-CDFL-02. Needs the CD jar.

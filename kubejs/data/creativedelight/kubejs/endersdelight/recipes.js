@@ -1,14 +1,13 @@
 // requires: creativedelight
 // requires: endersdelight
 // Ender's Delight recipe changes: chorus juice (the pack's chorus juice fluid is its liquid form), grid routes,
-// assemblies. Non-member file (2.1): recipe ids are creativedelight:<type>/<suffix> (global.CD.recipes). Moved from
-// the pack's kubejs/server_scripts/cooking/cooking.js 2026-10-25, rows unchanged.
+// assemblies. Non-member file (2.1): recipe ids are creativedelight:<type>/<suffix> (global.CD.recipes).
 ServerEvents.recipes(e => {
 	if (!global.CD) return
 
 	var i = global.item
 	var f = global.fluid
-	var R = global.NCH
+	var R = global.NCH.forPack('creativedelight')
 
 	global.CD.recipes(() => {
 
@@ -30,13 +29,14 @@ ServerEvents.recipes(e => {
 		// One unpack route for both chorus crates (#forge:storage_blocks/chorus_fruit: this mod's and End's; ends_delight.md 3.1)
 		R.remove({ id: 'endersdelight:chorus_fruit_from_crate' }, e)
 		R.shapeless(Item.of(i.chorus_fruit, 9), [i.t_storage_chorus_fruit], e, 'chorus_fruit_from_crate')
+		// Machine unpacking (TODO dishes/ingredients #8): Vintage Improvements' Vibrating Table shakes a crate into 9 fruit
+		R.viVibrating(Item.of(i.chorus_fruit, 9), i.t_storage_chorus_fruit, e, 'chorus_fruit_from_crate')
 
-		//######################### Shulker meat #########################
-		// Ender's mollusk and filet are back as their own items (plan_meals_rolls_bbq.md C3, 2026-11-04: the End Skewer
-		// takes the mollusk only; the 11-02 merge, dishes/ingredients #32, is undone for these two). Ender's knife drop and
-		// its mollusk-to-filet cut are upstream's again. Every other recipe keeps End's Delight meat: the stuffed shulker
-		// takes End's shulker meat in place of the mollusk.
-		R.replaceInput({ id: 'endersdelight:cooking/stuffed_shulker' }, i.shulker_mollusk, i.shulker_meat, e)
+		//######################### Shulker meat ######################### Ender's Shulker Mollusk and Filet are the
+		// shulker meat (plan_misc_1117.md 2; item_merges.md 2.14): End's meat and slice merge onto them (swap list
+		// merges_ends_delight.json). Ender's knife drop and its mollusk-to-filet cut are upstream's; End's knife drop is
+		// off and its machete drop gives the mollusk (repackedEnds overlay loot_modifiers); End's own cut is removed.
+		R.remove({ id: 'ends_delight:food/shulker_meat_slice' }, e)
 
 		//######################### Shulker bowls #########################
 		// One shulker shell -> 12 bowls (Ender's Delight's gave 8; TODO recipes/cooking #4)
@@ -71,10 +71,16 @@ ServerEvents.recipes(e => {
 		R.remove({ id: 'endersdelight:twisted_cereal_wood' }, e)
 		// (Quark's chorus fruit block removals: quark/recipes.js)
 		// Stuffed shulker shapeless
-		R.shapeless(Item.of(i.stuffed_shulker, 1), [i.tomato_sauce, i.tomato_sauce, i.cooked_rice, i.cooked_rice, i.brown_mushroom, i.chorus_fruit, i.shulker_meat, i.shulker_shell], e, 'stuffed_shulker_cooked_manual_only')
+		R.shapeless(Item.of(i.stuffed_shulker, 1), [i.tomato_sauce, i.tomato_sauce, i.cooked_rice, i.cooked_rice, i.brown_mushroom, i.chorus_fruit, i.shulker_mollusk, i.shulker_shell], e, 'stuffed_shulker_cooked_manual_only')
 		//Ender paella shapeless
 		R.shapeless(Item.of(i.ender_paella, 1), [i.cooked_rice, i.cooked_rice, i.shulker_loot, i.chorus_flower, i.chorus_flower, i.ender_sight, i.shulker_bowl], e, 'ender_paella_cooked_manual_only')
 		//Pearl pasta shapeless
 		R.shapeless(Item.of(i.pearl_pasta, 1), [i.enderman, i.pasta, i.pasta, i.chorus_juice, i.chorus_juice, i.shulker_bowl], e, 'pearl_pasta_cooked_manual_only')
+
+		//######################### Strange Eclair #########################
+		// Oven on the baking sheet (baking/baked-goods #36): ender eye + dough + sugar (was ender eye + 2 flour + sugar by hand)
+		var F = global.CD.food(e)
+		F._sweep(i.strange_eclair)
+		R.ceBaking([i.ender_eye, i.any_dough, i.any_sugar], i.strange_eclair, e, 'strange_eclair', F.ware.sheet)
 	})
 })

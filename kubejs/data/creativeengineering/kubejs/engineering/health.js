@@ -1,11 +1,11 @@
 // requires: creativeengineering
-// Creative Engineering; moved from kubejs/server_scripts/engineering/health.js on 2026-11-04 (creative_split.md 7.13, wave 8), rows unchanged.
+// Creative Engineering.
 ServerEvents.recipes(e=>{
 console.log('health engineering starting')
 
 var i = global.item
 var f = global.fluid
-var R = global.NCH
+var R = global.NCH.forPack('creativeengineering')
 
 // Replace bandage recipe, efficient alt bottling recipe
 R.remove({ id: 'pneumaticcraft:bandage' }, e)

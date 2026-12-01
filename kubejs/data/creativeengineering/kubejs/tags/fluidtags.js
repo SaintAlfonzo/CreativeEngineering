@@ -1,5 +1,5 @@
 // requires: creativeengineering
-// Creative Engineering; moved from kubejs/server_scripts/tags/fluidtags.js on 2026-11-04 (creative_split.md 7.13, wave 8), rows unchanged.
+// Creative Engineering.
 ServerEvents.tags('fluid', e => {
 	var t = global.tags
 	var f = global.fluid
@@ -28,7 +28,7 @@ ServerEvents.tags('fluid', e => {
 		['forge:fluid/concrete', f.concrete],
 		['forge:fluid/plastic', f.plastic],
 
- 		// creosote
+		// creosote
 		['forge:fluid/creosote', f.creosote],
 
 		// oil chain
@@ -65,12 +65,12 @@ ServerEvents.tags('fluid', e => {
 
 	// ── fixes / removals ──────────────────────────────────────────────────
 	var realWater = [f.water, f.flowing_water]
-	var badWaterTagged = e.get('minecraft:water').getObjectIds()
+	var badWaterTagged = e.get(f.water).getObjectIds()
 		.map(rl => rl.toString())
 		.filter(id => realWater.indexOf(id) === -1)
 
 	if (badWaterTagged.length > 0) {
-		t.remove(e, 'minecraft:water', badWaterTagged)
+		t.remove(e, f.water, badWaterTagged)
 		console.log('[fluidtags] stripped minecraft:water tag from: ' + badWaterTagged.join(', '))
 	}
 

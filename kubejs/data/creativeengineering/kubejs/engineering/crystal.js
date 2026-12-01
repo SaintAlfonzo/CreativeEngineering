@@ -1,12 +1,12 @@
 // requires: creativeengineering
-// Creative Engineering; moved from kubejs/server_scripts/engineering/crystal.js on 2026-11-04 (creative_split.md 7.13, wave 8), rows unchanged.
+// Creative Engineering.
 ServerEvents.recipes(e => {
 
 	console.log('Hello! The crystal event has started!')
 
 	var i = global.item
 	var f = global.fluid
-	var R = global.NCH
+	var R = global.NCH.forPack('creativeengineering')
 
 	// ############################## Amethyst ###########################
 
@@ -28,12 +28,14 @@ ServerEvents.recipes(e => {
 
 	//Removals
 	R.bulk('remove', [
-        [{ id: 'create_ultimate_factory:compacting_coalblock' }, e],
-        [{ id: 'pneumaticcraft:pressure_chamber/coal_to_diamond' }, e]
-    ])
+		[{ id: 'create_ultimate_factory:compacting_coalblock' }, e],
+		[{ id: 'pneumaticcraft:pressure_chamber/coal_to_diamond' }, e]
+	])
 
 	R.createCompacting(i.diamond_shard, [Item.of(i.coal_block, 9), Fluid.of(f.lava, 250)], e, 'coal_compressing', 'superheated')
-	R.pcPressureChamber(i.diamond, Item.of(i.coal_block, 9), 8, e)
+	// 8 blocks per diamond, 4 per shard (2 shards = 1 diamond): PNC runs the first recipe whose inputs are present, so both
+	// routes give the same value (recipes/engineering #3 F4; was 9 blocks)
+	R.pcPressureChamber(i.diamond, Item.of(i.coal_block, 8), 8, e)
 	R.pcPressureChamber(i.diamond_shard, Item.of(i.coal_block, 4), 8, e)
 
 	// ############################## Echo shard ###########################

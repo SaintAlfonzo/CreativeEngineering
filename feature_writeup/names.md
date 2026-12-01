@@ -9,6 +9,20 @@ notices them until WTHIT shows a raw key.
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=d1ff027a3a6a -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Testing 7), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `ui/misc #7` | Testing | C | Splash text 'Stience!' |
+| `ui/names #1` | Testing | C P | Missing-name fixes |
+| `ui/names #2` | Testing | C P | Raw lang keys in game |
+| `ui/names #4` | Testing | C+ P | Display-name audit (raw keys + capitalization) |
+| `ui/names #5` | Testing | C P | Rename Pretty Pipes to "Item Pipes"; mod display names |
+| `ui/names #6` | Testing | C P | Chocolate night berries |
+| `ui/names #8` | Testing | C | Rename Roll of Elder Guardian to Elder Guardian Roll |
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
 | Display Delight: all 205 placed-food blocks named | BUILT, in-game check pending (NM-01 to NM-04) |
@@ -123,6 +137,12 @@ the member's own lang file, not in namechanges.js. Registry ids are kept, so the
 | `item.roll_delight.amazing_salmon_roll` | Salmon Maki Roll | upstream "Amazing Salmon Roll"; renamed next to FD's Salmon Roll (D4) |
 | `item.roll_delight.amazing_salmon_roll_slice` | Salmon Maki Roll Slice | the slice (D4; "Salmon Maki" until 2026-11-04, plan_meals_rolls_bbq.md B2) |
 
+### 3.4 Title screen splash texts
+
+`kubejs/assets/minecraft/texts/splashes.txt`
+(the pack's list, about 200 lines, replacing vanilla's file through the KubeJS resource pack) holds the title screen splashes. 2026-11-16: `Stience!` added at the end (`ui/misc #7`,
+[plan_small_fixes_1116.md](plan_small_fixes_1116.md) P7). NM-14.
+
 ## 4. Limits and decisions
 
 - **The offline scan over-reports.** `missing_names.py` without a dump can't see three things:
@@ -186,23 +206,25 @@ Brief: [briefs/ui_names.md](briefs/ui_names.md). Built since: `ui/names #8` (bel
 
 Restart the game, or reload resources with F3+T (lang only).
 
-- [ ] **NM-01 JEI names:** search `@displaydelight` in JEI → every entry has a name ("Placed ...", "Plated ...",
+- [ ] **NM-01 JEI names:** search `@displaydelight` in JEI -> every entry has a name ("Placed ...", "Plated ...",
   "Small Plated ...", "Food Plate", "Small Food Plate"), no `block.displaydelight.` keys.
-- [ ] **NM-02 Placed bowl food:** sneak-place Beef Stew on the floor and look at it with WTHIT → "Placed Beef Stew".
-- [ ] **NM-03 Plated:** place a Food Plate, sneak-place a Hamburger on it → WTHIT "Plated Hamburger"; breaking it
+- [ ] **NM-02 Placed bowl food:** sneak-place Beef Stew on the floor and look at it with WTHIT -> "Placed Beef Stew".
+- [ ] **NM-03 Plated:** place a Food Plate, sneak-place a Hamburger on it -> WTHIT "Plated Hamburger"; breaking it
   drops the hamburger and the plate.
-- [ ] **NM-04 Small plate:** a Small Food Plate with a Slice of Apple Pie → WTHIT "Small Plated Slice of Apple Pie".
-- [ ] **NM-05 Rustic Delight crops:** plant bell pepper, cotton and coffee seeds → WTHIT "Bell Peppers", "Cotton",
+- [ ] **NM-04 Small plate:** a Small Food Plate with a Slice of Apple Pie -> WTHIT "Small Plated Slice of Apple Pie".
+- [ ] **NM-05 Rustic Delight crops:** plant bell pepper, cotton and coffee seeds -> WTHIT "Bell Peppers", "Cotton",
   "Coffee Plant" at every growth stage.
-- [ ] **NM-06 Potted wild plants:** put Wild Bell Peppers, Wild Coffee and Wild Cotton in flower pots → WTHIT
+- [ ] **NM-06 Potted wild plants:** put Wild Bell Peppers, Wild Coffee and Wild Cotton in flower pots -> WTHIT
   "Potted Wild Bell Peppers", "Potted Wild Coffee", "Potted Wild Cotton".
-- [x] **NM-07 /dumpnames:** in single player run `/dumpnames` → green chat line with "missing: block a/b, item ...",
+- [x] **NM-07 /dumpnames:** in single player run `/dumpnames` -> green chat line with "missing: block a/b, item ...",
   no yellow dedicated-server warning, and `kubejs/exported/names.json` exists. No errors in `logs/latest.log`
   (grep `dumpnames`). PASSED 2026-10-02 21:54 (through `/dumpall`): `missing: block 237/15007, item 65/18413, effect
   1/142, enchantment 0/100, entity 53/526, fluid 2/483, profession 20/42, potion 2/119`.
 - [x] **NM-08 Catalog from the dump:** `python3 tools/missing_names.py` prints `source: dump`, and section 9 says "from
   the `/dumpnames` export". Tell Claude, so the triage in section 9 can be redone from real data. PASSED 2026-10-02
   22:11; triage redone the same day.
+- [ ] **NM-14 Splash:** open the title screen repeatedly (or F3+T to reload) -> `Stience!` shows among the splashes;
+  the rest of the list still shows. Queue CQ-NM-01.
 
 ## 8. History
 
@@ -212,7 +234,7 @@ Restart the game, or reload resources with F3+T (lang only).
 - 2026-10-02 (late): `/dumpnames` ran through `/dumpall` in single player (NM-07, NM-08 PASSED). Catalog
   regenerated from the dump (191 partial blocks, 65 items, 53 entities...) and the section 9 triage redone from it.
   The new 1.0.4 mods only add the Untitled Duck Mod rows.
-- 2026-10-20: display-name audit (section 11): client dump `/cdevdumpnames` (patcherMod 1.1.01), `tools/name_audit.py`,
+- 2026-10-20: display-name audit (section 11): client dump `/cdevdumpnames` (Creative Common 1.1.01), `tools/name_audit.py`,
   `name_rules.json`, `client_scripts/name_fixes.js`. 436 names fixed (raw keys and Title Case), all 59 namespaces
   through the KubeJS lang event; none needed a resource-pack zip edited. WTHIT plugin toggle names added (wthit_lines F2).
 - 2026-10-20 (later): Pretty Pipes keeps its mod name and creative tab (your call; the items stay "Item Pipe ...").
@@ -220,6 +242,7 @@ Restart the game, or reload resources with F3+T (lang only).
   Target Dummy, your mods marked "(Alfonzo)").
   NM-09, NM-10 PASSED.
 - 2026-10-24: planned from the scratchpad: rename of Ocean's Delight's elder guardian roll (`ui/names #8`). No code changed.
+- 2026-11-16: splash text `Stience!` (3.4, `ui/misc #7`); NM-14, queue CQ-NM-01 (plan_small_fixes_1116.md). Not run.
 
 ## 9. Catalog part 1: partial blocks
 
@@ -326,7 +349,7 @@ item and block name is checked for Title Case. Sections 9 and 10 above are the o
 
 **How it works**
 
-1. **Dump** (patcherMod `devtools/DisplayNameDump`, client side). `/cdevdumpnames` in game, or
+1. **Dump** (Creative Common `devtools/DisplayNameDump`, client side). `/cdevdumpnames` in game, or
    `[debug.names] dumpAtTitle = true` in creativeengineering-common.toml on a client that never joins a world,
    writes `kubejs/exported/display_names.json`: every block, item, effect, enchantment, entity, fluid,
    potion form and villager profession with its key, the text the game shows, and the pack + namespace whose
@@ -860,7 +883,7 @@ None.
 
 The mod name is what JEI prints in blue under every tooltip (and searches with `@`), what WTHIT shows under a
 block, and what the Mods screen lists. It comes from each jar's `mods.toml` `displayName`, so a lang file can't
-change it. patcherMod's `util/ModDisplayNames` rewrites it at common setup from CEConfig `[mod_names] overrides`
+change it. Creative Common's `util/ModDisplayNames` rewrites it at common setup from CEConfig `[mod_names] overrides`
 (`"modid=Name"` entries; the field is private and final in FML's loader layer, which mixins can't reach, so it is
 written with `sun.misc.Unsafe`). The list is the config default in `CEConfig.ModNames`: that is the one place it lives.
 

@@ -2,14 +2,23 @@
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=b5e8fff1fd90 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 2), 3 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `loot/tables #8` | Planned | S P | Bumpy filter has no source |
+| `ports/exposureport #2` | Planned | S C P | Exposure Catalog 1.1.2 port |
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
 | Exposure 1.9.19 base port (`exposure`): camera, films, lightroom, albums, frames, camera stand, projector | DEPLOYED (in `mods/`, ships with 1.0.3), in-game test pending (EX-11, EX-17 PASSED); album text fix `-03` with 1.0.6 (EX-13), viewfinder click fix `-04` with 1.0.7 (EX-25) |
 | Exposure Polaroid 1.1.6 (`exposure_polaroid`): Instant Camera + 4 instant slides | DEPLOYED, in-game test pending |
 | Exposure: Expanded 1.0.1 (`exposure_expanded`): 2 lenses, 16 filters, palette / hicap / hires films, 6 instant slides | DEPLOYED, in-game test pending |
 | Build-time merge of addon tags and global loot modifiers into the base mod's files | BUILT, offline checks pass |
-| Exposure Catalog 1.1.2 (`exposure_catalog`) | not ported, on hold (user, 2026-10-01) |
-| Pack customisation (KubeJS recipes, tags, loot rules) | none yet; everything is upstream behaviour |
+| Exposure Catalog 1.1.2 (`exposure_catalog`) | not ported, on hold (owner, 2026-10-01) |
+| Pack customization (KubeJS recipes, tags, loot rules) | none yet; everything is upstream behavior |
 
 - **What it is:** our own port of Exposure 1.9.19 and two of its addons from NeoForge 1.21.1 to Forge 1.19.2.
   Everything is in one jar, `mods/exposureBackport-1.9.19-ce-19.2-04.jar` (DEPLOYED with pack 1.0.7; `-02` shipped with 1.0.4, `-03` with 1.0.6), built from
@@ -178,7 +187,7 @@ palette with `/exposure palette export <id> json <file>`.
 - **Client:**
   - `[capture.loading]`: URL loading for the projector, `ONLY_ALLOWED_DOMAINS` (imgur, discord, githubusercontent).
   - `[export]`: `export_viewed_photographs = true` saves every photo you view, and that you took, as a PNG
-    under `exposures/`, organised by world at 2x size.
+    under `exposures/`, organized by world at 2x size.
   - `[render]`: frame culling distance 64.
 
 ### Commands (op level 2)
@@ -237,7 +246,7 @@ palette with `/exposure palette export <id> json <file>`.
   read their old NBT: expect empty cameras and blank photos. 1.6.0's bare wall photographs (entity
   `exposure:photograph`) no longer exist; 1.9.19 has Photograph Frames instead. Lightroom contents may be
   lost. EX-50 checks a copy of the server world before 1.0.3 goes out.
-- **Catalog is on hold** (user, 2026-10-01). Its 1230-line GUI needs a 1.19.2 rewrite. Its source set,
+- **Catalog is on hold** (owner, 2026-10-01). Its 1230-line GUI needs a 1.19.2 rewrite. Its source set,
   mixin configs and mods.toml entry exist but are empty.
 - **Expanded's filters are loot-only**, as upstream. The bumpy filter's only chest (trial chambers) doesn't
   exist in 1.19.2, so it can't be found. Options: a KubeJS recipe, or adding it to another chest through the
@@ -288,9 +297,9 @@ palette with `/exposure palette export <id> json <file>`.
   Last run 2026-10-02: all PASS. INFO lists 11 lang names upstream ships for items it never registers.
 - **Server smoke test:** follow the scratch-server recipe: the jar alone, Trash CreEngServer libraries, stdin
   fifo. Then:
-  - `/exposure palette export exposure_expanded:cga json t.json` → "Exported palette".
+  - `/exposure palette export exposure_expanded:cga json t.json` -> "Exported palette".
   - Run `/loot spawn 0 -60 0 loot minecraft:chests/simple_dungeon` 40 times, then
-    `execute if entity @e[type=item,nbt={Item:{id:"exposure_expanded:antialias_filter"}}]` → passes
+    `execute if entity @e[type=item,nbt={Item:{id:"exposure_expanded:antialias_filter"}}]` -> passes
     (2026-10-01: count 2).
 - **Dev client:** `./gradlew :exposureBackport:runClient` reaches the main menu with no "Unable to load model"
   or missing-texture lines for `exposure*` (2026-10-01).
@@ -301,60 +310,60 @@ palette with `/exposure palette export <id> json <file>`.
 ## 7. In-game tests
 
 Base (camera, film, printing):
-- [x] **EX-01 attachments:** craft a camera, Sneak + Use → attachments screen; insert color film, a redstone lamp, a spyglass and a red pane → each shows on the camera.
-- [x] **EX-02 shoot:** Use raises the viewfinder, Use again → shutter sound, film counter goes to 1/16.
-- [ ] **EX-03 controls:** Sneak in the viewfinder → controls; change shutter speed, zoom with scroll, set the self-timer → the shot fires after the timer.
+- [x] **EX-01 attachments:** craft a camera, Sneak + Use -> attachments screen; insert color film, a redstone lamp, a spyglass and a red pane -> each shows on the camera.
+- [x] **EX-02 shoot:** Use raises the viewfinder, Use again -> shutter sound, film counter goes to 1/16.
+- [ ] **EX-03 controls:** Sneak in the viewfinder -> controls; change shutter speed, zoom with scroll, set the self-timer -> the shot fires after the timer.
 - [x] **EX-04 lens range:** without a lens the zoom stops at 18-55mm; with a spyglass 55-200mm.
-- [ ] **EX-05 flash:** shoot in a dark room with the flash on → the photo is lit.
-- [ ] **EX-06 develop by crafting:** color film + awkward, thick, mundane potions → developed color film; B&W film + water bottle → developed B&W film.
-- [ ] **EX-07 develop with Create:** run exposed color film through spouts (awkward, thick, mundane, 250 mB each) → developed film that still has its frames in the Lightroom.
-- [ ] **EX-08 print B&W:** Lightroom in light 13+, developed B&W film + paper + black dye → photograph, XP; in the dark → "Not enough light".
-- [ ] **EX-09 print color:** developed color film + paper + cyan, magenta, yellow, black dyes → color photograph.
-- [ ] **EX-10 chromatic:** shoot three B&W frames through red, green, blue panes; Tinted Glass on top of the Lightroom → chromatic mode prints a color photograph.
+- [ ] **EX-05 flash:** shoot in a dark room with the flash on -> the photo is lit.
+- [ ] **EX-06 develop by crafting:** color film + awkward, thick, mundane potions -> developed color film; B&W film + water bottle -> developed B&W film.
+- [ ] **EX-07 develop with Create:** run exposed color film through spouts (awkward, thick, mundane, 250 mB each) -> developed film that still has its frames in the Lightroom.
+- [ ] **EX-08 print B&W:** Lightroom in light 13+, developed B&W film + paper + black dye -> photograph, XP; in the dark -> "Not enough light".
+- [ ] **EX-09 print color:** developed color film + paper + cyan, magenta, yellow, black dyes -> color photograph.
+- [ ] **EX-10 chromatic:** shoot three B&W frames through red, green, blue panes; Tinted Glass on top of the Lightroom -> chromatic mode prints a color photograph.
 
 Photographs:
-- [x] **EX-11 stack paging:** stack 3+ photos, Use → the viewer pages with the arrows, A/D and the arrow keys. PASSED 2026-10-01 (after the fix).
-- [ ] **EX-12 stack cycling:** Sneak + Use with a stack in hand → the top photo moves to the bottom.
-- [ ] **EX-13 album:** put photos in an album with notes, sign it → signed album glints, readable by another player.
+- [x] **EX-11 stack paging:** stack 3+ photos, Use -> the viewer pages with the arrows, A/D and the arrow keys. PASSED 2026-10-01 (after the fix).
+- [ ] **EX-12 stack cycling:** Sneak + Use with a stack in hand -> the top photo moves to the bottom.
+- [ ] **EX-13 album:** put photos in an album with notes, sign it -> signed album glints, readable by another player.
   - 2026-10-05 (`-03`): note and title boxes took no keys (1.19.2 screen focus never set the widget's focused flag); fixed in the backport screens. Retest typing/backspace/Enter in a note, Esc to unfocus, right-click to clear, and the signing title box focused on open.
-- [ ] **EX-14 frames:** place a Photograph Frame on a wall with 3x3 space → 3x3; in a 1-block gap → 1x1; on the floor and the ceiling; insert a photo; Glow Ink Sac → it glows.
-- [ ] **EX-15 glass frame:** place a Glass Photograph Frame and insert a photo → the photo shows; sizes and Glow Ink Sac work as in EX-14.
-- [ ] **EX-16 copy and age:** photo + paper + dyes → a copy; photo + brown dye (or antique ink) → aged photograph.
+- [ ] **EX-14 frames:** place a Photograph Frame on a wall with 3x3 space -> 3x3; in a 1-block gap -> 1x1; on the floor and the ceiling; insert a photo; Glow Ink Sac -> it glows.
+- [ ] **EX-15 glass frame:** place a Glass Photograph Frame and insert a photo -> the photo shows; sizes and Glow Ink Sac work as in EX-14.
+- [ ] **EX-16 copy and age:** photo + paper + dyes -> a copy; photo + brown dye (or antique ink) -> aged photograph.
 
 Camera stand and projector:
-- [x] **EX-17 stand film count:** a camera on a stand, take shots remotely → the film count updates without opening the menu. PASSED 2026-10-01 (after the fix).
-- [ ] **EX-18 stand control:** place a camera on a stand, Use → you look through it; walk past 100 blocks → control stops.
-- [ ] **EX-19 projector:** rename an Interplanar Projector to an imgur image URL, use it as the filter, shoot → the photo is that image; the projector is consumed only in consume mode.
+- [x] **EX-17 stand film count:** a camera on a stand, take shots remotely -> the film count updates without opening the menu. PASSED 2026-10-01 (after the fix).
+- [ ] **EX-18 stand control:** place a camera on a stand, Use -> you look through it; walk past 100 blocks -> control stops.
+- [ ] **EX-19 projector:** rename an Interplanar Projector to an imgur image URL, use it as the filter, shoot -> the photo is that image; the projector is consumed only in consume mode.
 
 Server and sharing:
-- [ ] **EX-20 shared photos:** on the dedicated server, player A prints a photo and gives it to player B → B sees the image.
-- [ ] **EX-21 persistence:** take photos, restart the server, relog → the photos and the film in cameras are intact.
-- [ ] **EX-22 export:** view a photo you took → a PNG appears under `exposures/<world>/`.
+- [ ] **EX-20 shared photos:** on the dedicated server, player A prints a photo and gives it to player B -> B sees the image.
+- [ ] **EX-21 persistence:** take photos, restart the server, relog -> the photos and the film in cameras are intact.
+- [ ] **EX-22 export:** view a photo you took -> a PNG appears under `exposures/<world>/`.
 - [ ] **EX-23 JEI:** JEI shows Photograph Printing (catalyst Lightroom), Photograph Stacking, and the developing recipes, including the Create ones.
-- [ ] **EX-24 base loot:** open fresh village plains house and shipwreck map chests → aged photographs that show images.
-- [ ] **EX-25 viewfinder and screens (`-04`):** raise the viewfinder, then die and respawn, change dimension, and relog, each with the camera still in hand → after each, open the inventory and a chest and click items → every click moves items, no shutter sound, no shot taken. Also with the viewfinder up: open the inventory (E) and click items → items move, no shot taken.
+- [ ] **EX-24 base loot:** open fresh village plains house and shipwreck map chests -> aged photographs that show images.
+- [ ] **EX-25 viewfinder and screens (`-04`):** raise the viewfinder, then die and respawn, change dimension, and relog, each with the camera still in hand -> after each, open the inventory and a chest and click items -> every click moves items, no shutter sound, no shot taken. Also with the viewfinder up: open the inventory (E) and click items -> items move, no shot taken.
 
 Polaroid:
-- [ ] **EX-30 instant camera:** craft it, load 12 instant color slides, shoot → the print appears in the inventory and the slide count drops to 11.
-- [ ] **EX-31 print merging:** shoot with a photo already in the inventory → they become a stack; with a stack → the print goes on top; with a full inventory → the print drops.
-- [ ] **EX-32 cooldown:** shooting twice quickly → the second waits about 2 seconds.
+- [ ] **EX-30 instant camera:** craft it, load 12 instant color slides, shoot -> the print appears in the inventory and the slide count drops to 11.
+- [ ] **EX-31 print merging:** shoot with a photo already in the inventory -> they become a stack; with a stack -> the print goes on top; with a full inventory -> the print drops.
+- [ ] **EX-32 cooldown:** shooting twice quickly -> the second waits about 2 seconds.
 - [ ] **EX-33 slides only:** instant slides don't fit a normal camera's film slot, and film doesn't fit the instant camera.
-- [ ] **EX-34 high sensitivity:** a high-sensitivity slide in a dim room → brighter, grainier than a normal slide.
+- [ ] **EX-34 high sensitivity:** a high-sensitivity slide in a dim room -> brighter, grainier than a normal slide.
 
 Expanded:
-- [ ] **EX-40 lenses:** telescopic lens → zoom 200-300mm; panoramic lens → 10-18mm.
+- [ ] **EX-40 lenses:** telescopic lens -> zoom 200-300mm; panoramic lens -> 10-18mm.
 - [ ] **EX-41 filters:** each Expanded filter fits the filter slot and changes the viewfinder; Shift on the item shows its tooltip.
   - Flip lense failed, sky fails to render upside down
-- [ ] **EX-42 palette films:** shoot, develop and print each of Game Boy, NES, C64, CGA film → the photo uses only that palette's colors.
+- [ ] **EX-42 palette films:** shoot, develop and print each of Game Boy, NES, C64, CGA film -> the photo uses only that palette's colors.
 - [ ] **EX-43 hicap:** hicap film shows 32 frames on the counter.
 - [ ] **EX-44 hires:** a hires photo in a 3x3 frame is visibly sharper than a normal one.
 - [ ] **EX-45 instant slides:** palette and hires instant slides load into the Instant Camera and print in their palette / at higher resolution.
-- [ ] **EX-46 Create developing:** an exposed Expanded film through spouts → developed film with its frames.
+- [ ] **EX-46 Create developing:** an exposed Expanded film through spouts -> developed film with its frames.
 - [ ] **EX-47 Expanded loot:** fresh village houses (plains, desert, savanna, snowy) sometimes hold palette films, some pre-exposed with pictures; a fresh dungeon sometimes has the antialias filter.
 - [ ] **EX-48 JEI:** JEI shows the Expanded recipes and the 8 Create developing recipes.
 
 Before deploying 1.0.3:
-- [ ] **EX-50 old world:** load a copy of the server world (winecraft) with the new jar → no crash; note what happened to 1.6.0 cameras, photos, wall photographs and lightrooms (expected: blank photos, empty cameras, wall photographs gone).
+- [ ] **EX-50 old world:** load a copy of the server world (winecraft) with the new jar -> no crash; note what happened to 1.6.0 cameras, photos, wall photographs and lightrooms (expected: blank photos, empty cameras, wall photographs gone).
 
 ## 8. History
 
@@ -374,3 +383,11 @@ Before deploying 1.0.3:
   1.0.8.
 - 2026-10-19: `-03` and `-04` fixes written up in 3.6; EX-25 added for `-04`.
 - 2026-10-25: leftovers cleared (the 1.6.0 config backup and the Exposure-Create Compatibility pack, section 4).
+- 2026-11-17: the hand `MissingMappingsEvent` in `ExposureExtras` is gone (design_rules V-06): the
+  `creativeengineering:<tier>_camera_bag` ids are `replaces` entries in `data/exposureextras/swaps/owner_namespace.json`,
+  read by Creative Common's swap lists.
+
+Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
+
+- 2026-11-10: The mod id before the naming-rule rename (2026-11-10) (development/exposureBackport/src/extras/java/com/SaintAlfonzo/exposureextras/ExposureExtras.java)
+- 2026-11-10: <p>Mod id {@code exposure_extras} until 2026-11-10 (namespace_move.md D-EXPO, naming rule) (development/exposureBackport/src/extras/java/com/SaintAlfonzo/exposureextras/ExposureExtras.java)

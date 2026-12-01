@@ -1,7 +1,6 @@
 // priority: -100
-// Creative Common since 2026-11-06 (plan_cb_polish.md 2: the effect frameworks live in Common, the rows with the jar
-// that owns the gear: Creative Equipment's kubejs_startup/creativeequipment/gear_effects.js). Was Creative Brewing's,
-// before that the pack's startup_scripts/func/tool_effects.js. Common rebuild + restart.
+// Creative Common (plan_cb_polish.md 2: the effect frameworks live in Common, the rows with the jar that owns the
+// gear: Creative Equipment's kubejs_startup/creativeequipment/gear_effects.js). Common rebuild + restart.
 //   ^ load after _lib/item_dict.js (priority 0) — same load-order gotcha as
 //   armor_effects.js / tune_tools.js / tune_armor.js (see [[tune-tools-func]]).
 // ─────────────────────────────────────────────────────────────────────────────
@@ -69,12 +68,13 @@ console.log('Tool Effects framework loading')
 	// with an actual finite duration instead of "(infinite)" - onHit effects aren't
 	// continuously refreshed, so the real configured duration is what the target sees.
 	function buildOnHitTooltipLines(effects) {
-		var lines = ['§7On hit, inflicts to target:']
+		var text = global.armorEffects._textCode()
+		var lines = [text + 'On hit, inflicts to target:']
 		effects.forEach(spec => {
 			var d = global.armorEffects._describe(spec)
 			var seconds = spec.duration / 20
 			var durationText = (seconds === Math.floor(seconds) ? seconds : seconds.toFixed(1)) + ' sec.'
-			lines.push('§7- §' + d.color + d.name + ' §7(' + durationText + ')')
+			lines.push(text + '- §' + d.color + d.name + ' ' + text + '(' + durationText + ')')
 		})
 		return lines
 	}

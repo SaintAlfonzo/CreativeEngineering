@@ -24,6 +24,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.ToolActions;
@@ -34,13 +35,12 @@ import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * Player use of a salt lick. Goes through events rather than the block because stage 0 is The Salt's block: lick with
- * both hands empty, honeycomb to wax, an axe to unwax, salt to restore one stage (by hand and by dispenser).
+ * Player use of a salt lick, and the placement that makes a Rock Salt Block a lick (stage 0, {@link PlacedRockSaltBlock}). Lick with
+ * both hands empty, honeycomb to wax, an axe to unwax, Rock Salt to restore one stage (by hand and by dispenser;
+ * plan_post_scratch_1115 G2b).
  */
 public final class SaltEvents {
     public static final TagKey<EntityType<?>> SALT_LICKERS = TagKey.create(Registry.ENTITY_TYPE_REGISTRY, new ResourceLocation("creativedelight", "salt_lickers"));
-    private static final ResourceLocation SALT_ITEM_ID = new ResourceLocation("salt", "salt");
-    private static final ResourceLocation SALT_DUST_ID = new ResourceLocation("vintagedelight", "salt_dust");
 
     private SaltEvents() {
     }
@@ -49,6 +49,35 @@ public final class SaltEvents {
         if (!event.getLevel().isClientSide() && event.getEntity() instanceof PathfinderMob mob && mob.getType().is(SALT_LICKERS)) {
             mob.goalSelector.addGoal(4, new StayNearSaltGoal(mob));
         }
+    }
+
+    /**
+     * Any Rock Salt Block set in a loaded level becomes stage 0 of a salt lick, the placed twin of The Salt's block
+     * (plan_post_scratch_1115 G11): players, fake players (Create's Deployer), dispensers, Create's Schematicannon,
+     * commands. Called from {@code BlockPlaceLickMixin} on {@code BlockBehaviour.onPlace}, which runs only for blocks set
+     * in a full chunk on the server (after Forge's place event for item placement). World generation writes proto
+     * chunks, which never call it, so generated Rock Salt Blocks stay The Salt's block. A piston or a Create contraption
+     * moving a block is not a placement and keeps the block it carries.
+     */
+    public static void afterPlace(Block self, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
+        if (isMoving || level.isClientSide() || self != rockBlock() || oldState.is(Blocks.MOVING_PISTON)) {
+            return;
+        }
+        level.setBlock(pos, HHSaltRegistry.PLACED_ROCK_SALT.get().defaultBlockState(), Block.UPDATE_ALL);
+    }
+
+    private static Block rockCache;
+
+    private static Block rockBlock() {
+        Block rock = rockCache;
+        if (rock == null) {
+            rock = SaltLick.saltBlock();
+            if (rock == null) {
+                rock = Blocks.AIR;
+            }
+            rockCache = rock;
+        }
+        return rock == Blocks.AIR ? null : rock;
     }
 
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
@@ -79,7 +108,6 @@ public final class SaltEvents {
             }
             succeed(event, level);
         } else if (SaltLick.isSalt(stack) && SaltLick.restored(block) != null) {
-            // On a full lick this does not fire: salt dust's own click puts a layer on top (B7).
             if (!level.isClientSide()) {
                 SaltLick.refill(level, pos, state, 1);
                 consume(player, stack);
@@ -108,22 +136,19 @@ public final class SaltEvents {
     }
 
     /**
-     * Salt (and, since plan_bugfix_1114 3.7, Vintage Delight salt dust) in a dispenser facing a salt lick: a worn stage is
-     * restored one stage (waxed or not, the same refill as by hand), a full one gets a salt layer on top (B7,
-     * plan_post_scratch_1115). Any other target falls through to the behaviour already registered (The Salt's: melt a
-     * frozen block, a layer on air, else drop).
+     * Rock Salt in a dispenser facing a worn salt lick restores one stage (waxed or not, the same refill as by hand;
+     * plan_post_scratch_1115 G2b). Any other target falls through to the behavior already registered (a plain drop).
+     * Salt dust is no longer wrapped: it keeps The Salt's melting dispense (G6-10).
      */
     public static void registerDispenser() {
-        registerDispenser(ForgeRegistries.ITEMS.getValue(SALT_ITEM_ID));
-        registerDispenser(ForgeRegistries.ITEMS.getValue(SALT_DUST_ID));
+        registerDispenser(ForgeRegistries.ITEMS.getValue(SaltLick.ROCK_SALT_ID));
     }
 
     private static void registerDispenser(Item salt) {
         if (salt == null || salt == Items.AIR) {
             return;
         }
-        // Wrap the behaviour already there (Salt's melting dispense for salt:salt), so a target that is not a lick
-        // still gets it instead of a plain drop.
+        // Wrap the behavior already there, so a target that is not a worn lick still gets it.
         java.util.Map<Item, DispenseItemBehavior> registry = ObfuscationReflectionHelper.getPrivateValue(DispenserBlock.class, null, "f_52661_");
         DispenseItemBehavior previous = registry == null ? null : registry.get(salt);
         DispenserBlock.registerBehavior(salt, new DefaultDispenseItemBehavior() {
@@ -134,23 +159,19 @@ public final class SaltEvents {
                 Level level = source.getLevel();
                 BlockState state = level.getBlockState(target);
                 Block block = state.getBlock();
-                if (SaltLick.isLickable(block) || SaltLick.isWaxed(block)) {
-                    boolean done = SaltLick.restored(block) != null
-                            ? SaltLick.refill(level, target, state, 1) == 0
-                            : SaltLick.addLayerOnTop(level, target);
-                    if (done) {
-                        stack.shrink(1);
-                        return stack;
-                    }
+                if (SaltLick.restored(block) != null && SaltLick.refill(level, target, state, 1) == 0) {
+                    stack.shrink(1);
+                    return stack;
                 }
                 return previous != null ? previous.dispense(source, stack) : super.execute(source, stack);
             }
         });
     }
 
-    /** The hint line (S6): every unwaxed stage, stage 0 included. Fires on the client only. */
+    /** The hint line (S6): every unwaxed stage, and the Rock Salt Block that becomes stage 0. Fires on the client only. */
     public static void onTooltip(ItemTooltipEvent event) {
-        if (event.getItemStack().getItem() instanceof BlockItem item && SaltLick.isLickable(item.getBlock())) {
+        if (event.getItemStack().getItem() instanceof BlockItem item
+                && (SaltLick.isLickable(item.getBlock()) || item.getBlock() == SaltLick.saltBlock())) {
             event.getToolTip().add(Component.translatable(HearthAndHarvestMod.MODID + ".salt_lick.hint").withStyle(ChatFormatting.GRAY));
         }
     }

@@ -11,6 +11,58 @@ matching (3.8), the CEConfig `[worldgen]` section with its debug density (3.9) a
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=b1b842fc3757 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 45 open TODO rows (Planned 5, In Progress 4, Testing 36), 4 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `structures/metas #2` | Planned | S C P | More raft and wreckage variants |
+| `structures/rates-and-groups #1` | Planned | S P T | Nether, End and underground grouping pass |
+| `structures/rates-and-groups #2` | Planned | S P T | Tuning pass after the scratch run |
+| `structures/rates-and-groups #8` | Planned | S | Advanced Peripherals structures |
+| `structures/testing #1` | Planned | C | Client test list 8.0.11 |
+| `blocks/new #12` | In Progress | S P T | Rare ice: hide it, make it configurable |
+| `structures/contents #2` | In Progress | S P | River tree and driftwood cleanup |
+| `structures/earthfill #18` | In Progress | S | Earth fill checked on the placed blocks |
+| `structures/rates-and-groups #13` | In Progress | S P | Underground starts counted as missing in the census |
+| `farming/trees #2` | Testing | S+ P T | Acacia stumps and fallen logs |
+| `pack/server #3` | Testing | S~ P | End teleports into unexplored terrain still stall |
+| `structures/contents #1` | Testing | S P | Move soul dungeons to the Nether |
+| `structures/contents #3` | Testing | S P T | Pillager spawners in structures |
+| `structures/contents #6` | Testing | S+ P | No illagers at a lone birch tower |
+| `structures/earthfill #3` | Testing | S P | Sunk-start candidates not tagged |
+| `structures/earthfill #4` | Testing | S P | Undead castle canceled by earth fill |
+| `structures/earthfill #5` | Testing | S P | Stone bases are opt-in |
+| `structures/earthfill #8` | Testing | S+ P | Water fill |
+| `structures/earthfill #10` | Testing | S~ | Sunk starts over-estimate the beard fill |
+| `structures/earthfill #11` | Testing | S P | Desert structures spawn in water |
+| `structures/earthfill #12` | Testing | S+ P | More water-replace checks for lakes |
+| `structures/earthfill #13` | Testing | S+ P | Override and log-level fixes the 2026-10-30 build missed |
+| `structures/earthfill #14` | Testing | S+ P T | Starts with no earth are never judged |
+| `structures/earthfill #15` | Testing | S+ P | Pruning and footprint robustness |
+| `structures/earthfill #16` | Testing | S P | Prune offending parts instead of canceling |
+| `structures/earthfill #17` | Testing | S P | Ancient crypt sunk start refused |
+| `structures/earthfill #19` | Testing | S P T | Water depth for cancels 2; desert bases counted |
+| `structures/metas #1` | Testing | S C P | Vehicle metas (caravans) |
+| `structures/metas #8` | Testing | S C P | Meta batch: sky, meteorites, temples |
+| `structures/metas #10` | Testing | S P | Part spawns inside metas |
+| `structures/metas #11` | Testing | S P | Struck desert pyramid placed without its pyramid |
+| `structures/rates-and-groups #3` | Testing | S~ P T | Strip unexplained structure weights |
+| `structures/rates-and-groups #6` | Testing | S+ P T | Fortified metas vs the locate timeout |
+| `structures/rates-and-groups #7` | Testing | S+ C P | Ocean geodes under the deepest floor |
+| `structures/rates-and-groups #9` | Testing | S P | Pool tuning switches |
+| `structures/rates-and-groups #10` | Testing | S~ P | Pyramid separation |
+| `structures/rates-and-groups #11` | Testing | S P T | Lone waystones |
+| `structures/rates-and-groups #12` | Testing | S P T | Boost Mysticrift towers 3x |
+| `structures/sky #2` | Testing | S C P | More sky metas |
+| `structures/terrain #1` | Testing | S C P | Terrain adaptation batch 4 |
+| `structures/terrain #2` | Testing | S+ P | Beardifier fill estimate |
+| `structures/terrain #5` | Testing | S+ P | Beehive structure spawns underwater in oceans, stacked twice |
+| `structures/terrain #6` | Testing | S+ C P | Ocean geodes peeking out: patch the ocean floor block type |
+| `structures/terrain #7` | Testing | S~ P | Underground jungle house spawns under oceans and floods |
+| `structures/testing #2` | Testing | S~ C P | Open ST- tests |
+<!-- generated:status_index end open_work -->
+
 Two systems cover every structure in the pack. **Structure groups** decide how often each whole structure
 (village, temple, house mod, meteorite) spawns and how far apart structures of one kind keep: every structure of a
 kind shares one grid, with its own weight and frequency on it. **Jigsaw pools** decide which pieces a structure is
@@ -20,33 +72,33 @@ there (a grassy ruin on volcanic peaks sits on basalt instead).
 
 | Part | Layer | Status |
 |---|---|---|
-| Structure groups (`structure_groups.json` + `group/*` tags) | KubeJS `structure_overrides.js` (`ServerEvents.highPriorityData`) + patcherMod `StructureFrequencies` (2 mixins) | DEPLOYED 2026-09-27 (jar md5 e58b6e57): node sim, Rhino parity and a 13-check Java test pass (`tools/test_structure_groups.sh`). Needs a rejoin (ST-17 to ST-26) |
+| Structure groups (`structure_groups.json` + `group/*` tags) | KubeJS `structure_overrides.js` (`ServerEvents.highPriorityData`) + Creative Common `StructureFrequencies` (2 mixins) | DEPLOYED 2026-09-27 (jar md5 e58b6e57): node sim, Rhino parity and a 13-check Java test pass (`tools/test_structure_groups.sh`). Needs a rejoin (ST-17 to ST-26) |
 | Migration from the old model | `tools/gen_structure_groups.py --migrate` | Done 2026-09-27: every structure within x0.89 to x1.13 of its old rate (`structure_group_migration.md`) |
-| KubeJS virtual-pack prefix fix (world creation broke without it) | patcherMod `KubeJSVirtualDataPackListMixin` | VERIFIED 2026-09-26 (world creation works, tuning applies) |
-| Jigsaw pool tuning (`pool_config.json` + `pool_tags.json`) | patcherMod `worldgen/PoolTuner` | Runs in game: report rewritten 2026-09-27 12:00, 645 pools / 3669 pieces, 12 pools retuned. Latest report (2026-10-02): 1,367 pools / 6,932 pieces, 9 retuned, Improved Pillager Outpost's pools included. Villages themselves not checked yet |
-| Lootr container swaps (`loot_container_swaps.json`) | patcherMod `LootContainerSwaps` + mixin | DEPLOYED; untested in game |
-| Searches skip removed sets (explorer maps, `/locate`) | patcherMod `ChunkGeneratorLocateMixin` + KubeJS `loot/06_dead_maps.js` | DEPLOYED (in the 16:51 jar). Emptied sets now also have no members, so searches never see them (ST-15, ST-16) |
-| Ground matching (grass/dirt bases on foreign ground) | patcherMod `worldgen/GroundMatch` + 2 mixins, CEConfig `[worldgen.ground_match]`, tags in `blocktags.js` | DEPLOYED 2026-09-27 (jar md5 729953e6), 37 headless checks pass (`tools/test_worldgen_tools.sh`). ST-27 to ST-32 |
-| Worldgen config: a switch per system, debug structure density, solver constants | CEConfig `[worldgen]` via `worldgen/WorldgenConfig`; read by the KubeJS applier and every patcherMod worldgen class | DEPLOYED 2026-09-27. Density exact for every live set (244 node checks), node and Rhino identical at x4, x0.3 and groups off. ST-33 to ST-38 |
-| `/cdevplace`: every structure or template of a filter in rows (flat-world testing) | patcherMod `worldgen/MassPlacer` | DEPLOYED 2026-09-27; filter/row/sign/alignment logic tested headless (30 checks); a real run on a scratch dedicated server placed 55 of 56 T&T structures after the watchdog fix. ST-39 to ST-42 |
+| KubeJS virtual-pack prefix fix (world creation broke without it) | Creative Common `KubeJSVirtualDataPackListMixin` | VERIFIED 2026-09-26 (world creation works, tuning applies) |
+| Jigsaw pool tuning (`pool_config.json` + `pool_tags.json`) | Creative Common `worldgen/PoolTuner` | Runs in game: report rewritten 2026-09-27 12:00, 645 pools / 3669 pieces, 12 pools retuned. Latest report (2026-10-02): 1,367 pools / 6,932 pieces, 9 retuned, Improved Pillager Outpost's pools included. Villages themselves not checked yet |
+| Lootr container swaps (`loot_container_swaps.json`) | Creative Common `LootContainerSwaps` + mixin | DEPLOYED; untested in game |
+| Searches skip removed sets (explorer maps, `/locate`) | Creative Common `ChunkGeneratorLocateMixin` + KubeJS `loot/06_dead_maps.js` | DEPLOYED (in the 16:51 jar). Emptied sets now also have no members, so searches never see them (ST-15, ST-16) |
+| Ground matching (grass/dirt bases on foreign ground) | Creative Common `worldgen/GroundMatch` + 2 mixins, CEConfig `[worldgen.ground_match]`, tags in `blocktags.js` | DEPLOYED 2026-09-27 (jar md5 729953e6), 37 headless checks pass (`tools/test_worldgen_tools.sh`). ST-27 to ST-32 |
+| Worldgen config: a switch per system, debug structure density, solver constants | CEConfig `[worldgen]` via `worldgen/WorldgenConfig`; read by the KubeJS applier and every Creative Common worldgen class | DEPLOYED 2026-09-27. Density exact for every live set (244 node checks), node and Rhino identical at x4, x0.3 and groups off. ST-33 to ST-38 |
+| `/cdevplace`: every structure or template of a filter in rows (flat-world testing) | Creative Common `worldgen/MassPlacer` | DEPLOYED 2026-09-27; filter/row/sign/alignment logic tested headless (30 checks); a real run on a scratch dedicated server placed 55 of 56 T&T structures after the watchdog fix. ST-39 to ST-42 |
 | Data-only structure mods converted to `kubejs/data` (33 jars, 56 structures) | `tools/port_structure_jars.py` | Done 2026-09-27; scratch server boots, 56 of 56 placed by `/cdevplace`, live sets match. Client untested. ST-43 |
-| Biome rules: only water structures start in oceans and rivers | `biome_rules` in `structure_groups.json` + tag `water_ok`; patcherMod `worldgen/StructureBiomeRules` + `ChunkGeneratorStructureBiomeRulesMixin`, CEConfig `structureBiomeRules` | DEPLOYED with 1.0.4 (2026-10-04); 6 Java checks, node/Rhino parity; a scratch dedicated server applied it (25 kept out). ST-44 to ST-46 |
+| Biome rules: only water structures start in oceans and rivers | `biome_rules` in `structure_groups.json` + tag `water_ok`; Creative Common `worldgen/StructureBiomeRules` + `ChunkGeneratorStructureBiomeRulesMixin`, CEConfig `structureBiomeRules` | DEPLOYED with 1.0.4 (2026-10-04); 6 Java checks, node/Rhino parity; a scratch dedicated server applied it (25 kept out). ST-44 to ST-46 |
 | Improved Pillager Outpost as a 1-in-8 tower, not a replacement; IPO template names fixed; driftwood at 0.25x | `kubejs/data/{minecraft,ipo,upgrade_aquatic}` | DEPLOYED with 1.0.4 (2026-10-04); the scratch server loaded the pools at 7:1 and created the world with the driftwood overrides. ST-47, ST-48 |
 | Monobank banks 5x rarer in villages | `pool_tags.json` tags `monobank/vault_houses` x0.18 and `monobank/vault_streets` x0.16 | DEPLOYED with 1.0.4 (2026-10-04); chance per pool computed from the 2026-10-03 pool report, not yet read back from a game load. ST-49 |
 | Driftwood: in the water at the 0.25x rate, on land about a tenth of that | Creative Worldgen `packs/upgrade_aquatic` (5 placed features gated to water; loaded only with Upgrade Aquatic since 2026-11-15) + `kubejs/data/creativeengineering` (3 land placed features + 3 biome modifiers) | DEPLOYED with 1.0.4 (2026-10-04); the 8 placement lists parse against the 1.19.2 codecs headless. ST-50 |
-| Earth fill: cancel a structure whose foundation needs too much earth over water or air | patcherMod `worldgen/EarthFill` + `ChunkGeneratorEarthFillMixin`, CEConfig `[worldgen.earth_fill]`, tags in `blocktags.js` + `worldgen/earth_fill.js` | DEPLOYED with 1.0.4 (2026-10-04); 21 headless checks + a vanilla terrain simulation. ST-51 to ST-55. Beard-aware counts, mound columns and size limits (7.3.1) BUILT 2026-10-13, DEPLOYED with 1.0.6, 48 headless checks + simulation; ST-158 to ST-162 |
-| Water fill: cancel a water structure whose water would replace too much dry ground or air | `worldgen/EarthFill` (same hook), CEConfig `[worldgen.water_fill]`, tags in `worldgen/water_fill.js` | BUILT 2026-10-08, in patcherMod 1.0.5 (in `mods/`), DEPLOYED with pack 1.0.6 (2026-10-14; built for 1.0.5, which never shipped); the jar booted in single player 2026-10-11 without mixin or KubeJS errors; 32 headless checks; defaults not calibrated. ST-56 to ST-60 |
-| Terrain adaptation by tag (none / bury / beard_thin / beard_box / **soft**) and template trim (no square pads or air notches) | patcherMod `worldgen/TerrainAdaptation` + `TemplateTrim`, 2 new mixins + the ground-match mixin, CEConfig `[worldgen.terrain_adaptation]`, tags in `worldgen/terrain_adaptation.js` + `blocktags.js` | BUILT 2026-10-09, in patcherMod 1.0.5 (in `mods/`), DEPLOYED with pack 1.0.6 (2026-10-14; built for 1.0.5, which never shipped); the jar booted in single player 2026-10-11 without mixin or KubeJS errors; 50 headless checks (soft beard equals vanilla's at skirt 8, real templates trimmed as a python read predicts); mixin targets checked against the Forge-patched SRG bytecode. ST-61 to ST-68 |
-| Meta structures: a village with 1 to 3 peaceful towers, a driftwood flotilla at sea (3.16) | `meta_structures.json` + `meta/*` tags, staged by `structure_overrides.js`; patcherMod `worldgen/MetaStructure` (structure type `creativeengineering:meta`) + `MetaFeaturePiece`, CEConfig `metaStructures` / `[worldgen.meta_structures]` | BUILT 2026-10-11, in patcherMod 1.0.5 (in `mods/`), DEPLOYED with pack 1.0.6 (2026-10-14; built for 1.0.5, which never shipped); the jar booted in single player 2026-10-11 without mixin or KubeJS errors (`structure_overrides.js` loaded `MetaStructure` and `MetaSlots`); 26 headless checks (`MetaTest`), node/Rhino parity incl. the old-jar path; a scratch dedicated server generated both (towers and driftwood in place). ST-69 to ST-76 |
-| The other 13 meta structures (ruin clusters, sunken ruins, wrecks, rafts, pillager towers/forts/camps with siege weapons, a pillager fleet), slot conversion so metas never change a structure's rate, `/locate` of structures inside metas (3.16) | the same files + patcherMod `worldgen/MetaSlots`, `ChunkGeneratorMetaLocateMixin`, `StructureCheckMetaMixin`, the conversion in `ChunkGeneratorStructureFrequencyMixin` | BUILT 2026-10-11, in patcherMod 1.0.5 (in `mods/`), DEPLOYED with pack 1.0.6 (2026-10-14; built for 1.0.5, which never shipped); the jar booted in single player 2026-10-11 without mixin or KubeJS errors; 35 headless checks (`MetaTest`), node/Rhino parity; scratch server: see 3.16. ST-84 to ST-92 |
-| Biome fits: towers in every biome their wood belongs to, Terralith included (3.17) | `biome_fits.json` + `tower`/`tower/*` tags (renamed `land/*` 2026-10-12); staged by `structure_overrides.js`; patcherMod `worldgen/StructureBiomeFits` + `StructureBiomesMixin`, CEConfig `structureBiomeFits`; rates by `gen_structure_groups.py --fit-rates` | BUILT 2026-10-11, in patcherMod 1.0.5 (in `mods/`), DEPLOYED with pack 1.0.6 (2026-10-14; built for 1.0.5, which never shipped); the jar booted in single player 2026-10-11 without mixin or KubeJS errors; 25 headless checks (`FitTest`), node/Rhino parity; two scratch dedicated server runs applied all 13 and `/locate` found 12 towers, each in a fitted biome. ST-77 to ST-83 |
-| Biome fits for every land structure: 161 structures on `land/*` biome-type and wood families, towers folded in, vanilla outpost by its dark oak, sky village over the oceans (3.17, plan 7.2) | `biome_fits.json` (29 fits) + `land/*` tags in `structure_tags.json`; `fit_keep` + capped report in `gen_structure_groups.py --fit-rates` | BUILT 2026-10-12, data only, DEPLOYED with 1.0.6 (the patcherMod 1.0.6 rebuild only renames comments); 30 headless checks (`FitTest`), node/Rhino parity, all 7 worldgen suites; a scratch dedicated server applied 29 fits to 163 structures. ST-93 to ST-101 |
+| Earth fill: cancel a structure whose foundation needs too much earth over water or air | Creative Common `worldgen/EarthFill` + `ChunkGeneratorEarthFillMixin`, CEConfig `[worldgen.earth_fill]`, tags in `blocktags.js` + `worldgen/earth_fill.js` | DEPLOYED with 1.0.4 (2026-10-04); 21 headless checks + a vanilla terrain simulation. ST-51 to ST-55. Beard-aware counts, mound columns and size limits (7.3.1) BUILT 2026-10-13, DEPLOYED with 1.0.6, 48 headless checks + simulation; ST-158 to ST-162 |
+| Water fill: cancel a water structure whose water would replace too much dry ground or air | `worldgen/EarthFill` (same hook), CEConfig `[worldgen.water_fill]`, tags in `worldgen/water_fill.js` | BUILT 2026-10-08, in Creative Common 1.0.5 (in `mods/`), DEPLOYED with pack 1.0.6 (2026-10-14; built for 1.0.5, which never shipped); the jar booted in single player 2026-10-11 without mixin or KubeJS errors; 32 headless checks; defaults not calibrated. ST-56 to ST-60 |
+| Terrain adaptation by tag (none / bury / beard_thin / beard_box / **soft**) and template trim (no square pads or air notches) | Creative Common `worldgen/TerrainAdaptation` + `TemplateTrim`, 2 new mixins + the ground-match mixin, CEConfig `[worldgen.terrain_adaptation]`, tags in `worldgen/terrain_adaptation.js` + `blocktags.js` | BUILT 2026-10-09, in Creative Common 1.0.5 (in `mods/`), DEPLOYED with pack 1.0.6 (2026-10-14; built for 1.0.5, which never shipped); the jar booted in single player 2026-10-11 without mixin or KubeJS errors; 50 headless checks (soft beard equals vanilla's at skirt 8, real templates trimmed as a python read predicts); mixin targets checked against the Forge-patched SRG bytecode. ST-61 to ST-68 |
+| Meta structures: a village with 1 to 3 peaceful towers, a driftwood flotilla at sea (3.16) | `meta_structures.json` + `meta/*` tags, staged by `structure_overrides.js`; Creative Common `worldgen/MetaStructure` (structure type `creativeengineering:meta`) + `MetaFeaturePiece`, CEConfig `metaStructures` / `[worldgen.meta_structures]` | BUILT 2026-10-11, in Creative Common 1.0.5 (in `mods/`), DEPLOYED with pack 1.0.6 (2026-10-14; built for 1.0.5, which never shipped); the jar booted in single player 2026-10-11 without mixin or KubeJS errors (`structure_overrides.js` loaded `MetaStructure` and `MetaSlots`); 26 headless checks (`MetaTest`), node/Rhino parity incl. the old-jar path; a scratch dedicated server generated both (towers and driftwood in place). ST-69 to ST-76 |
+| The other 13 meta structures (ruin clusters, sunken ruins, wrecks, rafts, pillager towers/forts/camps with siege weapons, a pillager fleet), slot conversion so metas never change a structure's rate, `/locate` of structures inside metas (3.16) | the same files + Creative Common `worldgen/MetaSlots`, `ChunkGeneratorMetaLocateMixin`, `StructureCheckMetaMixin`, the conversion in `ChunkGeneratorStructureFrequencyMixin` | BUILT 2026-10-11, in Creative Common 1.0.5 (in `mods/`), DEPLOYED with pack 1.0.6 (2026-10-14; built for 1.0.5, which never shipped); the jar booted in single player 2026-10-11 without mixin or KubeJS errors; 35 headless checks (`MetaTest`), node/Rhino parity; scratch server: see 3.16. ST-84 to ST-92 |
+| Biome fits: towers in every biome their wood belongs to, Terralith included (3.17) | `biome_fits.json` + `tower`/`tower/*` tags (renamed `land/*` 2026-10-12); staged by `structure_overrides.js`; Creative Common `worldgen/StructureBiomeFits` + `StructureBiomesMixin`, CEConfig `structureBiomeFits`; rates by `gen_structure_groups.py --fit-rates` | BUILT 2026-10-11, in Creative Common 1.0.5 (in `mods/`), DEPLOYED with pack 1.0.6 (2026-10-14; built for 1.0.5, which never shipped); the jar booted in single player 2026-10-11 without mixin or KubeJS errors; 25 headless checks (`FitTest`), node/Rhino parity; two scratch dedicated server runs applied all 13 and `/locate` found 12 towers, each in a fitted biome. ST-77 to ST-83 |
+| Biome fits for every land structure: 161 structures on `land/*` biome-type and wood families, towers folded in, vanilla outpost by its dark oak, sky village over the oceans (3.17, plan 7.2) | `biome_fits.json` (29 fits) + `land/*` tags in `structure_tags.json`; `fit_keep` + capped report in `gen_structure_groups.py --fit-rates` | BUILT 2026-10-12, data only, DEPLOYED with 1.0.6 (the Creative Common 1.0.6 rebuild only renames comments); 30 headless checks (`FitTest`), node/Rhino parity, all 7 worldgen suites; a scratch dedicated server applied 29 fits to 163 structures. ST-93 to ST-101 |
 | Way signs in `group/way_signs` at their current rate; every `settlements` member (metas, fortified villages included) a sign destination (3.21, plan 7.1) | `group/way_signs` tag + group entry; `structure_overrides.js` adds `group/settlements` to `#supplementaries:way_sign_destinations`; `RUNTIME_BIOME_TAGS` in `gen_structure_groups.py` | BUILT 2026-10-12, data only, DEPLOYED with 1.0.6; node sim clean. ST-127 to ST-130 |
 | Standalone structures folded into groups: statues and cats -> `ruins`, It Takes a Pillage -> `pillager_settlements`, Nether ruins -> new `nether_ruins`, Hopo's fossils -> `ocean_ruins`, fresh watchtower -> `remote` (3.20, plan 7.1) | `group/*` tags in `structure_tags.json`, rates in `structure_groups.json` (sync) | BUILT 2026-10-12, data only, DEPLOYED with 1.0.6; node sim clean. ST-117 to ST-123 |
-| Entrance dungeons: YUNG's zombie and spider dungeons in `group/entrance_dungeons`, land only, with a surface check so a crypt staircase or cave mouth never comes up in water (3.19, plan 7.1) | `group/entrance_dungeons` + `surface_check` tags, `biome_rules.water.surface_check`; patcherMod `StructureBiomeRules.surfaceCheck` via `ChunkGeneratorStructureBiomeRulesMixin` | BUILT 2026-10-12 in patcherMod 1.0.6, DEPLOYED with 1.0.6; builds, node sim clean; not run in game. ST-112 to ST-116 |
-| Replacements (a member takes a share of another member's slots) and `group/witch_huts`: YUNG's hut, witch circle, witch village, and the vanilla swamp hut in 10% of YUNG's hut slots, swamps only (3.18, plan 7.1) | `replaces` + `share` in `structure_groups.json`, staged by `structure_overrides.js`; patcherMod `worldgen/MetaSlots` (conversion, biome narrowing, `/locate`), CEConfig `structureReplacements`; YUNG's "Disable Vanilla Witch Huts" = false | BUILT 2026-10-12 in patcherMod 1.0.6, DEPLOYED with 1.0.6; 7 new headless checks (`MetaTest` 55), node/Rhino parity incl. the replacement table and the old-jar path; not run in game. ST-102 to ST-111 |
-| Fixes from the scratch run (3.23): pool order fixed per seed, code-added village pieces kept on reload, ground match over deep structures, driftwood on banks, cave fit for the 3 deep dungeons, stone bases in earth fill | patcherMod `PoolTuner`, `GroundMatch`, `EarthFill`, CEConfig `[worldgen.pools] canonicalOrder`; `biome_fits.json` + `structure_tags.json` (`land/any/deep`); `kubejs/data/upgrade_aquatic` driftwood; `earth_fill/stone_base` tags | DEPLOYED with 1.0.7 (2026-10-18, patcherMod 1.0.7 + kubejs data). Offline checks pass (PoolTunerTest new, 10 checks); ST-191 to ST-198 pending |
-| Earth fill on water, camp plinths, metas off coasts (7.5): the footprint water share (`maxWaterSurplus` 0.5; 0 since 2026-10-30), sunk-start beard for the 6 Campsite camps (start height -4), `avoidCoasts` switch (off; on since 2026-10-30, scratch queue SQ-WG30-E01, E02) | patcherMod `worldgen/EarthFill`, `worldgen/TerrainAdaptation` (`terrain_adaptation/sunk_start`), `worldgen/MetaStructure` (`coast_river` biome tag, `meta/coast_ok`); CEConfig `[worldgen.earth_fill] maxWaterSurplus`, `[worldgen.meta_structures] avoidCoasts` | BUILT 2026-10-19 (patcherMod 1.0.9), scratch-tested (ST-199 to ST-205, testing/structures/12_earth_fill_camps.md); DEPLOYED with 1.0.9 (2026-10-19 15:54) |
+| Entrance dungeons: YUNG's zombie and spider dungeons in `group/entrance_dungeons`, land only, with a surface check so a crypt staircase or cave mouth never comes up in water (3.19, plan 7.1) | `group/entrance_dungeons` + `surface_check` tags, `biome_rules.water.surface_check`; Creative Common `StructureBiomeRules.surfaceCheck` via `ChunkGeneratorStructureBiomeRulesMixin` | BUILT 2026-10-12 in Creative Common 1.0.6, DEPLOYED with 1.0.6; builds, node sim clean; not run in game. ST-112 to ST-116 |
+| Replacements (a member takes a share of another member's slots) and `group/witch_huts`: YUNG's hut, witch circle, witch village, and the vanilla swamp hut in 10% of YUNG's hut slots, swamps only (3.18, plan 7.1) | `replaces` + `share` in `structure_groups.json`, staged by `structure_overrides.js`; Creative Common `worldgen/MetaSlots` (conversion, biome narrowing, `/locate`), CEConfig `structureReplacements`; YUNG's "Disable Vanilla Witch Huts" = false | BUILT 2026-10-12 in Creative Common 1.0.6, DEPLOYED with 1.0.6; 7 new headless checks (`MetaTest` 55), node/Rhino parity incl. the replacement table and the old-jar path; not run in game. ST-102 to ST-111 |
+| Fixes from the scratch run (3.23): pool order fixed per seed, code-added village pieces kept on reload, ground match over deep structures, driftwood on banks, cave fit for the 3 deep dungeons, stone bases in earth fill | Creative Common `PoolTuner`, `GroundMatch`, `EarthFill`, CEConfig `[worldgen.pools] canonicalOrder`; `biome_fits.json` + `structure_tags.json` (`land/any/deep`); `kubejs/data/upgrade_aquatic` driftwood; `earth_fill/stone_base` tags | DEPLOYED with 1.0.7 (2026-10-18, Creative Common 1.0.7 + kubejs data). Offline checks pass (PoolTunerTest new, 10 checks); ST-191 to ST-198 pending |
+| Earth fill on water, camp plinths, metas off coasts (7.5): the footprint water share (`maxWaterSurplus` 0.5; 0 since 2026-10-30), sunk-start beard for the 6 Campsite camps (start height -4), `avoidCoasts` switch (off; on since 2026-10-30, scratch queue SQ-WG30-E01, E02) | Creative Common `worldgen/EarthFill`, `worldgen/TerrainAdaptation` (`terrain_adaptation/sunk_start`), `worldgen/MetaStructure` (`coast_river` biome tag, `meta/coast_ok`); CEConfig `[worldgen.earth_fill] maxWaterSurplus`, `[worldgen.meta_structures] avoidCoasts` | BUILT 2026-10-19 (Creative Common 1.0.9), scratch-tested (ST-199 to ST-205, testing/structures/12_earth_fill_camps.md); DEPLOYED with 1.0.9 (2026-10-19 15:54) |
 
 **Open first:** [structure_groups.json](../kubejs/generation_scripts/worldgen/structure_groups.json) (every rate),
 [structure_tags.json](../kubejs/generation_scripts/worldgen/structure_tags.json) (`group/*` = who shares a grid),
@@ -64,7 +116,7 @@ and the offline estimate [structure_group_estimates.md](../kubejs/generation_scr
 - Where a structure may spawn: a biome fit (3.17): its biome list in `biome_fits.json`, the structure in the fit's tag
   in `structure_tags.json`, then `python3 tools/gen_structure_groups.py --fit-rates`.
 - Per village house: `current` weight / `enabled` in `pool_config.json`, or a `multiplier` in `pool_tags.json`.
-- Lootr: block → vanilla container pairs in `loot_container_swaps.json`.
+- Lootr: block -> vanilla container pairs in `loot_container_swaps.json`.
 - `config/creativeengineering-common.toml` `[worldgen]` (also in Create's config screen), the layer above the JSON tables:
   - `[worldgen.systems]`: one on/off per system (structureGroups, structureFrequencies, poolTuning, lootContainerSwaps,
     biomeLayout, deadPlacementFilter, groundMatch, structureBiomeRules, structureBiomeFits, earthFill,
@@ -79,6 +131,9 @@ and the offline estimate [structure_group_estimates.md](../kubejs/generation_scr
 - Terrain around a structure (3.15): the structure tags `creativeengineering:terrain_adaptation/{none,bury,beard_thin,beard_box,soft}`
   and `creativeengineering:template_trim` in `worldgen/terrain_adaptation.js`; pad / plant blocks: the
   `creativeengineering:template_trim/*` block tags in `blocktags.js`; soft skirt width: `[worldgen.terrain_adaptation] skirtBump`.
+  Entries for the structure datapacks ported into `kubejs/data/<ns>` (no mod of that id) stay in these tags through
+  `global.has.datapack(ns)` in the tag helper's absent-mod filter (worldgen tags only; plan_bugfix_r1118.md B2,
+  `terrain-adaptation #1`); before 2026-11-18 about 520 entries were dropped as absent mods. Cause of the first-load miss (2026-11-28, plan_scratch_fixes_r1126q.md C1): KubeJS 1902.6 runs the tag handlers in `PreTagEventJS.handle` inside `ServerScriptManager.wrapResourceManager`, before `loadResources`, so the namespace set was still empty; Creative Common's `mixin/KubeJSServerScriptsNamespacesMixin` captures the namespaces at `reloadScriptManager` HEAD. Agent note: [kubejs-pretag-before-loadresources.md](agent_notes/kubejs-pretag-before-loadresources.md).
 - Meta structures (3.16): definitions in `meta_structures.json` (`share` = the share of its anchors' slots a meta takes),
   who may take part in the `meta/*` tags of `structure_tags.json`; `[worldgen.systems] metaStructures`,
   `[worldgen.meta_structures] log`.
@@ -151,7 +206,7 @@ still the migration fit, so each group's rate changed by (old spacing / new spac
 x0.25, boats x0.73, remote x1.13, surface dungeons x1.27, ruins x1.9, sky x2.9, the other two unchanged.
 Per-biome detail and holes: [structures_by_biome.md](structures_by_biome.md) (last regenerated 2026-10-12, before 7.4).
 Member counts and grids refreshed 2026-10-14 from the world-load report (counts include each group's meta structures;
-some grids were changed after the 09-27 hand pass, see the history).
+some grids were changed after the 2026-09-27 hand pass, see the history).
 
 Standalone (73 structures): nether, End, underground (dungeons, ancient city, mineshafts, Terralith and Philip's
 underground sets, buried treasure), strongholds, Hopo's fossils, way signs, ruined portals (all off),
@@ -161,12 +216,12 @@ cabins and C.C.C.'s piglin camp (Nether, 7.4.6); `eugene:castle` is registered b
 ### 2.3 How a group places structures
 
 - **Slots:** one per `spacing x spacing` chunk cell, at least `separation` chunks from the cell edge, so two members
-  never start closer than `separation + 1` chunks (start to start: a village's edge can still reach its neighbour's
+  never start closer than `separation + 1` chunks (start to start: a village's edge can still reach its neighbor's
   when both are wide).
 - **Who:** the members that fit the biome at the slot compete by `weight` (vanilla: a pick that can't generate there
   falls through to the next).
 - **Frequency:** the winner then spawns with chance `frequency`. A miss leaves the slot **empty**: no fall-through, so
-  lowering one member never makes another more common. Rolled by patcherMod from (seed, chunk, structure), the same
+  lowering one member never makes another more common. Rolled by Creative Common from (seed, chunk, structure), the same
   roll `/locate` uses.
 - **Rate:** where a member is alone in its biome it gets `frequency / spacing^2` structures per chunk^2 ("alone: 1 per N"
   in the report); where members share a biome they split the slots by weight. `structure_group_estimates.md` works
@@ -185,7 +240,7 @@ draw; now it's 0, and a vanilla desert house goes from 0.9% to 1.5%.
 
 ## 3. What the pack changes
 
-### 3.1 Structure groups (KubeJS + patcherMod)
+### 3.1 Structure groups (KubeJS + Creative Common)
 
 - `tools/gen_structure_config.py` builds the read-only baseline `structure_config.json` from the jars, `kubejs/data`,
   the vanilla table and the code-registered table (set definitions, members, biomes, `blocked` notes, and a
@@ -195,15 +250,15 @@ draw; now it's 0, and a vanilla desert house goes from 0.9% to 1.5%.
 - At every world load, `kubejs/server_scripts/worldgen/structure_overrides.js` (in `ServerEvents.highPriorityData`):
   writes each group as `creativeengineering:group/<name>`; rewrites every original set a structure left (a set with no
   live member gets no structures and frequency 0); writes standalone sets that differ from their default; hands the
-  frequency table to patcherMod (`StructureFrequencies.stage`); rewrites `structure_tag_report.md`.
-- patcherMod `worldgen/StructureFrequencies` freezes that table at `ServerAboutToStartEvent` against the loaded
+  frequency table to Creative Common (`StructureFrequencies.stage`); rewrites `structure_tag_report.md`.
+- Creative Common `worldgen/StructureFrequencies` freezes that table at `ServerAboutToStartEvent` against the loaded
   registries (log: `[structure-frequency] N structure(s) in M set(s) roll a frequency below 1`).
   `ChunkGeneratorStructureFrequencyMixin` rolls a member right before its start is stored in
   `ChunkGenerator#tryGenerateStructure` (`m_223104_`) and vetoes the rest of that slot on a miss;
   `StructureCheckFrequencyMixin` answers `StructureCheck#canCreateStructure` (`m_226755_`, the `/locate` / map
   prediction) with the same roll.
 - **Any config error applies nothing** (every structure uses its mod default), logged and listed in the report: unknown
-  id or tag, a structure in two groups, a bad field or value, an invalid placement. An old patcherMod jar (no
+  id or tag, a structure in two groups, a bad field or value, an invalid placement. An old Creative Common jar (no
   `StructureFrequencies`) also applies nothing, since a group without its frequencies would spawn every member at full
   rate. A stale standalone entry for a structure that moved into a group is only a warning.
 - It only ever writes structure_set documents, never the structure itself (see 4).
@@ -249,7 +304,7 @@ Until 2026-10-12 the three blocked vanilla temples were kept out of the groups i
 replacement of its YUNG's version (3.18); the blocked stronghold and fortress are standalone. In `minecraft:nether_complexes`, a cell that picks the
 blocked fortress falls through to the bastion. Tune the YUNG's replacements instead.
 
-### 3.5 Jigsaw pool tuning (patcherMod)
+### 3.5 Jigsaw pool tuning (Creative Common)
 
 - `worldgen/PoolTuner` runs on `ServerAboutToStartEvent` at LOWEST priority, after every mod has injected its
   houses. It reads every live pool, merges `pool_config.json` (game-written: new pools/pieces appear with
@@ -263,11 +318,11 @@ blocked fortress falls through to the bastion. Tune the YUNG's replacements inst
 - Since 1.0.7 (DEPLOYED 2026-10-18, 3.23): every pool is first sorted into a stable order (`[worldgen.pools]
   canonicalOrder`), and pieces added in code get the world's processor lists, so they survive a chunk reload.
 
-### 3.6 Lootr container swaps (patcherMod)
+### 3.6 Lootr container swaps (Creative Common)
 
 Lootr only converts vanilla chests, barrels, trapped chests and shulker boxes. `loot_container_swaps.json` turns a
 listed block that a structure template places **with a loot table** into a vanilla container (facing kept), which
-Lootr then converts: IE crates and Farmer's Delight cabinets/baskets → barrel, PneumaticCraft reinforced chest →
+Lootr then converts: IE crates and Farmer's Delight cabinets/baskets -> barrel, PneumaticCraft reinforced chest ->
 chest. Hook: `mixin/StructureTemplateLootSwapMixin` at the return of Forge's `StructureTemplate.processBlockInfos`,
 which every template placement goes through. `loot_container_audit.md` (re-run 2026-10-02: 3,874 loot containers)
 leaves only Nullscape's phantom-hive droppers, Monobank's bank blocks and Unwrecked Ships' trap dispensers (12, like
@@ -317,7 +372,7 @@ vanilla jungle-temple dispensers) unconverted, on purpose.
 placed features; Nullscape replaces `minecraft:end_cities`; HopoBetterUnderwaterRuins replaces `minecraft:shipwrecks`
 (spacing 12) and moves both shipwrecks onto beaches and rivers. The scanner reads these, so `original` already shows them.
 
-### 3.8 Ground matching (patcherMod, added 2026-09-27)
+### 3.8 Ground matching (Creative Common, added 2026-09-27)
 
 Structures carry the ground they were built on. Philip's `ancient_ruins` (46 templates) and `ancient_towers` (9) sit on
 a grass + dirt pad: about half of every template's bottom two layers is `grass_block`/`dirt`. Both spawn in
@@ -334,8 +389,8 @@ Rather than dropping those structures from the biome (the first idea) or shippin
    `processBlockInfos`, the same hook as the Lootr swaps. Template placements outside a structure start (structure
    blocks, `/place template`) are left alone.
 2. For the chunk being placed (the on/off switch is `[worldgen.systems] groundMatch`), `GroundMatch` samples the **natural ground**: the top solid block of each column
-   (ocean-floor heightmap, skipping leaves/logs/cactus and other `ground_match/not_ground` blocks that neighbours'
-   trees spill in) and the 3 blocks under it. The grid covers this chunk (every 2nd column) and its 8 neighbours (every
+   (ocean-floor heightmap, skipping leaves/logs/cactus and other `ground_match/not_ground` blocks that neighbors'
+   trees spill in) and the 3 blocks under it. The grid covers this chunk (every 2nd column) and its 8 neighbors (every
    4th), about 190 columns, and skips every column any structure piece covers, including the structure being placed.
 3. Each **family** (a block tag; default `creativeengineering:ground_match/grass` = grass block, dirt, coarse dirt,
    podzol, rooted dirt, mycelium) is **native** when at least `nativeShare` (35%) of the sampled tops belong to it.
@@ -477,7 +532,7 @@ keeps its own biome list, minus those biomes.
   - Terralith's 12 `zpointer/*` dummies (in no set)
 
   The game logs the list as `[structure-biome-rules] water: ... kept out: ...`.
-- **How:** `structure_overrides.js` resolves the tag and stages `{biomes, allow ids}` to patcherMod
+- **How:** `structure_overrides.js` resolves the tag and stages `{biomes, allow ids}` to Creative Common
   `StructureBiomeRules`. At ServerAboutToStart, that class resolves the biome tags against the loaded registry and
   covers every registered structure, including ones from mods that no config knows yet.
   `ChunkGeneratorStructureBiomeRulesMixin` narrows the valid-biome predicate that `tryGenerateStructure` hands to
@@ -597,10 +652,10 @@ a river goes with its villagers, an animal pen with its animals and tree. The ji
 junctions (vanilla gives each child a first junction at its parent's jigsaw block, and the parent a matching one, the
 next block over, with the opposite deltaY; pieces are listed parents first); the parent forgets its junction to the
 dropped piece, so no beard bump is left at the street's end. The street leading there stays as a dead end. The first
-piece (the town centre) is never dropped. Then the rest is judged as a whole as usual, by its own size, and can still
+piece (the town center) is never dropped. Then the rest is judged as a whole as usual, by its own size, and can still
 be cancelled. Its size is the pruned start's, so pruning can move a start down a size class and judge it by the
-smaller limits (a large savanna village that lost its pet shop was cancelled as medium on 40 mound columns, Phase 7
-3.3); that is accepted (user, 2026-10-19). The `type/*` tags of `structure_tags.json` are real structure tags since
+smaller limits (a large savanna village that lost its pet shop was canceled as medium on 40 mound columns, Phase 7
+3.3); that is accepted (owner, 2026-10-19). The `type/*` tags of `structure_tags.json` are real structure tags since
 2026-10-19 (`structure_overrides.js` adds them with the `meta/*` tags); before that `earth_fill/prune` was empty in game
 and nothing was ever pruned (Phase 7 3.2). The log says `[earth-fill] <id> at chunk [x, z]: pruned K of N pieces; over the piece limits: <template>
 (W water, A air, M mound), ...`. Meta structures (village_towers and the fortified metas are in the type tag) are
@@ -626,7 +681,7 @@ the ground column by column, so they never hang.
 | `blocks` | `["creativeengineering:earth_fill/earth"]` | block tags that count as earth |
 | `overrides` | `[]` | per-structure limits: `"<id or #structure tag>=<water>,<air>[,<mound>]"`, first match wins, replaces the size's limits (mound left out = the size's), e.g. `"philipsruins:ancient_ruins=0,16"` or `"#creativeengineering:type/village=-1,-1,-1"` |
 | `sampleGrid` | 4 | terrain read once per N x N cells (1 = every column); 2 until 2026-10-27 (perf.md 10.8) |
-| `log` | `CANCELLED` | `CANCELLED` logs each cancelled start, `ALL` every start that has earth in its base (and counts it fully), `OFF` |
+| `log` | `CANCELLED` | `CANCELLED` logs each canceled start, `ALL` every start that has earth in its base (and counts it fully), `OFF` |
 
 `[worldgen.earth_fill.sizes]`: `bounds = [150, 600, 2000]` (earth base blocks where medium, large and huge start), and
 `[maxOverAir, maxMound]` per size (first guesses, to calibrate with ST-52):
@@ -642,7 +697,7 @@ The old single `maxOverAir` (128 in the 1.0.6 jar default, 256 in 1.0.4 and the 
 it from the toml on the next start.
 
 Log line: `[earth-fill] <id> at chunk [x, z] (<size>, <beard>): N earth, W over water (limit 24), A over air after
-beard (limit L), M mound columns (limit K) -> kept|CANCELLED`.
+beard (limit L), M mound columns (limit K) -> kept|CANCELED`.
 
 **Exempt structures:** the structure tag `creativeengineering:earth_fill/exempt` (`worldgen/earth_fill.js`), which lists
 what floats or stands in the water on purpose: Cloud Storage, Sky Villages, the AE2 meteorite; every ship and raft;
@@ -669,7 +724,7 @@ shares `beardReach` (its `skirtBump` only widens the blend sideways).
 
 *Counts* (`tools/earth_fill_sim.sh 4242 60`, 2026-10-13, the 1.0.6 code; "before" = every block over water or air):
 
-| Structure | Earth (mean) | Over air before: p50 / p90 / p99 | After the beard: water p50 / p90 / p99 | air p50 / p90 / p99 | mound p50 / p90 / p99 | Sizes s/m/l/h | Cancelled (water / air / mound) |
+| Structure | Earth (mean) | Over air before: p50 / p90 / p99 | After the beard: water p50 / p90 / p99 | air p50 / p90 / p99 | mound p50 / p90 / p99 | Sizes s/m/l/h | Canceled (water / air / mound) |
 |---|---|---|---|---|---|---|---|
 | village_plains | 239 | 58 / 120 / 200 | 0 / 74 / 126 | 0 / 18 / 98 | 0 / 61 / 127 | 11/49/0/0 | 22% (18 / 2 / 18) |
 | village_desert | 314 | 64 / 129 / 169 | 0 / 190 / 363 | 0 / 32 / 40 | 0 / 152 / 346 | 4/54/2/0 | 38% (35 / 0 / 30) |
@@ -682,12 +737,12 @@ After the beard, air almost never trips (0 to 5%). What still cancels a vanilla 
 sits in the top water layer of a river or the coast with more than 6 blocks of water under them, a pad over water the
 beard can't fill (the same columns are mound columns). The 2026-10-03 run reported 0 over water for every village:
 that was a fault of the simulation (the fluid tags weren't bound, and the check used `FluidTags.WATER` then), so the
-1.0.4 check, which counted every water block at 24, cancelled about 45% of the villages that reach the water (the
+1.0.4 check, which counted every water block at 24, canceled about 45% of the villages that reach the water (the
 same simulation, old rule).
 
 *With pruning* (same run, the villages): the jigsaw tree linked every village piece to its parent (0 unlinked).
 
-| Village | Starts pruned | Pieces dropped per pruned start | Whole start still cancelled (was) |
+| Village | Starts pruned | Pieces dropped per pruned start | Whole start still canceled (was) |
 |---|---|---|---|
 | plains | 30% | 3.7 | 7% (22%) |
 | desert | 42% | 9.4 | 10% (38%) |
@@ -697,7 +752,7 @@ same simulation, old rule).
 
 Dropped pieces seen in plains villages: a medium house (19 air past the beard) with its nitwit and unemployed
 villager, an animal pen over 74 blocks of deep water, a pen with its sheep and tree, two extra meeting points over a
-drop. The remaining cancels are starts whose town centre itself, or the sum of its marginal pieces, is over the limits.
+drop. The remaining cancels are starts whose town center itself, or the sum of its marginal pieces, is over the limits.
 
 
 **The footprint water share** (added 2026-10-19, 7.5). The beard fills water up to `beardReach` deep, so a camp or a
@@ -710,11 +765,11 @@ blocks of predicted terrain (underground structures sit in aquifers or under the
 ground by more than `maxWaterSurplus` (0.5: 60 water to 40 ground passes, 61 to 39 doesn't; the default since
 2026-10-30 is 0: 50 to 50 passes, 51 to 49 doesn't), the start is cancelled.
 Structures in `water_fill/structures` are not checked, and an override with every limit -1 skips it too. Under
-`log = ALL` such a structure is still counted and its footprint logged, but never cancelled, neither by the share nor
+`log = ALL` such a structure is still counted and its footprint logged, but never canceled, neither by the share nor
 by the size's mound limit when the override leaves the mound out (TODO `structures/earthfill #9`, fixed 2026-10-30,
 `EarthFill.earthCancelled`; before, `ALL` could cancel it and so changed what a calibration run measured). A meta is
 checked part by part, as for the limits. The log line gains `footprint <water> water / <ground> ground (surplus limit
-0.5[, too wet])`. Inland scratch run (2,601 chunks, 972 starts checked): 14 cancelled by the share alone, among them
+0.5[, too wet])`. Inland scratch run (2,601 chunks, 972 starts checked): 14 canceled by the share alone, among them
 a sunflower-plains village on a lake (739 water / 0 ground), a windmill (255 / 0) and a drum tower (2,123 / 66) whose
 spot is open water; kept starts with any footprint water were 5 of 926, all villages at a shore (113 water / 462 ground up to 470 / 425).
 
@@ -724,7 +779,7 @@ spot is open water; kept starts with any footprint water were 5 of 926, all vill
 - Only the template's own earth blocks are counted, not the terrain a structure's processors add.
 - `/place structure`, `/cdevplace` and `/locate` don't go through `tryGenerateStructure`, so none of them is checked
   (a `/locate` can point at a slot the check later cancels: it loads the chunk and finds no start, as for a wrong biome).
-- A cancelled slot stays empty, so structure rates drop a little on coasts and cliffs (the group grid is unchanged).
+- A canceled slot stays empty, so structure rates drop a little on coasts and cliffs (the group grid is unchanged).
 - Terrain-matching pieces and non-template pieces (legacy temples, mineshafts) count as no earth.
 - Structures whose class answers its terrain adaptation itself (YUNG's) are judged by what it answers.
 - For a structure in `creativeengineering:template_trim` (3.15) only the earth that is still placed counts: pad in a
@@ -856,7 +911,7 @@ Measured on the real templates (the test reads the ported `.nbt` files; an indep
 | circus tent | 841 / 577 | 6,072 air + 264 pad |
 | forest ruin 3 | 238 / 170 | 519 air + 69 pad + 24 plants |
 
-**Hooks** (patcherMod):
+**Hooks** (Creative Common):
 - `StructureTerrainAdaptationMixin`: `Structure#terrainAdaptation` (SRG `m_226620_`) answers from the tag table, so
   every vanilla use follows the tag (the Beardifier, and the 12-block reference margin of terrain-adapted starts). A
   soft structure answers `beard_thin`.
@@ -884,8 +939,8 @@ the ground down to the sunk bottom around it. Campsite Structures' camps (7.4.1)
 their grass layer: with `beard_thin` the noise surface was dug down 4 to 5 blocks around each camp and the dome stood
 out of a flat ring as a plinth (scratch 2026-10-19: camp grass at y 94, the ring at 90). The structure tag
 `creativeengineering:terrain_adaptation/sunk_start` (`terrain_adaptation.js`) raises every piece's beard by the start's
-sink (minus a constant start height below 0, for a start projected to a heightmap; patcherMod
-`TerrainAdaptation#sink`, read from `JigsawStructure` by reflection), so the ground is levelled at the surface the start
+sink (minus a constant start height below 0, for a start projected to a heightmap; Creative Common
+`TerrainAdaptation#sink`, read from `JigsawStructure` by reflection), so the ground is leveled at the surface the start
 was projected to. A tagged structure without such a start height is logged and ignored. Tagged: the 6 camps, whose
 start height went from -5 (the old features' offset, a 1-block dip) to -4 (the grass layer replaces the surface
 block). Opt-in, because other structures sink starts with their own beards on purpose and were not looked at in game:
@@ -897,7 +952,7 @@ and end gate fortress (-1), T&T's nilotic village (-1). The load log line counts
 - YUNG's structures (`YungJigsawStructure`) answer `terrainAdaptation` themselves and have their own enhanced
   adaptation, so the mode tags do nothing for them (logged as "answers terrainAdaptation itself"). Template trim
   still works for them.
-- `none` means the structure sits where its start lands (`project_start_to_heightmap` at its centre): on a steep
+- `none` means the structure sits where its start lands (`project_start_to_heightmap` at its center): on a steep
   slope a siege weapon's low end can float a block or two. Move it to `soft` if that bothers you.
 - Trim is per template. In a multi-piece structure, a later piece's air no longer clears an earlier piece's blocks
   outside its own built columns (designers rarely rely on that).
@@ -948,7 +1003,7 @@ a ruin, a pillager tower, a ship) generated at the start chunk exactly as it wou
 around it (towers, small ruins, siege weapons, wrecks, driftwood logs). It is listed in a group like any other member,
 but a meta with an anchor never takes a slot of its own: it **takes a share of the slots its anchors already won**.
 
-**Rates stay put (slot conversion, patcherMod `MetaSlots`).** The group fills a slot as before (weighted pick, biome
+**Rates stay put (slot conversion, Creative Common `MetaSlots`).** The group fills a slot as before (weighted pick, biome
 fall-through, frequency roll). When the pick lands on an anchor of a meta and the anchor keeps its frequency roll, the
 slot becomes that meta with chance `share` (a hash roll of seed, chunk and anchor), built on that very anchor. If the meta
 can't be assembled (too few parts fit), the slot is the plain anchor. The meta's own entry in the group (weight 1) is
@@ -960,6 +1015,8 @@ order. A meta with no anchor (the driftwood flotilla) is an ordinary member of i
 Until 2026-10-11 (evening) an anchored meta was a weighted member (village_towers weight 100). That kept rates only where
 every member of the group is an anchor (true for villages, not for ruins, pillagers or ships), so it was replaced; the
 village_towers share 0.33 matches its old "about a third where towers fit".
+
+**Dry parts (built 2026-11-28, plan_scratch_fixes_r1126q.md B4).** A part entry may carry `"dry": true`: the part's box center and four corners must each have water depth <= 2 (`OCEAN_FLOOR_WG` against `WORLD_SURFACE_WG`) and a drop from the part's base height <= 6, or the part is not placed. Set on the 7 `meta/small_ruins` and `meta/large_ruins` part entries in `meta_structures.json`, so ruin clusters stop putting ruins in water or on cliffs (`worldgen/MetaStructure`).
 
 | Meta structure | Group | Anchor (share of its slots) | Parts | Est. 1 per (chunks) |
 |---|---|---|---|---|
@@ -1007,7 +1064,7 @@ village_towers share 0.33 matches its old "about a third where towers fit".
 
 All are under `creativeengineering:`. "Est. 1 per" is `structure_group_estimates.md`: share x the anchors' own rate where
 the anchor and every required part can stand in the same biome. It is an upper bound (a meta whose parts don't fit
-is the plain anchor) and ignores parts reaching into a neighbouring biome.
+is the plain anchor) and ignores parts reaching into a neighboring biome.
 
 **The camp metas are rare.** The anchors are the Towns & Towers camp outposts, which only spawn on beaches, snowy
 beaches, sparse jungle and wooded badlands. Siege weapons list only plains, snowy plains, desert, savanna and taiga, and
@@ -1053,19 +1110,19 @@ members of the meta's own group (anything else in the tag is used as a part only
 type tags (`type/ruin`, `type/underwater_ruin`, `type/shipwreck`, `type/ship`, `pillager`), which puts them in their
 groups and lets the water ones start in water (`water_ok`).
 
-**`/locate`** (patcherMod `ChunkGeneratorMetaLocateMixin`, `StructureCheckMetaMixin`):
+**`/locate`** (Creative Common `ChunkGeneratorMetaLocateMixin`, `StructureCheckMetaMixin`):
 - `/locate structure creativeengineering:meta/<name>` finds a meta. Its "could it be here" check only asks whether an
   anchor fits that chunk, keeps its frequency and converts to this meta; the chunk load that follows builds the real
   start, so a slot where the parts fell short (a plain anchor) is skipped and the search moves on. The answer is the
   meta's start chunk, where its anchor stands.
 - `/locate structure <any structure>` also finds it inside metas: a search for a structure some meta can contain also
-  searches those metas, and a hit reports the part's own position (the centre of its pieces), not the meta's start.
+  searches those metas, and a hit reports the part's own position (the center of its pieces), not the meta's start.
   Without this, a tower beside a village, a village with towers, or a ruin in a cluster couldn't be located at all
   (each is stored as part of the meta's start). Explorer maps, dolphins and Async Locator use the same search.
 
 **Definitions** live in [meta_structures.json](../kubejs/generation_scripts/worldgen/meta_structures.json) (its
 `_readme` lists every field; `share` is new). `structure_overrides.js` validates each one and adds it to the datapack as
-`data/creativeengineering/worldgen/structure/meta/<name>.json`, but only when patcherMod has `MetaStructure` and
+`data/creativeengineering/worldgen/structure/meta/<name>.json`, but only when Creative Common has `MetaStructure` and
 `MetaSlots` and `[worldgen.systems] metaStructures` is on. Otherwise every meta is left out of its group set with a
 warning (an unknown structure type, or a set naming a missing structure, would fail the world load; a jar without
 `MetaSlots` would let an anchored meta take group slots of its own). A definition with an error is left out on its
@@ -1096,7 +1153,7 @@ has one); the land metas use `beard_thin`, the sea ones `none`. Earth fill sees 
 `[worldgen.meta_structures] log = true` logs every assembled meta (anchor and part positions, or which part fell short).
 `[worldgen.meta_structures] avoidCoasts` (added 2026-10-19 off by default, 7.5; on by default since 2026-10-30, TODO
 `structures/metas #5`): no part may start in, or reach with
-its box (centre or a corner) into, a biome of `creativeengineering:coast_river` (`biome_fits.json` biome_tags: the
+its box (center or a corner) into, a biome of `creativeengineering:coast_river` (`biome_fits.json` biome_tags: the
 beaches, stony shore, gravel beach and every river). A satellite there is tried elsewhere, an anchor there leaves the
 slot to the plain anchor. The six water metas in `meta/coast_ok` (flotilla, raft convoy, pillager fleet, shipwreck
 debris and graveyard, sunken ruin cluster) are not affected, nor are feature parts. The switch is read when a meta is
@@ -1119,7 +1176,7 @@ camp among ruins, villages with towers, the flotilla. Part searches answered wit
 `philipsruins:pumpkin_ruins` at the cluster's satellite, `philipsruins:ancient_towers` at its anchor,
 `towns_and_towers:wreckage_ocean` at the debris meta's wreckage, `minecraft:village_savanna` and
 `mini_clock_tower:mini_clock_tower` at a village_towers meta's village and tower. The first world showed earth fill
-cancelling two sunken ruin clusters with the default limits (whole-meta check); with the per-part check the second
+canceling two sunken ruin clusters with the default limits (whole-meta check); with the per-part check the second
 world kept them. No errors from our classes.
 
 ### 3.17 Biome fits: every structure in the biomes its look and wood belong to (added 2026-10-11, all structures 2026-10-12)
@@ -1178,7 +1235,7 @@ as open land. From that:
 | cherry | none | sakura grove and valley |
 | sand (sandstone towers) | desert, beach, snowy beach | desert canyon, desert spires, desert oasis, sandstone valley, lush desert, ancient sands, red oasis |
 
-**Open land without an obvious tree goes to a wood by climate** (user, 2026-10-11; temperatures from the biome files,
+**Open land without an obvious tree goes to a wood by climate** (owner, 2026-10-11; temperatures from the biome files,
 "cold" = below 0.15 or snowy, vanilla's snow line):
 
 | Climate | Wood | Biomes |
@@ -1232,7 +1289,7 @@ volcanic biomes, basalt cliffs, stony spires, stony shore); mushroom fields.
   `structure_overrides.js` on each tag load. `/locate biome #creativeengineering:land/oak` works. The fit is read
   through the biome tag, so another datapack adding a biome to it widens the fit.
 - **How:** `structure_overrides.js` validates the fits (any error applies none, as for the biome rules) and stages
-  `{fits, structures}` to patcherMod
+  `{fits, structures}` to Creative Common
   [StructureBiomeFits](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/worldgen/StructureBiomeFits.java).
   At ServerAboutToStart (before the biome rules), each structure's fit tags are joined into one biome list, and
   [StructureBiomesMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/StructureBiomesMixin.java)
@@ -1267,7 +1324,7 @@ density per area of its surface biomes stays what it was over its mod's own list
   can't reach their old density even at frequency 1. `--fit-rates` lists them each run ("N fitted structure(s)
   capped"); they share the biome's slots instead.
 - **`fit_keep: true`** in a member's entry lets `--fit-rates` raise its weight above `fit_base` (the smallest weight
-  that reaches the density, at most 64x) so it keeps its density when heavier neighbours arrive; the neighbours give
+  that reaches the density, at most 64x) so it keeps its density when heavier neighbors arrive; the neighbors give
   up those slots. Set on the 12 group-member towers (8 Mysticrift, abandoned, desert and forest watchtowers, mini
   clock tower). Without it, the T&T outposts (weights 100 to 250) moved into the Mysticrift towers' biomes (weight 5)
   and cut the acacia, birch, cherry and jungle towers to x0.6 to x0.8. With it: birch 5 -> 8, jungle and acacia
@@ -1332,7 +1389,7 @@ watchtowers 5 -> 44, forest watchtower 2 -> 49, desert towers -> 10, no missing-
 `/locate` found the desert watchtower in the red oasis, Mysticrift's desert tower in desert canyon, the acacia tower on
 a savanna plateau, the fresh watchtower in old-growth spruce taiga and the mini clock tower in Terralith brushland.
 
-**Seen on a scratch server (2026-10-12, seed 8675309, all `land/*` fits, patcherMod 1.0.6 rebuilt):**
+**Seen on a scratch server (2026-10-12, seed 8675309, all `land/*` fits, Creative Common 1.0.6 rebuilt):**
 
 - Log (30 fits / 167 since the vanilla swamp hut and temples joined their YUNG's versions' fits, 3.18, and the
   ocean fortress got `ocean/deep`, section 7 Done): `[structure-tuning] ... 30 biome fit(s) for 167 structure(s)` and `[structure-biome-fits] 30 fit(s), 167
@@ -1385,7 +1442,7 @@ anchor, the replaced member loses what the replacement takes (`gen_structure_gro
 - **Rules** (`structure_overrides.js`, an error applies nothing): both in the same group; not itself; not a meta
   structure on either side (metas use `anchor` + `share`); not a replacement of a replacement. `enabled: false` turns
   one off.
-- **Switch:** CEConfig `[worldgen.systems] structureReplacements` (default true). Off, or a patcherMod jar without
+- **Switch:** CEConfig `[worldgen.systems] structureReplacements` (default true). Off, or a Creative Common jar without
   `MetaSlots.stageReplacements`: the replacements are left out of their group sets with a warning, and the structures
   they replace keep every slot.
 - **`/locate`** of a replacement predicts it from the replaced member's slots (conversion lands on it, the replaced
@@ -1433,7 +1490,7 @@ stay standalone (closed rooms, decision 7).
 **Surface check.** The water rule also reads the biome at the start's own height, so a crypt at y 50 under a beach
 or a riverbank passed it. `biome_rules.water` now has `"surface_check": "#surface_check"` (tag = the entrance
 dungeons). For those structures `StructureBiomeRules.surfaceCheck` samples the noise surface above the generated
-start's box (centre and 4 corners, `ChunkGenerator#getBaseHeight`, before any chunk exists): if the surface biome
+start's box (center and 4 corners, `ChunkGenerator#getBaseHeight`, before any chunk exists): if the surface biome
 is in the rule's biomes, or `WORLD_SURFACE_WG` is above `OCEAN_FLOOR_WG` (water or lava on top), the start is
 dropped and the pick falls through like a wrong-biome start. Hook: a second `@ModifyVariable` on the stored start in
 `ChunkGeneratorStructureBiomeRulesMixin` (slot 15, the same local earth fill swaps). Off with the biome rules
@@ -1534,7 +1591,7 @@ Standalone sets (underground dungeons, mineshafts, strongholds, Nether and End) 
    village is fine), the start is dropped (`INVALID_START`) and the slot falls through to the set's next pick, as for
    a wrong biome. It is dropped before its terrain is shaped: no pad, no beard, no half-building.
 3. Same rank: no check (each group's grid keeps its own members apart). Order between chunks doesn't matter (nothing
-   reads a neighbour; everything is predicted from the seed).
+   reads a neighbor; everything is predicted from the seed).
 4. Cost: each higher-ranked slot is generated about twice (once predicted, cached per generator, set and chunk; once
    for real). Predictions inside predictions stop at depth 3 (ranks strictly rise per level; real chains are 1 or 2
    deep).
@@ -1593,7 +1650,7 @@ town); the offline estimates leave companions out and don't count drops.
 ### 3.23 Fixes from the scratch run (2026-10-18, DEPLOYED with 1.0.7)
 
 Six of the open bugs from the 8.0 scratch run ([plan_1.0.6.md](plan_1.0.6.md) 2.1, [testing/structures/](testing/structures/00_plan.md)),
-fixed in patcherMod 1.0.7 and the worldgen data, DEPLOYED with pack 1.0.7 (2026-10-18). All
+fixed in Creative Common 1.0.7 and the worldgen data, DEPLOYED with pack 1.0.7 (2026-10-18). All
 of them act on new chunks only.
 
 1. **Village layouts differed from one server start to the next (05_phase_5.md 3.3).** Cause found: the pools reach
@@ -1603,7 +1660,7 @@ of them act on new chunks only.
    order. Vanilla's JSON order is none of them and no string hash order matches, so some mod rebuilds the pools
    through an identity-hashed collection. Jigsaw picks a piece by its index in the pool's list, so the same seed built different
    villages after each restart. The Phase 5 batch only showed it for village_desert and village_savanna because their
-   box centre is what the meta's `/locate` returns; a plain village reports its chunk, so every jigsaw pool was likely
+   box center is what the meta's `/locate` returns; a plain village reports its chunk, so every jigsaw pool was likely
    affected. **Fix:** PoolTuner sorts every pool's pieces by key, then weight (a stable order), before the rest of its
    work, and rebuilds every pool whose order changed (logged as "put in canonical order"). Switch: CEConfig
    `[worldgen.pools] canonicalOrder` (default true). The order is no longer vanilla's, so a seed's villages differ
@@ -1707,9 +1764,9 @@ island, template `sky_grass_blacksmith`) are features added to every biome at `r
 2 times** at a random spot of the chunk at **`OCEAN_FLOOR_WG` + 16..79**. Over an ocean the floor is y 30 to 45, so the
 island lands at y 46 to 124, often under the sea surface; the second placement puts a second island within 16 blocks of
 the first (the two beehive island "twice on top of each other").
-Fix: patcherMod `worldgen/SkyIslands` + `mixin/ConfiguredFeatureSkyIslandsMixin` answer `ConfiguredFeature#place` for
+Fix: Creative Common `worldgen/SkyIslands` + `mixin/ConfiguredFeatureSkyIslandsMixin` answer `ConfiguredFeature#place` for
 every feature registered under `sky_structures`: same roll, Overworld check, template, mirror, rotation and processor,
-but one island per hit, and the base is the highest `WORLD_SURFACE_WG` (counts water) at the centre and corners of the
+but one island per hit, and the base is the highest `WORLD_SURFACE_WG` (counts water) at the center and corners of the
 footprint, never below sea level. The band above it (16 + 0..63) is still the mod's; `structures/sky #3` changes it
 there (`MIN_GAP`, `GAP_SPREAD`), not in structure data. `/place feature sky_structures:<island>` skips the roll.
 Server stop logs `[sky-islands] placed N: {<template> over water|land=n}`.
@@ -1720,9 +1777,9 @@ start height y -40..40, Subterrestrial's land cabins y 6..48 (jungle cabin 6..44
 nothing checked the seabed's height. Under an ocean or a deep lake (floor y 30 to 50) the top of such a start reaches the
 floor; its beard (`beard_box` carves the whole piece box, `beard_thin` up to about 11 blocks above the piece bottom)
 turns the floor over it into air and the sea floods it (seen with `subterrestrial:jungle_cabin`).
-Fix: patcherMod `worldgen/SeabedClearance` + `mixin/ChunkGeneratorSeabedClearanceMixin` (generated start of
+Fix: Creative Common `worldgen/SeabedClearance` + `mixin/ChunkGeneratorSeabedClearanceMixin` (generated start of
 `tryGenerateStructure`, slot 15): a structure in the structure tag `creativeengineering:seabed_clearance` is dropped
-when, at the centre or a corner of its box widened by 4, the ground (`OCEAN_FLOOR_WG`) is no more than 8 blocks above the
+when, at the center or a corner of its box widened by 4, the ground (`OCEAN_FLOOR_WG`) is no more than 8 blocks above the
 box top and a fluid lies on it (`WORLD_SURFACE_WG` above `OCEAN_FLOOR_WG`). Deeper starts and starts under dry land are
 kept, so rates only drop under water. Tag (`terrain_adaptation.js`, end): the 7 Terralith `underground/*` structures and
 the 6 Subterrestrial land cabins. Left out: the ocean cabin (y 24..44 in ocean biomes only, built for the seabed; tagged
@@ -1761,7 +1818,7 @@ Built 2026-10-30, offline checks only (node sim, `--check`, `test_structure_grou
   7.87 (weight 2), fake trader camp 7.59 (6), Philip's ocean fortress 6.46 (29), fish shop 5.07, gold washing facility
   4.76, T&T Swedish village 4.50; down: flower house 0.16 (781), country house 0.30 (447), Farmer's squids 0.30 (389),
   Philip's rare ruin 0.35 (254), Hopo's warm small ruins 0.36 (560). Tuned members move with their neighbours: the
-  Mysticrift mangrove tower x0.13, desert tower x0.17, oak tower x0.43 (low hand weights against neighbours now at 100);
+  Mysticrift mangrove tower x0.13, desert tower x0.17, oak tower x0.43 (low hand weights against neighbors now at 100);
   the fortified metas x1.63 to x1.67 (their Terralith anchors went 46/108 -> 100). A dry `--fit-rates` on a copy would
   restore the towers (mangrove weight 5 -> 10, frequency 0.04 -> 0.86) but also re-solve the Campsite camps, vehicles
   and statues; not run (user decision, TODO `structures/rates-and-groups #2`). Full table: the session scratchpad
@@ -1797,7 +1854,7 @@ search sees about 33 loads (9 s each, phase 2b); at a settlements grid of 48 the
   Citadel's `MultiNoiseBiomeSource` mixin (posts `EventReplaceBiome`, no listener in the pack); Tectonic's density
   functions (stateless records); ModernFix `faster_structure_location` (placement only). The 11 r1031 ones include
   `ancient_city` x2 (deep_dark only) and a mineshaft, which `TiedBiomes` should cover, so the prediction's point or
-  biome differs from generation's in a way the code doesn't show. patcherMod now writes a diagnosis into
+  biome differs from generation's in a way the code doesn't show. Creative Common now writes a diagnosis into
   `falseNegativeAt` for every biome false negative: the point found again after the load, its one-sample biome and
   every entry at the nearest distance (`+` passes, `-` fails), and the built start's first-piece centre. The next census
   (SQ-WG30-C02b) says which: a point away from the start piece, or a passing nearest biome.
@@ -1820,7 +1877,7 @@ search sees about 33 loads (9 s each, phase 2b); at a settlements grid of 48 the
 
 ### 3.28 Earth fill: every surface piece, prune instead of cancel (added 2026-10-30, TODO `structures/earthfill #13`, `#14`, `#16`, `#3`, `#4`)
 
-BUILT 2026-10-30 (patcherMod 1.1.04 rebuilt and in `mods/`; offline EarthFillTest 91 checks, MetaTest 76; not run in
+BUILT 2026-10-30 (Creative Common 1.1.04 rebuilt and in `mods/`; offline EarthFillTest 91 checks, MetaTest 76; not run in
 game). Scratch r1031 (2026-10-31): SQ-EF-01, -04, -08 PASSED; SQ-EF-05 FAILED (ancient_crypt, ST-238); SQ-EF-02,
 -03 client looks pending, SQ-EF-06 owner call (ST-240), SQ-EF-07 not run. Plan: [briefs/structures_earthfill.md](briefs/structures_earthfill.md) "Build plan (2026-10-30)". New chunks only.
 
@@ -1859,7 +1916,7 @@ warns once; E6 the water-block cache is cleared on a tag reload. Not a bug after
 beard's reach counts when its spot is open; it is not filled).
 
 **Sunk starts (#3).** `philipsruins:ancient_crypt` added to `terrain_adaptation/sunk_start` (start height -5, rigid
-start piece; wrong, 2026-11-01: its only start element is terrain_matching, so the guard refuses it, see ST-238; owner call: dropped from `sunk_start`, TODO `structures/earthfill #17`). patcherMod now refuses the tag for a structure whose start pool has a terrain-matching element (warning
+start piece; wrong, 2026-11-01: its only start element is terrain_matching, so the guard refuses it, see ST-238; owner call: dropped from `sunk_start`, TODO `structures/earthfill #17`). Creative Common now refuses the tag for a structure whose start pool has a terrain-matching element (warning
 `... its start pool has a terrain_matching piece; ignored`): `antiquus_crypta`, `village_nilotic`. Field
 `JigsawStructure.startPool` is SRG `f_227605_` (the brief's `f_227607_` is `maxDepth`). The seabed ruins
 (`ocean_ruins`, `ocean_fortress`) wait for the in-game look (ST-238).
@@ -1870,17 +1927,17 @@ its fits waits for the per-fit measurement (ST-240).
 
 - [ ] **ST-235 Flooded pyramid gone [scratch]:** *r1031 (2026-10-31): client look pending (SQ-EF-03).* desert square with a lake or river, `log = "ALL"`: every
   `minecraft:desert_pyramid` / `betterdeserttemples:desert_temple` line shows a footprint; none of the kept ones stands
-  in water; a desert structure on a lake logs `too wet` -> CANCELLED (ST-229 folded in). SQ-EF-03.
+  in water; a desert structure on a lake logs `too wet` -> CANCELED (ST-229 folded in). SQ-EF-03.
 - [ ] **ST-236 Stilted huts kept [scratch]:** *PASS r1031 (2026-10-31, SQ-EF-04).* swamp and mangrove square: swamp huts, witch huts, mangrove towers log no
   footprint (`wet_ok`) and generate in water as before. SQ-EF-04.
 - [ ] **ST-237 Earthless counts and cost [scratch]:** *r1031: counts read with SQ-EF-03 (look pending); the pregen cost half (SQ-EF-07) not run.* `grep -c` of `[earth-fill]` lines before and after; tent camps
-  and ruins over lakes (#12) now cancelled; pregen time of the SQ-WGP square within 10% of 3:50. SQ-EF-03, SQ-EF-07.
+  and ruins over lakes (#12) now canceled; pregen time of the SQ-WGP square within 10% of 3:50. SQ-EF-03, SQ-EF-07.
 - [ ] **ST-238 Crypt flush, nilotic refused [scratch]:** *FAIL r1031 (2026-10-31, SQ-EF-05 = SQ-TER-01): the load line warns `philipsruins:ancient_crypt` is in `sunk_start` but its start pool has a terrain_matching piece, ignored; the crypt is not sunk. Seabed look pending. 2026-11-01: the guard is right for the crypt and narrowing it changes nothing: the crypt's start pool (`ancient_crypt/crypt_start`, Philip's 10.8 jar, not overridden) has one element, `crypt_start`, and that element is itself `terrain_matching` (its json comment says rigid; the value is not). A terrain-matching start has no beard, ignores its start height (each column is placed on the heightmap), and its rigid rooms are placed from the surface at their jigsaw, so the -5 start height sinks nothing and a raised beard would bury the rooms 5 layers. The 3.28 note "rigid start piece" was wrong. Owner call 2026-11-01: dropped from `sunk_start` (`terrain_adaptation.js`); the crypt keeps its own terrain-matching placement. Rerun as SQ-TER-01b.* load line counts 7 sunk starts and warns for no tagged
   structure; `/place structure philipsruins:ancient_crypt` on a slope: ground ring at the entrance roof, no pit, rooms
   open; then look at an `ocean_ruins` and `ocean_fortress` on a seabed to decide their tag (brief #3). SQ-EF-05.
 - [ ] **ST-239 Wet house pruned [scratch]:** *r1031: client look pending (SQ-EF-02).* a village at a lake logs `pruned K of N pieces` with a `footprint` reason
   and keeps its dry part. SQ-EF-02.
-- [ ] **ST-240 Undead castle survives [scratch]:** *r1031 owner call (SQ-EF-06): no castle in the highlands square; across the world 1 of 3 kept, 2 cancelled over-air 708 / 562 against the 320 limit.* castles in two r 400 squares (plains/taiga and highlands): at least
+- [ ] **ST-240 Undead castle survives [scratch]:** *r1031 owner call (SQ-EF-06): no castle in the highlands square; across the world 1 of 3 kept, 2 canceled over-air 708 / 562 against the 320 limit.* castles in two r 400 squares (plains/taiga and highlands): at least
   half kept, none with earth over more than 6 blocks of air; per-fit cancel table decides dropping `land/highlands`.
   SQ-EF-06.
 - [ ] **ST-241 Meta parts dropped, not the meta [scratch]:** *PASS r1031 (2026-10-31, SQ-EF-08, after a rerun on a coast).* `avoidCoasts` on, `/place structure
@@ -1890,11 +1947,11 @@ its fits waits for the per-fit measurement (ST-240).
   error). SQ-EF-08.
 - [ ] **ST-242 Override fixes [scratch]:** *PASS r1031 (2026-10-31, SQ-EF-01).* overrides `["minecraft:village_plains=-1,-1", "village_savanna=-1,-1,-1"]`,
   `log = "ALL"`: plains villages log the size's mound limit (not -1) and can cancel; savanna villages log limit -1, are
-  never cancelled and never pruned (no `pruned` line). SQ-EF-01.
+  never canceled and never pruned (no `pruned` line). SQ-EF-01.
 
 ### 3.29 Earth fill phase 4: wet jigsaw pruning everywhere, meta parts pruned, robustness (added 2026-10-30, TODO `structures/earthfill #15`)
 
-BUILT 2026-10-30 (patcherMod source, compiled; EarthFillTest 113 checks, MetaTest 76; not run in game). Scratch r1031
+BUILT 2026-10-30 (Creative Common source, compiled; EarthFillTest 113 checks, MetaTest 76; not run in game). Scratch r1031
 (2026-10-31): SQ-EF-09, -11 PASSED; SQ-EF-10 pending (needs a hand-made shore case).
 Plan: [briefs/structures_earthfill.md](briefs/structures_earthfill.md) build plan phase 4 (E7 to E12). Owner ask:
 metas pruned to raise their placement chance, and wet pieces of every jigsaw on water pruned. New chunks only.
@@ -1940,7 +1997,7 @@ after pruning (satellite dropped, anchor cancels the meta).
 
 - [ ] **ST-328 Earth fill on the placed blocks [scratch]:** under `log = "ALL"`, kept starts have no column more than
   `beardReach` over air or water, no flooded base, no foreign template earth (ground match), ponds and `wet_ok` stilts keep
-  their water, the logged counts match the world, cancelled and pruned pieces are absent. SQ-EFB-00 to SQ-EFB-16
+  their water, the logged counts match the world, canceled and pruned pieces are absent. SQ-EFB-00 to SQ-EFB-16
   (`/zq under` probe). TODO `structures/earthfill #18`.
   Scratch r1103w 2026-11-03 (first run, [judged](../perf/runs/r1103w/w/judged_w1.md)): FAIL SQ-EFB-02, -03, -04, -11,
   -21 (overhangs logged as 0 over air; a villages-size limit question), PASS -00, -01, -05, -09, -12, -17 to -20, -22;
@@ -1948,15 +2005,15 @@ after pruning (satellite dropped, anchor cancels the meta).
 
 ### 3.30 Terrain batch 4, beard footprint, ocean geode floor (added 2026-10-30, TODO `structures/terrain #1`, `#2`, `#6`)
 
-Status: BUILT 2026-10-30, patcherMod installed 2026-10-30 17:06; BROKEN: scratch r1031 (2026-10-31) SQ-TER-01 FAILED (ancient_crypt sunk start refused), SQ-TER-05 PASSED; SQ-TER-02 to -04, -06 not run. FIXED 2026-11-01: the crypt is off `sunk_start` (`structures/earthfill #17`), `/reload`; rerun SQ-TER-01b. New chunks only.
+Status: BUILT 2026-10-30, Creative Common installed 2026-10-30 17:06; BROKEN: scratch r1031 (2026-10-31) SQ-TER-01 FAILED (ancient_crypt sunk start refused), SQ-TER-05 PASSED; SQ-TER-02 to -04, -06 not run. FIXED 2026-11-01: the crypt is off `sunk_start` (`structures/earthfill #17`), `/reload`; rerun SQ-TER-01b. New chunks only.
 
-**Batch 4 (#1).** Scan re-run 2026-10-30 (`terrain_adaptation_scan.py --fresh`: nothing new since 10-26 apart from the
+**Batch 4 (#1).** Scan re-run 2026-10-30 (`terrain_adaptation_scan.py --fresh`: nothing new since 2026-10-26 apart from the
 grown Sky Villages and the seabed-clearance labels). Tagged in `terrain_adaptation.js`:
 - `soft` + `template_trim`: Farmer's Structures `aquacultures_common` and `aquacultures_carp`, the old swamp fisherman
   house (ponds: water is a built block for the trim, so the pond stays whole), Philip's `level_three_ruins` (its
   `meta/large_ruins` parts follow the anchor).
 - `terrain_adaptation/sunk_start`: the carp pond (start -4, its grass rim at y 4 of a 4-layer dirt bowl), like the camps.
-- New tag `creativeengineering:template_trim/air` (patcherMod `TemplateTrim#trimAir`): only air in columns with
+- New tag `creativeengineering:template_trim/air` (Creative Common `TemplateTrim#trimAir`): only air in columns with
   nothing solid (no built block, pad or plant) is dropped; pad, plants and snow stay, and the soft footprint and
   earth count stay the untrimmed ones. Terralith's spire gets it and keeps `none`: its 94x98 `layer1` air box cut a
   square notch into the hills, and the full trim would also drop 110 to 273 snow-only columns per upper layer (snow
@@ -2015,9 +2072,9 @@ Tests:
 
 ### 3.33 Earth fill: water depth 2, sandstone and terracotta bases (added 2026-11-02, TODO `structures/earthfill #19`)
 
-BUILT 2026-11-02 (patcherMod 1.1.07 build/libs 00:42, not in `mods/`; EarthFillTest +8 checks, not run yet). New chunks only.
+BUILT 2026-11-02 (Creative Common 1.1.07 build/libs 00:42, not in `mods/`; EarthFillTest +8 checks, not run yet). New chunks only.
 
-**Water depth (user: "lower the water depth required for cancelled to 2, not 6").** Earth over water counted toward
+**Water depth (user: "lower the water depth required for canceled to 2, not 6").** Earth over water counted toward
 `maxOverWater` only where the water ran deeper than the beard's reach (`beardReach` 6, `buryReach` 10), because the beard
 fills shallower water. Now water has its own reach, `[worldgen.earth_fill] waterReach` (default 2, never past the beard's
 reach): earth over water 3 or more deep counts. Air keeps `beardReach`. Pruning counts the same way (`pruneMaxHanging` 8
@@ -2046,7 +2103,7 @@ Thirteen metas (rows in the 3.16 table), all data except one new part field; fiv
 shower, witch coven, two sieged villages, struck monument) and a second part field, `cluster`. Shares were chosen here (the user asked for
 the metas, not their rates); every anchor keeps its rate as in 3.16, except YUNG's desert temple, see the pyramid below.
 
-**`overlap` (patcherMod `MetaStructure.Part`, new field, default false).** A part with `"overlap": true` skips the
+**`overlap` (Creative Common `MetaStructure.Part`, new field, default false).** A part with `"overlap": true` skips the
 margin check against the pieces placed before it (structures: `Layout.collides`; features: `Layout.covers`), so its
 copies may stand on the anchor. Its box still counts for later parts, so an overlap part goes last. The meteorite metas
 use it with `ae2:meteorite` (tag `meta/meteorites`): a start places its pieces in list order, the anchor's first, and
@@ -2064,7 +2121,7 @@ the meteorite on the floor with no crater: the sky stone sphere replaces the rui
 **An anchorless meta as a replacement (`meta/meteorite_desert_pyramid`).** The vanilla pyramid is never picked by its
 weight (it replaces YUNG's temple, 3.18), so no meta can anchor on it. The struck pyramid is a meta with no anchor whose
 `structure_groups.json` entry has `"replaces": "betterdeserttemples:desert_temple", "share": 0.08`: MetaSlots already
-converts any structure (`Conversion.target`), so in its slots it builds its parts centred on the start chunk, the pyramid
+converts any structure (`Conversion.target`), so in its slots it builds its parts centered on the start chunk, the pyramid
 first (`distance [0, 0]`), then the meteorite. That first part is the meta's core (2026-11-01, `MetaStructure#core`,
 `structures/metas #11`): a short core fails the meta even with `keepShortParts`, and the core is not a satellite. `structure_overrides.js` now allows this (only a meta with an anchor may
 not replace, and no meta may be replaced). The user asked for it more common than the plain vanilla pyramid, and for a
@@ -2086,7 +2143,7 @@ r1106spf). It is still a part of `meta/sky_village_islands`.
 not in a line; the line layout of the brief is not built. The witch hut is tried for every witch caravan (count 0 to 1),
 and stands only in swamps (its own fit), so in a dark forest the wagons travel alone.
 
-**`cluster` (patcherMod `MetaStructure.Part`, second new field, default 0 = off).** For structure parts: the first copy
+**`cluster` (Creative Common `MetaStructure.Part`, second new field, default 0 = off).** For structure parts: the first copy
 lands in the `distance` ring as usual; every later copy is tried `spacing` to `cluster` blocks from the first, not around
 the anchor, so the copies stand as one group on one side (`village_siege_camp`: a siege camp outside the village rather
 than a ring). The validator rejects it on feature parts and past the 112-block reach.
@@ -2097,7 +2154,7 @@ away from the whole meta as from the village. The siege weapons only stand in th
 desert, savanna, taiga), so a forest village never becomes a sieged one (the slot stays the plain village).
 
 **Spawn overrides inside a meta.** The game finds a structure's spawn overrides (guardians in a monument, witches and
-cats in a witch hut) by the structure a start belongs to, so on its own a part inside a meta loses them. patcherMod's
+cats in a witch hut) by the structure a start belongs to, so on its own a part inside a meta loses them. Creative Common's
 spawn lookup (`StructureSpawnBoxes.mobsAt`, at the head of `ChunkGenerator#getMobsAt`) answers per part instead: every
 part, the anchor too, keeps its spawn box (the meta's pool when the meta has a box) for the box's category and its own
 `spawn_overrides` for every other category, each only on that part's own pieces (`"full"` = the box around the part's
@@ -2112,7 +2169,7 @@ its building piece only; the rooms (and the three elder guardians, two in the wi
 rebuilt from the seed whenever a start is read back from disk (`OceanMonumentStructure.regeneratePiecesAfterLoad`),
 but only for a start whose structure is the monument. A `meta/struck_monument` start saved before all its chunks were
 decorated (a `/locate`, a server stop, chunks unloading mid-generation) came back with the outer walls only: no rooms,
-no elder guardians. patcherMod `StructureStartMetaMonumentMixin` (`StructureStart.loadStaticStart` RETURN) calls
+no elder guardians. Creative Common `StructureStartMetaMonumentMixin` (`StructureStart.loadStaticStart` RETURN) calls
 `MetaStructure.repairMonumentsAfterLoad`, which rebuilds a roomless monument part the vanilla way from the chunk it was
 generated at and swaps it in when box and facing match (else one warning per start). Lone monuments were never
 affected; guardian respawns (SQ-META31-09) were not either.
@@ -2125,8 +2182,8 @@ the three camp metas 50% + `pillager_camp_meteorite` 10%; large underwater ruins
 `underwater_meteorite` 10%; villages: `meteorite_village` 5% + `village_siege_camp` 4% + `village_siege_ring` 4% + `village_towers` 33%; AE2 meteorite (deserts): `meteor_shower` 50%; C.C.C. trader camp: `trader_caravan`
 25% + `waysign_camps` 25%; YUNG's desert temple: `desert_temple_ruins` 35% + struck pyramid 8% + plain pyramid 5%.
 
-Known: `tools/test_structure_groups.sh` step 3 (old patcherMod jar, `--no-meta`) fails before reaching these: the
-script loads `MetaSlots` at its top since an earlier change, so the simulated jar without it throws. Not from this batch.
+Fixed 2026-11-16: `tools/test_structure_groups.sh` step 3 now runs `--no-meta` as the metaStructures switch off; the
+old-jar check is gone (the script loads its classes at its top since 2026-10-28).
 
 Tests (rates in 3.16; `[worldgen.meta_structures] log = true` shows anchor and part positions):
 
@@ -2142,7 +2199,7 @@ Tests (rates in 3.16; `[worldgen.meta_structures] log = true` shows anchor and p
 - [ ] **ST-310 Struck village [scratch]:** *PASS r1031 (2026-10-31, log half, SQ-META31-04, -04b: two village types); crater look in game.* `/locate ... meta/meteorite_village`: a sky stone meteorite within 16 blocks
   of the village middle, the crater cut through the houses (no house floating over it), villagers alive around it.
   Try two village types (vanilla plains, a T&T one).
-- [ ] **ST-311 Struck pyramid [scratch]:** *FAIL r1031 (2026-10-31, SQ-META31-04): a `meta/meteorite_desert_pyramid` placed with `0/1 desert_pyramid` (short) is a crater with no pyramid; with `keepShortParts` a replacement meta should fail when its first part is short. FIXED 2026-11-01 (patcherMod, `MetaStructure#core`): a meta without an anchor whose first part is a structure part at distance [0, 0] with chance 1 has it as its core; a short core fails the meta even with `keepShortParts` (log `not placed, core part ... placed 0 of at least 1`), and the core is not a satellite, so a pyramid without its meteorite also fails (`no satellite fitted`). Either way the slot is YUNG's plain temple. Built, not installed; retest SQ-META31-04b.* `/locate ... meta/meteorite_desert_pyramid` and `/locate structure
+- [ ] **ST-311 Struck pyramid [scratch]:** *FAIL r1031 (2026-10-31, SQ-META31-04): a `meta/meteorite_desert_pyramid` placed with `0/1 desert_pyramid` (short) is a crater with no pyramid; with `keepShortParts` a replacement meta should fail when its first part is short. FIXED 2026-11-01 (Creative Common, `MetaStructure#core`): a meta without an anchor whose first part is a structure part at distance [0, 0] with chance 1 has it as its core; a short core fails the meta even with `keepShortParts` (log `not placed, core part ... placed 0 of at least 1`), and the core is not a satellite, so a pyramid without its meteorite also fails (`no satellite fitted`). Either way the slot is YUNG's plain temple. Built, not installed; retest SQ-META31-04b.* `/locate ... meta/meteorite_desert_pyramid` and `/locate structure
   minecraft:desert_pyramid` both answer; the struck one has a crater cutting the pyramid. The report line says 8% / 5%.
 - [ ] **ST-312 Temples with ruins [scratch]:** *r1031: log half PASSED (SQ-META31-05: 2 to 3 ruins, 46 to 60 out); biome fit and spacing client check pending.* `/locate ... meta/desert_temple_ruins` (desert ruins only) and
   `meta/jungle_temple_ruins` (Philip's jungle-fitted ruins), 2 to 4 each, clear of the temple.
@@ -2155,7 +2212,7 @@ Tests (rates in 3.16; `[worldgen.meta_structures] log = true` shows anchor and p
   the hut at night (kill them, wait), none on the wagons or the circle's open ground outside its pieces.
 - [ ] **ST-318 Sieged villages [scratch]:** *PASS r1031 (2026-10-31, SQ-META31-08); "none inside the village" look in game.* `/locate` `meta/village_siege_ring` (weapons all round the village, none in
   it) and `meta/village_siege_camp` (weapons grouped on one side, within about 40 of each other).
-- [ ] **ST-319 Struck monument [scratch]:** *r1031: guardians stay at the monument PASSED (SQ-META31-09); meteorite 8 blocks off the monument centre (SQ-META31-06), sphere look and elder guardians in game.* `/locate ... meta/struck_monument`: a sky stone sphere in or against the
+- [ ] **ST-319 Struck monument [scratch]:** *r1031: guardians stay at the monument PASSED (SQ-META31-09); meteorite 8 blocks off the monument center (SQ-META31-06), sphere look and elder guardians in game.* `/locate ... meta/struck_monument`: a sky stone sphere in or against the
   monument; elder guardians present; guardians respawn in the monument, not in the open water of the meteorite's area
   away from it.
 - [ ] **ST-320 Part spawns in metas [scratch]:** a pillager siege meta (`meta/pillager_tower_siege`): pillagers respawn in
@@ -2171,14 +2228,14 @@ Owner decisions 2026-10-30: every pillager spawner out; every pillager and witch
 structure class; metas keep their parts' boxes; box evokers drop no totem; the Mysticrift End tower gets no box (its
 pillagers come later with gear, `mobs/pillagers #2`).
 
-**Spawner filter** (patcherMod `TemplateSpawnerFilter`, from `StructureTemplateManagerSwapMixin` after
+**Spawner filter** (Creative Common `TemplateSpawnerFilter`, from `StructureTemplateManagerSwapMixin` after
 `TemplateBlockSwaps`). A template, jar or `kubejs/data`, loses every spawner whose `SpawnData` entity or any
 `SpawnPotentials` entry is in CEConfig `[worldgen.systems] removeSpawners` (default `["minecraft:pillager"]`; empty
 keeps all): the block becomes air. A template that loses one also loses its spawners with no mob (the End tower's 2).
 One `[spawner-filter] <template>: N spawner(s) ... removed` line per template as it loads (17 templates, 22 spawners).
 New chunks only.
 
-**Spawn boxes** (patcherMod `StructureSpawnBoxes`, `ChunkGeneratorSpawnBoxesMixin` at the head of
+**Spawn boxes** (Creative Common `StructureSpawnBoxes`, `ChunkGeneratorSpawnBoxesMixin` at the head of
 `ChunkGenerator#getMobsAt`; data `kubejs/generation_scripts/worldgen/spawn_boxes.json`, read at world load, switch
 `[worldgen.systems] spawnBoxes`). A box gives structures (ids, `#tags`, `ns:*`, minus `exclude`) a named pool; inside,
 the pool replaces the biome's monster list and the structure's own `spawn_overrides`, as the vanilla outpost's does.
@@ -2220,7 +2277,7 @@ attempt). Box mobs count toward the monster cap and despawn like any monster. 6%
 Omen). Takes a Pillage's own illagers (archer, legioner, skirmisher) are not in any pool. Structures already generated
 keep their spawners.
 
-**Box spawn height** (added 2026-11-02, TODO `structures/contents #6`; patcherMod `StructureSpawnBoxes.boxHeight`,
+**Box spawn height** (added 2026-11-02, TODO `structures/contents #6`; Creative Common `StructureSpawnBoxes.boxHeight`,
 `NaturalSpawnerBoxHeightMixin` at the return of `NaturalSpawner#getRandomPosWithin`). Vanilla starts each spawn attempt
 at a random height from the world bottom (y -64) to the column top, so over a 22-high Mysticrift tower about 1 attempt
 in 8 lands in the tower's height range and fewer than 1 in 20 on one of its floors; the rest fall in the ground and
@@ -2265,22 +2322,22 @@ attempts a floor level, and with the monster cap full of cave mobs only freed sl
 pillagers (8 in the NBT) despawn at random beyond 32 blocks (qa stood 31-45 off). Fix: box spawn height (above).
 
 **Tests** (scratch queue SQ-SB; r1031 2026-10-31 ran SB-01 to -03, SB-04 to -08 not run):
-- **ST-320 Spawners gone:** *r1031 (SQ-SB-02): the log shows the spawners removed from the catapult, the Mysticrift oak and End towers and the Blocky Siege ship; the row's check was wrong, fixed row not rerun.* new world; `/cdevplace` a catapult, a Mysticrift oak tower, the Blocky Siege ship and the End
+- [ ] **ST-320 Spawners gone:** *r1031 (SQ-SB-02): the log shows the spawners removed from the catapult, the Mysticrift oak and End towers and the Blocky Siege ship; the row's check was wrong, fixed row not rerun.* new world; `/cdevplace` a catapult, a Mysticrift oak tower, the Blocky Siege ship and the End
   tower -> no spawner where the templates had them; `[spawner-filter]` lines for each; `removeSpawners = []` brings
   them back in new chunks.
-- **ST-321 Boxes load:** *PASS r1031 (2026-10-31, SQ-SB-01, -01b).* boot log `[spawn-boxes] 15 box(es)`, then `N structure(s) boxed` on the first spawn check, no
+- [ ] **ST-321 Boxes load:** *PASS r1031 (2026-10-31, SQ-SB-01, -01b).* boot log `[spawn-boxes] 15 box(es)`, then `N structure(s) boxed` on the first spawn check, no
   `is in box ... and in box` warning.
-- **ST-322 Large tower mix:** *FAIL r1031 (2026-10-31, SQ-SB-03): no illager at a lone birch tower by night or day while zombies and a creeper spawned. Cause: attempt heights from the world bottom (see Cause found); box spawn height built 2026-11-02, rerun SQ-PSM-03.* a Mysticrift tower at night on Normal -> pillagers, vindicators, evokers, illusioners,
+- [ ] **ST-322 Large tower mix:** *FAIL r1031 (2026-10-31, SQ-SB-03): no illager at a lone birch tower by night or day while zombies and a creeper spawned. Cause: attempt heights from the world bottom (see Cause found); box spawn height built 2026-11-02, rerun SQ-PSM-03.* a Mysticrift tower at night on Normal -> pillagers, vindicators, evokers, illusioners,
   witches; no ravager, no zombie inside the box. By day only pillagers.
-- **ST-323 Box inside a meta:** `/locate` a `meta/pillager_tower_siege`; by the anchor tower and by a siege weapon ->
+- [ ] **ST-323 Box inside a meta:** `/locate` a `meta/pillager_tower_siege`; by the anchor tower and by a siege weapon ->
   both spawn the large-tower mix (no ravagers); a lone T&T tower spawns the camp mix.
-- **ST-324 Ruin inside a camp meta:** a `meta/pillager_camp_ruin` -> the camp spawns the camp-meta mix, the ruin its
+- [ ] **ST-324 Ruin inside a camp meta:** a `meta/pillager_camp_ruin` -> the camp spawns the camp-meta mix, the ruin its
   own Philip's Ruins mobs.
-- **ST-325 Box evoker totem:** kill an evoker that spawned in a fort box -> no totem; a mansion evoker from generation
+- [ ] **ST-325 Box evoker totem:** kill an evoker that spawned in a fort box -> no totem; a mansion evoker from generation
   -> totem.
-- **ST-326 Unwrecked crew:** an Unwrecked ship with the pillager layout spawns the boat mix on deck; a villager-crew
+- [ ] **ST-326 Unwrecked crew:** an Unwrecked ship with the pillager layout spawns the boat mix on deck; a villager-crew
   ship spawns biome mobs.
-- **ST-327 Witch boxes:** a witch wagon and a Terralith underground witch hut at night -> witches only.
+- [ ] **ST-327 Witch boxes:** a witch wagon and a Terralith underground witch hut at night -> witches only.
 
 ### 3.34 Quark spiral spires: no base over the void (added 2026-11-02, TODO `structures/contents #5`)
 
@@ -2288,22 +2345,35 @@ Quark's Spiral Spires (End outer islands past 1050 blocks, `[world.spiral_spires
 `MultiChunkFeatureGenerator`, not a structure: every chunk within the radius of a source rolls a column, walks down
 from y 256 to the first end stone and builds a spike there (`SpiralSpireGenerator.makeSpike`, decompiled 3.4-418).
 Quark only checks that the spike's own column is clear of other blocks; it never looks at the ground around it, so at
-an island edge the base (a disc of radius 7 at the surface, plus up to 5 layers below where the centre is solid)
+an island edge the base (a disc of radius 7 at the surface, plus up to 5 layers below where the center is solid)
 hangs over the void. Quark has no config switch for it.
 
-patcherMod `QuarkSpiralSpireFootprintMixin` (`makeSpike` HEAD) cancels a spike when any block under its base disc
+Creative Common `QuarkSpiralSpireFootprintMixin` (`makeSpike` HEAD) cancels a spike when any block under its base disc
 (i * i + j * j <= 49, one block below the surface) is air. The disc radius is 7 for every height and composition
 Quark rolls, so the check draws no random and the other spikes of the cluster are unchanged; only spikes on solid
 ground remain. No toggle. Test: ST-335.
 
 - [ ] **ST-335 Spires on solid ground [scratch]:** End, fly the outer islands past 1050 blocks until a spire cluster
-  (myalite crystal spirals on dusky myalite spikes); look under every spike from the side → each base sits on end
+  (myalite crystal spirals on dusky myalite spikes); look under every spike from the side -> each base sits on end
   stone all round, none hangs over the void; spikes still generate inland (a cluster has several).
+
+**Waystone glowstone swapped (2026-11-16; Creative Worldgen, built and installed, not run; `structures/contents #9`,
+R16, [plan_small_fixes_1116.md](plan_small_fixes_1116.md) P5; ST-336):** a third swap file,
+`kubejs/generation_scripts/worldgen/misc_block_swaps.json`, hand-written in the `TemplateBlockSwaps` format (template,
+position, from, to) for one-off swaps that no scan produces; `TemplateBlockSwaps.CONFIGS` (Creative Worldgen) reads it
+after `meat_block_swaps.json` and `nether_block_swaps.json`. Its two entries turn the glowstone at [2, 0, 3] under the
+village waystone (`waystones:village/common/waystone`, `waystones:village/desert/waystone`, Waystones 11.4.2) into
+`quark:yellow_corundum`. Worldgen's waystone ruin reuses the common piece, so it changes too. The load line
+`[template-swaps] N block swap(s) in M template(s)` grows by 2 swaps and 2 templates.
+
+- [ ] **ST-336 Waystone light block [scratch]:** `/place template waystones:village/common/waystone` and the desert
+  piece: the block under the waystone at [2, 0, 3] is yellow corundum, not glowstone; a village with a waystone shows
+  the same; no `no longer hold` warning for either template. Queue SQ-ST-01, SQ-ST-02.
 
 ## 4. Limits and decisions
 
 - **Only structure_set documents are written, never the structure.** Frequency, `locate_offset` and on/off all live
-  on the small set document (plus patcherMod's frequency table). Rewriting a structure (biomes, jigsaw pools, size)
+  on the small set document (plus Creative Common's frequency table). Rewriting a structure (biomes, jigsaw pools, size)
   risks breaking jigsaw schemas, and vanilla structures have no json to start from. Where a structure spawns is changed
   through biome fits (3.17) instead (until 2026-10-11 also through biome-tag merges, `biome_merges.json`, now retired).
 - **Groups guarantee a start-to-start gap, not an edge gap.** A village can reach up to 80 blocks from its start, so two
@@ -2311,7 +2381,7 @@ ground remain. No toggle. Test: ST-335.
 - **Gaps between different groups** exist only where a group has an `exclusion_zone` (vanilla: one other set, at most 16
   chunks). It checks the other group's grid slots, not real structures and not biomes, so an empty or wrong-biome slot
   still repels. `pillager_settlements` uses 4 chunks against `settlements`; keep such radii small.
-- **Frequency needs patcherMod.** Without `StructureFrequencies` the script applies nothing (see 3.1). The table is
+- **Frequency needs Creative Common.** Without `StructureFrequencies` the script applies nothing (see 3.1). The table is
   frozen per world load; `/reload` can't change it.
 - **Why a fitted migration:** the old model tuned every set on its own grid (and split sets whose members had different
   multipliers), so structures of one kind piled up independently. Merging them onto one grid with plain weights would
@@ -2341,7 +2411,7 @@ ground remain. No toggle. Test: ST-335.
   so adding a meta never adds villages. `/locate` can't know the anchor before the start is built, so it only rolls
   the meta's own frequency (1), and it may name a slot that then holds another village; a search moves on to the next.
 - **Earth fill sees a meta as a whole** (its own limits, the start chunk's terrain sample), not per part.
-- **Meta definitions are staged, not files in `kubejs/data`,** so an older patcherMod jar (no `creativeengineering:meta`
+- **Meta definitions are staged, not files in `kubejs/data`,** so an older Creative Common jar (no `creativeengineering:meta`
   type) can't fail the world load: the applier leaves them out instead. The old plan had them in
   `kubejs/data/creativeengineering/worldgen/structure/meta/`.
 - **Placed features aren't covered.** Monster-room dungeons (Terralith's json: 10 + 4 attempts per chunk), fossils
@@ -2392,9 +2462,10 @@ ground remain. No toggle. Test: ST-335.
 - Scanner: [tools/gen_structure_config.py](../tools/gen_structure_config.py) (`VANILLA_STRUCTURE_SETS`, `CODE_REGISTERED_SETS`, `CODE_BLOCKS`, `scan_meta_structures`)
 - patcherMod: [worldgen/StructureFrequencies.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/worldgen/StructureFrequencies.java) + mixins [ChunkGeneratorStructureFrequencyMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ChunkGeneratorStructureFrequencyMixin.java), [StructureCheckFrequencyMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/StructureCheckFrequencyMixin.java); [worldgen/PoolTuner.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/worldgen/PoolTuner.java), [LootContainerSwaps.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/worldgen/LootContainerSwaps.java), [WorldgenFiles.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/worldgen/WorldgenFiles.java) (report writer; KubeJS blocks java.io); mixins [StructureTemplateLootSwapMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/StructureTemplateLootSwapMixin.java), [KubeJSVirtualDataPackListMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/KubeJSVirtualDataPackListMixin.java), [ChunkGeneratorLocateMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ChunkGeneratorLocateMixin.java) + [DeadPlacementFilter.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/worldgen/DeadPlacementFilter.java)
 - Earth fill: [worldgen/EarthFill.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/worldgen/EarthFill.java) (`countEarth`, `beardOf`, `sizeOf`, `earthLimitsFor`, `count`, `pieceEarth`, `localEarth`, `pieceWater`, `localWater`, `predicted`, `topIsWater`, `waterLimitsFor`, `filter`) + mixin [ChunkGeneratorEarthFillMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ChunkGeneratorEarthFillMixin.java), knobs `CEConfig.EarthFill`, earth tag in [blocktags.js](../kubejs/server_scripts/tags/blocktags.js), exempt structures [worldgen/earth_fill.js](../kubejs/server_scripts/worldgen/earth_fill.js); water structures and ponds [worldgen/water_fill.js](../kubejs/server_scripts/worldgen/water_fill.js), knobs `CEConfig.WaterFill`; tests `EarthFillTest` and the calibration [tools/earth_fill_sim.sh](../tools/earth_fill_sim.sh) (`EarthFillSim`; `beard` mode measures the beard reach)
-- Terrain adaptation candidates: [tools/terrain_adaptation_scan.py](../tools/terrain_adaptation_scan.py) → [terrain_adaptation_scan.md](terrain_adaptation_scan.md) + `kubejs/generation_scripts/worldgen/terrain_adaptation_scan.json` (cache `tools/.cache/terrain_scan.json`; `/cdevgen run terrain_adaptation_scan`)
+- Terrain adaptation candidates: [tools/terrain_adaptation_scan.py](../tools/terrain_adaptation_scan.py) -> [terrain_adaptation_scan.md](terrain_adaptation_scan.md) + `kubejs/generation_scripts/worldgen/terrain_adaptation_scan.json` (cache `tools/.cache/terrain_scan.json`; `/cdevgen run terrain_adaptation_scan`)
 - Terrain adaptation + template trim: [worldgen/TerrainAdaptation.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/worldgen/TerrainAdaptation.java) (`Mode`, `rebuild`, `override`, `rigid`, `softBox`, `SoftBox`, `beard`, `field`, `addSoft`), [worldgen/TemplateTrim.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/worldgen/TemplateTrim.java) (`kind`, `columns`, `trim`, `apply`), mixins [StructureTerrainAdaptationMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/StructureTerrainAdaptationMixin.java), [BeardifierSoftMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/BeardifierSoftMixin.java) and the trim call in [StructureTemplateGroundMatchMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/StructureTemplateGroundMatchMixin.java); knobs `CEConfig.TerrainAdaptation`; structure tags [worldgen/terrain_adaptation.js](../kubejs/server_scripts/worldgen/terrain_adaptation.js), block tags `template_trim/*` in [blocktags.js](../kubejs/server_scripts/tags/blocktags.js); test `TerrainAdaptationTest`
 - Banks and driftwood: tags `monobank/vault_houses` / `monobank/vault_streets` in [pool_tags.json](../kubejs/generation_scripts/worldgen/pool_tags.json); [driftwood placed features](../development/creativeWorldgen/src/main/resources/packs/upgrade_aquatic/data/upgrade_aquatic/worldgen/placed_feature/) and [land driftwood](../kubejs/data/creativeengineering/worldgen/placed_feature/driftwood_land/) with their [biome modifiers](../kubejs/data/creativeengineering/forge/biome_modifier/)
+- Template block swaps: [TemplateBlockSwaps.java](../development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/TemplateBlockSwaps.java) (Creative Worldgen) reads `meat_block_swaps.json`, `nether_block_swaps.json` (generated) and `misc_block_swaps.json` (hand-written, since 2026-11-16) in `kubejs/generation_scripts/worldgen/`.
 - Meta structures: [meta_structures.json](../kubejs/generation_scripts/worldgen/meta_structures.json); [worldgen/MetaStructure.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/worldgen/MetaStructure.java) (`Part`, `strict`, `findGenerationPoint`, `placeStructures`, `placeFeatures`, `generate`, `Layout`, `Index`, `structureAt`, `structureOf`, `afterPlace`), [worldgen/MetaFeaturePiece.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/worldgen/MetaFeaturePiece.java), the anchor roll in `StructureFrequencies#anchorChosen`, part lookups in `TemplateTrim#apply`, `GroundMatch#apply`, `TerrainAdaptation#rigid`; applier: `metaSupport`, `metaProblems`, the `## Meta structures` report section and the `ServerEvents.tags` handler in [structure_overrides.js](../kubejs/server_scripts/worldgen/structure_overrides.js); placed feature [meta/flotilla_driftwood](../kubejs/data/creativeengineering/worldgen/placed_feature/meta/flotilla_driftwood.json); test `MetaTest`
 - Biome fits: [biome_fits.json](../kubejs/generation_scripts/worldgen/biome_fits.json) + the `tower`/`tower/*` tags in `structure_tags.json`; [worldgen/StructureBiomeFits.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/worldgen/StructureBiomeFits.java) (`stage`, `activate`, `fitEntry`, `resolve`, `biomesFor`, `FitBiomes`) + mixin [StructureBiomesMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/StructureBiomesMixin.java); applier: `planBiomeFits`, `fitChain`, `fitStage`, the `## Biome fits` report section and both `ServerEvents.tags` handlers in [structure_overrides.js](../kubejs/server_scripts/worldgen/structure_overrides.js); estimates: `Pack.apply_biome_fits` and `fit_rates` (`--fit-rates`) in [tools/gen_structure_groups.py](../tools/gen_structure_groups.py); test `FitTest`
 - Dead explorer maps: [loot/06_dead_maps.js](../kubejs/server_scripts/loot/06_dead_maps.js)
@@ -2402,7 +2473,7 @@ ground remain. No toggle. Test: ST-335.
 - `/cdevplace`: [worldgen/MassPlacer.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/worldgen/MassPlacer.java) (`select`, `rowsFor`, `templateRows`, `signLines`, `verticalShift`, `placeStructure`, `placeTemplate`)
 - Ground matching: [worldgen/GroundMatch.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/worldgen/GroundMatch.java) (`sample`, `palette`, `rewrite`, `apply`), mixins [StructureTemplateGroundMatchMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/StructureTemplateGroundMatchMixin.java) + [StructureStartGroundMatchMixin](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/StructureStartGroundMatchMixin.java), knobs `CEConfig.GroundMatch`, block tags at the end of [blocktags.js](../kubejs/server_scripts/tags/blocktags.js), exempt structures [worldgen/ground_match.js](../kubejs/server_scripts/worldgen/ground_match.js)
 - Worldgen tool tests: [tools/test_worldgen_tools.sh](../tools/test_worldgen_tools.sh) ([tools/worldgen_test/](../tools/worldgen_test/): `GroundMatchTest`, `MassPlacerTest`; [tools/structure_density_check.js](../tools/structure_density_check.js)); the Java test classpath shared with `test_structure_groups.sh` is [tools/java_test_cp.sh](../tools/java_test_cp.sh)
-- Dump commands: `/dumpstructuregen` [dump_structuregen.js](../kubejs/server_scripts/_lib/dump_structuregen.js) → `kubejs/exported/worldgen/structuregen.json`; `/dumpstructures` [structure_dump.js](../kubejs/server_scripts/_lib/structure_dump.js) (names only)
+- Dump commands: `/dumpstructuregen` [dump_structuregen.js](../kubejs/server_scripts/_lib/dump_structuregen.js) -> `kubejs/exported/worldgen/structuregen.json`; `/dumpstructures` [structure_dump.js](../kubejs/server_scripts/_lib/structure_dump.js) (names only)
 - Offline tools: [tools/structure_tuning_sim.js](../tools/structure_tuning_sim.js), [tools/test_structure_groups.sh](../tools/test_structure_groups.sh) (+ [tools/structure_groups_test/](../tools/structure_groups_test/)), [tools/check_structure_live.py](../tools/check_structure_live.py), [tools/audit_loot_containers.py](../tools/audit_loot_containers.py)
 - Archive of the old model (config with `current`, tags with multipliers, old applier, old report): `kubejs/archive/worldgen/pre_groups_2026-09-27/`
 - Converted structure mods: `kubejs/data/<modid>/`, made by [tools/port_structure_jars.py](../tools/port_structure_jars.py) (3.11)
@@ -2411,10 +2482,10 @@ ground remain. No toggle. Test: ST-335.
 ## 6. Offline checks
 
 - **`tools/test_structure_groups.sh`** (about 20 s): the node simulation; the same script in the pack's own Rhino, whose
-  96 set files, frequency table and report must match node's byte for byte; the old-jar path (must apply nothing); and
+  96 set files, frequency table and report must match node's byte for byte; metaStructures off; and
   13 headless Java checks of `StructureFrequencies` (roll uniform and independent, a 0.25 member keeps 25% of its slots,
   the veto stops only the rest of its own set in its own chunk, `/locate`'s prediction matches the roll 2000/2000). All
-  passed 2026-09-27. Run `./gradlew build` in `patcherMod` first.
+  passed 2026-09-27. Run `./gradlew build` in Creative Common first.
 - **Before rejoining after an edit:** `node tools/structure_tuning_sim.js [report.md] [out/]` prints the line the game will
   log (currently `9 groups, 96 structure_sets written (64 emptied into groups), 117 original sets; 109 structure
   frequencies below 1`), or the errors that would make it apply nothing.
@@ -2462,8 +2533,9 @@ ground remain. No toggle. Test: ST-335.
   definitions parse with the game's codec, bad input is rejected (both or neither of structures/features, distance past
   the reach, count [3, 1], a bad tag, chance 1.5), the anchor roll equals the anchor's own roll 20000/20000 and a miss
   vetoes the slot, reach and per-piece clearance. `test_structure_groups.sh` compares the staged meta structure files and
-  the `creativeengineering:meta/*` tags between node and Rhino, and checks that without MetaStructure no meta is staged
-  or listed in a set. The node sim prints `meta structure file:` and `structure tag` lines (`--no-meta` = an old jar).
+  the `creativeworldgen:meta/*` tags between node and Rhino, and checks that with metaStructures off no meta is staged
+  or listed in a set. The node sim prints `meta structure file:` and `structure tag` lines (`--no-meta` = metaStructures
+  off).
 - `test_structure_groups.sh` step 2 also compares node and Rhino at density x4 and x0.3 and with groups off (identical).
   The sim takes `--density=X` and `--groups-off`.
 - **Biome fits** (2026-10-11, `land/*` 2026-10-12): `tools/test_worldgen_tools.sh` step 7 runs the node sim and feeds its staged `fits.json`
@@ -2581,18 +2653,18 @@ swap file unchanged (1407), `nether_swaps.md` lists no exempt structure. Existin
 already generated.
 
 - [ ] **ST-294 Soul builds in the Nether [scratch]:** new world; in the Nether `/locate structure` each of
-  `philipsruins:lost_soul_city`, `lost_soul_dungeon`, `rare_ruin`, `start_nether_ruin` → found, in its fit's biomes
+  `philipsruins:lost_soul_city`, `lost_soul_dungeon`, `rare_ruin`, `start_nether_ruin` -> found, in its fit's biomes
   (soul sand valley; crimson or warped forest; wastes or deltas), at y 5 / 12 / 33 / 33 (F3), not flooded by lava;
   in the Overworld `/locate` finds none of the four.
 - [ ] **ST-295 Ruin metas without the rare ruin [scratch]:** Overworld `/locate structure
-  creativeengineering:meta/ruin_cluster` → found, anchored on a level-three ruin, ancient towers or forgotten church.
+  creativeengineering:meta/ruin_cluster` -> found, anchored on a level-three ruin, ancient towers or forgotten church.
 
-**2026-10-14: 7.4, new structure mods + `vehicles` group + fortified-town shares 0.20 / 0.20 / 0.40** (patcherMod
+**2026-10-14: 7.4, new structure mods + `vehicles` group + fortified-town shares 0.20 / 0.20 / 0.40** (Creative Common
 1.0.6 rebuilt in `build/libs` 01:28, not in `mods/`; offline checks pass; ST-170 to ST-190 next, on a scratch
 server). Camps. Castles. Carriages. 2.3.4 ported from `DecompiledMods/` (1.1.1 jar out), Campsite Structures turned
 into real structures. Details and choices: [testing/structures/01_build_7_4.md](testing/structures/01_build_7_4.md).
 
-**2026-10-13: 7.3, fixes before Phase 3** (patcherMod 1.0.6 in `build/libs`, not in `mods/`; builds, worldgen tests
+**2026-10-13: 7.3, fixes before Phase 3** (Creative Common 1.0.6 in `build/libs`, not in `mods/`; builds, worldgen tests
 pass (earth fill 48, locate 28); not run in game; ST-158 to ST-166):
 - Earth fill (7.3.1, 3.13): air and water the beard fills don't count (`beardReach` 6, `buryReach` 10, both measured
   with vanilla's Beardifier); mound columns; limits by the start's size; the single `maxOverAir` is gone. The woodland
@@ -2600,13 +2672,13 @@ pass (earth fill 48, locate 28); not run in game; ST-158 to ST-166):
   after the beard; the remaining cancels are houses over water deeper than 6 (about 20 to 40% of villages, down from
   about 45% under the 1.0.4 rule).
 - Pruning (asked after 7.3.1, same day): villages drop the pieces over water or a drop (with their villagers)
-  instead of being cancelled whole; whole-village cancels in the simulation fall from 22-40% to 5-12% (3.13).
+  instead of being canceled whole; whole-village cancels in the simulation fall from 22-40% to 5-12% (3.13).
   Config `prune`, `pruneMaxHanging` 8, `pruneMaxMound` 4; tag `earth_fill/prune`. ST-167 to ST-169.
 - `/locate` through metas (7.3.2): targets that can't spawn in the dimension don't bring metas in; a meta slot is
   only loaded when an asked-for structure could be in it (new counter `meta_target`); every search ends after
   `[worldgen.locate] searchTimeoutSeconds` (120); `/cwglocate stop` and the server stopping end running searches.
 
-**2026-10-12: 7.1, standalone structures folded into groups** (patcherMod 1.0.6 in `build/libs`, not in `mods/`;
+**2026-10-12: 7.1, standalone structures folded into groups** (Creative Common 1.0.6 in `build/libs`, not in `mods/`;
 nothing run in game; ST-102 to ST-131):
 - Replacements, a generic group-member option (`replaces` + `share`, `MetaSlots`, CEConfig
   `structureReplacements`): the vanilla swamp hut, desert pyramid and jungle temple each take 10% of their YUNG's
@@ -2631,7 +2703,7 @@ nothing run in game; ST-102 to ST-131):
 - `group/way_signs` at the old rate; every `settlements` member (metas and Terralith fortified villages included) is
   a sign destination; the rates tool reads `has_way_signs` as the Overworld (3.21; replaces decision 10, settles 11).
 
-**Nether blocks swapped in Overworld structures (2026-10-12; patcherMod 1.0.6 in `build/libs`; builds; not run in game;
+**Nether blocks swapped in Overworld structures (2026-10-12; Creative Common 1.0.6 in `build/libs`; builds; not run in game;
 ST-150 to ST-152):** rules in `kubejs/generation_scripts/worldgen/nether_swap_rules.json`, expanded by
 `python3 tools/gen_nether_swaps.py` into 869 per-position swaps in 65 templates (`nether_block_swaps.json`, report
 [nether_swaps.md](nether_swaps.md)), applied by `TemplateBlockSwaps` (now reads both swap files) when a template loads.
@@ -2662,11 +2734,11 @@ Exempt from every rule: none since 2026-11-02 (the four `plan/move_to_nether` st
 swapped (none was hit). The Unwrecked Ships **Nether ship** is disabled (`enabled: false`): it is the only crimson/warped
 ship; Overworld ships never take those pieces (the pool walk overcounted them, their jigsaw names don't match, so the
 nether_blocks_scan report lists crimson/warped for `unwrecked_ships:ship` wrongly). Read for "ancient crypt and lv2
-ruins": they had no netherrack; their soul sand/soil goes to basalt (user, 2026-10-12, changed from magma). Fence-to-wall keeps the
+ruins": they had no netherrack; their soul sand/soil goes to basalt (owner, 2026-10-12, changed from magma). Fence-to-wall keeps the
 fence's connections (low where the fence connected).
 
-**Meat blocks swapped (2026-10-12; patcherMod 1.0.6 in `build/libs`, builds, not run in game; ST-149):**
-patcherMod `TemplateBlockSwaps` + `StructureTemplateManagerSwapMixin` (`StructureTemplateManager#get` RETURN) patch
+**Meat blocks swapped (2026-10-12; Creative Common 1.0.6 in `build/libs`, builds, not run in game; ST-149):**
+Creative Common `TemplateBlockSwaps` + `StructureTemplateManagerSwapMixin` (`StructureTemplateManager#get` RETURN) patch
 each marked template once when it loads, every palette, only where the marked block is still there (else a warning),
 so every rotation and every structure using the template gets the fish block. Reads `meat_block_swaps.json` at
 every world load; switch `[worldgen.systems] templateBlockSwaps`. The file format is generic (template, position,
@@ -2675,13 +2747,13 @@ from, to), so other per-position swaps can use it.
 **Meat blocks found and marked (2026-10-12):** `tools/meat_block_scan.py` ->
 [meat_blocks.md](meat_blocks.md) and `kubejs/generation_scripts/worldgen/meat_block_swaps.json`. Every red block
 (red glazed terracotta, red terracotta, red wool, red concrete and powder, pink glazed terracotta, red mushroom block,
-nether wart block, redstone block) in live Overworld structure templates, lone = no neighbour of the same block. The
+nether wart block, redstone block) in live Overworld structure templates, lone = no neighbor of the same block. The
 pack has exactly 5 red glazed terracotta, all lone, and all 5 are marked to become `architects_palette:salmon_log`
 standing upright (`axis=y`): the Towns & Towers butchers of the birch forest, Mediterranean and mushroom villages (4),
 and one in the Sky Villages `farm_2`. 359 other lone red blocks (beds, wool and terracotta trim, redstone, wart blocks)
 are listed for review; none is in a butcher- or food-named template, so none is marked.
 
-**Placement priority and town + villages built (2026-10-12, 3.22; patcherMod 1.0.6 in `build/libs`; MetaTest 65,
+**Placement priority and town + villages built (2026-10-12, 3.22; Creative Common 1.0.6 in `build/libs`; MetaTest 65,
 both test scripts pass, node/Rhino parity incl. the priority table; not run in game; ST-140 to ST-146):** ranks per
 group (settlements > pillagers > dungeons > houses/camps > ruins; monuments > ocean ruins > boats > flotsam; fortified
 towns over villages), a lower-ranked start that would overlap a higher one is dropped before generating, decided from
@@ -2728,7 +2800,7 @@ types), injected in code. No other Create add-on in the pack adds village struct
 checked for templates and pools). The last game report (`pool_tag_report.md`, 2026-10-11) shows all 57 pieces
 **removed**. The mods' professions and workstations remain (villagers can still take those jobs).
 
-**2026-10-12: geodes under oceans placed lower** (patcherMod 1.0.6 in `build/libs`, not in `mods/`; builds, not run
+**2026-10-12: geodes under oceans placed lower** (Creative Common 1.0.6 in `build/libs`, not in `mods/`; builds, not run
 in game; ST-133): new `worldgen/OceanGeodes` + `GeodeFeatureOceanDepthMixin` on vanilla `GeodeFeature`, which
 the amethyst geode and every Geode Plus geode use (Geode Plus' own `OceanGeodeFeature` is registered but no geode
 uses it). A geode whose column's sea-floor biome is `#minecraft:is_ocean` is placed 10 blocks lower; 10% keep their
@@ -2739,7 +2811,7 @@ layer is on the `untouched` list (default `geode:budding_prismarine`) keep their
 `[worldgen.systems] oceanGeodes`. Rates and the land are unchanged; Terralith's cave/mountain geodes are other
 feature types and untouched.
 
-**2026-10-22: ocean geodes go under the deepest floor** (patcherMod 1.1.01, built 2026-10-22, in the `mods/` jar of
+**2026-10-22: ocean geodes go under the deepest floor** (Creative Common 1.1.01, built 2026-10-22, in the `mods/` jar of
 11:06 (md5 b5f60533) and the newer `build/libs` one; `server_mods/` and the 2026-10-22 scratch-run jar 37bb7049
 still have `drop`; `mods/` holds md5 a4d48336 since the second 2026-10-22 scratch run; DEPLOYED with 1.1.01 (2026-10-22), scratch server PASSED 2026-10-22 (SQ-GE-00 to SQ-GE-04);
 user decision, replaces the fixed 10-block drop that ST-133 showed does little over floors near y 0): a moved
@@ -2776,7 +2848,7 @@ and saved air and its batches 1 to 3 tagged.
 **2026-10-03** (3.12, 3.13): Monobank vault pieces about 5x rarer in villages; land driftwood about a tenth of the
 water rate (water keeps 0.25x); earth fill cancels structures that need too much earth over water or air.
 
-**2026-09-27 to 09-28:** structure groups (shared grids, weights, frequencies; 3.1); the sky village moved into
+**2026-09-27 to 2026-09-28:** structure groups (shared grids, weights, frequencies; 3.1); the sky village moved into
 `sky` (3.11); structure mods converted to datapack data.
 
 **2026-09-25:** every ruined portal removed (the set kept, 7 members off).
@@ -2803,7 +2875,7 @@ measure rates and the bugs would skew them. The third (the deep dungeons) waits 
 
 #### 7.3.1 Earth fill: limits by size, beard fill not counted
 
-**Goal (user, 2026-10-13):** the cap stops a structure from generating where it would leave a huge mound of dirt
+**Goal (owner, 2026-10-13):** the cap stops a structure from generating where it would leave a huge mound of dirt
 or a floating pad: places it just shouldn't be. It should not stop a structure whose ground the beard builds
 normally.
 
@@ -2878,7 +2950,7 @@ new chunks) still cancels; ST-135, ST-143 and ST-118 rerun; ST-52 calibrates the
 - *Change 4:* every start has a size, so there is no fallback: `maxOverAir` is removed (the 128 / 256 mismatch goes
   with it).
 - The woodland mansion is exempt: its afterPlace pours cobblestone under its footprint to the ground, and the small
-  size cancelled half of the simulated mansions.
+  size canceled half of the simulated mansions.
 - Log line as planned, plus the size and the beard: `... (large, beard): 822 earth, 0 over water (limit 24), 41 over
   air after beard (limit 160), 12 mound columns (limit 64) -> kept`.
 
@@ -2920,7 +2992,7 @@ seconds.
   the search as asked (vanilla gives them no placement there) but bring no metas in.
 - Part 2: only for a meta slot not generated yet (`CHUNK_LOAD_NEEDED`); a known start is loaded as before. The anchor
   test is `predictGenerationPoint`'s, for the target alone. For parts: every chunk within `MetaStructure.REACH` (7)
-  of the slot, nearest first, its surface height (`WORLD_SURFACE_WG` at its centre), the biome of each of its 16
+  of the slot, nearest first, its surface height (`WORLD_SURFACE_WG` at its center), the biome of each of its 16
   quarts at that height and 16 above and below; the first biome a target part accepts ends the check with yes. Every
   part in `meta_structures.json` is a surface or sea structure. The census doesn't go through this path, so LO-03's
   false negatives can't change; the check can only make `/locate` skip a meta slot.
@@ -2944,7 +3016,7 @@ grouping and rates still wait for that pass (3.23, ST-196).
 
 ### 7.4 Plan: new structure mods, the `vehicles` group, fortified-town meta shares (2026-10-14, BUILT 2026-10-14)
 
-**Request (user, 2026-10-14):** migrate the newly added structure mods into structure tuning. Camps go into the
+**Request (owner, 2026-10-14):** migrate the newly added structure mods into structure tuning. Camps go into the
 passive or hostile camps. The undead castle becomes a new surface dungeon and the red castle a new city/fort, with
 the city/fort meta anchor share at 75% (settled the same day as 0.20 / 0.20 / 0.40, D1). Pillager carts, wagons, witch carts and the siege weapons already in the
 pack form a new **vehicle** category (hostile only; existing metas left alone). Vehicles are rarer than camps, more
@@ -3213,9 +3285,9 @@ Offline: `test_worldgen_tools.sh` all 10 sections pass (earth fill 64 checks, 9 
   the ground around at 95. *PASSED 2026-10-19.*
 - [x] **ST-200 Sunk starts load [scratch]:** `[terrain-adaptation] ... 6 sunk starts`, no "ignored" warning. *PASSED.*
 - [x] **ST-201 Footprint share cancels on water [scratch]:** the fisher campsite at [-36, -7] (169 water / 0 ground,
-  kept before) cancelled "too wet"; inland run 14 share-only cancels, a cancelled drum tower's spot probed: open water.
+  kept before) canceled "too wet"; inland run 14 share-only cancels, a canceled drum tower's spot probed: open water.
   *PASSED.*
-- [x] **ST-202 No underground cancels [scratch]:** first build cancelled Philip's ancient dungeon (bury) and
+- [x] **ST-202 No underground cancels [scratch]:** first build canceled Philip's ancient dungeon (bury) and
   Subterrestrial's cabins (seabed and aquifer water deep underground); after the burial rule none in 972 checked
   starts. *PASSED (after the fix).*
 - [x] **ST-203 avoidCoasts off = unchanged [scratch]:** `/place structure` of farmers_camp, house_camp, ruin_scatter at
@@ -3320,7 +3392,7 @@ biome (results inline). Passed: ST-03, 15, 19, 05, 22, 26, 104, 105, 108, 125, 1
 81, 113, 85, 86, 87, 121, 128, 129, LO-07, LO-13; scratch parts of ST-10, 16, 04, 95, 45, 70, 73, 157, LO-08. Found:*
 - *(a) **Earth fill cancels big structures that have a beard.** Every fortified-village anchor of a meta assembled
   during the searches (49 of 49), every Takes A Pillage camp siege (3 of 3), 7 of 9 bastille sieges, 42 of 103 T&T
-  old-growth-taiga outposts and 13 of 37 Farmer's Structures were cancelled, nearly all at `257+ over air (limit
+  old-growth-taiga outposts and 13 of 37 Farmer's Structures were canceled, nearly all at `257+ over air (limit
   256)`. These structures use `beard_box` (Takes A Pillage) or `beard_thin` (Terralith, T&T, Farmer's, vanilla
   villages), which fills under them anyway; earth fill counts the earth over air before the beard and the limit is
   an absolute count, so a large base trips it at a few percent. Hence ST-135 and ST-143 fail, and ST-118's camp
@@ -3349,7 +3421,7 @@ biome (results inline). Passed: ST-03, 15, 19, 05, 22, 26, 104, 105, 108, 125, 1
 *M2 run 2026-10-14 (st_c density 1, st_d density 4, 4 boots): passed ST-170 to 175, 177 to 185, 187, 189 (some with
 [game] parts left); partly ST-176 and ST-188; ST-186 skipped (Nether); ST-190 is [game]. Bugs fixed on the way: 1.20
 pools without `name` (world would not load), `minecraft:all_of` predicate, Ser Marrow thrown off an untamed steed.
-Open for you: the undead castle rarely survives earth fill (4 of 5 cancelled on slopes); earth fill can't see stone
+Open for you: the undead castle rarely survives earth fill (4 of 5 canceled on slopes); earth fill can't see stone
 bases (drum tower); census reports every slot "known". (Way-sign metas: 0 of 11 on st_c, but st_d saved 7.)*
 
 **Gate before Phase 3 (2026-10-14):** build plan 7.4 (new structure mods, `vehicles`, fortified-town meta shares) and
@@ -3411,7 +3483,7 @@ testing/structures/06_phase_6.md.*
 **8.0.7 Phase 7: calibration runs** (heavy logging, density x4, new worlds):
 ST-52 (earth fill `log = ALL`, with ST-159, ST-160, ST-162, ST-167 and ST-168 from the same lines), ST-169, ST-57 (water fill `log = ALL`), ST-67, ST-53, ST-58, ST-54, ST-59.
 
-*Phase 7 run 2026-10-19 (scratch server rebuilt from the Minecraft1192withForge libraries; patcherMod 1.0.7 jar because 1.0.8 crashes a dedicated server at mod loading (Serene Seasons clock mixin references the client `Minecraft` class), worldgen byte-identical; density 4; main square Chunky r 800 at -1400 -2592 in two worlds plus switch boots): ST-162, 159, 169, 67, 54, 58, 59 passed; ST-53 passed except its "slot stays empty" clause (group slots fall through to the next member); ST-160 partly (small villages log `small`; overrides pass); ST-52 and ST-57 data in the log. ST-167 FAILED as shipped: `earth_fill/prune` is empty because `type/village` is not a real structure tag, so pruning never runs; with a scratch-only tag fix ST-167 and ST-168 pass (village cancels 4 -> 2). Also found: pruning can drop a start a size class and tighten its limits; `/dumpstructuregen` broken since 10-14..10-18. Log: testing/structures/07_phase_7.md.*
+*Phase 7 run 2026-10-19 (scratch server rebuilt from the Minecraft1192withForge libraries; Creative Common 1.0.7 jar because 1.0.8 crashes a dedicated server at mod loading (Serene Seasons clock mixin references the client `Minecraft` class), worldgen byte-identical; density 4; main square Chunky r 800 at -1400 -2592 in two worlds plus switch boots): ST-162, 159, 169, 67, 54, 58, 59 passed; ST-53 passed except its "slot stays empty" clause (group slots fall through to the next member); ST-160 partly (small villages log `small`; overrides pass); ST-52 and ST-57 data in the log. ST-167 FAILED as shipped: `earth_fill/prune` is empty because `type/village` is not a real structure tag, so pruning never runs; with a scratch-only tag fix ST-167 and ST-168 pass (village cancels 4 -> 2). Also found: pruning can drop a start a size class and tighten its limits; `/dumpstructuregen` broken since 2026-10-14..10-18. Log: testing/structures/07_phase_7.md.*
 
 **8.0.8 Phase 8: two-world comparisons** (same seed, two fresh worlds each, Chunky over the same square):
 ST-144 (approached from opposite sides), ST-148 (shaping on vs off), ST-157 (second half: peaceful on vs off),
@@ -3444,7 +3516,7 @@ game closed), set `[worldgen.meta_structures] log = true` for the first run, rej
 - [ ] **ST-73 Flotilla:** `/locate structure creativeengineering:meta/driftwood_flotilla`, go there by boat. 8 to 16 driftwood logs floating within about 36 blocks, none on land or in shallows; sometimes a villager raft in the middle. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): locate part PASSED: `meta/driftwood_flotilla` at 240 -464 (deep lukewarm ocean), start box 57 x 57. Boat visit is a client check.*
 - [ ] **ST-74 Not near shore:** a flotilla never sits mostly on a beach (a spot near land generates fewer logs, or none: the meta fails below 8). *2026-10-14 scratch phase 6 (structure_tuning 8.0.6, seed 8675309, 1.0.6 jar of 12:44, density 1, world st_p: Chunky square radius 96 chunks at 2144 -2592, census at -1700 1500; log testing/structures/06_phase_6.md): PASSED on the scratch server: 7 flotillas in the square, 11 to 16 logs each; every log piece floats over water 6+ blocks deep, none on a beach (2 sit in a plains-biome water body).*
 - [x] **ST-75 Switch:** `[worldgen.systems] metaStructures = false`, rejoin: the report marks both "not built (switched off ...)", the log line says `0 meta structure(s) (2 left out)`, and new chunks only get plain villages. Back on afterwards. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: `0 meta structure(s) (22 left out)` and a WARN; the report marks the metas "not built: switched off"; no meta start in new chunks.*
-- [ ] **ST-76 Old jar:** (only if an older patcherMod is ever in `mods/` again) the world still loads; the log warns `meta structures not built: patcherMod has no worldgen.MetaStructure`.
+- [ ] **ST-76 Old jar:** (only if an older Creative Common is ever in `mods/` again) the world still loads; the log warns `meta structures not built: Creative Common has no worldgen.MetaStructure`.
 
 **More meta structures, slot conversion, /locate of parts** (2026-10-11 evening, 3.16). Install the jar first
 (`./gradlew installToMods` from the instance root with the game closed), set `[worldgen.meta_structures] log = true`,
@@ -3473,22 +3545,22 @@ closed), rejoin, use new chunks.
 use new chunks (a new world shows it best). F3 shows the biome at each answer.
 - [x] **ST-93 Loads clean:** `latest.log` has `[structure-tuning] ... 30 biome fit(s) for 167 structure(s)` and `[structure-biome-fits] 30 fit(s), 167 structure(s) given fitted biome lists: ...` with no `no such biome` line; `structure_tag_report.md` lists the `land/*` fits. *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): PASSED: 30 fits for 167 structures, no "no such biome".*
 - [x] **ST-94 Villages in Terralith:** `/locate structure minecraft:village_snowy` (and `minecraft:village_taiga`, `towns_and_towers:exclusives/village_tudor`) from a few places: some answers in Terralith biomes (wintry forest, alpine grove, highlands, rocky mountains...), all in biomes of their families. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): PASSED: snowy villages at 5039 4803 (grove, from 2 positions, inside a `meta/village_towers`), taiga villages in `terralith:yellowstone` (twice) and `terralith:rocky_mountains`, Tudor at 1584 3072 (meadow); every answer in its family's fit.*
-- [ ] **ST-95 Vanilla outpost by its wood:** `/locate structure minecraft:pillager_outpost` from a few places: every answer in dark forest, Siberian taiga, temperate highlands, lavender valley or Mirage Isles; none on plains or desert. Improved Pillager Outpost's base still shows up on about 1 in 8. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): locate part PASSED: 2 different vanilla outposts from 3 positions, both in dark forest (one's chunk centre falls in a river next to it, the tower's planks stand in dark forest); none on plains or desert. Searches are long: 8889 blocks / 390 s and 6708 / 297 s. The IPO share is ST-47 / a client check.*
+- [ ] **ST-95 Vanilla outpost by its wood:** `/locate structure minecraft:pillager_outpost` from a few places: every answer in dark forest, Siberian taiga, temperate highlands, lavender valley or Mirage Isles; none on plains or desert. Improved Pillager Outpost's base still shows up on about 1 in 8. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): locate part PASSED: 2 different vanilla outposts from 3 positions, both in dark forest (one's chunk center falls in a river next to it, the tower's planks stand in dark forest); none on plains or desert. Searches are long: 8889 blocks / 390 s and 6708 / 297 s. The IPO share is ST-47 / a client check.*
 - [x] **ST-96 Houses and ruins spread:** `/locate structure villager_forge:villager_forge`, `forest_ruins:ruin_1`, `saloon:saloon`: answers in Terralith biomes of their families (taiga/highlands, forest/plains, badlands). *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): PASSED: forge at 1616 2688 (plains = `land/plains`), ruin_1 at -1536 1136 (meadow; 2 box corners reach savanna plateau) and 2368 1616 (dark forest), saloon at -2224 -672 (wooded badlands) and -3424 4256 (`terralith:bryce_canyon`).*
 - [x] **ST-97 Sky village over the sea:** `/locate structure skyvillages:skyvillage` from the middle of an ocean: the nearest one floats over water. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): PASSED: from 0 0 the nearest sky village is at 720 368 over deep ocean (808 blocks), from -2976 -2400 one at -3072 -2544 over deep ocean.*
 - [ ] **ST-98 Towers unchanged:** Mysticrift towers about as common as before (the T&T outposts now share their biomes; `fit_keep` raised the tower weights to compensate).
-- [ ] **ST-99 Held:** `philipsruins:start_nether_ruin` still only in its mod's 7 biomes. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): INCONCLUSIVE: `philipsruins:start_nether_ruin` from -368 396 gave no answer within 900 s (it is rare and only in 7 biomes; the search ran on until the restart). Retry from a position inside its biomes.* *Retry from 1616 2688 (plains, one of its biomes): no answer in 600 s either. It is weight 3 among ruins of weight ~200 (its 1 per 17 is alone in its biomes) and 12 of its starts were cancelled by earth fill during the searches. Recheck with the Phase 6 census.*
+- [ ] **ST-99 Held:** `philipsruins:start_nether_ruin` still only in its mod's 7 biomes. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): INCONCLUSIVE: `philipsruins:start_nether_ruin` from -368 396 gave no answer within 900 s (it is rare and only in 7 biomes; the search ran on until the restart). Retry from a position inside its biomes.* *Retry from 1616 2688 (plains, one of its biomes): no answer in 600 s either. It is weight 3 among ruins of weight ~200 (its 1 per 17 is alone in its biomes) and 12 of its starts were canceled by earth fill during the searches. Recheck with the Phase 6 census.*
 - [x] **ST-100 Tags:** `/locate biome #creativeengineering:land/badlands` finds a badlands biome; `#creativeengineering:land/sky` an ocean or land biome. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): PASSED: `land/badlands` -> `terralith:bryce_canyon` (1704 blocks), `land/sky` -> `minecraft:ocean` at spawn.*
 - [ ] **ST-101 Crowding:** fly through plains and taiga: villages no denser than before (the group grid caps a biome), but the styles mix (vanilla, Terralith, T&T Tudor/Swedish in the same area).
 
-**Replacements and `group/witch_huts`** (2026-10-12, 3.18, plan 7.1). Needs patcherMod 1.0.6 from 2026-10-12 or later
+**Replacements and `group/witch_huts`** (2026-10-12, 3.18, plan 7.1). Needs Creative Common 1.0.6 from 2026-10-12 or later
 in `mods/` (`MetaSlots.stageReplacements`), the `kubejs/` changes and YUNG's witch hut config; new world. Marked
 **[scratch]**: run on a scratch dedicated server at the end of plan 7.1 (log, report, `/locate`, a scratch KubeJS
 biome/start check); **[game]**: needs eyes in a client.
 - [x] **ST-102 Loads clean [scratch]:** `latest.log` has `[structure-tuning] ... 11 groups ... 1 replacement(s)` with no `replaces` error or `replacements not staged` warning; `structure_tag_report.md` has the `witch_huts` group (4 members, the swamp hut noted "replaces `betterwitchhuts:witch_hut`: takes 10%"), `surface_dungeons` without witch structures, and `minecraft:swamp_huts` under "Sets emptied into groups"; `creativeengineering-common.toml` gained `structureReplacements = true`. *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): PASSED (now 14 groups / 3 replacements): witch_huts 4 members, swamp hut "replaces ... takes 10%", swamp_huts emptied, structureReplacements = true.*
 - [x] **ST-103 Index [scratch]:** after the first chunks generate, the log has `[meta-structures] 1 replacement(s) take a share of another structure's slots` and no "never generates" warning for `minecraft:swamp_hut`. *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): PASSED (now 3 replacements), no "never generates" warning.*
 - [x] **ST-104 Vanilla hut locates [scratch]:** `/locate structure minecraft:swamp_hut` answers with a position (not YUNG's "Use /locate structure betterwitchhuts:witch_hut instead!"); the chunk there holds a `minecraft:swamp_hut` start and its biome is swamp, mangrove swamp, orchid swamp or ice marsh. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): PASSED: `minecraft:swamp_hut` answers (no YUNG redirect); 4 searches from 4 positions found 3 different huts, each with a `minecraft:swamp_hut` start in mangrove swamp or swamp.*
-- [x] **ST-105 The other three [scratch]:** `/locate structure betterwitchhuts:witch_hut`, `betterwitchhuts:witch_circle`, `villagesandpillages:village_witch` from 3 or more spawn-far positions: every answer in one of the four swamp biomes. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): PASSED: witch hut, witch circle and witch village from 3000 3000, -3000 -3000 and 3000 -3000: 9 answers, every one in swamp or mangrove swamp at the chunk centre (one circle's chunk corner reads brushland, the centre and the box are mangrove swamp).*
+- [x] **ST-105 The other three [scratch]:** `/locate structure betterwitchhuts:witch_hut`, `betterwitchhuts:witch_circle`, `villagesandpillages:village_witch` from 3 or more spawn-far positions: every answer in one of the four swamp biomes. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): PASSED: witch hut, witch circle and witch village from 3000 3000, -3000 -3000 and 3000 -3000: 9 answers, every one in swamp or mangrove swamp at the chunk center (one circle's chunk corner reads brushland, the center and the box are mangrove swamp).*
 - [ ] **ST-106 Split [scratch]:** in a pregenerated swamp-rich area (or 20+ `/locate`s from spread positions), vanilla huts are about 1 in 10 of all vanilla + YUNG's huts (anything from 1 in 6 to 1 in 20 is fine for a small sample), and no grid slot holds both. *2026-10-14 scratch phase 6 (structure_tuning 8.0.6, seed 8675309, 1.0.6 jar of 12:44, density 1, world st_p: Chunky square radius 96 chunks at 2144 -2592, census at -1700 1500; log testing/structures/06_phase_6.md): ratio SKIPPED (a rate, out of scope); "no grid slot holds both" holds (6 starts, no shared cell; 3 vanilla, 3 YUNG).*
 - [x] **ST-107 Spacing [scratch]:** no two of the four witch structures start closer than 9 chunks (144 blocks); a witch hut may stand near a surface dungeon (separate grids). *2026-10-14 scratch phase 6 (structure_tuning 8.0.6, seed 8675309, 1.0.6 jar of 12:44, density 1, world st_p: Chunky square radius 96 chunks at 2144 -2592, census at -1700 1500; log testing/structures/06_phase_6.md): PASSED: 6 starts of group/witch_huts (3 vanilla, 3 YUNG), none closer than 9 chunks, no grid cell with two.*
 - [x] **ST-108 Surface dungeons unaffected [scratch]:** `/locate structure betterdeserttemples:desert_temple`, `betterjungletemples:jungle_temple`, `minecraft:mansion` still answer as before; `/locate structure minecraft:desert_pyramid` still finds nothing (still blocked). *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): PASSED: YUNG's desert temple (-4336 -432, red oasis), jungle temple (-1728 -432, sparse jungle) and the mansion answer. The last clause is out of date: `minecraft:desert_pyramid` now answers on purpose (a 10% replacement since 3.18, see ST-125).*
@@ -3499,7 +3571,7 @@ biome/start check); **[game]**: needs eyes in a client.
 **Entrance dungeons** (2026-10-12, 3.19, plan 7.1). Same jar and new world as ST-102.
 - [x] **ST-112 Loads clean [scratch]:** the log has `[structure-tuning] ... 12 groups` and `[structure-biome-rules] water: surface check for betterdungeons:spider_dungeon, betterdungeons:zombie_dungeon`, and the water rule's "kept out" list now includes both; the report shows `entrance_dungeons` (2 members) and the surface check line under the water rule. *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): PASSED (now 14 groups): surface check line for spider + zombie dungeons; entrance_dungeons 2 members.*
 - [x] **ST-113 Locate on land [scratch]:** `/locate structure betterdungeons:zombie_dungeon` and `betterdungeons:spider_dungeon` from 3+ positions, including the middle of an ocean: every answer has a land biome at the surface above it (scratch KubeJS biome check at WORLD_SURFACE). *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): PASSED: zombie and spider dungeons from 4 positions (-368 396, 48 -20 in deep ocean, 2400 1200, -2976 -2400): 6 different dungeons, every one with land above at WORLD_SURFACE (brushland, forest x2, windswept gravelly hills, savanna, highlands). One crypt's surface block is a lava pool (not water).*
-- [ ] **ST-114 No wet entrance [scratch]:** with `log` at DEBUG for `creativeengineering/structure-biome-rules` (or by counting), some `surface check dropped a start` lines appear near coasts and rivers; at each found dungeon the WORLD_SURFACE block above the box centre is not water. *2026-10-14 scratch phase 6 (structure_tuning 8.0.6, seed 8675309, 1.0.6 jar of 12:44, density 1, world st_p: Chunky square radius 96 chunks at 2144 -2592, census at -1700 1500; log testing/structures/06_phase_6.md): block part PASSED: the 11 entrance dungeons in full chunks have grass, leaves or stone above the box centre, never water. The "surface check dropped" count was not taken (DEBUG log; the census reasons are broken, see LO-14).*
+- [ ] **ST-114 No wet entrance [scratch]:** with `log` at DEBUG for `creativeengineering/structure-biome-rules` (or by counting), some `surface check dropped a start` lines appear near coasts and rivers; at each found dungeon the WORLD_SURFACE block above the box center is not water. *2026-10-14 scratch phase 6 (structure_tuning 8.0.6, seed 8675309, 1.0.6 jar of 12:44, density 1, world st_p: Chunky square radius 96 chunks at 2144 -2592, census at -1700 1500; log testing/structures/06_phase_6.md): block part PASSED: the 11 entrance dungeons in full chunks have grass, leaves or stone above the box center, never water. The "surface check dropped" count was not taken (DEBUG log; the census reasons are broken, see LO-14).*
 - [ ] **ST-115 Others untouched [scratch]:** `/locate structure betterdungeons:skeleton_dungeon` and `betterdungeons:small_dungeon` still answer, including under oceans. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): **FAILED for the skeleton dungeon**: `betterdungeons:small_dungeon` answers from 3 positions (one under cold ocean at -3168 -3040), but `betterdungeons:skeleton_dungeon` is "Could not find" from all 3 (17-23 s). Cause: its `land/any` fit (7.2) lists surface biomes only, while it starts at y -50..-30, where the biome is a Terralith cave biome (`terralith:cave/deep_caves` in all 8 columns probed at y -40), so the biome check never passes. Same for `philipsruins:bone_dungeon` and `philipsruins:lost_soul_city` (start y -40, `land/any`). Fix in the fit, then retest.*
 - [ ] **ST-116 Staircase on dry land [game]:** visit two crypts and a spider cave: the staircase / cave mouth comes out on dry land.
 
@@ -3507,8 +3579,8 @@ biome/start check); **[game]**: needs eyes in a client.
 - [x] **ST-117 Loads clean [scratch]:** the log has `[structure-tuning] 13 groups ...` with no errors; the report lists the statues and cats in `ruins`, both It Takes a Pillage structures in `pillager_settlements`, `nether_ruins` with 4 members, the fossils in `ocean_ruins`, the fresh watchtower in `remote`; their old sets under "Sets emptied into groups". *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): PASSED (now 14 groups): statues/cats in ruins, both Takes A Pillage in pillager_settlements, nether_ruins 4, fossils in ocean_ruins, fresh watchtower in remote, old sets emptied.*
 - [ ] **ST-118 Locate each [scratch]:** `/locate structure` finds `old_illager_statue:old_illager_statue`, `small_cat_statues:cat_1`, `takesapillage:pillager_camp`, `takesapillage:bastille`, `hopo:underwater_fossils`, `watchtower_building:fresh_watchtower`, each in a biome of its fit. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): 5 of 6 PASSED, each start in a biome of its fit: statue at 608 2640 (savanna plateau), cat_1 at -192 -1728 (sparse jungle), fossils at -192 672 (ocean), fresh watchtower at -304 480 (beach = `land/spruce`), camp at 4464 -5040 (brushland = `land/savanna`), but only after 178 misses, 7273 blocks and 269 s. **Bastille: no answer in 300 s** (the search went on loading chunks past x -9200). Both are far rarer than the planned 1 per 91 / 146; only 8 + 7 earth-fill cancels and 2 peaceful drops were logged against them, so most misses are slots another member won. Look at the shares with the Phase 6 census (LO-14), then retest.* *2026-10-13 scratch phase 2b (world st_b, seed 8675309, 1.0.6 jar of 21:59, 4 locator threads, earth fill `log = ALL`): camp now PASSED (found at 2368 -2896, 117 blocks, kept by earth fill); bastille still no answer in 120 s (peaceful radius drops, see ST-158).*
 - [x] **ST-119 Nether ruins [scratch]:** in the Nether (`/execute in minecraft:the_nether run locate structure ...`) `twigs:bloodstone_obelisk` and `philipsruins:nether_lava_ruins` answer, no two Nether ruins closer than 8 chunks. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): PASSED: in the Nether `twigs:bloodstone_obelisk` at -368 -208 (crimson forest) and `philipsruins:nether_lava_ruins` at 80 16 (nether wastes) answer, 28 chunks apart.*
-- [ ] **ST-120 Camp metas on open land [scratch]:** `/locate structure creativeengineering:meta/pillager_camp_siege` answers, some time on plains or savanna with a Takes A Pillage camp as the anchor (`[worldgen.meta_structures] log = true`). *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): PARTLY: `meta/pillager_camp_siege` answers (-272 3072, sparse jungle, anchored on a T&T sparse-jungle outpost), but every camp siege anchored on a Takes A Pillage camp (3 assembled during searches) was **cancelled by earth fill** (257+ earth over air, limit 256). Blocked by the earth-fill finding (see the summary under 8.0.2).*
-- [x] **ST-121 Bastille siege [scratch]:** `meta/pillager_stronghold_siege` can be anchored on a bastille (log line names `takesapillage:bastille`; may need several locates). *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): PASSED (barely): 9 `meta/pillager_stronghold_siege` starts were assembled on `takesapillage:bastille`; 7 of them were then cancelled by earth fill, 2 kept.*
+- [ ] **ST-120 Camp metas on open land [scratch]:** `/locate structure creativeengineering:meta/pillager_camp_siege` answers, some time on plains or savanna with a Takes A Pillage camp as the anchor (`[worldgen.meta_structures] log = true`). *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): PARTLY: `meta/pillager_camp_siege` answers (-272 3072, sparse jungle, anchored on a T&T sparse-jungle outpost), but every camp siege anchored on a Takes A Pillage camp (3 assembled during searches) was **canceled by earth fill** (257+ earth over air, limit 256). Blocked by the earth-fill finding (see the summary under 8.0.2).*
+- [x] **ST-121 Bastille siege [scratch]:** `meta/pillager_stronghold_siege` can be anchored on a bastille (log line names `takesapillage:bastille`; may need several locates). *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): PASSED (barely): 9 `meta/pillager_stronghold_siege` starts were assembled on `takesapillage:bastille`; 7 of them were then canceled by earth fill, 2 kept.*
 - [ ] **ST-122 Statues rare [game]:** fly over plains and forest: statues and cats are an occasional find, ruins as common as before.
 - [ ] **ST-123 Pillagers [game]:** pillager outposts in plains about as common as before (10% fewer at most), with the odd palisade camp or bastille among them.
 
@@ -3528,8 +3600,8 @@ biome/start check); **[game]**: needs eyes in a client.
 
 **New and tweaked meta structures** (2026-10-12, 3.16). `[worldgen.meta_structures] log = true`, new world.
 - [x] **ST-134 Loads clean [scratch]:** `[structure-tuning] ... 22 meta structure(s)` with no `meta_structures.json` warning; `[meta-structures] 21 meta structure(s) take slots from ...` (22 / 21 since `town_villages`, 3.22). *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): PASSED: 22 meta structures; 21 take slots from 155 anchors.*
-- [ ] **ST-135 Fortified metas [scratch]:** `/locate structure creativeengineering:meta/fortified_ruins` and `meta/fortified_camps` answer; the log line lists a fortified village with ruins / camps 44 to 108 blocks out. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): **FAILED**: `meta/fortified_ruins` and `meta/fortified_camps` gave no answer in 300 s. 29 were assembled during the searches (out to x/z +-19000), and earth fill cancelled every one of their fortified-village anchors (over-air limit). See the summary under 8.0.2.* *2026-10-13 scratch phase 2b (world st_b, seed 8675309, 1.0.6 jar of 21:59, 4 locator threads, earth fill `log = ALL`): NOT PASSED: `meta/fortified_camps` timed out at 120 s from 2448 -624 (11 loads); `meta/fortified_ruins` not retried. The earth fill blocker is gone (see ST-158); what is left is rarity plus the peaceful radius. Recheck with the Phase 6 census.*
-- [ ] **ST-136 Remote metas [scratch]:** `/locate` answers for `meta/farmers_camp`, `meta/house_camp`, `meta/waysign_camps`, `meta/waysign_house_camp`; log lines list the parts. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): 3 of 4 PASSED: house_camp (2448 -624, plains), waysign_camps (1168 3072, plains), waysign_house_camp (2416 -2208, blooming plateau) answer with their starts. `meta/farmers_camp`: no answer in 300 s (37 assembled, 13 of their anchors cancelled by earth fill).*
+- [ ] **ST-135 Fortified metas [scratch]:** `/locate structure creativeengineering:meta/fortified_ruins` and `meta/fortified_camps` answer; the log line lists a fortified village with ruins / camps 44 to 108 blocks out. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): **FAILED**: `meta/fortified_ruins` and `meta/fortified_camps` gave no answer in 300 s. 29 were assembled during the searches (out to x/z +-19000), and earth fill canceled every one of their fortified-village anchors (over-air limit). See the summary under 8.0.2.* *2026-10-13 scratch phase 2b (world st_b, seed 8675309, 1.0.6 jar of 21:59, 4 locator threads, earth fill `log = ALL`): NOT PASSED: `meta/fortified_camps` timed out at 120 s from 2448 -624 (11 loads); `meta/fortified_ruins` not retried. The earth fill blocker is gone (see ST-158); what is left is rarity plus the peaceful radius. Recheck with the Phase 6 census.*
+- [ ] **ST-136 Remote metas [scratch]:** `/locate` answers for `meta/farmers_camp`, `meta/house_camp`, `meta/waysign_camps`, `meta/waysign_house_camp`; log lines list the parts. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): 3 of 4 PASSED: house_camp (2448 -624, plains), waysign_camps (1168 3072, plains), waysign_house_camp (2416 -2208, blooming plateau) answer with their starts. `meta/farmers_camp`: no answer in 300 s (37 assembled, 13 of their anchors canceled by earth fill).*
 - [ ] **ST-137 Way sign as a part [scratch/game]:** at a `waysign_camps` meta the sign post stands and its text points at real settlements.
 - [ ] **ST-138 Tweaks [game]:** a driftwood flotilla is tighter (logs within about 26 blocks); a raft convoy can have 4 or 5 rafts; shipwreck debris has up to 3 wreckage pieces and driftwood logs near the wreck.
 - [ ] **ST-139 Rates [game]:** fortified villages, houses and camps about as common as before (metas only add parts around structures that spawn anyway).
@@ -3538,12 +3610,12 @@ biome/start check); **[game]**: needs eyes in a client.
 - [x] **ST-140 Loads clean [scratch]:** `[structure-tuning] ... 228 ranked structure(s), 1 companion rule(s)`; on the first chunks `[placement-priority] 228 structure(s) ranked in ... set(s); 1 companion rule(s)`; the report has a `## Placement priority` section; the toml has `systems.placementPriority` and `[worldgen.placement_priority]`. No mixin errors. *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): PASSED: 228 ranked, 1 companion rule, in 14 sets; report section and toml keys there.*
 - [x] **ST-141 Drops happen [scratch]:** after pregenerating an area, the log has `[placement-priority] dropped <ruin/house> ... overlaps <village/...>` lines, losers always lower-ranked than winners. *2026-10-14 scratch phase 6 (structure_tuning 8.0.6, seed 8675309, 1.0.6 jar of 12:44, density 1, world st_p: Chunky square radius 96 chunks at 2144 -2592, census at -1700 1500; log testing/structures/06_phase_6.md): PASSED: 15 rank drop lines over 37249 chunks; the loser ranks below the winner in 15/15.*
 - [ ] **ST-142 No mashups [scratch/game]:** at several logged drops, the winner stands whole and nothing of the loser is there (no blocks, no pad). *2026-10-14 scratch phase 6 (structure_tuning 8.0.6, seed 8675309, 1.0.6 jar of 12:44, density 1, world st_p: Chunky square radius 96 chunks at 2144 -2592, census at -1700 1500; log testing/structures/06_phase_6.md): scratch part PASSED: at all 22 distinct drops the loser's start is absent from its chunk and the winner's start is there; looking at them stays [game].*
-- [x] **ST-143 Town with villages [scratch]:** `/locate structure creativeengineering:meta/town_villages`; the log has 1 to 3 `companion at chunk ... of creativeengineering:meta/town_villages` lines; each village is 7 to 10 chunks from the town and doesn't touch it. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): **FAILED / blocked**: `meta/town_villages` answered only once, at -2000 10336 (10073 blocks, desert; 20 other towns assembled, all cancelled by earth fill). After generating the 21 x 21 chunks around it there is no companion village (`/zstarts` lists the area's starts: the town, cabins, a dungeon, no village). Caveat: by then Forge had reset the scratch toml to the 1.0.6 defaults (`maxOverAir` 128, logs off; my edit raced its config watcher), and at 128 the companion predictor cancelled the town's own anchor, so no companions were sent. Retest after the earth-fill change. Also seen there: `philipsruins:badlands_start_dungeon` starts 6 chunks from the town (check against the peaceful radius, ST-156).* *2026-10-13 scratch phase 2b (world st_b, seed 8675309, 1.0.6 jar of 21:59, 4 locator threads, earth fill `log = ALL`): PASSED: `meta/town_villages` answered at 6384 -6000 (from 2448 -624, 95 s), its fortified-village anchor kept (8 over air). After forceloading the 21 x 21 chunks around it: 3 `companion at chunk ... of creativeengineering:meta/town_villages` lines, at [399, -382] (village_taiga, 7 chunks), [392, -371] (T&T village_birch_forest, 8.1) and [406, -371] (village_taiga, 8.1), all kept by earth fill; a pillager outpost/siege meta overlapping the first was dropped for it.*
-- [x] **ST-144 Order independence [scratch]:** generate the same area twice in two fresh worlds with the same seed, approaching from opposite sides: the same structures in the same places (compare a `/dumpstructuregen`-style list or several `/locate` answers). *2026-10-19 scratch phase 8 (structure_tuning 8.0.8, seed 8675309, patcherMod 1.0.7 jar (worldgen = 1.0.8), density 4, worlds st_8a..st_8g; log testing/structures/08_phase_8.md): PASSED: Chunky square r 400 at -1400 -2592 in two fresh worlds, one approached from a west strip, one from an east strip (two JVM runs): 674 = 674 starts in full chunks, the same chunks, identical piece boxes.*
-- [x] **ST-145 Overlap rate [scratch]:** with `placementPriority = false` count villages with another group's structure overlapping them in a pregenerated area (the rough estimate is about a third); with it on, none. *2026-10-19 scratch phase 8 (structure_tuning 8.0.8, seed 8675309, patcherMod 1.0.7 jar (worldgen = 1.0.8), density 4, worlds st_8a..st_8g; log testing/structures/08_phase_8.md): PASSED (the "about a third" estimate skipped as a rate): `placementPriority = false`: 2 of 7 settlements have a piece overlapping a ranked other-group structure (a savanna village x a field-stone ruin, a town x a ruin scatter); on: 0 of 30 over four areas. Off also means no companion villages.*
+- [x] **ST-143 Town with villages [scratch]:** `/locate structure creativeengineering:meta/town_villages`; the log has 1 to 3 `companion at chunk ... of creativeengineering:meta/town_villages` lines; each village is 7 to 10 chunks from the town and doesn't touch it. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): **FAILED / blocked**: `meta/town_villages` answered only once, at -2000 10336 (10073 blocks, desert; 20 other towns assembled, all canceled by earth fill). After generating the 21 x 21 chunks around it there is no companion village (`/zstarts` lists the area's starts: the town, cabins, a dungeon, no village). Caveat: by then Forge had reset the scratch toml to the 1.0.6 defaults (`maxOverAir` 128, logs off; my edit raced its config watcher), and at 128 the companion predictor canceled the town's own anchor, so no companions were sent. Retest after the earth-fill change. Also seen there: `philipsruins:badlands_start_dungeon` starts 6 chunks from the town (check against the peaceful radius, ST-156).* *2026-10-13 scratch phase 2b (world st_b, seed 8675309, 1.0.6 jar of 21:59, 4 locator threads, earth fill `log = ALL`): PASSED: `meta/town_villages` answered at 6384 -6000 (from 2448 -624, 95 s), its fortified-village anchor kept (8 over air). After forceloading the 21 x 21 chunks around it: 3 `companion at chunk ... of creativeengineering:meta/town_villages` lines, at [399, -382] (village_taiga, 7 chunks), [392, -371] (T&T village_birch_forest, 8.1) and [406, -371] (village_taiga, 8.1), all kept by earth fill; a pillager outpost/siege meta overlapping the first was dropped for it.*
+- [x] **ST-144 Order independence [scratch]:** generate the same area twice in two fresh worlds with the same seed, approaching from opposite sides: the same structures in the same places (compare a `/dumpstructuregen`-style list or several `/locate` answers). *2026-10-19 scratch phase 8 (structure_tuning 8.0.8, seed 8675309, Creative Common 1.0.7 jar (worldgen = 1.0.8), density 4, worlds st_8a..st_8g; log testing/structures/08_phase_8.md): PASSED: Chunky square r 400 at -1400 -2592 in two fresh worlds, one approached from a west strip, one from an east strip (two JVM runs): 674 = 674 starts in full chunks, the same chunks, identical piece boxes.*
+- [x] **ST-145 Overlap rate [scratch]:** with `placementPriority = false` count villages with another group's structure overlapping them in a pregenerated area (the rough estimate is about a third); with it on, none. *2026-10-19 scratch phase 8 (structure_tuning 8.0.8, seed 8675309, Creative Common 1.0.7 jar (worldgen = 1.0.8), density 4, worlds st_8a..st_8g; log testing/structures/08_phase_8.md): PASSED (the "about a third" estimate skipped as a rate): `placementPriority = false`: 2 of 7 settlements have a piece overlapping a ranked other-group structure (a savanna village x a field-stone ruin, a town x a ruin scatter); on: 0 of 30 over four areas. Off also means no companion villages.*
 - [ ] **ST-146 Generation speed [game]:** flying fast over new land feels no slower than before (each higher-ranked slot is generated about twice).
 - [ ] **ST-147 Villages stop at a town [scratch/game]:** at a `town_villages` meta (ST-143) and at grid villages near fortified towns: where a village reaches the town its streets end or turn and no house touches the town's pieces; the village is otherwise whole. The report's priority section lists `settlements` as shaped (34 structures).
-- [x] **ST-148 Shaping off [scratch]:** with `priority.shape` emptied, the same seed gives villages that are dropped whole instead (log `dropped minecraft:village_...`), proving the shaping did the work. Put it back. *2026-10-19 scratch phase 8 (structure_tuning 8.0.8, seed 8675309, patcherMod 1.0.7 jar (worldgen = 1.0.8), density 4, worlds st_8a..st_8g; log testing/structures/08_phase_8.md): PASSED with the town companion distance loosened to 64-96 (at 112-160 no village reached a town in 8 towns, so on and off were identical): shape on, three companions end 0-1 blocks from their town with no overlapping piece; `priority.shape = []`, the same three slots log `dropped minecraft:village_taiga / village_old_growth_taiga / village_flower_forest ... overlaps creativeengineering:meta/town_villages`, and only one slot finds another village that fits.*
+- [x] **ST-148 Shaping off [scratch]:** with `priority.shape` emptied, the same seed gives villages that are dropped whole instead (log `dropped minecraft:village_...`), proving the shaping did the work. Put it back. *2026-10-19 scratch phase 8 (structure_tuning 8.0.8, seed 8675309, Creative Common 1.0.7 jar (worldgen = 1.0.8), density 4, worlds st_8a..st_8g; log testing/structures/08_phase_8.md): PASSED with the town companion distance loosened to 64-96 (at 112-160 no village reached a town in 8 towns, so on and off were identical): shape on, three companions end 0-1 blocks from their town with no overlapping piece; `priority.shape = []`, the same three slots log `dropped minecraft:village_taiga / village_old_growth_taiga / village_flower_forest ... overlaps creativeengineering:meta/town_villages`, and only one slot finds another village that fits.*
 - [x] **ST-149 Meat blocks [scratch/game]:** the log has `[template-swaps] 5 block swap(s) in 4 template(s)` and no "no longer hold" warning; in a Towns & Towers birch forest, Mediterranean or mushroom village butcher (`/locate` the village, find the butcher) the hanging meat is an upright salmon log, not red glazed terracotta. `templateBlockSwaps = false` brings the terracotta back in new chunks. *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): log part passed (combined line now 874 swaps / 69 templates, see ST-150), no "no longer hold"; block part in phase 3.* *2026-10-14 scratch phase 3 (seed 8675309, 1.0.6 jar of 01:28, world st_d at structure density 4 with two Chunky squares; st_e for the off-switch comparisons; log feature_writeup/testing/structures/03_phase_3.md): PASSED: all 5 marked spots are upright salmon logs (each template placed, plus 2 natural sky-village farms), no red glazed terracotta; with `templateBlockSwaps = false` (new world) every spot is red glazed terracotta again.*
 - [x] **ST-150 Nether swaps load [scratch]:** the log has `[template-swaps] 874 block swap(s) in 69 template(s)` (meat + Nether) and no "no longer hold" warning; no `unwrecked_ships:nether_ship` in `/locate` in the Nether. *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): PASSED: 874 swaps in 69 templates, no "no longer hold"; Nether /locate unwrecked_ships:nether_ship finds nothing.*
 - [ ] **ST-151 Swapped blocks [game]:** a YUNG's jungle temple has magma (fire on it keeps burning) where netherrack was; a crypt's soul sand is coarse dirt; a YUNG's stronghold's statues use deepslate brick stairs/walls and its gold ore is normal; a Terralith frosted dungeon has permafrost and no soul fire; a fortified village's soul campfires are normal campfires; Philip's ancient crypt has basalt where soul sand was; a sky village has yellow corundum lights.
@@ -3554,17 +3626,17 @@ biome/start check); **[game]**: needs eyes in a client.
 - [x] **ST-154 Drops logged [scratch]:** after pregenerating, `dropped <outpost/temple/hut/dungeon> ... within N chunk(s) of peaceful <id> from chunk [...]` lines appear, N being 8, 5 or 3 by the peaceful structure. *2026-10-14 scratch phase 6 (structure_tuning 8.0.6, seed 8675309, 1.0.6 jar of 12:44, density 1, world st_p: Chunky square radius 96 chunks at 2144 -2592, census at -1700 1500; log testing/structures/06_phase_6.md): PASSED: 24 peaceful drop lines, every loser in a hostile group, N = the peaceful structure's radius (21 x 3 remote, 3 x 5 settlements; no big-settlement drop in the square).*
 - [ ] **ST-155 Camps clear [game]:** `/locate` several `meta/farmers_camp`, `meta/house_camp` and T&T wandering trader camps: no pillager outpost, dungeon entrance, temple or witch hut within about 3 chunks (48 blocks) of any building of the camp.
 - [ ] **ST-156 Villages and towns clear [game]:** around several villages no hostile structure within about 5 chunks (80 blocks) of the outermost house; around a fortified town (`/locate structure #creativeengineering:priority/big_settlements` or a Terralith fortified village) none within about 8 chunks (128 blocks).
-- [x] **ST-157 Hostiles still spawn [scratch]:** `/locate structure #minecraft:pillager_outpost` (and a T&T outpost) still finds them out in the open; with `priority.peaceful` removed the same seed has hostile starts in the spots ST-154 logged. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): first half PASSED: `#minecraft:pillager_outpost` from 2400 1200 answers a T&T old-growth-taiga outpost at 2095 1055 (alpine highlands, inside a stronghold siege) and `towns_and_towers:pillager_outpost_forest` one at 2124 3655 (forest, inside a tower siege): out in the open.* *2026-10-19 scratch phase 8 (structure_tuning 8.0.8, seed 8675309, patcherMod 1.0.7 jar (worldgen = 1.0.8), density 4, worlds st_8a..st_8g; log testing/structures/08_phase_8.md): second half PASSED: with `priority.peaceful` removed, each of the 7 slots where the baseline world logged peaceful drops (2 in r 400 at -1400 -2592, 5 around a town at -3727 -3564) holds a hostile start (outposts, a stronghold siege, the undead castle, zombie dungeons).*
+- [x] **ST-157 Hostiles still spawn [scratch]:** `/locate structure #minecraft:pillager_outpost` (and a T&T outpost) still finds them out in the open; with `priority.peaceful` removed the same seed has hostile starts in the spots ST-154 logged. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): first half PASSED: `#minecraft:pillager_outpost` from 2400 1200 answers a T&T old-growth-taiga outpost at 2095 1055 (alpine highlands, inside a stronghold siege) and `towns_and_towers:pillager_outpost_forest` one at 2124 3655 (forest, inside a tower siege): out in the open.* *2026-10-19 scratch phase 8 (structure_tuning 8.0.8, seed 8675309, Creative Common 1.0.7 jar (worldgen = 1.0.8), density 4, worlds st_8a..st_8g; log testing/structures/08_phase_8.md): second half PASSED: with `priority.peaceful` removed, each of the 7 slots where the baseline world logged peaceful drops (2 in r 400 at -1400 -2592, 5 around a town at -3727 -3564) holds a hostile start (outposts, a stronghold siege, the undead castle, zombie dungeons).*
 
 **Fixes before Phase 3** (2026-10-13, 7.3). The 1.0.6 jar from 2026-10-13 or later; new world or far new land.
-- [ ] **ST-158 Big bearded structures stand [scratch]:** `/locate` a Terralith fortified village (or `meta/fortified_ruins`), a bastille and a Takes A Pillage camp: each answers, and the answer's chunk holds the start (no `CANCELLED ... over air` for them as in 8.0.2). Their `[earth-fill]` lines (`log = ALL`) name a size and `beard`, and air after the beard is far below the old 257+. *2026-10-13 scratch phase 2b (world st_b, seed 8675309, 1.0.6 jar of 21:59, 4 locator threads, earth fill `log = ALL`): PARTLY PASSED (earth fill part passed): no big bearded structure was cancelled for air any more. Bastille kept 4 times (20 over air after the beard, limit 320, `huge, beard`), TaP camp kept (0) and found at its chunk (2368 -2896, from 117 blocks), a fortified village kept as the anchor of `meta/town_villages` (8 over air). The 2 fortified-village cancels left are real: 681 mound columns (cliff) and 146 over water. Bastille: no answer within 120 s, from 2448 -624 or from 120 blocks of a kept one, because placement priority drops it (3 of 4 kept ones were within the 5-chunk peaceful radius of a village or house). Fortified village on its own: timed out at 120 s from 2448 -624 (14 loads).*
-- [x] **ST-159 Cliffs and deep water still cancel [scratch]:** with `log = ALL`, pregenerate new land with cliffs and coasts: some starts log `CANCELLED` with mound columns or water past the beard over their limit; probe one or two: a piece over a drop or water deeper than about 6 blocks. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, patcherMod 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED: region-file probes of cancels: T&T beach village [-104, -157] over sea 21 deep (every column > 6), Farmer's Delight cooks [-79, -140] on a cliff (ground y 54-120 around it), Subterrestrial ocean cabins whose fixed height lies in open sea water (kept ones sit under shallow floors).*
-- [ ] **ST-160 Sizes [scratch]:** among the `log = ALL` lines, small ruins log `small` with limits 24 / 8, villages `small`, `medium` or `large` by their size (small villages such as vanilla taiga log `small`), fortified villages `large` or `huge`; an `overrides` line with 2 numbers keeps the size's mound limit, one with 3 replaces it. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, patcherMod 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PARTLY: ruins log `small` 24 / 8 and most villages `medium` / `large`, but small villages log `small` (vanilla taiga 128-135 earth, T&T beach 126, Mediterranean/Tudor 42-74); no fortified village in the square. Overrides PASSED: `philipsruins:ancient_dungeon=5,7` -> limits 5 / 7 / 8 (size's mound kept), `terralith:underground/witch_hut=5,7,3` -> 5 / 7 / 3.*
+- [ ] **ST-158 Big bearded structures stand [scratch]:** `/locate` a Terralith fortified village (or `meta/fortified_ruins`), a bastille and a Takes A Pillage camp: each answers, and the answer's chunk holds the start (no `CANCELLED ... over air` for them as in 8.0.2). Their `[earth-fill]` lines (`log = ALL`) name a size and `beard`, and air after the beard is far below the old 257+. *2026-10-13 scratch phase 2b (world st_b, seed 8675309, 1.0.6 jar of 21:59, 4 locator threads, earth fill `log = ALL`): PARTLY PASSED (earth fill part passed): no big bearded structure was canceled for air any more. Bastille kept 4 times (20 over air after the beard, limit 320, `huge, beard`), TaP camp kept (0) and found at its chunk (2368 -2896, from 117 blocks), a fortified village kept as the anchor of `meta/town_villages` (8 over air). The 2 fortified-village cancels left are real: 681 mound columns (cliff) and 146 over water. Bastille: no answer within 120 s, from 2448 -624 or from 120 blocks of a kept one, because placement priority drops it (3 of 4 kept ones were within the 5-chunk peaceful radius of a village or house). Fortified village on its own: timed out at 120 s from 2448 -624 (14 loads).*
+- [x] **ST-159 Cliffs and deep water still cancel [scratch]:** with `log = ALL`, pregenerate new land with cliffs and coasts: some starts log `CANCELLED` with mound columns or water past the beard over their limit; probe one or two: a piece over a drop or water deeper than about 6 blocks. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, Creative Common 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED: region-file probes of cancels: T&T beach village [-104, -157] over sea 21 deep (every column > 6), Farmer's Delight cooks [-79, -140] on a cliff (ground y 54-120 around it), Subterrestrial ocean cabins whose fixed height lies in open sea water (kept ones sit under shallow floors).*
+- [ ] **ST-160 Sizes [scratch]:** among the `log = ALL` lines, small ruins log `small` with limits 24 / 8, villages `small`, `medium` or `large` by their size (small villages such as vanilla taiga log `small`), fortified villages `large` or `huge`; an `overrides` line with 2 numbers keeps the size's mound limit, one with 3 replaces it. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, Creative Common 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PARTLY: ruins log `small` 24 / 8 and most villages `medium` / `large`, but small villages log `small` (vanilla taiga 128-135 earth, T&T beach 126, Mediterranean/Tudor 42-74); no fortified village in the square. Overrides PASSED: `philipsruins:ancient_dungeon=5,7` -> limits 5 / 7 / 8 (size's mound kept), `terralith:underground/witch_hut=5,7,3` -> 5 / 7 / 3.*
 - [x] **ST-161 Old key dropped [scratch]:** after the first boot the toml has `beardReach`, `buryReach`, `maxMoundHeight` and `[worldgen.earth_fill.sizes]`, and no `maxOverAir`; no config error in the log. *2026-10-13 scratch phase 2b (world st_b, seed 8675309, 1.0.6 jar of 21:59, 4 locator threads, earth fill `log = ALL`): PASSED: after the first boot on the old toml, `maxOverAir` is gone, and `beardReach` 6, `buryReach` 10, `maxMoundHeight` 8, `prune`, `pruneMaxHanging` and `[worldgen.earth_fill.sizes]` were added (Forge's usual "corrected from null to its default" notices only); `log = "ALL"` was kept; no config error.*
-- [x] **ST-162 Mansion exempt [scratch]:** with `log = ALL`, no `[earth-fill] minecraft:mansion` line ever. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, patcherMod 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED: no mansion in the square; `/locate` from a dark forest built 4 mansion starts (3 dropped by peaceful radius, 1 answered at 2560 -5504): no `[earth-fill] minecraft:mansion` line.*
-- [x] **ST-167 Villages pruned, not cancelled [scratch]:** pregenerate new land with rivers and coasts (default log): `[earth-fill] <village> ... pruned K of N pieces; over the piece limits: ...` lines appear, and far fewer villages log `CANCELLED` than in a run with `prune = false`. Probe a pruned one: no house over deep water, the street it hung off ends there, no villager or animal stranded where the dropped piece was. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, patcherMod 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): FAILED as shipped: no `pruned` line ever: `#creativeengineering:earth_fill/prune` is empty at runtime because `#creativeengineering:type/village` is not a real tag (structure_overrides.js only adds meta/* tags). PASSED with a scratch-only fix (type/village added as a real tag): same square, village cancels 4 -> 2; pruned taiga village (5 of 124 pieces) and savanna village (8 of 171) stand, no junction points at a missing piece, no rigid piece hangs, villagers and golem inside kept pieces.* *2026-10-19 fix rerun (patcherMod 1.0.8 d60b5a99, `type/*` tags real; world st_norm, seed 8675309, density 4, square r 400 at 3450 -1100; testing/structures/11_fixes_1_0_8.md): PASSED as shipped: `#earth_fill/prune` and `#type/village` are filled; `village_savanna` [232, -38] pruned 1 of 132 and `village_taiga` [210, -70] pruned 1 of 112, both kept; no plain village cancelled in the square.*
-- [x] **ST-168 Only villages are pruned [scratch]:** no `pruned` line names a structure outside `#creativeengineering:type/village` (or a meta); `/locate` of a pruned village still answers at its chunk. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, patcherMod 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED with the tag fix: 4 pruned lines, all villages; `/locate` of both pruned villages answers at their own chunk ([-81, -181], [-142, -130]).* *2026-10-19 fix rerun (same world): PASSED: both pruned lines are villages.*
-- [x] **ST-169 Prune switch [scratch]:** `prune = false` (one reboot, new land): no `pruned` lines; the same seed's village near water logs `CANCELLED` instead. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, patcherMod 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED: `prune = false` (tag fix on): 0 pruned lines; the taiga village at [-81, -181] and the savanna village at [-142, -130] log CANCELLED with the same numbers as without pruning.*
+- [x] **ST-162 Mansion exempt [scratch]:** with `log = ALL`, no `[earth-fill] minecraft:mansion` line ever. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, Creative Common 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED: no mansion in the square; `/locate` from a dark forest built 4 mansion starts (3 dropped by peaceful radius, 1 answered at 2560 -5504): no `[earth-fill] minecraft:mansion` line.*
+- [x] **ST-167 Villages pruned, not canceled [scratch]:** pregenerate new land with rivers and coasts (default log): `[earth-fill] <village> ... pruned K of N pieces; over the piece limits: ...` lines appear, and far fewer villages log `CANCELLED` than in a run with `prune = false`. Probe a pruned one: no house over deep water, the street it hung off ends there, no villager or animal stranded where the dropped piece was. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, Creative Common 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): FAILED as shipped: no `pruned` line ever: `#creativeengineering:earth_fill/prune` is empty at runtime because `#creativeengineering:type/village` is not a real tag (structure_overrides.js only adds meta/* tags). PASSED with a scratch-only fix (type/village added as a real tag): same square, village cancels 4 -> 2; pruned taiga village (5 of 124 pieces) and savanna village (8 of 171) stand, no junction points at a missing piece, no rigid piece hangs, villagers and golem inside kept pieces.* *2026-10-19 fix rerun (Creative Common 1.0.8 d60b5a99, `type/*` tags real; world st_norm, seed 8675309, density 4, square r 400 at 3450 -1100; testing/structures/11_fixes_1_0_8.md): PASSED as shipped: `#earth_fill/prune` and `#type/village` are filled; `village_savanna` [232, -38] pruned 1 of 132 and `village_taiga` [210, -70] pruned 1 of 112, both kept; no plain village canceled in the square.*
+- [x] **ST-168 Only villages are pruned [scratch]:** no `pruned` line names a structure outside `#creativeengineering:type/village` (or a meta); `/locate` of a pruned village still answers at its chunk. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, Creative Common 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED with the tag fix: 4 pruned lines, all villages; `/locate` of both pruned villages answers at their own chunk ([-81, -181], [-142, -130]).* *2026-10-19 fix rerun (same world): PASSED: both pruned lines are villages.*
+- [x] **ST-169 Prune switch [scratch]:** `prune = false` (one reboot, new land): no `pruned` lines; the same seed's village near water logs `CANCELLED` instead. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, Creative Common 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED: `prune = false` (tag fix on): 0 pruned lines; the taiga village at [-81, -181] and the savanna village at [-142, -130] log CANCELED with the same numbers as without pruning.*
 - [x] **ST-163 End tower fails fast [scratch]:** from the Overworld, `/locate structure` the End tower of ST-80: "Could not find" within a few seconds (was 900+ s). *2026-10-13 scratch phase 2b (world st_b, seed 8675309, 1.0.6 jar of 21:59, 4 locator threads, earth fill `log = ALL`): PASSED: "Could not find" in 0 s (1 ms, 0 loads) from the Overworld (was 900+ s).*
 - [x] **ST-164 Rare anchors answer or time out [scratch]:** `/locate` the desert tower and the bastille: each answers or ends within 120 s with a `[locate] ... not found (timed out after 120 s)` line; `/cwglocate stats` shows `meta_target` savings for them and `cutShort` for any that timed out. ST-86 and ST-87 still find a part and an anchor. *2026-10-13 scratch phase 2b (world st_b, seed 8675309, 1.0.6 jar of 21:59, 4 locator threads, earth fill `log = ALL`): PASSED: desert tower and bastille from 2448 -624 each ended at 120 s with `not found (timed out after 120 s)` (13 and 8 loads); `/cwglocate stats` shows `cutShort` 1 for both and `meta_target` savings of 47 and 23. Loads were slow (about 9 s each with 4 searches at once). The desert tower was kept 4 times by earth fill elsewhere during the searches (2 dropped by peaceful radius).*
 - [x] **ST-165 Stop [scratch]:** start 4 slow searches (desert tower from 4 places), then `/cwglocate stop`: each logs `... (stopped)` within a second or two and the locator threads are free (a new `/locate` of a village answers at once). *2026-10-13 scratch phase 2b (world st_b, seed 8675309, 1.0.6 jar of 21:59, 4 locator threads, earth fill `log = ALL`): PASSED: 4 desert-tower searches, `/cwglocate stop` after 20 s: all 4 logged `not found (stopped)` in the same second; a `/locate` of `village_plains` sent 4 s later answered 4 s after that (2064 blocks).*
@@ -3592,9 +3664,9 @@ estimates, the harsh/ordinary ratio in ST-185 skipped). Every correctness part s
 - [x] **ST-174 Hostile camps keep away [scratch]:** no `eugene:pillager_camp` or `fake_trader_camp` within 5 chunks of
   a village, 3 of a house/camp, 8 of a fortified town or the red roof castle. *2026-10-14 scratch M2 (seed 8675309, 1.0.6 jar of 01:28, 4 locator threads, earth fill `log = ALL`; world st_c at density 1, st_d at density 4 with two Chunky areas of radius 800 around 0 0 and 2144 -2592; log feature_writeup/testing/structures/02_new_mods_tests.md): PASSED: pillager camp 19 / fake trader camp 15 drops: r3 (houses, camps, way-sign metas), r5 (villages, village_towers), r8 (town_villages); 0 violations in the region check.*
 - [x] **ST-175 Camps on land [scratch]:** 10 located camps of each kind (eugene and Campsite): none in an ocean/river
-  biome, on a seabed or over water; the fisher camp on a beach or river bank. *2026-10-14 scratch M2 (seed 8675309, 1.0.6 jar of 01:28, 4 locator threads, earth fill `log = ALL`; world st_c at density 1, st_d at density 4 with two Chunky areas of radius 800 around 0 0 and 2144 -2592; log feature_writeup/testing/structures/02_new_mods_tests.md): PASSED: 0 out-of-fit starts of 5530 (biome read at the jigsaw stub, the start piece centre); every kept camp 0 over water and 0 over air; fisher camp on a gravel beach, one at a shore cancelled (26 over water of 24).*
+  biome, on a seabed or over water; the fisher camp on a beach or river bank. *2026-10-14 scratch M2 (seed 8675309, 1.0.6 jar of 01:28, 4 locator threads, earth fill `log = ALL`; world st_c at density 1, st_d at density 4 with two Chunky areas of radius 800 around 0 0 and 2144 -2592; log feature_writeup/testing/structures/02_new_mods_tests.md): PASSED: 0 out-of-fit starts of 5530 (biome read at the jigsaw stub, the start piece center); every kept camp 0 over water and 0 over air; fisher camp on a gravel beach, one at a shore canceled (26 over water of 24).*
 - [ ] **ST-176 Earth fill reads them [scratch]:** with earth fill `log = ALL`, each new structure logs `[earth-fill]`
-  with a sensible size (castles `large`/`huge`); cancels only over real cliffs/water. *2026-10-14 scratch M2 (seed 8675309, 1.0.6 jar of 01:28, 4 locator threads, earth fill `log = ALL`; world st_c at density 1, st_d at density 4 with two Chunky areas of radius 800 around 0 0 and 2144 -2592; log feature_writeup/testing/structures/02_new_mods_tests.md): PARTLY: every new structure logs `[earth-fill]` with a sensible size (Campsite medium, eugene camps small, red roof castle large, undead castle huge). The undead castle was cancelled 4 times of 5 over real slopes (relief 30 and 12-15 blocks under two of them; mound columns 264-448 of 128). The drum tower reads `small` from its 10 earth base blocks: its 49x45 polished andesite base is invisible to earth fill (open issue).*
+  with a sensible size (castles `large`/`huge`); cancels only over real cliffs/water. *2026-10-14 scratch M2 (seed 8675309, 1.0.6 jar of 01:28, 4 locator threads, earth fill `log = ALL`; world st_c at density 1, st_d at density 4 with two Chunky areas of radius 800 around 0 0 and 2144 -2592; log feature_writeup/testing/structures/02_new_mods_tests.md): PARTLY: every new structure logs `[earth-fill]` with a sensible size (Campsite medium, eugene camps small, red roof castle large, undead castle huge). The undead castle was canceled 4 times of 5 over real slopes (relief 30 and 12-15 blocks under two of them; mound columns 264-448 of 128). The drum tower reads `small` from its 10 earth base blocks: its 49x45 polished andesite base is invisible to earth fill (open issue).*
 - [x] **ST-177 Castle split [scratch]:** `eugene:castle` never generates; `undead_castle`, `red_roof_castle`,
   `ruined_drum_tower` each `/locate` in a fitted biome; the undead castle has its knights/archers and Ser Marrow
   (boss bar shows within 32 blocks), the red roof castle its villagers and golems and no zombie. *2026-10-14 scratch M2 (seed 8675309, 1.0.6 jar of 01:28, 4 locator threads, earth fill `log = ALL`; world st_c at density 1, st_d at density 4 with two Chunky areas of radius 800 around 0 0 and 2144 -2592; log feature_writeup/testing/structures/02_new_mods_tests.md): PASSED (boss bar is [game]): no `eugene:castle` start anywhere; drum towers in fit; red roof castles anchor metas; undead castle with knights, archers and Ser Marrow, red roof castle with 11 villagers, 2 golems, no zombie (st_c).*
@@ -3619,7 +3691,7 @@ estimates, the harsh/ordinary ratio in ST-185 skipped). Every correctness part s
   area than an ordinary one of equal size (soft, ratio about 2); 10 `/locate`s of a vehicle in ordinary biomes: every
   answer's chunk holds the start. *2026-10-14 scratch M2 (seed 8675309, 1.0.6 jar of 01:28, 4 locator threads, earth fill `log = ALL`; world st_c at density 1, st_d at density 4 with two Chunky areas of radius 800 around 0 0 and 2144 -2592; log feature_writeup/testing/structures/02_new_mods_tests.md): PASSED (locate part; ratio skipped): biome factors staged; 10 searches from 10 points: 8 answers in 6 chunks, each chunk holds the start, all in fitted ordinary biomes; 2 timed out with misses only (Phase 6 lead).*
 - [ ] **ST-186 Piglin camp grounded [scratch]:** 10 located piglin camps in crimson forest: none hanging over the lava
-  sea or buried in netherrack (or cancelled with an `[earth-fill]` line saying so). *2026-10-14 scratch M2 (seed 8675309, 1.0.6 jar of 01:28, 4 locator threads, earth fill `log = ALL`; world st_c at density 1, st_d at density 4 with two Chunky areas of radius 800 around 0 0 and 2144 -2592; log feature_writeup/testing/structures/02_new_mods_tests.md): SKIPPED: Nether out of scope (user constraint 2026-10-14).*
+  sea or buried in netherrack (or canceled with an `[earth-fill]` line saying so). *2026-10-14 scratch M2 (seed 8675309, 1.0.6 jar of 01:28, 4 locator threads, earth fill `log = ALL`; world st_c at density 1, st_d at density 4 with two Chunky areas of radius 800 around 0 0 and 2144 -2592; log feature_writeup/testing/structures/02_new_mods_tests.md): SKIPPED: Nether out of scope (user constraint 2026-10-14).*
 - [x] **ST-187 Remapped blocks [scratch]:** KubeJS block probe on one witch wagon, red roof castle and drum tower: the
   purple panes, urns, bookshelves, signs, gravel/sand are there, no holes where 1.20 blocks were; vanilla outpost tents
   have their fences. *2026-10-14 scratch M2 (seed 8675309, 1.0.6 jar of 01:28, 4 locator threads, earth fill `log = ALL`; world st_c at density 1, st_d at density 4 with two Chunky areas of radius 800 around 0 0 and 2144 -2592; log feature_writeup/testing/structures/02_new_mods_tests.md): PASSED: template palettes only vanilla + `supplementaries:urn`, vanilla outpost tents 2 fences each; drum tower in the world matches its template block for block (gravel 260, sand 39, bookshelf 29, urn 5); witch wagon (panes, urn) and red roof castle (168 bookshelves, lanterns on chains, no sign) in st_c.*
@@ -3636,7 +3708,7 @@ estimates, the harsh/ordinary ratio in ST-185 skipped). Every correctness part s
   `/locate` of `meta/village_towers`), restart the server on the same world copy taken before the first batch, run it
   again -> every found position identical, including the desert and savanna village anchors. The log has `put in
   canonical order` with a count; `pool_tag_report.md` lists `minecraft:village/desert/houses` in key order on both
-  starts. With `canonicalOrder = false` the old behaviour returns (orders differ between starts).
+  starts. With `canonicalOrder = false` the old behavior returns (orders differ between starts).
 - [ ] **ST-192 Mod village houses survive a reload [scratch]:** fresh world, `/locate` villages far out so their
   structure_starts chunks are saved before placement, stop and restart, fly there -> no "Element ... not valid in
   current registry set" at save and no "Invalid pool element found" at load; Cloud Storage and Domestication
@@ -3654,7 +3726,7 @@ estimates, the harsh/ordinary ratio in ST-185 skipped). Every correctness part s
   depth. (ST-115 retest.)
 - [ ] **ST-197 Drum tower on a cliff [scratch]:** with earth fill `log = ALL`, a few `eugene:ruined_drum_tower`
   starts -> each line shows it as large or huge with hundreds of base blocks (not "small, 10 earth"); one over a cliff
-  or a lake is cancelled, one on flat ground kept.
+  or a lake is canceled, one on flat ground kept.
 - [ ] **ST-198 Other structures unchanged by the stone tag [scratch]:** with `log = ALL`, a stone-floored structure
   not in the tag (a YUNG's witch hut, a castle) -> its earth count and size are as before (stone not counted).
 
@@ -3666,16 +3738,16 @@ estimates, the harsh/ordinary ratio in ST-185 skipped). Every correctness part s
 - [ ] **ST-64 skirtBump:** set `skirtBump = 4`, rejoin, find the same kind of structure in new chunks: the blend is as wide as vanilla's (about 8 blocks) but still follows the building. Set it back to 0.
 - [ ] **ST-65 Switches:** `[worldgen.systems] terrainAdaptation = false`, rejoin, new chunks: the tagged structures get their own beard again (the flat rectangle), with `templateTrim` still on (no pad, no air notch, but the rectangle is flattened). Then `templateTrim = false` too: pads and notches are back. Both back on. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PARTLY: terrain adaptation off (new area, same seed as a world with it on): the structures' own beard flattens the 8-block ring around them (550 vs 153 and 559 vs 363 ring columns at floor height, jungle outpost and fresh watchtower); ours keeps the slope. The `templateTrim = false` part was not run (a third world): [game].*
 - [ ] **ST-66 Watchtowers and plates:** `L watchtower_building:fresh_watchtower`: the tower stands complete on its base plate (the foundation piece is never trimmed), with the soft blend around it.
-- [x] **ST-67 Earth fill sees the trim:** with `[worldgen.earth_fill] log = "ALL"`, a trimmed structure's `[earth-fill]` line counts only earth under its built columns (the circus tent's base count drops by its 264 trimmed pad blocks). Put `log` back. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, patcherMod 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED: circus tent [-144, -228]: 784 earth with `templateTrim = false`, 520 with it on: exactly the 264 pad blocks (trim off also moves it from medium to large).*
+- [x] **ST-67 Earth fill sees the trim:** with `[worldgen.earth_fill] log = "ALL"`, a trimmed structure's `[earth-fill]` line counts only earth under its built columns (the circus tent's base count drops by its 264 trimmed pad blocks). Put `log` back. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, Creative Common 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED: circus tent [-144, -228]: 784 earth with `templateTrim = false`, 520 with it on: exactly the 264 pad blocks (trim off also moves it from medium to large).*
 - [ ] **ST-68b Scan batches:** in new terrain, a Towns & Towers pillager outpost (`L towns_and_towers:pillager_outpost_grove`) and a vanilla one on a slope: level under the tower and pieces only, round 4-block blend, no grass slab or air notch beyond them; the outpost is otherwise complete (tower top, cages, tents). A hobbit house or botanist house: as ST-63. A Takes a Pillage bastille: its courtyards are still flat inside the walls, but outside the walls the ground blends back within about 4 blocks instead of a wide flat apron.
 - [ ] **ST-68 Others unchanged:** a vanilla village, a YUNG's structure and an untagged modded house look as before (the same beard and pads).
 
 **Water fill** (2026-10-08, 3.14)
 - [x] **ST-56 Loads clean:** the toml has `[worldgen.water_fill]` and `systems.waterFill`; no `[water-fill] overrides: ... skipped` warning; no KubeJS error for `worldgen/water_fill.js`; `/dumpstructuregen` still works. *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): PASSED: toml section + key, no skipped warning, no KubeJS error, /dumpstructuregen works.*
-- [x] **ST-57 Log run (calibration):** set `[worldgen.water_fill] log = "ALL"`, rejoin, fly over 2,000+ blocks of new ocean and coast (or `[worldgen.debug] structureDensity = 4`). `latest.log` has `[water-fill] hopo:underwater_ruins at chunk [x, z]: N water blocks, G into dry ground (limit 32), A into air (limit 16) -> kept|CANCELLED` lines. Ruins in open ocean should show 0 or close to it; tell me the numbers and the limits get set from them. Put `log` back to `CANCELLED`. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, patcherMod 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): DATA: Hopo ruins/fossils 97% at 0 into ground / 0 into air; outliers 111 and 115 into ground (fossil, warm ruin), 14 and 25 into air (large ruins); 32 / 16 cancel 2 of 164 in the main square. Ponds and the swamp house in the log 2.4.*
-- [x] **ST-58 A cancel:** set `maxIntoGround = 0`, `maxIntoAir = 0` and `overrides = []`, rejoin, fly along a new coast: Hopo ruins near the shore log `CANCELLED` and are missing; the fish ponds and the swamp fisherman house cancel almost everywhere (their water is dug into the ground). Put the values back. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, patcherMod 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED: at 0 / 0 with `overrides = []` (coast square r 400 at -1400 -1000): 4 of 166 cancel (warm ruin 115 into ground, ruin and fossil 4-5 into air, the swamp fisherman house 268 into ground, which stood under the default override), all missing from their chunks; a fish-pond `/locate` cancelled every pond on 41 misses and found none.*
-- [x] **ST-59 Ponds:** with the default overrides, a fish pond on flat plains or a fisherman house in a swamp still generates (their ground count doesn't matter); one on a steep slope where the pond would spill logs `CANCELLED`. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, patcherMod 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED: default overrides: fish pond kept at [-180, -211] (1 water block) and found by `/locate`; swamp fisherman house kept at [-192, 12] with 268 into dry ground and 0 into air and found by `/locate`; one on a slope ([-283, -70], 108 into air) and the carp ponds on slopes (26 and 67 into air) CANCELLED.*
-- [x] **ST-60 Switch and scope:** `[worldgen.systems] waterFill = false` → no `[water-fill]` lines. Back on: a structure not in `water_fill/structures` (a Better Jungle Temple, a village with farms) never logs a `[water-fill]` line, even at 0 and 0. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: off: no `[water-fill]` lines; on with `log = ALL`: lines only for tagged Hopo ruins/fossils, none for a Better Jungle Temple generated in the same area.*
+- [x] **ST-57 Log run (calibration):** set `[worldgen.water_fill] log = "ALL"`, rejoin, fly over 2,000+ blocks of new ocean and coast (or `[worldgen.debug] structureDensity = 4`). `latest.log` has `[water-fill] hopo:underwater_ruins at chunk [x, z]: N water blocks, G into dry ground (limit 32), A into air (limit 16) -> kept|CANCELLED` lines. Ruins in open ocean should show 0 or close to it; tell me the numbers and the limits get set from them. Put `log` back to `CANCELLED`. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, Creative Common 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): DATA: Hopo ruins/fossils 97% at 0 into ground / 0 into air; outliers 111 and 115 into ground (fossil, warm ruin), 14 and 25 into air (large ruins); 32 / 16 cancel 2 of 164 in the main square. Ponds and the swamp house in the log 2.4.*
+- [x] **ST-58 A cancel:** set `maxIntoGround = 0`, `maxIntoAir = 0` and `overrides = []`, rejoin, fly along a new coast: Hopo ruins near the shore log `CANCELLED` and are missing; the fish ponds and the swamp fisherman house cancel almost everywhere (their water is dug into the ground). Put the values back. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, Creative Common 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED: at 0 / 0 with `overrides = []` (coast square r 400 at -1400 -1000): 4 of 166 cancel (warm ruin 115 into ground, ruin and fossil 4-5 into air, the swamp fisherman house 268 into ground, which stood under the default override), all missing from their chunks; a fish-pond `/locate` canceled every pond on 41 misses and found none.*
+- [x] **ST-59 Ponds:** with the default overrides, a fish pond on flat plains or a fisherman house in a swamp still generates (their ground count doesn't matter); one on a steep slope where the pond would spill logs `CANCELLED`. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, Creative Common 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED: default overrides: fish pond kept at [-180, -211] (1 water block) and found by `/locate`; swamp fisherman house kept at [-192, 12] with 268 into dry ground and 0 into air and found by `/locate`; one on a slope ([-283, -70], 108 into air) and the carp ponds on slopes (26 and 67 into air) CANCELLED.*
+- [x] **ST-60 Switch and scope:** `[worldgen.systems] waterFill = false` -> no `[water-fill]` lines. Back on: a structure not in `water_fill/structures` (a Better Jungle Temple, a village with farms) never logs a `[water-fill]` line, even at 0 and 0. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: off: no `[water-fill]` lines; on with `log = ALL`: lines only for tagged Hopo ruins/fossils, none for a Better Jungle Temple generated in the same area.*
 
 **Setup:**
 - Creative world with cheats. Rejoin once after pulling these changes, then fly well away from explored land (or
@@ -3685,84 +3757,90 @@ estimates, the harsh/ordinary ratio in ST-185 skipped). Every correctness part s
 - Revert every temporary edit and rejoin before moving to the next test.
 
 **Structure sets** (tests from before the groups; the retired ones used the old knobs)
-- [ ] ~~**ST-01 Loads clean**~~ retired 2026-09-27, moved to ST-17.
-- [ ] ~~**ST-02 Live values match**~~ retired 2026-09-27, moved to ST-18.
-- [x] **ST-03 Removal works:** `L minecraft:ruined_portal` → not found, answered within a second or two. In the Nether, `L minecraft:ruined_portal_nether` → not found. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): PASSED: both answer "Could not find" in 0.5 s (Overworld and Nether).*
-- [ ] **ST-04 New houses load:** `L villager_tannery:tannery` and `L simply_houses:taiga_inn` → found. Teleport to the tannery → it has its villager, and urns stand where the original 1.20 build had decorated pots. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): locate part PASSED: tannery at 2368 1232 (old-growth pine taiga) and taiga inn at 2768 1168 found, starts there. Villager and urns still to do in a client.*
-- [x] **ST-05 AE2 meteorite in the sky group:** `L ae2:meteorite` → found, and a crater is there; meteorites are now as rare as Cloud Storage's structures (1 per 215 chunks). *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): PASSED: meteorite at -1504 -688 (river), start box 143 wide at y 59; 1616 blocks from spawn vs a big balloon at 2537.*
-- [ ] ~~**ST-06 Category knob**~~ retired 2026-09-27 (tags have no multipliers), moved to ST-21.
-- [ ] ~~**ST-07 Per-set edit**~~ retired 2026-09-27, moved to ST-23.
-- [ ] ~~**ST-08 One member off**~~ retired 2026-09-27, moved to ST-21.
-- [ ] ~~**ST-09 An error applies nothing**~~ retired 2026-09-27, moved to ST-24.
-- [ ] **ST-10 Blocked means blocked:** `L betterstrongholds:stronghold` → found; throw an eye of ender → it heads toward a YUNG's stronghold. The report lists `minecraft:stronghold` as blocked under Coverage. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): locate part PASSED: `betterstrongholds:stronghold` at 1728 -2192 (2900 blocks); `minecraft:stronghold` answers "Use /locate structure betterstrongholds:stronghold instead!"; the report lists it as blocked under Coverage. Eye of ender still to do in a client.*
+- [ ] ~~**ST-01 Loads clean:**~~ retired 2026-09-27, moved to ST-17.
+- [ ] ~~**ST-02 Live values match:**~~ retired 2026-09-27, moved to ST-18.
+- [x] **ST-03 Removal works:** `L minecraft:ruined_portal` -> not found, answered within a second or two. In the Nether, `L minecraft:ruined_portal_nether` -> not found. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): PASSED: both answer "Could not find" in 0.5 s (Overworld and Nether).*
+- [ ] **ST-04 New houses load:** `L villager_tannery:tannery` and `L simply_houses:taiga_inn` -> found. Teleport to the tannery -> it has its villager, and urns stand where the original 1.20 build had decorated pots. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): locate part PASSED: tannery at 2368 1232 (old-growth pine taiga) and taiga inn at 2768 1168 found, starts there. Villager and urns still to do in a client.*
+- [x] **ST-05 AE2 meteorite in the sky group:** `L ae2:meteorite` -> found, and a crater is there; meteorites are now as rare as Cloud Storage's structures (1 per 215 chunks). *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): PASSED: meteorite at -1504 -688 (river), start box 143 wide at y 59; 1616 blocks from spawn vs a big balloon at 2537.*
+- [ ] ~~**ST-06 Category knob:**~~ retired 2026-09-27 (tags have no multipliers), moved to ST-21.
+- [ ] ~~**ST-07 Per-set edit:**~~ retired 2026-09-27, moved to ST-23.
+- [ ] ~~**ST-08 One member off:**~~ retired 2026-09-27, moved to ST-21.
+- [ ] ~~**ST-09 An error applies nothing:**~~ retired 2026-09-27, moved to ST-24.
+- [ ] **ST-10 Blocked means blocked:** `L betterstrongholds:stronghold` -> found; throw an eye of ender -> it heads toward a YUNG's stronghold. The report lists `minecraft:stronghold` as blocked under Coverage. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): locate part PASSED: `betterstrongholds:stronghold` at 1728 -2192 (2900 blocks); `minecraft:stronghold` answers "Use /locate structure betterstrongholds:stronghold instead!"; the report lists it as blocked under Coverage. Eye of ender still to do in a client.*
 
 **Structure groups** (2026-09-27)
 - [ ] **ST-17 Loads clean:** rejoin, `logs/latest.log` has `[structure-tuning] 9 groups, 96 structure_sets written (64 emptied into groups), 117 original sets; 109 structure frequencies below 1` and `[structure-frequency] 109 structure(s) in 11 set(s) roll a frequency below 1`, no error line. `structure_tag_report.md` has no Warnings section and shows all 9 groups. *2026-09-27: both lines exactly so on a scratch dedicated-server boot of this instance (new world); your client rejoin still to do.* *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): log part passed (14 groups, 167 sets written, 133 emptied, 180 original; 110 frequencies below 1 in 14 sets), no Warnings section; client rejoin still to do.*
-- [x] **ST-18 Live sets match:** `Dump` → sections 1 and 2 empty, section 4 `0 mismatch(es)` over 96 sets. PASSED 2026-09-27 on the scratch dedicated server (`/dumpstructuregen` from its console, `check_structure_live.py`: 0 / 0 / 0 mismatches over 96 sets, with the hand-set group grids). *Re-run 2026-10-13 scratch phase 1: 0 / 0 / 0 mismatches over 167 sets; 147 live structures in no set (the documented 142 + Farmer's aethers/undergardens_sea, the unwrecked nether ship, and the two vanilla shipwrecks Revamped Shipwrecks empties).*
-- [x] **ST-19 Every group spawns:** one `L` per group → found: `minecraft:village_plains`, `towns_and_towers:pillager_outpost_forest`, `philipsruins:level_one_ruins`, `betterjungletemples:jungle_temple`, `hopo:underwater_ruins`, `minecraft:monument`, `cloudstorage:big_balloon`, `towns_and_towers:village_ocean`, `simply_houses:taiga_inn`. Teleport to two of them → the structure is really there (the `/locate` prediction and the frequency roll agree). *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): PASSED: all 9 found, each answer chunk holds a start of that structure (the probe read the chunk's starts), except `level_one_ruins`, whose answer (-3283 1603, not chunk-aligned) is a part inside a `meta/pillager_camp_ruins` (that chunk references the meta). Searches from the ocean spawn are long: village_plains 3203 blocks / 38 s, outpost_forest 3732 / 66 s, village_ocean 6264 / 67 s.*
-- [ ] **ST-20 The gap holds:** in fresh terrain, `L #minecraft:village` from 6 spots a few thousand blocks apart and teleport to each: note the chunk of each settlement's centre (F3). No two settlements of any mod (vanilla, T&T, fortified) start closer than 13 chunks. Same check for 3 ruins (5 chunks) and 3 surface dungeons (11 chunks). *2026-10-14 scratch phase 6 (structure_tuning 8.0.6, seed 8675309, 1.0.6 jar of 12:44, density 1, world st_p: Chunky square radius 96 chunks at 2144 -2592, census at -1700 1500; log testing/structures/06_phase_6.md): checked from region files instead of F3: settlements 7 starts, none closer than 13 chunks; ruins 105, none closer than 9 (the grid is 16/8 now, the 5 above is old); surface dungeons 10, none closer than 11; every one of the 30 random-spread sets with starts clean.*
-- [x] **ST-21 One member off, others unchanged:** in `structure_groups.json` set `groups.sky.structures.cloudstorage:sky_temple.enabled` to false, rejoin → the report shows it disabled and 1 of 2 members live; `L cloudstorage:sky_temple` → not found; `L cloudstorage:big_balloon` → found. Revert. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: report shows the sky temple disabled (3 of 4 sky members live now); sky temple not found, big balloon found.*
-- [x] **ST-22 A low frequency is rare, not gone:** `L minecraft:mansion` (surface_dungeons, frequency 0.12) → found, and a mansion stands there. `L minecraft:monument` (frequency 0.1) → found, and a monument stands there. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): PASSED: mansion at 816 -1504 (temperate highlands), monument at -2976 -2400 (deep ocean), each with its start in the answer chunk.*
-- [x] **ST-23 Group spacing edit:** set `groups.boats.placement.spacing` to 60 (separation 21 stays), rejoin, `Dump` → `creativeengineering:group/boats` spacing 60 in `structuregen.json`, `check_structure_live.py` 0 mismatches. Put 41 back. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: spacing 60 (current 48, separation 28) live in the dump; `check_structure_live.py` (run on the scratch copy) 0 mismatches over 178 sets.*
-- [x] **ST-24 An error applies nothing:** add `"frequncy": 0.5` to any member, rejoin → the log shows `[structure-tuning] ... unknown field "frequncy"` and "nothing applied", no `[structure-frequency]` line; the report lists the error; `L minecraft:ruined_portal` finds one again (mod defaults). Remove the typo and rejoin. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: `unknown field "frequncy"` + `nothing applied, every structure uses its mod/vanilla default` (ERROR), no `[structure-frequency]` line, the report lists it, a ruined portal locates.*
-- [x] **ST-25 Moving a structure:** move `terralith:glacial_hut` from `group/ruins` to `group/remote` in `structure_tags.json` (add `!terralith:glacial_hut` to ruins, `terralith:glacial_hut` to remote), run `python3 tools/gen_structure_groups.py` → it prints "removed ruins: terralith:glacial_hut" and a fitted remote entry; `--check` shows it at 1 per 22 like before; rejoin → loads clean, `L terralith:glacial_hut` → found. Revert both files (git) and rejoin. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED (the `--check` rate part skipped): the generator printed "removed ruins: terralith:glacial_hut (now in group/remote)" and a fitted remote entry; loads clean; a glacial hut locates from snowy plains. Files restored from a backup (md5-checked), not git, since they carry uncommitted work.*
-- [x] **ST-26 Way signs still avoid settlements:** `L supplementaries:way_sign` a few times → found, none inside a village (their exclusion zone now points at `creativeengineering:group/settlements`, 8 chunks). *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): PASSED: 4 signs from 4 positions (160-641 blocks away), every one on land, no village start or reference in the sign's chunk.*
+- [x] **ST-18 Live sets match:** `Dump` -> sections 1 and 2 empty, section 4 `0 mismatch(es)` over 96 sets. PASSED 2026-09-27 on the scratch dedicated server (`/dumpstructuregen` from its console, `check_structure_live.py`: 0 / 0 / 0 mismatches over 96 sets, with the hand-set group grids). *Re-run 2026-10-13 scratch phase 1: 0 / 0 / 0 mismatches over 167 sets; 147 live structures in no set (the documented 142 + Farmer's aethers/undergardens_sea, the unwrecked nether ship, and the two vanilla shipwrecks Revamped Shipwrecks empties).*
+- [x] **ST-19 Every group spawns:** one `L` per group -> found: `minecraft:village_plains`, `towns_and_towers:pillager_outpost_forest`, `philipsruins:level_one_ruins`, `betterjungletemples:jungle_temple`, `hopo:underwater_ruins`, `minecraft:monument`, `cloudstorage:big_balloon`, `towns_and_towers:village_ocean`, `simply_houses:taiga_inn`. Teleport to two of them -> the structure is really there (the `/locate` prediction and the frequency roll agree). *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): PASSED: all 9 found, each answer chunk holds a start of that structure (the probe read the chunk's starts), except `level_one_ruins`, whose answer (-3283 1603, not chunk-aligned) is a part inside a `meta/pillager_camp_ruins` (that chunk references the meta). Searches from the ocean spawn are long: village_plains 3203 blocks / 38 s, outpost_forest 3732 / 66 s, village_ocean 6264 / 67 s.*
+- [ ] **ST-20 The gap holds:** in fresh terrain, `L #minecraft:village` from 6 spots a few thousand blocks apart and teleport to each: note the chunk of each settlement's center (F3). No two settlements of any mod (vanilla, T&T, fortified) start closer than 13 chunks. Same check for 3 ruins (5 chunks) and 3 surface dungeons (11 chunks). *2026-10-14 scratch phase 6 (structure_tuning 8.0.6, seed 8675309, 1.0.6 jar of 12:44, density 1, world st_p: Chunky square radius 96 chunks at 2144 -2592, census at -1700 1500; log testing/structures/06_phase_6.md): checked from region files instead of F3: settlements 7 starts, none closer than 13 chunks; ruins 105, none closer than 9 (the grid is 16/8 now, the 5 above is old); surface dungeons 10, none closer than 11; every one of the 30 random-spread sets with starts clean.*
+- [x] **ST-21 One member off, others unchanged:** in `structure_groups.json` set `groups.sky.structures.cloudstorage:sky_temple.enabled` to false, rejoin -> the report shows it disabled and 1 of 2 members live; `L cloudstorage:sky_temple` -> not found; `L cloudstorage:big_balloon` -> found. Revert. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: report shows the sky temple disabled (3 of 4 sky members live now); sky temple not found, big balloon found.*
+- [x] **ST-22 A low frequency is rare, not gone:** `L minecraft:mansion` (surface_dungeons, frequency 0.12) -> found, and a mansion stands there. `L minecraft:monument` (frequency 0.1) -> found, and a monument stands there. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): PASSED: mansion at 816 -1504 (temperate highlands), monument at -2976 -2400 (deep ocean), each with its start in the answer chunk.*
+- [x] **ST-23 Group spacing edit:** set `groups.boats.placement.spacing` to 60 (separation 21 stays), rejoin, `Dump` -> `creativeengineering:group/boats` spacing 60 in `structuregen.json`, `check_structure_live.py` 0 mismatches. Put 41 back. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: spacing 60 (current 48, separation 28) live in the dump; `check_structure_live.py` (run on the scratch copy) 0 mismatches over 178 sets.*
+- [x] **ST-24 An error applies nothing:** add `"frequncy": 0.5` to any member, rejoin -> the log shows `[structure-tuning] ... unknown field "frequncy"` and "nothing applied", no `[structure-frequency]` line; the report lists the error; `L minecraft:ruined_portal` finds one again (mod defaults). Remove the typo and rejoin. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: `unknown field "frequncy"` + `nothing applied, every structure uses its mod/vanilla default` (ERROR), no `[structure-frequency]` line, the report lists it, a ruined portal locates.*
+- [x] **ST-25 Moving a structure:** move `terralith:glacial_hut` from `group/ruins` to `group/remote` in `structure_tags.json` (add `!terralith:glacial_hut` to ruins, `terralith:glacial_hut` to remote), run `python3 tools/gen_structure_groups.py` -> it prints "removed ruins: terralith:glacial_hut" and a fitted remote entry; `--check` shows it at 1 per 22 like before; rejoin -> loads clean, `L terralith:glacial_hut` -> found. Revert both files (git) and rejoin. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED (the `--check` rate part skipped): the generator printed "removed ruins: terralith:glacial_hut (now in group/remote)" and a fitted remote entry; loads clean; a glacial hut locates from snowy plains. Files restored from a backup (md5-checked), not git, since they carry uncommitted work.*
+- [x] **ST-26 Way signs still avoid settlements:** `L supplementaries:way_sign` a few times -> found, none inside a village (their exclusion zone now points at `creativeengineering:group/settlements`, 8 chunks). *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): PASSED: 4 signs from 4 positions (160-641 blocks away), every one on land, no village start or reference in the sign's chunk.*
 
 **Village houses and containers**
-- [x] **ST-11 Pool tuner runs:** `pool_tag_report.md` is rewritten at world load → "645 pools, 3669 pieces", "12 pool(s) retuned", no errors section. PASSED 2026-09-27 (report from the 12:00 world load).
-- [x] **ST-12 Tech houses gone:** `L minecraft:village_plains`, teleport, and walk 3 fresh villages → no Create: Dynamic Village, IE, PneumaticCraft or Advanced Peripherals houses. Pet shops, warehouses and chef houses still show up. *2026-10-14 scratch phase 3 (seed 8675309, 1.0.6 jar of 01:28, world st_d at structure density 4 with two Chunky squares; st_e for the off-switch comparisons; log feature_writeup/testing/structures/03_phase_3.md): PASSED (the walk is [game]): 0 tech-mod pieces in 42 saved village starts and in 146 generated villages (30 per vanilla type); pet shops in 83 of the 146, warehouses and chef houses present.*
-- [x] **ST-13 Piece edit:** in `pool_config.json` → `minecraft:village/plains/houses` → `domesticationinnovation:plains_petshop` set `"enabled": false`, rejoin → `pool_tag_report.md` shows it **removed** in that pool. Revert. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: pool_tag_report.md shows the plains pet shop **removed** in `minecraft:village/plains/houses` ("enabled: false").*
-- [x] **ST-14 Container swap:** `/place template chefsdelight:plains_chef_house ~3 ~ ~3` → vanilla barrels stand where its oak cabinets and baskets were. Then find a chef house in a freshly generated village → those barrels are Lootr barrels (per-player loot). *2026-10-14 scratch phase 3 (seed 8675309, 1.0.6 jar of 01:28, world st_d at structure density 4 with two Chunky squares; st_e for the off-switch comparisons; log feature_writeup/testing/structures/03_phase_3.md): PASSED: `/place template` gave 5 Lootr barrels for the template's 1 basket + 4 cabinets with loot tables (3 decorative crates untouched); 4 chef/cook houses in generated villages hold exactly as many Lootr barrels as their templates have loot cabinets (5, 4, 5, 4), no cabinet left.*
+- [x] **ST-11 Pool tuner runs:** `pool_tag_report.md` is rewritten at world load -> "645 pools, 3669 pieces", "12 pool(s) retuned", no errors section. PASSED 2026-09-27 (report from the 12:00 world load).
+- [x] **ST-12 Tech houses gone:** `L minecraft:village_plains`, teleport, and walk 3 fresh villages -> no Create: Dynamic Village, IE, PneumaticCraft or Advanced Peripherals houses. Pet shops, warehouses and chef houses still show up. *2026-10-14 scratch phase 3 (seed 8675309, 1.0.6 jar of 01:28, world st_d at structure density 4 with two Chunky squares; st_e for the off-switch comparisons; log feature_writeup/testing/structures/03_phase_3.md): PASSED (the walk is [game]): 0 tech-mod pieces in 42 saved village starts and in 146 generated villages (30 per vanilla type); pet shops in 83 of the 146, warehouses and chef houses present.*
+- [x] **ST-13 Piece edit:** in `pool_config.json` -> `minecraft:village/plains/houses` -> `domesticationinnovation:plains_petshop` set `"enabled": false`, rejoin -> `pool_tag_report.md` shows it **removed** in that pool. Revert. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: pool_tag_report.md shows the plains pet shop **removed** in `minecraft:village/plains/houses` ("enabled: false").*
+- [x] **ST-14 Container swap:** `/place template chefsdelight:plains_chef_house ~3 ~ ~3` -> vanilla barrels stand where its oak cabinets and baskets were. Then find a chef house in a freshly generated village -> those barrels are Lootr barrels (per-player loot). *2026-10-14 scratch phase 3 (seed 8675309, 1.0.6 jar of 01:28, world st_d at structure density 4 with two Chunky squares; st_e for the off-switch comparisons; log feature_writeup/testing/structures/03_phase_3.md): PASSED: `/place template` gave 5 Lootr barrels for the template's 1 basket + 4 cabinets with loot tables (3 decorative crates untouched); 4 chef/cook houses in generated villages hold exactly as many Lootr barrels as their templates have loot cabinets (5, 4, 5, 4), no cabinet left.*
 
 **Structure searches**
-- [x] **ST-15 No hang on a removed set:** `/locate structure #minecraft:ruined_portal` → "Could not find" within a second or two (the emptied set has no members, so there's nothing to search; `[locate] skipping frequency-0 structure placements` only appears if some other set sits at frequency 0). Then `/loot give @s loot minecraft:chests/shipwreck_map` → a real buried-treasure map (live sets still searched). *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): PASSED: `#minecraft:ruined_portal` "Could not find" in 0.5 s. `/loot` of `chests/shipwreck_map`: Async Locator logged "Location found - updating treasure map in chest" within 0.5 s (buried treasure 100 blocks from spawn, also found by `/locate`). The dropped or inserted map itself stays "menu.working": `/loot` hands out copies and AL fills in the original stack, which a real chest's slot holds. Test with a real chest, not `/loot`.*
-- [ ] **ST-16 Monobank vaults drop no map:** `/reload`, log shows `[dead-maps] removed 5 explorer-map entries from 5 tables`. `/loot give @s loot monobank:monobank/village/plains` 30 times → emeralds/gold only, never a map. Then walk into a fresh plains village with a vault and open it → no freeze. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): log + loot part PASSED: `/reload` logs `[dead-maps] removed 5 explorer-map entries from 5 tables`; 30 rolls of `monobank/village/plains` gave only gold/emerald items and blocks, no map. Vault visit still to do in a client.*
+- [x] **ST-15 No hang on a removed set:** `/locate structure #minecraft:ruined_portal` -> "Could not find" within a second or two (the emptied set has no members, so there's nothing to search; `[locate] skipping frequency-0 structure placements` only appears if some other set sits at frequency 0). Then `/loot give @s loot minecraft:chests/shipwreck_map` -> a real buried-treasure map (live sets still searched). *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): PASSED: `#minecraft:ruined_portal` "Could not find" in 0.5 s. `/loot` of `chests/shipwreck_map`: Async Locator logged "Location found - updating treasure map in chest" within 0.5 s (buried treasure 100 blocks from spawn, also found by `/locate`). The dropped or inserted map itself stays "menu.working": `/loot` hands out copies and AL fills in the original stack, which a real chest's slot holds. Test with a real chest, not `/loot`.*
+- [ ] **ST-16 Monobank vaults drop no map:** `/reload`, log shows `[dead-maps] removed 5 explorer-map entries from 5 tables`. `/loot give @s loot monobank:monobank/village/plains` 30 times -> emeralds/gold only, never a map. Then walk into a fresh plains village with a vault and open it -> no freeze. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads; spawn -80 76 is open ocean): log + loot part PASSED: `/reload` logs `[dead-maps] removed 5 explorer-map entries from 5 tables`; 30 rolls of `monobank/village/plains` gave only gold/emerald items and blocks, no map. Vault visit still to do in a client.*
 
 **Ground matching** (set `[worldgen.ground_match] log = true` first, in the toml or Create's config screen)
-- [ ] **ST-27 Loads clean, grass stays on grass:** start the game → no mixin error for `StructureTemplateGroundMatchMixin` / `StructureStartGroundMatchMixin`; the toml has a `[worldgen.ground_match]` section. In a plains, `/place structure philipsruins:ancient_ruins` → the grass/dirt pad is still there, and no `[ground-match]` line is logged. *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): no ground-match mixin errors, [worldgen.ground_match] there; the place check still to do.*
-- [x] **ST-28 Volcanic peaks:** `/locate biome terralith:volcanic_peaks`, teleport, `/place structure philipsruins:ancient_ruins`, then `/place structure philipsruins:ancient_towers` a bit away → no grass or dirt under either; the pad is the local basalt/blackstone mix. Flowers and grass tufts on the pad are gone. The log shows `[ground-match] ... creativeengineering:ground_match/grass N% of M ground columns` with N below 35. *2026-10-14 scratch phase 3 (seed 8675309, 1.0.6 jar of 01:28, world st_d at structure density 4 with two Chunky squares; st_e for the off-switch comparisons; log feature_writeup/testing/structures/03_phase_3.md): PASSED: ruins and towers placed on volcanic peaks: grass share 0-34% (under 35), pads replaced with the local basalt/blackstone/smooth basalt, no grass, dirt or flowers left; `[ground-match]` lines as described. See the coverage bug under ST-30.*
-- [ ] **ST-29 Natural generation:** with `log = true`, fly into fresh terrain across a desert or badlands and a mountain range → `[ground-match]` lines appear while chunks generate. Teleport to the chunk one names (`chunk [x, z]` × 16) → the structure there sits on the local ground.
-- [x] **ST-30 Modes:** set `mode = "PALETTE"`, `/place structure philipsruins:ancient_ruins` on volcanic peaks → a full pad made of the sampled blocks. `mode = "REMOVE"` → no pad at all; the walls stand on bare terrain. Put `TERRAIN` back. *2026-10-14 scratch phase 3 (seed 8675309, 1.0.6 jar of 01:28, world st_d at structure density 4 with two Chunky squares; st_e for the off-switch comparisons; log feature_writeup/testing/structures/03_phase_3.md): PASSED after a retest: PALETTE kept no terrain (full sampled pad); REMOVE removed all 64 base blocks of the template, walls on bare basalt. The first two REMOVE tries (and a TERRAIN control) did nothing and logged nothing: sampling skips columns under ANY structure piece in XZ, and an ancient city at y -51 covered 95-99% of the sample points, so ground match gave up silently (bug, open).*
-- [x] **ST-31 Exempt tag:** add `'philipsruins:ancient_ruins'` to `worldgen/ground_match.js`, `/reload`, and place it on volcanic peaks → the grass pad is back. Remove the entry and `/reload`. *2026-10-14 scratch phase 3 (seed 8675309, 1.0.6 jar of 01:28, world st_d at structure density 4 with two Chunky squares; st_e for the off-switch comparisons; log feature_writeup/testing/structures/03_phase_3.md): PASSED: with `philipsruins:ancient_ruins` in the exempt tag (scratch copy), no `[ground-match]` line and the grass pad kept; entry removed again.*
-- [x] **ST-32 Plain templates untouched:** on volcanic peaks, `/place template philipsruins:ancient_ruin_1 ~2 ~ ~2` → grass pad as saved (only whole structures are matched), no `[ground-match]` line. *2026-10-14 scratch phase 3 (seed 8675309, 1.0.6 jar of 01:28, world st_d at structure density 4 with two Chunky squares; st_e for the off-switch comparisons; log feature_writeup/testing/structures/03_phase_3.md): PASSED: `/place template philipsruins:ancient_ruin_1` kept its grass 67 / dirt 52 as saved, no `[ground-match]` line.*
+- [ ] **ST-27 Loads clean, grass stays on grass:** start the game -> no mixin error for `StructureTemplateGroundMatchMixin` / `StructureStartGroundMatchMixin`; the toml has a `[worldgen.ground_match]` section. In a plains, `/place structure philipsruins:ancient_ruins` -> the grass/dirt pad is still there, and no `[ground-match]` line is logged. *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): no ground-match mixin errors, [worldgen.ground_match] there; the place check still to do.*
+- [x] **ST-28 Volcanic peaks:** `/locate biome terralith:volcanic_peaks`, teleport, `/place structure philipsruins:ancient_ruins`, then `/place structure philipsruins:ancient_towers` a bit away -> no grass or dirt under either; the pad is the local basalt/blackstone mix. Flowers and grass tufts on the pad are gone. The log shows `[ground-match] ... creativeengineering:ground_match/grass N% of M ground columns` with N below 35. *2026-10-14 scratch phase 3 (seed 8675309, 1.0.6 jar of 01:28, world st_d at structure density 4 with two Chunky squares; st_e for the off-switch comparisons; log feature_writeup/testing/structures/03_phase_3.md): PASSED: ruins and towers placed on volcanic peaks: grass share 0-34% (under 35), pads replaced with the local basalt/blackstone/smooth basalt, no grass, dirt or flowers left; `[ground-match]` lines as described. See the coverage bug under ST-30.*
+- [ ] **ST-29 Natural generation:** with `log = true`, fly into fresh terrain across a desert or badlands and a mountain range -> `[ground-match]` lines appear while chunks generate. Teleport to the chunk one names (`chunk [x, z]` × 16) -> the structure there sits on the local ground.
+- [x] **ST-30 Modes:** set `mode = "PALETTE"`, `/place structure philipsruins:ancient_ruins` on volcanic peaks -> a full pad made of the sampled blocks. `mode = "REMOVE"` -> no pad at all; the walls stand on bare terrain. Put `TERRAIN` back. *2026-10-14 scratch phase 3 (seed 8675309, 1.0.6 jar of 01:28, world st_d at structure density 4 with two Chunky squares; st_e for the off-switch comparisons; log feature_writeup/testing/structures/03_phase_3.md): PASSED after a retest: PALETTE kept no terrain (full sampled pad); REMOVE removed all 64 base blocks of the template, walls on bare basalt. The first two REMOVE tries (and a TERRAIN control) did nothing and logged nothing: sampling skips columns under ANY structure piece in XZ, and an ancient city at y -51 covered 95-99% of the sample points, so ground match gave up silently (bug, open).*
+- [x] **ST-31 Exempt tag:** add `'philipsruins:ancient_ruins'` to `worldgen/ground_match.js`, `/reload`, and place it on volcanic peaks -> the grass pad is back. Remove the entry and `/reload`. *2026-10-14 scratch phase 3 (seed 8675309, 1.0.6 jar of 01:28, world st_d at structure density 4 with two Chunky squares; st_e for the off-switch comparisons; log feature_writeup/testing/structures/03_phase_3.md): PASSED: with `philipsruins:ancient_ruins` in the exempt tag (scratch copy), no `[ground-match]` line and the grass pad kept; entry removed again.*
+- [x] **ST-32 Plain templates untouched:** on volcanic peaks, `/place template philipsruins:ancient_ruin_1 ~2 ~ ~2` -> grass pad as saved (only whole structures are matched), no `[ground-match]` line. *2026-10-14 scratch phase 3 (seed 8675309, 1.0.6 jar of 01:28, world st_d at structure density 4 with two Chunky squares; st_e for the off-switch comparisons; log feature_writeup/testing/structures/03_phase_3.md): PASSED: `/place template philipsruins:ancient_ruin_1` kept its grass 67 / dirt 52 as saved, no `[ground-match]` line.*
 
 **Worldgen config** (edit `config/creativeengineering-common.toml` or Create's config screen; put every value back after each test)
-- [ ] **ST-33 The section is there:** start the game → the toml has `[worldgen]` with `systems`, `debug`, `pools`, `biome_solver`, `ground_match` (+ `sampling`) and `mass_place`; Create's config screen shows them. A normal rejoin logs the usual `[structure-tuning] 9 groups, 97 structure_sets written ...` line (no DEBUG, no GROUPS OFF). *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): toml part passed (every listed section, plus locate/distant); Create config screen is a client check.*
-- [x] **ST-34 Density up:** `structureDensity = 4`, rejoin → a WARN `DEBUG structure density x4 ... all exact` and `[structure-tuning] DEBUG density x4, 9 groups, 126 structure_sets written`. `structure_tag_report.md` shows every grid at about half its spacing. Fly into new terrain → clearly more structures of every kind. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED (flying is [game]): x4 lines; 3 subterrestrial sets stay below x4 at their densest grid (named in the WARN); every group grid halved. Counts now 15 groups / 214 sets.*
-- [x] **ST-35 Density down:** `structureDensity = 0.25`, rejoin → same lines with x0.25; `L minecraft:village_plains` from a few spots → villages are much further apart. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED (the locate spread skipped: a rate): x0.25 lines with "all exact"; grids unchanged, frequency 0.25 on each (a lone plains village 1 per 96 chunks, was 48).*
-- [x] **ST-36 Groups off:** `systems.structureGroups = false`, rejoin → WARN `structure groups are OFF` and `GROUPS OFF, 0 groups, 0 structure_sets written`; `L philipsruins:ancient_ruins` still finds one (its mod's own set). *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: WARN `structure groups are OFF`, `GROUPS OFF, 0 groups, 1 structure_sets written` (the 1 is Revamped Shipwrecks' standalone set with every member disabled, written empty); ancient ruins locate on their own set.*
-- [x] **ST-37 Frequencies off:** `systems.structureFrequencies = false`, rejoin → `[structure-frequency] off in CEConfig [worldgen.systems]` instead of the `109 structure(s) ... roll a frequency below 1` line. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: `[structure-frequency] off in CEConfig [worldgen.systems]: every structure spawns whenever it wins its slot`, no below-1 roll line.*
-- [x] **ST-38 Pool tuning off:** `systems.poolTuning = false`, rejoin → `pool_tag_report.md` lists the warning "pool tuning is off"; a fresh plains village can have Create: Dynamic Village houses again. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: pool_tag_report.md warns "pool tuning is off"; 24 of 25 generated plains villages have Create: Dynamic Village houses (101 pieces) and some IE ones.*
+- [ ] **ST-33 The section is there:** start the game -> the toml has `[worldgen]` with `systems`, `debug`, `pools`, `biome_solver`, `ground_match` (+ `sampling`) and `mass_place`; Create's config screen shows them. A normal rejoin logs the usual `[structure-tuning] 9 groups, 97 structure_sets written ...` line (no DEBUG, no GROUPS OFF). *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): toml part passed (every listed section, plus locate/distant); Create config screen is a client check.*
+- [x] **ST-34 Density up:** `structureDensity = 4`, rejoin -> a WARN `DEBUG structure density x4 ... all exact` and `[structure-tuning] DEBUG density x4, 9 groups, 126 structure_sets written`. `structure_tag_report.md` shows every grid at about half its spacing. Fly into new terrain -> clearly more structures of every kind. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED (flying is [game]): x4 lines; 3 subterrestrial sets stay below x4 at their densest grid (named in the WARN); every group grid halved. Counts now 15 groups / 214 sets.*
+- [x] **ST-35 Density down:** `structureDensity = 0.25`, rejoin -> same lines with x0.25; `L minecraft:village_plains` from a few spots -> villages are much further apart. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED (the locate spread skipped: a rate): x0.25 lines with "all exact"; grids unchanged, frequency 0.25 on each (a lone plains village 1 per 96 chunks, was 48).*
+- [x] **ST-36 Groups off:** `systems.structureGroups = false`, rejoin -> WARN `structure groups are OFF` and `GROUPS OFF, 0 groups, 0 structure_sets written`; `L philipsruins:ancient_ruins` still finds one (its mod's own set). *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: WARN `structure groups are OFF`, `GROUPS OFF, 0 groups, 1 structure_sets written` (the 1 is Revamped Shipwrecks' standalone set with every member disabled, written empty); ancient ruins locate on their own set.*
+- [x] **ST-37 Frequencies off:** `systems.structureFrequencies = false`, rejoin -> `[structure-frequency] off in CEConfig [worldgen.systems]` instead of the `109 structure(s) ... roll a frequency below 1` line. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: `[structure-frequency] off in CEConfig [worldgen.systems]: every structure spawns whenever it wins its slot`, no below-1 roll line.*
+- [x] **ST-38 Pool tuning off:** `systems.poolTuning = false`, rejoin -> `pool_tag_report.md` lists the warning "pool tuning is off"; a fresh plains village can have Create: Dynamic Village houses again. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: pool_tag_report.md warns "pool tuning is off"; 24 of 25 generated plains villages have Create: Dynamic Village houses (101 pieces) and some IE ones.*
 
 **`/cdevplace`** (superflat world, Generate Structures OFF, cheats on)
-- [ ] **ST-39 Preview:** `/cdevplace preview structures @towns_and_towers` → `56 structures in 7 row(s)`: type/camp 5, type/fort 9, type/ship 2, type/shipwreck 1, type/tower 15, type/village 23, (no type/* tag) 1. `/cdevplace preview templates kaisyn:village/*/houses/*` → one row per village style. *2026-09-27: the structures preview gave exactly this from a scratch dedicated server's console; templates preview and your client still to do.* *2026-10-19 scratch phase 9 (structure_tuning 8.0.9, seed 8675309, patcherMod 1.0.7 jar (= 1.0.8 MassPlacer); worlds st_9 (hills: the flat setting did not take) and st_9d (flat: biomeLayout off + a flat-overworld world datapack); log testing/structures/09_phase_9.md): structures part PASSED again (56 in 7 rows, counts exactly as written); templates part FAILED: `/cdevplace preview templates kaisyn:village/*/houses/*` throws "An unexpected error occurred" (vanilla listTemplates StringIndexOutOfBoundsException on a `structures.nbt` path at a namespace root; see ST-41).* *2026-10-19 fix rerun: templates part PASSED: `/cdevplace preview templates kaisyn:village/*/houses/*` lists 326 templates in 21 rows, one per house folder.*
-- [ ] **ST-40 Whole mod in rows:** `/cdevplace structures @towns_and_towers` → progress in chat, then `/cdevplace done: N of 56 placed in x ..`; a sign in front of each row and each structure; no two structures overlap; failures (if any) listed with a reason. Walk the rows: villages complete, outposts with their pillagers. *2026-09-27, scratch dedicated server on normal terrain: the first version was killed by the 60 s watchdog at 38/56 (a 90-chunk village generated in one tick); after the step/tick-budget rewrite, `done: 55 of 56 placed`, `village_ocean` refused dry land. Flat world and walking the rows still to do.* *2026-10-19 scratch phase 9 (structure_tuning 8.0.9, seed 8675309, patcherMod 1.0.7 jar (= 1.0.8 MassPlacer); worlds st_9 (hills: the flat setting did not take) and st_9d (flat: biomeLayout off + a flat-overworld world datapack); log testing/structures/09_phase_9.md): scratch part PASSED: on hills and on a real flat world, `done: 55 of 56 placed`, `village_ocean` refused with its reason; a sign in front of each of the 7 rows and at each of the 55 structures; no two boxes overlap; all 29 outposts hold illagers, 22 of 24 villages villagers (the trader camp has traders; T&T `village_forest` is the forest_ruins set, abandoned by design). Walking the rows stays [game]. Note: no flat world is possible while `[worldgen.systems] biomeLayout` is on (its overworld dimension override outranks every preset and world datapack).*
-- [ ] **ST-41 Templates:** `/cdevplace templates kaisyn:village/meadow_swiss/houses/*` (or any folder from ST-39's list) → houses in a row, no jigsaw blocks left, signs with each template id. *2026-10-19 scratch phase 9 (structure_tuning 8.0.9, seed 8675309, patcherMod 1.0.7 jar (= 1.0.8 MassPlacer); worlds st_9 (hills: the flat setting did not take) and st_9d (flat: biomeLayout off + a flat-overworld world datapack); log testing/structures/09_phase_9.md): FAILED: every `/cdevplace templates` (preview or place) throws: MassPlacer.templateIds calls StructureTemplateManager.listTemplates, which throws StringIndexOutOfBoundsException (begin 11, end 10, length 14) on a merged-listing path `structures.nbt`; no single pack lists it (a resource-manager mixin adds it). Fix: list templates per pack, keeping only `structures/` paths.* *2026-10-19 fix rerun (patcherMod 1.0.8 d60b5a99, world st_flat made with `level-type=minecraft:flat` and biomeLayout on): scratch part PASSED: `/cdevplace templates kaisyn:village/meadow_swiss/houses/*` placed 17 of 17 in 1 s on the flat surface (y -61), 0 failed; looking at the houses is [game].*
-- [x] **ST-42 Status and stop:** start `/cdevplace structures by group @philipsruins @hopo`, run `/cdevplace status` (progress line naming the structure in progress and its chunks loaded/placed), then `/cdevplace stop` → `stopped at n/N`, nothing more is placed. *2026-10-19 scratch phase 9 (structure_tuning 8.0.9, seed 8675309, patcherMod 1.0.7 jar (= 1.0.8 MassPlacer); worlds st_9 (hills: the flat setting did not take) and st_9d (flat: biomeLayout off + a flat-overworld world datapack); log testing/structures/09_phase_9.md): PASSED: `/cdevplace structures by group @philipsruins @hopo` (33 in 5 rows); `/cdevplace status` -> "11/33 started, 10 placed, 0 failed, row 3/5, now philipsruins:ancient_towers (chunks loaded 2/2, placed 0/2)"; `/cdevplace stop` -> "stopped at 18/33", nothing placed after.*
-- [ ] **ST-43 Converted structure mods in the client:** the game starts with no `NoSuchMethodException ... <init>()`. In a flat world, `/cdevplace structures @mysticrift_pillagers_towers_aris @skyvillages @saloon @villager_forge @illagerwarship` → all placed. Look for supplementaries urns where the 1.20 decorated pots were, Vinery cherry wood on the cherry tower, and Sky Villages with no empty gaps. *2026-09-27: all 56 placed on a scratch dedicated server (0 failed); client not yet.*
+- [ ] **ST-39 Preview:** `/cdevplace preview structures @towns_and_towers` -> `56 structures in 7 row(s)`: type/camp 5, type/fort 9, type/ship 2, type/shipwreck 1, type/tower 15, type/village 23, (no type/* tag) 1. `/cdevplace preview templates kaisyn:village/*/houses/*` -> one row per village style. *2026-09-27: the structures preview gave exactly this from a scratch dedicated server's console; templates preview and your client still to do.* *2026-10-19 scratch phase 9 (structure_tuning 8.0.9, seed 8675309, Creative Common 1.0.7 jar (= 1.0.8 MassPlacer); worlds st_9 (hills: the flat setting did not take) and st_9d (flat: biomeLayout off + a flat-overworld world datapack); log testing/structures/09_phase_9.md): structures part PASSED again (56 in 7 rows, counts exactly as written); templates part FAILED: `/cdevplace preview templates kaisyn:village/*/houses/*` throws "An unexpected error occurred" (vanilla listTemplates StringIndexOutOfBoundsException on a `structures.nbt` path at a namespace root; see ST-41).* *2026-10-19 fix rerun: templates part PASSED: `/cdevplace preview templates kaisyn:village/*/houses/*` lists 326 templates in 21 rows, one per house folder.*
+- [ ] **ST-40 Whole mod in rows:** `/cdevplace structures @towns_and_towers` -> progress in chat, then `/cdevplace done: N of 56 placed in x ..`; a sign in front of each row and each structure; no two structures overlap; failures (if any) listed with a reason. Walk the rows: villages complete, outposts with their pillagers. *2026-09-27, scratch dedicated server on normal terrain: the first version was killed by the 60 s watchdog at 38/56 (a 90-chunk village generated in one tick); after the step/tick-budget rewrite, `done: 55 of 56 placed`, `village_ocean` refused dry land. Flat world and walking the rows still to do.* *2026-10-19 scratch phase 9 (structure_tuning 8.0.9, seed 8675309, Creative Common 1.0.7 jar (= 1.0.8 MassPlacer); worlds st_9 (hills: the flat setting did not take) and st_9d (flat: biomeLayout off + a flat-overworld world datapack); log testing/structures/09_phase_9.md): scratch part PASSED: on hills and on a real flat world, `done: 55 of 56 placed`, `village_ocean` refused with its reason; a sign in front of each of the 7 rows and at each of the 55 structures; no two boxes overlap; all 29 outposts hold illagers, 22 of 24 villages villagers (the trader camp has traders; T&T `village_forest` is the forest_ruins set, abandoned by design). Walking the rows stays [game]. Note: no flat world is possible while `[worldgen.systems] biomeLayout` is on (its overworld dimension override outranks every preset and world datapack).*
+- [ ] **ST-41 Templates:** `/cdevplace templates kaisyn:village/meadow_swiss/houses/*` (or any folder from ST-39's list) -> houses in a row, no jigsaw blocks left, signs with each template id. *2026-10-19 scratch phase 9 (structure_tuning 8.0.9, seed 8675309, Creative Common 1.0.7 jar (= 1.0.8 MassPlacer); worlds st_9 (hills: the flat setting did not take) and st_9d (flat: biomeLayout off + a flat-overworld world datapack); log testing/structures/09_phase_9.md): FAILED: every `/cdevplace templates` (preview or place) throws: MassPlacer.templateIds calls StructureTemplateManager.listTemplates, which throws StringIndexOutOfBoundsException (begin 11, end 10, length 14) on a merged-listing path `structures.nbt`; no single pack lists it (a resource-manager mixin adds it). Fix: list templates per pack, keeping only `structures/` paths.* *2026-10-19 fix rerun (Creative Common 1.0.8 d60b5a99, world st_flat made with `level-type=minecraft:flat` and biomeLayout on): scratch part PASSED: `/cdevplace templates kaisyn:village/meadow_swiss/houses/*` placed 17 of 17 in 1 s on the flat surface (y -61), 0 failed; looking at the houses is [game].*
+- [x] **ST-42 Status and stop:** start `/cdevplace structures by group @philipsruins @hopo`, run `/cdevplace status` (progress line naming the structure in progress and its chunks loaded/placed), then `/cdevplace stop` -> `stopped at n/N`, nothing more is placed. *2026-10-19 scratch phase 9 (structure_tuning 8.0.9, seed 8675309, Creative Common 1.0.7 jar (= 1.0.8 MassPlacer); worlds st_9 (hills: the flat setting did not take) and st_9d (flat: biomeLayout off + a flat-overworld world datapack); log testing/structures/09_phase_9.md): PASSED: `/cdevplace structures by group @philipsruins @hopo` (33 in 5 rows); `/cdevplace status` -> "11/33 started, 10 placed, 0 failed, row 3/5, now philipsruins:ancient_towers (chunks loaded 2/2, placed 0/2)"; `/cdevplace stop` -> "stopped at 18/33", nothing placed after.*
+- [ ] **ST-43 Converted structure mods in the client:** the game starts with no `NoSuchMethodException ... <init>()`. In a flat world, `/cdevplace structures @mysticrift_pillagers_towers_aris @skyvillages @saloon @villager_forge @illagerwarship` -> all placed. Look for supplementaries urns where the 1.20 decorated pots were, Vinery cherry wood on the cherry tower, and Sky Villages with no empty gaps. *2026-09-27: all 56 placed on a scratch dedicated server (0 failed); client not yet.*
 
 **Water biomes, IPO, driftwood** (2026-10-03)
 - [x] **ST-44 Rule applies:** latest.log has `[structure-biome-rules] water: 12 biomes, ... kept out:` listing the 8 `mysticrift_pillagers_towers_aris:*` towers; `structure_tag_report.md` has a "Biome rules" section. *2026-10-03: both on a scratch dedicated server (25 kept out, 31 allowed that can start in water).* *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): PASSED (rule section + water line; the Mysticrift towers are no longer in the kept-out list because their biome fits already keep them on land: 151 -> 1..36 biomes).*
-- [ ] **ST-45 No towers at sea:** fly over 2,000+ blocks of new ocean → no Mysticrift tower stands in the water. Ships, rafts, wrecks and ocean ruins still show up. `L mysticrift_pillagers_towers_aris:oak_wood_pillager_tower` from far out at sea → the answer is on land. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): locate part PASSED: `oak_wood_pillager_tower` from 48 -20 (deep ocean) answers at 4384 -288 (gravel beach, the tower box on land) and from -2976 -2400 at 832 -8992 (`terralith:haze_mountain`). Flying the ocean is a client check.*
-- [x] **ST-46 Switch:** set `[worldgen.systems] structureBiomeRules = false`, rejoin → the log says the rules are off; set it back. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: `[structure-biome-rules] off in CEConfig [worldgen.systems]: every structure uses its own biome list`.*
-- [x] **ST-47 IPO mix:** `/place structure minecraft:pillager_outpost` about 16 times in a flat area → mostly vanilla watchtowers, about 2 tall IPO towers. No outpost is a bare plate without a tower, and no IPO tower is missing its top. *2026-10-03: pool weights 7:1 and the renamed IPO pieces confirmed in the scratch server's pool_config.json; not placed yet.* *2026-10-14 scratch phase 3 (seed 8675309, 1.0.6 jar of 01:28, world st_d at structure density 4 with two Chunky squares; st_e for the off-switch comparisons; log feature_writeup/testing/structures/03_phase_3.md): PASSED (look is [game]): 40 outposts generated with a probe (no placement): 34 vanilla with their watchtower, 6 IPO, each IPO with tower and top stacked; the placed IPO outpost is complete up to its top (y 156).*
-- [x] **ST-48 Driftwood:** new beach and ocean shoreline → driftwood still appears, but clearly sparser than before. *2026-10-03: the scratch server created a world with the 5 overrides, so the JSON parses.* *2026-10-14 scratch phase 3 (seed 8675309, 1.0.6 jar of 01:28, world st_d at structure density 4 with two Chunky squares; st_e for the off-switch comparisons; log feature_writeup/testing/structures/03_phase_3.md): PASSED ("than before" not compared): outside meta structures, 14 logs float on open ocean and 4 lie on beach sand in about 20k chunks; at density 4 the flotilla metas hold most driftwood.*
+- [ ] **ST-45 No towers at sea:** fly over 2,000+ blocks of new ocean -> no Mysticrift tower stands in the water. Ships, rafts, wrecks and ocean ruins still show up. `L mysticrift_pillagers_towers_aris:oak_wood_pillager_tower` from far out at sea -> the answer is on land. *2026-10-13 scratch phase 2 (world st_a, seed 8675309, 1.0.6 build jar, 4 locator threads): locate part PASSED: `oak_wood_pillager_tower` from 48 -20 (deep ocean) answers at 4384 -288 (gravel beach, the tower box on land) and from -2976 -2400 at 832 -8992 (`terralith:haze_mountain`). Flying the ocean is a client check.*
+- [x] **ST-46 Switch:** set `[worldgen.systems] structureBiomeRules = false`, rejoin -> the log says the rules are off; set it back. *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: `[structure-biome-rules] off in CEConfig [worldgen.systems]: every structure uses its own biome list`.*
+- [x] **ST-47 IPO mix:** `/place structure minecraft:pillager_outpost` about 16 times in a flat area -> mostly vanilla watchtowers, about 2 tall IPO towers. No outpost is a bare plate without a tower, and no IPO tower is missing its top. *2026-10-03: pool weights 7:1 and the renamed IPO pieces confirmed in the scratch server's pool_config.json; not placed yet.* *2026-10-14 scratch phase 3 (seed 8675309, 1.0.6 jar of 01:28, world st_d at structure density 4 with two Chunky squares; st_e for the off-switch comparisons; log feature_writeup/testing/structures/03_phase_3.md): PASSED (look is [game]): 40 outposts generated with a probe (no placement): 34 vanilla with their watchtower, 6 IPO, each IPO with tower and top stacked; the placed IPO outpost is complete up to its top (y 156).*
+- [x] **ST-48 Driftwood:** new beach and ocean shoreline -> driftwood still appears, but clearly sparser than before. *2026-10-03: the scratch server created a world with the 5 overrides, so the JSON parses.* *2026-10-14 scratch phase 3 (seed 8675309, 1.0.6 jar of 01:28, world st_d at structure density 4 with two Chunky squares; st_e for the off-switch comparisons; log feature_writeup/testing/structures/03_phase_3.md): PASSED ("than before" not compared): outside meta structures, 14 logs float on open ocean and 4 lie on beach sand in about 20k chunks; at density 4 the flotilla metas hold most driftwood.*
 
 **Banks, driftwood, earth fill** (2026-10-03)
 - [ ] **ST-49 Banks:** rejoin; `pool_tag_report.md` shows `monobank:village/houses/plains_vault` at 2.7 and `monobank:village/streets/plains_straight_fix_01` at 2.4 (final chance about 2.0% and 4.6%), `monobank/vault_houses x0.18` and `monobank/vault_streets x0.16` listed, no errors. Then `L minecraft:village_plains` 6 times and walk each: banks (a vault building with its door, or a straight street with a vault beside it) should be uncommon, roughly 1 village in 4 or 5 instead of most of them. *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): pool report: plains vault 15 -> 8 (2.0%), plains straight street 15 -> 5 (4.8%), both multipliers listed; weights are now whole numbers (8 and 5, not 2.7 and 2.4) with the same final chances. Village walk still to do.*
 - [ ] **ST-50 Driftwood:** in new terrain, walk a beach, a swamp, a river and open ocean: driftwood floats in the shallows and on the sea, a log lying on dry sand or grass is now a rare find (beach about 1 per 160 chunks). A river bank has none. `latest.log` has no `upgrade_aquatic:driftwood_*` or `creativeengineering:driftwood_land/*` parse error. *2026-10-14 scratch phase 3 (seed 8675309, 1.0.6 jar of 01:28, world st_d at structure density 4 with two Chunky squares; st_e for the off-switch comparisons; log feature_writeup/testing/structures/03_phase_3.md): FAILED (shallows): no driftwood parse errors of ours, dry-land logs rare (4 in 1055 beach chunks), no river-bank logs, BUT no floating driftwood in 611 river chunks, 454 swamp chunks or any beach water: Upgrade Aquatic's DriftwoodFeature, outside oceans, only places with dirt or sand directly under its origin, and our water versions filter for water there, so they can never place (bug, open).*
 - [ ] **ST-51 Loads clean:** the log has no mixin error for `ChunkGeneratorEarthFillMixin`; the toml has `[worldgen.earth_fill]` and `systems.earthFill`; `/reload` and `/dumpstructuregen` still work. *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): mixin/toml part passed, /dumpstructuregen works; /reload not yet run.*
-- [x] **ST-52 Log run (calibration):** set `[worldgen.earth_fill] log = "ALL"`, rejoin, fly over 2,000+ blocks of fresh terrain (or `[worldgen.debug] structureDensity = 4`). `latest.log` has `[earth-fill] <id> at chunk [x, z] (<size>, <beard>): N earth, W over water (limit 24), A over air after beard (limit L), M mound columns (limit K) -> kept|CANCELLED` lines (format since 7.3.1). Collect them per size, then set `[worldgen.earth_fill.sizes]`, `maxOverWater` and any `overrides` from what you see (the four sizes' numbers are first guesses). Put `log` back to `CANCELLED`. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, patcherMod 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): DATA: main square r 800 at -1400 -2592, default limits, prune working: small 1833 starts / 160 cancelled (141 underground, mostly Subterrestrial ocean cabins in open sea), medium 276 / 22, large 12 / 1, huge 1 / 1 (drum tower); surface-only 9% small, 12% medium. Per-size percentiles in the log 2.1; no limit change proposed.*
-- [ ] **ST-53 A cancel:** set every `[worldgen.earth_fill.sizes]` list to `[0, 0]`, `maxOverWater = 0` and `beardReach = 0`, rejoin, fly into new terrain: structures with any earth over a gap in their base now log `CANCELLED` and are missing on slopes and shores, and the set's next member may take the slot (a one-structure set leaves it empty). Put the values back. *(Text corrected 2026-10-19 after the phase 7 run.)* *(Keys changed 2026-10-13, 7.3.1.)* *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, patcherMod 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED except one clause: at zero, every start with any water/air/mound gap cancels (85 of 498 that stood at the defaults) and none without one; cancelled starts are missing from their chunks. "The slot stays empty" holds only for one-structure sets: in a group the set tries its next member (vanilla loop), e.g. jungle cabin -> deepslate cabin, taiga village -> T&T OGT village, judged by earth fill too.*
-- [x] **ST-54 Overrides and exempt:** set `overrides = ["minecraft:village_plains=-1,-1,-1", "philipsruins:ancient_ruins=0,0,0"]`: plains villages never log a cancel, ruins cancel at any earth over water or air past the beard, or any mound column. A structure in `earth_fill/exempt` (a ship, a sky balloon, the mansion) never logs, even at 0. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, patcherMod 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED: `-1,-1,-1` tested on village_savanna (no plains in the square): 5 starts with gaps, none cancelled; `philipsruins:ancient_ruins=0,0,0` cancels at 3 and 7 air, keeps 0; no exempt id logged a line (Hopo ruins in the square logged only water-fill lines).*
-- [x] **ST-55 Switch:** `[worldgen.systems] earthFill = false` → no `[earth-fill]` lines, nothing cancelled. A world with the switch on at the default limits still has villages (simulated with the 7.3.1 rules: 22 to 40% cancelled, nearly all over water deeper than 6; see 3.13). *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: no `[earth-fill]` line over 18 new starts that earth fill normally logs; villages exist with it on (Phase 3).*
+- [x] **ST-52 Log run (calibration):** set `[worldgen.earth_fill] log = "ALL"`, rejoin, fly over 2,000+ blocks of fresh terrain (or `[worldgen.debug] structureDensity = 4`). `latest.log` has `[earth-fill] <id> at chunk [x, z] (<size>, <beard>): N earth, W over water (limit 24), A over air after beard (limit L), M mound columns (limit K) -> kept|CANCELLED` lines (format since 7.3.1). Collect them per size, then set `[worldgen.earth_fill.sizes]`, `maxOverWater` and any `overrides` from what you see (the four sizes' numbers are first guesses). Put `log` back to `CANCELLED`. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, Creative Common 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): DATA: main square r 800 at -1400 -2592, default limits, prune working: small 1833 starts / 160 canceled (141 underground, mostly Subterrestrial ocean cabins in open sea), medium 276 / 22, large 12 / 1, huge 1 / 1 (drum tower); surface-only 9% small, 12% medium. Per-size percentiles in the log 2.1; no limit change proposed.*
+- [ ] **ST-53 A cancel:** set every `[worldgen.earth_fill.sizes]` list to `[0, 0]`, `maxOverWater = 0` and `beardReach = 0`, rejoin, fly into new terrain: structures with any earth over a gap in their base now log `CANCELLED` and are missing on slopes and shores, and the set's next member may take the slot (a one-structure set leaves it empty). Put the values back. *(Text corrected 2026-10-19 after the phase 7 run.)* *(Keys changed 2026-10-13, 7.3.1.)* *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, Creative Common 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED except one clause: at zero, every start with any water/air/mound gap cancels (85 of 498 that stood at the defaults) and none without one; canceled starts are missing from their chunks. "The slot stays empty" holds only for one-structure sets: in a group the set tries its next member (vanilla loop), e.g. jungle cabin -> deepslate cabin, taiga village -> T&T OGT village, judged by earth fill too.*
+- [x] **ST-54 Overrides and exempt:** set `overrides = ["minecraft:village_plains=-1,-1,-1", "philipsruins:ancient_ruins=0,0,0"]`: plains villages never log a cancel, ruins cancel at any earth over water or air past the beard, or any mound column. A structure in `earth_fill/exempt` (a ship, a sky balloon, the mansion) never logs, even at 0. *2026-10-19 scratch phase 7 (structure_tuning 8.0.7, seed 8675309, Creative Common 1.0.7 jar (worldgen identical to 1.0.8), density 4, worlds st_c / st_c2 / st_c3; log testing/structures/07_phase_7.md): PASSED: `-1,-1,-1` tested on village_savanna (no plains in the square): 5 starts with gaps, none canceled; `philipsruins:ancient_ruins=0,0,0` cancels at 3 and 7 air, keeps 0; no exempt id logged a line (Hopo ruins in the square logged only water-fill lines).*
+- [x] **ST-55 Switch:** `[worldgen.systems] earthFill = false` -> no `[earth-fill]` lines, nothing cancelled. A world with the switch on at the default limits still has villages (simulated with the 7.3.1 rules: 22 to 40% canceled, nearly all over water deeper than 6; see 3.13). *2026-10-14 scratch phase 4 (seed 8675309, 1.0.6 jar of 01:28, density 1, world st_d unless noted; log feature_writeup/testing/structures/04_phase_4.md): PASSED: no `[earth-fill]` line over 18 new starts that earth fill normally logs; villages exist with it on (Phase 3).*
 
 ## 9. History
+
+- **2026-11-16: headless tests repaired (process overhaul P1.1).** `test_structure_groups.sh`: the old-jar check
+  (no `StructureFrequencies`) removed, since `structure_overrides.js` loads its classes at its top since 2026-10-28 and
+  ships in the same jar; `--no-meta` now means metaStructures off; the sims stub `StructurePresence` and `global.genText`.
+  `test_worldgen_tools.sh`: fit count 190 (the corn maze), a ModList stub for the biome tuner cache test, and the
+  catalog snapshot reads a pre-11-10 dump's `creativeengineering` structures as `creativeworldgen`.
 
 - **2026-11-02 late: worldgen edit plan steps 3 to 5 ([plan_worldgen_edit.md](plan_worldgen_edit.md)).** Meta part flag `punch` (3.16): an AE2 meteorite part gets crater type NONE plus a `MetaPunchPiece` shaft up through the pieces placed before; the struck desert pyramid uses it at distance [0, 4] (`metas #12`). Free-standing `ae2:meteorite` starts: 40 % surface, 30 % underground, 30 % 16 to 96 blocks up, moved ones without a crater (`AeMeteoriteHeightMixin`, `MeteoriteHeights`; metas keep the surface). Meta `meta/waystone_ruins` (share 0.2 on small ruins) with part `creativeengineering:waystone_ruin_part` (no structure set). Shares: camp ruin metas 0.25 [0.15], great tower siege 0.30 [0.50], meteor shower 0.33 [0.50]. Spawn box `end_tower`; probes: the lone birch tower and every siege part already resolve to the right box (`contents #6`, `pillagers #6`). This code moved to Creative Worldgen in the wave 5 carve the same evening. Tests SQ-WGE-09 to -15.
 - **2026-10-19:** the 3.23 fixes went out in pack 1.0.7 (DEPLOYED 2026-10-18 19:43; [plan_1.0.7.md](plan_1.0.7.md) SF):
   status lines updated. Nothing in this area changed for 1.0.8. ST-191 to ST-198 still pending.
-- **2026-10-18: six bugs from the scratch run fixed in source (3.23), for patcherMod 1.0.7, not built.** User: "tackle
+- **2026-10-18: six bugs from the scratch run fixed in source (3.23), for Creative Common 1.0.7, not built.** User: "tackle
   the structure and locate bugs in section 3" (TODO.md 3). Found the cause of the per-restart village layouts (pool
   order from the mods changes between JVM runs; 10 report versions in git show 9 desert orders) and fixed it with a
   canonical pool order; processor lists rebound for pieces added in code; ground match's column exclusion by height
@@ -3770,7 +3848,7 @@ estimates, the harsh/ordinary ratio in ST-185 skipped). Every correctness part s
   opt-in stone bases in earth fill. The locate fixes are in [locate.md](locate.md) 8. Offline checks pass;
   ST-191 to ST-198 added.
 - **2026-10-14: shipped INCOMPLETE in pack 1.0.6.** User: "ship all the changes as 1.0.6. just mark the structure
-  tuning as incomplete in this release". The 1.0.6 payload (update from 1.0.4) carries patcherMod 1.0.6 (12:44 rebuild of the
+  tuning as incomplete in this release". The 1.0.6 payload (update from 1.0.4) carries Creative Common 1.0.6 (12:44 rebuild of the
   01:28 source the Phase 3/4 scratch runs used) and all worldgen data through 7.4. Open bugs at staging: ground match over
   deep structures, beach/river/swamp driftwood, cave biomes missing from `land/any`, earth fill blind to stone bases,
   undead castle cancels, census all "known", ST-135; Phases 5 to 10 not run. See [plan_1.0.6.md](plan_1.0.6.md) 2.1.
@@ -3793,9 +3871,9 @@ estimates, the harsh/ordinary ratio in ST-185 skipped). Every correctness part s
 - **2026-10-13: plan 7.3 built (7.3.1, 7.3.2).** User: "implement the 7.3 changes for structure tuning". Earth fill
   counts what the beard can't fill (reach measured with vanilla's Beardifier: 6, bury 10), mound columns, limits by
   the start's own size (no size tags or tool: the count at generation is exact), `maxOverAir` removed, water under the
-  beard treated like air (the 10-03 "0 over water" was unbound fluid tags in the simulation), mansion exempt.
+  beard treated like air (the 2026-10-03 "0 over water" was unbound fluid tags in the simulation), mansion exempt.
   `/locate` through metas: dimension check, per-slot target prediction (`meta_target`), `searchTimeoutSeconds` 120,
-  `/cwglocate stop` and server stop end searches. patcherMod 1.0.6 rebuilt in `build/libs`; worldgen tests pass;
+  `/cwglocate stop` and server stop end searches. Creative Common 1.0.6 rebuilt in `build/libs`; worldgen tests pass;
   ST-158 to ST-166.
 - **2026-10-13: earth-fill pruning.** User: "since villages are being canceled by houses over water, could just those
   houses of the offending jigsaw be canceled instead implement this change but dont scratch test it yet". Pieces of
@@ -3803,7 +3881,7 @@ estimates, the harsh/ordinary ratio in ST-185 skipped). Every correctness part s
   rebuilt from junctions); simulated whole-village cancels 22-40% -> 5-12%. EarthFillTest 53 checks. ST-167 to ST-169,
   not scratch-tested.
 - **2026-10-19: scratch run Phases 7 to 10 (structure tuning testing finished).** User: "pick up structure tuning
-  testing where you left off". New scratch server (Forge libraries from servers/Minecraft1192withForge), patcherMod
+  testing where you left off". New scratch server (Forge libraries from servers/Minecraft1192withForge), Creative Common
   1.0.7 jar because the staged 1.0.8 crashes a dedicated server (Serene Seasons clock mixin; plan_1.0.8.md blocker);
   worldgen identical. Phase 7 (calibration): earth-fill pruning never ran live (`earth_fill/prune` empty because
   `type/village` is not a real structure tag; ST-167 failed as shipped, passed with a scratch-only fix); pruning can
@@ -3817,10 +3895,10 @@ estimates, the harsh/ordinary ratio in ST-185 skipped). Every correctness part s
   issues i outlined in my scratchpad ...". The footprint water share in earth fill (`maxWaterSurplus` 0.5, buried spots
   ignored), sunk-start beard (`terrain_adaptation/sunk_start`, the 6 Campsite camps, start height -4), the
   `avoidCoasts` switch (off) with `coast_river` and `meta/coast_ok`. Scratch-tested with the Quark spire teleport
-  mixin: ST-199 to ST-205 passed (testing/structures/12_earth_fill_camps.md). patcherMod 1.0.9 build, not deployed.
+  mixin: ST-199 to ST-205 passed (testing/structures/12_earth_fill_camps.md). Creative Common 1.0.9 build, not deployed.
 - 2026-10-19: status sweep: the 1.0.6 rows marked STAGED / `build/libs` went out with 1.0.6 (2026-10-14); 7.5 (earth fill on
   water, camps, coasts) DEPLOYED with 1.0.9 (15:54). Header rewritten.
-- 2026-10-19: ST-53 and ST-160 test text corrected from the phase 7 run ([testing/structures/07_phase_7.md](testing/structures/07_phase_7.md) 5.5): the group's next member may take a cancelled start's slot; small villages log `small`.- 2026-10-22 (doc audit): ocean geode lowest-floor cap: jar state (in the `mods/` jar of 11:06, not in `server_mods/`
+- 2026-10-19: ST-53 and ST-160 test text corrected from the phase 7 run ([testing/structures/07_phase_7.md](testing/structures/07_phase_7.md) 5.5): the group's next member may take a canceled start's slot; small villages log `small`.- 2026-10-22 (doc audit): ocean geode lowest-floor cap: jar state (in the `mods/` jar of 11:06, not in `server_mods/`
   or the scratch-run jar), ST-133 expectation corrected (moved tops at or below y -10, not -12), scratch queue SQ-GE
   and probe `tools/farm_worldgen_probe.js`.
 - 2026-10-22 (second bulk run): SQ-GE-00 to SQ-GE-04 PASS on the scratch server after the prismarine fix
@@ -3832,7 +3910,8 @@ estimates, the harsh/ordinary ratio in ST-185 skipped). Every correctness part s
 - 2026-10-27: worldgen performance work, details and measurements in [perf.md](perf.md) 10.6 to 10.9 and 11.2 (TODO `server #13, #14, #18`). Built: `DimensionFilter` (structure checks skipped in dimensions they do not belong to), the `kubejs/data` Tectonic cliffs override, the shared terrain cache for EarthFill and PlacementPriority, `sampleGrid` 2 -> 4, `FirstTickWater` (no item drops from generated water in a settling window after a chunk first ticks), and the stronghold ring position cache in the world's data. Options 1-4 together: pregen 5:26 -> 3:50, census 886 -> 424 s. Tests SQ-WGP-01 to -08, SQ-FTW-01 to -06, SQ-RING-01 to -03, CQ-WGP-01/-02, CQ-FTW-01. Option 5 (reuse predicted starts) will not be built. Open: Terralith underground census false negatives (`structures/testing #4`).
 
 - 2026-10-28: planned from the scratchpad: more water-replace checks for lakes, tent camps and ruins floating in water, seen on a client scratch server (TODO `structures/earthfill #12`). No code changed.
-- 2026-10-30: earth-fill fixes (3.13, TODO `structures/earthfill #9`, `#10`, bugs A and B of [briefs/structures_earthfill.md](briefs/structures_earthfill.md)). An override with every limit -1 is never cancelled under `log = ALL` (only measured), so a `log = ALL` run cancels exactly what `CANCELLED` does. A sunk start's beard reach and mound test start at its bottom plus the sink (`EarthCheck.cancels`), so earth over a gap the raised beard no longer reaches counts; expect slightly more Campsite cancels on slopes. Pruning (`pruned`) still uses the unsunk bottom; no pruned structure is sunk today. Offline: EarthFillTest 74 checks green. Tests SQ-WG30-A01 to -A03 (scratch_queue.md), with reruns of ST-54 at `log = ALL` and ST-199. Scratch 2026-10-30: A01 PASSED (34 village starts under an all -1 override, all kept); A02 PARTIAL (27 Campsite starts, 1 cancel, on water; ST-199's camp at [-7, -9] is no longer picked after the weight strip, a sampled sunk camp sits flush; no old-jar comparison); A03 PARTIAL (the -1 village kept, the limit-0 ruins never had earth over water or air, so their cancel was not exercised).
+- 2026-10-30: earth-fill fixes (3.13, TODO `structures/earthfill #9`, `#10`, bugs A and B of [briefs/structures_earthfill.md](briefs/structures_earthfill.md)). An override with every limit -1 is never canceled under `log = ALL` (only measured), so a `log = ALL` run cancels exactly what `CANCELLED` does. A sunk start's beard reach and mound test start at its bottom plus the sink (`EarthCheck.cancels`), so earth over a gap the raised beard no longer reaches counts; expect slightly more Campsite cancels on slopes. Pruning (`pruned`) still uses the unsunk bottom; no pruned structure is sunk today. Offline: EarthFillTest 74 checks green. Tests SQ-WG30-A01 to -A03 (scratch_queue.md), with reruns of ST-54 at `log = ALL` and ST-199. Scratch 2026-10-30: A01 PASSED (34 village starts under an all -1 override, all kept); A02 PARTIAL (27 Campsite starts, 1 cancel, on water; ST-199's camp at [-7, -9] is no longer picked after the weight strip, a sampled sunk camp sits flush; no old-jar comparison); A03 PARTIAL (the -1 village kept, the limit-0 ruins never had earth over water or air, so their cancel was not exercised).
+- 2026-11-16: village waystone glowstone -> Quark yellow corundum through the new hand-written `misc_block_swaps.json`, read by `TemplateBlockSwaps` (Creative Worldgen; `structures/contents #9`). ST-336; queue SQ-ST-01, -02 (plan_small_fixes_1116.md). Not run.
 
 ## Owner notes (scratchpad 2026-11-07)
 

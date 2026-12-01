@@ -12,16 +12,16 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * {@code FallingBlock.updateShape} (m_7417_) schedules the fall after a neighbour change. Skipped while a chunk's
+ * {@code FallingBlock.updateShape} (m_7417_) schedules the fall after a neighbor change. Skipped while a chunk's
  * generation leftovers run ({@link GeneratedFallingBlocks}); the state is returned unchanged, as vanilla's own return.
  * Subclasses that override it and call super (concrete powder) are covered.
  */
 @Mixin(value = FallingBlock.class, remap = false)
 public abstract class FallingBlockHoldMixin {
 
-    @Inject(method = "m_7417_", at = @At("HEAD"), cancellable = true, remap = false)
-    private void creativeengineering$holdGenerated(BlockState state, Direction dir, BlockState neighbour, LevelAccessor level,
-                                                   BlockPos pos, BlockPos neighbourPos, CallbackInfoReturnable<BlockState> cir) {
-        if (GeneratedFallingBlocks.hold(level)) cir.setReturnValue(state);
-    }
+	@Inject(method = "m_7417_", at = @At("HEAD"), cancellable = true, remap = false)
+	private void creativeengineering$holdGenerated(BlockState state, Direction dir, BlockState neighbour, LevelAccessor level,
+												   BlockPos pos, BlockPos neighbourPos, CallbackInfoReturnable<BlockState> cir) {
+		if (GeneratedFallingBlocks.hold(level)) cir.setReturnValue(state);
+	}
 }

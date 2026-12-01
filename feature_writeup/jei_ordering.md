@@ -7,14 +7,26 @@ investigation found in JEI 11.8.1.1034 / KubeJS 1902.6.2 / JEED 2.1.4 / JEI Mult
 
 ## 0. Status
 
+<!-- generated:status_index begin open_work sha1=f0ce295fea48 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (In Progress 2, Testing 3), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `jei/jei-ordering #2` | In Progress | C | Fill the tree |
+| `jei/jei-ordering #6` | In Progress | C | Equipment family: sort order and unlisted equipment |
+| `jei-ordering #9` | Testing | C | Oxidized copper family: plain Create copper items stay in place, every oxidized or waxed state in its own family (NBT-aware tree entry) |
+| `jei/jei-ordering #1` | Testing | C P | Pack ingredient order steps 1 to 3 |
+| `jei/jei-ordering #5` | Testing | C~ P | Pack JEI order never reaches Creative Common |
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
 | Goals (this file) | written 2026-10-18 |
 | Implementation investigation | done 2026-10-18 (9), design and build plan proposed (10, 11) |
-| Build | steps 1-3 BUILT 2026-10-18 and DEPLOYED with 1.0.7 (patcherMod 1.0.7, KubeJS, first small tree, report tool; 12); not run in game, JO-01 to JO-12 pending; step 4 (fill the tree) not started |
+| Build | steps 1-3 BUILT 2026-10-18 and DEPLOYED with 1.0.7 (Creative Common 1.0.7, KubeJS, first small tree, report tool; 12); not run in game, JO-01 to JO-12 pending; step 4 (fill the tree) not started |
 | Moved to Creative Compat | 2026-11-07: helper, client handoff and the tags (`creativecompat:jei/...`) are Compat's; JEI-guarded (creative_engineering.md 7.3, SQ-CCB-01, CQ-CCB-02) |
 | Equipment family | BUILT 2026-10-26 (KubeJS only; 12.5): replaces the first small tree's Equipment > Tools; JO-13 to JO-16 pending |
-| Bug: order never reached patcherMod | FIXED 2026-10-20: `client_scripts/jei_order.js` threw "redeclaration of var $PackIngredientOrder" on every client load (top-level `const` inside `try`, a known quirk of this Rhino, reproduced in the pack's Rhino jar), so `define()` never ran and JEI kept its own order. Now `Java.loadClass(...).define(...)` with no binding; a scratch client logs `[jei order] definition: 4 types, 10 nodes` |
+| Bug: order never reached Creative Common | FIXED 2026-10-20: `client_scripts/jei_order.js` threw "redeclaration of var $PackIngredientOrder" on every client load (top-level `const` inside `try`, a known quirk of this Rhino, reproduced in the pack's Rhino jar), so `define()` never ran and JEI kept its own order. Now `Java.loadClass(...).define(...)` with no binding; a scratch client logs `[jei order] definition: 4 types, 10 nodes` |
 
 ## 1. Why
 
@@ -86,7 +98,7 @@ Fluids and effects get their own small category trees (e.g. fluids: water/lava, 
 potions, fuels/oils, food fluids, ...; effects: beneficial, harmful, neutral), defined the same way.
 Multiblocks can be one flat list or grouped by mod/machine family.
 
-## 5. Sorting inside a leaf
+| R14 | WTHIT stage line (report D8) | clear | Owner: WTHIT shows the oxidation stage and wax state of a looked-at staged block (a line in Creative Common's WTHIT plugin; wired in the tooltip phase) | 2026-11-25 | chat 2026-11-25 |
 
 Each leaf (the lowest level that holds ingredients) picks a sort mode in the ordering definition.
 Modes:
@@ -137,19 +149,19 @@ Pack hides stay in one place (`global.removedItems` and the like) so the report 
 
 ## 8. Tests (drafted, `JO-`)
 
-- **JO-01** With the ordering on, the first JEI page starts with Equipment > Tools in the defined
+- [ ] **JO-01:** With the ordering on, the first JEI page starts with Equipment > Tools in the defined
   tier order.
-- **JO-02** Copper tools appear together in the custom-list order, whichever mod adds each.
-- **JO-03** A leaf on mod order shows vanilla, then Create, then IE entries.
-- **JO-04** An untagged item shows after every category.
-- **JO-05** Item types come before multiblocks, then fluids, then effects.
-- **JO-06** Fluids and effects follow their own category order.
-- **JO-07** The report lists every ingredient in one visibility class, and `global.removedItems`
+- [ ] **JO-02:** Copper tools appear together in the custom-list order, whichever mod adds each.
+- [ ] **JO-03:** A leaf on mod order shows vanilla, then Create, then IE entries.
+- [ ] **JO-04:** An untagged item shows after every category.
+- [ ] **JO-05:** Item types come before multiblocks, then fluids, then effects.
+- [ ] **JO-06:** Fluids and effects follow their own category order.
+- [ ] **JO-07:** The report lists every ingredient in one visibility class, and `global.removedItems`
   entries show as hidden by the pack.
-- **JO-08** An ingredient tagged into two leaves is reported and placed by the first.
-- **JO-09** Adding a new leaf tag without an ordering entry still shows the items and reports the
+- [ ] **JO-08:** An ingredient tagged into two leaves is reported and placed by the first.
+- [ ] **JO-09:** Adding a new leaf tag without an ordering entry still shows the items and reports the
   missing entry.
-- **JO-10** Reloading (`/reload` for tags, client resource reload for JEI) applies a changed order
+- [ ] **JO-10:** Reloading (`/reload` for tags, client resource reload for JEI) applies a changed order
   without a restart, if JEI allows it; otherwise note that a restart is needed.
 
 ## 9. Investigation (2026-10-18)
@@ -349,7 +361,7 @@ Sort the whole list by key, write positions into `sortedIndex`, done; re-run aft
 | `JeiStarter.stop` | `@Inject` HEAD | drop the old list |
 | `mezz.jei.gui.ingredients.IngredientFilter.onIngredientsAdded` | `@Inject` TAIL | re-sort later runtime additions |
 | `IngredientFilter.elementSearch`, `ingredientManager`, `notifyListenersOfChange` | `@Accessor` / `@Invoker` | the full element list for the re-sort, and refreshing an open list |
-| `mezz.jei.library.load.PluginCaller.callOnPlugins` | `@Redirect` on `Consumer.accept` (no MixinExtras in patcherMod) | current plugin uid for attribution |
+| `mezz.jei.library.load.PluginCaller.callOnPlugins` | `@Redirect` on `Consumer.accept` (no MixinExtras in Creative Common) | current plugin uid for attribution |
 | `mezz.jei.library.ingredients.IngredientManager.add/removeIngredientsAtRuntime` | `@Inject` HEAD | record runtime adds/removes with the plugin uid |
 
 As built, JEI's own sort is left alone (no `IngredientSorter` hook): it runs as before, its result is kept as
@@ -358,7 +370,7 @@ off nothing is re-sorted, so the feature can ship disabled.
 
 ## 11. Build plan
 
-1. **patcherMod core**: `PackIngredientOrder` (parse the definition JSON, build placement maps
+1. **Creative Common core**: `PackIngredientOrder` (parse the definition JSON, build placement maps
    from tags, keys, sort), the mixins in 10.6, `CEConfig` `[jei] packOrder` / `orderReport`.
    Check the mixins boot clean in single player with `packOrder` off, then on with an empty
    definition (should look like creative order by type).
@@ -373,21 +385,27 @@ off nothing is re-sorted, so the feature can ship disabled.
 
 Additional test from the investigation:
 
-- **JO-11** An effect tagged `creativecompat:jei/...` through `ServerEvents.tags('mob_effect')`
+- [ ] **JO-11:** An effect tagged `creativecompat:jei/...` through `ServerEvents.tags('mob_effect')`
   is placed on the client (proves `mob_effect` tags sync; if not, effect leaves move to id lists).
-- **JO-12** The fluids fluid_jei.js adds are sorted with the other fluids, not appended at the end.
+- [ ] **JO-12:** The fluids fluid_jei.js adds are sorted with the other fluids, not appended at the end.
 
 Equipment family (12.5):
 
-- **JO-13** The item list opens with Equipment: wood, leather, stone, copper, ... in the 12.5 family order; inside a
+- [ ] **JO-13:** The item list opens with Equipment: wood, leather, stone, copper, ... in the 12.5 family order; inside a
   family the tools come first (sword, pickaxe, axe, shovel, hoe, knife, machete), then armor (helmet to boots, then
-  goggle helmet, diving helmet, backtank, diving boots), then the family's shield, shears, horse armor, fishing rod
-  and backpack.
-- **JO-14** After the families: misc vanilla (bow, crossbow, trident, ...), misc modded, knives (the leftover
+  goggle helmet, diving helmet, backtank, diving boots), then the family's shield, shears and horse armor (fishing
+  rods and backpacks moved to their own groups 2026-11-16, JO-17).
+- [ ] **JO-14:** After the families: misc vanilla (bow, crossbow, trident, ...), misc modded, knives (the leftover
   Delightful knives by name, none of the six placed in a family), arrows (Nock Enough Arrows included), guns (Old
-  Guns first, then IE, then PneumaticCraft), then tech, magic and hats (every Simple Hats item) last.
-- **JO-15** `jei_order_catalog.md` section 2 lists no conflicts and no unknown list ids for `equipment/...`.
-- **JO-16** None of the mechanisms or repair parts of Old Guns sit under `equipment/misc/guns` (`except`).
+  Guns first, then IE, then PneumaticCraft), then tech, magic and hats last (Simple Hats items unsorted since
+  2026-11-16, JO-17).
+- [ ] **JO-15:** `jei_order_catalog.md` section 2 lists no conflicts and no unknown list ids for `equipment/...`.
+- [ ] **JO-16:** None of the mechanisms or repair parts of Old Guns sit under `equipment/misc/guns` (`except`).
+- [ ] **JO-17:** (12.5a, CQ-JO-02) After the material families: Fishing Rods (vanilla, iron, gold, diamond, netherite rod,
+  then the three rod upgrades), then Backpacks (Quark's, Sophisticated Backpacks' basic, copper, iron, gold, diamond,
+  netherite), then misc; no rod, rod upgrade or backpack inside a material family or misc. Wardrobe's backpack, large
+  and travel backpacks and the Simple Hats items sit after every category (unsorted); `jei_order_catalog.md` reports
+  no conflict and no unknown id.
 
 Open points for the build:
 
@@ -433,7 +451,7 @@ parser and sort key in a harness (order below came out as designed). **Nothing h
 - Type order item, multiblock, fluid, effect; everything else unplaced, in JEI's own order after the placed
   entries of its type.
 
-### 12.3 Behaviour as built
+### 12.3 Behavior as built
 
 - An ingredient's place: its deepest `creativecompat:jei/...` tag (item tags only, not a block's tags);
   else the first node whose `list` names it. Tag on two branches, or tag vs a list elsewhere: kept by definition
@@ -447,7 +465,7 @@ parser and sort key in a harness (order below came out as designed). **Nothing h
 ### 12.4 First in-game run
 
 1. Build and install patcherMod (`./gradlew :creativeCommon:installToMods`), set `orderReport = true` under `[jei]`
-   in the patcherMod common config.
+   in the Creative Common common config.
 2. Join a world. latest.log: `[jeiOrder] defined 10 nodes over 4 types` (startup), `[jeiOrder] item: 2 jei
    tags` / `fluid: 1` / `effect: 1` (server), `[jei order] definition: 4 types, 10 nodes`, `[jei order] sorted
    N ingredients in M ms`, `[jei order] report: ...`.
@@ -460,7 +478,7 @@ parser and sort key in a harness (order below came out as designed). **Nothing h
 
 ### 12.5 Equipment family (2026-10-26)
 
-From the 2026-10-26 scratchpad layout. KubeJS only (no patcherMod change): `/kubejs reload startup_scripts`,
+From the 2026-10-26 scratchpad layout. KubeJS only (no Creative Common change): `/kubejs reload startup_scripts`,
 `/kubejs reload client_scripts`, `/reload`, or a restart.
 
 - `item` tree: `equipment` is the first (and so far only) item category. Children, in order: `wood`, `leather`,
@@ -491,6 +509,16 @@ From the 2026-10-26 scratchpad layout. KubeJS only (no patcherMod change): `/kub
 - Not placed yet (on purpose): Sophisticated Backpacks upgrades, Old Guns parts and materials, Create toolboxes,
   IE `toolbox` and `turret_gun`, `physics_gun_mod` mode variants.
 
+### 12.5a Fishing rods and backpacks (2026-11-16)
+
+`jei/jei-ordering #7`, R10, [plan_small_fixes_1116.md](plan_small_fixes_1116.md) P7; `kubejs/startup_scripts/jei/order.js`
+(startup script: restart). Two new `equipment` groups after the material families and before `misc`:
+`fishing_rods` (vanilla rod, the iron, gold, diamond and netherite rods, the three rod upgrades) and `backpacks`
+(Quark backpack, Sophisticated Backpacks' backpack and its copper, iron, gold, diamond, netherite tiers). The rods, rod
+upgrades and backpacks left the material families and `misc`. Wardrobe's backpack, large and travel backpacks and the
+`@simplehats` `from` of `hats` are removed, so those items are left unsorted (after every category) until a cosmetic
+family exists. JO-17.
+
 ## 13. History
 
 - 2026-10-18: goals, investigation, design, build plan; steps 1 to 3 built (12).
@@ -501,6 +529,8 @@ From the 2026-10-26 scratchpad layout. KubeJS only (no patcherMod change): `/kub
   Fixed in `jei_order.js`; proven on a scratch client (latest.log `[jei order] definition: 4 types, 10 nodes`). JO-01 to
   JO-12 still need a world.
 - 2026-10-26: Equipment family built (12.5), replacing Equipment > Tools > copper / iron. JO-13 to JO-16 added.
+- 2026-11-16: fishing rod and backpack groups; Wardrobe backpacks and Simple Hats out of the ordering (12.5a,
+  `jei/jei-ordering #7`). JO-13, JO-14 updated, JO-17; queue CQ-JO-02 (plan_small_fixes_1116.md). Not run.
 
 ### 12.6 Equipment not yet in the family (generated 2026-10-26, moved from the scratchpad 2026-10-27)
 
@@ -553,3 +583,28 @@ then IE), and everything listed below.
   cucumbereyemask, fishing_hat, flowercrown, ghostmask, goggles, hockeymask, horsemask, lilbow, orange_hat,
   right_hand_hat, sleepeyemask, strawberry_hat, udder_hat, worm_hat, plus more the scan missed); fruitsdelight
   durian_helmet; botania cosmetic_* (above)
+
+### 12.7 Oxidized copper family (2026-11-25)
+
+Owner note 2026-11-25 ([plan_creative_oxidation.md](plan_creative_oxidation.md) R17, P8b): Creative Oxidation's
+staged Create copper blocks (exposed, weathered, oxidized, and waxed of each) are NBT variants of the plain items. The
+plain, unwaxed item stays where the block logically sits in the tree; every oxidized or waxed state goes to a
+separate family (name "Oxidized Copper", by block, then stage, then waxed). The tree placed by item
+id only (section 9, NBT variants follow their item), so it needed an NBT-aware entry.
+
+Built 2026-11-25 (`jei-ordering #9`; Creative Compat `PackIngredientOrder`, `func/jei_order.js`, `jei/order.js`):
+
+- A node takes `nbt: [{key: value, ...}, ...]` (item nodes only; values string, number or boolean, a boolean matching
+  a byte tag's 0 / non-0). An item stack whose tag holds every key and value of an entry sits at that node; the entry
+  with the most keys wins, a tie goes to the first in definition order. No item id is named, so any item carrying the
+  keys lands there. Inside the node: by the plain (NBT-less) element of the same item's own sort key (its place in
+  the tree, or JEI's order when it is unplaced), then the entry's position. Stacks with NBT no entry matches follow
+  their item as before. Entries make no tag; the report still lists ids only (variants under their item's path).
+- `item` tree: `oxidized_copper` after `storage_delight`, entries `CreativeOxidationStage` + `CreativeOxidationWaxed`
+  in the order exposed, weathered, oxidized, waxed unaffected, waxed exposed, waxed weathered, waxed oxidized. The
+  plain Create copper items are unplaced, so they keep JEI's own order and the family follows it block by block.
+- Every variant is listed because Creative Oxidation registers a JEI subtype interpreter on its target items
+  (`compat/jei/OxidationJEI`, stage and wax as the subtype; the plain item has none).
+- Checked off-game: the definition through Node with the helper (no warnings, the 7 entries); the Java rule match on
+  the parsed JSON (each of the 7 states picks its own entry, a waxed state never the unwaxed one, other NBT none).
+  In game: CQ-OXD-04.

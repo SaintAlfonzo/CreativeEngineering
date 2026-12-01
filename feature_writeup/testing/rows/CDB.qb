@@ -1,0 +1,252 @@
+# Scratch queue rows CDB (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/CDB.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title Creative Delight food batch, 2026-10-25 (TODO rows in each ID's writeup column)
+@@date 2026-10-25
+@@jars creativecommon creativedelight
+@@text
+@@text Needs the Creative Delight jar built 2026-10-25 22:48 (installed in `mods/`). Startup changes (new items, removed items,
+@@text the merge): restart. Then `/dumpfood`, `/cdevgen run` the can generator, restart again for the can changes.
+@@text
+@@table
+## SQ-CDB-01
+@group A
+@commands Boot; `logs/latest.log`
+@pass No startup or server script error for `glow_calamari.js`, `veggies_items.js`, `vintage_items.js`, `minecraft/recipes.js`, `miners_delight/*.js`, `oceansdelight/recipes.js`; `[itemMerges] creativedelight: 49 merges` (the documented baseline, [item_merges.md](../item_merges.md) merge count 2026-11-23, calamari merge included; 52 recipes swapped on r1130w2)
+@fails a different merge count: a merge list edit since 2026-11-23 (update item_merges.md and this row), or a merge script error
+@reviewed 2026-11-30
+bootreject (?i)(glow_calamari|veggies_items|vintage_items|minecraft/recipes|miners_delight/\S+|oceansdelight/recipes)\.js.*(error|exception)
+kjsreject (?i)(glow_calamari|veggies_items|vintage_items|minecraft/recipes|miners_delight/\S+|oceansdelight/recipes)\.js.*(error|exception)
+# r1130w2 (2026-11-30): "one higher than the previous run" was relative to a run long past; pinned to the documented 49
+shell grep -h "\[itemMerges\]" logs/kubejs/*.log logs/latest.log | head -3; true
+bootexpect \[itemMerges\] creativedelight: 49 merges, \d+ recipes swapped
+## SQ-CDB-02
+@group A
+@commands `/dumpall`; look up the four `#creativedelight:sweeteners` tags and sugar recipes
+@pass tag sizes on the 2026-11-23 boot: `sweeteners` 4 (powdered sugar, honey bottle, honeycomb, sugar), `sweeteners/brewing` 4, `sweeteners/drink` 3 (sugar, powdered sugar, honey bottle), `sweeteners/plain` 2 (sugar, powdered sugar), as the item_dict.js comments; `farmersdelight:cooking/hot_cocoa` slot lists sugar, powdered sugar, honey bottle (RC-25)
+@fails
+@reviewed 2026-11-23
+> cdevtest tag item creativedelight:sweeteners
+> cdevtest tag item creativedelight:sweeteners/brewing
+> cdevtest tag item creativedelight:sweeteners/drink
+> cdevtest tag item creativedelight:sweeteners/plain
+> cdevtest rdetail farmersdelight:cooking/hot_cocoa
+> cdevtest rdetail pumpkin_pie
+expect verb=tag kind=item tag=creativedelight:sweeteners n=4\b
+expect verb=tag kind=item tag=creativedelight:sweeteners/brewing n=4\b
+expect verb=tag kind=item tag=creativedelight:sweeteners/drink n=3\b
+expect verb=tag kind=item tag=creativedelight:sweeteners/plain n=2\b
+expect verb=tag kind=item tag=creativedelight:sweeteners/drink .*minecraft:honey_bottle(,|$)
+expect verb=tag kind=item tag=creativedelight:sweeteners/plain .*minecraft:sugar(,|$)
+reject \[cdevtest\] .*done=0
+look the four tag sizes (4 / 4 / 3 / 2) and the hot cocoa slot list (sugar, powdered sugar, honey bottle); the pumpkin pie ingredients name the tag (first 3 ids, /+N); other recipe families by rdetail only if a tag count differs
+## SQ-CDB-03
+@group A
+@commands Same dump: `creativedelight:farmersdelightcutting/squid_to_calamari`, `glow_squid_to_calamari`, `baked_squid_to_calamari`; `miners_delight` squid cuts
+@pass The three present (calamari 1 + 50 %, ink 1 + 50 % 2); no Miner's squid-to-tentacles cut
+@fails
+@reviewed 2026-11-16
+> cdevtest rdetail squid_to_calamari
+> cdevtest rdetail squid max=500
+expect verb=rdetail id=creativedelight:farmersdelightcutting/squid_to_calamari serializer=
+expect verb=rdetail id=creativedelight:farmersdelightcutting/glow_squid_to_calamari serializer=
+expect verb=rdetail id=creativedelight:farmersdelightcutting/baked_squid_to_calamari serializer=
+reject verb=rdetail id=miners_delight:\S*squid\S* serializer=\S+ result=\S*tentacle
+reject \[cdevtest\] .*done=0
+look the part=results lines: calamari 1 + 50 %, ink 1 + 50 % 2
+## SQ-CDB-04
+@group A
+@commands Summon a squid and a glow squid, kill each with a sword, then with a knife (DA-05, DA-06)
+@pass One squid item / glow squid item each kill; no ink sac, calamari or tentacles
+@fails
+@reviewed 2026-11-16
+> forceload add 2496 2496 2520 2520
+> cdevtest kill 2500 -60 2500 minecraft:squid held=minecraft:iron_sword
+> cdevtest kill 2504 -60 2500 minecraft:glow_squid held=minecraft:iron_sword
+> cdevtest kill 2508 -60 2500 minecraft:squid held=farmersdelight:flint_knife
+> cdevtest kill 2512 -60 2500 minecraft:glow_squid held=farmersdelight:flint_knife
+count verb=kill drops=[^,\s]+:1 stacks=1 == 4
+reject verb=kill drops=\S*(ink_sac|calamari|tentacle)
+reject \[cdevtest\] .*done=0
+look the one drop id per kill is the squid / glow squid item
+## SQ-CDB-05 | Glowing Calamari recipes (server half; the JEI sprites are client: s3_skip.md)
+@group A
+@commands JEI: Glowing Calamari line
+@pass 3 items with the palette-swapped sprites (Pickled Sea Pickle too); cut, roll recipes; furnace, smoker and campfire give Cooked Calamari; fried calamari lists glowing calamari
+@fails
+@reviewed 2026-11-16
+@from batches/r1102b/s3_A.qb passed
+> cdevtest makes creativedelight:glowing_calamari_slice
+> cdevtest makes creativedelight:glowing_calamari_roll
+> cdevtest uses creativedelight:glowing_calamari
+> cdevtest uses creativedelight:glowing_calamari_slice
+expect verb=makes item=creativedelight:glowing_calamari_slice n=[1-9]
+expect verb=makes item=creativedelight:glowing_calamari_roll n=[1-9]
+expect verb=uses id=\S*smelting/cooked_calamari_from_glowing_calamari
+expect verb=uses id=\S*smoking/cooked_calamari_from_glowing_calamari
+expect verb=uses id=\S*campfirecooking/cooked_calamari_from_glowing_calamari
+expect verb=uses id=\S*fried_calamari
+reject \[cdevtest\] .*done=0
+
+## SQ-CDB-06 | lava bottle into a jar and back (/cbetest jars at 400 400)
+@group A
+@commands Fill a jar with a lava bottle, then empty it
+@pass Lava goes in and comes back out into a glass bottle
+@fails
+@from batches/r1102b/s3_A.qb passed
+> cbetest jars
+waitlog \[cbetest\] done jars 120
+expect \[cbetest\] PASS jars lava bottle goes in
+expect \[cbetest\] PASS jars lava comes back out into a bottle
+
+## SQ-CDB-07 | milkshakes and Splash Milk's bottle into a jar
+@group A
+@commands Fill a jar with a Neapolitan milkshake and with Splash Milk's milk bottle
+@pass Each goes in; the milk bottle shows milk
+@fails
+@from batches/r1102b/s3_A.qb
+> cbetest jars
+waitlog \[cbetest\] done jars 120
+expect \[cbetest\] PASS jars neapolitan:chocolate_milkshake goes in
+expect \[cbetest\] PASS jars neapolitan:vanilla_milkshake goes in
+expect \[cbetest\] PASS jars splash_milk:milk_bottle goes in
+look the splash_milk line's fluid is milk ("the milk bottle shows milk" in the jar is the client half)
+
+## SQ-CDB-08 | Pickled Sea Pickle: Pickling Jar recipe, Pickled Pickles merge
+@group A
+@commands JEI: Pickled Sea Pickle, Pickled Pickles (VTD-55)
+@pass Sea pickle art in pickle shape; Pickling Jar 5 sea pickles + salt -> 5; Pickled Pickles hidden; an old Pickled Pickles stack turns into Pickled Sea Pickles
+@fails
+@reviewed 2026-11-16
+@from batches/r1102b/s3_A.qb
+> cdevtest makes creativedelight:pickled_sea_pickle
+> cdevtest rdetail pickled_sea_pickle
+> pbot spawn cdb8 110 -60 512 minecraft:overworld survival
+> give cdb8 brewinandchewin:pickled_pickles 3
+sleep 3
+> clear cdb8 creativedelight:pickled_sea_pickle 0
+> clear cdb8 brewinandchewin:pickled_pickles 0
+expect verb=rdetail id=\S+ serializer=\S+ result=\S*pickled_sea_pickle\*5\b ingredients=\S*sea_pickle
+expect Found 3 matching item
+expect No items were found on player cdb8
+> pbot remove cdb8
+look rdetail: Pickling Jar recipe 5 sea pickles + salt -> 5; "Pickled Pickles hidden" is JEI (client)
+
+## SQ-CDB-09 | pickle soup and braised sea pickle cook (pots at 115 and 118)
+@group A
+@commands Cooking pot: pickle soup with pickled onion, cauliflower, broccoli, beetroot, cabbage leaf (VTD-57); braised sea pickle from 2 slices + 2 brown mushrooms (VTD-58)
+@pass Both cook
+@fails
+@reviewed 2026-11-16
+@from batches/r1102b/s3_A.qb
+> cdevtest rdetail pickle_soup
+> cdevtest rdetail braised_sea_pickle
+> forceload add 108 496 124 516
+> setblock 115 -60 500 minecraft:campfire[lit=true]
+> setblock 115 -59 500 farmersdelight:cooking_pot
+> data merge block 115 -59 500 {Inventory:{Items:[{Slot:0b,id:"vintagedelight:pickled_onion",Count:1b},{Slot:1b,id:"veggiesdelight:cauliflower",Count:1b},{Slot:2b,id:"veggiesdelight:broccoli",Count:1b},{Slot:3b,id:"minecraft:beetroot",Count:1b},{Slot:4b,id:"farmersdelight:cabbage_leaf",Count:1b},{Slot:7b,id:"minecraft:bowl",Count:4b}]}}
+> setblock 118 -60 500 minecraft:campfire[lit=true]
+> setblock 118 -59 500 farmersdelight:cooking_pot
+> data merge block 118 -59 500 {Inventory:{Items:[{Slot:0b,id:"oceanic_delight:sea_pickle_slices",Count:1b},{Slot:1b,id:"oceanic_delight:sea_pickle_slices",Count:1b},{Slot:2b,id:"minecraft:brown_mushroom",Count:1b},{Slot:3b,id:"minecraft:brown_mushroom",Count:1b},{Slot:7b,id:"minecraft:bowl",Count:4b}]}}
+count Modified block data of == 2
+> cdevtest tickwarp 500
+waitlog verb=tickwarp end= 60
+> data get block 115 -59 500 Inventory
+> data get block 118 -59 500 Inventory
+expect Slot: [68]b?, id: "vintagedelight:pickle_soup"
+expect Slot: [68]b?, id: "oceansdelight:braised_sea_pickle"
+look if a pot did not cook, compare its inputs with the rdetail lines (VTD-57 / VTD-58 may name a tag or a different slice item)
+
+## SQ-CDB-10
+@group A
+@commands JEI: mhadjeb, potato noodle (RC-132, RC-133)
+@pass No mhadjeb or uncooked mhadjeb; Gnocchi and Creamy Gnocchi names; knife on sweet potato dough gives 2 gnocchi; Creamy Gnocchi takes milk, 2 gnocchi, onion / garlic / pickled onion
+@fails
+@reviewed 2026-11-20
+> cdevtest makes veggiesdelight:mhadjeb
+> cdevtest makes veggiesdelight:uncooked_mhadjeb
+> cdevtest rdetail gnocchi
+expect verb=makes item=veggiesdelight:mhadjeb n=0\b
+expect verb=makes item=veggiesdelight:uncooked_mhadjeb n=0\b
+# r1120lr batch fault: Gnocchi is a name only, the item id is veggiesdelight:potato_noodle (recipe creativedelight:farmersdelightcutting/gnocchi_from_sweet_potato_dough)
+expect verb=rdetail id=\S*gnocchi\S* serializer=farmersdelight:cutting result=veggiesdelight:potato_noodle\*2\b ingredients=veggiesdelight:sweet_potato_dough
+reject \[cdevtest\] .*done=0
+look Creamy Gnocchi's ingredients: milk, 2 gnocchi, onion / garlic / pickled onion; names and JEI hiding are client
+## SQ-CDB-11
+@group A
+@commands JEI: Bayberry Juice; heatless cacciatore (RC-D2, RC-136)
+@pass The bottle, the fluid and the can read Bayberry Juice; 12 bottles fill a jar (MJ-14); the cacciatore chicken slot reads `minecraft:chicken` / `farmersdelight:chicken_cuts` (raw cuts, no `/+N`)
+@fails
+@reviewed 2026-11-23
+> cdevtest rdetail cacciatore
+# r1120lr batch fault: Bayberry Juice is a rename of the name only, the ids stay bayberry_soup (fruits_delight.md, Bayberry Juice)
+> cdevtest reg item bayberry_soup
+expect verb=reg kind=item regex=bayberry_soup n=[1-9]
+reject \[cdevtest\] .*done=0
+look the cacciatore chicken slot reads minecraft:chicken / farmersdelight:chicken_cuts (raw cuts, no /+N); the Bayberry Juice names (bottle, fluid, can) and the 12-bottle jar fill are client (MJ-14)
+## SQ-CDB-12
+@group A
+@commands After `/dumpfood` and `/cdevgen`: can generator output
+@pass No `canned_mhadjeb`; `canned_pickled_pickles` named Canned Pickles from pickle or pickled sea pickle
+@fails Depends on: SQ-CDB-01
+@reviewed 2026-11-16
+> cdevtest reg item canned_mhadjeb
+> cdevtest reg item canned_pickled_pickles
+> cdevtest makes creativedelight:canned_pickled_pickles
+expect verb=reg kind=item regex=canned_mhadjeb n=0\b
+expect verb=reg kind=item id=creativedelight:canned_pickled_pickles
+expect verb=makes item=creativedelight:canned_pickled_pickles n=[1-9]
+reject \[cdevtest\] .*done=0
+look the makes lines take pickle or pickled sea pickle; the "Canned Pickles" name is client
+## SQ-CDB-13 | Bowl of Water has no tags (server half; JEI hiding is client)
+@group A
+@commands JEI search Bowl of Water; `/give @s botania:water_bowl`, hover it
+@pass Not in JEI; the item has no tags
+@fails
+@reviewed 2026-11-16
+@from batches/r1102b/s3_A.qb passed
+> cdevtest tagsof botania:water_bowl
+expect verb=tagsof id=botania:water_bowl item_tags=-( |$)
+reject \[cdevtest\] .*done=0
+
+## SQ-CDB-14
+@group client
+@commands JEI uses of the empty Sample Syringe (fixed 2026-10-26 run, `sample_syringe.js` `const` -> `let`)
+@pass The world page lists each mob and its filled syringe; no `redeclaration of var $WorldRows` in `logs/latest.log`
+@fails
+@draft no batch holds this row yet
+## SQ-CDB-15 | Cake Base, Pie Crust, Cacciatore inputs (Item.of(tag, n) fix; server half of a client row)
+@group client
+@commands Craft Cake Base (flour, dough or manual recipe: 3 flour or cornmeal slots, an egg tag slot, a sweetener tag slot); Pie Crust from cornmeal; Cacciatore with raw chicken cuts
+@pass All three craft (fixed 2026-10-26 run, `Item.of(tag, n)`)
+@fails
+@reviewed 2026-11-23
+@from batches/r1102b/s3_A.qb
+> cdevtest rdetail cake_base
+> cdevtest rdetail pie_crust
+> cdevtest rdetail cacciatore
+reject \[cdevtest\] .*done=0
+look cake base takes 3 flour or cornmeal slots, an egg tag slot and a sweetener tag slot (tags, not the first item only); pie crust has a cornmeal recipe; the cacciatore chicken slot reads minecraft:chicken / farmersdelight:chicken_cuts (raw cuts, as SQ-CDB-11). Crafting it by hand is the client half
+
+## SQ-CDB-16 | fish egg roll takes salmon eggs or ancient fish eggs
+@group A
+@commands `/cdevtest rdetail fish_egg_roll`
+@pass `oceanic_delight:fish_egg_roll` top slot holds `oceanic_delight:salmon_eggs` and `oceanic_delight:ancient_fish_eggs`, no chicken egg (dishes/ocean #2)
+@fails `oceanic_delight/recipes.js`
+@reviewed 2026-11-17
+> cdevtest rdetail fish_egg_roll
+reject \[cdevtest\] .*done=0
+look the oceanic_delight:fish_egg_roll recipe's egg slot lists salmon eggs and ancient fish eggs (/+1), nothing else
+
+## SQ-CDB-17 | cat food: item, pot and grid recipes, tamed cat feeding
+@group A
+@commands `/cdevtest rdetail cat_food`; give cat_food; tame a cat, use cat food on it at half health
+@pass item `creativedelight:cat_food` exists; pot recipe (raw fish, cooked fish, raw meat, rice, bowl) and the grid meal; the cat goes to full health with Speed, Strength, Resistance 6000 ticks, the stack shrinks by 1 and a bowl comes back; an untamed cat is unaffected (dishes/meals #56, RC-190)
+@fails `farmersdelight/cat_food.js` (CD startup) feeding handler; `farmersdelight/recipes.js`
+@draft feeding steps not written yet; the next runner writes them from @commands (recipe half below is runnable)
+@reviewed 2026-11-17
+> cdevtest rdetail cat_food
+expect id=creativedelight:farmersdelightcooking/cat_food
+reject \[cdevtest\] .*done=0

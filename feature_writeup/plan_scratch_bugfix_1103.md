@@ -3,11 +3,11 @@
 Owner decisions of 2026-11-03 applied to every unresolved FAIL. Sources: [scratch_run_2026-11-03.md](testing/scratch_run_2026-11-03.md),
 `perf/runs/r1103/FINAL.md`, `perf/runs/r1103/{sA,sB,p2}/judged.md`, `perf/runs/r1102b/s*/judged.md`, `perf/runs/r1103w/w/results.md`.
 Status: BUILT and INSTALLED 2026-11-03 19:45-19:52 (every item marked below); nothing has booted or run in game. Installed: creativedelight-1.0.0 (19:46, Vintage -17, Golden -02, Farmer's -04),
-creativebrewing-1.0.0 (19:45), creativecalendar-1.0.0 (19:51), creativeworldgen-1.0.0 (19:51), creativeLabels-1.0.1 (19:52), creativeengineering-1.1.08 (patcherMod, 19:52).
+creativebrewing-1.0.0 (19:45), creativecalendar-1.0.0 (19:51), creativeworldgen-1.0.0 (19:51), creativeLabels-1.0.1 (19:52), creativeengineering-1.1.08 (Creative Common, 19:52).
 Left unproven: 4.3 (why only the Vinery hook applied in r1103; hooks are now require = 1 and fail the boot if missed), 4.5 (fix aimed at FirstTickWater, unconfirmed), SQ-GLD-03 (bundle source not found; row reruns on a fresh bot).
 
 Rebuild map: A = KubeJS data only (`/reload`); B = Creative Delight rebuild + install; C = Creative Brewing; D = Creative
-Calendar; E = Creative Worldgen; F = Creative Labels (1.0.1 is still not in `mods/`); G = patcherMod. Everything marked B to G needs a
+Calendar; E = Creative Worldgen; F = Creative Labels (1.0.1 is still not in `mods/`); G = Creative Common. Everything marked B to G needs a
 restart. One jar at a time, never while the game runs.
 
 ## 0. Already fixed in the working tree (verify, do not redo)
@@ -27,7 +27,7 @@ Action: rebuild CD (B), install, rerun SQ-LEM-01, -02, SQ-PSU-06, SQ-VTD6-01. No
 ### 1.1 Pickling takes the mason jar of vinegar (SQ-VNG-01)
 - **BUILT 2026-11-03 (fork A):** `i.vinegar` = alias of `i.vinegar_jar`, `i.vinegar_bottle` = the dead id (jams.js removal only); leather and froglight recipes take `i.vinegar_jar` with no secondary (the jar's crafting remainder, the empty mason jar, comes back through the leftover slots, so a `secondary` jar would duplicate it); cans resolve through the alias, no regeneration. Restart (item_dict.js is a startup script); no jar rebuild. SQ-VNG-01 row refreshed.
 - **Fix 2026-11-03:** the alias broke startup (`food dict: ingredient_vinegar_jar: vintagedelight:vinegar_jar already named ingredient_vinegar`): `food_dict.check` rejects two keys for one item. `f.ingredient_vinegar` removed from `food_dict.js`; `f.ingredient_vinegar_jar` is the one entry. `food_dict_index.json` still lists the bottle until the next `/cegen` run.
-- Cause: `i.vinegar` (`item_dict.js` 14836) is `vintagedelight:vinegar_bottle`, which the 11-02 jar merge removed. The two other readers
+- Cause: `i.vinegar` (`item_dict.js` 14836) is `vintagedelight:vinegar_bottle`, which the 2026-11-02 jar merge removed. The two other readers
   are `vintagedelight/recipes.js` 26 (leather) and 90 (the froglight loop). `food_dict.js` 520 `f.ingredient_vinegar` also uses it.
 - Change: point the three callers at `i.vinegar_jar`; give the pickling recipes `secondary: i.empty_mason_jar` where they now
   return a glass bottle (leather and froglights use `secondary: i.glass_bottle` today, which would hand back a bottle for a jar).
@@ -52,7 +52,7 @@ Action: rebuild CD (B), install, rerun SQ-LEM-01, -02, SQ-PSU-06, SQ-VTD6-01. No
 - Verify: `/vtdtest fluids` 26 of 26, jar fills from a tank, no duplicate-key line in boot.log. Rows SQ-VP-06 and SQ-VP-04.
 
 ### 1.3 Every jam and jar uses the mason jar (audit)
-- **DONE 2026-11-03 (fork A):** the 10-30 recipe dumps hold no ingredients, so the audit scanned every jar's recipe JSON (mods/ plus nested jars) for jam / jelly recipes with a glass bottle: 98 hits, all covered by `jams.js` (Fruits Delight crafting, pot, filling, emptying; Upgrade Aquatic and Central Kitchen mulberry removed; Vintage deconstructs removed) except Handcrafted's Berry Jam Jar, now on the mason jar. A live check still needs a fresh `/dumpall` (SQ-PSU-06).
+- **DONE 2026-11-03 (fork A):** the 2026-10-30 recipe dumps hold no ingredients, so the audit scanned every jar's recipe JSON (mods/ plus nested jars) for jam / jelly recipes with a glass bottle: 98 hits, all covered by `jams.js` (Fruits Delight crafting, pot, filling, emptying; Upgrade Aquatic and Central Kitchen mulberry removed; Vintage deconstructs removed) except Handcrafted's Berry Jam Jar, now on the mason jar. A live check still needs a fresh `/dumpall` (SQ-PSU-06).
 - Re-run an audit instead of trusting the earlier passes: dump all recipes whose output or input is a jam / jelly / jar item
   (`#forge:jam_jars`, `#forge:jams`, `fruitsdelight:*_jelly`, `*_jam_jar`, `mulberry_jam_bottle`) and list any that still take or return
   `minecraft:glass_bottle`. Use `/dumpall` recipe dump plus a grep, or a new `/cegen` check beside `gen_compost_values.py --check`.
@@ -83,7 +83,7 @@ Action: rebuild CD (B), install, rerun SQ-LEM-01, -02, SQ-PSU-06, SQ-VTD6-01. No
 ### 2.3 Cooking-station overflow (SQ-RB-21b) [decided: five stations]
 - **BUILT 2026-11-03** ([remainder_buffer.md](remainder_buffer.md) 3.8): shared `development/shared/stations` (`LeftoverPlan`,
   `StationContainers`) on all five; also containers only in the container slot, one automation face layout, Pickling Jar
-  progress per recipe, Kettle time `[cooking] kettleBrewTicks`. CD jar 19:13 (Miner's `-06`, Vintage `-16`) and patcherMod
+  progress per recipe, Kettle time `[cooking] kettleBrewTicks`. CD jar 19:13 (Miner's `-06`, Vintage `-16`) and Creative Common
   1.1.08 18:36 built, not installed. Which stations lack a container slot: none (all five have one).
 - Cause (judge, matches the code): `CopperPotBlockEntity.leftoversFit` 334-364. With the container slot (5) already holding the served bowl, `recycleRoom` is 0, so the batter's
   bowl leftover has to use the one leftover slot (7), which the oil's bottle took first. Two leftover kinds and one slot stall the pot (`stallWhenFull`).
@@ -119,7 +119,7 @@ Action: rebuild CD (B), install, rerun SQ-LEM-01, -02, SQ-PSU-06, SQ-VTD6-01. No
   they are not tried).
 - Cannot be named from the log; the stack is missing. Change: make `pot_probe.js` print the full stack (`e.printStackTrace` through
   `Java.loadClass('java.io.StringWriter')`, or log the exception class and the first 6 frames), run `/pottest` for hanging_roots on
-  one holder, then fix at that frame (guard the `setValue` with `hasProperty`, via a mixin in patcherMod or CD).
+  one holder, then fix at that frame (guard the `setValue` with `hasProperty`, via a mixin in Creative Common or CD).
 - Also strike F1 in `flower_pots.md` 3 (did not reproduce).
 - Verify: SQ-POT-03 with 0 `hanging_roots` exceptions.
 
@@ -150,7 +150,7 @@ Action: rebuild CD (B), install, rerun SQ-LEM-01, -02, SQ-PSU-06, SQ-VTD6-01. No
 ### 3.2 enders_additions member switch (SQ-ENM-04b), more info
 - **BUILT 2026-11-03 (fork B):** option (a): `bundle_extra_mods=enders_additions` in `members/ends/gradle.properties`, read by `writeMembersList` in both bundle `build.gradle`s; the built members file lists it. `CD.on` resolved through `isMember` (so it was always on, not skipped). CD jar 19:43, not installed. Row SQ-ENM-04b.
 - Facts: the End's Delight member jar holds two mods: `ends_delight` (the repack) and `enders_additions` (Ender's 1.1.4 plants and
-  dishes, folded in 11-02). `creativedelight_members.txt` is generated from `bundle_members` as one `mod_id` per nested jar, so it lists
+  dishes, folded in 2026-11-02). `creativedelight_members.txt` is generated from `bundle_members` as one `mod_id` per nested jar, so it lists
   `ends_delight` only. `CDConfig` builds `[members]` switches from that list, so `enders_additions` has no switch. Boot log: "Incorrect
   key members.enders_additions was corrected from true to its default, null".
 - Consequence is worse than "always on": `CDConfig.member()` returns false for an id with no switch, and `additions.js` starts with
@@ -209,17 +209,17 @@ Action: rebuild CD (B), install, rerun SQ-LEM-01, -02, SQ-PSU-06, SQ-VTD6-01. No
 - Verify: summer vs spring spread counts on vanilla and one modded grass (about half in summer), a tropical biome in any season, winter normal.
 
 ### 4.4 Sticky note on a jar top, not a sack (SQ-LBS-03) [decided: jar and Pickling Jar]
-- **BUILT 2026-11-03:** tag `creative_labels:paper/note_on_top` (the existing namespace, not `creativelabels:`), jar and Pickling Jar tops use `centreNoteFit` (the Pickling Jar lid is 2.5 px down, past the shape test's 2 px), other centre-note tops and all bottoms none. Labels 1.0.1 jar 19:43 (1.0.1 never left build/libs, so no bump), not installed.
-- Cause: `Spots.fit` 298-300: centre-note hosts take notes on side faces only through `centreNoteFit`; top and bottom use `shapeFit`,
+- **BUILT 2026-11-03:** tag `creative_labels:paper/note_on_top` (the existing namespace, not `creativelabels:`), jar and Pickling Jar tops use `centreNoteFit` (the Pickling Jar lid is 2.5 px down, past the shape test's 2 px), other center-note tops and all bottoms none. Labels 1.0.1 jar 19:43 (1.0.1 never left build/libs, so no bump), not installed.
+- Cause: `Spots.fit` 298-300: center-note hosts take notes on side faces only through `centreNoteFit`; top and bottom use `shapeFit`,
   which lets the jar lid and the sack neck carry spot C.
 - Change: tops (UP) of `supplementaries:jar` and the Pickling Jar take a note; the sack top and bottom stay refused. Add a tag `creativelabels:note_on_top`
-  (the two jars; other jars stay out); in `fit`, for a centre-note host with `face` UP or DOWN: tag member -> `shapeFit` (UP only; DOWN refused for all);
+  (the two jars; other jars stay out); in `fit`, for a center-note host with `face` UP or DOWN: tag member -> `shapeFit` (UP only; DOWN refused for all);
   otherwise `Fit.NONE`. Check the Pickling Jar's block id (Vintage Delight member) and its shape has a flat top at spot C. Update `sticky_notes.md` 3.3a and
   the row (SQ-LBS-03 currently expects the Pickling Jar top refused: flip it).
 - Verify: SQ-LBS-03 (jar and Pickling Jar tops accepted, sack top and bottom refused, trash can and botany pot tops as before).
 
 ### 4.5 Labels drop when the support block goes to air (SQ-LBS-04)
-- **BUILT 2026-11-03 (partly a guess):** the probe already used `setBlockAndUpdate` (flag 3), and the Labels path (`neighborChanged` / `updateShape` -> `hostChanged` -> `popResource`) is sound. Suspected cause: Creative Worldgen `FirstTickWater.ticking` left true after a fluid tick that threw or was cancelled, which skips every `popResource`. Now cleared at every level tick end and checked per thread (Worldgen jar 19:45). `zlbs_probe.js` gained a wall-torch control (tells global drop loss from a Labels bug) and a piston case. Not verified in game.
+- **BUILT 2026-11-03 (partly a guess):** the probe already used `setBlockAndUpdate` (flag 3), and the Labels path (`neighborChanged` / `updateShape` -> `hostChanged` -> `popResource`) is sound. Suspected cause: Creative Worldgen `FirstTickWater.ticking` left true after a fluid tick that threw or was canceled, which skips every `popResource`. Now cleared at every level tick end and checked per thread (Worldgen jar 19:45). `zlbs_probe.js` gained a wall-torch control (tells global drop loss from a Labels bug) and a piston case. Not verified in game.
 - Finding: code path exists (`FacePaperBlock.updateShape` / `neighborChanged` -> `hostChanged` -> `Block.popResource` 447). The probe
   `zlbs refit` sets the host to air with a plain `/setblock`-style call; a flag-2 `setBlock` fires no `updateShape` or `neighborChanged`, so
   nothing could drop. Likely a probe fault.
@@ -236,7 +236,7 @@ Action: rebuild CD (B), install, rerun SQ-LEM-01, -02, SQ-PSU-06, SQ-VTD6-01. No
 ## 5. Tuning and tags (A, B)
 
 ### 5.1 More Delight knives (SQ-MRD-01)
-- **BUILT 2026-11-03 (fork B):** the 10-30 dump already had levels 0 / 1 (KubeJS per-item tier copy); its speed column is the tier speed, which `tuneTools` never set. `applySpec` now sets `t.setSpeed` with the dig speed (startup script, restart). Real dig speed was likely already 2 / 4 (item field), so no changelog bullet.
+- **BUILT 2026-11-03 (fork B):** the 2026-10-30 dump already had levels 0 / 1 (KubeJS per-item tier copy); its speed column is the tier speed, which `tuneTools` never set. `applySpec` now sets `t.setSpeed` with the dig speed (startup script, restart). Real dig speed was likely already 2 / 4 (item field), so no changelog bullet.
 - Finding: `tune_tools.js` 134-135 sets wooden knife `miningSpeed 2, miningLevel 0` and stone knife `4, 1`; the live dump still shows speed
   8 (and harvest levels 3 to 4). `tuneTools` applies `setDigSpeed` (Digger items only) and `t.setLevel` on the tier; the knives either are not
   `DiggerItem`s, or share one `Tier` object across both (a level set on a shared tier would be overwritten), or the keys name a different
@@ -270,7 +270,7 @@ Action: rebuild CD (B), install, rerun SQ-LEM-01, -02, SQ-PSU-06, SQ-VTD6-01. No
   cannot be planted on grass, dirt, farmland or nylium, only on the three soils, and a wild one still spawns on nylium.
 
 ### 5.4 Gleaming salad (SQ-FDB-04) [decided: in line with the rule]
-- **BUILT 2026-11-03 (fork A):** `GOLDEN_EXTRA` in `gen_comfort_nourishment.py` (run offline: 2 lines changed, salad 120 s and the strip key `vinegar` -> `vinegar_bottle`); `food_catalog.py` OVERRIDES salad, and `gleaming_salad` added by hand to `food_types.json` and the farmersdelight member script (a full `food_catalog.py` run on the 10-30 dumps would reclassify 103 foods; `--check` still lists 2 other member scripts out of sync, not touched). Golden tuning multipliers do not reach it (it is a salad, not a golden type). Restart.
+- **BUILT 2026-11-03 (fork A):** `GOLDEN_EXTRA` in `gen_comfort_nourishment.py` (run offline: 2 lines changed, salad 120 s and the strip key `vinegar` -> `vinegar_bottle`); `food_catalog.py` OVERRIDES salad, and `gleaming_salad` added by hand to `food_types.json` and the farmersdelight member script (a full `food_catalog.py` run on the 2026-10-30 dumps would reclassify 103 foods; `--check` still lists 2 other member scripts out of sync, not touched). Golden tuning multipliers do not reach it (it is a salad, not a golden type). Restart.
 - State: `comfort_nourishment.json` has `gleaming_salad` as nourishment 240 s by hand; it is in no `food_types.json` list, so the type rules never see it.
 - Change: classify it so the generator's own rules decide: (1) `tools/food_catalog.py` `OVERRIDES`: `'farmersdelight:gleaming_salad': 'salad'`; (2) mark it for golden
   tuning with a `GOLDEN_EXTRA` set in `gen_comfort_nourishment.py` read next to `golden_foods()`, so the golden rule applies: Nourishment 120 s (the 240 s hand row goes);
@@ -368,7 +368,7 @@ drunk, golden honey and milk no longer grant the bundle; [Potions] levitation re
   `VillagerEntityMCA` runs its own brain. `VillagersTargetFarmlandMixin` is on vanilla `SecondaryPoiSensor` and only adds the toml list `farmlandBlocks`
   for vanilla `Villager`s, so it never reaches MCA farmers (their memories never held `secondary_job_site`). MCA farmers farm through
   `net.mca.entity.ai.brain.tasks.chore.HarvestingTask` (assigned chore) and its own farmland scan.
-- Change: (1) `javap` / decompile `HarvestingTask` and the MCA farmer behaviour for the farmland test (likely `FarmBlock` / `Blocks.FARMLAND` or a block tag);
+- Change: (1) `javap` / decompile `HarvestingTask` and the MCA farmer behavior for the farmland test (likely `FarmBlock` / `Blocks.FARMLAND` or a block tag);
   (2) mixin that test to accept every `FarmBlock` subclass in the overworld (Rich Soil, mulch, fertile soil, modded farmland), not only the listed
   blocks; (3) keep the vanilla-villager mixin; (4) decide whether `farmlandBlocks = []` still disables it (recommended: the list stays for vanilla, MCA
   takes all `FarmBlock`s). Dimension limit: overworld only (check `level.dimension() == Level.OVERWORLD`).
@@ -385,7 +385,7 @@ drunk, golden honey and milk no longer grant the bundle; [Potions] levitation re
 - Verify: SQ-PSF-02 and SQ-PSF-04 (a 1x1 hoe on one vine: unchanged), Damage 1 after a 3x3 sweep.
 
 ### 7.7 Creative Calendar config in its own file only
-- **BUILT 2026-11-03:** 29 old values diffed: all equal; the 3 sections and 3 strays deleted from `config/creativeengineering-common.toml` (127 lines; pre-edit copy in the fork scratchpad; `configs_edited` copy already clean). `CalendarConfigMigration` replaces `warnOldKeys`: strips at construction, writes edited values where the new key still holds its default on first load. Docs: creative_calendar.md 4.3. No patcherMod reader left. Calendar jar 19:35.
+- **BUILT 2026-11-03:** 29 old values diffed: all equal; the 3 sections and 3 strays deleted from `config/creativeengineering-common.toml` (127 lines; pre-edit copy in the fork scratchpad; `configs_edited` copy already clean). `CalendarConfigMigration` replaces `warnOldKeys`: strips at construction, writes edited values where the new key still holds its default on first load. Docs: creative_calendar.md 4.3. No Creative Common reader left. Calendar jar 19:35.
 - State: the move is done in code. `CalendarConfig` writes `config/creativecalendar-common.toml`; `CEConfig` no longer defines `[seasons]`, `[time]`,
   `[crop_seasons]` (comments at CEConfig lines 88, 514, 717, 738). What remains: `config/creativeengineering-common.toml` still holds those three sections
   (lines about 1831 to 1916 and 2161 to 2183), and Creative Calendar only warns ("still has keys that moved") on every boot; edited values are not carried
@@ -394,7 +394,7 @@ drunk, golden honey and milk no longer grant the bundle; [Potions] levitation re
   strays `seasonsMeltIntervalTicks`, `cropSeasons`, `cropOutOfSeason`) from the live file and the `configs_edited` copy, plus the `.bak` copies are left; (3) make
   `CreativeCalendar.warnOldKeys` migrate once instead of warning (copy each old value into the new spec if the new file still holds the default, then
   strip the lines), logging what it moved; (4) grep scripts and docs for the old path (`kubejs/.../cal_server.js`, `creative_calendar.md` 4.3, README, `mod_sides.md`)
-  and `creativeengineering-common.toml [time]` references; (5) confirm no patcherMod code still reads those keys.
+  and `creativeengineering-common.toml [time]` references; (5) confirm no Creative Common code still reads those keys.
 - Verify: boot logs no "moved keys" warning; changing a season length in `creativecalendar-common.toml` takes effect; SQ time/season rows.
 
 ### 7.8 Carrot has a canned source (SQ-FO-02) [accepted]

@@ -7,10 +7,23 @@ classes and Async Locator 1.3.0; decisions in 4)
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=067e6936171c -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Pinned 1, Testing 5), 1 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `locate #2` | Pinned | S P | Fold stages C to E |
+| `locate #1` | Testing | S~ C P | Locate folding, non-blocking loads, census, DH clip |
+| `locate #3` | Testing | none | Distant Horizons pregen on the final server world |
+| `locate #4` | Testing | S+ C | DH clip runs in the Nether and End |
+| `locate #5` | Testing | S | Locate timeout back to 120 s |
+| `structures/terrain #3` | Testing | S+ C P | Skip the bottom 64-96 blocks |
+<!-- generated:status_index end open_work -->
+
 | Part | Status | Where it lives |
 |---|---|---|
 | 3.1 Fold rules into the "could it start here?" check: stages A (set frequency, exclusion zone) + B (biomes); C-E on hold | BUILT 2026-10-12 | `worldgen/LocatePrediction` (from `StructureCheckFrequencyMixin` and `MetaSlots.predictGenerationPoint`) |
-| 3.2 Non-blocking miss loads | BUILT 2026-10-12; still blocked in 1.0.6 (LO-05 failed), FIXED in patcherMod 1.0.7, DEPLOYED 2026-10-18; LO-05 rerun pending | `worldgen/LocateLoads` (redirect in `ChunkGeneratorMetaLocateMixin`, and `MetaSlots.locateAt`) |
+| 3.2 Non-blocking miss loads | BUILT 2026-10-12; still blocked in 1.0.6 (LO-05 failed), FIXED in Creative Common 1.0.7, DEPLOYED 2026-10-18; LO-05 rerun pending | `worldgen/LocateLoads` (redirect in `ChunkGeneratorMetaLocateMixin`, and `MetaSlots.locateAt`) |
 | 3.3 StructureCheck thread safety | BUILT 2026-10-12 | `mixin/StructureCheckThreadSafeMixin` |
 | 3.4 Miss logging (misses before a hit, per search and per structure) | BUILT 2026-10-12 | `worldgen/LocateStats` + `mixin/ChunkGeneratorMetaLocateMixin` |
 | 3.5 `/cwglocate batch` | BUILT 2026-10-12; `stop` label fixed in 1.0.7 (DEPLOYED 2026-10-18) | `worldgen/LocateCommand`, `compat/AsyncLocatorBridge` |
@@ -140,11 +153,11 @@ certain "no":
 | Stage | Rule | Exact? | Cost per candidate | Saves | Tradeoffs / risks | Verdict |
 |---|---|---|---|---|---|---|
 | A | **R10 set frequency** (`isStructureChunk`'s frequency part) | exact (same hash roll) | a few multiplications | every slot of a set with frequency < 1. That includes every set `scalePlacement` scaled down and every group with a group-level frequency | none found. Needs the placement of the set being searched; the search already has it, so pass it through a ThreadLocal set in `getNearestGeneratedStructure` | **DECIDED: build** |
-| A | **R10 exclusion zone** | exact | `hasStructureChunkInRange` for the other set (grid math, no chunk loads) | outposts/camps near villages | the other set's frequency is ignored by vanilla here too, so we copy vanilla's behaviour (no extra exactness needed) | **DECIDED: build** |
-| B | **R4 biome + biome rules + fits + narrowing** | exact (same predicate, same generation point) | one `getNoiseBiome` sample (climate sampler, microseconds) | every wrong-biome slot, the biggest single source of misses in vanilla and here | (1) structures that pick their position from a modded `findGenerationPoint` that is not deterministic for the chunk would break exactness. Vanilla seeds it from the chunk, so the census must show 0 false negatives. (2) `MetaSlots.fits` turns an exception into "maybe": keep that. (3) Already written for metas: generalise `MetaSlots.fits` to every structure. | **DECIDED: build** (the "easy one") |
+| A | **R10 exclusion zone** | exact | `hasStructureChunkInRange` for the other set (grid math, no chunk loads) | outposts/camps near villages | the other set's frequency is ignored by vanilla here too, so we copy vanilla's behavior (no extra exactness needed) | **DECIDED: build** |
+| B | **R4 biome + biome rules + fits + narrowing** | exact (same predicate, same generation point) | one `getNoiseBiome` sample (climate sampler, microseconds) | every wrong-biome slot, the biggest single source of misses in vanilla and here | (1) structures that pick their position from a modded `findGenerationPoint` that is not deterministic for the chunk would break exactness. Vanilla seeds it from the chunk, so the census must show 0 false negatives. (2) `MetaSlots.fits` turns an exception into "maybe": keep that. (3) Already written for metas: generalize `MetaSlots.fits` to every structure. | **DECIDED: build** (the "easy one") |
 | C | **R8/R9 group pick replay** | exact only if every member picked before the wanted one is predicted exactly | replay the weighted pick order (same `WorldgenRandom` seeding as `createStructures`), then stages A-B for each earlier member | slots another member took; large for big groups (settlements, ruins, surface dungeons) | An earlier member that passes A-B may still fail later (R5-R7, assembly). Then the wanted structure gets the slot, so "the earlier member won" is not certain. **Conservative version:** say "no" only when an earlier member passes A-B *and* is in no R5-R7 tag *and* is a vanilla-style jigsaw/single piece that cannot fail assembly. Otherwise "maybe". This keeps it exact at the cost of a weaker cut. Also needs the slot veto (R8): an earlier member that would build but fails its frequency roll closes the slot. That needs the build to be known, so the conservative version skips it | on hold (decision 1); census decides |
 | D | **R5 surface check** | exact if run on the real start | needs the start piece's box: for jigsaw, the stub's start piece is built eagerly, so the box is available without assembly; for others, assembly | entrance dungeons, crypt staircases near water | only the `surface_check` structures (a handful); assembling non-jigsaw starts costs about what the chunk load costs, minus IO and the other sets | on hold (decision 1) |
-| E | **R6 earth fill, R7 priority** | exact (PlacementPriority's predictor already replays the full pick on a scratch ProtoChunk with every mixin) | a full start generation per candidate (jigsaw assembly + terrain sampling + nearby predictions). Cheaper than the chunk load: no IO, no main thread, no other sets, cached per (generator, set, chunk) | the remaining misses: water-cancelled ruins, dropped villages/camps | Moves heavy work onto the locator thread, where it is fine. Doing it for **every** candidate, not just the ones A-D let through, would cost more than it saves. Run it last, only on survivors, behind `foldExpensive`. Its results feed the same cache that generation uses, so the real chunk later reuses them. Must run with PlacementPriority's `isolated()` state save. | on hold (decision 1) |
+| E | **R6 earth fill, R7 priority** | exact (PlacementPriority's predictor already replays the full pick on a scratch ProtoChunk with every mixin) | a full start generation per candidate (jigsaw assembly + terrain sampling + nearby predictions). Cheaper than the chunk load: no IO, no main thread, no other sets, cached per (generator, set, chunk) | the remaining misses: water-canceled ruins, dropped villages/camps | Moves heavy work onto the locator thread, where it is fine. Doing it for **every** candidate, not just the ones A-D let through, would cost more than it saves. Run it last, only on survivors, behind `foldExpensive`. Its results feed the same cache that generation uses, so the real chunk later reuses them. Must run with PlacementPriority's `isolated()` state save. | on hold (decision 1) |
 
 **What folding cannot remove:** misses from assembly failures in other mods' structures (YUNG's, T&T, a
 structure's own height checks). Those stay "maybe".
@@ -166,7 +179,7 @@ ticket path vanilla uses (`TicketType.UNKNOWN` at the status level); the only di
 `LocateLoads.offThread` added its ticket and called `getChunkFuture` inside one `supplyAsync(..., server)` task.
 `getChunkFuture` checks the calling thread: on the server thread it calls `getChunkFutureMainThread` and then waits
 in `managedBlock` until the chunk exists. So every load still stalled the tick, as long as the generation took.
-**Fixed 2026-10-18 (patcherMod 1.0.7, DEPLOYED 2026-10-18):** the server task now only adds the ticket.
+**Fixed 2026-10-18 (Creative Common 1.0.7, DEPLOYED 2026-10-18):** the server task now only adds the ticket.
 The search thread waits for that task, then calls `getChunkFuture` itself. Off the server thread that call only hands
 `getChunkFutureMainThread` to the server's chunk executor and returns the future, and the search thread waits on it
 (a quarter second at a time, so a stopped or expired search still ends). The ticket is removed in a server task when
@@ -252,7 +265,7 @@ what the census is for.
   Now each region's slots are grouped by chunk: every set that tries the chunk is predicted, then the chunk loads
   once, then every slot is scored. Chunks generated before the census still count "known", as designed. Retest:
   LO-03, LO-14.
-- **Biome ties (fixed 2026-10-27, DEPLOYED to the client with 1.1.04; TODO `structures/testing #4`).** The 10-27 census (perf.md 10.9) had
+- **Biome ties (fixed 2026-10-27, DEPLOYED to the client with 1.1.04; TODO `structures/testing #4`).** The 2026-10-27 census (perf.md 10.9) had
   5 / 10 false negatives, all `terralith:underground/old_refinery` and `mining_outpost` at stage biome. Vanilla's
   `Climate.RTree#search` starts from the calling thread's previous result and keeps it when another entry is equally
   near. Terralith's `cave/deep_caves` and vanilla's `deep_dark` overlap at offset 0 (depth 1.05 to 1.2, erosion below
@@ -289,7 +302,7 @@ Terralith's underground set).
 section 11 reports them. One recording of a Chunky pregen on a scratch server gives the real split before anything
 is built.
 
-**Measured 2026-10-19** (LO-10; scratch server, patcherMod 1.0.7 jar = 1.0.8 worldgen, the instance's own toml at
+**Measured 2026-10-19** (LO-10; scratch server, Creative Common 1.0.7 jar = 1.0.8 worldgen, the instance's own toml at
 density 1, seed 8675309, fresh world; Chunky square radius 64 chunks at 2144 -2592, 92% land: 16,641 chunks in
 24.5 min, about 11 chunks/s; JFR as `server/LaunchServer.sh`; log
 [testing/structures/10_phase_10.md](testing/structures/10_phase_10.md)). Worker time per status over the pregen
@@ -310,7 +323,7 @@ density 1, seed 8675309, fresh world; Chunky square radius 64 chunks at 2144 -25
 - `noise` + `features` + `light` are 82% of chunk generation. The estimate's "light: small" was wrong at the stage
   level (18.8%), though most of a dark section's light is cheap; the split by height is not in these events (they
   carry no Y), so the bottom-band share of each stage is still an estimate.
-- `structure_starts` runs about 16 times per chunk (up to 23): the placement-priority neighbour pass and the meta
+- `structure_starts` runs about 16 times per chunk (up to 23): the placement-priority neighbor pass and the meta
   predictions rebuild nearby starts. Nearly all repeats return in well under 0.1 ms; the whole stage is 6.4%.
 - CPU by mod on the worker threads: vanilla/Forge 75.7%, creativeengineering 6.8% (`EarthFill` terrain prediction
   62% of that, `MetaStructure#generate` 11%), blueprint 3.7% (biome lookup), twigs 3.1% (almost all
@@ -355,7 +368,7 @@ never drawn, so a flat floor at 48 is invisible. But the DH toml is a player con
 |---|---|---|---|---|
 | A. **Skip the band in Distant Horizons' own generation** | DH (`distantGeneratorMode = FEATURES`) generates throwaway chunks on its own threads for LODs. A mixin on the noise fill and feature placement, active only inside DH's batch generation (thread or `BatchGenerationEnvironment` context), fills the band with plain stone/deepslate (single-value palette sections, nearly free) and skips features placed in it | DH LOD builders were about 28% of all CPU during pregen (perf.md). Cave culling (`caveCullingHeight` 60) already hides most underground LODs, so nobody sees the difference | low: those chunks are discarded. **Cutoff: y 48** (decision 4), so the band is -64 to 47; above the cave-culling height's reach of most dark LODs, below most land surfaces. **Known side effect:** columns whose surface lies below 48 (deep oceans, deeper with Tectonic's `deeper_oceans`; ravines; lava rivers) get a flat floor at y 48 in distant LODs. Measured and handled below the options table: fake seabed by biome (decision 4). To verify: that DH 3.0.2 calls the vanilla `fillFromNoise` / `applyBiomeDecoration`, and how to detect its context. DH's API has a world-generator override register worth checking as the official hook | **DECIDED: build, clip below y 48** |
 | B. **Pregenerate** | Chunky (already installed) pregenerates the spawn area on the server before players join | moves the load out of play time entirely | disk space; no code | **DECIDED: pregenerate the final server world** (not the scratch/test worlds) |
-| C. **Real deferred band** (retrogen when a player goes deep) | Generate chunks with the band as a solid placeholder and mark them. When a player nears the band (e.g. below y 48 within 3 chunks), replay noise, carvers, features and structure pieces **clipped to the band** on the live chunks, then relight | real chunks: the band's share of noise + features, at the cost of a spike when someone first goes deep | **large**: replay needs a fake `WorldGenRegion` over FULL chunks with their 3 x 3 neighbours; features crossing the boundary (ore blobs, geodes, trees with roots, dripstone) must be split by a block filter in both passes; a feature that tests the world (air above, replaceable target) sees player changes in pass 2; underground structure pieces (ancient city, stronghold, mineshafts) must be placed late with clipped boxes, after their beard has shaped the noise; fluids above the band must never meet air (the placeholder must be solid); lighting and heightmaps must be fixed for columns whose surface lies in the band (Tectonic's deeper oceans and lava rivers make this real); block entities and entities spawn late; DH LODs of the band go stale; every mod that post-processes chunks (Create, Immersive Weathering, structure mods) is untested on a late pass | **not built** unless A + B are not enough and the measurement shows the band dominates |
+| C. **Real deferred band** (retrogen when a player goes deep) | Generate chunks with the band as a solid placeholder and mark them. When a player nears the band (e.g. below y 48 within 3 chunks), replay noise, carvers, features and structure pieces **clipped to the band** on the live chunks, then relight | real chunks: the band's share of noise + features, at the cost of a spike when someone first goes deep | **large**: replay needs a fake `WorldGenRegion` over FULL chunks with their 3 x 3 neighbors; features crossing the boundary (ore blobs, geodes, trees with roots, dripstone) must be split by a block filter in both passes; a feature that tests the world (air above, replaceable target) sees player changes in pass 2; underground structure pieces (ancient city, stronghold, mineshafts) must be placed late with clipped boxes, after their beard has shaped the noise; fluids above the band must never meet air (the placeholder must be solid); lighting and heightmaps must be fixed for columns whose surface lies in the band (Tectonic's deeper oceans and lava rivers make this real); block entities and entities spawn late; DH LODs of the band go stale; every mod that post-processes chunks (Create, Immersive Weathering, structure mods) is untested on a late pass | **not built** unless A + B are not enough and the measurement shows the band dominates |
 | D. Raise `min_y` | shrink the world | permanent gain | removes content, changes the world, not a delay | rejected |
 
 ## 4. Limits and decisions
@@ -370,7 +383,7 @@ never drawn, so a flat floor at 48 is invisible. But the DH toml is a player con
 - **Stage E stays switchable** until the census shows it saves more than it costs.
 - **Deep terrain:** measure, then A and B. C is documented here as the rejected-for-now design.
 
-**Decisions (user, 2026-10-12):**
+**Decisions (owner, 2026-10-12):**
 1. Fold the first three rules into the initial check: stage A (set frequency, exclusion zone) and stage B (biome,
    biome rules, fits, replacement narrowing). Stages C (group pick), D (surface check) and E (earth fill, priority)
    stay out for now; the census's saved-by-stage and miss-reason columns decide whether to revisit them.
@@ -442,7 +455,7 @@ fresh level-name.
 - [ ] **LO-09 maps and trades [game]:** a cartographer explorer map and an LC map trade still point at real
   structures with folding on.
 - [x] **LO-10 deep-terrain measurement [scratch]:** JFR recording of a Chunky pregen (radius 64) -> per-status
-  chunk generation times written into 3.7. *2026-10-19 scratch phase 10 (patcherMod 1.0.7 jar = 1.0.8 worldgen, instance toml, Chunky r 64 chunks at 2144 -2592, 16,641 chunks in 24.5 min; log testing/structures/10_phase_10.md): PASSED: per-status times written into 3.7 (noise 38.8%, features 24.4%, light 18.8%, structure starts 6.4%).*
+  chunk generation times written into 3.7. *2026-10-19 scratch phase 10 (Creative Common 1.0.7 jar = 1.0.8 worldgen, instance toml, Chunky r 64 chunks at 2144 -2592, 16,641 chunks in 24.5 min; log testing/structures/10_phase_10.md): PASSED: per-status times written into 3.7 (noise 38.8%, features 24.4%, light 18.8%, structure starts 6.4%).*
 - [ ] **LO-11 DH clip [game]:** fly over a fresh area with DH generating -> distant land looks unchanged from
   above (no holes, no walls at cave openings above y 48); with DH `transparency = "COMPLETE"` (test only), deep
   oceans show a rolling floor around y 8 (4 to 12) and other oceans one just under 48 (44 to 47), or their real
@@ -485,16 +498,16 @@ fresh level-name.
 - 2026-10-12: Decided: fake seabed, deep oceans water to y 0, other oceans floor at the y 48 cut, no
   predicted-surface lookup (decision 4).
 - 2026-10-12: Revised: floors hover (smooth seeded noise, +-4) around y 48 for oceans and y 8 for deep oceans.
-- 2026-10-12: BUILT (patcherMod 1.0.6 in build/libs, not in mods/): stages A + B, non-blocking loads, StructureCheck
+- 2026-10-12: BUILT (Creative Common 1.0.6 in build/libs, not in mods/): stages A + B, non-blocking loads, StructureCheck
   thread safety, miss counters and log line, `/cwglocate batch | census | stats | status | stop` on Async Locator's
   pool, census miss reasons from the generation reject points, the Distant Horizons clip with the fake seabed.
   CEConfig `[worldgen.locate]` and `[worldgen.distant]`. Private vanilla members are read by reflection
   (`LocateReflect`): SRG-named @Accessor/@Invoker fail the mixin annotation processor. Offline: LocateTest 20/20,
   steps 1-7 unchanged. Tests LO-13 to LO-16 added.
-- 2026-10-14: ships INCOMPLETE in pack 1.0.6 with the rest of the structure tuning (patcherMod 1.0.6, update from 1.0.4).
+- 2026-10-14: ships INCOMPLETE in pack 1.0.6 with the rest of the structure tuning (Creative Common 1.0.6, update from 1.0.4).
   The 7.3.2 locate changes (dimension check, `meta_target`, `searchTimeoutSeconds` 120, `/cwglocate stop`) are in the same
   jar. LO- tests still pending.
-- 2026-10-18: Three locate bugs from the scratch run fixed in source for patcherMod 1.0.7 (not built, not shipped):
+- 2026-10-18: Three locate bugs from the scratch run fixed in source for Creative Common 1.0.7 (not built, not shipped):
   the non-blocking loads ran `getChunkFuture` on the server thread and still stalled every tick (3.2, LO-05);
   the census predicted only the first set at each chunk and counted the rest "known" (3.6, LO-03, LO-14); a
   `/cwglocate stop` row still queued said `error: ...CancellationException` instead of `stopped` (LO-17 added).
@@ -504,4 +517,4 @@ fresh level-name.
   Rerun LO-03, LO-05, LO-14 and LO-17 on 1.0.7 or later.
 - 2026-10-30: DH clip gated to the Overworld (`DistantClip.clipsDimension`, used by `mark` and `skipFeature`; TODO
   `locate #4`, found in [briefs/worldgen_locate.md](briefs/worldgen_locate.md)). A dimension check, not the brief's
-  `clipDimensions` config list. patcherMod compiles; test LO-22 (CQ-WG30-A04 in game; boot check SQ-WG30-A04). SQ-WG30-A04 PASSED 2026-10-30; CQ-WG30-A04 not run.
+  `clipDimensions` config list. Creative Common compiles; test LO-22 (CQ-WG30-A04 in game; boot check SQ-WG30-A04). SQ-WG30-A04 PASSED 2026-10-30; CQ-WG30-A04 not run.

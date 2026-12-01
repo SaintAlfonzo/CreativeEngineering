@@ -6,6 +6,18 @@ runs too often or too rarely. The fixes are planned in [plan_process_overhaul.md
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=c8ca113d5d63 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (In Progress 1, Testing 4), 5 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `tooling/process #7` | In Progress | none | Agent notes out of memory |
+| `tooling/process #2` | Testing | S | Build stamps and install ledger |
+| `tooling/process #3` | Testing | none | Design intake before building |
+| `tooling/process #5` | Testing | S~ | Tiered scratch queue with expiry (phase 2) |
+| `tooling/process #8` | Testing | S | Phase 3: clean-up passes, install baseline, features audit and CSV, TODO as the source of truth |
+<!-- generated:status_index end open_work -->
+
 | # | Finding | Cost today | Plan |
 |---|---|---|---|
 | 1 | Status is hand-copied into 8 to 10 docs per change and drifts | Stale snapshots, contradicting status words, agent time on bookkeeping | Phase 1, P1.4 |
@@ -29,14 +41,14 @@ files. Run results are pasted as prose into README status cells, the queue's Run
 Drift found on 2026-11-16:
 - TODO.md "Status snapshot (2026-11-03, counts 2026-11-04)" says 1,220 open rows. A recount of the tables gives
   ~1,357: 705 Testing, 469 Planned, 142 In Progress, 26 Bug, 15 Pinned.
-- Statuses that are not in the legend are back after the 11-03 sweep normalised them: 24 "Built", 8 "Built <date>",
+- Statuses that are not in the legend are back after the 2026-11-03 sweep normalized them: 24 "Built", 8 "Built <date>",
   3 "Open", 9 "Done", 17 "Complete" in open tables.
 - [deploy.md](deploy.md) history stops at 2026-11-03 ("server still 1.1.05"). DEPLOYED.json has 1.2.00, 1.2.01 and
   1.2.02 after that.
 - Stale status words:
   - README Creative Worldgen row says "BROKEN ... NOT installed"; it shipped with 1.2.00.
   - creative_split.md:3-5 says wave 8 is not installed; Common has since deployed.
-- TODO.md was re-laid out four times in two weeks: 10-19, 10-24, 10-30 and 11-02.
+- TODO.md was re-laid out four times in two weeks: 2026-10-19, 2026-10-24, 2026-10-30 and 2026-11-02.
 - Memory has 185 files and ~770 KB. 136 are typed `project`, although the policy says status lives in the repo.
 - The queue has 2,917 distinct row ids on 3,177 table lines. Its status words come in three spellings (PASS / pass /
   Pass, open / Open / OPEN, stale / Stale).
@@ -48,14 +60,14 @@ copy is a place to drift, and agents spend a large share of each session on it.
 
 - 7,469 lines, 3,177 row lines, ~40 hand-written "added at the end" banners in the header.
 - **Never run:** ~562 row ids (19%) never appear in any run file, `perf/runs` verdict or the Run log. 407 of those
-  are from sections added before 11-09. This overcounts somewhat, because id ranges are not expanded. Client rows:
+  are from sections added before 2026-11-09. This overcounts somewhat, because id ranges are not expanded. Client rows:
   ~387 of 517 CQ rows (75%) never ran; runs mark the client phase "not run" (scratch_run_2026-11-14.md:441).
 - **Wall time:** whole-queue runs took 12 h over 50 boots (r1114), ~8 h over ~48 boots (r1115) and ~16 h (r1113).
   Judging adds 45 min to 1 h. Focused runs take 7 min to 1.5 h.
 - **Verdict quality:**
   - Of ~95 final FAIL / INCONCLUSIVE rows, ~68% are real product bugs.
   - About 10 were wrong or stale rows, ~9 harness faults (mostly INCONCLUSIVE), ~3 environment drift, ~8 other
-    (not reproduced, upstream behaviour, owner spec).
+    (not reproduced, upstream behavior, owner spec).
   - Before judging, the raw picture is much noisier: 2 to 8 BATCH-FAULTs per real FAIL (162 mentions). In one
     batch, 12 qrun FAILs became 2 real ones (scratch_run_2026-11-14.md:392,399).
 - **Stale rows:**
@@ -65,9 +77,9 @@ copy is a place to drift, and agents spend a large share of each session on it.
 - **Reruns:** 135 row ids appear in 2 or more run files, 17 in 3 or more, SQ-PG-01b in 5. SQ-TPF-10 went PASS, FAIL,
   PASS over three reruns.
 - **Gotchas recorded but hit again:**
-  - `grep -c` exits 1 on a zero count, which reads as FAIL. Logged 11-06, hit again 11-07, 11-11 and 11-14.
-  - Parallel-session jar swaps: logged four times, hit again 11-02b and 11-15.
-  - Unlisted jars in `mods/`: logged 11-06, hit again 11-13.
+  - `grep -c` exits 1 on a zero count, which reads as FAIL. Logged 2026-11-06, hit again 2026-11-07, 2026-11-11 and 2026-11-14.
+  - Parallel-session jar swaps: logged four times, hit again 2026-11-02b and 2026-11-15.
+  - Unlisted jars in `mods/`: logged 2026-11-06, hit again 2026-11-13.
   - About half of the 570-line [gotchas.md](../.claude/skills/scratch-test/gotchas.md) is per-run "Found in rXXXX"
     sections, not merged topical rules.
 
@@ -108,14 +120,14 @@ test layer has been off since the split, and everything has fallen through to th
 | texture_provenance | 63 s | ledger: 27 redo, 4 swap |
 | changelog_lint | 0.1 s | 0 errors, 55 warnings (all in deployed files, which may not be edited) |
 
-- Example: after the split, the jars broke on optional-mod references in data. A scratch run found it on 11-14
+- Example: after the split, the jars broke on optional-mod references in data. A scratch run found it on 2026-11-14
   (creative_split.md:880), not a pre-build lint. The id-namespace fixes then came as four plans in a row:
-  plan_cb_publish (11-04), plan_cb_polish (11-06), plan_owner_ids (11-07), plan_cd_namespace (11-09).
+  plan_cb_publish (2026-11-04), plan_cb_polish (2026-11-06), plan_owner_ids (2026-11-07), plan_cd_namespace (2026-11-09).
 - The pack's rules are good, but CLAUDE.md and memory are the only things enforcing them, and a long session loses them.
 
 ## 5. Builds cannot be identified
 
-- `mod_version` is fixed per release (`creativecommon-1.2.0.jar` for every build of Common since 11-08), so the same
+- `mod_version` is fixed per release (`creativecommon-1.2.0.jar` for every build of Common since 2026-11-08), so the same
   file name covers many builds. "Which build is in `mods/`" can only be answered by a byte compare (done for this
   review: all identical except Power Grid, where build -19 is not in `mods/` and -18 differs from its build output).
 - About 8 plans each say "built, not installed", each in its own `jar_archive/<plan>/` folder or `build/libs`.
@@ -156,7 +168,7 @@ work (screens, books, textures) is where this costs most, because the owner can 
 | Whole-queue scratch runs | Headless tests (effectively never since the split) |
 | Hand fan-out of status into every doc, even for small tweaks | Lints (only the changelog lint runs, at release) |
 | Reruns; per-run gotcha sections | Commits |
-| TODO re-layouts | Installs and releases (built jars of ~8 bundles wait) |
+| ~~TODO re-layouts~~ (withdrawn 2026-11-16, D12: the owner's choice) | Installs and releases (built jars of ~8 bundles wait) |
 | Rebuilds that are never installed | Owner decision checkpoints before building |
 | Hand-written queue header banners | Trimming the queue, gotchas, memory; deploy.md history |
 
@@ -164,7 +176,7 @@ work (screens, books, textures) is where this costs most, because the owner can 
 
 Earmarked work (README, plan_post_scratch_1115.md, energy_advanced.md, creative_split.md, scratchpad.md):
 - Power Grid P11, then advanced energy: multi-jar, with a per-world mode switch whose up/downgrade is destructive.
-- The 11-16 salt, melting, layers and Diet Log set: Common, Creative Delight (members) and Compat together.
+- The 2026-11-16 salt, melting, layers and Diet Log set: Common, Creative Delight (members) and Compat together.
 - The next release, which has to absorb every built-but-uninstalled jar.
 - The reserved Creative Computers and Creative Economy jars: more carving, more id moves.
 - Scratchpad work in progress: tempad and portals (~30 items), golden food buffs.
@@ -189,7 +201,30 @@ Added after the owner's rulings (2026-11-16 evening):
 
 Not planned: a recurring weekly consolidation pass. P1.6 and P2.5 do one-time clean-ups.
 
+## 10. Follow-up (2026-11-24): owner-side communication faults
+
+A read-only pass over the plan intake tables, reversal notes and git history after one week of intake (finding 6,
+P1.3). Ranked by rework caused. It sees only what was written down, not chat. Main result: intake caught most vague
+specs. Rework now comes mostly from new notes that silently reverse an earlier ruling, and from requests made against
+stale state.
+
+| # | Fault | Evidence | Fix |
+|---|---|---|---|
+| 1 | A note reverses an earlier ruling without saying so | Weathered cardboard box back to Engineering undoes the carve move and the Compat exemption ([plan_wave1_publish.md](plan_wave1_publish.md) W16); squid flee reverses `mobs/tweaks #18` (W17); also crow D2, Cream and Onion popcorn (built, removed 2026-11-23), ocean corpses (ruling 27), Tempad cooldown (2026-11-18), salt layers, acid recipes. Only 7 intake rows were ever classed `conflict` | Notes that change a decision say so ("changes X", "undo Y") |
+| 2 | Requests for work that already exists | 48 intake rows across 14 plans classed `premise`: stack size 64, flower box exclusion, tilled end stone, tooltip "bugs" that were Quark or AppleSkin config ([plan_small_fixes_1116.md](plan_small_fixes_1116.md), [plan_rules_fixes.md](plan_rules_fixes.md), [plan_diet_books.md](plan_diet_books.md)) | Look up the TODO rows first (`tools/todo.py`), or ask an agent "is X done?" |
+| 3 | Builds start on unconfirmed decisions | 191 intake rows `open`, 99 decision briefs, food-decisions walkthrough on round 6; builds go ahead on "agent default, unconfirmed" values (Raspberry Pie ladder built from 40, ruled 25: [plan_rp_standalone.md](plan_rp_standalone.md) O4) | An unconfirmed default blocks any player-visible visual or numeric value |
+| 4 | Visual and UI work is specified in words | Diet Log: five rounds, then back to one page; corpse screen item 27 could not be built literally (no crafting grid, [plan_corpses.md](plan_corpses.md)); leaf layers reversed | Agree on a mockup (an ASCII preview in a question) before Java |
+| 5 | Terse or bundled notes | "flip to be hoe function, where to check in order" needed a guess ([plan_creative_tips.md](plan_creative_tips.md) R7); "9 and 13" meant 8 and 12; "two shanks" was two mods' rows | One change per line, with the item or screen named |
+| 6 | Parallel sessions started without knowing about each other | Jar swaps under a scratch run logged four times, hit again 2026-11-02b and 2026-11-15; the perf suite tested a jar another session rebuilt | Check `session_role.py` and running sessions before starting a code session |
+| 7 | Agent-written relay prompts used as the handover | The [scratchpad](todo/scratchpad.md) "Prompt scratchpad" block holds the round-6 "settled, do not re-ask" list, kept by hand outside the TODO rows | Settled rulings live on their rows; the relay prompt only points to them |
+
+None of these is planned yet; any fix goes through intake as rows under `tooling/process`.
+
 ## History
 
 - 2026-11-16: written (review session; read-only apart from this file, the plan and their index rows).
 - 2026-11-16 evening: owner rulings recorded in the plan; finding 7 now planned (P1.5); memory move done (P1.6).
+- 2026-11-16 night: P1.1 to P1.3 built; offline results in [plan_process_overhaul.md](plan_process_overhaul.md) (tests renamed PO- to PROC-: PO- belongs to potions.md). Section 3 table: 10 of the 12 tests repaired, 3 tests KNOWN on two real gaps (`largecontent/mod-additions #64`, `farming/wild-crops #11`); 27 guard_check hits: 2 real guards added, the rest tool gaps or G5 tables.
+- 2026-11-16 late night: plan Phase 2 built (finding 2: tiered queue, rows as data, expiry, pinned jars, resumable driver); offline results PROC-20 to PROC-28 in [plan_process_overhaul.md](plan_process_overhaul.md) test list.
+- 2026-11-16 late night: Phase 3 planned in [plan_process_overhaul.md](plan_process_overhaul.md) (clean-up passes, install baseline, features audit and CSV, Phase 1 and 2 fixes, TODO as the single source of truth). Owner ruling D12: the section 7 "TODO re-layouts" row is withdrawn (the owner's choice).
+- 2026-11-24: section 10 added (follow-up on owner-side communication faults after one week of intake; read-only pass, nothing planned yet).

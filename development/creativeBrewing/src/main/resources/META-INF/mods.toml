@@ -30,7 +30,7 @@ side="BOTH"
 [[dependencies.creativebrewing]]
 modId="creativecommon"
 mandatory=true
-versionRange="[1.1.0,)"
+versionRange="[1.3.0,)"
 ordering="AFTER"
 side="BOTH"
 # Creative Compat: required by every other Creative jar (creative_split.md 7.6).
@@ -49,15 +49,23 @@ versionRange="[1.0.0,)"
 ordering="AFTER"
 side="BOTH"
 # Creative Delight: nests Farmer's Delight (Brewin's base) and defines global.CD. AFTER so CB's startup script pack
-# loads after CD's (patcherMod's loader runs jar packs in mod-list order).
+# loads after CD's (Creative Common's loader runs jar packs in mod-list order).
 [[dependencies.creativebrewing]]
 modId="creativedelight"
 mandatory=true
 versionRange="[1.1.0,)"
 ordering="AFTER"
 side="BOTH"
+# Creative Loot: the loot rule engine (global.LOOT) the CB loot scripts call and GlmMerge, which reads the Brewin'
+# member's global loot modifier fragment (plan_rules_fixes.md D25). AFTER so its script pack runs before CB's.
+[[dependencies.creativebrewing]]
+modId="creativeloot"
+mandatory=true
+versionRange="[1.0.0,)"
+ordering="AFTER"
+side="BOTH"
 # MoreJS: potions.js adds every brewing-stand mix (and through them Create's Automatic Brewing and the IE Mixer list)
-# with MoreJSEvents.registerPotionBrewing; without it the CB potions exist but cannot be brewed (owner 2026-11-06).
+# with MoreJSEvents.registerPotionBrewing; without it the CB potions exist but cannot be brewed (owner).
 [[dependencies.creativebrewing]]
 modId="morejs"
 mandatory=true
@@ -65,8 +73,8 @@ versionRange="[0.3.0,)"
 ordering="NONE"
 side="BOTH"
 
-# Optional (owner 2026-11-06): mods CB's scripts, mixin compartments or JEI pages use when present; each is guarded
-# (global.has, CBMixinPlugin compartments). Listed so the project page and the mod list show them, loaded after them.
+# Optional (owner): mods CB's scripts, mixin compartments or JEI pages use when present; each is guarded (global.has,
+# CBMixinPlugin compartments). Listed so the project page and the mod list show them, loaded after them.
 [[dependencies.creativebrewing]]
 modId="alexsmobs"
 mandatory=false

@@ -2,9 +2,19 @@
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=43b373fe8d4d -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 1, Testing 2), 1 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `loot/trader #3` | Planned | S P | Lightman's Currency with Wares |
+| `loot/trader #2` | Testing | S+ P | Fewer Wares trades |
+| `loot/trader #4` | Testing | S P T | Rustic pepper seeds from the wandering trader (rare) |
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
-| Spawn timers in server ticks, Wandering Trader and Winemaker independent (`traderIntervalTicks`, `winemakerIntervalTicks`, both 96000) | DEPLOYED with 1.0.4 (2026-10-04); built 2026-10-03, patcherMod 1.0.4 (md5 37ce1023). Scratch dedicated server: level.dat `WanderingTraderSpawnDelay 96000`; the Winemaker spawner's saved wait counted 96000 to 94800 after one step. A natural spawn with a player present is not tested yet (WT-16) |
+| Spawn timers in server ticks, Wandering Trader and Winemaker independent (`traderIntervalTicks`, `winemakerIntervalTicks`, both 96000) | DEPLOYED with 1.0.4 (2026-10-04); built 2026-10-03, Creative Common 1.0.4 (md5 37ce1023). Scratch dedicated server: level.dat `WanderingTraderSpawnDelay 96000`; the Winemaker spawner's saved wait counted 96000 to 94800 after one step. A natural spawn with a player present is not tested yet (WT-16) |
 | 25 common + 5 rare offers (`commonTrades`, `rareTrades`; vanilla 5 + 1) | BUILT, same jar; 24 summoned traders all had 31 offers (quill + 25 + 5), no rare item twice |
 | Stock (removals, Wares agreements x20, golden food listings, new saplings/seeds/plants/blocks/mob buckets, Winemaker additions, no Nether/End items) | DEPLOYED with 1.0.4 (2026-10-04); built 2026-10-03: KubeJS [wandering_trades.js](../kubejs/server_scripts/economy/wandering_trades.js) through the new `global.trades` helper. Scratch server: common 205 entries, rare 39, Winemaker 35, same after `/reload` |
 | Vinery's own Winemaker swap off (`wine_trader_chance` 0) | config edited + backed up in `configs_edited/` (instance and CreEngServer) |
@@ -53,7 +63,7 @@ to 0 and spawns the Winemaker from its own spawner instead (3).
 **Offers.** Forge builds `VillagerTrades.WANDERING_TRADER_TRADES` from `WandererTradesEvent` at server start:
 pool 1 (common) and pool 2 (rare). MoreJS then fires `MoreJSEvents.wandererTrades` on the finished pools (again on
 every `/reload`, starting from the untouched pools), which is where the pack edits them. The trader draws its offers
-the first time they are needed. Quark adds a Pathfinder's Quill as a forced first offer, outside both pools, on
+the first time they are needed. Quark's Pathfinder's Quill adds one offer on top of Creative Loot's count, so a trader shows 31 offers with the pack values and 7 with `enabled = false` (owner, 2026-11-28, R2). Quark adds the Quill as a forced first offer, outside both pools, on
 every Wandering Trader and also on the Winemaker (it is a Wandering Trader subclass). The Winemaker draws 8 from
 its own pool (`WanderingWinemakerEntity.TRADES`).
 
@@ -84,8 +94,10 @@ From `/dumptrades` on the scratch server, 2026-10-03:
 | Rare | 39 | 37 | 5 | about 12.8% |
 | Winemaker | 35 | 35 | 8 | 22.9% |
 
-Weight: Wares' two delivery agreement listings are in the common pool 20 times each (40 of 205 entries), so a
-trader carries about 4.9 agreements (scratch server: 1 to 9, average 4.9). Supplementaries registers its globe and
+Weight: Wares' two delivery agreement listings were in the common pool 20 times each (40 of 205 entries), so a
+trader carried about 4.9 agreements (scratch server: 1 to 9, average 4.9). Since 2026-11-20 they are in 8 times
+each (16 of about 196 entries: the last dump had 220 with the old 40), about 2.0 agreements per trader (expected,
+not yet dumped; SQ-WT-02). Supplementaries registers its globe and
 flax seeds twice in the rare pool; the rare picker skips an item already on the trader, so it never shows twice.
 
 ### 2.3 What changed in the stock
@@ -96,7 +108,7 @@ All in [wandering_trades.js](../kubejs/server_scripts/economy/wandering_trades.j
 |---|---|---|
 | Removed | CC: Tweaked advanced turtle, Advanced Peripherals peripheral casing, Lightman's Currency ATM / cash register / terminal / display case / armor display | both pools |
 | Removed (Nether) | glowstone; Architect's Palette sunstone (basalt) and moonstone (sunstone warped in a portal) | common |
-| Moved, weight 20 each | Wares sealed delivery agreement: regular (6 emeralds) and the former rare one (12) | rare to common |
+| Moved, weight 8 each (20 until 2026-11-20) | Wares sealed delivery agreement: regular (6 emeralds) and the former rare one (12) | rare to common |
 | Saplings | azalea, flowering azalea, the 6 Quark blossom saplings, Upgrade Aquatic river sapling, Myrtrees rubberwood sapling | common, 5 emeralds, 8 uses |
 | Saplings | Quark ancient sapling (ancient cities only) | rare, 8, 3 uses |
 | Tall flowers | lilac, peony, rose bush, sunflower, Upgrade Aquatic flowering rush | common, 1, 8 uses |
@@ -130,15 +142,19 @@ weight, then the per-category gap check. Regenerate after any stock change: `/du
 
 ## 3. What the pack changes (mechanics)
 
+- **Owning jar:** the spawn wait and offer counts (`trader/WanderingTraderTweaks`, the two mixins, `[wandering_trader]`)
+  are Creative Loot's since 2026-11-24 (wave 2 carve, ruling W2-2, TODO `creative-common-publish #19`); the keys are in
+  `config/creativeloot-common.toml`, copied once from `creativecommon-common.toml` by Loot's constructor. Trade Sync,
+  `TradeListings`, `TagItemListing` and the trade helper stay in Creative Common as library code.
 - **Trader wait:** `WanderingTraderSpawnerMixin` swaps the `sipush 24000` in `tick` (`m_7995_`) and in the
   constructor (a new world's first wait) for `traderIntervalTicks`. Bytecode-checked: those are the only two.
-- **Winemaker spawner** (in the Vinery port since 2026-10-27, `forge/WinemakerSpawner`; before that patcherMod
+- **Winemaker spawner** (in the Vinery port since 2026-10-27, `forge/WinemakerSpawner`; before that Creative Common
   `trader/WinemakerSpawner`): copies vanilla's spawner on `LevelTickEvent` (overworld, `doMobSpawning`, `doTraderSpawning`): 1200-tick step,
   25/50/75%, 1 in 10, spot near a random player or meeting point, two leashed `vinery:mule`s like Vinery's own code,
   48000-tick stay (`spawnWithMules`, `spawnDelay`). Its wait and chance are saved per world in
   `data/vinery_winemaker_spawner.dat` (was `creativeengineering_winemaker_spawner.dat`; not carried over, so an
   existing world waits one full interval first). `[trader] spawnChance` above 0 still adds 1.5.5's swap on top; the
-  patcherMod start-up warning for that is gone.
+  Creative Common start-up warning for that is gone.
 - **Offer counts:** `WanderingTraderTradesMixin` swaps the `iconst_5` in `updateTrades` (`m_7604_`) for
   `commonTrades`, and at TAIL adds `rareTrades - 1` rare offers after vanilla's one, in random order, skipping any
   item already on the trader.
@@ -164,9 +180,10 @@ weight, then the per-category gap check. Regenerate after any stock change: `/du
   and can't be targeted cleanly; a config value is reliable, and the startup warning covers a reset config.
 - **Removals by sampled result, not MoreJS filters.** MoreJS's `removeTrades` only matches vanilla and Forge
   listing classes; CC/AP's `VillagerTrade` and Lightman's `SimpleTrade` are neither.
-- **Wares: both listings x20.** "Move it to the common pool" read as the rare agreement moving, "20x" applied to
-  each. That is about 4.9 agreements per trader; `weight` in `t.move` changes it.
-- **Golden food tag of its own.** `#creativeworldgen:loot/golden_food` includes golden chorus fruit (End), so
+- **Wares: both listings x8.** "Move it to the common pool" read as the rare agreement moving, the weight applied
+  to each. Was x20 (about 4.9 agreements per trader); the owner set x8 on 2026-11-20 (`loot/trader #2`, replacing
+  the 2026-10-30 "3x less" ruling), about 2.0 per trader. `weight` in `t.move` changes it.
+- **Golden food tag of its own.** `#creativeloot:loot/golden_food` includes golden chorus fruit (End), so
   trades use `#creativecommon:trades/golden_food` (same set minus it), in
   [tradetags.js](../kubejs/server_scripts/tags/tradetags.js).
 - **Ancient sapling and sponge in the rare pool** at 8 emeralds: both have no other renewable source.
@@ -185,14 +202,14 @@ weight, then the per-category gap check. Regenerate after any stock change: `/du
 
 | File | Role |
 |---|---|
-| [CEConfig.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CEConfig.java) | `[wandering_trader]` |
-| [trader/WanderingTraderTweaks.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/trader/WanderingTraderTweaks.java) | trader wait, common count, extra rare offers |
-| [backportedVinery forge/WinemakerSpawner.java](../development/backportedVinery/src/main/java/net/satisfy/vinery/forge/WinemakerSpawner.java) | Winemaker spawner + saved data (moved from patcherMod 2026-10-27) |
+| [LootConfig.java](../development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/LootConfig.java) (Creative Loot) | `[wandering_trader]` |
+| [trader/WanderingTraderTweaks.java](../development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/trader/WanderingTraderTweaks.java) (Creative Loot) | trader wait, common count, extra rare offers |
+| [backportedVinery forge/WinemakerSpawner.java](../development/backportedVinery/src/main/java/net/satisfy/vinery/forge/WinemakerSpawner.java) | Winemaker spawner + saved data (moved from Creative Common 2026-10-27) |
 | [trader/TradeListings.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/trader/TradeListings.java) | listing builders, find-by-result |
 | [trader/TagItemListing.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/trader/TagItemListing.java) | random tag member listing |
 | [trader/WinemakerTrades.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/trader/WinemakerTrades.java) | Winemaker pool extras (reflection, no Vinery compile dependency) |
-| [mixin/WanderingTraderSpawnerMixin.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/WanderingTraderSpawnerMixin.java) | 24000 constant |
-| [mixin/WanderingTraderTradesMixin.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/WanderingTraderTradesMixin.java) | 5 constant + TAIL rare injection |
+| [mixin/WanderingTraderSpawnerMixin.java](../development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/mixin/WanderingTraderSpawnerMixin.java) (Creative Loot) | 24000 constant |
+| [mixin/WanderingTraderTradesMixin.java](../development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/mixin/WanderingTraderTradesMixin.java) (Creative Loot) | 5 constant + TAIL rare injection |
 | [startup_scripts/func/trade_helper.js](../kubejs/startup_scripts/func/trade_helper.js) | `global.trades` |
 | [server_scripts/economy/wandering_trades.js](../kubejs/server_scripts/economy/wandering_trades.js) | the stock |
 | [server_scripts/tags/tradetags.js](../kubejs/server_scripts/tags/tradetags.js) | `trades/golden_food`, `trades/canned_golden` |
@@ -216,40 +233,42 @@ weight, then the per-category gap check. Regenerate after any stock change: `/du
 
 ## 7. In-game test suite
 
-- [ ] **WT-01 config:** Create's config screen for Creative Engineering → a Wandering Trader section with
+- [ ] **WT-01 config:** Create's config screen for Creative Engineering -> a Wandering Trader section with
   `enabled`, `traderIntervalTicks` 96000, `commonTrades` 25, `rareTrades` 5, `winemakerEnabled`,
   `winemakerIntervalTicks` 96000.
-- [ ] **WT-02 offer count:** summon a trader, open it → 31 offers: the Pathfinder's Quill first, 25 common, 5 rare.
-- [ ] **WT-03 no repeats:** in WT-02's list → no rare item twice; common items repeat only for Wares agreements.
-- [ ] **WT-04 rare count live:** set `rareTrades` to 2, summon a new trader → 28 offers. Set it back to 5.
-- [ ] **WT-05 off switch:** set `enabled` false, summon a trader → 7 offers (quill + 5 + 1). Turn it back on.
-- [ ] ~~**WT-06 Winemaker unchanged**~~: retired 2026-10-03, the Winemaker's pool changed; see WT-09.
-- [ ] **WT-07 trader wait (new world):** create a world, `/save-all`, read level.dat →
+- [ ] **WT-02 offer count:** summon a trader, open it -> 31 offers: the Pathfinder's Quill first, 25 common, 5 rare.
+- [ ] **WT-03 no repeats:** in WT-02's list -> no rare item twice; common items repeat only for Wares agreements.
+- [ ] **WT-04 rare count live:** set `rareTrades` to 2, summon a new trader -> 28 offers. Set it back to 5.
+- [ ] **WT-05 off switch:** set `enabled` false, summon a trader -> 7 offers (quill + 5 + 1). Turn it back on.
+- [ ] ~~**WT-06 Winemaker unchanged:**~~ retired 2026-10-03, the Winemaker's pool changed; see WT-09.
+- [ ] **WT-07 trader wait (new world):** create a world, `/save-all`, read level.dat ->
   `WanderingTraderSpawnDelay` is 96000 or a little less.
 - [ ] **WT-08 trader wait (existing world):** in the dev world, after the current wait runs out, it resets to
   96000, not 24000.
-- [ ] **WT-09 Winemaker offers:** use a Wandering Winemaker spawn egg a few times → 9 offers each (quill + 8);
+- [ ] **WT-09 Winemaker offers:** use a Wandering Winemaker spawn egg a few times -> 9 offers each (quill + 8);
   across them Fruits Delight saplings and white jungle grape seeds turn up.
-- [ ] **WT-10 Winemaker wait saved:** play 2 minutes, `/save-all` → `<world>/data/vinery_winemaker_spawner.dat` (before 2026-10-27: `creativeengineering_winemaker_spawner.dat`)
+- [ ] **WT-10 Winemaker wait saved:** play 2 minutes, `/save-all` -> `<world>/data/vinery_winemaker_spawner.dat` (before 2026-10-27: `creativeengineering_winemaker_spawner.dat`)
   exists with `SpawnDelay` below 96000.
 - [ ] **WT-11 no Vinery swap:** `latest.log` has no `[trades] ... wine_trader_chance` warning at server start.
-- [ ] **WT-12 removed stock:** across several summoned traders → no CC: Tweaked, Advanced Peripherals or Lightman's
+- [ ] **WT-12 removed stock:** across several summoned traders -> no CC: Tweaked, Advanced Peripherals or Lightman's
   Currency item, no glowstone, sunstone or moonstone.
-- [ ] **WT-13 delivery agreements:** across several traders → usually 3 to 7 Sealed Delivery Agreements each, some at
+- [ ] **WT-13 delivery agreements:** across several traders -> usually 3 to 7 Sealed Delivery Agreements each, some at
   6 emeralds and some at 12.
-- [ ] **WT-14 golden listings:** across several traders → rare offers include a golden food (6 emeralds) and a
+- [ ] **WT-14 golden listings:** across several traders -> rare offers include a golden food (6 emeralds) and a
   canned golden food (12), with different golden foods on different traders.
-- [ ] **WT-15 reload:** `/reload`, then check `logs/kubejs/server.log` → the `[wandering trades]` line shows the
+- [ ] **WT-15 reload:** `/reload`, then check `logs/kubejs/server.log` -> the `[wandering trades]` line shows the
   same counts as at startup.
 - [ ] **WT-16 natural spawns:** in a test world set both intervals to 1200, stand near a village with
-  `doMobSpawning` on and wait 20 to 30 minutes → both a Wandering Trader (with llamas) and a Winemaker (with two
+  `doMobSpawning` on and wait 20 to 30 minutes -> both a Wandering Trader (with llamas) and a Winemaker (with two
   mules) arrive on their own, separately. Set the intervals back to 96000.
-- [ ] **WT-17 no Fruits Delight apple sapling:** `/reload`, then summon several Winemakers → Fruits Delight
+- [ ] **WT-17 no Fruits Delight apple sapling:** `/reload`, then summon several Winemakers -> Fruits Delight
   saplings on offer, never `fruitsdelight:apple_sapling`. Scratch server PASSED 2026-10-22 (SQ-MG-05).
+- [ ] **WT-18 moved to Creative Loot:** an old `[wandering_trader]` in creativecommon-common.toml becomes
+  creativeloot-common.toml on the first boot; offer counts and the off switch read Loot's file. Queue SQ-WT-03, SQ-WT-04.
 
 ## 8. History
 
-- 2026-10-03: written. Spawn rate multiplier (0.25) and offer counts (20 common, 1 rare) added to patcherMod 1.0.4;
+- 2026-10-03: written. Spawn rate multiplier (0.25) and offer counts (20 common, 1 rare) added to Creative Common 1.0.4;
   catalog and gap analysis from the 2026-10-02 dumps.
 - 2026-10-03 (later): rework on request. Spawning set in server ticks (`traderIntervalTicks` replaces
   `spawnRateMultiplier`, same 96000); the Winemaker gets its own spawner (`winemakerIntervalTicks` 96000) and
@@ -260,10 +279,16 @@ weight, then the per-category gap check. Regenerate after any stock change: `/du
   now dumps the Winemaker pool; the report shows weights and counts both traders. Jar md5 37ce1023, checked on a
   scratch dedicated server. WT-06 retired, WT-09 to WT-16 added.
 - 2026-10-22: Fruits Delight's apple sapling removed from the Winemaker (Vinery's apple tree is the pack's); WT-17.
-- 2026-10-27: the Winemaker spawner moved from patcherMod into the Vinery port (pack_hygiene.md finding 39). Same
+- 2026-10-27: the Winemaker spawner moved from Creative Common into the Vinery port (pack_hygiene.md finding 39). Same
   rolls, interval, mules and stay; keys now `vinery-common.toml` `[trader] ownSpawner` / `ownSpawnerInterval`; CEConfig
   `winemakerEnabled` / `winemakerIntervalTicks` and the regex check of the Vinery toml removed. New saved-data name.
+- 2026-11-17: `global.trades.villager(e, profession, level, { buy, buy2, sell, uses, xp, priceMultiplier })` added to the same helper for villager trades, with item_dict and `global.profession` keys ([plan_rules_fixes.md](plan_rules_fixes.md) 12c); the raw `e.addTrade` calls convert in P3.
 
 ## Owner ideas (scratchpad 2026-10-26)
 
 - Rare Rustic pepper seed offer: `loot/trader #4`. Built with the Rustic port and live since 1.1.03: Pale or Dark seeds, 5 emeralds, 3 uses ([rustic_delight.md](rustic_delight.md) 5.4).
+- 2026-11-24: wave 2 carve (ruling W2-2, TODO `creative-common-publish #19`): `WanderingTraderTweaks`, both mixins and
+  `[wandering_trader]` moved from Creative Common to Creative Loot (`config/creativeloot-common.toml`, its first config file;
+  values carried over once). Trade Sync and the trade helper stay in Common. WT-18, SQ-WT-03, SQ-WT-04.
+
+Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-WT-02 PASS (pool_1 196 entries, 16 agreements, pool_2 0); SQ-WT-04 FAIL (trader offers 31 with the pack values, row wants 30; 7 with `enabled = false`, row wants 6: one extra offer in both cases, cause not analyzed; logged on TODO `creative-common-publish #19`; the row's whole-log reject also matched a boot-time KubeJS recipe line).

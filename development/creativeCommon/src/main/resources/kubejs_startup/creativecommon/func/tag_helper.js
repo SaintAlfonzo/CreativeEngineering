@@ -1,13 +1,12 @@
 // Tag helper — global.tags. Registry-agnostic: pass the event from
 // ServerEvents.tags('item' | 'block' | 'fluid' | 'entity_type' | ...).
-// patcherMod: src/main/resources/kubejs_startup/creativeengineering/func/tag_helper.js (was
-// kubejs/startup_scripts/func/tag_helper.js; moved 2026-10-25, creative_delight.md 10.5 item 3). Loaded by
-// patcherMod's startup loader before the pack's startup_scripts folder. An edit needs a patcherMod rebuild.
+// Creative Common: src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js. Loaded by
+// Creative Common's startup loader before the pack's startup_scripts folder. An edit needs a Creative Common rebuild.
 console.log('Tag Helper starting')
 
 global.tags = {
 
-    // plain wrapper over event.add — one or more tags × one or more entries, no chain expansion.
+	// plain wrapper over event.add — one or more tags × one or more entries, no chain expansion.
 	// t.add(e, 'forge:wires/all_metal', 'mod:thing')
 	// t.add(e, ['forge:springs', 'forge:springs/iron'], ['a', 'b'])
 	add(event, tags, entries) {
@@ -69,8 +68,12 @@ global.tags = {
 
 	// Entry list with ids of absent mods left out (plan_cb_publish.md M2 rule G5): an id is dropped when its
 	// namespace's mod is not loaded and the event's registry does not hold it (an id another mod registers under
-	// that namespace stays). Counted per mod in _absentCounts; Creative Common's server script _lib/absent_mods.js
-	// prints one line per mod. '#tags', '/regex/' and '*' globs pass through unchanged.
+	// that namespace stays). In a worldgen registry's tags an id also stays when a loaded pack ships data under its
+	// namespace (global.has.datapack): the structure datapacks ported into kubejs/data/<ns> are no mods, and the
+	// event's registry ids do not list their entries (plan_bugfix_r1118.md B2). Item, block and other tags keep the
+	// mod rule only: jars ship optional compat data under absent mods' namespaces. Counted per mod in _absentCounts;
+	// Creative Common's server script _lib/absent_mods.js prints one line per mod. '#tags', '/regex/' and '*' globs
+	// pass through unchanged.
 	_absentCounts: {},
 	_ents(event, v) {
 		const arr = this._arr(v)
@@ -83,7 +86,7 @@ global.tags = {
 			let keep = true
 			if (s !== '' && c !== '#' && c !== '/' && s.indexOf('*') < 0) {
 				let ns = global.has.namespace(s)
-				if (ns !== null && !global.has.mod(ns) && !this._inRegistry(event, s)) {
+				if (ns !== null && !global.has.mod(ns) && !this._inRegistry(event, s) && !(this._isWorldgen(event) && global.has.datapack(ns))) {
 					keep = false
 					this._absentCounts[ns] = (this._absentCounts[ns] || 0) + 1
 				}
@@ -92,6 +95,16 @@ global.tags = {
 			else if (keep && out !== null) out.push(arr[k])
 		}
 		return out === null ? arr : out
+	},
+	// whether the event tags a worldgen (datapack) registry, e.g. 'minecraft:worldgen/structure'; cached per event
+	_isWorldgen(event) {
+		if (this._wgEvent !== event) {
+			this._wgEvent = event
+			let t = ''
+			try { t = String(event.getType()) } catch (err) { /* a headless test stub without getType */ }
+			this._wgIs = t.indexOf('worldgen/') >= 0
+		}
+		return this._wgIs
 	},
 	_inRegistry(event, id) {
 		if (this._regEvent !== event) {
@@ -183,7 +196,7 @@ global.tags = {
 		})
 	},
 
-    	// Storage block ("Block of X"). Call from BOTH ServerEvents.tags('block', ...)
+		// Storage block ("Block of X"). Call from BOTH ServerEvents.tags('block', ...)
 	// and ServerEvents.tags('item', ...) — it self-detects the registry via event.getType().
 	//
 	//   TAGS.storageBlock(e, 'cobalt', 'mymod:cobalt_block')
@@ -215,7 +228,7 @@ global.tags = {
 		})
 	},
 
-    // forge:<type>, forge:<type>/all_metal, forge:<type>/<metal>   (rods/wires/plates/springs convention)
+	// forge:<type>, forge:<type>/all_metal, forge:<type>/<metal>   (rods/wires/plates/springs convention)
 	// TAGS.metalPart(e, 'wires', 'zinc', 'mod:zinc_wire')            add
 	// TAGS.metalPart(e, 'rods',  'copper', 'mod:copper_rod', 'remove')
 	// metal omitted -> just forge:<type> (+ /all_metal)

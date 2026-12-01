@@ -52,8 +52,8 @@ extensions" below): `L.define` (a new table from pools), `L.addRef` (a `loot_tab
 3. **Content on top:** #11 book tiers (also the durable fix for #10), #5 cans, #6 MCA items, #12 azalea. One
    session; they share the "define a small sub-table, `addRef` it into a table group" pattern.
 4. **#10:** FIXED 2026-11-01 ([archery.md](../archery.md) F9): no table names the three enchantments and the random
-   functions honour the 1.0.9 override; the books came from Dynamic Villager Trades librarians and Lightman's Currency
-   cashiers. The NEA mixins now also make the three enchantments non-tradeable (`isTradeable`, patcherMod built, not
+   functions honor the 1.0.9 override; the books came from Dynamic Villager Trades librarians and Lightman's Currency
+   cashiers. The NEA mixins now also make the three enchantments non-tradeable (`isTradeable`, Creative Common built, not
    installed); other book trades stay. In-game check AR-14 left; #11 stays the durable loot-side guard.
 5. **#1 comprehensive tree + #2 island folding:** last, a project of its own. #2 is a subset of #1 (recommend
    merging the rows). Groups 1 to 3 are written so they survive #1: their sub-tables become tree nodes.
@@ -140,7 +140,7 @@ Status Bug / Work KubeJS / data / `loot/tables #10`
 No Stockpile, Recovery or Cycle book from any container, and know which path still produced them.
 
 ### Now
-- patcherMod 1.0.9 (DEPLOYED 2026-10-19) overrides three methods on each NEA enchantment class
+- Creative Common 1.0.9 (DEPLOYED 2026-10-19) overrides three methods on each NEA enchantment class
   ([StockpileEnchantmentMixin.java](../../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/StockpileEnchantmentMixin.java),
   same for Cycle / Recovery): `m_6592_` (vanilla `isDiscoverable`, SRG name since 1.0.9), `canApplyAtEnchantingTable`
   and `isAllowedOnBooks` (Forge), all `false`. MoreJS removes them from librarian trades and the enchanting table
@@ -208,7 +208,7 @@ No Stockpile, Recovery or Cycle book from any container, and know which path sti
   `/give` book first.
 
 ### Tests
-- **LT-28 NEA books never roll:** step 1's probe prints `discoverable=false books=false` for all three; 200 rolls of
+- [ ] **LT-28 NEA books never roll:** step 1's probe prints `discoverable=false books=false` for all three; 200 rolls of
   `minecraft:chests/stronghold_library` and `minecraft:chests/simple_dungeon` give no Stockpile / Recovery / Cycle
   book. (Same check as `pack/release #4`.)
 
@@ -268,8 +268,8 @@ Chalk rarer overall, and where it does show up, mostly in libraries and undergro
    JSON in 07_rules.js lines 92-95. The pool is the pack's own (only where goldenfood overrides), so this is exact and
    village-only. Village chalk per chest: ~17% -> ~8%.
 2. Libraries up: `L.addPool(LIBRARIES, { rolls: 1, entries: [{ type: 'minecraft:loot_table', name: 'chalk:chests/dungeon_chalk_loot' }] })`
-   (one extra roll each; ~17% per chest at x0.5). Use `village_chalk_loot` instead if the coloured chalks fit libraries
-   better (it has 7 colours; dungeon has 3 + boxes).
+   (one extra roll each; ~17% per chest at x0.5). Use `village_chalk_loot` instead if the colored chalks fit libraries
+   better (it has 7 colors; dungeon has 3 + boxes).
 3. Underground up: the same `addPool` into the Underground group except the two that already roll it
    (`simple_dungeon`, `abandoned_mineshaft`). Optionally a second `dungeon_chalk_loot` pool in those two.
 4. Keep the global `L.frequency(i.t_loot_chalk, 0.5)` (lowers everything, including the new pools) or drop it to 0.35
@@ -291,7 +291,7 @@ Tables `chalk:chests/{village,dungeon,desert_pyramid}_chalk_loot` (verified, jar
 - Each `addPool` is pre-roll and its tables must exist in the index (regenerate first for Subterrestrial).
 
 ### Tests
-- **LT-29 Chalk skew:** `/dumploot` -> the 4 village tables' Chalk pool has the 0.5 `random_chance`; library and
+- [ ] **LT-29 Chalk skew:** `/dumploot` -> the 4 village tables' Chalk pool has the 0.5 `random_chance`; library and
   underground tables have an extra `dungeon_chalk_loot` pool. 50 rolls of `minecraft:chests/village/village_plains_house`
   give about 4 chalk items; 50 of `minecraft:chests/stronghold_library` about 8.
 
@@ -323,7 +323,7 @@ More crates and sacks in villages and in farming / cooking houses, a little more
 - **Multipliers:** recommend farm/cooking x2, underground x1.5, villages stay x3.
 
 ### Tests
-- **LT-30 Crate boosts:** `/dumploot` -> in `terralith:village/fortified/food` the loose potato / carrot entries split
+- [ ] **LT-30 Crate boosts:** `/dumploot` -> in `terralith:village/fortified/food` the loose potato / carrot entries split
   about 60/40 loose/crates; in `minecraft:chests/abandoned_mineshaft` about 85/15. (Update LT-16 / LT-17 numbers.)
 
 ---
@@ -435,7 +435,7 @@ tier, mod oddities) can't appear.
   `Utils.getRegistry`), skipping missing ids with a warning.
 
 ### Tests
-- **LT-32 Book tiers:** `/dumploot` -> no `enchant_randomly` without a list on a `minecraft:book` anywhere; 30 rolls of
+- [ ] **LT-32 Book tiers:** `/dumploot` -> no `enchant_randomly` without a list on a `minecraft:book` anywhere; 30 rolls of
   `minecraft:chests/simple_dungeon` give only level-1 basic-tier books; `/loot give @s loot creativeengineering:loot/books/basic`
   50x never gives a treasure enchantment or a curse.
 
@@ -476,7 +476,7 @@ named cans.
 - Generated cans exist only after a startup with `can_types.json`; `define` must skip ids `Item.exists` doesn't know.
 
 ### Tests
-- **LT-33 Cans:** 50 rolls of `minecraft:chests/abandoned_mineshaft` give about 4 cans; 50 of
+- [ ] **LT-33 Cans:** 50 rolls of `minecraft:chests/abandoned_mineshaft` give about 4 cans; 50 of
   `minecraft:chests/village/village_plains_house` about 1; a looted can eats as a full can (servings bar starts full).
 
 ---
@@ -505,7 +505,7 @@ No MCA item in loot. Dict keys (item_dict.js lines 1710, 11704-11739): `i.comb` 
   loot gives items that don't do anything yet.
 
 ### Tests
-- **LT-34 MCA loot:** 50 rolls of `minecraft:chests/village/village_plains_house` give about 2 combs / thread; 50 of
+- [ ] **LT-34 MCA loot:** 50 rolls of `minecraft:chests/village/village_plains_house` give about 2 combs / thread; 50 of
   `mes:houses_flower` about 5 bouquets.
 
 ---
@@ -548,7 +548,7 @@ houses.
   [by_structure.md](../loot_catalog/by_structure.md).
 
 ### Tests
-- **LT-35 Azalea:** in a fresh lush cave, a Terralith oak cabin chest has azalea items about half the time; 20 rolls
+- [ ] **LT-35 Azalea:** in a fresh lush cave, a Terralith oak cabin chest has azalea items about half the time; 20 rolls
   of `mes:houses_flower` give about 1.
 
 ---
@@ -591,7 +591,7 @@ minable, emeralds, tools, food, building, rare random; blacksmith / armorer).
 - **Tree layout** (the row's open decision): recommend `creativeengineering:loot/container/<setting>/<role>/<tier>`
   with setting in {village, ocean, underground, nether, end, ruin, camp}, role = profession or room, tier in
   {mediocre, treasure}; categories under `container/basic/*`.
-- **Keep mod-specific loot** (Philip's Ruins relics, YUNG's flavour): recommend a leaf may reference the mod's own
+- **Keep mod-specific loot** (Philip's Ruins relics, YUNG's flavor): recommend a leaf may reference the mod's own
   table as one pool ("reuse existing tables").
 - **JSON vs JS for the tree:** JSON + dict keys (recommend; editable, generator can draft it).
 
@@ -602,7 +602,7 @@ minable, emeralds, tools, food, building, rare random; blacksmith / armorer).
 - Tables a structure container names but nobody ships (aliases, finding 5) can be mapped straight to a node.
 
 ### Tests
-- **LT-36 Tree:** `/loottuning` lists N nodes defined and M tables remapped; `/dumploot` shows a remapped village
+- [ ] **LT-36 Tree:** `/loottuning` lists N nodes defined and M tables remapped; `/dumploot` shows a remapped village
   table as one `loot_table` pool; 30 rolls give items from its node's categories.
 
 ---
@@ -615,7 +615,7 @@ The 172 tables used by one or two structures ([loot_islands.md](../loot_islands.
 shared tables.
 
 ### Now
-Analysis only (2026-10-03, from the 10-02 index: the 21 unindexed tables aren't in it).
+Analysis only (2026-10-03, from the 2026-10-02 index: the 21 unindexed tables aren't in it).
 
 ### Build
 Part of #1: every island is mapped to a tree node (`map` in `loot_tree.json`) instead of being folded into another
@@ -626,7 +626,7 @@ than from the file.
 ### Decisions
 - **Which to fold** (the row's decision): recommend all of A1 / B house-and-room tables (SimplyHouses, Beautify
   botanists, Monobank village vaults, T&T exclusives) map to the matching village nodes; keep YUNG's / Better Desert
-  Temples tomb / pharaoh and MES as their own leaves (flavour). Merge this row into #1.
+  Temples tomb / pharaoh and MES as their own leaves (flavor). Merge this row into #1.
 
 ---
 

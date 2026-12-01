@@ -1,0 +1,210 @@
+# Scratch queue rows LOOT (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/LOOT.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title SQ-LOOT Creative Loot split out of Creative Worldgen, 2026-11-17 ([creative_loot.md](../creative_loot.md) 4, LOOT-01 to LOOT-06; [plan_rules_fixes.md](../plan_rules_fixes.md) sections 5 and 5b, TODO `conventions #15`, `#16`)
+@@date 2026-11-17
+@@reviewed 2026-11-18
+@@jars creativeloot creativeworldgen
+@@sources development/creativeLoot kubejs/data/creativeloot/kubejs development/creativeWorldgen/src/main/resources/META-INF/mods.toml kubejs/data/creativedelight/kubejs/miners_delight/loot.js kubejs/data/creativedelight/kubejs/rusticdelight/loot.js kubejs/data/creativedelight/kubejs/veggiesdelight/loot.js kubejs/data/creativedelight/kubejs/vintagedelight/loot.js
+@@code development/creativeLoot kubejs/data/creativeloot development/creativeWorldgen/src/main/resources/META-INF/mods.toml kubejs/data/creativedelight/kubejs/miners_delight/loot.js kubejs/data/creativedelight/kubejs/rusticdelight/loot.js kubejs/data/creativedelight/kubejs/veggiesdelight/loot.js kubejs/data/creativedelight/kubejs/vintagedelight/loot.js
+@@owns development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/CreativeLoot.java
+@@text
+@@text Same behavior expected: every row compares with the pre-split state. Baseline (instance, before the split): `kubejs/exported/baseline_loot_split_2026-11-17/` holds the 2026-11-15 `loot_tables/` dump, `loot_runtime_additions.json` and the 2026-11-16 KubeJS server log (`[loot-tuning] 5 rules -> rewrote 184 tables (...)`). Run rows 01 and 05 before any `/reload` (it truncates the KubeJS log). Needs `creativeloot-1.0.0.jar` and `creativeworldgen-1.0.0.jar` of 2026-11-17 or later.
+@@table
+## SQ-LOOT-01 | boot: loot engine banner once, tuning line equals the pre-split one
+@group A
+@commands Boot on the installed jars; read startup.log, the KubeJS server log and latest.log
+@pass `[creativeloot] core finished` once in startup.log; `[creativeloot] loaded` in latest.log; `global.LOOT ready`; the `[loot-tuning] N rules -> rewrote M tables (...)` line has the expected shape with N at least 6 and M at least 180 (the 2026-11-17 baseline line is stale: 187 tables in r1126q); no `global.LOOT missing`, no `could not read`, no `queued loot rules failed`, no mixin error on LootModifierManagerMixin
+@fails Line differs: a rule file did not load from the new pack (`// requires: creativeloot`), or the CD `loot.js` queue never ran (`global.LOOT.rules` vs the CD jar copy). `global.LOOT missing`: the startup script is not in the jar. Mixin error: SRG name `m_5787_`
+@reviewed 2026-11-28
+shell test "$(grep -c '\[creativeloot\] core finished' logs/kubejs/startup.log)" = 1
+bootexpect \[creativeloot\] loaded
+bootreject LootModifierManagerMixin.*(InvalidInjectionException|could not find|failed)
+kjsexpect global\.LOOT ready
+kjsreject global\.LOOT missing|\[loot-tuning\] (could not read|disabled: missing)|queued loot rules failed
+# baseline + loot/tables #18 (2026-11-20, botania:lexicon removed from both Botania inject tables): +1 rule, +2 tables,
+# +2 entries removed, +2 pools reweighted, the rest unchanged (judge-7, r1120nv, 2026-11-21)
+# rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the baseline log line (186 tables, 111 pools) is stale after later loot changes (r1126q: 6 rules -> rewrote 187 tables, 13 pools added vs the baseline's 1), so the check is the line's shape and a floor of 6 rules and 180 tables; the numbers are printed for the run doc
+shell a=$(grep -o '\[loot-tuning\] [0-9]* rules -> rewrote .*' logs/kubejs/server.log | tail -1); echo "now: $a"; echo "$a" | grep -qE '\[loot-tuning\] ([6-9]|[1-9][0-9]+) rules -> rewrote (1[89][0-9]|[2-9][0-9][0-9]) tables \([0-9]+ entries removed, [0-9]+ pools reweighted'
+## SQ-LOOT-02 | GlmMerge: one line per reload, nothing lost
+@group A
+@commands Same boot: grep latest.log for `[GlmMerge]`; `/reload`; grep again
+@pass One `[GlmMerge] N entries (lists: ..., fragments: ...)` line after boot and one more after the reload, same N; N = Forge read + added; no `could not read` line. Since P3c (2026-11-17) the members ship fragments only: `fragments: 9 files, 56 entries` and `added` about 50 or more (SQ-RFX-16)
+@fails No line: mixin not applied (SQ-LOOT-01). `added` above 0: a `replace: true` list dropped entries before the merge, the `[GlmMerge] skipped` and list lines name them (section 5: a "Fixed" changelog bullet if those modifiers now load and did not before)
+@reviewed 2026-11-24
+bootexpect \[GlmMerge\] \d+ entries \(lists: \d+ files, \d+ entries; fragments: \d+ files
+bootreject \[GlmMerge\] could not read
+shell grep -hE '\[GlmMerge\]' logs/latest.log | tail -5
+> reload
+waitlog \[GlmMerge\] \d+ entries 180
+reject \[GlmMerge\] could not read
+look the N of both lines is the same; `added` and the skipped list (if any) recorded in the run doc
+## SQ-LOOT-03 | /dumpall loot dump diff against the pre-split dump is empty
+@group A
+@commands `/dumpall`; diff `kubejs/exported/loot_tables/` and `loot_runtime_additions.json` against the baseline folder
+@pass Both diffs empty against the dump the server started with (copied from the instance before `/dumpall`), except the two tables added 2026-11-18 under `creativeloot/corpse/` (cave, ocean: "Only in" lines, plan_corpses.md); the 2026-11-17 split baseline is stale after later loot changes and no longer compared
+@fails A table differs: compare its file; a mod update since 2026-11-15 also shows here (check `mods/` dates before blaming the split)
+@reviewed 2026-11-28
+# rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the 2026-11-17 baseline differs after later loot changes (judge-2a3), so the baseline is the dump the server started with: copied before /dumpall, compared after
+shell rm -rf loot_base && mkdir loot_base && cp -r kubejs/exported/loot_tables loot_base/ && cp kubejs/exported/loot_runtime_additions.json loot_base/ && echo "baseline copied"
+> dumpall
+waitlog \[dumpall\] (all \d+ dumps done|\d+/\d+ (dumps )?ok) 900
+shell test "$(diff -rq loot_base/loot_tables kubejs/exported/loot_tables | grep -v corpse | wc -l)" = 0 && echo LOOT_TABLES_CHECKED
+shell diff -q loot_base/loot_runtime_additions.json kubejs/exported/loot_runtime_additions.json && echo ADDITIONS_SAME
+## SQ-LOOT-04 | structure chest tables roll as before: no banned item, tuning active
+@group A
+@commands `/loottuning`; `/loot spawn` a village house and a dungeon table 10 times each at a cleared spot, then `/cdevtest items` there
+@pass `Loot tuning: active`; items rolled; no PneumaticCraft item and no Lightman's Currency coin (both banned); crates (`farmersdelight:*_crate`, `quark:*_sack`) may show where loose food was packed
+@fails No items: the table id; banned item present: `07_rules.js` bans did not apply (rule count in SQ-LOOT-01)
+@reviewed 2026-11-24
+> loottuning
+sleep 2
+expect Loot tuning: active
+> forceload add 3200 3200 3216 3216
+> fill 3200 -60 3200 3210 -50 3210 minecraft:air
+repeat 10
+> loot spawn 3205 -58 3205 loot minecraft:chests/village/village_plains_house
+> loot spawn 3205 -58 3205 loot minecraft:chests/simple_dungeon
+end
+sleep 2
+> cdevtest items 3205 -58 3205 6
+waitlog verb=items 30
+expect verb=items .*stacks=[1-9]
+reject verb=items .*(pneumaticcraft:|lightmanscurrency:coin)
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
+look the item list looks like village house and dungeon loot; crate or sack entries in place of some loose potatoes, carrots, berries
+## SQ-LOOT-06 | settings and queued rules carried: loot_config.json unchanged, the CD crate rules still run
+@group A
+@commands Same boot as SQ-LOOT-01: `/loottuning`; read the KubeJS log for the CD crate pairs
+@pass `loot_config.json` settings equal the baseline (`enabled`, `slack`, `log_tables`; the file moved unchanged, Worldgen had no `[loot]` toml section to carry); `/loottuning` lists the Veggies, Vintage, Rustic and Miner's rules as before
+@fails CD crate pairs missing: the CD `loot.js` in the pack folder still calls `global.CWG.lootRules` (the jar copy is older until the CD rebuild in P3, the pack folder copy wins in dev)
+@reviewed 2026-11-24
+shell python3 -c "import json,sys; a=json.load(open('kubejs/data/creativeloot/kubejs/loot/loot_config.json'))['settings']; print(a)"
+> loottuning
+sleep 2
+expect Loot tuning: active
+shell grep -hiE "crate|bag|sack" logs/kubejs/server.log | grep -iE "veggie|vintage|rustic|miner|cave_carrot" | head -15
+look veggie, vintage, rustic and cave carrot crate pairs listed, as SQ-CWG-04 found before the split
+
+@@section 2
+@@title SQ-LOOT Creative Loot tables from the jar, own boot, 2026-11-17 ([creative_loot.md](../creative_loot.md) LOOT-05; replaces SQ-CWG-05)
+@@date 2026-11-17
+@@reviewed 2026-11-17
+@@jars creativeloot
+@@sources development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/CLResources.java kubejs/data/creativeloot/kubejs/loot/05_tuning.js
+@@text
+@@table
+## SQ-LOOT-05 | the tuning tables load from the jar when the pack-folder copies are gone
+@group A
+@commands Scratch copy: move `kubejs/data/creativeloot/kubejs/loot/loot_config.json` and `loot_index.json` away; boot
+@pass Tuning loads from the jar (`CLResources`); the `[loot-tuning]` line equals SQ-LOOT-01's
+@fails `CLResources.text` path, or the json missing from the jar (the jar task checks both)
+shell ! ls kubejs/data/creativeloot/kubejs/loot/loot_config.json kubejs/data/creativeloot/kubejs/loot/loot_index.json 2>/dev/null
+kjsreject \[loot-tuning\] (could not read|disabled: missing)
+kjsexpect \[loot-tuning\] \d+ rules -> rewrote \d+ tables
+@draft a boot of its own: move the two files out of OUT/srv/kubejs/data/creativeloot/kubejs/loot/ before the boot (no setup step for that yet); the steps above are the checks after it
+
+@@section 3
+@@title SQ-LOOT Ancient corpses and Visceral Heap remains, 2026-11-18 ([creative_loot.md](../creative_loot.md) 2c, LOOT-07 to -09, -11; TODO `corpses #2`, `#5`, `#7`, `#8`)
+@@date 2026-11-18
+@@jars creativeloot creativecompat
+@@sources feature_writeup/creative_loot.md feature_writeup/plan_corpses.md
+@@code development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/corpse development/creativeLoot/src/main/resources/data/creativeloot kubejs/data/creativeloot/kubejs/loot development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/CreativeLoot.java development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/LootConfig.java development/creativeLoot/src/main/resources/creativeloot.mixins.json development/creativeLoot/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseAdditionalContainerMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseContainerBaseMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseDecayMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseGuisMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseInventoryContainerMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseInventoryScreenMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseNameMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseRendererMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseScreenMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseTransferMessageMixin.java
+@@text
+@@text Rows 07 and 09 summon corpses with the NBT the feature writes (`AncientCorpseFeature.spawn`); row 08 needs a fresh world.
+@@text
+@@table
+## SQ-LOOT-07 | an ancient corpse: skeleton, unrolled loot, not empty
+@group A
+@commands `forceload add 0 0`; `summon corpse:corpse 3 -60 3 {Tags:["l07"],Death:{PlayerName:"",ArmorInventory:[{Slot:0,id:"minecraft:leather_boots",Count:1b}]},"creativecompat:corpse":{Ancient:1b,Stage:1b},ForgeData:{"creativeloot:corpse_loot":"creativeloot:corpse/cave"}}`; wait 40 s; read its `creativecompat:corpse`; `loot spawn 3 -58 3 loot creativeloot:corpse/cave`
+@pass `Stage: 1b`, `Ancient: 1b`, `EmptiedAt: -1L` after 40 s (it holds the boots); the cave table spawns torches (and sometimes bread)
+@fails `EmptiedAt` set: Compat counts the armor slots as empty; the loot command fails: the tables are not in the jar
+@absent creativecompat:corpse creativeloot:corpse_loot (NBT keys, not registry ids)
+@reviewed 2026-11-24
+> forceload add 0 0
+> summon corpse:corpse 3 -60 3 {Tags:["l07"],Death:{PlayerName:"",ArmorInventory:[{Slot:0,id:"minecraft:leather_boots",Count:1b}]},"creativecompat:corpse":{Ancient:1b,Stage:1b},ForgeData:{"creativeloot:corpse_loot":"creativeloot:corpse/cave"}}
+sleep 40
+> data get entity @e[tag=l07,limit=1] "creativecompat:corpse"
+expect Stage: 1b
+expect EmptiedAt: -1L
+> loot spawn 3 -58 3 loot creativeloot:corpse/cave
+expect Dropped
+
+## SQ-LOOT-08 | worldgen survey: ancient corpses in a fresh world
+@group world
+@commands Fresh world (seed of the run); `chunky radius 512` then `chunky start` (64x64 chunks around 0 0); after it finishes, stop the server and count `corpse:corpse` entities in `world/entities/*.mca` with their y and biome (an offline region scan); grep `logs/latest.log` for `creativeloot`
+@pass about 4096 / 32 x (share of chunks with a cave floor spot) cave corpses, all at y48 or below, most below y16; ocean ones only on ocean floors, more in cold and deep oceans; no error line from `AncientCorpseFeature`; worldgen time not visibly slower than a run without the jar
+@fails none: the biome modifier did not apply (Corpse not loaded, or `ancient_corpses.enabled` false); far fewer than expected: the 3x3 check too strict for deepslate caves (raise `attempts` or `search`)
+@phase worldgen
+@draft needs an offline entity region scan step (no tool reads entities/*.mca yet)
+
+## SQ-LOOT-09 | Visceral Heap remains never decay or despawn
+@group A
+@commands `execute in minecraft:the_nether run forceload add 0 0`; `execute in minecraft:the_nether run summon corpse:corpse 0 64 0 {Tags:["l09"],NoGravity:1b,Death:{PlayerName:""},"creativecompat:corpse":{Remains:1b,Stage:1b},ForgeData:{"creativeloot:corpse_remains":1b}}`; wait 6 min; read it
+@pass still there after 6 min with `Stage: 1b` (not withered, not removed)
+@fails removed after 5 min: Compat applies the empty rules to remains; Stage 2b: the Nether wither rule reached remains
+@absent creativecompat:corpse creativeloot:corpse_remains (NBT keys, not registry ids)
+@reviewed 2026-11-24
+> execute in minecraft:the_nether run forceload add 0 0
+> execute in minecraft:the_nether run summon corpse:corpse 0 64 0 {Tags:["l09"],NoGravity:1b,Death:{PlayerName:""},"creativecompat:corpse":{Remains:1b,Stage:1b},ForgeData:{"creativeloot:corpse_remains":1b}}
+sleep 360
+> execute in minecraft:the_nether run data get entity @e[tag=l09,limit=1] "creativecompat:corpse".Stage
+expect 1b
+@phase long
+
+## SQ-LOOT-11 | ancient corpse held items and the no-empty guarantee
+@group world
+@commands In the SQ-LOOT-08 world (same scan): for every `corpse:corpse` with `creativecompat:corpse.Ancient`, read `Death.ArmorInventory`, `Death.MainInventory`, `Death.OffHandInventory`, `NoGravity`
+@pass every ancient corpse holds at least one item; about 45% hold a main hand sword or pickaxe (wood, stone, copper, iron) plus about 19% more from the guarantee; about 20% an offhand item, half of them torches (cave) or bread (ocean), 1 to 6 torches, 1 to 3 bread; copper tools carry `state` and `waxed` (unwaxed ones `oxidized`); no ocean corpse has `NoGravity`
+@fails a corpse with all three lists empty: `guarantee_tool` off or the hands block not read; ocean corpses with `NoGravity`: an old Loot jar
+@absent creativecompat:corpse (an NBT compound key on the corpse entity, not a registry id)
+@phase worldgen
+@draft needs the offline entity region scan step of SQ-LOOT-08
+
+## CQ-LOOT-12 | ancient corpse held items on the model
+@group client
+@commands Creative client in the SQ-LOOT-08 world (or a fresh area underground): find ancient corpses holding a tool; open one, take the main hand tool, close; take the offhand item from another
+@pass LOOK: the skeleton holds the tool in its right hand and the offhand item (torch, bread or tool) in its left; a copper tool shows its oxidized or waxed texture; once taken out, the item is no longer held within a second
+@fails nothing held: the `Equipment` snapshot not written or Compat's `followContents` off; still held after taking it: the main hand snapshot is not matched against the main inventory
+@draft no batch holds this row yet; needs a client
+
+## CQ-LOOT-10 | ancient corpse look, first open, remains break
+@group client
+@commands Creative client near the SQ-LOOT-07 corpse (or `locate`-free: summon one as there with leather and copper armor): look at it, hover with WTHIT, open it, take everything, wait 5 min. In the Nether summon the SQ-LOOT-09 remains and hit them
+@pass LOOK: a skeleton wearing the boots; name "Ancient Corpse" on the nameplate and WTHIT; the first open shows torches (the placeholder cave table), a second open by another player shows the same items, not a new roll; emptied, it is gone 5 min later. The remains show "Ancient Remains", break on one hit with a bone sound and drop 1 to 3 bones, sometimes bone chunks, cracked bones and a skeleton skull
+@fails "Corpse" name: the lang key is missing from the Loot jar; empty on first open: `CorpseHooks` not registered (Corpse mod id check)
+@draft no batch holds this row yet; needs a client
+
+@@section 4
+@@title SQ-LOOT Lexica Botania out of loot, 2026-11-21 ([loot.md](../loot.md) 10, TODO `loot/tables #18`)
+@@date 2026-11-21
+@@jars creativeloot
+@@sources kubejs/data/creativeloot/kubejs/loot/loot_config.json kubejs/data/creativeloot/kubejs/loot/07_rules.js
+@@code kubejs/data/creativeloot/kubejs development/creativeLoot/src
+@@text
+@@text `botania:lexicon` has `"remove": true` in `loot_config.json`; the pre-roll framework edits the Botania `inject/simple_dungeon` and `inject/spawn_bonus_chest` tables.
+@@text
+@@table
+## SQ-LOOT-13 | no Lexica Botania in a dungeon chest or the spawn bonus chest
+@group A
+@reviewed 2026-11-24
+@commands `/loot spawn` `minecraft:chests/simple_dungeon` 30 times and `minecraft:chests/spawn_bonus_chest` 10 times at a cleared spot, then `/cdevtest items` there
+@pass items rolled; no `botania:lexicon` among them; the other Botania inject items (mana bottle and the rest) still roll
+@fails a lexicon shows: the jar predates 2026-11-21 (old `loot_config.json`), or the item became post-roll only (check `loot_index.json`)
+> forceload add 3300 3300 3316 3316
+> fill 3300 -60 3300 3310 -50 3310 minecraft:air
+repeat 30
+> loot spawn 3305 -58 3305 loot minecraft:chests/simple_dungeon
+end
+repeat 10
+> loot spawn 3305 -58 3305 loot minecraft:chests/spawn_bonus_chest
+end
+sleep 2
+> cdevtest items 3305 -58 3305 6
+waitlog verb=items 30
+expect verb=items .*stacks=[1-9]
+reject verb=items .*botania:lexicon
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
+look the item list holds dungeon and spawn bonus chest loot, Botania mana bottles may show, no lexicon

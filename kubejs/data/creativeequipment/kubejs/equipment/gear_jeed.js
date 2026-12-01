@@ -1,13 +1,12 @@
 // requires: creativeequipment
-// Creative Equipment (plan_cb_polish.md 1, 2026-11-06): JEED effect providers for the gear, moved from Creative
-// Brewing's jeed_providers.js with the gear rows. Reads the frameworks (global.armorEffects / global.toolEffects,
-// Creative Common) after every jar's startup rows are in; recipe ids are creativeequipment:jeed_provider/... One
-// provider recipe per effect from this jar; Creative Brewing writes its own for the other sources, and JEED shows both.
+// Reads the frameworks (global.armorEffects / global.toolEffects, Creative Common) after every jar's startup rows are
+// in; recipe ids are creativeequipment:jeed_provider/... One provider recipe per effect from this jar; Creative Brewing
+// writes its own for the other sources, and JEED shows both.
 
 ServerEvents.recipes(e => {
 global.CEQ.recipes(() => {
 	var i = global.item
-	var R = global.NCH
+	var R = global.NCH.forPack('creativeequipment')
 
 	var providers = {}
 	var add = (effect, items) => {
@@ -33,8 +32,8 @@ global.CEQ.recipes(() => {
 	}
 	// Echo armor: CDD's own set bonus, redirected by Equipment's EchoArmorEffectProcedureMixin (memory echo-tier-gear)
 	var echoArmor = [i.echo_helmet, i.echo_chestplate, i.echo_leggings, i.echo_boots]
-	add('minecraft:night_vision', echoArmor)
-	add('better_beacons:phantom_bane', echoArmor)
+	add(global.effect.night_vision, echoArmor)
+	add(global.effect.phantom_bane, echoArmor)
 
 	// NCH drops a provider or an effect of an absent mod by itself (G5)
 	Object.keys(providers).sort().forEach(effect => R.jeedProvider(effect, providers[effect], e, 'gear_' + String(effect).replace(':', '_')))

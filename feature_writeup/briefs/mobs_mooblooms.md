@@ -2,7 +2,7 @@
 
 Written 2026-10-21 from [TODO](../todo/TODO.md) `# mobs`, Sub `mooblooms`. Feature writeup:
 [mooblooms.md](../mooblooms.md) (test prefix `MB-`, highest id in use MB-98). Mod source:
-`development/moreMooblooms/` (More Mooblooms 1.0.0, `more_mooblooms`, GPLv3, the pack's own mod).
+`development/moreMooblooms/` (More Mooblooms 1.0.0, `moremooblooms`, GPLv3, the pack's own mod).
 
 ## Scope and order
 
@@ -55,7 +55,7 @@ skylands spring, summer and autumn becomes a moobloom, split evenly over the var
   So spring to autumn already have cows; only winter has none. The pack's `chicken_sky` rule
   ([mob_spawns.json](../../kubejs/generation_scripts/worldgen/mob_spawns.json)) adds chickens to all four; nothing
   touches cows there (`cow_plains` scales `plains` biomes only).
-- Moobloom rules in [creativeengineering.json](../../kubejs/data/more_mooblooms/moobloom_spawns/creativeengineering.json):
+- Moobloom rules in [creativeengineering.json](../../kubejs/data/moremooblooms/moobloom_spawns/creativeengineering.json):
   line 5 `terralith:skylands_summer` (50 %: sunbloom 37.5, moobloom 8, oxeyebloom 4.5) and line 27
   `terralith:skylands_spring` (75 %: onionbloom 15.75, rosebloom 12, sunbloom 11.25, bluebloom 10.5, lilybloom 10.5,
   moobloom 9.75, peonybloom 5.25). Both are the user's D49 flower-biome rows (mooblooms.md 4.9). No autumn rule:
@@ -77,16 +77,16 @@ skylands spring, summer and autumn becomes a moobloom, split evenly over the var
    they win over any tag rule, D11):
    ```json
    { "biomes": ["terralith:skylands_spring"],
-     "replace": [ {"variant": "more_mooblooms:moobloom", "percent": 14.28}, {"variant": "more_mooblooms:sunbloom", "percent": 14.28},
-                  {"variant": "more_mooblooms:rosebloom", "percent": 14.28}, {"variant": "more_mooblooms:peonybloom", "percent": 14.29},
-                  {"variant": "more_mooblooms:onionbloom", "percent": 14.29}, {"variant": "more_mooblooms:bluebloom", "percent": 14.29},
-                  {"variant": "more_mooblooms:lilybloom", "percent": 14.29} ] },
+     "replace": [ {"variant": "moremooblooms:moobloom", "percent": 14.28}, {"variant": "moremooblooms:sunbloom", "percent": 14.28},
+                  {"variant": "moremooblooms:rosebloom", "percent": 14.28}, {"variant": "moremooblooms:peonybloom", "percent": 14.29},
+                  {"variant": "moremooblooms:onionbloom", "percent": 14.29}, {"variant": "moremooblooms:bluebloom", "percent": 14.29},
+                  {"variant": "moremooblooms:lilybloom", "percent": 14.29} ] },
    { "biomes": ["terralith:skylands_summer"],
-     "replace": [ {"variant": "more_mooblooms:sunbloom", "percent": 33.34}, {"variant": "more_mooblooms:moobloom", "percent": 33.33},
-                  {"variant": "more_mooblooms:oxeyebloom", "percent": 33.33} ] },
+     "replace": [ {"variant": "moremooblooms:sunbloom", "percent": 33.34}, {"variant": "moremooblooms:moobloom", "percent": 33.33},
+                  {"variant": "moremooblooms:oxeyebloom", "percent": 33.33} ] },
    { "biomes": ["terralith:skylands_autumn"],
-     "replace": [ {"variant": "more_mooblooms:moobloom", "percent": 33.34}, {"variant": "more_mooblooms:sunbloom", "percent": 33.33},
-                  {"variant": "more_mooblooms:rosebloom", "percent": 33.33} ] }
+     "replace": [ {"variant": "moremooblooms:moobloom", "percent": 33.34}, {"variant": "moremooblooms:sunbloom", "percent": 33.33},
+                  {"variant": "moremooblooms:rosebloom", "percent": 33.33} ] }
    ```
    Spring and autumn have different mixes, so they stay separate rules; summer and autumn have the same count but
    different variants.
@@ -102,7 +102,7 @@ skylands spring, summer and autumn becomes a moobloom, split evenly over the var
    this biome", not the fixed 9 flower variants of blooming valley / meadow (see Decisions).
 
 ### Ids and data
-Variant ids as above (all in `development/moreMooblooms/src/main/resources/data/more_mooblooms/moobloom_variants/`).
+Variant ids as above (all in `development/moreMooblooms/src/main/resources/data/moremooblooms/moobloom_variants/`).
 Biome ids verified in the Terralith jar; the `#terralith:skylands` tag holds exactly the four seasons (there is a
 fifth biome file `terralith:skylands` that is in no tag and not in `biome_config.json`, so it never generates).
 
@@ -122,8 +122,8 @@ fifth biome file `terralith:skylands` that is in no tag and not in `biome_config
 - `check_moobloom_data.py` can't check biome ids offline here (no `kubejs/exported/biome_data.json` in the repo).
 
 ### Tests
-- **MB-97 (reword):** skylands spring, new chunks -> every cow is a moobloom, the 7 spring variants in roughly equal numbers.
-- **MB-99 Skylands summer and autumn:** `/locate biome terralith:skylands_summer` / `_autumn`, new chunks -> no cows;
+- [ ] **MB-97 (reword):** skylands spring, new chunks -> every cow is a moobloom, the 7 spring variants in roughly equal numbers.
+- [ ] **MB-99 Skylands summer and autumn:** `/locate biome terralith:skylands_summer` / `_autumn`, new chunks -> no cows;
   summer an even mix of sunbloom / moobloom / oxeyebloom, autumn of moobloom / sunbloom / rosebloom.
 - Offline: `check_moobloom_data.py` OK with 38 rules.
 
@@ -137,7 +137,7 @@ Settle how many cows become mooblooms in each biome, and which variants. First p
 playing.
 
 ### Now
-- One rule file, [creativeengineering.json](../../kubejs/data/more_mooblooms/moobloom_spawns/creativeengineering.json):
+- One rule file, [creativeengineering.json](../../kubejs/data/moremooblooms/moobloom_spawns/creativeengineering.json):
   35 per-biome rules plus lush caves (100 % azaleabloom); the mod's switch pack adds the witherbloom rule. Offline
   check 2026-10-21: `python3 tools/check_moobloom_data.py` -> `11 variants, 10 breeding rules, 37 spawn rules`, OK.
 - Flower-biome tier (D49): the user's per-biome bloom % and splits (mooblooms.md 4.9, retuned 2026-10-11). The
@@ -171,7 +171,7 @@ Without the generator (fallback): edit the rule file directly and `/reload`; rul
 
 ### Tests
 MB-38, MB-94, MB-95, MB-96 (existing). Counting: stand in the biome after it generates and run
-`/execute if entity @e[type=more_mooblooms:moobloom,distance=..200]` and the same for `minecraft:cow`.
+`/execute if entity @e[type=moremooblooms:moobloom,distance=..200]` and the same for `minecraft:cow`.
 
 ---
 
@@ -179,17 +179,17 @@ MB-38, MB-94, MB-95, MB-96 (existing). Counting: stand in the biome after it gen
 Status Planned / Work new jar / TODO `textures/art #2` (scratchpad 2026-10-19)
 
 ### Goal
-"Grey parts to brown; more azalea rings" on the azaleabloom coat.
+"Gray parts to brown; more azalea rings" on the azaleabloom coat.
 
 ### Now
-- Coat: `development/moreMooblooms/src/main/resources/assets/more_mooblooms/textures/entity/moobloom/azaleabloom.png`,
+- Coat: `development/moreMooblooms/src/main/resources/assets/moremooblooms/textures/entity/moobloom/azaleabloom.png`,
   64x32, cow UV layout, olive base `#6C8031` (853 px) with lighter / darker greens, and about nine 3x3 pink-purple
   "rings" (`#D07BE3`, `#BA62CE`, `#9E5088`: the flowering-azalea blossoms).
-- The grey parts (read from the PNG 2026-10-21) are the pixels every coat shares (the cow template):
+- The gray parts (read from the PNG 2026-10-21) are the pixels every coat shares (the cow template):
   horns (u 22-25, v 0-3), muzzle on the head front (u 7-12, v 11-13), hooves (bottom row v 31 of the leg strip, and
   the leg undersides u 8-11, v 16-19), plus an unused muzzle copy at u 53-58, v 11-13 that the cow model never
   draws. Eyes are black `#000000` / `#13110C`; keep them.
-- Hot-swap path (mooblooms.md 4.4): `kubejs/assets/more_mooblooms/textures/entity/moobloom/azaleabloom.png`, F3+T,
+- Hot-swap path (mooblooms.md 4.4): `kubejs/assets/moremooblooms/textures/entity/moobloom/azaleabloom.png`, F3+T,
   client only, no build. The working copies folder `textureswapper/moobloom/` named in mooblooms.md 6 is not in the
   repo (local to the user's machine).
 
@@ -200,18 +200,18 @@ Status Planned / Work new jar / TODO `textures/art #2` (scratchpad 2026-10-19)
 3. Test through the hot-swap path; when the user likes it, copy it into the mod's assets and delete the
    `kubejs/assets` copy (it would otherwise ship as a dead duplicate, as the 11 loose coats did until 2026-10-14).
 4. `python3 development/moreMooblooms/tools/egg_colors.py` (write), then `--check`; then
-   `python3 tools/gen_moobloom_variants.py --check` (egg colours live in the variant JSON).
+   `python3 tools/gen_moobloom_variants.py --check` (egg colors live in the variant JSON).
 5. Ships with #2 as 1.1.0.
 
 ### Gotchas
 - **`egg_colors.py` masks "pixels identical on every coat"** (`shared_pixels`, egg_colors.py:30). Repainting
-  azaleabloom's horns and hooves takes those pixels out of the mask for **all** coats, so other coats' egg colours
-  can shift (the pink udder once became the spot colour of the white and blue coats). Run `--check` and look at all
+  azaleabloom's horns and hooves takes those pixels out of the mask for **all** coats, so other coats' egg colors
+  can shift (the pink udder once became the spot color of the white and blue coats). Run `--check` and look at all
   11 lines; if others change, make the mask "identical on all coats but one" or a fixed template mask.
 
 ### Tests
-- **MB-104 Azaleabloom coat:** `/summon more_mooblooms:moobloom ~ ~ ~ {Variant:"more_mooblooms:azaleabloom"}` ->
-  brown horns, muzzle and hooves, more pink rings; the egg colours still look right for all 11 eggs in JEI.
+- [ ] **MB-104 Azaleabloom coat:** `/summon moremooblooms:moobloom ~ ~ ~ {Variant:"moremooblooms:azaleabloom"}` ->
+  brown horns, muzzle and hooves, more pink rings; the egg colors still look right for all 11 eggs in JEI.
 
 ---
 
@@ -223,14 +223,14 @@ mooblooms.md 5: show breeding outputs, show shearing outputs with each flower's 
 its flowers, better (short, human) info text.
 
 ### Now
-- [MoreMoobloomsJeiPlugin.java](../../development/moreMooblooms/src/main/java/com/SaintAlfonzo/more_mooblooms/compat/jei/MoreMoobloomsJeiPlugin.java):
+- [MoreMoobloomsJeiPlugin.java](../../development/moreMooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/compat/jei/MoreMoobloomsJeiPlugin.java):
   subtypes per variant egg (line 64), the breeding category (72), catalyst = the plain egg (77), `registerRecipes`
   (82): breeding recipes + one info page per variant egg; `breedingRecipes()` (116) makes one recipe per
   combination result only; `poolOdds` (135); `onRuntimeAvailable` (164) hides the buttercup, BB's egg and Sunny.
-- [MoobloomBreedingCategory.java](../../development/moreMooblooms/src/main/java/com/SaintAlfonzo/more_mooblooms/compat/jei/MoobloomBreedingCategory.java):
+- [MoobloomBreedingCategory.java](../../development/moreMooblooms/src/main/java/com/SaintAlfonzo/moremooblooms/compat/jei/MoobloomBreedingCategory.java):
   132x26, parent egg + parent egg -> calf egg, chance text. No food, no entity render, no "breeds true" or "random"
   pages.
-- Lang: `src/main/resources/assets/more_mooblooms/lang/en_us.json` lines 16-25 (`jei.more_mooblooms.*`).
+- Lang: `src/main/resources/assets/moremooblooms/lang/en_us.json` lines 16-25 (`jei.moremooblooms.*`).
 - Entity API for a render: `Moobloom.setVariant` (public), `getFlowers()` reads the synced `DATA_FLOWERS`; the
   setter `setFlowers` (Moobloom.java:164) is **private** and `refreshFlowers` returns on the client, so a JEI render
   can't set flowers today. The flower layer (`client/MoobloomFlowerLayer.java:46`) draws whatever `getFlowers()`
@@ -308,19 +308,19 @@ its flowers, better (short, human) info text.
   missing, so `v.pool()` is safe to list.
 
 ### Tests
-- **MB-100 JEI shearing:** JEI uses of shears -> "Moobloom Shearing", 11 pages; rosebloom shows rose bush 1.5,
+- [ ] **MB-100 JEI shearing:** JEI uses of shears -> "Moobloom Shearing", 11 pages; rosebloom shows rose bush 1.5,
   poppy 1.2, red tulip 0.3 per shear; witherbloom wither rose 0.3; the rendered moobloom cycles through every pool
   flower; the cow egg slot appears (and is gone with `shearBareToCow = false` after a restart).
-- **MB-101 JEI breeding outputs:** rosebloom egg -> pages for rosebloom + rosebloom -> rosebloom, rosebloom +
+- [ ] **MB-101 JEI breeding outputs:** rosebloom egg -> pages for rosebloom + rosebloom -> rosebloom, rosebloom +
   lilybloom -> peonybloom 35 % / random 65 %, the random-calf page (no witherbloom); each parent shows its food.
-- **MB-102 Info text:** each egg's info page reads in a few short lines, numbers match the config.
-- **MB-103 No BB moobloom in JEI:** JEI search "moobloom" -> no Just Enough Breeding page for Buzzier Bees' moobloom.
+- [ ] **MB-102 Info text:** each egg's info page reads in a few short lines, numbers match the config.
+- [ ] **MB-103 No BB moobloom in JEI:** JEI search "moobloom" -> no Just Enough Breeding page for Buzzier Bees' moobloom.
 - MB-71, MB-81 (existing) still pass.
 
 ---
 
 ## mooblooms #6: Sunflowers face backwards on the Moobloom JEI tab
-Status Testing (built 2026-10-26, deployed to the client with 1.1.04) / Work patcherMod (the More Mooblooms mod) / TODO `mobs/mooblooms #6`
+Status Testing (built 2026-10-26, deployed to the client with 1.1.04) / Work Creative Common (the More Mooblooms mod) / TODO `mobs/mooblooms #6`
 
 ### Goal
 The sunflower on a sunbloom shown in the Moobloom Conversion tab faces the viewer.
@@ -346,7 +346,7 @@ The sunflower on a sunbloom shown in the Moobloom Conversion tab faces the viewe
 None; fix at the layer if the world is wrong too.
 
 ### Tests (MB-)
-- MB-105 (proposed): sunbloom in the world and on all three Moobloom JEI tabs: the sunflower head faces the viewer or
+- [ ] **MB-105:** (proposed) sunbloom in the world and on all three Moobloom JEI tabs: the sunflower head faces the viewer or
   the cow's front, consistently.
 
 ---

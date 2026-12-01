@@ -1,0 +1,65 @@
+Third-party notices for Spice of Life: Raspberry Pie Edition (solraspberrypie). Raspberry Pie's own code is
+GPL-3.0-only (solRaspberryPie-LICENSE.txt); this file covers only the third-party works below.
+
+This jar also contains two third-party mods, nested UNMODIFIED as separate jars under META-INF/jarjar/ (Forge
+Jar-in-Jar). They stay separate works under their own license, the GNU Lesser General Public License version 2.1
+(LGPL-2.1). A user may replace either one by putting another build of it in the mods folder; Forge then loads that
+copy instead of the nested one. Raspberry Pie's own code is not derived from theirs: it mixes into them at runtime
+and copies none of their code.
+
+1. Spice of Life: Apple Pie Edition (mod id solapplepie)
+   Author: tarinoita (forked from Spice of Life: Potato Edition by Kevun1 and the Carrot Edition team)
+   Version: 1.19.2-2.2.0, file META-INF/jarjar/solapplepie-1.19.2-2.2.0.jar
+   (sha1 b0b0e3719adea49a1283bf115dba3037ab1ee465), unmodified
+   License: LGPL-2.1, full text in solRaspberryPie-LGPL-2.1-solapplepie.txt
+   Source: https://github.com/txnimc/Spice-of-Life-Apple-Pie at tag 2.2.0
+   (https://github.com/txnimc/Spice-of-Life-Apple-Pie/tree/2.2.0)
+
+2. Spice of Life: Carrot Edition (mod id solcarrot)
+   Authors: Cazsius, Talonos, juliand665
+   Version: 1.19.2-1.14.0, file META-INF/jarjar/SoL-Carrot-1.19.2-1.14.0.jar
+   (sha1 55625f32bc8e0c5b28a4420fc6bc6211bb771a8a), unmodified
+   License: LGPL-2.1, full text in solRaspberryPie-LGPL-2.1-solcarrot.txt
+   Source: https://github.com/Cazsius/Spice-of-Life-Carrot-Edition, branch 1.19 at commit ddb1729
+   (https://github.com/Cazsius/Spice-of-Life-Carrot-Edition/tree/ddb1729)
+
+Source offer: the complete source of both mods at the tag and commit above is also attached as a zip to every
+Raspberry Pie release on GitHub (https://github.com/SaintAlfonzo/CreativeEngineering/releases), next to the jar.
+
+Art: the Liquid Diet Log texture (assets/solraspberrypie/textures/item/liquid_diet_log.png) is an unmodified copy of
+Apple Pie's Food Book texture (assets/solapplepie/textures/items/food_book.png at tag 2.2.0), LGPL-2.1, from the
+Apple Pie source above.
+
+----
+
+Mod logo (raspberry_pie_logo.png)
+
+This adapted image is not covered by the GPL-3.0-only license of Raspberry Pie's own code.
+
+Graph: adapted from the logo of Spice of Life: Apple Pie Edition 2.2.0 by tarinoita, GNU LGPL v2.1
+(text: solRaspberryPie-LGPL-2.1-solapplepie.txt in this jar). Modified 2026-11-26: pie removed, colors
+changed, redrawn on a 34x34 grid and enlarged.
+
+Pie: Hearth and Harvest 1.4.1 item/raspberry_pie.png by AlabasterLeking, MIT License below, with an edited crust.
+
+MIT License
+
+Copyright (c) AlabasterLeking
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

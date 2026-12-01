@@ -27,7 +27,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * the chunk holding its spot is decorated, through the placed feature's own modifiers (heightmap, block
  * filters) but without a biome filter: the "biome" modifier only works for features a biome lists, so a placed
  * feature used here must not have one. The box (spot +- radius) only decides which chunks call postProcess;
- * the feature may write into the neighbouring chunks like any feature. No beard (Forge's PieceBeardifierModifier).
+ * the feature may write into the neighboring chunks like any feature. No beard (Forge's PieceBeardifierModifier).
  */
 public final class MetaFeaturePiece extends StructurePiece implements PieceBeardifierModifier {
 
@@ -68,7 +68,7 @@ public final class MetaFeaturePiece extends StructurePiece implements PieceBeard
 		if (!chunkBox.isInside(spot)) return;
 		Registry<PlacedFeature> features = level.registryAccess().registryOrThrow(Registry.PLACED_FEATURE_REGISTRY);
 		PlacedFeature placed = features.get(feature);
-		if (placed == null) {   // a piece saved before the 2026-11-10 namespace move (LegacyIds)
+		if (placed == null) {   // a piece saved under an old id (LegacyIds)
 			ResourceLocation moved = LegacyIds.moved(feature.toString(), features);
 			if (moved != null) {
 				feature = moved;

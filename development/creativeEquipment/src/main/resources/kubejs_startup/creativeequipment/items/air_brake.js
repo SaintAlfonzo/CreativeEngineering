@@ -1,7 +1,6 @@
-// Creative Equipment; moved from kubejs/startup_scripts/ on 2026-11-04 (creative_split.md 7.6, wave 7), rows unchanged.
-// Air Brake — a hold-to-use elytra brake. Right-click and hold, like drawing a bow, while
-// gliding to bleed off speed: horizontal and upward motion decelerate at a steady rate,
-// downward motion is only slowed slightly.
+// Creative Equipment. Air Brake — a hold-to-use elytra brake. Right-click and hold, like drawing a bow, while gliding
+// to bleed off speed: horizontal and upward motion decelerate at a steady rate, downward motion is only slowed
+// slightly.
 //
 // The item here is pure data (id, stacking, use-animation/duration). The actual velocity
 // math can't live in KubeJS: elytra flight is client-predicted, and a server-only change
@@ -18,12 +17,8 @@
 
 const $UseAnim = Java.loadClass('net.minecraft.world.item.UseAnim')
 
-let CFG = null
-try {
-	CFG = Java.loadClass('com.SaintAlfonzo.creativeequipment.CEQConfig')
-} catch (err) {
-	console.warn('[air_brake] Creative Equipment CEQConfig not on classpath - falling back to a 72000-tick (bow-length) use duration: ' + err)
-}
+const CFG = global.NCH.cfgClass('creativeequipment', 'CEQConfig')
+if (!CFG) console.warn('[air_brake] Creative Equipment CEQConfig not on classpath - falling back to a 72000-tick (bow-length) use duration')
 function airBrakeUseDurationTicks() {
 	return CFG ? CFG.AIR_BRAKE.useDurationTicks.get() : 72000
 }

@@ -17,7 +17,7 @@ import java.util.function.Supplier;
  * Turns off Bushier Flowers' bone-meal growth; Flower Patch handles bone meal on flowers instead.
  *
  * <p>Both of the mod's growth paths (its {@code BoneMealItem.useOn} HEAD inject and its bone-meal
- * dispenser behaviour) only act when the target block is in {@code validFlowers} (vanilla flower
+ * dispenser behavior) only act when the target block is in {@code validFlowers} (vanilla flower
  * -> grown bush) or {@code grownFlowers} (grown bush -> pops a loose flower). Emptying both lists
  * makes every check miss, so both paths fall through to vanilla bone meal untouched. The grown
  * blocks stay registered (existing bushes, dye recipes, pots); they are crafted from 4 loose
@@ -27,12 +27,12 @@ import java.util.function.Supplier;
 @Mixin(value = ModBlocks.class, remap = false)
 public abstract class BushierFlowersDisableMixin {
 
-    @Shadow @Final @Mutable public static List<Block> validFlowers;
-    @Shadow @Final @Mutable public static Supplier<List<Block>> grownFlowers;
+	@Shadow @Final @Mutable public static List<Block> validFlowers;
+	@Shadow @Final @Mutable public static Supplier<List<Block>> grownFlowers;
 
-    @Inject(method = "<clinit>", at = @At("TAIL"), remap = false)
-    private static void creativeengineering$disableGrowth(CallbackInfo ci) {
-        validFlowers = List.of();
-        grownFlowers = List::of;
-    }
+	@Inject(method = "<clinit>", at = @At("TAIL"), remap = false)
+	private static void creativeengineering$disableGrowth(CallbackInfo ci) {
+		validFlowers = List.of();
+		grownFlowers = List::of;
+	}
 }

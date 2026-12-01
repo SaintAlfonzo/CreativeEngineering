@@ -49,7 +49,7 @@
 	var $ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
 
 	function enabled() {
-		return Java.loadClass('com.SaintAlfonzo.creativeworldgen.worldgen.WorldgenConfig').wildFlowersEnabled() == true
+		return global.NCH.cfgClass('creativeworldgen', 'worldgen.WorldgenConfig').wildFlowersEnabled() == true
 	}
 
 	function readJson(path) {
@@ -405,9 +405,10 @@
 		return c < 0 ? 'minecraft' : s.substring(0, c)
 	}
 
+	// the id's mod is loaded and, for a creativeworldgen id defined only in an optional packs/<modid>/ folder, that
+	// pack is on (global.CWG.idLoaded; a namespace check alone passed those and broke datapack validation)
 	function modLoaded(id) {
-		var ns = namespace(id)
-		return ns === 'minecraft' || ns === 'creativeworldgen' || Platform.isLoaded(ns)
+		return global.CWG.idLoaded(id)
 	}
 
 	function dataPath(id, kind) {

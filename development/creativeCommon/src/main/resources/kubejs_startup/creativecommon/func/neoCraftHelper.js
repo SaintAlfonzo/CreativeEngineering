@@ -1,8 +1,7 @@
-// Creative Common (patcherMod until 2026-11-04): src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
-// (was kubejs/startup_scripts/func/neoCraftHelper.js; moved 2026-10-25, creative_delight.md 10.5 item 3).
-// Shipped in patcherMod's jar and loaded by its startup loader (compat/kubejs/JarStartupScripts) BEFORE the
-// pack's startup_scripts folder, so the dicts (global.item, global.fluid) do not exist yet when this file runs:
-// read them inside functions only (at call time), never at top level. An edit needs a patcherMod rebuild.
+// Creative Common: src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js. Shipped in Creative Common's jar and loaded by its startup loader
+// (compat/kubejs/JarStartupScripts) BEFORE the pack's startup_scripts folder, so the dicts (global.item, global.fluid)
+// do not exist yet when this file runs: read them inside functions only (at call time), never at top level. An edit
+// needs a Creative Common rebuild.
 
 console.log('Neo Craft Helper starting')
 
@@ -15,16 +14,15 @@ var $NCH_configClasses = [{ id: 'creativecommon', name: 'com.SaintAlfonzo.creati
 
 global.NCH = {
 
-  // The pack's own namespace: recipe TYPES the pack registers (seasoning, dragon_breathing, ...) always use it.
-  modId: 'creativeengineering',
-  // Namespace of the recipe IDS the helpers write; withNamespace() changes it for one block of calls.
-  _ns: 'creativeengineering',
-  AXE: '#forge:tools/axes',
-  strict: true, // true = throw on invalid item/fluid ids, false = warn and continue
+	// The pack's own namespace: recipe TYPES the pack registers (seasoning, dragon_breathing, ...) always use it.
+	modId: 'creativeengineering',
+	// Namespace of the recipe IDS the helpers write; withNamespace() changes it for one block of calls.
+	_ns: 'creativeengineering',
+	strict: true, // true = throw on invalid item/fluid ids, false = warn and continue
 
-  // ========================================================================
-  // Recipe id namespace (Q24): scoped, so no helper signature changes
-  // ========================================================================
+	// ========================================================================
+	// Recipe id namespace (Q24): scoped, so no helper signature changes
+	// ========================================================================
 
 	// Namespace of the next recipe id ('creativeengineering' unless inside withNamespace).
 	ns() {
@@ -46,45 +44,104 @@ global.NCH = {
 		}
 	},
 
-  // ========================================================================
-  // Core id resolution & validation
-  // ========================================================================
+	// Short tags for LootJS log names, per namespace (logName). A namespace not listed uses itself.
+	_packTags: {
+		creativeengineering: 'CE', creativedelight: 'CD', creativeworldgen: 'CWG', creativebrewing: 'CB',
+		creativeloot: 'CL', creativecommon: 'CCM', creativecompat: 'CCP', creativeequipment: 'CEQ',
+		creativemagic: 'CMG', creativecalendar: 'CCAL', creativedevtools: 'CDEV', creativelabels: 'CLAB',
+	},
+
+	// The recipe helper bound to one script pack's namespace (plan_rules_fixes.md section 6, D22). Every script binds
+	// it once at the top, with its folder's namespace:
+	//   var R = global.NCH.forPack('creativedelight')
+	//   R.shapeless(...)                      -> creativedelight:shapeless/...
+	//   R.withNamespace('other', () => ...)   -> the recorded override: R calls inside use 'other'
+	//   R.logName('corn_knife_corncob')       -> 'CD/corn_knife_corncob' (LootJS modifier names)
+	// Every helper of NCH that exists when forPack runs is wrapped; constants (AXE, strict, modId) read through.
+	// The pack folder (kubejs/server_scripts/) keeps global.NCH, whose namespace is creativeengineering.
+	forPack(ns) {
+		ns = String(ns)
+		if (!/^[a-z0-9_.-]+$/.test(ns)) throw new Error('forPack: invalid namespace ' + ns)
+		var nch = global.NCH
+		var bound = { _packNs: ns, _override: null }
+		var current = () => bound._override || bound._packNs
+		var own = { ns: true, withNamespace: true, forPack: true, logName: true }
+		Object.keys(nch).forEach(key => {
+			if (own[key] || key === '_ns') return
+			var value = nch[key]
+			if (typeof value === 'function') {
+				bound[key] = function () {
+					var args = arguments
+					return nch.withNamespace(current(), () => value.apply(nch, args))
+				}
+				return
+			}
+			try {
+				Object.defineProperty(bound, key, { get: () => nch[key], enumerable: true })
+			} catch (err) {
+				bound[key] = value
+			}
+		})
+		bound.ns = () => current()
+		bound.withNamespace = (other, fn) => {
+			if (!/^[a-z0-9_.-]+$/.test(String(other))) throw new Error('withNamespace: invalid namespace ' + other)
+			var previous = bound._override
+			bound._override = String(other)
+			try {
+				return nch.withNamespace(bound._override, fn)
+			} finally {
+				bound._override = previous
+			}
+		}
+		bound.logName = (name) => (nch._packTags[bound._packNs] || bound._packNs) + '/' + name
+		bound.forPack = (other) => nch.forPack(other)
+		return bound
+	},
+
+	// LootJS log name in the default namespace (the pack folder): 'CE/<name>'. Script packs use R.logName from forPack.
+	logName(name) {
+		return (global.NCH._packTags[global.NCH._ns] || global.NCH._ns) + '/' + name
+	},
+
+	// ========================================================================
+	// Core id resolution & validation
+	// ========================================================================
 
 	toId(output, input, process) {
 		const resolve = (v) => {
-		  if (!v) return 'unknown'
+			if (!v) return 'unknown'
 
-		  if (Array.isArray(v))
-		    return resolve(v[0])
+			if (Array.isArray(v))
+				return resolve(v[0])
 
-		  if (typeof v === 'string')
-		    return v
+			if (typeof v === 'string')
+				return v
 
-		  var ingId = global.NCH._ingredientId(v)
-      		if (ingId) return ingId
+			var ingId = global.NCH._ingredientId(v)
+					if (ingId) return ingId
 
 
-		  // IMPORTANT: resolve ItemStacks through toJson/_resolveIdCount
-		  // rather than getId(), because getId() may return
-		  // "1 crushed_raw_iron" rather than an actual item ID.
-		  if (typeof v.toJson === 'function') {
-		    try {
-		      var json = v.toJson()
-		      var id = json.item ?? json.id ?? json.tag
-		      if (id) return String(id)
-		    } catch (err) {}
-		  }
+			// IMPORTANT: resolve ItemStacks through toJson/_resolveIdCount
+			// rather than getId(), because getId() may return
+			// "1 crushed_raw_iron" rather than an actual item ID.
+			if (typeof v.toJson === 'function') {
+				try {
+					var json = v.toJson()
+					var id = json.item ?? json.id ?? json.tag
+					if (id) return String(id)
+				} catch (err) {}
+			}
 
-		  if (v.item && typeof v.item === 'string')
-		    return v.item
+			if (v.item && typeof v.item === 'string')
+				return v.item
 
-		  if (v.fluid && typeof v.fluid === 'string')
-		    return v.fluid
+			if (v.fluid && typeof v.fluid === 'string')
+				return v.fluid
 
-		  if (v.id && typeof v.id === 'string')
-		    return v.id
+			if (v.id && typeof v.id === 'string')
+				return v.id
 
-		  return String(v)
+			return String(v)
 		}
 
 		const clean = (v) => {
@@ -116,237 +173,251 @@ global.NCH = {
 		const base = `${clean(input)}_to_${clean(output)}`
 
 		return process
-		  ? `${base}_by_${process.toLowerCase()}`
-		  : base
+			? `${base}_by_${process.toLowerCase()}`
+			: base
 	},
 
-  _isTag(id) {
-    return typeof id === 'string' && id.startsWith('#')
-  },
-  
-  _cleanResolvedId(id) {
-    if (id == null) return undefined
+	_isTag(id) {
+		return typeof id === 'string' && id.startsWith('#')
+	},
 
-    id = String(id).trim()
+	_cleanResolvedId(id) {
+		if (id == null) return undefined
 
-    // Remove accidental wrapping quotes introduced by Rhino/KubeJS
-    if (
-      id.length >= 2 &&
-      (
-        (id.startsWith("'") && id.endsWith("'")) ||
-        (id.startsWith('"') && id.endsWith('"'))
-      )
-    ) {
-      id = id.substring(1, id.length - 1).trim()
-    }
+		id = String(id).trim()
 
-    // KubeJS ItemStack representations can be:
-    //   "minecraft:redstone"
-    //   "2x minecraft:redstone"
-    //
-    // Never allow the stack count to become part of the item ID.
-    var stackMatch = id.match(/^(\d+)x\s+(.+)$/)
+		// Remove accidental wrapping quotes introduced by Rhino/KubeJS
+		if (
+			id.length >= 2 &&
+			(
+				(id.startsWith("'") && id.endsWith("'")) ||
+				(id.startsWith('"') && id.endsWith('"'))
+			)
+		) {
+			id = id.substring(1, id.length - 1).trim()
+		}
 
-    if (stackMatch) {
-      id = stackMatch[2].trim()
-    }
+		// KubeJS ItemStack representations can be:
+		//   "minecraft:redstone"
+		//   "2x minecraft:redstone"
+		//
+		// Never allow the stack count to become part of the item ID.
+		var stackMatch = id.match(/^(\d+)x\s+(.+)$/)
 
-    return id
-  },
+		if (stackMatch) {
+			id = stackMatch[2].trim()
+		}
 
-    // Resolves a Forge/KubeJS Ingredient (Ingredient.of('#tag') / Ingredient.of('item') /
-  // Ingredient.of(stack)) to its canonical id: '#namespace:path' for a tag, 'namespace:path'
-  // for an item. Returns undefined for anything that isn't an Ingredient (incl. ItemStacks,
-  // which also have toJson()) so it's safe to call from any resolver.
-  // NOTE: a multi-entry ingredient (Ingredient.of('a', 'b')) resolves to its FIRST entry only —
-  // fine for validation and id-slug purposes, which is all NCH uses this for.
-  _ingredientId(v) {
-    if (v == null || typeof v !== 'object') return undefined
+		return id
+	},
 
-    // KubeJS Ingredient (compound / tag / .or() chains) or InputItem
-    // (Ingredient.of([...]).withCount(n), Item.of('#tag', n)): resolve to a representative id.
-    var likeId = global.NCH._ingredientLikeId(v)
-    if (likeId) return likeId
+		// Resolves a Forge/KubeJS Ingredient (Ingredient.of('#tag') / Ingredient.of('item') /
+	// Ingredient.of(stack)) to its canonical id: '#namespace:path' for a tag, 'namespace:path'
+	// for an item. Returns undefined for anything that isn't an Ingredient (incl. ItemStacks,
+	// which also have toJson()) so it's safe to call from any resolver.
+	// NOTE: a multi-entry ingredient (Ingredient.of('a', 'b')) resolves to its FIRST entry only —
+	// fine for validation and id-slug purposes, which is all NCH uses this for.
+	_ingredientId(v) {
+		if (v == null || typeof v !== 'object') return undefined
 
-    if (typeof v.toJson !== 'function' || typeof v.getItems !== 'function') return undefined
-    if (typeof v.getCount === 'function') return undefined // ItemStack, not an Ingredient
+		// KubeJS Ingredient (compound / tag / .or() chains) or InputItem
+		// (Ingredient.of([...]).withCount(n), Item.of('#tag', n)): resolve to a representative id.
+		var likeId = global.NCH._ingredientLikeId(v)
+		if (likeId) return likeId
 
-    var parsed
-    try {
-      parsed = JSON.parse(String(v.toJson()))
-    } catch (err) {
-      return undefined
-    }
+		if (typeof v.toJson !== 'function' || typeof v.getItems !== 'function') return undefined
+		if (typeof v.getCount === 'function') return undefined // ItemStack, not an Ingredient
 
-    var first = Array.isArray(parsed) ? parsed[0] : parsed
-    if (!first || typeof first !== 'object') return undefined
+		var parsed
+		try {
+			parsed = JSON.parse(String(v.toJson()))
+		} catch (err) {
+			return undefined
+		}
 
-    if (typeof first.tag === 'string') return '#' + first.tag
-    if (typeof first.item === 'string') return first.item
-    return undefined
-  },
+		var first = Array.isArray(parsed) ? parsed[0] : parsed
+		if (!first || typeof first !== 'object') return undefined
 
-  // Recognises a KubeJS Ingredient (incl. compound "match any" ingredients from
-  // Ingredient.of(['#a','#b']) / .or() chains) or an InputItem (an Ingredient + a count, from
-  // Ingredient.of(...).withCount(n)). Returns the KubeJS Ingredient, or null if v isn't one.
-  _ingredientLike(v) {
-    if (v == null || typeof v !== 'object' || Array.isArray(v)) return null
-    var isIng = false
-    try { isIng = typeof Ingredient.isIngredient === 'function' && Ingredient.isIngredient(v) } catch (err) {}
-    // Already a real Ingredient (incl. custom subtypes like PartialNBTIngredient from
-    // .weakNBT()/.strongNBT()) - return it as-is. Re-wrapping via Ingredient.of(v) below
-    // doesn't pass a PartialNBTIngredient through cleanly: it silently comes back matching
-    // zero items, which made _validateAny falsely flag every NBT-matched syringe ingredient
-    // as "matches no items" and (with global.NCH.strict on) throw, discarding the whole
-    // recipe before it ever reached the real e.shapeless(...)/e.shaped(...) call - see
-    // kubejs/data/creativedelight/kubejs/creativedelight/cultivated_meat.js history.
-    if (isIng) return v
-    // InputItem: public `ingredient` + `count` fields, plus kjs$asIngredient()
-    var isInputItem = (v.ingredient !== undefined && v.count !== undefined)
-      || (typeof v.asIngredient === 'function' && typeof v.getCount !== 'function')
-    if (!isInputItem) return null
-    try {
-      var ing = Ingredient.of(v)
-      return ing || null
-    } catch (err) {
-      return null
-    }
-  },
+		if (typeof first.tag === 'string') return '#' + first.tag
+		if (typeof first.item === 'string') return first.item
+		return undefined
+	},
 
-  // A representative id ('#tag' or 'namespace:path') for an Ingredient / InputItem, or undefined.
-  _ingredientLikeId(v) {
-    var ing = global.NCH._ingredientLike(v)
-    if (!ing) return undefined
-    try {
-      var parsed = JSON.parse(String(ing.toJson()))
-      var first = Array.isArray(parsed) ? parsed[0] : parsed
-      if (first && typeof first === 'object') {
-        if (typeof first.tag === 'string') return '#' + first.tag
-        if (typeof first.item === 'string') return first.item
-      }
-    } catch (err) {}
-    try {
-      var ids = ing.itemIds
-      if (ids && ids.length) return String(ids[0])
-    } catch (err) {}
-    return undefined
-  },
+	// Recognizes a KubeJS Ingredient (incl. compound "match any" ingredients from
+	// Ingredient.of(['#a','#b']) / .or() chains) or an InputItem (an Ingredient + a count, from
+	// Ingredient.of(...).withCount(n)). Returns the KubeJS Ingredient, or null if v isn't one.
+	_ingredientLike(v) {
+		if (v == null || typeof v !== 'object' || Array.isArray(v)) return null
+		var isIng = false
+		try { isIng = typeof Ingredient.isIngredient === 'function' && Ingredient.isIngredient(v) } catch (err) {}
+		// Already a real Ingredient (incl. custom subtypes like PartialNBTIngredient from
+		// .weakNBT()/.strongNBT()) - return it as-is. Re-wrapping via Ingredient.of(v) below
+		// doesn't pass a PartialNBTIngredient through cleanly: it silently comes back matching
+		// zero items, which made _validateAny falsely flag every NBT-matched syringe ingredient
+		// as "matches no items" and (with global.NCH.strict on) throw, discarding the whole
+		// recipe before it ever reached the real e.shapeless(...)/e.shaped(...) call - see
+		// kubejs/data/creativedelight/kubejs/creativedelight/cultivated_meat.js history.
+		if (isIng) return v
+		// InputItem: public `ingredient` + `count` fields, plus kjs$asIngredient()
+		var isInputItem = (v.ingredient !== undefined && v.count !== undefined)
+			|| (typeof v.asIngredient === 'function' && typeof v.getCount !== 'function')
+		if (!isInputItem) return null
+		try {
+			var ing = Ingredient.of(v)
+			return ing || null
+		} catch (err) {
+			return null
+		}
+	},
+
+	// A representative id ('#tag' or 'namespace:path') for an Ingredient / InputItem, or undefined.
+	_ingredientLikeId(v) {
+		var ing = global.NCH._ingredientLike(v)
+		if (!ing) return undefined
+		try {
+			var parsed = JSON.parse(String(ing.toJson()))
+			var first = Array.isArray(parsed) ? parsed[0] : parsed
+			if (first && typeof first === 'object') {
+				if (typeof first.tag === 'string') return '#' + first.tag
+				if (typeof first.item === 'string') return first.item
+			}
+		} catch (err) {}
+		try {
+			var ids = ing.itemIds
+			if (ids && ids.length) return String(ids[0])
+		} catch (err) {}
+		return undefined
+	},
 
 
-  // Resolves any accepted item-like shape (string, Item.of() stack, {item}/{tag}/{id} object) to {id, count}
-  _resolveIdCount(v) {
-    if (typeof v === 'string') return { id: v, count: 1 }
-    if (v == null) return { id: undefined, count: 1 }
+	// Resolves any accepted item-like shape (string, Item.of() stack, {item}/{tag}/{id} object) to {id, count}
+	_resolveIdCount(v) {
+		if (typeof v === 'string') return { id: v, count: 1 }
+		if (v == null) return { id: undefined, count: 1 }
 
 	// Forge/KubeJS Ingredient (tag or item)
-    var ingId = global.NCH._ingredientId(v)
-    if (ingId) return { id: ingId, count: 1 }
+		var ingId = global.NCH._ingredientId(v)
+		if (ingId) return { id: ingId, count: 1 }
 
-    var id
-    var count
+		var id
+		var count
 
-    // Preferred: ask the Forge registry directly for this stack's Item key.
-    // This is the most reliable way to resolve a KubeJS ItemStack.
-    if (typeof v.getItem === 'function') {
-      try {
-        var itemObj = v.getItem()
-        var itemKey = $NCH_ForgeRegistries.ITEMS.getKey(itemObj)
-        if (itemKey) id = String(itemKey)
-      } catch (err) {}
-    }
+		// Preferred: ask the Forge registry directly for this stack's Item key.
+		// This is the most reliable way to resolve a KubeJS ItemStack.
+		if (typeof v.getItem === 'function') {
+			try {
+				var itemObj = v.getItem()
+				var itemKey = $NCH_ForgeRegistries.ITEMS.getKey(itemObj)
+				if (itemKey) id = String(itemKey)
+			} catch (err) {}
+		}
 
-    // Get the stack count as early as possible.
-    if (typeof v.getCount === 'function') {
-      try {
-        count = v.getCount()
-      } catch (err) {}
-    }
+		// Get the stack count as early as possible.
+		if (typeof v.getCount === 'function') {
+			try {
+				count = v.getCount()
+			} catch (err) {}
+		}
 
-    if (count === undefined && typeof v.count === 'number') {
-      count = v.count
-    }
+		if (count === undefined && typeof v.count === 'number') {
+			count = v.count
+		}
 
-    // Fallback: toJson(), where available and successful.
-    if (!id && typeof v.toJson === 'function') {
-      try {
-        var json = v.toJson()
+		// Fallback: toJson(), where available and successful.
+		if (!id && typeof v.toJson === 'function') {
+			try {
+				var json = v.toJson()
 
-        if (json) {
-          var jsonId = json.item ?? json.id ?? json.tag
+				if (json) {
+					var jsonId = json.item ?? json.id ?? json.tag
 
-          if (typeof jsonId === 'string') {
-            id = jsonId
-          }
-        }
-      } catch (err) {}
-    }
+					if (typeof jsonId === 'string') {
+						id = jsonId
+					}
+				}
+			} catch (err) {}
+		}
 
-    // Last-resort explicit properties.
-    if (!id && typeof v.getId === 'function') {
-      try {
-        var rawId = v.getId()
+		// Last-resort explicit properties.
+		if (!id && typeof v.getId === 'function') {
+			try {
+				var rawId = v.getId()
 
-        if (typeof rawId === 'string') {
-          id = rawId
-        }
-      } catch (err) {}
-    }
+				if (typeof rawId === 'string') {
+					id = rawId
+				}
+			} catch (err) {}
+		}
 
-    if (!id && typeof v.id === 'string') {
-      id = v.id
-    }
+		if (!id && typeof v.id === 'string') {
+			id = v.id
+		}
 
-    if (!id && typeof v.item === 'string') {
-      id = v.item
-    }
+		if (!id && typeof v.item === 'string') {
+			id = v.item
+		}
 
-    if (!id && typeof v.tag === 'string') {
-      id = v.tag
-    }
+		if (!id && typeof v.tag === 'string') {
+			id = v.tag
+		}
 
-    // IMPORTANT:
-    // Only now inspect String(v).
-    //
-    // KubeJS ItemStack commonly stringifies as:
-    //   "minecraft:redstone"
-    //   "2x minecraft:redstone"
-    //
-    // Do NOT assign String(v) directly to id before parsing it.
-    if (!id) {
-      var str = String(v).trim()
-      var match = str.match(/^(\d+)x\s+(.+)$/)
+		// IMPORTANT:
+		// Only now inspect String(v).
+		//
+		// KubeJS ItemStack commonly stringifies as:
+		//   "minecraft:redstone"
+		//   "2x minecraft:redstone"
+		//
+		// Do NOT assign String(v) directly to id before parsing it.
+		if (!id) {
+			var str = String(v).trim()
+			var match = str.match(/^(\d+)x\s+(.+)$/)
 
-      if (match) {
-        if (count === undefined) {
-          count = Number(match[1])
-        }
+			if (match) {
+				if (count === undefined) {
+					count = Number(match[1])
+				}
 
-        id = match[2].trim()
-      } else {
-        id = str
-      }
-    }
+				id = match[2].trim()
+			} else {
+				id = str
+			}
+		}
 
-    if (count === undefined) {
-      count = 1
-    }
+		if (count === undefined) {
+			count = 1
+		}
 
-    id = global.NCH._cleanResolvedId(id)
+		id = global.NCH._cleanResolvedId(id)
 
-    return {
-      id: id,
-      count: count
-    }
-  },
+		return {
+			id: id,
+			count: count
+		}
+	},
 
-  // v unless it is null or undefined, else d. Use this, never 'v ?? <number>': this Rhino build (1902.2.3-284,
-  // interpreter) returns 0 for 'nullish ?? <numeric literal>' (undefined ?? 250 -> 0; a variable or string on the
-  // right works). createBottle's 'opts.mb ?? 250' wrote 0 mB, an empty fluid (TODO food/drinks #12).
-  _or(v, d) {
-    return v != null ? v : d
-  },
+	// v unless it is null or undefined, else d. Use this, never 'v ?? <number>': this Rhino build (1902.2.3-284,
+	// interpreter) returns 0 for 'nullish ?? <numeric literal>' (undefined ?? 250 -> 0; a variable or string on the
+	// right works). createBottle's 'opts.mb ?? 250' wrote 0 mB, an empty fluid (TODO food/drinks #12).
+	_or(v, d) {
+		return v != null ? v : d
+	},
 
-  // Resolves any accepted fluid-like shape (string, Fluid.of() stack, {fluid}/{tag} object) to {id, amount}
+	// JSON text of plain JS data for raw datapack files (ServerEvents.highPriorityData). KubeJS's Rhino JSON.stringify
+	// is Gson-backed and writes every number as a double (800 -> 800.0); this keeps integers integral.
+	_jsonText(v) {
+		if (v === null || v === undefined) return 'null'
+		if (Array.isArray(v)) return '[' + v.map(x => global.NCH._jsonText(x)).join(',') + ']'
+		if (typeof v === 'number') {
+			if (!isFinite(v)) throw new Error('_jsonText: non-finite number ' + v)
+			return v === Math.floor(v) && Math.abs(v) < 1e15 ? String(Math.round(v)) : String(v)
+		}
+		if (typeof v === 'boolean') return String(v)
+		if (typeof v === 'object') return '{' + Object.keys(v).map(k => JSON.stringify(String(k)) + ':' + global.NCH._jsonText(v[k])).join(',') + '}'
+		return JSON.stringify(String(v))
+	},
+
+	// Resolves any accepted fluid-like shape (string, Fluid.of() stack, {fluid}/{tag} object) to {id, amount}
 	_resolveFluidAmount(v, defaultAmount) {
 		var amt = global.NCH._or(defaultAmount, 1000)
 
@@ -358,28 +429,28 @@ global.NCH = {
 		// Preferred: direct Forge registry lookup via getFluid(), same reasoning as
 		// _resolveIdCount's getItem() lookup - avoids Rhino bean-mapping garbage.
 		if (typeof v.getFluid === 'function') {
-		  try {
-		    var fluidObj = v.getFluid()
-		    var fluidKey = $NCH_ForgeRegistries.FLUIDS.getKey(fluidObj)
-		    if (fluidKey) id = String(fluidKey)
-		  } catch (err) {}
+			try {
+				var fluidObj = v.getFluid()
+				var fluidKey = $NCH_ForgeRegistries.FLUIDS.getKey(fluidObj)
+				if (fluidKey) id = String(fluidKey)
+			} catch (err) {}
 		}
 
 		if (!id && typeof v.toJson === 'function') {
-		  try {
-		    var json = v.toJson()
-		    if (json) {
-		      var jsonId = json.fluid ?? json.id ?? json.tag
-		      if (typeof jsonId === 'string') id = String(jsonId)
-		    }
-		  } catch (err) {}
+			try {
+				var json = v.toJson()
+				if (json) {
+					var jsonId = json.fluid ?? json.id ?? json.tag
+					if (typeof jsonId === 'string') id = String(jsonId)
+				}
+			} catch (err) {}
 		}
 
 		if (!id && typeof v.getId === 'function') {
-		  try {
-		    var rawId = v.getId()
-		    if (typeof rawId === 'string') id = rawId
-		  } catch (err) {}
+			try {
+				var rawId = v.getId()
+				if (typeof rawId === 'string') id = rawId
+			} catch (err) {}
 		}
 		if (!id && typeof v.fluid === 'string') id = v.fluid
 		if (!id && typeof v.tag === 'string') id = v.tag
@@ -389,93 +460,92 @@ global.NCH = {
 
 		var amount
 		if (typeof v.getAmount === 'function') {
-		  try { amount = v.getAmount() } catch (err) {}
+			try { amount = v.getAmount() } catch (err) {}
 		}
 		if (amount === undefined && typeof v.amount === 'number') amount = v.amount
 
 		return { id: id, amount: Number(amount != null ? amount : amt) }
 	},
 
-  _checkItem(id, context) {
-    if (!id) {
-      global.NCH._warn(context, 'resolved to an undefined/empty item id - check for an unset global.item key')
-      return false
-    }
-    if (id === 'minecraft:air') global.NCH._absent(id, context)
-    var valid = global.NCH._isTag(id)
-      ? (Ingredient.of(id).itemIds.length > 0)
-      : Item.exists(id)
-    if (!valid) global.NCH._absent(id, context)
-    if (!valid) global.NCH._warn(context, 'item/tag "' + id + '" does not exist or is empty')
-    return valid
-  },
+	_checkItem(id, context) {
+		if (!id) {
+			global.NCH._warn(context, 'resolved to an undefined/empty item id - check for an unset global.item key')
+			return false
+		}
+		if (id === global.item.air) global.NCH._absent(id, context)
+		var valid = global.NCH._isTag(id)
+			? (Ingredient.of(id).itemIds.length > 0)
+			: Item.exists(id)
+		if (!valid) global.NCH._absent(id, context)
+		if (!valid) global.NCH._warn(context, 'item/tag "' + id + '" does not exist or is empty')
+		return valid
+	},
 
-  // plan_cb_publish.md M2 rule G5: a missing id whose mod is not loaded skips the whole helper call quietly. The
-  // safety net at the end of this file counts it per mod instead of logging an error; Creative Common's server
-  // script _lib/absent_mods.js prints one line per mod after the recipe event. A missing id of a loaded mod still
-  // warns or throws as before, so pack bugs stay visible.
-  _absentCounts: {},
-  // Item.of / Fluid.of of a missing id give air / the empty fluid before NCH sees the id, so those count as a row for an
-  // absent mod too, under their own label. Nothing in the pack passes air or the empty fluid on purpose (checked
-  // 2026-11-04); in the full pack the label showing up in the [absent mods] summary means a real missing id.
-  _missingStackLabel: 'unknown mod (Item.of or Fluid.of of a missing id gave air or the empty fluid)',
-  _absent(id, context) {
-    if (id === 'minecraft:air' || id === 'minecraft:empty') {
-      var e = new Error('[NCH] ' + context + ': ' + id + ' (Item.of / Fluid.of of a missing id)')
-      e.nchAbsent = global.NCH._missingStackLabel
-      throw e
-    }
-    var ns = global.has.namespace(id)
-    if (ns === null || global.has.mod(ns)) return
-    var err = new Error('[NCH] ' + context + ': ' + id + ' belongs to ' + ns + ', which is not loaded')
-    err.nchAbsent = ns
-    throw err
-  },
+	// plan_cb_publish.md M2 rule G5: a missing id whose mod is not loaded skips the whole helper call quietly. The
+	// safety net at the end of this file counts it per mod instead of logging an error; Creative Common's server
+	// script _lib/absent_mods.js prints one line per mod after the recipe event. A missing id of a loaded mod still
+	// warns or throws as before, so pack bugs stay visible.
+	_absentCounts: {},
+	// Item.of / Fluid.of of a missing id give air / the empty fluid before NCH sees the id, so those count as a row for
+	// an absent mod too, under their own label. Nothing in the pack passes air or the empty fluid on purpose (checked);
+	// in the full pack the label showing up in the [absent mods] summary means a real missing id.
+	_missingStackLabel: 'unknown mod (Item.of or Fluid.of of a missing id gave air or the empty fluid)',
+	_absent(id, context) {
+		if (id === global.item.air || id === global.fluid.empty) {
+			var e = new Error('[NCH] ' + context + ': ' + id + ' (Item.of / Fluid.of of a missing id)')
+			e.nchAbsent = global.NCH._missingStackLabel
+			throw e
+		}
+		var ns = global.has.namespace(id)
+		if (ns === null || global.has.mod(ns)) return
+		var err = new Error('[NCH] ' + context + ': ' + id + ' belongs to ' + ns + ', which is not loaded')
+		err.nchAbsent = ns
+		throw err
+	},
 
-  // G5 for a helper whose recipe type belongs to a mod: the first line of the helper returns this when the mod is
-  // not loaded, so the call is counted for that mod (same summary as _absent) instead of writing an unknown type.
-  _skip() {
-    for (var k = 0; k < arguments.length; k++) {
-      var ns = arguments[k]
-      if (global.has.mod(ns)) continue
-      var counts = global.NCH._absentCounts
-      counts[ns] = (counts[ns] || 0) + 1
-      break
-    }
-    return undefined
-  },
+	// G5 for a helper whose recipe type belongs to a mod: the first line of the helper returns this when the mod is
+	// not loaded, so the call is counted for that mod (same summary as _absent) instead of writing an unknown type.
+	_skip() {
+		for (var k = 0; k < arguments.length; k++) {
+			var ns = arguments[k]
+			if (global.has.mod(ns)) continue
+			var counts = global.NCH._absentCounts
+			counts[ns] = (counts[ns] || 0) + 1
+			break
+		}
+		return undefined
+	},
 
-  _fluidExists(id) {
-    try {
+	_fluidExists(id) {
+		try {
 		return $NCH_ForgeRegistries.FLUIDS.containsKey($NCH_ResourceLocation.of(id, ':'))
 	} catch (err) {
 		return false
-    }
-  },
+		}
+	},
 
-  _warnedFluidTags: {},
+	// tooling/dictionaries #2: fluid tags NCH was given, tag -> first context. Fluid tags are not bound while recipes
+	// load, so Creative Common's server script _lib/dict_tag_check.js checks these once the server has started.
+	_fluidTagsSeen: {},
 
-  _checkFluid(id, context) {
-    if (!id) {
+	_checkFluid(id, context) {
+		if (!id) {
 		global.NCH._warn(context, 'resolved to an undefined/empty fluid id')
 		return false
-    }
-    if (id === 'minecraft:empty') global.NCH._absent(id, context)
-    if (global.NCH._isTag(id)) {
-		// once per tag: the potion bottling loop alone passes #forge:fluid/potion hundreds of times
-		if (!global.NCH._warnedFluidTags[id]) {
-			global.NCH._warnedFluidTags[id] = true
-			console.warn('[NCH] ' + context + ': fluid tag "' + id + '" is not validated (tag support not yet implemented)')
 		}
+		if (id === global.fluid.empty) global.NCH._absent(id, context)
+		if (global.NCH._isTag(id)) {
+		// once per tag: the potion bottling loop alone passes #forge:fluid/potion hundreds of times
+		if (!global.NCH._fluidTagsSeen[id]) global.NCH._fluidTagsSeen[id] = String(context)
 		return true
 	}
-    if (!global.NCH._fluidExists(id)) {
+		if (!global.NCH._fluidExists(id)) {
 		global.NCH._absent(id, context)
 		global.NCH._warn(context, 'fluid "' + id + '" does not exist')
 		return false
-    }
-    return true
-  },
+		}
+		return true
+	},
 
 	_warn(context, message) {
 		var text = '[NCH] ' + context + ': ' + message
@@ -483,543 +553,606 @@ global.NCH = {
 		console.warn(text)
 	},
 
-  // A KubeJS FluidStackJS or a { fluid | amount } object.
-  _isFluidLike(v) {
-    return v != null && typeof v === 'object' &&
-      (v.fluid !== undefined || v.amount !== undefined || typeof v.getAmount === 'function')
-  },
+	// A KubeJS FluidStackJS or a { fluid | amount } object.
+	_isFluidLike(v) {
+		return v != null && typeof v === 'object' &&
+			(v.fluid !== undefined || v.amount !== undefined || typeof v.getAmount === 'function')
+	},
 
-  // Validates a single item-like or fluid-like value, or recurses through arrays of them.
-  _validateAny(v, context) {
-    if (v == null) {
+	// Validates a single item-like or fluid-like value, or recurses through arrays of them.
+	_validateAny(v, context) {
+		if (v == null) {
 		global.NCH._warn(context, 'is undefined/null')
 		return
-    }
-    if (Array.isArray(v)) {
+		}
+		if (Array.isArray(v)) {
 		v.forEach((entry, idx) => {
 			global.NCH._validateAny(entry, context + '[' + idx + ']')
 		})
 		return
-    }
-    // KubeJS Ingredient / InputItem (compound tags, .or() chains, .withCount()): validate against
-    // the ingredient's own match set - it has no single canonical id to resolve.
-    var asIngredient = global.NCH._ingredientLike(v)
-    if (asIngredient) {
-      var matched
-      try { matched = asIngredient.itemIds } catch (err) {}
-      if (!matched || matched.length === 0)
-        global.NCH._warn(context, 'ingredient / InputItem matches no items (empty tag or bad id)')
-      return
-    }
+		}
+		// KubeJS Ingredient / InputItem (compound tags, .or() chains, .withCount()): validate against
+		// the ingredient's own match set - it has no single canonical id to resolve.
+		var asIngredient = global.NCH._ingredientLike(v)
+		if (asIngredient) {
+			var matched
+			try { matched = asIngredient.itemIds } catch (err) {}
+			if (!matched || matched.length === 0)
+				global.NCH._warn(context, 'ingredient / InputItem matches no items (empty tag or bad id)')
+			return
+		}
 
-    if (global.NCH._isFluidLike(v)) {
+		if (global.NCH._isFluidLike(v)) {
 		global.NCH._checkFluid(global.NCH._resolveFluidAmount(v).id, context)
 	} else {
 		global.NCH._checkItem(global.NCH._resolveIdCount(v).id, context)
-    }
-  },
+		}
+	},
 
-  // ========================================================================
-  // Shared JSON shape builders (for e.custom recipes)
-  // ========================================================================
+	// ========================================================================
+	// Shared JSON shape builders (for e.custom recipes)
+	// ========================================================================
 
-  // opts.countMode: 'flat' (default) | 'base_ingredient' | 'stacked_item' | 'none'
-  // opts.allowTag: default true - set false for result slots that must always be a concrete item
-  // opts.includeChance: default false - carries an inline chance field through from a withChance()-style object
-  // opts.context: string used in validation warnings
-  _itemJson(v, opts) {
-    opts = opts || {}
+	// opts.countMode: 'flat' (default) | 'base_ingredient' | 'stacked_item' | 'none'
+	// opts.allowTag: default true - set false for result slots that must always be a concrete item
+	// opts.includeChance: default false - carries an inline chance field through from a withChance()-style object
+	// opts.context: string used in validation warnings
+	_itemJson(v, opts) {
+		opts = opts || {}
 
-    // Array = "match any of these" (mirrors the array-valued shaped()/createX() key
-    // convention). Forge ingredient JSON encodes that as a JSON array of item/tag
-    // objects, so resolve each entry on its own (no per-entry count/chance - an
-    // alternatives list has no single count to attach).
-    if (Array.isArray(v)) {
-      var arrCtx = opts.context || 'unnamed NCH call'
-      return v.map((entry, idx) =>
-        global.NCH._itemJson(entry, { allowTag: opts.allowTag, countMode: 'none', context: arrCtx + '[' + idx + ']' })
-      )
-    }
+		// Array = "match any of these" (mirrors the array-valued shaped()/createX() key
+		// convention). Forge ingredient JSON encodes that as a JSON array of item/tag
+		// objects, so resolve each entry on its own (no per-entry count/chance - an
+		// alternatives list has no single count to attach).
+		if (Array.isArray(v)) {
+			var arrCtx = opts.context || 'unnamed NCH call'
+			return v.map((entry, idx) =>
+				global.NCH._itemJson(entry, { allowTag: opts.allowTag, countMode: 'none', context: arrCtx + '[' + idx + ']' })
+			)
+		}
 
-    var countMode = opts.countMode || 'flat'
-    var allowTag = opts.allowTag !== false
-    var context = opts.context || 'unnamed NCH call'
+		var countMode = opts.countMode || 'flat'
+		var allowTag = opts.allowTag !== false
+		var context = opts.context || 'unnamed NCH call'
 
-    var resolved = global.NCH._resolveIdCount(v)
-    global.NCH._checkItem(resolved.id, context)
+		var resolved = global.NCH._resolveIdCount(v)
+		// creativebrewing/publish #25: a result slot (allowTag false) given a bare tag string used to write
+		// {item:"#tag"}, which the game rejects at parse time. Refuse it here instead: the safety net at the end of
+		// this file skips the whole helper call and logs it. Item.of(tag) is fine (KubeJS resolves it to an item).
+		if (!allowTag && global.NCH._isTag(resolved.id))
+			throw new Error(context + ': tag "' + resolved.id + '" in a result slot; results must be one item (pass the item key, not the tag)')
+		global.NCH._checkItem(resolved.id, context)
 
-    var isTag = allowTag && global.NCH._isTag(resolved.id)
-    var key = isTag ? 'tag' : 'item'
-    var idValue = isTag ? resolved.id.substring(1) : resolved.id
+		var isTag = allowTag && global.NCH._isTag(resolved.id)
+		var key = isTag ? 'tag' : 'item'
+		var idValue = isTag ? resolved.id.substring(1) : resolved.id
 
-    var json
-    if (resolved.count <= 1 || countMode === 'none') {
-      json = {}
-      json[key] = idValue
-    } else if (countMode === 'base_ingredient') {
-      var base = {}
-      base[key] = idValue
-      json = { base_ingredient: base, count: resolved.count }
-    } else if (countMode === 'stacked_item') {
-      json = { type: 'pneumaticcraft:stacked_item' } // G5: only the pc* helpers pass stacked_item, and they skip without PneumaticCraft
-      json[key] = idValue
-      json.count = resolved.count
-    } else { // 'flat'
-      json = {}
-      json[key] = idValue
-      json.count = resolved.count
-    }
+		var json
+		if (resolved.count <= 1 || countMode === 'none') {
+			json = {}
+			json[key] = idValue
+		} else if (countMode === 'base_ingredient') {
+			var base = {}
+			base[key] = idValue
+			json = { base_ingredient: base, count: resolved.count }
+		} else if (countMode === 'stacked_item') {
+			json = { type: 'pneumaticcraft:stacked_item' } // G5: only the pc* helpers pass stacked_item, and they skip without PneumaticCraft
+			json[key] = idValue
+			json.count = resolved.count
+		} else { // 'flat'
+			json = {}
+			json[key] = idValue
+			json.count = resolved.count
+		}
 
-    // Carry an inline output chance through from a KubeJS OutputItem (Item.of(x).withChance(n))
-    // or a hand-written { chance: n } object. Coerce to a primitive JS number - Rhino hands back
-    // OutputItem.chance as a boxed java.lang.Double, which KubeJS's JSON serialiser drops on the
-    // floor, leaving the result at an implicit 100%.
-    if (opts.includeChance && v && typeof v === 'object') {
-      var ch
-      if (typeof v.hasChance === 'function' && typeof v.getChance === 'function') {
-        try { if (v.hasChance()) ch = Number(v.getChance()) } catch (err) {}
-      }
-      if (ch === undefined && v.chance !== undefined) {
-        var parsedChance = Number(v.chance)
-        if (!isNaN(parsedChance)) ch = parsedChance
-      }
-      if (typeof ch === 'number' && ch >= 0 && ch < 1) json.chance = ch
-    }
+		// Carry an inline output chance through from a KubeJS OutputItem (Item.of(x).withChance(n))
+		// or a hand-written { chance: n } object. Coerce to a primitive JS number - Rhino hands back
+		// OutputItem.chance as a boxed java.lang.Double, which KubeJS's JSON serializer drops on the
+		// floor, leaving the result at an implicit 100%.
+		if (opts.includeChance && v && typeof v === 'object') {
+			var ch
+			if (typeof v.hasChance === 'function' && typeof v.getChance === 'function') {
+				try { if (v.hasChance()) ch = Number(v.getChance()) } catch (err) {}
+			}
+			if (ch === undefined && v.chance !== undefined) {
+				var parsedChance = Number(v.chance)
+				if (!isNaN(parsedChance)) ch = parsedChance
+			}
+			if (typeof ch === 'number' && ch >= 0 && ch < 1) json.chance = ch
+		}
 
-    return json
-  },
+		return json
+	},
 
-  // NBT-aware ingredient / result JSON. Used by ieBlueprint (the Engineer's Workbench) and the
-  // vdPickling results — every other ie* / create* helper still goes through plain _itemJson.
-  //
-  // Recognises, in addition to everything _itemJson handles:
-  //   - a hand-written ingredient object: { type: 'forge:partial_nbt'|'forge:nbt', item, nbt }
-  //     (or a full { base_ingredient: {...}, count } ) -> used verbatim
-  //   - the shorthand { item: 'id', nbt: '{...}' [, count] } -> forge:partial_nbt ingredient
-  //   - a KubeJS ItemStack carrying NBT, e.g. Item.of('minecraft:potion', '{Potion:"..."}')
-  // opts.role: 'input' (default) -> an Ingredient / IngredientWithSize ; 'result' -> { item,count,nbt }
-  _nbtItemJson(v, opts) {
-    opts = opts || {}
-    var role = opts.role || 'input'
-    var wrap = opts.countMode === 'base_ingredient'
+	// NBT-aware ingredient / result JSON. Used by ieBlueprint (the Engineer's Workbench) and the
+	// vdPickling results — every other ie* / create* helper still goes through plain _itemJson.
+	//
+	// Recognizes, in addition to everything _itemJson handles:
+	//   - a hand-written ingredient object: { type: 'forge:partial_nbt'|'forge:nbt', item, nbt }
+	//     (or a full { base_ingredient: {...}, count } ) -> used verbatim
+	//   - the shorthand { item: 'id', nbt: '{...}' [, count] } -> forge:partial_nbt ingredient
+	//   - a KubeJS ItemStack carrying NBT, e.g. Item.of('minecraft:potion', '{Potion:"..."}')
+	// opts.role: 'input' (default) -> an Ingredient / IngredientWithSize ; 'result' -> { item,count,nbt }
+	_nbtItemJson(v, opts) {
+		opts = opts || {}
+		var role = opts.role || 'input'
+		var wrap = opts.countMode === 'base_ingredient'
 
-    // STRING type/nbt only — a KubeJS OutputItem bean-maps `.nbt` to a CompoundTag/null.
-    var isRawJson = v != null && typeof v === 'object' && typeof v.getItem !== 'function'
-      && (typeof v.type === 'string' || typeof v.nbt === 'string' || v.base_ingredient !== undefined)
+		// STRING type/nbt only — a KubeJS OutputItem bean-maps `.nbt` to a CompoundTag/null.
+		var isRawJson = v != null && typeof v === 'object' && typeof v.getItem !== 'function'
+			&& (typeof v.type === 'string' || typeof v.nbt === 'string' || v.base_ingredient !== undefined)
 
-    var stackNbt
-    try {
-      // KubeJS hides ItemStack.getTag() from scripts; its `.nbt` bean property is the readable one
-      var t = null
-      if (v && typeof v.getTag === 'function') t = v.getTag()
-      else if (v && typeof v.getItem === 'function' && v.nbt != null && typeof v.nbt === 'object') t = v.nbt
-      if (t) { var s = String(t); if (s && s !== '{}') stackNbt = s }
-    } catch (err) {}
+		var stackNbt
+		try {
+			// KubeJS hides ItemStack.getTag() from scripts; its `.nbt` bean property is the readable one
+			var t = null
+			if (v && typeof v.getTag === 'function') t = v.getTag()
+			else if (v && typeof v.getItem === 'function' && v.nbt != null && typeof v.nbt === 'object') t = v.nbt
+			if (t) { var s = String(t); if (s && s !== '{}') stackNbt = s }
+		} catch (err) {}
 
-    // No NBT anywhere -> behave exactly like _itemJson.
-    if (!isRawJson && stackNbt === undefined) {
-      return global.NCH._itemJson(v, opts)
-    }
+		// No NBT anywhere -> behave exactly like _itemJson.
+		if (!isRawJson && stackNbt === undefined) {
+			return global.NCH._itemJson(v, opts)
+		}
 
-    if (role === 'result') {
-      if (isRawJson) return v
-      var rr = global.NCH._resolveIdCount(v)
-      var res = { item: rr.id, nbt: stackNbt }
-      if (rr.count && rr.count > 1) res.count = rr.count
-      return res
-    }
+		if (role === 'result') {
+			if (isRawJson) return v
+			var rr = global.NCH._resolveIdCount(v)
+			var res = { item: rr.id, nbt: stackNbt }
+			if (rr.count && rr.count > 1) res.count = rr.count
+			return res
+		}
 
-    // role === 'input'
-    var ing, cnt
-    if (isRawJson) {
-      if (v.base_ingredient !== undefined) return v
-      cnt = (typeof v.count === 'number') ? v.count : 1
-      if (v.type !== undefined) {
-        ing = {}
-        for (var k in v) { if (v.hasOwnProperty(k) && k !== 'count') ing[k] = v[k] }
-      } else {
-        ing = { type: 'forge:partial_nbt', item: v.item, nbt: v.nbt }
-      }
-    } else {
-      var ri = global.NCH._resolveIdCount(v)
-      cnt = ri.count || 1
-      ing = { type: 'forge:partial_nbt', item: ri.id, nbt: stackNbt }
-    }
-    return (wrap && cnt > 1) ? { base_ingredient: ing, count: cnt } : ing
-  },
+		// role === 'input'
+		var ing, cnt
+		if (isRawJson) {
+			if (v.base_ingredient !== undefined) return v
+			cnt = (typeof v.count === 'number') ? v.count : 1
+			if (v.type !== undefined) {
+				ing = {}
+				for (var k in v) { if (v.hasOwnProperty(k) && k !== 'count') ing[k] = v[k] }
+			} else {
+				ing = { type: 'forge:partial_nbt', item: v.item, nbt: v.nbt }
+			}
+		} else {
+			var ri = global.NCH._resolveIdCount(v)
+			cnt = ri.count || 1
+			ing = { type: 'forge:partial_nbt', item: ri.id, nbt: stackNbt }
+		}
+		return (wrap && cnt > 1) ? { base_ingredient: ing, count: cnt } : ing
+	},
 
-  // opts.allowTag: default true
-  // opts.defaultAmount: fallback amount when v doesn't carry its own (default 1000)
-  // opts.context: string used in validation warnings
-  // opts.nbtString: write the fluid's NBT as an SNBT string
-  _fluidJson(v, opts) {
-    opts = opts || {}
-    var context = opts.context || 'unnamed NCH call'
-    var allowTag = opts.allowTag !== false
-    var resolved = global.NCH._resolveFluidAmount(v, opts.defaultAmount)
-    global.NCH._checkFluid(resolved.id, context)
+	// opts.allowTag: default true
+	// opts.defaultAmount: fallback amount when v doesn't carry its own (default 1000)
+	// opts.context: string used in validation warnings
+	// opts.nbtString: write the fluid's NBT as an SNBT string
+	_fluidJson(v, opts) {
+		opts = opts || {}
+		var context = opts.context || 'unnamed NCH call'
+		var allowTag = opts.allowTag !== false
+		var resolved = global.NCH._resolveFluidAmount(v, opts.defaultAmount)
+		global.NCH._checkFluid(resolved.id, context)
 
-    var isTag = allowTag && global.NCH._isTag(resolved.id)
-    var json = {}
-    json[isTag ? 'tag' : 'fluid'] = isTag ? resolved.id.substring(1) : resolved.id
-    json.amount = resolved.amount
+		var isTag = allowTag && global.NCH._isTag(resolved.id)
+		var json = {}
+		json[isTag ? 'tag' : 'fluid'] = isTag ? resolved.id.substring(1) : resolved.id
+		json.amount = resolved.amount
 
-    if (v && typeof v === 'object') {
-      try {
-        var nbt = v.getTag ? v.getTag() : v.nbt
-        // opts.nbtString: SNBT string for e.custom JSON (a FluidStackJS hands back a CompoundTag)
-        if (nbt) json.nbt = opts.nbtString ? String(nbt) : nbt
-      } catch (err) {}
-    }
+		if (v && typeof v === 'object') {
+			try {
+				var nbt = v.getTag ? v.getTag() : v.nbt
+				// opts.nbtString: SNBT string for e.custom JSON (a FluidStackJS hands back a CompoundTag)
+				if (nbt) json.nbt = opts.nbtString ? String(nbt) : nbt
+			} catch (err) {}
+		}
 
-    return json
-  },
+		return json
+	},
 
-  // ========================================================================
-  // Recipe removal / replacement
-  // ========================================================================
+	// ========================================================================
+	// Recipe removal / replacement
+	// ========================================================================
 
-  // KubeJS reads a missing filter value as match-all ({output: undefined} removed about 3500 recipes, scratch
-  // r1106cba), so a filter that is, or holds at any depth, undefined or null is refused (logged, nothing removed).
-  remove(id, e) {
-    var path = global.NCH._undefinedIn(id, 'filter')
-    if (path) throw new Error('remove refused: ' + path + ' is undefined or null (a dict key that does not exist?)')
-    global.NCH._absentInFilter(id, 'remove')
-    global.NCH._pruneEmptyIeOutputs(e)
-    e.remove(id)
-  },
+	// KubeJS reads a missing filter value as match-all ({output: undefined} removed about 3500 recipes, scratch
+	// r1106cba), so a filter that is, or holds at any depth, undefined or null is refused (logged, nothing removed).
+	remove(id, e) {
+		var path = global.NCH._undefinedIn(id, 'filter')
+		if (path) throw new Error('remove refused: ' + path + ' is undefined or null (a dict key that does not exist?)')
+		global.NCH._absentInFilter(id, 'remove')
+		global.NCH._pruneEmptyIeOutputs(e)
+		e.remove(id)
+	},
 
-  // "Empty array?" (plan_cb_polish.md 3, scratch r1106cbo: 77 failures on the cooking set). kubejs-immersive-engineering
-  // reads an IE output that has no "item" key through IngredientWithSize + IEApi.getPreferredStackbyMod, which throws on
-  // a tag with no items. Every output-filtered remove / replaceOutput tests every recipe's outputs, so one such recipe
-  // aborts the whole call. IE's own data guards on the input tag, not the output one: metalpress/plate_zinc needs
-  // forge:ingots/zinc (Create fills it) but makes forge:plates/zinc (nothing fills it without the full pack). These
-  // recipes cannot run anyway (IE would throw on use), so they are removed by id once per recipe event, before the first
-  // filter. Only the types kubejs-ie gives a schema are read through IEApi; the rest never throw.
-  _ieSchemaTypes: ['alloy', 'arc_furnace', 'blast_furnace', 'blueprint', 'bottling_machine', 'cloche', 'coke_oven',
-    'crusher', 'fermenter', 'metal_press', 'mixer', 'refinery', 'sawmill', 'squeezer'],
-  _iePrunedFor: null,
-  _pruneEmptyIeOutputs(e) {
-    if (!e || global.NCH._iePrunedFor === e) return
-    global.NCH._iePrunedFor = e
-    if (!global.has('immersiveengineering')) return
-    var emptyCache = {}
-    var tagEmpty = function (t) {
-      if (emptyCache[t] === undefined) {
-        try { emptyCache[t] = !(Ingredient.of('#' + t).itemIds.length > 0) } catch (err) { emptyCache[t] = true }
-      }
-      return emptyCache[t]
-    }
-    // the tag an IE output object resolves through IEApi, or null ({item} and {base_ingredient: {item}} never throw)
-    var outTag = function (el) {
-      if (!el || !el.isJsonObject()) return null
-      var o = el.getAsJsonObject()
-      if (o.has('item')) return null
-      if (o.has('base_ingredient') && o.get('base_ingredient').isJsonObject()) o = o.getAsJsonObject('base_ingredient')
-      return (o.has('tag') && o.get('tag').isJsonPrimitive()) ? String(o.get('tag').getAsString()) : null
-    }
-    var hasEmpty = function (json) {
-      var keys = ['result', 'results', 'output', 'secondaries']
-      for (var k = 0; k < keys.length; k++) {
-        if (!json.has(keys[k])) continue
-        var v = json.get(keys[k])
-        var list = v.isJsonArray() ? v.getAsJsonArray() : null
-        var n = list ? list.size() : 1
-        for (var x = 0; x < n; x++) {
-          var el = list ? list.get(x) : v
-          // crusher / arc furnace secondaries: {chance, output: {...}}
-          if (el.isJsonObject() && el.getAsJsonObject().has('output')) el = el.getAsJsonObject().get('output')
-          var t = outTag(el)
-          if (t !== null && tagEmpty(t)) return t
-        }
-      }
-      return null
-    }
-    var filter = global.NCH._ieSchemaTypes.map(function (t) { return { type: 'immersiveengineering:' + t } })
-    var removed = []
-    var found = e.findRecipes(filter)
-    var it = found.iterator()
-    while (it.hasNext()) {
-      var r = it.next()
-      var t = r.json ? hasEmpty(r.json) : null
-      if (t !== null) removed.push(String(r.getId()) + ' (#' + t + ')')
-    }
-    removed.forEach(s => e.remove({ id: s.substring(0, s.indexOf(' ')) }))
-    if (removed.length > 0) console.info('[NCH] removed ' + removed.length + ' Immersive Engineering recipes whose output tag is empty: ' + removed.join(', '))
-  },
+	// "Empty array?" (plan_cb_polish.md 3, scratch r1106cbo: 77 failures on the cooking set). kubejs-immersive-engineering
+	// reads an IE output that has no "item" key through IngredientWithSize + IEApi.getPreferredStackbyMod, which throws on
+	// a tag with no items. Every output-filtered remove / replaceOutput tests every recipe's outputs, so one such recipe
+	// aborts the whole call. IE's own data guards on the input tag, not the output one: metalpress/plate_zinc needs
+	// forge:ingots/zinc (Create fills it) but makes forge:plates/zinc (nothing fills it without the full pack). These
+	// recipes cannot run anyway (IE would throw on use), so they are removed by id once per recipe event, before the first
+	// filter. Only the types kubejs-ie gives a schema are read through IEApi; the rest never throw.
+	_ieSchemaTypes: ['alloy', 'arc_furnace', 'blast_furnace', 'blueprint', 'bottling_machine', 'cloche', 'coke_oven',
+		'crusher', 'fermenter', 'metal_press', 'mixer', 'refinery', 'sawmill', 'squeezer'],
+	_iePrunedFor: null,
+	_pruneEmptyIeOutputs(e) {
+		if (!e || global.NCH._iePrunedFor === e) return
+		global.NCH._iePrunedFor = e
+		if (!global.has('immersiveengineering')) return
+		var emptyCache = {}
+		var tagEmpty = function (t) {
+			if (emptyCache[t] === undefined) {
+				try { emptyCache[t] = !(Ingredient.of('#' + t).itemIds.length > 0) } catch (err) { emptyCache[t] = true }
+			}
+			return emptyCache[t]
+		}
+		// the tag an IE output object resolves through IEApi, or null ({item} and {base_ingredient: {item}} never throw)
+		var outTag = function (el) {
+			if (!el || !el.isJsonObject()) return null
+			var o = el.getAsJsonObject()
+			if (o.has('item')) return null
+			if (o.has('base_ingredient') && o.get('base_ingredient').isJsonObject()) o = o.getAsJsonObject('base_ingredient')
+			return (o.has('tag') && o.get('tag').isJsonPrimitive()) ? String(o.get('tag').getAsString()) : null
+		}
+		var hasEmpty = function (json) {
+			var keys = ['result', 'results', 'output', 'secondaries']
+			for (var k = 0; k < keys.length; k++) {
+				if (!json.has(keys[k])) continue
+				var v = json.get(keys[k])
+				var list = v.isJsonArray() ? v.getAsJsonArray() : null
+				var n = list ? list.size() : 1
+				for (var x = 0; x < n; x++) {
+					var el = list ? list.get(x) : v
+					// crusher / arc furnace secondaries: {chance, output: {...}}
+					if (el.isJsonObject() && el.getAsJsonObject().has('output')) el = el.getAsJsonObject().get('output')
+					var t = outTag(el)
+					if (t !== null && tagEmpty(t)) return t
+				}
+			}
+			return null
+		}
+		var filter = global.NCH._ieSchemaTypes.map(function (t) { return { type: 'immersiveengineering:' + t } })
+		var removed = []
+		var found = e.findRecipes(filter)
+		var it = found.iterator()
+		while (it.hasNext()) {
+			var r = it.next()
+			var t = r.json ? hasEmpty(r.json) : null
+			if (t !== null) removed.push(String(r.getId()) + ' (#' + t + ')')
+		}
+		removed.forEach(s => e.remove({ id: s.substring(0, s.indexOf(' ')) }))
+		if (removed.length > 0) console.info('[NCH] removed ' + removed.length + ' Immersive Engineering recipes whose output tag is empty: ' + removed.join(', '))
+	},
 
-  // G5 for filters: an input/output id (or tag) of a mod that is not loaded matches nothing; count the call for that
-  // mod instead of letting KubeJS parse it. Walks plain objects and arrays (or / not / lists); Java objects pass through
-  // as before. (The "Empty array?" errors this was first written for were IE output tags, _pruneEmptyIeOutputs.)
-  _absentInFilter(v, context, key, nested) {
-    if (v === undefined || v === null) return
-    if (typeof v === 'string' || v instanceof String) {
-      if (key === 'input' || key === 'output') global.NCH._absent(String(v).replace(/^#/, ''), context)
-      return
-    }
-    if (typeof v !== 'object') return
-    if (Array.isArray(v)) {
-      // a list under input/output is a choice of items: left to KubeJS (one absent entry must not drop the call)
-      if (key === 'input' || key === 'output') return
-      for (var n = 0; n < v.length; n++) global.NCH._absentInFilter(v[n], context, key, true)
-      return
-    }
-    if (Object.prototype.toString.call(v) !== '[object Object]') return
-    // a top-level { id: 'mod:recipe' } / { mod: 'mod' } filter of an absent mod matches nothing: count the call for
-    // that mod instead of failing on its (undefined) dict entries. Not inside a list (a list of filters is an OR).
-    if (!nested) {
-      if (typeof v.id === 'string' || v.id instanceof String) global.NCH._absent(String(v.id), context)
-      if ((typeof v.mod === 'string' || v.mod instanceof String) && !global.has.mod(String(v.mod))) {
-        var merr = new Error('[NCH] ' + context + ': mod ' + v.mod + ' is not loaded')
-        merr.nchAbsent = String(v.mod)
-        throw merr
-      }
-    }
-    var keys = Object.keys(v)
-    for (var k = 0; k < keys.length; k++) {
-      var kk = keys[k]
-      global.NCH._absentInFilter(v[kk], context, (kk === 'input' || kk === 'output') ? kk : key, true)
-    }
-  },
+	// G5 for filters: an input/output id (or tag) of a mod that is not loaded matches nothing; count the call for that
+	// mod instead of letting KubeJS parse it. Walks plain objects and arrays (or / not / lists); Java objects pass through
+	// as before. (The "Empty array?" errors this was first written for were IE output tags, _pruneEmptyIeOutputs.)
+	_absentInFilter(v, context, key, nested) {
+		if (v === undefined || v === null) return
+		if (typeof v === 'string' || v instanceof String) {
+			if (key === 'input' || key === 'output') global.NCH._absent(String(v).replace(/^#/, ''), context)
+			return
+		}
+		if (typeof v !== 'object') return
+		if (Array.isArray(v)) {
+			// a list under input/output is a choice of items: left to KubeJS (one absent entry must not drop the call)
+			if (key === 'input' || key === 'output') return
+			for (var n = 0; n < v.length; n++) global.NCH._absentInFilter(v[n], context, key, true)
+			return
+		}
+		if (Object.prototype.toString.call(v) !== '[object Object]') return
+		// a top-level { id: 'mod:recipe' } / { mod: 'mod' } filter of an absent mod matches nothing: count the call for
+		// that mod instead of failing on its (undefined) dict entries. Not inside a list (a list of filters is an OR).
+		if (!nested) {
+			if (typeof v.id === 'string' || v.id instanceof String) global.NCH._absent(String(v.id), context)
+			if ((typeof v.mod === 'string' || v.mod instanceof String) && !global.has.mod(String(v.mod))) {
+				var merr = new Error('[NCH] ' + context + ': mod ' + v.mod + ' is not loaded')
+				merr.nchAbsent = String(v.mod)
+				throw merr
+			}
+		}
+		var keys = Object.keys(v)
+		for (var k = 0; k < keys.length; k++) {
+			var kk = keys[k]
+			global.NCH._absentInFilter(v[kk], context, (kk === 'input' || kk === 'output') ? kk : key, true)
+		}
+	},
 
-  _undefinedIn(v, path) {
-    if (v === undefined || v === null) return path
-    if (typeof v !== 'object') return null
-    if (Array.isArray(v)) {
-      for (var n = 0; n < v.length; n++) {
-        var a = global.NCH._undefinedIn(v[n], path + '[' + n + ']')
-        if (a) return a
-      }
-      return null
-    }
-    // plain JS objects only: Java objects (Ingredient, RegExp wrappers) are values, not filters to walk. Not a
-    // prototype check: each script pack has its own Object.prototype, so a filter from a server script never matched
-    // this file's (scratch r1106cbb; tools/rhino_scope_test)
-    if (Object.prototype.toString.call(v) !== '[object Object]') return null
-    var keys = Object.keys(v)
-    for (var k = 0; k < keys.length; k++) {
-      var b = global.NCH._undefinedIn(v[keys[k]], path + '.' + keys[k])
-      if (b) return b
-    }
-    return null
-  },
+	_undefinedIn(v, path) {
+		if (v === undefined || v === null) return path
+		if (typeof v !== 'object') return null
+		if (Array.isArray(v)) {
+			for (var n = 0; n < v.length; n++) {
+				var a = global.NCH._undefinedIn(v[n], path + '[' + n + ']')
+				if (a) return a
+			}
+			return null
+		}
+		// plain JS objects only: Java objects (Ingredient, RegExp wrappers) are values, not filters to walk. Not a
+		// prototype check: each script pack has its own Object.prototype, so a filter from a server script never matched
+		// this file's (scratch r1106cbb; tools/rhino_scope_test)
+		if (Object.prototype.toString.call(v) !== '[object Object]') return null
+		var keys = Object.keys(v)
+		for (var k = 0; k < keys.length; k++) {
+			var b = global.NCH._undefinedIn(v[keys[k]], path + '.' + keys[k])
+			if (b) return b
+		}
+		return null
+	},
 
-  replaceInput(filter, oldInput, newInput, e, includeAdded) {
-    if (!e) throw new Error('replaceInput called without event object!')
-    global.NCH._absentInFilter(filter, 'replaceInput')
-    global.NCH._pruneEmptyIeOutputs(e)
-    global.NCH._validateAny(oldInput, 'replaceInput old input')
-    global.NCH._validateAny(newInput, 'replaceInput new input')
-    e.replaceInput(filter, oldInput, newInput)
-    return includeAdded ? global.NCH._replaceInAdded(filter, 'input', oldInput, newInput, e) : 0
-  },
+	replaceInput(filter, oldInput, newInput, e, includeAdded) {
+		if (!e) throw new Error('replaceInput called without event object!')
+		global.NCH._absentInFilter(filter, 'replaceInput')
+		global.NCH._pruneEmptyIeOutputs(e)
+		global.NCH._validateAny(oldInput, 'replaceInput old input')
+		global.NCH._validateAny(newInput, 'replaceInput new input')
+		e.replaceInput(filter, oldInput, newInput)
+		return includeAdded ? global.NCH._replaceInAdded(filter, 'input', oldInput, newInput, e) : 0
+	},
 
-  replaceOutput(filter, oldOutput, newOutput, e, includeAdded) {
-    if (!e) throw new Error('replaceOutput called without event object!')
-    global.NCH._absentInFilter(filter, 'replaceOutput')
-    global.NCH._pruneEmptyIeOutputs(e)
-    global.NCH._validateAny(oldOutput, 'replaceOutput old output')
-    global.NCH._validateAny(newOutput, 'replaceOutput new output')
-    e.replaceOutput(filter, oldOutput, newOutput)
-    return includeAdded ? global.NCH._replaceInAdded(filter, 'output', oldOutput, newOutput, e) : 0
-  },
+	replaceOutput(filter, oldOutput, newOutput, e, includeAdded) {
+		if (!e) throw new Error('replaceOutput called without event object!')
+		global.NCH._absentInFilter(filter, 'replaceOutput')
+		global.NCH._pruneEmptyIeOutputs(e)
+		global.NCH._validateAny(oldOutput, 'replaceOutput old output')
+		global.NCH._validateAny(newOutput, 'replaceOutput new output')
+		e.replaceOutput(filter, oldOutput, newOutput)
+		return includeAdded ? global.NCH._replaceInAdded(filter, 'output', oldOutput, newOutput, e) : 0
+	},
 
-  // Sets the cooking time (ticks) of every loaded recipe the filter matches (smelting-style and Farmer's Delight
-  // pot recipes both read `cookingtime`). Returns the number of recipes changed.
-  // The time goes in as a parsed JSON number: a JS number (and even Integer.valueOf) makes Rhino pick
-  // addProperty(String, String) and write "400.0", which Farmer's Delight rejects ("Expected cookingtime to be a Int"),
-  // dropping the recipe (checked on a scratch server 2026-11-07).
-  setCookTime(filter, time, e) {
-    if (!e) throw new Error('setCookTime called without event object!')
-    global.NCH._pruneEmptyIeOutputs(e)
-    var n = 0
-    var ticks = Java.loadClass('com.google.gson.JsonParser').parseString(String(Math.round(time)))
-    e.forEachRecipe(filter, r => { r.json.add('cookingtime', ticks); n++ })
-    return n
-  },
+	// Sets the cooking time (ticks) of every loaded recipe the filter matches (smelting-style and Farmer's Delight pot
+	// recipes both read `cookingtime`). Returns the number of recipes changed. The time goes in as a parsed JSON number:
+	// a JS number (and even Integer.valueOf) makes Rhino pick addProperty(String, String) and write "400.0", which
+	// Farmer's Delight rejects ("Expected cookingtime to be a Int"), dropping the recipe (checked on a scratch server).
+	setCookTime(filter, time, e) {
+		if (!e) throw new Error('setCookTime called without event object!')
+		global.NCH._pruneEmptyIeOutputs(e)
+		var n = 0
+		var ticks = Java.loadClass('com.google.gson.JsonParser').parseString(String(Math.round(time)))
+		e.forEachRecipe(filter, r => { r.json.add('cookingtime', ticks); r.changed = true; n++ })
+		return n
+	},
 
-  // Multiplies an integer field of every loaded recipe the filter matches (Botany Pots `growthTicks`). factor is a
-  // number or a function (recipe json) -> number; 1 (or 0 / null) leaves that recipe alone. The result is rounded,
-  // at least 1, and written as a parsed JSON integer for the same reason as setCookTime. Recipes without the field
-  // are skipped. Returns the number of recipes changed.
-  scaleRecipeInt(filter, key, factor, e) {
-    if (!e) throw new Error('scaleRecipeInt called without event object!')
-    global.NCH._pruneEmptyIeOutputs(e)
-    var parser = Java.loadClass('com.google.gson.JsonParser')
-    var n = 0
-    e.forEachRecipe(filter, r => {
-      var json = r.json
-      if (!json || !json.has(key) || !json.get(key).isJsonPrimitive()) return
-      var f = typeof factor === 'function' ? factor(json) : factor
-      if (!f || f === 1) return
-      var v = json.get(key).getAsDouble()
-      json.add(key, parser.parseString(String(Math.max(1, Math.round(v * f)))))
-      n++
-    })
-    return n
-  },
+	// setCookTime (above), scaleRecipeInt and setRecipeNumber set r.changed after a json edit: KubeJS 1902.6 builds an
+	// unchanged recipe from its original Recipe object once anything parsed it (every { input } / { output } filter
+	// does, e.g. replaceItems), so an edit of r.json alone is dropped (plan_bugfix_r1118.md B3, TODO crops #58).
+	// Multiplies an integer field of every loaded recipe the filter matches (Botany Pots `growthTicks`). factor is a
+	// number or a function (recipe json) -> number; 1 (or 0 / null) leaves that recipe alone. The result is rounded,
+	// at least 1, and written as a parsed JSON integer for the same reason as setCookTime. Recipes without the field
+	// are skipped. Returns the number of recipes changed.
+	scaleRecipeInt(filter, key, factor, e) {
+		if (!e) throw new Error('scaleRecipeInt called without event object!')
+		global.NCH._pruneEmptyIeOutputs(e)
+		var parser = Java.loadClass('com.google.gson.JsonParser')
+		var n = 0
+		e.forEachRecipe(filter, r => {
+			var json = r.json
+			if (!json || !json.has(key) || !json.get(key).isJsonPrimitive()) return
+			var f = typeof factor === 'function' ? factor(json) : factor
+			if (!f || f === 1) return
+			var v = json.get(key).getAsDouble()
+			json.add(key, parser.parseString(String(Math.max(1, Math.round(v * f)))))
+			r.changed = true
+			n++
+		})
+		return n
+	},
 
-  // Sets a number field of every loaded recipe the filter matches (Botany Pots soil `growthModifier`), written as a
-  // parsed JSON number like scaleRecipeInt. Returns the number of recipes changed.
-  setRecipeNumber(filter, key, value, e) {
-    if (!e) throw new Error('setRecipeNumber called without event object!')
-    var num = Java.loadClass('com.google.gson.JsonParser').parseString(String(Number(value)))
-    var n = 0
-    e.forEachRecipe(filter, r => {
-      if (!r.json) return
-      r.json.add(key, num)
-      n++
-    })
-    return n
-  },
+	// Sets a number field of every loaded recipe the filter matches (Botany Pots soil `growthModifier`), written as a
+	// parsed JSON number like scaleRecipeInt. Returns the number of recipes changed.
+	setRecipeNumber(filter, key, value, e) {
+		if (!e) throw new Error('setRecipeNumber called without event object!')
+		var num = Java.loadClass('com.google.gson.JsonParser').parseString(String(Number(value)))
+		var n = 0
+		e.forEachRecipe(filter, r => {
+			if (!r.json) return
+			r.json.add(key, num)
+			r.changed = true
+			n++
+		})
+		return n
+	},
 
-  // KubeJS 1902.6's e.replaceInput / e.replaceOutput / e.remove only walk the recipes loaded from data
-  // (originalRecipes), never the ones scripts added (addedRecipes). With includeAdded, replaceInput /
-  // replaceOutput repeat the swap on the added recipes for a plain { input: X } / { output: X } filter (item
-  // merges: a purged id must go everywhere). Opt-in because a swap replaces the whole matching slot: sugar ->
-  // #forge:sugar would turn a [sugar, honey] slot into the tag alone. Returns the number of added recipes changed.
-  _replaceInAdded(filter, key, oldValue, newValue, e) {
-    if (filter == null || typeof filter !== 'object' || Array.isArray(filter)) return 0
-    var keys = Object.keys(filter)
-    if (keys.length !== 1 || keys[0] !== key) return 0
-    var changed = 0
-    var it = e.addedRecipes.iterator()
-    while (it.hasNext()) {
-      var r = it.next()
-      if (key === 'input') {
-        if (r.hasInput(filter.input) && r.replaceInput(oldValue, newValue)) changed++
-      } else if (r.hasOutput(filter.output) && r.replaceOutput(oldValue, newValue)) changed++
-    }
-    return changed
-  },
+	// KubeJS 1902.6's e.replaceInput / e.replaceOutput / e.remove only walk the recipes loaded from data
+	// (originalRecipes), never the ones scripts added (addedRecipes). With includeAdded, replaceInput /
+	// replaceOutput repeat the swap on the added recipes for a plain { input: X } / { output: X } filter (item
+	// merges: a purged id must go everywhere). Opt-in because a swap replaces the whole matching slot: sugar ->
+	// #forge:sugar would turn a [sugar, honey] slot into the tag alone. Returns the number of added recipes changed.
+	_replaceInAdded(filter, key, oldValue, newValue, e) {
+		if (filter == null || typeof filter !== 'object' || Array.isArray(filter)) return 0
+		var keys = Object.keys(filter)
+		if (keys.length !== 1 || keys[0] !== key) return 0
+		var changed = 0
+		var it = e.addedRecipes.iterator()
+		while (it.hasNext()) {
+			var r = it.next()
+			if (key === 'input') {
+				if (r.hasInput(filter.input) && r.replaceInput(oldValue, newValue)) changed++
+			} else if (r.hasOutput(filter.output) && r.replaceOutput(oldValue, newValue)) changed++
+		}
+		return changed
+	},
 
-  // Item merges (perf.md 11.2 #4): swaps every [old, new] item pair in the inputs and outputs of every recipe, data
-  // and script-added alike, in list order, as replaceInput / replaceOutput with includeAdded would per pair. One
-  // filtered pass over the data recipes and one over the added ones (prefiltered by a single match of every old id)
-  // instead of two data scans and two added walks per pair. Returns the number of recipes changed.
-  replaceItems(pairs, e) {
-    if (!e) throw new Error('replaceItems called without event object!')
-    if (!pairs || pairs.length === 0) return 0
-    pairs.forEach((p, idx) => {
-      global.NCH._validateAny(p[0], 'replaceItems[' + idx + '] old')
-      global.NCH._validateAny(p[1], 'replaceItems[' + idx + '] new')
-    })
-    var anyOld = Ingredient.of(pairs.map(p => p[0]))
-    var changed = 0
-    var swap = r => {
-      var hit = false
-      pairs.forEach(p => {
-        if (r.replaceInput(p[0], p[1])) hit = true
-        if (r.replaceOutput(p[0], p[1])) hit = true
-      })
-      if (hit) changed++
-    }
-    global.NCH._pruneEmptyIeOutputs(e)
-    e.forEachRecipe([{ input: anyOld }, { output: anyOld }], swap)
-    var it = e.addedRecipes.iterator()
-    while (it.hasNext()) {
-      var r = it.next()
-      if (r.hasInput(anyOld) || r.hasOutput(anyOld)) swap(r)
-    }
-    return changed
-  },
+	// Item merges (perf.md 11.2 #4): swaps every [old, new] item pair in the inputs and outputs of every recipe, data
+	// and script-added alike, in list order, as replaceInput / replaceOutput with includeAdded would per pair. One
+	// filtered pass over the data recipes and one over the added ones (prefiltered by a single match of every old id)
+	// instead of two data scans and two added walks per pair. Returns the number of recipes changed.
+	replaceItems(pairs, e) {
+		if (!e) throw new Error('replaceItems called without event object!')
+		if (!pairs || pairs.length === 0) return 0
+		pairs.forEach((p, idx) => {
+			global.NCH._validateAny(p[0], 'replaceItems[' + idx + '] old')
+			global.NCH._validateAny(p[1], 'replaceItems[' + idx + '] new')
+		})
+		var anyOld = Ingredient.of(pairs.map(p => p[0]))
+		var changed = 0
+		var swap = r => {
+			var hit = false
+			pairs.forEach(p => {
+				if (r.replaceInput(p[0], p[1])) hit = true
+				if (r.replaceOutput(p[0], p[1])) hit = true
+			})
+			if (hit) changed++
+		}
+		global.NCH._pruneEmptyIeOutputs(e)
+		e.forEachRecipe([{ input: anyOld }, { output: anyOld }], swap)
+		var it = e.addedRecipes.iterator()
+		while (it.hasNext()) {
+			var r = it.next()
+			if (r.hasInput(anyOld) || r.hasOutput(anyOld)) swap(r)
+		}
+		return changed
+	},
 
-  // ========================================================================
-  // Config-driven recipe values
-  // ========================================================================
+	// ========================================================================
+	// Config-driven recipe values
+	// ========================================================================
 
-  // Takes a whole defaults object for a config-driven craft (keys must match the
-  // CommonConfig section's Java field names exactly, e.g. potion/mb/loops/blows, not the toml
-  // keys potionMb/hammerBlows) and a
-  // dotted path to that section (e.g. 'CRAFTING.FELSIC_SWORD'), and returns a new object
-  // with each field replaced by its CommonConfig value where available. Falls back to the
-  // given default field-by-field if no registered config class (see registerConfig) holds the
-  // section/field. Logs whenever a resolved value differs from its
-  // default, so an override in config/creativecommon-common.toml (or a carved jar's file) shows up in the log
-  // instead of silently changing recipe output. Meant to sit right next to the recipe it
-  // feeds:
-  //
-  //   const felsicSword = R.cfg({
-  //     potion: 'creativecommon:magic_resistance',
-  //     mb: 250,
-  //     loops: 1,
-  //     blows: 3
-  //   }, 'CRAFTING.FELSIC_SWORD')
-  //
-  // Recipes are baked at datapack-reload time (ServerEvents.recipes) - a toml edit needs
-  // /reload to reach an already-generated recipe, same as any other config-driven recipe.
-  // A section is looked up in every registered config class in order, so a section that moves to a carved jar keeps
-  // working without a script change. 'modid:SECTION.FIELD' pins the lookup to one jar's class.
-  registerConfig(modId, className) {
-    if ($NCH_configClasses.some(c => c.id === modId)) {
-      console.warn('[NCH.cfg] ' + modId + ' config already registered; ' + className + ' skipped')
-      return
-    }
-    $NCH_configClasses.push({ id: modId, name: className, cls: undefined })
-  },
+	// Takes a whole defaults object for a config-driven craft (keys must match the
+	// CommonConfig section's Java field names exactly, e.g. potion/mb/loops/blows, not the toml
+	// keys potionMb/hammerBlows) and a
+	// dotted path to that section (e.g. 'CRAFTING.FELSIC_SWORD'), and returns a new object
+	// with each field replaced by its CommonConfig value where available. Falls back to the
+	// given default field-by-field if no registered config class (see registerConfig) holds the
+	// section/field. Logs whenever a resolved value differs from its
+	// default, so an override in config/creativecommon-common.toml (or a carved jar's file) shows up in the log
+	// instead of silently changing recipe output. Meant to sit right next to the recipe it
+	// feeds:
+	//
+	//   const felsicSword = R.cfg({
+	//     potion: 'creativecommon:magic_resistance',
+	//     mb: 250,
+	//     loops: 1,
+	//     blows: 3
+	//   }, 'CRAFTING.FELSIC_SWORD')
+	//
+	// Recipes are baked at datapack-reload time (ServerEvents.recipes) - a toml edit needs
+	// /reload to reach an already-generated recipe, same as any other config-driven recipe.
+	// A section is looked up in every registered config class in order, so a section can live in a carved jar
+	// without a script change. 'modid:SECTION.FIELD' pins the lookup to one jar's class.
+	registerConfig(modId, className) {
+		if ($NCH_configClasses.some(c => c.id === modId)) {
+			console.warn('[NCH.cfg] ' + modId + ' config already registered; ' + className + ' skipped')
+			return
+		}
+		$NCH_configClasses.push({ id: modId, name: className, cls: undefined })
+	},
 
-  cfg(defaults, path) {
-    var only = null
-    if (path.indexOf(':') > 0) {
-      only = path.substring(0, path.indexOf(':'))
-      path = path.substring(path.indexOf(':') + 1)
-    }
-    var section = null
-    var owner = null
-    $NCH_configClasses.forEach(c => {
-      if (section || (only && c.id !== only)) return
-      if (c.cls === undefined) {
-        try {
-          c.cls = Java.loadClass(c.name)
-        } catch (err) {
-          c.cls = false
-          console.warn('[NCH.cfg] ' + c.id + ' config class ' + c.name + ' not on classpath: ' + err)
-        }
-      }
-      if (!c.cls) return
-      // Rhino THROWS on a missing static field of a Java class (InternalError "has no public instance field or method
-      // named X"), it does not return undefined: a section that moved to a carved jar must read as "not here" in
-      // CommonConfig, or the error escapes and cfg() returns undefined (scratch_run_2026-11-01.md 7).
-      var found = path.split('.').reduce((obj, seg) => {
-        if (obj == null) return null
-        try {
-          return obj[seg]
-        } catch (err) {
-          return null
-        }
-      }, c.cls)
-      if (found) {
-        section = found
-        owner = c.id
-      }
-    })
-    if (!section) {
-      console.warn('[NCH.cfg] no ' + (only ? only + ':' : '') + path + ' section in any registered config - using hardcoded defaults')
-      return defaults
-    }
+	cfg(defaults, path) {
+		var only = null
+		if (path.indexOf(':') > 0) {
+			only = path.substring(0, path.indexOf(':'))
+			path = path.substring(path.indexOf(':') + 1)
+		}
+		var section = null
+		var owner = null
+		$NCH_configClasses.forEach(c => {
+			if (section || (only && c.id !== only)) return
+			if (c.cls === undefined) {
+				try {
+					c.cls = Java.loadClass(c.name)
+				} catch (err) {
+					c.cls = false
+					console.warn('[NCH.cfg] ' + c.id + ' config class ' + c.name + ' not on classpath: ' + err)
+				}
+			}
+			if (!c.cls) return
+			// Rhino THROWS on a missing static field of a Java class (InternalError "has no public instance field or method
+			// named X"), it does not return undefined: a section that lives in a carved jar must read as "not here" in
+			// CommonConfig, or the error escapes and cfg() returns undefined (scratch_run_2026-11-01.md 7).
+			var found = path.split('.').reduce((obj, seg) => {
+				if (obj == null) return null
+				try {
+					return obj[seg]
+				} catch (err) {
+					return null
+				}
+			}, c.cls)
+			if (found) {
+				section = found
+				owner = c.id
+			}
+		})
+		if (!section) {
+			console.warn('[NCH.cfg] no ' + (only ? only + ':' : '') + path + ' section in any registered config - using hardcoded defaults')
+			return defaults
+		}
 
-    var values = {}
-    Object.keys(defaults).forEach(field => {
-      var configField
-      try {
-        configField = section[field]
-      } catch (err) {
-        configField = null // missing Java field: Rhino throws (see the section lookup above)
-      }
-      if (!configField || typeof configField.get !== 'function') {
-        console.warn('[NCH.cfg] no ' + owner + ':' + path + '.' + field + ' field - using default ' + defaults[field])
-        values[field] = defaults[field]
-        return
-      }
+		var values = {}
+		Object.keys(defaults).forEach(field => {
+			var configField
+			try {
+				configField = section[field]
+			} catch (err) {
+				configField = null // missing Java field: Rhino throws (see the section lookup above)
+			}
+			if (!configField || typeof configField.get !== 'function') {
+				console.warn('[NCH.cfg] no ' + owner + ':' + path + '.' + field + ' field - using default ' + defaults[field])
+				values[field] = defaults[field]
+				return
+			}
 
-      var value = configField.get()
-      if (value != defaults[field]) {
-        console.log('[NCH.cfg] ' + owner + ':' + path + '.' + field + ' overridden: default ' + defaults[field] + ' -> ' + value)
-      }
-      values[field] = value
-    })
-    return values
-  },
+			var value = configField.get()
+			if (value != defaults[field]) {
+				console.log('[NCH.cfg] ' + owner + ':' + path + '.' + field + ' overridden: default ' + defaults[field] + ' -> ' + value)
+			}
+			values[field] = value
+		})
+		return values
+	},
+
+	// Config reads for scripts (design rule DR-C4, V-37): use these instead of Java.loadClass('...Config') in a script.
+	// cfgClass(modId) returns the config class a jar registered with registerConfig (Common's CommonConfig for
+	// 'creativecommon'), or a named class of that jar: cfgClass('creativeworldgen', 'worldgen.WorldgenConfig') loads
+	// com.SaintAlfonzo.creativeworldgen.worldgen.WorldgenConfig. null when the class is not on the classpath. Cached.
+	//   var wg = global.NCH.cfgClass('creativeworldgen', 'worldgen.WorldgenConfig')
+	//   if (wg && wg.mobSpawnsEnabled() == true) { ... }
+	cfgClass(modId, className) {
+		var key = modId + (className ? '/' + className : '')
+		var cache = global.NCH._cfgClassCache
+		if (key in cache) return cache[key]
+		var name = null
+		if (className) {
+			name = className.indexOf('com.') === 0 ? className : 'com.SaintAlfonzo.' + modId + '.' + className
+		} else {
+			$NCH_configClasses.forEach(c => { if (c.id === modId) name = c.name })
+		}
+		var cls = null
+		if (name) {
+			try {
+				cls = Java.loadClass(name)
+			} catch (err) {
+				console.warn('[NCH.cfgClass] ' + name + ' not on classpath: ' + err)
+			}
+		} else {
+			console.warn('[NCH.cfgClass] no config class registered for ' + modId)
+		}
+		cache[key] = cls
+		return cls
+	},
+	_cfgClassCache: {},
+
+	// One config value: 'modid:SECTION.FIELD' (the Java field names, as cfg takes them), read live. Returns def when
+	// the jar, section or field is missing.
+	//   var interval = global.NCH.cfgValue('creativecommon:PERF.mountEffectIntervalTicks', 100)
+	cfgValue(path, def) {
+		var colon = path.indexOf(':')
+		if (colon <= 0) throw new Error('cfgValue: path must be modid:SECTION.FIELD, got ' + path)
+		var cls = global.NCH.cfgClass(path.substring(0, colon))
+		if (!cls) return def
+		var node = cls
+		var segs = path.substring(colon + 1).split('.')
+		for (var k = 0; k < segs.length; k++) {
+			try {
+				node = node[segs[k]]
+			} catch (err) {
+				node = null // Rhino throws on a missing Java field (see cfg above)
+			}
+			if (node == null) return def
+		}
+		if (typeof node.get !== 'function') return def
+		var value = node.get()
+		return value == null ? def : value
+	},
 
 	bulk(name, paramSets) {
 	if (!name) throw new Error('bulk called without function name!')
@@ -1043,156 +1176,156 @@ global.NCH = {
 	})
 	},
 
-  // ========================================================================
-  // Vanilla-style recipes
-  // ========================================================================
+	// ========================================================================
+	// Vanilla-style recipes
+	// ========================================================================
 
-  // cans: a recipe that uses food cans (feature_writeup/can_parity.md, decision D-C: manual crafts only).
-  //   true / filter / array of filters (item, '#tag', slot index): the cans lose one serving instead of
-  //     being used up (Creative Delight food.CanServings; the last serving rolls empty/crushed/nothing);
-  //     true = every can slot (#creativedelight:cans).
-  //   { whole: id or [ids] }: those cans are used up whole and must be full (an opened can gives no result).
-  //   { servings: <as above>, whole: [...] }: both.
-  //   R.shapeless(Item.of(i.beef_cooked), [i.canned_beef], e, 'uncan_beef', null, null, true)
-  // Every can recipe is manual only: its id ends in _manual_only (Create's mixer, mechanical crafter and
-  // their JEI categories skip it, AllRecipeTypes.shouldIgnoreInAutomation), and it has no result unless a
-  // player's menu holds the grid (IE Assembler, AE2 and other auto-crafters craft on a menu without one).
-  // A slot holding a stack of full cans opens a new can per craft (the opened one goes to the
-  // inventory): vanilla's remainder rule. Put the opened can in the grid on its own to drain it.
-  shaped(output, pattern, keys, e, idOverride, damage, cans) {
-    if (!e) throw new Error('shaped called without event object!')
-    var idSuffix = global.NCH._canId(idOverride ?? global.NCH.toId(output, Object.values(keys)[0], "shaped"), cans)
-    var ctx = 'shaped ' + idSuffix
+	// cans: a recipe that uses food cans (feature_writeup/can_parity.md, decision D-C: manual crafts only).
+	//   true / filter / array of filters (item, '#tag', slot index): the cans lose one serving instead of
+	//     being used up (Creative Delight food.CanServings; the last serving rolls empty/crushed/nothing);
+	//     true = every can slot (#creativedelight:cans).
+	//   { whole: id or [ids] }: those cans are used up whole and must be full (an opened can gives no result).
+	//   { servings: <as above>, whole: [...] }: both.
+	//   R.shapeless(Item.of(i.beef_cooked), [i.canned_beef], e, 'uncan_beef', null, null, true)
+	// Every can recipe is manual only: its id ends in _manual_only (Create's mixer, mechanical crafter and
+	// their JEI categories skip it, AllRecipeTypes.shouldIgnoreInAutomation), and it has no result unless a
+	// player's menu holds the grid (IE Assembler, AE2 and other auto-crafters craft on a menu without one).
+	// A slot holding a stack of full cans opens a new can per craft (the opened one goes to the
+	// inventory): vanilla's remainder rule. Put the opened can in the grid on its own to drain it.
+	shaped(output, pattern, keys, e, idOverride, damage, cans) {
+		if (!e) throw new Error('shaped called without event object!')
+		var idSuffix = global.NCH._canId(idOverride ?? global.NCH.toId(output, Object.values(keys)[0], "shaped"), cans)
+		var ctx = 'shaped ' + idSuffix
 
-    global.NCH._validateAny(output, ctx + ' output')
-    Object.keys(keys).forEach((k) => {
-      global.NCH._validateAny(keys[k], ctx + ' key[' + k + ']')
-    })
+		global.NCH._validateAny(output, ctx + ' output')
+		Object.keys(keys).forEach((k) => {
+			global.NCH._validateAny(keys[k], ctx + ' key[' + k + ']')
+		})
 
-    var recipe = e
-        .shaped(output, pattern, keys)
-        .id(`${global.NCH.ns()}:shaped/${idSuffix}`)
+		var recipe = e
+				.shaped(output, pattern, keys)
+				.id(`${global.NCH.ns()}:shaped/${idSuffix}`)
 
-    if (damage) {
-        var pairs = Array.isArray(damage[0]) ? damage : [damage]
-        for (var d = 0; d < pairs.length; d++) {
-            recipe.damageIngredient(pairs[d][0], pairs[d][1])
-        }
-    }
-    global.NCH._canServings(recipe, cans, ctx)
-    return recipe
+		if (damage) {
+				var pairs = Array.isArray(damage[0]) ? damage : [damage]
+				for (var d = 0; d < pairs.length; d++) {
+						recipe.damageIngredient(pairs[d][0], pairs[d][1])
+				}
+		}
+		global.NCH._canServings(recipe, cans, ctx)
+		return recipe
 	},
 
 	shapeless(output, input, e, idOverride, damage, replace, cans) {
-    if (!e) throw new Error('shapeless called without event object!')
-    var idSuffix = global.NCH._canId(idOverride ?? global.NCH.toId(output, input, "shapeless"), cans)
-    var ctx = 'shapeless ' + idSuffix
+		if (!e) throw new Error('shapeless called without event object!')
+		var idSuffix = global.NCH._canId(idOverride ?? global.NCH.toId(output, input, "shapeless"), cans)
+		var ctx = 'shapeless ' + idSuffix
 
-    global.NCH._validateAny(output, ctx + ' output')
-    global.NCH._validateAny(input, ctx + ' input')
+		global.NCH._validateAny(output, ctx + ' output')
+		global.NCH._validateAny(input, ctx + ' input')
 
-    var recipe = e
-      .shapeless(output, input)
-      .id(`${global.NCH.ns()}:shapeless/${idSuffix}`)
+		var recipe = e
+			.shapeless(output, input)
+			.id(`${global.NCH.ns()}:shapeless/${idSuffix}`)
 
-    if (damage) {
-        var pairs = Array.isArray(damage[0]) ? damage : [damage]
-        for (var d = 0; d < pairs.length; d++) {
-            recipe.damageIngredient(pairs[d][0], pairs[d][1])
-        }
-    }
+		if (damage) {
+				var pairs = Array.isArray(damage[0]) ? damage : [damage]
+				for (var d = 0; d < pairs.length; d++) {
+						recipe.damageIngredient(pairs[d][0], pairs[d][1])
+				}
+		}
 
-    // replace: [filter, resultItem] or [[filter, resultItem], ...] — calls this recipe's own
-    // recipe.replaceIngredient(filter, resultItem).
-    // NOTE: this is NOT a crafting-remainder/leftover-item hook, despite reading like one -
-    // RecipeJS#replaceIngredient takes an IngredientActionFilter and is KubeJS's bulk
-    // ingredient-substitution tool (e.g. a script that swaps every recipe's vanilla iron
-    // ingot for a modded one), not a per-recipe "leave this behind after crafting" mechanic.
-    // Passing a plain Ingredient here silently produced a recipe that could never match any
-    // input (see kubejs/data/creativedelight/kubejs/creativedelight/cultivated_meat.js history) - it just corrupts the
-    // ingredient instead of throwing. For an actual crafting remainder (bucket -> empty
-    // bucket, syringe -> empty syringe), set it on the ITEM at registration time instead:
-    // e.create(id).containerItem('namespace:item_id') - see startup_scripts/items/sample_syringe.js.
-    if (replace) {
-        var rpairs = Array.isArray(replace[0]) ? replace : [replace]
-        for (var r = 0; r < rpairs.length; r++) {
-            recipe.replaceIngredient(rpairs[r][0], rpairs[r][1])
-        }
-    }
-    global.NCH._canServings(recipe, cans, ctx)
-    return recipe
+		// replace: [filter, resultItem] or [[filter, resultItem], ...] — calls this recipe's own
+		// recipe.replaceIngredient(filter, resultItem).
+		// NOTE: this is NOT a crafting-remainder/leftover-item hook, despite reading like one -
+		// RecipeJS#replaceIngredient takes an IngredientActionFilter and is KubeJS's bulk
+		// ingredient-substitution tool (e.g. a script that swaps every recipe's vanilla iron
+		// ingot for a modded one), not a per-recipe "leave this behind after crafting" mechanic.
+		// Passing a plain Ingredient here silently produced a recipe that could never match any
+		// input (see kubejs/data/creativedelight/kubejs/creativedelight/cultivated_meat.js history) - it just corrupts the
+		// ingredient instead of throwing. For an actual crafting remainder (bucket -> empty
+		// bucket, syringe -> empty syringe), set it on the ITEM at registration time instead:
+		// e.create(id).containerItem('namespace:item_id') - see startup_scripts/items/sample_syringe.js.
+		if (replace) {
+				var rpairs = Array.isArray(replace[0]) ? replace : [replace]
+				for (var r = 0; r < rpairs.length; r++) {
+						recipe.replaceIngredient(rpairs[r][0], rpairs[r][1])
+				}
+		}
+		global.NCH._canServings(recipe, cans, ctx)
+		return recipe
 	},
 
-  // Can recipes are manual only (see shaped()): the id suffix Create looks for.
-  _canId(idSuffix, cans) {
-    if (!cans || String(idSuffix).endsWith('_manual_only')) return idSuffix
-    return idSuffix + '_manual_only'
-  },
+	// Can recipes are manual only (see shaped()): the id suffix Create looks for.
+	_canId(idSuffix, cans) {
+		if (!cans || String(idSuffix).endsWith('_manual_only')) return idSuffix
+		return idSuffix + '_manual_only'
+	},
 
-  // True when a player crafts: a crafting table / inventory grid, or any menu holding a player's
-  // inventory (storage crafting terminals). Machines build the grid on a menu with no player slots.
-  _playerGrid(grid) {
-    if (grid.getPlayer() != null) return true
-    try {
-      var menu = grid.getMenu()
-      if (menu == null) return false
-      var slots = menu.slots
-      for (var n = 0; n < slots.size(); n++) {
-        var c = slots.get(n).container
-        if (c != null && c.player != null) return true
-      }
-    } catch (err) {
-      if (!global.NCH._playerGridWarned) console.warn('[NCH] can recipe player check failed, crafting-table grids only: ' + err)
-      global.NCH._playerGridWarned = true
-    }
-    return false
-  },
+	// True when a player crafts: a crafting table / inventory grid, or any menu holding a player's
+	// inventory (storage crafting terminals). Machines build the grid on a menu with no player slots.
+	_playerGrid(grid) {
+		if (grid.getPlayer() != null) return true
+		try {
+			var menu = grid.getMenu()
+			if (menu == null) return false
+			var slots = menu.slots
+			for (var n = 0; n < slots.size(); n++) {
+				var c = slots.get(n).container
+				if (c != null && c.player != null) return true
+			}
+		} catch (err) {
+			if (!global.NCH._playerGridWarned) console.warn('[NCH] can recipe player check failed, crafting-table grids only: ' + err)
+			global.NCH._playerGridWarned = true
+		}
+		return false
+	},
 
-  // The can guard of shaped() / shapeless(): manual only, whole cans full only, then the
-  // creativedelight:can_serving ingredient action. KubeJS empties its custom-action map at the
-  // start of every server script load, so Common's IngredientActions puts every registered action
-  // back on each call; the can logic is registered by compat.KubeJSCanAction (CD-bound).
-  _canServings(recipe, cans, ctx) {
-    if (!cans) return
-    var opts = (cans === true || typeof cans === 'string' || typeof cans === 'number' || Array.isArray(cans))
-      ? { servings: cans } : cans
-    var whole = opts.whole ? [].concat(opts.whole) : []
-    var servings = null
-    if (whole.length) {
-      try { servings = Java.loadClass('com.SaintAlfonzo.creativedelight.food.CanServings') } catch (err) {
-        console.warn('[NCH] ' + ctx + ': Creative Delight CanServings not available, opened cans are not refused: ' + err)
-      }
-    }
-    recipe.modifyResult((grid, result) => {
-      if (!global.NCH._playerGrid(grid)) return Item.empty
-      if (servings == null) return result
-      for (var w = 0; w < whole.length; w++) {
-        var found = grid.findAll(Ingredient.of(whole[w]))
-        for (var s = 0; s < found.size(); s++) {
-          if (servings.isPartial(found.get(s))) return Item.empty   // opened: not full
-        }
-      }
-      return result
-    })
-    if (!opts.servings) return
-    cans = opts.servings
-    var actionId = 'creativedelight:can_serving'
-    try {
-      var actions = Java.loadClass('com.SaintAlfonzo.creativecommon.compat.kubejs.IngredientActions')
-      actions.reapply()
-      if (!actions.has(actionId)) {
-        console.warn('[NCH] ' + ctx + ': no ' + actionId + ' ingredient action registered, cans are used up whole')
-        return
-      }
-    } catch (err) {
-      console.warn('[NCH] ' + ctx + ': IngredientActions not available, cans are used up whole: ' + err)
-      return
-    }
-    var filters = cans === true ? [global.item.t_cans] : (Array.isArray(cans) ? cans : [cans])
-    for (var f = 0; f < filters.length; f++) {
-      recipe.customIngredientAction(filters[f], actionId)
-    }
-  },
+	// The can guard of shaped() / shapeless(): manual only, whole cans full only, then the
+	// creativedelight:can_serving ingredient action. KubeJS empties its custom-action map at the
+	// start of every server script load, so Common's IngredientActions puts every registered action
+	// back on each call; the can logic is registered by compat.KubeJSCanAction (CD-bound).
+	_canServings(recipe, cans, ctx) {
+		if (!cans) return
+		var opts = (cans === true || typeof cans === 'string' || typeof cans === 'number' || Array.isArray(cans))
+			? { servings: cans } : cans
+		var whole = opts.whole ? [].concat(opts.whole) : []
+		var servings = null
+		if (whole.length) {
+			try { servings = Java.loadClass('com.SaintAlfonzo.creativedelight.food.CanServings') } catch (err) {
+				console.warn('[NCH] ' + ctx + ': Creative Delight CanServings not available, opened cans are not refused: ' + err)
+			}
+		}
+		recipe.modifyResult((grid, result) => {
+			if (!global.NCH._playerGrid(grid)) return Item.empty
+			if (servings == null) return result
+			for (var w = 0; w < whole.length; w++) {
+				var found = grid.findAll(Ingredient.of(whole[w]))
+				for (var s = 0; s < found.size(); s++) {
+					if (servings.isPartial(found.get(s))) return Item.empty   // opened: not full
+				}
+			}
+			return result
+		})
+		if (!opts.servings) return
+		cans = opts.servings
+		var actionId = 'creativedelight:can_serving'
+		try {
+			var actions = Java.loadClass('com.SaintAlfonzo.creativecommon.compat.kubejs.IngredientActions')
+			actions.reapply()
+			if (!actions.has(actionId)) {
+				console.warn('[NCH] ' + ctx + ': no ' + actionId + ' ingredient action registered, cans are used up whole')
+				return
+			}
+		} catch (err) {
+			console.warn('[NCH] ' + ctx + ': IngredientActions not available, cans are used up whole: ' + err)
+			return
+		}
+		var filters = cans === true ? [global.item.t_cans] : (Array.isArray(cans) ? cans : [cans])
+		for (var f = 0; f < filters.length; f++) {
+			recipe.customIngredientAction(filters[f], actionId)
+		}
+	},
 
 	stonecutting(output, input, e, idOverride) {
 		if (!e) throw new Error('stonecutting called without event object!')
@@ -1224,6 +1357,7 @@ global.NCH = {
 	// item's id), categories = which pot crops grow on it, growthModifier multiplies pot growth speed (1 = none).
 	botanySoil(input, categories, growthModifier, e, idOverride, display) {
 		if (!e) throw new Error('botanySoil called without event object!')
+		if (!global.has('botanypots')) return  // optional mod (guard_check)
 		var idSuffix = idOverride ?? global.NCH.toId(input, input, 'botany_soil')
 		var ctx = 'botanySoil ' + idSuffix
 		var id = global.NCH._resolveIdCount(input).id
@@ -1325,9 +1459,8 @@ global.NCH = {
 
 		// Derive a naming source that works whether arrowhead comes in as a
 		// string ("#forge:..." or an item id) or as an already-built {tag}/{item}
-		// ingredient object - previously this collapsed to the literal word
-		// "tag" for any object shape, causing id collisions between different
-		// tag-based arrowheads.
+		// ingredient object, so different tag-based arrowheads get
+		// different ids.
 		var arrowheadName = typeof arrowhead === 'string'
 			? arrowhead
 			: (arrowhead && arrowhead.tag ? '#' + arrowhead.tag : (arrowhead && arrowhead.item) ?? arrowhead)
@@ -1357,7 +1490,7 @@ global.NCH = {
 		}).id(`${global.NCH.ns()}:fletching/${idSuffix}`)
 	},
 
-  	fdCooking(input, output, e, idOverride, exp, time, container) {
+		fdCooking(input, output, e, idOverride, exp, time, container) {
 		if (!global.has('farmersdelight')) return global.NCH._skip('farmersdelight')
 		exp = exp ?? 0
 		time = global.NCH._or(time, 200)
@@ -1377,7 +1510,7 @@ global.NCH = {
 		r.id(`${global.NCH.ns()}:farmersdelightcooking/${idSuffix}`)
 	},
 
-  	fdCutting(input, tool, output, e, idOverride) {
+		fdCutting(input, tool, output, e, idOverride) {
 		if (!global.has('farmersdelight')) return global.NCH._skip('farmersdelight')
 		if (!e) throw new Error('fdCutting called without event object!')
 		var idSuffix = idOverride ?? global.NCH.toId(output, input, "fdcutting")
@@ -1397,13 +1530,22 @@ global.NCH = {
 	// 250 mB unit; default water; 'none' for a brew that uses no fluid), container (default glass bottle), time (ticks;
 	// left out = Creative Delight's [cooking] kettleBrewTicks, default 600 = 30 s), exp (0.35), tab ('drinks') }. One brew makes one result. A drink
 	// tier like Respite's long / strong teas is the tea's fluid as base plus one ingredient.
+	// base may also be a list of fluids (any milk: cow, goat, nut): the tank holds one fluid and matches it exactly, not
+	// by tag, so each gets its own recipe, the first under the id and the others under <id>_<fluid path>. A fluid of an
+	// absent mod skips its copy only (plan_wood_bucket_batch_1121.md R11).
 	//   R.frBrewing([i.t_fruits_berries], i.berry_matcha_latte, e, 'berry_matcha_latte', { base: f.matcha_latte })
+	//   R.frBrewing([i.cocoa_beans, sweet], i.hot_cocoa, e, 'hot_cocoa', { base: [f.milk, f.goat_milk, f.nut_milk] })
 	frBrewing(input, output, e, idOverride, opts) {
 		if (!global.has('farmersrespite')) return global.NCH._skip('farmersrespite')
 		if (!e) throw new Error('frBrewing called without event object!')
 		opts = opts || {}
 		var inputs = Array.isArray(input) ? input : [input]
 		var idSuffix = idOverride ?? global.NCH.toId(output, input, 'frbrewing')
+		if (Array.isArray(opts.base)) {
+			opts.base.forEach((b, n) => global.NCH.frBrewing(input, output, e,
+				n === 0 ? idSuffix : idSuffix + '_' + String(b).split(':').pop(), Object.assign({}, opts, { base: b })))
+			return
+		}
 		var ctx = 'frBrewing ' + idSuffix
 		if (inputs.length < 1 || inputs.length > 2) global.NCH._warn(ctx, 'the kettle takes 1-2 ingredients')
 		if (opts.needWater !== undefined) global.NCH._warn(ctx, 'needWater is gone: give base (a fluid, or \'none\')')
@@ -1437,7 +1579,7 @@ global.NCH = {
 		global.NCH.shapeless(output, [global.item.ie_hammer, input], e, idSuffix)
 	},
 
-	// Oven baking, creativedelight:baking (patcherMod oven/, feature_writeup/oven.md 2.2): the FD
+	// Oven baking, creativedelight:baking (Creative Common oven/, feature_writeup/oven.md 2.2): the FD
 	// cooking-pot JSON plus an optional `tool` (bakeware in the oven's tool slot, never used up).
 	// input: one oven slot each (an array entry = any of those). Give a repeated ingredient once with a count,
 	// Item.of(i.wheat, 3) or { id: '#tag', count: 3 } for a tag, and write the original recipe's full cost.
@@ -1474,6 +1616,25 @@ global.NCH = {
 			json.container = global.NCH._itemJson(opts.container, { allowTag: false, countMode: 'none', context: ctx + ' container' })
 
 		e.custom(json).id(`${global.NCH.ns()}:baking/${idSuffix}`)
+	},
+
+	// Shipping Bin value row (Creative Delight farm/shippingbin/, farming_for_blockheads.md): what one item is worth in
+	// the bin, in points; a sale pays per full load (capacity, [shipping_bin] in creativedelight-common.toml) through the
+	// loot table farmingforblockheads:gameplay/shipping_bin. input: item or tag (one ingredient); value: int >= 0.
+	//   R.shippingBin(i.wheat, 4, e)
+	// Recipe id <ns>:shipping_bin/<namespace>/<path> (a tag: shipping_bin/tag/...); the first row (by id) that matches wins.
+	shippingBin(input, value, e, idOverride) {
+		if (!e) throw new Error('shippingBin called without event object!')
+		if (!global.has('farmingforblockheads')) return global.NCH._skip('farmingforblockheads')
+		var idSuffix = idOverride ?? String(Array.isArray(input) ? input[0] : input).replace(/^#/, 'tag/').replace(':', '/')
+		var ctx = 'shippingBin ' + idSuffix
+		if (typeof value !== 'number' || value < 0 || Math.floor(value) !== value)
+			global.NCH._warn(ctx, 'value must be a whole number >= 0, got ' + value)
+		e.custom({
+			type: 'farmingforblockheads:shipping_bin',
+			input: global.NCH._itemJson(input, { countMode: 'none', context: ctx + ' input' }),
+			value: Math.max(0, Math.floor(value))
+		}).id(`${global.NCH.ns()}:shipping_bin/${idSuffix}`)
 	},
 
 	// ceBaking with counts off: counted inputs -> one slot per item, dropping from the largest repeated
@@ -1570,7 +1731,7 @@ global.NCH = {
 		var ing = global.NCH._resolveIdCount(ingredient)
 		var json = {
 			type: 'barbequesdelight:skewering',
-			tool: global.NCH._itemJson(tool ?? 'minecraft:stick', { countMode: 'none', context: ctx + ' tool' }),
+			tool: global.NCH._itemJson(tool ?? global.item.stick, { countMode: 'none', context: ctx + ' tool' }),
 			ingredient: global.NCH._itemJson(ingredient, { countMode: 'none', context: ctx + ' ingredient' }),
 			ingredientCount: Math.max(1, ing.count || 1),
 			sideCount: 0,
@@ -1706,9 +1867,9 @@ global.NCH = {
 		}).id(`${global.NCH.ns()}:apple_fermenting/${idSuffix}`)
 	},
 
-  // ========================================================================
-  // Create
-  // ========================================================================
+	// ========================================================================
+	// Create
+	// ========================================================================
 
 	createItemApplication(output, target, tool, e, idOverride) {
 		if (!global.has('create')) return global.NCH._skip('create')
@@ -1745,10 +1906,62 @@ global.NCH = {
 		var idSuffix = idOverride ?? global.NCH.toId(output, input, "splashing")
 		var ctx = 'createSplashing ' + idSuffix
 
+		if (global.NCH._createNbtRoute('create:splashing', output, input, e, `${global.NCH.ns()}:createsplashing/${idSuffix}`, ctx)) return
 		global.NCH._validateAny(output, ctx + ' output')
 		global.NCH._validateAny(input, ctx + ' input')
 
 		e.recipes.create.splashing(output,input).id(`${global.NCH.ns()}:createsplashing/${idSuffix}`)
+	},
+
+	// True for an item value that kubejs-create cannot write: a raw ingredient object with a type
+	// ({ type: 'creativeoxidation:staged', item, stage, waxed }), the { item, nbt } shorthand, or a stack carrying NBT
+	// (Item.of(id, '{...}')).
+	_createNbtItem(v) {
+		if (v == null || typeof v !== 'object' || Array.isArray(v) || global.NCH._isFluidLike(v)) return false
+		if (typeof v.getItem !== 'function') return typeof v.type === 'string' || typeof v.nbt === 'string'
+		try { var t = v.nbt; return t != null && String(t) !== '{}' } catch (err) { return false }
+	},
+
+	// Create processing recipes (filling, splashing) whose item input or result needs JSON (_createNbtItem): written
+	// through e.custom. Create 0.5.1 reads item ingredients through Forge's Ingredient.fromJson (custom ingredient
+	// types work) and results with an "nbt" field (ProcessingOutput.deserialize). Returns false when no value needs it,
+	// and the caller goes on with e.recipes.create. Used by Creative Oxidation's staged aging recipes
+	// (plan_creative_oxidation.md P7c).
+	_createNbtRoute(type, outputs, inputs, e, id, ctx) {
+		var outArr = Array.isArray(outputs) ? outputs : [outputs]
+		var inArr = Array.isArray(inputs) ? inputs : [inputs]
+		if (!outArr.some(global.NCH._createNbtItem) && !inArr.some(global.NCH._createNbtItem)) return false
+		var itemJson = (v, role, c) => {
+			if (typeof v.getItem !== 'function' && typeof v.item === 'string') global.NCH._checkItem(v.item, c)
+			return global.NCH._nbtItemJson(v, { role: role, countMode: 'flat', allowTag: role !== 'result', context: c })
+		}
+		var fluidJson = (v, c) => {
+			var j = global.NCH._fluidJson(v, { nbtString: true, context: c })
+			if (j.tag !== undefined) { j.fluidTag = j.tag; delete j.tag } // Create's FluidIngredient key
+			return j
+		}
+		e.custom({
+			type: type,
+			ingredients: inArr.map((v, idx) => global.NCH._isFluidLike(v) ? fluidJson(v, ctx + ' input[' + idx + ']')
+				: itemJson(v, 'input', ctx + ' input[' + idx + ']')),
+			results: outArr.map((v, idx) => itemJson(v, 'result', ctx + ' output[' + idx + ']'))
+		}).id(id)
+		return true
+	},
+
+	// Create sandpaper polishing (create:sandpaper_polishing: hold sandpaper in the off hand and use it, or a Deployer
+	// holding sandpaper). One input, outputs with chances like splashing. recipes/metal #5:
+	//   R.createSandpaperPolishing(i.polished_iron_bars, i.iron_bars, e)
+	createSandpaperPolishing(output, input, e, idOverride) {
+		if (!global.has('create', 'kubejs_create')) return global.NCH._skip('create', 'kubejs_create')
+		if (!e) throw new Error('createSandpaperPolishing called without event object!')
+		var idSuffix = idOverride ?? global.NCH.toId(output, input, 'sandpaperpolishing')
+		var ctx = 'createSandpaperPolishing ' + idSuffix
+
+		global.NCH._validateAny(output, ctx + ' output')
+		global.NCH._validateAny(input, ctx + ' input')
+
+		e.recipes.create.sandpaper_polishing(output, input).id(`${global.NCH.ns()}:createsandpaperpolishing/${idSuffix}`)
 	},
 
 	dragonBreathing(output, input, e, idOverride) {
@@ -1784,7 +1997,7 @@ global.NCH = {
 
 	// Dreams n' Desires sanding fan (create_dd:sanding, catalyst #create_dd:fan_processing_catalysts/sanding). One input,
 	// up to 12 outputs, chances allowed. opts: { exclusive } (false): one weighted pick per item instead of an
-	// independent roll per output (patcherMod fan/ExclusiveResults; chances are slices of 1, any remainder gives nothing).
+	// independent roll per output (Creative Common fan/ExclusiveResults; chances are slices of 1, any remainder gives nothing).
 	//   R.ddSanding([Item.of(i.rose_quartz).withChance(0.8), Item.of(i.polished_rose_quartz).withChance(0.2)],
 	//       i.rose_quartz, e, 'rose_quartz', { exclusive: true })
 	ddSanding(output, input, e, idOverride, opts) {
@@ -1811,33 +2024,33 @@ global.NCH = {
 		e.custom(json).id(`${global.NCH.ns()}:ddsanding/${idSuffix}`)
 	},
 
-	// Seasoning craft (patcherMod food/SeasoningRecipe): food + one of each seasoning's item, shapeless, gives the same
-	// food with those seasonings added as NBT. seasonings: a global.seasoning key or an array of them
-	// (development/creativeDelight/src/main/resources/kubejs_startup/creativeengineering/seasonings.js, which holds each one's item, bonus and what it combines with). Ids
-	// shapeless/season/<keys>_on_<food>, so the Seasoning JEI page lists them.
-	season(food, seasonings, e, idOverride) {
-		if (!e) throw new Error('season called without event object!')
-		var keys = Array.isArray(seasonings) ? seasonings : [seasonings]
+	// Flavor craft (Creative Delight food/FlavorRecipe; renamed from seasoning, food/seasoning #25): food + one of each
+	// flavor's item, shapeless, gives the same food with those flavors added as NBT (Flavors). flavors: a global.flavor
+	// key or an array of them (Creative Delight's kubejs_startup/creativedelight/flavors.js, which holds each one's item,
+	// bonus and what it combines with). Ids shapeless/flavor/<keys>_on_<food>, so the Flavor JEI page lists them.
+	flavor(food, flavors, e, idOverride) {
+		if (!e) throw new Error('flavor called without event object!')
+		var keys = Array.isArray(flavors) ? flavors : [flavors]
 		var foodId = global.NCH._resolveIdCount(food).id
 		var idSuffix = idOverride ?? (keys.join('_') + '_on_' + String(foodId).replace(/^#/, '').replace(/[^a-zA-Z0-9_]/g, '_'))
-		var ctx = 'season ' + idSuffix
+		var ctx = 'flavor ' + idSuffix
 		var parts = []
 		for (var k = 0; k < keys.length; k++) {
-			var s = global.seasoning && global.seasoning[keys[k]]
+			var s = global.flavor && global.flavor[keys[k]]
 			if (!s) {
-				global.NCH._warn(ctx, 'unknown seasoning ' + keys[k])
+				global.NCH._warn(ctx, 'unknown flavor ' + keys[k])
 				return
 			}
-			parts.push({ seasoning: s.id, ingredient: global.NCH._itemJson(s.item, { countMode: 'none', context: ctx + ' ' + keys[k] }) })
+			parts.push({ flavor: s.id, ingredient: global.NCH._itemJson(s.item, { countMode: 'none', context: ctx + ' ' + keys[k] }) })
 		}
 		e.custom({
-			type: 'creativedelight:seasoning',
+			type: 'creativedelight:flavor',
 			food: global.NCH._itemJson(food, { countMode: 'none', context: ctx + ' food' }),
-			seasonings: parts
-		}).id(`${global.NCH.ns()}:shapeless/season/${idSuffix}`)
+			flavors: parts
+		}).id(`${global.NCH.ns()}:shapeless/flavor/${idSuffix}`)
 	},
 
-	// Backpack skins (patcherMod backpackskin/): smithing a block from the skin tag onto any Sophisticated Backpack
+	// Backpack skins (Creative Common backpackskin/): smithing a block from the skin tag onto any Sophisticated Backpack
 	// keeps the backpack's data and sets its skin; the clear recipe (backpack alone in the grid) removes it.
 	backpackSkin(skinTag, e, idOverride) {
 		if (!e) throw new Error('backpackSkin called without event object!')
@@ -1858,7 +2071,7 @@ global.NCH = {
 		e.custom({ type: 'creativeequipment:backpack_skin_clear' }).id(`${global.NCH.ns()}:backpackskin/${idSuffix}`)
 	},
 
-	// Lunchboxes (patcherMod lunchbox/): Spice of Life keeps a box's food in a capability, which vanilla
+	// Lunchboxes (Creative Common lunchbox/): Spice of Life keeps a box's food in a capability, which vanilla
 	// shaped and smithing results drop. These types copy the box's contents, name, dye and skin to the result.
 	//   R.lunchboxShaped(i.golden_lunchbox, [' A ', 'ABA', 'AAA'], { A: i.ingot_iron, B: i.lunchbox }, e)
 	lunchboxShaped(output, pattern, keys, e, idOverride) {
@@ -1922,18 +2135,20 @@ global.NCH = {
 		}).id(`${global.NCH.ns()}:elytraduplication/${idSuffix}`)
 	},
 
-	echoAssembly(out, base, key, e, potionA, potionB) {
+	// gear/tuning #12: the amounts are arguments so Creative Equipment's config can drive them. Each one left undefined
+	// keeps the old value: lavaMb 250, potionAMb 250, potionBMb 250 (mB), loops 1.
+	echoAssembly(out, base, key, e, potionA, potionB, lavaMb, potionAMb, potionBMb, loops) {
 		if (!global.has('create', 'vintageimprovements')) return global.NCH._skip('create', 'vintageimprovements')
 		if (!e) throw new Error('echoAssembly called without event object!')
 		var inc = global.NCH.incomplete(key)
 		global.NCH.createSequencedAssembly(Item.of(out, 1), base, [
-			e.recipes.create.filling(inc, [inc, Fluid.of(global.fluid.lava, 250)]),
+			e.recipes.create.filling(inc, [inc, Fluid.of(global.fluid.lava, global.NCH._or(lavaMb, 250))]),
 			e.recipes.create.deploying(inc, [inc, global.item.echo_ingot]),
 			e.recipes.create.deploying(inc, [inc, global.item.amethyst_dust]),
 			e.custom({ type: 'vintageimprovements:vibrating', ingredients: [{ item: inc }], results: [{ item: inc }] }),
-			e.recipes.create.filling(inc, [inc, Fluid.of(global.fluid.create_potion, 250, '{Potion:"' + potionA + '"}')]),
-			e.recipes.create.filling(inc, [inc, Fluid.of(global.fluid.create_potion, 250, '{Potion:"' + potionB + '"}')])
-		], [key], e, key + '_sequenced_assembly', 1)
+			e.recipes.create.filling(inc, [inc, Fluid.of(global.fluid.create_potion, global.NCH._or(potionAMb, 250), '{Potion:"' + potionA + '"}')]),
+			e.recipes.create.filling(inc, [inc, Fluid.of(global.fluid.create_potion, global.NCH._or(potionBMb, 250), '{Potion:"' + potionB + '"}')])
+		], [key], e, key + '_sequenced_assembly', global.NCH._or(loops, 1))
 	},
 
 	// mb: the last fill (potion); reachMb: the first fill (Long Reach), mb when not given. CommonConfig
@@ -1951,12 +2166,16 @@ global.NCH = {
 		], [key], e, key + '_sequenced_assembly', loops)
 	},
 
-	dragonAssembly(out, base, key, e, potion, mb, loops) {
+	// gear/tuning #12: mb is the last fill (potion), breathMb the first (Dragon's Breath). Undefined keeps the old
+	// value: mb 250, loops 1, breathMb 250.
+	dragonAssembly(out, base, key, e, potion, mb, loops, breathMb) {
 		if (!global.has('create', 'vintageimprovements')) return global.NCH._skip('create', 'vintageimprovements')
 		if (!e) throw new Error('dragonAssembly called without event object!')
 		var inc = global.NCH.incomplete(key)
+		mb = global.NCH._or(mb, 250)
+		loops = global.NCH._or(loops, 1)
 		global.NCH.createSequencedAssembly(Item.of(out, 1), base, [
-			e.recipes.create.filling(inc, [inc, Fluid.of(global.fluid.dragon_breath, 250)]),
+			e.recipes.create.filling(inc, [inc, Fluid.of(global.fluid.dragon_breath, global.NCH._or(breathMb, 250))]),
 			e.recipes.create.deploying(inc, [inc, global.item.dragon_scale]),
 			e.custom({ type: 'vintageimprovements:laser_cutting', ingredients: [{ item: inc }], results: [{ item: inc }] }),
 			e.recipes.create.filling(inc, [inc, Fluid.of(global.fluid.create_potion, mb, '{Bottle:"LINGERING",Potion:"' + potion + '"}')])
@@ -2247,16 +2466,15 @@ global.NCH = {
 
 		// G5 for steps: a step built by the caller with Fluid.of(<absent mod's fluid>) carries the empty fluid, and Create
 		// rejects the whole recipe (horror lasagna on the chain without Central Kitchen, scratch r1106cbo). Skip the recipe
-		// quietly, counted in the [absent mods] summary, and drop its steps. Until 2026-11-06 night the loop only counted
-		// and the assembly was still built (scratch r1106spf SQ-CBP-03b: horror lasagna kept its empty filling step).
+		// quietly, counted in the [absent mods] summary, and drop its steps.
 		for (var si = 0; si < steps.length; si++) {
 			if (!global.NCH._stepHasEmptyFluid(steps[si])) continue
 			dropSteps()
-			return global.NCH._absent('minecraft:empty', ctx + ' step[' + si + ']')
+			return global.NCH._absent(global.fluid.empty, ctx + ' step[' + si + ']')
 		}
 
 		let r = e.recipes.create.sequenced_assembly(output, input, sequence)
-		  .transitionalItem(transitionalItem)
+			.transitionalItem(transitionalItem)
 
 		if (loops) r.loops(loops)
 
@@ -2312,7 +2530,7 @@ global.NCH = {
 			if (typeof step.serialize === 'function') step.serialize()
 			var j = step.json
 			if (j === undefined || j === null) return false
-			return /"fluid"\s*:\s*"minecraft:empty"/.test(String(j))
+			return new RegExp('"fluid"\\s*:\\s*"' + global.fluid.empty + '"').test(String(j))
 		} catch (err) {
 			return false
 		}
@@ -2334,7 +2552,7 @@ global.NCH = {
 
 	// Register the incomplete/transition item for one sequenced assembly under an arbitrary
 	// key (unrelated to any recipe id). Call from StartupEvents.registry('item').
-	// texture: omit to auto-derive a grey-tinted copy of the output item's sprite - it looks
+	// texture: omit to auto-derive a gray-tinted copy of the output item's sprite - it looks
 	//   up global.item[key] (or falls back to minecraft:<key>) and uses '<ns>:item/<path>'.
 	//   Pass an explicit string when that guess is wrong (block items, mods using items/, ...).
 	registerIncomplete(event, key, texture, colorHex) {
@@ -2377,22 +2595,27 @@ global.NCH = {
 		.id(`${global.NCH.ns()}:createmechanicalcrafting/${idSuffix}`)
 	},
 
- createFilling(output, input, e, idOverride) {
-    if (!e) throw new Error('createFilling called without event object!')
-    var inputArr = Array.isArray(input) ? input : [input]
-    const itemInput = inputArr.find((i) => typeof i === 'string')
-    const id = itemInput
-        ? global.NCH.toId(output, itemInput, "createfilling")
-        : global.NCH.toId(output, input, "createfilling")
-    var idSuffix = idOverride ?? id
-    var ctx = 'createFilling ' + idSuffix
+	// Create Spout: [item, Fluid.of(fluid, mb)] -> output. A raw ingredient object or an NBT result goes through
+	// _createNbtRoute, e.g. Creative Oxidation's staged aging (pass an idOverride: objects give toId no name):
+	//   R.createFilling({ item: id, nbt: '{CreativeOxidationStage:"exposed"}' },
+	//     [{ type: 'creativeoxidation:staged', item: id, stage: 'unaffected', waxed: false }, Fluid.of(f.water, 250)], e, 'x')
+	createFilling(output, input, e, idOverride) {
+		if (!e) throw new Error('createFilling called without event object!')
+		var inputArr = Array.isArray(input) ? input : [input]
+		const itemInput = inputArr.find((i) => typeof i === 'string')
+		const id = itemInput
+				? global.NCH.toId(output, itemInput, "createfilling")
+				: global.NCH.toId(output, input, "createfilling")
+		var idSuffix = idOverride ?? id
+		var ctx = 'createFilling ' + idSuffix
 
-    global.NCH._validateAny(output, ctx + ' output')
-    global.NCH._validateAny(input, ctx + ' input')
+		if (global.NCH._createNbtRoute('create:filling', output, input, e, `${global.NCH.ns()}:createfilling/${idSuffix}`, ctx)) return
+		global.NCH._validateAny(output, ctx + ' output')
+		global.NCH._validateAny(input, ctx + ' input')
 
-    e.recipes.create
-    .filling(output, input)
-    .id(`${global.NCH.ns()}:createfilling/${idSuffix}`)
+		e.recipes.create
+		.filling(output, input)
+		.id(`${global.NCH.ns()}:createfilling/${idSuffix}`)
 	},
 
 	// Create Item Drain: input -> outputs, an item and/or a fluid.
@@ -2451,9 +2674,9 @@ global.NCH = {
 		var ctx = 'createRolling ' + idSuffix
 
 		const json = {
-		  type: 'createaddition:rolling',
-		  input: global.NCH._itemJson(input, { countMode: 'none', context: ctx + ' input' }),
-		  result: global.NCH._itemJson(output, { countMode: 'flat', allowTag: false, context: ctx + ' output' })
+			type: 'createaddition:rolling',
+			input: global.NCH._itemJson(input, { countMode: 'none', context: ctx + ' input' }),
+			result: global.NCH._itemJson(output, { countMode: 'flat', allowTag: false, context: ctx + ' output' })
 		}
 		e.custom(json).id(`${global.NCH.ns()}:createrolling/${idSuffix}`)
 	},
@@ -2514,14 +2737,14 @@ global.NCH = {
 		var ctx = 'viVibrating ' + idSuffix
 
 		const json = {
-		  type: 'vintageimprovements:vibrating',
-		  ingredients: (Array.isArray(inputs) ? inputs : [inputs]).map((i, idx) => {
-		      return global.NCH._itemJson(i, { countMode: 'none', context: ctx + ' ingredient[' + idx + ']' })
-		  }),
-		  results: (Array.isArray(outputs) ? outputs : [outputs]).map((o, idx) => {
-		      return global.NCH._itemJson(o, { countMode: 'flat', allowTag: false, includeChance: true, context: ctx + ' result[' + idx + ']' })
-		  }),
-		  processingTime: global.NCH._or(processingTime, 300)
+			type: 'vintageimprovements:vibrating',
+			ingredients: (Array.isArray(inputs) ? inputs : [inputs]).map((i, idx) => {
+					return global.NCH._itemJson(i, { countMode: 'none', context: ctx + ' ingredient[' + idx + ']' })
+			}),
+			results: (Array.isArray(outputs) ? outputs : [outputs]).map((o, idx) => {
+					return global.NCH._itemJson(o, { countMode: 'flat', allowTag: false, includeChance: true, context: ctx + ' result[' + idx + ']' })
+			}),
+			processingTime: global.NCH._or(processingTime, 300)
 		}
 
 		e.custom(json).id(`${global.NCH.ns()}:vivibrating/${idSuffix}`)
@@ -2546,17 +2769,17 @@ global.NCH = {
 		})
 
 		const json = {
-		  type: 'vintageimprovements:vacuumizing',
-		  ingredients: slots,
-		  results: (Array.isArray(outputs) ? outputs : [outputs]).map((o, idx) => {
-		      return global.NCH._itemJson(o, { countMode: 'flat', allowTag: false, includeChance: true, context: ctx + ' result[' + idx + ']' })
-		  }),
-		  processingTime: global.NCH._or(processingTime, 600)
+			type: 'vintageimprovements:vacuumizing',
+			ingredients: slots,
+			results: (Array.isArray(outputs) ? outputs : [outputs]).map((o, idx) => {
+					return global.NCH._itemJson(o, { countMode: 'flat', allowTag: false, includeChance: true, context: ctx + ' result[' + idx + ']' })
+			}),
+			processingTime: global.NCH._or(processingTime, 600)
 		}
 
 		e.custom(json).id(`${global.NCH.ns()}:vivacuumizing/${idSuffix}`)
 	},
-	
+
 	viLaserCutting(outputs, inputs, e, idOverride, energy, maxChargeRate) {
 		if (!global.has('create', 'vintageimprovements')) return global.NCH._skip('create', 'vintageimprovements')
 		if (!e) throw new Error('laserCutting called without event object!')
@@ -2705,16 +2928,16 @@ global.NCH = {
 		// the only IE helper built on KubeJS IE's recipe schema (the others write JSON): without that addon the schema
 		// is missing ("Constructor for immersiveengineering:metal_press with 3 arguments not found", r1107cc chain boot)
 		if (!global.has('kubejs_immersive_engineering')) return global.NCH._skip('kubejs_immersive_engineering')
-  if (!e) throw new Error('ieMetalPress called without event object!')
-  var idSuffix = idOverride ?? global.NCH.toId(output, input, "iepressing")
-  var ctx = 'ieMetalPress ' + idSuffix
+	if (!e) throw new Error('ieMetalPress called without event object!')
+	var idSuffix = idOverride ?? global.NCH.toId(output, input, "iepressing")
+	var ctx = 'ieMetalPress ' + idSuffix
 
-  global.NCH._validateAny(output, ctx + ' output')
-  global.NCH._validateAny(input, ctx + ' input')
-  global.NCH._validateAny(mold, ctx + ' mold')
+	global.NCH._validateAny(output, ctx + ' output')
+	global.NCH._validateAny(input, ctx + ' input')
+	global.NCH._validateAny(mold, ctx + ' mold')
 
-  e.recipes.immersiveengineeringMetalPress(output, input, mold)
-    .id(`${global.NCH.ns()}:iemetalpress/${idSuffix}`)
+	e.recipes.immersiveengineeringMetalPress(output, input, mold)
+		.id(`${global.NCH.ns()}:iemetalpress/${idSuffix}`)
 	},
 
 	ieCrushing(output, input, e, idOverride, secondaries, energy) {
@@ -2729,14 +2952,14 @@ global.NCH = {
 		global.NCH._validateAny(output, ctx + ' output')
 
 		e.custom({
-		  type: 'immersiveengineering:crusher',
-		  input: Ingredient.of(input),
-		  result: Item.of(output),
-		  energy: energy,
-		  secondaries: secondaries.map((s, idx) => {
-		    global.NCH._validateAny(s.output, ctx + ' secondary[' + idx + ']')
-		    return { chance: s.chance, output: Item.of(s.output).toJson() }
-		  })
+			type: 'immersiveengineering:crusher',
+			input: Ingredient.of(input),
+			result: Item.of(output),
+			energy: energy,
+			secondaries: secondaries.map((s, idx) => {
+				global.NCH._validateAny(s.output, ctx + ' secondary[' + idx + ']')
+				return { chance: s.chance, output: Item.of(s.output).toJson() }
+			})
 		}).id(`${global.NCH.ns()}:iecrushing/${idSuffix}`)
 	},
 
@@ -2777,16 +3000,16 @@ global.NCH = {
 		})
 
 		e.custom({
-		  type: 'immersiveengineering:arc_furnace',
-		  input: Ingredient.of(input),
-		  results: outputs.map((o) => Item.of(o)),
-		  additives: additives.map((a) => Ingredient.of(a)),
-		  secondaries: secondaries.map((s, idx) => {
-		    global.NCH._validateAny(s.output, ctx + ' secondary[' + idx + ']')
-		    return { chance: s.chance, output: Item.of(s.output) }
-		  }),
-		  time: global.NCH._or(time, 100),
-		  energy: global.NCH._or(energy, 25600)
+			type: 'immersiveengineering:arc_furnace',
+			input: Ingredient.of(input),
+			results: outputs.map((o) => Item.of(o)),
+			additives: additives.map((a) => Ingredient.of(a)),
+			secondaries: secondaries.map((s, idx) => {
+				global.NCH._validateAny(s.output, ctx + ' secondary[' + idx + ']')
+				return { chance: s.chance, output: Item.of(s.output) }
+			}),
+			time: global.NCH._or(time, 100),
+			energy: global.NCH._or(energy, 25600)
 		}).id(`${global.NCH.ns()}:iearcfurnace/${idSuffix}`)
 	},
 
@@ -2797,10 +3020,10 @@ global.NCH = {
 		var ctx = 'ieSqueezing ' + idSuffix
 
 		const json = {
-		  type: 'immersiveengineering:squeezer',
-		  input: global.NCH._itemJson(input, { countMode: 'none', context: ctx + ' input' }),
-		  fluid: global.NCH._fluidJson(fluidOutput, { defaultAmount: 1000, context: ctx + ' fluid output' }),
-		  energy: global.NCH._or(energy, 6000)
+			type: 'immersiveengineering:squeezer',
+			input: global.NCH._itemJson(input, { countMode: 'none', context: ctx + ' input' }),
+			fluid: global.NCH._fluidJson(fluidOutput, { defaultAmount: 1000, context: ctx + ' fluid output' }),
+			energy: global.NCH._or(energy, 6000)
 		}
 
 		if (itemOutput) {
@@ -2824,13 +3047,13 @@ global.NCH = {
 		if (!fluid.tag) global.NCH._warn(ctx, 'fluid input is not a tag, IE will not read it: ' + fluid.fluid)
 
 		const json = {
-		  type: 'immersiveengineering:mixer',
-		  fluid: fluid,
-		  inputs: (Array.isArray(inputs) ? inputs : [inputs]).map((i, idx) => {
-		      return global.NCH._itemJson(i, { countMode: 'base_ingredient', context: ctx + ' input[' + idx + ']' })
-		  }),
-		  result: result,
-		  energy: global.NCH._or(energy, 3200)
+			type: 'immersiveengineering:mixer',
+			fluid: fluid,
+			inputs: (Array.isArray(inputs) ? inputs : [inputs]).map((i, idx) => {
+					return global.NCH._itemJson(i, { countMode: 'base_ingredient', context: ctx + ' input[' + idx + ']' })
+			}),
+			result: result,
+			energy: global.NCH._or(energy, 3200)
 		}
 
 		e.custom(json).id(`${global.NCH.ns()}:iemixer/${idSuffix}`)
@@ -2849,6 +3072,42 @@ global.NCH = {
 		}).id(`${global.NCH.ns()}:iefertilizer/${idSuffix}`)
 	},
 
+	// IE Sawmill as a raw datapack JSON, written in ServerEvents.highPriorityData (e = that event), not the recipe event:
+	// kubejs-immersive-engineering's sawmill schema drops the secondaries and the precision-blade "blade" field
+	// (Creative Common's SawmillRecipeSerializerMixin reads it), and datapack JSON bypasses that schema the way jar
+	// recipes do. Item ids only. opts: count (1), energy (800), secondaries [[id, stripping], ...] (none), stripped
+	// (id given by the stripping step), blade (precision sawblade profile; omitted = the plain sawblade's default),
+	// id (suffix; default '<input path>-<output path>', '/' -> '_'). The recipe also carries forge:mod_loaded for every
+	// namespace it names, and is skipped when one is missing. Id: <ns>:sawmill/<id>.
+	//   R.sawmillRaw(i.planks_oak, i.log_oak, e, { count: 6, energy: 1600, secondaries: [[i.bark_oak, true], [i.sawdust, false]], stripped: i.log_oak_stripped })
+	sawmillRaw(output, input, e, opts) {
+		opts = opts || {}
+		if (!e || typeof e.add !== 'function') throw new Error('sawmillRaw needs the ServerEvents.highPriorityData event')
+		var secondaries = opts.secondaries || []
+		var ids = [input, output].concat(secondaries.map(s => s[0]))
+		if (opts.stripped) ids.push(opts.stripped)
+		if (!global.has('immersiveengineering', ids)) return global.NCH._skip.apply(null, ['immersiveengineering']
+			.concat(ids.map(id => global.has.namespace(id))))
+		var path = (id) => String(id).substring(String(id).indexOf(':') + 1).replace(/\//g, '_')
+		var idSuffix = opts.id || (path(input) + '-' + path(output))
+		var mods = { immersiveengineering: true }
+		ids.forEach(id => {
+			var ns = global.has.namespace(id)
+			if (ns !== 'minecraft' && ns !== 'forge') mods[ns] = true
+		})
+		var json = {
+			type: 'immersiveengineering:sawmill',
+			conditions: Object.keys(mods).sort().map(m => ({ type: 'forge:mod_loaded', modid: m })),
+			energy: global.NCH._or(opts.energy, 800),
+			input: { item: String(input) },
+			result: { item: String(output), count: global.NCH._or(opts.count, 1) },
+			secondaries: secondaries.map(s => ({ output: { item: String(s[0]) }, stripping: s[1] === true }))
+		}
+		if (opts.stripped) json.stripped = { item: String(opts.stripped) }
+		if (opts.blade) json.blade = String(opts.blade)
+		e.add(global.NCH.ns() + ':recipes/sawmill/' + idSuffix + '.json', global.NCH._jsonText(json))
+	},
+
 	// IE Bottling Machine. NBT-aware like ieBlueprint: a result may be Item.of(id, '{nbt}'), an input
 	// Item.of(id, '{nbt}') / { item, nbt } (forge:partial_nbt). fluid: an id, Fluid.of(...), or
 	// { tag, amount, nbt }. IE matches the fluid NBT exactly; with Creative Engineering (FluidTagInputMixin) the match is
@@ -2862,43 +3121,62 @@ global.NCH = {
 		var ctx = 'ieBottling ' + idSuffix
 
 		const json = {
-		  type: 'immersiveengineering:bottling_machine',
-		  fluid: global.NCH._fluidJson(fluid, { defaultAmount: amount, nbtString: true, context: ctx + ' fluid' }),
-		  inputs: (Array.isArray(inputs) ? inputs : [inputs]).map((i, idx) => {
-		      return global.NCH._nbtItemJson(i, { countMode: 'flat', role: 'input', context: ctx + ' input[' + idx + ']' })
-		  }),
-		  results: (Array.isArray(results) ? results : [results]).map((r, idx) => {
-		      return global.NCH._nbtItemJson(r, { countMode: 'flat', allowTag: false, role: 'result', context: ctx + ' result[' + idx + ']' })
-		  })
+			type: 'immersiveengineering:bottling_machine',
+			fluid: global.NCH._fluidJson(fluid, { defaultAmount: amount, nbtString: true, context: ctx + ' fluid' }),
+			inputs: (Array.isArray(inputs) ? inputs : [inputs]).map((i, idx) => {
+					return global.NCH._nbtItemJson(i, { countMode: 'flat', role: 'input', context: ctx + ' input[' + idx + ']' })
+			}),
+			results: (Array.isArray(results) ? results : [results]).map((r, idx) => {
+					return global.NCH._nbtItemJson(r, { countMode: 'flat', allowTag: false, role: 'result', context: ctx + ' result[' + idx + ']' })
+			})
 		}
 
 		e.custom(json).id(`${global.NCH.ns()}:iebottling/${idSuffix}`)
 	},
 
+	// IE's workbench (BlueprintCraftingRecipe.getMaxCrafted) lets each ingredient in order take every matching stack, so
+	// a second identical ingredient finds nothing and the recipe makes 0 (tooling/conventions #7, briefs/gear_archery.md).
+	// Identical emitted ingredients (same item or tag and NBT) merge into one { base_ingredient, count }. The merge works
+	// on the emitted JSON, never by rebuilding Item.of(tag, n) (that collapses a tag to its first item). The recipe id is
+	// computed from the call's own inputs before this, so no id changes. Two different tags that overlap (a tag and one
+	// of its items) are not merged and can still starve each other.
+	_mergeBlueprintInputs(jsonInputs) {
+		var merged = [], byKey = {}
+		jsonInputs.forEach(j => {
+			var wrapped = j != null && j.base_ingredient !== undefined
+			var ing = wrapped ? j.base_ingredient : j
+			var cnt = wrapped ? (j.count || 1) : 1
+			var key = JSON.stringify(ing)
+			if (Object.prototype.hasOwnProperty.call(byKey, key)) merged[byKey[key]].count += cnt
+			else { byKey[key] = merged.length; merged.push({ base_ingredient: ing, count: cnt }) }
+		})
+		return merged.map(m => m.count > 1 ? m : m.base_ingredient)
+	},
+
 	ieBlueprint(outputs, inputs, category, e, idOverride) {
 		if (!global.has('immersiveengineering')) return global.NCH._skip('immersiveengineering')
-	  if (!e) throw new Error('ieBlueprint called without event object!')
-	  if (!outputs || !inputs) throw new Error('ieBlueprint called without inputs or outputs!')
-	  if (!category) throw new Error('ieBlueprint called without a category!')
-	  if (!Array.isArray(inputs)) throw new Error('ieBlueprint requires inputs to be an array!')
+		if (!e) throw new Error('ieBlueprint called without event object!')
+		if (!outputs || !inputs) throw new Error('ieBlueprint called without inputs or outputs!')
+		if (!category) throw new Error('ieBlueprint called without a category!')
+		if (!Array.isArray(inputs)) throw new Error('ieBlueprint requires inputs to be an array!')
 
-	  var idSuffix = idOverride ?? global.NCH.toId(outputs, inputs, category)
-	  var ctx = 'ieBlueprint/' + category + ' ' + idSuffix
+		var idSuffix = idOverride ?? global.NCH.toId(outputs, inputs, category)
+		var ctx = 'ieBlueprint/' + category + ' ' + idSuffix
 
-	  const json = {
-	      type: 'immersiveengineering:blueprint',
-	      category: category,
-	      // NBT-aware: an input/result may be a KubeJS Item.of('id','{nbt}'), a
-	      // { item, nbt } shorthand, or a raw { type:'forge:partial_nbt'|'forge:nbt', ... }
-	      // ingredient. Plain items/tags are unchanged. IE's IngredientWithSize honours
-	      // forge:partial_nbt/forge:nbt natively and the workbench matches NBT-aware.
-	      inputs: inputs.map((i, idx) => {
-	          return global.NCH._nbtItemJson(i, { countMode: 'base_ingredient', role: 'input', context: ctx + ' input[' + idx + ']' })
-	      }),
-	      result: global.NCH._nbtItemJson(outputs, { countMode: 'flat', allowTag: false, role: 'result', context: ctx + ' output' })
-	  }
+		const json = {
+				type: 'immersiveengineering:blueprint',
+				category: category,
+				// NBT-aware: an input/result may be a KubeJS Item.of('id','{nbt}'), a
+				// { item, nbt } shorthand, or a raw { type:'forge:partial_nbt'|'forge:nbt', ... }
+				// ingredient. Plain items/tags are unchanged. IE's IngredientWithSize honors
+				// forge:partial_nbt/forge:nbt natively and the workbench matches NBT-aware.
+				inputs: global.NCH._mergeBlueprintInputs(inputs.map((i, idx) => {
+						return global.NCH._nbtItemJson(i, { countMode: 'base_ingredient', role: 'input', context: ctx + ' input[' + idx + ']' })
+				})),
+				result: global.NCH._nbtItemJson(outputs, { countMode: 'flat', allowTag: false, role: 'result', context: ctx + ' output' })
+		}
 
-	  e.custom(json).id(`${global.NCH.ns()}:blueprint/${category}/${idSuffix}`)
+		e.custom(json).id(`${global.NCH.ns()}:blueprint/${category}/${idSuffix}`)
 	},
 
 	// Immersive Engineering Sawmill (immersiveengineering:sawmill).
@@ -2908,9 +3186,9 @@ global.NCH = {
 	//
 	// LIMITATION: this only does the main result. Secondary outputs (sawdust / bark) and
 	// the "stripped" result CANNOT be added here - kubejs-immersive-engineering's
-	// SawmillRecipeSchema serialises the `secondaries` array in a shape IE's own serializer
+	// SawmillRecipeSchema serializes the `secondaries` array in a shape IE's own serializer
 	// rejects ("Missing stripping, expected to find a Boolean"). For those, write a datapack
-	// json (see development/patcherMod/src/main/resources/data/creativeengineering/recipes/sawmill/*.json
+	// json (see development/creativeCommon/src/main/resources/data/creativeengineering/recipes/sawmill/*.json
 	// or kubejs/data/creativeengineering/recipes/sawmill/<id>.json), which loads through IE
 	// directly and bypasses the broken schema.
 	ieSawmill(output, input, e, idOverride, opts) {
@@ -2943,40 +3221,40 @@ global.NCH = {
 
 	pcPressureChamber(outputs, inputs, pressure, e, idOverride) {
 		if (!global.has('pneumaticcraft')) return global.NCH._skip('pneumaticcraft')
-		  if (!e) throw new Error('pcPressureChamber called without event object!')
-		  if (!outputs || !inputs) throw new Error('pcPressureChamber called without inputs or outputs!')
+			if (!e) throw new Error('pcPressureChamber called without event object!')
+			if (!outputs || !inputs) throw new Error('pcPressureChamber called without inputs or outputs!')
 
-		  var idSuffix = idOverride ?? global.NCH.toId(outputs, inputs, "pressure")
-		  var ctx = 'pcPressureChamber ' + idSuffix
+			var idSuffix = idOverride ?? global.NCH.toId(outputs, inputs, "pressure")
+			var ctx = 'pcPressureChamber ' + idSuffix
 
-		  const json = {
-		      type: 'pneumaticcraft:pressure_chamber',
-		      inputs: (Array.isArray(inputs) ? inputs : [inputs]).map((i, idx) => {
-		          return global.NCH._itemJson(i, { countMode: 'stacked_item', context: ctx + ' input[' + idx + ']' })
-		      }),
-		      pressure: pressure,
-		      results: (Array.isArray(outputs) ? outputs : [outputs]).map((o, idx) => {
-		          return global.NCH._itemJson(o, { countMode: 'flat', allowTag: false, context: ctx + ' result[' + idx + ']' })
-		      })
-		  }
+			const json = {
+					type: 'pneumaticcraft:pressure_chamber',
+					inputs: (Array.isArray(inputs) ? inputs : [inputs]).map((i, idx) => {
+							return global.NCH._itemJson(i, { countMode: 'stacked_item', context: ctx + ' input[' + idx + ']' })
+					}),
+					pressure: pressure,
+					results: (Array.isArray(outputs) ? outputs : [outputs]).map((o, idx) => {
+							return global.NCH._itemJson(o, { countMode: 'flat', allowTag: false, context: ctx + ' result[' + idx + ']' })
+					})
+			}
 
-		  e.custom(json).id(`${global.NCH.ns()}:pcpressurechamber/${idSuffix}`)
+			e.custom(json).id(`${global.NCH.ns()}:pcpressurechamber/${idSuffix}`)
 	},
 
 	pcExplosionCrafting(output, input, lossRate, e, idOverride) {
 		if (!global.has('pneumaticcraft')) return global.NCH._skip('pneumaticcraft')
-		  if (!e) throw new Error('pcExplosionCrafting called without event object!')
-		  var idSuffix = idOverride ?? global.NCH.toId(output, input, "explosion")
-		  var ctx = 'pcExplosionCrafting ' + idSuffix
+			if (!e) throw new Error('pcExplosionCrafting called without event object!')
+			var idSuffix = idOverride ?? global.NCH.toId(output, input, "explosion")
+			var ctx = 'pcExplosionCrafting ' + idSuffix
 
-		  const json = {
-		      type: 'pneumaticcraft:explosion_crafting',
-		      input: global.NCH._itemJson(input, { countMode: 'none', context: ctx + ' input' }),
-		      results: [global.NCH._itemJson(output, { countMode: 'flat', allowTag: false, context: ctx + ' output' })],
-		      loss_rate: lossRate
-		  }
+			const json = {
+					type: 'pneumaticcraft:explosion_crafting',
+					input: global.NCH._itemJson(input, { countMode: 'none', context: ctx + ' input' }),
+					results: [global.NCH._itemJson(output, { countMode: 'flat', allowTag: false, context: ctx + ' output' })],
+					loss_rate: lossRate
+			}
 
-		  e.custom(json).id(`${global.NCH.ns()}:pcexplosioncrafting/${idSuffix}`)
+			e.custom(json).id(`${global.NCH.ns()}:pcexplosioncrafting/${idSuffix}`)
 	},
 
 	// NOTE: itemOutput/fluidOutput/itemInput/fluidInput are each individually guarded
@@ -3102,10 +3380,10 @@ console.log('Neo Craft Helper finished')
 // can't abort the rest of this script or, worse, every listener registered
 // after it in the same ServerEvents.recipes pass.
 Object.keys(global.NCH).forEach((key) => {
-  if (key.startsWith('_')) return
-  if (typeof global.NCH[key] !== 'function') return
-  const original = global.NCH[key]
-  global.NCH[key] = function () {
+	if (key.startsWith('_')) return
+	if (typeof global.NCH[key] !== 'function') return
+	const original = global.NCH[key]
+	global.NCH[key] = function () {
 	var args = arguments
 	try {
 		return original.apply(global.NCH, args)
@@ -3120,3 +3398,7 @@ Object.keys(global.NCH).forEach((key) => {
 	}
 	}
 })
+
+// AXE: the axe tag for tool slots (R.AXE). A getter, defined after the safety net walks the keys, because the dicts
+// do not exist yet when this file loads; forPack copies it as a getter too.
+Object.defineProperty(global.NCH, 'AXE', { get: () => global.item.any_axe, enumerable: true })

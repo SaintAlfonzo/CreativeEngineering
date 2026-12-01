@@ -1,10 +1,22 @@
 # Texture sources
 
 Where every pack-owned texture came from, the texture rule, and the textures that break it. One row per texture in
-[texture_sources/ledger.tsv](texture_sources/ledger.tsv) (generated); the hand-kept part is
-[texture_sources/sources.tsv](texture_sources/sources.tsv). Audit started 2026-11-13.
+[texture_sources/ledger.csv](texture_sources/ledger.csv) (generated); the hand-kept part is
+[texture_sources/sources.csv](texture_sources/sources.csv). Audit started 2026-11-13.
 
 ## 0. At a glance (2026-11-13)
+
+<!-- generated:status_index begin open_work sha1=6570adee0e96 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 3), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `textures/tools #2` | Planned | C | Swap the AI echo tool textures |
+| `textures/tools #3` | Planned | C | Redo the AI-transformed textures with the owner's tools |
+| `textures/tools #4` | Planned | none | Owner confirms the textures with no provenance evidence |
+<!-- generated:status_index end open_work -->
+
+**Tool.** The owner's texture tools (palette swap, combine, painter, editor, scale) are documented in [texture_tools.md](texture_tools.md). With dev mode on, a Run offers a provenance row for `texture_sources/sources.csv` (source, tool, use) and reminds to rerun `python3 tools/texture_provenance.py --write`; the row is appended only on confirm.
 
 2743 PNGs under `development/**/textures` and `kubejs/assets/**/textures` (build output skipped).
 
@@ -18,23 +30,35 @@ Where every pack-owned texture came from, the texture rule, and the textures tha
 Contact sheets: [swap and redo](texture_sources/sheet_swap_redo.png),
 [confirm, edited or unmatched](texture_sources/sheet_confirm_painted.png) (pixels off any clean recolour, or no
 source found), [confirm, clean recolours](texture_sources/sheet_confirm_recolour.png) (a human sprite in new
-colours, tool unknown).
+colors, tool unknown).
+
+Owner questions per item (source, palette, tool), for `textures/tools #2` to `#4`:
+[owner_questions.csv](texture_sources/owner_questions.csv) (2026-11-22; the ledger now has 21 redo and 385 confirm rows).
+
+Placeholder textures waiting for owner art (copied human art, S2 ruling 2026-11-22; agents append):
+[art_needed_2026-11-22.csv](texture_sources/art_needed_2026-11-22.csv).
 
 No texture in the pack is image-model output. The session logs show no freehand drawing into a texture: every AI
-hand on a texture was a script that recoloured, shifted, greyed or split a human sprite. Shape-drawing calls in the logs
+hand on a texture was a script that recoloured, shifted, grayed or split a human sprite. Shape-drawing calls in the logs
 were preview and contact sheets only.
 
 ## 1. The texture rule
 
-- Every texture is human-made: upstream or vanilla art used under its licence, or the owner's own drawing.
+- Every texture is human-made: upstream or vanilla art used under its license, or the owner's own drawing.
 - Or it is made from human art by the owner's tools, on a source and palette a human picked:
   `textureswapper/palette_swap.py` (recolour, bulk recolour), `combine_tex.py` (layering), `scale_tex.py` and
-  `upscale_sprites.py` (nearest-neighbour scaling). `textureswapper/` is the owner's local folder (git-ignored).
+  `upscale_sprites.py` (nearest-neighbor scaling). `textureswapper/` is the owner's local folder (git-ignored).
   Scripts that only call these tools count (`make_seasoning.py`, `make_salt.py`, `make_psugar.py`, `gen_jam_art.py`).
+  `palette_swap.py` fixes (2026-11-22, TODO `textures/food #10`, ruling R5 of plan_unblocked_batch_1121.md): new
+  `--even` (even rank spacing; a palette larger than the source is split into one run per source shade and the run's
+  most-used color is taken, so non-monotonic palette colors such as dark reds among browns are no longer skipped) and
+  `--interpolate` now also blends when the palette has as many colors as the source or more (run means). Without
+  either flag the output is unchanged. No texture was regenerated: the owner reruns on their palettes and reviews.
+  Test: `tools/test_palette_swap.sh` (in `check_all.py`).
 - Not allowed: AI-drawn pixels, AI-chosen palettes or ramps, and one-off AI scripts that transform pixels themselves
   (hue shifts, brightness maps, greyscale splits) instead of going through the tools above.
-- Every texture that is not a plain upstream copy gets a row in `sources.tsv` in the same session: source file(s) and
-  jar, tool, and what it is used for. Rerun `python3 tools/texture_provenance.py` after adding or changing textures.
+- Every texture that is not a plain upstream copy gets a row in `sources.csv` in the same session: source file(s) and
+  jar, tool, and what it is used for. Rerun `python3 tools/texture_provenance.py --write` after adding or changing textures.
 
 ## 2. Statuses and what to do
 
@@ -43,7 +67,7 @@ were preview and contact sheets only.
 | ok | upstream, vanilla, mojang-26.1, human, owned-tool | none |
 | swap | ai-drawn, or ai-transform the owner wants replaced | new art by the owner, or a fresh owned-tool derivation from a human sprite |
 | redo | ai-transform | rerun from the recorded source with `palette_swap.py` / `combine_tex.py`; the result usually looks the same |
-| confirm | unknown, mixed | owner says who made it and how; the answer becomes a `sources.tsv` row |
+| confirm | unknown, mixed | owner says who made it and how; the answer becomes a `sources.csv` row |
 
 ## 3. How the ledger is built
 
@@ -53,14 +77,14 @@ were preview and contact sheets only.
    `disabledmods/`, `jar_archive/`, `DecompiledMods/`, `*_upstream/`, member `libs/`, vanilla 1.19.2, resource pack zips;
    about 155k textures; the pack's own jars are skipped) is indexed by RGBA content. Same pixels = `copy`.
 2. **Recolour test.** Otherwise a third-party sprite with the same alpha silhouette (for opaque squares, one sharing a
-   name word) is compared colour by colour. Every source colour going to exactly one output colour = `recolour`
+   name word) is compared color by colour. Every source color going to exactly one output color = `recolour`
    (`consistency=1.000`); pixels that break that map = `edited`, with the count in `offmap_px`. No candidate =
-   `unmatched`. A match from an unrelated file (`unchanged=0.00`, different name) is a lead, not proof: few-colour
+   `unmatched`. A match from an unrelated file (`unchanged=0.00`, different name) is a lead, not proof: few-color
    sources recolour onto almost anything.
 3. **Session logs.** Claude Code transcripts (`~/.claude/projects/...`, from 2026-10-14; earlier work has none) are
    scanned for tool calls that name the file: `owned` (called the owner's tools), `paint` (ad-hoc pixel code that
    saved images), `script` (a generator). The current audit's own calls are skipped.
-4. **sources.tsv** rows override 1 to 3 (first matching glob wins). Rows it does not cover get an automatic origin:
+4. **sources.csv** rows override 1 to 3 (first matching glob wins). Rows it does not cover get an automatic origin:
    copy = upstream/vanilla ok; owned-only evidence = owned-tool ok; paint without owned = ai-transform redo;
    anything else = confirm.
 
@@ -71,26 +95,26 @@ made by an AI script look the same; those stay `confirm`. Mojang 26.1 files are 
 
 | Texture | What it is | Source | Note |
 |---|---|---|---|
-| Creative Equipment `item/echo_axe`, `echo_pickaxe`, `echo_shovel`, `echo_hoe` (+ `.mcmeta`) | 12-frame animated strips | vanilla `diamond_<tool>` shape | Owner flagged. Frame 0 is an exact one-colour-to-one-colour recolour of the vanilla diamond tool, so not freehand, but `tools/echo_texture.py` (AI-written) picked the 12-step glow ramp and which pixels glow. Replace: owner draws frame 0 in the ramp colours (or a `palette_swap.py` of the diamond tool onto a human-picked echo palette), then `echo_texture.py animate` only steps the ramp |
+| Creative Equipment `item/echo_axe`, `echo_pickaxe`, `echo_shovel`, `echo_hoe` (+ `.mcmeta`) | 12-frame animated strips | vanilla `diamond_<tool>` shape | Owner flagged. Frame 0 is an exact one-color-to-one-color recolour of the vanilla diamond tool, so not freehand, but `tools/echo_texture.py` (AI-written) picked the 12-step glow ramp and which pixels glow. Replace: owner draws frame 0 in the ramp colors (or a `palette_swap.py` of the diamond tool onto a human-picked echo palette), then `echo_texture.py animate` only steps the ramp |
 
 ## 5. Redo: AI transforms of human art
 
 | Texture(s) | Source (human) | How it was made | Redo with |
 |---|---|---|---|
-| Rustic member `block/glowing_calamari_crate_side`, `_top` | Rustic Delight 1.7.0 `calamari_crate_side`, `_top` | ad-hoc brightness remap onto the Glowing Calamari colours (14 to 14 colours, wood unchanged) | `palette_swap.py` with the calamari shades only, glow ink sac palette. Owner flagged; the plain Calamari Crate is an exact Rustic copy (ok) |
-| `kubejs/assets/wares/textures/block/*` (cardboard box, package sides) | Wares packages and boxes; Dustrial Decor cardboard colours | `make_cardboard.py` own remap with a tape mask | `palette_swap.py` (`--drop` for the tape) |
-| Creative Compat `block/weathered_cardboard_box` | Design and Decor box sheet | `make_cardboard.py` greying | `palette_swap.py` onto a grey palette |
-| `kubejs/assets/solapplepie/textures/items/lunchbox_dye/*` (8) | the four lunchbox looks | `gen_lunchbox_looks.py` greyscale split into dye base + overlay | `palette_swap.py` onto a grey ramp for the base; overlay by hand or `combine_tex.py` |
+| Rustic member `block/glowing_calamari_crate_side`, `_top` | Rustic Delight 1.7.0 `calamari_crate_side`, `_top` | ad-hoc brightness remap onto the Glowing Calamari colors (14 to 14 colors, wood unchanged) | `palette_swap.py` with the calamari shades only, glow ink sac palette. Owner flagged; the plain Calamari Crate is an exact Rustic copy (ok) |
+| `kubejs/assets/wares/textures/block/*` (cardboard box, package sides) | Wares packages and boxes; Dustrial Decor cardboard colors | `make_cardboard.py` own remap with a tape mask | `palette_swap.py` (`--drop` for the tape) |
+| Creative Engineering `block/weathered_cardboard_box` | Design and Decor box sheet | `make_cardboard.py` graying | `palette_swap.py` onto a gray palette |
+| `kubejs/assets/solapplepie/textures/items/lunchbox_dye/*` (8) | the four lunchbox looks | `gen_lunchbox_looks.py` greyscale split into dye base + overlay | `palette_swap.py` onto a gray ramp for the base; overlay by hand or `combine_tex.py` |
 | Canned food: CD `canned_cabbage` (8 px edited), `canned_carrot`; `canned_goods` `canned_fish`, `canned_mushrooms` | Canned Goods can sprites | ad-hoc recolour (2026-10-21) | `palette_swap.py` from the Canned Goods can |
 | CD `item/cornmeal` | Create `wheat_flour` | ad-hoc recolour | `palette_swap.py` |
 | CD `item/wooden_bucket`, `wooden_water_bucket` | a bucket sprite (nearest matches Extra Delight / Everything Copper buckets, about 57 px off-map) | ad-hoc pixel edits (2026-10-30) | owner check: most likely needs own art |
 | CD `block/dough_block/cucumber_dough_block` | another dough block (match is a lead only) | ad-hoc recolour (2026-11-04) | `palette_swap.py` from the dough block the family uses |
 | `kubejs/assets/vintagedelight` `item/cucumber_dough`, `cucumber_noodles` | Vintage KOTS `cucumber_dough`; Farmer's Delight `raw_pasta` | ad-hoc recolour | `palette_swap.py` |
 | Hearth member `block/sunflower_stem` | a stem sprite (match is a lead only) | ad-hoc recolour (2026-11-09) | `palette_swap.py` |
-| `kubejs/assets/beautify` `blocks/hanging_pot` | Beautify `hanging_pot` (36 px changed) | colour-map `putpixel` script | `palette_swap.py --drop`, or `combine_tex.py` |
-| Brewin' member `gui/keg` | Brewin' and Chewin' 4.5.0 `gui/keg` (98 % unchanged) | ad-hoc pixel edit of the GUI | owner check: hand edit in an image editor |
+| `kubejs/assets/beautify` `blocks/hanging_pot` | Beautify `hanging_pot` (36 px changed) | color-map `putpixel` script | `palette_swap.py --drop`, or `combine_tex.py` |
+| Brewin' member `gui/keg` | Brewin' & Chewin' 4.5.0 `gui/keg` (98 % unchanged) | ad-hoc pixel edit of the GUI | owner check: hand edit in an image editor |
 
-The full list with the matched source per file: `ledger.tsv` rows with status `redo`.
+The full list with the matched source per file: `ledger.csv` rows with status `redo`.
 
 ## 6. Confirm: owner to say
 
@@ -105,7 +129,7 @@ pixels no recolour explains, or no source found.
 | Creative Delight `item/` (cans, baking sheet, cake pan, teas, syringe) | 53 | 40 recolour, 11 edited, 2 unmatched | per file; `sample_syringe` has a working copy in `textureswapper/tex/` |
 | Canned golem coats (`kubejs/assets/creativedelight/textures/entity/canned_golem`) | 15 | recolours of Canned Goods' golem | tool? |
 | Creative Equipment shields | 14 | recolours of vanilla shield; `_nopattern` 2 to 21 px edited; felsic 19 to 21 px | hand-edited? |
-| Creative Equipment GUI tints (`gui/*_tint.png`) | 12 | unmatched, 27x9 armour-stripe swatches | who drew them? |
+| Creative Equipment GUI tints (`gui/*_tint.png`) | 12 | unmatched, 27x9 armor-stripe swatches | who drew them? |
 | More Mooblooms coats | 11 | unmatched | README says "drawn for this mod": by the owner? `sunbloom` was recoloured from allium by `make_dandelion_texture.py` |
 | Lunchbox looks (copper, iron, netherite + outlines) | 5 | recolours of Spice of Life's lunchbox; outlines unmatched | owner's art? (hand-named working file `ntherite_lunchbox_outline.png`) |
 | Farmer's Delight cutting boards (stone, wood) | 11 | recolours of FD's board, stone ones edited | tool? |
@@ -117,7 +141,7 @@ pixels no recolour explains, or no source found.
 
 ## 7. Derived textures: sources and use
 
-Every owned-tool texture's source, tool and use is in `sources.tsv` (families) and `ledger.tsv` (per file, columns
+Every owned-tool texture's source, tool and use is in `sources.csv` (families) and `ledger.csv` (per file, columns
 `source`, `tool`, `used_for`). Families recorded so far:
 
 | Family | Source | Tool | Used for |
@@ -125,7 +149,7 @@ Every owned-tool texture's source, tool and use is in `sources.tsv` (families) a
 | Seasoned overlays (CD `item/seasoned/*`) | The Salt's salted overlay shape; palettes from Brewin' cheese, FD onion, Veggies garlic, vanilla sugar, Ender's void pepper | `palette_swap.py` (`make_seasoning.py`) | overlay drawn over a seasoned dish |
 | Pink salt (`kubejs/assets/salt`, Vintage `block/salt`) | The Salt 1.2.4.1 shapes; Vintage Delight pink salt palette | `palette_swap.py` (`make_salt.py`); lamp side = recolour + upstream wood combined | The Salt's blocks, ores, cauldron, lamp, items; Salt Layer |
 | Powdered Sugar Block | vanilla moss block; powdered sugar item palette | `palette_swap.py` (`make_psugar.py`) | Powdered Sugar Block |
-| Pack jam line (Vintage member jars, jellos, jam / jello blocks, interiors) | Fruits Delight jar, jam, jello textures; one colour sample per jam | `palette_swap.py` (`gen_jam_art.py`) | jam jars, jellos, jam and jello blocks, mason jar fillings |
+| Pack jam line (Vintage member jars, jellos, jam / jello blocks, interiors) | Fruits Delight jar, jam, jello textures; one color sample per jam | `palette_swap.py` (`gen_jam_art.py`) | jam jars, jellos, jam and jello blocks, mason jar fillings |
 | Glowing Calamari items (CD) | Rustic calamari, slice, roll; glow ink sac palette; rice layer combined back | `palette_swap.py` (art notice) | Glowing Calamari, Slice, Roll |
 | Cardboard Box and Package items | owner's drafts | by hand | Wares items |
 

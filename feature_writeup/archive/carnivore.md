@@ -5,13 +5,15 @@
 
 Investigation written 2026-10-30 for TODO `largecontent/mod-additions #12` (the Carnivore part; the Barbeque's Delight
 report is its batch sibling). **Nothing is built.** Jar: `devmods/toBackport/carnivore-1.5.0.jar` (Forge 1.20.1).
-Licence **All Rights Reserved**, so a port is needed and it takes the donor-jar route (upstream jar unmodified, our own
-code written from behaviour). Short name in this file: Carnivore. Test prefix: `CRN-`.
+License **All Rights Reserved**, so a port is needed and it takes the donor-jar route (upstream jar unmodified, our own
+code written from behavior). Short name in this file: Carnivore. Test prefix: `CRN-`.
 
 Scope rule: integration adds no recipe or mechanic that is not in the mod or defined by a pack rule unless the owner
 asks for it by name. Upstream bugs are fixed.
 
 ## 0. At a glance
+
+**README index entry, moved here 2026-11-16 (owner ruling D6).** Feature: Carnivore 1.5.0 (Forge 1.20.1, ARR, 36 mob meats dropped by code from 19 vanilla + 8 Alex's Mobs mobs; overlap with Hostile, Ocean, Miner's, Nether's Delight drops and the tentacle removal, 11 upstream bugs). Status: archived 2026-10-30: will not be ported, features will not be added
 
 | Part | Where | Status |
 |---|---|---|
@@ -26,7 +28,7 @@ asks for it by name. Upstream bugs are fixed.
   prefixed `PMF`). `loaderVersion [47,)`, `minecraft [1.20.1,1.21)`. Decompiled to `DecompiledMods/carnivore-1.5.0/`.
 - **Licence:** `license="All Rights Reserved"` in `mods.toml`. Route as for Miner's Delight (memory
   `miners-delight-backport-plan`, skill `port` step 2): donor jar kept unmodified in `carnivore_upstream/`, our code
-  written from the behaviour described here, never translated from the decompile, no upstream files shipped in our jar.
+  written from the behavior described here, never translated from the decompile, no upstream files shipped in our jar.
 - **Dependencies:** declares only Forge and Minecraft. Uses Farmer's Delight without declaring it (cutting board and
   cooking pot recipe types, knife ids) and Alex's Mobs entity ids as plain strings (no hard dependency). Inside Creative
   Delight both are present.
@@ -232,7 +234,7 @@ Route (D1, recommended): no Java. The items are plain foods plus one on-eat tele
 as loot, so the port is the feature_porting tier "KubeJS / data" inside the Creative Delight tree (memory
 `creative-delight-routing`): items under the `carnivore` namespace in `development/creativeDelight/src/main/resources/kubejs_startup/carnivore/`,
 server scripts in `kubejs/data/creativedelight/kubejs/carnivore/`. Textures and lang come from the donor jar in
-`carnivore_upstream/` through patcherMod's donor reader (as Farmer's Structures, note [farmers-structures-donor](../agent_notes/farmers-structures-donor.md)).
+`carnivore_upstream/` through Creative Common's donor reader (as Farmer's Structures, note [farmers-structures-donor](../agent_notes/farmers-structures-donor.md)).
 If that reader cannot serve item textures, the fallback is a CD Java member with the Miner's donor setup (D1).
 
 | # | Step | Pack system and doc | Files |
@@ -240,7 +242,7 @@ If that reader cannot serve item textures, the fallback is a CD Java member with
 | F0 | `/dumpall`, then `/cdevgen` after F1 (dumps predate Miner's / Hostile) | note [dumpall-refresh-workflow](../agent_notes/dumpall-refresh-workflow.md) | `kubejs/exported/` |
 | F1 | Register the kept items (19 under the recommended answers to D2-D8) under `carnivore:`; mite teleport only if D5 keeps it | CD startup scripts | `kubejs_startup/carnivore/carnivore_items.js` |
 | F2 | Ids in `item_dict.js` / `food_dict.js` under meat family names (`f` names, creative_delight.md 13: exotic mob meats keep their family name) | memory `item-dict-mechanics` | `_lib/item_dict.js`, `_lib/food_dict.js` |
-| F3 | Tags via `global.tags`: `forge:raw_meats` / `food_type/raw/meat` / `food_type/cooked/meat` (not `forge:raw_meat`, note [forge-raw-meat-tag-gotcha](../agent_notes/forge-raw-meat-tag-gotcha.md)), bird and fish tags where they apply | [tag_helper.js](../../development/patcherMod/src/main/resources/kubejs_startup/creativeengineering/func/tag_helper.js) | `kubejs_startup/carnivore/` |
+| F3 | Tags via `global.tags`: `forge:raw_meats` / `food_type/raw/meat` / `food_type/cooked/meat` (not `forge:raw_meat`, note [forge-raw-meat-tag-gotcha](../agent_notes/forge-raw-meat-tag-gotcha.md)), bird and fish tags where they apply | [tag_helper.js](../../development/creativeCommon/src/main/resources/kubejs_startup/creativeengineering/func/tag_helper.js) | `kubejs_startup/carnivore/` |
 | F4 | Mob drops as LootJS entity modifiers, adult only, fire -> cooked, gate per D10 with `i.any_knife`; mooshroom swaps beef and cooked beef (B6); add the rows to the loot census | [loot.md](../loot.md), CD `miners_delight/loot.js` as the model | `kubejs/data/creativedelight/kubejs/carnivore/loot.js` |
 | F5 | Item merges: none needed if D3-D7 hold (the duplicates are never registered). If the owner keeps any, add them to [item_merges.md](../item_merges.md) and `_core/item_merges.js` | item_merges.md | |
 | F6 | Recipes through `global.NCH`: full cook set for every kept raw item (fixes B5); cooking pot Horse Mince and Insect Powder (input `arthropod` per D7) with S&D / Central Kitchen mirrors unless `_manual_only`; cutting board frogspawn; bowl remainders | [recipes_cooking.md](../recipes_cooking.md) | `kubejs/data/creativedelight/kubejs/carnivore/recipes.js` |

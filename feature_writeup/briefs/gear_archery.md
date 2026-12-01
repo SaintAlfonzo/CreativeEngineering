@@ -7,7 +7,7 @@ Feature writeup: [archery.md](../archery.md) (test prefix `AR-`, last id AR-18).
 
 | Order | Row | Status | Work |
 |---|---|---|---|
-| 1 | `tooling/conventions #7` NCH `ieBlueprint` repeated inputs | Bug | patcherMod jar helper (`neoCraftHelper.js`), rebuild + restart |
+| 1 | `tooling/conventions #7` NCH `ieBlueprint` repeated inputs | Bug | Creative Common jar helper (`neoCraftHelper.js`), rebuild + restart |
 | - | `gear/archery #2`, `#5` | Testing | built 2026-10-22, see Built, needs play |
 | - | `gear/archery #1`, `#3`, `#4` | Complete | see Built, needs play |
 
@@ -17,13 +17,17 @@ blocks two archery blueprint recipes (spectral, split arrow); it fixes 7 recipes
 ---
 
 ## tooling/conventions #7: `NCH.ieBlueprint`: repeated inputs never match
-Status **Bug** · Work: KubeJS (helper in the patcherMod jar) · id `tooling/conventions #7`
+Status **Bug** · Work: KubeJS (helper in the Creative Common jar) · id `tooling/conventions #7`
 
 ### Goal
 A blueprint recipe that lists the same ingredient more than once must be craftable in the Engineer's Workbench. Fix it
 once in the helper, not at the call sites.
 
 ### Now
+- **Built 2026-11-16** ([plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P1): `ieBlueprint` merges identical
+  inputs through `_mergeBlueprintInputs` (neoCraftHelper.js ~2885); headless test `tools/test_nch_blueprint.sh` passes
+  (fails 4/9 on the old helper). Tests: [archery.md](../archery.md) AR-19, queue SQ-AR-01, CQ-AR-01. Not run in game.
+  The points below describe the state before the fix.
 - Helper: [neoCraftHelper.js:2277-2300](../../development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js)
   `ieBlueprint(outputs, inputs, category, e, idOverride)`. It maps each input through `_nbtItemJson(..., { countMode:
   'base_ingredient' })` (line 541-600; plain inputs fall through to `_itemJson`, line 479) and emits one JSON input per
@@ -66,7 +70,7 @@ once in the helper, not at the call sites.
    recipe id changes.
 2. Leave the call sites as they are (the merge covers them). Optional: write `{ id: i.arrow, count: 4 }` in archery.js
    275-276 for readability (the `{ id, count }` form, as in blueprints.js and transport.js:76).
-3. Rebuild and install patcherMod, full restart (the helper is in the jar's `kubejs_startup/`).
+3. Rebuild and install Creative Common, full restart (the helper is in the jar's `kubejs_startup/`).
 4. archery.md 5 (file map line for `NCH.ieBlueprint`) and the AR tests below; pack_hygiene.md if it lists helper bugs.
 
 ### Ids and data
@@ -86,7 +90,7 @@ No new ids. IE `immersiveengineering:blueprint` recipe type, `IngredientWithSize
   observer, piston, thunder detector, note block, jukebox)").
 
 ### Tests
-- **AR-new1** (proposed, numbered when queued) Duplicate blueprint inputs: workbench, archery blueprint, 2 glowstone
+- **AR-new1** (numbered AR-19 2026-11-16, with AR-new2) Duplicate blueprint inputs: workbench, archery blueprint, 2 glowstone
   dust + 1 arrow -> 2 spectral arrows; 4 arrows + electrum wire -> 2 split arrows (fails before the fix).
 - **AR-new2** Redstone blueprint: 4 of one stone kind + quartz + redstone -> observer; 3 oak planks + amethyst shard +
   redstone -> note block.

@@ -10,7 +10,7 @@ Merged 2026-10-19 from 3 memories (index compaction).
 
 The pack-wide **chest loot overhaul** (cut unwanted items, redistribute, place in specific
 tables, tune frequency, vanilla + ~320 mods) is built on **LootJS** — `mods/lootjs-forge-1.19.2-2.9.1.jar`,
-already installed, hard-depends on KubeJS. That mod *is* "the kubejs loot integration"; no
+already in the pack, hard-depends on KubeJS. That mod *is* "the kubejs loot integration"; no
 "Loot Integration(s)" mod needed.
 
 **Why LootJS, not Loot Integration(s) or datapack JSON:** the user wants surgical per-item /
@@ -35,7 +35,7 @@ it edits the merged result. Datapack JSON = ~340 tables, no "remove X everywhere
 - `10_removals.js` / `20_frequency.js` / `30_redistribute.js` / `40_targeted.js` — one
   commented example each, inert until filled. `99_debug.js` — `event.enableLogging()` toggle.
 - **First real step:** run `/dumploot` (existing cmd, `kubejs/server_scripts/_lib/loot_dump.js`)
-  in a test world → `kubejs/exported/loot_tables/<ns>.json` → build the lists from it. The export is
+  in a test world -> `kubejs/exported/loot_tables/<ns>.json` -> build the lists from it. The export is
   tables as loaded (datapacks + pools mods add in code via LootTableLoadEvent) — NOT GLM output.
 
 **Key gotchas (also in README):**
@@ -55,7 +55,7 @@ Ruins `"Enable Configs"=true` / Towns & Towers / Wares `.toml`), Lightman's coin
 (`lightmanscurrency-common.lcconfig [loot]`), Domestication Innovation book injects, Allurement
 horse-armor list, BetterDungeons chest count. Listed in README.
 
-Approved plan: `/home/[REDACTED]/.claude/plans/id-like-to-implement-purring-lamport.md` (opaque name;
+Approved plan: `~/.claude/plans/id-like-to-implement-purring-lamport.md` (opaque name;
 this memory is the durable pointer). Related helper pattern: memory `item-dict-mechanics`, and the
 `global.NCH` recipe helper in `neoCraftHelper.js` that `global.LOOT` mirrors.
 
@@ -66,7 +66,7 @@ this memory is the durable pointer). Related helper pattern: memory `item-dict-m
 Built 2026-09-25. Pack-wide "remove item X from every chest" and "X shows up f× as often" knobs.
 **Pre-roll runs in game** (2026-09-27 12:00 log: 3 rules -> 7 tables, 36 entries removed; the 12:08
 /dumploot export shows the rewritten weights). The Rhino pre-roll risk points all worked. Post-roll
-(`ItemFilter.custom`, `stack.id`) is still untested. The 09-25 node harness wasn't saved.
+(`ItemFilter.custom`, `stack.id`) is still untested. The 2026-09-25 node harness wasn't saved.
 
 **2026-09-27 findings (not fixed, user to decide):** index stale (SimplyHouses + the_dirty_stuff added);
 the scope rule misses 39 container tables (untyped outside chests/, IE engineers_house declared
@@ -81,14 +81,14 @@ forEach; the vanilla lambda still reads the real pack). (2) LootJS LootType come
 CALLER passes to LootContext.Builder.create; containers, Lootr and `/loot give @s loot <table>` all
 pass CHEST, whatever the table's declared type. `/loot give` is the quick test path.
 
-**Files:** `tools/gen_loot_config.py` → `kubejs/server_scripts/loot/loot_config.json` (editable:
+**Files:** `tools/gen_loot_config.py` -> `kubejs/server_scripts/loot/loot_config.json` (editable:
 per item `remove`/`frequency` + read-only `chests`/`where` %; `patterns` `@modid`//regex/ with
 `except`; `settings.enabled/slack/log_tables`) + `loot_index.json` (generated: per item `edit`
 tables + `reach` set or `"*"`, table types). Runtime `loot/05_tuning.js` (IIFE, `global.lootTuning`).
 
 **Why pre-roll via KubeJS, not LootJS:** LootJS 2.x is a GLM — every action is post-roll, it can
 never change a weight (the old `L.reweight` helper was a no-op and was deleted). KubeJS's
-`ServerEvents.genericLootTables` → `event.modify(id, b => ...)` exposes the raw JSON (`b.pools` is
+`ServerEvents.genericLootTables` -> `event.modify(id, b => ...)` exposes the raw JSON (`b.pools` is
 the live Gson array) before parsing and re-runs on /reload. Gotchas: `modify` forces `b.type` to
 `minecraft:generic` (restore from index); on a nonexistent id it creates an empty table (throw
 inside the callback to abort); the event's `lootMap` is private and reflection is class-filtered, so
@@ -128,7 +128,7 @@ entries -> catalog `post_roll_only`, stale exports skipped, template scan cached
 Offline: `node tools/loot_tuning_sim.js` ("4 rules -> rewrote 204 tables", all checks pass).
 
 Related: [loot-system](loot-system.md) (the LootJS scaffold this sits beside), [structure-gen-framework](structure-gen-framework.md)
-(same generator → editable JSON → apply pattern).
+(same generator -> editable JSON -> apply pattern).
 
 ## loot-catalog
 
@@ -139,7 +139,7 @@ Built 2026-10-03 at the user's request ("detailed breakdown of the loottables...
 **Key facts found:**
 - 963 containers hold fixed items with no table (435 dispensers in jungle temples etc.); 164 chest-like. 151 more were converted by lootr_fixed_containers.py (only kubejs/data ports).
 - 11 dead table ids: 17 containers roll a table that doesn't exist (always empty): kaisyn forest_ruins x4, simply_houses taiga_inn (luna_structures: id) x4, terralith desert/giant_bee_hive, minecraft village_leatherworker (vanilla is village_tannery).
-- 29 tables are unused as installed (Wares and Old Guns are flagged non-container instead) (all of MES, 3 skyvillages, 7 terralith, library_md...).
+- 29 tables are unused as loaded (Wares and Old Guns are flagged non-container instead) (all of MES, 3 skyvillages, 7 terralith, library_md...).
 - Structure resolution: jigsaw walk limited to the structure's `size` (without it a house with a street jigsaw reaches the whole village). Philip's Ruins ships // comments in JSON (loads_lenient). Vanilla start pools hardcoded.
 - Tables are AS SHIPPED, before the pack's pre-roll rules; code-added pools/entries come from the /dumploot export (weights approximate).
 

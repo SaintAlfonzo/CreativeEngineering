@@ -10,7 +10,7 @@ cookie / muffin / tart / hand-pie tables, oven and bakeware recipes),
 the family calls in [cd_food.js](../../development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_food.js)
 (Creative Delight jar), `global.NCH.ceBaking` (line 1161), `fdCooking` (1074), `hammering` (1142) in
 [neoCraftHelper.js](../../development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js)
-(patcherMod jar), patcherMod `oven/` (`OvenBlockEntity`, `BakingRecipe`, `jei/OvenJeiPlugin`).
+(Creative Common jar), Creative Common `oven/` (`OvenBlockEntity`, `BakingRecipe`, `jei/OvenJeiPlugin`).
 
 ## Scope and order
 
@@ -100,7 +100,7 @@ the oven, add tools or dishes where needed, and let the oven smoke (decided 2026
   `getRecipeFor(OvenRegistry.BAKING_TYPE ...)`); JEI catalyst only for the baking category (`jei/OvenJeiPlugin.java` 45).
 - Food dump 2026-10-30 (`kubejs/exported/food/recipes.json`): 338 `farmersdelight:cooking`, 135 `minecraft:smoking`,
   84 `creativeengineering:baking`. Pot recipes with bake-like outputs (from the dump, by name):
-  - Stuffed: FD stuffed pumpkin (and Corn Delight's from cornbread), Rustic stuffed bell peppers (9 colours, and CD's
+  - Stuffed: FD stuffed pumpkin (and Corn Delight's from cornbread), Rustic stuffed bell peppers (9 colors, and CD's
     `_from_roasted` copies), Veggies stuffed bell peppers block, stuffed zucchinis, garlic stuffed mushrooms,
     Delightful stuffed cantaloupe, Fungi stuffed morels, Ender's stuffed shulker, Nether's stuffed hoglin, Miner's
     stuffed squid, Oceanic stuffed pufferfish.
@@ -135,7 +135,7 @@ the dishes above from the dump (verified by name, not by dict key; check each ke
 ### Decisions
 - Smoking route: **KubeJS mirror** (no Java, JEI pages for free, `/reload`) over a Java fallback in
   `OvenBlockEntity.getMatchingRecipe` (needs a BakingRecipe wrapper, a JEI catalyst for the smoking category and a
-  patcherMod rebuild). The CfB oven already smokes through `CfbOvenSmokingMixin` (oven.md 2.8).
+  Creative Common rebuild). The CfB oven already smokes through `CfbOvenSmokingMixin` (oven.md 2.8).
 - Move or mirror pot dishes: **move** (family call removes the pot recipe) for stuffed dishes and baked stews;
   **keep** pot-only for soups, mashes, pancakes.
 - Bakeware for stuffed dishes: **baking sheet**; stews and casseroles: **baking dish** (`#30`).
@@ -181,7 +181,7 @@ A final crafting pattern for the oven that clashes with no other recipe.
 (`i.bricks`, 2171), `minecraft:furnace` (`i.furnace`), FD stove `farmersdelight:stove`.
 
 ### Decisions
-- Pattern: **`PPP / BFB / BBB` with F = furnace** (reads as an oven, no clash with the stove's campfire centre), or keep
+- Pattern: **`PPP / BFB / BBB` with F = furnace** (reads as an oven, no clash with the stove's campfire center), or keep
   the current one if the clash check is clean. Owner's call.
 
 ### Gotchas

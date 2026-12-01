@@ -1,0 +1,150 @@
+# Scratch queue rows KT (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/KT.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title Cooking for Blockheads in Creative Delight, 2026-10-31 ([kitchen.md](../kitchen.md) 2.7, 9; TODO `cooking/kitchen #22`)
+@@date 2026-10-31
+@@jars creativecommon creativedelight
+@@sources feature_writeup/kitchen.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/Compartments.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CompartmentPacks.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/MemberConfigMove.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/packs/cookingforblockheads development/creativeDelight/src/main/resources/assets/creativedelight development/creativeDelight/src/main/resources/data/creativedelight/tags development/creativeDelight/src/main/resources/data/creativedelight/loot_tables development/creativeDelight/build.gradle tools/kitchen_probe development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/cookingforblockheads development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java kubejs/data/creativedelight/kubejs/cookingforblockheads kubejs/assets/creativedelight/kubejs/cookingforblockheads development/creativeDelight/src/main/resources/data/creativedelight/swaps/merges_cookingforblockheads.json kubejs/data/creativedelight/kubejs/creativedelight/kitchen_tags.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
+@@prep spawn-animals=true
+@@text
+@@text Jars: Creative Common (CfB mixins removed) and Creative Delight (nests the new `blockheadsAdditions`) installed together
+@@text 2026-10-31 16:29. The server half reruns SQ-KT-01 / -02 (`/kttest`) and `/kctest` against the moved code.
+@@text
+@@table
+## SQ-KT-22 | Cooking for Blockheads member boots
+@group A
+@commands boot
+@pass `Done (`; mod list has `blockheads_additions`; no mixin error naming `BlockStateCounterTopperMixin`, `CfbOven*`, `CfbCorner*`; no `Duplicate capability key` / `creativeengineering:corner_storage` error; `config/blockheads_additions-common.toml` written with `[kitchen]`; no `[blockheads_additions] could not add the wood racks`
+@fails a mixin error: SRG names; duplicate capability: the old Creative Common still in `mods/`; rack error: `BARacks.addValidBlocks` field name
+@from batches/r1101/p1_server.qb passed
+# Creative Delight compartment since r1118 (judge-8, 2026-11-18): blockheads_additions is now CD's cookingforblockheads compartment (CfbCompartment)
+bootexpect \[creativedelight\] compartments: cookingforblockheads on
+bootreject (Mixin apply failed|InvalidInjectionException).*(BlockStateCounterTopperMixin|CfbOven|CfbCorner)
+bootreject Duplicate capability key
+bootreject creativeengineering:corner_storage
+bootreject \[creativedelight/cookingforblockheads\] could not add the wood racks
+shell grep -q "^\s*\[cookingforblockheads\]" config/creativedelight-common.toml
+
+## SQ-KT-23 | 40 wood racks: recipes, slab tag, mineable
+@group A
+@commands recipe probe (RecipeManager id dump) and `/dumptags`
+@pass 40 `creativedelight:shaped/<wood>_spice_rack` / `_tool_rack` recipes; `cookingforblockheads:spice_rack` and `tool_rack` take `#creativedelight:rack_slabs/other`, which holds no `minecraft:oak_slab` but holds `quark:blossom_planks_slab`; the 40 racks in `#minecraft:mineable/axe`
+@fails `kitchen.js` errors in `/kubejs errors`; `CD.on('blockheads_additions')` false (member switch)
+@from batches/r1101/p1_server.qb
+@reviewed 2026-11-16
+> cdevtest recipes _spice_rack
+> cdevtest recipes _tool_rack
+> cdevtest tag item creativedelight:rack_slabs/other
+> cdevtest tag block minecraft:mineable/axe
+> cdevtest rdetail cookingforblockheads:spice_rack
+count verb=recipes id=creativedelight:shaped/[a-z_]+_spice_rack result= >= 20
+count verb=recipes id=creativedelight:shaped/[a-z_]+_tool_rack result= >= 20
+expect verb=tag kind=item tag=creativedelight:rack_slabs/other .*ids=\S*quark:blossom_planks_slab
+reject verb=tag kind=item tag=creativedelight:rack_slabs/other .*ids=(\S*,)?minecraft:oak_slab(,|$)
+expect verb=tag kind=block tag=minecraft:mineable/axe .*ids=\S*spice_rack
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-KT-24 | oak spice rack block entity keeps and drops items
+@group A
+@commands `/setblock` an oak wall, `/setblock ~ ~ ~ cookingforblockheads:oak_spice_rack[facing=north]`; `/data get block ~ ~ ~`; put an item in through `/data merge block ~ ~ ~ {ItemHandler:{Items:[{Slot:0,id:"minecraft:sugar",Count:1b}]}}` (`/item replace` refuses it: not a Container); break it with a bot
+@pass block entity data present (CfB's spice rack items list); the sugar drops with the rack
+@fails no block entity: the BE type's valid blocks (SQ-KT-22 rack error)
+@from batches/r1101/p1_server.qb
+> setblock 40 -60 1 minecraft:oak_planks
+# creativedelight:oak_spice_rack since r1118 (judge-8, 2026-11-18): the wood racks moved to Creative Delight's namespace
+> setblock 40 -60 0 creativedelight:oak_spice_rack[facing=north]
+> data get block 40 -60 0
+# BF-FIX judge r1130w2 2026-11-30: /item replace refuses the rack (Forge ItemHandler cap, not a Container: "not a container"); data merge sets the slot (as 2026-11-01 KT-24b)
+> data merge block 40 -60 0 {ItemHandler:{Items:[{Slot:0,id:"minecraft:sugar",Count:1b}]}}
+> data get block 40 -60 0
+expect minecraft:sugar
+> kill @e[type=item]
+> setblock 40 -60 0 minecraft:air destroy
+sleep 2
+> execute positioned 40 -60 0 as @e[type=item,distance=..3] run data get entity @s Item.id
+expect "minecraft:sugar"
+> kill @e[type=item]
+
+## SQ-KT-25 | /kttest and /kctest against the moved code
+@group A
+@commands copy `tools/kitchen_probe/cfb_kitchen_probe.js` and `cfb_corner_probe.js`, `/kttest`, `/kctest`
+@pass kt 34 of 34 (2026-11-01; the old KT-15d / KT-17 expectation fails pass since), kc 9 of 9; the oven checks KT-01 and KT-04a/b need the oven's chunk ticking (forceload plus a bot, below)
+@fails probe updated 2026-10-31 (`BAConfig`); a class-not-found: the member jar not nested
+@from batches/r1101/p1_server.qb
+@reviewed 2026-11-30
+# r1130w2 (2026-11-30): the probes build at x -2..13, z -2..4 (chunks -1..0); with no player or forceload there the oven
+# never ticked (KT-01 burnTime 0/0, KT-04a/b no bottles); forceload and a bot keep the area ticking
+> forceload add -16 -16 15 15
+> execute unless entity kt25 run pbot spawn kt25 6 -60 10 minecraft:overworld survival
+sleep 3
+> kttest
+sleep 20
+> kctest
+sleep 10
+count \[kttest\] PASS >= 34
+reject \[kttest\] FAIL
+count \[kctest\] PASS >= 9
+look kt 34 of 34, kc 9 of 9; a KT-01 / KT-04 FAIL on this ticking area is a product fault (CfB oven, Creative Delight `CfbOvenFuelMixin`); any class-not-found = member jar not nested
+> pbot remove kt25
+> forceload remove -16 -16 15 15
+
+## CQ-KT-22 | Cooking for Blockheads member: fridge box and racks
+@group client
+@commands KT-22, KT-23, KT-24 (KT-06 fridge box: textured and dyed)
+@pass as written in kitchen.md 7
+@fails fridge box missing: `[blockheads_additions] ... did not load` in latest.log, or the model map key (FridgeTopFill.wrap)
+@from batches/r1101/c0_priority.qb
+> tp @s 260 -55 8 180 20
+sleep 3
+> setblock 260 -60 0 cookingforblockheads:fridge[facing=south]
+> setblock 262 -60 1 minecraft:oak_planks
+> setblock 262 -60 0 creativedelight:oak_spice_rack[facing=north]
+> setblock 264 -60 1 minecraft:spruce_planks
+> setblock 264 -60 0 creativedelight:spruce_tool_rack[facing=north]
+> tp @s 262 -59 3.5 180 20
+shot racks_fridge
+look fridge textured (no checker), racks in their wood. hand: kitchen.md KT-22 to KT-24 (dyed fridge box)
+
+@@section 2
+@@title Double fridges, 2026-11-16 ([kitchen.md](../kitchen.md) 2.15; TODO `cooking/kitchen #36`)
+@@date 2026-11-16
+@@jars creativedelight
+@@sources feature_writeup/kitchen.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/Compartments.java development/creativeDelight/src/main/resources/packs/cookingforblockheads development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/cookingforblockheads development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java
+@@text
+@@text Creative Delight built and installed 2026-11-16. Visual only; the placement mirror needs a player placing by hand (KT-29).
+@@text
+@@table
+## SQ-KT-29 | double fridge mixins apply
+@group A
+@commands boot
+@pass `Done (`; no mixin error naming `CfbFridgePlaceMixin` or `CfbFridgeRendererMixin`
+@fails SRG name `m_5573_` (FridgeBlock.getStateForPlacement) or the `renderDoor` target changed in CfB
+@jars creativedelight
+@reviewed 2026-11-16
+bootexpect Done \(
+bootreject (?i)mixin.*(CfbFridgePlaceMixin|CfbFridgeRendererMixin)|(CfbFridgePlaceMixin|CfbFridgeRendererMixin).*(error|fail)
+
+## CQ-KT-29 | double fridges drawn joined
+@group client
+@commands setblock pairs facing south: a joined 1-tall pair, a joined 2-tall pair, an unjoined pair (same door side); KT-29 by hand
+@pass joined pairs: no gap or gray seal between them, handles meet in the middle, hinges on the outer edges, the 2-tall top boxes meet; the unjoined pair keeps its gap; no checker texture
+@fails nothing joined: `double fridges are drawn apart` in latest.log (fridge_join_* models missing) or the wrapper not on (FridgeTopFill.wrap); door strip missing only: `CfbFridgeRendererMixin`
+@jars creativedelight
+@draft no batch holds this row yet
+> tp @s 273 -59 6 180 20
+sleep 3
+> setblock 270 -60 0 cookingforblockheads:fridge[facing=south,flipped=false]
+> setblock 271 -60 0 cookingforblockheads:fridge[facing=south,flipped=true]
+> setblock 273 -60 0 cookingforblockheads:fridge[facing=south,flipped=false]
+> setblock 273 -59 0 cookingforblockheads:fridge[facing=south,flipped=false]
+> setblock 274 -60 0 cookingforblockheads:fridge[facing=south,flipped=true]
+> setblock 274 -59 0 cookingforblockheads:fridge[facing=south,flipped=true]
+> setblock 276 -60 0 cookingforblockheads:fridge[facing=south,flipped=false]
+> setblock 277 -60 0 cookingforblockheads:fridge[facing=south,flipped=false]
+sleep 2
+shot double_fridges
+look 270/271 and 273/274 joined (no gap, handles in the middle), 276/277 apart. hand: KT-29 (placing mirrors, doors open apart, other facings, dyed)

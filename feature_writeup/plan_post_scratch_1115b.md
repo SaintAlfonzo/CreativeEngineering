@@ -1,5 +1,25 @@
 # Post-scratch plan 2: pass-through rework (written 2026-11-15)
 
+<!-- generated:status_index begin open_work sha1=176b0ac8694b -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 13 open TODO rows (Testing 13), 3 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `tooling/scratch-1115-follow-ups-2 #1` | Testing | S | Cobweb fall distance reset |
+| `tooling/scratch-1115-follow-ups-2 #2` | Testing | S | Stopped break-group projectiles break as a fallback |
+| `tooling/scratch-1115-follow-ups-2 #3` | Testing | S+ P | Neighbor model: 4 sides for crops, 6 faces for webs, dense 3 / 3, surrounded 6 |
+| `tooling/scratch-1115-follow-ups-2 #4` | Testing | S~ P | Neighbor count cached per block; recount only on break or place |
+| `tooling/scratch-1115-follow-ups-2 #5` | Testing | S C | Layer height blocks: leaf piles, ash, snow slow by height |
+| `tooling/scratch-1115-follow-ups-2 #6` | Testing | S C | Solid threshold for leaf piles (default 2 stages below full) |
+| `tooling/scratch-1115-follow-ups-2 #7` | Testing | S+ C | Broken config switches (timing, denseWalk, wthit passThrough) |
+| `tooling/scratch-1115-follow-ups-2 #8` | Testing | S | Ground-level web: same-tick enter and land takes full fall damage |
+| `tooling/scratch-1115-follow-ups-2 #9` | Testing | S | IW sand layer and Supplementaries fodder never slow |
+| `tooling/scratch-1115-follow-ups-2 #12` | Testing | S~ | Rare Ice swallows salt dust and Salt Melt clicks on plain ice |
+| `tooling/scratch-1115-follow-ups-2 #13` | Testing | S | Salt layer on melting ice drops as dust before the vanish roll |
+| `tooling/scratch-1115-follow-ups-2 #14` | Testing | S | Arm: early loose part blocks the belt end depot |
+| `tooling/scratch-1115-follow-ups-2 #15` | Testing | S~ | Upgrade Aquatic guard misses IW coral growth files |
+<!-- generated:status_index end open_work -->
+
 Source: owner notes of 2026-11-15 on the r1115 pass-through findings
 ([scratch_run_2026-11-15.md](testing/scratch_run_2026-11-15.md): SQ-PTH-03, -11, -25, -27, -28, CQ-PTH-02, -04) and
 [plan_passthrough.md](plan_passthrough.md). Follows [plan_post_scratch_1115.md](plan_post_scratch_1115.md) (portals, salt,
@@ -12,7 +32,7 @@ Test rows: "SQ-PS15B" at the end of [scratch_queue.md](testing/scratch_queue.md)
 two D questions (section "Open"); D0 dump and E2's `/cdevreload compat` built in Devtools 15:50 (not run). Live checks: SQ-PS15B-01 to -12,
 SQ-PTH-25c, -28c, CQ-PS15B-01, -02.
 
-Order: A (bug fix, independent), B (projectile fallback, independent), C (neighbour model, the big change), D (layer
+Order: A (bug fix, independent), B (projectile fallback, independent), C (neighbor model, the big change), D (layer
 heights, builds on C's config shape), E (config switches). C changes the config tables, so D and E follow it.
 
 ## A. Cobweb fall distance reset (SQ-PTH-03)
@@ -49,7 +69,7 @@ and on) and hung there, never breaking; the pearl never teleported.
   (PassValues format 2). Harness: SQ-PTH-11 snowball breaks on web tick 6 (stalls on 4), 0 = off, moving resets the
   count, hovering pearl breaks on its 3rd stalled tick. Live: SQ-PS15B-02.
 
-## C. Neighbour counting: fewer cells, cached per block
+## C. Neighbor counting: fewer cells, cached per block
 
 Owner decisions (2026-11-15). Today: crops count a ring of 8 (same layer), webs a cube of 26, dense at `denseFrom` 6,
 surrounded at 26 of 26, recomputed on every evaluation (SQ-PTH-25: web cube 2029 ns against a 1000 ns budget; SQ-PTH-28:
@@ -73,19 +93,19 @@ surrounded at 26 of 26, recomputed on every evaluation (SQ-PTH-25: web cube 2029
 
 ### C2. Bake the count into the block, recheck only on change
 
-- Each counted block keeps its neighbour count in a cache keyed by block position (per level), computed once on first
+- Each counted block keeps its neighbor count in a cache keyed by block position (per level), computed once on first
   use. It is **not** recomputed per tick.
-- Invalidate (recount the block and its counted neighbours) only when a neighbour is **broken or planted/placed**:
+- Invalidate (recount the block and its counted neighbors) only when a neighbor is **broken or planted/placed**:
   block place, block break, explosion and piston/fluid replacement events, and `neighborChanged` for tier blocks.
 - **Auto-harvest and replant do not invalidate.** A crop reset to age 0 by harvest (Create harvester, farmer, right-click
   harvest) is a state change of the same block, not a break or a place; the hook must key on the block type changing,
   not on the state changing. Tier membership, not growth, is what counts.
-- Growth rule vs neighbours: a freshly planted crop **counts as a neighbour** even below its growth stage. Slowdown on a
+- Growth rule vs neighbours: a freshly planted crop **counts as a neighbor** even below its growth stage. Slowdown on a
   block applies only if that block itself is at the growth level its tier asks for (`growth` HALF / TALL_HALF). So a
   young crop next to a grown one adds to the grown one's density but is not slowed itself.
 - Storage: **saved in chunk data** (owner, 2026-11-15). A chunk capability on `LevelChunk`, attached with
   `AttachCapabilitiesEvent<LevelChunk>` (never a mixin on `CapabilityProvider`: see memory
-  mixin-capabilityprovider-crash) and serialised into the chunk NBT. Sparse: one entry per counted block
+  mixin-capabilityprovider-crash) and serialized into the chunk NBT. Sparse: one entry per counted block
   (packed chunk-local position to count, 3 bits), only for tier blocks of a tier with density, so field-sized chunks stay
   small. Entries for a block that is gone are dropped on the invalidating event and on save. A chunk with no entry for a
   tier block (older world, first load after the update) is counted once on first use and written back; the data is
@@ -112,7 +132,7 @@ capability `creativecompat:pass_counts` via `AttachCapabilitiesEvent<LevelChunk>
 hash as data version, entries of gone blocks left out on save; client copy unsaved), `PassChunkHolder` +
 `mixin/LevelChunkPassMixin` (field on the chunk; RETURN of `setBlockState`, which covers place, break, explosion,
 piston, fluid and the client's block update packets). Keyed on the **tier** at the position changing (harvest,
-replant and growth keep counts; a same-tier swap too). Chunk load drops its edge entries and the loaded neighbours'
+replant and growth keep counts; a same-tier swap too). Chunk load drops its edge entries and the loaded neighbors'
 facing edges (client: the whole set). Deviation: a shape change (SIDES / FACES) is caught per entry (shape bit) rather
 than by a set-wide version; same effect, no mass discard. The per-tick `PassCountCache` is no longer read by movement;
 its `clear()` (the bench's cold cases) now makes every chunk recount. Harness: count data, keying, growth rule.
@@ -126,17 +146,19 @@ block's own layers property, not assumed to be 8). All layered blocks use one ru
 
 ### D1. Which blocks (found by scanning every blockstate in `mods/` for a layers-style property, 2026-11-15)
 
+Updated 2026-11-17 for F1 and plan_post_scratch_1115.md G7.4 (built; was "in" for every row but the last two).
+
 | Block | Layers | Treatment |
 |---|---|---|
-| Vanilla `minecraft:snow` (SnowLayerBlock; not in a jar, by class) | 1-8 | in |
-| Immersive Weathering leaf piles: oak, spruce, birch, jungle, acacia, dark oak, mangrove, azalea, flowering azalea | 0-8 | in (replaces leaf_pile tier) |
-| Immersive Weathering `azalea_flower_pile` | 0-8 | in |
-| Immersive Weathering `ash_layer_block` | 1-8 | in |
-| Immersive Weathering `sand_layer_block`, `red_sand_layer_block` | 1-8 | in (owner, 2026-11-15) |
-| Twigs `bamboo_leaves` | 1-4 | in; the old writeup said 1-8, the blockstate has 4 layers, so max 4. Own rule: walk-through up to 1 layer below max (D2) |
-| Supplementaries `ash` | 1-8 | in |
-| Supplementaries `fodder` | 1-8 | in (owner, 2026-11-15, if standard height: checked, it is: 2 px per layer, layer 8 full) |
-| Immersive Engineering `sawdust` | 1-9 | in (checked: 1, 3, 5 ... 15 px for layers 1 to 8, layer 9 is the full block, the same 2 px steps as snow; max read from the property, so H differs: 6 at the default) |
+| Vanilla `minecraft:snow` (SnowLayerBlock; not in a jar, by class) | 1-8 | in: walk-through 1 to 7 (no collision, `snowMaxSlow` 0.4 at 7); 8 becomes a snow block; leather boots stand on top (BlockRunner `snow`) |
+| Immersive Weathering leaf piles: oak, spruce, birch, jungle, acacia, dark oak, mangrove, azalea, flowering azalea | 0-8 | in, leaf layer: walk-through at every height, `leafMaxSlow` 0.6 at 8; on top BlockRunner `leaves` |
+| Immersive Weathering `azalea_flower_pile` | 0-8 | in, leaf layer (as above) |
+| Immersive Weathering `ash_layer_block` | 1-8 | out (F1): dust, not walk-through |
+| Immersive Weathering `sand_layer_block`, `red_sand_layer_block` | 1-8 | out (F1): dust, not walk-through (closes the SQ-PS15B-10 finding: collision = outline, never inside) |
+| Twigs `bamboo_leaves` | 1-4 | in, leaf layer: walk-through at every height, 0.6 at 4 (no override); on top BlockRunner `leaves` |
+| Supplementaries `ash` | 1-8 | out (F1): dust |
+| Supplementaries `fodder` | 1-8 | out (F1): soft, not walk-through |
+| Immersive Engineering `sawdust` | 1-9 | out (F1): dust |
 | Create Deco coinstacks (brass, cast iron, copper, gold, iron, netherite, zinc) | 1-8 | out (owner, 2026-11-15) |
 | Control Engineering `logic_cabinet` (height 0-1), Copycats layers (own property) | n/a | out: not stacked-layer terrain |
 
@@ -223,9 +245,27 @@ waiting for the Devtools owner:** `/cdevreload compat` (spec in the round report
 `/cdevreloadclient compat` (client command) call `CompatConfigReload.reload()`; registered only with Compat loaded.
 Rows SQ-TX-18, CQ-TXR-01; SQ-PS15B-12 can run on this build.
 
+**State E3 (investigation of 1115b #10, 2026-11-17).** Cause of "in-place save not picked up": night-config 3.6.7
+`FileWatcher$WatcherThread.run` registers only `ENTRY_MODIFY` and skips every event whose `count() > 1` (bytecode:
+`count; iconst_1; if_icmple`), then parks 1 microsecond per pass (ModernFix's throttler raises it). On Linux the JDK's
+inotify watch service folds a truncate and the write that follows into one `ENTRY_MODIFY` with count 2. A headless test
+(JDK `WatchService` on a temp dir, polled every 1 microsecond and every 1 s) gave count 2 for python `r+` with truncate,
+python `open(..., 'w')` and a shell `>` redirect, at both poll rates; one save of six came through as count 1. So on this
+machine a hand save almost never reloads, and a save by rename (`sed -i`, atomic editors) never does (no CREATE watch).
+Not our code: the readers react correctly when Reloading fires (E1, and `/cdevreload compat` works for every switch).
+Owner decision on the fix route: G11 below (plan_post_scratch_1115.md assumptions round).
+
+**State E4: G11 route built 2026-11-17 (Creative Common build/libs, not installed).** Common's `config/OwnConfigWatcher`
+watches `config/` itself for our own mods' files (MODIFY and CREATE, so in-place saves with count 2 and rename saves are
+both seen), waits 1 s of quiet per file and runs `ConfigReload.reload` (re-read, back up and correct, save,
+`afterReload`, `ModConfigEvent.Reloading` to the owning mod). Night-config's watch on those files is removed at start
+(no double reload); a content fingerprint of what was last applied skips our own correction save and touches (loop
+guard). Third-party and world server configs keep Forge's watcher. `/cdevreload compat` stays as a manual path. Details,
+assumptions and rows: plan_post_scratch_1115.md G11 "Lane C2 build"; rows SQ-PS15B-26, -27, CQ-PS15B-04.
+
 ## Writeups and docs to update
 
-plan_passthrough.md (sections 1, 2, 3.1, 4.3, 5, 7, 10: neighbour model, layer model, break fallback, perf numbers),
+plan_passthrough.md (sections 1, 2, 3.1, 4.3, 5, 7, 10: neighbor model, layer model, break fallback, perf numbers),
 blockrunner.md 3.10, the pass-through tooltip text in `PassThroughFormat`, [TODO.md](todo/TODO.md) family
 "Scratch 1115 Follow-ups 2". Player changelog bullets in
 `kubejs/assets/creativecompat/changelog/unreleased.md` per CLAUDE.md under a pass-through family: web and crop
@@ -236,6 +276,13 @@ into a single cobweb no longer resets fall damage (past tense). Run `python3 too
 
 Owner decisions (scratchpad.md "layers"; foxes and bees stay exempt from every layered block, keep). State: **planned,
 not built.** Order: F1, F2, F3, F4, then update the D table, harness, SQ-PS15B-10/-11, changelog bullets, layers tooltip.
+
+**State F: built 2026-11-17 (lane L1 of plan_exec_1117.md), as superseded by plan_post_scratch_1115.md G7.4.** F1 as
+written; F2 replaced by G7.4 (no `solidBelowFull` at all: snow 1 to 7 walk-through, 8 a snow block; leaf layers every
+height; keys `snowMaxSlow`, `leafMaxSlow`, `snowWalkThrough`, `snowFullBecomesBlock`); F3: G7.4's on-top speeds (snow
+layers in `runner.snow`, leaf piles and bamboo leaves in `runner.leaves`; BlockRunner reads the block under the feet,
+so no double slowdown); F4 done (D table, harness, SQ-PS15B-10/-11, changelog, WTHIT). Creative Compat build/libs,
+not installed; headless ALL 292 OK.
 
 - F1. Tag `creativecompat:passthrough_layers` holds only snow layers, IW leaf piles (azalea flower pile included) and
   Twigs bamboo leaves. Remove IW sand, red sand and ash layers, Supplementaries ash and fodder, IE sawdust (and salt
@@ -258,10 +305,10 @@ walk-through tiers; snow layers walk-through at 1 to 7, and layer 8 turns into a
 leaf layers walk-through at every height; dust layers not walk-through; every layer falls and stacks.
 
 Open notes, owner TODO, not built (what each would touch):
-- Full snow layer becomes powder snow: snow block placement / `SnowLayerBlock` mixin, Compat.
-- IW drops Twigs bamboo leaves rarely, stacking to a full block: IW leaf-drop code, Compat mixin, new loot.
+- Full snow layer becomes powder snow: dropped (G7.4: a snow block instead, built).
+- IW drops Twigs bamboo leaves rarely, stacking to a full block: built 2026-11-17 as G7.9 (plan_post_scratch_1115.md G10).
 - Layered snow melts by layer: Creative Common `Melting` (snow melt by layer may already exist; check first).
-- Powder-snow-like overlay and mild thorny damage in leaf layers: client overlay and `entityInside` in Compat.
+- Powder-snow-like overlay and mild thorny damage in leaf layers: built 2026-11-17 (G7.13, G7.14; plan_post_scratch_1115.md G10).
 - Seeing out from inside leaf layers: leaf layer model / render, client.
 
 ## Open (waiting for owner)
@@ -271,9 +318,17 @@ Open notes, owner TODO, not built (what each would touch):
 - Layered blocks still in a BlockRunner surface tier: IW sand, red sand and ash layers, Supplementaries ash, IE
   sawdust (`dust` 0.85), Supplementaries fodder (`soft` 0.88), Twigs bamboo leaves (`leaves` 0.78) get both the tier
   speed and the height slowdown at 3 to H layers. Take them out of their surface tiers like snow layers, or keep both?
+  Settled (G7.4, built 2026-11-17): dust layers and fodder left the layer tier; snow and leaf layers keep a surface
+  tier as their on-top speed only.
 - Foxes and bees were exempt from leaf piles; the exemption is per tier, so it now covers snow, sand and ash layers
   too. Keep, or narrow it to leaf piles?
-- E2: `/cdevreload compat` built in Creative Devtools 2026-11-15 (install with Compat).
+  Settled (owner, 2026-11-17; built 2026-11-18, plan_misc_1117.md 1): narrowed to leaf layers, movement only. Foxes and
+  bees left `passthrough_exempt/layers` for `passthrough_exempt/leaf_layers` (leaf piles and bamboo leaves); snow
+  slows them; a deep leaf pile is `BLOCKED` in their path search. Sand and ash layers were never walk-through.
+- E2: `/cdevreload compat` built in Creative Devtools 2026-11-15 (install with Compat). An in-place save is still not
+  seen by Forge's watcher (TODO `-2 #10`, owner question). Devtools no longer requires Compat (`-2 #16`, built
+  2026-11-17, SQ-PS15B-20); the bench's budgeted cold cases keep the chunk counts and two unbudgeted `_recount` cases
+  time a full recount (`-2 #11`, SQ-PS15B-21).
 
 ## Done means
 

@@ -16,10 +16,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(LivingEntity.class)
 public abstract class MobCobPipeSlotMixin {
 
-    // m_147233_ = LivingEntity.getEquipmentSlotForItem(ItemStack), static (no refmap: SRG name, remap = false). Targeted
-    // Mob until 2026-11-01: never applied in patcherMod (no defaultRequire), crashed the server under CD (defaultRequire 1)
-    @Inject(method = "m_147233_", at = @At("HEAD"), cancellable = true, remap = false)
-    private static void creativeengineering$cobPipeHead(ItemStack stack, CallbackInfoReturnable<EquipmentSlot> cir) {
-        if (CornDelightCompat.isCobPipe(stack)) cir.setReturnValue(EquipmentSlot.HEAD);
-    }
+	// m_147233_ = LivingEntity.getEquipmentSlotForItem(ItemStack), static (no refmap: SRG name, remap = false). Targets
+	// LivingEntity, which declares the method (a Mob target never applies).
+	@Inject(method = "m_147233_", at = @At("HEAD"), cancellable = true, remap = false)
+	private static void creativeengineering$cobPipeHead(ItemStack stack, CallbackInfoReturnable<EquipmentSlot> cir) {
+		if (CornDelightCompat.isCobPipe(stack)) cir.setReturnValue(EquipmentSlot.HEAD);
+	}
 }

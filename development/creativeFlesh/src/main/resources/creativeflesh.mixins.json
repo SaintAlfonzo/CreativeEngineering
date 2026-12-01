@@ -1,0 +1,42 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.SaintAlfonzo.creativeflesh.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"mixins": [
+		"fth.FthDeferredRegisterMixin",
+		"fth.FthResourcePackLoaderMixin",
+		"fth.FthEntitiesMixin",
+		"fth.FthBrewingMixin",
+		"fth.FthCancelProceduresMixin",
+		"fth.FthFalseProceduresMixin",
+		"fth.FthNoFillMixin",
+		"fth.FthNoExtraFireMixin",
+		"fth.FthSnatcherTickMixin",
+		"fth.FthMobAngerMixin",
+		"fth.FthMobAttacksMixin",
+		"fth.FthHumanoidSpawnMixin",
+		"fth.FthDeathMessageMixin",
+		"fth.FthMobTypeMixin",
+		"fth.FthPaidSummonsMixin",
+		"flesh.SmiteFleshMixin",
+		"flesh.FleshSlashMixin",
+		"entrails.EntrailsStepMixin",
+		"entrails.EntrailsDripMixin",
+		"pack.CfPackLoaderMixin",
+		"biomancy.BiomancyTributesMixin",
+		"biomancy.BiomancyVolatileGlandMixin",
+		"biomancy.BiomancyCatGiftMixin",
+		"biomancy.BiomancyButcherTradesMixin",
+		"biomancy.BiomancyHarvestingRarityMixin",
+		"items.HiddenItemsTabMixin"
+	],
+	"client": [
+		"fth.client.FthEntityRenderersMixin",
+		"conversion.client.ConvertingShakeMixin"
+	],
+	"server": []
+}

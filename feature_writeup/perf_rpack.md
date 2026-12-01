@@ -8,6 +8,15 @@ difference between "all packs" and "all packs but this one".
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=5528a0f9e9ba -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 1 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `pack/server #34` | Planned | C | CE2 Iron Armor Fix frame cost with many armored mobs |
+| `pack/server #32` | Testing | C~ | Resource pack performance stress tests |
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
 | Offline scan `tools/perf/rpack/rp_scan.py` | BUILT 2026-10-29, run on the 18 enabled and 11 disabled packs (section 3) |
@@ -118,7 +127,7 @@ real pace).
 Built on the integrated server in the End at x 500, z 0, y 100 (void between the main island and the outer islands;
 the start checks the site is empty and logs `site`). A 48 x 48 smooth stone floor; the pack's blocks on every other
 column and row, up to 6 states per block spread over its state list (so crops show several ages, pipes several
-shapes), the list repeated to fill up to 3 layers. Set with flags 2 | 16 (no neighbour updates). Entities: up to 96
+shapes), the list repeated to fill up to 3 layers. Set with flags 2 | 16 (no neighbor updates). Entities: up to 96
 summoned frozen (NoAI, NoGravity, Silent, Invulnerable). Random ticks, fire spread, mob spawning, daylight and
 weather are off. The camera is a spectator 14 blocks back and 18 up, pitch 40, GUI hidden.
 
@@ -171,12 +180,12 @@ results). Rhino differences from node are not covered; the live run is the test 
 
 ## 8. Live test list (client queue CQ-RP-)
 
-- [x] **RP-01 bench runs** (PASS 2026-10-29, run 1 attempt 2, after the 9.1 fixes): `rp_bench.py run <G> perf/reports/rpbench-1` -> `[rpbench] start` with `sodium: true`,
+- [x] **RPB-01 bench runs:** (PASS 2026-10-29, run 1 attempt 2, after the 9.1 fixes) `rp_bench.py run <G> perf/reports/rpbench-1` -> `[rpbench] start` with `sodium: true`,
   `site` 0 non-air samples, every config has a `reload` and its `scene` lines, `done` with `failed: 0`; no
   `error` lines; `built` lists no unknown blocks other than ones the scan predicted from removed mods.
-- [ ] **RP-02 report** (PARTIAL 2026-10-29: atlas and reload-delta checks PASS; drift 3.3% and reload sd 11% miss narrowly, 9.2): `rp_report.py` -> the control drift under 3%; `all` reload sd under 10% of the mean; every
+- [ ] **RPB-02 report:** (PARTIAL 2026-10-29: atlas and reload-delta checks PASS; drift 3.3% and reload sd 11% miss narrowly, 9.2) `rp_report.py` -> the control drift under 3%; `all` reload sd under 10% of the mean; every
   target has a reload delta; the block atlas size of `all` matches the user's latest.log (8192x4096).
-- [x] **RP-03 findings recorded** (2026-10-29, 9.2; TODO `pack/server #33`, `#34`): the per-pack verdicts and the all vs none table copied into this file
+- [x] **RPB-03 findings recorded:** (2026-10-29, 9.2; TODO `pack/server #33`, `#34`) the per-pack verdicts and the all vs none table copied into this file
   (section 9), with any pack that steps the atlas, lowers the mip level or costs over 3% of frame time listed as a
   TODO row for the owner.
 
@@ -234,7 +243,7 @@ they happen:
   Decision (owner unavailable): the DH jar is removed from the bench client's `mods/` (hard links, the instance is
   untouched). DH is the same in every config, so pack deltas are unaffected; `vista` has no LODs. The crash is
   `pack/server #33` in the TODO, with the F1 + dimension change repro to check.
-- 13:19 attempt 2 launched: fresh client dir, DH jar removed (patcherMod's `DhCloudHeightMixin` is `@Pseudo`, so
+- 13:19 attempt 2 launched: fresh client dir, DH jar removed (Creative Common's `DhCloudHeightMixin` is `@Pseudo`, so
   the missing target is fine). Attempts 0 and 1 kept in `perf/reports/rpbench-1/attempt0|1/` (logs), hs_err files
   and JFR repos in the scratchpad. 13:21 the driver's click opened the world.
 - 13:22 `start`, `site` 0 non-air samples (the `rpbEnd` fix works). 13:27 config `all` done, 16 scenes, no
@@ -277,16 +286,16 @@ block or entity.
     size (64x32), so the cause is not the texture; unexplained, negligible in play. TODO `pack/server #34`.
   - All vs none per scene: largest +4.8% (the same armor scene), vista +2.4%, everything else within +-3.2%.
 - **Rebuild:** not usable in this run (9.1, 13:22: every End scene at the 2-tick floor).
-- **RP-02 criteria:** atlas matches the owner's latest.log (PASS); every target has a reload delta (PASS); control
+- [ ] **RPB-02 criteria:** atlas matches the owner's latest.log (PASS); every target has a reload delta (PASS); control
   drift 3.3% (target under 3%) and `all` reload sd 11% of the mean (target under 10%) miss narrowly, both from the
   first config's warm-up. Next run: a warm-up config (one reload + control scene) before the first measured `all`,
   and `--repeat 2`.
 
 **Other findings from the JFR (whole run, client):**
 
-- Render thread (`main`, 46.9% of samples): JEI 12.2%, its top method `MMCQ$VBox#avg` (the colour quantizer for
-  JEI's colour search), which runs on each ingredient-list rebuild (every reload and world join).
-  `jei-client.ini` has `ColorSearchMode = REQUIRE_PREFIX`; DISABLED would skip the colour pass at the cost of `^colour`
+- Render thread (`main`, 46.9% of samples): JEI 12.2%, its top method `MMCQ$VBox#avg` (the color quantizer for
+  JEI's color search), which runs on each ingredient-list rebuild (every reload and world join).
+  `jei-client.ini` has `ColorSearchMode = REQUIRE_PREFIX`; DISABLED would skip the color pass at the cost of `^colour`
   search. Owner's call, not changed.
 - CullThread (Entity Culling) 5.5% of all samples, 89% of it in `ArrayOcclusionCache#resetCache`.
 - Server thread (integrated): modernfix 15.3%, alexsmobs 8.4%, creativeengineering 6.2% of its samples (an idle

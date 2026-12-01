@@ -22,13 +22,13 @@ mandatory=true
 versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="BOTH"
-# patcherMod: supplies KubeJS (it requires it), the shared helpers (global.NCH, global.tags) and the startup script
-# loader. Becomes creativecommon at the final swap (creative_split.md 7.6 Q1). The range must exclude every patcherMod
-# that still carries time/ and seasons/ (it would register /ccaltime and the season mixins twice).
+# Creative Common: supplies KubeJS (it requires it), the shared helpers (global.NCH, global.tags) and the startup script
+# loader. The range must exclude every Creative Common that
+# still carries time/ and seasons/ (it would register /ccaltime and the season mixins twice).
 [[dependencies.creativecalendar]]
 modId="creativecommon"
 mandatory=true
-versionRange="[1.1.0,)"
+versionRange="[1.3.0,)"
 ordering="AFTER"
 side="BOTH"
 # Creative Compat: required by every other Creative jar (creative_split.md 7.6).
@@ -41,7 +41,7 @@ side="BOTH"
 # Serene Seasons is required: season types, crop seasons, the season clock and /ccaltime use its classes directly
 # (without it Forge fails loading the event subscribers with NoClassDefFoundError on Season.SubSeason).
 # Better Days and SeasonHUD stay optional, each mixin is gated on its mod (compat/CalendarMixinPlugin).
-# No ordering: patcherMod never declared them either, so the load order stays as it was before the carve.
+# No ordering: Creative Common never declared them either, so the load order stays as it was before the carve.
 [[dependencies.creativecalendar]]
 modId="sereneseasons"
 mandatory=true

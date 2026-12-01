@@ -4,7 +4,13 @@ Immersive Engineering's Treated Stick (`immersiveengineering:stick_treated`) can
 sticks, and Farmer's Delight tomatoes climb it like they climb Supplementaries' sticks. Built 2026-10-31 in Creative
 Delight (CD); test prefix `TSK-`.
 
-## 1. Behaviour
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=ba133888da4a -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 0 Complete.
+<!-- generated:status_index end open_work -->
+
+## 1. Behavior
 
 - Right-click a block face with a treated stick (after the clicked block's own use passed, the same order as
   Supplementaries' sticks): places `creativedelight:treated_stick` on that face's axis. Clicking a placed treated
@@ -13,7 +19,7 @@ Delight (CD); test prefix `TSK-`.
 - Breaking drops one treated stick per axis; pick-block gives a treated stick. The block has no item of its own.
 - Tomatoes:
   - Right-click a bottom FD tomato vine (not on a rope) with a treated stick: it becomes
-    `creativedelight:treated_stick_tomatoes` at the same age (Supplementaries' stick behaviour).
+    `creativedelight:treated_stick_tomatoes` at the same age (Supplementaries' stick behavior).
   - A tomato vine below a placed treated stick climbs onto it (30% per growth tick or bone meal, at most three vines
     high, only with FD's `enableTomatoVineClimbingTaggedRopes` on), from FD's vine, Supplementaries' stick/rope vines,
     or a treated-stick vine.
@@ -47,10 +53,10 @@ joins IE, Supplementaries and FD, so no member namespace fits.
 ## 3. Decisions
 
 - **Own blocks, not Supplementaries' API.** Supplementaries (ARR) registers its own placeable sticks through
-  internals; the pack re-implements the stick and stick-vine behaviour instead of calling them, so nothing breaks if
+  internals; the pack re-implements the stick and stick-vine behavior instead of calling them, so nothing breaks if
   Supplementaries changes. Its models are used only as parents (by id), as for other ARR mods.
 - **Textures:** Supplementaries' `blocks/stick.png` and `stick_cross.png` recoloured to the treated stick item's
-  palette (the 4 colours of Updated Engineering's `material_stick_treated.png`, the texture players see) by
+  palette (the 4 colors of Updated Engineering's `material_stick_treated.png`, the texture players see) by
   luminance, darkest to darkest. Being derived from an ARR texture, they live in `kubejs/assets/` beside the pack, not
   in the GPL jar (the pack's route for ARR-derived files, `ends_delight.md` 5).
 - **Not in `farmersdelight:ropes`.** FD's own climb would turn a tagged block into its rope-logged vine (and leave an
@@ -61,15 +67,15 @@ joins IE, Supplementaries and FD, so no member namespace fits.
 
 ## 4. Tests
 
-- [ ] TSK-01 Place treated sticks on the floor, a wall and a ceiling: vertical, and both horizontals. Click a placed
+- [ ] **TSK-01:** Place treated sticks on the floor, a wall and a ceiling: vertical, and both horizontals. Click a placed
   stick's side with another: crossing stick added; a third axis too. Break: one Treated Stick per axis. Pick-block
   gives a Treated Stick. Place one in water: waterlogged.
-- [ ] TSK-02 Right-click a chest, crafting table and a lever with a treated stick: the block opens / toggles, no stick
+- [ ] **TSK-02:** Right-click a chest, crafting table and a lever with a treated stick: the block opens / toggles, no stick
   placed.
-- [ ] TSK-03 Plant tomato seeds on farmland, grow to a vine, right-click it with a treated stick: the vine shows a
+- [ ] **TSK-03:** Plant tomato seeds on farmland, grow to a vine, right-click it with a treated stick: the vine shows a
   treated stick, keeps its age. Put two treated sticks above and bone meal: the vine climbs, three high at most.
   Pick a ripe upper vine: tomatoes, stage resets. Break an upper vine: stick stays, drops as FD's vine.
-- [ ] TSK-04 A vine on a Supplementaries stick with a treated stick above, and a treated-stick vine with a
+- [ ] **TSK-04:** A vine on a Supplementaries stick with a treated stick above, and a treated-stick vine with a
   Supplementaries stick and a rope above: each climbs onto its own kind (Supplementaries stick vine, rope vine,
   treated stick vine).
-- [ ] TSK-05 Break the farmland under a bottom treated-stick vine: the vines above die back to treated sticks.
+- [ ] **TSK-05:** Break the farmland under a bottom treated-stick vine: the vines above die back to treated sticks.

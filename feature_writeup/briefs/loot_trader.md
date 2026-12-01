@@ -4,7 +4,7 @@ Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# loot`, Sub `trader`. Refer
 [wandering_trader.md](../wandering_trader.md) (2.2 pools, 4.1 decisions, 7 tests WT-),
 [wandering_trader_catalog.md](../wandering_trader_catalog.md), [loot.md](../loot.md) 3.8 (bans). Code:
 [wandering_trades.js](../../kubejs/server_scripts/economy/wandering_trades.js),
-[trade_helper.js](../../kubejs/startup_scripts/func/trade_helper.js) (`global.trades`), patcherMod
+[trade_helper.js](../../kubejs/startup_scripts/func/trade_helper.js) (`global.trades`), Creative Common
 `trader/TradeListings.java`, [07_rules.js](../../kubejs/server_scripts/loot/07_rules.js),
 [config/wares-common.toml](../../config/wares-common.toml),
 [config/lightmanscurrency-common.lcconfig](../../config/lightmanscurrency-common.lcconfig),
@@ -46,7 +46,7 @@ Fewer Sealed Delivery Agreement offers per Wandering Trader than today's ~4.9.
   `t.move(e, [t.COMMON, t.RARE], [i.sealed_delivery_agreement], t.COMMON, 20)`: both Wares listings (regular, 6
   emeralds; former rare, 12) into COMMON, 20 copies each. Common pool 205 entries (165 others + 40), 25 drawn
   (distinct entries) per trader.
-- WT-13 expects "usually 3 to 7" agreements; wandering_trader.md 2.2 and 4.1 describe x20.
+- [ ] **WT-13:** expects "usually 3 to 7" agreements; wandering_trader.md 2.2 and 4.1 describe x20.
 
 ### Build
 1. Change the weight (D1) on line 20; keep both listings in COMMON or put the 12-emerald one back in RARE:
@@ -127,7 +127,7 @@ as quest rewards; plus more coin trades (D1).
 4. **"More trades" (D1):** if it means coin trades on the Wandering Trader, extend `TradeListings` with
    `itemFor(id, count, priceId, priceCount, maxUses)` (coin price instead of emeralds) and `global.trades.sell` with
    `opts.price` (default emeralds); if it means agreements on the trader, extend `TradeListings.item` with an NBT
-   argument and `global.trades.sell` with `opts.nbt`. Both are small Java changes in patcherMod (1.1.x).
+   argument and `global.trades.sell` with `opts.nbt`. Both are small Java changes in Creative Common (1.1.x).
 5. Dict keys to add (item_dict.js, same style as line 13314): `i.delivery_agreement = 'wares:delivery_agreement'`,
    `i.wares_cardboard_box = 'wares:cardboard_box'`, `i.delivery_table = 'wares:delivery_table'`,
    `i.wares_package = 'wares:package'` (only those used).
@@ -160,10 +160,10 @@ as quest rewards; plus more coin trades (D1).
 - `ordered` counts above a few stacks take many deliveries at Packager level 1 (batch size 1).
 
 ### Tests (WT- prefix, continuing at WT-17)
-- **WT-17 coin agreement loot:** `/loot give @s loot <village table>` until an agreement drops -> opening it shows
+- [ ] **WT-17 coin agreement loot:** `/loot give @s loot <village table>` until an agreement drops -> opening it shows
   coin payment; completing one pays the coins.
-- **WT-18 quest reward:** claim the new quest -> a sealed agreement with the listed buyer, request and coin payment.
-- **WT-19 no ban alarm:** after WT-17, `logs/kubejs/server.log` has no `!!!` coin banner.
+- [ ] **WT-18 quest reward:** claim the new quest -> a sealed agreement with the listed buyer, request and coin payment.
+- [ ] **WT-19 no ban alarm:** after WT-17, `logs/kubejs/server.log` has no `!!!` coin banner.
 
 ---
 

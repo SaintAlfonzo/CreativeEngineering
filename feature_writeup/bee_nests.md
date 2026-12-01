@@ -5,17 +5,26 @@ Where wild bee nests generate, how often, and a tuning file that gives nests to 
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=7d9c6acb5ce7 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `mobs/bees #3` | Testing | S+ P T | Honeycomb shearing yield |
+| `worldgen/bee-nests #1` | Testing | S+ P T | Bee nest tuning with starter rules |
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
 | Investigation: every nest source per biome (section 2, [bee_nests_by_biome.md](bee_nests_by_biome.md)) | DONE 2026-10-10 |
 | `tools/gen_bee_nests.py` -> [bee_nests_by_biome.md](bee_nests_by_biome.md) (offline before/after + measured table) | BUILT 2026-10-10 |
-| Nest tuning: `bee_nests.json` -> `worldgen/bee_nests.js` -> biome modifier `creativeengineering:bee_nests` (patcherMod `worldgen/BeeNests` + `TreeFeatureBeeNestsMixin`, `BeehiveDecoratorBeeNestsMixin`) | BUILT 2026-10-10, offline tests pass, scratch-server verified with the starter rules (4,301 chunks, no crash after the leaf-only fix); in patcherMod 1.0.5 (in `mods/`), DEPLOYED with pack 1.0.6 (2026-10-14); single player 2026-10-11 applied `6 rules, 44 biomes tuned` |
+| Nest tuning: `bee_nests.json` -> `worldgen/bee_nests.js` -> biome modifier `creativeengineering:bee_nests` (Creative Common `worldgen/BeeNests` + `TreeFeatureBeeNestsMixin`, `BeehiveDecoratorBeeNestsMixin`) | BUILT 2026-10-10, offline tests pass, scratch-server verified with the starter rules (4,301 chunks, no crash after the leaf-only fix); in Creative Common 1.0.5 (in `mods/`), DEPLOYED with pack 1.0.6 (2026-10-14); single player 2026-10-11 applied `6 rules, 44 biomes tuned` |
 | Extra bee-nest trees (`trees` in a rule: pack placed feature + `forge:add_features`) | BUILT 2026-10-10, offline tests pass |
 | `/dumpbeenests [reset]` (trees, nests, chunks counted per biome as chunks generate; `ChunkGeneratorBeeNestsMixin`) | BUILT 2026-10-10; baseline 41,684 chunks / 73 biomes saved as `bee_nests_baseline.json` |
 | CEConfig `[worldgen.systems] beeNests` | BUILT, same jar |
 | Starter rules (section 9) | IN `bee_nests.json`, calibrated on the baseline; DEPLOYED as they are with pack 1.0.6 (2026-10-14); your review still open |
 
-- **Jar:** patcherMod's `worldgen/BeeNests` (since 1.0.5, first shipped in pack 1.0.6). The scripts load it directly; the
+- **Jar:** Creative Common's `worldgen/BeeNests` (since 1.0.5, first shipped in pack 1.0.6). The scripts load it directly; the
   older-jar fallback was removed 2026-10-27 ([pack_hygiene.md](pack_hygiene.md) finding 4).
 - **Knobs:** `kubejs/generation_scripts/worldgen/bee_nests.json` (section 3); CEConfig `[worldgen.systems] beeNests`
   (off = nests as the mods ship them). Rejoin to apply; only chunks generated afterwards change.
@@ -116,11 +125,11 @@ per tree and section 2 of the report measures the real trees and nests per chunk
   biome modifier `creativeengineering:forge/biome_modifier/bee_nests.json` of type `creativeengineering:bee_nests`
   with the chance/scale rules in file order, and for each `trees` rule a placed feature
   `creativeengineering:bee_nests/<id>` plus a `forge:add_features` modifier (step `vegetal_decoration`).
-- patcherMod `BeeNests` folds the rules per biome when Forge runs the modifier (phase AFTER_EVERYTHING).
+- Creative Common `BeeNests` folds the rules per biome when Forge runs the modifier (phase AFTER_EVERYTHING).
 - `TreeFeatureBeeNestsMixin`: at `TreeFeature.place` HEAD the biome at the tree's origin is looked up (worldgen
   only: the level must be a `WorldGenRegion`); both reads of `config.decorators` return the tuned list.
 - `BeehiveDecoratorBeeNestsMixin` exposes the decorator's private probability and counts a nest when one is placed;
-  `ChunkGeneratorBeeNestsMixin` counts chunks per biome (centre surface) for `/dumpbeenests`.
+  `ChunkGeneratorBeeNestsMixin` counts chunks per biome (center surface) for `/dumpbeenests`.
 
 ### 3.3 Calibration baseline
 
@@ -140,7 +149,7 @@ with the rules emptied (the generator refuses a baseline taken with rules).
 - **Saplings are untouched**, so boosted biomes don't become nest farms.
 - **New chunks only.** Existing terrain keeps its trees.
 - **Counters are per server session** (or since `/dumpbeenests reset`), by the biome at the tree's origin and at
-  each chunk's centre surface: a few edge chunks land in a neighbour's row. Biomes with fewer than ~50 chunks in a
+  each chunk's center surface: a few edge chunks land in a neighbor's row. Biomes with fewer than ~50 chunks in a
   dump are noisy.
 - Distant Horizons generates its own LOD terrain on the server; the scratch-server measurement ran without it.
 
@@ -149,11 +158,13 @@ with the rules emptied (the generator refuses a baseline taken with rules).
 Brief: [briefs/mobs_bees.md](briefs/mobs_bees.md). Built so far: honeycomb shearing (below, 2026-11-07).
 
 - `mobs/bees #3` honeycomb shearing: BUILT 2026-11-07 (plan_farming_cooking_batch A9, owner decision Q7: 6 per shear, no
-  Looting). Vanilla's `BeehiveBlock.dropHoneycomb` (`m_49600_`) pops a fixed 3 (checked in the 1.19.2 jar); Creative Common
-  `mixin/BeehiveHoneycombMixin` multiplies that constant by `[bees] honeycombMultiplier` in creativecommon-common.toml
-  (default 2, so 6; 1 = vanilla; 1 to 16; read live). Hand shearing and dispenser shearing both go through that method.
+  Looting). Vanilla's `BeehiveBlock.dropHoneycomb` (`m_49600_`) pops a fixed 3 (checked in the 1.19.2 jar); Creative Delight
+  `mixin/minecraft/BeehiveHoneycombMixin` multiplies that constant by `[bees] honeycombMultiplier` in
+  creativedelight-common.toml (default 1 = vanilla, the pack sets 2, so 6; 1 to 16; read live). In Creative Common until
+  2026-11-24 (wave 2 carve, TODO `creative-common-publish #18`): Delight copies an old `[bees]` from
+  creativecommon-common.toml once (SQ-FCK-24, SQ-FCK-25). Hand shearing and dispenser shearing both go through that method.
   Hives from other mods with their own drop code are untouched. Test BN-HC-01: shear a full (honey level 5) hive with
-  shears → 6 honeycombs; a dispenser with shears facing a full nest → 6; set the key to 1 → 3. See `dishes/ingredients #22`
+  shears -> 6 honeycombs; a dispenser with shears facing a full nest -> 6; set the key to 1 -> 3. See `dishes/ingredients #22`
   for honeycomb as sugar.
 
 ## 5. File map
@@ -205,6 +216,10 @@ Install the jar first (section 0). Use a new world or unexplored terrain.
 
 ## 8. History
 
+- 2026-11-16: `test_bee_nests.sh` repaired after the split (`creativeworldgen` ids, `global.genText`, `global.has`
+  stubs) and its old-jar section removed (retired 2026-10-27 here; the test still ran it); the missing-mod check is now
+  section 5.
+
 - 2026-10-10: user tuning: Blooming Valley/Plateau, Skylands Spring and Sunflower Plains raised to ~1 nest in 10
   chunks (bloom_woods, bloom_bee_trees); jungles taken out of warm_woods (no nests in any surface jungle).
 - 2026-10-10: scratch-server run with the starter rules crashed worldgen: Terralith places leaf-only "trees"
@@ -213,7 +228,7 @@ Install the jar first (section 0). Use a new world or unexplored terrain.
 - 2026-10-10: investigated (no natural bee spawns; nests only from tree decorators; four mods' JSON; Terralith
   removed nests from most forests), built the tuning (rules, Java tree hook, extra trees, counters + dump,
   generator, offline tests), measured a scratch-server baseline.
-- 2026-10-11: ships in pack 1.0.5 (staged, not deployed) with the starter rules: patcherMod 1.0.5, `bee_nests.json`,
+- 2026-10-11: ships in pack 1.0.5 (staged, not deployed) with the starter rules: Creative Common 1.0.5, `bee_nests.json`,
   `bee_nests.js`; `bee_nests_baseline.json` stays home (dev-only in `KUBEJS_CLASSES`). Single player with the staged
   files: `6 rules, 44 biomes tuned`, 2 bee-tree features, no errors. Only new chunks change. BN-01 to BN-10 pending.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED

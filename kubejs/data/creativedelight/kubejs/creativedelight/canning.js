@@ -1,14 +1,14 @@
 // requires: creativedelight
 // Cans: the generated food cans (tools/gen_can_types.py -> the CD jar's kubejs_startup/<mod>/can_types.js member
-// scripts, put into global.CD at startup; framework #7 2026-11-01), the empty can recipes and the Canned Goods removals. Moved from the pack's
-// server_scripts/cooking/canning.js 2026-10-25, rows unchanged; recipe ids are creativedelight:<type>/<suffix>
-// (global.CD.recipes). canSection() serves every mod's cans, so the file stays whole. Items: startup cans.js.
+// scripts, put into global.CD at startup; framework #7), the empty can recipes and the Canned Goods removals. Recipe
+// ids are creativedelight:<type>/<suffix> (global.CD.recipes). canSection() serves every mod's cans, so the file stays
+// whole. Items: startup cans.js.
 
 ServerEvents.recipes(e=>{
 if (!global.CD) return
 console.log('canning starting')
 
-const R = global.NCH
+const R = global.NCH.forPack('creativedelight')
 var f = global.fluid
 var i = global.item;
 
@@ -77,7 +77,7 @@ global.CD.recipes(() => {
 	// Other Changes TODO
 	// ============================================================
 
-	// BUILT (patcherMod food.CanServings, feature_writeup/food.md 3.6):
+	// BUILT (Creative Common food.CanServings, feature_writeup/food.md 3.6):
 	// - Cans hold several servings: per can in generation_scripts/food/can_servings.json -> #creativedelight:cans/servings/<n>
 	//   (tags/cantags.js). Servings left are NBT, not durability, so full cans still stack to 64 and can't be enchanted;
 	//   a partly eaten can shows a durability-style bar and "Servings: x / y".
@@ -88,12 +88,12 @@ global.CD.recipes(() => {
 	//   Every recipe that takes a can goes through this argument: NCH makes it manual only (_manual_only id, no result on
 	//   machine crafters), so Create, IE and AE2 never use up a whole can.
 
-	// TODO 
+	// TODO
 	// Canning automation
 
-	// Not canned (removed 2026-10-13): mint, acorn, grapes, mite crust, raw ham/chevon/hoglin/kangaroo/moose/bison/bunfungus.
-	// Coverage worksheet: feature_writeup/can_parity.md
-	// ensure that food effects carry over from the ingredients or can be added manually, this will be more important later. verify the bowl from bone broth is returned. 
+	// Not canned: mint, acorn, grapes, mite crust, raw ham/chevon/hoglin/kangaroo/moose/bison/bunfungus. Coverage
+	// worksheet: feature_writeup/can_parity.md ensure that food effects carry over from the ingredients or can be added
+	// manually, this will be more important later. verify the bowl from bone broth is returned.
 
 	// Design:
 	// Cans hold multiple meals, increasing meals per stack
@@ -146,11 +146,11 @@ global.CD.recipes(() => {
 	// Can be done with ingredient + can
 	// Ingredient + can + additive stretches ingredient, better yield
 	// Veggie
-	    // Raw - Salt, Bone Broth, Vinegar
+		// Raw - Salt, Bone Broth, Vinegar
 	// Fruit
-	    // Raw - Sugar, Honey (return bottle), Vinegar
+		// Raw - Sugar, Honey (return bottle), Vinegar
 	// Meat
-	    // Raw, cooked - Salt, Bone Broth, Vinegar
+		// Raw, cooked - Salt, Bone Broth, Vinegar
 
 	// Vinegar added later
 
@@ -167,8 +167,8 @@ global.CD.recipes(() => {
 	// Advanced Canning Ratio
 
 	// Beetroot- 1, 1.2, 2 Meals/Can
-	// 5x ==  1BP            
-	// 8x --  1BP, 2M 
+	// 5x ==  1BP
+	// 8x --  1BP, 2M
 	// 6x* -> 1BP, 2M
 
 	// Cabbage- 2, 1.6
@@ -346,8 +346,8 @@ global.CD.recipes(() => {
 	// Raw Fish
 	// ============================================================
 
-	// Goal: (Fish Meal- 4, 2) sized meals, 4 Meals/Can, salt or bone broth (since 2026-10-20; was the Meat Meal 5, 3). Every sliced fish takes the whole fish's
-	// slots and count (a full can either way). Tropical Fish reuses Canned Goods' can.
+	// Goal: (Fish Meal- 4, 2) sized meals, 4 Meals/Can, salt or bone broth. Every sliced fish
+	// takes the whole fish's slots and count (a full can either way). Tropical Fish reuses Canned Goods' can.
 	canSection('raw_fish')
 
 	// ============================================================
@@ -417,7 +417,7 @@ global.CD.recipes(() => {
 	// 6 Bread / can
 	// No additives, special honey bread additive recipe, All bread items but scones, bread slice, toast, tortilla
 
-	// Food- Hunger Points, Saturation 
+	// Food- Hunger Points, Saturation
 
 	// Bread- 5, 6
 	// (10, 12) x4 meals
@@ -429,7 +429,7 @@ global.CD.recipes(() => {
 	// ============================================================
 
 	// Goal
-	// (Salad Type x1.25) -> 8 Meals/can 
+	// (Salad Type x1.25) -> 8 Meals/can
 	// 6 Salads / can
 	// Vinegar, apple cider vinegar additive (to be added) for 5 salads
 	// All fast, copy effect with shorter duration (.75x)

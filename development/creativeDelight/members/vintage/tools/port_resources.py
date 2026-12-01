@@ -11,7 +11,7 @@ Vine Tile, Cheese Wheel, Cheese Pizza and Meat Pizza. Plan: feature_writeup/vint
     plant (S1, S3, S8); the 1.20-only sniffer_diggable_block tag; the Galosphere / Spelunkery recipes; the Diet tags
   * not shipped: the biome modifiers of the four wild plants (the pack places them; salt_patch stays); the seven
     chest-loot GLMs and their global_loot_modifiers entries (the tables ship, wired to nothing; the straw modifier
-    stays); the chests/mixed_seeds table loses its 1.20 armor trim pool
+    stays, in the fragment data/vintagedelight/glm_entries.json); the chests/mixed_seeds table loses its 1.20 armor trim pool
   * KOTS jar ids: the separate mason_jar / *_mason_jar items are gone; the jar item is the block's own item, so every
     reference is renamed to the block id (vintagedelight:mason_jar -> empty_mason_jar, relish_mason_jar -> relish_jar,
     sweet_berry_mason_jar -> sweet_berry_jam_jar, ...)
@@ -25,7 +25,7 @@ Vine Tile, Cheese Wheel, Cheese Pizza and Meat Pizza. Plan: feature_writeup/vint
   * Moonlight soft fluids: 1.19.2 texture ids (no 'block/'), KOTS jar ids, no gearo jam; honey_vd holds the honey jar
     (upstream lists the apple sauce bottle and jar)
   * worldgen: the farmersdelight:biome_tag filter key is 'biome_tag' (upstream 'tag')
-  * advancements: 1.20 placed_block location lists -> the 1.19.2 'block' field; purged items left out
+  * advancements: not ported (the pack has no advancements, design rule DR-C14, plan_rules_fixes.md V-03)
   * loot tables lose 'random_sequence'; lang: purged keys out, jar item keys moved to the block keys, the fermenting
     jar is named Pickling Jar (S7), 1.19.2 creative tab key, KOTS keys (cucumber dough, ghost pepper soil tooltip)
   * new: block tag #vintagedelight:ghost_pepper_soil (soul soil; the pack adds the rest)
@@ -68,6 +68,7 @@ JAR_IDS = {
 SKIP_PREFIXES = (
     'META-INF/', 'net/', '.cache/', 'pack.mcmeta', 'logo.png', 'vintagedelight.',
     'data/diet/',
+    'data/vintagedelight/advancements/',  # no advancements in the pack (DR-C14, V-03)
     'data/vintagedelight/recipes/integration/',  # Galosphere and Spelunkery only
     'assets/vintagedelight/textures/mob_effect/',  # the Dehydrated icon
 )
@@ -225,9 +226,9 @@ def convert_soft_fluid(name, d):
             'tint_method': 'no_tint',
             'translation_key': 'fluid.supplementaries.honey',
         }
-    # Mason jars only (dishes/jams #1, owner 2026-11-03): a jar holds one bottle's worth (was 3), and the jam, relish,
-    # nut mash, vinegar and apple sauce bottles are removed or merged items, so their bottle containers go and the jar
-    # is the food item
+    # Mason jars only (dishes/jams #1, owner): a jar holds one bottle's worth, and the jam, relish, nut mash,
+    # vinegar and apple sauce bottles are removed or merged items, so their bottle containers go and the jar is the
+    # food item
     gone = {f'{NS}:{b}' for b in ('sweet_berry_jam_bottle', 'glow_berry_jam_bottle', 'pepper_jam_bottle',
                                   'relish_bottle', 'nut_mash_bottle', 'vinegar_bottle', 'apple_sauce_bottle')}
     jar = None
@@ -448,7 +449,9 @@ def main():
             d = json.loads(rename_ids(raw.decode('utf-8')))
             path = out_path(path)
             if path == 'data/forge/loot_modifiers/global_loot_modifiers.json':
-                d['entries'] = [e for e in d['entries'] if 'add_loot_' not in e]
+                # The pack's jars ship no Forge list: a fragment Creative Loot's GlmMerge reads (plan_rules_fixes.md section 5)
+                path = 'data/vintagedelight/glm_entries.json'
+                d = {'entries': [e for e in d['entries'] if 'add_loot_' not in e]}
             elif '/recipes/' in path:
                 rel = path.split('/recipes/', 1)[1][:-5]
                 d = convert_recipe(rel, d)

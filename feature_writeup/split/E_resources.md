@@ -1,20 +1,20 @@
 # Sweep E: resources
 
-Audit run 2026-11-01, read-only (only this file written). Covers `development/patcherMod/src/main/resources/`, the rest
-of `development/patcherMod/`, `kubejs/data/` and `kubejs/assets/`. Targets use the vocabulary of
+Audit run 2026-11-01, read-only (only this file written). Covers `development/creativeCommon/src/main/resources/`, the rest
+of `development/creativeCommon/`, `kubejs/data/` and `kubejs/assets/`. Targets use the vocabulary of
 [README.md](README.md); `?` marks a doubtful row with its note. Rule 3.1 applies throughout: every id and every lang
 key keeps its `creativeengineering:` name and `*.creativeengineering.*` key whichever jar ships the file; only the jar
 that carries the file changes. Sizes are `du -sh` (4K blocks), counts are files.
 
-`PMR` = `development/patcherMod/src/main/resources/`.
+`PMR` = `development/creativeCommon/src/main/resources/`.
 
-## 1. patcherMod resources (`PMR`, 500 files, 3.6M)
+## 1. Creative Common resources (`PMR`, 500 files, 3.6M)
 
 ### 1.1 Root files and META-INF
 
 | path | files | what it is | target jar | note |
 |---|---|---|---|---|
-| `PMR/META-INF/mods.toml` | 1 | mod id, licence, mixin config, soft deps (create, itemphysic, ...) | Common | each new jar gets its own mods.toml; the optional-dependency list is split by which jar's mixins need it |
+| `PMR/META-INF/mods.toml` | 1 | mod id, license, mixin config, soft deps (create, itemphysic, ...) | Common | each new jar gets its own mods.toml; the optional-dependency list is split by which jar's mixins need it |
 | `PMR/creativeengineering.mixins.json` | 1 | 289 mixin entries | Common (split) | sweep B assigns the entries; each jar gets its own json (rule 3.6) |
 | `PMR/pack.mcmeta` | 1 | pack format 9/10 | Common | every jar needs a copy |
 | `PMR/credit.txt` | 1 | LGPL notice for CreateNumismatics textures | Common ? | stays with whichever jar ends up carrying the borrowed textures; no current resource is traced to it, check before dropping |
@@ -71,7 +71,7 @@ Lang key groups in `PMR/assets/creativeengineering/lang/en_us.json`:
 | `item.creativeengineering.wooden_*bucket` | 2 | Engineering | |
 | `creativeengineering.vein_undo.*` | 2 | Engineering | `excavation/VeinUndo` |
 | `chat.creativeengineering.named_mob.title`, `.monster_box.sneak` | 2 | Worldgen | fauna (`mobs/`) |
-| `creativeengineering.mca_eyes.*` | 12 | Compat | MCA comb eye colour mixin |
+| `creativeengineering.mca_eyes.*` | 12 | Compat | MCA comb eye color mixin |
 | `key.creativeengineering.stepstool` | 1 | Equipment | `stepstool/` |
 | `generator.creativeengineering.flower_test` | 1 | Devtools | flower test world preset |
 | `waila.h12y.tier.creativeengineering.copper` | 1 | ? | no `h12y` mod in `mods/` and no Java reference; stale key, candidate for deletion rather than a target |
@@ -110,7 +110,7 @@ Lang key groups in `PMR/assets/creativeengineering/lang/en_us.json`:
 | `kubejs_startup/creativeengineering/func/tag_helper.js` | 1 (269) | `global.tags` | Common | |
 | `kubejs_startup/creativeengineering/func/compost.js` | 1 (395) | compost helper | Common | plan 2.4 keeps it shared although every caller is food |
 
-## 2. `development/patcherMod/` outside `src/main` (git-ignored unless noted)
+## 2. `development/creativeCommon/` outside `src/main` (git-ignored unless noted)
 
 | path | files | what it is | target | note |
 |---|---|---|---|---|
@@ -151,9 +151,9 @@ Lang key groups in `PMR/assets/creativeengineering/lang/en_us.json`:
 | `bushierflowers` | 5 | grown flower biome modifiers | Worldgen |
 | `fireflybushport` | 1 | firefly bush biome modifier | Worldgen |
 | `immersive_weathering` | 11 | Upgrade Aquatic coral block growths | Worldgen ? (IW soil/plant growth is a worldgen-side system in note [iw-soil-wild-plants](../agent_notes/iw-soil-wild-plants.md); Compat if read as an IW tweak) |
-| `fruitsdelight`, `vinery`, `rusticdelight`, `neapolitan` | 4 + 6 + 3 + 2 | wild crop configured features and biome modifiers | CD (wild crops system lives in Creative Delight since 10-25; creative_delight.md 1100 to 1108) |
+| `fruitsdelight`, `vinery`, `rusticdelight`, `neapolitan` | 4 + 6 + 3 + 2 | wild crop configured features and biome modifiers | CD (wild crops system lives in Creative Delight since 2026-10-25; creative_delight.md 1100 to 1108) |
 | `creativedelight/worldgen/` | 29 | wild crop configured/placed features | CD |
-| `more_mooblooms/moobloom_spawns/creativeengineering.json` | 1 | moobloom spawn rules | CD (moreMooblooms member) |
+| `moremooblooms/moobloom_spawns/creativeengineering.json` | 1 | moobloom spawn rules | CD (moreMooblooms member) |
 | `felsic_gear/loot_tables/blocks/felsic_block.json` | 1 | felsic block drop | Equipment |
 | `lightmanscurrency/loot_tables/loot_addons/` | 9 | coin drops per entity/boss tier | Worldgen (`loot/`) |
 | `oceanic_delight/loot_tables/gameplay/` | 2 | fishing net on kelp/sea grass | CD (creative_delight.md 154) |
@@ -178,7 +178,7 @@ Lang key groups in `PMR/assets/creativeengineering/lang/en_us.json`:
 | `loot_tables/gameplay/fishing_net/` | 3 | coral, ocean treasure, junk | CD (creative_delight.md 154) |
 | `loot_tables/misc/monster_box_reward.json` | 1 | `mobs/MonsterBoxVault` reward | Worldgen (fauna) |
 | `recipes/sawmill/` | 5 | hand-written sawmill recipes (recycle slab/stairs/door, layered obsidian, rose quartz) | Engineering |
-| ~~`curios/slots/{face,feet,hands}.json`, `curios/entities/player_hands_face.json`~~ (deleted 2026-11-01: never loaded on Curios 5.1.x; slots now IMC in patcherMod `compat/CuriosSlots`, moves with the Equipment Java) | 4 | Curios slot definitions | Equipment ? (`backpackskin/BackpackSkinCurios` is Equipment; `compat/CornDelightCurios` cob pipe is CD; one jar must own the slot files, Equipment suggested) |
+| ~~`curios/slots/{face,feet,hands}.json`, `curios/entities/player_hands_face.json`~~ (deleted 2026-11-01: never loaded on Curios 5.1.x; slots now IMC in Creative Common `compat/CuriosSlots`, moves with the Equipment Java) | 4 | Curios slot definitions | Equipment ? (`backpackskin/BackpackSkinCurios` is Equipment; `compat/CornDelightCurios` cob pipe is CD; one jar must own the slot files, Equipment suggested) |
 | `creativedelight/kubejs/`, `creativedelight/cup_conversion/` | 108 + 1 | CD server scripts and cup conversion data | CD (sweep F for the scripts) |
 | `creativebrewing/kubejs/_core/cb_server.js` | 1 | CB server core | CB (sweep F) |
 
@@ -278,7 +278,7 @@ Measured totals: PMR 500 files, 3.6M; `kubejs/data` 1998 files, 15M; `kubejs/ass
 | `curios` slot files and `textures/slot` | Equipment (backpack skins) or CD (cob pipe); one jar must register the slots. |
 | `myrtrees` blockstates | Engineering (rubber chain) or Compat. |
 | `prepared_flesh_block` texture and `jrftl` | CD (food chain) or Compat. |
-| `development/patcherMod/working/` | parked code, no jar; keep or delete. |
+| `development/creativeCommon/working/` | parked code, no jar; keep or delete. |
 
 ### 5.3 Folders that mix targets and must be split by file
 

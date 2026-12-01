@@ -2,7 +2,7 @@
 
 Written 2026-11-01 by the Creative Split audit (creative_split.md section 4, sweep F). Read-only: no script was changed.
 
-Covers `kubejs/startup_scripts/`, `kubejs/server_scripts/`, `kubejs/client_scripts/` and the jar startup scripts in `development/patcherMod/src/main/resources/kubejs_startup/creativeengineering/func/`. One row per file; a file whose rows belong to two or more targets is `mixed? yes` and lists its row ranges under the table (rule 3.7). Targets use the split README vocabulary; `?` marks a doubtful row with a note in the reason column.
+Covers `kubejs/startup_scripts/`, `kubejs/server_scripts/`, `kubejs/client_scripts/` and the jar startup scripts in `development/creativeCommon/src/main/resources/kubejs_startup/creativeengineering/func/`. One row per file; a file whose rows belong to two or more targets is `mixed? yes` and lists its row ranges under the table (rule 3.7). Targets use the split README vocabulary; `?` marks a doubtful row with a note in the reason column.
 
 Scope applied (brief): `_lib` dicts and func helpers are `Common`; `engineering`, `metal`, `wood` are `Engineering` except the computing and circuit rows (`Computers (Engineering)`); `equipment` is `Equipment`; `magic` is `Magic (Equipment)` minus what CB takes (creative_brewing.md 4.2 phase 1: potions, effects, alcohol, gear effects); `loot` and `worldgen` are `Worldgen`; `cooking` is `CD` or `CB`; `tags`, `other`, `economy` per row; client tooltips, names and JEI order `Common` unless a row shows one content jar's data.
 
@@ -187,7 +187,7 @@ Row ranges of the mixed files:
 | `server_scripts/_lib/dump_structuregen.js` | 202 | Devtools | /dump* command (2.1 Devtools) | - | - | commandRegistry; NCH 0, tags 0; no wrapper | no |
 | `server_scripts/_lib/dump_tags.js` | 132 | Devtools | /dump* command (2.1 Devtools) | - ; top: dumpRegistryTags, dumpTags | - | commandRegistry; NCH 0, tags 0; no wrapper | no |
 | `server_scripts/_lib/export_io.js` | 26 | Devtools | writeExportJson helper for the dumps | - ; top: writeExportJson | - | none; NCH 0, tags 0; no wrapper | no |
-| `server_scripts/_lib/flower_world.js` | 288 | Devtools? | Flower Test world builder and /flowerworld; a test tool, but its world preset ships in patcherMod data and the header says it ships with the pack | - | - | commandRegistry, loaded; NCH 0, tags 0; no wrapper | no |
+| `server_scripts/_lib/flower_world.js` | 288 | Devtools? | Flower Test world builder and /flowerworld; a test tool, but its world preset ships in Creative Common data and the header says it ships with the pack | - | - | commandRegistry, loaded; NCH 0, tags 0; no wrapper | no |
 | `server_scripts/_lib/java_guard.js` | 28 | Devtools | guardThrowable helper for the dumps | - ; top: guardThrowable | - | none; NCH 0, tags 0; no wrapper | no |
 | `server_scripts/_lib/loot_dump.js` | 190 | Devtools | /dump* command (2.1 Devtools) | - | - | commandRegistry; NCH 0, tags 0; no wrapper | no |
 | `server_scripts/_lib/metal_test_recipes.js` | 108 | Devtools? | live mechanical-crafting test recipes, ungated; Devtools if dev-only is accepted, else Engineering | - ; top: R, alphabet, buildGrid, i, seqForms, seqMetals | NCH, item | recipes; NCH 1, tags 0; no wrapper | no |
@@ -258,7 +258,7 @@ Row ranges of the mixed files:
 | `server_scripts/tags/equipmenttags.js` | 88 | Equipment | gear tags | - ; top: i, shaft, t | item, tags | tags; NCH 0, tags 11; no wrapper | yes |
 | `server_scripts/tags/feature_port_tags.js` | 18 | Compat | ported mod tags | - | item, tags | tags; NCH 0, tags 2; no wrapper | yes |
 | `server_scripts/tags/fluidtags.js` | 116 | Engineering | fluid category tags | - | fluid, tags | tags; NCH 0, tags 1; no wrapper | yes |
-| `server_scripts/tags/item_physics_tags.js` | 400 | Compat | ItemPhysic behaviour tags | - ; top: COLORS, COPPER, PHYSICS_TAG, physicsFromTag | item, tags | tags; NCH 0, tags 3; no wrapper | no |
+| `server_scripts/tags/item_physics_tags.js` | 400 | Compat | ItemPhysic behavior tags | - ; top: COLORS, COPPER, PHYSICS_TAG, physicsFromTag | item, tags | tags; NCH 0, tags 3; no wrapper | no |
 | `server_scripts/tags/jei_order_tags.js` | 7 | Common | JEI order tags from global.jeiOrder | - | jeiOrder | tags; NCH 0, tags 0; no wrapper | no |
 | `server_scripts/tags/loottags.js` | 49 | Worldgen | loot meta tags | - ; top: b, i, t | blocks, item, tags | tags; NCH 0, tags 1; no wrapper | yes |
 | `server_scripts/tags/metaltags.js` | 102 | Engineering | metal part tags, springs, coil and component families | - | item, tags | tags; NCH 0, tags 1; no wrapper | no |
@@ -320,7 +320,7 @@ Row ranges of the mixed files:
 
 | file | lines | target | reason | defines | reads | events; NCH/tags; wrapper | mixed? |
 |---|---|---|---|---|---|---|---|
-| `client_scripts/armor_effects_tooltip.js` | 52 | CB | gear effects tooltip (owner 2026-10-31) | - | armorEffects | ItemEvents.tooltip; NCH 0, tags 0, raw 3; no wrapper | no |
+| `client_scripts/armor_effects_tooltip.js` | 52 | CB | gear effects tooltip (owner, 2026-10-31) | - | armorEffects | ItemEvents.tooltip; NCH 0, tags 0, raw 3; no wrapper | no |
 | `client_scripts/fluid_jei.js` | 63 | Common | JEI fluid list | - ; top: DEAD_FLUIDS | jeiOrder | JEIEvents.addFluids; NCH 0, tags 0, raw 2; no wrapper | yes |
 | `client_scripts/jei_order.js` | 9 | Common | hands global.jeiOrder to PackIngredientOrder | - | jeiOrder | none; NCH 0, tags 0; no wrapper | no |
 | `client_scripts/jeichanges.js` | 58 | Common | JEI hide of removed items and unwanted enchants (Interface) | - ; top: hideRemovedItems, tagRemovedItems, unwantedEnchants | removedItems | ItemEvents.tooltip, JEIEvents.hideItems; NCH 0, tags 0, raw 1; no wrapper | no |
@@ -328,7 +328,7 @@ Row ranges of the mixed files:
 | `client_scripts/namechanges.js` | 349 | Common | display names | - | item | lang; NCH 0, tags 0, raw 134; no wrapper | yes |
 | `client_scripts/potion_buckets.js` | 72 | CB | potion bucket tooltip (creative_brewing.md 4.2) | - ; top: $PB_MobEffectCategory, $PB_PotionUtils, $PB_StringUtil, PB_TOOLTIP_IDS, pbDurationText | potionArea | ItemEvents.tooltip; NCH 0, tags 0; no wrapper | no |
 | `client_scripts/texture_tool.js` | 61 | Devtools | console texture probe (dumpIncompleteItemTextures) | dumpIncompleteItemTextures, getItemTextureLocation, printItemTexture ; top: dumpIncompleteItemTextures, getItemTextureLocation, pendingIncompleteItems, printItemTexture | item | none; NCH 0, tags 0; no wrapper | no |
-| `client_scripts/tool_effects_tooltip.js` | 26 | CB | gear effects tooltip (owner 2026-10-31) | - | armorEffects, toolEffects | ItemEvents.tooltip; NCH 0, tags 0, raw 2; no wrapper | no |
+| `client_scripts/tool_effects_tooltip.js` | 26 | CB | gear effects tooltip (owner, 2026-10-31) | - | armorEffects, toolEffects | ItemEvents.tooltip; NCH 0, tags 0, raw 2; no wrapper | no |
 | `client_scripts/tooltips.js` | 853 | Common | item tooltips | - ; top: NCH_MCRegistry, addTooltipPattern, addTooltips, buildTooltipLine, i, removeTooltipKey, removeTooltips | item | ItemEvents.tooltip; NCH 0, tags 0, raw 3; no wrapper | yes |
 
 Row ranges of the mixed files:
@@ -342,12 +342,12 @@ Row ranges of the mixed files:
   - 62-227: Common (general renames (Quark permafrost etc.))
   - 228-233: CB (Vinery wood and cider names (creative_brewing.md 4.2))
   - 234-248: Common (merge names)
-  - 249-333: CD (Delight dish and crop names (Oceanic, Fruits, Veggies, Vintage, Ender's; the header says food names moved to CD on 10-27, these rows are left behind))
+  - 249-333: CD (Delight dish and crop names (Oceanic, Fruits, Veggies, Vintage, Ender's; the header says food names moved to CD on 2026-10-27, these rows are left behind))
   - 334-340: CD (lunchbox tier names)
   - 341-349: Engineering (painted asphalt names)
 - `client_scripts/tooltips.js`:
-  - 1-91: Common (helpers addTooltips/removeTooltips, colours)
-  - 92-389: Common (global, colour, material information)
+  - 1-91: Common (helpers addTooltips/removeTooltips, colors)
+  - 92-389: Common (global, color, material information)
   - 390-489: Common (tools, crafting materials, blocks, decor, IE, Create, transport: third-party data)
   - 490-515: CD (food and Farmer's Delight lines)
   - 516-521: Equipment (archery (commented out))
@@ -359,7 +359,7 @@ Row ranges of the mixed files:
   - 808-814: Magic (Equipment) (Botania)
   - 815-853: Equipment (End gear)
 
-## 10. Jar startup scripts (patcherMod `kubejs_startup/creativeengineering/func/`)
+## 10. Jar startup scripts (Creative Common `kubejs_startup/creativeengineering/func/`)
 
 | file | lines | target | reason | defines | reads | events; NCH/tags; wrapper | mixed? |
 |---|---|---|---|---|---|---|---|
@@ -456,7 +456,7 @@ Readers per global (pack files), for the carve docs:
 - **CD reads the trader helper:** `global.trades` (CD `*/trades.js` for Veggies, Corn and Rustic Delight stock) is defined in `func/trade_helper.js` (`Common?`). Resolves itself if the helper is Common.
 - **CD reads Common runtime pieces:** `compost` (80 uses), `removedItems` (11), `blocks` (10), `fluid` (27), `effect`, `addItemMerges` (6), `itemMergeRun` (3), `stripRemovedItemTags` (2, defined in `server_scripts/_lib/recipe_scan.js`, hence that file is Common, not Devtools). All downward once those files are Common.
 - **Pack reads CD:** `cooking/food_values.js` reads `global.foodValueCopies` (defined in the CD jar) and `neoCraftHelper.js` (Common) reads `global.seasoning` (CD jar). The NCH one is an upward edge Common -> CD; fix: NCH takes seasoning through a registration hook (`global.NCH.seasonings = ...` set by CD) or a soft check. `food_values.js` goes to CB, which depends on CD already.
-- **Load order:** the pack `startup_scripts` load after patcherMod's jar pack and before CD and CB (creative_brewing.md 70). `func/armor_effects.js`, `tool_effects.js`, `tune_*.js` carry `// priority: -100` to load after `item_dict.js`; `jei_order.js` 900, `food_grammar.js` 990, `_lib` dicts 1000 / -10000..-10002. Any file moved into a jar pack keeps its priority but the cross-pack order becomes mod-list order, so `global.item` readers in a jar must only read at event time, not at top level.
+- **Load order:** the pack `startup_scripts` load after Creative Common's jar pack and before CD and CB (creative_brewing.md 70). `func/armor_effects.js`, `tool_effects.js`, `tune_*.js` carry `// priority: -100` to load after `item_dict.js`; `jei_order.js` 900, `food_grammar.js` 990, `_lib` dicts 1000 / -10000..-10002. Any file moved into a jar pack keeps its priority but the cross-pack order becomes mod-list order, so `global.item` readers in a jar must only read at event time, not at top level.
 
 ## 12. Lines per target
 

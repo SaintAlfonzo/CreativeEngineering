@@ -15,9 +15,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 /**
- * The Incubation compartment of Creative Delight (feature_writeup/mobs/nests.md; plan_cb_publish.md 3b): the pack's
- * additions to Incubation (Team Abnormals), the incubation_additions member until M8 (2026-11-04). One content set per
- * bird mod, each switched on only when its mod is installed:
+ * One content set per bird mod, each switched on only when its mod is installed:
  * - Alex's Mobs: emu nest ({@link EmuNests}, mixin.alexsmobs.EntityEmuEggLayerMixin)
  * - Untitled Duck Mod: duck and goose nests ({@link WaterfowlNests}, mixin.untitledduckmod.Duck/GooseEntityEggLayerMixin),
  *   duck and goose egg crates ({@link WaterfowlEggCrates}), new item sprites for the duck mod's eggs
@@ -30,38 +28,38 @@ import java.util.function.Consumer;
  * name Incubation's types. A set's assets, recipes, loot tables, tags and worldgen are the built-in packs
  * {@code packs/incubation/<bird mod>/} ({@code compat.CompartmentPacks}), added only with Incubation and that bird mod.
  * Ids are {@code creativedelight:*} since M8 (plan D6): data/creativedelight/swaps/compartments.json carries the
- * {@code incubation_additions:*} ids and the older {@code creativeengineering:*} ones (patcherMod up to 1.0.5) over.
+ * {@code incubation_additions:*} ids and the older {@code creativeengineering:*} ones (Creative Common up to 1.0.5) over.
  */
 public final class IncubationCompartment {
 
-    public static final String ID = CreativeDelight.MOD_ID;
+	public static final String ID = CreativeDelight.MOD_ID;
 
-    /** One content set per bird mod. */
-    private record ContentSet(String modId, Consumer<IEventBus> register, List<Runnable> setup) {
-        boolean loaded() {
-            return ModList.get().isLoaded(modId);
-        }
-    }
+	/** One content set per bird mod. */
+	private record ContentSet(String modId, Consumer<IEventBus> register, List<Runnable> setup) {
+		boolean loaded() {
+			return ModList.get().isLoaded(modId);
+		}
+	}
 
-    private static final List<ContentSet> SETS = List.of(
-            new ContentSet("alexsmobs", EmuNests::register, List.of(EmuNests::registerFlammables)),
-            new ContentSet("untitledduckmod",
-                    bus -> {
-                        WaterfowlNests.register(bus);
-                        WaterfowlEggCrates.register(bus);
-                        // Client only; the lambda keeps client classes out of the server's class loading.
-                        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> DuckModEggModels.register(bus));
-                    },
-                    List.of(WaterfowlNests::registerFlammables, WaterfowlEggCrates::registerFlammables)));
+	private static final List<ContentSet> SETS = List.of(
+			new ContentSet("alexsmobs", EmuNests::register, List.of(EmuNests::registerFlammables)),
+			new ContentSet("untitledduckmod",
+					bus -> {
+						WaterfowlNests.register(bus);
+						WaterfowlEggCrates.register(bus);
+						// Client only; the lambda keeps client classes out of the server's class loading.
+						DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> DuckModEggModels.register(bus));
+					},
+					List.of(WaterfowlNests::registerFlammables, WaterfowlEggCrates::registerFlammables)));
 
-    private IncubationCompartment() {
-    }
+	private IncubationCompartment() {
+	}
 
-    public static void init(IEventBus modEventBus) {
-        List<ContentSet> active = SETS.stream().filter(ContentSet::loaded).toList();
-        if (active.isEmpty()) return;
-        active.forEach(set -> set.register().accept(modEventBus));
-        modEventBus.addListener((FMLCommonSetupEvent event) ->
-                active.forEach(set -> set.setup().forEach(event::enqueueWork)));
-    }
+	public static void init(IEventBus modEventBus) {
+		List<ContentSet> active = SETS.stream().filter(ContentSet::loaded).toList();
+		if (active.isEmpty()) return;
+		active.forEach(set -> set.register().accept(modEventBus));
+		modEventBus.addListener((FMLCommonSetupEvent event) ->
+				active.forEach(set -> set.setup().forEach(event::enqueueWork)));
+	}
 }

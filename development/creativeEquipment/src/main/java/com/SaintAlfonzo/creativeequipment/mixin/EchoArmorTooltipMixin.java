@@ -18,31 +18,31 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
  * separately-compiled copy of the three-line tooltip (no shared method), so one
  * {@code @Mixin} lists all four classes and the two {@link ModifyConstant} handlers apply
  * to each. {@code remap = false}: mod classes, no Mixin refmap in this project — see
- * [[patchermod-coremod]] / {@link EchoArmorEffectProcedureMixin}.
+ * [[creative-common-coremod]] / {@link EchoArmorEffectProcedureMixin}.
  */
 @Mixin(value = {
-        EchoArmorItem.Boots.class,
-        EchoArmorItem.Chestplate.class,
-        EchoArmorItem.Leggings.class,
-        EchoArmorItem.Helmet.class
+		EchoArmorItem.Boots.class,
+		EchoArmorItem.Chestplate.class,
+		EchoArmorItem.Leggings.class,
+		EchoArmorItem.Helmet.class
 }, remap = false)
 public class EchoArmorTooltipMixin {
 
-    @ModifyConstant(
-            method = "m_7373_",
-            constant = @Constant(stringValue = "§7- §aResistance II §7(infinite)"),
-            remap = false
-    )
-    private String creativeengineering$nightVisionLine(String original) {
-        return "§7- §aNight Vision §7(infinite)";
-    }
+	@ModifyConstant(
+			method = "m_7373_",
+			constant = @Constant(stringValue = "§7- §aResistance II §7(infinite)"),
+			remap = false
+	)
+	private String creativeengineering$nightVisionLine(String original) {
+		return "§7- §aNight Vision §7(infinite)";
+	}
 
-    @ModifyConstant(
-            method = "m_7373_",
-            constant = @Constant(stringValue = "§7- §aStrength II §7(infinite)"),
-            remap = false
-    )
-    private String creativeengineering$phantomBaneLine(String original) {
-        return "§7- §aPhantom Bane §7(infinite)";
-    }
+	@ModifyConstant(
+			method = "m_7373_",
+			constant = @Constant(stringValue = "§7- §aStrength II §7(infinite)"),
+			remap = false
+	)
+	private String creativeengineering$phantomBaneLine(String original) {
+		return "§7- §aPhantom Bane §7(infinite)";
+	}
 }

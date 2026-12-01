@@ -16,11 +16,26 @@ BlockEvents.modification(e => {
 	})
 
 	// Visceral Heap porous flesh (very sticky tier): honey's jump factor 0.5, so it grips like honey
-	// rather than feeling like slime. Only registered with Creative Worldgen + Biomes O' Plenty.
-	if (Platform.isLoaded('biomesoplenty')) {
+	// rather than feeling like slime. Only with Creative Flesh, which turns the Heap on (plan_creative_flesh.md A3).
+	if (Platform.isLoaded('biomesoplenty') && Platform.isLoaded('creativeflesh')) {
+		var porousSound = null
 		e.modify(global.blocks.porous_flesh, block => {
 			block.setJumpFactor(0.5)
+			porousSound = block.getSoundType(block.defaultBlockState())
 		})
+		// Architects' Palette Entrails set = Porous Flesh (FTH plan 3.7, R11): strength 0.4, BOP flesh sounds, honey
+		// jump. Map color, step slowdown and blood drip are Creative Flesh's (entrails/Entrails.java, mixin/entrails/).
+		if (Platform.isLoaded('architects_palette')) {
+			var i = global.item
+			;[i.entrails, i.entrails_slab, i.entrails_stairs, i.entrails_vertical_slab].forEach(id => {
+				e.modify(id, block => {
+					block.setDestroySpeed(0.4)
+					block.setExplosionResistance(0.4)
+					block.setJumpFactor(0.5)
+					if (porousSound) block.setSoundType(porousSound)
+				})
+			})
+		}
 	}
 
 	// Quark monster box (vault box, feature_writeup/mob_block_tweaks.md 2.9): Quark's strength 25 with no tool

@@ -18,10 +18,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Supplementaries' "dye blocks" tweak ({@code [tweaks.dye_blocks]}) swaps any block in a Moonlight
- * 16-colour set for its dyed sibling with {@code setBlockAndUpdate}, without carrying the block entity
+ * 16-color set for its dyed sibling with {@code setBlockAndUpdate}, without carrying the block entity
  * over (its soap twin does). So dyeing a Supp Squared sack deleted its contents, shulker boxes and
  * presents would too, banners lose their patterns, a bed changes one half, and Farmer's Delight canvas
- * signs (a colour set) turned into another colour and lost their text before vanilla's sign code could
+ * signs (a color set) turned into another color and lost their text before vanilla's sign code could
  * dye the text.
  *
  * <p>Here the tweak passes on every block with a block entity and on {@code #creativecompat:no_world_dye},
@@ -32,15 +32,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(targets = "net.mehvahdjukaar.supplementaries.common.events.overrides.DyeBehavior", remap = false)
 public abstract class SupplementariesDyeBlocksMixin {
 
-    private static final TagKey<Block> NO_WORLD_DYE = TagKey.create(Registry.BLOCK_REGISTRY,
-            new ResourceLocation("creativecompat", "no_world_dye"));
+	private static final TagKey<Block> NO_WORLD_DYE = TagKey.create(Registry.BLOCK_REGISTRY,
+			new ResourceLocation("creativecompat", "no_world_dye"));
 
-    @Inject(method = "tryPerformingAction", at = @At("HEAD"), cancellable = true, remap = false)
-    private void creativeengineering$skipDataBlocks(Level level, Player player, InteractionHand hand, ItemStack stack,
-                                                    BlockHitResult hit, CallbackInfoReturnable<InteractionResult> cir) {
-        BlockState state = level.getBlockState(hit.getBlockPos());
-        if (state.hasBlockEntity() || state.is(NO_WORLD_DYE)) {
-            cir.setReturnValue(InteractionResult.PASS);
-        }
-    }
+	@Inject(method = "tryPerformingAction", at = @At("HEAD"), cancellable = true, remap = false)
+	private void creativeengineering$skipDataBlocks(Level level, Player player, InteractionHand hand, ItemStack stack,
+													BlockHitResult hit, CallbackInfoReturnable<InteractionResult> cir) {
+		BlockState state = level.getBlockState(hit.getBlockPos());
+		if (state.hasBlockEntity() || state.is(NO_WORLD_DYE)) {
+			cir.setReturnValue(InteractionResult.PASS);
+		}
+	}
 }

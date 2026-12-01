@@ -1,8 +1,20 @@
 {
-  "_doc": "Shared step lists for capture specs (client_capture.md 2.1); a step {\"macro\": \"name\"} inlines one. $X $Y $Z are resolved after inlining.",
-  "survival_ground": [
-    {"cmd": "gamemode survival"},
-    {"fly": false},
-    {"wait": "20"}
-  ]
+	"_doc": "Shared step lists for capture specs (client_capture.md 2.1); a step {\"macro\": \"name\"} inlines one. $X $Y $Z are resolved after inlining. clean_shot / clean_shot_end: the client-row prologue and its restore (owner rule 2026-11-30, scratch-test gotchas.md Clients); qrun.py client `do {\"macro\": \"clean_shot\"}` inlines them too.",
+	"survival_ground": [
+		{"cmd": "gamemode survival"},
+		{"fly": false},
+		{"wait": "20"}
+	],
+	"clean_shot": [
+		{"cmd": "effect clear @s", "allow_fail": true},
+		{"cmd": "gamerule doDaylightCycle false", "allow_fail": true},
+		{"cmd": "time set day", "allow_fail": true},
+		{"cmd": "gamerule doWeatherCycle false", "allow_fail": true},
+		{"cmd": "weather clear", "allow_fail": true},
+		{"cmd": "clear @s", "allow_fail": true}
+	],
+	"clean_shot_end": [
+		{"cmd": "gamerule doDaylightCycle true", "allow_fail": true},
+		{"cmd": "gamerule doWeatherCycle true", "allow_fail": true}
+	]
 }

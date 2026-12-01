@@ -2,7 +2,10 @@ package com.SaintAlfonzo.creativedelight.enders;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
-/** Common config (enders_additions-common.toml): growth chances of the End plants per soil tier. */
+/**
+ * Common config (endersadditions-common.toml; a file under the former mod id enders_additions is carried over by
+ * Creative Delight's constructor): growth chances of the End plants per soil tier.
+ */
 public final class EAConfig {
     public static final ForgeConfigSpec SPEC;
     public static final ForgeConfigSpec.DoubleValue CHORUSFLAME_GROWTH_SLOW;
@@ -19,8 +22,8 @@ public final class EAConfig {
                 .defineInRange("chorusflameGrowthSlow", 0.1, 0.0, 1.0);
         CHORUSFLAME_GROWTH_FAST = b.comment("Chance per random tick that a Chorusflame on fast soil grows one stage. Ender's Delight 1.1.4: 0.2.")
                 .defineInRange("chorusflameGrowthFast", 0.2, 0.0, 1.0);
-        VOIDPEPPER_TICK_SLOW = b.comment("Chance per random tick that a spreading Void Pepper Sprout attached to slow soil acts:",
-                        "then 2 in 3 it spreads to a free spot near soil, 1 in 3 it fruits and stops spreading.")
+        VOIDPEPPER_TICK_SLOW = b.comment("Chance per random tick that an unfruited Void Pepper Sprout attached to slow soil fruits.",
+                        "Sprouts do not spread.")
                 .defineInRange("voidpepperTickSlow", 0.5, 0.0, 1.0);
         VOIDPEPPER_TICK_FAST = b.comment("The same for a sprout attached to fast soil. Ender's Delight 1.1.4: 1.0 (acts on every random tick).")
                 .defineInRange("voidpepperTickFast", 1.0, 0.0, 1.0);

@@ -2,6 +2,12 @@
 
 Moved out of [structure_tuning.md](structure_tuning.md) section 7.2 on 2026-10-13. The system itself is described in structure_tuning.md 3.17; this file holds the plan as built, the inventory, the families and every structure's family. Release state: DEPLOYED with pack 1.0.6 (2026-10-14) as part of the structure tuning, which went out marked INCOMPLETE ([plan_1.0.6.md](plan_1.0.6.md)). Section numbers below (3.x, 7.x) refer to structure_tuning.md.
 
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=ba133888da4a -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 0 Complete.
+<!-- generated:status_index end open_work -->
+
 ## Plan: biome fits for every structure, towers folded in (2026-10-11, BUILT 2026-10-12)
 
 **Built 2026-10-12** as planned, with one addition (`fit_keep`, below). The tables in this section are the reference
@@ -41,7 +47,7 @@ predicted the direction). 84 fitted members are capped: their biomes are full, s
 
 Finishes the backlog line "allow structures to spawn in all biomes, not just vanilla": the 3.17 system (biome fits)
 applied to every structure whose biome list is a subset of the land. The towers' `tower/*` fits fold into the same
-`land/*` format (user, 2026-10-11), and the vanilla pillager outpost goes by its wood the way the towers do. No Java or
+`land/*` format (owner, 2026-10-11), and the vanilla pillager outpost goes by its wood the way the towers do. No Java or
 KubeJS change is needed: it is data only (`biome_fits.json`, `structure_tags.json`) plus a `--fit-rates` run. Nothing
 below is applied yet.
 
@@ -276,7 +282,7 @@ the group's spacing. Only the split between members changes.
 - **Checks:** `test_structure_groups.sh` (node/Rhino parity incl. fits) passed. `test_worldgen_tools.sh` passed, all
   7 suites; FitTest is now 27 checks (15 structures and 13 fits staged, `land/mushroom`). `structures_by_biome.md` and
   `structure_group_estimates.md` were regenerated.
-- **Not done:** the rebuilt patcherMod 1.0.6 jar (switch removed) is in `build/libs` only. The game was running, so it
+- **Not done:** the rebuilt Creative Common 1.0.6 jar (switch removed) is in `build/libs` only. The game was running, so it
   is not in `mods/`. The old jar still has the switch, which now does nothing.
 
 **Building it** (once the choices above are settled):

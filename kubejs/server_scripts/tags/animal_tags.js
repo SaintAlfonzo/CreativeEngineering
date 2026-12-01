@@ -1,8 +1,9 @@
-// Breeding and pollination tags (feature_writeup/breeding_audit.md, owner decisions 2026-11-10).
+// Breeding and pollination tags (feature_writeup/breeding_audit.md, owner decisions).
 //
 // Bees breed with items in #minecraft:flowers and pollinate blocks in the block tag #minecraft:flowers; the
 // hummingbird eats the item tag. Rules here:
-//  - no wild plant breeds bees or feeds hummingbirds (every item whose path starts with wild_ leaves the item tags);
+//  - no wild plant breeds bees or feeds hummingbirds (every item whose path starts with wild_ leaves the item tags;
+//    that item step is flower_tags.js);
 //  - only wild onions, carrots and potatoes stay pollinable (block tag); every other wild plant block leaves it;
 //  - Botania special flowers (functional flowers, chibis) do not breed bees; Botania's own mixin still lets bees
 //    pollinate them; shiny flowers were never in a tag and stay out;
@@ -25,16 +26,23 @@
 		})
 	}
 
-	ServerEvents.tags('item', e => {
-		t.remove(e, FLOWER_TAGS, wildIn(e, 'minecraft:flowers', []))
-		t.remove(e, FLOWER_TAGS, [i.t_botania_special_flowers, i.flower_crown, i.azalea_flower_pile, i.flowering_azalea_leaf_pile])
+	// Block tags that nest a flower tag for another reason (ground match, chalk) keep the removed entries, added to
+	// them straight. The item side of this (the removal from the flower item tags, the floating, planter box and
+	// flower box tags) is flower_tags.js, next to this file.
+	function keep(e, pairs) {
+		pairs.forEach(function (p) { if (global.has(p[0]) && p[1].length) t.add(e, p[0], p[1]) })
+	}
 
+	ServerEvents.tags('item', e => {
 		t.add(e, 'blueprint:pig_food', [i.minecraft_carrot, i.minecraft_potato, i.minecraft_beetroot])
 		t.add(e, 'blueprint:cat_food', [i.cod, i.salmon])
 		t.add(e, 'blueprint:ocelot_food', [i.cod, i.salmon])
 	})
 
 	ServerEvents.tags('block', e => {
-		t.remove(e, FLOWER_TAGS, wildIn(e, 'minecraft:flowers', WILD_KEEP))
+		var wild = wildIn(e, 'minecraft:flowers', WILD_KEEP)
+		// template_trim/plants nests ground_match/plants
+		keep(e, [['creativeworldgen:ground_match/plants', wild], ['chalk:chalk_cannot_draw_on', wild]])
+		t.remove(e, FLOWER_TAGS, wild)
 	})
 })()

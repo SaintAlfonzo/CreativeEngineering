@@ -1,8 +1,8 @@
 // requires: creativedelight
 // requires: veggiesdelight
-// Veggies Delight recipe rows (Creative Delight members #2, creative_delight.md 27; moved from the pack's
-// server_scripts/cooking/cooking.js and baking.js 2026-10-25, rows unchanged). Recipe ids are creativedelight:<type>/<suffix>
-// (global.CD.recipes). Grid-meal moves and heatless routes are QoL-5 (cooking.js beside this file).
+// Veggies Delight recipe rows (Creative Delight members #2, creative_delight.md 27). Recipe ids are
+// creativedelight:<type>/<suffix> (global.CD.recipes). Grid-meal moves and heatless routes are QoL-5 (cooking.js beside
+// this file).
 ServerEvents.recipes(e => {
 	if (!global.CD || !global.CD.on('veggiesdelight')) return
 
@@ -10,7 +10,7 @@ ServerEvents.recipes(e => {
 	// Food items by their food dict key (creative_delight.md 13; Veggies pilot, framework #4): fd is global.food
 	var fd = global.food
 	var f = global.fluid
-	var R = global.NCH
+	var R = global.NCH.forPack('creativedelight')
 
 	global.CD.recipes(() => {
 
@@ -20,6 +20,18 @@ ServerEvents.recipes(e => {
 		// slices from a slice, would copy items).
 		R.replaceInput({ id: 'veggiesdelight:garlic_bread' }, i.t_bread, i.t_bread_loaf, e)
 		R.replaceInput({ id: 'veggiesdelight:compat/moredelight/cutting/bread_slice' }, i.t_bread, i.t_bread_loaf, e)
+
+		//######################### Garlic cloves #########################
+		// A bulb gives 2 cloves by hand and 5 on the cutting board or in the mixer; 6 cloves craft back into a bulb, so no
+		// route makes garlic (dishes/ingredients #34).
+		R.remove({ id: 'veggiesdelight:cloves_from_garlic' }, e)
+		R.remove({ id: 'veggiesdelight:cutting/garlic_clove_from_cutting' }, e)
+		R.remove({ id: 'sliceanddice:cutting/veggiesdelight/cutting/garlic_clove_from_cutting' }, e)
+		R.remove({ id: 'veggiesdelight:integration/create/mixing/garlic_clove_from_mixing' }, e)
+		R.shapeless(Item.of(fd.veggie_garlic_clove, 2), [i.garlic], e, 'cloves_from_garlic')
+		R.fdCutting(i.garlic, i.any_knife, Item.of(fd.veggie_garlic_clove, 5), e, 'garlic_clove_from_cutting')
+		R.createMixing(Item.of(fd.veggie_garlic_clove, 5), [i.garlic], e, 'garlic_clove_from_mixing')
+		R.shapeless(i.garlic, [Item.of(fd.veggie_garlic_clove, 6)], e, 'garlic_from_cloves')
 
 		//######################### Juices #########################
 		// Fluids like chorus juice (development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/fluids.js; feature_writeup/veggies_delight.md 4.9). Pot: Veggies
@@ -54,9 +66,14 @@ ServerEvents.recipes(e => {
 
 		//######################### Gnocchi #########################
 		// Potato noodle is Gnocchi and potato noodles are Creamy Gnocchi (namechanges.js; TODO dishes/meals #33). Gnocchi:
-		// the potato pot recipe as before, or 2 from sweet potato dough on the board (there is no potato dough yet).
+		// the potato pot recipe as before, or 2 from sweet potato dough or potato dough on the board.
 		// Creamy Gnocchi: milk, 2 gnocchi and onion, garlic or pickled onion; Vintage's cheese variant stays.
 		R.fdCutting(fd.dough_sweet_potato, i.any_knife, Item.of(fd.grain_potato_noodle, 2), e, 'gnocchi_from_sweet_potato_dough')
+		// Potato Dough (TODO dishes/ingredients #27; item: CD startup creativedelight/produce.js): the sweet potato dough's
+		// two grid recipes with potatoes (2 potatoes + wheat flour + egg or water bucket -> 3), cut into 2 gnocchi
+		R.shapeless(Item.of(fd.dough_potato, 3), [i.potato, i.potato, i.flour, i.eggs], e, 'potato_dough_from_eggs')
+		R.shapeless(Item.of(fd.dough_potato, 3), [i.potato, i.potato, i.flour, i.t_buckets_water], e, 'potato_dough_from_water')
+		R.fdCutting(fd.dough_potato, i.any_knife, Item.of(fd.grain_potato_noodle, 2), e, 'gnocchi_from_potato_dough')
 		R.remove({ id: 'veggiesdelight:cooking/potato_noodles' }, e)
 		R.fdCooking([i.milk, fd.grain_potato_noodle, fd.grain_potato_noodle, [i.onion, i.t_crops_garlic, fd.veggie_pickled_onion]], fd.dish_potato_noodles, e,
 			'creamy_gnocchi', 1.0, 200, i.bowl)
@@ -64,19 +81,19 @@ ServerEvents.recipes(e => {
 		var F = global.CD.food(e)
 		var VD_COOKED_MEAT = [i.cooked_beef, i.cooked_chicken, i.cooked_mutton]
 
-		//######################### Zucchini quiche #########################
-		// Quiche (merges/dishes #8, owner 2026-11-02): baking type, oven only with a pie tin, no plating, as Brewin's quiche
-		// (brewinandchewin/recipes.js): pie crust + cheese wedge + milk + egg + 2 roasted zucchini. VD's two recipes go.
-		// Was: 3 roasted zucchini + a cooked meat + milk or any cheese on a crust in the grid, or the assembly.
+		//######################### Zucchini quiche ######################### Quiche (merges/dishes #8, owner): baking type,
+		// oven only with a pie tin, no plating, as Brewin's quiche (brewinandchewin/recipes.js): pie crust + cheese wedge +
+		// milk + egg + 2 roasted zucchini. VD's two recipes go. Was: 3 roasted zucchini + a cooked meat + milk or any cheese
+		// on a crust in the grid, or the assembly.
 		R.remove({ id: 'veggiesdelight:zucchini_quiche' }, e)
 		R.remove({ id: 'veggiesdelight:compat/vintagedelight/zucchini_quiche' }, e)
 		R.ceBaking([fd.dough_pie_crust, i.t_cheese_wedge, i.milk, i.eggs, n(fd.veggie_cooked_zucchini, 2)], fd.dish_zucchini_quiche, e,
 			'zucchini_quiche', { exp: 0.1, time: 200, tool: i.t_bakeware_pie_tin })
 
-		//######################### Vegan pizza #########################
-		// Pizza family rule (food_families.md `pizza/whole`; owner 2026-11-01, creativedelight/members #20, #30 R5): base
-		// row any dough, tomato sauce, any dough; toppings above (VD's own: bell pepper, a vegetable, onion). One shaped
-		// recipe (manual only) plus one assembly on the dough.
+		//######################### Vegan pizza ######################### Pizza family rule (food_families.md
+		// `pizza/whole`; owner, creativedelight/members #20, #30 R5): base row any dough, tomato sauce, any dough;
+		// toppings above (VD's own: bell pepper, a vegetable, onion). One shaped recipe (manual only) plus one assembly
+		// on the dough.
 		R.remove({ id: 'veggiesdelight:vegan_pizza' }, e)
 		R.shaped(fd.dish_vegan_pizza, ['abc', 'xOx'], { a: i.any_bell_pepper, b: i.vegetables, c: i.onion, x: i.any_dough, O: fd.sauce_tomato },
 			e, 'vegan_pizza_manual_only')
@@ -86,7 +103,7 @@ ServerEvents.recipes(e => {
 		// Stuffed family rule (food_families.md `stuffed`; creativedelight/members #30 R6): both VD stuffed zucchinis are one
 		// family, crafting (cooking.js, heatless) plus one assembly on the roasted zucchini, as the Stuffed Potato. The boat:
 		// meat, then milk (as the stuffed potato). The bowl: 2 more roasted zucchini, meat, tomato sauce (its bowl is the dish's).
-		F.assemble(fd.veggie_cooked_zucchini, [VD_COOKED_MEAT, { fill: Fluid.of(f.milk, 250) }], fd.dish_stuffed_zucchini_boat)
+		F.assemble(fd.veggie_cooked_zucchini, [VD_COOKED_MEAT, { fill: R.createFluidTag(f.t_milk, 250) }], fd.dish_stuffed_zucchini_boat)
 		F.assemble(fd.veggie_cooked_zucchini, [fd.veggie_cooked_zucchini, fd.veggie_cooked_zucchini, VD_COOKED_MEAT, fd.sauce_tomato], fd.dish_stuffed_zucchinis)
 
 		//######################### Veggie patty #########################
@@ -94,15 +111,16 @@ ServerEvents.recipes(e => {
 		// (VD's own furnace, smoker and campfire recipes are replaced by the family's).
 		F.veggieCook(fd.veggie_vegetarian_patty, fd.veggie_cooked_vegetarian_patty)
 		// Miner's Delight's cave carrot (dishes/ingredients #43): cut for 2 raw patties, the baked one for 2 cooked ones
-		if (Platform.isLoaded('miners_delight')) {
+		if (global.CD.on('miners_delight')) {
 			R.fdCutting(i.cave_carrot, i.any_knife, Item.of(fd.veggie_vegetarian_patty, 2), e, 'raw_veggie_patty_from_cave_carrot')
 			R.fdCutting(i.baked_cave_carrot, i.any_knife, Item.of(fd.veggie_cooked_vegetarian_patty, 2), e, 'cooked_veggie_patty_from_baked_cave_carrot')
 		}
 		// Burger rule (creativedelight/recipes.js): shaped, toppings on top, patty in the middle, bread at the bottom,
 		// plus one assembly. Started on the patty, as the egg burger: assemblies on bread need a first step of their own.
 		R.remove({ id: 'veggiesdelight:vegetarian_burger' }, e)
-		F.burgerAssemble(['C T', ' P ', ' B '], { C: i.cabbage, T: i.tomato, P: fd.veggie_cooked_vegetarian_patty, B: i.t_bread },
-			fd.sandwich_burger_vegetarian, [i.cabbage, i.tomato, i.t_bread], fd.veggie_cooked_vegetarian_patty)
+		// The patty slot takes tofu too (#creativedelight:veggie_patty, TODO dishes/ingredients #17; creativedelight/patties.js)
+		F.burgerAssemble(['C T', ' P ', ' B '], { C: i.cabbage, T: i.tomato, P: i.t_veggie_patty, B: i.t_bread },
+			fd.sandwich_burger_vegetarian, [i.cabbage, i.tomato, i.t_bread], i.t_veggie_patty)
 		// VD's shapeless More Delight burgers on its patty go; the patty is in their shaped recipes and assemblies instead
 		;['simple_hamburger', 'hamburger_with_egg', 'loaded_hamburger'].forEach(b =>
 			R.remove({ id: 'veggiesdelight:compat/moredelight/' + b }, e))
@@ -115,10 +133,9 @@ ServerEvents.recipes(e => {
 		R.remove({ output: fd.feast_stuffed_bellpeppers }, e)
 		R.remove({ output: fd.dish_stuffed_bellpepper }, e)
 
-		//######################### Sweet potato dough #########################
-		// Dough-for-bread rule (owner 2026-11-01, TODO baking/baked-goods #17, #31): like every plain dough it bakes into
-		// bread only in the oven on a baking sheet (#forge:dough, farmersdelight/recipes.js); VD's furnace, smoker and
-		// campfire bread go.
+		//######################### Sweet potato dough ######################### Dough-for-bread rule (owner, TODO
+		// baking/baked-goods #17, #31): like every plain dough it bakes into bread only in the oven on a baking sheet
+		// (#forge:dough, farmersdelight/recipes.js); VD's furnace, smoker and campfire bread go.
 		;['smelting', 'smoking', 'campfire_cooking'].forEach(t => R.remove({ id: 'veggiesdelight:bread_from_' + t }, e))
 
 		//######################### Mashed Sweet Potatoes #########################

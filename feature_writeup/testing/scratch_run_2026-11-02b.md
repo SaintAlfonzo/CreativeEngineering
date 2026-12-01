@@ -25,9 +25,9 @@ done on 2026-11-02). r1031 deferred long operations L1 to L4 (pregen, perf suite
 ## 2. Tools
 
 `prep_srv.sh`, `scratch_server.sh`, `qrun.py`, `unrun_rows.py` (new). Batches: `tools/scratch_query/batches/r1102b/`,
-written by five batch-writer agents by scope slice: `s1_*` (scope lines 1-20, 10-23 to 10-25 food rows), `s2_*`
-(21-33: Rustic, Delightful, Kettle, investigations, cats), `s3_*` (34-66: 10-25 to 11-01 sections), `w_*` (worldgen:
-first-tick water, census ties, SQ-WGE, SQ-EFB, SQ-FGDC, SQ-PSW), `s5_*` (11-02 food and the pre-scratch pass). Each
+written by five batch-writer agents by scope slice: `s1_*` (scope lines 1-20, 2026-10-23 to 2026-10-25 food rows), `s2_*`
+(21-33: Rustic, Delightful, Kettle, investigations, cats), `s3_*` (34-66: 2026-10-25 to 2026-11-01 sections), `w_*` (worldgen:
+first-tick water, census ties, SQ-WGE, SQ-EFB, SQ-FGDC, SQ-PSW), `s5_*` (2026-11-02 food and the pre-scratch pass). Each
 slice has `<slice>_setup.md` and `<slice>_skip.md`. Results: `perf/runs/r1102b/<boot>/`. OUT: scratchpad `r1102b/`.
 
 ## 3. Jars
@@ -36,12 +36,12 @@ All checked 14:33 against build/libs: `mods/` holds the newest builds.
 
 | Jar | mods/ | build/libs | Rows |
 |---|---|---|---|
-| creativeengineering-1.1.07.jar (patcherMod) | 11-02 14:08 | 11-02 14:08 | all |
-| creativedelight-1.0.0.jar | 11-02 14:01 | 11-02 14:01 | food, CD members |
-| creativebrewing-1.0.0.jar | 11-02 13:52 | 11-02 13:52 | brewing, drinks |
-| creativecalendar-1.0.0.jar | 11-02 14:08 | 11-02 14:08 | SQ-PST, seasons |
-| creativecompat-1.0.0.jar | 11-02 13:52 | 11-02 13:52 | compat rows |
-| creativedevtools-1.0.0.jar | 11-01 12:49 | 11-01 12:49 | probes |
+| creativeengineering-1.1.07.jar (Creative Common) | 2026-11-02 14:08 | 2026-11-02 14:08 | all |
+| creativedelight-1.0.0.jar | 2026-11-02 14:01 | 2026-11-02 14:01 | food, CD members |
+| creativebrewing-1.0.0.jar | 2026-11-02 13:52 | 2026-11-02 13:52 | brewing, drinks |
+| creativecalendar-1.0.0.jar | 2026-11-02 14:08 | 2026-11-02 14:08 | SQ-PST, seasons |
+| creativecompat-1.0.0.jar | 2026-11-02 13:52 | 2026-11-02 13:52 | compat rows |
+| creativedevtools-1.0.0.jar | 2026-11-01 12:49 | 2026-11-01 12:49 | probes |
 
 ## 4. Order
 
@@ -75,7 +75,7 @@ Run log entry in the queue, results into the feature writeups' test lists, READM
 
 ## 7. Run notes
 
-- 14:33 RUNNER.md claimed (its format block had been lost in the 11-02 edit; restored). game_jvms.sh empty, 24 GB
+- 14:33 RUNNER.md claimed (its format block had been lost in the 2026-11-02 edit; restored). game_jvms.sh empty, 24 GB
   free on /. Jars match. Scope 425 server rows (unrun_rows.py). Five batch-writer agents started.
 - s1 in: s1_O (old-world build with pre-nest Vintage -03, Vinery -06, Brewin' -04), s1_A 50 rows, s1_B 3 rows;
   16 skipped. unrun_rows.py misses range notation ("-04, -05"): 8 of s1's IDs were already recorded (fix after the run).
@@ -83,7 +83,7 @@ Run log entry in the queue, results into the feature writeups' test lists, READM
   (15:01). Cause: Creative Calendar 14:08 `ModdedGrassSpreadSeasonMixin` (and `IWGrowthSeasonMixin`) hold
   `@Unique static final boolean = ModList.get().isLoaded("sereneseasons")`; Mixin merges it into Immersive Weathering's
   `ModGrassBlock.<clinit>`, which IW runs from `Blocks.<clinit>` before ModList exists: NPE, no boot. The `mods/` jar
-  (14:08) cannot boot a dedicated server (the client most likely crashes the same way). FIX (no behaviour change, run
+  (14:08) cannot boot a dedicated server (the client most likely crashes the same way). FIX (no behavior change, run
   default 1: boot blocker): both fields read `LoadingModList.get().getModFileById(...) != null`; creativeCalendar built
   15:04 into build/libs, copied into the scratch srv only. `mods/` still holds the 14:08 jar: owner installs.
 - 15:05 Boot O with the fix: Done. First tick crashed: the old `backportedVinery-...-06` calls
@@ -96,7 +96,7 @@ Run log entry in the queue, results into the feature writeups' test lists, READM
 - 15:17 Boot A (same world, old jars out, probes in): s1_A started. SQ-EFB-00 / -17 gate: tools/test_worldgen_tools.sh
   does not compile (WorldgenFiles moved to util, duplicate local in EarthFillTest, node sim stub): tooling agent fixing it.
 - 15:22 test_worldgen_tools.sh fixed (tools only: util.WorldgenFiles in the tests and the node sim stub,
-  rootOverride by reflection, cache test settles once, FitTest counts 189 / 34 after the 11-02 Nether move): 12 of 12
+  rootOverride by reflection, cache test settles once, FitTest counts 189 / 34 after the 2026-11-02 Nether move): 12 of 12
   checks pass. SQ-EFB-00 / -17 gate open.
 - 15:43 s1_A done: PASS 8, FAIL 19, LOOK 24 (judge agent on perf/runs/r1102b/s1/judged.md). Boot A logs in s1/srvlogs.
   Note: background Bash and Monitor notices here arrive late, not early; wait with a foreground `timeout tail -f`.
@@ -116,7 +116,7 @@ Run log entry in the queue, results into the feature writeups' test lists, READM
   waits for the end, on s1a. Agent note: FDB-05 / -07 toml live reload never fired in run 1 (possible defect).
 - 17:24 s2_A done: totals: FAIL 24, LOOK 43, PASS 13 -> perf/runs/r1102b/s2/results.md. 17:33 s2_B booted.
 - 17:43 s2_B done, 17:48 s2_Coff, 17:52 s2_N, 17:54 s2_RDstop (boot stopped as expected). s2 A+B judged
-  (s2/judged.md): FAIL SQ-RD-22 (comfort_nourishment.json of 10-27 has no rusticdelight entries: every Rustic food
+  (s2/judged.md): FAIL SQ-RD-22 (comfort_nourishment.json of 2026-10-27 has no rusticdelight entries: every Rustic food
   loses Nourishment), SQ-CDF-08 (gen_compost_values.py --check: 21 compostables without a row); 23 BATCH-FAULT (13
   proven PASS), 4 OPEN, 4 NOT RUN. 17:54 s3_A started.
 - 18:31 s3_A done (PASS 32, FAIL 32, LOOK 50; judge agent on s3/judged.md). s3_A2 (no farmers_upstream): SQ-FSD-02
@@ -124,10 +124,10 @@ Run log entry in the queue, results into the feature writeups' test lists, READM
   fishs_stew, ...]` instead of loading on Farmer's Structures 1.0.0 data (log s3/srvlogs/bootA2_fsd02.log); JVM hung,
   own pid killed, driver aborted at s3A2 (expected).
 - 18:44 SQ-WE-04b reboot of s3a crashed: `NoSuchFieldError: ENTITY_TYPE_REGISTRY`. A parallel session built and
-  installed patcherMod 1.1.07 and creativecalendar into mods/ at 18:37-18:41 (hard-linked srv jars rewritten). Boots on
+  installed Creative Common 1.1.07 and creativecalendar into mods/ at 18:37-18:41 (hard-linked srv jars rewritten). Boots on
   hold; asked that session (creativeengineering2-7e) what it installed and when it is done. Later boots copy jars.
 - 18:48 Peer session says it built nothing; most likely the owner installed the fixed creativecalendar (installToMods
-  also rebuilt patcherMod and creativecompat): mods/ 18:41 creativecalendar (has the LoadingModList fix),
+  also rebuilt Creative Common and creativecompat): mods/ 18:41 creativecalendar (has the LoadingModList fix),
   creativeengineering-1.1.07, creativecompat. s1 to s3 ran on the 14:08 / 13:52 builds plus the 15:04 calendar fix;
   s5 and worldgen run on the 18:41 builds. drive.sh now copies every jar into srv (decouple after prep).
 - 18:50 s3 judged (s3/judged.md): FAIL SQ-MRD-01 (More Delight knives mine at 8, tune_tools.js), SQ-LEM-02 (lemon
@@ -137,7 +137,7 @@ Run log entry in the queue, results into the feature writeups' test lists, READM
   break), SQ-POT-03 (hanging_roots throws on 6 holders; old F1 not reproduced), SQ-FSD-02; 30 batch faults (19 proven
   PASS), 4 OPEN. SQ-WE-04b rerun on a clean restart: /wetest timeout (to judge).
 - 18:52 drive.sh restarted from s5A (log perf/runs/r1102b/drive.log; first part drive_1.log).
-- 19:05 Owner (relayed): worldgen slice w postponed (not run in r1102b); the owner installed patcherMod and
+- 19:05 Owner (relayed): worldgen slice w postponed (not run in r1102b); the owner installed Creative Common and
   creativecalendar at 18:37-18:41 themselves, no more installs planned; the owner reruns gen_comfort_nourishment.py and
   gen_compost_values.py (SQ-RD-22, SQ-CDF-08) during the run (told: done before 20:15 or after the s5B boot).
   stop_after.sh kills drive.sh at "STEP s5B2 end". Next: s1_R and s2 reruns, then judging and write-back.
@@ -183,3 +183,9 @@ FAIL: SQ-VP-06, SQ-VTD6-01, SQ-FDB-04, SQ-RD-22, SQ-CDF-08, SQ-MRD-01, SQ-LEM-01
 SQ-LGM-10, SQ-POT-03, SQ-POT-04, SQ-FSD-02, SQ-PSU-06; owner decision SQ-PSU-09; boot crash in Creative Calendar
 (fixed, installed 18:41). Postponed by the user: worldgen slice (54 rows). Not run, stopped by the user 2026-11-02:
 s5_B2 (SQ-PSM-06, -06b, -07), reruns s1_R (9), r_A (28), r_B (6, with SQ-RD-22), r_B2 (1), s5_R_A / A2 / A3 (27).
+
+## Queue banner lines
+
+Moved from the top of [scratch_queue.md](scratch_queue.md) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
+
+- the 2026-11-02 evening bulk run r1102b (stopped by the owner; [scratch_run_2026-11-02b.md](scratch_run_2026-11-02b.md) section 8, handover perf/runs/r1102b/HANDOVER.md)

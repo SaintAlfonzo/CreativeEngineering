@@ -20,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
@@ -27,6 +28,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
 
 public class InterationManager {
    static boolean isCompatLoaded(AbstractStackablePlatedFoodBlock target) {
@@ -253,6 +255,10 @@ public class InterationManager {
          BlockPos pos = rez.getBlockPos();
          if (player.isShiftKeyDown()) {
             Block target = BlockAssociations.getBlockFor(stack.getItem());
+            if (target != Blocks.AIR && target.asItem() == Items.AIR) {
+               // Creative Delight dish blocks (compat/DisplayDelightDishes) have no block item: place the block here
+               return placeItemless(player, world, rez, handy, stack, target);
+            }
             if (target.asItem().useOn(new UseOnContext(player, handy, rez)) == InteractionResult.CONSUME) {
                world.playSound(
                   null,
@@ -271,5 +277,32 @@ public class InterationManager {
 
          return false;
       }
+   }
+
+   /**
+    * Places a linked food block that has no block item (Creative Delight's dish blocks, scratch r1128q SQ-CDNS-11:
+    * Item.AIR.useOn placed nothing). Same checks and result as BlockItem.place: replaceable spot, placement state,
+    * survival, one food used outside creative.
+    */
+   private static boolean placeItemless(Player player, ServerLevel world, BlockHitResult rez, InteractionHand hand, ItemStack stack, Block target) {
+      BlockPlaceContext ctx = new BlockPlaceContext(new UseOnContext(player, hand, rez));
+      if (!ctx.canPlace()) {
+         return false;
+      }
+      BlockPos at = ctx.getClickedPos();
+      BlockState state = target.getStateForPlacement(ctx);
+      if (state == null || !state.canSurvive(world, at) || !world.isUnobstructed(state, at, CollisionContext.of(player))) {
+         return false;
+      }
+      if (!world.setBlock(at, state, 11)) {
+         return false;
+      }
+      target.setPlacedBy(world, at, state, player, stack);
+      world.playSound(null, at, state.getSoundType(world, at, player).getPlaceSound(), SoundSource.BLOCKS, 1.0F, (float)(0.8F + Math.random() * 0.2));
+      if (!player.getAbilities().instabuild) {
+         stack.shrink(1);
+      }
+      player.swing(hand, true);
+      return true;
    }
 }

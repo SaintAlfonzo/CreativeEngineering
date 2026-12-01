@@ -16,7 +16,7 @@ Plan: [plan_rules_fixes.md](../plan_rules_fixes.md) section 2.
    new ones under it. A plan that drafts tests for a writeup uses the writeup's prefix and the tests move into the
    writeup when it is built.
 4. Never reuse a retired prefix (section 2) for another feature.
-5. `python3 tools/test_prefix_lint.py` (plan section 2, to build) must pass after the edit.
+5. `python3 tools/test_prefix_lint.py` must pass after the edit (DR-W3b).
 
 ## 1. Prefix types
 
@@ -37,8 +37,9 @@ Plan: [plan_rules_fixes.md](../plan_rules_fixes.md) section 2.
 ## 2. Renamed prefixes (collisions found 2026-11-16)
 
 Each pair below defined tests under one prefix in two docs. The older doc (first git commit) keeps the prefix; the
-newer gets a new one. `tools/test_prefix_rename.py` (plan section 2) applies these with a dry run; until it runs, the old ids
-are still in the docs. Queue rows are renamed by section heading, because the same queue prefix covers two features.
+newer gets a new one. `tools/test_prefix_rename.py` (plan section 2) applied these on 2026-11-17 (writeups,
+plans, TODO rows, README, briefs, skills, queue rows; run docs keep the old id with "(now X)" at the first quote).
+The rows files keep their names (`EN.qb` holds `SQ-EDL-` rows). Queue rows are renamed by section heading, because the same queue prefix covers two features.
 
 | Old | Doc (first commit) | New | Kept by | Queue rows renamed |
 |---|---|---|---|---|
@@ -54,6 +55,9 @@ are still in the docs. Queue rows are renamed by section heading, because the sa
 | `TS-` | [trade_sync.md](../trade_sync.md) (2026-11-06) | `TSY-` | [trashslot.md](../trashslot.md) (2026-10-02) | none: already `SQ-TSY-`, `CQ-TSY-` |
 | `PWG-` | [energy_advanced.md](../energy_advanced.md) README cell | none | [power_grid.md](../power_grid.md) | none: energy_advanced.md has no tests of its own; its README cell becomes "tests in power_grid.md" |
 | `NP-`, `RA-` | [creative_magic.md](../creative_magic.md) README cell | none | [nether_portal.md](../nether_portal.md), [recipes_magic.md](../recipes_magic.md) | none: README cell becomes a reference |
+| `SQ-MB-`, `CQ-MB-` (queue codes only) | [mooblooms.md](../mooblooms.md) (2026-10-10; `MB-` writeup tests) | `SQ-MBX-`, `CQ-MBX-` | [mooblooms.md](../mooblooms.md) | monster box rows `SQ-MB-01` to `-07`, `CQ-MB-08` (`MB.qb`, mob_block_tweaks.md; `SQ-MBX-` because `SQ-MT-01` to `-03` exist) |
+| `SQ-MB-` (Mulberry run) | mooblooms.md | `SQ-RW-` | mooblooms.md | `SQ-MB-00` to `-04` (2026-10-22 run, `SALT.qb`, recipes_wood.md) become `SQ-RW-00` to `-04` |
+| `SQ-CNS-`, `CQ-CNS-` (Common wave 9) | [comfort_nourishment.md](../comfort_nourishment.md) (2026-10-26) | `SQ-CSN-`, `CQ-CSN-` | comfort_nourishment.md | `SQ-CNS-01` to `-05`, `CQ-CNS-01` in `CNS.qb` (creative_split.md 7.14); the three Comfort rows `SQ-CNS-01` to `-03` stay (`RD.qb`, `FO.qb`) |
 
 Run docs that quote an old id in a past result keep it and get "(now X)" once, at the first quote.
 
@@ -69,7 +73,7 @@ same pass as the renames.
 | `AE-` | [armor_effects.md](../armor_effects.md) |  | briefs/potions_effects.md |  |
 | `AL-` | [alcohol.md](../alcohol.md) |  | briefs/alcohol_brewinport.md |  |
 | `AR-` | [archery.md](../archery.md) |  |  |  |
-| `AV-` | [advancements.md](../advancements.md) |  |  |  |
+| `AV-` | [advancements.md](../advancements.md) | CQ-AV (2), SQ-AV (1) |  |  |
 | `BBQ-` | [barbeques_delight.md](../barbeques_delight.md) | SQ-BBQ (8) | plan_meals_rolls_bbq.md |  |
 | `BM-` | [baby_mobs.md](../baby_mobs.md) | CQ-BM (7), SQ-BM (2) |  |  |
 | `BN-` | [bee_nests.md](../bee_nests.md) |  |  |  |
@@ -89,8 +93,8 @@ same pass as the renames.
 | `CM-` | [composting.md](../composting.md) | SQ-CM (24) |  |  |
 | `CMP-` | [creative_compat.md](../creative_compat.md) | SQ-CMP (8) |  |  |
 | `CN-` | [cans.md](../cans.md) |  |  |  |
-| `CNS-` | [comfort_nourishment.md](../comfort_nourishment.md) | CQ-CNS (1), SQ-CNS (8) |  |  |
-| `CORN-` | [corn_delight.md](../corn_delight.md) | CQ-CN (1), SQ-CN (9) |  | new 2026-11-16, was CN- (README only; cans.md owns CN-); queue SQ-CN and CQ-CN become SQ-CORN, CQ-CORN |
+| `CNS-` | [comfort_nourishment.md](../comfort_nourishment.md) | SQ-CNS (3) |  | the Common namespace wave 9 rows that used `SQ-CNS-` are `SQ-CSN-` (section 2) |
+| `CORN-` | [corn_delight.md](../corn_delight.md) | CQ-CORN (1), SQ-CORN (9) |  | new 2026-11-16, was CN- (README only; cans.md owns CN-); queue SQ-CN and CQ-CN become SQ-CORN, CQ-CORN |
 | `CP-` | [can_parity.md](../can_parity.md) | SQ-CP (1) |  |  |
 | `CR-` | [crops.md](../crops.md) |  | briefs/farming_crops.md, briefs/farming_wild-crops.md |  |
 | `CRN-` | [archive/carnivore.md](../archive/carnivore.md) |  |  |  |
@@ -103,10 +107,10 @@ same pass as the renames.
 | `DP-` | [deploy.md](../deploy.md) |  | briefs/alcohol_vineryport.md, plan_1.0.3.md |  |
 | `DR-` | [design_rules.md](../design_rules.md) | SQ-DR (1) |  |  |
 | `DY-` | [dyeing.md](../dyeing.md) |  |  |  |
-| `EDL-` | [ends_delight.md](../ends_delight.md) |  |  | new 2026-11-16, was EN- (collided with engineering.md) |
+| `EDL-` | [ends_delight.md](../ends_delight.md) | SQ-EDL (10) |  | new 2026-11-16, was EN- (collided with engineering.md) |
 | `EF-` | [effects.md](../effects.md) | SQ-EF (12) |  |  |
-| `EN-` | [engineering.md](../engineering.md) | SQ-EN (12) |  | Ends Delight rows SQ-EN-01 to -08 (and the 2026-10-26 run results) become SQ-EDL |
-| `ENC-` | [briefs/potions_enchanting.md](../briefs/potions_enchanting.md) |  |  | new 2026-11-16, was EN-; queue SQ-EN-01, -02 in the 2026-11-01 bug batch become SQ-ENC |
+| `EN-` | [engineering.md](../engineering.md) |  |  | Ends Delight rows SQ-EN-01 to -08 (and the 2026-10-26 run results) become SQ-EDL |
+| `ENC-` | [briefs/potions_enchanting.md](../briefs/potions_enchanting.md) | SQ-ENC (2) |  | new 2026-11-16, was EN-; queue SQ-EN-01, -02 in the 2026-11-01 bug batch become SQ-ENC |
 | `ENM-` | [ends_delight.md](../ends_delight.md) | SQ-ENM (7) |  | not in the README index yet |
 | `EP-` | [enchant_power.md](../enchant_power.md) |  |  |  |
 | `EX-` | [exposure.md](../exposure.md) |  |  |  |
@@ -119,14 +123,16 @@ same pass as the renames.
 | `FO-` | [food.md](../food.md) | CQ-FO (2), SQ-FO (5) |  |  |
 | `FP-` | [feature_porting.md](../feature_porting.md) |  |  |  |
 | `FR-` | [fruits_delight.md](../fruits_delight.md) | CQ-FR (1), SQ-FR (5) |  |  |
+| `FTH-` | [flesh_that_hates.md](../flesh_that_hates.md) |  | creative_flesh.md | Creative Flesh (the mod that builds the Flesh That Hates plan) defines its phase tests here too |
 | `FS-` | [testing/fridge_sort/plan.md](../testing/fridge_sort/plan.md) |  |  |  |
 | `FX-` | [fixes_compat.md](../fixes_compat.md) |  | briefs/recipes_magic.md |  |
 | `GLD-` | [golden_food.md](../golden_food.md) | CQ-GLD (3), SQ-GLD (16) |  |  |
 | `GR-` | [gear_tuning.md](../gear_tuning.md) |  | briefs/gear_tuning.md |  |
+| `GSH-` | [glass_shards.md](../glass_shards.md) | SQ-GSH (7) | plan_wood_bucket_batch_1121.md |  |
 | `HNH-` | [hearth_and_harvest.md](../hearth_and_harvest.md) |  | plan_hearth_crow_salt.md |  |
 | `HTD-` | [hostile_delight.md](../hostile_delight.md) |  |  |  |
 | `IM-` | [plan_1.0.3.md](../plan_1.0.3.md) |  |  | not in the README index yet |
-| `IP-` | [item_physics.md](../item_physics.md) | SQ-IP (7) |  | queue SQ-IP-15, -16 stay (item physics) |
+| `IP-` | [item_physics.md](../item_physics.md) | SQ-IP (2) |  | queue SQ-IP-15, -16 stay (item physics) |
 | `JC-` | [jei_coverage.md](../jei_coverage.md) |  |  |  |
 | `JO-` | [jei_ordering.md](../jei_ordering.md) | CQ-JO (1) |  |  |
 | `JW-` | [jei_world_tabs.md](../jei_world_tabs.md) |  | briefs/alcohol_vineryport.md |  |
@@ -134,10 +140,11 @@ same pass as the renames.
 | `LB-` | [lunchboxes.md](../lunchboxes.md) | CQ-LB (1), SQ-LB (2) |  |  |
 | `LGM-` | [large_meals.md](../large_meals.md) | CQ-LGM (1), SQ-LGM (14) | plan_meals_rolls_bbq.md |  |
 | `LO-` | [locate.md](../locate.md) |  | testing/structures/, briefs/worldgen_locate.md |  |
+| `LOOT-` | [creative_loot.md](../creative_loot.md) | SQ-LOOT (0) | plan_rules_fixes.md | new 2026-11-17 (the Creative Loot jar, plan_rules_fixes.md section 5b); `LT-` stays loot.md's, `LTP-` loading tips' |
 | `LT-` | [loot.md](../loot.md) |  | briefs/loot_lootjs-layer.md, briefs/loot_lootr.md, briefs/loot_tables.md |  |
-| `LTP-` | [loading_tips.md](../loading_tips.md) | CQ-LT (15) |  | new 2026-11-16, was LT- (collided with loot.md); also loading_tips_audit.md and plan_loading_tips_screens.md |
+| `LTP-` | [loading_tips.md](../loading_tips.md) | CQ-LTP (15) | loading_tips_audit.md, plan_loading_tips_screens.md | new 2026-11-16, was LT- (collided with loot.md); also loading_tips_audit.md and plan_loading_tips_screens.md |
 | `LW-` | [log_warnings.md](../log_warnings.md) |  |  |  |
-| `MB-` | [mooblooms.md](../mooblooms.md) | CQ-MB (1), SQ-MB (8) | briefs/mobs_mooblooms.md |  |
+| `MB-` | [mooblooms.md](../mooblooms.md) |  | briefs/mobs_mooblooms.md | its queue codes are `SQ-GM-`; the old `SQ-MB-` rows are now `SQ-MBX-` and `SQ-RW-` (section 2) |
 | `MC-` | [thirdparty_fixes.md](../thirdparty_fixes.md) |  |  | not in the README index yet |
 | `MG-` | [item_merges.md](../item_merges.md) | CQ-MG (1), SQ-MG (10) |  |  |
 | `MIN-` | [archive/mineral_delight.md](../archive/mineral_delight.md) | SQ-MIN (9) |  |  |
@@ -154,17 +161,21 @@ same pass as the renames.
 | `NM-` | [names.md](../names.md) | SQ-NM (3) |  |  |
 | `NP-` | [nether_portal.md](../nether_portal.md) |  | creative_magic.md |  |
 | `NS-` | [furniture_storage.md](../furniture_storage.md) | CQ-NS (1), SQ-NS (1) |  |  |
+| `OXD-` | [creative_oxidation.md](../creative_oxidation.md) |  |  |  |
 | `NW-` | [nether_worldgen.md](../nether_worldgen.md) |  | briefs/structures_netherblockswap.md, briefs/worldgen_biomes_netherblocks.md |  |
 | `OV-` | [oven.md](../oven.md) |  |  |  |
 | `PA-` | [immersive_paintings.md](../immersive_paintings.md) | CQ-PA (2), SQ-PA (4) |  |  |
 | `PB-` | [potion_buckets.md](../potion_buckets.md) |  | briefs/potions_potion-buckets.md |  |
 | `PF-` | [perf.md](../perf.md) | SQ-PF (13) | plan_1.0.3.md |  |
-| `PFS-` | [perf_suite.md](../perf_suite.md) | SQ-PB (7) |  | new 2026-11-16, was PB- (collided with potion_buckets.md); queue SQ-PB becomes SQ-PFS |
+| `PFS-` | [perf_suite.md](../perf_suite.md) | SQ-PFS (7) |  | new 2026-11-16, was PB- (collided with potion_buckets.md); queue SQ-PB becomes SQ-PFS |
 | `PH-` | [pack_hygiene.md](../pack_hygiene.md) |  |  | PH-01 to PH-04 are mirrored as queue rows (allowed: the queue may restate an owner test) |
-| `PL-` | [placeable_food.md](../placeable_food.md) |  |  |  |
+| `PL-` | [placeable_food.md](../placeable_food.md) | CQ-PL (1), SQ-PL (1) |  |  |
 | `PO-` | [potions.md](../potions.md) |  | briefs/potions_potions.md |  |
 | `POT-` | [flower_pots.md](../flower_pots.md) | SQ-POT (8) |  |  |
-| `PRT-` | [immersive_portals.md](../immersive_portals.md) | CQ-IP (4) |  | new 2026-11-16, was IP- (README only; item_physics.md owns IP-); queue SQ-IP-01 to -05 and CQ-IP in the Immersive Portals section become SQ-PRT, CQ-PRT |
+| `PROC-` | [plan_process_overhaul.md](../plan_process_overhaul.md) | SQ-PROC (7), CQ-PROC (1) |  | new 2026-11-16 (the plan drafted PO-, owned by potions.md); process tooling, no writeup; offline tests PROC-20 to -28 (`tools/test_queue_rows.sh`), PROC-30 (`tools/scratch_query/qtests.py`, benign boot-line filter) |
+| `PRT-` | [immersive_portals.md](../immersive_portals.md) | CQ-PRT (4), SQ-PRT (5) |  | new 2026-11-16, was IP- (README only; item_physics.md owns IP-); queue SQ-IP-01 to -05 and CQ-IP in the Immersive Portals section become SQ-PRT, CQ-PRT |
+| `PRV-` | [privacy.md](../privacy.md) | SQ-PRV (1), CQ-PRV (4) |  | new 2026-11-22 (chat reporting block) |
+| `PV-` | [privacy.md](../privacy.md) |  |  | new 2026-11-22: privacy rule ids PV-1 to PV-9 (rules, not tests) |
 | `PS-` | [perf.md](../perf.md) | SQ-PS (7) |  | not in the README index yet |
 | `PT-` | [plantable.md](../plantable.md) | CQ-PT (1), SQ-PT (1) |  |  |
 | `PWG-` | [power_grid.md](../power_grid.md) | CQ-PWG (30), SQ-PWG (101) | energy_advanced.md | energy_advanced.md has no tests of its own; its SQ-PWG-01 to -08 perf rows are in the same series |
@@ -174,19 +185,24 @@ same pass as the renames.
 | `RC-` | [recipes_cooking.md](../recipes_cooking.md) |  | briefs/recipes_cooking.md |  |
 | `RD-` | [rustic_delight.md](../rustic_delight.md) | SQ-RD (34) | plan_1.0.3.md |  |
 | `RE-` | [recipes_engineering.md](../recipes_engineering.md) | SQ-RE (1) | briefs/recipes_engineering.md |  |
+| `RFX-` | [plan_rules_fixes.md](../plan_rules_fixes.md) | SQ-RFX (0) |  | new 2026-11-17: dump diffs and checks of the rules fixes (namespace binding, dict keys, moved tags and trades, names, tooltip roles) |
 | `RM-` | [recipes_metal.md](../recipes_metal.md) | SQ-RM (4) | briefs/recipes_metal.md |  |
 | `ROLL-` | [roll_delight.md](../roll_delight.md) | CQ-ROLL (1), SQ-ROLL (12) | plan_meals_rolls_bbq.md |  |
-| `RP-` | [recipe_progression.md](../recipe_progression.md) | CQ-RP (43) | briefs/recipes_progression.md | queue CQ-RP splits: the bench rows (CQ-RP-01 to -03) to CQ-RPB, the Raspberry Pie rows to CQ-RPI |
-| `RPB-` | [perf_rpack.md](../perf_rpack.md) |  |  | new 2026-11-16, was RP- (collided with recipe_progression.md); queue CQ-RP-01 to -03 in the bench section become CQ-RPB |
-| `RPI-` | [raspberry_pie.md](../raspberry_pie.md) | SQ-RP (8) |  | new 2026-11-16, was RP- (README only); queue SQ-RP and the Raspberry Pie CQ-RP rows become SQ-RPI, CQ-RPI |
+| `RP-` | [recipe_progression.md](../recipe_progression.md) |  | briefs/recipes_progression.md | queue CQ-RP splits: the bench rows (CQ-RP-01 to -03) to CQ-RPB, the Raspberry Pie rows to CQ-RPI |
+| `RPB-` | [perf_rpack.md](../perf_rpack.md) | CQ-RPB (3) |  | new 2026-11-16, was RP- (collided with recipe_progression.md); queue CQ-RP-01 to -03 in the bench section become CQ-RPB |
+| `RPI-` | [raspberry_pie.md](../raspberry_pie.md) | CQ-RPI (40), SQ-RPI (8) |  | new 2026-11-16, was RP- (README only); queue SQ-RP and the Raspberry Pie CQ-RP rows become SQ-RPI, CQ-RPI |
+| `RPS-` | [plan_rp_standalone.md](../plan_rp_standalone.md) | CQ-RPS (3), SQ-RPS (5) |  | new 2026-11-21 (D8): isolation tests for Raspberry Pie standalone, Forge + solRaspberryPie only; rows in `rows/RPS.qb`; features of the mod keep `RPI-` |
 | `RSP-` | [farmers_respite.md](../farmers_respite.md) | CQ-RSP (1), SQ-RSP (15) |  |  |
-| `RW-` | [recipes_wood.md](../recipes_wood.md) | CQ-RW (1), SQ-RW (9) | briefs/recipes_wood.md |  |
+| `RW-` | [recipes_wood.md](../recipes_wood.md) | CQ-RW (1), SQ-RW (14) | briefs/recipes_wood.md |  |
 | `SB-` | [storage_audit.md](../storage_audit.md) | SQ-SB (10) |  | not in the README index yet |
 | `SCAT-` | [plan_structure_catalogue.md](../plan_structure_catalogue.md) | CQ-SCAT (5), SQ-SCAT (3) |  |  |
 | `SH-` | [shields.md](../shields.md) |  |  |  |
+| `SHB-` | [farming_for_blockheads.md](../farming_for_blockheads.md) |  |  |  |
 | `SLT-` | [salt.md](../salt.md) | CQ-SLT (2), SQ-SLT (5) |  |  |
+| `SMO-` | [smoothies.md](../smoothies.md) | CQ-SMO (2), SQ-SMO (6) | plan_smoothies.md | new 2026-11-23 (`sweets #8`, `#9`) |
 | `SN-` | [sticky_notes.md](../sticky_notes.md) | SQ-SN (4) |  |  |
 | `SP-` | [plan_1.0.3.md](../plan_1.0.3.md) |  |  | not in the README index yet |
+| `SRM-` | [snow_real_magic.md](../snow_real_magic.md) |  |  | integration report 2026-11-24, nothing built |
 | `ST-` | [structure_tuning.md](../structure_tuning.md) |  | meat_blocks.md (ST-149), nether_swaps.md (ST-150 to ST-152), briefs/mobs_pillagers.md, briefs/structures_contents.md | ranges handed to other docs stay ST- (one series) |
 | `STD-` | [storage_delight.md](../storage_delight.md) | CQ-STD (1), SQ-STD (3) |  | not in the README index yet |
 | `STL-` | [stepstool.md](../stepstool.md) | SQ-STL (2) |  |  |
@@ -200,10 +216,11 @@ same pass as the renames.
 | `TS-` | [trashslot.md](../trashslot.md) |  | plan_1.0.3.md |  |
 | `TSK-` | [treated_sticks.md](../treated_sticks.md) | CQ-TSK (1), SQ-TSK (2) |  |  |
 | `TSY-` | [trade_sync.md](../trade_sync.md) | SQ-TSY (2) |  | new 2026-11-16, was TS- (collided with trashslot.md); matches SQ-TSY, CQ-TSY |
-| `TT-` | [tooltips.md](../tooltips.md) |  |  |  |
+| `TT-` | [tooltips.md](../tooltips.md) | CQ-TT (5) |  |  |
 | `TX-` | [plan_scratch_testing_expansion.md](../plan_scratch_testing_expansion.md) | CQ-TX (4), SQ-TX (18) |  | not in the README index yet |
 | `UD-` | [unusual_delight.md](../unusual_delight.md) |  |  |  |
-| `VB-` | [alcohol.md](../alcohol.md) |  | briefs/alcohol_vineryport.md |  |
+| `UPG-` | [plan_rowfix_r1118.md](../plan_rowfix_r1118.md) section 4 | SQ-UPG (0) |  | new 2026-11-18: the 1.2.02 upgrade section (a world built on the 1.2.02 jars in `deploy/latest/mods/`, booted on the current jars; owner ruling 1); replaces the dev-jar old-save fixtures |
+| `VB-` | [alcohol_part_b.md](../alcohol_part_b.md) |  | briefs/alcohol_vineryport.md, alcohol.md |  |
 | `VD-` | [veggies_delight.md](../veggies_delight.md) |  |  |  |
 | `VH-` | [visceral_heap.md](../visceral_heap.md) | CQ-VH (5), SQ-VH (14) | plan_visceral_heap.md |  |
 | `VJ-` | [vinery_jei.md](../vinery_jei.md) |  |  |  |
@@ -216,6 +233,7 @@ same pass as the renames.
 | `WL-` | [wthit_lines.md](../wthit_lines.md) |  |  |  |
 | `WO-` | [wise_oak.md](../wise_oak.md) | CQ-WO (7), SQ-WO (37) |  |  |
 | `WT-` | [wandering_trader.md](../wandering_trader.md) | CQ-WT (4), SQ-WT (1) | briefs/loot_trader.md |  |
+| `YMB-` | [yuushya_modelling.md](../yuushya_modelling.md) |  |  |  |
 ## 4. Queue prefixes with no writeup prefix of their own
 
 Queue series named after a batch, a run or a sub-feature rather than a writeup prefix. Owner = the doc that quotes the
@@ -237,6 +255,7 @@ they use the feature's writeup prefix (section 0). Rows with no owner get one at
 | `CQ-CBP-` | 2 | [plan_cb_polish.md](../plan_cb_polish.md) |  |
 | `CQ-CBS-` | 1 | [plan_cb_publish.md](../plan_cb_publish.md) |  |
 | `CQ-CCB-` | 3 | [creative_engineering.md](../creative_engineering.md) |  |
+| `CQ-CC13-` | 4 | [creative_engineering.md](../creative_engineering.md) | Creative Common 1.3.0 publish client rows |
 | `CQ-CCO-` | 3 | [creative_engineering.md](../creative_engineering.md) |  |
 | `CQ-CDFL-` | 1 | [plan_cb_polish.md](../plan_cb_polish.md) |  |
 | `CQ-CDFO-` | 1 | [nests.md](../nests.md) |  |
@@ -283,6 +302,9 @@ they use the feature's writeup prefix (section 0). Rows with no owner get one at
 | `CQ-LBS-` | 1 | [sticky_notes.md](../sticky_notes.md) |  |
 | `CQ-LCA-` | 5 | [nests.md](../nests.md) |  |
 | `CQ-LTC-` | 1 | none found | no doc names it: the first lint run assigns an owner |
+| `CQ-MBX-` | 1 | [mob_block_tweaks.md](../mob_block_tweaks.md) | monster box (CQ-MBX-08) |
+| `CQ-CSN-` | 1 | [creative_split.md](../creative_split.md) | Common namespace wave 9 (`CNS.qb`); renamed from `CQ-CNS-` 2026-11-17 |
+| `SQ-CSN-` | 5 | [creative_split.md](../creative_split.md) | Common namespace wave 9 (`CNS.qb`); renamed from `SQ-CNS-` 2026-11-17 |
 | `CQ-MRGT-` | 1 | none found | no doc names it: the first lint run assigns an owner |
 | `CQ-MXS-` | 1 | none found | no doc names it: the first lint run assigns an owner |
 | `CQ-NCR-` | 1 | none found | no doc names it: the first lint run assigns an owner |
@@ -308,6 +330,7 @@ they use the feature's writeup prefix (section 0). Rows with no owner get one at
 | `CQ-SG-` | 1 | [hearth_and_harvest.md](../hearth_and_harvest.md) |  |
 | `CQ-SINK-` | 3 | [blockrunner.md](../blockrunner.md) |  |
 | `CQ-SLK-` | 1 | [plan_bugfix_1114.md](../plan_bugfix_1114.md) |  |
+| `CQ-SNP-` | 1 | [storage_audit.md](../storage_audit.md) | new 2026-11-21: sack sneak pickup client half (SB-10 to SB-14); queue SQ-SB is taken by spawn boxes (`rows/SB.qb`), so the sack rows take SNP |
 | `CQ-SPC-` | 1 | none found | no doc names it: the first lint run assigns an owner |
 | `CQ-SPD-` | 1 | [plan_bugfix_1114.md](../plan_bugfix_1114.md) |  |
 | `CQ-SPF-` | 2 | [creative_split.md](../creative_split.md) |  |
@@ -353,6 +376,7 @@ they use the feature's writeup prefix (section 0). Rows with no owner get one at
 | `SQ-CBS-` | 2 | [plan_cb_publish.md](../plan_cb_publish.md) |  |
 | `SQ-CBW-` | 4 | [kitchen.md](../kitchen.md) |  |
 | `SQ-CC12-` | 3 | [creative_engineering.md](../creative_engineering.md) |  |
+| `SQ-CC13-` | 6 | [creative_engineering.md](../creative_engineering.md) | Creative Common 1.3.0 publish run sets (rerun existing rows) |
 | `SQ-CCB-` | 1 | [jei_ordering.md](../jei_ordering.md) |  |
 | `SQ-CCO-` | 16 | [creative_engineering.md](../creative_engineering.md) |  |
 | `SQ-CDB-` | 20 | [ocean_delight.md](../ocean_delight.md) |  |
@@ -389,7 +413,7 @@ they use the feature's writeup prefix (section 0). Rows with no owner get one at
 | `SQ-DM-` | 4 | [veggies_delight.md](../veggies_delight.md) |  |
 | `SQ-DNR-E-` | 4 | [ends_delight.md](../ends_delight.md) |  |
 | `SQ-DNR-O-` | 5 | [ocean_delight.md](../ocean_delight.md) |  |
-| `SQ-DRK-` | 7 | [creative_delight_drinks.md](../creative_delight_drinks.md) |  |
+| `SQ-DRK-` | 8 | [creative_delight_drinks.md](../creative_delight_drinks.md) |  |
 | `SQ-DW-` | 3 | [structure_tuning.md](../structure_tuning.md) |  |
 | `SQ-EFB-` | 23 | [structure_tuning.md](../structure_tuning.md) |  |
 | `SQ-EFX-` | 14 | [effects.md](../effects.md) |  |
@@ -432,6 +456,7 @@ they use the feature's writeup prefix (section 0). Rows with no owner get one at
 | `SQ-LEM-` | 2 | [plan_scratch_bugfix_1103.md](../plan_scratch_bugfix_1103.md) |  |
 | `SQ-LP-` | 1 | [mob_block_tweaks.md](../mob_block_tweaks.md) |  |
 | `SQ-LR-` | 1 | [fixes_compat.md](../fixes_compat.md) |  |
+| `SQ-MBX-` | 7 | [mob_block_tweaks.md](../mob_block_tweaks.md) | monster box vaults (2026-10-30, `MB.qb`); renamed from `SQ-MB-` 2026-11-17 (section 2) |
 | `SQ-MCL-` | 7 | [perf.md](../perf.md) |  |
 | `SQ-MD-` | 1 | [plan_creative_delight.md](../plan_creative_delight.md) |  |
 | `SQ-MDL-` | 5 | [miners_delight.md](../miners_delight.md) |  |
@@ -473,10 +498,12 @@ they use the feature's writeup prefix (section 0). Rows with no owner get one at
 | `SQ-SB31-` | 1 | none found | no doc names it: the first lint run assigns an owner |
 | `SQ-SF-` | 1 | [crops.md](../crops.md) |  |
 | `SQ-SG-` | 3 | [wthit_lines.md](../wthit_lines.md) |  |
+| `SQ-SMK-` | 56 | [plan_process_overhaul.md](../plan_process_overhaul.md) | new 2026-11-16: T1 smoke rows, one section per own jar (`testing/rows/SMK.qb`, P2.2); a series of its own because the rows belong to jars, not to one feature |
 | `SQ-SGF-` | 2 | [hearth_and_harvest.md](../hearth_and_harvest.md) |  |
 | `SQ-SK-` | 3 | [perf_suite.md](../perf_suite.md) |  |
 | `SQ-SLK-` | 5 | [plan_bugfix_1114.md](../plan_bugfix_1114.md) |  |
 | `SQ-SNF-` | 4 | [food.md](../food.md) |  |
+| `SQ-SNP-` | 5 | [storage_audit.md](../storage_audit.md) | new 2026-11-21: sack sneak pickup (SB-10 to SB-14, `rows/SNP.qb`); SQ-SB-01 to -08 are spawn boxes, a collision with the writeup prefix SB-, so the sack rows do not use SQ-SB |
 | `SQ-SPC-` | 2 | none found | no doc names it: the first lint run assigns an owner |
 | `SQ-SPD-` | 9 | [plan_bugfix_1114.md](../plan_bugfix_1114.md) |  |
 | `SQ-SPF-` | 38 | [creative_split.md](../creative_split.md) |  |
@@ -517,3 +544,9 @@ they use the feature's writeup prefix (section 0). Rows with no owner get one at
 ## History
 
 - 2026-11-16: index built from a scan of the docs, the README prefix column and the scratch queue (plan_rules_fixes.md section 2); 10 renames proposed (section 2), none applied yet.
+- 2026-11-17: the 10 renames applied by `tools/test_prefix_rename.py` (591 ids; 9 by hand after the report); queue columns updated; `tools/test_prefix_lint.py` built (fails on 20 queue ids defined twice, listed in plan_rules_fixes.md "Owner list (P1)").
+- 2026-11-17: `RFX-` added for [plan_rules_fixes.md](../plan_rules_fixes.md) (P3 dump diffs and checks).
+- 2026-11-17: `LOOT-` added for [creative_loot.md](../creative_loot.md) (Creative Loot jar, plan_rules_fixes.md section 5b).
+- 2026-11-17: follow-up plan F3/F4: the 7 whole-copy queue rows merged to one (`tools/test_prefix_lint.py` passes, its accepted failure removed); `SQ-MB-` / `CQ-MB-` renamed (`SQ-MBX-`, `CQ-MBX-` monster box; `SQ-RW-00` to `-04` Mulberry run) and `SQ-CNS-` / `CQ-CNS-` of Common wave 9 renamed `SQ-CSN-` / `CQ-CSN-` (section 2) by `tools/test_prefix_rename.py --only`.
+- 2026-11-18: `UPG-` added for [plan_rowfix_r1118.md](../plan_rowfix_r1118.md) section 4 (1.2.02 upgrade section, rows `SQ-UPG-NN`).
+- 2026-11-21: queue series `SQ-SNP-` / `CQ-SNP-` added for the sack pickup rows of [storage_audit.md](../storage_audit.md) section 7 (SB-10 to SB-14). Collision found: `SQ-SB-01` to `-08` (`rows/SB.qb`) are spawn-box rows, not storage_audit.md's `SB-` tests; left as is, the owner decides on a rename.

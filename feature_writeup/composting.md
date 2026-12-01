@@ -1,8 +1,22 @@
 # Composting: the pack's composter table, rules, values and exclusions
 
+The 12 wooden composters are Creative Delight content since 2026-11-24 (moved from Creative Common in the wave 2 carve,
+[plan_wave2_publish.md](plan_wave2_publish.md) W2-9; [creative_delight.md](creative_delight.md)).
+
 Test prefix `CM-` (the backlog proposed `CP-`, which [can_parity.md](can_parity.md) already uses).
 
 ## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=05da558d8447 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (Planned 1, Testing 3), 1 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `farming/composting #2` | Planned | S P T | Fertile Soul Soil (Nulch) recipe: review, then move into the compost file |
+| `farming/composting #4` | Testing | S+ P T | Seed milling to bone meal |
+| `farming/composting #5` | Testing | S+ P | Expand organic compost |
+| `farming/composting #6` | Testing | S+ P | Merge the organic mash compost recipe |
+<!-- generated:status_index end open_work -->
 
 | Part | Status |
 |---|---|
@@ -18,13 +32,13 @@ Test prefix `CM-` (the backlog proposed `CP-`, which [can_parity.md](can_parity.
 - **Files to open:** [compost_rules.js](../development/creativeDelight/src/main/resources/kubejs_startup/creativeengineering/compost_rules.js) (categories, exclusions),
   [compost_values.js](../kubejs/startup_scripts/compost/compost_values.js) (per-item chances),
   Creative Delight's `kubejs_startup/<mod>/compost.js` (the Farmer's, Fungi, Veggies and Vintage Delight rows, QoL-4
-  since 2026-10-25, switch `[qol] compost`; `values(..., { when })`), patcherMod
+  since 2026-10-25, switch `[qol] compost`; `values(..., { when })`), Creative Common
   [func/compost.js](../development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/compost.js) (engine).
 - **Knobs:** the two data files. After editing: `/kubejs reload startup_scripts`, then `/reload`.
 
 ## 1. Overview
 
-Vanilla's composter reads one map, item → chance of adding a layer (7 layers fill it, then bone meal comes out). Vanilla
+Vanilla's composter reads one map, item -> chance of adding a layer (7 layers fill it, then bone meal comes out). Vanilla
 registers its items in five levels (0.3, 0.5, 0.65, 0.85, 1.0); every mod registers its own items however it likes, or
 not at all. In a pack with hundreds of food and plant mods the table was patchy: many plants missing, some odd items
 compostable. Hoppers and every modded composter read the same map.
@@ -85,7 +99,7 @@ the first rebuild), `now` (each item's chance, whether a value or a rule put it 
 - **When it runs:** a Forge `TagsUpdatedEvent` listener (registered from the startup script) rebuilds the table: at server
   start, on `/reload`, and on each client when it receives the server's tags. So a dedicated server and its clients
   build the same table from the same scripts, and categories that read tags see the live tags.
-- **Rebuild order:** clear → rules → values (beat rules) → exclusions (beat both). The log has `[compost] <cause>: N
+- **Rebuild order:** clear -> rules -> values (beat rules) -> exclusions (beat both). The log has `[compost] <cause>: N
   compostable (...)` and warnings for values naming items that don't exist or an unknown tier.
 - **Seed milling (2026-10-30, TODO `farming/composting #4`):** `server_scripts/wood/compost.js` mills any seed in
   `#creativedelight:millable_seeds` into bone meal at 15 % (Create millstone and crushing wheels; the tag is built in
@@ -97,6 +111,30 @@ the first rebuild), `now` (each item's chance, whether a value or a rule put it 
   `<mod>/compost.js` there, which the generator skips and which win by load order. `--add-new` adds the new mods' own
   compostables at their original chance; `--check` writes nothing and exits 1 on any difference. Ids the item dict lacks get keys in a generated block of
   `item_dict.js`.
+- **Organic Compost slots (2026-11-20, TODO `farming/composting #5`, `#6`):** the rot slot (`#forge:mulch/waste`,
+  Creative Delight `creativedelight/compost_tags.js`) also takes rotten tomato, rotten cherry and Vintage Delight's
+  organic mash (the jam -> vinegar leftover), so Vintage Delight's own two mash compost recipes are removed
+  (`vintagedelight/recipes.js`; its tree fertilizer stays). The dirt slot tag `#creativedelight:compost_dirt`
+  (`i.t_compost_dirt`) = dirt, coarse dirt, rooted dirt, podzol, moss block, mud, Immersive Weathering humus and Twigs
+  silt (owner R7: no grass block or mycelium, silk touch only; no rich soil, an output tier); Creative Engineering's
+  `wood/sawdust.js` takes it in the dirt slot of its two crafting and two Create mixing Organic Compost recipes (G3, 2026-11-21). Organic mash composts at 0.5 (plant matter; a hand row in
+  CD `vintagedelight/compost.js`; it was not compostable). Tests SQ-CP-02, SQ-CP-03, SQ-CP-04.
+
+- **Wood composters (2026-11-21, TODO `farming/composting #3`, [brief](briefs/farming_composting.md) "composting #3"):**
+  Creative Delight registers `creativedelight:<wood>_composter` for spruce, birch, dark oak, jungle, acacia, mangrove,
+  twisted, ancient, blossom, azalea, crimson and warped (`farm/composter/WoodComposters`); oak stays `minecraft:composter`.
+  Each is a `ComposterBlock` subclass, so the shared table above, hoppers, the comparator, the level-7 -> 8 tick and
+  bone meal are vanilla's; WTHIT's level line registers on the `ComposterBlock` class and covers them. Fire 5 / 20 and
+  fuel 300 ticks like vanilla, none for crimson and warped; map color from the wood's planks. Loot: itself (explosion
+  decay) plus 1 bone meal at level 8. Model: vanilla's composter parent with `creativedelight:block/<wood>_composter_{side,top,bottom}`
+  (palette swaps, plan R8), vanilla fill models. Recipes (Delight's server script `creativedelight/composters.js`): that wood's 7
+  slabs in the vanilla shape. Vanilla's `minecraft:composter` recipe (`#minecraft:wooden_slabs`, mixed species too) stays,
+  so one species' slabs match both and Polymorph offers the choice, the wood composter listed first (Polymorph sorts by
+  translation key; owner 2026-11-21). Each wood composter crafts back into the vanilla one, shapeless 1 to 1. Tags
+  `#creativedelight:composters` (block and item, vanilla's and the 12; in the Compat item physics floats list when Delight
+  is loaded), the 12 in `#minecraft:mineable/axe`. Dict keys `i.composter_<wood>`, `i.t_composters` (kept; values follow
+  the new namespace). Saves with the old `creativecommon:` ids are swapped by Delight's `swaps/common_composters.json`.
+  Texture credit (palettes from Quark and Architect's Palette planks): Delight's NOTICE (publish_readiness.md PR-CC-12, ruling W1).
 
 ## 4. Limits and decisions
 
@@ -116,6 +154,11 @@ the first rebuild), `now` (each item's chance, whether a value or a rule put it 
 
 ### Known limits
 
+- **Wood composters are not job sites:** the farmer's POI (`PoiTypes.FARMER`) holds only `Blocks.COMPOSTER` states
+  and `WorkAtComposter` checks `Blocks.COMPOSTER`, so a villager does not take a wood composter as a farmer job site or
+  compost into one. Kept as in the brief's recommendation (2026-11-21); it would take mixins on the POI states and on
+  `WorkAtComposter`. Other mods that test `Blocks.COMPOSTER` by identity (not the class) skip them too.
+- **Mixed slabs:** a grid of two species' slabs makes the vanilla composter.
 - **Composter only:** the rules decide the composter chance, not any other mod's composting machine with its own recipe
   list.
 - **Excluded means never:** an excluded item can't be made compostable by a value row.
@@ -131,6 +174,7 @@ the first rebuild), `now` (each item's chance, whether a value or a rule put it 
 - [server_scripts/_lib/dump_compost.js](../kubejs/server_scripts/_lib/dump_compost.js) (`/dumpcompost`).
 - [tools/gen_compost_values.py](../tools/gen_compost_values.py).
 - Related recipes: [wood/sawdust.js](../kubejs/data/creativeengineering/kubejs/wood/sawdust.js) (compost, fertile soil, mulch).
+- Wood composters: [farm/composter/](../development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/composter/WoodComposters.java) (Creative Delight), [creativedelight/composters.js](../kubejs/data/creativedelight/kubejs/creativedelight/composters.js) (recipes, tags), [swaps/common_composters.json](../development/creativeDelight/src/main/resources/data/creativedelight/swaps/common_composters.json) (old ids).
 
 ## 6. Offline checks
 
@@ -141,17 +185,36 @@ have no row yet.
 
 Use a composter and watch its level; or read `/dumpcompost`.
 
-- [ ] **CM-01 Rebuild log:** `/reload` → `[compost] ...: N compostable` in the log; no "do not exist" warnings.
+- [ ] **CM-01 Rebuild log:** `/reload` -> `[compost] ...: N compostable` in the log; no "do not exist" warnings.
 - [ ] **CM-02 Seeds and flowers:** wheat seeds raise the level about 3 times in 10; any flower (vanilla or Botania) every
   time.
-- [ ] **CM-03 Modded crop:** a Farmer's Delight tomato → about 65 %.
-- [ ] **CM-04 Baked:** bread → about 85 %; a pie → always.
-- [ ] **CM-05 Excluded:** a Canned Goods can, a golden carrot and a Botania world seed → refused.
-- [ ] **CM-06 Dump:** `/dumpcompost` → `kubejs/exported/compost/compost.json` with `original`, `now`, `excluded`; skim
+- [ ] **CM-03 Modded crop:** a Farmer's Delight tomato -> about 65 %.
+- [ ] **CM-04 Baked:** bread -> about 85 %; a pie -> always.
+- [ ] **CM-05 Excluded:** a Canned Goods can, a golden carrot and a Botania world seed -> refused.
+- [ ] **CM-06 Dump:** `/dumpcompost` -> `kubejs/exported/compost/compost.json` with `original`, `now`, `excluded`; skim
   `now` for odd items (F1).
-- [ ] **CM-07 Hopper:** a hopper feeding seeds into a composter → accepted at the same chance.
-- [ ] **CM-08 Client agrees:** on the dedicated server, right-click a composter with a modded crop → the client shows
+- [ ] **CM-07 Hopper:** a hopper feeding seeds into a composter -> accepted at the same chance.
+- [ ] **CM-08 Client agrees:** on the dedicated server, right-click a composter with a modded crop -> the client shows
   the fill (no desync), same as the server.
+- [ ] **CM-09 Compost dirt slot:** JEI on Organic Compost -> the dirt slot of the two crafting and two mixing recipes
+  cycles dirt, coarse dirt, rooted dirt, podzol, moss block, mud, humus and silt; podzol crafts one (SQ-CP-04).
+- [ ] **CM-10 Wood composter recipe:** 7 spruce slabs in the composter shape -> Spruce Composter; 7 oak or bamboo slabs
+  -> Composter; 7 spruce slabs -> Polymorph button lists Spruce Composter first, then Composter, and either can be
+  picked; mixed spruce and birch slabs -> Composter; a Spruce Composter alone in the grid -> Composter. Queue SQ-CM-37
+  (recipes; PASS r1124nw 2026-11-24), CQ-CM-37 (Polymorph).
+- [ ] **CM-11 Same table:** fill a Warped Composter with wheat seeds and a pie -> same chances as CM-02 / CM-04; at level 7
+  it turns ready after a moment; right-click -> 1 bone meal. Queue SQ-CM-38 (r1124gate 2026-11-24 FAIL: the pumpkin pie handler placed the pie on top instead of the
+  composter taking it; fixed in Creative Delight, rerun queued, TODO `composting #9`).
+- [ ] **CM-12 Hopper and comparator:** hopper on top feeds seeds in; hopper below pulls the bone meal out at level 8;
+  comparator output rises with the level. Queue SQ-CM-39.
+- [ ] **CM-13 Drops:** break a Birch Composter at level 8 with an axe -> the composter and 1 bone meal; at level 3 -> only the
+  composter. Queue SQ-CM-40.
+- [ ] **CM-14 Look and WTHIT:** each of the 12 shows its wood, the fill and the ready texture; WTHIT shows the level line. Queue CQ-CM-42.
+- [ ] **CM-15 Fire and fuel:** a lit Acacia Composter burns away, a Crimson Composter does not; an Acacia Composter
+  smelts 1.5 items in a furnace, a Crimson Composter is not fuel. Queue SQ-CM-41 (r1124gate 2026-11-24 FAIL was the row: its furnaces had no `CookTimeTotal`; row fixed, rerun
+  queued, TODO `composting #10`).
+- [ ] **CM-16 Moved to Creative Delight:** an old save's Common composters load as Delight's (placed, chest, inventory); the
+  recipes, tags and floats list use the new namespace; Common alone registers none. Queue SQ-CM-42, SQ-CM-43.
 
 ## 8. History
 
@@ -164,3 +227,15 @@ Use a composter and watch its level; or read `/dumpcompost`.
 - 2026-10-31: scratchpad notes translated into TODO rows (`farming/composting #5`). No code changed.
 - 2026-11-01: `doughs` category (0.85, before crops) in CD `compost_rules.js`: every dough composts, Create's included
   (owner, raised by the Vintage dump step `ports/vintageport #2`); SQ-VDF-10. Needs the CD jar.
+- 2026-11-20: Organic Compost rot slot (+ rotten tomato, rotten cherry, organic mash), the `compost_dirt` tag, Vintage
+  Delight's mash compost recipes removed, organic mash at 0.5 (section 3; plan_owner_rows_1120.md G2b). Needs the CD
+  jar; the dirt slot swap is G3.
+- 2026-11-21: Organic Compost dirt slot swapped to `#creativedelight:compost_dirt` in Creative Engineering's `wood/sawdust.js`
+  (plan_owner_rows_1120.md G3). Needs the Creative Engineering jar. SQ-CP-04.
+- 2026-11-21: wood composters built (plan_wood_bucket_batch_1121.md P2 item 1): Creative Common blocks, assets, loot,
+  recipes and tags (section 3); CM-10 to CM-15. Needs the Creative Common jar and the texture PNGs.
+- 2026-11-24: wave 2 carve (TODO `creative-common-publish #18`, ruling W2-9): the 12 composters moved to Creative Delight
+  with Delight's namespace (blocks, items, assets, loot, lang, recipes, tags, dict values); old ids swapped by
+  `swaps/common_composters.json`; texture credit in Delight's NOTICE. CM-16, SQ-CM-42, SQ-CM-43.
+
+Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-CP-02 PASS, SQ-CP-03 PASS; SQ-CP-04 LOOK (owner JEI check: dirt slot cycles the 8 blocks).

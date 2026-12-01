@@ -9,6 +9,17 @@ time (config, lambda, a tag read through a mixin) the row said **check in game**
 Not covered: the roster is the 131 animals in `spawns.json` (mobs that can spawn); modded animals that never spawn
 naturally are absent. Mobs that are not `Animal` (fish, jellyfish, lobster) are not breedable and are skipped.
 
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=a64f11e4244b -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `mobs/bees #1` | Testing | S+ P | Bee breeding flower audit |
+| `mobs/tweaks #14` | Testing | S+ C P | Animal breeding item audit |
+<!-- generated:status_index end open_work -->
+
 ## 1. Result in short
 
 - **No pack documentation of breeding exists.** No script, tag description or JEI page mentions breeding items. 61 modded
@@ -142,7 +153,7 @@ Floral Enchantment `*_bush` and `dancing_sunflower` are vine / own classes (not 
 `WineBottleBlock` (a drink, not a plant). F-B7 stays closed (owner 2026-11-10: no tag needed).
 
 **Plant-like pack blocks in no flower tag** (candidates, need a look at the block class to confirm):
-Botania shiny flowers (16 colours), `buzzier_bees:four_leaf_clover` (item only), `vinery:creepers_crush`,
+Botania shiny flowers (16 colors), `buzzier_bees:four_leaf_clover` (item only), `vinery:creepers_crush`,
 `fireflybushport:firefly_bush` (a `FlowerBlock`, no tags), Floral Enchantment: `dancing_sunflower` and the 17 `*_bush`
 variants of vanilla flowers, Upgrade Aquatic pickerelweed (aquatic, leave out), Botania black lotus and blacker lotus
 (Botania items, not placed). Floating flowers and the `*_basket` blocks are decoration and stay out.
@@ -176,6 +187,9 @@ SQ-BREED-01 (in [scratch_queue.md](testing/scratch_queue.md)): add `/dumpbreedin
 type, `isFood` for every registered item; for bees, block class and both flower tags), run, replace the **check in
 game** rows and the F-B7 candidates with measured data.
 
+SQ-BREED-04 (2026-11-16, `mobs/bees #4`): after the cascade fix, the nesting tags hold the removed entries again while the
+flower tags stay without them (section 8 last row).
+
 ## 8. Owner decisions applied 2026-11-10
 
 | Decision | Done |
@@ -187,6 +201,7 @@ game** rows and the F-B7 candidates with measured data.
 | Flower crown and leaf piles out (F-B4, F-B5) | Removed from the item flower tags, so bees and hummingbirds ignore them. |
 | Botania special flowers and shiny flowers do not breed bees | `#botania:special_flowers` removed from the item flower tags; shiny flowers were never in a tag. Botania's mixin still lets bees pollinate special flowers. |
 | F-B7 blocks need no flower tag | Nothing to do; F-B7 closed. |
+| Flower tag cascade fixed 2026-11-16 (`mobs/bees #4`, [plan_small_fixes_1116.md](plan_small_fixes_1116.md) P7) | Found by SQ-RDB-02 (r1113, `perf/runs/r1113/verdicts/c4_a.md:46`): tags that nest the flower tags for another reason lost the removed entries. The item side moved to Creative Compat's flower_tags.js on 2026-11-17 (back in the pack folder as [flower_tags.js](../kubejs/server_scripts/tags/flower_tags.js) since 2026-11-25) (one handler reads the members, adds them straight and removes them, so the order is inside Compat's own file); [animal_tags.js](../kubejs/server_scripts/tags/animal_tags.js) keeps the block side and adds what it removes straight back, computed before the removal: items `creativecompat:physics/floats` (every removed item: wild plants, Botania special flowers, flower crown, azalea leaf piles), `another_furniture:planter_box_placeables` and `creativecompat:flower_box_plants` (only the wild plants that were small flowers); blocks `creativeworldgen:ground_match/plants` (`template_trim/plants` nests it) and `chalk:chalk_cannot_draw_on` (the removed wild blocks). Rows SQ-BREED-04, SQ-RDB-02 (rerun). |
 
 ### Just Enough Breeding (JEBr 1.4.0)
 

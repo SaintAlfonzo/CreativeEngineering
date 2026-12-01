@@ -26,7 +26,7 @@ import java.util.Set;
  * Mixin config plugin for creativecommon.mixins.json. A {@link GatedMixinPlugin} (creative_split.md 7.3 step 0):
  * a mixin named in {@link #NEEDS_MOD} applies only when one of its mods is loaded and inside its tested range in
  * {@link #MOD_RANGE}; every other mixin (vanilla and Forge targets) applies as listed.
- * Each jar carved out of patcherMod takes its mixins' rows with it into its own plugin. Its other job is perf.md 15
+ * Each jar carved out of Creative Common takes its mixins' rows with it into its own plugin. Its other job is perf.md 15
  * candidate C: after {@code IwServerLevelTickMixin} (priority 1500, so after Immersive Weathering's own
  * {@code ServerLevelMixin} at 1000) it rewrites IW's merged {@code callTick} handler in ServerLevel to call
  * {@link IwGrowthFast#blockTick}. Mixin will not inject into another mixin's merged method, hence the ASM.
@@ -54,31 +54,32 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 			Map.entry("IwServerLevelTickMixin", List.of("immersive_weathering")),
 			Map.entry("IwBlockGrowthHandlerMixin", List.of("immersive_weathering")),
 			Map.entry("IwBlockGrowthHolderMixin", List.of("immersive_weathering")),
+			Map.entry("KubeJSAllItemTooltipsMixin", List.of("kubejs")),
 			Map.entry("KubeJSClientResourceScriptsMixin", List.of("kubejs")),
 			Map.entry("KubeJSEventHandlerContainerMixin", List.of("kubejs")),
 			Map.entry("KubeJSEventHandlerListenMixin", List.of("kubejs")),
 			Map.entry("KubeJSScriptManagerInvoker", List.of("kubejs")),
+			Map.entry("KubeJSServerScriptsNamespacesMixin", List.of("kubejs")),
 			Map.entry("KubeJSStartupJarScriptsMixin", List.of("kubejs")),
 			Map.entry("KubeJSVirtualDataPackListMixin", List.of("kubejs")),
+			// T5 loading hooks (perf.md 3.9)
+			Map.entry("KubeJSScriptLoadPerfMixin", List.of("kubejs")),
+			Map.entry("JeiLoggedTimerPerfMixin", List.of("jei")),
+			Map.entry("JeiPluginCallerPerfMixin", List.of("jei")),
+			Map.entry("JeiPrefixInfoPerfMixin", List.of("jei")),
+			// T3 worldgen hook (perf.md 3.10): Blueprint's wrapping biome source
+			Map.entry("BlueprintBiomeSourcePerfMixin", List.of("blueprint")),
+			// T4 client frame hooks (perf.md 3.11): chunk builds on Rubidium's builder threads
+			Map.entry("RubidiumChunkBuildPerfMixin", List.of("rubidium")),
 			Map.entry("ArmorTrimsLargeItemListsMixin", List.of("armor_trims")),
 			Map.entry("WorldEditSkipStateIdInitMixin", List.of("worldedit")),
 			Map.entry("WorldEditBlockStateIdAccessMixin", List.of("worldedit")),
 			Map.entry("QuarkSpiralSpiresTeleportMixin", List.of("quark")),
+			// [perf] dimension limit (W2-4); low gravity and the server start fix are Creative Compat's
 			Map.entry("CreateGravityDimensionMixin", List.of("create_gravity")),
-			Map.entry("CreateGravityConfigAccessor", List.of("create_gravity")),
-			Map.entry("LowGravityPullMixin", List.of("create_gravity")),
-			Map.entry("LowGravitySlowPullMixin", List.of("create_gravity")),
-			Map.entry("LowGravityArrowMixin", List.of("create_gravity")),
-			Map.entry("LowGravityLlamaSpitMixin", List.of("create_gravity")),
-			Map.entry("LowGravityBoatMixin", List.of("create_gravity")),
-			Map.entry("LowGravityThrowableMixin", List.of("create_gravity")),
-			Map.entry("LowGravityItemPhysicMixin", List.of("itemphysic")),
 			Map.entry("NeaWhistleGoalSkipMixin", List.of("nock_enough_arrows")),
-			// no MOD_RANGE row: the jar's mods.toml version is ${file.jarVersion} with no Implementation-Version, and the
-			// redirect is require = 0, so any loaded Rare Ice keeps it (2026-11-15, SQ-MELT-09)
-			Map.entry("RareIceLightMeltMixin", List.of("rare_ice")),
-			// effect mixin from Creative Brewing (plan_cb_polish.md 2, 2026-11-06); the Create tea pipe icon went to
-			// Engineering and the Fruits Delight remap to Delight 2026-11-07 (creative_engineering.md 7.1)
+			// effect mixin (plan_cb_polish.md 2); the Create tea pipe icon is Engineering's and the Fruits Delight
+			// remap is Delight's (creative_engineering.md 7.1)
 			Map.entry("PhantomSpawnerBaneSkipMixin", List.of("better_beacons")));
 
 	/**
@@ -91,26 +92,21 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 	 */
 	private static final Map<String, String> MOD_RANGE = Map.ofEntries(
 			Map.entry("kubejs", "[1902.6.2-build.73,1902.7)"),
+			Map.entry("jei", "[11.8.1.1034,11.9)"),
 			Map.entry("immersive_weathering", "[1.19.2-1.2.10,1.19.2-1.3)"),
 			Map.entry("armor_trims", "[1.3.3,1.4)"),
 			Map.entry("worldedit", "[7.2.12,7.3)"),
 			Map.entry("quark", "[3.4-418,3.5)"),
 			Map.entry("create_gravity", "[1.2.0,1.3)"),
-			Map.entry("itemphysic", "[1.6.7,1.7)"),
 			Map.entry("nock_enough_arrows", "[1.2.0,1.3)"),
 			Map.entry("better_beacons", "[1.0.2,1.1)"),
 			Map.entry("immersive_portals", "[2.3.7,2.4)"),
+			Map.entry("blueprint", "[6.2.0,6.3)"),
+			Map.entry("rubidium", "[0.6.2c,0.7)"),
 			Map.entry("heartstone", "[1.19.2-1.1.2,1.19.2-1.2)"));
 
 	public CommonMixinPlugin() {
 		super("[creativecommon]", NEEDS_MOD, MOD_RANGE);
-	}
-
-	/** The ItemPhysic low gravity mixin calls LowGravity, which needs Create Gravity too; the table gate takes any one mod. */
-	@Override
-	public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-		if (mixinClassName.endsWith(".LowGravityItemPhysicMixin") && !modOn("create_gravity")) return false;
-		return super.shouldApplyMixin(targetClassName, mixinClassName);
 	}
 
 	/** Immersive Portals' mixin config; its MixinChunkMap_C overwrites ChunkMap.playerLoadedChunk (m_183760_) as private. */
@@ -169,7 +165,7 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 	 * Heartstone 1.1.2's {@code LevelRendererMixin} @ModifyArg's the {@code renderEntity} call in
 	 * {@code LevelRenderer.renderLevel}; Immersive Portals 2.3.7's {@code MixinLevelRenderer} @Redirect's the same call.
 	 * Both sit at priority 1000 and IP's config registers first, so the redirect lands first, Heartstone's injector
-	 * (require 1) no longer finds its call and the client crashes at launch. Applied the other way round both work: the
+	 * (require 1) finds no call and the client crashes at launch. Applied the other way round both work: the
 	 * ModifyArg rewrites the argument in front of the call and the redirect then takes that call over. Lowering the
 	 * Heartstone mixin's priority before LevelRenderer loads (its target context sorts mixins by priority) gives that
 	 * order. Mixin does not export or open its transformer package to mods, so the fields are reached with Unsafe and
@@ -234,6 +230,15 @@ public class CommonMixinPlugin extends GatedMixinPlugin {
 
 	@Override
 	public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+		if (PerfMixinScan.handles(mixinClassName)) {
+			// T4 (perf.md 3.11): name the other mods' mixins on the hooked client methods
+			try {
+				PerfMixinScan.postApply(targetClass, mixinClassName);
+			} catch (RuntimeException e) {
+				LOGGER.warn("[perf] could not read the other mixins on {}: {}", targetClassName, e.toString());
+			}
+			return;
+		}
 		if (!TICK_MIXIN.equals(mixinClassName)) return;
 		if ("false".equals(System.getProperty("creativecommon.iwFastTick"))) {
 			LOGGER.info("[perf] Immersive Weathering random-tick fast path off (-Dcreativecommon.iwFastTick=false)");

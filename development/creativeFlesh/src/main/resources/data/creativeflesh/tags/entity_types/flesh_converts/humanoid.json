@@ -1,0 +1,16 @@
+{
+	"replace": false,
+	"values": [
+		"minecraft:player",
+		"minecraft:villager",
+		"minecraft:wandering_trader",
+		"minecraft:witch",
+		"minecraft:zombie",
+		"minecraft:husk",
+		"minecraft:drowned",
+		"minecraft:zombie_villager",
+		"minecraft:piglin",
+		"minecraft:piglin_brute",
+		"minecraft:zombified_piglin"
+	]
+}

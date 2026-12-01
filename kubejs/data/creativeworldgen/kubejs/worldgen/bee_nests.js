@@ -9,7 +9,7 @@
 // Per rule in the config:
 //   - biome tag creativeworldgen:bee_nests/<id> = the biomes it matches (ServerEvents.tags, via global.tags);
 //   - chance / scale go into ONE biome modifier, creativeworldgen:forge/biome_modifier/bee_nests.json, of
-//     patcherMod's type creativeworldgen:bee_nests (worldgen/BeeNests): the rules fold in file order per biome,
+//     Creative Common's type creativeworldgen:bee_nests (worldgen/BeeNests): the rules fold in file order per biome,
 //     and every tree generated there gets the result (TreeFeatureBeeNestsMixin). One modifier keeps the order;
 //   - trees: a placed feature creativeworldgen:bee_nests/<id> (the configured tree at the rate, placed like a
 //     vanilla tree: on dry ground where the sapling would survive) and a forge:add_features modifier
@@ -36,7 +36,7 @@
 	var MODIFIER_PATH = 'creativeworldgen:forge/biome_modifier/bee_nests.json'
 	var NESTS_CLASS = 'com.SaintAlfonzo.creativeworldgen.worldgen.BeeNests'
 	var NEVER = ['ocean', 'cave']
-	var DEFAULT_SAPLING = 'minecraft:oak_sapling'
+	var DEFAULT_SAPLING = global.item.oak_sapling
 	var LOG = '[bee-nests] '
 
 	var $Registry = Java.loadClass('net.minecraft.core.Registry')
@@ -46,7 +46,7 @@
 	var $BeeNests = Java.loadClass(NESTS_CLASS)
 
 	function enabled() {
-		return Java.loadClass('com.SaintAlfonzo.creativeworldgen.worldgen.WorldgenConfig').beeNestsEnabled() == true
+		return global.NCH.cfgClass('creativeworldgen', 'worldgen.WorldgenConfig').beeNestsEnabled() == true
 	}
 
 	function readJson(path) {
@@ -111,15 +111,10 @@
 		return { ids: Object.keys(out).sort(), tags: tags }
 	}
 
-	function namespace(id) {
-		var s = String(id)
-		var c = s.indexOf(':')
-		return c < 0 ? 'minecraft' : s.substring(0, c)
-	}
-
+	// the id's mod is loaded and, for a creativeworldgen id defined only in an optional packs/<modid>/ folder, that
+	// pack is on (global.CWG.idLoaded; a namespace check alone passed those and broke datapack validation)
 	function modLoaded(id) {
-		var ns = namespace(id)
-		return ns === 'minecraft' || ns === 'creativeworldgen' || Platform.isLoaded(ns)
+		return global.CWG.idLoaded(id)
 	}
 
 	// '1/16' | '3' | 0.5 -> trees per chunk

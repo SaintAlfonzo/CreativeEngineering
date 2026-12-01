@@ -2,12 +2,12 @@
 
 Survey for TODO `largecontent/mod-additions #11`. Written 2026-10-30, **nothing built, nothing installed**. Jar:
 `devmods/toBackport/later_large_content_overlap/extradelight-2.6.6.jar`, unpacked to `DecompiledMods/extradelight-2.6.6/`,
-decompiled to `DecompiledMods/extradelight-2.6.6-src/` (349 files). Licence **CC BY-NC-SA 4.0** (not GPL-compatible,
+decompiled to `DecompiledMods/extradelight-2.6.6-src/` (349 files). License **CC BY-NC-SA 4.0** (not GPL-compatible,
 section 0 and D2). The jar is NeoForge 1.21.1 (the TODO row said Forge 1.20.1), so using 2.6.6 needs a **port**
 (skill `port`). Upstream also has a **native Forge 1.19.2 line, last release 1.3.3 (2024-07-10)**, unpacked to
 `DecompiledMods/extradelight-1.3.3/` and compared in section 2.7. Short name in this file: **ED**. Test prefix: `EXD-`.
 
-**Second pass 2026-11-08, still nothing built.** Section 2.7 compares 1.3.3 with 2.6.6 and reads the licence against the
+**Second pass 2026-11-08, still nothing built.** Section 2.7 compares 1.3.3 with 2.6.6 and reads the license against the
 plan. Result: fork upstream's 1.19.2 source and backport only the missing lines from 2.6.6 (D1), and keep everything taken
 from ED out of the GPLv3 trees (D2). Steps 0, 1 and 11, the routing note and the file map are corrected in place.
 
@@ -25,7 +25,7 @@ asks by name; upstream bugs are fixed.
 ## Owner rulings 2026-11-09 (override the recommendations below where they differ)
 
 Still nothing built. These five rulings change D3, D6, D8, D11 and D12 and add 3.3 / 3.4 / 3.7 / 3.8; the old recommendation
-text in those rows is kept for history and marked "(rev 11-09)" where it no longer holds.
+text in those rows is kept for history and marked "(rev 2026-11-09)" where it no longer holds.
 
 | # | Ruling | Where |
 |---|---|---|
@@ -36,6 +36,14 @@ text in those rows is kept for history and marked "(rev 11-09)" where it no long
 | R5 | **Texture comparison plan:** one image per group, ED texture beside the pack texture it loses to, kept in the repo for review | 3.8, [extra_delight_textures.md](extra_delight_textures.md) |
 
 ## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=a9b206a6118a -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `largecontent/mod-additions #11` | Testing | none | Examine Extra Delight in full |
+<!-- generated:status_index end open_work -->
 
 | Part | Where | Status |
 |---|---|---|
@@ -48,7 +56,7 @@ text in those rows is kept for history and marked "(rev 11-09)" where it no long
 | New to the pack | 3 | about **520** ids after the re-scan (was about 560; most of the food, the decor, 4 crops, 4 trees) |
 | Upstream issues | 3.6 | B1-B8 (never loaded in the pack, no log) |
 | Fold-in | 4 | 26 steps |
-| 1.3.3 and licence pass | 2.7 | 1.3.3 has 807 named ids (755 shared with 2.6.6) and no fluids, effects or chiller; route and licence boundary changed |
+| 1.3.3 and license pass | 2.7 | 1.3.3 has 807 named ids (755 shared with 2.6.6) and no fluids, effects or chiller; route and license boundary changed |
 | Decisions | 5 | D1-D20; H&H D4, D7, D12 answered in 5.1 |
 | Tests | 8 | EXD-01..EXD-34 drafted |
 
@@ -57,10 +65,10 @@ text in those rows is kept for history and marked "(rev 11-09)" where it no long
 - **Licence:** CC BY-NC-SA 4.0 on both lines (2.7.2). The 1.3.3 `mods.toml` says MIT; treat that as a stale field, not a
   grant. Fork allowed, but the fork must stay CC BY-NC-SA with attribution, can't become GPLv3, and must stay
   non-commercial. CurseForge page FAQ: don't rehost the jar, don't claim the mod as your own, no pay-to-play or cash shop
-  modpacks or servers. Port route: its own in-tree jar under that licence, **not** inside the GPLv3 Creative Delight
+  modpacks or servers. Port route: its own in-tree jar under that license, **not** inside the GPLv3 Creative Delight
   bundle (D2).
 - **Dependencies:** NeoForge 21+, Minecraft 1.21, Farmer's Delight 1.2.8+ (required). Optional by `mod_loaded`: Create
-  (209 mixing recipes), Butchercraft (1). Tag-only compat: Brewin' and Chewin', Corn Delight, Cultural Delights, Pizza
+  (209 mixing recipes), Butchercraft (1). Tag-only compat: Brewin' & Chewin', Corn Delight, Cultural Delights, Pizza
   Delight, The Salt, Serene Seasons, Tough As Nails.
 - **Pack references today:** none in code. Docs: TODO rows `mod-additions #10` / `#11`, `farming/crops #8` (watering
   can held for "Bountiful Harvest or Extra Delight"), H&H report 2.5 / 2.6.
@@ -83,8 +91,8 @@ spatulas. It also adds:
 - **Food:** about 460 edible items. Breakfasts, soups, stews (feast blocks), pastas, curries, pickles, cookies (with
   doughs and shaped gingerbread and sugar cookies), cakes, cheesecakes, pies, custards, ice creams, milkshakes,
   popsicles, four chocolates with bars, chips, truffles and dipped foods, candies and jellies, citrus drinks, and dynamic
-  jam and toast (one item whose ingredients set its name and colour).
-- **Decor:** 208 moulded wallpapers, kitchen furniture in 13 woods, gingham cloth and carpets, ribbons, wreaths,
+  jam and toast (one item whose ingredients set its name and color).
+- **Decor:** 208 molded wallpapers, kitchen furniture in 13 woods, gingham cloth and carpets, ribbons, wreaths,
   picnic baskets, chocolate building blocks, jelly and candy cane blocks, frosted gingerbread blocks.
 - **Halloween:** from 1 October to 10 November (real date, config `allYearSpooky`), dense corn can give Nausea. When
   the Nausea ends, it pulls the player into the **Cornfield** dimension: a corn maze generated by `EllersGen`, with
@@ -117,7 +125,7 @@ spatulas. It also adds:
 Searched: `item_dict.js`, `items_by_mod/*.json` (2026-10-24), `display_names.json`, in-tree lang, the H&H jar's lang
 and recipes, [item_merges.md](item_merges.md) and the overlap tables of [hearth_and_harvest.md](hearth_and_harvest.md),
 [vintage_delight.md](vintage_delight.md), [fruits_delight.md](fruits_delight.md), [corn_delight.md](corn_delight.md),
-[rustic_delight.md](rustic_delight.md), [oven.md](oven.md), [kitchen.md](kitchen.md). Search: normalised display-name
+[rustic_delight.md](rustic_delight.md), [oven.md](oven.md), [kitchen.md](kitchen.md). Search: normalized display-name
 match, id-suffix match, then a keyword sweep over every installed mod, curated by hand.
 
 Like H&H, "Drop" means **not registered by the port** (no merge, no old ids); the port's recipes that used a dropped
@@ -173,7 +181,7 @@ item point at the pack survivor or a tag. If D1 picks the native 1.3.3 jar inste
 | Yeast, Yeast Spread | none | new | keep |
 | Bread Slice, Toast | `moredelight:bread_slice`, `moredelight:toast` | same | Drop; More Delight's. Dynamic toast: D9 |
 | Croutons, Breadcrumbs | none | new | keep |
-| Cookie doughs (apple, chocolate chip, chocolate, glow berry, honey, nut butter, pumpkin, sugar, sweet berry, gingerbread) | pack cookie dough base (oven.md 2.6: every cookie is cookie dough + flavour) | competing cookie chain | D3: cookies follow the pack base, ED's per-flavour doughs dropped |
+| Cookie doughs (apple, chocolate chip, chocolate, glow berry, honey, nut butter, pumpkin, sugar, sweet berry, gingerbread) | pack cookie dough base (oven.md 2.6: every cookie is cookie dough + flavor) | competing cookie chain | D3: cookies follow the pack base, ED's per-flavor doughs dropped |
 
 **Drinks**
 
@@ -250,13 +258,13 @@ item point at the pack survivor or a tag. If D1 picks the native 1.3.3 jar inste
 
 | ED system | Pack system | Overlap | Proposal |
 |---|---|---|---|
-| Oven + pans (525 recipes) | patcherMod oven, `creativeengineering:baking`, bakeware, baking overhaul (oven.md 2.6: cake base, pie crust, frosting, cookie dough) | **same system** | D3: rebuild on the pack oven with pack bases |
+| Oven + pans (525 recipes) | Creative Common oven, `creativeengineering:baking`, bakeware, baking overhaul (oven.md 2.6: cake base, pie crust, frosting, cookie dough) | **same system** | D3: rebuild on the pack oven with pack bases |
 | ED turns off 13 FD recipes (pies, crust, cookies, stews, cheesecake, roast chicken, shepherd's pie...) | the pack's baking overhaul already replaced most of these | conflict | don't carry over the `neoforge:false` overrides; the pack's own removals stand |
 | Mixing bowl (108, stirring with a spoon) | crafting grid, Cooking Pot `_manual_only` rule, Create mixer (ED itself ships 209 Create mixing mirrors) | partly | D3 |
 | Mortar and pestle (35) | NCH `foodGrinding` (crushing wheels, Millstone, pack mortar) | **same** | through `foodGrinding` |
 | Chiller (75: ice cream, jellies, popsicles, puddings) | none (Neapolitan ice cream by crafting) | new | D3 (keep) |
 | Juicer (11) | Vinery Apple Press (H&H's juices are built on it), H&H stomping basin (pending eval), Create | **same job** | Drop the juicer; kept juices on the Apple Press (D12) |
-| Melting pot (11, chocolate syrups) | Create Confectionery chocolate fluids, Create mixer | partly | D6 | **(rev 11-09, R1)** the melting pot is registered; its recipes are also written for the Create mixer. |
+| Melting pot (11, chocolate syrups) | Create Confectionery chocolate fluids, Create mixer | partly | D6 | **(rev 2026-11-09, R1)** the melting pot is registered; its recipes are also written for the Create mixer. |
 | Vat (23: pickles, kimchi, sauerkraut, salami, natto, miso) | Vintage fermenting jar (pack pickling, `dishes/pickles-and-ferments`), Brewin' keg, H&H keg | **same job** | Drop the vat; recipes onto the Vintage jar (step 9) |
 | Drying rack (10: dried fruit, chili, jerky, corn husk) | none in the pack | new | keep |
 | Dough shaping (21: shaped cookies, pasta shapes) | none | new | keep |
@@ -343,7 +351,7 @@ placeholders are all answered here.
 
 **Shape of the merge**
 
-- Two port jars, not one. The licences differ: H&H is MIT (can be GPLv3), ED is CC BY-NC-SA (must stay CC BY-NC-SA).
+- Two port jars, not one. The licenses differ: H&H is MIT (can be GPLv3), ED is CC BY-NC-SA (must stay CC BY-NC-SA).
   One shared drop list (this section) and one CD tree per mod for pack glue (food values, tags, recipes).
 - Build order: H&H first (smaller, MIT, owns the farm tools and sausages ED's recipes need), then ED. The survivor
   table above is the contract: the ED port registers no id H&H owns.
@@ -352,7 +360,7 @@ placeholders are all answered here.
 
 Rule: **an installed mod always wins a shared item.** ED adds only what the pack lacks and takes existing items as inputs.
 
-Method: all 1472 ED lang-named ids against 20669 pack ids (dumps of 2026-11-08), by normalised display name, id suffix and
+Method: all 1472 ED lang-named ids against 20669 pack ids (dumps of 2026-11-08), by normalized display name, id suffix and
 word set; then 103 near matches and a 70-keyword concept sweep, read by hand. Result: 197 ids matched by name (28 of them
 H&H ids), 103 near matches. A name match is only a lead: false ones are listed below.
 
@@ -380,12 +388,12 @@ Chocolate Milk (the 2026-10-30 table dropped it from both mods; H&H registers it
 | Rack of Lamb (+ feast block) | `largemeals:roasted_mutton_rack` (+ block, raw and cooked rack) | Drop; Large Meals' |
 | Bacon Egg Sandwich | `moredelight:egg_with_bacon_sandwich` | Drop. Bacon Egg Cheese Sandwich stays |
 | Roasted Garlic | `veggiesdelight:roasted_garlic_clove` | Drop; Veggies' |
-| Step Stools (13 woods) | `creativeengineering:*_stepstool` (16 colours, the pack's own) | Drop (D11) |
+| Step Stools (13 woods) | `creativeengineering:*_stepstool` (16 colors, the pack's own) | Drop (D11) |
 | Egg Crate | `incubation:chicken_egg_crate` | Drop |
 | Cucumber Crate, Garlic Crate | `vintagedelight:cucumber_crate`, `veggiesdelight:garlic_crate` | Drop |
 | Sweet Berry and Glow Berry Crates | `quark:berry_sack`, `quark:glowberry_sack` (the Quark storage named in 2.1) | Drop stands |
 | Pasta: Macaroni, Penne, Lasagna Noodles, Cooked Pasta | `farmersdelight:raw_pasta` (H&H's Mac and Cheese uses it) | New shapes, kept; ED's pasta dishes accept FD raw pasta only where the shape doesn't matter (D19) |
-| Frosting (16 colours) | `creativeengineering:frosting` (one item) | Keep the colours; white is the pack's frosting (D3 baking bases) |
+| Frosting (16 colors) | `creativeengineering:frosting` (one item) | Keep the colors; white is the pack's frosting (D3 baking bases) |
 
 **Close but different food: keep, no merge**
 
@@ -395,7 +403,7 @@ Stuffing (`corn_delight:cornbread_stuffing`); Dipped Apple Slice (`create_factor
 (`create_confectionery:*_glazed_marshmallow`: same idea, so D6 decides); Pumpkin Milkshake (`create_dd:pumpkin_milkshake_bucket` is
 a Create fluid); Nut Butter Cookie (`hearthandharvest:peanut_butter_cookie`: same idea, D19); Roasted, Stewed and Stuffed Apples
 (`hearthandharvest:baked_apple`); Grilled Corn on Cob (`hearthandharvest:street_corn`, dressed); Pamonha
-(`hearthandharvest:tamale`); fruit bowl (`creativedelight:*_fruit_basket`); moulded wallpapers (`design_decor` wavy wallpaper, D11).
+(`hearthandharvest:tamale`); fruit bowl (`creativedelight:*_fruit_basket`); molded wallpapers (`design_decor` wavy wallpaper, D11).
 
 **False matches, no overlap**
 
@@ -418,10 +426,10 @@ a Create fluid); Nut Butter Cookie (`hearthandharvest:peanut_butter_cookie`: sam
 station result (Vintage jar now, brine eval N26-1 open), and pickle juice stays a byproduct, so brine's id must stay stable.
 H&H's juice, wine, milk and goat fluids exist, so ED maps to them and registers none of those.
 
-### 2.7 The 1.3.3 jar and the licence (2026-11-08)
+### 2.7 The 1.3.3 jar and the license (2026-11-08)
 
 Read from `DecompiledMods/extradelight-1.3.3/` (jar in ATLauncher's `downloads/`), `tools/jar_diff.py` against 2.6.6, the
-upstream repository, the CurseForge page and the licence text. Not compiled or loaded. Licence reading below is a working
+upstream repository, the CurseForge page and the license text. Not compiled or loaded. License reading below is a working
 interpretation, not legal advice.
 
 #### 2.7.1 What 1.3.3 is
@@ -456,27 +464,27 @@ patties) and renamed tools (`mortar_*`, `muffin_tin`, `round_pan`). See D20.
 | B. Port all of 2.6.6 (the 2026-10-30 plan) | Works, but ports 349 decompiled classes from NeoForge 1.21.1, including stations that 1.3.3 already has running on 1.19.2 |
 | C. **Fork branch `1.19.2`, backport the missing lines from 2.6.6** | Recommended. The Forge 1.19.2 engine, stations, feasts and JEI code come as real source. Drops remove registrations (no merges, as in B). Port work shrinks to chiller, the kept fluids, new crops and trees, and new food |
 
-Both versions carry the same licence and author, so combining them in one fork is allowed. Ids match for 755, so 2.6.6 data
+Both versions carry the same license and author, so combining them in one fork is allowed. Ids match for 755, so 2.6.6 data
 carries over after the format changes of step 1. Kept recipes follow 2.6.6 where the two differ (1171 files changed
 between the jars), so the overlap tables above stand.
 
-#### 2.7.2 What the licence changes
+#### 2.7.2 What the license changes
 
-**Which licence applies.** `license = "MIT"` in the 1.3.3 `mods.toml` should not be relied on. The same branch holds the
+**Which license applies.** `license = "MIT"` in the 1.3.3 `mods.toml` should not be relied on. The same branch holds the
 full CC BY-NC-SA 4.0 text in `LICENSE.txt`: the first commit (2024-04-03) added BY-NC by mistake and the next one,
 "helps to c/p the proper thing", swapped in BY-NC-SA, three months before 1.3.3. CurseForge lists BY-NC-SA, the jar has no
 MIT notice, and 2.6.6 declares `CC BY-NC-SA 4.0 Deed`. Only written permission from Lance5057 would change this.
 
 | Clause | Effect on this plan |
 |---|---|
-| 2(a)(1)(b), adapting allowed | A fork of source is fine; no need to rewrite from behaviour as for ARR mods. The GitHub source replaces the decompile |
+| 2(a)(1)(b), adapting allowed | A fork of source is fine; no need to rewrite from behavior as for ARR mods. The GitHub source replaces the decompile |
 | 2(a)(4), format changes | Pure format conversion isn't an adaptation, but dropping ids and retargeting is, so the fork is Adapted Material |
 | 3(b)(1) and (3), ShareAlike | The fork stays CC BY-NC-SA 4.0 or later. No GPLv3, no added restrictions on the fork |
 | Section 4, database rights | Reusing a substantial part of ED's recipe, food value or name tables carries the same conditions. One recipe is thin; hundreds of transcribed recipes are not |
 | 1(k) and 2(a)(1), NonCommercial | Free distribution is fine; paid access is not. The FAQ adds "no pay to play/cash shop modpacks or servers", so server ranks or paid perks would break it. The repo shows no monetisation (owner to confirm, D2) |
-| 3(a)(1), attribution | Keep Lance5057 and all credited contributors from both versions, a licence and disclaimer notice, the link to the project, and a statement of what changed |
+| 3(a)(1), attribution | Keep Lance5057 and all credited contributors from both versions, a license and disclaimer notice, the link to the project, and a statement of what changed |
 | 2(a)(6), no endorsement | Display name and description say it is an unofficial fork (FAQ: don't claim the mod as your own) |
-| 6(a) and (b), termination | A breach ends the licence at once; it reinstates if cured within 30 days of discovery |
+| 6(a) and (b), termination | A breach ends the license at once; it reinstates if cured within 30 days of discovery |
 
 **Boundary with the GPLv3 jars** (the part that changes the fold-in):
 
@@ -491,7 +499,7 @@ MIT notice, and 2.6.6 declares `CC BY-NC-SA 4.0 Deed`. Only written permission f
 - Bundling the fork alongside GPLv3 jars in the pack is aggregation and is fine; nesting it inside Creative Delight stays
   ruled out.
 
-**Rehosting.** The licence alone would allow sharing the unmodified jar, but the FAQ asks not to, so the unmodified jar
+**Rehosting.** The license alone would allow sharing the unmodified jar, but the FAQ asks not to, so the unmodified jar
 stays out of the payload. The fork is a different work, and an unofficial 1.20.1 port is already on CurseForge under the
 same licence. Route A would need a download step that `build_deploy.py` doesn't have.
 
@@ -529,7 +537,7 @@ type ([food.md](food.md) 3.5), so the per-item table is generated after install 
 | Pickles and ferments | pickled fish, ginger, melon rind, sausage; preserved lemons; sauerkraut; natto; miso paste; soy / fish sauce; kongjang | about 15 |
 | Condiments | ketchup, mayo, BBQ sauce, aioli, hot sauce, gravy, alfredo sauce, curry powder, furikake, seaweed paste, yeast spread | about 15 |
 | Cakes, cheesecakes, pies | 7 cheesecakes, black forest trifle, kyiv cake, melon layer cake, lemon cucumber cake, panforte, pavlova, Christmas pudding, sticky toffee pudding, baked Alaska, pumpkin roll, monkey bread, 11 pies and tarts (2.5) | about 70 with slices |
-| Cookies and shaped dough | 10 cookie flavours (+ cookie blocks), 8 gingerbread and 8 sugar cookie shapes (raw and baked) | about 50 |
+| Cookies and shaped dough | 10 cookie flavors (+ cookie blocks), 8 gingerbread and 8 sugar cookie shapes (raw and baked) | about 50 |
 | Custards, puddings, ice cream, frozen | 7 custards, rice / corn pudding, lemon curd, lemon posset, lime souffle, 11 ice creams, sundae, 9 milkshakes, 7 popsicles, grapefruit sorbet, coffee jelly | about 45 |
 | Chocolate and candy | chips, truffles, filled bars, dipped (apple, bacon, coffee bean, glow berry, graham cracker, marshmallow, sweet berry) for each chocolate; fondues; 16 candies, 3 mint candies, 16 jellies, gummies, fudge, toffee, nougat, butterscotch, peanut brittle, peppermint bark, rocky road, scotcharoos, blondies, brownies, crisp rice treats, mallow cup, peanut butter cup | about 130 |
 | Drinks | 3.1 juices, ades, eggnog, horchata, punch, ginger beer, xocolatl, gourmet hot chocolate, dalgona | about 20 |
@@ -545,7 +553,7 @@ that were dropped (ED corn, ED coffee beans, ED lemon...) are retargeted to the 
 
 | ED station | Recipes | Pack station that also gets the recipes | Notes |
 |---|---|---|---|
-| Oven + 8 pans (pie dish, loaf pan, square pan, tray, sheet, muffin tray, baking stone, bar mold) | 525 | pack oven (`creativeengineering:baking`, patcherMod oven): pie dish -> pie tin, muffin tray -> muffin tin, sheet and tray -> baking sheet, square pan -> cake pan; loaf pan, baking stone, bar mold -> new bakeware or the cake pan / baking sheet | ED copy uses ED pans; pack copy uses mapped bakeware |
+| Oven + 8 pans (pie dish, loaf pan, square pan, tray, sheet, muffin tray, baking stone, bar mold) | 525 | pack oven (`creativeengineering:baking`, Creative Common oven): pie dish -> pie tin, muffin tray -> muffin tin, sheet and tray -> baking sheet, square pan -> cake pan; loaf pan, baking stone, bar mold -> new bakeware or the cake pan / baking sheet | ED copy uses ED pans; pack copy uses mapped bakeware |
 | Mixing bowl + spoons (wooden to netherite) | 108 | none (crafting grid / Cooking Pot `_manual_only` rule has no stirring); ED's 209 Create mixing mirrors stay as upstream ships them | nothing to duplicate |
 | Mortar and pestle (10 stones) | 35 | NCH `foodGrinding` (crushing wheels, Millstone, pack mortar) | |
 | Chiller | 75 | none (Neapolitan ice cream is by crafting) | nothing to duplicate |
@@ -573,9 +581,9 @@ Everything ED ships is registered, including the pieces D11 had dropped. Where t
 
 | Group | Count | Pack or H&H equivalent (compare in eval) |
 |---|---|---|
-| Moulded wallpapers (13 woods x 16 colours) | 208 | `design_decor` wavy wallpaper |
+| Molded wallpapers (13 woods x 16 colors) | 208 | `design_decor` wavy wallpaper |
 | Half cabinets (ED, 13 woods + cinnamon + fruit wood) | 15 families | H&H half cabinets (9 woods): ED's 9 shared woods now registered too |
-| Step stools (13 woods) | 13 | `creativeengineering:*_stepstool` (16 colours) |
+| Step stools (13 woods) | 13 | `creativeengineering:*_stepstool` (16 colors) |
 | Sinks, counters, spice racks, food displays, knife blocks | per wood | none found |
 | Dried corn fences, picnic baskets (16), wreaths (15) | | none |
 | Fruit and candy bowls, chocolate boxes (16), jar display | | `creativedelight:*_fruit_basket` (fruit bowl) |
@@ -624,8 +632,8 @@ Nothing here is built. D4 says drop; this section is so you can decide with the 
 |---|---|
 | Type | `extradelight:corn`: fixed time 18000 (always night), ultrawarm, no ceiling, skylight, `min_y` 0, height 64, `bed_works` false, `respawn_anchor_works` false, no raids, piglins not safe |
 | Generator | noise, one fixed biome `extradelight:cornfield`; stone, sea level 0, no aquifers or ore veins, surface rule = grass block |
-| Biome | fog colour dark purple (0x130B24), sky colour 0, grass and foliage 4798742, water 2955861; spawners: zombie (group of 4, weight 95), zombie villager (1, weight 5), witch (1, weight 5), bat (8, weight 10); `has_precipitation` true |
-| Client | fog forced to a short cylinder (near plane -8, far x 0.25) and fog colour grey (0.5, 0.5, 0.5) while in the dimension |
+| Biome | fog color dark purple (0x130B24), sky color 0, grass and foliage 4798742, water 2955861; spawners: zombie (group of 4, weight 95), zombie villager (1, weight 5), witch (1, weight 5), bat (8, weight 10); `has_precipitation` true |
+| Client | fog forced to a short cylinder (near plane -8, far x 0.25) and fog color gray (0.5, 0.5, 0.5) while in the dimension |
 | Features | `rail_placer` (step 1) and `patch_pumpkin` before the structures; `corn_placer` (maze) last |
 
 **The maze** (`corn_maze_feature`, placed once per chunk)
@@ -644,20 +652,20 @@ Nothing here is built. D4 says drop; this section is so you can decide with the 
 **Dimension rules**
 
 - **Entry** is only by the portal below; spawn lands at **y = 33**, same X and Z as the corn block, motion kept.
-- **Breaking blocks** is blocked for non-creative players: the break is cancelled and the player takes 1 magic damage and a
+- **Breaking blocks** is blocked for non-creative players: the break is canceled and the player takes 1 magic damage and a
   witch-cackle sound. (Placing is not blocked.)
 - **No death:** a hit that would kill is cancelled. The player is healed to full, **loses every inventory item in the
   `corn_dim_confiscate` tag** (19 items: corn cob, husk, on cob, seeds, silk, chowder, fritters, corn meal, corn pudding and
   its feast, cornbread and its feast, caramel popcorn, cooked corn, cream corn, dried husk, grilled corn on cob, popcorn,
   corn husk doll), and is teleported to their respawn point (world spawn if none) with the message
-  `extradelight.corn_dimension.death`. Only the main inventory list (36 slots, hotbar included) is searched; armour and off-hand are untouched.
+  `extradelight.corn_dimension.death`. Only the main inventory list (36 slots, hotbar included) is searched; armor and off-hand are untouched.
 - **There is no exit portal.** Leaving is by dying, or by commands.
 
 **Halloween portal** (an overworld corn crop, not a block)
 
 1. Condition `isHalloween()`: real local date from **1 October to 10 November** inclusive, or config `allYearSpooky` = true.
 2. The block must be **dense corn**: a `corn_top` with `DENSE` = true. A mature top becomes dense when its shape updates and the
-   four neighbours (east, north, west, south) are also mature `corn_top` blocks, so only the inside of a mature corn field qualifies.
+   four neighbors (east, north, west, south) are also mature `corn_top` blocks, so only the inside of a mature corn field qualifies.
 3. A player standing inside it gets Nausea (200 ticks = 10 s) with a 1 in 100 chance **per tick spent inside** (about 1 s expected).
 4. When that Nausea has 3 ticks or fewer left, the block starts the portal: `setPortalCooldown(0)` then `setAsInsidePortal`, the
    crop being a `Portal` implementation with transition `CONFUSION` (the nausea wobble is the transition).
@@ -730,10 +738,10 @@ tooling are in [extra_delight_textures.md](extra_delight_textures.md); output la
 
 ## 4. Fold-in, in build order
 
-0. **Decide D1 and D2 first** (route; licence and delivery; 2.7). The steps below assume the recommendation: a fork of
+0. **Decide D1 and D2 first** (route; license and delivery; 2.7). The steps below assume the recommendation: a fork of
    upstream's `1.19.2` branch that registers only the kept content, with the missing lines backported from 2.6.6.
 1. **Fork and backport** (skill `port`, [feature_porting.md](feature_porting.md)): `development/backportedExtraDelight/`
-   (mod id `extradelight`, version `1.3.3-ce-19.2-01`) from commit `22c522ad`, with the fork's licence file, notices and
+   (mod id `extradelight`, version `1.3.3-ce-19.2-01`) from commit `22c522ad`, with the fork's license file, notices and
    display name per 2.7.2, root `settings.gradle`, `IN_TREE_MODS`. Remove the Drop ids of 2.1 and the Cornfield from the
    fork. Then backport what 1.3.3 lacks (2.7.1). For that 2.6.6 code and data only, NeoForge 1.21.1 -> Forge 1.19.2: data components (dynamic food, feast state,
    containers) -> NBT; `DeferredHolder` -> `RegistryObject`; `ItemInteractionResult` / `useItemOn` -> 1.19.2 `use`;
@@ -766,9 +774,9 @@ tooling are in [extra_delight_textures.md](extra_delight_textures.md); output la
     `creativeengineering:baking` with pack bakeware (D3), pack bases (cake base, pie crust, frosting, cookie dough),
     muffins on paper; heatless `_manual_only` for pot meals; roll and sandwich rules; Slice & Dice and Central Kitchen
     mirrors; container remainders (bowls, bottles, buckets, pans not consumed).
-11. **Effects** ([effects.md](effects.md), JEED): Pickled and Pucker Up stay in the fork (licence, 2.7.2), an exception to
+11. **Effects** ([effects.md](effects.md), JEED): Pickled and Pucker Up stay in the fork (license, 2.7.2), an exception to
     the rule that effects live in Creative Common (memory `creative-delight-routing`), unless Common writes its own from
-    behaviour; check the effects table generator picks them up. Sunshine dropped (D12).
+    behavior; check the effects table generator picks them up. Sunshine dropped (D12).
 12. **Food types and values** (`food_types.json`, [food.md](food.md)): about 460 edible items need a type (the pack has
     1030 today); food families (`tools/food_families.py --check`: cheesecake, custard, ice cream, milkshake, popsicle,
     cookie, candy, jelly, pickle, chocolate families); stack sizes ([stack_sizes.md](stack_sizes.md)); cans and jars
@@ -803,7 +811,7 @@ Order: 0 and 1 before everything; H&H's port is in, so step 3 can add the sausag
 pickle part of step 9; 2 after 1 and again after 3-4; 3 before
 4 and 9-15; 9 before 10; 12 after 10; 14-15 after 2 (crop table and worldgen dumps); 26 last.
 
-Routing, **changed by the licence (2.7.2)**: this overrides memory `creative-delight-routing` for ED. Anything transcribed
+Routing, **changed by the license (2.7.2)**: this overrides memory `creative-delight-routing` for ED. Anything transcribed
 from ED (recipe lists, food values, names, tooltips) and all engine code go in the CC BY-NC-SA fork, including its own
 `kubejs_startup/extradelight/` and server script folders. The GPLv3 CD trees
 (`development/creativeDelight/src/main/resources/kubejs_startup/extradelight/`, `kubejs/data/creativedelight/kubejs/extradelight/`)
@@ -815,17 +823,17 @@ to the alcohol scripts.
 | # | Question | Recommendation | Default if not answered |
 |---|---|---|---|
 | D1 | **Changed 2026-11-08 (2.7.1).** Route: native 1.3.3 untouched, a port of all of 2.6.6, or a fork of upstream's `1.19.2` source with the missing lines backported from 2.6.6? | fork and backport | **Answered 2026-11-08: approved.** Route is the fork |
-| D2 | **Changed 2026-11-08 (2.7.2).** Licence CC BY-NC-SA 4.0: OK to ship the fork under that licence, keep ED-derived code and data out of the GPLv3 trees, give `global.NCH` a one-line permission for the fork, and keep the pack and any server free of paid access or cash shops? | yes to all; the unmodified upstream jar never goes in the payload | **Answered 2026-11-08: approved** (licence boundary and the `global.NCH` permission for the fork; owner states the pack and its servers will never be monetised) |
-| D3 | Stations: ED oven, pans, mortar, mixing bowl, chiller | drop ED oven and mortar (pack oven, `foodGrinding`); map pie dish -> pie tin, muffin tray -> muffin tin, sheet and tray -> baking sheet, square pan -> cake pan; loaf pan, baking stone, bar mold: keep as new bakeware or map to the cake pan / baking sheet; keep the chiller; mixing bowl: keep (manual mixing with spoons has no pack equivalent) | as recommended, mixing bowl kept. **(rev 11-09, R1)** every station registered for eval, recipes duplicated onto the pack station and kept on ED's; see 3.3 |
+| D2 | **Changed 2026-11-08 (2.7.2).** License CC BY-NC-SA 4.0: OK to ship the fork under that license, keep ED-derived code and data out of the GPLv3 trees, give `global.NCH` a one-line permission for the fork, and keep the pack and any server free of paid access or cash shops? | yes to all; the unmodified upstream jar never goes in the payload | **Answered 2026-11-08: approved** (license boundary and the `global.NCH` permission for the fork; owner states the pack and its servers will never be monetised) |
+| D3 | Stations: ED oven, pans, mortar, mixing bowl, chiller | drop ED oven and mortar (pack oven, `foodGrinding`); map pie dish -> pie tin, muffin tray -> muffin tin, sheet and tray -> baking sheet, square pan -> cake pan; loaf pan, baking stone, bar mold: keep as new bakeware or map to the cake pan / baking sheet; keep the chiller; mixing bowl: keep (manual mixing with spoons has no pack equivalent) | as recommended, mixing bowl kept. **(rev 2026-11-09, R1)** every station registered for eval, recipes duplicated onto the pack station and kept on ED's; see 3.3 |
 | D4 | Corn and the Cornfield dimension | drop ED corn (Corn Delight's) and the Cornfield (dimension, maze, 23 structures, Halloween portal); H&H Corn Maze is the stage-2 maze. Keep corn husk, silk, dried husk, doll and pipe as Corn Delight byproducts | drop |
 | D5 | Trees: apple, lemon, orange duplicate Fruits Delight | drop those 3; keep lime, grapefruit, hazelnut, cinnamon and the fruit wood (lime and grapefruit grow on it) | as recommended |
-| D6 | Chocolate and candy: ED's 4 chocolates vs Create / Confectionery; blood chocolate needs `c:blood`; melting pot; marshmallow; gingerbread | chocolate base is Create / Confectionery (milk, dark = black, white); ED's chips, truffles, dipped, filled bars and fondues kept on those bases; blood chocolate dropped (no blood item) or fed by Alex's Mobs blood sac if wanted; melting pot dropped (Create mixer and Confectionery fluids); shaped cookies kept; plain gingerbread and canes dropped | as recommended, blood chocolate dropped. **(rev 11-09, R1)** the melting pot is registered; its recipes are also written for the Create mixer |
-| D7 | Ice cream and milkshakes vs Neapolitan | drop ED chocolate and mint duplicates and the plain milkshake (Neapolitan vanilla); keep the other flavours | as recommended |
-| D8 | Coffee and tea | drop ED's coffee crop, beans, drink and tea; ED coffee dishes (dalgona, affogato, coffee jelly, chocolate-dipped coffee beans) take Respite beans; Ground Coffee kept only if a recipe needs it after retargets. **(rev 11-09, R2)** Ground Coffee is kept outright: item, its grind recipe (`#forge:coffee_beans` on the mortar and on `foodGrinding`) and every recipe that uses it | as recommended |
+| D6 | Chocolate and candy: ED's 4 chocolates vs Create / Confectionery; blood chocolate needs `c:blood`; melting pot; marshmallow; gingerbread | chocolate base is Create / Confectionery (milk, dark = black, white); ED's chips, truffles, dipped, filled bars and fondues kept on those bases; blood chocolate dropped (no blood item) or fed by Alex's Mobs blood sac if wanted; melting pot dropped (Create mixer and Confectionery fluids); shaped cookies kept; plain gingerbread and canes dropped | as recommended, blood chocolate dropped. **(rev 2026-11-09, R1)** the melting pot is registered; its recipes are also written for the Create mixer |
+| D7 | Ice cream and milkshakes vs Neapolitan | drop ED chocolate and mint duplicates and the plain milkshake (Neapolitan vanilla); keep the other flavors | as recommended |
+| D8 | Coffee and tea | drop ED's coffee crop, beans, drink and tea; ED coffee dishes (dalgona, affogato, coffee jelly, chocolate-dipped coffee beans) take Respite beans; Ground Coffee kept only if a recipe needs it after retargets. **(rev 2026-11-09, R2)** Ground Coffee is kept outright: item, its grind recipe (`#forge:coffee_beans` on the mortar and on `foodGrinding`) and every recipe that uses it | as recommended |
 | D9 | Dynamic jam and toast (one id, ingredient components) vs the jam family (one id per fruit, mason jar) | drop both dynamic items; ED jam fluid dropped | drop |
 | D10 | Butter and cheese | **Changed 2026-11-08:** H&H's butter is the pack's (N22); ED's butter item dropped; ED's butter block, slab and stairs kept and crafted from it; ED cheese item dropped; cheese block, slab, stairs: keep as decor on Vintage cheese or drop | butter as recommended, cheese decor dropped |
-| D11 | Furniture and decor: half cabinets (ED and H&H), knife block, step stool, picnic basket, wreaths, bowls, chocolate box, gingham, ribbons, 208 wallpapers; ED keg | **Changed 2026-11-08:** H&H's half cabinets stay (9 woods); ED's cinnamon and fruit variants wait with N26-7 (no other woods for now); step stools dropped (the pack has its own); drop sinks, counters, spice racks, food displays, keg; keep the other small decor; wallpapers: owner (208 ids for one look) | wallpapers and cinnamon / fruit half cabinets dropped, the rest as recommended. **(rev 11-09, R3)** nothing dropped: all furniture and decor registered for eval, see 3.4 |
-| D12 | Juicer (ED) vs stomping basin (H&H); Sunshine (ED) vs Clarity (H&H) | **Changed 2026-11-08:** drop ED's juicer; lime, grapefruit, tomato, cactus and pickle juice go on the Vinery Apple Press like H&H's juices (loses the juicer's dye and bone meal byproducts); basin eval stays H&H's (D12 there). Drop Sunshine; ED foods that gave it give whichever of Clarity and Brightening wins the N26-9 eval | as recommended. **(rev 11-09, R1)** the ED juicer is registered and keeps its recipes; the Apple Press gets copies without the dye and bone meal byproducts. |
+| D11 | Furniture and decor: half cabinets (ED and H&H), knife block, step stool, picnic basket, wreaths, bowls, chocolate box, gingham, ribbons, 208 wallpapers; ED keg | **Changed 2026-11-08:** H&H's half cabinets stay (9 woods); ED's cinnamon and fruit variants wait with N26-7 (no other woods for now); step stools dropped (the pack has its own); drop sinks, counters, spice racks, food displays, keg; keep the other small decor; wallpapers: owner (208 ids for one look) | wallpapers and cinnamon / fruit half cabinets dropped, the rest as recommended. **(rev 2026-11-09, R3)** nothing dropped: all furniture and decor registered for eval, see 3.4 |
+| D12 | Juicer (ED) vs stomping basin (H&H); Sunshine (ED) vs Clarity (H&H) | **Changed 2026-11-08:** drop ED's juicer; lime, grapefruit, tomato, cactus and pickle juice go on the Vinery Apple Press like H&H's juices (loses the juicer's dye and bone meal byproducts); basin eval stays H&H's (D12 there). Drop Sunshine; ED foods that gave it give whichever of Clarity and Brightening wins the N26-9 eval | as recommended. **(rev 2026-11-09, R1)** the ED juicer is registered and keeps its recipes; the Apple Press gets copies without the dye and bone meal byproducts. |
 | D13 | Butchercraft-dependent dishes (B5) | fill the tags from pack items where a cut clearly fits (sausage -> H&H sausage, tags to be added; chicken breast / thigh / wing / cubed -> FD chicken cuts; beef cubed / scrap / ground -> FD minced beef; roasts -> raw beef / porkchop / mutton; ribs -> Alex's Mobs moose ribs only for BBQ ribs); drop the offal dishes (haggis, fried brains, liver and onions, stuffed heart, oxtail soup), fat potatoes and salami (`c:fat`) unless Carnivore (`mod-additions #12`) brings offal | as recommended |
 | D14 | Trades and chest GLMs | drop the trade code; chest additions: a few ED foods per structure through loot.md, not the 21 GLMs as written | as recommended |
 | D15 | Raisins (H&H) vs dried fruit (ED); trail mix | keep both raisins and dried fruit (dried fruit is the drying rack's generic output); trail mix: H&H's, on raisins | as recommended |
@@ -848,7 +856,7 @@ to the alcohol scripts.
 
 | Path | What |
 |---|---|
-| `development/backportedExtraDelight/` | the fork (Java, assets, data and scripts of kept content, including transcribed recipes and food values), CC BY-NC-SA 4.0 licence file and attribution |
+| `development/backportedExtraDelight/` | the fork (Java, assets, data and scripts of kept content, including transcribed recipes and food values), CC BY-NC-SA 4.0 license file and attribution |
 | `development/creativeDelight/src/main/resources/kubejs_startup/extradelight/` | pack-defined glue only: tags (CD startup) |
 | `kubejs/data/creativedelight/kubejs/extradelight/` | pack-defined recipes and removals only (CD server) |
 | `development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js` | `global.item` keys for kept ids (`:creativeCommon:` rebuild) |
@@ -866,42 +874,40 @@ to the alcohol scripts.
 
 ## 8. In-game test suite (drafted)
 
-| ID | Test | Pass |
-|---|---|---|
-| EXD-01 | Boot with the port and the H&H port: no ED errors in `latest.log`; JEI shows only kept items | |
-| EXD-02 | None of the 2.1 Drop ids exists (`/give` fails), and no id is registered by both ports | |
-| EXD-03 | Chili, ginger, mallow root, soybean grow, drop seeds / cuttings, harvest by hoe area | |
-| EXD-04 | Wild chili, ginger, mallow, soybean appear in their biomes (crop table) | |
-| EXD-05 | Lime, grapefruit, hazelnut, cinnamon trees generate, drop fruit, saplings grow; fruit and cinnamon wood sets craft | |
-| EXD-06 | Former ED oven recipes bake in the pack oven with the mapped bakeware (pie, loaf, cake, cookie samples) | |
-| EXD-07 | Kept ED bakeware (per D3) is used and returned, never consumed | |
-| EXD-08 | Mixing bowl: needs the set number of stirs with a spoon; JEI page | |
-| EXD-09 | Chiller makes ice cream, jelly, popsicles; JEI page | |
-| EXD-10 | Drying rack dries fruit, chili, corn husk (JEI page matches) | |
-| EXD-11 | Dough shaping makes the shaped gingerbread and sugar cookies and pasta shapes | |
-| EXD-12 | Juicer (D12) presses citrus, berries, melon, tomato; fills bottles | |
-| EXD-13 | Former vat recipes (pickled fish, ginger, rinds, sausage; sauerkraut; natto; miso) ferment in the Vintage jar | |
-| EXD-14 | Former mortar recipes grind on the crushing wheels, Millstone and the pack mortar | |
-| EXD-15 | Feast blocks place, serve with the right container / spatula, and give the bowl back | |
-| EXD-16 | Pie blocks (11 kinds) place, slice and eat | |
-| EXD-17 | Butter: block, slab, stairs craft back to butter; `#forge:butter` holds ED butter only; H&H butter recipes take it | |
-| EXD-18 | Sausage dishes (currywurst, sausage roll...) take H&H sausage | |
-| EXD-19 | D13 cut-tag dishes craft from FD cuts; dropped offal dishes don't exist | |
-| EXD-20 | Chocolate lines (chips, truffles, dipped) craft from Create / Confectionery chocolate | |
-| EXD-21 | Ice creams and milkshakes: no flavour duplicated with Neapolitan | |
-| EXD-22 | ED coffee dishes take Farmer's Respite beans | |
-| EXD-23 | Pickled and Pucker Up effects work (poison ticks negated by chance; field of view narrows) and JEED text shows | |
-| EXD-24 | Clarity from former Sunshine foods clears Blindness and Darkness | |
-| EXD-25 | Eating a melon slice gives a melon rind | |
-| EXD-26 | Dense corn in October gives no Nausea portal (Cornfield dropped, D4) | |
-| EXD-27 | Food values and types: a sample of 10 ED foods shows the pack tuning values, AppleSkin agrees | |
-| EXD-28 | Decor: half cabinets (13 woods) store items; gingham, ribbons, picnic baskets, wreaths place | |
-| EXD-29 | Kept chest additions appear in their structure chests; no dropped id in any chest | |
-| EXD-30 | Names: no duplicate display names with Create (whisk), the pack oven, Vintage cheese, More Delight toast | |
-| EXD-31 | JEI: no ED butter, sunflower seeds, mac and cheese item, glazed carrot, corn husk or shared-wood half cabinet; H&H's are the only ones | |
-| EXD-32 | ED recipe that needs butter accepts H&H's butter | |
-| EXD-33 | Currywurst and Sausage Roll craft with H&H cooked or raw sausage | |
-| EXD-34 | Lime juice comes from the Vinery Apple Press; no ED juicer in JEI | |
+- [ ] **EXD-01:** Boot with the port and the H&H port: no ED errors in `latest.log`; JEI shows only kept items
+- [ ] **EXD-02:** None of the 2.1 Drop ids exists (`/give` fails), and no id is registered by both ports
+- [ ] **EXD-03:** Chili, ginger, mallow root, soybean grow, drop seeds / cuttings, harvest by hoe area
+- [ ] **EXD-04:** Wild chili, ginger, mallow, soybean appear in their biomes (crop table)
+- [ ] **EXD-05:** Lime, grapefruit, hazelnut, cinnamon trees generate, drop fruit, saplings grow; fruit and cinnamon wood sets craft
+- [ ] **EXD-06:** Former ED oven recipes bake in the pack oven with the mapped bakeware (pie, loaf, cake, cookie samples)
+- [ ] **EXD-07:** Kept ED bakeware (per D3) is used and returned, never consumed
+- [ ] **EXD-08:** Mixing bowl: needs the set number of stirs with a spoon; JEI page
+- [ ] **EXD-09:** Chiller makes ice cream, jelly, popsicles; JEI page
+- [ ] **EXD-10:** Drying rack dries fruit, chili, corn husk (JEI page matches)
+- [ ] **EXD-11:** Dough shaping makes the shaped gingerbread and sugar cookies and pasta shapes
+- [ ] **EXD-12:** Juicer (D12) presses citrus, berries, melon, tomato; fills bottles
+- [ ] **EXD-13:** Former vat recipes (pickled fish, ginger, rinds, sausage; sauerkraut; natto; miso) ferment in the Vintage jar
+- [ ] **EXD-14:** Former mortar recipes grind on the crushing wheels, Millstone and the pack mortar
+- [ ] **EXD-15:** Feast blocks place, serve with the right container / spatula, and give the bowl back
+- [ ] **EXD-16:** Pie blocks (11 kinds) place, slice and eat
+- [ ] **EXD-17:** Butter: block, slab, stairs craft back to butter; `#forge:butter` holds ED butter only; H&H butter recipes take it
+- [ ] **EXD-18:** Sausage dishes (currywurst, sausage roll...) take H&H sausage
+- [ ] **EXD-19:** D13 cut-tag dishes craft from FD cuts; dropped offal dishes don't exist
+- [ ] **EXD-20:** Chocolate lines (chips, truffles, dipped) craft from Create / Confectionery chocolate
+- [ ] **EXD-21:** Ice creams and milkshakes: no flavor duplicated with Neapolitan
+- [ ] **EXD-22:** ED coffee dishes take Farmer's Respite beans
+- [ ] **EXD-23:** Pickled and Pucker Up effects work (poison ticks negated by chance; field of view narrows) and JEED text shows
+- [ ] **EXD-24:** Clarity from former Sunshine foods clears Blindness and Darkness
+- [ ] **EXD-25:** Eating a melon slice gives a melon rind
+- [ ] **EXD-26:** Dense corn in October gives no Nausea portal (Cornfield dropped, D4)
+- [ ] **EXD-27:** Food values and types: a sample of 10 ED foods shows the pack tuning values, AppleSkin agrees
+- [ ] **EXD-28:** Decor: half cabinets (13 woods) store items; gingham, ribbons, picnic baskets, wreaths place
+- [ ] **EXD-29:** Kept chest additions appear in their structure chests; no dropped id in any chest
+- [ ] **EXD-30:** Names: no duplicate display names with Create (whisk), the pack oven, Vintage cheese, More Delight toast
+- [ ] **EXD-31:** JEI: no ED butter, sunflower seeds, mac and cheese item, glazed carrot, corn husk or shared-wood half cabinet; H&H's are the only ones
+- [ ] **EXD-32:** ED recipe that needs butter accepts H&H's butter
+- [ ] **EXD-33:** Currywurst and Sausage Roll craft with H&H cooked or raw sausage
+- [ ] **EXD-34:** Lime juice comes from the Vinery Apple Press; no ED juicer in JEI
 
 ## 9. History
 
@@ -911,11 +917,11 @@ to the alcohol scripts.
 
 - 2026-10-30: investigation written (overlap, stage-2 comparison with Hearth and Harvest, integration process),
   nothing built. Jar unpacked to `DecompiledMods/extradelight-2.6.6/` and decompiled to `-src/`. Found that upstream
-  has a native Forge 1.19.2 line (1.3.3) and that the licence is CC BY-NC-SA 4.0; D1 and D2 block building.
+  has a native Forge 1.19.2 line (1.3.3) and that the license is CC BY-NC-SA 4.0; D1 and D2 block building.
 - 2026-11-08: re-scan on top of the existing Delight mods and the installed H&H port (2.6): 6 survivors reversed to H&H, about
   25 more ids overlap, sausage tags found missing, D10 to D12 changed, D17 to D19 added. Nothing built.
-- 2026-11-08: second pass with the 1.3.3 jar and the CurseForge licence (2.7): route changed to a fork of upstream's
-  `1.19.2` source plus a backport of the missing lines; licence boundary keeps ED code and data out of the GPLv3 trees;
+- 2026-11-08: second pass with the 1.3.3 jar and the CurseForge license (2.7): route changed to a fork of upstream's
+  `1.19.2` source plus a backport of the missing lines; license boundary keeps ED code and data out of the GPLv3 trees;
   D1 and D2 rewritten, D20 added. Nothing built.
-- 2026-11-08: owner approved D1 (fork and backport) and D2 (licence boundary, `global.NCH` permission for the fork, no
+- 2026-11-08: owner approved D1 (fork and backport) and D2 (license boundary, `global.NCH` permission for the fork, no
   monetisation ever). Building is unblocked; remaining decisions D3 to D20 keep their defaults until answered.

@@ -2,10 +2,19 @@
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=ba1b04c52b00 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `generators-and-tests #18` | Testing | CQ-TXP-01, CQ-TXP-02, CQ-TXC-11, TXQ-OFF-01 to -05 | Paired client + own server runs and mismatch matrix finished; experimental Xvfb display (scratch testing expansion item 5, TX-31, TX-07) |
+| `tooling/generators-and-tests #6` | Testing | C | Client capture for Round 2 visual tests |
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
 | Design (this file) | DESIGNED 2026-10-24; items 2 and 4 of [plan_scratch_testing_expansion.md](plan_scratch_testing_expansion.md) built 2026-11-15 |
-| Driver mod `development/creativeDevtools/members/capture` (mod id `cdevcapture`, dev-only, nested in Creative Devtools since 2026-11-01; inert without `-Dcdevcapture.plan`) | BUILT: capture steps (2.2) since 11-01; readback (TX-03), tick-exact movement (TX-04), widget actions (TX-05) and the file channel (TX-02, 2.11) 2026-11-15 in `development/creativeDevtools/build/libs/creativedevtools-1.0.0.jar`; not run in game |
+| Driver mod `development/creativeDevtools/members/capture` (mod id `cdevcapture`, dev-only, nested in Creative Devtools since 2026-11-01; inert without `-Dcdevcapture.plan`) | BUILT: capture steps (2.2) since 2026-11-01; readback (TX-03), tick-exact movement (TX-04), widget actions (TX-05) and the file channel (TX-02, 2.11) 2026-11-15 in `development/creativeDevtools/build/libs/creativedevtools-1.0.0.jar`; not run in game |
 | Runner `tools/client_capture/run_captures.py` (plan, launch through `eval_client.py`, relaunch on crash, `serve` / `stop`) | BUILT 2026-11-15, offline-tested (plan, `--list --check`); never launched |
 | Cropper `tools/client_capture/crop.py` + `crop_regions.json` | BUILT 2026-11-15, `--selftest` and a fake run pass |
 | Channel client `tools/client_capture/chan.py`; `qrun.py client` driver transport | BUILT 2026-11-15, tested against a fake driver |
@@ -16,7 +25,7 @@ In-game checks are queue rows CQ-TXC-01 to -10 ([testing/scratch_queue.md](testi
 decisions are in section 4.1. TODO: `tooling/generators-and-tests #6`. Test prefix `CC-`.
 
 The point: Round 2 of [testing/scratch_queue.md](testing/scratch_queue.md) (the `CQ-` rows) is mostly "open this,
-look at that": a JEI page, a tooltip, a WTHIT line, a block's colour, a GUI. Today each needs the user at the keyboard.
+look at that": a JEI page, a tooltip, a WTHIT line, a block's color, a GUI. Today each needs the user at the keyboard.
 With this system a session (or the user) picks the capturable rows, one throwaway client runs them all unattended in a
 single-player world, and each check leaves one cropped PNG named after its test ID, next to a manifest that says what
 the picture should show.
@@ -60,6 +69,12 @@ Three pieces, split by what each one knows:
 One JSON file per queue group in `feature_writeup/testing/capture_specs/` (`CQ-NEW.json`, `CQ-VP.json`, ...), next
 to the queue that names them. Specs are test data, so they live with the tests. Shared step lists live in
 `capture_specs/_macros.json`.
+
+Clean shots (owner rule 2026-11-30): a client row that takes shots and does not test effects, the day/weather
+cycle or inventory contents starts with the `clean_shot` macro (effect clear, daylight cycle off, time set day, weather
+cycle off, weather clear, clear inventory) and ends with `clean_shot_end` (both cycles back on); `qrun.py client` rows
+write it as `do {"macro": "clean_shot"}` (inlined from `_macros.json`). Rule and exclusions: scratch-test gotchas.md, Clients.
+To hover an inventory effect icon whatever the window size, use `do {"hover": {"effect": 0}}` (step table above; CQ-CC13-03).
 
 ```json
 {
@@ -127,8 +142,8 @@ through `cmd`.
 | `use` | Right-clicks the targeted block or the held item through `gameMode.useItemOn` / `useItem` (opens real GUIs: pickling jar, kettle, oven) |
 | `attack` | Left-click on the target (one swing) |
 | `screen` | `inventory`, `creative:<tab>`, `jei_recipes:<item>`, `jei_uses:<item>`, `jei_category:<uid>`, `close` |
-| `tooltip` | Opens the driver's stage screen: flat `#202020` background, the item at the centre, its tooltip drawn by the normal path (so Legendary Tooltips, AppleSkin, KubeJS and our tooltip lines all run). Options: `shift`, `ctrl`, `advanced` (F3+H) |
-| `hover` | Puts the virtual mouse at GUI coords or on slot N of the open screen (2.7), for tooltips inside a real GUI |
+| `tooltip` | Opens the driver's stage screen: flat `#202020` background, the item at the center, its tooltip drawn by the normal path (so Legendary Tooltips, AppleSkin, KubeJS and our tooltip lines all run). Options: `shift`, `ctrl`, `advanced` (F3+H) | Option `"at": [x, y]` places the item at that share of the screen (0 to 1), for edge cases such as a tooltip that must flip left.
+| `hover` | Puts the virtual mouse at GUI coords or on slot N of the open screen (2.7), for tooltips inside a real GUI. Relative forms (any window size, 2026-11-30): `{"anchor": "gui" \| "gui_right" \| "center" \| "screen", "x": dx, "y": dy}` (offset from the container image's top left / top right, the screen center or 0,0) and `{"effect": N}` (the icon of active effect N in an inventory screen's effect column, sorted as drawn; its tooltip shows when the column is compact, under 120 GUI px right of the image; wide, the names print the level). Math in `HoverMath`, harness `tools/client_capture/hover_math_check/run.sh` |
 | `key` | Holds a modifier (`shift`, `ctrl`, `alt`) for the next capture |
 | `reload` | F3+T resource reload, then waits `resources` |
 | `macro` | Inlines a step list from `_macros.json` |
@@ -169,14 +184,14 @@ Toggle-mode sprint / sneak mappings are pressed on the edges only. A walk step's
 
 **Widget actions (TX-05, `Widgets.java`).** Resolved from the open screen's widget list (`children()`, nested
 containers flattened), never from window pixels; clicks go through the screen's own `mouseClicked` /
-`mouseReleased` at the centre, and the virtual mouse is parked there.
+`mouseReleased` at the center, and the virtual mouse is parked there.
 
 | Step | Does |
 |---|---|
 | `{"click_slot": N, "button": 0, "shift": false}` | clicks slot N of the open container (shift-click through the virtual Shift) |
 | `{"click_widget": REF, "button": 0}` | REF: `"label"` (message, exact then substring, case-insensitive), `N` (index in `READ widgets`), `{"class": "EditBox", "n": 0}` |
 | `{"type_into": REF \| null, "text": "...", "clear": true, "enter": false}` | clicks REF (null: keep the focused widget), clears an EditBox, types each character through the screen's `charTyped`; the note has the EditBox value |
-| `{"scroll": d, "at": REF}` or `{"scroll": d, "x": gx, "y": gy}` | `mouseScrolled` there (default screen centre) |
+| `{"scroll": d, "at": REF}` or `{"scroll": d, "x": gx, "y": gy}` | `mouseScrolled` there (default screen center) |
 | `{"click": {"x": gx, "y": gy} \| {"px": wx, "py": wy}, "button": 0}` | raw click in GUI coordinates or window pixels |
 | `{"press": "escape" \| "e" \| "enter" \| "key.inventory", "shift": false}` | a key: to the open screen (`keyPressed` / `keyReleased`); with no screen through its key mapping, `escape` opens the pause menu. F3 combinations are not keys here (`reload` covers F3+T) |
 
@@ -191,7 +206,7 @@ px), `max_edge` (default 1024 px).
 | `gui` | Open `AbstractContainerScreen`'s `leftPos/topPos/imageWidth/imageHeight`; for JEI's recipes screen, its area through the JEI runtime |
 | `tooltip` | Bounds the driver records from `RenderTooltipEvent.Pre` / `.Color` in the captured frame (pre-border; `pad` covers Legendary Tooltips' frame) |
 | `auto` | Cropper trims everything matching the stage background (only meaningful after `tooltip` or another flat-background stage) |
-| `hotbar`, `hud:wthit`, `hud:topleft`... | Named regions in GUI coords from `crop_regions.json` (WTHIT top-centre box, AppleSkin bars, hotbar), measured once at the fixed GUI scale |
+| `hotbar`, `hud:wthit`, `hud:topleft`... | Named regions in GUI coords from `crop_regions.json` (WTHIT top-center box, AppleSkin bars, hotbar), measured once at the fixed GUI scale |
 | `center:WxH` | Box of W x H GUI px around the crosshair (block looks) |
 | `rect:x,y,w,h` | Explicit GUI coords |
 | `slot:N` | One slot of the open screen, for texture checks |
@@ -280,6 +295,9 @@ python3 tools/client_capture/run_captures.py CQ-NEW --plan-only             # ru
 python3 tools/client_capture/run_captures.py --resume <run dir>             # continue after the runner stopped
 python3 tools/client_capture/run_captures.py --recrop <run dir>             # specs re-read, crop.py, no game
 python3 tools/client_capture/run_captures.py serve [--join HOST:PORT --ownsrv PID]   # driver serves the channel
+python3 tools/client_capture/run_captures.py serve ... --drop 'creativeLabels-*.jar' --config 'config/x-client.toml:general:a=5'
+                                                 # per launch: unlink jars from GAME/mods, set a toml key (raw value)
+python3 tools/client_capture/run_captures.py CQ-NEW --display xvfb         # EXPERIMENTAL own Xvfb (TX-07), not colour rows
 python3 tools/client_capture/run_captures.py stop                           # serving client quits
 ```
 
@@ -380,8 +398,10 @@ golden egg odds), sound, anything that needs a real player's survival play over 
 - D1 (closed 2026-11-01): the driver is a member of Creative Devtools (`members/capture`, mod id `cdevcapture`),
   inert without the system property.
 - D2 (closed 2026-11-15): real 1280 x 720 window on `:1` by default (capture reads the framebuffer, so windows on top
-  don't matter, but the window must not be minimised). Xvfb is installed; an experimental `--display xvfb` is TX-07 of
-  the plan (low priority, not built), never for colour rows.
+  don't matter, but the window must not be minimized). Xvfb is installed; the experimental `--display xvfb` (TX-07,
+  built 2026-11-16, not run in game: CQ-TXC-11) starts an own Xvfb per launch through `eval_client.start_xvfb`
+  (`GAME/xvfb.pid`, a detached reaper stops it when the client pid is gone) and records `display` in `run.json`. Only
+  for tests that cannot run otherwise (unattended blocks); never for color rows.
 - D3 (default taken): copy of the instance's `config/`; `--fresh-config` for pack-default checks.
 - D4 (open, owner): test IDs for queue rows that have no writeup test ID. The first spec set uses the queue ID with a
   letter (`CQ-NEW-04a`); alternative: give each such row a writeup test ID first.
@@ -449,37 +469,37 @@ Done 2026-11-15 (scratchpad, no game):
 - Channel: a Python fake driver speaking 2.11; `qrun.py client` on it: `>` + `do` read with expect PASS, a failing
   walk expect FAIL with the driver's error, `key` / `click` / `shot` (copied to the judgement folder, LOOK), a forced
   step failure FAIL; `chan.py ping` / `stop`; a stale heartbeat raises `ChannelError`. `qrun.py lint` accepts `do`.
-- Driver Java compiles in `:creativeDevtools:build`; its behaviour in game is CQ-TXC-01 to -10.
+- Driver Java compiles in `:creativeDevtools:build`; its behavior in game is CQ-TXC-01 to -10.
 
 ## 7. In-game test suite
 
-Run by the runner itself on a first group (CQ-NEW is small and covers a block colour, a tooltip, a HUD mod).
+Run by the runner itself on a first group (CQ-NEW is small and covers a block color, a tooltip, a HUD mod).
 
-- [ ] CC-01 Preflight refuses to start while any `java` process is up and names its cwd; never prints a command line.
-- [ ] CC-02 A run reaches the world, writes `[cdevcapture] BEGIN` / `END` for every test, and the client exits by itself.
-- [ ] CC-03 `FX-43.png` shows the moss and grass at the crosshair, no chat, no hand, no toast; `FX-43_hotbar.png`
+- [ ] **CC-01:** Preflight refuses to start while any `java` process is up and names its cwd; never prints a command line.
+- [ ] **CC-02:** A run reaches the world, writes `[cdevcapture] BEGIN` / `END` for every test, and the client exits by itself.
+- [ ] **CC-03:** `FX-43.png` shows the moss and grass at the crosshair, no chat, no hand, no toast; `FX-43_hotbar.png`
       is the hotbar only.
-- [ ] CC-04 `tooltip` + `auto`: the whole Legendary Tooltips frame is inside the crop, with no background margin
+- [ ] **CC-04:** `tooltip` + `auto`: the whole Legendary Tooltips frame is inside the crop, with no background margin
       over `pad`.
-- [ ] CC-05 `shift` capture shows the shift-only tooltip lines (glycerol: "Tastes sweet!" once).
-- [ ] CC-06 `jei_recipes` + `gui` crops to the JEI page, and `frames` gives cycled ingredients.
-- [ ] CC-07 `use` on a placed pickling jar opens its GUI; `gui` crop; `hover` on a slot shows that slot's tooltip.
-- [ ] CC-08 A failing `cmd` fails only its own test (`__failed.png`, manifest status, log lines) and the run goes on.
-- [ ] CC-09 Killing the client mid-run: the runner marks that test `crashed`, relaunches, finishes the rest; the
+- [ ] **CC-05:** `shift` capture shows the shift-only tooltip lines (glycerol: "Tastes sweet!" once).
+- [ ] **CC-06:** `jei_recipes` + `gui` crops to the JEI page, and `frames` gives cycled ingredients.
+- [ ] **CC-07:** `use` on a placed pickling jar opens its GUI; `gui` crop; `hover` on a slot shows that slot's tooltip.
+- [ ] **CC-08:** A failing `cmd` fails only its own test (`__failed.png`, manifest status, log lines) and the run goes on.
+- [ ] **CC-09 Killing the client mid-run:** the runner marks that test `crashed`, relaunches, finishes the rest; the
       manifest has every test once.
-- [ ] CC-10 `crop.py` alone after a spec crop edit rewrites the PNGs from `raw/` without the game.
-- [ ] CC-11 Other windows over the game during the run don't show in any capture.
-- [ ] CC-12 Nothing from the run lands in the instance's `mods/`, `logs/`, `saves/` or `config/`.
-- [ ] CC-13 Readback: `player_pos`, `held`, `effects`, `slot_item`, `assert_screen`, `widgets` log `READ` lines; the
+- [ ] **CC-10:** `crop.py` alone after a spec crop edit rewrites the PNGs from `raw/` without the game.
+- [ ] **CC-11:** Other windows over the game during the run don't show in any capture.
+- [ ] **CC-12:** Nothing from the run lands in the instance's `mods/`, `logs/`, `saves/` or `config/`.
+- [ ] **CC-13 Readback:** `player_pos`, `held`, `effects`, `slot_item`, `assert_screen`, `widgets` log `READ` lines; the
       CC group's text test is PASS in the manifest.
-- [ ] CC-14 `walk` 40 ticks logs 41 `READ move` lines and a summary; open-ground survival walk averages about
+- [ ] **CC-14:** `walk` 40 ticks logs 41 `READ move` lines and a summary; open-ground survival walk averages about
       0.2 b/t; two identical walks agree to 0.001 b/t (tick-exact).
-- [ ] CC-15 Anvil: `click_slot` shift-moves paper in, `type_into` the name field, the result slot reads "Capture".
-- [ ] CC-16 `serve` reaches SERVE; `qrun.py client` on it runs `>`, `do`, `key Escape`, `shot` with no xdotool; the
+- [ ] **CC-15 Anvil:** `click_slot` shift-moves paper in, `type_into` the name field, the result slot reads "Capture".
+- [ ] **CC-16:** `serve` reaches SERVE; `qrun.py client` on it runs `>`, `do`, `key Escape`, `shot` with no xdotool; the
       shot lands in `test_captures/judgement/qrun_<RES>/`.
-- [ ] CC-17 Killing the served client mid-batch: qrun ABORTs within 60 s of the last heartbeat (or the crash watch
+- [ ] **CC-17 Killing the served client mid-batch:** qrun ABORTs within 60 s of the last heartbeat (or the crash watch
       flags it first).
-- [ ] CC-18 `click_widget` by label and by index, `scroll`, `press e` (no screen: inventory opens) on vanilla screens.
+- [ ] **CC-18:** `click_widget` by label and by index, `scroll`, `press e` (no screen: inventory opens) on vanilla screens.
 
 ## 8. History
 

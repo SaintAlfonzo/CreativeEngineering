@@ -1,6 +1,6 @@
 # meta-structures
 
-> patcherMod structure type creativeengineering:meta; 39 metas (2026-10-30), part fields overlap + cluster; anchored metas take a SHARE of slots their anchors won (MetaSlots), /locate finds parts inside metas; status in feature_writeup/structure_tuning.md
+> Creative Common structure type creativeengineering:meta; 39 metas (2026-10-30), part fields overlap + cluster; anchored metas take a SHARE of slots their anchors won (MetaSlots), /locate finds parts inside metas; status in feature_writeup/structure_tuning.md
 
 Moved from agent memory 2026-11-16 (last edited there 2026-10-11). Repo status docs win over any status line here.
 
@@ -8,8 +8,8 @@ Built 2026-10-11. First batch (village_towers, driftwood_flotilla), then the sam
 
 - Definitions: kubejs/generation_scripts/worldgen/meta_structures.json, STAGED by structure_overrides.js only if MetaStructure AND MetaSlots classes exist + systems.metaStructures on.
 - **Rate model (MetaSlots, evening 2026-10-11):** a meta with an anchor has `share`; at tryGenerateStructure HEAD (ChunkGeneratorStructureFrequencyMixin, @Shadow m_223104_ re-entry) a slot won by an anchor that keeps its frequency roll becomes the meta with chance share (hash roll seed/chunk/anchor), forced anchor via ThreadLocal; meta fails -> plain anchor. The meta's own group entry (weight 1) is SKIPPED when picked. Shares per anchor stack in id order, cut at 1. The old weight model (village_towers weight 100) only kept rates where all group members are anchors. Anchorless metas (flotilla) are normal members.
-- /locate: ChunkGeneratorMetaLocateMixin (findNearestMapStructure m_223037_ HEAD re-runs with metas that can contain a target; getStructureGeneratingAt m_223198_ HEAD answers with the part's box centre via MetaStructure.findPart). StructureCheckMetaMixin @Redirect of findGenerationPoint (m_214086_) in canCreateStructure: converted metas predicted from anchors, not assembled. Async Locator also goes through m_223037_.
-- Earth fill checks each meta part by its own tags/limits (MetaStructure.parts, Index.holders); before, whole-meta default limits cancelled sunken ruin clusters.
+- /locate: ChunkGeneratorMetaLocateMixin (findNearestMapStructure m_223037_ HEAD re-runs with metas that can contain a target; getStructureGeneratingAt m_223198_ HEAD answers with the part's box center via MetaStructure.findPart). StructureCheckMetaMixin @Redirect of findGenerationPoint (m_214086_) in canCreateStructure: converted metas predicted from anchors, not assembled. Async Locator also goes through m_223037_.
+- Earth fill checks each meta part by its own tags/limits (MetaStructure.parts, Index.holders); before, whole-meta default limits canceled sunken ruin clusters.
 - Parts now apply their own StructureBiomeRules too.
 - Tags: 18 meta/* in structure_tags.json; metas also in type/ruin, type/underwater_ruin, type/shipwreck, type/ship, pillager (-> groups, water_ok). Anchors must be in the meta's own group.
 - Known limit: pillager_camp_siege / pillager_camp_ruin ~never (T&T camps on beaches/sparse jungle/wooded badlands share no biome with siege weapons or large ruins; takesapillage camp is standalone so part-only). Fix offered: move takesapillage:pillager_camp into group/pillager_settlements or biome-fit siege weapons. Awaiting user choice.
@@ -17,7 +17,6 @@ Built 2026-10-11. First batch (village_towers, driftwood_flotilla), then the sam
 - Gotcha: the conversion runs before the anchor's own biome check, so failed picks tried a meta first; the forced-anchor miss is not logged.
 - Gotcha: `until ! pgrep -f "<pattern>"` loops forever: pgrep matches its own shell's command line.
 - Tests: MetaTest 48 checks (tools/test_worldgen_tools.sh step 6); test_structure_groups.sh parity. Scratch server seed 8675309: all 13 locatable metas found, part locates land on parts inside metas.
-- Status: patcherMod 1.0.5 build in development/patcherMod/build/libs.
 
 Related: [structure-groups](structure-groups.md), [biome-fits-towers](biome-fits-towers.md), [terrain-adaptation-soft-beard](terrain-adaptation-soft-beard.md), [earth-fill-system](earth-fill-system.md), memory `scratch-server-verify`, memory `rhino-fieldandmethods-gotcha`.
 - 2026-10-12: MetaSlots generalised: Conversion.target (any Structure), Decision.targetEntry; plain-structure "replacements" staged via MetaSlots.stageReplacements; replacement biomes narrowed to the replaced member's. See [plan-7-1-execution](plan-7-1-execution.md).

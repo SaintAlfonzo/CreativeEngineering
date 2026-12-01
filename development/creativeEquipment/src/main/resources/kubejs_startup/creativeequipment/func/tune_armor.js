@@ -15,7 +15,7 @@
 //      toughness:           3,      // armor toughness
 //      knockbackResistance: 0.1,    // 0..1  (0.1 ≈ ignore 10% of knockback)
 //      durability:          592,    // max uses
-//      rarity:              'epic', // common | uncommon | rare | epic (name colour)
+//      rarity:              'epic', // common | uncommon | rare | epic (name color)
 //      fireproof:           true,   // survives fire/lava as a dropped item
 //      stackSize:           1,
 //    },
@@ -24,13 +24,13 @@
 //
 //  Notes / limits:
 //   • armor / toughness / knockbackResistance go through KubeJS's setArmorProtection/
-//     Toughness/KnockbackResistance, which reuse the vanilla per-slot modifier UUID →
+//     Toughness/KnockbackResistance, which reuse the vanilla per-slot modifier UUID ->
 //     they REPLACE the piece's built-in value rather than stacking with it.
 //     ArmorItem (+ subclasses) only.
 //   • enchantability / repairWith are NOT reachable on armor from KubeJS (armor
 //     reads them off its ArmorMaterial, which has no kjs$ accessor). Passing them
 //     logs a [tuneArmor] warning and is otherwise ignored. To change them you need
-//     a patcherMod mixin — echo (18) and felsic (21) are already done there in
+//     a Creative Common mixin — echo (18) and felsic (21) are already done there in
 //     ArmorMaterialEnchantabilityMixin (keyed by ArmorMaterial name); add a row for more.
 //   • Anything not applicable to an item is skipped with a warning; the rest of
 //     the spec still applies.
@@ -46,18 +46,9 @@ console.log('tuneArmor starting')
 var i = global.item;
 
 ;(function () {
-	const Rarity = Java.loadClass('net.minecraft.world.item.Rarity')
-
 	function applySpec(id, item, s) {
-		const set = (label, fn) => {
-			try { fn() }
-			catch (err) { console.warn('[tuneArmor] ' + id + ': skipped ' + label + ' — ' + err) }
-		}
-
-		if (s.durability != null) set('durability', () => item.setMaxDamage(Math.round(s.durability)))
-		if (s.stackSize  != null) set('stackSize',  () => item.setMaxStackSize(Math.round(s.stackSize)))
-		if (s.fireproof  != null) set('fireproof',  () => item.setFireResistant(s.fireproof === true))
-		if (s.rarity     != null) set('rarity',     () => item.setRarity(Rarity.valueOf(String(s.rarity).toUpperCase())))
+		// durability, stackSize, fireproof, rarity: _tune_base.js
+		const set = global.CEQ.tuneBase('tuneArmor', id, item, s)
 
 		if (s.armor               != null) set('armor',               () => item.setArmorProtection(s.armor))
 		if (s.toughness           != null) set('toughness',           () => item.setArmorToughness(s.toughness))
@@ -91,28 +82,31 @@ var i = global.item;
 	}
 
 	// ───────────────────────────── Deep Dark · echo ─────────────────────────────
-	// ench forced to 18 by patcherMod ArmorMaterialEnchantabilityMixin (mat "echo_armor")
+	// ench forced to 18 by Creative Common ArmorMaterialEnchantabilityMixin (mat "echo_armor")
 	tune(i.echo_helmet,     { armor: 3.5,  toughness: 3.5,   knockbackResistance: 0.2, durability: 429,  rarity: 'epic', fireproof: true }) // create_deep_dark:echo_armor_helmet
 	tune(i.echo_chestplate, { armor: 8.5,  toughness: 3.5,   knockbackResistance: 0.2, durability: 624,  rarity: 'epic', fireproof: true }) // create_deep_dark:echo_armor_chestplate
 	tune(i.echo_leggings,   { armor: 6.5,  toughness: 3.5,   knockbackResistance: 0.2, durability: 585,  rarity: 'epic', fireproof: true }) // create_deep_dark:echo_armor_leggings
 	tune(i.echo_boots,      { armor: 3.5,  toughness: 3.5,   knockbackResistance: 0.2, durability: 507,  rarity: 'epic', fireproof: true }) // create_deep_dark:echo_armor_boots
 
 	// ─────────────────────────────────── Felsic ────────────────────────────────
-	// ench forced to 21 by patcherMod ArmorMaterialEnchantabilityMixin (mat "felsic")
+	// ench forced to 21 by Creative Common ArmorMaterialEnchantabilityMixin (mat "felsic")
 	tune(i.felsic_helmet,     { armor: 4, toughness: 4, knockbackResistance: 0.25, durability: 572,  rarity: 'epic', fireproof: true })
 	tune(i.felsic_chestplate, { armor: 9, toughness: 4, knockbackResistance: 0.25, durability: 832,  rarity: 'epic', fireproof: true })
 	tune(i.felsic_leggings,   { armor: 7, toughness: 4, knockbackResistance: 0.25, durability: 780,  rarity: 'epic', fireproof: true })
 	tune(i.felsic_boots,      { armor: 4, toughness: 4, knockbackResistance: 0.25, durability: 676,  rarity: 'epic', fireproof: true })
 
 	// ─────────────────────────────────── Dragon ────────────────────────────────
-	tune(i.dragon_helmet,              { armor: 7,  toughness: 4.5, knockbackResistance: 0.3, durability: 1300, rarity: 'epic', fireproof: true }) // ench 25
+	// Armor points come from config/dragonloot-common.toml (dragon_armor_protection_*): DragonArmorMaterial reads the
+	// config, so that file is authoritative and the armor values here only mirror it (40 points, gear-tuning #2; both
+	// chestplates read the one chest key). Keep both in step.
+	tune(i.dragon_helmet,              { armor: 9,  toughness: 4.5, knockbackResistance: 0.3, durability: 1300, rarity: 'epic', fireproof: true }) // ench 25
 	tune(i.dragon_chestplate,          { armor: 12, toughness: 4.5, knockbackResistance: 0.3, durability: 1750, rarity: 'epic', fireproof: true }) // ench 25
 	tune(i.upgraded_dragon_chestplate, { armor: 12, toughness: 4.5, knockbackResistance: 0.3, durability: 1750, rarity: 'epic', fireproof: true }) // dragonloot:upgraded_dragon_chestplate · ench 25
-	tune(i.dragon_leggings,            { armor: 10,  toughness: 4.5, knockbackResistance: 0.3, durability: 1600, rarity: 'epic', fireproof: true }) // ench 25
-	tune(i.dragon_boots,               { armor: 7,  toughness: 4.5, knockbackResistance: 0.3, durability: 1400, rarity: 'epic', fireproof: true }) // ench 25
+	tune(i.dragon_leggings,            { armor: 11, toughness: 4.5, knockbackResistance: 0.3, durability: 1600, rarity: 'epic', fireproof: true }) // ench 25
+	tune(i.dragon_boots,               { armor: 8,  toughness: 4.5, knockbackResistance: 0.3, durability: 1400, rarity: 'epic', fireproof: true }) // ench 25
 
 	// dragon_horse_armor is not an ArmorItem (HorseArmorItem) — kjs$setArmor* won't
-	// take. Tune its protection via a datapack attribute or patcherMod if needed.
+	// take. Tune its protection via a datapack attribute or Creative Common if needed.
 
 	global.tuneArmor(armorSpecs)
 })()

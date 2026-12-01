@@ -7,6 +7,16 @@ same session as the build (CLAUDE.md "Done means"). Recipes go through `global.N
 Row corrections: `dishes/ingredients #26` is already Testing (fixed 2026-11-01, run SQ-MRD-04), so it is not in this batch.
 "merges/baking #5" does not exist; read as `merges/baking #4` (rename stackable pancakes).
 
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=26d34b7b6445 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Pinned 1), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `dishes/meals #40` | Pinned | S C P | New sushi roll medleys |
+<!-- generated:status_index end open_work -->
+
 ## Wave A: script-only (needs /reload; scratch S tier first)
 
 | Order | Row | Decision / approach |
@@ -37,15 +47,15 @@ Row corrections: `dishes/ingredients #26` is already Testing (fixed 2026-11-01, 
 | Row | Approach |
 |---|---|
 | `dishes/jams #7` | Salmonberry and raspberry jam, new ids in `item_dict.js`, jam tags, textures. |
-| `food/drinks #15` | Build the drink rules exactly as decided in [creative_delight_drinks.md](creative_delight_drinks.md): new teas and juices on reserved ids, kettle flavoured coffees, heated mixing, renames, matcha +1 powder, cloud latte; folds `food/drinks #8`, `#10`, `merges/drinks #1`, `flowers #5`. Largest row; do last in the wave. |
+| `food/drinks #15` | Build the drink rules exactly as decided in [creative_delight_drinks.md](creative_delight_drinks.md): new teas and juices on reserved ids, kettle flavored coffees, heated mixing, renames, matcha +1 powder, cloud latte; folds `food/drinks #8`, `#10`, `merges/drinks #1`, `flowers #5`. Largest row; do last in the wave. |
 | `cooking/kitchen #25` | Stone cutting boards: granite, andesite, diorite. Textures are the polished granite/andesite/diorite textures painted onto the cutting board model (not swapped in as the whole texture), without the block edge texture. Recipes via `global.NCH`. |
 
-## Wave C: patcherMod (one rebuild, install, restart; never while the game runs)
+## Wave C: Creative Common (one rebuild, install, restart; never while the game runs)
 
 | Row | Approach |
 |---|---|
 | `food/seasoning #14` (Bug) | Powdered Sugar block named Snow Block in WTHIT: override the name and mod in the WTHIT plugin or the block's name. |
-| `food/seasoning #15` | Seasoned icon moved to the top right (overlay position; resource pack plus patcherMod). |
+| `food/seasoning #15` | Seasoned icon moved to the top right (overlay position; resource pack plus Creative Common). |
 | `cooking/kitchen #27` | Sneak right-click picks up cooking pot, copper pot, kettle, cooking pan. |
 | `food/drinks #17` | Bottling returns go to the plating slot automatically. Scope set 2026-11-02: ensure overflow (extra output spills to the player/world, nothing lost), a plate queue, and every other Farmer's Delight workstation tweak, applied to the cooking pot and oven, and extended to the copper pot, kettle and fermenting jar. |
 
@@ -106,17 +116,17 @@ in `mods/`.
 | A16, A17 pancakes | Testing | Already built 2026-11-01 (`creativedelight/members #15`); no change |
 | A18 CfB racks | Testing | CD startup `cookingforblockheads/item_merges.js` (oak survivors), `cookingforblockheads/kitchen.js` |
 | A19 seasoning names | Testing | CD Java `food/Seasonings` (name field), `food/SeasoningTooltip` (literal name when the lang key is missing), startup `seasonings.js` passes `name`. Root cause of the missing key not reproduced offline: check CQ-FCB-01 |
-| A20 canned ratatouille | Testing | `gen_can_types.py` soup row; Large Meals added to `AWAIT_DUMP` (its 4 cans blocked every run: foods not in the 10-30 dump) |
+| A20 canned ratatouille | Testing | `gen_can_types.py` soup row; Large Meals added to `AWAIT_DUMP` (its 4 cans blocked every run: foods not in the 2026-10-30 dump) |
 | `dishes/jams #7` | Testing | Vintage port -13 `src/own/` (two jars, placeholder recolours of the cherry jar, tags, lang, soft fluids), Java `ModItems`/`ModBlocks`/`ClientSetup`, `port_resources.py` rerun; CD `vintagedelight/jams.js` |
-| `cooking/kitchen #25` | Testing | repackedFarmers -03 `FDBackportRegistry` (three `CuttingBoardBlock`s, added to the cutting board BE type in common setup), assets/loot/lang; art `members/farmers/tools/stone_cutting_boards.py`; CD `farmersdelight/stone_cutting_boards.js` |
+| `cooking/kitchen #25` | Testing | repackedFarmers -03 `FDBackportRegistry` (three `CuttingBoardBlock`s, added to the cutting board BE type in common setup), assets/loot/lang; art: the model reads the vanilla polished stone texture directly (2026-11-21, plan_wood_bucket_batch_1121); CD `farmersdelight/stone_cutting_boards.js` |
 | `dishes/ocean #7` | Testing | CD startup `farmersdelight/ocean_dishes.js`, `farmersdelight/recipes.js`, sprite + notice in `kubejs/assets/creativeengineering/textures/item/` |
 | `dishes/meals #40` | Pinned | Owner 2026-11-02: no sushi medleys for now |
-| `food/stack-sizes #2` | Planned | Not run: needs a fresh `/dumpstacks` (the 10-30 dump predates the 11-01 stack rules) |
+| `food/stack-sizes #2` | Planned | Not run: needs a fresh `/dumpstacks` (the 2026-10-30 dump predates the 2026-11-01 stack rules) |
 
 **`dishes/meals #40` proposal (pinned 2026-11-02, owner: no medleys for now; kept for later).** Four feast blocks in the Rustic member, built like Rice Roll Royale
 (FD feast, 8 servings, FD's rice roll medley models with a recoloured `food` texture):
 Hostile Roll Medley (Hostile Delight's guardian rolls and sashimi, Elder Guardian Roll), Egg Roll Medley (Oceanic's egg
-roll x 8), Bell Pepper Roll Medley (Rustic's pepper rolls, 8 of the 9 colours or 9 servings), Shrimp and Sea Pickle Roll
+roll x 8), Bell Pepper Roll Medley (Rustic's pepper rolls, 8 of the 9 colors or 9 servings), Shrimp and Sea Pickle Roll
 Medley (Oceanic's shrimp roll and sea pickle roll slices; the sea pickle roll recipe takes raw or sliced sea pickle).
 Needed: the roll list and serving count per medley, and whether placeholder recolours are fine for the art.
 

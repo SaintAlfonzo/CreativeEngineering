@@ -1,0 +1,27 @@
+@@section 1
+@@title r1129pf client frames: normal-level play steps, then a deep window (CQ-PF-06, CQ-PF-07) on the Workspace copy
+@@date 2026-11-29
+@@table
+## CQ-PF-06 | Normal level: stand, turn, inventory, F3-free view for the frame tables
+@group client SP
+@commands stand 30 s at the saved position, turn 360 degrees in 30 s, inventory 10 s; the runner then dumps the recording with jcmd (shallow)
+@pass steps run; the dump's .md has the Client frames section (judged from the report)
+@fails driver step failure: see the row log
+do [{"wait": 180}, {"wait": 180}, {"wait": 180}]
+do [{"look": {"yaw": 0, "pitch": 10}}, {"wait": 75}, {"look": {"yaw": 45, "pitch": 10}}, {"wait": 75}, {"look": {"yaw": 90, "pitch": 10}}, {"wait": 75}, {"look": {"yaw": 135, "pitch": 10}}, {"wait": 75}, {"look": {"yaw": 180, "pitch": 10}}, {"wait": 75}, {"look": {"yaw": 225, "pitch": 10}}, {"wait": 75}, {"look": {"yaw": 270, "pitch": 10}}, {"wait": 75}, {"look": {"yaw": 315, "pitch": 10}}, {"wait": 75}]
+do {"screen": "inventory"}
+do {"wait": 180}
+do {"screen": "close"}
+look report judged by the runner
+## CQ-PF-07 | Deep window: `/cdevperf deep 60` while walking past the base
+@group client SP
+@commands `/cdevperf deep 60`, walk forward 20 s and back 20 s, turn, 75 s in all; the exit dump holds the window
+@pass the command answers "deep level on for 60 s"
+@fails no answer: Creative Devtools without /cdevperf deep
+> cdevperf deep 60
+expect deep level on for 60 s
+do {"walk": 400, "keys": "forward", "after": 20}
+do {"look": {"yaw": 180, "pitch": 10}}
+do {"walk": 400, "keys": "forward", "after": 20}
+do [{"look": {"yaw": 90, "pitch": 10}}, {"wait": 100}, {"look": {"yaw": 270, "pitch": 10}}, {"wait": 150}, {"wait": 150}]
+look report judged by the runner

@@ -1,5 +1,9 @@
 # Plan: pass-through blocks (walk-through and fall-through speed)
 
+<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
+<!-- generated:status_index end open_work -->
+
 Status: Built, awaiting the bulk scratch run (2026-11-15: phases 0 to 7 done, rework of plan_post_scratch_1115b.md built
 15:42; Creative Compat and Creative Devtools
 1.0.0 built 00:40, not installed; decisions settled 2026-11-14, seven passes). TODO
@@ -11,14 +15,14 @@ pile rule already live). Follow-up: swim speed audit, TODO `gameplay/blockrunner
 
 1. One system sets, per block, how fast you **walk through** it (horizontal) and **fall through** it (vertical), for
    every block you stand *in* rather than *on*: no collision box (grass, crops, ropes, cobwebs, leaf piles, bushes).
-2. Some blocks slow more when **dense**: enough neighbours of the same kind around them.
+2. Some blocks slow more when **dense**: enough neighbors of the same kind around them.
 3. The Immersive Weathering leaf pile rule moves into this system (today it is a one-off mixin).
-4. Cobwebs and barbed wire are reworked (section 4); items and projectiles get web behaviour (sections 4.2, 5).
-5. The WTHIT Run Speed line shows the combined walking speed (with the soil), the fall speed and a neighbour counter.
+4. Cobwebs and barbed wire are reworked (section 4); items and projectiles get web behavior (sections 4.2, 5).
+5. The WTHIT Run Speed line shows the combined walking speed (with the soil), the fall speed and a neighbor counter.
 6. No walking speed change from BlockRunner or this system changes the field of view.
 
 Non-goals: blocks you stand *on* (stays BlockRunner tiers); swimming (left alone, audited in `#11`); powder snow,
-bamboo spikes and Create crushing wheels (they keep their own behaviour; the WTHIT line keeps showing them through
+bamboo spikes and Create crushing wheels (they keep their own behavior; the WTHIT line keeps showing them through
 `StuckInBlock`).
 
 ## Owner rulings (2026-11-14)
@@ -27,10 +31,10 @@ Plants:
 - Every planted crop: **0.75** walk. Short crops slow only from **half grown**.
 - **Tall crops** slow as soon as their **lower block is half grown** (both blocks). A tall crop with no half-grown
   one-block stage slows as a whole, always.
-- Dense crops: **0.50** at **6 or more** neighbours (ring): corn, hemp, rice, oats, wheat, tomatoes on vines, ropes
+- Dense crops: **0.50** at **6 or more** neighbors (ring): corn, hemp, rice, oats, wheat, tomatoes on vines, ropes
   and sticks. Rice: the top block (panicles) slows walking like a tall crop; **swimming is never slowed**.
 - Farmer's Respite coffee stem: a normal crop.
-- **Vines**: their own tier for **every vine**, 0.75; they keep their usual vine behaviour and slow you only while you
+- **Vines**: their own tier for **every vine**, 0.75; they keep their usual vine behavior and slow you only while you
   **move horizontally through the vine's hitbox**.
 - **Wild crops: 0.75.**
 - 2-tall plants (tall grass, large fern, Biomes O' Plenty eyebulb, double flowers): **0.75**, no density.
@@ -40,10 +44,10 @@ Plants:
 Ropes and falling (revised 2026-11-14, fourth pass):
 - Rope: **0.75 walk**, no fall or descent slowdown (vanilla ladder rules), no density.
 - A fall slowdown also **scales the fall distance** that counts for fall damage, by its factor per block passed (webs).
-- **Vines** (every vine): **0.75**, only while moving horizontally through the vine; vine behaviour otherwise unchanged.
+- **Vines** (every vine): **0.75**, only while moving horizontally through the vine; vine behavior otherwise unchanged.
 
 Cobwebs and barbed wire (one tier):
-- Speeds as proposed (0.50 walk / 0.85 fall; dense 0.35 / 0.20); neighbours in the full **3x3x3**; dense from **6**;
+- Speeds as proposed (0.50 walk / 0.85 fall; dense 0.35 / 0.20); neighbors in the full **3x3x3**; dense from **6**;
   dense **resets fall damage**; 26 of 26 **stops falling**. **Climbing and descending match the slowdown.**
 - "Surrounded" counts when **any** web cell the entity overlaps is surrounded.
 - **Items stop in every web**, even a single one, at a random point along their path through it.
@@ -137,8 +141,8 @@ A **pass-through tier** is a block tag `blockrunner:passthrough/<tier>` (filled 
 | `walk` | horizontal speed multiplier while inside | 0.05-1.5 |
 | `fall` | multiplier on downward speed each tick, and on fall distance per block passed | 0.0-1.0 |
 | `growth` | `any`, `half` (own block half grown) or `tall_half` (lower block half grown, section 1.1) | enum |
-| `neighbours` | `none`, `sides` (the 4 side-adjacent cells, same layer) or `faces` (the 6 face-adjacent cells); was `ring` (8) / `cube` (26) until 2026-11-15, an old file is migrated | enum |
-| `denseFrom` | neighbour count at which the dense values apply (default 3) | 1-6 |
+| `neighbours` | `none`, `sides` (the 4 side-adjacent cells, same layer) or `faces` (the 6 face-adjacent cells); was `ring` (8) / `cube` (26) until 2026-11-15; an old file is not migrated (the table rewrite was dropped 2026-11-22, creative_compat.md "Config", PR-CP-17) | enum |
+| `denseFrom` | neighbor count at which the dense values apply (default 3) | 1-6 |
 | `surroundedAt` | count that makes a `surrounded = web` block surrounded, clamped to the shape's max (default 6) | 1-6 |
 | `denseWalk`, `denseFall` | values once dense | as above |
 | `denseResetsFall` | fall damage resets every tick while dense | bool |
@@ -149,11 +153,12 @@ A **pass-through tier** is a block tag `blockrunner:passthrough/<tier>` (filled 
 | `depthStriderPasses` | Depth Strider boots ignore the tier | bool |
 
 Plus `[surface.passthrough] enabled` (master switch, also used by the benchmark) and `breakStallTicks` (section 5.1,
-default 3). The layer tier's table `[surface.passthrough.layers]` has its own keys (section 2.1): `layerMaxSlow`,
-`solidBelowFull`, `minLayers`, `solidBelowFullOverrides`, `fall`, `depthStriderPasses`.
+default 3). The layer tier's table `[surface.passthrough.layers]` has its own keys (section 2.1): `snowMaxSlow`,
+`leafMaxSlow`, `minLayers`, `snowWalkThrough`, `snowFullBecomesBlock`, `fall`, `depthStriderPasses` (since 2026-11-17;
+the 2026-11-15 `layerMaxSlow`, `solidBelowFull`, `solidBelowFullOverrides` are dropped by Forge's correction).
 
-**Neighbours** are blocks in the **same tier tag** (rice and rice panicles count for each other; cobweb, reinforced
-cobweb and barbed wire count for each other). Solid blocks never count. A neighbour counts whatever its growth: a
+**Neighbors** are blocks in the **same tier tag** (rice and rice panicles count for each other; cobweb, reinforced
+cobweb and barbed wire count for each other). Solid blocks never count. A neighbor counts whatever its growth: a
 freshly planted crop adds density to a grown one, but is itself slowed only once it passes its own growth rule.
 Sides (since 2026-11-15, plan_post_scratch_1115b.md C1): a field's inside has 4, an edge 3, a corner 2, so 3+ means
 "inside the field or on its edge, not a corner". Faces: a web with webs on 3 of its 6 faces is dense; all 6 (open
@@ -163,7 +168,7 @@ neither above nor below) is surrounded.
 use, kept in a chunk capability (saved on the server, one entry per counted block; the client keeps its own unsaved
 copy), dropped only when a block of another tier replaces one in or next to the cell (break, plant, place,
 explosion, piston, fluid). Harvest and replant (age reset of the same block) keep them. A chunk that loads drops its
-edge entries and its loaded neighbours' facing ones; a tag reload makes every chunk recount.
+edge entries and its loaded neighbors' facing ones; a tag reload makes every chunk recount.
 
 **Which block counts:** each tick, every tier block whose cell the entity's box overlaps (deflated 1e-7, like vanilla)
 and whose **outline shape** the box touches, and that passes its growth rule. Several blocks at once (feet in corn,
@@ -195,7 +200,7 @@ and leaf pile = foxes and bees (vanilla and IW rules, kept). Every other mob, vi
 - **Fall:** if moving down, `dy x= fall` each tick. **Fall distance:** multiplied by `fall` **once per tier block the
   entity passes through** (entering a new cell), not every tick, so falling through one lone web gives x0.85, through
   three webs about x0.61. Dense with `denseResetsFall`: `fallDistance = 0` every tick.
-- **Neutralise the old slowdown:** a mixin on `Entity#makeStuckInBlock` (`m_7601_`) at HEAD cancels the call when the
+- **Neutralize the old slowdown:** a mixin on `Entity#makeStuckInBlock` (`m_7601_`) at HEAD cancels the call when the
   state is in any pass-through tier. One hook covers vanilla, IW, Twigs, berry bushes, webs and barbed wire; their
   other `entityInside` effects (berry, thorn and wire damage) stay.
 
@@ -216,7 +221,7 @@ by the item's normal position updates.
 
 ## 2. Tiers
 
-| Tier | Members | walk | fall | growth | Neighbours | Dense from | denseWalk / denseFall | Other |
+| Tier | Members | walk | fall | growth | Neighbors | Dense from | denseWalk / denseFall | Other |
 |---|---|---|---|---|---|---|---|---|
 | `dense_crop` | corn, IE hemp, FD rice + rice panicles, Vintage Delight oats, wheat, tomatoes (FD tomatoes and budding tomatoes, Supplementaries rope and stick tomatoes, Creative Delight treated stick tomatoes) | 0.75 | 1.00 | `tall_half` (wheat: `half`) | sides (was ring) | 3 of 4 (was 6 of 8) | 0.50 / 1.00 | rice base is in water: wading drag |
 | `crop` | every other planted crop (`#minecraft:crops` and modded crop blocks minus `dense_crop`), Farmer's Respite coffee stem | 0.75 | 1.00 | `half` (coffee: `tall_half`) | none | | | |
@@ -232,21 +237,114 @@ by the item's normal position updates.
 
 Out: Biomes O' Plenty barley, cattail and reed.
 
-### 2.1 Layer height blocks (plan_post_scratch_1115b.md D, 2026-11-15)
+### 2.1 Layer height blocks (plan_post_scratch_1115b.md D and F, plan_post_scratch_1115.md G7.4; 2026-11-17)
 
-One rule for every stacked-layer block; replaces the leaf_pile tier (flat 0.45 from 4 layers) and BlockRunner's snow
-layers (the `snow` surface tier keeps the snow block, coarse snow and powder snow). Members: vanilla snow layers; every
-Immersive Weathering leaf pile (azalea flower pile included), IW ash, sand and red sand layers; Twigs bamboo leaves;
-Supplementaries ash and fodder; IE sawdust. Out (owner): Create Deco coin stacks, Control Engineering logic cabinet,
-Copycats layers.
+One rule by height for the walk-through layer blocks; replaces the leaf_pile tier (flat 0.45 from 4 layers). Members
+(tag `creativecompat:passthrough_layers`): vanilla snow layers, every Immersive Weathering leaf pile (azalea flower
+pile included), Twigs bamboo leaves. Leaf layers are also in `creativecompat:passthrough_layers_open`. Out: dust layers
+(IW sand, red sand and ash layers, Supplementaries ash, IE sawdust, salt layers) and Supplementaries fodder are not
+walk-through; they keep their BlockRunner surface speed (dust 0.85, fodder soft 0.88) when stood on. Also out (owner):
+Create Deco coin stacks, Control Engineering logic cabinet, Copycats layers.
 
-- `max` = the block's own highest `layers` value (snow 8, sawdust 9, bamboo leaves 4); `solidBelowFull` (default 2,
-  per-block `solidBelowFullOverrides`, default `twigs:bamboo_leaves=0`). Layers `>= max - solidBelowFull` act whole:
-  no slowdown, normal collision and the Run Speed line. Highest walk-through layer `H = max - solidBelowFull - 1`.
-- `walk(l) = 1 - (1 - layerMaxSlow) * (l - 1) / (H - 1)` for `2 <= l <= H`; one layer 1.0; `H < 2` never slows.
-  Defaults, 8 layers: 1.0, 0.875, 0.75, 0.625, 0.5 for 1 to 5 layers, 6 to 8 whole. Sawdust: 0.5 at 6. Bamboo leaves:
-  0.75 at 2, 0.5 at 3, 4 whole.
-- WTHIT: `Walk Through: 0.75x (3 of 8 layers)`.
+- Two speeds per block (G7.4): **on top**, its BlockRunner material (snow layers -> `snow` 0.75, leaf piles and bamboo
+  leaves -> `leaves` 0.78; BlockRunner reads the block under the feet, so it applies only when standing on the layer),
+  and **through**, the height slowdown below.
+- `max` = the block's own highest `layers` value (snow 8, leaf piles 8, bamboo leaves 8: Twigs bamboo leaves 1 to 4 and the full bamboo leaves 5 to 8 share one scale, owner ruling 2026-11-17, `PassGrowth.layersMax`). Highest walk-through layer
+  `H`: leaf layers `H = max` (walk-through at every height, never solid); snow `H = max` with `snowFullEnterLayers` on (1 to 8,
+  since 2026-11-30; a full layer is entered only from deep snow, 2.1a), else `H = max - 1` (1 to 7).
+- `walk(l) = 1 - (1 - maxSlow) * (l - 1) / (H - 1)` for `2 <= l <= H`; one layer 1.0; `H < 2` never slows. `maxSlow`
+  is `snowMaxSlow` (default 0.4) for snow, `leafMaxSlow` (default 0.6) for leaf layers: snow slows harder. Snow: 1.0,
+  0.9, 0.8, 0.7, 0.6, 0.5, 0.4 for 1 to 7. Leaf piles and bamboo leaves: 1.0 down to 0.6 at 8 (steps of 0.4 / 7;
+  Twigs bamboo leaves 2 to 4 are 0.943, 0.886, 0.829).
+- Snow collision (`snowWalkThrough`, `surface/SnowLayers`, `mixin/SnowLayerPassMixin`): snow layers 1 to 7 have no
+  collision for living entities, so they walk through at the height slowdown. Leather boots and light mobs stand on
+  top at the full layer height and the `snow` surface speed; sneaking sinks in. Items, falling blocks, projectiles and
+  pathfinding keep vanilla's collision. Leaf piles and bamboo leaves have no collision of their own already.
+- Mobs in snow (G11, 2026-11-17; `SnowLayers`, `mixin/SnowMobMixin`, `SnowPathMixin`): a mob is light when its type is
+  in `#creativecompat:snow_layer_light` (fox, rabbit, endermite, silverfish, cats (vanilla and Cozy's Improved Cats `improved_cat`, which replaces every vanilla cat), ocelots, spiders, cave spiders, every bird: chicken, parrot, Alex's Mobs eagle, blue jay, crow, hummingbird, potoo, roadrunner, seagull, soul vulture, sunbird, toucan, ducks and geese; small modded mobs: Alex's slug, capuchin, cockroach, mosquito, fly, jerboa, ant, mudskipper, platypus, raccoon, rain frog, rattlesnake, skunk, sugar glider, tarantula hawk, terrapin, Tasmanian devil, Quark crab and stoneling, gingerbread man; owner 2026-11-17) or its hitbox width x width x height is at
+  most `snowLightVolume` 0.3 (rabbit, fox, cat, chicken, parrot, frog, most babies; a wolf at 0.31 is not). Players are
+  never light (leather boots only). `#minecraft:powder_snow_walkable_mobs` no longer counts alone (it holds Alex's Mobs
+  tigers and bison). Other mobs sink. A sunk mob that walks into a block climbs at 0.2 blocks per tick while its feet
+  are in the snow (`snowMobClimb`). Paths: vanilla plans over the top (1 to 4 layers open, 5 to 7 a step up); a mob
+  already sunk plans through (walk-through snow is air to its search, MCA villagers too), and a path that still steps
+  up onto walk-through snow is recomputed once the mob sinks (`snowSunkPathing`).
+- Full layer: see 2.1a. `snowFullBecomesBlock` stays off (since 2026-11-25, [snow_real_magic.md](snow_real_magic.md)
+  R5, kept by the owner 2026-11-29): 8 layers stay a layer. With the key on, vanilla snow that reaches 8 layers becomes
+  a snow block, on placement and on a random tick for one already in the world; `SnowLayers.fullToBlock` is the seam
+  for other stacking code (G7.5 falling layers).
+- WTHIT: `Walk Through: 0.60x (5 of 8 layers)`; a player in leather boots sees the Run Speed line of the snow tier.
+- Jump and fall inside (G4c, G7.13; `surface/LayerMotion`, `mixin/LayerJumpMixin`, synced, format 4): from
+  `snowJumpLayers` 6 snow layers the jump power is x `snowJumpFactor` 0.67 (powder snow's 0.63-block hop); from
+  `leafJumpLayers` 5 leaf layers x `leafJumpFactor` 0.9 (about 1.05 blocks: still onto a step beside the pile).
+  Falling inside is capped at `snowFallSpeed` 0.12 (powder snow) and `leafFallSpeed` 0.24 blocks per tick. The
+  lowest jump factor and cap of the counted cells win; exempt mobs have no cells.
+- Leaf thorns (G7.13, G7.14; `surface/LeafThorns`, server): players only, in a leaf pile of `thornLayers` 6 or more,
+  moving fast enough, once per `thornCooldownTicks` 20. Speed (G11, 2026-11-17): the tick-to-tick distance divided by
+  that pile's own walk factor, 10 percent margin; a full pile needs `thornMinSpeed` 1.0 (walking), a pile of 6 or 7
+  `thornPartialMinSpeed` 1.3 (sprinting; the server's sprint flag also passes from walking speed up). Then chance `thornChance` 0.25 x (4 - armor pieces) / 4, half a heart of sweet berry bush damage. Creative and
+  spectators never.
+- Mob pathing (`mixin/LeafPilePathMixin`, `McaLeafPilePathMixin`): a leaf pile of `pathBlockLayers` 6 or more is a
+  berry-bush node (`DAMAGE_OTHER`) for every mob, MCA villagers included; smaller piles path as before.
+- Leaf pile models (`surface/LeafPileModels`, client, at model bake; plan_owner_notes_1119.md rulings 3 to 5): every
+  leaf pile (IW piles incl. generated ones, Twigs bamboo leaves, full bamboo leaves) also draws each face from the
+  inside (reversed copy, inset 1/512, same cull face; `leafInsideFaces`), so a head inside a pile sees its leaves. IW's
+  tall piles (12 to 16 px) use a see-through texture instead of IW's opaque "heavy" one (`leafTallTexture`: MEDIUM =
+  the pile's medium texture, TREE = the leaves block's, HEAVY = IW's). The screen overlay (`LeafOverlay`) was removed
+  2026-11-19.
+- Dust particles (`surface/DustParticles`, client, `dustParticles` on; ruling 2): Supplementaries ash's rule for
+  `#creativecompat:dust_particles` (dust layer piles, full powder blocks, concrete powders): a living entity within 32
+  blocks of the camera that moved sideways in or on one puffs a dust particle at its feet at 1 in 2 ticks, in the
+  block's tint or map color; the local player landing on one bursts `min(12, fall x 1.4)`.
+- Exempt (`passthrough_exempt/layers`): rabbits, cats (G7.14); the tag is per tier, so snow layers too. Foxes and bees
+  are exempt on leaf layers only (`passthrough_exempt/leaf_layers`, plan_misc_1117.md 1, 2026-11-18): in snow the
+  light-mob rule decides (G11: a fox stands on top and is not slowed; a bee inside the layers is slowed; owner
+  2026-11-25, SQ-PTH-29), and a deep leaf pile (`pathBlockLayers`) is `DAMAGE_CACTUS` in their path search (foxes take
+  `DAMAGE_OTHER` at no cost). It was `BLOCKED` until 2026-11-25: vanilla makes the open cell above a `BLOCKED` cell
+  walkable, so a fox planned a step up onto the pile and walked through it (no collision; creative-compat-publish #19,
+  SQ-PTH-30); `DAMAGE_CACTUS` carries to the cell above, malus -1.
+- Falling layers (G7.5; `surface/FallingLayers`, `FallingLayerEntity`, tag `creativecompat:falling_layers`): snow,
+  salt layers, Twigs bamboo leaves, the full bamboo leaves, IE sawdust and Supplementaries fodder fall when the block
+  below is free and stack where they land (capped at the most layers, the rest on top, snow at 8 stays a full layer (R5), items
+  when they cannot land). Immersive Weathering's layers and Supplementaries ash fall by their own code. `layersFall`.
+  With Snow! Real Magic loaded, snow (`minecraft:snow` and its `snowrealmagic` blocks) is left to its `snowGravity`
+  (`FallingLayers.falls`, one INFO line at load; owner, 2026-11-24); salt and the other layers keep this fall
+  ([snow_real_magic.md](snow_real_magic.md) R3; SQ-CMP-38, -24).
+- Full bamboo leaves (G7.9; `creativecompat:bamboo_leaves_full`, layers 5 to 8, `surface/FullBambooLeavesBlock`): a 5th
+  Twigs bamboo leaves on a pile of 4 makes it; walk-through, falls and stacks like the rest. Grown bamboo with leaves
+  drops Twigs bamboo leaves on its free sides (`surface/BambooLeafDrops`, `bambooLeafChance` 0.0005 per random tick and
+  side, piles up to `bambooLeafMaxLayers` 4).
+- Values marked assumed: plan_post_scratch_1115.md G10. Rows SQ-PS15B-13 to -22, CQ-PS15B-03.
+
+### 2.1a Full snow layer (owner, 2026-11-30, TODO `creative-compat-publish #31`, queue SQ-PS15B-28)
+
+Rule for a cell of 8 snow layers (`SnowLayers.collision`, full-layer branch), for every mob and player (no leather
+boots or light mob needed):
+
+1. Feet above its top -> solid at full block height (16 px, the outline); you stand on it, sneaking does not sink.
+2. On the ground inside snow of at least `snowFullEnterLayers` (4) layers beside it, feet below that cell's top, or
+   already inside it -> no collision; you wade in at `snowMaxSlow` 0.40x (`SnowLayers.entersFull`, `deepIn`).
+3. Anything else (bare ground, 1 to 3 layers, standing on top of snow, in the air) -> solid. A jump lands on top when
+   it clears the full height: from below `snowJumpLayers` (6) the normal jump does; from 6 or more, the powder snow hop
+   (about 0.63 blocks) does not. The on-ground condition keeps a running jump from deep snow from wading in on its
+   first tick.
+
+Snow walk values are spread over 1 to 8 (`PassRule.layerWalk` with `fullWalks`): 1.0, 0.91, 0.83, 0.74, 0.66, 0.57,
+0.49, 0.40. `snowFullEnterLayers = 0` gives the old rule (8 layers keep vanilla collision, 0.40x at 7). Synced to
+clients (`PassValues` format 5). Paths: a sunk mob plans through 8 layers like 1 to 7; one sunk in 1 to 3 layers that
+then meets the wall climbs onto it (`snowMobClimb`). WTHIT: anyone not deep in snow sees an 8-layer cell from on top.
+
+| # | Item (owner's words) | Class | Ruling | Date | Source |
+|---|---|---|---|---|---|
+| F1 | "allow entering 8 high snow layers without collision" | conflict (R5: 8 layers keep vanilla collision) | walk-through from deep snow (rule 2); R5's collision part replaced, its no-snow-block part kept | 2026-11-30 | AskUserQuestion 2026-11-30 |
+| F2 | slow inside 8 layers | open | respread: equal steps to 0.40x at 8 | 2026-11-30 | AskUserQuestion 2026-11-30 |
+| F3 | "jumping onto top of 8 layers to stand on (if jump is high enough through jump penalty)" | open | any jump from below lands on top when high enough (rule 3) | 2026-11-30 | AskUserQuestion 2026-11-30 |
+| F4 | "when a mob is 4+ layers deep in snow next to a 8 layer snow block" | open | the 4+ condition gates entering, not landing: "only pass through 8 layer block if walking through adjacent 4+ snow layer block" | 2026-11-30 | AskUserQuestion 2026-11-30 (free text) |
+| F5 | staying on top | open | "doesnt sink when sneaking" (rule 1) | 2026-11-30 | AskUserQuestion 2026-11-30 (free text) |
+| F6 | boots and light mobs at 8 | open | "boots or light not required": everyone follows rules 1 to 3 | 2026-11-30 | AskUserQuestion 2026-11-30 |
+| F7 | rules 1 to 3 as written, threshold a config value (default 4) | confirm | yes | 2026-11-30 | AskUserQuestion 2026-11-30 |
+| F8 | height of the top | open | full block, 16 px | 2026-11-30 | AskUserQuestion 2026-11-30 |
+| F9 | "leather boots after sinking into snow should still slow down, like the bug says" | clear | fix TODO `creative-compat-publish #30` (cause not found yet; probe in SQ-PS15B-11) | 2026-11-30 | chat 2026-11-30 |
+| F10 | on-ground condition for entering | agent default, unconfirmed | needed so a jump from 4 to 5 layers lands on top (F3) instead of wading in | 2026-11-30 | agent |
 
 ## 3. Leaf piles and ropes
 
@@ -258,8 +356,8 @@ Copycats layers.
 - 2026-11-15 (plan_post_scratch_1115b.md D): the leaf_pile tier is replaced by the layer tier (2.1).
   `surface/PassConfigMigration` (after `LeafPileMigration`) drops `[surface.passthrough.leaf_pile]` and carries its
   edited values into `[surface.passthrough.layers]` (`minLayers` unless the old default 4, `fall`,
-  `depthStriderPasses`, `walk` as `layerMaxSlow`).
-- IW's `leaf_piles_slow` no longer matters (its `makeStuckInBlock` is cancelled); say so in creative_compat.md.
+  `depthStriderPasses`, `walk` as `leafMaxSlow` since 2026-11-17).
+- IW's `leaf_piles_slow` no longer matters (its `makeStuckInBlock` is canceled); say so in creative_compat.md.
 - IW spruce thorns (6+ layers) stay IW's.
 
 ### 3.2 Ropes
@@ -272,7 +370,7 @@ Copycats layers.
 ## 4. Cobwebs and barbed wire
 
 ### 4.1 Mobs and players
-Vanilla's slowdown is cancelled by the generic hook. Instead (barbed wire the same, plus its damage):
+Vanilla's slowdown is canceled by the generic hook. Instead (barbed wire the same, plus its damage):
 - Up to 2 of the 6 face neighbours: walk 0.50, fall 0.85 (a small vertical drag; fall distance x0.85 per web passed;
   vanilla's fast-fall reset clip leaves such webs out, scratch fixes 2026-11-15).
 - 3 or more: walk 0.35, fall 0.20, fall damage reset every tick.
@@ -305,17 +403,17 @@ Vanilla's slowdown is cancelled by the generic hook. Instead (barbed wire the sa
 
 ## 5. Projectiles
 
-### 5.1 Behaviour groups
-Each projectile gets one behaviour, chosen by an entity-type tag `creativecompat:passthrough/projectile/<group>`; with
+### 5.1 Behavior groups
+Each projectile gets one behavior, chosen by an entity-type tag `creativecompat:passthrough/projectile/<group>`; with
 no tag, a default by its base class (arrow-like -> `hang`, throwable -> `break`, self-propelled -> `break`, other ->
 `slow`). Everything except `exempt` takes the web slowdown (whole velocity x `walk`, plus x `fall` downward; dense
 values when dense) in every web. The group decides what happens in a **surrounded** web (`snag`: in **any** web):
 
 | Group | What happens | Members |
 |---|---|---|
-| `break` | in a surrounded web, breaks **in the middle** of the web block: the impact is run as a block hit at the cell centre, as if the web were a full block. Fallback (plan_post_scratch_1115b.md B): stopped in **any** web (under 0.05 b/t for `breakStallTicks` ticks in a row, default 3, 0 = off), the impact runs **where it stopped** (an ender pearl teleports there), then it is discarded | snowball, fireballs (small, large, dragon), wither skull, llama spit, shulker bullet, ender pearl; eggs (vanilla, Untitled Duck Mod, Alex's Mobs emu and cockroach, Quark parrot); Twigs pebble; Supplementaries bomb, thrown brick, slingshot shot; Alex's Mobs tossed item and enderiophage rocket; Botania vine ball, magic missile; PneumaticCraft micromissile and vortex; Immersive Petroleum molotov; Creative Compat shrapnel; Farmer's Delight rotten tomato; Hearth and Harvest manure; Canned Goods Mini Fizz; Create Misc and Things Blaze Ballon fire |
-| `settle` | in a surrounded web, loses all horizontal motion, moves to the cell's centre line and **sinks slowly** (dense fall speed) down the middle; breaks when it hits a block or leaves the webs and lands | thrown potions (splash, lingering); experience bottle; Create Enchantment Industry hyper experience bottle; Splash Milk bottle; Botania ender air bottle |
-| `snag` | in **any** web, stuck in the middle of the web block it entered (centre of the cell), held until pulled back, picked up or the web breaks | fishing bobber; Domestication Innovation feather on a stick; Quark pickarangs (all kinds); Botania thorn chakram |
+| `break` | in a surrounded web, breaks **in the middle** of the web block: the impact is run as a block hit at the cell center, as if the web were a full block. Fallback (plan_post_scratch_1115b.md B): stopped in **any** web (under 0.05 b/t for `breakStallTicks` ticks in a row, default 3, 0 = off), the impact runs **where it stopped** (an ender pearl teleports there), then it is discarded | snowball, fireballs (small, large, dragon), wither skull, llama spit, shulker bullet, ender pearl; eggs (vanilla, Untitled Duck Mod, Alex's Mobs emu and cockroach, Quark parrot); Twigs pebble; Supplementaries bomb, thrown brick, slingshot shot; Alex's Mobs tossed item and enderiophage rocket; Botania vine ball, magic missile; PneumaticCraft micromissile and vortex; Immersive Petroleum molotov; Creative Compat shrapnel; Farmer's Delight rotten tomato; Hearth and Harvest manure; Canned Goods Mini Fizz; Create Misc and Things Blaze Ballon fire |
+| `settle` | in a surrounded web, loses all horizontal motion, moves to the cell's center line and **sinks slowly** (dense fall speed) down the middle; breaks when it hits a block or leaves the webs and lands | thrown potions (splash, lingering); experience bottle; Create Enchantment Industry hyper experience bottle; Splash Milk bottle; Botania ender air bottle |
+| `snag` | in **any** web, stuck in the middle of the web block it entered (center of the cell), held until pulled back, picked up or the web breaks | fishing bobber; Domestication Innovation feather on a stick; Quark pickarangs (all kinds); Botania thorn chakram |
 | `linger` | in a surrounded web, **stays** (stopped at the point it entered the surrounded cell) until its flight time ends, then explodes (if it has stars) or despawns | firework rocket |
 | `hang` | in a surrounded web, **hangs where it is** on that tick (5.3) | arrows, spectral and tipped arrows, tridents, Dragon Loot dragon trident, Nock Enough Arrows' 25 arrows, Neapolitan bananarrow, Alex's Mobs shark tooth arrow, Supplementaries rope arrow, Quark torch arrow, Hearth and Harvest thrown cleaver, horseshoe, pitchfork and thrown tools, Create Misc and Things neon tube |
 | `slow` | dense slowdown only, never stopped | Botania throwable copy (no caller found in Botania 440.2; kept slowed only); any future projectile with no tag and no matching default |
@@ -348,8 +446,11 @@ Why the newly defined ones sit where they do:
 - Fast arrows can cross a single web in one tick and skip it: accepted (owner).
 
 ### 5.3 Arrows hanging in webs (`hang` group)
-- On the tick it is in a surrounded web, the arrow stops where it is and goes into vanilla's stuck-in-ground state
-  (`inGround`, `lastState` = the web): it falls when the web breaks.
+- On the tick its own cell (the block at its position) is a surrounded web, the arrow stops where it is and goes into
+  vanilla's stuck-in-ground state (`inGround`, `lastState` = that web): it falls when that web breaks. An arrow whose
+  box only reaches into a surrounded web from the cell in front keeps flying (slowed) until it is in it: hung there,
+  its stuck block would be the front web and breaking the surrounded web would not drop it (SQ-PTH-10, TODO
+  creative-compat-publish #32).
 - **No on-hit effect:** the arrow's block-hit code never runs (explosive, teleportation, hookshot, drill, growing,
   paint, party, rope arrows and the rest do nothing). The arrow stays whole.
 - **Not pickable:** arrows from skeletons (and other mobs), Infinity arrows and multishot side arrows stay
@@ -407,6 +508,10 @@ The count runs on the client against the looked-at block, once per WTHIT refresh
   field; one item stick roll with its path clip.
 - Reports ns per call (median and 99th percentile of 20 batches) to chat and to
   `kubejs/exported/perf/passthrough_bench.json`.
+- The "first in its cells" cases (`tick_field`, `tick_web_cube`, `tick_horse_field`) start a new per-tick table and keep
+  the counts baked into the chunk, as in play; they carry the 1000 ns budget. `tick_field_recount` and
+  `tick_web_cube_recount` forget every chunk count first (a tag reload or a block change nearby): recorded, no budget
+  (TODO `tooling/scratch-1115-follow-ups-2 #11`; the r1116 1222 ns was the old cold case timing a recount).
 
 ### 7.2 Macro: perf suite scenario ([perf_suite.md](perf_suite.md), `tools/perf/suite`, bot players)
 - Scenes: 200 cows penned in a 32x32 corn field; 50 villagers working a wheat field; 100 zombies in a 9x9x5 web
@@ -424,7 +529,7 @@ The count runs on the client against the looked-at block, once per WTHIT refresh
 
 ### 7.3 Real play (owner: needed)
 - Dev config `[debug.passthrough] timing` (off by default): every 200 ticks, logs the hook's total and maximum time,
-  the number of entities that were inside a tier block, and how many neighbour counts ran, on the server and the
+  the number of entities that were inside a tier block, and how many neighbor counts ran, on the server and the
   client separately.
 - The owner plays a normal session with it on (farm, village, a web build). `tools/perf/log_timings.py` (or a small
   new parser beside it) reads those lines from `logs/latest.log` and reports the share of tick time. A JFR recording
@@ -484,11 +589,11 @@ The count runs on the client against the looked-at block, once per WTHIT refresh
 ### Phase 7: close out
 - blockrunner.md 3.10 (model, tiers, ropes, cobwebs, items, projectiles, field of view, WTHIT, performance), section 4
   limits, file map, BR-67.. tests; creative_compat.md config table; mob_block_tweaks.md MT-25 points here.
-- Scratch queue rows (skill `scratch-test`): stuck slowdown cancelled for tiered blocks, items stick in a single web
+- Scratch queue rows (skill `scratch-test`): stuck slowdown canceled for tiered blocks, items stick in a single web
   and stay stuck after a restart, arrow hang and pickup, each projectile group in a surrounded web, config migration,
   synced values on join, the benchmark.
 - Player changelog family `## Walking through plants and webs`: arrows last 10 minutes (was 1), crops, dense crops, tall plants, canes, vines, ropes,
-  cobwebs and barbed wire (old behaviour in brackets), items in webs, projectiles in webs, no field of view change on
+  cobwebs and barbed wire (old behavior in brackets), items in webs, projectiles in webs, no field of view change on
   fast blocks; then `python3 tools/changelog_lint.py`.
 - Build `:creativeCompat:build` (and `:creativeDevtools:`), install when the game is closed, restart.
 
@@ -560,7 +665,8 @@ Open from plan_post_scratch_1115b.md (2026-11-15), waiting for owner:
   (`leaves`, 0.78) multiply with the height slowdown at 3 to H layers (BlockRunner registers from 3 layers). Snow
   layers were taken out of `snow` as the plan says; take these out of their surface tiers too, or keep both?
 - Foxes and bees were exempt from leaf piles; the exempt tag is per tier, so they now walk through every layered
-  block unslowed (snow, sand, ash too). Keep, or narrow it?
+  block unslowed (snow, sand, ash too). Keep, or narrow it? Settled (owner, 2026-11-17; built 2026-11-18): leaf layers only, movement only;
+  plan_misc_1117.md 1, SQ-PTH-21, -29, -30.
 
 ## 11. Projectile scan (2026-11-14, for reference)
 
@@ -591,7 +697,7 @@ parser over the jars plus the 1.19.2 SRG client jar, walking superclasses to `Pr
   the phase 4 tags exist). Files in `development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/`:
   - new `surface/`: `PassTier` (11 tiers, defaults per section 2 + seventh pass, nested enums `Growth`, `Neighbours`,
     `Surround`, `ItemRule`, record `Values`), `PassRule` (one block: `cell(tier, values, neighbours)` -> `Cell`),
-    `PassResult` (per-entity tick: lowest walk / fall with tier, dense flag and neighbour count each, `surrounded` +
+    `PassResult` (per-entity tick: lowest walk / fall with tier, dense flag and neighbor count each, `surrounded` +
     `surroundedCell`, `resetFall`, `projectiles`, the counted cells), `PassMath` (growth, modifier, wading, fall,
     attribute / FOV math, `stickPoint` for 4.2), `PassGrowth`, `PassThrough`, `PassState` + `PassHolder` (per-entity
     state, duck interface on `Entity`), `PassOwner` (SecurityCraft owner pass by reflection on `IOwnable`),
@@ -605,14 +711,14 @@ parser over the jars plus the 1.19.2 SRG client jar, walking superclasses to `Pr
     `PassValues::onConfig` on the mod bus, login send, client logout reset).
   - API for phases 2, 3, 5: `PassThrough.evaluate(entity, PassValues.of(level.isClientSide), result)`,
     `PassThrough.state(entity, create).result` (this tick's result after the hook), `cellAt(level, pos, state,
-    values)` (one block, no entity: WTHIT), `tierOf`, `neighbours`, `grown`, `skipsEntity`, `exempt`, tag getters,
+    values)` (one block, no entity: WTHIT), `tierOf`, `neighbors`, `grown`, `skipsEntity`, `exempt`, tag getters,
     `MODIFIER_UUID`; `PassValues.tier(t)`, `.arrowLifeTicks`, `.arrowLongLifeCap`; `PassMath.stickPoint`.
   - Deviations: (1) per-block growth `any` (tomato segments, coffee) is a block tag
     `creativecompat:passthrough_growth_any` for phase 4 to fill, not a config key; (2) a different same-tier block
-    right below also makes a block "upper" under `tall_half` (rice panicles on rice); (3) neighbours count by tag
+    right below also makes a block "upper" under `tall_half` (rice panicles on rice); (3) neighbors count by tag
     only, no growth test; (4) fall distance: cells side by side on one layer are one block passed (lowest factor),
     each new layer multiplies; (5) wading drag assumes vanilla water keep 0.8 (0.9 sprinting), Depth Strider not
-    modelled; (6) `minLayers` range 1-9 (9 = never) so phase 3 can carry `slowFromLayers = 9`; (7) movement effects
+    modeled; (6) `minLayers` range 1-9 (9 = never) so phase 3 can carry `slowFromLayers = 9`; (7) movement effects
     only for living entities, but the stuck cancel covers every entity (items, orbs, bobbers, fireworks lose vanilla
     web slowdown once tagged: phase 2); (8) FOV: BlockRunner's `shouldRemoveBlockSpeedModifier` answers false except
     when `PassFov` asks, so only `PassFovMixin` recomputes (skips BlockRunner's UUID when BlockRunner would, ours
@@ -645,7 +751,8 @@ parser over the jars plus the 1.19.2 SRG client jar, walking superclasses to `Pr
     `linger`, thrown potion and XP bottle `settle`, llama spit and shulker bullet `break`) and match Quark
     `AbstractPickarang` / Botania `ThornChakramEntity` by name (`snag`), so vanilla works before the tags; (2) other
     non-living entities (minecarts, boats, falling blocks, primed TNT) get the `slow` treatment in projectile tiers
-    (the stuck cancel took vanilla's web slowdown from them); (3) items react only to `items = stick` tiers; (4) item
+    (the stuck cancel took vanilla's web slowdown from them), applied once a tick (minecarts and boats run
+    `checkInsideBlocks` twice a tick, which squared the walk value until the SQ-PTH-15 fix 2026-11-30); (3) items react only to `items = stick` tiers; (4) item
     path = the entity's position point (an item whose box only grazes a web beside it does not stick); touching webs
     on the path are one run, the exit clamp is at the run's exit; a path over 8 blocks counts as a teleport; (5) a stuck
     item's position is held every tick, so stuck orbs do not home (collected on touch); the client keeps no stuck
@@ -654,7 +761,7 @@ parser over the jars plus the 1.19.2 SRG client jar, walking superclasses to `Pr
     discards on the server if the projectile's own `onHit` did not; (8) `hang` also sets `shakeTime` 7 and clears crit
     like a vanilla block hit, no hit sound; an arrow that later falls and lands runs its block hit then; (9) a `hang`
     tag on a non-arrow acts as `slow`; (10) snag, linger and settle let go when the web cell is gone; the snag state is
-    not saved (a reloaded pickarang re-snags from the cell centre); the chakram's `tickCount` is held at 50 and a set
+    not saved (a reloaded pickarang re-snags from the cell center); the chakram's `tickCount` is held at 50 and a set
     return cleared; (11) arrow sets are lazy: join on the first despawn tick in a chunk, leave on
     `EntityLeaveLevelEvent`, stale members pruned when the set overflows; (12) climb and descend act through
     `handleOnClimbable` (land travel), so flying mobs only get the 0.35 walk; (13) torch arrow fix only matters with
@@ -686,7 +793,7 @@ parser over the jars plus the 1.19.2 SRG client jar, walking superclasses to `Pr
   - Thorns: IW's thorn damage sits in its own `entityInside` branch (`layers > 3` again now the mixin is gone,
     `leaf_piles_slow`); `MakeStuckInBlockMixin` cancels only `makeStuckInBlock`, so thorns keep working (SQ-PTH-18).
   - Deviations: (1) the `LeafPileSlow.set` call was in Creative Compat's `CreativeCompat`, not Creative Engineering
-    (surface/ moved 11-06); Engineering unchanged, not rebuilt; (2) which value wins: the old `slowFromLayers`, unless
+    (surface/ moved 2026-11-06); Engineering unchanged, not rebuilt; (2) which value wins: the old `slowFromLayers`, unless
     it is the old default 4 and `minLayers` already exists (a phase 1 jar edit is kept); an out-of-range or unreadable
     old value is dropped; with no pass-through table yet, the table is appended with `minLayers` only and Forge fills
     the rest on correction (tested).
@@ -711,7 +818,7 @@ parser over the jars plus the 1.19.2 SRG client jar, walking superclasses to `Pr
 - Phase 4 done 2026-11-15 (tags and tools; no jar built or installed by this phase: the tags ship in the Creative
   Compat jar, so they take effect with the Compat owner's next `:creativeCompat:build` and the install).
   - Tags: new `kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js` (Compat's own script tree, copied into its
-    jar; Compat's tags have lived there since 11-01, and the `creativecompat:` namespace follows the owning mod),
+    jar; Compat's tags have lived there since 2026-11-01, and the `creativecompat:` namespace follows the owning mod),
     not `kubejs/server_scripts/tags/blocktags.js`. Block event: the eleven `creativecompat:passthrough/<tier>` tiers
     (specific tiers first, `crop`, `tall_plant` and `grass` take out every tier filled before them with `except`),
     `creativecompat:passthrough_growth_any` (FD, Supplementaries rope and stick, CD treated stick tomatoes; the five
@@ -768,7 +875,7 @@ parser over the jars plus the 1.19.2 SRG client jar, walking superclasses to `Pr
     `InsideBlocksMixin` times `PassThrough.afterInsideBlocks` while on; `PassThrough.neighbours` counts; server and
     client tick START/END listeners (client one registered on `Dist.CLIENT` only) log every 200 ticks
     `[passthrough-timing] side=<server|client> ticks calls total_us max_us inside inside_peak counts tick_us`.
-    `PassItems.pathStop(...)` split out of `afterInsideBlocks` (no behaviour change; the bench calls it).
+    `PassItems.pathStop(...)` split out of `afterInsideBlocks` (no behavior change; the bench calls it).
     `PassValues.refresh()` (rebuild the snapshot and re-send now).
   - Devtools: new `perf/PassBenchCommand` (registered in `CreativeDevtools` when `creativecompat` is loaded):
     `/cdevbench passthrough [calls]` (op 3, default 1,000,000, 20 batches, warmup max(10000, calls/5)), 10 cases
@@ -828,7 +935,7 @@ parser over the jars plus the 1.19.2 SRG client jar, walking superclasses to `Pr
     berry included) are left out too, so bushes never cancel fall damage (rebuilt 14:59, changelog bullet added).
     Climbables, water and dense webs keep vanilla's reset.
   - SQ-PTH-11 (owner ruling 2026-11-15): a `break` projectile slower than 0.05 b/t (after the tick's web slowdown) in
-    any web breaks at that web cell's centre (`PassProjectiles.BREAK_STALL_SPEED`, constant: a config key would need a
+    any web breaks at that web cell's center (`PassProjectiles.BREAK_STALL_SPEED`, constant: a config key would need a
     sync packet field). Other groups unchanged.
   - Performance (SQ-PTH-25, -28; plan 7.2 fallback): JFR of pt2 showed `tierOf`'s ConcurrentHashMap lookup as a third
     (PT01) to half (PT03) of the hook, and PT04's cost as the held items' own zero-length `Entity#move` (entity
@@ -856,7 +963,7 @@ parser over the jars plus the 1.19.2 SRG client jar, walking superclasses to `Pr
   section 7 "Phase 12" (jar copies in perf/runs/r1115/pth_jars2/: Compat 14:59, Devtools 14:39). The fixes for the
   phase 11 FAILs are built and headless-tested (226 OK) but not yet verified in game.
 - 2026-11-15 rework (plan_post_scratch_1115b.md A to E; Creative Compat 1.0.0, build/libs 2026-11-15 15:42, not
-  installed; carries another session's uncommitted Compat edits, e.g. `mixin/IPExitLiftMixin`). Neighbour model
+  installed; carries another session's uncommitted Compat edits, e.g. `mixin/IPExitLiftMixin`). Neighbor model
   sides 4 / faces 6, dense from 3, surrounded at 6 (`surroundedAt`); counts baked into the chunk (`PassCounts`,
   `PassCountData`, `mixin/LevelChunkPassMixin`, chunk capability `creativecompat:pass_counts`); layer tier `layers`
   (tag `creativecompat:passthrough_layers`, 2.1) replaces `leaf_pile`; `breakStallTicks` (5.1); sync message 1, format 2;

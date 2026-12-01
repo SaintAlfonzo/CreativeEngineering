@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 package com.SaintAlfonzo.solraspberrypie.logic;
 
 import com.SaintAlfonzo.solraspberrypie.SolRaspberryPie;
@@ -16,19 +17,29 @@ import net.minecraftforge.registries.ForgeRegistries;
  * Source: the item tag solraspberrypie:drinks (the pack's drink tags plus potions and milk).
  */
 public final class Drinks {
-    public static final TagKey<Item> TAG = ItemTags.create(new ResourceLocation(SolRaspberryPie.MOD_ID, "drinks"));
+	public static final TagKey<Item> TAG = ItemTags.create(new ResourceLocation(SolRaspberryPie.MOD_ID, "drinks"));
 
-    public static boolean isDrink(Item item) {
-        return item != null && new ItemStack(item).is(TAG);
-    }
+	/** Foods out of the diet without a log (plan_food_diversity_1121.md I15): 0 diversity, never counted. */
+	public static final TagKey<Item> NO_DIET = ItemTags.create(new ResourceLocation(SolRaspberryPie.MOD_ID, "no_diet"));
 
-    public static void onDrink(ServerPlayer player, ItemStack stack) {
-        if (!stack.is(TAG)) return;
-        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
-        if (id == null) return;
-        RpData.get(player).addDrink(id);
-        DietEngine.sync(player);
-    }
+	public static boolean isDrink(Item item) {
+		return item != null && new ItemStack(item).is(TAG);
+	}
 
-    private Drinks() {}
+	/** A drink or a no-diet food: skipped by the food memory, the counters and the Diet Log. */
+	public static boolean isOutOfDiet(Item item) {
+		if (item == null) return false;
+		ItemStack s = new ItemStack(item);
+		return s.is(TAG) || s.is(NO_DIET);
+	}
+
+	public static void onDrink(ServerPlayer player, ItemStack stack) {
+		if (!stack.is(TAG)) return;
+		ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+		if (id == null) return;
+		RpData.get(player).addDrink(id);
+		DietEngine.sync(player);
+	}
+
+	private Drinks() {}
 }

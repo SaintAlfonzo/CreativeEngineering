@@ -8,15 +8,14 @@ import java.util.Set;
  *
  * The Nether: no distant generation (mixin.DhNoGenerationMixin), LODs drawn to {@link #NETHER_LOD_RADIUS} chunks
  * instead of the config's lodChunkRenderDistanceRadius, with DH's far fog reaching full thickness at that edge
- * (compat.DhDimensionView, client). Nether terrain under the roof is mostly hidden by fog anyway, and its generation
- * (basalt deltas especially) was a large part of DH's world-gen thread time on 2026-11-07.
+ * (compat.DhDimensionView, client).
  */
 public final class DhDimensions {
 
-    public static final Set<String> NO_GENERATION = Set.of("minecraft:the_nether");
+	public static final Set<String> NO_GENERATION = Set.of("minecraft:the_nether");
 
-    public static final String NETHER = "minecraft:the_nether";
-    public static final int NETHER_LOD_RADIUS = 32;
+	public static final String NETHER = "minecraft:the_nether";
+	public static final int NETHER_LOD_RADIUS = 32;
 
-    private DhDimensions() {}
+	private DhDimensions() {}
 }

@@ -1,11 +1,10 @@
 // requires: creativemagic
-// Creative Magic; moved from kubejs/server_scripts/magic/xp.js on 2026-11-04 (creative_split.md 7.6, wave 6), rows unchanged.
-// Recipe ids are creativemagic:<type>/<suffix> (global.CMG.recipes).
+// Creative Magic. Recipe ids are creativemagic:<type>/<suffix> (global.CMG.recipes).
 ServerEvents.recipes(e => {
 global.CMG.recipes(() => {
 console.log('XP starting')
 
-const R = global.NCH
+const R = global.NCH.forPack('creativemagic')
 var i = global.item;
 
 // ============================================================

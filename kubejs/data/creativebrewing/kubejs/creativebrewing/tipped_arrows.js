@@ -1,6 +1,5 @@
 // requires: creativebrewing
-// Moved from the pack's server_scripts/equipment/tipped_arrows.js 2026-11-01 (creative_brewing.md 4.5), rows unchanged; recipe ids are
-// creativebrewing:<type>/<suffix> (were creativeengineering:).
+// Recipe ids are creativebrewing:<type>/<suffix>.
 ServerEvents.recipes(e => {
 if (!global.CB) return
 global.CB.recipes(() => {
@@ -8,7 +7,7 @@ console.log('tipped arrow tipping starting')
 
 var i = global.item
 var f = global.fluid
-var R = global.NCH
+var R = global.NCH.forPack('creativebrewing')
 
 // ── Machine tipping of arrows ────────────────────────────────────────────────
 // Vanilla tips arrows in a crafting table: 8 arrows ringed around 1 lingering

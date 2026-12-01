@@ -1,12 +1,12 @@
 // requires: creativeengineering
-// Creative Engineering; moved from kubejs/server_scripts/engineering/oil.js on 2026-11-04 (creative_split.md 7.13, wave 8), rows unchanged.
+// Creative Engineering.
 ServerEvents.recipes(e => {
 
 console.log('Hello! The oil event has started!')
 
 var i = global.item
 var f = global.fluid
-var R = global.NCH
+var R = global.NCH.forPack('creativeengineering')
 
 // Unify bio oils to plant oil
 // Add seeds to squeezing

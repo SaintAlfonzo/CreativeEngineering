@@ -1,6 +1,6 @@
-// Creative Common since 2026-11-06 (plan_cb_polish.md 2), from Creative Brewing; before that the pack's server_scripts/magic/tool_effects.js.
-// Applies global.toolEffects (Common startup effects/tool_effects.js; rows in Equipment gear_effects.js) onHit()/held()
-// effects. Tooltip text for the same data lives in Common client effects/tool_effects_tooltip.js.
+// Creative Common (plan_cb_polish.md 2). Applies global.toolEffects (Common startup
+// effects/tool_effects.js; rows in Equipment gear_effects.js) onHit()/held() effects. Tooltip text for the same data
+// lives in Common client effects/tool_effects_tooltip.js.
 //
 // onHit fires once per hit (EntityEvents.hurt, keyed to the attacker's main-hand item)
 // and applies each effect for its own configured duration — a one-shot
@@ -18,10 +18,12 @@
 // Named $ToolMobEffectInstance, not $MobEffectInstance - ALL server_scripts share one
 // top-level JS scope in this KubeJS/Rhino build, and server_scripts/magic/
 // armor_effects.js already declares its own top-level `const $MobEffectInstance`.
-// Redeclaring the same const name here previously threw "redeclaration of const
+// Redeclaring the same const name here throws "redeclaration of const
 // $MobEffectInstance" and knocked whichever of the two files loaded second out
 // entirely (see [[rhino-fieldandmethods-gotcha]]).
 const $ToolMobEffectInstance = Java.loadClass('net.minecraft.world.effect.MobEffectInstance')
+// Held effects are marked gear-held for the inventory effect list's permanent column (plan_diet_books_r2.md B2).
+const $ToolGearMarks = Java.loadClass('com.SaintAlfonzo.creativecommon.effect.GearEffectMarks')
 const HELD_REFRESH_TICKS = 40 // 2 sec — same buffer-against-a-tick-hiccup idiom as armor_effects.js
 
 EntityEvents.hurt(event => {
@@ -71,6 +73,7 @@ PlayerEvents.tick(event => {
 			var me = global.armorEffects._resolveEffect(spec.effect)
 			if (!me) return
 			player.addEffect(new $ToolMobEffectInstance(me, HELD_REFRESH_TICKS, spec.amplifier || 0, false, spec.visible === true))
+			$ToolGearMarks.mark(player, me)
 		})
 	})
 })

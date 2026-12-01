@@ -1,5 +1,5 @@
 // requires: creativedevtools
-// /dumpall  ->  runs every dump command in turn, each with its default (no-argument) behaviour,
+// /dumpall  ->  runs every dump command in turn, each with its default (no-argument) behavior,
 // through the real command dispatcher - so each one keeps its own defaults and chat feedback, and a
 // dump that throws is reported and skipped rather than stopping the rest.
 //
@@ -27,8 +27,10 @@
 		'dumpcraftingaudit',
 		'dumpgear',
 		'dumpstacks',
+		'dumpnotab',       // items with no creative tab (tools/no_tab_report.py, jei/jei-coverage #29)
 		'dumpphysics',
 		'dumpcropgrowth',
+		'dumpcropharvest', // harvest and replant audit (tools/crop_harvest_coverage.py, farming/crops #3)
 		'dumpfood',
 		'dumpplaceable',
 		'dumppots',
@@ -40,7 +42,7 @@
 		'dumptrades',
 		'dumpclimate',
 		'dumpclimatecaves',
-		'dumpworldjei',     // patcherMod (Java): world-interaction JEI facts (tools/gen_jei_world.py)
+		'dumpworldjei',     // Creative Common (Java): world-interaction JEI facts (tools/gen_jei_world.py)
 	]
 
 	// Skipped unless "/dumpall full": biome/spawn/structure/climate dumps (the climate ones are slow).

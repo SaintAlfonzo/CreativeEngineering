@@ -8,6 +8,14 @@ when so many Debugify fixes end up off that a port is cleaner (owner, 2026-11-13
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=eeca16dabce7 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (In Progress 1), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `largecontent/mod-additions #80` | In Progress | S C P | Packet Fixer and Debugify Reforged: open vanilla 1.19.2 bug fixes |
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
 | Packet Fixer 3.3.2 (MIT) | **Both sides: DEPLOYED 2026-11-13** (owner): `mod_sides.md` row `both`, one bounded config in `config/packetfixer.properties` and `configs_edited/root_config/` (section 4.2 client values; the generated default was `allSizesUnlimited=true`), changelog bullet. Untested: the scratch run measures how effective each side is (client only, server only, both) and whether the server needs lower values than the client (4.7); CQ-TPF-35 to -36 first. Rows SQ-TPF-30 to CQ-TPF-39 |
@@ -30,7 +38,7 @@ when so many Debugify fixes end up off that a port is cleaner (owner, 2026-11-13
 tag that was too big"), the chunk packet buffer cap ("Chunk Packet trying to allocate too much memory on read"), the
 compressed and framed packet caps, the 1 MiB clientbound and 32 KiB serverbound custom payload caps, and the connection
 timeouts. It applies the same limits on both sides (serverbound too). Its Forge 1.19 mixins all use `defaultRequire: 0`:
-an injection that does not match is skipped silently, so only behaviour checks prove it works.
+an injection that does not match is skipped silently, so only behavior checks prove it works.
 
 **Debugify Reforged** is an unofficial Forge port of Debugify (isXander) by murao.kun: 69 fixes for open Mojira bugs,
 each behind a key in `config/debugify.json`; its mixin plugin skips the mixins of a disabled fix at load (a toggle needs
@@ -79,8 +87,8 @@ reason given.
 | MC-124117 (MC-124177) | Changing dimension loses client state | server | c1 | CQ-TPF-44 | test, plus Immersive Portals portal path |
 | MC-135971 | Ctrl+Q does not work on the crafting result | server | c1 | CQ-TPF-45 | test |
 | MC-14923 | Chat spam kick in singleplayer without cheats | server | c1 | CQ-TPF-46 | test (needs a no-cheats world) |
-| MC-12829 | Creative flight slows in ladders, vines, scaffolding | client (gameplay) | c1 | CQ-TPF-47 | test (owner 2026-11-13); singleplayer only unless `gameplay_fixes_in_multiplayer` (section 4.4) |
-| MC-237493 | Telemetry cannot be disabled | client | c1 | CQ-TPF-48 | FORCE on (owner 2026-11-13), with the investigation in section 4.6 |
+| MC-12829 | Creative flight slows in ladders, vines, scaffolding | client (gameplay) | c1 | CQ-TPF-47 | test (owner, 2026-11-13); singleplayer only unless `gameplay_fixes_in_multiplayer` (section 4.4) |
+| MC-237493 | Telemetry cannot be disabled | client | c1 | CQ-TPF-48 | FORCE on (owner, 2026-11-13), with the investigation in section 4.6 |
 | MC-577 | Mouse buttons ignored for inventory controls | client | c2 | CQ-TPF-50 | test (Forge already covers pick, hotbar, swap: check no double action) |
 | MC-143474 | Respawn resets the hotbar slot | client | c2 | CQ-TPF-51 | test |
 | MC-231097 | Use slowdown stays after the item is dropped | client | c2 | CQ-TPF-52 | test |
@@ -123,7 +131,7 @@ reason given.
 | MC-121706 | Skeletons do not look up or down while strafing | server | - | - | off: cosmetic, needs a moving target |
 | MC-160095 | End rods break cactus only via pistons | server | - | - | off: no player impact |
 | MC-100991 | Fishing rod kills do not count | server | - | - | off: needs a kill by bobber damage, not stageable |
-| MC-228976 | Entity collision run on the render thread | client | - | - | off: internal, no observable behaviour to test |
+| MC-228976 | Entity collision run on the render thread | client | - | - | off: internal, no observable behavior to test |
 | MC-22882 | Ctrl+Q on macOS | client | - | - | off: macOS only (upstream default off) |
 | MC-121772 | Shift scroll on macOS | client | - | - | off: macOS only |
 | MC-145748 | Double click sound on a slider | client | - | - | off: needs audio |

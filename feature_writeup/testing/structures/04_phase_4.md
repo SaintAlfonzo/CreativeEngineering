@@ -5,7 +5,7 @@
 
 ## 1. Setup
 
-- Same scratch server as M2 and M3 (patcherMod `build/libs` 1.0.6 of 01:28, seed 8675309).
+- Same scratch server as M2 and M3 (Creative Common `build/libs` 1.0.6 of 01:28, seed 8675309).
 - Baseline toml for this phase = the instance defaults plus three log switches (earth fill `ALL`, meta structures,
   placement priority). Structure density went back to 1 (it was 4 in M2 and M3). Every switch was put back to this
   baseline after its test.
@@ -50,7 +50,7 @@ None found in Phase 4.
 
 ## 4. Notes for you
 
-- **ST-65:** the `templateTrim = false` half (pads and notches come back) needs a third world. I left it for the
+- [ ] **ST-65:** the `templateTrim = false` half (pads and notches come back) needs a third world. I left it for the
   client list.
 - **Outdated counts in some test texts** (newer counts confirmed instead):
   - ST-36 expects 0 sets written; it is 1, the all-disabled Revamped Shipwrecks set (by design);

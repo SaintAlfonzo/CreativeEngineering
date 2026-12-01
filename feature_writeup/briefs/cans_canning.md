@@ -5,7 +5,7 @@ Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# cans`, Sub `canning`. Refe
 [food.md](../food.md) 3.5 (tuning) and 3.6 (servings). Code: [canning.js](../../kubejs/data/creativedelight/kubejs/creativedelight/canning.js),
 [cans.js](../../development/creativeDelight/src/main/resources/kubejs_startup/creativeengineering/cans.js), [gen_can_types.py](../../tools/gen_can_types.py) ->
 [can_types.json](../../kubejs/generation_scripts/food/can_types.json), [can_servings.json](../../kubejs/generation_scripts/food/can_servings.json),
-[cantags.js](../../kubejs/data/creativedelight/kubejs/creativedelight/can_tags.js), patcherMod `food/CanServings.java`, `compat/KubeJSCanAction.java`.
+[cantags.js](../../kubejs/data/creativedelight/kubejs/creativedelight/can_tags.js), Creative Common `food/CanServings.java`, `compat/KubeJSCanAction.java`.
 
 Updated 2026-10-31 (brief sweep): sections for the built rows (#3, #4, #5, #6, #9, #12, #14, #15) cut to one line
 each under [Built, needs play](#built-needs-play) (can_parity.md and cans.md hold their facts); #2 and #7 closed; the
@@ -35,7 +35,7 @@ Complete: #2, #7.
 2. **#1 golden effect length** (D-B, `dur` 0.25 -> 0.333) can go with step 1; the other #1 values wait on
    `food/types-and-tuning #1` (Planned) and use #3's audit findings.
 3. **#8:** the bowl remainders and the mixer check (KubeJS, no generator run).
-4. **#10:** patcherMod, any time; small.
+4. **#10:** Creative Common, any time; small.
 5. **`textures/food #1`:** ongoing art; `--sprites` lets each batch land without a food export.
 
 Creative Canning (D-A, its own mod) is decided but has no row; do not start it inside these rows. Everything below
@@ -72,8 +72,8 @@ Every pack can has its own 16x16 sprite; none borrows its family's sprite or a C
 | preserve | 2 | `canned_food` |
 | hazard, special, drink, dessert | 1 each | rotten flesh, apple, honey bottles, cake |
 
-- Sprite layout (measured on canned_apple.png vs canned_carrot.png): grey can body and rim shared; the label is rows
-  6-11, columns 3-12, a section colour band with a ~5x5 food icon centred. Every sprite is 16x16 RGBA.
+- Sprite layout (measured on canned_apple.png vs canned_carrot.png): gray can body and rim shared; the label is rows
+  6-11, columns 3-12, a section color band with a ~5x5 food icon centred. Every sprite is 16x16 RGBA.
 - Pipeline: drawn in `textureswapper/canned/newcan` (label layers in `newlabel`, combined by `combine_tex.py --batch`),
   copied in by hand. That folder is not in the repo.
 - A can stops borrowing only when `gen_can_types.py` is rerun (it writes `"texture": null` when `<key>.png` exists,
@@ -181,7 +181,7 @@ settled.
    it.setCraftingRemainder(Item.of(i.bowl).item))` (unprefixed call, as potion_buckets.js lines 74-81 note). Find the
    list first: a one-off script logging every soup / salad / meal food whose `getCraftingRemainingItem()` is empty.
 3. Delete the canning.js TODO lines 94-99 once settled; say where the answer lives (cans.md).
-4. Optional flavour later (Creative Canning): Create sequenced assembly "fill then press the lid".
+4. Optional flavor later (Creative Canning): Create sequenced assembly "fill then press the lid".
 
 ### Decisions
 - Rely on Create's auto-shapeless (recommend) vs explicit mixing recipes.
@@ -193,17 +193,17 @@ settled.
 ---
 
 ## canning #10: Cosmetic can opener
-Status **Planned** / Work patcherMod / KubeJS / TODO `cans/canning #10`
+Status **Planned** / Work Creative Common / KubeJS / TODO `cans/canning #10`
 
 ### Goal
 A can opener item; while it is in the inventory, opening a can plays a sound.
 
 ### Now
-"Opening" happens in patcherMod `food/CanServings.finishServing` (line 152 on): a partial can elsewhere in the
+"Opening" happens in Creative Common `food/CanServings.finishServing` (line 152 on): a partial can elsewhere in the
 inventory is eaten first (`findOpenCan`, line 160); the source is a full can when `!isPartial(source)` and
 `maxServings(source) > 1`. KubeJS can't tell (the `foodEaten` event sees a copy with no NBT whether or not a can is
 opened). Canned Goods has only golem sounds; the pack has no `sounds.json` under `kubejs/assets/creativeengineering/`
-or patcherMod yet. No can opener id exists.
+or Creative Common yet. No can opener id exists.
 
 ### Build
 1. KubeJS: item `creativeengineering:can_opener` (cans.js or items/), key `i.can_opener` in item_dict's canning block,
@@ -211,7 +211,7 @@ or patcherMod yet. No can opener id exists.
    [can_tags.js](../../kubejs/data/creativedelight/kubejs/creativedelight/can_tags.js); a recipe (iron nugget +
    iron ingot, NCH `shaped`). Sound: `StartupEvents.registry('sound_event', e => e.create('creativeengineering:can_open'))`,
    `kubejs/assets/creativeengineering/sounds.json` + `sounds/can_open.ogg`.
-2. patcherMod `CanServings.finishServing`: before `afterServing` (line 163), `boolean opening = !level.isClientSide &&
+2. Creative Common `CanServings.finishServing`: before `afterServing` (line 163), `boolean opening = !level.isClientSide &&
    !isPartial(source) && maxServings(source) > 1;` then if `opening` and the inventory holds an item in the tag, play
    the sound at the player (`SoundSource.PLAYERS`, pitch 0.9-1.1). Look the sound up by id
    (`ForgeRegistries.SOUND_EVENTS.getValue`), no Java registration.
@@ -261,8 +261,8 @@ Generated files are never hand-edited. `canned_hoglin_feast` shares one can acro
 feast with several plate items.
 
 ### Tests
-- CN-10 (proposed; was CN-07) JEI shows a can recipe for each feast listed in the generator section.
-- CN-11 (proposed; was CN-08) Eat a canned pizza and a canned stuffed pepper can: serving values match the serving item.
+- [ ] **CN-10:** (proposed; was CN-07) JEI shows a can recipe for each feast listed in the generator section.
+- [ ] **CN-11:** (proposed; was CN-08) Eat a canned pizza and a canned stuffed pepper can: serving values match the serving item.
 
 ---
 

@@ -7,6 +7,7 @@
   "mixins": [
     "CropSeasonGrowHookMixin",
     "SereneSeasonsMeltThrottleMixin",
+    "SereneSeasonsSrmMeltMixin",
     "SereneSeasonsClockMixin",
     "SereneSeasonsTimeSkipMixin",
     "BetterDaysConfigMixin",
@@ -19,9 +20,7 @@
     "GrassSpreadSeasonMixin",
     "IWGrowthSeasonMixin",
     "IWGrassSpreadSeasonMixin",
-    "BotaniaGrassSeasonMixin",
-    "VineryGrassSlabSeasonMixin",
-    "VintageLushGrassSeasonMixin"
+    "BotaniaGrassSeasonMixin"
   ],
   "client": [
     "SereneSeasonsClientClockMixin",

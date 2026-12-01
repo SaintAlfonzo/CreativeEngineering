@@ -1,13 +1,12 @@
 // requires: creativedelight
-// Crop tags: crop parity soils and crops, hoe harvest area.
-// Moved from the pack's server_scripts/tags/blocktags.js and equipmenttags.js 2026-11-01 (wave 4), rows
-// unchanged. Only adds: running after the pack's tag scripts gives the same contents (nothing removes from these tags).
+// Crop tags: crop parity soils and crops, hoe harvest area. Only adds: running after the pack's tag scripts gives the
+// same contents (nothing removes from these tags).
 ServerEvents.tags('block', e => {
 	if (!global.CD) return
 	var t = global.tags
 	var item = global.item
 
-	// ── Crop parity (patcherMod crops/CropParity, feature_writeup/crops.md) ──
+	// ── Crop parity (Creative Common crops/CropParity, feature_writeup/crops.md) ──
 	// Soils that count as farmland for crops whose own check is hard-coded to vanilla farmland
 	// (tobacco via mixin/TobaccoPlacementMixin). Untilled Rich Soil stays out, as for every farmland crop.
 	t.add(e, 'creativedelight:crops/farmland_soils', [item.farmland, item.rich_farmland, item.fertile_soil])
@@ -16,8 +15,8 @@ ServerEvents.tags('block', e => {
 	// replant is a separate line in config/quark-common.toml "Harvestable Blocks".
 	t.add(e, 'creativedelight:crops/farmland_crops', item.tobacco_seeds)
 
-	// Farming batch 2026-11-07 (plan_farming_cooking_batch.md C1, Q1, Q13; briefs/farming_crops.md G8, G15, crops #4).
-	// G8: Quark's right-click never harvests or replants weeds (break them instead); also stops villagers replanting them.
+	// Farming batch (plan_farming_cooking_batch.md C1, Q1, Q13; briefs/farming_crops.md G8, G15, crops #4). G8: Quark's
+	// right-click never harvests or replants weeds (break them instead); also stops villagers replanting them.
 	if (global.has(item.weeds)) t.add(e, 'quark:simple_harvest_blacklisted', item.weeds)
 	// Q1: weeds can be hand-planted on Rich Farmland. Only WeedsBlock.mayPlaceOn reads this tag; natural weed growth
 	// stays on vanilla farmland only (IW block_growths owner block), so rich soils still never grow weeds by themselves.
@@ -29,13 +28,15 @@ ServerEvents.tags('block', e => {
 
 // Vine crops (plan_post_scratch_1115 C2, SQ-HOP-04): placing any block other than the vine's own into one of these
 // never replaces it (CD crops/VineCropReplace). Vines are replaceable plants in vanilla, so a stick, torch or block
-// clicked onto an unripe hops vine used to take its place.
+// clicked onto an unripe hops vine would take its place.
 ServerEvents.tags('block', e => {
 	if (!global.CD) return
 	var t = global.tags
 	var b = global.blocks
+	// G5 begin: filtered by global.has, then only handed to the tags helper
 	var vines = [b.hops_vine, b.jungle_grape_bush_red, b.jungle_grape_bush_white, b.vanilla_vine, b.vanilla_vine_plant,
 		b.mulberry_vine].filter(id => global.has(id))
+	// G5 end
 	if (vines.length) t.add(e, b.t_vine_crops, vines)
 })
 
@@ -44,7 +45,7 @@ ServerEvents.tags('item', e => {
 	var i = global.item
 
 	// Hoe harvest area: side of the square Quark's hoe right-click (harvest + replant) and hoe
-	// area break cover. Read by patcherMod crops.HoeHarvestArea, which also writes the
+	// area break cover. Read by Creative Common crops.HoeHarvestArea, which also writes the
 	// "Harvest area: NxN" tooltip. Any size 1x1 to 9x9 works; the largest tag wins. An even
 	// area reaches one block further toward where the player looks. A hoe in none of these
 	// keeps Quark's own 3x3 / 5x5 (config/quark-common.toml [tweaks.hoe_harvesting]).

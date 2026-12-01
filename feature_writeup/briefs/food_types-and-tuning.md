@@ -82,7 +82,7 @@ One pack-level Spice of Life server config that every new world gets, with the b
 - The benefit list must have exactly one entry per threshold or the extra entries are ignored.
 
 ### Tests
-- FO-32 (food.md 7): new single-player world, `serverconfig/solapplepie-server.toml` equals the pack file; after
+- [ ] **FO-32:** (food.md 7) new single-player world, `serverconfig/solapplepie-server.toml` equals the pack file; after
   step 1 no `Item is not food: largemeals` lines in the log.
 
 ---
@@ -147,7 +147,7 @@ to vanilla.
 - The golden cans' effects follow the source; recheck them after this row.
 
 ### Tests
-- FO-34 (proposed): AppleSkin on an Enchanted Golden Apple and an Enchanted Golden Cookie: 4 hunger, saturation 9.6;
+- [ ] **FO-34:** (proposed) AppleSkin on an Enchanted Golden Apple and an Enchanted Golden Cookie: 4 hunger, saturation 9.6;
   Golden Carrot 6 hunger, no Regeneration or Absorption (Nourishment 120 s stays), not edible at full hunger.
 
 ---
@@ -208,7 +208,7 @@ Ids from the 2026-10-30 recipe dump. Recipe types: smelting, smoking, campfire, 
 - The fried egg is the main `#forge:cooked_eggs` source; this widens it to every egg.
 
 ### Tests
-- FO-35 (proposed): JEI uses of Duck Egg and Emu Egg show Fried Egg (furnace, smoker, campfire, cooking-oil pot), the
+- [ ] **FO-35:** (proposed) JEI uses of Duck Egg and Emu Egg show Fried Egg (furnace, smoker, campfire, cooking-oil pot), the
   quiche, cake paste (mixer), echo cake base (compacting), ghast pudding; Egg still shows the chicken egg crate, Duck
   Egg doesn't.
 
@@ -380,7 +380,7 @@ Farmer's Delight ones are not in the dict yet (checked 2026-10-31): add `ef.comf
 - New `item_dict` keys need a restart before the tag and tuning scripts see them.
 
 ### Tests
-- FO-37 log: `[food tuning] ... changed` with no warnings; FO-38 AppleSkin on one food per type matches
+- [ ] **FO-37 log:** `[food tuning] ... changed` with no warnings; FO-38 AppleSkin on one food per type matches
   food_tuning.json; FO-39 `/dumpfood` + `food_catalog.py --report` shows no hard-rule breaks; FO-40 SoL tooltip on a
   meal shows the per-type value (client got the synced map).
 
@@ -443,7 +443,7 @@ stew, kangaroo stew, miso, strider moss stew, suspicious stew) need tag resoluti
 - Soup cans follow on the next `gen_can_types.py` run (section `soup`, mult 1.25).
 
 ### Tests
-- FO-41: `food_catalog.py --report soups` prints no flagged soup after the change; AppleSkin on Carrot Soup shows the
+- [ ] **FO-41:** `food_catalog.py --report soups` prints no flagged soup after the change; AppleSkin on Carrot Soup shows the
   new value.
 
 ---
@@ -498,7 +498,7 @@ three kept by the user 2026-10-22). food.md 3.5's ladder (1 to 26) was sized for
 - Max-health benefits rescale current health (`AttributeBenefit.applyTo`, unless First Aid is loaded) **(jar)**.
 
 ### Tests
-- FO-42 (proposed): fresh player, eat 10 then 16 different FD meals: no tier before the 10th food
+- [ ] **FO-42:** (proposed) fresh player, eat 10 then 16 different FD meals: no tier before the 10th food
   (`minFoodsToActivate`), 2 or 3 tiers after; the food book lists the 12 benefits.
 
 ---
@@ -703,7 +703,7 @@ raw-skewer downsides (worse food, poison chance; "nasty" hazard downside for chi
 | Row | What | Writeup | Open |
 |---|---|---|---|
 | `food/types-and-tuning #2` | Canned Goods food cans take their family's values (`gen_can_types.py`), `ceCanFood` flags both ways, Canned Food and Hot Hot Hotpot removed (fixed 2026-10-21) | [food.md](../food.md) 4.2 findings 1-2 | S+ C P; SQ-OF-01 to -03 passed 2026-10-22; Oculemonade / golden-can code effects left as is (can_parity CP-21, CP-22) |
-| `food/types-and-tuning #5` | Placed pie bites count as their slice, cakes via `placed_food_slices.json` (patcherMod `PlacedFoodSol`, 2026-10-22) | [food.md](../food.md) 4.2 finding 5 | S+ P; SQ-SOL-01 passed (FO-44); FO-43 (the bite) in game |
+| `food/types-and-tuning #5` | Placed pie bites count as their slice, cakes via `placed_food_slices.json` (Creative Common `PlacedFoodSol`, 2026-10-22) | [food.md](../food.md) 4.2 finding 5 | S+ P; SQ-SOL-01 passed (FO-44); FO-43 (the bite) in game |
 | `food/types-and-tuning #10` | Venison, chevon and passion fruit glazed duck removed; Abnormals Delight duck line wired to Untitled Duck Mod (2026-10-25, shipped 1.1.03) | [food_families.md](../food_families.md) 4.4 | S P; SQ-FF-01 PASSED 2026-10-31; FF-03, FF-05 in game; open: Maple Glazed Bacon has no source (remove with its can, or a recipe) |
 | `food/types-and-tuning #11` | Food tests FO-02 to FO-28: type tags, canned recipes, servings, fried eggs, egg stacks | [food.md](../food.md) 7 | S C P (all shipped 1.0.2 to 1.0.6; FO-02 counts from 2026-10-02) |
 | `food/types-and-tuning #15` | Comfort vs Nourishment split (R5, built 2026-10-27, CD jar in the 1.1.04 client payload) | [comfort_nourishment.md](../comfort_nourishment.md) 10 | S C P T; CNS-01 to CNS-08, SQ-CNS not run; left: `gen_can_types.py` on the 2026-10-30 dump (can_types.json is from 2026-10-27), the B.2 hand check |
@@ -717,7 +717,7 @@ raw-skewer downsides (worse food, poison chance; "nasty" hazard downside for chi
   a restart" -> DEPLOYED.
 - food.md 3.2 and 3.7 headings "(built, restart pending)" -> "(DEPLOYED with 1.0.2)".
 - food.md 3.5: the "ambiguous overload, prove it first" risk replaced by: both forms are in use and confirmed by the
-  10-20 dump; the consumer form keeps old flags.
+  2026-10-20 dump; the consumer form keeps old flags.
 - food.md 3.8: `#forge:eggs` 10 -> 12 items (duck, goose), with a pointer to this brief's rescan (Brewin' port ids).
 - food.md 3.9: the egg rule covers 12 eggs, not 10.
 - food.md 4.2 finding 4: Farmer's Respite is installed now, its entries apply; only `largemeals` is dead; unknown

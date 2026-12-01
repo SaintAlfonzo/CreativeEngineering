@@ -27,6 +27,17 @@ This file has three parts:
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=06ded0c435fc -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (In Progress 1, Testing 3), 1 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `ports/fungiport #2` | In Progress | S C T | Dump-driven steps and tuning |
+| `creativedelight/members #42` | Testing | S | Truffle dirt does not generate |
+| `ports/fungiport #1` | Testing | S~ C P T | Fungi Delight backport and integration |
+| `ui/effects #12` | Testing | C | Weak Stomach and Burrowing: drop the 'from' wording, add to the effect provider |
+<!-- generated:status_index end open_work -->
+
 | Part | Where | Status |
 |---|---|---|
 | Mod inventory (2 mushrooms, 2 colonies, truffle and truffle dirt, 2 huge mushrooms, inky goo veil, 32 items, 17 blocks, 2 cow entities, 2 effects, 3 potions, 34 recipe files, pig / wolf / hoglin / sniffer hooks) | §2 | reference, from `FungiDelight-1.20.1-1.3.jar` |
@@ -107,7 +118,7 @@ tag that includes sculk, is never used.
 
 | Mechanic | What it does upstream | 1.19.2 note |
 |---|---|---|
-| Inky Cap Cow, Morel Cow (`FDMCow extends MushroomCow`) | Mooshroom-style cow with its mushroom on its back. Shears: becomes a cow, drops 5 of its mushroom. Bowl: plain mushroom stew (inherited, red variant). Not changed by lightning. Breeds with any mooshroom (`MushroomCowMixin.canMate`); the calf takes the type of the parent whose breed goal spawns it (a Fungi parent gives its own type, a mooshroom parent a mooshroom). Two cows of the same type: 1 in 1024 calves is the other type. Tempted by wheat. Drops leather and beef as a cow. Spawn rule: vanilla mooshroom rule (mycelium below) | `MushroomCow` is the same shape in 1.19.2; the renderer layer reads `getMushroomBlockState()`. patcherMod's `MushroomCowWalkTargetMixin` covers subclasses |
+| Inky Cap Cow, Morel Cow (`FDMCow extends MushroomCow`) | Mooshroom-style cow with its mushroom on its back. Shears: becomes a cow, drops 5 of its mushroom. Bowl: plain mushroom stew (inherited, red variant). Not changed by lightning. Breeds with any mooshroom (`MushroomCowMixin.canMate`); the calf takes the type of the parent whose breed goal spawns it (a Fungi parent gives its own type, a mooshroom parent a mooshroom). Two cows of the same type: 1 in 1024 calves is the other type. Tempted by wheat. Drops leather and beef as a cow. Spawn rule: vanilla mooshroom rule (mycelium below) | `MushroomCow` is the same shape in 1.19.2; the renderer layer reads `getMushroomBlockState()`. Creative Common's `MushroomCowWalkTargetMixin` covers subclasses |
 | Pig food | Brown and red mushrooms, inky caps, morels, truffles added to `Pig.FOOD_ITEMS` (AT, `CompoundIngredient` wrap) | Veggies and Vintage wrap the same field; all three combine with the current value |
 | Truffle breeding | A pig bred with a truffle is flagged; on birth 50 % of litters get extra piglets (40 % one, 10 % two) | `BabyEntitySpawnEvent` exists in 1.19.2 |
 | Pig digging (`TruffleDiggingGoal`, goal 5) | An adult pig on the ground tries on 1 in 4000 ticks (`chancePigDigging` 2.5e-4). It targets the nearest podzol, mud, rooted dirt or truffle dirt with air above within 6 blocks, digs for 3 s, then: truffle dirt gives 1 to 3 truffles; anything else rolls `gameplay/pig_digging` (truffle 15, stick 35, bone meal 30, clay ball 20). **The block becomes coarse dirt either way, and `mobGriefing` is not checked.** Cooldown 2 min after a dig, 10 s after a give-up | The loot call uses 1.20's `LootDataManager` and `LootParams`; 1.19.2 has `getLootTables().get()` and `LootContext.Builder` |
@@ -252,7 +263,7 @@ Steps that match the Veggies or Vintage ports are only named; see [veggies_delig
 2. **Ids and tags in one place.** Every item in `item_dict.js`, blocks in the block dict; `#forge:mushrooms/*` and
    storage block tags as shipped; check the `#forge:mushrooms` users.
 3. **Mushroom parity.** Colonies like FD's (rich soil growth, cutting board, `#farmersdelight:mushroom_colony_growable_on`);
-   rows in [crops.md](crops.md); Quark and hoe-area behaviour as for FD colonies; WTHIT growth line for colonies.
+   rows in [crops.md](crops.md); Quark and hoe-area behavior as for FD colonies; WTHIT growth line for colonies.
 4. **Wild placement.** Fungi's 12 feature modifiers off through `disable_modifiers`; patches and colonies in
    `wild_crops.json` with the biome words in §2.2; huge mushrooms in `mushroom`; rooted dirt and truffle dirt in
    `coniferous` and `dark_oak`. `wild_crops.js` only places in `vegetal_decoration`, so it gains a per-rule `step`
@@ -292,8 +303,8 @@ fails to load. Game closed: `./gradlew :backportedFungi:installToMods :creativeC
 | Part | Where | Notes |
 |---|---|---|
 | Port jar `backportedFungi-1.3-ce-19.2-01` | `development/creativeDelight/members/fungi` (README lists every deviation) | No config (defaults hard-coded), no sniffer, advancements, Botany Pots, compost hook, Autumnity / Spawn tags, `has_*` biome tags, `#forge:alcohol` file; no biome modifiers or placed features (8 configured features ship). Fixes: inky patch on `inky_cap_placeable_on`; pig digging asks `getMobGriefingEvent` before digging and before changing the block (loot table call on the CHEST parameter set); veil capped at 16 (bone meal refused at the cap); Weak Stomach reads `#creativedelight:food_type/drink/alcohol`; Burrowing as `PotionBrewing.addMix` (AT); stews as `fungidelight:effect_stew` (Luck / Comfort / Haste, 160 ticks; upstream's numeric ids were Blindness, Saturation and 35). `MushroomCowMixin` deleted, `FDMCow` keeps lightning immunity, shearing, renderer. Trades and sounds kept |
-| Mooshroom family | patcherMod `mooshroom/MooshroomFamily`, `MushroomTypeSetter`, mixins `MushroomCowBreedingMixin`, `AnimalCanMateMooshroomMixin`; `SpawnTuning` `brown_chance` | Brown on NATURAL / CHUNK_GENERATION `SpecialSpawn` of `minecraft:mooshroom` by the biome's `brown_chance`; any two of red, brown, inky cap cow, morel cow breed, calf 50 % either parent's kind (vanilla 1/1024 mutation only for two same-type vanilla parents); the calf is the chosen parent's entity type. Fungi cows are found by entity id, so patcherMod does not depend on the port. Headless `pickCalf` test passed (400k rolls per pair). Mooblooms extend `Cow`, untouched |
-| Cow spawns | `mob_spawns.json` | `mooshroom_dark_forests` gains `brown_chance` 0.5; new `mooshroom_mushroom_fields` (factor 1, `brown_chance` 0.25); `inky_cap_cow_dark_forests` (2), `inky_cap_cow_mushroom_fields` (8), `morel_cow_dark_forests_swamps` (2), `morel_cow_mushroom_fields` (8), groups 3 to 4. `spawn_ground` is already met (`#minecraft:mooshrooms_spawnable_on` holds `#minecraft:dirt`). `spawns_by_biome.md` regenerated from the 10-23 dump |
+| Mooshroom family | Creative Common `mooshroom/MooshroomFamily`, `MushroomTypeSetter`, mixins `MushroomCowBreedingMixin`, `AnimalCanMateMooshroomMixin`; `SpawnTuning` `brown_chance` | Brown on NATURAL / CHUNK_GENERATION `SpecialSpawn` of `minecraft:mooshroom` by the biome's `brown_chance`; any two of red, brown, inky cap cow, morel cow breed, calf 50 % either parent's kind (vanilla 1/1024 mutation only for two same-type vanilla parents); the calf is the chosen parent's entity type. Fungi cows are found by entity id, so Creative Common does not depend on the port. Headless `pickCalf` test passed (400k rolls per pair). Mooblooms extend `Cow`, untouched |
+| Cow spawns | `mob_spawns.json` | `mooshroom_dark_forests` gains `brown_chance` 0.5; new `mooshroom_mushroom_fields` (factor 1, `brown_chance` 0.25); `inky_cap_cow_dark_forests` (2), `inky_cap_cow_mushroom_fields` (8), `morel_cow_dark_forests_swamps` (2), `morel_cow_mushroom_fields` (8), groups 3 to 4. `spawn_ground` is already met (`#minecraft:mooshrooms_spawnable_on` holds `#minecraft:dirt`). `spawns_by_biome.md` regenerated from the 2026-10-23 dump |
 | Mushroom spawn system (§5.1.1) | `mushroom_spawns.json` / `.js`, shared code `worldgen/_biome_rules.js`, CEConfig `[worldgen.systems] mushroomSpawns`, `tools/test_mushroom_spawns.sh` | Table below. FD brown / red colony rules moved here unchanged. Pack copies of the colony feature for inky cap and morel (dirt and podzol, not mycelium only). Cave mode: no light predicate in 1.19.2 placement, so vanilla's underground test (`surface_relative_threshold_filter` OCEAN_FLOOR_WG at most -13) after an `environment_scan` to a floor; colonies only over `#minecraft:mushroom_grow_block` or `#minecraft:dirt`; noise caves only (features accept `air`, carvers leave `cave_air`) |
 | Truffle dirt | `wild_crops.json` rules `rooted_dirt` (1 in 3) and `truffle_dirt` (every chunk, count 5), new per-rule `step` (`underground_ores`), `dark_oak` or `cold forest` (25 biomes) | Order relies on modifier id order (rooted before truffle): FGD-32 |
 | Items, tags | `item_dict.js` (32 + truffle pie + 3 tags), `cookingtags.js` | `#forge:mushrooms/inky_cap` (+ cooked cap, colony), `/morel` (+ colony), `/truffle`; all in `#forge:mushrooms`; 5 `#forge:storage_blocks/*`. Pack users of `#forge:mushrooms`: bone broth, veg wrap filling (fine) |
@@ -313,7 +324,7 @@ with the mean of brown and red):
 | cave patches (cave) | every overworld biome | inky 1024, morel 1024 (8 floor tries per rolled chunk) |
 | cave colonies (cave) | every overworld biome | 120 each, all four |
 
-Open values: pairing by colour instead of the mean (inky 1/1024, morel 1/2048 singles); swamp morel colonies borrow
+Open values: pairing by color instead of the mean (inky 1/1024, morel 1/2048 singles); swamp morel colonies borrow
 the dark-forest 1/60 (swamps have no FD colony); cave count 8 and 16-block scan are guesses, and `crops_by_biome.md`
 counts all 8 tries, so its cave rows read high; Terralith Mirage Isles has no `mushroom` / `dark_oak` word, so no
 Fungi mushrooms there (its mooshroom and Fungi cow spawns do apply). Surface heightmap MOTION_BLOCKING_NO_LEAVES
@@ -389,9 +400,9 @@ using the existing info-page route (step 18).
 
 - **Brown mooshrooms first:** 1.19.2 has `MushroomCow.MushroomType.BROWN` (vanilla makes one only from lightning
   on a red one). Check it in the pack's classes with `javap` and a lightning test (FGD-27) before anything else:
-  patcherMod and More Mooblooms must not strip it, and the Fungi cows (`FDMCow`) must still ignore lightning.
+  Creative Common and More Mooblooms must not strip it, and the Fungi cows (`FDMCow`) must still ignore lightning.
 - **Natural brown mooshrooms** in dark forests and mushroom fields: vanilla spawns only the entity type, so
-  patcherMod gets a `FinalizeSpawn` hook on `minecraft:mooshroom` (natural and chunk-generation spawns only, not
+  Creative Common gets a `FinalizeSpawn` hook on `minecraft:mooshroom` (natural and chunk-generation spawns only, not
   eggs or breeding) that sets the type to BROWN with the chance of a `mob_spawns.json` field
   (`brown_chance`, per rule). Start values: dark forest 1 in 2, mushroom fields 1 in 4. The existing
   `mooshroom_dark_forests` rule (weight 8) keeps its herd sizes.
@@ -401,7 +412,7 @@ using the existing info-page route (step 18).
   by `mob_spawns.json` rules (D7). Swamp cows need `spawn_ground` for `#mooshrooms_spawnable_on` as the dark
   forest rule does; the mushroom-fields mycelium rule stays.
 - **Breeding:** every mooshroom type breeds with every other (red, brown, inky cap, morel). Calf type: **50 % the
-  type of each parent**, rolled in `getBreedOffspring` through a patcherMod mixin that replaces both vanilla's
+  type of each parent**, rolled in `getBreedOffspring` through a Creative Common mixin that replaces both vanilla's
   red/brown rule and upstream's `MushroomCowMixin.canMate` + "parent whose goal fires" rule. The calf entity is
   the Fungi cow class or the vanilla one by the chosen type. Vanilla's 1 in 1024 red/brown mutation stays for two
   parents of the same vanilla type only; upstream's Fungi mutation is dropped. Mooblooms are a different class and
@@ -530,48 +541,46 @@ filter value against the live cave biomes, and the starting rates above (FGD-28)
 
 ## 8. In-game test suite (drafted)
 
-| ID | Test | Pass |
-|---|---|---|
-| FGD-01 | Game loads with the port; `/dumpall` lists 32 items, 17 blocks, 2 entities | no errors in `latest.log` |
-| ~~FGD-02~~ | moved to FGD-28 (biomes replaced by §5.1.1) | |
-| FGD-03 | Mushroom fields: both colonies, both huge mushrooms, both cows | present |
-| FGD-04 | Bone meal on a placed inky cap and morel in low light | huge form grows; veil hangs under the inky cap |
-| FGD-05 | Inky cap / morel on rich soil | becomes a colony |
-| FGD-06 | Colony on the cutting board; inky cap on the cutting board | 5 mushrooms; cleaned cap + ink sacs |
-| FGD-07 | Truffle dirt in a dark or cold forest under rooted dirt; mine with a shovel, with Fortune, with Silk Touch | 1 to 2 truffles, more with Fortune, the block with Silk Touch |
-| FGD-08 | Wolf truffle hunt: feed a tamed wolf a truffle near truffle dirt | walks to it, barks, scratches; truffle not used up |
-| FGD-09 | Pig digging (raise the chance in a test build or wait) on podzol | loot or truffles pop; block becomes coarse dirt; no "Parameters not allowed" loot error in `latest.log`; griefing case is FGD-33 |
-| FGD-10 | Breed pigs with a truffle 10 times | extra piglets in about half the litters |
-| FGD-11 | Pigs follow brown / red mushrooms, inky caps, morels, truffles | tempted and bred |
-| FGD-12 | Hoglin bred with truffles; piglin picks up a truffle | both work |
-| FGD-13 | Shear an Inky Cap Cow and a Morel Cow | cow left, 5 mushrooms |
-| FGD-14 | Bowl on a Fungi cow | mushroom stew |
-| ~~FGD-15~~ | moved to FGD-30 (breeding is 50 % either parent, §5.1.2) | |
-| FGD-16 | Eat a Cleaned Inky Cap, then drink a pack alcohol | Weak Stomach, then Nausea II, Poison II, Weakness II for 0:10 |
-| FGD-17 | Eat a Cleaned Inky Cap, then drink a water bottle and a potion | water: nothing; potion: the reaction |
-| FGD-18 | Brew Burrowing in a stand and in a Create mixer (awkward + truffle, + redstone, + glowstone) | all three in both |
-| FGD-19 | Burrowing I and II on dirt, gravel, sand vs stone | 1.5x and 2x on shovel blocks only |
-| FGD-20 | Each pot meal cooks; JEI shows every recipe | 7 pot meals, 3 grid meals |
-| FGD-21 | Eat each dish | values and effects as tuned (step 7) |
-| FGD-22 | Crates craft and uncraft; crate breaks drop the crate | 9 each way |
-| ~~FGD-23~~ | moved to FGD-35 (cap 16) | |
-| FGD-24 | Compost each item | chances as in `compost_values.js` |
-| FGD-25 | Mill an inky cap and a colony in Create | black dye as §2.6 |
-| FGD-26 | Dedicated server with the port, client joins | no missing-class or registry mismatch |
-| FGD-27 | Lightning on a red mooshroom; on an Inky Cap Cow; `javap` for BROWN | red becomes brown; Fungi cow unchanged |
-| FGD-28 | Explore dark forest, swamp, mushroom fields, caves (`/cdevplace`) | inky only in dark forest, mushroom fields, caves; morel also in swamps; Fungi forms rarer than brown/red; rare colonies of all four in caves |
-| FGD-29 | Dark forest and mushroom fields herds | brown mooshrooms at the set shares; Fungi cows rare; morel cow in swamps |
-| FGD-30 | Breed red x brown, inky x morel, red x inky 10 times each | calves are either parent's type, about 50 % each |
-| FGD-31 | Mushroom on rich soil; JEI info page | becomes the colony; page lists the four mushrooms |
-| FGD-32 | Truffle dirt in dark and cold forests; taiga that is neither | present only in the first two |
-| FGD-33 | Pig digging with `mobGriefing` true and false (Friendly Griefing loaded) | digs when true; nothing when false |
-| FGD-34 | Craft each of the 3 suspicious stews, eat | the named effect, not an arbitrary one; survives a restart with changed mod list |
-| FGD-35 | Inky Goo Veil under a tall overhang, bone meal repeatedly | stops at 16 segments |
-| FGD-36 | Eat durian, drink a potion, then an alcohol | Weak Stomach, reaction on the potion |
-| FGD-37 | JEI on Burrowing and Weak Stomach | mod description text shown |
-| FGD-38 | Bake a truffle pie | recipe in JEI, pie obtainable |
-| FGD-39 | Farmer level 3 and wandering trader; pig and wolf sounds | trades appear; sounds play |
-| FGD-40 | Seasons: inky cap, morel and colonies in winter | same behaviour as brown/red |
+- [ ] **FGD-01:** Game loads with the port; `/dumpall` lists 32 items, 17 blocks, 2 entities -> no errors in `latest.log`
+- [ ] ~~**FGD-02:**~~ moved to FGD-28 (biomes replaced by §5.1.1)
+- [ ] **FGD-03:** Mushroom fields: both colonies, both huge mushrooms, both cows -> present
+- [ ] **FGD-04:** Bone meal on a placed inky cap and morel in low light -> huge form grows; veil hangs under the inky cap
+- [ ] **FGD-05:** Inky cap / morel on rich soil -> becomes a colony
+- [ ] **FGD-06:** Colony on the cutting board; inky cap on the cutting board -> 5 mushrooms; cleaned cap + ink sacs
+- [ ] **FGD-07:** Truffle dirt in a dark or cold forest under rooted dirt; mine with a shovel, with Fortune, with Silk Touch -> 1 to 2 truffles, more with Fortune, the block with Silk Touch
+- [ ] **FGD-08:** Wolf truffle hunt: feed a tamed wolf a truffle near truffle dirt -> walks to it, barks, scratches; truffle not used up
+- [ ] **FGD-09:** Pig digging (raise the chance in a test build or wait) on podzol -> loot or truffles pop; block becomes coarse dirt; no "Parameters not allowed" loot error in `latest.log`; griefing case is FGD-33
+- [ ] **FGD-10:** Breed pigs with a truffle 10 times -> extra piglets in about half the litters
+- [ ] **FGD-11:** Pigs follow brown / red mushrooms, inky caps, morels, truffles -> tempted and bred
+- [ ] **FGD-12:** Hoglin bred with truffles; piglin picks up a truffle -> both work
+- [ ] **FGD-13:** Shear an Inky Cap Cow and a Morel Cow -> cow left, 5 mushrooms
+- [ ] **FGD-14:** Bowl on a Fungi cow -> mushroom stew
+- [ ] ~~**FGD-15:**~~ moved to FGD-30 (breeding is 50 % either parent, §5.1.2)
+- [ ] **FGD-16:** Eat a Cleaned Inky Cap, then drink a pack alcohol -> Weak Stomach, then Nausea II, Poison II, Weakness II for 0:10
+- [ ] **FGD-17:** Eat a Cleaned Inky Cap, then drink a water bottle and a potion -> water: nothing; potion: the reaction
+- [ ] **FGD-18:** Brew Burrowing in a stand and in a Create mixer (awkward + truffle, + redstone, + glowstone) -> all three in both
+- [ ] **FGD-19:** Burrowing I and II on dirt, gravel, sand vs stone -> 1.5x and 2x on shovel blocks only
+- [ ] **FGD-20:** Each pot meal cooks; JEI shows every recipe -> 7 pot meals, 3 grid meals
+- [ ] **FGD-21:** Eat each dish -> values and effects as tuned (step 7)
+- [ ] **FGD-22:** Crates craft and uncraft; crate breaks drop the crate -> 9 each way
+- [ ] ~~**FGD-23:**~~ moved to FGD-35 (cap 16)
+- [ ] **FGD-24:** Compost each item -> chances as in `compost_values.js`
+- [ ] **FGD-25:** Mill an inky cap and a colony in Create -> black dye as §2.6
+- [ ] **FGD-26:** Dedicated server with the port, client joins -> no missing-class or registry mismatch
+- [ ] **FGD-27:** Lightning on a red mooshroom; on an Inky Cap Cow; `javap` for BROWN -> red becomes brown; Fungi cow unchanged
+- [ ] **FGD-28:** Explore dark forest, swamp, mushroom fields, caves (`/cdevplace`) -> inky only in dark forest, mushroom fields, caves; morel also in swamps; Fungi forms rarer than brown/red; rare colonies of all four in caves
+- [ ] **FGD-29:** Dark forest and mushroom fields herds -> brown mooshrooms at the set shares; Fungi cows rare; morel cow in swamps
+- [ ] **FGD-30:** Breed red x brown, inky x morel, red x inky 10 times each -> calves are either parent's type, about 50 % each
+- [ ] **FGD-31:** Mushroom on rich soil; JEI info page -> becomes the colony; page lists the four mushrooms
+- [ ] **FGD-32:** Truffle dirt in dark and cold forests; taiga that is neither -> present only in the first two
+- [ ] **FGD-33:** Pig digging with `mobGriefing` true and false (Friendly Griefing loaded) -> digs when true; nothing when false
+- [ ] **FGD-34:** Craft each of the 3 suspicious stews, eat -> the named effect, not an arbitrary one; survives a restart with changed mod list
+- [ ] **FGD-35:** Inky Goo Veil under a tall overhang, bone meal repeatedly -> stops at 16 segments
+- [ ] **FGD-36:** Eat durian, drink a potion, then an alcohol -> Weak Stomach, reaction on the potion
+- [ ] **FGD-37:** JEI on Burrowing and Weak Stomach -> mod description text shown
+- [ ] **FGD-38:** Bake a truffle pie -> recipe in JEI, pie obtainable
+- [ ] **FGD-39:** Farmer level 3 and wandering trader; pig and wolf sounds -> trades appear; sounds play
+- [ ] **FGD-40:** Seasons: inky cap, morel and colonies in winter -> same behavior as brown/red
 
 ## 9. History
 
@@ -590,7 +599,7 @@ filter value against the live cave biomes, and the starting rates above (FGD-28)
 - 2026-10-23 (later): owner plan written (§5.1): own mushroom spawn system with cave mode, brown mooshrooms, 50 %
   mooshroom breeding, truffle placement in dark and cold forests, Friendly Griefing for pig digging, suspicious stew
   by effect name, veil cap 16, truffle pie, trades and sounds kept. Tests FGD-27 to FGD-40 added. Nothing built.
-- 2026-10-23 (build): §5.1 built (§4.0): port jar, patcherMod mooshroom family and `brown_chance`, cow spawn rules,
+- 2026-10-23 (build): §5.1 built (§4.0): port jar, Creative Common mooshroom family and `brown_chance`, cow spawn rules,
   mushroom spawn system with cave mode, truffle dirt rules, ids, tags, recipes, truffle pie, food types, cans (waiting
   on the dump), compost, JEED text, JEI info pages, changelog. FGD-02, FGD-15, FGD-23 retired into FGD-28, -30, -35.
   Offline checks (§7) pass. Live checks queued as SQ-FGD at the top of the scratch queue. Jars not installed.
@@ -606,3 +615,11 @@ filter value against the live cave biomes, and the starting rates above (FGD-28)
 
 - Lightning swaps mooshroom types both ways: red <-> brown, and Inky Cap Cow <-> Morel Cow (replaces "Fungi cows ignore lightning", FGD-27 expectation changes; `FDMCow` loses its lightning immunity and swaps instead).
 - New mushrooms (inky cap, morel): light levels and valid spawn locations match the vanilla mushrooms (FGD-28 cave filter follows vanilla; the "light at most 7" value is replaced). Rates stay lower than vanilla (new ones rarer).
+
+Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
+
+- 2026-10-25: Fungi Delight item tags (Creative Delight members #4, moved from the pack's server_scripts/tags/cookingtags.js 2026-10-25, rows unchanged) (kubejs/data/creativedelight/kubejs/fungidelight/tags.js)
+- 2026-10-25: Fungi Delight grid-meal moves and heatless routes: Creative Delight QoL-5 (creative_delight.md 8; moved from the pack's server_scripts/cooking/cooking.js 2026-10-25, rows unchanged) (kubejs/data/creativedelight/kubejs/fungidelight/cooking.js)
+- 2026-11-02: A Creative Delight member (folder moved here 2026-11-02): build and install through `:creativeDelight:` only (development/creativeDelight/members/fungi/build.gradle)
+
+Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-FGD-12m BATCH-FAULT (not judged: environment fault, qrun probe /reload dropped Chunky's commands; fixed in qdrive.py, rerun queued).

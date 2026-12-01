@@ -1,0 +1,7 @@
+{
+	"_comment": "Creative Flesh (plan_creative_flesh.md section 7, R14): Biomancy's list without biomancy:despoil; creativeflesh:harvesting replaces it.",
+	"replace": false,
+	"entries": [
+		"biomancy:cat_morning_gift"
+	]
+}

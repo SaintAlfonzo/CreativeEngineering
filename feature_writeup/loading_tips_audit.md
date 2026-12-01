@@ -8,13 +8,26 @@ and [plan_loading_tips_screens.md](plan_loading_tips_screens.md). First audit (2
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=75c26921b996 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Planned 1, In Progress 1, Testing 4), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `ui/loadingtips #2` | Planned | S C | Tip announcements in chat |
+| `ui/loadingtips #3` | In Progress | C | Creative Tips: the pack's own tips |
+| `ui/loadingtips #1` | Testing | S C | Loading screen tip bar and tip packs |
+| `ui/loadingtips #4` | Testing | C | Audit Loading Tips against pack changes |
+| `ui/loadingtips #5` | Testing | C | Tip ids, override packs, tips on every loading screen |
+| `ui/tooltips #16` | Testing | CQ-LTP-16 | Tooltip language: spyglass and bell lines |
+<!-- generated:status_index end open_work -->
+
 | Part | Status |
 |---|---|
 | Audit of the 335 effective tips (Loading Tips 321 + Creative Tips 14) against the pack | DONE 2026-11-14 |
 | Changes written to Creative Tips (override file, `kubejs/assets/creative_tips/loading_tips/tips.json`) | BUILT 2026-11-14: 213 effective tips, 319 ids in `remove`, 210 replacements; F3+T, no rebuild |
 | Loading Tips (`creativecommon` jar) | unchanged, still upstream verbatim |
 | Fact checks (section 3) | Open |
-| In game: LT-15 | Open |
+| In game: LTP-15 | Open |
 
 ## 1. Method and result
 
@@ -30,13 +43,13 @@ and [plan_loading_tips_screens.md](plan_loading_tips_screens.md). First audit (2
 - Checks after the write: no unknown or unmatched ids, longest tip 129 characters, no trailing period, no
   "now / new / no longer / changed".
 - Archive of the state before this audit (both files from the working tree and HEAD, and the generated list):
-  `/tmp/claude-1000/-home-[REDACTED]--local-share-atlauncher-instances-CreativeEngineering2/2bb72711-5d06-4617-8f48-c2173d7e8f5d/scratchpad/tips_archive_2026-11-14/`
+  `<scratchpad>/tips_archive_2026-11-14/`
   (session scratchpad, not kept). The repo copy is `tools/loading_tips_audit_1114/effective_before.tsv` (index, source,
   id, text) plus the decision table and apply script (`audit_decisions.py`, `audit_apply.py`), and git holds the
   files themselves.
 - Quark's Nerf Mending and Dimension Locked Elytra were turned off on 2026-11-14 (owner), after this audit first
-  applied them; the Mending and elytra tips (54, 98) describe vanilla behaviour again.
-- **A later pass will change more tips** (owner 2026-11-14). This audit fixed tips the pack makes wrong; a second
+  applied them; the Mending and elytra tips (54, 98) describe vanilla behavior again.
+- **A later pass will change more tips** (owner, 2026-11-14). This audit fixed tips the pack makes wrong; a second
   pass, describing the pack itself, will override more of them with the pack's own facts, for example golden and
   gilded foods (tip 68) and ice melting near light (tip 87). Those tips are true but generic until then. That pass
   joins the Creative Tips content plan ([plan_creative_tips.md](plan_creative_tips.md)) and edits entries by id.
@@ -63,11 +76,11 @@ The first tip keeps its id and takes the new text; the others go to `remove`.
 | 32 `lecterns_hold_books_for_reading` | 240 | A lectern holds a book anyone can read and sends a redstone pulse on each page turn | same block |
 | 34 `hoppers_move_items_between_containers` | 242 | Hoppers pull items from above, push into the container they face and stop while powered | same block |
 | 37 `axolotls_help_fight_guardians_and_grant` | 285 | Axolotls play dead to heal, and killing a mob one is fighting gives you Regeneration | same mob |
-| 42 `spyglasses_zoom_in_on_the_horizon` | 293 | Spyglasses, made from amethyst and copper, zoom in on distant things | recipe and use |
+| 42 `spyglasses_zoom_in_on_the_horizon` | 293 | Spyglasses, made from amethyst and copper, can be used to zoom in on distant things | recipe and use |
 | 43 `goats_can_ram_you_off_cliffs` | 214 | Goats can ram you off cliffs, and a Goat that rams a hard block drops a goat horn | same mob |
-| 44 `frogs_eat_small_slimes_and_magma_cubes` | 210, 211, 212, 213 | Frogs eat small Slimes for slimeballs and small Magma Cubes for froglight in the Frog's colour, set by its biome | five fragments of one feature |
+| 44 `frogs_eat_small_slimes_and_magma_cubes` | 210, 211, 212, 213 | Frogs eat small Slimes for slimeballs and small Magma Cubes for froglight in the Frog's color, set by its biome | five fragments of one feature |
 | 48 `pumpkins_need_space_to_grow` | 49 | Pumpkins and melons need a free dirt, grass or farmland block beside the stem to grow | sister crops |
-| 51 `bells_alert_villagers_to_raids` | 171 | Ring a bell, by hand or with an arrow, to send villagers indoors and make nearby raiders glow | same block |
+| 51 `bells_alert_villagers_to_raids` | 171 | Ring a bell, by hand or with a projectile, to send villagers indoors and make nearby raiders glow | same block |
 | 60 `blast_protection_reduces_explosion_damage_and` | 61, 62 | Protection, Fire, Blast and Projectile Protection exclude each other; each specific one guards best against its own damage | exclusive family |
 | 64 `respiration_iii_lets_you_breathe_longer` | 57, 65, 274 | Underwater, Respiration and turtle shells add breath, Aqua Affinity restores mining speed and Depth Strider speeds you up | underwater gear family |
 | 66 `ender_pearls_teleport_you_instantly` | 105 | A thrown ender pearl teleports you where it lands, costs a little health and sometimes spawns an Endermite | cost and side effect |
@@ -78,7 +91,7 @@ The first tip keeps its id and takes the new text; the others go to `remove`.
 | 90 `water_cannot_be_placed_in_the_nether` | 91 | Water cannot be placed in the Nether, except in a cauldron | counter case |
 | 92 `sponge_blocks_soak_up_nearby_water` | 93 | A sponge soaks up to 256 water blocks; dry a wet one in a furnace or by placing it in the Nether | Quark Sponges Better (256, vanilla 64) |
 | 94 `conduits_require_a_prismarine_frame` | 273 | A conduit in a prismarine frame gives Conduit Power underwater, and a full frame makes it attack hostile mobs | same block |
-| 95 `beacons_require_a_pyramid_base` | 192, 304 | A beacon's pyramid size unlocks effects, a richer base block strengthens them, payment sets the range, glass colours the beam | Better Beacons base amplifier and payment range; three beacon fragments |
+| 95 `beacons_require_a_pyramid_base` | 192, 304 | A beacon's pyramid size unlocks effects, a richer base block strengthens them, payment sets the range, glass colors the beam | Better Beacons base amplifier and payment range; three beacon fragments |
 | 98 `elytra_let_you_glide_through_the_sky` | 270 | Elytra let you glide from a height; repair them with phantom membrane | same item (Quark Dimension Locked Elytra turned off 2026-11-14) |
 | 100 `shulker_boxes_are_portable_chests` | 101 | Shulker boxes keep their items when broken; craft them from shulker shells, dropped by Shulkers in End Cities | 101 was wrong (shells drop from Shulkers, not cities) |
 | 104 `silverfish_spawn_from_infested_blocks_and` | 186 | Silverfish come from spawners and from infested blocks, which look like stone but break fast | dup |
@@ -126,7 +139,7 @@ The first tip keeps its id and takes the new text; the others go to `remove`.
 
 | # | Before | After | Why |
 |---|---|---|---|
-| 3 | Gold tools mine faster than diamond, are easy to enchant, and naturally apply Fortune or Looting. Unfortunately they aren't very durable | Gold tools mine faster than diamond, enchant well and carry Fortune II or Looting II, but wear fast and mine only what iron can | Quark Gold Tools Have Fortune (level 2, harvest level 2); cut flavour 'Unfortunately'; adds the harvest limit |
+| 3 | Gold tools mine faster than diamond, are easy to enchant, and naturally apply Fortune or Looting. Unfortunately they aren't very durable | Gold tools mine faster than diamond, enchant well and carry Fortune II or Looting II, but wear fast and mine only what iron can | Quark Gold Tools Have Fortune (level 2, harvest level 2); cut flavor 'Unfortunately'; adds the harvest limit |
 | 4 | Beds explode when used outside the Overworld | Beds set your spawn in the Overworld and explode in any other dimension | adds the use, sister of the respawn anchor tip |
 | 13 | Zombies burn in sunlight | Zombies, Skeletons and Phantoms burn in sunlight; a helmet, water or shade saves them, and Husks never burn | counter cases (helmet, water, Husk) and sister mobs |
 | 14 | Creepers are afraid of cats | Creepers run from cats and Ocelots, and Phantoms keep away from cats | sister cases |
@@ -311,7 +324,7 @@ The tip is applied as written; check it in game or in code, and fix the tip if t
 | 19 | Milk removes all potion effects | milk vs Tipsy (alcohol.md 2.4 says milk removes one Tipsy level; doc may be old) |
 | 50 | Campfires place unlit and cook four items; rain puts one out unless a coal or charcoal block is under it | campfire kindling (CT-098) will change this tip |
 | 60 | Protection, Fire, Blast and Projectile Protection exclude each other; each specific one guards best against its own damage | Allurement may relax protection exclusivity |
-| 95 | A beacon's pyramid size unlocks effects, a richer base block strengthens them, payment sets the range, glass colours the beam | Better Beacons payment range and base amplifier wording |
+| 95 | A beacon's pyramid size unlocks effects, a richer base block strengthens them, payment sets the range, glass colors the beam | Better Beacons payment range and base amplifier wording |
 | 106 | Wandering Traders offer exotic items | wandering_trader changes and MCA inn traders |
 | 156 | Raw fish heals injured cats | Cozy's Improved Cats healing foods |
 | 302 | Wither Skeletons spawn only in Nether Fortresses and sometimes drop their skull | Wither Skeleton spawns outside fortresses (YUNG's, worldgen) |
@@ -322,7 +335,7 @@ The tip is applied as written; check it in game or in code, and fix the tip if t
 
 | ID | Setup | Action | Expected |
 |---|---|---|---|
-| LT-15 | client | F3+T or start the game, load a world | `latest.log` loading tips line: 213 tips, no unmatched id; tips read as section 2 |
+| LTP-15 | client | F3+T or start the game, load a world | `latest.log` loading tips line: 213 tips, no unmatched id; tips read as section 2 |
 
 
 Scratch run r1115 (2026-11-15, [scratch_run_2026-11-15.md](testing/scratch_run_2026-11-15.md) 8): SQ-QN-01 PASS (Mending repairs in full, Quark Nerf Mending off), SQ-QN-02 PASS (elytra glide in the Overworld, Dimension Locked Elytra off; hand feel left to the owner): tips 54 and 98 match the game.

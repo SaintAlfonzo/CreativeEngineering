@@ -8,15 +8,25 @@ save) not run; not played** (section 4.9; deep scan 2026-11-02): Nether's Deligh
 `MyNethersDelight-1.20.1-1.10.4-backport.1.jar` (a separate, larger mod, mod id `mynethersdelight`). Neither runs on 1.19.2
 as is. Plan row: `largecontent/mod-additions #16`, `#17` in [todo/TODO.md](todo/TODO.md).
 
-**Licence:** Nether's Delight is MIT (owner-supplied 2026-10-25; checked 2026-11-01 against the repository's 1.19 branch `LICENSE`, "Copyright (c) 2022 Umpaz", whole repository, no separate asset licence). My Nether's Delight: not stated.
+**Licence:** Nether's Delight is MIT (owner-supplied 2026-10-25; checked 2026-11-01 against the repository's 1.19 branch `LICENSE`, "Copyright (c) 2022 Umpaz", whole repository, no separate asset license). My Nether's Delight: not stated.
 
-## 1. Decisions (user, 2026-10-25)
+## 0. At a glance
+
+<!-- generated:status_index begin open_work sha1=a30d8bb137fb -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 2 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `largecontent/mod-additions #16` | Testing | S~ C P | Nether's Delight 4.0 changes on the installed 3.1 |
+<!-- generated:status_index end open_work -->
+
+## 1. Decisions (owner, 2026-10-25)
 
 - **My Nether's Delight is not ported and not added.** Its overlap with Nether's Delight (fungus colonies, trophies,
   stuffed hoglin, hoglin hide / loin, strider slice, propelplant vs powdery cannon, stoves, soils) is not resolved by
   porting it; the jar stays in `DecompiledMods/` for reference only. No `mod_sides.md` row.
 - **Nether's Delight 3.1 stays the installed mod**; the 4.0 changes below are carried over to it by data and code.
-- **2026-11-01 (owner): Nether's Delight ships as a member of Creative Delight** (not patcherMod), pointed at the current
+- **2026-11-01 (owner): Nether's Delight ships as a member of Creative Delight** (not Creative Common), pointed at the current
   Farmer's Delight systems (the `farmers` member and the pack's FD 1.2.4 + 1.3.4-backport setup). The 3.1 jar stays the
   installed mod (MIT, never repacked); the member is an additions overlay like `enders_additions`: Java (the flower pot
   block, the colony mixin) in a new member `nethersAdditions`, scripts in CD `kubejs_startup/nethersdelight/` (a
@@ -45,8 +55,8 @@ as is. Plan row: `largecontent/mod-additions #16`, `#17` in [todo/TODO.md](todo/
 | Move | `stuffed_hoglin` cooking recipe: `nethersdelight/recipes/cooking/` -> `farmersdelight/recipes/cooking/` |
 | Move | `netherite_machete_smithing` recipe: `nethersdelight/` -> `minecraft/` |
 | Move | recipe advancements regrouped into category folders (the pack drops all advancements, so no effect) |
-| Behaviour | Fungus Colony (section 4.4): growth chance 1 in 5 -> 1 in 4 and runs through the Forge crop-growth hook; off rich soul soil a colony needs light below 13 to stay. Missed by the first survey, which filed it as code only |
-| Code only | Blackstone Stove now extends new `AbstractStoveBlock` / `AbstractStoveBlockEntity`; registry split into `NDFeatures`, `NDConfiguredFeatures`, `NDPlacements`, `NDBiomeModifiers`; `NDRecipes` inner classes; creative tab class `NDCreativeTab`; shared `PropelplantBlock`; Fungus Colony own survive check (behaviour, see the row above); stove inventory saved as vanilla `Items` instead of Forge `Inventory` (matters only to a jar swap) |
+| Behavior | Fungus Colony (section 4.4): growth chance 1 in 5 -> 1 in 4 and runs through the Forge crop-growth hook; off rich soul soil a colony needs light below 13 to stay. Missed by the first survey, which filed it as code only |
+| Code only | Blackstone Stove now extends new `AbstractStoveBlock` / `AbstractStoveBlockEntity`; registry split into `NDFeatures`, `NDConfiguredFeatures`, `NDPlacements`, `NDBiomeModifiers`; `NDRecipes` inner classes; creative tab class `NDCreativeTab`; shared `PropelplantBlock`; Fungus Colony own survive check (behavior, see the row above); stove inventory saved as vanilla `Items` instead of Forge `Inventory` (matters only to a jar swap) |
 | 1.20 syntax | loot modifier condition `minecraft:alternative` -> `alternatives` (not applicable to 1.19.2) |
 
 No food value, item, loot-modifier or vanilla loot-table change; `minecraft:entities/hoglin` is identical to 3.1.
@@ -55,7 +65,7 @@ No food value, item, loot-modifier or vanilla loot-table change; `minecraft:enti
 
 About 120 blocks and items (Blazier, ghast foods, eggs, bread and toast, sausages, hotdogs, magma cake, stone cabinets,
 powdery cannon wood set, 2 effects, Curse of Poaching, piglin and bastion loot, config screen). Needs Farmer's Delight
-1.3.2; Miner's Delight, Brewin' and Chewin' and Farmer's Respite optional. Its tags list Nether's Delight items as optional,
+1.3.2; Miner's Delight, Brewin' & Chewin' and Farmer's Respite optional. Its tags list Nether's Delight items as optional,
 so it is meant to run beside it. If both ran: hoglin and strider drops would double up (Nether's Delight replaces the vanilla
 tables, MND adds its own through loot modifiers), two hoglin hides, two strider slices, two explosive cane patches in
 crimson forests. Not pursued.
@@ -64,7 +74,7 @@ crimson forests. Not pursued.
 
 Owner, 2026-10-25: document only, build nothing. Two questions decide the build and are open:
 
-- **Delivery path.** (A) An overlay on 3.1 (patcherMod plus KubeJS, recommended): small, one patcherMod rebuild. (B) A
+- **Delivery path.** (A) An overlay on 3.1 (Creative Common plus KubeJS, recommended): small, one Creative Common rebuild. (B) A
   backport jar of 4.0 (MIT, so allowed) replacing 3.1, like Backported Vinery: every change comes native, but 4.0's colony
   extends Farmer's Delight 1.3's `MushroomColonyBlock` (the pack runs FD 1.2.4), so that class needs a copy or shim, and
   the stove's save format change loses the items in existing stoves (rule: no conversions).
@@ -78,7 +88,7 @@ The steps below assume (A) and display-name-only renames.
 3.1 already ships `blockstates/potted_mimicarnation.json`, `models/block/potted_mimicarnation.json` and
 `loot_tables/blocks/potted_mimicarnation.json`, but registers no block. Steps:
 
-1. patcherMod: a `DeferredRegister<Block>` under namespace `nethersdelight` registers `potted_mimicarnation` as
+1. Creative Common: a `DeferredRegister<Block>` under namespace `nethersdelight` registers `potted_mimicarnation` as
    `new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, NDBlocks.MIMICARNATION, copy of Blocks.POTTED_POPPY)`.
    Forge logs one "alternative prefix" warning for it. In common setup, call
    `((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(mimicarnation id, potted)` inside `enqueueWork`.
@@ -103,7 +113,7 @@ re-add the same recipe as `farmersdelight:cooking/stuffed_hoglin`; the same for 
 -> `minecraft:netherite_machete_smithing`. Check first that nothing in `kubejs/` or the Creative Delight members refers to
 the old ids (grep). The advancement regroup is moot (the pack drops advancements).
 
-### 4.4 Fungus Colony (behaviour, mixin on `umpaz.nethersdelight.common.block.FungusColonyBlock`)
+### 4.4 Fungus Colony (behavior, mixin on `umpaz.nethersdelight.common.block.FungusColonyBlock`)
 
 | | 3.1 | 4.0 |
 |---|---|---|
@@ -125,7 +135,7 @@ Player-visible, so it gets a changelog bullet when built.
 ### 4.6 Skipped under (A)
 
 Stove base classes, feature registry split, `NDRecipes` inner classes, `NDCreativeTab`, shared `PropelplantBlock`: refactors
-with no behaviour change. 1.20 loot condition syntax: not applicable to 1.19.2.
+with no behavior change. 1.20 loot condition syntax: not applicable to 1.19.2.
 
 ### 4.7 Tests (to write when built)
 
@@ -194,3 +204,12 @@ Tests: SQ-NDM in testing/scratch_queue.md (the 4.7 rows plus the load check of c
 2026-11-02 (`perf/runs/r1102b/s3/judged.md`): SQ-NDM-01, -02, -03, -04 (real PASS), -06, -07 PASS; -05 OPEN (the broken
 open-sky colony's drop not proven; hand or probe addition); -08 (3.1 save) not run. The mod-list name is a client check: CQ-NDM-01 (names, potted render, JEI; deep scan 2026-11-02).
 
+### 4.10 Cooked Nether Wart dishes (`dishes/meals #59`, owner 2026-11-17; built 2026-11-17)
+
+CD `nethersdelight/recipes.js`. Strider Moss Stew: the Cooking Pot takes nether wart (`#forge:crops/nether_wart`) in
+place of the second warped fungus (200 ticks, 1.0 xp, bowl); heatless shapeless craft (`_manual_only`): Roll Delight's
+Cooked Nether Wart (brings the bowl), warped fungus, crimson fungus, crimson roots, 2 raw strider. Warped Moldy Meat:
+Cooked Nether Wart in place of the bowl. The Nether Skewer is unchanged. The Cooked Nether Wart's bowl is carried into
+the dish (owner, 2026-11-17, plan_post_scratch_1115 G11): both grid crafts hand no bowl back (KubeJS `consumeIngredient`
+on the Cooked Nether Wart slot; `F.mealCraft` returns its recipe for this). Other Cooked Nether Wart recipes (Nether Roll)
+still hand the bowl back. Queue SQ-BBQ-11 to -13 (rows/BBQ.qb section 2).

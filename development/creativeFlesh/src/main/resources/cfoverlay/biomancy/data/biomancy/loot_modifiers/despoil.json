@@ -1,0 +1,8 @@
+{
+	"_comment": "Creative Flesh (plan_creative_flesh.md section 7): switched off; creativeflesh:harvesting replaces it. A never-true condition in case another list still names it.",
+	"type": "biomancy:despoil",
+	"conditions": [
+		{"condition": "minecraft:random_chance", "chance": 0.0}
+	],
+	"weights": {"biomancy_mob_claw": 0, "biomancy_mob_fang": 0, "biomancy_mob_gland": 0, "biomancy_mob_marrow": 0, "biomancy_mob_sinew": 0, "biomancy_toxin_gland": 0, "biomancy_volatile_gland": 0, "biomancy_withered_mob_marrow": 0}
+}

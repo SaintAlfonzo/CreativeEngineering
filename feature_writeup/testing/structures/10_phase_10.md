@@ -5,7 +5,7 @@
 
 ## 1. Setup
 
-- **Server and world:** the same scratch server (patcherMod 1.0.7 jar, whose worldgen equals 1.0.8's). It ran the
+- **Server and world:** the same scratch server (Creative Common 1.0.7 jar, whose worldgen equals 1.0.8's). It ran the
   instance's own toml (density 1, logs at their defaults), so the times are the pack's own. Seed 8675309, a fresh
   world.
 - **JFR:** set up as in `server/LaunchServer.sh` (stackdepth 256, `perf/ce-server.jfc`), with `maxsize` cut to 2 GB
@@ -54,7 +54,7 @@ Distant Horizons' LOD builder threads took 34.9% of all CPU samples during the p
 
 ## 3. Findings (no bugs)
 
-- **Structure starts are rebuilt about 16 times per chunk** (up to 23). This is the placement-priority neighbour
+- **Structure starts are rebuilt about 16 times per chunk** (up to 23). This is the placement-priority neighbor
   pass and the meta predictions, which M7 also saw as doubled earth-fill lines. The repeats are almost free (the
   whole stage is 6.4%), but every rebuild also reruns the earth-fill terrain prediction, about 4% of worldgen CPU.
 - **twigs' obelisk `canGenerate`** costs 3.1% of worldgen CPU by itself. The obelisk is in `group/nether_ruins`;

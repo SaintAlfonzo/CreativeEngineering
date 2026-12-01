@@ -6,6 +6,8 @@ directly; nothing regenerates this file.
 
 ## 0. At a glance
 
+**README index entry, moved here 2026-11-16 (owner ruling D6).** Feature: Can parity worksheet (hand-kept: one row per food in each canning family; want, can name, sliced input, implemented, texture, recipe, audit, effects; h/s columns postponed). Status: **BROKEN: r1103 2026-11-03 SQ-VNG-01 FAILED (four Vintage pickling recipes still take the merged-away vinegar bottle); SQ-CNP-01, SQ-VNG-02 PASS.** worksheet written 2026-10-13; can values, recipes and removals scratch server PASSED 2026-10-22 (SQ-OF-00 to SQ-OF-03, after a trade fix; CP-09, CP-15 to CP-22 in game); raw can removals, White Strawberries can and Cactus Flesh rename not run in game (CP-01 to CP-05)
+
 | Part | Status |
 |---|---|
 | Raw veggie / fruit / meat cans (hand-written, [cans.js](../development/creativeDelight/src/main/resources/kubejs_startup/creativeengineering/cans.js)) | 2026-10-13: removed mint, acorn, grapes, mite crust, raw ham/chevon/hoglin/kangaroo/moose/bison/bunfungus; White Strawberries got their own can; Canned Cactus is now Canned Cactus Flesh (and the item Cactus Chunk is renamed Cactus Flesh). Not run in game (CP-01 to CP-05) |
@@ -38,7 +40,7 @@ directly; nothing regenerates this file.
 - **Item**: name and id. Every food of the family's types in [food_types.json](../kubejs/generation_scripts/food/food_types.json)
   is listed, including the ones that will never be canned. Sliced forms are folded into their whole item's row.
 - **Can**: the can's display name (can differ from the input: Cactus Flesh -> Canned Cactus Flesh, pie slices -> pie filling).
-  Several items can share one can (bell pepper colours, bananas, hoglin plates).
+  Several items can share one can (bell pepper colors, bananas, hoglin plates).
 - **Alt input (sliced)**: the sliced form, and whether the can's recipe takes it (`Raw Chicken Cuts: no`).
 - **Impl**: the can item is registered (cans.js, the generated block, or a reused Canned Goods can).
 - **Texture**: the can has its own sprite (a reused Canned Goods can, or a sprite from `textureswapper/canned/newcan`).
@@ -345,7 +347,6 @@ Same section as cooked meat (cooked_meat in can_types.json).
 | x | Surströmming `vintagedelight:surstromming` (configured; waits on /dumpfood with Vintage loaded) | Canned Surströmming | - | - | - | - | - | x | - | 9 / 15.3 | 45 / 76.5 | 54 / 91.8 | 120% / 120% | 100% / 100% |
 | / | Cooked Crab Leg `quark:cooked_crab_leg` (not canned, removed 2026-10-13) | n/a | n/a | - | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 | / | Cooked Lobster Tail `alexsmobs:cooked_lobster_tail` (not canned, removed 2026-10-13) | n/a | n/a | - | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
-| / | Kippers `brewinandchewin:kippers` | Canned Kippers | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
 
 ### 2.9 Bread <a id="bread"></a>
 
@@ -597,7 +598,7 @@ three stuffed hoglin plates share one Hoglin Feast can (block nethersdelight:stu
 ### 2.15 Drinks <a id="drink"></a>
 
 Placeholder goal: 4 -> 4 servings. Honey reuses Canned Goods' can (its code clears poison); Canned Powdered Milk takes 4
-milk buckets, 1 hunger, always edible, clears every effect.
+milk buckets (any milk, iron or wooden, since 2026-11-21), 1 hunger, always edible, clears every effect.
 
 | Want | Item | Can | Input (basic / +additive) | Alt input (sliced) | Impl | Texture | Recipe | Food audit | Effects | Food h/s | Craft sum h/s | Canned h/s | In -> out | Out vs target |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -637,6 +638,9 @@ milk buckets, 1 hunger, always edible, clears every effect.
 | / | Kiwi Juice `fruitsdelight:kiwi_juice` | Canned Kiwi Juice | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
 | / | Lavender Tea `delightful:lavender_tea` | Canned Lavender Tea | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
 | / | Lemon Juice `fruitsdelight:lemon_juice` | Canned Lemon Juice | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
+| / | Lemonade `creativedelight:lemonade` | Canned Lemonade | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
+| / | Blue Lemonade `creativedelight:blue_lemonade` | Canned Blue Lemonade | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
+| / | Pink Lemonade `creativedelight:pink_lemonade` | Canned Pink Lemonade | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
 | / | Lychee Cherry Tea `fruitsdelight:lychee_cherry_tea` | Canned Lychee Cherry Tea | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
 | / | Mango Milkshake `fruitsdelight:mango_milkshake` | Canned Mango Milkshake | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
 | / | Mango Tea `fruitsdelight:mango_tea` | Canned Mango Tea | n/a | - | - | - | - | - | - | - | - | - | n/a | n/a |
@@ -1213,7 +1217,7 @@ Settled 2026-10-20. "Decided" means the rule is fixed; none of it is built yet e
 |---|---|---|
 | Pumpkin | Fruit: moved to canning.js's raw fruit section, 3 servings, 4 slices or 3 + sugar or honey (recipe id `canned_pumpkin_sugar`, was `canned_pumpkin_salt`). Slices only: the whole pumpkin is a block, not a food | BUILT 2026-10-20, not run in game |
 | White strawberries | Same ratio as normal strawberries (the old 3 / 2 + sugar), with a much higher boost to the per-serving nutrition and saturation (raw item is 5 hunger, 0.05). Numbers set 2026-10-21 from the audit: own serving 7 hunger, 5 saturation points (Fruit Meal 5 / 3), 3 servings: in -> out 140% hunger (the family's usual is 125%, normal strawberries 83%) | BUILT 2026-10-21, not run in game |
-| Bananas | Merged: Alex's Mobs bananas stay out of the can. Any behaviour or recipe the Alex's Mobs banana had (can, slices) is replicated for the Neapolitan banana | decided, not built |
+| Bananas | Merged: Alex's Mobs bananas stay out of the can. Any behavior or recipe the Alex's Mobs banana had (can, slices) is replicated for the Neapolitan banana | decided, not built |
 | Raw meat "half can" | Was: a slice recipe that needed more than 8 items took 8 and made a can with fewer servings (8 Raw Chicken Cuts -> 2/4). Removed: no recipe makes a partly full can ([4.2](#slice-family-rule)) | superseded 2026-10-20 |
 | Sliced and whole meats | Every can whose whole item and slice are both edible takes either, in the same slots at the whole item's count ([4.2](#slice-family-rule)). Slicing first is the 2x+ boost: one whole item cuts into 2 or more slices | BUILT 2026-10-20, not run in game |
 | Partial cans as pie input | Not allowed. Filling + pie crust -> pie requires a full filling can; an opened can no longer makes a pie (NCH `cans { whole }`: the recipe's result checks `CanServings.isPartial`) | BUILT 2026-10-21, not run in game (CP-23) |
@@ -1814,7 +1818,7 @@ at Canned Goods' beetroot can any more (it was the fallback until 2026-10-21).
 - [ ] **CP-03 cactus flesh:** the Delightful cactus piece reads "Cactus Flesh"; it cans into "Canned Cactus Flesh"
   (4, or 2 + salt/bone broth).
 - [ ] **CP-04 servings:** eat one Canned White Strawberries and one Canned Cactus Flesh -> bar shows 2/3 and 1/2.
-- [ ] ~~CP-05 cooked cuts still canned~~ superseded: their cooked cans were removed too (CP-07).
+- [ ] ~~**CP-05 cooked cuts still canned:**~~ superseded: their cooked cans were removed too (CP-07).
 - [ ] **CP-06 can sprites:** JEI search "Canned" -> the 19 raw veggie/fruit cans, Canned Fish, Canned Cooked Salmon,
   Canned Mushrooms show their newcan sprites (no purple/black missing texture); Canned Cactus Flesh, White Strawberries,
   the raw meat cans and the generated cans still show the beetroot can. (Superseded by CP-08 for the group sprites.)
@@ -1824,7 +1828,7 @@ at Canned Goods' beetroot can any more (it was the fallback until 2026-10-21).
 - [ ] **CP-08 sprites:** Canned Raw Beef / Mutton / Pork / Cod / Salmon and Canned Cranberries show their own sprites;
   Canned Raw Chicken and Raw Rabbit show the raw beef can, Canned Cactus Flesh the carrot can, Canned White
   Strawberries and the new fruit cans the apple can, Canned Raw Pike (etc.) the raw salmon can. No missing textures.
-- [ ] **CP-09 sliced inputs (2026-10-20)** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-01, SQ-OF-02, no recipe makes a partly full can; JEI, eating: in game): 5 Minced Beef, 5 Raw Beef, or a mix -> a full Canned Raw Beef; 8 Raw Chicken
+- [ ] **CP-09 sliced inputs (2026-10-20):** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-01, SQ-OF-02, no recipe makes a partly full can; JEI, eating: in game) 5 Minced Beef, 5 Raw Beef, or a mix -> a full Canned Raw Beef; 8 Raw Chicken
   Cuts -> a full Canned Raw Chicken (no bar); 3 Lemon Slices -> Canned Lemon; 8 Cod Slices -> a full Canned Raw Cod.
   JEI shows no recipe making a partly full can. 4 Cantaloupe Slices -> Canned Cantaloupe; a Cantaloupe Slice eats as
   3 hunger with no Resistance. Pumpkin: 3 slices + sugar -> Canned Pumpkin (3 servings).
@@ -1838,32 +1842,32 @@ at Canned Goods' beetroot can any more (it was the fallback until 2026-10-21).
   Milk, 4 buckets back; eating a serving with any effect active clears it.
 - [ ] **CP-14 chorus:** Canned Chorus Fruit (3 chorus fruit) teleports on each serving; Canned Ancient Fruit uses the
   apple sprite.
-- [ ] **CP-15 corn** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-02, SQ-OF-04; crafting: in game): 6 maize, or 4 + salt -> Canned Corn (2 servings); corn kernels make no can. A knife cuts 1 maize
+- [ ] **CP-15 corn:** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-02, SQ-OF-04; crafting: in game) 6 maize, or 4 + salt -> Canned Corn (2 servings); corn kernels make no can. A knife cuts 1 maize
   into 4 kernels.
-- [ ] **CP-16 cheese** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-01; the pot run: in game): 4 Flaxen Cheese Wedges in a heated Cooking Pot with an empty can in the container slot -> Canned
+- [ ] **CP-16 cheese:** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-01; the pot run: in game) 4 Flaxen Cheese Wedges in a heated Cooking Pot with an empty can in the container slot -> Canned
   Flaxen Cheese (4 servings); same for Scarlet. No crafting-grid recipe.
-- [ ] **CP-17 bowls** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-01; crafting: in game): 2 Creamed Corn + can -> can and 2 bowls back; 6 Pears with Rock Sugar -> 6 bowls back.
-- [ ] **CP-18 coffee** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-02, wither 40 t at 0.8, caffeinated 200 t; eating: in game): a Canned Coffee Berries serving gives Caffeinated 10 s and, 80 % of the time, Wither for 2 s.
-- [ ] **CP-19 new cans** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-00, SQ-OF-01, `[cans] registered 228 generated cans`, no `skipped` line; sprites, JEI: in game): every can of the 2026-10-21 build shows its family sprite (no purple/black) and its JEI
+- [ ] **CP-17 bowls:** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-01; crafting: in game) 2 Creamed Corn + can -> can and 2 bowls back; 6 Pears with Rock Sugar -> 6 bowls back.
+- [ ] **CP-18 coffee:** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-02, wither 40 t at 0.8, caffeinated 200 t; eating: in game) a Canned Coffee Berries serving gives Caffeinated 10 s and, 80 % of the time, Wither for 2 s.
+- [ ] **CP-19 new cans:** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-00, SQ-OF-01, `[cans] registered 228 generated cans`, no `skipped` line; sprites, JEI: in game) every can of the 2026-10-21 build shows its family sprite (no purple/black) and its JEI
   recipe; startup log `[cans] registered 228 generated cans`; server log has no `[canning] ... skipped` line.
-- [ ] **CP-20 migrated raw cans** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-01, SQ-OF-02; crafting, eating: in game): 8 beetroot -> Canned Beetroot, 6 + salt the same; 3 apples / 2 + sugar; 5 raw beef /
+- [ ] **CP-20 migrated raw cans:** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-01, SQ-OF-02; crafting, eating: in game) 8 beetroot -> Canned Beetroot, 6 + salt the same; 3 apples / 2 + sugar; 5 raw beef /
   4 + bone broth; 4 / 3 + salt Cactus Flesh (the rule; was 4 / 2 + salt). Values unchanged (5 hunger; 2 / 3 / 4 servings). A Canned Banana /
   Glow Berries / Salmonberries serving gives Agility 15 s / Glowing 15 s / Water Breathing 5 s; Canned Raw Chicken
   sometimes Hunger.
-- [ ] **CP-21 Canned Goods values** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-01, SQ-OF-02, no can above modifier 10; AppleSkin: in game): AppleSkin on Canned Cake shows 4 hunger and about 0.7 saturation (was 28 / 112;
+- [ ] **CP-21 Canned Goods values:** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-01, SQ-OF-02, no can above modifier 10; AppleSkin: in game) AppleSkin on Canned Cake shows 4 hunger and about 0.7 saturation (was 28 / 112;
   saturation as shown = hunger x modifier x 2); Canned Apples 5 hunger, 3.0 saturation (3 servings); Canned Suspicious Stew 8 hunger (8 servings, Canned Goods' own
   effects still apply). No Canned Goods can shows more saturation than its family's formula gives. Canned Cake: 1 cake
   + can, or 4 slices + sugar -> 4 fast servings.
-- [ ] **CP-22 removed** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-03, after the trade fix in 8, 0 of 240 level 2 butcher offers; JEI: in game): Canned Food and the Hot Hot Hotpot are hidden in JEI; a butcher (any level) never offers Canned
+- [ ] **CP-22 removed:** (values and recipes: scratch server PASSED 2026-10-22, SQ-OF-03, after the trade fix in 8, 0 of 240 level 2 butcher offers; JEI: in game) Canned Food and the Hot Hot Hotpot are hidden in JEI; a butcher (any level) never offers Canned
   Food; the butcher's other trades are still there.
-- [ ] **CP-23 opened filling** (CQ-CNP-01): an opened Canned Apple Pie Filling (2 / 4) + Pie Crust gives no result; a full one gives
+- [ ] **CP-23 opened filling:** (CQ-CNP-01) an opened Canned Apple Pie Filling (2 / 4) + Pie Crust gives no result; a full one gives
   an Apple Pie.
-- [ ] **CP-24 manual only** (server half: SQ-CNP-01): JEI's Create "Shapeless Mixing" / "Automated Crafting" categories list no `*_pie_manual_only`
+- [ ] **CP-24 manual only:** (server half: SQ-CNP-01) JEI's Create "Shapeless Mixing" / "Automated Crafting" categories list no `*_pie_manual_only`
   recipe; filling + crust in a basin under a mixer, in a mechanical crafter, or in an IE Assembler makes nothing. In a
   crafting terminal with the player's inventory (AE2) the recipe works. Canning recipes (empty can + food) still run in
   the mixer.
 - [ ] **CP-25 dough:** 8 Create dough + can -> Canned Dough (8 servings, not edible, servings bar after a craft uses one).
-- [ ] **CP-26 sweet berry pie** (recipes and can values: scratch server PASSED 2026-10-22; names: in game): 4 Slice of Sweet Berry Pie + can -> Canned Sweet Berry Pie Filling (4 servings, 3 hunger,
+- [ ] **CP-26 sweet berry pie:** (recipes and can values: scratch server PASSED 2026-10-22; names: in game) 4 Slice of Sweet Berry Pie + can -> Canned Sweet Berry Pie Filling (4 servings, 3 hunger,
   Speed 30 s); full can + pie crust -> Sweet Berry Pie by hand and in the oven (OV-32).
 - [ ] **CP-27 Veggies raw cans:** 5 Broccoli + can -> Canned Broccoli; 2 Cauliflower or 2 Cauliflower Florets + can ->
   Canned Cauliflower; 3 Zucchini or Zucchini Slices -> Canned Zucchini; Sweet Potato and Turnip as broccoli. Each also
@@ -1887,8 +1891,8 @@ at Canned Goods' beetroot can any more (it was the fallback until 2026-10-21).
   Fungi rows added: Truffle (Truffle Slice as alt input) in 2.1, Cooked Inky Cap in 2.6 (fungi_delight.md step 8).
   Hostile, End's, Miner's, Ocean's and Oceanic Delight foods are held out of the type loops (`UNDECIDED_MODS`) until
   their cans are decided. `can_audit.py` rerun.
-- 2026-10-23: Veggies Delight and Vintage Delight rows (116) and cans. Veggies' 24 cans generated from the 10-22 dump
-  (the catalog was rerun first; it was still from 10-20). Vintage has never been in a dump, so its 16 cans (cucumber,
+- 2026-10-23: Veggies Delight and Vintage Delight rows (116) and cans. Veggies' 24 cans generated from the 2026-10-22 dump
+  (the catalog was rerun first; it was still from 2026-10-20). Vintage has never been in a dump, so its 16 cans (cucumber,
   ghost pepper, 3 pickles, roasted peanuts, Surströmming, cheese slices, oatmeal cookies, cheese pasta, pad thai,
   cucumber salad, pickle soup, ghostly chili, oatmeal) and its 4 extra sources of existing cans (kimchi, pickle, salted
   cod and salmon) are configured and skipped through `AWAIT_DUMP` in `gen_can_types.py`; the run lists them as
@@ -1931,7 +1935,7 @@ at Canned Goods' beetroot can any more (it was the fallback until 2026-10-21).
 - 2026-10-13: written. Same day: removed 11 raw cans, split White Strawberries into its own can, renamed Canned Cactus
   to Canned Cactus Flesh (id `canned_cactus_flesh`) and the item Cactus Chunk to Cactus Flesh.
 - 2026-10-13: newcan sprites deployed (5.1): 19 hand-written cans, 3 reused and 6 unused Canned Goods cans. Texture
-  column checked against the sprites: added the bell pepper colour rows and the Alex's Mobs banana (they share a
+  column checked against the sprites: added the bell pepper color rows and the Alex's Mobs banana (they share a
   textured can) and the drawn-but-unbuilt raw cod, raw salmon, tropical fish, chorus fruit. Not checked in game (CP-06).
 - 2026-10-13: every remaining `x` row built through gen_can_types.py (raw fruit, shulker, raw fish, hazard, special,
   cookies, cooked veggie/meat, pastas, pie, feast, drink), the 15 implemented `/` cans removed (cooked patties, bacon,
@@ -1957,6 +1961,6 @@ at Canned Goods' beetroot can any more (it was the fallback until 2026-10-21).
   (edible since the Brewin port), Gingerbread and Gingerbread Man (sweets), Fig and Lemon Tart (pie). New families from
   section 3: Hazard (the 4 built Canned Goods hazard cans plus 7 `?`), Egg and dairy (6), Preserves (27 jams, nut butter,
   tomato sauce), Desserts (37 jello, custard, pudding, ice cream), Cake (18). Summary recounted from the rows (it still
-  showed the 10-13 `?` counts). Still outside: 96 sweets, 52 handhelds, 15 ingredients.
+  showed the 2026-10-13 `?` counts). Still outside: 96 sweets, 52 handhelds, 15 ingredients.
 - 2026-10-20: the rest of section 3 pulled in, all `?` (for bulk decisions): Sweets (96), Handheld (52),
   Ingredients (15). Every typed food is now on a sheet. Summary recounted.

@@ -17,6 +17,14 @@ owner asks for it by name. Upstream bugs are fixed (3.6).
 
 ## 0. At a glance
 
+<!-- generated:status_index begin open_work sha1=251918455d75 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (In Progress 1), 0 Complete.
+
+| Id | Status | Tests | Change |
+|---|---|---|---|
+| `largecontent/mod-additions #34` | In Progress | S C P T | Integrate Cozy's Improved Cats; settle its conflicts with Domestication Innovation |
+<!-- generated:status_index end open_work -->
+
 | Part | Where | Status |
 |---|---|---|
 | Cozy inventory (11 items incl. 2 block items, 2 blocks with block entities, 1 entity, 2 menus, 2 recipe serializers, 1 fishing loot modifier, 1 biome modifier, 45 recipe files, 6 tags, 72 advancement files / 24 criteria, 6 commands, 22 + 2 mixins) | section 3 | reference, from the jar and decompiled code |
@@ -32,7 +40,7 @@ owner asks for it by name. Upstream bugs are fixed (3.6).
   `mods/domesticationinnovation-1.6.1-1.19.2.jar` (needs Citadel, installed). Both unpacked and decompiled under
   `DecompiledMods/<jar name>/` (`src/`: Cozy 215 classes, DI 118).
 - **Licences:** Cozy LGPL-3.0, DI LGPL-3.0. Both GPL-compatible, so a fork is allowed, but nothing here needs one:
-  every fix is a patcherMod mixin, config or KubeJS.
+  every fix is a Creative Common mixin, config or KubeJS.
 - **Pack references:** DI is mapped in `item_dict.js` (25 keys), `loot_config.json` / `loot_index.json` (pet shop
   chest), `creativeDelight/.../domesticationinnovation/compost_values.js`, `client_scripts/tooltips.js` (pet bed
   line), `tags/blocktags.js` (BlockRunner soft list), `jei/order.js`; config tuned and backed up
@@ -49,8 +57,8 @@ owner asks for it by name. Upstream bugs are fixed (3.6).
 
 Cozy turns cats into companions with stats. Its entity `cozys-improved-cats:improved_cat` extends vanilla `Cat`.
 Spawns are not replaced: a vanilla cat (exact class `Cat`) is swapped for an improved cat when it starts being tracked
-(`event/CatReplacementHandler.java:33`). Tamed cats keep their owner, collar colour, variant, name, age, equipment,
-ForgeData and caps (best effort), and are given a class, a gender and a favourite food. Cats then have affinity and bond
+(`event/CatReplacementHandler.java:33`). Tamed cats keep their owner, collar color, variant, name, age, equipment,
+ForgeData and caps (best effort), and are given a class, a gender and a favorite food. Cats then have affinity and bond
 levels (1 to 5), 20 to 35 health, hunger, genetics on breeding, a home (Cat Bed) and roaming radius, four modes
 (follow / stay / wander / guard), fetching of a Yarn Ball, and one of five classes with an owner ability (Lucky: Luck;
 Guardian: Resistance near creepers and phantoms; Naiad: Regeneration; Witchling: random gifts; Dreamer: XP bottles).
@@ -73,10 +81,10 @@ Tamer villager and 5 village pet shops. It makes axolotls, horses, foxes, rabbit
 |---|---|---|
 | Mod id / namespace | `cozys_improved_cats` / `cozys-improved-cats` (Forge logs "dangerous alternative prefix") | `domesticationinnovation` |
 | Items | 11 (4 fish, collar, training string, treat, yarn ball, guide, 2 block items) | 25 |
-| Blocks | 2: `cat_bed` (colour in the item / block entity, 16 colours), `cat_food_bowl` (3 slots) | 18 (16 pet beds, drum, wayward lantern) |
+| Blocks | 2: `cat_bed` (color in the item / block entity, 16 colors), `cat_food_bowl` (3 slots) | 18 (16 pet beds, drum, wayward lantern) |
 | Entities | `improved_cat` (replaces vanilla cats at tracking) | 2 technical (`giant_bubble`, `highlighted_block`) + projectiles |
 | Effects / potions | none (uses vanilla Luck, Regeneration, Resistance, Slow Falling) | none (37 enchantments) |
-| Recipes | 45 files: 32 bed (white + 15 colours, 16 recolours), 8 smelting / blasting (4 per fish), 5 crafting | 36 crafting |
+| Recipes | 45 files: 32 bed (white + 15 colors, 16 recolours), 8 smelting / blasting (4 per fish), 5 crafting | 36 crafting |
 | Loot | GLM `ancient_fish_fishing`; cod / salmon entity pools by `LootTableLoadEvent`; no tables replaced | 1 chest (`chests/petshop_chest`, rolled by code), book pools by code |
 | Worldgen | biome modifier `dimensional_cats` (crimson forest; End highlands / midlands / barrens) | 5 village pet shops (pool weight 17) |
 | Trades | fisherman level 3: ancient cod, ancient salmon | Animal Tamer profession |
@@ -92,7 +100,7 @@ Tamer villager and 5 village pet shops. It makes axolotls, horses, foxes, rabbit
 
 | Item | Overlaps with | Problem | Proposal |
 |---|---|---|---|
-| Cat Bed (`cat_bed`, 16 colours) *overlaps w/ DI Pet Bed x16, Redeco Pet Bed x16* | DI beds: pet respawn point; Redeco beds: decor | three bed sets, different jobs; Cozy's bed is a cat home and (if `bedRevivalEnabled`) a revival point | keep all three (no merge: different functions); same treatment as DI beds (BlockRunner soft list, tooltip line); D3 |
+| Cat Bed (`cat_bed`, 16 colors) *overlaps w/ DI Pet Bed x16, Redeco Pet Bed x16* | DI beds: pet respawn point; Redeco beds: decor | three bed sets, different jobs; Cozy's bed is a cat home and (if `bedRevivalEnabled`) a revival point | keep all three (no merge: different functions); same treatment as DI beds (BlockRunner soft list, tooltip line); D3 |
 | Cat Collar (`cat_collar`) *overlaps w/ DI Collar Tag (name)* | Collar Tag holds enchantments; Cat Collar holds a dead cat | similar names, unrelated jobs | keep both; tooltips make the job plain (step 12) |
 | Raw / Cooked Ancient Cod and Salmon *overlaps w/ cod, salmon* | vanilla fish, `forge:raw_fishes/cod`, `/salmon` | same food under another id, but the raw ones are the only taming item | no merge (D5); cooked ones join the pack food tags as fish |
 | Cat Treat | none (no cat item in the name dump) | not a food: breeding / bond item | keep |
@@ -106,13 +114,13 @@ Sell Animals Kitten Crate are unrelated items.
 
 | System | Cozy | Pack / DI | Problem | Proposal |
 |---|---|---|---|---|
-| **Pet revival** *overlaps w/ DI pet beds* | death marks the cat (`NativeAcceptedDeathMixin`), drops a Cat Collar that revives it | DI `onLivingDie` (`CommonProxy.java:922`) does not cancel the death: if the cat slept in a DI pet bed it files a respawn request | a cat with a DI bed comes back twice (DI respawn at dawn + Cozy collar) | D1: patcherMod skips DI's respawn request for `improved_cat`; DI beds keep working for every other pet |
-| **Pet commands** *overlaps w/ DI three-mode commands* | modes follow / stay / wander / guard (GUI, `/cozycats mode`); own interactions run first (`ImprovedCatEntity.java:410`) | empty-hand right-click falls through to vanilla `Cat.mobInteract`, where DI's `CatMixin` swaps sit for its three-mode cycle (`trinary_command_system=true`) | two mode systems on one cat, each with its own saved state | D2: Cozy owns cat modes: patcherMod cancels DI's `CatMixin` interact for `improved_cat`; DI keeps dogs, parrots, foxes and the rest |
+| **Pet revival** *overlaps w/ DI pet beds* | death marks the cat (`NativeAcceptedDeathMixin`), drops a Cat Collar that revives it | DI `onLivingDie` (`CommonProxy.java:922`) does not cancel the death: if the cat slept in a DI pet bed it files a respawn request | a cat with a DI bed comes back twice (DI respawn at dawn + Cozy collar) | D1: Creative Common skips DI's respawn request for `improved_cat`; DI beds keep working for every other pet |
+| **Pet commands** *overlaps w/ DI three-mode commands* | modes follow / stay / wander / guard (GUI, `/cozycats mode`); own interactions run first (`ImprovedCatEntity.java:410`) | empty-hand right-click falls through to vanilla `Cat.mobInteract`, where DI's `CatMixin` swaps sit for its three-mode cycle (`trinary_command_system=true`) | two mode systems on one cat, each with its own saved state | D2: Cozy owns cat modes: Creative Common cancels DI's `CatMixin` interact for `improved_cat`; DI keeps dogs, parrots, foxes and the rest |
 | Follow / teleport | `FollowOwnerTeleportMixin` cancels `FollowOwnerGoal.maybeTeleportTo` while fetching | DI `FollowOwnerGoalMixin` (`canUse`, `canContinueToUse`, `canTeleportTo`) for wander / stay; Waystones Teleport Pets | different methods, no mixin clash; DI wander / stay would still apply if D2 keeps DI commands | test (CIC-10) |
 | Collar enchantments | none | DI collar tags apply to any tamed mob, so to `improved_cat` | wanted: DI enchants (health boost, fireproof, ...) stack with Cozy stats; Cozy's own health 20 to 35 plus DI Extra Health | keep; test (CIC-11) |
 | Baby lock | `AgeableMobGrowthLockMixin`: every `AgeableMob`, `AgeLocked` NBT, `@ModifyArg` x2 on `aiStep` setAge | DI `AgeableMobMixin` `isBaby` HEAD (Curse of Immaturity); Baby Mobs backport | different targets, no clash | none |
 | Targeting | `Mob.setTarget` HEAD, `HurtByTargetGoal.start` / `TargetGoal.canContinueToUse` wraps | DI `MobMixin` (`tick`, `pickUpItem`, `playAmbientSound`), `TameableAnimalMixin.isAlliedTo` | no shared target | none |
-| Tempt | `TemptGoal.shouldFollow` `@Redirect` on `Ingredient.test` | patcherMod `TemptGoalTroughRetryMixin` adds an interface only | redirect is exclusive, but no other redirect there | none |
+| Tempt | `TemptGoal.shouldFollow` `@Redirect` on `Ingredient.test` | Creative Common `TemptGoalTroughRetryMixin` adds an interface only | redirect is exclusive, but no other redirect there | none |
 | Cat food | tag `cozys-improved-cats:cat_food`: 7 vanilla raw meats + 2 ancient fish | pack raw foods: `creativedelight:food_type/raw/fish` (40), `/raw/meat` (42) | cats refuse every modded raw fish and meat | D4: add the two pack tags via `global.tags` |
 | Taming of cats | ancient fish only | DI pet shop cages and Villagers Sell Animals crates hold vanilla cats | those cats are converted, untamed; fine, but a bought kitten needs ancient fish | JEI info (step 13); D5 |
 | Fishing loot | GLM swaps 5% of cod / salmon catches | pack fishing net tables (`kubejs/data/creativeengineering/loot_tables/gameplay/fishing_net`), Oceanic nets | GLM runs on `gameplay/fishing` only; net catches unchanged | none |
@@ -140,7 +148,7 @@ Cozy and DI are the batch. Beyond 2.2: DI's "Allows pets to respawn if killed" p
 | `training_string` | Training String | trains a tamed cat; links a bed; 99 uses (config) | 1 |
 | `cat_collar` | Cat Collar | holds a dead cat; use to revive; tooltip lists name, owner, class, deaths, stats | 1 |
 | `cat_guidebook` | Cat Care Guide | opens a vanilla book screen | 1 |
-| `cat_bed` (block) | Cat Bed | home; GUI; 16 colours by recipe; strength 1.5, wood | 64 |
+| `cat_bed` (block) | Cat Bed | home; GUI; 16 colors by recipe; strength 1.5, wood | 64 |
 | `cat_food_bowl` (block) | Cat Food Bowl | 3-slot feeder; strength 2.0, metal | 64 |
 
 Food values are read from the config when items register, so changes need a restart.
@@ -148,7 +156,7 @@ Food values are read from the config when items register, so changes need a rest
 ### 3.2 Recipes
 
 Cat Treat (wheat + sugar, shapeless, x2), Cat Food Bowl (3 iron ingots), Yarn Ball (4 string), Training String
-(ancient cod + ancient salmon + string), Cat Care Guide (book + string), Cat Bed (2 wool + 2 planks, colour by wool;
+(ancient cod + ancient salmon + string), Cat Care Guide (book + string), Cat Bed (2 wool + 2 planks, color by wool;
 recolour by dye), smelting and blasting of both ancient fish (1.0 XP). Literal inputs: `minecraft:iron_ingot`,
 `minecraft:string`, `minecraft:wheat`, `minecraft:sugar`, `minecraft:book`, `minecraft:*_wool`.
 
@@ -176,8 +184,8 @@ hunger, genetics, homes, dimensionalCats, toggles, misc, ancientFish, classes, n
 
 | # | Bug | Evidence | Fix |
 |---|---|---|---|
-| B1 | `NativePetChunkMigration` throws `IllegalArgumentException` inside `EntityStorage.upgradeChunkTag` when an entity chunk's DataVersion is missing or does not match | code (`restoration/NativePetChunkMigration.java`); not seen yet (no boot) | watch the first boot log; patcherMod catch-and-skip if it fires |
-| B2 | Dreamer with a full inventory drops 1 XP bottle, not `bottleCount` | `classes/custom/DreamerHandler.java` ~37 | patcherMod: drop the whole count |
+| B1 | `NativePetChunkMigration` throws `IllegalArgumentException` inside `EntityStorage.upgradeChunkTag` when an entity chunk's DataVersion is missing or does not match | code (`restoration/NativePetChunkMigration.java`); not seen yet (no boot) | watch the first boot log; Creative Common catch-and-skip if it fires |
+| B2 | Dreamer with a full inventory drops 1 XP bottle, not `bottleCount` | `classes/custom/DreamerHandler.java` ~37 | Creative Common: drop the whole count |
 | B3 | Witchling gift loot table `gameplay/witchling_gift` declared, never used, not in the jar | code | none (dead constant) |
 | B4 | registry under `cozys-improved-cats` while the mod id is `cozys_improved_cats` | Forge "dangerous alternative prefix" warnings expected | none (cosmetic); scripts use the hyphen namespace |
 
@@ -207,7 +215,7 @@ hunger, genetics, homes, dimensionalCats, toggles, misc, ancientFish, classes, n
 9. **Stack sizes** ([stack_sizes.md](stack_sizes.md)): fish by the fish policy; collar, guide, yarn, string stay 1.
 10. **Cans and jars** ([cans.md](cans.md)): cooked ancient fish by the canned-fish rule (D8).
 11. **Compost:** by the pack's raw-fish rule; none if raw fish are not composted. Crops, wild crops, seasons: none.
-12. **Pack mixins (patcherMod):** D1 skip DI's respawn request for `improved_cat`; D2 cancel DI's cat interact on
+12. **Pack mixins (Creative Common):** D1 skip DI's respawn request for `improved_cat`; D2 cancel DI's cat interact on
     `improved_cat`; B2. Headless harness first.
 13. **Names and lang** ([names.md](names.md)): none needed (names are clean). Tooltips
     ([tooltips.md](tooltips.md)): DI pet-bed line names the cat exception (D1); Cat Bed line. JEI info
@@ -226,8 +234,8 @@ CIC-10; 16 before any player-side test.
 
 | # | Question | Recommendation | Default if not answered |
 |---|---|---|---|
-| D1 | Which revival system for cats? | Cozy's collar for cats (it keeps stats); DI pet beds for every other pet; patcherMod skips DI's respawn request for `improved_cat` | as recommended |
-| D2 | Which command system for cats? | Cozy's four modes; DI's three-mode right-click cancelled on Cozy cats only | **built 2026-11-01** (10.3) |
+| D1 | Which revival system for cats? | Cozy's collar for cats (it keeps stats); DI pet beds for every other pet; Creative Common skips DI's respawn request for `improved_cat` | as recommended |
+| D2 | Which command system for cats? | Cozy's four modes; DI's three-mode right-click canceled on Cozy cats only | **built 2026-11-01** (10.3) |
 | D3 | Three pet-bed sets (DI, Redeco, Cozy) | keep all three: DI = respawn, Cozy = cat home, Redeco = decor | keep |
 | D4 | Cats eat only vanilla raw meat and fish | add `food_type/raw/fish` and `/raw/meat` to `cat_food` | add |
 | D5 | Ancient fish as a cod / salmon variant | separate items (taming item); raw and cooked join the fish tags so recipes accept them | **owner 2026-11-01: removed, merged into vanilla cod / salmon** (10.2); D6, D8 moot |
@@ -256,39 +264,37 @@ CIC-10; 16 before any player-side test.
 - `/dumpall`, then `tools/food_families.py --check` (no unsorted ancient fish) and the crafting audit
   (`kubejs/exported/recipes/crafting_audit.json`) for bowl / yarn clashes.
 - Tag dump: `cozys-improved-cats:cat_food` holds the pack raw fish / meat (D4).
-- patcherMod headless harness for the D1 / D2 mixins (memory `patchermod-headless-smoke-test`).
+- Creative Common headless harness for the D1 / D2 mixins (memory `creative-common-headless-smoke-test`).
 - `python3 tools/changelog_lint.py`.
 
 ## 8. In-game test suite (drafted)
 
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): PASS SQ-CAT-01, -02, -03, -04, -05.
 
-| ID | Test | Pass |
-|---|---|---|
-| CIC-01 | Boot with an existing world | no Cozy parse errors; no B1 exception; world opens |
-| CIC-02 | Walk to a village with cats | each cat is a Cozy cat (Jade / WTHIT shows the Cozy entity) |
-| CIC-03 | Load a tamed vanilla cat from before the install | still owned, same name, collar colour and variant; sitting |
-| CIC-04 | Cat with a More Mob Variants texture | same texture after conversion |
-| CIC-05 | Tame a stray with vanilla cod, then Raw Ancient Cod | cod refused; ancient cod tames (about 1 in 2) |
-| CIC-06 | Tamed cat slept in a DI pet bed, then killed | Cat Collar given; no DI respawn at dawn (D1) |
-| CIC-07 | Tamed wolf slept in a DI pet bed, then killed | respawns at the bed at dawn |
-| CIC-08 | Use the Cat Collar | cat revived with its stats |
-| CIC-09 | Destroy a collar (lava) with a linked Cat Bed | cat respawns at the bed (D10) |
-| CIC-10 | Empty-hand right-click a tamed Cozy cat | Cozy behaviour only, no DI "following / wandering / staying" message (D2); a wolf still cycles DI modes |
-| CIC-11 | DI collar tag with Extra Health on a Cozy cat | health above the Cozy stat; tag kept on revival |
-| CIC-12 | Carry Cats: pick up and put down a Cozy cat | rides the shoulder with its texture; same cat after |
-| CIC-13 | Cat Loaf with a Cozy cat | loaf pose works |
-| CIC-14 | Feed a Cozy cat a modded raw fish (Aquaculture or pack fish) | accepted (D4) |
-| CIC-15 | Fish 100 times | ancient fish about 5% of cod / salmon catches |
-| CIC-16 | Kill 20 cod | ancient cod about 2 (D6 at 0.1) |
-| CIC-17 | Fisherman level 3 | ancient cod and salmon trades |
-| CIC-18 | Eat Cooked Ancient Cod 5 times | one of Luck, Regeneration, Resistance or XP each time; 5 hunger |
-| CIC-19 | JEI on Raw Ancient Cod | info page: taming, sources |
-| CIC-20 | Cat Bed and Cat Food Bowl | break by the right tool, drop themselves; BlockRunner soft |
-| CIC-21 | Crimson forest and End highlands | Nether / End cats appear (rare) |
-| CIC-22 | End cat following, look at an enderman | enderman stays calm |
-| CIC-23 | Dedicated server with a changed config value on the server only | client matches (configs shipped, step 16) |
-| CIC-24 | DI pet shop and Villagers Sell Animals kitten crate | cats converted, untamed, tamable with ancient fish |
+- [ ] **CIC-01:** Boot with an existing world -> no Cozy parse errors; no B1 exception; world opens
+- [ ] **CIC-02:** Walk to a village with cats -> each cat is a Cozy cat (Jade / WTHIT shows the Cozy entity)
+- [ ] **CIC-03:** Load a tamed vanilla cat from before the install -> still owned, same name, collar color and variant; sitting
+- [ ] **CIC-04:** Cat with a More Mob Variants texture -> same texture after conversion
+- [ ] **CIC-05:** Tame a stray with vanilla cod, then Raw Ancient Cod -> cod refused; ancient cod tames (about 1 in 2)
+- [ ] **CIC-06:** Tamed cat slept in a DI pet bed, then killed -> Cat Collar given; no DI respawn at dawn (D1)
+- [ ] **CIC-07:** Tamed wolf slept in a DI pet bed, then killed -> respawns at the bed at dawn
+- [ ] **CIC-08:** Use the Cat Collar -> cat revived with its stats
+- [ ] **CIC-09:** Destroy a collar (lava) with a linked Cat Bed -> cat respawns at the bed (D10)
+- [ ] **CIC-10:** Empty-hand right-click a tamed Cozy cat -> Cozy behavior only, no DI "following / wandering / staying" message (D2); a wolf still cycles DI modes
+- [ ] **CIC-11:** DI collar tag with Extra Health on a Cozy cat -> health above the Cozy stat; tag kept on revival
+- [ ] **CIC-12:** Carry Cats: pick up and put down a Cozy cat -> rides the shoulder with its texture; same cat after
+- [ ] **CIC-13:** Cat Loaf with a Cozy cat -> loaf pose works
+- [ ] **CIC-14:** Feed a Cozy cat a modded raw fish (Aquaculture or pack fish) -> accepted (D4)
+- [ ] **CIC-15:** Fish 100 times -> ancient fish about 5% of cod / salmon catches
+- [ ] **CIC-16:** Kill 20 cod -> ancient cod about 2 (D6 at 0.1)
+- [ ] **CIC-17:** Fisherman level 3 -> ancient cod and salmon trades
+- [ ] **CIC-18:** Eat Cooked Ancient Cod 5 times -> one of Luck, Regeneration, Resistance or XP each time; 5 hunger
+- [ ] **CIC-19:** JEI on Raw Ancient Cod -> info page: taming, sources
+- [ ] **CIC-20:** Cat Bed and Cat Food Bowl -> break by the right tool, drop themselves; BlockRunner soft
+- [ ] **CIC-21:** Crimson forest and End highlands -> Nether / End cats appear (rare)
+- [ ] **CIC-22:** End cat following, look at an enderman -> enderman stays calm
+- [ ] **CIC-23:** Dedicated server with a changed config value on the server only -> client matches (configs shipped, step 16)
+- [ ] **CIC-24:** DI pet shop and Villagers Sell Animals kitten crate -> cats converted, untamed, tamable with ancient fish
 
 ## 9. History
 
@@ -323,8 +329,10 @@ Breeding stays (owner).
 - Config: `allowVanillaTaming = true` (raw cod and salmon tame, 1 in `tameChance` = 2), `fishingEnabled = false`,
   fishing and drop chances 0.0. Trade uses stay 10: Cozy's validator refuses 0.
 - Fisherman trades: no Cozy switch, so `CozyCats.onTrades` (VillagerTradesEvent, lowest priority) removes the
-  listings declared in `ModVillagerTrades`.
-- Guide pages on taming, ancient fish, cooked fish, kittens, foods and the Training String rewritten (names.js).
+  listings declared in `ModVillagerTrades`. Since 2026-11-28 only with Creative Delight loaded (its merge is what makes the
+  ancient fish trades sell removed items; `creative-compat-publish #27`, ruling N3); standalone Compat keeps Cozy's trades.
+- Guide pages on taming, ancient fish, cooked fish, kittens, foods and the Training String rewritten (names.js); since
+  2026-11-28 only with Creative Delight loaded, standalone Compat leaves Cozy's guide as it is (`#27`, N3).
 - Config backed up to `configs_edited/root_config/cozys_improved_cats-common.toml`.
 
 ### 10.3 Cozy owns cat modes (D2), guard
@@ -357,7 +365,7 @@ every tick in Stay, Wander and Guard) stopped it or walked it back to the bed. N
   (`FishingHook.setHookedEntity`, via ObfuscationReflectionHelper), so it rides the mob like a hooked bobber.
 - Allowed: hostile mobs (`Enemy` and not `NeutralMob`, `hookHostile`, default true); peaceful and neutral mobs
   (`hookNeutralAndPassive`, default false); players other than the caster (`hookPlayers`, default false, independent of
-  pvp). Never the caster, the caster's own pets (OwnableEntity owner), armour stands or other non-mobs.
+  pvp). Never the caster, the caster's own pets (OwnableEntity owner), armor stands or other non-mobs.
 - While hooked, every 10 ticks the caster's tamed cats within 21 blocks of the caster that DI counts as ambulatory
   (plus the Stay rule) take the mob as target. `FeatherAttackGoal` (MeleeAttackGoal, speed 1.3, priority 1, added to
   every cat on the server) chases and claws it while the feather holds it, outranking Cozy's home goal and every
@@ -373,20 +381,18 @@ every tick in Stay, Wander and Guard) stopped it or walked it back to the bed. N
 
 Scratch server: SQ-CAT-01 to -05; client: CQ-CAT-01 to -10 ([scratch_queue.md](testing/scratch_queue.md)).
 
-| ID | Test | Pass |
-|---|---|---|
-| CIC-25 | Raw Cod / Salmon on a wild cat | tames (about 1 in 2), no ancient fish hint |
-| CIC-26 | Stats chat (Training String) and Cat Collar tooltip | no Gender line |
-| CIC-27 | Breed two tamed cats | any pair breeds |
-| CIC-28 | `/give` Ancient Cod; JEI search "ancient" | turns into Cod; nothing in JEI |
-| CIC-29 | Fisherman level 3 | no ancient fish trades |
-| CIC-30 | Empty-hand click a Cozy cat; a wolf | cat sits / stands, no DI message; wolf cycles DI modes |
-| CIC-31 | Guard mode with a zombie in the home radius | warning, glow, patrol |
-| CIC-32 | Feather on the ground: Follow, Wander, Guard, Stay, sitting | follows in the first three only |
-| CIC-33 | Feather cast at a zombie | sticks; cats attack; buffs after the first hit |
-| CIC-34 | Reel in while hooked | no pull; cats stop |
-| CIC-35 | Feather at cow, wolf, villager, player, own pet | passes through by default; sticks with the two settings on; never own pets |
-| CIC-36 | Cat Care Guide pages | no genders, no ancient fish |
+- [ ] **CIC-25:** Raw Cod / Salmon on a wild cat -> tames (about 1 in 2), no ancient fish hint
+- [ ] **CIC-26:** Stats chat (Training String) and Cat Collar tooltip -> no Gender line
+- [ ] **CIC-27:** Breed two tamed cats -> any pair breeds
+- [ ] **CIC-28:** `/give` Ancient Cod; JEI search "ancient" -> turns into Cod; nothing in JEI
+- [ ] **CIC-29:** Fisherman level 3 -> no ancient fish trades
+- [ ] **CIC-30:** Empty-hand click a Cozy cat; a wolf -> cat sits / stands, no DI message; wolf cycles DI modes
+- [ ] **CIC-31:** Guard mode with a zombie in the home radius -> warning, glow, patrol
+- [ ] **CIC-32:** Feather on the ground: Follow, Wander, Guard, Stay, sitting -> follows in the first three only
+- [ ] **CIC-33:** Feather cast at a zombie -> sticks; cats attack; buffs after the first hit
+- [ ] **CIC-34:** Reel in while hooked -> no pull; cats stop
+- [ ] **CIC-35:** Feather at cow, wolf, villager, player, own pet -> passes through by default; sticks with the two settings on; never own pets
+- [ ] **CIC-36:** Cat Care Guide pages -> no genders, no ancient fish
 
 CIC-05, CIC-14 to CIC-18 and CIC-24 (ancient fish taming, fishing, drops, trades, cooked effects) are superseded by
 CIC-25, CIC-28 and CIC-29. CIC-10 is CIC-30.

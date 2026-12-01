@@ -1,6 +1,5 @@
 // requires: creativebrewing
-// Moved from the pack's server_scripts/engineering/potion_bottling.js 2026-11-01 (creative_brewing.md 4.5), rows unchanged; recipe ids are
-// creativebrewing:<type>/<suffix> (were creativeengineering:).
+// Recipe ids are creativebrewing:<type>/<suffix>.
 ServerEvents.recipes(e => {
 if (!global.CB) return
 global.CB.recipes(() => {
@@ -11,7 +10,7 @@ console.log('potion bottling starting')
 // potion item, regular only) and packs them into a single generated_list container recipe.
 // Removing the container drops every expanded sub-recipe (they aren't individual RecipeManager
 // entries, so this is the only way to remove them).
-global.NCH.remove({ id: 'immersiveengineering:potion_bottling_list' }, e)
+global.NCH.forPack('creativebrewing').remove({ id: 'immersiveengineering:potion_bottling_list' }, e)
 
 // ── Bottle Create's potion fluid ─────────────────────────────────────────────
 // create:potion (in #forge:fluid/potion) + glass bottle -> the matching potion / splash
@@ -21,7 +20,7 @@ global.NCH.remove({ id: 'immersiveengineering:potion_bottling_list' }, e)
 // fluid stack (CustomPotionColor, ...) also match. Nothing here needs Engineering.
 var i = global.item
 var f = global.fluid
-var R = global.NCH
+var R = global.NCH.forPack('creativebrewing')
 var POTIONS = Java.loadClass('net.minecraft.core.Registry').POTION
 var BOTTLES = [
 	['REGULAR',   i.potion],

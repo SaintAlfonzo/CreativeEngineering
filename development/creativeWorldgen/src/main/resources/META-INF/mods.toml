@@ -25,12 +25,12 @@ versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="BOTH"
 # patcherMod: KubeJS, the shared helpers, the startup script loader and the Common APIs this jar calls
-# (swap/ConfigRename, util/WorldgenFiles). Becomes creativecommon at the final swap (creative_split.md 7.6 Q1). The range
-# must exclude every patcherMod that still carries the worldgen classes and mixins (1.1.07 and older: they would apply twice).
+# (swap/ConfigRename, util/WorldgenFiles). The range
+# must exclude every Creative Common version that still carries the worldgen classes and mixins (1.1.07 and older: they would apply twice).
 [[dependencies.creativeworldgen]]
 modId="creativecommon"
 mandatory=true
-versionRange="[1.1.0,)"
+versionRange="[1.3.0,)"
 ordering="AFTER"
 side="BOTH"
 # Creative Compat: required by every other Creative jar (creative_split.md 7.6).
@@ -40,8 +40,15 @@ mandatory=true
 versionRange="[1.0.0,)"
 ordering="AFTER"
 side="BOTH"
+# Creative Loot: the loot engine. The structure chest loot rules go through it, and the two jars ship together.
+[[dependencies.creativeworldgen]]
+modId="creativeloot"
+mandatory=true
+versionRange="[1.0.0,)"
+ordering="AFTER"
+side="BOTH"
 # The mods the gated mixins and listeners target: optional, each mixin is gated on its mod (WorldgenMixinPlugin)
-# and each listener on ModList. No ordering: patcherMod never declared them either, so the load order stays as it was.
+# and each listener on ModList. No ordering: Creative Common never declared them either, so the load order stays as it was.
 [[dependencies.creativeworldgen]]
 modId="asynclocator"
 mandatory=false
@@ -97,8 +104,8 @@ versionRange="*"
 ordering="NONE"
 side="BOTH"
 
-# World generation mods: required (owner 2026-11-06), so a world is never created without the biomes and structures the
-# layout, structure and spawn config name. ids from each jar's mods.toml.
+# World generation mods: required (owner), so a world is never created without the biomes and structures the layout,
+# structure and spawn config name. ids from each jar's mods.toml.
 [[dependencies.creativeworldgen]]
 modId="terralith"
 mandatory=true
@@ -201,7 +208,7 @@ mandatory=true
 versionRange="*"
 ordering="NONE"
 side="BOTH"
-# Geophilic Reforged (owner 2026-11-06: required with the other world generation mods)
+# Geophilic Reforged (owner: required with the other world generation mods)
 [[dependencies.creativeworldgen]]
 modId="geophilic_reforged"
 mandatory=true
@@ -209,10 +216,3 @@ versionRange="*"
 ordering="NONE"
 side="BOTH"
 
-# LootJS: the loot tuning scripts (kubejs/loot/).
-[[dependencies.creativeworldgen]]
-modId="lootjs"
-mandatory=true
-versionRange="[2.9.1,)"
-ordering="AFTER"
-side="BOTH"

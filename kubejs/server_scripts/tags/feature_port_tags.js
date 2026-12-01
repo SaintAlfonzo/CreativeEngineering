@@ -1,10 +1,12 @@
-// Pack tags of ported features. The AE2 QoL tier-1 port tags moved to Creative Compat on 2026-11-01
-// (creativecompat/kubejs/tags/feature_port_tags.js).
+// requires: creativecompat
+// Pack script: moved out of Creative Compat (Compat publishes compatibility fixes only; publish_readiness.md
+// D1, PR-CP-01 to -03). Recipe ids keep the creativecompat namespace (forPack) so nothing already saved changes.
+// AE2 QoL Recipes: #ae2:can_remove_color (the bucket in the middle of its fluix "undye" recipes) =
+// #forge:buckets/water, and #forge:buckets/water = the water bucket.
 
-// Bottled Air (patcherMod item.BottledAir, [bottled_air]): the "fire type" items that evaporate the filled bottle when
-// held in the other hand (the mod's list: campfires, fire charge, lava bucket, magma block).
 ServerEvents.tags('item', e => {
 	var t = global.tags
 	var i = global.item
-	t.add(e, 'creativeequipment:bottled_air/fire_sources', [i.campfire, i.soul_campfire, i.fire_charge, i.lava_bucket, i.magma_block])
+	t.add(e, 'forge:buckets/water', i.water_bucket)
+	t.add(e, 'ae2:can_remove_color', '#forge:buckets/water')
 })

@@ -29,29 +29,29 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * one is kept anyway in case some other mod ever registers a plain, un-subclassed
  * {@code ShieldItem} of its own.
  *
- * <p><b>Deliberate behaviour change:</b> the real iron shield no longer repairs with planks once
+ * <p><b>Deliberate behavior change:</b> the real iron shield no longer repairs with planks once
  * this is active - only with whatever {@code [shields.iron].repairItem} names (an iron ingot by
  * default), matching every other tier shield's repair rule instead of vanilla's own.
  */
 @Mixin(ShieldItem.class)
 public abstract class VanillaShieldRepairMixin {
 
-    @Inject(method = "m_6832_", at = @At("HEAD"), cancellable = true, remap = false)
-    private void creativeengineering$ironShieldRepair(ItemStack toRepair, ItemStack repair,
-            CallbackInfoReturnable<Boolean> cir) {
-        try {
-            if ((Object) this != Items.SHIELD) {
-                return;
-            }
-            String id = ShieldConfig.repairItem(ShieldTier.IRON);
-            if (repair.isEmpty() || id == null || id.isBlank()) {
-                cir.setReturnValue(false);
-                return;
-            }
-            ResourceLocation rl = ResourceLocation.tryParse(id.trim());
-            cir.setReturnValue(rl != null && ForgeRegistries.ITEMS.getValue(rl) == repair.getItem());
-        } catch (Throwable ignored) {
-            // fall through to vanilla's own plank check
-        }
-    }
+	@Inject(method = "m_6832_", at = @At("HEAD"), cancellable = true, remap = false)
+	private void creativeengineering$ironShieldRepair(ItemStack toRepair, ItemStack repair,
+			CallbackInfoReturnable<Boolean> cir) {
+		try {
+			if ((Object) this != Items.SHIELD) {
+				return;
+			}
+			String id = ShieldConfig.repairItem(ShieldTier.IRON);
+			if (repair.isEmpty() || id == null || id.isBlank()) {
+				cir.setReturnValue(false);
+				return;
+			}
+			ResourceLocation rl = ResourceLocation.tryParse(id.trim());
+			cir.setReturnValue(rl != null && ForgeRegistries.ITEMS.getValue(rl) == repair.getItem());
+		} catch (Throwable ignored) {
+			// fall through to vanilla's own plank check
+		}
+	}
 }
