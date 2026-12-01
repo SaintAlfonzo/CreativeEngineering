@@ -360,6 +360,17 @@ SQ-FDB-07 (`largecontent/mod-additions #18`); SQ-VTD4-04 (`creativedelight/membe
 8. SQ-IP-15 INCONCLUSIVE (Fleeting golem end position 40.5/-60/40.5 vs 42.58/40.26 earlier): rerun wanted?
 9. CQ-PS15B-01 `wthit_snow_3` shot shows stone under the crosshair (second aim fault or melted snow): owner look.
 10. Capture client Xmx (9.4 GB RSS, MemAvailable 2.3 GB): lower it in `eval_client.py` / the launcher args?
+11. SQ-POT-04, -04v: is "every break drop lost" a product bug or a scratch-environment effect? SQ-POT-09 (POT s2) did not
+    show it; log `perf/runs/r1130w2/s62_res/rows/SQ-POT-04.log` (runner-2, section 1.5).
+12. SQ-CWG-06: should `/place` of `creativeworldgen:meta/meteorite_desert_pyramid` succeed at a located desert (TODO
+    `structures/metas #12`)?
+13. Teleport-acking perf bot for SQ-CWG-09, SQ-SPF-72 (`misc-gameplay #3`): wanted?
+14. SQ-UPG boot 1 crashes in Hearth's crow nest check on the old release jars: use a Hearth jar with the crow fix, or
+    change the dimension step?
+15. Refresh the pack dump with `/dumpall` so the SQ-RFX dump-diff rows (-02, -03, -08, -11, -19) get new baselines?
+16. SQ-FGD-15: move to a forced-spawn setup (natural spawns too sparse to read the mooshroom ratios)?
+
+Items 11 to 16 added by the main session 2026-12-01 from runner-2's hand-over (missing from the merged list).
 Plus `check_all.py --fast` spelling FAIL "licence" in project_pages/creative_compat.md:201 (not edited by the runner).
 
 **Owner checks (CQ / hand halves):** CQ-SINK-02, -03, CQ-PS15B-01 shots; client halves of SQ-MG-16, SQ-CP-04,
