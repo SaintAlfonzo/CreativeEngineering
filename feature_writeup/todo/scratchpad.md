@@ -52,7 +52,7 @@ feature_writeup/plan_wave1_rebuild.md". prioritize building over running the tes
 
 
 
-- PUBLISH ERRORS FOUND
+- PUBLISH ERRORS FOUND (intake 2026-12-01 -> plan_1.3.1.md)
     - found before publish, will be fixed after publish
         - 8 snow layers turn to snow block
         - snow overlay is applied on snow blocks, disable

@@ -1,11 +1,48 @@
 # Plan: wave 1 update (Creative Common, Creative Compat, Raspberry Pie, after 1.3.0 / 1.0.0 / 1.0.0)
 
-<!-- generated:status_index begin open_work sha1=7cb679a76c90 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Planned 1), 0 Complete.
+<!-- generated:status_index begin open_work sha1=94fa20ae7811 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 38 open TODO rows (Planned 38), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
+| `blockrunner #22` | Planned | C | No lip between soft and sticky blocks of the same sink depth (honey next to wool) |
+| `blockrunner #23` | Planned | C | Unripe wheat and other crops show their walk-through speed in WTHIT |
+| `blockrunner #24` | Planned | S C | One snow layer: walk speed in WTHIT and its slowdown |
+| `blockrunner #25` | Planned | S | Cobweb fully surrounded horizontally: horizontal speed matches the 5 and 6 neighbor case |
+| `creative-compat-publish #35` | Planned | C | Fleet-Footed view shift halved: [fleet_footed] fov 0.125 [0.25] |
+| `creative-compat-publish #36` | Planned | S C | Corpse keeps the player's exact curios layout: every ring lands in its own slot, nothing dumped back into the inventory, no ring duplication |
+| `creative-compat-publish #37` | Planned | S | Head curio slot item stayed on the player after death |
+| `creative-compat-publish #38` | Planned | S C | Elytra in the back curio slot pops off on reload |
+| `creative-compat-publish #39` | Planned | C | Elytra in the back curio slot is not hidden by the visibility button |
+| `creative-compat-publish #40` | Planned | C | Curios face and hands slots: rendered in their slots and named on face items |
+| `creative-compat-publish #41` | Planned | S | Audit: ring items missing the Curios ring slot (MCA rings and others) |
+| `creative-compat-publish #42` | Planned | C | Curios screen: extra slot columns grow leftward when the scroll bar shows, right column always fullest |
+| `creative-compat-publish #43` | Planned | C | Armor goes to the cosmetic armor slots automatically while the cosmetic armor window is open |
+| `creative-compat-publish #44` | Planned | C | Engineer's GUI button on the Curios, Cosmetic Armor and Attributes screens |
+| `creative-compat-publish #45` | Planned | C | Remove the Team Manager and notifications buttons from the main inventory screen |
+| `creative-compat-publish #46` | Planned | C | Cosmetic Armor and Curios buttons stay on both screens; pressing one toggles between them |
+| `creative-compat-publish #47` | Planned | C | Attributes screen: collapsed by default with a short description per stat; shift expands to every current stat |
+| `creative-compat-publish #48` | Planned | S C | Empty corpses can be attacked: they degrade to a skeleton, then break |
+| `creative-compat-publish #49` | Planned | C | Nether fog visible without portals, colored per biome (wastes dark red, basalt black, crimson light red-orange, warped dark cyan, soul sand brown), the same colors through Immersive Portals; distance configurable, soft exponential from 6 chunks, hard limit 12 |
+| `generators-and-tests #43` | Planned | C | Client capture pipeline for mod page screenshots: scripted food sets, cursor positions and screens per shot, reset between sets |
+| `generators-and-tests #44` | Planned | C | Raspberry Pie page shots: diversity up then down, inventory diet bar, full diet (vanilla), carrot dict hover, grayed kept slot, readable action bar, Drop confirm panel, slot under a permanent buff, gate line plus drink tooltip, Diet Log and Liquid Diet Log in JEI, Liquid Diet Log open, more Overview gate line and Food Dictionary uneaten page and custom order |
+| `mod-integration #59` | Planned | S C | Snow: 8 snow layers turn into a snow block |
+| `mod-integration #60` | Planned | C | Snow: no snow overlay on full snow blocks |
+| `mod-integration #61` | Planned | S | Snow: snow layers can be placed on ice and packed ice |
 | `publish-readiness #10` | Planned | C | Wave 1 update: the in-game checks moved from the wave 1 gate (corpse, portal fog, Fleet-Footed, Raspberry Pie standalone and paired rows) and the owner's 2026-12-01 error notes, then a Common, Compat and Raspberry Pie update |
+| `raspberry-pie-publish #40` | Planned | C | Diet ladder view: bunch 4+ unlocks on one point into a 2x2, then up to 2x3 (3 high) |
+| `raspberry-pie-publish #41` | Planned | S C | Vanilla diet ladder: Speed, Strength, Haste, Regeneration unlock later; Jump Boost, Night Vision, Luck, Water Breathing earlier |
+| `raspberry-pie-publish #42` | Planned | C | Drop panel names where each dropped effect comes from: permanent, slot or this slot |
+| `raspberry-pie-publish #43` | Planned | C | Effect window docks to the left of the inventory; opened by the shortcut it is movable, and stops being movable when the inventory closes |
+| `raspberry-pie-publish #44` | Planned | C | Drop panel sums the hearts and stats lost |
+| `raspberry-pie-publish #45` | Planned | C | Drop panel: lost effects wrap into a 2nd and 3rd column to the right when they reach the bottom |
+| `raspberry-pie-publish #46` | Planned | C | Raspberry Pie effect hover tips in the diet bonus selection screens |
+| `raspberry-pie-publish #47` | Planned | C | Adjustment icon: bread instead of paper |
+| `raspberry-pie-publish #48` | Planned | C | Carrot Edition: eaten filters on the not-eaten tab too (not for the unlocked and eaten order sorts) |
+| `raspberry-pie-publish #49` | Planned | C | Test: Carrot Edition history clear |
+| `raspberry-pie-publish #50` | Planned | C | Liquid Diet Log overview page like the Food Dictionary; new inside texture |
+| `raspberry-pie-publish #51` | Planned | C | Show diet effects in the inventory in creative mode |
+| `raspberry-pie-publish #52` | Planned | C | Inventory effect list: permanent and temporary effects in two rows like the HUD, icons closer together |
 <!-- generated:status_index end open_work -->
 
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
@@ -19,6 +56,7 @@ instead. The wave 1 jars upload without them. Row: `publish-readiness #10`. Vers
 | # | Item (owner's words) | Class | Ruling | Date | Source |
 |---|---|---|---|---|---|
 | U1 | "fold gate 2 into a future 3-jar update plan" | clear | The section 8 in-game checks no longer hold the wave 1 upload; they gate the next Common, Compat and Raspberry Pie update, on that update's jars | 2026-12-01 | chat 2026-12-01 |
+| U2 | "mark any nonblocking bugs/tweaks as part of 1.3.1, along with the PUBLISH ERRORS FOUND" | clear | This update ships in pack 1.3.1; the error notes are rows E1 to E37 in plan_1.3.1.md section 3 | 2026-12-01 | chat 2026-12-01 |
 
 ## 2. In-game checks (moved from plan_wave1_rebuild.md section 8)
 
@@ -48,7 +86,7 @@ items on wool, sand and slime lie on top (first half of CQ-SINK-03), 6 and 7 sno
 
 | Phase | Work | Needs |
 |---|---|---|
-| U-P1 | Intake of the owner's 2026-12-01 error notes for the three jars (skill `intake`), rows and rulings here | owner |
+| U-P1 | Intake of the owner's 2026-12-01 error notes for the three jars (skill `intake`): split and classified 2026-12-01 into rows E1 to E37 ([plan_1.3.1.md](plan_1.3.1.md) section 3); the open, conflict and premise items are asked before their builds | owner |
 | U-P2 | Fixes, one code session | U-P1 |
 | U-P3 | Release builds from a clean commit, checks on, installed | U-P2 |
 | U-P4 | Section 2 checks in game on the U-P3 jars, plus the scratch rows the fixes add | U-P3 |
@@ -59,3 +97,4 @@ items on wool, sand and slime lie on top (first half of CQ-SINK-03), 6 and 7 sno
 - 2026-12-01: plan written (U1); section 2 moved from plan_wave1_rebuild.md section 8.
 - 2026-12-01: wave 1 published (owner). The update needs new version numbers in the three `gradle.properties` before
   its first release build; 1.3.0 and 1.0.0 are now published versions.
+- 2026-12-01: U-P1 split and classification done (U2); the update ships in pack 1.3.1.

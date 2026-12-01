@@ -198,5 +198,5 @@ Both client and server need it. Client-only parts (tooltips, JEI and WTHIT chang
 ## <u><strong>Source, issues and license</strong></u>
 
 *   Source code and issue tracker: [github.com/SaintAlfonzo/CreativeEngineering](https://github.com/SaintAlfonzo/CreativeEngineering)
-*   License: GNU GPL v3 (GPL-3.0-only). Includes art from Botania by Vazkii and contributors (Botania License), Immersive Engineering by BluSunrize and Damien A.W. Hazard (Blu's License of Common Sense), Alex's Mobs by Alexthe668 and Carro1001 (GNU LGPL), and Buzzier Bees and Neapolitan by Team Abnormals (Abnormals licence). The full notices are in the jar.
+*   License: GNU GPL v3 (GPL-3.0-only). Includes art from Botania by Vazkii and contributors (Botania License), Immersive Engineering by BluSunrize and Damien A.W. Hazard (Blu's License of Common Sense), Alex's Mobs by Alexthe668 and Carro1001 (GNU LGPL), and Buzzier Bees and Neapolitan by Team Abnormals (Abnormals license). The full notices are in the jar.
 *   Free to include in modpacks.
