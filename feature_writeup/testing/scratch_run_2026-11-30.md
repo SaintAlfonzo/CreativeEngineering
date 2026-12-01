@@ -75,7 +75,7 @@ their jars.
 - 04:35 Main: a fixer investigates SQ-PS15-27b and reads perf/runs/r1130pub/s30/srv (keep it); row on rerun.txt.
 - 04:40 SQ-PS15-27b reclassified FAIL -> BATCH-FAULT (main's fixer: Supplementaries placed the stick as a supplementaries:stick block on the ice; SQ-PS15-27, -27b probe with flint since 80e8782b4, no jar change); both queued.
 - 04:55 Judge 7 (steps 33 to 37: PTH sections 1, 2, TPF group B, SNP section 3, CC13): PASS 9, BATCH-FAULT 2. SQ-PTH-10
-  PASS on the #32 fix (the no-pickup arrow drops from y -58.561 to -58.929 once the centre web breaks, then rests with
+  PASS on the #32 fix (the no-pickup arrow drops from y -58.561 to -58.929 once the center web breaks, then rests with
   its box edge in the front web; main to confirm "falls" before closing TODO creative-compat-publish #32). BF-FIX
   SQ-PTH-15: `zpth motion` clears NoGravity, both carts fell and stopped at x 1012.2 -> `data merge` Motion with
   NoGravity; queued. SQ-PTH-02 third fault: z02m and z02w never got a target (the one golem at z 1082.5 was out of

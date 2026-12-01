@@ -8,7 +8,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Without Creative Flesh the Heap is off (plan_creative_flesh.md A3), so its Biomes O' Plenty items leave the creative
- * tabs and the creative search (R64, 2026-11-29). They stay registered: BOP's renderers and color handlers look the
+ * tabs and the creative search (R64). They stay registered: BOP's renderers and color handlers look the
  * blocks up, and saves keep them. The JEI hide and the tag strip are the pack's removed-item route
  * ({@code kubejs_startup/creativeworldgen/visceral_heap_items.js}).
  */
