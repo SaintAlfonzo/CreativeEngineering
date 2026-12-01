@@ -150,3 +150,32 @@ kitchen.md, perf.md profiling sections, raspberry_pie.md the same commit as the 
   - Edited: feature_writeup/testing/rows/VDF.qb (3 rows, lint clean), perf/runs/r1130w2/rerun.txt (+SQ-MG-21, SQ-VDF-04, SQ-VDF-07).
 - 06:35 runner-2 tally steps 59 to 79 (judged): PASS 255, FAIL 6, BATCH-FAULT 40, INCONCLUSIVE 16.
 - 06:36 Second chain start refused too (the refused first start had left perf/runs/r1201w2r1/drive/state.json with all steps pending); removed that empty run dir, chain restarted 06:36.
+- judge r2-8 (rerun r1201w2r1, 26 rows, s00_res to s05_res): PASS 19, BATCH-FAULT 7, FAIL 0, LOOK left 0. Not committed.
+  - BF-FIX SQ-MG-20 rerun: PASS (tagsof egg and head item_tags=-, banner pattern registered; JEI list is a client look).
+  - BF-FIX SQ-FCB-01 rerun: BATCH-FAULT (rdetail and absent ids pass; the recipescan clause "no recipe outputs a removed item" contradicts the scan: 45 output refs among 143 still-referenced removed items, known backlog `recipes_to_remove.txt`; row text vs docs, owner question).
+  - BF-FIX SQ-PSU-04 rerun: PASS (control phantoms near both bots on all 6 passes; bane pass near bot 2 only).
+  - BF-FIX SQ-PS-03 rerun: BATCH-FAULT (second fault: tagged zombie absent 2 s after the summon even with the chunk forceloaded; cause not proven).
+  - BF-FIX SQ-SNF-02 rerun: PASS. BF-FIX SQ-VTD4-08 rerun: PASS. BF-FIX SQ-FR-04 rerun: PASS (egg tag members, 31 jams, 16 crates).
+  - BF-FIX SQ-RFX-05 rerun: PASS (CL/tuning, CCM/item_merges/pack named, no CE/ names; removals name not rolled, allowed by the look).
+  - BF-FIX SQ-RFX-10 rerun: PASS.
+  - BF-FIX SQ-RFX-15 rerun: BATCH-FAULT (second fault: grill lit=false after the sneak use, skewer entry still raw at Time 0 after 340 ticks).
+  - BF-FIX SQ-SPF-13 rerun: PASS (24 = [shrapnel] count). SQ-SPF-21: PASS (cucumber 3.3 winter vs 3.5 summer, wheat 2.3 vs 4.0, n=10). SQ-SPF-22: PASS (world day 1 -> 3). SQ-SPF-61: PASS. SQ-SPF-83: PASS.
+  - BF-FIX SQ-SPF-40 rerun: BATCH-FAULT (bot respawn fixed; crying obsidian check at frame corner 30 -61 70 failed; try an edge block 31 -61 70; second fault, not fixed again).
+  - BF-FIX SQ-SPF-52 rerun: BATCH-FAULT (bot respawn fixed; `item replace ... armor.feet` refuses the stepstool, it belongs in the Curios feet slot; second fault).
+  - SQ-FGD-01 (first run, never fixed before): FAIL -> BATCH-FAULT: `/fgdtest` stomach checks expect Nausea amp 1 but Common levelCaps caps nausea at level I (observed nausea/0, poison/1, weakness/1); fungi_delight.md and effects.md say Nausea II (docs and cap disagree, probe `tools/fungi_probe/fungi_probe.js` is a tool change: not simple). SQ-FGD-10 same cause (BATCH-FAULT). SQ-FGD-02, -03, -04, -05, -06, -08, -09: PASS from the SQ-FGD-01 log parts.
+  - Owner questions: (1) Weak Stomach: should Nausea stay capped at I (then fix probe and the two docs to "Nausea I") or be exempt from the cap (SQ-FGD-01/-10); (2) SQ-FCB-01: keep "no recipe outputs a removed item" or accept the recipes_to_remove.txt backlog; (3) SQ-SPF-61: should creativeengineering:steel_plate_block have a recipe (row now checks aluminum_plate_block).
+  - Edited: perf/runs/r1201w2r1 verdicts only (qrun judge). No .qb edits, nothing added to rerun.txt.
+- judge r2-9 (s79_res to s87_res): PASS 26, FAIL 1, BATCH-FAULT 2, INCONCLUSIVE 0, LOOK left 0. s79 VS 4 PASS, s80 WE 3 PASS,
+  s81 WT 1 PASS, s82 CDNS 2 PASS, s83 CWG 5 PASS / 2 BATCH-FAULT / 1 FAIL, s84 ENGM 2 PASS (SQ-ENGM-02 ran with the
+  01:41 prescreen ids: sky_island, waystone_ruin_part, scarlet_mountains all located), s85 FTW 2 PASS, s86 MIN 5 PASS, s87 WGP 2 PASS.
+  - FAIL SQ-CWG-06: `/place structure creativeworldgen:meta/meteorite_desert_pyramid 2752 100 6112` (desert located at
+    2752 70 6112, 64 chunks forceloaded) answered "Failed to place structure"; no punch or meta piece line, cause
+    unproven (meta log off); logged on TODO `creativesplit/worldgen #8`. Not simple, no rerun queued.
+  - BATCH-FAULT SQ-CWG-09: perf bot never acks teleports so Forgiving Void skips it (login y -96); known, TODO `misc-gameplay #3` logged.
+  - BATCH-FAULT SQ-CWG-10: `build_deploy.py --dry-run` exits 1 on two unrelated preflight checks (check_all spelling_docs
+    1 to change; test_queue_rows round trip: .qb edits not rendered into scratch_queue.md); donor pin and climate reader
+    gave no error. Not a row fix; rerun after `status_index.py` and the spelling fix.
+  - Notes: SQ-WGP-02 PASS with cliffs flat_cache 10 / interpolated 5 (pack_tooling.md 2026-10-27 says 10 / 5 for the pack override);
+    the row text "flat_cache 3" is stale (not edited: .qb edits would add to the test_queue_rows round-trip FAIL).
+    SQ-FTW-02 moss carpet 26 (> "under 10") PASS as in r1126q. No BF-FIX applied, nothing added to rerun.txt.
+- 07:50 runner-2 tally steps 59 to 88 (judged): PASS 281, FAIL 7 (+ SQ-CWG-06), BATCH-FAULT 42, INCONCLUSIVE 16; rerun r1201w2r1 PASS 19, BATCH-FAULT 7.
