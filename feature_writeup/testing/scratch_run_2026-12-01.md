@@ -115,3 +115,38 @@ kitchen.md, perf.md profiling sections, raspberry_pie.md the same commit as the 
   - INCONCLUSIVE SQ-FGD-03 to -06, -08, -09, -10: their looks read `rows/SQ-FGD-01.log` (`/fgdtest all`), and SQ-FGD-01 and -02 were not in the s64 plan (no log, no verdict); SQ-FGD-01, -02 and these seven queued for rerun together (FGD-11 PASS, own trades check).
   - Files edited: feature_writeup/testing/rows/RD.qb (SQ-FR-04), perf/runs/r1130w2/rerun.txt, todo rows `largecontent/mod-additions #24`, `#18`, `potions/potions #5` (log lines).
 - 05:25 runner-2 tally steps 59 to 67 (judged): PASS 187, FAIL 5 (SQ-POT-04, -04v, SQ-CORN-07, SQ-FDB-07, SQ-VTD4-04), BATCH-FAULT 12, INCONCLUSIVE 9; rerun.txt 16 ids.
+- judge r2-5 (s67_res to s70_res RFX, RP): 34 rows: PASS 21, FAIL 0, BATCH-FAULT 3, INCONCLUSIVE 5, LOOK left 0.
+  - s67_res (step 68): PASS SQ-RFX-01, -04, -06 (two create:redstone_link, no component); INCONCLUSIVE SQ-RFX-02, -03 (pack dump kubejs/exported predates the scratch mod set: 1528 recipe lines and 405 tag lines beyond the pack-dump diff, Biomancy/Creative Flesh, create_oxidized, botanypots; needs a fresh /dumpall as the baseline); BATCH-FAULT SQ-RFX-05.
+  - s68_res (step 69): PASS SQ-RFX-07, -09, -12, -13, -14; INCONCLUSIVE SQ-RFX-08, -11 (same dump drift); BATCH-FAULT SQ-RFX-10, -15.
+  - s69_res (step 70): PASS SQ-RFX-16, -18, -21 (zombie onion 5 in 250 player kills), -22, -24 (`/wine time` prints lang keys only; `[time]` lines show +10.0 days wine clock follows, then -10.3 days wine clock moved back); INCONCLUSIVE SQ-RFX-19 (same drift).
+  - s70_res (step 71): PASS SQ-RPI-01 to -08 (ladder 83 rungs / 39 pool effects, no skipped-entries line in boot 1; boot 2 still 83; pause list cycle right; reset empties Apple Pie food list and diet; max health 20, only Carrot's amount-0.0 modifier).
+  - BF-FIX SQ-RFX-05: shell grepped logs/latest.log but LootJS names go to logs/kubejs/server.log (CL/tuning x3, CCM/item_merges/pack x3, no CE/ names there) -> shell greps logs/kubejs/server.log; queued
+  - BF-FIX SQ-RFX-10: butcher DIFFERS only by 9 added Creative Flesh Biomancy offers (BiomancyButcherTradesMixin, creative_flesh.md), all 21 baseline offers kept; row compared the whole profession -> dump_diff for farmer and botanist, a python check that no baseline butcher offer is lost; queued
+  - BF-FIX SQ-RFX-15: `cdevtest use sneak` is ignored with as=<bot>, the empty-hand use took the raw skewer back (entry air) instead of flipping -> `pbot sneak on/off` around the use, warp 170, flip (resets Time to 160), warp 170 (cook at Time 320); queued
+  - Also edited the SQ-RFX-24 look text (no rerun). rerun.txt now adds SQ-RFX-05, -10, -15. Files: feature_writeup/testing/rows/RFX.qb, perf/runs/r1130w2/rerun.txt, this doc. No product FAILs, no TODO rows.
+- judge r2-6 (s71_res SALT, s72_res SPF):
+  - s71_res (step 72, SQ-SALT-03, -06, -08): already filled by qrun, PASS 3, LOOK left 0.
+  - s72_res (step 73, SQ-SPF 30 rows): PASS 16 (SQ-SPF-00 to -05, -12, -20, -41, -60, -62, -80, -82, -90, -91, -110), FAIL 1, BATCH-FAULT 11, INCONCLUSIVE 2, LOOK left 0. Counts of -62, -80, -82, -90, -91 compared with the 2026-11-06 run (growth only; millable seeds 33 vs 34).
+  - FAIL SQ-SPF-51: wooden water bucket placed no water through `pbot use` (use PASS, item unchanged, refill unchanged); vanilla bucket works the same way in SQ-FCK, bot aim unproven; logged on `recipes/engineering #10`.
+  - INCONCLUSIVE SQ-SPF-11 (stick and log both gone, 11-06 saw supplementaries:ash; no output entity found), SQ-SPF-14 (no `cozys-improved-cats:improved_cat` found 2 s after the summon; conversion timing or selector unproven).
+  - BATCH-FAULT not simple: SQ-SPF-10, -50, -100 (boot 0 fixture `batches/r1106spf/b0_fixture.qb` never built in this drive: moss, chest, note, label; need a fixture row first), SQ-SPF-31 (needs a boot without Devtools; the drive boots all jars).
+  - BF-FIX SQ-SPF-13: shell grep -A6 missed count/enabled, exit 1 only (Killed 24 = default) -> -A25 and `; true`; queued
+  - BF-FIX SQ-SPF-21, -40, -52, -83: bot qa removed by SQ-SPF-14 and never respawned (tp / pbot / item replace found no entity; 20 x "no such bot: qa") -> `execute unless entity qa run pbot spawn qa ...` plus sleep 3 at the row; queued
+  - BF-FIX SQ-SPF-22: `/wine time` prints lang keys only on a server console -> `ccaltime date` before and after `time add 48000`, look reads the world day; queued
+  - BF-FIX SQ-SPF-61: `steel_plate_block` has no recipe in any dump (makes n=0, count 7 of 8) -> `aluminum_plate_block`; queued (owner question: should creativeengineering:steel_plate_block have a recipe?)
+  - Files: feature_writeup/testing/rows/SPF.qb, perf/runs/r1130w2/rerun.txt (SQ-SPF-13, -21, -22, -40, -52, -61, -83), todo row `recipes/engineering #10` log, this doc. No tracked doc rewritten by rows.
+- 05:50 runner-2 tally steps 59 to 73 (judged): PASS 227, FAIL 6 (+ SQ-SPF-51), BATCH-FAULT 26, INCONCLUSIVE 16.
+- 05:50 Rerun pass r1201w2r1: 26 ids (perf/runs/r1130w2/rerun_p1.txt, plan rerun_p1.plan.json, prescreen clean),
+  chain `perf/runs/r1201t1/rerun_chain.sh` (STOP after the current step, rerun drive, `drive.sh resume r1130w2`; log
+  perf/runs/r1201t1/chain_r1201w2r1.log). rerun.txt emptied for new adds.
+- 06:22 First chain start refused (RUNNER.md held `running` by drive.sh between drives; the rerun drive saw a claim); chain fixed to set State idle before the rerun drive; restarted 06:22. r1130w2 had resumed at 05:54 and reached step 80.
+- judge r2-7 (s73_res to s78_res SPFX, SRM, STN, UC, UPG, VDF):
+  - s73 SPFX PASS 5 (SPFX-02: 7 steps, filling step shows tomato_sauce@250mB; -06: fluid_dict 22 / block_dict 62 info lines). s74 SRM PASS 5 (SRM-05: pad 1 = 1 grass, pad 2 = 81, snow read back). s75 STN PASS 6 (caveats: STN-06 and -07 watch starts about 40 ticks after the setblock, timing half unobserved, final states right; STN-02 kettle not rigged, extract flags not printed). s76 UC PASS 1 (94 growths vs 83 = +11).
+  - s77 UPG PASS 2 (UPG-03, -13), BATCH-FAULT 11. One cause for all 11: boot 1 on the 1.2.02 release jars crashed the server at the yellowstone forceload (Hearth crow `CrowEvents.nearGeneratedNest`, "asking a region for a chunk out of bound | -4 -3", seen in the old release jar only; archive row `creativedelight/members #54` fixed it in the tree), so `nsmfix dims`, manifest and save never ran and the old-id world was incomplete; boot 2 came up. The r1126q I26 forceload of -32..32 does not avoid it. Not simple (needs a different dimension step or a patched boot-1 jar), no fix made; SQ-UPG-02 has a second cause: the release jar set has no `solapplepie:netherite_lunchbox` (nsmfix MISSING, CMDFAIL). Not added to rerun.txt.
+  - s78 VDF PASS 9, BATCH-FAULT 3 (SQ-MG-21 is in VDF.qb).
+  - BF-FIX SQ-MG-21: `uses ... alone=0 shared=0` too strict, shared=2 are the catch-all biomancy digesting and Sol diet_log recipes (BBQF.qb, CM.qb precedent) -> `shared=[0-2]`; queued
+  - BF-FIX SQ-VDF-07: same shared=2 -> `shared=[0-2]`; queued
+  - BF-FIX SQ-VDF-04: `cdevtest rdetail stuffed_zucchini` hit the 7-recipe cap, the boat assembly (in recipes/all.csv) was cut -> separate `stuffed_zucchini_boat` and `stuffed_zucchinis` lookups; queued
+  - Edited: feature_writeup/testing/rows/VDF.qb (3 rows, lint clean), perf/runs/r1130w2/rerun.txt (+SQ-MG-21, SQ-VDF-04, SQ-VDF-07).
+- 06:35 runner-2 tally steps 59 to 79 (judged): PASS 255, FAIL 6, BATCH-FAULT 40, INCONCLUSIVE 16.
+- 06:36 Second chain start refused too (the refused first start had left perf/runs/r1201w2r1/drive/state.json with all steps pending); removed that empty run dir, chain restarted 06:36.

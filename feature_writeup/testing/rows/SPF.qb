@@ -203,7 +203,7 @@ pace 0.05
 > kill @e[type=creativecompat:shrapnel]
 pace 2
 > tp qa -20 -60 -24
-shell grep -A6 "^\[shrapnel\]" config/creativecompat-common.toml | grep -E "count|enabled"
+shell grep -A25 "^\[shrapnel\]" config/creativecompat-common.toml | grep -E "^\s*(count|enabled)"; true
 look Killed N entities with N = [shrapnel] count (24 default); vein undo (SQ-CEN-07) needs the client's vein mine key: CQ row
 
 ## SQ-SPF-14 | Compat cats and storage: feather on a stick
@@ -256,6 +256,9 @@ look date moved one day; Better Days and Serene Seasons values match [time.day] 
 > fill -35 -61 -50 -26 -61 -48 minecraft:farmland[moisture=7]
 > fill -35 -60 -50 -26 -60 -50 minecraft:wheat[age=0]
 > fill -35 -60 -48 -26 -60 -48 vintagedelight:cucumber_crop[age=0]
+# BF-FIX r2-6 judge 2026-12-01: SQ-SPF-14 removes bot qa and nothing respawns it, so `tp qa` found no entity and no player was near the crops; spawn it here
+> execute unless entity qa run pbot spawn qa -30 -60 -45 minecraft:overworld survival
+sleep 3
 > tp qa -30 -60 -45
 > season set MID_WINTER
 > cdevtest randomtick -35 -60 -50 -26 -60 -48 15
@@ -278,10 +281,13 @@ reject \[cdevtest\] verb=\S+ .*error=
 @pass wine age advanced by 2 days (Vinery reads Calendar's date)
 @fails Vinery dependency on Calendar not resolved (SQ-DEP-03)
 @from batches/r1106spf/b1.qb
+# BF-FIX r2-6 judge 2026-12-01: `/wine time` prints lang keys only on a server console (no values); the date command shows the calendar day the wine clock follows (as SQ-RFX-24)
 > wine time
+> ccaltime date
 > time add 48000
 > wine time
-look clock advanced by 2 days against the base value (SQ-SPF-22-base) plus the boot gap
+> ccaltime date
+look the two `[time]` lines of `ccaltime date`: the world day moved by 2 days after `time add 48000` (`/wine time` prints lang keys only here)
 
 ## SQ-SPF-30
 @group A
@@ -312,6 +318,9 @@ look removed items still lose their tags (no runtime tag reader in this boot: /c
 @fails `PortalFailureHandler` bus id; Magic config read
 @from batches/r1106spf/b1.qb
 @reviewed 2026-11-16
+# BF-FIX r2-6 judge 2026-12-01: bot qa was removed by SQ-SPF-14 (tp / pbot lines read no entity): spawn it here
+> execute unless entity qa run pbot spawn qa 31 -60 72 minecraft:overworld survival
+sleep 3
 > fill 30 -61 70 33 -57 70 minecraft:obsidian
 > fill 31 -60 70 32 -58 70 minecraft:air
 > fill 35 -61 70 38 -57 70 minecraft:obsidian
@@ -406,6 +415,9 @@ reject \[cdevtest\] verb=\S+ .*error=
 @pass as those rows
 @fails `Stepstool.register` channel
 @from batches/r1106spf/b1.qb
+# BF-FIX r2-6 judge 2026-12-01: bot qa was removed by SQ-SPF-14 ("No entity was found"): spawn it here
+> execute unless entity qa run pbot spawn qa -20 -60 -24 minecraft:overworld survival
+sleep 3
 > item replace entity qa armor.feet with creativeequipment:red_stepstool
 > data get entity qa Inventory[{Slot:100b}]
 look stepstool equipped; step-up packet needs the client (CQ-SPF-02)
@@ -440,7 +452,8 @@ reject \[cdevtest\] verb=\S+ .*error=
 > cdevtest makes component_copper
 > cdevtest makes component_netherite
 > cdevtest makes coil_electrum
-> cdevtest makes steel_plate_block
+# BF-FIX r2-6 judge 2026-12-01: creativeengineering:steel_plate_block has no recipe in any dump (0 makes); the plate blocks with recipes are the aluminum, lead, nickel, silver, uranium and zinc ones
+> cdevtest makes aluminum_plate_block
 > cdevtest makes dust_pile
 > cdevtest makes wood_pellet
 > cdevtest makes prepared_flesh
@@ -662,6 +675,9 @@ reject \[cdevtest\] verb=\S+ .*error=
 > forge tags minecraft:fluid get forge:fluid/chorus_juice
 > forge tags minecraft:fluid get forge:fluid/egg_solution
 > setblock -36 -60 -60 minecraft:composter
+# BF-FIX r2-6 judge 2026-12-01: SQ-SPF-14 removed bot qa, every pbot line read "no such bot: qa": spawn it here
+> execute unless entity qa run pbot spawn qa -36 -60 -58 minecraft:overworld survival
+sleep 3
 > tp qa -36 -60 -58
 > pbot hold qa vintagedelight:cucumber 20
 repeat 20

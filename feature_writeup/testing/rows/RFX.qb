@@ -71,7 +71,7 @@ repeat 3
 > loot spawn 3205 -58 3205 loot minecraft:chests/village/village_plains_house
 end
 sleep 2
-shell grep -oE '(CL|CCM|CE)/[a-z_/]+' logs/latest.log | sort | uniq -c
+shell grep -oE '(CL|CCM|CE)/[a-z_/]+' logs/kubejs/server.log | sort | uniq -c
 expect CL/tuning
 expect CCM/item_merges/pack
 reject CE/(loot|item_merges)/
@@ -198,10 +198,13 @@ shell python3 "$INST/tools/dump_diff.py" food "$INST/kubejs/exported/baseline_ru
 ## SQ-RFX-10 | villager trades: the Delight trades unchanged through global.trades.villager
 @group A
 @commands After SQ-RFX-08's `/dumpall`: `python3 $INST/tools/dump_diff.py trades $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported minecraft:farmer minecraft:butcher beautify:botanist`
-@pass `TRADES_SAME` (the farmer's Veggies, Hearth and Harvest and Corn Delight rows, the butcher's salt and the Barbeque's seasonings and sauces, the botanist's mums); no `global.trades.villager:` warning
+@pass `TRADES_SAME` for the farmer and botanist (the farmer's Veggies, Hearth and Harvest and Corn Delight rows, the botanist's mums); the butcher keeps every baseline offer (salt, the Barbeque's seasonings and sauces) and may add the Creative Flesh Biomancy ones; no `global.trades.villager:` warning
 @fails A profession differs: a converted row's count, uses, xp or price multiplier, or an item the helper rejected (`is not an item_dict key`)
 @reviewed 2026-11-24
-shell python3 "$INST/tools/dump_diff.py" trades "$INST/kubejs/exported/baseline_rules_p3a_2026-11-17" kubejs/exported minecraft:farmer minecraft:butcher beautify:botanist
+shell python3 "$INST/tools/dump_diff.py" trades "$INST/kubejs/exported/baseline_rules_p3a_2026-11-17" kubejs/exported minecraft:farmer beautify:botanist
+# r1201 (judge r2-5): the butcher also carries the Creative Flesh Biomancy trades (BiomancyButcherTradesMixin, creative_flesh.md), so a
+# whole-profession compare always DIFFERS; the butcher check is now: no baseline offer lost (additions allowed)
+shell python3 -c "import json,sys;f=lambda p:{json.dumps({k:v for k,v in o.items() if k!='listing'},sort_keys=True) for lv in json.load(open(p))['professions']['minecraft:butcher'].values() for e in lv for o in e['offers']};a=f('$INST/kubejs/exported/baseline_rules_p3a_2026-11-17/villager_trades.json');b=f('kubejs/exported/villager_trades.json');print('butcher baseline offers lost:',len(a-b),'added:',len(b-a));sys.exit(1 if a-b else 0)"
 # r1120fix, 2026-11-20: "expect TRADES_SAME" removed (expect reads the log, not shell output); dump_diff exits 1 on TRADES_DIFFER and
 # now ignores the volatile "listing" identity that made farmer and botanist always DIFFER
 kjsreject global\.trades\.villager:
@@ -291,12 +294,16 @@ sleep 2
 > pbot hold rfx15 barbequesdelight:raw_beef_skewer
 sleep 2
 > cdevtest use 214 -60 500 as=rfx15 face=up hit=0.5,0.9,0.5
-# BF-FIX r1128q judge: the grill entry cooks 320 ticks (Duration 320 in the block data; 170 left it at Time 266 after the take-back, raw): warp 340 and read the grill before the sneak take-back
-> cdevtest tickwarp 340
-waitlog verb=tickwarp end=done ticks=340 60
-> data get block 214 -60 500
+# BF-FIX r1201 judge r2-5: the sneak flag of `cdevtest use as=bot` is ignored for a real bot (shift is set only on the anonymous fake player), so the
+# empty-hand use took the raw skewer back instead of flipping it. Flip = pbot sneak on + empty-hand use (BBQS-03 pattern): Duration 320, flip allowed
+# from 160 and resets Time to 160, the cook fires when Time reaches 320 (GrillBlockEntity.flip/tick); the entry starts ~50 ticks in, so warp 170, flip, warp 170
+> cdevtest tickwarp 170
+waitlog verb=tickwarp end=done ticks=170 60
 > pbot inv rfx15 clear
-> cdevtest use 214 -60 500 as=rfx15 face=up hit=0.5,0.9,0.5 sneak
+> pbot sneak rfx15 on
+> cdevtest use 214 -60 500 as=rfx15 face=up hit=0.5,0.9,0.5
+> pbot sneak rfx15 off
+> data get block 214 -60 500
 > cdevtest tickwarp 170
 waitlog verb=tickwarp end=done ticks=170 60
 > data get block 214 -60 500
@@ -469,7 +476,7 @@ reject \[cdevtest\] .*done=0
 > ccaltime date set 1 early_spring 1 6:00 am
 expect wine clock moved back
 > wine time
-look the two `/wine time` lines: the second clock value smaller by the move
+look the two `/wine time` outputs are bare lang keys on a dedicated server (SPF.qb SQ-SPF-22 note), so the move is read from the `[time]` lines: `+10.0 days; wine clock follows`, then `-10.3 days; wine clock moved back`
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|no wine clock registered|Unknown unit)
 
 @@section 5

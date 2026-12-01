@@ -35,7 +35,8 @@ sleep 3
 > clear mg21 veggiesdelight:fish_and_chips 0
 > clear mg21 pneumaticcraft:cod_n_chips 0
 expect verb=makes item=pneumaticcraft:cod_n_chips n=0
-expect verb=uses item=pneumaticcraft:cod_n_chips alone=0 shared=0
+# BF-FIX r1130w2 judge r2-7 2026-12-01: shared=2 = the two catch-all any-food recipes (biomancy:digesting/nutrient_paste_from_digesting_*_food, solraspberrypie:diet_log), not takers (BBQF.qb, CM.qb precedent); a real taker prints alone=true
+expect verb=uses item=pneumaticcraft:cod_n_chips alone=0 shared=[0-2]
 # r1120lr batch fault: n=3 = creativedelight:farmersdelightcooking/fish_and_chips + its Slice & Dice mirror + the salting recipe (recipes/all.csv 2026-11-19); verb=makes prints id= result=, not '->'
 expect verb=makes item=veggiesdelight:fish_and_chips n=3\b
 expect verb=makes id=creativedelight:farmersdelightcooking/fish_and_chips result=
@@ -111,7 +112,9 @@ reject verb=\S+ .*done=0
 @reviewed 2026-11-20
 > cdevtest rdetail zucchini_quiche
 > cdevtest rdetail vegan_pizza
-> cdevtest rdetail stuffed_zucchini
+# BF-FIX r1130w2 judge r2-7 2026-12-01: rdetail lists at most 7 recipes, 'stuffed_zucchini' matched 8+ and the boat's assembly was cut off -> one lookup per item
+> cdevtest rdetail stuffed_zucchini_boat
+> cdevtest rdetail stuffed_zucchinis
 > cdevtest tag item forge:dough
 reject id=veggiesdelight:zucchini_quiche serializer=
 reject veggiesdelight:compat/vintagedelight/zucchini_quiche
@@ -182,7 +185,8 @@ reject verb=\S+ .*done=0
 > cdevtest item creativedelight:canned_chips
 # r1120lr batch fault: 'n=0 shown=0' vs n=0$, and the expected unknown-item verb=item line ends done=0, which the old reject caught; cans are creativedelight: since the namespace move
 expect verb=makes item=pneumaticcraft:chips n=0\b
-expect verb=uses item=pneumaticcraft:chips alone=0 shared=0
+# BF-FIX r1130w2 judge r2-7 2026-12-01: shared=2 = the catch-all any-food recipes (biomancy digesting, Sol diet_log), not takers
+expect verb=uses item=pneumaticcraft:chips alone=0 shared=[0-2]
 expect verb=recipes text=creativedelight:cooking/fries n=0\b
 expect verb=tagsof id=pneumaticcraft:chips .*item_tags=-$
 expect verb=item error="?no such item creativedelight:canned_chips
