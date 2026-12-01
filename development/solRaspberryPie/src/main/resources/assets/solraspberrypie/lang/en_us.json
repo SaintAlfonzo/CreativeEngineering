@@ -111,6 +111,8 @@
   "solraspberrypie.cmd.none_paused": "No player has paused diet bonuses",
   "solraspberrypie.cmd.paused_list": "%s paused: %s",
   "solraspberrypie.cmd.reset": "Reset the diet of %s players",
+  "solraspberrypie.cmd.reset_carrot": "Reset the diet and the Carrot Edition food list of %s players",
+  "solraspberrypie.cmd.reset_no_carrot": "Spice of Life: Carrot Edition is not loaded; nothing was reset",
   "solraspberrypie.cmd.diversity_set": "Set the food diversity of %s players to %s",
   "solraspberrypie.cmd.diversity_gate": "%s: diversity %s stored; bonuses wait for %s more unique foods",
   "solraspberrypie.cmd.diversity_get": "%s: food diversity %s, highest %s",

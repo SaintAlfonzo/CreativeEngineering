@@ -130,6 +130,7 @@
 - **New:** Effects that only have one level on the diet ladder show no numeral (Night Vision, not Night Vision I).
 - **New:** Reached permanent buffs show their effect icon steadily in the Diet Log; unreached ones still alternate with the diamond shard.
 - **New:** Operators get commands to set a player's food diversity (`/solrp diversity set`), read it (`/solrp diversity get`) and back up and reload the world's diet ladder (`/solrp ladder reset`).
+- **New:** `/solrp reset [players] carrot` also clears the players' Spice of Life: Carrot Edition food list and bonus hearts.
 - **Fixed:** Hovering the Adjustment meal that setting a player's diversity adds to the Diet Log showed a different diversity than it gives.
 - **Fixed:** After setting a player's diversity, the Drop confirm panel said 0 foods age out; it now counts the Adjustment meal the drop lowers and shows it, marked as lowered.
 - **New:** Lava Walker burns like a Magma Block when standing on lava without Fire Immunity.

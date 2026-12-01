@@ -811,6 +811,8 @@ replaced by hand; Raspberry Pie now makes Apple Pie's benefits inert whatever th
   foods-eaten counter (and so the unique-food count), highest diversity (so every one-time unlock), slot choices and
   the Liquid Diet Log. Keeps pause state and the books-given flag. Applies at once; the player gets "Your diet was
   reset". There was no stored cost history to clear (costs come from `respecFoods`).
+  Since 2026-11-30: `/solrp reset <players> carrot` also clears Carrot Edition's food list (as `/foodlist clear`, and
+  updates bonus hearts at once); without Carrot Edition the command fails and resets nothing (SQ-RPI-98).
 - **#31 double page (removed 2026-11-17, G7.12: option and code gone; see 12.5):** client config `[dietLog] doublePage` (on). When on and the screen is at
   least 380 px wide, the book moves left by half a page and a second book on the right shows the first page of foods
   out of the decay window ("Older foods"); the left food pages become "Counting foods" (in the window) followed by the

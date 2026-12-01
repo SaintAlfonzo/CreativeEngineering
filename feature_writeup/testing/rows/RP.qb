@@ -1235,3 +1235,36 @@ shell ! ls mods | grep -iE '^creativecompat-'
 shell ls mods | grep -iE '^alexsmobs-'
 shell n=$(unzip -l mods/solRaspberryPie-*.jar | grep -ci 'fleetfooted'); echo fleetfooted_entries=$n; [ "$n" = 0 ]
 shell grep -n -i 'fleet' config/solraspberrypie-*.toml; true
+
+## SQ-RPI-98 | /solrp reset [players] carrot also clears the Carrot Edition food list
+@group A
+@commands Fresh world, bot `rp98` eats an apple and bread; `/solrp reset rp98`; `/data get entity rp98 ForgeCaps`; `/solrp reset rp98 carrot`; `/data get entity rp98 ForgeCaps`
+@pass the first reset leaves Carrot's food list (`solcarrot:food`) with both foods; the second says "Reset the diet and the Carrot Edition food list of 1 players" and Carrot's food list and `solrp_unlockOrder` are empty
+@fails `RpCommands.reset`; `CarrotReset.clear`
+@jars solraspberrypie
+@code development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/compat/CarrotReset.java
+> forceload add 0 990 40 1010
+> pbot spawn rp98 10 -60 1000 minecraft:overworld survival
+sleep 3
+> pbot hunger rp98 2
+> pbot inv rp98 set 0 minecraft:apple 1
+> pbot inv rp98 select 0
+> pbot eat rp98
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp98 end=finish item=minecraft:apple 30
+> pbot hunger rp98 2
+> pbot inv rp98 set 0 minecraft:bread 1
+> pbot inv rp98 select 0
+> pbot eat rp98
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp98 end=finish item=minecraft:bread 30
+> solrp reset rp98
+sleep 1
+> data get entity rp98 ForgeCaps
+sleep 1
+> solrp reset rp98 carrot
+sleep 1
+expect Carrot Edition food list of 1 players|solraspberrypie\.cmd\.reset_carrot
+> data get entity rp98 ForgeCaps
+sleep 1
+reject \[cdevtest\] verb=pbot\.\S+ bot=rp98 error=
+look first ForgeCaps: solcarrot:food lists apple and bread; second: its food list and solrp_unlockOrder are empty
+> pbot remove rp98

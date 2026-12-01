@@ -2,6 +2,7 @@
 package com.SaintAlfonzo.solraspberrypie.command;
 
 import com.SaintAlfonzo.solraspberrypie.SolRaspberryPie;
+import com.SaintAlfonzo.solraspberrypie.compat.CarrotReset;
 import com.SaintAlfonzo.solraspberrypie.data.DietAdjustment;
 import com.SaintAlfonzo.solraspberrypie.data.GateFoods;
 import com.SaintAlfonzo.solraspberrypie.data.MealLog;
@@ -29,6 +30,7 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.fml.ModList;
 
 import java.util.Collection;
 import java.util.Map;
@@ -38,7 +40,8 @@ import java.util.UUID;
  * /solrp pause &lt;players&gt;, /solrp resume &lt;players&gt;, /solrp pause list (12.3), /solrp reset &lt;players&gt;
  * (12.4: clears the player's whole diet: Apple Pie's food memory and counter, the unique-food count, highest
  * diversity and so every one-time unlock, slot choices and the Liquid Diet Log; pause state and books are kept; with no
- * player it resets the player running it). Same
+ * player it resets the player running it; {@code /solrp reset <players> carrot} also clears Carrot Edition's food list).
+ * Same
  * permission level as
  * vanilla /effect. /solrp diversity set &lt;players&gt; &lt;value&gt; clears the player's food window and puts one
  * "Adjustment" entry in it worth that much diversity, so current and highest diversity both become the value (highest
@@ -56,8 +59,9 @@ public final class RpCommands {
 				.then(Commands.literal("resume")
 						.then(Commands.argument("players", EntityArgument.players()).executes(c -> setPaused(c, false))))
 				.then(Commands.literal("reset")
-						.executes(c -> reset(c, java.util.List.of(c.getSource().getPlayerOrException())))
-						.then(Commands.argument("players", EntityArgument.players()).executes(c -> reset(c, EntityArgument.getPlayers(c, "players")))))
+						.executes(c -> reset(c, java.util.List.of(c.getSource().getPlayerOrException()), false))
+						.then(Commands.argument("players", EntityArgument.players()).executes(c -> reset(c, EntityArgument.getPlayers(c, "players"), false))
+								.then(Commands.literal("carrot").executes(c -> reset(c, EntityArgument.getPlayers(c, "players"), true)))))
 				.then(Commands.literal("diversity")
 						.then(Commands.literal("set")
 								.then(Commands.argument("players", EntityArgument.players())
@@ -92,8 +96,15 @@ public final class RpCommands {
 		return count;
 	}
 
-	/** {@code /solrp reset} with no player resets the player running it. */
-	private static int reset(CommandContext<CommandSourceStack> c, Collection<ServerPlayer> players) {
+	/**
+	 * {@code /solrp reset} with no player resets the player running it. With {@code carrot} the players' Carrot Edition
+	 * food list is cleared too; it fails, changing nothing, when Carrot Edition is not loaded.
+	 */
+	private static int reset(CommandContext<CommandSourceStack> c, Collection<ServerPlayer> players, boolean carrot) {
+		if (carrot && !ModList.get().isLoaded("solcarrot")) {
+			c.getSource().sendFailure(Component.translatable("solraspberrypie.cmd.reset_no_carrot"));
+			return 0;
+		}
 		for (ServerPlayer p : players) {
 			FoodList fl = FoodList.get(p);
 			fl.clearFood();
@@ -109,9 +120,10 @@ public final class RpCommands {
 			CapabilityHandler.syncFoodList(p);
 			RpNetwork.toPlayer(p, S2CMessage.clear());
 			DietEngine.evaluate(p, false);
+			if (carrot) CarrotReset.clear(p);
 			p.sendSystemMessage(Component.translatable("solraspberrypie.msg.reset"));
 		}
-		c.getSource().sendSuccess(Component.translatable("solraspberrypie.cmd.reset", players.size()), true);
+		c.getSource().sendSuccess(Component.translatable(carrot ? "solraspberrypie.cmd.reset_carrot" : "solraspberrypie.cmd.reset", players.size()), true);
 		return players.size();
 	}
 
