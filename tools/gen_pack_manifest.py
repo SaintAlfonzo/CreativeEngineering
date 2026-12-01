@@ -122,6 +122,7 @@ def enabled_resource_packs():
 
 
 def main():
+	from build_deploy import IN_TREE_MODS, in_tree_jar  # here: build_deploy imports this module
 	inst = json.load(open(os.path.join(ROOT, 'instance.json'), encoding='utf8'))
 	launcher = inst['launcher']
 	by_file = {(m['type'], m['file']): m for m in launcher['mods']}
@@ -148,6 +149,8 @@ def main():
 			unsided.append(jar)
 		if side == 'dev':
 			continue  # dev mods/ only (Creative Devtools), not part of the pack
+		if any(not req and in_tree_jar(prefix, jar) for _, prefix, req in IN_TREE_MODS):
+			continue  # in-tree mod in mods/ for development testing only; build_deploy.py never stages it
 		mods.append(build('mods', 'mods', jar, {'modId': modid, 'side': side}))
 	# Third-party mods nested in an own bundle ship inside it: record them there, drop a loose copy from the list.
 	in_bundle = {}
