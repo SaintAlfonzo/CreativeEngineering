@@ -3102,15 +3102,6 @@
       }
     },
     {
-      "file": "backportedPowerGrid-0.6.2-ce-19.2-20.jar",
-      "name": "backportedPowerGrid-0.6.2-ce-19.2-20",
-      "version": "",
-      "sha1": "c89ce4e732e696d4ee6800350334dec05bf21936",
-      "modId": "powergrid",
-      "side": "both",
-      "source": "local"
-    },
-    {
       "file": "backportedTempad-3.0.4-ce-19.2-01.jar",
       "name": "backportedTempad-3.0.4-ce-19.2-01.jar",
       "version": "Unknown",
