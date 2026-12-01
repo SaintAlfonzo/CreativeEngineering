@@ -196,3 +196,30 @@ Noted for later (none blocks the upload):
   full-pack run.
 - `jarstamp.py pending`: creativeCalendar, creativeLoot built on 5f2cecc32, not installed.
 - `config/` holds about 15 uncommitted changes from game boots, left for the owner.
+
+## 8. Owner review of the r1130pub shots and in-game checks (2026-11-30)
+
+Rulings (chat and AskUserQuestion, 2026-11-30):
+
+- CQ-CMP-36, -37: PASS.
+- Corpse rows CQ-CMP-14, -15, -18, -19, -20, -21, -22, -26: screenshot checks closed; each needs an in-game check.
+- Raspberry Pie rows CQ-RPI-94, CQ-RPS-05, -09, -12, -14, -15: screenshot checks closed; each needs an in-game check.
+- CQ-CMP-41: Compat's forced Distant Horizons Nether fog stays, in the biome's color; no code change
+  (`config/DistantHorizons.toml` has `colorMode = "USE_WORLD_FOG_COLOR"`). Portal fog tint is checked in game.
+- CQ-CC13-02, -03: handled by another session.
+- Every in-game check below passes before upload, on the rebuilt release jars.
+
+| Rows | In-game check | Setup |
+|---|---|---|
+| CQ-CMP-14, -20 | Corpse armor and held item disappear as taken; Nether corpse is a wither skeleton; the corpse wears its own cosmetic armor, not yours | Full pack; die in creative with `/kill` (NumaRevive downs a survival player) |
+| CQ-CMP-15, -19 | Cosmetic armor and curios return to their own slots by click, shift-click and Transfer Items; extra items show under Additional Items | Same |
+| CQ-CMP-18 | Corpse screen: armor row, curio side panel, second column past 12, slot-type tooltip on hover | Same |
+| CQ-CMP-21, -22 | Player and skeleton corpses show belt, necklace and elytra until taken | Same; look from several sides |
+| CQ-CMP-26 | Skeleton wings show the Customizable Elytra dye and banner; vanilla elytra shows vanilla wings | Same |
+| CQ-CMP-41 | Through a Nether portal: clear near the portal, full fog by about 32 blocks, in the far biome's color | Full pack |
+| CQ-RPI-94 | Fleet-Footed view shift follows Compat `[fleet_footed] fov`; the old Raspberry Pie value carries over | Full pack; the carry-over line is already checked in the log |
+| CQ-RPS-05, -14 | Eating, respec, drop and death change diversity and the Last meals grid and history as the rows say | Raspberry Pie standalone defaults, not the pack config |
+| CQ-RPS-09 | Effect picker offers the right effects per diversity level; Adjustment meal hover | Same |
+| CQ-RPS-12 | A dedicated server's diversity table reaches the client; Liquid Diet Log order | Prepared server and client pair (server jar carries a test table) |
+| CQ-RPS-15 | Food Dictionary Hardest and Easiest order the uneaten foods; Diet Log width | Standalone defaults |
+
