@@ -1,4 +1,4 @@
-# Screenshot list: Common, Compat, Raspberry Pie (2026-11-26)
+# Screenshot list: Common, Compat, Raspberry Pie (2026-11-26; Common and Compat ids added 2026-12-01)
 
 Setups come from reading the code and dumps; none were run in game. Common and Compat shots need Creative Common,
 KubeJS, Rhino and Architectury. Use a creative world with cheats unless a shot says otherwise.
@@ -33,6 +33,9 @@ New world. The bundled Carrot Edition adds bonus hearts after 5 unique foods unl
 | CC7 | Survival inventory in creative | Creative menu | `[creative_menu] disabled = true`, creative mode, inventory | JEI |
 | CC8 | Leaf Piercing | Effect fixes | Oak leaf wall, `/effect give @s fruitsdelight:leaf_piercing 300`, shoot arrows through, F1 | Fruits Delight |
 | CC9 | Config in game | Pack settings | Create config screen, Creative Common, effects | Create, Creative Compat |
+| CC10 | Fire Immunity names | Effect names and fixes | Hover a Fire Immunity potion and a tipped arrow of it | - |
+| CC11 | Plantable line | Effects and tooltips | Hover wheat seeds and an oak sapling: dark green "Seed Item" and "Sapling" lines | - |
+| CC12 | Changelog bubble | Loading screen and changelog | A pack changelog in `assets/creativecommon/changelog/`, new version unread: title screen with the book button and "New in X!" bubble | a pack changelog |
 
 The two existing changelog viewer and tip bar images need retaking only if those screens changed.
 
@@ -50,3 +53,11 @@ The two existing changelog viewer and tip bar images need retaking only if those
 | CMP8 | Trash can | Crafting, sorting and trash | `/give @s trashcans:item_trash_can`, open with items inside | Trash Cans 1.0.18 |
 | CMP9 | Squid and whale | Animals | Deep water, summon `alexsmobs:giant_squid` and `alexsmobs:cachalot_whale` close together (may take retries) | Alex's Mobs |
 | CMP10 | Tinted glass mirror | Portals | Tinted glass wall, right-click with flint and steel | Immersive Portals |
+| CMP11 | Run Speed line | Walking speed by surface | Stand on asphalt or concrete, look at the block: WTHIT Run Speed line | BlockRunner, WTHIT |
+| CMP12 | Standing on snow | Snow and leaf layers | Two players on 5 snow layers, one in leather boots standing on top, one sunk in | - |
+| CMP13 | Sinking | Sinking, sliding and boats | A cow on a white wool floor, third person, feet drawn into the block | - |
+| CMP14 | Jar on a pump | Sacks and jars | A Create mechanical pump and pipe filling a Supplementaries jar with honey | Supplementaries, Create |
+| CMP15 | Hive line | WTHIT | Look at a beehive with bees and honey: Bees and Honey lines | WTHIT |
+| CMP16 | JEI cycling crafting | JEI | Recipes of a firework star or a dyed leather chestplate | JEI |
+| CMP17 | Shrapnel | Explosions and glass | Light TNT on a stone platform with armor stands around, capture nuggets in flight | - |
+| CMP18 | Torch melting | Melting | A torch beside snow layers and ice, `/gamerule randomTickSpeed 30`, mid-melt | - |

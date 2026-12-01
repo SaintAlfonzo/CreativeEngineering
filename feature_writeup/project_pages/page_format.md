@@ -1,6 +1,6 @@
 # CurseForge project page format
 
-The default layout for every project page in this folder (owner, 2026-11-25). It replaces the W2-6 layout
+The default layout for every project page in this folder (owner, 2026-11-25; top-down layers added 2026-12-01). It replaces the W2-6 layout
 (plan_wave2_publish.md: one spoiler per feature) and the one-spoiler-per-family layout that followed it. Pages are
 Markdown with inline HTML, pasted into CurseForge's Markdown description editor.
 
@@ -11,8 +11,10 @@ Markdown with inline HTML, pasted into CurseForge's Markdown description editor.
 3. Optional: `## Mods that require <name>` (library jars only), a plain bullet list.
 4. Optional: one or two plain paragraphs on how the features are switched (config file, restart rule, the version
    guard for changes that touch another mod's code, how a mod-specific line is marked).
-5. The **feature families** (below), separated by `***`.
-6. Reference sections, in this order and in the same family header style: settings (one spoiler with a table),
+5. `## At a glance` (owner, 2026-12-01): one bullet per family, in page order, `**Family name:**` and one sentence on
+   what that family does to the game. A reader who stops here knows everything the mod touches.
+6. The **feature families** (below), separated by `***`.
+7. Reference sections, in this order and in the same family header style: settings (one spoiler with a table),
    Requirements (table), Source, issues and license.
 
 ## Families
@@ -20,7 +22,10 @@ Markdown with inline HTML, pasted into CurseForge's Markdown description editor.
 - A family is a high-level theme a player would look for (Walking and movement, Effects and potions, Bug fixes).
 - Header: a large header, bold and underlined: `## <u><strong>Walking and movement</strong></u>`.
 - A `***` rule before each family, so families are split apart visually.
-- One plain line under the header saying what the family covers.
+- Under the header, a visible lead paragraph (2 to 4 sentences, no spoiler) that describes the family's behavior top
+  down: the general rule a player meets first, then what varies it (config, other mods). Details and numbers stay in
+  the subfamily spoilers (owner, 2026-12-01).
+- A family whose behavior is easier shown than told gets its screenshot placeholder after the lead paragraph.
 - A family holds **3 to 8 subfamilies**. A family with a truly large feature set may have more; a theme too small
   for 3 subfamilies is merged into a neighbor.
 - Families are themes, not "works alone" versus "needs another mod". A change that needs another mod goes into the
@@ -32,7 +37,8 @@ Markdown with inline HTML, pasted into CurseForge's Markdown description editor.
   CurseForge spoilers have no title bar, so the h3 is the spoiler's title.
 - A subfamily groups similar content and usually holds several feature lines (about 3 to 7). A one-line subfamily
   is merged into its closest neighbor.
-- Order inside a family: the subfamily most players care about first; fixes and edge cases last.
+- Order inside a family: the subfamily most players care about first; fixes and edge cases last. Lines inside a
+  spoiler run general to specific: the base behavior, then its variants, then per-mod lines, then fixes.
 
 ## Feature lines
 
@@ -44,7 +50,8 @@ Markdown with inline HTML, pasted into CurseForge's Markdown description editor.
   commands a player or pack author types.
 - Command arguments in square brackets: `/solrp reset [players]` (W2-7), no `&lt;` escapes.
 - Images go inside the line they show (`<br><img ...>`). A missing screenshot is an HTML comment
-  `<!-- screenshot: ... -->` at the spot it belongs.
+  `<!-- screenshot <ID>: what it shows -->` at the spot it belongs, with the shot id from
+  [screenshots.md](screenshots.md) (which holds the setup for each id).
 
 ## Settings, Requirements, Source
 
