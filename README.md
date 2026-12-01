@@ -1,7 +1,7 @@
 # CreativeEngineering
 
 A **Minecraft 1.19.2 / Forge 43.3.9** modpack built around Create and Immersive Engineering, with a large
-KubeJS layer and a family of in-tree Forge mods (the "Creative" jars). Current pack version: **1.2.01**.
+KubeJS layer and a family of in-tree Forge mods (the "Creative" jars). Current pack version: **1.2.02**.
 
 This repo holds the pack's own source: scripts, data, configs and the custom mods. Third-party mod jars,
 resource packs and shaders are not committed; [`pack/MODLIST.md`](pack/MODLIST.md) and
@@ -11,22 +11,37 @@ resource packs and shaders are not committed; [`pack/MODLIST.md`](pack/MODLIST.m
 
 ### The Creative mods (`development/`)
 
-The pack's own code is split into focused jars. Every one is GPLv3.
+The pack's own code is split into focused jars, licensed GPL-3.0-only.
+
+Creative Common, Creative Compat and Spice of Life: Raspberry Pie Edition are also published on CurseForge as
+standalone mods.
 
 | Mod | What it does |
 |---|---|
-| **Creative Common** | The shared core: the helper libraries every other jar builds on (recipe and tag helpers, item/block/fluid dictionaries, config tooling, mixin gating), plus pack-wide tooltips, JEI ordering and WTHIT lines. |
-| **Creative Engineering** | Machines and engineering content: Create's dragon-breathing fan processing, Immersive Engineering sawmill blade routing, precision sawblades, wooden buckets, TNT shrapnel, Ore Excavation undo rules, a liquid XP bridge, and BlockRunner walk speed by surface (speed tiers, sticky facing, camouflage, visual sinking). |
+| **Creative Common** | The shared core: the helper libraries the other Creative jars build on (recipe, tag and trade helpers, item/block/fluid/food dictionaries, config tooling, scripts loaded from mod jars), save-safe id renames, new effects and potions, pack switches and chat privacy, and performance and crash fixes. |
+| **Creative Compat** | Tweaks that make third-party mods behave like one game: walking speed by surface, melting, floating and burning dropped items, shared storage and crafting behavior, flower pots, animals, villagers and corpses, and JEI, WTHIT and tooltip improvements. Most other Creative jars require it. |
+| **Creative Engineering** | Machines and engineering: Create's dragon breath fan processing, Immersive Engineering sawmill blade routing and sawdust, wooden buckets, TNT shrapnel, Ore Excavation undo rules, BlockRunner walking surfaces, a liquid XP bridge and the component, metal, wood and machine recipes. Nests Creative Oxidation, a Create: Oxidized port that ages Create's copper blocks like vanilla copper. |
 | **Creative Equipment** | The pack's gear: tiered shields with effects, step stool, backpack skins, air brake, bottled air, elytra duplication, a copper tool tier, armor effect frameworks, enchantability and armor cap tuning. |
 | **Creative Magic** | Enchanting and magic tweaks: new enchantments (Cycle, Stockpile, Recovery), Dark Fire, Flint and Terrasteel, Botania trinket case rules, nether portal failure handling. |
 | **Creative Worldgen** | World generation and fauna: structure tuning (spacing groups, meta structures, ground matching, earth and water fill, terrain adaptation), sky islands, bee nests by biome, biome layout tuning, spawn tuning, mooshroom variants, async structure locating, leaf decay tuning. Bundles More Mooblooms and Baby Mobs. |
+| **Creative Loot** | The loot engine: chest loot tuning, packed food, block, mob and fishing drop rules, Wandering Trader settings and one merged list of every mod's global loot modifiers. |
+| **Creative Flesh** | Flesh content: the Visceral Heap in the Nether, flesh recipes, and the pack's changes to Flesh That Hates and Biomancy. |
 | **Creative Delight** | Food. A bundle of Delight add-on ports and native builds (Farmer's, Ocean's, Nether's, End's, Rustic, Veggies, Vintage, Fungi, Miner's, Display, Hearth and Harvest, Roll, Large Meals, Barbecue, Canned Goods, Golden Food, Salt and more), unified under one food-tuning system with shared composting, cans, lunchboxes and placeable-food tooltips. |
 | **Creative Brewing** | Brewing, alcohol and potions. Nests ports of Vinery and Brewin' and Chewin', and holds the pack's potion, effect and machine changes (automatic brewing, potion machines, effect refresh and HUD handling). |
 | **Creative Calendar** | Calendar, day/night cycle, seasons and biome weather, which Delight crops and Brewing's wine clock rely on. |
-| **Creative Compat** | Tweaks to third-party mods that have no larger system of their own: banner patterns, Polymorph pairings, Supplementaries jars and pipes, Quark safe sort, TrashSlot, ItemPhysic burn rules, cat feathers and Cozy cats, and more. Every other Creative jar requires it. |
 | **Creative Labels** | Sticky notes and labels rebuilt for the pack. |
 | **Creative Devtools** | Dev-only tools: `/cdevgen` generators, `/dumpall` and `/dump*` data exports, performance bots and the in-game structure placer. Not needed to play. |
-| **Exposure Backport** | Exposure 1.9.19 with its Polaroid, Expanded and Catalog add-ons ported to 1.19.2. |
+
+### Other in-tree mods
+
+| Mod | What it is |
+|---|---|
+| **Spice of Life: Raspberry Pie Edition** | Selectable diet bonuses on top of Spice of Life: Apple Pie Edition: hearts, attributes, effect slots and unlocks earned through food variety, with drinks tracked separately. |
+| **Exposure Backport** | Exposure 1.9.19 with its Polaroid, Expanded and Catalog add-ons ported to 1.19.2, plus camera bags. |
+| **Create: Power Grid** (port, in progress) | Create: Power Grid 0.6.2 ported to 1.19.2 and Create 0.5.1. |
+| **Tempad** (port) | Tempad 3.0.4, timedoors to saved locations, ported to 1.19.2. |
+| **Yuushya Modelling** (backport) | Yuushya Modelling 2.4.1: move, rotate and resize blocks and items. |
+| **Storage Delight** (rebuild) | Storage Delight with more countertop cabinets, a bamboo set and half cabinets. |
 
 ### Gameplay highlights
 
@@ -42,8 +57,8 @@ The pack's own code is split into focused jars. Every one is GPLv3.
   rebalanced effects with readable descriptions in JEI.
 - **Exploration:** hundreds of tuned structures spread by group and biome, sky villages, meteorites, ocean geodes,
   reworked nether generation, biome-appropriate bee nests and mob spawns, and a wandering trader catalog.
-- **Gear and combat:** tiered shields, armor and tool effects, custom damage types, dragon and echo gear, camera
-  bags and backpack skins.
+- **Gear and combat:** tiered shields, armor and tool effects, custom damage types, echo, felsic and dragon gear,
+  archery tuning, camera bags and backpack skins.
 - **Quality of life:** JEI craftable-first ordering and world-interaction tabs, WTHIT lines for crop growth and run
   speed, tooltip clean-ups, toast filtering, stack size policy and item loss protections.
 - **Performance:** a JFR/bot-player perf suite and a resource-pack bench keep the pack playable at its size.
@@ -63,6 +78,18 @@ The pack's own code is split into focused jars. Every one is GPLv3.
 - `feature_writeup/` has a design doc and test list for each feature; start at
   [`feature_writeup/README.md`](feature_writeup/README.md). Player-facing changes are tracked in
   `kubejs/assets/creativecommon/changelog/`.
+
+## Privacy
+
+- The Creative mods make no network calls of their own.
+- Chat reporting is blocked: Creative Common keeps chat unsigned and unreportable and sends no abuse reports or
+  telemetry. To play on a server that enforces secure chat, set `[privacy] blockMojangReporting = false` in
+  `config/creativecommon-client.toml` and restart.
+- Some third-party mods still contact outside hosts, which see your IP address: Forge's update check
+  (`config/fml.toml`), the Distant Horizons auto-updater, Simple Hats seasonal downloads, and the update notices of
+  Immersive Engineering and Immersive Portals. Each can be turned off in its config.
+- A server logs each login with the player's IP address, as vanilla does. If its owner configures Lightman's Discord,
+  chat is relayed to Discord.
 
 ## Repository layout
 
@@ -100,6 +127,7 @@ The pack's own code is split into focused jars. Every one is GPLv3.
 | creativedelight | `miners_upstream/` | `miners_delight-1.19.2-1.1.2.jar` | `23701e0772676ff74c0290387c90fd9365987673` | https://mediafilez.forgecdn.net/files/4738/272/miners_delight-1.19.2-1.1.2.jar (CurseForge, Miner's Delight 1.19.2-1.1.2 for Forge 1.19.2, project 689630 file 4738272) |
 | creativedelight | `oceanic_upstream/` | `oceanic_delight-1.0.1-forge-1.19.2.jar` | `91fd8842a5bf9b55c2d9fb39f721129bc6cae1b5` | https://cdn.modrinth.com/data/O1qboAbB/versions/9JkMCuAa/oceanic_delight-1.0.1-forge-1.19.2.jar (Modrinth, Oceanic Delight 1.0.1 for Forge 1.19.2) |
 | creativedelight | `roll_upstream/` | `roll_delight-1.3.1-forge-1.20.1.jar` | `e23d48373f2a62c51533d15cd99eb24397f8d8d8` | CurseForge, Roll Delight 1.3.1 for Forge 1.20.1 (file "[1.20.1] Roll Delight-1.3.1-forge-.jar", renamed) |
+| creativedelight | `blockheads_upstream/` | `farmingforblockheads-neoforge-26.3-26.3.0.2.jar` | `cb9f011d91847eb328752e36655ebfaf9af2fdc4` | CurseForge or Modrinth, Farming for Blockheads 26.3.0.2 for NeoForge 26.3 (file farmingforblockheads-neoforge-26.3-26.3.0.2.jar) |
 | creativeworldgen | `farmers_upstream/` | `FarmersStructures-1.0.6-1.21.1_neoforge.jar` | `94262398153d7ca5dc9ffb93e49acdbad85af223` | Farmer's Structures 1.0.6 for NeoForge 1.21.1 (CurseForge / Modrinth) |
 
 4. Copy `kubejs/`, `config/` and `defaultconfigs/` into the instance.
@@ -138,5 +166,5 @@ Re-run `python3 tools/gen_pack_manifest.py`, update `mod_sides.md` for any new m
 
 ## Licence
 
-The pack's own work is licensed under [GPLv3](LICENSE). Bundled and ported third-party code keeps its original
-licence; see the `CREDITS.txt` and `NOTICE` files in each mod folder.
+The pack's own work is licensed under [GPL-3.0-only](LICENSE). Bundled and ported third-party code keeps its original
+licence; see the `NOTICE` files in each mod folder.
