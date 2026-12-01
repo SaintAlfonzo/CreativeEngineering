@@ -7,7 +7,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 - Java 17
 - JVM args: `-XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=5 -XX:G1ReservePercent=10 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M`
 
-## Mods (422: 375 both, 43 client, 4 unclassified)
+## Mods (425: 382 both, 43 client)
 
 | Side | Mod | Mod id | Version | File | Source |
 |---|---|---|---|---|---|
@@ -31,6 +31,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | AutoRegLib | `autoreglib` | 1.8.2-55 | `AutoRegLib-1.8.2-55.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/autoreglib/files/4100299) [MR](https://modrinth.com/mod/autoreglib/version/pwEa2yJ2) |
 | both | backportedPowerGrid-0.6.2-ce-19.2-20 | `powergrid` |  | `backportedPowerGrid-0.6.2-ce-19.2-20.jar` | local |
 | both | backportedTempad-3.0.4-ce-19.2-01.jar | `tempad` | Unknown | `backportedTempad-3.0.4-ce-19.2-01.jar` | local |
+| both | backportedYuushyaModelling-2.4.1-ce-19.2-02 | `yuushya_modelling` |  | `backportedYuushyaModelling-2.4.1-ce-19.2-02.jar` | local |
 | both | bad packets | `badpackets` | forge-0.2.3 | `badpackets-forge-0.2.3.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/badpackets/files/4784364) [MR](https://modrinth.com/mod/badpackets/version/VTOW8XR6) |
 | both | Balm | `balm` | balm-forge-1.19.2-4.6.0.jar | `balm-forge-1.19.2-4.6.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/balm/files/4751735) |
 | both | Beautify! | `beautify` | 1.4.3 | `beautify-1.4.3.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/beautify-decorate/files/4036351) [MR](https://modrinth.com/mod/beautify/version/xr9tFqJo) |
@@ -39,6 +40,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Better Days | `betterdays` | 1.19.2-3.3.4.3-FORGE | `betterdays-1.19.2-3.3.4.3-FORGE.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/betterdays/files/7013555) [MR](https://modrinth.com/mod/betterdays/version/MdGdgayz) |
 | client | Better Third Person | `betterthirdperson` | BetterThirdPerson - Forge - 1.19 - 1.9.0 | `BetterThirdPerson-Forge-1.19-1.9.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/better-third-person/files/4177088) |
 | client | BetterF3 | `betterf3` | 4.0.1 | `BetterF3-4.0.1-Forge-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/betterf3/files/4863555) [MR](https://modrinth.com/mod/betterf3/version/mMlLANpz) |
+| both | Biomancy | `biomancy` | 2.3.2.0 | `biomancy-forge-1.19.2-2.3.2.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/biomancy/files/5102762) [MR](https://modrinth.com/mod/biomancy/version/fAYXgFCf) |
 | both | Biomes O' Plenty | `biomesoplenty` | Biomes O' Plenty 1.19.2-17.1.2.544 | `BiomesOPlenty-1.19.2-17.1.2.544.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty/files/4473556) |
 | both | Block Runner | `blockrunner` | v4.2.2-1.19.2-Forge | `BlockRunner-v4.2.2-1.19.2-Forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/block-runner/files/4531217) [MR](https://modrinth.com/mod/block-runner/version/MxlSUiGV) |
 | both | Blocky Siege | `blocky_siege` | Blocky_siege-6.1.91-1.19.2.jar | `blocky_siege-6.1.91-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/luckys-blocky-siege/files/5144430) |
@@ -69,7 +71,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Chef's Delight [Forge] - Farmer's Delight Villagers | `chefsdelight` | 1.0.3-forge-1.19.2 | `chefsdelight-1.0.3-forge-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/chefs-delight-forge/files/7314818) [MR](https://modrinth.com/mod/chefs-delight/version/fDgIzV8G) |
 | both | Cherished Items | `cherisheditems` | CherishedItems-Forge-1.19.2-1.0.2.jar | `CherishedItems-Forge-1.19.2-1.0.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/cherished-items/files/4927598) |
 | client | Cherished Worlds | `cherishedworlds` | cherishedworlds-forge-6.0.5+1.19.4.jar | `cherishedworlds-forge-6.0.5+1.19.4.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/cherished-worlds/files/4500351) |
-| ? | Chest Bubbles Revived | `chestbubbles` | chestbubblesrevived-forge-1.19.2-1.0.4 | `chestbubblesrevived-forge-1.19.2-1.0.4.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/chest-bubbles-revived/files/4521726) |
+| both | Chest Bubbles Revived | `chestbubbles` | chestbubblesrevived-forge-1.19.2-1.0.4 | `chestbubblesrevived-forge-1.19.2-1.0.4.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/chest-bubbles-revived/files/4521726) |
 | both | Chimes | `chimes` | Chimes-v2.0.1-1.19.2-Forge | `Chimes-v2.0.1-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/chimes/files/4671793) |
 | both | Chunky (Forge/NeoForge) | `chunky` | 1.3.38 | `Chunky-1.3.38.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/chunky-pregenerator-forge/files/3970964) [MR](https://modrinth.com/mod/chunky/version/WNen5Iom) |
 | both | Citadel | `citadel` | citadel-2.1.4-1.19 | `citadel-2.1.4-1.19.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/citadel/files/4556677) |
@@ -141,6 +143,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | creativedelight-1.1.0.jar | `creativedelight` | Unknown | `creativedelight-1.1.0.jar` | local |
 | both | creativeengineering-2.0.0.jar | `creativeengineering` | Unknown | `creativeengineering-2.0.0.jar` | local |
 | both | creativeequipment-1.0.0.jar | `creativeequipment` | Unknown | `creativeequipment-1.0.0.jar` | local |
+| both | creativeflesh-1.0.0 | `creativeflesh` |  | `creativeflesh-1.0.0.jar` | local |
 | both | creativeLabels-1.0.1.jar | `creativelabels` | Unknown | `creativeLabels-1.0.1.jar` | local |
 | both | creativeloot-1.0.0 | `creativeloot` |  | `creativeloot-1.0.0.jar` | local |
 | both | creativemagic-1.0.0.jar | `creativemagic` | Unknown | `creativemagic-1.0.0.jar` | local |
@@ -251,7 +254,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | client | Just Enough Resources (JER) | `jeresources` | 1.2.3.243 | `JustEnoughResources-1.19.2-1.2.3.243.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/just-enough-resources-jer/files/4862430) [MR](https://modrinth.com/mod/just-enough-resources-jer/version/gYpN3Xsx) |
 | client | Just Enough Sculk Sensor | `justenoughsculksensor` | jess-1.19.2-forge-1.0.0.jar | `jess-1.19.2-forge-1.0.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/just-enough-sculk-sensor/files/4482981) |
 | both | Kiwi 🥝 (Neo/Forge) | `kiwi` | 8.3.6 | `Kiwi-1.19.2-forge-8.3.6.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/kiwi/files/5063293) [MR](https://modrinth.com/mod/kiwi/version/yQbhR062) |
-| ? | KleeSlabs | `kleeslabs` | kleeslabs-forge-1.19.2-12.3.0.jar | `kleeslabs-forge-1.19.2-12.3.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/kleeslabs/files/4510538) |
+| both | KleeSlabs | `kleeslabs` | kleeslabs-forge-1.19.2-12.3.0.jar | `kleeslabs-forge-1.19.2-12.3.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/kleeslabs/files/4510538) |
 | client | Konkrete | `konkrete` | 1.8.0-1.19-1.19.2-forge | `konkrete_forge_1.8.0_MC_1.19-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/konkrete/files/5028409) [MR](https://modrinth.com/mod/konkrete/version/QMv1le10) |
 | both | Kotlin for Forge | `-` | 3.12.0 | `kotlinforforge-3.12.0-all.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge/files/4513187) [MR](https://modrinth.com/mod/kotlin-for-forge/version/NBn3sEQk) |
 | both | KubeJS | `kubejs` | 1902.6.2-build.73+forge | `kubejs-forge-1902.6.2-build.73.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/kubejs/files/5408722) [MR](https://modrinth.com/mod/kubejs/version/ByN6240z) |
@@ -295,7 +298,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Mysterious Mountain Lib | `mysterious_mountain_lib` | 1.2.3-1.19.2 | `mysterious_mountain_lib-1.2.3-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/mysterious-mountain-lib/files/4547401) [MR](https://modrinth.com/mod/mmlib/version/Oe3zPknB) |
 | both | Mystical Oak Tree | `mysticaloaktree` | mysticaloaktree-1.19.2-1.10.jar | `mysticaloaktree-1.19.2-1.10.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/mystical-oak-tree/files/4654181) |
 | both | Nature's Compass | `naturescompass` | 1.19.2-1.10.0-forge | `NaturesCompass-1.19.2-1.10.0-forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/natures-compass/files/4118390) [MR](https://modrinth.com/mod/natures-compass/version/N4ONofeB) |
-| ? | NC's Revive | `numarevive` | 1.19-1.2-RELEASE | `numarevive-1.19-1.2-RELEASE.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/numacrystals-revive/files/7019195) [MR](https://modrinth.com/mod/numarevive/version/dF1MxlGS) |
+| both | NC's Revive | `numarevive` | 1.19-1.2-RELEASE | `numarevive-1.19-1.2-RELEASE.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/numacrystals-revive/files/7019195) [MR](https://modrinth.com/mod/numarevive/version/dF1MxlGS) |
 | both | Neapolitan | `neapolitan` | 4.1.0 | `neapolitan-1.19.2-4.1.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/neapolitan/files/4783978) [MR](https://modrinth.com/mod/neapolitan/version/8qmVV9M7) |
 | client | Neko's Enchanted Books | `nebs` | 1.19-2.0.3 | `NekosEnchantedBooks-1.19-2.0.3.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/nekos-enchanted-books/files/6180640) [MR](https://modrinth.com/mod/nekos-enchanted-books/version/G0oQtyG8) |
 | both | Nethered End Portal | `endportal` | End Portal 1.19.2 ver1.2 | `endportal-1.19.2-ver1.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/nethered-end-portal/files/4770255) |
@@ -323,7 +326,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | Portable Wardrobes (Easy Armor Swap) | `portablewardrobe` | portablewardrobearmorswap-1.0.2-forge-1.19.2.jar | `portablewardrobearmorswap-1.0.2-forge-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/portable-wardrobes-easy-armor-swap/files/5732520) |
 | both | Potion Bundles | `potionbundles` | 1.6 | `potionbundles-1.19.1-1.6.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/potion-bundles/files/3971081) [MR](https://modrinth.com/mod/potion-bundles/version/CJ0dObLc) |
 | client | Presence Footsteps (Forge) | `presencefootsteps` | 1.19.2-1.6.4.1 | `PresenceFootsteps-1.19.2-1.6.4.1-forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/presence-footsteps-forge/files/4291556) |
-| ? | Pretty Beaches | `prettybeaches` | prettybeaches-forge-1.19-8.0.0.jar | `prettybeaches-forge-1.19-8.0.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/pretty-beaches/files/3833445) |
+| both | Pretty Beaches | `prettybeaches` | prettybeaches-forge-1.19-8.0.0.jar | `prettybeaches-forge-1.19-8.0.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/pretty-beaches/files/3833445) |
 | both | Pretty Pipes | `prettypipes` | 1.13.6 | `PrettyPipes-1.13.6.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/pretty-pipes/files/4049655) [MR](https://modrinth.com/mod/pretty-pipes/version/fWrVbGRN) |
 | both | Pretty Pipes: Fluids | `ppfluids` | ppfluids-1.19.2-2.0.1.jar | `ppfluids-1.19.2-2.0.1.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/pretty-pipes-fluids/files/4729228) |
 | both | Pretty Rain | `particlerain` | 1.19.2 | `Pretty Rain-1.19.2-Forge-1.1.1.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/pretty-rain/files/6412002) [MR](https://modrinth.com/mod/pretty-rain/version/jivIT0rc) |
@@ -354,6 +357,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | client | Rubidium | `rubidium` | 0.6.2c | `rubidium-mc1.19.2-0.6.2c.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/rubidium/files/4763255) [MR](https://modrinth.com/mod/rubidium/version/bmmEZ4mh) |
 | both | Sawmill House | `sawmillhouse` | 1.3.0 | `sawmillhouse-1.3.0-forge-1.19.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/sawmill-house/files/5625984) [MR](https://modrinth.com/mod/sawmill-house/version/wC4ooHhy) |
 | both | Scholar Unofficial Backport | `scholar` | scholar-1.19.2-1.0.0-forge.jar | `scholar-1.19.2-1.0.0-forge.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/scholar-backport/files/7349109) |
+| both | SCP-610, Flesh that Hates | `flesh_that_hates` | 1.0.0 | `FleshThatHates-forge-1.19.2-1.0.1.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/scp-610-flesh-that-hates/files/7464182) [MR](https://modrinth.com/mod/scp-610-flesh-that-hates/version/Oi58VlxL) |
 | both | Sculk Transporting | `sculktransporting` | v1.1 | `sculktransporting-1.19.2-1.1.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/sculk-transporting/files/4361105) [MR](https://modrinth.com/mod/sculk-transporting/version/2ZKsxf4P) |
 | both | SeasonHud | `seasonhud` | 1.19.2-2.0.4 | `seasonhud-forge-1.19.2-2.0.4.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/seasonhud/files/7887071) [MR](https://modrinth.com/mod/seasonhud/version/6myegVXP) |
 | both | SebastrnLib | `sebastrnlib` | 2.0.2 | `sebastrnlib-2.0.2.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/sebastrnlib/files/4431427) [MR](https://modrinth.com/mod/sebastrnlib/version/JgVTxInD) |
@@ -432,7 +436,6 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | both | YUNG's Better Strongholds (Forge/NeoForge) | `betterstrongholds` | 1.19.2-Forge-3.2.0 | `YungsBetterStrongholds-1.19.2-Forge-3.2.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/yungs-better-strongholds/files/4031213) [MR](https://modrinth.com/mod/yungs-better-strongholds/version/aW1VWzje) |
 | both | YUNG's Better Witch Huts (Forge/NeoForge) | `betterwitchhuts` | 1.19.2-Forge-2.1.0 | `YungsBetterWitchHuts-1.19.2-Forge-2.1.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/yungs-better-witch-huts/files/4031226) [MR](https://modrinth.com/mod/yungs-better-witch-huts/version/rAwSL8Wn) |
 | both | YUNG's Extras (Forge/NeoForge) | `yungsextras` | 1.19.2-Forge-3.1.0 | `YungsExtras-1.19.2-Forge-3.1.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/yungs-extras/files/4031230) [MR](https://modrinth.com/mod/yungs-extras/version/Ltax470w) |
-| both | Yuushya Modelling | `yuushya_modelling` | 2.2.0 | `yuushya-modelling-1.19.2-forge-2.2.0.jar` | [CF](https://www.curseforge.com/minecraft/mc-mods/yuushya-modelling/files/5739072) [MR](https://modrinth.com/mod/yuushya-modelling/version/6PlAnTuC) |
 
 ## Nested in own jars (Jar-in-Jar, ship inside the bundle, not downloaded separately)
 
@@ -460,7 +463,7 @@ Full data (ids, sha1, download urls) is in `manifest.json`.
 | `creativedelight-1.1.0.jar` | `create__the_salt` | 1.19.2-1.1.0-ce-19.2-01 | `repackedCreateSalt-1.19.2-1.1.0-ce-19.2-01.jar` |
 | `creativedelight-1.1.0.jar` | `canned_goods` | 1.19.2-3-ce-19.2-01 | `repackedCannedGoods-1.19.2-3-ce-19.2-01.jar` |
 | `creativedelight-1.1.0.jar` | `goldenfood` | 2.0.0-ce-19.2-02 | `portedGolden-2.0.0-ce-19.2-02.jar` |
-| `creativeengineering-2.0.0.jar` | `creativeoxidation` | 1.0.0-ce-19.2-02 | `creativeoxidation-1.0.0-ce-19.2-02.jar` |
+| `creativeengineering-2.0.0.jar` | `creativeoxidation` | 1.0.0-ce-19.2-05 | `creativeoxidation-1.0.0-ce-19.2-05.jar` |
 | `creativeworldgen-1.0.0.jar` | `moremooblooms` | 1.1.0 | `moreMooblooms-1.1.0.jar` |
 | `creativeworldgen-1.0.0.jar` | `babymobs` | 1.1.0 | `babyMobs-1.1.0.jar` |
 | `creativeworldgen-1.0.0.jar` | `terrablender` | 2.0.1.128 | `terrablenderStub-2.0.1.128.jar` |
