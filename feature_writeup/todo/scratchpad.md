@@ -235,7 +235,7 @@ feature_writeup/plan_wave1_rebuild.md". prioritize building over running the tes
         - copper, iron, gold, zinc
 
 
-- 
+- move brain freeze to delight? used by anything else?
 
 - inside leaf layers
     - render leaf texture cross (like fire orientation) with normal transparancy to prevent seeing through easily
