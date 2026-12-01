@@ -293,3 +293,8 @@ kitchen.md, perf.md profiling sections, raspberry_pie.md the same commit as the 
   alive, step 189 (FF section 4) running, steps 187 and 188 done (s186_res, s187_res unjudged). 25 GB free, mem 7 GB
   available, load5 2.9.
 - 14:20 BF-FIX SQ-FF-07 (runner-2's BF-TODO, applied after FF steps 188/189 ended): `rdetail creativedelight:shapeless/lemon_from_slices` plus its `fruitsdelight:lemon\*1` expect added beside the pineapple one in FF.qb (id in the recipe dumps); lint clean; rerun.txt now SQ-SVA-05, SQ-RE-40, SQ-NSM-08, SQ-FF-07.
+
+- judge r3-1 (s186_res to s199_res, steps 187 to 200): 24 rows; PASS 23, FAIL 0, BATCH-FAULT 0, INCONCLUSIVE 1, LOOK left 0.
+  - 11 LOOKs filled PASS from the row logs (SQ-DEP-02, SQ-FF-09, -12, -14, SQ-CBO-29, -36, SQ-FO-16, SQ-SMO-02, -04, SQ-CEN-09; ten PASS plus MG-16 below). Notes: SQ-FF-12 vegan loot after one bite is 6 (row pass text says 8 / 4, the look text and plan C1 say 8/6/4/2); SQ-CBO-29 effect swaps 8 vs 0 in the chain, fermenting n=23; SQ-DEP-02 records 8 grape bush lines for TODO creativesplit/deps #27; SQ-CBO-36 provider lists the Felsic set and 5 Dragon pieces, 72 providers.
+  - INCONCLUSIVE SQ-MG-16: server half passes (two splashing makes lines, tagsof axe, soft, sinking); client half is hand steps, not run.
+  - No rerun added. Files edited: this doc only (verdict files under perf/runs/r1130w2/s*_res/verdicts via qrun).
