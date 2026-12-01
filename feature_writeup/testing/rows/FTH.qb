@@ -323,7 +323,7 @@ expect verb=rdetail id=flesh_that_hates:flesh_smelt serializer=\S+ result=flesh_
 > cdevtest kill 5320 -60 5320 alexsmobs:murmur n=20 held=minecraft:iron_sword
 sleep 2
 expect verb=recipes text=alexsmobs:tendon_whip n=0\b
-expect verb=rdetail id=creativeflesh:shaped/tendon_whip serializer=\S+ result=alexsmobs:tendon_whip\*1 ingredients=\S*biomesoplenty:flesh_tendons\S*
+expect verb=rdetail id=creativeflesh:shaped/tendon_whip serializer=\S+ result=alexsmobs:tendon_whip\*1\S* ingredients=\S*biomesoplenty:flesh_tendons\S*
 expect verb=rdetail id=creativeflesh:shaped/tendon_whip .*biomancy:mob_claw
 expect verb=kill type=alexsmobs:murmur n=20 killed=20 who=
 expect verb=kill drops=\S*biomancy:elastic_fibers:(6\d|[7-9]\d|1[01]\d|120)\b
@@ -343,7 +343,7 @@ reject verb=kill .*alexsmobs:elastic_tendon
 > cdevtest tagsof biomancy:flesh_bits
 > cdevtest tag item biomancy:raw_meats
 sleep 2
-expect verb=uses .*n=0\b
+expect verb=uses item=biomancy:flesh_bits alone=0 shared=0
 expect verb=makes item=biomancy:flesh_bits n=0\b
 expect verb=rdetail id=biomancy:bio_forging/tongue_from_bio_forging .*ingredients=\S*flesh_that_hates:flesh\b
 expect verb=rdetail id=biomancy:malignant_flesh .*ingredients=\S*flesh_that_hates:flesh\b
@@ -391,8 +391,9 @@ look RECORD: the rdetail count line (text=biomancy:decomposing/ n=...)
 > cdevtest tagsof biomancy:mob_sinew
 > cdevtest tagsof alexsmobs:elastic_tendon
 sleep 2
-expect verb=uses .*n=0\b
-reject verb=uses .*n=[1-9]
+expect verb=uses item=biomancy:mob_sinew alone=0 shared=0
+expect verb=uses item=alexsmobs:elastic_tendon alone=0 shared=0
+reject verb=uses .*(alone|shared)=[1-9]
 expect verb=makes item=biomancy:mob_sinew n=0\b
 look RECORD: the two tagsof lines (no item tags)
 

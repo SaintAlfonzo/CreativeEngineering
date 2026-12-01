@@ -50,7 +50,7 @@ expect recording '
 > cdevperf dump smoke
 waitlog \[cdevperf\] recording saved to 300
 capture PFF recording saved to (\S+)
-shell python3 -I $INST/tools/perf/perf_report.py {PFF} > ../pf02_report.txt 2>&1; echo "exit $?"; cat ../pf02_report.txt; r=$(grep -o "report: .*" ../pf02_report.txt | cut -d" " -f2); python3 -I -c "import re,sys,html; t=open(sys.argv[1]).read(); t=re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S); t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',t))); i=t.find('Measured by the pack'); print(t[i:i+5000])" "$r"
+shell python3 -I $INST/tools/perf/perf_report.py {PFF} > ../pf02_report.txt 2>&1; echo "exit $?"; cat ../pf02_report.txt; r=$(grep -o "[^ ,]*\.html" ../pf02_report.txt | head -1); python3 -I -c "import re,sys,html; t=open(sys.argv[1]).read(); t=re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S); t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',t))); i=t.find('Measured by the pack'); print(t[i:i+5000])" "$r"
 > kill @e[tag=pf02]
 > setblock 1 -60 0 minecraft:air
 look rows/SQ-PF-02.shell.txt: ticks, a row per dimension, handlers as <script pack>:<file>:<line> (jar scripts since the carve), entity and block entity types (the pig, the hopper)
@@ -78,7 +78,7 @@ waitlog \[cdevperf\] recording saved to 300
 capture PFT recording saved to (\S+)
 > pbot remove pf3
 # the report is HTML now (perf/reports/, path on the `report:` line); judge-7, r1120nv, 2026-11-21
-shell python3 -I $INST/tools/perf/perf_report.py {PFT} --mods $INST/mods > ../pf03_report.txt 2>&1; echo "exit $?"; cat ../pf03_report.txt; r=$(grep -o "report: .*" ../pf03_report.txt | cut -d" " -f2); python3 -I -c "import re,sys,html; t=open(sys.argv[1]).read(); t=re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S); t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',t))); i=t.find('Chunk waits'); print(t[i:i+2500])" "$r"
+shell python3 -I $INST/tools/perf/perf_report.py {PFT} --mods $INST/mods > ../pf03_report.txt 2>&1; echo "exit $?"; cat ../pf03_report.txt; r=$(grep -o "[^ ,]*\.html" ../pf03_report.txt | head -1); python3 -I -c "import re,sys,html; t=open(sys.argv[1]).read(); t=re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S); t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',t))); i=t.find('Chunk waits'); print(t[i:i+2500])" "$r"
 look rows/SQ-PF-03.shell.txt: chunk waits over 1 ms with a caller and phase; totals non-zero
 ## SQ-PF-04
 @group B

@@ -235,3 +235,13 @@ kitchen.md, perf.md profiling sections, raspberry_pie.md the same commit as the 
   - s117_res: PASS SQ-FO-06, -07.
   - Rows files edited: TX.qb (lint --rows clean). Queued in perf/runs/r1130w2/rerun.txt: SQ-TX-01, -05, -08, -11, -12. No tracked doc rewritten by these rows (git status: TX.qb only, plus the earlier RUNNER.md / jar changes).
 - 11:25 runner-2 tally steps 59 to 118 (judged): PASS 396, FAIL 10, HARNESS 1, BATCH-FAULT 62, INCONCLUSIVE 18; rerun.txt 8 ids (TP, TX).
+- judge r2-15 (s118_res to s135_res): 43 rows: PASS 37, FAIL 1, BATCH-FAULT 4, INCONCLUSIVE 1, LOOK 0 left. Judged by log evidence (server logs in sNNN/srv).
+  - FAIL SQ-PF-01 (s135): `/cdevperf status` hooks line lists entity tick, random tick, fluid random tick, chunk tick, natural spawning, command blocks, scheduled ticks, AI goals (plus loading, worldgen, deep hooks) as not run with a pig and hopper ticking (hopper hook ran); the 2026-12-01 report lacks EntityTypeTicks and SlowEntityTick; r1121b had "all have run". Logged on TODO pack/server #9. The row's expect also predates the T2 hook list (client JEI, worldgen hooks cannot run on a flat server); left unchanged until the product side is read.
+  - BF-FIX SQ-FTH-58: rdetail result prints `*1{Damage:0}`, regex stopped at `\*1 ` -> `\*1\S* `; queued
+  - BF-FIX SQ-FTH-60: `uses` prints `alone=0 shared=0`, row expected `n=0` -> expect `uses item=... alone=0 shared=0`; queued
+  - BF-FIX SQ-FTH-62: same `uses` format; both uses expects and the reject now use alone/shared; queued
+  - BF-FIX SQ-PF-02 (same line in PF-03 fixed too): `report:` line is `md, html`; `cut -f2` kept the comma -> shell takes the first `.html` path; queued (report content still lacks entity tables, see PF-01)
+  - INCONCLUSIVE SQ-NSM-10: bags keep CameraBag contents through the old-id swap; no insert step, so the tag-acceptance half is not exercised (CQ).
+  - PASS notes: SQ-FTH-61 decomposing n=190; SQ-CM-38 both composters cycle 0..7 -> 8 -> 0 (end levels 5 and 1 are mid-cycle); SQ-DA-01 loot-table spawns only, the bot kill half is not in the row; SQ-IPO-03 clicks ignored (result FAIL, no post state). Prescreen SQ-NSM-08, SQ-CDFL-01: CDFL-01 PASS (13 checks); NSM-08 not in these steps.
+  - rerun.txt +SQ-FTH-58 SQ-FTH-60 SQ-FTH-62 SQ-PF-02 (12 ids). Files edited: rows/FTH.qb, rows/PF.qb, todo/rows/tooling.csv (log). No tracked doc rewritten by a row.
+- 12:15 runner-2 tally steps 59 to 136 (judged): PASS 433, FAIL 11 (+ SQ-PF-01, pack/server #9), HARNESS 1, BATCH-FAULT 66, INCONCLUSIVE 19; rerun.txt 12 ids.
