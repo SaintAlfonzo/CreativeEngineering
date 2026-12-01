@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import table_io  # noqa: E402
 
 TODAY = dt.date.today()
-STATUS_WORDS = re.compile(r'not installed|\binstalled\b|\*\*BUILT|\bBUILT \d{4}|\bDEPLOYED\b|\bVERIFIED\b|^Status:', re.M)
+STATUS_WORDS = re.compile(r'not installed|\binstalled\b|\*\*BUILT|\bBUILT \d{4}|\bDEPLOYED\b(?!\.json)|\bVERIFIED\b|^Status:', re.M)
 DETAIL_WORDS = re.compile(r'not installed|\binstalled\b|\*\*BUILT|\*\*Built|Status was', re.I)
 
 

@@ -9,6 +9,7 @@
 @@jars creativecommon creativeengineering
 @@sources feature_writeup/recipes_engineering.md kubejs/data/creativeengineering/kubejs/engineering/crystal.js kubejs/data/creativeengineering/kubejs/engineering/dust.js kubejs/data/creativeengineering/kubejs/engineering/redstone.js
 @@code kubejs/data/creativeengineering/kubejs/engineering/crystal.js kubejs/data/creativeengineering/kubejs/engineering/dust.js kubejs/data/creativeengineering/kubejs/engineering/redstone.js kubejs/data/creativeengineering/kubejs/engineering/vibrating.js kubejs/data/creativeengineering/kubejs/engineering/pneumatic.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
+@@archived 2026-12-01
 @@text
 @@text Targets the instance's `kubejs/data/creativeengineering/kubejs/engineering/` scripts as of 2026-11-16 (`/reload` is enough). Group A, recipe manager only.
 @@text
@@ -73,6 +74,7 @@ expect verb=rdetail text=creativeengineering:vivibrating/sand_vibrating_to_shell
 reject \[cdevtest\] .*done=0
 look the ingredient lists (16, 32, 10, 11 entries; 6 vibrating outputs); the basin run is a client hand check (one per kind)
 
+
 @@section 2
 @@title SQ-RE Wooden cauldron, wooden buckets on cauldrons and dispensers, goat and nut milk buckets, 2026-11-21 ([recipes_engineering.md](../recipes_engineering.md) 2.8, RE-40 to RE-44; [plan_wood_bucket_batch_1121.md](../plan_wood_bucket_batch_1121.md) R1, R10, R11, D3, D4, D9; TODO `recipes/engineering #10`, `#8`, `blocks/new #15`, `engineering-recipes #1`)
 @@date 2026-11-21
@@ -89,8 +91,8 @@ look the ingredient lists (16, 32, 10, 11 entries; 6 vibrating outputs); the bas
 @commands `/cdevtest makes creativedelight:wooden_cauldron`; a wooden cauldron; `/cdevtest use` with each filled bucket (wooden water, milk, goat milk, nut milk, honey; iron water, milk, Hearth and Harvest goat milk, Create honey), `/cdevtest tank`, then `/cdevtest use` with the matching empty bucket; sap and lava bucket on an empty one; milk onto a water-filled one
 @pass a shaped recipe makes the cauldron; each pour gives `level=3` and the empty bucket in hand, the tank 1000 mB of that fluid; each scoop gives the filled bucket of that fluid and `level=0`; sap, lava and milk-on-water leave the bucket in hand and the level unchanged
 @fails `WoodenCauldronBlock.use` / `WoodenCauldronBlockEntity` (fluid list R10: water, cow, goat, nut milk, Create honey); a fluid id absent from the pack (`fluid_dict.js`); recipe in CD `creativedelight/recipes.js`
-@absent creativedelight:wooden_cauldron creativedelight:wooden_goat_milk_bucket creativedelight:wooden_nut_milk_bucket (registered by the Creative Delight jar of 2026-11-21, after the last /dumpall)
 @reviewed 2026-11-24
+@absent creativedelight:wooden_cauldron creativedelight:wooden_goat_milk_bucket creativedelight:wooden_nut_milk_bucket (registered by the Creative Delight jar of 2026-11-21, after the last /dumpall)
 > forceload add 5200 5200 5215 5215
 > fill 5200 -61 5200 5215 -61 5215 minecraft:stone
 > fill 5200 -60 5200 5215 -56 5215 minecraft:air
@@ -157,8 +159,8 @@ look the makes line's recipe is the cauldron shape in 7 spruce planks (`/cdevtes
 @commands a whole chunk (x 5216 to 5231, z 5200 to 5215) of wooden cauldrons under the open sky, a bot nearby (chunks tick only near a player), `/weather rain`, `/cdevtest tickwarp 6400`, `/cdevtest ages` on the level; a comparator reading a cauldron filled then emptied by bucket; `/cdevtest loot` with an iron axe
 @pass rain: mean level above 0 (about 20 levels over the 256 at vanilla's 5 % per precipitation tick, `hist` shows only 0 and 1 mostly); comparator `OutputSignal:3` when full, `0` after the scoop; loot one wooden cauldron
 @fails `WoodenCauldronBlock.handlePrecipitation` (D9; water only, empty or water cauldron); `getAnalogOutputSignal`; loot table `creativedelight:blocks/wooden_cauldron`; a mean of 0 with the bot present = the chunk did not tick (check `/cdevtest chunk 5224 5208`)
-@absent creativedelight:wooden_cauldron (registered by the Creative Delight jar of 2026-11-21, after the last /dumpall)
 @reviewed 2026-11-24
+@absent creativedelight:wooden_cauldron (registered by the Creative Delight jar of 2026-11-21, after the last /dumpall)
 > forceload add 5200 5192 5231 5215
 > fill 5216 -61 5200 5231 -61 5215 minecraft:stone
 > fill 5216 -60 5200 5231 -50 5215 minecraft:air
@@ -282,8 +284,8 @@ reject \[cdevtest\] .*done=0
 @commands bot `re44` with an empty wooden bucket interacts with a NoAI goat, then a cow; `/effect give re44 minecraft:speed 120`, hold the wooden goat milk bucket, `pbot useitem re44 main 40`, `/cdevtest player re44`; again with the wooden nut milk bucket
 @pass goat -> `creativedelight:wooden_goat_milk_bucket`, cow -> `creativedelight:wooden_milk_bucket`; after each drink no Speed effect and the main hand holds `creativedelight:wooden_bucket*1`
 @fails `WoodenBucketMilking` (goat branch, Hearth and Harvest goat milk fluid); the drink use in `WoodenBucketItem` (milk ids R11)
-@absent creativedelight:wooden_goat_milk_bucket creativedelight:wooden_nut_milk_bucket (registered by the Creative Delight jar of 2026-11-21, after the last /dumpall)
 @reviewed 2026-11-26
+@absent creativedelight:wooden_goat_milk_bucket creativedelight:wooden_nut_milk_bucket (registered by the Creative Delight jar of 2026-11-21, after the last /dumpall)
 # 2026-11-26 (r1126q writer-5): r1124nw answered "No entity was found" to both interacts: the default scratch server has spawn-animals=false and vanilla discards every Animal (goat, cow) on its first tick (gotchas.md; section 2 now carries `@@prep spawn-animals=true`)
 > forceload add 5248 5200 5263 5215
 > fill 5248 -61 5200 5263 -61 5215 minecraft:stone
@@ -317,6 +319,7 @@ reject verb=player name=re44 .*effects=\S*minecraft:speed
 > pbot remove re44
 reject \[cdevtest\] .*done=0
 
+
 @@section 3
 @@title SQ-RE Any milk: the forge:milk tag, nut milk fluid, milk buckets as recipe inputs, 2026-11-21 ([creative_delight_drinks.md](../creative_delight_drinks.md) 10; [plan_wood_bucket_batch_1121.md](../plan_wood_bucket_batch_1121.md) R1, R11, D8; TODO `engineering-recipes #1`, `recipes/engineering #8`)
 @@date 2026-11-21
@@ -332,8 +335,8 @@ reject \[cdevtest\] .*done=0
 @commands `/cdevtest tag fluid forge:milk`; `/cdevtest tag item forge:milk`; `/cdevtest tag item creativedelight:milk_buckets`; `/cdevtest rdetail creativedelight:createfilling/nut_milk` and `createemptying/nut_milk`; an Item Drain given a Nut Milk bottle, `/cdevtest tickwarp 100`, `/cdevtest tank`
 @pass fluid tag lists `minecraft:milk`, `hearthandharvest:goat_milk`, `creativedelight:nut_milk`; item tag `forge:milk` holds the three wooden milk buckets; `creativedelight:milk_buckets` holds `minecraft:milk_bucket` and the wooden milk buckets; filling and emptying recipes exist; the drain tank holds 250 mB nut milk
 @fails `milk.js` tags and `R.createBottle(i.nut_milk_bottle, ...)` (needs Vintage Delight); the nut milk fluid in CD startup `fluids.js`; `hearthandharvest/tags.js` for goat milk
-@absent creativedelight:milk_buckets (an item tag added 2026-11-21, not a registry id)
 @reviewed 2026-11-24
+@absent creativedelight:milk_buckets (an item tag added 2026-11-21, not a registry id)
 > forceload add 5264 5200 5279 5215
 > fill 5264 -61 5200 5279 -61 5215 minecraft:stone
 > fill 5264 -60 5200 5279 -56 5215 minecraft:air
@@ -362,8 +365,8 @@ look the emptying recipe's part=fields line shows 250 mB nut milk out of one bot
 @commands `/cdevtest rdetail creativedelight:createmixing/milk_coffee`; `rdetail` the three hot cocoa Kettle ids (`farmersrespitebrewing/hot_cocoa`, `_goat_milk`, `_nut_milk`); `/cdevtest uses creativedelight:wooden_milk_bucket`, the same for the wooden goat milk bucket; `/cdevtest uses minecraft:milk_bucket`; `rdetail hostiledelight:mbutterrecp`
 @pass milk coffee is a heated `create:mixing` taking `#forge:milk`; three `farmersrespite:brewing` hot cocoa recipes; the wooden milk buckets are used by Farmer's Delight cooking recipes, Hostile Delight's magical butter and Canned Powdered Milk; no recipe uses either milk bucket to make a Golden Milk Bucket (the golden and gilded Milk Bucket were removed 2026-11-22, owner; changelog "Removed: Golden and gilded Honey Bottle and Milk Bucket")
 @fails `drinks.js` `milk()` (`R.createFluidTag(f.t_milk, 250)`); `kettle.js` MILKS base list (NCH `frBrewing` base array); `milk.js` `replaceInput` list; the Canned Powdered Milk row in `tools/gen_can_types.py` (rerun the generator); a `golden_milk_bucket` recipe: a leftover of the removed golden milk set (Creative Delight golden member `GoldenItems`, golden.js)
-@absent creativedelight:wooden_goat_milk_bucket (registered by the Creative Delight jar of 2026-11-21, after the last /dumpall); hostiledelight:mbutterrecp (a recipe id)
 @reviewed 2026-11-26
+@absent creativedelight:wooden_goat_milk_bucket (registered by the Creative Delight jar of 2026-11-21, after the last /dumpall); hostiledelight:mbutterrecp (a recipe id)
 > cdevtest rdetail creativedelight:createmixing/milk_coffee
 expect verb=rdetail id=creativedelight:createmixing/milk_coffee serializer=create:mixing
 > cdevtest rdetail creativedelight:farmersrespitebrewing/hot_cocoa
@@ -394,6 +397,7 @@ bootreject (?i)mixin.*SliceAndDiceMilkTagMixin.*(fail|error|exception|not found)
 > cdevtest recipes sliceanddice max=400
 reject \[cdevtest\] .*done=0
 look the recipes summary line (n=) is above 0 or says why S&D builds its mixer copies lazily (then the JEI half of CQ-RE-02 is the only check)
+
 
 @@section 4
 @@title CQ-RE Wooden cauldron and buckets client half, milk machine runs, 2026-11-21 (same plan; [recipes_engineering.md](../recipes_engineering.md) RE-29, RE-40 to RE-44; [creative_delight_drinks.md](../creative_delight_drinks.md) 10; TODO `textures/art #9`, `blocks/new #15`)

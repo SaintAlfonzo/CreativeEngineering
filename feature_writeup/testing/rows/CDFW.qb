@@ -8,6 +8,7 @@
 @@jars creativecommon creativedelight
 @@sources feature_writeup/creative_delight.md
 @@code development/creativeDelight/src/main/resources/kubejs_startup kubejs/data/creativedelight/kubejs development/creativeDelight/src/main/resources/data/creativedelight development/creativeDelight/build.gradle kubejs/generation_scripts/food tools/gen_can_types.py tools/gen_out.py development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
+@@archived 2026-12-01
 @@text
 @@text Needs the Creative Delight jar built 2026-11-01 20:38 or later (cd_core genPut/genMerge, startup `<mod>/can_types.js` and `can_servings.js`, cans.js) and the pack's `kubejs/data/creativedelight/kubejs` tree: full restart. Group A (superflat). Offline already PASSED: CDT-08, CDT-10, CDT-13, CDT-14, FFH-03.
 @@text
@@ -18,8 +19,8 @@
 @pass `[cans] registered N generated cans` (301 on r1130w2, 307 on r1120lr); `[food types] ... in 32 types` (food_catalog.md); `[placeable]` counts; `[can servings] 338 cans` (= the 338 keys of the record `kubejs/generation_scripts/food/can_servings.json`, written by `tools/gen_can_types.py`; 344 until the golden and gilded cans were removed 2026-11-23, food/types-and-tuning #26; fewer only if a can's mod is absent); `[mortar] 6 of 6 catalog crafts`; no "no ... member scripts loaded" error
 @fails a member script did not load: check its `// requires:` mod id and that the jar loader honors `requires`; rerun `tools/test_gen_members.py`
 @reviewed 2026-11-30
-# r1120lr batch fault: stale counts (row wanted 31 types and 31x servings); 32 types per food_catalog.md, servings 344 on 2026-11-20
 @from batches/r1102b/s3_A.qb
+# r1120lr batch fault: stale counts (row wanted 31 types and 31x servings); 32 types per food_catalog.md, servings 344 on 2026-11-20
 bootexpect \[cans\] registered \d+ generated cans
 bootexpect \[food types\] \d+ foods in 32 types
 bootexpect \[placeable\]

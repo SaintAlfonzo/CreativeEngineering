@@ -74,7 +74,9 @@
   - Picked Propelpearls (Rich Soul Soil under the lowest stem).
   - Fungus Colonies, broken ripe or sheared.
 - **Changed:** Fortune no longer changes the drops of any crop, berry bush or wild crop except melons.
-- **Changed:** The better-soil extra is sized on each crop's average harvest rounded to the nearest half. Carrots, Potatoes, Onions and Peanuts average 4.87 on Rich Soil Farmland and 6.02 on Fertile Soil [4.93 and 6.16]; Tobacco, Sweet Potato, Zucchini, Garlic, Hemp and Bell Peppers move by under 0.2.
+- **Changed:** The better-soil extra is sized on each crop's average harvest rounded to the nearest half:
+  - Carrots, Potatoes, Onions and Peanuts average 4.87 on Rich Soil Farmland and 6.02 on Fertile Soil [4.93 and 6.16].
+  - Tobacco, Sweet Potato, Zucchini, Garlic, Hemp and Bell Peppers move by under 0.2.
 - **Fixed:** A ripe Cucumber or Ghost Pepper dropped no seeds when broken; it now drops 1 to 4.
 
 ## Botany Pots <!-- icon: botanypots:terracotta_botany_pot -->

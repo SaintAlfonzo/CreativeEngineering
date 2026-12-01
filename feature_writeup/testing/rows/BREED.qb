@@ -6,6 +6,7 @@
 @@title SQ-BREED Animal breeding and bee flower audit, 2026-11-10 ([breeding_audit.md](../breeding_audit.md) section 7; TODO `mobs/tweaks #14`, `mobs/bees #1`)
 @@date 2026-11-10
 @@sources feature_writeup/breeding_audit.md kubejs/server_scripts/tags/flower_tags.js kubejs/server_scripts/tags/animal_tags.js
+@@archived 2026-12-01
 @@prep A: spawn-animals=true
 @@text
 @@table
@@ -14,8 +15,8 @@
 @commands needs a new `/dumpbreeding` in Creative Devtools (not written yet; until then the scratch probe `zp9 breed` writes the same dump, r1115 `perf/runs/r1115_p9_a1/breeding_dump.json`, results in breeding_audit.md 3 and 4): for every `Animal` entity type, `isFood` against every registered item; for every block that is a `FlowerBlock` or `TallFlowerBlock`, whether item and block are in `#minecraft:flowers`; write `kubejs/exported/breeding_dump.json`
 @pass maned wolf, duck, goose, Crab, Toretoise rows filled; F-B7 candidates (shiny flowers, Creeper's Crush, firefly bush, Floral Enchantment bushes, Buzzier Bees four-leaf clover) classed by block class
 @fails edit the section 3 and 4 rows of the report
-@from batches/r1115/p9_a1t.qb
 @reviewed 2026-11-26
+@from batches/r1115/p9_a1t.qb
 > zp9 breed
 waitlog \[zp9\] breed done 900
 shell ls -l kubejs/exported/breeding_dump.json; python3 -c "import json;d=json.load(open('kubejs/exported/breeding_dump.json'));print('animals',len(d['animals']),'flowers',len(d['flowers']),'cands',len(d['candidates']))"
@@ -26,8 +27,8 @@ look rows in breeding_audit.md 3 and 4 (maned wolf, duck, goose, crab, toretoise
 @commands after the Creative Compat and Creative Delight jars are installed: `/reload`, then `/dumptags item,block`; JEI, Just Enough Breeding pages
 @pass `#minecraft:flowers` items have no `wild_` item, no `botania:special_flowers` member, no flower crown or leaf pile; block flowers hold `wild_onions`, `wild_carrots`, `wild_potatoes` and no other `wild_`; `blueprint:pig_food` 3 items, `cat_food` and `ocelot_food` 2; no `alexmobs:bison_breedables`; JEI shows breeding pages for duck, goose, BB grizzly bear, both Fungi cows and the Cozy cat; latest.log has `[jei] Just Enough Breeding: 6 extra breeding page(s)`
 @fails wild list: `flower_tags.js` / `animal_tags.js` regex; page missing: entity id in `BreedingPagesJEI`
-@from batches/r1113/c4_a.qb
 @reviewed 2026-11-26
+@from batches/r1113/c4_a.qb
 > cdevtest tag item minecraft:flowers
 > cdevtest tag block minecraft:flowers
 > cdevtest tag item blueprint:pig_food
@@ -54,8 +55,8 @@ reject \[cdevtest\] .*done=0
 @commands `/reload`; feed a pig carrot, a cat and an ocelot cod, a bee a wild carrot item and a poppy; place a wild carrot and a wild rice near a hive
 @pass pig, cat, ocelot breed; the bee refuses the wild carrot and accepts the poppy; bees pollinate the wild carrot and ignore the wild rice
 @fails tags above
-@from batches/r1113/c4_ar2.qb
 @reviewed 2026-11-26
+@from batches/r1113/c4_ar2.qb
 # group A since r1118 (judge-2, 2026-11-18): the fixture sits at y -60, the flat surface of the c4_a boot A world; in the
 # group B normal world that is deep underground (the air fill opened into caves) and no bee was found in either reading.
 > forceload add 40705 39985 40750 40015
@@ -95,10 +96,12 @@ expect BREED3 poppy placed
 count \[zc4\] bee .* flower=40723,-60,40000 >= 1
 look bee positions change between the readings (the bees move); a carrot-hive bee records flower=40723,-60,40000 (or FlowerPos 40723 -60 40000 in the first hive's Bees); the control hive's bees record the poppy 40739 -60 40000. Poppy found and carrot never = real (wild carrot not pollinable); neither found and the bees still frozen = environment (INCONCLUSIVE)
 
+
 @@section 2
 @@title SQ-BREED flower tag cascade fix, 2026-11-16 ([plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P7; [breeding_audit.md](../breeding_audit.md) section 8 last row; TODO `mobs/bees #4`)
 @@date 2026-11-16
 @@sources feature_writeup/breeding_audit.md kubejs/server_scripts/tags/animal_tags.js
+@@archived 2026-12-01
 @@text
 @@text Targets the instance's `kubejs/server_scripts/tags/animal_tags.js` as of 2026-11-16 (`/reload`). Group A. Rerun SQ-RDB-02 beside it.
 @@text

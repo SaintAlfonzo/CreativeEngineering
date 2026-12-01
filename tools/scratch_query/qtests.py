@@ -97,12 +97,18 @@ def t20():
 	import importlib
 	importlib.reload(qrows)
 	try:
-		q = qrows.QUEUE.read_text().split('\n')
+		# archived sections (qrun.py archive --apply) render into scratch_queue_archive.md instead of the queue
+		arch = qrows.QUEUE.with_name('scratch_queue_archive.md')
+		q = qrows.QUEUE.read_text().split('\n') + (arch.read_text().split('\n') if arch.exists() else [])
 		n = 0
 		for name, (f, sec) in qrows.sections_by_block().items():
 			i = next(k for k, l in enumerate(q) if l.startswith('<!-- generated:status_index begin %s ' % name))
 			j = q.index('<!-- generated:status_index end %s -->' % name, i)
-			assert q[i + 1:j] == qrows.render(sec), '%s differs from its .qb section' % name
+			got, want = q[i + 1:j], qrows.render(sec)
+			if sec['meta'].get('archived'):  # the archive block appends the verdict history (status_index.rows_views)
+				got = got[:len(want)] if got[len(want):len(want) + 2] == ['', '**Verdict history** (archived %s):'
+																		% sec['meta']['archived']] else got
+			assert got == want, '%s differs from its .qb section' % name
 			n += 1
 		assert n > 100, 'only %d rows blocks' % n
 		fails, _ = qrows.check()

@@ -8,6 +8,7 @@
 @@jars creativecompat creativeengineering
 @@sources feature_writeup/vine_shearing.md
 @@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/block/VineShearing.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/block/VineShearingClient.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/VineBlockShearMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitSheared.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/resources/creativecompat.mixins.json
+@@archived 2026-12-01
 @@text
 @@text Creative Common 1.1.04 build of 2026-10-31 (`VineShearing`, `VineBlockShearMixin`). Group A (superflat). Shearing needs a
 @@text player, so the server checks place the sheared state directly; the shears interaction and the look are VS-01 to VS-11
@@ -28,8 +29,8 @@ bootreject (?i)(missing|exception).*(floralench:[a-z_]*vine|botania:solid_vine)
 @commands Stone wall 8 high; `/setblock` at the top on its face `floralench:poppy_vine[north=true,fertile=false]` and 6 blocks along `floralench:poppy_vine[north=true]`
 @pass Sheared: still one block (`/execute if block ... floralench:poppy_vine[fertile=false]`); unsheared: has grown down or sideways
 @fails Sheared one grew: the randomTick cancel is not applied (check the mixin loaded)
-@from batches/r1106spf/b1.qb
 @reviewed 2026-11-16
+@from batches/r1106spf/b1.qb
 # self-contained since r1118 (judge-3, 2026-11-18): bot spawn from r1106spf b1 setup
 > execute unless entity qa run pbot spawn qa -20 -60 -24 minecraft:overworld survival
 sleep 3
@@ -58,8 +59,8 @@ look the last answer (unsheared grew down) may fail if it spread sideways instea
 @commands `/setblock` `minecraft:weeping_vines[age=25]` and `minecraft:weeping_vines[age=0]` under a ceiling 10 up, 6 apart
 @pass age 25: still one block; age 0: grown down
 @fails Vanilla, not this feature: re-read `GrowingPlantHeadBlock#isRandomlyTicking`
-@from batches/r1106spf/b1.qb
 @reviewed 2026-11-16
+@from batches/r1106spf/b1.qb
 > cdevtest count 13 -60 9 19 -53 9 floralench:poppy_vine
 > execute if block 20 -52 10 minecraft:air
 > execute if block 26 -52 10 minecraft:weeping_vines_plant

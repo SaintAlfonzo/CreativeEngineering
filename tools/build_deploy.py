@@ -751,7 +751,7 @@ def check_in_tree_mods(pre):
 					 '(built but not installed? ./gradlew :' + project + ':installToMods)')
 		srcs = [os.path.join(DEVELOPMENT, project, 'src')] + [os.path.join(ROOT, p) for p in IN_TREE_EXTRA_SRC.get(project, [])]
 		newest = max((os.path.getmtime(os.path.join(d, f)) for src in srcs for d, _, fs in os.walk(src) for f in fs
-					  if '/build/' not in d + '/'), default=0)
+					  if not any(x in d + '/' for x in ('/build/', '/jar_archive/', '/run/'))), default=0)  # as the gradle stamp
 		if newest > os.path.getmtime(jar):
 			pre.warn(f'development/{project}/src has changes newer than mods/{deployed[0]} (rebuild + install the jar?)')
 

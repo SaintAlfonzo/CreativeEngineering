@@ -40,6 +40,7 @@ look both tags list all three items; the [placeable] counts line has placeable_o
 @@jars creativedelight
 @@sources development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/delightful/PieTooltipPlaceableMixin.java
 @@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/delightful/PieTooltipPlaceableMixin.java development/creativeDelight/src/main/resources/creativedelight.mixins.json kubejs/assets/creativedelight/kubejs/_qol/placeable_tooltip.js
+@@archived 2026-12-01
 @@text
 @@text Delightful added its own "Placeable" line to every Farmer's Delight pie after the pack's line, so pies read "Placeable" twice (judge finding, r1130pub CQ-TT-07). Needs the Creative Delight jar of 2026-11-30 or later.
 @@table

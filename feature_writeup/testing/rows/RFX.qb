@@ -23,6 +23,7 @@ kjsexpect creative labels done
 bootexpect \[itemMerges\] pack: \d+ merges
 kjsreject forPack: invalid|ReferenceError|is not defined|global\.CDV\.buildGrid|tuneBase is not a function
 shell grep -hE '\[itemMerges\] (pack|[0-9]+ pack)' logs/kubejs/server.log logs/kubejs/startup.log | tail -3
+
 ## SQ-RFX-02 | recipe ids: count unchanged, moves exactly the Compat, Magic and Labels sets
 @group A
 @commands `/dumpall`; `python3 $INST/tools/dump_diff.py recipes $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --move creativeengineering=creativecompat --move creativeengineering=creativemagic --move creativeengineering=creativelabels`
@@ -37,6 +38,7 @@ look moved counts as in Pass; every ONLY_ line explained in the run doc
 # by 221 recipe ONLY_ lines): this diff shows only the lines the scratch server adds or lacks against that pack diff
 shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$INST/tools/dump_diff.py" recipes "$B" "$1" --move creativeengineering=creativecompat --move creativeengineering=creativemagic --move creativeengineering=creativelabels | grep -E '^(ONLY_|moved)' | sort; }; diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | head -40; echo "recipe lines beyond the pack dump diff: $(diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | grep -c '^[<>]')"; true
 look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected
+
 ## SQ-RFX-03 | tags: dump equal to the baseline after the loot tag rename
 @group A
 @commands Same `/dumpall` as SQ-RFX-02; `python3 $INST/tools/dump_diff.py tags $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/`
@@ -48,6 +50,7 @@ shell python3 "$INST/tools/dump_diff.py" tags "$INST/kubejs/exported/baseline_ru
 # 120 tag lines): this diff shows only the lines the scratch server adds or lacks against that pack diff
 shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$INST/tools/dump_diff.py" tags "$B" "$1" --rename creativeworldgen:loot/=creativeloot:loot/ | grep -E '^  ' | sort; }; diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | head -40; echo "tag lines beyond the pack dump diff: $(diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | grep -c '^[<>]')"; true
 look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected; moved or new ids of the wave 2 carve, the Weathered Cardboard Box return and the 2026-11-22 to 2026-11-24 food and storage waves count (composters, box, smoothies, half cabinets)
+
 ## SQ-RFX-04 | villager trades: the pack-folder trades unchanged through global.trades.villager
 @group A
 @commands Same `/dumpall` (it runs `/dumptrades`); `python3 $INST/tools/dump_diff.py trades $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported dynamicvillage:mechanical_engineer dynamicvillage:hydraulic_engineer chefsdelight:delightchef minecraft:cleric`
@@ -56,6 +59,7 @@ look only the lines of the pack-dump comparison (< pack dump only, > scratch ser
 @reviewed 2026-11-24
 shell python3 "$INST/tools/dump_diff.py" trades "$INST/kubejs/exported/baseline_rules_p3a_2026-11-17" kubejs/exported dynamicvillage:mechanical_engineer dynamicvillage:hydraulic_engineer chefsdelight:delightchef minecraft:cleric
 kjsreject global\.trades\.villager:
+
 ## SQ-RFX-05 | LootJS names: CL/ for Creative Loot, CCM/ for the item merges
 @group A
 @commands Uncomment `event.enableLogging()` in the server's `kubejs/data/creativeloot/kubejs/loot/99_debug.js`, `/reload`, roll a village plains house chest 3 times; read latest.log
@@ -76,6 +80,7 @@ expect CL/tuning
 expect CCM/item_merges/pack
 reject CE/(loot|item_merges)/
 look `CL/removals/village_botania_cc` appears when a roll had a Botania or CC:Tweaked stack to remove (it may not in 3 rolls)
+
 ## SQ-RFX-06 | Little Logistics wireless components become the Redstone Link
 @group A
 @commands `/give` a fake player one `littlelogistics:receiver_component` and one `littlelogistics:transmitter_component`; read its inventory; `/cdevtest recipe` the Little Logistics recipes that used them
@@ -101,6 +106,7 @@ expect verb=uses item=littlelogistics:transmitter_component alone=0 shared=0
 reject \[cdevtest\] .*done=0
 look the inventory read lists create:redstone_link with a total count of 2 (one per component) and no component
 
+
 @@section 2
 @@title CQ-RFX Rules fixes P3a on a client: names from the registrations, tooltip colors by role, 2026-11-17 ([plan_rules_fixes.md](../plan_rules_fixes.md) 12 V-43, V-44, 12b V-46; TODO `conventions #23`, `#24`)
 @@date 2026-11-17
@@ -124,6 +130,7 @@ do {"tooltip_text": "creativeengineering:copper_dust_pile", "expect": "Copper Gr
 do {"tooltip_text": "creativeengineering:aluminum_plate_block", "expect": "Aluminum Plate Block"}
 do {"tooltip_text": "creativeengineering:prepared_flesh_block", "expect": "Prepared Flesh Block"}
 do {"tooltip_text": "creativeequipment:arrow_fletching", "expect": "Arrow Fletching"}
+
 ## CQ-RFX-02 | tooltip colors by role: six tooltips look as before
 @group client
 @commands Hover each item; screenshot; compare with the before shots (section text)
@@ -148,6 +155,7 @@ do {"tooltip": "farmersdelight:rich_soil_farmland"}
 shot rich_farmland_pots
 look each shot matches the before shot line by line in color and weight
 
+
 @@section 3
 @@title SQ-RFX Rules fixes P3b: Creative Delight and Calendar, 2026-11-17 ([plan_rules_fixes.md](../plan_rules_fixes.md) sections 6, 7, 12, 12b, 12c, 12e, 12f; TODO `conventions #17`, `#18`, `#23`, `#24`, `#25`, `#28`)
 @@date 2026-11-17
@@ -170,6 +178,7 @@ kjsreject forPack: invalid|ReferenceError|is not defined|Cannot find function|re
 bootexpect \[salt\] \d+ Vintage salt blocks random tick
 bootreject VintageLushGrassSeasonMixin
 shell grep -hE '\[reg\] ' logs/kubejs/startup.log | sort -u | head -5
+
 ## SQ-RFX-08 | recipe ids: Delight recipes unchanged
 @group A
 @commands `/dumpall`; `python3 $INST/tools/dump_diff.py recipes $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --move creativeengineering=creativecompat --move creativeengineering=creativemagic --move creativeengineering=creativelabels`
@@ -185,6 +194,7 @@ look RECIPES_SAME or every ONLY_ line explained by P2 to P3a (SQ-RFX-02); the gr
 # by 221 recipe ONLY_ lines): this diff shows only the lines the scratch server adds or lacks against that pack diff
 shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$INST/tools/dump_diff.py" recipes "$B" "$1" --move creativeengineering=creativecompat --move creativeengineering=creativemagic --move creativeengineering=creativelabels | grep -E '^(ONLY_|moved)' | sort; }; diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | head -40; echo "recipe lines beyond the pack dump diff: $(diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | grep -c '^[<>]')"; true
 look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected; moved or new ids of the wave 2 carve, the Weathered Cardboard Box return and the 2026-11-22 to 2026-11-24 food and storage waves count (composters, box, smoothies, half cabinets)
+
 ## SQ-RFX-09 | food values: the absolute rows give the same foods
 @group A
 @commands After SQ-RFX-08's `/dumpall`: `python3 $INST/tools/dump_diff.py food $INST/kubejs/exported/baseline_rules_p3b_2026-11-17 kubejs/exported`
@@ -195,6 +205,7 @@ look only the lines of the pack-dump comparison (< pack dump only, > scratch ser
 # 52 intended food changes (2026-11-19 pack dump). The shell exit checks the row's own foods: Delightful, Bellini, Ghost Charcoal
 # r1121b judge-3, 2026-11-21: `sol` (Spice of Life diversity values) is reworked on purpose by food diversity rounds 1 to 3 (2026-11-21), so sol-only CHANGED lines are ignored too
 shell python3 "$INST/tools/dump_diff.py" food "$INST/kubejs/exported/baseline_rules_p3b_2026-11-17" kubejs/exported > rfx09_food.txt; tail -25 rfx09_food.txt; ! grep -E '^(CHANGED|ONLY_BASE|ONLY_NEW) (delightful:[a-z_]+|fruitsdelight:bellini_cocktail|vintagedelight:ghost_charcoal)\b' rfx09_food.txt | grep -vE '^CHANGED [^ ]+: (name|tags|sol)(, (name|tags|sol))*$'
+
 ## SQ-RFX-10 | villager trades: the Delight trades unchanged through global.trades.villager
 @group A
 @commands After SQ-RFX-08's `/dumpall`: `python3 $INST/tools/dump_diff.py trades $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported minecraft:farmer minecraft:butcher beautify:botanist`
@@ -208,6 +219,7 @@ shell python3 -c "import json,sys;f=lambda p:{json.dumps({k:v for k,v in o.items
 # r1120fix, 2026-11-20: "expect TRADES_SAME" removed (expect reads the log, not shell output); dump_diff exits 1 on TRADES_DIFFER and
 # now ignores the volatile "listing" identity that made farmer and botanist always DIFFER
 kjsreject global\.trades\.villager:
+
 ## SQ-RFX-11 | tags: Delight tags unchanged after the literal swap
 @group A
 @commands After SQ-RFX-08's `/dumpall`: `python3 $INST/tools/dump_diff.py tags $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/`
@@ -219,6 +231,7 @@ shell python3 "$INST/tools/dump_diff.py" tags "$INST/kubejs/exported/baseline_ru
 # 120 tag lines): this diff shows only the lines the scratch server adds or lacks against that pack diff
 shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$INST/tools/dump_diff.py" tags "$B" "$1" --rename creativeworldgen:loot/=creativeloot:loot/ | grep -E '^  ' | sort; }; diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | head -40; echo "tag lines beyond the pack dump diff: $(diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | grep -c '^[<>]')"; true
 look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected; moved or new ids of the wave 2 carve, the Weathered Cardboard Box return and the 2026-11-22 to 2026-11-24 food and storage waves count (composters, box, smoothies, half cabinets)
+
 ## SQ-RFX-12 | member switch off: Salt's block ticks and JEI salting pages go, boot clean
 @group A
 @commands Separate boot with `config/creativedelight-common.toml` `[members] salt = false`; read latest.log; then set it back
@@ -251,6 +264,7 @@ sleep 1
 expect create:wheat_flour
 > pbot remove wfl1
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
+
 ## SQ-RFX-14 | LootJS names: CD/ for Creative Delight's loot scripts
 @group A
 @commands Uncomment `event.enableLogging()` in the server's `kubejs/data/creativeloot/kubejs/loot/99_debug.js`, `/reload`, kill a squid (`/loot spawn <pos> kill <squid>`); read latest.log
@@ -328,6 +342,7 @@ do {"tooltip": "domesticationinnovation:rotten_apple"}
 shot rotten_apple_uncanny
 look Fertile Soil's villager line green like Rich Farmland's; the rest as before
 
+
 @@section 4
 @@title SQ-RFX Rules fixes P3c: Creative Brewing, member loot lists, Delight loot through Creative Loot, 2026-11-17 ([plan_rules_fixes.md](../plan_rules_fixes.md) sections 5, 6, 7, 11, 12, 12b, 12d, 12e, 12f; TODO `conventions #15`, `#17`, `#18`, `#22`, `#23`, `#24`, `#26`, `#27`, `#28`)
 @@date 2026-11-17
@@ -356,6 +371,7 @@ bootexpect \[alcohol\] food values set on (\d+) of \1 drinks
 kjsreject forPack: invalid|ReferenceError|is not defined|queued loot rules failed
 shell grep -hE '\[GlmMerge\]' logs/latest.log | tail -3
 shell grep -hE '\[loot-drops\]|\[alcohol\] food values' logs/kubejs/server.log logs/kubejs/startup.log | tail -6
+
 ## SQ-RFX-17 | one global loot modifier per member still fires
 @group A
 @commands Fake player `glm` with the tool each case needs; one probe per fragment and one third-party list: (hearth) `hearthandharvest:pitchfork_straw`, (veggies) `veggiesdelight:slicing_carrot_cake`, (rustic) `rusticdelight:calamari_from_squid` is overridden by the squid chain (SQ-RFX-22), so use `calamari_from_glow_squid` only if the chain is off, else skip, (ends) `ends_delight:add_dragon_meat` on an Ender Dragon kill, (vintage) `vintagedelight:straw_from_mature_oat`, (vinery pack) `hearthandharvest:cherries_from_cherry_leaves` on cherry leaves, (brewin) `brewinandchewin:slicing_pizza`, (exposure) `exposure:simple_dungeon` and `exposure_expanded:simple_dungeon` (`/loot spawn ... loot minecraft:chests/simple_dungeon` x200), (Farmer's Delight, third-party list) a straw from grass with a knife
@@ -398,6 +414,7 @@ look only the lines of the pack-dump comparison (< pack dump only, > scratch ser
 # 120 tag lines): this diff shows only the lines the scratch server adds or lacks against that pack diff
 shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$INST/tools/dump_diff.py" tags "$B" "$1" --rename creativeworldgen:loot/=creativeloot:loot/ | grep -E '^  ' | sort; }; diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | head -40; echo "tag lines beyond the pack dump diff: $(diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | grep -c '^[<>]')"; true
 look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected
+
 ## SQ-RFX-20 | Keg next to heat and next to ice still sets its temperature; no placement scan
 @group A
 @commands Place a Keg; place a lit campfire beside it, then replace it with packed ice; read the Keg's temperature each time (WTHIT keg line or `/data get block <keg>`); place 50 blocks near the Keg as a fake player with a JFR or `/forge tps` before and after
@@ -479,6 +496,7 @@ expect wine clock moved back
 look the two `/wine time` outputs are bare lang keys on a dedicated server (SPF.qb SQ-SPF-22 note), so the move is read from the `[time]` lines: `+10.0 days; wine clock follows`, then `-10.3 days; wine clock moved back`
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|no wine clock registered|Unknown unit)
 
+
 @@section 5
 @@title CQ-RFX Rules fixes P3c on a client: the Brewin' coaster offset from its own renderer, 2026-11-17 ([plan_rules_fixes.md](../plan_rules_fixes.md) 12f step 4; TODO `conventions #28`)
 @@date 2026-11-17
@@ -501,6 +519,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @@jars creativeworldgen creativecommon exposure
 @@sources development/creativeWorldgen/members/mooblooms/src/main development/creativeWorldgen/members/babymobs/src/main/java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/exposureBackport/src/extras
 @@code development/creativeWorldgen/members/mooblooms/src/main development/creativeWorldgen/members/babymobs/src/main development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LegacyIds.java development/creativeWorldgen/src/main/resources/data/creativeworldgen/swaps development/exposureBackport/src/extras development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin
+@@archived 2026-12-01
 @@text
 @@text Mod ids `more_mooblooms` -> `moremooblooms` and `baby_mobs` -> `babymobs` (Worldgen members). Saves: `data/moremooblooms/swaps/owner_namespace.json` (namespace move plus aliases for the entity type and the spawn egg), saved `Variant` ids read through `MoobloomVariants.legacy`, member config files carried by Worldgen's `ConfigRename.carryOver`. Exposure Extras: the `creativeengineering:<tier>_camera_bag` ids are `replaces` entries now (the hand `MissingMappingsEvent` is gone). One old-id world: boot 1 writes it with the pre-rename Worldgen jar `jar_archive/p4_oldid/creativeworldgen-1.0.0.jar` (commit 5d1ed0a1; every other jar the installed one), boot 2 loads it after `tools/scratch_query/oldsave_swap.sh OUT` (the 2026-11-17 builds). The world must be fresh: a world opened once with the new jars and no swap list loses the old ids from level.dat ([forge-missing-mappings-staging](../agent_notes/forge-missing-mappings-staging.md)). SQ-BM-03 and SQ-EX-01 run in the same two boots.
 @@table
@@ -514,6 +533,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 shell ! grep -E "Identifier .* is missing|[Mm]issing.*(more_mooblooms|baby_mobs):" logs/latest.log
 shell grep -hE "\[swaps\]" logs/latest.log | head -12
 shell grep -n "regrowChance\|squidBabyChance" config/moremooblooms-common.toml config/babymobs-common.toml; ls config | grep -E "mooblooms|baby_?mobs"
+
 ## SQ-RFX-26 | old-id world: mooblooms keep their variants, eggs keep theirs
 @group A (old save, boot 2 of SQ-RFX-25)
 @commands `/cdevtest entities 0 -60 6 8 type=moremooblooms:moobloom`; `> data get entity @e[type=moremooblooms:moobloom,tag=p4a,limit=1,sort=nearest] Variant` for each; `> data get block 0 -61 10 Items`; take one egg and use it on the ground at 4 -60 4; `> data get entity @e[type=moremooblooms:moobloom,limit=1,sort=nearest,x=4,y=-60,z=4] Variant`
@@ -525,6 +545,7 @@ shell grep -n "regrowChance\|squidBabyChance" config/moremooblooms-common.toml c
 expect moremooblooms:moobloom_spawn_egg
 shell ! grep -E "has unknown variant 'more_mooblooms:" logs/latest.log
 look each moobloom's Variant reads the moremooblooms: id it was summoned with; the egg used on the ground gives a peonybloom
+
 ## SQ-RFX-27 | old ids in NBT on a fresh world resolve through the aliases (mooblooms, camera bags)
 @group A
 @commands Fresh world, new jars: `> setblock 20 -61 0 chest{Items:[{Slot:0b,id:"more_mooblooms:moobloom_spawn_egg",Count:1b},{Slot:1b,id:"creativeengineering:leather_camera_bag",Count:1b},{Slot:2b,id:"creativeengineering:iron_camera_bag",Count:1b},{Slot:3b,id:"creativeengineering:netherite_camera_bag",Count:1b},{Slot:4b,id:"exposure_extras:camera_bag",Count:1b}]}`; `> data get block 20 -61 0 Items`; `> setblock 22 -61 0 spawner{SpawnData:{entity:{id:"more_mooblooms:moobloom"}}}`; `> data get block 22 -61 0 SpawnData`
@@ -541,6 +562,7 @@ expect Slot: 4b, id: "exposureextras:leather_camera_bag"
 > data get block 22 -61 0 SpawnData
 expect moremooblooms:moobloom
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|\[swaps\] unresolved exposure_extras:camera_bag)
+
 
 @@section 7
 @@title CQ-RFX Rules fixes P4 on a client: renamed lang namespaces and textures, 2026-11-17 ([plan_rules_fixes.md](../plan_rules_fixes.md) 14; TODO `conventions #30`)
@@ -579,6 +601,7 @@ shell grep -q "neighbours = " config/creativecompat-common.toml
 shell ! grep -n "patcherMod" logs/latest.log
 look the config comments read naturally (no "Creative Common Creative Common" or broken sentence where a date or old name was taken out)
 
+
 @@section 9
 @@title SQ-RFX Rules fixes P7 on a boot: dead advancement modifiers gone from More Mooblooms, 2026-11-17 ([plan_rules_fixes.md](../plan_rules_fixes.md) 12b V-02; [mooblooms.md](../mooblooms.md) 4.11)
 @@date 2026-11-17
@@ -598,6 +621,7 @@ look the config comments read naturally (no "Creative Common Creative Common" or
 shell ! grep -nE "replaceTwoByTwo|removeSunnyFromAllEffects" config/moremooblooms-common.toml
 shell ! grep -nE "ERROR.*moremooblooms" logs/latest.log
 look `/datapack list` output: the three packs absent, `buzzier_bees/disable_moobloom_spawns` and `alexsmobs` present
+
 
 @@section 10
 @@title SQ-RFX Follow-up F5 and F7: the flower tags' item side in Creative Compat, the loot tags in Creative Loot, 2026-11-17 ([plan_rules_fixes_followup.md](../plan_rules_fixes_followup.md); [creative_compat.md](../creative_compat.md) 5; [breeding_audit.md](../breeding_audit.md))
@@ -624,6 +648,7 @@ look the grep output: no ONLY_ or changed line for the eight tags
 # 120 tag lines): this diff shows only the lines the scratch server adds or lacks against that pack diff
 shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$INST/tools/dump_diff.py" tags "$B" "$1" --rename creativeworldgen:loot/=creativeloot:loot/ | grep -E '^  ' | sort; }; diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | head -40; echo "tag lines beyond the pack dump diff: $(diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | grep -c '^[<>]')"; true
 look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected
+
 ## SQ-RFX-31 | float tag members: the wild plants and Botania special flowers float, bees and hummingbirds lose them
 @group A
 @commands `/cdevtest tag item creativecompat:physics/floats`, `/cdevtest tag item minecraft:flowers`
@@ -636,6 +661,7 @@ waitlog verb=tag kind=item tag=creativecompat:physics/floats n=[1-9]\d*
 reject verb=tag kind=item tag=minecraft:flowers n=\d+ ids=.*:wild_
 shell ! grep -nE "(ERROR|Error).*flower_tags" logs/kubejs/server.log
 look the floats tag member list (wild plants, special flowers, crown, piles) and the flowers list without them
+
 ## SQ-RFX-32 | loot tag probe: the chalk tag holds the chalks and the box, under creativeloot
 @group A
 @commands `/cdevtest tag item creativeloot:loot/chalk`, `/cdevtest tag item creativeloot:loot/golden_food`, `/cdevtest tag item creativeworldgen:loot/chalk`
@@ -648,6 +674,7 @@ look the floats tag member list (wild plants, special flowers, crown, piles) and
 waitlog verb=tag kind=item tag=creativeloot:loot/chalk n=[1-9]\d*
 reject verb=tag kind=item tag=creativeworldgen:loot/chalk n=[1-9]\d*
 look the two creativeloot lists are full and the worldgen id has no members
+
 
 @@section 11
 @@title SQ-RFX Publish readiness P4: DR-C2 literals to dict keys (neoCraftHelper, generated cans, Create salting, pass-through blocks), 2026-11-23 ([plan_ready_now_1123.md](../plan_ready_now_1123.md) 5; [publish_readiness.md](../publish_readiness.md) 9, PR-CP-24; TODO `publish-readiness #6`)
@@ -675,6 +702,7 @@ shell for k in recipes tags food; do echo "== $k"; python3 "$INST/tools/dump_dif
 shell python3 -I -c "import json,sys; L=lambda p:{f['id']:f for f in json.load(open(p+'/food/foods.json'))['foods'] if ':canned_' in f['id']}; b,n=L(sys.argv[1]),L(sys.argv[2]); E=lambda es,ref:sorted((e['effect'],0 if ref is not None and e.get('amplifier',0)>0 and ref.get(e['effect'],-1)==0 else e.get('amplifier',0),e.get('seconds'),e.get('chance')) for e in (es or [])); bad=[i for i in n if i not in b or any(b[i].get(k)!=n[i].get(k) for k in ('nutrition','saturationModifier','remainder')) or E(b[i].get('effects'),{e['effect']:e.get('amplifier',0) for e in (n[i].get('effects') or [])})!=E(n[i].get('effects'),None)]; [print('BAD',i) for i in bad]; print('canned compared',len(n),'bad',len(bad)); sys.exit(1 if bad else 0)" "$INST/kubejs/exported" kubejs/exported
 shell ! python3 "$INST/tools/dump_diff.py" tags "$INST/kubejs/exported" kubejs/exported | grep -E 'creativecompat:passthrough' | grep -v snowrealmagic | grep -v powergrid
 look the recipe and tag diffs: RECIPES_SAME and TAGS_SAME, or every line explained by a jar built after the pack dump (none from this change). Expected from later commits in the installed jars: the 12 wood composters moved `creativecommon:<wood>_composter` -> `creativedelight:<wood>_composter` (plan_wave2_publish.md W2-9) and `creativecompat:weathered_cardboard_box` -> `creativeengineering:weathered_cardboard_box`; their recipe and tag lines are not this change
+
 
 @@section 12
 @@title SQ-RFX Publish readiness P5: Creative Delight renames (compartment packages without underscores, `enders_additions` -> `endersadditions`), 2026-11-23 ([plan_ready_now_1123.md](../plan_ready_now_1123.md) 6; [publish_readiness.md](../publish_readiness.md) PR-CM-14; [ends_delight.md](../ends_delight.md) 5.9; TODO `publish-readiness #6`)

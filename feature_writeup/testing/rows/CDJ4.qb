@@ -7,6 +7,7 @@
 @@date 2026-11-01
 @@jars creativecommon creativedelight
 @@sources feature_writeup/creative_delight.md
+@@archived 2026-12-01
 @@prep A: spawn-animals=true
 @@text
 @@text Run 2026-11-01 (rcs234, [scratch_run_2026-11-01.md](scratch_run_2026-11-01.md) 7): -01 crashed the server first (`MobCobPipeSlotMixin` on the wrong class), -05 / -06 FAILED (`NCH.cfg` returned undefined for moved sections); both fixed, then -01 to -07 PASS (-07 server half); -08 PARTIAL (nest id is `incubation_additions:emu_nest`; a baby squid needs `spawn-animals=true`). Client rows open.
@@ -23,8 +24,8 @@
 @commands `grep -E "creativedelight.mixins.json\|Mixin apply.*creativedelight\|\[creativedelight\]" logs/latest.log`; `grep -c "from creativedelight.mixins.json" logs/debug.log`
 @pass No mixin apply error; the 22 moved common mixins apply on a server (compartments `minecraft`, `quark`, `alexsmobs`, `immersive_weathering`, `farmersdelight`, `canned_goods`, `the_dirty_stuff`, `salt` with their mods loaded); none from `creativeengineering.mixins.json` for these names
 @fails A compartment name is not the mod id, or Creative Common still lists a moved mixin
-@from batches/r1101/cs4_boot3.qb
 @reviewed 2026-11-20
+@from batches/r1101/cs4_boot3.qb
 bootreject creativedelight\.mixins\.json.*(Error|error|failed)
 shell grep -c "from creativedelight.mixins.json" logs/debug.log; grep -o "Mixing [A-Za-z_.]* from creativedelight.mixins.json" logs/debug.log | sed 's/Mixing //;s/ from.*//' | sort -u > cd_mx.txt; wc -l < cd_mx.txt; echo "also from CE:"; grep -o "Mixing [A-Za-z_.]* from creativeengineering.mixins.json" logs/debug.log | sed 's/Mixing //;s/ from.*//' | sort -u | comm -12 - cd_mx.txt; rm -f cd_mx.txt
 look the moved common mixins apply from creativedelight.mixins.json, none also from creativeengineering.mixins.json
@@ -56,8 +57,8 @@ shell grep -E "\[creativedelight\] members" logs/latest.log | cut -c60-400; ls m
 @commands Same boot: `/give @p creativeengineering:oven`, place it over a lit campfire, `/data get block ~ ~ ~`
 @pass Block and block entity exist (`creativeengineering:oven`); no missing registry lines for `oven`, `powdered_sugar_block`, `placed_*`
 @fails `OvenRegistry` / `PowderedSugarRegistry` / `DisplayDelightDishes` not registered from CD
-@from batches/r1101/cs4_boot3.qb passed
 @reviewed 2026-11-20
+@from batches/r1101/cs4_boot3.qb passed
 # self-contained since r1118 (judge-4, 2026-11-18): home marker capture {H} was never set; ids follow the owning mod since 2026-11-09 (creativeengineering: -> creativedelight:), bot qa spawned here (r1101 p1_server position)
 > forceload add 0 0 16 16
 > execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld survival
@@ -76,8 +77,8 @@ shell grep -iE "missing.*(oven|powdered_sugar_block|placed_)|Registry Object not
 @commands Same boot: `grep -E "NCH.cfg\] (no .*COOKING\|no .*CROP_DROPS\|creativedelight:)" logs/kubejs/server.log \| head`; `grep "creativedelight config class" logs/kubejs/server.log`
 @pass No "no COOKING section" / "no CROP_DROPS section" warning; overridden values name `creativedelight:`
 @fails `cd_core.js` did not register CDConfig, or ran after the first `cfg` call
-@from batches/r1101/cs4_boot3.qb
 @reviewed 2026-11-20
+@from batches/r1101/cs4_boot3.qb
 shell grep -E "NCH.cfg\] (no .*COOKING|no .*CROP_DROPS|creativedelight:)" logs/kubejs/server.log | head -5 | cut -c1-200; grep "creativedelight config class" logs/kubejs/server.log | head -2 | cut -c1-200; grep -cE "section in any registered config" logs/kubejs/server.log; true
 kjsreject no COOKING section|no CROP_DROPS section
 look no missing-section WARN; overrides name creativedelight:
@@ -87,8 +88,8 @@ look no missing-section WARN; overrides name creativedelight:
 @commands Same boot: `/reload`, `grep -iE "soil_yield\|crop_drops" logs/kubejs/server.log \| head`
 @pass Soil yield and bell pepper tables built as before, no "no switch in CDConfig" warnings
 @fails `soil_yield.js` still loading CEConfig
-@from batches/r1101/cs4_boot3.qb
 @reviewed 2026-11-20
+@from batches/r1101/cs4_boot3.qb
 > reload
 waitlog (Reloaded|reload) 180
 sleep 15
@@ -100,8 +101,8 @@ kjsreject no switch in CDConfig
 @commands Same boot: `/give @p solapplepie:lunchbag`, `/give @p minecraft:smithing_table`; check the recipe list for `creativeengineering:lunchbox_*` (`/recipe give @p *` then search the log or JEI dump)
 @pass Lunchbox serializers present (`LunchboxRecipes` registered from CD when Spice of Life is loaded)
 @fails Lunchbox registration guard or class path wrong
-@from batches/r1101/cs4_boot3.qb
 @reviewed 2026-11-20
+@from batches/r1101/cs4_boot3.qb
 # self-contained since r1118 (judge-4, 2026-11-18): lunchbox recipes are creativedelight:lunchbox/ and creativedelight:shaped/*lunchbox*; ids follow the owning mod since 2026-11-09 (creativeengineering: -> creativedelight:), bot qa spawned here (r1101 p1_server position)
 > forceload add 0 0 16 16
 > execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld survival
@@ -120,8 +121,8 @@ reject verb=\S+ .*done=0
 @commands Same boot: `/give @p incubation_additions:emu_nest` (the baby squid half is SQ-CDJ4-08b)
 @pass nest item exists (Incubation Additions content, now CD compartments)
 @fails Member not nested or its mixin config missing in the nested jar
-@from batches/r1101/cs4_boot3.qb
 @reviewed 2026-11-26
+@from batches/r1101/cs4_boot3.qb
 # 2026-11-20 (r1120fix): the {H} home was never captured and qa never spawned; the squid half duplicated SQ-CDJ4-08b, so this row keeps the nest item only
 # r1124fx judge-2 (2026-11-24): id is creativedelight:emu_nest since the compartments carve (swaps/compartments.json maps the old incubation_additions id)
 > forceload add 0 0 16 16
@@ -137,8 +138,8 @@ expect Gave 1\s+\[.*\] to qa
 @commands Scratch server with `spawn-animals=true` (prep_srv.sh `spawn-animals=true`): `/summon minecraft:squid ~ ~ ~ {Age:-24000,PersistenceRequired:1b}` in water, `/data get entity @e[type=squid,limit=1,sort=nearest] Age`
 @pass Age stays negative (Baby Mobs, nested in the Creative Worldgen jar); with `spawn-animals=false` vanilla discards the squid on its next tick
 @fails Baby Mobs member not nested
-@from batches/r1102b/s3_A.qb passed
 @reviewed 2026-11-23
+@from batches/r1102b/s3_A.qb passed
 # r1120lr batch fault: x 130 z 500 was not loaded and spawn-animals was false; the row loads its chunk, the section's @@prep sets spawn-animals=true
 # mobs/tweaks #21, 2026-11-23: r1120lr and r1123cd lost the squid to vanilla despawn, not to the age: the bot qa at 0 0 is
 # over 128 blocks away, so a water animal is discarded on its next tick. PersistenceRequired keeps it; the age is the check.
@@ -163,8 +164,8 @@ reject No entity was found
 @commands boot; harvest a ripe lemon tree (age 4, lower half), by right-click pick and by breaking, 10 times each; grep `latest.log` for `LemonTreePickYieldMixin`
 @pass each pick gives 2 to 5 lemons (rerun after the 2026-11-02 mixin; r1102b gave 1 to 2) and resets the tree to age 2; each break 2 to 5 (more with Fortune); no mixin apply error
 @fails `farming/trees #3`, CD `LemonTreePickYieldMixin` (pick), `data/fruitsdelight/loot_tables/blocks/lemon_tree.json` (break)
-@from batches/r1102b/s3_A.qb
 @reviewed 2026-11-20
+@from batches/r1102b/s3_A.qb
 > forceload add 128 496 140 506
 sleep 3
 > pbot spawn lem 135 -60 503 minecraft:overworld survival
@@ -196,8 +197,8 @@ look pick: the verb=items fruitsdelight:lemon count plus the bot's "Found N" = 2
 @commands recipe probe (RecipeManager id dump) or JEI: `creativedelight:farmersdelightcutting/lemon_slice_from_whole` (knife) and `creativedelight:createsaw/lemon_slice_from_whole` (saw)
 @pass knife gives 5 Lemon Slices and 1 Lemon Seeds (plan_food_batch_1119.md A6, 2026-11-19; was 8); the saw recipe present; `fruitsdelight:lemon_cutting` and `fruitsdelight:cutting/lemon_slice` absent
 @fails `creativedelight/fruit_cuts.js` lemon row (moved from `fruitsdelight/recipes.js`). r1120lr batch fault: the row predated A6
-@from batches/r1102b/s3_A.qb
 @reviewed 2026-11-20
+@from batches/r1102b/s3_A.qb
 > cdevtest rdetail lemon_cutting
 > cdevtest rdetail lemon_slice_from_whole
 > cdevtest rdetail fruitsdelight:cutting/lemon_slice
@@ -212,8 +213,8 @@ reject verb=\S+ .*done=0
 @commands recipe probe: `farmersdelight:cooking/orange_jelly`, `farmersdelight:cooking/lemon_jelly`, `fruitsdelight:mixing/flowing_orange_jam`, `fruitsdelight:mixing/flowing_lemon_jam` ingredient lists
 @pass each whole-fruit slot is `#forge:fruits/orange` or Orange Slice (lemon: `#forge:fruits/lemon` or Lemon Slice); the lemon recipes keep their separate Lemon Slice slot; pot container `vintagedelight:empty_mason_jar`; `creative_delight:farmersdelightcooking/{orange,lemon}_jam_from_slices`, `creative_delight:createmixing/{orange,lemon}_jam_from_slices` and their `sliceanddice:cooking/creative_delight/...` copies absent
 @fails `baking/sweets #6`, `dishes/jams #6`, CD `fruitsdelight/recipes.js` Jams take slices
-@from batches/r1103/sB_2.qb
 @reviewed 2026-11-20
+@from batches/r1103/sB_2.qb
 > cdevtest rdetail farmersdelight:cooking/orange_jelly
 > cdevtest rdetail farmersdelight:cooking/lemon_jelly
 > cdevtest rdetail fruitsdelight:mixing/flowing_orange_jam
@@ -231,8 +232,8 @@ reject verb=\S+ .*done=0
 @commands Cooking Pot (heated, Empty Mason Jar in the container slot): 2 Orange Slices + Sugar + Lemon Slice; then 3 Lemon Slices + Sugar
 @pass Orange Jam, then Lemon Jam, each in the mason jar
 @fails same
-@from batches/r1103/sB_2.qb
 @reviewed 2026-11-21
+@from batches/r1103/sB_2.qb
 # r1120lr batch fault: x 130-134 z 500 was not loaded; the row loads its own chunks
 > forceload add 124 494 140 506
 sleep 3

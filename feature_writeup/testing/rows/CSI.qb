@@ -9,6 +9,7 @@
 @@sources feature_writeup/curios_slots.md
 @@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/compat development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CreativeEquipment.java development/creativeEquipment/src/main/resources/META-INF/mods.toml kubejs/data/creativeequipment/kubejs/tags/curiostags.js kubejs/data/creativecompat/kubejs/tags/curiostags.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java
 @@owns development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CreativeEquipment.java
+@@archived 2026-12-01
 @@text
 @@text Needs the Creative Common jar with `compat/CuriosSlots` (built 2026-11-01). The slots were datapack JSON in the 1.20 format, which
 @@text Curios 5.1.6.4 ignores. Group A.
@@ -19,8 +20,8 @@
 @commands Boot; join a bot or player; `/curios list`
 @pass `hands`, `face`, `feet` listed alongside head, back, etc.; no IMC error naming creativeengineering in `logs/latest.log`
 @fails listener not added (`CreativeEquipment` curios branch, `compat/CuriosSlots`) or jar stale
-@from batches/r1102b/s3_A.qb
 @reviewed 2026-11-20
+@from batches/r1102b/s3_A.qb
 # r1120lr batch fault: Curios 1.19.2's /curios list takes no player ('Incorrect argument'); the slot types come from /curios list, the bot's own slots from its ForgeCaps
 bootreject (?i)IMC.*creative(equipment|compat|engineering).*(error|exception)
 > forceload add 136 496 144 508

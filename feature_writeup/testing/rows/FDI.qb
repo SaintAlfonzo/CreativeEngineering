@@ -8,6 +8,7 @@
 @@jars creativecommon creativedelight
 @@sources feature_writeup/food_dictionary.md
 @@code development/solRaspberryPie/src defaultconfigs/solcarrot-server.toml config/solcarrot-client.toml defaultconfigs/solapplepie-server.toml kubejs/assets/creativedelight/kubejs/creativedelight/names.js kubejs/generation_scripts/food/placed_food_slices.json kubejs/data/creativedelight/kubejs/solapplepie development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food/PlacedFoodSol.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/ServerPlayerGameModePlacedFoodMixin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/solapplepie development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/resources/creativedelight.mixins.json
+@@archived 2026-12-01
 @@text
 @@table
 ## SQ-FDI-01 | Carrot Edition loads, no parse error, Food Dictionary item
@@ -15,8 +16,8 @@
 @commands After the jar is in `mods/`: boot; `grep -n "solcarrot\|Failed to parse" logs/latest.log`; `/give @s solcarrot:food_book`
 @pass mod loads, no parse errors; item named Food Dictionary
 @fails check `defaultconfigs/solcarrot-server.toml` parses (milestones list)
-@from batches/r1113/c4_a.qb
 @reviewed 2026-11-26
+@from batches/r1113/c4_a.qb
 # r1126q writer-5 (2026-11-26): r1123cd's fault was the old `ls mods | grep -i carrot` exiting 1 (the jar is solRaspberryPie-*.jar, nesting Carrot and Apple Pie); the shell step now filters carrot|raspberry and ends in true. The nested Carrot still registers solcarrot:food_book (items_by_mod dump); the 2026-11-26 rename of the display name does not change ids
 bootexpect Done \(
 bootreject (?i)Failed to parse.*solcarrot|solcarrot.*(exception|could not)
@@ -87,8 +88,8 @@ look the one line with carrotHas=false (and applepieHas=false) names the food ne
 @commands Creative Delight jar of 2026-11-10 23:24 and the Carrot jar installed. Survival: bite a placed Farmer's Delight pie, a vanilla cake, a vanilla candle cake and a Creative Delight cake; open the Food Dictionary (FDI-06). Also cut a pie with a knife (FDI-07)
 @pass each slice item (vanilla cake: Cake Slice) moves to Already Tasted; Diet Tracker records each once (vanilla cake not twice); the knife cut unlocks nothing until the slice is eaten
 @fails `PlacedFoodSol$CarrotBridge` missing from the jar (stale jar) or `isLoaded("solcarrot")` false
-@from batches/r1115/p4_a1.qb
 @reviewed 2026-11-16
+@from batches/r1115/p4_a1.qb
 > forceload add 40590 39990 40620 40020
 sleep 3
 > fill 40595 -60 39995 40615 -55 40015 minecraft:air
@@ -128,8 +129,8 @@ look before: carrotHas=false; after bite 1 carrotHas=true applepieHas=true; appl
 @commands Eat food from each lunchbox tier (lunchbag, lunchbox, golden, netherite), check both books (FDI-09)
 @pass food tasted, lunchbox not; Diet Tracker queue gets one entry per bite
 @fails add a lunchbox Finish handler calling the `PlacedFoodSol` bridges (food_dictionary.md P3 fallback)
-@from batches/r1115/p9_a1r.qb
 @reviewed 2026-11-16
+@from batches/r1115/p9_a1r.qb
 > pbot spawn fd5 18 -60 1000 minecraft:overworld survival
 sleep 3
 > clear fd5
@@ -193,10 +194,11 @@ look per box: the food line carrotHas=true applepieHas=true, the lunchbox line a
 @commands Blacklist is set in `defaultconfigs/` (new worlds) and the three worlds' Apple Pie copies; check `saves/<world>/serverconfig/solcarrot-server.toml` has it too. Put each food kind into a lunchbox; open both books; hover a lunchbox (FDI-08, FDI-10)
 @pass no lunchbox listed in the Food Dictionary; lunchbox still accepts foods; lunchbox tooltip says it does not contribute to food diversity
 @fails blacklist hits the container slots: drop it and filter the book list instead
-@from batches/r1113/c4_a.qb
 @reviewed 2026-11-20
+@from batches/r1113/c4_a.qb
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); for f in "$L"/serverconfig/solcarrot-server.toml "$L"/serverconfig/solapplepie-server.toml; do echo "== $f"; grep -n "blacklist" "$f" | cut -c1-300; done
 look both files list solapplepie:lunchbox, lunchbag, golden_lunchbox and creativedelight:netherite_lunchbox; book listing and the lunchbox tooltip are client (CQ)
+
 
 @@section 2
 @@title CQ-FDI Food Dictionary sorting, 2026-11-19 ([plan_diet_books.md](../plan_diet_books.md) phase 2; TODO `food-tuning #13`, `#14`)
@@ -214,21 +216,18 @@ look both files list solapplepie:lunchbox, lunchbag, golden_lunchbox and creativ
 @pass MOD_NAME: grouped by mod id, A-Z by name inside; NAME: A-Z by name; EASIEST: lowest Apple Pie complexity first (simple foods such as apples before meals), ties by lower nutrition; HARDEST: the reverse
 @fails `FoodDictionarySort.uneaten`, `CarrotFoodDataMixin`
 @draft written before the look-check (plan_diet_books.md 3); refresh after it
-
 ## CQ-FDI-02
 @group client
 @commands Food Dictionary: page through it; on an eaten-foods page click the sort button (top right) three times, hovering it each time (plan 2.3)
 @pass the button shows only on the eaten-foods pages; states cycle newest unlock (golden carrot), latest eaten (clock), uneaten order (book), back to newest unlock; the tooltip names the state; the list re-sorts in place on the same page; the state is saved in `[foodDictionary] eatenSort` and kept after closing the book
 @fails `CarrotBookScreenMixin` (`solrp$addSortButton`, `solrp$updateSortButton`, eaten page range), `FoodDictionarySort.cycleEaten`
 @draft written before the look-check (plan_diet_books.md 3); refresh after it
-
 ## CQ-FDI-03
 @group client
 @commands In a world with foods unlocked before this jar: eat two new foods A then B; re-eat an old food C; check each sort state; relog; die and respawn (plan 2.3)
 @pass newest unlock: B, A first, then the older unlocks in the uneaten order; latest eaten: C first, then B, A, foods Apple Pie no longer remembers last in the uneaten order; uneaten order: the uneatenSort order; the order survives relog and death
 @fails `CarrotFoodListMixin` (NBT `solrp_unlockOrder`), `FoodDictionarySort.eaten`
 @draft written before the look-check (plan_diet_books.md 3); refresh after it
-
 ## CQ-FDI-04
 @group client
 @commands Food Dictionary: scroll the mouse wheel down and up past both ends (plan 2.3, as 1.6)

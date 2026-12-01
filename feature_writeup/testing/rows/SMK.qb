@@ -1,8 +1,6 @@
 # Scratch queue rows SMK (plan_process_overhaul.md P2.2): T1 smoke rows, one section per own jar. Data: the queue table
 # in scratch_queue.md is generated from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py
 # docstring. Run: qrun.py run OUT feature_writeup/testing/rows/SMK.qb RES [--section KEY] [--tier T1] [--rows ID,...]
-# Group A (superflat, prep_srv.sh). Blocks go in a forceloaded area of their own: x 9000..9100, z 9000..9100, one x
-# column per section (9000 + 6 x (KEY - 1)), y -60 on the flat surface. The first block row of each section forceloads it.
 
 @@section 1
 @@title SQ-SMK Creative Common smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
@@ -70,6 +68,7 @@ expect \[swaps\] /ccswap items: [1-9]\d* stack\(s\) rewritten
 expect verb=inv slot=0 item=neapolitan:banana\*3
 reject Unknown or incomplete command
 
+
 @@section 2
 @@title SQ-SMK Creative Engineering smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 @@date 2026-11-16
@@ -132,6 +131,7 @@ expect verb=state pos=9006,-60,9010 state="?creativeengineering:steel_plate_bloc
 expect verb=break .*broken=true
 expect verb=break .*drops=creativeengineering:steel_plate_block:1
 
+
 @@section 3
 @@title SQ-SMK Creative Equipment smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 @@date 2026-11-16
@@ -184,12 +184,14 @@ expect verb=makes item=creativeequipment:copper_shield n=[1-9]\d*\b
 expect verb=makes item=creativeequipment:white_stepstool n=[1-9]\d*\b
 expect verb=tag kind=item tag=creativeequipment:stepstools n=16\b
 
+
 @@section 4
 @@title SQ-SMK Creative Magic smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeMagic
 @@tier T1
+@@archived 2026-12-01
 @@text Creative Magic boots with its mixins and script, carries its recipes, and Flint and Terrasteel lights Dark Fire.
 @@text
 @@table
@@ -234,6 +236,7 @@ sleep 5
 > cdevtest state 9018 -60 9010
 expect verb=use .*result=(CONSUME|SUCCESS)
 expect verb=state pos=9018,-60,9010 state="?creativemagic:dark_fire
+
 
 @@section 5
 @@title SQ-SMK Creative Labels smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
@@ -284,6 +287,7 @@ sleep 5
 > cdevtest state 9024 -60 9010
 expect verb=use .*result=(CONSUME|SUCCESS)
 expect verb=state pos=9024,-60,9010 state="?creativelabels:face_paper.* be=creativelabels:face_paper
+
 
 @@section 6
 @@title SQ-SMK Creative Compat smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
@@ -336,12 +340,14 @@ expect verb=tag kind=item tag=creativecompat:burn/to_ash n=([4-9]\d\d|\d{4,})\b
 expect verb=place placed=true state="?creativeengineering:weathered_cardboard_box
 expect verb=state pos=9030,-60,9010 state="?creativeengineering:weathered_cardboard_box
 
+
 @@section 7
 @@title SQ-SMK Creative Calendar smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeCalendar
 @@tier T1
+@@archived 2026-12-01
 @@text Creative Calendar boots with time, seasons and crop seasons, `/ccaltime` answers, and the season biome tags are filled.
 @@text
 @@table
@@ -380,6 +386,7 @@ reject \[time\] is off
 > cdevtest tag biome creativecalendar:seasons/frozen
 expect verb=tag kind=biome tag=creativecalendar:seasons/arid n=[1-9]\d* ids=.*minecraft:desert
 expect verb=tag kind=biome tag=creativecalendar:seasons/frozen n=[1-9]
+
 
 @@section 8
 @@title SQ-SMK Creative Devtools smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
@@ -460,6 +467,7 @@ sleep 2
 expect nothing has run since the game started|last run \(|running
 reject Unknown or incomplete command
 
+
 @@section 9
 @@title SQ-SMK Creative Worldgen smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 @@date 2026-11-16
@@ -467,7 +475,6 @@ reject Unknown or incomplete command
 @@sources development/creativeWorldgen
 @@tier T1
 @@prep spawn-animals=true
-# r1124w7 (2026-11-25): scratch servers default to peaceful, spawn-animals=false; the summoned mobs vanished (TODO creative-compat-publish #17)
 @@text Creative Worldgen boots with its data packs and members, its commands answer, Mooblooms summon, and its recipes and biome trims are in place.
 @@text
 @@table
@@ -526,6 +533,7 @@ expect verb=entities n=1\b
 expect verb=recipes text=creativeworldgen: n=([1-9]\d+)\b
 expect verb=reg kind=biome regex=\S+ n=1\b
 
+
 @@section 10
 @@title SQ-SMK Creative Delight smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 @@date 2026-11-16
@@ -537,10 +545,10 @@ expect verb=reg kind=biome regex=\S+ n=1\b
 @@table
 ## SQ-SMK-33 | Delight boots: members, script pack, server scripts, mixins
 @group A
-@reviewed 2026-11-26
 @commands Boot; grep `logs/latest.log` for `[creativedelight]`; count `from creativedelight.mixins.json` and `from farmersdelight.ce.mixins.json` in `logs/debug.log`
 @pass `[creativedelight] members: [farmersdelight, ...]` with no `NOT loaded`; `N of M files loaded from its jar` (a file whose member mod is absent is skipped); `server scripts ready, members on:`; `village farm crops added to N pool elements`; jar found; mixins applied from both configs; no member loaded from another jar; no ERROR line or mixin failure naming `creativedelight`
 @fails A member jar not nested or shadowed by a loose upstream jar, a mixin target renamed, a member script throwing
+@reviewed 2026-11-26
 bootexpect Done \(
 bootexpect \[creativedelight\] members: \[farmersdelight,
 bootexpect \[jar-startup\] creativedelight: [1-9]\d* of \d+ files loaded from its jar
@@ -555,10 +563,10 @@ shell for c in creativedelight farmersdelight.ce; do n=$(grep -c "from $c.mixins
 
 ## SQ-SMK-34 | Delight items and recipes registered
 @group A
-@reviewed 2026-11-26
 @commands `/cdevtest reg item ^creativedelight: max=1`; `/cdevtest recipes creativedelight: max=1`; `/cdevtest bytype farmersdelight:cooking max=1`; `/cdevtest bytype creativedelight:baking max=1`; `/cdevtest makes creativedelight:cheese_toast`
 @pass 380 or more items (441 on 2026-11-15); 2000 or more `creativedelight` recipes (2465); 300 or more cooking pot recipes (375); 80 or more baking recipes (97); a recipe makes cheese toast
 @fails Startup or server scripts not in the jar, a member's recipe serializer not registered
+@reviewed 2026-11-26
 > cdevtest reg item ^creativedelight: max=1
 > cdevtest recipes creativedelight: max=1
 > cdevtest bytype farmersdelight:cooking max=1
@@ -572,10 +580,10 @@ expect verb=makes item=creativedelight:cheese_toast n=[1-9]\d*\b
 
 ## SQ-SMK-35 | the cooking pot and a fruit basket place as blocks
 @group A
-@reviewed 2026-11-26
 @commands `forceload add 9000 9000 9100 9100`; `/cdevtest place 9054 -60 9010 farmersdelight:cooking_pot`; `/cdevtest state`; `/cdevtest inv`; `/cdevtest place 9054 -60 9012 creativedelight:acacia_fruit_basket`; `/cdevtest state`
 @pass the pot places with block entity `farmersdelight:cooking_pot` and an item handler with slots; the basket places as `creativedelight:acacia_fruit_basket`
 @fails Farmer's Delight member not loaded, block entity type missing, basket block not registered
+@reviewed 2026-11-26
 > forceload add 9000 9000 9100 9100
 sleep 5
 > cdevtest place 9054 -60 9010 farmersdelight:cooking_pot
@@ -601,12 +609,14 @@ expect verb=food item=creativedelight:cheese_toast\*1 food=true nutrition=[1-9]
 expect verb=food item=farmersdelight:beef_stew\*1 food=true nutrition=[1-9]
 expect verb=food item=farmersdelight:tomato_sauce\*1 food=true nutrition=[1-9]
 
+
 @@section 11
 @@title SQ-SMK Creative Brewing smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 @@date 2026-11-16
 @@reviewed 2026-11-26
 @@sources development/creativeBrewing
 @@tier T1
+@@archived 2026-12-01
 @@text Creative Brewing boots with Vinery and Brewin' from its own jar, brews its potions, carries its recipes, and the keg, wines and potion buckets work.
 @@text
 @@table
@@ -669,12 +679,14 @@ expect verb=food item=vinery:red_wine\*1 food=true
 expect verb=food item=brewinandchewin:beer\*1 food=true
 expect verb=item item=creativebrewing:potion_bucket class=
 
+
 @@section 12
 @@title SQ-SMK Exposure Backport smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/exposureBackport
 @@tier T1
+@@archived 2026-12-01
 @@text Exposure Backport boots with its five mods and mixins, registers its items and recipes, and the lightroom places with its inventory.
 @@text
 @@table
@@ -719,15 +731,17 @@ expect verb=place placed=true state="?exposure:lightroom
 expect verb=state pos=9066,-60,9010 .*be=exposure:lightroom
 expect verb=inv via=\S+ slots=[1-9]\d*
 
+
 @@section 13
 @@title SQ-SMK Backported Power Grid smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/backportedPowerGrid
 @@tier T1
+@@archived 2026-12-01
+@@prep PGJAR=1
 @@text Backported Power Grid boots with its wire types and components, its registries are filled, `/powergrid` answers, and a battery places.
 @@text prep_srv.sh drops the Power Grid jar unless `PGJAR=1` (newest build jar) or `PGJAR=<path>` is set: prepare this section's server with it.
-@@prep PGJAR=1
 @@text
 @@table
 ## SQ-SMK-44 | Power Grid boots: phase line, wire types, components, mixins
@@ -785,12 +799,14 @@ expect verb=place placed=true state="?powergrid:battery
 expect verb=state pos=9072,-60,9010 .*be=powergrid:
 reject /ERROR\].*\b(powergrid|patryk3211)\b
 
+
 @@section 14
 @@title SQ-SMK Backported Tempad smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/backportedTempad
 @@tier T1
+@@archived 2026-12-01
 @@text Backported Tempad boots with its translated upstream data, registers its items and recipes, and a metronome places.
 @@text
 @@table
@@ -829,12 +845,14 @@ sleep 5
 expect verb=place placed=true state="?tempad:metronome
 expect verb=state pos=9078,-60,9010 state="?tempad:metronome
 
+
 @@section 15
 @@title SQ-SMK Storage Delight repack smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/repackedStorage
 @@tier T1
+@@archived 2026-12-01
 @@text Storage Delight (repackedStorage) boots after Farmer's Delight, registers its cabinets and recipes, and a drawer holds items.
 @@text
 @@table
@@ -878,6 +896,7 @@ expect verb=place placed=true state="?storagedelight:acacia_drawer
 expect verb=state pos=9084,-60,9010 .*be=storagedelight:
 expect verb=inv slot=0 item=minecraft:apple\*3
 
+
 @@section 16
 @@title SQ-SMK Spice of Life: Raspberry Pie smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 @@date 2026-11-16
@@ -889,10 +908,10 @@ expect verb=inv slot=0 item=minecraft:apple\*3
 @@table
 ## SQ-SMK-54 | Raspberry Pie boots: diet ladder, mixins
 @group A
-@reviewed 2026-11-26
 @commands Boot; grep `logs/latest.log` for `Diet ladder`; count `from solraspberrypie.mixins.json` in `logs/debug.log`
 @pass `Diet ladder: N rungs, N slots, N pool effects`; no `DIET LADDER FILE IS BROKEN OR MISSING`; jar found; at least one mixin applied; no Apple Pie benefit or reset warning; no ERROR line or mixin failure naming `solraspberrypie`
 @fails Jar missing, `ladder.json` unreadable (built-in ladder used), Apple Pie mixin target renamed
+@reviewed 2026-11-26
 bootexpect Done \(
 bootexpect Diet ladder: [1-9]\d* rungs, [1-9]\d* slots, \d+ pool effects
 bootreject DIET LADDER FILE IS BROKEN OR MISSING
@@ -905,10 +924,10 @@ shell echo "mixins $(grep -c 'from solraspberrypie.mixins.json' logs/debug.log)"
 
 ## SQ-SMK-55 | /solrp pause list answers
 @group A
-@reviewed 2026-11-26
 @commands `/solrp pause list`
 @pass `No player has paused diet bonuses` or `N paused: ...`; no unknown command
 @fails `RpCommands` not registered
+@reviewed 2026-11-26
 > solrp pause list
 sleep 2
 expect No player has paused diet bonuses|\d+ paused: |solraspberrypie\.cmd\.(none_paused|paused_list)
@@ -916,10 +935,10 @@ reject Unknown or incomplete command
 
 ## SQ-SMK-56 | Raspberry Pie items and recipes
 @group A
-@reviewed 2026-11-26
 @commands `/cdevtest reg item ^solraspberrypie:`; `/cdevtest makes solraspberrypie:liquid_diet_log`; `/cdevtest bytype solraspberrypie:diet_book max=1`
 @pass three items (`diet_adjustment`, `diet_marker`, `liquid_diet_log`); a recipe makes the liquid diet log; one diet book recipe
 @fails Items not registered, the diet book serializer missing
+@reviewed 2026-11-26
 > cdevtest reg item ^solraspberrypie:
 > cdevtest makes solraspberrypie:liquid_diet_log
 > cdevtest bytype solraspberrypie:diet_book max=1

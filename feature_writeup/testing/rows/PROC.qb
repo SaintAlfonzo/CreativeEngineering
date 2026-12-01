@@ -6,6 +6,7 @@
 @@title SQ-PROC Build stamps boot line, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P1.2; TODO `tooling/process #2`)
 @@date 2026-11-16
 @@sources feature_writeup/plan_process_overhaul.md
+@@archived 2026-12-01
 @@text
 @@text Needs a Creative Common jar built after 2026-11-16 21:30 (BuildStamps); any scratch run with it covers the row.
 @@text
@@ -22,6 +23,7 @@ bootexpect \[creativecommon\] builds: [a-z]
 bootreject \[creativecommon\] builds: could not list mod files
 shell python3 -I -c "import sys; sys.path.insert(0, sys.argv[1] + '/tools'); import jarstamp; L = [l for l in open('logs/latest.log', errors='replace') if '[creativecommon] builds:' in l]; logged = dict(p.strip().split(' ', 1) for p in L[-1].split('builds:', 1)[1].split(',')) if L else {}; st = jarstamp.folder_stamps('mods'); bad = [k for k, (n, s, m) in st.items() if s and logged.get(k) != s]; print('own jars', len(st), 'logged', len(logged), 'mismatch', bad); sys.exit(1 if bad or not L or not logged else 0)" "$INST"
 look the shell line: every stamped own jar of srv/mods has its stamp in the builds line (the installed.csv half is the run doc's check for jars installed from mods/)
+
 
 @@section 2
 @@title SQ-PROC Tiered scratch queue, live checks, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.1 to P2.4; TODO `tooling/process #5`)
@@ -72,9 +74,8 @@ look after the run: RES/verdicts/SQ-PROC-12.json has stamps equal to OUT/pinned.
 @@section 3
 @@title SQ-PROC Release gate (T3), 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2; [deploy.md](../deploy.md))
 @@date 2026-11-16
-@@tier T3
 @@sources tools/build_deploy.py tools/scratch_query/prep_srv.sh
-# r1126q I10 (plan_scratch_fixes_r1126q.md B8): the 2026-11-26 run booted the dev mods set, not the staged payload (the section had no prep for it): 45 third-party jars read as "absent" in the diff. The section now preps NOSWAP=1 and replaces srv/mods with the install-mode payload (the driver pins it again after a run step); the payload must be built by `build_deploy.py` in install mode first
+@@tier T3
 @@prep NOSWAP=1
 @@prep run rm -rf mods && mkdir mods && cp -a "$INST/deploy/latest/mods/." mods/ && ls mods | wc -l
 @@text
@@ -84,11 +85,11 @@ look after the run: RES/verdicts/SQ-PROC-12.json has stamps equal to OUT/pinned.
 @@text
 @@table
 ## SQ-PROC-14 | the staged payload boots as a dedicated server; its own jars are the staged ones
-@reviewed 2026-11-28
 @group A
 @commands Prepare as above; boot; `grep` latest.log for `Done (`, `builds:`, mixin and class errors naming own mods; `python3 tools/jarstamp.py diff OUT/srv/mods deploy/latest/mods`
 @pass `Done (` within 10 min; no mixin apply failure or class loading error naming an own mod; the builds line lists every own jar of the payload; `jarstamp.py diff` reports no difference, and no third-party jar (a Clumps `9.0.0+14`, a Carry Cats `2.5+mc1.19.2`): `jarstamp.py` counts only Creative stamps since `tooling/process #2` (B8), so a third-party name in the diff is a fault of that tool, not of the payload
 @fails a missing dependency: the payload mode was update (only changed jars), use an install payload; a stamp difference: the server took jars from mods/ (`NOSWAP=1` missing)
+@reviewed 2026-11-28
 bootexpect Done \(
 bootexpect \[creativecommon\] builds:
 bootreject (?i)mixin apply .* failed .*(creative|powergrid|tempad|exposure)
@@ -103,7 +104,6 @@ shell ! python3 "$INST/tools/jarstamp.py" diff mods "$INST/deploy/latest/mods" |
 @pass every boot reaches `Done (`; no error naming the dropped mod's ids or classes; `[absent mods]` lists the dropped mods
 @fails an unguarded optional id: `guard_check` (check_all) missed it; add the guard and a row to SQ-DEP
 @draft one boot per drop: the driver has no per-row mod set yet; the runner preps each boot by hand from the release plan's list
-
 ## CQ-PROC-01 | a client with the payload's client set joins the staged server
 @group client
 @commands Throwaway client with the payload's `mods/` + `client_mods/`, join the SQ-PROC-14 server, open JEI, place a block of each own jar's main item

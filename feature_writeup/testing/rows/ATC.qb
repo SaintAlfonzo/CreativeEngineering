@@ -8,6 +8,7 @@
 @@jars creativecommon creativeworldgen
 @@sources feature_writeup/perf.md
 @@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/ArmorTrimsItemCache.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ArmorTrimsLargeItemListsMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java development/creativeCommon/src/main/resources/creativecommon.mixins.json
+@@archived 2026-12-01
 @@text
 @@text Target: Creative Common 1.1.03 built 2026-10-27 13:08 (in `mods/` since 13:22, rebuilt with the first-tick water fix below); copy it
 @@text into the scratch `mods/` over the 2026-10-26 jar. Probe: copy `tools/armor_trims_cache_test/atc_probe.js` into
@@ -28,6 +29,7 @@ bootreject (?i)(WARN|ERROR).*ArmorTrimsLargeItemListsMixin
 bootreject (?i)exception.*(LargeItemLists|armor_?trims)
 shell grep -niE "ArmorTrimsLargeItemListsMixin|LargeItemLists" logs/latest.log logs/debug.log | head -5 | cut -c1-240; true
 look no line above is a warning or error (an INFO mixin line is fine); Armor Trims' setup ran (SQ-ATC-02 answers)
+
 ## SQ-ATC-02 | Armor Trims cache correctness
 @group same
 @commands `/atctest` (correctness)
