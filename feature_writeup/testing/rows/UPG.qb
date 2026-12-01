@@ -30,12 +30,12 @@
 @@table
 ## SQ-UPG-01 | boot 1 (1.2.02 jars): build the old-id world (NSM fixture, painting, hops, tilled end stone, mooblooms, baby squid, Rustic blocks)
 @group A
-@absent creativeengineering:yellowstone creativeengineering:hub (1.2.02 dimensions under the old namespace, forceloaded by the row)
+# BF-FIX runner-1 prescreen 2026-12-01: two @absent lines, the second replaced the first (yellowstone, hub read as dead) -> merged into one @absent line
 @reviewed 2026-11-28
 @commands `/nsmfix chests placed ground bags bots gear labels label potjar dims logout manifest`; summon an old-motive Immersive Painting; place H&H hops lattices and tilled end stone; summon the three mooblooms, a baby squid and an egg chest under the `more_mooblooms:` ids; place the Rustic blocks with their states; `randomTickSpeed 0`; `save-all flush`
 @pass every `[nsmfix]` step ends `OK step <name> finished` (the r1111 MISSING lines for backpack skins and the iron camera bag are expected); no `Unknown (block|entity)` or `Incorrect argument` reply; the save completes
 @fails a fixture step failing: `tools/scratch_query/nsm_fixture.js` against the 1.2.02 jars; an unknown id: the 1.2.02 jar set (modsets/release_1202.toml)
-@absent creativeengineering:paintings/minecraft/alban.png hearthandharvest:hops hearthandharvest:tilled_end_stone more_mooblooms:moobloom more_mooblooms:moobloom_spawn_egg more_mooblooms:peonybloom (1.2.02 ids, placed on the release jars on purpose)
+@absent creativeengineering:yellowstone creativeengineering:hub creativeengineering:paintings/minecraft/alban.png hearthandharvest:hops hearthandharvest:tilled_end_stone more_mooblooms:moobloom more_mooblooms:moobloom_spawn_egg more_mooblooms:peonybloom (1.2.02 ids: the two dimensions under the old namespace are forceloaded by the row, the rest placed on the release jars on purpose)
 # replaces the r1111 fixture build (nsm_fixture.sh), jar_archive/p4_oldid (SQ-RFX-25 boot 1) and jar_archive/displaced (SQ-HOP-11)
 > gamerule randomTickSpeed 0
 > gamerule doMobSpawning false

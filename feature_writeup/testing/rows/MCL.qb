@@ -24,6 +24,7 @@
 bootreject (?i)(MobCapLevelTickMixin|MobCapMixin|MobCapSpawnAreaMixin).*(error|fail)
 
 ## SQ-MCL-02 | one player at night: level 0, about 289 chunks
+@reviewed 2026-12-01
 @group A
 @commands One player, night, `/cdevperf mobcap`
 @pass overworld about 289 spawnable chunks, level 0; monster count reaches about 70 as vanilla
@@ -37,7 +38,9 @@ sleep 3
 sleep 90
 # /ceperf -> /cdevperf since r1118 (judge-8, 2026-11-18): the old root is gone (IDS-02)
 > cdevperf mobcap
-look overworld about 289 spawnable chunks, level 0; monster count climbing toward vanilla 70
+# monster count read added r1201t1 (runner-1, 2026-12-01): r1130w2 had no count line (INCONCLUSIVE)
+> cdevtest entities 0 -60 0 128
+look overworld about 289 spawnable chunks, level 0; monster count (hostile types in the entities by_type line) climbing toward vanilla 70
 
 ## SQ-MCL-03 | two players 600 apart: level 1, back to 0 together
 @group A
@@ -45,6 +48,10 @@ look overworld about 289 spawnable chunks, level 0; monster count climbing towar
 @pass Apart: about 578 chunks, level 1; together: back to level 0 once below 400
 @fails Level does not drop: hysteresis bug
 @from batches/r1031/a2_variants.qb
+# BF-FIX runner-1 prescreen 2026-12-01: qb spawned in an unloaded chunk and qa came only from SQ-MCL-02 -> spawn qa here, forceload qb's chunk before its spawn
+> execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld survival
+> forceload add 600 0
+sleep 5
 > pbot spawn qb 600 -60 0
 sleep 20
 > cdevperf mobcap
@@ -53,6 +60,7 @@ sleep 30
 > cdevperf mobcap
 look apart about 578 chunks and level 1; together back to level 0 once below 400
 > pbot remove qb
+> forceload remove 600 0
 
 ## SQ-MCL-04 | forced level 2: hostiles settle near 25, none far out
 @group A

@@ -28,6 +28,10 @@ bootreject (Mixin apply failed|InvalidInjectionException).*(GorillaForageBananaM
 @fails chimps: config not read (check the group chance line); Alex's banana: gorilla mixin not applied
 @from batches/r1031/b1_gameplay.qb
 @reviewed 2026-11-16
+@absent neapolitan:banana_plant (a configured feature id for /place feature, registered in Neapolitan's code, not in the registry dump)
+# BF-FIX runner-1 prescreen 2026-12-01: the row tp'd qa, which only an earlier row of the step spawned (the SQ-UC-02 r1126q fault) -> own bot spawn
+> execute unless entity qa run pbot spawn qa 0 120 0 minecraft:overworld creative
+sleep 3
 > execute positioned 0 70 0 run locate biome minecraft:jungle
 waitlog nearest minecraft:jungle is at 300
 capture JG is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

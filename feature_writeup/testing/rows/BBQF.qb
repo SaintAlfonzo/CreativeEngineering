@@ -829,8 +829,9 @@ sleep 3
 > cdevtest use {SAH1+22} {SAH2} {SAH3+60} held=vintagedelight:empty_mason_jar hand=main
 count verb=place placed=true == 2
 count verb=use main=minecraft:glass_bottle\*1 off= == 2
-expect Fluid:.vintagedelight:pepper_jam.\}
-expect Fluid:.vintagedelight:relish.\}
+# BF-FIX runner-1 r1201t1 2026-12-01: be NBT escapes the quotes (Fluid:\"id\"}), one-char wildcard missed -> .{1,2}
+expect Fluid:.{1,2}vintagedelight:pepper_jam.{1,2}\}
+expect Fluid:.{1,2}vintagedelight:relish.{1,2}\}
 expect verb=use main=vintagedelight:pepper_jam_jar\*1 off=
 expect verb=use main=vintagedelight:relish_jar\*1 off=
 reject verb=use main=vintagedelight:(pepper_jam|relish)_bottle

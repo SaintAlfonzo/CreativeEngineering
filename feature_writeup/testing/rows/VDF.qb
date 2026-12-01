@@ -26,6 +26,9 @@
 > cdevtest makes pneumaticcraft:cod_n_chips
 > cdevtest uses pneumaticcraft:cod_n_chips
 > cdevtest makes veggiesdelight:fish_and_chips
+# BF-FIX runner-1 prescreen 2026-12-01: mg21 spawned in an unloaded chunk -> forceload its chunk first
+> forceload add 110 506
+sleep 5
 > pbot spawn mg21 110 -60 506 minecraft:overworld survival
 > give mg21 pneumaticcraft:cod_n_chips 2
 sleep 3
@@ -42,6 +45,7 @@ expect Found 2 matching item
 expect No items were found on player mg21
 kjsreject (?i)already merged.*cod_n_chips
 > pbot remove mg21
+> forceload remove 110 506
 reject verb=\S+ .*done=0
 
 ## SQ-VDF-01 | Veggies edits load; the five incomplete items exist

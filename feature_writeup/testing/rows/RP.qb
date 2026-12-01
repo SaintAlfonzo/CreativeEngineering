@@ -1237,6 +1237,7 @@ shell n=$(unzip -l mods/solRaspberryPie-*.jar | grep -ci 'fleetfooted'); echo fl
 shell grep -n -i 'fleet' config/solraspberrypie-*.toml; true
 
 ## SQ-RPI-98 | /solrp reset [players] carrot also clears the Carrot Edition food list
+@reviewed 2026-12-01
 @group A
 @commands Fresh world, bot `rp98` eats an apple and bread; `/solrp reset rp98`; `/data get entity rp98 ForgeCaps`; `/solrp reset rp98 carrot`; `/data get entity rp98 ForgeCaps`
 @pass the first reset leaves Carrot's food list (`solcarrot:food`) with both foods; the second says "Reset the diet and the Carrot Edition food list of 1 players" and Carrot's food list and `solrp_unlockOrder` are empty

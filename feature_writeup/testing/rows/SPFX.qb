@@ -62,6 +62,7 @@ look the step lines: the filling step names create_central_kitchen:tomato_sauce 
 @pass (a) `[zqnch] zz_probe_empty_fluid: skipped (... minecraft:empty ...)`, `[zqnch] zz_probe_good: built`, no `Error parsing recipe` naming `zz_probe` and no loose `create:kjs_` filling recipe; (b) no `Error parsing recipe ...horror_lasagna`, `with 0 failed recipes`
 @fails `NCH._stepJsonHasEmptyFluid` (step `serialize()` / `json` not reachable in kubejs 1902.6: print `step.json` in the probe); `dropSteps` (newRecipe)
 @reviewed 2026-11-16
+@absent create:kjs_ (a recipe id prefix for the /cdevtest recipes text search, not an id)
 # judge-12, 2026-11-18: NCH skips the empty-fluid assembly quietly (the probe prints built, r1106spfx); the recipe list is the check
 bootexpect \[zqnch\] zz_probe_good: built
 bootreject Error parsing recipe.*zz_probe
@@ -118,6 +119,7 @@ look one [block_dict] and one [fluid_dict] 'tag entries checked' info line, noth
 @pass locate finds one within about 2000 blocks (group `sky`, 0.22 of its slots); grass blocks at 135-165 above the ground at that spot; the report lists the island in `group/sky`
 @fails `structure_set/sky_island.json` missing from the jar, or `type/sky` tag / `structure_groups.json` member not read (structure_overrides.js log)
 @reviewed 2026-11-16
+@absent creativeworldgen:sky_island (a structure id in the jar's worldgen data, not in the registry dump)
 @from batches/r1106spfx/b1.qb
 bootexpect Done \(
 > pbot spawn qa 0 200 0 minecraft:overworld creative

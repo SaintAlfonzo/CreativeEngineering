@@ -172,6 +172,7 @@ reject (Unknown (item|block|block type)|Incorrect argument for command|Unknown o
 @fails `RemainderBuffer.pullForPlating` (called from `CookingPotRemainderMixin.ce$pullTick` HEAD of `cookingTick`), shared `OverflowPull`
 @from batches/r1113/fix_c2a1.qb
 @reviewed 2026-11-16
+@absent creativedelight:remainder_buffer (a capability key in the block's ForgeCaps NBT, not a registry id)
 > forceload add 296 336 311 351
 > setblock 304 -60 340 minecraft:campfire[lit=true]
 > setblock 306 -60 340 minecraft:campfire[lit=true]

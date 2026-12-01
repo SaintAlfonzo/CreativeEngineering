@@ -48,6 +48,7 @@ expect verb=tag kind=block tag=minecraft:mineable/axe .*ids=\S*spice_rack
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-KT-24 | oak spice rack block entity keeps and drops items
+@reviewed 2026-12-01
 @group A
 @commands `/setblock` an oak wall, `/setblock ~ ~ ~ cookingforblockheads:oak_spice_rack[facing=north]`; `/data get block ~ ~ ~`; put an item in through `/data merge block ~ ~ ~ {ItemHandler:{Items:[{Slot:0,id:"minecraft:sugar",Count:1b}]}}` (`/item replace` refuses it: not a Container); break it with a bot
 @pass block entity data present (CfB's spice rack items list); the sugar drops with the rack

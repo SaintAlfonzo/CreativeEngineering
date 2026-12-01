@@ -174,6 +174,7 @@ look 11 dimension-move lines; ls shows only creativeworldgen; nsmY's respawn (lo
 @fails Missing dimension: `data/creativeworldgen/dimension` not in the jar. Empty group or meta tag: a script still writing `creativeengineering:` (grep `kubejs/data/creativeworldgen`). No seasons: `kubejs/data/creativecalendar` scripts
 @from batches/r1113/c4_b.qb
 @reviewed 2026-11-16
+@absent creativeworldgen:sky_island (a structure id in the jar's worldgen data, not in the registry dump)
 > pbot spawn n8 0 160 0 creativeworldgen:hub creative
 sleep 8
 > cdevtest chunk 0 0 dim=creativeworldgen:hub

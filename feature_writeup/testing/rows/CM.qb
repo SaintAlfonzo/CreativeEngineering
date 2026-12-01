@@ -91,6 +91,7 @@ reject verb=\S+ .*done=0
 @commands Recipes: `endersdelight:shulker_bowl` gone, `creativedelight:shapeless/shulker_bowl` shell -> 12; `vintagedelight:bread_from_smelting` and `bread_from_smoking` absent, no campfire bread from oat dough, oven `bread_from_dough_1`, `_3`, `_6` present (oat dough bakes in each), `sourdough_bread_1/3/6` make sourdough bread and sourdough never makes plain bread; `creativedelight:shapeless/overnight_oats` present
 @pass Existing test: none (TODO `recipes/cooking #4`, `baking/baked-goods #29`, `dishes/meals #22`)
 @reviewed 2026-11-16
+@absent vintagedelight:bread_from_smelting vintagedelight:bread_from_smoking (removed recipe ids: the row checks they are gone)
 > cdevtest recipes endersdelight:shulker_bowl
 > cdevtest rdetail creativedelight:shapeless/shulker_bowl
 > cdevtest recipes vintagedelight:bread_from_smelting

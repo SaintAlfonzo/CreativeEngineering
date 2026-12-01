@@ -341,6 +341,7 @@ reject \[cdevtest\] verb=\S+ .*error=
 @pass bridge startup line names the CEI fluid, logged by `creativemagic`; one fluid in the tag
 @fails `FluidBridge` registration left in Engineering's setup
 @from batches/r1106spf/b1.qb
+@absent minecraft:fluid (the registry key argument of /forge tags, not an item or block id)
 shell grep -iE "FluidBridge|liquid ?xp|liquid experience" logs/latest.log | head -5
 > forge tags minecraft:fluid get forge:experience
 look new jars: bridge line logged by creativemagic, one fluid in the tag
@@ -473,6 +474,7 @@ reject \[cdevtest\] verb=\S+ .*error=
 @fails a structure json left in `kubejs/data/creativeengineering/` and the jar copy shadowed; `WorldgenMixinPlugin` gate
 @from batches/r1106spf/b2.qb
 @reviewed 2026-11-28
+@absent creativeworldgen:sky_island (a structure id in the jar's worldgen data, not in the registry dump)
 # r1126q I5 (plan_scratch_fixes_r1126q.md, HARNESS read): the 2026-11-26 shell exit 1 mixed two starts: the Terralith underground witch hut (not ours; now in --except) and creativeworldgen:meta/ruin_scatter with over6 1 and deepwater 1, which is the real product fault (meta structure parts skip the water check, MetaStructure.java:330-345, `meta-structures #1`), so a remaining ruin_scatter fail line is a product FAIL, not a harness fault
 bootexpect Done \(
 bootreject (Mixin apply failed|InvalidInjectionException).*(creativeworldgen|WorldgenMixinPlugin)
@@ -539,6 +541,11 @@ look the first census (by_type) lists mooblooms (`moremooblooms:moobloom`) and b
 @fails `FastLeafDecayPort` / `forgivingvoid/` listeners not on Worldgen's bus; `loot/` condition type registered under the wrong id
 @from batches/r1106spf/b2.qb
 @reviewed 2026-11-16
+@absent minecraft:oak (a configured feature id for /place feature, not in the registry dump)
+# BF-FIX runner-1 prescreen 2026-12-01: the 300 300 site was unloaded and qa came only from SQ-SPF-70/71 -> spawn qa here, forceload the 4 chunks of the site
+> execute unless entity qa run pbot spawn qa 0 120 0 minecraft:overworld creative
+> forceload add 288 288 311 311
+sleep 10
 > tp qa 300 120 300
 sleep 8
 > place feature minecraft:oak 300 ~ 300
@@ -553,6 +560,7 @@ sleep 6
 > data get entity qa Pos
 > gamemode creative qa
 shell grep -A4 "^\[leaf_decay\]" config/creativeworldgen-common.toml | head -5
+> forceload remove 288 288 311 311
 look leaves gone or decaying within the [leaf_decay] range, leaf piles left; bot returned to the surface (y above 60) by Forgiving Void; loot BiomeTagCondition is checked in the client chest look (CQ-SPF-01) unless zloot probe added
 reject \[cdevtest\] verb=\S+ .*error=
 
@@ -636,7 +644,8 @@ reject \[cdevtest\] verb=\S+ .*error=
 > cdevtest recipes torch_crafting_animal_fat
 > cdevtest recipes seeds_bone_meal
 > cdevtest tag item creativedelight:millable_seeds
-> cdevtest tag item forge:mulch
+# BF-FIX runner-1 prescreen 2026-12-01: forge:mulch has no tag of its own (only forge:mulch/*) -> read forge:mulch/waste, the compost rot slot (composting.md)
+> cdevtest tag item forge:mulch/waste
 look present under creativedelight: on the new jars; tags same as base
 expect verb=recipes text=torch_crafting_animal_fat n=[1-9]
 expect verb=recipes text=seeds_bone_meal n=[1-9]
@@ -649,6 +658,7 @@ reject \[cdevtest\] verb=\S+ .*error=
 @pass as SQ-CDFL; compost chance as `compost.js` value
 @fails fluid rename map; `compost_values.js` scope
 @from batches/r1106spf/b1.qb
+@absent minecraft:fluid (the registry key argument of /forge tags, not an item or block id)
 > forge tags minecraft:fluid get forge:fluid/chorus_juice
 > forge tags minecraft:fluid get forge:fluid/egg_solution
 > setblock -36 -60 -60 minecraft:composter

@@ -1,0 +1,46 @@
+# Scratch run 2026-12-01
+
+## 1. r1201: unattended run in the owner's priority order (owner request via the main session, 2026-12-01)
+
+Runner: runner-1, a subagent of the main session, unattended (skill `scratch-test` "Unattended running"). Owner
+priority order: (1) reruns and batch-fault fixes for Creative Common, Creative Compat and Raspberry Pie rows; (2) their
+overlap rows with other mods: resume wave 2 `r1130w2` (steps 59 to 284, client rows, end `/dumpall`); (3) never-run
+rows; (4) the rest, oldest and cheapest first. OWNER-verdict rows are not rerun (CQ-CMP-14, -15, -18 to -22, -26,
+-41, CQ-RPS-05, -09, -12, -14, -15, CQ-RPI-94). No perf session (targeted reruns and a resumed drive that ran without
+one; run default 4). Results `perf/runs/r1201t1/`, `perf/runs/r1130w2/`.
+
+### 1.1 Preflight (01:28 to 01:40)
+
+- RUNNER.md claimed 01:28 (State idle before). Parent session restarted 01:32; resumed 01:35.
+- `check_all.py --fast`: 1 FAIL, not tooling: `spelling_docs`, `feature_writeup/project_pages/creative_compat.md:201`
+  "licence" (finding for the hand-over; project page, not edited by the runner).
+- `game_jvms.sh` empty; RAM 11 GB available, swap 14 GB free, load 1.2; disk 26 GB free -> `qclean.py --old --apply`
+  freed 3.5 GB (r1130w2 finished steps), 31.8 GB free (log `perf/cleanup/2026-12-01_0139_old.csv`).
+- Jars: `mods/` holds the wave 1 release builds installed 2026-12-01 00:40 (Common, Compat, Raspberry Pie
+  a45e4bc73.2612010038). `jarstamp.py pending`: Calendar, Delight, Loot ed36f14dd.2611301030, Devtools
+  58407c8a6.dirty-db6f9a.2611301840 built, not installed; prep_srv.sh swaps them in (per step `sNN/pinned.json`).
+
+### 1.2 Tier 1 scope
+
+`qrun.py plan --failed --never --json` restricted to rows whose `@@jars` are within Common / Compat / Raspberry Pie /
+Devtools has no failed rows left except SQ-FCK-20, -21 (superseded or draft) and OWNER rows: the r1129cmr
+batch faults were closed by r1130pub. Taken: the open reruns of scratch_run_2026-11-30.md 2.3 (SQ-KT-24, -25,
+SQ-MCL-02), the Common rows still BATCH-FAULT from r1130w2 / r1129q3 (SQ-VP-06 (rerun) in BBQF.qb, SQ-CDFL-05), the new
+Raspberry Pie row SQ-RPI-98 (never run, 9645a17b7), and the client rows fixed in batch 10 (58407c8a6): CQ-SINK-02,
+-03, CQ-PS15B-01 (client block). CQ-CC13-03 is an owner hand check since 7f06c5d9c, not run.
+
+Row edits before the boot: SQ-MCL-02 gets a monster count read (`cdevtest entities 0 -60 0 128`; r1130w2 had none,
+INCONCLUSIVE); SQ-MCL-02, SQ-KT-24, SQ-RPI-98 marked `@reviewed 2026-12-01` (stale sources: a run-doc commit to
+kitchen.md, perf.md profiling sections, raspberry_pie.md the same commit as the row).
+
+### 1.3 Run notes
+
+- 01:40 Drive r1201t1 started (`perf/runs/r1201t1/drive.sh start r1201t1 perf/runs/r1201t1/rerun.plan.json`, 6 rows
+  in 5 steps). Jars per step in `sNN/pinned.json`: Common, Compat, Raspberry Pie a45e4bc73.2612010038, Devtools
+  58407c8a6.dirty-db6f9a.2611301840, Delight ed36f14dd.2611301030.
+- 01:41 to 01:45 Prescreen fixes for r1130w2 steps 59 to 284 (helper agent of runner-1): likely findings 36 -> 15 (the
+  15 left are lint false positives: `dim=` arguments, numeric verb arguments read as coordinates, stale item dump for
+  SQ-MG-16). Rows fixed: SQ-MCL-03, SQ-SPF-72, SQ-MG-21, SQ-MG-18 (own bot spawn and forceloads), SQ-SPF-82
+  (`forge:mulch/waste`), SQ-UPG-01 (merged `@absent`); `@absent` added on SQ-SPF-41, -83, SQ-CDFL-01, SQ-SPF-70,
+  SQ-SPFX-07, SQ-NSM-08, SQ-ENGM-02, SQ-SPFX-03, SQ-STN-06, SQ-CM-06, SQ-CBO-35. Tool gaps (not changed): qlint
+  ignores `dim=`; `zpth`/`zqb`/`randomtick` numbers read as coordinates.

@@ -49,6 +49,7 @@ look Worldgen's line also has biomesoplenty now (its pack folder exists since th
 @fails a feature file left behind in `kubejs/data/creativeengineering/` (now duplicate) or a pack folder missing `pack.mcmeta`
 @reviewed 2026-11-16
 @from batches/r1113/c3_b1.qb
+@absent creativeworldgen:sky_island creativeworldgen:waystone_ruin_part (structure ids in the jar's worldgen data, not in the registry dump)
 > datapack list
 waitlog data packs? enabled 30
 expect creativeworldgen
