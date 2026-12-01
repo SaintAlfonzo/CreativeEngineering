@@ -219,3 +219,19 @@ kitchen.md, perf.md profiling sections, raspberry_pie.md the same commit as the 
   - s110_res BATCH-FAULT, fixed in TP.qb (lint --rows clean), queued in perf/runs/r1130w2/rerun.txt: SQ-TP-04 (`cd` reply 2.04 s after the open, 40-tick cooldown gone: open, cd, doors at pace 0 as SQ-TP-41), SQ-TP-05 (no row pins a location for qa, hard-coded old locationId: pin Far East before the restart, generic regex), SQ-TP-07 (no bot after SQ-TP-06's restarts: spawn qa at row start).
   - Rows files edited: TP.qb. Tracked docs: todo/rows (dishes/ocean #1 log), TODO.md render not run.
 - 11:00 runner-2 tally steps 59 to 111 (judged): PASS 364, FAIL 10, HARNESS 1, BATCH-FAULT 57, INCONCLUSIVE 18. Rerun passes: r1201w2r1 PASS 19, BATCH-FAULT 7; r1201w2r2 PASS 11, FAIL 2 (SQ-FN-02, -03, dishes/ocean #1), BATCH-FAULT 2.
+- judge r2-14 (s111_res to s117_res, steps 112 to 118: TSK, TX 2, TER, OR1120 4, CFS, DCM B, FO 2): PASS 32, BATCH-FAULT 5, FAIL 0, INCONCLUSIVE 0, LOOK left 0 (37 rows).
+  - s111_res: PASS SQ-SB31-01, SQ-NS-01 (sugar kept in both nightstands, top hoppers keep theirs, bottom empty: ruling N5), SQ-TSK-02, -03, SQ-DM-03 (rich 2 then 6, fertile mulch 4 then 7).
+  - s112_res: PASS SQ-TX-02, -03, -04, -06 (1273 -> 3730), -07 (mean 0.480), -09, -10, -13, -14, -15, -16, -17 (in_tag 40, d1_out 13, new 7 incl vintagedelight:salt, known D1 owner question), -18, -20, -21, -22.
+  - s112_res BATCH-FAULT: SQ-TX-01, -05, -08, -11, -12: TX.qb still held the first-run text of the r1116 rows; the r1116 rerun fixes (tools/scratch_query/batches/r1116/tx_rerun.qb) were never ported. -01 verb list order, -05 sand falls 2 ticks after setblock (setblock + blocktick at pace 0), -08 watch ended before the bread (pace 0), -11 xp=10 is right in 1.19.2 (reject xp=[1-9] inverted), -12 weak attack needs pace 0.
+  - BF-FIX SQ-TX-01: verbs regex expected state..tickwarp..states, actual order state,..,states,tickwarp -> regex from tx_rerun.qb; queued
+  - BF-FIX SQ-TX-05: sand falls 2 ticks after setblock, blocktick saw air -> pace 0 around setblock + blocktick; queued
+  - BF-FIX SQ-TX-08: 40-tick watch ended before the bread went in -> clear slot 1, pace 0 around watch + 0.6 s sleep + bread; row now places its own chest and apples (rerun alone has no -02/-03); queued
+  - BF-FIX SQ-TX-11: `reject xp=[1-9]` contradicts the documented 1.19.2 behavior (orbs drop in die(), xp=10/9) -> `expect xp=[1-9]`; queued
+  - BF-FIX SQ-TX-12: weak attack at pace 2 recharged to strength=1 (3 strength=1 lines) -> pace 0 around the two attacks; queued. Look filled PASS (100->94->88->82).
+  - s113_res: PASS SQ-TER-07 (soft n=96, template_trim n=99, no absent-mods line for forest_ruins/illager_siege_weapons/eugene).
+  - s114_res: PASS SQ-CP-02, -03 (organic_mash 0.5 plant_matter in now), SQ-FF-15, SQ-CDFL-05 (no bone_broth dict_tag_check line, duplicate-key count 0; was BATCH-FAULT in r1129q3).
+  - s115_res: PASS SQ-CFS-01, -02, -03 (skillet half; keg NBT has no temperature field: keg half not judged per row note, as 2026-11-23).
+  - s116_res: PASS SQ-CDFO-03 (own boot without Incubation: rack BlockItem, duck_nest absent; was BATCH-FAULT 2026-11-23). SQ-DCM-02 was not in this range (DCM B step holds only SQ-CDFO-03; DCM A step is earlier), so the end-of-run `/dumpall` recipe-count re-check is still open.
+  - s117_res: PASS SQ-FO-06, -07.
+  - Rows files edited: TX.qb (lint --rows clean). Queued in perf/runs/r1130w2/rerun.txt: SQ-TX-01, -05, -08, -11, -12. No tracked doc rewritten by these rows (git status: TX.qb only, plus the earlier RUNNER.md / jar changes).
+- 11:25 runner-2 tally steps 59 to 118 (judged): PASS 396, FAIL 10, HARNESS 1, BATCH-FAULT 62, INCONCLUSIVE 18; rerun.txt 8 ids (TP, TX).
