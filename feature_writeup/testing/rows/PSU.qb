@@ -59,7 +59,7 @@ look the creativedelight merge count line (rows/SQ-FCB-00.shell.txt) is 6 pairs 
 ## SQ-FCB-01 | recipe set: new recipes present, removed upstream recipes gone
 @group A
 @commands Recipe probe (RecipeManager id dump)
-@pass Present: `fdcutting`/`createmixing` `cabbage_leaves` (4 leaves), `shapeless/cabbage_from_leaves` (4 leaves), `shapeless/taco` (onion or `#creativeengineering:roasted_bell_pepper`), `farmersdelightcooking/cornbread_stuffing` (baked potato or baked sweet potato), `farmersdelightcooking/kelp_encrusted_cod` (0.35 xp), `pickling/vinegar_from_apple_mash` (3 `vinery:apple_mash` + `#forge:mushrooms`, 3 organic mash; since 2026-11-16, R9), `farmersdelightcooking/{salmonberry,raspberry}_jam_jar` and the grape and cherry ones each giving 1 jar, `shaped/{granite,andesite,diorite}_cutting_board`, `combine/kebab_wrap` on `#forge:tortilla`, `shapeless/cesar_salad_manual_only` (cabbage, tomato, cheese, bread, bowl). Absent: `farmersdelightcooking/lemon_jam_from_slices` and `createmixing/lemon_jam_from_slices` (removed 2026-11-02, SQ-JSL-01), `farmersdelight:cutting/cabbage`, `farmersdelight:cabbage_from_leaves`, `corn_delight:taco`, `veggiesdelight:compat/corndelight/taco`, `corn_delight:cooking/cornbread_stuffing`, `veggiesdelight:compat/corndelight/cooking/cornbread_stuffing`, `vintagedelight:fermenting/vinegar_from_jam_bottles`, `creativedelight:pickling/vinegar_from_jam` (removed 2026-11-16), `oceanic_delight:caesar_salad`, `endersdelight:cutting/shulker_filet`, `hostiledelight:ppicklerecp`, `creativedelight:fdcutting/prepared_sea_pickle`, both tempura recipes, CfB's `spice_rack`, `tool_rack`, `fruit_basket` recipes; no recipe outputs a removed item (`/recipescan`)
+@pass Present: `fdcutting`/`createmixing` `cabbage_leaves` (4 leaves), `shapeless/cabbage_from_leaves` (4 leaves), `shapeless/taco` (onion or `#creativeengineering:roasted_bell_pepper`), `farmersdelightcooking/cornbread_stuffing` (baked potato or baked sweet potato), `farmersdelightcooking/kelp_encrusted_cod` (0.35 xp), `pickling/vinegar_from_apple_mash` (3 `vinery:apple_mash` + `#forge:mushrooms`, 3 organic mash; since 2026-11-16, R9), `farmersdelightcooking/{salmonberry,raspberry}_jam_jar` and the grape and cherry ones each giving 1 jar, `shaped/{granite,andesite,diorite}_cutting_board`, `shapeless/cesar_salad_manual_only` (cabbage, tomato, cheese, bread, bowl). Absent: `kebab_wrap` (Kebab Wrap and Sandwich dropped, owner ruling skewers #1, plan_meals_rolls_bbq.md; no recipe id contains it), `farmersdelightcooking/lemon_jam_from_slices` and `createmixing/lemon_jam_from_slices` (removed 2026-11-02, SQ-JSL-01), `farmersdelight:cutting/cabbage`, `farmersdelight:cabbage_from_leaves`, `corn_delight:taco`, `veggiesdelight:compat/corndelight/taco`, `corn_delight:cooking/cornbread_stuffing`, `veggiesdelight:compat/corndelight/cooking/cornbread_stuffing`, `vintagedelight:fermenting/vinegar_from_jam_bottles`, `creativedelight:pickling/vinegar_from_jam` (removed 2026-11-16), `oceanic_delight:caesar_salad`, `endersdelight:cutting/shulker_filet`, `hostiledelight:ppicklerecp`, `creativedelight:fdcutting/prepared_sea_pickle`, both tempura recipes, CfB's `spice_rack`, `tool_rack`, `fruit_basket` recipes; no recipe outputs a removed item (`/recipescan`)
 @fails removal id differs upstream; Slice & Dice copy of a removed pot recipe left over
 @jars creativecommon creativedelight
 @from batches/r1102b/s5_A.qb
@@ -82,7 +82,8 @@ reject \[cdevtest\] verb=recipes id=\S+/lemon_jam_from_slices result=
 expect \[cdevtest\] verb=recipes id=creativedelight:pickling/vinegar_from_apple_mash result=
 reject \[cdevtest\] verb=recipes id=creativedelight:[a-z_]+/vinegar_from_jam result=
 > cdevtest recipes kebab_wrap
-expect \[cdevtest\] verb=recipes id=creativedelight:[a-z_]+/kebab_wrap_(manual_only|sequenced_assembly) result=
+# judge r2-3 2026-12-01: Kebab Wrap dropped (owner ruling skewers #1, removed_items.js), so no recipe id carries it
+reject \[cdevtest\] verb=recipes id=\S*kebab_wrap\S* result=
 > cdevtest recipes cesar_salad_manual_only
 expect \[cdevtest\] verb=recipes id=creativedelight:[a-z_]+/cesar_salad_manual_only result=
 count \[cdevtest\] verb=recipes id=creativedelight:[a-z_]+/cabbage_leaves result= >= 2
@@ -146,7 +147,7 @@ sleep 1
 > recipescan
 waitlog \[recipe_scan\] Scan complete 120
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
-look rdetail inputs (taco onion or roasted bell pepper; stuffing baked potato or sweet potato; vinegar 3 apple mash + a mushroom, 3 organic mash, 2400 t; Caesar cabbage, tomato, cheese, bread, bowl; wrap on a tortilla); recipescan lists no recipe outputting a removed item; kelp cod xp 0.35 is not printed by zq (data only)
+look rdetail inputs (taco onion or roasted bell pepper; stuffing baked potato or sweet potato; vinegar 3 apple mash + a mushroom, 3 organic mash, 2400 t; Caesar cabbage, tomato, cheese, bread, bowl); recipescan lists no recipe outputting a removed item; kelp cod xp 0.35 is not printed by zq (data only)
 
 ## SQ-FCB-02 | beef patty slots take #creativedelight:patty
 @group A
@@ -2520,13 +2521,13 @@ look the first data get shows the well's real tank keys; if they are not Tank/Fl
 ## SQ-PSW-00 | offline: worldgen json, nether scan, no glowstone line
 @group none, offline
 @commands `python3 tools/check_worldgen_json.py`; `python3 tools/nether_worldgen_scan.py`; `grep -c glowstone feature_writeup/nether_worldgen_scan.md`
-@pass 0 worldgen problems; scan prints 47 structures and a processor count; 0 glowstone lines
+@pass 0 worldgen problems; scan prints 43 structures (47 before the C3 swaps, scratch_run_2026-11-03.md) and a processor count; 0 glowstone lines
 @fails a new mod or kubejs override since 2026-11-02: read the scan row that names it
 @from batches/r1103w/w_1_B.qb
 @reviewed 2026-11-20
 # judge-7c 2026-11-21: the scan's mod-processor note names glowstone dust as Better Nether Fortresses item-frame items (not blocks, Nether only; in the committed scan since 2026-11-06): not counted
 shell (cd $INST && python3 tools/check_worldgen_json.py) > ../cwj.txt 2>&1; r1=$?; tail -8 ../cwj.txt; (cd $INST && python3 tools/nether_worldgen_scan.py) 2>&1 | tail -8; n=$(grep glowstone $INST/feature_writeup/nether_worldgen_scan.md | grep -vc 'item_frame_processor' || true); echo "check_worldgen_json rc $r1, glowstone lines $n"; [ "$r1" = 0 ] && [ "$n" = 0 ]
-look check_worldgen_json: 0 problems; the scan prints 47 structures and a processor count
+look check_worldgen_json: 0 problems; the scan prints 43 structures (47 before the C3 swaps, scratch_run_2026-11-03.md) and a processor count
 
 ## SQ-PSW-01 | nether fits and lost soul dungeon: no unknown-biome / missing-tag / still lists warning
 @group A
@@ -2729,13 +2730,20 @@ sleep 2
 > gamerule doInsomnia true
 > difficulty hard
 > time set 18000
-> pbot spawn s5pb1 -200 -60 0 minecraft:overworld survival
+# judge r2-3 2026-12-01: the superflat reports sea level 63 and the phantom spawner skips players below it (gotchas.md "Phantoms"): bots on stone platforms at y 70, chunks forceloaded first
+> forceload add -208 -8 -192 8
+> forceload add 192 -208 208 -192
+sleep 3
+> fill -202 69 -2 -198 69 2 minecraft:stone
+> fill 198 69 -202 202 69 -198 minecraft:stone
+> pbot spawn s5pb1 -200 70 0 minecraft:overworld survival
 sleep 2
-> pbot spawn s5pb2 200 -60 -200 minecraft:overworld survival
+> pbot spawn s5pb2 200 70 -200 minecraft:overworld survival
 sleep 5
 > s5 rest s5pb1 1200000
 > s5 rest s5pb2 1200000
-count \[s5\] rest s5pb[12] 1200000 == 2
+# the rest lines recur after the control pass, so this count is only a floor
+count \[s5\] rest s5pb[12] 1200000 >= 2
 # control: no Phantom Bane, phantoms must reach both bots
 repeat 6
 sleep 60
@@ -2761,6 +2769,8 @@ reject PSU04 phantom near bot 1
 > kill @e[type=minecraft:phantom]
 > time set noon
 > pbot remove-all
+> forceload remove -208 -8 -192 8
+> forceload remove 192 -208 208 -192
 > gamerule doMobSpawning false
 > difficulty normal
 > kill @e[type=!minecraft:player,type=!minecraft:marker]

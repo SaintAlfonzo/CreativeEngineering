@@ -2172,7 +2172,7 @@ look shell: spacing 32, separation 20 and the four members (YUNG's temple, vanil
 ## SQ-SNF-02 | (recheck after the namespace move) the five season recipes, type creativedelight:flavor
 @group A
 @commands recipe probe (RecipeManager id dump)
-@pass Present, type `creativedelight:flavor`: `creativedelight:shapeless/flavor/{cheese,onion,garlic,void_pepper,garlic_onion}`; absent: any `..._on_corn_delight_popcorn`, any `sugar` flavor recipe
+@pass Present, type `creativedelight:flavor`: `creativedelight:shapeless/flavor/{cheese,onion,garlic,void_pepper,garlic_onion,sugar}`; absent: any `..._on_corn_delight_popcorn`
 @fails `seasoning.js` generation, `NCH.season` with a tag food
 @jars creativecommon creativedelight
 @from batches/r1113/c1_a1.qb
@@ -2187,7 +2187,8 @@ expect verb=bytype id=creativedelight:shapeless/flavor/garlic result=
 expect verb=bytype id=creativedelight:shapeless/flavor/void_pepper result=
 expect verb=bytype id=creativedelight:shapeless/flavor/garlic_onion result=
 reject _on_corn_delight_popcorn
-reject shapeless/(season|flavor)/[a-z_]*sugar
+# r1130w2 BF-FIX: sugar IS a flavor now (food/seasoning #3/#5, sugar + ghost pepper pair, flavors.js; recipe dump 2026-11-19 lists flavor/sugar and flavor/ghost_pepper_sugar): expect it instead of rejecting it
+expect verb=bytype id=creativedelight:shapeless/flavor/sugar result=
 look already PASS 2026-10-26 (queue Run log): this only rechecks it on the current jars
 
 ## SQ-SNF-03
@@ -2324,16 +2325,28 @@ expect verb=tag kind=item tag=forge:sugar n=\d+ ids=\S*creativedelight:powdered_
 @fails `PowderedSugarBlock.entityInside` still sets the powder snow flag
 @jars creativecommon creativedelight
 @from batches/r1102b/s1_A.qb
+# self-contained (r1130w2 BF-FIX): s1home marker capture as in SQ-VTD4-04
+> execute unless entity @e[type=minecraft:marker,tag=s1home] run summon minecraft:marker ~ ~ ~ {Tags:["s1home"]}
+sleep 2
+> data get entity @e[type=minecraft:marker,tag=s1home,limit=1] Pos
+capture H entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
+# r1130w2 BF-FIX: the tagged zombie was gone after the 20 s wait (No entity was found x3, no death line); forceload its chunk first and check it exists before the wait
+> forceload add {H1+2} {H3-10}
+sleep 2
 > setblock {H1+2} {H2} {H3-10} creativedelight:powdered_sugar_block
 > execute if block {H1+2} {H2} {H3-10} creativedelight:powdered_sugar_block run say PS03 placed
 > time set 18000
 > summon minecraft:zombie {H1+2}.5 {H2} {H3-10}.5 {NoAI:1b,PersistenceRequired:1b,Tags:["ps03"]}
-sleep 20
+sleep 2
+> execute if entity @e[type=minecraft:zombie,tag=ps03] run say PS03 zombie alive
+sleep 18
 > data get entity @e[type=minecraft:zombie,tag=ps03,limit=1] TicksFrozen
 > data get entity @e[type=minecraft:zombie,tag=ps03,limit=1] Pos
 > kill @e[type=minecraft:zombie,tag=ps03]
+> forceload remove {H1+2} {H3-10}
 > time set 2000
 expect PS03 placed
+expect PS03 zombie alive
 expect Found no elements matching TicksFrozen|has the following entity data: 0$
 reject No entity was found
 
@@ -3284,7 +3297,8 @@ look the three bell pepper crates and the seed bag of the row: grep /zloot packs
 @from batches/r1102b/s1_A.qb
 > vtdtest fluids
 waitlog \[vtdtest\] done fluids 120
-expect \[vtdtest\] NOTE fluids soft fluid vintagedelight:honey_vd: mason jar fills vintagedelight:honey_jar
+# r1130w2 BF-FIX: the probe's soft fluid read throws a Rhino ambiguity (SoftFluidRegistry.get); the jar content PASS line carries the same fact (honey_vd fills back honey_jar)
+expect \[vtdtest\] PASS fluids jar content vintagedelight:honey_jar: vintagedelight:honey_vd: .*fills back vintagedelight:honey_jar
 reject (?i)\[vtdtest\] NOTE fluids soft fluid vintagedelight:honey_vd: .*apple_?sauce
 reject \[vtdtest\] NOTE fluids soft fluid vintagedelight:honey_vd: not loaded
 
@@ -3883,13 +3897,14 @@ expect verb=food item=fruitsdelight:bellini_cocktail\S* .*effects=\S*minecraft:n
 @fails Unchanged recipe: the `replaceInput` id; empty tags: `global.item.t_forge_jams` key missing (item_dict not reloaded)
 @from batches/r1102b/s2_A.qb
 @reviewed 2026-11-16
-> cdevtest rdetail fruitsdelight:fig_pudding
+# r1130w2 judge r2-4a (2026-12-01): Fig Pudding is one oven recipe since 1.1.3 (fruitsdelight/recipes.js ceBaking, id creativedelight:baking/fig_pudding, i.eggs); the shaped fruitsdelight:fig_pudding no longer exists
+> cdevtest rdetail baking/fig_pudding
 > cdevtest tag item forge:jams
 > cdevtest tag item forge:storage_blocks
 > cdevtest tag item forge:storage_blocks/peach
 > cdevtest tag block forge:storage_blocks/peach
 > cdevtest tag block forge:storage_blocks
-expect verb=rdetail id=fruitsdelight:fig_pudding .*ingredients=\S*egg[a-z_]*/[a-z_:]+/[a-z_:]+/\+\d+
+expect verb=rdetail id=creativedelight:baking/fig_pudding .*ingredients=\S*egg[a-z_:]*/[a-z_:]+
 count verb=tag kind=item tag=forge:jams n=(2[4-9]|[3-9]\d)\b >= 1
 expect verb=tag kind=item tag=forge:storage_blocks/peach n=\d+ ids=\S*fruitsdelight:peach_crate
 expect verb=tag kind=block tag=forge:storage_blocks/peach n=\d+ ids=\S*fruitsdelight:peach_crate
