@@ -67,10 +67,8 @@ look both nightstands hold one sugar, both top hoppers keep theirs, both bottom 
 sleep 3
 > cdevtest count 95 -45 95 127 0 128 fantasyfurniture:decorations/hanging_herbs
 > cdevtest count 128 -45 95 160 0 128 fantasyfurniture:decorations/hanging_herbs
-> cdevtest count 95 -45 95 160 0 128 brewery:dried_wheat
 expect verb=count block=fantasyfurniture:decorations/hanging_herbs n=4\b
 expect verb=count block=fantasyfurniture:decorations/hanging_herbs n=2\b
-expect verb=count block=brewery:dried_wheat n=0\b
 reject verb=count .*skipped_columns=[1-9]
 reject \[cdevtest\] .*done=0
 look the first count is template 0 (4), the second template 1 (2)

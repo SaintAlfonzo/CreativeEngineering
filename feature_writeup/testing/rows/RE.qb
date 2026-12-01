@@ -96,6 +96,7 @@ look the ingredient lists (16, 32, 10, 11 entries; 6 vibrating outputs); the bas
 > fill 5200 -60 5200 5215 -56 5215 minecraft:air
 sleep 2
 > cdevtest makes creativedelight:wooden_cauldron
+> cdevtest rdetail creativedelight:shaped/wooden_cauldron
 expect verb=makes id=\S+ result=creativedelight:wooden_cauldron\*1
 > setblock 5201 -60 5201 creativedelight:wooden_cauldron
 > cdevtest use 5201 -60 5201 held=creativedelight:wooden_water_bucket face=up

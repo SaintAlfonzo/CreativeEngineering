@@ -245,3 +245,18 @@ kitchen.md, perf.md profiling sections, raspberry_pie.md the same commit as the 
   - PASS notes: SQ-FTH-61 decomposing n=190; SQ-CM-38 both composters cycle 0..7 -> 8 -> 0 (end levels 5 and 1 are mid-cycle); SQ-DA-01 loot-table spawns only, the bot kill half is not in the row; SQ-IPO-03 clicks ignored (result FAIL, no post state). Prescreen SQ-NSM-08, SQ-CDFL-01: CDFL-01 PASS (13 checks); NSM-08 not in these steps.
   - rerun.txt +SQ-FTH-58 SQ-FTH-60 SQ-FTH-62 SQ-PF-02 (12 ids). Files edited: rows/FTH.qb, rows/PF.qb, todo/rows/tooling.csv (log). No tracked doc rewritten by a row.
 - 12:15 runner-2 tally steps 59 to 136 (judged): PASS 433, FAIL 11 (+ SQ-PF-01, pack/server #9), HARNESS 1, BATCH-FAULT 66, INCONCLUSIVE 19; rerun.txt 12 ids.
+- 12:35 Disk 19 GB: srv data of judged steps s88 to s135 and rerun passes r1201w2r1/r2 removed (logs kept; list perf/runs/r1130w2/cleanup_2026-12-01b.txt): 19 -> 30 GB.
+- 12:37 Rerun pass r1201w2r3: 12 ids (perf/runs/r1130w2/rerun_p3.txt), chain started (STOP after step 151).
+- BF-FIX SQ-TX-05 (prescreen of r1201w2r3): the standalone rerun lacks SQ-TX-02/-03's forceload (896 880 1007 927) -> forceload in the row; lint clean. SQ-TX-01's unloaded-coordinate finding is intended (the row tests the unloaded error).
+- judge r2-16 (s136_res to s169_res, rerun r1201w2r3):
+  - Steps 137 to 170 (s136_res to s169_res): PASS 43, BATCH-FAULT 3, INCONCLUSIVE 2, FAIL 0, LOOK left 0.
+  - Rerun r1201w2r3 (12 rows): PASS 11, FAIL 1 (SQ-PF-02), BATCH-FAULT 0, LOOK left 0.
+  - FAIL SQ-PF-02 (product, not a batch fault: the BF-FIX path now works): the report has dimension rows, KubeJS handlers (armor_effects.js:88) and Block entity types (hopper) but no Entity types table (no minecraft:pig) with a pig ticking; same cause as SQ-PF-01; logged on TODO pack/server #9.
+  - BF-FIX SQ-SVA-05: third count named brewery:dried_wheat, the Brewery mod is not in the pack ("no such block", done=0; the two hanging_herbs counts 4 and 2 matched) -> count and expect dropped in TSK.qb; lint clean; rerun queued (rerun.txt).
+  - BF-FIX SQ-RE-40: `makes` prints no ingredients, so the 7 spruce planks were unchecked -> `rdetail creativedelight:shaped/wooden_cauldron` added in RE.qb; lint clean; rerun queued (rerun.txt). All other checks of the row passed.
+  - BATCH-FAULT SQ-AR-01 (not simple): IE blueprint `rdetail` prints `ingredients=-`, same cause as judged 2026-11-26; needs a probe change.
+  - INCONCLUSIVE SQ-PG-01b: client row; server read shows wall and floor gun portals both `adjustPositionAfterTeleport=1b`, look text (wall true, floor false) predates PG-01a's rewrite. SQ-PG-01a PASS (server half; old-save half not run).
+  - INCONCLUSIVE SQ-IP-15: Fleeting item left the golem at 40.5/-60/40.5 (earlier PASS 42.58/40.26); Ascension half passed; one log cannot tell timing from a regression. Owner question: none; rerun if wanted.
+  - SQ-DEP-02 (rerun 5.2) PASS; SQ-GSH-08/-10/-12, SQ-CCO-12b to -12f, SQ-IP-16, SQ-PG-02, SQ-DRK-09 PASS from text evidence. No tracked doc rewritten by a row (IP-16's audit ran on a scratch copy).
+  - Files edited: rows/TSK.qb, rows/RE.qb, todo/rows/tooling.csv (log on pack/server #9), generated files via status_index.py.
+- 13:35 runner-2 tally steps 59 to 170 (judged): PASS 476, FAIL 11, HARNESS 1, BATCH-FAULT 69, INCONCLUSIVE 21. Rerun passes r1201w2r1 to r3: PASS 41, FAIL 3 (SQ-FN-02, -03, SQ-PF-02), BATCH-FAULT 9.
