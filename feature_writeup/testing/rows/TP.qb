@@ -78,14 +78,17 @@ expect \[ztp\] loc tempad:default .* "Home One" minecraft:overworld 0\.50 -60\.0
 expect \[ztp\] loc tempad:default .* "Far East" minecraft:overworld 30\.50
 expect \[ztp\] loc tempad:default .* "Hell Spot" minecraft:the_nether 0\.50 120\.00
 > kill @e[type=tempad:timedoor]
+# owner ruling 6 reversed (2026-11-18): an API open sets the cooldown (TimedoorEntity.openTimedoor adds 40 ticks for non-creative players); SQ-TP-41 checks the macro path
+# 2026-12-01 (judge r2-13, r1130w2 s110): at pace 2 the cd reply came 2.04 s (41 ticks) after the open, so the 40-tick cooldown had run out (cd false percent 0): open, cd and doors in one tick as SQ-TP-41 does
+pace 0
 > ztp open qa tempad:default Far East
+> ztp cd qa
+> ztp doors
+pace 2
 waitlog \[ztp\] open .*Far 20
 expect \[ztp\] open .*"Far East".* -> message none chronons 6000 -> 5000
-# owner ruling 6 reversed (2026-11-18): an API open sets the cooldown (TimedoorEntity.openTimedoor adds 40 ticks for non-creative players); SQ-TP-41 checks the macro path
-> ztp cd qa
 waitlog \[ztp\] cd 20
 expect \[ztp\] cd true percent [1-9]
-> ztp doors
 waitlog \[ztp\] doors total 20
 expect \[ztp\] door minecraft:overworld .* target minecraft:overworld \(30\.5, -60\.0, 0\.5\)
 > pbot look qa 0 0
@@ -144,6 +147,13 @@ reject verb=\S+ .*done=0
 @from batches/r1107tp/a2.qb
 @absent tempad:default tempad:teleport (Tempad app / macro / location-provider ids, not registry entries)
 # r1118 R4 A2 (2026-11-18): the restart in the row (was prose)
+# 2026-12-01 (judge r2-13, r1130w2 s110): no row pinned a location for qa and the expected locationId was a UUID of an older run (pdata had no pinned_location): pin Far East before the restart, match any locationId
+> pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
+sleep 3
+> ztp pin qa tempad:default Far East
+sleep 2
+> pbot remove qa
+sleep 2
 > save-all flush
 sleep 5
 restart
@@ -151,7 +161,7 @@ restart
 sleep 3
 > ztp pdata qa
 waitlog \[ztp\] pdata 20
-expect pinned_location:\{locationId:\[I;-191329597,-100384576,-1821537137,2007787117\],providerId:"tempad:default"\}
+expect pinned_location:\{locationId:\[I;-?\d+,-?\d+,-?\d+,-?\d+\],providerId:"tempad:default"\}
 > ztp settings qa tempad:teleport tempad:default
 > ztp setchr qa 0 6000
 > kill @e[type=tempad:timedoor]
@@ -168,7 +178,7 @@ sleep 3
 sleep 2
 > ztp pdata qa
 waitlog \[ztp\] pdata 20
-count pinned_location:\{locationId:\[I;-191329597 >= 2
+count pinned_location:\{locationId:\[I;-?\d+ >= 2
 > ztp macro qa
 > ztp doors
 waitlog \[ztp\] doors total 20
@@ -219,6 +229,9 @@ restart
 @from batches/r1107tp/a2.qb
 @reviewed 2026-11-16
 > kill @e[type=tempad:timedoor]
+# 2026-12-01 (judge r2-13, r1130w2 s110): the boot after SQ-TP-06 had no bot (`ztp chr` getInventory of null): spawn it
+> pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
+sleep 3
 > clear qa
 > give qa tempad:tempad
 > give qa tempad:chronon_generator

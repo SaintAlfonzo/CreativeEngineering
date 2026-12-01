@@ -205,3 +205,17 @@ kitchen.md, perf.md profiling sections, raspberry_pie.md the same commit as the 
   - SQ-DCM-02 is not in these steps (s106 ran SQ-CDFO-02: boot and absent-item checks only, no recipe count), so nothing here needs the end-of-run /dumpall.
   - Tracked docs rewritten by these rows: none seen; tools/todo.py logs touched todo/rows/mods_and_ports.csv and farming.csv (TODO.md render not run).
 - 10:25 runner-2 tally steps 59 to 110 (judged): PASS 358, FAIL 10 (+ SQ-FTH-59), HARNESS 1 (SQ-RD-26, product finding), BATCH-FAULT 54, INCONCLUSIVE 18; rerun.txt 15 ids.
+- 10:27 Rerun pass r1201w2r2: 15 ids (perf/runs/r1130w2/rerun_p2.txt, plan rerun_p2.plan.json), chain started (STOP after step 111).
+- judge r2-13 (rerun r1201w2r2, s110_res TP): rerun 15 rows: PASS 11, FAIL 2, BATCH-FAULT 2, INCONCLUSIVE 0, LOOK left 0; s110_res (step 111, TP.qb section 1) 9 rows: PASS 6, BATCH-FAULT 3, FAIL 0, LOOK left 0.
+  - BF-FIX SQ-MG-21 rerun: PASS. BF-FIX SQ-CM-01 rerun: PASS (49 merges, hamimelon_slice shared=2 inside 0 to 2).
+  - BF-FIX SQ-PS-05 rerun: PASS (vacuum bucket + 4 sugar; milling and crushing second result @0.5; three batter recipes list wheat flour, cornmeal, rice).
+  - BF-FIX SQ-FTH-29 rerun: PASS (scp_6109 12.388 with Smite V vs 24.72 plain, difference 12.33). BF-FIX SQ-FTH-53 rerun: PASS (entrails 250 mB blood -> 2 entrails; entrails_blood out 100 mB, heated per visceral_heap.js:63; rdetail prints no heat).
+  - BF-FIX SQ-VDF-07 rerun: PASS (server half). BF-FIX SQ-VDF-04 rerun: BATCH-FAULT (second fault: stuffed_zucchini_boat lookup lists only manual_only and salting, no sequenced assembly, although recipes.js:106 and the 2026-11-19 dump have it; not proven batch or product, owner question below).
+  - BF-FIX SQ-NM-01, -02, -03 rerun: PASS (8 names, named_mob 2b, command-summoned cow unnamed, named cow dies cleanly).
+  - BF-FIX SQ-WCD-02 rerun: PASS (cocoa 7/4/6/0, melon 7/11/4/0, wild_cabbages 11 on sand). BF-FIX SQ-WCD-06 rerun: PASS (69 / 51 / 12, 919 pairs, no errors).
+  - BF-FIX SQ-WCD-04 rerun: BATCH-FAULT (second fault: cabbage count 11 passes, but the step booted with wildCrops = true: no step sets wildCrops = false before the boot; needs a boot config step, not simple).
+  - BF-FIX SQ-FN-02, -03 rerun: FAIL (product): after the y 66 move shrimp is still 86 to 89 of ~430 in cold_ocean and river kelp (warm 88), 173 to 205 in every sea grass line; salmon_eggs 0 in river, coral 0 everywhere; FN-03 river shrimp 62 to 147 of ~350. Logged on TODO dishes/ocean #1 (biome_tag condition).
+  - s110_res: PASS SQ-TP-01 (first boot only: the donor-missing boot is no step of the row), -02, -03, -06, -10, -18 (second boot without Curios/FTB Teams/WTHIT not covered).
+  - s110_res BATCH-FAULT, fixed in TP.qb (lint --rows clean), queued in perf/runs/r1130w2/rerun.txt: SQ-TP-04 (`cd` reply 2.04 s after the open, 40-tick cooldown gone: open, cd, doors at pace 0 as SQ-TP-41), SQ-TP-05 (no row pins a location for qa, hard-coded old locationId: pin Far East before the restart, generic regex), SQ-TP-07 (no bot after SQ-TP-06's restarts: spawn qa at row start).
+  - Rows files edited: TP.qb. Tracked docs: todo/rows (dishes/ocean #1 log), TODO.md render not run.
+- 11:00 runner-2 tally steps 59 to 111 (judged): PASS 364, FAIL 10, HARNESS 1, BATCH-FAULT 57, INCONCLUSIVE 18. Rerun passes: r1201w2r1 PASS 19, BATCH-FAULT 7; r1201w2r2 PASS 11, FAIL 2 (SQ-FN-02, -03, dishes/ocean #1), BATCH-FAULT 2.
