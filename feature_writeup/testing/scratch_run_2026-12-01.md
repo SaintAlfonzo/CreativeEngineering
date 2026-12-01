@@ -286,3 +286,10 @@ kitchen.md, perf.md profiling sections, raspberry_pie.md the same commit as the 
 - Still to do after the drive: last rerun pass, client block (83 rows; no paired server unless >= 3 GB free), held
   `/dumpall` rows SQ-CDJ-09, SQ-MDP-05, SQ-CDFW-02, SQ-DCM-02, then tier 3 (`qrun.py plan --never`) and tier 4;
   tier 1 + 2 write-back (queue Run log entry, writeup test lists).
+
+### 1.7 Run notes (runner-3)
+
+- 14:20 runner-3 took over from runner-2 (handed back at its context limit); RUNNER.md claim updated. r1130w2 driver
+  alive, step 189 (FF section 4) running, steps 187 and 188 done (s186_res, s187_res unjudged). 25 GB free, mem 7 GB
+  available, load5 2.9.
+- 14:20 BF-FIX SQ-FF-07 (runner-2's BF-TODO, applied after FF steps 188/189 ended): `rdetail creativedelight:shapeless/lemon_from_slices` plus its `fruitsdelight:lemon\*1` expect added beside the pineapple one in FF.qb (id in the recipe dumps); lint clean; rerun.txt now SQ-SVA-05, SQ-RE-40, SQ-NSM-08, SQ-FF-07.
