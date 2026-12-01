@@ -212,6 +212,10 @@ look the reg line names the Mini Cantaloupe block; if it is not fruitsdelight:ha
 @reviewed 2026-11-16
 > cdevtest makes creativedelight:powdered_sugar_bucket
 > cdevtest makes creativedelight:powdered_sugar
+# judge r2-10 2026-12-01: makes prints no ingredients or chances; rdetail the three recipes the look reads
+> cdevtest rdetail vivacuumizing/powdered_sugar_bucket
+> cdevtest rdetail createmilling/sugar_powdered_sugar
+> cdevtest rdetail createcrushing/sugar_powdered_sugar
 > cdevtest rdetail batter
 expect id=\S*vivacuumizing/powdered_sugar_bucket result=creativedelight:powdered_sugar_bucket\*
 expect id=\S*powdered_sugar_bucket_from_powder result=creativedelight:powdered_sugar_bucket\*
