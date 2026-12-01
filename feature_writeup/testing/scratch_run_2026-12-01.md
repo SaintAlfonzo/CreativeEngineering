@@ -61,3 +61,17 @@ kitchen.md, perf.md profiling sections, raspberry_pie.md the same commit as the 
 - 01:58 Main resource alert: the capture client used 9.4 GB RSS, MemAvailable 2.3 GB. The client Xmx comes from the
   owner's launcher args (`eval_client.py` copies `-Xmx` from `launch_client.logged_args()`); lowering it is a tool
   change for the owner or main, not done in-run.
+- 02:00 Tier 2 started: `perf/runs/r1201t1/drive.sh resume r1130w2` (detached; driver log
+  `perf/runs/r1201t1/drive_r1130w2.log`; the driver holds RUNNER.md as `Run: r1130w2`). Watch:
+  `perf/runs/r1201t1/watch.sh r1130w2 12` (step batches, failed steps, 15-min stalls).
+
+### 1.4 Resume note (runner-1 handed back 02:10 while r1130w2 runs)
+
+- r1130w2 is running detached from step 59 (about 3500 min of rows left, 83 client rows and the end `/dumpall` after
+  the server steps). When the driver ends, `drive.sh` writes `State: running` / `Phase: between drives (runner-1)` into
+  RUNNER.md: the next runner takes that claim over (it is runner-1's hold, not a live run) or sets it idle.
+- To do for the successor: judge `perf/runs/r1130w2/s58_res` onward with scratch-judge agents (a few steps each),
+  queue simple fixes in `perf/runs/r1130w2/rerun.txt` and run them at a step boundary (scratch_run_2026-11-30.md 2.2);
+  disk about 75 MB per step, `qclean.py --old --apply` when below 15 GB free; client rows and the held `/dumpall` rows
+  (SQ-CDJ-09, SQ-MDP-05, SQ-CDFW-02, SQ-DCM-02) at the end; then tiers 3 (`qrun.py plan --never`) and 4.
+- Not yet done for tier 1: write-back (queue Run log entry, writeup test lists), because tier 2 is still running.
