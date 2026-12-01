@@ -1,11 +1,11 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-01 13:27
+Updated: 2026-12-01 14:15
 State: running
 Runner: runner-2 (took over from runner-1 2026-12-01 02:03; subagent of the main CreativeEngineering2 session, unattended run 2026-12-01)
-ETA: 14:38 (about 1510 min left)
-Phase: step 173/284 CBO.qb section 1 group A (1 rows)
+ETA: 13:23 (about 1388 min left)
+Phase: step 189/284 FF.qb section 4 group A (4 rows)
 Run: r1130w2 (qrun.py drive, state perf/runs/r1130w2/drive/state.json)
 Previous: r1130w2 stopped 2026-11-30 17:38: 58/284 steps done (stopped, resumable); qrun.py drive status r1130w2
 Previous: r1129cmr + rerun r1129cmrr finished 2026-11-30 01:10, judged and written back; released 2026-11-30 01:12

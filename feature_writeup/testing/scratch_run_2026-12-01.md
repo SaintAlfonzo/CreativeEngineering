@@ -260,3 +260,29 @@ kitchen.md, perf.md profiling sections, raspberry_pie.md the same commit as the 
   - SQ-DEP-02 (rerun 5.2) PASS; SQ-GSH-08/-10/-12, SQ-CCO-12b to -12f, SQ-IP-16, SQ-PG-02, SQ-DRK-09 PASS from text evidence. No tracked doc rewritten by a row (IP-16's audit ran on a scratch copy).
   - Files edited: rows/TSK.qb, rows/RE.qb, todo/rows/tooling.csv (log on pack/server #9), generated files via status_index.py.
 - 13:35 runner-2 tally steps 59 to 170 (judged): PASS 476, FAIL 11, HARNESS 1, BATCH-FAULT 69, INCONCLUSIVE 21. Rerun passes r1201w2r1 to r3: PASS 41, FAIL 3 (SQ-FN-02, -03, SQ-PF-02), BATCH-FAULT 9.
+- judge r2-17 (s170_res to s185_res, steps 171 to 186): 42 rows; PASS 38, FAIL 1, BATCH-FAULT 2, INCONCLUSIVE 1, LOOK left 0.
+  - FAIL SQ-FF-26 (product, known): no `orange_cranberry_muffin_sequenced_assembly` recipe loads, only `baking/orange_cranberry_muffin` (4); other checks pass. Logged on TODO `baking/baked-goods #2` (also covers FF-23). Not the SQ-POT-04 drop-loss issue; POT s2 (SQ-POT-09) PASS.
+  - BF-FIX SQ-NSM-08: shell step used the stale world dir `r1113c4b` (ls dimensions, level.dat count: no such file) -> level-name read from server.properties in NSM.qb; lint clean (stale-review warning only); rerun queued (rerun.txt). All other NSM-08 evidence passes (11 full chunks, 3 locates, census 273 starts, 0 worldgen tags under creativeengineering).
+  - BATCH-FAULT SQ-FF-07 (FF.qb, steps 188/189 pending, not edited): `rdetail _from_slices` stops at 40 of 47 matches; lemon_from_slices (6) never shown. BF-TODO SQ-FF-07: lemon whole-from-slices unchecked -> add `> cdevtest rdetail creativedelight:shapeless/lemon_from_slices` plus `expect verb=rdetail id=creativedelight:shapeless/lemon_from_slices .*result=fruitsdelight:lemon\*1` beside the pineapple one; then add to rerun.txt. All other FF-07 counts match.
+  - INCONCLUSIVE SQ-CP-04: server half passes (4 recipes, dirt slot 8 options); JEI cycle and podzol craft are hand steps, not run.
+  - Notes: SQ-FF-05 rdetail does not print the pot container (pumpkin not checked); SQ-FO-08 soap fat list shows 6 options, rdetail prints 3 (blubber and whale oil inferred from misc_mods.js SOAP_FAT); SQ-CCB-01 46 nodes / 37 jei tags (43 / 35 on 2026-11-12). CBO x4 (s170 to s173) PASS. No tracked doc rewritten by a row.
+  - Files edited: rows/NSM.qb, todo/rows/baking_and_sweets.csv (log), perf/runs/r1130w2/rerun.txt, generated files via status_index.py.
+- 14:25 runner-2 tally steps 59 to 186 (judged): PASS 514, FAIL 12 (+ SQ-FF-26), HARNESS 1, BATCH-FAULT 71, INCONCLUSIVE 22.
+
+### 1.6 Resume note (runner-2 handed back 14:30 while r1130w2 runs)
+
+- r1130w2 runs detached (driver started by `perf/runs/r1201t1/drive.sh resume r1130w2` via the rerun chain; log
+  perf/runs/r1201t1/drive_r1130w2.log), at step 187 of 284 at 14:25, ETA about 13:30 on 2026-12-02 by its estimate.
+  Steps 1 to 186 judged. Next to judge: s186_res (step 187) onward.
+- Wait helper: `perf/runs/r1201t1/waitn.sh TARGET [MAXSECS]` (blocks until done count >= TARGET, a failed step, driver
+  end, idle > 15 min, or a resource limit; run in background). Rerun passes: freeze rerun.txt to rerun_pN.txt, empty
+  rerun.txt, `qrerun.py rerun_pN.txt`, prescreen, then `setsid nohup bash perf/runs/r1201t1/rerun_chain.sh r1201w2rN
+  perf/runs/r1130w2/rerun_pN.plan.json` (STOP after the current step, rerun drive, resume). Passes r1 to r3 done and
+  judged; next pass id r1201w2r4.
+- rerun.txt holds SQ-SVA-05, SQ-RE-40, SQ-NSM-08. Pending fix: BF-TODO SQ-FF-07 (judge r2-17 block: add the
+  lemon_from_slices rdetail and expect) once FF steps 188 and 189 are done, then `qrerun.py --add`.
+- Disk: clean judged steps' srv data (keep logs/, crash-reports/, perf/bot/; no perf session) when free < 20 GB; last
+  cleanup took s00 to s135 (lists cleanup_2026-12-01*.txt). 25 GB free at 14:11.
+- Still to do after the drive: last rerun pass, client block (83 rows; no paired server unless >= 3 GB free), held
+  `/dumpall` rows SQ-CDJ-09, SQ-MDP-05, SQ-CDFW-02, SQ-DCM-02, then tier 3 (`qrun.py plan --never`) and tier 4;
+  tier 1 + 2 write-back (queue Run log entry, writeup test lists).
