@@ -35,12 +35,12 @@ pack 1.3.1 ([plan_1.3.1.md](plan_1.3.1.md)). Last deploy: 1.2.02 (server and cli
 
 | Step | Work | Check | State 2026-12-01 |
 |---|---|---|---|
-| B1 | Preflight errors: `spelling_docs` (one word) and `test_perf_hooks` (a hook pair over 5 ns with recording off) | `python3 tools/check_all.py --full` exits 0 | spelling fixed (`project_pages/creative_compat.md:201`, British spelling of license); `test_perf_hooks` passes alone (15.8 s): load-sensitive, rerun when the machine is idle, a `check_known.csv` line if it keeps failing under load |
-| B2 | Commit, then rebuild and install every own jar. Dirty builds: Yuushya Modelling, Creative Engineering, Creative Equipment, Creative Flesh, Creative Worldgen, Exposure. Source newer than the jar: Creative Delight, Creative Worldgen, Creative Magic, Creative Equipment, Creative Engineering. Built, not installed: Creative Calendar, Creative Delight, Creative Loot, Creative Devtools | `python3 tools/jarstamp.py pending` empty; no dirty-build warning in the dry run | open (impl session; one code session at a time) |
-| B3 | Pack manifest out of date with `mods/` | `python3 tools/gen_pack_manifest.py`, commit `pack/` | open |
-| B4 | Display Delight dump older than the Creative Delight jar | `/dumpitemsbymod displaydelight` in game, then `tools/gen_display_delight_models.py` (then B2 for Creative Delight again if it changed) | open (needs the game) |
-| B5 | Changelog: `unreleased.md` covers everything built since 1.2.02; split overlong bullets | `python3 tools/changelog_lint.py` 0 errors | review open |
-| B6 | Clean-up pass (skill `release` 2b): `qrun.py archive --apply` (21 sections eligible), file the 13 unfiled rows, `jarstamp.py prune`, `cleanup_check.py --report feature_writeup/status/cleanup_<date>.md` | report handed to the owner | open |
+| B1 | Preflight errors: `spelling_docs` (one word) and `test_perf_hooks` (a hook pair over 5 ns with recording off) | `python3 tools/check_all.py --full` exits 0 | done 2026-12-01: full run had `test_perf_hooks` PASS, `test_perf_gen` failed under load and PASSes alone (4.9 s); PROC-20 learned the queue archive (first `archive --apply`); open at hand-over: `test_prefix_lint` 18 `BF-` prefixes in `plan_1.3.1.md` (plan session's work in progress) |
+| B2 | Commit, then rebuild and install every own jar. Dirty builds: Yuushya Modelling, Creative Engineering, Creative Equipment, Creative Flesh, Creative Worldgen, Exposure. Source newer than the jar: Creative Delight, Creative Worldgen, Creative Magic, Creative Equipment, Creative Engineering. Built, not installed: Creative Calendar, Creative Delight, Creative Loot, Creative Devtools | `python3 tools/jarstamp.py pending` empty; no dirty-build warning in the dry run | done 2026-12-01: clean root build (Vinery and Oxidation members needed `clean` for their refmaps), 19 jars installed, `jarstamp.py pending` empty, no dirty-build or source-newer warning in the dry run |
+| B3 | Pack manifest out of date with `mods/` | `python3 tools/gen_pack_manifest.py`, commit `pack/` | done 2026-12-01; the manifest now leaves out the development-only Power Grid jar, which staging skips (424 mods) |
+| B4 | Display Delight dump older than the Creative Delight jar | `/dumpitemsbymod displaydelight` in game, then `tools/gen_display_delight_models.py` (then B2 for Creative Delight again if it changed) | open: owner runs the dump in game (AskUserQuestion 2026-12-01) |
+| B5 | Changelog: `unreleased.md` covers everything built since 1.2.02; split overlong bullets | `python3 tools/changelog_lint.py` 0 errors | done 2026-12-01: the one bullet over 300 characters split; lint 0 errors, no `unreleased.md` warning |
+| B6 | Clean-up pass (skill `release` 2b): `qrun.py archive --apply` (21 sections eligible), file the 13 unfiled rows, `jarstamp.py prune`, `cleanup_check.py --report feature_writeup/status/cleanup_<date>.md` | report handed to the owner | done 2026-12-01: [cleanup_2026-12-01.md](status/cleanup_2026-12-01.md), 6 warnings left with reasons |
 | B7 | Stage: `python3 tools/build_deploy.py --version 1.3.0 --notes "..."` (always pass `--version`: omitted, it bumps to 1.2.03). Config mode stays functional unless the owner asks for full | `deploy/DEPLOY_LOG.md` Payload line reported | after B1 to B6 |
 | B8 | Owner copies the payload, `sh apply.sh server|client <folder>`; on their word `--snapshot 1.3.0` | DEPLOYED.json mark | owner |
 
@@ -52,3 +52,4 @@ moving while B1 to B6 run; anything built after B7 goes to 1.3.1.
 ## 4. History
 
 - 2026-12-01: plan written; rulings R1 to R3; B1 spelling fixed.
+- 2026-12-01: B1 to B3, B5, B6 executed; B4 waits on the owner's in-game dump, B7 after it (notes drafted at hand-over).
