@@ -25,7 +25,8 @@ shell grep -qE "\[itemMerges\] creativedelight: 49 merges" logs/kubejs/startup.l
 expect verb=makes item=canned_hamimelon n=0\b
 expect verb=makes item=fruitsdelight:hamimelon_popsicle n=0\b
 # r1124fx judge-2 (2026-11-24): the Diet Log recipe (solraspberrypie:diet_book, book + any food, raspberry_pie.md) is the one shared use of any food, so shared=1 is expected; no recipe takes the slice alone
-expect verb=uses (item=fruitsdelight:hamimelon_slice alone=0 shared=[01]|error="no such item)
+# 2026-12-01 (judge r2-12, r1130w2 s105): Biomancy (added 2026-11-29) adds a second shared use, digesting/nutrient_paste_from_digesting_average_food (any average food); shared=2 is expected
+expect verb=uses (item=fruitsdelight:hamimelon_slice alone=0 shared=[012]|error="no such item)
 bootreject (?i)(item_merges|veggies_foods|canning)\.js.*(error|exception)
 look shell: the [itemMerges] creativedelight line reads 49 merges (a changed count means a merge list edit since 2026-11-23: update the baseline); no script error line
 ## SQ-CM-02

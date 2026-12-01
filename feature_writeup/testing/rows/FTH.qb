@@ -561,7 +561,7 @@ look health per read: 20, then lower (Harming), higher (Healing), lower (Poison)
 
 ## SQ-FTH-29 | Smite V adds 12.5 against a flesh mob
 @group A
-@commands `pbot spawn f29 5620 -60 5610 minecraft:overworld creative`; two NoAI Scuttlers (30 health); `pbot hold f29 minecraft:iron_sword{Enchantments:[{id:'minecraft:smite',lvl:5s}]}`, `pbot attack f29` the first; plain `minecraft:iron_sword` on the second; `cdevtest entities` both
+@commands `pbot spawn f29 5620 -60 5610 minecraft:overworld creative`; two NoAI Scuttlers (30 health); `item replace entity f29 weapon.mainhand with minecraft:iron_sword{Enchantments:[...smite 5]}`, `pbot attack f29` the first; plain `minecraft:iron_sword` on the second; `cdevtest entities` both
 @pass the Smite V hit takes 12.5 more health than the plain hit (plain iron sword 6: health 24 vs 11.5; a critical or sweep changes both alike)
 @fails `mixin/flesh/SmiteFleshMixin.java` (`DamageEnchantment.m_7335_`, type 1); `smiteBonusPerLevel` in `config/creativeflesh-common.toml`
 @absent flesh_that_hates:scp_6109 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
@@ -571,7 +571,8 @@ sleep 3
 > summon flesh_that_hates:scp_6109 5621 -60 5610 {NoAI:1b,Tags:["f29a"],PersistenceRequired:1b}
 > summon flesh_that_hates:scp_6109 5621 -60 5614 {NoAI:1b,Tags:["f29b"],PersistenceRequired:1b}
 sleep 1
-> pbot hold f29 minecraft:iron_sword{Enchantments:[{id:'minecraft:smite',lvl:5s}]}
+# 2026-12-01 (judge r2-12, r1130w2 s103): pbot hold takes an item id only (no NBT: 'trailing data', the bot kept its default wooden sword); item replace puts the enchanted sword in the main hand
+> item replace entity f29 weapon.mainhand with minecraft:iron_sword{Enchantments:[{id:"minecraft:smite",lvl:5s}]}
 > pbot attack f29 @e[tag=f29a,limit=1]
 sleep 2
 > pbot hold f29 minecraft:iron_sword
@@ -686,7 +687,8 @@ expect verb=break .*drops=\S*architects_palette:entrails
 > cdevtest rdetail creativeworldgen:createmixing/visceral_heap/porous_flesh_cultivation
 sleep 2
 expect verb=rdetail id=\S*entrails_cultivation .*result=architects_palette:entrails\*2
-expect verb=rdetail id=\S*entrails_blood .*heated
+# 2026-12-01 (judge r2-12, r1130w2 s103): rdetail does not print the heated requirement (it prints ingredients, fluids, results); the blood fluid is checked, the heat stays an owner check
+expect verb=rdetail id=\S*entrails_blood part=fluids value=out:biomesoplenty:blood@100mB
 expect verb=rdetail id=\S*porous_flesh_cultivation .*result=biomesoplenty:porous_flesh\*1
 look RECORD the three rdetail lines (ingredients, fluid amounts, heat)
 

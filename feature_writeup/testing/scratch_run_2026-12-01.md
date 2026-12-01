@@ -189,3 +189,19 @@ kitchen.md, perf.md profiling sections, raspberry_pie.md the same commit as the 
   - INCONCLUSIVE SQ-RE-46: rdetail dump shows milk tag expansion and the three hot cocoa recipes but neither the heat requirement nor the hot cocoa base fluid; drinks.js uses mixHot; needs a probe change (not simple, not done).
   - Tracked docs rewritten by status_index.py after the TODO log: README.md, features.csv, scratch_queue.md, TODO.md.
 - 08:55 runner-2 tally steps 59 to 102 (judged): PASS 325, FAIL 9 (+ SQ-SHB-08, -09), BATCH-FAULT 43, INCONCLUSIVE 17.
+- judge r2-12 (s102_res to s109_res): 47 rows; PASS 33, FAIL 1, HARNESS 1 (SQ-RD-26, a product finding), BATCH-FAULT 11, INCONCLUSIVE 1, LOOK left 0.
+  - PASS: SQ-FGD-12 (mushroom_fields half unread: 3 chunks, carried by SQ-FGD-12m), -13, SQ-VP-16, SQ-RD-27, SQ-INV-06 (both nullscape biomes found), SQ-FTH-27, -28, -30, -31, -50, SQ-CBP-08, -08b, SQ-CM-02 to -07, -10, SQ-CDFO-02, SQ-HH-1613 to -1617, SQ-HOP-12 to -14, SQ-SRM-08 to -12.
+  - FAIL SQ-FTH-59: scp_6105 (Snatcher) `cdevtest kill n=20` killed=0, no drops, xp=33; the other 14 kill lines killed=20; logged on TODO mod-integration #39. HARNESS SQ-RD-26: shell exit only, counts real (jungle bell peppers and coffee 0, savanna cotton 0; tags still list jungles; owner ruling 2026-11-29 not built); logged on TODO farming/wild-crops #10.
+  - INCONCLUSIVE SQ-VP-15: crimson boxes 0 and 0, warped 2 (on warped_nylium) and 0; look wants both > 0; one rare count in a 64 x 64 box, no cause read; not a TODO.
+  - BF-FIX SQ-NM-01, -02, -03: no `pbot spawn qa` in the row (every `tp qa` / `at qa` said No entity was found) -> spawn added after the plains capture (RD.qb); queued
+  - BF-FIX SQ-WCD-02: spawn beach (-80 50) is a thin strip, wild_cabbages 0 -> beach located from 1500 70 1500, 4 slices to 70 blocks, forceload 80; queued
+  - BF-FIX SQ-WCD-04: cdevtest count refused the 113 x 51 x 113 box (done=0), waitlog timed out -> same 4 slices and beach as WCD-02; queued
+  - BF-FIX SQ-WCD-06: `reject Unknown|ERROR` hit boot mixin / EventBus ERROR lines and UnknownHostException, and `place feature` said That position is not loaded -> reject narrowed to this step's errors, forceload 0 0 32 32 and fixed position 10 70 10 (no {N} capture from other rows); queued
+  - BF-FIX SQ-FN-02, -03: loot origin at y 121 did not read the located biome (cold ocean and river gave shrimp 98 and 76, no caviar or coral anywhere) -> glass box y 64 to 68, loot y 66, zcount y 65 to 67; FN-03 also ran at pace 2 (800 s of rolls, items despawned, junk 4 to 15 of 400, 55 min) -> pace 0.02 as FN-02; queued. If the rerun still shows shrimp in cold ocean and river, the biome_tag condition is a product finding.
+  - BF-FIX SQ-FTH-29: `pbot hold` takes an item id only (NBT gave "trailing data", bot kept the wooden sword) -> `item replace entity f29 weapon.mainhand with` the Smite V iron sword; queued
+  - BF-FIX SQ-FTH-53: rdetail prints no heated requirement -> expect the blood fluid line (out:biomesoplenty:blood@100mB), heat stays an owner check; queued
+  - BF-FIX SQ-CM-01: hamimelon_slice shared=2 (Diet Log plus Biomancy `nutrient_paste_from_digesting_average_food`, added 2026-11-29) -> regex allows 0 to 2; queued
+  - Rows files edited: RD.qb, FTH.qb, CM.qb (none of the edited rows is in a running or next pending step); rerun.txt now 15 ids (the 11 above plus SQ-VDF-04, -07, SQ-PS-05).
+  - SQ-DCM-02 is not in these steps (s106 ran SQ-CDFO-02: boot and absent-item checks only, no recipe count), so nothing here needs the end-of-run /dumpall.
+  - Tracked docs rewritten by these rows: none seen; tools/todo.py logs touched todo/rows/mods_and_ports.csv and farming.csv (TODO.md render not run).
+- 10:25 runner-2 tally steps 59 to 110 (judged): PASS 358, FAIL 10 (+ SQ-FTH-59), HARNESS 1 (SQ-RD-26, product finding), BATCH-FAULT 54, INCONCLUSIVE 18; rerun.txt 15 ids.

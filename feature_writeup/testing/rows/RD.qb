@@ -1351,130 +1351,130 @@ waitlog (The nearest minecraft:warm_ocean|Could not find) 300
 capture W nearest minecraft:warm_ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {W1-3} {W3-3} {W1+3} {W3+3}
 sleep 5
-> fill {W1-3} 119 {W3-3} {W1+3} 123 {W3+3} minecraft:glass hollow
+> fill {W1-3} 64 {W3-3} {W1+3} 68 {W3+3} minecraft:glass hollow
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {W1} 121 {W3} loot creativedelight:gameplay/fishing_net/kelp
+> loot spawn {W1} 66 {W3} loot creativedelight:gameplay/fishing_net/kelp
 end
 pace 2
 sleep 3
 > say FN02 warm_ocean kelp
-> zcount {W1-2} 120 {W3-2} {W1+2} 122 {W3+2}
+> zcount {W1-2} 65 {W3-2} {W1+2} 67 {W3+2}
 sleep 2
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {W1} 121 {W3} loot creativedelight:gameplay/fishing_net/sea_grass
+> loot spawn {W1} 66 {W3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 pace 2
 sleep 3
 > say FN02 warm_ocean sea_grass
-> zcount {W1-2} 120 {W3-2} {W1+2} 122 {W3+2}
+> zcount {W1-2} 65 {W3-2} {W1+2} 67 {W3+2}
 sleep 2
 > execute positioned 0 70 0 run locate biome minecraft:lukewarm_ocean
 waitlog (The nearest minecraft:lukewarm_ocean|Could not find) 300
 capture L nearest minecraft:lukewarm_ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {L1-3} {L3-3} {L1+3} {L3+3}
 sleep 5
-> fill {L1-3} 119 {L3-3} {L1+3} 123 {L3+3} minecraft:glass hollow
+> fill {L1-3} 64 {L3-3} {L1+3} 68 {L3+3} minecraft:glass hollow
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {L1} 121 {L3} loot creativedelight:gameplay/fishing_net/kelp
+> loot spawn {L1} 66 {L3} loot creativedelight:gameplay/fishing_net/kelp
 end
 pace 2
 sleep 3
 > say FN02 lukewarm_ocean kelp
-> zcount {L1-2} 120 {L3-2} {L1+2} 122 {L3+2}
+> zcount {L1-2} 65 {L3-2} {L1+2} 67 {L3+2}
 sleep 2
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {L1} 121 {L3} loot creativedelight:gameplay/fishing_net/sea_grass
+> loot spawn {L1} 66 {L3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 pace 2
 sleep 3
 > say FN02 lukewarm_ocean sea_grass
-> zcount {L1-2} 120 {L3-2} {L1+2} 122 {L3+2}
+> zcount {L1-2} 65 {L3-2} {L1+2} 67 {L3+2}
 sleep 2
 > execute positioned 0 70 0 run locate biome minecraft:ocean
 waitlog (The nearest minecraft:ocean|Could not find) 300
 capture P nearest minecraft:ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {P1-3} {P3-3} {P1+3} {P3+3}
 sleep 5
-> fill {P1-3} 119 {P3-3} {P1+3} 123 {P3+3} minecraft:glass hollow
+> fill {P1-3} 64 {P3-3} {P1+3} 68 {P3+3} minecraft:glass hollow
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {P1} 121 {P3} loot creativedelight:gameplay/fishing_net/kelp
+> loot spawn {P1} 66 {P3} loot creativedelight:gameplay/fishing_net/kelp
 end
 pace 2
 sleep 3
 > say FN02 ocean kelp
-> zcount {P1-2} 120 {P3-2} {P1+2} 122 {P3+2}
+> zcount {P1-2} 65 {P3-2} {P1+2} 67 {P3+2}
 sleep 2
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {P1} 121 {P3} loot creativedelight:gameplay/fishing_net/sea_grass
+> loot spawn {P1} 66 {P3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 pace 2
 sleep 3
 > say FN02 ocean sea_grass
-> zcount {P1-2} 120 {P3-2} {P1+2} 122 {P3+2}
+> zcount {P1-2} 65 {P3-2} {P1+2} 67 {P3+2}
 sleep 2
 > execute positioned 0 70 0 run locate biome minecraft:cold_ocean
 waitlog (The nearest minecraft:cold_ocean|Could not find) 300
 capture C nearest minecraft:cold_ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {C1-3} {C3-3} {C1+3} {C3+3}
 sleep 5
-> fill {C1-3} 119 {C3-3} {C1+3} 123 {C3+3} minecraft:glass hollow
+> fill {C1-3} 64 {C3-3} {C1+3} 68 {C3+3} minecraft:glass hollow
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {C1} 121 {C3} loot creativedelight:gameplay/fishing_net/kelp
+> loot spawn {C1} 66 {C3} loot creativedelight:gameplay/fishing_net/kelp
 end
 pace 2
 sleep 3
 > say FN02 cold_ocean kelp
-> zcount {C1-2} 120 {C3-2} {C1+2} 122 {C3+2}
+> zcount {C1-2} 65 {C3-2} {C1+2} 67 {C3+2}
 sleep 2
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {C1} 121 {C3} loot creativedelight:gameplay/fishing_net/sea_grass
+> loot spawn {C1} 66 {C3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 pace 2
 sleep 3
 > say FN02 cold_ocean sea_grass
-> zcount {C1-2} 120 {C3-2} {C1+2} 122 {C3+2}
+> zcount {C1-2} 65 {C3-2} {C1+2} 67 {C3+2}
 sleep 2
 > execute positioned 0 70 0 run locate biome minecraft:river
 waitlog (The nearest minecraft:river|Could not find) 300
 capture R nearest minecraft:river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {R1-3} {R3-3} {R1+3} {R3+3}
 sleep 5
-> fill {R1-3} 119 {R3-3} {R1+3} 123 {R3+3} minecraft:glass hollow
+> fill {R1-3} 64 {R3-3} {R1+3} 68 {R3+3} minecraft:glass hollow
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {R1} 121 {R3} loot creativedelight:gameplay/fishing_net/kelp
+> loot spawn {R1} 66 {R3} loot creativedelight:gameplay/fishing_net/kelp
 end
 pace 2
 sleep 3
 > say FN02 river kelp
-> zcount {R1-2} 120 {R3-2} {R1+2} 122 {R3+2}
+> zcount {R1-2} 65 {R3-2} {R1+2} 67 {R3+2}
 sleep 2
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {R1} 121 {R3} loot creativedelight:gameplay/fishing_net/sea_grass
+> loot spawn {R1} 66 {R3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 pace 2
 sleep 3
 > say FN02 river sea_grass
-> zcount {R1-2} 120 {R3-2} {R1+2} 122 {R3+2}
+> zcount {R1-2} 65 {R3-2} {R1+2} 67 {R3+2}
 sleep 2
 > kill @e[type=minecraft:item]
 count \[zcount\] entities == 10
@@ -1492,6 +1492,7 @@ look read each zcount line under its `FN02 <biome> <table>` marker and compare w
 @reviewed 2026-11-28
 # r1126q I26 (plan_scratch_fixes_r1126q.md): pack loot ids creativedelight:gameplay/fishing_net/{kelp,sea_grass}; the upstream oceanic_delight:gameplay/fishing_net_on_* ids roll nothing (Dropped 0 items)
 # r1126q: group B (normal world): the group A superflat has no river or ocean to locate (r1120nv: Could not find, captures unset)
+# 2026-12-01 (judge r2-12, r1130w2 s102): at pace 2 the 400 rolls took 800 s, so items despawned (5 min) before zcount (junk 4 to 15 of 400) and the row ran 55 min: pace 0.02 like SQ-FN-02; the glass box moved to y 64 to 68 (loot at y 66, zcount y 65 to 67): the loot origin biome read at y 121 was not the located biome (river rolls gave shrimp, never caviar)
 @from batches/r1102b/s1_B.qb
 bootexpect Done \(
 > locate biome minecraft:river
@@ -1499,20 +1500,24 @@ waitlog (The nearest minecraft:river|Could not find) 300
 capture R nearest minecraft:river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {R1-3} {R3-3} {R1+3} {R3+3}
 sleep 5
-> fill {R1-3} 119 {R3-3} {R1+3} 123 {R3+3} minecraft:glass hollow
+> fill {R1-3} 64 {R3-3} {R1+3} 68 {R3+3} minecraft:glass hollow
 > kill @e[type=minecraft:item]
+pace 0.02
 repeat 400
-> loot spawn {R1} 121 {R3} loot creativedelight:gameplay/fishing_net/sea_grass
+> loot spawn {R1} 66 {R3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
+pace 2
 sleep 3
-> zcount {R1-2} 120 {R3-2} {R1+2} 122 {R3+2}
+> zcount {R1-2} 65 {R3-2} {R1+2} 67 {R3+2}
 waitlog \[zcount\] entities 30
 > kill @e[type=minecraft:item]
+pace 0.02
 repeat 400
-> loot spawn {R1} 121 {R3} loot creativedelight:gameplay/fishing_net/kelp
+> loot spawn {R1} 66 {R3} loot creativedelight:gameplay/fishing_net/kelp
 end
+pace 2
 sleep 3
-> zcount {R1-2} 120 {R3-2} {R1+2} 122 {R3+2}
+> zcount {R1-2} 65 {R3-2} {R1+2} 67 {R3+2}
 sleep 2
 > kill @e[type=minecraft:item]
 > execute positioned 0 70 0 run locate biome minecraft:ocean
@@ -1520,19 +1525,23 @@ waitlog (The nearest minecraft:ocean is|Could not find) 300
 capture O nearest minecraft:ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {O1-3} {O3-3} {O1+3} {O3+3}
 sleep 5
-> fill {O1-3} 119 {O3-3} {O1+3} 123 {O3+3} minecraft:glass hollow
+> fill {O1-3} 64 {O3-3} {O1+3} 68 {O3+3} minecraft:glass hollow
+pace 0.02
 repeat 400
-> loot spawn {O1} 121 {O3} loot creativedelight:gameplay/fishing_net/sea_grass
+> loot spawn {O1} 66 {O3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
+pace 2
 sleep 3
-> zcount {O1-2} 120 {O3-2} {O1+2} 122 {O3+2}
+> zcount {O1-2} 65 {O3-2} {O1+2} 67 {O3+2}
 sleep 2
 > kill @e[type=minecraft:item]
+pace 0.02
 repeat 400
-> loot spawn {O1} 121 {O3} loot creativedelight:gameplay/fishing_net/kelp
+> loot spawn {O1} 66 {O3} loot creativedelight:gameplay/fishing_net/kelp
 end
+pace 2
 sleep 3
-> zcount {O1-2} 120 {O3-2} {O1+2} 122 {O3+2}
+> zcount {O1-2} 65 {O3-2} {O1+2} 67 {O3+2}
 sleep 2
 > kill @e[type=minecraft:item]
 count \[zcount\] entities == 4
@@ -1738,6 +1747,9 @@ look the scan time (log timestamps between the command and `Scan complete`) and 
 > execute positioned 3000 70 3000 run locate biome minecraft:plains
 waitlog nearest minecraft:plains is at 300
 capture PL is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+# the bot qa is spawned here (r1130w2 s102: no bot in the boot, every tp qa said No entity was found; judge r2-12, 2026-12-01)
+> execute unless entity qa run pbot spawn qa {PL1} 150 {PL3} minecraft:overworld survival
+sleep 5
 > tp qa {PL1} 150 {PL3}
 sleep 40
 > tp qa {PL1} 90 {PL3}
@@ -5920,13 +5932,17 @@ sleep 20
 sleep 20
 expect verb=count block=minecraft:cocoa n=[1-9]
 expect verb=count block=minecraft:melon n=[1-9]
-> locate biome minecraft:beach
+# 2026-12-01 (judge r2-12, r1130w2 s102): the spawn beach (-80 50) is a thin strip and read 0; another beach, 4 slices to 70 blocks around it
+> execute positioned 1500 70 1500 run locate biome minecraft:beach
 waitlog The nearest minecraft:beach 600
 capture BC The nearest minecraft:beach is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {BC1-48} {BC3-48} {BC1+48} {BC3+48}
-sleep 40
-> cdevtest count {BC1-35} 50 {BC3-35} {BC1+35} 100 {BC3+35} farmersdelight:wild_cabbages
-waitlog verb=count block=farmersdelight:wild_cabbages n= 300
+> forceload add {BC1-80} {BC3-80} {BC1+80} {BC3+80}
+sleep 60
+> cdevtest count {BC1-70} 50 {BC3-70} {BC1-1} 100 {BC3-1} farmersdelight:wild_cabbages
+> cdevtest count {BC1-70} 50 {BC3} {BC1-1} 100 {BC3+70} farmersdelight:wild_cabbages
+> cdevtest count {BC1} 50 {BC3-70} {BC1+70} 100 {BC3-1} farmersdelight:wild_cabbages
+> cdevtest count {BC1} 50 {BC3} {BC1+70} 100 {BC3+70} farmersdelight:wild_cabbages
+sleep 20
 expect verb=count block=farmersdelight:wild_cabbages n=[1-9]\d* on=\S*minecraft:sand:
 look 7 x 7 chunks per biome; a 0 on a small beach strip is not a fail by itself: rerun with another beach (execute positioned X 70 Z run locate biome minecraft:beach)
 
@@ -5951,13 +5967,17 @@ bootreject \[wild-crops\] .*(no such biome|is not in #creativedelight:wild_crops
 bootexpect Done \(
 bootexpect \[wild-crops\] off in creativedelight-common.toml \[worldgen\] wildCrops
 bootreject \[wild-crops\] \d+ crop modifiers added
-> locate biome minecraft:beach
+# 2026-12-01 (judge r2-12, r1130w2 s102): cdevtest count refuses a box over 262144 blocks (113 x 51 x 113 did): 4 slices; another beach than the thin spawn strip
+> execute positioned 1500 70 1500 run locate biome minecraft:beach
 waitlog The nearest minecraft:beach 600
 capture BC The nearest minecraft:beach is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {BC1-48} {BC3-48} {BC1+48} {BC3+48}
-sleep 40
-> cdevtest count {BC1-56} 50 {BC3-56} {BC1+56} 100 {BC3+56} farmersdelight:wild_cabbages
-waitlog verb=count block=farmersdelight:wild_cabbages n= 300
+> forceload add {BC1-80} {BC3-80} {BC1+80} {BC3+80}
+sleep 60
+> cdevtest count {BC1-70} 50 {BC3-70} {BC1-1} 100 {BC3-1} farmersdelight:wild_cabbages
+> cdevtest count {BC1-70} 50 {BC3} {BC1-1} 100 {BC3+70} farmersdelight:wild_cabbages
+> cdevtest count {BC1} 50 {BC3-70} {BC1+70} 100 {BC3-1} farmersdelight:wild_cabbages
+> cdevtest count {BC1} 50 {BC3} {BC1+70} 100 {BC3+70} farmersdelight:wild_cabbages
+sleep 20
 expect verb=count block=farmersdelight:wild_cabbages n=[1-9]
 look a 0 on a small beach strip: retry another beach before calling it a fail (Farmer's own modifier puts wild cabbages on beaches)
 
@@ -5986,8 +6006,11 @@ bootreject \[wild-crops\] could not read
 bootreject \[wild-crops\] .*(no such biome|is not in #creativedelight:wild_crops/)
 bootexpect \[creativedelight\] server scripts ready
 shell grep -E "\[wild-crops\]" logs/latest.log | cut -c1-300
-> execute positioned {N1+10} {N2} {N3+10} run place feature creativedelight:wild/cabbages ~ ~ ~
-reject Unknown|ERROR
+# 2026-12-01 (judge r2-12, r1130w2 s102): "That position is not loaded" (forceload it first); `reject Unknown|ERROR` hit the boot's mixin and EventBus ERROR lines and UnknownHostException: only this step's errors
+> forceload add 0 0 32 32
+sleep 15
+> execute positioned 10 70 10 run place feature creativedelight:wild/cabbages ~ ~ ~
+reject Unknown (placed )?feature|Unknown or incomplete|Server thread/ERROR.*(creativedelight|wild)
 look counts as SQ-WCD-01 minus the fruitsdelight and farmersrespite rows (named in "mod not loaded, skipped" lines); /place feature only proves the jar's configured feature loads (on stone it may place nothing: "Failed to place feature" is fine)
 
 ## SQ-WCD-07 | savanna village farms read the renamed cotton tag
