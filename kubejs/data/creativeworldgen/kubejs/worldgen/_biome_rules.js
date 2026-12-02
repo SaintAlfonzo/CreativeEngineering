@@ -235,7 +235,10 @@
 					return
 				}
 				biomesOf(c, key).forEach(function (b) {
-					if (!known[b]) problems.push(key + ': no such biome ' + b)
+					if (!known[b]) {
+						// a biome from a mod that is off (a reduced instance) was never registered: not a config error
+						if (modLoaded(b)) problems.push(key + ': no such biome ' + b)
+					}
 					else if (!members[b]) problems.push(key + ': ' + b + ' is not in #' + opts.tagPrefix + key)
 					else pairs++
 				})

@@ -127,6 +127,8 @@ run "$T/off" "$D/rules_fixture.json" off | tail -1 | grep -q '^0 tags, 0 data fi
 run "$T/miss" "$D/rules_fixture.json" missing=untitledduckmod > "$T/miss.log"
 grep -q 'ducks: mod not loaded' "$T/miss.log" && ! grep -rq 'untitledduckmod' "$T/miss/data" && ! grep -q 'untitledduckmod' "$T/miss/tags.json" \
   && echo "missing mod: its rule, condition mobs, ground blocks and modifiers skipped" || status=1
+! grep -q 'no usable rule' "$T/miss.log" && echo "missing mod: conditions naming its rules log no error" \
+  || { echo "missing mod: a condition naming a skipped rule logged an error"; status=1; }
 
 echo "== 4. generator"
 python3 - "$T" <<'PY' || status=1

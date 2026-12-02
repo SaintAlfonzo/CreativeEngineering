@@ -188,6 +188,8 @@
 		return out
 	}
 
+	// ruleIds: every valid rule id in the config; a valid rule skipped because its mod is off or it matches no
+	// biome is a soft skip, so a condition naming it is not a config error (usableConditions drops the ref)
 	function invalidCondition(c, seen, ruleIds) {
 		if (!c.id || !/^[a-z0-9_]+$/.test(String(c.id))) return 'id must be lowercase a-z 0-9 _'
 		if (seen[c.id]) return 'duplicate id'
@@ -211,10 +213,17 @@
 	function usableConditions(cfg, rules, quiet) {
 		var ruleSel = {}
 		rules.forEach(function (u) { ruleSel[u.rule.id] = u.sel })
+		var declared = {}
+		var ruleSeen = {}
+		cfg.rules.forEach(function (rule) {
+			if (invalid(rule, ruleSeen)) return
+			declared[rule.id] = true
+			ruleSeen[rule.id] = true
+		})
 		var seen = {}
 		var out = []
 		cfg.conditions.forEach(function (c, n) {
-			var bad = invalidCondition(c, seen, ruleSel)
+			var bad = invalidCondition(c, seen, declared)
 			if (bad) {
 				if (!quiet) console.error(LOG + 'condition ' + (n + 1) + ' (' + (c.id || 'no id') + '): ' + bad + ', skipped')
 				return
@@ -233,6 +242,7 @@
 				var tags = own.tags.slice()
 				own.ids.forEach(function (b) { ids[b] = true })
 				;(c.rules || []).forEach(function (r) {
+					if (!ruleSel[r]) return
 					ruleSel[r].ids.forEach(function (b) { ids[b] = true })
 					ruleSel[r].tags.forEach(function (t) { if (tags.indexOf(t) < 0) tags.push(t) })
 				})
