@@ -174,7 +174,7 @@ Coil blocks are KubeJS blocks ([coil_blocks.js](../development/creativeEngineeri
   `fan/ExclusiveResults.roll`. Works for every Create processing type that rolls through `rollResults` (fans, D&D
   sanding, millstone, crushing, basin); sequenced assembly's forced result keeps Create's path. KubeJS: pass
   `{ exclusive: true }` to a helper that supports it (so far `NCH.ddSanding`).
-- **Result pools** (2026-11-10, [plan_flesh_recipes.md](plan_flesh_recipes.md) 5.3, first user the Visceral Heap flesh
+- **Result pools** (2026-11-10, [plan_flesh_recipes.md](old_plans_need_execute/plan_flesh_recipes.md) 5.3, first user the Visceral Heap flesh
   crushes): `"result_pools": [[0, 1, 2], [3, 4]]` groups a recipe's results by index. Per processed item each pool gives
   `floor(sum of its chances)` picks plus one more at the fractional chance, and each pick is one of its outputs, weighted
   by chance; a result's chance is therefore its overall chance per item. Results in no pool keep Create's independent
@@ -323,7 +323,7 @@ None scripted. The sawmill recipes are written at load (no generated files to di
 - [ ] **EN-21 JEI and log:** *Recipe and log half: scratch server PASSED r1031 (2026-10-31, SQ-EN-21, -21b).* JEI on rose quartz (U) -> the D&D sanding page shows only the pack recipe (80 % / 20 %), not
   D&D's 100 % one; `latest.log` has no `[exclusive-results]` warning.
 - [ ] **EN-22 Pools roll:** crushing wheels, 200 flesh in stacks of 64 -> every crush gives exactly 1 meat-pool item, the
-  totals match [plan_flesh_recipes.md](plan_flesh_recipes.md) section 3 within sampling error, nothing is lost (count the
+  totals match [plan_flesh_recipes.md](old_plans_need_execute/plan_flesh_recipes.md) section 3 within sampling error, nothing is lost (count the
   output); repeat on a millstone with a few flesh. Run as VH-17.
 - [ ] **EN-23 Pools JEI:** JEI on flesh (R) -> crushing page with 4 output slots (meat, bone, eye, misc) cycling their items,
   the shown item's tooltip has its chance and the pool line ("1 pick from this group", "75% chance of 1 pick from this

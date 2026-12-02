@@ -1,6 +1,6 @@
 # Pass-through blocks: phase 0 findings (2026-11-14)
 
-Phase 0 of [plan_passthrough.md](../plan_passthrough.md): read-only verification of the jars in `mods/` (nested jars
+Phase 0 of [plan_passthrough.md](../plans_archive/plan_passthrough.md): read-only verification of the jars in `mods/` (nested jars
 included), the 1.19.2 Mojmap/SRG jar and `srg_to_official_1.19.2.tsrg`. Method: a class index over every jar (81,977
 classes, superclass chains, constant-pool grep), vineflower 1.10.1 and `javap -c -p` on the classes below, plus the
 dumps `kubejs/exported/crops/crop_growth_audit.json` and `kubejs/exported/tags/*.json`. No code or config was edited.

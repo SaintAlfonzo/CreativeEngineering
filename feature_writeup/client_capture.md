@@ -4,7 +4,7 @@
 
 | Part | Status |
 |---|---|
-| Design (this file) | DESIGNED 2026-10-24; items 2 and 4 of [plan_scratch_testing_expansion.md](plan_scratch_testing_expansion.md) built 2026-11-15 |
+| Design (this file) | DESIGNED 2026-10-24; items 2 and 4 of [plan_scratch_testing_expansion.md](old_plans_need_execute/plan_scratch_testing_expansion.md) built 2026-11-15 |
 | Driver mod `development/creativeDevtools/members/capture` (mod id `cdevcapture`, dev-only, nested in Creative Devtools since 2026-11-01; inert without `-Dcdevcapture.plan`) | BUILT: capture steps (2.2) since 2026-11-01; readback (TX-03), tick-exact movement (TX-04), widget actions (TX-05) and the file channel (TX-02, 2.11) 2026-11-15 in `development/creativeDevtools/build/libs/creativedevtools-1.0.0.jar`; not run in game |
 | Runner `tools/client_capture/run_captures.py` (plan, launch through `eval_client.py`, relaunch on crash, `serve` / `stop`) | BUILT 2026-11-15, offline-tested (plan, `--list --check`); never launched |
 | Cropper `tools/client_capture/crop.py` + `crop_regions.json` | BUILT 2026-11-15, `--selftest` and a fake run pass |
@@ -12,10 +12,10 @@
 | Spec files `feature_writeup/testing/capture_specs/*.json` | first set 2026-11-15: `CC` (CC-05, CC-13, CC-15), `CQ-NEW` (FX-43, N-02, CQ-NEW-04a), `CQ-PTH` (CQ-PTH-03b), `_macros.json` |
 | Output `test_captures/judgement/<run>/` (git-ignored, explicit `.gitignore` line) | none yet |
 
-In-game checks are queue rows CQ-TXC-01 to -10 ([testing/scratch_queue.md](testing/scratch_queue.md), end). Open
+In-game checks are queue rows CQ-TXC-01 to -10 (`scratch_queue.md` (removed 2026-12-01), end). Open
 decisions are in section 4.1. TODO: `tooling/generators-and-tests #6`. Test prefix `CC-`.
 
-The point: Round 2 of [testing/scratch_queue.md](testing/scratch_queue.md) (the `CQ-` rows) is mostly "open this,
+The point: Round 2 of `scratch_queue.md` (removed 2026-12-01) (the `CQ-` rows) is mostly "open this,
 look at that": a JEI page, a tooltip, a WTHIT line, a block's color, a GUI. Today each needs the user at the keyboard.
 With this system a session (or the user) picks the capturable rows, one throwaway client runs them all unattended in a
 single-player world, and each check leaves one cropped PNG named after its test ID, next to a manifest that says what
@@ -373,7 +373,7 @@ directive waits for the driver's reply, so pace sleeps are skipped. READ lines a
 
 Nothing for players. The driver is a separate jar that only the runner puts into its own game dir. Queue changes:
 
-- Round 2 rows in [testing/scratch_queue.md](testing/scratch_queue.md) get a `Capture` column: `spec` (in a spec
+- Round 2 rows in `scratch_queue.md` (removed 2026-12-01) get a `Capture` column: `spec` (in a spec
   file), `manual` (feel, movement, timing, sound: stays a hand test), or `partial` (some shots, rest by hand).
 - When a session adds a client-side queue row, it writes the spec entry in the same session if the row is
   capturable. Same rule as the queue itself: written now, run later in a bulk session.

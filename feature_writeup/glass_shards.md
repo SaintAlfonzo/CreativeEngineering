@@ -2,7 +2,7 @@
 
 Creative Compat (moved out of Creative Common 2026-11-24, wave 2 carve, TODO `creative-common-publish #17`; ruling P1 of `#12`, the Forge list entry in Common, is superseded: the entry ships in Compat). See [creative_compat.md](creative_compat.md).
 
-Test prefix `GSH-`. TODO `gameplay/misc #22`; plan [plan_wood_bucket_batch_1121.md](plan_wood_bucket_batch_1121.md) R3, D1.
+Test prefix `GSH-`. TODO `gameplay/misc #22`; plan [plan_wood_bucket_batch_1121.md](old_plans_need_execute/plan_wood_bucket_batch_1121.md) R3, D1.
 
 ## 0. At a glance
 

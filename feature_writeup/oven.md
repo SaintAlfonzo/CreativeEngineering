@@ -14,7 +14,7 @@ The ask, from cooking.md:
 
 | Part | Status |
 |---|---|
-| Oven block, block entity, menu/screen, `creativedelight:baking` recipe type, JEI page (Creative Common `oven/`) | BUILT 2026-10-18: compiles against Forge 43.3.9 + JEI 11.8.1; 8 server GameTests pass with FD 1.2.4 loaded (6). First version DEPLOYED with 1.0.7; the 1.0.8 jar (with the counts option) DEPLOYED with 1.0.8 and loaded in single player 2026-10-19. JEI [+] fix DEPLOYED with 1.0.9 (Creative Common 1.0.9) ([plan_1.0.9.md](plan_1.0.9.md)); not tested in game (OV-01 to OV-19) |
+| Oven block, block entity, menu/screen, `creativedelight:baking` recipe type, JEI page (Creative Common `oven/`) | BUILT 2026-10-18: compiles against Forge 43.3.9 + JEI 11.8.1; 8 server GameTests pass with FD 1.2.4 loaded (6). First version DEPLOYED with 1.0.7; the 1.0.8 jar (with the counts option) DEPLOYED with 1.0.8 and loaded in single player 2026-10-19. JEI [+] fix DEPLOYED with 1.0.9 (Creative Common 1.0.9) ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)); not tested in game (OV-01 to OV-19) |
 | Bakeware items: baking sheet, cake pan, pie tin, muffin tin (KubeJS, own textures 2026-10-19 with the muffin tin on the baking sheet's, no durability) | BUILT 2026-10-18, DEPLOYED with 1.0.8; loaded in single player 2026-10-19 (no script errors), not tested |
 | (Superseded 2026-10-22) Baking recipes: 38, from every live muffin, cookie, tart, pie and cake recipe (pot and crafting) with cooking.md's baked changes (flour, pie crust, cake base), each needing its bakeware; muffins plate on paper. Originals kept (2.6) | BUILT 2026-10-18, DEPLOYED with 1.0.8; loaded in single player 2026-10-19 (no script errors), not tested |
 | Baking overhaul: all cake, pie, cookie, crust and cake base recipes removed and rebuilt on shared bases (cake base, pie crust, frosting, cookie dough) + 2 flavor; pies and cookies oven only; pot pie fillings; crust + filling bakes (2.6) | built, scratch server PASSED 2026-10-22 (probe `tools/baking_probe/baking_probe.js`, 19 of 19: items, no other mod's recipe left, every expected id, no Create / IE base recipe, oven matching, spout recipe). Needs a restart (new items). In game: OV-25 to OV-32 |
@@ -346,7 +346,7 @@ Removed 2026-10-18; the real recipes in 2.6 use every bakeware piece.
 
 Smoker-only foods that now cook in the CfB oven include `farmersdelight:ham` -> `smoked_ham` and the pack's own
 `sourdough` -> `sourdough_bread`. Probe: [tools/kitchen_probe/cfb_oven_smoking_probe.js](../tools/kitchen_probe/cfb_oven_smoking_probe.js)
-(`/kotest`, scratch server only; scratch server PASSED 2026-10-22, SQ-OF-06, 4 of 4, see [testing/scratch_queue.md](testing/scratch_queue.md)).
+(`/kotest`, scratch server only; scratch server PASSED 2026-10-22, SQ-OF-06, 4 of 4, see `scratch_queue.md` (removed 2026-12-01)).
 
 ## 3. What the pack does, and why
 
@@ -624,8 +624,8 @@ Needs a Creative Common build in `mods/`.
   Everything since (37 recipes, counts, hammered bakeware, the hammer fix, textures, cornmeal) STAGED in pack 1.0.8. Open
   bug from the 2026-10-19 single-player log: JEI [+] on the baking page fails with "references crafting slot index [2]
   but the player cannot pickup from it" (1,413 lines); the transfer handler is unchanged since 1.0.7, so 1.0.7 has it
-  too. Fix for 1.0.9 ([plan_1.0.8.md](plan_1.0.8.md) 2.2).
-- 2026-10-19: JEI [+] fixed for 1.0.9: the ingredient slots answer `mayPickup = true` (Forge's `SlotItemHandler` said false for an empty slot, and JEI checks every crafting slot) ([plan_1.0.9.md](plan_1.0.9.md)). OV-11 checks it.
+  too. Fix for 1.0.9 ([plan_1.0.8.md](plans_archive/plan_1.0.8.md) 2.2).
+- 2026-10-19: JEI [+] fixed for 1.0.9: the ingredient slots answer `mayPickup = true` (Forge's `SlotItemHandler` said false for an empty slot, and JEI checks every crafting slot) ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). OV-11 checks it.
 - 2026-10-19: status sweep: everything above that was STAGED for 1.0.8 went out with pack 1.0.8 (DEPLOYED 2026-10-19 10:20); the JEI [+] fix with pack 1.0.9 (DEPLOYED 15:54). OV-01 to OV-19 still pending.
 - 2026-10-21 (Creative Common 1.1.01, not deployed): leftover slots no longer go blank on the client after taking the output
   (update tag carries the buffer; TODO `cooking/kitchen #14`, RB-12); a recycled bowl shows in the plating slot for
@@ -646,7 +646,7 @@ Needs a Creative Common build in `mods/`.
   pineapple yield explained in 2.6, left open.
 - 2026-10-22 (user): cheesecake renamed Sweet Berry Pie and given Canned Sweet Berry Pie Filling (pot, 4 slices,
   crust + filling in the oven and by hand); durian and pineapple pies marked for a rework. OV-32.
-- 2026-10-22: live checks queued as SQ-BK-00 to SQ-BK-05 ([testing/scratch_queue.md](testing/scratch_queue.md), probe
+- 2026-10-22: live checks queued as SQ-BK-00 to SQ-BK-05 (`scratch_queue.md` (removed 2026-12-01), probe
   `tools/baking_probe/baking_probe.js`: recipe audit, expected ids, no machine recipes for the bases, oven matching
   with full and opened cans).
 - 2026-10-22 (user): chocolate cake spout recipe restored (baked base + 500 mB chocolate; the removals had swept
@@ -656,7 +656,7 @@ Needs a Creative Common build in `mods/`.
   FAIL was the probe filling 2 apples into one slot with `ovenIngredientCounts` off. Durian and pineapple filling cans
   still have no hand craft back into a pie (TODO `baked-goods #12`).
 - 2026-10-22: muffin yields (OV-20, recipe level) and the CfB oven smoking probe (OV-24, `/kotest`) queued as SQ-OF-05,
-  SQ-OF-06 ([testing/scratch_queue.md](testing/scratch_queue.md)); OV-23 tooltips stay in game.
+  SQ-OF-06 (`scratch_queue.md` (removed 2026-12-01)); OV-23 tooltips stay in game.
 - 2026-10-22 (second bulk run): SQ-OF-05, SQ-OF-06 PASS on the scratch server. OV-24 done; OV-20's oven bake in game.
 - 2026-10-25: own textures for frosting, cookie dough, Create dough, ginger dough and the dough block (palette
   swaps, table in 2.6; textures/food #3). OV-34.

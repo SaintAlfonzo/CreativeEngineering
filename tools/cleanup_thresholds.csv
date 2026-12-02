@@ -2,10 +2,6 @@ check,limit,reason
 todo_in_progress_days,30,an In Progress row untouched this long has stalled or is done
 todo_testing_passed,0,Testing rows whose tiers all passed should be Complete
 todo_details_status_words,0,status and install words belong in the row log (P3.5 item 6)
-queue_stale_rows,3300,stale rows above the 2026-11-16 level (3225) mean sources changed without a row rewrite
-queue_dead_ids_errors,127,dead ids above the qrowlint baseline
-queue_archive_eligible,0,sections whose rows all passed on the installed jars go to the archive (qrun.py archive --apply)
-queue_never_share,0.6,share of never-run rows; above it the queue grows faster than it is run
 gotchas_found_in_sections,0,per-run "Found in rXXXX" sections are merged into the topic sections
 agent_notes_status_words,0,status lives in the repo docs; a note with status words is stale
 agent_notes_unlinked,0,a note no doc links is lost

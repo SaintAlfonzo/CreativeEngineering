@@ -28,7 +28,7 @@ rename the two books.
 
 ## Sorting (Raspberry Pie, built 2026-11-19)
 
-Plan: [plan_diet_books.md](plan_diet_books.md) phase 2 (TODO `food-tuning #12` to `#15`). Code in Raspberry Pie
+Plan: [plan_diet_books.md](old_plans_need_execute/plan_diet_books.md) phase 2 (TODO `food-tuning #12` to `#15`). Code in Raspberry Pie
 (`development/solRaspberryPie`), mixins gated on `solcarrot` 1.19.2-1.14.0. Carrot itself sorts both lists by one
 fixed key (its own name lookup) and stores eaten foods without order.
 

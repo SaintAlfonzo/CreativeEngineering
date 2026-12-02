@@ -347,7 +347,7 @@ now scans jars nested in `META-INF/jarjar/`. The Mysticrift End tower is in `typ
 | EDL-15 | 25 retextures show (Stuffed Shulker bowl item purple); Stuffed Shulker message names the Shulker Bowl |
 | EDL-16 | Boot: `enders_additions` and `repackedEnds` mixin load, no missing model / texture for `endersdelight:` plants |
 
-Scratch server 2026-10-26 ([scratch_queue.md](testing/scratch_queue.md) run log): EDL-01, EDL-03, EDL-04, EDL-07, EDL-09 (anvil) and
+Scratch server 2026-10-26 (`scratch_queue.md` (removed 2026-12-01) run log): EDL-01, EDL-03, EDL-04, EDL-07, EDL-09 (anvil) and
 EDL-16 (server half) PASSED (`tools/cdb_en_probe/cdb_en_probe.js`). The boot first failed on the Chorus Succulent configured
 feature (type `ends_delight:chorus_succulent_feature`; registered id `ends_delight:chorus_succulent`), fixed. EDL-06 partial (house
 located, ground check not run); EDL-02, EDL-05, EDL-08, EDL-10 to EDL-15 open.
@@ -387,13 +387,13 @@ Read from the installed `mods/endersdelight-1.19-1.2.2.jar` (ARR, mod id `enders
 
 ### 5.8 Shulker meat from End's Delight only (2026-11-02, TODO `dishes/ingredients #32`)
 
-BUILT 2026-11-02 (food and cooking batch, [plan_food_cooking_batch.md](plan_food_cooking_batch.md)): Ender's
+BUILT 2026-11-02 (food and cooking batch, [plan_food_cooking_batch.md](old_plans_need_execute/plan_food_cooking_batch.md)): Ender's
 `shulker_mollusk` merges into End's `shulker_meat`, `shulker_filet` into `shulker_meat_slice` (CD startup
 `endersdelight/item_merges.js`); Ender's knife loot modifier off, the filet cut removed, Canned Shulker Flesh on End's
 meat. End's own textures kept; the owner updates them later. Scratch r1102b: SQ-FCB-04e (knife kills: End's meat in 46
 of 50 rolls, never 2, no mollusk) and SQ-FCB-05 (old items in an inventory turn into the survivors) PASS. Not played.
 
-**Reversed 2026-11-18** (owner, 2026-11-17, [plan_misc_1117.md](plan_misc_1117.md) 2; the 2026-11-04 partial undo had
+**Reversed 2026-11-18** (owner, 2026-11-17, [plan_misc_1117.md](old_plans_need_execute/plan_misc_1117.md) 2; the 2026-11-04 partial undo had
 left only the End Skewer on the mollusk): Ender's Shulker Mollusk and Filet are the shulker meat. End's `shulker_meat`
 merges onto `shulker_mollusk` and `shulker_meat_slice` onto `shulker_filet` (CD swap list `merges_ends_delight.json`;
 recipes, loot, tags and stacks in the world follow). Ender's knife drop and mollusk-to-filet cut stay; End's knife drop

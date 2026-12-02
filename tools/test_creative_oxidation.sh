@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Offline checks for Creative Oxidation (feature_writeup/plan_creative_oxidation.md P1 to P4): target ids, the B1 state
+# Offline checks for Creative Oxidation (feature_writeup/old_plans_need_execute/plan_creative_oxidation.md P1 to P4): target ids, the B1 state
 # property decision, the B2 random tick decisions, aging chances, item NBT, the creativeoxidation:staged ingredient, and the P3/P4
 # decisions (drops, placer items, display name, honeycomb/scraper/soap), and the P8 JEI state changes and subtypes.
 # Compiles the member's sources (development/creativeEngineering/members/creativeoxidation/src) itself against the

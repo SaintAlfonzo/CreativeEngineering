@@ -310,7 +310,7 @@ Tests: SQ-DNR-O-01 to -05 (scratch queue). Old-world check: a 1.1.03+ world with
 | DA-11 | `latest.log` after start and `/reload` | grep `fishing_net`, `biome_tag`, `oceanic_upstream` | No loot table parse error; both upstream packs listed (the mixin is gone since 5.6) |
 
 
-## 7. Built 2026-11-02 (food and cooking batch, [plan_food_cooking_batch.md](plan_food_cooking_batch.md))
+## 7. Built 2026-11-02 (food and cooking batch, [plan_food_cooking_batch.md](old_plans_need_execute/plan_food_cooking_batch.md))
 
 - Kelp Encrusted Cod (3.1, TODO `dishes/ocean #7`): `creativeengineering:kelp_encrusted_cod`, CD startup
   `farmersdelight/ocean_dishes.js`, 5 / 0.6, pot cod slice + any egg + kelp, 0.35 xp, 200 ticks; sprite from the 1.0.4

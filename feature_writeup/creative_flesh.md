@@ -4,7 +4,7 @@ Written 2026-11-29 (plan_creative_flesh.md section 12, phase D1; TODO `mod-integ
 
 Written for: the owner and agents working on the flesh mods. Own mod `creativeflesh` (development/creativeFlesh,
 `creativeflesh-1.0.0.jar`, side both, GPL-3.0-only), package `com.SaintAlfonzo.creativeflesh`. Plan and rulings:
-[plan_creative_flesh.md](plan_creative_flesh.md); Flesh That Hates report: [flesh_that_hates.md](flesh_that_hates.md);
+[plan_creative_flesh.md](old_plans_need_execute/plan_creative_flesh.md); Flesh That Hates report: [flesh_that_hates.md](flesh_that_hates.md);
 the biome: [visceral_heap.md](visceral_heap.md). Test prefix `FTH-` (rows `feature_writeup/testing/rows/FTH.qb`).
 
 ## 0. At a glance
@@ -75,7 +75,7 @@ Biomancy CC BY-NC 4.0, Flesh That Hates AFL 3.0, Alex's Mobs LGPL).
 
 ## 4. Flesh That Hates removals (D2)
 
-Plan: [plan_flesh_that_hates.md](plan_flesh_that_hates.md) 3.1 to 3.4 and A5; report: [flesh_that_hates.md](flesh_that_hates.md).
+Plan: [plan_flesh_that_hates.md](old_plans_need_execute/plan_flesh_that_hates.md) 3.1 to 3.4 and A5; report: [flesh_that_hates.md](flesh_that_hates.md).
 Code: `com.SaintAlfonzo.creativeflesh.fth` (helpers) and `.mixin.fth` (mixins, `remap = false`, SRG names; the AP target
 validator is off).
 
@@ -157,7 +157,7 @@ No pack script names a Flesh That Hates id (checked 2026-11-29), so nothing in K
 
 ## 7. Items and Biomancy merges (D3)
 
-Plan: [plan_creative_flesh.md](plan_creative_flesh.md) sections 4, 6 and 8 (R4, R6, R18 to R24, R43 to R54, R58 to R60,
+Plan: [plan_creative_flesh.md](old_plans_need_execute/plan_creative_flesh.md) sections 4, 6 and 8 (R4, R6, R18 to R24, R43 to R54, R58 to R60,
 A9, A10, A14, A15). Everything here is Creative Flesh's, so it is on only while the jar is loaded.
 
 ### 7.1 Overlays: files served from another mod's pack
@@ -233,7 +233,7 @@ Heads give Bone Fragments and Exotic Dust (wither skull Withering Ooze), no slic
 
 ## 8. Harvesting (D4, `#51`, `#53`)
 
-Plan: [plan_creative_flesh.md](plan_creative_flesh.md) section 7 (R13 to R17, R31, R34 to R42, R51, R61, R62, A11 to
+Plan: [plan_creative_flesh.md](old_plans_need_execute/plan_creative_flesh.md) section 7 (R13 to R17, R31, R34 to R42, R51, R61, R62, A11 to
 A13). Source of truth [harvest_matrix.csv](flesh_that_hates/harvest_matrix.csv) (percent at Harvesting I).
 
 **Names (R13).** Biomancy's Despoil enchantment and effect read Harvesting, the Despoil Sickle ("Flesh Plunderer"
@@ -293,7 +293,7 @@ Java callers: `Harvesting.level(LootContext)` or `Harvesting.level(Entity)`.
 
 ## 9. Flesh mob loot (D5, `#39`)
 
-Plan: [plan_creative_flesh.md](plan_creative_flesh.md) section 5 (R2, R3, R29 to R35, R37, A11). Source of truth
+Plan: [plan_creative_flesh.md](old_plans_need_execute/plan_creative_flesh.md) section 5 (R2, R3, R29 to R35, R37, A11). Source of truth
 [flesh_loot.csv](flesh_that_hates/flesh_loot.csv). `tools/gen_cf_flesh_loot.py` (`/cdevgen run cf_flesh_loot`, `--check`,
 in `check_all.py`) writes `cfoverlay/flesh_that_hates/data/flesh_that_hates/loot_tables/entities/<id>.json`, the default
 table of each kept mob, served from Flesh That Hates' own pack (upstream ships none; its die procedures dropped Flesh
@@ -315,7 +315,7 @@ the proposal's 1-3 (4x would be 4-12); the CSV value ships. The Harvesting modif
 
 ## 10. Flesh mob type, cutting hits, Entrails (D5, `#39`)
 
-Plan: [plan_flesh_that_hates.md](plan_flesh_that_hates.md) 3.2 and 3.7 (R4, R11 to R14, A6, A7); plan_creative_flesh.md
+Plan: [plan_flesh_that_hates.md](old_plans_need_execute/plan_flesh_that_hates.md) 3.2 and 3.7 (R4, R11 to R14, A6, A7); plan_creative_flesh.md
 R30. Config `config/creativeflesh-common.toml` (`CFConfig`, section `[flesh_mobs]`; every number there, A4; copy to
 `configs_edited/` once the owner tunes it).
 
@@ -379,7 +379,7 @@ Flesh Pillager's kills come as msgId `creativeflesh.slash`, the others as `mob`.
 
 ## 11. Conversions in the Heap (D6, `#40`)
 
-Plan: [plan_flesh_that_hates.md](plan_flesh_that_hates.md) section 4 (R1, R3, R9, R10; intake 10 to 14, 24). Code in
+Plan: [plan_flesh_that_hates.md](old_plans_need_execute/plan_flesh_that_hates.md) section 4 (R1, R3, R9, R10; intake 10 to 14, 24). Code in
 `conversion/`; config `[conversion]` in `config/creativeflesh-common.toml` (`CFConfig.CONVERSION`). Data-driven lists are
 Creative Flesh tags (A1: the plan's `creativeworldgen` namespace is `creativeflesh`).
 
@@ -437,7 +437,7 @@ section in `CFConfig` (`FLESH_MOBS`, `CONVERSION`); add `[incubators]` the same 
 
 ## 12. Incubators and lifeforce (D7, `#41`)
 
-Plan: [plan_flesh_that_hates.md](plan_flesh_that_hates.md) section 5 (intake 28 to 44, R5 to R7, A3, A4). Code in
+Plan: [plan_flesh_that_hates.md](old_plans_need_execute/plan_flesh_that_hates.md) section 5 (intake 28 to 44, R5 to R7, A3, A4). Code in
 `incubator/`; config `[incubators]` in `config/creativeflesh-common.toml` (`CFConfig.INCUBATORS`). Every number is a
 config value (A4 first guesses, tuned in D11).
 

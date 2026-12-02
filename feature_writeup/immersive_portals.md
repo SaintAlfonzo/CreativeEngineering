@@ -109,10 +109,10 @@ out whether they are stable and how they perform. Everything else Immersive Port
 ### 2.2 Immersive Portal Gun
 
 - Add the mod. It needs Immersive Portals, so that comes in with it.
-- Fixes and portal color dyeing (2026-11-07 owner notes: names, hotbar desaturation, exit lift, dyeing): [plan_portal_gun.md](plan_portal_gun.md),
+- Fixes and portal color dyeing (2026-11-07 owner notes: names, hotbar desaturation, exit lift, dyeing): [plan_portal_gun.md](old_plans_need_execute/plan_portal_gun.md),
   TODO `gameplay/tnt-and-portal #13..#16`. All four built in Creative Compat 2026-11-07 (plan section 7); tests
   SQ-PG-01, -02, CQ-PG-01..05.
-- Opaque gun portal option: [plan_portal_changes.md](plan_portal_changes.md) G5, TODO #20.
+- Opaque gun portal option: [plan_portal_changes.md](old_plans_need_execute/plan_portal_changes.md) G5, TODO #20.
 
 ### 2.3 Immersive Portals, limited
 
@@ -131,14 +131,14 @@ out whether they are stable and how they perform. Everything else Immersive Port
 ### 2.4 The Nether trial
 
 Plan of 2026-11-07 for the failure mechanic with IP (found broken: IP's fire hook skipped `PortalSpawnEvent`), view
-distance, tint, fog, and the mirror changes: [plan_portal_changes.md](plan_portal_changes.md), TODO #17..#24.
+distance, tint, fog, and the mirror changes: [plan_portal_changes.md](old_plans_need_execute/plan_portal_changes.md), TODO #17..#24.
 BUILT and installed 2026-11-07 16:44 (Magic, Compat, Common), scratch rows SQ-PRT-01..05, CQ-PRT-01..04 queued:
 
 - Nether portal: `indirectLoadingRadiusCap` 2 (was 8; 4 until 17:18), view cut `netherViewDistance` 32, `netherPortalOverlay` on (portals made before keep no tint).
 - Fog through a portal per type, Creative Compat `[immersive_portals.fog]` (`portals/PortalFog`, client mixin on
   `FogRenderer.setupFog`): Nether on, 8 to 32 blocks past the portal plane (was 4 to 64 until 17:18); gun portals and mirrors on, 16 to 32 (owner, 17:10). View cut: 32 blocks
   inside mirrors (`mirrorViewDistance`) and through gun portals (`portalGunViewDistance`).
-- Portal Gun ([plan_portal_gun.md](plan_portal_gun.md) for the earlier fixes): `[portalgun] opaquePortals` (off) skips
+- Portal Gun ([plan_portal_gun.md](old_plans_need_execute/plan_portal_gun.md) for the earlier fixes): `[portalgun] opaquePortals` (off) skips
   rendering through gun portals and draws the gun's own filled disc; portals dissolve on the owner's logout or
   dimension change, and on a heartbeat (`heartbeatSeconds` 10) when the owner is offline, elsewhere, or past
   `despawnDistance` (128) (`portalgun/PortalGunDissolve`).
@@ -159,7 +159,7 @@ BUILT and installed 2026-11-07 16:44 (Magic, Compat, Common), scratch rows SQ-PR
    NetherPortalFix and End Portal).
 3. Write the Immersive Portals config for the table in 2.3 and copy it to `configs_edited/root_config/`.
 4. Check that `PortalFailureHandler` still fires with Immersive Portals' Nether portal; adapt it if not.
-5. Queue the live checks in [scratch_queue.md](testing/scratch_queue.md) (prefix `IP-`): Tempad loads; Portal Gun
+5. Queue the live checks in `scratch_queue.md` (removed 2026-12-01) (prefix `IP-`): Tempad loads; Portal Gun
    places portals; mirrors work; no new shapes; global portals absent; no vertical stacking; Nether portals link only
    to the same shape and orientation; ordinary ignition fails and Dark Fire lights; End portal is vanilla; Nether
    travel without a load screen; tick time and FPS with Nether portals open.

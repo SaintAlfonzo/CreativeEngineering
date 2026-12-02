@@ -2,12 +2,12 @@
 """Test prefix lint (design_rules.md DR-W3b; plan_rules_fixes.md section 2).
 
 Reads feature_writeup/testing/test_prefix_index.md (section 3 writeup prefixes, section 4 queue series) and checks:
-  a. every defined test id's prefix has an index row (writeup ids in docs; queue ids in testing/rows/*.qb);
+  a. every defined test id's prefix has an index row (writeup ids in docs);
   b. a writeup id is defined only in its owner doc; quoting docs may define it too: the queue rows, run docs,
      briefs, plans, the seed docs named on the row, archive/ and status/;
-  c. no prefix has two rows;
-  d. no queue id is defined twice in testing/rows/*.qb (a letter suffix is its own id; an id cell that says "rerun" or
-     "(rewritten" is a rerun copy, not a second definition).
+  c. no prefix has two rows.
+The queue rows (testing/rows/*.qb) and their checks a (queue series) and d (queue id defined twice) went with the
+standing scratch queue (process slim-down session 3, 2026-12-01).
 A defining line is a test line `- [ ] **PREFIX-NN` (or `- [x]`, or a bare `**PREFIX-NN` line start) or a table row whose
 first cell is the id. Exit 1 on any failure.
 
@@ -23,16 +23,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FW = 'feature_writeup/'
 INDEX = FW + 'testing/test_prefix_index.md'
-ROWS = FW + 'testing/rows/'
 DEF_MD = re.compile(r'^\s*(?:[-*] \[[ xX]\] )?\*\*~*([A-Z][A-Z0-9]{1,7})-(\d+[a-z]?)\b|^\|\s*\**~*([A-Z][A-Z0-9]{1,7})-(\d+[a-z]?)\**~*\s*\|')
-# a rerun or rewritten copy of a row: the id cell says so (`## SQ-X-01 (rerun 5.2)`, `## SQ-X-01 rerun (I3)`,
-# `## SQ-X-01 (rewritten, I2)`); it reuses the id on purpose, so it is not a second definition
-RERUN = re.compile(r'\brerun\b|\(rewritten\b')
-DEF_QB = re.compile(r'^## ((?:SQ|CQ)-([A-Z][A-Z0-9-]*?)-(\d+[a-z0-9]*))\b')
-QUOTING = re.compile(r'^feature_writeup/(testing/|briefs/|plan_[^/]*\.md$|open_decisions_[^/]*\.md$|archive/|status/|todo/|agent_notes/|README\.md$|'
+QUOTING = re.compile(r'^feature_writeup/(testing/|briefs/|plan_[^/]*\.md$|plans_archive/|old_plans_need_execute/|open_decisions_[^/]*\.md$|archive/|status/|todo/|agent_notes/|README\.md$|'
 					 r'design_rules\.md$|reports?/)')
-# queue sections that log results of other sections' rows (their ids quote, they do not define)
-RESULTS = re.compile(r'^@@title (Run log|Results)\b')
 # id forms that are not test prefixes (section 1 of the index): design rules, violations, release checks
 NOT_TESTS = re.compile(r'^(DR|V|G|R\d|W\d|ST|LO|SQ|CQ)$')
 
@@ -105,28 +98,10 @@ def main():
 			owner, seeds, _ = rows[pre][0]
 			if path != owner and path not in seeds and not QUOTING.search(path):
 				fails['b defined outside its owner doc'].append(f'{path}:{i}: {pre}-{num} (owner {owner})')
-	seen = {}
-	for path in git_files(ROWS + '*.qb'):
-		results = False
-		for i, line in enumerate((ROOT / path).read_text(encoding='utf-8').split('\n'), 1):
-			if line.startswith('@@title '):
-				results = bool(RESULTS.search(line))
-			m = DEF_QB.match(line)
-			if not m or results:
-				continue
-			rid, series = m.group(1), m.group(2)
-			if line.rstrip().endswith('(rerun)') or RERUN.search(line.split('|')[0]):
-				continue
-			if series not in queue_series and series not in rows:
-				fails['a queue series with no index row'].append(f'{path}:{i}: {rid}')
-			if rid in seen:
-				fails['d queue id defined twice'].append(f'{path}:{i}: {rid} (also {seen[rid]})')
-			else:
-				seen[rid] = f'{path}:{i}'
 	total = sum(len(v) for v in fails.values())
 	if not quiet:
 		print(f'test_prefix_lint: {len(rows)} writeup prefixes, {len(queue_series)} queue series indexed; '
-			  f'{sum(len(v) for v in defs.values())} prefix/doc pairs define tests; {len(seen)} queue ids')
+			  f'{sum(len(v) for v in defs.values())} prefix/doc pairs define tests')
 		for k in sorted(fails):
 			print(f'## {k}: {len(fails[k])}')
 			for f in fails[k][:60]:

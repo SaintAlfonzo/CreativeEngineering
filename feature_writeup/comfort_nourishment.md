@@ -192,7 +192,7 @@ food (effect line and length in the tooltip), eat it, check the inventory screen
 | CNS-07 | Chunkwich, Pickle; Azalea Tea, Relish Bottle | no Nourishment (other effects kept); no Comfort or Nourishment |
 | CNS-08 | after `/dumpfood` + `python3 tools/gen_can_types.py` + restart: Canned Noodle Soup, Canned Bone Broth | Nourishment; neither |
 
-Scratch server: SQ-CNS in [testing/scratch_queue.md](testing/scratch_queue.md): SQ-CNS-01 PASS r1102b, SQ-CNS-02 batch fault (rerun with `farmersdelight:beef_stew`), SQ-CNS-03 (cans, CNS-08 server half) not run. Related FAILs r1102b: SQ-RD-22, SQ-FDB-04.
+Scratch server: SQ-CNS in `scratch_queue.md` (removed 2026-12-01): SQ-CNS-01 PASS r1102b, SQ-CNS-02 batch fault (rerun with `farmersdelight:beef_stew`), SQ-CNS-03 (cans, CNS-08 server half) not run. Related FAILs r1102b: SQ-RD-22, SQ-FDB-04.
 
 ## 8. History
 

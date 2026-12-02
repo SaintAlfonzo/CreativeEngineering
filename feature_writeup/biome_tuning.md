@@ -325,7 +325,7 @@ before), only when an input changed: the result is cached on the input hashes in
 
 - By 2026-09-27 (initial git commit): Java solver (port of the node script), the current 17 edits.
 - 2026-09-30: samples resampled on a new seed and gzipped; model agreement 51 % -> 99 % (Overworld)
-  ([plan_1.0.3.md](plan_1.0.3.md) WG).
+  ([plan_1.0.3.md](plans_archive/plan_1.0.3.md) WG).
 - 2026-10-11: biome merges retired for biome fits.
 - 2026-10-14: samples refreshed (the current file's dates).
 - 2026-10-18: this writeup; findings F1 to F5; tests WG-01 to WG-08. No code changed.

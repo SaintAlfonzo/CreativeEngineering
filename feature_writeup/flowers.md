@@ -223,7 +223,7 @@ Use a new world (or new chunks). `/locate biome` then fly over.
   the staged files: `99 Botania palette features, 19 flower features ... 378 files`, `291 flower/biome pairs in 119
   tags`, no errors. Only new chunks change.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged.
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged.
 - 2026-10-19: Terralith's moonlight blue flower patch (`terralith:flower/blue/flowers`) actually generates now. It was
   a `nether_forest_vegetation` patch, which only places on nylium, so it never fired on grass (the flower model here
   counted it anyway); [nether_worldgen.md](nether_worldgen.md) B8 turned it into a vanilla flower patch with the same

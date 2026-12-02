@@ -3,7 +3,7 @@
 Generated 2026-11-29 from `biomancy-forge-1.19.2-2.3.2.0.jar` (recipe, tag and loot JSON; trades, tributes and
 loot modifiers read from the decompiled classes). Upstream behavior, before any pack change. Recipes that need a
 mod the pack does not have are left out. Counts in brackets are the output per input. Plan:
-[plan_creative_flesh.md](../plan_creative_flesh.md).
+[plan_creative_flesh.md](../old_plans_need_execute/plan_creative_flesh.md).
 
 **Despoil drops.** Mob parts have no entity loot table. A global loot modifier adds them on a player kill of a
 non-baby mob, with one roll per Despoil level: the Despoil enchantment (levels 1 to 3) on the held item, the

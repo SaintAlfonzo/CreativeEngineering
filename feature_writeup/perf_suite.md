@@ -178,7 +178,7 @@ setup. View distance 10, simulation distance 8, `-Xmx6G`, JFR on, as shipped.
 ### 5.1 Pass-through blocks (PT-, built 2026-11-15, not run)
 
 Plan `tools/perf/suite/plans/passthrough.py`, group P (flat lab, `enable-command-block`, `randomTickSpeed 0`), for
-[plan_passthrough.md](plan_passthrough.md) 7.2 and [blockrunner.md](blockrunner.md) 3.10. Every scene runs twice on
+[plan_passthrough.md](plans_archive/plan_passthrough.md) 7.2 and [blockrunner.md](blockrunner.md) 3.10. Every scene runs twice on
 twin sites: `a` with `[surface.passthrough] enabled = true`, `b` with false, switched over RCON by
 `cdevbench passthrough enabled <bool>` (Creative Devtools, so Devtools and the Compat jar with the pass-through tags
 must be in the scratch server's mods). PT00 baseline; PT01 200 cows in a 32x32 corn field; PT02 50 farmer villagers in
@@ -292,7 +292,7 @@ Vetoed 2026-10-28 (ids not reused): W05 to W07 (Create, AE2, IE), W08 (pipes and
 
 ## 10. Queue review: what the bulk queue run changes for the suite
 
-The queue in [testing/scratch_queue.md](testing/scratch_queue.md) runs first. Read 2026-10-28:
+The queue in `scratch_queue.md` (removed 2026-12-01) runs first. Read 2026-10-28:
 
 1. **Baseline timing.** The queue run installs and tests the open builds (Creative Common 1.1.03 with the GFB / HRU /
    season cache mixins, Creative Delight, the Vintage and Veggies ports, ModernFix). Take the first suite run (g1)

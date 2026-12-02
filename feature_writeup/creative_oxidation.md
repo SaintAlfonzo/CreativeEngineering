@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Creative Oxidation (Creative Engineering member `creativeoxidation`)
 
-Written 2026-11-25 (plan [plan_creative_oxidation.md](plan_creative_oxidation.md), phases P0-P8b built; report on the
+Written 2026-11-25 (plan [plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md), phases P0-P8b built; report on the
 upstream mod: [create_oxidized.md](create_oxidized.md)). Member of the Creative Engineering bundle
 ([creative_engineering.md](creative_engineering.md)): project `:creativeOxidation`, directory
 `development/creativeEngineering/members/creativeoxidation`, nested jar `creativeoxidation-1.0.0-ce-19.2-04`, package
@@ -152,4 +152,4 @@ restart. `pack/manifest.json` regeneration is left to the owner.
 ## 8. History
 
 - 2026-11-25: report and plan; P0-P2 core, P3-P4 items and interactions, P6-P7 art and recipes, P8-P8b JEI built;
-  P9 docs. Per-phase detail: [plan_creative_oxidation.md](plan_creative_oxidation.md) section 6.
+  P9 docs. Per-phase detail: [plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md) section 6.

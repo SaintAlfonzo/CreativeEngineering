@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step 5 of feature_writeup/plan_cd_namespace.md: one-off rewrite of references to the ids in tools/cd_namespace_ids.json.
+"""Step 5 of feature_writeup/old_plans_need_execute/plan_cd_namespace.md: one-off rewrite of references to the ids in tools/cd_namespace_ids.json.
 
 Default is a dry run with per-root counts and the old-namespace paths left alone; --apply writes. Exact ids only, over an
 allow-list. Swap lists are special: only their survivors (object keys) change, the old ids they list must stay.

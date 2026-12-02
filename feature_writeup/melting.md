@@ -1,9 +1,9 @@
 # Melting: salt, fire and lava melt ice and snow (Creative Compat)
 
-Creative Compat (`development/creativeCompat`, package `creativecompat/melting/`; moved out of Creative Common 2026-11-24, wave 2 carve, TODO `creative-common-publish #17`, [plan_wave2_publish.md](plan_wave2_publish.md)); state is in the
-TODO rows below and the scratch queue (section 7). Plan: [plan_bugfix_1114.md](plan_bugfix_1114.md) 3.8 (owner, 2026-11-14). TODO
+Creative Compat (`development/creativeCompat`, package `creativecompat/melting/`; moved out of Creative Common 2026-11-24, wave 2 carve, TODO `creative-common-publish #17`, [plan_wave2_publish.md](old_plans_need_execute/plan_wave2_publish.md)); state is in the
+TODO rows below and the scratch queue (section 7). Plan: [plan_bugfix_1114.md](old_plans_need_execute/plan_bugfix_1114.md) 3.8 (owner, 2026-11-14). TODO
 `creativedelight/members #56`. Rework of 2026-11-17 (melt ticks, snow by layer, magma, saltable tag, slow tier frozen):
-[plan_post_scratch_1115.md](plan_post_scratch_1115.md) G7, G8; TODO `tooling/scratch-1115-follow-ups #20`. G11 rulings
+[plan_post_scratch_1115.md](old_plans_need_execute/plan_post_scratch_1115.md) G7, G8; TODO `tooling/scratch-1115-follow-ups #20`. G11 rulings
 and E1 frozen decor built 2026-11-17 (lane C1, plan G12; TODO `#20`, `#22`, `#9`). Related: [salt.md](salt.md) (The Salt's item click and the switched-off block melt).
 
 ## 0. At a glance
@@ -333,7 +333,7 @@ SQ-MELT-11); perf SQ-MELT-P2 (queued for a later perf run, MELT.qb section 2). G
 CQ-MELT-01 (MELT.qb section 3; SQ-PS15-08 superseded). The headless test also covers the new defaults and the
 by-name property copy.
 
-Scratch queue section "SQ-MELT Melting system" ([scratch_queue.md](testing/scratch_queue.md)): SQ-MELT-01 to -10,
+Scratch queue section "SQ-MELT Melting system" (`scratch_queue.md` (removed 2026-12-01)): SQ-MELT-01 to -10,
 SQ-MELT-P1 (perf, ice spikes style box against a control), SQ-SALT2-06 (rewritten), SQ-SALT2-06b (Nether snow).
 SQ-MELT-08 (the salt item click, one stage per click) closed 2026-11-15 as by design (a click places a layer, owner;
 plan_post_scratch_1115 B1); the salt rows are SQ-PS15-01 to -03, -07, -09.

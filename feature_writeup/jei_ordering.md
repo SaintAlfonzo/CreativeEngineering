@@ -499,7 +499,7 @@ From the 2026-10-26 scratchpad layout. KubeJS only (no Creative Common change): 
 
 ### 12.5a Fishing rods and backpacks (2026-11-16)
 
-`jei/jei-ordering #7`, R10, [plan_small_fixes_1116.md](plan_small_fixes_1116.md) P7; `kubejs/startup_scripts/jei/order.js`
+`jei/jei-ordering #7`, R10, [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) P7; `kubejs/startup_scripts/jei/order.js`
 (startup script: restart). Two new `equipment` groups after the material families and before `misc`:
 `fishing_rods` (vanilla rod, the iron, gold, diamond and netherite rods, the three rod upgrades) and `backpacks`
 (Quark backpack, Sophisticated Backpacks' backpack and its copper, iron, gold, diamond, netherite tiers). The rods, rod
@@ -510,7 +510,7 @@ family exists. JO-17.
 ## 13. History
 
 - 2026-10-18: goals, investigation, design, build plan; steps 1 to 3 built (12).
-- 2026-10-19: steps 1 to 3 went out in pack 1.0.7 (DEPLOYED 2026-10-18 19:43, [plan_1.0.7.md](plan_1.0.7.md) JO). No
+- 2026-10-19: steps 1 to 3 went out in pack 1.0.7 (DEPLOYED 2026-10-18 19:43, [plan_1.0.7.md](plans_archive/plan_1.0.7.md) JO). No
   change in 1.0.8. JO-01 to JO-12 pending.
 - 2026-10-20: found that the client script never handed the definition over (Rhino "redeclaration of var" on a
   top-level `const` in `try`, in the user's client.log since 1.0.7), so nothing in this file had ever applied in game.
@@ -574,7 +574,7 @@ then IE), and everything listed below.
 
 ### 12.7 Oxidized copper family (2026-11-25)
 
-Owner note 2026-11-25 ([plan_creative_oxidation.md](plan_creative_oxidation.md) R17, P8b): Creative Oxidation's
+Owner note 2026-11-25 ([plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md) R17, P8b): Creative Oxidation's
 staged Create copper blocks (exposed, weathered, oxidized, and waxed of each) are NBT variants of the plain items. The
 plain, unwaxed item stays where the block logically sits in the tree; every oxidized or waxed state goes to a
 separate family (name "Oxidized Copper", by block, then stage, then waxed). The tree placed by item

@@ -59,7 +59,7 @@ first depends on mixin config load order. **Unknown until looked at in game.**
 - Either way, Serene Seasons' `tickRain` redirects and `SeasonRainColumnMixin`'s `tickRain` part
   (`mixin/SeasonRainColumnMixin.java:30-31`) never run while it rains.
 
-**Mod sides.** Cool Rain is a both-sides mod: a strict network channel `coolrain:main` ([plan_1.0.5.md](../plan_1.0.5.md)
+**Mod sides.** Cool Rain is a both-sides mod: a strict network channel `coolrain:main` ([plan_1.0.5.md](../plans_archive/plan_1.0.5.md)
 3, row "Cool Rain"). Removing it means removing it from the server and every client in one deploy.
 
 **A precedent exists for patching another mod's merged handler.** `compat/CreativeEngineeringMixinPlugin.java:67-89`

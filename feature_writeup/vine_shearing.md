@@ -116,7 +116,7 @@ config label is now "Sheared Grass and Vines".
 
 ## 7. In-game tests
 
-Scratch-server checks: [scratch_queue.md](testing/scratch_queue.md) "Vine shearing" (SQ-VS-01 to 04), plus the
+Scratch-server checks: `scratch_queue.md` (removed 2026-12-01) "Vine shearing" (SQ-VS-01 to 04), plus the
 fake-player shears rows SQ-VS-05 to -08 (server halves of VS-01, VS-03, VS-05 to VS-07): all PASSED r1031 (2026-10-31).
 The looks, WTHIT lines and VS-09 to VS-11 are still in game only.
 

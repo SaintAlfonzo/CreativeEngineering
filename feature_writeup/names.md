@@ -127,7 +127,7 @@ the member's own lang file, not in namechanges.js. Registry ids are kept, so the
 
 `kubejs/assets/minecraft/texts/splashes.txt`
 (the pack's list, about 200 lines, replacing vanilla's file through the KubeJS resource pack) holds the title screen splashes. 2026-11-16: `Stience!` added at the end (`ui/misc #7`,
-[plan_small_fixes_1116.md](plan_small_fixes_1116.md) P7). NM-14.
+[plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) P7). NM-14.
 
 ## 4. Limits and decisions
 

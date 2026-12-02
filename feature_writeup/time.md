@@ -707,7 +707,7 @@ TI-27 cover what the build added (3.8).
   `dayUnit` DAYTIME (24000 units a day); real-time text uses the measured day-time pace; "month" in every wine text;
   the Vinery calendar removed. The master, the push, the Serene Seasons calendar tooltip and the clock format are
   still to build.
-- 2026-10-19: STAGED in pack 1.0.8 ([plan_1.0.8.md](plan_1.0.8.md) TI). Single-player evidence (00:57): Better Days speeds
+- 2026-10-19: STAGED in pack 1.0.8 ([plan_1.0.8.md](plans_archive/plan_1.0.8.md) TI). Single-player evidence (00:57): Better Days speeds
   from `[time]`, Serene Seasons / SeasonHUD 192000 -> 24000 and 10 -> 8, Vinery `WORLD_DAY_MINUTES` 0 -> 60 and
   `YEARS_PER_EFFECT_LEVEL` 3 -> 1, and every dimension "seasons now follow the sun; sub-season 2 day 3 kept". The
   3.9 deploy gotcha is still open: the payload ships SINGLEPLAYER to the server too (plan_1.0.8.md 2.3 lists

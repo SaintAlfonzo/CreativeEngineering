@@ -3,7 +3,7 @@
 Written 2026-10-31 from [TODO](../todo/todo.csv) `# items`, Sub `storage-and-item-loss` (rows #1, #5 In Progress, #8 Planned;
 #2, #3, #4, #7, #9 Testing). Layout per [README.md](README.md). Writeups: [fixes_compat.md](../fixes_compat.md) (prefix
 `FX-`, last FX-49: Quark sort 2.20, Polymorph 2.28 / 2.29), [testing/fridge_sort/plan.md](../testing/fridge_sort/plan.md)
-(`FS-01` to `FS-05`), [plan_1.0.3.md](../plan_1.0.3.md) 4.7 (item-loss repro), [backpack_skins.md](../backpack_skins.md)
+(`FS-01` to `FS-05`), [plan_1.0.3.md](../plans_archive/plan_1.0.3.md) 4.7 (item-loss repro), [backpack_skins.md](../backpack_skins.md)
 (`BP-`), [storage_audit.md](../storage_audit.md) 6 (`SB-`), [lunchboxes.md](../lunchboxes.md) (`LB-`),
 [dyeing.md](../dyeing.md) (`DY-`). New tests here are placeholders `FX-newN`, numbered when queued.
 

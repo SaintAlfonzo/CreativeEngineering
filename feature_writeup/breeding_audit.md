@@ -1,6 +1,6 @@
 # Animal breeding item audit (with bees and flowers)
 
-Run 2026-11-10 from [plan_breeding_audit.md](plan_breeding_audit.md). TODO `mobs/tweaks #14` and `mobs/bees #1`.
+Run 2026-11-10 from [plan_breeding_audit.md](old_plans_need_execute/plan_breeding_audit.md). TODO `mobs/tweaks #14` and `mobs/bees #1`.
 Method: static. `python3 tools/breeding_audit.py` reads every jar's bytecode (76,637 classes), finds classes under a
 vanilla animal class and lists the constants of their `isFood` and goal setup; tags come from the 2026-11-10 dumps
 in `kubejs/exported/tags/`. Raw output: `kubejs/exported/breeding_audit.json`. Where the answer is computed at run
@@ -174,7 +174,7 @@ Scratch run r1114 (2026-11-14, [scratch_run_2026-11-14.md](testing/scratch_run_2
 
 Scratch run r1115 (2026-11-15, [scratch_run_2026-11-15.md](testing/scratch_run_2026-11-15.md) 8): SQ-BREED-01 PASS by the scratch probe `zp9 breed` (not Devtools); sections 3 and 4 filled from `perf/runs/r1115_p9_a1/breeding_dump.json`.
 
-SQ-BREED-01 (in [scratch_queue.md](testing/scratch_queue.md)): add `/dumpbreeding` to Creative Devtools (for each animal
+SQ-BREED-01 (in `scratch_queue.md` (removed 2026-12-01)): add `/dumpbreeding` to Creative Devtools (for each animal
 type, `isFood` for every registered item; for bees, block class and both flower tags), run, replace the **check in
 game** rows and the F-B7 candidates with measured data.
 
@@ -192,7 +192,7 @@ flower tags stay without them (section 8 last row).
 | Flower crown and leaf piles out (F-B4, F-B5) | Removed from the item flower tags, so bees and hummingbirds ignore them. |
 | Botania special flowers and shiny flowers do not breed bees | `#botania:special_flowers` removed from the item flower tags; shiny flowers were never in a tag. Botania's mixin still lets bees pollinate special flowers. |
 | F-B7 blocks need no flower tag | Nothing to do; F-B7 closed. |
-| Flower tag cascade fixed 2026-11-16 (`mobs/bees #4`, [plan_small_fixes_1116.md](plan_small_fixes_1116.md) P7) | Found by SQ-RDB-02 (r1113, `perf/runs/r1113/verdicts/c4_a.md:46`): tags that nest the flower tags for another reason lost the removed entries. The item side moved to Creative Compat's flower_tags.js on 2026-11-17 (back in the pack folder as [flower_tags.js](../kubejs/server_scripts/tags/flower_tags.js) since 2026-11-25) (one handler reads the members, adds them straight and removes them, so the order is inside Compat's own file); [animal_tags.js](../kubejs/server_scripts/tags/animal_tags.js) keeps the block side and adds what it removes straight back, computed before the removal: items `creativecompat:physics/floats` (every removed item: wild plants, Botania special flowers, flower crown, azalea leaf piles), `another_furniture:planter_box_placeables` and `creativecompat:flower_box_plants` (only the wild plants that were small flowers); blocks `creativeworldgen:ground_match/plants` (`template_trim/plants` nests it) and `chalk:chalk_cannot_draw_on` (the removed wild blocks). Rows SQ-BREED-04, SQ-RDB-02 (rerun). |
+| Flower tag cascade fixed 2026-11-16 (`mobs/bees #4`, [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) P7) | Found by SQ-RDB-02 (r1113, `perf/runs/r1113/verdicts/c4_a.md:46`): tags that nest the flower tags for another reason lost the removed entries. The item side moved to Creative Compat's flower_tags.js on 2026-11-17 (back in the pack folder as [flower_tags.js](../kubejs/server_scripts/tags/flower_tags.js) since 2026-11-25) (one handler reads the members, adds them straight and removes them, so the order is inside Compat's own file); [animal_tags.js](../kubejs/server_scripts/tags/animal_tags.js) keeps the block side and adds what it removes straight back, computed before the removal: items `creativecompat:physics/floats` (every removed item: wild plants, Botania special flowers, flower crown, azalea leaf piles), `another_furniture:planter_box_placeables` and `creativecompat:flower_box_plants` (only the wild plants that were small flowers); blocks `creativeworldgen:ground_match/plants` (`template_trim/plants` nests it) and `chalk:chalk_cannot_draw_on` (the removed wild blocks). Rows SQ-BREED-04, SQ-RDB-02 (rerun). |
 
 ### Just Enough Breeding (JEBr 1.4.0)
 

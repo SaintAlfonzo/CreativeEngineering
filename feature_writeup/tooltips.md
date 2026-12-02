@@ -28,7 +28,7 @@ keeps its own writeup.
 | Legendary Tooltips name underline no longer crosses the spinning item model (Iceberg's title break moved after LT's model spacer) | Creative Common client mixin `IcebergTitleBreakMixin` | BUILT 2026-10-05, in Creative Common 1.0.5, DEPLOYED with 1.0.6; TT-16 |
 | AppleSkin food bars in JEI recipe slots + catalysts and in Lightman's Currency trade buttons / storage tabs (those screens drew tooltips without the item stack) | Creative Common `JeiRecipeLayoutTooltipMixin`, `JeiRecipesGuiTooltipMixin`, `LCEasyScreenHelperMixin`, `LCEasyGuiGraphicsMixin`, `compat/LightmansTooltipStacks` | BUILT 2026-10-05, in Creative Common 1.0.5, DEPLOYED with 1.0.6; TT-17, TT-18. The other screens: next row |
 | AppleSkin food bars in the rest of the food screens: FD cooking pot, Farmer's Respite kettle, Central Kitchen cooking/brewing guides and the Oven (finished-meal slot); Brewin' keg tank (GUI, recipe book, JEI tank over the tankard); Vinery recipe book; TrashSlot; Pretty Pipes terminal; FTB Quests task/reward/description items; Wares agreement; Patchouli books; AE2 crafting tables, pattern encoding amount slots and guidebook | Creative Common `compat/MealSlotTooltip`, `FtbTooltipStacks`, `AeTooltipStacks` + 17 client mixins (list in section 3); the Brewin' and Vinery ports | BUILT 2026-10-20 (Creative Common 1.1.01, Brewin' `-03`, Vinery `-04`), in `mods/`, not tested in game; TT-19 to TT-30 |
-| Brewin' & Chewin' (backport): Heating Cask / Ice Crate keg-source lines; "Placeable on a coaster"; keg drink effect lines and the pipe-rule line ("Pipes can only drain it while it isn't fermenting", only while `pipeDrainOnlyWhenIdle` is on) on the keg item, the keg GUI's tank and the JEI Fermenting result tank | tooltips.js "Food / Farmers Delight"; placeable_tooltip.js; the port (`KegItem`, `KegScreen`, JEI `FermentingRecipeCategory`) | BUILT 2026-10-18, DEPLOYED with 1.0.8 (Brewin' `-02`, [plan_1.0.8.md](plan_1.0.8.md) AL); [alcohol.md](alcohol.md) 8.2, 8.3, 8.7, AL-49 to AL-52, AL-64 |
+| Brewin' & Chewin' (backport): Heating Cask / Ice Crate keg-source lines; "Placeable on a coaster"; keg drink effect lines and the pipe-rule line ("Pipes can only drain it while it isn't fermenting", only while `pipeDrainOnlyWhenIdle` is on) on the keg item, the keg GUI's tank and the JEI Fermenting result tank | tooltips.js "Food / Farmers Delight"; placeable_tooltip.js; the port (`KegItem`, `KegScreen`, JEI `FermentingRecipeCategory`) | BUILT 2026-10-18, DEPLOYED with 1.0.8 (Brewin' `-02`, [plan_1.0.8.md](plans_archive/plan_1.0.8.md) AL); [alcohol.md](alcohol.md) 8.2, 8.3, 8.7, AL-49 to AL-52, AL-64 |
 | Alcoholic drinks: Quark's saturation word reads "Intoxicating Drink" instead of "Disgusting Snack" on every food with the Intoxication food effect; Vinery wines list their food effects | Creative Common `food/IntoxicatingDrinkTooltip` (`[alcohol] quarkLine`); the Vinery port (`DrinkBlockItem`) | BUILT 2026-10-20 (Creative Common 1.1.01), not tested; [alcohol.md](alcohol.md) 11, AL-88. The 2026-10-20 KubeJS effect-line rename (`alcohol_tooltip.js`) was retired the same day |
 | Shield Shift view "Blocks burning" / "Blocks thorns" lines | Creative Common `ShieldTooltip` ([shields.md](shields.md)) | DEPLOYED with 1.0.6; SH-04 |
 | Creative Common tooltips: tier shields, vanilla shield, echo armor set bonus, D&D jetpack crash fix | Creative Common | VERIFIED / see memories |
@@ -136,7 +136,7 @@ the shank row; client config `[tooltips] saturationOwnLine` for AppleSkin's own 
   The pack's own lang file was edited: "Copycat" -> "Framed Copycat" in every block name and chest title
   (177 entries), and the two gate doors the pack missed were added. Tools keep their pack names
   ("Copycat Hammer" etc.) because nothing duplicates them.
-  Since 2026-11-22 (owner ruling D4, [plan_easy_fixes_1122.md](plan_easy_fixes_1122.md), TODO `blocks/framed-and-decor #2`)
+  Since 2026-11-22 (owner ruling D4, [plan_easy_fixes_1122.md](old_plans_need_execute/plan_easy_fixes_1122.md), TODO `blocks/framed-and-decor #2`)
   the pack ships without that lang file (the other 60 entries byte-identical): every framed block and tool shows the
   Framed Blocks jar's name (and the pack's own overrides); the pack only retextures. Test CQ-TT-06.
 
@@ -173,12 +173,12 @@ the shank row; client config `[tooltips] saturationOwnLine` for AppleSkin's own 
   - Their Speed Multiplier line reads "matches its camo (newest camo sets walk behaviors for hybrid blocks)" (your wording, 2026-09-27).
 
 **Added for Hearth and Harvest** (`kubejs/assets/creativedelight/kubejs/hearthandharvest/client.js`, gray; 2026-11-14,
-[plan_bugfix_1114.md](plan_bugfix_1114.md) 1.2)
+[plan_bugfix_1114.md](old_plans_need_execute/plan_bugfix_1114.md) 1.2)
 - Quark seed pouch: "Tops up from seeds picked up while on the hotbar", "In a dispenser: plants up to 25 seeds in a 5x5",
   "Facing air: plants on the blocks below; facing soil: plants on top", "Stays in the dispenser" (was "Plants in a dispenser").
 - Bundle: "In a dispenser: plants its first seed; stays in the dispenser".
 - End stone and Ender Crop's Tilled End Stone (with Ender Crop): "Till end stone with a netherite hoe" (2026-11-14,
-  [plan_bugfix_1114.md](plan_bugfix_1114.md) 3.2). A lower hoe on end stone shows "End stone needs a netherite hoe" on the
+  [plan_bugfix_1114.md](old_plans_need_execute/plan_bugfix_1114.md) 3.2). A lower hoe on end stone shows "End stone needs a netherite hoe" on the
   action bar (hearth member lang).
 
 **Added for Vinery** ("Vinery" section; text written 2026-10-19 for the 1.5.5 port, [alcohol.md](alcohol.md) 10.15)
@@ -403,11 +403,11 @@ Not a line but the tooltip box: large item tooltips should run off the bottom of
   and Lightman's Currency) with TT-16 to TT-18; placeable lines and the shield Shift lines marked STAGED for 1.0.6
   (not deployed). The camo-speed wording row was stale: it shipped long ago.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged.
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged.
 - **2026-10-18:** Brewin' & Chewin' backport lines: Heating Cask and Ice Crate (tooltips.js), "Placeable on a coaster"
   (fifth placeable tag, [placeable_food.md](placeable_food.md)), and in the port the drink's effect lines plus the pipe
   rule on the keg item, keg tank and JEI result tank ([alcohol.md](alcohol.md) 8.2, 8.3, 8.7).
-- 2026-10-19: the Brewin' lines above STAGED in pack 1.0.8 ([plan_1.0.8.md](plan_1.0.8.md) AL).
+- 2026-10-19: the Brewin' lines above STAGED in pack 1.0.8 ([plan_1.0.8.md](plans_archive/plan_1.0.8.md) AL).
 - 2026-10-19 late: Vinery text written for the port (`tooltips.js` block lines and Chorus Wine; wine size and storage
   capacity lines in the port), placeholders and the dead grape key removals dropped. TT-15 retired to VB-84 to VB-86
   ([alcohol.md](alcohol.md) 10.15).

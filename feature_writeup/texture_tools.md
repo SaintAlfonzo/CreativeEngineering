@@ -2,7 +2,7 @@
 
 A standalone pixel-art texture toolbox for the owner and other developers: palette swap, layer combine, shape-keeping
 paint, a sprite editor and scale/upscale, as a Kivy GUI over headless engines, plus command-line wrappers with the old
-flags. Built 2026-11-22 per [plan_texture_tools_gui.md](plan_texture_tools_gui.md) (TODO `texture-tooling #1`; the swap
+flags. Built 2026-11-22 per [plan_texture_tools_gui.md](old_plans_need_execute/plan_texture_tools_gui.md) (TODO `texture-tooling #1`; the swap
 engine fixes are `textures/food #10`). Run it with `python3 -m texturetools.gui`. Dev tool: no jar, no scratch queue,
 no changelog bullet. Review state: the owner checklists G1 to G4 below are pending.
 

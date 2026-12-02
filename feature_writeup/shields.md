@@ -541,10 +541,10 @@ on F3+H. "Raise" means hold right click.
 - 2026-10-11: ships in pack 1.0.5 (staged, not deployed): the 2026-10-05 changes are all in the staged Creative Common
   1.0.5 jar (md5 68509043; it replaced both 2026-10-05 builds). Single-player boot with it: no mixin errors.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged.
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged.
 - 2026-10-18: felsic shield recipe values corrected to "hardcoded" (no `CRAFTING.FELSIC_SHIELD` section exists); the
   ladder and its assemblies are written up in [gear_tuning.md](gear_tuning.md).
-- 2026-10-19: felsic shield values configurable (`CRAFTING.FELSIC_SHIELD`); `DamageFlag` / `DamageTags` / `DamageTagSnapshot` pre-loaded in `commonSetup` against the 2026-09-24 `NoClassDefFoundError` (Creative Common 1.0.9, [plan_1.0.9.md](plan_1.0.9.md)).
+- 2026-10-19: felsic shield values configurable (`CRAFTING.FELSIC_SHIELD`); `DamageFlag` / `DamageTags` / `DamageTagSnapshot` pre-loaded in `commonSetup` against the 2026-09-24 `NoClassDefFoundError` (Creative Common 1.0.9, [plan_1.0.9.md](plans_archive/plan_1.0.9.md)).
 - 2026-10-22: Resistance on block for echo (I), felsic and dragon (II), 2 s (`gear/shields #5`): `ShieldTier` defaults and
   the instance toml's `shielderEffects`. Creative Common 1.1.01 in `mods/`, not run. SH-44; scratch probe SQ-GM-01.
 - 2026-10-22 (second bulk run): SQ-GM-01 PASS on the scratch server (pillager attackers); the SH-44 tooltip stays in game.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Offline checks for pass-through blocks, phases 1, 2, 3 and 5 (feature_writeup/plan_passthrough.md 8): tier defaults,
+# Offline checks for pass-through blocks, phases 1, 2, 3 and 5 (feature_writeup/plans_archive/plan_passthrough.md 8): tier defaults,
 # rule results (ring 0/5/6/8, cube 0/5/6/25/26), neighbor counts, growth rules (one- and two-block crops, hemp enum,
 # rice panicles), minLayers, fall distance per block passed, modifier / wading / field of view math, item stick point,
 # tag ids, the phase 2 pure logic (multi-cell item stick path, surrounded climb, arrow despawn limit and cap pick,

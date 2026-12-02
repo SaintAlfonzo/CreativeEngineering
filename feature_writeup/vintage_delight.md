@@ -210,7 +210,7 @@ Findings (2026-10-23, from both jars and the web):
   - JEI information page (CD client `vintagedelight/jei_info.js`).
   - Tests VTD-46, VTD-79; scratch SQ-MXS-01 to -03.
 
-**Vinegar from apple mash (2026-11-16, `dishes/pickles-and-ferments #6`, R9, [plan_small_fixes_1116.md](plan_small_fixes_1116.md)).**
+**Vinegar from apple mash (2026-11-16, `dishes/pickles-and-ferments #6`, R9, [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md)).**
 Vinegar is made in the Pickling Jar from 3 Vinery apple mash + any mushroom (`#forge:mushrooms`) -> 1 vinegar jar + 3
 organic mash, 2400 ticks (`creativedelight:pickling/vinegar_from_apple_mash`, CD `vintagedelight/jams.js`). The mushroom
 stands in for a crushed fungus enzyme until `pickles-and-ferments #5` adds one. The jam route

@@ -326,7 +326,7 @@ CQ-CBO-01 to -04.
 ## 5. r1106cbp: Creative Brewing polish (SQ-CBP, SQ-CDFL)
 
 Owner request 2026-11-06 17:15: "build scratch tests and run them for the latest creative brewing polish steps" =
-[plan_cb_polish.md](../plan_cb_polish.md) 1 to 4, queue sections SQ-CBP and SQ-CDFL (rows already written), server
+[plan_cb_polish.md](../plans_archive/plan_cb_polish.md) 1 to 4, queue sections SQ-CBP and SQ-CDFL (rows already written), server
 rows. Targeted run: no perf session (11 GB free on `/`). Client rows (CQ-CBP-01, CQ-CDFL-01) stay with the owner.
 
 - Jars: build/libs of 16:51 to 16:54 (Common 1.1.0, Compat, Calendar, Delight, Brewing, Equipment) copied into
@@ -631,7 +631,7 @@ SQ-CBC-01 still has it). Tooling: `zq count` takes an optional dimension.
 
 ## Queue banner lines
 
-Moved from the top of [scratch_queue.md](scratch_queue.md) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
+Moved from the top of `scratch_queue.md` (removed 2026-12-01) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
 
 - the 2026-11-06 night targeted run r1106spfx (SQ-SPFX, [scratch_run_2026-11-06.md](scratch_run_2026-11-06.md) 7)
 - r1106spf (same doc 6), r1106cbp (5), r1106cbo (SQ-CBC and SQ-CBO server rows, [scratch_run_2026-11-06.md](scratch_run_2026-11-06.md) 4)

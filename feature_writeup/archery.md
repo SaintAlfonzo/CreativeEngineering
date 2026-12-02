@@ -153,7 +153,7 @@ IE's own cartridge recipes are untouched.
   (also [gear_tuning.md](gear_tuning.md) F3 in the same file). One `global.tags.add` call per tag would do.
 - **F5. `#forge:arrow_shaft/blazing` is unused;** the explosive arrow named the blaze rod directly. FIXED 2026-10-22
   (TODO `gear/archery #5`): both explosive arrow recipes take the tag.
-- **F6.** CONFIRMED and FIXED 2026-10-19: the 1.0.8 jar named the method `isDiscoverable`; 1.0.9 uses `m_6592_` ([plan_1.0.9.md](plan_1.0.9.md)). The finding before the fix: **probably only two of the three enchantment overrides applied.** The mixins add `isDiscoverable`,
+- **F6.** CONFIRMED and FIXED 2026-10-19: the 1.0.8 jar named the method `isDiscoverable`; 1.0.9 uses `m_6592_` ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). The finding before the fix: **probably only two of the three enchantment overrides applied.** The mixins add `isDiscoverable`,
   `canApplyAtEnchantingTable` and `isAllowedOnBooks` without `@Overwrite` and without a refmap. The two Forge
   methods have the same name at runtime, so they work. `isDiscoverable` is a vanilla method (SRG `m_6592_`) and the
   mixin class doesn't extend `Enchantment`, so its Mojmap name is probably not remapped and the method is never
@@ -255,7 +255,7 @@ replacement or a hidden item.
   bullets; shipped with 1.0.3. `NockRecipeBookSync` was first committed 2026-10-02; when it was first built isn't
   recorded.
 - 2026-10-18: this writeup; findings F1 to F8; tests AR-01 to AR-18. No code changed.
-- 2026-10-19: F6 confirmed with `javap` and fixed in Creative Common 1.0.9 (SRG name `m_6592_` in the three NEA mixins, [plan_1.0.9.md](plan_1.0.9.md)). Not run in game.
+- 2026-10-19: F6 confirmed with `javap` and fixed in Creative Common 1.0.9 (SRG name `m_6592_` in the three NEA mixins, [plan_1.0.9.md](plans_archive/plan_1.0.9.md)). Not run in game.
 - 2026-10-22: F1 (`bullet` category), F5 (blazing shaft tag on the explosive arrow) and F7 (`bullets.js` cleanup)
   fixed; F3 kept (Ethereal Arrow stays in the archery blueprint); AR-07, AR-13 updated.
 - 2026-10-22 (second bulk run): SQ-GM-04 PASS on the scratch server; JEI and the workbench screen stay in game.

@@ -2,7 +2,7 @@
 
 Written 2026-10-31 from [TODO](../todo/todo.csv) `# items`, Sub `starter-kit` (row 1 Planned, row 2 Testing). Layout per
 [README.md](README.md). Feature writeup: [feature_porting.md](../feature_porting.md) 1 and 1.1 (Starter Kit port, test
-prefix `FP-`; kit tests FP-03, FP-10; scratch rows SQ-SK-01, -02 in [scratch_queue.md](../testing/scratch_queue.md)).
+prefix `FP-`; kit tests FP-03, FP-10; scratch rows SQ-SK-01, -02 in `scratch_queue.md` (removed 2026-12-01)).
 New tests here are placeholders `FP-newN`, numbered when queued.
 
 ## Scope and order

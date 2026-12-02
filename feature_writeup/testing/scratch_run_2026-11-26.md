@@ -503,7 +503,7 @@ Product findings to file as TODO rows (write-back pending): Snow! Real Magic con
 SQ-TER-07 worldgen tag keep path, SQ-HH-323 corn maze chests, SQ-HH-1307 sap bucket, SQ-HH-1603 watering can, SQ-HH-448
 crows, SQ-RE-40 iron goat milk bucket, SQ-RPI-11, -12, SQ-RFX-28 spelling, SQ-TPF-10, SQ-SALT2-11, SQ-SRM-05,
 SQ-PST-11b, SQ-MND-18, SQ-MELT-11, -17, -18, -20, SQ-VH-06c (known), and the judge-2a7 list above.
-Write-back done 2026-11-28 (intake 2026-11-28 -> [plan_scratch_fixes_r1126q.md](../plan_scratch_fixes_r1126q.md)): every
+Write-back done 2026-11-28 (intake 2026-11-28 -> [plan_scratch_fixes_r1126q.md](../old_plans_need_execute/plan_scratch_fixes_r1126q.md)): every
 FAIL, INCONCLUSIVE and HARNESS id of the latest-per-id table is classified there (product, row fault, known, cause
 hunt) with its TODO row; owner rulings R1 to R8 of 2026-11-28. Premise checks moved several items above to row faults
 (SQ-HH-323, -1603, SQ-RPI-11, -12, SQ-SALT2-11, SQ-MELT-*, SQ-PST-11b).

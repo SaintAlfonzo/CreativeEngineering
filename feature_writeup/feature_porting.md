@@ -244,7 +244,7 @@ the removal list of the next deploy ([deploy.md](deploy.md)), and a check that n
   data. Tiers corrected (section 0), rsec found redundant, Death Knell raw-key bug suspected, Collective payoff
   counted. Nothing ported.
 - Before: candidate list by mod name and config (tiers 1-4).
-- 2026-10-19: rsec removed (2.2), [plan_1.0.9.md](plan_1.0.9.md). FP-06 still to run.
+- 2026-10-19: rsec removed (2.2), [plan_1.0.9.md](plans_archive/plan_1.0.9.md). FP-06 still to run.
 - 2026-10-20: tier 1 ported (1.1: 8 jars retired, Book Fishing kept, Create Waystone Recipes found dead, D6), Glowing
   Illagers + Comfortable Campfires + Bottled Air ported (2.4, Creative Common 1.1.01); FP-08 to FP-14 added.
 - 2026-10-20 (later): the Death Knell raw-key bug was a stale read: the jar is `both` since 1.0.7 and every

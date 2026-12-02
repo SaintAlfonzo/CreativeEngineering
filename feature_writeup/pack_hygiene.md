@@ -168,7 +168,7 @@ each. Checks for an older copy add code paths that are never taken and hide a br
    - [neoCraftHelper.js:17](../development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js) publishes `apiVersion: 1` on `global.NCH`.
    - [cd_core.js:19-22](../development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_core.js) sets `CD.apiVersion: 1` (read nowhere) and `CD.needsNchApi: 1`; lines 49-52 log an error when `NCH.apiVersion` is lower or missing.
    - Introduced in c36dfc4 (Mid 1.1.03). The docs make it a rule for callers: [creative_delight.md](creative_delight.md) line 478 ("a caller checks it", 10.6), line 505 and the 10.3 row at line 862.
-   - Tests depend on it: `tools/creative_delight_test/suite/` (`cdtest_startup.js:7`, `cdtest_probe.js:50` asserts `apiVersion >= 1`, `cdtest_client.js:2`) and [scratch_queue.md](testing/scratch_queue.md) SQ-CDT-02 expects "NCH apiVersion 1".
+   - Tests depend on it: `tools/creative_delight_test/suite/` (`cdtest_startup.js:7`, `cdtest_probe.js:50` asserts `apiVersion >= 1`, `cdtest_client.js:2`) and `scratch_queue.md` (removed 2026-12-01) SQ-CDT-02 expects "NCH apiVersion 1".
    - The uncommitted `NCH.replaceItems` addition (item merges) does not touch the gate and is clean.
    - Fix: remove `apiVersion` from NCH and CD, the check in `cd_core.js`, the cdtest assertion and the SQ-CDT-02 wording, and rewrite creative_delight.md 10.6 to "CD and Creative Common ship together; the mods.toml range is the only check".
 2. **Creative Delight checks for Creative Common's loader class.** **FIXED 2026-10-27** (section 9). Reinvent. `CreativeDelight.java:42-47` does
@@ -425,7 +425,7 @@ grep -rnP "[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]" --include=*.js --include=*.ja
 
 ## 8. In-game test suite
 
-Each fix adds its checks here as `PH-NN` (and to [scratch_queue.md](testing/scratch_queue.md) for server
+Each fix adds its checks here as `PH-NN` (and to `scratch_queue.md` (removed 2026-12-01) for server
 checks) in the session it is made.
 
 **3.3 helper coverage (2026-10-27).** PH-01 to PH-04 are server checks in the scratch queue (boot log, recipe and tag

@@ -158,7 +158,7 @@ directly eat a whole can; a dedicated-server client guesses nothing for a last-s
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-CNG-03o, -01, -03, -04, -04b, -02.
 
 Servings: FO-14 to FO-22 ([food.md](food.md)). Can recipes and removals: CP-01 to CP-14 ([can_parity.md](can_parity.md)).
-Golem: R4-07 ([plan_1.0.4.md](plan_1.0.4.md)). Repack: CN-07 to CN-09 (section 9).
+Golem: R4-07 ([plan_1.0.4.md](plans_archive/plan_1.0.4.md)). Repack: CN-07 to CN-09 (section 9).
 
 - [ ] **CN-01 Generated can:** JEI on a generated soup can (e.g. canned beef stew) -> its canning recipe; eat one serving
   -> the stew's food value, `Servings: x / y` drops by one.

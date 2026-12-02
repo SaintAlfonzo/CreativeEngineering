@@ -5,7 +5,8 @@ description: Scratch server and client testing - write or refresh scratch queue 
 
 # Scratch test
 
-Files: queue [scratch_queue.md](../../../feature_writeup/testing/scratch_queue.md), run docs
+Files: (the standing queue, scratch_queue.md and testing/rows/*.qb, was removed 2026-12-01; open test needs are in the
+TODO rows' `tests` and `log` fields), run docs
 `feature_writeup/testing/scratch_run_<date>.md`, runner claim [RUNNER.md](../../../feature_writeup/testing/RUNNER.md),
 gotchas [gotchas.md](gotchas.md) (read its "Before the first boot" section before booting, and the rest when anything
 odd happens). Tools: `tools/scratch_query/` (prep_srv.sh, qrun.py, game_jvms.sh, sp_world.py, qprescreen.py (probable batch
@@ -129,8 +130,7 @@ date", "collect queued tests".
    resource pack bench or a row over 30 min; client rows need no tag), one `@@text`
    intro line naming the jar or config state it targets, then `@@table` (or `@@table world` when the second column
    names the world a row needs) and the rows. Format: `qrows.py` docstring.
-   Then `python3 tools/scratch_query/qrows.py render` writes the section into scratch_queue.md (never edit inside the queue's
-   generated blocks). Rows the owner wants first: say so in the hand-over (`qrun.py plan --code CODE`).
+   (`qrows.py render` and scratch_queue.md were removed 2026-12-01.) Rows the owner wants first: say so in the hand-over (`qrun.py plan --code CODE`).
 3. **Row format**: `## ID | short title`, then the table cells `@group`, `@commands`, `@pass`, `@fails` (one line
    each, as `| ID | Group | Commands | Pass | If it fails |` shows them), then the row's qrun steps. Write the steps
    now when you can (they are written once and every later run uses them); otherwise `@draft <why>` and the first

@@ -167,12 +167,12 @@ Lightman's Currency's cashier maps and Cloud Storage's balloon salesman maps sea
 thread when the offer was made: a 60 s freeze until the watchdog killed the server on a scratch run. `AsyncMapTrades`
 (with `LCItemsForMapTradeMixin`, `CSSellingMapMixin`) does what Async Locator does for vanilla maps: hand out a
 "Working..." map at once, search on Async Locator's thread, then fill the map in (and apply each mod's lock or
-color). See [locate.md](locate.md) and [plan_1.0.3.md](plan_1.0.3.md) AM.
+color). See [locate.md](locate.md) and [plan_1.0.3.md](plans_archive/plan_1.0.3.md) AM.
 
 ### 2.14 to 2.17
 
 - **2.14 Exposure:** login kick ("input is null") and a missing Polaroid refmap; fixed in the exposureBackport `-02` jar
-  ([exposure.md](exposure.md), [plan_1.0.4.md](plan_1.0.4.md) XK, RF).
+  ([exposure.md](exposure.md), [plan_1.0.4.md](plans_archive/plan_1.0.4.md) XK, RF).
 - **2.15 Lightman's Currency tooltips:** LC passes tooltips around as plain text lines, so AppleSkin (which needs the
   item) drew nothing. `LightmansTooltipStacks` tags each line with its stack and hands it back when LC draws it
   ([tooltips.md](tooltips.md)).
@@ -417,7 +417,7 @@ reobfuscated with no refmap).
 - **F4. Thread-safe random hides the culprit.** The off-thread code using `Level.random` was never identified; the fix
   makes it safe, but the same code may misbehave elsewhere. Hunt tool added 2026-10-26: config
   `debug.level_random.probe` (default off) swaps in `LevelRandomProbe`, which logs `[LevelRandomProbe]` stack traces of
-  off-thread callers (max 20 distinct). Test SQ-LR-01 in [scratch_queue.md](testing/scratch_queue.md). Close F4 once a
+  off-thread callers (max 20 distinct). Test SQ-LR-01 in `scratch_queue.md` (removed 2026-12-01). Close F4 once a
   caller is named and fixed, or a long probe session logs none.
 - **F5. Banner compat textures need a jar rebuild** for a new pattern mod: both generators write Creative Common resources,
   so they're deliberately not in `/cdevgen` (`generators.json` `_readme`).

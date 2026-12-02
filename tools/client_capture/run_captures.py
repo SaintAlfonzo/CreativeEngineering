@@ -54,7 +54,6 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 INST = os.path.abspath(os.path.join(HERE, "../.."))
 SPECS = os.path.join(INST, "feature_writeup/testing/capture_specs")
-QUEUE = os.path.join(INST, "feature_writeup/testing/scratch_queue.md")
 OUT = os.environ.get("CE_CAPTURE_OUT") or os.path.join(INST, "test_captures/judgement")  # env: offline tests
 GAME = os.path.expanduser("~/.cache/ce_capture/game")
 DRIVER_JAR = os.path.join(INST, "development/creativeDevtools/build/libs/creativedevtools-1.0.0.jar")
@@ -200,12 +199,7 @@ def resolve_each(groups):
 
 def check(groups):
 	tests, errors = resolve_each(groups)
-	queue = open(QUEUE).read()
 	warn = []
-	for t in tests:
-		for c in t["covers"]:
-			if f"| {c} |" not in queue:
-				errors.append(f"{t['id']}: covers {c}, which is not a queue row")
 	for t in tests:
 		hit = subprocess.run(["grep", "-rqw", "--include=*.md", t["id"], os.path.join(INST, "feature_writeup")])
 		if hit.returncode:

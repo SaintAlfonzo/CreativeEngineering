@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Optional-mod reference audit (feature_writeup/plan_bugfix_1114.md 5.2; results in creative_split.md 7.21).
+"""Optional-mod reference audit (feature_writeup/old_plans_need_execute/plan_bugfix_1114.md 5.2; results in creative_split.md 7.21).
 
 A plain lint: reads the in-tree sources and the installed jars, not the dumps, so it is not in generators.json.
 

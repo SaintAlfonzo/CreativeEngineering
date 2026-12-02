@@ -6,7 +6,8 @@ with run ids or dates in brackets as provenance. New findings go under the match
 (skill step B5.4), never in a per-run section. A line starting "Enforced:" names the check that now catches it; "partly
 checked" means the rule still applies beyond what the tool catches. The queue's own "Setup notes" (config keys,
 defaultconfigs, no-player gaps, KubeJS renames) are in
-[scratch_queue.md](../../../feature_writeup/testing/scratch_queue.md) under "World groups"; read both.
+the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git history:
+`git log --diff-filter=D -- feature_writeup/testing/scratch_queue.md`, then `git show <commit>^:<path>`); read both.
 
 ## Server prep, jars and mod sets
 - A non-target own jar whose installed build breaks every boot (r1125pub: Creative Delight's rabbit trap, `Failed to load datapacks`, logged only in debug.log as an NPE in `SimpleJsonResourceReloadListener.prepare`): `OVERRIDEJARS="path"` in the drive's env makes prep_srv.sh copy the last good build over it; `run_captures.py serve --jar PATH` does the same for a client. Keep the jar in the run folder, report the bug, defer the rows that need the new build (r1125pub).

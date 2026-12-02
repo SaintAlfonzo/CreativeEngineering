@@ -405,7 +405,7 @@ TreeChop ship WTHIT plugins.
 ## 7. In-game test suite
 
 Line-specific tests elsewhere: BR-44 to BR-47 ([blockrunner.md](blockrunner.md)), CR-59 to CR-66
-([crops.md](crops.md)), R4-08 to R4-10 ([plan_1.0.4.md](plan_1.0.4.md)), AL-91 to AL-96 (coaster,
+([crops.md](crops.md)), R4-08 to R4-10 ([plan_1.0.4.md](plans_archive/plan_1.0.4.md)), AL-91 to AL-96 (coaster,
 [alcohol.md](alcohol.md)). Commands below assume creative and a cheat-enabled world (or a server console).
 
 **Wiring**

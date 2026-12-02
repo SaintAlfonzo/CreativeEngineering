@@ -1,4 +1,4 @@
-"""Pass-through blocks, PT- (feature_writeup/plan_passthrough.md 7.2; perf_suite.md 5.1). Flat lab, one site per
+"""Pass-through blocks, PT- (feature_writeup/plans_archive/plan_passthrough.md 7.2; perf_suite.md 5.1). Flat lab, one site per
 scene and per switch state: each scene runs twice, `a` with [surface.passthrough] enabled = true and `b` with false
 (set over RCON with /cdevbench passthrough enabled, Creative Devtools), on two identical sites so nothing carries over.
 Compare a against b in summary.md (same group, same window). Budget (plan 7.2): under 0.5 ms added mean tick time at

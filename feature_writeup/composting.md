@@ -1,7 +1,7 @@
 # Composting: the pack's composter table, rules, values and exclusions
 
 The 12 wooden composters are Creative Delight content since 2026-11-24 (moved from Creative Common in the wave 2 carve,
-[plan_wave2_publish.md](plan_wave2_publish.md) W2-9; [creative_delight.md](creative_delight.md)).
+[plan_wave2_publish.md](old_plans_need_execute/plan_wave2_publish.md) W2-9; [creative_delight.md](creative_delight.md)).
 
 Test prefix `CM-` (the backlog proposed `CP-`, which [can_parity.md](can_parity.md) already uses).
 
@@ -209,7 +209,7 @@ Use a composter and watch its level; or read `/dumpcompost`.
 
 - By 2026-09-27 (initial git commit): engine, rules, exclusions, `compost_values.js` generated from the first
   `/dumpcompost`, the dump and the generator; shipped with 1.0.3.
-- 2026-10-02: values merged for the 1.0.4 mods ([plan_1.0.4.md](plan_1.0.4.md) DR).
+- 2026-10-02: values merged for the 1.0.4 mods ([plan_1.0.4.md](plans_archive/plan_1.0.4.md) DR).
 - 2026-10-18: this writeup; findings F1 to F4; tests CM-01 to CM-08. No code changed.
 - 2026-10-19: the Brewin' 4.5.0 port's four chances (kimchi, pickled pickles, quiche, quiche slice) added by hand as
   rows ([alcohol.md](alcohol.md) 10.16); 688 values. Not deployed yet.

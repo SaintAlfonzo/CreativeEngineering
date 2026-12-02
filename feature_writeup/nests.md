@@ -383,7 +383,7 @@ Since M8 (2026-11-04, plan_cb_publish.md 3b) the code is Creative Delight's Incu
   ever deployed under its old id (1.0.2), so the remap matters for emu nests already placed in the world (NE-12).
   Both jars booted in single player 2026-10-11 without errors.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged.
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged.
 - 2026-10-23: 1.1.0, goose golden egg for the Vintage Delight port (3.11, config `goldenEggChance`). Built,
   `DropSpot` logic test 9/9; not in `mods/`. NE-15, NE-16 added.
 - 2026-10-25: the goose lays the Golden Egg as a block (`GoldenGooseEgg.lay`, `DropSpot.pickBlock`); item only

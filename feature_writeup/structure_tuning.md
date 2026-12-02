@@ -4,7 +4,7 @@ Test prefix **ST-** · Last updated **2026-10-22** · Overall status **DEPLOYED,
 plan 7.4 went out INCOMPLETE with pack 1.0.6 (2026-10-14); fixes from the 8.0 scratch run with 1.0.7 (2026-10-18) and 1.0.8
 (2026-10-19); earth fill on water, camp plinths and metas off coasts (7.5) with 1.0.9 (2026-10-19). The scratch run
 8.0.1 to 8.0.10 finished 2026-10-19 ([testing/structures/00_plan.md](testing/structures/00_plan.md)); the client list
-(8.0.11) is still to run. The 1.0.6 open bugs and switches are in [plan_1.0.6.md](plan_1.0.6.md) 2.1 and 2.2. Older parts: DEPLOYED, in-game test pending (structure groups
+(8.0.11) is still to run. The 1.0.6 open bugs and switches are in [plan_1.0.6.md](plans_archive/plan_1.0.6.md) 2.1 and 2.2. Older parts: DEPLOYED, in-game test pending (structure groups
 replaced the per-set + multiplier model on 2026-09-27 evening; jar in `mods/`, needs a rejoin: ST-17 onward). Ground
 matching (3.8), the CEConfig `[worldgen]` section with its debug density (3.9) and `/cdevplace` (3.10) are DEPLOYED
 2026-09-27 (jar md5 729953e6); the structure lines, live-set check and `/cdevplace` ran on a scratch dedicated server, your client not yet: ST-27 to ST-42
@@ -1597,7 +1597,7 @@ town); the offline estimates leave companions out and don't count drops.
 
 ### 3.23 Fixes from the scratch run (2026-10-18, DEPLOYED with 1.0.7)
 
-Six of the open bugs from the 8.0 scratch run ([plan_1.0.6.md](plan_1.0.6.md) 2.1, [testing/structures/](testing/structures/00_plan.md)),
+Six of the open bugs from the 8.0 scratch run ([plan_1.0.6.md](plans_archive/plan_1.0.6.md) 2.1, [testing/structures/](testing/structures/00_plan.md)),
 fixed in Creative Common 1.0.7 and the worldgen data, DEPLOYED with pack 1.0.7 (2026-10-18). All
 of them act on new chunks only.
 
@@ -2306,7 +2306,7 @@ ground remain. No toggle. Test: ST-335.
   stone all round, none hangs over the void; spikes still generate inland (a cluster has several).
 
 **Waystone glowstone swapped (2026-11-16; Creative Worldgen, built and installed, not run; `structures/contents #9`,
-R16, [plan_small_fixes_1116.md](plan_small_fixes_1116.md) P5; ST-336):** a third swap file,
+R16, [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) P5; ST-336):** a third swap file,
 `kubejs/generation_scripts/worldgen/misc_block_swaps.json`, hand-written in the `TemplateBlockSwaps` format (template,
 position, from, to) for one-off swaps that no scan produces; `TemplateBlockSwaps.CONFIGS` (Creative Worldgen) reads it
 after `meat_block_swaps.json` and `nether_block_swaps.json`. Its two entries turn the glowstone at [2, 0, 3] under the
@@ -3785,8 +3785,8 @@ estimates, the harsh/ordinary ratio in ST-185 skipped). Every correctness part s
   `test_worldgen_tools.sh`: fit count 190 (the corn maze), a ModList stub for the biome tuner cache test, and the
   catalog snapshot reads a pre-11-10 dump's `creativeengineering` structures as `creativeworldgen`.
 
-- **2026-11-02 late: worldgen edit plan steps 3 to 5 ([plan_worldgen_edit.md](plan_worldgen_edit.md)).** Meta part flag `punch` (3.16): an AE2 meteorite part gets crater type NONE plus a `MetaPunchPiece` shaft up through the pieces placed before; the struck desert pyramid uses it at distance [0, 4] (`metas #12`). Free-standing `ae2:meteorite` starts: 40 % surface, 30 % underground, 30 % 16 to 96 blocks up, moved ones without a crater (`AeMeteoriteHeightMixin`, `MeteoriteHeights`; metas keep the surface). Meta `meta/waystone_ruins` (share 0.2 on small ruins) with part `creativeengineering:waystone_ruin_part` (no structure set). Shares: camp ruin metas 0.25 [0.15], great tower siege 0.30 [0.50], meteor shower 0.33 [0.50]. Spawn box `end_tower`; probes: the lone birch tower and every siege part already resolve to the right box (`contents #6`, `pillagers #6`). This code moved to Creative Worldgen in the wave 5 carve the same evening. Tests SQ-WGE-09 to -15.
-- **2026-10-19:** the 3.23 fixes went out in pack 1.0.7 (DEPLOYED 2026-10-18 19:43; [plan_1.0.7.md](plan_1.0.7.md) SF):
+- **2026-11-02 late: worldgen edit plan steps 3 to 5 ([plan_worldgen_edit.md](old_plans_need_execute/plan_worldgen_edit.md)).** Meta part flag `punch` (3.16): an AE2 meteorite part gets crater type NONE plus a `MetaPunchPiece` shaft up through the pieces placed before; the struck desert pyramid uses it at distance [0, 4] (`metas #12`). Free-standing `ae2:meteorite` starts: 40 % surface, 30 % underground, 30 % 16 to 96 blocks up, moved ones without a crater (`AeMeteoriteHeightMixin`, `MeteoriteHeights`; metas keep the surface). Meta `meta/waystone_ruins` (share 0.2 on small ruins) with part `creativeengineering:waystone_ruin_part` (no structure set). Shares: camp ruin metas 0.25 [0.15], great tower siege 0.30 [0.50], meteor shower 0.33 [0.50]. Spawn box `end_tower`; probes: the lone birch tower and every siege part already resolve to the right box (`contents #6`, `pillagers #6`). This code moved to Creative Worldgen in the wave 5 carve the same evening. Tests SQ-WGE-09 to -15.
+- **2026-10-19:** the 3.23 fixes went out in pack 1.0.7 (DEPLOYED 2026-10-18 19:43; [plan_1.0.7.md](plans_archive/plan_1.0.7.md) SF):
   status lines updated. Nothing in this area changed for 1.0.8. ST-191 to ST-198 still pending.
 - **2026-10-18: six bugs from the scratch run fixed in source (3.23), for Creative Common 1.0.7, not built.** User: "tackle
   the structure and locate bugs in section 3" (TODO.md 3). Found the cause of the per-restart village layouts (pool
@@ -3799,7 +3799,7 @@ estimates, the harsh/ordinary ratio in ST-185 skipped). Every correctness part s
   tuning as incomplete in this release". The 1.0.6 payload (update from 1.0.4) carries Creative Common 1.0.6 (12:44 rebuild of the
   01:28 source the Phase 3/4 scratch runs used) and all worldgen data through 7.4. Open bugs at staging: ground match over
   deep structures, beach/river/swamp driftwood, cave biomes missing from `land/any`, earth fill blind to stone bases,
-  undead castle cancels, census all "known", ST-135; Phases 5 to 10 not run. See [plan_1.0.6.md](plan_1.0.6.md) 2.1.
+  undead castle cancels, census all "known", ST-135; Phases 5 to 10 not run. See [plan_1.0.6.md](plans_archive/plan_1.0.6.md) 2.1.
 - **2026-10-14: plan 7.4 built** (milestone M1 of the structure testing run, feature_writeup/testing/structures/).
   Campsite Structures' 6 features -> real `remote` structures (passive); Camps. Castles. Carriages. 2.3.4 ported to
   `kubejs/data/eugene` (porter: single quotes, unpacked dirs, 1.20 block remaps, absent-mod entities stripped,

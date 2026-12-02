@@ -134,7 +134,7 @@ its `removeBlock`. The port removes leaves in `tick`, so that hook never fired. 
 same IW method after the port's `removeBlock` (IW's chance `spawn_entity_from_decay` 0.3, its blacklist, a 1-5 layer
 pile in the leaf's place that then falls, the falling-leaves particles). Switch: `[leaf_decay] leafPiles` (default
 true). How tall a pile must be to slow you: since 2026-11-15 `[surface.passthrough.leaf_pile] minLayers` (default 4, shared
-with Twigs bamboo leaves; the pass-through `leaf_pile` tier, [plan_passthrough.md](plan_passthrough.md) 3.1). Until
+with Twigs bamboo leaves; the pass-through `leaf_pile` tier, [plan_passthrough.md](plans_archive/plan_passthrough.md) 3.1). Until
 then `[leaf_piles] slowFromLayers` and `mixin/LeafPileSlowMixin` (both removed; an old value is carried on boot by
 `surface/LeafPileMigration`). The WTHIT Walk Through line uses the same value. The server sends its values to clients.
 
@@ -273,7 +273,7 @@ dead.
 
 ### 2.10 Squid and cachalot whales (added 2026-11-02, TODO `mobs/tweaks #18`; reworked 2026-11-24, `creative-compat-publish #9`)
 
-Owner ruling W17 (2026-11-23, [plan_wave1_publish.md](plan_wave1_publish.md); supersedes the 2026-11-02 flee tuning and
+Owner ruling W17 (2026-11-23, [plan_wave1_publish.md](plans_archive/plan_wave1_publish.md); supersedes the 2026-11-02 flee tuning and
 its `[giant_squid]` config, which is gone):
 
 - **Squid and glow squid flee cachalot whales.** A vanilla squid or glow squid in water swims away from any Alex's Mobs
@@ -288,7 +288,7 @@ Creative Compat: `AmGiantSquidAvoidWhalesMixin` (cancels the goal's `canUse`, ga
 `mobs/SquidsAndWhales` (goals added on `EntityJoinLevelEvent`, server side, registered only with Alex's Mobs loaded).
 The radii are fixed (16, 24, 12); no config. Queue: SQ-MT-04 to -06 (SQ-PSM-08 superseded).
 
-### 2.11 Iron golem farm cooldown (added 2026-11-16, R2, [plan_small_fixes_1116.md](plan_small_fixes_1116.md) P6)
+### 2.11 Iron golem farm cooldown (added 2026-11-16, R2, [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) P6)
 
 A village that loses iron golems fast stops summoning new ones for a while; it replaces Quark's "Disable Iron Farms"
 nerf, which stays off (2.13). Creative Compat `mobs/GolemCooldown` (SavedData `creativecompat_golem_cooldown`, one per

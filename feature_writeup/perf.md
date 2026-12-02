@@ -138,7 +138,7 @@ command line alone; with several servers running it asks for `-ServerPid`.
 ### 3.5 Server report: `report.sh` on the server, `ingest_report.py` here
 
 One command on the server gathers everything a crash or lag investigation needs into one archive; one command
-here turns it into a start page. Designed in [plan_1.0.3.md](plan_1.0.3.md) section 2 (PR).
+here turns it into a start page. Designed in [plan_1.0.3.md](plans_archive/plan_1.0.3.md) section 2 (PR).
 
 **`server/perf/report.sh [window] [tag]`** (default window 30m) -> `perf/reports/<date>-<time>[-tag].zip`
 (`.tar.gz` without `zip`). The table of contents is in `server/perf/README.md`. Behaviour:
@@ -239,7 +239,7 @@ Closes the blind spots of sampling (section 4) with measured times. Creative Com
   table on a synthetic 20 s recording and still renders a 1.0.x recording with a note. Mixin application, the SRG
   targets in a live JVM and the overhead need the scratch server (SQ-PF).
 
-### 3.7 Markdown report and `sp.sh wait` (2026-11-29, T1 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #14`)
+### 3.7 Markdown report and `sp.sh wait` (2026-11-29, T1 of [plan_load_tick_perf.md](old_plans_need_execute/plan_load_tick_perf.md) 3b, TODO `performance-and-server #14`)
 
 `perf_report.py` writes `perf/reports/<name>.md` next to the HTML report (unchanged; `--no-html` skips it). Code:
 `tools/perf/report_md.py`. Sections, in order:
@@ -313,7 +313,7 @@ Tests:
 - [ ] **PF-24 `sp.sh wait` live:** recording from attach to exit, sidecar written twice, both reports built, the
   Loading section covers the stages after the attach (CQ-PF-03).
 
-### 3.8 Server tick hooks, normal and deep level (2026-11-29, T2 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #15`)
+### 3.8 Server tick hooks, normal and deep level (2026-11-29, T2 of [plan_load_tick_perf.md](old_plans_need_execute/plan_load_tick_perf.md) 3b, TODO `performance-and-server #15`)
 
 Measured times for the parts of the server tick that 3.6 only saw in CPU samples. Code in Creative Common
 `perf/` (`PerfTickEvents` the events, `PerfT2` switching, levels and the per-second flush, `PerfTimer` nested timers,
@@ -392,7 +392,7 @@ Tests:
 - [x] **PF-28 Deep level live:** `/cdevperf deep 60`, the window and cost in the report, the deep tables (SQ-PF-15). PASS r1129pf 2026-11-29.
 - [x] **PF-29 Normal-level cost A/B:** within run-to-run noise (SQ-PF-16). PASS r1129pf 2026-11-29 after the listener stride fix (db1d73598): mean tick 18.5, 17.2 ms on vs 17.0, 16.8 ms off; before it 19.8, 19.1 vs 17.0, 16.2.
 
-### 3.9 Loading events and recording from launch (2026-11-29, T5 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #18`)
+### 3.9 Loading events and recording from launch (2026-11-29, T5 of [plan_load_tick_perf.md](old_plans_need_execute/plan_load_tick_perf.md) 3b, TODO `performance-and-server #18`)
 
 Measured times for loading, which 3.7's Loading section only had from log lines and samples. Code in Creative Common
 `perf/` (`PerfLoadEvents` the events, `PerfLoad` the logic, `PerfLoadStages` the stage marks on both sides) and
@@ -459,7 +459,7 @@ Tests:
 - [ ] **PF-32 Client from launch:** `sp.sh launch-args`, the whole timeline from JVM start to ready, JEI plugins and
   filter parts (CQ-PF-05). partial r1129pf 2026-11-29: the capture client records from JVM start (eval_client.py), Loading timeline, JEI steps, plugins and filter parts all filled; `sp.sh launch-args` itself not used (the owner's launcher config is not edited unattended).
 
-### 3.10 World generation and lighting (2026-11-29, T3 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #16`)
+### 3.10 World generation and lighting (2026-11-29, T3 of [plan_load_tick_perf.md](old_plans_need_execute/plan_load_tick_perf.md) 3b, TODO `performance-and-server #16`)
 
 Measured times for chunk generation and the light engine, which 3.6 to 3.8 only saw as the `Worker-Main` share of the
 samples and vanilla's `minecraft.ChunkGeneration`. Code in Creative Common `perf/` (`PerfGenEvents` the events, `PerfGen`
@@ -535,7 +535,7 @@ Tests:
 - [x] **PF-39 Launch switch:** named density functions timed, no codec exception (SQ-PF-20). PASS r1129pf 2026-11-29.
 - [x] **PF-40 Normal-level cost A/B:** pregen rate within run-to-run noise (SQ-PF-21). PASS r1129pf 2026-11-29: 729 chunks in 57, 54 s with the hooks, 55, 53 s without (same-setting spread 2 to 3 s).
 
-### 3.11 Client frames (2026-11-29, T4 of [plan_load_tick_perf.md](plan_load_tick_perf.md) 3b, TODO `performance-and-server #17`)
+### 3.11 Client frames (2026-11-29, T4 of [plan_load_tick_perf.md](old_plans_need_execute/plan_load_tick_perf.md) 3b, TODO `performance-and-server #17`)
 
 Measured frame times on a client, which 3.7's Client frames section only had from render-thread samples. Code in
 Creative Common `perf/` (`PerfFrameEvents` the events, `PerfFrames` the logic, `PerfMixinScan` the other-mixin names),
@@ -936,7 +936,7 @@ list or call `contains`.
   Armor Trims lists; `contains` answers from a set. Same entries and order as Armor Trims builds.
 
 Tests: SQ-ATC-01 to -04 (scratch server, probe `tools/armor_trims_cache_test/atc_probe.js`), CQ-ATC-01 to -03
-(client, JEI start time and trim rendering) in [scratch_queue.md](testing/scratch_queue.md).
+(client, JEI start time and trim rendering) in `scratch_queue.md` (removed 2026-12-01).
 
 ### 10.4 Fix for finding 6: horse walks (built 2026-10-27; scratch 2026-10-27 found `level.players()` broken, fixed; player check PASSED on a bot 2026-10-28, SQ-HT-02 / -03)
 
@@ -948,7 +948,7 @@ Before: 16 Rhino calls per tick per script, and a full entity walk of every load
 1 call per tick per script, which returns at the modulo check on all but one tick per interval.
 Side effect: a horse in a loaded dimension with no player in it (spawn chunks, chunk loaders) no longer gets the
 effect or the repair until a player enters. The player-slot passes (`PlayerEvents.tick`) are unchanged.
-Tests: SQ-HT-01 to -03 in [scratch_queue.md](testing/scratch_queue.md), AE-11 / AE-12 in game.
+Tests: SQ-HT-01 to -03 in `scratch_queue.md` (removed 2026-12-01), AE-11 / AE-12 in game.
 
 ### 10.5 CTM model bake (finding 8, investigated 2026-10-27; CTM removed 2026-10-27, out of 1.1.04)
 
@@ -972,7 +972,7 @@ Options were: remove CTM (those two blocks lose connected textures, about 20 s b
 `getMaterials` / `getDependencies` per unbaked model inside `onModelBake`. No 1.19.2 Forge replacement found.
 
 **Done 2026-10-27: CTM removed.** Jar moved to `disabledmods/`, `mod_sides.md` row deleted, `pack/manifest.json` and
-`MODLIST.md` regenerated (412 mods). Test: CQ-CTM-01 in [scratch_queue.md](testing/scratch_queue.md).
+`MODLIST.md` regenerated (412 mods). Test: CQ-CTM-01 in `scratch_queue.md` (removed 2026-12-01).
 
 ### 10.6 Fix for finding 5: no drops from first-tick water (built 2026-10-27, scratch server PASSED 2026-10-27)
 
@@ -1013,7 +1013,7 @@ items.
 Side effects: inside the window a player's water, or any block a fluid tick breaks there, also drops nothing (only in
 never-visited land). Not covered: drops from later scheduled block ticks (sugar cane, cactus, bamboo checking their
 support a tick after the flow), and the falling gravel and sand from generated `block_ticks`.
-Tests: SQ-FTW-01 to -05, CQ-FTW-01 in [scratch_queue.md](testing/scratch_queue.md); count with
+Tests: SQ-FTW-01 to -05, CQ-FTW-01 in `scratch_queue.md` (removed 2026-12-01); count with
 `python3 tools/perf/eval/entity_census.py WORLD`.
 
 ### 10.7 Finding 4 traced: EarthFill and the noise stage (investigated 2026-10-27; options 1-4 built, 10.8)
@@ -1078,7 +1078,7 @@ structures 1.1%, and an unknown part of `JigsawStructure` (2.1%, assembles befor
 
 Owner decision 2026-10-27: build options 1-4, the cliffs change to terrain accepted. Option 5 is NOT TO BE BUILT (owner decision 2026-10-27: small gain, touches the determinism contract; TODO
 `perf #13`). Status: BUILT, installed 2026-10-27 15:14, scratch server PASSED 2026-10-27 except SQ-WGP-06 (cliffs alone) and the client rows
-(SQ-WGP-01 to -08, CQ-WGP-01/-02 in [scratch_queue.md](testing/scratch_queue.md)).
+(SQ-WGP-01 to -08, CQ-WGP-01/-02 in `scratch_queue.md` (removed 2026-12-01)).
 
 | Option | What was built | Exact? | Switch |
 |---|---|---|---|
@@ -1100,7 +1100,7 @@ igloo 0 in both. No family shifts one way, so grid 4 is kept.
 ### 10.9 Measured on scratch servers: did the fixes help? (2026-10-27 evening)
 
 Yes. Same seed, square, jar set and machine as the 10.1 evaluation; one scratch server per world, one at a time
-(`tools/perf/eval/wgp_run.sh`, series and group A run in [testing/scratch_queue.md](testing/scratch_queue.md) Run log).
+(`tools/perf/eval/wgp_run.sh`, series and group A run in `scratch_queue.md` (removed 2026-12-01) Run log).
 Jar: Creative Common 1.1.03 built 13:45 (options 1-4, Armor Trims cache, first-tick water), installed 15:14 and hard-linked
 into every world, so all seven ran the same build. DH on in all. `wgp_old` = every new option off and first-tick water
 off: the same-day "before"; `wgp_new` = as shipped.
@@ -1467,7 +1467,7 @@ queue runs driven through `scratch_server.sh` only. Servers the suite owns (`srv
 | `collect.sh` (background, every 5 s): per boot `boots/NN_level/meta.env` (start, level, type, seed, jar-list hash, JVM args), `proc.tsv` (CPU seconds, RSS, threads), `latest.log` every 30 s; at exit it moves `perf/exit/hotspot-pid-PID-*.jfr` in (or copies the left-over `jfr-repo` folder), with the console tail and crash reports | BUILT; first live use is the next bulk run |
 | `session_report.py`: per boot `perf_report.py` HTML and `ticks.tsv` (ServerTick, ChunkWait, slow KubeJS); `summary.md` / `summary.json` with boots (launch to Done, `Done (`, KubeJS recipe event, RSS, how it ended), segments by mark (tick median / p95 / max / over 50 ms, busy %, CPU cores, chunk waits, slow KubeJS calls, change against a baseline session) and every tick over 50 ms with the commands sent in the 60 s before (`summary.json`, `worst_ticks.tsv`; `summary.md` shows the 50 longest; the cap of 25 was lifted 2026-10-28, owner: summaries never capped); malformed `proc.tsv` rows skipped | BUILT; first live run 2026-10-28 (session `q1028`, 8 boots: collector, exit-recording move, killed-boot `repo/` copy and segment stats all worked; run `report` between boots to keep the summary current) |
 
-How to use it in a bulk run: [testing/scratch_queue.md](testing/scratch_queue.md), "Perf session". Output in
+How to use it in a bulk run: `scratch_queue.md` (removed 2026-12-01), "Perf session". Output in
 `perf/sessions/<name>/` (untracked). The collector never parses while a server is up (that would load the CPU it
 measures); run `report` after the last server stops. Segments assume one scratch server at a time (the
 one-JVM rule); a mark applies to whichever server is up.
@@ -1840,7 +1840,7 @@ work) cut the "via portals" share, fog color sampling most of all.
 
 Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.2): SQ-HT-02 BATCH-FAULT (not judged: scratch server spawn-animals=false discards summoned horses; needs @@prep spawn-animals=true on HT.qb section 1, rerun in R2); SQ-IPO-01 BATCH-FAULT (not judged, stale 770,959 baseline in the shell guard, now the 2^20 ceiling, rerun queued); SQ-IPO-02 BATCH-FAULT (not judged: no truss formed at 2706 -57, needs Immersive Posts truss mechanics, rewrite pass).
 
-## 20. World load and server tick fixes (2026-11-29, [plan_load_tick_perf.md](plan_load_tick_perf.md))
+## 20. World load and server tick fixes (2026-11-29, [plan_load_tick_perf.md](old_plans_need_execute/plan_load_tick_perf.md))
 
 Design, baseline and rulings are in the plan; status in the TODO rows `performance-and-server #9` to `#11`.
 
@@ -1876,7 +1876,7 @@ Design, baseline and rulings are in the plan; status in the TODO rows `performan
     nested Spice of Life configs' `matchesAnyPattern(id, patterns)` answered once per item id and pattern list (keyed by
     the list's identity, which Forge's ConfigValue cache replaces on load and reload), cleared on `onConfigReload`.
 
-Measured 2026-11-29 (r1129pf, numbers in [plan_load_tick_perf.md](plan_load_tick_perf.md) 4.1): server start to join
+Measured 2026-11-29 (r1129pf, numbers in [plan_load_tick_perf.md](old_plans_need_execute/plan_load_tick_perf.md) 4.1): server start to join
 56 -> 12 s, command functions 10.3% -> 0.1%, Room For Two hook gone from the sampled mods; P4 gave no measurable JEI
 gain (filter about 12 s either way, JEI start 1 to 2 s slower on the perf hold jars).
 

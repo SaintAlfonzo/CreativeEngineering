@@ -1,6 +1,6 @@
 # Namespace moves: what is left after the Creative Delight rename (2026-11-10)
 
-Status: INSTALLED 2026-11-10 21:20 (section 6: steps 0 to 7, every jar; boot and exit PASS b1110; SQ-NSM old-save rows run r1111 2026-11-11: -02, -03, -09 PASS, -10 PASS server part, -05 and -07 PARTIAL; -01, -04, -08, CQ-NSM-01 not run). Rule and method: [plan_cd_namespace.md](plan_cd_namespace.md) section 0
+Status: INSTALLED 2026-11-10 21:20 (section 6: steps 0 to 7, every jar; boot and exit PASS b1110; SQ-NSM old-save rows run r1111 2026-11-11: -02, -03, -09 PASS, -10 PASS server part, -05 and -07 PARTIAL; -01, -04, -08, CQ-NSM-01 not run). Rule and method: [plan_cd_namespace.md](old_plans_need_execute/plan_cd_namespace.md) section 0
 (content, tags and data ids use the namespace of the jar that owns them). TODO row `creativesplit/ids #25` covers the
 other jars; this file is its inventory and execution plan.
 

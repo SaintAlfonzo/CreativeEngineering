@@ -223,7 +223,7 @@ Install the jar first (section 0). Use a new world or unexplored terrain.
   `bee_nests.js`; `bee_nests_baseline.json` stays home (dev-only in `KUBEJS_CLASSES`). Single player with the staged
   files: `6 rules, 44 biomes tuned`, 2 bee-tree features, no errors. Only new chunks change. BN-01 to BN-10 pending.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged.
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged.
 - 2026-10-24: planned from the scratchpad: honeycomb shearing yield (`mobs/bees #3`). No code changed.
 
 ## 9. Starter rules

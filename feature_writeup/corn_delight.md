@@ -102,7 +102,7 @@ Village corn farms: handled elsewhere (not in this plan).
 - SQ-CORN-07 FAIL 2026-12-01 (r1130w2): farmer L2 tortilla trade never offered in 20 farmers (cornbread 8 times) (TODO `largecontent/mod-additions #24`)
 
 In game (client), after installing both jars and a restart. The server halves are queued as SQ-CN in
-[scratch_queue.md](testing/scratch_queue.md): SQ-CORN-00 PASS (r1101 boot), -01 to -03, -05 to -07 PASS r1102b 2026-11-02
+`scratch_queue.md` (removed 2026-12-01): SQ-CORN-00 PASS (r1101 boot), -01 to -03, -05 to -07 PASS r1102b 2026-11-02
 (`perf/runs/r1102b/s2/`; -05 now checks Face + Head only, the mouth tag was dropped), -04 open (rerun with a fake player
 breaking the corn with a knife: SQ-CORN-04b). Client half: CQ-CORN-01 (CORN-01, CORN-05, CORN-06). Both added by the deep scan 2026-11-02.
 

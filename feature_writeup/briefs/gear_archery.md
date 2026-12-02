@@ -24,7 +24,7 @@ A blueprint recipe that lists the same ingredient more than once must be craftab
 once in the helper, not at the call sites.
 
 ### Now
-- **Built 2026-11-16** ([plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P1): `ieBlueprint` merges identical
+- **Built 2026-11-16** ([plan_small_fixes_1116.md](../old_plans_need_execute/plan_small_fixes_1116.md) P1): `ieBlueprint` merges identical
   inputs through `_mergeBlueprintInputs` (neoCraftHelper.js ~2885); headless test `tools/test_nch_blueprint.sh` passes
   (fails 4/9 on the old helper). Tests: [archery.md](../archery.md) AR-19, queue SQ-AR-01, CQ-AR-01. Not run in game.
   The points below describe the state before the fix.

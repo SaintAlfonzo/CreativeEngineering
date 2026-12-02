@@ -1,6 +1,6 @@
 # Yuushya Modelling 2.4.1: jar upgrade and backport report
 
-Written 2026-11-25 as an investigation; phase A of the backport is built since then ([plan_yuushya_backport.md](plan_yuushya_backport.md),
+Written 2026-11-25 as an investigation; phase A of the backport is built since then ([plan_yuushya_backport.md](old_plans_need_execute/plan_yuushya_backport.md),
 status in `mod-integration #29`; the fork replaces the 2.2.0 jar). Before it: `yuushya-modelling-1.19.2-forge-2.2.0.jar` (mod id
 `yuushya_modelling`, item namespace `yuushya`, in `mods/` and `server_mods/`). Newer jar:
 `DecompiledMods/yuushya_modelling-1.20.1-2.4.1.jar` (Forge 47, 1.20.1, built 2026-04-23); a NeoForge 1.21.1 build of
@@ -195,7 +195,7 @@ updated), 7 (changelog family; queue rows after the look-check A11).
 | D7 | History List keeps a per-player list of broken model blocks with their data. | Keep; check it is not written to disk unbounded during the build. | Keep. |
 | D8 | The 1.21.1 build adds one more item (`shape_item`). | Skip; it is not in the 1.20.1 code. | Skip. |
 
-Rulings 2026-11-25 (owner and agent defaults): [plan_yuushya_backport.md](plan_yuushya_backport.md) section 1, R1 to R11.
+Rulings 2026-11-25 (owner and agent defaults): [plan_yuushya_backport.md](old_plans_need_execute/plan_yuushya_backport.md) section 1, R1 to R11.
 
 ## 3. Tests
 
@@ -234,7 +234,7 @@ Drafted for the build; queue rows (`SQ-YMB-`, `CQ-YMB-`) are written when it is 
 - 2026-11-25: investigation written, nothing built. 2.4.1 is 1.20.1/1.21.1 only and its source is not public; MIT,
   backport from the decompiled jar.
 - 2026-11-25: owner asked for a plan for phases A and B, mod id kept, unused parts dropped, all bugs fixed:
-  [plan_yuushya_backport.md](plan_yuushya_backport.md). D4 corrected (the render cache is the Item Block renderer).
+  [plan_yuushya_backport.md](old_plans_need_execute/plan_yuushya_backport.md). D4 corrected (the render cache is the Item Block renderer).
 - 2026-11-25: phase A resources, data and install (plan A8 to A10): 2.4.1 assets without the three R4 textures and the
   Text Block and guidebook assets, data converted to 1.19.2 (B1), bugs B5 and B6 added, `tools/yuushya_data_check.py`
   (run by `tools/test_yuushya_data.sh` in `check_all.py`). The primitive count is 32, not 34.

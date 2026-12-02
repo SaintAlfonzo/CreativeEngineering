@@ -5,7 +5,7 @@ Soils and harvesting mechanics: [crops.md](crops.md). Bell pepper color weights:
 
 ## 0. At a glance
 
-Second wave (rounded bases, no Fortune, own picks, bushes, nether soils, Botany Pots speed): [plan_crop_yields_wave2.md](plan_crop_yields_wave2.md), BUILT 2026-11-14 (jars built, not installed; SQ-SY-14 to -22 queued). Open: adzuki replant on Rich / Fertile Soil (plan 5.1).
+Second wave (rounded bases, no Fortune, own picks, bushes, nether soils, Botany Pots speed): [plan_crop_yields_wave2.md](old_plans_need_execute/plan_crop_yields_wave2.md), BUILT 2026-11-14 (jars built, not installed; SQ-SY-14 to -22 queued). Open: adzuki replant on Rich / Fertile Soil (plan 5.1).
 
 | Part | Status | Where |
 |---|---|---|
@@ -213,7 +213,7 @@ Log line on every script load (boot and `/reload`; the switch values only change
 ## 4. Own picks and nether crops (wave 2, built 2026-11-14)
 
 Replaces the 2026-10-28 nether outline (tries / chance keys, all off), dropped on 2026-11-14 for the owner's rules in
-[plan_crop_yields_wave2.md](plan_crop_yields_wave2.md) 4 and 6.
+[plan_crop_yields_wave2.md](old_plans_need_execute/plan_crop_yields_wave2.md) 4 and 6.
 
 **Own picks.** A pick that drops its produce itself never rolls a loot table. Each pick block's `use` (SRG `m_6227_`)
 drops through `Block.popResource` (`m_49840_`); a `@ModifyArg` on that call hands the stack to
@@ -303,7 +303,7 @@ crop holds only on `#vintagedelight:ghost_pepper_soil`. What it lacked was the s
 
 Scratch run r1115 (2026-11-15, [scratch_run_2026-11-15.md](testing/scratch_run_2026-11-15.md) 8): wave 2 SQ-SY-14 to -21 PASS (`35 crops`, row fixed; sweet potato ripe at `age=5`), CQ-SY-22 PASS (soil tooltips +10 % / +20 %).
 
-Run as SQ-SY-01 to SQ-SY-07 in [testing/scratch_queue.md](testing/scratch_queue.md) (SY-n = SQ-SY-n). All PASS on
+Run as SQ-SY-01 to SQ-SY-07 in `scratch_queue.md` (removed 2026-12-01) (SY-n = SQ-SY-n). All PASS on
 2026-10-28 ([run log](testing/scratch_run_2026-10-28.md)), measured with `tools/soil_yield_probe/sy_probe.js`
 (`/syt roll`, 400 to 1500 loot rolls per case on placed blocks): wheat 1.00 / 1.71 / 1.49 per plant on farmland /
 Rich Farmland / Fertile Soil, carrots 3.71 / 4.42 / 4.20, rice and knife rice extra on Rich Soil only, corn extra on
@@ -313,7 +313,7 @@ Wave 2 is SQ-SY-14 to -22 (queued 2026-11-14; run after -08 to -13).
 
 ## 8. History
 
-- 2026-11-14: wave 2 built ([plan_crop_yields_wave2.md](plan_crop_yields_wave2.md)): bases rounded to 0.5 and moved to
+- 2026-11-14: wave 2 built ([plan_crop_yields_wave2.md](old_plans_need_execute/plan_crop_yields_wave2.md)): bases rounded to 0.5 and moved to
   `soil_yield.json`; Fortune stripped from 77 crop tables; ripe seeds on cucumber and ghost pepper; own-pick soil extra
   (9 mixins); six bushes and five nether crops on the soil list with Rich Soul Soil +33% and Fertile Soul Soil +66%;
   Botany Pots Rich x1.10 (Rich Farmland was x1.25), Fertile Soil x1.20 (new pot soil). Jars built, not installed.

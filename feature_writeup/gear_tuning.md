@@ -268,7 +268,7 @@ unknown until checked (GR-44). Appearance of the kept sets was not checked in a 
 
 ### Findings (2026-10-18)
 
-- **F1.** FIXED 2026-10-19 in Creative Common 1.0.9, DEPLOYED with pack 1.0.9 ([plan_1.0.9.md](plan_1.0.9.md)). **The felsic shield has no config section.** [end_gear.js](../kubejs/server_scripts/equipment/end_gear.js) line 75
+- **F1.** FIXED 2026-10-19 in Creative Common 1.0.9, DEPLOYED with pack 1.0.9 ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). **The felsic shield has no config section.** [end_gear.js](../kubejs/server_scripts/equipment/end_gear.js) line 75
   asks for `CRAFTING.FELSIC_SHIELD`, which `CEConfig.Crafting` doesn't define, so every `/reload` logs
   `[NCH.cfg] no CEConfig.CRAFTING.FELSIC_SHIELD section` and the hardcoded 250 mB / 1 loop / 8 blows apply.
   [shields.md](shields.md) 2.7 lists it as if it were configurable. Fix: add
@@ -278,7 +278,7 @@ unknown until checked (GR-44). Appearance of the kept sets was not checked in a 
   fill; `felsicAssembly(..., hammerBlows, reachMb)` falls back to `mb`; `end_gear.js` passes `reachMb`. Test GR-31. DECIDED 2026-10-29 (owner): split it into two config keys. `felsicAssembly` uses the same mB for the Long Reach fill and the Magic
   Resistance fill; the toml comment says "used in the final filling step". A felsic helmet costs 500 + 500 mB a loop.
   Fix the comment, or split it into two keys.
-- **F3.** FIXED 2026-10-19 ([plan_1.0.9.md](plan_1.0.9.md)). **Hand-written tag line.** [equipmenttags.js](../kubejs/server_scripts/tags/equipmenttags.js) line 10 is
+- **F3.** FIXED 2026-10-19 ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). **Hand-written tag line.** [equipmenttags.js](../kubejs/server_scripts/tags/equipmenttags.js) line 10 is
   `e.add('creativeequipment:elytra_chestplates', 'dragonloot:upgraded_dragon_chestplate')`, against the
   `global.tags` + item-dict rule. Fix: `global.tags.add(e, 'creativeequipment:elytra_chestplates', [i.upgraded_dragon_chestplate])`.
 - **F4. Mining level 5 does nothing over 4. RESOLVED 2026-10-30: dragon set to 4** (`tune_tools.js`, every dragon tool `miningLevel: 4`; TODO `gear/tuning #3`, Testing until GR-05 runs). As far as I know Forge 43 (unverified, no jars in the
@@ -291,7 +291,7 @@ unknown until checked (GR-44). Appearance of the kept sets was not checked in a 
   Adding `trim`, `quark:RuneAttached`, `quark:RuneColor` and `BlockEntityTag` to the carry list is one line each.
 - **F6. Non-damageable items in `#dragon_gear`.** The dragon shield is damageable and should stay. The dragon anvil
   (a block item) and the air brake (no durability) are skipped every pass. Harmless; drop them or leave them.
-- **F7.** CONFIRMED and FIXED 2026-10-19: Forge 43's `ConfigValue.get()` returns the default in production before load; the script now reads it on each use ([plan_1.0.9.md](plan_1.0.9.md)). **`useDurationTicks` probably never reaches the item.** `air_brake.js` line 26 reads the config at script load,
+- **F7.** CONFIRMED and FIXED 2026-10-19: Forge 43's `ConfigValue.get()` returns the default in production before load; the script now reads it on each use ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). **`useDurationTicks` probably never reaches the item.** `air_brake.js` line 26 reads the config at script load,
   in KubeJS's constructor, before Forge loads common configs; a 1.19 Forge config value read that early returns its
   default in production (from memory of Forge 43; unverified). So a toml change is likely ignored even after a restart.
   Harmless at 72000. Check: GR-28.
@@ -458,7 +458,7 @@ Survival unless noted. `/dumpgear` after a restart gives every stat for GR-01 to
   autorepair, air brake item; shipped with 1.0.3. The Java side (air brake handler, elytra duplication, rocket
   takeoff mixins, assembly NBT mixin, armor enchantability mixin) was in the jar and first committed 2026-10-02.
 - 2026-10-18: this writeup; findings F1 to F13; tests GR-01 to GR-30. No code changed.
-- 2026-10-19: F1 (`CRAFTING.FELSIC_SHIELD` in CEConfig, Creative Common 1.0.9), F3 (tag helper) and F7 (`useDurationTicks` read per use) fixed ([plan_1.0.9.md](plan_1.0.9.md)). Not run in game; GR-28 now expects a toml change to apply after a config reload.
+- 2026-10-19: F1 (`CRAFTING.FELSIC_SHIELD` in CEConfig, Creative Common 1.0.9), F3 (tag helper) and F7 (`useDurationTicks` read per use) fixed ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). Not run in game; GR-28 now expects a toml change to apply after a config reload.
 - 2026-10-19: F12 fixed (NCH.cfg example uses the Java field names).
 - 2026-10-30: F13 built: armor cap 50 (`ArmorCapMixin`, `[dragon_gear] armorCap`), Creative Common 1.1.04. Scratch test SQ-AC queued; GR-02 expects 36.
 - 2026-10-31: scratch run r1031: SQ-AC-01, -03 PASSED; SQ-AC-02 FAILED (33 armor: DragonLoot's own armor values win over

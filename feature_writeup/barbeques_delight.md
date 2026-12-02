@@ -777,7 +777,7 @@ answered (tray ported for evaluation). **No decision is open** apart from the qu
 - `./gradlew :creativeDelight:build --offline` clean; jar contains `barbequesdelight` classes, no `META-INF/jarjar`.
 - javac harness: grill entry tick (flip at half, cook at full, burn at 2x, cold decay), B1 (one sync on burn), seasoning
   `appendEffect` maths, combine NBT round trip.
-- Scratch server (queue, [scratch_queue.md](testing/scratch_queue.md)): all 23 BBQ recipes load (no `Failed to parse` for
+- Scratch server (queue, `scratch_queue.md` (removed 2026-12-01)): all 23 BBQ recipes load (no `Failed to parse` for
   `barbequesdelight`), tags resolve, trades present at the intended levels.
 - `tools/food_families.py --check`, `python3 tools/changelog_lint.py`.
 

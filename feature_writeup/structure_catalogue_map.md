@@ -1,6 +1,6 @@
 # Structure Catalogue: family map
 
-Companion to [plan_structure_catalogue.md](plan_structure_catalogue.md). Snapshot built 2026-11-09 from `kubejs/exported/structures.json` and `structure_tags.json`; the live build applies the rules in the plan, so it stays correct when this file ages.
+Companion to [plan_structure_catalogue.md](old_plans_need_execute/plan_structure_catalogue.md). Snapshot built 2026-11-09 from `kubejs/exported/structures.json` and `structure_tags.json`; the live build applies the rules in the plan, so it stays correct when this file ages.
 
 Reading a line: `- <biome column> (<count>): <items>`. Each item goes one after another along +Z in that column. `name{1-4}` is shorthand for numbered variations.
 

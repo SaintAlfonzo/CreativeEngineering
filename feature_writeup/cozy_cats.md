@@ -371,7 +371,7 @@ every tick in Stay, Wander and Guard) stopped it or walked it back to the bed. N
 
 ### 10.6 Tests
 
-Scratch server: SQ-CAT-01 to -05; client: CQ-CAT-01 to -10 ([scratch_queue.md](testing/scratch_queue.md)).
+Scratch server: SQ-CAT-01 to -05; client: CQ-CAT-01 to -10 (`scratch_queue.md` (removed 2026-12-01)).
 
 - [ ] **CIC-25:** Raw Cod / Salmon on a wild cat -> tames (about 1 in 2), no ancient fish hint
 - [ ] **CIC-26:** Stats chat (Training String) and Cat Collar tooltip -> no Gender line

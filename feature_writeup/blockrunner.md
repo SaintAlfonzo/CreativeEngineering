@@ -453,9 +453,9 @@ the blocks touching the entity's sides.
 ### 3.10 Pass-through blocks: walking and falling through plants and webs (Creative Compat, 2026-11-15)
 
 Status: **built, untested** (Creative Compat and Creative Devtools 1.0.0, build/libs 2026-11-15 00:40, not
-installed; the rework of [plan_post_scratch_1115b.md](plan_post_scratch_1115b.md) (4 / 6 neighbors, baked counts,
+installed; the rework of [plan_post_scratch_1115b.md](old_plans_need_execute/plan_post_scratch_1115b.md) (4 / 6 neighbors, baked counts,
 layer tier, stall break) built 15:42, not installed). Plan, rulings and per-phase deviations:
-[plan_passthrough.md](plan_passthrough.md) ("Execution status").
+[plan_passthrough.md](plans_archive/plan_passthrough.md) ("Execution status").
 TODO `gameplay/blockrunner #10`. Tests BR-67 to BR-88; scratch rows SQ-PTH-01 to -28, CQ-PTH-01 to -05.
 
 BlockRunner (3.1 to 3.8) only reads the block **under** your feet, so a block with no collision (crops, grass, ropes,
@@ -724,7 +724,7 @@ into it. At full height it is a full block. The 2026-11-18 audit wrongly listed 
     ladder speed (0.2 blocks per tick) until its feet leave the snow. Players do not climb (they keep the weak jump).
     `snowLightVolume` is read from each side's own toml, not synced (the client only moves the player, never light).
   - Layers: jump and fall caps, leaf thorns, leaf pile inside faces, dust particles, falling and stacking layers and the full bamboo leaves:
-    [plan_passthrough.md](plan_passthrough.md) 2.1.
+    [plan_passthrough.md](plans_archive/plan_passthrough.md) 2.1.
   - Fast arrows can cross a single web in one tick and skip it (accepted). Items cannot: their path is clipped.
   - Cost scales with the cells an entity overlaps (a horse covers 2x2) and with neighbor counts; measured by
     `/cdevbench passthrough` and the perf suite plan, not yet run.
@@ -1027,7 +1027,7 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
   sticky with honey's jump factor (3.5). BR-25 edited, BR-53..57 added. Built, not installed (game open).
 - 2026-11-10: wall slide for non-honey blocks (3.9, `WallSlide` + `WallSlideMixin`, tag `#creativecompat:wall_slide`),
   porous flesh in it; sticky-block survey with proposals in 3.9. BR-58 added. Built, not installed.
-- 2026-11-10: **audit** ([plan_blockrunner_audit.md](plan_blockrunner_audit.md), `gameplay/blockrunner #2`). Found first:
+- 2026-11-10: **audit** ([plan_blockrunner_audit.md](old_plans_need_execute/plan_blockrunner_audit.md), `gameplay/blockrunner #2`). Found first:
   `has.namespace('@mod')` returned `@mod`, so the tag helper's absent-mod filter (since the 2026-11-06 split) dropped
   every `@mod` entry: camouflage held 2 blocks instead of 169 (Framed Blocks and Copycats+ walked untyped), and Create
   Confectionery, Metal Fences and Mosaic Masonry lost their tiers. Fixed in Creative Common `has.js`. The Creative
@@ -1043,7 +1043,7 @@ a1386f64-4583-4798-9b29-f040c59b8574` (the pass-through modifier: walk 0.75 read
   collision, fluids, thin blocks and `auditSkip`. Watcher tooling: `/dumpsurface`, `blockrunner_scan.py --audit`
   (6). The friction/jump outlier pass (`#5`) waits for the first dump. BR-59..64 added. Jars built, not installed
   (game open): Common, Compat, Devtools.
-- **2026-11-14 to 2026-11-15** Pass-through blocks (3.10, [plan_passthrough.md](plan_passthrough.md), TODO
+- **2026-11-14 to 2026-11-15** Pass-through blocks (3.10, [plan_passthrough.md](plans_archive/plan_passthrough.md), TODO
   `gameplay/blockrunner #10`): phases 0 to 7 built in Creative Compat (core, cobwebs, items, projectiles, arrow
   despawn, leaf piles and ropes, tags and tools, WTHIT lines, timing log) and Creative Devtools (`/cdevbench
   passthrough`); perf suite plan `passthrough.py`; `LeafPileSlowMixin` and `[leaf_piles]` replaced by the `leaf_pile`

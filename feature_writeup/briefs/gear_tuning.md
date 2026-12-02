@@ -661,7 +661,7 @@ Settle what the owner's note means, then make the dragon hoe treat Create's tree
 meal.
 
 ### Now
-- **Built 2026-11-16 (owner ruling R7, [plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P4; Creative Equipment
+- **Built 2026-11-16 (owner ruling R7, [plan_small_fixes_1116.md](../old_plans_need_execute/plan_small_fixes_1116.md) P4; Creative Equipment
   installed, not run; no test).** Reading A is retired: the charm keeps its refund for vanilla bone meal only.
   `BonemealCharmMixin` (Creative Equipment) refunds only when the used item is `minecraft:bone_meal`, so a
   `BoneMealItem` subclass from another mod is never refunded; tree fertilizer, manure, IE and Botania fertilizer and

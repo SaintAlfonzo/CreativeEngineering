@@ -20,7 +20,7 @@ pack already calls "Canned Night Berries".
 - [namechanges.js](../../kubejs/client_scripts/namechanges.js) line 66:
   `e.renameItem('neapolitan:chocolate_spider_eye', 'Chocolate Night Berries')`, next to line 65
   `e.renameItem('canned_goods:canned_spider_eyes', 'Canned Night Berries')`. Both were added together for pack 1.0.3
-  ([plan_1.0.3.md](../plan_1.0.3.md) NM: "Chocolate Spider Eye to Chocolate Night Berries"), git 5c06f29 (2026-10-02).
+  ([plan_1.0.3.md](../plans_archive/plan_1.0.3.md) NM: "Chocolate Spider Eye to Chocolate Night Berries"), git 5c06f29 (2026-10-02).
 - `renameItem` writes the key under the item's own namespace (verified, KubeJS 1902.6.2-build.73 `LangEventJS.renameItem`:
   `add(item.kjs$getMod(), item.getDescriptionId(), name)`), so it is `neapolitan` / `item.neapolitan.chocolate_spider_eye`,
   which beats Neapolitan's own "Chocolate Spider Eye" (Neapolitan 4.1.0 en_us). This is the same placement the names

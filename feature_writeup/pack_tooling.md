@@ -17,7 +17,7 @@ the feature-specific uses. Deploy tooling is in [deploy.md](deploy.md), the perf
 | `tools/pack_paths.py`: shared instance paths, item_dict parser, lenient JSON loader, vanilla / Forge jar locator for the Python tools | in use since 2026-10-27 |
 | Headless tests: 9 `tools/test_*.sh` suites (Java on Creative Common classes, the pack's Rhino fork, node sims, Python), plus GameTest projects | in use; machine-specific paths (F7) |
 | Root Gradle build: one build for the 5 in-tree mods, `ce.forge-mod` convention plugin, `installToMods` | in use |
-| Item-loss repro harness (`tools/item_repro/`) | ran 2026-09-30; found the Sophisticated Backpacks wipe ([plan_1.0.3.md](plan_1.0.3.md) 4.7) |
+| Item-loss repro harness (`tools/item_repro/`) | ran 2026-09-30; found the Sophisticated Backpacks wipe ([plan_1.0.3.md](plans_archive/plan_1.0.3.md) 4.7) |
 | Slice & Dice `_manual_only` recipe ids | in use (2 recipes) |
 
 - **Pending (2026-10-31):** F5, F8 and F9 built 2026-10-27 and shipped in 1.1.04 (client 2026-10-29), their checks not
@@ -280,7 +280,7 @@ which `audit_loot_containers.py` uses too.
 with a lag proxy between them; a client script makes random inventory actions, a server script counts every item
 each tick, `summarize.py` reports losses and desyncs per phase. Run 2026-09-30 (about 50,000 actions): 3 permanent
 losses, all the Sophisticated Backpacks storage wipe, no vanilla click path lost items. Results and recovery in
-[plan_1.0.3.md](plan_1.0.3.md) 4.7.
+[plan_1.0.3.md](plans_archive/plan_1.0.3.md) 4.7.
 
 ### 2.10 Slice & Dice `_manual_only`
 
@@ -418,7 +418,7 @@ Everything here is the pack's own; nothing replaces a mod. The conventions and t
 - Before 2026-09-27: dictionaries, NCH (migrated from the older `global.CE`, whose commented-out blocks in
   three files were deleted 2026-10-22, [TODO](todo/todo.csv) `tooling/conventions #3`), tag helper, CEConfig, the first dump commands.
 - 2026-09-27 (initial git commit): root Gradle build and manifest tooling.
-- 2026-09-30: item-loss repro harness run ([plan_1.0.3.md](plan_1.0.3.md) 4.7).
+- 2026-09-30: item-loss repro harness run ([plan_1.0.3.md](plans_archive/plan_1.0.3.md) 4.7).
 - 2026-09-27 to 2026-10-02 (first commits): `/dumpall` and `generators.json` (2026-09-27), `java_test_cp.sh` (2026-09-28), the
   `/cdevgen` command (2026-10-02). The Rhino, node and GameTest harnesses and more dumps came with their features (each
   dated in its feature writeup).
@@ -586,7 +586,7 @@ Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
 - 2026-11-15: Scratch fixes 2026-11-15 (scratch run r1115 phase 11): SQ-PTH-03 (vanilla's fast-fall reset clip on webs), SQ-PTH-11 (break projectiles stalled in any web), the 7.2 performance fallback (region counts, per-tick count cache) (tools/passthrough_test/com/SaintAlfonzo/creativecompat/surface/PassFixesTest.java)
 - 2026-11-15: Written 2026-11-15 (r1115 runner-7) (tools/scratch_query/zqn_probe.js)
 - 2026-11-15: MIGRATED 2026-11-15 in part: the rt path (random ticks without a player) is /cdevtest randomtick BOX N (creative_devtools.md); tick and tree stay here (they build their own fixtures) (tools/leaf_pile_probe.js)
-- 2026-11-15: Offline checks for pass-through blocks, phases 1, 2, 3 and 5 (feature_writeup/plan_passthrough.md 8): tier defaults, rule results (ring 0/5/6/8, cube 0/5/6/25/26), neighbor counts, growth rules (one- and two-block crops, hemp enum, rice panicles), minLayers, fall distance per block passed, modifier / wading / field of view math, item stick point, tag ids, the phase 2 pure logic (multi-cell item stick path, surrounded climb, arrow despawn limit and cap pick, projectile group defaults and tag ids), phases 3 and 5 (the [leaf_piles] -> [surface.passthrough.leaf_pile] minLayers move, on fixtures and a copy of the live config; the WTHIT Walk Through / Fall Through / Neighbors format; StuckInBlock untiered only), [surface.passthrough] spec and the sync packet; scratch fixes 2026-11-15 (fast-fall reset clip, break stall, region counts, per-tick count cache); the 1115b rework (plan_post_scratch_1115b.md: lone / stacked / dense web fall, breakStallTicks, 4 / 6 neighbor model, baked chunk counts and their invalidation keying, growth vs neighbors, config migration, sync format 2, layer height rule) (tools/test_passthrough.sh)
+- 2026-11-15: Offline checks for pass-through blocks, phases 1, 2, 3 and 5 (feature_writeup/plans_archive/plan_passthrough.md 8): tier defaults, rule results (ring 0/5/6/8, cube 0/5/6/25/26), neighbor counts, growth rules (one- and two-block crops, hemp enum, rice panicles), minLayers, fall distance per block passed, modifier / wading / field of view math, item stick point, tag ids, the phase 2 pure logic (multi-cell item stick path, surrounded climb, arrow despawn limit and cap pick, projectile group defaults and tag ids), phases 3 and 5 (the [leaf_piles] -> [surface.passthrough.leaf_pile] minLayers move, on fixtures and a copy of the live config; the WTHIT Walk Through / Fall Through / Neighbors format; StuckInBlock untiered only), [surface.passthrough] spec and the sync packet; scratch fixes 2026-11-15 (fast-fall reset clip, break stall, region counts, per-tick count cache); the 1115b rework (plan_post_scratch_1115b.md: lone / stacked / dense web fall, breakStallTicks, 4 / 6 neighbor model, baked chunk counts and their invalidation keying, growth vs neighbors, config migration, sync format 2, layer height rule) (tools/test_passthrough.sh)
 - 2026-11-15: what Forge then does: correct the file against the spec; the carried value must survive then the 2026-11-15 move (PassConfigMigration): leaf_pile -> layers, minLayers 5 carried (tools/passthrough_test/com/SaintAlfonzo/creativecompat/surface/PassPhase35Test.java)
 - 2026-11-15: MIGRATED 2026-11-15 in part (creative_devtools.md): items -> /cdevtest items | entities type=minecraft:item nbt, inv -> /pbot inv NAME get, hit -> /pbot attack NAME @e[...] (or /cdevtest kill) (tools/scratch_query/hh_crow_probe.js)
 - 2026-11-15: MIGRATED 2026-11-15 in part (creative_devtools.md): items -> /cdevtest entities type=minecraft:item nbt, tank -> /cdevtest tank, inv -> /cdevtest inv, age -> /cdevtest ages (tools/scratch_query/pwg_p6_probe.js)

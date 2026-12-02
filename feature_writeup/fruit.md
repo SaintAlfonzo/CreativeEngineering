@@ -1,7 +1,7 @@
 # Fruit
 
 Reference for every raw fruit in the pack: which have slices, which effect each one carries, berry colors, and how
-Fruits Delight scales effect length. Investigation for [plan_smoothies.md](plan_smoothies.md) (2026-11-17,
+Fruits Delight scales effect length. Investigation for [plan_smoothies.md](old_plans_need_execute/plan_smoothies.md) (2026-11-17,
 2026-11-18); [smoothies.md](smoothies.md) uses it. Recipe rules for fruit drinks: [creative_delight_drinks.md](creative_delight_drinks.md).
 Fruits Delight's own fixes: [fruits_delight.md](fruits_delight.md).
 
@@ -87,7 +87,7 @@ Lychee 10 s, most 20 s, Melon 40 s, Cranberry, Fig, Glowberry, Mangosteen and Pe
 | Salad, cake, sugared fruit | 1 to 2 | 1.5x | Mango Salad 30 s, Mangosteen Cake 120 s, Pear with Rock Sugar 30 s |
 
 Amplifiers never drop with the form: Mango and Lychee give Strength III in jam, tea and milkshake alike. Smoothies (3
-fruits, a drink) take the jam base for the doubled fruit and the juice half for the single one ([plan_smoothies.md](plan_smoothies.md) ruling 8).
+fruits, a drink) take the jam base for the doubled fruit and the juice half for the single one ([plan_smoothies.md](old_plans_need_execute/plan_smoothies.md) ruling 8).
 
 ## 4. Berries by color
 

@@ -90,7 +90,7 @@ Data flow: `/dumpplaceable` -> `kubejs/exported/food/placeable.json` -> `tools/p
   without a coaster model lay flat on the tray; that step was cut from `tools/placeable_catalog.py` the same day, so the
   tag holds the Brewin' port's and the pack's coaster models only (152). Adding models for the produce stays open.
 - **Other mods' tableware on the coaster** (owner, 2026-11-21, ruling R2 of
-  [plan_unblocked_batch_1121.md](plan_unblocked_batch_1121.md), TODO `food/placeable #6`): 26 non-food items, Handcrafted's
+  [plan_unblocked_batch_1121.md](old_plans_need_execute/plan_unblocked_batch_1121.md), TODO `food/placeable #6`): 26 non-food items, Handcrafted's
   cups and bowls (10), Fantasy's Furniture's chalices, tea cups, tankards, bowls and bottles (15) and Supplementaries'
   goblet, go on a coaster drawn as their own block model (`COASTER_TABLEWARE` in `tools/placeable_catalog.py`, coaster
   files from `tools/gen_coaster_models.py`, no new art). They get only `#creativedelight:placeable_on_coaster` ("Placeable on a
@@ -182,11 +182,11 @@ Restart the game (new item_dict keys, new client script). Hover items in JEI or 
 - **2026-10-11:** ships in pack 1.0.5 (staged, not deployed): `placeable_tooltip.js`, `placeabletags.js`, `placeable.json`
   and `dump_placeable.js` are in the payload. Loaded without KubeJS errors in single player. PL-01 to PL-09 still pending.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged.
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged.
 - **2026-10-18:** fifth tag `#creativedelight:placeable_on_coaster` ("Placeable on a coaster") for the Brewin'
   backport's coaster: `add_coaster()` in the tool reads the port's coaster model files and adds the Vinery and Farmer's
   Respite drinks. Rerun on today's live `/dumpplaceable`: 269 items, 160 on a coaster. Test AL-52 in alcohol.md.
-- 2026-10-19: coaster tag and line STAGED in pack 1.0.8 ([plan_1.0.8.md](plan_1.0.8.md) PL).
+- 2026-10-19: coaster tag and line STAGED in pack 1.0.8 ([plan_1.0.8.md](plans_archive/plan_1.0.8.md) PL).
 - 2026-10-19: status sweep: pack 1.0.6 was DEPLOYED 2026-10-14 and 1.0.8 (coaster line and tag) 2026-10-19 10:20. PL-01 to PL-09 pending.
 - **2026-10-20:** coaster tag = modeled items only (alcohol.md 12): `add_coaster()` reads the port's coaster files and
   the pack's generated Display Delight ones; `COASTER_DRINK_MODS` removed. Rerun on the last dump: 152 on a coaster

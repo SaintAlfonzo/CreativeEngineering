@@ -12,7 +12,7 @@ is the build.
 | 19 tabs (section 2) | BUILT 2026-10-22, rows generated or hand-written; not seen in game |
 | `/dumpworldjei` (Creative Common `devtools/WorldJeiDump`, in `/dumpall`) | BUILT; run 2026-10-26 (`tool_pairs.json` and `mob_buckets.json` are real dumps, no `_fixture`), tool tabs regenerated from it the same day |
 | Moobloom Conversion category (More Mooblooms 1.1.0, rebuilt in place) | BUILT 2026-10-22, in `mods/` (`moreMooblooms-1.1.0`, 2026-10-27 22:50), not seen in game |
-| Tab tweaks ([plan_jei_tab_tweaks.md](plan_jei_tab_tweaks.md)): blocks and mobs drawn in slots, notes as one paragraph, one Jar Storage / Jar Fluids row per potion, jar + faucet icon, regenerated tool tabs, "Cut" wording, Lava Interactions, concrete 30 s | BUILT 2026-10-26, shipped in 1.1.04 (client 2026-10-29; server still 1.1.03), not seen in game. Tests JW-19 to JW-27 |
+| Tab tweaks ([plan_jei_tab_tweaks.md](old_plans_need_execute/plan_jei_tab_tweaks.md)): blocks and mobs drawn in slots, notes as one paragraph, one Jar Storage / Jar Fluids row per potion, jar + faucet icon, regenerated tool tabs, "Cut" wording, Lava Interactions, concrete 30 s | BUILT 2026-10-26, shipped in 1.1.04 (client 2026-10-29; server still 1.1.03), not seen in game. Tests JW-19 to JW-27 |
 | Grape Planting category (Backported Vinery 1.5.5-ce-19.2-04, rebuilt in place) | BUILT 2026-10-22, seen in game; slow/fast text rebuilt 2026-10-22, in `mods/` since (Vinery `-06` installed 2026-10-31 00:41). TODO `alcohol/vineryport #23` |
 
 **Before a release:** run `/dumpworldjei` then `/cdevgen run jei_world` (or `python3 tools/gen_jei_world.py`), so
@@ -103,7 +103,7 @@ pipe-spill collisions; Farmer's Delight bark (cutting board only); candle-skull 
 - The axe dump simulates on the world-bottom block under spawn with a fake player; doors skip the Forge event because
   everythingcopper's listener writes the other half even when simulating.
 
-### Tab tweaks (built 2026-10-26, [plan_jei_tab_tweaks.md](plan_jei_tab_tweaks.md))
+### Tab tweaks (built 2026-10-26, [plan_jei_tab_tweaks.md](old_plans_need_execute/plan_jei_tab_tweaks.md))
 
 Briefs: [briefs/jei_jei-coverage.md](briefs/jei_jei-coverage.md). TODO rows `jei/jei-coverage #7`, `#10`, `#11`,
 `#16` to `#27`, `mobs/mooblooms #6`, `ui/effects #9`.

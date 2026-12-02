@@ -228,7 +228,7 @@ tracked or in the bundle.
 
 Paths: `RP/` = `development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/`.
 
-Phase state against [plan_rp_standalone.md](plan_rp_standalone.md):
+Phase state against [plan_rp_standalone.md](old_plans_need_execute/plan_rp_standalone.md):
 
 | Phase | TODO row, status word | Real state |
 |---|---|---|
@@ -364,8 +364,8 @@ packages reached only through a loaded check) would have caught all three.
 - 2026-11-22: owner rulings D1 to D10 recorded in section 2a; TODO rows created.
 - 2026-11-22: analysis written (owner request). Six parallel read-only reviews plus the tooling baseline; blocker and
   high findings marked C were re-read in the code afterwards.
-- 2026-11-23: wave 1 execution plan and rulings W1 to W12 (composter palettes, cardboard box, tips, clean-clone build, Raspberry Pie rows): [plan_wave1_publish.md](plan_wave1_publish.md).
-- 2026-11-23: wave 2 plan: gameplay moves out of Common to Compat, Delight and Loot, per-feature page layout, Raspberry Pie fixes (rulings W2-1 to W2-9): [plan_wave2_publish.md](plan_wave2_publish.md).
+- 2026-11-23: wave 1 execution plan and rulings W1 to W12 (composter palettes, cardboard box, tips, clean-clone build, Raspberry Pie rows): [plan_wave1_publish.md](plans_archive/plan_wave1_publish.md).
+- 2026-11-23: wave 2 plan: gameplay moves out of Common to Compat, Delight and Loot, per-feature page layout, Raspberry Pie fixes (rulings W2-1 to W2-9): [plan_wave2_publish.md](old_plans_need_execute/plan_wave2_publish.md).
 - 2026-11-24: clean-clone build (PR-RE-06, PR-CM-05, `publish-readiness #3`): `development/build_jars.csv` lists all 169
   git-ignored build-time jars (105 distinct; every `libs/`, Delight's `upstream/`, Tempad's `mods/` globs, the port
   tools' donors) with version, sha1, official download url, page and the projects that need them; `tools/build_jars.py

@@ -464,7 +464,7 @@ signal. No gameplay change, no changelog bullet (test-only).
 
 ## Queue banner lines
 
-Moved from the top of [scratch_queue.md](scratch_queue.md) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
+Moved from the top of `scratch_queue.md` (removed 2026-12-01) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
 
 - the 2026-11-07 targeted run r1107cco (Creative Common with its optional mods, SQ-CCO server rows, [scratch_run_2026-11-07.md](scratch_run_2026-11-07.md) 4)
 - r1107cc (Creative Common SQ-CC + SQ-CPP server rows, [scratch_run_2026-11-07.md](scratch_run_2026-11-07.md) 3)

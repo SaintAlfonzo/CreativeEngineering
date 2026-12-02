@@ -45,7 +45,7 @@ Status Bug (TODO) / KubeJS / `creativedelight/members #29`. **Fixed 2026-10-31; 
 ### Build
 Nothing. Rerun the tests.
 ### Tests
-SQ-CM-32 and SQ-CM-35 ([scratch_queue.md](../testing/scratch_queue.md) lines 2168, 2171).
+SQ-CM-32 and SQ-CM-35 (`scratch_queue.md` (removed 2026-12-01) lines 2168, 2171).
 
 ## members #27: Rustic: pepper blocks do not connect; bell pepper medley plate missing texture
 Status Bug / new jar / resource pack / `creativedelight/members #27`

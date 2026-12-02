@@ -1,7 +1,7 @@
 # Botany Pots: slowed growth
 
 Botany Pots (`BotanyPots-Forge-1.19.2-9.0.44.jar`, both sides) in this pack: crops grow 8 times slower, flowers 2
-times slower, no bone meal in pots. Plan: [plan_farming_cooking_batch.md](plan_farming_cooking_batch.md) A15 / C5,
+times slower, no bone meal in pots. Plan: [plan_farming_cooking_batch.md](old_plans_need_execute/plan_farming_cooking_batch.md) A15 / C5,
 owner decisions Q15 to Q17 and Q24. TODO rows `largecontent/mod-additions #35`, `farming/trees #6`, `farming/crops #36`.
 
 ## 0. At a glance
@@ -41,7 +41,7 @@ jars are covered and JEI shows the new times.
   flowering azalea), unless it is also in `#farmersdelight:wild_crops` (wild tomatoes, wild coffee and the other
   wild crops drop produce, so they grow at crop speed). Everything else (crops, trees, mushrooms, coral, grass,
   vines) counts as a crop.
-- **Soils (wave 2, [plan_crop_yields_wave2.md](plan_crop_yields_wave2.md) 8):** Rich Soil (mod x1.10) and Rich Soil
+- **Soils (wave 2, [plan_crop_yields_wave2.md](old_plans_need_execute/plan_crop_yields_wave2.md) 8):** Rich Soil (mod x1.10) and Rich Soil
   Farmland (mod x1.25) set to x1.10, and Fertile Soil (`immersive_weathering:mulch_block`, no pot recipe in the mod)
   added as a pot soil (categories dirt, farmland) at x1.20. Plain farmland (x1.05) and dirt keep the mod's values. The
   modifier multiplies on top of the slowed base: wheat on Fertile Soil 9600 / 1.2 = 8000 ticks. Pots never get the
@@ -50,7 +50,7 @@ jars are covered and JEI shows the new times.
 - **Lemon tree:** the two-block tree only fits as one block; the pot shows the lower half of each growth stage
   (`half: lower` pinned in every display phase). Drops and time otherwise as the mod (time x8 by the script).
 - **Tooltip:** every botany pot item: "Useful for flowers, not great for crops".
-- **More crops (farming/crops #36, owner ruling R11 in [plan_owner_rows_1120.md](plan_owner_rows_1120.md)):** 41 pot
+- **More crops (farming/crops #36, owner ruling R11 in [plan_owner_rows_1120.md](old_plans_need_execute/plan_owner_rows_1120.md)):** 41 pot
   crops for the plantables that had none (recomputed 2026-11-21 from the 2026-11-19 dumps: `#forge:seeds` and the
   crop-growth blocks, minus the 173 loaded pot crops): 27 seeds (Berry Good and Hearth and Harvest pips, cantaloupe,
   salmonberry, strawberry, dark and pale bell pepper, tobacco, the four Veggie Delight seeds, the eight Vinery grape
@@ -69,7 +69,7 @@ jars are covered and JEI shows the new times.
   only in the End. Elsewhere it sits in the pot and does not grow. Creative Compat `BotanyPotDimensionMixin` on
   `BotanyPotHelper.canCropGrow` (Botany Pots 9 has no dimension condition and no growth event; its Forge events only
   swap the looked-up crop or the drops).
-- **Rules of 2026-11-22 (owner R20 in [plan_owner_rows_1120.md](plan_owner_rows_1120.md), TODO `crops #59`):** vanilla
+- **Rules of 2026-11-22 (owner R20 in [plan_owner_rows_1120.md](old_plans_need_execute/plan_owner_rows_1120.md), TODO `crops #59`):** vanilla
   crimson and warped fungus and roots join `nether_only` and the Ender Crop (`endercrop:ender_seeds`) joins `end_only`
   (gate rows in `botany_pot_crops.csv`; their soils were already Nether nylium and End stone). Not plantable: Botany
   Pots' glow berry bush, hanging roots, vines, twisting and weeping vines (removed by id in `botany_pots.js`), and the

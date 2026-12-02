@@ -26,8 +26,6 @@ release); **Distant Horizons settings are player config**, never pushed after 1.
    - No open TODO row says "Blocks the next release" (`python3 tools/todo.py find "Blocks the next release" --open`);
      report any to the owner before staging.
 2b. **Clean-up pass** (plan_process_overhaul.md P3.6, D10), before staging. Run the fixers, then the report:
-   - `python3 tools/scratch_query/qrun.py archive --apply` (and the superseded sweep), then
-     `python3 tools/scratch_query/qrows.py render`;
    - `python3 tools/build_deploy.py --backfill-history <versions>` for any `deploy_missing_bullets`;
    - `python3 tools/jarstamp.py prune`;
    - merge any "Found in rXXXX" section of the scratch-test gotchas into its topic; strip status words from agent

@@ -179,7 +179,7 @@ since the last restart), a WARNING says so.
 | `duck_wetlands`, `goose_wetlands` | duck 6 / goose 4 (2-4) in swamps and on beaches, spawning anywhere as on rivers | 9.6 |
 | `duck_ponds`, `goose_ponds` | duck 4 / goose 3 (2-4) in grassy land biomes (not swamp, river, beach, sky); water only, see 3.1 | 9.6 |
 | `lone_villagers` | villager 1 (1-1), creature, in plains, sunflower plains, steppe, valley clearing, meadow, blooming plateau, highlands; condition `lone_villagers_daylight` (light_only). The villager keeps its type: vanilla `SpawnerData` would turn MISC types into a pig, so Creative Worldgen's `mixin/SpawnerDataMiscMixin` skips the swap for the whitelist in `worldgen/MiscSpawnTypes` (R1, owner, 2026-11-28; built 2026-11-28, row mob-spawns #1) | spawns #4 |
-| `no_alexsmobs_crow` | Alex's Mobs' crow removed from every overworld biome; Hearth and Harvest's crow, which spawns only from nests, replaces it (2026-11-10) | [plan_hearth_crow_swap.md](plan_hearth_crow_swap.md) 6.3 |
+| `no_alexsmobs_crow` | Alex's Mobs' crow removed from every overworld biome; Hearth and Harvest's crow, which spawns only from nests, replaces it (2026-11-10) | [plan_hearth_crow_swap.md](old_plans_need_execute/plan_hearth_crow_swap.md) 6.3 |
 | `allay_mystical` | allay 3 (1-2), creature, in Terralith moonlight, lavender and amethyst biomes and the Mirage Isles; condition `allay_daylight` (light_only) | spawns #5 |
 
 Shiba (9.4) is off at the source: Quark's `Shiba` module is `false` in `config/quark-common.toml` (and `configs_edited/`).
@@ -357,7 +357,7 @@ has cow (More Mooblooms' set switches Buzzier Bees' removal off).
   12 rules (94 biomes, 286 changes) and the 3 conditions without errors. New spawns appear in loaded chunks too
   (spawn lists are read live), unlike the worldgen systems. MS-01 to MS-12 still pending.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged.
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged.
 - 2026-11-02 (plan_worldgen_edit N5 to N9): `spawns #4`, `#5`, `pillagers #2`, `mooblooms #4`. lone villagers, allays in mystical biomes, outpost allay cage weight 3 [1], spawn boxes `allay_temples` (category creature) and `end_tower`, `server_scripts/mobs/end_divers.js` (End illagers and witches in the copper diving set, drop 0; not drawn: illager renderers have no armor layer). The "leave predators" premise was false: every Alex's Mobs roll is 1 except the sunbird. One box per structure: pillager structures (monster box) cannot take an allay box until boxes resolve per category. Skylands: spring to autumn 100 % mooblooms (even per variant), winter plain cows. Tests SQ-MOB-N5 to -N8, SQ-WGE-16.
 
 ## 9. Plans

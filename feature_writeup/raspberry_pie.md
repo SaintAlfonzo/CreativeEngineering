@@ -643,7 +643,7 @@ Not decisions; effort notes for planning.
 
 Scratch run r1115 (2026-11-15, [scratch_run_2026-11-15.md](testing/scratch_run_2026-11-15.md) 8): SQ-RPI-07 PASS (diet reset clears the Apple Pie food list), SQ-RPI-08 PASS (boot WARN about Apple Pie's own benefits; max health 20, only Carrot's modifier).
 
-Live rows are in [scratch_queue.md](testing/scratch_queue.md) section "SQ-RP" (fresh world). Map:
+Live rows are in `scratch_queue.md` (removed 2026-12-01) section "SQ-RP" (fresh world). Map:
 
 | Test | Queue row | | Test | Queue row |
 |---|---|---|---|---|
@@ -788,7 +788,7 @@ replaced by hand; Raspberry Pie now makes Apple Pie's benefits inert whatever th
 
 ### 12.5 Screens after the 2026-11-16 rulings (built 2026-11-17)
 
-Plan: [plan_post_scratch_1115.md](plan_post_scratch_1115.md) G5 as amended by G6-23, G6-24, G7.12; TODO
+Plan: [plan_post_scratch_1115.md](old_plans_need_execute/plan_post_scratch_1115.md) G5 as amended by G6-23, G6-24, G7.12; TODO
 `tooling/scratch-1115-follow-ups #24`; tests CQ-RPI-41 to -46 (CQ-RPI-33 and -36 superseded).
 
 - **Single page (G5a, G6-23):** the double page view and its client option `[dietLog] doublePage` are removed, with the
@@ -824,7 +824,7 @@ Plan: [plan_post_scratch_1115.md](plan_post_scratch_1115.md) G5 as amended by G6
 
 ### 12.6 Owner notes 2026-11-18 (built 2026-11-19)
 
-Plan and rulings: [plan_diet_books.md](plan_diet_books.md) (window 30 meals, respec 5, last-30-meals list replaces the
+Plan and rulings: [plan_diet_books.md](old_plans_need_execute/plan_diet_books.md) (window 30 meals, respec 5, last-30-meals list replaces the
 food history, even-spaced ladder of 5, Diet Log icon changes; Food Dictionary sorting). TODO `food-tuning #2` to `#15`
 (`#15` later). Choices made while building: plan section 5. Tests SQ-RPI-09, CQ-RPI-47 to -56 (drafts until the
 owner's look-check; CQ-RPI-53 supersedes CQ-RPI-46).
@@ -869,7 +869,7 @@ owner's look-check; CQ-RPI-53 supersedes CQ-RPI-46).
 
 ### 12.7 Owner notes 2026-11-19, round 2 (built 2026-11-20)
 
-Plan and rulings: [plan_diet_books_r2.md](plan_diet_books_r2.md) (intake of the scratchpad "rasp pie" block). TODO
+Plan and rulings: [plan_diet_books_r2.md](old_plans_need_execute/plan_diet_books_r2.md) (intake of the scratchpad "rasp pie" block). TODO
 `food-tuning #20` to `#29`, `tooltips #19`, `#20`, `interface #24`. Queue rows follow the owner's look-check.
 
 - **Window back to 32 meals:** Apple Pie `endDecay` 32 (pack `defaultconfigs/`, `configs_edited/`, the three local
@@ -936,7 +936,7 @@ best diet peaks at 100, high meals and feasts at about 72 (3/4 of the ladder), g
 ### 12.9 Standalone mod (plan_rp_standalone.md, built 2026-11-21)
 
 Raspberry Pie runs with only Forge and its own jar; the pack layers its table, ladder, names and Apple Pie settings on
-top. Rulings and phase list: [plan_rp_standalone.md](plan_rp_standalone.md); status in its TODO rows.
+top. Rulings and phase list: [plan_rp_standalone.md](old_plans_need_execute/plan_rp_standalone.md); status in its TODO rows.
 
 - **Bundle (P1).** `solRaspberryPie-<ver>.jar` is a `ce.forge-bundle` jar: Apple Pie 2.2.0 and Carrot Edition 1.14.0
   are nested unmodified under `META-INF/jarjar/` (`bundle_external_jars` in `gradle.properties`, each file pinned by
@@ -1172,7 +1172,7 @@ TODO `food-tuning #63`; rows CQ-RPI-83 to -91 (`rows/RP.qb` section 7).
 
 ### 12.15 Publish fixes: recipe, sync, table (built 2026-11-23)
 
-TODO `raspberry-pie-publish #10`, `#13` ([plan_ready_now_1123.md](plan_ready_now_1123.md) section 3); rows SQ-RPS-11,
+TODO `raspberry-pie-publish #10`, `#13` ([plan_ready_now_1123.md](old_plans_need_execute/plan_ready_now_1123.md) section 3); rows SQ-RPS-11,
 CQ-RPS-12 (`rows/RPS.qb` section 6). Network version 6 (client and server jars must match).
 
 - **Diet Log from any food** (PR-RP-12, owner 2026-11-22). The recipe's food slot is the ingredient
@@ -1202,8 +1202,8 @@ CQ-RPS-12 (`rows/RPS.qb` section 6). Network version 6 (client and server jars m
 
 ### 12.16 Publish fixes: drop, memory, config, perf (built 2026-11-23)
 
-TODO `raspberry-pie-publish #12`, `#14` to `#17`, `#19`, `#21`, `#24`, `#26` to `#28` ([plan_wave1_publish.md](plan_wave1_publish.md)
-W-P3, [plan_wave2_publish.md](plan_wave2_publish.md) I12, I13, I15); rows CQ-RPS-14, CQ-RPS-15 (`rows/RPS.qb` section 8).
+TODO `raspberry-pie-publish #12`, `#14` to `#17`, `#19`, `#21`, `#24`, `#26` to `#28` ([plan_wave1_publish.md](plans_archive/plan_wave1_publish.md)
+W-P3, [plan_wave2_publish.md](old_plans_need_execute/plan_wave2_publish.md) I12, I13, I15); rows CQ-RPS-14, CQ-RPS-15 (`rows/RPS.qb` section 8).
 
 - **Drop loses one slot** (`#24`). The cause: after `/solrp diversity set` the window holds one Adjustment entry worth
   the whole diversity, so ageing out the oldest food took every slot. A drop now ages out foods from the oldest end
@@ -1237,7 +1237,7 @@ W-P3, [plan_wave2_publish.md](plan_wave2_publish.md) I12, I13, I15); rows CQ-RPS
 
 ### 12.17 XP from new foods (planned for 2.0.0, plan_rp_2_0.md)
 
-Rulings and defaults: [plan_rp_2_0.md](plan_rp_2_0.md) section 2; TODO `food-tuning #70` to `#72`. Not built.
+Rulings and defaults: [plan_rp_2_0.md](old_plans_need_execute/plan_rp_2_0.md) section 2; TODO `food-tuning #70` to `#72`. Not built.
 
 - A food pays XP once, when Carrot adds it to the Food Dictionary (after a clear it pays again; Carrot's
   `resetOnDeath` default is pinned false). Repeat meals pay nothing.

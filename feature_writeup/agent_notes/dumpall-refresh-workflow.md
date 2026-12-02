@@ -4,7 +4,7 @@
 
 Moved from agent memory 2026-11-16 (last edited there unknown). Repo status docs win over any status line here.
 
-Used 2026-10-02 for the 1.0.4 mods (record of the run: feature_writeup/plan_1.0.4.md section 5b).
+Used 2026-10-02 for the 1.0.4 mods (record of the run: feature_writeup/plans_archive/plan_1.0.4.md section 5b).
 
 - `/dumpall` (kubejs/server_scripts/_lib/dump_all.js) now includes `/dumpfood`. `/dumpservermods` was removed 2026-10-27: copy
   server jars with `tools/dump_server_mods.py` (fails until every new jar has a mod_sides.md row). `/dumpnames` only works in single player.

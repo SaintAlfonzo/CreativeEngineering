@@ -2,13 +2,18 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Acceptance checks of the process slim-down (feature_writeup/todo/prompt_process_slimdown.md).
 
-Usage: python3 tools/slimdown_check.py rules|todo
+Usage: python3 tools/slimdown_check.py rules|todo|plans
   rules  CLAUDE.md length, every link in CLAUDE.md resolves, every agent note is linked from the table of contents
          (feature_writeup/agent_notes/README.md), and no skill or agent file names a CLAUDE.md section that is gone.
   todo   session 2: todo.csv holds every row of todo/rows_old/*.csv once with every field unchanged and `category` =
          the old file name; no tool, skill, agent, hook or CLAUDE.md still names a removed file or generator; no
          `generated:status_index` block is left; a todo.py round trip (add, set, log, move, lint) on a scratch copy;
          check_all has no status_index step.
+  plans  session 3: every `plan` field of todo.csv resolves; no plan_*.md left in feature_writeup/ is on the closed list
+         (todo/slimdown_plans.csv); each moved plan is in its folder, gone from the old place and byte-identical to
+         the hash taken before the move; old_plans_need_execute/README.md lists every file of its folder; the scratch
+         queue (.qb rows, scratch_queue.md, its rendering) is gone. Prints the count of broken relative links inside the
+         moved plans (not fixed by rule).
 Exit 0 when every check passes, 1 otherwise.
 """
 import re
@@ -223,8 +228,70 @@ def round_trip():
 	return errs
 
 
+def check_plans():
+	import csv
+	import hashlib
+	fw = ROOT / 'feature_writeup'
+	errs = []
+	with open(fw / 'todo' / 'todo.csv', newline='', encoding='utf-8') as fh:
+		rows = list(csv.DictReader(fh))
+	for r in rows:
+		for part in (x.strip() for x in r.get('plan', '').split(',') if x.strip()):
+			if not (fw / part.split()[0]).is_file():
+				errs.append('todo.csv %s: plan %r does not resolve' % (r['id'], part))
+	with open(fw / 'todo' / 'slimdown_plans.csv', newline='', encoding='utf-8') as fh:
+		placed = list(csv.DictReader(fh))
+	closed = {p['plan'] for p in placed if p['placement'] == 'plans_archive'}
+	for f in sorted(fw.glob('plan_*.md')):
+		if f.name in closed:
+			errs.append('feature_writeup/%s is on the closed list but was not archived' % f.name)
+	moved = 0
+	for p in placed:
+		where = fw / p['plan'] if p['placement'] == 'kept' else fw / p['placement'] / p['plan']
+		if not where.is_file():
+			errs.append('%s: missing at %s' % (p['plan'], where.relative_to(ROOT)))
+			continue
+		if p['placement'] != 'kept':
+			moved += 1
+			if (fw / p['plan']).exists():
+				errs.append('%s: still at the old place too' % p['plan'])
+		if hashlib.sha1(where.read_bytes()).hexdigest() != p['sha1']:
+			errs.append('%s: content changed (hash differs from before the move)' % p['plan'])
+	old = fw / 'old_plans_need_execute'
+	listed = set(re.findall(r'^\| \[([^\]]+)\]\(', (old / 'README.md').read_text(encoding='utf-8'), re.M))
+	files = {f.name for f in old.iterdir() if f.name != 'README.md'}
+	for f in sorted(files - listed):
+		errs.append('old_plans_need_execute/%s is not listed in its README' % f)
+	for f in sorted(listed - files):
+		errs.append('old_plans_need_execute/README.md lists %s, which is not in the folder' % f)
+	qb = list((fw / 'testing').rglob('*.qb'))
+	if qb:
+		errs.append('%d .qb rows files left under feature_writeup/testing/' % len(qb))
+	for gone in ('testing/scratch_queue.md', 'testing/scratch_queue_archive.md', 'testing/rows'):
+		if (fw / gone).exists():
+			errs.append('feature_writeup/%s still exists' % gone)
+	pat = re.compile(r"qrows\.py render|render_rows\(|'queue_rows'")
+	for f in [ROOT / 'CLAUDE.md'] + sorted((ROOT / '.claude').rglob('*.md')) + sorted((ROOT / 'tools').glob('*.py')) + \
+			sorted((ROOT / 'tools' / 'scratch_query').glob('q*.py')):
+		if f.name == 'slimdown_check.py':
+			continue
+		for n, line in enumerate(f.read_text(encoding='utf-8', errors='replace').splitlines(), 1):
+			if pat.search(line) and 'removed' not in line and 'went with' not in line:
+				errs.append('%s:%d still names the queue rendering' % (f.relative_to(ROOT), n))
+	broken = 0
+	for p in placed:
+		if p['placement'] == 'kept':
+			continue
+		src = fw / p['placement'] / p['plan']
+		if src.is_file():
+			broken += sum(1 for _, t in links(src) if not t.startswith('#') and resolve(src, t) is None)
+	print('plans: %d moved (%d archived), %d kept; %d broken relative links inside moved plans (not fixed by rule)'
+		  % (moved, len(closed), len(placed) - moved, broken))
+	return errs
+
+
 def main(argv):
-	checks = {'rules': check_rules, 'todo': check_todo}
+	checks = {'rules': check_rules, 'todo': check_todo, 'plans': check_plans}
 	if len(argv) != 2 or argv[1] not in checks:
 		print(__doc__.strip())
 		return 2

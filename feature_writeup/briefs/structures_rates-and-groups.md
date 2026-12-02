@@ -395,7 +395,7 @@ Status Testing (built 2026-10-30; SQ-WG30-C04, C05 PASSED 2026-10-30; `locate #5
 
 ### Goal
 ST-135: `/locate` of `meta/fortified_ruins` / `meta/fortified_camps` times out at 120 s; the bastille is dropped by
-the peaceful radius ([plan_1.0.6.md](../plan_1.0.6.md) 2.1, [structure_tuning.md](../structure_tuning.md) 8.0.2 note).
+the peaceful radius ([plan_1.0.6.md](../plans_archive/plan_1.0.6.md) 2.1, [structure_tuning.md](../structure_tuning.md) 8.0.2 note).
 
 ### Now
 - Shares (D1, 7.4.4): `fortified_camps` 0.20, `fortified_ruins` 0.20, `town_villages` 0.40 of

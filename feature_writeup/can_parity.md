@@ -1905,7 +1905,7 @@ at Canned Goods' beetroot can any more (it was the fallback until 2026-10-21).
   level range `[1, 5]` as level 1 only (both ends from the first entry), so the `trades.js` Canned Food filter (and the
   cleric, chef and engineer removals) never reached levels 2 to 5; every range is a real
   `IntRange(1, 5)` now, 0 offers left. CP-09, CP-15 to CP-22 keep their sprite, JEI and eating halves.
-- 2026-10-22: server-side checks queued as SQ-OF-00 to SQ-OF-03 ([testing/scratch_queue.md](testing/scratch_queue.md),
+- 2026-10-22: server-side checks queued as SQ-OF-00 to SQ-OF-03 (`scratch_queue.md` (removed 2026-12-01),
   `tools/older_food_probe.js`, `/ofprobe cans|canextra|canremoved`): every can of can_types.json against its food values,
   effects, servings and recipe ids; the TODO rows' named values (raw-can effects, coffee, pumpkin, cactus, Canned Cake);
   no partly full can, Canned Food or Hot Hot Hotpot recipe, no Canned Food butcher trade. Covers the server half of CP-09,
@@ -1955,7 +1955,7 @@ at Canned Goods' beetroot can any more (it was the fallback until 2026-10-21).
 - 2026-10-20: section 4 settled into decisions (pumpkin fruit, strawberry ratio, banana merge, sliced and whole meat
   inputs, no partial pie cans, golden cans 10 servings at 0.25x / 0.333x, own mod Creative Canning). No code changed.
 - 2026-10-14: the 2026-10-13 can changes (removals, White Strawberries can, Cactus Flesh rename, generated rows, new
-  sprites) ship in pack **1.0.6** (STAGED 2026-10-14, [plan_1.0.6.md](plan_1.0.6.md)); still not run in game (CP-01 to CP-05).
+  sprites) ship in pack **1.0.6** (STAGED 2026-10-14, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)); still not run in game (CP-01 to CP-05).
 - 2026-10-20 (food audit, fresh `/dumpfood` from a scratch server: 1030 foods): renamed ids fixed (Scarlet Pierogi,
   Miss Lilitus Wine `vinery:lilitu_wine`), Vinery's duplicate Mead marked gone. New `?` rows: Beer, Vodka, Dread Nog
   (edible since the Brewin port), Gingerbread and Gingerbread Man (sweets), Fig and Lemon Tart (pie). New families from

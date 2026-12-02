@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pass-through hook timing from a log (feature_writeup/plan_passthrough.md 7.3, blockrunner.md 3.10).
+"""Pass-through hook timing from a log (feature_writeup/plans_archive/plan_passthrough.md 7.3, blockrunner.md 3.10).
 
     python3 tools/perf/passthrough_timing.py [LOG ...] [--json OUT]
 

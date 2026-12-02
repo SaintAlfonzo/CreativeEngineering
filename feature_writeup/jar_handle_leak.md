@@ -3,7 +3,7 @@
 Fixes TODO `pack/server #39`: on Linux a client with about 420 or more jars in `mods/` died while opening its window,
 with no crash report (`*** stack smashing detected ***: terminated` in the launcher output, sometimes a SIGSEGV in
 `libglfw.so` with an hs_err file). Core code in Creative Common 1.2.0. Tests: `CQ-FDR-` in
-[scratch_queue.md](testing/scratch_queue.md).
+`scratch_queue.md` (removed 2026-12-01).
 
 ## 0. At a glance
 

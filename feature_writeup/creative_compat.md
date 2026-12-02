@@ -2,7 +2,7 @@
 
 Written 2026-11-01 (Creative Split wave 3, [creative_split.md](creative_split.md) 7.6; TODO `creativesplit/compat #5`).
 Publishing as 1.0.0: [project page](project_pages/creative_compat.md),
-[file changelog](project_pages/creative_compat_changelog_1_0_0.md), [plan_wave1_publish.md](plan_wave1_publish.md). The
+[file changelog](project_pages/creative_compat_changelog_1_0_0.md), [plan_wave1_publish.md](plans_archive/plan_wave1_publish.md). The
 page was checked against the `1.0.0+db212e956` jar on 2026-11-24.
 
 Written for: the owner and agents working on the split. Own mod `creativecompat` (development/creativeCompat,
@@ -51,14 +51,14 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
   grouped recipe page ids to leave off; the jars that add the pages ask `CompatConfig.JEI.pageOn(id)`: `seasoning`,
   `cans` (Creative Delight), `potion_buckets`, `tipped_arrows` (Creative Brewing). `[gui_title] logOverflow` defaults
   to false (PR-CP-16; the pack's own config file keeps its value).
-- **Leaf piles (2026-11-15, pass-through phase 3, [plan_passthrough.md](plan_passthrough.md) 3.1):** `LeafPileSlowMixin`
+- **Leaf piles (2026-11-15, pass-through phase 3, [plan_passthrough.md](plans_archive/plan_passthrough.md) 3.1):** `LeafPileSlowMixin`
   and `surface/LeafPileSlow` are gone; IW leaf piles and Twigs bamboo leaves are the `leaf_pile` pass-through tier,
   threshold `[surface.passthrough.leaf_pile] minLayers` (default 4). `surface/LeafPileMigration` moves an old
   `[leaf_piles] slowFromLayers` value there on boot (the old value wins unless it is the default 4 and `minLayers`
   exists) and drops the section (dropped 2026-11-22 with the other migrations). IW's `leaf_piles_slow` no longer sets the slowdown (the tier cancels IW's
   `makeStuckInBlock`), but it still gates IW's spruce thorn damage, which sits in the same branch: thorns need
   `leaf_piles_slow = true` and, with the mixin gone, IW's own 4+ layers (6+ for damage), whatever `minLayers` says.
-- **Pass-through config (2026-11-15, [plan_passthrough.md](plan_passthrough.md), feature doc [blockrunner.md](blockrunner.md) 3.10):**
+- **Pass-through config (2026-11-15, [plan_passthrough.md](plans_archive/plan_passthrough.md), feature doc [blockrunner.md](blockrunner.md) 3.10):**
 
   | Table | Keys (default) | Side |
   |---|---|---|
@@ -67,7 +67,7 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
   | `[surface.wthit] passThrough` | true: Walk Through / Fall Through / Neighbors lines | client |
   | `[debug.passthrough] timing` | false; true logs a `[passthrough-timing]` line per side every 200 ticks (`tools/perf/passthrough_timing.py` reads them) | both, applies on save |
 
-- **Corpse decay (2026-11-18, [plan_corpses.md](plan_corpses.md) 3.1, TODO `corpses #1`, `corpses #6`):** `corpse/`
+- **Corpse decay (2026-11-18, [plan_corpses.md](old_plans_need_execute/plan_corpses.md) 3.1, TODO `corpses #1`, `corpses #6`):** `corpse/`
   (`CorpseDecay` stage rules, `CorpseState` synced flags, `CorpseRender` client draw) with `CorpseDecayMixin` (common) and
   `CorpseRendererMixin` (client), both gated on `corpse`. The Corpse mod's loaded-tick clock is switched off (its
   `skeleton_time` and empty `despawn.time` are ignored while `[corpses] enabled`; `force_time` still applies, on world
@@ -89,7 +89,7 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
   Skeletons sink (`skeletonsSink`, `sinkSpeed` 0.1 blocks a tick; ruling 27, TODO `corpses #9`): a skeleton-stage
   corpse (player, ancient or remains) in water or lava speeds down to `sinkSpeed` instead of the Corpse mod's upward
   drift (a `@ModifyArg` on the y of its one `setDeltaMovement` in `tick`); player-model corpses keep floating.
-- **Corpse screen sections (round 1 of TODO `corpses #4`, [plan_corpses.md](plan_corpses.md) 3.6, rulings 10, 31, 32):**
+- **Corpse screen sections (round 1 of TODO `corpses #4`, [plan_corpses.md](old_plans_need_execute/plan_corpses.md) 3.6, rulings 10, 31, 32):**
   `corpse/CorpseSections` (layout, tags, the server slot view), `CorpseCurios` (the only Curios API caller) and
   `CorpseSectionsClient` (frames, tooltips, model). Cosmetic armor and curios stay in the Corpse mod's additional items
   (so a corpse holding only them is not empty) but show in their own slots: 4 cosmetic slots on the top row between the
@@ -115,7 +115,7 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
   view and `setSlots(0)`), `CorpseGuisMixin` (redirect in `lambda$openCorpseGUI$1`, the button flag),
   `CorpseTransferMessageMixin` (`executeServerSide` before `transferItems`; also gated on `curios`) and the client
   `CorpseScreenMixin` (`ScreenBase.m_7286_` TAIL).
-- **Corpse models (round 2 of TODO `corpses #4`, [plan_corpses.md](plan_corpses.md) 3.6, rulings 4, 10, 35):** both
+- **Corpse models (round 2 of TODO `corpses #4`, [plan_corpses.md](old_plans_need_execute/plan_corpses.md) 3.6, rulings 4, 10, 35):** both
   corpse models show the dead player's curios and cosmetic armor, following the contents. The synced section tag also
   carries `Curios` (each curio-tagged stack still in the corpse: slot, index, cosmetic, `Hidden` when the player had its
   render toggled off; recorded at death by `CorpseCurios`), rebuilt once a second. Player model: the Corpse mod's dummy
@@ -130,7 +130,7 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
   owner ruling M2, 2026-11-22). The skeleton is dressed with the cosmetic armor
   over its real armor (`CorpseSectionsClient.withCosmetics`). Curios API calls only in `CorpseCurios` and
   `CorpseCuriosClient`.
-- **Item Trash Can screen (2026-11-23, [plan_ready_now_1123.md](plan_ready_now_1123.md) 8, ruling R1, TODO
+- **Item Trash Can screen (2026-11-23, [plan_ready_now_1123.md](old_plans_need_execute/plan_ready_now_1123.md) 8, ruling R1, TODO
   `storage-and-item-loss #17`):** Trash Cans 1.0.18. A plain right-click on `trashcans:item_trash_can` opens a
   three-row chest screen ("Trash Can", `container.creativecompat.trash_can`; "(deleted on close)" dropped from the title 2026-11-25, creative-compat-publish #23) over a fresh 27-slot
   container that is never saved and is cleared when the screen closes, as FTB Essentials' trash can; shift-click from
@@ -158,7 +158,7 @@ plus the features moved from Creative Common and Raspberry Pie in wave 2 (sectio
   flower pot tooltips). Each tree opens with `_compat_core.js`. The Compat tooltips call the pack's tooltip helpers
   through `global.tooltips` (published by `client_scripts/tooltips.js`), at event time.
 
-- **Wave 2 carve from Creative Common (2026-11-24; [plan_wave2_publish.md](plan_wave2_publish.md), TODO `creative-common-publish #17`, `raspberry-pie-publish #25`):**
+- **Wave 2 carve from Creative Common (2026-11-24; [plan_wave2_publish.md](old_plans_need_execute/plan_wave2_publish.md), TODO `creative-common-publish #17`, `raspberry-pie-publish #25`):**
   - Melting ([melting.md](melting.md)): `melting/` (Melting, MeltTags, SaltableTooltip), mixins `MeltingBlockStateMixin`, `BiomeMeltMixin`, `VanillaLightMeltMixin`, `RareIceNoInsertMixin` (no hand insertion into ice, Rare Ice from world generation only), `RareIceLightMeltMixin` (rare_ice) and `EndFireMixin`; `[melting]` in `creativecompat-common.toml` (all keys, `endNoFire` included); tags `creativecompat:melting/*`; lang key `creativecompat.tooltip.saltable`; enable keys `[mixins] meltingBlockState`, `biomeMelt`, `vanillaLightMelt`, `endFire`. Creative Delight's salt code calls `creativecompat.melting.Melting`.
   - Glass shards ([glass_shards.md](glass_shards.md)): `loot/GlassShardsModifier`, serializer `creativecompat:glass_shards`, definition, Forge list entry (replace false) and the `glm_entries.json` fragment (Common ships none).
   - Sack sneak pick-up ([storage_audit.md](storage_audit.md) 7): `storage/SneakPickup`, tag `#creativecompat:sneak_pickup`, script `tags/sneak_pickup_tags.js`.
@@ -204,7 +204,7 @@ constructor. `tools/design_rules_audit.py sideways` (DR-C7) checks it.
   Floral Enchantment large pot (`other/flowers.js`); wild plants, Botania special flowers, the flower crown and azalea
   piles out of the flower tags (`tags/flower_tags.js`, next to `animal_tags.js`). Recipe ids keep the `creativecompat`
   namespace. The Nether fog color was Java behind `[nether_fog] enabled` (default false, the pack set true); removed
-  2026-11-28 (`creative-compat-publish #26`, owner ruling N1, [plan_wave1_rebuild.md](plan_wave1_rebuild.md)): every Nether
+  2026-11-28 (`creative-compat-publish #26`, owner ruling N1, [plan_wave1_rebuild.md](old_plans_need_execute/plan_wave1_rebuild.md)): every Nether
   biome keeps its own fog color, through Immersive Portals portals too; the portal fog distances
   (`[immersive_portals.fog]`, `portals/PortalFog`) stay. Pack behavior unchanged otherwise.
 - Moved into the jar (2026-11-28, `creative-compat-publish #27`, owner ruling N3): the BlockRunner surface tier tags (all
@@ -225,7 +225,7 @@ constructor. `tools/design_rules_audit.py sideways` (DR-C7) checks it.
 
 ## 4. Tests
 
-Scratch SQ-CMP-01 to -08 ([scratch_queue.md](testing/scratch_queue.md)). In game: CMP-01 open a Supplementaries jar
+Scratch SQ-CMP-01 to -08 (`scratch_queue.md` (removed 2026-12-01)). In game: CMP-01 open a Supplementaries jar
 with two potions and read the WTHIT line; CMP-02 (campfire) moved to SQ-CFR / CQ-CFR-01 with the code; CMP-03 TrashSlot
 and Polymorph in a Sophisticated crafting upgrade; CMP-04 MCA comb eye colors and a Bedspreads / Elytra banner.
 Item Trash Can screen (2026-11-23, queue section 6): SQ-CMP-34 (mixin applies, hopper insertion still deletes), -35
@@ -256,7 +256,7 @@ Wave 2 carve (2026-11-24, queue): SQ-MELT-21 and -22 (carry-over, merge and new 
 
 - 2026-11-28: the one-color Nether fog removed (`NetherFogColour`, `[nether_fog]`; `#26`, N1); the surface tier and vein
   undo deny tags filled by the jar, the Cozy guide and trade changes gated on Creative Delight (`#27`, N3); the nightstand
-  item handler removed (`decor-and-framed-blocks #3`, N5). Plan: [plan_wave1_rebuild.md](plan_wave1_rebuild.md).
+  item handler removed (`decor-and-framed-blocks #3`, N5). Plan: [plan_wave1_rebuild.md](old_plans_need_execute/plan_wave1_rebuild.md).
 - 2026-11-25: `CorpseAdditionalContainerMixin$Loose` (a nested class in the mixin package, IllegalClassLoadError on the
   first Additional Items menu) moved to `corpse/LooseAdditionalItems`; the other mixins hold no nested or anonymous class
   (`creative-compat-publish #25`). Pack tuning to the pack folder and the `[nether_fog]` switch (`#13`, section 3);
@@ -332,7 +332,7 @@ Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
 - 2026-11-07: [jei], [gui_title], [toasts], [tooltips], [coaster], [wthit] came from Creative Common's file with the interface code (2026-11-07); before the 2026-11-04 swap they were in patcherMod's creativeengineering-common.toml (development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java)
 - 2026-11-07: The saved per-portal flag (IP default on) is ignored, so the wrong values saved on Portal Gun portals since 2026-11-07 are harmless (development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/IPExitLiftMixin.java)
 - 2026-11-07: Sections taken over from Creative Common's creativecommon-common.toml (interface carve, 2026-11-07) (development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java)
-- 2026-11-07: Immersive Portals and the Portal Gun (feature_writeup/plan_portal_changes.md, 2026-11-07) (development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java)
+- 2026-11-07: Immersive Portals and the Portal Gun (feature_writeup/old_plans_need_execute/plan_portal_changes.md, 2026-11-07) (development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java)
 - 2026-11-07: Nether terrain under the roof is mostly hidden by fog anyway, and its generation (basalt deltas especially) was a large part of DH's world-gen thread time on 2026-11-07 (development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DhDimensions.java)
 - 2026-11-07: Vanilla measures and draws every line of every sign in block entity range on every frame: 1.8% of the render thread on 2026-11-07 (perf.md 19.3), mostly line widths and glyphs, for text too small to read (development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SignTextDistanceMixin.java)
 - 2026-11-10: Ids follow the owner (feature_writeup/namespace_move.md): the shrapnel entity, the botanist pot block entity, the cardboard box, models, textures, tags and loot tables use this mod's namespace ({@link #NS}); until 2026-11-10 they were {@code creativeengineering}, and data/creativecompat/swaps/owner_namespace.json carries old saves (development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java)

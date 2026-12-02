@@ -8,7 +8,7 @@ are nested in `mods/creativedelight-1.0.0.jar` (installed 2026-11-02 23:16; the 
 2026-11-03 00:08). `salt-1.19.2-1.2.4.1.jar` and `create_salt 1.19.2-1.1.0.jar` displaced to `jar_archive/displaced/`.
 Last game boot 2026-10-31. Scratch test queued: SQ-CDJ6 (section 4), SQ-CDJ7 (SQ-SALT2-01 to -07). Salt `-03` (Melting S8, config move S10, section 6)
 built 2026-11-03 in the CD jar, not installed. Open salt work and its plan: section 6.
-Plan: [plan_creative_delight.md](plan_creative_delight.md) J2; TODO `creativedelight/members #47`, `#48`.
+Plan: [plan_creative_delight.md](old_plans_need_execute/plan_creative_delight.md) J2; TODO `creativedelight/members #47`, `#48`.
 Salt behavior in the pack (one salt, melting, dissolving): [item_merges.md](item_merges.md) 2.9;
 seasonings: [seasonings.md](seasonings.md).
 

@@ -31,7 +31,7 @@ asks for it by name. Upstream bugs are fixed.
 | Fold-in | 4 | 22 steps |
 | Decisions | 5 | D1 to D14 answered 2026-11-12 except D14 (measure); 15 holes H1 to H15 |
 | Tests | 8 | PWG-01 to PWG-44 drafted |
-| Execution plan | [plan_power_grid.md](plan_power_grid.md) | phases P0 to P11, 2026-11-13 |
+| Execution plan | [plan_power_grid.md](old_plans_need_execute/plan_power_grid.md) | phases P0 to P11, 2026-11-13 |
 
 - **Dependencies:** Create 6.0.7 (pack: 0.5.1.i), Architectury 9.2.14+ (pack: 6.6.92), jar-in-jar EJML 0.44 (dense,
   sparse, core, simple) and MixinExtras 0.3.5. Optional compat: CC: Tweaked (installed), Cold Sweat, TFMG (not installed),
@@ -517,7 +517,7 @@ other mods starts**. A config switch then picks the electricity mode:
 | File | Role |
 |---|---|
 | `development/backportedPowerGrid/` | the fork (mod id `powergrid`), Apache-2.0 upstream files with `NOTICE-upstream-Apache.txt` (the port notice, then the Apache 2.0 text; was `NOTICE` and `LICENSE` until 2026-11-17), our changes GPL-3.0-only (`LICENSE.txt`) |
-| [plan_power_grid.md](plan_power_grid.md) | execution plan per port phase, P0 to P11 (written 2026-11-13) |
+| [plan_power_grid.md](old_plans_need_execute/plan_power_grid.md) | execution plan per port phase, P0 to P11 (written 2026-11-13) |
 | `kubejs/server_scripts/` Engineering tree, `power_grid.js` | recipe swaps and removals through `global.NCH` |
 | Creative Common `_lib/item_dict.js`, `removed_items.js` | PG ids, removed PG duplicates |
 | `configs_edited/server_config/powergrid-server.toml` | balanced FE rates, thermal options |
@@ -585,7 +585,7 @@ other mods starts**. A config switch then picks the electricity mode:
 Everything below is what the scratch runs cannot do: hand steps, a real player, or a dedicated server and a client
 at the same time. The automatable parts of these rows (client boots, models, renderers, ponder scenes, JEI tabs) are
 run by the scratch runner (scratch_run_2026-11-13.md section 9, boot C1); their results are in that run log.
-Full row text: [scratch_queue.md](testing/scratch_queue.md), section "SQ-PWG Power Grid port".
+Full row text: `scratch_queue.md` (removed 2026-12-01), section "SQ-PWG Power Grid port".
 
 **Setup (one session covers all):** dedicated scratch server and the owner's client, both with
 `backportedPowerGrid-0.6.2-ce-19.2-17.jar` (or the fix build the run log names) **in the scratch copies only, never in
@@ -636,7 +636,7 @@ the scratch queue row by row (the owner's run notes) and the keep / drop / merge
 - 2026-11-13: port phase P2 (grid base) done (plan_power_grid.md): wires, connectors, cord, socket, creative sources and resistor, gauges, energy meter, thermometer, multimeter, wire cutters, debug item, `/powergrid`, world networks and client sync ported; jar 0.6.2-ce-19.2-03 (`port_phase=2`) registers 13 blocks, 21 items, 3 entities, 11 block entities, 2 menus, 11 recipes, 5 wire types, 11 mixins. D4: new **Overheated Component** block (every overheat turns the device into it: original state and data kept, crack overlay, goggles, drop chance `overheatedDropChance` 0.25, no item); H4: burnt wires vanish with no drop (upstream already did); H5: `clientMirror` off stops the per-tick state stream so clients see only the 100-tick full sync; `wire_types` is a reload listener plus a sync packet; damage sources are 1.19.2 `DamageSource`s with upstream message ids; H9 chunk handling recorded (PORT_NOTES.md section 12). Manifest: `custom_display` menu moved to P2 (gauges use it). No new upstream bug. Build clean, solver harness still passes. Scratch rows SQ-PWG-12 to -23, CQ-PWG-05 to -09 queued; perf rows SQ-PWG-01 to -05, -08, CQ-PWG-01 to -04 refreshed (probe `tools/scratch_query/pwg_grid_probe.js`).
 - 2026-11-13: port phase P1 (solver core) done (plan_power_grid.md): `electricity/sim` ported (63 files; Catnip `Pair` to Create's; `TransmissionLine` behind a new `ITransmissionLine` interface and the debug command behind a hook, so the core has no game types; `CSolver.SolverBackend.create` back); `circuits/thermal` and six game-side `sim` classes moved to P2. Upstream bug **B5** found and fixed (wires to ground ignored after the first solve). Offline harness `tools/test_power_grid_solver.sh`: plan's five circuits pass on the plain and the game network type, upstream's solver tests 75 pass, 6 known test-side failures listed; 1000-node ladder 0.1 ms per changed solve, 9 ms first solve; 32 x 32 mesh 3 ms (PORT_NOTES.md section 10). Jar 0.6.2-ce-19.2-02 (`port_phase=1`), still registers nothing; scratch row SQ-PWG-11 (solver inside the game class loader) queued.
 - 2026-11-13: port phase P0 done (plan_power_grid.md): fork at tag v0.6.2 (commit d681ac98, resources identical to the decompile) in `development/backportedPowerGrid`, common and forge trees merged with `@ExpectPlatform` inlined (D2), LICENSE / LICENSE.txt / NOTICE (B1, H12), configs ported (B3 commented, B4 comments added, new `clientMirror` switch for H5), phase manifest `phases.json` with the `PortPhase` constant and `tools/pg_phase_check.py` resource filter and recipe gate, native solver / REI / Cold Sweat / TFMG / advancements / damage-type data deleted. Build clean; the jar registers nothing. Scratch row SQ-PWG-09. Notes: `development/backportedPowerGrid/PORT_NOTES.md`.
-- 2026-11-13: execution plan written: [plan_power_grid.md](plan_power_grid.md), phases P0 to P11 covering the whole mod for evaluation (only the native solver, advancements, REI / Cold Sweat / TFMG compat, Flywheel 1.0 visuals, damage-type data and explosions left out); tests PWG-31 to -44 drafted for the content that had none.
+- 2026-11-13: execution plan written: [plan_power_grid.md](old_plans_need_execute/plan_power_grid.md), phases P0 to P11 covering the whole mod for evaluation (only the native solver, advancements, REI / Cold Sweat / TFMG compat, Flywheel 1.0 visuals, damage-type data and explosions left out); tests PWG-31 to -44 drafted for the content that had none.
 - 2026-11-13: owner answers to N1 to N8 recorded (5.5): FE-per-watt 0.1 for now, LV/MV/HV mapped from a bare PG port, internal FE buffers allowed through the converter, Dustrial Decor cardboard, basic-mode list dumped.
 - 2026-11-12: owner answers to H1 to H7 and H11 recorded (5.4), open points N1 to N8 (5.5); [energy_basic.md](energy_basic.md) and [energy_advanced.md](energy_advanced.md) created; scratch rows SQ-PWG / CQ-PWG added (held).
 - 2026-11-12: owner decisions D1 to D13 recorded (section 5.1), D14 deferred to measurement, 15 holes listed (5.3).

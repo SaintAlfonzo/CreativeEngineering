@@ -158,7 +158,7 @@ Probe finding (2026-11-28, row decor-and-framed-blocks #1, plan_scratch_fixes_r1
    texture that takes small flowers inside like the flower box (box logic, Supplementaries models) and grows tall
    flowers on top like a planter. Estimate in TODO `potions/enchanting #7`.
 
-### 3.3 Small fixes 2026-11-16 ([plan_small_fixes_1116.md](plan_small_fixes_1116.md) P6, P7)
+### 3.3 Small fixes 2026-11-16 ([plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) P6, P7)
 
 1. **Whole blocks out of every box** (`blocks/flower-pots #9`, R12): melon, pumpkin, carved pumpkin, jack o'lantern,
    moss block and moss carpet join `#creativecompat:not_in_flower_boxes` (beside azalea and flowering azalea;
@@ -173,7 +173,7 @@ Probe finding (2026-11-28, row decor-and-framed-blocks #1, plan_scratch_fixes_r1
    on walls; the column only shows what that looks like with each plant. No placement change. The owner looks and rules
    keep or remove (POT-19).
 
-### 3.4 Two flower pots in one block (2026-11-22, [plan_unblocked_batch_1121.md](plan_unblocked_batch_1121.md) P1)
+### 3.4 Two flower pots in one block (2026-11-22, [plan_unblocked_batch_1121.md](old_plans_need_execute/plan_unblocked_batch_1121.md) P1)
 
 TODO `blocks/flower-pots #1`; rulings R3 (owner 2026-11-21: the second pot is 2 px taller) and R4 (agent default,
 unconfirmed: two offset vanilla pot cuboids, no new art, height a constant). Creative Compat `compat/DoublePot`,
@@ -199,7 +199,7 @@ unconfirmed: two offset vanilla pot cuboids, no new art, height a constant). Cre
    (`PottedPlantHolder.plants()`). No item, so nothing in JEI or creative search.
 5. **Not covered:** `/dumppots`, `/pottest` and the Flower Test world have no column for it; structures never place it.
 
-### 3.5 Pottable tooltip (2026-11-22, [plan_unblocked_batch_1121.md](plan_unblocked_batch_1121.md) R11)
+### 3.5 Pottable tooltip (2026-11-22, [plan_unblocked_batch_1121.md](old_plans_need_execute/plan_unblocked_batch_1121.md) R11)
 
 TODO `blocks/flower-pots #2`; owner 2026-11-22: a "Pottable" line on every plant item that can go in a pot, none on pot
 items. Creative Compat `compat/PottableTooltip` (client `ItemTooltipEvent`): a block item whose block the vanilla pot's
@@ -262,7 +262,7 @@ take (tall flowers, crops) get no line. CQ-POT-05.
 - **r1102b 2026-11-02** (scratch server; verdicts in `perf/runs/r1102b/` HANDOVER.md and the slice judged.md): FAIL SQ-POT-03: `minecraft:hanging_roots` on 6 holders throws `Cannot set property DirectionProperty` (needs a stack trace in game; old F1 not reproduced); FAIL SQ-POT-04: `beautify:hanging_pot` loses its plant when broken (item loss).
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): FAIL SQ-POT-04v: breaking potted gossypium / potted hemp drops nothing (Miner's `MDBlocks.java` 39 has no loot table; IE `potted_hemp` loot drops air).
 
-Scratch server entries: SQ-POT-01 to SQ-POT-05 in [testing/scratch_queue.md](testing/scratch_queue.md). In game:
+Scratch server entries: SQ-POT-01 to SQ-POT-05 in `scratch_queue.md` (removed 2026-12-01). In game:
 
 - [ ] **POT-09 Flower Test world type (dev instance with Creative Devtools):** Create New World, More World Options, World Type cycles to "Flower Test";
   on entering, chat says "Flower Test: N plants x 12 holders built" within ~30 s; you stand at -5 -5 in front of one

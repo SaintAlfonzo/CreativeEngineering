@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Flag ids in the in-tree mods that name a jar other than the one that owns the code.
 
-Plan: feature_writeup/plan_owner_ids.md. Saved ids (registered content, NBT keys, capability ids, keybinds) keep
+Plan: feature_writeup/old_plans_need_execute/plan_owner_ids.md. Saved ids (registered content, NBT keys, capability ids, keybinds) keep
 their old namespace on purpose and are not checked, or are allow-listed below.
 
 Checks, per mod root (a dir with src/main and its own mod id):

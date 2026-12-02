@@ -63,7 +63,7 @@ engine" now means these scripts.
 
 ### 0.3 Naming rule (owner)
 
-Creative Delight's own content (not its members) moved from `creativeengineering` to `creativedelight` on 2026-11-10 ([plan_cd_namespace.md](plan_cd_namespace.md); saves carried by the generated swap list `swaps/cd_namespace.json`; seasoning ids excepted, plan D6). Tests: SQ-CDNS-01 to -12, CQ-CDNS-01.
+Creative Delight's own content (not its members) moved from `creativeengineering` to `creativedelight` on 2026-11-10 ([plan_cd_namespace.md](old_plans_need_execute/plan_cd_namespace.md); saves carried by the generated swap list `swaps/cd_namespace.json`; seasoning ids excepted, plan D6). Tests: SQ-CDNS-01 to -12, CQ-CDNS-01.
 
 Every member keeps its registry namespace and its mod id as its own `[[mods]]` entry in the jar. Only the **display name**
 changes: `displayName = "<Name> (Creative Delight)"`, e.g. "Veggies Delight (Creative Delight)", "Fungi Delight (Creative
@@ -286,7 +286,7 @@ the Creative Delight jar or to Creative Common. Counts below are literal `namesp
    `mod_sides.md` rows merged into one (both sides), changelog bullet for the jar swap and the display-name change.
 7. **Verify.** Offline: each member's check scripts, the headless Rhino/javac harness, a data diff of registry names before
    and after (no id may disappear), and the same recipe ids and counts with the scripts in the jar as with them in the pack
-   folder. Live (queue entries in [testing/scratch_queue.md](testing/scratch_queue.md), SQ-KS first): boot with the
+   folder. Live (queue entries in `scratch_queue.md` (removed 2026-12-01), SQ-KS first): boot with the
    merged jar, load worlds that hold Veggies, Vintage and Fungi blocks, the in-game suites VD-, VTD-, FGD-, MND- unchanged,
    plus a check that the mod list, JEI and WTHIT show "(Creative Delight)".
 8. **Cutover.** `installToMods` moves the old jars to `jar_archive/displaced/`; never while the game runs.
@@ -791,7 +791,7 @@ step 3) is not needed. A port project stays a separate Gradle project (no `git m
 | B7 | Oceanic overlay | `members/oceanic/src` | `OceanicDelightFishingNetMixin` moves from Creative Common as a normal mixin (no `@Pseudo`; target on the compile classpath), own config `oceanic_delight.ce.mixins.json`; Creative Common's copy and its mixin-json entry removed in the same release. `loot/BiomeTagCondition` stays in Creative Common (CD depends on it) |
 | B8 | `tools/build_deploy.py` | | `IN_TREE_MODS`: the member rows become one `('creativeDelight', 'creativedelight', True)` (note: `backportedMiners` is missing from the list today). Mod id reading looks into `metadata.json` too, so the duplicate-id check catches a stale upstream jar beside CD (the trap in 14.1.4) and the release diff shows member versions, not seven removed mods. Freshness check also covers the members' `src/` |
 | B9 | `mod_sides.md` | | One `creativedelight` row (both) naming the members; the seven member rows removed; nested ids take the outer jar's side |
-| B10 | Checks | `creativeDelight/tools/` + scratch queue | Offline: every `metadata.json` path exists, each nested jar's `mods.toml` has the expected id and version, each repack version newer than its upstream. Live: SQ-CDJ ([testing/scratch_queue.md](testing/scratch_queue.md)) |
+| B10 | Checks | `creativeDelight/tools/` + scratch queue | Offline: every `metadata.json` path exists, each nested jar's `mods.toml` has the expected id and version, each repack version newer than its upstream. Live: SQ-CDJ (`scratch_queue.md` (removed 2026-12-01)) |
 
 Not planned: dev `runClient` for CD (would need every member as a `mods {}` source set and the repacks as runtime jars); the
 pack verifies through `installToMods` and the scratch server.
@@ -1209,7 +1209,7 @@ Owner: repack Farmer's Delight (MIT) into Creative Delight so the few 1.3.4 feat
 - **Dependents accept the version.** 24 jars in `mods/` declare `farmersdelight` (scan of every `mods.toml`, nested ones too;
   none nests its own FD). Every range, tested with the loader's maven-artifact 3.8.5, holds both `1.19.2-1.2.4` and
   `1.19.2-1.2.4-ce-19.2-01`: `[0,)`, `*`, `[1.1.2,)`, `[1.19-1.2,)`, `[1.19,1.20)` (Farmer's Respite), `[1.19-1.2.0,]`
-  (Supplementaries, optional), `[1.19-1.2.1,)`, `[1.19-1.2.4,)`, `[1.19.2-1.2.2,)`, `[1.19.2-1.2.4,)` (the five ports),
+  (Supplementaries, optional), `1.19-1.2.1,)`, `[1.19-1.2.4,)`, `[1.19.2-1.2.2,)`, `[1.19.2-1.2.4,)` (the five ports),
   `[1.2.0,)`, `[1.2.3,)`. The one unparsable range, Ocean's `[1.19-1.2.0)`, is the upstream jar the Ocean's repack replaces.
   The repack version is newer than the upstream one.
 - **Builds unaffected.** The ports and Creative Common compile against their own `libs/` copies of FD, not `mods/`, so the
@@ -1220,7 +1220,7 @@ Owner: repack Farmer's Delight (MIT) into Creative Delight so the few 1.3.4 feat
   file name); a stale FD jar beside CD is caught by the nested duplicate-id check (and would win at runtime, 14.1 point 4).
 
 Live checks: SQ-CDJ-07 (server: loads, FD and Creative Common mixins, dependents, old world, config) and SQ-CDJ-08 (client) in
-[testing/scratch_queue.md](testing/scratch_queue.md), queued.
+[testing/scratch_queue.md (in the removed `scratch_queue.md`), queued.
 
 **First features in (2026-10-25):** repack `-02`, [farmers_delight.md](farmers_delight.md) 4. The overlay registers through
 `FarmersDelightInitMixin` (end of FD's constructor), owns its own config `farmersdelight-ce-common.toml`, and replaces
@@ -1662,7 +1662,7 @@ Offline, 2026-10-25: all 160 CD and changed pack scripts parse in KubeJS's Rhino
 the same add / clear operations as before (1259 + 2 rows added since HEAD); the compost table is identical; the food value
 copy table is identical in either load order; `cd_move_diff.py diff` loses only `console.log` boilerplate, the two
 refactored global lines, the `foodValueCopies` opener and tag list lines split across mod files. In game: SQ-CDF-00 to
--08 ([scratch_queue.md](testing/scratch_queue.md)), plus SN-00 (seasonings), OF-00 (cans), CM-01 to CM-08 (compost).
+-08 (`scratch_queue.md` (removed 2026-12-01)), plus SN-00 (seasonings), OF-00 (cans), CM-01 to CM-08 (compost).
 
 ### 29.5 Reserved for Creative Cultivation (owner, 2026-10-27)
 
@@ -1973,8 +1973,8 @@ the End are Creative Common's. Tests SQ-PS15-30, -31.
 
 Install with the game closed, all together: `./gradlew :creativeCommon:installToMods :creativeCompat:installToMods
 :creativeCalendar:installToMods :creativeDelight:installToMods :creativeBrewing:installToMods --offline` (Creative Common
-1.1.07 with CB phases 2 and 3 and this carve; CD requires `[1.1.07,)`). Scratch SQ-CDJ4-01 to -08
-([scratch_queue.md](testing/scratch_queue.md)), after SQ-CS2, SQ-CMP and SQ-CBJ4 pass. In game: CDJ4-C1 oven (bake,
+1.1.07 with CB phases 2 and 3 and this carve; CD requires `1.1.07,)`). Scratch SQ-CDJ4-01 to -08
+([scratch_queue.md (in the removed `scratch_queue.md`)), after SQ-CS2, SQ-CMP and SQ-CBJ4 pass. In game: CDJ4-C1 oven (bake,
 leftover slot, WTHIT "Holding" line), CDJ4-C2 lunchbox (Netherite upgrade, dye, Slots line), CDJ4-C3 seasoning and an
 opened can (Servings line, JEI Seasoning / Canning pages), CDJ4-C4 Quark hoe 3x3 on crops and a feeding trough, CDJ4-C5
 a baby squid and an emu nest still appear.
@@ -2192,7 +2192,7 @@ the first to decide.
 - Recipes written by Creative Delight use the namespace `creativedelight`.
 - CD has its own config (`creativedelight-common.toml`) and handles intra-mod changes: a setting that can be isolated to one
   mod, or that belongs to a backport or rebuild, lives in the CD config.
-- Execution plan with the decided and waiting rows: [plan_creative_delight.md](plan_creative_delight.md). G steps 1 to 3
+- Execution plan with the decided and waiting rows: [plan_creative_delight.md](old_plans_need_execute/plan_creative_delight.md). G steps 1 to 3
   built 2026-11-02 (plan section H): Display is `members/display` and the five ports are nested in the installed CD jar;
   Display and Vintage settings live in CD `[display]` / `[vintage]`, old files read once and renamed `.moved`. Not tested.
   Plan I (fixes after r1102) built 2026-11-02 afternoon: the Veggies, Vintage, Fungi and Miner's folders moved to
@@ -2242,7 +2242,7 @@ Salt and Create: The Salt ([salt.md](salt.md)) and Canned Goods ([cans.md](cans.
 ([golden_food.md](golden_food.md)), Ender's additions live in the End's member ([ends_delight.md](ends_delight.md) 5.9). The
 repack plugin's `replaced_classes` is now used for direct edits of upstream classes (Salt `Dissolving`, Canned Goods golem
 entity and renderer). Swap lists carry CD's item merges (`merges`, `requires`; [item_merges.md](item_merges.md) 6). Run
-record, install state and follow-ups: [plan_creative_delight.md](plan_creative_delight.md) section K.
+record, install state and follow-ups: [plan_creative_delight.md](old_plans_need_execute/plan_creative_delight.md) section K.
 
 ## 40. License audit (2026-11-04, plan_cb_publish.md Step 2)
 
@@ -2359,7 +2359,7 @@ looks in every in-tree jar's assets for a KubeJS item's sprite. Jar built, not i
 
 ## 41. Wave 2 carve: wood composters and honeycomb shearing from Creative Common (2026-11-24)
 
-TODO `creative-common-publish #18`, rulings W2-8 and W2-9 ([plan_wave2_publish.md](plan_wave2_publish.md)).
+TODO `creative-common-publish #18`, rulings W2-8 and W2-9 ([plan_wave2_publish.md](old_plans_need_execute/plan_wave2_publish.md)).
 
 - **Wood composters:** `farm/composter/` (`WoodComposters`, `WoodComposterBlock`, `WoodComposterItem`), registered from the
   constructor. Ids `creativedelight:<wood>_composter` for the 12 woods (twisted, ancient, blossom and azalea only with

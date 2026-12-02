@@ -1,6 +1,6 @@
 # Random-tick audit (F2, `farming/crops #15`)
 
-Plan: [plan_farming_cooking_batch.md](plan_farming_cooking_batch.md) F2, owner decision Q14. Rows 1 to 12 approved
+Plan: [plan_farming_cooking_batch.md](old_plans_need_execute/plan_farming_cooking_batch.md) F2, owner decision Q14. Rows 1 to 12 approved
 (owner, 2026-11-17; row 12: stop the ticks) and built in Creative Common: section "Built" below. Status lives in the
 TODO row `farming/crops #15`.
 

@@ -83,7 +83,7 @@ reference.
   ST-76 skipped; no bugs. Next: M5 (Phase 5, batch searches).
 - 2026-10-14 12:52: the structure work as of now (Creative Common 1.0.6, 12:44 rebuild of the 01:28 source, plus all worldgen
   data) ships in pack 1.0.6, marked INCOMPLETE (user). Fixes from Phase 5 onward go into 1.0.7 (Creative Common `mod_version`
-  1.0.7); open bugs at staging are listed in [plan_1.0.6.md](../../plan_1.0.6.md) 2.1.
+  1.0.7); open bugs at staging are listed in [plan_1.0.6.md](../../plans_archive/plan_1.0.6.md) 2.1.
 - 2026-10-14 16:10: M5 (Phase 5) done, writeup 05_phase_5.md: LO-02, 06 (adapted), 08, 15 passed, LO-01 partly, LO-05
   FAILED (non-blocking locate loads still block the server thread, LocateLoads.java:82; older code, fix for 1.0.7 is
   the user's call). Also: Cloud Storage / Domestication Innovation village pieces dropped on reload, village layout

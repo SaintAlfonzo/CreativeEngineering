@@ -199,7 +199,7 @@ is in); 5 after D1/D2; 10 after the jar is installed and `/dumpall` (step 0) has
 
 ## 5. Decisions for the owner
 
-Ruled 2026-11-25 (owner): D1 drop the old jar, D2 its recipes rebuilt in the member, D3 spout and fan for staged blocks, D4 stage kept with a config toggle, D5 soap takes off wax and all stages, D6 Design n' Decor in the first build; D7 agent default (`keepStageOnBreak`); D8 still open. Rulings, the port home (Creative Engineering member `creativeoxidation`) and the build order: [plan_creative_oxidation.md](plan_creative_oxidation.md) section 3.
+Ruled 2026-11-25 (owner): D1 drop the old jar, D2 its recipes rebuilt in the member, D3 spout and fan for staged blocks, D4 stage kept with a config toggle, D5 soap takes off wax and all stages, D6 Design n' Decor in the first build; D7 agent default (`keepStageOnBreak`); D8 still open. Rulings, the port home (Creative Engineering member `creativeoxidation`) and the build order: [plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md) section 3.
 
 | # | Question | Recommendation | Default if not answered |
 |---|---|---|---|
@@ -239,4 +239,4 @@ queue rows in [rows/OXD.qb](testing/rows/OXD.qb)).
 ## 9. History
 
 - 2026-11-25: investigation written from `createoxidized-forge-1.20.1-1.0.0.jar`, nothing built.
-- 2026-11-25: owner rulings and plan in [plan_creative_oxidation.md](plan_creative_oxidation.md); the port becomes the Creative Engineering member `creativeoxidation`, with iron rusting recipes added. Section 4 home and namespace superseded by the plan.
+- 2026-11-25: owner rulings and plan in [plan_creative_oxidation.md](old_plans_need_execute/plan_creative_oxidation.md); the port becomes the Creative Engineering member `creativeoxidation`, with iron rusting recipes added. Section 4 home and namespace superseded by the plan.

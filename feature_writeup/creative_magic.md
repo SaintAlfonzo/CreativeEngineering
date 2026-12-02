@@ -48,13 +48,13 @@ effects are Creative Brewing's ([creative_brewing.md](creative_brewing.md) 4.2).
 ## 3. Edges
 
 Magic reads Common (`global.NCH`, `global.item`, `global.fluid`, `global.tags`, `global.tooltips`, `swap/ConfigRename`)
-and nothing from a content jar; nothing reads a Magic class. Requires `creativeengineering [1.1.09,)` and
+and nothing from a content jar; nothing reads a Magic class. Requires `creativeengineering 1.1.09,)` and
 `creativecompat [1.0.0,)`, mandatory AFTER. `tools/trinket_case_probe.js` loads `creativemagic.compat.TrinketCaseRules`
 and `CMGConfig`.
 
 ## 4. Tests
 
-Scratch SQ-CMG-01 to -05 ([scratch_queue.md](testing/scratch_queue.md)); the older rows still apply: NP-01 to NP-12
+Scratch SQ-CMG-01 to -05 ([scratch_queue.md (in the removed `scratch_queue.md`)); the older rows still apply: NP-01 to NP-12
 (portal), SQ-TC (Trinket Case probe), RA-01 to RA-08.
 
 Scratch run r1114 (2026-11-14, [scratch_run_2026-11-14.md](testing/scratch_run_2026-11-14.md) 8): SQ-CMG-02, -02b PASS (carry lines and kept values; second boot carries nothing).

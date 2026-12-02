@@ -1,7 +1,7 @@
 # Smoothies
 
 Fruit smoothies and brain freeze. Built 2026-11-23 (plan_ready_now_1123.md section 9); status lives in the TODO rows.
-Rulings in [plan_smoothies.md](plan_smoothies.md), fruit facts in [fruit.md](fruit.md). Replaces Neapolitan's Strawberry Banana
+Rulings in [plan_smoothies.md](old_plans_need_execute/plan_smoothies.md), fruit facts in [fruit.md](fruit.md). Replaces Neapolitan's Strawberry Banana
 Smoothie (removed 2026-10-29, `baking/sweets #5`).
 
 ## 0. At a glance
@@ -128,7 +128,7 @@ their family; the milkshakes, the latte and the ice cubes are listed by id; the 
 - Pear smoothie is the "eat at any hunger" drink: Appetizing 5 min (Fruits Delight's own foods give 10 to 20 s).
 - Rejected: capping Strength III to I and fixed 60 s / 30 s lengths (2026-11-17 draft), replaced by the Fruits Delight
   ratios. Rejected: a fixed Mixed Berry effect set.
-- All rulings with dates: [plan_smoothies.md](plan_smoothies.md) section 1.
+- All rulings with dates: [plan_smoothies.md](old_plans_need_execute/plan_smoothies.md) section 1.
 
 ## 5. File map
 

@@ -9,6 +9,9 @@ What is still left across every writeup: one TODO row per change, with its statu
 in [todo/todo.csv](todo/todo.csv) (edit with `python3 tools/todo.py`; doc types in [todo/layout.md](todo/layout.md)).
 New ideas go in [todo/scratchpad.md](todo/scratchpad.md) first.
 
+Plans (since 2026-12-01): closed plans are in [plans_archive/](plans_archive/); plans written before 2026-12-01 that
+still have open work are in [old_plans_need_execute/](old_plans_need_execute/README.md). Both moved unedited.
+
 ## Index
 
 One row per feature writeup (hand-kept since 2026-12-01; status is in the TODO rows, not here). Test prefixes: every
@@ -52,7 +55,7 @@ prefix, its owner doc and the renamed ones are in
 | Placeable food catalog | [placeable_catalog.md](placeable_catalog.md) | none |
 | Coaster model candidates | [coaster_model_candidates.md](coaster_model_candidates.md) | none |
 | Oven | [oven.md](oven.md) | `OV-` |
-| Remainder buffer | [remainder_buffer.md](remainder_buffer.md), [plan_remainder_buffer_old.md](plan_remainder_buffer_old.md) | `RB-` |
+| Remainder buffer | [remainder_buffer.md](remainder_buffer.md), [plan_remainder_buffer_old.md](old_plans_need_execute/plan_remainder_buffer_old.md) | `RB-` |
 | Item merges | [item_merges.md](item_merges.md) | `MG-` |
 | Texture sources | [texture_sources.md](texture_sources.md) | none |
 | Texture reuse | [texture_reuse.md](texture_reuse.md) | none |
@@ -66,18 +69,18 @@ prefix, its owner doc and the renamed ones are in
 | Miner's Delight merged backport | [miners_delight.md](miners_delight.md) | `MND-` |
 | Creative Delight | [creative_delight.md](creative_delight.md) | `CDT- (19.2)`, `CDQ- (22.4)` |
 | Creative Brewing | [creative_brewing.md](creative_brewing.md) | `CBR-` |
-| Creative Brewing publish prep | [plan_cb_publish.md](plan_cb_publish.md), [plan_cb_polish.md](plan_cb_polish.md) | `SQ-DCM-`, `SQ-CBS-`, `SQ-CDFO-`, `CQ-CBS-`, `CQ-CDFO-`, `SQ-CBA-`, `CQ-CBA-`, `SQ-CBO-`, `CQ-CBO-`, `SQ-CBP-`, `CQ-CBP-`, `SQ-CDFL-` |
+| Creative Brewing publish prep | [plan_cb_publish.md](old_plans_need_execute/plan_cb_publish.md), [plan_cb_polish.md](plans_archive/plan_cb_polish.md) | `SQ-DCM-`, `SQ-CBS-`, `SQ-CDFO-`, `CQ-CBS-`, `CQ-CDFO-`, `SQ-CBA-`, `CQ-CBA-`, `SQ-CBO-`, `CQ-CBO-`, `SQ-CBP-`, `CQ-CBP-`, `SQ-CDFL-` |
 | Creative Calendar | [creative_calendar.md](creative_calendar.md) | `SQ-CAL`, `CAL-` |
 | Creative Compat | [creative_compat.md](creative_compat.md) | `SQ-CMP`, `CMP-` |
 | Creative Devtools | [creative_devtools.md](creative_devtools.md) | `CDV-` |
-| Structure Catalog world type | [plan_structure_catalogue.md](plan_structure_catalogue.md) | `SCAT-` |
+| Structure Catalog world type | [plan_structure_catalogue.md](old_plans_need_execute/plan_structure_catalogue.md) | `SCAT-` |
 | Creative Flesh | [creative_flesh.md](creative_flesh.md) | `FTH-` |
 | Creative Worldgen | [creative_worldgen.md](creative_worldgen.md) | `SQ-CWG`, `CWG-` |
 | Creative Loot | [creative_loot.md](creative_loot.md) | `SQ-LOOT`, `LOOT-` |
 | Creative Magic | [creative_magic.md](creative_magic.md) | `SQ-CMG (tests in nether_portal.md NP-`, `recipes_magic.md RA-)` |
 | Creative Equipment | [creative_equipment.md](creative_equipment.md) | `SQ-CEQ`, `CQ-CEQ` |
 | Creative Engineering and Creative Common | [creative_engineering.md](creative_engineering.md) | `SQ-CEN`, `CQ-CEN`, `SQ-CC`, `SQ-CPP` |
-| Creative Split | [creative_split.md](creative_split.md), [plan_owner_ids.md](plan_owner_ids.md), [plan_cd_namespace.md](plan_cd_namespace.md), [namespace_move.md](namespace_move.md), [split/README.md](split/README.md), [creative_magic.md](creative_magic.md), [creative_computers.md](creative_computers.md) | none |
+| Creative Split | [creative_split.md](creative_split.md), [plan_owner_ids.md](old_plans_need_execute/plan_owner_ids.md), [plan_cd_namespace.md](old_plans_need_execute/plan_cd_namespace.md), [namespace_move.md](namespace_move.md), [split/README.md](split/README.md), [creative_magic.md](creative_magic.md), [creative_computers.md](creative_computers.md) | none |
 | End's Delight and Ender's Delight | [ends_delight.md](ends_delight.md) | `EDL-` |
 | Salt and Create: The Salt as Creative Delight repack members | [salt.md](salt.md) | `SLT-` |
 | Melting | [melting.md](melting.md) | `SQ-MELT-` |
@@ -98,8 +101,8 @@ prefix, its owner doc and the renamed ones are in
 | Smoothies and brain freeze | [smoothies.md](smoothies.md) | `SMO-` |
 | Farmer's Respite 2.1.2 update | [farmers_respite.md](farmers_respite.md) | `RSP-` |
 | Drink rules: juice, tea, latte and coffee | [creative_delight_drinks.md](creative_delight_drinks.md) | `SQ-DRK-` |
-| Food and cooking batch 2026-11-02 | [plan_food_cooking_batch.md](plan_food_cooking_batch.md) | `SQ-FCB-` |
-| Large Meals, Roll Delight and Barbeque's Delight changes 2026-11-04 | [plan_meals_rolls_bbq.md](plan_meals_rolls_bbq.md) | `SQ-LGM-11..14`, `SQ-ROLL-10..12`, `SQ-BBQ2-`, `CQ-BBQ2-01` |
+| Food and cooking batch 2026-11-02 | [plan_food_cooking_batch.md](old_plans_need_execute/plan_food_cooking_batch.md) | `SQ-FCB-` |
+| Large Meals, Roll Delight and Barbeque's Delight changes 2026-11-04 | [plan_meals_rolls_bbq.md](old_plans_need_execute/plan_meals_rolls_bbq.md) | `SQ-LGM-11..14`, `SQ-ROLL-10..12`, `SQ-BBQ2-`, `CQ-BBQ2-01` |
 | Display Delight 1.7.0 port | [display_delight.md](display_delight.md) | `DDP-` |
 | Delightful 3.8.1 update | [delightful.md](delightful.md) | none |
 | Corn Delight 1.2.11 update | [corn_delight.md](corn_delight.md) | `CORN-` |
@@ -114,7 +117,7 @@ prefix, its owner doc and the renamed ones are in
 | Create: Oxidized (createoxidized) integration report | [creative_oxidation.md](creative_oxidation.md) | `OXD-` |
 | Yuushya Modelling 2.4.1 backport report | [yuushya_modelling.md](yuushya_modelling.md) | `YMB-` |
 | Flesh That Hates (flesh_that_hates) integration report | [flesh_that_hates.md](flesh_that_hates.md) | `FTH-` |
-| Hearth and Harvest plan | [hearth_and_harvest.md](hearth_and_harvest.md), [plan_hearth_crow_swap.md](plan_hearth_crow_swap.md) | `HNH-` |
+| Hearth and Harvest plan | [hearth_and_harvest.md](hearth_and_harvest.md), [plan_hearth_crow_swap.md](old_plans_need_execute/plan_hearth_crow_swap.md) | `HNH-` |
 | Create: Power Grid overlap, port and integration report | [power_grid.md](power_grid.md) | `PWG-` |
 | Energy basic mode | [energy_basic.md](energy_basic.md) | none |
 | Energy advanced mode | [energy_advanced.md](energy_advanced.md) | `(tests in power_grid.md PWG-)` |
@@ -127,7 +130,7 @@ prefix, its owner doc and the renamed ones are in
 | Raspberry Pie | [raspberry_pie.md](raspberry_pie.md) | `RPI-` |
 | Unused textures | [unused_textures.md](unused_textures.md) | none |
 | Crops | [crops.md](crops.md) | `CR-` |
-| Crop yields | [crop_yields.md](crop_yields.md), [plan_crop_yields_wave2.md](plan_crop_yields_wave2.md) | `SY-` |
+| Crop yields | [crop_yields.md](crop_yields.md), [plan_crop_yields_wave2.md](old_plans_need_execute/plan_crop_yields_wave2.md) | `SY-` |
 | Crops by biome | [crops_by_biome.md](crops_by_biome.md) | none |
 | Crop growth seasons audit | [crop_seasons_audit.md](crop_seasons_audit.md) | none |
 | Botany Pots | [botany_pots.md](botany_pots.md) | `BOT-` |
@@ -139,7 +142,7 @@ prefix, its owner doc and the renamed ones are in
 | Time system | [time.md](time.md) | `TI-` |
 | Advancements switched off | [advancements.md](advancements.md) | `AV-` |
 | Player changelog | [changelog.md](changelog.md) | `CL-` |
-| Loading screen tips | [loading_tips.md](loading_tips.md), [plan_creative_tips.md](plan_creative_tips.md), [plan_loading_tips_screens.md](plan_loading_tips_screens.md), [loading_tips_audit.md](loading_tips_audit.md) | `LTP-` |
+| Loading screen tips | [loading_tips.md](loading_tips.md), [plan_creative_tips.md](old_plans_need_execute/plan_creative_tips.md), [plan_loading_tips_screens.md](old_plans_need_execute/plan_loading_tips_screens.md), [loading_tips_audit.md](loading_tips_audit.md) | `LTP-` |
 | Toasts | [toasts.md](toasts.md) | `TO-` |
 | Creative Labels: sticky notes and labels as face paper | [sticky_notes.md](sticky_notes.md) | `SN-` |
 | Names | [names.md](names.md) | `NM-` |
@@ -205,9 +208,9 @@ prefix, its owner doc and the renamed ones are in
 | Cooking recipes | [recipes_cooking.md](recipes_cooking.md) | `RC-` |
 | Magic recipes | [recipes_magic.md](recipes_magic.md) | `RA-` |
 | Recipe progression hub | [recipe_progression.md](recipe_progression.md) | `RP-` |
-| Bugfix run from the 2026-11-11 to 2026-11-14 scratch runs | [plan_bugfix_1114.md](plan_bugfix_1114.md) | `rows named in the plan` |
-| Rules violation fix plan | [plan_rules_fixes.md](plan_rules_fixes.md), [test_prefix_index.md](testing/test_prefix_index.md) | `SQ-RFX`, `CQ-RFX`, `RFX-` |
-| Process review and overhaul plan | [process_review.md](process_review.md), [plan_process_overhaul.md](plan_process_overhaul.md) | `PROC-` |
+| Bugfix run from the 2026-11-11 to 2026-11-14 scratch runs | [plan_bugfix_1114.md](old_plans_need_execute/plan_bugfix_1114.md) | `rows named in the plan` |
+| Rules violation fix plan | [plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md), [test_prefix_index.md](testing/test_prefix_index.md) | `SQ-RFX`, `CQ-RFX`, `RFX-` |
+| Process review and overhaul plan | [process_review.md](process_review.md), [plan_process_overhaul.md](old_plans_need_execute/plan_process_overhaul.md) | `PROC-` |
 | Random-tick audit | [random_tick_audit.md](random_tick_audit.md) | none |
 | Unassigned queue sections | [features_audit_2026-11-16.md](status/features_audit_2026-11-16.md) | none |
 | Glass shards | [glass_shards.md](glass_shards.md) | `GSH-` |
@@ -219,13 +222,13 @@ prefix, its owner doc and the renamed ones are in
 
 | Release | File | Status |
 |---|---|---|
-| 1.0.3: deploy install/update modes, server performance report, render desync, item-loss monitor, trash slot, join protection; plus everything else added during development (section 0.1) | [plan_1.0.3.md](plan_1.0.3.md) | DEPLOYED 2026-10-02 (server + clients) |
-| 1.0.4: fixes for the 1.0.3 join kick and client crash, camera bags moved to Exposure Extras, crop parity, per-hoe harvest areas, dyeable canned golem, new mods, data refresh | [plan_1.0.4.md](plan_1.0.4.md) | DEPLOYED 2026-10-04 (server + clients) |
-| 1.0.5: Incubation Additions (emu/duck/goose nests), More Mooblooms, stack size policy, generated cans, wild flowers, bee nests, mob spawn tuning, season types, water fill, terrain adaptation, meta structures, biome fits, shield gates, tooltip/JEI fixes, new mods (Cool Rain, Pretty Rain, MEED, Breedable Killer Rabbit) | [plan_1.0.5.md](plan_1.0.5.md) | never deployed: folded whole into 1.0.6 |
-| 1.0.6: all of 1.0.5, seasons snow line / cold type / permanent skylands seasons, can parity, Immersive Paintings variants, 23 new mods; **structure tuning 7.1 to 7.4 shipped INCOMPLETE** (built, scratch test run partly done, open bugs listed) | [plan_1.0.6.md](plan_1.0.6.md) | DEPLOYED 2026-10-14 (server + clients) |
-| 1.0.7: structure and locate fixes from the scratch run, Quark sort fix, remainder buffer, the oven, JEI ordering steps 1 to 3, Vinery port `-01` (replaces 1.3.10), Brewin port `-01` (beside the 2.0 jar), Exposure `-04`, Create: The Salt, Storage Labels | [plan_1.0.7.md](plan_1.0.7.md) | DEPLOYED 2026-10-18 (server + clients); plan written after the fact 2026-10-19 |
-| 1.0.8: time master, advancements off, Brewin port `-02` (replaces both 1.0.7 jars) and Vinery port `-02` with the third change lists, baking update (37 oven recipes, hammered bakeware, cornmeal), coaster placeables | [plan_1.0.8.md](plan_1.0.8.md) | DEPLOYED 2026-10-19 10:20 (server + clients; restaged 10:06 with the dedicated-server boot fix and the scratch-run worldgen fixes); server time preset still open (TODO `pack/release #2`) |
-| 1.0.9: bug fixes from the old TODO section 3 (oven JEI [+], NEA loot enchantments, felsic shield config, air brake config, two class-load crashes, potion bucket tooltip, recipe and dict fixes), rsec removed, duplicate-jar preflight, nether blocks in Overworld generation, biome rarity floor, Quark spire teleport hook, earth fill on water + camp plinths + `avoidCoasts`; ports `-03` set | [plan_1.0.9.md](plan_1.0.9.md) | DEPLOYED 2026-10-19 15:54 (server + clients); fix checks in game: TODO `pack/release #4` |
+| 1.0.3: deploy install/update modes, server performance report, render desync, item-loss monitor, trash slot, join protection; plus everything else added during development (section 0.1) | [plan_1.0.3.md](plans_archive/plan_1.0.3.md) | DEPLOYED 2026-10-02 (server + clients) |
+| 1.0.4: fixes for the 1.0.3 join kick and client crash, camera bags moved to Exposure Extras, crop parity, per-hoe harvest areas, dyeable canned golem, new mods, data refresh | [plan_1.0.4.md](plans_archive/plan_1.0.4.md) | DEPLOYED 2026-10-04 (server + clients) |
+| 1.0.5: Incubation Additions (emu/duck/goose nests), More Mooblooms, stack size policy, generated cans, wild flowers, bee nests, mob spawn tuning, season types, water fill, terrain adaptation, meta structures, biome fits, shield gates, tooltip/JEI fixes, new mods (Cool Rain, Pretty Rain, MEED, Breedable Killer Rabbit) | [plan_1.0.5.md](plans_archive/plan_1.0.5.md) | never deployed: folded whole into 1.0.6 |
+| 1.0.6: all of 1.0.5, seasons snow line / cold type / permanent skylands seasons, can parity, Immersive Paintings variants, 23 new mods; **structure tuning 7.1 to 7.4 shipped INCOMPLETE** (built, scratch test run partly done, open bugs listed) | [plan_1.0.6.md](plans_archive/plan_1.0.6.md) | DEPLOYED 2026-10-14 (server + clients) |
+| 1.0.7: structure and locate fixes from the scratch run, Quark sort fix, remainder buffer, the oven, JEI ordering steps 1 to 3, Vinery port `-01` (replaces 1.3.10), Brewin port `-01` (beside the 2.0 jar), Exposure `-04`, Create: The Salt, Storage Labels | [plan_1.0.7.md](plans_archive/plan_1.0.7.md) | DEPLOYED 2026-10-18 (server + clients); plan written after the fact 2026-10-19 |
+| 1.0.8: time master, advancements off, Brewin port `-02` (replaces both 1.0.7 jars) and Vinery port `-02` with the third change lists, baking update (37 oven recipes, hammered bakeware, cornmeal), coaster placeables | [plan_1.0.8.md](plans_archive/plan_1.0.8.md) | DEPLOYED 2026-10-19 10:20 (server + clients; restaged 10:06 with the dedicated-server boot fix and the scratch-run worldgen fixes); server time preset still open (TODO `pack/release #2`) |
+| 1.0.9: bug fixes from the old TODO section 3 (oven JEI [+], NEA loot enchantments, felsic shield config, air brake config, two class-load crashes, potion bucket tooltip, recipe and dict fixes), rsec removed, duplicate-jar preflight, nether blocks in Overworld generation, biome rarity floor, Quark spire teleport hook, earth fill on water + camp plinths + `avoidCoasts`; ports `-03` set | [plan_1.0.9.md](plans_archive/plan_1.0.9.md) | DEPLOYED 2026-10-19 15:54 (server + clients); fix checks in game: TODO `pack/release #4` |
 | 1.1.01: player changelog, Brewing Update (every change since 1.0.9; notes in `changelog/1.1.01.md`) | [deploy log](../deploy/DEPLOY_LOG.md) | DEPLOYED 2026-10-22 22:39 (server + clients) |
 | 1.1.02: Vintage Delight, Veggies Delight and Fungi Delight ports, mooshroom breeding, Sky Structures, spawn and worldgen tuning (notes in `changelog/1.1.02.md`); **does not load** (Vintage placed features), hotfix 1.1.03 built and installed 2026-10-26, not yet staged | [deploy log](../deploy/DEPLOY_LOG.md) | DEPLOYED 2026-10-23 (server + clients; time not recorded) |
 | 1.1.03: Vintage load hotfix, Creative Delight member jars, Corn / Miner's / Veggies / Vintage additions and fixes, golden goose egg, patcherMod 1.1.03 (working notes in `kubejs/assets/creativecommon/changelog/unreleased.md`) | [deploy log](../deploy/DEPLOY_LOG.md) | NOT STAGED: all jars built and installed 2026-10-26, game not started since 2026-10-24; boot check `SQ-VP-00` first (TODO `pack/release`) |
@@ -237,34 +240,34 @@ Status is in each doc's header and in the TODO rows, not here.
 
 | Doc | File | Feature |
 |---|---|---|
-| Batch plan: pre-scratch fix pass (2026-11-02) | [plan_prescratch_fixes.md](plan_prescratch_fixes.md) | several |
-| Batch plan: fixes from the 2026-11-02/03 scratch runs | [plan_scratch_bugfix_1103.md](plan_scratch_bugfix_1103.md) | several |
-| Batch plan: farming, cooking and homesteading (2026-11-07) | [plan_farming_cooking_batch.md](plan_farming_cooking_batch.md) | several |
-| Batch plan: after scratch run r1115 | [plan_post_scratch_1115.md](plan_post_scratch_1115.md) | several |
-| Batch plan: small fixes (2026-11-16) | [plan_small_fixes_1116.md](plan_small_fixes_1116.md) | several |
-| Scratch testing expansion (inventory, hurdles, proposals) | [plan_scratch_testing_expansion.md](plan_scratch_testing_expansion.md) | [client_capture.md](client_capture.md) |
-| BlockRunner audit | [plan_blockrunner_audit.md](plan_blockrunner_audit.md) | [blockrunner.md](blockrunner.md) |
-| Pass-through blocks | [plan_passthrough.md](plan_passthrough.md) | [blockrunner.md](blockrunner.md) |
-| Pass-through rework after r1115 | [plan_post_scratch_1115b.md](plan_post_scratch_1115b.md) | [blockrunner.md](blockrunner.md) |
-| Animal breeding item audit | [plan_breeding_audit.md](plan_breeding_audit.md) | [breeding_audit.md](breeding_audit.md) |
-| Creative Delight execution plan (2026-11-02) | [plan_creative_delight.md](plan_creative_delight.md) | [creative_delight.md](creative_delight.md) |
-| Rustic Delight baked into its member | [plan_rustic_fold_in.md](plan_rustic_fold_in.md) | [rustic_delight.md](rustic_delight.md) |
+| Batch plan: pre-scratch fix pass (2026-11-02) | [plan_prescratch_fixes.md](old_plans_need_execute/plan_prescratch_fixes.md) | several |
+| Batch plan: fixes from the 2026-11-02/03 scratch runs | [plan_scratch_bugfix_1103.md](old_plans_need_execute/plan_scratch_bugfix_1103.md) | several |
+| Batch plan: farming, cooking and homesteading (2026-11-07) | [plan_farming_cooking_batch.md](old_plans_need_execute/plan_farming_cooking_batch.md) | several |
+| Batch plan: after scratch run r1115 | [plan_post_scratch_1115.md](old_plans_need_execute/plan_post_scratch_1115.md) | several |
+| Batch plan: small fixes (2026-11-16) | [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) | several |
+| Scratch testing expansion (inventory, hurdles, proposals) | [plan_scratch_testing_expansion.md](old_plans_need_execute/plan_scratch_testing_expansion.md) | [client_capture.md](client_capture.md) |
+| BlockRunner audit | [plan_blockrunner_audit.md](old_plans_need_execute/plan_blockrunner_audit.md) | [blockrunner.md](blockrunner.md) |
+| Pass-through blocks | [plan_passthrough.md](plans_archive/plan_passthrough.md) | [blockrunner.md](blockrunner.md) |
+| Pass-through rework after r1115 | [plan_post_scratch_1115b.md](old_plans_need_execute/plan_post_scratch_1115b.md) | [blockrunner.md](blockrunner.md) |
+| Animal breeding item audit | [plan_breeding_audit.md](old_plans_need_execute/plan_breeding_audit.md) | [breeding_audit.md](breeding_audit.md) |
+| Creative Delight execution plan (2026-11-02) | [plan_creative_delight.md](old_plans_need_execute/plan_creative_delight.md) | [creative_delight.md](creative_delight.md) |
+| Rustic Delight baked into its member | [plan_rustic_fold_in.md](old_plans_need_execute/plan_rustic_fold_in.md) | [rustic_delight.md](rustic_delight.md) |
 | Extra Delight texture comparison | [extra_delight_textures.md](extra_delight_textures.md) | [extra_delight.md](extra_delight.md) |
-| Flesh recipes | [plan_flesh_recipes.md](plan_flesh_recipes.md) | [visceral_heap.md](visceral_heap.md) |
-| Creative Flesh | [plan_creative_flesh.md](plan_creative_flesh.md) | [flesh_that_hates.md](flesh_that_hates.md) |
-| Visceral Heap | [plan_visceral_heap.md](plan_visceral_heap.md) | [visceral_heap.md](visceral_heap.md) |
-| Hearth and Harvest: crow and salt lick (crow part superseded) | [plan_hearth_crow_salt.md](plan_hearth_crow_salt.md) | [hearth_and_harvest.md](hearth_and_harvest.md) |
+| Flesh recipes | [plan_flesh_recipes.md](old_plans_need_execute/plan_flesh_recipes.md) | [visceral_heap.md](visceral_heap.md) |
+| Creative Flesh | [plan_creative_flesh.md](old_plans_need_execute/plan_creative_flesh.md) | [flesh_that_hates.md](flesh_that_hates.md) |
+| Visceral Heap | [plan_visceral_heap.md](old_plans_need_execute/plan_visceral_heap.md) | [visceral_heap.md](visceral_heap.md) |
+| Hearth and Harvest: crow and salt lick (crow part superseded) | [plan_hearth_crow_salt.md](old_plans_need_execute/plan_hearth_crow_salt.md) | [hearth_and_harvest.md](hearth_and_harvest.md) |
 | Food Dictionary and Diet Tracker | [food_dictionary.md](food_dictionary.md) | [food.md](food.md) |
 | Item physics family audit | [item_physics_audit.md](item_physics_audit.md) | [item_physics.md](item_physics.md) |
 | Loading screen tips, by pack | [loading_tips_list.md](loading_tips_list.md) | [loading_tips.md](loading_tips.md) |
-| Custom JEI tab tweaks | [plan_jei_tab_tweaks.md](plan_jei_tab_tweaks.md) | [jei_world_tabs.md](jei_world_tabs.md) |
-| Immersive Portals changes | [plan_portal_changes.md](plan_portal_changes.md) | [immersive_portals.md](immersive_portals.md) |
-| Portal Gun fixes and portal color dyeing | [plan_portal_gun.md](plan_portal_gun.md) | [immersive_portals.md](immersive_portals.md) |
-| Create: Power Grid backport, plan per phase | [plan_power_grid.md](plan_power_grid.md) | [power_grid.md](power_grid.md) |
-| Worldgen edit plan (2026-11-01) | [plan_worldgen_edit.md](plan_worldgen_edit.md) | [creative_worldgen.md](creative_worldgen.md) |
-| Structure Catalog: family map and its preview | [structure_catalogue_map.md](structure_catalogue_map.md), [structure_catalogue_map_preview.md](structure_catalogue_map_preview.md) | [plan_structure_catalogue.md](plan_structure_catalogue.md) |
-| Comment rewrites for owner review | [history_extract_review.md](history_extract_review.md) | [plan_rules_fixes.md](plan_rules_fixes.md) |
-| Namespace report (generated) | [namespace_report.md](namespace_report.md) | [plan_rules_fixes.md](plan_rules_fixes.md) |
+| Custom JEI tab tweaks | [plan_jei_tab_tweaks.md](old_plans_need_execute/plan_jei_tab_tweaks.md) | [jei_world_tabs.md](jei_world_tabs.md) |
+| Immersive Portals changes | [plan_portal_changes.md](old_plans_need_execute/plan_portal_changes.md) | [immersive_portals.md](immersive_portals.md) |
+| Portal Gun fixes and portal color dyeing | [plan_portal_gun.md](old_plans_need_execute/plan_portal_gun.md) | [immersive_portals.md](immersive_portals.md) |
+| Create: Power Grid backport, plan per phase | [plan_power_grid.md](old_plans_need_execute/plan_power_grid.md) | [power_grid.md](power_grid.md) |
+| Worldgen edit plan (2026-11-01) | [plan_worldgen_edit.md](old_plans_need_execute/plan_worldgen_edit.md) | [creative_worldgen.md](creative_worldgen.md) |
+| Structure Catalog: family map and its preview | [structure_catalogue_map.md](structure_catalogue_map.md), [structure_catalogue_map_preview.md](structure_catalogue_map_preview.md) | [plan_structure_catalogue.md](old_plans_need_execute/plan_structure_catalogue.md) |
+| Comment rewrites for owner review | [history_extract_review.md](history_extract_review.md) | [plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) |
+| Namespace report (generated) | [namespace_report.md](namespace_report.md) | [plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) |
 
 ## Backlog: the rest of the pack, one small chunk at a time
 

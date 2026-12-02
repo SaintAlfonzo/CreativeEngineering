@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline tests for the tiered scratch queue (plan_process_overhaul.md Phase 2, PROC-20 to PROC-28). No game: a fake
+"""Offline tests for the tiered scratch queue (plan_process_overhaul.md Phase 2, PROC-21 to PROC-28; PROC-20 went with the queue 2026-12-01). No game: a fake
 scratch_server.sh writes commands into a fake latest.log, rows files live in a temp dir (QROWS_DIR). Run by
 tools/test_queue_rows.sh (check_all.py)."""
 import glob
@@ -89,33 +89,6 @@ pace 0.1
 
 def row(rid, steps, extra=''):
 	return '## %s | t\n@group A\n@commands c\n@pass p\n@fails f\n%s%s\n\n' % (rid, extra, steps)
-
-
-@case('PROC-20 rows round trip: every queue rows block equals its .qb section; qrows check OK')
-def t20():
-	os.environ.pop('QROWS_DIR')
-	import importlib
-	importlib.reload(qrows)
-	try:
-		# archived sections (qrun.py archive --apply) render into scratch_queue_archive.md instead of the queue
-		arch = qrows.QUEUE.with_name('scratch_queue_archive.md')
-		q = qrows.QUEUE.read_text().split('\n') + (arch.read_text().split('\n') if arch.exists() else [])
-		n = 0
-		for name, (f, sec) in qrows.sections_by_block().items():
-			i = next(k for k, l in enumerate(q) if l.startswith('<!-- generated:qrows begin %s ' % name))
-			j = q.index('<!-- generated:qrows end %s -->' % name, i)
-			got, want = q[i + 1:j], qrows.render(sec)
-			if sec['meta'].get('archived'):  # the archive block appends the verdict history (qblocks.rows_views)
-				got = got[:len(want)] if got[len(want):len(want) + 2] == ['', '**Verdict history** (archived %s):'
-																		% sec['meta']['archived']] else got
-			assert got == want, '%s differs from its .qb section' % name
-			n += 1
-		assert n > 100, 'only %d rows blocks' % n
-		fails, _ = qrows.check()
-		assert not fails, fails[:3]
-	finally:
-		os.environ['QROWS_DIR'] = str(ROWS)
-		importlib.reload(qrows)
 
 
 @case('PROC-21 qrun runs a rows file: steps run, a draft row is listed and not run, --section selects')

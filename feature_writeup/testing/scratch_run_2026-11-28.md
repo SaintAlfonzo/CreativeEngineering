@@ -1,8 +1,8 @@
 # Scratch run 2026-11-28: r1128g wave 1 gate and r1128q r1126q rerun
 
-Runner: subagent of the wave 1 rebuild orchestrator ([plan_wave1_rebuild.md](../plan_wave1_rebuild.md) P7, TODO
+Runner: subagent of the wave 1 rebuild orchestrator ([plan_wave1_rebuild.md](../old_plans_need_execute/plan_wave1_rebuild.md) P7, TODO
 `publish-readiness #9`). Owner ruling 2026-11-28: the r1126q rerun drive
-([plan_scratch_fixes_r1126q.md](../plan_scratch_fixes_r1126q.md) section 9) runs in the same campaign on the same jars.
+([plan_scratch_fixes_r1126q.md](../old_plans_need_execute/plan_scratch_fixes_r1126q.md) section 9) runs in the same campaign on the same jars.
 
 ## 0. Performance capture
 

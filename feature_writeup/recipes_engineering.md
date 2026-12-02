@@ -159,7 +159,7 @@ tuff. Stone recipes in Gates, Create Things and Misc, stonecutter, repeater and 
 ### 2.8 Wooden buckets and the wooden cauldron (Creative Delight `farm/bucket/`)
 
 Java in Creative Delight since 2026-11-09 (`WoodenBuckets`, `WoodenBucketItem`, `WoodenBucketMilking`); cauldron,
-vanilla cauldron and dispenser hooks added 2026-11-21 ([plan_wood_bucket_batch_1121.md](plan_wood_bucket_batch_1121.md)
+vanilla cauldron and dispenser hooks added 2026-11-21 ([plan_wood_bucket_batch_1121.md](old_plans_need_execute/plan_wood_bucket_batch_1121.md)
 R1, R10, R11, D2 to D4, D9). Recipes in CD `kubejs/data/creativedelight/kubejs/creativedelight/recipes.js`.
 
 - **Buckets.** `creativedelight:wooden_bucket` (3 planks, stacks to 16) and one filled bucket per fluid:

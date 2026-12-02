@@ -213,7 +213,7 @@ Offline 2026-10-25: `:backportedRustic:build`; `tools/check_donor.py` 0 problems
 reference resolves, no 1.20-only loot type left, no recipe item missing from the last `/dumpall`); `gen_crop_worldgen_table.py`
 resolves the new row; `build_deploy.py` reads the donor pin. 2026-10-26: all 30 donor models naming `template_crop_cross`
 match the translator's rename; `platter.png` is in the built repackedFarmers. Live: SQ-RD-01 to SQ-RD-32 in
-[testing/scratch_queue.md](testing/scratch_queue.md) (RD-n = SQ-RD-n), queued. RD-01 to RD-12 cover the boot, old
+`scratch_queue.md` (removed 2026-12-01) (RD-n = SQ-RD-n), queued. RD-01 to RD-12 cover the boot, old
 worlds and the pack rows; RD-13 to RD-31 (added 2026-10-25, owner: every scratch test the port needs) cover each new
 content group, the worldgen and village rows, the client side and the cutover. RD-32 (2026-10-26): crop and medley textures. RD-33 (2026-10-28): the roasted-pepper stuffed pepper recipes. RD-34 (2026-11-01): potato -> 3 slices on the board and the slicer.
 
@@ -275,7 +275,7 @@ trader (`loot/trader #4`).
 ### 5.10 Owner decisions built, 2026-11-01 (creative_delight.md 33, 33.1)
 
 Built offline (CD jar and Creative Brewing jar built 2026-11-01 20:30, not installed, not run). Live checks: SQ-RDX-01 to
-SQ-RDX-14 in [testing/scratch_queue.md](testing/scratch_queue.md) (RD-35 to RD-48 = SQ-RDX-01 to -14).
+SQ-RDX-14 in `scratch_queue.md` (removed 2026-12-01) (RD-35 to RD-48 = SQ-RDX-01 to -14).
 
 | Row | Built | Where |
 |---|---|---|
@@ -336,7 +336,7 @@ PhantomWing confirmed MIT for the Forge builds and welcomed the port. Effects:
 - **Donor route is now optional.** MIT allows copying the textures, models, lang and data into `members/rustic` and shipping them, so `rustic_upstream/` would no longer be needed on clients and servers (no `DonorJars` / `RusticTranslator` runtime read for these files). Cost: the translator's 1.20 to 1.19.2 fixes would have to be applied once at build time and the result committed. Not started; owner decides (open question below).
 - **Required either way:** keep the MIT license text and PhantomWing's copyright notice in the jar and in the notices page for any copied file. Our own code stays GPLv3. Check the CD notices file lists Rustic as MIT with the author's name.
 - **Cleanup that is now allowed:** drop the "treat as All Rights Reserved" caution; the Rustic cutover note (5.7) still needs `rustic_upstream/` copied only while the donor route stays.
-- **Answered 2026-11-10: bake in** ([plan_rustic_fold_in.md](plan_rustic_fold_in.md), built: 5.14). Was: keep the donor route (no work, jar read at runtime) or bake the files in (removes the extra folder and the upstream-jar dependency, one build-tool task)? Recommendation: bake in only if you want to drop `rustic_upstream/`; otherwise leave as is.
+- **Answered 2026-11-10: bake in** ([plan_rustic_fold_in.md](old_plans_need_execute/plan_rustic_fold_in.md), built: 5.14). Was: keep the donor route (no work, jar read at runtime) or bake the files in (removes the extra folder and the upstream-jar dependency, one build-tool task)? Recommendation: bake in only if you want to drop `rustic_upstream/`; otherwise leave as is.
 
 ### 5.14 Built 2026-11-10: art and data baked into the member (plan_rustic_fold_in.md)
 

@@ -15,8 +15,8 @@ How an occurrence is resolved (first rule that decides wins):
 4. Keywords on the line (and, in a .qb file, the section title) pick the target; no keyword = the id stays (it is
    the kept doc's).
 Run docs (testing/scratch_run_*, testing/scratch_queue_run_*) keep the old id and get "(now X)" after its first
-quote in the file. Not touched: the index itself, generated files (scratch_queue.md; rerun
-`qrows.py render`), design_rules.md and plan_rules_fixes.md (they quote the old ids as evidence), dated status
+quote in the file. Not touched: the index itself, generated files (scratch_queue.md, removed 2026-12-01),
+design_rules.md and plan_rules_fixes.md (they quote the old ids as evidence), dated status
 snapshots, tools/scratch_query/batches/ (past run inputs).
 """
 import argparse

@@ -94,11 +94,11 @@ Tooling repointed: `tools/generators.json` readme, `tools/perf/suite/server.py` 
 
 ### Structure Catalog (added 2026-11-09)
 
-World type "Structure Catalog" (`data/creativedevtools/worldgen/world_preset/structure_catalogue.json`): on first start it lays out every structure by family. `/cdevplace catalogue build | preview | status | stop`, switch `[features] structureCatalogue`, rules `kubejs/generation_scripts/worldgen/structure_world.json`, report `kubejs/exported/structure_catalogue_report.json`. Details and tests: [plan_structure_catalogue.md](plan_structure_catalogue.md).
+World type "Structure Catalog" (`data/creativedevtools/worldgen/world_preset/structure_catalogue.json`): on first start it lays out every structure by family. `/cdevplace catalogue build | preview | status | stop`, switch `[features] structureCatalogue`, rules `kubejs/generation_scripts/worldgen/structure_world.json`, report `kubejs/exported/structure_catalogue_report.json`. Details and tests: [plan_structure_catalogue.md](old_plans_need_execute/plan_structure_catalogue.md).
 
 ### /cdevtest and the perfBot test verbs (added 2026-11-15)
 
-[plan_scratch_testing_expansion.md](plan_scratch_testing_expansion.md) item 3 (TX-20, TX-21, TX-22, owner decision
+[plan_scratch_testing_expansion.md](old_plans_need_execute/plan_scratch_testing_expansion.md) item 3 (TX-20, TX-21, TX-22, owner decision
 D4). Built 2026-11-15, harness-tested (`bash tools/scratch_query/cdevtest_harness/run.sh`: parser and line format),
 not booted; live rows SQ-TX-01 to -16 in the queue.
 
@@ -203,7 +203,7 @@ equivalent and stays a per-feature probe question. Every feature reader stays Ku
 
 ## 4. Tests
 
-Scratch server (SQ-CDV, [scratch_queue.md](testing/scratch_queue.md)) and in game:
+Scratch server (SQ-CDV, `scratch_queue.md` (removed 2026-12-01)) and in game:
 
 - [ ] **CDV-01 Load:** `logs/latest.log` has `[creativedevtools] loaded` with the member list `[cdevperfbot, cdevcapture]`
   and no ERROR for `creativedevtools`; `config/creativedevtools-common.toml` has `[debug.*]` and

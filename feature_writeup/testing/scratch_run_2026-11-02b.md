@@ -9,7 +9,7 @@ Perf session `r1102b` (`tools/perf/session/perf_session.sh start r1102b`) before
 
 ## 1. Scope
 
-Taken: every server row (SQ-) of [scratch_queue.md](scratch_queue.md) that no run doc, batch, judged file, Run log
+Taken: every server row (SQ-) of `scratch_queue.md` (removed 2026-12-01) that no run doc, batch, judged file, Run log
 entry or "Results" line mentions: 425 server rows in 75 sections, listed by
 `python3 tools/scratch_query/unrun_rows.py --ids` (new tool, heuristic) and frozen in
 `tools/scratch_query/batches/r1102b/scope.txt`. Rows whose premise no longer holds (pre-nesting standalone jars,
@@ -186,6 +186,6 @@ s5_B2 (SQ-PSM-06, -06b, -07), reruns s1_R (9), r_A (28), r_B (6, with SQ-RD-22),
 
 ## Queue banner lines
 
-Moved from the top of [scratch_queue.md](scratch_queue.md) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
+Moved from the top of `scratch_queue.md` (removed 2026-12-01) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
 
 - the 2026-11-02 evening bulk run r1102b (stopped by the owner; [scratch_run_2026-11-02b.md](scratch_run_2026-11-02b.md) section 8, handover perf/runs/r1102b/HANDOVER.md)

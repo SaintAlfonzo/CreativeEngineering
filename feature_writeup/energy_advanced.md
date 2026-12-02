@@ -23,7 +23,7 @@ cannot be changed in play; an admin can force a switch, which is a destructive c
 
 | Stage | Content | Notes |
 |---|---|---|
-| 1 | Phase 1 port: solver, wires, connectors, motors, generators, transformers, switches, gauges, FE Inverter, Device Connector, creative sources | [plan_power_grid.md](plan_power_grid.md) P0 to P4; no ponder |
+| 1 | Phase 1 port: solver, wires, connectors, motors, generators, transformers, switches, gauges, FE Inverter, Device Connector, creative sources | [plan_power_grid.md](old_plans_need_execute/plan_power_grid.md) P0 to P4; no ponder |
 | 2 | Ponder scenes | owner D12; plan P5, later phases bring their own scenes |
 | 3 | Lights, heaters, fan, pump, solar, then equipment and display/control | plan P6 to P8 |
 | 4 | Components and circuits (editor, boards), then decor | plan P9, P10; integration with other mods' circuits postponed until after basic integration |
@@ -98,11 +98,11 @@ smaller. Mapping by power would make PG machines absurdly expensive to feed from
 ## 7. Tests
 
 Performance measuring for server and client is defined in the scratch queue: `SQ-PWG-01` to `SQ-PWG-08`, `CQ-PWG-01` to `CQ-PWG-04`
-([scratch_queue.md](testing/scratch_queue.md)). Functional tests are PWG-01 to PWG-30 in power_grid.md 8.
+(`scratch_queue.md` (removed 2026-12-01)). Functional tests are PWG-01 to PWG-30 in power_grid.md 8.
 
 ## 8. P11 evaluation of the bare port (stage 4b)
 
-Prepared 2026-11-13 for plan P11 ([plan_power_grid.md](plan_power_grid.md)). The owner plays the port (power_grid.md 8.1
+Prepared 2026-11-13 for plan P11 ([plan_power_grid.md](old_plans_need_execute/plan_power_grid.md)). The owner plays the port (power_grid.md 8.1
 hand list) and fills the **Owner** columns. Our facts come from power_grid.md 2.1 (overlap), 3.5 (bugs B5 to B34),
 PORT_NOTES.md and the r1113 verdicts (`perf/runs/r1113/verdicts/pwg*.md`). Bug numbers are fixed in the port unless
 marked "recorded".

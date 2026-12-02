@@ -12,7 +12,7 @@
 
 - **Pending:** F4 (flashes in the bag tag, `equipmenttags.js`, `/reload`) built 2026-10-22, DEPLOYED with 1.1.01, scratch server PASSED 2026-10-22
   (SQ-GM-03). CB-01 to CB-11 are new; R4-04 to R4-06 and R4-11 stay in
-  [plan_1.0.4.md](plan_1.0.4.md). Findings F1 to F4 (section 4); F1 and F2 decided 2026-10-29 (keep the template; lunchbox textures for the tiers); F4 done 2026-10-22.
+  [plan_1.0.4.md](plans_archive/plan_1.0.4.md). Findings F1 to F4 (section 4); F1 and F2 decided 2026-10-29 (keep the template; lunchbox textures for the tiers); F4 done 2026-10-22.
 - **Files to open:** [camerabag/](../development/exposureBackport/src/extras/java/com/SaintAlfonzo/exposureextras/camerabag/),
   [camera_bag.js](../kubejs/server_scripts/equipment/camera_bag.js) (recipes),
   [camera_equipment.json](../development/exposureBackport/src/extras/resources/data/exposureextras/tags/items/camera_equipment.json)
@@ -68,7 +68,7 @@ in containers (shulker boxes). The pack adds `#exposure:flashes` (redstone lamp,
 - **Slot count from the server:** the open packet carries the size, so the client agrees with the server's config.
 - **Move from Creative Common (1.0.4):** ids `creativeengineering:*_camera_bag` -> `exposure_extras:*_camera_bag`, remapped
   by a `MissingMappingsEvent` handler in `ExposureExtras`; contents come along in the NBT. The old `[camera_bag]`
-  section in `creativeengineering-common.toml` was dropped (not carried over). Details: [plan_1.0.4.md](plan_1.0.4.md) 2.
+  section in `creativeengineering-common.toml` was dropped (not carried over). Details: [plan_1.0.4.md](plans_archive/plan_1.0.4.md) 2.
 - **Mod id rename (2026-11-10, namespace_move.md D-EXPO):** `exposure_extras` became `exposureextras` (naming rule).
   The `exposure_extras:` ids move by the swap list `data/exposureextras/swaps/owner_namespace.json` (Creative Common
   remaps and aliases them); `exposure_extras-common.toml` is renamed to `exposureextras-common.toml` on first load.
@@ -84,7 +84,7 @@ in containers (shulker boxes). The pack adds `#exposure:flashes` (redstone lamp,
   ([shields.md](shields.md) F8). So iron bag + netherite ingot gives nothing without a template, and the template is
   used up. Keep that (consistent with gear), or change the material (e.g. netherite scrap) to skip it. Check with CB-04.
 - **F2. Iron and netherite have no look of their own.** DECIDED 2026-10-29 (owner): use the new lunchbox textures (TODO `gear/camera-bags #3`, not built). All three share the leather model until tier
-  outlines are drawn ([plan_1.0.4.md](plan_1.0.4.md) 2, "still open" 4).
+  outlines are drawn ([plan_1.0.4.md](plans_archive/plan_1.0.4.md) 2, "still open" 4).
 - **F3. Never run in game.** GUI, slot locking, upgrades keeping contents, tooltip, overflow spill and the old-id remap
   have only been checked by the build (plan_1.0.4 "still open" 1 to 3).
 - **F4. Flashes are left out** of the default tag. DONE 2026-10-22 (TODO `gear/camera-bags #4`): `equipmenttags.js`
@@ -116,7 +116,7 @@ None. The exposureBackport build (`./gradlew :exposureBackport:build`) compiles 
 
 ## 7. In-game test suite
 
-Also R4-04 (remap), R4-05 (basics), R4-06 (slot count), R4-11 (dye) in [plan_1.0.4.md](plan_1.0.4.md).
+Also R4-04 (remap), R4-05 (basics), R4-06 (slot count), R4-11 (dye) in [plan_1.0.4.md](plans_archive/plan_1.0.4.md).
 
 - [ ] **CB-01 Craft:** string + 5 leather in the shape -> leather camera bag; tooltip `0 / 5`.
 - [ ] **CB-02 Filter:** open it; a camera, a film roll and a lens go in; a photograph, a stick and another bag don't.

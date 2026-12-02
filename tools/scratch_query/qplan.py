@@ -58,9 +58,8 @@ central files, or only in lines naming none of an entry's KEYs, is central-only:
     qrun.py plan --release        T3: T3 rows, T1 of every own jar, the owner playtest list (see playtest)
     qrun.py playtest [--out FILE] the owner playtest checklist: @owner rows and client rows nobody automates
     qrun.py states [--code C]     per rows file: counts by state
-    qrun.py archive [--apply]     sections whose rows are all current (P2.5); --apply marks them @@archived, then
-                                  `qrows.py render` moves them to scratch_queue_archive.md with their verdict history;
-                                  archived sections with a row no longer current lose @@archived (back to the queue)
+    qrun.py archive [--apply]     sections whose rows are all current (P2.5); --apply marks them @@archived;
+                                  archived sections with a row no longer current lose @@archived
     qrun.py never [--out FILE]    never-run rows per section (runnable / draft / client), for the owner (P2.5)
 """
 import collections
@@ -681,7 +680,7 @@ def archive(argv):
 					sec['meta'].pop('archived', None)
 			hdr = [l for l in p.read_text().split('\n')[:3] if l.startswith('#')]
 			qrows.write_qb(p, f['code'], f['sections'], hdr)
-		print('marked; run python3 tools/scratch_query/qrows.py render to move them to scratch_queue_archive.md')
+		print('marked')
 	return 0
 
 

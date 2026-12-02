@@ -889,4 +889,4 @@ Stopped by the owner at 15:01, before the first boot: no row ran.
 
 ## 10. Follow-up
 
-Owner decisions on the section 9 findings and the plan: [plan_post_scratch_1115.md](../plan_post_scratch_1115.md); TODO family `tooling/scratch-1115-follow-ups`; queue rows SQ-PS15 / CQ-PS15. Wall-exit lift (SQ-PG-01b) built; crash SQ-PG-01c investigated, bisect queued.
+Owner decisions on the section 9 findings and the plan: [plan_post_scratch_1115.md](../old_plans_need_execute/plan_post_scratch_1115.md); TODO family `tooling/scratch-1115-follow-ups`; queue rows SQ-PS15 / CQ-PS15. Wall-exit lift (SQ-PG-01b) built; crash SQ-PG-01c investigated, bisect queued.

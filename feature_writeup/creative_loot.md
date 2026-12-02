@@ -83,7 +83,7 @@ swaps and R table rewrites`. `_core/item_merges.js` (Common's item-merge runner)
 
 ## 2c. Ancient corpses and Visceral Heap remains (2026-11-18)
 
-[plan_corpses.md](plan_corpses.md) 3.2 and 3.4, TODO `corpses #2`, `#5`, `#7`. Only with the Corpse mod loaded; the
+[plan_corpses.md](old_plans_need_execute/plan_corpses.md) 3.2 and 3.4, TODO `corpses #2`, `#5`, `#7`. Only with the Corpse mod loaded; the
 decay, names and render are Creative Compat's ([creative_compat.md](creative_compat.md), Corpse decay).
 
 - **Java** `corpse/`: `AncientCorpseModifier` (the serializer, always registered; `data/creativeloot/forge/biome_modifier/ancient_corpses.json`

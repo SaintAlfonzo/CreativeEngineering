@@ -244,7 +244,7 @@ reverted.
 
 ### 2.6 Small fixes 2026-11-16
 
-[plan_small_fixes_1116.md](plan_small_fixes_1116.md) P2; Creative Delight jar, built and installed, not run.
+[plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) P2; Creative Delight jar, built and installed, not run.
 
 - **Arc Furnace gilding 4** (`food/types-and-tuning #27`): every `goldenGild` food (2.4 and Golden Food's 23) takes the food
   + 4 gold in the Arc Furnace (was 5); CD `cd_food.js` `gold: { mixer: 6, arc: 4 }`. RC-186.
@@ -596,7 +596,7 @@ Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_
 - 2026-10-18: muffins on `#forge:dough` ([oven.md](oven.md)).
 - 2026-10-18: this writeup; findings F1 to F7; tests RC-01 to RC-14. No code changed.
 - 2026-10-19: cornmeal item and recipes, pie crust from flour and milk, pancakes take cornmeal (2.1); RC-15 to RC-18.
-- 2026-10-19: cornmeal, pie crust and pancakes STAGED in pack 1.0.8 ([plan_1.0.8.md](plan_1.0.8.md) OV); DEPLOYED
+- 2026-10-19: cornmeal, pie crust and pancakes STAGED in pack 1.0.8 ([plan_1.0.8.md](plans_archive/plan_1.0.8.md) OV); DEPLOYED
   with 1.0.8 (2026-10-19 10:20).
 - 2026-10-20 (c82dd31): millstone mirrors of the four corn crushing recipes; not shipped.
 - 2026-10-21: the pack's own food grinding (corn, crate, kernels, bag, hay bale) moved to NCH `foodGrinding`:
@@ -637,10 +637,10 @@ Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_
   scratch per part.
 - 2026-10-22: server-side checks of cornmeal (2.1, RC-15 to RC-17) and the meals of 2.3 (TODO `dishes/meals #1` to `#4`,
   `#7`, `#8`: ids, inputs, removed ids, one grid recipe per burger) queued as SQ-OF-04, SQ-OF-07 to SQ-OF-11
-  ([testing/scratch_queue.md](testing/scratch_queue.md), probe `tools/older_food_probe.js`, `/ofprobe`). JEI, names and
+  (`scratch_queue.md` (removed 2026-12-01), probe `tools/older_food_probe.js`, `/ofprobe`). JEI, names and
   crafting by hand stay in game.
 - 2026-10-22 (second bulk run): SQ-DR-00 to SQ-DR-03, SQ-FL-01, SQ-FL-02, SQ-IN-01, SQ-IN-02, SQ-OF-04 and SQ-OF-07 to
-  SQ-OF-11 all PASS on the scratch server (results in [testing/scratch_queue.md](testing/scratch_queue.md)); the
+  SQ-OF-11 all PASS on the scratch server (results in `scratch_queue.md` (removed 2026-12-01)); the
   client and crafting halves of RC-15 to RC-17, RC-55 to RC-69 and RC-71 to RC-78 stay in game.
 - 2026-10-23: F6 fixed (`recipes/cooking #3`); orange jam from slices (`baking/sweets #6`), fruit beignet removed
   (`dishes/meals #19`), fried rice renamed Egg Fried Rice (`dishes/meals #17`). Tests RC-79 to RC-81. Not run in game.

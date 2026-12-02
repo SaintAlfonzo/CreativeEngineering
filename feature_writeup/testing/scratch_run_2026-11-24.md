@@ -331,8 +331,8 @@ session `r1124p4` (not opened yet). Results in `perf/runs/r1124p4/`.
 
 ## 4. r1124gate: W-P7 publish gate (Wave 1 and 2)
 
-runner-4 for creativeengineering2-19. Owner request: the W-P7 gate of [plan_wave1_publish.md](../plan_wave1_publish.md)
-and [plan_wave2_publish.md](../plan_wave2_publish.md) on the final jars. Results `perf/runs/r1124gate/`, perf session
+runner-4 for creativeengineering2-19. Owner request: the W-P7 gate of [plan_wave1_publish.md](../plans_archive/plan_wave1_publish.md)
+and [plan_wave2_publish.md](../old_plans_need_execute/plan_wave2_publish.md) on the final jars. Results `perf/runs/r1124gate/`, perf session
 r1124gate.
 
 ### 4.1 Scope
@@ -811,7 +811,7 @@ Compat upload.
 ## 7. r1125pub: wave 1 publish gate on the release jars
 
 runner-pub (scratch-test runner subagent) for the session orchestrating the wave 1 publish (Creative Common 1.3.0,
-Creative Compat 1.0.0, Raspberry Pie 1.0.0; W-P8 in [plan_wave1_publish.md](../plan_wave1_publish.md)). Owner authorized
+Creative Compat 1.0.0, Raspberry Pie 1.0.0; W-P8 in [plan_wave1_publish.md](../plans_archive/plan_wave1_publish.md)). Owner authorized
 the boots (2026-11-25, chat). Results `perf/runs/r1125pub/`, perf session r1125pub (bulk run, capture on).
 
 ### 7.1 Scope

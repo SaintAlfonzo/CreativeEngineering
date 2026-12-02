@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase manifest checker and resource filter for the Create: Power Grid port (dev-only).
 
-feature_writeup/plan_power_grid.md section 1 ("Phase manifest", "Recipe gate"). Reads
+feature_writeup/old_plans_need_execute/plan_power_grid.md section 1 ("Phase manifest", "Recipe gate"). Reads
 development/backportedPowerGrid/phases.json and the upstream resources in development/backportedPowerGrid/src/main/resources.
 
 Modes:

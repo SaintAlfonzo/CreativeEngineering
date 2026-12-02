@@ -17,7 +17,7 @@ entry in [deploy/DEPLOY_LOG.md](../deploy/DEPLOY_LOG.md). The deployed version p
 | Display Delight item models: preflight warns when `gen_display_delight_models.py --check` fails or the DD export is older than the jar ([wthit_lines.md](wthit_lines.md) F3) | BUILT 2026-10-20; passes | `check_display_delight_models` |
 | In-tree mods (`IN_TREE_MODS`): Creative Common, exposureBackport, incubationAdditions, moreMooblooms, backportedVinery and backportedBrewin (2026-10-18; the two ports replaced by the `creativeBrewing` bundle 2026-10-31, which nests them); preflight checks `mods/` equals the build, the shipped jar is archived | BUILT; two jars with one mod id in `mods/` stop the build since 1.0.9 (4) | `IN_TREE_MODS` |
 | Vinery donor jars (`vinery_upstream` category, both sides; [alcohol_part_b.md](alcohol_part_b.md) 4.8, D14): the two unmodified Vinery jars ship in the payload for now (a published pack downloads them from Modrinth / CurseForge instead, not built). Preflight: while the port is in `mods/` (since 2026-10-31: the `creativebrewing` jar that nests it), each jar must exist with the sha1 `UpstreamJars.java` pins. README step: copy `vinery_upstream/` next to `mods/` | BUILT 2026-10-18, not run (the port isn't in `mods/` yet) | `vinery_upstream_jars`, `collect` |
-| Raspberry Pie nested jars ([plan_rp_standalone.md](plan_rp_standalone.md) P1, A1): Apple Pie 2.2.0 and Carrot 1.14.0 ship inside `solRaspberryPie-<ver>.jar` (Jar-in-Jar, unmodified, LGPL-2.1, sha1-pinned in its `bundle_external_jars`), the recorded exception to the no-hosting rule ([upstream-jar-distribution-policy](agent_notes/upstream-jar-distribution-policy.md)). A loose `solapplepie` or `SoL-Carrot` jar beside it is a duplicate mod id and stops the stage; `gen_pack_manifest.py` lists them under the bundle ("nested") and leaves a loose copy out | BUILT 2026-11-21, not run | `collect` (duplicate ids), `gen_pack_manifest.py` `nested_mods` |
+| Raspberry Pie nested jars ([plan_rp_standalone.md](old_plans_need_execute/plan_rp_standalone.md) P1, A1): Apple Pie 2.2.0 and Carrot 1.14.0 ship inside `solRaspberryPie-<ver>.jar` (Jar-in-Jar, unmodified, LGPL-2.1, sha1-pinned in its `bundle_external_jars`), the recorded exception to the no-hosting rule ([upstream-jar-distribution-policy](agent_notes/upstream-jar-distribution-policy.md)). A loose `solapplepie` or `SoL-Carrot` jar beside it is a duplicate mod id and stops the stage; `gen_pack_manifest.py` lists them under the bundle ("nested") and leaves a loose copy out | BUILT 2026-11-21, not run | `collect` (duplicate ids), `gen_pack_manifest.py` `nested_mods` |
 | `world_serverconfig/` payload folder: the full serverconfig set every build, with README steps to copy it into existing worlds (server and single-player saves) | BUILT 2026-10-21; scratch server PASSED 2026-10-22 (SQ-OM-17 scratch build, SQ-OM-18 world boot); a real release build and a single-player save in game (DP-08) | `main` (after `select_payload`), `render_readme` |
 | Mod-update checklist: [Mod updates](#mod-updates-version-pinned-fixes) lists the version-pinned fixes; preflight warns when a pinned jar in `mods/` changed (`PINNED_MODS`, `check_pinned_mods`) | BUILT 2026-10-26; the check passes on the current `mods/` and warns on a changed file (offline) | `PINNED_MODS` |
 | Climate samples gzipped and moved out of `exported/` | BUILT (Creative Common 1.0.3, copied to `mods/`); tuner output byte-identical | [BiomeLayoutTuner.java](../development/creativeCommon/src/main/java/com/SaintAlfonzo/creativeengineering/worldgen/BiomeLayoutTuner.java), [dump_climate.js](../kubejs/server_scripts/_lib/dump_climate.js) |
@@ -235,9 +235,9 @@ just stops working (at most a log warning) or breaks later in play. The pack's m
   server and client payloads (one payload from the older mark is enough while both sides move together).
 - **Two jars with one mod id aren't caught.** Mod changes are keyed by mod id, so a second jar for an id that is
   already shipped is neither listed as added nor stopped by preflight. 1.0.7 shipped `backportedBrewin-...-01.jar`
-  beside `BrewinAndChewin-1.19-2.0.jar` this way ([plan_1.0.7.md](plan_1.0.7.md) 2.2). Proposed: a preflight error
+  beside `BrewinAndChewin-1.19-2.0.jar` this way ([plan_1.0.7.md](plans_archive/plan_1.0.7.md) 2.2). Proposed: a preflight error
   when `mods/` (or `client_mods/`) holds two jars with one mod id. Built 2026-10-19 in `collect()` (dev instance only; an installed folder is recorded as it is).
-- **`rustic_upstream/` is no longer shipped** (2026-11-10, [plan_rustic_fold_in.md](plan_rustic_fold_in.md)). Rustic
+- **`rustic_upstream/` is no longer shipped** (2026-11-10, [plan_rustic_fold_in.md](old_plans_need_execute/plan_rustic_fold_in.md)). Rustic
   Delight's MIT art and data are baked into the `backportedRustic` member (from `-02`), so `build_deploy.py` dropped the
   folder from the payload, `UPSTREAM_DONORS` and the README note. A machine that still has the folder from an older
   version ignores it; players may delete it. The jar stays in the dev instance as the bake script's pinned source.
@@ -297,7 +297,7 @@ from the DEPLOYED.json mark it writes; `--backfill-history VERSION...` adds miss
 - 2026-10-14: **1.0.6 staged** (`--version 1.0.6`): update from 1.0.4 (both sides still run it), 1255 files / 23.2 MB
   (mods 28, client_mods 4, kubejs 1205, config 16, defaultconfigs 1, resourcepacks 1), removals 5 per side. Folds in the
   never-deployed 1.0.5 (its history json stays as an undeployed version; the changelog counts from it). Structure tuning
-  ships INCOMPLETE ([plan_1.0.6.md](plan_1.0.6.md)). New `KUBEJS_CLASSES` rules for `meat_block_swaps.json` and
+  ships INCOMPLETE ([plan_1.0.6.md](plans_archive/plan_1.0.6.md)). New `KUBEJS_CLASSES` rules for `meat_block_swaps.json` and
   `nether_block_swaps.json` (runtime, read by TemplateBlockSwaps) and `nether_swap_rules.json` (dev); 4 mod_sides rows;
   `pack/manifest.json` regenerated. Staging archived the shipped 1.0.6 jar over the unshipped 2026-10-11 build of the same
   version (lost nothing: its source is in the shipped jar). Next: copy out, then `--snapshot 1.0.6`.
@@ -308,9 +308,9 @@ from the DEPLOYED.json mark it writes; `--backfill-history VERSION...` adds miss
   yet snapshotted), deployed and recorded 19:43 (both sides). An 18:36 build had auto-bumped to 1.0.8 and left a log
   section with no history json.
 - 2026-10-19: 1.0.8 STAGED 01:16, update from 1.0.7: 38 files, 5.4 MB; the stray 1.0.8 section was replaced.
-  `pack/manifest.json` regenerated first. Found while writing [plan_1.0.7.md](plan_1.0.7.md): 1.0.7 shipped two
+  `pack/manifest.json` regenerated first. Found while writing [plan_1.0.7.md](plans_archive/plan_1.0.7.md): 1.0.7 shipped two
   Brewin' jars with one mod id unnoticed (4, not fixed). Next: copy out, then `--snapshot 1.0.8`.
-- 2026-10-19: preflight error for two jars with one mod id in `mods/` ([plan_1.0.9.md](plan_1.0.9.md)).
+- 2026-10-19: preflight error for two jars with one mod id in `mods/` ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)).
 - 2026-10-19: 1.0.8 restaged 10:06 (replaces the 01:16 staging, whose Creative Common jar could not boot a dedicated server),
   copied out and recorded 10:20 (both sides). 1.0.9 staged and deployed 15:54 (update from 1.0.8, 35 files, 5.5 MB;
   both sides), with the warning that `pack/manifest.json` is out of date with `mods/` (TODO `pack/release #1`).

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Dict baseline (feature_writeup/plan_cb_publish.md 2.2): loads the given startup-script folders headless and prints
+# Dict baseline (feature_writeup/old_plans_need_execute/plan_cb_publish.md 2.2): loads the given startup-script folders headless and prints
 # per-global key counts and hashes. Compare the output before and after a dict move: everything but "order" must match.
 # Usage: tools/dict_baseline/run.sh <folder> [<folder> ...]
 set -e

@@ -455,7 +455,7 @@ companion plant within 6, y ±3. Chances are in `farmersdelight-common.toml` `[w
 Rustic Delight's three patches are flower-type features. Bone meal on grass in those forests and
 jungles picks from the biome's flower features, so it can also grow wild cotton, peppers and coffee.
 
-**Table generator, Rustic rows (2026-11-16, `farming/wild-crops #11`, [plan_small_fixes_1116.md](plan_small_fixes_1116.md)
+**Table generator, Rustic rows (2026-11-16, `farming/wild-crops #11`, [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md)
 P7).** Rustic Delight is a Creative Delight port, so `tools/gen_crop_worldgen_table.py` no longer lists the dead upstream
 Java placed features (`JAVA_PLACED` rows dropped); the Rustic blocks (wild cotton, wild bell peppers, wild coffee and
 the red, yellow and green bell pepper blocks) are in `CROP_BLOCKS`, and `RUSTIC_CHANCE` mirrors the port's
@@ -1707,7 +1707,7 @@ PASSED r1031 (2026-10-31; SQ-CS-03 to -05 on a plains superflat), including the 
   1.0.3 `build/libs`, not copied to `mods/`, not deployed.
 - **2026-10-02:** everything built since the 1.0.3 deploy is pack 1.0.4: the crop parity layer and the hoe
   areas ship in Creative Common 1.0.4 (the earlier "1.0.3" labels were the unbumped jar name), now in `mods/`, not
-  deployed, not boot-tested. See [plan_1.0.4.md](plan_1.0.4.md).
+  deployed, not boot-tested. See [plan_1.0.4.md](plans_archive/plan_1.0.4.md).
 - **2026-10-02:** 1.0.4 mods added from their decompiled jars (Corn Delight 1.0.3 + Mysterious Mountain Lib
   1.2.3, Farmer's Respite 2.0, Fruits Delight 0.5.11): corn (two-high, lower half replants), tea (shears only, no
   farmland), coffee (basalt/magma, drains nearby crops), blueberry/cranberry/lemon bushes, pineapple (sand), the
@@ -1741,7 +1741,7 @@ PASSED r1031 (2026-10-31; SQ-CS-03 to -05 on a plains superflat), including the 
   refreshed `wild_crops.json` are STAGED for 1.0.6 (not deployed); the staged jar booted in single player without
   errors. The ghost-block fix (state id overflow) ships in the same jar.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged.
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged.
 - 2026-10-20: `crop_growth_coverage.py` skips the Vinery port's lattice vines and grass slab (10 UNKNOWN -> 0), found in
   the WTHIT coverage audit ([wthit_lines.md](wthit_lines.md) 4.2).
 - 2026-10-21: bell pepper colors even (§3, `loot/09_crop_drops.js`, TODO `farming/crops #9`). Offline sim of the rewritten

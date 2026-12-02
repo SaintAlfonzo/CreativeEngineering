@@ -1495,7 +1495,7 @@ Audited 2026-10-19 with bottle sizes and racks: [storage_audit.md](storage_audit
   `i.mead` and `i.calendar` removed from `item_dict.js`, and `mead` from the generated placeable, stack-size and
   food-type lists. Every other port item was already mapped.
 - 2026-10-19: `-01` (with the grass slab hotfix) had gone out in pack 1.0.7, DEPLOYED 2026-10-18 19:43. `-02` (7,
-  section 10) STAGED in pack 1.0.8 ([plan_1.0.8.md](plan_1.0.8.md) VB). On the live world it removes `vinery:mead`,
+  section 10) STAGED in pack 1.0.8 ([plan_1.0.8.md](plans_archive/plan_1.0.8.md) VB). On the live world it removes `vinery:mead`,
   `vinery:king_danis_wine` and `vinery:calendar` (all present in `-01`). Next build bumped to `-03`.
 - 2026-10-19: `-02` DEPLOYED with pack 1.0.8 (10:20, server + clients). VB-01 to VB-66 pending.
 - 2026-10-19: 7.14 built into `-03`: grape pot 12 grapes, 4 stomps, 4 bottles (TODO alcohol-decisions #4 option A).

@@ -122,7 +122,7 @@ The 32 / 16 limits cancel 2 of 164 Hopo starts in the main square: a fossil 111 
 - **Cause:** `SereneSeasonsClockMixin` is a common mixin on `sereneseasons.handler.season.SeasonHandler`. Its
   `onClientTick` inject calls `Minecraft.getInstance()` and `mc.levelRenderer` directly. Mixin resolves every
   owner class in a mixin method when it applies it, and client classes don't exist on a dedicated server.
-- **Impact:** 1.0.8 is staged and [plan_1.0.8.md](../../plan_1.0.8.md) says it hasn't booted on a dedicated
+- **Impact:** 1.0.8 is staged and [plan_1.0.8.md](../../plans_archive/plan_1.0.8.md) says it hasn't booted on a dedicated
   server. As staged, the server won't start.
 - **Fix idea (not made):** move the client body into a client-only helper (for example a static method on
   `time/TimeClient` that returns the new sub-season or null), so the mixin only references Creative Common classes. Or

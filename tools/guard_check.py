@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guard check (feature_writeup/plan_cb_publish.md M2, 3.3): every script row in Creative Brewing's chain jars that names
+"""Guard check (feature_writeup/old_plans_need_execute/plan_cb_publish.md M2, 3.3): every script row in Creative Brewing's chain jars that names
 an id of an optional mod must be guarded, so the jars boot with an empty pack folder and only their hard dependencies.
 
 A jar's required mods: its own mod ids and nested members', every mandatory dependency in those mods.toml files, and the

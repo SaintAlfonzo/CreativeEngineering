@@ -1,6 +1,6 @@
 # Golden Food: donor-jar rebuild (Creative Delight member `portedGolden`)
 
-Plan step J4 of [plan_creative_delight.md](plan_creative_delight.md), TODO row `creativedelight/members #50`. Written and
+Plan step J4 of [plan_creative_delight.md](old_plans_need_execute/plan_creative_delight.md), TODO row `creativedelight/members #50`. Written and
 built 2026-11-02. **Status: BUILT, installed, not booted.** `development/creativeDelight/members/golden`, jar
 `portedGolden-2.0.0-ce-19.2-01.jar`, nested in the Creative Delight jar (`bundle_members`; first CD install 2026-11-02
 23:16 by the plan-K session, `goldenfood-1.19.2-2.0.0.jar` displaced to `jar_archive/displaced/`). Second pass the same

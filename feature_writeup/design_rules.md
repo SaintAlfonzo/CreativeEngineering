@@ -187,18 +187,18 @@ The agenda for making these rules hard. Each item names the rule ids it would se
 
 - **G1 Spelling** (closed 2026-11-16: DR-L7). The docs mixed British and American spelling: `colour` 608 times, `color` 84 (mostly in code
   names); "capitalization" 2, "capitalization" 5. Pick one for prose (code identifiers follow the language or API).
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D20: American; code identifiers follow their API).
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D20: American; code identifiers follow their API).
 - **G2 Code formatting** (closed 2026-11-16: DR-C21 to DR-C24). Indent per language, tabs or spaces, line length, brace style, and
   whether to add an `.editorconfig` (editors apply it with no build change) or a formatter (Spotless rewrites files
   and would need a one-time reformat commit).
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D7: tabs as indent in every own source file, Python included; no trailing whitespace; `.editorconfig`; line length and braces free).
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D7: tabs as indent in every own source file, Python included; no trailing whitespace; `.editorconfig`; line length and braces free).
 - **G3 Comments** (closed 2026-11-16: DR-C26). When a comment or doc comment is required, what it may say (no history or status in
   code comments?), and file headers (license line or none).
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D8: comments say what the code does now (DR-C26); history goes to the writeup; no file header rule).
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D8: comments say what the code does now (DR-C26); history goes to the writeup; no file header rule).
 - **G4 Commit messages** (DR-C27). Format and length, or leave free.
 - **G5 Decision citations** (DR-L5). "owner" (279 uses) or "user" (43, older): settle on one word and the form
   "(owner, YYYY-MM-DD)".
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D9: "owner", form "(owner, YYYY-MM-DD)").
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D9: "owner", form "(owner, YYYY-MM-DD)").
 - **G6 Writeup prose.** Only the changelog has written prose rules (DR-P4). Should writeups follow the same
   terse, facts-only style, and who is "you" (README.md and tooltips.md address the owner as "you")?
 - **G7 Writeup size.** Some writeups have grown very large (creative_delight.md is 2,124 lines). Set a size at which
@@ -217,14 +217,14 @@ Conflicts the 2026-11-14 audit found between a written rule and what the files d
 - **G11 License string** (closed 2026-11-16: DR-C19). The rule says `license="GNU GPL3"`; all 44 jars use `GPL-3.0-only` (SPDX), with
   an "upstream; overlay" form for repacks. Likely fix: change the rule text. Also settle NOTICE file names
   (`NOTICE-upstream-<licence>.txt` for donors, `NOTICE-thirdparty.txt` for libraries).
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D1: `GPL-3.0-only`; NOTICE form `NOTICE-<scope>-<licence>.txt` (plan section 8)).
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D1: `GPL-3.0-only`; NOTICE form `NOTICE-<scope>-<licence>.txt` (plan section 8)).
 - **G12 Old value in changelog bullets** (closed 2026-11-16: DR-P4). The rule says "(was 2)"; every file since 1.1.03 uses `[2]` (335
   uses), and unreleased.md mixes both.
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D10: brackets `[2]`; DR-P4 text to change).
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D10: brackets `[2]`; DR-P4 text to change).
 - **G13 Test form** (DR-W3). The README wants ticked checkbox lines; the integration-report skill asks for
   `| ID | Test | Pass |` tables (27 files). Tables cannot be ticked. Also: one form for a retired id, and whether a
   result note may sit between the bold name and the colon (117 lines do this).
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D12: checkbox lines, colon inside the bold, notes after the colon; the integration-report table converts).
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D12: checkbox lines, colon inside the bold, notes after the colon; the integration-report table converts).
 - **G14 Status words for docs that are not builds** (DR-L2). 52 index rows say reference, audit, plan, research,
   archived and so on; scratch runs write PASS / FAIL / INCONCLUSIVE; findings tables write FIXED / OPEN / DONE.
   Extend the legend or replace them. This file used DONE until 2026-11-14.
@@ -232,18 +232,18 @@ Conflicts the 2026-11-14 audit found between a written rule and what the files d
   bag id remap move our own data, not another version's. Exempt them, or set a release to remove them.
 - **G16 Recipe-book unlocks** (closed 2026-11-16: DR-C14). The Oven calls `awardRecipes` like the furnace and Farmer's Delight. Exempt
   recipe-book parity, or drop it.
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D23: no recipe unlocks of any kind; the Oven, Keg and Copper Pot stop awarding, and a Common mixin blocks the rest).
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D23: no recipe unlocks of any kind; the Oven, Keg and Copper Pot stop awarding, and a Common mixin blocks the rest).
 - **G17 JEI and WTHIT in player text** (DR-L3). Players know these mods by the abbreviation (75 and 25 uses in
   deployed changelogs). Exempt them, or spell them out.
 - **G18 Writeup layout variants** (DR-W2, DR-W5). 35 writeups add sections after History; integration reports, jar
   upgrades, plans and audits use their own layouts. Name the allowed layouts, say whether appendix sections may
   follow History, and fix the History order (oldest first, appended: 87 files; 11 newest first; 21 mixed).
 - **G19 Arrows** (closed 2026-11-16: DR-L7, DR-W3) in test lines: `->` (441) and `→` (895) are mixed, often in one file. Pick one.
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D21: `->`).
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D21: `->`).
 - **G20 Upstream-id exceptions** (DR-C10, DR-C9). `baby_mobs` and `more_mooblooms` (mod id, package, mixin json,
   config name), the `vinery_backport` lang namespace, Golden Food's `minecraft:` overrides and CE's
   `jrftl:prepared_flesh` are deliberate. List them as named exceptions, or rename what is not saved data.
-  **Decided 2026-11-16** ([plan_rules_fixes.md](plan_rules_fixes.md) D11: Baby Mobs and More Mooblooms are ours and are renamed; exceptions are `jrftl:prepared_flesh` and Golden Food's `minecraft:` overrides).
+  **Decided 2026-11-16** ([plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) D11: Baby Mobs and More Mooblooms are ours and are renamed; exceptions are `jrftl:prepared_flesh` and Golden Food's `minecraft:` overrides).
 
 ## 8. Compliance by rule (audit 2026-11-14)
 
@@ -470,7 +470,7 @@ each area's numbering. Counts are from 2026-11-14.
 - [creative_split.md](creative_split.md) 3 (rules 1 to 11)
 - [pack_hygiene.md](pack_hygiene.md) 1 (rules checked, groups A to K)
 - [advancements.md](advancements.md); [creative_brewing.md](creative_brewing.md) 2; [creative_delight.md](creative_delight.md) 9, 29
-- [todo/TODO.md](todo/todo.csv) header; [testing/scratch_queue.md](testing/scratch_queue.md) header
+- [todo/TODO.md](todo/todo.csv) header; `scratch_queue.md` (removed 2026-12-01) header
 - Skills: `.claude/skills/` `integration-report`, `port`, `release`, `scratch-test` (and its gotchas.md), `add-mod`
 - Tools: `tools/changelog_lint.py`, `tools/name_audit.py`, `tools/id_owner_lint.py`, `tools/texture_provenance.py`
 - Claude memory (feedback entries): no-emojis-in-files, feature-writeup-pattern, todo-layout, links-not-filepaths,
@@ -487,7 +487,7 @@ each area's numbering. Counts are from 2026-11-14.
 - 2026-11-14: compliance audit of the whole repo. Sections 8 (result per rule), 9 (violations V-01 to V-62, all
   Open) and 10 (proposed rules from unwritten conventions) added; gaps G11 to G20 added; DR-W7 columns and DR-C19
   corrected to match the files; `tools/design_rules_audit.py` added (report only).
-- 2026-11-16: G2, G3, G5, G11, G12, G13 and G20 decided in [plan_rules_fixes.md](plan_rules_fixes.md) section 0; DR-W3
+- 2026-11-16: G2, G3, G5, G11, G12, G13 and G20 decided in [plan_rules_fixes.md](old_plans_need_execute/plan_rules_fixes.md) section 0; DR-W3
   points to the new [testing/test_prefix_index.md](testing/test_prefix_index.md).
 - 2026-11-16: G1 (American spelling) and G19 (`->`) decided, plan D20, D21.
 - 2026-11-16: G16 decided (recipe unlocks removed entirely, plan D23); every V-id scheduled in plan_rules_fixes.md.

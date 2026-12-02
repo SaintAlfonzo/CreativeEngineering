@@ -1,7 +1,7 @@
 # Scratch run 2026-11-02 (r1102): Creative Delight nests the five ports
 
 Targeted run (one carve: plan_creative_delight.md G steps 1 to 3), queue section "SQ-CDJ5" in
-[scratch_queue.md](scratch_queue.md). Owner request 2026-11-02: implement the CD plan, refresh the queue, run it.
+`scratch_queue.md` (removed 2026-12-01). Owner request 2026-11-02: implement the CD plan, refresh the queue, run it.
 
 ## 0. Performance capture
 
@@ -111,6 +111,6 @@ Boot 5 (group B cdj5b, seed 8675309, Chunky squares radius 300):
 
 ## Queue banner lines
 
-Moved from the top of [scratch_queue.md](scratch_queue.md) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
+Moved from the top of `scratch_queue.md` (removed 2026-12-01) on 2026-11-17 (banner cap, plan_rules_fixes.md V-58):
 
 - the 2026-11-02 targeted run r1102 (SQ-CDJ5, [scratch_run_2026-11-02.md](scratch_run_2026-11-02.md) section 8)

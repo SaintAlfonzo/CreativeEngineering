@@ -52,7 +52,7 @@ crop season) and **Creative Brewing** (Vinery's wine clock) both require it. Cre
    (`creativeengineering:seasons/*`, `snow/no_*`, `crop_seasons/*`) and every lang key keep the
    `creativeengineering` namespace: `CreativeCalendar.NAMESPACE`. `CreativeCalendar.MOD_ID` is for the
    `@Mod.EventBusSubscriber` annotations, the config file, the script packs and, since 2026-11-07
-   ([plan_owner_ids.md](plan_owner_ids.md)), the WTHIT plugin id and line ids (`creativecalendar:crop_seasons`,
+   ([plan_owner_ids.md](old_plans_need_execute/plan_owner_ids.md)), the WTHIT plugin id and line ids (`creativecalendar:crop_seasons`,
    `crop_out_of_season`), which are not saved anywhere.
 2. **Dependencies point down.** Calendar calls no Creative Common Java (it keeps `compileOnly project(':creativeCommon')` for the
    later Common APIs). CD and CB call down into Calendar; Calendar never names CD or CB.
@@ -162,7 +162,7 @@ and restart.
 
 ## 6. Tests
 
-Scratch server: SQ-CAL-01 to -07 and client CQ-CAL-08 in [scratch_queue.md](testing/scratch_queue.md) (section "SQ-CAL").
+Scratch server: SQ-CAL-01 to -07 and client CQ-CAL-08 in `scratch_queue.md` (removed 2026-12-01) (section "SQ-CAL").
 The moved features keep their own suites: TI- ([time.md](time.md)), WE- ([weather.md](weather.md)), CR-89 to CR-97
 ([crops.md](crops.md)), SQ-TD and SQ-CS. In game (after install):
 

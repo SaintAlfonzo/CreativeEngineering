@@ -152,10 +152,10 @@ IN_TREE_MODS = [
 	# Tempad 3.0.4 port (feature_writeup/immersive_portals.md 2.1.1): its own jar (so
 	# Compat ships without a donor jar); planned to fold into Creative Computing. Reads tempad_upstream/.
 	('backportedTempad', 'backportedTempad', True),
-	# Create: Power Grid 0.6.2 port (feature_writeup/plan_power_grid.md): in mods/ for development testing, never staged
+	# Create: Power Grid 0.6.2 port (feature_writeup/old_plans_need_execute/plan_power_grid.md): in mods/ for development testing, never staged
 	# until energy_advanced.md stage 5 (the basic/advanced energy switch). Not required: collect() skips it.
 	('backportedPowerGrid', 'backportedPowerGrid', False),
-	# Yuushya Modelling 2.4.1 backport (feature_writeup/plan_yuushya_backport.md): replaces the stock 2.2.0 jar (same mod
+	# Yuushya Modelling 2.4.1 backport (feature_writeup/old_plans_need_execute/plan_yuushya_backport.md): replaces the stock 2.2.0 jar (same mod
 	# id); installed by plan step A10, so a release needs its jar.
 	('backportedYuushyaModelling', 'backportedYuushyaModelling', True),
 	# Creative Loot: the loot engine (chest tuning, drop rules, the LootJS layer) and the global loot modifier merge

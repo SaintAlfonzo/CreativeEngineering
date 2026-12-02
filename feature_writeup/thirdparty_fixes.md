@@ -17,7 +17,7 @@ when so many Debugify fixes end up off that a port is cleaner (owner, 2026-11-13
 
 - **Run r1114 2026-11-14 (server rows, [scratch_run_2026-11-14.md](testing/scratch_run_2026-11-14.md) 8): SQ-TPF PASS 9, FAIL 4 (-01 all-on boot crash on MC-121706, -10 partial, -18 and -19 not reproduced); client rows CQ-TPF not run. Finding: a client with 420 or more jars in `mods/` died at window creation ("stack smashing detected"; fixed 2026-11-14 in Creative Common, [jar_handle_leak.md](jar_handle_leak.md)); the instance has 421 since Debugify and Packet Fixer (TODO `pack/server #39`), so neither mod is the cause, only the count.**
 - Run plan for the runner: section 7. Queue section: "SQ-TPF Third-party bug fixes" in
-  [scratch_queue.md](testing/scratch_queue.md). TODO: `largecontent/mod-additions #80`.
+  `scratch_queue.md` (removed 2026-12-01). TODO: `largecontent/mod-additions #80`.
 - Knobs (after install): `config/debugify.json` (one `"MC-nnnn": true|false` per fix, plus `default_disabled`,
   `opt_out_updater`, `gameplay_fixes_in_multiplayer`) and `config/packetfixer.properties` (`nbtMaxSize`, `packetSize`,
   `decoderSize`, `varInt21Size`, `chunkPacketData`, `timeout`, `allSizesUnlimited`). Both are hand-edited configs:

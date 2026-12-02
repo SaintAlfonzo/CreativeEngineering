@@ -1,6 +1,6 @@
 # Farming for Blockheads: overlap and integration report
 
-> **Status 2026-12-01: closed.** Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (5); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+> **Status 2026-12-01: closed.** Open rows moved to [plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_jars.md) (5); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
 Investigation written 2026-11-23. Shipping Bin built 2026-11-25 (phase 1, section 4.1); rabbit trap built 2026-11-25 (phase 2, section 4.2). Jars read: Farming for Blockheads `26.3.0.2` (NeoForge, MC 26.3,
 `DecompiledMods/farmingforblockheads-neoforge-26.3-26.3.0.2.jar`) and `11.3.5` (Fabric, MC 1.19.2,

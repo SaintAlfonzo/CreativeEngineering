@@ -451,4 +451,4 @@ In Creative Common 1.0.7 and later (pack 1.0.7, DEPLOYED 2026-10-18).
   Creative Delight's build/classes (15 checks, `tools/remainder_buffer_test/headless/`, about 3 s), so the install gate
   can run it. The GameTest runner moved to `tools/gametest_remainder_buffer.sh`; it boots a server and still needs
   retargeting from Creative Common's copies to Creative Delight before it is trusted.
-- 2026-11-17: the 2026-10-18 feasibility draft that was pasted below this History moved to [plan_remainder_buffer_old.md](plan_remainder_buffer_old.md) (design_rules.md V-52).
+- 2026-11-17: the 2026-10-18 feasibility draft that was pasted below this History moved to [plan_remainder_buffer_old.md](old_plans_need_execute/plan_remainder_buffer_old.md) (design_rules.md V-52).

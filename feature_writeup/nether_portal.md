@@ -77,7 +77,7 @@ any ordinary fire (owner ruling R3, plan_scratch_findings_1121 F10, 2026-11-21).
   invisible (the client skips rendering air). It now relies on the fire tag.
 - **Item:** `FlintAndTerraSteelItem extends FlintAndSteelItem` and overrides `useOn` without calling the parent, so
   vanilla's fire placement and portal checks are skipped.
-- **With Immersive Portals (2026-11-07, [plan_portal_changes.md](plan_portal_changes.md) N1):** IP redirects
+- **With Immersive Portals (2026-11-07, [plan_portal_changes.md](old_plans_need_execute/plan_portal_changes.md) N1):** IP redirects
   `PortalShape.findEmptyPortalShape` in `BaseFireBlock#onPlace` and, when its own `onFireLitOnObsidian` built a
   portal, returned an empty shape, so `PortalSpawnEvent` never fired and ordinary fire lit seamless portals.
   Creative Magic's `IPFireGateMixin` makes `onFireLitOnObsidian` (and the crouch-ignite path) return false, so the

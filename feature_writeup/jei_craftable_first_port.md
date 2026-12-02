@@ -93,4 +93,4 @@ every Mojang/NeoForge name differs from the 1.19.2 mappings the mixin will use.
   `CraftableFirstRecipeLayoutList`, `[jei] craftableFirst`).
 - 2026-10-11: ships in pack 1.0.5 (staged, not deployed). The shipped config has `craftableFirst = true`.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged.
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged.

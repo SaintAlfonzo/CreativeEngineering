@@ -1,6 +1,6 @@
 # /cdevtest queue rebuild, 2026-11-17: what is left
 
-Owner request 2026-11-16: rebuild every scratch row (server and client) onto `/cdevtest`, `/pbot` and the client capture driver; plan item 3 in [plan_scratch_testing_expansion.md](../plan_scratch_testing_expansion.md), TODO `tooling/generators-and-tests #17`. Done: 602 probe rows converted, 199 server and 88 client drafts given steps (`@reviewed 2026-11-16`), `/zq` retired. This file lists what the rebuild could not do, for the next pass.
+Owner request 2026-11-16: rebuild every scratch row (server and client) onto `/cdevtest`, `/pbot` and the client capture driver; plan item 3 in [plan_scratch_testing_expansion.md](../old_plans_need_execute/plan_scratch_testing_expansion.md), TODO `tooling/generators-and-tests #17`. Done: 602 probe rows converted, 199 server and 88 client drafts given steps (`@reviewed 2026-11-16`), `/zq` retired. This file lists what the rebuild could not do, for the next pass.
 
 ## 1. Readbacks no verb has yet (candidates for new /cdevtest or /pbot verbs)
 

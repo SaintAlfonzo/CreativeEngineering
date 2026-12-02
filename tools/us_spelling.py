@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MEMORY = Path.home() / '.claude/projects' / re.sub(r'[^A-Za-z0-9]', '-', str(ROOT)) / 'memory'
 SKIP = re.compile(r'(^|/)(exported|logs|jar_archive|build|deploy|loot_catalog)/|_upstream/|moved_code_backup/|'
 				  r'kubejs/assets/creativecommon/changelog/(?!unreleased\.md)')
-GENERATED = {'feature_writeup/testing/scratch_queue.md'}
+GENERATED = set()  # scratch_queue.md went with the queue (2026-12-01)
 # Own lang files: our jars' own namespaces and the pack's kubejs/assets overrides. Repack and port members keep
 # their upstream text (D20).
 OWN_LANG = re.compile(r'^(development/(creative[A-Za-z]+|solRaspberryPie)/src/main/resources/assets/[a-z]+/lang/en_us\.json|'
@@ -158,7 +158,7 @@ def git(*a):
 def doc_scope():
 	files = [f for f in git('ls-files', 'feature_writeup/*.md', '.claude/*.md', 'CLAUDE.md', 'mod_sides.md',
 							'feature_writeup/todo/todo.csv',
-							'feature_writeup/testing/rows/*.qb', 'kubejs/assets/creativecommon/changelog/unreleased.md')
+							'kubejs/assets/creativecommon/changelog/unreleased.md')
 			 if f and not SKIP.search(f) and f not in GENERATED]
 	out = [ROOT / f for f in files if not generated_doc(ROOT / f)]
 	out += [ROOT / f for f in git('ls-files', '*en_us.json') if f and OWN_LANG.match(f)]

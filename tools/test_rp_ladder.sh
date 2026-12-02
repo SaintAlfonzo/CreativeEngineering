@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Offline checks for Raspberry Pie standing alone (feature_writeup/plan_rp_standalone.md P2 to P4): RpStandaloneTest parses
+# Offline checks for Raspberry Pie standing alone (feature_writeup/old_plans_need_execute/plan_rp_standalone.md P2 to P4): RpStandaloneTest parses
 # the built-in default ladder on vanilla registries (no warning, V12 included; the ruled shape), checks the diversity table merge
 # rules, loads the pack table (development/creativeDelight/src/main/resources/solraspberrypie/diversity) and applies
 # the lang name overrides; P7 the ladder toggle and tagline fields and the generated pack ladder (also checked for staleness

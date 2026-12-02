@@ -1,6 +1,6 @@
 # Agent notes status pass (2026-11-16)
 
-One-time pass from [plan_process_overhaul.md](../plan_process_overhaul.md) P1.4 item 5 and the P1.6 follow-up. Every note
+One-time pass from [plan_process_overhaul.md](../old_plans_need_execute/plan_process_overhaul.md) P1.4 item 5 and the P1.6 follow-up. Every note
 in this folder was grepped for status words (built, deployed, installed, shipped, tested, versions, "awaiting").
 Reading the matches left 64 notes with a real status-type claim. Each status claim was checked against [README.md](../README.md), [todo/TODO.md](../todo/todo.csv),
 the owning writeup or `plan_*.md`, [deploy.md](../deploy.md), `deploy/DEPLOY_LOG.md` and `deploy/DEPLOYED.json`.

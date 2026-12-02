@@ -258,7 +258,7 @@ JEI finds `@JeiPlugin` classes by annotation scan of every mod jar, so a plugin 
 just needs at least one `@JeiPlugin` class of its own and a plugin id in its own words. WTHIT reads
 `waila_plugins.json` from the root of every jar: each jar ships its own `waila_plugins.json` listing only its entry
 classes. The ids below are as planned; since 2026-11-07 every plugin id, JEI category, WTHIT key and network channel
-uses its own jar's mod id ([plan_owner_ids.md](../plan_owner_ids.md), creative_split.md 7.20; `tools/id_owner_lint.py`
+uses its own jar's mod id ([plan_owner_ids.md](../old_plans_need_execute/plan_owner_ids.md), creative_split.md 7.20; `tools/id_owner_lint.py`
 checks it). The old "may stay" note is reversed.
 
 | entry point | what it registers | target jar | note on the split |

@@ -1,7 +1,7 @@
 # Scratch run 2026-11-23: r1123cc (Creative Common 1.3.0 publish tests)
 
 Targeted run (skill `scratch-test` part B, owner request 2026-11-23 via the main session): milestone 1 of the publish
-gate, the Creative Common rows of [plan_cc_publish_1_3.md](../plan_cc_publish_1_3.md) "P7 Tests". Runner: runner-cc
+gate, the Creative Common rows of [plan_cc_publish_1_3.md](../plans_archive/plan_cc_publish_1_3.md) "P7 Tests". Runner: runner-cc
 for the main orchestrator. Results in `perf/runs/r1123cc*/`. Perf capture skipped (targeted run, run default 4).
 
 ## 1. Scope

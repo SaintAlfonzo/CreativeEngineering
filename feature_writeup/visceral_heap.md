@@ -1,7 +1,7 @@
 # Visceral Heap (Biomes O' Plenty, one biome)
 
 Test prefix: `VH-` (scratch rows `SQ-VH-`, `CQ-VH-`). TODO: `worldgen/biomes #10`. Plan and decisions:
-[plan_visceral_heap.md](plan_visceral_heap.md). Bundle: [creative_worldgen.md](creative_worldgen.md).
+[plan_visceral_heap.md](old_plans_need_execute/plan_visceral_heap.md). Bundle: [creative_worldgen.md](creative_worldgen.md).
 
 Status: BUILT and installed 2026-11-09. Never booted; every live check is queued.
 
@@ -93,7 +93,7 @@ hit the solver's penalty range (offset 0.6) and note as unreachable; SQ-VH-05 re
 
 ## 6. Still to do
 
-All flesh (2026-11-14, owner; [plan_bugfix_1114.md](plan_bugfix_1114.md) 6.4, was TODO `#73` item 8): BUILT, Creative
+All flesh (2026-11-14, owner; [plan_bugfix_1114.md](old_plans_need_execute/plan_bugfix_1114.md) 6.4, was TODO `#73` item 8): BUILT, Creative
 Worldgen installed, untested. r1112 found netherrack on 10 % of floors and 16 % of ceilings and in every cave wall, because
 the rule set only the top layer. The Heap rule now ends with an unconditional flesh rule and sits ahead of vanilla's
 netherrack band under the roof, so every netherrack position of the Heap is flesh at any depth (`tools/gen_visceral_heap.py`).
@@ -109,7 +109,7 @@ Needs the game: `/dumpall`, `/cdevgen run all dumps`, `/dumpclimate` (plan secti
 Walk speed (2026-11-10, owner): flesh is in BlockRunner's spongy tier (0.60), porous flesh in very sticky (0.45) with
 honey's jump factor 0.5 instead of slime's feel ([blockrunner.md](blockrunner.md) 3.5). 
 
-Recipes (2026-11-10, [plan_flesh_recipes.md](plan_flesh_recipes.md), TODO `worldgen/biomes #11`): BUILT, jars NOT
+Recipes (2026-11-10, [plan_flesh_recipes.md](old_plans_need_execute/plan_flesh_recipes.md), TODO `worldgen/biomes #11`): BUILT, jars NOT
 installed (game open). Crushing wheels and millstone turn flesh and porous flesh into drops from four pools (meat, bone,
 eye, misc; plan section 3) through Create result pools; pus bubble gives a slimeball at 25 %, hair string at 50 %.
 Heated mixing renders flesh (250 mB blood, bone at 25 %), porous flesh (500 mB) and tendons (250 mB). Cultivation:
@@ -117,7 +117,7 @@ Heated mixing renders flesh (250 mB blood, bone at 25 %), porous flesh (500 mB) 
 1 porous flesh. Tendons and the strand are climbable (not villager ladders). Item physics for the Heap items stays
 deferred (plan section 6).
 
-Bone recipes (2026-11-22, [plan_easy_fixes_1122.md](plan_easy_fixes_1122.md) D2, TODO `worldgen/biomes #15`):
+Bone recipes (2026-11-22, [plan_easy_fixes_1122.md](old_plans_need_execute/plan_easy_fixes_1122.md) D2, TODO `worldgen/biomes #15`):
 `recipes/broken_bones.js` (`// requires: philipsruins`). Millstone, crushing wheels and the IE Crusher: Broken Bone -> 2 bone
 meal, Bone Chunk -> 1; crushing wheels and the Crusher add 1 bone meal at 25 %. Mechanical Press: bone -> Broken Bone. No
 other mod presses bones (jar scan 2026-11-22); a pressed bone gives at most 2.25 bone meal against 3 (Millstone) or 6 (Crusher)

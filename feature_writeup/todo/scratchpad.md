@@ -7,20 +7,20 @@ running
 
 feature_writeup/plan_1.3.1.md
     feature_writeup/plan_1.3.1.md
-    feature_writeup/plan_wave1_update.md
-    feature_writeup/plan_combined_bugfixes.md
-    feature_writeup/plan_combined_common.md
-    feature_writeup/plan_combined_compat.md
-    feature_writeup/plan_combined_rp.md
+    feature_writeup/old_plans_need_execute/plan_wave1_update.md
+    feature_writeup/old_plans_need_execute/plan_combined_bugfixes.md
+    feature_writeup/old_plans_need_execute/plan_combined_common.md
+    feature_writeup/old_plans_need_execute/plan_combined_compat.md
+    feature_writeup/old_plans_need_execute/plan_combined_rp.md
     feature_writeup/open_decisions_2026-12-01.md
     plan_rp_2_0
 
-feature_writeup/plan_creative_flesh.md
-    feature_writeup/plan_flesh_that_hates.md
-    feature_writeup/plan_creative_flesh.md
+feature_writeup/old_plans_need_execute/plan_creative_flesh.md
+    feature_writeup/old_plans_need_execute/plan_flesh_that_hates.md
+    feature_writeup/old_plans_need_execute/plan_creative_flesh.md
 
-feature_writeup/plan_combined_other_jars.md
-    feature_writeup/plan_combined_other_jars.md
+feature_writeup/old_plans_need_execute/plan_combined_other_jars.md
+    feature_writeup/old_plans_need_execute/plan_combined_other_jars.md
     plan_food_cooking_batch
     plan_farming_cooking_batch
     plan_misc_1117
@@ -32,15 +32,15 @@ feature_writeup/plan_combined_other_jars.md
 prompt me
     feature_writeup/open_decisions_2026-12-01.md
 
-feature_writeup/plan_rp_2_0.md
+feature_writeup/old_plans_need_execute/plan_rp_2_0.md
 
-feature_writeup/plan_creative_oxidation.md
+feature_writeup/old_plans_need_execute/plan_creative_oxidation.md
 
-feature_writeup/plan_shocked_electrified.md
+feature_writeup/old_plans_need_execute/plan_shocked_electrified.md
 
 feature_writeup/item_physics.md
 
-feature_writeup/plan_yuushya_backport.md
+feature_writeup/old_plans_need_execute/plan_yuushya_backport.md
 
 
 

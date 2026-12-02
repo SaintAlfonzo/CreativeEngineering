@@ -1184,7 +1184,7 @@ MB-50, MB-57 and MB-75. Tick a test once it has passed in a client; `[x]` with "
   syringe line and the Quark restock ignore. Single player with the staged jar (2026-10-11 14:42) loaded 11 variants,
   37 spawn rules and 10 breeding rules without errors. The version stays 1.0.0 for this first release.
 - 2026-10-14: pack 1.0.5 was never deployed; everything above that was staged for it ships in pack **1.0.6** (STAGED
-  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plan_1.0.6.md)), unchanged.
+  2026-10-14, update from 1.0.4, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)), unchanged.
 - 2026-10-22: **More Mooblooms 1.1.0 JEI** (section 5) BUILT, not installed: breeding pages with food and every
   outcome (combination + miss, breeds true, random calf), a shearing category with drops per shear and the rendered
   moobloom cycling its flowers, short info text, JEBr's BB moobloom page hidden. MB-71 reworded, MB-100 to MB-104

@@ -176,7 +176,7 @@ Farmer's Delight Onion Soup.
 ## 6. Tests
 
 Scratch-server halves are queued as SQ-DDP, the client halves as CQ-DDP in
-[testing/scratch_queue.md](testing/scratch_queue.md). Nested-jar rerun (2026-11-02): DDP-13 is SQ-DDP-06 and SQ-DDP-07; DDP-01 is SQ-DDP-01 and CQ-CDJ-01; run plan in the
+`scratch_queue.md` (removed 2026-12-01). Nested-jar rerun (2026-11-02): DDP-13 is SQ-DDP-06 and SQ-DDP-07; DDP-01 is SQ-DDP-01 and CQ-CDJ-01; run plan in the
 queue section SQ-CDJ5.
 
 - [ ] **DDP-01 Load:** start the game. -> No `displaydelight` error in `logs/latest.log`; the mod list shows "Display Delight

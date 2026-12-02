@@ -3,8 +3,8 @@
 Owner request 2026-11-14: find the out of date loading screen tips, decide which to remove and which to rewrite, make
 every tip follow the style rules, and add to the rules that tips are concise and informative and give the full picture
 of one feature (counter cases and sister cases included, several short facts in one tip). Rules:
-[plan_creative_tips.md](plan_creative_tips.md) section 2. Mechanism and file format: [loading_tips.md](loading_tips.md)
-and [plan_loading_tips_screens.md](plan_loading_tips_screens.md). First audit (2026-11-06): loading_tips.md appendix B.
+[plan_creative_tips.md](old_plans_need_execute/plan_creative_tips.md) section 2. Mechanism and file format: [loading_tips.md](loading_tips.md)
+and [plan_loading_tips_screens.md](old_plans_need_execute/plan_loading_tips_screens.md). First audit (2026-11-06): loading_tips.md appendix B.
 
 ## 0. At a glance
 
@@ -39,7 +39,7 @@ and [plan_loading_tips_screens.md](plan_loading_tips_screens.md). First audit (2
 - **A later pass will change more tips** (owner, 2026-11-14). This audit fixed tips the pack makes wrong; a second
   pass, describing the pack itself, will override more of them with the pack's own facts, for example golden and
   gilded foods (tip 68) and ice melting near light (tip 87). Those tips are true but generic until then. That pass
-  joins the Creative Tips content plan ([plan_creative_tips.md](plan_creative_tips.md)) and edits entries by id.
+  joins the Creative Tips content plan ([plan_creative_tips.md](old_plans_need_execute/plan_creative_tips.md)) and edits entries by id.
 - Do not rerun `tools/loading_tips_migrate.py`: it writes Creative Tips from scratch and would drop this audit.
 
 ## 2. Changes

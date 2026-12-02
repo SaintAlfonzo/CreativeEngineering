@@ -212,7 +212,7 @@ Not built:
 - Display Delight's placed-drink names ("Placed Ender Nectar", "Placed Iced Berry Matcha Latte") are generated: rerun
   `tools/gen_display_delight_names.py` after a `/dumpnames`.
 
-Tests: SQ-DRK-01 to -06, CQ-DRK-01 ([scratch_queue.md](testing/scratch_queue.md)); Bayberry Juice (the renamed `fruitsdelight:bayberry_soup`, TODO `food/drinks #9`): SQ-DRK-07, CQ-DRK-02.
+Tests: SQ-DRK-01 to -06, CQ-DRK-01 (`scratch_queue.md` (removed 2026-12-01)); Bayberry Juice (the renamed `fruitsdelight:bayberry_soup`, TODO `food/drinks #9`): SQ-DRK-07, CQ-DRK-02.
 
 
 ## 9. Lemonade (`food/drinks #1`, built 2026-11-21, plan_wood_bucket_batch_1121.md R7, R13, D5)

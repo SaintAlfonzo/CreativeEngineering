@@ -618,7 +618,7 @@ Set the season with `/season set <SUB_SEASON>` (Serene Seasons takes the sub-sea
   not run in game.
 - 2026-10-14: ships in pack **1.0.6** (DEPLOYED 2026-10-14, update from 1.0.4; 1.0.5 was never deployed): the season types
   and Pretty Rain mixin from 1.0.5 plus the 2026-10-11 snow line, snow seasons, cold type, permanent skylands seasons
-  and `DhCloudHeightMixin`, all in Creative Common 1.0.6. Not run in game (WE-26 to WE-36). [plan_1.0.6.md](plan_1.0.6.md).
+  and `DhCloudHeightMixin`, all in Creative Common 1.0.6. Not run in game (WE-26 to WE-36). [plan_1.0.6.md](plans_archive/plan_1.0.6.md).
 - 2026-11-25: Snow! Real Magic fold-in (`mod-integration #19`): Serene Seasons' melt kept under Snow! Real Magic, which
   cancels it (`SereneSeasonsSrmMeltMixin`, 3.3); Snow! Real Magic's own season melt off by its config (`snowNeverMelt`)
   and its ice melt by `SrmWorldTickMixin` (Compat), so snow and ice melt by the same rules as before it was added.

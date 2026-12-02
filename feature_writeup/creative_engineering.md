@@ -130,7 +130,7 @@ scratchpad only). The live `config/` file is left for the first boot to split (S
 
 Non-engineering content moved to Magic, Compat, Equipment, Brewing, Delight and Worldgen; Engineering keeps machines,
 metals, components, coils, wood processing, prepared flesh, hemp fabric, and now ships its own block and item assets.
-No config file of its own any more (sections in `creativecompat-common.toml`). Details: [plan_cb_polish.md](plan_cb_polish.md) 9.
+No config file of its own any more (sections in `creativecompat-common.toml`). Details: [plan_cb_polish.md](plans_archive/plan_cb_polish.md) 9.
 
 KubeJS-registered blocks (dust piles, plate blocks, coil blocks) get their blockstate and models from KubeJS's
 generated pack, which outranks the jar: the scripts set textures with `.textureAll()` / `.texture(face, ...)` and the jar
@@ -140,7 +140,7 @@ holds only the textures. Hand-made JSONs for these ids in the jar are ignored (t
 
 ### 4.2 Weathered Cardboard Box back from Creative Compat (2026-11-24, `creative-compat-publish #8`)
 
-Owner ruling W16 ([plan_wave1_publish.md](plan_wave1_publish.md)): the box returns before Compat 1.0.0. Id
+Owner ruling W16 ([plan_wave1_publish.md](plans_archive/plan_wave1_publish.md)): the box returns before Compat 1.0.0. Id
 `creativeengineering:weathered_cardboard_box` (the id it had in released packs up to 1.1.06); item dict key
 `weathered_cardboard_box` unchanged (now pointing here). Startup `items/decor_blocks.js` (stats of Dustrial Decor's
 box: strength 1.0, blast resistance 0.3, wool sound); axe tag in `tags/storageblocktags.js`; walk speed (soft tier)
@@ -155,7 +155,7 @@ list no longer lists the box. Tests: SQ-CEN-09 (id, tags, recipe), SQ-CEN-10 (ol
 
 ## 5. Tests
 
-Scratch SQ-CEN-01 to -08 ([scratch_queue.md](testing/scratch_queue.md)); SQ-CMG and SQ-CEQ run on the same jars.
+Scratch SQ-CEN-01 to -08 (`scratch_queue.md` (removed 2026-12-01)); SQ-CMG and SQ-CEQ run on the same jars.
 Scratch run r1122cc (2026-11-22, [scratch_run_2026-11-22.md](testing/scratch_run_2026-11-22.md) 8, Common 1.3.0 23c5050d): SQ-CC, SQ-CC12, SQ-CCO, SQ-CGE, SQ-CMV, SQ-CPP, SQ-SPFX pending rows PASS except SQ-CC-03, SQ-CC12-02, SQ-CPP-05 (sand layers, TODO `blockrunner #18`), SQ-SPFX-06 (stale roll medley can ids, TODO `mod-updates #3`) FAIL; SQ-CC-10, SQ-SPFX-01, -03 INCONCLUSIVE (unscripted halves).
 Scratch run r1114 (2026-11-14, [scratch_run_2026-11-14.md](testing/scratch_run_2026-11-14.md) 8): SQ-CEN-02, -02b, -05s PASS (legacy config carry and merge, shrapnel kill); SQ-CMV-02, -03 PASS (Common alone, Armor Trims outside the tested range warns once).
 Common with only its optional mods (no Compat, Calendar or other Creative jar): SQ-CCO-01 to -16, CQ-CCO-01 to -03 (server from `tools/scratch_query/cc_only_srv.sh`, batches `r1107cco/`); scratch r1107cco 2026-11-07: SQ-CCO-01..07, -09..16 PASS, SQ-CCO-08 PARTIAL (Create Gravity inert on the Common-only set, TODO `creativecommon/publish #3`), CQ-CCO-01..03 not run ([scratch_run_2026-11-07.md](testing/scratch_run_2026-11-07.md) 4).
@@ -599,7 +599,7 @@ Client notes (owner, Common + all optionals, 20:24): panorama, creative menu, to
 
 Not changed: `item_dict` WARN `incomplete -> kubejs:incomplete_item` (pack-registered item); the 66 `[mod names] ... not
 loaded` WARNs came from that instance's old config holding the pack's `overrides` list (delete the file to get the empty
-default). Tests SQ-CCB-01, CQ-CCB-01 to -03 ([scratch_queue.md](testing/scratch_queue.md)).
+default). Tests SQ-CCB-01, CQ-CCB-01 to -03 (`scratch_queue.md` (removed 2026-12-01)).
 
 ### 7.4 Low gravity for every falling entity, End oxygen, startup script phase (2026-11-08; built, NOT installed)
 
@@ -686,7 +686,7 @@ Before the upload:
 7.6); item 3 (file changelog) is written in 7.6 for 1.3.0, which ships the whole change set since the 1.2.0 tag. Whether
 1.2.0 was ever public is unknown (owner chat, 2026-11-21), so 1.3.0 is the first upload.
 
-### 7.6 Update to 1.3.0 (2026-11-22, [plan_cc_publish_1_3.md](plan_cc_publish_1_3.md), TODO `creative-common-publish #1` to `#9`)
+### 7.6 Update to 1.3.0 (2026-11-22, [plan_cc_publish_1_3.md](plans_archive/plan_cc_publish_1_3.md), TODO `creative-common-publish #1` to `#9`)
 
 Owner ruling (2026-11-21): ship the entire change set since tag `creativecommon-1.2.0` (2026-11-13) as 1.3.0, because
 it adds library API and gameplay content, and require it from every dependent jar (`[1.3.0,)`). The change set is 84

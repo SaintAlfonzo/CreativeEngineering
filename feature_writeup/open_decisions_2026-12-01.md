@@ -4,11 +4,11 @@
 > **Status 2026-12-01: closed, merged into [plan_1.3.1.md](plan_1.3.1.md).** Content and open rows moved there (owner request, chat 2026-12-01); this file is kept for history.
 
 Collected from the 26 plans closed by the 2026-12-01 consolidation ([plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv)) and from
-[plan_wave1_update.md](plan_wave1_update.md). Only decisions still waiting on the owner are listed; rulings already given are in the plans. Source
+[plan_wave1_update.md](old_plans_need_execute/plan_wave1_update.md). Only decisions still waiting on the owner are listed; rulings already given are in the plans. Source
 for each item is the plan that raised it; items marked "check" were read from plan text and not verified against the rows.
 Answer an item by recording it as a ruling in the combined plan named in the heading and logging the row.
 
-## Raspberry Pie ([plan_combined_rp.md](plan_combined_rp.md))
+## Raspberry Pie ([plan_combined_rp.md](old_plans_need_execute/plan_combined_rp.md))
 
 | # | Decision | Row | Raised by | Options and effect |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@ Answer an item by recording it as a ruling in the combined plan named in the hea
 | RP-4 | Hand-made Food Dictionary sort by JEI food family order | `food-tuning #15` | plan_diet_books | Sequencing, low priority: starts only after the JEI food family order work |
 | RP-5 | Raspberry Pie diet book screens (single page, scale, buff slots) | `tooling/scratch-1115-follow-ups #24` | plan_post_scratch_1115 | Overlaps plan_diet_books; decide whether one RP UI list replaces both |
 
-## Creative Common ([plan_combined_common.md](plan_combined_common.md))
+## Creative Common ([plan_combined_common.md](old_plans_need_execute/plan_combined_common.md))
 
 | # | Decision | Row | Raised by | Options and effect |
 |---|---|---|---|---|
@@ -27,7 +27,7 @@ Answer an item by recording it as a ruling in the combined plan named in the hea
 | CM-3 | Loading tips: verdicts on the drafted tips and notes R1 to R7 | `ui/loadingtips #3` | plan_creative_tips | Nothing is written to tip files until the owner reviews; the chat announcer (`ui/loadingtips #2`) waits on the tip files |
 | CM-4 | Perf B7, render distance 32: ruling R9 says no code (vanilla default is already 12) | `performance-and-server #27` (not in the open table, check) | plan_batch_faults_perf_1129 | Close as a no-op, or edit the dev options only |
 
-## Creative Compat ([plan_combined_compat.md](plan_combined_compat.md))
+## Creative Compat ([plan_combined_compat.md](old_plans_need_execute/plan_combined_compat.md))
 
 | # | Decision | Row | Raised by | Options and effect |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ Answer an item by recording it as a ruling in the combined plan named in the hea
 | CP-2 | Portal lighting and Flint and Terrasteel portal crash on AMD | `gameplay/tnt-and-portal #38`, `tooling/scratch-1115-follow-ups #2` | plan_post_scratch_1115 | Pinned on a driver or upstream cause; keep pinned or drop |
 | CP-3 | Fleet-Footed view shift and the carry-over (see wave 1 update) | `creative-compat-publish #35` | plan_wave1_update | Check |
 
-## Bug fixes ([plan_combined_bugfixes.md](plan_combined_bugfixes.md))
+## Bug fixes ([plan_combined_bugfixes.md](old_plans_need_execute/plan_combined_bugfixes.md))
 
 | # | Decision | Row | Raised by | Options and effect |
 |---|---|---|---|---|
@@ -47,7 +47,7 @@ Answer an item by recording it as a ruling in the combined plan named in the hea
 | BF6 | Heap spill into the warped forest: needs a client look | `tooling/scratch-1115-follow-ups #16` | plan_post_scratch_1115 | Owner look in game |
 | BF7 | SQ-SPF-51 maps to `recipes/engineering #10` (the wooden-buckets row); likely the wrong row | `recipes/engineering #10` | scratch run r1201 | Check the mapping and fix the TODO row cited in the run doc |
 
-## Other jars ([plan_combined_other_jars.md](plan_combined_other_jars.md))
+## Other jars ([plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_jars.md))
 
 | # | Decision | Row | Raised by | Options and effect |
 |---|---|---|---|---|

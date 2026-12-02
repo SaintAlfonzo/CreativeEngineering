@@ -462,7 +462,7 @@ Slice & Dice builds its mixing copies at the end of KubeJS's recipe event (a mix
 so the pot recipe is removed and re-added under that suffix, and the mixer recipe is written by hand. The other
 oil recipes keep their Slice & Dice copies.
 
-**2026-11-16 (`dishes/meals #23`, R13, [plan_small_fixes_1116.md](plan_small_fixes_1116.md) P2).** Rustic Delight's
+**2026-11-16 (`dishes/meals #23`, R13, [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) P2).** Rustic Delight's
 `rusticdelight:fried_egg_from_cooking_oil` is removed (its Slice & Dice mixer copy goes with it). New Cooking Pot recipes
 (Creative Delight, through `R.fdCooking`, 0.35 xp, 200 ticks): `creativedelight:farmersdelightcooking/fried_eggs_from_cooking_oil`
 (cooking oil + 3 eggs -> 3 fried eggs; `rusticdelight/recipes.js`) and
@@ -472,7 +472,7 @@ oil recipes keep their Slice & Dice copies.
 `moredelight:omelette_smelting`, `ends_delight:food_smelting/fried_dragon_egg`, `ends_delight:food_smelting/shulker_omelette`
 and Alex's Mobs' `alexsmobs:boiled_emu_egg` are removed. Smoker and campfire forms stay. FO-62 (FO-23 rewritten).
 
-**2026-11-20 (`rice-egg-and-sushi #1`, [plan_owner_rows_1120.md](plan_owner_rows_1120.md) R4, D19; built, not run).** Every
+**2026-11-20 (`rice-egg-and-sushi #1`, [plan_owner_rows_1120.md](old_plans_need_execute/plan_owner_rows_1120.md) R4, D19; built, not run).** Every
 bird egg fries into the Farmer's Delight fried egg: new tag `#creativedelight:eggs/fryable` (`i.t_eggs_fryable`; chicken,
 duck and goose eggs; CD `farmersdelight/tags.js`). The egg cook family (smoker and campfire, `farmersdelight/recipes.js`,
 ids `creativedelight:smoking|campfirecooking/fried_egg_from_eggs/fryable`) and the oil batch (cooking oil + 3 eggs) take the
@@ -903,7 +903,7 @@ Tests SQ-FO-17, SQ-FO-18, CQ-FO-63.
    cakes have none and count as `farmersdelight:cake_slice` like the vanilla cake; mangosteen cake counts as its
    own edible item). Candle cakes count as the cake they turn into (vanilla's included: SoL skips those). The map
    must name food items (SoL drops non-food entries on load). Read at server start. FO-43.
-6. **item_dict** (FIXED 2026-10-19, [plan_1.0.9.md](plan_1.0.9.md)): `i.catfish_slice` points at `alexsmobs:raw_catfish_slice`, which
+6. **item_dict** (FIXED 2026-10-19, [plan_1.0.9.md](plans_archive/plan_1.0.9.md)): `i.catfish_slice` points at `alexsmobs:raw_catfish_slice`, which
    doesn't exist (it's `alexsdelight:`; `cooking.js` overrides it at runtime); `i.bacon` is
    `farmersdelight:cooked_bacon` (the raw bacon's key is another).
 
@@ -1200,8 +1200,8 @@ Cooking oil and fried eggs (3.7), after a restart:
   removed), White Strawberries got `canned_white_strawberry`, `canned_cactus` -> `canned_cactus_flesh` and the item
   Cactus Chunk renamed Cactus Flesh. Per-food can coverage now lives in [can_parity.md](can_parity.md) (`CP-`).
 - 2026-10-14: the generated per-type cans and stack sizes (staged for 1.0.5, never deployed) and the 2026-10-13 can
-  parity changes ship in pack **1.0.6** (STAGED 2026-10-14, [plan_1.0.6.md](plan_1.0.6.md)).
-- 2026-10-19: 4.2 finding 6 fixed: `i.catfish_slice` is the Alex's Delight id, `i.bacon` is raw bacon ([plan_1.0.9.md](plan_1.0.9.md)).
+  parity changes ship in pack **1.0.6** (STAGED 2026-10-14, [plan_1.0.6.md](plans_archive/plan_1.0.6.md)).
+- 2026-10-19: 4.2 finding 6 fixed: `i.catfish_slice` is the Alex's Delight id, `i.bacon` is raw bacon ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)).
 - 2026-10-19: 3.6 numbers updated (247 cans, 1 to 10 servings; canning recipes exist), [cans.md](cans.md) F1.
 - 2026-10-20: food audit. Fresh `/dumpfood` (scratch server, every jar in mods/ incl. Brewin -03, Vinery -04): 1030 foods,
   none new to the pack, 5 gone (Brewin's apple jelly, glow berry marmalade and sweet berry jam are no longer food;

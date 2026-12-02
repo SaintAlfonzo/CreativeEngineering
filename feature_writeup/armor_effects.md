@@ -171,7 +171,7 @@ several `onHit()` calls on one item add up; armor `piece()` / `mount()` calls re
 
 ### Findings (2026-10-18)
 
-- **F1.** FIXED 2026-10-19 ([plan_1.0.9.md](plan_1.0.9.md)). **Iron set registered twice** ([func/armor_effects.js](../kubejs/startup_scripts/func/armor_effects.js) lines
+- **F1.** FIXED 2026-10-19 ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)). **Iron set registered twice** ([func/armor_effects.js](../kubejs/startup_scripts/func/armor_effects.js) lines
   212-220, two identical `set()` calls). The tooltip dedupes and the effect is the same, so nothing visible; Conductive
   is just added twice a tick. Fix: delete one call.
 - **F2.** FIXED 2026-10-19 (comment says 7, MAX_EFFECTS). **Stale cap in the header:** the comment says "up to 6 entries"; `MAX_EFFECTS` is 7 and the dragon set uses all
@@ -315,7 +315,7 @@ Survival, Normal difficulty. Check hidden effects with `/data get entity @s Acti
 - 2026-10-03: horse armor effect back on with an interval walk (`mountEffectIntervalTicks`), and its effect id fixed
   (`strong_regeneration` -> `regeneration`). [perf.md](perf.md) 7. Shipped with 1.0.4.
 - 2026-10-18: this writeup; findings F1 to F9; tests AE-01 to AE-24. No code changed.
-- 2026-10-19: F1 fixed, the second iron `set()` deleted ([plan_1.0.9.md](plan_1.0.9.md)).
+- 2026-10-19: F1 fixed, the second iron `set()` deleted ([plan_1.0.9.md](plans_archive/plan_1.0.9.md)).
 - 2026-10-19: F2 and the magic_resistance.js part of F6 fixed (comments only; TODO `pack/docs`).
 - 2026-10-22: F4 fixed, dragon bow and crossbow on-hit and held swapped; AE-19 and AE-20 rewritten.
 - 2026-10-22 (second bulk run): F10 found and fixed (no on-hit tool effect had ever applied); SQ-GM-02 then PASS on

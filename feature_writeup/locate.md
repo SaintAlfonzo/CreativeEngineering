@@ -1,7 +1,7 @@
 # Locate: cheaper structure searches, miss logging, batch and census commands, deferred deep terrain
 
 Test prefix **LO-** · Last updated **2026-10-19** · Overall status **DEPLOYED, in-game test pending** (went out INCOMPLETE with
-pack 1.0.6 on 2026-10-14 as part of the structure tuning, see [plan_1.0.6.md](plan_1.0.6.md); fixes with 1.0.7; offline checks
+pack 1.0.6 on 2026-10-14 as part of the structure tuning, see [plan_1.0.6.md](plans_archive/plan_1.0.6.md); fixes with 1.0.7; offline checks
 pass; LO- tests ran in the structure_tuning 8.0 scratch run, finished 2026-10-19; findings come from the decompiled 1.19.2
 classes and Async Locator 1.3.0; decisions in 4)
 
@@ -500,7 +500,7 @@ fresh level-name.
   `/cwglocate stop` row still queued said `error: ...CancellationException` instead of `stopped` (LO-17 added).
   Offline: the worldgen package compiles against the mapped 1.19.2 Forge jar, LocateTest 28/28; the loads and the
   census only run in game, so LO-03, LO-05, LO-14, LO-17 are the checks.
-- 2026-10-19: the three fixes above went out in pack 1.0.7 (DEPLOYED 2026-10-18 19:43, [plan_1.0.7.md](plan_1.0.7.md) SF).
+- 2026-10-19: the three fixes above went out in pack 1.0.7 (DEPLOYED 2026-10-18 19:43, [plan_1.0.7.md](plans_archive/plan_1.0.7.md) SF).
   Rerun LO-03, LO-05, LO-14 and LO-17 on 1.0.7 or later.
 - 2026-10-30: DH clip gated to the Overworld (`DistantClip.clipsDimension`, used by `mark` and `skipFeature`; TODO
   `locate #4`, found in [briefs/worldgen_locate.md](briefs/worldgen_locate.md)). A dimension check, not the brief's

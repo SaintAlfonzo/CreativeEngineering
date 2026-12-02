@@ -63,7 +63,7 @@ earlier ([creative_magic.md](creative_magic.md)).
   and both were trimmed. `compat/CuriosSlots` (the feet slot itself) and `CuriosSlotTooltip` stay Common.
 - `perf/WhistleArrowTracker` and `NeaWhistleGoalSkipMixin` stay Common (perf).
 - No content jar calls Equipment. CB's echo tool effects read item ids only.
-- Requires `creativeengineering [1.1.09,)` and `creativecompat [1.0.0,)`, mandatory AFTER.
+- Requires `creativeengineering 1.1.09,)` and `creativecompat [1.0.0,)`, mandatory AFTER.
 
 ## 3. Known effects of the move
 
@@ -77,7 +77,7 @@ earlier ([creative_magic.md](creative_magic.md)).
 
 ## 4. Tests
 
-Scratch SQ-CEQ-01 to -08 ([scratch_queue.md](testing/scratch_queue.md)). In game (client rows pinned until wave 8+,
+Scratch SQ-CEQ-01 to -08 ([scratch_queue.md (in the removed `scratch_queue.md`)). In game (client rows pinned until wave 8+,
 creative_split.md 7.8): CQ-CEQ-01 shields, stepstool, backpack skin and air brake on a client.
 
 ## 5. History
@@ -103,7 +103,7 @@ creative_split.md 7.8): CQ-CEQ-01 shields, stepstool, backpack skin and air brak
 - 2026-11-04: carved (wave 7). Creative Common 1.1.09 loses 35 classes, 20 mixins, 9 config sections, the shield models and
   8 lang keys; Equipment takes `harvest.js` back from Creative Delight's tree. Installed 19:17 with Creative Magic and
   a clean-built Creative Delight jar (without `harvest.js`).
-- 2026-11-16: `BonemealCharmMixin` refunds only vanilla `minecraft:bone_meal` (the dragon hoe charm; `gear/tuning #15`, R7, [plan_small_fixes_1116.md](plan_small_fixes_1116.md) P4; brief [gear_tuning.md](briefs/gear_tuning.md)). Built and installed; no test by ruling.
+- 2026-11-16: `BonemealCharmMixin` refunds only vanilla `minecraft:bone_meal` (the dragon hoe charm; `gear/tuning #15`, R7, [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md) P4; brief [gear_tuning.md](briefs/gear_tuning.md)). Built and installed; no test by ruling.
 
 Lines moved out of code comments (2026-11-17, plan_rules_fixes.md section 17):
 
