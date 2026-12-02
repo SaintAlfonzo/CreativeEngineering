@@ -1,5 +1,7 @@
 # Hearth crow: spawn crash fix and the swap from Alex's Mobs' crow (2026-11-10)
 
+> **Status 2026-12-01: closed.** Built 2026-11-10; the crow crash fix is Complete (creativedelight/members #54). Check it against the latest runs before trusting its "not installed" text. Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (7), [plan_combined_common.md](plan_combined_common.md) (3); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 Status: **BUILT 2026-11-10, not installed (the game was running), not run.** Creative Delight and Creative Common jars built; scratch rows SQ-HCS-01 to -12, CQ-HCS-01, rewritten SQ-HH crow rows. Deviations in section 10. Was: PLANNED. One build (owner, 2026-11-10): crash fix, H&H crow port, AM crow drop, nest-driven
 spawning and the new nest placements land together. Supersedes the "mechanics on Alex's Mobs' crow" route (D2) in
 [plan_hearth_crow_salt.md](plan_hearth_crow_salt.md) and [hearth_and_harvest.md](hearth_and_harvest.md) 3.2 / 5.4, and
@@ -9,8 +11,8 @@ settles the crow evaluation of N21 / N26-2 in favor of the Hearth and Harvest cr
 
 ## 0. Owner decisions 2026-11-10
 
-<!-- generated:status_index begin open_work sha1=3edf32c43ffd -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 4, Testing 6), 1 Complete.
+<!-- generated:status_index begin open_work sha1=7c57bf047385 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 9 open TODO rows (Planned 4, Testing 5), 1 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -18,7 +20,6 @@ settles the crow evaluation of N21 / N26-2 in favor of the Hearth and Harvest cr
 | `gameplay/misc #17` | Planned | S C P | Feather fluff |
 | `gameplay/misc #18` | Planned | C P | Dreamcatcher: tooltip, placeable, sleep rewards |
 | `ui/names #11` | Planned | S C P | Wardrobe backpacks: rename, no slots tooltip, no storage |
-| `blocks/new #19` | Testing | S+ C P T | H&H scarecrow, salt lick, crow mechanics (on the H&H crow since 2026-11-10) |
 | `blocks/new #21` | Testing | S P | Pitchfork: Pinned rules (3 s on players; bosses, flying and swimming mobs exempt) |
 | `farming/crops #8` | Testing | S+ C P | Watering can |
 | `farming/crops #32` | Testing | S+ C P | Create spout gun wets farmland |

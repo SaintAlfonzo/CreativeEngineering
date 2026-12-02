@@ -1,30 +1,9 @@
 # Small fixes batch (written 2026-11-16)
 
-<!-- generated:status_index begin open_work sha1=e2360015ec87 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 20 open TODO rows (In Progress 1, Testing 19), 4 Complete.
+> **Status 2026-12-01: closed.** Built 2026-11-16 (P1 to P7, 8 jars installed); waiting on in-game verification. The flower-pot rows are shared with plan_unblocked_batch_1121.md. Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (17), [plan_combined_compat.md](plan_combined_compat.md) (2), [plan_combined_common.md](plan_combined_common.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `blocks/flower-pots #10` | In Progress | S C P | Hanging pots place as wall lanterns: remove |
-| `blocks/flower-pots #9` | Testing | S P | Exclude melon, moss and pumpkin blocks from the flower pot world |
-| `dishes/ingredients #18` | Testing | S C P | Cutting banana bunch |
-| `dishes/meals #23` | Testing | S C P | Fried egg and omelette batches |
-| `dishes/pickles-and-ferments #6` | Testing | S C P | Vinegar craft |
-| `farming/crops #52` | Testing | S | Red jungle grapes cannot be bonemealed |
-| `farming/wild-crops #11` | Testing | S | Wild crop table generator misses Rustic Delight's JSON placed features |
-| `food/types-and-tuning #27` | Testing | S P | Arc Furnace gilding: at most 4 gold |
-| `gameplay/blockrunner #12` | Testing | S C P | Ice boat speed by ice type |
-| `ingredients #47` | Testing | SQ-FF-28 | Vinegar rework: apple mash or jam, mushroom enzyme |
-| `items/jars #12` | Testing | S P | Glass bottle and mason jar crafts make 4 |
-| `jei/jei-ordering #7` | Testing | C | Remove fishing rods and backpacks from JEI ordering |
-| `largecontent/mod-additions #63` | Testing | C | Straw rug: break overlay extends over 4 adjacent blocks |
-| `mobs/bees #4` | Testing | S | Flower tag removals empty the tags that include them |
-| `mobs/tweaks #25` | Testing | S | Quark endermen block pickup nerf enabled |
-| `mobs/tweaks #27` | Testing | S P | Iron golem summon cooldown after golem losses |
-| `recipes/engineering #3` | Testing | S P | Smaller findings |
-| `structures/contents #9` | Testing | S P | Waystone structure glowstone -> yellow corundum |
-| `tooling/conventions #7` | Testing | S C | `NCH.ieBlueprint`: repeated inputs never match |
-| `ui/misc #7` | Testing | C | Splash text 'Stience!' |
+<!-- generated:status_index begin open_work sha1=cb64297e441c -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 4 Complete.
 <!-- generated:status_index end open_work -->
 
 Source: owner chat 2026-11-16 (a pick from the "simplest bugs and tweaks" breakdown of [TODO.md](todo/TODO.md)), taken in

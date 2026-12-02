@@ -1,5 +1,7 @@
 # Plan: wave 1 publish (Creative Common 1.3.0, Creative Compat 1.0.0, Raspberry Pie 1.0.0)
 
+> **Status 2026-12-01: closed.** Executed: Common 1.3.0, Compat 1.0.0 and Raspberry Pie 1.0.0 published 2026-12-01. The Testing rows are in-game checks, carried by the three-jar update. Open rows moved to [plan_combined_compat.md](plan_combined_compat.md) (3), [plan_combined_rp.md](plan_combined_rp.md) (3), [plan_combined_common.md](plan_combined_common.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 Owner request (chat 2026-11-23): publish Creative Common, Creative Compat and Raspberry Pie; ask the decisions, plan
@@ -9,18 +11,8 @@ Raspberry Pie items below, a clean-clone build, one test run on final jars, and 
 
 ## 0. Owner rulings
 
-<!-- generated:status_index begin open_work sha1=6e5b3bbe673f -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Testing 7), 15 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creative-common-publish #22` | Testing | CQ-CC13-02 | Salt Melt and the standard salt dust lack a 'usable on ice and snow' tooltip line |
-| `creative-compat-publish #8` | Testing | S | Weathered Cardboard Box moves from Creative Compat to Creative Engineering before Compat 1.0.0: id creativeengineering:weathered_cardboard_box, Compat ids in saves swapped back, item dict key kept, texture exemption (W2) moves with it |
-| `creative-compat-publish #22` | Testing | CQ-CMP-33 | Ancient corpses are both named Corpse, not Ancient Corpse / Ancient Remains |
-| `creative-compat-publish #23` | Testing | CQ-CMP-36 | Item Trash Can: remove '(deleted on close)' from its label |
-| `raspberry-pie-publish #21` | Testing | C | Permanent buff icon keeps cycling diamond and effect while the buff is active: find and fix (rule unchanged: cycle until reached, effect alone while active) |
-| `raspberry-pie-publish #22` | Testing | C | Steady text: Diet Log tagline 'No slipping; does not trigger plates, tripwires or dripleaf'; full effect description lists all three SteadyRules rules |
-| `raspberry-pie-publish #23` | Testing | C | Hover taglines for the 19 ladder effects that have none: agent drafts, owner reviews the list before it is written |
+<!-- generated:status_index begin open_work sha1=80ccc5d8d936 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 15 Complete.
 <!-- generated:status_index end open_work -->
 
 | # | Item (owner's words) | Class | Ruling | Date | Source |

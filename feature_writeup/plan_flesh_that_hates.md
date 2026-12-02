@@ -1,18 +1,10 @@
 # Flesh That Hates in the Visceral Heap: integration plan (2026-11-25)
 
-<!-- generated:status_index begin open_work sha1=e6a64dcfdb3f -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 2, Pinned 1, Testing 4), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `mod-integration #30` | Planned | S C P | Biomancy 2 (2.3.2.0) blocks and mobs in the Visceral Heap |
-| `mod-integration #42` | Planned | S C | Flesh That Hates P5: natural flesh spawns in unclaimed Visceral Heap chunks, own solo-oriented pool (owner designs it) |
-| `creative-delight-members #5` | Pinned | S C | Sausage Casing: cut from Entrails, required by sausage recipes (which of Hearth and Harvest raw sausage, Barbeque's Delight skewers, End's Delight ender sausage; casing art source) |
-| `mod-integration #38` | Testing | SQ-FTH-32, SQ-FTH-33, SQ-FTH-34, SQ-FTH-34b, SQ-FTH-38, CQ-FTH-32 | Flesh That Hates P1: leave out every FTH block, the Bulwark, the Spawner, both effects, the potion and the Flesh Detector; no griefing, no /fill, no evolution, no incubator growth; flesh names without SCP; upstream bug fixes |
-| `mod-integration #39` | Testing | SQ-FTH-27, SQ-FTH-28, SQ-FTH-29, SQ-FTH-30, SQ-FTH-31, SQ-FTH-59, SQ-FTH-50, SQ-FTH-51, SQ-FTH-53, CQ-FTH-50 | Flesh That Hates P2: flesh mob type, Smite against it, fire and lava x3, mobs avoid fire and lava; per-mob loot tables (Flesh Slice, Flesh Tendons, Hair, Pus Bubble, Biomancy parts); Entrails (Architects Palette) as a Visceral Heap block with Porous Flesh's properties, veins, globs and recipes |
-| `mod-integration #40` | Testing | SQ-FTH-35, CQ-FTH-35, SQ-FTH-36, SQ-FTH-37 | Flesh That Hates P3: conversions in the Visceral Heap (standing on flesh: pillagers, villagers, witches; killed by flesh mobs: humanoids, animals by size, players beside their corpse) with the red cloud and falling chunks |
-| `mod-integration #41` | Testing | SQ-FTH-39, SQ-FTH-40, SQ-FTH-41, SQ-FTH-42, SQ-FTH-43, SQ-FTH-44, SQ-FTH-45, CQ-FTH-46 | Flesh That Hates P4: incubators hold lifeforce, claim chunks, take subs, spawn flesh mobs from flesh walls and floors for a cost, buff flesh mobs, promote a floating Big Incubator |
+<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
 <!-- generated:status_index end open_work -->
+
+> **Status 2026-12-01: closed, merged into [plan_creative_flesh.md](plan_creative_flesh.md) as Part F.** Content and open rows moved there (owner request, chat 2026-12-01); this file is kept for history.
 
 **2026-11-29:** [plan_creative_flesh.md](plan_creative_flesh.md) moves this work into a new Creative Flesh mod and replaces
 R2, R8, R16, sections 3.5 and 3.6 and the code home below.

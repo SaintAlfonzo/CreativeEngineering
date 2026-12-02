@@ -1,0 +1,310 @@
+dest,id,plans,status,change
+bugfix,alcohol/brewinport #6,remainder_buffer_old,Testing,Remainder buffer on the keg
+bugfix,blocks/framed-and-decor #6,scratch_fixes_r1126q,Testing,Flower potting audit
+bugfix,conventions #14,rules_fixes,Testing,Tilled end stone and sea pickles
+bugfix,conventions #15,rules_fixes,Testing,Global loot modifiers
+bugfix,conventions #16,rules_fixes,Testing,Split Creative Loot out of Creative Worldgen
+bugfix,conventions #17,rules_fixes,Testing,Registration and namespace
+bugfix,conventions #18,rules_fixes,Testing,Dict keys for literals and the lints
+bugfix,conventions #20,rules_fixes,Testing,Test-item palette switch
+bugfix,conventions #22,rules_fixes,Testing,Brewin' advancement scan
+bugfix,conventions #23,rules_fixes,Testing,"Member checks, remaps, helper copies"
+bugfix,conventions #24,rules_fixes,Testing,Small fixes (added 2026-11-16)
+bugfix,conventions #25,rules_fixes,Testing,Villager trade helper
+bugfix,conventions #26,rules_fixes,Testing,Delight loot through Creative Loot
+bugfix,conventions #27,rules_fixes,Testing,No recipe unlocks
+bugfix,conventions #28,rules_fixes,Testing,Sideways edges and what the dependencies simplify
+bugfix,conventions #29,rules_fixes,Testing,patcherMod to Creative Common in text
+bugfix,conventions #30,rules_fixes,Testing,"Underscores in own names, touches saves"
+bugfix,conventions #32,rules_fixes,Testing,American spelling and arrows
+bugfix,conventions #38,bugfix_r1118,Testing,Jar loot modifiers never run: Creative Loot GLM merge mixin matches nothing
+bugfix,conventions #40,scratch_fixes_r1126q,Testing,"configs_edited backup drift: Common levelCaps missing, no Creative Loot toml, old Compat comments"
+bugfix,conventions #41,scratch_fixes_r1126q,Testing,"British spelling in Common, Creative Delight and Creative Worldgen config comments"
+bugfix,creative-delight-members #1,bugfix_r1118,Testing,Stale incubation_additions in the mod_names config
+bugfix,crops #58,bugfix_r1118,Testing,Botany Pots growth times back at mod defaults
+bugfix,decor-and-framed-blocks #1,scratch_fixes_r1126q,Testing,Framed flower pot and Supplementaries hanging pot accept different plants than the vanilla pot
+bugfix,food/drinks #2,remainder_buffer_old,In Progress,Tea cleanup
+bugfix,food/seasoning #1,scratch_fixes_r1126q,In Progress,Salt system expansion
+bugfix,gameplay/tnt-and-portal #38,post_scratch_1115,Pinned,Lighting a Flint and Terrasteel Nether portal kills the client
+bugfix,generators-and-tests #19,bugfix_r1118,Testing,cdevtest rdetail shows no ingredients for smithing and IE sawmill recipes
+bugfix,generators-and-tests #23,rowfix_r1118,Testing,Scratch rows: 1.2.02 upgrade section; drop pre-1.2.02 old-save and legacy-config rows; item-id rows 
+bugfix,generators-and-tests #24,rowfix_r1118,Testing,"Scratch rows: r1118 correct-answer, lost-setup and tool fixes (plan_rowfix_r1118 R1, R2, R5, R6)"
+bugfix,generators-and-tests #26,rowfix_r1118,Planned,"Scratch rows the driver can not express: SQ-DEP-09b (ten boots, a Forge dependency refusal read as S"
+bugfix,generators-and-tests #30,wave1_rebuild,Planned,Row fixes from the owner screenshot review: CQ-MELT-02 capture shows no tooltip; CQ-CMP-21 belt and 
+bugfix,generators-and-tests #31,scratch_fixes_r1126q,Testing,Rewrite the r1126q row faults and not-simple batch faults
+bugfix,generators-and-tests #32,batch_faults_perf_1129,Planned,"Reruns pull in what a row depends on: captures, bots, forceloads and toml edits made by earlier rows"
+bugfix,generators-and-tests #34,batch_faults_perf_1129,Planned,"Dated test baselines refreshed from a gate boot, diffs ignore absent mods"
+bugfix,generators-and-tests #35,batch_faults_perf_1129,Planned,Target finder for rows that need a biome or structure: located fixture coordinates per seed
+bugfix,generators-and-tests #36,batch_faults_perf_1129,Planned,"Row lint pre-checks: ids and commands against the dumps, namespaces against the modset, looks withou"
+bugfix,generators-and-tests #37,batch_faults_perf_1129,Planned,qrun reads a row's log across the midnight log rotation; wait-until-state verb instead of fixed tick
+bugfix,generators-and-tests #38,batch_faults_perf_1129,Planned,"Devtools verbs for mechanics rows: real villager sleep in a bed, read trade offers"
+bugfix,generators-and-tests #39,batch_faults_perf_1129,Planned,"Capture driver: clicks on scaled screens, JEI search by API with a result count, sp.sh wait outside "
+bugfix,hearth-and-harvest #2,scratch_fixes_r1126q,Bug,"Scratch FAIL repeats: SQ-HH-227, -228, -262, -448, -1232, -1273, -1292, -1300"
+bugfix,hearth-and-harvest #3,scratch_fixes_r1126q,Testing,"Carrier and goat milk buckets have no fluid capability: tanks, cauldrons and drains refuse them"
+bugfix,hearth-and-harvest #7,batch_faults_perf_1129,Bug,"Scratch FAIL SQ-HH-1563 (r1128q step 28): judged FAIL, cause not read yet"
+bugfix,item-physics #11,scratch_fixes_r1126q,Testing,"Rustic Delight coffees in the container family: move to food (float, burn)"
+bugfix,jars #15,scratch_fixes_r1126q,Testing,Create pump moves no fluid between a tank and a jar
+bugfix,locate #7,scratch_fixes_r1126q,Planned,End House not locatable (/place works)
+bugfix,meta-structures #1,scratch_fixes_r1126q,Testing,Meta structure parts skip the water check: ruin_scatter over deep water
+bugfix,misc-gameplay #3,scratch_fixes_r1126q,Planned,Forgiving Void does not lift bot players out of the void
+bugfix,mob-spawns #1,scratch_fixes_r1126q,Testing,Lone villagers never spawn: vanilla SpawnerData turns MISC types into a pig
+bugfix,mod-integration #44,scratch_fixes_r1126q,Testing,Rabbit trap lures and catches nothing on a scratch server
+bugfix,new-blocks #1,batch_faults_perf_1129,Testing,Scratch FAIL SQ-PS15-27 (r1128q step 44): stick use on ice gives no use line; dragon armor values re
+bugfix,performance-and-server #1,bugfix_r1118,Planned,Boot log noise cleanup: 91 failed third-party compat recipes for absent mods
+bugfix,performance-and-server #19,batch_faults_perf_1129,Bug,"Swap scan of new chunks: ItemMerges reads every container slot, which unpacks unopened loot chests a"
+bugfix,performance-and-server #20,batch_faults_perf_1129,Planned,"JEI start 1 to 2 s slower on the perf jars: A/B the loading hooks (JEI stages, filter parts)"
+bugfix,performance-and-server #21,batch_faults_perf_1129,Planned,Perf hook overhead: entity and block entity hooks time every call; per-call counting; reload listene
+bugfix,performance-and-server #23,batch_faults_perf_1129,Planned,Creative Calendar season lookup loads chunks during random ticks
+bugfix,performance-and-server #25,batch_faults_perf_1129,Planned,"Entity costs in Workspace: Quark glass frames, Cloud Storage balloons and every water-pathing mob (d"
+bugfix,performance-and-server #26,batch_faults_perf_1129,Planned,"Serene Seasons melt interval: A/B 4, 8, 16"
+bugfix,publish-readiness #8,scratch_fixes_r1126q,Testing,"build_deploy dry run: 7 kubejs files without a KUBEJS_CLASSES rule, 4 jars without a mod_sides row"
+bugfix,recipes/metal #3,bugfix_r1118,Testing,Rose gold in gold tags
+bugfix,seasoning #30,batch_faults_perf_1129,Testing,"Scratch FAIL SQ-PS15-07 (r1128q step 42): Salt Melt use on ice, use-count line missing (0 of 1)"
+bugfix,terrain-adaptation #1,bugfix_r1118+scratch_fixes_r1126q,Testing,Ported structure datapacks dropped from structure tags as absent mods
+bugfix,tooling/conventions #11,rules_fixes,Testing,Rules violation fixes (design_rules V-01 to V-62)
+bugfix,tooling/design-rules #2,rules_fixes,Planned,History audit (low priority)
+bugfix,tooling/process #2,process_overhaul+scratch_fixes_r1126q,Testing,Build stamps and install ledger
+bugfix,tooling/process #3,process_overhaul,Testing,Design intake before building
+bugfix,tooling/process #5,process_overhaul,Testing,Tiered scratch queue with expiry (phase 2)
+bugfix,tooling/process #7,process_overhaul,In Progress,Agent notes out of memory
+bugfix,tooling/process #8,process_overhaul,Testing,"Phase 3: clean-up passes, install baseline, features audit and CSV, TODO as the source of truth"
+bugfix,tooling/scratch-1115-follow-ups #18,post_scratch_1115,Testing,Acid from rotten flesh and spider eyes in water
+bugfix,tooling/scratch-1115-follow-ups #19,post_scratch_1115,Testing,Upgrade Aquatic guard for river tree worldgen files
+bugfix,tooling/scratch-1115-follow-ups #20,post_scratch_1115,Testing,"Melting: 5x speed, magma snow guard, snow on blue ice and permafrost, IW cryosol and permafrost melt"
+other,baking-types-and-bakeware #1,owner_rows_1120,Testing,Gingerbread block recipes
+other,baking/baked-goods #18,unblocked_batch_1121,Testing,Brownie and cupcake baking types
+other,baking/baked-goods #19,food_batch_1119,Testing,Quiche baking type
+other,baking/baked-goods #2,unblocked_batch_1121,In Progress,Muffins as a decent food source
+other,baking/baked-goods #20,food_batch_1119,Pinned,Pizza textures
+other,baking/baked-goods #21,food_batch_1119,Testing,Lasagna baking type
+other,baking/baked-goods #22,unblocked_batch_1121,Testing,Chorus cookie from the uncanny cookie
+other,baking/baked-goods #23,unblocked_batch_1121,Testing,Oatmeal cookies from oat dough
+other,baking/baked-goods #30,unblocked_batch_1121,Testing,Baking dish bakeware
+other,baking/baked-goods #35,unblocked_batch_1121,Testing,Investigate brownie tray and adzuki bun family
+other,baking/baked-goods #36,unblocked_batch_1121,Pinned,Dessert cookware and recipe treatments
+other,baking/baked-goods #39,owner_rows_1120,Testing,"Baked families: croissant to misc baked, plain donut beside the cider donut"
+other,baking/baked-goods #40,unblocked_batch_1121,Testing,"Fruit scones: a new baked family, one item per fruit"
+other,blocks/flower-pots #1,unblocked_batch_1121,Testing,Flower pots placeable like candles
+other,blocks/flower-pots #10,small_fixes_1116,In Progress,Hanging pots place as wall lanterns: remove
+other,blocks/flower-pots #9,small_fixes_1116,Testing,"Exclude melon, moss and pumpkin blocks from the flower pot world"
+other,blocks/new #19,hearth_crow_swap,Testing,"H&H scarecrow, salt lick, crow mechanics (on the H&H crow since 2026-11-10)"
+other,blocks/new #21,hearth_crow_swap,Testing,"Pitchfork: Pinned rules (3 s on players; bosses, flying and swimming mobs exempt)"
+other,blocks/new #22,hearth_crow_swap,Planned,Manure buildup system
+other,conventions #39,owner_rows_1120,Testing,"Creative Compat config comments: British spelling of color (CompatConfig.java lines 112, 1426)"
+other,creativebrewing/publish #18,cb_publish,Testing,"All effects into Creative Common: frameworks, rules, categories, Magic Resistance, potion registrati"
+other,creativebrewing/publish #3,cb_publish,In Progress,Publish Creative Brewing on CurseForge
+other,creativedelight/framework #14,cb_publish,Testing,Culture and dough blocks show the missing texture outside the pack
+other,creativeengineering/carve #1,cb_publish,Testing,Non-engineering content out of Creative Engineering
+other,creativesplit/audit #1,cd_namespace+owner_ids,Testing,"Audit patcherMod and the pack folders for the split: carve Engineering, Equipment, Worldgen, Compat,"
+other,creativesplit/deps #26,cd_namespace+owner_ids,Testing,Data that names an optional mod sits behind a guard (audit)
+other,creativesplit/deps #27,cd_namespace+owner_ids,Planned,"Audit leftovers: soft Java references, assets, pack files naming Creative jars"
+other,creativesplit/ids #24,cd_namespace+owner_ids,Testing,Creative Delight content to the `creativedelight` namespace
+other,creativesplit/ids #25,cd_namespace+owner_ids,Testing,Other jars to their own namespaces
+other,creativesplit/regression #14,cd_namespace+owner_ids,Testing,Feature regression of every Creative jar after the split
+other,crops #59,owner_rows_1120,Testing,Botany Pots rules
+other,dairy-fats-and-batter #1,unblocked_batch_1121,Testing,Whale oil lamp
+other,dairy-fats-and-batter #2,food_batch_1119,Planned,Whale oil cauldron route
+other,dairy-fats-and-batter #3,unblocked_batch_1121,Testing,"Whale oil lamp fuel: oil tank, burn rate, refill, config"
+other,dishes/ingredients #10,food_batch_1119,Testing,"Fats and oils: animal fat, blubber, cooking oil"
+other,dishes/ingredients #17,unblocked_batch_1121,Testing,Tofu from mushrooms
+other,dishes/ingredients #18,small_fixes_1116,Testing,Cutting banana bunch
+other,dishes/ingredients #21,unblocked_batch_1121,Testing,Potato and sweet potato compatibility
+other,dishes/ingredients #27,unblocked_batch_1121,Testing,Potato dough
+other,dishes/ingredients #33,food_batch_1119,Testing,Rename cucumber dough to veggie dough
+other,dishes/ingredients #35,unblocked_batch_1121,Testing,Nut milk usable in most milk recipes
+other,dishes/ingredients #36,owner_rows_1120+scratch_fixes_r1126q,Testing,Bone broth as a fluid
+other,dishes/ingredients #40,food_batch_1119,Testing,"Edible seed family: sunflower, pumpkin, oat, mixed, corn seeds"
+other,dishes/ingredients #7,unblocked_batch_1121,Pinned,Batter uses
+other,dishes/ingredients #8,unblocked_batch_1121,Testing,Produce fixes
+other,dishes/ingredients #9,unblocked_batch_1121,In Progress,Cheese
+other,dishes/meals #23,small_fixes_1116,Testing,Fried egg and omelette batches
+other,dishes/meals #27,food_batch_1119,Testing,Pineapple pizza
+other,dishes/meals #44,food_batch_1119,Testing,Unify the two stuffed pumpkin recipes
+other,dishes/meals #45,food_batch_1119,Testing,Broccoli soup: milk to cheese
+other,dishes/meals #54,food_batch_1119,Testing,Onion soup and creamy onion soup placeable
+other,dishes/meals #60,food_batch_1119,Testing,Cucumber salad
+other,dishes/ocean #11,owner_rows_1120,Testing,Guardian Shell: guardian drop and cutting
+other,dishes/ocean #12,owner_rows_1120,Testing,Guardian Soup recipe
+other,dishes/pickles-and-ferments #6,small_fixes_1116,Testing,Vinegar craft
+other,engineering-recipes #1,scratch_fixes_r1126q,Testing,Goat milk and nut milk in wooden buckets and cauldrons
+other,farming/composting #5,owner_rows_1120,Testing,Expand organic compost
+other,farming/composting #6,owner_rows_1120,Testing,Merge the organic mash compost recipe
+other,farming/crops #23,crop_yields_wave2,Testing,Better soils raise crop yield
+other,farming/crops #3,owner_rows_1120,In Progress,Harvest and replant audit for new crops
+other,farming/crops #36,owner_rows_1120,Testing,Every seed in the Botany Pots
+other,farming/crops #52,small_fixes_1116,Testing,Red jungle grapes cannot be bonemealed
+other,farming/crops #53,crop_yields_wave2,Testing,"Soil yield wave 2: rounded bases, no Fortune"
+other,farming/crops #54,crop_yields_wave2,Testing,Own picks use soil yield
+other,farming/crops #55,crop_yields_wave2,Testing,Nether soil yield
+other,farming/crops #56,crop_yields_wave2,In Progress,"Adzuki, bush, peanut and mini cantaloupe soils"
+other,farming/crops #57,crop_yields_wave2,Testing,Cave carrot growth soils
+other,farming/crops #8,hearth_crow_swap,Testing,Watering can
+other,farming/wild-crops #11,small_fixes_1116,Testing,Wild crop table generator misses Rustic Delight's JSON placed features
+other,food/drinks #14,food_batch_1119,Testing,Hot cocoa and apple cider review
+other,food/placeable #6,unblocked_batch_1121,Testing,Coaster and small plate compatibility
+other,food/types-and-tuning #27,small_fixes_1116,Testing,Arc Furnace gilding: at most 4 gold
+other,food/types-and-tuning #6,food_batch_1119,Testing,Vanilla egg -> `#forge:eggs` in recipes
+other,fruit #3,food_batch_1119,Testing,Fruit slice yields and reassembly
+other,gameplay/misc #17,hearth_crow_swap,Planned,Feather fluff
+other,gear/tuning #12,owner_rows_1120,Testing,End gear recipes configurable
+other,ingredients #47,small_fixes_1116,Testing,"Vinegar rework: apple mash or jam, mushroom enzyme"
+other,items/jars #12,small_fixes_1116,Testing,Glass bottle and mason jar crafts make 4
+other,items/jars #6,owner_rows_1120,Testing,"Reword the Jar Storage ""one kind per jar"" JEI row (hyperxp and toast)"
+other,jei/jei-coverage #29,owner_rows_1120,Testing,Maple bacon and cookies missing from JEI
+other,largecontent/mod-additions #10,hearth_crow_swap,Testing,Examine Hearth and Harvest in full
+other,largecontent/mod-additions #35,crop_yields_wave2,Testing,"Integrate Botany Pots, slowed down"
+other,largecontent/mod-additions #46,owner_rows_1120,Testing,Hostile Delight: Magma and Slime Brownies
+other,largecontent/mod-additions #48,owner_rows_1120,Testing,"Hostile Delight: rotten foods hunger type, not saltable"
+other,largecontent/mod-additions #49,owner_rows_1120,Testing,Hostile Delight: Suspicious Bacon and Eggs assembly
+other,largecontent/mod-additions #63,small_fixes_1116,Testing,Straw rug: break overlay extends over 4 adjacent blocks
+other,largecontent/mod-additions #71,scratch_fixes_r1126q,Testing,Mums missing from the small flowers item tag; wild hops never generate
+other,licence/cd #4,owner_rows_1120,Testing,Rewrite the Miner's Delight potted gossypium loot table
+other,locate #6,hearth_crow_swap,Testing,Corn maze cannot be located within the 120 s search deadline
+other,loot/tables #18,owner_rows_1120,Testing,Remove Lexica Botania from loot
+other,loot/trader #2,owner_rows_1120,Testing,Fewer Wares trades
+other,mobs/bees #4,small_fixes_1116,Testing,Flower tag removals empty the tags that include them
+other,mobs/tweaks #25,small_fixes_1116,Testing,Quark endermen block pickup nerf enabled
+other,performance-and-server #24,batch_faults_perf_1129,Planned,Creative Oxidation property check per random tick: cache per block state
+other,pickles-and-ferments #17,food_batch_1119,Testing,Pickled garlic item
+other,placeable-food #1,unblocked_batch_1121,Pinned,List other mods' non-food plates and coasters for review and possible removal
+other,potions/enchanting #1,owner_rows_1120,Testing,Enchanted books out of villager trades
+other,recipes/engineering #3,small_fixes_1116,Testing,Smaller findings
+other,recipes/metal #5,owner_rows_1120,Testing,Polished iron bars stonecutting removed
+other,recipes/wood #1,owner_rows_1120,Testing,Twisted wood duplicate
+other,rice-egg-and-sushi #1,owner_rows_1120,Testing,"Bird eggs fry into the fried egg; parrot, turtle and reptile eggs do not"
+other,seasoning #25,food_batch_1119,Testing,Rename the seasoning mechanic to Flavor
+other,seasoning #26,food_batch_1119,Testing,"Flavor pairs: garlic + onion, salt + pepper, sugar + ghost pepper"
+other,seasoning #27,food_batch_1119,Testing,"Sauce flavors: chorus sauce, glowing sauce, ardent sauce, relish"
+other,seasoning #28,food_batch_1119,Testing,"Onion, garlic and ghost pepper powders, milled"
+other,structures/contents #9,small_fixes_1116,Testing,Waystone structure glowstone -> yellow corundum
+other,sweets #10,smoothies,Planned,Smoothie sprites: set up a mass swap from the strawberry banana placeholder to per-flavor sprites
+other,sweets #8,smoothies,Testing,"Smoothie line: 16 fruit smoothies (2 + 1 fruit or slices + bottle), always edible, honey drink sound"
+other,textures/food #10,unblocked_batch_1121,Testing,Palette swap overhaul before the swapper goes in a GUI
+other,tooling/conventions #7,small_fixes_1116,Testing,`NCH.ieBlueprint`: repeated inputs never match
+other,tooling/scratch-1115-follow-ups #13,post_scratch_1115,Testing,Fix wild hops trunk search
+other,tooling/scratch-1115-follow-ups #14,post_scratch_1115,Testing,Investigate missing wild crop placements and missing crops
+other,tooling/scratch-1115-follow-ups #16,post_scratch_1115,Planned,Heap spill into warped forest: look in game
+other,tooling/scratch-1115-follow-ups #21,post_scratch_1115,Testing,"Salt redesign: rock salt names, rock salt lick root and refill, water-salt recipe swap, lamp recipe,"
+other,tooling/scratch-1115-follow-ups #5,post_scratch_1115,Testing,Salt layer may vanish when it melts a frozen block
+other,tooling/scratch-1115-follow-ups #8,post_scratch_1115,Testing,New item: Salt Melt
+other,tooling/scratch-1115-follow-ups #9,post_scratch_1115,Testing,Investigate frozen decor melting
+other,ui/loadingtips #1,creative_tips+loading_tips_screens,Testing,Loading screen tip bar and tip packs
+other,ui/loadingtips #2,creative_tips+loading_tips_screens,Planned,Tip announcements in chat
+other,ui/loadingtips #3,creative_tips+loading_tips_screens,In Progress,Creative Tips: the pack's own tips
+other,ui/loadingtips #4,creative_tips+loading_tips_screens,Testing,Audit Loading Tips against pack changes
+other,ui/misc #7,small_fixes_1116,Testing,Splash text 'Stience!'
+common,cooking/kitchen #1,remainder_buffer_old,Testing,"Remainder buffer on pot, kettle, oven"
+common,cooking/kitchen #13,remainder_buffer_old,Testing,Short delay before the bowl pops into the buffer
+common,cooking/kitchen #14,remainder_buffer_old,Testing,Oven overflow buffer loses bottles and buckets
+common,cooking/kitchen #3,remainder_buffer_old,Testing,"Remainder buffer WTHIT line ""Holding: ..."""
+common,cooking/kitchen #4,remainder_buffer_old,Testing,Duplicate bowl when popping into the buffer
+common,creative-common-publish #22,wave1_publish,Testing,Salt Melt and the standard salt dust lack a 'usable on ice and snow' tooltip line
+common,creative-common-publish #24,wave1_rebuild,Testing,Potion names missing from the Common jar
+common,dishes/meals #5,food_batch_1119,Testing,Feasts
+common,farming/crops #24,crop_yields_wave2,Testing,Better soils raise nether crop yield
+common,farming/crops #32,hearth_crow_swap,Testing,Create spout gun wets farmland
+common,food/seasoning #3,food_batch_1119,In Progress,New seasonings
+common,gameplay/misc #18,hearth_crow_swap,Planned,"Dreamcatcher: tooltip, placeable, sleep rewards"
+common,jei/jei-ordering #7,small_fixes_1116,Testing,Remove fishing rods and backpacks from JEI ordering
+common,largecontent/mod-additions #30,scratch_fixes_r1126q,Testing,Farmer's Structures cook house pool names
+common,largecontent/mod-additions #80,scratch_fixes_r1126q,In Progress,Packet Fixer and Debugify Reforged: open vanilla 1.19.2 bug fixes
+common,pack/server #19,scratch_fixes_r1126q,Testing,Biome tuner solve on every launch
+common,pack/server #25,scratch_fixes_r1126q,Bug,Generated falling blocks fall on first tick
+common,performance-and-server #10,load_tick_perf,Testing,"eugene datapack ticks only while a boss, fake trader or llama quest exists"
+common,performance-and-server #12,load_tick_perf,In Progress,"JEI start: tooltip scripts to Java, cheaper label hidden check and food pattern match, then measure"
+common,performance-and-server #13,load_tick_perf,Planned,Persistent JEI tooltip and color search cache with staleness checks
+common,performance-and-server #14,load_tick_perf,Testing,"Perf report in Markdown: ranked causes, slow-tick explanations, stack drill-down and run conditions"
+common,performance-and-server #15,load_tick_perf,Testing,"Perf detail levels and server tick hooks: random ticks, spawning, functions, scheduled ticks, event "
+common,performance-and-server #16,load_tick_perf,Testing,"World generation and lighting profiling: stages, features, structures, noise functions, light engine"
+common,performance-and-server #17,load_tick_perf,Testing,"Client frame profiling: frame times, render stages, renderers, client listeners"
+common,performance-and-server #18,load_tick_perf,Testing,"Loading profiling: record from launch, reload listeners, scripts, saved-data reads, JEI stages"
+common,performance-and-server #9,load_tick_perf,Testing,Faster world load: turn the Steam 'n' Rails data fixer off
+common,sweets #9,smoothies,Testing,Brain freeze: cold foods eaten close together can freeze the player for 5 to 20 s with a blue action
+common,ui/loadingtips #5,creative_tips+loading_tips_screens,Testing,"Tip ids, override packs, tips on every loading screen"
+common,ui/names #11,hearth_crow_swap,Planned,"Wardrobe backpacks: rename, no slots tooltip, no storage"
+compat,corpses #1,corpses,Testing,"Corpse decay on world time: skeleton after 7 days, empty corpse skeleton after 30 s and despawn afte"
+compat,corpses #2,corpses,Testing,"Ancient corpses: skeletons on 3x3 flat cave floors (below y48, about 80% below y16) and ocean floors"
+compat,corpses #3,corpses,Pinned,"Work out ancient corpse loot tables (cave and ocean dead-player kits, tier check against loot_tiers."
+compat,corpses #4,corpses,Testing,Cosmetic armor and curios go into the corpse; corpse screen in sections by inventory location; cosme
+compat,corpses #5,corpses,Testing,"Ancient corpse armor rolls: equip chains, 56/35/15/5 chances, material weights, oxidized or waxed co"
+compat,corpses #6,corpses,Testing,"Nether corpses wither (skeleton then wither skeleton corpse), End corpses keep the player model (Cre"
+compat,corpses #7,corpses,Testing,"Visceral Heap Ancient Remains: empty breakable skeletons dropping bones, bone chunks, cracked bones "
+compat,corpses #8,corpses,Testing,"Ancient corpse held items: wood, stone, copper or iron sword or pickaxe in the main hand (45%) and o"
+compat,creative-compat-publish #22,wave1_publish,Testing,"Ancient corpses are both named Corpse, not Ancient Corpse / Ancient Remains"
+compat,creative-compat-publish #23,wave1_publish,Testing,Item Trash Can: remove '(deleted on close)' from its label
+compat,creative-compat-publish #26,wave1_rebuild,Testing,"Remove the one-color Nether fog from Creative Compat: [nether_fog] setting, NetherFogColour, pack co"
+compat,creative-compat-publish #27,wave1_rebuild,Testing,Standalone features that depend on pack scripts
+compat,creative-compat-publish #29,wave1_rebuild,Testing,"Salt sources that do not random tick (The Salt's Salt Dust Block, the Hearth and Harvest salt licks)"
+compat,creative-compat-publish #8,wave1_publish,Testing,Weathered Cardboard Box moves from Creative Compat to Creative Engineering before Compat 1.0.0: id c
+compat,creativesplit/ids #23,cd_namespace+owner_ids,Testing,"Ids that name the wrong owner jar: event subscriber mod ids, WTHIT plugin and option ids, JEI plugin"
+compat,creativesplit/namespace #13,cd_namespace+owner_ids,Testing,"Move Creative Common's data to the `creativecommon` namespace; meal tooltips to CD, two fixes to Com"
+compat,gameplay/blockrunner #12,small_fixes_1116,Testing,Ice boat speed by ice type
+compat,mobs/tweaks #27,small_fixes_1116,Testing,Iron golem summon cooldown after golem losses
+compat,mod-integration #26,scratch_fixes_r1126q,Testing,Snow! Real Magic: config and first-boot steps
+compat,performance-and-server #11,load_tick_perf,Testing,Cache the villager sleeping check behind Room For Two's bounding box hook
+compat,tooling/scratch-1115-follow-ups #1,post_scratch_1115,Testing,Wall exit lift: floor portal to wall portal stuck in floor
+compat,tooling/scratch-1115-follow-ups #2,post_scratch_1115,Pinned,Flint and Terrasteel portal crashes AMD clients
+compat,tooling/scratch-1115-follow-ups #22,post_scratch_1115,Testing,"Small fixes: campfire light tooltip, torches light campfires, dragon armor +4, Rare Ice worldgen onl"
+compat,tooling/scratch-1115-follow-ups #23,post_scratch_1115,Testing,"Layers: BlockRunner materials, full snow to powder snow, jump and fall in layers, leather boots, lea"
+compat,tooltips #21,batch_faults_perf_1129,Testing,Duplicate mod name line in item tooltips (Sapling / Minecraft / Pottable / Minecraft)
+rp,food-tuning #10,diet_books,Testing,Gate text: N more unique food(s) to activate diet
+rp,food-tuning #11,diet_books,Testing,Effect screen: smaller Change/Drop label text (buttons unchanged); hover shows how many foods age ou
+rp,food-tuning #13,diet_books,Testing,"Food Dictionary: uneaten sort configurable (mod+name, name, easiest, hardest)"
+rp,food-tuning #14,diet_books,Testing,"Food Dictionary: eaten list 3-state sort button (newest unlock, latest eaten, uneaten order)"
+rp,food-tuning #15,diet_books,Planned,Food Dictionary: hand-made type sort mirroring the JEI food family order (after that is done)
+rp,food-tuning #2,diet_books,Testing,"Diet window 30 meals (endDecay 32 -> 30), respec ages out 5 (was 8)"
+rp,food-tuning #3,diet_books,Testing,Diet Log: Apple Pie food history pages removed; last 30 meals list (duplicates shown)
+rp,food-tuning #39,rp_standalone,Testing,RP standalone P2: default ladder = Apple Pie's ladder plus 10 vanilla unlockables and slots
+rp,food-tuning #4,diet_books,Testing,Diversity shown rounded down (4.97 showed 5 before milestone 5)
+rp,food-tuning #41,rp_standalone,Testing,"RP standalone P4: move Diet Log rename, recipe removal and item_dict keys out of the pack into Raspb"
+rp,food-tuning #44,rp_standalone,Testing,"RP standalone P7: pack ladder from the scratchpad (toggles, tick markers, hover taglines, new effect"
+rp,food-tuning #46,rp_standalone,Testing,RP standalone P9: isolation tests RPS-01 to -07 and RPI rerun
+rp,food-tuning #47,rp_standalone,Testing,Wither Immunity effect for the Raspberry Pie pack ladder (reserved unlock 22 at 47.1)
+rp,food-tuning #48,rp_standalone,Testing,Satiated (minecraft:saturation) as the RP pack ladder's final permanent buff at 100: V10 exception f
+rp,food-tuning #49,rp_standalone,Testing,RP ladder: a later unlock replaces its parts (Clinging hides Climbing; Recovering hides Poison Immun
+rp,food-tuning #5,diet_books,Testing,"Diet Log: per-page x, y, scale config; ladder and milestones one line lower"
+rp,food-tuning #50,rp_standalone,Testing,"RP ladder: once a permanent buff of an effect is active, a slot holding that effect grays out with a"
+rp,food-tuning #51,rp_standalone,Testing,"Steady (Astringent): stops every slip effect (ice, soap), not dripleaf or pressure plates; JEI descr"
+rp,food-tuning #52,rp_standalone,Testing,"Leaf Piercing: leaf particles of the pierced block trailing the arrow, a leaf poof where it enters"
+rp,food-tuning #53,rp_standalone,Testing,Prickly II: tamed and passive mobs exempt (level I: tamed only); JEI description
+rp,food-tuning #54,rp_standalone,Testing,Lava Walker: crouch to drop into lava
+rp,food-tuning #55,rp_standalone,Testing,Fleet-Footed: lower field-of-view shift while its speed applies
+rp,food-tuning #56,rp_standalone,Testing,"Display names: Astringent -> Steady, Poison Resistance -> Poison Immunity, Fire Resistance -> Fire I"
+rp,food-tuning #57,rp_standalone,Testing,Emptiness holds Patrol Nullifier and Phantom Bane as sub-effects
+rp,food-tuning #58,rp_standalone,Planned,"Harmony: a new source (not adzuki, not the diet ladder), e.g. a rare passive mob; applies Emptiness "
+rp,food-tuning #6,diet_books,Testing,"Diet Log: book background stretched by repeating its center strip, configurable width"
+rp,food-tuning #63,rp_standalone,Testing,"Raspberry Pie tweaks 2026-11-23: steady reached permanent icons, no level numeral on single-level ef"
+rp,food-tuning #65,rp_standalone,Testing,"Fleet-Footed holds Feather Feet as a sub-effect (applied hidden, listed in tooltips, JEI and JEED)"
+rp,food-tuning #7,diet_books,Testing,Diet Log: mouse wheel flips pages
+rp,food-tuning #8,diet_books,Testing,"Diet Ladder bar: even spacing, last achieved milestone + next 4"
+rp,food-tuning #9,diet_books,Testing,Diet Log icons: locked unlocks and unreached permanent buffs alternate their icon and the effect; un
+rp,raspberry-pie-publish #21,wave1_publish,Testing,Permanent buff icon keeps cycling diamond and effect while the buff is active: find and fix (rule un
+rp,raspberry-pie-publish #22,wave1_publish,Testing,"Steady text: Diet Log tagline 'No slipping; does not trigger plates, tripwires or dripleaf'; full ef"
+rp,raspberry-pie-publish #23,wave1_publish,Testing,"Hover taglines for the 19 ladder effects that have none: agent drafts, owner reviews the list before"
+rp,raspberry-pie-publish #37,wave1_rebuild,Testing,"Drop confirm panel counts the lowered Adjustment entry and shows its icon, marked as lowered (it sai"
+rp,raspberry-pie-publish #38,wave1_rebuild,Testing,Raspberry Pie jar turns Carrot Edition hearts and milestones off by default
+rp,raspberry-pie-publish #39,batch_faults_perf_1129,Testing,Already Tasted page hover: verify and fix
+rp,tooling/scratch-1115-follow-ups #24,post_scratch_1115,Testing,"Raspberry Pie: single page, book scale 125%, horizontal buff slots and progress bar, icon swaps"
+other_jars,dishes/ingredients #32,misc_1117,Testing,Shulker Mollusk is the shulker meat (End's meat merged onto it)
+other_jars,farming/crops #4,farming_cooking_batch,Testing,Weeds behavior
+other_jars,texture-tooling #1,texture_tools_gui,Testing,"Texture Tools GUI (Kivy): swap, combine, painter, editor, packaged for Linux"
+other_jars,tooling/generators-and-tests #13,structure_catalogue,Testing,Structure Catalog world type: flat world laying out every structure by family
+other_jars,dishes/meals #40,food_cooking_batch,Pinned,New sushi roll medleys
+other_jars,mod-integration #7,farming_for_blockheads,Testing,"Farming for Blockheads: port the Shipping Bin only (ARR, 26.3 donor art, own code)"
+other_jars,mod-integration #8,farming_for_blockheads,Planned,Courier Spawn Point: final texture (temporary: vanilla cartography table look)
+other_jars,mod-integration #9,farming_for_blockheads,Planned,Courier Spawn Point: final recipe (temporary: chest surrounded by 8 trapdoors of any kind)
+other_jars,mod-integration #10,farming_for_blockheads,Testing,"Farming for Blockheads: port the rabbit trap (pack catch list, biome catch tables, tooltip)"
+other_jars,mod-integration #12,farming_for_blockheads,Pinned,Rabbit trap: review the biome catch list; add more Alex's Mobs and other catchable mobs by biome
+other_jars,mod-integration #13,snow_real_magic,Testing,Snow! Real Magic integration: fold-in per rulings R1-R19
+other_jars,mod-integration #14,snow_real_magic,Testing,Snow! Real Magic: melting tags and products for the 7 SRM blocks; light-melt hook dropped
+other_jars,mod-integration #15,snow_real_magic,Testing,Snow! Real Magic: magma within fireRange stops SRM snowfall
+other_jars,mod-integration #16,snow_real_magic,Testing,"Snow! Real Magic: walk-through, falling and held-block speed"
+other_jars,mod-integration #17,snow_real_magic,Testing,Snow! Real Magic: Immersive Weathering guard
+other_jars,mod-integration #18,snow_real_magic,Testing,Snow! Real Magic: one pack grass spread tick; no spread from snowed grass
+other_jars,mod-integration #19,snow_real_magic,Testing,Snow! Real Magic: Serene Seasons melt kept while SRM melting is off
+other_jars,mod-integration #20,snow_real_magic,Testing,"Snow! Real Magic: hand scoop 1 layer, shovel scoop 2 layers"
+other_jars,mod-integration #21,snow_real_magic,Testing,Snow! Real Magic: snow overlay on every snow layer
+other_jars,mod-integration #22,snow_real_magic,Testing,Snow! Real Magic: WTHIT names snowed blocks Snowy <Block>
+other_jars,mod-integration #23,snow_real_magic,Testing,Snow! Real Magic: thunder-only blizzards and ice from snow in water
+other_jars,mod-integration #24,snow_real_magic,Testing,Snow! Real Magic: salt melts snow faster; salt layers do not fall or give snowballs
+other_jars,mod-integration #25,snow_real_magic,Testing,Snow! Real Magic: right-click turns off a block's snowy look

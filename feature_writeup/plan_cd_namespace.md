@@ -1,5 +1,7 @@
 # Plan: Creative Delight content moves to the `creativedelight` namespace (2026-11-09)
 
+> **Status 2026-12-01: closed.** Built 2026-11-10; SQ-CDNS-01 to -04 and -06 to -11 PASS in r1110; SQ-CDNS-12 and CQ-CDNS-01 open. Combined with plan_owner_ids.md for the split-ids rows. Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (6), [plan_combined_compat.md](plan_combined_compat.md) (2); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 Status: BUILT 2026-11-10 (steps 1 to 7 and 9; step 8 needs `/cdevgen` and the client dumps). Scratch r1110: SQ-CDNS-01 to -04, -06 to -11 PASS, -05 recorded; SQ-CDNS-12 and CQ-CDNS-01 (client) open. Jars in `jar_archive/cdns_full/`, not installed (owner decides). TODO rows `creativesplit/ids #24` (this move) and `#25` (the other jars).
 Owner request after the wooden bucket moved to `creativedelight:wooden_*` (TODO `largecontent/mod-additions #58`, the
 first id moved this way).

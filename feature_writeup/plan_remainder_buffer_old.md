@@ -1,5 +1,7 @@
 # Remainder buffer: keep bottles, bowls and buckets in FD-style cooking stations
 
+> **Status 2026-12-01: closed.** Superseded by remainder_buffer.md; its design shipped in pack 1.0.7. Kept as a record. Open rows moved to [plan_combined_common.md](plan_combined_common.md) (5), [plan_combined_bugfixes.md](plan_combined_bugfixes.md) (2); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 > **Superseded by [remainder_buffer.md](remainder_buffer.md).** This is the 2026-10-18 feasibility draft, moved here
 > out of the writeup on 2026-11-17 (design_rules.md V-52). Kept as a record; the writeup is current.
 

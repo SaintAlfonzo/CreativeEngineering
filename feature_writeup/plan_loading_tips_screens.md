@@ -1,5 +1,7 @@
 # Loading tips: more screens, tip ids, override packs (plan, 2026-11-14)
 
+> **Status 2026-12-01: closed.** Built and installed 2026-11-14; waits on the in-game checks CQ-LTP-07 to -14. Rows shared with plan_creative_tips.md. Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (4), [plan_combined_common.md](plan_combined_common.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 <!-- generated:status_index begin open_work sha1=f61f45c8ea25 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Planned 1, In Progress 1, Testing 3), 0 Complete.
 

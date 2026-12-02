@@ -2,57 +2,96 @@
 
 ## Open plans, dont touch
 
+running
+    feature_writeup/plan_1.3.0.md
 
-feature_writeup/plan_load_tick_perf.md
+feature_writeup/plan_1.3.1.md
+    feature_writeup/plan_1.3.1.md
+    feature_writeup/plan_wave1_update.md
+    feature_writeup/plan_combined_bugfixes.md
+    feature_writeup/plan_combined_common.md
+    feature_writeup/plan_combined_compat.md
+    feature_writeup/plan_combined_rp.md
+    feature_writeup/open_decisions_2026-12-01.md
+    plan_rp_2_0
 
-feature_writeup/plan_scratch_fixes_r1126q.md
-feature_writeup/plan_wave1_publish.md
-
-feature_writeup/plan_wave1_rebuild.md
-
-
-
-feature_writeup/project_pages/page_audit_2026-11-26.md
-
-
-
-
-
-
-
-feature_writeup/plan_flesh_that_hates.md
 feature_writeup/plan_creative_flesh.md
+    feature_writeup/plan_flesh_that_hates.md
+    feature_writeup/plan_creative_flesh.md
 
-feature_writeup/plan_yuushya_backport.md
+feature_writeup/plan_combined_other_jars.md
+    feature_writeup/plan_combined_other_jars.md
+    plan_food_cooking_batch
+    plan_farming_cooking_batch
+    plan_misc_1117
+    plan_texture_tools_gui
+    plan_structure_catalogue
+    farming_for_blockheads
+    snow_real_magic
+
+prompt me
+    feature_writeup/open_decisions_2026-12-01.md
+
 feature_writeup/plan_rp_2_0.md
 
-feature_writeup/item_physics.md
+feature_writeup/plan_creative_oxidation.md
 
 feature_writeup/plan_shocked_electrified.md
 
+feature_writeup/item_physics.md
+
+feature_writeup/plan_yuushya_backport.md
 
 
-- feature_writeup/farming_for_blockheads.md
-    - Courier Spawn Point texture and recipe are still temporary. The wider rabbit trap mob list is pinned
-- feature_writeup/plan_creative_oxidation.md
-    - P5 (render cache limit, keeping the stage across Create block swaps). It waits on tests SQ-OXD-09 and -10.
-- feature_writeup/snow_real_magic.md
-    - the snowed grass pad bug (mod-integration #37). The umbrella row #13 is still Planned although its fold-in rows are in Testing 
 
 ## Prompt scratchpad, dont touch
-
-id like you to use subagents to execute "feature_writeup/plan_load_tick_perf.md
-
-feature_writeup/plan_scratch_fixes_r1126q.md
-feature_writeup/plan_wave1_publish.md
-
-feature_writeup/plan_wave1_rebuild.md". prioritize building over running the tests. run performance captures, shallow and deep for testing and some eval. leave testing for the end, and then test both client and server. 
 
 ## Idea, Notes, Changes (Human scratchpad, don't write up or add to plans unless directed)
 
 
+- flesh notes
+    - entrails
+        - more veins
+        - veins dont replace features, only walls/floors/celings
+        - veins continue from floor/wall/celing
+        - wider (3x)
+    - flesh burn
+        - all flesh/entrails burn to rotten flesh on lava contact
+            - on worldgen as well
+    - biomancy
+        - decode all tooltips by default
+        - drop 
+            - flesh block
+        - remove 'special' slab placement, force slabs as top/bottom, add a vertical slab variant for each slab 
+            - generate flesh slabs and stairs in flesh heap biome (on curves in wall/floor/ceiling)
+        - packed flesh is 9 raw flesh slice storage, usable for packed flesh blocks
+        - recolor flesh stairs, slabs, walls, packed slab/stair/wall/block to flesh block color
+        - remove '2' from mod display name
+        - replace item tooltips and rendering w/ pack default
+        - decomposer review
+            - define all biomancy intermediate products conceptually
+            - then review all inputs and outputs
+            - biotic matter, merge with organic matter/mash/waste
+        - replace raw meat input in biomancy crafting station recipes w/ porus flesh 
+        - blob
+            - keep flesh and hungry blobs, need a recolor to flesh palette
+                - exclude teeth/mouth/boneshards/eye, recolor the rest to flesh block
+            - remove legacy, both primordial
+        - permeable membrane rendering like leaves, slowdown/climbing
+    - blood/lava interaction
+        - flesh block?
+    - flesh ladder
+        - rename to spine ladder
+        - supports its own weight
+    - flesh structures?
+        - tendon chain, spine ladder
+    - bile
+        - adapt acid to bile
+            - acid places in nether
+            - bile/lava, bile/blood interaction
 
-- PUBLISH ERRORS FOUND (intake 2026-12-01 -> plan_1.3.1.md)
+
+PUBLISH ERRORS FOUND (intake 2026-12-01 -> plan_1.3.1.md)
     - found before publish, will be fixed after publish
         - 8 snow layers turn to snow block
         - snow overlay is applied on snow blocks, disable
@@ -119,7 +158,6 @@ feature_writeup/plan_wave1_rebuild.md". prioritize building over running the tes
                 - the Diet Log and Liquid Diet Log recipes in Just Enough Items
                 - the Liquid Diet Log open
                 - Could use more: the Overview gate line, and the Food Dictionary's uneaten page and custom order.
-
 
 - PUBLISH GOOD
     - vanilla rp milestone icon switching 
@@ -234,7 +272,6 @@ feature_writeup/plan_wave1_rebuild.md". prioritize building over running the tes
         - semi common
         - copper, iron, gold, zinc
 
-
 - move brain freeze to delight? used by anything else?
 
 - inside leaf layers
@@ -266,8 +303,6 @@ feature_writeup/plan_wave1_rebuild.md". prioritize building over running the tes
         - some fth mobs spit bile
     - crimson mosquitos in flesh heap
     - huge bone pillars, more bone features
-
-
 
 - loading tip
     - ensure tooltips can be weighed
@@ -348,3 +383,16 @@ feature_writeup/plan_wave1_rebuild.md". prioritize building over running the tes
         - Golden / Gilded Milk Bucket: listed with the standard effects but they never apply (milk clears effects, never "eats")
     - NO SOUPS OR STEWS, these are removed. Still present in the dump with the standard effects: Golden / Gilded Beetroot Soup (12 / 20), Mushroom Stew (12 / 20), Rabbit Stew (20 / 20)
     - Canned versions (CE canned goods) carry scaled-down effects: Regeneration II 1.25s, Absorption I 30s, Nourishment I 30s (moss can: Regeneration II 2.5s, Nourishment I 30s; nutritional bar can: Nourishment I 30s). Canned Golden Apples (canned_goods) has no effects in the dump.
+
+## Process slim-down (owner, 2026-12-01)
+
+Prompt for the sessions: [prompt_process_slimdown.md](prompt_process_slimdown.md). Rulings:
+
+- One TODO CSV: merge `rows/*.csv` into one file. `todo.py` keeps add/set/log/move on it. TODO.md, README status words, Open work blocks and the queue coverage block stop being generated and are deleted.
+- Scratch row `.qb` files are dropped. UI and tooltip checks become one user-check document, sorted by family, then category.
+- Every feature change is a TODO row. Row-specific info is a link to an existing feature or process writeup. Small plan files hold execution status only and never copy row text. Disposable docs (one or few rows) are archived once the change is implemented. Design docs (medium or large features with many decisions) guide exploration and decisions before code is written, and are archived once built.
+- Closed plan = built, run through at least one test round and one retest, and most of its rows closed. Outliers (sticky retests, pinned decisions) stay in the TODO and are documented elsewhere. Closed plans go to an archive folder. Unfinished and in-progress plans go unedited to an "old plans need execute" folder and are listed. No plan is edited.
+- CLAUDE.md: pack rules always loaded, plus a link to a table of contents that points to the subsystem notes to read when a subsystem is changed.
+- Changelogs: updated on plan finish, or on feature finish when the feature is not part of a plan. A changelog review and rewrite runs before any changelog is distributed. Docs update on plan finishes and milestones, not per change.
+- Agent-to-agent: state your goal and give pointers, not retyped content. The agent builds the protocol.
+- Texture sources: a row for every new or altered texture the pack or its mods use or distribute, with source and steps. Existing textures are backfilled for our own mods only.

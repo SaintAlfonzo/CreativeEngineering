@@ -1,28 +1,9 @@
 # Plan: Raspberry Pie as a standalone mod, shipped from the GitHub repo (2026-11-21)
 
-<!-- generated:status_index begin open_work sha1=3024ba03b3ce -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 18 open TODO rows (Planned 1, Testing 17), 7 Complete.
+> **Status 2026-12-01: closed.** P0 to P8 built, P9 tests waiting. Open: food-tuning #58 (Harmony effect, waits on a mob pick), PR-RP-12 and PR-RP-13 leftovers. Open rows moved to [plan_combined_rp.md](plan_combined_rp.md) (18); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `food-tuning #58` | Planned | S C | Harmony: a new source (not adzuki, not the diet ladder), e.g. a rare passive mob; applies Emptiness and hostile mob flee |
-| `food-tuning #39` | Testing | S+ C | RP standalone P2: default ladder = Apple Pie's ladder plus 10 vanilla unlockables and slots |
-| `food-tuning #41` | Testing | S C | RP standalone P4: move Diet Log rename, recipe removal and item_dict keys out of the pack into Raspberry Pie |
-| `food-tuning #44` | Testing | S C | RP standalone P7: pack ladder from the scratchpad (toggles, tick markers, hover taglines, new effect ids) |
-| `food-tuning #46` | Testing | S~ C~ | RP standalone P9: isolation tests RPS-01 to -07 and RPI rerun |
-| `food-tuning #47` | Testing | S+ C | Wither Immunity effect for the Raspberry Pie pack ladder (reserved unlock 22 at 47.1) |
-| `food-tuning #48` | Testing | S C | Satiated (minecraft:saturation) as the RP pack ladder's final permanent buff at 100: V10 exception for flat rungs |
-| `food-tuning #49` | Testing | S C | RP ladder: a later unlock replaces its parts (Clinging hides Climbing; Recovering hides Poison Immunity and Wither Immunity) |
-| `food-tuning #50` | Testing | S C | RP ladder: once a permanent buff of an effect is active, a slot holding that effect grays out with a free respec |
-| `food-tuning #51` | Testing | S C | Steady (Astringent): stops every slip effect (ice, soap), not dripleaf or pressure plates; JEI description |
-| `food-tuning #52` | Testing | S C | Leaf Piercing: leaf particles of the pierced block trailing the arrow, a leaf poof where it enters |
-| `food-tuning #53` | Testing | S C | Prickly II: tamed and passive mobs exempt (level I: tamed only); JEI description |
-| `food-tuning #54` | Testing | S C | Lava Walker: crouch to drop into lava |
-| `food-tuning #55` | Testing | S C | Fleet-Footed: lower field-of-view shift while its speed applies |
-| `food-tuning #56` | Testing | S C | Display names: Astringent -> Steady, Poison Resistance -> Poison Immunity, Fire Resistance -> Fire Immunity |
-| `food-tuning #57` | Testing | S C | Emptiness holds Patrol Nullifier and Phantom Bane as sub-effects |
-| `food-tuning #63` | Testing | CQ-RPI-83 to CQ-RPI-91 | Raspberry Pie tweaks 2026-11-23: steady reached permanent icons, no level numeral on single-level effects, /solrp diversity and ladder commands, Stimulation back on the ladder |
-| `food-tuning #65` | Testing | CQ-RPI-93 | Fleet-Footed holds Feather Feet as a sub-effect (applied hidden, listed in tooltips, JEI and JEED) |
+<!-- generated:status_index begin open_work sha1=171f6428e760 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 7 Complete.
 <!-- generated:status_index end open_work -->
 
 Source: owner chat 2026-11-21 (after the publish-readiness review in the same session). Design of the mod itself:

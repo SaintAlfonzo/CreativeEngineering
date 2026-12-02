@@ -1,5 +1,7 @@
 # Plan: crop yields, second wave
 
+> **Status 2026-12-01: closed.** Built 2026-11-14 except farming/crops #56 (adzuki, bush, peanut and mini cantaloupe soils; waits on an owner pick). Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (7), [plan_combined_common.md](plan_combined_common.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 Owner decisions of 2026-11-14 (scratchpad; answers to Q2, Q4, Q6, Q7 and the bush breakdown the same day), on top of the built soil yield system in [crop_yields.md](crop_yields.md).
 **BUILT 2026-11-14** except H's adzuki replant (owner pick open) and the pinned / potential items (peanut soil, mini
 cantaloupe sand). Creative Delight and Creative Common jars built, not installed; tests SQ-SY-14 to -22 queued (run
@@ -11,8 +13,8 @@ Related TODO rows: `farming/crops #24` (nether yield), `#45` (tilled End Stone),
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=c0b658666e58 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (In Progress 1, Testing 7), 0 Complete.
+<!-- generated:status_index begin open_work sha1=908f19312cff -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (In Progress 1, Testing 6), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -23,7 +25,6 @@ Related TODO rows: `farming/crops #24` (nether yield), `#45` (tilled End Stone),
 | `farming/crops #54` | Testing | S+ P T | Own picks use soil yield |
 | `farming/crops #55` | Testing | S+ P T | Nether soil yield |
 | `farming/crops #57` | Testing | S P | Cave carrot growth soils |
-| `largecontent/mod-additions #35` | Testing | S+ C P T | Integrate Botany Pots, slowed down |
 <!-- generated:status_index end open_work -->
 
 | # | Part | Decision | Kind | Open |

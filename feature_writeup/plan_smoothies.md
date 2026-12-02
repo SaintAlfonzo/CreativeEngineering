@@ -1,5 +1,7 @@
 # Smoothies and brain freeze (2026-11-17)
 
+> **Status 2026-12-01: closed.** Built 2026-11-23; waiting on tests. sweets #10 (per-flavor sprites) waits on owner palettes. Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (2), [plan_combined_common.md](plan_combined_common.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 <!-- generated:status_index begin open_work sha1=c92a1d961ec6 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 1, Testing 2), 0 Complete.
 

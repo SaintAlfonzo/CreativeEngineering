@@ -1,5 +1,7 @@
 # Plan: food and cooking batch (2026-11-02)
 
+> **Status 2026-12-01: closed.** Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 Owner-selected rows from the Food Rules, Drinks, Kitchen, Baking and Dishes categories of [TODO.md](todo/TODO.md). Status stays
 **Planned** until built. Every row needs its scratch rows queued in [scratch_queue.md](testing/scratch_queue.md) and a changelog bullet in the
 same session as the build (CLAUDE.md "Done means"). Recipes go through `global.NCH`, tags through `global.tags`, ids through `item_dict.js`.

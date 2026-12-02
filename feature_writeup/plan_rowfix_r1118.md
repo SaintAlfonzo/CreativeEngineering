@@ -1,14 +1,10 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Test row fixes from scratch run r1118 (2026-11-18)
 
-<!-- generated:status_index begin open_work sha1=a8721a2bc616 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 1, Testing 2), 4 Complete.
+> **Status 2026-12-01: closed.** Row text and driver built; R7 rerun open (partly superseded by the r1201 reruns). generators-and-tests #26 waits on new driver keys. Open rows moved to [plan_combined_bugfixes.md](plan_combined_bugfixes.md) (3); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `generators-and-tests #26` | Planned | H | Scratch rows the driver can not express: SQ-DEP-09b (ten boots, a Forge dependency refusal read as SKIP), SQ-WO-37 (server launched under strace), SQ-NSM-04 client half (client on the upgrade world) |
-| `generators-and-tests #23` | Testing | S | Scratch rows: 1.2.02 upgrade section; drop pre-1.2.02 old-save and legacy-config rows; item-id rows as fresh-world rows |
-| `generators-and-tests #24` | Testing | S | Scratch rows: r1118 correct-answer, lost-setup and tool fixes (plan_rowfix_r1118 R1, R2, R5, R6) |
+<!-- generated:status_index begin open_work sha1=cb64297e441c -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 4 Complete.
 <!-- generated:status_index end open_work -->
 
 Status: **row text and driver built; R7 rerun open** (2026-11-18). R1, R2, R5, R6 and the R3 drops, rewrites and

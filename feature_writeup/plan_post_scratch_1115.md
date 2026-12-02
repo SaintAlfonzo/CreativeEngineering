@@ -1,26 +1,9 @@
 # Post-scratch plan, run r1115 (written 2026-11-15)
 
-<!-- generated:status_index begin open_work sha1=8f30754823a0 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 16 open TODO rows (Planned 1, Pinned 2, Testing 13), 9 Complete.
+> **Status 2026-12-01: closed.** Most sections built; the Pinned rows are parked on a driver or upstream cause (portal crash on AMD). The plan text lists some sections as planned that the rows show built. Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (7), [plan_combined_bugfixes.md](plan_combined_bugfixes.md) (4), [plan_combined_compat.md](plan_combined_compat.md) (4), [plan_combined_rp.md](plan_combined_rp.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `tooling/scratch-1115-follow-ups #16` | Planned | C | Heap spill into warped forest: look in game |
-| `gameplay/tnt-and-portal #38` | Pinned | C P | Lighting a Flint and Terrasteel Nether portal kills the client |
-| `tooling/scratch-1115-follow-ups #2` | Pinned | C | Flint and Terrasteel portal crashes AMD clients |
-| `tooling/scratch-1115-follow-ups #1` | Testing | C | Wall exit lift: floor portal to wall portal stuck in floor |
-| `tooling/scratch-1115-follow-ups #5` | Testing | S | Salt layer may vanish when it melts a frozen block |
-| `tooling/scratch-1115-follow-ups #8` | Testing | S C | New item: Salt Melt |
-| `tooling/scratch-1115-follow-ups #9` | Testing | P | Investigate frozen decor melting |
-| `tooling/scratch-1115-follow-ups #13` | Testing | S P | Fix wild hops trunk search |
-| `tooling/scratch-1115-follow-ups #14` | Testing | S P | Investigate missing wild crop placements and missing crops |
-| `tooling/scratch-1115-follow-ups #18` | Testing | S | Acid from rotten flesh and spider eyes in water |
-| `tooling/scratch-1115-follow-ups #19` | Testing | S | Upgrade Aquatic guard for river tree worldgen files |
-| `tooling/scratch-1115-follow-ups #20` | Testing | S C | Melting: 5x speed, magma snow guard, snow on blue ice and permafrost, IW cryosol and permafrost melt, snow melts by layer |
-| `tooling/scratch-1115-follow-ups #21` | Testing | S C | Salt redesign: rock salt names, rock salt lick root and refill, water-salt recipe swap, lamp recipe, Salt Melt stacking, JEI yield |
-| `tooling/scratch-1115-follow-ups #22` | Testing | S C | Small fixes: campfire light tooltip, torches light campfires, dragon armor +4, Rare Ice worldgen only |
-| `tooling/scratch-1115-follow-ups #23` | Testing | S C | Layers: BlockRunner materials, full snow to powder snow, jump and fall in layers, leather boots, leaf thorns and overlay, bamboo leaves drop |
-| `tooling/scratch-1115-follow-ups #24` | Testing | S C | Raspberry Pie: single page, book scale 125%, horizontal buff slots and progress bar, icon swaps |
+<!-- generated:status_index begin open_work sha1=466ff39c03ba -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 9 Complete.
 <!-- generated:status_index end open_work -->
 
 Source: [scratch_run_2026-11-15.md](testing/scratch_run_2026-11-15.md) section 9 (findings routing) and the owner's

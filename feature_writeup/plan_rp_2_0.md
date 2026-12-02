@@ -1,5 +1,7 @@
 # Plan: Raspberry Pie 2.0.0, XP from new foods (2026-11-28)
 
+> **Status 2026-12-01: closed, merged into [plan_1.3.1.md](plan_1.3.1.md).** Content and open rows moved there (owner request, chat 2026-12-01); this file is kept for history.
+
 <!-- generated:status_index begin open_work sha1=cac16261c1cc -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 3), 0 Complete.
 

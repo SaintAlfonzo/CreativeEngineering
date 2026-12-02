@@ -1,5 +1,7 @@
 # Plan: Structure Catalog world type
 
+> **Status 2026-12-01: closed.** Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 Owner request 2026-11-09 (scratchpad "all structures flatworld generation type"). **BUILT 2026-11-09, jar installed in `mods/`, scratch test queued** (`SQ-SCAT` / `CQ-SCAT`). Never run in the game yet: refusals, build time and meta structures are still unknown. Built notes in section 8.
 Home: Creative Devtools, beside Flower Test ([creative_devtools.md](creative_devtools.md)). TODO row `tooling/generators-and-tests #13`.
 Every structure and piece by family: [structure_catalogue_map.md](structure_catalogue_map.md).

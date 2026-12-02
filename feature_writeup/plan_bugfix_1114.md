@@ -18,8 +18,8 @@ One jar at a time, never while the game runs. Every item gets its changelog bull
 
 ## 0. Decisions taken in this plan (owner can override)
 
-<!-- generated:status_index begin open_work sha1=efdc37001edd -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Testing 5), 2 Complete.
+<!-- generated:status_index begin open_work sha1=836b14be5e32 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (Testing 4), 2 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
@@ -27,7 +27,6 @@ One jar at a time, never while the game runs. Every item gets its changelog bull
 | `dishes/ingredients #43` | Testing | S+ C | Vegetarian patty renamed Veggie patty; cave carrot makes patties |
 | `largecontent/mod-additions #72b` | Testing | S | Syrup to sugar: heated Create mixing recipe with a better yield |
 | `largecontent/mod-additions #81` | Testing | S+ C P | Debugify has no config in the instance: every fix runs and MC-121706 crashes a server boot |
-| `locate #6` | Testing | S+ P T | Corn maze cannot be located within the 120 s search deadline |
 <!-- generated:status_index end open_work -->
 
 Defaults chosen from the brief; each is marked **[default]** where it is used.

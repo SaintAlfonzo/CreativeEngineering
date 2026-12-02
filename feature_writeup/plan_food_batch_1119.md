@@ -1,5 +1,7 @@
 # Plan: food batch 2026-11-19 (cheese, pizza, flavor, seeds, fats)
 
+> **Status 2026-12-01: closed.** Built 2026-11-19, waves A to E plus rulings R25 to R31; waiting on in-game tests. Not built: whale oil cauldron route (dairy-fats-and-batter #2, needs a helper or Java), pizza textures (owner art). Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (20), [plan_combined_common.md](plan_combined_common.md) (2); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 Owner-selected rows (chat 2026-11-19) from the Dishes, Baking, Food Rules, Drinks and Farming categories of
 [TODO.md](todo/TODO.md). Premises were checked against the scripts, jars and dumps on 2026-11-19 before the questions;
 false premises are noted per row. Recipes go through `global.NCH`, tags through `global.tags`, ids through
@@ -8,33 +10,8 @@ gets scratch queue rows and a changelog bullet in the same session (CLAUDE.md "D
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=2f95b9c3c98d -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 22 open TODO rows (Planned 1, Pinned 1, In Progress 1, Testing 19), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `dairy-fats-and-batter #2` | Planned | S C P | Whale oil cauldron route |
-| `baking/baked-goods #20` | Pinned | S C P | Pizza textures |
-| `food/seasoning #3` | In Progress | S C P | New seasonings |
-| `baking/baked-goods #19` | Testing | S+ C P | Quiche baking type |
-| `baking/baked-goods #21` | Testing | S+ C P | Lasagna baking type |
-| `dishes/ingredients #10` | Testing | S+ C P T | Fats and oils: animal fat, blubber, cooking oil |
-| `dishes/ingredients #33` | Testing | S+ C P | Rename cucumber dough to veggie dough |
-| `dishes/ingredients #40` | Testing | S+ P | Edible seed family: sunflower, pumpkin, oat, mixed, corn seeds |
-| `dishes/meals #5` | Testing | SQ-FF-11 SQ-FF-12 SQ-FF-29 | Feasts |
-| `dishes/meals #27` | Testing | S+ C P | Pineapple pizza |
-| `dishes/meals #44` | Testing | S+ C P | Unify the two stuffed pumpkin recipes |
-| `dishes/meals #45` | Testing | S+ C P | Broccoli soup: milk to cheese |
-| `dishes/meals #54` | Testing | S+ C P | Onion soup and creamy onion soup placeable |
-| `dishes/meals #60` | Testing | S+ P | Cucumber salad |
-| `food/drinks #14` | Testing | S+ P | Hot cocoa and apple cider review |
-| `food/types-and-tuning #6` | Testing | S+ P | Vanilla egg -> `#forge:eggs` in recipes |
-| `fruit #3` | Testing | S+ C | Fruit slice yields and reassembly |
-| `pickles-and-ferments #17` | Testing | SQ-FF-26 | Pickled garlic item |
-| `seasoning #25` | Testing | S+ C P | Rename the seasoning mechanic to Flavor |
-| `seasoning #26` | Testing | S C P | Flavor pairs: garlic + onion, salt + pepper, sugar + ghost pepper |
-| `seasoning #27` | Testing | S+ C P | Sauce flavors: chorus sauce, glowing sauce, ardent sauce, relish |
-| `seasoning #28` | Testing | S+ C P | Onion, garlic and ghost pepper powders, milled |
+<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
 <!-- generated:status_index end open_work -->
 
 <!-- generated:status_index begin open_work -->

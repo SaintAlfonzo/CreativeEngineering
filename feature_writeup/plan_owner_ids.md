@@ -1,5 +1,7 @@
 # Plan: ids that name the wrong owner jar (2026-11-07)
 
+> **Status 2026-12-01: closed.** Built 2026-11-07; SQ-IDS-01 and -02 PASS (r1114, again r1130w2); client rows CQ-IDS wait on the game. Combined with plan_cd_namespace.md. Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (6), [plan_combined_compat.md](plan_combined_compat.md) (2); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 <!-- generated:status_index begin open_work sha1=f2ab195651d3 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Planned 1, Testing 7), 3 Complete.
 

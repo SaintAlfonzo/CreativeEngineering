@@ -1,5 +1,7 @@
 # Plan: world load and server tick fixes (2026-11-29)
 
+> **Status 2026-12-01: closed.** P1 to P3 and T1 to T5 built (Testing); P4 In Progress; P5 held until P4 is measured. Perf builds of Common, Compat and Raspberry Pie are held in jar_archive/perf_hold/ (ruling R12). Open rows moved to [plan_combined_common.md](plan_combined_common.md) (9), [plan_combined_compat.md](plan_combined_compat.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 <!-- generated:status_index begin open_work sha1=cc9b692ce4bd -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 1, In Progress 1, Testing 8), 0 Complete.
 

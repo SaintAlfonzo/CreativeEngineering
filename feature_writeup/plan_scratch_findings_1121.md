@@ -1,13 +1,12 @@
 # Plan: scratch findings 2026-11-21 (r1120nv)
 
-<!-- generated:status_index begin open_work sha1=eb89f1531e56 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Testing 10), 0 Complete.
+<!-- generated:status_index begin open_work sha1=12e9d1150dbe -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 9 open TODO rows (Testing 9), 0 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
 | `camera-bags #5` | Testing | SQ-RFX-27 | Old plain camera bag lost on load |
 | `creative-calendar #1` | Testing | SQ-PST-03 SQ-PST-08 SQ-PST-10c SQ-PST-11 SQ-PST-11b | Grass spreads as fast in winter as in spring |
-| `jars #15` | Testing | S P | Create pump moves no fluid between a tank and a jar |
 | `largecontent/mod-additions #52` | Testing |  | Hearth and Harvest: pigs get both Quark's and H&H's litters |
 | `largecontent/mod-additions #53` | Testing |  | Hearth and Harvest foods lose Nourishment |
 | `mod-integration #2` | Testing | SQ-TI-00 | Backpack skin mixins load client classes on the dedicated server |

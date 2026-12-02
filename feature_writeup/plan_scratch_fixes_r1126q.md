@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Scratch fixes plan 2026-11-28 (r1126q findings)
 
+> **Status 2026-12-01: closed.** Fixes built; Bug rows hearth-and-harvest #2 and pack/server #25 and Planned rows locate #7, misc-gameplay #3 remain. The 2026-12-01 scratch run (r1201) FAILs are in plan_wave1_update.md section 3b. Open rows moved to [plan_combined_bugfixes.md](plan_combined_bugfixes.md) (18), [plan_combined_common.md](plan_combined_common.md) (4), [plan_combined_other_jars.md](plan_combined_other_jars.md) (3), [plan_combined_compat.md](plan_combined_compat.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 Source: scratch run r1126q ([scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.3 judge notes 2a1 to 2a7,
 8 and 8.2; latest verdict per id in `perf/runs/r1126q/final_table.md`: FAIL 57, INCONCLUSIVE 16, HARNESS 13) and the
 owner's chat request 2026-11-28 ("build a plan to fix the errors found ... update the todo lines and writeups").
@@ -9,37 +11,8 @@ then, re-read before editing. Session role for the build: `impl` (one code sessi
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=03af8b20af99 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 26 open TODO rows (Bug 2, Planned 2, In Progress 2, Testing 20), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `hearth-and-harvest #2` | Bug | S | Scratch FAIL repeats: SQ-HH-227, -228, -262, -448, -1232, -1273, -1292, -1300 |
-| `pack/server #25` | Bug | S~ P | Generated falling blocks fall on first tick |
-| `locate #7` | Planned | S P | End House not locatable (/place works) |
-| `misc-gameplay #3` | Planned | S | Forgiving Void does not lift bot players out of the void |
-| `food/seasoning #1` | In Progress | S P T | Salt system expansion |
-| `largecontent/mod-additions #80` | In Progress | S C P | Packet Fixer and Debugify Reforged: open vanilla 1.19.2 bug fixes |
-| `blocks/framed-and-decor #6` | Testing | S~ C P | Flower potting audit |
-| `conventions #40` | Testing | SQ-CBP-07 SQ-CCO-16 | configs_edited backup drift: Common levelCaps missing, no Creative Loot toml, old Compat comments |
-| `conventions #41` | Testing | SQ-RFX-28 | British spelling in Common, Creative Delight and Creative Worldgen config comments |
-| `decor-and-framed-blocks #1` | Testing | S | Framed flower pot and Supplementaries hanging pot accept different plants than the vanilla pot |
-| `dishes/ingredients #36` | Testing | S+ C P | Bone broth as a fluid |
-| `engineering-recipes #1` | Testing | S C P | Goat milk and nut milk in wooden buckets and cauldrons |
-| `generators-and-tests #31` | Testing | S | Rewrite the r1126q row faults and not-simple batch faults |
-| `hearth-and-harvest #3` | Testing | SQ-RE-40 SQ-HH-1307 | Carrier and goat milk buckets have no fluid capability: tanks, cauldrons and drains refuse them |
-| `item-physics #11` | Testing | SQ-RDB-02 | Rustic Delight coffees in the container family: move to food (float, burn) |
-| `jars #15` | Testing | S P | Create pump moves no fluid between a tank and a jar |
-| `largecontent/mod-additions #30` | Testing | S | Farmer's Structures cook house pool names |
-| `largecontent/mod-additions #71` | Testing | S | Mums missing from the small flowers item tag; wild hops never generate |
-| `meta-structures #1` | Testing | SQ-SPF-70 | Meta structure parts skip the water check: ruin_scatter over deep water |
-| `mob-spawns #1` | Testing | SQ-MOB-N5 | Lone villagers never spawn: vanilla SpawnerData turns MISC types into a pig |
-| `mod-integration #26` | Testing | S C | Snow! Real Magic: config and first-boot steps |
-| `mod-integration #44` | Testing | S | Rabbit trap lures and catches nothing on a scratch server |
-| `pack/server #19` | Testing | S+ P | Biome tuner solve on every launch |
-| `publish-readiness #8` | Testing | S | build_deploy dry run: 7 kubejs files without a KUBEJS_CLASSES rule, 4 jars without a mod_sides row |
-| `terrain-adaptation #1` | Testing | SQ-CBA-18 SQ-CBC-04 | Ported structure datapacks dropped from structure tags as absent mods |
-| `tooling/process #2` | Testing | S | Build stamps and install ledger |
+<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
 <!-- generated:status_index end open_work -->
 
 | # | Item (run finding) | Class | Finding |

@@ -1,5 +1,7 @@
 # Plan: Creative Brewing publish prep (dicts and helpers to Common, guards, namespace, names, license files)
 
+> **Status 2026-12-01: closed.** Step 1 built and installed 2026-11-05, never booted; Step 2 license audit done. creativebrewing/publish #3 (publish) still In Progress; check against later runs. Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (4); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 Written 2026-11-04. Owner request: "plan a dict and helper migration to common. ensure this plan includes guards on
 scripts that require items from mods. ensure my license is in each of the creative mods. cb will work with the [4]
 dependency jars. add a plan for the license audit but mark it as a different step than the migration work.
@@ -19,12 +21,11 @@ Written for: the owner, and the session that executes it.
 
 ## 0. Goal and the two steps
 
-<!-- generated:status_index begin open_work sha1=a19866ede097 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (In Progress 1, Testing 3), 10 Complete.
+<!-- generated:status_index begin open_work sha1=47677daf688b -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Testing 3), 10 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `creativebrewing/publish #3` | In Progress | none | Publish Creative Brewing on CurseForge |
 | `creativebrewing/publish #18` | Testing | S+ P | All effects into Creative Common: frameworks, rules, categories, Magic Resistance, potion registrations, `[effects]` config |
 | `creativedelight/framework #14` | Testing | S | Culture and dough blocks show the missing texture outside the pack |
 | `creativeengineering/carve #1` | Testing | M | Non-engineering content out of Creative Engineering |

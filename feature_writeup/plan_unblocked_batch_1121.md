@@ -1,5 +1,7 @@
 # Plan: unblocked batch 2026-11-21
 
+> **Status 2026-12-01: closed.** Built except the owner-art and owner-review rows (pinned: dessert cookware, batter uses, other mods' plates; muffin art). Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (21); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 <!-- generated:status_index begin open_work sha1=70951a404320 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 21 open TODO rows (Pinned 3, In Progress 2, Testing 16), 0 Complete.
 

@@ -1,23 +1,9 @@
 # Plan: Diet Log and Food Dictionary polish (Raspberry Pie, SoL Carrot)
 
-<!-- generated:status_index begin open_work sha1=d2873ec78a35 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 13 open TODO rows (Planned 1, Testing 12), 1 Complete.
+> **Status 2026-12-01: closed.** Built 2026-11-19; continued in plan_diet_books_r2.md. Waiting on client tests CQ-RPI-47 to -56 and CQ-FDI-01 to -04. Open: food-tuning #15 (hand-made Food Dictionary sort after the JEI food family order). Open rows moved to [plan_combined_rp.md](plan_combined_rp.md) (13); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `food-tuning #15` | Planned |  | Food Dictionary: hand-made type sort mirroring the JEI food family order (after that is done) |
-| `food-tuning #2` | Testing | S+ P | Diet window 30 meals (endDecay 32 -> 30), respec ages out 5 (was 8) |
-| `food-tuning #3` | Testing | S C | Diet Log: Apple Pie food history pages removed; last 30 meals list (duplicates shown) |
-| `food-tuning #4` | Testing | C | Diversity shown rounded down (4.97 showed 5 before milestone 5) |
-| `food-tuning #5` | Testing | C | Diet Log: per-page x, y, scale config; ladder and milestones one line lower |
-| `food-tuning #6` | Testing | C | Diet Log: book background stretched by repeating its center strip, configurable width |
-| `food-tuning #7` | Testing | C | Diet Log: mouse wheel flips pages |
-| `food-tuning #8` | Testing | C | Diet Ladder bar: even spacing, last achieved milestone + next 4 |
-| `food-tuning #9` | Testing | C | Diet Log icons: locked unlocks and unreached permanent buffs alternate their icon and the effect; unlocked effect gray with colored frame; slot rungs metal frame, no effect; active buffs green in Milestones |
-| `food-tuning #10` | Testing | C | Gate text: N more unique food(s) to activate diet |
-| `food-tuning #11` | Testing | C | Effect screen: smaller Change/Drop label text (buttons unchanged); hover shows how many foods age out |
-| `food-tuning #13` | Testing | C | Food Dictionary: uneaten sort configurable (mod+name, name, easiest, hardest) |
-| `food-tuning #14` | Testing | S C | Food Dictionary: eaten list 3-state sort button (newest unlock, latest eaten, uneaten order) |
+<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
 <!-- generated:status_index end open_work -->
 
 Source: owner notes, `todo/scratchpad.md` blocks "raspberry pie" and "sol carrot" (intake 2026-11-18). Phase 1 is

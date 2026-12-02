@@ -1,5 +1,7 @@
 # Plan: process overhaul (checks, build identity, design intake, status as data, scratch queue tiers, TODO as the source of truth)
 
+> **Status 2026-12-01: closed.** Built 2026-11-16. Open: tooling/process #7 (merge agent notes after the release clean-up pass); the owner dialog tests PROC-16 and -17. Open rows moved to [plan_combined_bugfixes.md](plan_combined_bugfixes.md) (5); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 <!-- generated:status_index begin open_work sha1=c8ca113d5d63 -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (In Progress 1, Testing 4), 5 Complete.
 

@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Bug fixes from scratch run r1118 (2026-11-18)
 
+> **Status 2026-12-01: closed.** Built 2026-11-18 (B0 to B8); waiting on reruns through plan_rowfix_r1118.md R7. performance-and-server #1 (91 failed compat recipes) is a later cleanup. Open rows moved to [plan_combined_bugfixes.md](plan_combined_bugfixes.md) (7); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 <!-- generated:status_index begin open_work sha1=7e71950b92ab -->
 **Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 1, Testing 6), 0 Complete.
 

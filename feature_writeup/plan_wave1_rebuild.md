@@ -1,5 +1,7 @@
 # Plan: wave 1 rebuild and upload (Creative Common 1.3.0, Creative Compat 1.0.0, Raspberry Pie 1.0.0)
 
+> **Status 2026-12-01: closed.** Executed: the rebuilt jars were published 2026-12-01 (its gate moved to plan_wave1_update.md section 2). Remaining rows are checks. Open rows moved to [plan_combined_compat.md](plan_combined_compat.md) (3), [plan_combined_rp.md](plan_combined_rp.md) (2), [plan_combined_bugfixes.md](plan_combined_bugfixes.md) (1), [plan_combined_common.md](plan_combined_common.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 Owner request (chat 2026-11-28): a next steps plan for publishing the three mods, with the changes ruled that day.
@@ -10,18 +12,8 @@ more. Inputs: [page audit](project_pages/page_audit_2026-11-26.md), scratch run 
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=e3d602872149 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 1, Testing 6), 7 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `generators-and-tests #30` | Planned | CQ-MELT-02 CQ-CMP-21 CQ-CMP-26 CQ-RPS-14 CQ-RPS-15 | Row fixes from the owner screenshot review: CQ-MELT-02 capture shows no tooltip; CQ-CMP-21 belt and elytra not judgeable; CQ-RPS-15 food dict shots inconclusive |
-| `creative-common-publish #24` | Testing | CQ-CC13-05 | Potion names missing from the Common jar |
-| `creative-compat-publish #26` | Testing | CQ-CMP-41 SQ-CMP-40 | Remove the one-color Nether fog from Creative Compat: [nether_fog] setting, NetherFogColour, pack config line and project page line; every Nether biome keeps its own fog color, through portals too |
-| `creative-compat-publish #27` | Testing | SQ-CMP-43 SQ-CMP-44 SQ-CMP-45 | Standalone features that depend on pack scripts |
-| `creative-compat-publish #29` | Testing | S | Salt sources that do not random tick (The Salt's Salt Dust Block, the Hearth and Harvest salt licks) never melted packed ice beside them, and the Salt Dust Block never dissolved in water: added to [melting] extraRandomTickBlocks |
-| `raspberry-pie-publish #37` | Testing | CQ-RPS-14 | Drop confirm panel counts the lowered Adjustment entry and shows its icon, marked as lowered (it said 0 foods age out) |
-| `raspberry-pie-publish #38` | Testing | SQ-RPS-16 | Raspberry Pie jar turns Carrot Edition hearts and milestones off by default |
+<!-- generated:status_index begin open_work sha1=171f6428e760 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 7 Complete.
 <!-- generated:status_index end open_work -->
 
 | # | Item (owner's words) | Class | Found |

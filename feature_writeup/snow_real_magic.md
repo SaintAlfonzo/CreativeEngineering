@@ -1,5 +1,7 @@
 # Snow! Real Magic: overlap and integration report
 
+> **Status 2026-12-01: closed.** Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (13); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 Investigation written 2026-11-24; fold-in part A built 2026-11-25 (section 4b), part B open. Jar `mods/SnowRealMagic-1.19.2-forge-6.5.4.jar` (added by the
 owner 2026-11-24, not booted yet), mod id `snowrealmagic`, by Snownee, minzhi and WZD, license **MIT** (a fork or
 copied code is allowed; this report proposes pack-side mixins and config only). Native Forge 1.19.2 build: no port
@@ -18,24 +20,8 @@ snow tweak integrate with Immersive Weathering, melting and the other mods that 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=b6fce06da281 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 13 open TODO rows (Testing 13), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `mod-integration #14` | Testing | S+ C | Snow! Real Magic: melting tags and products for the 7 SRM blocks; light-melt hook dropped |
-| `mod-integration #15` | Testing | S C | Snow! Real Magic: magma within fireRange stops SRM snowfall |
-| `mod-integration #16` | Testing | S C | Snow! Real Magic: walk-through, falling and held-block speed |
-| `mod-integration #17` | Testing | S+ C | Snow! Real Magic: Immersive Weathering guard |
-| `mod-integration #18` | Testing | S+ C | Snow! Real Magic: one pack grass spread tick; no spread from snowed grass |
-| `mod-integration #19` | Testing | S C | Snow! Real Magic: Serene Seasons melt kept while SRM melting is off |
-| `mod-integration #20` | Testing | S+ C | Snow! Real Magic: hand scoop 1 layer, shovel scoop 2 layers |
-| `mod-integration #21` | Testing | S C | Snow! Real Magic: snow overlay on every snow layer |
-| `mod-integration #22` | Testing | S C | Snow! Real Magic: WTHIT names snowed blocks Snowy <Block> |
-| `mod-integration #23` | Testing | S~ C | Snow! Real Magic: thunder-only blizzards and ice from snow in water |
-| `mod-integration #24` | Testing | S~ C | Snow! Real Magic: salt melts snow faster; salt layers do not fall or give snowballs |
-| `mod-integration #25` | Testing | S+ C | Snow! Real Magic: right-click turns off a block's snowy look |
-| `mod-integration #26` | Testing | S C | Snow! Real Magic: config and first-boot steps |
+<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
 <!-- generated:status_index end open_work -->
 
 | Part | Where | Status |

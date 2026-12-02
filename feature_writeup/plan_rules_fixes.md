@@ -1,5 +1,7 @@
 # Rules violation fix plan (design_rules.md section 9, V-01 to V-62)
 
+> **Status 2026-12-01: closed.** P0 to P7 built and installed 2026-11-17; the SQ-RFX, CQ-RFX queue rows were never run. Needs a fresh /dumpall (generators-and-tests #47). Open rows moved to [plan_combined_bugfixes.md](plan_combined_bugfixes.md) (18); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 Owner brief 2026-11-16 applied to the 2026-11-14 compliance audit in [design_rules.md](design_rules.md) section 9.
 Status: built through P7 on 2026-11-17 (every phase; queue rows written, none run); V-14 closed 2026-11-17 as not applicable (owner, follow-up F1). Test ids,
 pending jars and the open owner items: [Hand-over](#hand-over) at the end; earlier owner items: [Owner list (P1)](#owner-list-p1).
@@ -13,28 +15,11 @@ E = Creative Equipment. One jar at a time, never while the game runs. Every func
 
 ## 0. Decisions
 
-<!-- generated:status_index begin open_work sha1=a4f96232aac7 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 18 open TODO rows (Planned 1, Testing 17), 12 Complete.
+<!-- generated:status_index begin open_work sha1=78962bfece78 -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 12 Complete.
 
 | Id | Status | Tests | Change |
 |---|---|---|---|
-| `tooling/design-rules #2` | Planned |  | History audit (low priority) |
-| `conventions #14` | Testing | SQ-DRK-08 | Tilled end stone and sea pickles |
-| `conventions #15` | Testing | SQ-LOOT-02, SQ-RFX-16 to -18 | Global loot modifiers |
-| `conventions #16` | Testing | SQ-LOOT-01 to -06, SQ-RFX-30, -32 | Split Creative Loot out of Creative Worldgen |
-| `conventions #17` | Testing | SQ-RFX-01 to -02, -05, -07, -08, -14, -16, -19 | Registration and namespace |
-| `conventions #18` | Testing | SQ-RFX-02 to -03, -11, -19 | Dict keys for literals and the lints |
-| `conventions #20` | Testing | CQ-TT-04, CQ-TT-05 | Test-item palette switch |
-| `conventions #22` | Testing | SQ-RFX-20 | Brewin' advancement scan |
-| `conventions #23` | Testing | SQ-RFX-01, SQ-RFX-06, -07, -09, -12, -13, -16, -19, -27, SQ-EX-01, CQ-RFX-02 | Member checks, remaps, helper copies |
-| `conventions #24` | Testing | SQ-RFX-01, -03, -07, -08, -12, -15, -19, -29, CQ-RFX-01, CQ-RFX-03 | Small fixes (added 2026-11-16) |
-| `conventions #25` | Testing | SQ-RFX-04, -10 | Villager trade helper |
-| `conventions #26` | Testing | SQ-RFX-21 to -23, SQ-MDL-01 | Delight loot through Creative Loot |
-| `conventions #27` | Testing | SQ-AV-01 to -04, CQ-AV-01, CQ-AV-02 | No recipe unlocks |
-| `conventions #28` | Testing | SQ-PST-09c, SQ-PST-10c, SQ-RFX-24, CQ-RFX-04 | Sideways edges and what the dependencies simplify |
-| `conventions #29` | Testing | SQ-RFX-28 | patcherMod to Creative Common in text |
-| `conventions #30` | Testing | SQ-RFX-25 to -27, SQ-BM-03, SQ-CAL-09, SQ-EX-01, CQ-RFX-05 | Underscores in own names, touches saves |
-| `conventions #32` | Testing | CQ-TT-01 to -03, SQ-RFX-28 | American spelling and arrows |
 | `tooling/conventions #11` | Testing | SQ-RFX-01 to -32, CQ-RFX-01 to -05 (per section: conventions #13 to #37) | Rules violation fixes (design_rules V-01 to V-62) |
 <!-- generated:status_index end open_work -->
 

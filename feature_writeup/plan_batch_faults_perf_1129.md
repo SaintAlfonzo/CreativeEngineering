@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Plan: batch faults and performance (2026-11-29)
 
+> **Status 2026-12-01: closed.** Plan only, nothing built (tools in rows generators-and-tests #32 to #40, perf code B1 to B5 unbuilt, B6 to B10 measure first). The teleport-acking bot (A2) is built once, under generators-and-tests #33 (also in plan_wave1_update.md section 3b F4). Open rows moved to [plan_combined_bugfixes.md](plan_combined_bugfixes.md) (16), [plan_combined_other_jars.md](plan_combined_other_jars.md) (1), [plan_combined_compat.md](plan_combined_compat.md) (1), [plan_combined_rp.md](plan_combined_rp.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
+
 Source: owner chat 2026-11-29, "build a plan to fix the known batch test failures and opportunities for performance
 improvements". Plan only, nothing built. Intake by an orchestrator subagent; the owner questions are in section 1b.
 
@@ -18,32 +20,8 @@ baseline `sp-20261128-234030-exit.md`, client `sp-20261129-0436-pf06-shallow.md`
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=a7c768bd0137 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 21 open TODO rows (Bug 2, Planned 15, Testing 4), 2 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `hearth-and-harvest #7` | Bug | S | Scratch FAIL SQ-HH-1563 (r1128q step 28): judged FAIL, cause not read yet |
-| `performance-and-server #19` | Bug | S P | Swap scan of new chunks: ItemMerges reads every container slot, which unpacks unopened loot chests and stalls the server tick |
-| `generators-and-tests #32` | Planned | S | Reruns pull in what a row depends on: captures, bots, forceloads and toml edits made by earlier rows of its section |
-| `generators-and-tests #33` | Planned | S | perfBot bots acknowledge teleports as a client does |
-| `generators-and-tests #34` | Planned | S | Dated test baselines refreshed from a gate boot, diffs ignore absent mods |
-| `generators-and-tests #35` | Planned | S | Target finder for rows that need a biome or structure: located fixture coordinates per seed |
-| `generators-and-tests #36` | Planned | S | Row lint pre-checks: ids and commands against the dumps, namespaces against the modset, looks without a read, rejects matching the row's own echo, random-tick odds |
-| `generators-and-tests #37` | Planned | S | qrun reads a row's log across the midnight log rotation; wait-until-state verb instead of fixed tick warps |
-| `generators-and-tests #38` | Planned | S | Devtools verbs for mechanics rows: real villager sleep in a bed, read trade offers |
-| `generators-and-tests #39` | Planned | C | Capture driver: clicks on scaled screens, JEI search by API with a result count, sp.sh wait outside the instance, capture jars copied not hard-linked |
-| `generators-and-tests #40` | Planned | S C | Rewrite pass of the r1126q, r1128q, r1129pf and r1129cmr not-simple batch faults after the tool fixes |
-| `performance-and-server #20` | Planned | C P | JEI start 1 to 2 s slower on the perf jars: A/B the loading hooks (JEI stages, filter parts) |
-| `performance-and-server #21` | Planned | S C P | Perf hook overhead: entity and block entity hooks time every call; per-call counting; reload listener split and chunk wait totals in the report |
-| `performance-and-server #23` | Planned | S P | Creative Calendar season lookup loads chunks during random ticks |
-| `performance-and-server #24` | Planned | S P | Creative Oxidation property check per random tick: cache per block state |
-| `performance-and-server #25` | Planned | C P | Entity costs in Workspace: Quark glass frames, Cloud Storage balloons and every water-pathing mob (deep capture, then a fix per mob) |
-| `performance-and-server #26` | Planned | C P | Serene Seasons melt interval: A/B 4, 8, 16 |
-| `new-blocks #1` | Testing | S | Scratch FAIL SQ-PS15-27 (r1128q step 44): stick use on ice gives no use line; dragon armor values read 9/12/11/8 |
-| `raspberry-pie-publish #39` | Testing | CQ-RPS-15 | Already Tasted page hover: verify and fix |
-| `seasoning #30` | Testing | S | Scratch FAIL SQ-PS15-07 (r1128q step 42): Salt Melt use on ice, use-count line missing (0 of 1) |
-| `tooltips #21` | Testing | C | Duplicate mod name line in item tooltips (Sapling / Minecraft / Pottable / Minecraft) |
+<!-- generated:status_index begin open_work sha1=1ff2bf36efae -->
+**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 2 Complete.
 <!-- generated:status_index end open_work -->
 
 State of the r1126q faults now: of the 173 BATCH-FAULT, HARNESS and INCONCLUSIVE ids, 83 ran again in r1128q steps
