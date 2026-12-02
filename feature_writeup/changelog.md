@@ -178,10 +178,15 @@ When a change adds a family, place it by category; when it adds a bullet, place 
 
 ### 3.6 Writing rules (the part that matters most)
 
-**When to write.** The same session that gets a change to the point where it can affect play in the dev instance
-(its TODO row reaches Testing). Not when it is planned, and not "later". If the change belongs to a family the
-working list has no heading for yet, add the heading then; if it touches a thing that already has a bullet
-elsewhere, move them together into a family for it (3.2).
+**When to write.** (owner, 2026-12-01, process slim-down.) One bullet per plan when the plan finishes, or one per
+feature when a feature that is not part of a plan finishes. Not per change, not when it is planned. If the change
+belongs to a family the working list has no heading for yet, add the heading then; if it touches a thing that
+already has a bullet elsewhere, move them together into a family for it (3.2).
+
+**Review pass before distribution.** Before any changelog is distributed (a release, a staged payload, a published
+page), one pass reviews and rewrites `unreleased.md` as a whole: merge bullets that became one change, reword to
+these rules, drop bullets for changes later reverted or pulled. Then `python3 tools/changelog_lint.py` must be clean.
+The `release` skill runs this pass in its pre-checks.
 
 **Keep the working list true.** Every later change during the same development cycle updates whatever it touches
 in `unreleased.md`: rewrite a bullet when the feature changes again, merge bullets that became one change, delete

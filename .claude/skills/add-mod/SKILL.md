@@ -18,8 +18,9 @@ description: Add (or remove/replace) a third-party mod jar in the pack - sides r
    mapping, crops.md, compost `gen_compost_values.py --merge`).
 7. **Early checks**: `logs/latest.log` for `Failed to parse`, mixin errors, the mod id.
 8. **Content mod** (items, food, systems): run the `integration-report` skill before any integration work.
-9. **Docs, same session**: writeup row or section; TODO entry; player changelog bullet in
-   `kubejs/assets/creativecommon/changelog/unreleased.md` if players notice it (new mod = yes), then
+9. **Docs**: TODO row (same session); writeup row or section and the player changelog bullet in
+   `kubejs/assets/creativecommon/changelog/unreleased.md` (if players notice it; new mod = yes) when the addition
+   finishes, or at plan finish when it is part of a plan (CLAUDE.md "Done means"), then
    `python3 tools/changelog_lint.py`.
 10. Removing a mod: same steps in reverse; drop its `mod_sides.md` row, grep the namespace in `kubejs/` and
     `development/` for dead references, note the removal in the changelog.

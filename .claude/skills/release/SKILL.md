@@ -18,7 +18,10 @@ release); **Distant Horizons settings are player config**, never pushed after 1.
    - In-tree jars in `mods/` match their builds: `python3 tools/jarstamp.py pending` empty; build/install any pending
      one. Stamps of a dirty build warn at stage: commit first.
    - Every jar has a `mod_sides.md` row; new kubejs files classified in `KUBEJS_CLASSES`.
-   - `unreleased.md` covers the release; `python3 tools/changelog_lint.py` clean.
+   - Changelog review pass ([changelog.md](../../../feature_writeup/changelog.md) 3.6): read `unreleased.md` whole
+     against the finished plans and features of the release; merge bullets that became one change, reword to the 3.6
+     rules, drop bullets for reverted or pulled changes, add a missing plan or feature bullet. Then
+     `python3 tools/changelog_lint.py` clean.
    - Release plan `feature_writeup/plan_<ver>.md` (if one exists) and README statuses current.
    - No open TODO row says "Blocks the next release" (`grep -n "Blocks the next release" feature_writeup/todo/TODO.md`);
      report any to the owner before staging.
