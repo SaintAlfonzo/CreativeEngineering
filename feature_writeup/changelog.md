@@ -203,8 +203,10 @@ enjoy it.)
   Wine Rack."). Detail lists go in sub-bullets.
 - Use in-game names exactly as the game shows them. Never registry ids, file names, config keys, mod internals,
   test ids or TODO ids.
-- Fixes state the bug in past tense ("The Oven accepted no fuel."), adding the new behavior only if it is not
-  obvious from the bug.
+- Say the current state first, in present tense, then the old behavior in plain language only when it helps (owner,
+  2026-12-02): "Pies show the Placeable tooltip line once [twice]." Not "Pies showed the Placeable tooltip line
+  twice." Old behavior goes in brackets after the new, as for values. A fix with no other fact to give may say what no
+  longer happens ("A Seed Pouch in a dispenser no longer crashes the server.")
 - Intro: one plain line of scope ("All changes since 1.0.9."), no summary of highlights.
 - Commands only when players can run them, in backticks. Settings only if players can change them (client
   settings, keybinds).
