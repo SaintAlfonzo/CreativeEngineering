@@ -14,7 +14,8 @@ What it changes, on lines that start with an indexed writeup test id (testing/te
 Lines it cannot read safely are listed as ambiguous and left: an unbolded line whose id is a range, a list or prose
 ("VB-10 rewritten"), a note in brackets that does not close on the line, a table with another column count.
 
-Scope: tracked feature_writeup/**/*.md except run docs and the generated queue (testing/scratch_*), archive/, todo/,
+Scope: tracked feature_writeup/**/*.md except run docs and the generated queue (testing/scratch_*), the collected
+checklist testing/user_checks.md (it quotes writeup tests), archive/, todo/,
 status/ and docs with generated-by headers. Code fences are skipped.
 
 	python3 tools/test_line_fix.py              # dry run: counts per file, ambiguous lines
@@ -33,7 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 import test_prefix_lint  # noqa: E402
 
-SKIP = re.compile(r'^feature_writeup/(testing/scratch_|archive/|todo/|status/)|\.scratch\.md$')
+SKIP = re.compile(r'^feature_writeup/(testing/scratch_|testing/user_checks\.md$|archive/|todo/|status/)|\.scratch\.md$')
 ID = r'[A-Z][A-Z0-9]{1,7}-\d+[a-z]?'
 LINE = re.compile(r'^(?P<ind>\s*)(?P<bul>[-*] )?(?P<box>\[[ xX]\] )?(?P<rest>.*)$')
 CANON = re.compile(r'^\*\*(' + ID + r')\b[^*]*:\*\*(\s|$)')
