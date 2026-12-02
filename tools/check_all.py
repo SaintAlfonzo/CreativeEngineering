@@ -83,6 +83,9 @@ LINTS = {
 															   'tools/changelog_lint.py'], 1, False),
 	'texture_provenance': (['python3', 'tools/texture_provenance.py'], ['feature_writeup/texture_sources/',
 																	   'textureswapper/'], 70, True),
+	# every texture added or changed since the rule's start has a sources.csv row (texture_sources.md section 1); git only
+	'texture_rows': (['python3', 'tools/texture_provenance.py', '--commits'], ['development/', 'kubejs/assets/',
+																				'feature_writeup/texture_sources/sources.csv'], 2, False),
 	'design_rules_audit': (['python3', 'tools/design_rules_audit.py'], SCRIPT_TREES + ['feature_writeup/'], 30, True),
 	'iso_dates_docs': (['python3', 'tools/iso_dates.py', '--lint'], ['feature_writeup/', '.claude/', 'CLAUDE.md',
 																	'kubejs/assets/creativecommon/changelog/'], 17, False),

@@ -1,6 +1,6 @@
 ---
 name: scratch-test
-description: Scratch server and client testing - write or refresh scratch queue rows, plan and execute a scratch run (the whole queue or one feature/phase) on throwaway servers and clients, report run status or ETA. Use for "write scratch tests", "update the scratch queue", "execute the scratch test queue", "scratch test X", "ETA on the scratch testing".
+description: Scratch server and client testing the owner asks for - write the run's batch rows, plan and execute a scratch run (one feature, phase or a set of TODO rows) on throwaway servers and clients, report run status or ETA. Use for "scratch test X", "run the tests of these rows", "ETA on the scratch testing".
 ---
 
 # Scratch test
@@ -23,14 +23,15 @@ feature reader only. Output `[cdevtest] verb=<verb> key=value ...`, every call e
 ## Hard rules (every mode)
 
 - **No boot unless asked.** Start a server or client only when the user asked for a run in this conversation. Without
-  that, every live check goes into the queue (part A).
+  that, a live check goes into the feature writeup's test list and the TODO row's `tests` tier (part A); there is no
+  standing queue.
 - **One game JVM at a time.** `bash tools/scratch_query/game_jvms.sh` must print nothing before every boot and every
   client launch (it also skips Gradle). One exception (owner ruling 2026-11-16): a run may have its own dedicated
   server plus its own client up together for rows that need both (`eval_client.py launch ... ownsrv=PID`, `qrun.py
   pair`); then the only JVM listed before the client launch is that server. Never kill a JVM you did not start;
   record your pids.
 - **One runner.** Claim [RUNNER.md](../../../feature_writeup/testing/RUNNER.md) before preflight and release it at the
-  end (B1, B7). If another session holds it, do not run: report that, and offer to queue or wait.
+  end (B1, B7). If another session holds it, do not run: report that, and offer to wait.
 - **Scripts, probes, batch files live in `tools/`**, never only in the scratchpad (it gets wiped mid-run).
 - Process command lines only with the token redacted (CLAUDE.md). Never `pkill -f` a string in your own command line.
 
@@ -56,8 +57,8 @@ TODO row), leave the row open, carry on, and put all questions in the hand-over 
 | Disk space low | Clean test artifacts ("Disk space and cleanup") |
 | RUNNER.md says `running` but looks dead | Take over under the B1 conditions, note it |
 | Another JVM is up (the owner's game, another session) | Wait for it; do offline work meanwhile; never kill it |
-| Run scope or time estimate unclear | Narrowest reading of the prompt (default `qrun.py plan`), state it, start |
-| Draft row without steps, stale row | Write or rewrite the steps in the `.qb`, run it |
+| Run scope or time estimate unclear | Narrowest reading of the prompt (the named rows only), state it, start |
+| Draft row without steps, stale row | Write or rewrite the steps in the run's batch `.qb`, run it |
 | Offline check fails at preflight | Fix it if it is tooling; otherwise log it as a finding and run |
 | Jar missing, or the pin check refuses a jar | `DROPJARS` for a jar the rows do not need; otherwise defer those rows |
 | Our jar fails the boot | Finding and TODO row; run every row that can run without that jar (run default 10) |
@@ -97,8 +98,8 @@ Always keep: `*_res/` dirs, verdicts, row logs, shots, `drive/` state, plans, id
 `summary.*`, `ticks.tsv` and reports.
 
 Never delete: the current run's data that a pending step, boot or judge still reads; anything another live session owns
-(RUNNER.md, running drive); a folder a queued row, batch or tool names by path as input (grep
-`feature_writeup/testing/rows/` and `tools/` first; a fixture that a script rebuilds may go); `perf/incoming/`,
+(RUNNER.md, running drive); a folder a batch or tool names by path as input (grep
+`tools/` first; a fixture that a script rebuilds may go); `perf/incoming/`,
 `perf/recordings/`, `perf/reports/`, `perf/overall/`; `saves/`, `mods/`, `jar_archive/`, `deploy/`, `test_captures/`,
 the instance's `logs/` and `crash-reports/`, other ATLauncher instances, and anything git tracks.
 
@@ -106,40 +107,26 @@ By hand (step 4, or when the tool cannot run): write the paths to `perf/runs/<ru
 delete those paths only (no trailing slash on a symlink; never follow links), and note free space before and after in
 the run notes. If the list is used up and space is still short, run the steps that fit, defer the rest and report it.
 
-## Part A: queue (write or refresh rows, nothing booted)
+## Part A: tests and batch rows
 
-Use when a change needs a live check, or for "write scratch tests (but don't run them)", "ensure the queue is up to
-date", "collect queued tests".
+No standing queue (the scratch queue and its `.qb` rows were removed 2026-12-01). A change that needs a live check
+gets a test in its feature writeup's test list (`PREFIX-NN`, prefix from
+[test_prefix_index.md](../../../feature_writeup/testing/test_prefix_index.md)) and the open tier in its TODO row's
+`tests` field; a UI or tooltip check also gets a line in
+[user_checks.md](../../../feature_writeup/testing/user_checks.md). Nothing is booted for that.
 
-1. **Now or queue.** For each feature you changed, give the user 2 to 4 lines: "test now" (can break boot: mixin,
-   registry, startup script, worldgen registry; hard to debug without this session's context; others depend on it;
-   tiny and isolated) or "queue" (plain behavior check; covered by a headless harness; fits a world group already
-   queued; debuggable from the writeup). The user decides; silence = queue.
-2. **Where.** Rows are data (plan_process_overhaul.md P2.1): a new `@@section` in
-   `feature_writeup/testing/rows/<CODE>.qb` (a new file for a new code; key = the file's highest + 1). Fields:
-   `@@title <SQ-CODE> <Feature>, <date> ([writeup](../x.md) section N, TODO `family #n`)`, `@@date`, `@@jars` (own
-   mod ids the rows test: they drive `qrun.py plan`), `@@sources` (the writeup and source paths the rows were written
-   from: they drive the stale lint), `@@code` (every file or folder implementing what the rows test; verify mode skips
-   the rows after a new build while none changed, so list shared code they depend on, and leave it out when unsure), `@@owns` (the central files the rows test
-   directly, such as a recipe-helper section's `neoCraftHelper.js`: check mode still counts them; `PATH#KEY,KEY` limits a
-   shared file to the lines naming the rows' config keys or tags in check mode; a row's own `@code` replaces the
-   section's),
-   `@@tier` (T2 default; T1 = a jar's smoke rows, T3 = release gate), `@@phase`
-   (run order, step 6: `worldgen` for a section that tests world generation; a single row overrides with `@phase
-   worldgen` when it uses `locate` / `cdevplace` / `place` or needs a fresh world, `@phase long` for pregen, perf suite,
-   resource pack bench or a row over 30 min; client rows need no tag), one `@@text`
-   intro line naming the jar or config state it targets, then `@@table` (or `@@table world` when the second column
-   names the world a row needs) and the rows. Format: `qrows.py` docstring.
-   (`qrows.py render` and scratch_queue.md were removed 2026-12-01.) Rows the owner wants first: say so in the hand-over (`qrun.py plan --code CODE`).
-3. **Row format**: `## ID | short title`, then the table cells `@group`, `@commands`, `@pass`, `@fails` (one line
+Batch rows are written only for a run the owner asks for (part B), into
+`tools/scratch_query/batches/r<MMDD>/<name>.qb` (format: `qrun.py` and `qrows.py` docstrings; `@@section`, `@@title`,
+`@@jars`, `@@phase`, `@@prep`, `@@modset` work as before). Rows the owner wants first: say so in the run plan.
+
+1. **Row format**: `## ID | short title`, then the table cells `@group`, `@commands`, `@pass`, `@fails` (one line
    each, as `| ID | Group | Commands | Pass | If it fails |` shows them), then the row's qrun steps. Write the steps
    now when you can (they are written once and every later run uses them); otherwise `@draft <why>` and the first
-   runner writes them. `@owner true` for design-feel rows only the owner judges (playtest list).
-   - ID: `SQ-<CODE>-NN` server, `CQ-<CODE>-NN` client (needs a window or a real player). `<CODE>` is the feature's prefix from
-     [test_prefix_index.md](../../../feature_writeup/testing/test_prefix_index.md) (a new feature adds its row there first);
-     continue its numbering.
-   - Group: a world group from the queue's "World groups" table (A superflat, B normal world, B-nether, ...) or
-     `client`. Worldgen-registry changes need a fresh world: say so.
+   runner writes them. `@owner true` for design-feel rows only the owner judges.
+   - ID: the writeup test id it runs (`PREFIX-NN`), or `SQ-<CODE>-NN` server / `CQ-<CODE>-NN` client for a run-only
+     row (`<CODE>` from test_prefix_index.md).
+   - Group: a world group (A superflat, B normal world, B-nether, ...; see the latest bulk run doc) or `client`.
+     Worldgen-registry changes need a fresh world: say so.
    - Commands: exact console commands, probe commands, config edits (`qrun.py toml ...`). A new probe script goes in
      `tools/` and the row names it.
    - Pass: checkable facts (log regex, count, value), so `qrun.py` can judge it. Things only a person can judge are
@@ -160,23 +147,12 @@ date", "collect queued tests".
      qmodset.py docstring); a new set is a new manifest, not a new shell script. A jar that must report another
      version (a gate test) is rewritten by `@@prep run python3 "$INST/tools/scratch_query/jar_modver.py" "mods/X-*.jar" V`
      (a copy renamed over the hard link; SQ-CMV-03).
-4. **Index it.** Test IDs into the feature writeup's test list; README status "built, scratch test queued"; the TODO
-   row names the IDs. `qrun.py lint feature_writeup/testing/rows/<CODE>.qb` (batch lint plus stale rows and dead ids,
-   `qrowlint.py`); fix every E. The rows file is the batch: no separate copy in `batches/`.
-5. **Refresh** ("is the queue up to date"): compare `kubejs/assets/creativecommon/changelog/unreleased.md`,
-   recently changed writeups and the latest run doc with the queue. Every player-visible bullet has a row;
-   `python3 tools/scratch_query/qprescreen.py --plan-json PLAN` sorts a plan's rows into probable batch faults,
-   risks and stale rows (fix the probable ones first);
-   `python3 tools/scratch_query/qrowlint.py` lists rows whose sources changed after they were reviewed (rewrite them,
-   then set `@reviewed <date>` on the row or `@@reviewed` on the section) and ids gone from the dumps; superseded rows
-   get `@superseded <replacement>`; ids a row names on purpose although the dumps lack them (a negative test's
-   removed ids, an old-jar boot's old ids, ids registered after the last `/dumpall`) go in `@absent <ids> (why)`,
-   which `qrowlint.py` skips; results stay in the run docs and verdict files, never the rows.
-   Update the "Jars in `mods/` now" line from `ls -l mods/` and the build outputs.
+2. **Lint**: `qrun.py lint BATCH` (batch lint plus stale rows and dead ids, `qrowlint.py`); fix every E. Results stay
+   in the run doc and verdict files, never in the rows.
 
 ## Part B: run
 
-Use for "execute the scratch queue", "scratch test phase N of X", "run the worldgen rows". The prompt sets the scope;
+Use for "scratch test X", "scratch test phase N of X", "run the tests of these rows". The owner's prompt sets the scope;
 everything below is the default unless the prompt says otherwise.
 
 ### Run defaults
@@ -189,7 +165,7 @@ everything below is the default unless the prompt says otherwise.
    rows, and continue. A fault confined to one row: `BATCH-FAULT` (B4), carry on. Same fault twice after fixes:
    defer the rows it hits and continue with the rest (rule 10).
 2. **Fix only the environment; analyze the rest later.** Allowed edits: `tools/` (scratch tooling), the row steps in
-   `.qb` and run batches, and the scratch `srv/`/`OUT` (props, tomls, jars, world). Not allowed to make a row pass or
+   the run's batches, and the scratch `srv/`/`OUT` (props, tomls, jars, world). Not allowed to make a row pass or
    to clear a blocker: anything under `development/`, `kubejs/`, `data/`, `configs_edited/`, tracked `config/`, or
    any other pack code or content. A product bug (wrong behavior, a FAIL with the environment sound, a boot crash
    from our jars) is a finding: log it with evidence (test ID, log lines, suspected file), add a TODO row, run the
@@ -202,15 +178,13 @@ everything below is the default unless the prompt says otherwise.
    `CE_PERF=0`), clients get `jcmd <pid> JFR.dump` before they close, `report` without `--prune`. A short targeted run
    (one feature or one carve) may skip the perf session; say so in its run notes.
 5. **Dumps and generators first** when any row or TODO needs them: `/dumpall` early, copy back only the server-safe
-   dumps (queue setup notes), run the generators the user named.
-6. **Order** (owner, 2026-11-18): queue "Priority run" first, then server rows cheapest first, then any long
-   operation (pregen, perf suite, resource pack bench) that a pending change is waiting on (a TODO row in Testing or a
-   queued row that needs its result), then worldgen rows (fresh world per group), then client rows, then the remaining
-   long operations. `qrun.py plan` and `drive` print and run in this order from each row's phase (`@@phase` /
-   `@phase` in the .qb; a `long` row becomes `longwait` when a Testing TODO row's queue column cites it).
-   Pinned owner notes at the top of
-   the queue override this (for example "client rows wait for wave 8").
-7. **Cheap extras**: a queued row that fits the world and jars already up may run alongside; log it.
+   dumps (setup notes in the latest bulk run doc), run the generators the user named.
+6. **Order** (owner, 2026-11-18): the rows the owner named first first, then server rows cheapest first, then any long
+   operation (pregen, perf suite, resource pack bench) that a pending change is waiting on (a TODO row in Testing that
+   needs its result), then worldgen rows (fresh world per group), then client rows, then the remaining
+   long operations. `qrun.py drive` runs in this order from each row's phase (`@@phase` / `@phase` in the batch). The owner's prompt
+   overrides this (for example "client rows wait for wave 8").
+7. **Cheap extras**: a test of a Testing TODO row that fits the world and jars already up may run alongside; log it.
 8. **Skip waits**: `/cdevtest tickwarp N` (full ticks back to back), `/cdevtest randomtick BOX N` (no player needed),
    `/time add`, `gamerule randomTickSpeed`, shorter config intervals in the srv toml (`qrun.py toml`)
    instead of sleeping. 1.19.2 has no `/tick` command (tickwarp replaces it).
@@ -256,8 +230,7 @@ everything below is the default unless the prompt says otherwise.
   (real copies, `OUT/pinned.json`; `qpin.py`); `qrun.py run` refuses a server whose own jars are links, changed after
   prep, or lack a mod_sides.md row. `--no-pin` only when the owner's prompt allows it (never ask mid-run); it is
   recorded in every verdict file.
-- Read the queue header (pinned notes, newest additions), its "World groups" and setup notes, and the latest run
-  doc's notes.
+- Read the latest run doc's notes, and the world groups and setup notes of the latest bulk run doc.
 - **Pre-screen the plan before the first boot**: `qprescreen.py --plan-json PLAN` (or `qprescreen.py RUN` for a
   drive already planned) lints every step with its own row selection and sorts findings into likely (unset
   captures, unloaded coordinates, dead ids, retired `/zq` output, any E), risk and stale. Fix the likely rows first
@@ -266,31 +239,22 @@ everything below is the default unless the prompt says otherwise.
 
 ### B2. Plan
 
-- **Bulk run** (most of the queue): new `scratch_run_<YYYY-MM-DD>.md` with sections `0. Performance capture`,
+- **Bulk run** (many features): new `scratch_run_<YYYY-MM-DD>.md` with sections `0. Performance capture`,
   `1. Scope` (taken and not taken), `2. Tools`, `3. Jars` (table: jar, `mods/`, build/libs, rows that need it),
-  `4. Order` (step, setup, run, time estimate), `5. Row map` (queue section, rows, batch), `6. After the run`,
+  `4. Order` (step, setup, run, time estimate), `5. Row map` (TODO row, test ids, batch), `6. After the run`,
   `7. Run notes`, `8. Final verdicts`. Model: [scratch_run_2026-10-31.md](../../../feature_writeup/testing/scratch_run_2026-10-31.md).
 - **Targeted run** (one feature, phase or carve): a new section in today's run doc (or a new doc): owner request,
   batches, results dir, jars, boots, then the verdict table. Model: scratch_run_2026-11-01.md sections 6 and 7.
-- **What to run: `qrun.py plan`** (qplan.py docstring). Default: T1 smoke rows of every own jar whose stamp changed
-  since its rows last passed, plus the T2 rows whose code or sources changed. Three modes: `--check` (least strict) also ignores
-  the central files of `tools/scratch_query/central_files.csv` (dicts, shared helpers, mixin lists, config and entry
-  classes, build files) unless a section lists them in `@@owns`; `--verify` (default) leaves out
-  passed rows that only have a new jar build (state `jar-only`: every `@@code` path unchanged); `--full` runs them too,
-  only when the owner asks. A row a reviewer judged unaffected by the changes since its PASS: `qrun.py accept ID ...
-  --reason TEXT` (the planner then compares against that point). A row without `@@code` is planned after any new build. `--never` / `--failed` add those rows;
-  `--all` (whole queue) only when the owner asks; `--release` = T3 rows + T1 of every jar + `qrun.py playtest` (owner
-  checklist). It prints one `qrun.py run OUT rows/<CODE>.qb RES --rows ...` per section, the drafts that need steps
-  first (write them into the .qb once) and the stale rows to rewrite first. `qrun.py states` shows row states.
-- **Rows files are the batches**: `qrun.py run OUT feature_writeup/testing/rows/<CODE>.qb RES --rows ...`
-  (`--section K`, `--tier T1`). Run-only setup (fixtures, world prep rows) still goes in
-  `tools/scratch_query/batches/r<MMDD>/*.qb`. Multi-boot server runs: `qrun.py drive start RUN [plan options]`
-  (qdrive.py: one prep + boot per section and world group, state in `perf/runs/RUN/drive/`, RUNNER.md kept current,
-  `drive resume RUN` after a dead runner, a watchdog stops the server if the driver dies). Results:
-  `perf/runs/<run id>/`. Before any boot, `qrun.py lint BATCH` (codes in `qlint.py`; fix every E, read the W) and,
-  for a review by a second agent, `qrun.py dry BATCH` (commands with vars substituted, lint inline, time estimate).
-  A rerun with `--rows` / `--from`: lint with the same selection (it reports captures and markers in skipped rows);
-  `--res RES` of an earlier run tests each waitlog against the replies earlier rows really got.
+- **What to run**: the scope the owner names: TODO rows (`python3 tools/todo.py find ...`; open tiers in `tests`,
+  test needs in `log`), their writeup test lists, and [user_checks.md](../../../feature_writeup/testing/user_checks.md)
+  lines for client rows. Write the batch (part A), `qrun.py lint BATCH` (codes in `qlint.py`; fix every E, read the W)
+  and, for a review by a second agent, `qrun.py dry BATCH` (commands with vars substituted, lint inline, time
+  estimate). Run it: `qrun.py run OUT BATCH RES --rows ...` (`--section K`, `--tier T1`); multi-boot server runs:
+  `qrun.py drive start RUN --plan-json PLAN` (qdrive.py: one prep + boot per section and world group, state in
+  `perf/runs/RUN/drive/`, RUNNER.md kept current, `drive resume RUN` after a dead runner, a watchdog stops the server
+  if the driver dies). Results: `perf/runs/<run id>/`. A rerun with `--rows` / `--from`: lint with the same selection
+  (it reports captures and markers in skipped rows); `--res RES` of an earlier run tests each waitlog against the
+  replies earlier rows really got.
 - Tell the user the scope and the time estimate in 3 to 6 lines, then start without waiting.
 
 ### B3. Execute
@@ -347,17 +311,16 @@ fills LOOKs; a row with shots gets PASS / FAIL only from the owner (`--by owner`
 
 ### B5. Write back
 
-1. Queue: one Run log entry at the top of "Run log" (run id, worlds, seed, perf session, jars, counts, link to the run
-   doc); update the header's "Latest" pointer; results stay out of the rows.
-2. Feature writeups: results into each test list; README status "built, scratch server PASSED" where all rows passed.
-3. FAILs and found bugs: TODO rows (family table) with the test ID; fixes that change behavior wait for the owner.
-4. New gotchas: add them to [gotchas.md](gotchas.md) under their topic (not memory).
-5. `perf_session.sh stop` and `report` (no server up while it parses); perf summary path in the Run log entry.
+1. TODO rows: one `python3 tools/todo.py log ID "..."` per row tested (run id, test ids, result, link to the run doc);
+   a tier that passed gets its `+` (`todo.py set ID tests=...`). Results stay out of batches and user_checks.md.
+2. FAILs and found bugs: TODO rows (`todo.py add`) with the test ID; fixes that change behavior wait for the owner.
+3. New gotchas: add them to [gotchas.md](gotchas.md) under their topic (not memory).
+4. `perf_session.sh stop` and `report` (no server up while it parses); perf summary path in the run doc.
 
 ### B6. Hand over
 
 Counts (PASS / FAIL / LOOK left / deferred), the FAILs with one line each, what is deferred and why, which client or
-hand steps remain for the user (exact CQ IDs), and any jar the rows need that is not in `mods/`. Then every question
+hand steps remain for the user (exact test IDs), and any jar the rows need that is not in `mods/`. Then every question
 held back during the run (behavior and feature decisions), each with its evidence, and any refused command.
 
 ### B7. Release

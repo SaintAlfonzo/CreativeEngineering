@@ -23,19 +23,31 @@ how many ledger rows would change, and writes nothing (plan_process_overhaul.md 
 break the same way every run: shortest path, then name.
 
     python3 tools/texture_provenance.py [--write] [--transcripts DIR]
+    python3 tools/texture_provenance.py --commits [BASE]   # FAIL: a texture added or changed since BASE has no row
+    python3 tools/texture_provenance.py --backlog          # own-mod textures with no row, from the ledger
     python3 tools/texture_provenance.py --sheet swap,redo OUT.png              # contact sheet from the ledger
     python3 tools/texture_provenance.py --sheet confirm:edited,unmatched OUT.png
+
+Rows are required (texture_sources.md section 1): every texture added or changed under development/ or kubejs/assets/
+needs a sources.csv row (source, tool and its arguments, use), copies included. `--commits` checks that for every
+commit after BASE (default BASELINE below, the rule's start, 2026-12-01) plus uncommitted and untracked files, using
+git only (fast; check_all `texture_rows`). The backlog is the textures made before the rule that are neither a pixel
+copy (the ledger names their upstream file) nor covered by a row; the ones whose source could not be found are listed
+for the owner in texture_sources/source_unknown.csv and counted apart. --write and the check print both counts.
 
 Statuses: ok | redo (AI transform of human art: redo with the owner's tools from the recorded source) |
 swap (AI art: replace with human art) | confirm (no evidence either way: owner to say). Needs Pillow.
 """
-import argparse, fnmatch, glob, hashlib, io, json, os, re, sys, zipfile
+import argparse, fnmatch, glob, hashlib, io, json, os, re, subprocess, sys, zipfile
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOC = os.path.join(ROOT, 'feature_writeup', 'texture_sources')
 SOURCES = os.path.join(DOC, 'sources.csv')
 LEDGER = os.path.join(DOC, 'ledger.csv')
+UNKNOWN = os.path.join(DOC, 'source_unknown.csv')
+BASELINE = '819129056'   # textures added or changed after this commit need a sources.csv row (slim-down session 4)
+TEX = re.compile(r'^(development/.+|kubejs/assets/.+)/textures/.+\.png$')
 LEDGER_HEAD = ['path', 'pixel_class', 'pixel_match', 'pixel_detail', 'transcript', 'origin', 'source', 'tool',
 			   'used_for', 'status', 'note']
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -209,6 +221,46 @@ def load_sources():
 	return rows
 
 
+def own_texture(rp):
+	return bool(TEX.match(rp)) and not re.search(r'/(build|bin|run|jar_archive)/', rp)
+
+
+def covered(rp, src):
+	return next((r for r in src if fnmatch.fnmatch(rp, r[0])), None)
+
+
+def unknown_list():
+	return {r[0] for r in table_io.read(UNKNOWN)[2]} if os.path.isfile(UNKNOWN) else set()
+
+
+def backlog(ledger_rows, src):
+	"""(open, listed): own textures with no sources.csv row that are not pixel copies; listed = in source_unknown.csv."""
+	listed = unknown_list()
+	rows = [r for r in ledger_rows if not covered(r[0], src) and r[1] != 'copy']
+	return [r for r in rows if r[0] not in listed], [r for r in rows if r[0] in listed]
+
+
+def git(*a):
+	return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
+
+
+def check_commits(base):
+	"""Every texture added or changed after base (commits, working tree, untracked) has a sources.csv row."""
+	changed = set()
+	for line in git('diff', '--name-status', '--diff-filter=ACMR', base, '--', 'development', 'kubejs/assets'):
+		parts = line.split('\t')
+		changed.add(parts[-1])
+	changed |= set(git('ls-files', '--others', '--exclude-standard', '--', 'development', 'kubejs/assets'))
+	changed = sorted(p for p in changed if own_texture(p) and os.path.isfile(os.path.join(ROOT, p)))
+	src = load_sources()
+	missing = [p for p in changed if not covered(p, src)]
+	for p in missing:
+		print('FAIL %s: added or changed since %s with no row in %s' % (p, base, os.path.relpath(SOURCES, ROOT)))
+	print('texture rows: %d texture(s) added or changed since %s, %d without a row: %s'
+		  % (len(changed), base, len(missing), 'FAIL' if missing else 'OK'))
+	return 1 if missing else 0
+
+
 def auto(cls, match, ev):
 	if cls == 'copy':
 		return ('vanilla' if '1.19.2.jar' in match else 'upstream'), 'ok', ''
@@ -227,7 +279,20 @@ def main():
 		re.sub(r'[^A-Za-z0-9]', '-', os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
 	ap.add_argument('--sheet', nargs=2, metavar=('STATUS', 'OUT'))
 	ap.add_argument('--write', action='store_true', help='write the ledger (default: check only)')
+	ap.add_argument('--commits', nargs='?', const=BASELINE, metavar='BASE',
+					help='FAIL when a texture added or changed since BASE has no sources.csv row (git only, fast)')
+	ap.add_argument('--backlog', action='store_true', help='list own textures with no row, from the ledger (fast)')
 	a = ap.parse_args()
+
+	if a.commits:
+		return check_commits(a.commits)
+	if a.backlog:
+		open_, listed = backlog(table_io.read(LEDGER)[2], load_sources())
+		for r in open_:
+			print('backlog %s (%s, lead %s)' % (r[0], r[1], r[2] or 'none'))
+		print('backlog: %d open, %d listed in %s (source not found)' % (len(open_), len(listed),
+																		 os.path.relpath(UNKNOWN, ROOT)))
+		return 1 if open_ else 0
 
 	if a.sheet and os.path.isfile(LEDGER):
 		return sheet(a.sheet[0], a.sheet[1])
@@ -248,7 +313,7 @@ def main():
 		for rp in sorted(own):
 			cls, match, detail = classify(idx, rp)
 			e = ev.get(os.path.basename(rp)[:-4], set())
-			row = next((r for r in src if fnmatch.fnmatch(rp, r[0])), None)
+			row = covered(rp, src)
 			if row:
 				origin, source, tool, use, status, note = row[1:]
 			else:
@@ -257,6 +322,8 @@ def main():
 			counts[status] = counts.get(status, 0) + 1
 			out.append([rp, cls, match, detail, '+'.join(sorted(e)), origin, source, tool, use, status, note])
 	counts_s = ' '.join(f'{k}={v}' for k, v in sorted(counts.items()))
+	open_, listed = backlog(out, src)
+	counts_s += ' | backlog: %d open, %d source not found (source_unknown.csv)' % (len(open_), len(listed))
 	if a.write:
 		table_io.write(LEDGER, LEDGER_HEAD, out)
 		print('ledger:', os.path.relpath(LEDGER, ROOT), counts_s)
@@ -294,4 +361,4 @@ def sheet(status, out):
 
 
 if __name__ == '__main__':
-	main()
+	sys.exit(main())

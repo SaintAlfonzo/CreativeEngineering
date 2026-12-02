@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Acceptance checks of the process slim-down (feature_writeup/todo/prompt_process_slimdown.md).
 
-Usage: python3 tools/slimdown_check.py rules|todo|plans
+Usage: python3 tools/slimdown_check.py rules|todo|plans|textures
   rules  CLAUDE.md length, every link in CLAUDE.md resolves, every agent note is linked from the table of contents
          (feature_writeup/agent_notes/README.md), and no skill or agent file names a CLAUDE.md section that is gone.
   todo   session 2: todo.csv holds every row of todo/rows_old/*.csv once with every field unchanged and `category` =
@@ -14,6 +14,11 @@ Usage: python3 tools/slimdown_check.py rules|todo|plans
          the hash taken before the move; old_plans_need_execute/README.md lists every file of its folder; the scratch
          queue (.qb rows, scratch_queue.md, its rendering) is gone. Prints the count of broken relative links inside the
          moved plans (not fixed by rule).
+  textures  session 4: `texture_provenance.py --commits` passes; the ledger lists every own texture on disk; the
+         backlog (own textures with no sources.csv row that are not pixel copies) is empty apart from
+         texture_sources/source_unknown.csv, whose files exist and have no row; every backfill row names a source that
+         exists on disk; every check in testing/user_checks.md carries a TODO row id or a link that resolves, and no
+         run result; CLAUDE.md "Done means" points at texture_sources.md; the scratch-test skill has no queue-row steps.
 Exit 0 when every check passes, 1 otherwise.
 """
 import re
@@ -290,8 +295,94 @@ def check_plans():
 	return errs
 
 
+def source_exists(label):
+	import io
+	import zipfile
+	parts = label.split('!')
+	if len(parts) == 1:
+		return (ROOT / label).is_file()
+	try:
+		z = zipfile.ZipFile(ROOT / parts[0])
+		for inner in parts[1:-1]:
+			z = zipfile.ZipFile(io.BytesIO(z.read(inner)))
+		z.getinfo(parts[-1])
+		return True
+	except (KeyError, zipfile.BadZipFile, OSError):
+		return False
+
+
+def check_textures():
+	import csv
+	import fnmatch
+	sys.path.insert(0, str(ROOT / 'tools'))
+	import table_io
+	import texture_provenance as tp
+	errs = []
+	r = subprocess.run([sys.executable, 'tools/texture_provenance.py', '--commits'], cwd=ROOT, capture_output=True,
+					   text=True)
+	if r.returncode:
+		errs.append('texture_provenance.py --commits: ' + r.stdout.strip().splitlines()[-1])
+	ledger = table_io.read(tp.LEDGER)[2]
+	on_disk = {str(p.relative_to(ROOT)) for base in ('development', 'kubejs/assets')
+			   for p in (ROOT / base).glob('**/textures/**/*.png') if tp.own_texture(str(p.relative_to(ROOT)))}
+	in_ledger = {x[0] for x in ledger}
+	if on_disk != in_ledger:
+		errs.append('ledger.csv is stale (%d on disk not in it, %d in it not on disk): run texture_provenance.py --write'
+					% (len(on_disk - in_ledger), len(in_ledger - on_disk)))
+	src = tp.load_sources()
+	open_, listed = tp.backlog(ledger, src)
+	for x in open_:
+		errs.append('backlog: %s has no sources.csv row and is not listed in source_unknown.csv' % x[0])
+	for p in sorted(tp.unknown_list()):
+		if not (ROOT / p).is_file():
+			errs.append('source_unknown.csv: %s does not exist' % p)
+		elif tp.covered(p, src):
+			errs.append('source_unknown.csv: %s now has a sources.csv row; drop it from the list' % p)
+	backfill = [x for x in src if x[6].startswith('backfill 2026-12-01')]
+	for x in backfill:
+		if not x[2] or not source_exists(x[2]):
+			errs.append('sources.csv backfill row %s: source %r not found on disk' % (x[0], x[2]))
+		if not any(fnmatch.fnmatch(p, x[0]) for p in on_disk):
+			errs.append('sources.csv backfill row %s matches no texture' % x[0])
+	with open(ROOT / 'feature_writeup' / 'todo' / 'todo.csv', newline='', encoding='utf-8') as fh:
+		ids = {row['id'] for row in csv.DictReader(fh)}
+	uc = ROOT / 'feature_writeup' / 'testing' / 'user_checks.md'
+	n = 0
+	for ln, line in enumerate(uc.read_text(encoding='utf-8').splitlines(), 1):
+		if not line.startswith('- **'):
+			continue
+		n += 1
+		ref = line.rsplit(' | ', 1)[-1] if ' | ' in line else ''
+		m = re.fullmatch(r'`([^`]+)`', ref.strip())
+		lm = LINK.fullmatch(ref.strip())
+		if m:
+			if m.group(1) not in ids:
+				errs.append('user_checks.md:%d row id %s is not in todo.csv' % (ln, m.group(1)))
+		elif lm:
+			if resolve(uc, lm.group(1)) is None:
+				errs.append('user_checks.md:%d link %s does not resolve' % (ln, lm.group(1)))
+		else:
+			errs.append('user_checks.md:%d has no row id or writeup link at the end' % ln)
+		if re.search(r'\b(PASSED|FAILED) 20\d\d-', line):
+			errs.append('user_checks.md:%d holds a run result' % ln)
+	for _, t in links(uc):
+		if not t.startswith('#') and resolve(uc, t) is None:
+			errs.append('user_checks.md: link %s does not resolve' % t)
+	claude = CLAUDE.read_text(encoding='utf-8')
+	done = claude[claude.find('## Done means'):]
+	if 'texture_sources.md' not in done:
+		errs.append('CLAUDE.md "Done means" has no pointer to texture_sources.md')
+	skill = (ROOT / '.claude' / 'skills' / 'scratch-test' / 'SKILL.md').read_text(encoding='utf-8')
+	for pat in ('Part A: queue', 'testing/rows/<CODE>.qb', 'qrun.py plan', 'Index it.'):
+		if pat in skill:
+			errs.append('scratch-test skill still has the queue-row step %r' % pat)
+	print('textures: %d backfill rows, backlog %d open, %d source not found; user_checks.md %d checks'
+		  % (len(backfill), len(open_), len(listed), n))
+	return errs
+
+
 def main(argv):
-	checks = {'rules': check_rules, 'todo': check_todo, 'plans': check_plans}
+	checks = {'rules': check_rules, 'todo': check_todo, 'plans': check_plans, 'textures': check_textures}
 	if len(argv) != 2 or argv[1] not in checks:
 		print(__doc__.strip())
 		return 2

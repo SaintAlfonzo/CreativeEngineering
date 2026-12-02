@@ -5,6 +5,12 @@ Forge 1.19.2 modpack (KubeJS + in-tree Java mods). Repo root is the ATLauncher i
 **Subsystem notes:** [table of contents](feature_writeup/agent_notes/README.md) (layout, mechanics, gotchas, crash
 causes). Before changing a subsystem, grep the table of contents for it and read the linked notes.
 
+**Process (2026-12-01):** every change is one row in `feature_writeup/todo/todo.csv` (via `tools/todo.py`); a plan is
+only a small status file or a design doc, made for ordered or multi-session work. Writeups, test lists and the
+changelog bullet update at plan or feature finish. Live checks are writeup tests plus the row's `tests` tier (no
+scratch queue); UI and tooltip checks also go in `feature_writeup/testing/user_checks.md`. Every new or altered texture
+gets a `sources.csv` row.
+
 ## Glossary and processes
 
 Shorthand the user and docs use (spell out in player-facing text and changelog bullets):
@@ -37,8 +43,8 @@ user asks for one, follow its skill.
 - **Textures: human art or the owner's tools only.** Never draw, generate or pixel-edit a texture, pick its palette, or
   transform it with an ad-hoc script. Allowed: copy human art (upstream, vanilla, owner's), or run
   `textureswapper/palette_swap.py` / `combine_tex.py` / `scale_tex.py` / `upscale_sprites.py` on a source and palette
-  the owner picked (ask when not given). Every derived texture gets a row in
-  `feature_writeup/texture_sources/sources.csv` (source, tool, use) in the same session; rerun
+  the owner picked (ask when not given). Every new or altered texture (copies too) gets a row in
+  `feature_writeup/texture_sources/sources.csv` (source, tool and its arguments, use) in the same session; rerun
   `python3 tools/texture_provenance.py --write`. Rule and audit: [texture_sources.md](feature_writeup/texture_sources.md).
 - **Tables are CSV** (header row, UTF-8, Python `csv` or `tools/table_io.py`); no new TSV files.
 - Hand-edited config: also copy it to `configs_edited/root_config/<same path>` (or `server_config/`).
@@ -106,4 +112,6 @@ user asks for one, follow its skill.
   ports get no bullet. Run `python3 tools/changelog_lint.py` after editing; say in the hand-over whether a bullet was
   added. Before any distribution, a review pass rewrites `unreleased.md` (merge, reword, drop bullets for reverted
   changes), then `changelog_lint.py` (skill `release`).
+- **Textures:** a source row per new or altered texture, checked by check_all `texture_rows`:
+  [texture_sources.md](feature_writeup/texture_sources.md).
 - Hand over with the exact test IDs to run in game, and any jar still waiting to be copied to `mods/`.

@@ -47,8 +47,14 @@ were preview and contact sheets only.
   Test: `tools/test_palette_swap.sh` (in `check_all.py`).
 - Not allowed: AI-drawn pixels, AI-chosen palettes or ramps, and one-off AI scripts that transform pixels themselves
   (hue shifts, brightness maps, greyscale splits) instead of going through the tools above.
-- Every texture that is not a plain upstream copy gets a row in `sources.csv` in the same session: source file(s) and
-  jar, tool, and what it is used for. Rerun `python3 tools/texture_provenance.py --write` after adding or changing textures.
+- Every new or altered texture the pack or its mods use or distribute (human-made, copied or derived) gets a row in
+  `sources.csv` in the same session: source file(s) and jar, tool and its arguments, and what it is used for. Rerun
+  `python3 tools/texture_provenance.py --write` after adding or changing textures.
+- Enforced since 2026-12-01: `texture_provenance.py --commits` (check_all `texture_rows`, git only) FAILs when a texture
+  under `development/` or `kubejs/assets/` added or changed after commit 819129056 has no row. Older textures: pixel
+  copies are covered by the ledger's match; the rest were backfilled (240 rows, notes "backfill 2026-12-01", source by
+  pixel test plus a name or shared-pixel rule, tool not recorded); the 93 whose source was not found are listed for the
+  owner in [source_unknown.csv](texture_sources/source_unknown.csv), kept as they are. `--backlog` lists any left.
 
 ## 2. Statuses and what to do
 
@@ -145,5 +151,7 @@ Every owned-tool texture's source, tool and use is in `sources.csv` (families) a
 
 ## 8. History
 
+- 2026-12-01: rows required for every new or altered texture, commit check, backlog backfill and the unknown-source
+  list (process slim-down session 4, [report](todo/slimdown_report_4.md)).
 - 2026-11-13: texture rule set by the owner; `tools/texture_provenance.py`, ledger, sources table, sheets. Owner
   flagged the echo tools and the calamari crate: echo tools swap, glowing crate redo, plain crate is upstream.
