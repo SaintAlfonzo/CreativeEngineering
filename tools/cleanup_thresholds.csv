@@ -16,5 +16,4 @@ build_libs_extra_jars,0,one versioned jar per project in build/libs (jarstamp.py
 displaced_gb,2,jar_archive/displaced/ size
 deploy_missing_bullets,0,every DEPLOYED.json mark has a deploy.md History bullet (build_deploy.py --backfill-history)
 plans_all_complete_open,0,a plan whose rows are all Complete is closed
-feature_override_days,30,a hand status override is revisited after 30 days
 todo_unfiled_rows,0,open rows without a family go back to their family or to Complete

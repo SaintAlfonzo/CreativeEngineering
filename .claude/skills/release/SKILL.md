@@ -22,11 +22,12 @@ release); **Distant Horizons settings are player config**, never pushed after 1.
      against the finished plans and features of the release; merge bullets that became one change, reword to the 3.6
      rules, drop bullets for reverted or pulled changes, add a missing plan or feature bullet. Then
      `python3 tools/changelog_lint.py` clean.
-   - Release plan `feature_writeup/plan_<ver>.md` (if one exists) and README statuses current.
-   - No open TODO row says "Blocks the next release" (`grep -n "Blocks the next release" feature_writeup/todo/TODO.md`);
+   - Release plan `feature_writeup/plan_<ver>.md` (if one exists) and the README release table current.
+   - No open TODO row says "Blocks the next release" (`python3 tools/todo.py find "Blocks the next release" --open`);
      report any to the owner before staging.
 2b. **Clean-up pass** (plan_process_overhaul.md P3.6, D10), before staging. Run the fixers, then the report:
-   - `python3 tools/scratch_query/qrun.py archive --apply` (and the superseded sweep), then `python3 tools/status_index.py`;
+   - `python3 tools/scratch_query/qrun.py archive --apply` (and the superseded sweep), then
+     `python3 tools/scratch_query/qrows.py render`;
    - `python3 tools/build_deploy.py --backfill-history <versions>` for any `deploy_missing_bullets`;
    - `python3 tools/jarstamp.py prune`;
    - merge any "Found in rXXXX" section of the scratch-test gotchas into its topic; strip status words from agent
@@ -42,6 +43,5 @@ release); **Distant Horizons settings are player config**, never pushed after 1.
    `changelog/<ver>.md` and restarts `unreleased.md`.
 5b. **New server world only** (not an update): the pregen in `deploy/RUNBOOK.md` section 7 (Chunky, then
    `dh pregen`), before anyone joins. Remind the user when a release says the server starts a new world.
-6. **Docs**: release row in the plan / [README.md](../../../feature_writeup/README.md) release table; run
-   `python3 tools/status_index.py`: the snapshot records each own jar's stamp, so the shipped features derive DEPLOYED
-   by themselves (no hand edit). Never edit a deployed version's changelog file.
+6. **Docs**: release row in the plan / [README.md](../../../feature_writeup/README.md) release table; shipped TODO rows
+   get a `todo.py log ID "deployed <ver>"` entry. Never edit a deployed version's changelog file.

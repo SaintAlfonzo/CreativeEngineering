@@ -229,7 +229,7 @@ def git_times():
 	return times
 
 
-GEN_BLOCK_RE = re.compile(r'<!-- generated:status_index begin.*?<!-- generated:status_index end[^>]*-->', re.S)
+GEN_BLOCK_RE = re.compile(r'<!-- generated:(\w+) begin.*?<!-- generated:\1 end[^>]*-->', re.S)
 SECTION0_RE = re.compile(r'^\*\*README index entry, moved here[^\n]*(?:\n(?!\s*\n)[^\n]*)*', re.M)
 
 

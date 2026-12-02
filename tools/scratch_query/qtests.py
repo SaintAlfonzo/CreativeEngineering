@@ -102,10 +102,10 @@ def t20():
 		q = qrows.QUEUE.read_text().split('\n') + (arch.read_text().split('\n') if arch.exists() else [])
 		n = 0
 		for name, (f, sec) in qrows.sections_by_block().items():
-			i = next(k for k, l in enumerate(q) if l.startswith('<!-- generated:status_index begin %s ' % name))
-			j = q.index('<!-- generated:status_index end %s -->' % name, i)
+			i = next(k for k, l in enumerate(q) if l.startswith('<!-- generated:qrows begin %s ' % name))
+			j = q.index('<!-- generated:qrows end %s -->' % name, i)
 			got, want = q[i + 1:j], qrows.render(sec)
-			if sec['meta'].get('archived'):  # the archive block appends the verdict history (status_index.rows_views)
+			if sec['meta'].get('archived'):  # the archive block appends the verdict history (qblocks.rows_views)
 				got = got[:len(want)] if got[len(want):len(want) + 2] == ['', '**Verdict history** (archived %s):'
 																		% sec['meta']['archived']] else got
 			assert got == want, '%s differs from its .qb section' % name
@@ -288,7 +288,7 @@ def t23():
 		assert any(x[0] == 'E' and 'stale' in x[3] for x in fs), 'stale not an error when the source changed in session'
 		# P3.4 h: a change confined to a generated block or a section 0 status paragraph is not a source change
 		base = '# T\n\n## 0. At a glance\n\nText.\n'
-		gen = base + '<!-- generated:status_index begin x sha1=1 -->\n| a |\n<!-- generated:status_index end x -->\n'
+		gen = base + '<!-- generated:qrows begin x sha1=1 -->\n| a |\n<!-- generated:qrows end x -->\n'
 		sec0 = base.replace('Text.', '**README index entry, moved here 2026-11-16 (owner ruling D6).** Status: X\nmore\n\nText.')
 		assert qrowlint._status_free(gen) == qrowlint._status_free(base), 'generated block counted'
 		assert qrowlint._status_free(sec0) == qrowlint._status_free(base), 'section 0 paragraph counted'

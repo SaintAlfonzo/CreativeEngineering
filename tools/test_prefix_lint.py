@@ -29,7 +29,7 @@ DEF_MD = re.compile(r'^\s*(?:[-*] \[[ xX]\] )?\*\*~*([A-Z][A-Z0-9]{1,7})-(\d+[a-
 # `## SQ-X-01 (rewritten, I2)`); it reuses the id on purpose, so it is not a second definition
 RERUN = re.compile(r'\brerun\b|\(rewritten\b')
 DEF_QB = re.compile(r'^## ((?:SQ|CQ)-([A-Z][A-Z0-9-]*?)-(\d+[a-z0-9]*))\b')
-QUOTING = re.compile(r'^feature_writeup/(testing/|briefs/|plan_[^/]*\.md$|archive/|status/|todo/|agent_notes/|README\.md$|'
+QUOTING = re.compile(r'^feature_writeup/(testing/|briefs/|plan_[^/]*\.md$|open_decisions_[^/]*\.md$|archive/|status/|todo/|agent_notes/|README\.md$|'
 					 r'design_rules\.md$|reports?/)')
 # queue sections that log results of other sections' rows (their ids quote, they do not define)
 RESULTS = re.compile(r'^@@title (Run log|Results)\b')

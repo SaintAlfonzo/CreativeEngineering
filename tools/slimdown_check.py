@@ -2,13 +2,20 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Acceptance checks of the process slim-down (feature_writeup/todo/prompt_process_slimdown.md).
 
-Usage: python3 tools/slimdown_check.py rules
+Usage: python3 tools/slimdown_check.py rules|todo
   rules  CLAUDE.md length, every link in CLAUDE.md resolves, every agent note is linked from the table of contents
          (feature_writeup/agent_notes/README.md), and no skill or agent file names a CLAUDE.md section that is gone.
+  todo   session 2: todo.csv holds every row of todo/rows_old/*.csv once with every field unchanged and `category` =
+         the old file name; no tool, skill, agent, hook or CLAUDE.md still names a removed file or generator; no
+         `generated:status_index` block is left; a todo.py round trip (add, set, log, move, lint) on a scratch copy;
+         check_all has no status_index step.
 Exit 0 when every check passes, 1 otherwise.
 """
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -90,8 +97,134 @@ def check_rules():
 	return errors
 
 
+TODO = ROOT / 'feature_writeup' / 'todo'
+REMOVED_RE = re.compile(r'status_index|features\.csv|status/features|feature_status|todo/rows(?!_old)\b|\bTODO\.md'
+						r'|todo_migrate|status_seed|status_normalise_todo|migrate_tsv_csv')
+READER_GLOBS = [('tools', ('*.py', '*.sh')), ('.claude', ('*',))]
+
+
+def check_todo():
+	sys.path.insert(0, str(ROOT / 'tools'))
+	import table_io
+	import todo_rows
+	errors = []
+	old = []
+	for p in sorted((TODO / 'rows_old').glob('*.csv')):
+		for d in table_io.read_dicts(p):
+			d['_cat'] = p.stem
+			old.append(d)
+	new = todo_rows.load()
+	ids = [r['id'] for r in new]
+	dup = sorted({i for i in ids if ids.count(i) > 1})
+	if dup:
+		errors.append('ids on more than one row: %s' % ', '.join(dup[:10]))
+	if len(old) != len(new):
+		errors.append('row count: %d in rows_old, %d in todo.csv' % (len(old), len(new)))
+	by_id = {r['id']: r for r in new}
+	diff = 0
+	for o in old:
+		n = by_id.get(o['id'])
+		if n is None:
+			errors.append('row %s (%s.csv) missing from todo.csv' % (o['id'], o['_cat']))
+			continue
+		bad = [c for c in todo_rows.COLS if c != 'category' and o.get(c, '') != n.get(c, '')]
+		if n.get('category') != o['_cat']:
+			bad.append('category')
+		if bad:
+			diff += 1
+			if diff <= 10:
+				errors.append('row %s: fields differ: %s' % (o['id'], ', '.join(bad)))
+	# order: the merge kept each old file's order, files in name order
+	if [r['id'] for r in new] != [o['id'] for o in old]:
+		errors.append('todo.csv order is not the old files in name order, each in its own order')
+	print('todo: %d rows in rows_old (%d files), %d in todo.csv, %d unique ids, %d rows with a changed field'
+		  % (len(old), len(list((TODO / 'rows_old').glob('*.csv'))), len(new), len(set(ids)), diff))
+
+	readers = []
+	files = [ROOT / 'CLAUDE.md', ROOT / '.claude' / 'settings.json']
+	for top, pats in READER_GLOBS:
+		for pat in pats:
+			files += [f for f in (ROOT / top).rglob(pat) if f.is_file()]
+	for f in sorted(set(files)):
+		rel = str(f.relative_to(ROOT))
+		if rel == 'tools/slimdown_check.py' or '/batches/' in rel or '__pycache__' in rel:
+			continue
+		for n, line in enumerate(f.read_text(encoding='utf-8', errors='replace').splitlines(), 1):
+			if REMOVED_RE.search(line):
+				readers.append('%s:%d: %s' % (rel, n, REMOVED_RE.search(line).group(0)))
+	errors += ['still names a removed file or tool: ' + r for r in readers]
+	gone = [p for p in ('feature_writeup/todo/TODO.md', 'feature_writeup/status/features.csv', 'tools/status_index.py',
+						'tools/feature_status.py', 'feature_writeup/todo/rows') if (ROOT / p).exists()]
+	errors += ['not removed: ' + p for p in gone]
+	r = subprocess.run(['git', 'grep', '-l', '-e', '^<!-- generated:status_index begin', '--', '*.md'], cwd=ROOT,
+					   capture_output=True, text=True)
+	errors += ['generated:status_index block left: ' + l for l in r.stdout.split()]
+	print('todo: %d files scanned for readers of removed files, %d hit(s)' % (len(set(files)), len(readers)))
+
+	errors += round_trip()
+	r = subprocess.run([sys.executable, 'tools/check_all.py', '--list'], cwd=ROOT, capture_output=True, text=True)
+	if r.returncode != 0 or re.search(r'^status_index\b', r.stdout, re.M):
+		errors.append('check_all --list failed or still lists status_index')
+	return errors
+
+
+def round_trip():
+	"""add, set, log, move, families, lint on a scratch copy of todo.csv."""
+	errs = []
+	tmp = Path(tempfile.mkdtemp(prefix='slimdown_todo_'))
+	try:
+		copy = tmp / 'todo.csv'
+		shutil.copy(TODO / 'todo.csv', copy)
+
+		def run(*a):
+			r = subprocess.run([sys.executable, 'tools/todo.py', *a, '--file', str(copy)], cwd=ROOT,
+							   capture_output=True, text=True)
+			return r.returncode, (r.stdout + r.stderr).strip()
+		import todo_rows
+		rows = todo_rows.load(copy)
+		fam = next(r['family'] for r in rows if r.get('family'))
+		other = next(r['family'] for r in rows if r.get('family') and r.get('category') != todo_rows.families(rows)[fam])
+		rc, out = run('add', '--family', fam, '--change', 'slimdown round trip probe', '--tests', 'none')
+		m = re.match(r'added (.+ #\d+) ', out)
+		if rc or not m:
+			return ['round trip: add failed: %s' % out]
+		rid = m.group(1)
+		steps = [('set',) + tuple(rid.split()) + ('status=In Progress', 'priority=low'),
+				 ('log',) + tuple(rid.split()) + ('probe log entry',),
+				 ('move',) + tuple(rid.split()) + ('--family', other)]
+		for s in steps:
+			rc, out = run(*s)
+			if rc:
+				errs.append('round trip: %s failed: %s' % (s[0], out))
+		rc, out = run('add', '--family', 'Slimdown Probe Family', '--change', 'new family probe')
+		if rc == 0:
+			errs.append('round trip: add of a new family without --category was accepted')
+		rc, out = run('add', '--family', 'Slimdown Probe Family', '--category', 'tooling', '--change', 'new family probe')
+		if rc:
+			errs.append('round trip: add of a new family with --category failed: %s' % out)
+		rc, out = run('lint')
+		if rc:
+			errs.append('round trip: lint failed: %s' % out.splitlines()[-1])
+		after = {r['id']: r for r in todo_rows.load(copy)}
+		r = after.get(rid, {})
+		want = {'status': 'In Progress', 'priority': 'low', 'family': other,
+				'category': todo_rows.families(rows)[other]}
+		if any(r.get(k) != v for k, v in want.items()) or 'probe log entry' not in r.get('log', ''):
+			errs.append('round trip: row %s ended as %s' % (rid, {k: r.get(k) for k in list(want) + ['log']}))
+		if len(after) != len(rows) + 2:
+			errs.append('round trip: %d rows after two adds to %d' % (len(after), len(rows)))
+		untouched = [i for i, o in ((x['id'], x) for x in rows) if any(after[i].get(c) != o.get(c) for c in todo_rows.COLS)]
+		if untouched:
+			errs.append('round trip: other rows changed: %s' % ', '.join(untouched[:5]))
+		print('todo: round trip on a scratch copy (add %s, set, log, move, new family, lint): %s'
+			  % (rid, 'OK' if not errs else 'FAIL'))
+	finally:
+		shutil.rmtree(tmp, ignore_errors=True)
+	return errs
+
+
 def main(argv):
-	checks = {'rules': check_rules}
+	checks = {'rules': check_rules, 'todo': check_todo}
 	if len(argv) != 2 or argv[1] not in checks:
 		print(__doc__.strip())
 		return 2

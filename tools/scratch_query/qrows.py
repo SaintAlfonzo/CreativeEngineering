@@ -3,8 +3,8 @@
 
 Every queue section lives in feature_writeup/testing/rows/<CODE>.qb (CODE = the section's code without SQ-/CQ-, so
 SQ-MELT and CQ-MELT share MELT.qb). The file is a qrun batch: qrun.py runs it directly. scratch_queue.md shows each
-section as a generated block (`<!-- generated:status_index begin rows_<CODE>_<KEY> ... -->`), rendered from the file
-by tools/status_index.py; never edit inside those blocks, edit the .qb and run status_index.py.
+section as a generated block (`<!-- generated:qrows begin rows_<CODE>_<KEY> ... -->`), rendered from the file
+by `qrows.py render` (tools/scratch_query/qblocks.py); never edit inside those blocks, edit the .qb and run render.
 
 File format (on top of the qrun batch format in qrun.py's docstring; qrun ignores every '@' line):
 
@@ -86,8 +86,8 @@ Commands:
     qrows.py migrate [--dry] [--only CODE,...]   move queue sections into rows/*.qb (newest first is irrelevant: one pass)
     qrows.py check                               every .qb parses; rendering each section equals its queue block
     qrows.py stats                               rows, drafts, steps, owner rows per file
-    qrows.py jars [--dry]                        reset each section's @@jars from features.csv (jars of the file's code
-                                                 and of every row code in the section); row-level @jars stay
+    qrows.py render [--check]                    write every section's block into scratch_queue.md (or the archive);
+                                                 --check only reports the files that are out of date (exit 1)
 """
 import collections
 import json
@@ -101,7 +101,6 @@ QUEUE = ROOT / 'feature_writeup/testing/scratch_queue.md'
 ROWS = Path(os.environ.get('QROWS_DIR', ROOT / 'feature_writeup/testing/rows'))
 BATCHES = ROOT / 'tools/scratch_query/batches'
 RUNS = ROOT / 'perf/runs'
-FEATURES = ROOT / 'feature_writeup/status/features.csv'
 
 STD_HEAD = '| ID | Group | Commands | Pass | If it fails |'
 WORLD_HEAD = '| ID | World | Commands | Pass | If it fails |'
@@ -109,7 +108,7 @@ STD_SEP = '|---|---|---|---|---|'
 CELL_KEYS = ['id', 'group', 'commands', 'pass', 'fails']
 ROW_RE = re.compile(r'^\|\s*((?:SQ|CQ)-[A-Za-z][A-Za-z0-9]*)-\S')
 CODE_RE = re.compile(r'\b(?:SQ|CQ)-([A-Za-z][A-Za-z0-9]*)(?=-[A-Za-z0-9])')
-BLOCK_BEGIN = re.compile(r'^<!-- generated:status_index begin (rows_(\w+?)_(\d+)) sha1=([0-9a-f]+) -->$')
+BLOCK_BEGIN = re.compile(r'^<!-- generated:qrows begin (rows_(\w+?)_(\d+)) sha1=([0-9a-f]+) -->$')
 SECTION_META = ('title', 'date', 'reviewed', 'jars', 'sources', 'code', 'owns', 'tier', 'phase', 'archived', 'modset')
 ROW_META = ('group', 'commands', 'pass', 'fails', 'jars', 'sources', 'tier', 'phase', 'owner', 'client', 'reviewed', 'from', 'draft', 'superseded', 'absent', 'boot', 'modset', 'code', 'owns')
 TIERS = ('T1', 'T2', 'T3')
@@ -415,7 +414,7 @@ def sections_by_block():
 def write_qb(path, code, sections, header=None):
 	lines = header or [
 		'# Scratch queue rows %s (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated' % code,
-		'# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.',
+		'# from this file (python3 tools/scratch_query/qrows.py render). Format: tools/scratch_query/qrows.py docstring.',
 		'# Run: qrun.py run OUT %s RES [--section KEY] [--rows ID,...]' % os.path.relpath(path, ROOT)]
 	for sec in sections:
 		lines += ['', '@@section %d' % sec['key']]
@@ -459,7 +458,7 @@ def queue_sections(lines):
 		end = heads[j + 1] if j + 1 < len(heads) else len(lines)
 		# a generated block or a trailing marker ends the section
 		for k in range(h + 1, end):
-			if lines[k].startswith('<!-- generated:status_index'):
+			if lines[k].startswith('<!-- generated:'):
 				end = k
 				break
 		if any(ROW_RE.match(l) for l in lines[h:end]):
@@ -473,22 +472,6 @@ def section_code(head, body):
 		return m.group(1)
 	c = collections.Counter(ROW_RE.match(l).group(1).split('-', 1)[1] for l in body if ROW_RE.match(l))
 	return c.most_common(1)[0][0]
-
-
-def feature_jars():
-	"""queue code (no SQ-/CQ-) -> set of jars, from features.csv."""
-	out = collections.defaultdict(set)
-	if not FEATURES.exists():
-		return out
-	sys.path.insert(0, str(ROOT / 'tools'))
-	import table_io
-	for r in table_io.read_dicts(FEATURES):
-		jars = [j.strip() for j in r.get('jars', '').split(',') if j.strip()]
-		for c in r.get('queue codes', '').split(','):
-			c = c.strip()
-			if c:
-				out[c.split('-', 1)[1]].update(jars)
-	return out
 
 
 def head_sources(head):
@@ -551,53 +534,13 @@ def pick_steps(rid, idx, passed):
 OWNER_RE = re.compile(r'\bowner (judges|decides|looks?|feel|playtest)|\bfeel(s)? right\b|\blooks? right\b', re.I)
 
 
-def reset_jars(argv):
-	"""P3.3 item 4: the section jars follow the repaired features.csv."""
-	dry = '--dry' in argv
-	jars_of = feature_jars()
-	files = changed = 0
-	for path in all_files():
-		lines = path.read_text().split('\n')
-		starts = [i for i, l in enumerate(lines) if l.startswith('@@section ')] + [len(lines)]
-		new = list(lines)
-		inserts = []
-		touched = False
-		for a, b in zip(starts, starts[1:]):
-			codes = {path.stem}
-			for l in lines[a:b]:
-				m = re.match(r'## (?:SQ|CQ)-([A-Z0-9]+)-', l)
-				if m:
-					codes.add(m.group(1))
-			jars = ' '.join(sorted(set().union(*(jars_of.get(c, set()) for c in codes)) - {'kubejs', 'datapack', 'tools'}))
-			at = next((i for i in range(a, b) if lines[i].startswith('@@jars')), None)
-			old = lines[at][7:].strip() if at is not None else ''
-			if old == jars:
-				continue
-			if at is not None:
-				new[at] = '@@jars ' + jars if jars else None
-			elif jars:
-				after = max(i for i in range(a, b) if lines[i].startswith(('@@section', '@@title', '@@date')))
-				inserts.append((after + 1, '@@jars ' + jars))
-			changed += 1
-			touched = True
-			print('%s section %s: %s -> %s' % (path.name, lines[a][10:], old or '(none)', jars or '(none)'))
-		if touched:
-			files += 1
-			for i, l in sorted(inserts, reverse=True):
-				new.insert(i, l)
-			if not dry:
-				path.write_text('\n'.join(l for l in new if l is not None))
-	print('%d section(s) in %d file(s) %s' % (changed, files, 'would change' if dry else 'changed'))
-	return 0
-
-
 def migrate(argv):
 	dry = '--dry' in argv
 	only = None
 	if '--only' in argv:
 		only = set(argv[argv.index('--only') + 1].split(','))
 	lines = QUEUE.read_text().split('\n')
-	jars_of = feature_jars()
+	jars_of = {}   # the old feature table (jar source) is gone; migrate is one-time
 	idx, passed = batch_index(), passed_titles()
 	files = collections.defaultdict(list)
 	existing = {p.stem: load(p) for p in all_files()}
@@ -654,12 +597,11 @@ def migrate(argv):
 	for code, secs in files.items():
 		old = existing.get(code)
 		write_qb(ROWS / ('%s.qb' % code), code, (old['sections'] if old else []) + secs)
-	sys.path.insert(0, str(ROOT / 'tools'))
-	import status_index
+	import qblocks
 	for h, end, code, key, _ in sorted(plan, reverse=True):
 		sec = next(s for s in load(ROWS / ('%s.qb' % code))['sections'] if s['key'] == key)
 		content = render(sec)
-		lines[h:end] = status_index.empty_block(block_name(code, key), content) + ([''] if end < len(lines) else [])
+		lines[h:end] = qblocks.empty_block(block_name(code, key), content) + ([''] if end < len(lines) else [])
 	QUEUE.write_text('\n'.join(lines))
 	print('queue: %d sections now generated blocks' % len(plan))
 	return 0
@@ -718,8 +660,12 @@ def main(argv):
 	if not argv:
 		print(__doc__)
 		return 2
-	if argv[0] == 'jars':
-		return reset_jars(argv[1:])
+	if argv[0] == 'render':
+		import qblocks
+		changed = qblocks.render_rows(check='--check' in argv)
+		print('qrows render: %s' % (', '.join(os.path.relpath(p, ROOT) for p in changed) or 'no change')
+			  + (' out of date' if changed and '--check' in argv else ''))
+		return 1 if changed and '--check' in argv else 0
 	if argv[0] == 'migrate':
 		return migrate(argv[1:])
 	if argv[0] == 'check':

@@ -758,8 +758,8 @@ CP = '[can_parity.md](can_parity.md)'
 OV = '[oven.md](oven.md) 2.6'
 RCK = '[recipes_cooking.md](recipes_cooking.md)'
 PF = '[placeable_food.md](placeable_food.md) 1'
-TD = '[TODO](todo/TODO.md)'
-PANCAKE_SRC = 'owner 2026-11-02 ([TODO](todo/TODO.md) merges/baking #2, dishes/meals #12; 4.7)'
+TD = '[TODO](todo/todo.csv)'
+PANCAKE_SRC = 'owner 2026-11-02 ([TODO](todo/todo.csv) merges/baking #2, dishes/meals #12; 4.7)'
 
 
 def T(*rows):
@@ -771,7 +771,7 @@ AL = '[alcohol.md](alcohol.md) 11'
 OWN = 'owner 2026-10-25 (4.2 D1)'
 PLACE_PRODUCE = 'Placeable: at least on a coaster (every raw or cooked produce food, egg and cheese is in the coaster tag; one without its own coaster model is drawn flat)'
 MD = '[more_delight.md](more_delight.md) 2.3'
-BG9 = '[TODO](todo/TODO.md) baking/baked-goods #9, [brief](briefs/baking_baked-goods.md)'
+BG9 = '[TODO](todo/todo.csv) baking/baked-goods #9, [brief](briefs/baking_baked-goods.md)'
 
 RULES = {
 	# ---- produce and protein

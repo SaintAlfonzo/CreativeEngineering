@@ -1,8 +1,8 @@
 # Scratch queue archive
 
-Queue sections whose rows all PASSed on the jars still installed (`qrun.py archive`, plan_process_overhaul.md P2.5), with their verdict history. Generated from `feature_writeup/testing/rows/*.qb` (`@@archived`) by `python3 tools/status_index.py`; never hand-edited. The rows stay data: `qrun.py plan` plans them again when a jar or source changes.
+Queue sections whose rows all PASSed on the jars still installed (`qrun.py archive`, plan_process_overhaul.md P2.5), with their verdict history. Generated from `feature_writeup/testing/rows/*.qb` (`@@archived`) by `python3 tools/scratch_query/qrows.py render`; never hand-edited. The rows stay data: `qrun.py plan` plans them again when a jar or source changes.
 
-<!-- generated:status_index begin rows_ATC_1 sha1=6d80807f6df5 -->
+<!-- generated:qrows begin rows_ATC_1 sha1=6d80807f6df5 -->
 ## Armor Trims list cache, 2026-10-27 ([perf.md](../perf.md) 10.3, TODO `perf #10`)
 
 Target: Creative Common 1.1.03 built 2026-10-27 13:08 (in `mods/` since 13:22, rebuilt with the first-tick water fix below); copy it
@@ -36,9 +36,9 @@ Results 2026-10-27 evening run (Run log): SQ-ATC-01 to -04 PASS (probe fixed: `j
 - SQ-ATC-02: PASS r1130w2 (2026-12-01); PASS r1130w2r1 (2026-11-30); PASS r1120lr (2026-11-20); PASS r1120 (2026-11-20)
 - SQ-ATC-03: PASS r1130w2 (2026-12-01); PASS r1120lr (2026-11-20); PASS r1120 (2026-11-20)
 - SQ-ATC-04: PASS r1130w2 (2026-12-01); PASS r1120lr (2026-11-20); PASS r1120 (2026-11-20)
-<!-- generated:status_index end rows_ATC_1 -->
+<!-- generated:qrows end rows_ATC_1 -->
 
-<!-- generated:status_index begin rows_BREED_1 sha1=1fe20b207840 -->
+<!-- generated:qrows begin rows_BREED_1 sha1=1fe20b207840 -->
 ## SQ-BREED Animal breeding and bee flower audit, 2026-11-10 ([breeding_audit.md](../breeding_audit.md) section 7; TODO `mobs/tweaks #14`, `mobs/bees #1`)
 
 Driver prep (`@@prep`, applied before each boot): `A: spawn-animals=true`
@@ -54,9 +54,9 @@ Driver prep (`@@prep`, applied before each boot): `A: spawn-animals=true`
 - SQ-BREED-01: PASS r1126q2a (2026-11-27); PASS r1115 (2026-11-15)
 - SQ-BREED-02: PASS r1126q2a (2026-11-27); PASS r1120nv (2026-11-21)
 - SQ-BREED-03: PASS r1129qr (2026-11-29); BATCH-FAULT r1128q (2026-11-29); BATCH-FAULT r1126q2a (2026-11-27); PASS r1114 (2026-11-14)
-<!-- generated:status_index end rows_BREED_1 -->
+<!-- generated:qrows end rows_BREED_1 -->
 
-<!-- generated:status_index begin rows_BREED_2 sha1=ae63cc5df4f3 -->
+<!-- generated:qrows begin rows_BREED_2 sha1=ae63cc5df4f3 -->
 ## SQ-BREED flower tag cascade fix, 2026-11-16 ([plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P7; [breeding_audit.md](../breeding_audit.md) section 8 last row; TODO `mobs/bees #4`)
 
 Targets the instance's `kubejs/server_scripts/tags/animal_tags.js` as of 2026-11-16 (`/reload`). Group A. Rerun SQ-RDB-02 beside it.
@@ -68,9 +68,9 @@ Targets the instance's `kubejs/server_scripts/tags/animal_tags.js` as of 2026-11
 **Verdict history** (archived 2026-12-01):
 
 - SQ-BREED-04: PASS r1126q2a (2026-11-27); PASS r1120nv (2026-11-21)
-<!-- generated:status_index end rows_BREED_2 -->
+<!-- generated:qrows end rows_BREED_2 -->
 
-<!-- generated:status_index begin rows_CDFW_1 sha1=1dd32e0500ea -->
+<!-- generated:qrows begin rows_CDFW_1 sha1=1dd32e0500ea -->
 ## SQ-CDFW CD framework: juice keys, generators into CD, family rows, 2026-11-01 ([creative_delight.md](../creative_delight.md) 35; TODO `creativedelight/framework #4`, `#7`, `#12`)
 
 Needs the Creative Delight jar built 2026-11-01 20:38 or later (cd_core genPut/genMerge, startup `<mod>/can_types.js` and `can_servings.js`, cans.js) and the pack's `kubejs/data/creativedelight/kubejs` tree: full restart. Group A (superflat). Offline already PASSED: CDT-08, CDT-10, CDT-13, CDT-14, FFH-03.
@@ -98,9 +98,9 @@ Needs the Creative Delight jar built 2026-11-01 20:38 or later (cd_core genPut/g
 - SQ-CDFW-07: PASS r1130w2 (2026-12-01); PASS r1126qr (2026-11-26); LOOK r1126q (2026-11-26); LOOK r1126 (2026-11-26); LOOK r1120lr (2026-11-20)
 - SQ-CDFW-08: PASS r1130w2 (2026-12-01); PASS r1123cd (2026-11-23); PASS r1123 (2026-11-23); PASS r1120lr (2026-11-20); PASS r1120 (2026-11-20)
 - SQ-CDFW-09: PASS r1130w2 (2026-12-01); PASS r1123cd (2026-11-23); PASS r1123 (2026-11-23); PASS r1120lr (2026-11-20); PASS r1120 (2026-11-20)
-<!-- generated:status_index end rows_CDFW_1 -->
+<!-- generated:qrows end rows_CDFW_1 -->
 
-<!-- generated:status_index begin rows_CDJ4_1 sha1=93e978d6239c -->
+<!-- generated:qrows begin rows_CDJ4_1 sha1=93e978d6239c -->
 ## SQ-CDJ4 Creative Delight carve: kitchen and food Java, members, 2026-11-01 ([creative_delight.md](../creative_delight.md) 34, TODO `creativesplit/cdcb #7`)
 
 Driver prep (`@@prep`, applied before each boot): `A: spawn-animals=true`
@@ -151,9 +151,9 @@ lunchbox, a dyed canned golem keeps its color, a cob pipe renders on the head.
 - SQ-LEM-02: PASS r1130w2 (2026-12-01); PASS r1123cd (2026-11-23); PASS r1123 (2026-11-23); PASS r1121b (2026-11-21); BATCH-FAULT r1120lr (2026-11-20)
 - SQ-JSL-01: PASS r1130w2 (2026-12-01); PASS r1123cd (2026-11-23); PASS r1123 (2026-11-23); PASS r1121b (2026-11-21); BATCH-FAULT r1120lr (2026-11-20)
 - SQ-JSL-02: PASS r1130w2 (2026-12-01); PASS r1123cd (2026-11-23); PASS r1123 (2026-11-23); PASS r1121br (2026-11-21); BATCH-FAULT r1121b (2026-11-21)
-<!-- generated:status_index end rows_CDJ4_1 -->
+<!-- generated:qrows end rows_CDJ4_1 -->
 
-<!-- generated:status_index begin rows_CSI_1 sha1=72d642fb6bd0 -->
+<!-- generated:qrows begin rows_CSI_1 sha1=72d642fb6bd0 -->
 ## SQ-CSI Curios slots by IMC, 2026-11-01 ([curios_slots.md](../curios_slots.md) 0)
 
 Needs the Creative Common jar with `compat/CuriosSlots` (built 2026-11-01). The slots were datapack JSON in the 1.20 format, which
@@ -168,9 +168,9 @@ Curios 5.1.6.4 ignores. Group A.
 
 - SQ-CSI-01: PASS r1130w2 (2026-12-01); PASS r1121b (2026-11-21); BATCH-FAULT r1120lr (2026-11-20); BATCH-FAULT r1120 (2026-11-20)
 - SQ-CSI-02: PASS r1130w2 (2026-12-01); PASS r1121b (2026-11-21); BATCH-FAULT r1120lr (2026-11-20); BATCH-FAULT r1120 (2026-11-20)
-<!-- generated:status_index end rows_CSI_1 -->
+<!-- generated:qrows end rows_CSI_1 -->
 
-<!-- generated:status_index begin rows_EX_1 sha1=daeab5d17617 -->
+<!-- generated:qrows begin rows_EX_1 sha1=daeab5d17617 -->
 ## SQ-EX Exposure Extras camera bag ids through Common's swap list, 2026-11-17 ([exposure.md](../exposure.md) 8, design_rules V-06; TODO `conventions #23`)
 
 The hand `MissingMappingsEvent` in `ExposureExtras` is gone: `creativeengineering:<tier>_camera_bag` (before Creative Common 1.0.3) and `exposure_extras:*` are `replaces` entries in `data/exposureextras/swaps/owner_namespace.json`. Runs in boot 2 of SQ-RFX-25 (rows/RFX.qb section 6); the NBT alias half is SQ-RFX-27.
@@ -181,9 +181,9 @@ The hand `MissingMappingsEvent` in `ExposureExtras` is gone: `creativeengineerin
 **Verdict history** (archived 2026-12-01):
 
 - SQ-EX-01: PASS r1130w2 (2026-12-01); PASS r1121b (2026-11-21); BATCH-FAULT r1120nv (2026-11-21)
-<!-- generated:status_index end rows_EX_1 -->
+<!-- generated:qrows end rows_EX_1 -->
 
-<!-- generated:status_index begin rows_FDI_1 sha1=fc5663f4ac0c -->
+<!-- generated:qrows begin rows_FDI_1 sha1=fc5663f4ac0c -->
 ## SQ-FDI Food Dictionary and Diet Tracker, 2026-11-10 ([food_dictionary.md](../food_dictionary.md); TODO `food/types-and-tuning #16`)
 
 | ID | Group | Commands | Pass | If it fails |
@@ -201,9 +201,9 @@ The hand `MissingMappingsEvent` in `ExposureExtras` is gone: `creativeengineerin
 - SQ-FDI-03: PASS r1130w2 (2026-12-01); PASS r1123cd (2026-11-23); PASS r1123 (2026-11-23); PASS r1115 (2026-11-15); FAIL r1114 (2026-11-14)
 - SQ-FDI-04: PASS r1130w2 (2026-12-01); PASS r1123cd (2026-11-23); PASS r1123 (2026-11-23); PASS r1115 (2026-11-15)
 - SQ-FDI-05: PASS r1130w2 (2026-12-01); PASS r1123cd (2026-11-23); PASS r1123 (2026-11-23); PASS r1121b (2026-11-21); BATCH-FAULT r1120nv (2026-11-21)
-<!-- generated:status_index end rows_FDI_1 -->
+<!-- generated:qrows end rows_FDI_1 -->
 
-<!-- generated:status_index begin rows_GSH_1 sha1=7b10c04165a0 -->
+<!-- generated:qrows begin rows_GSH_1 sha1=7b10c04165a0 -->
 ## SQ-GSH Every glass block and pane breaks into shards, 2026-11-21 ([glass_shards.md](../glass_shards.md) 7, GSH-01 to GSH-07; [plan_wood_bucket_batch_1121.md](../plan_wood_bucket_batch_1121.md) R3, R19, D1; TODO `gameplay/misc #22`)
 
 Targets the Creative Compat jar (moved from Common 2026-11-24) (global loot modifier `creativecompat:glass_shards`, read by Creative Loot's GlmMerge) with Quark's Glass Shard module on. `/cdevtest loot X Y Z [tool=ITEM] rolls=20` runs the block's own table (and the loot modifiers) 20 times and sums the drops, so 1 to 3 shards per break reads 20 to 60, 1 to 2 reads 20 to 40, Quark's 2 to 4 reads 40 to 80. Tinted glass gives the dirty shard (R19). Group A, area x 5344 to 5359, z 5200 to 5215.
@@ -227,9 +227,9 @@ Targets the Creative Compat jar (moved from Common 2026-11-24) (global loot modi
 - SQ-GSH-05: PASS r1130w2 (2026-12-01); PASS r1124nw (2026-11-24)
 - SQ-GSH-06: PASS r1130w2 (2026-12-01); PASS r1124nw (2026-11-24)
 - SQ-GSH-07: PASS r1130w2 (2026-12-01); PASS r1124nw (2026-11-24)
-<!-- generated:status_index end rows_GSH_1 -->
+<!-- generated:qrows end rows_GSH_1 -->
 
-<!-- generated:status_index begin rows_PL_2 sha1=35cfe296ab69 -->
+<!-- generated:qrows begin rows_PL_2 sha1=35cfe296ab69 -->
 ## CQ-PL Pies show the Placeable line once, 2026-11-30 ([placeable_food.md](../placeable_food.md) 3, 7 PL-11, TODO `placeable-food #5`)
 
 Delightful added its own "Placeable" line to every Farmer's Delight pie after the pack's line, so pies read "Placeable" twice (judge finding, r1130pub CQ-TT-07). Needs the Creative Delight jar of 2026-11-30 or later.
@@ -240,9 +240,9 @@ Delightful added its own "Placeable" line to every Farmer's Delight pie after th
 **Verdict history** (archived 2026-12-01):
 
 - CQ-PL-03: PASS r1130pub (2026-11-30); PASS r1130 (2026-11-30)
-<!-- generated:status_index end rows_PL_2 -->
+<!-- generated:qrows end rows_PL_2 -->
 
-<!-- generated:status_index begin rows_PROC_1 sha1=e3656e3b0916 -->
+<!-- generated:qrows begin rows_PROC_1 sha1=e3656e3b0916 -->
 ## SQ-PROC Build stamps boot line, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P1.2; TODO `tooling/process #2`)
 
 Needs a Creative Common jar built after 2026-11-16 21:30 (BuildStamps); any scratch run with it covers the row.
@@ -254,9 +254,9 @@ Needs a Creative Common jar built after 2026-11-16 21:30 (BuildStamps); any scra
 **Verdict history** (archived 2026-12-01):
 
 - SQ-PROC-01: PASS r1128q (2026-11-29); HARNESS r1126q2a (2026-11-27)
-<!-- generated:status_index end rows_PROC_1 -->
+<!-- generated:qrows end rows_PROC_1 -->
 
-<!-- generated:status_index begin rows_RE_1 sha1=70b76102ce33 -->
+<!-- generated:qrows begin rows_RE_1 sha1=70b76102ce33 -->
 ## SQ-RE engineering findings F4, F5, F9, 2026-11-16 ([plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P7; [recipes_engineering.md](../recipes_engineering.md) RE-31 to RE-33; TODO `recipes/engineering #3`)
 
 Targets the instance's `kubejs/data/creativeengineering/kubejs/engineering/` scripts as of 2026-11-16 (`/reload` is enough). Group A, recipe manager only.
@@ -274,9 +274,9 @@ Targets the instance's `kubejs/data/creativeengineering/kubejs/engineering/` scr
 - SQ-RE-32: PASS r1130w2 (2026-12-01); PASS r1120nv (2026-11-21)
 - SQ-RE-33: PASS r1130w2 (2026-12-01); PASS r1120nv (2026-11-21)
 - SQ-RE-34: PASS r1130w2 (2026-12-01); PASS r1120nv (2026-11-21)
-<!-- generated:status_index end rows_RE_1 -->
+<!-- generated:qrows end rows_RE_1 -->
 
-<!-- generated:status_index begin rows_RFX_6 sha1=d935344484d6 -->
+<!-- generated:qrows begin rows_RFX_6 sha1=d935344484d6 -->
 ## SQ-RFX Rules fixes P4 on an old-id save: More Mooblooms, Baby Mobs and Exposure Extras ids, 2026-11-17 ([plan_rules_fixes.md](../plan_rules_fixes.md) 14 and 12 V-06; TODO `conventions #30`, `conventions #23`)
 
 Mod ids `more_mooblooms` -> `moremooblooms` and `baby_mobs` -> `babymobs` (Worldgen members). Saves: `data/moremooblooms/swaps/owner_namespace.json` (namespace move plus aliases for the entity type and the spawn egg), saved `Variant` ids read through `MoobloomVariants.legacy`, member config files carried by Worldgen's `ConfigRename.carryOver`. Exposure Extras: the `creativeengineering:<tier>_camera_bag` ids are `replaces` entries now (the hand `MissingMappingsEvent` is gone). One old-id world: boot 1 writes it with the pre-rename Worldgen jar `jar_archive/p4_oldid/creativeworldgen-1.0.0.jar` (commit 5d1ed0a1; every other jar the installed one), boot 2 loads it after `tools/scratch_query/oldsave_swap.sh OUT` (the 2026-11-17 builds). The world must be fresh: a world opened once with the new jars and no swap list loses the old ids from level.dat ([forge-missing-mappings-staging](../agent_notes/forge-missing-mappings-staging.md)). SQ-BM-03 and SQ-EX-01 run in the same two boots.
@@ -291,9 +291,9 @@ Mod ids `more_mooblooms` -> `moremooblooms` and `baby_mobs` -> `babymobs` (World
 - SQ-RFX-25: none
 - SQ-RFX-26: none
 - SQ-RFX-27: PASS r1130w2 (2026-12-01); PASS r1124fx (2026-11-24); PASS r1121b (2026-11-21); FAIL r1120nv (2026-11-21)
-<!-- generated:status_index end rows_RFX_6 -->
+<!-- generated:qrows end rows_RFX_6 -->
 
-<!-- generated:status_index begin rows_SMK_4 sha1=80954228dd1c -->
+<!-- generated:qrows begin rows_SMK_4 sha1=80954228dd1c -->
 ## SQ-SMK Creative Magic smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 Creative Magic boots with its mixins and script, carries its recipes, and Flint and Terrasteel lights Dark Fire.
 
@@ -308,9 +308,9 @@ Creative Magic boots with its mixins and script, carries its recipes, and Flint 
 - SQ-SMK-12: PASS r1125pub (2026-11-25); PASS r1124w7 (2026-11-25); PASS r1124 (2026-11-24); PASS r1120nv (2026-11-21)
 - SQ-SMK-13: PASS r1125pub (2026-11-25); PASS r1124w7 (2026-11-25); PASS r1124 (2026-11-24); PASS r1120nv (2026-11-21)
 - SQ-SMK-14: PASS r1125pub (2026-11-25); PASS r1124w7 (2026-11-25); PASS r1124 (2026-11-24); PASS r1120nv (2026-11-21)
-<!-- generated:status_index end rows_SMK_4 -->
+<!-- generated:qrows end rows_SMK_4 -->
 
-<!-- generated:status_index begin rows_SMK_7 sha1=ba1516820a76 -->
+<!-- generated:qrows begin rows_SMK_7 sha1=ba1516820a76 -->
 ## SQ-SMK Creative Calendar smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 Creative Calendar boots with time, seasons and crop seasons, `/ccaltime` answers, and the season biome tags are filled.
 
@@ -325,9 +325,9 @@ Creative Calendar boots with time, seasons and crop seasons, `/ccaltime` answers
 - SQ-SMK-21: PASS r1125pub (2026-11-25); PASS r1124w7 (2026-11-25); PASS r1124 (2026-11-24); PASS r1120nv (2026-11-21)
 - SQ-SMK-22: PASS r1125pub (2026-11-25); PASS r1124w7 (2026-11-25); PASS r1124 (2026-11-24); PASS r1120nv (2026-11-21)
 - SQ-SMK-23: PASS r1125pub (2026-11-25); PASS r1124w7 (2026-11-25); PASS r1124 (2026-11-24); PASS r1120nv (2026-11-21)
-<!-- generated:status_index end rows_SMK_7 -->
+<!-- generated:qrows end rows_SMK_7 -->
 
-<!-- generated:status_index begin rows_SMK_11 sha1=1cb741a3fcd8 -->
+<!-- generated:qrows begin rows_SMK_11 sha1=1cb741a3fcd8 -->
 ## SQ-SMK Creative Brewing smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 Creative Brewing boots with Vinery and Brewin' from its own jar, brews its potions, carries its recipes, and the keg, wines and potion buckets work.
 
@@ -344,9 +344,9 @@ Creative Brewing boots with Vinery and Brewin' from its own jar, brews its potio
 - SQ-SMK-38: PASS r1126q2a (2026-11-27); PASS r1125pub (2026-11-25); PASS r1124w7 (2026-11-25); PASS r1124 (2026-11-24); PASS r1120nv (2026-11-21)
 - SQ-SMK-39: PASS r1126q2a (2026-11-27); PASS r1125pub (2026-11-25); PASS r1124w7 (2026-11-25); PASS r1124 (2026-11-24); PASS r1120nv (2026-11-21)
 - SQ-SMK-40: PASS r1126q2a (2026-11-27); PASS r1125pub (2026-11-25); PASS r1124w7 (2026-11-25); PASS r1124 (2026-11-24); PASS r1120nv (2026-11-21)
-<!-- generated:status_index end rows_SMK_11 -->
+<!-- generated:qrows end rows_SMK_11 -->
 
-<!-- generated:status_index begin rows_SMK_12 sha1=017c089e2d0e -->
+<!-- generated:qrows begin rows_SMK_12 sha1=017c089e2d0e -->
 ## SQ-SMK Exposure Backport smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 Exposure Backport boots with its five mods and mixins, registers its items and recipes, and the lightroom places with its inventory.
 
@@ -361,9 +361,9 @@ Exposure Backport boots with its five mods and mixins, registers its items and r
 - SQ-SMK-41: PASS r1120nv (2026-11-21)
 - SQ-SMK-42: PASS r1120nv (2026-11-21)
 - SQ-SMK-43: PASS r1120nv (2026-11-21)
-<!-- generated:status_index end rows_SMK_12 -->
+<!-- generated:qrows end rows_SMK_12 -->
 
-<!-- generated:status_index begin rows_SMK_13 sha1=42ae2c464797 -->
+<!-- generated:qrows begin rows_SMK_13 sha1=42ae2c464797 -->
 ## SQ-SMK Backported Power Grid smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 
 Driver prep (`@@prep`, applied before each boot): `PGJAR=1`
@@ -383,9 +383,9 @@ prep_srv.sh drops the Power Grid jar unless `PGJAR=1` (newest build jar) or `PGJ
 - SQ-SMK-45: PASS r1120nv (2026-11-21)
 - SQ-SMK-46: PASS r1120nv (2026-11-21)
 - SQ-SMK-47: PASS r1120nv (2026-11-21)
-<!-- generated:status_index end rows_SMK_13 -->
+<!-- generated:qrows end rows_SMK_13 -->
 
-<!-- generated:status_index begin rows_SMK_14 sha1=33fcd410f861 -->
+<!-- generated:qrows begin rows_SMK_14 sha1=33fcd410f861 -->
 ## SQ-SMK Backported Tempad smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 Backported Tempad boots with its translated upstream data, registers its items and recipes, and a metronome places.
 
@@ -400,9 +400,9 @@ Backported Tempad boots with its translated upstream data, registers its items a
 - SQ-SMK-48: PASS r1120nv (2026-11-21)
 - SQ-SMK-49: PASS r1120nv (2026-11-21)
 - SQ-SMK-50: PASS r1120nv (2026-11-21)
-<!-- generated:status_index end rows_SMK_14 -->
+<!-- generated:qrows end rows_SMK_14 -->
 
-<!-- generated:status_index begin rows_SMK_15 sha1=2bfa6a3e291d -->
+<!-- generated:qrows begin rows_SMK_15 sha1=2bfa6a3e291d -->
 ## SQ-SMK Storage Delight repack smoke rows, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2)
 Storage Delight (repackedStorage) boots after Farmer's Delight, registers its cabinets and recipes, and a drawer holds items.
 
@@ -417,9 +417,9 @@ Storage Delight (repackedStorage) boots after Farmer's Delight, registers its ca
 - SQ-SMK-51: PASS r1125pub (2026-11-25); PASS r1124w7 (2026-11-25); PASS r1124 (2026-11-24); PASS r1120nv (2026-11-21)
 - SQ-SMK-52: PASS r1125pub (2026-11-25); PASS r1124w7 (2026-11-25); PASS r1124 (2026-11-24); PASS r1120nv (2026-11-21)
 - SQ-SMK-53: PASS r1125pub (2026-11-25); PASS r1124w7 (2026-11-25); PASS r1124 (2026-11-24); PASS r1120nv (2026-11-21)
-<!-- generated:status_index end rows_SMK_15 -->
+<!-- generated:qrows end rows_SMK_15 -->
 
-<!-- generated:status_index begin rows_VS_1 sha1=89837ff3258a -->
+<!-- generated:qrows begin rows_VS_1 sha1=89837ff3258a -->
 ## Vine shearing, 2026-10-31 ([vine_shearing.md](../vine_shearing.md), TODO `potions/enchanting #5`)
 
 Creative Common 1.1.04 build of 2026-10-31 (`VineShearing`, `VineBlockShearMixin`). Group A (superflat). Shearing needs a
@@ -439,4 +439,4 @@ in game. Each growth check: `/gamerule randomTickSpeed 300`, wait 60 s, look, se
 - SQ-VS-02: PASS r1130w2 (2026-12-01); PASS r1031 (2026-10-31)
 - SQ-VS-03: PASS r1130w2 (2026-12-01); PASS r1031 (2026-10-31)
 - SQ-VS-04: PASS r1130w2 (2026-12-01); PASS r1031 (2026-10-31)
-<!-- generated:status_index end rows_VS_1 -->
+<!-- generated:qrows end rows_VS_1 -->

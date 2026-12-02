@@ -81,9 +81,6 @@ LINTS = {
 					   'development/creativeFlesh/src/main/resources/cfoverlay/flesh_that_hates/data/'], 1, False),
 	'changelog_lint': (['python3', 'tools/changelog_lint.py'], ['kubejs/assets/creativecommon/changelog/',
 															   'tools/changelog_lint.py'], 1, False),
-	'status_index': (['python3', 'tools/status_index.py', '--check'], ['feature_writeup/', 'tools/status_index.py',
-																	  'tools/scratch_query/qrows.py',
-																	  'jar_archive/installed.csv'], 2, False),
 	'queue_rows': (['python3', 'tools/scratch_query/qrowlint.py', '--gate', '--quiet'],
 				   ['feature_writeup/testing/rows/', 'tools/scratch_query/qrowlint.py', 'tools/scratch_query/qrows.py',
 					'kubejs/exported/'], 2, False),
@@ -116,7 +113,7 @@ LINTS = {
 	'privacy_lint': (['python3', 'tools/privacy_lint.py'], PRIVACY_INPUTS, 5, False),
 	'privacy_lint_jars': (['python3', 'tools/privacy_lint.py', '--jars'], PRIVACY_INPUTS + ['deploy/latest/'], 8, True),
 	'mixin_audit': (['python3', 'tools/mixin_audit.py', 'creativeFlesh', '-q'], ['development/creativeFlesh/src/main/java/', 'mods/'], 4, False),
-	'todo_rows': (['python3', 'tools/todo.py', 'lint', '--changed'], ['feature_writeup/todo/', 'feature_writeup/briefs/',
+	'todo_rows': (['python3', 'tools/todo.py', 'lint', '--changed'], ['feature_writeup/todo/todo.csv', 'feature_writeup/briefs/',
 																	 'tools/todo.py', 'tools/todo_rows.py'], 2, False),
 }
 PATH_RE = re.compile(r'\b((?:development|kubejs|tools|data|config|configs_edited|generation_scripts|texturetools|textureswapper)/[A-Za-z0-9_.\-/]+)')

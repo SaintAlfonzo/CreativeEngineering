@@ -93,8 +93,9 @@ user asks for one, follow its skill.
 
 - **A change is a TODO row** (status, log, links), edited only through `tools/todo.py` (`add --family`,
   `set ID status=...`, `log ID "built ..."`, `move`). The row is the only place a task's status is written; the
-  writeup it links holds how the feature works. Never copy row text into a plan or writeup: link the row id. Generated
-  files (TODO.md, `generated:status_index` blocks) are never hand-edited.
+  writeup it links holds how the feature works. Never copy row text into a plan or writeup: link the row id. Rows live
+  in `feature_writeup/todo/todo.csv`; doc types (plan, design doc, writeup) and when to make one:
+  [layout.md](feature_writeup/todo/layout.md).
 - **Docs at plan finish or milestone, not per change.** The feature's writeup in `feature_writeup/` and its test list
   are updated when the plan finishes or reaches a milestone (or when a feature outside a plan finishes). New tests take
   their prefix from [test_prefix_index.md](feature_writeup/testing/test_prefix_index.md).

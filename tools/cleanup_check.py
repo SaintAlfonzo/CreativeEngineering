@@ -119,9 +119,6 @@ def checks():
 				done.append(p)
 	out['plans_all_complete_open'] = (len(done), done)
 
-	ov = [f['key'] for f in table_io.read_dicts(FW / 'status' / 'features.csv')
-		  if f.get('override') and (days_since(f.get('override_date', '')) or 0) > LIMITS.get('feature_override_days', 30)]
-	out['feature_override_days'] = (len(ov), ov)
 	return out
 
 

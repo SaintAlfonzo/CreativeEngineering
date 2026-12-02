@@ -37,7 +37,7 @@ SKIP = re.compile(r'(^|/)(exported|logs|jar_archive|build|deploy|loot_catalog|ge
 BOTH = re.compile(r'rename_patchermod|identifier rename|old name|Creative Common|creativecommon|creativeCommon|\bCommon\b|\b(was|were|is now|became|until the swap|before '
 				  r'the swap)\b[^.]{0,30}patcherMod|patcherMod[^.]{0,30}\b(was|is now|became|until|before the swap)\b')
 KEEP = re.compile(r'patcherMod(,? which is now| became| becomes| = | \(now)')
-GENERATED = {'feature_writeup/todo/TODO.md', 'feature_writeup/testing/scratch_queue.md', 'feature_writeup/README.md'}
+GENERATED = {'feature_writeup/testing/scratch_queue.md'}
 DOC_EXT = {'.md', '.csv', '.qb'}
 CODE_EXT = {'.java', '.js', '.py', '.gradle', '.kts', '.sh'}
 HASH_EXT = {'.toml', '.properties'}

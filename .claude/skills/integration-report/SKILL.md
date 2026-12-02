@@ -77,8 +77,8 @@ left out; a change that needs a fold-in step names the pack system and its doc a
 
 ## 2. Also, same session
 
-- [feature_writeup/README.md](../../../feature_writeup/README.md) index row (status: planned), TODO entry in
-  [todo/TODO.md](../../../feature_writeup/todo/TODO.md) (usually under `mod-additions`), cross-links from sibling
+- [feature_writeup/README.md](../../../feature_writeup/README.md) index row (status: planned), TODO row in
+  [todo/todo.csv](../../../feature_writeup/todo/todo.csv) via `tools/todo.py add` (usually family `Mod Integration`), cross-links from sibling
   writeups whose overlap tables gained rows.
 - No changelog bullet (nothing player-visible yet); say so in the hand-over.
 - Hand-over: counts, top overlaps, the decisions that block building, test prefix.

@@ -1,6 +1,6 @@
 ---
 name: intake
-description: Turn owner notes (todo/scratchpad.md blocks, "owner notes" sections, scratch run findings) into a plan - split, classify, ask open items before building, record rulings. Use whenever owner notes become a plan_*.md or plan rows.
+description: Turn owner notes (todo/scratchpad.md blocks, "owner notes" sections, scratch run findings) into TODO rows, plus a small plan or design doc only when the work needs one - split, classify, ask open items before building, record rulings. Use whenever owner notes become rows, a plan_*.md or a design_*.md.
 ---
 
 # Design intake
@@ -8,9 +8,14 @@ description: Turn owner notes (todo/scratchpad.md blocks, "owner notes" sections
 Why: owner decisions are collected before an agent builds, not after (plan_process_overhaul.md P1.3; review finding 6:
 about 6 owner reversals in the 2026-11-10 to 2026-11-16 week). Measure: owner reversals per plan.
 
+What gets written (doc types: [layout.md](../../../feature_writeup/todo/layout.md)): every item that becomes work is a
+TODO row. A single change gets only its row. Work with an order or spanning several sessions also gets a small plan
+(`feature_writeup/todo/templates/small_plan.md`); a medium or large feature with many decisions gets a design doc
+(`templates/design_doc.md`) before code is written.
+
 ## 1. Split
 
-Copy the notes into the plan's intake table, one item per line, quoting the owner's words. A bullet with two asks is
+Copy the notes into an intake table (in the design doc, else in the hand-over), one item per line, quoting the owner's words. A bullet with two asks is
 two items. Keep the owner's nesting as the item's context, not as extra items.
 
 ## 2. Classify every item
@@ -37,7 +42,8 @@ Premise checks catch "already done" and "works differently than assumed". Grep t
 
 ## 4. Record
 
-The plan gets an "Owner rulings" table:
+Rulings go in the design doc's Decision log; with no design doc, in the row's `decisions` field as
+`<ruling> (owner, YYYY-MM-DD)`. A design doc's log uses this table:
 
 | # | Item (owner's words) | Class | Ruling | Date | Source |
 |---|---|---|---|---|---|
@@ -49,10 +55,11 @@ The plan gets an "Owner rulings" table:
 
 ## 4b. TODO rows
 
-Each item that becomes work is a TODO row, written with the tool, never into TODO.md (it is generated):
-`python3 tools/todo.py add --family "<## family>" --change "..." --tests "S P" --source "scratchpad 2026-11-16"
---plan plan_x.md [--priority high]`, then `python3 tools/status_index.py`. An item that changes an existing row:
-`todo.py set ID field=value` or `todo.py log ID "..."`. The plan lists the row ids; its Open work block is generated.
+Each item that becomes work is a row in `feature_writeup/todo/todo.csv`, written with the tool only:
+`python3 tools/todo.py add --family "<family>" --change "..." --tests "S P" --source "scratchpad 2026-11-16"
+[--plan plan_x.md] [--priority high]` (`todo.py families` lists the families; a new family needs `--category`). An
+item that changes an existing row: `todo.py set ID field=value` or `todo.py log ID "..."`. A plan or design doc lists
+the row ids and never copies row text (`tools/plan_lint.py` warns).
 
 ## 5. Look-check for UI and visual items
 
@@ -61,7 +68,7 @@ capture and show it to the owner (a clickable workspace link) before writing tes
 
 ## 6. Mark the source
 
-Mark the scratchpad block as taken in, on its heading line: `(intake 2026-11-16 -> plan_x.md)`, so it is not
+Mark the scratchpad block as taken in, on its heading line: `(intake 2026-11-16 -> plan_x.md)` (or the row ids), so it is not
 processed twice. The "Prompt scratchpad, dont touch" section stays untouched.
 
 ## Hand-over

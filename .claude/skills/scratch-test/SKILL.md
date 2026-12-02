@@ -129,7 +129,7 @@ date", "collect queued tests".
    resource pack bench or a row over 30 min; client rows need no tag), one `@@text`
    intro line naming the jar or config state it targets, then `@@table` (or `@@table world` when the second column
    names the world a row needs) and the rows. Format: `qrows.py` docstring.
-   Then `python3 tools/status_index.py` renders the section into scratch_queue.md (never edit inside the queue's
+   Then `python3 tools/scratch_query/qrows.py render` writes the section into scratch_queue.md (never edit inside the queue's
    generated blocks). Rows the owner wants first: say so in the hand-over (`qrun.py plan --code CODE`).
 3. **Row format**: `## ID | short title`, then the table cells `@group`, `@commands`, `@pass`, `@fails` (one line
    each, as `| ID | Group | Commands | Pass | If it fails |` shows them), then the row's qrun steps. Write the steps

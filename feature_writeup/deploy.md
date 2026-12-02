@@ -1,28 +1,10 @@
 # Deploy pipeline: update payloads, deployment snapshots, kubejs classes
 
 BUILT 2026-09-30; offline checks passed (section 6). Every deploy is a bullet in [section 8](#8-history) and an
-entry in [deploy/DEPLOY_LOG.md](../deploy/DEPLOY_LOG.md). Deployed now (generated from
-[deploy/DEPLOYED.json](../deploy/DEPLOYED.json) by `tools/status_index.py`; never hand-edited):
-
-<!-- generated:status_index begin deploy sha1=502b96d0d995 -->
-| Side | Version | Since |
-|---|---|---|
-| server | 1.2.02 | 2026-11-09 17:59 |
-| client | 1.2.02 | 2026-11-09 17:46 |
-
-Last marks: 1.2.02 2026-11-09 17:59 (server); 1.2.02 2026-11-09 17:46 (client); 1.2.01 2026-11-04 22:15 (server); 1.2.01 2026-11-04 22:15 (client); 1.2.00 2026-11-03 20:55 (server)
-<!-- generated:status_index end deploy -->
+entry in [deploy/DEPLOY_LOG.md](../deploy/DEPLOY_LOG.md). The deployed version per side and the last marks are in
+[deploy/DEPLOYED.json](../deploy/DEPLOYED.json) (written by `build_deploy.py`).
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=b7e8d36ae7e4 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 3 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `alcohol/vineryport #4` | Planned | none | Upstream jars on publish |
-| `pack/release #6` | Testing | S+ C P | World serverconfig payload in every build |
-<!-- generated:status_index end open_work -->
 
 | Part | Status | Open |
 |---|---|---|
@@ -355,7 +337,7 @@ from the DEPLOYED.json mark it writes; `--backfill-history VERSION...` adds miss
   post-1.1.02 bullets stay (next version is 1.1.03). Next update builds from 1.1.02.
 - 2026-10-26: "Mod updates" checklist for the version-pinned Creative Common fixes (D&D, Supplementaries + Breezy, Create,
   Easy Elytra Takeoff) and preflight `check_pinned_mods` (`PINNED_MODS`): warns when the jar in `mods/` for a pinned
-  prefix is not the pinned file ([TODO](todo/TODO.md) `pack/server #7`, closes [fixes_compat.md](fixes_compat.md) F3).
+  prefix is not the pinned file ([TODO](todo/todo.csv) `pack/server #7`, closes [fixes_compat.md](fixes_compat.md) F3).
 - 2026-10-26: 1.1.03 staged (undistributed; server and players are on 1.1.02). Update from 1.1.02: 267 files / 22.0 MB
   (8 mods, 234 kubejs, 12 config), removals 205 server / 206 client. Preflight fixes: `KUBEJS_CLASSES` rules for
   `food_families.json` (runtime, read by CD `seasoning_tags.js`) and `food_dict_index.json` (dev); the duplicate-mod-id
@@ -374,7 +356,7 @@ from the DEPLOYED.json mark it writes; `--backfill-history VERSION...` adds miss
   server snapshot. Built with warnings (Creative Common and Vintage sources newer than the jars in `mods/`). Found by the
   2026-10-31 TODO scan: the payload's `creativeengineering-1.1.04.jar` (2026-10-29 22:02, 3,283,729 bytes) and
   `creativedelight-1.0.0.jar` (2026-10-29 18:18) are not the jars in the client instance (both 2026-10-29 17:16), so
-  this payload would give the server a different 1.1.04 than the client: check before copying ([TODO](todo/TODO.md)
+  this payload would give the server a different 1.1.04 than the client: check before copying ([TODO](todo/todo.csv)
   `pack/release #7`). Since then Creative Common 1.1.04 (2026-10-31 00:44), Creative Delight (00:29), Vinery `-06` (00:41),
   Brewin' `-04` (00:30) and three new third-party jars (Botany Pots, Cozy's Improved Cats, Room for Two) went into
   `mods/`; they belong to the next version.
