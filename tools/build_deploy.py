@@ -1563,7 +1563,8 @@ def write_scripts(out, bases, cur, payload):
 			skip = shipped if snap is not cur else set()     # a missing/disabled jar the update restores isn't drift
 			lines = sorted(f'{h}  mods/{rel}' for cat, paths in snap['files'].items()
 						   for rel, h in paths.items()
-						   if CATEGORIES[cat][1] == 'mods' and target in CATEGORIES[cat][0] and rel not in skip)
+						   if cat in CATEGORIES  # an older snapshot can hold a retired category (rustic_upstream)
+						   and CATEGORIES[cat][1] == 'mods' and target in CATEGORIES[cat][0] and rel not in skip)
 			with open(os.path.join(out, 'verify', f'{stem}.sha1'), 'w', encoding='utf8', newline='\n') as f:
 				f.write('\n'.join(lines) + '\n')
 			with open(os.path.join(out, 'verify', f'{stem}.version'), 'w', encoding='utf8', newline='\n') as f:
