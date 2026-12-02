@@ -1,0 +1,267 @@
+# Scratch queue rows POT (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/POT.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title Flower potting audit, 2026-10-27 ([flower_pots.md](../flower_pots.md), TODO `blocks/framed-and-decor #6`)
+@@date 2026-10-27
+@@jars creativebrewing creativecompat
+@@sources feature_writeup/flower_pots.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/BotanistPot.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/BotanistPotBlockEntity.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DoublePot.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DoublePotBlock.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DoublePotBlockEntity.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SuppFlowerBox.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/PottedPlantHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/PlantBoxModels.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/PottableTooltip.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SuppFlowerBoxPlantsMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/FramedFlowerPotUnframedMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SiltPotSoilMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BotaniaChakramPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BotanistWorkbenchPotMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BotanyPotDimensionMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/StructureTemplateBotanistPotMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/AnotherFurniturePlanterRenderMixin.java kubejs/data/creativecompat/kubejs/tags/misctags.js kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeCompat/src/main/resources/data/creativecompat/loot_tables/blocks/double_flower_pot.json kubejs/server_scripts/tags/flower_tags.js kubejs/server_scripts/other/flowers.js tools/flower_pot_test tools/flower_pot_audit.py development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/legacy kubejs/data/immersiveengineering/loot_tables/blocks/potted_hemp.json kubejs/data/miners_delight/loot_tables/blocks/potted_gossypium.json kubejs/data/creativebrewing/kubejs
+@@text
+@@text Audit tooling only, no pack behavior change; none of these blocks another feature. Target: the instance's
+@@text `kubejs/` as of 2026-10-27 (new `server_scripts/_lib/dump_flower_pots.js`) and the jars in `mods/`; no new jar.
+@@text Probe: copy `tools/flower_pot_test/pot_probe.js` into `srv/kubejs/server_scripts/zz_pot_probe.js` before boot.
+@@text Output lines `[pottest] PASS|FAIL|INFO <id> ...` in `logs/latest.log`; the probe runs one holder per few ticks, 30
+@@text plants per tick (about 370 plants x 12 holders, expect 1-3 minutes). After the run copy
+@@text `srv/kubejs/exported/blocks/flower_pots.json` and `pot_probe.json` into the instance's `kubejs/exported/blocks/`,
+@@text then `python3 tools/flower_pot_audit.py` (prints mismatches and exceptions; read the matrix's "Probe against
+@@text prediction" section).
+@@text
+@@table world
+## SQ-POT-01
+@group A or B
+@commands `/dumppots`
+@pass `Dumped N potted blocks, M other pot-like blocks, P plants`; `fullPots` has `farmersrespite:wild_tea_bush`, the 5 `rusticdelight:wild_*`, `supplementaries:flax`, 35 `quark:` entries and no `vinery:` key (F2); `potLike` lists flower_box, hanging_flower_pot, planter(s), planter boxes, large_pot, vinery pot / box, silt pots, Handcrafted pots, framed pot; no `planter_rich_soul` (F4)
+@fails `getFullPotsView` hidden from Rhino: read the map with `Blocks.FLOWER_POT.fullPots` through reflection; empty `plants`: check `instanceof $BlockItem` in Rhino
+@reviewed 2026-11-16
+> dumppots
+waitlog Dumped \d+ potted blocks, \d+ other pot-like blocks, \d+ plants 300
+shell python3 -c "import json,sys; d=json.load(open('kubejs/exported/blocks/flower_pots.json')); fp=d['fullPots']; pl=json.dumps(d['potLike']); need=['farmersrespite:wild_tea_bush','supplementaries:flax']; miss=[k for k in need if k not in fp]; rw=[k for k in fp if k.startswith('rusticdelight:wild_')]; q=[k for k in fp if k.startswith('quark:')]; v=[k for k in fp if k.startswith('vinery:')]; print('missing', miss, 'rustic wild', len(rw), 'quark', len(q), 'vinery', v, 'soul planter', 'planter_rich_soul' in pl); sys.exit(0 if not miss and len(rw)==5 and not v and 'planter_rich_soul' not in pl else 1)"
+shell python3 -c "import json; d=json.load(open('kubejs/exported/blocks/flower_pots.json')); print(json.dumps(d['potLike'])[:1500])"
+look quark entries 35 (shell line 1); potLike lists flower_box, hanging_flower_pot, planter(s), planter boxes, large_pot, vinery pot / box, silt pots, Handcrafted pots, framed pot (shell line 2)
+## SQ-POT-02
+@group A
+@commands `forceload add 290 290 350 310`, wait 5 s, `/pottest all`, wait for `PP-DONE`
+@pass `PASS PP-01` (vanilla pot = map), `PASS PP-02` for the framed and hanging pots; `PP-SUM` lines give per-holder counts close to [flower_pots.md](../flower_pots.md) 1
+@fails PP-01 FAIL naming a plant: a potted block whose plant item differs from the block (record it in POTTED_ITEM in `tools/flower_pot_audit.py`); hanging pot all refused: the probe clicks its north face, try `up` from below; `holder did not place`: the spec's state props (flower box `floor`, AF `facing`)
+@reviewed 2026-11-28
+> forceload add 290 290 350 310
+sleep 5
+> pottest all
+waitlog \[pottest\] INFO PP-DONE 900
+expect \[pottest\] PASS PP-01
+expect \[pottest\] PASS PP-02
+count \[pottest\] FAIL PP-0[12]: == 0
+shell grep -aE '\[pottest\] .*PP-SUM' logs/latest.log | cut -c1-200 | head -30
+look PP-SUM per-holder counts close to flower_pots.md section 1 (probe copied fresh from tools/flower_pot_test/pot_probe.js)
+## SQ-POT-03 | /pottest all: no PP-03 exception on any holder (F1 struck: the Another Furniture planter box passes too)
+@group same run (probe copied fresh from `tools/flower_pot_test/pot_probe.js`)
+@commands grep `PP-03`; for any FAIL read the `stack` field of that row in `kubejs/exported/blocks/pot_probe.json`
+@pass `PASS PP-03` for every holder, 0 `minecraft:hanging_roots` exceptions (Immersive Weathering wall roots no longer get `facing=up`: hanging roots against the top of a holder do nothing); planter box and fungi caps pass (F1 struck)
+@fails `Cannot set property ... facing ... to up` again: `WallRootsVerticalFaceMixin` (CD `mixin/immersive_weathering`) not applied, check the boot log for the CD mixin config; another exception: its frames are in `stack`
+@from batches/r1102b/s3_A.qb
+@reviewed 2026-11-20
+> dumppots
+waitlog Dumped \d+ potted blocks 300
+> pottest all
+waitlog \[pottest\] INFO PP-DONE 900
+# r1120fix (2026-11-20): F1 is struck (r1120lr: all 12 holders PASS PP-03), so no FAIL line is expected any more
+count \[pottest\] FAIL PP-03: == 0
+count \[pottest\] PASS PP-03: >= 12
+reject (?i)\[pottest\] .*ClassCastException
+
+## SQ-POT-04 | accepted plants come back when the holder breaks
+@group same run
+@commands grep `PP-04`
+@pass `PASS PP-04` for every `pot` holder: an accepted plant comes back when the holder breaks; `beautify:hanging_pot` rows carry `toggle: true` (the second click takes the plant back, the probe replants once) and drop the pot plus the plant
+@fails `beautify:hanging_pot` drops only the pot without `toggle`: old probe copied (r1103 broke an empty pot after plant, take back, plant, take back); another holder eating the plant: new finding in flower_pots.md 3
+@from batches/r1102b/s3_A.qb
+@reviewed 2026-11-20
+> pottest all
+waitlog \[pottest\] INFO PP-DONE 900
+# r1120fix (2026-11-20): floralench:large_pot drops the filled pot item with the plant kept inside it
+# (flower_pots.md section 1 records that as its drop; large pots hidden since 2026-10-31), so its PP-04 FAIL line is
+# accepted when every lost entry is one floralench:large_*_pot item; any other holder failing, or an empty drop, still fails
+count \[pottest\] FAIL PP-04: (?!floralench:large_pot ) == 0
+reject \[pottest\] FAIL PP-04: floralench:large_pot .*\[(?!1x floralench:large_\w+_pot\])[^\]]*\]
+count \[pottest\] PASS PP-04: >= 1
+
+## SQ-POT-04v | hand check: vanilla flower pot with Gossypium and IE hemp seed gives the plant back on a survival break
+@group A
+@commands Survival: place a flower pot, plant `miners_delight:gossypium`, break it by hand; same with `immersiveengineering:seed` (makes `immersiveengineering:potted_hemp`); also one explosion (`/summon tnt`) next to a third potted one
+@pass Each break drops `minecraft:flower_pot` plus the plant (gossypium, or the IE hemp seed); the explosion drops what survives it, not air
+@fails Nothing drops: the pack tables `kubejs/data/miners_delight/loot_tables/blocks/potted_gossypium.json` / `kubejs/data/immersiveengineering/loot_tables/blocks/potted_hemp.json` not loaded (`/reload`, check for a datapack error)
+@from batches/r1102b/r_A.qb
+@reviewed 2026-11-20
+> forceload add 288 496 296 508
+sleep 3
+> setblock 290 -60 500 minecraft:flower_pot
+> setblock 292 -60 500 minecraft:flower_pot
+> pbot spawn pot4 291 -60 504 minecraft:overworld survival
+sleep 2
+> clear pot4
+> pbot hold pot4 miners_delight:gossypium
+> pbot use pot4 290 -60 500 up
+> pbot hold pot4 immersiveengineering:seed
+> pbot use pot4 292 -60 500 up
+> pbot remove pot4
+> cdevtest state 290 -60 500
+> cdevtest state 292 -60 500
+> cdevtest break 290 -60 500 held=none
+> cdevtest break 292 -60 500 held=none
+waitlog \[cdevtest\] verb=break done= 30
+count \[cdevtest\] verb=break .*broken=true >= 2
+reject \[cdevtest\] .*(done=0|error=)
+look the two `verb=state` lines: does each pot hold the plant (a potted_* id) or stay minecraft:flower_pot (refused, then nothing to lose)? A held plant must come back in the `verb=break drops=` line (flower_pot:1 plus the plant); flower_pot:1 alone on a filled pot = item loss. The explosion half of the row text is not automated
+
+## SQ-POT-05
+@group same run
+@commands `python3 tools/flower_pot_audit.py` after copying both files back
+@pass Planter column: wheat seeds, cactus, sugar cane, nether wart, oak sapling, red mushroom `Y` (survive on the planter); silt pot column = the `FlowerBlock` plants; "Probe against prediction" lists only explainable rows (Supplementaries special models, Floral doubles)
+@fails a planter refusing crops: `SelfPlanterMixin` not applied (grep `supplementaries` mixin warnings)
+@reviewed 2026-11-16
+shell cp kubejs/exported/blocks/flower_pots.json kubejs/exported/blocks/pot_probe.json $INST/kubejs/exported/blocks/ && cd $INST && python3 tools/flower_pot_audit.py 2>&1 | tail -30
+look planter column: wheat seeds, cactus, sugar cane, nether wart, oak sapling, red mushroom Y; silt pot column = the FlowerBlock plants; Probe against prediction lists only explainable rows (Supplementaries special models, Floral doubles). The copy overwrites the instance dumps on purpose (the audit reads them there)
+@@text
+@@text Run 1 (2026-10-27, pe3) FAIL (setup): `/dumppots` used `java.lang.Class` (class filter); fixed the same day, rerun
+@@text needed. The rest of the dump had not run live yet.
+@@text
+@@text Client checks (no scratch server): **CQ-POT-01** Vinery pot with `farmersdelight:wild_rice` and a Botania double
+@@text flower, flower box with a sunflower, Floral large pot with a lilac: both halves drawn, no render crash, note how much
+@@text the Floral pot blocks the view (F8, F9).
+@@text
+@@text **SQ-POT-06** (Creative Common 1.1.04 built 2026-10-29, copy into the scratch `mods/`; [flower_pots.md](../flower_pots.md) 3.1):
+@@text boot, grep latest.log for `BotanistWorkbenchPotMixin` / `StructureTemplateBotanistPotMixin` warnings; then
+@@text `/place structure beautify:botanist_house_plains ~ ~ ~` (and `_desert`), find the workbench and
+@@text `/data get block <pos>` -> `Plant: "minecraft:<flower>"` with a vanilla flower (no wither rose), different ones across
+@@text a few placements; `/setblock <pos2> beautify:botanist_workbench` then `/data get block <pos2>` -> no `Plant`. If it fails: no
+@@text NBT at all = the mixin did not apply (Beautify class name, `@Pseudo`); `Plant` missing on placed houses only = the
+@@text pool places the bench through another path (check `processBlockInfos` callers).
+@@text
+@@text Client check **CQ-POT-02**: test POT-08 in [flower_pots.md](../flower_pots.md) 7 (render, facing, tint, F3+T).
+@@text
+@@text **SQ-POT-07** (Creative Common 1.1.04 built 2026-10-31 with the Flower Test preset; [flower_pots.md](../flower_pots.md) 5):
+@@text in the scratch `server.properties` set `level-type=creativeengineering\:flower_test` and a fresh `level-name`; boot;
+@@text grep `[flowerworld]` in latest.log -> `Flower Test world without a table: building`, then one `holder ... of N` line per
+@@text holder, `rows N (...)`, `DONE`; no `Error occurred while handling event` naming `flower_world.js`. Restart -> no
+@@text `building` line. Probe: `/data get block 2 -60 -2` is a sign; `execute if block 6 -59 0 supplementaries:hanging_flower_pot`
+@@text and `if block 6 -60 0 minecraft:air` (hanging pot one up); no block at x > 26 in the table area (12 holders); no
+@@text `handcrafted:` or `floralench:` block and no melon / pumpkin / moss block in the table; no `fill click did not take`
+@@text line (if there is one, the silt pots were forced filled: record it, Twigs' fill click needs another face or hand);
+@@text `execute if block 20 -60 0 twigs:silt_pot[filled=true]` (silt pot column, 10th holder, x = 2 x 10). If it fails: no
+@@text `building` line = layer signature (`isPresetWorld`; log the generator class and layers), `settings()` / `getLayersInfo()`
+@@text not resolved by Rhino; `holder did not place` for a hanging holder = glass at y+2 not under it.
+@@text
+@@text **SQ-POT-08** (Creative Common 1.1.04 and backportedVinery `-07` built 2026-10-31; [flower_pots.md](../flower_pots.md) 3.2):
+@@text boot; grep latest.log: the four mixins `FramedFlowerPotUnframedMixin`, `SuppFlowerBoxPlantsMixin`, `SiltPotSoilMixin`
+@@text applied (and `AnotherFurniturePlanterRenderMixin` on a client), no `Failed to load model` for
+@@text `creativeengineering:block/flower_box/*` or `vinery:block/flower_box_centered`, no blockstate error for
+@@text `vinery:flower_box`. Tags: `#creativeengineering:flower_box_plants` has `minecraft:cactus`, `minecraft:glow_berries`,
+@@text `minecraft:poppy` and not `minecraft:azalea`; `#another_furniture:planter_box_banned` has azalea. A survival fake player
+@@text (like `/flowerworld`'s) clicks: an unframed `framedblocks:framed_flower_pot` with a poppy -> BE `flower` = poppy;
+@@text `supplementaries:flower_box` with azalea -> empty, with glow berries / glow lichen -> filled; an oak planter box with
+@@text cactus, nether wart, glow lichen -> filled, with azalea -> empty; `vinery:flower_box` with cactus -> filled; a
+@@text `vinery:flower_pot` with wheat seeds and an oak sapling -> filled; a `twigs:silt_pot[filled=true]` -> wheat seeds and
+@@text sugar cane plant on top; `beautify:botanist_workbench` with glow lichen -> `Plant: "minecraft:glow_lichen"`. Recipe
+@@text manager: `beautify:hanging_pot` gone, one shaped recipe for it with `farmersdelight:rich_soil`. If it fails: a mixin
+@@text "target not found" = class or SRG name changed (FramedBlocks 6.8.6, Supplementaries 2.4.20); tags empty = KubeJS did
+@@text not expand the nested AF tag in `addMatching` (list members instead).
+@@text
+@@text Results 2026-10-27 evening run (Run log): SQ-POT-01 PASS after two dump fixes (121 potted, 101 pot-like, 543 plants); SQ-POT-02 to -04 ran, audit regenerated `flower_pots_matrix.md` (427 probe mismatches, 6 probe exceptions): framed pot 5 and Supplementaries hanging pot 0 accepted (probe face, see "If it fails"), `minecraft:hanging_roots` throws `Cannot set property DirectionProperty` in 6 holders, the expected F1 `ClassCastException` on the planter box did not show. For the flower-pot owner to read; SQ-POT-05 analysis not done.
+
+@@section 2
+@@title SQ-POT whole blocks out of flower boxes, wall-hung Rich Hanging Pot column, 2026-11-16 ([plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P6, P7 R11, R12; [flower_pots.md](../flower_pots.md) 3.3, POT-18, POT-19; TODO `blocks/flower-pots #9`, `#10`)
+@@date 2026-11-16
+@@jars creativecompat creativebrewing creativedevtools
+@@sources feature_writeup/flower_pots.md kubejs/data/creativecompat/kubejs/tags/misctags.js kubejs/data/creativedevtools/kubejs/flowerworld/flower_world.js
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/BotanistPot.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/BotanistPotBlockEntity.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DoublePot.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DoublePotBlock.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DoublePotBlockEntity.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SuppFlowerBox.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/PottedPlantHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/PlantBoxModels.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/PottableTooltip.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SuppFlowerBoxPlantsMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/FramedFlowerPotUnframedMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SiltPotSoilMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BotaniaChakramPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BotanistWorkbenchPotMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BotanyPotDimensionMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/StructureTemplateBotanistPotMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/AnotherFurniturePlanterRenderMixin.java kubejs/data/creativecompat/kubejs/tags/misctags.js kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeCompat/src/main/resources/data/creativecompat/loot_tables/blocks/double_flower_pot.json kubejs/server_scripts/tags/flower_tags.js kubejs/server_scripts/other/flowers.js kubejs/data/creativedevtools/kubejs/flowerworld/flower_world.js development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/legacy
+@@text
+@@text Targets the Creative Compat jar and the instance scripts as of 2026-11-16. Group A for SQ-POT-09; CQ-POT-03 needs a
+@@text fresh Flower Test world (dev instance with Creative Devtools).
+@@text
+@@table
+## SQ-POT-09 | melon, pumpkin, carved pumpkin, jack o'lantern, moss block and moss carpet are in the box ban tags and out of the box plant lists; the boxes refuse them
+@group A
+@commands `/cdevtest tag item creativecompat:not_in_flower_boxes`; `/cdevtest tag item another_furniture:planter_box_banned`; `/cdevtest tag item creativecompat:flower_box_plants`; a `supplementaries:flower_box`, an `another_furniture:oak_planter_box` and a `vinery:flower_box` at 860 -60 700 / 862 / 864; `/cdevtest use` each with `minecraft:melon` and `minecraft:poppy`, `/cdevtest be` each
+@pass ban tag n=8 with the six new ids and both azaleas; planter_box_banned holds them; flower_box_plants holds none of them; after the melon clicks no box's block entity lists `minecraft:melon` (a melon block may be placed next to it by the item's own use); the poppy goes into each
+@fails `misctags.js` `not_in_flower_boxes`; `SuppFlowerBoxPlantsMixin`; Vinery `LegacyFlowerBoxBlock` reading `flower_box_plants`
+@reviewed 2026-11-20
+> forceload add 840 680 880 720
+> cdevtest tag item creativecompat:not_in_flower_boxes
+> cdevtest tag item another_furniture:planter_box_banned
+> cdevtest tag item creativecompat:flower_box_plants
+expect verb=tag kind=item tag=creativecompat:not_in_flower_boxes n=8 ids=(?=.*minecraft:melon\b)(?=.*minecraft:pumpkin\b)(?=.*minecraft:carved_pumpkin)(?=.*minecraft:jack_o_lantern)(?=.*minecraft:moss_block)(?=.*minecraft:moss_carpet)
+expect verb=tag kind=item tag=another_furniture:planter_box_banned n=\d+ ids=.*minecraft:moss_carpet
+reject verb=tag kind=item tag=creativecompat:flower_box_plants .*minecraft:(melon|pumpkin|carved_pumpkin|jack_o_lantern|moss_block|moss_carpet)\b
+> setblock 860 -60 700 supplementaries:flower_box
+> setblock 862 -60 700 another_furniture:oak_planter_box
+> setblock 864 -60 700 vinery:flower_box
+> cdevtest use 860 -60 700 held=minecraft:melon face=up
+> cdevtest use 862 -60 700 held=minecraft:melon face=up
+> cdevtest use 864 -60 700 held=minecraft:melon face=up
+> cdevtest be 860 -60 700
+> cdevtest be 862 -60 700
+> cdevtest be 864 -60 700
+> cdevtest use 860 -60 700 held=minecraft:poppy face=up
+> cdevtest use 862 -60 700 held=minecraft:poppy face=up
+> cdevtest use 864 -60 700 held=minecraft:poppy face=up
+reject verb=be .*minecraft:melon
+look the three tag lines; no melon in any box BE; the poppy uses end with main=empty (taken) on each box
+
+## CQ-POT-03 | Flower Test world: the wall lantern column after the Rich Hanging Pot holds the same plants (owner review)
+@group client
+@commands dev instance with Creative Devtools; Create New World, World Type "Flower Test"; walk the row after `beautify:hanging_pot`
+@pass each row where the Rich Hanging Pot took a plant has a wall lantern on glass holding the same plant; latest.log has no `wall lantern did not place` or `wall lantern refused`; the owner rules keep (a wall placement for the pot) or remove (POT-19)
+@fails `flower_world.js` `wallOf` column (`setHeldBlock` on Supplementaries' wall lantern block entity)
+@owner true
+
+@@section 3
+@@title SQ-POT two flower pots in one block, 2026-11-22 ([plan_unblocked_batch_1121.md](../plan_unblocked_batch_1121.md) P1 R3, R4; [flower_pots.md](../flower_pots.md) 3.4, POT-20; TODO `blocks/flower-pots #1`)
+@@date 2026-11-22
+@@jars creativecompat creativedevtools
+@@sources feature_writeup/flower_pots.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DoublePot.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DoublePotBlock.java
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/BotanistPot.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/BotanistPotBlockEntity.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DoublePot.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DoublePotBlock.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DoublePotBlockEntity.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SuppFlowerBox.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/PottedPlantHolder.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/PlantBoxModels.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/PottableTooltip.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SuppFlowerBoxPlantsMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/FramedFlowerPotUnframedMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SiltPotSoilMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BotaniaChakramPassMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BotanistWorkbenchPotMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BotanyPotDimensionMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/StructureTemplateBotanistPotMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/AnotherFurniturePlanterRenderMixin.java kubejs/data/creativecompat/kubejs/tags/misctags.js kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeCompat/src/main/resources/data/creativecompat/loot_tables/blocks/double_flower_pot.json kubejs/server_scripts/tags/flower_tags.js kubejs/server_scripts/other/flowers.js
+@@text
+@@text Targets the Creative Compat jar built 2026-11-22 (it needs Creative Common 1.3.0 with it: the working tree's
+@@text mods.toml). Group A for SQ-POT-10; CQ-POT-04 is the client look-check of the two-pot model (owner), run before
+@@text POT-20.
+@@text
+@@table
+## SQ-POT-10 | a flower pot used on a potted poppy makes the two-pot block; each half takes its own plant; break drops 2 pots and both plants
+@group A
+@commands a `minecraft:potted_poppy` at 880 -60 700 and an empty `minecraft:flower_pot` at 882 -60 700; `/cdevtest use` with `minecraft:flower_pot` (and once sneaking), with a dandelion on the tall half (hit 0.75,0.5,0.75), an empty hand on the short half (hit 0.25,0.4,0.25); `/cdevtest be`; `/cdevtest break`
+@pass sneaking use leaves `minecraft:flower_pot` at 882; the plain use turns 880 into `creativecompat:double_flower_pot` with `PlantA:"minecraft:poppy"`; the dandelion goes in as `PlantB`; the empty hand takes the poppy back (main=poppy); break drops `minecraft:flower_pot:2` and the dandelion
+@fails `DoublePot.onRightClickBlock` (event not reached: check `MinecraftForge.EVENT_BUS.register(DoublePot.class)` in CreativeCompat); `DoublePot.hitsPotB` (wrong half); loot table `creativecompat:blocks/double_flower_pot`; `DoublePotBlock.onRemove`
+@reviewed 2026-11-22
+> forceload add 860 680 900 720
+> setblock 880 -60 700 minecraft:potted_poppy
+> setblock 882 -60 700 minecraft:flower_pot
+> cdevtest use 882 -60 700 held=minecraft:flower_pot face=up sneak
+expect verb=use .*state=minecraft:flower_pot\b
+> cdevtest use 880 -60 700 held=minecraft:flower_pot face=up
+expect verb=use .*state=creativecompat:double_flower_pot
+> cdevtest be 880 -60 700
+expect verb=be .*PlantA:\\*"minecraft:poppy
+> cdevtest use 880 -60 700 held=minecraft:dandelion face=up hit=0.75,0.5,0.75
+> cdevtest be 880 -60 700
+expect verb=be (?=.*PlantA:\\*"minecraft:poppy)(?=.*PlantB:\\*"minecraft:dandelion)
+> cdevtest use 880 -60 700 held=air face=up hit=0.25,0.4,0.25
+expect verb=use main=minecraft:poppy
+> cdevtest break 880 -60 700
+expect verb=break drops=(?=.*minecraft:flower_pot:2)(?=.*minecraft:dandelion:1)
+look the be lines; the sneak use left 882 a plain empty flower pot; latest.log has no exception naming DoublePot
+
+## CQ-POT-04 | look-check: the two-pot model (short vanilla pot and a pot 2 px taller), plants on both, in all lighting
+@group client
+@commands client with Creative Compat 2026-11-22 (and Creative Common 1.3.0); place a flower pot with a poppy, use a flower pot on it, put a fern in the tall pot; F3+T; screenshot from the four sides and from above
+@pass two clay pots in one block on a diagonal, the second 2 px taller on a base of the same clay; no missing-texture or see-through faces; dirt on top of each; the poppy in the short pot, the fern (green) in the tall pot, each centered on its pot; F3+T keeps both; the owner rules the look (R4 is an agent default: keep, retune `DoublePot.TALL_RISE_PX` and the model, or new art)
+@fails model `creativecompat:block/double_flower_pot` (pot B base uv rows 14-16 of `block/flower_pot`); `DoublePotClient` offsets (`POT_A_CENTER_PX`, `POT_B_CENTER_PX`, `TALL_RISE_PX`); tint offsets 1000 / 2000
+@owner true
+@reviewed 2026-11-22
+
+@@section 4
+@@title CQ-POT pottable tooltip, 2026-11-22 ([plan_unblocked_batch_1121.md](../plan_unblocked_batch_1121.md) R11; [flower_pots.md](../flower_pots.md) 3.5; TODO `blocks/flower-pots #2`)
+@@date 2026-11-22
+@@jars creativecompat
+@@sources feature_writeup/flower_pots.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/PottableTooltip.java
+@@text
+@@text Client look; needs the Creative Compat jar of 2026-11-22.
+@@text
+@@table
+## CQ-POT-05 | "Pottable" on plant items a flower pot takes, not on pots or other plants
+@group client
+@commands client with the Creative Compat jar of 2026-11-22; hover a poppy, an oak sapling, a fern, a cactus, glow lichen, a modded potted plant (for example a Botania mystical flower or a Biomes O' Plenty flower), wheat seeds, a sunflower, a flower pot and a planter box
+@pass a dark green "Pottable" line on the poppy, sapling, fern, cactus, glow lichen and the modded flower; none on wheat seeds, the sunflower (tall), the flower pot or the planter box; the line sits after the item's other lines (with "Sapling" or the other plantable line where the item has one)
+@fails Creative Compat `compat/PottableTooltip` (BlockItem whose block `BotanistPot.pottedFor` maps), lang `tooltip.creativecompat.pottable`
+@draft client look; the first client runner writes the steps

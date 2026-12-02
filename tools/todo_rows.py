@@ -24,8 +24,8 @@ TODO_CSV = TODO_DIR / 'todo.csv'
 LAYOUT = TODO_DIR / 'layout.md'
 ARCHIVE_CATEGORY = 'archive'
 
-COLS = ['id', 'family', 'table', 'status', 'priority', 'tests', 'work', 'change', 'details', 'decisions', 'writeup',
-		'feature', 'plan', 'source', 'queue', 'log', 'updated', 'category']
+COLS = ['id', 'family', 'category', 'status', 'feature', 'work', 'change', 'details', 'tests', 'decisions',
+		'writeup', 'source', 'log', 'updated', 'queue', 'plan', 'priority', 'table']
 STATUS_ORDER = ('Bug', 'Planned', 'Pinned', 'In Progress', 'Testing', 'Complete')
 PRIORITIES = ('high', 'normal', 'low', '')
 ID_RE = re.compile(r'^(.+) #(\d+)([a-z]?)$')

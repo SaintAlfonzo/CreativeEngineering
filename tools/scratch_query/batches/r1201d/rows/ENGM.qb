@@ -1,0 +1,178 @@
+# Scratch queue rows ENGM (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/ENGM.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title SQ-ENGM Creative Engineering content moved to its sibling jars, 2026-11-06 ([plan_cb_polish.md](../plan_cb_polish.md) 9, TODO `creativeengineering/carve #1`)
+@@date 2026-11-06
+@@jars creativebrewing creativecommon creativedelight
+@@sources feature_writeup/plan_cb_polish.md
+@@prep B: difficulty=normal
+# SQ-ENGM-03 (judge-6, 2026-11-18): shrapnel flies maxDistance 12 at 1.4 blocks/tick (about 9 ticks), gone before the paced kill; slowed to 0.05 (about 12 s)
+@@prep B: toml creativecompat-common.toml shrapnel speed 0.05
+@@prep B: toml creativecompat-common.toml shrapnel speedVariance 0.0
+@@text
+@@text Not run. Builds of 2026-11-06 18:51-18:54 (Common, Compat, Magic, Equipment, Engineering, Worldgen, Delight, Brewing),
+@@text NOT installed. Moved, ids unchanged: XP fluid bridge to Magic; BlockRunner / camo / sinking walk speeds, WTHIT speed line,
+@@text Ore Excavation undo and auto-pickup, TNT shrapnel to Compat (config `[shrapnel] [surface] [vein_undo]` now in
+@@text `creativecompat-common.toml`; Engineering has no config file); wooden bucket and arrow fletching to Equipment; Vinery
+@@text barrel tag to Brewing; animal-fat torch, seed milling, mulch tags to Delight; sky islands, waystone ruins, deadwood,
+@@text driftwood, Scarlet mountains, Moobloom and azalea spawns, wild mushrooms, cave carrots, ghost peppers to Worldgen (gated
+@@text packs `packs/<modid>/` for upgrade_aquatic, farmersdelight, fungidelight, miners_delight, vintagedelight); seasoned and
+@@text culture models to Delight; 229 Engineering block / item assets from `kubejs/assets/` into the Engineering jar. Boot
+@@text risks: mixins moved between jars, registrations moved (shrapnel entity, bucket), worldgen pack folders.
+@@text
+@@table
+## SQ-ENGM-01 | Done; no mixin or moved-class error; Worldgen and Equipment mod data packs lines
+@phase worldgen
+@group B (full pack, fresh world)
+@commands prep_srv (swaps all eight builds); boot; `grep -E "Mixing [A-Za-z_.]*(creativecompat|creativemagic|creativeengineering)" logs/latest.log \| wc -l`; `grep -h "mod data packs\|NCH.*not on classpath\|CEConfig" logs/latest.log logs/kubejs/startup.log`
+@pass boot reaches Done; no `Mixin apply failed`, `InvalidMixinException`, `ClassNotFoundException` naming a moved class; no `CEConfig not on classpath`; Worldgen and Equipment print `mod data packs on: [...]` naming the five Delight / Upgrade Aquatic packs and `felsic_gear`; `[swaps] config sections ... carried` not needed (values already in the Compat file)
+@fails a mixin left in the old json (moved class missing); gate row missing in `CompatMixinPlugin` / `MagicMixinPlugin`
+@from batches/r1113/c3_b1.qb
+bootexpect Done \(
+bootreject Mixin apply failed|InvalidMixinException
+bootreject ClassNotFoundException.*com\.SaintAlfonzo
+bootreject CEConfig not on classpath|NCH.*not on classpath
+bootexpect \[creativeworldgen\] mod data packs on: \[(?=.*farmersdelight)(?=.*fungidelight)(?=.*miners_delight)(?=.*upgrade_aquatic)(?=.*vintagedelight)
+bootexpect \[creativeequipment\] mod data packs on: \[.*felsic_gear
+shell grep -hE "mod data packs|NCH.*not on classpath|CEConfig" logs/latest.log logs/kubejs/startup.log | cut -c1-250
+# r1114: latest.log has no "Mixing" lines (grep -c 0 = exit 1 failed the row); count the mixin configs in debug.log, record only
+shell for m in creativecompat creativemagic creativeengineering; do echo "$m $(grep -cE "from (mixins\.)?$m\.mixins\.json" logs/debug.log)"; done
+look Worldgen's line also has biomesoplenty now (its pack folder exists since the row was written); the mixin count is for the record
+
+## SQ-ENGM-02 | creativeworldgen packs listed; sky island locatable; driftwood, morels, cave carrots present near spawn
+@phase worldgen
+@group B (same boot)
+@commands `> datapack list`; `/locate structure creativeengineering:sky_island` and `waystone_ruin` (or `/cdevplace`); `> execute in minecraft:the_nether run locate biome terralith:scarlet_mountains` or the Scarlet biome id; `/zq census` driftwood / deadwood / morel / cave carrot features over a few chunks near spawn
+@pass all `creativeworldgen:<mod>` packs listed and enabled; sky island and waystone ruin locatable; wild mushrooms, cave carrots, driftwood present as before (compare SQ-WGE / SQ-CDW census numbers)
+@fails a feature file left behind in `kubejs/data/creativeengineering/` (now duplicate) or a pack folder missing `pack.mcmeta`
+@reviewed 2026-11-16
+@from batches/r1113/c3_b1.qb
+@absent creativeworldgen:sky_island creativeworldgen:waystone_ruin_part (structure ids in the jar's worldgen data, not in the registry dump)
+> datapack list
+waitlog data packs? enabled 30
+expect creativeworldgen
+> locate structure creativeworldgen:sky_island
+waitlog (nearest creativeworldgen:sky_island|Could not find) 300
+> locate structure creativeworldgen:waystone_ruin_part
+waitlog (nearest creativeworldgen:waystone_ruin_part|Could not find|no structure|Unknown|Invalid) 300
+> locate biome terralith:scarlet_mountains
+waitlog (nearest terralith:scarlet_mountains|Could not find) 300
+> forceload add -80 -80 79 79
+sleep 60
+# a count box is at most 262144 blocks (64x64x64): each box runs as slices; the shell prints the summed n per block
+> say ENGM02 begin
+> cdevtest count -80 50 -80 79 120 -58 upgrade_aquatic:driftwood_log
+> cdevtest count -80 50 -57 79 120 -35 upgrade_aquatic:driftwood_log
+> cdevtest count -80 50 -34 79 120 -12 upgrade_aquatic:driftwood_log
+> cdevtest count -80 50 -11 79 120 11 upgrade_aquatic:driftwood_log
+> cdevtest count -80 50 12 79 120 34 upgrade_aquatic:driftwood_log
+> cdevtest count -80 50 35 79 120 57 upgrade_aquatic:driftwood_log
+> cdevtest count -80 50 58 79 120 79 upgrade_aquatic:driftwood_log
+> cdevtest count -80 -64 -80 79 -55 79 fungidelight:morel_mushroom
+> cdevtest count -80 -54 -80 79 -45 79 fungidelight:morel_mushroom
+> cdevtest count -80 -44 -80 79 -35 79 fungidelight:morel_mushroom
+> cdevtest count -80 -34 -80 79 -25 79 fungidelight:morel_mushroom
+> cdevtest count -80 -24 -80 79 -15 79 fungidelight:morel_mushroom
+> cdevtest count -80 -14 -80 79 -5 79 fungidelight:morel_mushroom
+> cdevtest count -80 -4 -80 79 5 79 fungidelight:morel_mushroom
+> cdevtest count -80 6 -80 79 15 79 fungidelight:morel_mushroom
+> cdevtest count -80 16 -80 79 25 79 fungidelight:morel_mushroom
+> cdevtest count -80 26 -80 79 35 79 fungidelight:morel_mushroom
+> cdevtest count -80 36 -80 79 45 79 fungidelight:morel_mushroom
+> cdevtest count -80 46 -80 79 55 79 fungidelight:morel_mushroom
+> cdevtest count -80 56 -80 79 65 79 fungidelight:morel_mushroom
+> cdevtest count -80 66 -80 79 75 79 fungidelight:morel_mushroom
+> cdevtest count -80 76 -80 79 85 79 fungidelight:morel_mushroom
+> cdevtest count -80 86 -80 79 95 79 fungidelight:morel_mushroom
+> cdevtest count -80 96 -80 79 105 79 fungidelight:morel_mushroom
+> cdevtest count -80 106 -80 79 115 79 fungidelight:morel_mushroom
+> cdevtest count -80 116 -80 79 120 79 fungidelight:morel_mushroom
+> cdevtest count -80 -64 -80 79 60 -68 miners_delight:wild_cave_carrots
+> cdevtest count -80 -64 -67 79 60 -55 miners_delight:wild_cave_carrots
+> cdevtest count -80 -64 -54 79 60 -42 miners_delight:wild_cave_carrots
+> cdevtest count -80 -64 -41 79 60 -29 miners_delight:wild_cave_carrots
+> cdevtest count -80 -64 -28 79 60 -16 miners_delight:wild_cave_carrots
+> cdevtest count -80 -64 -15 79 60 -3 miners_delight:wild_cave_carrots
+> cdevtest count -80 -64 -2 79 60 10 miners_delight:wild_cave_carrots
+> cdevtest count -80 -64 11 79 60 23 miners_delight:wild_cave_carrots
+> cdevtest count -80 -64 24 79 60 36 miners_delight:wild_cave_carrots
+> cdevtest count -80 -64 37 79 60 49 miners_delight:wild_cave_carrots
+> cdevtest count -80 -64 50 79 60 62 miners_delight:wild_cave_carrots
+> cdevtest count -80 -64 63 79 60 75 miners_delight:wild_cave_carrots
+> cdevtest count -80 -64 76 79 60 79 miners_delight:wild_cave_carrots
+> say ENGM02 end
+waitlog ENGM02 end 300
+shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);print(a,'totals',t,'skipped_columns',s);z=[b for b in sys.argv[2:] if not t.get(b)];print('zero:',z);sys.exit(1 if z else 0)" ENGM02
+expect verb=count block=miners_delight:wild_cave_carrots n=\d+
+reject \[cdevtest\] .*done=0
+> forceload remove -80 -80 79 79
+look sky island located (ids are creativeworldgen: since the Worldgen carve; the row's creativeengineering: ids are gone); the waystone ruin is a meta structure (its part is the only registered structure: a "Could not find" is not a FAIL, use /cdevplace later); Scarlet Mountains is an Overworld Terralith biome (the row's Nether execute is wrong); the summed counts near spawn (shell line; mostly ocean) are for the record against SQ-WGE / SQ-CDW census numbers: driftwood > 0 expected on this ocean spawn
+
+## SQ-ENGM-03 | TNT shrapnel spawns (Compat); torch and seed milling recipes under creativedelight:; tags filled; wooden bucket recipe
+@group B (same boot)
+@commands `> summon minecraft:tnt ~ ~ ~ {Fuse:1}` near a scratch area, `> kill @e[type=creativeengineering:shrapnel]` count; `/cdevtest recipes creativedelight:torch_crafting_animal_fat`, `creativedelight:seeds_bone_meal`; `> forge tags minecraft:item get creativeengineering:millable_seeds`, `vinery` barrel tag, a mulch tag; `/zq recipes` of a wooden bucket recipe
+@pass shrapnel entities spawn (Compat); torch and seed milling recipes present under `creativedelight:`; millable seeds tag has the same members as `kubejs/exported/tags` (2026-11-05 dump); barrel and mulch tags filled; wooden bucket item and its recipe present
+@fails the tag ran before `#forge:seeds` was complete in Delight's script pack order
+@reviewed 2026-11-16
+@from batches/r1113/c3_b1.qb
+# judge-6, 2026-11-18: forceload so the TNT ticks with no player online (r1118: kill found nothing)
+> forceload add 0 0
+> setblock 0 210 0 minecraft:stone
+> summon minecraft:tnt 0 211 0 {Fuse:1}
+sleep 0.4
+> kill @e[type=creativecompat:shrapnel]
+expect Killed [1-9]\d* entit|Killed .*[Ss]hrapnel
+> cdevtest recipes creativedelight:shaped/torch_crafting_animal_fat max=500
+> cdevtest recipes creativedelight:createmilling/seeds_bone_meal max=500
+> cdevtest tag item creativedelight:millable_seeds
+expect verb=recipes text=creativedelight:shaped/torch_crafting_animal_fat n=1\b
+expect verb=recipes text=creativedelight:createmilling/seeds_bone_meal n=1\b
+expect verb=tag kind=item tag=creativedelight:millable_seeds n=\d+
+shell python3 -c "import json;d=json.load(open('$INST/kubejs/exported/tags/item_tags.json'));v=d.get('creativedelight:millable_seeds',[]);print('pack dump millable_seeds',len(v))"
+> cdevtest tag item vinery:barrel
+> cdevtest tag item forge:mulch/green
+expect verb=tag kind=item tag=vinery:barrel n=[1-9]
+expect verb=tag kind=item tag=forge:mulch/green n=[1-9]
+> cdevtest makes creativedelight:wooden_bucket
+expect verb=makes item=creativedelight:wooden_bucket n=[1-9]
+reject \[cdevtest\] .*done=0
+look ids moved since the row: shrapnel is creativecompat:shrapnel, the seeds tag creativedelight:millable_seeds (row: creativeengineering:), the wooden bucket creativedelight:wooden_bucket; millable_seeds count equals the pack dump's (2026-11-10). If no shrapnel is killed, the 0.4 s window may have been too long (shrapnel lifetime): rerun with `sleep 0.1` before judging
+
+## SQ-ENGM-04 | [surface] [shrapnel] values in Compat's file as in the old Engineering file (excavation half: client)
+@group B (same boot)
+@commands `/zq` config read of `[surface]` / `[shrapnel]` through `NCH.cfg('creativecompat', ...)`; fake player mines an ore vein with Ore Excavation, then `/undo_excavation`
+@pass walk speed values as in the old Engineering file; undo restores the blocks; excavated drops go to the inventory
+@fails `CompatConfig` splice (Surface / Wthit nesting)
+@from batches/r1113/c3_b1.qb
+shell grep -nE "^\[(surface|shrapnel|vein_undo)\]" config/creativecompat-common.toml
+# r1130w2 BF-FIX: Compat writes [vein_undo] before [surface], so the old [surface]..[vein_undo] range ran to end of file; compare the speed tiers only (sorted)
+shell diff <(git -C "$INST" show 85104427:config/creativeengineering-common.toml | sed -n '/^\s*\[surface\.speed\]/,/^\s*\[surface\.sticky\]/p' | grep -E "^\s*[A-Za-z_]+ =" | sed 's/^\s*//' | sort) <(sed -n '/^\s*\[surface\.speed\]/,/^\[shrapnel\]/p' config/creativecompat-common.toml | grep -E "^\s*[A-Za-z_]+ =" | sed 's/^\s*//' | sort) | head -20; echo "diff exit ${PIPESTATUS[0]}"
+look no diff lines (or only keys added since 2026-11-06) between the old Engineering [surface] values and Compat's; the Ore Excavation undo / auto-pickup half needs the client excavation key (not driven by perfBot): left for CQ-ENGM-01
+
+## SQ-ENGM-05 | chain boot as r1106cbp p1: CD transition items, failed recipes under 50, no new Compat / Delight script error
+@group A (chain, CEPortTesting)
+@commands `@modset port_chain chain` with the eight builds copied into CEPortTesting (was `port_chain.sh` chain and `run_boots.sh '^p1$'`); boot
+@pass as r1106cbp p1; the `[creativedelight] transition items (N)` line prints a count (117 on the 2026-11-23 chain boot); failed recipes under 50; no new errors from Compat / Delight scripts
+@fails a moved script missing its `// requires:` guard
+@reviewed 2026-11-23
+@from batches/r1113/c3_ch1.qb
+@modset port_chain chain +creativedevtools-*.jar
+bootexpect Done \(
+shell grep -h "transition items" logs/kubejs/startup.log | cut -c1-200
+shell grep -qE "\[creativedelight\] transition items \([0-9]+\)" logs/kubejs/startup.log
+shell test "$(cat logs/kubejs/startup.log logs/kubejs/server.log | grep -c "not registered - add a row\|no incomplete item registered")" = 0
+shell grep -h "Added [0-9]* recipes" logs/kubejs/server.log | tail -1; n=$(grep -oE "[0-9]+ failed" logs/kubejs/server.log | tail -1 | grep -oE "[0-9]+"); echo "failed=${n:-0}"; test "${n:-0}" -lt 50
+# r1130w2 BF-FIX: the chain set has no fruit mods, so Mixed Berry Smoothie has no recipe (smoothies.md: absent fruit mod = no recipe) and NCH logs one skip line; not a new error
+shell grep -hE "\[ERROR\]" logs/kubejs/startup.log logs/kubejs/server.log | grep -iE "creativecompat|creativedelight" | grep -v "shapeless smoothie/" | cut -c1-200 | head -10
+shell test "$(grep -hE "\[ERROR\]" logs/kubejs/startup.log logs/kubejs/server.log | grep -iE "creativecompat|creativedelight" | grep -vc "shapeless smoothie/")" = 0
+bootreject Missing or unsupported mandatory
+look CD transition count (117 on the 2026-11-23 chain boot, 89 in r1106cbp p1: items were added since); r1106cbp p1 is the reference (scratch_run_2026-11-06.md 5); a script error naming a moved file = its `// requires:` guard is missing
+
+## CQ-ENGM-01
+@group client (full pack)
+@commands look at dust piles, plate blocks, coil blocks, components, wires, wood pellets, prepared flesh block, seasoned / culture items, wooden bucket, arrow fletching in JEI and placed; walk on a BlockRunner path block and a framed block (camo speed); WTHIT on a surface block; Ore Excavation undo chat line
+@pass every model and texture shows (no purple-black); walk speed and the WTHIT speed line as before; lang lines show text, not keys
+@fails an asset left in `kubejs/assets` only, or a lang key under the wrong jar's `assets/<modid>/lang`
+@draft no batch holds this row yet

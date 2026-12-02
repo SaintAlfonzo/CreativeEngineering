@@ -1,0 +1,852 @@
+[
+ {
+  "id": "SQ-SMO-06",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMO.qb",
+  "section": 2,
+  "phase": "server",
+  "state": "r1130w2",
+  "why": "r1130w2 pending",
+  "tier": "",
+  "client": false
+ },
+ {
+  "id": "SQ-SMO-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMO.qb",
+  "section": 2,
+  "phase": "server",
+  "state": "r1130w2",
+  "why": "r1130w2 pending",
+  "tier": "",
+  "client": false
+ },
+ {
+  "id": "SQ-STC-01",
+  "file": "tools/scratch_query/batches/r1201d/rows/GFB.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon installed 2026-12-01, creativeworldgen installed 2026-12-01, creativecalendar installed 2026-12-01, code changed: development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/GeneratedFallingBlocks.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/FirstTickWater.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/WorldgenConfig.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/FallingBlockHoldMixin.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/ProtoChunkTicksFallingMixin.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/LevelChunkFirstTickWaterMixin.java, development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/HolderReferenceUnboundMixin.java, development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CoolRainHooks.java, development/creativeCalendar/src/main/resources/assets/creativecalendar/lang/en_us.json, kubejs/data/creativecalendar/kubejs/core/cal_server.js",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-STC-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/GFB.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon installed 2026-12-01, creativeworldgen installed 2026-12-01, creativecalendar installed 2026-12-01, code changed: development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/GeneratedFallingBlocks.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/FirstTickWater.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/WorldgenConfig.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/FallingBlockHoldMixin.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/ProtoChunkTicksFallingMixin.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/LevelChunkFirstTickWaterMixin.java, development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/HolderReferenceUnboundMixin.java, development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CoolRainHooks.java, development/creativeCalendar/src/main/resources/assets/creativecalendar/lang/en_us.json, kubejs/data/creativecalendar/kubejs/core/cal_server.js",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-PTH-08",
+  "file": "tools/scratch_query/batches/r1201d/rows/PTH.qb",
+  "section": 2,
+  "state": "jar-changed",
+  "why": "creativecompat installed 2026-12-01, creativedevtools installed 2026-12-01, code changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java, kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js, kubejs/data/creativecompat/kubejs/tags/blocktags.js, development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test/SpawnTally.java, tools/perf/passthrough_timing.py, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-PTH-12",
+  "file": "tools/scratch_query/batches/r1201d/rows/PTH.qb",
+  "section": 2,
+  "state": "jar-changed",
+  "why": "creativecompat installed 2026-12-01, creativedevtools installed 2026-12-01, code changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java, kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js, kubejs/data/creativecompat/kubejs/tags/blocktags.js, development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test/SpawnTally.java, tools/perf/passthrough_timing.py, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CGE-16",
+  "file": "tools/scratch_query/batches/r1201d/rows/CGE.qb",
+  "section": 2,
+  "state": "jar-changed",
+  "why": "creativecommon 1.3.0+2e68d8807.dirty-e4f25c.2611230023 -> 1.3.0+d42da0849.2612012207, creativeengineering None -> 2.0.0+b749ad60b.2612011612, creativecompat None -> 1.0.0+d42da0849.2612012207, code changed: development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/CreateGravityDimensionMixin.java, development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/GravityDimensions.java, development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java, development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/JeiPageKeys.java, development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/decor_blocks.js, kubejs/data/creativecompat/kubejs/tags/item_physics_tags.js, kubejs/data/creativecompat/tags/items/physics/family/container.json",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CBO-52",
+  "file": "tools/scratch_query/batches/r1201d/rows/CBO.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing installed 2026-12-01, creativecommon installed 2026-12-01",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CBO-53",
+  "file": "tools/scratch_query/batches/r1201d/rows/CBO.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing installed 2026-12-01, creativecommon installed 2026-12-01",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CBO-40",
+  "file": "tools/scratch_query/batches/r1201d/rows/CBO.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing installed 2026-12-01, creativecommon installed 2026-12-01",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CBO-22",
+  "file": "tools/scratch_query/batches/r1201d/rows/CBO.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing installed 2026-12-01, creativecommon installed 2026-12-01",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-PTH-04",
+  "file": "tools/scratch_query/batches/r1201d/rows/PTH.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecompat installed 2026-12-01, creativedevtools installed 2026-12-01, code changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java, kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js, kubejs/data/creativecompat/kubejs/tags/blocktags.js, development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test/SpawnTally.java, tools/perf/passthrough_timing.py, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-VTDA-10",
+  "file": "tools/scratch_query/batches/r1201d/rows/BBQF.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon 1.3.0+2e68d8807.dirty-e4f25c.2611230023 -> 1.3.0+d42da0849.2612012207, creativedelight 1.1.0+1aeb786f9.dirty-501b85.2611230023 -> 1.1.0+b749ad60b.2612011612",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-LOOT-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/LOOT.qb",
+  "section": 3,
+  "state": "jar-changed",
+  "why": "creativeloot 1.0.0+db1e21f3.2611210055 -> 1.0.0+b749ad60b.2612011612, creativecompat 1.0.0+db1e21f3.2611210055 -> 1.0.0+d42da0849.2612012207, code changed: kubejs/data/creativeloot/kubejs/loot/05_tuning.js, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseCustomElytra.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseAdditionalContainerMixin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseDecayMixin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseGuisMixin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseInventoryScreenMixin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseNameMixin.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-MELT-09",
+  "file": "tools/scratch_query/batches/r1201d/rows/MELT.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing None -> 1.0.0+b749ad60b.2612011612, creativecommon 1.3.0+2e68d8807.dirty-e4f25c.2611230023 -> 1.3.0+d42da0849.2612012207, creativecompat 1.0.0+2e68d8807.2611230027 -> 1.0.0+d42da0849.2612012207, creativedelight None -> 1.1.0+b749ad60b.2612011612, powergrid None -> 0.6.2-ce-19.2-20+b749ad60b.2612011612, creativecalendar 1.0.0+2e68d8807.2611230027 -> 1.0.0+b749ad60b.2612011612, code changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/MeltTags.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/AmGiantSquidAvoidWhalesMixin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java, kubejs/data/creativecompat/kubejs/tags/melting_tags.js, kubejs/data/creativecompat/kubejs/_compat_core.js, development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Melting.java, development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/SaltLayerBlock.java, development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt/SaltLayerMelt.java, kubejs/data/creativedelight/kubejs/salt/create_salting.js, tools/melting_test/com/SaintAlfonzo/creativecommon/melting/MeltingTest.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-MELT-09b",
+  "file": "tools/scratch_query/batches/r1201d/rows/MELT.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing None -> 1.0.0+b749ad60b.2612011612, creativecommon 1.3.0+2e68d8807.dirty-e4f25c.2611230023 -> 1.3.0+d42da0849.2612012207, creativecompat 1.0.0+2e68d8807.2611230027 -> 1.0.0+d42da0849.2612012207, creativedelight None -> 1.1.0+b749ad60b.2612011612, powergrid None -> 0.6.2-ce-19.2-20+b749ad60b.2612011612, creativecalendar 1.0.0+2e68d8807.2611230027 -> 1.0.0+b749ad60b.2612011612, code changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/MeltTags.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/AmGiantSquidAvoidWhalesMixin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java, kubejs/data/creativecompat/kubejs/tags/melting_tags.js, kubejs/data/creativecompat/kubejs/_compat_core.js, development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Melting.java, development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/SaltLayerBlock.java, development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt/SaltLayerMelt.java, kubejs/data/creativedelight/kubejs/salt/create_salting.js, tools/melting_test/com/SaintAlfonzo/creativecommon/melting/MeltingTest.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CGE-06",
+  "file": "tools/scratch_query/batches/r1201d/rows/CGE.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon 1.3.0+2e68d8807.dirty-e4f25c.2611230023 -> 1.3.0+d42da0849.2612012207, creativeengineering None -> 2.0.0+b749ad60b.2612011612, creativecompat None -> 1.0.0+d42da0849.2612012207, code changed: development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/CreateGravityDimensionMixin.java, development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/GravityDimensions.java, development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java, development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/JeiPageKeys.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-PTH-19",
+  "file": "tools/scratch_query/batches/r1201d/rows/PTH.qb",
+  "section": 4,
+  "state": "jar-changed",
+  "why": "creativecompat installed 2026-12-01, creativedevtools installed 2026-12-01, code changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java, kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js, kubejs/data/creativecompat/kubejs/tags/blocktags.js, development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test/SpawnTally.java, tools/perf/passthrough_timing.py",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-PTH-22",
+  "file": "tools/scratch_query/batches/r1201d/rows/PTH.qb",
+  "section": 4,
+  "state": "jar-changed",
+  "why": "creativecompat installed 2026-12-01, creativedevtools installed 2026-12-01, code changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java, kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js, kubejs/data/creativecompat/kubejs/tags/blocktags.js, development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test/SpawnTally.java, tools/perf/passthrough_timing.py",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-PTH-20",
+  "file": "tools/scratch_query/batches/r1201d/rows/PTH.qb",
+  "section": 4,
+  "state": "jar-changed",
+  "why": "creativecompat installed 2026-12-01, creativedevtools installed 2026-12-01, code changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java, kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js, kubejs/data/creativecompat/kubejs/tags/blocktags.js, development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test/SpawnTally.java, tools/perf/passthrough_timing.py",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CDQ-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon installed 2026-12-01, creativedelight installed 2026-12-01",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-RE-40",
+  "file": "tools/scratch_query/batches/r1201d/rows/RE.qb",
+  "section": 2,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-DEP-09a",
+  "file": "tools/scratch_query/batches/r1201d/rows/DEP.qb",
+  "section": 2,
+  "state": "jar-changed",
+  "why": "creativebrewing 1.0.0+828d92737.dirty-ed2da3.2611230003 -> 1.0.0+b749ad60b.2612011612, creativecommon 1.3.0+2e68d8807.dirty-e4f25c.2611230023 -> 1.3.0+d42da0849.2612012207, creativedelight 1.1.0+1aeb786f9.dirty-501b85.2611230023 -> 1.1.0+b749ad60b.2612011612, creativedevtools 1.0.0+d8727efa6.dirty-b4f774.2611222243 -> 1.0.0+b749ad60b.2612011612, creativeengineering 2.0.0+d97a2c9d.dirty-034823.2611221220 -> 2.0.0+b749ad60b.2612011612, creativemagic 1.0.0+c9668bef.2611221203 -> 1.0.0+b749ad60b.2612011612, powergrid None -> 0.6.2-ce-19.2-20+b749ad60b.2612011612",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FCK-24",
+  "file": "tools/scratch_query/batches/r1201d/rows/FCK.qb",
+  "section": 2,
+  "state": "jar-changed",
+  "why": "creativecommon 1.3.0+527c190ee.2611251243 -> 1.3.0+d42da0849.2612012207, creativedelight 1.1.0+cd71f1db5.dirty-624770.2611250955 -> 1.1.0+b749ad60b.2612011612, code changed: development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java, development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java, development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FCK-25",
+  "file": "tools/scratch_query/batches/r1201d/rows/FCK.qb",
+  "section": 2,
+  "state": "jar-changed",
+  "why": "creativecommon 1.3.0+527c190ee.2611251243 -> 1.3.0+d42da0849.2612012207, creativedelight 1.1.0+cd71f1db5.dirty-624770.2611250955 -> 1.1.0+b749ad60b.2612011612, code changed: development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java, development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java, development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-PTH-30",
+  "file": "tools/scratch_query/batches/r1201d/rows/PTH.qb",
+  "section": 7,
+  "state": "jar-changed",
+  "why": "creativecommon installed 2026-12-01, creativecompat installed 2026-12-01, creativedevtools installed 2026-12-01, code changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java, kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js, kubejs/data/creativecompat/kubejs/tags/blocktags.js, development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test/SpawnTally.java, tools/perf/passthrough_timing.py",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CIF-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/CIF.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing 1.0.0+ac5d4ff23.2611232324 -> 1.0.0+b749ad60b.2612011612, creativecommon 1.3.0+16c9e8ace.dirty-b5ca75.2611240104 -> 1.3.0+d42da0849.2612012207, creativedelight 1.1.0+16c9e8ace.dirty-078aab.2611240103 -> 1.1.0+b749ad60b.2612011612, creativedevtools 1.0.0+ac5d4ff23.2611232324 -> 1.0.0+b749ad60b.2612011612, creativeengineering 2.0.0+0f78d9277.2611240050 -> 2.0.0+b749ad60b.2612011612, creativemagic 1.0.0+c9668bef.2611221203 -> 1.0.0+b749ad60b.2612011612",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CIF-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/CIF.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing 1.0.0+828d92737.dirty-ed2da3.2611230003 -> 1.0.0+b749ad60b.2612011612, creativecommon 1.3.0+2e68d8807.dirty-e4f25c.2611230023 -> 1.3.0+d42da0849.2612012207, creativedelight 1.1.0+1aeb786f9.dirty-501b85.2611230023 -> 1.1.0+b749ad60b.2612011612, creativedevtools 1.0.0+d8727efa6.dirty-b4f774.2611222243 -> 1.0.0+b749ad60b.2612011612, creativeengineering 2.0.0+d97a2c9d.dirty-034823.2611221220 -> 2.0.0+b749ad60b.2612011612, creativemagic 1.0.0+c9668bef.2611221203 -> 1.0.0+b749ad60b.2612011612",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-51",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 6,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-PTH-27",
+  "file": "tools/scratch_query/batches/r1201d/rows/PTH.qb",
+  "section": 5,
+  "state": "jar-changed",
+  "why": "creativecompat installed 2026-12-01, creativedevtools installed 2026-12-01, code changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java, kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js, kubejs/data/creativecompat/kubejs/tags/blocktags.js, development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test/SpawnTally.java, tools/perf/passthrough_timing.py, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-PTH-25",
+  "file": "tools/scratch_query/batches/r1201d/rows/PTH.qb",
+  "section": 5,
+  "state": "jar-changed",
+  "why": "creativecompat installed 2026-12-01, creativedevtools installed 2026-12-01, code changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java, kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js, kubejs/data/creativecompat/kubejs/tags/blocktags.js, development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/test/SpawnTally.java, tools/perf/passthrough_timing.py, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-RPS-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/RPS.qb",
+  "section": 4,
+  "state": "jar-changed",
+  "why": "solraspberrypie 1.0.0+40bc5af4f.2611290109 -> 1.0.0+b749ad60b.2612011612, creativedelight 1.1.0+ec8b35ea0.2611290748 -> 1.1.0+b749ad60b.2612011612, creativecommon 1.3.0+db1d73598.2611290655 -> 1.3.0+d42da0849.2612012207, code changed: development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/command/RpCommands.java, development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/delightful/PieTooltipPlaceableMixin.java, kubejs/data/creativedelight/kubejs/flesh_that_hates/food_types.js, kubejs/generation_scripts/food/food_types.json",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SPF-73",
+  "file": "tools/scratch_query/batches/r1201d/rows/SPF.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SPF-71",
+  "file": "tools/scratch_query/batches/r1201d/rows/SPF.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing 1.0.0+ac5d4ff23.2611232324 -> 1.0.0+b749ad60b.2612011612, creativecommon 1.3.0+ca3a3fa7b.2611260131 -> 1.3.0+d42da0849.2612012207, creativedelight 1.1.0+edc3667aa.dirty-65ca41.2611260108 -> 1.1.0+b749ad60b.2612011612, creativedevtools 1.0.0+8321c7e04.dirty-9c6649.2611252043 -> 1.0.0+b749ad60b.2612011612, creativeengineering 2.0.0+049a239c1.dirty-0fb3d8.2611252131 -> 2.0.0+b749ad60b.2612011612, creativemagic 1.0.0+c9668bef.2611221203 -> 1.0.0+b749ad60b.2612011612",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-MELT-08",
+  "file": "tools/scratch_query/batches/r1201d/rows/MELT.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing 1.0.0+828d92737.dirty-ed2da3.2611230003 -> 1.0.0+b749ad60b.2612011612, creativecommon 1.3.0+2e68d8807.dirty-e4f25c.2611230023 -> 1.3.0+d42da0849.2612012207, creativecompat 1.0.0+2e68d8807.2611230027 -> 1.0.0+d42da0849.2612012207, creativedelight 1.1.0+1aeb786f9.dirty-501b85.2611230023 -> 1.1.0+b749ad60b.2612011612, powergrid None -> 0.6.2-ce-19.2-20+b749ad60b.2612011612, creativecalendar 1.0.0+2e68d8807.2611230027 -> 1.0.0+b749ad60b.2612011612, code changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/MeltTags.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/AmGiantSquidAvoidWhalesMixin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java, kubejs/data/creativecompat/kubejs/tags/melting_tags.js, kubejs/data/creativecompat/kubejs/_compat_core.js, development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Melting.java, development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/SaltLayerBlock.java, development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt/SaltLayerMelt.java, kubejs/data/creativedelight/kubejs/salt/create_salting.js, tools/melting_test/com/SaintAlfonzo/creativecommon/melting/MeltingTest.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-MELT-08b",
+  "file": "tools/scratch_query/batches/r1201d/rows/MELT.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing installed 2026-12-01, creativecommon installed 2026-12-01, creativecompat installed 2026-12-01, creativedelight installed 2026-12-01, powergrid installed 2026-12-01, creativecalendar installed 2026-12-01, code changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/MeltTicks.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BlockRunnerFovMixin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java, kubejs/data/creativedelight/kubejs/salt/create_salting.js, tools/melting_test/com/SaintAlfonzo/creativecompat/melting/MeltingTest.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-MELT-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/MELT.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing 1.0.0+828d92737.dirty-ed2da3.2611230003 -> 1.0.0+b749ad60b.2612011612, creativecommon 1.3.0+2e68d8807.dirty-e4f25c.2611230023 -> 1.3.0+d42da0849.2612012207, creativecompat 1.0.0+2e68d8807.2611230027 -> 1.0.0+d42da0849.2612012207, creativedelight 1.1.0+1aeb786f9.dirty-501b85.2611230023 -> 1.1.0+b749ad60b.2612011612, powergrid None -> 0.6.2-ce-19.2-20+b749ad60b.2612011612, creativecalendar 1.0.0+2e68d8807.2611230027 -> 1.0.0+b749ad60b.2612011612, code changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/MeltTags.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/AmGiantSquidAvoidWhalesMixin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java, kubejs/data/creativecompat/kubejs/tags/melting_tags.js, kubejs/data/creativecompat/kubejs/_compat_core.js, development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Melting.java, development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/SaltLayerBlock.java, development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt/SaltLayerMelt.java, kubejs/data/creativedelight/kubejs/salt/create_salting.js, tools/melting_test/com/SaintAlfonzo/creativecommon/melting/MeltingTest.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-MELT-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/MELT.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "r1130w2",
+  "why": "r1130w2 pending",
+  "tier": "",
+  "client": false
+ },
+ {
+  "id": "SQ-MELT-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/MELT.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "r1130w2",
+  "why": "r1130w2 pending",
+  "tier": "",
+  "client": false
+ },
+ {
+  "id": "SQ-MELT-04",
+  "file": "tools/scratch_query/batches/r1201d/rows/MELT.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "r1130w2",
+  "why": "r1130w2 pending",
+  "tier": "",
+  "client": false
+ },
+ {
+  "id": "SQ-MELT-P1",
+  "file": "tools/scratch_query/batches/r1201d/rows/MELT.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing 1.0.0+828d92737.dirty-ed2da3.2611230003 -> 1.0.0+b749ad60b.2612011612, creativecommon 1.3.0+2e68d8807.dirty-e4f25c.2611230023 -> 1.3.0+d42da0849.2612012207, creativecompat 1.0.0+2e68d8807.2611230027 -> 1.0.0+d42da0849.2612012207, creativedelight 1.1.0+1aeb786f9.dirty-501b85.2611230023 -> 1.1.0+b749ad60b.2612011612, powergrid None -> 0.6.2-ce-19.2-20+b749ad60b.2612011612, creativecalendar 1.0.0+2e68d8807.2611230027 -> 1.0.0+b749ad60b.2612011612, code changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/MeltTags.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/AmGiantSquidAvoidWhalesMixin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java, kubejs/data/creativecompat/kubejs/tags/melting_tags.js, kubejs/data/creativecompat/kubejs/_compat_core.js, development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Melting.java, development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/SaltLayerBlock.java, development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt/SaltLayerMelt.java, kubejs/data/creativedelight/kubejs/salt/create_salting.js, tools/melting_test/com/SaintAlfonzo/creativecommon/melting/MeltingTest.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-MELT-P1b",
+  "file": "tools/scratch_query/batches/r1201d/rows/MELT.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing 1.0.0+828d92737.dirty-ed2da3.2611230003 -> 1.0.0+b749ad60b.2612011612, creativecommon 1.3.0+2e68d8807.dirty-e4f25c.2611230023 -> 1.3.0+d42da0849.2612012207, creativecompat 1.0.0+2e68d8807.2611230027 -> 1.0.0+d42da0849.2612012207, creativedelight 1.1.0+1aeb786f9.dirty-501b85.2611230023 -> 1.1.0+b749ad60b.2612011612, powergrid None -> 0.6.2-ce-19.2-20+b749ad60b.2612011612, creativecalendar 1.0.0+2e68d8807.2611230027 -> 1.0.0+b749ad60b.2612011612, code changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/MeltTags.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/AmGiantSquidAvoidWhalesMixin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java, kubejs/data/creativecompat/kubejs/tags/melting_tags.js, kubejs/data/creativecompat/kubejs/_compat_core.js, development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Melting.java, development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/SaltLayerBlock.java, development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt/SaltLayerMelt.java, kubejs/data/creativedelight/kubejs/salt/create_salting.js, tools/melting_test/com/SaintAlfonzo/creativecommon/melting/MeltingTest.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-MELT-06",
+  "file": "tools/scratch_query/batches/r1201d/rows/MELT.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing 1.0.0+828d92737.dirty-ed2da3.2611230003 -> 1.0.0+b749ad60b.2612011612, creativecommon 1.3.0+2e68d8807.dirty-e4f25c.2611230023 -> 1.3.0+d42da0849.2612012207, creativecompat 1.0.0+2e68d8807.2611230027 -> 1.0.0+d42da0849.2612012207, creativedelight 1.1.0+1aeb786f9.dirty-501b85.2611230023 -> 1.1.0+b749ad60b.2612011612, powergrid None -> 0.6.2-ce-19.2-20+b749ad60b.2612011612, creativecalendar 1.0.0+2e68d8807.2611230027 -> 1.0.0+b749ad60b.2612011612, code changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/MeltTags.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/AmGiantSquidAvoidWhalesMixin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java, kubejs/data/creativecompat/kubejs/tags/melting_tags.js, kubejs/data/creativecompat/kubejs/_compat_core.js, development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Melting.java, development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/SaltLayerBlock.java, development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt/SaltLayerMelt.java, kubejs/data/creativedelight/kubejs/salt/create_salting.js, tools/melting_test/com/SaintAlfonzo/creativecommon/melting/MeltingTest.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CBO-31",
+  "file": "tools/scratch_query/batches/r1201d/rows/CBO.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing installed 2026-12-01, creativecommon installed 2026-12-01",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CBO-38",
+  "file": "tools/scratch_query/batches/r1201d/rows/CBO.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing installed 2026-12-01, creativecommon installed 2026-12-01",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CBO-51",
+  "file": "tools/scratch_query/batches/r1201d/rows/CBO.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing 1.0.0+828d92737.dirty-ed2da3.2611230003 -> 1.0.0+b749ad60b.2612011612, creativecommon 1.3.0+2e68d8807.dirty-e4f25c.2611230023 -> 1.3.0+d42da0849.2612012207",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CBO-43",
+  "file": "tools/scratch_query/batches/r1201d/rows/CBO.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing installed 2026-12-01, creativecommon installed 2026-12-01",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CBO-20",
+  "file": "tools/scratch_query/batches/r1201d/rows/CBO.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing installed 2026-12-01, creativecommon installed 2026-12-01",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CM-42",
+  "file": "tools/scratch_query/batches/r1201d/rows/CM.qb",
+  "section": 7,
+  "state": "jar-changed",
+  "why": "creativecommon 1.2.0+a4baff40.2611212233 -> 1.3.0+d42da0849.2612012207, creativecompat None -> 1.0.0+d42da0849.2612012207, creativedelight None -> 1.1.0+b749ad60b.2612011612, code changed: development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap/ItemMerges.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-LOOT-09",
+  "file": "tools/scratch_query/batches/r1201d/rows/LOOT.qb",
+  "section": 3,
+  "state": "jar-changed",
+  "why": "creativeloot 1.0.0+db1e21f3.2611210055 -> 1.0.0+b749ad60b.2612011612, creativecompat 1.0.0+2cfc73e4.2611210824 -> 1.0.0+d42da0849.2612012207, code changed: kubejs/data/creativeloot/kubejs/loot/05_tuning.js, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse/CorpseCustomElytra.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseAdditionalContainerMixin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseDecayMixin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseGuisMixin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseInventoryScreenMixin.java, development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseNameMixin.java",
+  "tier": "T2",
+  "phase": "longwait",
+  "client": false
+ },
+ {
+  "id": "SQ-FTW-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTW.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon installed 2026-12-01, creativeworldgen installed 2026-12-01, code changed: development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/FirstTickWater.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/GeneratedFallingBlocks.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/WorldgenConfig.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/LevelChunkFirstTickWaterMixin.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/FlowingFluidSettleMixin.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/BlockPopResourceSettleMixin.java",
+  "tier": "T2",
+  "phase": "longwait",
+  "client": false
+ },
+ {
+  "id": "SQ-WGP-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGP.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon 1.2.0+2cfc73e4.2611210824 -> 1.3.0+d42da0849.2612012207, creativeworldgen 1.0.0+db1e21f3.2611210055 -> 1.0.0+64e8755d3.2612012202",
+  "tier": "T2",
+  "phase": "longwait",
+  "client": false
+ },
+ {
+  "id": "SQ-CM-08",
+  "file": "tools/scratch_query/batches/r1201d/rows/CM.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon installed 2026-12-01, creativedelight installed 2026-12-01",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-CM-09",
+  "file": "tools/scratch_query/batches/r1201d/rows/CM.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon installed 2026-12-01, creativedelight installed 2026-12-01",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-SVA-05",
+  "file": "tools/scratch_query/batches/r1201d/rows/TSK.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-55",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-54",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-UC-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/UC.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126qr (2026-11-26)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-UC-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/UC.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon installed 2026-12-01, creativecompat installed 2026-12-01, creativeequipment installed 2026-12-01, creativeworldgen installed 2026-12-01, code changed: development/creativeWorldgen/src/main/resources/packs/immersive_weathering+upgrade_aquatic/data/immersive_weathering/block_growths/ua_acan_coral.json, development/creativeWorldgen/src/main/resources/packs/upgrade_aquatic/data/creativeworldgen/forge/biome_modifier/driftwood_land_beach.json, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java, tools/gen_ua_coral_growths.py",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-SPF-72",
+  "file": "tools/scratch_query/batches/r1201d/rows/SPF.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-SPF-70",
+  "file": "tools/scratch_query/batches/r1201d/rows/SPF.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing 1.0.0+ac5d4ff23.2611232324 -> 1.0.0+b749ad60b.2612011612, creativecommon 1.3.0+db1d73598.2611290655 -> 1.3.0+d42da0849.2612012207, creativedelight 1.1.0+ec8b35ea0.2611290748 -> 1.1.0+b749ad60b.2612011612, creativedevtools 1.0.0+a1ec37ac8.2611290258 -> 1.0.0+b749ad60b.2612011612, creativeengineering 2.0.0+049a239c1.dirty-0fb3d8.2611252131 -> 2.0.0+b749ad60b.2612011612, creativemagic 1.0.0+c9668bef.2611221203 -> 1.0.0+b749ad60b.2612011612",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-IWF-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/IWF.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon installed 2026-12-01, creativeworldgen installed 2026-12-01, code changed: development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/IwGrowthFast.java, development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/IwGrowthHolder.java, development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/IwBlockGrowthHandlerMixin.java, development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/IwBlockGrowthHolderMixin.java, development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/IwServerLevelTickMixin.java, development/creativeWorldgen/src/main/resources/packs/immersive_weathering+upgrade_aquatic/data/immersive_weathering/block_growths/ua_acan_coral.json, kubejs/data/immersive_weathering/block_growths/block_snowcover.json",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-CBP-11",
+  "file": "tools/scratch_query/batches/r1201d/rows/CBP.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing installed 2026-12-01, creativecommon installed 2026-12-01, creativedelight installed 2026-12-01, creativeequipment installed 2026-12-01",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-RD-24",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing 1.0.0+ac5d4ff23.2611232324 -> 1.0.0+b749ad60b.2612011612, creativecalendar 1.0.0+235159e21.2611261028 -> 1.0.0+b749ad60b.2612011612, creativecommon 1.3.0+ca3a3fa7b.2611260131 -> 1.3.0+d42da0849.2612012207, creativecompat 1.0.0+ca3a3fa7b.2611260131 -> 1.0.0+d42da0849.2612012207, creativedelight 1.1.0+edc3667aa.dirty-65ca41.2611260108 -> 1.1.0+b749ad60b.2612011612, creativedevtools 1.0.0+8321c7e04.dirty-9c6649.2611252043 -> 1.0.0+b749ad60b.2612011612, creativeengineering 2.0.0+049a239c1.dirty-0fb3d8.2611252131 -> 2.0.0+b749ad60b.2612011612, creativemagic 1.0.0+c9668bef.2611221203 -> 1.0.0+b749ad60b.2612011612, creativeworldgen 1.0.0+e6004091.2611221216 -> 1.0.0+64e8755d3.2612012202",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-SPFX-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/SPFX.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon 1.3.0+23c5050d.2611220225 -> 1.3.0+d42da0849.2612012207, creativeengineering 2.0.0+ad7812b3.dirty-afb696.2611211544 -> 2.0.0+b749ad60b.2612011612",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-MG-18",
+  "file": "tools/scratch_query/batches/r1201d/rows/MG.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-BLC-01",
+  "file": "tools/scratch_query/batches/r1201d/rows/BLC.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon 1.3.0+db1d73598.2611290655 -> 1.3.0+d42da0849.2612012207, creativeworldgen 1.0.0+2e93a971a.2611290056 -> 1.0.0+64e8755d3.2612012202",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-BLC-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/BLC.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon 1.3.0+db1d73598.2611290655 -> 1.3.0+d42da0849.2612012207, creativeworldgen 1.0.0+2e93a971a.2611290056 -> 1.0.0+64e8755d3.2612012202",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-BLC-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/BLC.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon 1.3.0+db1d73598.2611290655 -> 1.3.0+d42da0849.2612012207, creativeworldgen 1.0.0+2e93a971a.2611290056 -> 1.0.0+64e8755d3.2612012202",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-SALT-04",
+  "file": "tools/scratch_query/batches/r1201d/rows/SALT.qb",
+  "section": 2,
+  "state": "jar-changed",
+  "why": "creativecommon installed 2026-12-01, creativedelight installed 2026-12-01, code changed: development/creativeDelight/members/salt/src/main/java/io/github/mortuusars/salt/Dissolving.java, development/creativeDelight/members/hearth/src/main/java/com/SaintAlfonzo/creativedelight/hearth/HHConfig.java, kubejs/data/creativedelight/kubejs/salt/block_tags.js, kubejs/assets/creativedelight/kubejs/salt/jei_info.js, kubejs/data/creativedelight/kubejs/creativedelight/salt.js, development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt/SaltBlockTicks.java, development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/SaltConfigBridge.java, development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/AttachedStemExtraFruitMixin.java, development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java, development/creativeDelight/src/main/resources/data/creativedelight/swaps/cd_namespace.json, development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap/ConfigRename.java, development/creativeDelight/members/createsalt/src/main/resources/META-INF/mods.toml",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-FCK-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/FCK.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon installed 2026-12-01, creativedelight installed 2026-12-01, creativeworldgen installed 2026-12-01, powergrid installed 2026-12-01",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-FCK-08",
+  "file": "tools/scratch_query/batches/r1201d/rows/FCK.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon installed 2026-12-01, creativedelight installed 2026-12-01, creativeworldgen installed 2026-12-01, powergrid installed 2026-12-01",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-NEST-01",
+  "file": "tools/scratch_query/batches/r1201d/rows/BBQF.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-CDM2-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/BBQF.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-NEST-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/BBQF.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-PSW-03 (ST-295)",
+  "file": "tools/scratch_query/batches/r1201d/rows/PSU.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-TIE-01",
+  "file": "tools/scratch_query/batches/r1201d/rows/IP.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126q (2026-11-26)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-NSM-08",
+  "file": "tools/scratch_query/batches/r1201d/rows/NSM.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-FGD-12m",
+  "file": "tools/scratch_query/batches/r1201d/rows/FGD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126qr (2026-11-26)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-FGD-15c",
+  "file": "tools/scratch_query/batches/r1201d/rows/FGD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126q (2026-11-26)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-RD-10",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativebrewing 1.0.0+ac5d4ff23.2611232324 -> 1.0.0+b749ad60b.2612011612, creativecalendar 1.0.0+16c9e8ace.2611240057 -> 1.0.0+b749ad60b.2612011612, creativecommon 1.3.0+16c9e8ace.dirty-b5ca75.2611240104 -> 1.3.0+d42da0849.2612012207, creativecompat 1.0.0+16c9e8ace.2611240057 -> 1.0.0+d42da0849.2612012207, creativedelight 1.1.0+16c9e8ace.dirty-078aab.2611240103 -> 1.1.0+b749ad60b.2612011612, creativedevtools 1.0.0+ac5d4ff23.2611232324 -> 1.0.0+b749ad60b.2612011612, creativeengineering 2.0.0+0f78d9277.2611240050 -> 2.0.0+b749ad60b.2612011612, creativemagic 1.0.0+c9668bef.2611221203 -> 1.0.0+b749ad60b.2612011612, creativeworldgen 1.0.0+e6004091.2611221216 -> 1.0.0+64e8755d3.2612012202",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-GFB-04",
+  "file": "tools/scratch_query/batches/r1201d/rows/GFB.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon installed 2026-12-01, creativeworldgen installed 2026-12-01, creativecalendar installed 2026-12-01, code changed: development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/GeneratedFallingBlocks.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/FirstTickWater.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/WorldgenConfig.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/FallingBlockHoldMixin.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/ProtoChunkTicksFallingMixin.java, development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/LevelChunkFirstTickWaterMixin.java, development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/HolderReferenceUnboundMixin.java, development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CoolRainHooks.java, development/creativeCalendar/src/main/resources/assets/creativecalendar/lang/en_us.json, kubejs/data/creativecalendar/kubejs/core/cal_server.js",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-PSW-05 (ST-335)",
+  "file": "tools/scratch_query/batches/r1201d/rows/PSU.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-PSW-04 (NW-21)",
+  "file": "tools/scratch_query/batches/r1201d/rows/PSU.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-PSW-02 (ST-294)",
+  "file": "tools/scratch_query/batches/r1201d/rows/PSU.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ }
+]

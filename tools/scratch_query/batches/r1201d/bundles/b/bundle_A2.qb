@@ -1,0 +1,139 @@
+@@section 1
+@@title bundle A2 (run batch, not queue rows): EN.qb RB.qb
+@@date 2026-11-21
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@table
+
+## SQ-RB-21 | Copper Pot recycles a bowl-food ingredient's bowl into the container (1 meal)
+@group A
+@commands `/setblock` a lit campfire and `miners_delight:copper_pot` on it; `/data merge block` the pot's slots 0-3 with a bowl-served FD cooking recipe that takes a bowl-food ingredient (probe the recipe manager for a `farmersdelight:cooking` recipe whose ingredient has a bowl remainder and whose container is a bowl), container slot (5) empty; wait for one cook; `/data get block`. Repeat with 3 meals' inputs and 1 bowl in slot 5
+@pass First case: slot 6 holds the plated meal, slots 5 and 7 empty, no item entity near the pot. Second (rule of 2026-11-03, remainder_buffer.md 3.8): recycled bowls stack in slot 5 up to 64, slot 7 holds only non-bowl leftovers; every bowl accounted for (bowls before = slot 5 + slot 7 + meals plated)
+@fails `CopperPotBlockEntity.recycleRoom` / `storeOrThrowLeftover`; `getContainer()` empty because `mealContainerStack` was not set before the leftovers
+@jars creativecommon creativedelight
+@sources feature_writeup/remainder_buffer.md
+@tier T2
+@reviewed 2026-11-26
+@from batches/r1102b/s5_R_A.qb
+# self-contained since r1120fix (2026-11-20): own s5home marker and S5H capture (was the r1102b boot's S5H, never captured when the row runs alone)
+> execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
+sleep 2
+> data get entity @e[type=minecraft:marker,tag=s5home,limit=1] Pos
+capture S5H entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
+> forceload add {S5H1+44} {S5H3+12} {S5H1+60} {S5H3+28}
+sleep 3
+> s5 potrecipe
+waitlog \[s5\] potrecipe: \d+ found 30
+capture S5PA \[s5\] potnbt1 \S+ (\{.*\})$
+capture S5PB \[s5\] potnbt3 \S+ (\{.*\})$
+capture S5PC \[s5\] potrecipe \S+ cook (\d+)
+> kill @e[type=minecraft:item]
+> setblock {S5H1+50} {S5H2} {S5H3+20} minecraft:campfire[lit=true]
+> setblock {S5H1+50} {S5H2+1} {S5H3+20} miners_delight:copper_pot
+> data merge block {S5H1+50} {S5H2+1} {S5H3+20} {S5PA}
+> cdevtest tickwarp {S5PC+300}
+waitlog verb=tickwarp end=done ticks={S5PC+300} 120
+> data get block {S5H1+50} {S5H2+1} {S5H3+20}
+> cdevtest items {S5H1+50} {S5H2+1} {S5H3+20} 2
+# data get prints the block id before Inventory: order-free match (judge-7, r1120nv, 2026-11-21)
+expect has the following block data: (?=.*miners_delight:copper_pot).*\{(?=[^{}]*Slot: 6b?\b)[^{}]*\}
+reject has the following block data: .*\{[^{}]*Slot: [57]b?\b[^{}]*\}.*miners_delight:copper_pot
+expect verb=items items=- stacks=0\b
+reject \[cdevtest\] verb=\S+ .*error=
+reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
+look the probe's recipe (potrecipe line) takes a bowl food; slot 6 holds the plated meal; no recipe found = row N/A, not a FAIL
+look tick warp {S5PC}+300 ticks replaces the old real-time wait (cook time + 15 s)
+
+## SQ-RB-22 | Pickling Jar recycles a container ingredient's leftover into the container slot
+@group A
+@commands Place `vintagedelight:fermenting_jar`; probe for a fermenting recipe with a container ingredient whose input leaves that container; `/data merge block` ingredients for 3 batches and 1 container in slot 6; wait 3 x processing time; `/data get block`
+@pass 3 outputs in slot 7; slot 6 holds 1 container; slot 9 empty or holding only the extra leftovers; no item entity on the jar. the row brings its own test recipe (honey bottle + sugar in a glass bottle container), since no pack recipe has such an ingredient
+@fails `FermentingJarBlockEntity.recycleRoom` (container taken before the leftovers); `remaindersFit` stalls when slot 9 is full
+@jars creativecommon creativedelight
+@sources feature_writeup/remainder_buffer.md
+@tier T2
+@reviewed 2026-11-28
+@from batches/r1102b/s5_R_A.qb
+# self-contained since r1120fix (2026-11-20): own s5home marker and S5H capture (was the r1102b boot's S5H, never captured when the row runs alone)
+> execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
+sleep 2
+> data get entity @e[type=minecraft:marker,tag=s5home,limit=1] Pos
+capture S5H entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
+> forceload add {S5H1+44} {S5H3+12} {S5H1+60} {S5H3+28}
+sleep 3
+# BF-FIX r1128q 2026-11-29: "[s5] jarrecipe: 0 found" again: no pack fermenting recipe has an ingredient that leaves the recipe's container, so every capture after it stayed unset (HARNESS) -> the row adds a test-only fermenting recipe in a world datapack (honey bottle + sugar, container glass bottle, the honey bottle leaves a glass bottle; same format as vintagedelight fermenting/berserks_brew.json), reloads, runs the probe on it and disables the pack at the end
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); d="$L/datapacks/rb22test"; mkdir -p "$d/data/rb22test/recipes"; printf '{"pack":{"pack_format":10,"description":"SQ-RB-22"}}' > "$d/pack.mcmeta"; printf '{"type":"vintagedelight:fermenting","ingredients":[{"item":"minecraft:honey_bottle"},{"item":"minecraft:sugar"}],"container":{"item":"minecraft:glass_bottle"},"output":{"item":"minecraft:experience_bottle","count":1},"processingTime":200}' > "$d/data/rb22test/recipes/honey_sugar.json"
+> reload
+sleep 20
+> datapack list enabled
+waitlog file/rb22test 30
+> s5 jarrecipe
+# r1126q (plan_scratch_fixes_r1126q.md, HARNESS read): the 2026-11-26 captures stayed unset because no fermenting recipe leaves its container (the probe prints "jarrecipe: 0 found"), which the row text calls N/A; the line is read first so the verdict is N/A with the cause, not a harness fault
+waitlog \[s5\] jarrecipe(:| ) 30
+waitlog \[s5\] jarrecipe: \d+ found 30
+capture S5JA \[s5\] jarnbt3 rb22test:honey_sugar (\{.*\})$
+capture S5JT \[s5\] jarrecipe rb22test:honey_sugar time (\d+)
+> kill @e[type=minecraft:item]
+> setblock {S5H1+54} {S5H2} {S5H3+20} vintagedelight:fermenting_jar
+> data merge block {S5H1+54} {S5H2} {S5H3+20} {S5JA}
+> cdevtest tickwarp {S5JT+100}
+waitlog verb=tickwarp end=done ticks={S5JT+100} 120
+> cdevtest tickwarp {S5JT+101}
+waitlog verb=tickwarp end=done ticks={S5JT+101} 120
+> cdevtest tickwarp {S5JT+102}
+waitlog verb=tickwarp end=done ticks={S5JT+102} 120
+> data get block {S5H1+54} {S5H2} {S5H3+20}
+> cdevtest items {S5H1+54} {S5H2+1} {S5H3+20} 1
+expect has the following block data: .*\{(?=[^{}]*Slot: 7b?\b)(?=[^{}]*Count: 3b)[^{}]*\}
+expect has the following block data: .*\{(?=[^{}]*Slot: 6b?\b)(?=[^{}]*Count: 1b)[^{}]*\}
+expect verb=items items=- stacks=0\b
+reject \[cdevtest\] verb=\S+ .*error=
+reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
+look the jarrecipe line names rb22test:honey_sugar (the row's test recipe); slot 9 empty or holding only extra leftovers (glass bottles past the one the container slot takes)
+look three tick warps of the jar time (+100 each) replace the old real-time wait (3 x time + 15 s)
+> datapack disable "file/rb22test"
+sleep 20
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); rm -rf "$L/datapacks/rb22test"
+
+## SQ-EN-25 | 211 IE sawmill recipes written and loaded; log, stripped stage, scales and roots, slabs, button and vertical slab blades; Create saw twisted button and pressure plate; kept over /reload
+@group A
+@commands boot logs; `/cdevtest bytype immersiveengineering:sawmill max=1000`; `/cdevtest rdetail` on `sawmill/oak_log-oak_planks`, `crimson_stem-crimson_planks`, `ancient_planks-ancient_planks_slab`, `twisted_planks-twisted_button`, `oak_planks-oak_vertical_slab`; `/cdevtest makes architects_palette:twisted_button` and `twisted_pressure_plate`; `/reload`; `bytype` again
+@pass KubeJS server log has `[wood] 211 IE sawmill recipes written`, no `[NCH]` error naming `sawmillRaw`; at least 211 `creativeengineering:sawmill/` recipes before and after the reload; the five named ones exist (fields: oak log -> 6 oak planks, bark and sawdust secondaries, stripped oak log stage; crimson stem -> crimson scales and crimson roots; ancient planks -> 2 slabs; twisted planks -> twisted button with the button blade; oak planks -> 2 oak vertical slabs with the vertical slab blade); Create cutting makes the twisted button and pressure plate from twisted planks
+@fails NCH `sawmillRaw` (`neoCraftHelper.js`, needs the event with `e.add`); `wood_types.js` species rows (`sawBlades`, `sawCounts`, `sawSecondary`); kubejs-immersive-engineering dropping a raw JSON field (blade, secondaries, stripped); the Create saw rows in the same script
+@jars creativecommon creativeengineering
+@sources feature_writeup/engineering.md kubejs/data/creativeengineering/kubejs/wood/wood_types.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+@tier T2
+@reviewed 2026-11-26
+@absent creativeengineering:sawmill/oak_log-oak_planks creativeengineering:sawmill/crimson_stem-crimson_planks creativeengineering:sawmill/ancient_planks-ancient_planks_slab creativeengineering:sawmill/twisted_planks-twisted_button creativeengineering:sawmill/oak_planks-oak_vertical_slab (recipe ids)
+kjsexpect \[wood\] 211 IE sawmill recipes written
+kjsreject \[NCH\].*sawmillRaw
+bootreject \[NCH\].*sawmillRaw
+> cdevtest bytype immersiveengineering:sawmill max=1000
+count verb=bytype id=creativeengineering:sawmill/ >= 211
+> cdevtest rdetail creativeengineering:sawmill/oak_log-oak_planks
+expect verb=rdetail id=creativeengineering:sawmill/oak_log-oak_planks serializer=immersiveengineering:sawmill result=minecraft:oak_planks\*6 ingredients=input:minecraft:oak_log
+expect verb=rdetail text=creativeengineering:sawmill/oak_log-oak_planks n=1
+> cdevtest rdetail creativeengineering:sawmill/crimson_stem-crimson_planks
+expect verb=rdetail id=creativeengineering:sawmill/crimson_stem-crimson_planks serializer=immersiveengineering:sawmill result=minecraft:crimson_planks\*6 ingredients=input:minecraft:crimson_stem
+expect verb=rdetail text=creativeengineering:sawmill/crimson_stem-crimson_planks n=1
+> cdevtest rdetail creativeengineering:sawmill/ancient_planks-ancient_planks_slab
+expect verb=rdetail id=creativeengineering:sawmill/ancient_planks-ancient_planks_slab serializer=immersiveengineering:sawmill result=quark:ancient_planks_slab\*2 ingredients=input:quark:ancient_planks
+expect verb=rdetail text=creativeengineering:sawmill/ancient_planks-ancient_planks_slab n=1
+> cdevtest rdetail creativeengineering:sawmill/twisted_planks-twisted_button
+expect verb=rdetail id=creativeengineering:sawmill/twisted_planks-twisted_button serializer=immersiveengineering:sawmill result=architects_palette:twisted_button\*1 ingredients=input:architects_palette:twisted_planks
+expect verb=rdetail text=creativeengineering:sawmill/twisted_planks-twisted_button n=1
+> cdevtest rdetail creativeengineering:sawmill/oak_planks-oak_vertical_slab
+expect verb=rdetail id=creativeengineering:sawmill/oak_planks-oak_vertical_slab serializer=immersiveengineering:sawmill result=\S*oak_vertical_slab\*2 ingredients=input:minecraft:oak_planks
+expect verb=rdetail text=creativeengineering:sawmill/oak_planks-oak_vertical_slab n=1
+> cdevtest makes architects_palette:twisted_button
+expect verb=makes id=\S+ result=architects_palette:twisted_button\*\d+ serializer=create:cutting
+> cdevtest makes architects_palette:twisted_pressure_plate
+expect verb=makes id=\S+ result=architects_palette:twisted_pressure_plate\*\d+ serializer=create:cutting
+> reload
+waitlog (Reloaded|reload) 120
+sleep 5
+> cdevtest bytype immersiveengineering:sawmill max=1000
+waitlog verb=bytype 60
+count verb=bytype id=creativeengineering:sawmill/ >= 422
+reject \[cdevtest\] .*done=0
+look the five results and inputs above are hard-checked (oak log -> 6 oak planks, crimson stem -> 6 crimson planks, ancient planks -> 2 slabs, twisted planks -> the button, oak planks -> 2 oak vertical slabs). The IE sawmill fields (bark and sawdust secondaries, stripped stage, crimson scales and roots, the button and vertical slab blades) are not printed by any /cdevtest verb (rdetail reads only the input and the result of an IE sawmill recipe, r1124nwr): they are not judged by this row; read them from `kubejs/data/creativeengineering/kubejs/wood/wood_types.js` or extend rdetail (Java, not done here)

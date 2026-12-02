@@ -1,0 +1,1542 @@
+[
+ {
+  "id": "SQ-SHB-04",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SHB-06",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SPF-11",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SPF-14",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-JFP-05",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecompat 1.0.0+a1ec37ac8.2611290258 -> 1.0.0+d42da0849.2612012207, creativedelight 1.1.0+ec8b35ea0.2611290748 -> 1.1.0+b749ad60b.2612011612, code changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/JarFluidPipes.java",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-JFP-04",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1126q (2026-11-26)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-JFP-01",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1126q (2026-11-26)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-JFP-01b",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-JFP-02",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1126q (2026-11-26)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-JFP-03",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1126q (2026-11-26)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-TN-11",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-TN-12",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FO-18",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-GLD-17",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-LOOT-05",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-BBQ2-04",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SHB-11",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-RFX-34",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-STK-06",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1120lr (2026-11-20)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-NSM-10",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-RE-46",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-OXD-16",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CBM-06",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1101 (2026-11-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CEN-05",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CP-04",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CEQ-04",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-HTD-04",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-NDM-05",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-POT-04v",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-PF16-02",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-RFX-02",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-RFX-03",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-RFX-08",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-RFX-11",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-VTD8-01 (rewritten, I2)",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-VTD8-02 (new, I2)",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CDJ-09",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "held",
+  "why": "named by the coordinator",
+  "tier": "",
+  "client": false
+ },
+ {
+  "id": "SQ-RFX-19",
+  "file": "tools/scratch_query/batches/r1201d/bundles/c1/bundle_A1.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-64",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 5,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-64b",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 5,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-64c",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 5,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-64d",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 5,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-64e",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 5,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-VP-01",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-VP-08",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-MDP-05",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2r3 (2026-11-30)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-MDP-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-VTD4-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-WO-01",
+  "file": "tools/scratch_query/batches/r1201d/rows/WO.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "boot-dependency",
+  "why": "lower @boot row brought along",
+  "tier": "",
+  "client": false
+ },
+ {
+  "id": "SQ-WO-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/WO.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1124fxr (2026-11-24)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-WO-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/WO.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "boot-dependency",
+  "why": "lower @boot row brought along",
+  "tier": "",
+  "client": false
+ },
+ {
+  "id": "SQ-WO-04",
+  "file": "tools/scratch_query/batches/r1201d/rows/WO.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1124fxr (2026-11-24)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-WO-05",
+  "file": "tools/scratch_query/batches/r1201d/rows/WO.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "boot-dependency",
+  "why": "lower @boot row brought along",
+  "tier": "",
+  "client": false
+ },
+ {
+  "id": "SQ-WO-06",
+  "file": "tools/scratch_query/batches/r1201d/rows/WO.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "boot-dependency",
+  "why": "lower @boot row brought along",
+  "tier": "",
+  "client": false
+ },
+ {
+  "id": "SQ-WO-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/WO.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "boot-dependency",
+  "why": "lower @boot row brought along",
+  "tier": "",
+  "client": false
+ },
+ {
+  "id": "SQ-WO-08",
+  "file": "tools/scratch_query/batches/r1201d/rows/WO.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1124fxr (2026-11-24)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-WO-09",
+  "file": "tools/scratch_query/batches/r1201d/rows/WO.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1124fxr (2026-11-24)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-WO-10",
+  "file": "tools/scratch_query/batches/r1201d/rows/WO.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "boot-dependency",
+  "why": "lower @boot row brought along",
+  "tier": "",
+  "client": false
+ },
+ {
+  "id": "SQ-WO-11",
+  "file": "tools/scratch_query/batches/r1201d/rows/WO.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "boot-dependency",
+  "why": "lower @boot row brought along",
+  "tier": "",
+  "client": false
+ },
+ {
+  "id": "SQ-WO-12",
+  "file": "tools/scratch_query/batches/r1201d/rows/WO.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "boot-dependency",
+  "why": "lower @boot row brought along",
+  "tier": "",
+  "client": false
+ },
+ {
+  "id": "SQ-WO-13",
+  "file": "tools/scratch_query/batches/r1201d/rows/WO.qb",
+  "section": 1,
+  "phase": "server",
+  "state": "boot-dependency",
+  "why": "lower @boot row brought along",
+  "tier": "",
+  "client": false
+ },
+ {
+  "id": "SQ-WO-37",
+  "file": "tools/scratch_query/batches/r1201d/rows/WO.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1124fxr (2026-11-24)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-WO-26",
+  "file": "tools/scratch_query/batches/r1201d/rows/WO.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1124fxr (2026-11-24)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-WO-27",
+  "file": "tools/scratch_query/batches/r1201d/rows/WO.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1124fxr (2026-11-24)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-WO-30",
+  "file": "tools/scratch_query/batches/r1201d/rows/WO.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1124fxr (2026-11-24)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-39",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 8,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-41",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 8,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-42",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 8,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-43",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 8,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-44",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 8,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-45",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 8,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-40",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 8,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-32",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 3,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-34",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 3,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-33",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 3,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-38",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 3,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-35",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 7,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-36",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 7,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-37",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 7,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-BOT-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/FCK.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-55b",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 2,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-PG-01b",
+  "file": "tools/scratch_query/batches/r1201d/rows/PG.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-RDX-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/RDX.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-MG-16",
+  "file": "tools/scratch_query/batches/r1201d/rows/CL.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-PS15-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/PS15.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "FAIL in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-FGD-15",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-TER-06",
+  "file": "tools/scratch_query/batches/r1201d/rows/TER.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1124fx (2026-11-24)",
+  "tier": "T2",
+  "phase": "longwait",
+  "client": false
+ },
+ {
+  "id": "SQ-SVA-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/SVA.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1126q (2026-11-26)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-SVA-04",
+  "file": "tools/scratch_query/batches/r1201d/rows/SVA.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1126q (2026-11-26)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-TER-01",
+  "file": "tools/scratch_query/batches/r1201d/rows/TER.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1124fx (2026-11-24)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-TER-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/TER.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1126q (2026-11-26)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-TER-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/TER.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1126q (2026-11-26)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-TER-04",
+  "file": "tools/scratch_query/batches/r1201d/rows/TER.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "LOOK in r1126q (2026-11-26)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-11 (log vs world)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1120nv (2026-11-21)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-12 (canceled really gone)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-13 (pruned pieces gone)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-14 (undead castle, new air limit)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-15 (meta parts)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-18 (water reach, config)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-20 (sand base, tags)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-A04 **PASS 2026-10-30**: no mixin or `DistantClip` error; Nether chunk at 24 24 and 8 24: lava 31..24; End chunks at 1208 8 / 1224 24 have no floor at y 47",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-B01 **PASS 2026-10-30**: `[template-swaps] 1412 block swap(s) in 105 template(s)`, no `bad entry`",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-C01 **PASS 2026-10-30**: summary without TEST OVERRIDES, no ERROR; report: swamp outpost 100, flower house 100, camps 60 (fisher 15), witch wagon 200, cats 19, statues 26, bastille 34, `takesapillage:pillager_camp` 87; no `## Test overrides`",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-C03 **PASS 2026-10-30**: one `TEST OVERRIDES ACTIVE` line with 33 changes, summary `TEST OVERRIDES (33)`, report `## Test overrides`, no REFUSED",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-E03 **PARTIAL 2026-10-30**: End line `override minecraft:the_end`, no note for either biome; crystal peaks 1361 (0 0) / 1647 (3000 0), void barrens 906 / 1345, so only one find is nearer than 1,064 / 1,086 (other seed); a 20,000-point `getNoiseBiome` sample of the End (r 20,000) gives crystal peaks 5.28 %, void barrens 7.11 % (model 3.95 / 5.41)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-D01 **PASS 2026-10-30**: `[seabed-clearance] world load: 13 structures tagged (clearance 8, reach 4)` in all four boots; no mixin error",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-00 (all)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-06a (B1)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-06c (B1)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-00b (step 3 to 5, all)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-01a (A1)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-02a (A2)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-02b (A2)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-02c (A2)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-03a (A3)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-04a (A4)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-05a (A5)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-06d (B1)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-MOB-N5",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "HARNESS in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-16 (N9)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-DNR-O-04",
+  "file": "tools/scratch_query/batches/r1201d/rows/DNR.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "HARNESS in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-HH-304 (rewritten)",
+  "file": "tools/scratch_query/batches/r1201d/rows/HOP.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-META31-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/META31.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1126q2a (2026-11-27)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-VP-15",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-RD-26",
+  "file": "tools/scratch_query/batches/r1201d/rows/RD.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "HARNESS in r1130w2 (2026-12-01)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-01",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "phase": "long",
+  "state": "boot-dependency",
+  "why": "lower @boot row brought along",
+  "tier": "",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-02 (air)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-03 (air, mounds)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-04 (air, earthless pieces)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-05 (water, lakes)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-06 (water, coast)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-07 (water kept on purpose)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-08 (earth, desert)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-09 (earth, other grounds)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-10 (earth, the beard band)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "phase": "long",
+  "state": "boot-dependency",
+  "why": "lower @boot row brought along",
+  "tier": "",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-11 (log vs world)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1120nv (2026-11-21)",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-12 (canceled really gone)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-13 (pruned pieces gone)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-14 (undead castle, new air limit)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-15 (meta parts)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-18 (water reach, config)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-20 (sand base, tags)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "worldgen",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-21 (sand base, counted)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-EFB-16 (switch off)",
+  "file": "tools/scratch_query/batches/r1201d/rows/EFB.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-FTH-34b",
+  "file": "tools/scratch_query/batches/r1201d/rows/FTH.qb",
+  "section": 3,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-HCS-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/HCS.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "INCONCLUSIVE in r1128q (2026-11-29)",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-A01 **PASS 2026-10-30**: 34 village starts in the square, all `-> kept`, no `too wet`; 3 with water over 1.5x ground kept (e.g. T&T snowy slopes 315 / 0)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-WG30-A03 **PARTIAL 2026-10-30**: `minecraft:village_plains` [177, -93] logged at limit -1 and kept; the 31 `philipsruins:ancient_ruins` lines show limit 0 but none had earth over water or air, so the cancel path was not exercised; exempt ids not checked",
+  "file": "tools/scratch_query/batches/r1201d/rows/WG30.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-01b (A1)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-04b (A4)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-05b (A5)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-09 (A7)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-11 (C4, C5)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ },
+ {
+  "id": "SQ-WGE-14 (A6)",
+  "file": "tools/scratch_query/batches/r1201d/rows/WGE.qb",
+  "section": 1,
+  "state": "never",
+  "why": "",
+  "tier": "T2",
+  "phase": "long",
+  "client": false
+ }
+]

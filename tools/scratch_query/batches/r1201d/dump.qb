@@ -1,0 +1,15 @@
+# r1201d first boot (scratch_run_2026-12-02.md 1.4, run default 5): /dumpall on the full 1.3.0 pack. The dumps stay
+# in the run (perf/runs/r1201d/dumpall/), not copied into the instance's kubejs/exported (rule 2; owner question 15
+# on refreshing the pack dump is open). Run: qrun.py run OUT THIS RES (or as the first row of tier a's bundle).
+
+@@section 1
+@@title r1201d /dumpall on the 1.3.0 jars
+
+## PRB-DUMP-01 | /dumpall on the 1.3.0 pack, dumps kept with the run
+@group A
+@commands `/dumpall`; copy `kubejs/exported` to `perf/runs/r1201d/dumpall/`
+@pass `[dumpall]` done line; the copy has recipes and tags
+@fails dumpall timeout: a dump hung (server log); the copy is empty: dump path changed (dump_all.js)
+> dumpall
+waitlog \[dumpall\] (all \d+ dumps done|\d+/\d+ (dumps )?ok) 900
+shell mkdir -p "$INST/perf/runs/r1201d/dumpall" && cp -r kubejs/exported/. "$INST/perf/runs/r1201d/dumpall/" && du -sh "$INST/perf/runs/r1201d/dumpall" && ls "$INST/perf/runs/r1201d/dumpall" | head -30

@@ -1,0 +1,1271 @@
+# Scratch queue rows RP (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/RP.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title Resource pack bench, 2026-10-29 ([perf_rpack.md](../perf_rpack.md) 8, TODO `server #32`)
+@@date 2026-10-29
+@@jars creativebrewing creativedelight solraspberrypie
+@@sources feature_writeup/perf_rpack.md
+@@text
+@@text Client run, not a scratch server: a throwaway client window opens on DISPLAY :1 for about an hour (no other game
+@@text JVM may run; `eval_client.py launch` refuses). Targets the instance's `mods/` and `resourcepacks/` as they are at the
+@@text run. Offline first: `python3 tools/perf/rpack/selftest/run_selftest.py` (4/4 PASS). G = a scratchpad dir.
+@@text
+@@table world
+## CQ-RPB-01
+@group copy of the smallest save (or `--world`), scenes in the End void
+@commands `python3 tools/perf/rpack/rp_bench.py setup $G`; `setsid nohup python3 tools/perf/rpack/rp_bench.py drive $G perf/reports/rpbench-1 > perf/reports/rpbench-1.out 2>&1 &`; follow `perf/reports/rpbench-1/timeline.txt`
+@pass `[rpbench] start` with `"sodium":true`; `site` `nonAirSamples` 0; 23 `reload` lines, each followed by its `scene` lines; `done` with `failed` 0; no `error` lines in `$G/logs/kubejs/client.log`
+@fails No `start`: the click path missed (window not 854x480) or `global.rpbenchPlan` missing; `error` with a Rhino message: the call in `rp_bench.js` named there (overload ambiguity, see memory `rhino-fieldandmethods-gotcha`); site not void: move `SITE` in `rp_bench.py`
+@draft no batch holds this row yet
+## CQ-RPB-02
+@group results of RPB-01
+@commands `python3 tools/perf/rpack/rp_report.py perf/reports/rpbench-1`
+@pass Control drift under 3%; `all` reload sd under 10% of its mean; block atlas of `all` 8192x4096 (as in the user's latest.log); every target has a reload delta
+@fails Large drift: rerun with `--repeat 2`; no atlas column: latest.log lacks `Created:` lines in the reload window (check the wall-clock fields)
+@draft no batch holds this row yet
+## CQ-RPB-03
+@group none
+@commands Copy the per-pack table and the all vs none table into perf_rpack.md 9
+@pass Any pack that steps the atlas, lowers the mip level or costs over 3% of frame time gets a TODO row for the owner
+@fails
+@draft no batch holds this row yet
+
+@@section 2
+@@title SQ-RP Spice of Life: Raspberry Pie Edition, 2026-11-12 ([raspberry_pie.md](../raspberry_pie.md) section 14, TODO `food/types-and-tuning #21`)
+@@date 2026-11-12
+@@jars creativebrewing creativedelight solraspberrypie
+@@sources feature_writeup/raspberry_pie.md
+@@code development/solRaspberryPie defaultconfigs/solraspberrypie defaultconfigs/solapplepie-server.toml tools/gen_rp_ladder.py kubejs/generation_scripts/food/rp_ladder.csv kubejs/generation_scripts/food/rp_ladder.json development/creativeDelight/src/main kubejs/data/creativedelight/kubejs/solapplepie development/creativeBrewing/src/main kubejs/data/creativebrewing/kubejs kubejs/generation_scripts/food/food_diversity.json kubejs/generation_scripts/food/food_families.json tools/food_diversity.py tools/food_families.py kubejs/data/creativedelight/kubejs development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func
+@@owns development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/RpConfig.java
+@@text
+@@text Targets `solRaspberryPie-1.0.0.jar` of 2026-11-12 20:47 (installed in `mods/`) with Apple Pie 2.2.0, the edited
+@@text `defaultconfigs/solapplepie-server.toml` (benefits empty, `resetOnDeath = false`, drink blacklist) and
+@@text `defaultconfigs/solraspberrypie/ladder.json`. Use a **fresh world** (both configs only reach new worlds). Rows marked
+@@text "rebuild" also need Common + Creative Delight rebuilt (Diet Log name, Apple Pie potato recipe removed) or Creative
+@@text Brewing rebuilt (Lava Walker burn); those two jars carry other unbuilt commits, so the owner rebuilds them. Most rows
+@@text need a real player eating, so they are client rows (group `client`, a fresh superflat survival world, `/gamemode
+@@text survival`; feed with `/give @s <food>`). Ladder thresholds below are the pack ladder's (slots at 2, 10, 30, 50, 75;
+@@text flat Speed I at 20; 1 heart at 5, 15, ...); scale a check to what the world's diversity reaches.
+@@text
+@@table
+## SQ-RPI-01 | boot: ladder loaded, no mixin errors, no Apple Pie warnings
+@group A
+@commands Boot. `grep -nE "solraspberrypie\|Raspberry Pie\|Mixin apply.*solraspberrypie\|InvalidInjectionException" logs/latest.log` (RPI-01)
+@pass `Diet ladder: N rungs, 5 slots, M pool effects` with N, M about 81, 37 (raspberry_pie.md 3.3; fewer only with one `skipped N entries` warning naming a missing mod); no mixin or injection error; no `Apple Pie's own benefit list is not empty` note; no `resetOnDeath is true` problem and no `APPLE PIE SETTINGS RASPBERRY PIE CANNOT WORK WITH` block
+@fails mixin target names in `development/solRaspberryPie/.../mixin/` (Apple Pie `initPages`, `m_7856_`, `updateFoodList`, `addFood`); world copied an old `serverconfig/solapplepie-server.toml` (fresh world needed)
+@reviewed 2026-11-20
+@from batches/r1112/rp1.qb passed
+# r1123rp BF-FIX 2026-11-23: the pack ladder grew (raspberry_pie.md 3.3: about 81 rungs, 5 slots, 37 pool effects) and the
+# Apple Pie settings lines were reworded (plan_rp_standalone.md P5, ApplePieSettings): counts read as a look
+bootexpect Diet ladder: [0-9]+ rungs, 5 slots, [0-9]+ pool effects
+bootreject InvalidInjectionException|Mixin apply.*solraspberrypie.*failed|MixinApplyError
+bootreject Apple Pie's own benefit list is not empty
+bootreject resetOnDeath is true
+bootreject APPLE PIE SETTINGS RASPBERRY PIE CANNOT WORK WITH
+shell grep -nE "solraspberrypie|Raspberry Pie" logs/latest.log | cut -c1-300 | head -40
+look the `Diet ladder:` line's rung and pool counts are about 81 and 37; any `skipped N entries` line names only ids of mods not in the pack
+
+## SQ-RPI-02 | ladder.json seeded from defaultconfigs
+@group A
+@commands Same boot: `ls saves/<world>/serverconfig/solraspberrypie/ladder.json`; `diff` it with `defaultconfigs/solraspberrypie/ladder.json`
+@pass file exists, identical (seeded from defaultconfigs)
+@fails `LadderLoader.load` seeding path (`FMLPaths.GAMEDIR/defaultconfigs`)
+@reviewed 2026-11-20
+@from batches/r1112/rp1.qb passed
+bootexpect Seeded .*ladder\.json from .*defaultconfigs
+shell L=$(sed -n 's/^level-name=//p' server.properties); ls -l "$L"/serverconfig/solraspberrypie/ladder.json && diff "$L"/serverconfig/solraspberrypie/ladder.json defaultconfigs/solraspberrypie/ladder.json && echo IDENTICAL
+
+## SQ-RPI-03 | unregistered and unsafe entries skipped, ladder still 38 rungs
+@group A
+@commands Stop. In the world's `ladder.json` add `{"threshold": 3, "type": "unlock", "effect": "nosuchmod:thing"}` and `{"threshold": 4, "type": "flat", "effect": "minecraft:absorption"}`; boot (RPI-20, RPI-35, V10)
+@pass exactly one line `skipped N entries naming effects or attributes that are not registered: ...` that names `unlock nosuchmod:thing at 3.0`; one `V10: flat minecraft:absorption at 4.0 ...` warning; the `Diet ladder:` rung count equals the unedited boot's
+@fails `LadderLoader.parse` skipped / warnings lists
+@reviewed 2026-11-20
+@from batches/r1112/rp2.qb
+# r1123rp 2026-11-23: the edit and restart are in the row (r1120nv lost the batch prep); counts relative to the pack ladder
+edit L=$(sed -n "s/^level-name=//p" server.properties); F="$L/serverconfig/solraspberrypie/ladder.json"; cp "$F" "$F.orig" && python3 -c 'import json,sys; f=sys.argv[1]; d=json.load(open(f)); d["rungs"]+=[{"threshold": 3, "type": "unlock", "effect": "nosuchmod:thing"}, {"threshold": 4, "type": "flat", "effect": "minecraft:absorption"}]; json.dump(d, open(f, "w"), indent=1)' "$F" && echo EDITED
+restart
+bootexpect skipped [0-9]+ entries naming effects or attributes that are not registered: .*unlock nosuchmod:thing at 3\.0
+bootexpect V10: flat minecraft:absorption at 4\.0
+bootexpect Diet ladder: [0-9]+ rungs, 5 slots
+shell grep -cE "skipped [0-9]+ entries" logs/latest.log; grep -cE "V10: flat minecraft:absorption" logs/latest.log; grep -E "Diet ladder: " logs/latest.log | cut -c1-200; grep -E "Diet ladder: " logs/qrun_boot1.log | cut -c1-200; true
+look exactly one skipped line and one absorption V10 line (counts above both 1); the rung count equals boot 1's (qrun_boot1.log line above): the two added rungs are both dropped
+
+## SQ-RPI-04 | broken ladder file: loud error, built-in ladder, server runs
+@group A
+@commands Stop. Break the world's `ladder.json` (delete a comma); boot (V13, Q-H)
+@pass `DIET LADDER FILE IS BROKEN OR MISSING` block; `Diet ladder` line absent but the server runs on the built-in ladder (`/solrp pause list` works)
+@fails `LadderLoader.load` catch path; `default_ladder.json` in the jar
+@reviewed 2026-11-20
+@from batches/r1112/rp3.qb passed
+# r1123rp 2026-11-23: edit and restart in the row; SQ-RPI-08 restores ladder.json.orig (saved by SQ-RPI-03). BF-FIX r1123rp:
+# the first comma sits inside the _comment string (still valid JSON), so the file is cut in half instead
+edit L=$(sed -n "s/^level-name=//p" server.properties); F="$L/serverconfig/solraspberrypie/ladder.json"; test -f "$F.orig" || cp "$F" "$F.orig"; python3 -c 'import sys; f=sys.argv[1]; t=open(f).read(); open(f, "w").write(t[:len(t) // 2])' "$F" && echo BROKEN
+restart
+bootexpect DIET LADDER FILE IS BROKEN OR MISSING
+bootreject Diet ladder: [0-9]+ rungs, 5 slots
+> solrp pause list
+expect rpb|paused
+
+## SQ-RPI-05 | pause / resume commands
+@group A
+@commands Restore the ladder. Console: `/solrp pause list`, then with a bot or player `<name>`: `/solrp pause <name>`, `/solrp pause list`, `/solrp resume <name>`, `/solrp pause list` (RPI-37 commands)
+@pass "No player has paused diet bonuses"; "Paused diet bonuses for 1 players"; list names the player; "Resumed ..."; list empty again. Stop and boot: list state survives
+@fails `RpCommands`, `PauseRegistry` (world `data/solraspberrypie_paused.dat`)
+@reviewed 2026-11-20
+@from batches/r1112/rp1.qb
+> pbot spawn rpb 0 -60 0 minecraft:overworld survival
+sleep 3
+> solrp pause list
+> solrp pause rpb
+> solrp pause list
+> solrp resume rpb
+> solrp pause list
+> solrp pause rpb
+> solrp pause list
+expect No player has paused diet bonuses|solraspberrypie\.cmd\.none_paused
+expect Paused diet bonuses for 1 players|solraspberrypie\.cmd\.paused
+expect rpb
+look none -> paused 1 -> list names rpb -> resumed -> empty -> paused again (left paused to check it survives the restart in rp2)
+
+## SQ-RPI-06 | Raspberry Pie recipes loaded (CD half waits for a Creative Delight rebuild)
+@group A
+@commands `/kubejs` probe or JEI dump: recipes of type `solraspberrypie:diet_book` and `solraspberrypie:liquid_diet_log` loaded; `/zq recipes food_book` (`diet_log.js` loads from the pack's `kubejs/data/creativedelight/kubejs/`, no rebuild needed)
+@pass both Raspberry Pie recipes load; Apple Pie's `solapplepie:food_book` recipe is removed (0 matches), no NCH remove error
+@fails `data/solraspberrypie/recipes/`; `kubejs/data/creativedelight/kubejs/solapplepie/diet_log.js`
+@from batches/r1112/rp1.qb
+@reviewed 2026-11-20
+> cdevtest bytype solraspberrypie:diet_book
+waitlog \[cdevtest\] verb=bytype done= 30
+> cdevtest recipes diet_log
+waitlog \[cdevtest\] verb=recipes done= 30
+> cdevtest recipes food_book
+waitlog \[cdevtest\] verb=recipes done= 30
+expect \[cdevtest\] verb=bytype serializer=solraspberrypie:diet_book n=[1-9]
+# liquid_diet_log_manual_only (renamed 2026-11-20, raspberry_pie.md) is a plain crafting_shapeless recipe (only diet_log uses the solraspberrypie:diet_book serializer)
+expect \[cdevtest\] verb=bytype id=solraspberrypie:diet_log result=
+expect \[cdevtest\] verb=recipes id=solraspberrypie:diet_log result=
+expect \[cdevtest\] verb=recipes id=solraspberrypie:liquid_diet_log_manual_only result=solraspberrypie:liquid_diet_log
+reject \[cdevtest\] .*(done=0|error=)
+shell grep -n "solapplepie:food_book" logs/kubejs/server.log | head; grep -cE "NCH.*(error|fail)" logs/kubejs/server.log; true
+look record whether a `verb=recipes id=solapplepie:food_book` line is still present (expected until the CD rebuild; the recipes food_book call lists it)
+
+## CQ-RPI-01
+@group client
+@commands New survival world. Check the inventory on first join (RPI-25)
+@pass one Diet Log and one Liquid Diet Log in the inventory (alongside the starter kit)
+@fails `ServerEvents.giveBooks` (LEAVE_GAME stat must be 0); starter kit clears and gives back
+@draft no batch holds this row yet
+## CQ-RPI-02
+@group client
+@commands Craft book + bread, book + apple juice (or any drink), book + carrot, book + potion (RPI-36)
+@pass bread: Diet Log; juice: Liquid Diet Log; carrot: Food Dictionary only (no Diet Log); potion: Liquid Diet Log
+@fails `DietBookRecipe.matches` and tag `solraspberrypie:diet_log_excluded`
+@draft no batch holds this row yet
+## CQ-RPI-03
+@group client
+@commands Eat 4 different foods: no bonus, effect screen (P) says "Eat 1 more foods". Eat a 5th: watch the action bar (RPI-02, gate)
+@pass nothing before the 5th; then green / blue "You gained a bonus due to your diet: ..." lines one at a time, 3 s each, none lost (RPI-14)
+@fails `DietEngine.compute` gate (`minFoodsToActivate` 5); `MessageQueue.tick`
+@draft no batch holds this row yet
+## CQ-RPI-04
+@group client
+@commands With slots 1 and 2 active and empty, open P, Choose on slot 2's row, pick Speed (RPI-04, Q1)
+@pass Speed lands in slot 1; no message; Speed icon on the inventory bar, not on the HUD (RPI-12)
+@fails `SlotActions FILL` target choice; `EffectFilter.hud`
+@draft no batch holds this row yet
+## CQ-RPI-05
+@group client
+@commands Slot an effect with 2 unlocked levels; press - and + (RPI-05)
+@pass level changes at once, no diversity change, no message
+@fails `SlotActions LEVEL`
+@draft no batch holds this row yet
+## CQ-RPI-06
+@group client
+@commands Eat about 20 different foods. Change slot 1 to another effect: read the confirm panel, Confirm. Without eating, change again (RPI-06, RPI-30)
+@pass panel: diversity now and after, 8 food icons, list of lost bonuses; after confirm those foods are gone from the Diet Log (raspberry-pie-publish #26); second change takes the next 8 and costs more; diversity after = panel value
+@fails `SlotActions.simulate` / `FoodWindow.ageOut`; Apple Pie sync (`CapabilityHandler.syncFoodList`)
+@draft no batch holds this row yet
+## CQ-RPI-07
+@group client
+@commands Slots 1-3 active with Speed, Haste, Luck (or any three); Drop slot 1 (RPI-07)
+@pass Haste in slot 1, Luck in slot 2, slot 3 empty and grayed; red lost lines queue (RPI-32)
+@fails `SlotActions.simulate` drop branch (shift loop)
+@draft no batch holds this row yet
+## CQ-RPI-08
+@group client
+@commands With slot effects on: drink milk; `/effect clear @s`; use a totem (`/give @s totem_of_undying`, `/kill @s` is death, so take lava damage instead) (RPI-08)
+@pass each removes the diet effects and they are back the next tick (watch the inventory bar); totem: Regeneration II from the totem, ours returns under it
+@fails `ServerEvents.effectRemoved` marker check; `EffectApplier.chainHasMarker`
+@draft no batch holds this row yet
+## CQ-RPI-09
+@group client
+@commands Eat one of the aged-out foods from CQ-RPI-06 again; open the Diet Log (RPI-09)
+@pass it is back at the top of the history and diversity rises by its full value
+@fails Apple Pie's own count reset
+@draft no batch holds this row yet
+## CQ-RPI-10
+@group client
+@commands With bonuses on: die and respawn. Open P and the Diet Log (RPI-10, RPI-31)
+@pass one red "You lost every diet bonus due to death"; all slots grayed with choices kept; unlocks kept; P says "Eat 5 more foods"; Diet Log foods past 32 meals
+@fails `ServerEvents.respawn`; `resetOnDeath` must be false in the world's Apple Pie config
+@draft no batch holds this row yet
+## CQ-RPI-11
+@group client
+@commands Inventory: hover the bar; Shift+T; drag it near each inventory edge; release; reopen the inventory; relog. Open the recipe book; open the Curios panel; check JEI's item list beside it (RPI-11)
+@pass Shift+T toggles lock (TrashSlot's lock toggles too); bar snaps to edges on both axes; position kept after relog; bar hidden with the recipe book and on the Curios screen; JEI list does not overlap it
+@fails `InventoryWidget`; `RpJeiPlugin`; client config `solraspberrypie-client.toml`
+@draft no batch holds this row yet
+## CQ-RPI-12
+@group client
+@commands Set `[widget] enabled = false` in `config/solraspberrypie-client.toml`, reopen the inventory and look at the HUD (RPI-12, RPI-26)
+@pass slot effects show on the HUD and in the inventory list like any effect; flat Speed still never on the HUD but in the inventory list
+@fails `EffectFilter`
+@draft no batch holds this row yet
+## CQ-RPI-13
+@group client
+@commands Slot Speed I; drink a Speed I potion (8 min); then a Speed II potion; drop the slot while the potion is on (RPI-13, 9.4)
+@pass potion time shows and survives the drop; Speed II stays after the drop
+@fails `EffectApplier.strip` (cases A, B)
+@draft no batch holds this row yet
+## CQ-RPI-14
+@group client
+@commands Open the Diet Log (rebuild for the name) (RPI-15, 6.3)
+@pass item named Diet Log; a "Diet Bonuses" button under the book opens P; after the diversity page a Diet Ladder page with the progress bar and rung icons (hover gives the value; details CQ-RPI-33) and Milestones pages
+@fails `FoodBookScreenMixin`; `DietLogPages`
+@draft no batch holds this row yet
+## CQ-RPI-15
+@group client
+@commands Note diversity and foods-eaten (P). Drink 10 drinks (juice, tea, wine, milk bucket, a potion); open both logs (RPI-16, RPI-24)
+@pass diversity and "foods" unchanged, no food aged in the Diet Log, no drink in the Diet Log; Liquid Diet Log lists each drink once, newest first; no bonus from drinking
+@fails `FoodListMixin` (drink tag `solraspberrypie:drinks`); `Drinks.onDrink`
+@draft no batch holds this row yet
+## CQ-RPI-16
+@group client
+@commands Dedicated scratch server + client: repeat CQ-RPI-03, -04 and -06 (RPI-17)
+@pass same as single player; no "Network Protocol Error" or missing-packet disconnect
+@fails `RpNetwork` registration (both sides need the jar)
+@draft no batch holds this row yet
+## CQ-RPI-17
+@group client
+@commands With a slot greyed (eat repeated foods or die), open P (RPI-18)
+@pass grayed slot shows its stored choice dimmed, no buttons on its row
+@fails `EffectScreen.buildSlots`
+@draft no batch holds this row yet
+## CQ-RPI-18
+@group client
+@commands Slot Regeneration I; take some damage; `/data get entity @s ActiveEffects` every few seconds, then drink milk twice, then fill another slot (RPI-19, 9.2.1)
+@pass heals keep a 50-tick rhythm (health log or duration readings mod 50 stay in step) across the 20 s refresh, milk re-adds and the fill
+@fails `EffectApplier.add` regen anchor
+@draft no batch holds this row yet
+## CQ-RPI-19
+@group client
+@commands Open the confirm panel for a change; in another window `/give @s bread` and eat it; then press Confirm (RPI-21)
+@pass nothing happens except a fresh panel with "Your diet changed"
+@fails `SlotActions CONFIRM_*` stamp check
+@draft no batch holds this row yet
+## CQ-RPI-20
+@group client
+@commands On a world that ran Apple Pie benefits before (an existing save): log in, `/attribute @s minecraft:generic.max_health get` (RPI-22)
+@pass 20 plus Raspberry Pie hearts only; log has "Removed N leftover Apple Pie attribute modifiers" once
+@fails `ServerEvents.stripApplePieLeftovers` name pattern
+@draft no batch holds this row yet
+## CQ-RPI-21
+@group client
+@commands Around a rung, alternate eating a repeated food and a new food 10 times (RPI-23, Q-A)
+@pass LOOK: is the gained/lost flicker acceptable? (owner judges; fallback is the margin option)
+@fails design question, raspberry_pie.md 12.0 Q-A
+@owner true
+@draft no batch holds this row yet
+## CQ-RPI-22
+@group client
+@commands While a jukebox "Now playing" line shows, gain a bonus (RPI-27)
+@pass our line waits until the other is gone
+@fails `MessageQueue.tick` overlay check
+@draft no batch holds this row yet
+## CQ-RPI-23
+@group client
+@commands Reach diversity 20 (flat Speed I) with Speed in slot 1, then fall below 20 (RPI-28, RPI-34, RPI-38, RPI-39)
+@pass green flat line then yellow "Your slotted Speed I is covered ..."; Speed hidden from the picker while flat is on; on losing the flat bonus the slot's Speed is back; losing slot 1 while flat Speed is on gives the yellow "sustained" line, no red
+@fails `DietEngine.announce`; `SlotActions.pickable`
+@draft no batch holds this row yet
+## CQ-RPI-24
+@group client
+@commands Respec that drops diversity below the changed slot's own milestone (small window: eat 3 foods past slot 1) (RPI-29, Q-C)
+@pass allowed; panel says the slot switches off; new choice stored grayed
+@fails `Sim.preview slotGreyedAfter`
+@draft no batch holds this row yet
+## CQ-RPI-25
+@group client
+@commands `/solrp pause @s`; `/effect clear @s`; eat a new food; die and respawn; open P; inventory bar; `/solrp resume @s` (RPI-37)
+@pass effects stay gone, no messages; Diet Log and counters still update, death still ages the window; P shows PAUSED, no buttons; bar icons grayed; resume brings effects back with gained lines
+@fails `RpData.paused` checks in `DietEngine`, `SlotActions`, `ServerEvents.tick`
+@draft no batch holds this row yet
+## CQ-RPI-26
+@group client
+@superseded by SQ-RPI-97 (two perf bots cover the two-player Fleet-Footed check; owner, 2026-11-30)
+@commands Two players (scratch server + 2 clients) with Fleet-Footed in a slot; one sprint-jumps, the other walks (RPI-33, 12.2)
+@pass walker's speed attribute has no "fleetfooted speed bonus" modifier while the other jumps; no flicker
+@fails `FleetFootedMixin` (moved to Creative Compat 2026-11-24, applied only with Alex's Mobs and Compat; check the mixin log line)
+@reviewed 2026-11-30
+@draft no batch holds this row yet
+## CQ-RPI-27
+@group client
+@commands Rebuild Creative Brewing. Slot Lava Walker (or `/effect give @s vinery:lava_walker 60`); stand on lava without and with Fire Resistance (4)
+@pass burns like a magma block without Fire Resistance, no damage with it; falling into lava burns as usual
+@fails `LavaWalkerEffect.applyEffectTick` (Vinery member)
+@draft no batch holds this row yet
+## CQ-RPI-28
+@group client
+@commands Slot Shrinking (Fruits Delight) and stand in a 1-block-high gap through two refreshes (40 s) and a milk drink (9.2)
+@pass no suffocation damage, no push out of the gap
+@fails Shrinking's hitbox recalculation on each re-add; take Shrinking out of the pool if it fails
+@draft no batch holds this row yet
+@@text
+@@text ### SQ-RP 12.4 owner notes, 2026-11-13 ([raspberry_pie.md](../raspberry_pie.md) 12.4, TODO `food/types-and-tuning #29` to `#38`)
+@@text
+@@text Targets `solRaspberryPie-1.0.0.jar` of 2026-11-13 17:57 and `creativedelight-1.1.0.jar` of 17:58 (both in `mods/`),
+@@text plus `SoL-Carrot-1.19.2-1.14.0.jar` (now in `mods/`). Fresh world unless the row says otherwise.
+@@text
+@@table
+## SQ-RPI-07 | /solrp reset clears the Apple Pie food list and the Raspberry Pie diet cap
+@group A
+@commands Fresh world, bot `<name>`: `/solrp reset <name>`; `/data get entity <name> ForgeCaps` (#30)
+@pass "Reset the diet of 1 players"; the bot gets "Your diet was reset"; Apple Pie's food list has `foodsEaten` 0, an empty `foodList` and an empty `solrp_gateFoods`; Raspberry Pie's `diet` cap has `maxDiversity` 0 and empty `slots` and `drinks`
+@fails `RpCommands.reset`; `FoodListMixin.solrp$save`
+@from batches/r1115/p9_a1.qb
+@reviewed 2026-11-20
+> forceload add 0 990 40 1010
+> pbot spawn rp7 10 -60 1000 minecraft:overworld survival
+sleep 3
+> pbot hunger rp7 2
+> pbot inv rp7 set 0 minecraft:apple 1
+> pbot inv rp7 select 0
+> pbot eat rp7
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp7 end=finish item=minecraft:apple 30
+> pbot hunger rp7 2
+> pbot inv rp7 set 0 minecraft:bread 1
+> pbot inv rp7 select 0
+> pbot eat rp7
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp7 end=finish item=minecraft:bread 30
+> pbot hunger rp7 2
+> pbot inv rp7 set 0 minecraft:cooked_beef 1
+> pbot inv rp7 select 0
+> pbot eat rp7
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp7 end=finish item=minecraft:cooked_beef 30
+> zc4 sol rp7
+waitlog \[zc4\] sol rp7 20
+> data get entity rp7 ForgeCaps
+sleep 1
+> solrp reset rp7
+sleep 1
+expect Reset the diet of 1 players|solraspberrypie\.cmd\.reset
+> zc4 sol rp7
+> data get entity rp7 ForgeCaps
+sleep 1
+reject \[cdevtest\] verb=pbot\.\S+ bot=rp7 error=
+look ForgeCaps after the reset: Apple Pie food list foodsEaten 0, foodList [] and solrp_gateFoods []; solraspberrypie:diet maxDiversity 0, slots [], drinks []; zc4 sol counts 0 after (3 before)
+
+## SQ-RPI-08 | Apple Pie benefits left in its config: warning at boot, no max-health bonus applied
+@group A
+@commands Stop. In the world's `serverconfig/solapplepie-server.toml` set `thresholds = [0.0]`, `benefitsUnparsed = ["attribute,generic.max_health,4"]`, `minFoodsToActivate = 0`; boot; bot joins; `/attribute <name> minecraft:generic.max_health get`; `/data get entity <name> Attributes` (#33)
+@pass boot log has the INFO note `Apple Pie settings: Apple Pie's own benefit list is not empty; Raspberry Pie keeps it off (its ladder replaces it)`; max health 20; no attribute modifier named `..._modifier_...` (Apple Pie would add 4 at login without the fix)
+@fails `BenefitsHandlerMixin` (`updateBenefits`, `tickBenefits`)
+@reviewed 2026-11-20
+@from batches/r1115/p9_a1b.qb
+# r1123rp 2026-11-23: edit and restart in the row (restores the ladder broken by SQ-RPI-04); the warning was reworded to an
+# INFO note in plan_rp_standalone.md P5 (ApplePieSettings)
+edit L=$(sed -n "s/^level-name=//p" server.properties); F="$L/serverconfig/solraspberrypie/ladder.json"; test -f "$F.orig" && cp "$F.orig" "$F"; T="$L/serverconfig/solapplepie-server.toml"; sed -i -E 's/^(\s*)thresholds = .*/\1thresholds = [0.0]/; s/^(\s*)benefitsUnparsed = .*/\1benefitsUnparsed = ["attribute,generic.max_health,4"]/; s/^(\s*)minFoodsToActivate = .*/\1minFoodsToActivate = 0/' "$T" && grep -nE "^\s*(thresholds|benefitsUnparsed|minFoodsToActivate) " "$T"
+restart
+bootexpect Apple Pie settings: Apple Pie's own benefit list is not empty; Raspberry Pie keeps it off
+bootexpect Diet ladder: [0-9]+ rungs, 5 slots
+> forceload add 0 990 40 1010
+> pbot spawn rp8 22 -60 1000 minecraft:overworld survival
+sleep 4
+> pbot spawn rp7 10 -60 1000 minecraft:overworld survival
+sleep 4
+> attribute rp8 minecraft:generic.max_health get
+> attribute rp7 minecraft:generic.max_health get
+> data get entity rp8 Attributes
+> data get entity rp7 Attributes
+sleep 1
+count Value of attribute .* for (entity )?rp[78] is 20\.0 == 2
+# BF-FIX r1123rp 2026-11-23: the restart puts the whole boot log in the row segment (a dynamicvillagertrades
+# placement_modifier line matched); scope the reject to the entity data replies
+reject has the following entity data: .*_modifier_
+look rp8 (new) and rp7 (has eaten): max health 20, no Apple Pie modifier in Attributes
+
+## CQ-RPI-29
+@group client
+@commands Hover Raspberry Pie and a Raspberry Pie slice (#29)
+@pass gray italic line "Doesn't run programs"
+@fails `hearthandharvest/client.js` in the Creative Delight jar
+@draft no batch holds this row yet
+## CQ-RPI-30
+@group client
+@commands Book + carrot in a crafting grid; use it (#34)
+@pass Food Dictionary crafts and opens; no "not found"; FDI-01 to FDI-10 ([food_dictionary.md](../food_dictionary.md))
+@fails Carrot jar in `mods/`; `food_dictionary.md`
+@draft no batch holds this row yet
+## CQ-RPI-31
+@group client
+@commands Fresh world: eat the same food 5 times, open the Diet Log (#36)
+@pass diversity page says "Need 4 more different foods" and the Diet Ladder page "Eat 4 more different foods ..."; P screen the same; after 4 more different foods both warnings are gone
+@fails `DiversityPageMixin`, `FoodBookScreenMixin.solrp$gateCount`, `S2CState.uniqueGate`
+@draft no batch holds this row yet
+## CQ-RPI-32
+@group client
+@commands Diet Log: page through to the end (#38)
+@pass pages: diversity, Diet Ladder, Milestones, food history; no "Active benefits" / "Inactive benefits" pages
+@fails `DietLogPages.insert` (`BenefitsPage` removal)
+@draft no batch holds this row yet
+## CQ-RPI-33
+@group client
+@commands Diet Ladder page at diversity 0, about 6 and about 22 (#32, #37)
+@pass the bar spans a window: at 0 it ends at 7 with icons at 2, 5, 7; at 6 it starts a little before 5 and ends at 12; values printed under both ends, "..." when more lie ahead, "<" on the left when earlier milestones exist; icons: heart, effect sprites (Speed, Haste, ...), slot box (holding the chosen effect), chestplate or shield for attributes; reached icons in color with a colored frame, unreached grayed; hover gives the value; legend shows the five icons
+@fails `DietLogPages.ProgressPage`, `Window.of`, `drawIcon`
+@draft no batch holds this row yet
+@superseded CQ-RPI-44 (icons and key changed 2026-11-17, G5d); the window checks stay valid
+## CQ-RPI-34
+@group client
+@commands Milestones pages (#37)
+@pass every row has its icon (grayed when not reached); no overlap with the page number at the bottom
+@fails `DietLogPages.ListPage` (12 px rows, 11 per page)
+@draft no batch holds this row yet
+## CQ-RPI-35
+@group client
+@commands Client config `config/solraspberrypie-client.toml` `[dietLog] progressAhead = 1`, reopen the book (#32)
+@pass the bar ends at the next milestone only
+@fails `RpConfig.CLIENT.progressAhead`
+@draft no batch holds this row yet
+## CQ-RPI-36
+@group client
+@commands Client config `[dietLog] doublePage = true`, window at least 380 px wide (GUI scale), eat 40+ foods so some leave the window; open the Diet Log; then a narrow window (#31)
+@pass book moves left, a second book on the right shows "Older foods (N)" page 1; the left food pages read "Counting foods (N)" then older foods page 2+; item tooltips work on both; Diet Bonuses button centered under the pair; narrow window falls back to one book
+@fails `FoodBookScreenMixin.solrp$placeBook`, `DietLogPages.splitFoodPages`, `renderCompanion`
+@draft no batch holds this row yet
+@superseded CQ-RPI-41 (double page removed 2026-11-17, G7.12)
+## CQ-RPI-37
+@group client
+@commands At full health with a heart rung active, drop below its threshold (respec); then at half health with two heart rungs, drop one (#33 rule)
+@pass full: health falls to the new maximum, no hurt flash; hurt: health unchanged unless above the new maximum
+@fails `DietEngine.apply` clamp
+@draft no batch holds this row yet
+## CQ-RPI-38
+@group client
+@commands Fresh world: eat the same food 6 times, then 5 different foods; `/data get entity @s ForgeCaps` after each step; then `/solrp reset @s` (#36, #30)
+@pass after the repeats `solrp_gateFoods` holds 1 id and no diet bonus is active; after the 5 different foods it holds 6 ids and the ladder evaluates; reset empties it
+@fails `FoodListMixin` (`solrp$countUnique`, `solrp$resetUnique`), `GateFoods.count`
+@draft no batch holds this row yet
+## CQ-RPI-39
+@group client
+@commands World config `serverconfig/solraspberrypie-server.toml` `uniqueFoodsToActivate = false`; restart the world; eat one food 5 times (#36 switch)
+@pass the gate opens after 5 repeats; the book warnings use the plain "foods" wording
+@fails `GateFoods.count` config read
+@draft no batch holds this row yet
+## CQ-RPI-40
+@group client
+@commands Open `New World` (made before this jar) with the replaced Apple Pie config; `/data get entity @s ForgeCaps` (#36 backfill, stale config)
+@pass `solrp_gateFoods` present, holding the remembered foods eaten since the counter last reset; the book says minimum 5 (not 10); no Apple Pie bonus pages
+@fails `FoodListMixin.solrp$load` backfill; world `serverconfig/solapplepie-server.toml`
+@draft no batch holds this row yet
+@@text
+@@text ### CQ-RPI screens after the 2026-11-16 rulings, 2026-11-17 ([plan_post_scratch_1115.md](../plan_post_scratch_1115.md) G5, G7.12; TODO `tooling/scratch-1115-follow-ups #24`)
+@@text
+@@text Targets the `solRaspberryPie-1.0.0.jar` built 2026-11-17. The owner's client config had `doublePage` removed by hand
+@@text and gained `bookScale` and `[icons]`. Monobank, Create Recycle and Supplementaries Squared are in `mods/`.
+@@text
+@@table
+## CQ-RPI-41
+@group client
+@commands Open the Diet Log at GUI scale 2 on a 1920x1080 window; page through every page; hover a food and a ladder icon; click the page arrows and Diet Bonuses (G5a, G5b)
+@pass one book only, drawn about 25% larger than Apple Pie's (fonts, item icons and the button grow together); no "Counting foods" or "Older foods" headers (one food history list); hovers and clicks hit what is under the cursor; no `doublePage` key in the client config after the game saves it
+@fails `FoodBookScreenMixin` (`solrp$scaleBegin`, `solrp$mouseX/Y`, `mouseClicked`), `DietLogPages.bookScale`
+@draft no batch holds this row yet
+## CQ-RPI-42
+@group client
+@commands Diet Log with a narrow window (GUI scale 4 on 1080p = 270 px tall, or a window under 606 px tall at scale 2; 1.25 needs 303 GUI px of height and 241 of width); then `[dietLog] bookScale = 1.0` and `= 1.5` in the client config, reopen (G5b, 380 px rule)
+@pass narrow: the book shrinks to fit with the Diet Bonuses button on screen, never smaller than unscaled; 1.0 draws Apple Pie's size; 1.5 draws larger where it fits
+@fails `DietLogPages.bookScale` fit math (`BUTTON_BOTTOM` 118)
+@draft no batch holds this row yet
+## CQ-RPI-43
+@group client
+@commands Press P with 4 slots (pack ladder): fill slots 1 and 2, leave 3 empty and active if reached, 4 not reached; then at a diversity between two slot values; then a flat bonus active (G5c)
+@pass slots side by side, each with "Slot N", effect icon, name, and -/+ then Change/Drop (Choose when empty); grayed slots have no buttons; a gap between "Permanent buffs" and the first buff icon; under the slots a full-width bar with a tick and diversity value at the right end of each slot's segment, "0" at the left; green fill to the current diversity, partial in the segment being filled, full at the last slot's value; hovering a slot shows its name and "Slot N (diversity X)" or "needs diversity X"; picker and confirm panel still work
+@fails `EffectScreen.drawSlots`, `drawSlotBar`, `buildSlots`, `cellX`
+@draft no batch holds this row yet
+## CQ-RPI-44
+@group client
+@commands Diet Ladder page at diversity 0, about 6 and about 22; then the Milestones pages (G5d, G7.12)
+@pass one-time unlocks show Monobank's replacement lock, permanent buffs Create Recycle's diamond shard, slots with no chosen effect Supplementaries Squared's metal frame (filled slots: CQ-RPI-46); toughness the netherite chestplate, knockback resistance the shield; the key has six rows: Hearts, Toughness, Knockback resistance, Effect slot, Permanent buff, One-time unlock; hover still names the effect; reached in color with a frame, unreached grayed
+@fails `DietLogPages.kindIcon`, `LEGEND`, `Icons.configured`
+@draft no batch holds this row yet
+## CQ-RPI-45
+@group client
+@commands Client config `[icons]`: set `unlock = ["nosuchmod:lock", "minecraft:potion{Potion:\"minecraft:awkward\"}"]`, `permanentBuff = ["minecraft:diamond"]`, `slot = ["minecraft:item_frame"]`; restart the client; open the Diet Ladder page (G5d fallbacks)
+@pass unlock icon is an Awkward Potion bottle, permanent buff a diamond, slot an item frame; no errors in `logs/latest.log`
+@fails `Icons.configured` (registry check, NBT parse)
+@draft no batch holds this row yet
+## CQ-RPI-46
+@group client
+@commands Diet Ladder and Milestones pages with slot 1 filled (e.g. Speed), slot 2 empty but reached, slot 3 not reached; watch the key's Effect slot row for 5 seconds; hover the slot 1 rung (G11 `#24`)
+@pass slot 1's rung shows the chosen effect's sprite (not the metal frame) and its hover/list text reads "Effect Slot 1: Speed ..."; slot 2 shows the metal frame; slot 3 grayed; the key's Effect slot icon steps to the next slot-pool effect about once a second and loops; one-time unlocks and permanent buffs still show the lock and the diamond shard
+@fails `DietLogPages.slotIcon`, `chosen`, `legendSlotEffect` (`LEGEND[3]` identity), lang `solraspberrypie.dietlog.slot_chosen`
+@draft superseded by CQ-RPI-53 (plan_diet_books.md 1.8, 2026-11-19: slot rungs no longer show the chosen effect, the key no longer cycles)
+
+@@section 3
+@@title CQ-RPI Diet Log and effect screen polish, 2026-11-19 ([plan_diet_books.md](../plan_diet_books.md) phase 1; TODO `food-tuning #2` to `#11`)
+@@date 2026-11-19
+@@jars solraspberrypie
+@@sources feature_writeup/plan_diet_books.md feature_writeup/raspberry_pie.md
+@@code development/solRaspberryPie defaultconfigs/solraspberrypie defaultconfigs/solapplepie-server.toml tools/gen_rp_ladder.py kubejs/generation_scripts/food/rp_ladder.csv kubejs/generation_scripts/food/rp_ladder.json
+@@owns development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/RpConfig.java development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/RpMixinPlugin.java
+@@text
+@@text Targets `solRaspberryPie-1.0.0.jar` built and installed 2026-11-19. Written before the owner's look-check
+@@text (plan_diet_books.md section 3): every row is a draft to refresh after it. Pack configs: Apple Pie `endDecay` 30
+@@text (defaultconfigs and the three local worlds), Raspberry Pie `respecFoods` 5, client `[dietLog.pages]` as installed.
+@@text CQ-RPI-53 supersedes CQ-RPI-46 (slot rungs no longer show the chosen effect).
+@@text
+@@table
+## SQ-RPI-09 | 32-meal window and respec 5 in a fresh world, Carrot mixins applied
+@group A
+@commands Fresh world: the world's `serverconfig/solapplepie-server.toml` and `solraspberrypie-server.toml` read by shell; `grep` the boot log for mixin errors or skipped Carrot mixins
+@pass `endDecay = 32` and `respecFoods = 5` in the world copies; no mixin error and no skipped line for CarrotFoodListMixin, CarrotFoodDataMixin, CarrotBookScreenMixin
+@fails defaultconfigs/solapplepie-server.toml; RpConfig respecFoods default; RpMixinPlugin solcarrot range `[1.19.2-1.14.0]`
+@reviewed 2026-11-26
+# rewritten 2026-11-26 (r1126q writer-5): the window is 32 meals again (food-tuning #20, raspberry_pie.md: endDecay 30 -> 32), so the row reads `endDecay = 32`; the title said 30. The Carrot mixin names are the ones Raspberry Pie's mixin plugin applies
+bootexpect Done \(
+shell L=$(sed -n "s/^level-name=//p" server.properties); F="$L/serverconfig/solraspberrypie/ladder.json"; for k in "$L/serverconfig/solapplepie-server.toml:endDecay *= *32" "$L/serverconfig/solraspberrypie-server.toml:respecFoods *= *5"; do f="${k%%:*}"; p="${k#*:}"; grep -nE "^\s*$p" "$f" || { echo "MISSING $p in $f"; exit 1; }; done
+bootreject (?i)(Mixin apply failed|InvalidInjectionException).*(solraspberrypie|solcarrot|solapplepie)
+bootreject (?i)solraspberrypie.*(skipped|skipping).*(CarrotFoodListMixin|CarrotFoodDataMixin|CarrotBookScreenMixin)
+bootreject (?i)(CarrotFoodListMixin|CarrotFoodDataMixin|CarrotBookScreenMixin).*(error|skip|fail)
+bootexpect Diet ladder: [0-9]+ rungs, 5 slots
+
+## CQ-RPI-47
+@group client
+@commands Eat 33 meals with repeats (bread x3 in a row, then 30 others); open the Diet Log and page to the end; relog and reopen; then open `New World` (made before this jar) (plan 1.2)
+@pass Apple Pie's "Food Eaten" history pages are gone; the last page is "Last 30 Meals": 30 icons, newest first, bread shown once per meal eaten (duplicates listed) if still in the last 30; hovering an icon shows "N. Name"; relog keeps the list; `New World` shows the foods its memory has in the window (one per food, no duplicates), then fills normally
+@fails `FoodListMixin.solrp$countUnique` (meal log), `solrp$loadMeals` backfill, `DietLogPages.MealsPage`, `insert` (FoodListPage removed)
+@draft written before the look-check (plan_diet_books.md 3); refresh after it
+
+## CQ-RPI-48
+@group client
+@commands Reach a diversity just under a whole value (e.g. 4.95 to 4.99: the Apple Pie diversity page shows the exact value); open the Diet Ladder page, the effect screen (P) and a Change confirm panel (plan 1.3)
+@pass Raspberry Pie prints the value rounded down to one decimal everywhere ("4.9", never "5"); the milestone at 5 is not reached and shows grayed
+@fails `Icons.diversity`; `DietLogPages.ProgressPage`, `EffectScreen.render` and `drawConfirm`
+@draft written before the look-check (plan_diet_books.md 3); refresh after it
+
+## CQ-RPI-49
+@group client
+@commands Diet Log with the default `[dietLog.pages]` (ladder and milestones `y = 10`); then set `[dietLog.pages.diversity] x = 10, scale = 0.8` and `[dietLog.pages.ladder] y = 20, scale = 1.0`, save, reopen the book (plan 1.4)
+@pass defaults: the Diet Ladder and Milestones content sits one line lower than the 2026-11-17 jar, at the old 85% size; after the edit the diversity page shrinks around its top center and moves right, the ladder page grows and moves down; hovers on bar icons and the key still land on their icons
+@fails `DietLogPages.Layout` (`begin`, `mapped`, `unmapX`), `FoodBookScreenMixin.solrp$drawPage`
+@draft written before the look-check (plan_diet_books.md 3); refresh after it
+
+## CQ-RPI-50
+@group client
+@commands Client config `[dietLog] extraWidth = 40`; open the Diet Log at GUI scale 2 and at GUI scale 4 (plan 1.5)
+@pass the book is 40 px wider: left half, the center column repeated, right half, no seam or gap; the page flip arrows sit 20 px further out each side; the pages use the wider frame; page flips, the Diet Bonuses button and hovers land; at GUI scale 4 the book still fits the window (bookScale shrinks); `extraWidth = 0` looks as before
+@fails `FoodBookScreenMixin.solrp$widen`, `solrp$drawBackground`, `solrp$addButton` (arrow move), `DietLogPages.bookScale`
+@draft written before the look-check (plan_diet_books.md 3); refresh after it; extraWidth value is picked at the look-check
+
+## CQ-RPI-51
+@group client
+@commands Diet Log: scroll the mouse wheel down and up several notches, past the first and the last page (plan 1.6)
+@pass one page per notch (down = next), a page turn sound per flip, nothing happens past either end; arrows and the page number follow
+@fails `FoodBookScreenMixin.mouseScrolled` (m_6050_ after reobf)
+@draft written before the look-check (plan_diet_books.md 3); refresh after it
+
+## CQ-RPI-52
+@group client
+@commands Diet Ladder page at diversity 0, mid-ladder (about 10) and above the last milestone (`/solrp` reset between, or a world per state) (plan 1.7)
+@pass at 0: "0" at the left, the first 5 milestone values evenly spaced, "..." under the right end; mid: the last reached milestone at the left end, the next 4 evenly spaced, "<" at the left; top: the last 5; each point labeled with its value; the green fill moves proportionally between neighboring points; the purple max mark sits between points the same way; no `progressAhead` key in a fresh client config
+@fails `DietLogPages.Window` (`of`, `pointX`, `x`)
+@draft written before the look-check (plan_diet_books.md 3); refresh after it
+
+## CQ-RPI-53
+@group client
+@commands Diet Ladder and Milestones pages with a one-time unlock reached (e.g. haste) and one not reached, slot 1 filled (e.g. Speed), slot 2 reached and empty, slot 3 not reached; drop diversity below the reached unlock's value (respec); watch for 5 seconds (plan 1.8)
+@pass locked unlock: the lock item and the effect sprite alternate about once a second, gray frame, grayed; reached unlock: the effect sprite grayed inside a purple frame, also after diversity falls below it; slot rungs show the metal frame in a teal frame whether filled or not (grayed for slot 3), hover and list text "Effect Slot N" with no effect name; the key's Effect slot row shows the metal frame (no cycling), its One-time unlock row the lock
+@fails `DietLogPages.drawIcon`, `drawKindIcon`, `describe`, `Icons.dimInner`
+@draft written before the look-check (plan_diet_books.md 3); refresh after it
+
+## CQ-RPI-54
+@group client
+@commands Fresh world (unique gate on, minimum 10 in the pack): eat 7 different foods, open the Diet Log diversity page, the Diet Ladder page and the effect screen; eat 2 more and look again (plan 1.9)
+@pass "3 more unique foods to activate diet" on the Diet Ladder page and the effect screen, the diversity page reads "3 more unique foods" / "to activate diet"; at 1 left: "1 more unique food to activate diet" and "1 more unique food"
+@fails lang `solraspberrypie.screen.gate_unique(_one)`, `dietlog.min_unique(_one)`, `min_unique2`; `DietLogPages.gateText`; `DiversityPageMixin` ordinals 2 and 3
+@draft written before the look-check (plan_diet_books.md 3); refresh after it
+
+## CQ-RPI-55
+@group client
+@commands Effect screen (P) with two active filled slots and 30 foods in the window: hover Change, hover Drop, then click Drop and read the confirm panel; cancel; eat a food and hover again (plan 1.10)
+@pass Change and Drop buttons keep their size, the labels are a little smaller; Change hover: "5 foods age out" (fewer when the window holds fewer); Drop hover: "N foods age out" with N equal to the food count on the Drop confirm panel; counts update after eating
+@fails `EffectScreen.TipButton`, `ageTip`; `SlotActions.ageCounts`, `dropCount`; `S2CState` changeAge/dropAge (network version 3)
+@draft written before the look-check (plan_diet_books.md 3); refresh after it
+
+## CQ-RPI-56
+@group client
+@commands Fill the window with 30 different foods, fill a slot, then Change it to another effect; confirm; Change again (plan 1.1, writeup 5.3)
+@pass each Change ages out the 5 oldest foods of the window (confirm panel lists 5), each one costing more diversity than the last; the aged foods count again in full when eaten
+@fails `SlotActions.changeCount`, `FoodWindow` (endDecay 30)
+@draft written before the look-check (plan_diet_books.md 3); refresh after it
+
+@@section 4
+@@title CQ-RPI-57 to -61 Diet Log: meals on the first page, unlock strikethrough, diversity icon, 2026-11-19 ([plan_owner_notes_1119.md](../plan_owner_notes_1119.md) rulings 1, 6 to 12)
+@@date 2026-11-19
+@@jars solraspberrypie
+@@sources feature_writeup/plan_owner_notes_1119.md feature_writeup/raspberry_pie.md
+@@code development/solRaspberryPie defaultconfigs/solraspberrypie defaultconfigs/solapplepie-server.toml tools/gen_rp_ladder.py kubejs/generation_scripts/food/rp_ladder.csv kubejs/generation_scripts/food/rp_ladder.json development/creativeDelight/src/main kubejs/data/creativedelight/kubejs/solapplepie kubejs/generation_scripts/food/food_diversity.json kubejs/generation_scripts/food/food_families.json tools/food_diversity.py tools/food_families.py kubejs/data/creativedelight/kubejs development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func
+@@owns development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/RpConfig.java
+@@text
+@@text `solRaspberryPie-1.0.0.jar` installed 2026-11-19; client `[dietLog] extraWidth = 40`. Supersedes the meals-page
+@@text parts of the section 3 rows. A full restart is needed.
+@@text
+@@table
+## CQ-RPI-57 | first page: Last 30 Meals grid above the diversity line, fits the stretched book
+@group client
+@commands Open the Diet Log on a player with 30+ meals, past the gate; then on a new player still under the gate
+@pass page 1: "Last 30 Meals", 6 x 5 icons (newest top left), the food icon with the diversity value, "Current Food Diversity"; no meals pages, no "Newest first"; the book is wider (extraWidth 40); under the gate the two warning lines do not overlap the page number or flip buttons
+@fails `DiversityPageMixin` redirects (`addChild` ordinals 0 and 2), `DietLogPages` grid, `[dietLog.pages.meals]` scale
+@draft client shots; under-gate overlap is a known risk (fork report 2026-11-19)
+
+## CQ-RPI-58 | meal hover: this meal and food total, strikethrough on a differing duplicate
+@group client
+@commands Eat food A, food B, food A; hover each grid cell
+@pass newest A: "1. A", two equal contribution lines, none struck; older A: "3. A", "This meal" line struck, "Food total" equals the newest A's; B: equal lines
+@fails `FoodList.calculateDiversityContribution` call at the log index and at the memory count
+@draft client shots (hover tooltips)
+
+## CQ-RPI-59 | Change / Drop hides aged-out meals, grid closes up
+@group client
+@commands Note the grid; use Change on the effect screen (5 foods age out); reopen the book
+@pass every meal of the 5 aged foods is gone and the remaining meals close up from the top left; the title count stays "Last 30 Meals"
+@fails window filter (memory count < `endDecay`)
+@draft client shots; steps written by the first client runner
+
+## CQ-RPI-60 | Milestones strikethrough on reached unlocks; Diet Ladder hides them
+@group client
+@commands Reach a one-time unlock; open Milestones and the Diet Ladder; then lower diversity below it (Change)
+@pass Milestones: the unlock row is struck through, black at or above it, gray after dropping below; Ladder bar: the reached unlock has no point or icon, unreached unlocks still show; key unchanged
+@fails `DietLogPages.ListPage` render, ladder rung filter
+@draft client shots; steps written by the first client runner
+
+## CQ-RPI-61 | diversity icon follows the diversity
+@group client
+@commands Fresh player: open the book; eat foods until diversity rises past 10, 25; reopen each time
+@pass the icon is a food (hover names it), from the `diversityIcons` pool when no eaten food falls in the band, from eaten foods once one does; same diversity tenth = same icon
+@fails `DiversityPageMixin` icon redirect, band quantiles, `[dietLog] diversityIcons` parse
+@draft client shots; steps written by the first client runner
+
+
+## CQ-RPI-62 | Diet Log 25% wider, page bounds, larger meal icons, meal hover, green active buffs, permanent buff icon
+@group client
+@commands Client config `[dietLog] extraWidth = 47` (the default); open the Diet Log at GUI scale 2 and 4; page to the Diet Ladder and every Milestones page; hover a bar icon, a key icon and a meal on the first page; have one permanent buff reached and one not, plus a filled effect slot
+@pass the book is about a quarter wider than Apple Pie's (narrower than the earlier 50%); on the Ladder and Milestones pages the title, diversity lines, bar, key and rows start and end about a sixth of the page width in from each side, with no text over the book edges or the page arrows; long milestone rows are cut short inside the bounds; bar and key hovers land on their icons; first-page meal icons about 20% larger than before, the grid still on the page; the meal hover shows as a plain text tooltip ("N. Name", contribution lines; food-tuning #21); Milestones rows of active buffs (hearts, toughness, knockback, permanent buffs, effect slots) have green text, unreached rows gray, reached one-time unlocks struck through in black; a permanent buff's icon alternates the diamond shard and the effect sprite each second on the Milestones list and the ladder bar, gray and grayed before it is reached, in its colored frame after; the meal hover reads "N. Name", "Full meal: X diversity", then the total/this-meal lines; a reached one-time unlock's milestone number is not struck through (its text is); the purple highest-diversity mark is visible on the bar at every diversity (also when equal to the current one); `/solrp reset` with no argument resets the player running it
+@fails `DietLogPages.left/right` (SIDE_INSET), `RpConfig` extraWidth default, `MealCell.renderTooltip`, `ListPage` text color, `drawIcon` FLAT branch
+@draft client shots
+
+## CQ-RPI-63 | food tooltip: one diversity line, Apple Pie's bottom line gone
+@group client
+@commands Hover an uneaten food, a food eaten recently, and a food Apple Pie does not count, in the inventory and in JEI
+@pass uneaten: "Diversity: X" under the hunger row, no "Food Diversity: X" at the bottom; eaten: "Diversity: X (contributes Y)", no "Diversity Contribution: X" at the bottom, "Last eaten: N meals ago" still there; uncounted food: "This food does not contribute to food diversity." still there
+@fails `FoodTooltips.dropApplePieDiversity` (label prefix match), listener order (GatherComponents LOWEST)
+@draft client shots
+
+## SQ-RPI-10 | diversity table loads; tier values (plan_food_diversity_1121.md, food-tuning #32 #33)
+@group A
+@commands Boot; `grep -n "Diversity table" logs/latest.log`; a bot eats an enchanted golden apple, a cooked beef and a cake slice, `/solrp diversity get <bot>` after each
+@pass log line `Diversity table: N values, M family members from K file(s)` (no "No usable diversity table"); the first food gives its table value (enchanted golden apple 4.57, not Apple Pie's 10); each later food adds its table value (cooked beef 2.20, cake slice 0.67) less the decay of the older entries (at most 0.35 here), never Apple Pie's config values (2, 4)
+@fails `Diversity.load` (path `solraspberrypie/diversity/*.json` in a mod jar, JSON shape), `FoodListMixin.solrp$tableValue` (static inject on getComplexity), defaultconfigs complexityUnparsed not cleared
+@reviewed 2026-11-26
+# written 2026-11-26 (r1126q writer-5): values come from the table file Creative Delight ships (the old 5.67 and 0.66 were the 2026-11-21 table; the 2026-11-26 file holds 4.5724, 2.2049, 0.6667); the check reads the file, so a retuned table keeps the row valid; the decay allowance is the 32-meal window's first step
+bootexpect Diversity table: [0-9]+ values, [0-9]+ family members from [0-9]+ file
+bootreject No usable diversity table|Could not list the diversity tables|Diversity table .* is unreadable|Diversity table .* wrong shape
+> forceload add 0 990 40 1010
+> pbot spawn rp10 10 -60 1000 minecraft:overworld survival
+sleep 3
+> pbot hunger rp10 2
+> pbot inv rp10 set 0 minecraft:enchanted_golden_apple 1
+> pbot inv rp10 select 0
+> pbot eat rp10
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp10 end=finish item=minecraft:enchanted_golden_apple 30
+> solrp diversity get rp10
+waitlog rp10: food diversity [0-9.]+, highest 20
+capture D1 rp10: food diversity ([0-9.]+), highest
+> pbot hunger rp10 2
+> pbot inv rp10 set 0 minecraft:cooked_beef 1
+> pbot inv rp10 select 0
+> pbot eat rp10
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp10 end=finish item=minecraft:cooked_beef 30
+> solrp diversity get rp10
+waitlog rp10: food diversity [0-9.]+, highest 20
+capture D2 rp10: food diversity ([0-9.]+), highest
+> pbot hunger rp10 2
+> pbot inv rp10 set 0 farmersdelight:cake_slice 1
+> pbot inv rp10 select 0
+> pbot eat rp10
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp10 end=finish item=farmersdelight:cake_slice 30
+> solrp diversity get rp10
+waitlog rp10: food diversity [0-9.]+, highest 20
+capture D3 rp10: food diversity ([0-9.]+), highest
+shell python3 -I -c "import json, sys; v = json.load(open(sys.argv[1]))['values']; a, b, c = v['minecraft:enchanted_golden_apple'], v['minecraft:cooked_beef'], v['farmersdelight:cake_slice']; d1, d2, d3 = {D1}, {D2}, {D3}; print('table', a, b, c, 'read', d1, d2, d3); ok = abs(d1 - a) < 0.02 and b - 0.35 < d2 - d1 < b + 0.02 and c - 0.35 < d3 - d2 < c + 0.02 and d1 < 6; sys.exit(0 if ok else 1)" "$INST/development/creativeDelight/src/main/resources/solraspberrypie/diversity/creativedelight.json"
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> pbot remove rp10
+
+## SQ-RPI-11 | families share one diet entry (food-tuning #34)
+@group A
+@commands Bot eats `rusticdelight:stuffed_bell_pepper_red`, `_green`, `_white`, then `create_factory:chocolate_apple`, `ruby_chocolate_apple`, `caramel_apple`; `/solrp diversity get <bot>` after each
+@pass green after red counts as a repeat (diversity unchanged within 0.02, the family entry renewed; a small drop up to 0.3 is allowed, the window is position-weighted: r1126q 8.04 -> 7.85); white (another family) counts as new (adds about its table value, 3.18); ruby after chocolate is a repeat (same drop allowance); caramel is new
+@fails `Diversity.head` (families in diversity.json), `FoodListMixin.solrp$familyAdd` ModifyVariable on addFood(Item)
+@reviewed 2026-11-28
+# rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): a repeat may lower the diversity slightly (position-weighted window), so the repeat check is -0.3 < change < 0.02 instead of |change| < 0.02
+# written 2026-11-26 (r1126q writer-5): table families (`stuffed_bell_pepper_red_yellow_green`, `chocolate_apple` with chocolate, dark, ruby, white; caramel is its own entry) from the Creative Delight diversity file
+> forceload add 0 990 40 1010
+> pbot spawn rp11 10 -60 1000 minecraft:overworld survival
+sleep 3
+> pbot hunger rp11 2
+> pbot inv rp11 set 0 rusticdelight:stuffed_bell_pepper_red 1
+> pbot inv rp11 select 0
+> pbot eat rp11
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp11 end=finish item=rusticdelight:stuffed_bell_pepper_red 30
+> solrp diversity get rp11
+waitlog rp11: food diversity [0-9.]+, highest 20
+capture E1 rp11: food diversity ([0-9.]+), highest
+> pbot hunger rp11 2
+> pbot inv rp11 set 0 rusticdelight:stuffed_bell_pepper_green 1
+> pbot inv rp11 select 0
+> pbot eat rp11
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp11 end=finish item=rusticdelight:stuffed_bell_pepper_green 30
+> solrp diversity get rp11
+waitlog rp11: food diversity [0-9.]+, highest 20
+capture E2 rp11: food diversity ([0-9.]+), highest
+> pbot hunger rp11 2
+> pbot inv rp11 set 0 rusticdelight:stuffed_bell_pepper_white 1
+> pbot inv rp11 select 0
+> pbot eat rp11
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp11 end=finish item=rusticdelight:stuffed_bell_pepper_white 30
+> solrp diversity get rp11
+waitlog rp11: food diversity [0-9.]+, highest 20
+capture E3 rp11: food diversity ([0-9.]+), highest
+> pbot hunger rp11 2
+> pbot inv rp11 set 0 create_factory:chocolate_apple 1
+> pbot inv rp11 select 0
+> pbot eat rp11
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp11 end=finish item=create_factory:chocolate_apple 30
+> solrp diversity get rp11
+waitlog rp11: food diversity [0-9.]+, highest 20
+capture F1 rp11: food diversity ([0-9.]+), highest
+> pbot hunger rp11 2
+> pbot inv rp11 set 0 create_factory:ruby_chocolate_apple 1
+> pbot inv rp11 select 0
+> pbot eat rp11
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp11 end=finish item=create_factory:ruby_chocolate_apple 30
+> solrp diversity get rp11
+waitlog rp11: food diversity [0-9.]+, highest 20
+capture F2 rp11: food diversity ([0-9.]+), highest
+> pbot hunger rp11 2
+> pbot inv rp11 set 0 create_factory:caramel_apple 1
+> pbot inv rp11 select 0
+> pbot eat rp11
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp11 end=finish item=create_factory:caramel_apple 30
+> solrp diversity get rp11
+waitlog rp11: food diversity [0-9.]+, highest 20
+capture F3 rp11: food diversity ([0-9.]+), highest
+shell python3 -I -c "import json, sys; v = json.load(open(sys.argv[1]))['values']; e1, e2, e3, f1, f2, f3 = {E1}, {E2}, {E3}, {F1}, {F2}, {F3}; w = v['rusticdelight:stuffed_bell_pepper_white']; c = v['create_factory:caramel_apple']; print('peppers', e1, e2, e3, 'apples', f1, f2, f3); ok = -0.3 < e2 - e1 < 0.02 and e3 - e2 > w - 0.4 and -0.3 < f2 - f1 < 0.02 and f3 - f2 > c - 0.4; sys.exit(0 if ok else 1)" "$INST/development/creativeDelight/src/main/resources/solraspberrypie/diversity/creativedelight.json"
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> pbot remove rp11
+
+## SQ-RPI-12 | chocolate coins out of the diet; hot cocoa and coffee are drinks (food-tuning #35)
+@group A
+@commands `/cdevtest tag item solraspberrypie:drinks`; a bot eats an apple and drinks hot cocoa, `/solrp diversity get <bot>` after each; `/data get entity <bot> ForgeCaps`
+@pass hot cocoa and `rusticdelight:coffee` (the Respite coffee merged into it) are in `#solraspberrypie:drinks`; hot cocoa leaves the diversity unchanged and lands in the Liquid Diet Log, not the Diet Log. The coin half is vacuous: `no_diet.js` is kept as a hook and `#solraspberrypie:no_diet` is empty (the chocolate coins are unobtainable), so nothing is checked about it
+@fails `Drinks.isOutOfDiet`, food_types drink list (hot_cocoa, strong_hot_cocoa, rusticdelight coffee); coffee missing from the drinks tag: the id is `rusticdelight:coffee`, not `farmersrespite:coffee`
+@reviewed 2026-11-28
+# written 2026-11-26 (r1126q writer-5): the coffee is checked through the tag only (one drink eaten live, the hot cocoa)
+# rewritten 2026-11-28 (r1126q R6, plan_scratch_fixes_r1126q.md I17): no_diet is empty by design (coin check dropped, with the coin eating steps: an uncovered coin counted as food and moved the diversity), coffee is rusticdelight:coffee
+> cdevtest tag item solraspberrypie:drinks
+expect verb=tag kind=item tag=solraspberrypie:drinks n=[1-9]\d* ids=\S*farmersdelight:hot_cocoa\b
+expect verb=tag kind=item tag=solraspberrypie:drinks .*ids=\S*rusticdelight:coffee\b
+> forceload add 0 990 40 1010
+> pbot spawn rp12 10 -60 1000 minecraft:overworld survival
+sleep 3
+> pbot hunger rp12 2
+> pbot inv rp12 set 0 minecraft:apple 1
+> pbot inv rp12 select 0
+> pbot eat rp12
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp12 end=finish item=minecraft:apple 30
+> solrp diversity get rp12
+waitlog rp12: food diversity [0-9.]+, highest 20
+capture G1 rp12: food diversity ([0-9.]+), highest
+> pbot hunger rp12 2
+> pbot inv rp12 set 0 farmersdelight:hot_cocoa 1
+> pbot inv rp12 select 0
+> pbot eat rp12
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp12 end=finish item=farmersdelight:hot_cocoa 30
+> solrp diversity get rp12
+waitlog rp12: food diversity [0-9.]+, highest 20
+capture G3 rp12: food diversity ([0-9.]+), highest
+shell python3 -I -c "import sys; g1, g3 = {G1}, {G3}; print('diversity', g1, g3); sys.exit(0 if g1 > 0 and abs(g3 - g1) < 0.005 else 1)"
+> data get entity rp12 ForgeCaps
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+look the ForgeCaps text: the Liquid Diet Log (`drinks`) holds the hot cocoa; the Diet Log holds the apple only
+> pbot remove rp12
+
+## SQ-RPI-13 | Cooking Pot coating recipes (food-tuning #36)
+@group A
+@commands `/cdevtest recipes pot_mirror`; `/cdevtest rdetail creativedelight:farmersdelightcooking/pot_mirror/chocolate_apple` and the glazed porkchop; `grep` the KubeJS log for filling_pot_mirrors errors
+@pass about 44 to 46 `pot_mirror` recipes with Create Factory, Create Confectionery and Buzzier Bees loaded (44 counted 2026-11-21: skipped when an item is absent); the chocolate apple recipe makes 2 chocolate apples from 2 apples and 3 bars; no error for create/filling_pot_mirrors.js
+@fails `create/filling_pot_mirrors.js` rows, `NCH.fdCooking` (Item.of count)
+@reviewed 2026-11-28
+# written 2026-11-26 (r1126q writer-5): recipe reads; ids are `pot_mirror/<result name>` (`kubejs/data/creativedelight/kubejs/create/filling_pot_mirrors.js`); the live pot craft stays an owner look
+> cdevtest recipes creativedelight:farmersdelightcooking/pot_mirror max=100
+# r1126q2a judge-2a6: the text filter hit the Slice & Dice mirror copies too (92 = 46 x 2): count only the creativedelight ids
+> cdevtest rdetail creativedelight:farmersdelightcooking/pot_mirror/chocolate_apple
+> cdevtest rdetail creativedelight:farmersdelightcooking/pot_mirror/glazed_porkchop
+waitlog verb=recipes text=creativedelight:farmersdelightcooking/pot_mirror n=[0-9]+ 30
+expect verb=recipes text=creativedelight:farmersdelightcooking/pot_mirror n=(4[0-9]|5[0-9])\b
+expect verb=rdetail id=creativedelight:farmersdelightcooking/pot_mirror/chocolate_apple serializer=farmersdelight:cooking result=create_factory:chocolate_apple\*2 ingredients=\S*minecraft:apple\S*
+expect verb=rdetail id=creativedelight:farmersdelightcooking/pot_mirror/glazed_porkchop .*result=\S*glazed_porkchop\*2
+kjsreject (?i)filling_pot_mirrors.*error
+bootreject Error occurred while handling event.*filling_pot_mirrors
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+look the chocolate apple pot recipe takes 2 apples and 3 chocolate bars (the part lines of rdetail); the live pot run is an owner check
+
+## CQ-RPI-64 | tooltips and books show the table's diversity
+@group client
+@commands Hover an enchanted golden apple, a canned enchanted golden apple, a stuffed bell pepper (red, then green after eating red), a chocolate coin; open the Food Dictionary sorted by highest diversity
+@pass enchanted golden apple "Diversity: 4.57", the can 3.65 (80%); a chocolate apple and a candy "Diversity: 2.22"; green stuffed pepper shows "(contributes ...)" after eating red; the coin shows no diversity line; the Food Dictionary's top entries are dragon dishes at 9.38
+@fails `FoodTooltips` (calls getComplexity, inject applies on the client), `Diversity` read on the client side
+@draft written with the build 2026-11-21
+
+## CQ-RPI-65 | Diet Log after families
+@group client
+@commands Eat red, yellow, green roasted pepper slices; open the Diet Log meals grid
+@pass three meals shown as the head item of the family (red); hover diversity is the family's value; no crash on hover
+@fails meal log records the family head (`solrp$countUnique` reads the modified arg)
+@draft written with the build 2026-11-21; open question for the owner: show the eaten color instead of the head
+
+@@section 5
+@@title RPI pack ladder: toggles, Ladder bar ticks, taglines, 2026-11-21 ([plan_rp_standalone.md](../plan_rp_standalone.md) P7; [raspberry_pie.md](../raspberry_pie.md) 3.3, 12.10; TODO `food-tuning #44`)
+@@date 2026-11-21
+@@jars solraspberrypie
+@@sources feature_writeup/plan_rp_standalone.md feature_writeup/raspberry_pie.md
+@@code development/solRaspberryPie defaultconfigs/solraspberrypie defaultconfigs/solapplepie-server.toml tools/gen_rp_ladder.py kubejs/generation_scripts/food/rp_ladder.csv kubejs/generation_scripts/food/rp_ladder.json
+@@text
+@@text `solRaspberryPie-1.0.0.jar` built 2026-11-21 with the P7 changes (network version 4: client and server jars must
+@@text match). The pack ladder is `defaultconfigs/solraspberrypie/ladder.json` (generated by `tools/gen_rp_ladder.py`): use a
+@@text fresh world, or replace the world's `serverconfig/solraspberrypie/ladder.json` with it, then restart. Taglines come
+@@text from `kubejs/assets/solraspberrypie/lang/en_us.json`. High diversity: eat dragon, gilded and golden dishes.
+@@text
+@@table
+## SQ-RPI-14 | pack ladder loads (food-tuning #44)
+@group A
+@commands Fresh world; `grep -n "Diet ladder" logs/latest.log`
+@pass `Diet ladder: 83 rungs, 5 slots, 39 pool effects` (fewer only if a listed mod is missing, then one `skipped N entries` warning naming them); no `toggle:` warning; no V3, V4, V5, V6 or V10 warning (Satiated, `minecraft:saturation`, at 100 is allowed); at diversity 100 Saturation is applied and hunger stays full
+@fails `LadderLoader.parse` (toggle / tagline fields), a mod's effect id renamed (rerun `/dumppotions`, compare with `rp_ladder.csv`)
+@reviewed 2026-11-24
+# steps written r1123rp 2026-11-23 (runner-rp): the boot half; the Saturation-at-100 half needs a player at diversity 100 (client, owner)
+bootexpect Diet ladder: [0-9]+ rungs, 5 slots, [0-9]+ pool effects
+bootreject Diet ladder \(.*\): (toggle|V3|V4|V5|V6|V10)
+bootreject Diet ladder \(.*\): .*toggle
+shell grep -nE "Diet ladder|skipped [0-9]+ entries" logs/latest.log | cut -c1-300
+look the start line reads about `83 rungs, 5 slots, 39 pool effects`; any `skipped N entries` line names only mods not in the pack; the Saturation-at-100 half is not run here (client)
+
+## SQ-RPI-15 | toggle switch persists (food-tuning #44)
+@group A
+@commands Reach diversity 81.8 (permanent Invisibility); check `/effect` list; switch Invisibility on in the Diet Bonuses screen; relog; die and respawn; `/solrp reset @s`, reach 81.8 again
+@pass at 81.8 no Invisibility applied (starts off); after switching on it is applied, still on after relog and after respawn; after `/solrp reset` it starts off again
+@fails `RpData.toggles` (NBT `toggles`, `copyFrom`), `SlotActions` TOGGLE, `DietEngine.compute` off filter
+@draft written with the build 2026-11-21
+
+## CQ-RPI-66 | toggle UI: flat icon click and slot On/Off (food-tuning #44)
+@group client
+@commands At diversity 36+ open the Diet Bonuses screen (P): click the permanent Night Vision icon twice; slot Glowing (unlock at 2.5), press its On/Off button twice; slot Speed and look at its buttons; open the inventory with Night Vision switched off
+@pass Night Vision icon dims with a red bar under it when off (green bar when on), the effect leaves and returns; hover says "Switched off" / "Switched on" and "Click to switch it on or off"; Glowing's slot shows an On/Off button where the level buttons were, the icon and name dim when off, Change and Drop still there; Speed keeps "-" and "+"; the inventory bar shows Night Vision dimmed with "Switched off"
+@fails `EffectScreen.mouseClicked` (flat icon spots), `buildSlots` toggle branch, `S2CState.off` sync, `InventoryWidget` off dimming
+@draft written with the build 2026-11-21
+
+## CQ-RPI-67 | hover taglines (food-tuning #44)
+@group client
+@commands Hover in the Diet Bonuses picker: Night Vision, Speed (I, and II once unlocked), Water Breathing, Poison Immunity, Prickly II; hover a filled slot, a permanent buff icon and an inventory bar cell
+@pass gray line under the name: "See in the dark", "Move faster" (both levels), "Breathe underwater" for Water Breathing (since 2026-11-23, `raspberry-pie-publish #23`), none for Poison Immunity, "Touch harms nearby creatures, tamed and passive exempt" for Prickly II; the slot, the permanent Speed I icon and the inventory cell show the same line; no raw `solraspberrypie.tagline.` key anywhere
+@fails `Ladder.tagline` lookup, `Rung` tagline sync, the kubejs lang file not loaded (F3+T)
+@draft written with the build 2026-11-21
+
+## CQ-RPI-68 | Ladder bar milestone ticks (food-tuning #44)
+@group client
+@commands Diet Log, Ladder page, at diversity 0 and at a diversity between two milestones
+@pass one short tick on the bar at each milestone of the window; reached ones gray like the `<`, later ones purple like the `>`; the purple highest-diversity mark stays taller than the ticks; labels under the bar unchanged
+@fails `DietLogPages.ProgressPage.render` tick loop (`ARROW_PAST`, `ARROW_FUTURE`)
+@draft written with the build 2026-11-21; owner to confirm which arrows the colors follow (bar glyphs, not the page-turn buttons)
+
+@@section 6
+@@title RPI owner notes 2026-11-22: gate line, Ladder page, Milestones columns, book tooltips, whole-number milestones ([raspberry_pie.md](../raspberry_pie.md) 12.10, 12.11; TODO `food-tuning #59`, `#60`)
+
+## CQ-RPI-69 | gate warning on one line (food-tuning #59)
+@group client
+@commands New world, eat fewer than 5 different foods, open the Diet Log on the Overview page
+@pass "N more unique foods to activate diet" is one line inside the page; "Current Food Diversity" keeps its size; no second warning line
+@fails `DiversityPageMixin` (min_warning1 redirect, addChild ordinal 4, gate fit scale)
+@draft written with the build 2026-11-22
+
+## CQ-RPI-70 | Ladder page lowered (food-tuning #59)
+@group client
+@commands Diet Log, Ladder page, at a diversity whose window holds a milestone with three bonuses (50: toughness, knockback and a heart or unlock)
+@pass the three stacked icons sit below the "Highest" line, none overlap it; key and gate text below the bar, inside the page
+@fails `DietLogPages.ProgressPage` `BAR_DY` / `LEGEND_DY`
+@draft written with the build 2026-11-22
+
+## CQ-RPI-71 | Milestones columns (food-tuning #59)
+@group client
+@commands Diet Log, flip through every Milestones page
+@pass icon at the left, the milestone value left aligned after it, the bonus text left aligned at one column on every page, after the widest value with a gap
+@fails `DietLogPages.ListPage` (`numX`, `textX`, `numWidth`)
+@draft written with the build 2026-11-22
+
+## CQ-RPI-72 | Diet Log and Food Dictionary tooltips (food-tuning #59)
+@group client
+@commands Hover the Diet Log, the Food Dictionary and the Liquid Diet Log in the inventory
+@pass gray line under the name: "Your recent meals, food diversity and diet ladder.", "Every food you have ever eaten.", and the Liquid Diet Log's own line; the mod name line appears once
+@fails `FoodTooltips.bookLine`, lang `solraspberrypie.tooltip.book.*`
+@draft written with the build 2026-11-22
+
+## SQ-RPI-16 | whole-number milestones (food-tuning #60)
+@group A
+@commands New world; read `serverconfig/solraspberrypie/ladder.json` and the start line
+@pass every threshold is a whole number; milestones that differed before still differ (18 and 19, 26 and 27, 49 and 50); start line about 81 rungs, 5 slots, 37 pool effects, no new warning
+@fails `tools/gen_rp_ladder.py` `spread`, ladder not regenerated, world seeded from an old copy
+# steps written r1123rp 2026-11-23 (runner-rp)
+bootexpect Diet ladder: [0-9]+ rungs, 5 slots, [0-9]+ pool effects
+shell L=$(sed -n "s/^level-name=//p" server.properties); python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); t=[float(r["threshold"]) for r in d["rungs"]]; bad=[x for x in t if x != int(x)]; print("thresholds", len(t), "non-whole", bad); print("has", sorted(set(int(x) for x in t) & {18, 19, 26, 27, 49, 50}))' "$L/serverconfig/solraspberrypie/ladder.json"
+look shell output: `non-whole []`; `has` lists 18, 19, 26, 27, 49, 50 (the formerly close milestones stay apart); the start line has no new warning
+
+## CQ-RPI-73 | food tooltips never empty (food-tuning #61)
+@group client
+@commands Restart the client 3 times; each time hover bread, steak and a gingerbread man in the inventory, in JEI's item list at the top right, and a meal in the Diet Log
+@pass every food tooltip shows the name, the separator line, the shank row, the diversity line and the rest; never an empty frame
+@fails `FoodTooltips.afterTitle` (Iceberg title break found at index 1 to 3), listener order of Iceberg and Raspberry Pie
+@draft written with the build 2026-11-22
+
+## CQ-RPI-74 | replacement: Clinging replaces Climbing (food-tuning #49)
+@group client
+@commands Pack world; eat varied foods to a highest diversity between the Climbing (26) and Clinging (38) unlocks, slot Climbing, then eat on past 38; open the effect screen and the picker
+@pass at the unlock a yellow chat line "Clinging replaces Climbing: ..."; the Climbing slot is grayed with "Replaced by Clinging" and "Changing this slot is free"; Climbing is no longer applied (inventory effect list); the picker no longer lists Climbing; Change -> Clinging ages out no foods (confirm panel: 0 foods)
+@fails `Ladder.replacedBy`, `DietEngine.compute` (maxDiversity), `SlotActions.simulate`, `EffectScreen` covered state, pack ladder `replaces` (tools/gen_rp_ladder.py)
+@draft written with the build 2026-11-22
+
+## CQ-RPI-75 | covered slot: permanent buff grays the slot, free change (food-tuning #50)
+@group client
+@commands Pack world; slot Phantom Bane (unlock 29) and raise diversity past its permanent rung (41); open the effect screen
+@pass the Phantom Bane slot is grayed, hover "Covered by a permanent buff" and "Changing this slot is free"; the Change button hover says Free; picking another effect shows a confirm panel that ages out 0 foods and diversity stays the same; the inventory diet widget no longer shows the covered slot
+@fails `Ladder.covered`, `SlotActions.simulate`, `EffectScreen.coveredSlot`, `InventoryWidget.cells`
+@draft written with the build 2026-11-22
+
+## CQ-RPI-76 | Fleet-Footed lower view shift (food-tuning #55)
+@group client
+@commands Pack world; slot Fleet-Footed (or `/effect give @s alexsmobs:fleet_footed 60`); sprint-jump on flat ground, then set the fov key to 1.0 (now Compat `[fleet_footed] fov`; was `effects.fleetFootedFov` in `config/solraspberrypie-client.toml`) and repeat
+@pass at 0.25 the view widens only slightly more than plain sprinting while airborne; at 1.0 it widens as before (the full jump); Speed potions widen the view as usual at both settings
+@fails `FleetFootedFov.onFov` (modifier id 7E0292F2-...), client config not reloaded
+@draft written with the build 2026-11-22
+
+## CQ-RPI-77 | Steady: no slipping, light step (food-tuning #51, #56)
+@group client
+@commands `/effect give @s fruitsdelight:astringent 300`; walk and stop on packed ice and a soap block; `/effect give @s immersiveengineering:slippery 30` and `/effect give @s neapolitan:slipping 30`; then clear Steady, give Slipping, and give Steady again; step on a stone, a wooden and a weighted pressure plate wired to a lamp, walk through a tripwire hooked to a lamp, stand on a big dripleaf; hover Steady in JEI
+@pass no sliding on ice or soap; both slip effects refused while Steady lasts; giving Steady clears Slipping; no plate, no tripwire lights the lamp; the dripleaf stays level; the effect is named "Steady" and its JEI text names ice, soap, Slippery and Slipping, plates, tripwires and dripleaf; without Steady all of these behave as vanilla
+@fails `SteadyRules`, `SteadyBlockTriggersMixin`, `SteadyWeightedPlateMixin`, `SteadyDripleafMixin`, `effects/effect_names.js`
+@draft written with the build 2026-11-23
+
+## CQ-RPI-78 | Leaf Piercing leaf trail (food-tuning #52)
+@group client
+@commands `/effect give @s fruitsdelight:leaf_piercing 300`; shoot arrows through an oak and a birch canopy, then a crossbow bolt and a thrown trident; a second player (or F5) watches
+@pass a puff of that tree's leaf particles where each arrow enters a leaf block and a thin trail of them while it flies through, continuing after it leaves the canopy until it lands or hits a mob; a shot into open sky stops trailing after 5 seconds; without the effect arrows stop at the leaves and no particles show
+@fails `LeafPiercingTrailMixin` (AbstractArrow tick), `LeafPiercingTrail.tick`, projectile tag `fruitsdelight:leaf_piercing`
+@draft written with the build 2026-11-23
+
+## CQ-RPI-79 | Prickly II spares passive mobs (food-tuning #53)
+@group client
+@commands `/effect give @s hearthandharvest:prickly 120 0`, stand pressed against a cow, a villager, a tamed wolf and a zombie; repeat with `/effect give @s hearthandharvest:prickly 120 1`; hit an iron golem until it attacks and let it touch you; hover Prickly in JEI
+@pass level I hurts the cow, the villager and the zombie, never the tamed wolf; level II hurts only the zombie and the angry iron golem; JEI text names both levels' exemptions
+@fails `PricklyEffect.isPassive` (Creative Delight hearth member; needs a Creative Delight build), lang `effect.hearthandharvest.prickly.description`
+@draft written with the build 2026-11-23
+
+## CQ-RPI-80 | Lava Walker: crouch to drop in (food-tuning #54)
+@group client
+@commands `/effect give @s vinery:lava_walker 120` and `/effect give @s minecraft:fire_resistance 120`; walk onto a lava pool, then hold crouch, then release crouch while in the lava
+@pass walking stays on the surface; crouching sinks into the lava; releasing crouch lifts back to the surface; without Fire Immunity, standing on the surface burns like a magma block
+@fails `LavaWalkerEffect.applyEffectTick` (Creative Brewing Vinery member)
+@draft written with the build 2026-11-23
+
+## CQ-RPI-81 | Immunity names (food-tuning #56)
+@group client
+@commands Hover in JEI: Potion of Fire Resistance, its splash, lingering and arrow forms, the Alex's Mobs poison resistance potions; open the effect list with Fire Resistance and Alex's Mobs Poison Resistance active
+@pass names read Fire Immunity and Poison Immunity on the effect, potion, splash, lingering and arrow forms (long ones too); the Poison Resistance enchantment keeps its name; ids in F3+H unchanged
+@fails `effects/effect_names.js` (Creative Common client script), lang namespace order
+@draft written with the build 2026-11-23
+
+## CQ-RPI-82 | Emptiness holds Patrol Nullifier and Phantom Bane (food-tuning #57)
+@group client
+@commands `/effect give @s botania:emptiness 600`; hover a Botania Emptiness brew and the effect in JEI; read `/data get entity @s ActiveEffects`; `/effect clear @s botania:emptiness` and read again; stay awake 3 nights with Emptiness active
+@pass tooltip and JEI list Patrol Nullifier and Phantom Bane under "When Applied:"; both are in the effect data with no icon, same time as Emptiness; clearing Emptiness removes both hidden copies (a beacon's own Phantom Bane stays); no phantoms or patrols come while it lasts
+@fails `EmptinessParts`, `CompoundEffects` entry `botania:emptiness`, Better Beacons' patrol and phantom checks
+@draft written with the build 2026-11-23
+
+@@section 7
+@@title RPI owner notes 2026-11-23: diversity and ladder commands, Stimulation, level numeral, reached icons ([raspberry_pie.md](../raspberry_pie.md) 12.14, TODO `food-tuning #63`)
+@@date 2026-11-23
+@@jars solraspberrypie
+@@sources feature_writeup/raspberry_pie.md feature_writeup/plan_rp_standalone.md
+@@code development/solRaspberryPie defaultconfigs/solraspberrypie defaultconfigs/solapplepie-server.toml tools/gen_rp_ladder.py kubejs/generation_scripts/food/rp_ladder.csv kubejs/generation_scripts/food/rp_ladder.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/FleetFootedMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs/FleetFootedFov.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/resources/creativecompat.mixins.json
+@@owns development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/RpConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
+@@text
+@@text `solRaspberryPie-1.0.0.jar` built 2026-11-23 (install state: `python3 tools/jarstamp.py pending`) and the regenerated
+@@text pack ladder (83 rungs, Stimulation unlock at 45). The world must hold that ladder: a fresh world, or `/solrp ladder reset`.
+@@text Commands need permission 2 and an online real player (client rows).
+@@text
+@@table
+
+## CQ-RPI-83 | /solrp diversity set raises current and highest (food-tuning #63)
+@group client
+@commands New world, eat 5 different foods, `/solrp diversity set @s 60`; open the Diet Log meal list and Ladder page
+@pass the meal list shows one "Adjustment" entry; current and highest diversity both read 60; unlocks up to 60 are active; `/solrp diversity get @s` prints current 60 and highest 60
+@fails `SolRpCommands` diversity set, `FoodInstanceMixin`, `FoodListMixin.getComplexity`, item `solraspberrypie:diet_adjustment`
+@draft written with the build 2026-11-23
+
+## CQ-RPI-84 | /solrp diversity set lower drops unlocks and clamps slots (food-tuning #63)
+@group client
+@commands After CQ-RPI-83 with slots filled with unlocks above 20, `/solrp diversity set @s 20`
+@pass highest becomes 20; unlocks above 20 are lost; a slot holding a lost effect drops to the highest still-unlocked level or empty; permanent rungs above 20 are off
+@fails `DietEngine` reevaluation after set, slot clamp
+@draft written with the build 2026-11-23
+
+## CQ-RPI-85 | /solrp diversity set with the unique-food gate closed (food-tuning #63)
+@group client
+@commands New world, eat 2 different foods, `/solrp diversity set @s 50`
+@pass the command reply says how many unique foods are missing; bonuses stay off until the gate opens, then apply at 50
+@fails gate check in the diversity command
+@draft written with the build 2026-11-23
+
+## CQ-RPI-86 | Adjustment entry survives relog and ages out (food-tuning #63)
+@group client
+@commands `/solrp diversity set @s 40`, relog (or restart), open the Diet Log; then eat meals until the window ages it out
+@pass the Adjustment entry and diversity 40 are still there after relog (Apple Pie NBT key `solrp_adjust`); it leaves the window like a meal and diversity falls accordingly; the item is not edible, not in the creative tab or JEI
+@fails `FoodInstanceMixin` save and sync of `solrp_adjust`
+@draft written with the build 2026-11-23
+
+## CQ-RPI-87 | /solrp ladder reset (food-tuning #63)
+@group client
+@commands In a world holding an old ladder copy, `/solrp ladder reset`; read the server log and the world's `serverconfig/solraspberrypie/`; open the Diet Log Milestones
+@pass the old file is renamed `ladder.json.YYYY-MM-DD_HHMM.bak`; a fresh `ladder.json` equals `defaultconfigs/solraspberrypie/ladder.json`; log shows a `Diet ladder: 83 rungs, 5 slots, 39 pool effects` start line; the client shows the new rungs without relog; online players are re-evaluated
+@fails ladder reset command, `LadderLoader`, ladder re-send packet
+@draft written with the build 2026-11-23
+
+## SQ-RPI-92 | Ladder auto-update of unedited world copies (raspberry-pie-publish #11)
+@group A
+@commands Start a world (seeds `ladder.json` and `ladder.json.seeded`); stop; change `defaultconfigs/solraspberrypie/ladder.json` (one threshold); start again; then hand-edit the world copy, change the default once more, start again
+@pass second start: log "Updated <world>/serverconfig/solraspberrypie/ladder.json from defaultconfigs/... (the copy was unedited; old copy saved as ladder.json.<date>.bak)" and the world copy equals the new default; third start: one warning "... was edited or predates edit tracking; kept", the edited copy is unchanged; no log line holds an absolute path or a player name
+@fails `LadderLoader.load` hash check, PR-RP-22 log lines
+@reviewed 2026-11-28
+# written 2026-11-26 (r1126q writer-5): the scratch server's defaultconfigs is a copy (scratch_server.sh), so the default edits never touch the instance; the 'one threshold' edit is a change of the file's `_comment` (any content change moves the SHA-1 the loader compares); the hand edit is one appended space (still valid JSON)
+shell L=$(sed -n "s/^level-name=//p" server.properties); W="$L/serverconfig/solraspberrypie"; D=defaultconfigs/solraspberrypie/ladder.json; test -f "$W/ladder.json" && test -f "$W/ladder.json.seeded" && diff -q "$W/ladder.json" "$D" && echo SEEDED
+edit python3 -c 'import json, sys; p = sys.argv[1]; d = json.load(open(p)); d["_comment"] = d.get("_comment", "") + sys.argv[2]; json.dump(d, open(p, "w"), indent=1)' defaultconfigs/solraspberrypie/ladder.json " [RPI92 default A]"
+restart
+# r1128g judge BF-FIX: the Updated line lands ~1 s after 'Done' (world load), so the diff raced the restart; wait for the line first
+waitlog Updated .*ladder\.json from .*defaultconfigs 30
+shell L=$(sed -n "s/^level-name=//p" server.properties); W="$L/serverconfig/solraspberrypie"; D=defaultconfigs/solraspberrypie/ladder.json; diff -q "$W/ladder.json" "$D" && ls "$W" | grep -E "ladder\.json\..*\.bak" && echo UPDATED
+shell L=$(sed -n "s/^level-name=//p" server.properties); W="$L/serverconfig/solraspberrypie"; D=defaultconfigs/solraspberrypie/ladder.json; sha1sum "$W/ladder.json" | cut -d" " -f1 > ../rpi92_before.txt; cat ../rpi92_before.txt
+edit L=$(sed -n "s/^level-name=//p" server.properties); W="$L/serverconfig/solraspberrypie"; D=defaultconfigs/solraspberrypie/ladder.json; python3 -c 'import sys; p = sys.argv[1]; open(p, "a").write(" ")' "$W/ladder.json"
+edit python3 -c 'import json, sys; p = sys.argv[1]; d = json.load(open(p)); d["_comment"] = d.get("_comment", "") + sys.argv[2]; json.dump(d, open(p, "w"), indent=1)' defaultconfigs/solraspberrypie/ladder.json " [RPI92 default B]"
+restart
+# r1126q2a judge-2a6: boot checks read only the last boot, so boots 1 and 2 are read by shell from the kept logs (qrun_bootN.log)
+shell grep -E 'Seeded .*ladder\.json from .*defaultconfigs' logs/qrun_boot1.log
+shell grep -E 'Updated .*ladder\.json from .*\(the copy was unedited; old copy saved as .*\.bak\)' logs/qrun_boot2.log
+shell ! grep -E 'Could not seed or update|Updated .*(/home/|/Users/|[A-Za-z]:\\)' logs/qrun_boot1.log logs/qrun_boot2.log
+bootexpect differs from .*and was edited or predates edit tracking; kept
+bootreject Updated .*ladder\.json from
+bootreject Could not seed or update
+shell L=$(sed -n "s/^level-name=//p" server.properties); W="$L/serverconfig/solraspberrypie"; D=defaultconfigs/solraspberrypie/ladder.json; test "$(sha1sum "$W/ladder.json" | cut -d" " -f1)" != "$(sha1sum "$D" | cut -d" " -f1)" && test "$(grep -c 'RPI92 default B' "$W/ladder.json")" = 0 && echo EDITED-KEPT
+bootexpect Diet ladder: [0-9]+ rungs, 5 slots
+look the Updated line, then the one "was edited or predates edit tracking; kept" warning; no line names a player
+
+## CQ-RPI-93 | Fleet-Footed holds Feather Feet (food-tuning #65)
+@group client
+@commands `/effect give @s alexsmobs:fleet_footed 30`; jump from 20 blocks; `/effect clear @s alexsmobs:fleet_footed`; jump again; hover a Fleet-Footed source in JEI and read its JEED description
+@pass with Fleet-Footed: no fall damage, Feather Feet present without its own icon; after the clear Feather Feet is gone and the fall hurts; the JEI hover and JEED text list Feather Feet under "When Applied:"; a visible Feather Feet from another source is not removed by the clear
+@fails `HeldEffectParts`, `CompoundEffects` entry
+@draft written with the build 2026-11-23
+
+## CQ-RPI-88 | Stimulation unlock replaces Refreshing and Sweetening (food-tuning #63)
+@group client
+@commands `/solrp diversity set @s 50`; fill slots with Refreshing and Sweetening, then with Stimulation; read the Ladder page tagline
+@pass Stimulation unlocks at 45 with the tagline "Slowness and Mining Fatigue immunity"; slotting it replaces Refreshing and Sweetening; switching it off leaves no stray effects
+@fails `tools/gen_rp_ladder.py` / `rp_ladder.csv` replace pair, Stimulation expiry procedure
+@draft written with the build 2026-11-23
+
+## CQ-RPI-89 | no numeral on single-level effects (food-tuning #63)
+@group client
+@commands `/solrp diversity set @s 60`; look at Night Vision and Speed in the Ladder bar, Milestones, effect screen, inventory widget, a gain chat line and the confirm panel
+@pass "Night Vision" never carries "I" in any of them; Speed keeps its level numeral
+@fails `Ladder.maxLevel`, `DietEngine.effectName`, client ladder sync
+@draft written with the build 2026-11-23
+
+## CQ-RPI-90 | reached permanent icon is steady (food-tuning #63)
+@group client
+@commands Diet Log Ladder bar and Milestones at a diversity that has reached some permanent buffs and not others
+@pass reached permanent buffs show the effect icon alone in the kind-colored frame, no diamond shard flicker; unreached ones still alternate shard and effect
+@fails `DietLogPages.drawIcon`
+@owner true
+@draft look-check, written with the build 2026-11-23
+
+## CQ-RPI-91 | /solrp diversity get (food-tuning #63)
+@group client
+@commands `/solrp diversity get <other player>` as an operator; as a non-operator
+@pass an operator gets current and highest diversity of that player; a non-operator is refused
+@fails command permission level 2
+@draft written with the build 2026-11-23
+
+## CQ-RPI-94 | Fleet-Footed config carry-over: fleetFootedFov moves from Raspberry Pie to Creative Compat (raspberry-pie-publish #25)
+@group client
+@commands put `tools/scratch_query/fixtures/wave2_carry/old_solraspberrypie-client.toml` (fleetFootedFov 0.5) as `config/solraspberrypie-client.toml` with no `[fleet_footed]` in `config/creativecompat-common.toml`; start the client; read both files and the log; then give Fleet-Footed and sprint-jump
+@pass Compat's toml has `[fleet_footed]` `fov = 0.5`; Raspberry Pie's file no longer has `fleetFootedFov`; log has `[swaps] config [effects] fleetFootedFov = 0.5 carried over`; the view shift matches 0.5
+@fails `MovedKeys` (Compat) and `FleetFootedFov` reading `[fleet_footed] fov`
+@reviewed 2026-11-24
+# launch: run_captures.py serve --config solraspberrypie-client.toml:effects:fleetFootedFov=0.5 on a game dir whose
+# config/ is a fresh copy of the instance's (no [fleet_footed] in creativecompat-common.toml, 2026-11-24); a reused game dir
+# where Compat already wrote [fleet_footed] skips the carry (the bootexpect fails: re-run setup)
+bootexpect \[swaps\] config \[effects\] fleetFootedFov = 0\.5 carried over from solraspberrypie-client\.toml to creativecompat-common\.toml \[fleet_footed\] fov
+bootreject \[creativecompat\] (could not carry fleetFootedFov|config/\S+ still has \[effects\] fleetFootedFov)
+shell awk '/^\[fleet_footed\]/{f=1;next} /^\[/{f=0} f' config/creativecompat-common.toml | grep -E '^\s*fov = 0\.5\s*$'
+shell ! grep -n 'fleetFootedFov' config/solraspberrypie-client.toml
+> gamemode survival
+> time set noon
+> fill -4 99 -4 4 99 40 minecraft:stone
+> fill -4 100 -4 4 104 40 minecraft:air
+> effect give @s alexsmobs:fleet_footed 120 0 true
+do {"look": {"from": "0.5 101.62 0.5", "yaw": 0, "pitch": 0}}
+do {"fly": false}
+do {"effects": true, "expect": "alexsmobs:fleet_footed"}
+do {"walk": 6, "keys": "forward sprint", "after": 0}
+shot sprint_ground
+do {"walk": 8, "keys": "forward sprint jump", "after": 0}
+shot sprint_jump
+reject (Unknown (item|block|block type|effect)|Incorrect argument for command|Unknown or incomplete command)
+look shots: the sprint_jump view is only slightly wider than sprint_ground (fov 0.5 = half the Fleet-Footed shift); the feel is the owner's live check (CQ-RPI-76)
+## CQ-RPI-95 | Fleet-Footed fix with two players and the FOV, now Compat's (food-tuning #43, #55; raspberry-pie-publish #25)
+@group client
+@superseded by SQ-RPI-97 (the two-player half, on the server with two perf bots; 2026-11-30) and CQ-RPI-94 / CQ-RPI-76 (the FOV half, already on Compat's `[fleet_footed] fov`)
+@commands rerun CQ-RPI-26 and CQ-RPI-76 with Creative Compat installed; the FOV key is `[fleet_footed] fov` in `config/creativecompat-common.toml`
+@pass as CQ-RPI-26 and CQ-RPI-76 (no walker modifier while the other jumps; fov 1.0 = vanilla shift)
+@fails `FleetFootedMixin` and `FleetFootedFov` in `creativecompat/mobs/`, gate in `CompatMixinPlugin` (alexsmobs [1.21.1,1.22) plus the member check)
+@reviewed 2026-11-30
+
+## SQ-RPI-97 | Fleet-Footed bonus is per player: a walker keeps no bonus while another player sprint-jumps (raspberry-pie-publish #25)
+@group A (full pack: Alex's Mobs and Creative Compat)
+@commands two perf bots with Fleet-Footed (`effect give BOT alexsmobs:fleet_footed 120 0 true`): ffa sprints down a lane of 1-high bumps (jumps at each), ffb sprint-jumps one bump, then walks on flat ground beside it; read both bots' `minecraft:generic.movement_speed` modifier 7e0292f2-9434-48d5-a29f-9583af7df29a 8 times, 1 s apart
+@pass the walker ffb never has the modifier during the walk (`Attribute Speed for entity ffb has no modifier`, 8 of 8); the jumper ffa has it (value 0.2) in at least one sample; no `Fleet-Footed fix failed` warning (raspberry_pie.md 12.2: the bonus and its 5-tick removal countdown are per entity, creative_compat.md 1)
+@fails ffb with the modifier: the countdown is shared again (`FleetFootedMixin` per-entity map; gate in `CompatMixinPlugin`); ffa never has it: the bot did not jump (`Bots.stepWalks` jumps on a horizontal collision) or the fix is off (boot log, `Fleet-Footed fix failed`)
+@jars creativecompat
+@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/FleetFootedMixin.java
+@reviewed 2026-11-30
+bootreject Fleet-Footed fix failed
+pace 0.2
+> forceload add 1990 1990 2070 2010
+sleep 30
+> fill 1995 -60 1998 2065 -56 2006 minecraft:air
+> fill 1995 -61 1998 2065 -61 2006 minecraft:stone
+> setblock 2004 -60 2000 minecraft:stone
+> setblock 2007 -60 2000 minecraft:stone
+> setblock 2010 -60 2000 minecraft:stone
+> setblock 2013 -60 2000 minecraft:stone
+> setblock 2016 -60 2000 minecraft:stone
+> setblock 2019 -60 2000 minecraft:stone
+> setblock 2022 -60 2000 minecraft:stone
+> setblock 2025 -60 2000 minecraft:stone
+> setblock 2028 -60 2000 minecraft:stone
+> setblock 2031 -60 2000 minecraft:stone
+> setblock 2034 -60 2000 minecraft:stone
+> setblock 2037 -60 2000 minecraft:stone
+> setblock 2040 -60 2000 minecraft:stone
+> setblock 2043 -60 2000 minecraft:stone
+> setblock 2046 -60 2000 minecraft:stone
+> setblock 2049 -60 2000 minecraft:stone
+> setblock 2052 -60 2000 minecraft:stone
+> setblock 2055 -60 2000 minecraft:stone
+> setblock 2004 -60 2004 minecraft:stone
+> pbot spawn ffa 2000.5 -60 2000.5 minecraft:overworld survival
+> pbot spawn ffb 2000.5 -60 2004.5 minecraft:overworld survival
+sleep 3
+> effect give ffa alexsmobs:fleet_footed 120 0 true
+> effect give ffb alexsmobs:fleet_footed 120 0 true
+# ffa sprint-jumps the whole lane; ffb sprint-jumps its one bump while ffa is jumping, then walks
+> pbot moveto ffa 2060.5 2000.5 sprint
+sleep 1
+> pbot moveto ffb 2009.5 2004.5 sprint
+sleep 2
+> pbot moveto ffb 2050.5 2004.5 walk
+repeat 8
+> say FF97 sample
+> attribute ffa minecraft:generic.movement_speed modifier value get 7e0292f2-9434-48d5-a29f-9583af7df29a
+> attribute ffb minecraft:generic.movement_speed modifier value get 7e0292f2-9434-48d5-a29f-9583af7df29a
+sleep 1
+end
+pace 2
+> pbot remove ffa
+> pbot remove ffb
+> forceload remove 1990 1990 2070 2010
+count FF97 sample == 8
+count Attribute \S+ for entity ffb has no modifier == 8
+reject Value of modifier \S+ on attribute \S+ for entity ffb is
+expect Value of modifier \S+ on attribute \S+ for entity ffa is 0\.2
+reject (Unknown (item|block|effect)|Incorrect argument for command|Unknown or incomplete command|No entity was found)
+
+## SQ-RPI-96 | Raspberry Pie alone without Compat: boots clean, no Fleet-Footed fix (W2-3 accepted)
+@group A (Raspberry Pie + Alex's Mobs, no Compat)
+@commands boot Raspberry Pie with Alex's Mobs and without Creative Compat; grep latest.log for `FleetFooted` and mixin errors
+@pass boots to `Done (`; no `FleetFootedMixin` error or warning from Raspberry Pie; no Fleet-Footed fix applied (accepted loss)
+@fails a leftover Raspberry Pie reference to `FleetFootedMixin` or `fleetFootedFov`
+@modset rps alex
+@reviewed 2026-11-24
+bootexpect Done \(
+bootreject InvalidInjectionException|MixinApplyError|Mixin apply.*solraspberrypie.*failed|Fleet-Footed fix (is off|failed)
+bootreject (?i)(FleetFootedMixin|fleetFootedFov|EffectFleetFooted)
+shell ! ls mods | grep -iE '^creativecompat-'
+shell ls mods | grep -iE '^alexsmobs-'
+shell n=$(unzip -l mods/solRaspberryPie-*.jar | grep -ci 'fleetfooted'); echo fleetfooted_entries=$n; [ "$n" = 0 ]
+shell grep -n -i 'fleet' config/solraspberrypie-*.toml; true
+
+## SQ-RPI-98 | /solrp reset [players] carrot also clears the Carrot Edition food list
+@reviewed 2026-12-01
+@group A
+@commands Fresh world, bot `rp98` eats an apple and bread; `/solrp reset rp98`; `/data get entity rp98 ForgeCaps`; `/solrp reset rp98 carrot`; `/data get entity rp98 ForgeCaps`
+@pass the first reset leaves Carrot's food list (`solcarrot:food`) with both foods; the second says "Reset the diet and the Carrot Edition food list of 1 players" and Carrot's food list and `solrp_unlockOrder` are empty
+@fails `RpCommands.reset`; `CarrotReset.clear`
+@jars solraspberrypie
+@code development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/compat/CarrotReset.java
+> forceload add 0 990 40 1010
+> pbot spawn rp98 10 -60 1000 minecraft:overworld survival
+sleep 3
+> pbot hunger rp98 2
+> pbot inv rp98 set 0 minecraft:apple 1
+> pbot inv rp98 select 0
+> pbot eat rp98
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp98 end=finish item=minecraft:apple 30
+> pbot hunger rp98 2
+> pbot inv rp98 set 0 minecraft:bread 1
+> pbot inv rp98 select 0
+> pbot eat rp98
+waitlog \[cdevtest\] verb=pbot\.useitem bot=rp98 end=finish item=minecraft:bread 30
+> solrp reset rp98
+sleep 1
+> data get entity rp98 ForgeCaps
+sleep 1
+> solrp reset rp98 carrot
+sleep 1
+expect Carrot Edition food list of 1 players|solraspberrypie\.cmd\.reset_carrot
+> data get entity rp98 ForgeCaps
+sleep 1
+reject \[cdevtest\] verb=pbot\.\S+ bot=rp98 error=
+look first ForgeCaps: solcarrot:food lists apple and bread; second: its food list and solrp_unlockOrder are empty
+> pbot remove rp98

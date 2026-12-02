@@ -1,0 +1,158 @@
+@@section 1
+@@title bundle B1 (run batch, not queue rows): GFB.qb GLD.qb MELT.qb MG.qb TX.qb
+@@date 2026-11-21
+@@phase server
+@@text Run-only copy of plan rows that share one group B boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@table
+
+## SQ-TX-23 | under and floating on natural starts, efb_judge reads the new lines
+@group B (normal world, seed 8675309; second boot `prep_srv.sh OUT txb B`)
+@commands `cdevtest under 0 0 4 -`; `cdevtest floating 0 0 48`; then `python3 tools/scratch_query/efb_judge.py under OUT/srv/logs/latest.log`
+@pass `verb=under` start lines for the structures near spawn, then `starts=<n>` and `done=1`; efb_judge's `under: <n> starts` equals the verb's `starts=` and lists the same ids; floating lines (if any) name sand, red sand or gravel over caves, with n at least the number of lines shown; numbers comparable with an older `/zq under 0 0 4 -` run on the same seed (SQ-EFB-01)
+@fails efb_judge `cdevtest_under` (key names air_below, air_max, water_max, base_water, base_earth, foreign); 0 starts: spawn not near any structure on this seed (raise rChunks to 8)
+@jars creativecommon creativedelight creativedevtools
+@sources feature_writeup/creative_devtools.md feature_writeup/plan_scratch_testing_expansion.md
+@tier T2
+@reviewed 2026-11-17
+> cdevtest under 0 0 4 -
+waitlog verb=under starts= 60
+> cdevtest floating 0 0 48
+waitlog verb=floating n= 60
+shell python3 "$INST/tools/scratch_query/efb_judge.py" under logs/latest.log | head -20
+expect verb=under .*done=1
+expect verb=floating .*done=1
+reject Exception|\tat
+look efb_judge 'under: N starts' matches the verb's starts= and ids; floating hits are real sand/gravel over air
+
+## SQ-GFB-03 | generated floating sand or gravel holds until a neighbor update, then falls as vanilla
+@group B
+@commands Normal world: `cdevtest floating` around spawn finds generated sand or gravel over air; it is still in place; `setblock` glass beside it; tick warp 60
+@pass the hit is still sand / gravel before the update; after it the block fell: its spot is air, or the air below it is filled (a stack at least as tall as the gap refills both)
+@fails it never falls: the post-process flag stuck on (exception in postProcessGeneration?); no floating hit (capture fails): widen the radius or move the center, not a game fault
+@jars creativecommon creativeworldgen
+@sources feature_writeup/perf.md
+@tier T2
+@reviewed 2026-11-18
+# r1118 R6 (2026-11-18): rewritten: setBlock runs FallingBlock.onPlace, which schedules the fall whatever the flags, so
+# a placed block can not show the hold; the hold is for blocks a generated chunk placed, so the row needs a normal world
+> forceload add -64 -64 63 63
+sleep 30
+> cdevtest floating 0 0 64
+capture F verb=floating block=\S+ pos=(-?\d+),(-?\d+),(-?\d+)
+> cdevtest state {F1} {F2} {F3}
+expect verb=state pos={F1},{F2},{F3} state="?minecraft:(sand|red_sand|gravel)\b
+> setblock {F1+1} {F2} {F3} minecraft:glass
+> cdevtest tickwarp 60
+waitlog verb=tickwarp end=done ticks=60 30
+> execute if block {F1} {F2} {F3} minecraft:air run say SQ-GFB-03-moved
+> execute unless block {F1} {F2-1} {F3} minecraft:air run say SQ-GFB-03-moved
+> cdevtest state {F1} {F2} {F3}
+> cdevtest state {F1} {F2-1} {F3}
+> setblock {F1+1} {F2} {F3} minecraft:air
+> forceload remove -64 -64 63 63
+expect SQ-GFB-03-moved$
+reject verb=\S+ .*done=0
+
+## SQ-GLD-09 | village chests: no Golden Food book; Chalk / Botania / CC loot injected once; no reverted tables
+@group B
+@commands `/loot spawn ~ ~ ~ loot <table>` 50 times each for `minecraft:chests/village/village_temple`, `village_toolsmith`, `village_weaponsmith`, `village_cartographer` (200 rolls) and 20 times `village_plains_house`; count items by namespace; `grep -iE "village_botania_cc\|reverted\|restored\|goldenfood" logs/latest.log`
+@pass No Golden Food Enchantment book; 0 `botania:` and 0 `computercraft:` stacks in all 200 rolls (owner 2026-11-03: kept out, LootJS `CE/loot/removals/village_botania_cc`); Chalk loot present in the cartographer / plains house rolls; no Chalk doubling
+@fails Botania / CC:Tweaked items present: `10_removals.js` not in the Worldgen jar (rebuild Creative Worldgen) or LootJS `@modid` filter not matching; book drops: the translator still serves `data/minecraft/loot_tables/chests/village/`
+@jars creativecommon creativedelight creativeworldgen
+@sources feature_writeup/plan_creative_delight.md
+@tier T2
+@reviewed 2026-11-16
+@from batches/r1103/sA_4.qb
+# own home (r1120fix, 2026-11-20): {SBH} came from the retired r1103 home batches; rows run alone with --rows
+> execute unless entity @e[type=minecraft:marker,tag=sbhome] run summon minecraft:marker ~ ~ ~ {Tags:["sbhome"]}
+sleep 2
+> data get entity @e[type=minecraft:marker,tag=sbhome,limit=1] Pos
+capture SBH entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
+> forceload add {SBH1+34} {SBH3-2} {SBH1+46} {SBH3+10}
+sleep 3
+> fill {SBH1+36} 199 {SBH3} {SBH1+44} 199 {SBH3+8} minecraft:glass
+> kill @e[type=minecraft:item]
+repeat 20
+> loot spawn {SBH1+38} 201 {SBH3+2} loot minecraft:chests/village/village_plains_house
+> loot spawn {SBH1+42} 201 {SBH3+6} loot minecraft:chests/village/village_cartographer
+end
+sleep 3
+> cdevtest items {SBH1+38} 201 {SBH3+2} 2 keep
+> cdevtest items {SBH1+42} 201 {SBH3+6} 2 keep
+> execute as @e[type=minecraft:item,nbt={Item:{id:"minecraft:enchanted_book"}}] run data get entity @s Item
+sleep 2
+reject goldenfood:gf_enchantment
+shell grep -nhiE "reverted|restored|goldenfood" logs/latest.log logs/kubejs/server.log | head -20 || true
+look cdevtest items lines: chalk / botania / computercraft items appear (one injected pool each); the loot-tuning line counts 0 tables reverted and 0 injections restored for the village tables
+> kill @e[type=minecraft:item]
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
+
+## SQ-MELT-05 | Nether: ice beside a Salt Block -> air, never water
+@group B-nether
+@commands In the Nether (forceloaded): `ice` beside a Salt Block, a control ice without salt; wait 120 s at randomTickSpeed 1000
+@pass ice -> air (never water)
+@fails `meltedState` ultra-warm check; Immersive Weathering also melts Nether ice by itself (expected, [melting.md](../melting.md) 6)
+@jars creativebrewing creativecommon creativecompat creativedelight powergrid
+@sources feature_writeup/melting.md feature_writeup/plan_bugfix_1114.md
+@tier T2
+@from batches/r1115/p3_a1.qb
+# self-contained since r1118 R2 (2026-11-18): setup and build from r1115 p3_a1.qb P3-00 / P3-01 (not migrated);
+# bot m3n on a stone platform on the Nether roof keeps it random-ticking; the retired zmelt probe is not used
+> execute in minecraft:the_nether run forceload add 0 0 31 31
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule randomTickSpeed 3
+> execute in minecraft:the_nether run fill 0 128 0 31 128 31 minecraft:stone
+> execute in minecraft:the_nether run fill 0 129 0 31 133 31 minecraft:air
+sleep 3
+> execute unless entity m3n run pbot spawn m3n 8 129 8 minecraft:the_nether survival
+sleep 3
+> execute in minecraft:the_nether run setblock 5 129 4 minecraft:ice
+> execute in minecraft:the_nether run setblock 4 129 4 salt:salt_block
+> execute in minecraft:the_nether run setblock 20 129 20 minecraft:ice
+sleep 1
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> gamerule randomTickSpeed 1000
+sleep 120
+> gamerule randomTickSpeed 3
+> execute in minecraft:the_nether if block 5 129 4 minecraft:air run say SQ-MELT-05-ice_air
+expect SQ-MELT-05-ice_air$
+look ice beside the salt went to air (never water: a water source would stay); the control ice 20 129 20 (no salt) state is recorded for Immersive Weathering's own Nether melt
+> execute in minecraft:the_nether run cdevtest state 20 129 20
+reject \[cdevtest\] .*done=0
+
+## SQ-MG-19 | sugar gliders drop Neapolitan bananas
+@group B (a jungle to locate: the group A superflat has none)
+@commands Summon 6 sugar gliders in a hollow cage of persistent jungle leaves, wait for them to forage; check dropped items with `/data get entity @e[type=item,limit=5,sort=nearest]`
+@pass Neapolitan bananas among the drops, no `alexsmobs:banana`
+@fails sugar glider mixin not applied
+@jars creativecommon creativedelight
+@sources feature_writeup/item_merges.md
+@tier T2
+@reviewed 2026-11-28
+@from batches/r1031/b1_gameplay.qb
+# r1126q I26 (plan_scratch_fixes_r1126q.md, batch fault): the 2026-11-26 step had no bot qa and no jungle (execute at qa did nothing, the banana_stalk count had no origin); the row spawns qa, locates a jungle and stands there first
+> execute unless entity qa run pbot spawn qa 0 120 0 minecraft:overworld creative
+sleep 3
+> locate biome minecraft:jungle
+waitlog (The nearest minecraft:jungle is at|Could not find) 600
+capture JG The nearest minecraft:jungle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+# BF-FIX r1128q 2026-11-29: at the located jungle the banana_stalk count was 0, the items near qa were jungle saplings and twigs (leaf decay of the forceloaded canopy) and no sugar glider was left within 48 (no HandItems line): the gliders glided off and the stalk check tests Neapolitan worldgen, not the mixin (SugarGliderForageBananaMixin swaps the banana in the glider's jungle-leaves forage list) -> a hollow cage of persistent jungle leaves above the jungle keeps 6 gliders on jungle leaves for 4800 ticks; the stalk count is dropped; the check reads neapolitan:banana in the item ids or glider hands
+> forceload add {JG1-48} {JG3-48} {JG1+48} {JG3+48}
+sleep 20
+> fill {JG1-4} 196 {JG3-4} {JG1+4} 202 {JG3+4} minecraft:jungle_leaves[persistent=true] hollow
+> tp qa {JG1} 197 {JG3}
+sleep 2
+repeat 6
+> summon alexsmobs:sugar_glider {JG1} 197 {JG3}
+end
+> cdevtest tickwarp 4800
+waitlog verb=tickwarp end=done 480
+> execute positioned {JG1} 199 {JG3} as @e[type=minecraft:item,distance=..12] run data get entity @s Item.id
+> execute positioned {JG1} 199 {JG3} as @e[type=alexsmobs:sugar_glider,distance=..12] run data get entity @s HandItems
+sleep 2
+reject alexsmobs:banana
+expect neapolitan:banana"
+reject \[cdevtest\] verb=\S+ done=0
+look at least one neapolitan:banana among the item ids or glider hands (checked); no alexsmobs:banana (checked)
+sleep 3

@@ -1,0 +1,1797 @@
+@@section 1
+@@title bundle A1 (run batch, not queue rows): AV.qb BBQ2.qb CDNS.qb CMP.qb DRK.qb FF.qb GSH.qb IP.qb JFP.qb MELT.qb MJ.qb OR1120.qb PL.qb PS15.qb PTH.qb RFX.qb TP.qb
+@@date 2026-11-21
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@table
+
+## SQ-CDNS-11 | Display Delight dish placement on the new namespace (sneak-use by a bot); food types resolve
+@group A
+@commands FULL BUILD. Static part: same batch, row SQ-CDNS-11a; pouring goes with CQ-CDNS-01. Supplementaries soft fluids (pour jars and cans), Display Delight dish placement, food-type tooltips through the probe
+@pass Jars and cans pour; dishes place; food types resolve
+@fails `data/creativedelight/moonlight/soft_fluids`, `displaydelight_dishes.json` loader path
+@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
+@sources feature_writeup/plan_cd_namespace.md
+@tier T2
+@reviewed 2026-11-16
+@from batches/r1113/c4_a.qb
+> forceload add 40490 39990 40510 40010
+sleep 3
+> fill 40495 -60 39995 40505 -55 40005 minecraft:air
+> setblock 40500 -61 40000 minecraft:stone
+> pbot spawn d11 40500.5 -60 40002.5 minecraft:overworld survival
+sleep 2
+> clear d11
+> pbot sneak d11 on
+# 2026-11-29 (r1129 test pass): back to the omelet (plan_scratch_fixes_r1126q.md B6, ruling R3) plus the inky cap eggs;
+# r1128q: neither placed, the dish blocks have no block item (DD tryPlaceItem used Item.AIR.useOn), fixed in the CD member
+> setblock 40502 -61 40000 minecraft:stone
+> pbot hold d11 brewinandchewin:vegetable_omelet
+> pbot use d11 40500 -61 40000 up
+sleep 1
+> cdevtest state 40500 -60 40000
+expect verb=state pos=40500,-60,40000 state="?creativedelight:placed_vegetable_omelet
+> pbot hold d11 fungidelight:inky_cap_scrambled_eggs
+> pbot use d11 40502 -61 40000 up
+sleep 1
+> cdevtest state 40502 -60 40000
+expect verb=state pos=40502,-60,40000 state="?creativedelight:placed_inky_cap_scrambled_eggs
+> cdevtest tagsof creativedelight:canned_corn
+waitlog verb=tagsof done=1 20
+expect verb=tagsof id=creativedelight:canned_corn .*item_tags=.*creativedelight:food_type/
+> pbot sneak d11 off
+> pbot remove d11
+look supplementaries jar and can pouring stay with CQ-CDNS-01 (client)
+reject verb=\S+ .*done=0
+
+## SQ-CDNS-10 | 
+@group A
+@commands FULL BUILD. Static part: `tools/scratch_query/batches/r1110/cdns_10_11.qb`. Hand crafting goes with CQ-CDNS-01. Oven baking, seasoning, lunchbox recipes, a KubeJS recipe with `can_serving`, fishing net loot with `biome_tag`, block loot of each moved block, tag-driven recipes (`food_type`, `bakeware`, `cans/servings`); `/kubejs dump_recipes`
+@pass All load and work; no `minecraft:air` input or output in Creative Delight recipes
+@fails A reference left on the old namespace (plan D4)
+@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
+@sources feature_writeup/plan_cd_namespace.md
+@tier T2
+@reviewed 2026-11-26
+# static part of r1110/cdns_10_11.qb on /cdevtest; hand crafting goes with CQ-CDNS-01
+bootreject (?i)(unknown|invalid) recipe.*creativeengineering:(baking|seasoning|lunchbox_)
+bootreject creativeengineering:(baking|seasoning|lunchbox_\w+|can_serving|biome_tag)
+bootreject replaceItems.*creativeengineering:canned_
+bootreject (?i)couldn.t parse .*fishing_net
+bootreject (?i)biome_tag.*(unknown|invalid)
+> cdevtest bytype creativedelight:baking max=2000
+> cdevtest bytype creativedelight:flavor max=2000
+> cdevtest bytype creativedelight:lunchbox_shaped max=2000
+> cdevtest bytype creativedelight:lunchbox_upgrade max=2000
+> cdevtest bytype creativedelight:lunchbox_skin max=2000
+> cdevtest bytype creativedelight:lunchbox_dye max=2000
+> cdevtest bytype creativedelight:lunchbox_soap max=2000
+expect verb=bytype serializer=creativedelight:baking n=(9\d|\d{3,})\b
+expect verb=bytype serializer=creativedelight:flavor n=([5-9]|\d{2,})\b
+expect verb=bytype serializer=creativedelight:lunchbox_shaped n=([2-9]|\d{2,})\b
+expect verb=bytype serializer=creativedelight:lunchbox_upgrade n=[1-9]
+expect verb=bytype serializer=creativedelight:lunchbox_skin n=[1-9]
+expect verb=bytype serializer=creativedelight:lunchbox_dye n=[1-9]
+expect verb=bytype serializer=creativedelight:lunchbox_soap n=[1-9]
+# special recipes whose output is computed list result=empty by design: the 16 flavor crafts (seasonings.md 7, renamed 2026-11-19; the result depends on the food in the grid) and the lunchbox dye and soap crafts (r1123ccr second fault)
+reject verb=bytype id=creativedelight:(?!shapeless/(season|flavor)/|lunchbox/lunchbox_(dye|soap)\b)\S+ result=(empty|minecraft:air)
+> forceload add 0 0
+sleep 2
+> setblock 0 150 0 creativedelight:oven
+> cdevtest loot 0 150 0 tool=minecraft:netherite_pickaxe
+> setblock 1 150 0 creativedelight:placed_cauliflower_kuku
+> cdevtest loot 1 150 0 tool=minecraft:netherite_pickaxe
+> setblock 2 150 0 creativedelight:placed_corn_popsicle
+> cdevtest loot 2 150 0 tool=minecraft:netherite_pickaxe
+> setblock 3 150 0 creativedelight:placed_dandelion_and_eggs
+> cdevtest loot 3 150 0 tool=minecraft:netherite_pickaxe
+> setblock 4 150 0 creativedelight:placed_diced_potatoes_with_egg_and_tomato
+> cdevtest loot 4 150 0 tool=minecraft:netherite_pickaxe
+> setblock 5 150 0 creativedelight:placed_inky_cap_scrambled_eggs
+> cdevtest loot 5 150 0 tool=minecraft:netherite_pickaxe
+> setblock 6 150 0 creativedelight:placed_omelette
+> cdevtest loot 6 150 0 tool=minecraft:netherite_pickaxe
+> setblock 7 150 0 creativedelight:placed_shakshouka
+> cdevtest loot 7 150 0 tool=minecraft:netherite_pickaxe
+> setblock 8 150 0 creativedelight:placed_shulker_omelette
+> cdevtest loot 8 150 0 tool=minecraft:netherite_pickaxe
+> setblock 9 150 0 creativedelight:placed_suspicious_bacon_and_eggs
+> cdevtest loot 9 150 0 tool=minecraft:netherite_pickaxe
+> setblock 10 150 0 creativedelight:placed_sweet_potato_pancakes
+> cdevtest loot 10 150 0 tool=minecraft:netherite_pickaxe
+> setblock 11 150 0 creativedelight:placed_vegetable_omelet
+> cdevtest loot 11 150 0 tool=minecraft:netherite_pickaxe
+> setblock 12 150 0 creativedelight:powdered_sugar_block
+> cdevtest loot 12 150 0 tool=minecraft:netherite_pickaxe
+# judge-4 r1118 (2026-11-18): the powdered sugar block extends PowderSnowBlock and drops nothing when broken (empty loot table, bucket pickup), like powder snow
+count verb=loot state=\S+ tool=\S+ rolls=1 drops=[a-z] >= 12
+expect verb=loot state=creativedelight:powdered_sugar_block .*drops=-
+reject verb=loot state=(?!creativedelight:powdered_sugar_block)\S+ .*drops=-
+reject (?i)unknown (block|item|loot)|Incorrect argument
+> fill 0 150 0 12 150 0 minecraft:air
+> loot spawn 0 151 0 loot creativedelight:gameplay/fishing_net/kelp
+> loot spawn 0 151 0 loot creativedelight:gameplay/fishing_net/sea_grass
+sleep 1
+count Dropped >= 2
+> kill @e[type=minecraft:item,x=0,y=151,z=0,distance=..4]
+> cdevtest tag item creativedelight:food_type/raw/meat
+> cdevtest tag item creativedelight:bakeware
+> cdevtest tag item creativedelight:cans/servings/3
+> cdevtest tag item creativedelight:jar_family/cookies
+> cdevtest tag item creativecommon:plantable/seed
+> cdevtest tag item creativecommon:smokable/log
+count verb=tag kind=item tag=\S+ n=[1-9] == 6
+reject verb=\S+ .*done=0
+look block loot: each moved block drops itself (or its dish item); fishing net tables rolled (Dropped lines); the six tags are non-empty under their new namespaces
+
+## SQ-CDNS-02 | old-id wooden bucket written into a chest reads back as creativedelight:wooden_bucket after a save and chunk reload
+@group A (no old save)
+@commands `setblock` a chest with `{Items:[{Slot:0b,id:"creativeengineering:wooden_bucket",Count:1b}]}`; `/data get block` after `/save-all flush` and a chunk reload
+@pass Reads back `creativedelight:wooden_bucket`. Typed commands (`/give` with the old id) are out of scope: they answer Unknown item (plan 3.1)
+@fails Aliases not installed: `SwapRemapper.onIdMapping`, `IdMappingEvent` not fired, or Forge rebuilt ACTIVE after it
+@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
+@sources feature_writeup/plan_cd_namespace.md
+@tier T2
+@absent creativeengineering:wooden_bucket (old id written into the chest on purpose)
+# r1118 R3 (2026-11-18): rewritten without an old save (plan_rowfix_r1118 section 4, owner ruling 1): a chest written with the
+# old id in its NBT reads back the new id; placed blocks, entities and player data stay in the 1.2.02 upgrade section
+> forceload add 240 192 255 207
+sleep 3
+> setblock 248 -60 200 chest{Items:[{Slot:0b,id:"creativeengineering:wooden_bucket",Count:1b}]}
+> save-all flush
+waitlog Saved the game 120
+> forceload remove 240 192 255 207
+sleep 10
+> forceload add 240 192 255 207
+sleep 3
+> data get block 248 -60 200 Items
+expect has the following block data: .*creativedelight:wooden_bucket
+reject has the following block data: .*creativeengineering:wooden_bucket
+> setblock 248 -60 200 minecraft:air
+reject (Unknown (block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-PRT-02 | Dark Fire: IP portal entity pair in a valid frame (Overworld and Nether), frame stays obsidian, L frame does not light
+@group A
+@commands #18 Dark Fire in a valid 4x5 frame (Overworld), then in an L-shaped frame, then in the Nether; `/data get entity @e[type=imm_ptl_core:nether_portal_new,limit=2,sort=nearest]`; walk `qa` through
+@pass an IP Nether portal entity pair, no vanilla portal blocks; frame stays obsidian; the Nether side gets a generated frame with no crying obsidian; the L shape does not light; `qa` arrives in the Nether without a load screen (client: CQ-PRT-01)
+@fails `IPNetherPortalBridge.light` returned false (IP mode not `normal`, or no frame found: falls back to vanilla blocks, which is the old behavior)
+@jars creativecompat tempad
+@sources feature_writeup/plan_portal_changes.md
+@tier T2
+@reviewed 2026-11-20
+@from batches/r1113/c3_a1.qb
+# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
+> forceload add 1000 1000 1480 1080
+> execute unless entity qa run pbot spawn qa 1350 -60 1030 minecraft:overworld survival
+sleep 3
+> fill 1200 -60 1020 1203 -56 1020 minecraft:obsidian
+> fill 1201 -59 1020 1202 -57 1020 minecraft:air
+> fill 1210 -60 1020 1213 -60 1020 minecraft:obsidian
+> fill 1210 -59 1020 1210 -56 1020 minecraft:obsidian
+> pbot hold qa creativemagic:flint_and_terrasteel 1
+> pbot use qa 1201 -60 1020 up
+sleep 5
+> pbot hold qa creativemagic:flint_and_terrasteel 1
+> pbot use qa 1211 -60 1020 up
+sleep 2
+> execute if entity @e[type=imm_ptl_core:nether_portal_new,x=1201,y=-58,z=1020,distance=..4]
+> execute if entity @e[type=imm_ptl_core:nether_portal_new,x=1211,y=-58,z=1020,distance=..3]
+> execute in minecraft:the_nether if entity @e[type=imm_ptl_core:nether_portal_new]
+> cdevtest state 1200 -60 1020
+> cdevtest state 1201 -59 1020
+expect \[cdevtest\] verb=state pos=1200,-60,1020 state=minecraft:obsidian
+reject \[cdevtest\] verb=state pos=1201,-59,1020 state="?minecraft:nether_portal\b
+> execute in minecraft:the_nether run forceload add -16 -16 32 32
+sleep 20
+> execute in minecraft:the_nether run fill -2 99 -3 6 99 3 minecraft:obsidian
+> execute in minecraft:the_nether run fill -2 100 -3 6 106 3 minecraft:air
+> execute in minecraft:the_nether run fill 0 100 0 3 104 0 minecraft:obsidian
+> execute in minecraft:the_nether run fill 1 101 0 2 103 0 minecraft:air
+> pbot spawn qn 1.5 100 -2.5 minecraft:the_nether survival
+sleep 3
+> pbot hold qn creativemagic:flint_and_terrasteel 1
+> pbot use qn 1 100 0 up
+sleep 5
+> execute in minecraft:the_nether if entity @e[type=imm_ptl_core:nether_portal_new,x=1,y=102,z=0,distance=..4]
+> pbot remove qn
+look first execute: Test passed, count 2 or 1 (the Overworld side of the pair); second (L frame): Test failed; Nether side exists (Test passed); the Nether-lit frame: Test passed. Frame stays obsidian. Walking through is client row CQ-PRT-01. If the Nether frame in a generated Nether lands in lava or rock the fill clears it; a fail there with the Overworld half passing points at the Nether build, look at the state lines first
+
+## SQ-PRT-04 | gun portals go on logout and on dimension change; a new shot places a fresh pair
+@group A
+@commands #24 `qa` places both gun portals; `qa` logs out (kick); log in, shoot a new pair, change dimension (`/execute in minecraft:the_nether run tp qa 0 100 0`); back, shoot a pair, die in another dimension and respawn
+@pass portals gone at once on logout and on dimension change; after each a new shot places a fresh pair; after the respawn case they go within one heartbeat (10 s)
+@fails `PortalGunDissolve` not registered (portalgun absent at construct) or the record key differs; `/data get` the portal's `descriptor`
+@jars creativecompat tempad
+@sources feature_writeup/plan_portal_changes.md
+@tier T2
+@reviewed 2026-11-20
+@from batches/r1113/fix_c3a1.qb
+> fill 1340 -60 1040 1360 -50 1040 minecraft:stone
+> clear qa
+> give qa portalgun:portal_gun 1
+sleep 1
+> execute as qa at @s run tp @s ~ ~ ~ -20 0
+> zc3 shoot qa blue
+sleep 2
+> execute as qa at @s run tp @s ~ ~ ~ 20 0
+> zc3 shoot qa orange
+sleep 2
+> zc3 portals
+> pbot remove qa
+sleep 3
+> zc3 portals
+> pbot spawn qa 1350 -60 1030 minecraft:overworld survival
+sleep 3
+> clear qa
+> give qa portalgun:portal_gun 1
+sleep 1
+> execute as qa at @s run tp @s ~ ~ ~ -20 0
+> zc3 shoot qa blue
+sleep 2
+> execute as qa at @s run tp @s ~ ~ ~ 20 0
+> zc3 shoot qa orange
+sleep 2
+> zc3 portals
+> execute in minecraft:the_nether run tp qa 20 110 20
+sleep 4
+> zc3 portals
+> execute in minecraft:overworld run tp qa 1350 -60 1030 0 0
+sleep 4
+> execute as qa at @s run tp @s ~ ~ ~ -20 0
+> zc3 shoot qa blue
+sleep 2
+> execute as qa at @s run tp @s ~ ~ ~ 20 0
+> zc3 shoot qa orange
+sleep 2
+> zc3 portals
+waitlog \[c3\] portals: \d+ 20
+look `portals:` sequence 4, 2 (after logout), 4, 2 (after the Nether tp), 4 (pg's pair from SQ-PG-01a is the steady 2). The death-and-respawn case is not driven (perfBot respawn untested): leave for a client or a later row
+
+## SQ-PRT-01 | obsidian frames lit by flint, fire charge, lightning, sneak flint, small frame: no portal, crying obsidian + soul fire
+@group A
+@commands #17 build a 4x5 obsidian frame in the Overworld; light it with flint and steel (bot `qa`), a fire charge from a dispenser, and lightning (`/summon lightning_bolt` on top of a lit-fire frame); a fresh frame each time; also crouch + flint and steel on the obsidian; flint and steel on the smallest frame Smaller Nether Portals takes (2x3 inside)
+@pass no portal (no `imm_ptl_core:nether_portal_new` entity, no `minecraft:nether_portal` blocks); frame turns to crying obsidian, soul fire in it; `PortalSpawnEvent fired` in the log for each, the full-size frames with `state=Block{minecraft:fire}` (not `nether_portal`: that is Smaller Nether Portals' late event); the small frame also turns to crying obsidian, its portal blocks gone
+@fails `IPFireGateMixin` not applied (boot check), or IP's redirect took another path: grep `onFireLitOnObsidian` callers again
+@jars creativecompat tempad
+@sources feature_writeup/plan_portal_changes.md
+@tier T2
+@reviewed 2026-11-16
+@from batches/r1113/fix_c3a1.qb
+# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 fix_c3a1 SQ-C3F-setup
+> forceload add 1000 1000 1480 1080
+> execute unless entity qa run pbot spawn qa 1350 -60 1030 minecraft:overworld survival
+sleep 3
+> fill 1200 -60 1000 1203 -56 1000 minecraft:obsidian
+> fill 1201 -59 1000 1202 -57 1000 minecraft:air
+> fill 1210 -60 1000 1213 -56 1000 minecraft:obsidian
+> fill 1211 -59 1000 1212 -57 1000 minecraft:air
+> fill 1220 -60 1000 1223 -56 1000 minecraft:obsidian
+> fill 1221 -59 1000 1222 -57 1000 minecraft:air
+> fill 1230 -60 1000 1233 -56 1000 minecraft:obsidian
+> fill 1231 -59 1000 1232 -57 1000 minecraft:air
+> fill 1240 -60 1000 1242 -57 1000 minecraft:obsidian
+> fill 1241 -59 1000 1241 -58 1000 minecraft:air
+> clear qa
+> pbot hold qa minecraft:flint_and_steel 1
+> pbot use qa 1201 -60 1000 up
+sleep 2
+> setblock 1211 -59 1001 minecraft:stone
+> setblock 1211 -59 999 minecraft:dispenser[facing=south]{Items:[{Slot:0b,id:"minecraft:fire_charge",Count:1b}]}
+> setblock 1211 -59 998 minecraft:redstone_block
+sleep 3
+> gamerule doFireTick true
+> summon minecraft:lightning_bolt 1221 -59 1000
+sleep 3
+> gamerule doFireTick false
+> pbot sneak qa on
+> pbot hold qa minecraft:flint_and_steel 1
+> pbot use qa 1231 -60 1000 up
+> pbot sneak qa off
+sleep 2
+> pbot hold qa minecraft:flint_and_steel 1
+> pbot use qa 1241 -60 1000 up
+sleep 2
+> cdevtest state 1201 -60 1000
+> cdevtest state 1200 -58 1000
+> cdevtest state 1211 -60 1000
+> cdevtest state 1210 -58 1000
+> cdevtest state 1221 -60 1000
+> cdevtest state 1220 -58 1000
+> cdevtest state 1231 -60 1000
+> cdevtest state 1230 -58 1000
+> cdevtest state 1241 -60 1000
+> cdevtest state 1240 -58 1000
+> cdevtest state 1201 -59 1000
+> cdevtest state 1211 -59 1000
+> cdevtest state 1221 -59 1000
+> cdevtest state 1231 -59 1000
+> cdevtest state 1241 -59 1000
+> cdevtest state 1241 -58 1000
+> execute if entity @e[type=imm_ptl_core:nether_portal_new]
+reject Test passed
+reject \[cdevtest\] verb=state .*state="?minecraft:nether_portal\b
+count PortalSpawnEvent fired, state=Block\{minecraft:fire\} >= 3
+count \[cdevtest\] verb=state pos=12[0-4][01],-(60|58),1000 state=minecraft:crying_obsidian >= 8
+look all ten edge-middle reads crying obsidian (corners stay obsidian: the converter takes only frame blocks beside the interior); soul fire inside each; small frame 1240 too (row: its portal blocks gone)
+
+## SQ-PRT-05 | despawn at distance: stays at 120, gone within a beat at 140; 2 s beat; despawnDistance 0 never; offline owner at load (boot 2)
+@group A
+@commands #24 `qa` places a pair, walks (`/tp`) 120 then 140 blocks away, waits 12 s each; set `[portalgun] heartbeatSeconds` 2 and repeat; set `despawnDistance` 0 and repeat at 300 blocks; place a pair, stop the server with `qa` online, start it with `qa` offline (spawn-chunk portals)
+@pass stay at 120; gone within 10 s at 140 (not before the beat); within 2 s with the shorter beat; never with 0; the saved portals of the absent owner go on their first beat
+@fails the heartbeat runs off `tickCount`; a portal whose owner is offline at load is meant to go
+@jars creativecompat tempad
+@sources feature_writeup/plan_portal_changes.md
+@tier T2
+@reviewed 2026-11-20
+@from batches/r1113/fix_c3a1.qb
+> zc3 portals
+> tp qa 1470 -60 1030
+sleep 12
+> zc3 portals
+> tp qa 1490 -60 1030
+sleep 12
+> zc3 portals
+> tp qa 1350 -60 1030 0 0
+sleep 2
+> execute as qa at @s run tp @s ~ ~ ~ -20 0
+> zc3 shoot qa blue
+sleep 2
+> execute as qa at @s run tp @s ~ ~ ~ 20 0
+> zc3 shoot qa orange
+sleep 2
+shell sed 's/^\(\s*heartbeatSeconds = \)[0-9]*/\12/' config/creativecompat-common.toml > config/creativecompat-common.toml.tmp && cat config/creativecompat-common.toml.tmp > config/creativecompat-common.toml && rm config/creativecompat-common.toml.tmp && grep -E "heartbeatSeconds|despawnDistance" config/creativecompat-common.toml
+sleep 5
+> zc3 portals
+> tp qa 1490 -60 1030
+sleep 4
+> zc3 portals
+> tp qa 1350 -60 1030 0 0
+sleep 2
+shell sed 's/^\(\s*despawnDistance = \)[0-9]*/\10/' config/creativecompat-common.toml > config/creativecompat-common.toml.tmp && cat config/creativecompat-common.toml.tmp > config/creativecompat-common.toml && rm config/creativecompat-common.toml.tmp && grep -E "heartbeatSeconds|despawnDistance" config/creativecompat-common.toml
+sleep 5
+> execute as qa at @s run tp @s ~ ~ ~ -20 0
+> zc3 shoot qa blue
+sleep 2
+> execute as qa at @s run tp @s ~ ~ ~ 20 0
+> zc3 shoot qa orange
+sleep 2
+> tp qa 1650 -60 1030
+sleep 12
+> zc3 portals
+shell sed 's/^\(\s*despawnDistance = \)[0-9]*/\1128/; s/^\(\s*heartbeatSeconds = \)[0-9]*/\110/' config/creativecompat-common.toml > config/creativecompat-common.toml.tmp && cat config/creativecompat-common.toml.tmp > config/creativecompat-common.toml && rm config/creativecompat-common.toml.tmp && grep -E "heartbeatSeconds|despawnDistance" config/creativecompat-common.toml
+sleep 5
+> fill -10 -60 10 10 -50 10 minecraft:stone
+> tp qa 0 -60 0 0 0
+sleep 3
+> execute as qa at @s run tp @s ~ ~ ~ -20 0
+> zc3 shoot qa blue
+sleep 2
+> execute as qa at @s run tp @s ~ ~ ~ 20 0
+> zc3 shoot qa orange
+sleep 2
+> zc3 portals
+> save-all flush
+look portals: 4 at the start (qa + pg), 4 after 12 s at 120 blocks, 2 after 12 s at 140; with the 2 s beat 4 then 2 within 4 s; with despawnDistance 0, 4 after 12 s at 300 blocks; last line: qa's spawn-chunk pair (x 0, z 10) plus pg's pair. qa stays online to the stop; c3_a2.qb checks the offline-owner half. If the toml edits are not picked up live (Forge watcher), the 2 s and 0 cases read like the 10 s / 128 case: note it, not a mod FAIL
+
+## SQ-PRT-03 | flint and steel on a 3x3 wall of each mirror-glass block and pane: a breakable mirror on each; breaking a block removes it
+@group A
+@commands #23 build a 3x3 wall of each `#creativecompat:mirror_glass` block and of each `_panes` member (`/tag`-free: one wall per id); flint and steel on each (sneaking for frosty glass)
+@pass an `imm_ptl_core:breakable_mirror` entity on each wall; breaking one block of a wall removes its mirror
+@fails `/kubejs` tag dump: the tag is empty (blocktags.js not in the jar) or the mixin missed (boot check)
+@jars creativecompat tempad
+@sources feature_writeup/plan_portal_changes.md
+@tier T2
+@reviewed 2026-11-16
+@from batches/r1113/c3_a1.qb
+# self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1113 c3_a1 SQ-C3A-setup
+> forceload add 1000 1000 1480 1080
+> execute unless entity qm run pbot spawn qm 1200 -60 1065 minecraft:overworld survival
+sleep 3
+> clear qm
+> pbot hold qm minecraft:flint_and_steel 1
+> fill 1200 -60 1075 1202 -58 1075 alexsmobs:rainbow_glass
+> pbot use qm 1201 -59 1075 north
+> fill 1205 -60 1075 1207 -58 1075 createframed:horizontal_tinted_framed_glass
+> pbot use qm 1206 -59 1075 north
+> fill 1210 -60 1075 1212 -58 1075 createframed:tinted_framed_glass
+> pbot use qm 1211 -59 1075 north
+> fill 1215 -60 1075 1217 -58 1075 createframed:tinted_tiled_glass
+> pbot use qm 1216 -59 1075 north
+> fill 1220 -60 1075 1222 -58 1075 createframed:vertical_tinted_framed_glass
+> pbot use qm 1221 -59 1075 north
+> fill 1225 -60 1075 1227 -58 1075 design_decor:horizontal_tinted_framed_glass
+> pbot use qm 1226 -59 1075 north
+> fill 1230 -60 1075 1232 -58 1075 design_decor:tinted_framed_glass
+> pbot use qm 1231 -59 1075 north
+> fill 1235 -60 1075 1237 -58 1075 design_decor:vertical_tinted_framed_glass
+> pbot use qm 1236 -59 1075 north
+> fill 1240 -60 1075 1242 -58 1075 immersive_weathering:frosty_glass
+> pbot sneak qm on
+> pbot use qm 1241 -59 1075 north
+> pbot sneak qm off
+> fill 1245 -60 1075 1247 -58 1075 minecraft:tinted_glass
+> pbot use qm 1246 -59 1075 north
+> fill 1250 -60 1075 1252 -58 1075 quark:black_framed_glass
+> pbot use qm 1251 -59 1075 north
+> fill 1255 -60 1075 1257 -58 1075 quark:blue_framed_glass
+> pbot use qm 1256 -59 1075 north
+> fill 1260 -60 1075 1262 -58 1075 quark:brown_framed_glass
+> pbot use qm 1261 -59 1075 north
+> fill 1265 -60 1075 1267 -58 1075 quark:cyan_framed_glass
+> pbot use qm 1266 -59 1075 north
+> fill 1270 -60 1075 1272 -58 1075 quark:dirty_glass
+> pbot use qm 1271 -59 1075 north
+> fill 1275 -60 1075 1277 -58 1075 quark:framed_glass
+> pbot use qm 1276 -59 1075 north
+> fill 1280 -60 1075 1282 -58 1075 quark:gray_framed_glass
+> pbot use qm 1281 -59 1075 north
+> fill 1285 -60 1075 1287 -58 1075 quark:green_framed_glass
+> pbot use qm 1286 -59 1075 north
+> fill 1290 -60 1075 1292 -58 1075 quark:light_blue_framed_glass
+> pbot use qm 1291 -59 1075 north
+> fill 1295 -60 1075 1297 -58 1075 quark:light_gray_framed_glass
+> pbot use qm 1296 -59 1075 north
+> fill 1300 -60 1075 1302 -58 1075 quark:lime_framed_glass
+> pbot use qm 1301 -59 1075 north
+> fill 1305 -60 1075 1307 -58 1075 quark:magenta_framed_glass
+> pbot use qm 1306 -59 1075 north
+> fill 1310 -60 1075 1312 -58 1075 quark:orange_framed_glass
+> pbot use qm 1311 -59 1075 north
+> fill 1315 -60 1075 1317 -58 1075 quark:pink_framed_glass
+> pbot use qm 1316 -59 1075 north
+> fill 1320 -60 1075 1322 -58 1075 quark:purple_framed_glass
+> pbot use qm 1321 -59 1075 north
+> fill 1325 -60 1075 1327 -58 1075 quark:red_framed_glass
+> pbot use qm 1326 -59 1075 north
+> fill 1330 -60 1075 1332 -58 1075 quark:white_framed_glass
+> pbot use qm 1331 -59 1075 north
+> fill 1335 -60 1075 1337 -58 1075 quark:yellow_framed_glass
+> pbot use qm 1336 -59 1075 north
+> fill 1340 -60 1075 1342 -58 1075 securitycraft:reinforced_tinted_glass
+> pbot use qm 1341 -59 1075 north
+> fill 1345 -60 1075 1347 -58 1075 createframed:horizontal_tinted_framed_glass_pane
+> pbot use qm 1346 -59 1075 north
+> fill 1350 -60 1075 1352 -58 1075 createframed:tinted_framed_glass_pane
+> pbot use qm 1351 -59 1075 north
+> fill 1355 -60 1075 1357 -58 1075 createframed:tinted_tiled_glass_pane
+> pbot use qm 1356 -59 1075 north
+> fill 1360 -60 1075 1362 -58 1075 createframed:vertical_tinted_framed_glass_pane
+> pbot use qm 1361 -59 1075 north
+> fill 1365 -60 1075 1367 -58 1075 immersive_weathering:frosty_glass_pane
+> pbot sneak qm on
+> pbot use qm 1366 -59 1075 north
+> pbot sneak qm off
+> fill 1370 -60 1075 1372 -58 1075 quark:black_framed_glass_pane
+> pbot use qm 1371 -59 1075 north
+> fill 1375 -60 1075 1377 -58 1075 quark:blue_framed_glass_pane
+> pbot use qm 1376 -59 1075 north
+> fill 1380 -60 1075 1382 -58 1075 quark:brown_framed_glass_pane
+> pbot use qm 1381 -59 1075 north
+> fill 1385 -60 1075 1387 -58 1075 quark:cyan_framed_glass_pane
+> pbot use qm 1386 -59 1075 north
+> fill 1390 -60 1075 1392 -58 1075 quark:dirty_glass_pane
+> pbot use qm 1391 -59 1075 north
+> fill 1395 -60 1075 1397 -58 1075 quark:framed_glass_pane
+> pbot use qm 1396 -59 1075 north
+> fill 1400 -60 1075 1402 -58 1075 quark:gray_framed_glass_pane
+> pbot use qm 1401 -59 1075 north
+> fill 1405 -60 1075 1407 -58 1075 quark:green_framed_glass_pane
+> pbot use qm 1406 -59 1075 north
+> fill 1410 -60 1075 1412 -58 1075 quark:light_blue_framed_glass_pane
+> pbot use qm 1411 -59 1075 north
+> fill 1415 -60 1075 1417 -58 1075 quark:light_gray_framed_glass_pane
+> pbot use qm 1416 -59 1075 north
+> fill 1420 -60 1075 1422 -58 1075 quark:lime_framed_glass_pane
+> pbot use qm 1421 -59 1075 north
+> fill 1425 -60 1075 1427 -58 1075 quark:magenta_framed_glass_pane
+> pbot use qm 1426 -59 1075 north
+> fill 1430 -60 1075 1432 -58 1075 quark:orange_framed_glass_pane
+> pbot use qm 1431 -59 1075 north
+> fill 1435 -60 1075 1437 -58 1075 quark:pink_framed_glass_pane
+> pbot use qm 1436 -59 1075 north
+> fill 1440 -60 1075 1442 -58 1075 quark:purple_framed_glass_pane
+> pbot use qm 1441 -59 1075 north
+> fill 1445 -60 1075 1447 -58 1075 quark:red_framed_glass_pane
+> pbot use qm 1446 -59 1075 north
+> fill 1450 -60 1075 1452 -58 1075 quark:white_framed_glass_pane
+> pbot use qm 1451 -59 1075 north
+> fill 1455 -60 1075 1457 -58 1075 quark:yellow_framed_glass_pane
+> pbot use qm 1456 -59 1075 north
+sleep 3
+> execute if entity @e[type=imm_ptl_core:breakable_mirror]
+expect Test passed, count: 52\b
+> setblock 1201 -60 1075 minecraft:air
+sleep 3
+> execute if entity @e[type=imm_ptl_core:breakable_mirror]
+expect Test passed, count: 51\b
+look 52 walls (29 #creativecompat:mirror_glass, 23 _panes, x 1200 to 1455 at z 1075, frosty glass and pane used sneaking); a count under 52: find which wall has none with `execute positioned <x+1> -59 1075 if entity @e[type=imm_ptl_core:breakable_mirror,distance=..3]`; flint and steel has 64 uses (52 needed)
+
+## SQ-MJ-03 | 12 bowls of a pack soup fill a jar (1 space each), a 13th is refused; a bowl takes one back; Farmer's Delight pumpkin soup (KubeJS override) the same
+@group A
+@commands bot online; `supplementaries:jar`; `/cdevtest use` it 13 times with `corn_delight:corn_soup`, then once with `minecraft:bowl`; `/data get block` the jar; a second jar with 12 + 1 `farmersdelight:pumpkin_soup`
+@pass each of the first 12 clicks leaves an empty bowl in the hand, the 13th leaves the soup; the bowl click gives `corn_delight:corn_soup*1`; the jar NBT `FluidHolder` count 11 after it (12 before); pumpkin soup the same
+@fails `tools/gen_soup_soft_fluids.py` `BOWL_SPACES` / `JAR_UNIT` (rerun `/cdevgen run soup_soft_fluids`, then `/reload`); the override copy `kubejs/data/supplementaries/moonlight/soft_fluids/pumpkin_soup.json` (`capacity` 1); a stale CD jar still holding capacity 2
+@jars creativecommon creativedelight
+@sources feature_writeup/mixed_jars.md tools/gen_soup_soft_fluids.py development/creativeDelight/src/main/resources/data/creativedelight/moonlight/soft_fluids kubejs/data/supplementaries/moonlight/soft_fluids
+@tier T2
+@reviewed 2026-11-24
+> forceload add 5296 5200 5311 5215
+> fill 5296 -61 5200 5311 -61 5215 minecraft:stone
+> fill 5296 -60 5200 5311 -56 5215 minecraft:air
+> pbot spawn mj03 5304.5 -60 5210.5 minecraft:overworld survival
+sleep 3
+> setblock 5297 -60 5201 supplementaries:jar
+repeat 12
+> cdevtest use 5297 -60 5201 held=corn_delight:corn_soup face=up
+end
+> cdevtest use 5297 -60 5201 held=corn_delight:corn_soup face=up
+count verb=use main=minecraft:bowl\*1 off=empty state="?supplementaries:jar >= 12
+expect verb=use main=corn_delight:corn_soup\*1 off=empty state="?supplementaries:jar
+> data get block 5297 -60 5201 FluidHolder
+> cdevtest use 5297 -60 5201 held=minecraft:bowl face=up
+expect verb=use main=corn_delight:corn_soup\*1 off=empty state="?supplementaries:jar
+> data get block 5297 -60 5201 FluidHolder
+> setblock 5299 -60 5201 supplementaries:jar
+repeat 12
+> cdevtest use 5299 -60 5201 held=farmersdelight:pumpkin_soup face=up
+end
+> cdevtest use 5299 -60 5201 held=farmersdelight:pumpkin_soup face=up
+count verb=use main=minecraft:bowl\*1 off=empty state="?supplementaries:jar >= 24
+expect verb=use main=farmersdelight:pumpkin_soup\*1 off=empty state="?supplementaries:jar
+> data get block 5299 -60 5201 FluidHolder
+> pbot remove mj03
+reject \[cdevtest\] .*done=0
+look the three FluidHolder lines: corn soup count 12, then 11 after the bowl; pumpkin soup count 12 (field name `count` or `Count`, Moonlight 1.19.2)
+
+## SQ-MJ-04 | a pump moves nut milk from a Create tank into a jar
+@group A
+@commands bot online; the SQ-JFP-01b layout at x 5300 (tank of 4000 mB `creativedelight:nut_milk`, pump, one pipe, jar), creative motor 64 RPM; pump east 40 s, then west 40 s; `/data get block` the jar and the tank after each
+@pass after one direction the jar `FluidHolder` holds nut milk (Vintage Delight's nut milk soft fluid, `equivalent_fluids` names `creativedelight:nut_milk`) and the tank is below 4000 mB
+@fails the soft fluid's `equivalent_fluids` in CD `data/creativedelight/moonlight/soft_fluids/nut_milk.json`; Compat's `JarFluidPipes` (TODO `jars #15`: SQ-JFP-01 to -04 moved no water on r1120nv, plan_scratch_findings_1121 F7). Run after SQ-JFP-01b: if that also moves nothing, this row is blocked, not failed
+@jars creativecommon creativedelight
+@sources feature_writeup/mixed_jars.md tools/gen_soup_soft_fluids.py development/creativeDelight/src/main/resources/data/creativedelight/moonlight/soft_fluids kubejs/data/supplementaries/moonlight/soft_fluids
+@tier T2
+@reviewed 2026-11-24
+> forceload add 5296 5200 5311 5215
+> fill 5296 -61 5200 5311 -61 5215 minecraft:stone
+> fill 5299 -60 5204 5305 -58 5206 minecraft:air
+> pbot spawn mj04 5304.5 -60 5212.5 minecraft:overworld survival
+sleep 3
+> setblock 5300 -60 5205 create:fluid_tank
+sleep 2
+> data merge block 5300 -60 5205 {TankContent:{FluidName:"creativedelight:nut_milk",Amount:4000}}
+> setblock 5303 -60 5205 supplementaries:jar
+> setblock 5302 -60 5205 create:fluid_pipe[east=true,west=true,north=false,south=false,up=false,down=false]
+> setblock 5301 -60 5205 create:mechanical_pump[facing=east]
+> setblock 5301 -59 5205 create:cogwheel[axis=x]
+> setblock 5300 -59 5205 create:creative_motor[facing=east]{ScrollValue:64}
+sleep 2
+> data get block 5301 -60 5205 Speed
+sleep 38
+> say MJ04 phase 1 pump east
+> data get block 5303 -60 5205
+> data get block 5300 -60 5205 TankContent
+> setblock 5301 -60 5205 create:mechanical_pump[facing=west]
+sleep 40
+> say MJ04 phase 2 pump west
+> data get block 5303 -60 5205
+> data get block 5300 -60 5205 TankContent
+> setblock 5300 -59 5205 minecraft:air
+> pbot remove mj04
+count has the following block data: -?64\.0f$ >= 1
+reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|Invalid (block state|tag))
+look one phase ends with the jar FluidHolder nut milk (count up to 12) and the tank below 4000 mB; compare with SQ-JFP-01b on the same boot
+
+## SQ-FF-07 | fruit cuts and whole-from-slices
+@group A
+@commands `cdevtest makes` for each slice and whole; `cdevtest food`-free; rdetail of each `_from_whole` and `_from_slices`
+@pass knife: melon 8, pumpkin 8, hamimelon 8, lemon 5 + seeds, orange 5, pineapple 6 + sapling + 50% sapling, mini cantaloupe 4; Create saw the same for hamimelon, lemon, orange, pineapple (no 8-slice pineapple saw); whole from slices, shapeless only: melon 9, pumpkin 9, hamimelon 9, lemon 6, orange 6, pineapple 9, cantaloupe 4; no `minecraft:melon` 3x3, `farmersdelight:pumpkin_from_slices` or 2x2 cantaloupe; a pumpkin broken with a knife drops 8 slices
+@fails `creativedelight/fruit_cuts.js`; `farmersdelight/loot.js` (pumpkin knife break)
+@jars creativecommon creativedelight
+@sources feature_writeup/plan_food_batch_1119.md kubejs/data/creativedelight/kubejs/creativedelight/cheese_for_milk.js kubejs/data/creativedelight/kubejs/creativedelight/fruit_cuts.js kubejs/data/creativedelight/kubejs/farmersdelight/recipes.js kubejs/data/creativedelight/kubejs/brewinandchewin/recipes.js
+@tier T2
+@absent farmersdelight:pumpkin_from_slices fruitsdelight:cutting/pineapple_slice (removed recipe ids: negative test)
+> cdevtest rdetail _from_whole
+> cdevtest rdetail _from_slices
+# rdetail _from_slices stops at 40 of 46 matches (r1120nv): pineapple and lemon asked by id
+> cdevtest rdetail creativedelight:shapeless/pineapple_from_slices
+> cdevtest rdetail creativedelight:shapeless/lemon_from_slices
+> cdevtest recipes minecraft:melon
+> cdevtest recipes farmersdelight:pumpkin_from_slices
+> cdevtest recipes fruitsdelight:cutting/pineapple_slice
+waitlog verb=recipes text=fruitsdelight:cutting/pineapple_slice n= 30
+expect verb=rdetail id=creativedelight:farmersdelightcutting/melon_slice_from_whole .*result=minecraft:melon_slice\*8
+expect verb=rdetail id=creativedelight:farmersdelightcutting/pumpkin_slice_from_whole .*result=farmersdelight:pumpkin_slice\*8
+expect verb=rdetail id=creativedelight:shapeless/melon_from_slices .*result=minecraft:melon\*1
+# recipes is a substring search (minecraft:melon also hits melon_seeds): reject the exact id line, not the count
+reject verb=recipes id=minecraft:melon result=
+reject verb=recipes text=(farmersdelight:pumpkin_from_slices|fruitsdelight:cutting/pineapple_slice) n=[1-9]
+expect verb=rdetail id=creativedelight:shapeless/pineapple_from_slices .*result=fruitsdelight:pineapple\*1
+expect verb=rdetail id=creativedelight:shapeless/lemon_from_slices .*result=fruitsdelight:lemon\*1
+look each _from_whole and _from_slices line against the pass column counts
+reject verb=\S+ .*done=0
+
+## SQ-AV-01 | /recipe give learns nothing; the book stays empty
+@group A
+@commands Fake player: `/recipe give rbk1 *`, then `/recipe give rbk1 minecraft:stick`, then `/recipe take rbk1 *`
+@pass both gives answer "No new recipes were learned"; the take answers "No recipes could be forgotten" (nothing was added); boot log has no mixin error naming NoRecipeUnlockMixin
+@fails mixin not applied (`bootexpect` on creativecommon.mixins.json, the SRG names m_7281_ / m_7902_), or Common older than 2026-11-17
+@jars creativecommon creativedelight
+@sources development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/NoRecipeUnlockMixin.java development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/oven development/creativeDelight/members/miners/src/main/java/com/sammy/minersdelight/content/block/copper_pot
+@tier T2
+@reviewed 2026-11-24
+> pbot spawn rbk1 0 -60 0 minecraft:overworld survival
+sleep 2
+> recipe give rbk1 *
+waitlog No new recipes were learned 20
+# r1120nv s02 (2026-11-20): the server answered 'Unknown recipe: minecraft:furnace' (batch fault); the single-id give now names minecraft:stick
+> recipe give rbk1 minecraft:stick
+sleep 2
+count No new recipes were learned >= 2
+> recipe take rbk1 *
+waitlog No recipes could be forgotten 20
+reject Unlocked \d+ recipes? for
+reject Unknown recipe:
+bootreject NoRecipeUnlockMixin.*(InvalidInjectionException|could not find|failed)
+> pbot remove rbk1
+reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
+
+## SQ-RFX-31 | float tag members: the wild plants and Botania special flowers float, bees and hummingbirds lose them
+@group A
+@commands `/cdevtest tag item creativecompat:physics/floats`, `/cdevtest tag item minecraft:flowers`
+@pass the floats tag lists wild plants (for example `wild_onions` ids of the Delight crops), `botania` special flower ids (with Botania), `immersive_weathering:flower_crown` and the azalea leaf and flower piles; `minecraft:flowers` lists none of the `wild_` items, no Botania special flower, no flower crown
+@fails floats without the wild plants: `flower_tags.js` did not run or read the flower tag after the removal; flowers still holding wild plants: the removal did not run (script error in the log, search `flower_tags`)
+@jars creativecompat creativecommon creativeloot
+@sources kubejs/server_scripts/tags/flower_tags.js kubejs/server_scripts/tags/animal_tags.js kubejs/data/creativeloot/kubejs/tags/loottags.js
+@tier T2
+@reviewed 2026-11-26
+> cdevtest tag item creativecompat:physics/floats
+> cdevtest tag item minecraft:flowers
+waitlog verb=tag kind=item tag=creativecompat:physics/floats n=[1-9]\d*
+reject verb=tag kind=item tag=minecraft:flowers n=\d+ ids=.*:wild_
+shell ! grep -nE "(ERROR|Error).*flower_tags" logs/kubejs/server.log
+look the floats tag member list (wild plants, special flowers, crown, piles) and the flowers list without them
+
+## SQ-RFX-32 | loot tag probe: the chalk tag holds the chalks and the box, under creativeloot
+@group A
+@commands `/cdevtest tag item creativeloot:loot/chalk`, `/cdevtest tag item creativeloot:loot/golden_food`, `/cdevtest tag item creativeworldgen:loot/chalk`
+@pass the chalk tag lists every chalk stick and the chalk box, the golden food tag lists the golden apple, golden carrot and Golden Food's plain golden foods; the `creativeworldgen:loot/chalk` probe shows an empty or missing tag
+@fails `creativeloot:loot/chalk` empty: `tags/loottags.js` did not load (Creative Loot not installed); the worldgen id filled: a script still names it
+@jars creativecompat creativecommon creativeloot
+@sources kubejs/server_scripts/tags/flower_tags.js kubejs/server_scripts/tags/animal_tags.js kubejs/data/creativeloot/kubejs/tags/loottags.js
+@tier T2
+@reviewed 2026-11-26
+> cdevtest tag item creativeloot:loot/chalk
+> cdevtest tag item creativeloot:loot/golden_food
+> cdevtest tag item creativeworldgen:loot/chalk
+waitlog verb=tag kind=item tag=creativeloot:loot/chalk n=[1-9]\d*
+reject verb=tag kind=item tag=creativeworldgen:loot/chalk n=[1-9]\d*
+look the two creativeloot lists are full and the worldgen id has no members
+
+## SQ-RFX-30 | tags: floats, planter box, flower box, flower and loot tags equal the baseline after the move
+@group A
+@commands `/dumpall`; `python3 $INST/tools/dump_diff.py tags $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/` (or against the dump of the commit c65c5871 jars)
+@pass `TAGS_SAME` for `creativecompat:physics/floats`, `creativecompat:flower_box_plants`, `another_furniture:planter_box_placeables`, `minecraft:flowers`, `minecraft:small_flowers`, `minecraft:tall_flowers`, `creativeloot:loot/chalk` and `creativeloot:loot/golden_food`; any other tag line is explained in the run doc
+@fails a flower tag still holding a `wild_` item or a Botania special flower: Compat's `flower_tags.js` ran before a script that fills the flower tags (load order between script packs), or the jar is not installed; floats missing the wild plants: the same order problem, or `t.add` ran after the removal
+@jars creativecompat creativecommon creativeloot
+@sources kubejs/server_scripts/tags/flower_tags.js kubejs/server_scripts/tags/animal_tags.js kubejs/data/creativeloot/kubejs/tags/loottags.js
+@tier T2
+@reviewed 2026-11-26
+# judge-8b, 2026-11-21: no dumpall in the row, so kubejs/exported was the copied pack dump (r1120nv s102, 0 lines beyond)
+> dumpall
+waitlog \[dumpall\] (all \d+ dumps done|\d+/\d+ (dumps )?ok) 900
+shell python3 "$INST/tools/dump_diff.py" tags "$INST/kubejs/exported/baseline_rules_p3a_2026-11-17" kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/ | grep -E "physics/floats|flower_box_plants|planter_box_placeables|minecraft:(small_|tall_)?flowers|loot/(chalk|golden_food)|TAGS_SAME" | tail -20
+look the grep output: no ONLY_ or changed line for the eight tags
+# r1120fix, 2026-11-20: the 2026-11-15 baseline predates later intended changes (the 2026-11-19 pack dump already differs from it in
+# 120 tag lines): this diff shows only the lines the scratch server adds or lacks against that pack diff
+shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$INST/tools/dump_diff.py" tags "$B" "$1" --rename creativeworldgen:loot/=creativeloot:loot/ | grep -E '^  ' | sort; }; diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | head -40; echo "tag lines beyond the pack dump diff: $(diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | grep -c '^[<>]')"; true
+look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected
+
+## SQ-DRK-08 | sea pickle tea and skewers still read #creativedelight:sea_pickles
+@group A
+@commands `/cdevtest tag item creativedelight:sea_pickles`; `/cdevtest uses minecraft:sea_pickle`; `/cdevtest rdetail creativedelight:createmixing/sea_pickle_tea_on_sea_grape`
+@pass the tag holds the sea pickle (and Oceanic's sea pickle slices when that member is on); `uses` lists the sea pickle tea Kettle, mixing and pot recipes; rdetail shows the tag as the pickle ingredient
+@fails a script still reading `#forge:sea_pickles` (grep), or Common older than the dict edit
+@jars creativecommon creativedelight
+@sources development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js kubejs/data/creativedelight/kubejs/creativedelight/drink_tags.js kubejs/data/creativedelight/kubejs/creativedelight/drinks.js
+@tier T2
+@reviewed 2026-11-24
+> cdevtest tag item creativedelight:sea_pickles
+waitlog \[cdevtest\] verb=tag kind=item tag=creativedelight:sea_pickles n= 30
+expect verb=tag kind=item tag=creativedelight:sea_pickles n=[1-9]\d* ids=.*minecraft:sea_pickle
+> cdevtest uses minecraft:sea_pickle
+sleep 2
+expect verb=uses id=creativedelight:[a-z_]+/sea_pickle_tea_on_
+> cdevtest rdetail creativedelight:createmixing/sea_pickle_tea_on_sea_grape
+waitlog \[cdevtest\] verb=rdetail text= 30
+reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player)|\[cdevtest\] .*(done=0|error=))
+look rdetail: the pickle ingredient is #creativedelight:sea_pickles (three of them), not #forge:sea_pickles
+
+## SQ-CMP-38 | With Snow! Real Magic loaded its fall handles snow; salt layers keep the pack's fall
+@group A
+@commands Boot 1 (full pack, Snow! Real Magic 6.5.4 in it); two stone pillars at y 115 to 116 with a snow 3 and a salt 3 on top; remove the upper stones; read the landed blocks and the log
+@pass log line `Snow! Real Magic loaded: snow falls by its snowGravity` once; the snow lands as `minecraft:snow` at y 116; the salt lands as `vintagedelight:salt[layers=3]` at y 116 (never snow); no `creativecompat:falling_layer` entity for the snow
+@fails no log line or a pack falling entity for snow: `FallingLayers.falls` not gating snow (`srmLoaded`); salt landed as snow: Snow! Real Magic's own tick fell it (its `tick` on every `SnowLayerBlock`, B3; step 11 of snow_real_magic.md); salt gone or floating: the pack hold missed; snow floating: Snow! Real Magic `snowGravity` off in its config
+@jars creativecommon creativecompat
+@sources feature_writeup/creative_compat.md feature_writeup/publish_readiness.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java
+@tier T2
+@reviewed 2026-11-24
+@absent creativecompat:falling_layer (Compat entity type, missing from the last /dumpall registry dump)
+bootexpect \[creativecompat\] Snow! Real Magic loaded: snow falls by its snowGravity
+> forceload add 0 0
+> setblock 0 115 0 minecraft:stone
+> setblock 0 116 0 minecraft:stone
+> setblock 0 117 0 minecraft:snow[layers=3]
+> setblock 3 115 0 minecraft:stone
+> setblock 3 116 0 minecraft:stone
+> setblock 3 117 0 vintagedelight:salt[layers=3]
+sleep 1
+> setblock 0 116 0 minecraft:air
+> setblock 3 116 0 minecraft:air
+> execute if entity @e[type=creativecompat:falling_layer,x=0,y=116,z=0,distance=..3] run say CMP38_SNOW_PACK_ENTITY
+sleep 5
+> execute if block 0 116 0 minecraft:snow run say CMP38_SNOW_LANDED
+> execute if block 3 116 0 vintagedelight:salt[layers=3] run say CMP38_SALT_LANDED
+waitlog CMP38_SALT_LANDED 20
+expect CMP38_SNOW_LANDED
+reject CMP38_SNOW_PACK_ENTITY
+shell grep -c "Snow! Real Magic loaded: snow falls by its snowGravity" logs/latest.log; true
+look the hand-over line once (logged at mod construction); both layers landed at y 116
+> fill 0 115 0 3 117 0 minecraft:air
+
+## SQ-PS15-23 | salt dispenser removes 3 snow layers; a snow block becomes 5 layers; blue ice refused
+@group A
+@commands Dispensers with salt dust facing `minecraft:snow[layers=8]` (fired twice), `minecraft:snow_block` and `minecraft:blue_ice` (once each), fired by a redstone block
+@pass 8 -> 4 -> air layers (melting.md: `saltMeltSnowLayers` 4, a snow block counts as 8 and becomes 4 layers); blue ice unchanged, no melt
+@fails whole stack gone: `saltMeltSnowLayers` not used (Creative Delight calling an old path); blue ice melted: not saltable check
+@jars creativecommon
+@sources feature_writeup/melting.md feature_writeup/plan_post_scratch_1115.md
+@tier T2
+@reviewed 2026-11-26
+> forceload add 400 740 440 780
+> fill 400 -61 740 440 -61 780 minecraft:stone
+> fill 400 -60 740 440 -50 780 minecraft:air
+> setblock 402 -60 742 minecraft:snow[layers=8]
+> setblock 402 -60 743 minecraft:dispenser[facing=north]
+> data merge block 402 -60 743 {Items:[{Slot:0b,id:"vintagedelight:salt_dust",Count:8b}]}
+> setblock 404 -60 742 minecraft:snow_block
+> setblock 404 -60 743 minecraft:dispenser[facing=north]
+> data merge block 404 -60 743 {Items:[{Slot:0b,id:"vintagedelight:salt_dust",Count:8b}]}
+> setblock 406 -60 742 minecraft:blue_ice
+> setblock 406 -60 743 minecraft:dispenser[facing=north]
+> data merge block 406 -60 743 {Items:[{Slot:0b,id:"vintagedelight:salt_dust",Count:8b}]}
+sleep 1
+# fire each dispenser once (a redstone block above), read, fire the snow one again
+> setblock 402 -59 743 minecraft:redstone_block
+> setblock 404 -59 743 minecraft:redstone_block
+> setblock 406 -59 743 minecraft:redstone_block
+sleep 1
+> cdevtest state 402 -60 742
+> cdevtest state 404 -60 742
+> cdevtest state 406 -60 742
+> setblock 402 -59 743 minecraft:air
+sleep 0.5
+> setblock 402 -59 743 minecraft:redstone_block
+sleep 1
+> cdevtest state 402 -60 742
+> cdevtest inv 402 -60 743
+> cdevtest inv 406 -60 743
+> cdevtest items 404 -60 745 8
+expect \[cdevtest\] verb=state pos=404,-60,742 state="?minecraft:snow\[layers=4
+expect \[cdevtest\] verb=state pos=406,-60,742 state="?minecraft:blue_ice
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property|No player was found|no such bot)
+look the layer stack: 8 -> 4 after the first fire (saltMeltSnowLayers 4, melting.md section 1; the 2026-11-17 text said 3) -> air after the second; the snow block -> snow[layers=4]; blue ice unchanged (not saltable: the dispenser drops the dust, salt.md B2; the dust count in its inventory and any dropped item are only recorded); dust 8 -> 6 in the snow dispenser
+
+## SQ-PL-01 | tableware in the coaster tags
+@group A
+@commands Boot; `/dumptags item`; check `brewinandchewin:placeable_on_coaster` and `creativedelight:placeable_on_coaster` hold `handcrafted:wood_cup`, `fantasyfurniture:decorations/tankards_milk`, `supplementaries:goblet`; `[placeable]` line in the server log
+@pass all three in both tags; `[placeable] ... placeable_on_coaster=365` (2026-11-22 catalog, less items of absent mods) and no `not item ids` warning
+@fails member scripts for handcrafted / fantasyfurniture / supplementaries not loaded (requires header), or the item_dict keys missing (Creative Common not rebuilt)
+@jars creativebrewing creativecommon creativedelight
+@sources feature_writeup/placeable_food.md tools/placeable_catalog.py tools/gen_coaster_models.py
+@tier T2
+> dumptags item
+waitlog \[dumptags\] wrote
+shell python3 -I -c "import json; d=json.load(open('kubejs/exported/tags/item_tags.json')); ids=('handcrafted:wood_cup','fantasyfurniture:decorations/tankards_milk','supplementaries:goblet'); [print(t, [i for i in ids if i in d.get(t, [])]) for t in ('brewinandchewin:placeable_on_coaster','creativedelight:placeable_on_coaster')]"
+shell grep -h "\[placeable\]" logs/kubejs/server.log | tail -3; true
+look both tags list all three items; the [placeable] counts line has placeable_on_coaster near 365 and no warning
+
+## SQ-CMP-44 | full pack: the moved tier tags hold what they held before the move
+@group A
+@commands Boot 1; read all 28 surface tiers and `creativecompat:vein_undo_denied`; compare each count with the last dump (`kubejs/exported/tags/block_tags.json`, taken before the move)
+@pass every tier and the deny tag have the dump's member count, or a difference that a later pack change explains (name it); `t.overlaps` logs no new `BlockRunner tier` overlap; no KubeJS script error
+@fails fewer members: a tag script the moved block read with `except` ran after it in the old order (a pack script that fills a nested tag, for example `forge:concrete`), so a tier lost or gained blocks; an overlap line: one block in two tiers
+@jars creativecommon creativecompat
+@sources feature_writeup/creative_compat.md kubejs/data/creativecompat/kubejs/tags/blocktags.js kubejs/assets/creativecompat/kubejs/names.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java
+@tier T2
+@reviewed 2026-11-28
+# written 2026-11-28 (creative-compat-publish #27): the move changes the script order (Compat's datapack script against the pack folder's)
+kjsreject Error occurred while handling event|ReferenceError|TypeError
+> cdevtest tag block blockrunner:surface/asphalt
+> cdevtest tag block blockrunner:surface/concrete
+> cdevtest tag block blockrunner:surface/grating
+> cdevtest tag block blockrunner:surface/metal
+> cdevtest tag block blockrunner:surface/slippery
+> cdevtest tag block blockrunner:surface/constructed_smooth
+> cdevtest tag block blockrunner:surface/constructed_brick
+> cdevtest tag block blockrunner:surface/natural_path
+> cdevtest tag block blockrunner:surface/wood
+> cdevtest tag block blockrunner:surface/natural_smooth
+> cdevtest tag block blockrunner:surface/machinery
+> cdevtest tag block blockrunner:surface/functional
+> cdevtest tag block blockrunner:surface/decorative
+> cdevtest tag block blockrunner:surface/furniture
+> cdevtest tag block blockrunner:surface/flora
+> cdevtest tag block blockrunner:surface/camouflage
+> cdevtest tag block blockrunner:surface/glass
+> cdevtest tag block blockrunner:surface/dirt
+> cdevtest tag block blockrunner:surface/natural_rough
+> cdevtest tag block blockrunner:surface/soft
+> cdevtest tag block blockrunner:surface/dust
+> cdevtest tag block blockrunner:surface/confectionery
+> cdevtest tag block blockrunner:surface/tilled
+> cdevtest tag block blockrunner:surface/leaves
+> cdevtest tag block blockrunner:surface/snow
+> cdevtest tag block blockrunner:surface/sticky
+> cdevtest tag block blockrunner:surface/spongy
+> cdevtest tag block blockrunner:surface/very_sticky
+> cdevtest tag block creativecompat:vein_undo_denied
+waitlog verb=tag kind=block tag=creativecompat:vein_undo_denied n= 20
+shell python3 -c "import json; d=json.load(open('$INST/kubejs/exported/tags/block_tags.json')); [print(k, len(d.get(k, []))) for k in sorted(d) if k.startswith('blockrunner:surface/') or k == 'creativecompat:vein_undo_denied']"
+shell grep -c "BlockRunner tier" logs/kubejs/server.log; true
+look each `verb=tag ... n=` count against the dump count printed by the shell step (same tag name); the overlap count as in the last full-pack run (0 expected)
+
+## SQ-PTH-06b | items and orbs into a lone web and a cube top; held 30 s; one web broken (fall the same tick); the rest kept for the restart
+@group A
+@commands As SQ-PTH-06r/-07r: items and orbs into a lone web and the cube; wait 30 s; break the web; also restart with items held
+@pass held items and orbs stay put (NoGravity, same position over 30 s), age and despawn as before; web broken: they fall the same tick; after a restart still held
+@fails `PassItems.heldMove` (move skipped while held), `hold` revalidation on a changed block state
+@jars creativecompat creativedevtools
+@sources feature_writeup/plan_passthrough.md
+@tier T2
+@reviewed 2026-11-16
+@from batches/r1116/ps15b_a.qb
+# self-contained since r1118 (judge-10, 2026-11-18): forceload (rows here had no loaded chunks: "That position is not loaded")
+> forceload add 992 976 1231 1215
+sleep 3
+> setblock 1040 -57 1120 minecraft:cobweb
+> setblock 1044 -57 1120 minecraft:cobweb
+> fill 1047 -59 1119 1049 -57 1121 minecraft:cobweb
+> summon minecraft:item 1040.5 -54 1120.5 {Item:{id:"minecraft:stone",Count:1b},PickupDelay:32767,Motion:[0.02d,0d,0.01d],Tags:["i6a","i6"]}
+> summon minecraft:item 1040.5 -54 1120.5 {Item:{id:"minecraft:stone",Count:1b},PickupDelay:32767,Motion:[-0.02d,0d,0.02d],Tags:["i6a","i6"]}
+> summon minecraft:item 1040.5 -54 1120.5 {Item:{id:"minecraft:stone",Count:1b},PickupDelay:32767,Motion:[0.01d,0d,-0.02d],Tags:["i6a","i6"]}
+> summon minecraft:experience_orb 1040.5 -54 1120.5 {Value:3,Tags:["i6a","i6"]}
+> summon minecraft:item 1044.5 -54 1120.5 {Item:{id:"minecraft:stone",Count:1b},PickupDelay:32767,Motion:[0.02d,0d,0.01d],Tags:["i6b","i6"]}
+> summon minecraft:item 1044.5 -54 1120.5 {Item:{id:"minecraft:stone",Count:1b},PickupDelay:32767,Motion:[-0.02d,0d,0.02d],Tags:["i6b","i6"]}
+> summon minecraft:item 1044.5 -54 1120.5 {Item:{id:"minecraft:stone",Count:1b},PickupDelay:32767,Motion:[0.01d,0d,-0.02d],Tags:["i6b","i6"]}
+> summon minecraft:experience_orb 1044.5 -54 1120.5 {Value:3,Tags:["i6b","i6"]}
+> summon minecraft:item 1048.5 -54 1120.5 {Item:{id:"minecraft:stone",Count:1b},PickupDelay:32767,Motion:[0.02d,0d,0.01d],Tags:["i6c","i6"]}
+> summon minecraft:item 1048.5 -54 1120.5 {Item:{id:"minecraft:stone",Count:1b},PickupDelay:32767,Motion:[-0.02d,0d,0.02d],Tags:["i6c","i6"]}
+> summon minecraft:item 1048.5 -54 1120.5 {Item:{id:"minecraft:stone",Count:1b},PickupDelay:32767,Motion:[0.01d,0d,-0.02d],Tags:["i6c","i6"]}
+> summon minecraft:experience_orb 1048.5 -54 1120.5 {Value:3,Tags:["i6c","i6"]}
+sleep 5
+> zpth mod i6
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 60
+> zpth mod i6
+> zpth watch i6b 20 1
+> setblock 1044 -57 1120 minecraft:air
+sleep 2
+> zpth mod i6b
+look i6a and i6c: same positions and ng=true at both reads 30 s apart; i6b: y drops from the first tick after the break, ng=false
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-GSH-09 | mid-tier chest tables roll glass shards, mostly dirty or clear
+@group A
+@commands `/loot spawn` minecraft:chests/simple_dungeon 40 times at a cleared spot, then `/cdevtest items` there
+@pass `quark:dirty_shard` or `quark:clear_shard` among the items (about 12 of 40 rolls carry 1 to 3 shards); colored shards, if any, fewer than dirty plus clear; `/loottuning` lists the `glass shards` pool add for 12 tables
+@fails no shards: the `L.addPool` block in `07_rules.js` (Quark's dirty shard not registered skips it), or the table list
+@jars creativecompat creativeloot
+@sources development/creativeCompat/src/main/resources/data/forge/loot_modifiers/global_loot_modifiers.json kubejs/data/creativeloot/kubejs/loot/07_rules.js
+@tier T2
+@reviewed 2026-11-24
+> forceload add 3200 3200 3216 3216
+> fill 3200 -60 3200 3210 -50 3210 minecraft:air
+repeat 40
+> loot spawn 3205 -58 3205 loot minecraft:chests/simple_dungeon
+end
+sleep 2
+> cdevtest items 3205 -58 3205 6
+waitlog verb=items 30
+expect verb=items .*quark:(dirty|clear)_shard
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
+look dirty plus clear shards outnumber the colored ones
+
+## SQ-BBQ2-08 | shulkers drop one mollusk with a knife; End's meat recipes and cans take the mollusk
+@group A
+@commands 30 knife kills of a shulker through `loot spawn` by a knife bot; then recipe dumps: End's meat-to-slice cut gone, Ender's cut kept, the stuffed shulker (pot and heatless), Canned Shulker Flesh, End's roasted shulker meat
+@pass the dropped items are only `endersdelight:shulker_mollusk` (30, one per roll) and shulker shells, no `ends_delight:shulker_meat`; `ends_delight:food/shulker_meat_slice` not found; `endersdelight:cutting/shulker_filet` mollusk -> 2 filets; both stuffed shulker recipes, the canned shulker recipes and the roasted shulker meat smelting take the mollusk (or filet), none names End's meat
+@fails two items a roll: End's knife modifier still on (repackedEnds overlay `loot_modifiers/add_shulker_meat.json`); End's meat in a recipe: the merge list `merges_ends_delight.json` not read (`[swaps] ... item merge(s)` line) or a script still names `i.shulker_meat`
+@jars creativecommon creativedelight
+@sources feature_writeup/item_merges.md
+@tier T2
+@reviewed 2026-11-20
+@draft no batch holds this row yet
+> forceload add 2192 -16 2224 16
+> kill @e[type=minecraft:item]
+> pbot spawn q8k 2200.5 -60 0.5 minecraft:overworld survival
+sleep 2
+> pbot hold q8k farmersdelight:iron_knife 1
+> summon minecraft:shulker 2204 -60 2 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["q8s"]}
+sleep 1
+repeat 30
+> execute as q8k run loot spawn 2206 -60 4 kill @e[type=minecraft:shulker,tag=q8s,limit=1]
+end
+sleep 3
+> cdevtest items 2206 -59 4 1.5 keep
+waitlog \[cdevtest\] verb=items done= 30
+expect \[cdevtest\] verb=items items=\S*\bendersdelight:shulker_mollusk:30\b
+reject \[cdevtest\] verb=items items=\S*ends_delight:shulker_meat
+> cdevtest rdetail ends_delight:food/shulker_meat_slice
+> cdevtest rdetail endersdelight:cutting/shulker_filet
+> cdevtest rdetail stuffed_shulker
+> cdevtest rdetail canned_shulker
+> cdevtest rdetail roasted_shulker_meat
+expect \[cdevtest\] verb=rdetail id=endersdelight:cutting/shulker_filet .*ingredients=\S*endersdelight:shulker_mollusk
+expect \[cdevtest\] verb=rdetail id=endersdelight:cooking/stuffed_shulker .*ingredients=\S*endersdelight:shulker_mollusk
+reject \[cdevtest\] verb=rdetail id=ends_delight:food/shulker_meat_slice serializer=
+reject \[cdevtest\] verb=rdetail .*ingredients=\S*ends_delight:shulker_meat\b
+look the stuffed_shulker_cooked_manual_only, canned_shulker and roasted shulker lines name the mollusk or filet
+# 2026-11-18: Canned Shulker Flesh effects (owner): Nausea 10 s plus a 50% chance of Levitation II 4 s
+look eat Canned Shulker Flesh about 6 times: Nausea every time, Levitation II on about half (AppleSkin / JEED tooltip lists both)
+> kill @e[tag=q8s]
+> kill @e[type=minecraft:item]
+> pbot remove q8k
+
+## SQ-JFP-01c | control: the same pump layout moves water from tank to tank (no jar)
+@group A
+@commands As SQ-JFP-01b one row south (z+6), with a second, empty Create fluid tank in place of the jar
+@pass after one direction the far tank holds water and the near one is below 4000 mB
+@fails nothing moves tank to tank either: the row layout (setblock pump, cog, motor) is the problem, not the jar; fix SQ-JFP-01 to -04 and 01b before judging `jars #15`
+@jars creativecompat creativedelight
+@sources feature_writeup/mixed_jars.md
+@tier T2
+@reviewed 2026-11-29
+> execute unless entity @e[type=minecraft:marker,tag=s5home] run summon minecraft:marker ~ ~ ~ {Tags:["s5home"]}
+sleep 2
+> data get entity @e[type=minecraft:marker,tag=s5home,limit=1] Pos
+capture S5H entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
+> forceload add {S5H1+384} {S5H3-16} {S5H1+432} {S5H3+48}
+sleep 3
+> fill {S5H1+409} {S5H2} {S5H3+5} {S5H1+414} {S5H2+2} {S5H3+7} minecraft:air
+> setblock {S5H1+410} {S5H2} {S5H3+6} create:fluid_tank
+> setblock {S5H1+413} {S5H2} {S5H3+6} create:fluid_tank
+sleep 2
+> data merge block {S5H1+410} {S5H2} {S5H3+6} {TankContent:{FluidName:"minecraft:water",Amount:4000}}
+> setblock {S5H1+412} {S5H2} {S5H3+6} create:fluid_pipe[east=true,west=true,north=false,south=false,up=false,down=false]
+> setblock {S5H1+411} {S5H2} {S5H3+6} create:mechanical_pump[facing=east]
+> setblock {S5H1+411} {S5H2+1} {S5H3+6} create:cogwheel[axis=x]
+> setblock {S5H1+410} {S5H2+1} {S5H3+6} create:creative_motor[facing=east]{ScrollValue:64}
+sleep 2
+> data get block {S5H1+411} {S5H2} {S5H3+6} Speed
+sleep 38
+> say JFP01c phase 1 pump east
+> data get block {S5H1+413} {S5H2} {S5H3+6} TankContent
+> data get block {S5H1+410} {S5H2} {S5H3+6} TankContent
+> setblock {S5H1+411} {S5H2} {S5H3+6} create:mechanical_pump[facing=west]
+sleep 40
+> say JFP01c phase 2 pump west
+> data get block {S5H1+413} {S5H2} {S5H3+6} TankContent
+> data get block {S5H1+410} {S5H2} {S5H3+6} TankContent
+> setblock {S5H1+410} {S5H2+1} {S5H3+6} minecraft:air
+count has the following block data: -?64\.0f$ >= 1
+reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|Invalid (block state|tag))
+look one phase ends with the far tank holding water; if neither does, the layout is at fault
+
+## SQ-MELT-17 | frozen decor (E1): snowy stone blocks melt into the plain block, same shape and facing
+@group A
+@commands A torch 2 from each, lit room: `immersive_weathering:snowy_stone_stairs[facing=east,half=top]`, `immersive_weathering:snowy_cobblestone_slab[type=top]`, `immersive_weathering:snowy_stone_brick_wall` between two stone brick walls, `immersive_weathering:snowy_stone_vertical_slab` (any type but the default), `immersive_weathering:snowy_chiseled_stone_bricks`. Probe each with `cdevtest state` every 20 s for 3 minutes
+@pass `minecraft:stone_stairs[facing=east,half=top]`, `minecraft:cobblestone_slab[type=top]`, `minecraft:stone_brick_wall` keeping its side connections, `quark:stone_vertical_slab` with the same type, `minecraft:chiseled_stone_bricks`; none becomes air or a full block
+@fails full stone where the stairs were: the stairs passed their random tick to the base state (`onRandomTick` same-state check); air: `meltProducts` row missing in the instance toml (old list) or the product mod absent; default facing: `withShared`
+@jars creativecompat
+@sources feature_writeup/melting.md feature_writeup/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@tier T2
+@reviewed 2026-11-28
+# written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build
+> forceload add 2192 2192 2300 2230
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> gamerule randomTickSpeed 3
+sleep 3
+> execute unless entity m17 run pbot spawn m17 2230 -60 2206 minecraft:overworld survival
+sleep 3
+pace 0.2
+> setblock 2200 -61 2200 immersive_weathering:snowy_stone_stairs[facing=east,half=top]
+> setblock 2202 -61 2200 minecraft:torch
+> setblock 2212 -61 2200 immersive_weathering:snowy_cobblestone_slab[type=top]
+> setblock 2214 -61 2200 minecraft:torch
+> setblock 2224 -61 2200 immersive_weathering:snowy_stone_vertical_slab[type=east]
+> setblock 2226 -61 2200 minecraft:torch
+> setblock 2236 -61 2200 immersive_weathering:snowy_chiseled_stone_bricks
+> setblock 2238 -61 2200 minecraft:torch
+> setblock 2247 -61 2200 minecraft:stone_brick_wall
+> setblock 2249 -61 2200 minecraft:stone_brick_wall
+> setblock 2248 -61 2200 immersive_weathering:snowy_stone_brick_wall
+> setblock 2248 -61 2202 minecraft:torch
+pace 2
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> cdevtest state 2248 -61 2200
+waitlog verb=state pos=2248,-61,2200 .*snowy_stone_brick_wall\[ 30
+capture WE0 verb=state pos=2248,-61,2200 .*snowy_stone_brick_wall\[east=(\w+)
+capture WW0 verb=state pos=2248,-61,2200 .*snowy_stone_brick_wall\[.*west=(\w+)
+# rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL was a missed random tick (tickwarp at randomTickSpeed 1000 did not reach the target), so the melt step is `cdevtest randomtick` on the cell box (no player needed, N random ticks per block) (MELT-17 also reads the wall's sides before the melt: the plain wall must keep exactly those, the row had assumed low on both)
+> cdevtest randomtick 2192 -62 2199 2300 -60 2213 2000
+waitlog \[cdevtest\] verb=randomtick .*done=1 180
+> execute if block 2200 -61 2200 minecraft:stone_stairs[facing=east,half=top] run say SQ-MELT-17-stairs
+> execute if block 2212 -61 2200 minecraft:cobblestone_slab[type=top] run say SQ-MELT-17-cobslab
+> execute if block 2224 -61 2200 quark:stone_vertical_slab[type=east] run say SQ-MELT-17-vslab
+> execute if block 2236 -61 2200 minecraft:chiseled_stone_bricks run say SQ-MELT-17-chiseled
+> execute if block 2248 -61 2200 minecraft:stone_brick_wall[east={WE0},west={WW0}] run say SQ-MELT-17-wall
+expect SQ-MELT-17-stairs$
+expect SQ-MELT-17-cobslab$
+expect SQ-MELT-17-vslab$
+expect SQ-MELT-17-chiseled$
+expect SQ-MELT-17-wall$
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> pbot remove m17
+
+## SQ-MELT-12 | Nether (G11): packed ice, cryosol, ice and snow melt on their own with no source; blue ice and permafrost only beside lava
+@group A
+@commands In the Nether on netherrack, far from lava (16+ blocks, no lava above or below): `setblock` `minecraft:packed_ice`, `immersive_weathering:cryosol`, `minecraft:ice`, `minecraft:blue_ice`, `immersive_weathering:permafrost`; a second `minecraft:blue_ice` with a lava source touching it. Probe every 20 s for 5 minutes
+@pass ice -> air within about 1 minute (melt tick every 15 to 25 ticks, chance 0.4); packed ice -> ice -> air, cryosol -> dirt, each step within about 1 minute (chance 0.4 per tick, the slow tier too, owner 2026-11-17); the lone blue ice and permafrost unchanged; the blue ice touching lava -> packed ice (then melts on as packed ice)
+@fails nothing melts: `onPlaced` hot path (packed ice has no random tick, it needs the placement schedule) or `hotMeltTickInterval 0`; lone blue ice melts: lava_only flag skipped in `isHot`
+@jars creativecompat
+@sources feature_writeup/melting.md feature_writeup/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@tier T2
+@reviewed 2026-11-26
+# written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; Nether platform at the roof as SQ-MELT-05; the hot path needs no random tick
+> execute in minecraft:the_nether run forceload add 0 0 47 31
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule randomTickSpeed 3
+> execute in minecraft:the_nether run fill 0 128 0 47 128 31 minecraft:stone
+> execute in minecraft:the_nether run fill 0 129 0 47 133 31 minecraft:air
+sleep 3
+> execute unless entity m12 run pbot spawn m12 8 129 24 minecraft:the_nether survival
+sleep 3
+pace 0.2
+> execute in minecraft:the_nether run setblock 2 129 4 minecraft:packed_ice
+> execute in minecraft:the_nether run setblock 6 129 4 immersive_weathering:cryosol
+> execute in minecraft:the_nether run setblock 10 129 4 minecraft:ice
+> execute in minecraft:the_nether run setblock 14 129 4 minecraft:blue_ice
+> execute in minecraft:the_nether run setblock 18 129 4 immersive_weathering:permafrost
+> execute in minecraft:the_nether run setblock 24 129 4 minecraft:blue_ice
+> execute in minecraft:the_nether run setblock 25 129 4 minecraft:lava
+> execute in minecraft:the_nether run setblock 25 129 3 minecraft:stone
+> execute in minecraft:the_nether run setblock 25 129 5 minecraft:stone
+> execute in minecraft:the_nether run setblock 26 129 4 minecraft:stone
+pace 2
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 600
+> execute in minecraft:the_nether unless block 2 129 4 minecraft:packed_ice run say SQ-MELT-12-packed
+> execute in minecraft:the_nether if block 6 129 4 minecraft:dirt run say SQ-MELT-12-cryosol
+> execute in minecraft:the_nether if block 10 129 4 minecraft:air run say SQ-MELT-12-ice
+> execute in minecraft:the_nether if block 14 129 4 minecraft:blue_ice run say SQ-MELT-12-blue_lone
+> execute in minecraft:the_nether if block 18 129 4 immersive_weathering:permafrost run say SQ-MELT-12-perma_lone
+> execute in minecraft:the_nether unless block 24 129 4 minecraft:blue_ice run say SQ-MELT-12-blue_lava
+expect SQ-MELT-12-packed$
+expect SQ-MELT-12-cryosol$
+expect SQ-MELT-12-ice$
+expect SQ-MELT-12-blue_lone$
+expect SQ-MELT-12-perma_lone$
+expect SQ-MELT-12-blue_lava$
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> pbot remove m12
+
+## SQ-MELT-14 | the End (G11): every source melts only touching blocks
+@group A
+@commands In the End on end stone (forceload): `minecraft:ice` with a torch 2 away (lit), the same with a torch touching; `minecraft:snow[layers=8]` with magma 2 away and another with magma touching; `minecraft:ice` with a `salt:salt_block` touching; `minecraft:packed_ice` with lava 2 away and another with lava touching. Probe every 20 s for 5 minutes
+@pass the ice with the torch at 2 and the snow with magma at 2 unchanged; the torch-touching ice -> water; the magma-touching snow gone at once on placement; the salted ice -> water; packed ice with lava at 2 unchanged, touching -> ice
+@fails reach in the End: `endContact` not read (`level.dimension() == Level.END`) or `endContactOnly` false
+@jars creativecompat
+@sources feature_writeup/melting.md feature_writeup/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@tier T2
+@reviewed 2026-11-26
+# written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; End platform of end stone at y 100 (the End has no seasons, no roof needed)
+> execute in minecraft:the_end run forceload add 0 0 63 47
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule randomTickSpeed 3
+> execute in minecraft:the_end run fill 0 100 0 63 100 47 minecraft:end_stone
+> execute in minecraft:the_end run fill 0 101 0 63 106 47 minecraft:air
+sleep 3
+> execute unless entity m14 run pbot spawn m14 30 101 40 minecraft:the_end survival
+sleep 3
+pace 0.2
+> execute in minecraft:the_end run setblock 4 101 4 minecraft:ice
+> execute in minecraft:the_end run setblock 5 101 4 minecraft:stone
+> execute in minecraft:the_end run setblock 6 101 4 minecraft:torch
+> execute in minecraft:the_end run setblock 4 101 12 minecraft:ice
+> execute in minecraft:the_end run setblock 5 101 12 minecraft:torch
+> execute in minecraft:the_end run setblock 4 101 20 minecraft:snow[layers=8]
+> execute in minecraft:the_end run setblock 5 101 20 minecraft:stone
+> execute in minecraft:the_end run setblock 6 101 20 minecraft:magma_block
+> execute in minecraft:the_end run setblock 4 101 28 minecraft:snow[layers=8]
+> execute in minecraft:the_end run setblock 5 101 28 minecraft:magma_block
+> execute in minecraft:the_end run setblock 24 101 4 minecraft:ice
+> execute in minecraft:the_end run setblock 25 101 4 salt:salt_block
+> execute in minecraft:the_end run setblock 24 101 12 minecraft:packed_ice
+> execute in minecraft:the_end run setblock 25 101 12 minecraft:stone
+> execute in minecraft:the_end run setblock 26 101 12 minecraft:lava
+> execute in minecraft:the_end run setblock 26 101 11 minecraft:stone
+> execute in minecraft:the_end run setblock 26 101 13 minecraft:stone
+> execute in minecraft:the_end run setblock 27 101 12 minecraft:stone
+> execute in minecraft:the_end run setblock 24 101 20 minecraft:packed_ice
+> execute in minecraft:the_end run setblock 25 101 20 minecraft:lava
+> execute in minecraft:the_end run setblock 25 101 19 minecraft:stone
+> execute in minecraft:the_end run setblock 25 101 21 minecraft:stone
+> execute in minecraft:the_end run setblock 26 101 20 minecraft:stone
+pace 2
+sleep 1
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> gamerule randomTickSpeed 1000
+> cdevtest tickwarp 4800
+waitlog verb=tickwarp end=done 600
+> gamerule randomTickSpeed 3
+> execute in minecraft:the_end if block 4 101 4 minecraft:ice run say SQ-MELT-14-torch2_ice
+> execute in minecraft:the_end unless block 4 101 12 minecraft:ice run say SQ-MELT-14-torch1_melted
+> execute in minecraft:the_end if block 4 101 20 minecraft:snow[layers=8] run say SQ-MELT-14-magma2_snow
+> execute in minecraft:the_end unless block 4 101 28 minecraft:snow run say SQ-MELT-14-magma1_snow_gone
+> execute in minecraft:the_end unless block 24 101 4 minecraft:ice run say SQ-MELT-14-salt_ice_melted
+> execute in minecraft:the_end if block 24 101 12 minecraft:packed_ice run say SQ-MELT-14-lava2_packed
+> execute in minecraft:the_end unless block 24 101 20 minecraft:packed_ice run say SQ-MELT-14-lava1_packed_stepped
+expect SQ-MELT-14-torch2_ice$
+expect SQ-MELT-14-torch1_melted$
+expect SQ-MELT-14-magma2_snow$
+expect SQ-MELT-14-magma1_snow_gone$
+expect SQ-MELT-14-salt_ice_melted$
+expect SQ-MELT-14-lava2_packed$
+expect SQ-MELT-14-lava1_packed_stepped$
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> pbot remove m14
+
+## SQ-MELT-18 | frozen decor (E1): frosty glass, pane, grass, fern, frost, thin ice, icicle
+@group A
+@commands A torch 2 from each: `immersive_weathering:frosty_glass`, `immersive_weathering:frosty_glass_pane` between two glass blocks, `immersive_weathering:frosty_grass` and `frosty_fern` on grass blocks, `immersive_weathering:frost` on a stone wall face, `immersive_weathering:thin_ice` on water, `immersive_weathering:icicle` hanging from stone. In the Nether: `immersive_weathering:thin_ice` on netherrack, no source. Probe every 20 s for 4 minutes
+@pass `minecraft:glass`, `minecraft:glass_pane` (connected east and west), `minecraft:grass`, `minecraft:fern`, frost -> air, thin ice -> `minecraft:water[level=0]`, icicle -> air; Nether thin ice -> air
+@fails a block unchanged: it does not random tick and no source tick found it (frost and icicle: check `isRandomlyTicking`; add to `extraRandomTickBlocks`); thin ice -> air in the Overworld: water rule in `productOf`
+@jars creativecompat
+@sources feature_writeup/melting.md feature_writeup/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@tier T2
+@reviewed 2026-11-28
+# written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; thin ice sits on a water block, the Nether control has no source
+# r1128g fix 2026-11-28: own cells at z 2236 and 2248 (was 2200 and 2212, shared with SQ-MELT-11 and -20); the icicle hangs in the air layer (stone -59, icicle -60, torch -60): at -61 it sat in the grass layer under stone with block light 0, and a torch melts only where its block light reaches
+> forceload add 2192 2228 2300 2256
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> gamerule randomTickSpeed 3
+sleep 3
+> execute unless entity m18 run pbot spawn m18 2230 -60 2242 minecraft:overworld survival
+sleep 3
+pace 0.2
+> setblock 2200 -61 2236 immersive_weathering:frosty_glass
+> setblock 2202 -61 2236 minecraft:torch
+> setblock 2211 -61 2236 minecraft:glass
+> setblock 2213 -61 2236 minecraft:glass
+> setblock 2212 -61 2236 immersive_weathering:frosty_glass_pane
+> setblock 2212 -61 2238 minecraft:torch
+> setblock 2224 -62 2236 minecraft:grass_block
+> setblock 2224 -61 2236 immersive_weathering:frosty_grass
+> setblock 2226 -61 2236 minecraft:torch
+> setblock 2236 -62 2236 minecraft:grass_block
+> setblock 2236 -61 2236 immersive_weathering:frosty_fern
+> setblock 2238 -61 2236 minecraft:torch
+> setblock 2200 -61 2247 minecraft:stone
+> setblock 2200 -61 2248 immersive_weathering:frost[north=true]
+> setblock 2202 -61 2248 minecraft:torch
+> setblock 2212 -62 2248 minecraft:water
+> setblock 2212 -61 2248 immersive_weathering:thin_ice
+> setblock 2214 -61 2248 minecraft:torch
+> setblock 2224 -59 2248 minecraft:stone
+> setblock 2224 -60 2248 immersive_weathering:icicle[thickness=tip,vertical_direction=down]
+> setblock 2226 -60 2248 minecraft:torch
+pace 2
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+# rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL was a missed random tick (tickwarp at randomTickSpeed 1000 did not reach the target), so the melt step is `cdevtest randomtick` on the cell box (no player needed, N random ticks per block)
+> cdevtest randomtick 2192 -62 2235 2300 -59 2249 2000
+waitlog \[cdevtest\] verb=randomtick .*done=1 180
+# r1128g judge: slow-tier ice and the icicle have no random tick; the source only schedules their melt tick (100 ticks apart, 5% for the slow tier), and cdevtest randomtick advances no game time, so the 2026-11-28 rewrite never reached them (tickwarp did on 2026-11-26): run game ticks too
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done 600
+> execute if block 2200 -61 2236 minecraft:glass run say SQ-MELT-18-glass
+> execute if block 2212 -61 2236 minecraft:glass_pane[east=true,west=true] run say SQ-MELT-18-pane
+> execute if block 2224 -61 2236 minecraft:grass run say SQ-MELT-18-grass
+> execute if block 2236 -61 2236 minecraft:fern run say SQ-MELT-18-fern
+> execute if block 2200 -61 2248 minecraft:air run say SQ-MELT-18-frost
+> execute if block 2212 -61 2248 minecraft:water[level=0] run say SQ-MELT-18-thin_ice
+> execute if block 2224 -60 2248 minecraft:air run say SQ-MELT-18-icicle
+> execute in minecraft:the_nether run forceload add 0 0 31 31
+> execute in minecraft:the_nether run fill 0 128 0 31 128 31 minecraft:stone
+> execute in minecraft:the_nether run fill 0 129 0 31 133 31 minecraft:air
+> execute unless entity m18n run pbot spawn m18n 8 129 24 minecraft:the_nether survival
+sleep 3
+> execute in minecraft:the_nether run setblock 4 129 4 immersive_weathering:thin_ice
+> execute in minecraft:the_nether run cdevtest randomtick 0 128 0 31 130 31 1500
+waitlog \[cdevtest\] verb=randomtick .*done=1 120
+> execute in minecraft:the_nether if block 4 129 4 minecraft:air run say SQ-MELT-18-nether_thin_ice
+expect SQ-MELT-18-glass$
+expect SQ-MELT-18-pane$
+expect SQ-MELT-18-grass$
+expect SQ-MELT-18-fern$
+expect SQ-MELT-18-frost$
+expect SQ-MELT-18-thin_ice$
+expect SQ-MELT-18-icicle$
+expect SQ-MELT-18-nether_thin_ice$
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> pbot remove m18
+> pbot remove m18n
+
+## SQ-MELT-16 | magma-like blocks (G11): Molten Nether Bricks melt snow like magma
+@group A
+@commands Boot log: `[melting] random ticks on for N extra blocks` (10 with Immersive Weathering and Architect's Palette) and `[melting] tags:` (magma 2). `architects_palette:molten_nether_bricks` on stone; `minecraft:snow[layers=4]` placed 2 away; `minecraft:snow[layers=8]` 3 away; `minecraft:packed_ice` 2 away. Probe every 20 s for 5 minutes
+@pass the snow at 2 is air at once; the snow at 3 loses layers one at a time; the packed ice -> ice within about 10 minutes (slow chance, slowMagmaRange 2); the source-driven fire line of the boot log names the bricks (light 3)
+@fails snow at 2 kept: the bricks are not in the magma tag (`architects_palette` guard) or not random ticking (`extraRandomTickBlocks` in the instance toml is the old list)
+@jars creativecompat
+@sources feature_writeup/melting.md feature_writeup/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@tier T2
+@reviewed 2026-11-26
+# written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; snow 2 away goes at once, so it is read after 1200 ticks
+> forceload add 2192 2192 2300 2230
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> gamerule randomTickSpeed 3
+sleep 3
+> execute unless entity m16 run pbot spawn m16 2210 -60 2206 minecraft:overworld survival
+sleep 3
+pace 0.2
+> setblock 2200 -61 2200 architects_palette:molten_nether_bricks
+> setblock 2202 -61 2200 minecraft:snow[layers=4]
+> setblock 2202 -60 2200 minecraft:glass
+> setblock 2197 -61 2200 minecraft:snow[layers=8]
+> setblock 2197 -60 2200 minecraft:glass
+> setblock 2200 -61 2202 minecraft:packed_ice
+> setblock 2200 -60 2202 minecraft:glass
+pace 2
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> gamerule randomTickSpeed 1000
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 600
+> execute if block 2202 -61 2200 minecraft:air run say SQ-MELT-16-snow2_air
+> cdevtest tickwarp 9000
+waitlog verb=tickwarp end=done 600
+> gamerule randomTickSpeed 3
+> execute unless block 2197 -61 2200 minecraft:snow[layers=8] run say SQ-MELT-16-snow3_melting
+> execute unless block 2200 -61 2202 minecraft:packed_ice run say SQ-MELT-16-packed_stepped
+expect SQ-MELT-16-snow2_air$
+expect SQ-MELT-16-snow3_melting$
+expect SQ-MELT-16-packed_stepped$
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> pbot remove m16
+
+## SQ-MELT-15 | no ordinary fire in the End (G11): flint and steel, fire charge, setblock, lava spread refused; soul fire allowed; old fire goes out
+@group A
+@commands In the End (forceload), a survival bot or `execute as` a player: flint and steel on end stone; a fire charge from a dispenser at end stone; `setblock ~ ~1 ~ minecraft:fire` on netherrack placed there; a lava source beside planks for 5 minutes at `randomTickSpeed 100`; `setblock` `minecraft:soul_fire` on soul sand. Then `[melting] endNoFire = false` (restart), `setblock minecraft:fire` on netherrack, `endNoFire = true` again (restart), probe that block for 30 s. Overworld control: flint and steel on netherrack
+@pass End: no `minecraft:fire` block ever appears (`execute if block` false after each), the planks never burn; soul fire stays; the old fire is air within 2 s of the restart's first tick; Overworld fire lights; no ERR naming `EndFireMixin` and no mixin apply failure in latest.log
+@fails fire appears: `EndFireMixin` not applied (SRG `m_6933_`) or `refusesFire` dimension check; soul fire refused: the check reads a tag instead of `Blocks.FIRE`; old fire stays: the scheduled tick check in `Melting.onScheduledTick`
+@jars creativecompat
+@sources feature_writeup/melting.md feature_writeup/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@tier T2
+@reviewed 2026-11-26
+# written 2026-11-26 (r1126q writer-5): the End half of melting.md 1 (no minecraft:fire in the End, endNoFire in Compat's toml since the wave 2 carve): `setblock`, flint and steel, a fire charge dispenser and lava beside planks refused, soul fire stays; then `endNoFire = false` (restart) lets a placed fire stand, `true` again (restart) clears it. The Overworld control is a fake player's flint and steel on netherrack at 2400 -61 2400. The old fire is checked on the first tick after the restart (the End chunk is forceloaded)
+> execute in minecraft:the_end run forceload add 0 0 63 47
+> gamerule doFireTick true
+> gamerule doMobSpawning false
+> gamerule randomTickSpeed 100
+> execute in minecraft:the_end run fill 0 100 0 63 100 47 minecraft:end_stone
+> execute in minecraft:the_end run fill 0 101 0 63 106 47 minecraft:air
+> forceload add 2400 2400 2415 2415
+sleep 3
+> execute unless entity m15 run pbot spawn m15 30 101 40 minecraft:the_end survival
+sleep 3
+> execute in minecraft:the_end run setblock 4 101 4 minecraft:fire
+> execute in minecraft:the_end run setblock 8 100 4 minecraft:soul_sand
+> execute in minecraft:the_end run setblock 8 101 4 minecraft:soul_fire
+> clear m15
+> pbot hold m15 minecraft:flint_and_steel 1
+> pbot use m15 12 100 4 up
+> execute in minecraft:the_end run setblock 16 101 4 minecraft:dispenser[facing=east]{Items:[{Slot:0b,id:"minecraft:fire_charge",Count:3b}]}
+> execute in minecraft:the_end run setblock 16 102 4 minecraft:redstone_block
+> execute in minecraft:the_end run setblock 20 101 4 minecraft:oak_planks
+> execute in minecraft:the_end run setblock 21 101 4 minecraft:lava
+> execute in minecraft:the_end run setblock 21 101 3 minecraft:glass
+> execute in minecraft:the_end run setblock 21 101 5 minecraft:glass
+> execute in minecraft:the_end run setblock 22 101 4 minecraft:glass
+> execute in minecraft:the_end run setblock 30 100 4 minecraft:netherrack
+sleep 2
+> execute in minecraft:the_end if block 4 101 4 minecraft:air run say SQ-MELT-15-setblock_refused
+> execute in minecraft:the_end if block 8 101 4 minecraft:soul_fire run say SQ-MELT-15-soul_fire_stays
+> execute in minecraft:the_end if block 12 101 4 minecraft:air run say SQ-MELT-15-flint_refused
+> execute in minecraft:the_end if block 17 101 4 minecraft:air run say SQ-MELT-15-charge_refused
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done 600
+> execute in minecraft:the_end if block 20 101 4 minecraft:oak_planks run say SQ-MELT-15-planks_stay
+> setblock 2400 -61 2400 minecraft:netherrack
+> cdevtest use 2400 -61 2400 held=minecraft:flint_and_steel face=up
+> cdevtest state 2400 -60 2400
+waitlog verb=state .*done=1 30
+expect SQ-MELT-15-setblock_refused$
+expect SQ-MELT-15-soul_fire_stays$
+expect SQ-MELT-15-flint_refused$
+expect SQ-MELT-15-charge_refused$
+expect SQ-MELT-15-planks_stay$
+expect verb=state pos=2400,-60,2400 state="?minecraft:fire
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml melting endNoFire false
+restart
+sleep 10
+> execute in minecraft:the_end run forceload add 0 0 63 47
+sleep 3
+> execute in minecraft:the_end run setblock 30 101 4 minecraft:fire
+sleep 2
+> execute in minecraft:the_end if block 30 101 4 minecraft:fire run say SQ-MELT-15-fire_allowed_when_off
+expect SQ-MELT-15-fire_allowed_when_off$
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml melting endNoFire true
+restart
+sleep 10
+> execute in minecraft:the_end run forceload add 0 0 63 47
+sleep 3
+> execute in minecraft:the_end if block 30 101 4 minecraft:air run say SQ-MELT-15-old_fire_gone
+expect SQ-MELT-15-old_fire_gone$
+bootreject EndFireMixin.*(error|failed|exception)|Mixin apply failed
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> execute in minecraft:the_end run fill 0 100 0 63 106 47 minecraft:air
+
+## SQ-MELT-23 | melting still works under the new tag namespace
+@group A
+@commands block tag dumps `/cdevtest tag block creativecompat:melting/salt`, `/fire`, `/saltable`, `/meltable` and the biome tag `/cdevtest tag biome creativecompat:melting/hot` (a biome tag, not a block tag); salt block beside ice and snow with `gamerule randomTickSpeed 3`; grep latest.log for `[melting] tags:`
+@pass the block tag dumps are non-empty with the same counts as before the move (compare SQ-MELT-09 / -16), the biome tag non-empty; `[melting] tags:` line present; ice and snow beside salt melt; `/cdevtest tag block creativecommon:melting/salt` is empty or absent; `creativecommon.tooltip.saltable` key unused
+@fails `kubejs/data/creativecompat/kubejs/tags/melting_tags.js` not loaded (data script path), `block_dict.js` `b.t_melt_*` values still naming the old namespace
+@jars creativecommon creativecompat creativedelight
+@sources feature_writeup/melting.md feature_writeup/plan_wave2_publish.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@tier T2
+@reviewed 2026-11-25
+@absent creativecompat:melting/salt creativecompat:melting/fire creativecompat:melting/saltable creativecompat:melting/hot (tags added 2026-11-24, after the last /dumpall)
+# r1124gate (2026-11-24, runner-4): counts from the 2026-11-19 tag dump (creativecommon:melting/*: salt 40, fire 123,
+# saltable 44, meltable 35) and the r1124 boot line; melting/hot is a BIOME tag (block_dict t_melt_hot_biomes), read as kind biome.
+# Area x 2400 to 2431, z 2000 to 2031 (clear of the other MELT rows); bot m23 keeps it random-ticking.
+# r1125pub BF-FIX (2026-11-25): +7 meltable, saltable and ultra-warm instant since the Snow! Real Magic fold-in (melting_tags.js adds its 7 snowy blocks when the mod is loaded)
+bootexpect \[melting\] tags: 42 meltable, 11 slow, 40 salt, 123 fire, 1 lava, 15 ultra-warm instant, 51 saltable, 2 keeps snow, 2 magma
+> cdevtest tag block creativecompat:melting/salt
+> cdevtest tag block creativecompat:melting/fire
+> cdevtest tag block creativecompat:melting/saltable
+> cdevtest tag block creativecompat:melting/meltable
+> cdevtest tag biome creativecompat:melting/hot
+> cdevtest tag block creativecommon:melting/salt
+> cdevtest tag block creativecommon:melting/fire
+waitlog verb=tag kind=block tag=creativecommon:melting/fire n= 20
+expect verb=tag kind=block tag=creativecompat:melting/salt n=40 ids=\S*salt:salt_block
+expect verb=tag kind=block tag=creativecompat:melting/fire n=123 ids=\S*architects_palette:molten_nether_bricks
+expect verb=tag kind=block tag=creativecompat:melting/saltable n=51 ids=\S*minecraft:ice\b
+expect verb=tag kind=block tag=creativecompat:melting/meltable n=42 ids=
+expect verb=tag kind=biome tag=creativecompat:melting/hot n=[1-9]\d* ids=
+expect verb=tag kind=block tag=creativecommon:melting/salt n=0 ids=-
+expect verb=tag kind=block tag=creativecommon:melting/fire n=0 ids=-
+shell ! unzip -p mods/creativecommon-*.jar assets/creativecommon/lang/en_us.json | grep -n "tooltip.saltable"
+shell unzip -p mods/creativecompat-*.jar assets/creativecompat/lang/en_us.json | grep -q "creativecompat.tooltip.saltable"
+> forceload add 2400 2000 2431 2031
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> gamerule randomTickSpeed 3
+sleep 3
+> execute unless entity m23 run pbot spawn m23 2416 -60 2026 minecraft:overworld survival
+sleep 3
+> setblock 2405 -61 2005 salt:salt_block
+> setblock 2406 -61 2005 minecraft:ice
+> setblock 2404 -61 2005 minecraft:snow_block
+> setblock 2405 -61 2006 minecraft:snow[layers=3]
+> setblock 2420 -62 2005 minecraft:stone
+> setblock 2420 -61 2005 architects_palette:molten_nether_bricks
+> setblock 2422 -61 2005 minecraft:snow[layers=2]
+> setblock 2420 -61 2008 minecraft:ice
+sleep 1
+reject ^(?!.*Error parsing recipe).*(Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> gamerule randomTickSpeed 1000
+sleep 120
+> gamerule randomTickSpeed 3
+> execute if block 2406 -61 2005 minecraft:water[level=0] run say SQ-MELT-23-salt_ice_water
+> execute if block 2404 -61 2005 minecraft:air run say SQ-MELT-23-salt_snowblock_air
+> execute if block 2405 -61 2006 minecraft:air run say SQ-MELT-23-salt_layer_air
+> execute if block 2405 -61 2005 salt:salt_block run say SQ-MELT-23-salt_kept
+> execute if block 2422 -61 2005 minecraft:air run say SQ-MELT-23-molten_snow2_air
+> execute if block 2420 -61 2008 minecraft:water run say SQ-MELT-23-molten_ice3_water
+expect SQ-MELT-23-salt_ice_water$
+expect SQ-MELT-23-salt_snowblock_air$
+expect SQ-MELT-23-salt_layer_air$
+expect SQ-MELT-23-salt_kept$
+expect SQ-MELT-23-molten_snow2_air$
+expect SQ-MELT-23-molten_ice3_water$
+> forceload remove 2400 2000 2431 2031
+look tag counts match the pre-move dump (salt 40, fire 123, saltable 44, meltable 35); the old creativecommon tags are empty; salt and Molten Nether Bricks melt as SQ-MELT-01 / -02 (the bootexpect counts may move when a mod adds members: compare with the r1124 boot line)
+
+## SQ-MELT-21 | carry-over, merge: old Common [melting] copied into an existing Compat toml without [melting]
+@group A (full pack, fixture tomls)
+@commands before boot put `old_creativecommon-common.toml` (saltRange 2, endNoFire false) as `config/creativecommon-common.toml` and `compat_without_melting.toml` as `config/creativecompat-common.toml`; boot; read both files and the log
+@pass `config/creativecompat-common.toml` `[melting]` has saltRange = 2 and endNoFire = false; `config/creativecommon-common.toml` has no `[melting]` after the boot; latest.log has `[swaps] config sections [melting] merged`; no WARN naming `[melting]`; no `Missing`, `missing registry` or `unknown` line naming `creativecommon:glass_shards` or `creativecommon:melting`
+@fails `MovedKeys.mergeSections` in Compat (runs before the config registers); Common still declaring `[melting]` (should have dropped it); a loot modifier id left in a saved list
+@jars creativecommon creativecompat creativedelight
+@sources feature_writeup/melting.md feature_writeup/plan_wave2_publish.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@tier T2
+@reviewed 2026-11-25
+# r1124gate (2026-11-24, runner-4): self-contained; the pack copies are kept as *.melt21bak and put back at the end
+# (Common's config watcher reloads them on the running server). Fixtures: tools/scratch_query/fixtures/wave2_carry/.
+edit cp config/creativecommon-common.toml config/creativecommon-common.toml.melt21bak; cp config/creativecompat-common.toml config/creativecompat-common.toml.melt21bak; cp "$INST/tools/scratch_query/fixtures/wave2_carry/old_creativecommon-common.toml" config/creativecommon-common.toml && cp "$INST/tools/scratch_query/fixtures/wave2_carry/compat_without_melting.toml" config/creativecompat-common.toml && ! grep -qE "^[[:space:]]*\[melting" config/creativecompat-common.toml
+restart
+bootexpect \[swaps\] config sections \[melting\] merged from creativecommon-common\.toml into creativecompat-common\.toml
+bootreject \[swaps\] config sections \[melting\] carried over
+bootreject still has sections that moved|could not (merge|carry) config sections
+bootreject WARN\].*\[melting\]
+bootreject ^(?=.*([Mm]issing|[Uu]nknown)).*creativecommon:(glass_shards|melting)
+shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativecompat-common.toml | grep -E "^[[:space:]]*(saltRange|fireRange|meltChance|endNoFire|enabled) ="
+shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativecompat-common.toml | grep -qE "^[[:space:]]*saltRange = 2[[:space:]]*$"
+shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativecompat-common.toml | grep -qE "^[[:space:]]*endNoFire = false[[:space:]]*$"
+shell ! grep -nE "^[[:space:]]*\[melting" config/creativecommon-common.toml
+shell cp config/creativecompat-common.toml config/creativecompat-common.toml.melt21 && cp config/creativecommon-common.toml config/creativecommon-common.toml.melt21 && cp config/creativecommon-common.toml.melt21bak config/creativecommon-common.toml && cp config/creativecompat-common.toml.melt21bak config/creativecompat-common.toml
+look merged line names [melting]; the Compat [melting] keys printed show saltRange = 2, endNoFire = false (the carried files are kept as *.melt21)
+
+## SQ-MELT-22 | carry-over, new file: no Compat toml, Common's [melting] carried whole
+@group A (full pack, fixture tomls)
+@commands as SQ-MELT-21 but only `old_creativecommon-common.toml` is put in `config/` (no `creativecompat-common.toml`)
+@pass Compat's new toml has `[melting]` with saltRange = 2 and endNoFire = false; Common's file has no `[melting]`; latest.log has `[swaps] config sections [melting] carried over`; no `Missing` / `missing registry` line naming `creativecommon:glass_shards`
+@fails `MovedKeys.carrySections` (new-file path)
+@jars creativecommon creativecompat creativedelight
+@sources feature_writeup/melting.md feature_writeup/plan_wave2_publish.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@tier T2
+@reviewed 2026-11-25
+# r1124gate (2026-11-24, runner-4): as SQ-MELT-21, Compat's toml removed before the boot (backups *.melt22bak)
+edit cp config/creativecommon-common.toml config/creativecommon-common.toml.melt22bak; cp config/creativecompat-common.toml config/creativecompat-common.toml.melt22bak; cp "$INST/tools/scratch_query/fixtures/wave2_carry/old_creativecommon-common.toml" config/creativecommon-common.toml && rm -f config/creativecompat-common.toml
+restart
+bootexpect \[swaps\] config sections \[melting\] carried over from creativecommon-common\.toml to creativecompat-common\.toml
+bootreject \[swaps\] config sections \[melting\] merged
+bootreject still has sections that moved|could not (merge|carry) config sections
+bootreject ^(?=.*([Mm]issing|[Uu]nknown)).*creativecommon:glass_shards
+shell test -f config/creativecompat-common.toml && echo COMPAT-TOML-CREATED
+shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativecompat-common.toml | grep -E "^[[:space:]]*(saltRange|fireRange|meltChance|endNoFire|enabled) ="
+shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativecompat-common.toml | grep -qE "^[[:space:]]*saltRange = 2[[:space:]]*$"
+shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativecompat-common.toml | grep -qE "^[[:space:]]*endNoFire = false[[:space:]]*$"
+shell ! grep -nE "^[[:space:]]*\[melting" config/creativecommon-common.toml
+shell cp config/creativecompat-common.toml config/creativecompat-common.toml.melt22 && cp config/creativecommon-common.toml config/creativecommon-common.toml.melt22 && cp config/creativecommon-common.toml.melt22bak config/creativecommon-common.toml && cp config/creativecompat-common.toml.melt22bak config/creativecompat-common.toml
+look carried-over line names [melting]; COMPAT-TOML-CREATED; the printed Compat [melting] keys show saltRange = 2, endNoFire = false
+
+## SQ-MELT-24 | End refuses fire with Compat's EndFireMixin (enable key `[mixins] endFire`) and `[melting] endNoFire`
+@group A
+@commands in the End place a torch-lit fire block (`setblock ~ ~ ~ minecraft:fire`) and flint-and-steel it with a bot; then `qrun.py toml config/creativecompat-common.toml melting endNoFire false` and repeat
+@pass endNoFire true: no fire in the End and no sound; false: fire is placed; latest.log has no `EndFireMixin` apply error
+@fails `EndFireMixin` is in Compat's `mixin/`, listed in `MixinSwitches` as `EndFireMixin` (toml key `[mixins] endFire`, `MixinSwitches.key`: the name without `Mixin`, first letter lower case); a false `endFire` skips it; `Melting.onScheduledTick` removal of fire already there
+@jars creativecommon creativecompat creativedelight
+@sources feature_writeup/melting.md feature_writeup/plan_wave2_publish.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@tier T2
+@reviewed 2026-11-25
+# r1124gate (2026-11-24, runner-4): End void spot x 200 to 215, z 200 to 215, y 64 (clear of the main island); the
+# setblock refusal reads "Could not set the block"; cdevtest use = a fake player of the End with flint and steel.
+# endNoFire is set by a restart each way so the row does not depend on SQ-MELT-21/-22's carried values.
+bootreject (?i)^(?=.*EndFireMixin).*(apply failed|InvalidInjection|exception|could not)
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml melting endNoFire true
+restart
+> execute in minecraft:the_end run forceload add 200 200 215 215
+sleep 5
+> execute in minecraft:the_end run fill 200 63 200 215 63 215 minecraft:end_stone
+> execute in minecraft:the_end run setblock 210 63 210 minecraft:soul_soil
+> execute in minecraft:the_end run setblock 204 64 204 minecraft:fire
+> execute in minecraft:the_end run setblock 210 64 210 minecraft:soul_fire
+> cdevtest use 206 63 206 held=minecraft:flint_and_steel face=up dim=minecraft:the_end
+sleep 3
+> execute in minecraft:the_end if block 204 64 204 minecraft:air run say SQ-MELT-24-on_setblock_refused
+> execute in minecraft:the_end if block 206 64 206 minecraft:air run say SQ-MELT-24-on_flint_refused
+> execute in minecraft:the_end if block 210 64 210 minecraft:soul_fire run say SQ-MELT-24-on_soulfire_kept
+expect Could not set the block
+expect SQ-MELT-24-on_setblock_refused$
+expect SQ-MELT-24-on_flint_refused$
+expect SQ-MELT-24-on_soulfire_kept$
+> execute in minecraft:the_end run forceload remove 200 200 215 215
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml melting endNoFire false
+restart
+shell grep -nE "^[[:space:]]*endNoFire = false" config/creativecompat-common.toml
+> execute in minecraft:the_end run forceload add 200 200 215 215
+sleep 5
+> execute in minecraft:the_end run gamerule doFireTick false
+> execute in minecraft:the_end run setblock 204 64 204 minecraft:fire
+> cdevtest use 208 63 206 held=minecraft:flint_and_steel face=up dim=minecraft:the_end
+sleep 3
+> execute in minecraft:the_end if block 204 64 204 minecraft:fire run say SQ-MELT-24-off_setblock_fire
+> execute in minecraft:the_end if block 208 64 206 minecraft:fire run say SQ-MELT-24-off_flint_fire
+expect SQ-MELT-24-off_setblock_fire$
+expect SQ-MELT-24-off_flint_fire$
+> execute in minecraft:the_end run fill 200 64 200 215 64 215 minecraft:air
+> execute in minecraft:the_end run forceload remove 200 200 215 215
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml melting endNoFire true
+restart
+look endNoFire true: setblock refused, flint and steel placed nothing, soul fire kept; false: both fires placed; sound by hand only (not judged here)
+
+## SQ-RFX-33 | boot on the P4 jars: recipe, tag and can food dumps unchanged, no dict error
+@group A
+@commands Boot on the P4 Common, Compat and Delight jars; `/dumpall`; `python3 $INST/tools/dump_diff.py recipes|tags|food $INST/kubejs/exported kubejs/exported`
+@pass no `[block_dict] Missing/invalid` line naming a new pass-through key, no `ReferenceError`, `is not defined` or `Cannot read property` from `neoCraftHelper.js`, `create_salting.js`, `passthrough_tags.js` or a `can_types.js`; `[salt] Create salting: N mixes added, M ... removed` as before; `[cans] registered N generated cans` with no `could not register`; recipe count and ids the same as the pack dump (the Create salting mixes and the Barbeque's skewering and Farmer's Delight axe salvaging recipes among them); every `creativecompat:passthrough*` block tag the same (Power Grid and Snow! Real Magic! entries aside); every `canned_` food keeps its nutrition, saturation, remainder and effects (effects capped at level I aside)
+@fails a dict key that resolves to nothing: the tag, recipe or effect drops out (an `ONLY_BASE` line or a can with fewer effects); `global.effect` undefined in a `can_types.js`: Creative Delight's startup pack ran before Common's dicts (JarStartupScripts order); `R.AXE` undefined in salvaging recipes: the NCH getter is missing or forPack did not copy it
+@jars creativecommon creativecompat creativedelight
+@sources development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib kubejs/data/creativedelight/kubejs/salt/create_salting.js kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js development/creativeDelight/src/main/resources/kubejs_startup tools/gen_can_types.py
+@tier T2
+@reviewed 2026-11-28
+bootexpect \[cans\] registered \d+ generated cans
+kjsreject (ReferenceError|is not defined|Cannot read property).*(neoCraftHelper|create_salting|passthrough_tags|can_types)
+bootreject \[block_dict\] Missing/invalid block IDs
+> dumpall
+waitlog \[dumpall\] (all \d+ dumps done|\d+/\d+ (dumps )?ok) 900
+shell for k in recipes tags food; do echo "== $k"; python3 "$INST/tools/dump_diff.py" $k "$INST/kubejs/exported" kubejs/exported | tail -30; done; true
+# rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the instance dump is the 2026-11-17 base, older than later removals, so ONLY_BASE canned_* lines are cans removed since (golden honey bottle and milk bucket 2026-11-22, the roll medley cans) and the passthrough tag gained snowrealmagic layers; the asserts ignore those two causes and still fail on a changed or new canned entry or any other passthrough drift
+# BF-FIX r1128q 2026-11-29: both asserts failed on baseline drift, not on this change: (1) all 335 canned_* foods CHANGED against the 2026-11-21 instance dump, 333 only in name, sol and tags (later commits), 2 in effects (Canned Raw Lionfish Nausea, Canned Enchanted Golden Moss Clump Water Breathing: amplifier 2 -> 0, the documented cap of same-at-every-level effects at level I, changelog "Effects that work the same at every level"); (2) passthrough tags lost powergrid:zap_projectile because the s55 jar set has no Power Grid jar -> the food assert compares only nutrition, saturation, remainder and effects of canned_* foods (a base amplifier above 0 that became 0 counts as the level-I cap), fails on any other change or a new can; the tag assert also ignores powergrid entries. Passes on the r1128q s55 dumps (335 compared, 0 bad); no /dumpall of the instance needed
+shell python3 -I -c "import json,sys; L=lambda p:{f['id']:f for f in json.load(open(p+'/food/foods.json'))['foods'] if ':canned_' in f['id']}; b,n=L(sys.argv[1]),L(sys.argv[2]); E=lambda es,ref:sorted((e['effect'],0 if ref is not None and e.get('amplifier',0)>0 and ref.get(e['effect'],-1)==0 else e.get('amplifier',0),e.get('seconds'),e.get('chance')) for e in (es or [])); bad=[i for i in n if i not in b or any(b[i].get(k)!=n[i].get(k) for k in ('nutrition','saturationModifier','remainder')) or E(b[i].get('effects'),{e['effect']:e.get('amplifier',0) for e in (n[i].get('effects') or [])})!=E(n[i].get('effects'),None)]; [print('BAD',i) for i in bad]; print('canned compared',len(n),'bad',len(bad)); sys.exit(1 if bad else 0)" "$INST/kubejs/exported" kubejs/exported
+shell ! python3 "$INST/tools/dump_diff.py" tags "$INST/kubejs/exported" kubejs/exported | grep -E 'creativecompat:passthrough' | grep -v snowrealmagic | grep -v powergrid
+look the recipe and tag diffs: RECIPES_SAME and TAGS_SAME, or every line explained by a jar built after the pack dump (none from this change). Expected from later commits in the installed jars: the 12 wood composters moved `creativecommon:<wood>_composter` -> `creativedelight:<wood>_composter` (plan_wave2_publish.md W2-9) and `creativecompat:weathered_cardboard_box` -> `creativeengineering:weathered_cardboard_box`; their recipe and tag lines are not this change
+
+## SQ-TP-30 | changed config numbers (server half; ConfigSyncPacket to a client is CQ)
+@group A
+@commands whole mod: run the phase rows that use `tempad-common.toml` numbers with changed values (`qrun.py toml` in `tempad-common.toml`: `[timedoor] cost_per_door=10`, `[timedoor] time_in_world=100`, `[tempad] capacity=2000`); restart
+@pass door cost, door life (5 s) and Tempad capacity follow the toml; the client shows the same values (ConfigSyncPacket)
+@fails `CommonConfig` key names against upstream's; sync packet
+@jars creativecompat tempad
+@sources feature_writeup/immersive_portals.md
+@tier T2
+@reviewed 2026-11-16
+@from batches/r1107tp/a3.qb
+@absent tempad:default (Tempad app / macro / location-provider ids, not registry entries)
+> ztp setchr qa 0 6000
+waitlog \[ztp\] setchr 20
+expect \[ztp\] setchr slot 0 tempad:tempad inserted 2000 now 2000
+> ztp locs qa
+> kill @e[type=tempad:timedoor]
+> ztp open qa tempad:default Far East
+waitlog \[ztp\] open 20
+expect chronons 2000 -> 1990
+> ztp doors
+waitlog \[ztp\] doors total 20
+expect \[ztp\] door minecraft:overworld 0\.50 -60\.00 3\.50 .* age \d+ closing \d+ .*original true
+> cdevtest tickwarp 120
+waitlog verb=tickwarp end=done 30
+> ztp doors
+waitlog \[ztp\] doors total 20
+expect \[ztp\] doors total 0
+
+## SQ-TP-27 | 
+@group A
+@commands whole mod: `/cdevtest rdetail tempad:` (every `tempad:` recipe); `/give` every `tempad:` item; check the creative tab; `allow_location_saving=false`, restart, open New Location
+@pass every recipe loads, none with a missing tag; every item has a name (no `item.tempad.` key in a hover on the client, CQ-TP-15); with saving off the New Location app is gone from the app bar (and its hotkey opens nothing)
+@fails translator tag maps; `CommonConfig.allowLocationSaving` gate in `ModApps` / `NewLocationApp`
+@jars creativecompat tempad
+@sources feature_writeup/immersive_portals.md
+@tier T2
+@reviewed 2026-11-16
+@absent tempad:new_location (Tempad app / macro / location-provider ids, not registry entries)
+> pbot spawn qa 0 -60 0 minecraft:overworld creative
+sleep 3
+> cdevtest rdetail tempad: max=500
+waitlog verb=rdetail (done=1|error=) 60
+reject verb=rdetail .*done=0
+# judge-12, 2026-11-18: blank cells of a shaped recipe print 'empty' (timedoor_projector, chronon_generator); parse errors are the shell count
+> give qa tempad:location_card
+> give qa tempad:card_wallet
+> give qa tempad:time_steel
+> give qa tempad:knowledge_projector
+> give qa tempad:new_location_upgrade
+> give qa tempad:player_teleport_upgrade
+> give qa tempad:knowledge_repository_upgrade
+> give qa tempad:timedoor_projector
+> give qa tempad:timedoor_marker
+> give qa tempad:chronon_cell
+> give qa tempad:chronon_generator
+> give qa tempad:location_broadcaster
+> give qa tempad:tempad
+> give qa tempad:chronomark
+> give qa tempad:chronon_battery
+> give qa tempad:chronometer
+> give qa tempad:time_twister
+> give qa tempad:workstation
+> give qa tempad:metronome
+> give qa tempad:screening_device
+> give qa tempad:creative_chronometer
+count Gave 1 +\[ >= 21
+reject Unknown item 'tempad:
+> cdevtest reg item ^tempad:
+waitlog verb=reg kind=item regex=\S+ n= 20
+shell grep -hcE "Error parsing recipe.*tempad|Couldn't load .*tempad" logs/latest.log; grep -hE "verb=reg kind=item regex=\S+ n=" logs/latest.log | tail -1
+> pbot remove qa
+> pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
+sleep 3
+> clear qa
+> item replace entity qa hotbar.0 with tempad:tempad
+shell f=config/tempad-common.toml; sed 's/^allow_location_saving = true/allow_location_saving = false/' $f > $f.new && cat $f.new > $f && rm $f.new; grep -E "^allow_location_saving" $f
+sleep 6
+> ztp apps qa
+waitlog \[ztp\] apps 20
+expect \[ztp\] apps tempad:settings tempad:teleport$
+> ztp openapp qa tempad:new_location
+> ztp menu qa
+waitlog \[ztp\] menu 20
+expect \[ztp\] menu none\(inventory\)
+shell f=config/tempad-common.toml; sed 's/^allow_location_saving = false/allow_location_saving = true/' $f > $f.new && cat $f.new > $f && rm $f.new
+reject \[ztp\] (error|unknown subcommand)
+look shell: 0 recipe parse errors; reg n= equals the 21 given items plus any block-only ids; a give count under 21 names a missing item; if apps still lists tempad:new_location the watcher missed the write: set allow_location_saving = false before a boot (r1107tp a4)
+
+## SQ-TP-22 | 
+@group A
+@commands fixes 2 and 2b: `qrun.py toml` `tempad-common.toml` `allow_intradimensional_travel=false`, restart, Teleport to a same-dimension location; set it back, add a scratch datapack tag `data/tempad/tags/dimension_type/intradimensional_travel_not_supported.json` with `minecraft:overworld`, `/reload`, try again; set `allow_interdimensional_travel=false`, try a Nether location; give the scratch tag file to `leaving_not_supported` and then `entering_not_supported` and try the Nether location each time
+@pass no door opens in any of the five cases, chronons unchanged; latest.log has no exception; the message text is checked in CQ-TP-12
+@fails `TimedoorEntity.getTimedoor` gates; dimension-type tag folder name on 1.19.2
+@jars creativecompat tempad
+@sources feature_writeup/immersive_portals.md
+@tier T2
+@reviewed 2026-11-16
+@absent tempad:default (Tempad app / macro / location-provider ids, not registry entries)
+# needs the SQ-TP-04 locations and bot qa; toml edits are written in place (cat >), which Forge's config watcher sees (a sed -i rename it misses)
+> pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
+sleep 3
+> clear qa
+# judge-12, 2026-11-18: own location setup (the SQ-TP-04 saves live in another step's world)
+> forceload add -16 -16 48 16
+> execute in minecraft:the_nether run forceload add -16 -16 16 16
+> execute in minecraft:the_nether run fill -3 119 -3 3 119 3 minecraft:obsidian
+> execute in minecraft:the_nether run fill -3 120 -3 3 123 3 minecraft:air
+> item replace entity qa hotbar.0 with tempad:tempad
+> ztp setchr qa 0 6000
+> tp qa 30.5 -60 0.5 0 0
+> ztp save qa Far East
+> execute in minecraft:the_nether run tp qa 0.5 120 0.5 0 0
+sleep 2
+> ztp save qa Hell Spot
+> execute in minecraft:overworld run tp qa 0.5 -60 0.5 0 0
+sleep 2
+> kill @e[type=tempad:timedoor]
+shell f=config/tempad-common.toml; sed 's/^allow_intradimensional_travel = true/allow_intradimensional_travel = false/' $f > $f.new && cat $f.new > $f && rm $f.new; grep -E "^allow_" $f
+sleep 6
+> ztp setchr qa 0 6000
+> ztp open qa tempad:default Far East
+waitlog \[ztp\] open .*Far 20
+expect \[ztp\] open .*"Far East".* -> message ".*" key entity\.tempad\.timedoor\.fail\.intradimensional_all chronons 6000 -> 6000
+shell f=config/tempad-common.toml; sed 's/^allow_intradimensional_travel = false/allow_intradimensional_travel = true/; s/^allow_interdimensional_travel = true/allow_interdimensional_travel = false/' $f > $f.new && cat $f.new > $f && rm $f.new; grep -E "^allow_" $f
+sleep 6
+> ztp open qa tempad:default Hell Spot
+waitlog \[ztp\] open .*Hell 20
+expect \[ztp\] open .*"Hell Spot".* -> message ".*" key entity\.tempad\.timedoor\.fail\.interdimensional chronons 6000 -> 6000
+shell f=config/tempad-common.toml; sed 's/^allow_interdimensional_travel = false/allow_interdimensional_travel = true/' $f > $f.new && cat $f.new > $f && rm $f.new; grep -E "^allow_" $f; mkdir -p kubejs/data/tempad/tags/dimension_type; echo '{"replace":false,"values":["minecraft:overworld"]}' > kubejs/data/tempad/tags/dimension_type/intradimensional_travel_not_supported.json
+sleep 6
+> reload
+waitlog Added [0-9]+ recipes 60
+sleep 3
+> ztp open qa tempad:default Far East
+waitlog \[ztp\] open .*Far 20
+expect \[ztp\] open .*"Far East".* -> message ".*" key entity\.tempad\.timedoor\.fail\.intradimensional chronons 6000 -> 6000
+shell rm kubejs/data/tempad/tags/dimension_type/intradimensional_travel_not_supported.json; echo '{"replace":false,"values":["minecraft:overworld"]}' > kubejs/data/tempad/tags/dimension_type/leaving_not_supported.json
+> reload
+sleep 10
+> ztp open qa tempad:default Hell Spot
+waitlog \[ztp\] open .*Hell 20
+expect \[ztp\] open .*"Hell Spot".* -> message ".*" key entity\.tempad\.timedoor\.fail\.leaving chronons 6000 -> 6000
+shell rm kubejs/data/tempad/tags/dimension_type/leaving_not_supported.json; echo '{"replace":false,"values":["minecraft:the_nether"]}' > kubejs/data/tempad/tags/dimension_type/entering_not_supported.json
+> reload
+sleep 10
+> ztp open qa tempad:default Hell Spot
+waitlog \[ztp\] open .*Hell 20
+expect \[ztp\] open .*"Hell Spot".* -> message ".*" key entity\.tempad\.timedoor\.fail\.entering chronons 6000 -> 6000
+> ztp doors
+waitlog \[ztp\] doors total 20
+expect \[ztp\] doors total 0
+shell rm -rf kubejs/data/tempad; grep -hiE "exception" logs/latest.log | grep -ciE "tempad"; true
+> reload
+reject \[ztp\] (error|unknown subcommand)
+reject (?i)exception.*tempad
+look if the first two cases open a door (message none), the config watcher missed the in-place write: rerun them with the toml set before a boot (r1107tp a4 / a5)
+
+## SQ-TP-28 | 
+@group A
+@commands whole mod: Chronon Cell, Battery and Creative Chronometer: carry a generator with an empty cell, then the charged cell (and a battery) with an empty Tempad; carry the Creative Chronometer and open 5 doors; add `tempad:tempad` to a scratch `tempad:auto_charge_blacklist` tag, `/reload`, carry it with a charged cell
+@pass the cell fills from the generator, then the Tempad fills from the cell / battery (cell drains); Creative Chronometer doors cost nothing and the bar shows infinite; the blacklisted Tempad stays empty
+@fails `ChrononItem.isChargable` / `ChrononHandler.move` inventory tick
+@jars creativecompat tempad
+@sources feature_writeup/immersive_portals.md
+@tier T2
+@reviewed 2026-11-16
+@absent tempad:default (Tempad app / macro / location-provider ids, not registry entries)
+# needs the SQ-TP-04 locations; bot qa
+> pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
+sleep 3
+# judge-12, 2026-11-18: own location setup (the SQ-TP-04 saves live in another step's world)
+> forceload add -16 -16 48 16
+> item replace entity qa hotbar.0 with tempad:tempad
+> ztp setchr qa 0 6000
+> tp qa 30.5 -60 0.5 0 0
+> ztp save qa Far East
+> tp qa 0.5 -60 0.5 0 0
+> kill @e[type=tempad:timedoor]
+> clear qa
+> item replace entity qa hotbar.1 with tempad:chronon_generator
+> item replace entity qa hotbar.2 with tempad:chronon_cell
+> ztp setchr qa 2 0
+> ztp chr qa
+waitlog \[ztp\] chr end 20
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done ticks=2400 120
+> ztp chr qa
+waitlog \[ztp\] chr end 20
+expect \[ztp\] chr slot 2 tempad:chronon_cell 0/
+expect \[ztp\] chr slot 2 tempad:chronon_cell [1-9]\d*/
+> clear qa
+> item replace entity qa hotbar.0 with tempad:tempad
+> item replace entity qa hotbar.2 with tempad:chronon_cell
+> item replace entity qa hotbar.3 with tempad:chronon_battery
+> ztp setchr qa 0 0
+> ztp setchr qa 2 2000
+> ztp setchr qa 3 2000
+> ztp chr qa
+waitlog \[ztp\] chr end 20
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done ticks=200 30
+> ztp chr qa
+waitlog \[ztp\] chr end 20
+expect \[ztp\] chr slot 0 tempad:tempad [1-9]\d*/
+> clear qa
+> item replace entity qa hotbar.0 with tempad:tempad
+> item replace entity qa hotbar.1 with tempad:creative_chronometer
+> ztp setchr qa 0 0
+repeat 5
+> kill @e[type=tempad:timedoor]
+> ztp open qa tempad:default Far East
+end
+sleep 1
+count \[ztp\] open .*"Far East".* -> message none >= 5
+> kill @e[type=tempad:timedoor]
+shell mkdir -p kubejs/data/tempad/tags/items; echo '{"replace":false,"values":["tempad:tempad"]}' > kubejs/data/tempad/tags/items/auto_charge_blacklist.json
+> reload
+waitlog Added [0-9]+ recipes 60
+> clear qa
+> item replace entity qa hotbar.0 with tempad:tempad
+> item replace entity qa hotbar.2 with tempad:chronon_cell
+> ztp setchr qa 0 0
+> ztp setchr qa 2 2000
+> cdevtest tickwarp 220
+waitlog verb=tickwarp end=done ticks=220 30
+> ztp chr qa
+waitlog \[ztp\] chr end 20
+shell rm -rf kubejs/data/tempad/tags/items
+> reload
+reject \[ztp\] (error|unknown subcommand)
+reject verb=\S+ .*done=0
+look chr reads in order: cell 0 then rising with the generator; Tempad rose from the cell and battery (cell and battery drained); the 5 creative-chronometer doors opened with chronons 0 -> 0 (no cost); last read: blacklisted Tempad stays 0 while the cell keeps 2000
+
+## SQ-GR-45 | echo, felsic ingot, dragon and air brake assemblies read the config; an edit applies after /reload
+@group A
+@commands boot; grep the server log for `[NCH.cfg]`; edit `[crafting.dragon_helmet] loops` to 3 and `[crafting.echo_sword] lavaMb` to 500; `/reload`; rdetail both; put the values back
+@pass at boot no `[NCH.cfg] no ...` warning naming `ECHO_`, `DRAGON_`, `FELSIC_INGOT` or `AIR_BRAKE` and no `overridden` line for them; after the edit two `overridden` lines (`CRAFTING.DRAGON_HELMET.loops ... 2 -> 3`, `CRAFTING.ECHO_SWORD.lavaMb ... 250 -> 500`); JEI shows 3 loops for the dragon helmet and 500 mB lava for the echo sword
+@fails `CEQConfig$Crafting$EchoPiece` missing (old Creative Equipment jar); the section lookup reads Creative Common's `CRAFTING` first and warns
+@jars creativecommon creativeequipment
+@sources feature_writeup/gear_tuning.md development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQConfig.java kubejs/data/creativeequipment/kubejs/equipment/end_gear.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+@tier T2
+@reviewed 2026-11-24
+bootreject \[NCH\.cfg\] no \S*CRAFTING\.(ECHO_|DRAGON_|FELSIC_INGOT|AIR_BRAKE)
+shell python3 -c "import re,sys;p='config/creativeequipment-common.toml';s=open(p).read();s=re.sub(r'(\[crafting\.dragon_helmet\][^\[]*?loops = )2',r'\g<1>3',s);s=re.sub(r'(\[crafting\.echo_sword\][^\[]*?lavaMb = )250',r'\g<1>500',s);open(p,'w').write(s)"
+sleep 4
+> reload
+waitlog NCH\.cfg.*CRAFTING\.ECHO_SWORD\.lavaMb overridden 60
+> cdevtest rdetail dragon_helmet_sequenced_assembly
+> cdevtest rdetail echo_sword_sequenced_assembly
+waitlog verb=rdetail text=echo_sword_sequenced_assembly n= 30
+expect NCH\.cfg.*CRAFTING\.DRAGON_HELMET\.loops overridden: default 2 -> 3
+expect NCH\.cfg.*CRAFTING\.ECHO_SWORD\.lavaMb overridden: default 250 -> 500
+shell python3 -c "import re;p='config/creativeequipment-common.toml';s=open(p).read();s=re.sub(r'(\[crafting\.dragon_helmet\][^\[]*?loops = )3',r'\g<1>2',s);s=re.sub(r'(\[crafting\.echo_sword\][^\[]*?lavaMb = )500',r'\g<1>250',s);open(p,'w').write(s)"
+reject verb=\S+ .*done=0
+look hand: JEI dragon helmet 3 loops, echo sword 500 mB lava (before the values go back)

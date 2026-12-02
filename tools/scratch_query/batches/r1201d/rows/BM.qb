@@ -1,0 +1,162 @@
+# Scratch queue rows BM (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/BM.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title Baby Mobs milestone 2: 26.1 remodels, 2026-11-01 ([baby_mobs.md](../baby_mobs.md) 3a and 7, TODO `ports/babymobport #1`)
+@@date 2026-11-01
+@@jars creativeworldgen
+@@sources feature_writeup/baby_mobs.md
+@@code development/creativeWorldgen/members/babymobs/src development/creativeWorldgen/members/babymobs/build.gradle development/creativeWorldgen/build.gradle
+@@reviewed 2026-11-20
+@@prep A: spawn-animals=true
+@@text
+@@text Needs the Creative Worldgen jar nesting babyMobs 1.1.0 (moved from Creative Delight; mod id `babymobs` since 2026-11-17). The remodels are client
+@@text rendering only; the server half checks that nothing client-side loads on a dedicated server. BM-03 to BM-09 of
+@@text milestone 1 are still open in baby_mobs.md 7.
+@@text
+@@table
+## SQ-BM-01 | Baby Mobs on a dedicated server: members line, no client class
+@group A
+@commands Dedicated server boot with the CD jar; `grep -E "Baby Mobs\|babymobs\|BabyKit\|LivingEntityRendererBabyMixin" logs/latest.log logs/debug.log \| head -20`; `grep -c "Error occurred while handling event" logs/kubejs/server.log`
+@pass the Creative Common builds line lists `babymobs 1.1.0` (Baby Mobs moved to the Creative Worldgen bundle, so the `[creativedelight] members` line no longer names it); no `Baby Mobs:` error, no client class (`BabyRender`, `net.minecraft.client`) named in a crash or mixin error; the client mixins (`mixin/client/*`) are not applied on the server
+@fails a client mixin not listed under `client` in `babymobs.mixins.json`; a common class importing `client/`. r1120lr batch fault: the row read the Creative Delight members line
+@from batches/r1102b/s3_A.qb
+bootexpect Done \(
+bootexpect \[creativecommon\] builds: .*\bbabymobs 1\.1\.0\b
+bootreject (?i)baby ?mobs:.*(error|exception)
+bootreject (?i)(BabyRender|BabyKit|LivingEntityRendererBabyMixin).*(error|exception|crash|not found)
+bootreject (?i)babymobs\S*(mixin|class).*(error|exception|invalid dist)
+shell grep -hE "Baby Mobs|babymobs|BabyKit|LivingEntityRendererBabyMixin" logs/latest.log logs/debug.log 2>/dev/null | head -20; echo "kjs handler errors: $(grep -c 'Error occurred while handling event' logs/kubejs/server.log)"; true
+# lane and probe chunks for the whole batch (superflat generates fast; 30 s before any block tick)
+> forceload add 96 496 300 560
+> forceload add 400 400
+> forceload add 290 290 350 310
+> forceload add 300 60 400 60
+> forceload add 96 96 127 127
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 100000
+> difficulty easy
+sleep 30
+look rows/SQ-BM-01.shell.txt: the client mixins (mixin/client/*) are not named as applied; no crash or mixin error naming a client class
+
+## SQ-BM-02 | baby animals and a baby zombie keep their age (x 145); villager by #zq:villagers (MCA), cat rechecked
+@group A
+@commands `/summon minecraft:cow ~ ~ ~ {Age:-24000}` and the same for pig, sheep, chicken, wolf, `cozys-improved-cats:improved_cat` (Cozy's Improved Cats replaces the cat), horse, villager, zombie (`IsBaby:1`); `/data get entity @e[type=cow,limit=1,sort=nearest] Age`
+@pass each summons and keeps its age or baby flag; server does not crash or log a mixin error on any of them
+@fails a server-side use of a remodel class. Needs spawn-animals=true (section @@prep): with false, vanilla discards every Animal on its first tick (r1120lr s17 batch fault)
+@reviewed 2026-11-26
+@from batches/r1103/p2_R.qb
+# r1103 p2: at pace 2 the "5 s" reads came about 25 s after the summons, and the baby zombie burned to death in the
+# sun (onFire from 02:53:24, gone by 02:53:46): the cleanup kills are execute-as so an empty box prints no "No entity was found" (r1121br batch fault); now night, a helmet on the zombie, pace 0.2 for the summons. The cat
+# vanished within 1 s twice (r1102b, r1103): a cdevtest entities read right after its summon shows what took its place
+> forceload add 140 495 150 515
+> time set 18000
+# r1126q2a batch fault (judge-2a1): the pack server is peaceful and peaceful discards the baby zombie (gotchas: Peaceful removes summoned hostiles); the cat is replaced by an improved cat that moves 2 blocks (NoAI not applied), so the 1x1 box missed it
+> difficulty easy
+> execute as @e[x=140,y=-61,z=495,dx=10,dy=5,dz=18] run kill @s
+> summon minecraft:cow 145 -60 500 {Age:-24000,NoAI:1b,Tags:["bm02"]}
+> summon minecraft:pig 145 -60 501 {Age:-24000,NoAI:1b,Tags:["bm02"]}
+> summon minecraft:sheep 145 -60 502 {Age:-24000,NoAI:1b,Tags:["bm02"]}
+> summon minecraft:chicken 145 -60 503 {Age:-24000,NoAI:1b,Tags:["bm02"]}
+> summon minecraft:wolf 145 -60 504 {Age:-24000,NoAI:1b,Tags:["bm02"]}
+> summon minecraft:cat 145 -60 505 {Age:-24000,NoAI:1b,PersistenceRequired:1b,Tags:["bm02","bm02c"]}
+> summon minecraft:horse 145 -60 506 {Age:-24000,NoAI:1b,Tags:["bm02"]}
+> summon minecraft:villager 145 -60 507 {Age:-24000,NoAI:1b,Tags:["bm02"]}
+> summon minecraft:zombie 145 -60 508 {IsBaby:1b,NoAI:1b,PersistenceRequired:1b,Tags:["bm02"],ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",Count:1b}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f]}
+> cdevtest entities 145 -59 505 1
+sleep 1
+> execute if entity @e[type=cozys-improved-cats:improved_cat,x=141,y=-61,z=501,dx=5,dy=3,dz=5,limit=1] run say BM02 cat present at 1 s
+> cdevtest entities 145 -59 505 2
+sleep 4
+> data get entity @e[type=minecraft:cow,tag=bm02,limit=1] Age
+> data get entity @e[type=minecraft:pig,tag=bm02,limit=1] Age
+> data get entity @e[type=minecraft:sheep,tag=bm02,limit=1] Age
+> data get entity @e[type=minecraft:chicken,tag=bm02,limit=1] Age
+> data get entity @e[type=minecraft:wolf,tag=bm02,limit=1] Age
+> data get entity @e[type=minecraft:horse,tag=bm02,limit=1] Age
+> data get entity @e[type=#zq:villagers,tag=bm02,limit=1] Age
+> data get entity @e[type=minecraft:zombie,tag=bm02,limit=1] IsBaby
+> execute unless entity @e[type=cozys-improved-cats:improved_cat,x=141,y=-61,z=501,dx=5,dy=3,dz=5,limit=1] run say BM02 cat gone at 5 s
+> data get entity @e[type=cozys-improved-cats:improved_cat,x=141,y=-61,z=501,dx=5,dy=3,dz=5,limit=1] Age
+> execute as @e[tag=bm02] run say BM02 alive
+> difficulty peaceful
+count has the following entity data: -2\d{4}$ == 8
+expect has the following entity data: 1b$
+reject No entity was found
+reject BM02 cat gone
+reject (?i)mixin.*(baby|remodel).*(error|exception)
+reject \[cdevtest\] .*done=0
+look the two entities reads at x 145 z 505 (by_type): the cat (minecraft:cat) right after its summon, and what stands there at 1 s if it is gone (another mod's cat type = replaced, not lost); the "BM02 alive" lines name the 9 mobs (the villager as an MCA villager); if the cat is gone, grep the row log for what removed it
+> execute as @e[x=140,y=-61,z=495,dx=10,dy=5,dz=18] run kill @s
+> time set 6000
+
+@@text
+@@text #### CQ-BM: Baby Mobs remodels, client half (added 2026-11-01)
+@@text
+@@text One creative flat world with `/summon ... {Age:-24000}` rows (zombie family `IsBaby:1`). Full lists in baby_mobs.md 7.
+@@text
+@@table
+## CQ-BM-01
+@group client
+@commands BM-10 (farm babies)
+@pass baby cow, mooshroom (red, brown), pig, sheep (dyed, sheared, jeb_, grazing), chicken: 26.1 shape and texture, legs walk, sheep head drops grazing; Quark variant adults unchanged
+@fails `FarmBabies`; the kit texture choice
+@draft no batch holds this row yet
+## CQ-BM-02
+@group client
+@commands BM-11 (pet babies)
+@pass cat (variants, collar, sit, lie down, sprint), ocelot, wolf (wild, angry, tame, collar, sitting, shaking, wet), fox (red, snow, sleeping, item in mouth), rabbit (types, Toast, killer, hop, head tilt)
+@fails `PetBabies`, `PetAnimations`, `PetFoxHeldItemMixin`
+@draft no batch holds this row yet
+## CQ-BM-03
+@group client
+@commands BM-12 (horse babies)
+@pass horse in 7 coats with markings (not 1.1x, legs visible, rearing, grazing, tail), skeleton / zombie horse, donkey, mule, llama (4 colors), trader llama; summoned with armour: none drawn
+@fails `EquineBabies`, `EquineHorseMarkingMixin`
+@draft no batch holds this row yet
+## CQ-BM-04
+@group client
+@commands BM-13 (other babies)
+@pass bee (hover height, angry, nectar), axolotl (5 colors, land / water / play dead), goat, panda (7 genes, sit, sneeze, eat), polar bear (not 1.2x), turtle, strider (full size, cold texture), hoglin, zoglin
+@fails `MiscBabies`, `MiscAxolotlAnimation`
+@draft no batch holds this row yet
+## CQ-BM-05
+@group client
+@commands BM-14 (humanoid babies; villagers via `/summon minecraft:villager ~ ~ ~ {Age:-24000}` since MCA replaces most)
+@pass zombie, husk, drowned (outer layer), zombie villager, villager (7 biomes), piglin (admire, dance), zombified piglin: shape, walk, arms; vanilla armor on each slot, dyed leather, glint, turtle helmet fit; sword / gold / trident / pumpkin / skull sit right; modded armor falls back to half-size; chicken jockey
+@fails `UndeadBabies`, `UndeadArmorLayerMixin`, `UndeadItemInHandMixin`, `UndeadCustomHeadMixin`
+@draft no batch holds this row yet
+## CQ-BM-06
+@group client
+@commands Tame a Cozy's Improved Cat (cat bed home), make it a baby (`/data merge entity @e[type=cozys-improved-cats:cat,limit=1] {Age:-24000}`), give it the yarn ball (Cozy's Training String / yarn per cozy_cats.md)
+@pass the yarn ball sits in the baby cat's mouth at the 26.1 baby head position, not floating or buried; an adult cat's ball is unchanged; Cozy cats keep the 1.19.2 baby model (own entity type)
+@fails `PetCozyYarnMixin` (`CatYarnLayer.render` baby branch and `ModelPart.m_104299_` target)
+@draft no batch holds this row yet
+## CQ-BM-07
+@group client
+@commands BM-15 (adults and log); then `babyModels = false` in `config/babymobs-common.toml` (restart)
+@pass adults of every mob above unchanged, inventory and spawn egg previews fine; `latest.log` has no `Baby Mobs:` error and no `piglin default poses not reachable`; with the switch off all babies are 1.19.2 half-size adults
+@fails `BMConfig`; `LivingEntityRendererBabyMixin` restore at RETURN
+@draft no batch holds this row yet
+
+@@section 2
+@@title SQ-BM Baby Mobs mod id `babymobs` (was `baby_mobs`), old-id save, 2026-11-17 ([baby_mobs.md](../baby_mobs.md) 8, [plan_rules_fixes.md](../plan_rules_fixes.md) 14; TODO `conventions #30`)
+@@date 2026-11-17
+@@reviewed 2026-11-17
+@@jars creativeworldgen
+@@sources development/creativeWorldgen/members/babymobs/src/main development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java
+@@text
+@@text Runs in the two boots of SQ-RFX-25 (rows/RFX.qb section 6). Baby Mobs registers nothing, so only the config file and the saved `Age` matter.
+@@table
+## SQ-BM-03 | baby squid from the old world stays a baby; config carried
+@group A (old save, boot 2 of SQ-RFX-25)
+@commands `> data get entity @e[type=minecraft:squid,limit=1,sort=nearest,x=0,y=-59,z=12] Age`; `grep -n squidBabyChance config/babymobs-common.toml`; `grep -E "babymobs.mixins.json" logs/debug.log \| head -3`
+@pass the squid's `Age` is still negative (about -24000 plus the ticks since boot 1); `squidBabyChance = 0.75` in `babymobs-common.toml`, no `baby_mobs-common.toml` left; the common mixins apply from `babymobs.mixins.json`, no mixin error naming `babymobs`
+@fails Age 0: `MobBabyMixin` did not run (the mixin config name in the member manifest); the chance back at 0.05: `ConfigRename.carryOver` in `CreativeWorldgen`
+@superseded by SQ-UPG-11 (1.2.02 upgrade section) (owner ruling 1, 2026-11-18)
+> data get entity @e[type=minecraft:squid,limit=1,sort=nearest,x=0,y=-59,z=12] Age
+expect Age: -
+shell grep -n squidBabyChance config/babymobs-common.toml; ls config | grep -c "^baby_mobs-common.toml$" || true
+shell ! grep -E "babymobs\S*mixins.*(error|Error|failed)" logs/latest.log

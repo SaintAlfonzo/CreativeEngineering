@@ -1,0 +1,324 @@
+# Scratch queue rows OB (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/OB.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title SQ-OB Owner batch of easy rows, 2026-11-09 (TODO `food/seasoning #24`, `largecontent/mod-additions #54`, `#56`, `#62`, `gameplay/tnt-and-portal #26`, `ui/tooltips #15`, `farming/crops #47`, `#48`, `baking/baked-goods #41`, `dishes/ingredients #43`, `dishes/meals #63`, `#64`, `mobs/tweaks #24`)
+@@date 2026-11-09
+@@text
+@@text Targets the rebuilt Creative Common, Creative Delight and Creative Compat jars (built 2026-11-09, not installed because the game was running) and the edited `breedablekillerrabbit.json5`.
+@@text
+@@table
+## SQ-OB-01 | no script error on the batch's food items
+@phase worldgen
+@group B, fresh world
+@commands Boot to `Done (`; `grep -E "Error occurred while handling event\|Exception" logs/kubejs/*.log logs/latest.log \| grep -iE "corn\|pie\|patty\|biscuit\|glazed\|salt\|summerhat\|farmers_hats"`
+@pass Nothing printed; no startup script error
+@fails Read the failing script named in the line; the batch touched `cd_food.js`, `effect_swaps.js`, `item_dict.js`, corn and veggiesdelight recipes
+@from batches/r1111/bw.qb
+shell grep -E "Error occurred while handling event|Exception" logs/kubejs/*.log logs/latest.log | grep -iE "corn|pie|patty|biscuit|glazed|salt|summerhat|farmers_hats" | head -5 | cut -c1-300; true
+look nothing printed
+
+## SQ-OB-02 | display names after /dumpall
+@group client
+@commands Client row: the names come from client lang scripts (`names.js`, `namechanges.js`), not visible to a server (r1112, r1115). `/kubejs dump_registry minecraft:item`; in JEI data or `kubejs/exported/display_names.json` after `/dumpall` check names
+@pass `vintagedelight:salt_dust` is Salt; `corn_delight:corn` is Corn; spool is Spool of String; veggie patties are Veggie Patty
+@fails Lang not picked up: check jar order and `names.js` gating
+@from batches/r1111/bw.qb
+> dumpall
+waitlog \[dumpall\].*(ok|done) 900
+shell python3 -c 'import json;d=json.load(open("kubejs/exported/display_names.json"));d=d.get("items",d) if isinstance(d,dict) else d;ids=["vintagedelight:salt_dust","corn_delight:corn"];print({k:(d.get(k) if isinstance(d,dict) else None) for k in ids});print([(k,v) for k,v in (d.items() if isinstance(d,dict) else []) if "spool" in k or "patty" in k][:10])'
+look salt dust Salt; corn Corn; spool Spool of String; veggie patties Veggie Patty
+
+## SQ-OB-03 | farmers_hats tag (hearthandharvest namespace): no summer hat
+@group B
+@commands `/cdevtest tag item hearthandharvest:farmers_hats`
+@pass Contains the H&H hat, Wardrobe hat, Vinery straw hat, Simple Hats farmerbrim; no `simplehats:summerhat`
+@fails Tag script not applied
+@from batches/r1112/rowtext.qb passed
+@reviewed 2026-11-16
+> cdevtest tag item hearthandharvest:farmers_hats
+waitlog \[cdevtest\] verb=tag done=1 20
+expect \[cdevtest\] verb=tag kind=item tag=hearthandharvest:farmers_hats n=\d+ ids=\S*hearthandharvest:farmers_hat\b
+expect \[cdevtest\] verb=tag kind=item tag=hearthandharvest:farmers_hats .*\bwardrobe:farmers_hat_helmet\b
+expect \[cdevtest\] verb=tag kind=item tag=hearthandharvest:farmers_hats .*\bvinery:straw_hat\b
+expect \[cdevtest\] verb=tag kind=item tag=hearthandharvest:farmers_hats .*\bsimplehats:farmerbrim\b
+reject \[cdevtest\] verb=tag kind=item tag=hearthandharvest:farmers_hats .*summerhat
+reject \[cdevtest\] verb=\S+ done=0
+
+## SQ-OB-04 | fruit pies and a Rustic cheesecake take 3 fruit; filling cans unchanged (one narrow query per pie)
+@group B
+@commands Every fruit pie recipe via `/kubejs dump_recipes` grep `pie`; check apple, pumpkin, sweet berry, grape pie and a Rustic cheesecake
+@pass Each takes 3 fruit; filling cans unchanged
+@fails Recipe still on 2: `pieBake` call site
+@from batches/r1112/b_vh.qb
+@reviewed 2026-11-16
+> cdevtest rdetail creativedelight:baking/apple_pie
+> cdevtest rdetail creativedelight:baking/pumpkin_pie
+> cdevtest rdetail creativedelight:baking/sweet_berry_cheesecake
+> cdevtest rdetail creativedelight:baking/grape_pie
+> cdevtest rdetail creativedelight:baking/syrup_cheesecake
+> cdevtest rdetail canned_apple_pie_filling_pot
+> cdevtest rdetail canned_pumpkin_pie_filling_pot
+> cdevtest rdetail canned_sweet_berry_pie_filling_pot
+expect \[cdevtest\] verb=rdetail id=creativedelight:baking/apple_pie serializer=\S+ result=\S+:apple_pie\*1 ingredients=farmersdelight:pie_crust\b
+expect \[cdevtest\] verb=rdetail id=creativedelight:baking/grape_pie serializer=\S+ result=\S+:grape_pie\*1 ingredients=farmersdelight:pie_crust\b
+expect \[cdevtest\] verb=rdetail id=creativedelight:baking/syrup_cheesecake serializer=\S+ result=\S+:syrup_cheesecake\*1 ingredients=farmersdelight:pie_crust\b
+look each pie and the cheesecake (ingredients= list): crust + 3 of its fruit + 2 sweet (pumpkin_pie: 3 pumpkin slices, grape: 3 grapes, syrup cheesecake: 3 syrup); the _from_filling recipes are crust + can; the three canned_*_pie_filling_pot recipes keep 3 fruit + 2 sweet + empty can (unchanged)
+reject \[cdevtest\] verb=\S+ done=0
+
+## SQ-OB-05 | cave carrot cutting and baked cutting, and their Slice & Dice copies: 2 raw / 2 cooked veggie patties
+@group B
+@commands Give cave carrot; recipe check for cutting and baked cutting, and their Slice & Dice copies (rerun after the 2026-11-14 `Item.of` fix, plan_bugfix_1114.md 4.4)
+@pass 2 raw / 2 cooked veggie patties, never air
+@fails Miner's Delight guard or NCH id
+@from batches/r1115/p1_b1.qb
+@reviewed 2026-11-16
+> give cb miners_delight:cave_carrot 4
+> cdevtest rdetail veggie_patty_from
+waitlog \[cdevtest\] verb=rdetail text=veggie_patty_from n=\d+ 30
+expect \[cdevtest\] verb=rdetail id=\S*raw_veggie_patty_from_cave_carrot .*raw_vegetarian_patty\*2\b
+expect \[cdevtest\] verb=rdetail id=\S*cooked_veggie_patty_from_baked_cave_carrot .*cooked_vegetarian_patty\*2\b
+reject \[cdevtest\] verb=rdetail id=\S*veggie_patty_from\S* .*(minecraft:air|result=empty|\*0\b)
+expect \[cdevtest\] verb=rdetail text=veggie_patty_from n=4
+look 4 recipes (2 cutting, 2 S&D copies): results 2 raw / 2 cooked veggie patties, inputs cave carrot / baked cave carrot, never air
+reject \[cdevtest\] verb=\S+ done=0
+
+## SQ-OB-06 | corn processing
+@group B
+@commands Corn: cutting corn and wild corn recipes; cob mortar, hand mill, IE crusher recipes
+@pass Cut gives 6 kernels and a 75% cob and 33% husk for both (as SQ-OB-12); cob milling and crusher 3 kernels; wild corn crusher 2 cornmeal, 50% kernel, 10% cob
+@fails Compare with `corn_delight/recipes.js`, creativeengineering and IE recipe files
+@from batches/r1111/bw.qb
+@reviewed 2026-11-16
+> cdevtest uses corn_delight:corn
+# r1126q BF-FIX (2026-11-26): the cob is creativedelight:corncob (dumps); corn_delight:corn_cob never existed
+> cdevtest uses creativedelight:corncob
+> cdevtest uses corn_delight:wild_corn
+waitlog \[cdevtest\] verb=uses item=corn_delight:wild_corn alone= 20
+# r1126q BF-FIX (2026-11-26): the row only listed recipe ids (uses); rdetail adds the outputs the look needs
+> cdevtest rdetail corn_kernels
+> cdevtest rdetail corncob_kernels
+> cdevtest rdetail wild_corn
+waitlog \[cdevtest\] verb=rdetail text=wild_corn n=\d+ 30
+look verb=uses id= lines (then cdevtest rdetail on the ids for the outputs): cut corn and wild corn 6 kernels, 75% cob, 75% husk; cob milling and crusher 3 kernels; wild corn crusher 2 cornmeal, 50% kernel, 10% cob
+reject \[cdevtest\] verb=\S+ done=0
+
+## SQ-OB-07 | biscuits and gravy and glazed carrots pot recipes
+@group B
+@commands Biscuits and gravy and glazed carrot recipes in the pot
+@pass Shapeless biscuits recipe gone; pot recipe takes any dough, raw sausage, salt, milk; glazed carrots take cave carrot
+@fails Check `hearthandharvest/recipes.js`
+@from batches/r1115/p9_a1.qb
+@reviewed 2026-11-16
+> cdevtest makes hearthandharvest:biscuits_and_gravy
+> cdevtest rdetail biscuits_and_gravy
+> cdevtest makes hearthandharvest:glazed_carrots
+> cdevtest rdetail glazed_carrots
+> cdevtest uses miners_delight:cave_carrot
+waitlog \[cdevtest\] verb=uses item=miners_delight:cave_carrot alone= 20
+reject \[cdevtest\] verb=makes id=\S+ result=hearthandharvest:biscuits_and_gravy\S* serializer=minecraft:crafting_shapeless
+expect \[cdevtest\] verb=makes id=\S+ result=hearthandharvest:biscuits_and_gravy\S* serializer=farmersdelight:cooking
+expect \[cdevtest\] verb=uses id=\S*glazed_carrots alone=\S+ serializer=farmersdelight:cooking
+look biscuits_and_gravy rdetail ingredients=: any dough, raw sausage, salt, milk (bowl)
+reject \[cdevtest\] verb=\S+ done=0
+
+## SQ-OB-08 | Street Corn: Fire Resistance 30 s plus Nourishment and Haste
+@group B
+@commands Eat Street Corn, `/effect` check
+@pass Fire Resistance 30 s plus Haste (no Nourishment: the Comfort/Nourishment rule removes it from every other food, r1115)
+@fails `effect_swaps.js` modification not applied
+@from batches/r1115/p9_a1.qb
+@reviewed 2026-11-16
+> pbot spawn ob8 14 -60 1000 minecraft:overworld survival
+sleep 3
+> effect clear ob8
+> cdevtest food hearthandharvest:street_corn
+waitlog \[cdevtest\] verb=food done=1 20
+> pbot hunger ob8 2
+> pbot inv ob8 set 0 hearthandharvest:street_corn 1
+> pbot inv ob8 select 0
+> pbot eat ob8
+waitlog \[cdevtest\] verb=pbot\.useitem bot=ob8 end=finish item=hearthandharvest:street_corn 30
+> cdevtest player ob8
+sleep 1
+expect \[cdevtest\] verb=player name=ob8 effects=\S*minecraft:fire_resistance:0:(5\d\d|600)\b
+expect \[cdevtest\] verb=player name=ob8 effects=\S*minecraft:haste:
+expect \[cdevtest\] verb=food item=hearthandharvest:street_corn\S* food=true .*effects=\S*minecraft:fire_resistance:0:600:
+look effects= on the player line: fire resistance about 600 ticks plus Haste, no Nourishment (r1115 rule); the food line lists the same
+reject \[cdevtest\] verb=\S+ done=0
+reject \[cdevtest\] verb=pbot\.\S+ bot=\S+ error=
+
+## SQ-OB-09 | no killer rabbit babies (25 pairs spaced 6 apart, cramming off, births counted by tag)
+@group B
+@commands Spawn rabbits repeatedly or breed 200 rabbits (`/summon`, breeding with carrots)
+@pass No killer rabbit babies; `grep chanceBabyRabbitIsKiller config/breedablekillerrabbit.json5` is 0.0
+@fails Config not read at boot
+@from batches/r1112/b_vh.qb
+shell grep chanceBabyRabbitIsKiller config/breedablekillerrabbit.json5; true
+> gamerule maxEntityCramming 0
+> gamerule doMobSpawning false
+> forceload add 31 31 61 61
+sleep 5
+> fill 31 120 31 61 124 61 minecraft:glass hollow
+> summon minecraft:rabbit 34 121 34 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 34 121 34 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 34 121 40 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 34 121 40 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 34 121 46 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 34 121 46 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 34 121 52 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 34 121 52 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 34 121 58 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 34 121 58 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 40 121 34 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 40 121 34 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 40 121 40 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 40 121 40 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 40 121 46 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 40 121 46 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 40 121 52 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 40 121 52 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 40 121 58 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 40 121 58 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 46 121 34 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 46 121 34 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 46 121 40 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 46 121 40 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 46 121 46 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 46 121 46 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 46 121 52 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 46 121 52 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 46 121 58 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 46 121 58 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 52 121 34 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 52 121 34 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 52 121 40 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 52 121 40 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 52 121 46 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 52 121 46 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 52 121 52 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 52 121 52 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 52 121 58 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 52 121 58 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 58 121 34 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 58 121 34 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 58 121 40 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 58 121 40 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 58 121 46 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 58 121 46 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 58 121 52 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 58 121 52 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 58 121 58 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+> summon minecraft:rabbit 58 121 58 {InLove:600,Age:0,RabbitType:0,Tags:["r1112a"]}
+sleep 30
+> execute if entity @e[type=minecraft:rabbit,x=46,y=122,z=46,distance=..30,tag=r1112a]
+> execute if entity @e[type=minecraft:rabbit,x=46,y=122,z=46,distance=..30,tag=!r1112a]
+> execute if entity @e[type=minecraft:rabbit,x=46,y=122,z=46,distance=..30,nbt={RabbitType:99}]
+> kill @e[type=minecraft:rabbit,x=46,y=122,z=46,distance=..30]
+> gamerule maxEntityCramming 24
+> forceload remove 31 31 61 61
+look config 0.0; first count 50 (no adult died); second (babies) Test passed with count at least 15; RabbitType 99 Test failed
+
+## CQ-OB-01
+@group client
+@commands Hover Goat Milk Bottle and Chocolate Milk Bottle
+@pass LOOK: FD tooltip line "Clears 1 Effect" shows
+@fails Bottle class does not use custom tooltips: needs Java
+@reviewed 2026-11-16
+do {"tooltip_text": "hearthandharvest:goat_milk_bottle", "expect": "Clears 1 Effect"}
+do {"tooltip_text": "hearthandharvest:chocolate_milk_bottle", "expect": "Clears 1 Effect"}
+do {"tooltip": "hearthandharvest:goat_milk_bottle"}
+shot goat_milk_bottle
+look the Farmer's Delight "Clears 1 Effect" line shows on both (READ tooltip_text lines; shot for the layout)
+## CQ-OB-02
+@group client
+@commands Look at a thrown cleaver and pitchfork name (death message, F3+B), the Immersive Portals portal block (WTHIT or give)
+@pass LOOK: Cleaver, Pitchfork, Nether Portal names; no raw keys
+@fails Lang or `names.js` not loaded
+@draft no batch holds this row yet
+## CQ-OB-03
+@group client
+@commands Hover Farmer's Hat harvest tooltip
+@pass LOOK: Summer Hat not listed
+@fails `client.js` list
+@reviewed 2026-11-16
+do {"tooltip_text": "hearthandharvest:farmers_hat", "shift": true, "reject": "Summer Hat"}
+do {"tooltip": "hearthandharvest:farmers_hat", "shift": true}
+shot farmers_hat
+look the harvest tooltip lists the hats of #hearthandharvest:farmers_hats, no Summer Hat
+## SQ-OB-10 | wooden buckets exist; one tree tapper recipe accepts either bucket; bucket from planks
+@group B
+@commands `/give @p creativedelight:wooden_bucket`, and `wooden_water_bucket`, `wooden_sap_bucket`, `wooden_milk_bucket`, `wooden_honey_bucket`; recipe check for the tree tapper with an iron and a wooden bucket, and the wooden bucket from planks
+@pass All five items exist; one tapper recipe accepts either bucket; boot log has no Creative Delight error
+@fails Registry or recipe id
+@from batches/r1115/p9_a1.qb
+@reviewed 2026-11-16
+> cdevtest reg item ^creativedelight:wooden_
+> give ob8 creativedelight:wooden_bucket
+> give ob8 creativedelight:wooden_water_bucket
+> give ob8 creativedelight:wooden_sap_bucket
+> give ob8 creativedelight:wooden_milk_bucket
+> give ob8 creativedelight:wooden_honey_bucket
+sleep 1
+count Gave 1\s+\[.*\] to ob8 >= 5
+reject Unknown item
+> cdevtest makes hearthandharvest:tree_tapper
+> cdevtest rdetail tree_tapper
+> cdevtest makes creativedelight:wooden_bucket
+# r1126q BF-FIX (2026-11-26): makes lists only the recipe id; rdetail shows its ingredients (planks)
+> cdevtest rdetail shaped/wooden_bucket
+waitlog \[cdevtest\] verb=rdetail text=shaped/wooden_bucket n=\d+ 30
+bootreject \[creativedelight\].*(Exception|ERROR)
+shell grep -cE "ERROR.*creativedelight|creativedelight.*Exception" logs/latest.log; true
+expect \[cdevtest\] verb=reg kind=item regex=\S+ n=([5-9]|\d\d+)$
+expect \[cdevtest\] verb=makes item=hearthandharvest:tree_tapper n=1$
+expect \[cdevtest\] verb=rdetail id=\S*tree_tapper .*ingredients=\S*(minecraft:bucket/\S*creativedelight:wooden_bucket|creativedelight:wooden_bucket/\S*minecraft:bucket)
+expect \[cdevtest\] verb=makes item=creativedelight:wooden_bucket n=[1-9]
+look the wooden bucket recipe (makes creativedelight:wooden_bucket) is from planks
+reject \[cdevtest\] verb=\S+ done=0
+
+## SQ-OB-11 | old creativeengineering wooden buckets written into a chest load as Creative Delight wooden buckets
+@group A (no old save)
+@commands `setblock` a chest holding `creativeengineering:wooden_bucket` and `creativeengineering:wooden_water_bucket` (old ids in the NBT); `/data get block`; after `save-all flush` and a chunk reload, again
+@pass both read back as `creativedelight:wooden_bucket` / `creativedelight:wooden_water_bucket`, before and after the reload; no `[swaps] unresolved` line
+@fails Swap list not read: `data/creativedelight/swaps/wooden_buckets.json`; gone after the reload: the alias resolves only on load, not on save
+@from batches/r1115/p9_o2.qb
+@absent creativeengineering:wooden_bucket creativeengineering:wooden_water_bucket (old ids written into the chest on purpose)
+# r1118 R3 (2026-11-18): rewritten without an old save (plan_rowfix_r1118 section 4, owner ruling 1): a chest written with the
+# old id in its NBT reads back the new id; placed blocks, entities and player data stay in the 1.2.02 upgrade section
+bootreject \[swaps\] unresolved .*wooden
+> forceload add 192 192 223 223
+sleep 3
+> setblock 200 -60 205 chest{Items:[{Slot:0b,id:"creativeengineering:wooden_bucket",Count:1b},{Slot:1b,id:"creativeengineering:wooden_water_bucket",Count:1b}]}
+> data get block 200 -60 205 Items
+> save-all flush
+waitlog Saved the game 120
+> forceload remove 192 192 223 223
+sleep 10
+> forceload add 192 192 223 223
+sleep 3
+> data get block 200 -60 205 Items
+count has the following block data: .*creativedelight:wooden_bucket.*creativedelight:wooden_water_bucket >= 2
+reject has the following block data: .*creativeengineering:wooden
+> setblock 200 -60 205 minecraft:air
+reject (Unknown (block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded)
+
+## SQ-OB-12 | corn cutting
+@group B
+@commands Corn cutting recipe check
+@pass 6 kernels, cob 75%, husk 33%
+@fails `corn_delight/recipes.js`
+@from batches/r1111/bw.qb
+@reviewed 2026-11-16
+> cdevtest rdetail cutting/corn
+waitlog \[cdevtest\] verb=rdetail text=cutting/corn n= 20
+look part=results value= of the corn cutting recipe: 6 kernels, cob @0.75, husk @0.33
+reject \[cdevtest\] verb=\S+ done=0
+
+## CQ-OB-04
+@group client
+@commands Tree tapper on a log, wait for sap, right-click with a wooden bucket; pour into a Create tank and back. Right-click a cow and a goat with a wooden bucket; drink the milk with an effect active. Fill a wooden bucket from a Create honey tank
+@pass LOOK: Wooden Sap Bucket fills and drains back to empty; milking gives a Wooden Milk Bucket, drinking clears effects and returns the empty bucket; honey fills; filled buckets use the water texture
+@fails `WoodenBucketItem` wrapper or `WoodenBucketMilking`
+@draft no batch holds this row yet

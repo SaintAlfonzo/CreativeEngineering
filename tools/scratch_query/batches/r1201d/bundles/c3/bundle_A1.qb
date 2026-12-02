@@ -1,0 +1,454 @@
+@@section 1
+@@title bundle A1 (run batch, not queue rows): BBQ2.qb CDJ.qb CS2.qb FF.qb LGM.qb MND.qb OXD.qb POT.qb SALT.qb SHB.qb SPF.qb
+@@date 2026-11-21
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@table
+
+## SQ-SHB-08 | Lured catch, then release: the animal walks out, the trap drops with 7 of 8 uses (SHB-21, SHB-22)
+@group A
+@commands Bot 10 blocks off; trap facing north; a chicken 4 blocks from it; 20 s; read the trap; the bot right-clicks it
+@pass The trap is `triggered=true` with `CaughtEntity` `minecraft:chicken` and no chicken left outside; after the use the block is gone, a chicken stands north of it and an item `rabbit_trap` with `TrapDamage: 1` lies there
+@fails Chicken never walks in (navigation target inside the block); caught while the bot is 70 blocks off; the chicken lost on release (UUID clash); the trap drops with no damage or vanishes
+@jars creativedelight creativecommon
+@sources feature_writeup/farming_for_blockheads.md development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/rabbittrap kubejs/data/creativedelight/kubejs/creativedelight/rabbit_trap.js tools/rabbit_trap_catches.py
+@tier T2
+@absent farmingforblockheads:rabbit_trap (registered 2026-11-25, after the last /dumpall)
+> forceload add 690 600 770 620
+> execute unless entity shb7 run pbot spawn shb7 700.5 -60 620.5 minecraft:overworld survival
+sleep 3
+> setblock 700 -60 610 farmingforblockheads:rabbit_trap[facing=north]
+> summon minecraft:chicken 704.5 -60 610.5 {PersistenceRequired:1b}
+sleep 20
+> data get block 700 -60 610
+expect has the following block data: .*CaughtEntity: \{.*id: "minecraft:chicken"
+> execute if block 700 -60 610 farmingforblockheads:rabbit_trap[triggered=true]
+expect Test passed
+> cdevtest use 700 -60 610 as=shb7 face=up
+sleep 1
+> execute if block 700 -60 610 minecraft:air
+expect Test passed
+> execute if entity @e[type=minecraft:chicken,x=700.5,y=-60,z=609.5,distance=..2]
+expect Test passed
+> execute if entity @e[type=minecraft:item,x=700.5,y=-60,z=610.5,distance=..3,nbt={Item:{id:"farmingforblockheads:rabbit_trap",tag:{TrapDamage:1}}}]
+expect Test passed
+> pbot remove shb7
+
+## SQ-SHB-09 | Catch list and owned pets: duck and ocelot caught, fox and tamed cat not (SHB-23, D10)
+@group A
+@commands Bot within 64; four traps 16 blocks apart, each with one animal 3 blocks off: a tamed cat (Owner set), a fox, an ocelot, a duck; 25 s; read each trap
+@pass Ocelot and duck traps `triggered=true` holding them; cat and fox traps empty, both animals still outside
+@fails The tamed cat caught (owner check); the fox caught (tag); ocelot or duck never lured
+@jars creativedelight creativecommon
+@sources feature_writeup/farming_for_blockheads.md development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/rabbittrap kubejs/data/creativedelight/kubejs/creativedelight/rabbit_trap.js tools/rabbit_trap_catches.py
+@tier T2
+@absent farmingforblockheads:rabbit_trap (registered 2026-11-25, after the last /dumpall)
+> forceload add 690 600 770 620
+> execute unless entity shb9 run pbot spawn shb9 730.5 -60 620.5 minecraft:overworld survival
+sleep 3
+> setblock 712 -60 610 farmingforblockheads:rabbit_trap[facing=north]
+> summon minecraft:cat 715.5 -60 610.5 {Owner:[I;1,2,3,4],PersistenceRequired:1b}
+> setblock 728 -60 610 farmingforblockheads:rabbit_trap[facing=north]
+> summon minecraft:fox 731.5 -60 610.5 {PersistenceRequired:1b}
+> setblock 744 -60 610 farmingforblockheads:rabbit_trap[facing=north]
+> summon minecraft:ocelot 747.5 -60 610.5 {PersistenceRequired:1b}
+> setblock 760 -60 610 farmingforblockheads:rabbit_trap[facing=north]
+> summon untitledduckmod:duck 763.5 -60 610.5 {PersistenceRequired:1b}
+sleep 25
+> execute if block 712 -60 610 farmingforblockheads:rabbit_trap[triggered=false]
+expect Test passed
+> execute if block 728 -60 610 farmingforblockheads:rabbit_trap[triggered=false]
+expect Test passed
+> data get block 744 -60 610
+expect has the following block data: .*id: "minecraft:ocelot"
+> data get block 760 -60 610
+expect has the following block data: .*id: "untitledduckmod:duck"
+> pbot remove shb9
+
+## SQ-CS2-02 | swap lists and registry remap
+@group A
+@commands Boot 2 (new jars): `grep -E "\[swaps\]" logs/latest.log`
+@pass `[swaps] 2 list file(s): 2 namespace move(s), 0 single id(s)`; `[swaps] minecraft:block: N id(s) remapped`, the same for `minecraft:item`; no `left missing` WARN; no `Missing Registry Entries` / "missing blocks" world-load screen or log block
+@fails `SwapRemapper` not registered, lists not in the jars (`data/creativedelight/swaps/`), or a survivor id not registered
+@sources feature_writeup/creative_split.md development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/creativecommon.mixins.json
+@tier T2
+@from batches/r1101/cs2_boot2.qb
+bootexpect \[swaps\] 2 list file\(s\): 2 namespace move\(s\), 0 single id\(s\)
+bootexpect \[swaps\] minecraft:block: \d+ id\(s\) remapped
+bootreject left missing
+bootreject Missing Registry Entries|missing blocks
+shell grep -E "\[swaps\]" logs/latest.log | cut -c1-220
+
+## SQ-CS2-01 | old-id save: placed sticks and a village start
+@group A
+@commands Boot 1 (old jars): `setblock` a `creative_delight:treated_stick` and a tomato-grown treated stick next to spawn, put 3 treated sticks in a chest and 2 in the player's (bot's) inventory, drop 1 on the ground; `/locate structure minecraft:village_plains` and teleport so a village start with an unplaced farm piece is saved (do not walk into the farm); stop
+@pass Save written; no error
+@fails Old jar set wrong
+@sources feature_writeup/creative_split.md development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/creativecommon.mixins.json
+@tier T2
+@from batches/r1101/cs2_boot1.qb
+@superseded old save from 1.1.06, migration shipped in 1.2.00 (owner, 2026-11-18)
+@absent creative_delight:treated_stick creative_delight:treated_stick_tomatoes (pre-rename ids, placed by the old-jar boot)
+bootexpect Done \(
+> execute unless entity @e[type=minecraft:marker,tag=cshome] run summon minecraft:marker ~ ~ ~ {Tags:["cshome"]}
+sleep 2
+> data get entity @e[type=minecraft:marker,tag=cshome,limit=1] Pos
+capture H entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
+> setblock {H1+2} {H2} {H3} creative_delight:treated_stick[axis_y=true,axis_x=false,axis_z=false]
+> setblock {H1+3} {H2-1} {H3+3} minecraft:farmland
+> setblock {H1+3} {H2} {H3+3} creative_delight:treated_stick_tomatoes[age=2]
+> setblock {H1+4} {H2} {H3} minecraft:chest{Items:[{Slot:0b,id:"immersiveengineering:stick_treated",Count:3b}]}
+> execute if block {H1+2} {H2} {H3} creative_delight:treated_stick[axis_y=true] run say CS2 stick placed
+> execute if block {H1+3} {H2} {H3+3} creative_delight:treated_stick_tomatoes[age=2] run say CS2 tomato stick placed
+expect CS2 stick placed
+expect CS2 tomato stick placed
+reject Unknown block type|Expected integer
+> locate structure minecraft:village_plains
+waitlog (The nearest|Could not find) 300
+capture V is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+# 7 chunks off the village: its start is saved, its farm pieces not placed
+> forceload add {V1+112} {V3}
+sleep 40
+> forceload remove {V1+112} {V3}
+sleep 10
+> save-all flush
+waitlog Saved the game 120
+look save written; a village located
+
+## SQ-CS2-03 | remapped blocks keep their states; chest unchanged (the old CD had no items)
+@group A
+@commands Same boot: `/data get block` on both placed sticks, `/data get block` on the chest, check the bot's inventory, and the dropped item entity (`/data get entity @e[type=item,limit=1,sort=nearest]`)
+@pass Every id reads `creativedelight:treated_stick*`, counts 3 / 2 / 1 unchanged, block states (stick shape, tomato age) kept
+@fails A registry the remapper skipped, or NBT ids not aliased
+@sources feature_writeup/creative_split.md development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/creativecommon.mixins.json
+@tier T2
+@from batches/r1101/cs2_boot2.qb
+> pbot spawn qa {H1} {H2} {H3} minecraft:overworld creative
+sleep 5
+> data get block {H1+2} {H2} {H3}
+> execute if block {H1+2} {H2} {H3} creativedelight:treated_stick[axis_y=true] run say CS2 stick ok
+> execute if block {H1+3} {H2} {H3+3} creativedelight:treated_stick_tomatoes[age=2] run say CS2 tomato stick ok
+> data get block {H1+4} {H2} {H3} Items
+expect CS2 stick ok
+expect CS2 tomato stick ok
+expect immersiveengineering:stick_treated", Count: 3b
+reject creative_delight:
+
+## SQ-MND-18 | potted gossypium drops the pot and the gossypium
+@group any
+@commands place `miners_delight:potted_gossypium` on a 9x9 stone floor, break it with `/setblock ... air destroy`; count the item entities within 6 blocks
+@pass one `minecraft:flower_pot` and one `miners_delight:gossypium` drop; no loot table parse error for `miners_delight:blocks/potted_gossypium` in the log
+@fails `kubejs/data/miners_delight/loot_tables/blocks/potted_gossypium.json` (one pool, one `minecraft:group` entry with both items; a plain two-entry pool would drop only one of them)
+@jars creativedelight
+@sources kubejs/data/miners_delight/loot_tables/blocks/potted_gossypium.json
+@tier T2
+@reviewed 2026-11-28
+# r1126q I19 (plan_scratch_fixes_r1126q.md): the 2026-11-26 row broke the pot on a 1-block pillar, the drops fell off it and only one item stayed inside the count box; the row stands on a 9x9 floor and counts within 6 blocks, drops on
+> forceload add -16 -16 16 16
+> gamerule doTileDrops true
+> kill @e[type=item]
+> fill 0 100 0 8 100 8 minecraft:stone
+> setblock 4 101 4 miners_delight:potted_gossypium
+> setblock 4 101 4 minecraft:air destroy
+sleep 1
+> execute if entity @e[type=item,nbt={Item:{id:"minecraft:flower_pot"}},x=4,y=101,z=4,distance=..6]
+> execute if entity @e[type=item,nbt={Item:{id:"miners_delight:gossypium"}},x=4,y=101,z=4,distance=..6]
+# r1126q diagnostic (2026-11-26): both checks failed with one item killed after; show what the drop was
+> data get entity @e[type=item,limit=1,sort=nearest,x=4,y=101,z=4] Item
+> data get entity @e[type=item,limit=1,sort=furthest,x=4,y=101,z=4] Item
+> data get entity @e[type=item,limit=1,sort=nearest,x=4,y=101,z=4] Pos
+reject Couldn't parse loot table.*potted_gossypium
+reject Test failed
+look both execute lines "Test passed"
+> kill @e[type=item]
+
+## SQ-FF-23 | Muffins take cornmeal and assemble on paper
+@group A
+@commands rdetail `blueberry_muffin`, `cranberry_muffin`, `sweet_potato_cupcake`; registry probe `kubejs:incomplete_blueberry_muffin`
+@pass each oven muffin recipe's flour slot reads `#creativedelight:flour_or_cornmeal`; `*_muffin_sequenced_assembly` / `sweet_potato_cupcake_sequenced_assembly` exist on paper (flour or cornmeal, egg, sweetener, 2 fruit, 250 mB `#forge:milk`) -> 6 (the oven stays 4); the three incomplete items are registered
+@fails `cd_food.js` muffinBake, `cd_transition_items.js` muffin rows (a missing row throws `no incomplete item registered` at load)
+@jars creativedelight
+@sources feature_writeup/plan_unblocked_batch_1121.md kubejs/data/creativedelight/kubejs/creativedelight/baking.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_food.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_transition_items.js kubejs/data/creativedelight/kubejs/neapolitan/recipes.js kubejs/data/creativedelight/kubejs/endersdelight/recipes.js kubejs/data/creativedelight/kubejs/fruitsdelight/recipes.js kubejs/data/creativedelight/kubejs/create/recipes.js
+@tier T2
+@reviewed 2026-11-24
+@absent kubejs:incomplete_blueberry_muffin kubejs:incomplete_cranberry_muffin kubejs:incomplete_sweet_potato_cupcake (registered after the last /dumpall)
+> cdevtest reg item kubejs:incomplete_blueberry_muffin
+> cdevtest reg item kubejs:incomplete_cranberry_muffin
+> cdevtest reg item kubejs:incomplete_sweet_potato_cupcake
+> cdevtest rdetail blueberry_muffin
+> cdevtest rdetail cranberry_muffin
+> cdevtest rdetail sweet_potato_cupcake
+waitlog verb=rdetail id=\S*sweet_potato_cupcake\S* 30
+expect verb=rdetail id=creativedelight:baking/blueberry_muffin serializer=\S+ result=fruitsdelight:blueberry_muffin\*4 ingredients=.*create:wheat_flour/creativedelight:cornmeal
+expect verb=rdetail id=creativedelight:baking/sweet_potato_cupcake serializer=\S+ result=\S+\*4 ingredients=.*create:wheat_flour/creativedelight:cornmeal
+expect verb=rdetail id=\S+blueberry_muffin_sequenced_assembly serializer=\S+ result=fruitsdelight:blueberry_muffin\*6
+expect verb=rdetail id=\S+cranberry_muffin_sequenced_assembly serializer=\S+ result=fruitsdelight:cranberry_muffin\*6
+expect verb=rdetail id=\S+sweet_potato_cupcake_sequenced_assembly serializer=\S+ result=veggiesdelight:sweet_potato_cupcake\*6
+look the registry lines: the three incomplete muffin items exist
+reject verb=\S+ .*done=0
+
+## SQ-SALT-01 | 
+@group any
+@commands latest.log: `[itemMerges]` counts include the two salt pairs, no script error; no loaded recipe takes or makes the items `salt:salt`, `vintagedelight:salt_block` or `vintagedelight:salt_bucket`. The recipe id `vintagedelight:salt_block` stays on purpose (item_merges.md 2.9: any `#forge:salt` x9 -> `salt:salt_block`; the 2026-10-27 FAIL read the id as the item); `salt:salt_packing`, `vintagedelight:salt_block_deconstruct`, `vintagedelight:salt_from_smelting`, `vintagedelight:salt_bucket_to_salt`, `salt:salt_lamp` gone; `creativedelight:shaped/large_salt_lamp` present
+@pass Existing test: MG-30, MG-31
+@jars creativecommon creativedelight
+@sources feature_writeup/item_merges.md
+@tier T2
+@reviewed 2026-11-16
+@absent salt:salt_packing vintagedelight:salt_block_deconstruct vintagedelight:salt_from_smelting vintagedelight:salt_bucket_to_salt salt:salt_lamp (removed recipe ids the row checks are gone)
+kjsexpect \[itemMerges\] \S+: \d+ merges, \d+ recipes swapped
+kjsreject \[itemMerges\] .*(already merged|already ran|unknown group)
+> cdevtest makes salt:salt
+> cdevtest uses salt:salt
+> cdevtest makes vintagedelight:salt_block
+> cdevtest uses vintagedelight:salt_block
+> cdevtest makes vintagedelight:salt_bucket
+> cdevtest recipes salt:salt_packing
+> cdevtest recipes vintagedelight:salt_block_deconstruct
+> cdevtest recipes vintagedelight:salt_from_smelting
+> cdevtest recipes vintagedelight:salt_bucket_to_salt
+> cdevtest recipes salt:salt_lamp
+> cdevtest recipes creativedelight:shaped/large_salt_lamp
+> cdevtest rdetail vintagedelight:salt_block
+expect verb=makes item=salt:salt n=0
+expect verb=uses item=salt:salt alone=0 shared=0
+expect verb=makes item=vintagedelight:salt_block n=0
+expect verb=uses item=vintagedelight:salt_block alone=0 shared=0
+expect verb=makes item=vintagedelight:salt_bucket n=0
+expect verb=recipes text=salt:salt_packing n=0
+expect verb=recipes text=vintagedelight:salt_block_deconstruct n=0
+expect verb=recipes text=vintagedelight:salt_from_smelting n=0
+expect verb=recipes text=vintagedelight:salt_bucket_to_salt n=0
+reject verb=recipes id=salt:salt_lamp result=
+expect verb=recipes id=creativedelight:shaped/large_salt_lamp result=
+expect verb=rdetail id=vintagedelight:salt_block serializer=\S+ result=salt:salt_block\*1
+reject \[cdevtest\] .*done=0
+
+## SQ-SPF-51 | Equipment moved in: wooden water bucket place and pick up, fletching recipes
+@group A
+@commands Equipment, moved in 2026-11-06: the fixture wooden water bucket placed and picked up (bot); `/zq recipes` arrow fletching; `/zq makes creativedelight:wooden_bucket`
+@pass bucket places and refills, keeps its id; fletching and bucket recipes present
+@fails bucket registry now in Equipment but its model or item class still in Engineering
+@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
+@sources feature_writeup/creative_split.md
+@tier T2
+@reviewed 2026-11-16
+@from batches/r1106spf/b1.qb
+# BF-FIX r1128q judge: no bot qa in this step (SQ-SPF-14 spawns and removes its own), so every pbot line read "no such bot: qa": spawn it here
+> forceload add -16 -48 -4 -36
+sleep 2
+> pbot spawn qa -10 -60 -40 minecraft:overworld survival
+sleep 3
+> pbot hold qa creativedelight:wooden_water_bucket
+> pbot use qa -10 -61 -42 up
+sleep 1
+> execute if block -10 -60 -42 minecraft:water
+> data get entity qa SelectedItem
+> pbot hold qa creativedelight:wooden_bucket
+> pbot use qa -10 -60 -42 up
+sleep 1
+> data get entity qa SelectedItem
+> cdevtest makes creativedelight:wooden_bucket
+> cdevtest recipes fletching
+> pbot remove qa
+look water placed, empty wooden bucket after; bucket refilled with water (wooden_water_bucket) on the second use; bucket and fletching recipes present
+expect verb=makes item=creativedelight:wooden_bucket n=[1-9]
+expect verb=recipes text=fletching n=[1-9]
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-LGM-07 | Omurice feast: 4 bowls then the plate; full and part-eaten drops (block at 200)
+@group A
+@commands `/setblock ~ ~ ~ largemeals:omurice_block`, bot right-clicks with bowls 5 times; break a full and a `[servings=2]` one
+@pass 4 Bowl of Omurice, then the plate leftover; full drops the feast item, part-eaten a bowl (LGM-09, 10)
+@fails FeastBlock property names
+@jars creativedelight
+@sources feature_writeup/large_meals.md
+@tier T2
+@reviewed 2026-11-20
+@from batches/r1102b/s3_A.qb
+# r1120lr batch fault: x 180-210 z 500 was not loaded ('That position is not loaded' / verb=kill error=unloaded); the row loads its own chunks
+> forceload add 175 495 215 510
+sleep 3
+> setblock 200 -60 500 largemeals:omurice_block
+> pbot spawn lg7 200 -60 503 minecraft:overworld survival
+> pbot hold lg7 minecraft:bowl 5
+repeat 5
+> pbot use lg7 200 -60 500 up
+end
+> clear lg7 largemeals:omurice 0
+> data get block 200 -60 500
+expect Found 4 matching item
+> setblock 200 -60 500 largemeals:omurice_block
+> cdevtest break 200 -60 500
+> setblock 200 -60 500 largemeals:omurice_block[servings=2]
+> cdevtest break 200 -60 500
+expect verb=break drops=largemeals:omurice_block:1 stacks=1\b
+expect verb=break drops=minecraft:bowl:1 stacks=1\b
+> pbot remove lg7
+look after the 4th bowl the block is the plate leftover (5th use); the setblock state name servings fits FeastBlock
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-OXD-14 | iron rusting: cut iron and iron door by spout and fan, one stage each
+@group A
+@commands `cdevtest rdetail` on the iron recipes; fan lanes with Cut Iron and an Iron Door; LOOK: a Spout on Cut Iron and an Exposed Iron Door
+@pass rdetail lists `creativeoxidation:createfilling/iron/cut_iron_exposed` and `createsplashing/iron/iron_door_exposed` (33 of each, vertical slabs with Quark); Cut Iron becomes Exposed Cut Iron, the Iron Door an Exposed Iron Door (not weathered in one pass); LOOK: the Spout turns Cut Iron exposed and an Exposed Iron Door weathered, 250 mB each
+@fails no iron recipes: Immersive Weathering ids missing from the dict (aging.js skips the chain); a vertical slab missing with Quark loaded: the dict key
+@jars creativeengineering creativecommon
+@sources development/creativeEngineering/members/creativeoxidation/src kubejs/data/creativeengineering/kubejs/creativeoxidation/aging.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+@tier T2
+> cdevtest rdetail creativeoxidation:createfilling/iron/cut_iron_
+> cdevtest rdetail creativeoxidation:createsplashing/iron/iron_door_
+expect verb=rdetail id=creativeoxidation:createfilling/iron/cut_iron_exposed serializer=create:filling
+expect verb=rdetail id=creativeoxidation:createsplashing/iron/iron_door_exposed serializer=create:splashing
+> forceload add 0 192 32 208
+> fill 0 99 194 30 99 198 minecraft:stone
+> setblock 0 100 194 create:creative_motor[facing=east]
+> setblock 1 100 194 create:encased_fan[facing=east]
+> setblock 2 100 194 minecraft:chain[axis=x,waterlogged=true]
+> setblock 0 100 198 create:creative_motor[facing=east]
+> setblock 1 100 198 create:encased_fan[facing=east]
+> setblock 2 100 198 minecraft:chain[axis=x,waterlogged=true]
+> summon minecraft:item 4 100 194 {Item:{id:"immersive_weathering:cut_iron",Count:1b},PickupDelay:32767}
+> summon minecraft:item 4 100 198 {Item:{id:"minecraft:iron_door",Count:1b},PickupDelay:32767}
+sleep 15
+> execute positioned 4 100 194 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
+expect immersive_weathering:exposed_cut_iron
+> execute positioned 4 100 198 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
+expect immersive_weathering:exposed_iron_door
+look Spout over a Depot fed water: Cut Iron comes out Exposed Cut Iron and an Exposed Iron Door a Weathered Iron Door, 250 mB each
+
+## SQ-FF-26 | New baked goods and kitchen items registered with their recipes
+@group A
+@commands reg probes for the 17 new items and the block; rdetail `plain_donut`, `blueberry_scone`, `orange_cranberry_muffin`, `carrot_muffin`, `oatmeal_raisin_cookie`, `baking_dish`, `pickled_garlic`, `boxed_raw_pasta`; tag `creativedelight:bakeware`
+@pass items exist; oven `creativedelight:baking/plain_donut` -> 2 (batter, cooking oil, salt, sugar, baking sheet); `baking/blueberry_scone` -> 1 (butter, 2 blueberries, sugar, batter); `baking/orange_cranberry_muffin` -> 4 and its paper assembly -> 6; `baking/carrot_muffin` -> 4; `baking/oatmeal_raisin_cookie` -> 12 (oat dough, 2 sweeteners, raw oats, a grape); shaped `baking_dish` from 5 glass; pickling `pickled_garlic` (5 garlic, salt); `boxed_raw_pasta` 9 <-> 1; `#creativedelight:bakeware` holds `#creativedelight:bakeware/baking_dish`
+@fails CD startup `creativedelight/new_foods.js` (items, block), data `creativedelight/new_foods.js` (recipes), `cd_food.js` muffinBake, `cd_transition_items.js` muffin rows, `creativedelight/tags.js` bakeware, Common item_dict keys
+@jars creativecommon creativedelight
+@sources development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/new_foods.js kubejs/data/creativedelight/kubejs/creativedelight/new_foods.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_food.js kubejs/data/creativedelight/kubejs/rusticdelight/recipes.js kubejs/data/creativedelight/kubejs/creativedelight/baking.js kubejs/data/creativedelight/kubejs/creativedelight/pizza.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/pizza_values.js kubejs/data/creativedelight/kubejs/vintagedelight/jams.js kubejs/data/creativedelight/kubejs/farmersdelight/recipes.js kubejs/data/creativedelight/kubejs/corn_delight/recipes.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/flavors.js kubejs/data/creativedelight/kubejs/barbequesdelight/recipes.js
+@tier T2
+@reviewed 2026-11-24
+@absent creativedelight:plain_donut creativedelight:peach_scone creativedelight:pumpkin_muffin creativedelight:baking_dish creativedelight:boxed_raw_pasta kubejs:incomplete_orange_cranberry_muffin (registered after the last /dumpall)
+> cdevtest reg item creativedelight:plain_donut
+> cdevtest reg item creativedelight:peach_scone
+> cdevtest reg item creativedelight:pumpkin_muffin
+> cdevtest reg item creativedelight:baking_dish
+> cdevtest reg block creativedelight:boxed_raw_pasta
+> cdevtest reg item kubejs:incomplete_orange_cranberry_muffin
+> cdevtest rdetail plain_donut
+> cdevtest rdetail blueberry_scone
+> cdevtest rdetail orange_cranberry_muffin
+> cdevtest rdetail carrot_muffin
+> cdevtest rdetail oatmeal_raisin_cookie
+> cdevtest rdetail baking_dish
+> cdevtest rdetail pickled_garlic
+> cdevtest rdetail boxed_raw_pasta
+> cdevtest tag item creativedelight:bakeware
+waitlog verb=tag kind=item tag=creativedelight:bakeware n= 30
+expect verb=reg kind=item regex=creativedelight:plain_donut n=1\b
+expect verb=reg kind=item regex=creativedelight:peach_scone n=1\b
+expect verb=reg kind=item regex=creativedelight:pumpkin_muffin n=1\b
+expect verb=reg kind=item regex=creativedelight:baking_dish n=1\b
+expect verb=reg kind=block regex=creativedelight:boxed_raw_pasta n=1\b
+expect verb=reg kind=item regex=kubejs:incomplete_orange_cranberry_muffin n=1\b
+expect verb=rdetail id=creativedelight:baking/plain_donut serializer=\S+ result=creativedelight:plain_donut\*2 ingredients=.*rusticdelight:batter
+expect verb=rdetail id=creativedelight:baking/blueberry_scone serializer=\S+ result=creativedelight:blueberry_scone\*1 ingredients=.*hearthandharvest:butter
+expect verb=rdetail id=creativedelight:baking/orange_cranberry_muffin serializer=\S+ result=creativedelight:orange_cranberry_muffin\*4
+expect verb=rdetail id=\S+orange_cranberry_muffin_sequenced_assembly serializer=\S+ result=creativedelight:orange_cranberry_muffin\*6
+expect verb=rdetail id=creativedelight:baking/carrot_muffin serializer=\S+ result=creativedelight:carrot_muffin\*4
+expect verb=rdetail id=creativedelight:baking/oatmeal_raisin_cookie serializer=\S+ result=creativedelight:oatmeal_raisin_cookie\*12 ingredients=.*vintagedelight:oat_dough
+expect verb=rdetail id=\S+baking_dish serializer=\S+ result=creativedelight:baking_dish\*1 ingredients=.*minecraft:glass
+expect verb=rdetail id=\S+pickled_garlic serializer=\S+ result=creativedelight:pickled_garlic
+expect verb=rdetail id=\S+boxed_raw_pasta serializer=\S+ result=creativedelight:boxed_raw_pasta\*1
+expect verb=rdetail id=\S+raw_pasta_from_boxed_raw_pasta serializer=\S+ result=farmersdelight:raw_pasta\*9
+expect verb=tag kind=item tag=creativedelight:bakeware n=\d+ ids=.*creativedelight:baking_dish
+reject verb=\S+ .*done=0
+
+## SQ-ROLL-11 | golden roll +20, slice +10 hunger; not eaten at full hunger; control eat measures any hunger offset
+@group A
+@commands Bot eats `roll_delight:golden_roll` and `golden_roll_slice` from hunger 4; `startup.log` grep `golden values`
+@pass +20 / +10 hunger, no effects; the `[golden values]` line counts one more food; neither eaten at full hunger (ROLL-25)
+@fails `PAIRS` skipped (mod id)
+@jars creativedelight
+@sources feature_writeup/plan_meals_rolls_bbq.md
+@tier T2
+@reviewed 2026-11-26
+@from batches/r1113/fix_c2a1.qb
+> pbot spawn c2b 300.5 -60 296.5 minecraft:overworld survival
+sleep 3
+> gamerule naturalRegeneration false
+> effect clear c2b
+> pbot hunger c2b 0
+> pbot hold c2b minecraft:bread 1
+> pbot eat c2b
+waitlog verb=pbot.useitem bot=c2b end=finish item=minecraft:bread 20
+> effect clear c2b
+> pbot hunger c2b 0
+> pbot hold c2b roll_delight:golden_roll_slice 1
+> pbot eat c2b
+waitlog verb=pbot.useitem bot=c2b end=finish item=roll_delight:golden_roll_slice 20
+> effect clear c2b
+> pbot hunger c2b 4
+> pbot hold c2b roll_delight:golden_roll 1
+> pbot eat c2b
+waitlog verb=pbot.useitem bot=c2b end=finish item=roll_delight:golden_roll 20
+> cdevtest player c2b
+# r1126q2a (judge-2a1): the useair ate at full hunger with Nourishment (2392 t) still active from the roll eaten before; clear it so the refusal is read without the effect
+> effect clear c2b
+> pbot hunger c2b 20
+> pbot hold c2b roll_delight:golden_roll 1
+> cdevtest useair as=c2b hand=both
+expect verb=pbot.useitem bot=c2b end=finish item=minecraft:bread .*food=5\b
+expect verb=pbot.useitem bot=c2b end=finish item=roll_delight:golden_roll_slice .*food=10\b
+expect verb=pbot.useitem bot=c2b end=finish item=roll_delight:golden_roll .*food=20\b
+expect verb=useair who=c2b hand=main result=FAIL using=false
+look bread from 0 must read food 5: if it reads 9, the +4 is a pack-wide eat bonus (find its source before judging the rolls) and the slice's 14 is that, not a roll value. Effects: Nourishment 2400t on both is the comfort_nourishment golden rule (120 s), not a fault; useitem at full hunger FAIL/PASS (not eaten)
+> effect clear c2b
+> clear c2b
+> gamerule naturalRegeneration true
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-VTD8-03 (Vintage -18, strict per slot) | 
+@group A
+@commands place a jar; (a) `/data merge block` slots 0-4 with 1 cucumber each and slot 5 with 1 salt (pickle: 5 cucumbers + salt); (b) slots 0-2 with 2 cucumbers each, slot 3 with 1 salt (6 cucumbers in 3 slots); (c) slots 0-4 with 3 cucumbers each, slot 5 with 3 salt; wait the recipe time + 20 t after each, `/data get block`
+@pass (a) 5 pickles in slot 7, slots 0-5 empty; (b) no batch, progress 0, slots unchanged; (c) three batches, each slot loses exactly 1 per batch (3, 2, 1, 0), 15 pickles
+@fails (b) starts or (c) takes 2+ from a slot: `FermentingRecipe.assignSlots` (shared-slot fallback still in the installed jar? check the nested `backportedVintage-...-18`)
+@jars creativedelight
+@sources feature_writeup/plan_creative_delight.md feature_writeup/creative_delight.md feature_writeup/display_delight.md feature_writeup/vintage_delight.md
+@tier T2
+@reviewed 2026-11-16
+> forceload add 1240 1200 1255 1215
+> cdevtest rdetail pickle
+> setblock 1245 -60 1205 vintagedelight:fermenting_jar
+> data merge block 1245 -60 1205 {inventory:{Size:10,Items:[{Slot:0b,id:"vintagedelight:cucumber",Count:1b},{Slot:1b,id:"vintagedelight:cucumber",Count:1b},{Slot:2b,id:"vintagedelight:cucumber",Count:1b},{Slot:3b,id:"vintagedelight:cucumber",Count:1b},{Slot:4b,id:"vintagedelight:cucumber",Count:1b},{Slot:5b,id:"vintagedelight:salt_dust",Count:1b}]}}
+> setblock 1248 -60 1205 vintagedelight:fermenting_jar
+> data merge block 1248 -60 1205 {inventory:{Size:10,Items:[{Slot:0b,id:"vintagedelight:cucumber",Count:2b},{Slot:1b,id:"vintagedelight:cucumber",Count:2b},{Slot:2b,id:"vintagedelight:cucumber",Count:2b},{Slot:3b,id:"vintagedelight:salt_dust",Count:1b}]}}
+> setblock 1251 -60 1205 vintagedelight:fermenting_jar
+> data merge block 1251 -60 1205 {inventory:{Size:10,Items:[{Slot:0b,id:"vintagedelight:cucumber",Count:3b},{Slot:1b,id:"vintagedelight:cucumber",Count:3b},{Slot:2b,id:"vintagedelight:cucumber",Count:3b},{Slot:3b,id:"vintagedelight:cucumber",Count:3b},{Slot:4b,id:"vintagedelight:cucumber",Count:3b},{Slot:5b,id:"vintagedelight:salt_dust",Count:3b}]}}
+> cdevtest tickwarp 3600
+waitlog verb=tickwarp end=done ticks=3600 asked=3600 300
+> cdevtest inv 1245 -60 1205
+> cdevtest inv 1248 -60 1205
+> cdevtest inv 1251 -60 1205
+expect verb=inv slot=7 item=vintagedelight:pickle\*5\b
+expect verb=inv slot=7 item=vintagedelight:pickle\*15\b
+look inv lines per jar: (a) 1245: 5 pickles in slot 7, slots 0-5 empty; (b) 1248 unchanged (2, 2, 2 cucumbers, 1 salt), nothing in slot 7; (c) 1251: 15 pickles, slots 0-5 empty. Salt and pickle ids are from the rdetail line: if it names other ids, fix the merges and rerun; 3600 ticks covers three recipe times up to 1200 each
+> forceload remove 1240 1200 1255 1215
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-POT-04 | accepted plants come back when the holder breaks
+@group same run
+@commands grep `PP-04`
+@pass `PASS PP-04` for every `pot` holder: an accepted plant comes back when the holder breaks; `beautify:hanging_pot` rows carry `toggle: true` (the second click takes the plant back, the probe replants once) and drop the pot plus the plant
+@fails `beautify:hanging_pot` drops only the pot without `toggle`: old probe copied (r1103 broke an empty pot after plant, take back, plant, take back); another holder eating the plant: new finding in flower_pots.md 3
+@jars creativebrewing creativecompat
+@sources feature_writeup/flower_pots.md
+@tier T2
+@reviewed 2026-11-20
+@from batches/r1102b/s3_A.qb
+> pottest all
+waitlog \[pottest\] INFO PP-DONE 900
+# r1120fix (2026-11-20): floralench:large_pot drops the filled pot item with the plant kept inside it
+# (flower_pots.md section 1 records that as its drop; large pots hidden since 2026-10-31), so its PP-04 FAIL line is
+# accepted when every lost entry is one floralench:large_*_pot item; any other holder failing, or an empty drop, still fails
+count \[pottest\] FAIL PP-04: (?!floralench:large_pot ) == 0
+reject \[pottest\] FAIL PP-04: floralench:large_pot .*\[(?!1x floralench:large_\w+_pot\])[^\]]*\]
+count \[pottest\] PASS PP-04: >= 1

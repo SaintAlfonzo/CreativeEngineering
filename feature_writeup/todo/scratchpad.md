@@ -14,6 +14,7 @@ feature_writeup/plan_1.3.1.md
     feature_writeup/old_plans_need_execute/plan_combined_rp.md
     feature_writeup/open_decisions_2026-12-01.md
     plan_rp_2_0
+    any other 1.3.0 cleanup
 
 feature_writeup/old_plans_need_execute/plan_creative_flesh.md
     feature_writeup/old_plans_need_execute/plan_flesh_that_hates.md
@@ -44,10 +45,41 @@ feature_writeup/old_plans_need_execute/plan_yuushya_backport.md
 
 
 
+
+93 unsourced textures
+feature_writeup/texture_sources/source_unknown.csv
+
+
 ## Prompt scratchpad, dont touch
 
 ## Idea, Notes, Changes (Human scratchpad, don't write up or add to plans unless directed)
 
+
+- !!!! urgent
+    - need to do some performance testing, dev instance and scratch testing, scratch isolation tests with performance pushed to extremes to find faults. then combinations of mods pushed to extremes. generating worlds in dev instance to stress test certain loading/performance/generation
+
+- todo.py multiaccess file locking, add on other pack tools
+- always return knife from cutting board in creative if grabbed w/ empty hand or knife has nbt
+
+- curseforge page
+    - mods as tree in curseforge page
+        - flesh as worldgen subbullet, brewing as delight subbullet
+    - links to each curseforge page between each other when published
+    - 'also check out' tab points to raspberry pie
+    - optional mod list points to all other curseforge links
+    - 'other cool mods' lists other similar mods in the pack/enjoyed/etc
+
+- tropical pizza 'misnomer' tooltip
+
+- expand vanilla rp ladder to showcase all food mechanics, ties into automatic captures
+
+- allow curios cosmetic items in cosmetic armor slots
+    - also armor stands
+    - in main armor?
+- cosmetic slot for every visible curios slot?
+- config option to allow real cosmetic items to persist on death
+- more curios items
+    - split eyes and mouth, allows goggles and pipe
 
 - flesh notes
     - entrails

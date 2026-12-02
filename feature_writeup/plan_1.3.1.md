@@ -17,7 +17,9 @@ Owner request (chat 2026-12-01): merge [plan_1.3.1.md] (the non-blocking bugs an
 | 7 | Raspberry Pie rows | plan_combined_rp |
 | 8 | Raspberry Pie 2.0.0: XP from new foods | plan_rp_2_0 |
 | 9 | Open owner decisions | open_decisions_2026-12-01 |
-| 10 | History | all |
+| 11 | Execution order (2026-12-02): briefs and ordered steps | plan131 briefs |
+| 12 | Decisions to prompt (2026-12-02) | plan131 briefs |
+| 13 | History | all |
 
 ## 0. Owner rulings
 
@@ -69,7 +71,7 @@ Open items are asked before anything that depends on them is built (skill `intak
 | E9 | `raspberry-pie-publish #44` | Drop panel sums lost hearts and stats | clear |
 | E10 | `raspberry-pie-publish #45` | Lost effects wrap into 2nd and 3rd columns | clear |
 | E11 | `raspberry-pie-publish #46` | Effect hover tips in the diet bonus selection screens | clear |
-| E12 | `raspberry-pie-publish #47` | Adjustment icon: bread instead of paper | open (texture source) |
+| E12 | `raspberry-pie-publish #47` | Adjustment icon: bread instead of paper | clear 2026-12-02: bread by model reference, no texture (RP-D4) |
 | E13 | `raspberry-pie-publish #48` | Carrot eaten filters on the not-eaten tab | clear |
 | E14 | `raspberry-pie-publish #49` | Test: Carrot Edition history clear | clear |
 | E15 | `raspberry-pie-publish #50` | Liquid Diet Log overview page, new inside texture | open (texture source) |
@@ -174,7 +176,7 @@ are rerun through `rerun.txt`. Steps F0 to F5 below are the work of U-P2.
 | Item | Rows | Work | TODO row |
 |---|---|---|---|
 | Weak Stomach | SQ-FGD-01, -10 | Change the probe and the two docs to "Nausea I"; no code | new (docs) |
-| Wild crops | SQ-RD-26 | Remove jungle from bell pepper and coffee tags and savanna from cotton in the wild-crop biome tags; check the generator that writes them (`tools/generators.json`), not just the output; rebuild Creative Delight | `farming/wild-crops #10` |
+| Wild crops | SQ-RD-26 | Placement is `kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json` (not Rustic `has_*` tags, not `tools/generators.json`): bell pepper moves to warm dry grassy; regenerate with `gen_crop_worldgen_table.py`; rewrite SQ-RD-26. Scope question F1-U5 (section 12.8); rebuild Creative Delight | `farming/wild-crops #10` |
 | Iron door | SQ-OXD-14 | Delete `iron_door_to_rusty_iron_door_by_splashing` in `misc_metal_crafts.js`; fan lane then gives `exposed_iron_door`. Add the hand-craft rule: each IW exposed iron stage -> the matching Dustrial Decor rusty block (through NCH). Audit: list every Dustrial Decor rusty block in the dumps and report those with no source recipe. Tighten the row regex | `mod-integration #34` |
 | Steel plate block | SQ-SPF-61 | First dump-check that `creativeengineering:steel_plate_block` is the only steel plate block (the dict also lists `davebuildingmod:*_steel_plate`; those are colored plates, not blocks, confirm). Add a compressed recipe (9 steel plates -> 1 block, and back) through NCH; update the row to check steel | `recipes/engineering #10` family, new row |
 | Recipe-removal backlog | SQ-FCB-01 | Walk the 45 output refs in `recipes_to_remove.txt`: for each, either drop the item from the removal list or remove the recipe that outputs a removed item; no row relaxation | new |
@@ -251,7 +253,7 @@ section 3.
 | P1 | E5 `raspberry-pie-publish #40` | open | Ladder view: how do 5 and 6+ unlocks on one point lay out? | 5 = 2x3 with one empty cell, 6 = full 2x3, 7+ adds a column (recommended); 5 = 2x2 plus one below; ASCII preview of each |
 | P2 | E6 `raspberry-pie-publish #41` | open | New diversity level for each of Speed, Strength, Haste, Regeneration (later) and Jump Boost, Night Vision, Luck, Water Breathing (earlier) | Swap the two groups' current levels pairwise (recommended); owner gives a level per effect; fold into the ladder redesign `raspberry-pie-publish #34` |
 | P3 | E8 `raspberry-pie-publish #43` | open | 'rp effect window auto aligns on left of inventory, disables movable when the inventory is closed in the shortcut was used': is this the bug seen or the wanted behavior? | Wanted: docks left of the inventory, movable only when opened by the shortcut (recommended); bug: it should stay where the player put it |
-| P4 | E12 `raspberry-pie-publish #47` | open (texture) | Source for the Adjustment bread icon | Copy the vanilla bread item texture (recommended); another bread (owner names it); sources.csv row either way |
+| P4 | E12 `raspberry-pie-publish #47` | clear 2026-12-02 (no texture, see RP-D4) | Source for the Adjustment bread icon | Copy the vanilla bread item texture (recommended); another bread (owner names it); sources.csv row either way |
 | P5 | E15 `raspberry-pie-publish #50` | open (texture) | Liquid Diet Log overview page: source and palette of the new inside texture | Owner names the source and palette (no default: textures are never picked by the agent) |
 | P6 | E25 `creative-compat-publish #43` | open | 'auto fill armor to cosmetic armor when its window is open': which behavior? | Shift-click armor goes to the cosmetic slots while that screen is open (recommended); worn armor is copied into empty cosmetic slots on opening |
 | P7 | E26 `creative-compat-publish #44` | open | 'add engineers gui to curios, cosmetic armor, attributes tab screens': which button or screen is the engineer's GUI? | Premise check first (find the button on the inventory screen and name its mod), then confirm with a screenshot |
@@ -699,15 +701,15 @@ average foods only near the end of the pack's list; packs with more foods hit it
 > - Good effects add more, bad effects take some away.
 > - Each new food in this book gives a little more than the last.
 
-### 8.5. Tests (planned ids, written as queue rows in P4)
+### 8.5. Tests (ids renumbered 2026-12-02: SQ-RPI-09 and CQ-RPI-94 collided; the rows carry them: `food-tuning #70` to `#72`)
 
-- SQ-RPI-09: first meal of a new food pays the computed XP (bread at n = 0 gives 6); a second meal of it pays 0.
-- SQ-RPI-10: growth factor and cap: `/solrp` or Carrot list set to n = 1000 and 1697, steak pays 188 and 1000.
-- SQ-RPI-11: harmful effects subtract; a food whose total is 0 or less pays nothing and sends no message.
-- SQ-RPI-12: Carrot clear then re-eat pays again (R6); `resetOnDeath` absent from a fresh `solcarrot-server.toml` defaults false.
-- SQ-RPI-13: `[newFoodXp] enabled = false` pays nothing.
-- CQ-RPI-94: message text, color, no amount; three new foods eaten quickly show one line, moved to the back of the queue.
-- CQ-RPI-98: Experience page sits after the stats page and is hidden when the feature is off.
+- [ ] **RPI-53:** first meal of a new food pays the computed XP (bread at n = 0 gives 6); a second meal of it pays 0.
+- [ ] **RPI-54:** growth factor and cap: `/solrp` or Carrot list set to n = 1000 and 1697, steak pays 188 and 1000.
+- [ ] **RPI-55:** harmful effects subtract; a food whose total is 0 or less pays nothing and sends no message.
+- [ ] **RPI-56:** Carrot clear then re-eat pays again (R6); `resetOnDeath` absent from a fresh `solcarrot-server.toml` defaults false.
+- [ ] **RPI-57:** `[newFoodXp] enabled = false` pays nothing.
+- [ ] **RPI-58:** message text, color, no amount; three new foods eaten quickly show one line, moved to the back of the queue.
+- [ ] **RPI-59:** Experience page sits after the stats page and is hidden when the feature is off.
 
 ## 9. Open owner decisions (2026-12-01)
 
@@ -718,8 +720,8 @@ Collected from the 26 plans closed by the 2026-12-01 consolidation and from the 
 | # | Decision | Row | Raised by | Options and effect |
 |---|---|---|---|---|
 | RP-1 | Which mob gives the Harmony effect (applies Emptiness, mobs flee) | `food-tuning #58` | plan_rp_standalone | Shortlist: Allay, Potoo, Mimic Octopus, Bunfungus, Moobloom. Nothing is built until one is picked |
-| RP-2 | Diet Log recipe: should it take any edible item standalone (PR-RP-12)? | none (section 10 text, check) | plan_rp_standalone | Open from the publish fixes; needs a row if kept |
-| RP-3 | PR-RP-13: resend of the drink id | none (check) | plan_rp_standalone | Open from the publish fixes |
+| RP-2 | CLOSED 2026-12-02 by `raspberry-pie-publish #10`. Diet Log recipe: should it take any edible item standalone (PR-RP-12)? | `raspberry-pie-publish #10` | plan_rp_standalone | Open from the publish fixes; needs a row if kept |
+| RP-3 | CLOSED 2026-12-02 by `raspberry-pie-publish #10`. PR-RP-13: resend of the drink id | `raspberry-pie-publish #10` | plan_rp_standalone | Open from the publish fixes |
 | RP-4 | Hand-made Food Dictionary sort by JEI food family order | `food-tuning #15` | plan_diet_books | Sequencing, low priority: starts only after the JEI food family order work |
 | RP-5 | Raspberry Pie diet book screens (single page, scale, buff slots) | `tooling/scratch-1115-follow-ups #24` | plan_post_scratch_1115 | Overlaps plan_diet_books; decide whether one RP UI list replaces both |
 
@@ -750,7 +752,7 @@ Collected from the 26 plans closed by the 2026-12-01 consolidation and from the 
 | BF4 | Never-run pass (P2.5) of the process overhaul | `tooling/process #5` | plan_process_overhaul | Owner schedules; about 60% of rows never run |
 | BF5 | The 91 failed compat recipes for absent mods | `performance-and-server #1` | plan_bugfix_r1118 | Deliberately a later cleanup; owner sets the priority |
 | BF6 | Heap spill into the warped forest: needs a client look | `tooling/scratch-1115-follow-ups #16` | plan_post_scratch_1115 | Owner look in game |
-| BF7 | SQ-SPF-51 maps to `recipes/engineering #10` (the wooden-buckets row); likely the wrong row | `recipes/engineering #10` | scratch run r1201 | Check the mapping and fix the TODO row cited in the run doc |
+| BF7 | SETTLED 2026-12-02: SQ-SPF-51 belongs on `creativesplit/regression #14` (test tool fault), correction logged on `recipes/engineering #10` | `creativesplit/regression #14` | scratch run r1201 | Check the mapping and fix the TODO row cited in the run doc |
 
 ### Other jars ([plan_combined_other_jars.md](plan_combined_other_jars.md))
 
@@ -773,7 +775,173 @@ Collected from the 26 plans closed by the 2026-12-01 consolidation and from the 
 Rulings U3 to U12 cover the run's questions. Still unasked: SQ-VDF-04 (BF1), the `wthit_snow_3` shot (BF2).
 
 
-## 10. History
+## 11. Execution order (2026-12-02)
+
+Investigations of 2026-12-01 and 2026-12-02 are in eight briefs; every row cited here carries an "investigated" log line. Rows are not copied: open the row. One code (`impl`) session at a time; Creative Delight and Creative Common build through `:creativeDelight:` and `:creativeCommon:` ([pack-layout](agent_notes/pack-layout.md)). Common goes first among the jars because Compat (E2) and Raspberry Pie (E17) read its keys and layout, and Compat B4 needs a Common and Equipment rebuild.
+
+### 11.1. Briefs
+
+| Brief | Covers | Plan section |
+|---|---|---|
+| [plan131_crashes_upgrade.md](briefs/plan131_crashes_upgrade.md) | SQ-UPG Hearth boot, AMD draw crash, cutting board in creative, pinned portal rows | 1, 3.3b F4 |
+| [plan131_raspberry_pie.md](briefs/plan131_raspberry_pie.md) | E5 to E17 and the Raspberry Pie 2.0.0 XP rows | 7, 8 |
+| [plan131_snow_blockrunner.md](briefs/plan131_snow_blockrunner.md) | E1 to E4, E32 to E35 (snow, walk-through, fov) | 2 |
+| [plan131_creative_compat.md](briefs/plan131_creative_compat.md) | E18 to E31 (corpse, curios, elytra, fog, buttons) | 2, 6 |
+| [plan131_bug_rows.md](briefs/plan131_bug_rows.md) | open Bug rows, falling block hold, item merges, Hearth and Harvest | 1.2, 4 |
+| [plan131_scratch_product_fails.md](briefs/plan131_scratch_product_fails.md) | r1130w2 product FAILs (F2) | 3.3b F2 |
+| [plan131_tooling_decisions.md](briefs/plan131_tooling_decisions.md) | tooling rows, stale decisions, other-jars questions | 3.3b F4, 9 |
+| [plan131_scratch_rulings_diagnoses.md](briefs/plan131_scratch_rulings_diagnoses.md) | F1 rulings and F3 diagnoses (iron door, plate blocks, wild crops, backlog) | 3.3b F1, F3 |
+
+### 11.2. Steps
+
+New rows from this pass: `generators-and-tests #51` (perfBot use fallback, kill clearfx), `creative-delight-members #6` (fluid-tag fill drops assemblies). Decision ids are in section 12; a step starts only when the ids it names are answered (recommended answers are the default when the owner says "go with the recommendations").
+
+| Step | Rows | Jar or target | Who | Blocked by |
+|---|---|---|---|---|
+| 0a Config, text and row fixes (no jar) | `generators-and-tests #46` (Hearth `spawnRadius 0`, freeze 1.2.02 set, drop netherite lunchbox from SQ-UPG-02); `mod-integration #59` (snowFullBecomesBlock flip, SRM max layers 7); `creative-compat-publish #35` (fov 0.125, with `configs_edited/`); `creative-compat-publish #37` (Simple Hats config); `effect-text #3` (Weak Stomach text) | config, lang, docs | agent (doc-pass) | CR-D1, SNOW-D0, SNOW-D1, SNOW-D4 |
+| 0b Row and test fixes (no jar) | `dishes/ocean #1`, `largecontent/mod-additions #18`, `pack/server #9`, `pack/server #37`, `blocks/framed-and-decor #6`, `creative-compat-publish #34`, `generators-and-tests #50`, `seasoning #30`, `items/jars #7`, `jars #15`, `hearth-and-harvest #2` (1232 probe), `mod-integration #34`, `farming/wild-crops #10` (rewrite SQ-RD-26), `tooling/generators-and-tests #3` (recipes_to_remove.txt, dead_recipe_removal.js: 43 remove, 1 re-point), `generators-and-tests #45` (eval_client xmx) | pack scripts, run rows, tools | agent (doc-pass or general-purpose for scripts) | F1-D9, F1-D8, F2-D3, F2-D6, BUG-D2 |
+| 0c Tooling-only work | rows #32, #36, #37 (qrun), #34 (tool) of Generators and Tests, `generators-and-tests #48` (ratios from spawns.json) | `tools/` | agent (general-purpose) | none |
+| 1 Creative Common | `mod-integration #61` (block_dict keys, tag), `performance-and-server #19` (ItemMerges loot accessor), `raspberry-pie-publish #52` (effect column layout), fluid-fill fix if placed in NCH | `:creativeCommon:` build, install, restart | agent (impl) | SNOW-D3, RP-D9, F1-D10 |
+| 2 Creative Equipment | `gear-tuning #1` (`global.has` guards), `creative-compat-publish #40` (slot names, worn-item drawing), `creative-compat-publish #41` (five MCA rings) | `:creativeEquipment:` | agent (impl) | BUG-D6, CMP-D4, CMP-D6 |
+| 3 Creative Compat | B2 `#36`, `#48`; B3 `#38`, `#39`; B5 `#45`, `#46`, `#43`, `#42`; B6 `#47`; B7 `#49`; snow `mod-integration #60`, `blockrunner #22`, `#23`, `#24`, `#25`; T1 `#44` textures | `:creativeCompat:` | agent (impl); textures: owner palette, agent runs `palette_swap.py` | CMP-D1 to D3, D5, D7 to D9, SNOW-D2, D5, D6, D7 |
+| 4 Raspberry Pie | S1 `raspberry-pie-publish #47`, `#41`; S2 `#42`, `#44`, `#45`; S3 `#40`, `#48`, `#43`, `#51`, `#46`; S4 `food-tuning #70` then `#71` (net 6 to 7, jar 2.0.0), `#72`; S5 `#50` | `:raspberryPie:` | agent (impl) | RP-D1 to D8, RP-H1 |
+| 5 Creative Delight | `hearth-and-harvest #2` (HH-1273 isMature), `hearth-and-harvest #7` (diagnostic row), `farming/wild-crops #10` (wild_crops.json, generator), `baking/baked-goods #2` and `creative-delight-members #6` (fluid-tag fill), `mod-integration #44` (rabbit trap after chicken diagnostic), `cooking/kitchen #35` (cutting board), Corn, Vintage Delight diagnostics | `:creativeDelight:` | agent (impl) | F1-U5, F1-D10, F2-D5, CR-D4 |
+| 6 Creative Engineering | `engineering-recipes #3` (plate blocks, steel block 9<->1), `mod-integration #62` (iron door, trapdoor, rusty crafts) | `:creativeEngineering:` | agent (impl) | F1-D1 to D2c, D5, D6 |
+| 7 Creative Worldgen | `pack/server #25` (FallingBlock.tick hold), `structures/metas #12` (forced-place flag) | `:creativeWorldgen:` | agent (impl) | BUG-D1, F1-D11 |
+| 8 Creative Devtools and perfBot | `generators-and-tests #51`, `#33` (teleport ack), `#37` verb, `#38`, `#39`, `#43`, `#44`, `#40`, AR-01 | `:creativeDevtools:` | agent (impl) | F2-D1, F2-D4, T-CM1 |
+| 9 Doc pass | writeups, test lists (RPI-40 to RPI-59), changelog bullet per family, `status_index.py`, `changelog_lint.py` | docs | agent (doc-pass) | steps 1 to 8 |
+| 10 Scratch and client checks | reruns, owner looks (`wthit_snow_3`, warped forest spill), RP and Compat UI checks | game | owner asks, scratch-test skill | step 9 |
+
+Build rules: after each jar step `installToMods` (dialog if the game runs), then `jarstamp.py pending` must list nothing before the doc pass; no scratch boot inside steps 1 to 8.
+
+## 12. Decisions to prompt (2026-12-02)
+
+Ask with AskUserQuestion (up to 4 per call, recommended option first; skill `intake`). An answer becomes a ruling in section 0 and a log line on its row. "Settles" names the section 3.3c prompt (P1 to P9) or section 9 item the decision replaces; those entries stay as pointers.
+
+### 12.1. Crashes and upgrade ([brief](briefs/plan131_crashes_upgrade.md))
+
+| Id | Row | Question | Recommended | Alternatives | Blocks step |
+|---|---|---|---|---|---|
+| CR-D1 | `generators-and-tests #46` | How do we get the SQ-UPG boot-1 test past the 1.2.02 Hearth crow crash? | Config `spawnRadius 0` in `hearthandharvest-common.toml` | Patched 1.2.02 jar; drop the dimension step | 0a |
+| CR-D2 | `generators-and-tests #46` | deploy/latest now holds 1.3.0; how do we keep the old-save test? | After 1.3.0 ships add a 1.3.0 boot-1 modset and keep the 1.2.02 set | Keep 1.2.02 only | 0a |
+| CR-D3 | `performance-and-server #8` | AMD draw-call crash: bisect in 1.3.1 or pin? | Client bisect (ImmediatelyFast fast_buffer_upload off, newer DH, baseline) | Pin like #38 | 10 |
+| CR-D4 | `cooking/kitchen #35` (settles P9) | "Knife vanish is in creative mod": does it mean creative mode? | Yes; Creative Delight mixin returns the item in creative when absent from the inventory | Close as an upstream Farmer's Delight behavior | 5 |
+| CR-D5 | `gameplay/tnt-and-portal #38`, `tooling/scratch-1115-follow-ups #2` (settles CP-2) | Keep the portal crash rows pinned? | Keep pinned; a passing CR-D3 bisect is grounds to unpin | Drop | none |
+
+### 12.2. Raspberry Pie ([brief](briefs/plan131_raspberry_pie.md))
+
+| Id | Row | Question | Recommended | Alternatives | Blocks step |
+|---|---|---|---|---|---|
+| RP-D1 | `raspberry-pie-publish #40` (settles P1) | Ladder view layout for 5, 6 and 7+ unlocks on one point | 2x2; 5 to 6 = 2x3 bottom row first; 7+ = 2x3 with a "+N" cell | Third column; 5 = 2x2 plus one above | 4 |
+| RP-D2 | `raspberry-pie-publish #41` (settles P2) | New diversity levels per effect | Jump Boost 1, Luck 3.5, Night Vision 5, Water Breathing 5; Speed I 8.8, Haste I 12.8, Strength I 17.1, Regeneration unlock 10, flat 21.5 | Owner gives levels; fold into `food-tuning #34` | 4 |
+| RP-D3 | `raspberry-pie-publish #43` (settles P3) | Effect widget docking: wanted behavior or a bug? | Wanted: docks left (x -24); Shift+T unlock re-locks when the inventory closes | Bug report | 4 |
+| RP-D4 | `raspberry-pie-publish #47` (settles P4) | Adjustment bread icon | Vanilla bread by model reference (no texture file, no sources row) | Another bread | 4 |
+| RP-D5 | `raspberry-pie-publish #50` (settles P5) | Liquid Diet Log overview: texture source and palette, and content | Owner names texture and palette; content "Drinks tasted: N of M", last drink, per-type counts | Count only | 4 |
+| RP-D6 | `raspberry-pie-publish #46` | Which hover tip lacks an effect line? | Look first, then add the effect description line | Already built by #23 | 4 |
+| RP-D7 | `raspberry-pie-publish #48` | Sort modes on the uneaten tab | All modes | Only the eaten tab's modes | 4 |
+| RP-D8 | `raspberry-pie-publish #51` | Creative inventory widget | Look in the pack first; standalone widget on the creative tab | Filter off in creative | 4 |
+| RP-D9 | `raspberry-pie-publish #52` | Inventory effect layout (Creative Common code) | Two rows of compact icons | Tighter columns; it meant the Raspberry Pie widget | 1 |
+| RP-H1 | `food-tuning #58` (settles RP-1) | Which mob gives the Harmony effect? | Allay (design doc) | Potoo, Mimic Octopus, Bunfungus, Moobloom | 4 (food-tuning #58 only) |
+
+Settled without a question: RP-2 and RP-3 closed by `raspberry-pie-publish #10`; RP-4 and RP-5 stay sequencing notes.
+
+### 12.3. Snow and Blockrunner ([brief](briefs/plan131_snow_blockrunner.md))
+
+| Id | Row | Question | Recommended | Alternatives | Blocks step |
+|---|---|---|---|---|---|
+| SNOW-D0 | `mod-integration #59` (conflict) | The 2026-12-01 note (8 layers become a snow block) reverses ruling R5 (2026-11-25, `snowFullBecomesBlock = false`): reverse R5? | Reverse R5, flip to true | Keep R5 | 0a |
+| SNOW-D1 | `mod-integration #59` | Storm piling | `snowAccumulationMaxLayers = 7` | Keep 8 and accept towers; storms off | 0a |
+| SNOW-D2 | `mod-integration #60` | Which blocks skip the drip under a snow layer? | Compat tag `no_snow_drip` = `#minecraft:snow` | Hard-code BlockTags.SNOW; snow block only | 3 |
+| SNOW-D3 | `mod-integration #61` | Snow on ice | Everywhere, natural snowfall included (ice roads get snowed) | Player-placed only | 1 |
+| SNOW-D4 | `creative-compat-publish #35` | Carry-over of an old fov value | Skip a carried 0.25 | Carry as is; halve any carried value | 0a |
+| SNOW-D5 | `blockrunner #22` | Lip on honey and mud | Full-height tops with a 2 px drawn sink | Lower the blocks for real; camera smoothing only; leave | 3 |
+| SNOW-D6 | `blockrunner #23` | Unripe crop WTHIT line | "Walk Through: 1.00x (slows from half grown)" | Grown speed in gray; slow unripe crops too | 3 |
+| SNOW-D7 | `blockrunner #24` (conflict: code excludes one layer, 2026-11-18 ruling exempts only leaves) | Walk modifier at one snow layer | Equal steps from 1 layer (about 0.92), leaves exempt at 1 | Owner gives a number; 0.75 | 3 |
+
+### 12.4. Creative Compat ([brief](briefs/plan131_creative_compat.md))
+
+| Id | Row | Question | Recommended | Alternatives | Blocks step |
+|---|---|---|---|---|---|
+| CMP-D1 | `creative-compat-publish #43` (settles P6) | Cosmetic armor auto-fill | Shift-click armor goes to the cosmetic slot while that screen is open | Copy worn armor in on open | 3 |
+| CMP-D2 | `creative-compat-publish #44` (settles P7) | The "engineers gui" is the Engineers GUIs resource pack: how do we get its look on Curios, cosmetic armor and Attributes screens? | Owner names source and palette; agent runs `palette_swap.py` with that pack's inventory texture, preview first | Owner supplies finished textures; drop the row | 3 |
+| CMP-D3 | `creative-compat-publish #49` (settles P8; conflicts with `#26` ruling) | Nether fog: owner palette replaces the 2026-11-28 vanilla per-biome ruling? | Owner palette; fog from 6 chunks, opaque cap 12 (Distant Horizons far fog starts about 13 chunks) | Vanilla biome colors and distance change only | 3 |
+| CMP-D4 | `creative-compat-publish #40` | What is wrong with the face and hands slots? | Worn items not drawn plus raw slot names | Missing slot icons; both | 2 |
+| CMP-D5 | `creative-compat-publish #45` | Lightman's Currency inventory buttons | Remove from both inventories, keep another way to open Team Manager | Move onto the Curios screen; creative only | 3 |
+| CMP-D6 | `creative-compat-publish #41` | Which MCA rings get a ring slot | All five | Engagement and wedding only | 2 |
+| CMP-D7 | `creative-compat-publish #42` | Curios column layout | 8 rows per column | Fit to screen height | 3 |
+| CMP-D8 | `creative-compat-publish #47` | Attribute descriptions | Agent drafts, owner reviews | Owner writes | 3 |
+| CMP-D9 | `creative-compat-publish #48` | Empty corpse decay | Two hits, no drop | Two hits plus bones; skeleton by hit then by time | 3 |
+
+Settled: CP-3 fixed in `creative-compat-publish #35` (step 0a); CP-1 stays pinned.
+
+### 12.5. Bug rows ([brief](briefs/plan131_bug_rows.md))
+
+| Id | Row | Question | Recommended | Alternatives | Blocks step |
+|---|---|---|---|---|---|
+| BUG-D1 | `pack/server #25` | Falling block hold during pregen | Hold in FallingBlock.tick | Restart the window at the first block tick; census only | 7 |
+| BUG-D2 | `pack/server #37` | Perf test baseline | Baseline CSV under `perf/` | Allowlist in the runner | 0b |
+| BUG-D3 | `jei/jei-coverage #8` (after profile JC-35) | Armor Trims JEI crash | Hide the Armor Trims JEI category | Exclude non-vanilla armor; remove the mod | none |
+| BUG-D4 | `farming/crops #42` | Tall grass winter line | Stays quiet (by design) | Show it | none |
+| BUG-D5 | `items/jars #7` | Duplicate of `jars #15` | Close as duplicate | Keep both | none |
+| BUG-D6 | `gear-tuning #1` | Guard style | `global.has` guards | NCH skips air outputs | 2 |
+| BUG-D7 | `hearth-and-harvest #2` | Umbrella row | Split 1273, 1232, 307 into own rows | Keep umbrella | 5 |
+| BUG-C1 | `creative-calendar #2`, `new-blocks #1` | Set both Complete on the scratch PASS evidence (held, not applied)? | Yes | Keep open | none |
+| BUG-N1 | none (new row?) | Unasked finding from `logs/latest.log`: ModernFix watchdog, 326 s integrated-server ticks inside a KubeJS dump command (JsonIO.write). Add a row? | Add a Bug row under Server Stability (dump commands off the server tick) | Note only; ignore | none |
+
+### 12.6. Scratch product fails ([brief](briefs/plan131_scratch_product_fails.md))
+
+| Id | Row | Question | Recommended | Alternatives | Blocks step |
+|---|---|---|---|---|---|
+| F2-D1 | `creativesplit/regression #14` | SQ-SPF-51 bucket use by the bot | Row aims the bot, then `cdevtest useair` | pbot use falls back to Item.use (`generators-and-tests #51`) | 8 |
+| F2-D2 | `creativesplit/regression #14`, `recipes/engineering #10` | BF7 mapping | Log on #14, correction on #10 (decided in the brief) | New row | none (settles BF7) |
+| F2-D3 | `largecontent/mod-additions #18` | SQ-FDB-07 judging | Wheat count on the far patch | Devtools memory verb | 0b |
+| F2-D4 | `mod-integration #39` | SQ-FTH-59 Snatcher resistance | Kill clearfx option | Judge by loot roll | 8 |
+| F2-D5 | `mod-integration #44` | SQ-SHB-08/-09 rabbit trap | Diagnostic first (adjacent chicken) | Change the path now | 5 |
+| F2-D6 | `pack/server #9` | SQ-PF-01/-02 hooks | Expect only the hooks the row sets up | Keep all, add bot, command block and scheduled ticks | 0b |
+
+### 12.7. Tooling and other jars ([brief](briefs/plan131_tooling_decisions.md))
+
+| Id | Row | Question | Recommended | Alternatives | Blocks step |
+|---|---|---|---|---|---|
+| T-CM1 | `performance-and-server #13` (settles CM-1) | Persistent JEI tooltip and color cache | Hold until the B5 and B6 measurements | Build now; drop | 8 |
+| T-CM2 | `performance-and-server` perf_hold jars (settles CM-2) | Perf builds held in `jar_archive/perf_hold/` | Close as superseded | Keep as A/B reference | none |
+| T-CM3 | `ui/loadingtips #3` (settles CM-3) | Loading tips | Owner reviews all 199 drafts in one round | Ship only the 92 "keep" | none |
+| T-BF2 | owner look | CQ-PS15B-01 `wthit_snow_3` stone under the crosshair | Owner looks at the shot | none | 10 |
+| T-BF3 | `generators-and-tests #23`, `#24` (settles BF3) | r1118 rerun R7 | Drop; fold ids into the F5 rerun | Run R7 | none |
+| T-BF4 | `tooling/process #5` (settles BF4; close held) | Never-run pass | Close as superseded (scratch queue removed 2026-12-01) | Keep for PROC-13, PROC-15 | none |
+| T-BF5 | `performance-and-server #1` (settles BF5) | 91 failed compat recipes | Keep Planned low, after 1.3.1 | Do in U-P2 | none |
+| T-BF6 | `tooling/scratch-1115-follow-ups #16` (settles BF6) | Warped forest heap spill | Owner looks in game | none | 10 |
+| T-OJ2 | `dairy-fats-and-batter #2` (settles OJ2) | Whale oil cauldron route | Drop | Build a cauldron helper | none |
+| T-OJ5 | `farming/crops #56` (settles OJ5) | Adzuki replant | No mixin | Replant mixin | none |
+| T-OJ6 | `blocks/flower-pots #10` (settles OJ6) | Hanging pots as wall lanterns | Owner look, then remove | Keep | none |
+| T-OJ1 | food rows (settles OJ1) | Blubber, pizza values, powder palette, Sweet Berry Pie | One question round when the other_jars plan restarts | none | none |
+| T-OJ7 | `creativebrewing/publish #3` (settles OJ7) | Brewing publish sign-offs | Agent rechecks against later runs, then asks | none | none |
+| T-CLOSE | `creative-common-publish #22`, `creative-compat-publish #22`, `#23` | Set Complete (single test id PASS r1128g, fix holds since 2026-11-30)? Held, not applied | Yes | Keep open | none |
+
+Settled without a question: CM-4 (dropped, `performance-and-server #27` Complete); OJ3, OJ4, OJ8 stay pinned; OJ9 later; OJ10, OJ11 close; BF1 (SQ-VDF-04) is a product fault, same cause as SQ-FF-26 (see F1-D10).
+
+### 12.8. Scratch rulings and diagnoses ([brief](briefs/plan131_scratch_rulings_diagnoses.md))
+
+| Id | Row | Question | Recommended | Alternatives | Blocks step |
+|---|---|---|---|---|---|
+| F1-U5 | `farming/wild-crops #10` (conflict with U5 wording) | Wild crops scope: the 2026-11-29 ruling read by the agent moves only bell peppers to warm dry grassy; U5 wording says no jungle bell peppers, coffee or savanna cotton | Only peppers move (coffee stays warm wet, cotton already warm dry) | Also coffee out of jungle and cotton out of savanna | 5 |
+| F1-D1 | `mod-integration #62` | Trapdoor splashing recipe | Delete like the door | Keep | 6 |
+| F1-D2 | `mod-integration #62` | IW cut and plate iron | No hand-craft | Add | 6 |
+| F1-D2b | `mod-integration #62` | Sourceless rusty ingot, nugget, sheet metal | Add to the removed list | Give them recipes | 6 |
+| F1-D2c | `mod-integration #62` | Which IW stages hand-craft to rusty | Exposed, weathered, rusted (not waxed) | Exposed only | 6 |
+| F1-D3 | none | Unused Rustic `has_*` tags | Leave | none | none |
+| F1-D5 | `engineering-recipes #3` | "Compressed steel plate block" | Same block, 9 to 1 recipe | A second block | 6 |
+| F1-D6 | `engineering-recipes #3` | Cast iron, constantan, electrum, netherite plate blocks lack recipes | Add now | Later | 6 |
+| F1-D7 | `tooling/generators-and-tests #3` | Microblock recipe | Remove | Keep | 0b |
+| F1-D8 | `tooling/generators-and-tests #3` | CA electrum mixing | Re-point | Remove | 0b |
+| F1-D9 | `tooling/generators-and-tests #3` | Netherite sheet pressing | Remove now | Re-point | 0b |
+| F1-D10 | `creative-delight-members #6`, `baking/baked-goods #2` (settles BF1) | Fluid-tag fill steps drop the assembly (stuffed zucchini boat, muffins): where is the fix? | In F.assemble or NCH (Common rebuild if NCH) | Switch steps to `Fluid.of` | 1 or 5 |
+| F1-D11 | `structures/metas #12` | SQ-CWG-06 meteorite desert pyramid | Forced-place flag | Fix the core part's biome check | 7 |
+
+Total decisions in section 12: 74 (the held status changes BUG-C1, T-CLOSE, T-BF4 and T-CM2 are marked held; none was applied).
+
+## 13. History
 
 - 2026-12-01: plan written; rows E1 to E37 added; rulings R1, R2.
 - 2026-12-01: merged plan_wave1_update, plan_combined_bugfixes, plan_combined_common, plan_combined_compat, plan_combined_rp, plan_rp_2_0 and open_decisions_2026-12-01 into this plan (owner request, chat 2026-12-01); open rows retargeted here. Earlier history stays in the closed plans.
+- 2026-12-02: eight investigation briefs applied (`briefs/plan131_*.md`), investigated log lines added to the rows; sections 11 (execution order) and 12 (decisions to prompt) added; corrections to sections 3.3b F1, 8.5 and 9; History renumbered 13.

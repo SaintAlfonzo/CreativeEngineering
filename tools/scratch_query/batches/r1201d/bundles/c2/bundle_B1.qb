@@ -1,0 +1,38 @@
+@@section 1
+@@title bundle B1 (run batch, not queue rows): OB.qb
+@@date 2026-11-21
+@@phase server
+@@text Run-only copy of plan rows that share one group B boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@table
+
+## SQ-OB-10 | wooden buckets exist; one tree tapper recipe accepts either bucket; bucket from planks
+@group B
+@commands `/give @p creativedelight:wooden_bucket`, and `wooden_water_bucket`, `wooden_sap_bucket`, `wooden_milk_bucket`, `wooden_honey_bucket`; recipe check for the tree tapper with an iron and a wooden bucket, and the wooden bucket from planks
+@pass All five items exist; one tapper recipe accepts either bucket; boot log has no Creative Delight error
+@fails Registry or recipe id
+@tier T2
+@reviewed 2026-11-16
+@from batches/r1115/p9_a1.qb
+> cdevtest reg item ^creativedelight:wooden_
+> give ob8 creativedelight:wooden_bucket
+> give ob8 creativedelight:wooden_water_bucket
+> give ob8 creativedelight:wooden_sap_bucket
+> give ob8 creativedelight:wooden_milk_bucket
+> give ob8 creativedelight:wooden_honey_bucket
+sleep 1
+count Gave 1\s+\[.*\] to ob8 >= 5
+reject Unknown item
+> cdevtest makes hearthandharvest:tree_tapper
+> cdevtest rdetail tree_tapper
+> cdevtest makes creativedelight:wooden_bucket
+# r1126q BF-FIX (2026-11-26): makes lists only the recipe id; rdetail shows its ingredients (planks)
+> cdevtest rdetail shaped/wooden_bucket
+waitlog \[cdevtest\] verb=rdetail text=shaped/wooden_bucket n=\d+ 30
+bootreject \[creativedelight\].*(Exception|ERROR)
+shell grep -cE "ERROR.*creativedelight|creativedelight.*Exception" logs/latest.log; true
+expect \[cdevtest\] verb=reg kind=item regex=\S+ n=([5-9]|\d\d+)$
+expect \[cdevtest\] verb=makes item=hearthandharvest:tree_tapper n=1$
+expect \[cdevtest\] verb=rdetail id=\S*tree_tapper .*ingredients=\S*(minecraft:bucket/\S*creativedelight:wooden_bucket|creativedelight:wooden_bucket/\S*minecraft:bucket)
+expect \[cdevtest\] verb=makes item=creativedelight:wooden_bucket n=[1-9]
+look the wooden bucket recipe (makes creativedelight:wooden_bucket) is from planks
+reject \[cdevtest\] verb=\S+ done=0

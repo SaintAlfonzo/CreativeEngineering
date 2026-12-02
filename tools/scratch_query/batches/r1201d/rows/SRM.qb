@@ -1,0 +1,345 @@
+# Scratch queue rows SRM (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/SRM.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title SQ-SRM Snow! Real Magic fold-in part A: melting, magma, walk-through, Immersive Weathering, grass, seasons, 2026-11-25 ([snow_real_magic.md](../snow_real_magic.md) 4, 5b, 8; TODO `mod-integration #14` to `#19`, `#26`)
+@@date 2026-11-25
+@@jars creativecommon creativecompat creativecalendar
+@@sources feature_writeup/snow_real_magic.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SnowRealMagic.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SnowRealMagic.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SnowRealMagicClient.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SrmLookFlag.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitSnowy.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/IwSnowMeltSrmMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmFallingSnowMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmGameruleDefaultsMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmGrassSpreadMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmHooksMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmLookOptionsMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmLookSaveMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmRenderMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmSnowCollisionMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmSnowPlaceLookMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmUseMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmWorldTickMixin.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SereneSeasonsSrmMeltMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CalendarMixinPlugin.java development/creativeCalendar/src/main/resources/creativecalendar.mixins.json development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CreativeCalendar.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
+@@text
+@@text Full pack with Snow! Real Magic 6.5.4 (Kiwi 8.3.6). Group A superflat (grass at y -61), each case 12 or more blocks
+@@text from the others; a bot keeps the area random-ticking. Snowy plants are placed with block entity data:
+@@text `snowrealmagic:snow[layers=N]{Block:"minecraft:poppy"}`. Snow! Real Magic's own config is written on the first boot:
+@@text the rows that need the pack's values (writeup 4 step 10) set them with `qrun.py toml` before boot 1.
+@@text
+@@table
+## SQ-SRM-01 | Boot with Snow! Real Magic: the fold-in mixins apply, Serene Seasons keeps its melt
+@group A
+@commands Boot 1; grep the boot log
+@pass no `Critical injection failure`, no `InvalidInjectionException`; `[creativecalendar] Snow! Real Magic loaded: Serene Seasons still melts snow and ice` once; no `[creativecompat] snowrealmagic ... is outside the tested range`; `[melting] tags:` line present
+@fails the Calendar line missing: Snow! Real Magic's merged callback renamed (CalendarMixinPlugin.dropSrmMeltCancel); a Compat mixin failing: a changed Snow! Real Magic target (SrmWorldTickMixin, SrmSnowCollisionMixin are require = 0, SrmGrassSpreadMixin and IwSnowMeltSrmMixin are not)
+@boot 1
+bootexpect \[creativecalendar\] Snow! Real Magic loaded: Serene Seasons still melts snow and ice
+bootreject Critical injection failure|InvalidInjectionException
+bootreject \[creativecompat\] snowrealmagic .*outside the tested range
+shell grep -c "Snow! Real Magic loaded" logs/latest.log; true
+look the Calendar line once; no injection failure
+
+## SQ-SRM-02 | A torch melts a snowy poppy layer by layer and leaves the poppy
+@group A
+@commands Snowy poppy (3 layers) on grass, torch on the block beside it; randomTickSpeed 1000, 60 s; probe the block
+@pass the poppy stands where the snow was (`minecraft:poppy`); no air
+@fails air: `Melting.meltTo` not reading the held block (compat/SnowRealMagic.held); still snow: `snowrealmagic:snow` missing from `#creativecompat:melting/meltable` (melting_tags.js, `global.has('snowrealmagic')`)
+@absent snowrealmagic:snow (Snow! Real Magic 6.5.4, added after the last /dumpall dump of 2026-11-13)
+> forceload add 3000 3000 3031 3031
+> gamerule doDaylightCycle false
+> time set 6000
+> weather clear 1000000
+> execute unless entity m3 run pbot spawn m3 3016 -60 3016 minecraft:overworld survival
+sleep 3
+> setblock 3004 -60 3004 snowrealmagic:snow[layers=3]{Block:"minecraft:poppy"}
+> setblock 3005 -60 3004 minecraft:torch
+> gamerule randomTickSpeed 1000
+sleep 60
+> gamerule randomTickSpeed 3
+> execute if block 3004 -60 3004 minecraft:poppy run say SRM02_POPPY
+> execute if block 3004 -60 3004 minecraft:air run say SRM02_AIR
+expect SRM02_POPPY
+reject SRM02_AIR
+> fill 3004 -60 3004 3005 -60 3004 minecraft:air
+
+## SQ-SRM-03 | A snowy poppy placed in the Nether: the snow fizzes away, the poppy stays
+@group A
+@commands In the Nether on a placed grass block: `setblock` a snowy poppy; wait 2 s; probe
+@pass the block is `minecraft:poppy`
+@fails air: `Melting.onPlaced` did not defer to the next tick for a Snow! Real Magic block (the held block is filled in after onPlace); still snow: `#creativecompat:melting/ultrawarm_instant` lacks it
+@absent snowrealmagic:snow (Snow! Real Magic 6.5.4, added after the last /dumpall dump of 2026-11-13)
+> execute in minecraft:the_nether run forceload add -1 -1 1 1
+> execute in minecraft:the_nether run fill -1 100 -1 1 102 1 minecraft:air
+> execute in minecraft:the_nether run setblock 0 100 0 minecraft:grass_block
+> execute in minecraft:the_nether run setblock 0 101 0 snowrealmagic:snow[layers=2]{Block:"minecraft:poppy"}
+sleep 2
+> execute in minecraft:the_nether if block 0 101 0 minecraft:poppy run say SRM03_POPPY
+expect SRM03_POPPY
+> execute in minecraft:the_nether run fill -1 100 -1 1 102 1 minecraft:air
+
+## SQ-SRM-04 | Immersive Weathering's rain melt on a snowy dandelion keeps the dandelion
+@group A
+@commands Snowy dandelion (1 layer) on open grass; `/weather rain`; randomTickSpeed 1000, 60 s; probe
+@pass `minecraft:dandelion` stands there; never air
+@fails air: IwSnowMeltSrmMixin not ahead of Immersive Weathering's HEAD callback (priority 900 vs 1000), or gated off (needs both mods)
+@absent snowrealmagic:snow (Snow! Real Magic 6.5.4, added after the last /dumpall dump of 2026-11-13)
+> forceload add 3040 3000 3071 3031
+> execute unless entity m4 run pbot spawn m4 3056 -60 3016 minecraft:overworld survival
+sleep 3
+> setblock 3044 -60 3004 snowrealmagic:snow[layers=1]{Block:"minecraft:dandelion"}
+> weather rain 1000000
+> gamerule randomTickSpeed 1000
+sleep 60
+> gamerule randomTickSpeed 3
+> weather clear 1000000
+> execute if block 3044 -60 3004 minecraft:dandelion run say SRM04_DANDELION
+> execute if block 3044 -60 3004 minecraft:air run say SRM04_AIR
+expect SRM04_DANDELION
+reject SRM04_AIR
+> setblock 3044 -60 3004 minecraft:air
+
+## SQ-SRM-05 | Grass with snow on it never spreads; the same grass without snow does
+@group A
+@reviewed 2026-11-28
+@commands `/season set MID_WINTER` (the snow must not melt, Snow! Real Magic melts placed snow in other seasons); two 9x9 dirt pads ringed by stone, a grass block in each center; snow 1 layer on the first center only; day, randomTickSpeed 1000, 60 s; read the snow back with `cdevtest state`; count grass on each pad
+@pass the snow layer is still on pad 1's center after the 60 s (the readback; without it the row proves nothing); pad 1 (snowed): no grass besides the center; pad 2: 3 or more grass blocks; both centers still grass
+@fails pad 1 grew grass: SrmGrassSpreadMixin not first (priority 900 vs Snow! Real Magic's 1000) or snowOnTop missed the layer; pad 2 no spread: the tick cancels too early (light, area loaded)
+> forceload add 3080 3000 3131 3031
+> execute unless entity m5 run pbot spawn m5 3100 -60 3016 minecraft:overworld survival
+# r1126q I1 (plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL grassed the whole snowed pad because the snow melted first (Snow! Real Magic, no toml shipped then: I1) and the snow was never read back; the row runs in winter and reads the snow after the wait
+> season set MID_WINTER
+> gamerule doDaylightCycle false
+> time set noon
+sleep 3
+> fill 3083 -61 3003 3093 -61 3013 minecraft:stone
+> fill 3084 -61 3004 3092 -61 3012 minecraft:dirt
+> setblock 3088 -61 3008 minecraft:grass_block
+> setblock 3088 -60 3008 minecraft:snow[layers=1]
+> fill 3103 -61 3003 3113 -61 3013 minecraft:stone
+> fill 3104 -61 3004 3112 -61 3012 minecraft:dirt
+> setblock 3108 -61 3008 minecraft:grass_block
+> gamerule randomTickSpeed 1000
+sleep 60
+> gamerule randomTickSpeed 3
+> cdevtest state 3088 -60 3008
+expect verb=state pos=3088,-60,3008 state="?minecraft:snow\[
+> season set MID_SPRING
+> fill 3084 -61 3004 3092 -61 3012 minecraft:moss_block replace minecraft:grass_block
+> fill 3104 -61 3004 3112 -61 3012 minecraft:moss_block replace minecraft:grass_block
+look the two "Successfully filled N block(s)" replies (grass counted as it is swapped for moss): pad 1 = 1, pad 2 >= 3
+> fill 3083 -60 3003 3113 -60 3013 minecraft:air
+> fill 3083 -61 3003 3113 -61 3013 minecraft:grass_block
+
+## SQ-SRM-06 | Snow! Real Magic's ice melt is off; Serene Seasons melts snow and ice outside winter
+@group A
+@commands Calendar season set to mid spring; open ice in a temperate biome and a snowy poppy; randomTickSpeed 3, 10 minutes with a bot near; probe
+@pass the snowy poppy turns into the poppy (Serene Seasons' melt, SereneSeasonsSrmMeltMixin), the ice turns to water by Serene Seasons' rule; a snowy poppy beside a sea lantern does not melt in winter
+@fails nothing melts: the Calendar postApply did not drop Snow! Real Magic's cancel (no boot line, SQ-SRM-01)
+@draft needs the Calendar season command and a temperate seasonal biome; the next runner writes the steps (writeup test SRM-12)
+
+## SQ-SRM-07 | Magma stops Snow! Real Magic's snowfall within fireRange
+@group B
+@commands Snowy plains clearing, magma block at the surface; `/weather thunder` 10 minutes; count snow within 3 of the magma and 5 to 8 out
+@pass no snow layer within 3 of the magma; snow beyond
+@fails snow beside the magma: SrmWorldTickMixin not applied (the convert redirect), or `[melting] magmaStopsFreezing` off
+@draft needs a snowy biome (normal world, group B) and a long thunderstorm; steps to be written by the next runner (writeup test SRM-04)
+
+## CQ-SRM-01 | Wading a snowy plant and a snowy berry bush; a snow-topped oak stair walks like wood
+@group client
+@commands Client on a scratch server: walk through a snowy tall grass and a snowy sweet berry bush (3 layers), read WTHIT; walk on a snow-topped oak stair (`setblock ~ ~ ~ snowrealmagic:stairs[facing=north]{Block:"minecraft:oak_stairs"}`), read WTHIT Run Speed
+@pass the snowy plant walks through like 3 snow layers; the berry bush in snow slows like a bush (0.36), no Snow! Real Magic 0.8 stuck; WTHIT on the stair shows Wood 1.10x; no rubber-banding
+@fails solid snowy plant: `snowrealmagic:snow` not in `#creativecompat:passthrough_layers` or SrmSnowCollisionMixin off; stair at 1.00x: CamoSpeed not reading the held block
+@draft client row: steps by the next runner (writeup tests SRM-07, SRM-17, SRM-24)
+
+@@section 2
+@@title SQ-SRM Snow! Real Magic fold-in part B: scoops, snowy look off, drip sides, WTHIT names, blizzards, ice chance, salt, 2026-11-25 ([snow_real_magic.md](../snow_real_magic.md) 4c, 5b, 8; TODO `mod-integration #20` to `#25`)
+@@date 2026-11-25
+@@jars creativecompat creativedelight
+@@sources feature_writeup/snow_real_magic.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SnowRealMagic.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SnowRealMagicClient.java development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/SaltLayerBlock.java
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SnowRealMagic.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SnowRealMagicClient.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SrmLookFlag.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitSnowy.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/IwSnowMeltSrmMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmFallingSnowMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmGameruleDefaultsMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmGrassSpreadMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmHooksMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmLookOptionsMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmLookSaveMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmRenderMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmSnowCollisionMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmSnowPlaceLookMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmUseMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmWorldTickMixin.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/custom/SaltLayerBlock.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/SaltBlockRandomTickMixin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/SaltLayerRandomTickMixin.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/creativedelight.mixins.json kubejs/data/creativecompat/kubejs/tags/melting_tags.js kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
+@@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
+@@text
+@@text Same world as section 1 (group A superflat, grass at y -61). The bot clicks with `pbot use`, which runs Snow! Real
+@@text Magic's right-click handler like a player's click.
+@@text
+@@table
+## SQ-SRM-08 | Boot: part B mixins apply; the blizzard gamerules default to 2 and 3500
+@group A
+@commands Boot 1; `gamerule snowrealmagic:blizzardStrength`, `gamerule snowrealmagic:blizzardFrequency`
+@pass the replies read 2 and 3500; no injection failure in the log
+@fails 0 and 10000: SrmGameruleDefaultsMixin not applied (the `<clinit>` arguments of CoreModule changed)
+@absent snowrealmagic:blizzardStrength (Snow! Real Magic 6.5.4 gamerule, added after the last /dumpall dump of 2026-11-13)
+> gamerule snowrealmagic:blizzardStrength
+expect snowrealmagic:blizzardStrength is currently set to: 2
+> gamerule snowrealmagic:blizzardFrequency
+expect snowrealmagic:blizzardFrequency is currently set to: 3500
+
+## SQ-SRM-09 | Shovel scoop takes 2 layers and gives 2 snowballs; on 1 layer it takes the layer and gives 1
+@group A
+@commands Bot holding an iron shovel uses 5 layers of snow, then 1 layer; probe the blocks and the dropped snowballs
+@pass 5 layers -> 3 layers and a stack of 2 snowballs; 1 layer -> air and 1 snowball
+@fails 4 layers: SrmUseMixin not applied (SRM's 1-layer scoop); no snowballs: the drop is skipped for a non-creative bot
+> forceload add 3160 3000 3191 3031
+> execute unless entity m9 run pbot spawn m9 3176 -60 3016 minecraft:overworld survival
+sleep 3
+# r1125pub BF-FIX (2026-11-25): the bot stands 1.5 blocks from the 5-layer pile and picked up the 2 snowballs (no item
+# left after the first scoop, the far 1-layer case passed): pickup off
+> pbot pickup m9 off
+> setblock 3174 -60 3016 minecraft:snow[layers=5]
+> setblock 3178 -60 3016 minecraft:snow[layers=1]
+> kill @e[type=minecraft:item,x=3160,y=-62,z=3000,dx=31,dy=10,dz=31]
+> pbot hold m9 minecraft:iron_shovel 1
+> pbot use m9 3174 -60 3016 up
+sleep 1
+> execute if block 3174 -60 3016 minecraft:snow[layers=3] run say SRM09_THREE
+> execute if entity @e[type=minecraft:item,x=3172,y=-61,z=3014,dx=4,dy=4,dz=4,nbt={Item:{id:"minecraft:snowball",Count:2b}}] run say SRM09_TWO_BALLS
+> kill @e[type=minecraft:item,x=3160,y=-62,z=3000,dx=31,dy=10,dz=31]
+> pbot use m9 3178 -60 3016 up
+sleep 1
+> execute if block 3178 -60 3016 minecraft:air run say SRM09_GONE
+> execute if entity @e[type=minecraft:item,x=3176,y=-61,z=3014,dx=4,dy=4,dz=4,nbt={Item:{id:"minecraft:snowball",Count:1b}}] run say SRM09_ONE_BALL
+expect SRM09_THREE
+expect SRM09_TWO_BALLS
+expect SRM09_GONE
+expect SRM09_ONE_BALL
+> kill @e[type=minecraft:item,x=3160,y=-62,z=3000,dx=31,dy=10,dz=31]
+> fill 3172 -60 3014 3180 -60 3018 minecraft:air
+
+## SQ-SRM-10 | Salt layers are never scooped; a sneak hand click on snow takes 1 layer
+@group A
+@commands Salt layer (3) on stone: bot uses it with an iron shovel, then sneaks and uses it with an empty hand; snow (3 layers): sneak empty-hand use
+@pass the salt stays 3 layers, no snowball; the snow goes to 2 layers and the bot holds 1 snowball
+@fails salt lost a layer or gave a snowball: the step 11 guard in SnowRealMagic.onUse (notSnowLayer) or SaltLayerBlock.use; snow unchanged: SRM's `sneakSnowball` off
+> forceload add 3200 3000 3231 3031
+> execute unless entity m10 run pbot spawn m10 3216 -60 3016 minecraft:overworld survival
+sleep 3
+> setblock 3214 -61 3016 minecraft:stone
+> setblock 3214 -60 3016 vintagedelight:salt[layers=3]
+> setblock 3218 -60 3016 minecraft:snow[layers=3]
+> kill @e[type=minecraft:item,x=3200,y=-62,z=3000,dx=31,dy=10,dz=31]
+> clear m10
+> pbot hold m10 minecraft:iron_shovel 1
+> pbot use m10 3214 -60 3016 up
+> clear m10
+> pbot sneak m10 on
+> pbot use m10 3214 -60 3016 up
+sleep 1
+> execute if block 3214 -60 3016 vintagedelight:salt[layers=3] run say SRM10_SALT_KEPT
+> execute if entity @e[type=minecraft:item,x=3200,y=-62,z=3000,dx=31,dy=10,dz=31,nbt={Item:{id:"minecraft:snowball"}}] run say SRM10_SALT_SNOWBALL
+> pbot use m10 3218 -60 3016 up
+> pbot sneak m10 off
+sleep 1
+> execute if block 3218 -60 3016 minecraft:snow[layers=2] run say SRM10_SNOW_TWO
+> execute if entity @a[name=m10,nbt={Inventory:[{id:"minecraft:snowball"}]}] run say SRM10_IN_HAND
+expect SRM10_SALT_KEPT
+reject SRM10_SALT_SNOWBALL
+expect SRM10_SNOW_TWO
+expect SRM10_IN_HAND
+> fill 3212 -60 3014 3220 -60 3018 minecraft:air
+> setblock 3214 -61 3016 minecraft:grass_block
+
+## SQ-SRM-11 | A plain empty-hand click turns the snowy look off; a placed layer turns it back on
+@group A
+@commands On stone with an open side: 3 layers of snow, a snowy poppy (2 layers), IW snowy cobblestone; bot empty-hand use on each; then the bot places one snow layer on the plain snow
+@pass plain snow -> `snowrealmagic:snow[layers=3]` with `CreativeCompatLookOff` 1b; the poppy keeps its block with the flag; the snowy cobblestone -> `minecraft:cobblestone`; one placed layer -> `minecraft:snow[layers=4]`
+@fails no change: SrmUseMixin not applied or SRM's toggle ran (RO set instead); the layer added to snowrealmagic:snow: SrmSnowPlaceLookMixin not applied
+@absent snowrealmagic:snow (Snow! Real Magic 6.5.4, added after the last /dumpall dump of 2026-11-13)
+> forceload add 3240 3000 3271 3031
+> execute unless entity m11 run pbot spawn m11 3256 -60 3016 minecraft:overworld survival
+sleep 3
+> fill 3252 -61 3016 3260 -61 3016 minecraft:stone
+> setblock 3252 -60 3016 minecraft:snow[layers=3]
+> setblock 3256 -60 3016 snowrealmagic:snow[layers=2]{Block:"minecraft:poppy"}
+> setblock 3260 -60 3016 immersive_weathering:snowy_cobblestone
+> clear m11
+> pbot use m11 3252 -60 3016 up
+> pbot use m11 3256 -60 3016 up
+> pbot use m11 3260 -60 3016 up
+sleep 1
+> execute if block 3252 -60 3016 snowrealmagic:snow[layers=3]{CreativeCompatLookOff:1b} run say SRM11_PLAIN_OFF
+> execute if block 3256 -60 3016 snowrealmagic:snow{CreativeCompatLookOff:1b} run say SRM11_POPPY_OFF
+> execute if block 3260 -60 3016 minecraft:cobblestone run say SRM11_COBBLE_PLAIN
+> pbot hold m11 minecraft:snow 1
+> pbot use m11 3252 -60 3016 up
+sleep 1
+> execute if block 3252 -60 3016 minecraft:snow[layers=4] run say SRM11_BACK_ON
+expect SRM11_PLAIN_OFF
+expect SRM11_POPPY_OFF
+expect SRM11_COBBLE_PLAIN
+expect SRM11_BACK_ON
+> fill 3252 -60 3016 3260 -60 3016 minecraft:air
+> fill 3252 -61 3016 3260 -61 3016 minecraft:grass_block
+
+## SQ-SRM-12 | Falling snow into water turns it to ice about 1 time in 5
+@group A
+@commands A 10x5 still-water pool 4 deep in glass; summon 50 `snowrealmagic:snow` falling snow entities 20 blocks above, one per water column; wait 10 s; count ice in the pool
+@pass 3 to 20 of the 50 columns turned to ice (20% expected, 10)
+@fails 50 or close: SrmFallingSnowMixin not applied (SRM's every time); 0: `snowMakingIce` false in the Snow! Real Magic toml
+@absent snowrealmagic:snow (Snow! Real Magic 6.5.4, added after the last /dumpall dump of 2026-11-13)
+> forceload add 3280 3000 3311 3031
+> fill 3290 -64 3010 3301 -60 3016 minecraft:glass
+> fill 3291 -63 3011 3300 -60 3015 minecraft:water
+> summon snowrealmagic:snow 3291.5 -40 3011.5
+> summon snowrealmagic:snow 3291.5 -40 3012.5
+> summon snowrealmagic:snow 3291.5 -40 3013.5
+> summon snowrealmagic:snow 3291.5 -40 3014.5
+> summon snowrealmagic:snow 3291.5 -40 3015.5
+> summon snowrealmagic:snow 3292.5 -40 3011.5
+> summon snowrealmagic:snow 3292.5 -40 3012.5
+> summon snowrealmagic:snow 3292.5 -40 3013.5
+> summon snowrealmagic:snow 3292.5 -40 3014.5
+> summon snowrealmagic:snow 3292.5 -40 3015.5
+> summon snowrealmagic:snow 3293.5 -40 3011.5
+> summon snowrealmagic:snow 3293.5 -40 3012.5
+> summon snowrealmagic:snow 3293.5 -40 3013.5
+> summon snowrealmagic:snow 3293.5 -40 3014.5
+> summon snowrealmagic:snow 3293.5 -40 3015.5
+> summon snowrealmagic:snow 3294.5 -40 3011.5
+> summon snowrealmagic:snow 3294.5 -40 3012.5
+> summon snowrealmagic:snow 3294.5 -40 3013.5
+> summon snowrealmagic:snow 3294.5 -40 3014.5
+> summon snowrealmagic:snow 3294.5 -40 3015.5
+> summon snowrealmagic:snow 3295.5 -40 3011.5
+> summon snowrealmagic:snow 3295.5 -40 3012.5
+> summon snowrealmagic:snow 3295.5 -40 3013.5
+> summon snowrealmagic:snow 3295.5 -40 3014.5
+> summon snowrealmagic:snow 3295.5 -40 3015.5
+> summon snowrealmagic:snow 3296.5 -40 3011.5
+> summon snowrealmagic:snow 3296.5 -40 3012.5
+> summon snowrealmagic:snow 3296.5 -40 3013.5
+> summon snowrealmagic:snow 3296.5 -40 3014.5
+> summon snowrealmagic:snow 3296.5 -40 3015.5
+> summon snowrealmagic:snow 3297.5 -40 3011.5
+> summon snowrealmagic:snow 3297.5 -40 3012.5
+> summon snowrealmagic:snow 3297.5 -40 3013.5
+> summon snowrealmagic:snow 3297.5 -40 3014.5
+> summon snowrealmagic:snow 3297.5 -40 3015.5
+> summon snowrealmagic:snow 3298.5 -40 3011.5
+> summon snowrealmagic:snow 3298.5 -40 3012.5
+> summon snowrealmagic:snow 3298.5 -40 3013.5
+> summon snowrealmagic:snow 3298.5 -40 3014.5
+> summon snowrealmagic:snow 3298.5 -40 3015.5
+> summon snowrealmagic:snow 3299.5 -40 3011.5
+> summon snowrealmagic:snow 3299.5 -40 3012.5
+> summon snowrealmagic:snow 3299.5 -40 3013.5
+> summon snowrealmagic:snow 3299.5 -40 3014.5
+> summon snowrealmagic:snow 3299.5 -40 3015.5
+> summon snowrealmagic:snow 3300.5 -40 3011.5
+> summon snowrealmagic:snow 3300.5 -40 3012.5
+> summon snowrealmagic:snow 3300.5 -40 3013.5
+> summon snowrealmagic:snow 3300.5 -40 3014.5
+> summon snowrealmagic:snow 3300.5 -40 3015.5
+sleep 10
+> fill 3291 -63 3011 3300 -60 3015 minecraft:glass replace minecraft:ice
+look "Successfully filled N block(s)": N between 3 and 20
+> fill 3290 -64 3010 3301 -40 3016 minecraft:air
+> fill 3290 -61 3010 3301 -61 3016 minecraft:grass_block
+
+## SQ-SRM-13 | Blizzards only in thunder; none on a column with 8 layers
+@group B
+@commands Snowy plains, randomTickSpeed 100: `/weather rain` 10 minutes, count `snowrealmagic:snow` entities seen; `/weather thunder` 10 minutes, count again
+@pass rain: no falling snow from the sky, snow layers still form (Snow! Real Magic's plain snowfall); thunder: falling snow of 1 to 2 layers lands; a column already at 8 layers gets none
+@fails falling snow in rain: SrmWorldTickMixin's gamerule read not redirected; no snowfall at all in rain: the redirect returns 0 for the plain-snowfall branch too (read the tick)
+@draft needs a snowy biome (normal world, group B) and entity counting; steps by the next runner (writeup test SRM-26)
+
+## SQ-SRM-14 | A salt block melts 1, 2 or 3 snow layers per melt (55/35/10); Salt Melt takes 4
+@group A
+@commands 40 piles of 8 snow layers, each beside a salt block; one melt tick each (meltTickInterval); count layers left per pile; Salt Melt on a fresh 8-layer pile
+@pass about 22 piles at 7, 14 at 6, 4 at 5; the Salt Melt pile at 4
+@fails all at 7: the odds key not read (Melting.Values.saltSourceSnowLayerOdds); Salt Melt pile at 5: saltMeltSnowLayers still 3 (the live toml carried the old value)
+@draft needs one controlled melt per pile (the scheduled tick fires repeatedly); steps by the next runner (writeup test SRM-29)
+
+## CQ-SRM-02 | Drip sides under every snow layer, snowy look off, WTHIT "Snowy" names (client)
+@group client
+@commands Client on a scratch server, with and without Rubidium: snow on stone at a ledge, on dirt, a snowy poppy, a snow-topped oak stair; screenshot; empty-hand click each; screenshot; look at the stair and the poppy with WTHIT
+@pass the block under each snow layer shows Snow! Real Magic's drip sides on its open faces (not under snowy grass); after the click: no drip sides, no snow cap on the stair, the poppy plain, the snow layers still there; WTHIT reads "Snowy Oak Stairs", "Snowy Poppy"; plain snow with its look off reads "Snow"
+@fails no drip sides: SrmRenderMixin not applied or snow not in the cutout-mipped pass (SnowRealMagicClient.setup); snow invisible: the plain-snow render path failed (HookFaults line in the client log)
+@draft client row: steps and shots by the next runner (writeup tests SRM-25, SRM-30, SRM-31)

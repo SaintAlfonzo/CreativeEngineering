@@ -1,0 +1,47 @@
+# Scratch queue rows CL (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/CL.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title Changelog bubble hides on hover, 2026-10-27 ([changelog.md](../changelog.md) CL-13)
+@@date 2026-10-27
+@@jars creativecommon creativedelight creativeworldgen
+@@sources feature_writeup/changelog.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/changelog development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java kubejs/assets/creativecommon/changelog kubejs/server_scripts/other/misc_mods.js kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/items/decor_blocks.js development/creativeEngineering/src/main/resources/assets kubejs/data/creativeengineering/kubejs/tags/storageblocktags.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
+@@text
+@@text Creative Common 1.1.03 (19:58 source, in the 20:44 jar). Client only, Round 2 (creative superflat, any world).
+@@text
+@@table world
+## CQ-CL-13
+@group client, title screen and pause menu
+@commands With an unread marker (delete `config/creativecommon/changelog_seen.txt`), hover the book button, then Tab to focus it
+@pass Bubble disappears while hovered or focused, "What's New" tooltip fully visible; bubble back when the mouse leaves
+@fails Bubble still drawn over the tooltip: `ChangelogButtons` render hook not reached (check the jar time)
+@draft no batch holds this row yet
+## SQ-MG-16 | (server half) Old and Weathered Cardboard Box made only by washing; weathered box tags
+@group C
+@commands Full restart; look at a Wares package block, Wares cardboard box block and both items in JEI; `/give` and place a Weathered Cardboard Box and an Old Cardboard Box; wash a Dustrial Decor Cardboard Box in a Create fan, then wash the result; check JEI for any other recipe of the Old or Weathered box
+@pass Wares boxes brown; Weathered box gray-brown with light tape, Old box keeps its original pale texture and name; the first wash gives an Old box, the second a Weathered box, and no crafting recipe makes either; weathered box mines with an axe at Dustrial-box speed, walking on it is soft-tier speed and it sinks slightly; no purple-black squares
+@fails Path or namespace wrong: check `kubejs/assets/wares/textures/` and `design_decor/`
+@jars creativecommon creativedelight
+@from batches/r1113/c1_a1.qb
+@reviewed 2026-11-16
+# ids: Old box = design_decor:cardboard_box, Weathered = creativeengineering:weathered_cardboard_box (Common item_dict),
+# Dustrial box = dustrial_decor:cardboard_box
+> cdevtest makes design_decor:cardboard_box
+> cdevtest makes creativeengineering:weathered_cardboard_box
+> cdevtest rdetail cardboard_box
+> cdevtest tagsof creativeengineering:weathered_cardboard_box
+waitlog \[cdevtest\] verb=tagsof done= 30
+expect \[cdevtest\] verb=makes item=design_decor:cardboard_box n=1
+expect \[cdevtest\] verb=makes item=creativeengineering:weathered_cardboard_box n=1
+expect \[cdevtest\] verb=rdetail id=\S+ serializer=create:splashing result=design_decor:cardboard_box\*1 ingredients=dustrial_decor:cardboard_box
+expect \[cdevtest\] verb=rdetail id=\S+ serializer=create:splashing result=creativeengineering:weathered_cardboard_box\*1 ingredients=design_decor:cardboard_box
+expect \[cdevtest\] verb=tagsof id=creativeengineering:weathered_cardboard_box block_tags=\S*minecraft:mineable/axe
+expect \[cdevtest\] verb=tagsof id=creativeengineering:weathered_cardboard_box block_tags=\S*blockrunner:surface/soft
+reject \[cdevtest\] .*(done=0|error=)
+look client half (textures, names, JEI, walking feel, sinking) stays open; the two makes lines are the splashing recipes only
+
+@@text | BR-01 | A | Give honey bread, toast, bread slice, banana bread; craft a hamburger (burger, patty, tomato, onion, salad), a chicken sandwich and a pb_j with each; `/reload` first | Each bread works in each recipe; JEI shows #forge:bread listing all of them | bread_tags.js not loaded (CD jar/creativeCommon stale) or tag add rejected: grep latest.log for `bread_tags` |
+@@text | BR-02 | A | Craft garlic bread with a garlic bread + 4 roasted garlic cloves; cut a bread slice with a knife; look both up in JEI | No recipe from garlic bread or a slice; plain bread, cornbread, sourdough and cauliflower bread still work | replaceInput missed: check ids veggiesdelight:garlic_bread and veggiesdelight:compat/moredelight/cutting/bread_slice |
+@@text | BR-03 | A | Caviar toast in JEI; roast chicken, caesar salad, guardian sandwich, crawling sandwich and a sweet roll filling with toast | Caviar toast needs toast (not bread); the others accept any bread | replaceInput id wrong for that recipe |

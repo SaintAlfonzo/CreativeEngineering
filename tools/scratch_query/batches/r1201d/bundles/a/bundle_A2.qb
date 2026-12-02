@@ -1,0 +1,164 @@
+@@section 1
+@@title bundle A2 (run batch, not queue rows): SMK.qb
+@@date 2026-11-21
+@@phase server
+@@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
+@@table
+
+## SQ-SMK-15 | Labels boots: jar found, mixins, no error naming it
+@group A
+@commands Boot; grep `logs/debug.log` for the jar and `from creativelabels.mixins.json`; grep `logs/latest.log` for errors
+@pass jar found with `{creativelabels}`; at least one mixin applied; no ERROR line or mixin failure naming `creativelabels`; no tag load error for `creativelabels:paper/` tags
+@fails Jar missing, a mixin target renamed, a broken tag file
+@sources development/creativeLabels
+@tier T1
+bootexpect Done \(
+bootreject /ERROR\].*\bcreativelabels\b
+bootreject (Mixin apply.*failed|InvalidMixinException|InvalidInjectionException|InjectionError|MixinTransformerError).*\bcreativelabels
+bootreject Couldn't load tag creativelabels:
+shell grep -q "Found valid mod file creativeLabels-[^ ]*\.jar with .creativelabels." logs/debug.log
+shell echo "mixins $(grep -c 'from creativelabels.mixins.json' logs/debug.log)"; test "$(grep -c 'from creativelabels.mixins.json' logs/debug.log)" -gt 0
+
+## SQ-SMK-16 | Labels items, paper block and recipes
+@group A
+@commands `/cdevtest reg item ^creativelabels:`; `/cdevtest reg block ^creativelabels:face_paper$`; `/cdevtest makes creativelabels:sticky_note`; `/cdevtest makes creativelabels:label`
+@pass three items (`sticky_note`, `label`, `eraser`); the `face_paper` block; a recipe makes 2 sticky notes and one makes 16 labels
+@fails `CLRegistry` not run, the pack's `other/creative_labels.js` recipes missing (they come from the pack's server scripts, not the jar)
+@sources development/creativeLabels
+@tier T1
+> cdevtest reg item ^creativelabels:
+> cdevtest reg block ^creativelabels:face_paper$
+> cdevtest makes creativelabels:sticky_note
+> cdevtest makes creativelabels:label
+expect verb=reg kind=item regex=\S+ n=3\b
+expect verb=reg kind=item id=creativelabels:sticky_note
+expect verb=reg kind=block regex=\S+ n=1\b
+expect verb=makes id=\S+ result=creativelabels:sticky_note\*2
+expect verb=makes id=\S+ result=creativelabels:label\*16
+
+## SQ-SMK-17 | a sticky note places as face paper
+@group A
+@commands `forceload add 9000 9000 9100 9100`; `setblock 9024 -61 9010 minecraft:stone`; `/cdevtest use 9024 -61 9010 held=creativelabels:sticky_note face=up`; `/cdevtest state 9024 -60 9010`
+@pass the use returns CONSUME; the cell above is `creativelabels:face_paper` with block entity `creativelabels:face_paper`
+@fails `FacePaperInteractions.placeNote` refused the top face (`Spots.fit`), block entity not registered
+@sources development/creativeLabels
+@tier T1
+> forceload add 9000 9000 9100 9100
+sleep 5
+> setblock 9024 -61 9010 minecraft:stone
+> setblock 9024 -60 9010 minecraft:air
+> cdevtest use 9024 -61 9010 held=creativelabels:sticky_note face=up
+> cdevtest state 9024 -60 9010
+expect verb=use .*result=(CONSUME|SUCCESS)
+expect verb=state pos=9024,-60,9010 state="?creativelabels:face_paper.* be=creativelabels:face_paper
+
+## SQ-SMK-51 | Storage Delight boots: jar found, no error naming it
+@group A
+@commands Boot; grep `logs/debug.log` for the jar; grep `logs/latest.log` for errors
+@pass jar found with `{storagedelight}`; no dependency error; no ERROR line naming `storagedelight`
+@fails Jar missing, the upstream `storagedelight-*.jar` loaded beside it, a replaced registry class broken
+@sources development/repackedStorage
+@tier T1
+bootexpect Done \(
+bootreject (?i)storagedelight.*(missing|requires)
+bootreject /ERROR\].*\bstoragedelight\b
+bootreject DuplicateModsFound|Found duplicate mods
+shell grep -q "Found valid mod file repackedStorage-[^ ]*\.jar with .storagedelight." logs/debug.log
+
+## SQ-SMK-52 | Storage Delight items and recipes, added sets included
+@group A
+@commands `/cdevtest reg item ^storagedelight: max=1`; `/cdevtest recipes storagedelight: max=1`; `/cdevtest makes storagedelight:acacia_drawer`; `/cdevtest reg block ^storagedelight:bamboo_drawer$`
+@pass 130 or more items (140 on 2026-11-15); 130 or more recipes (140); a recipe makes the acacia drawer; the added bamboo drawer is registered
+@fails The repack's replaced `BlockRegistry` / `ItemRegistry` dropping entries, overlay recipes missing
+@sources development/repackedStorage
+@tier T1
+> cdevtest reg item ^storagedelight: max=1
+> cdevtest recipes storagedelight: max=1
+> cdevtest makes storagedelight:acacia_drawer
+> cdevtest reg block ^storagedelight:bamboo_drawer$
+expect verb=reg kind=item regex=\S+ n=(1[3-9]\d|[2-9]\d\d|\d{4,})\b
+expect verb=recipes text=storagedelight: n=(1[3-9]\d|[2-9]\d\d|\d{4,})\b
+expect verb=makes item=storagedelight:acacia_drawer n=[1-9]\d*\b
+expect verb=reg kind=block regex=\S+ n=1\b
+
+## SQ-SMK-53 | a drawer places and holds items
+@group A
+@commands `forceload add 9000 9000 9100 9100`; `/cdevtest place 9084 -60 9010 storagedelight:acacia_drawer`; apple x3 in slot 0; `/cdevtest inv 9084 -60 9010`
+@pass placed with a `storagedelight` block entity; slot 0 holds `minecraft:apple*3`
+@fails Block entity type (`EntityTypesRegistry`) not bound to the block, container broken
+@sources development/repackedStorage
+@tier T1
+> forceload add 9000 9000 9100 9100
+sleep 5
+> cdevtest place 9084 -60 9010 storagedelight:acacia_drawer
+> cdevtest state 9084 -60 9010
+> item replace block 9084 -60 9010 container.0 with minecraft:apple 3
+> cdevtest inv 9084 -60 9010
+expect verb=place placed=true state="?storagedelight:acacia_drawer
+expect verb=state pos=9084,-60,9010 .*be=storagedelight:
+expect verb=inv slot=0 item=minecraft:apple\*3
+
+## SQ-SMK-01 | Common boots: setup lines, swaps report, mixins, no error naming it
+@group A
+@commands Boot; grep `logs/latest.log` for the Common setup and `[swaps]` lines; count `from creativecommon.mixins.json` in `logs/debug.log`
+@pass `CreativeCommon setup complete`; `[swaps] load report: every listed id resolved`; `[melting] tags:` and `[damage-tags] loaded` lines; jar found with `{creativecommon}`; at least one mixin applied; no ERROR line or mixin failure naming `creativecommon`
+@fails Jar missing or broken mods.toml, a mixin target renamed, a swap list id that no longer resolves
+@sources development/creativeCommon
+@tier T1
+bootexpect Done \(
+bootexpect CreativeCommon setup complete
+bootexpect \[melting\] tags: \d+ meltable
+bootexpect \[damage-tags\] loaded [1-9]\d* data-defined tag
+bootreject /ERROR\].*\bcreativecommon\b
+bootreject (Mixin apply.*failed|InvalidMixinException|InvalidInjectionException|InjectionError|MixinTransformerError).*\bcreativecommon
+bootreject \[(CE|creativecommon) potions\] .* not found while building
+shell grep -q "Found valid mod file creativecommon-[^ ]*\.jar with .creativecommon." logs/debug.log
+shell echo "mixins $(grep -c 'from creativecommon.mixins.json' logs/debug.log)"; test "$(grep -c 'from creativecommon.mixins.json' logs/debug.log)" -gt 0
+# judge-a r1123cc: SwapReport writes the load report on ServerStoppingEvent only, so stop the server (restart keeps the old log as logs/qrun_bootN.log) and read it there
+restart
+shell L=$(ls -t logs/qrun_boot*.log | head -1); grep -E "\[swaps\] load report: every listed id resolved" "$L" | head -1; grep -q "\[swaps\] load report: every listed id resolved" "$L"; ! grep -q "\[swaps\] unresolved" "$L"
+
+## SQ-SMK-02 | Common script pack: helpers and dicts load from the jar
+@group A
+@commands Same boot: grep `logs/latest.log` for the `[jar-startup]` lines and the tag helper's summary
+@pass `[jar-startup] creativecommon: N of N files loaded from its jar` (both numbers equal); the pack order line starts with `creativecommon`; `neoCraftHelper.js` loaded; the tag helper reports `[minecraft:item] Found N tags, added N objects`
+@fails `kubejs_startup/creativecommon/` missing from the jar, a helper throwing at load, JarStartupScripts not run
+@sources development/creativeCommon
+@tier T1
+bootexpect \[jar-startup\] creativecommon: (\d+) of \1 files loaded from its jar
+bootexpect \[jar-startup\] startup script packs in order: creativecommon,
+bootexpect Loaded script creativecommon:creativecommon/func/neoCraftHelper\.js
+bootexpect \[minecraft:item\] Found [1-9]\d* tags, added [1-9]\d* objects
+
+## SQ-SMK-03 | Common registers Magic Resistance and its potions
+@group A
+@commands `/cdevtest reg effect ^creativecommon:magic_resistance$`; `/cdevtest reg potion ^creativecommon: max=1`; `/cdevtest potion creativecommon:strong_resistance`; `/cdevtest potion creativecommon:long_magic_resistance`
+@pass the effect is registered (`n=1`); 30 or more `creativecommon` potions (33 on 2026-11-15); both potions `registered=true`
+@fails `CommonPotions` rows not registered (effect lookup null at potion registration), magic_resistance.js not run
+@sources development/creativeCommon
+@tier T1
+> cdevtest reg effect ^creativecommon:magic_resistance$
+> cdevtest reg potion ^creativecommon: max=1
+> cdevtest potion creativecommon:strong_resistance
+> cdevtest potion creativecommon:long_magic_resistance
+expect verb=reg kind=effect regex=\S+ n=1\b
+expect verb=reg kind=potion regex=\S+ n=(3\d|[4-9]\d)\b
+expect verb=potion potion=creativecommon:strong_resistance registered=true
+expect verb=potion potion=creativecommon:long_magic_resistance registered=true
+
+## SQ-SMK-04 | /ccswap items rewrites a merged stack in a chest
+@group A
+@commands `forceload add 9000 9000 9100 9100`; chest at 9000 -60 9010 with `alexsmobs:banana` x3 in slot 0; `/ccswap items`; `/cdevtest inv 9000 -60 9010`
+@pass `[swaps] /ccswap items: N stack(s) rewritten` with N at least 1; slot 0 holds `neapolitan:banana*3`
+@fails Swap lists not read (no merge pairs: command rewrites 0), chunk not tracked by `ItemMerges.onChunkLoad`, Container rewrite path broken
+@sources development/creativeCommon
+@tier T1
+> forceload add 9000 9000 9100 9100
+sleep 5
+> setblock 9000 -60 9010 minecraft:chest
+> item replace block 9000 -60 9010 container.0 with alexsmobs:banana 3
+> ccswap items
+> cdevtest inv 9000 -60 9010
+expect \[swaps\] /ccswap items: [1-9]\d* stack\(s\) rewritten
+expect verb=inv slot=0 item=neapolitan:banana\*3
+reject Unknown or incomplete command

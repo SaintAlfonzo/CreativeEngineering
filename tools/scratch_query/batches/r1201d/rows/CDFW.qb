@@ -1,0 +1,181 @@
+# Scratch queue rows CDFW (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/CDFW.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title SQ-CDFW CD framework: juice keys, generators into CD, family rows, 2026-11-01 ([creative_delight.md](../creative_delight.md) 35; TODO `creativedelight/framework #4`, `#7`, `#12`)
+@@date 2026-11-01
+@@jars creativecommon creativedelight
+@@sources feature_writeup/creative_delight.md
+@@code development/creativeDelight/src/main/resources/kubejs_startup kubejs/data/creativedelight/kubejs development/creativeDelight/src/main/resources/data/creativedelight development/creativeDelight/build.gradle kubejs/generation_scripts/food tools/gen_can_types.py tools/gen_out.py development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib
+@@archived 2026-12-01
+@@text
+@@text Needs the Creative Delight jar built 2026-11-01 20:38 or later (cd_core genPut/genMerge, startup `<mod>/can_types.js` and `can_servings.js`, cans.js) and the pack's `kubejs/data/creativedelight/kubejs` tree: full restart. Group A (superflat). Offline already PASSED: CDT-08, CDT-10, CDT-13, CDT-14, FFH-03.
+@@text
+@@table
+## SQ-CDFW-01 | CD framework counts at boot
+@group A
+@commands Boot; `grep -n "\[cans\]\|\[food types\]\|\[placeable\]\|\[can servings\]\|\[mortar\]\|genPut\|genMerge" logs/kubejs/startup.log logs/kubejs/server.log \| head -20`; `grep -n "Error occurred while handling event" logs/latest.log \| head`
+@pass `[cans] registered N generated cans` (301 on r1130w2, 307 on r1120lr); `[food types] ... in 32 types` (food_catalog.md); `[placeable]` counts; `[can servings] 338 cans` (= the 338 keys of the record `kubejs/generation_scripts/food/can_servings.json`, written by `tools/gen_can_types.py`; 344 until the golden and gilded cans were removed 2026-11-23, food/types-and-tuning #26; fewer only if a can's mod is absent); `[mortar] 6 of 6 catalog crafts`; no "no ... member scripts loaded" error
+@fails a member script did not load: check its `// requires:` mod id and that the jar loader honors `requires`; rerun `tools/test_gen_members.py`
+@reviewed 2026-11-30
+@from batches/r1102b/s3_A.qb
+# r1120lr batch fault: stale counts (row wanted 31 types and 31x servings); 32 types per food_catalog.md, servings 344 on 2026-11-20
+bootexpect \[cans\] registered \d+ generated cans
+bootexpect \[food types\] \d+ foods in 32 types
+bootexpect \[placeable\]
+# r1130w2 (2026-11-30): pinned to the record's 338 (recount: python3 -c on can_servings.json; a generator run changes both)
+bootexpect \[can servings\] 338 cans
+bootexpect \[mortar\] 6 of 6 catalog crafts
+bootreject (?i)no .* member scripts loaded
+shell grep -hn "\[cans\]\|\[food types\]\|\[placeable\]\|\[can servings\]\|\[mortar\]\|genPut\|genMerge" logs/kubejs/startup.log logs/kubejs/server.log | head -20; true
+look a different [cans] count after a later generator run is not a fail by itself (rows/SQ-CDFW-01.shell.txt)
+
+## SQ-CDFW-02 | food type, canned source and servings tags unchanged
+@group A
+@commands `/dumptags item`; compare `creativedelight:food_type/*`, `creativedelight:canned_source`, `creativedelight:cans/servings/*` sizes (moved from `creativeengineering:`, ids follow the owning mod) with `python3 tools/test_gen_members.py` (46 tags, 2724 entries)
+@pass same members as before the change (sizes equal to the last dump less items of absent mods)
+@fails genMerge lost a part: compare the merged data with the JSON records
+@reviewed 2026-11-20
+@from batches/r1102b/s3_A.qb
+> dumptags item
+waitlog \[dumptags\] wrote 600
+shell python3 -I $INST/tools/scratch_query/dumpq.py tagdiff $INST/kubejs/exported creativedelight:food_type creativedelight:canned_source creativedelight:cans/servings
+# r1130w2 (2026-11-30): the instance tag dump (kubejs/exported/tags, 2026-11-19) predates the 2026-11-23 can removals
+# (golden and gilded cans, 344 -> 338 servings); needs a /dumpall refresh in the instance before this compare is clean
+look sizes equal to the instance dump (kubejs/exported, 2026-11-19) except items of absent mods, the 2026-11-01 additions and the 6 cans removed 2026-11-23 (test_gen_members.py: 46 tags, 2724 entries offline); needs a /dumpall refresh
+
+## SQ-CDFW-03 | placeable tags unchanged (tooltips: client)
+@group A
+@commands `/dumptags item` placeable tags; hover a Farmer's Delight pie and a Vinery wine bottle
+@pass `#creativedelight:placeable` (was `creativeengineering:`), `/sneak`, `_on_plate`, `_on_small_plate`, `_on_coaster` as before; tooltip lines shown
+@fails placeable member scripts or reader
+@reviewed 2026-11-20
+@from batches/r1102b/s3_A.qb
+shell python3 -I $INST/tools/scratch_query/dumpq.py tagdiff $INST/kubejs/exported creativedelight:placeable
+look #creativedelight:placeable, /sneak, _on_plate, _on_small_plate, _on_coaster as in the instance dump (reads SQ-CDFW-02's /dumptags)
+
+## SQ-CDFW-04 | mortar crafts (can servings tooltip: client)
+@group A
+@commands Recipe lookup: `creativedelight:shapeless/*` mortar crafts (create_wheat, create_sugar_cane, farmersdelight rice x2, cocoa powder, garlic clove); craft one canned food and one Canned Goods can, check the Servings line
+@pass 6 mortar crafts; cans craft, servings bar and tooltip as before
+@fails canning.js / can_tags.js reader
+@reviewed 2026-11-20
+@from batches/r1102b/s3_A.qb
+> cdevtest rdetail creativedelight:shapeless/ max=500
+> cdevtest recipes mortar max=500
+reject \[cdevtest\] .*done=0
+look 6 mortar crafts (create wheat, create sugar cane, farmersdelight rice x2, cocoa powder, garlic clove) among the lines; crafting a can and the Servings line are client checks
+
+## SQ-CDFW-05 | baked durian, baked pear, dried persimmon: one recipe per cooker
+@group A
+@commands Recipe lookup for outputs Baked Durian, Baked Pear, Dried Persimmon
+@pass exactly one furnace, one smoker and one campfire recipe each, all `creativedelight:`, 0.35 xp, 200 / 100 / 600 ticks; no `fruitsdelight:*_smoking` / `*_campfire` left
+@fails the family removal does not match a tag input: add id removals or fix `_cook`'s filter
+@reviewed 2026-11-20
+@from batches/r1102b/s3_A.qb passed
+> cdevtest makes fruitsdelight:baked_durian
+> cdevtest makes fruitsdelight:baked_pear
+> cdevtest makes fruitsdelight:dried_persimmon
+expect verb=makes item=fruitsdelight:baked_durian n=3\b
+expect verb=makes item=fruitsdelight:baked_pear n=3\b
+expect verb=makes item=fruitsdelight:dried_persimmon n=3\b
+reject verb=makes id=fruitsdelight:\S*_(smoking|campfire)
+count verb=makes id=creativedelight:(smelting|smoking|campfirecooking)/\S+ result=fruitsdelight:(baked_durian|baked_pear|dried_persimmon)\*1 == 9
+reject \[cdevtest\] .*done=0
+
+## SQ-CDFW-06 | cooked family: smelting, smoking, campfire (eggs: smoking and campfire only), old mod ids gone
+@group A
+@commands Same lookup for Grilled Ghast, Cooked Rotten Ham, Fried Turtle Egg, Cooked Arthropod, Cooked Duck Fillet, Cooked Perch / Pike Slice, Roasted Acorn, Farmer's Delight Fried Egg
+@pass ghast, ham, arthropod, duck, perch, pike, acorn: smelting, smoking and campfire (three each); Fried Turtle Egg and Fried Egg: smoking and campfire only (no furnace recipe by design, food.md 3.7), all `creativedelight:`, 0.35 xp, 200 / 100 / 600; no `hostiledelight:cghast_*`, `cookrothamrecp*`, `fteggrecp*`, `miners_delight:cooked_arthropod`, `abnormals_delight:upgrade_aquatic/cooked_*_slice*`
+@fails family removal missed a mod recipe
+@reviewed 2026-11-23
+@from batches/r1102b/s3_A.qb
+# r1120lr batch fault: Hostile Delight ids have no underscores (grilledghast, cookedrottenham, friedturtleegg)
+> cdevtest makes hostiledelight:grilledghast
+> cdevtest makes hostiledelight:cookedrottenham
+> cdevtest makes hostiledelight:friedturtleegg
+> cdevtest makes miners_delight:cooked_arthropod
+> cdevtest makes cooked_duck_fillet
+> cdevtest makes cooked_perch_slice
+> cdevtest makes cooked_pike_slice
+> cdevtest makes roasted_acorn
+> cdevtest makes farmersdelight:fried_egg
+reject verb=makes id=hostiledelight:(cghast_|cookrothamrecp|fteggrecp)
+reject verb=makes id=miners_delight:cooked_arthropod
+reject verb=makes id=abnormals_delight:upgrade_aquatic/cooked_\S*_slice
+reject \[cdevtest\] .*done=0
+look each item: three creativedelight: smelting / smoking / campfirecooking lines, the two eggs two (smoking, campfirecooking) (0.35 xp, 200 / 100 / 600 ticks are in the recipe dump only)
+
+## SQ-CDFW-07 | knife cuts of catfish, salmon, cod, duck
+@group A
+@commands Cutting board with a knife: raw catfish, salmon, cod; `#forge:raw_duck` item
+@pass catfish 6 slices + bone meal; salmon / cod 6 + bone meal; Untitled Duck raw duck 2 fillets; a duck fillet has no cutting recipe (no fillet -> fillet loop, plan_scratch_bugfix_1103 2.1); no `alexsdelight:cutting/raw_catfish_slice`, `farmersdelight:cutting/salmon`, `/cod`
+@fails `_board` removal
+@reviewed 2026-11-20
+@from batches/r1102b/s3_A.qb
+> cdevtest uses alexsmobs:raw_catfish
+> cdevtest uses minecraft:salmon
+> cdevtest uses minecraft:cod
+> cdevtest tag item forge:raw_duck
+# r1126q BF-FIX (2026-11-26): `uses` prints no results, so the yields were not in the log; rdetail prints them
+> cdevtest rdetail farmersdelightcutting/raw_catfish_slice_from_raw_catfish
+> cdevtest rdetail farmersdelightcutting/salmon_slice_from_salmon
+> cdevtest rdetail farmersdelightcutting/cod_slice_from_cod
+> cdevtest rdetail raw_duck
+reject verb=uses id=alexsdelight:cutting/raw_catfish_slice\b
+reject verb=uses id=farmersdelight:cutting/salmon alone=
+reject verb=uses id=farmersdelight:cutting/cod alone=
+expect verb=uses id=creativedelight:farmersdelightcutting/\S*catfish
+expect verb=uses id=creativedelight:farmersdelightcutting/\S*salmon
+expect verb=uses id=creativedelight:farmersdelightcutting/\S*cod
+reject \[cdevtest\] .*done=0
+look yields (catfish 6 slices + bone meal, salmon / cod 6 + bone meal, duck 2 fillets) via `cdevtest rdetail farmersdelightcutting/` if needed; the board run is not repeated here
+
+## SQ-CDFW-08 | golden gilding routes
+@group A
+@commands Craft a Golden Apple from 8 rose gold ingots + apple, and a Golden Carrot; recipe lookup `creativedelight:shaped/golden_apple`, `golden_carrot`, `createmixing/golden_*_gilding`, `iearcfurnace/golden_*_arc_gilding`, `createsequencedassembly/enchanted_golden_apple_sequenced_assembly`
+@pass both craft; no `minecraft:golden_apple` / `minecraft:golden_carrot` shaped recipe; mixer 6, arc 5, assembly 4 loops
+@fails goldenGild / goldenEnchant
+@reviewed 2026-11-20
+@from batches/r1102b/s3_A.qb
+> cdevtest rdetail golden_apple max=200
+> cdevtest rdetail golden_carrot max=200
+> cdevtest rdetail enchanted_golden_apple_sequenced_assembly
+reject verb=rdetail id=minecraft:golden_apple serializer=
+reject verb=rdetail id=minecraft:golden_carrot serializer=
+expect verb=rdetail id=creativedelight:shaped/golden_apple serializer=
+expect verb=rdetail id=creativedelight:shaped/golden_carrot serializer=
+expect verb=rdetail id=creativedelight:createmixing/golden_\S*_gilding serializer=
+expect verb=rdetail id=creativedelight:iearcfurnace/golden_\S*_arc_gilding serializer=
+expect verb=rdetail id=creativedelight:createsequencedassembly/enchanted_golden_apple_sequenced_assembly serializer=
+reject \[cdevtest\] .*done=0
+look the shaped ring accepts rose gold ingots (ring slot /+N); mixer 6, arc 5, assembly 4 loops are in the recipe dump only
+
+## SQ-CDFW-09 | Farmer's assemblies and heatless rows
+@group A
+@commands Recipe lookup: Farmer's assemblies (`barbecue_stick_`, `grilled_salmon_`, `bacon_and_eggs_`, `salmon_roll_`, `cod_roll_`, `kelp_roll_`, `rice_roll_medley_block_`, `roasted_mutton_chops_`, `shepherds_pie_block_`, `stuffed_potato_`, `steak_and_potatoes_`, `mutton_wrap_`, `fruit_salad_sequenced_assembly`); heatless `*_cooked_manual_only` of Farmer's, Fruits, Alex's, Abnormals, Delightful
+@pass all present with the old steps and loops (rolls make 3, fruit salad 2); heatless rows unchanged; `logs/kubejs/server.log` no "incomplete(... not registered"
+@fails incKey picked the wrong transition item key
+@reviewed 2026-11-20
+@from batches/r1102b/s3_A.qb
+> cdevtest recipes barbecue_stick_ max=500
+> cdevtest recipes grilled_salmon_ max=500
+> cdevtest recipes bacon_and_eggs_ max=500
+> cdevtest recipes salmon_roll_ max=500
+> cdevtest recipes cod_roll_ max=500
+> cdevtest recipes kelp_roll_ max=500
+> cdevtest recipes rice_roll_medley_block_ max=500
+> cdevtest recipes roasted_mutton_chops_ max=500
+> cdevtest recipes shepherds_pie_block_ max=500
+> cdevtest recipes stuffed_potato_ max=500
+> cdevtest recipes steak_and_potatoes_ max=500
+> cdevtest recipes mutton_wrap_ max=500
+> cdevtest recipes fruit_salad_sequenced_assembly max=500
+> cdevtest recipes _cooked_manual_only max=500
+count verb=recipes id=creativedelight:createsequencedassembly/(barbecue_stick|grilled_salmon|bacon_and_eggs|salmon_roll|cod_roll|kelp_roll|rice_roll_medley_block|roasted_mutton_chops|shepherds_pie_block|stuffed_potato|steak_and_potatoes|mutton_wrap|fruit_salad)_\S* result= >= 13
+expect verb=recipes id=\S*createsequencedassembly/salmon_roll_\S* result=\S+\*3\b
+expect verb=recipes id=\S*createsequencedassembly/fruit_salad_sequenced_assembly result=\S+\*2\b
+reject \[cdevtest\] .*done=0
+kjsreject incomplete\(.*not registered
+look heatless _cooked_manual_only of Farmer's, Fruits, Alex's, Abnormals, Delightful present (count line)

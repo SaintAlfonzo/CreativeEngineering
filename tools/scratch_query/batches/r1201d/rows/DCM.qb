@@ -1,0 +1,163 @@
+# Scratch queue rows DCM (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/DCM.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title SQ-DCM / SQ-CBS / SQ-CDFO Creative Brewing publish prep, Step 1 (dicts to Common, guards, fold-in, namespace, names), 2026-11-04 ([plan_cb_publish.md](../plan_cb_publish.md) 8)
+@@date 2026-11-04
+@@jars creativebrewing creativecommon creativedelight
+@@sources feature_writeup/plan_cb_publish.md
+@@text
+@@text Not run. Built 2026-11-04 (Creative Common 1.1.0 and the jars listed in plan_cb_publish.md 9), NOT installed. Install order
+@@text C, P, L, W, D, B, Q, game closed. Offline checks already passed: dict baseline equal
+@@text (`tools/dict_baseline/run.sh`, [dict_baseline_2026-11-04.json](dict_baseline_2026-11-04.json)); `tools/guard_check.py` result
+@@text in plan_cb_publish.md 8. SQ-CBS-01/02 and SQ-CDFO-02/03 need throwaway server folders with a reduced mod list.
+@@text
+@@table
+## SQ-DCM-01 | startup packs in order start with creativecommon, all Common files loaded, no ReferenceError
+@group A
+@commands Boot the full pack: `grep -nE "jar-startup\] startup script packs in order\|ReferenceError\|is not defined" logs/kubejs/startup.log \| head`
+@pass packs in order start with `creativecommon`; `creativecommon: 18 of 18 files loaded`; no `ReferenceError` / `is not defined`
+@fails a pack-folder script read a dict at top level before Common's pack (order), or a moved file is missing from the jar
+@from batches/r1113/c3_a1.qb passed
+shell grep -h "startup script packs in order" logs/kubejs/startup.log | cut -c1-300
+shell grep -qE "startup script packs in order: creativecommon," logs/kubejs/startup.log
+shell grep -qE "\[jar-startup\] creativecommon: ([0-9]+) of \1 files loaded" logs/kubejs/startup.log
+shell test "$(grep -cE "ReferenceError|is not defined" logs/kubejs/startup.log)" = 0
+# row text said "18 of 18": Common has 22 files since the 2026-11-07 to 2026-11-12 builds; the check is N of N
+
+## SQ-DCM-02 | rerun after /reload: no new KubeJS errors, recipe count vs the pack dump, [absent mods] names none of the 5 G5 mods
+@group A
+@commands Same boot: `/reload`; `grep -cE "error\|Error" logs/kubejs/server.log`; `/dumpall`, compare the recipe count with the last pre-migration dump; `grep "absent mods" logs/kubejs/server.log`
+@pass no new errors; recipe count equal; no `[absent mods]` line names a data namespace of a present mod (the 5 G5 namespaces and, since 2026-11-30, `slpash_milk`, Splash Milk's recipe namespace; all aliased in Common `func/has.js` `_modOf`); lines for mods really absent from the scratch set are fine
+@fails `absent_mods.js` line names a mod: a namespace that is not a mod id (G5 false skip)
+@from batches/r1115/p3_a1b.qb
+@reviewed 2026-11-30
+@jars creativecommon
+shell grep -h "\[absent mods\]" logs/kubejs/server.log | sed -E 's/.*absent mods\] //' | sort | uniq | cut -c1-160 | head -40
+> reload
+sleep 40
+shell grep -cE "\[ERROR\]" logs/kubejs/server.log; grep -hE "\[ERROR\]" logs/kubejs/server.log | cut -c1-200 | head -8; true
+shell grep -h "\[absent mods\]" logs/kubejs/server.log | sed -E 's/.*absent mods\] //' | sort | uniq | cut -c1-160 | head -40
+shell ! grep -h "\[absent mods\]" logs/kubejs/server.log | grep -E "towns_and_towers|hopo|unwrecked_ships|yuushya|cozys-improved-cats|slpash_milk"
+> dumprecipes
+sleep 60
+shell wc -l < kubejs/exported/recipes/all.csv; wc -l < $INST/kubejs/exported/recipes/all.csv; ls -l --time-style=+%m-%d_%H:%M $INST/kubejs/exported/recipes/all.csv
+# r1130w2 (2026-11-30): "absent slpash_milk" was a false skip (CD milk.js milk-bucket swap on slpash_milk:milk_bottle); fixed in Common has.js
+look 0 KubeJS errors after /reload; recipe count equal to the pack dump (or a listed small difference); [absent mods] lines name only mods not in srv/mods
+
+## SQ-DCM-03
+@group A
+@commands Old world (pre-migration save): `grep -nE "missing.*registry\|Missing mappings" logs/latest.log \| head`; hold an old `creativeengineering:potion_bucket`, have Magic Resistance active before the update
+@pass no unresolved ids for the moved ones; bucket and effect read as `creativebrewing:`; old bottled potions and potion fluids read as unknown (expected, D5)
+@fails swap list entry missing (`data/creativebrewing/swaps/creative_split.json`). Use a fresh save made with the old ids (memory forge-missing-mappings-staging); also CBR-06 in creative_brewing.md
+@draft needs an old-id fixture save made on the pre-2026-11-04 jars (a bucket in a chest, Magic Resistance on a bot) and no fixture builder exists for it (nsm_fixture.js covers the 2026-11-10 move only); write the steps with that builder
+## CQ-DCM-01
+@group client
+@commands Full pack client: hover a white wool and an Immersive Petroleum asphalt block; open JEI fluid list
+@pass pack tooltips show (wool test lines, asphalt flavor text stripped); `create:potion` in the JEI fluid list; JEI order unchanged
+@fails `global.tooltips` missing (Common client scripts not loaded), `fluid_jei.js` / `jei_order.js` not in the jar
+@reviewed 2026-11-16
+do {"tooltip_text": "minecraft:white_wool"}
+do {"tooltip_text": "immersivepetroleum:asphalt"}
+do {"tooltip": "minecraft:white_wool"}
+shot wool_tooltip
+do {"wait": "jei"}
+do {"screen": "jei_recipes:create:potion"}
+shot jei_potion_fluid
+do {"screen": "close"}
+look pack tooltip lines on the wool (the tooltip_text READ lines), asphalt flavour text stripped; create:potion shows in the JEI fluid list; JEI order unchanged against the last capture
+## SQ-CBS-01
+@group B
+@commands Superseded by SQ-CBA-01 to -18. **Minimal chain**: fresh server folder with Forge, KubeJS (+ Rhino, Architectury), Common, Compat, Calendar, CD, CB, the Vinery donor jars, no Cooking for Blockheads, Balm or Incubation; empty `kubejs/`
+@pass boots, no script error in `logs/kubejs/*.log`; `/effect give @s creativebrewing:magic_resistance` works; a potion bucket fills from a cauldron; one keg brew and one wine ferment
+@fails the mod or file named in the error (missing guard: add it, rerun `tools/guard_check.py`)
+@draft no batch holds this row yet
+@superseded Superseded by SQ-CBA-01 to -18 (2026-11-16 P2.5, from the row text)
+## SQ-CBS-02
+@group B
+@commands Minimal chain plus Alex's Mobs only
+@pass Alex's Mobs potion rows appear; `[absent mods]` lines name the other mods, no errors
+@fails an AM row guarded by the wrong mod id
+@reviewed 2026-11-16
+# setup: ADD="alexsmobs-*.jar,citadel-*.jar" port_chain.sh server OUT cbs2 B chain (the minimal chain plus Alex's Mobs and its library Citadel)
+bootexpect Done \(
+bootreject (NoClassDefFoundError|ClassNotFoundException).*(creativebrewing|creativedelight)
+kjsexpect Loaded script creativebrewing:kubejs/alexsmobs/lava_vision.js
+kjsreject Skipped creativebrewing:kubejs/alexsmobs/
+shell ! grep -nE "ReferenceError|TypeError|EvaluatorException|is not defined" logs/kubejs/startup.log logs/kubejs/server.log
+shell grep -h "absent mods" logs/kubejs/server.log | sed -E 's/.*absent mods\] //' | sort -u | cut -c1-160 | head -30
+look no absent-mods line names alexsmobs; the others name mods the chain lacks
+## SQ-CDFO-01
+@group A
+@commands Full pack after M8, old world: placed racks, fridge, corner and oven keep their contents; oven fuel and smoking; emu, duck and goose nests and egg crates; `config/creativedelight-common.toml`
+@pass all work, no missing-registry warnings (old ids read as `creativedelight:`); moved config values present
+@fails swap list (`data/creativedelight/swaps/`), `MemberConfigMove`
+@draft needs an old-id fixture save made on the pre-M8 jars (placed racks, fridge, corner, oven, nests and crates with contents, the old config); no fixture builder exists for it; write the steps (cdevtest inv / be per position) with that builder
+## SQ-CDFO-02 | no Cooking for Blockheads, Balm or Incubation: no class load error, no recipe / tag / loot error naming them
+@group B
+@commands own step (`@modset port_chain chain +creativedevtools-*.jar`: the chain has no Cooking for Blockheads, Balm or Incubation; a drive step without `@modset` boots the full pack and tested nothing, r1123cd); boot
+@pass boots; no CfB / Incubation class load error, no recipe, tag or loot error naming `cookingforblockheads` or the nests in `latest.log`
+@fails a compartment class referenced outside its `init`
+@reviewed 2026-11-26
+@from batches/r1113/c3_ch1.qb
+@modset port_chain chain +creativedevtools-*.jar
+shell test "$(ls mods | grep -ciE "cookingforblockheads|balm|incubation")" = 0
+bootreject (NoClassDefFoundError|ClassNotFoundException).*(cookingforblockheads|blay09|incubation|balm)
+bootreject (Couldn't parse|Unknown item|Unknown tag|Can't find|Failed to load).*(cookingforblockheads|incubation|_nest\b)
+shell grep -ciE "cookingforblockheads|incubation" logs/latest.log; true
+# chain boot (the row's @modset adds creativedevtools for the /cdevtest reads); an absent item answers error="no such item ..." done=0
+> cdevtest item creativedelight:oak_spice_rack
+> cdevtest item creativedelight:duck_nest
+expect verb=item (item=creativedelight:oak_spice_rack class=|error="no such item creativedelight:oak_spice_rack)
+expect verb=item (item=creativedelight:duck_nest class=|error="no such item creativedelight:duck_nest)
+look both compartment items absent (error line) or inert (class AirItem, or registered but no error); the grep count is for the record (a WARN that says a compartment is off is fine)
+
+## SQ-CDFO-03 | CfB present, Incubation absent: boots; rack half loads, nest half does not
+@group B
+@commands own step (`@modset port_chain chain +creativedevtools-*.jar +cookingforblockheads-*.jar +balm-forge-*.jar`: CfB and Balm present, Incubation absent; a drive step without `@modset` boots the full pack and tested nothing, r1123cd); boot
+@pass boots; only the rack half loads (rack item registered, nest item absent or inert). Dropped from this row 2026-11-23, no steps ever ran them: Incubation without Alex's Mobs and Untitled Duck Mod, and CfB with `[compartments] cookingforblockheads = false` (a separate boot with its own `@@prep`, to be written when wanted)
+@fails built-in pack mod list, mixin gate, `Compartments` switch
+@reviewed 2026-11-28
+@from batches/r1113/c3_ch2.qb
+@modset port_chain chain +creativedevtools-*.jar +cookingforblockheads-*.jar +balm-forge-*.jar
+bootexpect Done \(
+bootreject (NoClassDefFoundError|ClassNotFoundException).*(incubation|cookingforblockheads|blay09)
+bootreject (Couldn't parse|Unknown item|Unknown tag|Failed to load).*(incubation|cookingforblockheads)
+# chain boot plus CfB and Balm, no Incubation (the row's @modset)
+shell ls mods | grep -ciE "cookingforblockheads|balm"; test "$(ls mods | grep -ciE "incubation")" = 0
+> cdevtest item creativedelight:oak_spice_rack
+expect verb=item item=creativedelight:oak_spice_rack class=(?!\S*AirItem)
+> cdevtest item creativedelight:duck_nest
+expect verb=item (item=creativedelight:duck_nest class=|error="no such item creativedelight:duck_nest)
+> cdevtest recipes creativedelight:shaped/oak_spice_rack
+expect verb=recipes text=creativedelight:shaped/oak_spice_rack n=[1-9]
+shell grep -A6 "^\[compartments\]" config/creativedelight-common.toml | grep -E "incubation|cookingforblockheads"
+# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): mixin applications are not logged at INFO, so the 2026-11-26 grep for them found nothing; the read is the rack item class and recipe above plus the boot without a mixin or class error, and the log lines naming the gate are printed
+shell grep -hiE "cookingforblockheads" logs/latest.log | grep -iE "creativedelight|compartment|gate|skip" | head -5 | cut -c1-240; true
+look rack item registered (a CfB compartment class; r1126q: a plain BlockItem is the registered class and counts), nest item absent or inert, no mixin or class error at boot; the gate lines printed by the last shell step (none is fine: mixin applications are not logged at INFO)
+
+## CQ-CDFO-01
+@group client
+@commands Rack textures, raised oven and fridge-top fill, duck egg models; mod list
+@pass render as before; the two member mods no longer listed
+@fails packs not registered on the client
+@reviewed 2026-11-16
+> fill 0 100 0 10 100 2 minecraft:stone
+> setblock 0 101 1 creativedelight:oak_spice_rack
+> setblock 2 101 1 creativedelight:oak_tool_rack
+> setblock 4 101 1 creativedelight:duck_nest
+> setblock 6 101 1 creativedelight:duck_egg_crate
+> setblock 8 101 1 cookingforblockheads:oven
+> setblock 10 101 1 cookingforblockheads:fridge
+do {"look": {"from": "5 104 -3", "at": "5 101 1"}}
+do {"wait": "chunks"}
+shot compartments
+look racks, raised oven, fridge-top fill and the duck egg crate render as before; mod list (by hand): the two member mods no longer listed
+## CQ-CBS-01
+@group client
+@commands Superseded by CQ-CBA-01. Mod list; potion buckets and the Magic Resistance icon on the minimal-chain client
+@pass "Vinery (Creative Brewing)", "Brewin' & Chewin' (Creative Brewing)", "Foundation (Creative Brewing)"; buckets and icon textured
+@fails M3 assets not in the CB jar
+@draft no batch holds this row yet
+@superseded Superseded by CQ-CBA-01 (2026-11-16 P2.5, from the row text)

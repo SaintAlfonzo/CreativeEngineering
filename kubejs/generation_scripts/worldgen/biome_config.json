@@ -17,7 +17,7 @@
         "file": "climate/minecraft__overworld.json.gz + climate/minecraft__overworld.caves.json.gz",
         "points": 63251,
         "seed": "7379340783510277000",
-        "generated": "2026-11-19T02:55:37.053Z",
+        "generated": "2026-12-02T00:23:20.882Z",
         "layer_points": {
           "surface": 20000,
           "underground": 43251
@@ -1220,13 +1220,13 @@
         "file": "climate/minecraft__the_end.json.gz",
         "points": 47481,
         "seed": "7379340783510277000",
-        "generated": "2026-11-19T02:59:51.495Z",
+        "generated": "2026-12-02T00:27:20.349Z",
         "layer_points": {
           "surface": 20000,
           "underground": 27481
         }
       },
-      "model_agreement_pct": 86.018,
+      "model_agreement_pct": 88.467,
       "biomes": {
         "minecraft:end_highlands": {
           "multiplier": 1,
@@ -1289,13 +1289,13 @@
         "file": "climate/minecraft__the_nether.json.gz",
         "points": 100000,
         "seed": "7379340783510277000",
-        "generated": "2026-11-19T02:59:52.439Z",
+        "generated": "2026-12-02T00:27:21.551Z",
         "layer_points": {
           "surface": 100000,
           "underground": 0
         }
       },
-      "model_agreement_pct": 84.68,
+      "model_agreement_pct": 84.175,
       "biomes": {
         "biomesoplenty:visceral_heap": {
           "multiplier": 1.0,

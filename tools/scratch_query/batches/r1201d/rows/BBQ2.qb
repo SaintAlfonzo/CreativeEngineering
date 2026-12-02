@@ -1,0 +1,333 @@
+# Scratch queue rows BBQ2 (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/BBQ2.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title Large Meals, Roll Delight and Barbeque's Delight changes, 2026-11-04 ([plan_meals_rolls_bbq.md](../plan_meals_rolls_bbq.md))
+@@date 2026-11-04
+@@jars creativedelight
+@@sources feature_writeup/plan_meals_rolls_bbq.md
+@@code development/creativeDelight/members/barbeques development/creativeDelight/src/main/resources/kubejs_startup/barbequesdelight kubejs/data/creativedelight/kubejs/barbequesdelight development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/_core kubejs/data/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/_lib kubejs/data/creativedelight/kubejs/largemeals kubejs/data/creativedelight/kubejs/roll_delight kubejs/data/creativedelight/kubejs/nethersdelight kubejs/data/creativedelight/kubejs/miners_delight kubejs/data/creativedelight/kubejs/endersdelight kubejs/data/creativedelight/kubejs/ends_delight kubejs/data/creativedelight/kubejs/rusticdelight development/creativeDelight/src/main/resources/kubejs_startup/largemeals development/creativeDelight/src/main/resources/kubejs_startup/roll_delight development/creativeDelight/src/main/resources/kubejs_startup/nethersdelight development/creativeDelight/src/main/resources/kubejs_startup/miners_delight development/creativeDelight/src/main/resources/kubejs_startup/endersdelight development/creativeDelight/src/main/resources/kubejs_startup/ends_delight development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight development/creativeDelight/members/largemeals development/creativeDelight/members/roll development/creativeDelight/members/nethers development/creativeDelight/members/ends kubejs/generation_scripts/food
+@@owns development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+@@text
+@@text CD jar built 2026-11-04 20:33 (not installed: see the plan's build note). Before the run: `/dumpall`, then remove
+@@text `largemeals` and `roll_delight` from `AWAIT_DUMP` in `tools/gen_can_types.py`, run `python3 tools/gen_can_types.py`, `/cdevgen`
+@@text (food families, placeables, stack sizes), `python3 tools/food_families.py --check`. One group A boot covers every server row.
+@@text
+@@table
+## SQ-LGM-11 | pufferfish broth gives Comfort 2400 and Nausea 100, no poison
+@group A
+@commands Bot eats `largemeals:pufferfish_broth`; `/data get entity` the bot `ActiveEffects`
+@pass Comfort 2400 ticks (the comfort_nourishment R5 length for a bowl food under 10 hunger, 120 s; comfort_nourishment.md section 9, food dump 2026-11-19; the plan's A4 "Comfort 1 min" was the upstream value before that rule) and Nausea (`minecraft:nausea`) 100 ticks; no poison (LGM-22)
+@fails `MealItems.java` not in the nested jar. r1120nv batch fault: the row wanted Comfort 1200
+@jars creativedelight
+@from batches/r1113/c2_a1.qb
+@reviewed 2026-11-20
+> pbot spawn c2b 300.5 -60 296.5 minecraft:overworld survival
+sleep 3
+> pbot hunger c2b 4
+> pbot hold c2b largemeals:pufferfish_broth 1
+> pbot eat c2b
+waitlog verb=pbot.useitem bot=c2b end=finish item=largemeals:pufferfish_broth 20
+> cdevtest player c2b
+expect verb=player name=c2b effects=\S*farmersdelight:comfort:0:2[34]\d\d\b
+expect verb=player name=c2b effects=\S*minecraft:nausea:0:\d+
+reject verb=player name=c2b effects=\S*minecraft:poison
+look Nausea about 100 ticks
+> effect clear c2b
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-LGM-12 | feast can recipes for omurice, pot pie, mutton rack; no can takes a raw / cooked rack
+@group A
+@commands Recipe dump: `canned_omurice`, `canned_mushroom_pot_pie`, `canned_roasted_mutton_rack`; uses of `largemeals:raw_mutton_rack` / `cooked_mutton_rack`
+@pass three feast can recipes on the placed block, uncanning gives the serving; no can recipe takes either rack (LGM-23, -24)
+@fails `largemeals` still in `AWAIT_DUMP`
+@jars creativedelight
+@from batches/r1113/c2_a1.qb
+@reviewed 2026-11-20
+> cdevtest rdetail canned_omurice
+> cdevtest rdetail canned_mushroom_pot_pie
+> cdevtest rdetail canned_roasted_mutton_rack
+> cdevtest uses largemeals:raw_mutton_rack
+> cdevtest uses largemeals:cooked_mutton_rack
+reject verb=uses id=creativedelight:\S*canned_\S* alone=
+look each can recipe takes the placed feast block (or its servings) and an empty can; uncanning (if listed) gives the serving; note: tools/gen_can_types.py AWAIT_DUMP still lists largemeals and roll_delight (the row's pre-run step was not done), so judge the live recipes as they are
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-LGM-13 | food families of Large Meals dishes (generated catalog) and the whole-block tags live
+@group A
+@commands `food_families.json` after `/cdevgen` (rerun after 2026-11-14, plan_bugfix_1114.md 7.4: whole blocks now in the JSON; offline regeneration already shows all five); `/kubejs list_tag minecraft:item creativedelight:food_family/feast/whole` and `.../cake/whole`
+@pass Mushroom Pot Pie block `feast/whole`, serving `feast/serving`; Omurice `feast/*`; Tomato Egg Soup `soup/soup`; Cod Deluxe and Hearty Lunch `meal/plate`; both tags list their block items (cake/whole holds `minecraft:cake`), no tag load error
+@fails name rule ahead of `FAMILY_OVERRIDE`; members filter in `food_families.py` main()
+@jars creativedelight
+@from batches/r1115/p1_a1.qb
+@reviewed 2026-11-20
+shell python3 $INST/tools/scratch_query/c2_famcheck.py families largemeals:mushroom_pot_pie largemeals:mushroom_pot_pie_block largemeals:omurice largemeals:omurice_block largemeals:tomato_egg_soup largemeals:cod_deluxe largemeals:hearty_lunch
+> kubejs list_tag minecraft:item creativedelight:food_family/feast/whole
+> kubejs list_tag minecraft:item creativedelight:food_family/cake/whole
+> cdevtest tag item creativedelight:food_family/feast/whole
+> cdevtest tag item creativedelight:food_family/cake/whole
+bootreject Couldn't load tag.*food_family
+expect verb=tag kind=item tag=creativedelight:food_family/cake/whole n=\d+ ids=\S*minecraft:cake
+look pot pie block feast/whole, serving feast/serving; omurice feast/*; tomato egg soup soup/soup; cod deluxe and hearty lunch meal/plate; both tags list block items
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-LGM-14 | every Large Meals food with an lm_ block is placeable
+@group A
+@commands `placeable.json` after `/cdevgen`
+@pass all 13 Large Meals foods with an `lm_` block listed placeable (LGM-21)
+@fails DD link missing
+@jars creativedelight
+@from batches/r1113/c2_a1.qb
+@reviewed 2026-11-20
+shell python3 $INST/tools/scratch_query/c2_famcheck.py lmplaceable
+look "lm blocks 13, not placeable 0"
+
+## SQ-ROLL-10 | cooked nether wart is an ingredient, not a cooked veggie; its can recipe exists
+@group A
+@commands `/dumptags` item `creativeengineering:food_type/cooked/veggie` and `.../ingredient`; recipe dump for `canned_cooked_nether_wart`
+@pass Cooked Nether Wart in `ingredient`, not in `cooked/veggie`; the can recipe exists (ROLL-23)
+@fails `food_types.js` member script not regenerated
+@jars creativedelight
+@from batches/r1113/c2_a1.qb passed
+@reviewed 2026-11-20
+> cdevtest tag item creativedelight:food_type/cooked/veggie
+> cdevtest tag item creativedelight:food_type/ingredient
+> cdevtest recipes canned_cooked_nether_wart
+expect verb=tag kind=item tag=creativedelight:food_type/ingredient .*ids=\S*roll_delight:cooked_nether_wart
+reject verb=tag kind=item tag=creativedelight:food_type/cooked/veggie .*ids=\S*roll_delight:cooked_nether_wart
+expect verb=recipes id=creativedelight:shapeless/canned_cooked_nether_wart\b
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-ROLL-11 | golden roll +20, slice +10 hunger; not eaten at full hunger; control eat measures any hunger offset
+@group A
+@commands Bot eats `roll_delight:golden_roll` and `golden_roll_slice` from hunger 4; `startup.log` grep `golden values`
+@pass +20 / +10 hunger, no effects; the `[golden values]` line counts one more food; neither eaten at full hunger (ROLL-25)
+@fails `PAIRS` skipped (mod id)
+@jars creativedelight
+@from batches/r1113/fix_c2a1.qb
+@reviewed 2026-11-26
+> pbot spawn c2b 300.5 -60 296.5 minecraft:overworld survival
+sleep 3
+> gamerule naturalRegeneration false
+> effect clear c2b
+> pbot hunger c2b 0
+> pbot hold c2b minecraft:bread 1
+> pbot eat c2b
+waitlog verb=pbot.useitem bot=c2b end=finish item=minecraft:bread 20
+> effect clear c2b
+> pbot hunger c2b 0
+> pbot hold c2b roll_delight:golden_roll_slice 1
+> pbot eat c2b
+waitlog verb=pbot.useitem bot=c2b end=finish item=roll_delight:golden_roll_slice 20
+> effect clear c2b
+> pbot hunger c2b 4
+> pbot hold c2b roll_delight:golden_roll 1
+> pbot eat c2b
+waitlog verb=pbot.useitem bot=c2b end=finish item=roll_delight:golden_roll 20
+> cdevtest player c2b
+# r1126q2a (judge-2a1): the useair ate at full hunger with Nourishment (2392 t) still active from the roll eaten before; clear it so the refusal is read without the effect
+> effect clear c2b
+> pbot hunger c2b 20
+> pbot hold c2b roll_delight:golden_roll 1
+> cdevtest useair as=c2b hand=both
+expect verb=pbot.useitem bot=c2b end=finish item=minecraft:bread .*food=5\b
+expect verb=pbot.useitem bot=c2b end=finish item=roll_delight:golden_roll_slice .*food=10\b
+expect verb=pbot.useitem bot=c2b end=finish item=roll_delight:golden_roll .*food=20\b
+expect verb=useair who=c2b hand=main result=FAIL using=false
+look bread from 0 must read food 5: if it reads 9, the +4 is a pack-wide eat bonus (find its source before judging the rolls) and the slice's 14 is that, not a roll value. Effects: Nourishment 2400t on both is the comfort_nourishment golden rule (120 s), not a fault; useitem at full hunger FAIL/PASS (not eaten)
+> effect clear c2b
+> clear c2b
+> gamerule naturalRegeneration true
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-ROLL-12 | golden roll slice only from cutting; no gild / enchant recipe; no roll can
+@group A
+@commands Recipe dump filtered on `golden_roll_slice` and on `canned_` + `roll_delight:`
+@pass slice only as a cutting result; no gild or enchant recipe; no roll can (ROLL-26, -27)
+@fails
+@jars creativedelight
+@from batches/r1113/c2_a1.qb
+@reviewed 2026-11-21
+# r1121b batch fault: the can reject also hit Farmer's Delight's Rice Roll Medley / Royale cans (kept, owner 2026-11-20,
+# roll_delight.md) and Create's Sweet Roll can; the slice reject hit Slice & Dice's automatic copy of the cutting recipe
+> cdevtest makes roll_delight:golden_roll_slice
+> cdevtest recipes golden_roll
+> cdevtest recipes canned_ max=2000
+reject verb=recipes id=\S*canned_(?!(rice_roll_medley|rice_roll_royale|sweet_roll)\b)\S*roll\S*(\s|$)
+reject verb=makes id=\S+ result=roll_delight:golden_roll_slice\S* serializer=(?!(farmersdelight|sliceanddice):cutting\b)
+look golden_roll_slice made only by creativedelight:farmersdelightcutting/golden_roll_slice (and its Slice & Dice copy); no gild or enchant recipe with the slice as base or result (the Golden Roll's own gilding routes are fine); no canned_ recipe id for a Roll Delight roll, slice or medley (Canned Rice Roll Medley / Royale stay) (max=2000: the whole list is shown)
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-BBQ2-01 | after /reload no skewer script error; the 8 pack raw skewers exist under their mods
+@group A
+@commands `grep -E "barbequesdelight\|skewers.js\|F.skewer" logs/kubejs/server.log` after `/reload`; registry check for the 8 raw ids (`/give` each)
+@pass no script error; all 8 raw skewers exist under their mods' namespaces
+@fails `PackRawSkewers` not registered
+@from batches/r1113/c2_a1.qb
+@reviewed 2026-11-20
+> cdevtest reg item ^(farmersdelight:raw_barbecue_stick|hostiledelight:raw_caveskewer|endersdelight:raw_crispy_skewer|ends_delight:raw_end_barbecue_stick|miners_delight:raw_improvised_barbecue_stick|nethersdelight:raw_nether_skewer|oceanic_delight:raw_seafood_skewer|veggiesdelight:raw_turnip_mutton_skewer)$
+> reload
+sleep 25
+shell grep -nE "barbequesdelight|skewers\.js|F\.skewer" logs/kubejs/server.log | grep -iE "error|warn" | head -8 | cut -c1-240; true
+expect verb=reg kind=item regex=\S+ n=8\b
+look no error / warn line from the shell grep (server.log restarted by the reload)
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-BBQ2-02 | every route of each pack skewer; Nether has no heatless craft, Cave has one with Miner's; End raw and heatless shapeless
+@group A
+@commands Recipe dump for each pack skewer: raw craft, `_from_smelting`, `_from_smoking`, `_from_campfire`, grilling, `_from_cooked_manual_only`, raw assembly
+@pass every route present; Nether has no heatless craft; Cave has its heatless `caveskewer_from_cooked_manual_only` (baked spider leg) with Miner's loaded (owner, 2026-11-17, `dishes/meals #58`, barbeques_delight.md); End raw and heatless shapeless, 1 result; upstream crafts gone (BBQ-35)
+@fails id clash in the log. r1120nv batch fault: the reject predated the #58 ruling
+@from batches/r1113/c2_a1.qb
+@reviewed 2026-11-20
+> cdevtest recipes barbecue_stick
+> cdevtest recipes caveskewer
+> cdevtest recipes nether_skewer
+> cdevtest recipes crispy_skewer
+> cdevtest recipes seafood_skewer
+> cdevtest recipes turnip_mutton_skewer
+reject verb=recipes id=creativedelight:\S*nether_skewer_from_cooked_manual_only
+expect verb=recipes id=creativedelight:\S*caveskewer_from_cooked_manual_only\b
+look per skewer: raw craft (shaped/raw_*), _from_smelting, _from_smoking, _from_campfire, grilling, _from_cooked_manual_only (not Nether), raw assembly; End: raw and heatless shapeless with 1 result; no upstream craft ids (endersdelight: / hostiledelight: / nethersdelight: / ends_delight: crafting of the cooked skewer)
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-BBQ2-03 | the six dump skewer ids not seen live in c2a1 (past the 80 cut)
+@group A
+@commands Recipe ids of the ten BBQ lines against the 2026-11-03 dump
+@pass identical ids and results (BBQ-39)
+@fails helper id naming
+@from batches/r1113/fix_c2a1.qb passed
+@reviewed 2026-11-20
+> cdevtest recipes creativedelight:campfirecooking/grilled_pork_sausage_skewer_from_campfire
+> cdevtest recipes creativedelight:grilling/grilled_rabbit_skewer
+> cdevtest recipes creativedelight:skewering/raw_chicken_skewer
+> cdevtest recipes creativedelight:smelting/grilled_vegetable_skewer_from_smelting
+> cdevtest recipes creativedelight:smoking/grilled_salmon_skewer_from_smoking
+> cdevtest recipes creativedelight:smoking/grilled_vegetable_skewer_from_smoking
+count verb=recipes text=creativedelight:\S+ n=1 shown=1 == 6
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-BBQ2-04 | 18 raw skewers in barbequesdelight:raw_skewers (seasoning craft: client)
+@group A
+@commands `/dumptags` item `barbequesdelight:raw_skewers`; bot crafts a raw pack skewer with a cumin powder, then with a barbeque sauce
+@pass 18 raws in the tag; powder craft works, sauce refused (BBQ-36)
+@fails
+@from batches/r1113/c2_a1.qb
+@reviewed 2026-11-20
+> cdevtest tag item barbequesdelight:raw_skewers
+expect verb=tag kind=item tag=barbequesdelight:raw_skewers n=18\b
+look the powder vs sauce craft needs a crafting grid (client part of the row, CQ)
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-BBQ2-05 | kebab wrap, kebab sandwich, bibimbap hunger, no skewer effects (effects cleared before each eat)
+@group A
+@commands Recipe dump for `kebab_wrap`, `kebab_sandwich`, `bibimbap`; bot eats each from hunger 2
+@pass shaped + assembly (wrap, sandwich), shapeless `_cooked_manual_only` (bibimbap), no `barbequesdelight:combine`; +10 / +16 / +16 hunger, no skewer effects (BBQ-38)
+@fails incomplete item missing (transition_items.js)
+@from batches/r1113/fix_c2a1.qb
+@reviewed 2026-11-26
+> pbot spawn c2b 300.5 -60 296.5 minecraft:overworld survival
+sleep 3
+> gamerule naturalRegeneration false
+> effect clear c2b
+> pbot hunger c2b 2
+> pbot hold c2b barbequesdelight:kebab_wrap 1
+> pbot eat c2b
+waitlog verb=pbot.useitem bot=c2b end=finish item=barbequesdelight:kebab_wrap 20
+> cdevtest player c2b
+> effect clear c2b
+> pbot hunger c2b 2
+> pbot hold c2b barbequesdelight:kebab_sandwich 1
+> pbot eat c2b
+waitlog verb=pbot.useitem bot=c2b end=finish item=barbequesdelight:kebab_sandwich 20
+> cdevtest player c2b
+> effect clear c2b
+> pbot hunger c2b 2
+> pbot hold c2b barbequesdelight:bibimbap 1
+> pbot eat c2b
+waitlog verb=pbot.useitem bot=c2b end=finish item=barbequesdelight:bibimbap 20
+> cdevtest player c2b
+expect verb=pbot.useitem bot=c2b end=finish item=barbequesdelight:kebab_wrap .*food=12\b
+expect verb=pbot.useitem bot=c2b end=finish item=barbequesdelight:kebab_sandwich .*food=18\b
+expect verb=pbot.useitem bot=c2b end=finish item=barbequesdelight:bibimbap .*food=18\b
+look effects: only an ambient Raspberry Pie diet effect (800t, e.g. Speed after enough foods) may show; any other effect the food gave is a FAIL. Hunger: subtract the offset ROLL-11's bread showed (if any)
+> effect clear c2b
+> clear c2b
+> gamerule naturalRegeneration true
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-BBQ2-06 | the Shulker Mollusk cuts to 2 filets
+@group A
+@commands Bot kills a shulker with a knife (10 tries); cuts a Shulker Mollusk on a board; recipe dump `stuffed_shulker`
+@pass mollusk drops; 2 filets; stuffed shulker takes `endersdelight:shulker_mollusk` (since 2026-11-18, plan_misc_1117.md 2; was End's meat, BBQ-40)
+@fails merge still active (old jar)
+@from batches/r1113/fix_c2a1.qb
+@reviewed 2026-11-20
+> cdevtest rdetail shulker_filet
+look a cutting recipe (endersdelight:cutting/shulker_filet or a CD copy) with input endersdelight:shulker_mollusk and 2 endersdelight:shulker_filet (the part=results line)
+reject \[cdevtest\] verb=\S+ .*error=
+
+## SQ-BBQ2-07 | all cooked skewers in family skewer; no skewer can (generated catalog)
+@group A
+@commands `food_families.json`, `can_types.json` after `/cdevgen`
+@pass all 18 cooked skewers in `skewer`; no skewer can (BBQ-37)
+@fails
+@from batches/r1113/c2_a1.qb
+@reviewed 2026-11-20
+shell python3 $INST/tools/scratch_query/c2_famcheck.py skewers
+look "in family skewer 18" (23 ids end in skewer/stick: the other 5 are upstream or pack extras, check they are the incomplete or non-food ones) and "skewer cans 0"
+
+## CQ-BBQ2-01
+@group client
+@commands Hover the six seasonings and a skewer seasoned with each (BBQ-34); names of the 3 renamed skewers, their plated blocks and the 8 raws; Salmon Maki Roll Slice (ROLL-24); JEI pages of raws and combos; Large Meals placeable tooltips (LGM-21)
+@pass LOOK: the seasoning lines match; names as listed; raw cod texture on all raws
+@fails
+@reviewed 2026-11-20
+@draft no batch holds this row yet
+@@text
+@@text Results: not run yet.
+
+@@section 2
+@@title Shulker Mollusk is the shulker meat, 2026-11-18 ([plan_misc_1117.md](../plan_misc_1117.md) 2, TODO `dishes/ingredients #32`)
+@@date 2026-11-18
+@@jars creativecommon creativedelight
+@@sources feature_writeup/item_merges.md
+@@table
+## SQ-BBQ2-08 | shulkers drop one mollusk with a knife; End's meat recipes and cans take the mollusk
+@group A
+@commands 30 knife kills of a shulker through `loot spawn` by a knife bot; then recipe dumps: End's meat-to-slice cut gone, Ender's cut kept, the stuffed shulker (pot and heatless), Canned Shulker Flesh, End's roasted shulker meat
+@pass the dropped items are only `endersdelight:shulker_mollusk` (30, one per roll) and shulker shells, no `ends_delight:shulker_meat`; `ends_delight:food/shulker_meat_slice` not found; `endersdelight:cutting/shulker_filet` mollusk -> 2 filets; both stuffed shulker recipes, the canned shulker recipes and the roasted shulker meat smelting take the mollusk (or filet), none names End's meat
+@fails two items a roll: End's knife modifier still on (repackedEnds overlay `loot_modifiers/add_shulker_meat.json`); End's meat in a recipe: the merge list `merges_ends_delight.json` not read (`[swaps] ... item merge(s)` line) or a script still names `i.shulker_meat`
+@reviewed 2026-11-20
+> forceload add 2192 -16 2224 16
+> kill @e[type=minecraft:item]
+> pbot spawn q8k 2200.5 -60 0.5 minecraft:overworld survival
+sleep 2
+> pbot hold q8k farmersdelight:iron_knife 1
+> summon minecraft:shulker 2204 -60 2 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["q8s"]}
+sleep 1
+repeat 30
+> execute as q8k run loot spawn 2206 -60 4 kill @e[type=minecraft:shulker,tag=q8s,limit=1]
+end
+sleep 3
+> cdevtest items 2206 -59 4 1.5 keep
+waitlog \[cdevtest\] verb=items done= 30
+expect \[cdevtest\] verb=items items=\S*\bendersdelight:shulker_mollusk:30\b
+reject \[cdevtest\] verb=items items=\S*ends_delight:shulker_meat
+> cdevtest rdetail ends_delight:food/shulker_meat_slice
+> cdevtest rdetail endersdelight:cutting/shulker_filet
+> cdevtest rdetail stuffed_shulker
+> cdevtest rdetail canned_shulker
+> cdevtest rdetail roasted_shulker_meat
+expect \[cdevtest\] verb=rdetail id=endersdelight:cutting/shulker_filet .*ingredients=\S*endersdelight:shulker_mollusk
+expect \[cdevtest\] verb=rdetail id=endersdelight:cooking/stuffed_shulker .*ingredients=\S*endersdelight:shulker_mollusk
+reject \[cdevtest\] verb=rdetail id=ends_delight:food/shulker_meat_slice serializer=
+reject \[cdevtest\] verb=rdetail .*ingredients=\S*ends_delight:shulker_meat\b
+look the stuffed_shulker_cooked_manual_only, canned_shulker and roasted shulker lines name the mollusk or filet
+# 2026-11-18: Canned Shulker Flesh effects (owner): Nausea 10 s plus a 50% chance of Levitation II 4 s
+look eat Canned Shulker Flesh about 6 times: Nausea every time, Levitation II on about half (AppleSkin / JEED tooltip lists both)
+> kill @e[tag=q8s]
+> kill @e[type=minecraft:item]
+> pbot remove q8k
+@draft no batch holds this row yet

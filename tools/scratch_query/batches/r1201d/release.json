@@ -1,0 +1,852 @@
+[
+ {
+  "id": "SQ-PROC-14",
+  "file": "tools/scratch_query/batches/r1201d/rows/PROC.qb",
+  "section": 3,
+  "state": "failed",
+  "why": "HARNESS in r1126q2a (2026-11-27)",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-01",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-04",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 1,
+  "state": "stale",
+  "why": "source changed: development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/has.js",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-05",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 2,
+  "state": "stale",
+  "why": "source changed: development/creativeEngineering/src/main/resources/assets/creativeengineering/textures/block/pylon/pylon_hv_side.png",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-06",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 2,
+  "state": "stale",
+  "why": "source changed: development/creativeEngineering/src/main/resources/assets/creativeengineering/textures/block/pylon/pylon_hv_side.png",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 2,
+  "state": "stale",
+  "why": "source changed: development/creativeEngineering/src/main/resources/assets/creativeengineering/textures/block/pylon/pylon_hv_side.png",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-08",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 2,
+  "state": "stale",
+  "why": "source changed: development/creativeEngineering/src/main/resources/assets/creativeengineering/textures/block/pylon/pylon_hv_side.png",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-09",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 3,
+  "state": "stale",
+  "why": "source changed: development/creativeEquipment/src/main/resources/assets/creativeequipment/textures/item/faraday_glove.png",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-10",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 3,
+  "state": "stale",
+  "why": "source changed: development/creativeEquipment/src/main/resources/assets/creativeequipment/textures/item/faraday_glove.png",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-11",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 3,
+  "state": "stale",
+  "why": "source changed: development/creativeEquipment/src/main/resources/assets/creativeequipment/textures/item/faraday_glove.png",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-12",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 4,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-13",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 4,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-14",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 4,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-15",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 5,
+  "state": "stale",
+  "why": "source changed: development/creativeLabels/src/main/java/com/SaintAlfonzo/creativelabels/CreativeLabels.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-16",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 5,
+  "state": "stale",
+  "why": "source changed: development/creativeLabels/src/main/java/com/SaintAlfonzo/creativelabels/CreativeLabels.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-17",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 5,
+  "state": "stale",
+  "why": "source changed: development/creativeLabels/src/main/java/com/SaintAlfonzo/creativelabels/CreativeLabels.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-18",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 6,
+  "state": "stale",
+  "why": "source changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/MeltTicks.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-19",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 6,
+  "state": "stale",
+  "why": "source changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/MeltTicks.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-20",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 6,
+  "state": "stale",
+  "why": "source changed: development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/MeltTicks.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-21",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 7,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-22",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 7,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-23",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 7,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-24",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 8,
+  "state": "stale",
+  "why": "source changed: development/creativeDevtools/members/capture/src/main/java/com/SaintAlfonzo/cdevcapture/HoverMath.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-25",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 8,
+  "state": "stale",
+  "why": "source changed: development/creativeDevtools/members/capture/src/main/java/com/SaintAlfonzo/cdevcapture/HoverMath.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-26",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 8,
+  "state": "stale",
+  "why": "source changed: development/creativeDevtools/members/capture/src/main/java/com/SaintAlfonzo/cdevcapture/HoverMath.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-27",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 8,
+  "state": "stale",
+  "why": "source changed: development/creativeDevtools/members/capture/src/main/java/com/SaintAlfonzo/cdevcapture/HoverMath.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-28",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 8,
+  "state": "stale",
+  "why": "source changed: development/creativeDevtools/members/capture/src/main/java/com/SaintAlfonzo/cdevcapture/HoverMath.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-29",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 9,
+  "state": "stale",
+  "why": "source changed: development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap/HeapHiddenItems.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-30",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 9,
+  "state": "stale",
+  "why": "source changed: development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap/HeapHiddenItems.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-31",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 9,
+  "state": "stale",
+  "why": "source changed: development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap/HeapHiddenItems.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-32",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 9,
+  "state": "stale",
+  "why": "source changed: development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap/HeapHiddenItems.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-33",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 10,
+  "state": "stale",
+  "why": "source changed: development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/delightful/PieTooltipPlaceableMixin.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-34",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 10,
+  "state": "stale",
+  "why": "source changed: development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/delightful/PieTooltipPlaceableMixin.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-35",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 10,
+  "state": "stale",
+  "why": "source changed: development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/delightful/PieTooltipPlaceableMixin.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-36",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 10,
+  "state": "stale",
+  "why": "source changed: development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/delightful/PieTooltipPlaceableMixin.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-37",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 11,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-38",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 11,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-39",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 11,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-40",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 11,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-41",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 12,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-42",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 12,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-43",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 12,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-44",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 13,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-45",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 13,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-46",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 13,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-47",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 13,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-48",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 14,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-49",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 14,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-50",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 14,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-51",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 15,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-52",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 15,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-53",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 15,
+  "state": "current",
+  "why": "",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-54",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 16,
+  "state": "stale",
+  "why": "source changed: development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/command/RpCommands.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-55",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 16,
+  "state": "stale",
+  "why": "source changed: development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/command/RpCommands.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-SMK-56",
+  "file": "tools/scratch_query/batches/r1201d/rows/SMK.qb",
+  "section": 16,
+  "state": "stale",
+  "why": "source changed: development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/command/RpCommands.java",
+  "tier": "T1",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-UPG-01",
+  "file": "tools/scratch_query/batches/r1201d/rows/UPG.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-UPG-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/UPG.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-UPG-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/UPG.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon 1.3.0+a45e4bc73.2612010038 -> 1.3.0+d42da0849.2612012207, creativecompat 1.0.0+a45e4bc73.2612010038 -> 1.0.0+d42da0849.2612012207, creativedelight 1.1.0+ed36f14dd.2611301030 -> 1.1.0+b749ad60b.2612011612, creativeequipment 1.0.0+933fe3b20.dirty-0fe1fd.2611231840 -> 1.0.0+b749ad60b.2612011612, creativemagic 1.0.0+c9668bef.2611221203 -> 1.0.0+b749ad60b.2612011612, creativelabels 1.0.1+40bc5af4f.2611290109 -> 1.0.1+b749ad60b.2612011612, creativeworldgen 1.0.0+47f25970b.dirty-6131d6.2611300000 -> 1.0.0+64e8755d3.2612012202",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-UPG-04",
+  "file": "tools/scratch_query/batches/r1201d/rows/UPG.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-UPG-05",
+  "file": "tools/scratch_query/batches/r1201d/rows/UPG.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-UPG-06",
+  "file": "tools/scratch_query/batches/r1201d/rows/UPG.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-UPG-07",
+  "file": "tools/scratch_query/batches/r1201d/rows/UPG.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-UPG-08",
+  "file": "tools/scratch_query/batches/r1201d/rows/UPG.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-UPG-09",
+  "file": "tools/scratch_query/batches/r1201d/rows/UPG.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-UPG-10",
+  "file": "tools/scratch_query/batches/r1201d/rows/UPG.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-UPG-11",
+  "file": "tools/scratch_query/batches/r1201d/rows/UPG.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-UPG-12",
+  "file": "tools/scratch_query/batches/r1201d/rows/UPG.qb",
+  "section": 1,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1130w2 (2026-12-01)",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-UPG-13",
+  "file": "tools/scratch_query/batches/r1201d/rows/UPG.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon 1.3.0+a45e4bc73.2612010038 -> 1.3.0+d42da0849.2612012207, creativecompat 1.0.0+a45e4bc73.2612010038 -> 1.0.0+d42da0849.2612012207, creativedelight 1.1.0+ed36f14dd.2611301030 -> 1.1.0+b749ad60b.2612011612, creativeequipment 1.0.0+933fe3b20.dirty-0fe1fd.2611231840 -> 1.0.0+b749ad60b.2612011612, creativemagic 1.0.0+c9668bef.2611221203 -> 1.0.0+b749ad60b.2612011612, creativelabels 1.0.1+40bc5af4f.2611290109 -> 1.0.1+b749ad60b.2612011612, creativeworldgen 1.0.0+47f25970b.dirty-6131d6.2611300000 -> 1.0.0+64e8755d3.2612012202",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-UPG-14",
+  "file": "tools/scratch_query/batches/r1201d/rows/UPG.qb",
+  "section": 2,
+  "state": "failed",
+  "why": "BATCH-FAULT in r1126q2a (2026-11-27)",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-UPG-15",
+  "file": "tools/scratch_query/batches/r1201d/rows/UPG.qb",
+  "section": 2,
+  "state": "jar-changed",
+  "why": "creativecommon 1.2.0+2cfc73e4.2611210824 -> 1.3.0+d42da0849.2612012207, creativedelight 1.1.0+392a5510.dirty-9eb484.2611202352 -> 1.1.0+b749ad60b.2612011612",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-UPG-16",
+  "file": "tools/scratch_query/batches/r1201d/rows/UPG.qb",
+  "section": 2,
+  "state": "jar-changed",
+  "why": "creativecommon 1.2.0+2cfc73e4.2611210824 -> 1.3.0+d42da0849.2612012207, creativedelight 1.1.0+392a5510.dirty-9eb484.2611202352 -> 1.1.0+b749ad60b.2612011612",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "CQ-CC13-01",
+  "file": "tools/scratch_query/batches/r1201d/rows/CC13.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecommon installed 2026-12-01",
+  "tier": "T3",
+  "phase": "client",
+  "client": true
+ },
+ {
+  "id": "CQ-CC13-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/CC13.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativecompat installed 2026-12-01, creativecommon installed 2026-12-01, code changed: development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js",
+  "tier": "T3",
+  "phase": "client",
+  "client": true
+ },
+ {
+  "id": "CQ-CC13-04",
+  "file": "tools/scratch_query/batches/r1201d/rows/CC13.qb",
+  "section": 1,
+  "state": "jar-changed",
+  "why": "creativedelight installed 2026-12-01",
+  "tier": "T3",
+  "phase": "client",
+  "client": true
+ },
+ {
+  "id": "CQ-CC13-05",
+  "file": "tools/scratch_query/batches/r1201d/rows/CC13.qb",
+  "section": 1,
+  "state": "jar-only",
+  "why": "creativecommon installed 2026-12-01",
+  "tier": "T3",
+  "phase": "client",
+  "client": true
+ },
+ {
+  "id": "SQ-CC13-01",
+  "file": "tools/scratch_query/batches/r1201d/rows/CC13.qb",
+  "section": 1,
+  "state": "draft",
+  "why": "",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CC13-02",
+  "file": "tools/scratch_query/batches/r1201d/rows/CC13.qb",
+  "section": 1,
+  "state": "draft",
+  "why": "",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CC13-03",
+  "file": "tools/scratch_query/batches/r1201d/rows/CC13.qb",
+  "section": 1,
+  "state": "draft",
+  "why": "",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CC13-04",
+  "file": "tools/scratch_query/batches/r1201d/rows/CC13.qb",
+  "section": 1,
+  "state": "draft",
+  "why": "",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CC13-05",
+  "file": "tools/scratch_query/batches/r1201d/rows/CC13.qb",
+  "section": 1,
+  "state": "draft",
+  "why": "",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-CC13-06",
+  "file": "tools/scratch_query/batches/r1201d/rows/CC13.qb",
+  "section": 1,
+  "state": "draft",
+  "why": "",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "SQ-PROC-15",
+  "file": "tools/scratch_query/batches/r1201d/rows/PROC.qb",
+  "section": 3,
+  "state": "draft",
+  "why": "",
+  "tier": "T3",
+  "phase": "server",
+  "client": false
+ },
+ {
+  "id": "CQ-PROC-01",
+  "file": "tools/scratch_query/batches/r1201d/rows/PROC.qb",
+  "section": 3,
+  "state": "draft",
+  "why": "",
+  "tier": "T3",
+  "phase": "client",
+  "client": true
+ }
+]

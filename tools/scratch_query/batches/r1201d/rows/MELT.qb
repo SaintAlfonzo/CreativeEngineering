@@ -1,0 +1,1895 @@
+# Scratch queue rows MELT (plan_process_overhaul.md P2.1). Data: the queue table in scratch_queue.md is generated
+# from this file (python3 tools/status_index.py). Format: tools/scratch_query/qrows.py docstring.
+# Run: qrun.py run OUT feature_writeup/testing/rows/MELT.qb RES [--section KEY] [--rows ID,...]
+
+@@section 1
+@@title SQ-MELT Melting system: salt, fire and lava melt ice and snow, 2026-11-14 ([melting.md](../melting.md) 7, [plan_bugfix_1114.md](../plan_bugfix_1114.md) 3.8, 5.1, 7.1; TODO `creativedelight/members #56`)
+@@date 2026-11-14
+@@jars creativebrewing creativecommon creativecompat creativedelight powergrid
+@@sources feature_writeup/melting.md feature_writeup/plan_bugfix_1114.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js kubejs/data/creativecompat/kubejs/_compat_core.js development/creativeDelight/members/salt development/creativeDelight/members/createsalt development/creativeDelight/members/vintage development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/members/hearth/src/main/java/com/SaintAlfonzo/creativedelight/hearth/salt kubejs/data/creativedelight/kubejs/salt development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SereneSeasonsMeltThrottleMixin.java tools/melting_test development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func
+@@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java
+@@text
+@@text Creative Common 1.2.0 of 2026-11-14 (installed), with Creative Delight rebuilt so its salt member no longer melts by
+@@text block tick. Group A superflat unless noted; `gamerule randomTickSpeed 1000` for every melt row (`-04` counts steps, so
+@@text note the speed), back to 3 for SQ-MELT-P1. Each case gets its own spot at least 12 blocks from the others; probe the
+@@text end state with `execute if block`. Config keys are in `config/creativecompat-common.toml` `[melting]` (added by Forge
+@@text on the first boot; `grep` before a `qrun.py toml` edit).
+@@text
+@@table
+## SQ-MELT-01 | salt melts touching ice to a water source, snow block / powder snow / layer to air; salt stays
+@group A
+@commands `setblock X -60 Z salt:salt_block`; around it (touching): `minecraft:ice`, `minecraft:snow_block`, `minecraft:powder_snow`, `minecraft:snow[layers=3]` (layer on a stone block beside the salt); wait 120 s at randomTickSpeed 1000
+@pass ice -> `minecraft:water[level=0]`, the other three -> air; the Salt Block stays; latest.log `[melting] tags:` line with salt >= 2
+@fails `#creativecompat:melting/salt` empty (`melting_tags.js`, `has('salt')`); snow block and powder snow not melting: `[melting] random ticks on for N extra blocks` missing or N < 4 (`extraRandomTickBlocks`)
+@from batches/r1115/p3_a1.qb
+# self-contained since r1118 R2 (2026-11-18): setup and build from r1115 p3_a1.qb P3-00 / P3-01 (not migrated);
+# bot m3 keeps the area random-ticking (no player near = no random ticks); the retired zmelt probe is not used
+> forceload add 1984 1984 2143 2143
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> gamerule randomTickSpeed 3
+sleep 3
+> execute unless entity m3 run pbot spawn m3 2060 -60 2060 minecraft:overworld survival
+sleep 3
+> setblock 2001 -61 2000 minecraft:ice
+> setblock 1999 -61 2000 minecraft:snow_block
+> setblock 2000 -61 2001 minecraft:powder_snow
+> setblock 2000 -61 1999 minecraft:snow[layers=3]
+> setblock 2000 -61 2000 salt:salt_block
+sleep 1
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> gamerule randomTickSpeed 1000
+sleep 120
+> gamerule randomTickSpeed 3
+> execute if block 2001 -61 2000 minecraft:water[level=0] run say SQ-MELT-01-ice_water
+> execute if block 1999 -61 2000 minecraft:air run say SQ-MELT-01-snowblock_air
+> execute if block 2000 -61 2001 minecraft:air run say SQ-MELT-01-powder_air
+> execute if block 2000 -61 1999 minecraft:air run say SQ-MELT-01-layer_air
+> execute if block 2000 -61 2000 salt:salt_block run say SQ-MELT-01-salt_kept
+expect SQ-MELT-01-ice_water$
+expect SQ-MELT-01-snowblock_air$
+expect SQ-MELT-01-powder_air$
+expect SQ-MELT-01-layer_air$
+expect SQ-MELT-01-salt_kept$
+bootexpect \[melting\] tags: \d+ meltable, \d+ slow, ([2-9]|\d\d+) salt
+look [melting] tags salt >= 2 (bootexpect above); the five end states above
+
+## SQ-MELT-02 | fire, soul fire, lit campfire, lit soul campfire, magma: ice and snow at 3 melt, at 4 not; unlit campfire nothing
+@group A
+@commands In a lit room (one torch-free row): ice at distance 3 from `minecraft:fire` (on netherrack) and at distance 4 from a second fire; the same pair for `soul_fire` (on soul soil), `campfire[lit=true]`, `soul_campfire[lit=true]`, `magma_block`; plus ice 1 from `campfire[lit=false]`; wait 120 s at randomTickSpeed 1000
+@pass every distance-3 ice melted, every distance-4 ice still ice (each pair); the unlit-campfire ice still ice
+@fails the 4-block ice melted: range wrong or vanilla light melt on (`vanillaLightMelting`); magma at 3 not melting: SQ-MELT-07; unlit campfire melting: `fireActive` (lit property)
+@from batches/r1115/p3_a1.qb
+@reviewed 2026-11-23
+# self-contained since r1118 R2 (2026-11-18): setup and build from r1115 p3_a1.qb P3-00 / P3-01 (not migrated);
+# bot m3 keeps the area random-ticking (no player near = no random ticks); the retired zmelt probe is not used
+> forceload add 1984 1984 2143 2143
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> gamerule randomTickSpeed 3
+sleep 3
+> execute unless entity m3 run pbot spawn m3 2060 -60 2060 minecraft:overworld survival
+sleep 3
+> setblock 2033 -61 2000 minecraft:ice
+> setblock 2033 -60 2000 minecraft:glass
+> setblock 2026 -61 2000 minecraft:ice
+> setblock 2026 -60 2000 minecraft:glass
+> setblock 2030 -61 2003 minecraft:snow
+> setblock 2030 -60 2003 minecraft:glass
+> setblock 2030 -61 1996 minecraft:snow
+> setblock 2030 -60 1996 minecraft:glass
+> setblock 2030 -62 2000 minecraft:netherrack
+> setblock 2030 -61 2000 minecraft:fire
+> setblock 2033 -61 2012 minecraft:ice
+> setblock 2033 -60 2012 minecraft:glass
+> setblock 2026 -61 2012 minecraft:ice
+> setblock 2026 -60 2012 minecraft:glass
+> setblock 2030 -61 2015 minecraft:snow
+> setblock 2030 -60 2015 minecraft:glass
+> setblock 2030 -61 2008 minecraft:snow
+> setblock 2030 -60 2008 minecraft:glass
+> setblock 2030 -62 2012 minecraft:soul_soil
+> setblock 2030 -61 2012 minecraft:soul_fire
+> setblock 2033 -61 2024 minecraft:ice
+> setblock 2033 -60 2024 minecraft:glass
+> setblock 2026 -61 2024 minecraft:ice
+> setblock 2026 -60 2024 minecraft:glass
+> setblock 2030 -61 2027 minecraft:snow
+> setblock 2030 -60 2027 minecraft:glass
+> setblock 2030 -61 2020 minecraft:snow
+> setblock 2030 -60 2020 minecraft:glass
+> setblock 2030 -61 2024 minecraft:campfire[lit=true]
+> setblock 2033 -61 2036 minecraft:ice
+> setblock 2033 -60 2036 minecraft:glass
+> setblock 2026 -61 2036 minecraft:ice
+> setblock 2026 -60 2036 minecraft:glass
+> setblock 2030 -61 2039 minecraft:snow
+> setblock 2030 -60 2039 minecraft:glass
+> setblock 2030 -61 2032 minecraft:snow
+> setblock 2030 -60 2032 minecraft:glass
+> setblock 2030 -61 2036 minecraft:soul_campfire[lit=true]
+> setblock 2033 -61 2048 minecraft:ice
+> setblock 2033 -60 2048 minecraft:glass
+> setblock 2026 -61 2048 minecraft:ice
+> setblock 2026 -60 2048 minecraft:glass
+> setblock 2030 -61 2051 minecraft:snow
+> setblock 2030 -60 2051 minecraft:glass
+> setblock 2030 -61 2044 minecraft:snow
+> setblock 2030 -60 2044 minecraft:glass
+> setblock 2030 -61 2048 minecraft:magma_block
+> setblock 2031 -61 2060 minecraft:ice
+> setblock 2031 -60 2060 minecraft:glass
+> setblock 2030 -61 2060 minecraft:campfire[lit=false]
+sleep 1
+reject ^(?!.*Error parsing recipe).*(Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> gamerule randomTickSpeed 1000
+sleep 120
+> gamerule randomTickSpeed 3
+> execute if block 2033 -61 2000 minecraft:water run say SQ-MELT-02-fire_ice3_water
+> execute if block 2026 -61 2000 minecraft:ice run say SQ-MELT-02-fire_ice4_ice
+> execute if block 2030 -61 2003 minecraft:air run say SQ-MELT-02-fire_snow3_air
+> execute if block 2030 -61 1996 minecraft:snow run say SQ-MELT-02-fire_snow4_snow
+> execute if block 2033 -61 2012 minecraft:water run say SQ-MELT-02-soulfire_ice3_water
+> execute if block 2026 -61 2012 minecraft:ice run say SQ-MELT-02-soulfire_ice4_ice
+> execute if block 2030 -61 2015 minecraft:air run say SQ-MELT-02-soulfire_snow3_air
+> execute if block 2030 -61 2008 minecraft:snow run say SQ-MELT-02-soulfire_snow4_snow
+> execute if block 2033 -61 2024 minecraft:water run say SQ-MELT-02-campfire_ice3_water
+> execute if block 2026 -61 2024 minecraft:ice run say SQ-MELT-02-campfire_ice4_ice
+> execute if block 2030 -61 2027 minecraft:air run say SQ-MELT-02-campfire_snow3_air
+> execute if block 2030 -61 2020 minecraft:snow run say SQ-MELT-02-campfire_snow4_snow
+> execute if block 2033 -61 2036 minecraft:water run say SQ-MELT-02-soulcampfire_ice3_water
+> execute if block 2026 -61 2036 minecraft:ice run say SQ-MELT-02-soulcampfire_ice4_ice
+> execute if block 2030 -61 2039 minecraft:air run say SQ-MELT-02-soulcampfire_snow3_air
+> execute if block 2030 -61 2032 minecraft:snow run say SQ-MELT-02-soulcampfire_snow4_snow
+> execute if block 2033 -61 2048 minecraft:water run say SQ-MELT-02-magma_ice3_water
+> execute if block 2026 -61 2048 minecraft:ice run say SQ-MELT-02-magma_ice4_ice
+> execute if block 2030 -61 2051 minecraft:air run say SQ-MELT-02-magma_snow3_air
+> execute if block 2030 -61 2044 minecraft:snow run say SQ-MELT-02-magma_snow4_snow
+> execute if block 2031 -61 2060 minecraft:ice run say SQ-MELT-02-unlit_ice1_ice
+expect SQ-MELT-02-fire_ice3_water$
+expect SQ-MELT-02-fire_ice4_ice$
+expect SQ-MELT-02-fire_snow3_air$
+expect SQ-MELT-02-fire_snow4_snow$
+expect SQ-MELT-02-soulfire_ice3_water$
+expect SQ-MELT-02-soulfire_ice4_ice$
+expect SQ-MELT-02-soulfire_snow3_air$
+expect SQ-MELT-02-soulfire_snow4_snow$
+expect SQ-MELT-02-campfire_ice3_water$
+expect SQ-MELT-02-campfire_ice4_ice$
+expect SQ-MELT-02-campfire_snow3_air$
+expect SQ-MELT-02-campfire_snow4_snow$
+expect SQ-MELT-02-soulcampfire_ice3_water$
+expect SQ-MELT-02-soulcampfire_ice4_ice$
+expect SQ-MELT-02-soulcampfire_snow3_air$
+expect SQ-MELT-02-soulcampfire_snow4_snow$
+expect SQ-MELT-02-magma_ice3_water$
+expect SQ-MELT-02-magma_ice4_ice$
+expect SQ-MELT-02-magma_snow3_air$
+expect SQ-MELT-02-magma_snow4_snow$
+expect SQ-MELT-02-unlit_ice1_ice$
+look every pair: 3 melted, 4 kept; the unlit campfire's ice kept
+
+## SQ-MELT-03 | lava source, flowing lava, lava cauldron melt ice at 4; source at 5 not
+@group A
+@commands Ice at distance 4 and at distance 5 from a lava source; ice at 4 from flowing lava (`setblock ... minecraft:lava[level=3]`, blocked from spreading by a glass ring); a `lava_cauldron` with ice at 4; wait 120 s at randomTickSpeed 1000
+@pass distance 4 melted (source, flowing, cauldron); distance 5 still ice
+@fails flowing lava missed: the fluid check (`FluidTags.LAVA`); cauldron missed: `#creativecompat:melting/lava`
+@from batches/r1115/p3_a1.qb
+# self-contained since r1118 R2 (2026-11-18): setup and build from r1115 p3_a1.qb P3-00 / P3-01 (not migrated);
+# bot m3 keeps the area random-ticking (no player near = no random ticks); the retired zmelt probe is not used
+> forceload add 1984 1984 2143 2143
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> gamerule randomTickSpeed 3
+sleep 3
+> execute unless entity m3 run pbot spawn m3 2060 -60 2060 minecraft:overworld survival
+sleep 3
+> setblock 2064 -61 2000 minecraft:ice
+> setblock 2055 -61 2000 minecraft:ice
+> setblock 2060 -61 2000 minecraft:lava
+> setblock 2066 -61 2012 minecraft:ice
+> setblock 2063 -61 2012 minecraft:glass
+> setblock 2061 -61 2012 minecraft:air
+> setblock 2062 -61 2012 minecraft:air
+> setblock 2060 -61 2012 minecraft:lava
+> setblock 2064 -61 2024 minecraft:ice
+> setblock 2060 -61 2024 minecraft:lava_cauldron
+sleep 1
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> gamerule randomTickSpeed 1000
+sleep 120
+> gamerule randomTickSpeed 3
+> execute if block 2064 -61 2000 minecraft:water run say SQ-MELT-03-src_ice4_water
+> execute if block 2055 -61 2000 minecraft:ice run say SQ-MELT-03-src_ice5_ice
+> execute if block 2062 -61 2012 minecraft:lava run say SQ-MELT-03-flow_cell_lava
+> execute if block 2066 -61 2012 minecraft:water run say SQ-MELT-03-flow_ice4_water
+> execute if block 2064 -61 2024 minecraft:water run say SQ-MELT-03-cauldron_ice4_water
+expect SQ-MELT-03-src_ice4_water$
+expect SQ-MELT-03-src_ice5_ice$
+expect SQ-MELT-03-flow_cell_lava$
+expect SQ-MELT-03-flow_ice4_water$
+expect SQ-MELT-03-cauldron_ice4_water$
+look flowing lava cell at 2062 present (fed by the source 6 away from the ice)
+
+## SQ-MELT-04 | blue ice beside salt never steps (salt skips blue ice, melting.md 1); packed ice: fire never, lava within 2 (randomTickSpeed 100, 5 min)
+@group A
+@commands Four Salt Blocks each touching one `minecraft:blue_ice`; the first watched every tick for 5 min (`cdevtest watch`); packed ice touching fire and packed ice at distance 2 from fire; packed ice at 2 and at 3 from lava; wait 5 min
+@pass blue ice beside salt stays blue ice (blue0 watched every tick, no state change; blue1 to blue3 end states blue ice); plain ice beside salt went to water; packed ice touching fire kept (fire never melts the slow tier), at 2 from fire kept; at 2 from lava stepped, at 3 not
+@fails skipped tiers: `slowSteps`; no steps at all: blue/packed not random ticking (`extraRandomTickBlocks`)
+@from batches/r1115/p3_a1.qb
+@reviewed 2026-11-23
+# self-contained since r1118 R2 (2026-11-18): setup and build from r1115 p3_a1.qb P3-00 / P3-01 (not migrated);
+# bot m3 keeps the area random-ticking (no player near = no random ticks); the retired zmelt probe is not used
+> forceload add 1984 1984 2143 2143
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> gamerule randomTickSpeed 3
+sleep 3
+> execute unless entity m3 run pbot spawn m3 2060 -60 2060 minecraft:overworld survival
+sleep 3
+# blue0 is watched every tick (one watch at a time: watch lines carry no position) and its state sequence must be
+# blue -> packed -> ice -> water without a skipped tier; the other cases are judged by their end state
+> setblock 2001 -61 2084 minecraft:blue_ice
+> setblock 2000 -61 2084 salt:salt_block
+> setblock 2007 -61 2084 minecraft:blue_ice
+> setblock 2006 -61 2084 salt:salt_block
+> setblock 2013 -61 2084 minecraft:blue_ice
+> setblock 2012 -61 2084 salt:salt_block
+> setblock 2019 -61 2084 minecraft:blue_ice
+> setblock 2018 -61 2084 salt:salt_block
+> setblock 2025 -61 2084 minecraft:ice
+> setblock 2024 -61 2084 salt:salt_block
+> setblock 2001 -61 2096 minecraft:packed_ice
+> setblock 2000 -62 2096 minecraft:netherrack
+> setblock 2000 -61 2096 minecraft:fire
+> setblock 2014 -61 2096 minecraft:packed_ice
+> setblock 2012 -62 2096 minecraft:netherrack
+> setblock 2012 -61 2096 minecraft:fire
+> setblock 2026 -61 2096 minecraft:packed_ice
+> setblock 2024 -61 2096 minecraft:lava
+> setblock 2039 -61 2096 minecraft:packed_ice
+> setblock 2036 -61 2096 minecraft:lava
+sleep 1
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> cdevtest watch 2001 -61 2084 6000 1
+> gamerule randomTickSpeed 100
+waitlog verb=watch end=done 400
+> gamerule randomTickSpeed 3
+shell awk '/verb=watch watching=state ticks=6000 every=1/{n=1; k=0; last=""} n && /verb=watch t=[0-9]+ state=/{match($0,/state="?[a-z0-9_:]+/); v=substr($0,RSTART,RLENGTH); sub(/state="?/,"",v); if(v!=last){q[++k]=v; last=v}} END{s=""; for(i=1;i<=k;i++) s=s" "q[i]; print "MELT-04 blue0 sequence:" s; exit !(k>0 && s ~ /^ minecraft:blue_ice( minecraft:packed_ice( minecraft:ice( minecraft:water)?)?)?$/)}' logs/latest.log
+> cdevtest state 2007 -61 2084
+> cdevtest state 2013 -61 2084
+> cdevtest state 2019 -61 2084
+> cdevtest state 2025 -61 2084
+> execute if block 2001 -61 2096 minecraft:packed_ice run say SQ-MELT-04-packed_fire1_kept
+> execute if block 2007 -61 2084 minecraft:blue_ice run say SQ-MELT-04-blue1_kept
+> execute if block 2013 -61 2084 minecraft:blue_ice run say SQ-MELT-04-blue2_kept
+> execute if block 2019 -61 2084 minecraft:blue_ice run say SQ-MELT-04-blue3_kept
+> execute if block 2014 -61 2096 minecraft:packed_ice run say SQ-MELT-04-packed_fire2_kept
+> execute unless block 2026 -61 2096 minecraft:packed_ice run say SQ-MELT-04-packed_lava2_stepped
+> execute if block 2039 -61 2096 minecraft:packed_ice run say SQ-MELT-04-packed_lava3_kept
+expect SQ-MELT-04-packed_fire1_kept$
+expect SQ-MELT-04-blue1_kept$
+expect SQ-MELT-04-blue2_kept$
+expect SQ-MELT-04-blue3_kept$
+expect SQ-MELT-04-packed_fire2_kept$
+expect SQ-MELT-04-packed_lava2_stepped$
+expect SQ-MELT-04-packed_lava3_kept$
+reject \[cdevtest\] .*done=0
+look rows/SQ-MELT-04.shell.txt: blue0 sequence is blue ice alone (no step in 6000 ticks); the cdevtest state lines: blue1 to blue3 blue ice, plain ice beside salt water
+
+## SQ-MELT-05 | Nether: ice beside a Salt Block -> air, never water
+@group B-nether
+@commands In the Nether (forceloaded): `ice` beside a Salt Block, a control ice without salt; wait 120 s at randomTickSpeed 1000
+@pass ice -> air (never water)
+@fails `meltedState` ultra-warm check; Immersive Weathering also melts Nether ice by itself (expected, [melting.md](../melting.md) 6)
+@from batches/r1115/p3_a1.qb
+# self-contained since r1118 R2 (2026-11-18): setup and build from r1115 p3_a1.qb P3-00 / P3-01 (not migrated);
+# bot m3n on a stone platform on the Nether roof keeps it random-ticking; the retired zmelt probe is not used
+> execute in minecraft:the_nether run forceload add 0 0 31 31
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule randomTickSpeed 3
+> execute in minecraft:the_nether run fill 0 128 0 31 128 31 minecraft:stone
+> execute in minecraft:the_nether run fill 0 129 0 31 133 31 minecraft:air
+sleep 3
+> execute unless entity m3n run pbot spawn m3n 8 129 8 minecraft:the_nether survival
+sleep 3
+> execute in minecraft:the_nether run setblock 5 129 4 minecraft:ice
+> execute in minecraft:the_nether run setblock 4 129 4 salt:salt_block
+> execute in minecraft:the_nether run setblock 20 129 20 minecraft:ice
+sleep 1
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> gamerule randomTickSpeed 1000
+sleep 120
+> gamerule randomTickSpeed 3
+> execute in minecraft:the_nether if block 5 129 4 minecraft:air run say SQ-MELT-05-ice_air
+expect SQ-MELT-05-ice_air$
+look ice beside the salt went to air (never water: a water source would stay); the control ice 20 129 20 (no salt) state is recorded for Immersive Weathering's own Nether melt
+> execute in minecraft:the_nether run cdevtest state 20 129 20
+reject \[cdevtest\] .*done=0
+
+## SQ-MELT-06 | part 1 (switch off): torch, soul torch, lantern, sconce, copper lantern, glowstone melt at 3, not 4; sea lantern, redstone torch, jelly torch, unlit brazier nothing
+@group A
+@commands Ice at distance 3 and at distance 4 from each of: `torch`, `soul_torch`, `lantern`, `supplementaries:sconce`, `everythingcopper:copper_lantern`, `glowstone`; ice touching each of `sea_lantern`, `redstone_torch`, `upgrade_aquatic:blue_jelly_torch`; ice 1 from `decorative_blocks:brazier[lit=false]`; wait 90 s. Then `qrun.py toml creativecompat-common.toml melting vanillaLightMelting true`, restart, ice touching a sea lantern again, wait 90 s
+@pass distance 3 melted, 4 not, for all six; sea lantern, redstone torch, jelly torch and unlit brazier ice unchanged; with the switch on the sea-lantern ice melts
+@fails a modded id missing from the tag: `melting_tags.js` globs / `has()`; sea lantern melting with the switch off: `VanillaLightMeltMixin` not applied (grep `latest.log` for the mixin)
+@from batches/r1115/p3_a1.qb
+@reviewed 2026-11-23
+# self-contained since r1118 R2 (2026-11-18): setup and build from r1115 p3_a1.qb P3-00 / P3-01 (not migrated);
+# bot m3 keeps the area random-ticking (no player near = no random ticks); the retired zmelt probe is not used
+> forceload add 1984 1984 2143 2143
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> gamerule randomTickSpeed 3
+sleep 3
+> execute unless entity m3 run pbot spawn m3 2060 -60 2060 minecraft:overworld survival
+sleep 3
+> setblock 2093 -61 2000 minecraft:ice
+> setblock 2093 -60 2000 minecraft:glass
+> setblock 2086 -61 2000 minecraft:ice
+> setblock 2086 -60 2000 minecraft:glass
+> setblock 2090 -61 2003 minecraft:snow
+> setblock 2090 -60 2003 minecraft:glass
+> setblock 2090 -61 1996 minecraft:snow
+> setblock 2090 -60 1996 minecraft:glass
+> setblock 2090 -61 2000 minecraft:torch
+> setblock 2093 -61 2012 minecraft:ice
+> setblock 2093 -60 2012 minecraft:glass
+> setblock 2086 -61 2012 minecraft:ice
+> setblock 2086 -60 2012 minecraft:glass
+> setblock 2090 -61 2015 minecraft:snow
+> setblock 2090 -60 2015 minecraft:glass
+> setblock 2090 -61 2008 minecraft:snow
+> setblock 2090 -60 2008 minecraft:glass
+> setblock 2090 -61 2012 minecraft:soul_torch
+> setblock 2093 -61 2024 minecraft:ice
+> setblock 2093 -60 2024 minecraft:glass
+> setblock 2086 -61 2024 minecraft:ice
+> setblock 2086 -60 2024 minecraft:glass
+> setblock 2090 -61 2027 minecraft:snow
+> setblock 2090 -60 2027 minecraft:glass
+> setblock 2090 -61 2020 minecraft:snow
+> setblock 2090 -60 2020 minecraft:glass
+> setblock 2090 -61 2024 minecraft:lantern
+> setblock 2093 -61 2036 minecraft:ice
+> setblock 2093 -60 2036 minecraft:glass
+> setblock 2086 -61 2036 minecraft:ice
+> setblock 2086 -60 2036 minecraft:glass
+> setblock 2090 -61 2039 minecraft:snow
+> setblock 2090 -60 2039 minecraft:glass
+> setblock 2090 -61 2032 minecraft:snow
+> setblock 2090 -60 2032 minecraft:glass
+> setblock 2090 -61 2036 supplementaries:sconce
+> setblock 2093 -61 2048 minecraft:ice
+> setblock 2093 -60 2048 minecraft:glass
+> setblock 2086 -61 2048 minecraft:ice
+> setblock 2086 -60 2048 minecraft:glass
+> setblock 2090 -61 2051 minecraft:snow
+> setblock 2090 -60 2051 minecraft:glass
+> setblock 2090 -61 2044 minecraft:snow
+> setblock 2090 -60 2044 minecraft:glass
+> setblock 2090 -61 2048 everythingcopper:copper_lantern
+> setblock 2093 -61 2060 minecraft:ice
+> setblock 2093 -60 2060 minecraft:glass
+> setblock 2086 -61 2060 minecraft:ice
+> setblock 2086 -60 2060 minecraft:glass
+> setblock 2090 -61 2063 minecraft:snow
+> setblock 2090 -60 2063 minecraft:glass
+> setblock 2090 -61 2056 minecraft:snow
+> setblock 2090 -60 2056 minecraft:glass
+> setblock 2090 -61 2060 minecraft:glowstone
+> setblock 2091 -61 2072 minecraft:ice
+> setblock 2091 -60 2072 minecraft:glass
+> setblock 2090 -61 2072 minecraft:sea_lantern
+> setblock 2091 -61 2084 minecraft:ice
+> setblock 2091 -60 2084 minecraft:glass
+> setblock 2090 -61 2084 minecraft:redstone_torch
+> setblock 2091 -61 2096 minecraft:ice
+> setblock 2091 -60 2096 minecraft:glass
+> setblock 2090 -61 2096 upgrade_aquatic:blue_jelly_torch
+> setblock 2091 -61 2108 minecraft:ice
+> setblock 2091 -60 2108 minecraft:glass
+> setblock 2090 -61 2108 decorative_blocks:brazier[lit=false]
+sleep 1
+reject ^(?!.*Error parsing recipe).*(Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> gamerule randomTickSpeed 1000
+sleep 120
+> gamerule randomTickSpeed 3
+> execute if block 2093 -61 2000 minecraft:water run say SQ-MELT-06-torch_ice3_water
+> execute if block 2086 -61 2000 minecraft:ice run say SQ-MELT-06-torch_ice4_ice
+> execute if block 2090 -61 2003 minecraft:air run say SQ-MELT-06-torch_snow3_air
+> execute if block 2090 -61 1996 minecraft:snow run say SQ-MELT-06-torch_snow4_snow
+> execute if block 2093 -61 2012 minecraft:water run say SQ-MELT-06-soultorch_ice3_water
+> execute if block 2086 -61 2012 minecraft:ice run say SQ-MELT-06-soultorch_ice4_ice
+> execute if block 2090 -61 2015 minecraft:air run say SQ-MELT-06-soultorch_snow3_air
+> execute if block 2090 -61 2008 minecraft:snow run say SQ-MELT-06-soultorch_snow4_snow
+> execute if block 2093 -61 2024 minecraft:water run say SQ-MELT-06-lantern_ice3_water
+> execute if block 2086 -61 2024 minecraft:ice run say SQ-MELT-06-lantern_ice4_ice
+> execute if block 2090 -61 2027 minecraft:air run say SQ-MELT-06-lantern_snow3_air
+> execute if block 2090 -61 2020 minecraft:snow run say SQ-MELT-06-lantern_snow4_snow
+> execute if block 2093 -61 2036 minecraft:water run say SQ-MELT-06-sconce_ice3_water
+> execute if block 2086 -61 2036 minecraft:ice run say SQ-MELT-06-sconce_ice4_ice
+> execute if block 2090 -61 2039 minecraft:air run say SQ-MELT-06-sconce_snow3_air
+> execute if block 2090 -61 2032 minecraft:snow run say SQ-MELT-06-sconce_snow4_snow
+> execute if block 2093 -61 2048 minecraft:water run say SQ-MELT-06-copperlantern_ice3_water
+> execute if block 2086 -61 2048 minecraft:ice run say SQ-MELT-06-copperlantern_ice4_ice
+> execute if block 2090 -61 2051 minecraft:air run say SQ-MELT-06-copperlantern_snow3_air
+> execute if block 2090 -61 2044 minecraft:snow run say SQ-MELT-06-copperlantern_snow4_snow
+> execute if block 2093 -61 2060 minecraft:water run say SQ-MELT-06-glowstone_ice3_water
+> execute if block 2086 -61 2060 minecraft:ice run say SQ-MELT-06-glowstone_ice4_ice
+> execute if block 2090 -61 2063 minecraft:air run say SQ-MELT-06-glowstone_snow3_air
+> execute if block 2090 -61 2056 minecraft:snow run say SQ-MELT-06-glowstone_snow4_snow
+> execute if block 2091 -61 2072 minecraft:ice run say SQ-MELT-06-sealantern_ice1_ice
+> execute if block 2091 -61 2084 minecraft:ice run say SQ-MELT-06-redstonetorch_ice1_ice
+> execute if block 2091 -61 2096 minecraft:ice run say SQ-MELT-06-jellytorch_ice1_ice
+> execute if block 2091 -61 2108 minecraft:ice run say SQ-MELT-06-brazierunlit_ice1_ice
+expect SQ-MELT-06-torch_ice3_water$
+expect SQ-MELT-06-torch_ice4_ice$
+expect SQ-MELT-06-torch_snow3_air$
+expect SQ-MELT-06-torch_snow4_snow$
+expect SQ-MELT-06-soultorch_ice3_water$
+expect SQ-MELT-06-soultorch_ice4_ice$
+expect SQ-MELT-06-soultorch_snow3_air$
+expect SQ-MELT-06-soultorch_snow4_snow$
+expect SQ-MELT-06-lantern_ice3_water$
+expect SQ-MELT-06-lantern_ice4_ice$
+expect SQ-MELT-06-lantern_snow3_air$
+expect SQ-MELT-06-lantern_snow4_snow$
+expect SQ-MELT-06-sconce_ice3_water$
+expect SQ-MELT-06-sconce_ice4_ice$
+expect SQ-MELT-06-sconce_snow3_air$
+expect SQ-MELT-06-sconce_snow4_snow$
+expect SQ-MELT-06-copperlantern_ice3_water$
+expect SQ-MELT-06-copperlantern_ice4_ice$
+expect SQ-MELT-06-copperlantern_snow3_air$
+expect SQ-MELT-06-copperlantern_snow4_snow$
+expect SQ-MELT-06-glowstone_ice3_water$
+expect SQ-MELT-06-glowstone_ice4_ice$
+expect SQ-MELT-06-glowstone_snow3_air$
+expect SQ-MELT-06-glowstone_snow4_snow$
+expect SQ-MELT-06-sealantern_ice1_ice$
+expect SQ-MELT-06-redstonetorch_ice1_ice$
+expect SQ-MELT-06-jellytorch_ice1_ice$
+expect SQ-MELT-06-brazierunlit_ice1_ice$
+# part 2 (r1118 R4 A2): vanillaLightMelting true needs a boot: edit and restart in the row, then a sea lantern case again
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml melting vanillaLightMelting true
+restart
+> forceload add 1984 1984 2143 2143
+> gamerule randomTickSpeed 3
+sleep 3
+> execute unless entity m3 run pbot spawn m3 2060 -60 2060 minecraft:overworld survival
+sleep 3
+> setblock 2091 -61 2120 minecraft:ice
+> setblock 2091 -60 2120 minecraft:glass
+> setblock 2090 -61 2120 minecraft:sea_lantern
+sleep 1
+> gamerule randomTickSpeed 1000
+sleep 120
+> gamerule randomTickSpeed 3
+> execute unless block 2091 -61 2120 minecraft:ice run say SQ-MELT-06-sealantern_on_melted
+expect SQ-MELT-06-sealantern_on_melted$
+# back to the default for the later rows
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml melting vanillaLightMelting false
+restart
+
+## SQ-MELT-07 | sealed dark room: magma 3 blocks from ice melts it (source-driven)
+@group A
+@commands Sealed dark room (stone shell, no light): `magma_block` and ice 3 blocks from it (the 2 blocks between are air); wait 2 min
+@pass ice melted; latest.log `[melting] source-driven fire (light below 4, random ticks): [minecraft:magma_block (light 3)...]`
+@fails magma not source-driven: `DRIVEN` flag / `isRandomlyTicking`; the palette pre-check (`mayHaveTargets`)
+@from batches/r1115/p3_a1.qb
+@reviewed 2026-11-23
+# self-contained since r1118 R2 (2026-11-18): setup and build from r1115 p3_a1.qb P3-00 / P3-01 (not migrated);
+# bot m3 keeps the area random-ticking (no player near = no random ticks); the retired zmelt probe is not used
+> forceload add 1984 1984 2143 2143
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> gamerule randomTickSpeed 3
+sleep 3
+> execute unless entity m3 run pbot spawn m3 2060 -60 2060 minecraft:overworld survival
+sleep 3
+> fill 1999 -60 2059 2004 -56 2061 minecraft:stone hollow
+> setblock 2000 -59 2060 minecraft:magma_block
+> setblock 2003 -59 2060 minecraft:ice
+> cdevtest state 2003 -59 2060
+sleep 1
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> gamerule randomTickSpeed 1000
+sleep 120
+> gamerule randomTickSpeed 3
+> execute if block 2003 -59 2060 minecraft:water run say SQ-MELT-07-ice_water
+expect SQ-MELT-07-ice_water$
+look boot source-driven line names magma_block (light 3); the ice had block light 0 before the wait (expect above)
+bootexpect \[melting\] source-driven fire \(light below 4, random ticks\): \[.*minecraft:magma_block \(light 3\)
+expect verb=state pos=2003,-59,2060 state="?minecraft:ice\b.*light_block=0
+reject \[cdevtest\] .*done=0
+
+## SQ-MELT-08b | salt dust (survival bot) on a non-meltable block places a salt layer; on snow or ice it never places one
+@group A
+@commands Right-click stone with `vintagedelight:salt_dust` (layer placed on top), then right-click `minecraft:snow` and `minecraft:ice` (melts one stage, no layer)
+@pass stone: `vintagedelight:salt` layer above it, 1 dust spent; ice and snow: melt step, no layer
+@fails the hand click listener (`SaltLayerMelt.onUseSalt`) cancels non-targets, or lets the layer place on ice
+@reviewed 2026-11-26
+# written 2026-11-26 (r1126q writer-5): as SQ-MELT-08's bot setup; the layer is the `vintagedelight:salt` block above the clicked face, one dust per click on stone, snow and ice (melting.md 1; salt.md hand click)
+> forceload add 1984 1984 2143 2143
+sleep 3
+> execute unless entity m3 run pbot spawn m3 2060 -60 2060 minecraft:overworld survival
+sleep 3
+> setblock 2048 -61 2090 minecraft:stone
+> setblock 2052 -61 2090 minecraft:snow
+> setblock 2056 -61 2090 minecraft:ice
+> clear m3
+> pbot hold m3 vintagedelight:salt_dust 6
+> pbot use m3 2048 -61 2090 up
+> execute if block 2048 -60 2090 vintagedelight:salt run say SQ-MELT-08b-stone_layer
+> pbot use m3 2052 -61 2090 up
+> execute if block 2052 -61 2090 minecraft:air run say SQ-MELT-08b-snow_melted
+> execute unless block 2052 -60 2090 vintagedelight:salt run say SQ-MELT-08b-snow_nolayer
+> pbot use m3 2056 -61 2090 up
+> execute if block 2056 -61 2090 minecraft:water run say SQ-MELT-08b-ice_melted
+> execute unless block 2056 -60 2090 vintagedelight:salt run say SQ-MELT-08b-ice_nolayer
+> pbot inv m3 get
+waitlog \[cdevtest\] verb=pbot\.inv bot=m3 filled= 20
+expect SQ-MELT-08b-stone_layer$
+expect SQ-MELT-08b-snow_melted$
+expect SQ-MELT-08b-snow_nolayer$
+expect SQ-MELT-08b-ice_melted$
+expect SQ-MELT-08b-ice_nolayer$
+expect verb=pbot\.inv bot=m3 slot=\d+ item=vintagedelight:salt_dust\*3\b
+reject \[cdevtest\] verb=pbot\.\S+ bot=\S+ error=
+
+## SQ-MELT-08 | salt item click (survival bot) steps packed ice one tier per click: packed -> ice -> water (blue ice is not saltable)
+@group A
+@commands Right-click `minecraft:packed_ice` with a salt item twice (`salt:salt`, survival)
+@pass packed -> ice -> water, one step per click, 1 dust spent per click (salt.md Hand click; blue ice is not in melting/saltable, melting.md 1)
+@fails the salt member's item click (Creative Delight, agent cd-a); it should call `Melting.meltStep`
+@from batches/r1115/p3_a1.qb
+@reviewed 2026-11-23
+# r1118 (2026-11-18): own forceload and bot (P3-00 setup lost); the retired zmelt probe dropped
+> forceload add 1984 1984 2143 2143
+sleep 3
+> execute unless entity m3 run pbot spawn m3 2060 -60 2060 minecraft:overworld survival
+sleep 3
+> setblock 2048 -61 2072 minecraft:packed_ice
+> clear m3
+> pbot hold m3 salt:salt 2
+> pbot use m3 2048 -61 2072 up
+> execute if block 2048 -61 2072 minecraft:ice run say SQ-MELT-08-click1
+expect SQ-MELT-08-click1$
+> pbot use m3 2048 -61 2072 up
+> execute if block 2048 -61 2072 minecraft:water run say SQ-MELT-08-click2
+expect SQ-MELT-08-click2$
+> pbot inv m3 get
+waitlog \[cdevtest\] verb=pbot\.inv bot=m3 filled= 20
+look the use replies; the verb=pbot.inv lines show the salt left (one step per click is the two execute checks)
+reject \[cdevtest\] verb=pbot\.\S+ bot=\S+ error=
+
+## SQ-MELT-09 | Common + Compat: fire and lava melt as in -02 / -03; [melting] tags salt 0; no melting error or warning
+@group A
+@reviewed 2026-11-23
+@commands Boot the Common + Compat set (no Creative Delight, so no Salt or Vintage); fire and lava cases of -02 and -03 (one pair each); grep latest.log for `melting`
+@pass fire and lava melt as in -02 / -03; `[melting] tags:` with salt 0; no error or warning naming melting
+@fails `melting_tags.js` touching an absent mod's id without `has()`; a Java reference to a Salt class
+@from batches/r1115/p3_c1.qb
+@modset cpp_chain compat
+# r1118 R4 B1 (2026-11-18): the Common + Compat set as a mod set (Common, Compat, Calendar, Serene Seasons, empty config,
+# probes-only kubejs; no Devtools); the retired zmelt probe dropped; the reject skips KubeJS recipe-parse warnings (judge-8)
+bootexpect \[melting\] tags: \d+ meltable, \d+ slow, 0 salt
+# Forge fills a fresh config with "Incorrect key melting... corrected" WARN lines (no config/ in this set): not a fault
+# r1123cc judge-f3: an empty melting/salt tag (no Salt, no Vintage in this set) makes dict_tag_check WARN once per start; expected, melting.md 8 (tags may be empty)
+bootreject (?i)^(?!.*KubeJS Recipe Event)(?=.*(ERROR|WARN))(?!.*Incorrect key)(?!.*dict_tag_check).*melting|melting.*(Exception|NoClassDefFound)
+shell grep -hiE "melting" logs/latest.log | sed -E 's/^.*\]: //' | cut -c1-300 | head -12
+shell ls mods
+> forceload add 0 0 63 31
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> fill 0 198 0 63 199 31 minecraft:stone
+sleep 3
+> pbot spawn m9 25 200 20 minecraft:overworld survival
+> setblock 10 198 10 minecraft:netherrack
+> setblock 13 199 10 minecraft:ice
+> setblock 13 200 10 minecraft:glass
+> setblock 6 199 10 minecraft:ice
+> setblock 6 200 10 minecraft:glass
+> setblock 10 199 13 minecraft:snow
+> setblock 10 200 13 minecraft:glass
+> setblock 10 199 6 minecraft:snow
+> setblock 10 200 6 minecraft:glass
+> setblock 10 199 10 minecraft:fire
+> setblock 44 199 10 minecraft:ice
+> setblock 44 200 10 minecraft:glass
+> setblock 35 199 10 minecraft:ice
+> setblock 35 200 10 minecraft:glass
+> setblock 40 199 10 minecraft:lava
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command)
+> gamerule randomTickSpeed 1000
+sleep 90
+> gamerule randomTickSpeed 3
+> execute if block 13 199 10 minecraft:water run say SQ-MELT-09-fire_ice3_water
+> execute if block 6 199 10 minecraft:ice run say SQ-MELT-09-fire_ice4_ice
+> execute if block 10 199 13 minecraft:air run say SQ-MELT-09-fire_snow3_air
+> execute if block 10 199 6 minecraft:snow run say SQ-MELT-09-fire_snow4_snow
+> execute if block 44 199 10 minecraft:water run say SQ-MELT-09-lava_ice4_water
+> execute if block 35 199 10 minecraft:ice run say SQ-MELT-09-lava_ice5_ice
+expect SQ-MELT-09-fire_ice3_water$
+expect SQ-MELT-09-fire_ice4_ice$
+expect SQ-MELT-09-fire_snow3_air$
+expect SQ-MELT-09-fire_snow4_snow$
+expect SQ-MELT-09-lava_ice4_water$
+expect SQ-MELT-09-lava_ice5_ice$
+> reload
+sleep 15
+shell grep -hiE "melting" logs/latest.log | grep -iE "error|warn|exception" | head -5; grep -ciE "\[ERROR\]" logs/kubejs/server.log; true
+look fire and lava pairs as in -02 / -03; tags line salt 0; no melting error after /reload either
+
+## SQ-MELT-10 | boot log: [melting] tags fire >= 100, source-driven magma block and molten nether bricks, no low-light warning; fire tag ids
+@group A
+@commands Boot log check, no world steps: grep latest.log for `[melting]`; `/dumpall`, then check every id of the 3.8 table against `kubejs/exported/tags/block_tags.json` `creativecompat:melting/fire`
+@pass `[melting] tags:` fire count >= 100; every 3.8 table id in the dumped tag with the whole pack (vanilla + the 3.8 table); the source-driven list holds `minecraft:magma_block` and molten nether bricks (both light 3; molten bricks join magma, melting.md 2026-11-17); no `fire tag blocks with light below 4 that do not random tick` warning (if present, each named block is a finding: owner decides source-driven or drop it)
+@fails a glob matched nothing: id renamed in a mod update (re-grep a fresh `/dumpall`); a low-light block: check it melts at 1 only and report
+@reviewed 2026-11-23
+@owner true
+@from batches/r1115/p3_a1.qb
+bootexpect \[melting\] tags: \d+ meltable
+bootexpect \[melting\] random ticks on for \d+ extra blocks
+bootreject fire tag blocks with light below
+shell grep -hE "\[melting\]" logs/latest.log | sed -E 's/^.*\[melting\]/[melting]/' | cut -c1-400
+> cdevtest tag block creativecompat:melting/fire
+> cdevtest tag block creativecompat:melting/salt
+> cdevtest tag block creativecompat:melting/lava
+> cdevtest tag block creativecompat:melting/meltable
+> cdevtest tag block creativecompat:melting/meltable_slow
+waitlog \[cdevtest\] verb=tag kind=block tag=creativecompat:melting/meltable_slow n= 30
+expect \[cdevtest\] verb=tag kind=block tag=creativecompat:melting/fire n=\d{3,}
+look fire count >= 100 in the [melting] tags line; source-driven list = magma_block and molten nether bricks (both light 3); every 3.8 table id in the ids= of the verb=tag ... tag=creativecompat:melting/fire line
+reject \[cdevtest\] verb=\S+ done=0
+
+## SQ-MELT-P1
+@group A
+@commands Perf suite, `randomTickSpeed 3`: two boxes 64 x 64 x 16, one solid `packed_ice` with an ice course, a snow block course and snow layers on top (dark), one stone (control); 10 min each with `perf_session.sh mark SQ-MELT-P1`; JFR on
+@pass MSPT difference under 0.5 ms; `Melting.onRandomTick` under 1 % of server tick time in JFR
+@fails most time in `targetTick`: the roll happens first, so a dark glacier should cost only the roll; a hot `blockLit` / sphere scan means light is reaching the box
+@reviewed 2026-11-16
+# real time on purpose (MSPT and JFR windows): run inside an open perf session (the row is its own segment); boxes
+# 64 x 64 at 2200..2263 / 2300..2363, z 2200..2263, roofed with stone so the glacier is dark
+> gamerule randomTickSpeed 3
+> forceload add 2200 2200 2363 2263
+# r1118 R2 (2026-11-18): clear both boxes first (a stopped earlier run leaves them: "No blocks were filled"); snow
+# layers sit on a snow_block course (vanilla never keeps a layer on ice or packed ice); every fill stays under 32768 blocks
+> fill 2200 -60 2200 2263 -53 2263 minecraft:air
+> fill 2200 -52 2200 2263 -45 2263 minecraft:air
+> fill 2200 -44 2200 2263 -44 2263 minecraft:air
+> fill 2300 -60 2200 2363 -53 2263 minecraft:air
+> fill 2300 -52 2200 2363 -45 2263 minecraft:air
+> fill 2200 -60 2200 2263 -53 2263 minecraft:packed_ice
+> fill 2200 -52 2200 2263 -48 2263 minecraft:packed_ice
+> fill 2200 -47 2200 2263 -47 2263 minecraft:ice
+> fill 2200 -46 2200 2263 -46 2263 minecraft:snow_block
+> fill 2200 -45 2200 2263 -45 2263 minecraft:snow[layers=2]
+> fill 2200 -44 2200 2263 -44 2263 minecraft:stone
+> cdevtest state 2230 -45 2230
+expect verb=state pos=2230,-45,2230 state="?minecraft:snow\[layers=2\].*light_block=0 light_sky=0
+shell bash $INST/tools/perf/session/perf_session.sh mark "SQ-MELT-P1 glacier" || true
+sleep 600
+> forge tps
+capture MG Overall: Mean tick time: ([\d.]+) ms
+> fill 2300 -60 2200 2363 -53 2263 minecraft:stone
+> fill 2300 -52 2200 2363 -45 2263 minecraft:stone
+> fill 2200 -60 2200 2263 -53 2263 minecraft:air
+> fill 2200 -52 2200 2263 -45 2263 minecraft:air
+> fill 2200 -44 2200 2263 -44 2263 minecraft:air
+shell bash $INST/tools/perf/session/perf_session.sh mark "SQ-MELT-P1 stone" || true
+sleep 600
+> forge tps
+capture MS Overall: Mean tick time: ([\d.]+) ms
+> fill 2300 -60 2200 2363 -53 2263 minecraft:air
+> fill 2300 -52 2200 2363 -45 2263 minecraft:air
+> forceload remove 2200 2200 2363 2263
+reject \[cdevtest\] .*done=0
+look glacier window mean tick {MG} ms minus stone window {MS} ms under 0.5; JFR of the glacier window: `Melting.onRandomTick` under 1 % of server tick time
+## SQ-SALT2-06b | Nether: snow layer and snow block placed by a survival bot, setblock powder snow, dispenser of snow blocks: air at once
+@group B-nether
+@commands In the Nether: place `minecraft:snow` (layer) and a `snow_block` by hand (survival player bot), `setblock` a `powder_snow`, and fire a dispenser holding snow blocks
+@pass all four positions are air right after placing (next probe tick), with the fizz particles; the items are used up
+@fails `Melting.onPlaced` not reached: `MeltingBlockStateMixin` onPlace inject (`m_60696_`); `ultraWarmInstantMelt` off
+@jars creativedelight
+@from batches/r1115/p3_a1.qb
+@reviewed 2026-11-16
+# self-contained since r1118 R2 (2026-11-18): setup and build from r1115 p3_a1.qb P3-00 / P3-01 (not migrated);
+# bot m3n (survival) places the snow on a stone platform on the Nether roof; the retired zmelt probe is not used
+> execute in minecraft:the_nether run forceload add 0 0 31 31
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule randomTickSpeed 3
+> execute in minecraft:the_nether run fill 0 128 0 31 128 31 minecraft:stone
+> execute in minecraft:the_nether run fill 0 129 0 31 133 31 minecraft:air
+sleep 3
+> execute unless entity m3n run pbot spawn m3n 8 129 8 minecraft:the_nether survival
+sleep 3
+> execute in minecraft:the_nether run clear m3n
+> pbot hold m3n minecraft:snow 4
+> pbot use m3n 16 128 16 up
+> execute in minecraft:the_nether if block 16 129 16 minecraft:air run say SQ-SALT2-06b-layer_air
+> pbot inv m3n get
+> pbot hold m3n minecraft:snow_block 4
+> pbot use m3n 18 128 16 up
+> execute in minecraft:the_nether if block 18 129 16 minecraft:air run say SQ-SALT2-06b-block_air
+> pbot inv m3n get
+> execute in minecraft:the_nether run setblock 20 129 16 minecraft:powder_snow
+> execute in minecraft:the_nether if block 20 129 16 minecraft:air run say SQ-SALT2-06b-powder_air
+> execute in minecraft:the_nether run setblock 22 129 16 minecraft:dispenser[facing=east]{Items:[{Slot:0b,id:"minecraft:snow_block",Count:4b}]}
+> execute in minecraft:the_nether run setblock 22 130 16 minecraft:redstone_block
+sleep 2
+> execute in minecraft:the_nether if block 23 129 16 minecraft:air run say SQ-SALT2-06b-disp_air
+> execute in minecraft:the_nether positioned 23 129 16 if entity @e[type=item,distance=..2]
+> execute in minecraft:the_nether run data get block 22 129 16 Items
+waitlog \[cdevtest\] verb=pbot\.inv bot=m3n filled= 20
+expect SQ-SALT2-06b-layer_air$
+expect SQ-SALT2-06b-block_air$
+expect SQ-SALT2-06b-powder_air$
+expect SQ-SALT2-06b-disp_air$
+shell grep -hE "verb=pbot\.inv bot=m3n" logs/latest.log | sed -E 's/^.*\[cdevtest\]/[cdevtest]/' | tail -8
+expect \[cdevtest\] verb=pbot\.inv bot=m3n slot=\d+ item=minecraft:snow\*3$
+expect \[cdevtest\] verb=pbot\.inv bot=m3n slot=\d+ item=minecraft:snow_block\*3$
+look dispenser: placed-and-melted (no item entity, Items shrinks) or dropped as an item (vanilla dispense; record which)
+reject \[cdevtest\] verb=pbot\.\S+ bot=\S+ error=
+
+## SQ-AZW-01 (rerun)
+@group A
+@commands As SQ-AZW-01 above
+@pass its pass text; no `[item_dict] Missing` naming `sunflower_stem` (now `block_dict` `b.sunflower_stem`)
+@fails plan_bugfix_1114.md 7.1
+@superseded SQ-AZW-01 in FCK.qb (rewritten 2026-11-16: its steps carry this rerun's item_dict Missing and sunflower_stem checks)
+## SQ-DCM-02 (rerun)
+@group A
+@commands As SQ-DCM-02 above
+@pass its pass text; `[absent mods]` lists none of towns_and_towers, hopo, unwrecked_ships, yuushya, cozys-improved-cats
+@fails `func/has.js` `_modOf` map (plan_bugfix_1114.md 5.1)
+@jars creativebrewing creativecommon creativedelight
+@superseded SQ-DCM-02 in DCM.qb (its steps carry this rerun's check: no absent-mods line names the five G5 mods)
+## SQ-MELT-09b | Common + Compat: fire and lava melt as in -02 / -03; [melting] tags salt 0; no melting error or warning
+@group A
+@reviewed 2026-11-23
+@commands Rerun of the SQ-MELT-09 boot (Common + Compat set, no Rare Ice) with creativecommon-1.2.0.jar built 2026-11-15 02:27 (fix-1, r1115: `RareIceLightMeltMixin` gated on `rare_ice` in `CommonMixinPlugin.NEEDS_MOD`); grep latest.log for `RareIce` and `melting`
+@pass no `Error loading class: me/shedaniel/rareice/forge/blocks/RareIceBlock`; no line naming `RareIceLightMeltMixin`; the SQ-MELT-09 pass text otherwise; on a full-pack boot (Rare Ice present) the mixin still applies (no skip warning naming it)
+@fails the `NEEDS_MOD` row missing from the built jar (stale build); mod id not `rare_ice`
+@from batches/r1115/p5_c1.qb
+@modset cpp_chain compat
+# r1118 R4 B1 (2026-11-18): the Common + Compat set as a mod set (Common, Compat, Calendar, Serene Seasons, empty config,
+# probes-only kubejs; no Devtools); the retired zmelt probe dropped; the reject skips KubeJS recipe-parse warnings (judge-8)
+bootreject (?i)rareice|RareIceLightMeltMixin
+bootexpect \[melting\] tags: \d+ meltable, \d+ slow, 0 salt
+# Forge fills a fresh config with "Incorrect key melting... corrected" WARN lines (no config/ in this set): not a fault
+bootreject (?i)^(?!.*KubeJS Recipe Event)(?=.*(ERROR|WARN))(?!.*Incorrect key)(?!.*dict_tag_check).*melting|melting.*(Exception|NoClassDefFound)
+shell grep -hiE "melting" logs/latest.log | sed -E 's/^.*\]: //' | cut -c1-300 | head -12
+shell ls mods; ls mods | grep -ci rare; grep -iE 'rare.?ice' logs/latest.log | head -3
+> forceload add 0 0 63 31
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> fill 0 198 0 63 199 31 minecraft:stone
+sleep 3
+> pbot spawn m9b 25 200 20 minecraft:overworld survival
+> setblock 10 198 10 minecraft:netherrack
+> setblock 13 199 10 minecraft:ice
+> setblock 13 200 10 minecraft:glass
+> setblock 6 199 10 minecraft:ice
+> setblock 6 200 10 minecraft:glass
+> setblock 10 199 13 minecraft:snow
+> setblock 10 200 13 minecraft:glass
+> setblock 10 199 6 minecraft:snow
+> setblock 10 200 6 minecraft:glass
+> setblock 10 199 10 minecraft:fire
+> setblock 44 199 10 minecraft:ice
+> setblock 44 200 10 minecraft:glass
+> setblock 35 199 10 minecraft:ice
+> setblock 35 200 10 minecraft:glass
+> setblock 40 199 10 minecraft:lava
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command)
+> gamerule randomTickSpeed 1000
+sleep 90
+> gamerule randomTickSpeed 3
+> execute if block 13 199 10 minecraft:water run say SQ-MELT-09b-fire_ice3_water
+> execute if block 6 199 10 minecraft:ice run say SQ-MELT-09b-fire_ice4_ice
+> execute if block 10 199 13 minecraft:air run say SQ-MELT-09b-fire_snow3_air
+> execute if block 10 199 6 minecraft:snow run say SQ-MELT-09b-fire_snow4_snow
+> execute if block 44 199 10 minecraft:water run say SQ-MELT-09b-lava_ice4_water
+> execute if block 35 199 10 minecraft:ice run say SQ-MELT-09b-lava_ice5_ice
+expect SQ-MELT-09b-fire_ice3_water$
+expect SQ-MELT-09b-fire_ice4_ice$
+expect SQ-MELT-09b-fire_snow3_air$
+expect SQ-MELT-09b-fire_snow4_snow$
+expect SQ-MELT-09b-lava_ice4_water$
+expect SQ-MELT-09b-lava_ice5_ice$
+> reload
+sleep 15
+shell grep -hiE "melting" logs/latest.log | grep -iE "error|warn|exception" | head -5; grep -ciE "\[ERROR\]" logs/kubejs/server.log; true
+look no Rare Ice line in the log (bootreject); fire and lava pairs as in -02 / -03; tags line salt 0; no melting error after /reload either
+
+## SQ-MELT-P1b
+@group A
+@commands Rerun of SQ-MELT-P1 (same boxes, `randomTickSpeed 3`, 10 min each, JFR on, `perf_session.sh mark SQ-MELT-P1b`) with creativecommon-1.2.0.jar built 2026-11-15 02:27 (fix-1, r1115: [melting] config values cached in `Melting.cfg`, refreshed on ModConfigEvent)
+@pass SQ-MELT-P1 pass text; no `ForgeConfigSpec$ConfigValue.get` / `ConfigValue.get` frames under `Melting.onRandomTick` in the JFR samples; editing `[melting] enabled` in the toml mid-run still stops melting (reload refresh)
+@fails config frames still present: old jar loaded; melting ignores a toml edit: `Melting::onConfig` not on the mod bus
+@reviewed 2026-11-16
+# as SQ-MELT-P1 (real-time perf windows in an open perf session), then the reload refresh: [melting] enabled = false
+# saved in place mid-run, a salt block touching ice gets 50 random-tick rounds and the ice must stay
+> gamerule randomTickSpeed 3
+> forceload add 2200 2200 2363 2263
+# r1118 R2 (2026-11-18): clear both boxes first (a stopped earlier run leaves them: "No blocks were filled"); snow
+# layers sit on a snow_block course (vanilla never keeps a layer on ice or packed ice); every fill stays under 32768 blocks
+> fill 2200 -60 2200 2263 -53 2263 minecraft:air
+> fill 2200 -52 2200 2263 -45 2263 minecraft:air
+> fill 2200 -44 2200 2263 -44 2263 minecraft:air
+> fill 2300 -60 2200 2363 -53 2263 minecraft:air
+> fill 2300 -52 2200 2363 -45 2263 minecraft:air
+> fill 2200 -60 2200 2263 -53 2263 minecraft:packed_ice
+> fill 2200 -52 2200 2263 -48 2263 minecraft:packed_ice
+> fill 2200 -47 2200 2263 -47 2263 minecraft:ice
+> fill 2200 -46 2200 2263 -46 2263 minecraft:snow_block
+> fill 2200 -45 2200 2263 -45 2263 minecraft:snow[layers=2]
+> fill 2200 -44 2200 2263 -44 2263 minecraft:stone
+shell bash $INST/tools/perf/session/perf_session.sh mark "SQ-MELT-P1b glacier" || true
+sleep 600
+> forge tps
+capture MG2 Overall: Mean tick time: ([\d.]+) ms
+> fill 2300 -60 2200 2363 -53 2263 minecraft:stone
+> fill 2300 -52 2200 2363 -45 2263 minecraft:stone
+> fill 2200 -60 2200 2263 -53 2263 minecraft:air
+> fill 2200 -52 2200 2263 -45 2263 minecraft:air
+> fill 2200 -44 2200 2263 -44 2263 minecraft:air
+shell bash $INST/tools/perf/session/perf_session.sh mark "SQ-MELT-P1b stone" || true
+sleep 600
+> forge tps
+capture MS2 Overall: Mean tick time: ([\d.]+) ms
+> fill 2300 -60 2200 2363 -53 2263 minecraft:air
+> fill 2300 -52 2200 2363 -45 2263 minecraft:air
+shell cp config/creativecommon-common.toml .meltp1b_common.toml; python3 -c "import re;p='config/creativecommon-common.toml';s=open(p).read();i=s.index('[melting]');j=s.index('enabled',i);s=s[:j]+re.sub(r'enabled\s*=\s*true','enabled = false',s[j:],count=1);f=open(p,'r+');f.write(s);f.truncate();f.close()"
+sleep 8
+> setblock 2210 -60 2210 salt:salt_block
+> setblock 2211 -60 2210 minecraft:ice
+> cdevtest randomtick 2211 -60 2210 2211 -60 2210 50
+waitlog verb=randomtick done= 60
+> cdevtest state 2211 -60 2210
+expect verb=state pos=2211,-60,2210 state=minecraft:ice
+shell cp .meltp1b_common.toml config/creativecommon-common.toml
+sleep 8
+> setblock 2210 -60 2210 minecraft:air
+> setblock 2211 -60 2210 minecraft:air
+> forceload remove 2200 2200 2363 2263
+reject \[cdevtest\] .*done=0
+look glacier {MG2} ms minus stone {MS2} ms under 0.5; JFR glacier window: no `ForgeConfigSpec$ConfigValue.get` / `ConfigValue.get` frames under `Melting.onRandomTick`, `Melting.onRandomTick` under 1 %
+
+@@section 2
+@@title SQ-MELT perf: melt tick method against the G7.1 alternatives, 2026-11-17 ([plan_post_scratch_1115.md](../plan_post_scratch_1115.md) G7.1, G8; [melting.md](../melting.md) 2)
+@@date 2026-11-17
+@@jars creativecompat
+@@sources feature_writeup/melting.md feature_writeup/plan_post_scratch_1115.md
+@@text
+@@text Queued for a later perf run (owner, 2026-11-17: G8 "the perf comparison of G7.1 is queued for a later run"). Method: `tools/perf` session with JFR and the perfBot players (memory `perf-suite-bot-players`). Only the built method exists in code; (a) and (b) are approximated by config, as noted in the row.
+@@text
+@@table
+## SQ-MELT-P2 | melt tick method (G8) against (a) extra rolls and (b) extra random ticks: ms per tick and melts per minute
+@group perf
+@commands Two fixtures, each forceloaded with 4 perfBot players: a snowy taiga area (snow layers on the ground, spruce) and a frozen ocean area (ice sheet), each with a 16x16 field of magma blocks and a 16x16 field of lanterns placed into the snow and ice. Four 10-minute windows per fixture, fresh copy of the fixture each time: (G8) defaults (`meltTickInterval 200`); (control) `meltTickInterval 0` (random ticks only, the 2026-11-14 method); (a) `meltTickInterval 0`, `meltChance 1.0`, `snowLayerMeltChance 1.0` (stands in for 5 rolls per random tick); (b) `meltTickInterval 0` with `gamerule randomTickSpeed 15` (stands in for 5x random ticks to meltable sections; over-counts, every block ticks more). Record `forge tps` mean tick time, JFR share of `Melting.*`, and melts per minute (count of target blocks changed: `cdevtest count` of snow, ice and water at the start and end of each window)
+@pass G8 within 0.5 ms per tick of the control and below (b); melts per minute of G8 at least 3x the control; JFR `Melting.onScheduledTick` plus `Melting.onRandomTick` under 2 percent of server samples; no `LevelTicks` growth beyond the targets in reach (scheduled tick count steady)
+@fails G8 costs more than (b): raise `meltTickInterval` default or cap scheduling per source tick; report numbers to the owner either way (the G7.1 report)
+@owner true
+
+@@section 3
+@@title SQ-MELT / CQ-MELT G11 and E1: slow tier from lava and magma, hot places, the End, no fire in the End, frozen decor, 2026-11-17 ([plan_post_scratch_1115.md](../plan_post_scratch_1115.md) G11, G12, E1; [melting.md](../melting.md) 1, 3; TODO `tooling/scratch-1115-follow-ups #20`, `#22`, `#9`)
+@@date 2026-11-17
+@@jars creativecompat
+@@sources feature_writeup/melting.md feature_writeup/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting kubejs/data/creativecompat/kubejs/tags/melting_tags.js kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/SnowLayers.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BiomeMeltMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/EndFireMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/MeltingBlockStateMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/RareIceLightMeltMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/RareIceNoInsertMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/VanillaLightMeltMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmFallingSnowMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmGameruleDefaultsMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmGrassSpreadMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmHooksMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmLookOptionsMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmLookSaveMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmRenderMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmSnowCollisionMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmSnowPlaceLookMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmUseMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmWorldTickMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/IwSnowMeltSrmMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CalendarMixinPlugin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java development/creativeCalendar/src/main/resources/creativecalendar.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/SaltLayerRandomTickMixin.java development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json
+@@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
+@@text
+@@text Creative Common built 2026-11-17 (lane C1, build/libs). Group A superflat, `gamerule randomTickSpeed 3` unless a row says otherwise. `[melting]` in `config/creativecommon-common.toml`: `meltTickInterval 100`, `slowLavaRange 2`, `slowMagmaRange 2`, `hotMeltTickInterval 20`, `endContactOnly true`, `endNoFire true`, `sluggishMeltFactor 0.25`. Nether and End spots: `execute in minecraft:the_nether` / `minecraft:the_end` with `forceload add` first (wait 30 s). Each case at least 12 blocks from the others. Supersedes SQ-PS15-22 (slow tier frozen) and fills SQ-PS15-08 (E1).
+@@text
+@@table
+## SQ-MELT-11 | slow tier (G11): packed ice and cryosol melt within 2 of lava or magma, never from a torch; blue ice and permafrost only touching lava, one step down; salt as before
+@group A
+@commands Boot log: `[melting] tags:` line (lava only 2). On stone, one spot each: `minecraft:packed_ice` and `immersive_weathering:cryosol` with lava 2 away (a gap block of stone between), with magma 2 away, with a torch touching; `minecraft:blue_ice` and `immersive_weathering:permafrost` with lava touching, with lava 2 away, with magma touching; a `salt:salt_block` touching packed ice, cryosol, blue ice, permafrost. Probe each spot with `cdevtest state` every 60 s for 15 minutes
+@pass lava and magma at 2: packed ice -> `minecraft:ice` (then water), cryosol -> `minecraft:dirt`; torch spots unchanged; blue ice touching lava -> `minecraft:packed_ice`, permafrost touching lava -> `immersive_weathering:cryosol`; blue ice and permafrost with lava at 2 or magma touching unchanged; salt: packed ice -> ice, cryosol -> dirt, blue ice and permafrost unchanged
+@fails torch melts packed ice: findSource fire radius for the slow tier not 0; blue ice at 2 melts: lava_only tag empty (boot line) or reach not 1; nothing melts at all: the slow blocks do not random tick, so only the lava's or magma's own tick finds them (lava must random tick: check `sources scan on their own tick` count)
+@reviewed 2026-11-28
+# written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; end state read once after 6000 ticks at randomTickSpeed 1000 (slow chance 0.05 per tier per melt tick, packed ice beside lava steps in about 100 s: melting.md 1)
+# r1128g fix 2026-11-28: each cryosol cell sits in a 3x3 stone ring (grass spreads to dirt within 1 block, so lava light let the grass layer creep onto the melted cell and hide the dirt); SQ-MELT-18 and -20 moved to their own cells (z 2236 to 2284), so this row keeps z 2200 and 2212 to itself
+> forceload add 2192 2192 2300 2230
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> gamerule randomTickSpeed 3
+sleep 3
+> execute unless entity m11 run pbot spawn m11 2245 -60 2206 minecraft:overworld survival
+sleep 3
+pace 0.2
+> setblock 2200 -61 2200 minecraft:packed_ice
+> setblock 2200 -60 2200 minecraft:glass
+> setblock 2201 -61 2200 minecraft:stone
+> setblock 2202 -61 2200 minecraft:lava
+> setblock 2202 -61 2199 minecraft:glass
+> setblock 2202 -61 2201 minecraft:glass
+> setblock 2203 -61 2200 minecraft:glass
+> setblock 2212 -61 2200 minecraft:packed_ice
+> setblock 2212 -60 2200 minecraft:glass
+> setblock 2213 -61 2200 minecraft:stone
+> setblock 2214 -61 2200 minecraft:magma_block
+> setblock 2224 -61 2200 minecraft:packed_ice
+> setblock 2224 -60 2200 minecraft:glass
+> setblock 2225 -61 2200 minecraft:torch
+> fill 2235 -61 2199 2237 -61 2201 minecraft:stone
+> setblock 2236 -61 2200 immersive_weathering:cryosol
+> setblock 2236 -60 2200 minecraft:glass
+> setblock 2237 -61 2200 minecraft:stone
+> setblock 2238 -61 2200 minecraft:lava
+> setblock 2238 -61 2199 minecraft:glass
+> setblock 2238 -61 2201 minecraft:glass
+> setblock 2239 -61 2200 minecraft:glass
+> fill 2247 -61 2199 2249 -61 2201 minecraft:stone
+> setblock 2248 -61 2200 immersive_weathering:cryosol
+> setblock 2248 -60 2200 minecraft:glass
+> setblock 2249 -61 2200 minecraft:stone
+> setblock 2250 -61 2200 minecraft:magma_block
+> fill 2259 -61 2199 2261 -61 2201 minecraft:stone
+> setblock 2260 -61 2200 immersive_weathering:cryosol
+> setblock 2260 -60 2200 minecraft:glass
+> setblock 2261 -61 2200 minecraft:torch
+> setblock 2272 -61 2200 minecraft:blue_ice
+> setblock 2272 -60 2200 minecraft:glass
+> setblock 2273 -61 2200 minecraft:lava
+> setblock 2273 -61 2199 minecraft:glass
+> setblock 2273 -61 2201 minecraft:glass
+> setblock 2274 -61 2200 minecraft:glass
+> setblock 2284 -61 2200 immersive_weathering:permafrost
+> setblock 2284 -60 2200 minecraft:glass
+> setblock 2285 -61 2200 minecraft:lava
+> setblock 2285 -61 2199 minecraft:glass
+> setblock 2285 -61 2201 minecraft:glass
+> setblock 2286 -61 2200 minecraft:glass
+> setblock 2200 -61 2212 minecraft:blue_ice
+> setblock 2200 -60 2212 minecraft:glass
+> setblock 2201 -61 2212 minecraft:stone
+> setblock 2202 -61 2212 minecraft:lava
+> setblock 2202 -61 2211 minecraft:glass
+> setblock 2202 -61 2213 minecraft:glass
+> setblock 2203 -61 2212 minecraft:glass
+> setblock 2212 -61 2212 minecraft:blue_ice
+> setblock 2212 -60 2212 minecraft:glass
+> setblock 2213 -61 2212 minecraft:magma_block
+> setblock 2224 -61 2212 immersive_weathering:permafrost
+> setblock 2224 -60 2212 minecraft:glass
+> setblock 2225 -61 2212 minecraft:stone
+> setblock 2226 -61 2212 minecraft:lava
+> setblock 2226 -61 2211 minecraft:glass
+> setblock 2226 -61 2213 minecraft:glass
+> setblock 2227 -61 2212 minecraft:glass
+> setblock 2236 -61 2212 immersive_weathering:permafrost
+> setblock 2236 -60 2212 minecraft:glass
+> setblock 2237 -61 2212 minecraft:magma_block
+> setblock 2248 -61 2212 minecraft:packed_ice
+> setblock 2248 -60 2212 minecraft:glass
+> setblock 2249 -61 2212 salt:salt_block
+> fill 2259 -61 2211 2261 -61 2213 minecraft:stone
+> setblock 2260 -61 2212 immersive_weathering:cryosol
+> setblock 2260 -60 2212 minecraft:glass
+> setblock 2261 -61 2212 salt:salt_block
+> setblock 2272 -61 2212 minecraft:blue_ice
+> setblock 2272 -60 2212 minecraft:glass
+> setblock 2273 -61 2212 salt:salt_block
+> setblock 2284 -61 2212 immersive_weathering:permafrost
+> setblock 2284 -60 2212 minecraft:glass
+> setblock 2285 -61 2212 salt:salt_block
+pace 2
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+# rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL was a missed random tick (tickwarp at randomTickSpeed 1000 did not reach the target), so the melt step is `cdevtest randomtick` on the cell box (no player needed, N random ticks per block)
+> cdevtest randomtick 2192 -62 2199 2300 -60 2213 3000
+waitlog \[cdevtest\] verb=randomtick .*done=1 180
+# r1128g judge: slow-tier ice and the icicle have no random tick; the source only schedules their melt tick (100 ticks apart, 5% for the slow tier), and cdevtest randomtick advances no game time, so the 2026-11-28 rewrite never reached them (tickwarp did on 2026-11-26): run game ticks too
+# BF-FIX r1129cmr 2026-11-29: salt_pk missed (packed ice steps on slowMeltChance 0.05 per roll, one roll about every 100 ticks, so 6000 ticks leave each slow block a 4.6 % chance of no step; seven slow cells here, same as SQ-MELT-20); 24000 ticks = about 240 rolls
+> cdevtest tickwarp 24000
+waitlog verb=tickwarp end=done 600
+> execute if block 2200 -61 2200 minecraft:ice run say SQ-MELT-11-pk_lava2
+> execute if block 2200 -61 2200 minecraft:water run say SQ-MELT-11-pk_lava2
+> execute if block 2212 -61 2200 minecraft:ice run say SQ-MELT-11-pk_magma2
+> execute if block 2212 -61 2200 minecraft:water run say SQ-MELT-11-pk_magma2
+> execute if block 2224 -61 2200 minecraft:packed_ice run say SQ-MELT-11-pk_torch1
+> execute if block 2236 -61 2200 minecraft:dirt run say SQ-MELT-11-cry_lava2
+> execute if block 2248 -61 2200 minecraft:dirt run say SQ-MELT-11-cry_magma2
+> execute if block 2260 -61 2200 immersive_weathering:cryosol run say SQ-MELT-11-cry_torch1
+> execute unless block 2272 -61 2200 minecraft:blue_ice unless block 2272 -61 2200 minecraft:air run say SQ-MELT-11-bl_lava1
+> execute unless block 2284 -61 2200 immersive_weathering:permafrost unless block 2284 -61 2200 minecraft:air run say SQ-MELT-11-pf_lava1
+> execute if block 2200 -61 2212 minecraft:blue_ice run say SQ-MELT-11-bl_lava2
+> execute if block 2212 -61 2212 minecraft:blue_ice run say SQ-MELT-11-bl_magma1
+> execute if block 2224 -61 2212 immersive_weathering:permafrost run say SQ-MELT-11-pf_lava2
+> execute if block 2236 -61 2212 immersive_weathering:permafrost run say SQ-MELT-11-pf_magma1
+> execute if block 2248 -61 2212 minecraft:ice run say SQ-MELT-11-salt_pk
+> execute if block 2248 -61 2212 minecraft:water run say SQ-MELT-11-salt_pk
+> execute if block 2260 -61 2212 minecraft:dirt run say SQ-MELT-11-salt_cry
+> execute if block 2272 -61 2212 minecraft:blue_ice run say SQ-MELT-11-salt_bl
+> execute if block 2284 -61 2212 immersive_weathering:permafrost run say SQ-MELT-11-salt_pf
+expect SQ-MELT-11-pk_lava2$
+expect SQ-MELT-11-pk_magma2$
+expect SQ-MELT-11-pk_torch1$
+expect SQ-MELT-11-cry_lava2$
+expect SQ-MELT-11-cry_magma2$
+expect SQ-MELT-11-cry_torch1$
+expect SQ-MELT-11-bl_lava1$
+expect SQ-MELT-11-pf_lava1$
+expect SQ-MELT-11-bl_lava2$
+expect SQ-MELT-11-bl_magma1$
+expect SQ-MELT-11-pf_lava2$
+expect SQ-MELT-11-pf_magma1$
+expect SQ-MELT-11-salt_pk$
+expect SQ-MELT-11-salt_cry$
+expect SQ-MELT-11-salt_bl$
+expect SQ-MELT-11-salt_pf$
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> pbot remove m11
+
+## SQ-MELT-12 | Nether (G11): packed ice, cryosol, ice and snow melt on their own with no source; blue ice and permafrost only beside lava
+@group A
+@commands In the Nether on netherrack, far from lava (16+ blocks, no lava above or below): `setblock` `minecraft:packed_ice`, `immersive_weathering:cryosol`, `minecraft:ice`, `minecraft:blue_ice`, `immersive_weathering:permafrost`; a second `minecraft:blue_ice` with a lava source touching it. Probe every 20 s for 5 minutes
+@pass ice -> air within about 1 minute (melt tick every 15 to 25 ticks, chance 0.4); packed ice -> ice -> air, cryosol -> dirt, each step within about 1 minute (chance 0.4 per tick, the slow tier too, owner 2026-11-17); the lone blue ice and permafrost unchanged; the blue ice touching lava -> packed ice (then melts on as packed ice)
+@fails nothing melts: `onPlaced` hot path (packed ice has no random tick, it needs the placement schedule) or `hotMeltTickInterval 0`; lone blue ice melts: lava_only flag skipped in `isHot`
+@reviewed 2026-11-26
+# written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; Nether platform at the roof as SQ-MELT-05; the hot path needs no random tick
+> execute in minecraft:the_nether run forceload add 0 0 47 31
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule randomTickSpeed 3
+> execute in minecraft:the_nether run fill 0 128 0 47 128 31 minecraft:stone
+> execute in minecraft:the_nether run fill 0 129 0 47 133 31 minecraft:air
+sleep 3
+> execute unless entity m12 run pbot spawn m12 8 129 24 minecraft:the_nether survival
+sleep 3
+pace 0.2
+> execute in minecraft:the_nether run setblock 2 129 4 minecraft:packed_ice
+> execute in minecraft:the_nether run setblock 6 129 4 immersive_weathering:cryosol
+> execute in minecraft:the_nether run setblock 10 129 4 minecraft:ice
+> execute in minecraft:the_nether run setblock 14 129 4 minecraft:blue_ice
+> execute in minecraft:the_nether run setblock 18 129 4 immersive_weathering:permafrost
+> execute in minecraft:the_nether run setblock 24 129 4 minecraft:blue_ice
+> execute in minecraft:the_nether run setblock 25 129 4 minecraft:lava
+> execute in minecraft:the_nether run setblock 25 129 3 minecraft:stone
+> execute in minecraft:the_nether run setblock 25 129 5 minecraft:stone
+> execute in minecraft:the_nether run setblock 26 129 4 minecraft:stone
+pace 2
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 600
+> execute in minecraft:the_nether unless block 2 129 4 minecraft:packed_ice run say SQ-MELT-12-packed
+> execute in minecraft:the_nether if block 6 129 4 minecraft:dirt run say SQ-MELT-12-cryosol
+> execute in minecraft:the_nether if block 10 129 4 minecraft:air run say SQ-MELT-12-ice
+> execute in minecraft:the_nether if block 14 129 4 minecraft:blue_ice run say SQ-MELT-12-blue_lone
+> execute in minecraft:the_nether if block 18 129 4 immersive_weathering:permafrost run say SQ-MELT-12-perma_lone
+> execute in minecraft:the_nether unless block 24 129 4 minecraft:blue_ice run say SQ-MELT-12-blue_lava
+expect SQ-MELT-12-packed$
+expect SQ-MELT-12-cryosol$
+expect SQ-MELT-12-ice$
+expect SQ-MELT-12-blue_lone$
+expect SQ-MELT-12-perma_lone$
+expect SQ-MELT-12-blue_lava$
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> pbot remove m12
+
+## SQ-MELT-13 | arid, dry and tropical biomes (G11; dry added 2026-11-17): ice and snow melt with no source; packed ice and snow on blue ice stay
+@group B
+@commands Fresh normal world; find a desert (`locate biome minecraft:desert`), a savanna and a jungle; at each, away from any light source: `minecraft:ice`, `minecraft:snow[layers=8]`, `minecraft:snow_block`, `minecraft:packed_ice`, and `minecraft:snow[layers=8]` on `minecraft:blue_ice`. Control: the same set in a plains biome. Probe every 20 s for 4 minutes. Boot: Creative Calendar loaded (the hot tag reads its season tags)
+@pass desert, savanna and jungle: ice -> water within about 1 minute, the snow stack loses one layer at a time and is gone within about 1 minute, the snow block gone; packed ice unchanged; the snow on blue ice keeps 8 layers; plains: nothing changes
+@fails nothing melts in the desert: `#creativecompat:melting/hot` empty (Creative Calendar's `creativecalendar:seasons/arid`, `/dry`, `/tropical` tags, `melting_tags.js` biome event) or `getNoiseBiome` reads another biome at that height; plains melts: tag too wide
+@draft runnable steps not written yet; the next runner writes them from @commands
+## SQ-MELT-14 | the End (G11): every source melts only touching blocks
+@group A
+@commands In the End on end stone (forceload): `minecraft:ice` with a torch 2 away (lit), the same with a torch touching; `minecraft:snow[layers=8]` with magma 2 away and another with magma touching; `minecraft:ice` with a `salt:salt_block` touching; `minecraft:packed_ice` with lava 2 away and another with lava touching. Probe every 20 s for 5 minutes
+@pass the ice with the torch at 2 and the snow with magma at 2 unchanged; the torch-touching ice -> water; the magma-touching snow gone at once on placement; the salted ice -> water; packed ice with lava at 2 unchanged, touching -> ice
+@fails reach in the End: `endContact` not read (`level.dimension() == Level.END`) or `endContactOnly` false
+@reviewed 2026-11-26
+# written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; End platform of end stone at y 100 (the End has no seasons, no roof needed)
+> execute in minecraft:the_end run forceload add 0 0 63 47
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule randomTickSpeed 3
+> execute in minecraft:the_end run fill 0 100 0 63 100 47 minecraft:end_stone
+> execute in minecraft:the_end run fill 0 101 0 63 106 47 minecraft:air
+sleep 3
+> execute unless entity m14 run pbot spawn m14 30 101 40 minecraft:the_end survival
+sleep 3
+pace 0.2
+> execute in minecraft:the_end run setblock 4 101 4 minecraft:ice
+> execute in minecraft:the_end run setblock 5 101 4 minecraft:stone
+> execute in minecraft:the_end run setblock 6 101 4 minecraft:torch
+> execute in minecraft:the_end run setblock 4 101 12 minecraft:ice
+> execute in minecraft:the_end run setblock 5 101 12 minecraft:torch
+> execute in minecraft:the_end run setblock 4 101 20 minecraft:snow[layers=8]
+> execute in minecraft:the_end run setblock 5 101 20 minecraft:stone
+> execute in minecraft:the_end run setblock 6 101 20 minecraft:magma_block
+> execute in minecraft:the_end run setblock 4 101 28 minecraft:snow[layers=8]
+> execute in minecraft:the_end run setblock 5 101 28 minecraft:magma_block
+> execute in minecraft:the_end run setblock 24 101 4 minecraft:ice
+> execute in minecraft:the_end run setblock 25 101 4 salt:salt_block
+> execute in minecraft:the_end run setblock 24 101 12 minecraft:packed_ice
+> execute in minecraft:the_end run setblock 25 101 12 minecraft:stone
+> execute in minecraft:the_end run setblock 26 101 12 minecraft:lava
+> execute in minecraft:the_end run setblock 26 101 11 minecraft:stone
+> execute in minecraft:the_end run setblock 26 101 13 minecraft:stone
+> execute in minecraft:the_end run setblock 27 101 12 minecraft:stone
+> execute in minecraft:the_end run setblock 24 101 20 minecraft:packed_ice
+> execute in minecraft:the_end run setblock 25 101 20 minecraft:lava
+> execute in minecraft:the_end run setblock 25 101 19 minecraft:stone
+> execute in minecraft:the_end run setblock 25 101 21 minecraft:stone
+> execute in minecraft:the_end run setblock 26 101 20 minecraft:stone
+pace 2
+sleep 1
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> gamerule randomTickSpeed 1000
+> cdevtest tickwarp 4800
+waitlog verb=tickwarp end=done 600
+> gamerule randomTickSpeed 3
+> execute in minecraft:the_end if block 4 101 4 minecraft:ice run say SQ-MELT-14-torch2_ice
+> execute in minecraft:the_end unless block 4 101 12 minecraft:ice run say SQ-MELT-14-torch1_melted
+> execute in minecraft:the_end if block 4 101 20 minecraft:snow[layers=8] run say SQ-MELT-14-magma2_snow
+> execute in minecraft:the_end unless block 4 101 28 minecraft:snow run say SQ-MELT-14-magma1_snow_gone
+> execute in minecraft:the_end unless block 24 101 4 minecraft:ice run say SQ-MELT-14-salt_ice_melted
+> execute in minecraft:the_end if block 24 101 12 minecraft:packed_ice run say SQ-MELT-14-lava2_packed
+> execute in minecraft:the_end unless block 24 101 20 minecraft:packed_ice run say SQ-MELT-14-lava1_packed_stepped
+expect SQ-MELT-14-torch2_ice$
+expect SQ-MELT-14-torch1_melted$
+expect SQ-MELT-14-magma2_snow$
+expect SQ-MELT-14-magma1_snow_gone$
+expect SQ-MELT-14-salt_ice_melted$
+expect SQ-MELT-14-lava2_packed$
+expect SQ-MELT-14-lava1_packed_stepped$
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> pbot remove m14
+
+## SQ-MELT-15 | no ordinary fire in the End (G11): flint and steel, fire charge, setblock, lava spread refused; soul fire allowed; old fire goes out
+@group A
+@commands In the End (forceload), a survival bot or `execute as` a player: flint and steel on end stone; a fire charge from a dispenser at end stone; `setblock ~ ~1 ~ minecraft:fire` on netherrack placed there; a lava source beside planks for 5 minutes at `randomTickSpeed 100`; `setblock` `minecraft:soul_fire` on soul sand. Then `[melting] endNoFire = false` (restart), `setblock minecraft:fire` on netherrack, `endNoFire = true` again (restart), probe that block for 30 s. Overworld control: flint and steel on netherrack
+@pass End: no `minecraft:fire` block ever appears (`execute if block` false after each), the planks never burn; soul fire stays; the old fire is air within 2 s of the restart's first tick; Overworld fire lights; no ERR naming `EndFireMixin` and no mixin apply failure in latest.log
+@fails fire appears: `EndFireMixin` not applied (SRG `m_6933_`) or `refusesFire` dimension check; soul fire refused: the check reads a tag instead of `Blocks.FIRE`; old fire stays: the scheduled tick check in `Melting.onScheduledTick`
+@reviewed 2026-11-26
+# written 2026-11-26 (r1126q writer-5): the End half of melting.md 1 (no minecraft:fire in the End, endNoFire in Compat's toml since the wave 2 carve): `setblock`, flint and steel, a fire charge dispenser and lava beside planks refused, soul fire stays; then `endNoFire = false` (restart) lets a placed fire stand, `true` again (restart) clears it. The Overworld control is a fake player's flint and steel on netherrack at 2400 -61 2400. The old fire is checked on the first tick after the restart (the End chunk is forceloaded)
+> execute in minecraft:the_end run forceload add 0 0 63 47
+> gamerule doFireTick true
+> gamerule doMobSpawning false
+> gamerule randomTickSpeed 100
+> execute in minecraft:the_end run fill 0 100 0 63 100 47 minecraft:end_stone
+> execute in minecraft:the_end run fill 0 101 0 63 106 47 minecraft:air
+> forceload add 2400 2400 2415 2415
+sleep 3
+> execute unless entity m15 run pbot spawn m15 30 101 40 minecraft:the_end survival
+sleep 3
+> execute in minecraft:the_end run setblock 4 101 4 minecraft:fire
+> execute in minecraft:the_end run setblock 8 100 4 minecraft:soul_sand
+> execute in minecraft:the_end run setblock 8 101 4 minecraft:soul_fire
+> clear m15
+> pbot hold m15 minecraft:flint_and_steel 1
+> pbot use m15 12 100 4 up
+> execute in minecraft:the_end run setblock 16 101 4 minecraft:dispenser[facing=east]{Items:[{Slot:0b,id:"minecraft:fire_charge",Count:3b}]}
+> execute in minecraft:the_end run setblock 16 102 4 minecraft:redstone_block
+> execute in minecraft:the_end run setblock 20 101 4 minecraft:oak_planks
+> execute in minecraft:the_end run setblock 21 101 4 minecraft:lava
+> execute in minecraft:the_end run setblock 21 101 3 minecraft:glass
+> execute in minecraft:the_end run setblock 21 101 5 minecraft:glass
+> execute in minecraft:the_end run setblock 22 101 4 minecraft:glass
+> execute in minecraft:the_end run setblock 30 100 4 minecraft:netherrack
+sleep 2
+> execute in minecraft:the_end if block 4 101 4 minecraft:air run say SQ-MELT-15-setblock_refused
+> execute in minecraft:the_end if block 8 101 4 minecraft:soul_fire run say SQ-MELT-15-soul_fire_stays
+> execute in minecraft:the_end if block 12 101 4 minecraft:air run say SQ-MELT-15-flint_refused
+> execute in minecraft:the_end if block 17 101 4 minecraft:air run say SQ-MELT-15-charge_refused
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done 600
+> execute in minecraft:the_end if block 20 101 4 minecraft:oak_planks run say SQ-MELT-15-planks_stay
+> setblock 2400 -61 2400 minecraft:netherrack
+> cdevtest use 2400 -61 2400 held=minecraft:flint_and_steel face=up
+> cdevtest state 2400 -60 2400
+waitlog verb=state .*done=1 30
+expect SQ-MELT-15-setblock_refused$
+expect SQ-MELT-15-soul_fire_stays$
+expect SQ-MELT-15-flint_refused$
+expect SQ-MELT-15-charge_refused$
+expect SQ-MELT-15-planks_stay$
+expect verb=state pos=2400,-60,2400 state="?minecraft:fire
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml melting endNoFire false
+restart
+sleep 10
+> execute in minecraft:the_end run forceload add 0 0 63 47
+sleep 3
+> execute in minecraft:the_end run setblock 30 101 4 minecraft:fire
+sleep 2
+> execute in minecraft:the_end if block 30 101 4 minecraft:fire run say SQ-MELT-15-fire_allowed_when_off
+expect SQ-MELT-15-fire_allowed_when_off$
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml melting endNoFire true
+restart
+sleep 10
+> execute in minecraft:the_end run forceload add 0 0 63 47
+sleep 3
+> execute in minecraft:the_end if block 30 101 4 minecraft:air run say SQ-MELT-15-old_fire_gone
+expect SQ-MELT-15-old_fire_gone$
+bootreject EndFireMixin.*(error|failed|exception)|Mixin apply failed
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> execute in minecraft:the_end run fill 0 100 0 63 106 47 minecraft:air
+
+## SQ-MELT-16 | magma-like blocks (G11): Molten Nether Bricks melt snow like magma
+@group A
+@commands Boot log: `[melting] random ticks on for N extra blocks` (10 with Immersive Weathering and Architect's Palette) and `[melting] tags:` (magma 2). `architects_palette:molten_nether_bricks` on stone; `minecraft:snow[layers=4]` placed 2 away; `minecraft:snow[layers=8]` 3 away; `minecraft:packed_ice` 2 away. Probe every 20 s for 5 minutes
+@pass the snow at 2 is air at once; the snow at 3 loses layers one at a time; the packed ice -> ice within about 10 minutes (slow chance, slowMagmaRange 2); the source-driven fire line of the boot log names the bricks (light 3)
+@fails snow at 2 kept: the bricks are not in the magma tag (`architects_palette` guard) or not random ticking (`extraRandomTickBlocks` in the instance toml is the old list)
+@reviewed 2026-11-26
+# written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; snow 2 away goes at once, so it is read after 1200 ticks
+> forceload add 2192 2192 2300 2230
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> gamerule randomTickSpeed 3
+sleep 3
+> execute unless entity m16 run pbot spawn m16 2210 -60 2206 minecraft:overworld survival
+sleep 3
+pace 0.2
+> setblock 2200 -61 2200 architects_palette:molten_nether_bricks
+> setblock 2202 -61 2200 minecraft:snow[layers=4]
+> setblock 2202 -60 2200 minecraft:glass
+> setblock 2197 -61 2200 minecraft:snow[layers=8]
+> setblock 2197 -60 2200 minecraft:glass
+> setblock 2200 -61 2202 minecraft:packed_ice
+> setblock 2200 -60 2202 minecraft:glass
+pace 2
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> gamerule randomTickSpeed 1000
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 600
+> execute if block 2202 -61 2200 minecraft:air run say SQ-MELT-16-snow2_air
+> cdevtest tickwarp 9000
+waitlog verb=tickwarp end=done 600
+> gamerule randomTickSpeed 3
+> execute unless block 2197 -61 2200 minecraft:snow[layers=8] run say SQ-MELT-16-snow3_melting
+> execute unless block 2200 -61 2202 minecraft:packed_ice run say SQ-MELT-16-packed_stepped
+expect SQ-MELT-16-snow2_air$
+expect SQ-MELT-16-snow3_melting$
+expect SQ-MELT-16-packed_stepped$
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> pbot remove m16
+
+## SQ-MELT-17 | frozen decor (E1): snowy stone blocks melt into the plain block, same shape and facing
+@group A
+@commands A torch 2 from each, lit room: `immersive_weathering:snowy_stone_stairs[facing=east,half=top]`, `immersive_weathering:snowy_cobblestone_slab[type=top]`, `immersive_weathering:snowy_stone_brick_wall` between two stone brick walls, `immersive_weathering:snowy_stone_vertical_slab` (any type but the default), `immersive_weathering:snowy_chiseled_stone_bricks`. Probe each with `cdevtest state` every 20 s for 3 minutes
+@pass `minecraft:stone_stairs[facing=east,half=top]`, `minecraft:cobblestone_slab[type=top]`, `minecraft:stone_brick_wall` keeping its side connections, `quark:stone_vertical_slab` with the same type, `minecraft:chiseled_stone_bricks`; none becomes air or a full block
+@fails full stone where the stairs were: the stairs passed their random tick to the base state (`onRandomTick` same-state check); air: `meltProducts` row missing in the instance toml (old list) or the product mod absent; default facing: `withShared`
+@reviewed 2026-11-28
+# written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build
+> forceload add 2192 2192 2300 2230
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> gamerule randomTickSpeed 3
+sleep 3
+> execute unless entity m17 run pbot spawn m17 2230 -60 2206 minecraft:overworld survival
+sleep 3
+pace 0.2
+> setblock 2200 -61 2200 immersive_weathering:snowy_stone_stairs[facing=east,half=top]
+> setblock 2202 -61 2200 minecraft:torch
+> setblock 2212 -61 2200 immersive_weathering:snowy_cobblestone_slab[type=top]
+> setblock 2214 -61 2200 minecraft:torch
+> setblock 2224 -61 2200 immersive_weathering:snowy_stone_vertical_slab[type=east]
+> setblock 2226 -61 2200 minecraft:torch
+> setblock 2236 -61 2200 immersive_weathering:snowy_chiseled_stone_bricks
+> setblock 2238 -61 2200 minecraft:torch
+> setblock 2247 -61 2200 minecraft:stone_brick_wall
+> setblock 2249 -61 2200 minecraft:stone_brick_wall
+> setblock 2248 -61 2200 immersive_weathering:snowy_stone_brick_wall
+> setblock 2248 -61 2202 minecraft:torch
+pace 2
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> cdevtest state 2248 -61 2200
+waitlog verb=state pos=2248,-61,2200 .*snowy_stone_brick_wall\[ 30
+capture WE0 verb=state pos=2248,-61,2200 .*snowy_stone_brick_wall\[east=(\w+)
+capture WW0 verb=state pos=2248,-61,2200 .*snowy_stone_brick_wall\[.*west=(\w+)
+# rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL was a missed random tick (tickwarp at randomTickSpeed 1000 did not reach the target), so the melt step is `cdevtest randomtick` on the cell box (no player needed, N random ticks per block) (MELT-17 also reads the wall's sides before the melt: the plain wall must keep exactly those, the row had assumed low on both)
+> cdevtest randomtick 2192 -62 2199 2300 -60 2213 2000
+waitlog \[cdevtest\] verb=randomtick .*done=1 180
+> execute if block 2200 -61 2200 minecraft:stone_stairs[facing=east,half=top] run say SQ-MELT-17-stairs
+> execute if block 2212 -61 2200 minecraft:cobblestone_slab[type=top] run say SQ-MELT-17-cobslab
+> execute if block 2224 -61 2200 quark:stone_vertical_slab[type=east] run say SQ-MELT-17-vslab
+> execute if block 2236 -61 2200 minecraft:chiseled_stone_bricks run say SQ-MELT-17-chiseled
+> execute if block 2248 -61 2200 minecraft:stone_brick_wall[east={WE0},west={WW0}] run say SQ-MELT-17-wall
+expect SQ-MELT-17-stairs$
+expect SQ-MELT-17-cobslab$
+expect SQ-MELT-17-vslab$
+expect SQ-MELT-17-chiseled$
+expect SQ-MELT-17-wall$
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> pbot remove m17
+
+## SQ-MELT-18 | frozen decor (E1): frosty glass, pane, grass, fern, frost, thin ice, icicle
+@group A
+@commands A torch 2 from each: `immersive_weathering:frosty_glass`, `immersive_weathering:frosty_glass_pane` between two glass blocks, `immersive_weathering:frosty_grass` and `frosty_fern` on grass blocks, `immersive_weathering:frost` on a stone wall face, `immersive_weathering:thin_ice` on water, `immersive_weathering:icicle` hanging from stone. In the Nether: `immersive_weathering:thin_ice` on netherrack, no source. Probe every 20 s for 4 minutes
+@pass `minecraft:glass`, `minecraft:glass_pane` (connected east and west), `minecraft:grass`, `minecraft:fern`, frost -> air, thin ice -> `minecraft:water[level=0]`, icicle -> air; Nether thin ice -> air
+@fails a block unchanged: it does not random tick and no source tick found it (frost and icicle: check `isRandomlyTicking`; add to `extraRandomTickBlocks`); thin ice -> air in the Overworld: water rule in `productOf`
+@reviewed 2026-11-28
+# written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; thin ice sits on a water block, the Nether control has no source
+# r1128g fix 2026-11-28: own cells at z 2236 and 2248 (was 2200 and 2212, shared with SQ-MELT-11 and -20); the icicle hangs in the air layer (stone -59, icicle -60, torch -60): at -61 it sat in the grass layer under stone with block light 0, and a torch melts only where its block light reaches
+> forceload add 2192 2228 2300 2256
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> gamerule randomTickSpeed 3
+sleep 3
+> execute unless entity m18 run pbot spawn m18 2230 -60 2242 minecraft:overworld survival
+sleep 3
+pace 0.2
+> setblock 2200 -61 2236 immersive_weathering:frosty_glass
+> setblock 2202 -61 2236 minecraft:torch
+> setblock 2211 -61 2236 minecraft:glass
+> setblock 2213 -61 2236 minecraft:glass
+> setblock 2212 -61 2236 immersive_weathering:frosty_glass_pane
+> setblock 2212 -61 2238 minecraft:torch
+> setblock 2224 -62 2236 minecraft:grass_block
+> setblock 2224 -61 2236 immersive_weathering:frosty_grass
+> setblock 2226 -61 2236 minecraft:torch
+> setblock 2236 -62 2236 minecraft:grass_block
+> setblock 2236 -61 2236 immersive_weathering:frosty_fern
+> setblock 2238 -61 2236 minecraft:torch
+> setblock 2200 -61 2247 minecraft:stone
+> setblock 2200 -61 2248 immersive_weathering:frost[north=true]
+> setblock 2202 -61 2248 minecraft:torch
+> setblock 2212 -62 2248 minecraft:water
+> setblock 2212 -61 2248 immersive_weathering:thin_ice
+> setblock 2214 -61 2248 minecraft:torch
+> setblock 2224 -59 2248 minecraft:stone
+> setblock 2224 -60 2248 immersive_weathering:icicle[thickness=tip,vertical_direction=down]
+> setblock 2226 -60 2248 minecraft:torch
+pace 2
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+# rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL was a missed random tick (tickwarp at randomTickSpeed 1000 did not reach the target), so the melt step is `cdevtest randomtick` on the cell box (no player needed, N random ticks per block)
+> cdevtest randomtick 2192 -62 2235 2300 -59 2249 2000
+waitlog \[cdevtest\] verb=randomtick .*done=1 180
+# r1128g judge: slow-tier ice and the icicle have no random tick; the source only schedules their melt tick (100 ticks apart, 5% for the slow tier), and cdevtest randomtick advances no game time, so the 2026-11-28 rewrite never reached them (tickwarp did on 2026-11-26): run game ticks too
+> cdevtest tickwarp 6000
+waitlog verb=tickwarp end=done 600
+> execute if block 2200 -61 2236 minecraft:glass run say SQ-MELT-18-glass
+> execute if block 2212 -61 2236 minecraft:glass_pane[east=true,west=true] run say SQ-MELT-18-pane
+> execute if block 2224 -61 2236 minecraft:grass run say SQ-MELT-18-grass
+> execute if block 2236 -61 2236 minecraft:fern run say SQ-MELT-18-fern
+> execute if block 2200 -61 2248 minecraft:air run say SQ-MELT-18-frost
+> execute if block 2212 -61 2248 minecraft:water[level=0] run say SQ-MELT-18-thin_ice
+> execute if block 2224 -60 2248 minecraft:air run say SQ-MELT-18-icicle
+> execute in minecraft:the_nether run forceload add 0 0 31 31
+> execute in minecraft:the_nether run fill 0 128 0 31 128 31 minecraft:stone
+> execute in minecraft:the_nether run fill 0 129 0 31 133 31 minecraft:air
+> execute unless entity m18n run pbot spawn m18n 8 129 24 minecraft:the_nether survival
+sleep 3
+> execute in minecraft:the_nether run setblock 4 129 4 immersive_weathering:thin_ice
+> execute in minecraft:the_nether run cdevtest randomtick 0 128 0 31 130 31 1500
+waitlog \[cdevtest\] verb=randomtick .*done=1 120
+> execute in minecraft:the_nether if block 4 129 4 minecraft:air run say SQ-MELT-18-nether_thin_ice
+expect SQ-MELT-18-glass$
+expect SQ-MELT-18-pane$
+expect SQ-MELT-18-grass$
+expect SQ-MELT-18-fern$
+expect SQ-MELT-18-frost$
+expect SQ-MELT-18-thin_ice$
+expect SQ-MELT-18-icicle$
+expect SQ-MELT-18-nether_thin_ice$
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> pbot remove m18
+> pbot remove m18n
+
+## SQ-MELT-19 | frozen decor (E1): snow bricks melt at a quarter of snow's pace and vanish in the Nether; coarse snow melts into gravel
+@group A
+@commands 16 `immersive_weathering:snow_bricks` and 16 `minecraft:snow_block` in two rows, each block with its own torch 2 away; 4 `architects_palette:coarse_snow` with torches 2 away. A 60-tick burst at randomTickSpeed 410 (about 6 random ticks per block, each rolling the melt; no scheduled melt tick is due before 75 ticks), then count the remaining snow bricks and snow blocks; then the long warp for the end state. In the Nether: place a snow brick slab and a coarse snow block by `setblock`
+@pass after the burst at least 4 of 16 snow bricks and at most 5 of 16 snow blocks left (melting.md: blocks roll `meltChance` 0.4, bricks 0.4 x `sluggishMeltFactor` 0.25 = 0.1; with 6 rolls a block stays with chance e^-2.4 = 0.09, a brick e^-0.6 = 0.55, so the check passes about 99.4 % of the time and passes about 5 % if `sluggish` is empty); snow bricks -> air; coarse snow -> `minecraft:gravel`; Nether snow brick slab air at once (fizz), Nether coarse snow -> gravel within about 1 minute
+@fails bricks as fast as blocks: `sluggish` tag empty; coarse snow -> air: `meltProducts` row missing
+@reviewed 2026-11-29
+# written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; sluggish check at 600 ticks (blocks roll 0.4, bricks 0.1 per melt tick: sixteen would be a bigger sample, eight give a margin of 3), then the end state at 12000
+> forceload add 2192 2192 2300 2340
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> gamerule randomTickSpeed 3
+sleep 3
+> execute unless entity m19 run pbot spawn m19 2224 -60 2220 minecraft:overworld survival
+sleep 3
+pace 0.2
+> setblock 2200 -61 2300 immersive_weathering:snow_bricks
+> setblock 2200 -60 2300 minecraft:glass
+> setblock 2202 -61 2300 minecraft:torch
+> setblock 2200 -61 2312 minecraft:snow_block
+> setblock 2200 -60 2312 minecraft:glass
+> setblock 2202 -61 2312 minecraft:torch
+> setblock 2206 -61 2300 immersive_weathering:snow_bricks
+> setblock 2206 -60 2300 minecraft:glass
+> setblock 2208 -61 2300 minecraft:torch
+> setblock 2206 -61 2312 minecraft:snow_block
+> setblock 2206 -60 2312 minecraft:glass
+> setblock 2208 -61 2312 minecraft:torch
+> setblock 2212 -61 2300 immersive_weathering:snow_bricks
+> setblock 2212 -60 2300 minecraft:glass
+> setblock 2214 -61 2300 minecraft:torch
+> setblock 2212 -61 2312 minecraft:snow_block
+> setblock 2212 -60 2312 minecraft:glass
+> setblock 2214 -61 2312 minecraft:torch
+> setblock 2218 -61 2300 immersive_weathering:snow_bricks
+> setblock 2218 -60 2300 minecraft:glass
+> setblock 2220 -61 2300 minecraft:torch
+> setblock 2218 -61 2312 minecraft:snow_block
+> setblock 2218 -60 2312 minecraft:glass
+> setblock 2220 -61 2312 minecraft:torch
+> setblock 2224 -61 2300 immersive_weathering:snow_bricks
+> setblock 2224 -60 2300 minecraft:glass
+> setblock 2226 -61 2300 minecraft:torch
+> setblock 2224 -61 2312 minecraft:snow_block
+> setblock 2224 -60 2312 minecraft:glass
+> setblock 2226 -61 2312 minecraft:torch
+> setblock 2230 -61 2300 immersive_weathering:snow_bricks
+> setblock 2230 -60 2300 minecraft:glass
+> setblock 2232 -61 2300 minecraft:torch
+> setblock 2230 -61 2312 minecraft:snow_block
+> setblock 2230 -60 2312 minecraft:glass
+> setblock 2232 -61 2312 minecraft:torch
+> setblock 2236 -61 2300 immersive_weathering:snow_bricks
+> setblock 2236 -60 2300 minecraft:glass
+> setblock 2238 -61 2300 minecraft:torch
+> setblock 2236 -61 2312 minecraft:snow_block
+> setblock 2236 -60 2312 minecraft:glass
+> setblock 2238 -61 2312 minecraft:torch
+> setblock 2242 -61 2300 immersive_weathering:snow_bricks
+> setblock 2242 -60 2300 minecraft:glass
+> setblock 2244 -61 2300 minecraft:torch
+> setblock 2242 -61 2312 minecraft:snow_block
+> setblock 2242 -60 2312 minecraft:glass
+> setblock 2244 -61 2312 minecraft:torch
+> setblock 2248 -61 2300 immersive_weathering:snow_bricks
+> setblock 2248 -60 2300 minecraft:glass
+> setblock 2250 -61 2300 minecraft:torch
+> setblock 2248 -61 2312 minecraft:snow_block
+> setblock 2248 -60 2312 minecraft:glass
+> setblock 2250 -61 2312 minecraft:torch
+> setblock 2254 -61 2300 immersive_weathering:snow_bricks
+> setblock 2254 -60 2300 minecraft:glass
+> setblock 2256 -61 2300 minecraft:torch
+> setblock 2254 -61 2312 minecraft:snow_block
+> setblock 2254 -60 2312 minecraft:glass
+> setblock 2256 -61 2312 minecraft:torch
+> setblock 2260 -61 2300 immersive_weathering:snow_bricks
+> setblock 2260 -60 2300 minecraft:glass
+> setblock 2262 -61 2300 minecraft:torch
+> setblock 2260 -61 2312 minecraft:snow_block
+> setblock 2260 -60 2312 minecraft:glass
+> setblock 2262 -61 2312 minecraft:torch
+> setblock 2266 -61 2300 immersive_weathering:snow_bricks
+> setblock 2266 -60 2300 minecraft:glass
+> setblock 2268 -61 2300 minecraft:torch
+> setblock 2266 -61 2312 minecraft:snow_block
+> setblock 2266 -60 2312 minecraft:glass
+> setblock 2268 -61 2312 minecraft:torch
+> setblock 2272 -61 2300 immersive_weathering:snow_bricks
+> setblock 2272 -60 2300 minecraft:glass
+> setblock 2274 -61 2300 minecraft:torch
+> setblock 2272 -61 2312 minecraft:snow_block
+> setblock 2272 -60 2312 minecraft:glass
+> setblock 2274 -61 2312 minecraft:torch
+> setblock 2278 -61 2300 immersive_weathering:snow_bricks
+> setblock 2278 -60 2300 minecraft:glass
+> setblock 2280 -61 2300 minecraft:torch
+> setblock 2278 -61 2312 minecraft:snow_block
+> setblock 2278 -60 2312 minecraft:glass
+> setblock 2280 -61 2312 minecraft:torch
+> setblock 2284 -61 2300 immersive_weathering:snow_bricks
+> setblock 2284 -60 2300 minecraft:glass
+> setblock 2286 -61 2300 minecraft:torch
+> setblock 2284 -61 2312 minecraft:snow_block
+> setblock 2284 -60 2312 minecraft:glass
+> setblock 2286 -61 2312 minecraft:torch
+> setblock 2290 -61 2300 immersive_weathering:snow_bricks
+> setblock 2290 -60 2300 minecraft:glass
+> setblock 2292 -61 2300 minecraft:torch
+> setblock 2290 -61 2312 minecraft:snow_block
+> setblock 2290 -60 2312 minecraft:glass
+> setblock 2292 -61 2312 minecraft:torch
+> setblock 2200 -61 2324 architects_palette:coarse_snow
+> setblock 2200 -60 2324 minecraft:glass
+> setblock 2202 -61 2324 minecraft:torch
+> setblock 2206 -61 2324 architects_palette:coarse_snow
+> setblock 2206 -60 2324 minecraft:glass
+> setblock 2208 -61 2324 minecraft:torch
+> setblock 2212 -61 2324 architects_palette:coarse_snow
+> setblock 2212 -60 2324 minecraft:glass
+> setblock 2214 -61 2324 minecraft:torch
+> setblock 2218 -61 2324 architects_palette:coarse_snow
+> setblock 2218 -60 2324 minecraft:glass
+> setblock 2220 -61 2324 minecraft:torch
+pace 2
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+# BF-FIX judge-2a3 r1126q2a: at randomTickSpeed 1000 the random ticks (about 146 per block in 600 ticks) also roll the melt, so both bricks and blocks read 0 (melting.md: melt ticks about every 5 s plus random ticks); the 600-tick window runs at the default speed (about 6 melt ticks: blocks 0.4 per tick, bricks 0.1) and the speed goes up for the long warp
+# 2026-11-29 redesign (r1129cmr BATCH-FAULT: 600 ticks at speed 3 found only about a third of the targets, since a
+# torch does not random tick and a target is found by its own random tick, about 1365 ticks on average, melting.md 2):
+# a 60-tick burst at randomTickSpeed 410 gives each block about 6 random ticks, each finding the torch and rolling the
+# melt, before the first scheduled melt tick (75 to 125 ticks after finding); 16 of each for the sample size
+> gamerule randomTickSpeed 410
+> cdevtest tickwarp 60
+waitlog verb=tickwarp end=done 600
+> gamerule randomTickSpeed 3
+> cdevtest count 2198 -61 2300 2296 -61 2300 immersive_weathering:snow_bricks
+waitlog verb=count block=immersive_weathering:snow_bricks n=\d+ 30
+capture BR1 verb=count block=immersive_weathering:snow_bricks n=(\d+)
+> cdevtest count 2198 -61 2312 2296 -61 2312 minecraft:snow_block
+waitlog verb=count block=minecraft:snow_block n=\d+ 30
+capture BL1 verb=count block=minecraft:snow_block n=(\d+)
+shell python3 -c "import sys; print('after the 60-tick burst bricks', {BR1}, 'of 16, blocks', {BL1}, 'of 16'); sys.exit(0 if {BR1} >= 4 and {BL1} <= 5 else 1)"
+> gamerule randomTickSpeed 1000
+> cdevtest tickwarp 11940
+waitlog verb=tickwarp end=done 600
+> gamerule randomTickSpeed 3
+> cdevtest count 2198 -61 2300 2296 -61 2300 immersive_weathering:snow_bricks
+waitlog verb=count block=immersive_weathering:snow_bricks n=\d+ 30
+capture BR2 verb=count block=immersive_weathering:snow_bricks n=(\d+)
+> cdevtest count 2198 -61 2324 2250 -61 2324 minecraft:gravel
+waitlog verb=count block=minecraft:gravel n=\d+ 30
+capture GR verb=count block=minecraft:gravel n=(\d+)
+> cdevtest count 2198 -61 2324 2250 -61 2324 architects_palette:coarse_snow
+waitlog verb=count block=architects_palette:coarse_snow n=\d+ 30
+capture CS verb=count block=architects_palette:coarse_snow n=(\d+)
+shell python3 -c "import sys; print('after 12000 ticks bricks', {BR2}, 'gravel', {GR}, 'coarse snow left', {CS}); sys.exit(0 if {BR2} == 0 and {GR} >= 4 and {CS} == 0 else 1)"
+> execute in minecraft:the_nether run forceload add 0 0 31 31
+> execute in minecraft:the_nether run fill 0 128 0 31 128 31 minecraft:stone
+> execute in minecraft:the_nether run fill 0 129 0 31 133 31 minecraft:air
+> execute unless entity m19n run pbot spawn m19n 8 129 24 minecraft:the_nether survival
+sleep 3
+> execute in minecraft:the_nether run setblock 4 129 4 immersive_weathering:snow_brick_slab
+> execute in minecraft:the_nether run setblock 8 129 4 architects_palette:coarse_snow
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done 600
+> execute in minecraft:the_nether if block 4 129 4 minecraft:air run say SQ-MELT-19-nether_slab_air
+> execute in minecraft:the_nether if block 8 129 4 minecraft:gravel run say SQ-MELT-19-nether_coarse_gravel
+expect SQ-MELT-19-nether_slab_air$
+expect SQ-MELT-19-nether_coarse_gravel$
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> pbot remove m19
+> pbot remove m19n
+
+## SQ-MELT-20 | Architect's Palette packed ice (E1): full blocks -> ice, shaped -> air, from lava, magma and salt only; frozen prismarine never melts
+@group A
+@commands Lava 2 away from each (stone gap): `architects_palette:polished_packed_ice`, `chiseled_packed_ice`, `packed_ice_pillar[axis=x]`, `polished_packed_ice_slab`, `polished_packed_ice_stairs`, `polished_packed_ice_wall`, `polished_packed_ice_vertical_slab`; a torch touching a second polished packed ice; a salt dispenser facing a third polished packed ice and one facing a polished packed ice slab; Philips Ruins frozen prismarine (if loaded) with lava touching. Probe every 60 s for 15 minutes
+@pass the three full blocks -> `minecraft:ice`; the four shaped blocks -> air (or water if waterlogged was kept, not expected); torch spot unchanged; dispenser: full block -> ice at once, slab -> air at once; frozen prismarine unchanged
+@fails shaped blocks -> ice: they matched a `slowSteps` row; nothing changes: the `*packed_ice*` glob missed (`[melting] tags` slow count should be 11 with IW and AP)
+@reviewed 2026-11-28
+# written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; dispenser items are salt dust (the standard salt)
+# r1128g fix 2026-11-28: own cells at z 2272 and 2284 (was 2200 and 2212, shared with SQ-MELT-11 and -18 in one world, so later rows overwrote the evidence); forceload and randomtick box follow
+> forceload add 2192 2264 2300 2292
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> gamerule randomTickSpeed 3
+sleep 3
+> execute unless entity m20 run pbot spawn m20 2230 -60 2278 minecraft:overworld survival
+sleep 3
+pace 0.2
+> setblock 2200 -61 2272 architects_palette:polished_packed_ice
+> setblock 2201 -61 2272 minecraft:stone
+> setblock 2202 -61 2272 minecraft:lava
+> setblock 2202 -61 2271 minecraft:glass
+> setblock 2202 -61 2273 minecraft:glass
+> setblock 2203 -61 2272 minecraft:glass
+> setblock 2212 -61 2272 architects_palette:chiseled_packed_ice
+> setblock 2213 -61 2272 minecraft:stone
+> setblock 2214 -61 2272 minecraft:lava
+> setblock 2214 -61 2271 minecraft:glass
+> setblock 2214 -61 2273 minecraft:glass
+> setblock 2215 -61 2272 minecraft:glass
+> setblock 2224 -61 2272 architects_palette:packed_ice_pillar[axis=x]
+> setblock 2225 -61 2272 minecraft:stone
+> setblock 2226 -61 2272 minecraft:lava
+> setblock 2226 -61 2271 minecraft:glass
+> setblock 2226 -61 2273 minecraft:glass
+> setblock 2227 -61 2272 minecraft:glass
+> setblock 2236 -61 2272 architects_palette:polished_packed_ice_slab
+> setblock 2237 -61 2272 minecraft:stone
+> setblock 2238 -61 2272 minecraft:lava
+> setblock 2238 -61 2271 minecraft:glass
+> setblock 2238 -61 2273 minecraft:glass
+> setblock 2239 -61 2272 minecraft:glass
+> setblock 2248 -61 2272 architects_palette:polished_packed_ice_stairs
+> setblock 2249 -61 2272 minecraft:stone
+> setblock 2250 -61 2272 minecraft:lava
+> setblock 2250 -61 2271 minecraft:glass
+> setblock 2250 -61 2273 minecraft:glass
+> setblock 2251 -61 2272 minecraft:glass
+> setblock 2260 -61 2272 architects_palette:polished_packed_ice_wall
+> setblock 2261 -61 2272 minecraft:stone
+> setblock 2262 -61 2272 minecraft:lava
+> setblock 2262 -61 2271 minecraft:glass
+> setblock 2262 -61 2273 minecraft:glass
+> setblock 2263 -61 2272 minecraft:glass
+> setblock 2272 -61 2272 architects_palette:polished_packed_ice_vertical_slab
+> setblock 2273 -61 2272 minecraft:stone
+> setblock 2274 -61 2272 minecraft:lava
+> setblock 2274 -61 2271 minecraft:glass
+> setblock 2274 -61 2273 minecraft:glass
+> setblock 2275 -61 2272 minecraft:glass
+> setblock 2200 -61 2284 architects_palette:polished_packed_ice
+> setblock 2201 -61 2284 minecraft:torch
+> setblock 2212 -61 2284 minecraft:dispenser[facing=east]{Items:[{Slot:0b,id:"vintagedelight:salt_dust",Count:4b}]}
+> setblock 2213 -61 2284 architects_palette:polished_packed_ice
+> setblock 2224 -61 2284 minecraft:dispenser[facing=east]{Items:[{Slot:0b,id:"vintagedelight:salt_dust",Count:4b}]}
+> setblock 2225 -61 2284 architects_palette:polished_packed_ice_slab
+pace 2
+reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> setblock 2212 -60 2284 minecraft:redstone_block
+> setblock 2224 -60 2284 minecraft:redstone_block
+sleep 3
+> execute if block 2213 -61 2284 minecraft:ice run say SQ-MELT-20-dispenser_full_ice
+> execute if block 2225 -61 2284 minecraft:air run say SQ-MELT-20-dispenser_slab_air
+# rewritten 2026-11-28 (r1126q I26, plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL was a missed random tick (tickwarp at randomTickSpeed 1000 did not reach the target), so the melt step is `cdevtest randomtick` on the cell box (no player needed, N random ticks per block)
+> cdevtest randomtick 2192 -62 2271 2300 -60 2285 3000
+waitlog \[cdevtest\] verb=randomtick .*done=1 180
+# r1128g judge: slow-tier ice and the icicle have no random tick; the source only schedules their melt tick (100 ticks apart, 5% for the slow tier), and cdevtest randomtick advances no game time, so the 2026-11-28 rewrite never reached them (tickwarp did on 2026-11-26): run game ticks too
+# r1129g fix 2026-11-29: shaped AP packed ice steps on slowMeltChance 0.05 per roll, one roll about every 100 ticks (melting.md), so 6000 ticks left each block a 4.6 % chance of no step (one of the 7 missed in each r1129g run: wall, then slab); 24000 ticks = about 240 rolls
+> cdevtest tickwarp 24000
+waitlog verb=tickwarp end=done 600
+> execute if block 2200 -61 2272 minecraft:ice run say SQ-MELT-20-polished
+> execute if block 2200 -61 2272 minecraft:water run say SQ-MELT-20-polished
+> execute if block 2212 -61 2272 minecraft:ice run say SQ-MELT-20-chiseled
+> execute if block 2212 -61 2272 minecraft:water run say SQ-MELT-20-chiseled
+> execute if block 2224 -61 2272 minecraft:ice run say SQ-MELT-20-pillar
+> execute if block 2224 -61 2272 minecraft:water run say SQ-MELT-20-pillar
+> execute if block 2236 -61 2272 minecraft:air run say SQ-MELT-20-slab
+> execute if block 2248 -61 2272 minecraft:air run say SQ-MELT-20-stairs
+> execute if block 2260 -61 2272 minecraft:air run say SQ-MELT-20-wall
+# r1129g: the wall cell alone stayed unmelted once (2026-11-29, Compat 1b3c60f03); read its state for the evidence
+> cdevtest state 2260 -61 2272
+> execute if block 2272 -61 2272 minecraft:air run say SQ-MELT-20-vslab
+> execute if block 2200 -61 2284 architects_palette:polished_packed_ice run say SQ-MELT-20-torch_unchanged
+expect SQ-MELT-20-dispenser_full_ice$
+expect SQ-MELT-20-dispenser_slab_air$
+expect SQ-MELT-20-polished$
+expect SQ-MELT-20-chiseled$
+expect SQ-MELT-20-pillar$
+expect SQ-MELT-20-slab$
+expect SQ-MELT-20-stairs$
+expect SQ-MELT-20-wall$
+expect SQ-MELT-20-vslab$
+expect SQ-MELT-20-torch_unchanged$
+reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
+> pbot remove m20
+
+## CQ-MELT-01 | "Saltable" tooltip on frozen decor
+@group client
+@commands Join the scratch server; hover Snowy Stone Bricks, Frosty Glass, Snow Bricks, Coarse Snow, Polished Packed Ice, Thin Ice, Blue Ice, Permafrost
+@pass a gray "Saltable" line on the first six; none on Blue Ice and Permafrost
+@fails no line on the decor: the client copy of `#creativecompat:melting/saltable` lacks them (the `immersive_weathering` / `architects_palette` guard in `melting_tags.js`)
+@draft runnable steps not written yet; the next runner writes them from @commands
+
+@@section 4
+@@title SQ-MELT / CQ-MELT wave 2 carve: melting moved to Creative Compat, config and tag carry-over, 2026-11-24 ([melting.md](../melting.md) 4; [plan_wave2_publish.md](../plan_wave2_publish.md) W2-8; TODO `creative-common-publish #17`)
+@@date 2026-11-24
+@@jars creativecommon creativecompat creativedelight
+@@sources feature_writeup/melting.md feature_writeup/plan_wave2_publish.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting kubejs/data/creativecompat/kubejs/tags/melting_tags.js kubejs/data/creativecompat/kubejs/tags/blocktags.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/FallingLayers.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/SnowLayers.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/BiomeMeltMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/EndFireMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/MeltingBlockStateMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/RareIceLightMeltMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/RareIceNoInsertMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/VanillaLightMeltMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmFallingSnowMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmGameruleDefaultsMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmGrassSpreadMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmHooksMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmLookOptionsMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmLookSaveMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmRenderMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmSnowCollisionMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmSnowPlaceLookMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmUseMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/SrmWorldTickMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/IwSnowMeltSrmMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CalendarMixinPlugin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CalendarConfig.java development/creativeCalendar/src/main/resources/creativecalendar.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft/SaltLayerRandomTickMixin.java development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
+@@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java
+@@text Creative Common and Creative Compat built 2026-11-24 (wave 2 carve). `[melting]` now lives in `config/creativecompat-common.toml`; tags are `#creativecompat:melting/*`; Compat's `MovedKeys` copies an old `[melting]` from `creativecommon-common.toml` at construction. Fixtures: `tools/scratch_query/fixtures/wave2_carry/`. Group A superflat.
+@@table
+## SQ-MELT-21 | carry-over, merge: old Common [melting] copied into an existing Compat toml without [melting]
+@group A (full pack, fixture tomls)
+@commands before boot put `old_creativecommon-common.toml` (saltRange 2, endNoFire false) as `config/creativecommon-common.toml` and `compat_without_melting.toml` as `config/creativecompat-common.toml`; boot; read both files and the log
+@pass `config/creativecompat-common.toml` `[melting]` has saltRange = 2 and endNoFire = false; `config/creativecommon-common.toml` has no `[melting]` after the boot; latest.log has `[swaps] config sections [melting] merged`; no WARN naming `[melting]`; no `Missing`, `missing registry` or `unknown` line naming `creativecommon:glass_shards` or `creativecommon:melting`
+@fails `MovedKeys.mergeSections` in Compat (runs before the config registers); Common still declaring `[melting]` (should have dropped it); a loot modifier id left in a saved list
+@modset none
+@reviewed 2026-11-25
+# r1124gate (2026-11-24, runner-4): self-contained; the pack copies are kept as *.melt21bak and put back at the end
+# (Common's config watcher reloads them on the running server). Fixtures: tools/scratch_query/fixtures/wave2_carry/.
+edit cp config/creativecommon-common.toml config/creativecommon-common.toml.melt21bak; cp config/creativecompat-common.toml config/creativecompat-common.toml.melt21bak; cp "$INST/tools/scratch_query/fixtures/wave2_carry/old_creativecommon-common.toml" config/creativecommon-common.toml && cp "$INST/tools/scratch_query/fixtures/wave2_carry/compat_without_melting.toml" config/creativecompat-common.toml && ! grep -qE "^[[:space:]]*\[melting" config/creativecompat-common.toml
+restart
+bootexpect \[swaps\] config sections \[melting\] merged from creativecommon-common\.toml into creativecompat-common\.toml
+bootreject \[swaps\] config sections \[melting\] carried over
+bootreject still has sections that moved|could not (merge|carry) config sections
+bootreject WARN\].*\[melting\]
+bootreject ^(?=.*([Mm]issing|[Uu]nknown)).*creativecommon:(glass_shards|melting)
+shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativecompat-common.toml | grep -E "^[[:space:]]*(saltRange|fireRange|meltChance|endNoFire|enabled) ="
+shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativecompat-common.toml | grep -qE "^[[:space:]]*saltRange = 2[[:space:]]*$"
+shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativecompat-common.toml | grep -qE "^[[:space:]]*endNoFire = false[[:space:]]*$"
+shell ! grep -nE "^[[:space:]]*\[melting" config/creativecommon-common.toml
+shell cp config/creativecompat-common.toml config/creativecompat-common.toml.melt21 && cp config/creativecommon-common.toml config/creativecommon-common.toml.melt21 && cp config/creativecommon-common.toml.melt21bak config/creativecommon-common.toml && cp config/creativecompat-common.toml.melt21bak config/creativecompat-common.toml
+look merged line names [melting]; the Compat [melting] keys printed show saltRange = 2, endNoFire = false (the carried files are kept as *.melt21)
+## SQ-MELT-22 | carry-over, new file: no Compat toml, Common's [melting] carried whole
+@group A (full pack, fixture tomls)
+@commands as SQ-MELT-21 but only `old_creativecommon-common.toml` is put in `config/` (no `creativecompat-common.toml`)
+@pass Compat's new toml has `[melting]` with saltRange = 2 and endNoFire = false; Common's file has no `[melting]`; latest.log has `[swaps] config sections [melting] carried over`; no `Missing` / `missing registry` line naming `creativecommon:glass_shards`
+@fails `MovedKeys.carrySections` (new-file path)
+@modset none
+@reviewed 2026-11-25
+# r1124gate (2026-11-24, runner-4): as SQ-MELT-21, Compat's toml removed before the boot (backups *.melt22bak)
+edit cp config/creativecommon-common.toml config/creativecommon-common.toml.melt22bak; cp config/creativecompat-common.toml config/creativecompat-common.toml.melt22bak; cp "$INST/tools/scratch_query/fixtures/wave2_carry/old_creativecommon-common.toml" config/creativecommon-common.toml && rm -f config/creativecompat-common.toml
+restart
+bootexpect \[swaps\] config sections \[melting\] carried over from creativecommon-common\.toml to creativecompat-common\.toml
+bootreject \[swaps\] config sections \[melting\] merged
+bootreject still has sections that moved|could not (merge|carry) config sections
+bootreject ^(?=.*([Mm]issing|[Uu]nknown)).*creativecommon:glass_shards
+shell test -f config/creativecompat-common.toml && echo COMPAT-TOML-CREATED
+shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativecompat-common.toml | grep -E "^[[:space:]]*(saltRange|fireRange|meltChance|endNoFire|enabled) ="
+shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativecompat-common.toml | grep -qE "^[[:space:]]*saltRange = 2[[:space:]]*$"
+shell awk '/^[[:space:]]*\[/{s=$0} s ~ /^[[:space:]]*\[melting\][[:space:]]*$/' config/creativecompat-common.toml | grep -qE "^[[:space:]]*endNoFire = false[[:space:]]*$"
+shell ! grep -nE "^[[:space:]]*\[melting" config/creativecommon-common.toml
+shell cp config/creativecompat-common.toml config/creativecompat-common.toml.melt22 && cp config/creativecommon-common.toml config/creativecommon-common.toml.melt22 && cp config/creativecommon-common.toml.melt22bak config/creativecommon-common.toml && cp config/creativecompat-common.toml.melt22bak config/creativecompat-common.toml
+look carried-over line names [melting]; COMPAT-TOML-CREATED; the printed Compat [melting] keys show saltRange = 2, endNoFire = false
+## SQ-MELT-23 | melting still works under the new tag namespace
+@group A
+@commands block tag dumps `/cdevtest tag block creativecompat:melting/salt`, `/fire`, `/saltable`, `/meltable` and the biome tag `/cdevtest tag biome creativecompat:melting/hot` (a biome tag, not a block tag); salt block beside ice and snow with `gamerule randomTickSpeed 3`; grep latest.log for `[melting] tags:`
+@pass the block tag dumps are non-empty with the same counts as before the move (compare SQ-MELT-09 / -16), the biome tag non-empty; `[melting] tags:` line present; ice and snow beside salt melt; `/cdevtest tag block creativecommon:melting/salt` is empty or absent; `creativecommon.tooltip.saltable` key unused
+@fails `kubejs/data/creativecompat/kubejs/tags/melting_tags.js` not loaded (data script path), `block_dict.js` `b.t_melt_*` values still naming the old namespace
+@reviewed 2026-11-25
+@absent creativecompat:melting/salt creativecompat:melting/fire creativecompat:melting/saltable creativecompat:melting/hot (tags added 2026-11-24, after the last /dumpall)
+@modset none
+# r1124gate (2026-11-24, runner-4): counts from the 2026-11-19 tag dump (creativecommon:melting/*: salt 40, fire 123,
+# saltable 44, meltable 35) and the r1124 boot line; melting/hot is a BIOME tag (block_dict t_melt_hot_biomes), read as kind biome.
+# Area x 2400 to 2431, z 2000 to 2031 (clear of the other MELT rows); bot m23 keeps it random-ticking.
+# r1125pub BF-FIX (2026-11-25): +7 meltable, saltable and ultra-warm instant since the Snow! Real Magic fold-in (melting_tags.js adds its 7 snowy blocks when the mod is loaded)
+bootexpect \[melting\] tags: 42 meltable, 11 slow, 40 salt, 123 fire, 1 lava, 15 ultra-warm instant, 51 saltable, 2 keeps snow, 2 magma
+> cdevtest tag block creativecompat:melting/salt
+> cdevtest tag block creativecompat:melting/fire
+> cdevtest tag block creativecompat:melting/saltable
+> cdevtest tag block creativecompat:melting/meltable
+> cdevtest tag biome creativecompat:melting/hot
+> cdevtest tag block creativecommon:melting/salt
+> cdevtest tag block creativecommon:melting/fire
+waitlog verb=tag kind=block tag=creativecommon:melting/fire n= 20
+expect verb=tag kind=block tag=creativecompat:melting/salt n=40 ids=\S*salt:salt_block
+expect verb=tag kind=block tag=creativecompat:melting/fire n=123 ids=\S*architects_palette:molten_nether_bricks
+expect verb=tag kind=block tag=creativecompat:melting/saltable n=51 ids=\S*minecraft:ice\b
+expect verb=tag kind=block tag=creativecompat:melting/meltable n=42 ids=
+expect verb=tag kind=biome tag=creativecompat:melting/hot n=[1-9]\d* ids=
+expect verb=tag kind=block tag=creativecommon:melting/salt n=0 ids=-
+expect verb=tag kind=block tag=creativecommon:melting/fire n=0 ids=-
+shell ! unzip -p mods/creativecommon-*.jar assets/creativecommon/lang/en_us.json | grep -n "tooltip.saltable"
+shell unzip -p mods/creativecompat-*.jar assets/creativecompat/lang/en_us.json | grep -q "creativecompat.tooltip.saltable"
+> forceload add 2400 2000 2431 2031
+> gamerule doFireTick false
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> time set 18000
+> weather clear 1000000
+> gamerule randomTickSpeed 3
+sleep 3
+> execute unless entity m23 run pbot spawn m23 2416 -60 2026 minecraft:overworld survival
+sleep 3
+> setblock 2405 -61 2005 salt:salt_block
+> setblock 2406 -61 2005 minecraft:ice
+> setblock 2404 -61 2005 minecraft:snow_block
+> setblock 2405 -61 2006 minecraft:snow[layers=3]
+> setblock 2420 -62 2005 minecraft:stone
+> setblock 2420 -61 2005 architects_palette:molten_nether_bricks
+> setblock 2422 -61 2005 minecraft:snow[layers=2]
+> setblock 2420 -61 2008 minecraft:ice
+sleep 1
+reject ^(?!.*Error parsing recipe).*(Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
+> gamerule randomTickSpeed 1000
+sleep 120
+> gamerule randomTickSpeed 3
+> execute if block 2406 -61 2005 minecraft:water[level=0] run say SQ-MELT-23-salt_ice_water
+> execute if block 2404 -61 2005 minecraft:air run say SQ-MELT-23-salt_snowblock_air
+> execute if block 2405 -61 2006 minecraft:air run say SQ-MELT-23-salt_layer_air
+> execute if block 2405 -61 2005 salt:salt_block run say SQ-MELT-23-salt_kept
+> execute if block 2422 -61 2005 minecraft:air run say SQ-MELT-23-molten_snow2_air
+> execute if block 2420 -61 2008 minecraft:water run say SQ-MELT-23-molten_ice3_water
+expect SQ-MELT-23-salt_ice_water$
+expect SQ-MELT-23-salt_snowblock_air$
+expect SQ-MELT-23-salt_layer_air$
+expect SQ-MELT-23-salt_kept$
+expect SQ-MELT-23-molten_snow2_air$
+expect SQ-MELT-23-molten_ice3_water$
+> forceload remove 2400 2000 2431 2031
+look tag counts match the pre-move dump (salt 40, fire 123, saltable 44, meltable 35); the old creativecommon tags are empty; salt and Molten Nether Bricks melt as SQ-MELT-01 / -02 (the bootexpect counts may move when a mod adds members: compare with the r1124 boot line)
+## SQ-MELT-24 | End refuses fire with Compat's EndFireMixin (enable key `[mixins] endFire`) and `[melting] endNoFire`
+@group A
+@commands in the End place a torch-lit fire block (`setblock ~ ~ ~ minecraft:fire`) and flint-and-steel it with a bot; then `qrun.py toml config/creativecompat-common.toml melting endNoFire false` and repeat
+@pass endNoFire true: no fire in the End and no sound; false: fire is placed; latest.log has no `EndFireMixin` apply error
+@fails `EndFireMixin` is in Compat's `mixin/`, listed in `MixinSwitches` as `EndFireMixin` (toml key `[mixins] endFire`, `MixinSwitches.key`: the name without `Mixin`, first letter lower case); a false `endFire` skips it; `Melting.onScheduledTick` removal of fire already there
+@reviewed 2026-11-25
+@modset none
+# r1124gate (2026-11-24, runner-4): End void spot x 200 to 215, z 200 to 215, y 64 (clear of the main island); the
+# setblock refusal reads "Could not set the block"; cdevtest use = a fake player of the End with flint and steel.
+# endNoFire is set by a restart each way so the row does not depend on SQ-MELT-21/-22's carried values.
+bootreject (?i)^(?=.*EndFireMixin).*(apply failed|InvalidInjection|exception|could not)
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml melting endNoFire true
+restart
+> execute in minecraft:the_end run forceload add 200 200 215 215
+sleep 5
+> execute in minecraft:the_end run fill 200 63 200 215 63 215 minecraft:end_stone
+> execute in minecraft:the_end run setblock 210 63 210 minecraft:soul_soil
+> execute in minecraft:the_end run setblock 204 64 204 minecraft:fire
+> execute in minecraft:the_end run setblock 210 64 210 minecraft:soul_fire
+> cdevtest use 206 63 206 held=minecraft:flint_and_steel face=up dim=minecraft:the_end
+sleep 3
+> execute in minecraft:the_end if block 204 64 204 minecraft:air run say SQ-MELT-24-on_setblock_refused
+> execute in minecraft:the_end if block 206 64 206 minecraft:air run say SQ-MELT-24-on_flint_refused
+> execute in minecraft:the_end if block 210 64 210 minecraft:soul_fire run say SQ-MELT-24-on_soulfire_kept
+expect Could not set the block
+expect SQ-MELT-24-on_setblock_refused$
+expect SQ-MELT-24-on_flint_refused$
+expect SQ-MELT-24-on_soulfire_kept$
+> execute in minecraft:the_end run forceload remove 200 200 215 215
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml melting endNoFire false
+restart
+shell grep -nE "^[[:space:]]*endNoFire = false" config/creativecompat-common.toml
+> execute in minecraft:the_end run forceload add 200 200 215 215
+sleep 5
+> execute in minecraft:the_end run gamerule doFireTick false
+> execute in minecraft:the_end run setblock 204 64 204 minecraft:fire
+> cdevtest use 208 63 206 held=minecraft:flint_and_steel face=up dim=minecraft:the_end
+sleep 3
+> execute in minecraft:the_end if block 204 64 204 minecraft:fire run say SQ-MELT-24-off_setblock_fire
+> execute in minecraft:the_end if block 208 64 206 minecraft:fire run say SQ-MELT-24-off_flint_fire
+expect SQ-MELT-24-off_setblock_fire$
+expect SQ-MELT-24-off_flint_fire$
+> execute in minecraft:the_end run fill 200 64 200 215 64 215 minecraft:air
+> execute in minecraft:the_end run forceload remove 200 200 215 215
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativecompat-common.toml melting endNoFire true
+restart
+look endNoFire true: setblock refused, flint and steel placed nothing, soul fire kept; false: both fires placed; sound by hand only (not judged here)
+## CQ-MELT-02 | Saltable tooltip under the Compat lang key
+@group client
+@commands hover salt blocks and ice items with Compat installed
+@pass the gray "Saltable" line shows on saltable items (text, not the raw key `creativecompat.tooltip.saltable`)
+@fails `SaltableTooltip` in `creativecompat/melting/`; lang key in Compat's en_us.json
+@sources development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/SaltableTooltip.java development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json
+@reviewed 2026-11-28
+# r1124gate (2026-11-24, runner-4): capture driver (client_capture.md 2.11), single player or joined; items from the
+# saltable tag (2026-11-19 dump); blue ice, permafrost and the salt block itself are not saltable.
+do {"tooltip_text": "minecraft:ice", "expect": "Saltable", "reject": "creativecompat\\.tooltip"}
+do {"tooltip_text": "minecraft:packed_ice", "expect": "Saltable", "reject": "creativecompat\\.tooltip"}
+do {"tooltip_text": "minecraft:snow_block", "expect": "Saltable", "reject": "creativecompat\\.tooltip"}
+do {"tooltip_text": "immersive_weathering:snowy_stone_bricks", "expect": "Saltable", "reject": "creativecompat\\.tooltip"}
+do {"tooltip_text": "immersive_weathering:frosty_glass", "expect": "Saltable", "reject": "creativecompat\\.tooltip"}
+do {"tooltip_text": "architects_palette:polished_packed_ice", "expect": "Saltable", "reject": "creativecompat\\.tooltip"}
+do {"tooltip_text": "minecraft:blue_ice", "reject": "Saltable|creativecompat\\.tooltip"}
+do {"tooltip_text": "immersive_weathering:permafrost", "reject": "Saltable|creativecompat\\.tooltip"}
+do {"tooltip_text": "salt:salt_block", "reject": "Saltable|creativecompat\\.tooltip"}
+# owner screenshot review 2026-11-28: the old shot was the bare inventory with nothing hovered (empty). The tooltip step draws
+# the item's tooltip on the flat stage screen, so each shot holds the tooltip; one saltable and one non-saltable item side by side.
+do {"tooltip": "minecraft:ice"}
+shot saltable_ice_tooltip
+do {"tooltip": "minecraft:snow_block"}
+shot saltable_snow_block_tooltip
+do {"tooltip": "immersive_weathering:snowy_stone_bricks"}
+shot saltable_snowy_stone_bricks_tooltip
+do {"tooltip": "minecraft:blue_ice"}
+shot not_saltable_blue_ice_tooltip
+do {"screen": "close"}
+look the driver steps passed (text "Saltable" on six saltable items, none on blue ice, permafrost, salt block); each *_tooltip shot shows that item's tooltip: the three saltable ones carry the gray "Saltable" line under the name, blue ice has none
