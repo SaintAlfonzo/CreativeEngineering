@@ -9,23 +9,6 @@ other small mods for the wider survey in section 3.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=43f6a6d6a83c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 5, In Progress 1, Testing 4), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `items/starter-kit #1` | Planned | S P | Starter kit contents |
-| `ports/featureporting #4` | Planned | S C P | Tier 3 batch |
-| `ports/featureporting #5` | Planned | S P | Drop Collective |
-| `ports/featureporting #6` | Planned | S C P | Tier 4 content mods and Survivality |
-| `ports/featureporting #7` | Planned | S C P | More ports: trials, Alex's mods |
-| `ports/featureporting #3` | In Progress | S~ C P | Tier 2 batch (Creative Common) |
-| `items/starter-kit #2` | Testing | S+ P | Starter kit never given (bug since the 1.1.01 port) |
-| `ports/featureporting #1` | Testing | S+ P | Remove rsec |
-| `ports/featureporting #2` | Testing | S+ P | Tier 1 batch (KubeJS / data) |
-| `ui/names #3` | Testing | C P | Death Knell on server and client |
-<!-- generated:status_index end open_work -->
-
 - **Where ports go:** recipes through `global.NCH`, tags through `global.tags`, item ids through `item_dict.js`
   (CLAUDE.md). Event-only logic goes into KubeJS when it needs no mixin, otherwise into Creative Common
   (`development/creativeCommon`, one package per feature, knobs in `CEConfig`).
@@ -81,7 +64,7 @@ other small mods for the wider survey in section 3.
 User: "execute each of the feature ports tier 1, excluding the book fishing, which will be part of a larger ebook
 loot pool rebalance". Eight jars went to `disabledmods/`, their `mod_sides.md` rows and config files are gone,
 `server_mods/` and `pack/` regenerated. **Book Fishing stays installed** (jar, row, FP-02 and D1 open) until the
-enchanted-book loot rebalance ([loot.md](loot.md)); [TODO](todo/TODO.md) `ports/featureporting #2` notes it.
+enchanted-book loot rebalance ([loot.md](loot.md)); [TODO](todo/todo.csv) `ports/featureporting #2` notes it.
 
 | Mod | Port | Where | Count | Notes |
 |---|---|---|---|---|
@@ -104,7 +87,7 @@ player in neither, then writes the same file and adds the tag. Not ported: the k
 packet. The three inactive kits were: Archer (leather helmet and boots, Power I bow, 6 baked potatoes, 32 arrows),
 Lumberjack (iron boots, 4 oak saplings off hand, Efficiency I iron axe, 8 steak), Witch (golden boots, stick, 16
 apples, splash potions of strong swiftness, healing, poison, 2x harming). Content changes are
-[TODO](todo/TODO.md) `items/starter-kit #1`.
+[TODO](todo/todo.csv) `items/starter-kit #1`.
 
 Moved out of tier 1: JRFTL (`jrftl:prepared_flesh` is a pack ingredient in `mob_resources.js`), Create Recycle
 Everything (3 items, all mapped in `item_dict`), Create: Netherless (4 items), Death Knell and Glowing Illagers (now tier
@@ -228,7 +211,7 @@ the removal list of the next deploy ([deploy.md](deploy.md)), and a check that n
 - D5: Port Survivality tweaks or leave the mod?
 - D6: Warp stone recipe (1.1): Waystones' own (amethyst corners) stands now that the dead Create Waystone Recipes
   override is gone. Gate it with a pack ingredient in the corners, or leave it?
-- D7 (scratchpad 2026-10-21, [TODO](todo/TODO.md) `ports/featureporting #7`): backports beyond this list.
+- D7 (scratchpad 2026-10-21, [TODO](todo/todo.csv) `ports/featureporting #7`): backports beyond this list.
   A trials backport (1.21 trial chambers)? Any other Alex's mods to port (Alex's Mobs, Alex's Delight and Alex's
   Abnormalities are installed)? Unlike the tiers above these are content ports, so they go the way of the Brewin' and
   Vinery ports (own jar, gap analysis first).

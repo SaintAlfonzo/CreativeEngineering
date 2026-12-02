@@ -7,14 +7,6 @@ cannot be changed in play; an admin can force a switch, which is a destructive c
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=78a154834b41 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Planned 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `mod-integration #46` | Planned | S C P T | Advanced mode: everything runs on Create: Power Grid energy, with other power mods folded in |
-<!-- generated:status_index end open_work -->
-
 ## 1. Principle (owner decisions, 2026-11-12)
 
 - **Order:** port Power Grid fully, in phases, **before** any integration with the pack or other mods starts.

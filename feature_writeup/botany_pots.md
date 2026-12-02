@@ -6,14 +6,6 @@ owner decisions Q15 to Q17 and Q24. TODO rows `largecontent/mod-additions #35`, 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=7791ec303252 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `farming/crops #36` | Testing | SQ-BOT-06 SQ-BOT-07 CQ-BOT-01 | Every seed in the Botany Pots |
-<!-- generated:status_index end open_work -->
-
 | Part | Status | Files | Knobs |
 |---|---|---|---|
 | Growth x8 crops, x2 flowers, fertilizers removed | BUILT 2026-11-07, not tested | `kubejs/server_scripts/other/botany_pots.js`, `global.NCH.scaleRecipeInt`, `i.t_wild_crops` (Creative Common) | `global.BOTANY_GROWTH_MULT` (8), `global.BOTANY_FLOWER_MULT` (2), top of the script |

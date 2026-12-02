@@ -2,18 +2,9 @@
 
 Test prefix `BM-`. Status: **milestone 1 BUILT 2026-10-20 (babyMobs-1.0.0.jar, deployed since 1.1.01, 2026-10-22): baby squid, glow
 squid and dolphin with the 26.1 baby models and textures; BM-01 and BM-02 PASSED on the scratch server, the server halves of BM-04 to BM-07 scratch server PASSED 2026-10-22 (SQ-OM-13, SQ-OM-14), the rest need a client. Milestone 2 (the 26.1
-remodel of every other baby) BUILT 2026-11-01 as babyMobs 1.1.0 (nested in Creative Delight), not yet installed or seen in game; spawn egg on an adult fixed the same day.** [TODO](todo/TODO.md) `ports/babymobport #1`.
+remodel of every other baby) BUILT 2026-11-01 as babyMobs 1.1.0 (nested in Creative Delight), not yet installed or seen in game; spawn egg on an adult fixed the same day.** [TODO](todo/todo.csv) `ports/babymobport #1`.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=fc664376f000 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `ports/babymobport #2` | Planned | S~ C P | Baby models for every mob variant |
-| `ports/babymobport #1` | Testing | S~ C P | Baby mob backport |
-<!-- generated:status_index end open_work -->
 
 - **What the user asked (2026-10-20):** "try to port the 1.20+ baby mobs back to 1.19.2 in a new jar. port every baby
   mob behavior, texture, model, drops, and acquire mechanic if any (breeding). spawning will be wired into the mob

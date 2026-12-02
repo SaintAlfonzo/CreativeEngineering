@@ -20,10 +20,6 @@ baseline `sp-20261128-234030-exit.md`, client `sp-20261129-0436-pf06-shallow.md`
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=1ff2bf36efae -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 2 Complete.
-<!-- generated:status_index end open_work -->
-
 State of the r1126q faults now: of the 173 BATCH-FAULT, HARNESS and INCONCLUSIVE ids, 83 ran again in r1128q steps
 1 to 58 (PASS 56, BATCH-FAULT 16, FAIL 6, INCONCLUSIVE 2, HARNESS 1, OWNER 1), 43 sit in r1128q steps 59 to 87 (running),
 47 were never rerun (r1126q R1 or R2a rows outside the r1128q list). Fixed in-run and only waiting for a rerun

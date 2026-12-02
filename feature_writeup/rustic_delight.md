@@ -8,7 +8,7 @@ donor-jar backport, folded into Creative Delight as member `backportedRustic` (s
 with the Creative Delight jar. Before that, installed: `rusticdelight-forge-1.19.2-1.3.0.jar` (`mods/`, `server_mods/`), the last 1.19.2 build
 (2024-11-15). Evaluated 2026-10-25 against `devmods/checkNewerVersionForContent/rusticdelight-forge-1.20.1-1.7.0.jar`
 (1.20.1 / Forge), method in [devmods_evaluation.md](devmods_evaluation.md) section 1. Both jars unpacked in
-`DecompiledMods/`. Plan row: `largecontent/mod-additions #19` in [todo/TODO.md](todo/TODO.md).
+`DecompiledMods/`. Plan row: `largecontent/mod-additions #19` in [todo/TODO.md](todo/todo.csv).
 
 **Licence: MIT on Forge, CONFIRMED by the author 2026-11-10** (PhantomWing, Discord; screenshot `communications/RusticDelight-PhantomWing.png`; porting and inclusion welcome; the old 1.19.2 build is outdated and gets no content backports). Both jars' `mods.toml` still say All Rights Reserved, which the author's answer overrides. See 5.13.
 Data facts (a recipe's inputs, a food value) can be rewritten in our own scripts. Getting the new items means either
@@ -21,31 +21,6 @@ coffees give Caffeinated through `food_values.js`), the bell pepper survivor ove
 `farming/crops #9`). Comfort stays on soups (FD decision, [farmers_delight.md](farmers_delight.md) 2.5).
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=2199680fa41c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 18 open TODO rows (Planned 2, In Progress 1, Testing 15), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `farming/wild-crops #10` | Planned | S | Move wild bell peppers from jungles (warm wet) to the warm dry grassy biomes |
-| `potions/effects #17` | Planned | S P T | One pack Haste potion line, replacing the Rustic and Miner's lines |
-| `farming/crops #16` | In Progress | S P T | Village farm crops audit |
-| `creativedelight/members #11` | Testing | S+ C P T | Coffee unification in Creative Delight |
-| `creativedelight/members #14` | Testing | S~ C P T | Rustic: peppers, medleys and stuffed peppers |
-| `creativedelight/members #15` | Testing | S~ C P | Rustic: pancake rework |
-| `creativedelight/members #16` | Testing | S+ C P | Rustic: syrup changes and maple foods |
-| `creativedelight/members #17` | Testing | S~ C P | Rustic: coffee foods and brown dye |
-| `creativedelight/members #18` | Testing | S+ C P | Rustic: fried foods and calamari |
-| `creativedelight/members #19` | Testing | S~ C P | Rustic: cherry blossom foods |
-| `creativedelight/members #20` | Testing | S+ C P | Rustic: bell pepper dishes and pizza supreme |
-| `creativedelight/members #21` | Testing | S+ P T | Rustic: food effects pass |
-| `creativedelight/members #43` | Testing | S+ P | Rustic foods lose Nourishment: comfort/nourishment json has no Rustic entries |
-| `dishes/meals #41` | Testing | S+ C P | Second stuffed pepper recipe |
-| `largecontent/mod-additions #19` | Testing | S~ C P T | Rustic Delight 1.7.0 backport in Creative Delight |
-| `loot/tables #13` | Testing | S+ P T | Rustic Pale and Dark seeds in the loot overhaul |
-| `loot/trader #4` | Testing | S P T | Rustic pepper seeds from the wandering trader (rare) |
-| `ui/tooltips #10` | Testing | C P | Broken tooltips: Rustic syrup, pumpkin, cherry blossom tea |
-<!-- generated:status_index end open_work -->
 
 ## 1. How it was read
 
@@ -271,9 +246,9 @@ oil). Tests: RD-13, RD-24.
 
 **Village farms: audit done, built 2026-10-25 (crops.md 2.11).** Was: only savanna farms changed (5.4). Owner: every village farm type should grow more
 crop options, and the wild-crop biome rules may be loosened for some crops when they choose village farms. Row
-[TODO](todo/TODO.md) `farming/crops #16`.
+[TODO](todo/todo.csv) `farming/crops #16`.
 
-**Coffee: unification marked as Creative Delight work, Rustic's coffee recipes kept.** Row [TODO](todo/TODO.md)
+**Coffee: unification marked as Creative Delight work, Rustic's coffee recipes kept.** Row [TODO](todo/todo.csv)
 `creativedelight/members #11`. Found while checking: Syrup, Pumpkin and Cherry Blossom Coffee (new in 1.7.0) are not in the
 `food_values.js` Caffeinated swap, so they still give upstream's Speed and Haste (RD-20 records it). Fixed 2026-11-01 (5.10).
 

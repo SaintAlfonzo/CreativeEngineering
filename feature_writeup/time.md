@@ -10,18 +10,6 @@ types, SeasonHUD mixins), [weather_by_biome.md](weather_by_biome.md) (rain per s
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=01cf7e279d29 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Planned 1, Pinned 1, Testing 3), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `gameplay/time #3` | Planned | S | Offline checks |
-| `pack/release #2` | Pinned | T | Server `[time] preset` |
-| `alcohol/pack #2` | Testing | S+ P T | Wine boosts beyond the cellar (T5) |
-| `gameplay/time #1` | Testing | S C P T | Time master |
-| `gameplay/time #6` | Testing | S+ P | Admin time commands |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Findings on today's three clocks (2) | VERIFIED 2026-10-18 from the decompiled jars and the config files on disk |

@@ -7,15 +7,6 @@ TODO rows: `alcohol/decisions #6, #7`, `alcohol/vineryport #10, #11, #12`.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=5a46252560dd -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `alcohol/vineryport #10` | Testing | C~ P | Wine case and rack fit bugs |
-| `items/storage-and-item-loss #7` | Testing | S+ C P | Sacks as bundles |
-<!-- generated:status_index end open_work -->
-
 ## 1. Rules (how the port decides)
 
 Updated 2026-10-19 for `-03` ([alcohol.md](alcohol.md) 10.11, 10.12). The audit below this line used to describe `-02`,

@@ -6,15 +6,6 @@ this file is the reference for the switch.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=42f8b97c8b39 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `gameplay/misc #1` | Testing | S P | Advancements off |
-| `ui/toasts #2` | Testing | C P | Advancement toasts |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | `[advancements] enabled = false` + `ServerAdvancementManagerMixin` | BUILT 2026-10-18 in Creative Common 1.0.8; DEPLOYED with 1.0.8 (2026-10-19 10:20). Ran in single player 2026-10-19 00:57: "14828 advancements left out", 931 "Ignored advancement" lines for the saved progress (6) |

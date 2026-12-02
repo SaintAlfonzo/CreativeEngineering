@@ -1,9 +1,5 @@
 # Plan: pass-through blocks (walk-through and fall-through speed)
 
-<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
-<!-- generated:status_index end open_work -->
-
 Status: Built, awaiting the bulk scratch run (2026-11-15: phases 0 to 7 done, rework of plan_post_scratch_1115b.md built
 15:42; Creative Compat and Creative Devtools
 1.0.0 built 00:40, not installed; decisions settled 2026-11-14, seven passes). TODO

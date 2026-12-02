@@ -1,6 +1,6 @@
 # Brief: structures / metas
 
-Written 2026-10-21 from [todo/TODO.md](../todo/TODO.md) `# structures`, rows `structures/metas` #1 to #5 (open) and
+Written 2026-10-21 from [todo/TODO.md](../todo/todo.csv) `# structures`, rows `structures/metas` #1 to #5 (open) and
 #6 (Testing). Reference: [structure_tuning.md](../structure_tuning.md) 3.16 (meta structures: anchors, shares,
 parts, `/locate`), 3.22 (priority, companions, peaceful radius), 7.4.5 (`vehicles`), 7.4.9 (caravans), 7.5
 (`avoidCoasts`); the field list is the `_readme` of

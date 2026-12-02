@@ -11,10 +11,6 @@ Raspberry Pie items below, a clean-clone build, one test run on final jars, and 
 
 ## 0. Owner rulings
 
-<!-- generated:status_index begin open_work sha1=80ccc5d8d936 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 15 Complete.
-<!-- generated:status_index end open_work -->
-
 | # | Item (owner's words) | Class | Ruling | Date | Source |
 |---|---|---|---|---|---|
 | W1 | PR-CC-12: composter textures recolored with Quark and Architect's Palette plank palettes | open | Accept with credit: NOTICE names the palette sources; no texture change | 2026-11-23 | AskUserQuestion 2026-11-23 |

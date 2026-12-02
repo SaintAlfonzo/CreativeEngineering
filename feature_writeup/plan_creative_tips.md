@@ -2,18 +2,6 @@
 
 > **Status 2026-12-01: closed.** Step 1 (harvest) done; step 2 waits on owner review of the drafts. No tip file is written yet. Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (4), [plan_combined_common.md](plan_combined_common.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
-<!-- generated:status_index begin open_work sha1=f61f45c8ea25 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Planned 1, In Progress 1, Testing 3), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `ui/loadingtips #2` | Planned | S C | Tip announcements in chat |
-| `ui/loadingtips #3` | In Progress | C | Creative Tips: the pack's own tips |
-| `ui/loadingtips #1` | Testing | S C | Loading screen tip bar and tip packs |
-| `ui/loadingtips #4` | Testing | C | Audit Loading Tips against pack changes |
-| `ui/loadingtips #5` | Testing | C | Tip ids, override packs, tips on every loading screen |
-<!-- generated:status_index end open_work -->
-
 Owner request 2026-11-06: more loading screen tips about the pack's own behaviors, as a large multistep job
 documented here. Step 1: scan item tooltips, WTHIT lines and JEI info pages and draft tips from what the UI already
 documents. TODO row: `ui/loadingtips #3`. Since 2026-11-14 Loading Tips is the unmodified upstream list and every

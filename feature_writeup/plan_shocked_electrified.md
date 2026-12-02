@@ -1,22 +1,5 @@
 # Shocked rework and electrified blocks: plan (2026-11-29)
 
-<!-- generated:status_index begin open_work sha1=3b1e6f2cf17a -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 10), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `effects #29` | Planned | S C | Shocked becomes a Creative Common effect with levels I to III: no walking or crouching, then no looking around or item switching, then no item use; FOV zoom; jump, chat and inventory still work |
-| `effects #30` | Planned | S | Shocked sources: lightning strike, revolver with Amplifier Electron Tubes, Immersive Engineering and Power Grid live wire contact, Tesla coil kept, and contact with a shocked entity |
-| `effects #31` | Planned | S | Use items when Shocked server option (off): random use and attack with both hands, never breaking or placing a block, closes an open screen; rate per level |
-| `electrified-blocks #1` | Planned | S C | Electrified rows: one metal between two same-tier connectors hammered in; sparks, damage and push on sides and bottom, Shocked on top; doors, trapdoors and gates open or close the circuit; WTHIT voltage, state, conductivity and distance; JEI page |
-| `electrified-blocks #2` | Planned | S C | Faraday Gloves in the Curios hands slot cover mining and using live blocks; the full Faraday armor set blocks every electric source |
-| `electrified-blocks #3` | Planned | S C | Insulated metal blocks: full block, fence, bars, door, trapdoor and fence gate made from any metal one plus rubber; never conduct; no recipe back |
-| `electrified-blocks #4` | Planned | S C | Electrified pylons LV, MV and HV: powered from top or bottom, same voltage on every face, side connectors tap power out, rubber insulation per face (axe scrapes it off) |
-| `electrified-blocks #5` | Planned |  | Advanced mode shock physics review: touch voltage, grounding through the block below, conductivity, pylon unification and side taps on Power Grid |
-| `electrified-blocks #6` | Planned |  | Release blocker: before the final distribution switch the Faraday Glove texture option to the feet variant (shipped default is the original swap until then; dev instance runs the feet variant) |
-| `electrified-blocks #7` | Planned | S C | Faraday armor: new recipes with rubber, ersatz leather and leather pieces; iron protection, enchantability 5; chestplate takes 2 gloves, renders them and gives their effect |
-<!-- generated:status_index end open_work -->
-
 Owner notes of 2026-11-29 (chat) turned into a plan through the intake process; three AskUserQuestion rounds the same
 day. Nothing built. Shocked effect work belongs to Creative Common (effects are Common's since 2026-11-06,
 plan_cb_polish.md); electrified lanes, pylons, Faraday gloves and the insulated block set belong to Creative Engineering.

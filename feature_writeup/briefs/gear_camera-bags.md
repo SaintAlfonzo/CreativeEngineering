@@ -1,6 +1,6 @@
 # Brief: gear / camera-bags
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# gear`, Sub `camera-bags`; updated 2026-10-31 (brief sweep). Reference writeup:
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# gear`, Sub `camera-bags`; updated 2026-10-31 (brief sweep). Reference writeup:
 [camera_bags.md](../camera_bags.md) (test prefix `CB-`, plus R4-04 to R4-06 and R4-11 in
 [plan_1.0.4.md](../plan_1.0.4.md)). The bags are Exposure Extras content inside the in-tree exposureBackport jar
 (`development/exposureBackport/src/extras/`, shipped as `exposureBackport-1.9.19-ce-19.2-04.jar`); the pack side is

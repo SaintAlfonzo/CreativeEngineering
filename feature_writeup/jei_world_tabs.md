@@ -6,28 +6,6 @@ is the build.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=a549bca912ad -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 15 open TODO rows (In Progress 1, Testing 14), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `jei/jei-coverage #6` | In Progress | S | Mod bugs found by the tabs |
-| `alcohol/vineryport #23` | Testing | C P | JEI tab for grape planting types |
-| `alcohol/vineryport #24` | Testing | SQ-VN-02 | Ripe stem shearing may duplicate seeds |
-| `jei/jei-coverage #5` | Testing | C P | World-interaction tabs |
-| `jei/jei-coverage #16` | Testing | C P | Stripping tab cycles through logs |
-| `jei/jei-coverage #17` | Testing | C P | Soap Washing tab cycles dyed glass and all copper |
-| `jei/jei-coverage #18` | Testing | C P T | Block Dyeing tab cycles every dye input |
-| `jei/jei-coverage #19` | Testing | C P | World tab blocks render as barriers |
-| `jei/jei-coverage #20` | Testing | C P | Burning tab text is cut off |
-| `jei/jei-coverage #21` | Testing | C P | Lava Generation tab becomes Lava Interactions |
-| `jei/jei-coverage #22` | Testing | C P | Mob eggs render as mobs in JEI screens? |
-| `jei/jei-coverage #23` | Testing | C P | Jar Storage tab shows potion fluid as an uncraftable potion |
-| `jei/jei-coverage #25` | Testing | C P | Empty jar JEI icon becomes jar with spout |
-| `jei/jei-coverage #26` | Testing | C P | Knife and Machete Drops: "cut", not "broken" |
-| `jei/jei-coverage #27` | Testing | S C P | Concrete hardening 30 s, not 31 |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Framework: one generic category, rows from resource files, KubeJS and Java providers (Creative Common `compat/jei/world/`) | BUILT 2026-10-22, seen in game. Text pass, arrow, effect and Nothing slots, jar colours: BUILT 2026-10-22 (Creative Common 1.1.01 rebuilt in place), not in `mods/` |

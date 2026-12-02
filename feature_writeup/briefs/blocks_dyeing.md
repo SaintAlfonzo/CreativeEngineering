@@ -1,6 +1,6 @@
 # blocks / dyeing: implementation brief
 
-Written 2026-10-31 from [TODO](../todo/TODO.md) `## Dyeing` (`blocks/dyeing #1` In Progress, #2 to #5 Planned).
+Written 2026-10-31 from [TODO](../todo/todo.csv) `## Dyeing` (`blocks/dyeing #1` In Progress, #2 to #5 Planned).
 Feature writeup: [dyeing.md](../dyeing.md) (audit section 2, owner decisions and build plan section 3; test prefix `DY-`,
 DY-01 to DY-14 written, none run). New tests are placeholders `DY-newN` (proposed, numbered when queued).
 

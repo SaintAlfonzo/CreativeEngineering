@@ -9,20 +9,6 @@ notices them until WTHIT shows a raw key.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=d1ff027a3a6a -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Testing 7), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `ui/misc #7` | Testing | C | Splash text 'Stience!' |
-| `ui/names #1` | Testing | C P | Missing-name fixes |
-| `ui/names #2` | Testing | C P | Raw lang keys in game |
-| `ui/names #4` | Testing | C+ P | Display-name audit (raw keys + capitalization) |
-| `ui/names #5` | Testing | C P | Rename Pretty Pipes to "Item Pipes"; mod display names |
-| `ui/names #6` | Testing | C P | Chocolate night berries |
-| `ui/names #8` | Testing | C | Rename Roll of Elder Guardian to Elder Guardian Roll |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Display Delight: all 205 placed-food blocks named | BUILT, in-game check pending (NM-01 to NM-04) |
@@ -166,7 +152,7 @@ the member's own lang file, not in namechanges.js. Registry ids are kept, so the
 - **Rejected: reading the food name at runtime inside `ClientEvents.lang`.** Whether other mods' lang
   is loaded by then depends on load order. The generator runs offline and gives a file you can check.
 - **Wanted rename (scratchpad 2026-10-21):** the chocolate spider eye becomes "Chocolate Night Berries", in line with
-  Canned Goods' `canned_spider_eyes`, already "Night Berries". [TODO](todo/TODO.md) `ui/names #6`. Already built
+  Canned Goods' `canned_spider_eyes`, already "Night Berries". [TODO](todo/todo.csv) `ui/names #6`. Already built
   (checked 2026-10-21): `namechanges.js` line 66 has renamed `neapolitan:chocolate_spider_eye` to "Chocolate Night
   Berries" since 1.0.3 (`renameItem` writes the key under the item's own namespace, `neapolitan`), and the 2026-10-18
   `/dumpfood` export already shows that name ([food_catalog.md](food_catalog.md) 399). Only an in-game look is left
@@ -176,7 +162,7 @@ the member's own lang file, not in namechanges.js. Registry ids are kept, so the
 
 Brief: [briefs/ui_names.md](briefs/ui_names.md). Built since: `ui/names #8` (below), `ui/names #9` (Cantaloupe Stem, Mini Cantaloupe Plant, `namechanges.js`, 1.1.04); `ui/names #7` closed by the owner 2026-10-30 (not done).
 
-- [TODO](todo/TODO.md) `ui/names #8`: "Roll of Ender Guardian" to "Ender Guardian Roll". The item is `oceansdelight:elder_guardian_roll`, named "Roll of
+- [TODO](todo/todo.csv) `ui/names #8`: "Roll of Ender Guardian" to "Ender Guardian Roll". The item is `oceansdelight:elder_guardian_roll`, named "Roll of
   Elder Guardian" by Ocean's Delight; Display Delight's plated copies already read "Plated Elder Guardian Roll". Open: Ender or Elder
   (recommended: "Elder Guardian Roll"). BUILT 2026-10-30: one `renameItem` in `namechanges.js` names it "Elder Guardian Roll" (unreleased.md bullet); not seen in game.
 

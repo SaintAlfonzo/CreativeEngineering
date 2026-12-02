@@ -22,15 +22,6 @@ changelog and JEI world trees, the JFR events and the mixin member prefix.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=4ec5e5005620 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 13 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creativecommon/publish #2` | Testing | S+ C | Neutral defaults for wide distribution |
-| `creativesplit/engineering #10` | Testing | none | Carve Creative Engineering with the Computers rows, then the id swap |
-<!-- generated:status_index end open_work -->
-
 ## 1. What Engineering holds
 
 - **Java** (`com.SaintAlfonzo.creativeengineering`, the same package and subpackages as in Creative Common, so the moved

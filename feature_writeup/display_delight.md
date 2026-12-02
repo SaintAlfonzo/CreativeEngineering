@@ -11,7 +11,7 @@ standalone `-01`; mod id `displaydelight`, display name "Display Delight (Creati
 `displaydelight-1.2.0.jar` (moved to `development/backportedDisplay/jar_archive/displaced/`). Evaluated 2026-10-25 against
 `devmods/checkNewerVersionForContent/displaydelight-1.7.0.jar` (1.20.1 / Forge), method in
 [devmods_evaluation.md](devmods_evaluation.md) section 1. Plan row: `largecontent/mod-additions #22` in
-[todo/TODO.md](todo/TODO.md). How the pack uses the mod: [placeable_food.md](placeable_food.md),
+[todo/TODO.md](todo/todo.csv). How the pack uses the mod: [placeable_food.md](placeable_food.md),
 [placeable_catalog.md](placeable_catalog.md).
 
 **Licence:** LGPLv3 for the mod code and models (Copyright (c) 2024 jkvin114), with a third-party MIT notice (owner-supplied
@@ -23,15 +23,6 @@ are in `development/creativeDelight/members/display/NOTICE-upstream-LGPL.txt`, s
 pack has today (95 with Creative Delight's Farmer's Delight 1.3.4 foods); every 1.2.0 block for a mod in the pack keeps its id, so placed blocks stay.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=8e46b1edbfd8 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creativedelight/members #36` | Testing | S | Display tentacle plate id lost in old worlds |
-| `largecontent/mod-additions #22` | Testing | S~ C P | Display Delight 1.7.0 port |
-<!-- generated:status_index end open_work -->
 
 ## 1. How it was read
 

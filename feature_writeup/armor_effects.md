@@ -2,17 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=e8408b6d5f89 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (In Progress 1, Testing 3), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `potions/effects #5` | In Progress | S P | Small effect findings |
-| `potions/effects #2` | Testing | S+ P | Dragon bow and crossbow look reversed |
-| `potions/effects #3` | Testing | S+ P | Magic Resistance vs the `magic` damage tag; Poison / Wither cover |
-| `potions/effects #4` | Testing | S+ P | Horse Regeneration level |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Armor effects framework `global.armorEffects`: `piece()` (one item worn), `set()` (full set worn), `mount()` (horse armor) | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3, live in 1.0.6); no test ids before this writeup |

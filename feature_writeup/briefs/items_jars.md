@@ -1,6 +1,6 @@
 # items / jars: implementation brief
 
-Written 2026-10-24 from [todo/TODO.md](../todo/TODO.md) `# items`, Sub `jars` (rows 1 to 6, from the scratchpad of 2026-10-24);
+Written 2026-10-24 from [todo/TODO.md](../todo/todo.csv) `# items`, Sub `jars` (rows 1 to 6, from the scratchpad of 2026-10-24);
 checked 2026-10-31 (paths, counts, row 3 items already done, row 6 retitled). Layout per [README.md](README.md). Feature
 writeup: [mixed_jars.md](../mixed_jars.md) (test prefix `MJ-`, last id MJ-14; new tests here are placeholders `MJ-newN`,
 numbered when queued).

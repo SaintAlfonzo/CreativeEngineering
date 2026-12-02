@@ -10,10 +10,6 @@ file or class-file string refers to, plus a shortlist of the ones worth reusing 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=ba133888da4a -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 0 Complete.
-<!-- generated:status_index end open_work -->
-
 ## 1. Method and limits
 
 1. Collect every `assets/<ns>/textures/{item,items,block,blocks}/**.png` in `mods/*.jar`, including jar-in-jar:

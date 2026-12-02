@@ -1,6 +1,6 @@
 # Brief: food / seasoning
 
-Written 2026-10-21 from [todo/TODO.md](../todo/TODO.md) `# food`, Sub `seasoning`; updated 2026-10-31 (brief sweep:
+Written 2026-10-21 from [todo/TODO.md](../todo/todo.csv) `# food`, Sub `seasoning`; updated 2026-10-31 (brief sweep:
 rows 5, 10 to 13 added, every section checked against the pack, Testing rows cut to one line). Layout per
 [README.md](README.md). Writeups: [food.md](../food.md) (3.11 Seasoning JEI page, 3.12 pack seasonings framework,
 3.13 powdered sugar; test prefix `FO-`, last id FO-59), [seasonings.md](../seasonings.md) (catalog of every

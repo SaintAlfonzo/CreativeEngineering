@@ -4,39 +4,6 @@ The level caps (section 3) ship in Creative Common 1.3.0 ([creative_engineering.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=fa545949de4c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 26 open TODO rows (Planned 4, In Progress 3, Testing 19), 2 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `potions/effects #15` | Planned | S P | Pipe Builder's Tea: Haste lasts 20 seconds |
-| `potions/effects #16` | Planned | S P | Open-ended pipe drinking for more fluids |
-| `potions/potions #7` | Planned | S P | Potions for unbrewable effects |
-| `ui/effects #10` | Planned | C | Hostile Mobs effect provider |
-| `pack/release #5` | In Progress | S | `/dumpall` refresh with the ports |
-| `potions/potions #8` | In Progress | S P | Total-overlap effect groups |
-| `ui/effects #1` | In Progress | C | JEED descriptions for 11 effects |
-| `alcohol/vineryport #27` | Testing | S+ C P | Jellie Wine: the enchanted golden apple set |
-| `effect-text #2` | Testing | C | Dolphin's Grace, Shocked and Horse Boost descriptions; Power Outage description removed |
-| `interface #24` | Testing | C | Inventory effect list: permanent effects (armor, charm, beacon, diet) in a second column right of the timed ones |
-| `potions/effects #8` | Testing | C | Intoxicated visible in game; audit auto-hidden effects |
-| `potions/effects #9` | Testing | S+ C P | Effect swaps and removals |
-| `potions/effects #10` | Testing | S+ C P | Compound effects |
-| `potions/effects #11` | Testing | S+ P T | Copper poisoning |
-| `potions/effects #13` | Testing | S+ P | Phantom Bane skips phantoms for every player |
-| `potions/effects #14` | Testing | S+ P | Double Jump overrides Jump Boost |
-| `potions/potions #5` | Testing | S+ P | Luck brewed twice |
-| `ui/effects #2` | Testing | C P | Wrong or partial JEED descriptions |
-| `ui/effects #3` | Testing | C P | Merge backported effect descriptions with JEED |
-| `ui/effects #4` | Testing | S+ C P | Effect providers in JEI |
-| `ui/effects #5` | Testing | C | Sunny hidden from JEI |
-| `ui/effects #6` | Testing | S C P | Remove Passion Aloe Nectar |
-| `ui/effects #7` | Testing | C P | Effect color audit (harmful / helpful) |
-| `ui/effects #8` | Testing | S~ C P | Effects reference tests |
-| `ui/effects #9` | Testing | C P | Potion bundles do not render in the effect provider |
-| `ui/names #2` | Testing | C P | Raw lang keys in game |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Effect table (2.1): 151 effects from vanilla and 29 mods, with brewing, tipped arrow, JEI potion fluid, JEI description, fruit or crop, level scaling and max level, superset, subset effects, overlaps, brief and detailed descriptions | reference, written 2026-10-19 from code (decompiled jars and the two ports), the `/dumppotions` and `/dumpfood` exports, and every lang table the client loads |
@@ -681,7 +648,7 @@ Cost: one game-time compare per player per second; the 14-stack scan only at a r
   (`mob_effects.json`), so the 7 stale ones are gone. **Placeholder bookkeeping is stale.** The overlay has 17 `TODO` rows: 10 for live effects (F2) and 7 for effects
   that don't exist (`essence:wet`, `warbrode:wet`, four `xaerominimap:*_beneficial`,
   `xaeroworldmap:no_world_map_beneficial`). The generator keeps those because some jar still names them. The old TODO.md said
-  47 left, todo.txt about 70; [TODO](todo/TODO.md) `ui/effects #1` now carries the 17.
+  47 left, todo.txt about 70; [TODO](todo/todo.csv) `ui/effects #1` now carries the 17.
 - **F5. 12 total-overlap groups (2.3). Your call** which to keep. The two that cost something: Resilience and Knockback
   Resistance are two brewable potion lines for one stat (drop Quark's crab brew or AM's bear-fur brew), and Caffeinated
   gives the whole of Phantom Bane for free from tea and coffee, which undercuts the Phantom Bane potion and the echo
@@ -759,16 +726,16 @@ Cost: one game-time compare per player per second; the 14-stack scan only at a r
 
 Brief: [briefs/ui_effects.md](briefs/ui_effects.md). Nothing here is built.
 
-- [TODO](todo/TODO.md) `ui/effects #9` (bug): the three Potion Bundles items do not render on the JEI effect provider pages although they are in
+- [TODO](todo/todo.csv) `ui/effects #9` (bug): the three Potion Bundles items do not render on the JEI effect provider pages although they are in
   the `potion_carriers` provider list ([jeed_providers.js](../kubejs/server_scripts/other/jeed_providers.js)). FIXED 2026-10-26
   (server script, `/reload`): Potion Bundles 1.6's base item model has no texture and draws only through its `uses`
   1 to 3 overrides (`PotionBundleUtils` `Uses` key); JEED copies each provider stack and adds only `Potion`, so the
   stacks had no `Uses` and drew nothing. The three bundles are now given as `{Uses:3}` stacks (a `forge:partial_nbt`
   provider; JEED keeps the NBT, `EffectInfo` copies and calls `PotionUtils.setPotion`). EF-21.
-- [TODO](todo/TODO.md) `ui/effects #10`: the "Hostile Mobs" effect's provider page collapses to one grouped entry and gets descriptions. Open: which
+- [TODO](todo/todo.csv) `ui/effects #10`: the "Hostile Mobs" effect's provider page collapses to one grouped entry and gets descriptions. Open: which
   effect this is (no effect of that name in the dump or the Hostile Delight lang), and whether JEED's provider recipe accepts a
   tag as one entry (else a stand-in item).
-- [TODO](todo/TODO.md) `ui/effects #11`: Weak Stomach (`fungidelight:weak_stomach`) gets a provider listing the cap foods; the cause (foods in
+- [TODO](todo/todo.csv) `ui/effects #11`: Weak Stomach (`fungidelight:weak_stomach`) gets a provider listing the cap foods; the cause (foods in
   `fungidelight:alcohol_reaction`) and the trigger (alcohol or any non-water potion) are worded separately.
 
 ### One Haste effect (2026-11-01, `potions/effects #17`): finding, nothing built

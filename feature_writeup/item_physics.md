@@ -2,25 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=f8591836cab1 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 12 open TODO rows (Planned 7, Testing 5), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `item-physics #12` | Planned | S P T | Tool salvage: stick-handled tools below diamond burn in fire into their material by durability |
-| `item-physics #13` | Planned | S P | Enchanted and anvil-renamed items survive fire and burn in lava |
-| `item-physics #14` | Planned | S P T | Family rework from the 2026-11-28 rulings: lavaproof rename, storage forms, code fire-resistant items, coral, specials, leftovers by mod |
-| `item-physics #15` | Planned |  | Long-tail leftovers: agent proposes a family per item in the leftovers CSV for the owner to edit |
-| `item-physics #16` | Planned | S P T | Drinks sink and burn to their empty container; timed fire transforms (wood 1 s, glass 5 s, configurable per item); two random glass burn paths to dirty shards |
-| `item-physics #17` | Planned | S P | Glass recipes: furnace glass -> dirty glass -> dirty shard (Quark clean glass removed); blast furnace glass -> shard -> dirty shard; 1 shard per recipe |
-| `items/item-physics #7` | Planned | S P T | Player speed in lava; Lava Vision shown as Lava Swimmer: water-like lava movement and built-in fire immunity |
-| `items/item-physics #1` | Testing | S P | Fire / lava split, float / sink tags, burn transforms |
-| `items/item-physics #2` | Testing | S+ P | Classify modded items |
-| `items/item-physics #3` | Testing | S+ P | Allurement curses and item physics |
-| `items/item-physics #5` | Testing | S+ P | Golden egg gets gravity |
-| `items/item-physics #6` | Testing | C P T | Light items skim on water; lavaproof items except heavy blocks skim on lava |
-<!-- generated:status_index end open_work -->
-
 Tag namespace: `creativecompat:physics/*` and `creativecompat:burn/*` since 2026-11-08 (were `creativeengineering:`; renamed with the Compat build of 13:21, creative_engineering.md 7.4).
 
 | Part | Status |
@@ -199,7 +180,7 @@ When fire or lava destroys a dropped item (ItemPhysic's item health reaches 0 fr
 
 Brief: [briefs/items_item-physics.md](briefs/items_item-physics.md). Nothing here is built.
 
-- [TODO](todo/TODO.md) `items/item-physics #5`: the goose's golden egg (`vintagedelight:golden_egg`) falls and floats like an ordinary item. The drop code
+- [TODO](todo/todo.csv) `items/item-physics #5`: the goose's golden egg (`vintagedelight:golden_egg`) falls and floats like an ordinary item. The drop code
   (`GoldenGooseEgg.drop`) removes no gravity, and the egg is in none of the four physics tags (eggs float, untagged items sink and burn):
   reproduce first, then add it to the `floats` group in `item_physics_tags.js`; decide fireproof. Open: what exactly is wrong in game.
 

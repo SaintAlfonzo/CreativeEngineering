@@ -6,22 +6,6 @@ Sawmill's per-blade recipes (which replace IE's own log and plank sawmill recipe
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=231aa37d8349 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 9 open TODO rows (Planned 1, In Progress 1, Testing 7), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `recipes/materials #7` | Planned | S P | Fern, grass and leaf parity in crafts |
-| `structures/contents #2` | In Progress | S P | River tree and driftwood cleanup |
-| `engineering/dreams-and-desires #1` | Testing | S+ C P | Smoked wood recipe |
-| `engineering/dreams-and-desires #4` | Testing | S+ C P | Extra woods |
-| `engineering/dreams-and-desires #10` | Testing | S+ C P | Smokable shape tags too wide |
-| `recipes/wood #1` | Testing | S+ P | Twisted wood duplicate |
-| `recipes/wood #2` | Testing | S P | Leftover comments |
-| `recipes/wood #3` | Testing | S+ C P | River wood -> oak, Mulberry tree |
-| `recipes/wood #4` | Testing | S+ P | Leather from fermenting bark |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Bark: stripping a log on the Create saw or Farmer's Delight cutting board gives that species' Immersive Weathering bark; bark reattaches for 6 species | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3) |
@@ -220,9 +204,9 @@ are NCH's generated ones, so they ignore counts (F1).
 
 ### Planned from the scratchpad (2026-10-24)
 
-- [TODO](todo/TODO.md) `recipes/wood #4`: any tree bark ferments into leather (new recipes). Open: machine (Vintage Pickling Jar,
+- [TODO](todo/todo.csv) `recipes/wood #4`: any tree bark ferments into leather (new recipes). Open: machine (Vintage Pickling Jar,
   recommended, or the Brewin' keg) and the bark count per leather. Plan: [recipes_wood](briefs/recipes_wood.md).
-- [TODO](todo/TODO.md) `recipes/materials #7`: ferns count as grass, tall ferns as tall grass, and leaves match in many crafts.
+- [TODO](todo/todo.csv) `recipes/materials #7`: ferns count as grass, tall ferns as tall grass, and leaves match in many crafts.
   Today only the `forge:mulch/green` tag (grass, tall grass, fern, large fern; `wood_tags.js`) treats them alike. Open: which crafts.
   Plan: [recipes_materials](briefs/recipes_materials.md) `materials #7`.
 

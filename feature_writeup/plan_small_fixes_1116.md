@@ -2,10 +2,6 @@
 
 > **Status 2026-12-01: closed.** Built 2026-11-16 (P1 to P7, 8 jars installed); waiting on in-game verification. The flower-pot rows are shared with plan_unblocked_batch_1121.md. Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (17), [plan_combined_compat.md](plan_combined_compat.md) (2), [plan_combined_common.md](plan_combined_common.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
-<!-- generated:status_index begin open_work sha1=cb64297e441c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 4 Complete.
-<!-- generated:status_index end open_work -->
-
 Source: owner chat 2026-11-16 (a pick from the "simplest bugs and tweaks" breakdown of [TODO.md](todo/TODO.md)), taken in
 with the `intake` skill. Premise checks were read from the code the same day; file:line references are from that read.
 Status: **built 2026-11-16, all phases; 8 jars installed (Common, Creative Delight, Brewing, Equipment, Worldgen, Compat,

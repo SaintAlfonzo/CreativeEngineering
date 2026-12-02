@@ -3,28 +3,12 @@
 The kitchen blocks and hand tools around cooking: Cooking for Blockheads' (CfB 13.3.4) oven, sink, counter, corner
 and fridge made to work and fit in this pack, Farmer's Delight's cutting board on a counter, a bamboo bowl, and the
 pack's own mortar and pestle as a hand grinder for food. Test prefix `KT-`. TODO family `food`, sub `kitchen`
-([TODO.md](todo/TODO.md)); the plan for each row is in [briefs/cooking_kitchen.md](briefs/cooking_kitchen.md).
+([TODO.md](todo/todo.csv)); the plan for each row is in [briefs/cooking_kitchen.md](briefs/cooking_kitchen.md).
 
 The FD-style stations' leftover slots (pot, kettle, oven; rows #1, #3, #4, #13, #14) have their own writeup:
 [remainder_buffer.md](remainder_buffer.md). The baking oven is [oven.md](oven.md).
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=3ce92e571203 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 9 open TODO rows (Testing 9), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `cooking/kitchen #5` | Testing | C P | Returned serve items don't stack |
-| `cooking/kitchen #6` | Testing | C P | Fridge |
-| `cooking/kitchen #8` | Testing | S+ C P | Counters, stove, sink |
-| `cooking/kitchen #10` | Testing | S+ P | Bamboo bowl, mortar and pestle grinding |
-| `cooking/kitchen #15` | Testing | S+ C P | Corner cabinet storage |
-| `cooking/kitchen #20` | Testing | S+ C P | Plates and coasters on the Blockhead counter |
-| `cooking/kitchen #22` | Testing | S+ C P | Cooking for Blockheads in Creative Delight; wood spice and tool racks |
-| `cooking/kitchen #36` | Testing | C P | Cooking for Blockheads double fridges connect visually |
-| `textures/art #1` | Testing | C P | Fridge texture |
-<!-- generated:status_index end open_work -->
 
 | Part | Status | TODO |
 |---|---|---|
@@ -412,7 +396,7 @@ Scratch run r1126q (2026-11-26, [scratch_run_2026-11-26.md](testing/scratch_run_
 
 Brief: [briefs/cooking_kitchen.md](briefs/cooking_kitchen.md). Nothing here is built.
 
-- [TODO](todo/TODO.md) `cooking/kitchen #18` (lava bottles in jars) is folded into `items/jars #3`; probable cause: Moonlight's lava soft fluid has an
+- [TODO](todo/todo.csv) `cooking/kitchen #18` (lava bottles in jars) is folded into `items/jars #3`; probable cause: Moonlight's lava soft fluid has an
   invalid empty container (see [mixed_jars.md](mixed_jars.md) planned block).
 
 ## 5. File map

@@ -6,38 +6,6 @@ The pack's own JFR events (3.6, 2026-10-26) are built, headless-tested, scratch 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=6ecd3e8c1582 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 25 open TODO rows (Bug 1, Planned 3, Pinned 1, In Progress 2, Testing 18), 3 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `pack/server #25` | Bug | S~ P | Generated falling blocks fall on first tick |
-| `gear/tuning #16` | Planned | S C | Audit trimmable armors and their trim render cost |
-| `pack/server #12` | Planned | S P T | Heap near the cap (server 6 GB, client 10 GB) |
-| `tooling/generators-and-tests #8` | Planned | S | Feature tests for Creative Common and the in-tree mods |
-| `structures/terrain #4` | Pinned | S C P | Avoid straight lines in worldgen noise |
-| `pack/server #21` | In Progress | S~ P | Block state count |
-| `pack/server #38` | In Progress | C | Client swapping, Nether DH, season color cost, log spam (live client recording 2026-11-07) |
-| `pack/server #9` | Testing | S~ | Performance tooling gaps |
-| `pack/server #10` | Testing | S+ C~ P | Armor Trims JEI page costs 58 s per world join |
-| `pack/server #11` | Testing | S+ P T | Distant Horizons cost on server and client |
-| `pack/server #13` | Testing | S~ C P | Worldgen 3.5x slower than 2026-09-28 |
-| `pack/server #14` | Testing | S+ C P | Cave plants drop as items when chunks first tick |
-| `pack/server #15` | Testing | S+ P | KubeJS per-dimension tick handlers |
-| `pack/server #16` | Testing | C~ P | CTM model bake at client startup |
-| `pack/server #17` | Testing | S+ P | WorldEdit init on every server start |
-| `pack/server #18` | Testing | S+ P | Stronghold rings recomputed every start |
-| `pack/server #19` | Testing | S+ P | Biome tuner solve on every launch |
-| `pack/server #20` | Testing | S+ P | Item merge swap passes in the recipe event |
-| `pack/server #22` | Testing | S+ C~ P | ModernFix evaluation |
-| `pack/server #24` | Testing | S+ C P | Season tint cost in client chunk meshing |
-| `pack/server #26` | Testing | S+ P | Copycats occlusion check throws on unkeyed holders |
-| `pack/server #29` | Testing | S+ P | Immersive Weathering random-tick dispatch |
-| `pack/server #30` | Testing | S~ P | Whistle goal and underground bees |
-| `pack/server #31` | Testing | S+ P T | Mob cap levels, spawn radius and vertical band |
-| `pack/server #36` | Testing | S P | Forced mob-cap level 2 spawns no monsters on a superflat |
-<!-- generated:status_index end open_work -->
-
 The server records what it spends CPU time on, all the time, at a cost too small to measure: Java Flight
 Recorder (JFR), built into Java, no mod. When it lags, `perf/dump.sh` on the server saves the last minutes to a
 `.jfr` file. On the dev machine, `tools/perf/perf_report.py` turns that file into one HTML page that answers

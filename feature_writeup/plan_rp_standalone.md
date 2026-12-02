@@ -2,10 +2,6 @@
 
 > **Status 2026-12-01: closed.** P0 to P8 built, P9 tests waiting. Open: food-tuning #58 (Harmony effect, waits on a mob pick), PR-RP-12 and PR-RP-13 leftovers. Open rows moved to [plan_combined_rp.md](plan_combined_rp.md) (18); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
-<!-- generated:status_index begin open_work sha1=171f6428e760 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 7 Complete.
-<!-- generated:status_index end open_work -->
-
 Source: owner chat 2026-11-21 (after the publish-readiness review in the same session). Design of the mod itself:
 [raspberry_pie.md](raspberry_pie.md). Status lives in the TODO rows (section 7), not here. P0 to P8 are built (`food-tuning #38` to `#45`, `#48`); P9 (tests) and the scratchpad follow-ups `#47`, `#49` to `#58` are listed in section 4 P7.
 

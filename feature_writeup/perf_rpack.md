@@ -8,15 +8,6 @@ difference between "all packs" and "all packs but this one".
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=5528a0f9e9ba -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `pack/server #34` | Planned | C | CE2 Iron Armor Fix frame cost with many armored mobs |
-| `pack/server #32` | Testing | C~ | Resource pack performance stress tests |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Offline scan `tools/perf/rpack/rp_scan.py` | BUILT 2026-10-29, run on the 18 enabled and 11 disabled packs (section 3) |

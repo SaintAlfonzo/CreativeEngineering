@@ -1,6 +1,6 @@
 # Brief: recipes / engineering
 
-Written 2026-10-21 for the open `recipes/engineering` rows of [TODO.md](../todo/TODO.md). Reference writeup:
+Written 2026-10-21 for the open `recipes/engineering` rows of [TODO.md](../todo/todo.csv). Reference writeup:
 [recipes_engineering.md](../recipes_engineering.md) (test prefix **RE-**, last used RE-20; new tests below start at
 RE-21, take the next free number when you add them). Components and the sawmill are in
 [engineering.md](../engineering.md) (`EN-`). Layout: [README.md](README.md).

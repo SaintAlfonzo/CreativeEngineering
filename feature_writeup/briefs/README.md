@@ -1,7 +1,7 @@
 # Implementation briefs
 
 One file per TODO subfamily (`<family>_<sub>.md`), written 2026-10-21 from a scan of
-[todo/TODO.md](../todo/TODO.md). Each open row (Bug, Planned, Pinned, In Progress) gets a section a later session can
+[todo/TODO.md](../todo/todo.csv). Each open row (Bug, Planned, Pinned, In Progress) gets a section a later session can
 read and start building from: what exists now (files, lines, ids, configs), what to build step by step, the ids and
 mod data it needs (checked against the mod jars where the brief says so), open decisions with a recommendation,
 gotchas, and the tests to add. Rows at Testing or Complete are only listed (they need play, not building).

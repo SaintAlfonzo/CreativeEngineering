@@ -31,14 +31,6 @@ Generated 2026-11-05 by `python3 tools/terrain_adaptation_scan.py` (re-run after
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=8a2dee649438 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `structures/terrain #1` | Testing | S C P | Terrain adaptation batch 4 |
-<!-- generated:status_index end open_work -->
-
 ## 1. Strong candidates
 
 Surface structures whose templates are mostly pad or saved air. These look like the ballista did: a flat rectangle (and with `none`, a notch) the size of the whole template. "Worst template" is in the JSON.

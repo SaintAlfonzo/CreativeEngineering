@@ -4,15 +4,6 @@ Test prefix **VN-** · Last updated **2026-10-01** · Overall status **reference
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=fe91c750d1a0 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `alcohol/vineryport #28` | Planned | S P | Vinery trees grow upward on themselves (config) |
-| `alcohol/vineryport #7` | Testing | S+ C P | Hopper jams |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Block behavior reference (pot, press, barrel, stems, lattice, bushes, vines, leaves, sink, log, storage) | §2, read from the decompiled `letsdo-vinery-forge-1.3.10.jar` | reference; VN-01 to VN-20 check the surprising parts |

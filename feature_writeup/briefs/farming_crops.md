@@ -1,6 +1,6 @@
 # Brief: farming / crops
 
-Written 2026-10-21 for the open `farming/crops` rows of [TODO.md](../todo/TODO.md); swept 2026-10-31 (every open row
+Written 2026-10-21 for the open `farming/crops` rows of [TODO.md](../todo/todo.csv); swept 2026-10-31 (every open row
 has a section, Testing rows are listed under "Built, needs play"). Reference writeup: [crops.md](../crops.md) (test
 prefix **CR-**, last used CR-99). Proposed tests are placeholders `CR-new1`, `CR-new2` per section, numbered when
 queued; ids that already exist are kept. Layout: [README.md](README.md).

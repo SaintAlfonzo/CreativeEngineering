@@ -18,24 +18,12 @@ Other recipe folders have their own writeups: `equipment/` ([gear_tuning.md](gea
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=0f4e64281e30 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Planned 2, Testing 3), 2 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `recipes/progression #1` | Planned | S C P | Items with no recipe after removals |
-| `tooling/conventions #4` | Planned | S C | Small KubeJS leftovers |
-| `recipes/progression #3` | Testing | S+ C P | `kubejs/recipes/` never loads |
-| `tooling/conventions #1` | Testing | S | Raw `e.custom` and `e.add` against the helper rule |
-| `tooling/conventions #2` | Testing | S | Define-once violations |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Five per-folder writeups (RE-, RM-, RW-, RC-, RA-) | written 2026-10-18 |
 | Removed items: 309 ids in `global.removedItems`; hidden in JEI, red tooltip, all item tags stripped, recipes referencing them listed once per session | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3) |
 | `dead_recipe_removal.js`: 21 Vintage Improvements recipes for metals the pack doesn't use (vanadium, shadow steel, refined radiance, ...) | DEPLOYED |
-| Dead code: `kubejs/recipes/` (4 JSONs that never load), ~~three commented-out `global.CE` blocks~~ (deleted 2026-10-22), `kubejs/archive/` (all but `worldgen/pre_groups_2026-09-27/` deleted 2026-10-22) | left in place ([TODO](todo/TODO.md) `recipes/progression #3`, `tooling/conventions #3`) |
+| Dead code: `kubejs/recipes/` (4 JSONs that never load), ~~three commented-out `global.CE` blocks~~ (deleted 2026-10-22), `kubejs/archive/` (all but `worldgen/pre_groups_2026-09-27/` deleted 2026-10-22) | left in place ([TODO](todo/todo.csv) `recipes/progression #3`, `tooling/conventions #3`) |
 
 - **Pending:** nothing built and unshipped. RP-01 to RP-08 have never been run. Findings F1 to F6 (section 4); F1 needs
   your call (it collects the per-folder missing-recipe calls).
@@ -91,8 +79,8 @@ Nock Enough Arrows' quiver and torch arrow; Quark's dragon scale; IE's potion bu
 | File | What |
 |---|---|
 | `recipes_to_remove.txt` | a pasted scan log (undated): 83 removed items still referenced, 178 references across 297 items (the list has grown to 309 since) |
-| `remove_list.txt` | ids still to add; one left (`vintageimprovements:rose_gold_rod`, [TODO](todo/TODO.md) `tooling/conventions #4`) |
-| `create_ie_dict_additions.txt`, `not_in_dict.txt` | dictionary candidates, not recipe work ([TODO](todo/TODO.md) `tooling/dictionaries #3`) |
+| `remove_list.txt` | ids still to add; one left (`vintageimprovements:rose_gold_rod`, [TODO](todo/todo.csv) `tooling/conventions #4`) |
+| `create_ie_dict_additions.txt`, `not_in_dict.txt` | dictionary candidates, not recipe work ([TODO](todo/todo.csv) `tooling/dictionaries #3`) |
 
 ### 2.3 Dead recipes
 
@@ -120,7 +108,7 @@ Nothing beyond the files above; every removal and replacement is in the folder s
   ([brief](briefs/recipes_progression.md)). As first written: blast furnace
   ([recipes_engineering.md](recipes_engineering.md) F1; Little Logistics' locomotive and tug need it), dispenser (same,
   F2), smoker ([recipes_cooking.md](recipes_cooking.md) F1), Explorer's Compass ([recipes_magic.md](recipes_magic.md)
-  F1), and possibly the cake (recipes_cooking F2). None is in `removed_items.js` ([TODO](todo/TODO.md) `recipes/progression #1`, `tooling/conventions #4`), so they show in
+  F1), and possibly the cake (recipes_cooking F2). None is in `removed_items.js` ([TODO](todo/todo.csv) `recipes/progression #1`, `tooling/conventions #4`), so they show in
   JEI with no recipe. Either give each a pack recipe, or add it to the removed list.
 - **F2. Fixed 2026-10-23: the scan was slow and ran too early.** It walked every recipe's JSON once per removed item
   (309 passes) inside the recipes event, before KubeJS applied removals and replacements (merge false positives).
@@ -130,7 +118,7 @@ Nothing beyond the files above; every removal and replacement is in the folder s
 - **F3. The sawmill recycle recipes never loaded.** `kubejs/recipes/recycle/` (slabs, stairs, doors back to sticks) was
   meant for IE's sawmill. They have sawdust secondaries, which `R.ieSawmill` can't do (the KubeJS IE schema bug), so
   porting means moving them to `kubejs/data/creativeengineering/recipes/sawmill/`, where the other sawmill JSONs load;
-  or delete them ([TODO](todo/TODO.md) `recipes/progression #3`). The three recycle JSONs (with `food/bonemeal_broth.json`, 4 in
+  or delete them ([TODO](todo/todo.csv) `recipes/progression #3`). The three recycle JSONs (with `food/bonemeal_broth.json`, 4 in
   all) were deleted in commit 1b1d45f (2026-10-23), recoverable from git. Decision 2026-10-29: confirm they are absent in JEI,
   then fold them in as sawmill recipes through the helpers.
 - **F4. `global.hasRemovedTags` is set and never read.** Fixed 2026-10-22: the assignment was deleted.

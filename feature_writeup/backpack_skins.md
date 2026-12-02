@@ -2,18 +2,10 @@
 
 Smith a block from the skin tag onto any Sophisticated Backpack and it takes that block's look: held, dropped, in the
 inventory and placed. Storage and upgrades are unchanged. Test prefix `BP-`. TODO family `storage-and-item-loss`,
-sub `#4` ([TODO.md](todo/TODO.md)). Investigated 2026-10-22 against Sophisticated Backpacks 3.20.2 and Curios 5.1.6.4
+sub `#4` ([TODO.md](todo/todo.csv)). Investigated 2026-10-22 against Sophisticated Backpacks 3.20.2 and Curios 5.1.6.4
 (jar decompiled in the scratchpad). Built 2026-10-22, untested in game.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=11e77d732478 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `items/storage-and-item-loss #4` | Testing | S C P T | Backpack reskin by smithing |
-<!-- generated:status_index end open_work -->
 
 | Part | Status | TODO |
 |---|---|---|

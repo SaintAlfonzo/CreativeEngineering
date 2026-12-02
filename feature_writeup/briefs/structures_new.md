@@ -1,6 +1,6 @@
 # Brief: structures / new
 
-Written 2026-10-21 from [todo/TODO.md](../todo/TODO.md) `# structures`, rows `structures/new` #1 to #3 (all Planned;
+Written 2026-10-21 from [todo/TODO.md](../todo/todo.csv) `# structures`, rows `structures/new` #1 to #3 (all Planned;
 no Testing rows). Source of all three: the user's structure notes of 2026-10-19 (folded from
 `todo/change_scratchpad.md`, git `c82dd31^`): "greenhouses - wide pool of berry, saplings, fruit tree saplings,
 flowers from biome types (snowy and cold in spruce, all jungle crops in jungle, birch flowers/crops(onion) in birch,

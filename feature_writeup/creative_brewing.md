@@ -20,20 +20,6 @@ Ports' own content and tests stay in [alcohol.md](alcohol.md) (Brewin', `AL-`) a
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=515bb672fc41 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (In Progress 1, Testing 6), 5 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creativebrewing/publish #3` | In Progress | none | Publish Creative Brewing on CurseForge |
-| `creativebrewing/bundle #2` | Testing | S+ C | Creative Brewing bundle jar nesting the Vinery and Brewin' ports, plus the framework for the moves |
-| `creativebrewing/move #1` | Testing | S P | Move potion brewing, alcohol, Vinery and effect content into Creative Brewing |
-| `creativebrewing/publish #5` | Testing | S | Creative Worldgen breaks world creation without YUNG's Better Jungle Temples |
-| `creativesplit/cdcb #7` | Testing | S+ C | CB phases 1-3 and the CD-bound Java, troughs and members |
-| `gear/tuning #23` | Testing | S+ T | Felsic block scrap: loot table gives 1-2, its comment and SQ-CBP-11 say 2-4 |
-| `potions #11` | Testing | SQ-CBO-02 SQ-CBO-32 | potions.js mix hearthandharvest:strong_bad_omen -> buzzier_bees:strong_luck warns when Buzzier Bees is absent |
-<!-- generated:status_index end open_work -->
-
 | Member | Gradle project | Folder | Mod ids | Display name | Version |
 |---|---|---|---|---|---|
 | Let's Do Vinery 1.5.5 port | `:backportedVinery` | `development/creativeBrewing/members/vinery` | `vinery`, `foundation` | "Vinery (Creative Brewing)", "Foundation (Creative Brewing)" (the `foundation` id; both renamed 2026-11-04, plan_cb_publish.md M5) | `1.5.5-ce-19.2-08` |

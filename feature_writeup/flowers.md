@@ -2,16 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=63ef6c69298f -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Testing 3), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `flowers #1` | Testing | S+ P T | Wild flowers system and first tuning pass |
-| `flowers #2` | Testing | none | Moobloom rules follow flowers by hand |
-| `flowers #5` | Testing | S+ C P | Merge azalea flowers |
-<!-- generated:status_index end open_work -->
-
 | Part | Status | Open |
 |---|---|---|
 | Rules engine (`wild_flowers.js`): Botania palettes, pack flower patches, existing-feature scale/remove, Flower Patch mixing | BUILT 2026-10-07, offline checks pass, scratch server verified (History); DEPLOYED with pack 1.0.6 (2026-10-14); applied in single player 2026-10-11 | FL-01 to FL-14 |

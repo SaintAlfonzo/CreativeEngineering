@@ -15,14 +15,6 @@ E = Creative Equipment. One jar at a time, never while the game runs. Every func
 
 ## 0. Decisions
 
-<!-- generated:status_index begin open_work sha1=78962bfece78 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 12 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `tooling/conventions #11` | Testing | SQ-RFX-01 to -32, CQ-RFX-01 to -05 (per section: conventions #13 to #37) | Rules violation fixes (design_rules V-01 to V-62) |
-<!-- generated:status_index end open_work -->
-
 Owner 2026-11-16 unless marked. D7 to D19 come from the review of this plan on 2026-11-16, D20 to D26 from the owner's answers the same day.
 
 1. **D1 License string**: `GPL-3.0-only` confirmed (can be widened later); change the rule text, not the jars (section 8).

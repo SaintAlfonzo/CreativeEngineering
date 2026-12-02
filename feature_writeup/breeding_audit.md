@@ -11,15 +11,6 @@ naturally are absent. Mobs that are not `Animal` (fish, jellyfish, lobster) are 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=a64f11e4244b -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `mobs/bees #1` | Testing | S+ P | Bee breeding flower audit |
-| `mobs/tweaks #14` | Testing | S+ C P | Animal breeding item audit |
-<!-- generated:status_index end open_work -->
-
 ## 1. Result in short
 
 - **No pack documentation of breeding exists.** No script, tag description or JEI page mentions breeding items. 61 modded

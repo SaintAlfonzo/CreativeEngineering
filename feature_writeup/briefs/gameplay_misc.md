@@ -1,6 +1,6 @@
 # gameplay / misc: implementation brief
 
-Written 2026-10-24 from [todo/TODO.md](../todo/TODO.md) `# gameplay`, Sub `misc` (row 15); extended 2026-10-31 (brief
+Written 2026-10-24 from [todo/TODO.md](../todo/todo.csv) `# gameplay`, Sub `misc` (row 15); extended 2026-10-31 (brief
 sweep) with sections for every open row (2, 9, 14, 16, 17, 18) and the Testing rows listed under "Built, needs play"
 (#15's build section cut: [fixes_compat.md](../fixes_compat.md) 2.31 holds it). Layout per [README.md](README.md).
 Feature writeups: [fixes_compat.md](../fixes_compat.md) (test prefix `FX-`, last id FX-49 on 2026-10-31) for the small

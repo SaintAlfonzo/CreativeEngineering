@@ -5,25 +5,6 @@ feature are documented with that feature and only pointed to here.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=98c1ae15209d -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 12 open TODO rows (Planned 2, In Progress 1, Testing 9), 4 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `tooling/patchermod-cleanup #2` | Planned | none | Banner compat needs a jar rebuild per pattern mod |
-| `ui/misc #5` | Planned | C | Symbols on Xaero's maps |
-| `pack/server #8` | In Progress | S | Off-thread `Level.random` caller never identified |
-| `gameplay/misc #8` | Testing | S+ C | Every chalk symbol unlocked |
-| `gameplay/misc #11` | Testing | C T | Hot air balloon wind particle frequency |
-| `gameplay/misc #12` | Testing | S+ P | Undo vein mine command |
-| `gameplay/misc #13` | Testing | C P T | Biome-tinted moss |
-| `gameplay/misc #15` | Testing | S~ P | Immersive Weathering on Upgrade Aquatic coral |
-| `pack/server #6` | Testing | C P | Ghost-block fix ceiling |
-| `recipes/magic #3` | Testing | S+ C P | Botania trinket case takes any item, plus Quark sort/search |
-| `ui/misc #3` | Testing | C P | Disable wide JEI search |
-| `ui/tooltips #4` | Testing | C~ P | AppleSkin bars in more screens |
-<!-- generated:status_index end open_work -->
-
 | # | Fix | Where | Status |
 |---|---|---|---|
 | 2.1 | Forgiving Void: each void fall lands you closer to (or farther from) an anchor | `ForgivingVoidMixin`, `[forgiving_void]` | DEPLOYED (since 1.0.3) |
@@ -429,7 +410,7 @@ reobfuscated with no refmap).
   FIXED 2026-10-26: the server now shifts in long (2.10), so the count no longer matters with the pack's server.
   Only the client-side guard against an unpatched server keeps the 2^20 limit. FX-47.
 - **F3.** FIXED 2026-10-26 (checklist in [deploy.md](deploy.md) "Mod updates", plus a preflight warning when a pinned
-  jar in `mods/` changes; [TODO](todo/TODO.md) `pack/server #7`). **Version-pinned fixes.** The D&D fixes (1.2c Beta Mid-Dev), the Breezy compat
+  jar in `mods/` changes; [TODO](todo/todo.csv) `pack/server #7`). **Version-pinned fixes.** The D&D fixes (1.2c Beta Mid-Dev), the Breezy compat
   (Supplementaries 2.4.20 + Breezy 1.0.8), the config text field (Create 0.5.1.i lambda name) and the Easy Elytra
   Takeoff slot ([gear_tuning.md](gear_tuning.md) F11) each target one mod version. Most fail loudly at launch on an
   update (`require`); a checklist in [deploy.md](deploy.md) for mod updates would catch the rest.

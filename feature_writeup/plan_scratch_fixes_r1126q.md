@@ -11,10 +11,6 @@ then, re-read before editing. Session role for the build: `impl` (one code sessi
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
-<!-- generated:status_index end open_work -->
-
 | # | Item (run finding) | Class | Finding |
 |---|---|---|---|
 | I1 | Snow! Real Magic melts placed snow (SQ-PS15-17, -18, -19, -21, SQ-SRM-05) | premise, false | No `config/snowrealmagic-common.toml` in the pack or in `configs_edited/`; SRM writes `snowNeverMelt = false`, `snowNaturalMelt = true` on boot. `mod-integration #26` logs the values as shipped but neither file exists. SRM-05's Calendar suspicion does not hold (`GrassSeasonHook.java:31-34` only refuses spread) |

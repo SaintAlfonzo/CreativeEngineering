@@ -2,14 +2,6 @@
 
 > **Status 2026-12-01: closed.** Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
-<!-- generated:status_index begin open_work sha1=a32ef7ff77ae -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `farming/crops #4` | Testing | S+ P | Weeds behavior |
-<!-- generated:status_index end open_work -->
-
 **Status 2026-11-07 night: BUILT except `kitchen #36` (double fridges, not started) and F2 (random-tick audit done as a
 brief, [random_tick_audit.md](random_tick_audit.md), fixes await owner approval). Nothing installed, nothing
 run in game. Jars to build and install at a restart: Common, Engineering, Delight (built), Compat (built), Brewing,

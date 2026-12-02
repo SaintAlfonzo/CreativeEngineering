@@ -1,6 +1,6 @@
 # jei / jei-coverage: implementation brief
 
-Written 2026-10-24 from [todo/TODO.md](../todo/TODO.md) `# jei`, Sub `jei-coverage` (rows 14 to 28, from the scratchpad
+Written 2026-10-24 from [todo/TODO.md](../todo/todo.csv) `# jei`, Sub `jei-coverage` (rows 14 to 28, from the scratchpad
 of 2026-10-24; rows 1 to 13 predate this brief). Layout per [README.md](README.md). Writeups:
 [jei_world_tabs.md](../jei_world_tabs.md) (the world-interaction tabs, test prefix `JW-`, last id JW-18) and
 [jei_coverage.md](../jei_coverage.md) (test prefix `JC-`, last id JC-27).

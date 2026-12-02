@@ -6,19 +6,6 @@ without errors in single player 2026-10-11)
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=9d4a9c6d7c4c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Planned 2, In Progress 2, Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `baking/baked-goods #38` | Planned | S C P | Full candle integration with every cake |
-| `tooling/generators-and-tests #10` | Planned | C | `gen_dd_dishes.py` full run rewrites 9 older dish models onto the newer bowl |
-| `food/placeable #2` | In Progress | none | Placeable catalog review pass |
-| `food/placeable #4` | In Progress | S C P | Dough blocks for every dough |
-| `creativedelight/qol #2` | Testing | C | QoL-2 Placeable-food tooltip lines |
-| `food/placeable #1` | Testing | C P | Placeable tooltip lines and coaster line |
-<!-- generated:status_index end open_work -->
-
 Every food that can be put down in the world gets one, two or three tooltip lines, for any mod's placement
 mechanic: "Placeable" (with "(while sneaking)" when sneaking is required), "Placeable on plate", "Placeable on small plate"
 and "Placeable on a coaster". The lines come from five item tags generated from a catalog.

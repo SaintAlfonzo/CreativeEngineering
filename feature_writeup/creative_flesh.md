@@ -9,23 +9,6 @@ the biome: [visceral_heap.md](visceral_heap.md). Test prefix `FTH-` (rows `featu
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=11655eddf569 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Testing 10), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `mod-integration #38` | Testing | SQ-FTH-32, SQ-FTH-33, SQ-FTH-34, SQ-FTH-34b, SQ-FTH-38, CQ-FTH-32 | Flesh That Hates P1: leave out every FTH block, the Bulwark, the Spawner, both effects, the potion and the Flesh Detector; no griefing, no /fill, no evolution, no incubator growth; flesh names without SCP; upstream bug fixes |
-| `mod-integration #47` | Testing | SQ-FTH-54, CQ-FTH-54, SQ-FTH-55, SQ-FTH-55b, CQ-FTH-55 | Creative Flesh mod: requires Creative Worldgen, Biomes O' Plenty, Flesh That Hates and Biomancy; the Visceral Heap and flesh features turn on only with it |
-| `mod-integration #48` | Testing | SQ-FTH-56, SQ-FTH-57 | Flesh Slice and Cooked Flesh Slice: names, food values, cutting Flesh into 4 and Porous Flesh into 2 on the cutting board and saw |
-| `mod-integration #49` | Testing | SQ-FTH-58, CQ-FTH-56 | With Creative Flesh, the Murmur drops 3 to 6 Elastic Fibers and Elastic Tendon is hidden; the Tendon Whip takes Flesh Tendons and any claw, its tendon loop recolored |
-| `mod-integration #51` | Testing | SQ-FTH-64, SQ-FTH-64b, SQ-FTH-64c, SQ-FTH-64d, SQ-FTH-64e, CQ-FTH-63 | Despoil renamed Harvesting (enchantment, effect, sickle): Uncommon, no empty-hand roll, chance per part from a table per mob, vanilla mobs drop fangs, claws, marrow, bone fragments and other parts |
-| `mod-integration #52` | Testing | SQ-FTH-60, SQ-FTH-61, CQ-FTH-56 | Flesh Bits merged into Flesh Slice (every source and use); raw meats decompose to 1 slice |
-| `mod-integration #53` | Testing | SQ-FTH-62, CQ-FTH-56, SQ-FTH-64, SQ-FTH-64d | Sinew merged into Elastic Fibers (every source and use); mobs drop 1 to 3 fibers in its place |
-| `mod-integration #54` | Testing | CQ-FTH-56 | Flesh recolors: Flesh Slice, Living Flesh (eye kept) and Elastic Fibers on the Biomes O' Plenty flesh palettes; Bile Gland keeps its color |
-| `mod-integration #55` | Testing | SQ-FTH-61, CQ-FTH-56 | Head and skull decomposition: Bone Fragments and Exotic Dust (wither skull Withering Ooze), no Flesh Slices; part of the approved Decomposer yields |
-| `mod-integration #56` | Testing | SQ-FTH-58, SQ-FTH-61, CQ-FTH-56 | Approved Decomposer yields: changed, new and removed inputs (teeth and claws to Sharp Fang and Claw, new Tough Fibers inputs, no golden or cooked food); any claw in the Tendon Whip |
-<!-- generated:status_index end open_work -->
-
 - Requires Creative Common, Creative Compat, Creative Worldgen, Biomes O' Plenty, Architects' Palette, Flesh That Hates
   and Biomancy (all mandatory, AFTER; A2, R1). Flesh That Hates 1.0.1 and Biomancy 2.3.2.0 are untouched jars in
   `mods/`, never nested; both need GeckoLib 3.1.40 (`geckolib3`, already in the pack). Alex's Mobs and Creative

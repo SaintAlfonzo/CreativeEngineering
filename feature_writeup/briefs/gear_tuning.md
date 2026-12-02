@@ -1,6 +1,6 @@
 # Brief: gear / tuning
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# gear`, Sub `tuning`; updated 2026-10-31 (brief sweep: rows #14
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# gear`, Sub `tuning`; updated 2026-10-31 (brief sweep: rows #14
 to #20 added, #2 / #3 moved to Built, line refs re-checked). Reference writeups:
 [gear_tuning.md](../gear_tuning.md) (hub: ladder 2.1, stats 2.2 / 2.3, NBT carry 2.7, findings F1 to F13, tests GR-01 to
 GR-30), [shields.md](../shields.md) (2.7 recipes, F5 banners, F8 Armor Trims smithing), [armor_effects.md](../armor_effects.md)

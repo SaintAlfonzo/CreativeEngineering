@@ -1,6 +1,6 @@
 # ui / effects: implementation brief
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# ui`, Sub `effects` (row 6 Planned, row 1 In Progress; rows 2, 3, 4,
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# ui`, Sub `effects` (row 6 Planned, row 1 In Progress; rows 2, 3, 4,
 5, 7, 8 Testing). Feature writeup: [effects.md](../effects.md) (test prefix `EF-`, last id EF-19).
 
 ## Scope and order

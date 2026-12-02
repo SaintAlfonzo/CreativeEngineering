@@ -2,20 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=6a9119107ac7 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 3, In Progress 1, Testing 3), 4 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `gear/tuning #4` | Planned | S P | Gear upgrades keep every NBT |
-| `gear/tuning #5` | Planned | S P T | Untuned dragon bow, crossbow, trident, horse armor |
-| `gear/tuning #19` | Planned | S P | Bound leather automated recipe |
-| `gear/tuning #7` | In Progress | S P | Small gear findings |
-| `gear/tuning #2` | Testing | S+ C P | Dragon set over the 30 armor cap |
-| `gear/tuning #3` | Testing | S P | Mining level 5 probably does nothing |
-| `gear/tuning #20` | Testing | S+ C P | Dragon set gives 33 armor, not 36 |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | `global.tuneTools` / `global.tuneArmor`: per-item stat overrides on `ItemEvents.modification`, filled for every echo, felsic and dragon tool and armor piece | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3, live in 1.0.6); no test ids before this writeup |
@@ -321,7 +307,7 @@ unknown until checked (GR-44). Appearance of the kept sets was not checked in a 
   Elytra Takeoff 4.2's bytecode; any update of that mod needs a recheck: [deploy.md](deploy.md) "Mod updates" says how (`javap`
   check, GR-23, GR-29), and staging warns when the jar in `mods/` is no longer 4.2 (also in `mod_todo.txt` 16). The Alex's Mobs
   items named in `todo.txt` aren't in `#elytra_chestplates`; the helper mixin already accepts any item with
-  `canElytraFly`, so only the ground rule would differ for them ([TODO](todo/TODO.md) `gear/tuning #7`; the version pin is `pack/server #7`).
+  `canElytraFly`, so only the ground rule would differ for them ([TODO](todo/todo.csv) `gear/tuning #7`; the version pin is `pack/server #7`).
 - **F12.** FIXED 2026-10-19 (example uses `mb` / `blows`). **Stale doc in NCH.** The `NCH.cfg` example in
   [neoCraftHelper.js](../kubejs/startup_scripts/func/neoCraftHelper.js) lines 621-626 uses the toml keys
   (`potionMb`, `hammerBlows`); the helper reads Java field names (`mb`, `blows`). Copying the example would fall back

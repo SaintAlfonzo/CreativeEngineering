@@ -12,15 +12,6 @@ packed food, drops) is [loot.md](loot.md); this file is the jar.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=ca442e9150f0 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `conventions #15` | Testing | SQ-LOOT-02, SQ-RFX-16 to -18 | Global loot modifiers |
-| `conventions #16` | Testing | SQ-LOOT-01 to -06, SQ-RFX-30, -32 | Split Creative Loot out of Creative Worldgen |
-<!-- generated:status_index end open_work -->
-
 - Requires Creative Common, Creative Compat and LootJS (mandatory, AFTER). Required by Creative Worldgen (since
   2026-11-17); Creative Delight and Creative Brewing add the requirement with their next rebuild (plan P3, D25).
 - Registers the ancient corpse feature, its configured and placed features and the `creativeloot:ancient_corpses`

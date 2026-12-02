@@ -7,45 +7,6 @@ fixes in [food.md](food.md); the sample syringe in [engineering.md](engineering.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=707d20c5ce50 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 32 open TODO rows (Planned 3, In Progress 3, Testing 26), 2 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `dishes/meals #21` | Planned | S C P | Meal-specific ingredients audit |
-| `dishes/meals #24` | Planned | S C P | Extra veggie omelette recipe |
-| `dishes/meals #37` | Planned | S C P | Pancake coverings review |
-| `dishes/jams #3` | In Progress | S C P | Recipes use jam, never bottled jam or jelly |
-| `merges/dishes #5` | In Progress | S C P | Merge cheesy pastas |
-| `merges/dishes #8` | In Progress | S C P | Pizza and quiche |
-| `baking/baked-goods #22` | Testing | SQ-FF-22 OV-39 | Chorus cookie from the uncanny cookie |
-| `baking/baked-goods #23` | Testing | SQ-FF-22 SQ-FF-26 SQ-FF-27 | Oatmeal cookies from oat dough |
-| `baking/baked-goods #24` | Testing | C | No shapeless pie-to-crust recipes |
-| `baking/baked-goods #25` | Testing | S~ C P | Sponge cake becomes sponge pie |
-| `baking/baked-goods #26` | Testing | S+ P | Honey cake honey and comb split |
-| `baking/baked-goods #27` | Testing | S+ C P | Dough block for every dough |
-| `cooking/kitchen #10` | Testing | S+ P | Bamboo bowl, mortar and pestle grinding |
-| `dishes/ingredients #1` | Testing | S+ C P | Cornmeal |
-| `dishes/ingredients #14` | Testing | S+ C P | Cornmeal fixes (priority) |
-| `dishes/ingredients #25` | Testing | S+ P | Cabbage cutting gives 4 leaves |
-| `dishes/jams #2` | Testing | S C P | Jam crafting: 4 fruit, sugar, lemon slice for 2 jam |
-| `dishes/jams #4` | Testing | S+ C P | Grape and cherry jam |
-| `dishes/jams #8` | Testing | S+ C P | Pack jam line: new jars, jam and jello blocks, jellos, cauldrons |
-| `dishes/meals #9` | Testing | S+ C P T | Gold food cheap in machines |
-| `dishes/meals #22` | Testing | S+ C P | Overnight oats |
-| `dishes/meals #23` | Testing | S C P | Fried egg and omelette batches |
-| `dishes/meals #27` | Testing | S+ C P | Pineapple pizza |
-| `dishes/meals #32` | Testing | S+ C P | Remove mhadjeb |
-| `dishes/meals #36` | Testing | S+ C P | Cacciatore takes chicken cuts |
-| `food/drinks #9` | Testing | S+ C P | Bayberry soup becomes juice |
-| `food/drinks #10` | Testing | S~ P | Azalea tea and tea audit |
-| `merges/dishes #6` | Testing | S+ C P | Merge Caesar salads |
-| `recipes/cooking #1` | Testing | S+ P | Smoker recipe |
-| `recipes/cooking #2` | Testing | S+ P | Vanilla cake removed |
-| `recipes/cooking #3` | Testing | S+ P | Comment and id fixes |
-| `recipes/cooking #4` | Testing | S+ P | 12 shulker bowls from a shell |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | One flour and one dough (Create's), from crushing, pressure chamber, explosions; dough from water or eggs; bread blocks | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3) |
@@ -326,7 +287,7 @@ and skips ids ending in `_manual_only`, so recipes that must stay hand-only carr
 - **F3. Define-once:** `cooking.js` line 9 sets `i.catfish` (the local `i.catfish_slice` was dropped on 2026-10-20
   once the dict's entry was fixed to `alexsdelight:raw_catfish_slice`); `cultivated_meat.js` sets `i.culture_base` ([engineering.md](engineering.md) F8). Fix the
   dict entry and drop the local lines.
-- **F4. Old code:** the commented-out `global.CE` copy in `cooking.js` was deleted 2026-10-22 ([TODO](todo/TODO.md) `tooling/conventions #3`).
+- **F4. Old code:** the commented-out `global.CE` copy in `cooking.js` was deleted 2026-10-22 ([TODO](todo/todo.csv) `tooling/conventions #3`).
 - **F5. Golden carrots take rose gold nuggets** through `#forge:nuggets/gold` ([recipes_metal.md](recipes_metal.md) F5).
   FIXED 2026-10-21 locally in `golden.js` (vanilla gold only, also ingots and blocks); the metal tags are unchanged.
 - **F6.** FIXED 2026-10-23 (TODO `recipes/cooking #3`): comments fixed, crab bar id now
@@ -339,7 +300,7 @@ and skips ids ending in `_manual_only`, so recipes that must stay hand-only carr
   route. Intended progression reward; worth a look with food tuning. 2026-10-21: now 6 (mixing) and 5 (arc), still a
   discount; final numbers with food tuning.
 
-- **F8. Cornmeal fixes (scratchpad 2026-10-21, a priority). BUILT 2026-10-21** ([TODO](todo/TODO.md)
+- **F8. Cornmeal fixes (scratchpad 2026-10-21, a priority). BUILT 2026-10-21** ([TODO](todo/todo.csv)
   `dishes/ingredients #14`, static audit in [briefs/dishes_ingredients.md](briefs/dishes_ingredients.md) #14). Done: the raw
   tortilla takes a water bottle as well as a bucket; washing cornmeal or the Bottler makes raw tortillas 1:1; the
   mortar and pestle grinds corn and wild corn 2 -> 3, the crushing wheels' and Millstone's average (the hand route the
@@ -357,20 +318,20 @@ and skips ids ending in `_manual_only`, so recipes that must stay hand-only carr
 
 ### Planned from the scratchpad (2026-10-24)
 
-Rows added to [TODO](todo/TODO.md) on 2026-10-24; nothing is built. Plans are in the linked briefs
+Rows added to [TODO](todo/todo.csv) on 2026-10-24; nothing is built. Plans are in the linked briefs
 ([dishes_meals](briefs/dishes_meals.md), [dishes_jams](briefs/dishes_jams.md), [baking_baked-goods](briefs/baking_baked-goods.md),
 [food_drinks](briefs/food_drinks.md), [recipes_cooking](briefs/recipes_cooking.md)). The test list above is not extended
 until a row is built.
 
 **Drinks**
-- [TODO](todo/TODO.md) `food/drinks #9`: Bayberry soup becomes a drink. Open: juice or tea (the notes say both).
-- [TODO](todo/TODO.md) `food/drinks #10`: azalea tea recipe and an audit of every tea (Kettle and pot recipes, with `food/drinks #7`
+- [TODO](todo/todo.csv) `food/drinks #9`: Bayberry soup becomes a drink. Open: juice or tea (the notes say both).
+- [TODO](todo/todo.csv) `food/drinks #10`: azalea tea recipe and an audit of every tea (Kettle and pot recipes, with `food/drinks #7`
   and `#8`).
 
 **Jams**
-- [TODO](todo/TODO.md) `dishes/jams #2`: jam in the pot from 4 fruit, 1 sugar and 1 lemon slice (a lemon gives 5 slices), output
+- [TODO](todo/todo.csv) `dishes/jams #2`: jam in the pot from 4 fruit, 1 sugar and 1 lemon slice (a lemon gives 5 slices), output
   doubled to 2 jam.
-- [TODO](todo/TODO.md) `dishes/jams #3`: recipes use jam, never bottled jam or jelly (mason-jarred jam is the same item in recipes);
+- [TODO](todo/todo.csv) `dishes/jams #3`: recipes use jam, never bottled jam or jelly (mason-jarred jam is the same item in recipes);
   mulberry bread merges into bread with jam (open); jelly bread is renamed Bread with Jam (BUILT 2026-10-30, `namechanges.js`,
   unreleased). Vintage bottled jams removed 2026-10-29; PB and J takes `#forge:jams`.
 - Mason jars only (decided 2026-11-02, `dishes/jams #1`, `items/jars #8`, `#9`; BUILT, Creative Delight jar and scripts,
@@ -399,42 +360,42 @@ until a row is built.
   owner's `kubejs/assets/mason_jar_new/`, copied by `members/vintage/tools/gen_pack_jams.py` into `src/own`. Tests
   RC-180 to RC-185. Not done: jar item sprites for Fruits Delight's 22 jams (still a bottle in hand), brine (no bottle in
   the pack; owner: later), Bread with Jam by Spout for the new jams (Fruits Delight's effect tag is per its own fruits).
-- [TODO](todo/TODO.md) `dishes/jams #4`: grape and cherry jelly / jam (cherry pie is `baking/baked-goods #13`). BUILT 2026-10-29, unreleased: Green Grape,
+- [TODO](todo/todo.csv) `dishes/jams #4`: grape and cherry jelly / jam (cherry pie is `baking/baked-goods #13`). BUILT 2026-10-29, unreleased: Green Grape,
   Red Grape and Cherry Jam Jars (Vintage port -09, not yet in `mods/`), pot 4 fruit + sugar + lemon slice -> 2.
 
 **Meals**
-- [TODO](todo/TODO.md) `dishes/meals #21`: audit meals that take only vanilla or one specific meat, veggie or fruit; keep where
+- [TODO](todo/todo.csv) `dishes/meals #21`: audit meals that take only vanilla or one specific meat, veggie or fruit; keep where
   the dish is the specific thing (glazed salmon), otherwise open to any. Open: keep or open per meal.
-- [TODO](todo/TODO.md) `dishes/meals #22`: overnight oats from 3 oats, 1 fruit slice, 1 berry fruit and 1 milk. The item already
+- [TODO](todo/todo.csv) `dishes/meals #22`: overnight oats from 3 oats, 1 fruit slice, 1 berry fruit and 1 milk. The item already
   exists (Vintage Delight, Pickling Jar recipe only); this adds the new recipe. Open: grid, pot or Pickling Jar.
-- [TODO](todo/TODO.md) `dishes/meals #23`: cooking oil + 3 eggs gives 3 fried eggs; the pot turns 4 fried eggs into 4 omelettes.
-- [TODO](todo/TODO.md) `dishes/meals #24`: extra vegetable omelette recipe with tomato, beetroot, any bell pepper or ghost pepper
+- [TODO](todo/todo.csv) `dishes/meals #23`: cooking oil + 3 eggs gives 3 fried eggs; the pot turns 4 fried eggs into 4 omelettes.
+- [TODO](todo/todo.csv) `dishes/meals #24`: extra vegetable omelette recipe with tomato, beetroot, any bell pepper or ghost pepper
   swapped in. Open: which slot.
-- [TODO](todo/TODO.md) `merges/dishes #8`: Brewin' pizza renamed Deluxe Pizza (tomato, peppers, mushrooms, cheese, cooked meat or
+- [TODO](todo/todo.csv) `merges/dishes #8`: Brewin' pizza renamed Deluxe Pizza (tomato, peppers, mushrooms, cheese, cooked meat or
   fish). Open: whether Vintage's meat pizza merges into it.
-- [TODO](todo/TODO.md) `dishes/meals #27`: Tropical Pizza (pineapple and bacon) with a funny tooltip. Open: tooltip text.
-- [TODO](todo/TODO.md) `merges/dishes #5`: merge Brewin's pasta with cheese and Vintage's cheese pasta. Open: survivor.
-- [TODO](todo/TODO.md) `merges/dishes #6`: merge the two Caesar salads (Veggies Delight "Cesar", Oceanic Delight "Caesar").
-- [TODO](todo/TODO.md) `dishes/meals #31`: nut butter sandwich takes more jams and only square bread.
-- [TODO](todo/TODO.md) `dishes/meals #32`: remove the mhadjeb (ends the "kept until dough unification" rule in
+- [TODO](todo/todo.csv) `dishes/meals #27`: Tropical Pizza (pineapple and bacon) with a funny tooltip. Open: tooltip text.
+- [TODO](todo/todo.csv) `merges/dishes #5`: merge Brewin's pasta with cheese and Vintage's cheese pasta. Open: survivor.
+- [TODO](todo/todo.csv) `merges/dishes #6`: merge the two Caesar salads (Veggies Delight "Cesar", Oceanic Delight "Caesar").
+- [TODO](todo/todo.csv) `dishes/meals #31`: nut butter sandwich takes more jams and only square bread.
+- [TODO](todo/todo.csv) `dishes/meals #32`: remove the mhadjeb (ends the "kept until dough unification" rule in
   [veggies_delight.md](veggies_delight.md) 5.2).
-- [TODO](todo/TODO.md) `dishes/meals #36`: cacciatore accepts chicken cuts; a whole-versus-cut audit of the other meals (joins `#21`).
-- [TODO](todo/TODO.md) `dishes/meals #37`: review Supplementaries pancake coverings, the JEI screen and the tooltip; jam coverings
+- [TODO](todo/todo.csv) `dishes/meals #36`: cacciatore accepts chicken cuts; a whole-versus-cut audit of the other meals (joins `#21`).
+- [TODO](todo/todo.csv) `dishes/meals #37`: review Supplementaries pancake coverings, the JEI screen and the tooltip; jam coverings
   take the jam's colour.
 
 **Baking**
-- [TODO](todo/TODO.md) `baking/baked-goods #22`: chorus cookie made from an uncanny cookie (needs End's Delight integrated).
+- [TODO](todo/todo.csv) `baking/baked-goods #22`: chorus cookie made from an uncanny cookie (needs End's Delight integrated).
   Open: recipe shape.
-- [TODO](todo/TODO.md) `baking/baked-goods #23`: oatmeal cookie from oat dough; new oatmeal raisin cookie (oat dough, 1 raw oat,
+- [TODO](todo/todo.csv) `baking/baked-goods #23`: oatmeal cookie from oat dough; new oatmeal raisin cookie (oat dough, 1 raw oat,
   1 grape) textured from the oatmeal cookie.
-- [TODO](todo/TODO.md) `baking/baked-goods #24`: remove the shapeless pie-to-crust recipes. No such recipe was found in the
+- [TODO](todo/todo.csv) `baking/baked-goods #24`: remove the shapeless pie-to-crust recipes. No such recipe was found in the
   dumps or jars; check in game first.
-- [TODO](todo/TODO.md) `baking/baked-goods #25`: sponge cake renamed sponge pie (Oceanic Delight; its recipe already uses a pie crust).
-- [TODO](todo/TODO.md) `baking/baked-goods #26`: honey cake flavor split between honey and honeycomb, 50 / 50.
-- [TODO](todo/TODO.md) `baking/baked-goods #27`: a recoloured dough block and a dough texture for each dough (with `#17`).
+- [TODO](todo/todo.csv) `baking/baked-goods #25`: sponge cake renamed sponge pie (Oceanic Delight; its recipe already uses a pie crust).
+- [TODO](todo/todo.csv) `baking/baked-goods #26`: honey cake flavor split between honey and honeycomb, 50 / 50.
+- [TODO](todo/todo.csv) `baking/baked-goods #27`: a recoloured dough block and a dough texture for each dough (with `#17`).
 
 **Other**
-- [TODO](todo/TODO.md) `recipes/cooking #4`: a shulker shell crafts into 12 shulker bowls (was 8). BUILT 2026-10-28 (Creative Delight `endersdelight/recipes.js`), scratch PASS SQ-CM-06.
+- [TODO](todo/todo.csv) `recipes/cooking #4`: a shulker shell crafts into 12 shulker bowls (was 8). BUILT 2026-10-28 (Creative Delight `endersdelight/recipes.js`), scratch PASS SQ-CM-06.
 
 ## 5. File map
 

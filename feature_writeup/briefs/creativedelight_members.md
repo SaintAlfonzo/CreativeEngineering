@@ -1,6 +1,6 @@
 # creativedelight / members: implementation brief
 
-Written 2026-10-25; swept 2026-10-31 from [TODO](../todo/TODO.md) `# creativedelight`, Sub `members` (open: #1, #6, #8 to #11,
+Written 2026-10-25; swept 2026-10-31 from [TODO](../todo/todo.csv) `# creativedelight`, Sub `members` (open: #1, #6, #8 to #11,
 #14 to #21, #25 to #27, #29; the rest Testing).
 Feature writeups: [creative_delight.md](../creative_delight.md) (proposed `CDM-` ids, highest used CDM-11),
 [rustic_delight.md](../rustic_delight.md) (`RD-` = SQ-RD-, last RD-33), [ocean_delight.md](../ocean_delight.md) (`DA-`, last DA-15).

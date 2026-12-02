@@ -1,17 +1,8 @@
 # Dyeing
 
-Block and item dyeing ideas, and the in-world dye and soap audit. Open work: `blocks/dyeing` in [todo/TODO.md](todo/TODO.md).
+Block and item dyeing ideas, and the in-world dye and soap audit. Open work: `blocks/dyeing` in [todo/TODO.md](todo/todo.csv).
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=121d2df7f8b9 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, In Progress 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `blocks/dyeing #4` | Planned | S C P T | Glow dye item |
-| `blocks/dyeing #1` | In Progress | S C P | Block dyeing and soaping audit |
-<!-- generated:status_index end open_work -->
 
 ## 1. Owner ideas (scratchpad 2026-10-26)
 

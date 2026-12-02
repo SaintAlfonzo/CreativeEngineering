@@ -4,16 +4,6 @@ Written 2026-10-05. Test prefix `NE-`.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=7238c14395c3 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (In Progress 1, Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `mobs/nests #3` | In Progress | S C P | Nest variety in spawning |
-| `mobs/nests #1` | Testing | S+ C P | Incubation Additions 1.0.0 |
-| `mobs/nests #2` | Testing | C | License fix before publishing |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | **Creative Delight's Incubation compartment** (was the own mod Incubation Additions, `incubation_additions`) | Since M8 (2026-11-04, plan_cb_publish.md 3b): part of Creative Delight's own jar (1.1.0, built, not installed), behind a Java load guard (Incubation loaded, `[compartments] incubation` on); ids `creativedelight:*` (swap list `compartments.json` maps `incubation_additions:*` and the older `creativeengineering:*` nests); packs `packs/incubation/<bird mod>/` added only with Incubation and that bird mod. Scratch SQ-CDFO-01 to -03 queued, CQ-CDFO-01 in game. Before M8: nested member `members/incubation` since the Creative Split CD carve (2026-11-01); BUILT 2026-10-05, DEPLOYED with pack 1.0.6 (2026-10-14). |

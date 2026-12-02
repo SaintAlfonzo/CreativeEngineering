@@ -2,21 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=910694190943 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Bug 1, Planned 4, Testing 3), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `items/jars #7` | Bug | S P | Create pump does not fill the Supplementaries jar |
-| `items/jars #1` | Planned | S C P T | Jar capacity rework |
-| `items/jars #2` | Planned | C P | New jar contents |
-| `items/jars #3` | Planned | S C P | More foods in jars |
-| `items/jars #5` | Planned | S C P | Pickled veg storage |
-| `baking/baked-goods #11` | Testing | S+ C P | Mixed cookie jars |
-| `items/jars #4` | Testing | C P | Soups and stews take 1 jar space |
-| `items/jars #6` | Testing | C | Reword the Jar Storage "one kind per jar" JEI row (hyperxp and toast) |
-<!-- generated:status_index end open_work -->
-
 | Part | Status | Where |
 |---|---|---|
 | Jar families (tags), every cookie and the families below jarable | BUILT 2026-10-21 | `kubejs/data/creativedelight/kubejs/creativedelight/jar_tags.js`, dict keys `i.t_jar_cookies`, `i.t_jar_family_*` (item_dict, next to `i.candy`) |
@@ -112,18 +97,18 @@ refused. Candy cane then honey candy: mixes. Toast then toast: fine; toast then 
 
 Brief: [briefs/items_jars.md](briefs/items_jars.md). Nothing here is built.
 
-- [TODO](todo/TODO.md) `items/jars #1`: capacity 60 (config `[functional.jar] capacity`, now 12) with every other jar value scaled to the same ratios;
+- [TODO](todo/todo.csv) `items/jars #1`: capacity 60 (config `[functional.jar] capacity`, now 12) with every other jar value scaled to the same ratios;
   raw fruit holds 36 (a per-family cap). Soft fluids and item caps all need scaling; old jars need a conversion. Open: per-family caps.
-- [TODO](todo/TODO.md) `items/jars #2`: new contents: all candy mixes, cotton candy, diamond, emerald, redstone (opaque red with black accents, holds 36,
+- [TODO](todo/todo.csv) `items/jars #2`: new contents: all candy mixes, cotton candy, diamond, emerald, redstone (opaque red with black accents, holds 36,
   glows slightly; glowstone and gunpowder follow), coal, charcoal. New families in `jartags.js`, a pile look in the renderer mixins.
-- [TODO](todo/TODO.md) `items/jars #3`: more foods: raw and cooked fruit, candy, honeycomb, Hostile Delight cookies, jams, dried vanilla, kelp, dried
-  kelp, tobacco leaves, seashells and the lava bottle ([TODO](todo/TODO.md) `cooking/kitchen #18`: Moonlight's lava soft fluid lists
+- [TODO](todo/todo.csv) `items/jars #3`: more foods: raw and cooked fruit, candy, honeycomb, Hostile Delight cookies, jams, dried vanilla, kelp, dried
+  kelp, tobacco leaves, seashells and the lava bottle ([TODO](todo/todo.csv) `cooking/kitchen #18`: Moonlight's lava soft fluid lists
   the lava bottle with an invalid empty item, `minecraft:bottle`, so a datapack override with `glass_bottle` is the probable fix).
   This overturns the "left out" list in section 4 for fruit and jams.
-- [TODO](todo/TODO.md) `items/jars #4`: soups and stews take 1 jar space instead of 2 (soft fluid `capacity` and `divider` in the generator); enchanted
+- [TODO](todo/todo.csv) `items/jars #4`: soups and stews take 1 jar space instead of 2 (soft fluid `capacity` and `divider` in the generator); enchanted
   ones glint in the jar. Open: 1 of 12 or 5 of 60 once `#1` lands.
-- [TODO](todo/TODO.md) `items/jars #5`: storage for pickled veg: a crate or large jars. Open: recommended a crate.
-- [TODO](todo/TODO.md) `items/jars #6`: why hyperxp and toast look like a family: they are in `#supplementaries:cookies` but in no family; the Jar Storage
+- [TODO](todo/todo.csv) `items/jars #5`: storage for pickled veg: a crate or large jars. Open: recommended a crate.
+- [TODO](todo/todo.csv) `items/jars #6`: why hyperxp and toast look like a family: they are in `#supplementaries:cookies` but in no family; the Jar Storage
   tab's last "one kind per jar" row cycles every such item. Reword that row. Built 2026-11-20: the row's note now reads
   "These don't mix: one kind per jar." (`tools/jei_world/tab_drops.py` `cookie_rows`, regenerated into Creative Common's
   `jei_world/jar_storage/generated.json`). Test MJ-19, queue CQ-JC-03.

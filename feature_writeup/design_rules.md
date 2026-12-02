@@ -9,10 +9,6 @@ section 9 lists every violation found (ids `V-NN`, for later fixes), and section
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Collection of existing rules (sections 2 to 6) | Collected 2026-11-13: 63 rules and 7 formatting observations (section 11 lists the sources) |
@@ -103,7 +99,7 @@ section 9 lists every violation found (ids `V-NN`, for later fixes), and section
 | DR-W4 | Scratch queue rows are a table `ID / Group / Commands / Pass / If it fails` (`@@table`), or `ID / World / Commands / Pass / If it fails` (`@@table world`) when the rows need a particular world, ids `SQ-<feature>-NN` (server) and `CQ-<feature>-NN` (client), in a dated section at the end of the queue. The queue's top keeps the 5 newest dated banner lines; older ones move to the run doc of their date (G7). | Hard | skill `scratch-test` part A |
 | DR-W5 | Any change to a feature updates its writeup in the same session: values, file map, tests and a dated History line. | Hard | CLAUDE.md "Done means"; README.md |
 | DR-W6 | Feature state (built, deployed, tested, versions) lives in the repo docs: README.md index, TODO.md, `plan_*.md`, deploy.md. Memory holds only rules, gotchas and mechanics. | Hard | CLAUDE.md; memory `memory-vs-docs-policy` |
-| DR-W7 | TODO.md: categories with `##` feature families; row id `family/sub #n` never changes; columns Id / Change / Status / Tests / Work / Details / Decisions / Writeup (Tests added after the memory note was written); order by status (Bug, Planned, Pinned, In Progress, Testing, Complete), then Id; Complete rows move to the archive table. Cite rows as "[TODO](todo/TODO.md) `family/sub #n`". | Memory | note [todo-layout](agent_notes/todo-layout.md) (TODO.md header gives part of it) |
+| DR-W7 | TODO.md: categories with `##` feature families; row id `family/sub #n` never changes; columns Id / Change / Status / Tests / Work / Details / Decisions / Writeup (Tests added after the memory note was written); order by status (Bug, Planned, Pinned, In Progress, Testing, Complete), then Id; Complete rows move to the archive table. Cite rows as "[TODO](todo/todo.csv) `family/sub #n`". | Memory | note [todo-layout](agent_notes/todo-layout.md) (TODO.md header gives part of it) |
 | DR-W8 | New ideas go in `todo/scratchpad.md` first; "translate the scratchpad" turns each note into a TODO row. | Hard | README.md intro; note [todo-layout](agent_notes/todo-layout.md) |
 | DR-W9 | Links inside docs are relative markdown links (`../kubejs/...`). In chat, files and images are clickable workspace links, never bare paths; images are copied into the repo as one small combined sheet. | Memory | memory `links-not-filepaths` |
 | DR-W10 | "Visualize" means markdown tables in the writeup. Never publish claude.ai artifacts. | Hard | CLAUDE.md; memory `no-published-artifacts` |
@@ -474,7 +470,7 @@ each area's numbering. Counts are from 2026-11-14.
 - [creative_split.md](creative_split.md) 3 (rules 1 to 11)
 - [pack_hygiene.md](pack_hygiene.md) 1 (rules checked, groups A to K)
 - [advancements.md](advancements.md); [creative_brewing.md](creative_brewing.md) 2; [creative_delight.md](creative_delight.md) 9, 29
-- [todo/TODO.md](todo/TODO.md) header; [testing/scratch_queue.md](testing/scratch_queue.md) header
+- [todo/TODO.md](todo/todo.csv) header; [testing/scratch_queue.md](testing/scratch_queue.md) header
 - Skills: `.claude/skills/` `integration-report`, `port`, `release`, `scratch-test` (and its gotchas.md), `add-mod`
 - Tools: `tools/changelog_lint.py`, `tools/name_audit.py`, `tools/id_owner_lint.py`, `tools/texture_provenance.py`
 - Claude memory (feedback entries): no-emojis-in-files, feature-writeup-pattern, todo-layout, links-not-filepaths,

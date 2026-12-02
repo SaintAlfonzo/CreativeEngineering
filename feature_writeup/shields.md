@@ -2,18 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=307fe03628e0 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Planned 4, Testing 1), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `gear/shields #2` | Planned | S P T | Knockback thresholds and per-tier disable cooldown |
-| `gear/shields #3` | Planned | S P | 1-damage ticks fully blocked |
-| `gear/shields #4` | Planned | S | Shield damage-type sanity check |
-| `gear/tuning #4` | Planned | S P | Gear upgrades keep every NBT |
-| `gear/shields #5` | Testing | S+ C P | Resistance while blocking with echo and up |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Seven tier shield items (copper, gold, diamond, netherite, echo, felsic, dragon) with their own textures | DEPLOYED (Creative Common, shipped since 1.0.3) |

@@ -2,16 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=d33867ec4d95 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 2, Testing 1), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `gameplay/tnt-and-portal #5` | Planned | S C P | Flint and Terrasteel is still temporary |
-| `gameplay/tnt-and-portal #6` | Planned | S P | Dark Fire lights portals in any dimension |
-| `gameplay/tnt-and-portal #4` | Testing | S P | Nether portal ignition |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Any ordinary portal ignition fails: the portal doesn't form, the fire turns to soul fire, the obsidian frame turns to crying obsidian (`PortalFailureHandler`) | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3, live in 1.0.6); "until confirmed working" diagnostic log still in |
@@ -125,7 +115,7 @@ any ordinary fire (owner ruling R3, plan_scratch_findings_1121 F10, 2026-11-21).
   next block update next to it, then vanishes. The comment says soul fire "is the same flame crying obsidian produces
   when lit", which isn't true in vanilla. Harmless; it reads as a puff.
 - **F5. Diagnostic log on every portal attempt** (`[PortalFailureHandler] PortalSpawnEvent fired, state=...`), kept
-  "until confirmed working". Remove after NP-01 to NP-05 pass. In [TODO](todo/TODO.md) `gameplay/tnt-and-portal #4`.
+  "until confirmed working". Remove after NP-01 to NP-05 pass. In [TODO](todo/todo.csv) `gameplay/tnt-and-portal #4`.
 - **F6.** FIXED 2026-10-19 (comment names the fire tag). **Stale comment in `DarkFireBlock#onPlace`:** it still says "Dark Fire's isAir() override means PortalShape's
   interior check already accepts it"; the override is gone (the class comment above it explains the fire tag).
 

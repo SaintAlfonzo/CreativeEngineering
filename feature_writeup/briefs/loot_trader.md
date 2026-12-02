@@ -1,6 +1,6 @@
 # Brief: loot / trader
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# loot`, Sub `trader`. Reference writeups:
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# loot`, Sub `trader`. Reference writeups:
 [wandering_trader.md](../wandering_trader.md) (2.2 pools, 4.1 decisions, 7 tests WT-),
 [wandering_trader_catalog.md](../wandering_trader_catalog.md), [loot.md](../loot.md) 3.8 (bans). Code:
 [wandering_trades.js](../../kubejs/server_scripts/economy/wandering_trades.js),

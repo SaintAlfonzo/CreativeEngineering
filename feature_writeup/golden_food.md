@@ -19,15 +19,6 @@ code written from the mod's behaviour. Nothing of the upstream jar ships (`check
 
 ## 0. Stews removed (2026-11-10, owner)
 
-<!-- generated:status_index begin open_work sha1=d4627a8c2736 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `baking/baked-goods #38` | Planned | S C P | Full candle integration with every cake |
-| `food/types-and-tuning #24` | Planned | S P | Golden food buffs by food family |
-<!-- generated:status_index end open_work -->
-
 The 6 golden and gilded stews (mushroom stew, beetroot soup, rabbit stew) are no longer registered, with their 6 cans and 6
 jar soft fluids. Gone from: `GoldenItems` (and `ShinyItems.Bowl`), Common's `item_dict.js` / `food_dict.js`, the `goldenfood`
 can and food-type scripts, `golden.js` (gild and enchant recipes), `golden_values.js`, the soft-fluid JSONs and generator, the

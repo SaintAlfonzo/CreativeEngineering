@@ -11,58 +11,6 @@ matching (3.8), the CEConfig `[worldgen]` section with its debug density (3.9) a
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=b1b842fc3757 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 45 open TODO rows (Planned 5, In Progress 4, Testing 36), 4 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `structures/metas #2` | Planned | S C P | More raft and wreckage variants |
-| `structures/rates-and-groups #1` | Planned | S P T | Nether, End and underground grouping pass |
-| `structures/rates-and-groups #2` | Planned | S P T | Tuning pass after the scratch run |
-| `structures/rates-and-groups #8` | Planned | S | Advanced Peripherals structures |
-| `structures/testing #1` | Planned | C | Client test list 8.0.11 |
-| `blocks/new #12` | In Progress | S P T | Rare ice: hide it, make it configurable |
-| `structures/contents #2` | In Progress | S P | River tree and driftwood cleanup |
-| `structures/earthfill #18` | In Progress | S | Earth fill checked on the placed blocks |
-| `structures/rates-and-groups #13` | In Progress | S P | Underground starts counted as missing in the census |
-| `farming/trees #2` | Testing | S+ P T | Acacia stumps and fallen logs |
-| `pack/server #3` | Testing | S~ P | End teleports into unexplored terrain still stall |
-| `structures/contents #1` | Testing | S P | Move soul dungeons to the Nether |
-| `structures/contents #3` | Testing | S P T | Pillager spawners in structures |
-| `structures/contents #6` | Testing | S+ P | No illagers at a lone birch tower |
-| `structures/earthfill #3` | Testing | S P | Sunk-start candidates not tagged |
-| `structures/earthfill #4` | Testing | S P | Undead castle canceled by earth fill |
-| `structures/earthfill #5` | Testing | S P | Stone bases are opt-in |
-| `structures/earthfill #8` | Testing | S+ P | Water fill |
-| `structures/earthfill #10` | Testing | S~ | Sunk starts over-estimate the beard fill |
-| `structures/earthfill #11` | Testing | S P | Desert structures spawn in water |
-| `structures/earthfill #12` | Testing | S+ P | More water-replace checks for lakes |
-| `structures/earthfill #13` | Testing | S+ P | Override and log-level fixes the 2026-10-30 build missed |
-| `structures/earthfill #14` | Testing | S+ P T | Starts with no earth are never judged |
-| `structures/earthfill #15` | Testing | S+ P | Pruning and footprint robustness |
-| `structures/earthfill #16` | Testing | S P | Prune offending parts instead of canceling |
-| `structures/earthfill #17` | Testing | S P | Ancient crypt sunk start refused |
-| `structures/earthfill #19` | Testing | S P T | Water depth for cancels 2; desert bases counted |
-| `structures/metas #1` | Testing | S C P | Vehicle metas (caravans) |
-| `structures/metas #8` | Testing | S C P | Meta batch: sky, meteorites, temples |
-| `structures/metas #10` | Testing | S P | Part spawns inside metas |
-| `structures/metas #11` | Testing | S P | Struck desert pyramid placed without its pyramid |
-| `structures/rates-and-groups #3` | Testing | S~ P T | Strip unexplained structure weights |
-| `structures/rates-and-groups #6` | Testing | S+ P T | Fortified metas vs the locate timeout |
-| `structures/rates-and-groups #7` | Testing | S+ C P | Ocean geodes under the deepest floor |
-| `structures/rates-and-groups #9` | Testing | S P | Pool tuning switches |
-| `structures/rates-and-groups #10` | Testing | S~ P | Pyramid separation |
-| `structures/rates-and-groups #11` | Testing | S P T | Lone waystones |
-| `structures/rates-and-groups #12` | Testing | S P T | Boost Mysticrift towers 3x |
-| `structures/sky #2` | Testing | S C P | More sky metas |
-| `structures/terrain #1` | Testing | S C P | Terrain adaptation batch 4 |
-| `structures/terrain #2` | Testing | S+ P | Beardifier fill estimate |
-| `structures/terrain #5` | Testing | S+ P | Beehive structure spawns underwater in oceans, stacked twice |
-| `structures/terrain #6` | Testing | S+ C P | Ocean geodes peeking out: patch the ocean floor block type |
-| `structures/terrain #7` | Testing | S~ P | Underground jungle house spawns under oceans and floods |
-| `structures/testing #2` | Testing | S~ C P | Open ST- tests |
-<!-- generated:status_index end open_work -->
-
 Two systems cover every structure in the pack. **Structure groups** decide how often each whole structure
 (village, temple, house mod, meteorite) spawns and how far apart structures of one kind keep: every structure of a
 kind shares one grid, with its own weight and frequency on it. **Jigsaw pools** decide which pieces a structure is
@@ -3313,11 +3261,11 @@ Offline: `test_worldgen_tools.sh` all 10 sections pass (earth fill 64 checks, 9 
 
 Briefs: [briefs/structures_earthfill.md](briefs/structures_earthfill.md), [briefs/blocks_new.md](briefs/blocks_new.md). Nothing here is built.
 
-- [TODO](todo/TODO.md) `structures/earthfill #11`: desert structures (pyramids) spawn in water. The row's `maxWaterSurplus` cancels a start when water
+- [TODO](todo/todo.csv) `structures/earthfill #11`: desert structures (pyramids) spawn in water. The row's `maxWaterSurplus` cancels a start when water
   outnumbers ground, so raising it keeps more flooded starts; the knob that fills water is `maxOverWater` (24), which already has
   per-structure and per-tag overrides (`<id or #tag>=water,air,mound`). Plan: one override on `group/desert_temples` and the other desert
   groups; extend the override with a surplus value only if the share is what cancels. Open: the value and the scope.
-- [TODO](todo/TODO.md) `blocks/new #12`: rare ice hidden and configurable. The Rare Ice mod's block has no item, sits in `#minecraft:ice`, and
+- [TODO](todo/todo.csv) `blocks/new #12`: rare ice hidden and configurable. The Rare Ice mod's block has no item, sits in `#minecraft:ice`, and
   already has `probabilityOfRareIce` in `config/rare-ice.properties`; its biome modifier can be overridden by a datapack. Open: what
   "hidden" means (recommended: rarer and cold biomes only, out of the JEI world tabs; keep it in the ice tag).
 

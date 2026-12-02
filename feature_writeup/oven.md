@@ -1,6 +1,6 @@
 # Oven: a Farmer's Delight style baking block
 
-The "new farmers delight oven block" from cooking.md (the cooking plans, folded into [todo/TODO.md](todo/TODO.md) and removed 2026-10-19) (sweet > baked). Java in Creative Common, recipes and
+The "new farmers delight oven block" from cooking.md (the cooking plans, folded into [todo/TODO.md](todo/todo.csv) and removed 2026-10-19) (sweet > baked). Java in Creative Common, recipes and
 tags in KubeJS. Test prefix `OV-`.
 
 The ask, from cooking.md:
@@ -11,26 +11,6 @@ The ask, from cooking.md:
 - gives stove heat to whatever sits on top
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=7ffdb83e82a0 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 13 open TODO rows (Planned 3, In Progress 3, Testing 7), 2 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `baking/baked-goods #12` | Planned | S C P | Durian and pineapple pie rework |
-| `baking/baked-goods #13` | Planned | S C P | Cherry pie |
-| `baking/baked-goods #14` | Planned | S C P | Unobtainable pie slices |
-| `baking/baked-goods #1` | In Progress | S~ P | Flour, crust and cake base in every baked recipe |
-| `cooking/oven #2` | In Progress | S P | Oven crafting pattern (bakeware is hammered) |
-| `cooking/oven #6` | In Progress | S P | Baking audit |
-| `baking/baked-goods #30` | Testing | SQ-FF-26 | Baking dish bakeware |
-| `baking/baked-goods #31` | Testing | S+ P | Bread baked from dough on a baking sheet |
-| `cans/canning #16` | Testing | S+ C P | Sweet Berry Pie filling can |
-| `cooking/kitchen #14` | Testing | S+ C P | Oven overflow buffer loses bottles and buckets |
-| `cooking/oven #1` | Testing | S+ C P | Oven block, baking recipe type, JEI, bakeware, 38 baking recipes, ingredient counts option, hammered bakeware, hammer no-rotate |
-| `cooking/oven #5` | Testing | S+ P | Muffin yield 4 from baking |
-| `textures/food #3` | Testing | C~ P | Frosting and Cookie Dough textures |
-<!-- generated:status_index end open_work -->
 
 | Part | Status |
 |---|---|
@@ -453,7 +433,7 @@ overrides the muffin recipe ids. If muffins still can't be cooked in game, the c
 - Brewin kegs count a lit oven within range as heat.
 - **Fixed 2026-10-21 (Creative Common 1.1.01, not deployed):** bottles and buckets waiting in the overflow buffer
   disappeared from the GUI when the output item was taken out: the update tag left the buffer out, so each block
-  update emptied the client's copy ([TODO](todo/TODO.md) `cooking/kitchen #14`, [remainder_buffer.md](remainder_buffer.md)
+  update emptied the client's copy ([TODO](todo/todo.csv) `cooking/kitchen #14`, [remainder_buffer.md](remainder_buffer.md)
   3.4). RB-12 in game.
 - **Plating delay (2026-10-21, Creative Common 1.1.01, not deployed):** a bowl recycled into the plating slot shows there
   for `[cooking] recycleShowTicks` (10 ticks) before the result is plated with it ([remainder_buffer.md](remainder_buffer.md)

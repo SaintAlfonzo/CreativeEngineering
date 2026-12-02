@@ -1,6 +1,6 @@
 # mobs / tweaks: implementation brief
 
-Written 2026-10-21 from [TODO](../todo/TODO.md) `# mobs`, Sub `tweaks`. Feature writeup:
+Written 2026-10-21 from [TODO](../todo/todo.csv) `# mobs`, Sub `tweaks`. Feature writeup:
 [mob_block_tweaks.md](../mob_block_tweaks.md) (test prefix `MT-`, used up to MT-25; the leaf decay tests MT-13 to
 MT-25 belong to `farming/trees #1`). New tests below start at MT-26. Check the next free number before you add them.
 

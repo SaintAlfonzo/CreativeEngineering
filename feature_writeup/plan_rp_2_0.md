@@ -2,16 +2,6 @@
 
 > **Status 2026-12-01: closed, merged into [plan_1.3.1.md](plan_1.3.1.md).** Content and open rows moved there (owner request, chat 2026-12-01); this file is kept for history.
 
-<!-- generated:status_index begin open_work sha1=cac16261c1cc -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 3), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `food-tuning #70` | Planned | SQ-RPI-09 to SQ-RPI-13 | Raspberry Pie 2.0 P1: XP from new foods (hunger, saturation, diversity, effects; x 1.003^n, cap 1000; config; Carrot resetOnDeath default pinned false) |
-| `food-tuning #71` | Planned | CQ-RPI-94 | Raspberry Pie 2.0 P2: 'You got experience from eating a new food' message, XP green, waiting copies merge and move to the back |
-| `food-tuning #72` | Planned | CQ-RPI-98 | Raspberry Pie 2.0 P3: Food Dictionary Experience page after the stats page; mod version 2.0.0 |
-<!-- generated:status_index end open_work -->
-
 Owner notes from `todo/scratchpad.md` (block "xp from eating food?"), taken in 2026-11-28 with the intake skill.
 Target: the next major version of Spice of Life: Raspberry Pie Edition (`development/solRaspberryPie`, `mod_version`
 1.0.0 -> 2.0.0). Feature writeup: [raspberry_pie.md](raspberry_pie.md) section 12.17. Nothing built yet.

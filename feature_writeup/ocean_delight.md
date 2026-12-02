@@ -5,7 +5,7 @@ section "oceanic_delight (47)", TODO `dishes/ocean #1` and `#5`). Since 2026-10-
 calamari (shipped 1.1.05; TODO `creativedelight/members #24`; SQ-CM-32 FAILED in scratch r1031 2026-10-31, the fix PASSED r1101 with SQ-CM-35 and is unreleased, section 5.5), so the one-tentacle-tag decision (`mod-additions #5`) is moot.
 Ocean's Delight (`oceansdelight-1.0.2-1.19.2.jar`, 22 items) and Oceanic Delight (`oceanic_delight-1.0.1-forge-1.19.2.jar`,
 47 items) were dropped into `mods/` on 2026-10-23. Both are native 1.19.2 builds (no port). Decision rows:
-`largecontent/mod-additions #5` and the `dishes/ocean` rows in [todo/TODO.md](todo/TODO.md); plans:
+`largecontent/mod-additions #5` and the `dishes/ocean` rows in [todo/TODO.md](todo/todo.csv); plans:
 [briefs/dishes_ocean.md](briefs/dishes_ocean.md), [briefs/largecontent_mod-additions.md](briefs/largecontent_mod-additions.md).
 Boot check `SQ-AD-00`; proposed tests `DA-01` to `DA-08` live in the dishes_ocean brief.
 
@@ -18,35 +18,6 @@ Related pages: [ends_delight.md](ends_delight.md), [hostile_delight.md](hostile_
 cannot be copied; its item ids and facts are only referenced (the item dictionary block holds ids, not upstream files).
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=086cc1a20d7f -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 22 open TODO rows (Planned 3, Pinned 1, In Progress 4, Testing 14), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `dishes/ocean #6` | Planned | S C P | Caviar use audit |
-| `dishes/ocean #13` | Planned | S P | Fugu poisoning chance |
-| `largecontent/mod-additions #14` | Planned | S C P | Roll recipes across mods and new placeable roll blocks |
-| `dishes/ocean #14` | Pinned | S C | Elder guardian chunk source |
-| `creativedelight/members #6` | In Progress | S C P | Ocean's and Oceanic: fishing tags and integration pass |
-| `largecontent/mod-additions #5` | In Progress | S C P | Integrate Ocean's Delight and Oceanic Delight |
-| `largecontent/mod-additions #7` | In Progress | S~ C P T | Miner's Delight: merged backport (1.1.2 + 1.4.5 in one 1.19.2 jar, Vinery donor-jar method) |
-| `largecontent/mod-additions #9` | In Progress | S C | Add `mod_sides.md` rows and common integration for the five 2026-10-23 jars |
-| `dishes/ocean #1` | Testing | S~ C P T | Fishing net: cooldown, tooltips, loot by biome |
-| `dishes/ocean #2` | Testing | S+ C P | Fish egg roll accepts eggs |
-| `dishes/ocean #3` | Testing | S+ C P | Squid and glow squid items, calamari chain |
-| `dishes/ocean #4` | Testing | S+ C P | Remove tentacles; all tentacles to calamari |
-| `dishes/ocean #5` | Testing | C P | Salmon eggs become caviar |
-| `dishes/ocean #7` | Testing | S+ C P T | Kelp Encrusted Cod |
-| `dishes/ocean #8` | Testing | C | Oceanic Delight JEED Nourishment list |
-| `dishes/ocean #11` | Testing | S+ C P | Guardian Shell: guardian drop and cutting |
-| `dishes/ocean #12` | Testing | S+ P | Guardian Soup recipe |
-| `dishes/pickles-and-ferments #4` | Testing | S+ C P | Braised sea pickle accepts slices |
-| `farming/crops #27` | Testing | S+ P | Sea grape plant mineable with a hoe |
-| `farming/wild-crops #6` | Testing | S P T | Wild sea grape under the pack's placement system |
-| `largecontent/mod-additions #4` | Testing | S~ C P | Integrate End's Delight (alongside Ender's Delight) |
-| `largecontent/mod-additions #15` | Testing | S C P | End's Delight: succulent and fungus options |
-<!-- generated:status_index end open_work -->
 
 | Mod | Jar | Version | Items | Loot / worldgen | Verdict so far |
 |---|---|---|---|---|---|
@@ -100,23 +71,23 @@ drop modifiers wins), or drop Ocean's Delight (smallest, most overlapped).
 
 ## 3. Planned (scratchpad 2026-10-24)
 
-Rows added to [TODO](todo/TODO.md) on 2026-10-24.
+Rows added to [TODO](todo/todo.csv) on 2026-10-24.
 
 **Ocean's Delight and Oceanic Delight (section 2; `largecontent/mod-additions #5`)**
-- [TODO](todo/TODO.md) `dishes/ocean #1`: fishing net with a cooldown, tooltips and a loot table, drops by biome (shrimp in the
+- [TODO](todo/todo.csv) `dishes/ocean #1`: fishing net with a cooldown, tooltips and a loot table, drops by biome (shrimp in the
   ocean, boosted; salmon eggs in rivers and lakes). The net is Oceanic Delight's `fishing_net` (the row says Ocean's), with two
   gameplay loot tables today. Investigate the mechanic first.
-- [TODO](todo/TODO.md) `dishes/ocean #2`: fish egg roll accepts fish eggs: salmon or ancient fish eggs, no chicken eggs (owner, 2026-11-17); `kubejs/data/creativedelight/kubejs/oceanic_delight/recipes.js`. Ancient fish eggs come only from buried treasure chests (Oceanic's `ancient_fish_eggs_loot_modifier`: 0 to 2 rolls of 1 to 5); no recipe, trade or mob drop.
-- [TODO](todo/TODO.md) `dishes/ocean #3`: keep the squid and glow squid items (Miner's Delight); a cut squid gives calamari and ink
+- [TODO](todo/todo.csv) `dishes/ocean #2`: fish egg roll accepts fish eggs: salmon or ancient fish eggs, no chicken eggs (owner, 2026-11-17); `kubejs/data/creativedelight/kubejs/oceanic_delight/recipes.js`. Ancient fish eggs come only from buried treasure chests (Oceanic's `ancient_fish_eggs_loot_modifier`: 0 to 2 rolls of 1 to 5); no recipe, trade or mob drop.
+- [TODO](todo/todo.csv) `dishes/ocean #3`: keep the squid and glow squid items (Miner's Delight); a cut squid gives calamari and ink
   sacs; add glowing calamari, cooked glow calamari and a glow calamari roll. Open: drop rates.
-- [TODO](todo/TODO.md) `dishes/ocean #4`: remove the tentacle items of the three mods; any tentacle cuts to calamari. This answers
+- [TODO](todo/todo.csv) `dishes/ocean #4`: remove the tentacle items of the three mods; any tentacle cuts to calamari. This answers
   the open decision "one squid-tentacle tag" in section 2 (calamari survives).
-- [TODO](todo/TODO.md) `dishes/ocean #5`: salmon eggs renamed caviar, with a caviar roll, a caviar noodle soup and caviar in the sea
+- [TODO](todo/todo.csv) `dishes/ocean #5`: salmon eggs renamed caviar, with a caviar roll, a caviar noodle soup and caviar in the sea
   pickle roll (the roll and soup already exist as Fish Egg Roll and Fish Egg Noodle Soup).
-- [TODO](todo/TODO.md) `dishes/pickles-and-ferments #4`: braised sea pickle (Ocean's Delight) also takes a sliced sea pickle.
+- [TODO](todo/todo.csv) `dishes/pickles-and-ferments #4`: braised sea pickle (Ocean's Delight) also takes a sliced sea pickle.
 
 **Rolls**
-- [TODO](todo/TODO.md) `largecontent/mod-additions #14`: when a rolls Delight mod is added, any roll works in any roll recipe across
+- [TODO](todo/todo.csv) `largecontent/mod-additions #14`: when a rolls Delight mod is added, any roll works in any roll recipe across
   the mods and rolls become placeable blocks. Open: which mod, and whether it is added at all.
 
 ## 3.1 Newer jars reviewed (2026-10-25)
@@ -395,7 +366,7 @@ Install: `portedOceanic-1.0.1-ce-19.2-02` and the CD scripts are in the CD jar i
 Owner notes for both mods, together with the Hostile Delight notes ([hostile_delight.md](hostile_delight.md) 5.1). Guardian
 Shell and Guardian Soup built 2026-11-20 (marked below); the rest not built (checked 2026-11-04: Hostile Delight's own guardian loot table is still live, no guardian, fugu or guardian soup code in the pack).
 
-- **Guardian Shell** ([TODO](todo/TODO.md) `dishes/ocean #11`): guardians drop Ocean's whole guardian item, renamed Guardian
+- **Guardian Shell** ([TODO](todo/todo.csv) `dishes/ocean #11`): guardians drop Ocean's whole guardian item, renamed Guardian
   Shell; Prismarine Shards and Crystals still drop. Cutting the shell gives 1 to 3 raw guardian fillets and a chance of a
   Prismarine Shard. Replaces D3's "3 fillets" in hostile_delight.md 5.
   Ruled 2026-11-20 (owner, plan_owner_rows_1120.md R6): Hostile's `guardianfillet` is the one raw guardian fillet; Ocean's

@@ -4,25 +4,6 @@ Owner notes of 2026-11-06, written down as the plan. Nothing is built or install
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=d7bca987fff4 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 12 open TODO rows (Planned 8, Testing 4), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `gameplay/tnt-and-portal #27` | Planned | C | Tempad: rename chronons to chronitons |
-| `gameplay/tnt-and-portal #28` | Planned | C P | Tempad: knowledge projector changes |
-| `gameplay/tnt-and-portal #32` | Planned | S C P | Tempad: timesteel becomes temporal steel, far more complex recipes |
-| `gameplay/tnt-and-portal #33` | Planned | S P | Tempad: knowledge categories basic vs advanced |
-| `gameplay/tnt-and-portal #34` | Planned | S C P | Tempad: suspected issues to verify |
-| `gameplay/tnt-and-portal #35` | Planned | C | Tempad: timedoor projector door angle 180 degrees |
-| `gameplay/tnt-and-portal #36` | Planned | S P | Tempad on a server: chronomarker navigation of mining and resource dimensions |
-| `gameplay/tnt-and-portal #39` | Planned | S C P | Portal placement not restricted by the moved portal color |
-| `gameplay/tnt-and-portal #8` | Testing | S~ C P | Tempad, Immersive Portal Gun and limited Immersive Portals |
-| `gameplay/tnt-and-portal #29` | Testing | S+ P | Tempad: time shown in game time; chronometers cancel chronitons charging |
-| `gameplay/tnt-and-portal #30` | Testing | C | Tempad: bracelet Curios slot |
-| `gameplay/tnt-and-portal #31` | Testing | C | Tempad: timedoor marker screen bugs |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Tempad 1.4.5 loaded cleanly (2026-11-06 session); jar now in `disabledmods/` | superseded by the port |

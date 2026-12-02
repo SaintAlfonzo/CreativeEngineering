@@ -22,20 +22,6 @@ load time (sha1-pinned), and everything the port ships is our own GPLv3 code. Se
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=a6d2283d10b9 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 2, In Progress 1, Testing 4), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `effects #25` | Planned | S P | Copper Carrot brews Night Vision like the golden carrot |
-| `potions/effects #17` | Planned | S P T | One pack Haste potion line, replacing the Rustic and Miner's lines |
-| `largecontent/mod-additions #7` | In Progress | S~ C P T | Miner's Delight: merged backport (1.1.2 + 1.4.5 in one 1.19.2 jar, Vinery donor-jar method) |
-| `creativedelight/members #31` | Testing | C P | Miner's Delight: newer art for four textures |
-| `creativedelight/members #51` | Testing | S | Miner's loot rebuilt on the pack loot system |
-| `dishes/meals #53` | Testing | S+ C P | Remove the copper cup and every cup food |
-| `licence/cd #4` | Testing | S | Rewrite the Miner's Delight potted gossypium loot table |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Source builds and why the base is the Forge 1.20.1 build | §0.1 | reference, checked 2026-10-24 |

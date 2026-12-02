@@ -6,15 +6,6 @@ in `mods/` and `server_mods/`. Rows: `mod-integration #29` (phase A), `mod-integ
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=a3ac5bc9e2cd -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `mod-integration #36` | Planned | S C P | Yuushya Modelling 2.4.1 backport phase B: Text Block (font path rewrite for 1.19.2) |
-| `mod-integration #29` | Testing | S C P | Yuushya Modelling 2.4.1 backport phase A: Entity Block options, Item Block, primitives, Color Picker, History List, bugs B1 to B4 |
-<!-- generated:status_index end open_work -->
-
 | # | Item (owner's words) | Class | Note |
 |---|---|---|---|
 | 1 | "build a plan to execute phase a and plan b" | clear | Report D1: A = Entity Block options, Item Block, primitives, Color Picker, History List, reload command; B = Text Block. |

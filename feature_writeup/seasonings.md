@@ -14,19 +14,6 @@ seasonings, its three sauces are sauces.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=54f89990b92c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Planned 4, Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `dishes/meals #61` | Planned | S C P | Any item in the off hand or basin for skewering |
-| `food/seasoning #22` | Planned | S C P | Grill raw meat for the grilled effect; burnt meat |
-| `food/seasoning #23` | Planned | S C P | Sauces on more meat-like foods |
-| `textures/food #11` | Planned | C | Cumin, pepper and chili powder as dusts |
-| `dishes/meals #46` | Testing | SQ-FF-30 | Skewer fold: the pack's skewers join the Barbeque's Delight system |
-| `dishes/meals #62` | Testing | C P | Skewering QoL: basin grab, input tags, JEI, wood variants |
-<!-- generated:status_index end open_work -->
-
 ## 1. Catalog (current state)
 
 **Fold built 2026-11-03** (barbeques_delight.md 4.5; in the Creative Delight jar installed 2026-11-03 00:08, not booted; SQ-BBQF-01 to -07): the six BBQ rows below are pack seasonings now (`barbequesdelight:<name>` in `seasonings.js`), put on by a
@@ -114,7 +101,7 @@ Checked against the code 2026-11-04. "Built" items are in the CD jar installed 2
 
 | Note | State | Row |
 |---|---|---|
-| Seasoned icon position per item or family (several on one food overlap) | Planned | [TODO](todo/TODO.md) `food/seasoning #9` |
+| Seasoned icon position per item or family (several on one food overlap) | Planned | [TODO](todo/todo.csv) `food/seasoning #9` |
 | Clearer off-hand slot (JEI) | Built: off-hand sprite left of the slot | `dishes/meals #62` |
 | Grill raw meat for the grilled effect; burnt meat item copied from the burnt skewer | Planned | `food/seasoning #22` |
 | Take 1 item from the Ingredients Basin with a full hand | Built: sneak grab | `dishes/meals #62` |

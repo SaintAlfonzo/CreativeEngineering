@@ -9,15 +9,6 @@ own Java plus two nested members. Same behavior as before the carve; every regis
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=67f614f8ae9e -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creativebrewing/publish #6` | Testing | S | Creative Worldgen breaks world creation without Terralith |
-| `creativesplit/worldgen #8` | Testing | S~ C | Carve Creative Worldgen with fauna |
-<!-- generated:status_index end open_work -->
-
 ## 1. What it holds
 
 - **Java** (`com.SaintAlfonzo.creativeworldgen`, same subpackages as in Creative Common; 59 classes plus 4 new):

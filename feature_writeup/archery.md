@@ -2,16 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=4f1f9fb3f1fd -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Testing 3), 3 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `gear/archery #2` | Testing | S+ P | Dragon scale bullets unreachable |
-| `gear/archery #5` | Testing | S+ P | Archery leftovers |
-| `loot/tables #10` | Testing | S+ P | NEA quiver enchanted books still in loot |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Nock Enough Arrows' own recipes removed; every arrow re-made at the fletching table (head + shaft + fin) and on an IE `archery` blueprint | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3, live in 1.0.6); no test ids before this writeup |
@@ -169,7 +159,7 @@ IE's own cartridge recipes are untouched.
   mixin class doesn't extend `Enchantment`, so its Mojmap name is probably not remapped and the method is never
   called. Then `enchant_randomly` loot can still roll the three enchantments, which would explain the red book
   tooltip. Checking that needs `javap` on the built jar; the fix is an SRG-named method or a refmap. The unused
-  `Overwrite` imports are in [TODO](todo/TODO.md) `tooling/patchermod-cleanup #1`.
+  `Overwrite` imports are in [TODO](todo/todo.csv) `tooling/patchermod-cleanup #1`.
 - **F7. `bullets.js` is a stub:** an empty "Removals" section, "Hello!" log lines, one recipe (F1). FIXED 2026-10-22:
   the empty section, the log lines and an unused `global.fluid` are gone; one recipe is left.
 - **F8. Supplementaries' own quiver recipe isn't removed.** If it's enabled in Supplementaries' config, JEI shows two

@@ -2,26 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=fdbdf3dffaa4 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 13 open TODO rows (Planned 8, Testing 5), 3 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `engineering/dreams-and-desires #7` | Planned | S P T | Tune milkshake lava generation |
-| `engineering/dreams-and-desires #8` | Planned | S P T | Tune sulfuric acid lava generation |
-| `engineering/sawmill-and-components #4` | Planned | S P | One center per component |
-| `engineering/sawmill-and-components #8` | Planned | S P | Metal component chains generated |
-| `engineering/sawmill-and-components #9` | Planned | S P | Wire alternatives by conductivity |
-| `engineering/sawmill-and-components #11` | Planned | S P | Electron and vacuum tube tag |
-| `engineering/sawmill-and-components #12` | Planned | S P T | Redstone mechanism |
-| `engineering/sawmill-and-components #13` | Planned | S P T | Gates and Project Red |
-| `engineering/dreams-and-desires #3` | Testing | S C P T | Rose quartz sand blasting |
-| `engineering/sawmill-and-components #1` | Testing | S C P | Engineering features |
-| `engineering/sawmill-and-components #2` | Testing | S | Sawmill recipes off the manual pipeline |
-| `engineering/sawmill-and-components #3` | Testing | CQ-EN-26 | JEI doesn't show the sawmill blade |
-| `tooling/conventions #1` | Testing | S | Raw `e.custom` and `e.add` against the helper rule |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | IE Sawmill picks its recipe by the installed blade: `creativeengineering:precision_sawblade` with a `{Profile}` (stairs, door, fence, ...) | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3); the crash fix (late class load) never explicitly checked in game |
@@ -222,7 +202,7 @@ Coil blocks are KubeJS blocks ([coil_blocks.js](../development/creativeEngineeri
 
 - **F1. The sawmill recipes were on a manual pipeline.** `node sawmill.js` -> hand copy -> jar rebuild, 211 copies. Moved
   2026-11-21 to NCH `sawmillRaw` in `ServerEvents.highPriorityData` (section 3); in-game check pending (blade and secondaries).
-  In [TODO](todo/TODO.md) `engineering/sawmill-and-components #2`.
+  In [TODO](todo/todo.csv) `engineering/sawmill-and-components #2`.
 - **F2. JEI probably can't tell which blade a sawmill recipe needs. Your call.** The `"blade"` field is the pack's; IE's
   JEI page shows input and output only, so oak planks shows a dozen outputs with no hint which blade makes which.
   Check in game (EN-04); a tooltip line or a JEI info page would fix it.
@@ -242,7 +222,7 @@ Coil blocks are KubeJS blocks ([coil_blocks.js](../development/creativeEngineeri
 - **F5.** FIXED 2026-11-21 (TODO `engineering/sawmill-and-components #6`, plan_owner_rows_1120.md D2): the comments in
   `kubejs/data/creativeengineering/kubejs/engineering/components.js` read `--- Light ---` / `--- Heavy ---`. Was: **Component tier names are decided in the item names but not in the code comments.** `components.js` lines 18 and
   22 still say `--- Light? ---` / `--- Dense? ---`; the items are already "Aluminum Light Component" and "Uranium Heavy
-  Component". [TODO](todo/TODO.md) `engineering/sawmill-and-components #6` lists this as undecided; it can be closed by deleting the comments, or the
+  Component". [TODO](todo/todo.csv) `engineering/sawmill-and-components #6` lists this as undecided; it can be closed by deleting the comments, or the
   names changed. DECIDED 2026-10-29: rename to Light / Heavy when usage becomes clear, keeping the adjective order
   correct (or a tooltip joking about the grammar).
 - **F6. Disassembly comments promise a tool the recipes don't take.** The component, wire-coil and coil-block
@@ -253,7 +233,7 @@ Coil blocks are KubeJS blocks ([coil_blocks.js](../development/creativeEngineeri
   a 75% output. DECIDED 2026-10-29: keep (3 in 4 eaten); nothing to build.
 - **F8. `cultivated_meat.js` redefines `i.culture_base`** (line 18) although `item_dict.js` already has it. Harmless
   (same value), against the define-once rule. Belongs to backlog row 20.
-- **F9. Component plans (scratchpad 2026-10-21).** In [TODO](todo/TODO.md) `engineering/sawmill-and-components`:
+- **F9. Component plans (scratchpad 2026-10-21).** In [TODO](todo/todo.csv) `engineering/sawmill-and-components`:
   - `#8` Remove every existing metal chain recipe and generate them all in KubeJS (an NCH helper) from a 2-D table of
     material x component type (exists or not); hand-tweaked chains are flagged and built separately.
   - `#9` Wire / wire coil / coil block alternative recipes by conductivity. Owner asked for more info 2026-10-30.
@@ -287,11 +267,11 @@ Coil blocks are KubeJS blocks ([coil_blocks.js](../development/creativeEngineeri
 
 Brief: [briefs/engineering_dreams-and-desires.md](briefs/engineering_dreams-and-desires.md). Nothing here is built.
 
-- [TODO](todo/TODO.md) `engineering/dreams-and-desires #7`: tune the milkshake lava generation and fold it into mixing / extruding. The world interaction is
+- [TODO](todo/todo.csv) `engineering/dreams-and-desires #7`: tune the milkshake lava generation and fold it into mixing / extruding. The world interaction is
   D&D code; its only knobs are `chanceForOreStone` (25) and `chanceForArtificialOreStone` (5) in the per-world
   `serverconfig/create_dd-server.toml`. The machine route (`resource_blocks.js` extruding with lava and water) exists for the ore stones.
   Open: the values.
-- [TODO](todo/TODO.md) `engineering/dreams-and-desires #8`: tune the sulfuric acid lava generation (Vintage Improvements; hardcoded, no config found), most
+- [TODO](todo/todo.csv) `engineering/dreams-and-desires #8`: tune the sulfuric acid lava generation (Vintage Improvements; hardcoded, no config found), most
   likely as a recipe route. Open: the values.
 
 ## 5. File map

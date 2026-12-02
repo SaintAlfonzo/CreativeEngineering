@@ -2,10 +2,6 @@
 
 > **Status 2026-12-01: closed.** Built 2026-11-18 to 2026-11-22; rulings 1 to 38 in; waiting on game runs. corpses #3 (ancient corpse loot) waits on the loot overhaul (loot/tables #1). Open rows moved to [plan_combined_compat.md](plan_combined_compat.md) (8); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
-<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
-<!-- generated:status_index end open_work -->
-
 Status: **planned, rulings in** (section 4); loot contents still to work out (section 5). Status lives in the TODO rows (section 6).
 
 Source: owner notes in `todo/scratchpad.md` (2026-11-18) and chat 2026-11-18:

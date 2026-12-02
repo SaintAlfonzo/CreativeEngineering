@@ -3,7 +3,7 @@
 **Decided and BUILT 2026-10-25 (owner); Shipped in 1.1.03 (deployed to server and players 2026-10-26); SQ-MRD-02, -03 PASSED (r1101, r1102b); **SQ-MRD-01 FAILED r1102b 2026-11-02: the knives still mine at speed 8** (5.1); MRD- rows not run in game.** Installed: `moredelight-25.07.28-1.19-forge.jar` (`mods/`, `server_mods/`), 1.19.2. Evaluated 2026-10-25
 against `devmods/checkNewerVersionForContent/moredelight-26.05.20-1.20-forge.jar` (1.20.1 / Forge), method in
 [devmods_evaluation.md](devmods_evaluation.md) section 1. Both jars unpacked in `DecompiledMods/`. Plan row:
-`largecontent/mod-additions #25` in [todo/TODO.md](todo/TODO.md). No config file.
+`largecontent/mod-additions #25` in [todo/TODO.md](todo/todo.csv). No config file.
 
 **Licence:** MIT in both jars. Code and art can be reused with the notice kept.
 
@@ -14,14 +14,6 @@ Owner's decisions: knives retuned, every toast eats fast (a family rule), Carrot
 section 5; tests in section 4.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=a3a4a817a6ed -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `largecontent/mod-additions #25` | Testing | S+ C P T | More Delight 26.05.20 changes on the installed 25.07.28 |
-<!-- generated:status_index end open_work -->
 
 ## 1. How it was read
 

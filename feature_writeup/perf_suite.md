@@ -8,14 +8,6 @@ real ones so that random ticks, mob spawning and player-gated code run as they d
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=efce71893c3c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Planned 1), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `pack/server #35` | Planned | S | Perf suite cooking (C-) and world interaction (W-) scenarios |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | `perfBot` dev mod (`cdevperfbot` 0.1.0): bot players, tick log, `/pbot` | BUILT 2026-10-28; chunk-tracking bug fixed 02:24; scratch server PASSED 2026-10-28 (SQ-PFS-01 to -04, [testing/scratch_run_2026-10-28.md](testing/scratch_run_2026-10-28.md)) |

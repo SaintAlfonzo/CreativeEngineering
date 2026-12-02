@@ -3,25 +3,10 @@
 Plan and build notes for **Creative Labels** (`creativelabels`), a new in-tree mod that replaces two mods' placed entities with one
 block, `face_paper`: **sticky notes** (after Sticky It! 1.2.1) and **labels** with an item picture (after Labels 1.10).
 It also keeps Sticky It's text labels on items. Until our own art exists, both old jars stay installed as unmodified
-art donors with their gameplay off; then they are dropped. Test prefix `SN-`. Tracked in [TODO](todo/TODO.md)
+art donors with their gameplay off; then they are dropped. Test prefix `SN-`. Tracked in [TODO](todo/todo.csv)
 `largecontent/stickynotes`.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=d80339e2af87 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Planned 1, Pinned 1, Testing 6), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `largecontent/stickynotes #6` | Planned | S C P | Colorful ink |
-| `largecontent/stickynotes #5` | Pinned | C P | Own art for Creative Labels, then drop both donor jars |
-| `cooking/kitchen #5` | Testing | C P | Returned serve items don't stack |
-| `largecontent/stickynotes #1` | Testing | S+ C P | Creative Labels: `face_paper` block + placed sticky notes |
-| `largecontent/stickynotes #2` | Testing | S+ C P | Creative Labels: note items, screen, item labels, eraser, tooltips |
-| `largecontent/stickynotes #3` | Testing | S+ C P | Creative Labels: labels on `face_paper` |
-| `largecontent/stickynotes #4` | Testing | S+ C P | Donor jars with gameplay off (Sticky It, Labels) |
-| `largecontent/stickynotes #7` | Testing | S~ C P | Labels on non-full blocks; centered notes on jars, sacks, trash cans, Pickling Jars, botany pots |
-<!-- generated:status_index end open_work -->
 
 | Part | Status |
 |---|---|
@@ -593,7 +578,7 @@ settled (4.1, 3.17).
 Carried over, recommended and assumed unless changed: D7 (the in-game day and placer on the note screen and in WTHIT),
 L6 (Create contraptions: later).
 
-New idea, open (scratchpad 2026-10-21, [TODO](todo/TODO.md) `largecontent/stickynotes #6`): **colorful ink**, crafted
+New idea, open (scratchpad 2026-10-21, [TODO](todo/todo.csv) `largecontent/stickynotes #6`): **colorful ink**, crafted
 from ancient ink + 8 different dyes. On a label it gives realistic item colors; it also works as a dye, or used in the
 world (an item with durability) gives a random dye color per use. Open: how it sits next to phase 3's undyed icons,
 which already show real colors (3.10).

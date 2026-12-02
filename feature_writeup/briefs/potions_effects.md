@@ -1,6 +1,6 @@
 # potions / effects: implementation brief
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# potions`, Sub `effects` (rows 2 to 7 open, row 1 Complete).
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# potions`, Sub `effects` (rows 2 to 7 open, row 1 Complete).
 Feature writeup: [armor_effects.md](../armor_effects.md) (test prefix `AE-`, last id AE-24).
 
 **2026-10-31:** `effects #3` and `#4` BUILT (Testing; armor_effects.md 2.2, 2.5, F6, F9). #3 went wider than this brief:

@@ -1,6 +1,6 @@
 # creativedelight / qol briefs
 
-Written 2026-10-25, checked 2026-10-31 against [TODO](../todo/TODO.md) `# creativedelight`, Sub `qol`. Every QoL feature gets
+Written 2026-10-25, checked 2026-10-31 against [TODO](../todo/todo.csv) `# creativedelight`, Sub `qol`. Every QoL feature gets
 a config switch (framework #5), default on, and keeps its marked `[QoL-n]` writeup. Feature writeup:
 [creative_delight.md](../creative_delight.md) 8 (the QoL list) and 22 (as built; test prefix `CDQ-`, scratch `SQ-CDQ-`).
 

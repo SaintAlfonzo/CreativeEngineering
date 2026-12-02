@@ -38,52 +38,6 @@ engine" now means these scripts.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=7afe08f09bad -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 39 open TODO rows (Pinned 2, In Progress 4, Testing 33), 15 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creativedelight/framework #9` | Pinned | none | Donor jars downloaded by the build |
-| `creativedelight/qol #3` | Pinned | S | QoL-3 Food types and the Quark saturation word |
-| `creativedelight/framework #4` | In Progress | S+ | Build the food dict (category, form, state keys with subdict masks) |
-| `creativedelight/framework #5` | In Progress | S+ | CD config keys and the `global.CD` API |
-| `creativedelight/framework #6` | In Progress | none | Move-diff harness: no id, recipe or tag lost |
-| `creativedelight/members #2` | In Progress | S+ | Move Veggies Delight rows into the CD trees |
-| `baking/baked-goods #37` | Testing | S+ P | Zucchini quiche sequenced assembly fails to load |
-| `creativebrewing/move #1` | Testing | S P | Move potion brewing, alcohol, Vinery and effect content into Creative Brewing |
-| `creativedelight/framework #1` | Testing | S~ C | Run the framework scratch tests |
-| `creativedelight/framework #3` | Testing | none | Check the MIT notices |
-| `creativedelight/framework #7` | Testing | none | Generators write into the CD script tree |
-| `creativedelight/framework #8` | Testing | S~ | Compartment pattern for Java (loaded only when a mod is) |
-| `creativedelight/framework #10` | Testing | S | Stale upstream member jar beside CD wins |
-| `creativedelight/framework #12` | Testing | S+ C | Hand-written family rows onto `global.CD.food` |
-| `creativedelight/members #1` | Testing | S~ P | Freeze and bundle the four ports |
-| `creativedelight/members #3` | Testing | S~ | Move Vintage Delight rows into the CD trees |
-| `creativedelight/members #4` | Testing | S~ | Move Fungi Delight rows into the CD trees |
-| `creativedelight/members #9` | Testing | S~ C P | Ender's Delight compliant rebuild |
-| `creativedelight/members #10` | Testing | S P | Cutover release |
-| `creativedelight/members #12` | Testing | S~ P T | Wild crop system into Creative Delight |
-| `creativedelight/members #13` | Testing | S~ P | Move all pack food and cooking KubeJS into the CD trees, by mod |
-| `creativedelight/members #23` | Testing | C | Storage Delight: name tag and JEI order |
-| `creativedelight/members #24` | Testing | S+ C P | Ocean's Delight: seagrass salad and tentacles |
-| `creativedelight/members #25` | Testing | S+ C P | Rustic: crate, renames and removals |
-| `creativedelight/members #26` | Testing | S+ C P | Rustic: sequenced assembly sushi and heated manual recipes |
-| `creativedelight/members #28` | Testing | C | Ender's Delight: item names not rendering |
-| `creativedelight/members #29` | Testing | S+ C P | Calamari swap runs after the tentacle recipes are removed |
-| `creativedelight/members #35` | Testing | S~ C P | Display Delight as a Creative Delight member |
-| `creativedelight/members #44` | Testing | S P | Compost values missing for 21 Rustic, pickle and Fruits items |
-| `creativedelight/members #46` | Testing | S~ P | Ender's content folded into End's Delight (no donor, Ender's stays its own jar) |
-| `creativedelight/members #47` | Testing | S+ P | Salt repacked as a CD member |
-| `creativedelight/qol #1` | Testing | S+ C P | QoL-1 Remainder buffer into a CD compartment |
-| `creativedelight/qol #2` | Testing | C | QoL-2 Placeable-food tooltip lines |
-| `creativedelight/qol #6` | Testing | C | QoL-6 Crop-growth WTHIT line and JEI info pages |
-| `creativedelight/swappers #2` | Testing | S+ P | Swapper script half (recipes, loot, tags) |
-| `creativedelight/swappers #3` | Testing | S~ P | Swapper world half and triggers |
-| `creativesplit/cdcb #7` | Testing | S+ C | CB phases 1-3 and the CD-bound Java, troughs and members |
-| `farming/wild-crops #8` | Testing | S+ P | Pack rubber tree never places in jungles |
-| `licence/cd #1` | Testing | C | CfB fruit basket and rack textures copy other mods' planks |
-<!-- generated:status_index end open_work -->
-
 ### 0.1 Ports (own projects under `development/`)
 
 | Port | Project | Mod id | Upstream, ported version | Writeup | Test prefix | State (deep scan 2026-11-02) |
@@ -1230,7 +1184,7 @@ longer has, and the fishing net mixin is only in CD now. `./gradlew :creativeCom
 
 ## 20. TODO family (2026-10-25)
 
-Open work is the `creativedelight` family in [TODO.md](todo/TODO.md): `framework` (scratch tests, install, notices, food dict, config
+Open work is the `creativedelight` family in [TODO.md](todo/todo.csv): `framework` (scratch tests, install, notices, food dict, config
 keys, move-diff harness, generators, compartments, donor download), `members` (bundle the ports, per-member script moves, Ocean's / Oceanic
 and End's passes, mooshroom family to moreMooblooms, Ender's rebuild, cutover), `qol` (QoL-1 to QoL-6), `swappers` (pinned). Briefs:
 `briefs/creativedelight_*.md`. Rows moved in: former `ports/creativedelightport` #1 to #5 and `food/types-and-tuning #14`.

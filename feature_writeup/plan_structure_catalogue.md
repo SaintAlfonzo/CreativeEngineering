@@ -10,14 +10,6 @@ Dev-only: no player changelog bullet, no new `mod_sides.md` row.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=c8c9da80ea47 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `tooling/generators-and-tests #13` | Testing | S+ C | Structure Catalog world type: flat world laying out every structure by family |
-<!-- generated:status_index end open_work -->
-
 ## 1. Goal
 
 A flat world type that lays out every structure in the pack as a browsable catalog, sorted by family. It builds itself on the first start of such a world.

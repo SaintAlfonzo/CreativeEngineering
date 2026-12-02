@@ -7,19 +7,6 @@ classes and Async Locator 1.3.0; decisions in 4)
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=067e6936171c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Pinned 1, Testing 5), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `locate #2` | Pinned | S P | Fold stages C to E |
-| `locate #1` | Testing | S~ C P | Locate folding, non-blocking loads, census, DH clip |
-| `locate #3` | Testing | none | Distant Horizons pregen on the final server world |
-| `locate #4` | Testing | S+ C | DH clip runs in the Nether and End |
-| `locate #5` | Testing | S | Locate timeout back to 120 s |
-| `structures/terrain #3` | Testing | S+ C P | Skip the bottom 64-96 blocks |
-<!-- generated:status_index end open_work -->
-
 | Part | Status | Where it lives |
 |---|---|---|
 | 3.1 Fold rules into the "could it start here?" check: stages A (set frequency, exclusion zone) + B (biomes); C-E on hold | BUILT 2026-10-12 | `worldgen/LocatePrediction` (from `StructureCheckFrequencyMixin` and `MetaSlots.predictGenerationPoint`) |

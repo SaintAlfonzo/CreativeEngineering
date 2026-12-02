@@ -7,10 +7,6 @@ with no crash report (`*** stack smashing detected ***: terminated` in the launc
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
-<!-- generated:status_index end open_work -->
-
 ## 1. Cause (confirmed 2026-11-14)
 
 - FML opens every jar in `mods/` twice. `ModDirTransformerDiscoverer` opens each one (`SecureJar.from`) to look for

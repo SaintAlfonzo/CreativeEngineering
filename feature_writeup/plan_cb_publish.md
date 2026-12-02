@@ -21,16 +21,6 @@ Written for: the owner, and the session that executes it.
 
 ## 0. Goal and the two steps
 
-<!-- generated:status_index begin open_work sha1=47677daf688b -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Testing 3), 10 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creativebrewing/publish #18` | Testing | S+ P | All effects into Creative Common: frameworks, rules, categories, Magic Resistance, potion registrations, `[effects]` config |
-| `creativedelight/framework #14` | Testing | S | Culture and dough blocks show the missing texture outside the pack |
-| `creativeengineering/carve #1` | Testing | M | Non-engineering content out of Creative Engineering |
-<!-- generated:status_index end open_work -->
-
 **Goal:** Creative Brewing plus its four dependency jars (Common, Compat, Calendar, Creative Delight (CD)) and their own
 third-party dependencies boot and work with an **empty pack folder** (no `kubejs/startup_scripts`, `server_scripts`,
 `client_scripts`, no `kubejs/assets` overlay). Inside the pack nothing changes for the player apart from the names and

@@ -8,14 +8,6 @@ trades) in [archery.md](archery.md); the Flint and Terrasteel recipe in [nether_
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=e61861ff236a -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Planned 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `recipes/magic #1` | Planned | S P | Explorer's Compass |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Create Enchantment Industry: disenchanter, experience rotor and printer rebuilt around Create's experience block; Compressed Creativity memory essence mixing removed | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3) |

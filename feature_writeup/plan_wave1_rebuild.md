@@ -12,10 +12,6 @@ more. Inputs: [page audit](project_pages/page_audit_2026-11-26.md), scratch run 
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=171f6428e760 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 7 Complete.
-<!-- generated:status_index end open_work -->
-
 | # | Item (owner's words) | Class | Found |
 |---|---|---|---|
 | I1 | "sneak click on trashcans works" | clear | CQ-CMP-37 confirmed; no work |

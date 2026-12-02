@@ -5,23 +5,6 @@ the owner's chat request 2026-11-23. Session role for the build: `impl` (one cod
 
 ## 0. Intake
 
-<!-- generated:status_index begin open_work sha1=87d24335e3a1 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Testing 10), 2 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creative-brewing #1` | Testing | SQ-CBB-05 | Remove Kippers from the pack |
-| `creative-brewing #2` | Testing |  | Alcohol, food and item merges docs refreshed against the code |
-| `creative-delight-members #4` | Testing | SQ-EDL-03 | Void Pepper Sprout no longer spreads; a passing tick fruits it |
-| `crops #60` | Testing | S | Hemp and tobacco do not grow in mid winter (SQ-CS-05) |
-| `effect-text #1` | Testing | SQ-CBO-36 C | JEED provider for Magic Resistance: Felsic gear |
-| `gear-tuning #2` | Testing | SQ-CEQ-08 | Dragon armor 40 points: helmet 9, chest 12, leggings 11, boots 8 |
-| `generators-and-tests #29` | Testing |  | Rewrite the stale and not-simple rows flagged by the r1123 judges |
-| `loot-tables #3` | Testing | SQ-CBA-03 SQ-CBO-32 | Creative Loot ban warns on every boot when the banned mod is absent (PneumaticCraft, Lightman's) |
-| `mobs/tweaks #21` | Testing | S P | Baby squid, glow squid and dolphin do not spawn as babies |
-| `potions #11` | Testing | SQ-CBO-02 SQ-CBO-32 | potions.js mix hearthandharvest:strong_bad_omen -> buzzier_bees:strong_luck warns when Buzzier Bees is absent |
-<!-- generated:status_index end open_work -->
-
 | # | Item (owner's words) | Class | Finding |
 |---|---|---|---|
 | I1 | "fix the 8 bugs found in the last scratch testing" | clear | r1123cd product faults: SQ-CBB-03, SQ-CBB-05, SQ-CBO-02, SQ-CBO-32, SQ-CBP-01, SQ-CDJ4-08b, SQ-CS-05, SQ-EDL-03 (6 FAIL + the 2 HARNESS rows, run totals) |

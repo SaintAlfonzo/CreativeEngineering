@@ -2,16 +2,6 @@
 
 > **Status 2026-12-01: closed.** Built 2026-11-23; waiting on tests. sweets #10 (per-flavor sprites) waits on owner palettes. Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (2), [plan_combined_common.md](plan_combined_common.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
-<!-- generated:status_index begin open_work sha1=c92a1d961ec6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 1, Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `sweets #10` | Planned | C | Smoothie sprites: set up a mass swap from the strawberry banana placeholder to per-flavor sprites |
-| `sweets #8` | Testing | SQ-SMO-01 SQ-SMO-02 SQ-SMO-03 SQ-SMO-04 CQ-SMO-05 | Smoothie line: 16 fruit smoothies (2 + 1 fruit or slices + bottle), always edible, honey drink sound |
-| `sweets #9` | Testing | SQ-SMO-06 SQ-SMO-07 CQ-SMO-08 | Brain freeze: cold foods eaten close together can freeze the player for 5 to 20 s with a blue action-bar message |
-<!-- generated:status_index end open_work -->
-
 Status: built 2026-11-23 (plan_ready_now_1123.md section 9; rows `sweets #8`, `#9`; writeup [smoothies.md](smoothies.md)). The parity expansion left open by `baking/sweets #5` (the Neapolitan Strawberry
 Banana Smoothie was removed 2026-10-29; brief: [briefs/baking_sweets.md](briefs/baking_sweets.md) "sweets #5").
 Status lives in the TODO rows.

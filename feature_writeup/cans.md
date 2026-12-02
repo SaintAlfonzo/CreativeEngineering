@@ -6,18 +6,6 @@ picture, the current numbers, and the canned golem dye in full.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=31323c7c7763 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (In Progress 1, Testing 4), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `cans/canning #1` | In Progress | S P T | Can values for meal, pie, feast, drink and hazard cans |
-| `cans/canning #4` | Testing | S+ P | Hand-written raw cans don't carry effects |
-| `cans/canning #9` | Testing | S+ P | Servings only work in NCH crafting recipes |
-| `cans/canning #11` | Testing | S~ C P | Canned golem, generated cans and parity tests |
-| `cans/canning #17` | Testing | S P | All feasts cannable |
-<!-- generated:status_index end open_work -->
-
 | Part | Status | Full detail |
 |---|---|---|
 | Multi-serving cans: servings as NBT, a bar and "Servings: x / y", eat one serving at a time, return roll (empty 70 %, crushed 25 %, nothing 5 %), cans in NCH recipes one serving per craft | DEPLOYED (built 2026-09-28; shipped since 1.0.3), FO-14 to FO-22 pending | [food.md](food.md) 3.6 |
@@ -110,7 +98,7 @@ removals, sprites). Code: Creative Common `food/CanServings`, `food/CanServingsT
   and "No food canning recipe exists yet"; today 247 cans have serving counts from 1 to 10 and canning recipes exist
   for every section. The mechanics described there are current.
 - **F2. Values are placeholders for four sections** (meal, pie, feast, drink) and hand-written raw cans don't carry
-  effects ([TODO](todo/TODO.md) `cans/canning #1` and `#4`, can_parity.md).
+  effects ([TODO](todo/todo.csv) `cans/canning #1` and `#4`, can_parity.md).
 - **F3. Golden cans hold 10 servings each** (50 cans): each serving is a quarter of the golden food's value
   (SECTIONS `golden` mult 0.25) with its effects at 0.25x duration (corrected 2026-10-21: this said "a full golden
   food's value"). Worth a look when tuning runs.
@@ -136,7 +124,7 @@ Settled in [can_parity.md](can_parity.md) 4; none built yet.
 
 Suggested build order: recipe changes in D-D (KubeJS only), then the golden numbers, then the Creative Canning split.
 
-**Priorities (scratchpad 2026-10-21):** can textures ([TODO](todo/TODO.md) `textures/food #1`: 48 of the 235 built cans
+**Priorities (scratchpad 2026-10-21):** can textures ([TODO](todo/todo.csv) `textures/food #1`: 48 of the 235 built cans
 have their own sprite) and can crafts (`cans/canning #14`: recipes for the remaining wanted cans). Also wanted: one
 canned cake with 4 servings (`cans/canning #15`, [can_parity.md](can_parity.md) 2.23).
 
@@ -147,7 +135,7 @@ directly eat a whole can; a dedicated-server client guesses nothing for a last-s
 
 ### Planned from the scratchpad (2026-10-24)
 
-- [TODO](todo/TODO.md) `cans/canning #17`: every feast is cannable, as the nine existing feast cans are (see `dishes/meals #5`).
+- [TODO](todo/todo.csv) `cans/canning #17`: every feast is cannable, as the nine existing feast cans are (see `dishes/meals #5`).
   Not canned yet by the generator: the pizzas (Brewin', Vintage cheese and meat, vegan), Veggies Delight's stuffed bell peppers
   feast, quiche and Oceanic Delight's plated blocks (unverified which count as feasts). Plan:
   [cans_canning](briefs/cans_canning.md) `canning #17`. Open: none beyond keeping the section's 6-serving rule. Tests CN-10 and

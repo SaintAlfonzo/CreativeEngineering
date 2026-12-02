@@ -13,22 +13,6 @@ effects are Creative Brewing's ([creative_brewing.md](creative_brewing.md) 4.2).
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=ec587004b4de -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 9 open TODO rows (Planned 1, Testing 8), 4 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creativesplit/deps #27` | Planned | S C | Audit leftovers: soft Java references, assets, pack files naming Creative jars |
-| `creativesplit/audit #1` | Testing | none | Audit patcherMod and the pack folders for the split: carve Engineering, Equipment, Worldgen, Compat, Calendar, Devtools (and CD / CB rows) first, the remainder becomes Creative Common |
-| `creativesplit/deps #26` | Testing | S | Data that names an optional mod sits behind a guard (audit) |
-| `creativesplit/ids #23` | Testing | S+ C | Ids that name the wrong owner jar: event subscriber mod ids, WTHIT plugin and option ids, JEI plugin uids and category ids, network channels; `ce` / `CE` commands, classes, member mod ids and constants outside Engineering |
-| `creativesplit/ids #24` | Testing | S~ C P | Creative Delight content to the `creativedelight` namespace |
-| `creativesplit/ids #25` | Testing | S+ C P | Other jars to their own namespaces |
-| `creativesplit/magic #12` | Testing | none | Carve Creative Magic |
-| `creativesplit/namespace #13` | Testing | S~ | Move Creative Common's data to the `creativecommon` namespace; meal tooltips to CD, two fixes to Compat, Curios slots to Equipment |
-| `creativesplit/regression #14` | Testing | S~ C | Feature regression of every Creative jar after the split |
-<!-- generated:status_index end open_work -->
-
 ## 1. What it holds
 
 - **Java** (7 classes plus 3 new): `block/DarkFireBlock`, `item/FlintAndTerraSteelItem` (was package `items`, the

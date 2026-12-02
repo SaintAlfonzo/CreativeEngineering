@@ -1,6 +1,6 @@
 # Brief: alcohol / vineryport
 
-Written 2026-10-24 from [todo/TODO.md](../todo/TODO.md) `# alcohol`, Sub `vineryport` (row 26); extended 2026-10-31 to every
+Written 2026-10-24 from [todo/TODO.md](../todo/todo.csv) `# alcohol`, Sub `vineryport` (row 26); extended 2026-10-31 to every
 open row (3, 4, 5, 8, 15, 22, 24, 25, 26, 28) and checked against the pack. Layout per [README.md](README.md). Writeups:
 [alcohol_part_b.md](../alcohol_part_b.md) (test prefix `VB-`, last id VB-98), [vinery.md](../vinery.md) (1.3.10 reference, `VN-`),
 [jei_world_tabs.md](../jei_world_tabs.md) (Grape Planting page, `JW-`, last JW-27), [vinery_jei.md](../vinery_jei.md)

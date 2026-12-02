@@ -1,20 +1,6 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Bug fixes that need no live diagnosis (2026-11-17)
 
-<!-- generated:status_index begin open_work sha1=13a76a183855 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Testing 7), 2 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `gameplay/tnt-and-portal #3` | Testing | S P T | Minecart shrapnel and damage |
-| `gameplay/tnt-and-portal #15` | Testing | S C P | Portal Gun: player lifted one block after walking out of a wall portal |
-| `gameplay/tnt-and-portal #29` | Testing | S+ P | Tempad: time shown in game time; chronometers cancel chronitons charging |
-| `gameplay/tnt-and-portal #31` | Testing | C | Tempad: timedoor marker screen bugs |
-| `largecontent/mod-additions #82` | Testing | S P | Power Grid acid mixing loses its water to Creative Delight's heated water-to-salt mixing |
-| `largecontent/mod-additions #90` | Testing | C | Client with Power Grid crashes joining a server without it |
-| `textures/merges #11` | Testing | C | Weathered cardboard box: too small, UVs wrong |
-<!-- generated:status_index end open_work -->
-
 Status: **built, waiting on reruns** (2026-11-18; phase notes in section 6). Scope: the open Bug rows whose cause is known or readable from code. Left out on purpose:
 `gameplay/tnt-and-portal #38` and `tooling/scratch-1115-follow-ups #2` (urgent portal crash), `jei/jei-coverage #8`
 (flower crown crash), and the rows whose cause is unknown and needs an in-game look first (section 4). Status is in the TODO

@@ -20,18 +20,6 @@ asks for it by name. Upstream bugs are fixed.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=bfd870a076bf -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Planned 4, Testing 1), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `hearth-and-harvest #4` | Planned | C | Power Grid: measure and answer decision D14 |
-| `hearth-and-harvest #5` | Planned | S C | Power Grid: replace the removed Create copper nugget in the circuit component tag |
-| `hearth-and-harvest #6` | Planned | C P | Power Grid: owner hand tests (P11 list) |
-| `largecontent/mod-additions #77` | Planned | none | Cold Sweat: add or integrate? |
-| `largecontent/mod-additions #78` | Testing | S+ P | Power Grid: wire block does not drop when the block under it breaks, and cannot be broken by hand |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Inventory: 77 blocks, 57 items (incl. 8 `incomplete_*`), 1 fluid (Blazing Acid), 5 entities (4 wire kinds + zap projectile), 6 damage types, 116 recipe files (3 own types), 74 block loot tables, 28 tag files, 96 advancements, 2 datapack registries (`wire_types`, `component_items`), solar biome overrides, 20 mixins | 1, 3 | reference, from the decompile |

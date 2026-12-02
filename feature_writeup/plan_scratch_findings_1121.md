@@ -1,21 +1,5 @@
 # Plan: scratch findings 2026-11-21 (r1120nv)
 
-<!-- generated:status_index begin open_work sha1=12e9d1150dbe -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 9 open TODO rows (Testing 9), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `camera-bags #5` | Testing | SQ-RFX-27 | Old plain camera bag lost on load |
-| `creative-calendar #1` | Testing | SQ-PST-03 SQ-PST-08 SQ-PST-10c SQ-PST-11 SQ-PST-11b | Grass spreads as fast in winter as in spring |
-| `largecontent/mod-additions #52` | Testing |  | Hearth and Harvest: pigs get both Quark's and H&H's litters |
-| `largecontent/mod-additions #53` | Testing |  | Hearth and Harvest foods lose Nourishment |
-| `mod-integration #2` | Testing | SQ-TI-00 | Backpack skin mixins load client classes on the dedicated server |
-| `rustic-delight-member #1` | Testing | SQ-RD-17 | Pancake stack drops: doc says nothing drops |
-| `tnt-and-portal #40` | Testing | SQ-PRT-01 | Lightning-lit portal broken by Immersive Weathering's crying obsidian rule |
-| `vintage-delight-port #1` | Testing | SQ-HOP-12 | Organic mash consumes extra items on each use |
-| `watering-and-soil #1` | Testing | SQ-HH-1606 SQ-HH-1607 SQ-HH-1608 SQ-HH-1609 SQ-HH-1610 SQ-HH-1611 | Watering can does nothing on ripe crops (Quark Simple Harvest takes the click) |
-<!-- generated:status_index end open_work -->
-
 Source: the real FAILs of scratch run r1120nv (resume 2026-11-21, steps 58 to 147), listed to the owner as "Product
 findings worth your attention"; owner asked for a fix plan (chat 2026-11-21). Evidence per row:
 [scratch_run_2026-11-21.md](testing/scratch_run_2026-11-21.md) section 7 and `perf/runs/r1120nv/s*_res/verdicts/`.

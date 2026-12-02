@@ -1,6 +1,6 @@
 # recipes / wood: implementation brief
 
-Written 2026-10-21 from [TODO](../todo/TODO.md) `# recipes`, Sub `wood`. Feature writeup:
+Written 2026-10-21 from [TODO](../todo/todo.csv) `# recipes`, Sub `wood`. Feature writeup:
 [recipes_wood.md](../recipes_wood.md) (test prefix `RW-`, last id RW-10). Code: `kubejs/data/creativeengineering/kubejs/wood/`
 (`bark.js`, `wood_types.js`, `sawdust.js`, `ash.js`); the IE sawmill side is [engineering.md](../engineering.md) 2.1
 (211 JSONs in Creative Common `data/creativeengineering/recipes/sawmill/`).

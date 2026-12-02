@@ -1,6 +1,6 @@
 # Brief: farming / wild-crops
 
-Written 2026-10-21 for the open `farming/wild-crops` rows of [TODO.md](../todo/TODO.md). Reference writeups:
+Written 2026-10-21 for the open `farming/wild-crops` rows of [TODO.md](../todo/todo.csv). Reference writeups:
 [crops.md](../crops.md) §2.7, §2.8 and findings V1 to V20 (§4, from line 1150), and the generated
 [crops_by_biome.md](../crops_by_biome.md) (regenerated after the 2026-10-28 cantaloupe merge; uncommitted).
 Verified and extended 2026-10-31 (rows #5, #6 added; paths moved to Creative Delight, see below). Test prefix **CR-**; the new

@@ -2,34 +2,6 @@
 
 > **Status 2026-12-01: closed.** Built except the owner-art and owner-review rows (pinned: dessert cookware, batter uses, other mods' plates; muffin art). Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (21); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
-<!-- generated:status_index begin open_work sha1=70951a404320 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 21 open TODO rows (Pinned 3, In Progress 2, Testing 16), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `baking/baked-goods #36` | Pinned | S C P | Dessert cookware and recipe treatments |
-| `dishes/ingredients #7` | Pinned | S C P | Batter uses |
-| `placeable-food #1` | Pinned | none | List other mods' non-food plates and coasters for review and possible removal |
-| `baking/baked-goods #2` | In Progress | S C P | Muffins as a decent food source |
-| `dishes/ingredients #9` | In Progress | S C P T | Cheese |
-| `baking/baked-goods #18` | Testing | S C P | Brownie and cupcake baking types |
-| `baking/baked-goods #22` | Testing | SQ-FF-22 OV-39 | Chorus cookie from the uncanny cookie |
-| `baking/baked-goods #23` | Testing | SQ-FF-22 SQ-FF-26 SQ-FF-27 | Oatmeal cookies from oat dough |
-| `baking/baked-goods #30` | Testing | SQ-FF-26 | Baking dish bakeware |
-| `baking/baked-goods #35` | Testing | SQ-FF-25 OV-42 | Investigate brownie tray and adzuki bun family |
-| `baking/baked-goods #40` | Testing | SQ-FF-26 SQ-FF-27 CQ-FF-05 | Fruit scones: a new baked family, one item per fruit |
-| `blocks/flower-pots #1` | Testing | S+ C P | Flower pots placeable like candles |
-| `dairy-fats-and-batter #1` | Testing | SQ-FO-17 CQ-FO-63 | Whale oil lamp |
-| `dairy-fats-and-batter #3` | Testing | SQ-FO-18 CQ-FO-64 | Whale oil lamp fuel: oil tank, burn rate, refill, config |
-| `dishes/ingredients #8` | Testing | SQ-FF-21 SQ-FF-26 | Produce fixes |
-| `dishes/ingredients #17` | Testing | S+ C P | Tofu from mushrooms |
-| `dishes/ingredients #21` | Testing | S+ C P | Potato and sweet potato compatibility |
-| `dishes/ingredients #27` | Testing | S+ C P | Potato dough |
-| `dishes/ingredients #35` | Testing | S+ P | Nut milk usable in most milk recipes |
-| `food/placeable #6` | Testing | S+ C P | Coaster and small plate compatibility |
-| `textures/food #10` | Testing | C | Palette swap overhaul before the swapper goes in a GUI |
-<!-- generated:status_index end open_work -->
-
 Source: owner request (chat 2026-11-21) to build the feature families with no open decisions together with the
 one-decision families, after the decisions were asked. Selection method: open TODO rows (Planned, In Progress, Bug)
 whose Decisions field is `none`, blank or "Decided"; families with 3 or more open rows. TODO rows: section 4; status

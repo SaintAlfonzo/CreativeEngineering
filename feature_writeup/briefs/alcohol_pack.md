@@ -1,6 +1,6 @@
 # Brief: alcohol / pack
 
-Written 2026-10-24 from [todo/TODO.md](../todo/TODO.md) `# alcohol`, Sub `pack`; checked against the pack 2026-10-31. Layout
+Written 2026-10-24 from [todo/TODO.md](../todo/todo.csv) `# alcohol`, Sub `pack`; checked against the pack 2026-10-31. Layout
 per [README.md](README.md). Writeups: [alcohol.md](../alcohol.md) (§11 drink values; test prefix `AL-`, last id AL-96),
 [vintage_delight.md](../vintage_delight.md) (§2.7a "what the brews are"), [creative_brewing.md](../creative_brewing.md)
 (where brewing content goes next).

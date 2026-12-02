@@ -11,14 +11,6 @@ Row corrections: `dishes/ingredients #26` is already Testing (fixed 2026-11-01, 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=26d34b7b6445 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Pinned 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `dishes/meals #40` | Pinned | S C P | New sushi roll medleys |
-<!-- generated:status_index end open_work -->
-
 ## Wave A: script-only (needs /reload; scratch S tier first)
 
 | Order | Row | Decision / approach |

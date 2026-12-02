@@ -1,6 +1,6 @@
 # Brief: loot / lootjs-layer
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# loot`, Sub `lootjs-layer`. Reference writeups:
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# loot`, Sub `lootjs-layer`. Reference writeups:
 [loot.md](../loot.md) (3.4 LootJS scripts, 3.5 tools, 4.2 gap 8, 6 offline checks),
 [kubejs/server_scripts/loot/README.md](../../kubejs/server_scripts/loot/README.md) (API + LootJS cheatsheet),
 [exposure.md](../exposure.md) 4. Code: [00_lib.js](../../kubejs/server_scripts/loot/00_lib.js),

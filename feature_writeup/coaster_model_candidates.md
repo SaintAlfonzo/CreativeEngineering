@@ -13,10 +13,6 @@ Those stay out until they get a recoloured model. Tag 304.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=ba133888da4a -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 0 Complete.
-<!-- generated:status_index end open_work -->
-
 ## 1. Tag state
 
 `#creativedelight:placeable_on_coaster` (and through it `#brewinandchewin:placeable_on_coaster`) already holds only foods with a coaster model: 152 entries in `kubejs/generation_scripts/food/placeable.json`, 152 coaster model files (96 from the Brewin' port, 56 pack files from `tools/gen_coaster_models.py`). The cut of unmodelled foods was made 2026-10-25 ([food_families.md](food_families.md) 4.4; `tools/placeable_catalog.py` `add_coaster` only adds modeled items). Nothing was left to cut.

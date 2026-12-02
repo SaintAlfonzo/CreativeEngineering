@@ -20,14 +20,6 @@ jumps, is worth a look. Crashes, `Error occurred while handling event` and `Exce
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=3ad3eb22198c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Planned 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `textures/art #8` | Planned | C | Startup log missing-texture cases: play audit |
-<!-- generated:status_index end open_work -->
-
 | # | Message (shortened) | Lines | Cat. key | Biggest sources | Verdict |
 |---|---|---|---|---|---|
 | 1 | `Exception loading blockstate definition: '<mod>:blockstates/<block>.json' missing model for variant: ...` | 2950 | `blockstate` | redeco 1327, colored_water 1024, displaydelight 552, create_dd 48 | Ignore (A) |

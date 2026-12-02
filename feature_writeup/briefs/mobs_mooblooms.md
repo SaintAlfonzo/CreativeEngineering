@@ -1,6 +1,6 @@
 # mobs / mooblooms: implementation brief
 
-Written 2026-10-21 from [TODO](../todo/TODO.md) `# mobs`, Sub `mooblooms`. Feature writeup:
+Written 2026-10-21 from [TODO](../todo/todo.csv) `# mobs`, Sub `mooblooms`. Feature writeup:
 [mooblooms.md](../mooblooms.md) (test prefix `MB-`, highest id in use MB-98). Mod source:
 `development/moreMooblooms/` (More Mooblooms 1.0.0, `moremooblooms`, GPLv3, the pack's own mod).
 

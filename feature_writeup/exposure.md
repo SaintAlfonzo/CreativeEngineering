@@ -2,15 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=b5e8fff1fd90 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 2), 3 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `loot/tables #8` | Planned | S P | Bumpy filter has no source |
-| `ports/exposureport #2` | Planned | S C P | Exposure Catalog 1.1.2 port |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Exposure 1.9.19 base port (`exposure`): camera, films, lightroom, albums, frames, camera stand, projector | DEPLOYED (in `mods/`, ships with 1.0.3), in-game test pending (EX-11, EX-17 PASSED); album text fix `-03` with 1.0.6 (EX-13), viewfinder click fix `-04` with 1.0.7 (EX-25) |

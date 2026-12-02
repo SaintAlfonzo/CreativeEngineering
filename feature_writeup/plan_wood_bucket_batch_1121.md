@@ -1,25 +1,5 @@
 # Wooden bucket, composter and small-feature batch (written 2026-11-21)
 
-<!-- generated:status_index begin open_work sha1=e4f9194acab7 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 13 open TODO rows (Testing 13), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `blocks/new #15` | Testing | S C P | Wooden cauldron holds only water |
-| `cooking/kitchen #25` | Testing | S+ C P | Stone cutting boards |
-| `dishes/meals #48` | Testing | S C P | Integrate Kebab Sandwich (Bibimbap dropped) |
-| `engineering/sawmill-and-components #2` | Testing | S | Sawmill recipes off the manual pipeline |
-| `farming/composting #3` | Testing | S C P | Composters in more wood types |
-| `food/drinks #1` | Testing | S C P T | Lemonade |
-| `gameplay/misc #22` | Testing | S P | All glass drops color shards |
-| `items/jars #4` | Testing | C P | Soups and stews take 1 jar space |
-| `items/storage-and-item-loss #12` | Testing | S C | Pick up Supplementaries sacks like backpacks and Farmer's Delight stations |
-| `recipes/engineering #8` | Testing | S C P | Wooden buckets hold milk |
-| `recipes/engineering #10` | Testing | S P | Wooden buckets interact with containers |
-| `recipes/materials #5` | Testing | S P | Create Deco craftability audit |
-| `textures/art #9` | Testing | C | Wooden Sap, Milk and Honey Bucket textures |
-<!-- generated:status_index end open_work -->
-
 Source: owner chat 2026-11-21 (a pick of 11 Planned rows from the "ready to build" list), taken in with the `intake`
 skill. Premise checks were read from code, jars and dumps the same day; file references are from that read. Status:
 **plan only, nothing built.** Session role: plan.

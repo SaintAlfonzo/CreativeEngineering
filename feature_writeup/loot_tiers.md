@@ -11,14 +11,6 @@ Related: [loot.md](loot.md) (framework, 3.8 rules, 7 draft table contents), [loo
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=e98484ff5de9 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Planned 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `loot/tables #1` | Planned | S P T | Comprehensive loot table system |
-<!-- generated:status_index end open_work -->
-
 ## 1. Idea
 
 Every loot table behind an in-world chest becomes a member of a three-level tree:

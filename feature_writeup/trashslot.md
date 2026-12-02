@@ -2,10 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Pack default screens (`[trash_slot] enabledScreens`, switched on once per client) | DEPLOYED with 1.0.3 (Creative Common 1.0.3) |

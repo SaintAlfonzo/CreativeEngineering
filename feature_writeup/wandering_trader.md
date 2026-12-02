@@ -2,16 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=43b373fe8d4d -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 1, Testing 2), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `loot/trader #3` | Planned | S P | Lightman's Currency with Wares |
-| `loot/trader #2` | Testing | S+ P | Fewer Wares trades |
-| `loot/trader #4` | Testing | S P T | Rustic pepper seeds from the wandering trader (rare) |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Spawn timers in server ticks, Wandering Trader and Winemaker independent (`traderIntervalTicks`, `winemakerIntervalTicks`, both 96000) | DEPLOYED with 1.0.4 (2026-10-04); built 2026-10-03, Creative Common 1.0.4 (md5 37ce1023). Scratch dedicated server: level.dat `WanderingTraderSpawnDelay 96000`; the Winemaker spawner's saved wait counted 96000 to 94800 after one step. A natural spawn with a player present is not tested yet (WT-16) |

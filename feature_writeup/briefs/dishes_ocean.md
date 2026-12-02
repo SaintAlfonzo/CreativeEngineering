@@ -1,6 +1,6 @@
 # Brief: dishes / ocean
 
-Written 2026-10-24 from [todo/TODO.md](../todo/TODO.md) `# dishes`, Sub `ocean` (rows 1 to 5, all scratchpad
+Written 2026-10-24 from [todo/TODO.md](../todo/todo.csv) `# dishes`, Sub `ocean` (rows 1 to 5, all scratchpad
 2026-10-24); rows 6 to 8 added and the built rows condensed 2026-10-31. Layout per [README.md](README.md). Feature
 writeup: [ocean_delight.md](../ocean_delight.md) (sections 3.1 newer jars, 5 built, 6 tests; prefix DA-). Ocean's Delight
 and Oceanic Delight are Creative Delight members since 2026-10-27 (nested in `creativedelight-1.0.0.jar`, donor jars in

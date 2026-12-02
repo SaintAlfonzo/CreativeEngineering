@@ -2,10 +2,6 @@
 
 > **Status 2026-12-01: closed.** Built 2026-11-19; continued in plan_diet_books_r2.md. Waiting on client tests CQ-RPI-47 to -56 and CQ-FDI-01 to -04. Open: food-tuning #15 (hand-made Food Dictionary sort after the JEI food family order). Open rows moved to [plan_combined_rp.md](plan_combined_rp.md) (13); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
-<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
-<!-- generated:status_index end open_work -->
-
 Source: owner notes, `todo/scratchpad.md` blocks "raspberry pie" and "sol carrot" (intake 2026-11-18). Phase 1 is
 Raspberry Pie (Diet Log, effect screen, diet rules); phase 2 is the Food Dictionary (Spice of Life: Carrot Edition).
 Design doc: [raspberry_pie.md](raspberry_pie.md) (sections 5, 6, 6.3, 12.4, 12.5) and

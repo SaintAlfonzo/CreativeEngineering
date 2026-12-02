@@ -7,25 +7,10 @@ Java in Creative Common (mixins for the FD cooking pot and the Farmer's Respite 
 keg's is native code in the `backportedBrewin` port (3.6). Test prefix `RB-` (the keg's: AL-79 to AL-81, AL-84 in
 [alcohol.md](alcohol.md)).
 
-From cooking.md (the cooking plans, folded into [todo/TODO.md](todo/TODO.md) and removed 2026-10-19): kitchen > stove "bottle/bucket output slot for ingredient inputs in upgraded
+From cooking.md (the cooking plans, folded into [todo/TODO.md](todo/todo.csv) and removed 2026-10-19): kitchen > stove "bottle/bucket output slot for ingredient inputs in upgraded
 cooking pot?", and drink > tea "integrate with later bottle/bowl output buffer system?".
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=40907420df74 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (In Progress 1, Testing 7), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `food/drinks #2` | In Progress | S C P | Tea cleanup |
-| `alcohol/brewinport #6` | Testing | S~ C P | Remainder buffer on the keg |
-| `cooking/kitchen #1` | Testing | S+ C P | Remainder buffer on pot, kettle, oven |
-| `cooking/kitchen #3` | Testing | S+ C P | Remainder buffer WTHIT line "Holding: ..." |
-| `cooking/kitchen #4` | Testing | S+ P | Duplicate bowl when popping into the buffer |
-| `cooking/kitchen #13` | Testing | S+ C P | Short delay before the bowl pops into the buffer |
-| `cooking/kitchen #14` | Testing | S+ C P | Oven overflow buffer loses bottles and buckets |
-| `creativedelight/qol #1` | Testing | S+ C P | QoL-1 Remainder buffer into a CD compartment |
-<!-- generated:status_index end open_work -->
 
 | Part | Status |
 |---|---|
@@ -35,8 +20,8 @@ cooking pot?", and drink > tea "integrate with later bottle/bowl output buffer s
 | Keg | BUILT 2026-10-19 in the port's `-03` (now the jar in `pack/manifest.json`), see 3.6; not tested |
 | WTHIT line "Holding: ..." | BUILT 2026-10-21 (Creative Common 1.1.01, `compat/WthitRemainderBuffer`, 3.3), deployed with 1.1.01 (2026-10-22); not seen in game (WL-31) |
 | Oven client sync (leftovers vanished from the GUI) | FIXED 2026-10-21 (Creative Common 1.1.01, 3.4), deployed with 1.1.01; GameTest RB-T11; not seen in game (RB-12) |
-| Bowl count ("duplicate bowl", [TODO](todo/TODO.md) `cooking/kitchen #4`) | no duplication: RB-T13 counts bowls before and after on the pot (4 ways) and oven, all equal (3.1) |
-| Plating delay: a recycled container shows in the container slot before plating (`[cooking] recycleShowTicks`, [TODO](todo/TODO.md) `cooking/kitchen #13`) | BUILT 2026-10-21 (Creative Common 1.1.01, deployed 2026-10-22); GameTests RB-T14, RB-T15; not seen in game (RB-14) |
+| Bowl count ("duplicate bowl", [TODO](todo/todo.csv) `cooking/kitchen #4`) | no duplication: RB-T13 counts bowls before and after on the pot (4 ways) and oven, all equal (3.1) |
+| Plating delay: a recycled container shows in the container slot before plating (`[cooking] recycleShowTicks`, [TODO](todo/todo.csv) `cooking/kitchen #13`) | BUILT 2026-10-21 (Creative Common 1.1.01, deployed 2026-10-22); GameTests RB-T14, RB-T15; not seen in game (RB-14) |
 
 Files to open first:
 
@@ -146,12 +131,12 @@ The leftover rule is the stations' own: the stack's crafting remainder, else FD'
 
 A bowl-food ingredient (tomato sauce, a stew) now gives its bowl back where the original pot threw it out of its
 left side. Step 1 can put that bowl straight into the plating slot and plate the meal in the same tick, so a bowl
-seems to appear from nowhere. That is what the "duplicate bowl" note ([TODO](todo/TODO.md) `cooking/kitchen #4`) saw:
+seems to appear from nowhere. That is what the "duplicate bowl" note ([TODO](todo/todo.csv) `cooking/kitchen #4`) saw:
 GameTests RB-T13a-e count every bowl (ingredients, plating slot, leftover slots, plated meals) before and after
 cooking, with the plating slot empty, holding 1, holding 10, and with meals already waiting, plus the oven; the
 totals match in every case.
 
-**Plating delay** (BUILT 2026-10-21, [TODO](todo/TODO.md) `cooking/kitchen #13`): a step-1 recycle holds the station's
+**Plating delay** (BUILT 2026-10-21, [TODO](todo/todo.csv) `cooking/kitchen #13`): a step-1 recycle holds the station's
 plating for `[cooking] recycleShowTicks` (10 ticks), so the bowl or bottle is seen in the container slot with the meal
 unplated, then plated. The hold is a counter on the buffer (`RemainderBuffer.holdPlating`, not saved), set by `store`
 when it put something into the container slot and spent by the plating call: a HEAD inject on FD's and Respite's
@@ -202,7 +187,7 @@ set. The oven saves its buffer itself under `Remainders`.
 Client copy: the pot's and kettle's update tag is FD's full save, so `ForgeCaps` goes along (RB-T12). The oven's
 update tag is its own, and until 2026-10-21 it left `Remainders` out while `load` read it unguarded: every block
 update (taking the output, adding an ingredient, a hopper) emptied the client's two slots while the server kept the
-items, so bottles and buckets seemed to vanish ([TODO](todo/TODO.md) `cooking/kitchen #14`). Now the update tag
+items, so bottles and buckets seemed to vanish ([TODO](todo/todo.csv) `cooking/kitchen #14`). Now the update tag
 carries `Remainders`, `load` only reads it when present, and a buffer change sends a block update like any oven slot
 change (RB-T11).
 
@@ -332,7 +317,7 @@ or pulled over for the waiting meals (and same-kind leftovers once it holds that
   kettle, their menus or screens): only Create Central Kitchen's two (1.1), which don't overlap.
 - **Mixin aliases**: the official names listed next to the SRG ones (3.5) never match in the pack; `require = 1`
   is met by the SRG name.
-- **Oven leftovers vanishing (scratchpad 2026-10-21):** fixed 2026-10-21, see 3.4 ([TODO](todo/TODO.md)
+- **Oven leftovers vanishing (scratchpad 2026-10-21):** fixed 2026-10-21, see 3.4 ([TODO](todo/todo.csv)
   `cooking/kitchen #14`).
 
 ## 5. Decisions (all taken as recommended, 2026-10-18)

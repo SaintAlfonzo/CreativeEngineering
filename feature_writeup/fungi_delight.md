@@ -27,17 +27,6 @@ This file has three parts:
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=06ded0c435fc -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (In Progress 1, Testing 3), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `ports/fungiport #2` | In Progress | S C T | Dump-driven steps and tuning |
-| `creativedelight/members #42` | Testing | S | Truffle dirt does not generate |
-| `ports/fungiport #1` | Testing | S~ C P T | Fungi Delight backport and integration |
-| `ui/effects #12` | Testing | C | Weak Stomach and Burrowing: drop the 'from' wording, add to the effect provider |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Mod inventory (2 mushrooms, 2 colonies, truffle and truffle dirt, 2 huge mushrooms, inky goo veil, 32 items, 17 blocks, 2 cow entities, 2 effects, 3 potions, 34 recipe files, pig / wolf / hoglin / sniffer hooks) | §2 | reference, from `FungiDelight-1.20.1-1.3.jar` |
@@ -480,7 +469,7 @@ using the existing info-page route (step 18).
   users covers the new members.
 - **Truffle Pie:** Fungi's truffle goes into Create Central Kitchen's `truffle_pie` (and slice): a baking recipe in
   the pack's pie system (`baking.js`, through `global.NCH`) with truffle as the filling, so the dead item
-  becomes obtainable ([baked-goods #14](todo/TODO.md) loses a row). This overrides D11's "leave dead".
+  becomes obtainable ([baked-goods #14](todo/todo.csv) loses a row). This overrides D11's "leave dead".
   Built 2026-10-31 (`ports/fungiport #3`): CCK has the block but no item without Environmental, so the pack registers
   `create_central_kitchen:truffle_pie` as a block item (CD `kubejs_startup/create_central_kitchen/truffle_pie_item.js`),
   placeholder sprite Farmer's Delight's chocolate pie (own art: `largecontent/mod-additions #3`), name in CD

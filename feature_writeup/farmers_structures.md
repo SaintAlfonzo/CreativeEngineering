@@ -5,7 +5,7 @@
 structures, the cod pond and the grown cook house pools are served from it, converted in memory. Evaluated against
 `devmods/checkNewerVersionForContent/FarmersStructures-1.0.6-1.21.1_neoforge.jar` (1.21.1 / NeoForge), method in
 [devmods_evaluation.md](devmods_evaluation.md) section 1. Both jars unpacked in `DecompiledMods/`. Plan row:
-`largecontent/mod-additions #27` in [todo/TODO.md](todo/TODO.md). How the pack runs these structures today:
+`largecontent/mod-additions #27` in [todo/TODO.md](todo/todo.csv). How the pack runs these structures today:
 [structure_tuning.md](structure_tuning.md) (group `remote`, `meta/farmers_camp`), [biome_fits.md](biome_fits.md).
 
 **Licence:** All Rights Reserved (owner-supplied 2026-10-25; both jars agree). The templates are the content, so carrying any of them over means
@@ -16,15 +16,6 @@ by a cod pond, the cook house pool grown from 33 to 78 templates. No item, no la
 a 1.21 save, so its chest, item frame and cooking pot contents load empty on 1.19.2 unless converted.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=7e5971e7cf6c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `largecontent/mod-additions #27` | Testing | S+ C P | Farmer's Structures 1.0.6 donor |
-| `largecontent/mod-additions #30` | Testing | S | Farmer's Structures cook house pool names |
-<!-- generated:status_index end open_work -->
 
 ## 1. How it was read
 

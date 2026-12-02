@@ -1,6 +1,6 @@
 # merges / mobs: implementation brief
 
-Written 2026-10-27 from [TODO](../todo/TODO.md) `# merges`, Sub `mobs` (row 1). The plan text (survivors, recipes, names, textures)
+Written 2026-10-27 from [TODO](../todo/todo.csv) `# merges`, Sub `mobs` (row 1). The plan text (survivors, recipes, names, textures)
 is [item_merges.md](../item_merges.md) section 5; rows moved here from other families carry `(was old-id)` in Details and
 their former brief section (e.g. `dishes_meals.md`, `recipes_materials.md`, `mobs_tweaks.md`) still holds the code facts.
 

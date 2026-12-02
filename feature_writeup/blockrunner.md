@@ -4,20 +4,6 @@ Test prefix **BR-** · Last updated **2026-11-15** · Overall status **DEPLOYED 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=e2c392cfa234 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 1, In Progress 1, Testing 5), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `gameplay/blockrunner #14` | Planned |  | Ash: investigate past ash changes and burning; one ash family with a 9-ash Ash Block |
-| `gameplay/blockrunner #5` | In Progress | S C P T | Speed blocks on BlockRunner tiers |
-| `gameplay/blockrunner #7` | Testing | C P | Sinking: no bump between sunken blocks, items on top |
-| `gameplay/blockrunner #8` | Testing | C P | Visceral Heap flesh walk speeds |
-| `gameplay/blockrunner #9` | Testing | C P | Jello blocks behave like honey (jump factor, not bounce) |
-| `gameplay/blockrunner #10` | Testing | S+ C P T | Pass-through blocks: walk-through and fall-through speed |
-| `gameplay/blockrunner #13` | Testing | C | Layer blocks: dust and fodder layers stand, sink and slow the same at every layer count; layer audit |
-<!-- generated:status_index end open_work -->
-
 Every block you walk on belongs to at most one speed tier (asphalt 1.50 down to very sticky 0.45).
 BlockRunner applies the speed and KubeJS fills the tiers. Creative Common adds what a block tag can't express:
 sticky pistons only count when they face up, framed and copycat blocks walk like their camo, and

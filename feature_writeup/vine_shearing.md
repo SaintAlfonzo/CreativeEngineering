@@ -2,14 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=216d1fc867d5 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `potions/enchanting #5` | Testing | S+ C P | Floral enchantment: shearing vines |
-<!-- generated:status_index end open_work -->
-
 | Part | Status | Files | Knobs |
 |---|---|---|---|
 | Shears stop modded vines (Floral Enchantment, Botania solid vine, any later `VineBlock`) | BUILT 2026-10-31, Creative Common 1.1.04 installed 2026-10-31 00:44; scratch server PASSED r1031 (2026-10-31, SQ-VS-01 to -08) | `block/VineShearing`, `mixin/VineBlockShearMixin` | `[vine_shearing] enabled`, `cutBelow` |

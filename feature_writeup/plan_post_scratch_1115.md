@@ -2,10 +2,6 @@
 
 > **Status 2026-12-01: closed.** Most sections built; the Pinned rows are parked on a driver or upstream cause (portal crash on AMD). The plan text lists some sections as planned that the rows show built. Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (7), [plan_combined_bugfixes.md](plan_combined_bugfixes.md) (4), [plan_combined_compat.md](plan_combined_compat.md) (4), [plan_combined_rp.md](plan_combined_rp.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
-<!-- generated:status_index begin open_work sha1=466ff39c03ba -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 9 Complete.
-<!-- generated:status_index end open_work -->
-
 Source: [scratch_run_2026-11-15.md](testing/scratch_run_2026-11-15.md) section 9 (findings routing) and the owner's
 decisions of 2026-11-15 on each open finding. TODO rows: family `tooling/scratch-1115-follow-ups` in
 [TODO.md](todo/TODO.md) (rows move into their feature families when a family is next swept). Test rows:

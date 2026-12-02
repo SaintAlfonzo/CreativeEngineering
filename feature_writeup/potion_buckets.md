@@ -2,17 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=71fc87f0bbcd -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (Testing 4), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `potions/potion-buckets #1` | Testing | S C P | Potion buckets and machine-tipped arrows |
-| `potions/potion-buckets #3` | Testing | S+ P | Dispensed potion clouds have no owner |
-| `potions/potion-buckets #4` | Testing | C P | Survival bucket cooldown never applies |
-| `potions/potion-buckets #5` | Testing | S+ C P | No-effect potion buckets burst Night Vision |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Three potion buckets (`creativeengineering:potion_bucket`, `splash_potion_bucket`, `lingering_potion_bucket`): right-click a block to burst a dome of potion clouds | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3, live in 1.0.6); the dome shape was never confirmed in game |

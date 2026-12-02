@@ -1,6 +1,6 @@
 # recipes / cooking: implementation brief
 
-Written 2026-10-21 from [TODO](../todo/TODO.md) `# recipes`, Sub `cooking`. Feature writeup:
+Written 2026-10-21 from [TODO](../todo/todo.csv) `# recipes`, Sub `cooking`. Feature writeup:
 [recipes_cooking.md](../recipes_cooking.md) (test prefix `RC-`; the writeup ends at RC-18, and the food briefs propose
 RC-19 to RC-49, so this brief starts at RC-50: renumber at build time if those are taken). Code:
 [cooking.js](../../kubejs/server_scripts/cooking/cooking.js) (live code 1-433; 436-852 is the commented-out

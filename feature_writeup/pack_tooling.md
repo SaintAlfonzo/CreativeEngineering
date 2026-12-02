@@ -6,20 +6,6 @@ the feature-specific uses. Deploy tooling is in [deploy.md](deploy.md), the perf
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=95f0d6101cf2 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 2, Testing 5), 2 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `tooling/generators-and-tests #2` | Planned | none | Headless tests need this machine's caches |
-| `tooling/generators-and-tests #3` | Planned | S | Removed items keep their recipes |
-| `tooling/conventions #1` | Testing | S | Raw `e.custom` and `e.add` against the helper rule |
-| `tooling/conventions #2` | Testing | S | Define-once violations |
-| `tooling/conventions #6` | Testing | S C | Test recipes shipped |
-| `tooling/dictionaries #1` | Testing | S~ | item_dict tag check runs before tags load |
-| `tooling/generators-and-tests #1` | Testing | S | More tools in `/cdevgen` |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Dictionaries: `global.item` (12,511 keys), `global.blocks`, `global.fluid`, effect and multiblock dicts, `global.removedItems` (309) | in use since the initial commit; startup validation logs missing ids (tag keys: F1, F2) |
@@ -83,7 +69,7 @@ config, the Java dump and dev commands, and its jar is built by the root Gradle 
   `i.key = 'value'` lines grouped by value before adding a key for an id that may already have one.
 - **State:** 12,511 item keys (2026-10-18 count); an "Unsorted (Possible
   duplicates)" section near the top; 911 candidate entries and 689 unmapped ids still in
-  [startup_scripts/todo/](../kubejs/startup_scripts/todo/) ([TODO](todo/TODO.md) `tooling/dictionaries #3`).
+  [startup_scripts/todo/](../kubejs/startup_scripts/todo/) ([TODO](todo/todo.csv) `tooling/dictionaries #3`).
 - **Dict tag check (`tooling/dictionaries #2`, 2026-11-20):** block and fluid tags are bound after startup and after the
   recipe load, so the dicts' own postInit checks skip them and NCH only records the fluid tags recipes pass
   (`global.NCH._fluidTagsSeen`, no more "not validated" warnings). Creative Common's server script
@@ -322,16 +308,16 @@ Everything here is the pack's own; nothing replaces a mod. The conventions and t
 
 ### Findings (2026-10-18)
 
-- **F1.** CHECKED 2026-10-26 (SQ-INV-02): not the case, the startup check listed 19 item ids and 0 tag keys; whether an empty tag key is still reported is open ([TODO](todo/TODO.md) `tooling/dictionaries #1`). **`item_dict` probably reports every tag key as missing.** Its tag check runs at `StartupEvents.postInit`, before
+- **F1.** CHECKED 2026-10-26 (SQ-INV-02): not the case, the startup check listed 19 item ids and 0 tag keys; whether an empty tag key is still reported is open ([TODO](todo/todo.csv) `tooling/dictionaries #1`). **`item_dict` probably reports every tag key as missing.** Its tag check runs at `StartupEvents.postInit`, before
   any datapack (and so any tag) has loaded, so `Ingredient.of('#...').itemIds` is empty for all 238 tag keys. Check
   `logs/latest.log` for `[item_dict] Missing/invalid item IDs` (TL-01). If so, move the tag half to a server-side
   check (`ServerEvents.tags` or the first recipe event).
 - **F2. Block, fluid and NCH fluid tags aren't validated** (each logs "not validated (tag support not yet
-  implemented)"). In [TODO](todo/TODO.md) `tooling/dictionaries #2`.
+  implemented)"). In [TODO](todo/todo.csv) `tooling/dictionaries #2`.
 - **F3.** DELETED 2026-10-22. **`global.config` was dead.** `func/config.js` (a self-healing JSON config under
   `config/creativeengineering/`) has no caller; dragon autorepair, its first user, moved to CEConfig, and the folder
   didn't exist.
-- **F4.** DECIDED 2026-10-29: a config option, on for now ([TODO](todo/TODO.md) `tooling/conventions #6`, not built). **Test recipes ship in the pack. Your call.** In `server_scripts/_lib/`:
+- **F4.** DECIDED 2026-10-29: a config option, on for now ([TODO](todo/todo.csv) `tooling/conventions #6`, not built). **Test recipes ship in the pack. Your call.** In `server_scripts/_lib/`:
   - `metal_test_recipes.js`: a mechanical crafting recipe per metal (15 metals + netherite) that takes one of every form
     of the metal (ore to component, up to 20 items) for 1 ingot;
   - `wood_test_recipes.js`: the same idea for wood;
@@ -343,16 +329,16 @@ Everything here is the pack's own; nothing replaces a mod. The conventions and t
 - **F6.** FIXED 2026-10-19 (all three). **Stale references:** `test_crop_growth.sh` names `feature_writeup/crop_growth.md` (it's [crops.md](crops.md)
   2.9); `neoCraftHelper.js` line 1 says `kubejs/server_scripts/helpers/recipes.js`; the `NCH.cfg` example uses toml
   keys instead of field names ([gear_tuning.md](gear_tuning.md) F12).
-- **F7.** Open ([TODO](todo/TODO.md) `tooling/generators-and-tests #2`). **Headless tests need this machine's caches.** `java_test_cp.sh` reads `~/.local/share/atlauncher/libraries` and
+- **F7.** Open ([TODO](todo/todo.csv) `tooling/generators-and-tests #2`). **Headless tests need this machine's caches.** `java_test_cp.sh` reads `~/.local/share/atlauncher/libraries` and
   the ForgeGradle cache's mapped Forge jar; the remainder-buffer GameTests download FD and Respite. A fresh clone (or a
   cloud session) can't run the Java parts until those exist.
-- **F8.** FIXED 2026-10-27 (pack_hygiene 20, [TODO](todo/TODO.md) `tooling/conventions #2`). **Duplicate dict keys:** 55 keys are assigned twice (same id each time). Harmless; the "Unsorted (Possible
+- **F8.** FIXED 2026-10-27 (pack_hygiene 20, [TODO](todo/todo.csv) `tooling/conventions #2`). **Duplicate dict keys:** 55 keys are assigned twice (same id each time). Harmless; the "Unsorted (Possible
   duplicates)" section is where to start.
-- **F9.** BUILT 2026-10-27 (pack_hygiene 13 to 17, [TODO](todo/TODO.md) `tooling/conventions #1`; leftovers listed there). **Convention drift found by the writeups:** raw `e.custom` in `potion_bottling.js` and `tipped_arrows.js`
+- **F9.** BUILT 2026-10-27 (pack_hygiene 13 to 17, [TODO](todo/todo.csv) `tooling/conventions #1`; leftovers listed there). **Convention drift found by the writeups:** raw `e.custom` in `potion_bottling.js` and `tipped_arrows.js`
   (`NCH.ieBottling` exists; a `createEmptying` helper doesn't), raw tag `e.add` in `equipmenttags.js` (44 lines) and
   literal entity ids in `entitytags.js` (no entity dict). See [potions.md](potions.md) F6, [archery.md](archery.md)
   F4, [mob_block_tweaks.md](mob_block_tweaks.md) F1.
-- **F10.** Open by design ([TODO](todo/TODO.md) `tooling/generators-and-tests #3`). **Removed items don't remove their recipes.** `recipe_scan.js` only lists them; each removal is by hand. Fine
+- **F10.** Open by design ([TODO](todo/todo.csv) `tooling/generators-and-tests #3`). **Removed items don't remove their recipes.** `recipe_scan.js` only lists them; each removal is by hand. Fine
   as a design, but a removed item's recipe survives until someone acts on the list.
 
 ### Known limits
@@ -430,7 +416,7 @@ Everything here is the pack's own; nothing replaces a mod. The conventions and t
 ## 8. History
 
 - Before 2026-09-27: dictionaries, NCH (migrated from the older `global.CE`, whose commented-out blocks in
-  three files were deleted 2026-10-22, [TODO](todo/TODO.md) `tooling/conventions #3`), tag helper, CEConfig, the first dump commands.
+  three files were deleted 2026-10-22, [TODO](todo/todo.csv) `tooling/conventions #3`), tag helper, CEConfig, the first dump commands.
 - 2026-09-27 (initial git commit): root Gradle build and manifest tooling.
 - 2026-09-30: item-loss repro harness run ([plan_1.0.3.md](plan_1.0.3.md) 4.7).
 - 2026-09-27 to 2026-10-02 (first commits): `/dumpall` and `generators.json` (2026-09-27), `java_test_cp.sh` (2026-09-28), the

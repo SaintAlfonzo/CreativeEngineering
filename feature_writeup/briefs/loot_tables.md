@@ -1,6 +1,6 @@
 # Brief: loot / tables
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# loot`, Sub `tables`. Reference writeups:
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# loot`, Sub `tables`. Reference writeups:
 [loot.md](../loot.md) (framework, 3.8 rules, 7 TODO and draft table contents),
 [loot_islands.md](../loot_islands.md), [loot_catalog/](../loot_catalog/README.md) (every container table entry by
 entry, as shipped, generated 2026-10-14), [archery.md](../archery.md) (NEA enchantments),

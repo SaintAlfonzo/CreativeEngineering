@@ -17,20 +17,6 @@ cooking pot?", and drink > tea "integrate with later bottle/bowl output buffer s
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=26f80430feb5 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (In Progress 1, Testing 6), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `food/drinks #2` | In Progress | S C P | Tea cleanup |
-| `alcohol/brewinport #6` | Testing | S~ C P | Remainder buffer on the keg |
-| `cooking/kitchen #1` | Testing | S+ C P | Remainder buffer on pot, kettle, oven |
-| `cooking/kitchen #3` | Testing | S+ C P | Remainder buffer WTHIT line "Holding: ..." |
-| `cooking/kitchen #4` | Testing | S+ P | Duplicate bowl when popping into the buffer |
-| `cooking/kitchen #13` | Testing | S+ C P | Short delay before the bowl pops into the buffer |
-| `cooking/kitchen #14` | Testing | S+ C P | Oven overflow buffer loses bottles and buckets |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Feasibility study (this file) | DONE 2026-10-18, from the decompiled jars the pack uses (1) |

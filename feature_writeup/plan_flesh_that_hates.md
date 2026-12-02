@@ -1,9 +1,5 @@
 # Flesh That Hates in the Visceral Heap: integration plan (2026-11-25)
 
-<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
-<!-- generated:status_index end open_work -->
-
 > **Status 2026-12-01: closed, merged into [plan_creative_flesh.md](plan_creative_flesh.md) as Part F.** Content and open rows moved there (owner request, chat 2026-12-01); this file is kept for history.
 
 **2026-11-29:** [plan_creative_flesh.md](plan_creative_flesh.md) moves this work into a new Creative Flesh mod and replaces

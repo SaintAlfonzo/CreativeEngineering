@@ -1,6 +1,6 @@
 # Brief: dishes / jams
 
-Written 2026-10-24 from [todo/TODO.md](../todo/TODO.md) `# dishes`, Sub `jams` (rows 1 to 4) and `merges/dishes #7` (was
+Written 2026-10-24 from [todo/TODO.md](../todo/todo.csv) `# dishes`, Sub `jams` (rows 1 to 4) and `merges/dishes #7` (was
 `dishes/jams #5`); checked and updated 2026-10-31. Layout per [README.md](README.md). Writeups:
 [recipes_cooking.md](../recipes_cooking.md) (test prefix `RC-`, jam tests RC-170 to RC-175),
 [food.md](../food.md), [vintage_delight.md](../vintage_delight.md) (3.1 overlaps: jams, nut mash),

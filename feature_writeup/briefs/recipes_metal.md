@@ -1,6 +1,6 @@
 # Brief: recipes / metal
 
-Written 2026-10-21 for the open `recipes/metal` rows of [TODO.md](../todo/TODO.md). Reference writeup:
+Written 2026-10-21 for the open `recipes/metal` rows of [TODO.md](../todo/todo.csv). Reference writeup:
 [recipes_metal.md](../recipes_metal.md) (test prefix **RM-**, last used RM-14; new tests below start at RM-15, take the
 next free number when you add them). Layout: [README.md](README.md).
 

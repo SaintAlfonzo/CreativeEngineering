@@ -4,7 +4,7 @@
 (`repackedEnds`, now `-ce-19.2-03`); Ender's Delight 1.2.2 stays its own ARR jar, and its 1.1.4 content (mod id
 `enders_additions`) is rebuilt inside the End's member (`development/creativeDelight/members/ends/`, merged 2026-11-02,
 section 5.9; built, not in a CD jar yet). Decision rows: `largecontent/mod-additions
-#4`, `#15`, `#28`, `#29` and `creativedelight/members #7` in [todo/TODO.md](todo/TODO.md). Test prefix `EN-` (section 5.6).
+#4`, `#15`, `#28`, `#29` and `creativedelight/members #7` in [todo/TODO.md](todo/todo.csv). Test prefix `EN-` (section 5.6).
 
 Split out of the former combined add-ons survey (survey written 2026-10-23, planned rows added 2026-10-24).
 "Pack" means everything installed in `mods/` plus the Veggies and Vintage ports. Item lists were read from the jars' `assets/*/models/item`, recipes and loot modifiers from `data/`.
@@ -15,18 +15,6 @@ jars' `mods.toml` as described in 3.2).
 Related pages: [ocean_delight.md](ocean_delight.md), [hostile_delight.md](hostile_delight.md), [miners_delight.md](miners_delight.md).
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=676bc74f3ef2 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Planned 1, Testing 4), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `gear/tuning #22` | Planned | S C P | Rework the Dragon Tooth Knife, remove the Dragon Egg Shell Knife |
-| `creativedelight/members #7` | Testing | S~ C P | End's Delight integration pass |
-| `dishes/ingredients #32` | Testing | S+ P | Shulker Mollusk is the shulker meat (End's meat merged onto it) |
-| `largecontent/mod-additions #28` | Testing | S~ C P | Ender's Delight 1.1.4 changes on the installed 1.2.2 |
-| `largecontent/mod-additions #29` | Testing | S~ C P T | End's Delight 2.6.1 changes on the installed 2.1 |
-<!-- generated:status_index end open_work -->
 
 | Mod | Jar | Version | Items | Loot / worldgen | Verdict so far |
 |---|---|---|---|---|---|
@@ -73,11 +61,11 @@ let the owner pick which chorus pie the pack's fruit/jam recipes use.
 
 ## 3. Planned (scratchpad 2026-10-24)
 
-Rows added to [TODO](todo/TODO.md); nothing is built, so the test list stays empty.
+Rows added to [TODO](todo/todo.csv); nothing is built, so the test list stays empty.
 
-- [TODO](todo/TODO.md) `largecontent/mod-additions #4`: gains the succulent and fungus options, tracked as
+- [TODO](todo/todo.csv) `largecontent/mod-additions #4`: gains the succulent and fungus options, tracked as
   `largecontent/mod-additions #15`.
-- [TODO](todo/TODO.md) `largecontent/mod-additions #15`: decide whether `chorus_succulent` (a worldgen plant, 9 food recipes) is kept
+- [TODO](todo/todo.csv) `largecontent/mod-additions #15`: decide whether `chorus_succulent` (a worldgen plant, 9 food recipes) is kept
   or replaced, and widen the fungus inputs (crimson fungus today) to more End and Nether fungi with `ports/fungiport`.
   Open: keep or replace the succulent.
 
@@ -144,9 +132,9 @@ JEI tab ([jei_world_tabs.md](jei_world_tabs.md)) lists the active loot modifiers
 |---|---|---|
 | **Dragon drops**: in 2.1, raw dragon meat, dragon leg and dragon tooth drop only when the Ender Dragon is killed with a tool in the `ends_delight:dragon_loot_tools` tag, or with a Nether's Delight machete. 2.6.1 drops them with **no tool** and adds extra meat and an extra tooth when killed with a knife | Adopt: no tool needed, tooltip about the knife extras | Override the three `add_dragon_*` loot modifiers in `kubejs/data` without the killer tool condition, and add two extras gated on `farmersdelight:tools/knives` (use `farmersdelight:add_item`; the newer meat extra uses an `ends_delight:dragon_leg` serializer type, check which types 2.1 registers). Tooltip on Raw Dragon Meat, Dragon Leg and Dragon Tooth: extra drops when the dragon is killed with a knife. Add the extras to the JEI info page. The `dragon_loot_tools` tag becomes unused. There is no existing "no tool needed" row in the TODO; this is its own change |
 | **Machete drops** (the seven `nd_add_*` modifiers: dragon meat / leg / tooth, endermite meat, dried endermite meat, shulker meat, enderman gristle, for Nether's Delight machetes) | Mark for a future machete review | Leave them active as in 2.1 (2.6.1 removed them all). The review decides, together with the other machete drops, whether machetes keep harvesting End parts |
-| **Dragon Tooth Knife** recipe: 2.6.1 smiths the Dragon Egg Shell Knife with a Dragon Tooth (plus the 1.20 netherite upgrade template); 2.1 crafts them shapeless | Adopt the smithing recipe; mark for the End gear system | 1.19.2 smithing has two inputs, so: base = egg shell knife, addition = dragon tooth, no template. Through `global.NCH.smithing(...)`, replacing the shapeless craft. **Future:** fold into the End gear system with the other above-netherite recipes, values from CEConfig ([TODO](todo/TODO.md) `gear #12` "End gear recipes configurable", dragon gear) |
+| **Dragon Tooth Knife** recipe: 2.6.1 smiths the Dragon Egg Shell Knife with a Dragon Tooth (plus the 1.20 netherite upgrade template); 2.1 crafts them shapeless | Adopt the smithing recipe; mark for the End gear system | 1.19.2 smithing has two inputs, so: base = egg shell knife, addition = dragon tooth, no template. Through `global.NCH.smithing(...)`, replacing the shapeless craft. **Future:** fold into the End gear system with the other above-netherite recipes, values from CEConfig ([TODO](todo/todo.csv) `gear #12` "End gear recipes configurable", dragon gear) |
 | **Chorus Succulent** (worldgen plant, 9 food recipes): 2.1 has a malformed single file (`worldgen/configured-feature/configured-feature.json`, a folder name the game does not read) plus a Java feature; 2.6.1 has a proper configured + placed feature and a biome modifier | Add to the current world generation system | A `wild_crops.json` rule like the Ender's plants, End biomes. First confirm whether 2.1 generates any succulent in the End at all (scratch check). Answers the "keep or replace the succulent" half of `largecontent/mod-additions #15` with **keep** (the row itself is not edited yet) |
-| **Bubble Tea** (and its pot / Respite recipes) | Mark: original recipe in the Respite brewing, a more expensive version in the Cooking Pot; leave current for now | The Respite brewing recipe stays as 2.1 has it: Chorus Fruit Milk Tea + Ender Pearl Grain. 2.1 already has a Cooking Pot recipe too (milk + chorus fruit or grain + ender pearl grain, unchanged in 2.6.1, so it is live in the pack today); 2.6.1 only drops the Respite one (3.3). The pot version should cost **more** than the Respite one, so the live pot recipe changes; amount to decide. Nothing changes now. Related: [TODO](todo/TODO.md) `food/drinks #7` (teas in both the Kettle and the pot; the pot uses 2 fruit per tea) |
+| **Bubble Tea** (and its pot / Respite recipes) | Mark: original recipe in the Respite brewing, a more expensive version in the Cooking Pot; leave current for now | The Respite brewing recipe stays as 2.1 has it: Chorus Fruit Milk Tea + Ender Pearl Grain. 2.1 already has a Cooking Pot recipe too (milk + chorus fruit or grain + ender pearl grain, unchanged in 2.6.1, so it is live in the pack today); 2.6.1 only drops the Respite one (3.3). The pot version should cost **more** than the Respite one, so the live pot recipe changes; amount to decide. Nothing changes now. Related: [TODO](todo/todo.csv) `food/drinks #7` (teas in both the Kettle and the pot; the pot uses 2 fruit per tea) |
 
 **Ender's Delight: the 5 new dishes** (all served in the Shulker Bowl; no wooden-bowl variants exist for them, and the
 newer jar dropped the Twisted Cereal wooden-bowl recipe, an item the pack already removes)

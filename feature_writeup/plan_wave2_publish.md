@@ -10,16 +10,6 @@ its own. Raspberry Pie gets four fixes. Pages: [project_pages/](project_pages/);
 
 ## 0. Intake (owner's words, 2026-11-23)
 
-<!-- generated:status_index begin open_work sha1=f82b96e2ba43 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Testing 3), 7 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `raspberry-pie-publish #25` | Testing | S C | Fleet-Footed fix and fleetFootedFov move from Raspberry Pie to Creative Compat (W2-3); config value carried over; Raspberry Pie page and writeup drop them |
-| `raspberry-pie-publish #27` | Testing | C | Food Dictionary: add a Hardest sort (complexity descending) next to Easiest |
-| `raspberry-pie-publish #28` | Testing | C | Diet Log extraWidth default 48 [47] |
-<!-- generated:status_index end open_work -->
-
 | # | Item (owner's words) | Class | Found |
 |---|---|---|---|
 | I1 | "creative compat and common page to list each change to mods individual features/ tweaks and a dropdown for each under family headers" | open | CurseForge spoilers have no title bar; layout asked (W2-6) |

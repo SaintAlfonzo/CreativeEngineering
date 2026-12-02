@@ -52,17 +52,6 @@ asks for it by name. Upstream bugs are fixed (3.5).
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=cc64da09d4ed -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (Planned 1, Testing 3), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `food/types-and-tuning #20` | Planned | S P | Short effects for seafood |
-| `largecontent/mod-additions #12` | Testing | none | Overlap analysis of five small farming mods, then per-mod ports |
-| `largecontent/mod-additions #39` | Testing | S~ C P T | Roll Delight 1.3.1 port |
-| `tooltips #20` | Testing | C | Chopsticks tooltip: double mod name label |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Inventory: 14 items + 3 blocks (17 registry ids), no effects, no potions, 17 recipes, 3 block loot tables, 1 tag, no worldgen, no advancements | 1, 3 | read from jar and code |

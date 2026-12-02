@@ -16,21 +16,6 @@ Written for: the owner, and the agents that will run the audit sweeps. Related: 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=f2ab195651d3 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Planned 1, Testing 7), 3 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creativesplit/deps #27` | Planned | S C | Audit leftovers: soft Java references, assets, pack files naming Creative jars |
-| `creativesplit/audit #1` | Testing | none | Audit patcherMod and the pack folders for the split: carve Engineering, Equipment, Worldgen, Compat, Calendar, Devtools (and CD / CB rows) first, the remainder becomes Creative Common |
-| `creativesplit/deps #26` | Testing | S | Data that names an optional mod sits behind a guard (audit) |
-| `creativesplit/ids #23` | Testing | S+ C | Ids that name the wrong owner jar: event subscriber mod ids, WTHIT plugin and option ids, JEI plugin uids and category ids, network channels; `ce` / `CE` commands, classes, member mod ids and constants outside Engineering |
-| `creativesplit/ids #24` | Testing | S~ C P | Creative Delight content to the `creativedelight` namespace |
-| `creativesplit/ids #25` | Testing | S+ C P | Other jars to their own namespaces |
-| `creativesplit/namespace #13` | Testing | S~ | Move Creative Common's data to the `creativecommon` namespace; meal tooltips to CD, two fixes to Compat, Curios slots to Equipment |
-| `creativesplit/regression #14` | Testing | S~ C | Feature regression of every Creative jar after the split |
-<!-- generated:status_index end open_work -->
-
 - The audit is **read-only**. It produces an inventory (section 7) that puts every Creative Common class, mixin, config
   section, resource folder and pack-folder script into exactly one target jar, lists the cross-jar calls, and fixes
   the carve order. Execution plans are written per jar after the owner signs off on the audit.

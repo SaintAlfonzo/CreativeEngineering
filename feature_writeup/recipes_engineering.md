@@ -7,20 +7,6 @@ except the parts that already have a writeup: components, coils and the sample s
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=1a0558dde193 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 2, In Progress 1, Testing 4), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `engineering/dreams-and-desires #9` | Planned | S C P | Bark cleanup for removed woods |
-| `recipes/engineering #6` | Planned | S P T | Create add-on machine recipes on components |
-| `recipes/engineering #1` | In Progress | S P | Blast furnace recipe and Little Logistics |
-| `recipes/engineering #2` | Testing | S P | Amethyst crushing clash |
-| `recipes/engineering #3` | Testing | S P | Smaller findings |
-| `recipes/engineering #5` | Testing | S C P | Bucket recipes |
-| `recipes/engineering #7` | Testing | S+ P | IE filling for treated planks |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Machine gating: deployer on gold, press / saw / drill on IE parts, alloy kiln nether-locked, IE blast furnace on cast iron, Engineer's Workbench on steel | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3); vanilla blast furnace recipe removed, Quark's deepslate / blackstone furnace recipes still make it (F1) |
@@ -213,7 +199,7 @@ R1, R10, R11, D2 to D4, D9). Recipes in CD `kubejs/data/creativedelight/kubejs/c
   output, input and process (`creativeengineering:createcrushing/...` and so on) unless an id is given.
 - Blueprint items (`blueprints.js`): each category from a Create empty schematic, most also from paper + dye (the
   original IE shape); any blueprint + an empty schematic -> 2 copies. IE's molds blueprint recipe is replaced.
-- The old commented-out `global.CE` version of `resource_blocks.js` (from line 257) was deleted 2026-10-22 ([TODO](todo/TODO.md) `tooling/conventions #3`).
+- The old commented-out `global.CE` version of `resource_blocks.js` (from line 257) was deleted 2026-10-22 ([TODO](todo/todo.csv) `tooling/conventions #3`).
 
 ## 4. Limits and decisions
 
@@ -257,7 +243,7 @@ R1, R10, R11, D2 to D4, D9). Recipes in CD `kubejs/data/creativedelight/kubejs/c
   mechanism, diamond and brass components, with a new laser assembly (sequenced assembly / blueprint); rotation speed
   controller on brass components (double output for the brass craft, plus an expensive brassless recipe with complex
   components); sequenced gearshift on zinc and brass components, double output. Check the vibration table recipe. Laser
-  cutting metal blocks into plates (owner, 2026-10-21). In [TODO](todo/TODO.md) `recipes/engineering #6`.
+  cutting metal blocks into plates (owner, 2026-10-21). In [TODO](todo/todo.csv) `recipes/engineering #6`.
 
 ### Known limits
 

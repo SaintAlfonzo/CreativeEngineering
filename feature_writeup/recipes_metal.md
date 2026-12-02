@@ -7,17 +7,6 @@ metal half of [tags/metaltags.js](../kubejs/data/creativeengineering/kubejs/tags
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=c1d4783dd096 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (Planned 3, Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `recipes/metal #1` | Planned | S P | Plates made three ways |
-| `recipes/metal #2` | Planned | S P | Hand-crafted rods |
-| `recipes/metal #4` | Planned | S P | Metal standardization gaps |
-| `recipes/metal #3` | Testing | S+ P | Rose gold in gold tags |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Unification: IE's nuggets, plates, rods and wires are the pack's parts; Create / Everything Copper / Create Compressed / Create Crafts & Additions duplicates swapped out of recipes | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3) |

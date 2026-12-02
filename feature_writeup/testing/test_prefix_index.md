@@ -29,7 +29,7 @@ Plan: [plan_rules_fixes.md](../plan_rules_fixes.md) section 2.
 | Design rule | `DR-L`, `DR-W`, `DR-C`, `DR-P`, `DR-A` + number | [design_rules.md](../design_rules.md) | global | new rule letters (`DR-W3b`) slot in without renumbering |
 | Rule violation | `V-NN` | [design_rules.md](../design_rules.md) section 9 | global | fix plans quote them |
 | Rule gap | `GNN` (no hyphen: `G13`) | [design_rules.md](../design_rules.md) section 7 | global | |
-| TODO row | `family/sub #N` | [todo/TODO.md](../todo/TODO.md) | global | not a test id |
+| TODO row | `family/sub #N` | [todo/TODO.md](../todo/todo.csv) | global | not a test id |
 | Decision, bug, phase, step in one doc | `D1`, `B1`, `P1`, `E1`, `R1` (no hyphen) | the doc that writes it | doc-local | always cite with the doc name ("plan_rules_fixes D7"); never indexed |
 | Release check | `R4-NN` and similar in `plan_1.x.md` | the release plan | doc-local | |
 | Run result | none: run docs quote queue ids | `testing/scratch_run_<date>.md` | | |

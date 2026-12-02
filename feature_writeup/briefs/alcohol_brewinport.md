@@ -1,6 +1,6 @@
 # alcohol / brewinport: implementation brief
 
-Written 2026-10-31 from [TODO](../todo/TODO.md) `alcohol/brewinport` (row 4 open, In Progress; rows 1, 2, 5, 6, 7, 8 and the
+Written 2026-10-31 from [TODO](../todo/todo.csv) `alcohol/brewinport` (row 4 open, In Progress; rows 1, 2, 5, 6, 7, 8 and the
 `#2, #4` dump-reading row are Testing). Layout per [README.md](README.md). Feature writeup: [alcohol.md](../alcohol.md) Part A
 (test prefix `AL-`, last id AL-96; AL-97 is proposed in [alcohol_pack.md](alcohol_pack.md)). Bundle:
 [creative_brewing.md](../creative_brewing.md) (`CBR-`).

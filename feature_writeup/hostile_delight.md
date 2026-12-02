@@ -23,24 +23,6 @@ This file has three parts, as asked:
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=a445939443f5 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 11 open TODO rows (Planned 5, Pinned 1, In Progress 1, Testing 4), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `largecontent/mod-additions #43` | Planned | C P | Hostile Delight: no native tooltips, eaten effects on every food |
-| `largecontent/mod-additions #44` | Planned | S C P | Hostile Delight: remove items |
-| `largecontent/mod-additions #45` | Planned | S C P | Hostile Delight: Blazing Apple, Blazing Sauce, Blazing Cookie |
-| `largecontent/mod-additions #50` | Planned | S P | Hostile Delight: guardian dishes |
-| `largecontent/mod-additions #51` | Planned | S P | Hostile Delight: Spiked Tartare, Slime Syrup, Candied Salad |
-| `hostile-delight #1` | Pinned | none | Endermite meats: pick which raw and which cooked item survive |
-| `largecontent/mod-additions #6` | In Progress | S C P T | Integrate Hostile Delight |
-| `largecontent/mod-additions #46` | Testing | S P | Hostile Delight: Magma and Slime Brownies |
-| `largecontent/mod-additions #47` | Testing | S P | Hostile Delight: rotten ham tags |
-| `largecontent/mod-additions #48` | Testing | S+ P | Hostile Delight: rotten foods hunger type, not saltable |
-| `largecontent/mod-additions #49` | Testing | S+ P | Hostile Delight: Suspicious Bacon and Eggs assembly |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Mod inventory (68 items + 1 block, 2 effects, 1 potion with splash / lingering / arrow, 74 recipe files, 3 replaced vanilla mob loot tables, 65 advancements, no tags, no worldgen, no entities) | section 2 | reference, from `Hostile_Delight_0.2.2_1.19.2.jar` |
@@ -480,7 +462,7 @@ before step 6 (recipes name the survivors).
 
 ### 5.1 Owner notes (scratchpad 2026-11-04)
 
-Translated into the `## Hostile Delight` table of [TODO](todo/TODO.md) (`largecontent/mod-additions #6`, `#43` to `#51`).
+Translated into the `## Hostile Delight` table of [TODO](todo/todo.csv) (`largecontent/mod-additions #6`, `#43` to `#51`).
 Built since: `#46`, `#48`, `#49` (2026-11-20, marked below). The rest was not built (checked 2026-11-04: only `hostiledelight/recipes.js`, the generated food types, `hostile_items.js`
 removing the prepared sea pickle, the cookie and pie rebuilds in CD `baking.js` and the Cave Skewer line in
 `barbequesdelight/skewers.js` exist).

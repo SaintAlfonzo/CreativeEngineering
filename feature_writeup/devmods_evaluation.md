@@ -5,24 +5,6 @@ Evaluated: Veggies 1.9.3, Vintage KOTS 0.3.1, Farmer's Delight 1.3.4, Rustic Del
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=fbfad409c837 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 11 open TODO rows (Testing 11), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `largecontent/mod-additions #19` | Testing | S~ C P T | Rustic Delight 1.7.0 backport in Creative Delight |
-| `largecontent/mod-additions #20` | Testing | S+ C P | Fruits Delight 1.1.3 changes on the installed 0.5.11 |
-| `largecontent/mod-additions #22` | Testing | S~ C P | Display Delight 1.7.0 port |
-| `largecontent/mod-additions #23` | Testing | S~ C P | Delightful 3.8.1 changes on the installed 3.4.1 |
-| `largecontent/mod-additions #24` | Testing | S+ C P T | Corn Delight 1.2.11 changes on the installed 1.0.3 |
-| `largecontent/mod-additions #25` | Testing | S+ C P T | More Delight 26.05.20 changes on the installed 25.07.28 |
-| `largecontent/mod-additions #26` | Testing | S+ C P | Abnormals Delight 6.0.3 changes on the installed 4.1.2 |
-| `largecontent/mod-additions #28` | Testing | S~ C P | Ender's Delight 1.1.4 changes on the installed 1.2.2 |
-| `largecontent/mod-additions #29` | Testing | S~ C P T | End's Delight 2.6.1 changes on the installed 2.1 |
-| `largecontent/mod-additions #33` | Testing | S+ C P | Storage Delight 26.10.05 changes on the installed 25.12.09 |
-| `ports/veggiesport #3` | Testing | C P | Upstream 1.9.3 carry-over |
-<!-- generated:status_index end open_work -->
-
 ## 1. Method (same for every jar)
 
 1. **Baseline:** the version the pack runs. Installed third-party jar in `mods/`, or for our ports the upstream jar the port was
@@ -78,7 +60,7 @@ folder are mostly not those:
 | ends_delight, endersdelight, oceanic_delight, oceansdelight | newer upstream of the installed members: move to checkNewer |
 | nethersdelight 4.0 | not a Creative Delight member (stays third-party): move to checkNewer |
 | MyNethersDelight-1.20.1-1.10.4-backport.1 | decided 2026-10-25: not ported, not added. Reference only |
-| unusual_delight-5.0 | not installed, no older build: this is [TODO "Investigate Unusual Delight"](todo/TODO.md), belongs in toBackport |
+| unusual_delight-5.0 | not installed, no older build: this is [TODO "Investigate Unusual Delight"](todo/todo.csv), belongs in toBackport |
 
 ### toBackport (not installed; survey, then port decisions)
 

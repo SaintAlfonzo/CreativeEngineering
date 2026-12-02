@@ -1,6 +1,6 @@
 # TODO history
 
-Moved out of the head of [TODO.md](TODO.md) on 2026-11-16.
+Moved out of the head of [TODO.md](todo.csv) on 2026-11-16.
 
 ## Layout history
 

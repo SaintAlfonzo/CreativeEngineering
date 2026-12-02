@@ -17,64 +17,6 @@ and Forge 1.19.2-43.5.1. Pack Apple Pie settings: `queueSize` 256, `startDecay` 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=07b4a895491d -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 51 open TODO rows (Planned 3, Testing 48), 10 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `food-tuning #15` | Planned |  | Food Dictionary: hand-made type sort mirroring the JEI food family order (after that is done) |
-| `food-tuning #58` | Planned | S C | Harmony: a new source (not adzuki, not the diet ladder), e.g. a rare passive mob; applies Emptiness and hostile mob flee |
-| `food/types-and-tuning #35` | Planned | C | Food log texture instead of the fluid log texture |
-| `food-tuning #2` | Testing | S+ P | Diet window 30 meals (endDecay 32 -> 30), respec ages out 5 (was 8) |
-| `food-tuning #3` | Testing | S C | Diet Log: Apple Pie food history pages removed; last 30 meals list (duplicates shown) |
-| `food-tuning #4` | Testing | C | Diversity shown rounded down (4.97 showed 5 before milestone 5) |
-| `food-tuning #5` | Testing | C | Diet Log: per-page x, y, scale config; ladder and milestones one line lower |
-| `food-tuning #6` | Testing | C | Diet Log: book background stretched by repeating its center strip, configurable width |
-| `food-tuning #7` | Testing | C | Diet Log: mouse wheel flips pages |
-| `food-tuning #8` | Testing | C | Diet Ladder bar: even spacing, last achieved milestone + next 4 |
-| `food-tuning #9` | Testing | C | Diet Log icons: locked unlocks and unreached permanent buffs alternate their icon and the effect; unlocked effect gray with colored frame; slot rungs metal frame, no effect; active buffs green in Milestones |
-| `food-tuning #10` | Testing | C | Gate text: N more unique food(s) to activate diet |
-| `food-tuning #11` | Testing | C | Effect screen: smaller Change/Drop label text (buttons unchanged); hover shows how many foods age out |
-| `food-tuning #13` | Testing | C | Food Dictionary: uneaten sort configurable (mod+name, name, easiest, hardest) |
-| `food-tuning #14` | Testing | S C | Food Dictionary: eaten list 3-state sort button (newest unlock, latest eaten, uneaten order) |
-| `food-tuning #20` | Testing | S C | Diet window back to 32 meals (endDecay 30 -> 32); meals grid 8 x 4 |
-| `food-tuning #21` | Testing | C | Diet Log meals grid: label centered; hover shows food total only when it differs, before the struck-through meal value |
-| `food-tuning #22` | Testing | C | Diet Log 25% wider by default (was 50%); Ladder and Milestones content 17.5% in from each side; meals grid icons 20% larger; first-page diversity and gate text scaled to fit on one line each |
-| `food-tuning #23` | Testing | C | Diet Log freezes briefly on every open: measure and cache |
-| `food-tuning #24` | Testing | C | Liquid Diet Log pauses the game in single player |
-| `food-tuning #25` | Testing | S P | Effect unlocks (and their messages) wait until the unique-food gate first opens |
-| `food-tuning #26` | Testing | C | Diet Log diversity icon: eaten non-drink food closest to the window's average meal value (newest on a tie); else seeds, moss, rotten flesh, spider eye or dandelion leaf |
-| `food-tuning #28` | Testing | C | Food tooltip line Diversity: X (contributes Y); diversity printed with two decimals, rounded down, everywhere |
-| `food-tuning #39` | Testing | S+ C | RP standalone P2: default ladder = Apple Pie's ladder plus 10 vanilla unlockables and slots |
-| `food-tuning #41` | Testing | S C | RP standalone P4: move Diet Log rename, recipe removal and item_dict keys out of the pack into Raspberry Pie |
-| `food-tuning #44` | Testing | S C | RP standalone P7: pack ladder from the scratchpad (toggles, tick markers, hover taglines, new effect ids) |
-| `food-tuning #46` | Testing | S~ C~ | RP standalone P9: isolation tests RPS-01 to -07 and RPI rerun |
-| `food-tuning #47` | Testing | S+ C | Wither Immunity effect for the Raspberry Pie pack ladder (reserved unlock 22 at 47.1) |
-| `food-tuning #48` | Testing | S C | Satiated (minecraft:saturation) as the RP pack ladder's final permanent buff at 100: V10 exception for flat rungs |
-| `food-tuning #49` | Testing | S C | RP ladder: a later unlock replaces its parts (Clinging hides Climbing; Recovering hides Poison Immunity and Wither Immunity) |
-| `food-tuning #50` | Testing | S C | RP ladder: once a permanent buff of an effect is active, a slot holding that effect grays out with a free respec |
-| `food-tuning #51` | Testing | S C | Steady (Astringent): stops every slip effect (ice, soap), not dripleaf or pressure plates; JEI description |
-| `food-tuning #52` | Testing | S C | Leaf Piercing: leaf particles of the pierced block trailing the arrow, a leaf poof where it enters |
-| `food-tuning #53` | Testing | S C | Prickly II: tamed and passive mobs exempt (level I: tamed only); JEI description |
-| `food-tuning #54` | Testing | S C | Lava Walker: crouch to drop into lava |
-| `food-tuning #55` | Testing | S C | Fleet-Footed: lower field-of-view shift while its speed applies |
-| `food-tuning #56` | Testing | S C | Display names: Astringent -> Steady, Poison Resistance -> Poison Immunity, Fire Resistance -> Fire Immunity |
-| `food-tuning #57` | Testing | S C | Emptiness holds Patrol Nullifier and Phantom Bane as sub-effects |
-| `food-tuning #59` | Testing | C | Diet Log polish: gate warning on one line, Ladder page bar and key lower (stacked icons clear the Highest line), Milestones text column after the widest value, Diet Log and Food Dictionary tooltip lines |
-| `food-tuning #60` | Testing | S C | Pack ladder milestones are whole numbers, distinct values kept distinct (gen_rp_ladder.py decimals 0, least-distance spread) |
-| `food-tuning #61` | Testing | C | Bug fixed: food tooltips were an empty zero-size frame on launches where Iceberg's title break ran before the Raspberry Pie reorder (rows landed in the Legendary Tooltips title) |
-| `food/types-and-tuning #21` | Testing | S+ C P T | Spice of Life selectable unlock bonus |
-| `food/types-and-tuning #29` | Testing | C | Raspberry Pie item tooltip: "Doesn't run programs" |
-| `food/types-and-tuning #32` | Testing | C | Diet Log progress bar: windowed milestones |
-| `food/types-and-tuning #33` | Testing | S+ P | Extra hearts at 0 diversity; damage when max health is lowered |
-| `food/types-and-tuning #36` | Testing | C P | Minimum foods to activate shown wrong in the book |
-| `food/types-and-tuning #37` | Testing | C | Diet Log milestone icons and colors missing |
-| `food/types-and-tuning #38` | Testing | C | Apple Pie pages still at the end of the Diet Log |
-| `raspberry-pie-publish #25` | Testing | S C | Fleet-Footed fix and fleetFootedFov move from Raspberry Pie to Creative Compat (W2-3); config value carried over; Raspberry Pie page and writeup drop them |
-| `raspberry-pie-publish #37` | Testing | CQ-RPS-14 | Drop confirm panel counts the lowered Adjustment entry and shows its icon, marked as lowered (it said 0 foods age out) |
-| `raspberry-pie-publish #38` | Testing | SQ-RPS-16 | Raspberry Pie jar turns Carrot Edition hearts and milestones off by default |
-<!-- generated:status_index end open_work -->
-
 ## 1. What it is
 
 A new in-tree mod that adds selectable diet bonuses on top of Spice of Life: Apple Pie Edition. It is an add-on that

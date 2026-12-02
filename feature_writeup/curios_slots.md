@@ -4,15 +4,6 @@ Test prefix **CS-** · Last updated **2026-11-02** · Overall status **BUILT (IM
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=dc2f6f8d6878 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `largecontent/mod-additions #32` | Planned | S C P T | Terraria-like accessories in Curios slots |
-| `ui/tooltips #8` | Testing | C | Curios items list the slots they fit |
-<!-- generated:status_index end open_work -->
-
 Curios 5.1.6.4 adds no slots itself; every slot comes from a mod by IMC. This version has **no datapack slot loader**: the 1.20
 format (`data/<ns>/curios/slots/*.json`, `curios/entities/*.json`) is silently ignored. The pack first shipped the slots that way
 (1.1.03, 1.1.05), so none of the three ever appeared; 2026-11-01 they moved to IMC and the JSON files were deleted. Survey of the pack on 2026-10-25: head, back,

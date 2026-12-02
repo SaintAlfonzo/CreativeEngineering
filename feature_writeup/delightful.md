@@ -5,7 +5,7 @@ member `repackedDelightful` (3). Shipped in 1.1.03 (deployed to server and playe
 DF- rows not run in game. Member `-01` with the Cactus Soup Cup removed (copper cup removal) built 2026-11-02 21:10, not in `mods/`.** The 3.4.1 jar left `mods/` with that install. Evaluated 2026-10-25 against
 `devmods/checkNewerVersionForContent/Delightful-1.20.1-3.8.1.jar` (1.20.1 / Forge), method in
 [devmods_evaluation.md](devmods_evaluation.md) section 1. Both jars unpacked in `DecompiledMods/`. Plan row:
-`largecontent/mod-additions #23` in [todo/TODO.md](todo/TODO.md). Config: `config/delightful-common.toml`.
+`largecontent/mod-additions #23` in [todo/TODO.md](todo/todo.csv). Config: `config/delightful-common.toml`.
 
 **Licence:** MIT in both jars. Code and art from 3.8.1 can be reused with the notice kept.
 
@@ -13,15 +13,6 @@ DF- rows not run in game. Member `-01` with the Cactus Soup Cup removed (copper 
 would be enabled here, and 25 existing foods have new values or effects.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=1487fefca6e5 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `drinks #19` | Planned | S C | Prickly Pear Juice only when a prickly pear is present |
-| `largecontent/mod-additions #23` | Testing | S~ C P | Delightful 3.8.1 changes on the installed 3.4.1 |
-<!-- generated:status_index end open_work -->
 
 ## 1. How it was read
 

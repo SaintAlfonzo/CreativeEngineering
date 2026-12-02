@@ -30,40 +30,6 @@ says otherwise. This part holds the gap analysis (sections 2.1 to 2.6), the port
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=9135235bb96e -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 27 open TODO rows (Planned 5, In Progress 2, Testing 20), 6 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `alcohol/pack #3` | Planned | S C P T | Vintage brews |
-| `alcohol/vineryport #3` | Planned | S C P T | Wine effect reshuffle (7.4) |
-| `alcohol/vineryport #4` | Planned | none | Upstream jars on publish |
-| `alcohol/vineryport #5` | Planned | C | I25 tool reruns and `#missing` models |
-| `licence/cb #3` | Planned | S | Rewrite the grape bush worldgen features |
-| `merges/materials #4` | In Progress | S P | Crate and bag merge |
-| `pack/release #5` | In Progress | S | `/dumpall` refresh with the ports |
-| `alcohol/brewinport #1` | Testing | S+ C~ P | Brewin' & Chewin' 4.5.0 port |
-| `alcohol/brewinport #2` | Testing | S C~ P | Heat / cold tag audit |
-| `alcohol/brewinport #4` | Testing | S~ P | Pack-side leftovers |
-| `alcohol/brewinport #5` | Testing | C P | Black and purple texture ("plating") |
-| `alcohol/brewinport #6` | Testing | S~ C P | Remainder buffer on the keg |
-| `alcohol/brewinport #7` | Testing | S+ C P | Brewin' slots and side input |
-| `alcohol/brewinport #8` | Testing | S+ C P | Coasters |
-| `alcohol/pack #1` | Testing | S+ C P T | Rotten-food hunger type for alcohol |
-| `alcohol/pack #2` | Testing | S+ P T | Wine boosts beyond the cellar (T5) |
-| `alcohol/vineryport #1` | Testing | S~ C~ P | Vinery 1.5.5 port |
-| `alcohol/vineryport #2` | Testing | S~ C~ P | Decisions built with the recommendation |
-| `alcohol/vineryport #6` | Testing | C P | Grass slab biome tint |
-| `alcohol/vineryport #7` | Testing | S+ C P | Hopper jams |
-| `alcohol/vineryport #9` | Testing | S C P T | Grape stomping: 12 grapes, 4 stomps, 4 bottles |
-| `alcohol/vineryport #13` | Testing | S C P | Duplicate blocks removed, "Cherry" names |
-| `alcohol/vineryport #14` | Testing | S+ C P | Vinery village houses |
-| `alcohol/vineryport #16` | Testing | C~ P | Vinery tooltips |
-| `dishes/meals #3` | Testing | S+ C P | Sequenced assembly meals |
-| `gameplay/blockrunner #2` | Testing | S~ C P T | Finish the BlockRunner audit |
-| `textures/tools #1` | Testing | C | Wine texture dump |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Gap analysis 2.0 -> 4.5.0 | written 2026-10-14 from decompiles of both jars |
@@ -900,7 +866,7 @@ Lines go in [../kubejs/client_scripts/tooltips.js](../kubejs/client_scripts/tool
   - Worlds opened with today's test jar get the missing-registry prompt once. That's fine for test worlds.
   - **Alternative:** keep them registered, then hide them and remove their recipes in KubeJS. Only worth it if a
     world you care about already has them.
-- **Pickled pickles:** no change, as you said. Revisit with the veggie / vintage delight ports (cooking.md (the cooking plans, folded into [todo/TODO.md](todo/TODO.md) and removed 2026-10-19)).
+- **Pickled pickles:** no change, as you said. Revisit with the veggie / vintage delight ports (cooking.md (the cooking plans, folded into [todo/TODO.md](todo/todo.csv) and removed 2026-10-19)).
 - **Test:** AL-56.
 - **Outcome:** done as planned (items, foods, `JamJarItem`, files, lang keys and the advancement criteria). Worlds
   opened with the `-01` jar show the missing-registry prompt once.
@@ -927,7 +893,7 @@ Lines go in [../kubejs/client_scripts/tooltips.js](../kubejs/client_scripts/tool
 | Rice Wine (`fermenting/rice_wine_from_water`) | rice, brown mushroom | rice x2, brown mushroom |
 | Steel Toe Stout (`fermenting/steel_toe_stout_from_strongroot_ale`) | iron ingot, crimson fungus, nether wart, wheat | iron ingot -> any metal dust, wheat -> blaze powder. New tag `creativeengineering:metal_dusts` through `global.tags`: the IE dusts plus the pack's grits (the `i.dust_<metal>` keys), as `i.metal_dust`. `forge:dusts` is too wide: it holds redstone, glowstone and salt |
 | Steel Toe Stout effect (port, `BnCFoods.STEEL_TOE_STOUT`) | Resistance I, 60 s | Resistance II, 90 s (Q5). It's code, not data, so it goes in the port and in 3.2's list of deviations |
-| Pizza (`pizza`) | pattern `f / ptp / www` | `f / ptp / " d "`: 3 wheat -> 1 `i.dough`. cooking.md (the cooking plans, folded into [todo/TODO.md](todo/TODO.md) and removed 2026-10-19) plans more dough and 8 slices later |
+| Pizza (`pizza`) | pattern `f / ptp / www` | `f / ptp / " d "`: 3 wheat -> 1 `i.dough`. cooking.md (the cooking plans, folded into [todo/TODO.md](todo/todo.csv) and removed 2026-10-19) plans more dough and 8 slices later |
 | Ham and Cheese Sandwich (`ham_and_cheese_sandwich`) | 2 bread, smoked ham, flaxen wedge -> 2 | See below |
 | Quiche (`quiche_from_bacon`, `quiche_from_mushroom`) | shaped, mushroom one uses `cabbage_leaf` | Mushroom quiche takes `cabbage_leaf` or `i.cabbage` (whole). Add sequenced assembly, below |
 
@@ -955,7 +921,7 @@ The quiche steps:
 - Deploy 2 eggs, a cheese wedge, cabbage or a cabbage leaf, then bacon or mushrooms.
 - Result: 1 quiche.
 
-This also ticks the "quiche: sequenced assembly" item in cooking.md (the cooking plans, folded into [todo/TODO.md](todo/TODO.md) and removed 2026-10-19).
+This also ticks the "quiche: sequenced assembly" item in cooking.md (the cooking plans, folded into [todo/TODO.md](todo/todo.csv) and removed 2026-10-19).
 
 - **Tests:** AL-57 to AL-62.
 - **Outcome:**
@@ -1011,7 +977,7 @@ This also ticks the "quiche: sequenced assembly" item in cooking.md (the cooking
 | Q1 | The black and purple texture: which screen is "plating"? The keg GUI, the JEI Fermenting page (the pouring row), or the recipe book? | ANSWERED 2026-10-19: the keg GUI's tankard slot icon; fixed in `-03` (10.16) |
 | Q2 | Keg fluid slot: two slots (in / empty out, 2.0 style) or one slot where the empty container stays put? | BUILT with the default: two slots |
 | Q3 | "Placeable on a coaster": items with a coaster model plus wines and juices, or every item? | BUILT with the default: modeled items plus Vinery and Farmer's Respite drinks |
-| Q4 | Pierogi: drop both pack recipes, including the heatless shapeless one? cooking.md (the cooking plans, folded into [todo/TODO.md](todo/TODO.md) and removed 2026-10-19) likes heatless shapeless meals | BUILT with the default: both dropped |
+| Q4 | Pierogi: drop both pack recipes, including the heatless shapeless one? cooking.md (the cooking plans, folded into [todo/TODO.md](todo/todo.csv) and removed 2026-10-19) likes heatless shapeless meals | BUILT with the default: both dropped |
 | Q5 | Steel Toe Stout boost size | BUILT with the default: Resistance II, 90 s |
 | Q6 | Ham and cheese | DECIDED 2026-10-18: as in the 8.6 table |
 | Q7 | Keg pipe rule | DECIDED 2026-10-18: drain only while idle, as a setting (on by default), with a tooltip line (8.7) |
@@ -1437,7 +1403,7 @@ stays as it is.
 
 ### 10.15 Vinery tooltips, Stained Glass, wine box and flying placement (port + pack) (BUILT 2026-10-19; Stained Glass, wine box and flying TESTED 2026-10-20; tooltips reworded, 10.18)
 
-[TODO](todo/TODO.md) `alcohol/vineryport #16`, `#17`, `#18` (scratchpad 2026-10-19).
+[TODO](todo/todo.csv) `alcohol/vineryport #16`, `#17`, `#18` (scratchpad 2026-10-19).
 
 - **Wine size lines (port, `DrinkBlockItem.BottleSize.addSizeLines`):** under the effect line every wine says its size
   and how many stand in one placed block ("Small bottle: 3 per placed block"), then where it can be stored: small
@@ -1467,7 +1433,7 @@ stays as it is.
 
 ### 10.16 Keg fixes, leftover slot, slot rules, any-face input; compost and BlockRunner (port + pack) (BUILT 2026-10-19, scratch server PASSED 2026-10-22 (SQ-OM-01, SQ-OM-03), not tested in game)
 
-[TODO](todo/TODO.md) `alcohol/brewinport #4`, `#5`, `#6`, `#7`; `alcohol/vineryport #6`.
+[TODO](todo/todo.csv) `alcohol/brewinport #4`, `#5`, `#6`, `#7`; `alcohol/vineryport #6`.
 
 - **Tankard slot icon (port, Q1):** the black and purple square on the keg's container slot was
   `item/empty_container_slot_tankard`: the texture ships, but 1.19.2 has no `atlases/*.json`, so a slot icon must be
@@ -1512,7 +1478,7 @@ stays as it is.
 
 ### 10.17 Wine box looks in Strad's shape, Magnetic inverted, wine texture dump (port) (BUILT 2026-10-19; looks TESTED 2026-10-20, dump untested)
 
-[TODO](todo/TODO.md) `alcohol/vineryport #19`, `#20` (scratchpad 2026-10-19). Replaces 10.14's slim bottles.
+[TODO](todo/todo.csv) `alcohol/vineryport #19`, `#20` (scratchpad 2026-10-19). Replaces 10.14's slim bottles.
 
 - **Box shape (`forge.upstream.BottleLooks`, was `SlimBottles`):** the 10 mediums (every medium but Praetorian:
   Stal, Strad, Magnetic, Aegis, Eiswein, Creeper's Crush, Sun-kissed, Mellohi, Chenet, Apple Cider) lie in the wine box
@@ -1535,7 +1501,7 @@ stays as it is.
 
 ### 10.18 Test results 2026-10-20, recolour tweaks, rack names, climate line (Vinery + Brewin' ports)
 
-[TODO](todo/TODO.md) `alcohol/vineryport #16`, `#21`; `alcohol/brewinport #2` (scratchpad 2026-10-20). Your test
+[TODO](todo/todo.csv) `alcohol/vineryport #16`, `#21`; `alcohol/brewinport #2` (scratchpad 2026-10-20). Your test
 round on the local `-03` jars (10.15, 10.17 and the recolour tweaks below were all in it):
 
 | Result | What | Tests |
@@ -1567,7 +1533,7 @@ round on the local `-03` jars (10.15, 10.17 and the recolour tweaks below were a
 
 ### 10.19 Hopper jams on the press and the cask (port) (BUILT 2026-10-20, scratch server PASSED 2026-10-22 (SQ-OM-07), not tested in game)
 
-[TODO](todo/TODO.md) `alcohol/vineryport #7`, `alcohol/decisions #11`.
+[TODO](todo/todo.csv) `alcohol/vineryport #7`, `alcohol/decisions #11`.
 
 - **The 1.3.10 jams are already gone.** vinery.md 4 described 1.3.10: the press output and every barrel slot took any
   item. In the port each slot takes only what a recipe uses there (press alcohol_part_b.md 7.2; the cask's own 1.5.5 face rules) and
@@ -1645,7 +1611,7 @@ reads "Intoxicating Drink".
 
 ### Planned from the scratchpad (2026-10-24)
 
-- [TODO](todo/TODO.md) `alcohol/pack #3` **Vintage brews.** The six Pickling Jar brews (Goblin's Piss, Berserker's Brew,
+- [TODO](todo/todo.csv) `alcohol/pack #3` **Vintage brews.** The six Pickling Jar brews (Goblin's Piss, Berserker's Brew,
   Brashing Tonic, Dragon's Belch, Frost Fermenta, Oily Oaf; [vintage_delight.md](vintage_delight.md) §2.7a) all carry
   vanilla effects in the NBT of a `minecraft:potion`. Plan: put them in their own category and redesign their effects and
   crafts. They are potions, not registered items, so they are outside the 44 drinks of this section. Open: what "own
@@ -1691,7 +1657,7 @@ Display Delight models to the coaster; add WTHIT info.
 
 User, 2026-10-20: wire up all of the Vinery village houses to spawn in their respective village, as often as the
 flower houses (without competing; boost if rarer than the average house type), blocks remapped to the port.
-Reverses alcohol_part_b.md 5 D8 (skipped 2026-10-19). [TODO](todo/TODO.md) `alcohol/vineryport #14`.
+Reverses alcohol_part_b.md 5 D8 (skipped 2026-10-19). [TODO](todo/todo.csv) `alcohol/vineryport #14`.
 
 - **Pieces (`forge/upstream/VillageHouses`):** the four 1.5.5 NBTs (alcohol_part_b.md 5 D8 table) are read from the donor jar like every
   other upstream file (ARR, nothing shipped: D13), their palettes rewritten in memory and served as

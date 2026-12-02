@@ -2,19 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=c65d2d121c19 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Planned 3, In Progress 1, Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `worldgen/biomes #2` | Planned | S T | Unreachable targets (4 Nether / End + 10 Overworld) |
-| `worldgen/biomes #3` | Planned | S T | Skylands at 15 % |
-| `worldgen/biomes #4` | Planned | none | End model agreement 80 %, one seed |
-| `worldgen/biomes #9` | In Progress | S P T | Shadowlands not spawning in the End; raise the modded End dimension rate |
-| `worldgen/biomes #1` | Testing | S P T | Rarity floor, `target_pct`, 20,000-column samples, cave samples |
-| `worldgen/biomes #8` | Testing | S~ | Live End may lack crystal peaks and void barrens |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | `biome_config.json`: a multiplier or a replacement per biome, for every `multi_noise` dimension (Overworld from Terralith, End from Nullscape, vanilla Nether) | DEPLOYED (in the 2026-09-27 initial commit; the same 17 edits until 2026-10-19), applies to worlds created after it. Overworld rarity floor (53 more edits, `tools/biome_rarity_floor.py`) BUILT 2026-10-19, solved on a scratch server, DEPLOYED with 1.0.9 (2026-10-19 15:54) |

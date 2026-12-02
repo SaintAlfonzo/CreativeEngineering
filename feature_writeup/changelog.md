@@ -5,16 +5,6 @@ checks pass; the owner has used the button in game (CL-13 found 2026-10-27, fixe
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=dd4b8d06b0ac -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Testing 3), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `ui/changelog #1` | Testing | S+ C~ P | Player changelog on the title screen and pause menu |
-| `ui/changelog #2` | Testing | none | Historic changelogs 1.0.0 to 1.0.9 |
-| `ui/changelog #3` | Testing | C P | What's New tooltip renders under the New in Version tooltip |
-<!-- generated:status_index end open_work -->
-
 | Part | Status | Where it will live |
 |---|---|---|
 | Changelog source files (one Markdown file per version, plus the working list) | BUILT | `kubejs/assets/creativecommon/changelog/` (`1.1.01.md` to `1.1.04.md` frozen, `unreleased.md` working list) |
@@ -307,7 +297,7 @@ is not run in dev.
 - [../tools/changelog_lint.py](../tools/changelog_lint.py)
 - [../tools/test_changelog.sh](../tools/test_changelog.sh), [../tools/changelog_test/](../tools/changelog_test/)
 - [deploy.md](deploy.md) ("Player changelog step")
-- [todo/TODO.md](todo/TODO.md) `ui/changelog #1`, `#2`
+- [todo/TODO.md](todo/todo.csv) `ui/changelog #1`, `#2`
 
 ## 6. Offline checks (2026-10-21, all pass)
 

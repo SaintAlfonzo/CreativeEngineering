@@ -10,14 +10,6 @@ earlier ([creative_magic.md](creative_magic.md)).
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=3a33cc98fa1c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creativesplit/equipment #9` | Testing | none | Carve Creative Equipment |
-<!-- generated:status_index end open_work -->
-
 ## 1. What it holds
 
 - **Java** (`com.SaintAlfonzo.creativeequipment`, same subpackages as in Creative Common; 35 classes plus 3 new):

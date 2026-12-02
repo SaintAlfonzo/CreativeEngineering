@@ -8,15 +8,6 @@ count), `mobs/tweaks #7` (seagulls), scratchpad 2026-10-29 (reskinning).
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=235518adf4c7 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `items/storage-and-item-loss #9` | Testing | S+ C P | Lunchbox tiers, skins and dye |
-| `mobs/tweaks #7` | Testing | S~ P | Seagulls can't take lunchboxes |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Netherite Lunchbox (18 slots, 2 x 9, fire resistant) | BUILT 2026-10-29, scratch server PASSED r1031 (2026-10-31, SQ-LB-01), in game pending |

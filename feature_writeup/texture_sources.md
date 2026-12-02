@@ -6,16 +6,6 @@ Where every pack-owned texture came from, the texture rule, and the textures tha
 
 ## 0. At a glance (2026-11-13)
 
-<!-- generated:status_index begin open_work sha1=6570adee0e96 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 3), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `textures/tools #2` | Planned | C | Swap the AI echo tool textures |
-| `textures/tools #3` | Planned | C | Redo the AI-transformed textures with the owner's tools |
-| `textures/tools #4` | Planned | none | Owner confirms the textures with no provenance evidence |
-<!-- generated:status_index end open_work -->
-
 **Tool.** The owner's texture tools (palette swap, combine, painter, editor, scale) are documented in [texture_tools.md](texture_tools.md). With dev mode on, a Run offers a provenance row for `texture_sources/sources.csv` (source, tool, use) and reminds to rerun `python3 tools/texture_provenance.py --write`; the row is appended only on confirm.
 
 2743 PNGs under `development/**/textures` and `kubejs/assets/**/textures` (build output skipped).

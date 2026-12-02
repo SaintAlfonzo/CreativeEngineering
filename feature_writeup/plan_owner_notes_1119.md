@@ -1,18 +1,5 @@
 # Owner notes 2026-11-19: leaf piles, dust particles, Diet Log
 
-<!-- generated:status_index begin open_work sha1=fe3975acf7a1 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Testing 6), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `food-tuning #17` | Testing | C | Diet Log: last 30 meals on the first page; hover shows diversity contribution; aged-out meals hidden |
-| `food-tuning #18` | Testing | C | Diet Log: reached unlocks struck through in Milestones, left off the ladder bar |
-| `food-tuning #19` | Testing | C | Diet Log: diversity icon is a food matching the diversity |
-| `gameplay/blockrunner #15` | Testing | C | Leaf piles drawn from inside; leaf screen overlay removed |
-| `gameplay/blockrunner #16` | Testing | C | Tall leaf piles see-through |
-| `gameplay/blockrunner #17` | Testing | C | Dust puffs when walking in or on dust blocks |
-<!-- generated:status_index end open_work -->
-
 Intake of the scratchpad "Idea, Notes, Changes" block (leaf / dust / food log lines) and the follow-ups given in the
 2026-11-19 AskUserQuestion answers. Rows: see Open work.
 

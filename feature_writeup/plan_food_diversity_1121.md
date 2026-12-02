@@ -1,16 +1,5 @@
 # Plan: food diversity rework 2026-11-21
 
-<!-- generated:status_index begin open_work sha1=a47b274e9fb8 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 4 open TODO rows (Testing 4), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `food-tuning #32` | Testing | S+ C | Diversity table in Raspberry Pie: per-food values override Apple Pie, family members share one diet entry, no-diet tag; Apple Pie's default override list cleared |
-| `food-tuning #33` | Testing | P | Diversity generator: tier tops dragon 12, gilded 10, feasts 8, golden 7, high 6, mid 3, low 1; cans 80% of input; vanilla meat fit for cooked meats; pot curve for baking, cooked crafts and filling dishes; small values for non-food inputs |
-| `food-tuning #34` | Testing | S+ C | Pepper and covering families: medley color groups merge per form; chocolate coverings merge per base food; candies chocolate-filled and caramel-filled |
-| `food-tuning #36` | Testing | S+ P | Cooking Pot versions of the Create filling food recipes (coating as items, about 1.5x the spout) |
-<!-- generated:status_index end open_work -->
-
 Source: owner notes on [food_diversity_audit.md](food_diversity_audit.md) (chat 2026-11-21), rulings from two
 AskUserQuestion rounds the same day. Builds the diversity layer the audit's levers 1 to 4 describe, owned by
 Raspberry Pie (`solRaspberryPie`) instead of the KubeJS design in [food.md](food.md) 3.5. TODO rows: section 5;

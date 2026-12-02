@@ -7,14 +7,6 @@ pack 1.3.1 ([plan_1.3.1.md](plan_1.3.1.md)). Last deploy: 1.2.02 (server and cli
 
 ## 0. Owner rulings
 
-<!-- generated:status_index begin open_work sha1=05d885f6bb7b -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Planned 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `releases #1` | Planned | none | Pack 1.3.0: major update from 1.2.02; content freeze ships what is built |
-<!-- generated:status_index end open_work -->
-
 | # | Item (owner's words) | Class | Ruling | Date | Source |
 |---|---|---|---|---|---|
 | R1 | "the next major update (1.3?)" and "1.3.1" | open | Pack versions 1.3.0 and 1.3.1 (three parts; the 1.N.NN format is not used for this line) | 2026-12-01 | AskUserQuestion 2026-12-01 |

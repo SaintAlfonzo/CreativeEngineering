@@ -4,38 +4,6 @@ Test prefix **CR-** · Last updated **2026-11-02** · Overall status **reference
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=1dc441a2a07d -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 25 open TODO rows (Planned 4, In Progress 2, Testing 19), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `farming/crops #10` | Planned | C P | Melon and pumpkin growth stages |
-| `farming/crops #14` | Planned | S P | Bone meal in planters |
-| `farming/wild-crops #1` | Planned | S P T | Densities moved by the placement system |
-| `farming/wild-crops #2` | Planned | S P T | Ground limits |
-| `farming/wild-crops #3` | In Progress | S P T | Biome gaps and choices |
-| `farming/wild-crops #4` | In Progress | S P T | Sources and duplicates |
-| `creativedelight/members #12` | Testing | S~ P T | Wild crop system into Creative Delight |
-| `farming/crops #1` | Testing | S+ P | Crop findings G8 to G15 |
-| `farming/crops #2` | Testing | S P | Crop parity for G-list crops |
-| `farming/crops #5` | Testing | S+ C~ P T | Realistic growth seasons |
-| `farming/crops #6` | Testing | S+ P | Apples only from apple trees |
-| `farming/crops #9` | Testing | S+ P T | Bell pepper colors |
-| `farming/crops #11` | Testing | S+ P T | Extra stem fruit |
-| `farming/crops #12` | Testing | S+ P | Extra stem fruit ignores seasons |
-| `farming/crops #15` | Testing | S P | Other plants in random growth? |
-| `farming/crops #17` | Testing | S P | Wet farmland from buckets and water bottles |
-| `farming/crops #19` | Testing | S P T | Village farms grow Rustic crops by the wild-crop rules |
-| `farming/crops #20` | Testing | S+ C P | Melon and pumpkin stems connect to their own fruit |
-| `farming/crops #28` | Testing | S~ P | Grasses: half-speed spread in summer and tropical seasons |
-| `farming/crops #29` | Testing | S+ P | Tomato ropes and sticks harvestable with the hoe harvest area |
-| `farming/trees #3` | Testing | S+ P | Lemon tree yield |
-| `farming/wild-crops #11` | Testing | S | Wild crop table generator misses Rustic Delight's JSON placed features |
-| `food/drinks #3` | Testing | S+ C P~ | Merges |
-| `ports/vintageport #8` | Testing | S+ P | Right-click harvest resets to age 0 |
-| `ui/wthit #10` | Testing | C P | Crop growing season on WTHIT |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Per-crop table: type, soils, right-click, hoe right-click, hoe break | §2.1 | reference; CR-01 to CR-20 check the surprising parts |
@@ -1397,17 +1365,17 @@ Planned (scratchpad 2026-10-21):
 
 - **Bell pepper colours.** Done 2026-10-21, see §3 (even split; only red / green / yellow exist).
 - **Melon and pumpkin stages.** Smaller pumpkin / melon stages before full size, maybe with the Fantasy Furniture
-  stackable pumpkin model; large 2x2 / 3x3 pumpkins are `ports/autumnityport #3` ([TODO](todo/TODO.md)
+  stackable pumpkin model; large 2x2 / 3x3 pumpkins are `ports/autumnityport #3` ([TODO](todo/todo.csv)
   `farming/crops #10`).
 
 ### Planned from the scratchpad (2026-10-24)
 
 Brief: [briefs/farming_crops.md](briefs/farming_crops.md). Nothing here is built.
 
-- [TODO](todo/TODO.md) `farming/crops #14`: define bone meal for crops in Supplementaries planters. `PlanterBlock` has no random tick or bone meal code, so
+- [TODO](todo/todo.csv) `farming/crops #14`: define bone meal for crops in Supplementaries planters. `PlanterBlock` has no random tick or bone meal code, so
   bone meal on the plant above already works as vanilla; the open part is whether a rich planter should boost like Rich Soil (20% per
   random tick, 2.4). Open: intended behavior (recommended: works, plus the Rich Soil boost for the rich planter).
-- [TODO](todo/TODO.md) `farming/crops #15`: "other plants in random growth": the note names no system. Candidates: the soil boost (Rich Soil, Fertile Soil
+- [TODO](todo/todo.csv) `farming/crops #15`: "other plants in random growth": the note names no system. Candidates: the soil boost (Rich Soil, Fertile Soil
   via `MulchBlockCropGrowthMixin`), Immersive Weathering growths, stem fruit (2.10). Open: which system and which plants.
 
 ## 5. File map

@@ -1,6 +1,6 @@
 # blocks / framed-and-decor: implementation brief
 
-Written 2026-10-31 from [TODO](../todo/TODO.md) `## Decor and Framed Blocks` (`framed-and-decor #1`, #2, #3, #7, #8, #10,
+Written 2026-10-31 from [TODO](../todo/todo.csv) `## Decor and Framed Blocks` (`framed-and-decor #1`, #2, #3, #7, #8, #10,
 #11 Planned; #6 In Progress; #4, #5, #9 Testing). Feature writeups: [flower_pots.md](../flower_pots.md) (test prefix
 `POT-`, POT-01 to POT-17), [dyeing.md](../dyeing.md) (`DY-`), [tooltips.md](../tooltips.md) (`TT-`). The decor rows
 #3, #7, #8, #10 have no writeup yet: start `decor_blocks.md` with the first one built (prefix `DEC-` proposed). New

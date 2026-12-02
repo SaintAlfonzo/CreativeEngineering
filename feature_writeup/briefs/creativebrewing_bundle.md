@@ -1,6 +1,6 @@
 # creativebrewing / bundle: implementation brief
 
-Written 2026-10-31 from [TODO](../todo/TODO.md) `# Creative Brewing`, Sub `bundle` (row 2 open at Testing). Feature
+Written 2026-10-31 from [TODO](../todo/todo.csv) `# Creative Brewing`, Sub `bundle` (row 2 open at Testing). Feature
 writeup: [creative_brewing.md](../creative_brewing.md) (test prefix `CBR-`, last CBR-05; scratch `SQ-CBJ-`). The moves
 that use the bundle are briefed in [creativebrewing_move.md](creativebrewing_move.md).
 

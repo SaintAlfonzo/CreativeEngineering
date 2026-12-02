@@ -1,6 +1,6 @@
 # Brief: cans / canning
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# cans`, Sub `canning`. Reference writeups:
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# cans`, Sub `canning`. Reference writeups:
 [cans.md](../cans.md) (hub), [can_parity.md](../can_parity.md) (worksheet, decisions 4, sprites 5.1),
 [food.md](../food.md) 3.5 (tuning) and 3.6 (servings). Code: [canning.js](../../kubejs/data/creativedelight/kubejs/creativedelight/canning.js),
 [cans.js](../../development/creativeDelight/src/main/resources/kubejs_startup/creativeengineering/cans.js), [gen_can_types.py](../../tools/gen_can_types.py) ->

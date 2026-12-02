@@ -20,10 +20,6 @@ snow tweak integrate with Immersive Weathering, melting and the other mods that 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Inventory: 7 blocks (no items), 2 block entities, 1 entity, 2 gamerules, 21 mixins, 21 common + 2 client config keys, 14 tag files, 7 loot tables | 1, 3 | read from the jar |

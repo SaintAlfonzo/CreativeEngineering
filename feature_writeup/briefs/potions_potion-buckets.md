@@ -1,6 +1,6 @@
 # Brief: potions / potion-buckets
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# potions`, Sub `potion-buckets` (rows 2 and 3 open, row 1 Testing).
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# potions`, Sub `potion-buckets` (rows 2 and 3 open, row 1 Testing).
 Feature writeup: [potion_buckets.md](../potion_buckets.md) (test prefix `PB-`, last PB-20). Code:
 [startup_scripts/items/potion_buckets.js](../../kubejs/startup_scripts/items/potion_buckets.js) (items, bottle
 remainder), [startup_scripts/func/potion_area.js](../../kubejs/startup_scripts/func/potion_area.js) (clouds,

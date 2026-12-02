@@ -10,37 +10,6 @@ wrong today and how tuning will work.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=2781cbe31033 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 24 open TODO rows (Planned 2, In Progress 3, Testing 19), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `cans/canning #20` | Planned | S P T | Canned effects follow the input food |
-| `food/types-and-tuning #1` | Planned | S P T | Food tuning system (values per type, canned parity) |
-| `dishes/ingredients #22` | In Progress | S C P | Honeycomb as sugar, honey and spread |
-| `food/seasoning #3` | In Progress | S C P | New seasonings |
-| `food/types-and-tuning #3` | In Progress | S P T | Golden food changes vanilla values |
-| `dairy-fats-and-batter #1` | Testing | SQ-FO-17 CQ-FO-63 | Whale oil lamp |
-| `dairy-fats-and-batter #3` | Testing | SQ-FO-18 CQ-FO-64 | Whale oil lamp fuel: oil tank, burn rate, refill, config |
-| `dishes/ingredients #23` | Testing | S~ C P T | Powdered sugar recipe rebalance |
-| `dishes/jams #1` | Testing | S~ C P | Merge all jams into one jam jar |
-| `food/seasoning #2` | Testing | C P | Seasoning crafts in their own JEI category |
-| `food/seasoning #6` | Testing | S~ C P | Merge salts; all salt is Vintage pink |
-| `food/seasoning #7` | Testing | S C P | Salt layers: place from inside, retexture |
-| `food/seasoning #8` | Testing | C P | Show seasoning on AppleSkin |
-| `food/seasoning #9` | Testing | C P | Seasoned icon for every new seasoning |
-| `food/types-and-tuning #2` | Testing | S+ C P | Canned Goods data broken |
-| `food/types-and-tuning #4` | Testing | S~ P T | Spice of Life config |
-| `food/types-and-tuning #5` | Testing | S+ P | Placed pies and non-vanilla cakes don't count for SoL |
-| `food/types-and-tuning #6` | Testing | S+ P | Vanilla egg -> `#forge:eggs` in recipes |
-| `food/types-and-tuning #11` | Testing | S C P | Food tests FO-02 to FO-28 |
-| `food/types-and-tuning #16` | Testing | S+ C P | Food Dictionary keeps its book and carrot recipe |
-| `food/types-and-tuning #22` | Testing | S+ C P | Golden food and gilded food recipes |
-| `food/types-and-tuning #23` | Testing | C P | Call enchanted golden food gilded in language |
-| `merges/dishes #7` | Testing | S+ C P | Merge nut butter and nut mash |
-| `rice-egg-and-sushi #1` | Testing | S+ P | Bird eggs fry into the fried egg; parrot, turtle and reptile eggs do not |
-<!-- generated:status_index end open_work -->
-
 The pack has **1030 edible items** from 40 mods (plus 139 food blocks: placed cakes, pies, feasts and jelly bottles, and 33
 drinks with no food value). Every one of them is sorted into **one of 31 types** (raw vegetable, cooked meat, soup, prepared meal, drink,
 golden food and so on), and each type is an item tag, so recipes can target "every cooked fish" or "every raw food"
@@ -962,7 +931,7 @@ Answered by the owner 2026-11-02 except D3 (pinned) and D4 (open).
 - **Scratch dedicated server for the dump:** the client was using 10 of 14 GB, so the dump ran in your world instead.
 
 ### 4.5 Planned (scratchpad 2026-10-21)
-- **Fats and oils** ([TODO](todo/TODO.md) `dishes/ingredients #10`): animal fat drops only from cows, pigs and nether
+- **Fats and oils** ([TODO](todo/todo.csv) `dishes/ingredients #10`): animal fat drops only from cows, pigs and nether
   cows (knives give more meat and fat); whales drop blubber, made into whale oil that works the same; tallow crafted
   from animal fat (no tallow drops); animal oil removed, animal fat cooks into cooking oil, which takes animal oil's
   crafts; more seeds into cooking oil, bottled seed oil; fish oil counts as cooking oil, more fish into fish oil.
@@ -970,7 +939,7 @@ Answered by the owner 2026-11-02 except D3 (pinned) and D4 (open).
   creams made not gross, ice cream parity (`baking/sweets #4`); every ice food takes ice or ice blocks (`dishes/ingredients #5`).
 
 ### 4.6 Planned from the scratchpad (2026-10-24)
-- **Merge salts, pink salt** ([TODO](todo/TODO.md) `food/seasoning #6`): the salt items of The Salt and Vintage Delight
+- **Merge salts, pink salt** ([TODO](todo/todo.csv) `food/seasoning #6`): the salt items of The Salt and Vintage Delight
   become one, Vintage's pink salt dust (textures, recipes, tags). Open: which salt wins (recommend Vintage's `salt_dust`).
 - **Salt layers** (`food/seasoning #7`): place a layer while standing in it without being pushed up, and retexture the
   layer as a palette swap of another layer block. Port change (`SaltLayerBlock`, a snow layer). No open decision beyond

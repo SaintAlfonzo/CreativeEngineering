@@ -6,15 +6,6 @@ painting screen has not been checked in game**
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=ae9c79392189 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Testing 2), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `gameplay/misc #5` | Testing | C P | Immersive Paintings: every painting variant on the Datapacks page |
-| `licence/compat #1` | Testing | C | Paintings out of the Compat jar |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | `/dumppaintings`: every registered painting variant with its size and whether it is placeable | DEPLOYED with 1.0.6, part of `/dumpall`; last run 2026-10-18 18:31 (475 variants) |

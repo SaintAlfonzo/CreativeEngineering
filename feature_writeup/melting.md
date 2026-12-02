@@ -8,10 +8,6 @@ and E1 frozen decor built 2026-11-17 (lane C1, plan G12; TODO `#20`, `#22`, `#9`
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=1ff2bf36efae -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 2 Complete.
-<!-- generated:status_index end open_work -->
-
 ## 1. Rules
 
 Three source kinds melt two target kinds. A target near a source melts on a steady pace: one roll on each of its

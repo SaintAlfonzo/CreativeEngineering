@@ -2,63 +2,6 @@
 
 > **Status 2026-12-01: closed, merged into [plan_1.3.1.md](plan_1.3.1.md).** Content and open rows moved there (owner request, chat 2026-12-01); this file is kept for history.
 
-<!-- generated:status_index begin open_work sha1=d95e0569bc0d -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 50 open TODO rows (Planned 50), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `blockrunner #22` | Planned | C | No lip between soft and sticky blocks of the same sink depth (honey next to wool) |
-| `blockrunner #23` | Planned | C | Unripe wheat and other crops show their walk-through speed in WTHIT |
-| `blockrunner #24` | Planned | S C | One snow layer: walk speed in WTHIT and its slowdown |
-| `blockrunner #25` | Planned | S | Cobweb fully surrounded horizontally: horizontal speed matches the 5 and 6 neighbor case |
-| `creative-compat-publish #35` | Planned | C | Fleet-Footed view shift halved: [fleet_footed] fov 0.125 [0.25] |
-| `creative-compat-publish #36` | Planned | S C | Corpse keeps the player's exact curios layout: every ring lands in its own slot, nothing dumped back into the inventory, no ring duplication |
-| `creative-compat-publish #37` | Planned | S | Head curio slot item stayed on the player after death |
-| `creative-compat-publish #38` | Planned | S C | Elytra in the back curio slot pops off on reload |
-| `creative-compat-publish #39` | Planned | C | Elytra in the back curio slot is not hidden by the visibility button |
-| `creative-compat-publish #40` | Planned | C | Curios face and hands slots: rendered in their slots and named on face items |
-| `creative-compat-publish #41` | Planned | S | Audit: ring items missing the Curios ring slot (MCA rings and others) |
-| `creative-compat-publish #42` | Planned | C | Curios screen: extra slot columns grow leftward when the scroll bar shows, right column always fullest |
-| `creative-compat-publish #43` | Planned | C | Armor goes to the cosmetic armor slots automatically while the cosmetic armor window is open |
-| `creative-compat-publish #44` | Planned | C | Engineer's GUI button on the Curios, Cosmetic Armor and Attributes screens |
-| `creative-compat-publish #45` | Planned | C | Remove the Team Manager and notifications buttons from the main inventory screen |
-| `creative-compat-publish #46` | Planned | C | Cosmetic Armor and Curios buttons stay on both screens; pressing one toggles between them |
-| `creative-compat-publish #47` | Planned | C | Attributes screen: collapsed by default with a short description per stat; shift expands to every current stat |
-| `creative-compat-publish #48` | Planned | S C | Empty corpses can be attacked: they degrade to a skeleton, then break |
-| `creative-compat-publish #49` | Planned | C | Nether fog visible without portals, colored per biome (wastes dark red, basalt black, crimson light red-orange, warped dark cyan, soul sand brown), the same colors through Immersive Portals; distance configurable, soft exponential from 6 chunks, hard limit 12 |
-| `effect-text #3` | Planned | SQ-FGD-01 SQ-FGD-10 | Weak Stomach Nausea stays capped at I: probe and two docs say Nausea I |
-| `engineering-recipes #3` | Planned | SQ-SPF-61 | Steel plate block recipe: the only steel plate block, compressed (nine plates to one block and back) |
-| `generators-and-tests #33` | Planned | S | perfBot bots acknowledge teleports as a client does |
-| `generators-and-tests #40` | Planned | S C | Rewrite pass of the r1126q, r1128q, r1129pf and r1129cmr not-simple batch faults after the tool fixes |
-| `generators-and-tests #43` | Planned | C | Client capture pipeline for mod page screenshots: scripted food sets, cursor positions and screens per shot, reset between sets |
-| `generators-and-tests #44` | Planned | C | Raspberry Pie page shots: diversity up then down, inventory diet bar, full diet (vanilla), carrot dict hover, grayed kept slot, readable action bar, Drop confirm panel, slot under a permanent buff, gate line plus drink tooltip, Diet Log and Liquid Diet Log in JEI, Liquid Diet Log open, more Overview gate line and Food Dictionary uneaten page and custom order |
-| `generators-and-tests #45` | Planned | none | Lower the capture client heap (9.4 GB resident, 2.3 GB free) in eval_client.py and the launcher args |
-| `generators-and-tests #46` | Planned | SQ-UPG | SQ-UPG boot 1 crashes in Hearth's crow nest check on the old release jars: pin a Hearth jar with the crow fix, or change the dimension step |
-| `generators-and-tests #47` | Planned | SQ-RFX-02 SQ-RFX-03 SQ-RFX-08 SQ-RFX-11 SQ-RFX-19 | Refresh the pack dump with /dumpall for the SQ-RFX dump-diff baselines (-02, -03, -08, -11, -19) and the held rows SQ-CDJ-09, SQ-MDP-05, SQ-CDFW-02, SQ-DCM-02 |
-| `generators-and-tests #48` | Planned | SQ-FGD-15 | SQ-FGD-15: forced-spawn setup so the mooshroom ratios can be read (natural spawns too sparse) |
-| `generators-and-tests #49` | Planned | SQ-VDF-04 | SQ-VDF-04: stuffed_zucchini_boat lookup shows no sequenced assembly though recipes.js:106 and the 2026-11-19 dump have it: batch fault or product |
-| `generators-and-tests #50` | Planned | SQ-IP-15 | SQ-IP-15 inconclusive: Fleeting golem end position 40.5/-60/40.5 vs 42.58/40.26 earlier; one rerun, classify |
-| `mod-integration #59` | Planned | S C | Snow: 8 snow layers turn into a snow block |
-| `mod-integration #60` | Planned | C | Snow: no snow overlay on full snow blocks |
-| `mod-integration #61` | Planned | S | Snow: snow layers can be placed on ice and packed ice |
-| `mod-integration #62` | Planned | SQ-OXD-14 | Iron door: oxidation owns the fan result (drop the pack splashing recipe); every Immersive Weathering exposed iron stage hand-crafts into its Dustrial Decor rusty block; list rusty blocks with no such recipe |
-| `publish-readiness #10` | Planned | C | Wave 1 update: the in-game checks moved from the wave 1 gate (corpse, portal fog, Fleet-Footed, Raspberry Pie standalone and paired rows) and the owner's 2026-12-01 error notes, then a Common, Compat and Raspberry Pie update |
-| `raspberry-pie-publish #40` | Planned | C | Diet ladder view: bunch 4+ unlocks on one point into a 2x2, then up to 2x3 (3 high) |
-| `raspberry-pie-publish #41` | Planned | S C | Vanilla diet ladder: Speed, Strength, Haste, Regeneration unlock later; Jump Boost, Night Vision, Luck, Water Breathing earlier |
-| `raspberry-pie-publish #42` | Planned | C | Drop panel names where each dropped effect comes from: permanent, slot or this slot |
-| `raspberry-pie-publish #43` | Planned | C | Effect window docks to the left of the inventory; opened by the shortcut it is movable, and stops being movable when the inventory closes |
-| `raspberry-pie-publish #44` | Planned | C | Drop panel sums the hearts and stats lost |
-| `raspberry-pie-publish #45` | Planned | C | Drop panel: lost effects wrap into a 2nd and 3rd column to the right when they reach the bottom |
-| `raspberry-pie-publish #46` | Planned | C | Raspberry Pie effect hover tips in the diet bonus selection screens |
-| `raspberry-pie-publish #47` | Planned | C | Adjustment icon: bread instead of paper |
-| `raspberry-pie-publish #48` | Planned | C | Carrot Edition: eaten filters on the not-eaten tab too (not for the unlocked and eaten order sorts) |
-| `raspberry-pie-publish #49` | Planned | C | Test: Carrot Edition history clear |
-| `raspberry-pie-publish #50` | Planned | C | Liquid Diet Log overview page like the Food Dictionary; new inside texture |
-| `raspberry-pie-publish #51` | Planned | C | Show diet effects in the inventory in creative mode |
-| `raspberry-pie-publish #52` | Planned | C | Inventory effect list: permanent and temporary effects in two rows like the HUD, icons closer together |
-| `tooling/generators-and-tests #3` | Planned | S | Removed items keep their recipes |
-<!-- generated:status_index end open_work -->
-
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 Owner request (chat 2026-12-01): the in-game checks that gated the wave 1 upload

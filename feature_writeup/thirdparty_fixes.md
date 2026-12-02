@@ -8,14 +8,6 @@ when so many Debugify fixes end up off that a port is cleaner (owner, 2026-11-13
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=eeca16dabce7 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (In Progress 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `largecontent/mod-additions #80` | In Progress | S C P | Packet Fixer and Debugify Reforged: open vanilla 1.19.2 bug fixes |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Packet Fixer 3.3.2 (MIT) | **Both sides: DEPLOYED 2026-11-13** (owner): `mod_sides.md` row `both`, one bounded config in `config/packetfixer.properties` and `configs_edited/root_config/` (section 4.2 client values; the generated default was `allSizesUnlimited=true`), changelog bullet. Untested: the scratch run measures how effective each side is (client only, server only, both) and whether the server needs lower values than the client (4.7); CQ-TPF-35 to -36 first. Rows SQ-TPF-30 to CQ-TPF-39 |

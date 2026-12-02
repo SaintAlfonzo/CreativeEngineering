@@ -3,38 +3,6 @@
 
 > **Status 2026-12-01:** [plan_flesh_that_hates.md](plan_flesh_that_hates.md) is closed and merged into this plan as Part F (owner request, chat 2026-12-01); that file is kept for history. D1 to D7 were built 2026-11-29 (rows below are Testing; install and run state is generated, not written here). D8 onward, P5 natural spawns and the pinned items are open.
 
-<!-- generated:status_index begin open_work sha1=15932ddf4b9d -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 25 open TODO rows (Planned 6, Pinned 6, Testing 13), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `mob-and-block-tweaks #3` | Planned |  | BOP flesh and porous flesh burn to rotten flesh block on contact with lava |
-| `mod-integration #30` | Planned | S C P | Biomancy 2 (2.3.2.0) blocks and mobs in the Visceral Heap |
-| `mod-integration #42` | Planned | S C | Flesh That Hates P5: natural flesh spawns in unclaimed Visceral Heap chunks, own solo-oriented pool (owner designs it) |
-| `mod-integration #58` | Planned | S | Creative Flesh: double the Cradle gland drops (Bile Gland 0-4, Toxin Gland 40 percent) |
-| `worldgen/biomes #13` | Planned | C | Eyebulb animation: slower, offset per block |
-| `worldgen/biomes #14` | Planned | S P | Do porous flesh and tendons grow flesh tendons? |
-| `biomes #17` | Pinned |  | BOP webs spawn in infested caves |
-| `creative-delight-members #5` | Pinned | S C | Sausage Casing: cut from Entrails, required by sausage recipes (which of Hearth and Harvest raw sausage, Barbeque's Delight skewers, End's Delight ender sausage; casing art source) |
-| `mob-and-block-tweaks #2` | Pinned |  | Web blocks in biome tweaks |
-| `mod-integration #50` | Pinned | S C | Biomancy engineering integration when Creative Engineering is installed |
-| `mod-integration #57` | Pinned | S | Biomancy flesh blob drops: Harvesting parts, looked at together with Biomancy crafting mechanics |
-| `wild-flowers #1` | Pinned |  | Biomes O' Plenty tweaks: large lily pads, lotus and swamp flowers |
-| `mod-integration #38` | Testing | SQ-FTH-32, SQ-FTH-33, SQ-FTH-34, SQ-FTH-34b, SQ-FTH-38, CQ-FTH-32 | Flesh That Hates P1: leave out every FTH block, the Bulwark, the Spawner, both effects, the potion and the Flesh Detector; no griefing, no /fill, no evolution, no incubator growth; flesh names without SCP; upstream bug fixes |
-| `mod-integration #39` | Testing | SQ-FTH-27, SQ-FTH-28, SQ-FTH-29, SQ-FTH-30, SQ-FTH-31, SQ-FTH-59, SQ-FTH-50, SQ-FTH-51, SQ-FTH-53, CQ-FTH-50 | Flesh That Hates P2: flesh mob type, Smite against it, fire and lava x3, mobs avoid fire and lava; per-mob loot tables (Flesh Slice, Flesh Tendons, Hair, Pus Bubble, Biomancy parts); Entrails (Architects Palette) as a Visceral Heap block with Porous Flesh's properties, veins, globs and recipes |
-| `mod-integration #40` | Testing | SQ-FTH-35, CQ-FTH-35, SQ-FTH-36, SQ-FTH-37 | Flesh That Hates P3: conversions in the Visceral Heap (standing on flesh: pillagers, villagers, witches; killed by flesh mobs: humanoids, animals by size, players beside their corpse) with the red cloud and falling chunks |
-| `mod-integration #41` | Testing | SQ-FTH-39, SQ-FTH-40, SQ-FTH-41, SQ-FTH-42, SQ-FTH-43, SQ-FTH-44, SQ-FTH-45, CQ-FTH-46 | Flesh That Hates P4: incubators hold lifeforce, claim chunks, take subs, spawn flesh mobs from flesh walls and floors for a cost, buff flesh mobs, promote a floating Big Incubator |
-| `mod-integration #47` | Testing | SQ-FTH-54, CQ-FTH-54, SQ-FTH-55, SQ-FTH-55b, CQ-FTH-55 | Creative Flesh mod: requires Creative Worldgen, Biomes O' Plenty, Flesh That Hates and Biomancy; the Visceral Heap and flesh features turn on only with it |
-| `mod-integration #48` | Testing | SQ-FTH-56, SQ-FTH-57 | Flesh Slice and Cooked Flesh Slice: names, food values, cutting Flesh into 4 and Porous Flesh into 2 on the cutting board and saw |
-| `mod-integration #49` | Testing | SQ-FTH-58, CQ-FTH-56 | With Creative Flesh, the Murmur drops 3 to 6 Elastic Fibers and Elastic Tendon is hidden; the Tendon Whip takes Flesh Tendons and any claw, its tendon loop recolored |
-| `mod-integration #51` | Testing | SQ-FTH-64, SQ-FTH-64b, SQ-FTH-64c, SQ-FTH-64d, SQ-FTH-64e, CQ-FTH-63 | Despoil renamed Harvesting (enchantment, effect, sickle): Uncommon, no empty-hand roll, chance per part from a table per mob, vanilla mobs drop fangs, claws, marrow, bone fragments and other parts |
-| `mod-integration #52` | Testing | SQ-FTH-60, SQ-FTH-61, CQ-FTH-56 | Flesh Bits merged into Flesh Slice (every source and use); raw meats decompose to 1 slice |
-| `mod-integration #53` | Testing | SQ-FTH-62, CQ-FTH-56, SQ-FTH-64, SQ-FTH-64d | Sinew merged into Elastic Fibers (every source and use); mobs drop 1 to 3 fibers in its place |
-| `mod-integration #54` | Testing | CQ-FTH-56 | Flesh recolors: Flesh Slice, Living Flesh (eye kept) and Elastic Fibers on the Biomes O' Plenty flesh palettes; Bile Gland keeps its color |
-| `mod-integration #55` | Testing | SQ-FTH-61, CQ-FTH-56 | Head and skull decomposition: Bone Fragments and Exotic Dust (wither skull Withering Ooze), no Flesh Slices; part of the approved Decomposer yields |
-| `mod-integration #56` | Testing | SQ-FTH-58, SQ-FTH-61, CQ-FTH-56 | Approved Decomposer yields: changed, new and removed inputs (teeth and claws to Sharp Fang and Claw, new Tough Fibers inputs, no golden or cooked food); any claw in the Tendon Whip |
-<!-- generated:status_index end open_work -->
-
 One plan for everything flesh: the Creative Flesh mod, Flesh That Hates (FTH), Biomancy, the Visceral Heap (the Heap) and
 their loot, items and rules. Written 2026-12-01 from [plan_creative_flesh.md](plan_creative_flesh.md) (2026-11-29, now Part A) and
 [plan_flesh_that_hates.md](plan_flesh_that_hates.md) (2026-11-25, now Part F), plus the open flesh rows and notes found elsewhere (Part B).

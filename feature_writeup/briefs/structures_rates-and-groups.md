@@ -1,6 +1,6 @@
 # Brief: structures / rates-and-groups
 
-Written 2026-10-21 from [todo/TODO.md](../todo/TODO.md) `# structures`, rows `structures/rates-and-groups` #1 to #8,
+Written 2026-10-21 from [todo/TODO.md](../todo/todo.csv) `# structures`, rows `structures/rates-and-groups` #1 to #8,
 #10, #11 (open) and #9 (Testing). Reference for how the systems work: [structure_tuning.md](../structure_tuning.md)
 (2.2 groups, 2.3 slots, 3.1 applier, 3.16 metas, 3.20 folds, 3.22 priority, 4 limits, 6 offline checks).
 

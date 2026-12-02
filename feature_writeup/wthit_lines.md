@@ -6,30 +6,6 @@ campfire, sheetmetal tank, kitchen station and keg lines, and the coverage audit
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=7b68b235ea2d -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 17 open TODO rows (Testing 17), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `baking/baked-goods #11` | Testing | S+ C P | Mixed cookie jars |
-| `cooking/kitchen #3` | Testing | S+ C P | Remainder buffer WTHIT line "Holding: ..." |
-| `dishes/ingredients #13` | Testing | S+ C P | Every soup and stew as a jar fluid |
-| `gameplay/misc #6` | Testing | S+ C P | Grass shearing and spreading |
-| `ui/names #2` | Testing | C P | Raw lang keys in game |
-| `ui/wthit #1` | Testing | C P | WTHIT lines |
-| `ui/wthit #2` | Testing | C P | Icon fix for every mod |
-| `ui/wthit #3` | Testing | C P | Jar contents line |
-| `ui/wthit #4` | Testing | C P | Bees and honey line on hives |
-| `ui/wthit #5` | Testing | C~ P | State lines: servings, slices, eggs, cauldron levels |
-| `ui/wthit #6` | Testing | C~ P | Jade-only integrations |
-| `ui/wthit #7` | Testing | C P | Brewin' keg fermentation progress |
-| `ui/wthit #8` | Testing | C P | Blank icons left |
-| `ui/wthit #9` | Testing | C P | Barrier block visibility by permission |
-| `ui/wthit #10` | Testing | C P | Crop growing season on WTHIT |
-| `ui/wthit #11` | Testing | S+ C P | Silk Touch required icon |
-| `ui/wthit #12` | Testing | C | Silk Touch line rework |
-<!-- generated:status_index end open_work -->
-
 | Part | Status | Full detail |
 |---|---|---|
 | Plugin wiring: eleven Creative Common plugins in `waila_plugins.json` (six client-only, five with a server half; the eleventh, `remainder_buffer`, added 2026-10-21) + one in the Brewin' port | BUILT 2026-10-20 (Creative Common 1.1.01 and Brewin' `-03` in `mods/` and `server_mods/`); every plugin initializes on a dedicated scratch server and a scratch client | here, 3 |
@@ -213,7 +189,7 @@ The keg's items and tank already show through WTHIT's Forge lines. Off with `wth
 
 ### 2.9 Pot, kettle and oven leftover slots
 
-`compat/WthitRemainderBuffer` (built 2026-10-21, F9, [TODO](todo/TODO.md) `cooking/kitchen #3`). The FD cooking pot,
+`compat/WthitRemainderBuffer` (built 2026-10-21, F9, [TODO](todo/todo.csv) `cooking/kitchen #3`). The FD cooking pot,
 the Farmer's Respite kettle and the oven keep ingredient leftovers in two slots ([remainder_buffer.md](remainder_buffer.md)).
 The server sends what they hold, so the line doesn't depend on the client's copy:
 
@@ -226,7 +202,7 @@ face); unchecked in game. `[wthit] remainderBuffer`.
 
 ### 2.10 Sheared grass
 
-`compat/WthitSheared` (built 2026-10-28, [TODO](todo/TODO.md) `misc #6`). Shears on a grass-like block clear its
+`compat/WthitSheared` (built 2026-10-28, [TODO](todo/todo.csv) `misc #6`). Shears on a grass-like block clear its
 `fertile` state; the line "Sheared, prevents spreading and converting to dirt" shows on any block whose state has `fertile=false`.
 
 - **Immersive Weathering** (its own feature, `soil_shearing`): grass block, mycelium, podzol, rooted grass. Its
@@ -246,7 +222,7 @@ face); unchecked in game. `[wthit] remainderBuffer`.
 
 ### 2.11 Silk Touch needed
 
-`compat/WthitSilkTouch` (built 2026-10-28, [TODO](todo/TODO.md) `ui/wthit #11`). A line with a Silk Touch book icon
+`compat/WthitSilkTouch` (built 2026-10-28, [TODO](todo/todo.csv) `ui/wthit #11`). A line with a Silk Touch book icon
 and "Needs Silk Touch" on every block that only drops itself with Silk Touch. Hidden while the main-hand tool has
 Silk Touch.
 
@@ -278,7 +254,7 @@ default body priority, not yet ordered between harvest level and run speed.
 
 ### 2.12 Crop seasons
 
-`compat/WthitCropSeasons` (built 2026-10-28, [TODO](todo/TODO.md) `ui/wthit #10`; rewritten 2026-10-30 for the crop
+`compat/WthitCropSeasons` (built 2026-10-28, [TODO](todo/todo.csv) `ui/wthit #10`; rewritten 2026-10-30 for the crop
 season types, `farming/crops #5`, [crops.md](crops.md) §2.12.1), after the Growth line.
 
 - The crop's type lines, the same as its planting item's tooltip (`seasons/CropSeasonTooltip`): "Fertile: Spring" and
@@ -296,7 +272,7 @@ season types, `farming/crops #5`, [crops.md](crops.md) §2.12.1), after the Grow
 
 ### 2.13 Barriers for operators
 
-`compat/WthitOperatorBlocks` (built 2026-10-28, [TODO](todo/TODO.md) `ui/wthit #9`). WTHIT's own blacklist
+`compat/WthitOperatorBlocks` (built 2026-10-28, [TODO](todo/todo.csv) `ui/wthit #9`). WTHIT's own blacklist
 (`config/waila/blacklist.json5`: barrier, structure void, light) hides these from everyone: its core plugin
 redirects the look-at to the block behind (a redirect at priority 500). The pack's redirect runs first (400) and
 keeps the target for a player whose permission level is at least `[wthit] operatorBlockLevel` (default 2: ops,

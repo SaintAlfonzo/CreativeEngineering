@@ -1,6 +1,6 @@
 # Brief: cooking / oven
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# cooking`, Sub `oven`; swept 2026-10-31. Reference writeups:
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# cooking`, Sub `oven`; swept 2026-10-31. Reference writeups:
 [oven.md](../oven.md) (block, `creativeengineering:baking`, OV- tests),
 [food_families.md](../food_families.md) 3.1 and 4.6 (family rules), [remainder_buffer.md](../remainder_buffer.md),
 [creative_delight.md](../creative_delight.md) 30 (`global.CD.food`).

@@ -29,42 +29,6 @@ This file has three parts:
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=027dbb52860e -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 29 open TODO rows (Planned 4, In Progress 2, Testing 23), 3 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `alcohol/pack #3` | Planned | S C P T | Vintage brews |
-| `dishes/pickles-and-ferments #5` | Planned | S C P | Enzymes from crushed or milled mushrooms |
-| `dishes/pickles-and-ferments #9` | Planned | S C P | Pickled egg for the century egg |
-| `ports/vintageport #6` | Planned | S C P | Magic Peanut Wandering Trader trade |
-| `dishes/meals #29` | In Progress | S C P | Fermented veg in uncooked crafts |
-| `dishes/pickles-and-ferments #2` | In Progress | S C P | Pickle recipes take real pickles only |
-| `creativedelight/members #32` | Testing | S+ C P | Vintage Delight: Mixed Seeds becomes a real seed |
-| `dishes/jams #1` | Testing | S~ C P | Merge all jams into one jam jar |
-| `dishes/pickles-and-ferments #1` | Testing | S+ C P | Remove pickled pickles; pickled sea pickle |
-| `dishes/pickles-and-ferments #3` | Testing | S+ C P | Pickle soup |
-| `dishes/pickles-and-ferments #6` | Testing | S C P | Vinegar craft |
-| `dishes/pickles-and-ferments #10` | Testing | S+ P T | Fermented garlic honey effects |
-| `dishes/pickles-and-ferments #11` | Testing | S+ C P | Vinegar: drop bottle recipe, accept any jam |
-| `jei/jei-coverage #15` | Testing | C | Better JEI screens for Vintage Delight |
-| `merges/dishes #9` | Testing | S+ C P | Merge kimchis |
-| `ports/vintageport #1` | Testing | S~ C P | Vintage Delight backport and integration |
-| `ports/vintageport #2` | Testing | S~ C | Dump-driven steps |
-| `ports/vintageport #3` | Testing | S+ C P | Cooking rules for Vintage foods |
-| `ports/vintageport #5` | Testing | S+ P | Crops loot tables |
-| `ports/vintageport #7` | Testing | S+ P | Ghost pepper seeds plant on farmland |
-| `ports/vintageport #8` | Testing | S+ P | Right-click harvest resets to age 0 |
-| `ports/vintageport #11` | Testing | S+ C P | Remove Vintage Delight's salted fish |
-| `ports/vintageport #12` | Testing | S+ P | Wild ghost pepper seed yield |
-| `ports/vintageport #13` | Testing | S+ P | Ghost charcoal edible |
-| `ports/vintageport #14` | Testing | S P | Golden egg out of the Magic Peanut spawn |
-| `ports/vintageport #15` | Testing | C | Fermenting jar time in seconds |
-| `ports/vintageport #16` | Testing | S+ C P | Bottle output buffer on the fermenting jar |
-| `ports/vintageport #17` | Testing | S+ C | Remove pickling slime block |
-| `ports/vintageport #18` | Testing | S+ P | Magic Peanut, Smooth Salt Block, Vine Tile drop nothing |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Decisions taken 2026-10-23 (purges, keep-all duplicates, wild placement, soils, pickling, no Dehydrated, vinegar, loot unwired, geese) | §1 | SETTLED |
@@ -675,7 +639,7 @@ addition.
 Briefs: [dishes_jams](briefs/dishes_jams.md), [dishes_pickles-and-ferments](briefs/dishes_pickles-and-ferments.md),
 [ports_vintageport](briefs/ports_vintageport.md), [alcohol_pack](briefs/alcohol_pack.md). Nothing is built.
 
-- **Jams** ([TODO](todo/TODO.md) `dishes/jams #1`): every jam becomes Fruits Delight's jam item with Vintage's jam block, in
+- **Jams** ([TODO](todo/todo.csv) `dishes/jams #1`): every jam becomes Fruits Delight's jam item with Vintage's jam block, in
   mason jars; mason jars take glass panes; a new empty-jar texture; jams recolour per fruit. Replaces S2's "keep both" for
   the Vintage jams (§3.1). Open: which jar item stays (recommend the mason jar).
   Hearth and Harvest (survey 2026-10-30, [hearth_and_harvest.md](hearth_and_harvest.md) 2.1) adds raspberry, cherry and

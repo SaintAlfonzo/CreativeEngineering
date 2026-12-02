@@ -2,16 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=b09428fe697a -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 3 open TODO rows (Planned 1, Testing 2), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `gear/camera-bags #3` | Planned | C | Tier looks |
-| `gear/camera-bags #1` | Testing | S C P | Camera bags |
-| `gear/camera-bags #4` | Testing | S+ P | Flashes in the bag tag |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Three bags `exposureextras:{leather,iron,netherite}_camera_bag`, 5 / 9 / 14 slots, only `#exposureextras:camera_equipment` | DEPLOYED (Creative Common in 1.0.3; moved to Exposure Extras in the exposureBackport `-02` jar with 1.0.4); never tested in game |

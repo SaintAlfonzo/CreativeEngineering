@@ -2,23 +2,6 @@
 
 > **Status 2026-12-01: closed.** P1 to P3 and T1 to T5 built (Testing); P4 In Progress; P5 held until P4 is measured. Perf builds of Common, Compat and Raspberry Pie are held in jar_archive/perf_hold/ (ruling R12). Open rows moved to [plan_combined_common.md](plan_combined_common.md) (9), [plan_combined_compat.md](plan_combined_compat.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
-<!-- generated:status_index begin open_work sha1=cc9b692ce4bd -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 1, In Progress 1, Testing 8), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `performance-and-server #13` | Planned | C P | Persistent JEI tooltip and color search cache with staleness checks |
-| `performance-and-server #12` | In Progress | C~ P | JEI start: tooltip scripts to Java, cheaper label hidden check and food pattern match, then measure |
-| `performance-and-server #9` | Testing | S+ C~ P | Faster world load: turn the Steam 'n' Rails data fixer off |
-| `performance-and-server #10` | Testing | S+ P | eugene datapack ticks only while a boss, fake trader or llama quest exists |
-| `performance-and-server #11` | Testing | S~ C P | Cache the villager sleeping check behind Room For Two's bounding box hook |
-| `performance-and-server #14` | Testing | P | Perf report in Markdown: ranked causes, slow-tick explanations, stack drill-down and run conditions |
-| `performance-and-server #15` | Testing | S+ P | Perf detail levels and server tick hooks: random ticks, spawning, functions, scheduled ticks, event listeners, pathfinding |
-| `performance-and-server #16` | Testing | S+ P | World generation and lighting profiling: stages, features, structures, noise functions, light engine |
-| `performance-and-server #17` | Testing | C+ P | Client frame profiling: frame times, render stages, renderers, client listeners |
-| `performance-and-server #18` | Testing | C~ S+ P | Loading profiling: record from launch, reload listeners, scripts, saved-data reads, JEI stages |
-<!-- generated:status_index end open_work -->
-
 ## 1. Measured baseline
 
 Client recording of the dev instance, world `Workspace`, 2026-11-28 23:40:31 to 23:51:02

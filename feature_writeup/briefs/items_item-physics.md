@@ -1,6 +1,6 @@
 # items / item-physics: implementation brief
 
-Written 2026-10-21 from [TODO](../todo/TODO.md) `# items`, Sub `item-physics` (row 5 added 2026-10-24; rows 6 and 7 and the
+Written 2026-10-21 from [TODO](../todo/todo.csv) `# items`, Sub `item-physics` (row 5 added 2026-10-24; rows 6 and 7 and the
 2026-10-31 sweep: #3 and #4 built, #2 re-based on the family design). Feature writeup:
 [item_physics.md](../item_physics.md) (test prefix `IP-`, used: IP-01 to IP-15, IP-21; new tests here are placeholders
 `IP-newN`, numbered when queued). Related: [tnt_shrapnel.md](../tnt_shrapnel.md) (burning TNT items),

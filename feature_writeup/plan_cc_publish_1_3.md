@@ -1,9 +1,5 @@
 # Plan: Creative Common CurseForge update (1.3.0)
 
-<!-- generated:status_index begin open_work sha1=acd75cf434b8 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 8 Complete.
-<!-- generated:status_index end open_work -->
-
 Source: owner request (chat 2026-11-21): update Creative Common on CurseForge so the Creative jars that require it can
 be uploaded; bump the version, list the client rows, fix texture sources, writeups, project page, ISO and spelling
 checks, mod sides, ship the whole change set since the last tag, then run the solo and optional-mod tests. Earlier gate

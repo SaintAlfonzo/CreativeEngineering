@@ -6,18 +6,6 @@ Test prefix `MB-`. Sections 1-3 describe Buzzier Bees' moobloom, read from Buzzi
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=5b2ab751068c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Planned 1, In Progress 1, Testing 3), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `textures/art #2` | Planned | C P | Azaleabloom texture |
-| `mobs/mooblooms #3` | In Progress | S P T | Per-biome moobloom shares (D47) |
-| `mobs/mooblooms #1` | Testing | S+ C P | More Mooblooms 1.0 |
-| `mobs/mooblooms #2` | Testing | S+ C | More Mooblooms 1.1 JEI |
-| `mobs/mooblooms #6` | Testing | C | Sunflowers face backwards on the Moobloom JEI tab |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | More Mooblooms 1.0 | `development/moreMooblooms`, jar `moreMooblooms-1.1.0.jar` in `mods/`; 1.1.0 (JEI, section 5) built 2026-10-22, boot check scratch server PASSED 2026-10-22 (SQ-GM-09), DEPLOYED with 1.1.01 (2026-10-22); the 2026-10-27 build (sunflower fix, MB-105) is in `mods/` and went to the client with 1.1.04 (2026-10-29) (rebuilt and installed in `mods/` 2026-10-11 with azaleabloom's moss spawning; DEPLOYED with pack 1.0.6 (2026-10-14), its first release). Install with `./gradlew :moreMooblooms:installToMods`, on the client and the server (same jar on both, 4.2; the deploy ships it to both). Verified on a scratch server (4.14). Rendering, JEI, feeding, grazing and the soul sand valley spawn still need a client (section 8) |
@@ -1006,7 +994,7 @@ Blueprint's `SpawnEggItemMixin` (it only sorts `minecraft:` eggs in the creative
 
 Brief: [briefs/mobs_mooblooms.md](briefs/mobs_mooblooms.md). Nothing here is built.
 
-- [TODO](todo/TODO.md) `mobs/mooblooms #6` (bug): the sunflower of a sunbloom faces backwards on the Moobloom Conversion JEI tab. The tab draws the mob
+- [TODO](todo/todo.csv) `mobs/mooblooms #6` (bug): the sunflower of a sunbloom faces backwards on the Moobloom Conversion JEI tab. The tab draws the mob
   with `MoobloomShearingCategory.renderEntity` and the flower layer rotates each slot by `slot.yaw()`; the sunflower model faces one
   fixed way. Check whether the world render is also backwards, then add 180 degrees for sunflower slots (layer or tab only).
 

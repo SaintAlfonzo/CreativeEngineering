@@ -2,19 +2,6 @@
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=caf534bd1289 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 6 open TODO rows (Planned 5, Testing 1), 4 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `potions/effects #12` | Planned | S P | Oiled: source |
-| `potions/enchanting #8` | Planned | S P | Floral enchantment: BlockRunner slowdown speed |
-| `potions/potions #2` | Planned | S | Batch sizes differ between machines |
-| `potions/potions #4` | Planned | S P | Placeholder reagents |
-| `potions/potions #10` | Planned | S P | Every vanilla effect brewable through the pack's own systems |
-| `creative-common-publish #24` | Testing | CQ-CC13-05 | Potion names missing from the Common jar |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | 12 `kubejs:*` potions from vanilla effects (resistance, health boost, absorption, glowing, saturation, wither, levitation, mining fatigue, hunger, nausea, blindness, darkness) with base / long / strong brews | DEPLOYED (in the 2026-09-27 initial commit; shipped since 1.0.3, live in 1.0.6); no test ids before this writeup |
@@ -196,9 +183,9 @@ line 66). Potion buckets and tipped arrows on these machines: [potion_buckets.md
   mixer and the IE Mixer only convert splash (vanilla's rule). Keep the Refinery as the shortcut, or drop its
   regular -> lingering recipes.
 - **F3. Placeholder reagents:** Magic Resistance (amethyst shard, `potions.js` line 72) and Luck (four-leaf clover,
-  line 86). In [TODO](todo/TODO.md) `potions/potions #4`.
+  line 86). In [TODO](todo/todo.csv) `potions/potions #4`.
 - **F4. `TEMP diagnostic` log on every bundle drain** (`PotionFluidHandlerMixin` line 62). One INFO line per bundle
-  emptied. In [TODO](todo/TODO.md) `tooling/patchermod-cleanup #1`; delete it.
+  emptied. In [TODO](todo/todo.csv) `tooling/patchermod-cleanup #1`; delete it.
 - **F5.** FIXED 2026-10-19 (javadoc names `potions.js` part 3). **Stale doc:** `DragonBreathBrewing`'s javadoc says the item dragon's breath mixes are stripped by
   `kubejs/startup_scripts/changes/dragon_breath.js`; there is no such file, it's `potions.js` part 3.
 - **F6.** FIXED 2026-10-27 ([pack_hygiene.md](pack_hygiene.md) 3.3 finding 13, TODO `tooling/conventions #1`, PH-07). **Raw `e.custom` in `potion_bottling.js`.** Bottling, filling and emptying are hand-written JSON, against the

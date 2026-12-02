@@ -1,6 +1,6 @@
 # recipes / materials: implementation brief
 
-Written 2026-10-21 from [TODO](../todo/TODO.md) `# recipes`, Sub `materials` (rows #1 to #3, all scratchpad items).
+Written 2026-10-21 from [TODO](../todo/todo.csv) `# recipes`, Sub `materials` (rows #1 to #3, all scratchpad items).
 There is no feature writeup for this subfamily yet. Proposal: a new `feature_writeup/recipes_materials.md` (prefix
 `RS-`, unused so far) in the layout of the other recipe writeups, linked from [recipe_progression.md](../recipe_progression.md)
 as the sixth per-folder writeup. The code would be one new server file, `kubejs/server_scripts/other/merges.js`.

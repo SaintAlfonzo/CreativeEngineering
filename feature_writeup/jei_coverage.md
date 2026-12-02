@@ -6,20 +6,6 @@ that no recipe describes. Each gap gets a suggested fix so the list can be worke
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=0c6a395f00b4 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 7 open TODO rows (Planned 2, Testing 5), 2 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `jei/jei-coverage #2` | Planned | C | Part 2, rest of part 3 |
-| `jei/jei-coverage #30` | Planned | C | JEI `@` shortcuts, starting with `@mca` |
-| `jei/jei-coverage #1` | Testing | C P | Part 1 fixes (hidden crafting recipes) |
-| `jei/jei-coverage #4` | Testing | C P | Bulk recipe sets on their own pages |
-| `jei/jei-coverage #15` | Testing | C | Better JEI screens for Vintage Delight |
-| `jei/jei-coverage #24` | Testing | C P | Update the JEI arrow in potion tipping, seasoning and potion buckets |
-| `jei/jei-coverage #29` | Testing | C | Maple bacon and cookies missing from JEI |
-<!-- generated:status_index end open_work -->
-
 | Part | Scope | Status |
 |---|---|---|
 | 1 | Crafting-table recipes JEI hides | Catalog DONE (refreshed 2026-10-22). Fixes BUILT 2026-10-22: cycling pages for 61 recipes, AE2 facades hidden (Creative Common, not in `mods/` yet; JC-06 to JC-20) |
@@ -385,7 +371,7 @@ the portal and campfire rows are info pages.
 
 | Source | What a player can't find out now |
 |---|---|
-| **Pack** (Backported Vinery) | which grape type grows where: bush vs stem vs vine, soil and biome. **Wanted first** (scratchpad 2026-10-21), [TODO](todo/TODO.md) `alcohol/vineryport #23` |
+| **Pack** (Backported Vinery) | which grape type grows where: bush vs stem vs vine, soil and biome. **Wanted first** (scratchpad 2026-10-21), [TODO](todo/todo.csv) `alcohol/vineryport #23` |
 | **Pack** (Incubation Additions) + Incubation | which bird lays into which nest (hay, twig, emu, duck, goose); egg on empty nest; hoppers under nests |
 | **Pack** (`StemExtraFruit`) | melon, pumpkin, hamimelon stems grow up to 4 fruit, with waits |
 | Geode Forge | budding lapis, redstone, emerald, diamond, quartz, glowstone, gold, prismarine, echo, celestite... -> clusters -> shards |
@@ -546,16 +532,16 @@ Allow list from OrphanTabs.DEFAULTS (config not written yet): 5 items. Sources: 
 Briefs: [briefs/jei_jei-coverage.md](briefs/jei_jei-coverage.md). World-tab rows of this batch are in
 [jei_world_tabs.md](jei_world_tabs.md).
 
-- [TODO](todo/TODO.md) `jei/jei-coverage #14`: Miner's Delight soup cups have no JEI recipe. They come from a Java conversion table
+- [TODO](todo/todo.csv) `jei/jei-coverage #14`: Miner's Delight soup cups have no JEI recipe. They come from a Java conversion table
   (`cup_conversion/default_conversions.json`), not a recipe type. Describe the conversion or hide the cups; the jar is the
   old 1.1.2 (see `largecontent/mod-additions #7`), so do it after that row. Open: keep or remove.
-- [TODO](todo/TODO.md) `jei/jei-coverage #15`: Vintage Delight machines. The port ships only the Fermenting (Pickling Jar) category; the Cheese Mold, salt growth
+- [TODO](todo/todo.csv) `jei/jei-coverage #15`: Vintage Delight machines. The port ships only the Fermenting (Pickling Jar) category; the Cheese Mold, salt growth
   and the jam type have none. List what shows today from a `/dumprecipes` of the loaded jar, then add a page per type the
   player cannot guess ([vintage_delight.md](vintage_delight.md) 2.3).
-- [TODO](todo/TODO.md) `jei/jei-coverage #24`: BUILT 2026-10-26: the Tipped Arrows, Potion Buckets (`RowPagesCategory`) and Seasoning
+- [TODO](todo/todo.csv) `jei/jei-coverage #24`: BUILT 2026-10-26: the Tipped Arrows, Potion Buckets (`RowPagesCategory`) and Seasoning
   (`SeasoningCategory`) pages draw the Feast Plating / world-tab arrow (sprite 82,128, 24 x 17) from one helper,
   `compat/jei/JeiArrow`, which Feast Plating and the world tabs use too; outputs moved right by 2 px. JC-30.
-- [TODO](todo/TODO.md) `jei/jei-coverage #7`: BUILT 2026-10-26: fluid amounts in every JEI tank (any mod's category, and the pack's)
+- [TODO](todo/todo.csv) `jei/jei-coverage #7`: BUILT 2026-10-26: fluid amounts in every JEI tank (any mod's category, and the pack's)
   are drawn on a curve, `config/creativeengineering-common.toml` `[jei] fluidAmountScale` = `LOG` (default), `SQRT` or
   `LINEAR` (JEI's own). Creative Common `mixin/JeiFluidTankScaleMixin` on JEI 11.8.1's `FluidTankRenderer` fill height,
   curve in `compat/jei/FluidTankScale`. In a 1000 mB tank (16 px): LOG 10 mB 6 px, 250 mB 13 px, 500 mB 14 px; SQRT 2,

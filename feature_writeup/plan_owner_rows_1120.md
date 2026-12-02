@@ -2,10 +2,6 @@
 
 > **Status 2026-12-01: closed.** G0 to G6 built 2026-11-21, G7 tooling 2026-11-22. Open: farming/crops #3 gap fixes (wait on a /dumpall), gingerbread furnace and smoker recipes, water plants in Botany Pots, vanilla fungus gating. Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (24); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
-<!-- generated:status_index begin open_work sha1=efddb3fec17c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 6 Complete.
-<!-- generated:status_index end open_work -->
-
 Status: **G0 to G6 built and installed 2026-11-21, G7 tooling built 2026-11-22** (the Quark list and tag fixes wait for the owner's `/dumpall`; `farming/crops #3` log lists what is left). Per-row state is in the TODO rows. The owner picked 28 TODO rows on 2026-11-20 (chat), mostly small ones. The
 premise checks came from three read-only passes on 2026-11-20, and the owner answered the open items in four
 AskUserQuestion rounds the same day. Status lives in the TODO rows; this plan holds the rulings, the lanes and the order.

@@ -3,10 +3,6 @@
 
 > **Status 2026-12-01: closed.** Row text and driver built; R7 rerun open (partly superseded by the r1201 reruns). generators-and-tests #26 waits on new driver keys. Open rows moved to [plan_combined_bugfixes.md](plan_combined_bugfixes.md) (3); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
-<!-- generated:status_index begin open_work sha1=cb64297e441c -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 4 Complete.
-<!-- generated:status_index end open_work -->
-
 Status: **row text and driver built; R7 rerun open** (2026-11-18). R1, R2, R5, R6 and the R3 drops, rewrites and
 upgrade section (UPG.qb) are done, the R4 driver keys are built and their rows converted, and the driver follow-ups are
 built (section 8). Left: the R7 rerun (owner says when), and three rows the driver still can not express (DEP-09b,

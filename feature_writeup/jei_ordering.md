@@ -7,18 +7,6 @@ investigation found in JEI 11.8.1.1034 / KubeJS 1902.6.2 / JEED 2.1.4 / JEI Mult
 
 ## 0. Status
 
-<!-- generated:status_index begin open_work sha1=f0ce295fea48 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (In Progress 2, Testing 3), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `jei/jei-ordering #2` | In Progress | C | Fill the tree |
-| `jei/jei-ordering #6` | In Progress | C | Equipment family: sort order and unlisted equipment |
-| `jei-ordering #9` | Testing | C | Oxidized copper family: plain Create copper items stay in place, every oxidized or waxed state in its own family (NBT-aware tree entry) |
-| `jei/jei-ordering #1` | Testing | C P | Pack ingredient order steps 1 to 3 |
-| `jei/jei-ordering #5` | Testing | C~ P | Pack JEI order never reaches Creative Common |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Goals (this file) | written 2026-10-18 |

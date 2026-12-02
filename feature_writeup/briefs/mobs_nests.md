@@ -1,6 +1,6 @@
 # mobs / nests: implementation brief
 
-Written 2026-10-21 from [TODO](../todo/TODO.md) `# mobs`, Sub `nests`. Feature writeup: [nests.md](../nests.md)
+Written 2026-10-21 from [TODO](../todo/todo.csv) `# mobs`, Sub `nests`. Feature writeup: [nests.md](../nests.md)
 (test prefix `NE-`, highest id in use NE-14). Mod source: `development/incubationAdditions/` (Incubation Additions
 1.0.0, `incubation_additions`, GPLv3). It extends Incubation 3.0.1 (Team Abnormals, **Abnormals License 1.0**, text
 in [mooblooms.md](../mooblooms.md) 4.0).

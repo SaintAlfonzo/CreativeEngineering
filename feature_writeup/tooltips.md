@@ -4,22 +4,6 @@ Test prefix **TT-** · Last updated **2026-11-02** · Overall status **DEPLOYED 
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=a52d9c66c451 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 9 open TODO rows (Planned 2, Testing 7), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `ui/tooltips #2` | Planned | C | Tooltips to add (items) |
-| `ui/tooltips #3` | Planned | C | Tooltips to add (mods) |
-| `alcohol/vineryport #16` | Testing | C~ P | Vinery tooltips |
-| `blocks/framed-and-decor #2` | Testing | CQ-TT-06 | Copycat resource pack keeps the framed block name |
-| `tooltips #19` | Testing | C | Food tooltip order (Raspberry Pie pass): AppleSkin hunger and saturation at the top (option: saturation on its own line), Quark shank row removed (config first), diversity line before Quark's saturation word |
-| `tooltips #21` | Testing | C | Duplicate mod name line in item tooltips (Sapling / Minecraft / Pottable / Minecraft) |
-| `ui/tooltips #4` | Testing | C~ P | AppleSkin bars in more screens |
-| `ui/tooltips #5` | Testing | C | Large tooltips run off the bottom |
-| `ui/tooltips #12` | Testing | C | Growth season tooltip on tree fruits |
-<!-- generated:status_index end open_work -->
-
 The pack's tooltip layer adds about 455 hand-written lines, removes or rewrites lines other mods ship,
 and draws the lines for the pack's own frameworks (armor effects, tool effects, shields, potion
 buckets, walk speed). Anything that changes a tooltip gets recorded here; the feature it describes
@@ -390,7 +374,7 @@ Hover items in JEI or the inventory. BlockRunner's Speed Multiplier line is off 
 - [] Cans- Needs appleskin mixin. (shanks, saturation, of single meal, standard appleskin render) x(number of meals in can)
 - [] Chalk- Right click to mark block w/ arrow, hold right click to change mark (Chalk 1.6.4 code: it is sneak + right-click that opens the symbol picker; plan in [briefs/ui_tooltips.md](briefs/ui_tooltips.md))
 - [] Pretty Pipes- Use pipe wrench w/ block in off-hand to add cover
-- [x] Lunchboxes- number of slots: `Slots: N` under the name, BUILT 2026-10-29 (Creative Common `lunchbox/LunchboxTooltip`, [lunchboxes.md](lunchboxes.md) LB-02; scratchpad 2026-10-21, [TODO](todo/TODO.md) `ui/tooltips #2`)
+- [x] Lunchboxes- number of slots: `Slots: N` under the name, BUILT 2026-10-29 (Creative Common `lunchbox/LunchboxTooltip`, [lunchboxes.md](lunchboxes.md) LB-02; scratchpad 2026-10-21, [TODO](todo/todo.csv) `ui/tooltips #2`)
 - [] AE2 cables- how to make covers, once the covers are hidden from JEI (scratchpad 2026-10-21, `jei/jei-coverage #3`)
 - [] Flower pots- a label on every pot, every pot distinct (scratchpad 2026-10-21, `blocks/framed-and-decor #6`)
 

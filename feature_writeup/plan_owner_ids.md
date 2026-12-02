@@ -2,21 +2,6 @@
 
 > **Status 2026-12-01: closed.** Built 2026-11-07; SQ-IDS-01 and -02 PASS (r1114, again r1130w2); client rows CQ-IDS wait on the game. Combined with plan_cd_namespace.md. Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (6), [plan_combined_compat.md](plan_combined_compat.md) (2); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
-<!-- generated:status_index begin open_work sha1=f2ab195651d3 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 8 open TODO rows (Planned 1, Testing 7), 3 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `creativesplit/deps #27` | Planned | S C | Audit leftovers: soft Java references, assets, pack files naming Creative jars |
-| `creativesplit/audit #1` | Testing | none | Audit patcherMod and the pack folders for the split: carve Engineering, Equipment, Worldgen, Compat, Calendar, Devtools (and CD / CB rows) first, the remainder becomes Creative Common |
-| `creativesplit/deps #26` | Testing | S | Data that names an optional mod sits behind a guard (audit) |
-| `creativesplit/ids #23` | Testing | S+ C | Ids that name the wrong owner jar: event subscriber mod ids, WTHIT plugin and option ids, JEI plugin uids and category ids, network channels; `ce` / `CE` commands, classes, member mod ids and constants outside Engineering |
-| `creativesplit/ids #24` | Testing | S~ C P | Creative Delight content to the `creativedelight` namespace |
-| `creativesplit/ids #25` | Testing | S+ C P | Other jars to their own namespaces |
-| `creativesplit/namespace #13` | Testing | S~ | Move Creative Common's data to the `creativecommon` namespace; meal tooltips to CD, two fixes to Compat, Curios slots to Equipment |
-| `creativesplit/regression #14` | Testing | S~ C | Feature regression of every Creative jar after the split |
-<!-- generated:status_index end open_work -->
-
 Status: BUILT 2026-11-07 (all of section 5; nine jars built, NOT installed, not booted, not tested). TODO row
 `creativesplit/ids #23`. What was done and where it differs from this plan: section 8. Old names below are the audit
 record and stay as written.

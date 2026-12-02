@@ -1,6 +1,6 @@
 # ui / names: implementation brief
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# ui`, Sub `names` (row 6 open; rows 1 to 5 Testing).
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# ui`, Sub `names` (row 6 open; rows 1 to 5 Testing).
 Feature writeup: [names.md](../names.md) (test prefix `NM-`, last id NM-13).
 
 ## Scope and order

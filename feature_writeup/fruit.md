@@ -7,14 +7,6 @@ Fruits Delight's own fixes: [fruits_delight.md](fruits_delight.md).
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=04801e4eaaf6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Planned 1), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `fruit #5` | Planned | S P | Move Rage Aura off mango to another food (ghost pepper candidate) |
-<!-- generated:status_index end open_work -->
-
 - Fruits: `#forge:fruits` holds 27 items; the food catalog's `raw/fruit` type 44 ([food_catalog.md](food_catalog.md)).
 - Effects: a fruit's effect is its Fruits Delight jam and jello effect; 10 fruits (grapes as one) have none (section 3).
 - Lengths scale by food form, not fruit count (section 3.1).

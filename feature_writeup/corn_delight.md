@@ -3,7 +3,7 @@
 **BUILT 2026-10-25; Shipped in 1.1.03 (deployed to server and players 2026-10-26); scratch SQ-CORN-00 to -03, -05 to -07 PASSED (r1101 boot, r1102b 2026-11-02), SQ-CORN-04 (knife Corncob) open: a console `/loot ... mine` has no player for LootJS `matchMainHand`, needs a fake-player break; CORN-01 to CORN-11 not run in game.** Owner decisions are in section 2, what was built and where in section 5; the rest of the 1.2.11 diff is not taken (section 3). Open: Corn Delight 1.0.3's `village_house` and `shipwreck_loot` loot modifiers never load: the two modifiers name `mmlib:add_loot_table`, but the installed Mysterious Mountain Lib 1.2.3 registers its serializer as `mysterious_mountain_lib:add_loot_table` (`GLMRegistry`, mod id `mysterious_mountain_lib`), so `latest.log` warns `Could not decode GlobalLootModifier ... corn_delight:village_house` / `shipwreck_loot` (deep scan 2026-11-02; the earlier "mmlib not in the pack" was wrong) (found 2026-10-26, TODO `largecontent/mod-additions #31`). Installed: `corn_delight-1.0.3-1.19.2.jar` (`mods/`, `server_mods/`), 1.19.2, needs Mysterious Mountain
 Lib (installed 1.2.3). Evaluated 2026-10-25 against `devmods/checkNewerVersionForContent/corn_delight-1.2.11-1.20.1.jar`
 (1.20.1 / Forge, needs FD 1.3.2 and MML 1.5.15), method in [devmods_evaluation.md](devmods_evaluation.md) section 1.
-Both jars unpacked in `DecompiledMods/`. Plan row: `largecontent/mod-additions #24` in [todo/TODO.md](todo/TODO.md).
+Both jars unpacked in `DecompiledMods/`. Plan row: `largecontent/mod-additions #24` in [todo/TODO.md](todo/todo.csv).
 Config: `config/corn_delight-common.toml`.
 
 **Licence:** MIT in both jars. Code and art from 1.2.11 can be reused with the notice kept.
@@ -13,15 +13,6 @@ from corn milling and crushing, Classic Corn Dog carried over, corn trades for f
 villager food pool. Village corn farms are handled elsewhere. Nothing else from 1.2.11.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=10ba90fa838b -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `largecontent/mod-additions #31` | Planned | S | Corn Delight chest loot never loads |
-| `largecontent/mod-additions #24` | Testing | S+ C P T | Corn Delight 1.2.11 changes on the installed 1.0.3 |
-<!-- generated:status_index end open_work -->
 
 ## 1. How it was read
 
@@ -163,7 +154,7 @@ Open:
 
 ## Owner notes (scratchpad 2026-11-09)
 
-Rows in [TODO](todo/TODO.md) `farming/crops #47` to `#51`. Status checked 2026-11-09:
+Rows in [TODO](todo/todo.csv) `farming/crops #47` to `#51`. Status checked 2026-11-09:
 
 - Rename Maize to Corn: not started (`corn_delight:corn` still displays Maize).
 - Drop rates, wanted: corn cob 75% when cutting corn, kernels from corn cutting 6, cob milling 3 [4], cob cutting 2, wild corn identical in every process, husk 20% on harvest. Built: cob cutting 2 and mortar 3 kernels; cutting corn gives 4 kernels and a husk at 75%; machines still give 4; harvest husk not built.

@@ -17,14 +17,6 @@ owner asks for it by name. Upstream bugs are fixed (3.6).
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=251918455d75 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (In Progress 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `largecontent/mod-additions #34` | In Progress | S C P T | Integrate Cozy's Improved Cats; settle its conflicts with Domestication Innovation |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Cozy inventory (11 items incl. 2 block items, 2 blocks with block entities, 1 entity, 2 menus, 2 recipe serializers, 1 fishing loot modifier, 1 biome modifier, 45 recipe files, 6 tags, 72 advancement files / 24 criteria, 6 commands, 22 + 2 mixins) | section 3 | reference, from the jar and decompiled code |

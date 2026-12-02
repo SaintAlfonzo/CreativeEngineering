@@ -8,46 +8,9 @@ names, and the machine runs of MG-18 / MG-19. Coffee (2.8, built, scratch server
 Swap lists (section 6, TODO `creativedelight/swappers #2`, `#3`): CD merges moved into `swaps/merges_*.json` and the Java world half built 2026-11-02; Creative Common 1.1.08 installed 2026-11-02 23:20 and the CD jar 2026-11-02 23:16 (again 2026-11-03 00:08), not booted (SQ-SWP-01 to -08, queue section SQ-CDJ6).
 
 One item is purged and the survivor takes over everything it did: recipes, tags, loot, and any copy that still
-reaches a player. Open merges are in [todo/TODO.md](todo/TODO.md) family `merges` (plans: section 5), plus `food/drinks #3`.
+reaches a player. Open merges are in [todo/TODO.md](todo/todo.csv) family `merges` (plans: section 5), plus `food/drinks #3`.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=dc8a5bddb61d -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 30 open TODO rows (In Progress 7, Testing 23), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `merges/baking #1` | In Progress | S C P T | Stackable pancakes |
-| `merges/dishes #5` | In Progress | S C P | Merge cheesy pastas |
-| `merges/dishes #8` | In Progress | S C P | Pizza and quiche |
-| `merges/dishes #10` | In Progress | S P T | Burger audit and loaded burger |
-| `merges/materials #1` | In Progress | S C P | Merge cardboard |
-| `merges/materials #2` | In Progress | S C P | Merge rope |
-| `merges/materials #4` | In Progress | S P | Crate and bag merge |
-| `merges/dishes #1` | Testing | S+ C P | Fish and chips |
-| `merges/dishes #2` | Testing | S+ C P | Mashed potatoes: split, not merged |
-| `merges/dishes #3` | Testing | S+ C P | Stuffed peppers: remove Veggies Delight's |
-| `merges/dishes #4` | Testing | S+ C P | Merge potato salad |
-| `merges/dishes #6` | Testing | S+ C P | Merge Caesar salads |
-| `merges/dishes #7` | Testing | S+ C P | Merge nut butter and nut mash |
-| `merges/dishes #9` | Testing | S+ C P | Merge kimchis |
-| `merges/dishes #11` | Testing | S+ C P | Drop fish tempura |
-| `merges/drinks #1` | Testing | S+ P | Dandelion juice and tea |
-| `merges/fruit #1` | Testing | S+ C P | Merge cantaloupe and hami melon |
-| `merges/fruit #2` | Testing | S P | Apple (define) and the green apple source |
-| `merges/materials #3` | Testing | S C P | Rotten flesh: own prepared block and flesh |
-| `merges/mobs #1` | Testing | S+ P | Merge monkeys |
-| `pack/server #20` | Testing | S+ P | Item merge swap passes in the recipe event |
-| `textures/merges #1` | Testing | C P | Potato salad texture |
-| `textures/merges #2` | Testing | C P | Caesar salad texture |
-| `textures/merges #3` | Testing | C P | Nut butter sandwich texture |
-| `textures/merges #4` | Testing | C P | Kimchi texture |
-| `textures/merges #6` | Testing | C P | Pancake recolours |
-| `textures/merges #7` | Testing | C P | Hami melon popsicle texture |
-| `textures/merges #8` | Testing | C P | Cardboard textures |
-| `textures/merges #9` | Testing | C P | Prepared rotten flesh texture |
-| `ui/names #9` | Testing | C P | Cantaloupe renames |
-<!-- generated:status_index end open_work -->
 
 ## 1. How a merge works
 
@@ -657,7 +620,7 @@ Probes `tools/item_merges_probe/merge_probe.js` (`/mgtest`, `/mgpf`) and `merge_
 
 ## 5. Planned merges (scratchpad 2026-10-27)
 
-Owner list, moved out of the scratchpad on 2026-10-27. Tracked in [todo/TODO.md](todo/TODO.md) family `merges`
+Owner list, moved out of the scratchpad on 2026-10-27. Tracked in [todo/TODO.md](todo/todo.csv) family `merges`
 (subfamilies `baking`, `dishes`, `drinks`, `fruit`, `materials`, `mobs`); plans in [briefs/](briefs/README.md)
 `merges_*.md`. Nothing here is built yet except where marked. "Survivor" means the item that stays; the purged ids go
 through `global.itemMerges` (section 1). Abbreviations: VD = Veggies Delight, MD = More Delight, PC = PneumaticCraft.

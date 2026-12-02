@@ -1,6 +1,6 @@
 # gear / archery: implementation brief
 
-Written 2026-10-21 from [TODO.md](../todo/TODO.md) `# gear`, Sub `archery`; updated 2026-10-31 (brief sweep).
+Written 2026-10-21 from [TODO.md](../todo/todo.csv) `# gear`, Sub `archery`; updated 2026-10-31 (brief sweep).
 Feature writeup: [archery.md](../archery.md) (test prefix `AR-`, last id AR-18).
 
 ## Scope and order

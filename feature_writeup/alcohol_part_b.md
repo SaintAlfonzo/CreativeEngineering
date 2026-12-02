@@ -9,23 +9,6 @@ jars as resource donors, 4.8)**
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=cb1e0862a893 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 10 open TODO rows (Planned 3, In Progress 1, Testing 6), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `alcohol/vineryport #3` | Planned | S C P T | Wine effect reshuffle (7.4) |
-| `alcohol/vineryport #4` | Planned | none | Upstream jars on publish |
-| `alcohol/vineryport #5` | Planned | C | I25 tool reruns and `#missing` models |
-| `merges/materials #4` | In Progress | S P | Crate and bag merge |
-| `alcohol/vineryport #1` | Testing | S~ C~ P | Vinery 1.5.5 port |
-| `alcohol/vineryport #2` | Testing | S~ C~ P | Decisions built with the recommendation |
-| `alcohol/vineryport #9` | Testing | S C P T | Grape stomping: 12 grapes, 4 stomps, 4 bottles |
-| `alcohol/vineryport #14` | Testing | S+ C P | Vinery village houses |
-| `alcohol/vineryport #27` | Testing | S+ C P | Jellie Wine: the enchanted golden apple set |
-| `ui/effects #3` | Testing | C P | Merge backported effect descriptions with JEED |
-<!-- generated:status_index end open_work -->
-
 **README index entry, moved here 2026-11-16 (owner ruling D6).** Feature: Alcohol: Vinery backport (Fabric 1.5.5 / MC 1.21.1 -> Forge 1.19.2 as Backported Vinery: juice-level barrel, 2-stage apple press, storage/cellar wine aging, new effects, cherry -> dark_cherry rename, removed blocks, Foundation subset, 75 migration issues; the 1.3.10 old-world conversion was removed 2026-10-27, the winemaker spawner moved into the port). Status: port `-01` DEPLOYED with 1.0.7 (replaces Vinery 1.3.10 + doapi; hotfix for the grass slab crash); `-02` with B7 and section 10 DEPLOYED with 1.0.8 (not tested in game); D3-D5, D7-D10, D12 built with the recommendation; `-03` (10.9 to 10.19: sizes, racks, box looks, tooltips, hopper jams; wines eat as rotten food, section 11) then `-04` (village houses in vanilla villages, section 13) DEPLOYED with 1.1.01, `-05` to the client with 1.1.04; VB-73, VB-74, VB-81 to VB-83, VB-87 to VB-89, VB-91 PASSED 2026-10-20, the rest of VB-01 to VB-94 pending
 
 | Part | Status |
@@ -1342,7 +1325,7 @@ Audited 2026-10-19 with bottle sizes and racks: [storage_audit.md](storage_audit
 ### 7.15 Next asks (scratchpad 2026-10-21)
 
 - **Cellar mechanic:** audit how wine storage actually ages (cellar / sunny, cold / warm, 10.13) and write it up where
-  players see it (guide book, tooltip or JEI). [TODO](todo/TODO.md) `alcohol/vineryport #22`.
+  players see it (guide book, tooltip or JEI). [TODO](todo/todo.csv) `alcohol/vineryport #22`.
 - **JEI tab for grape planting types:** which grapes grow where. `alcohol/vineryport #23`.
 - **Apple cider merge:** merge the apple ciders (Farmer's Delight, Farmer's Respite). Vinery's Apple Cider is a wine and
   alcoholic (section 11), the other two aren't, so the merge has to pick which one survives. `food/drinks #3`.

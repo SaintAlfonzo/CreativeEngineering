@@ -6,10 +6,6 @@ Test prefix `GSH-`. TODO `gameplay/misc #22`; plan [plan_wood_bucket_batch_1121.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=82c9ec667fb6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 0 open TODO rows (none), 1 Complete.
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Global loot modifier `creativecompat:glass_shards` (Creative Compat `loot/GlassShardsModifier`) | BUILT 2026-11-21 (Creative Common); moved to Creative Compat 2026-11-24 |

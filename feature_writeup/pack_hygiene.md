@@ -6,15 +6,6 @@ version handling between in-tree pieces that always ship together.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=7b1cbdf07229 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 2 open TODO rows (Planned 1, Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `tooling/conventions #8` | Planned | S | Pack hygiene: open findings |
-| `tooling/conventions #9` | Testing | S P | Pack hygiene: owner batch 2026-10-27 |
-<!-- generated:status_index end open_work -->
-
 | Part | Status |
 |---|---|
 | Audit (2026-10-27, read-only, whole repo) | DONE: 55 findings in 12 groups |

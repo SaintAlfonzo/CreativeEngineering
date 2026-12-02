@@ -3,7 +3,7 @@
 **BUILT 2026-10-25 (Creative Delight 1.0.0 + patcherMod 1.1.03, installed in `mods/`); Shipped in 1.1.03 (deployed to server and players 2026-10-26); scratch (deep scan 2026-11-02): SQ-RSP-01 to -04, -09 to -11, -13 PASSED (r1101, r1102b), -05 to -07, -12, -15 open (probe could not load the Kettle; pot drop unproven), -08 needs a player, -14 not run; CQ-RSP-01 and RSP- rows not run in game.** Installed: `FarmersRespite-1.19-2.0.jar` (`mods/`, `server_mods/`, `development/creativeCommon/libs/`), 1.19.2.
 Evaluated 2026-10-25 against `devmods/checkNewerVersionForContent/farmersrespite-1.20.1-2.1.2.jar` (1.20.1 / Forge, mods.toml
 says `1.20.1-2.1`), method in [devmods_evaluation.md](devmods_evaluation.md) section 1. Both jars unpacked in `DecompiledMods/`.
-Plan row: `largecontent/mod-additions #21` in [todo/TODO.md](todo/TODO.md).
+Plan row: `largecontent/mod-additions #21` in [todo/TODO.md](todo/todo.csv).
 
 **Licence:** All Rights Reserved (owner-supplied 2026-10-25; both jars' `mods.toml` say MIT). Do not port 2.1 code or art; data facts
 can be rewritten in our own scripts.
@@ -13,18 +13,6 @@ drink fluids, GUI transfer boxes, pipes, right-click fill / drain and Create fil
 fix, two cake-slice effect changes and a death-message fix (section 2).
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=ed78a514cd50 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 5 open TODO rows (Testing 5), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `food/drinks #12` | Testing | S+ P | Spout filling for Kettle drinks and the water cup fails to load |
-| `food/drinks #16` | Testing | S P T | Kettle brews too fast |
-| `largecontent/mod-additions #21` | Testing | S~ C P T | Farmer's Respite 2.1.2 changes on the installed 2.0 |
-| `mod-updates #2` | Testing | S | Farmer's Respite kettle recipe count 95 vs 84 expected |
-| `ui/misc #6` | Testing | C | Shrink the Farmer's Respite fluid bar |
-<!-- generated:status_index end open_work -->
 
 ## 1. How it was read
 
@@ -65,7 +53,7 @@ Items marked **(detail)** are my reading of the notes where they were short; cor
 | K11 | **Tooltip and WTHIT:** the Kettle item tooltip lists the stored fluid and level (replaces the stored-drink line in `KettleMealTooltipMixin`); the WTHIT block line shows the fluid name and "n / 4" next to the brew progress and the existing "Holding" leftover lines ([wthit_lines.md](wthit_lines.md) 2.9) |
 | K12 | **Water cup filling:** Create filling and emptying for `miners_delight:water_cup` (cup <-> 250 mB water). The earlier "skip, no cup" no longer applies: the Miner's Delight backport has the cup (`MDItems.WATER_CUP`) |
 
-Interplay with the open plan: [TODO.md](todo/TODO.md) `food/drinks #7` (6 ingredient slots) and `#8` (juice / tea rule) now build on
+Interplay with the open plan: [TODO.md](todo/todo.csv) `food/drinks #7` (6 ingredient slots) and `#8` (juice / tea rule) now build on
 this tank instead of the item-slot design; the plan row needs a pass once K1 to K12 are built. Teas in both Kettle and pot stay "Kettle is
 2x as efficient" through K2 plus the cheaper ingredient count, not through yield.
 

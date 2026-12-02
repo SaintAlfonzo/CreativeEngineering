@@ -20,27 +20,6 @@ This file has four parts:
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=ab8e292ee1a5 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 14 open TODO rows (Planned 3, Pinned 1, In Progress 2, Testing 8), 1 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `dishes/meals #35` | Planned | S C P | Steak and broccoli sides |
-| `mobs/tweaks #13` | Planned | S P | Mob food overhaul |
-| `textures/food #2` | Planned | C P | Retexture cauliflower soup |
-| `ports/culturalport #1` | Pinned | S C P | Cultural Delights as a possible addition |
-| `baking/baked-goods #17` | In Progress | S C P | Dough unification |
-| `dishes/meals #33` | In Progress | S+ C P | Potato noodles become creamy gnocchi |
-| `creativedelight/members #30` | Testing | S+ C P | Fold the remaining Veggies Delight overlaps into their food families |
-| `dishes/ingredients #20` | Testing | S~ C P | Sweet potato slices |
-| `dishes/ingredients #21` | Testing | S+ C P | Potato and sweet potato compatibility |
-| `merges/dishes #1` | Testing | S+ C P | Fish and chips |
-| `merges/dishes #2` | Testing | S+ C P | Mashed potatoes: split, not merged |
-| `ports/veggiesport #1` | Testing | S~ C P | Veggies Delight backport and integration |
-| `ports/veggiesport #3` | Testing | C P | Upstream 1.9.3 carry-over |
-| `ports/veggiesport #4` | Testing | S+ C P | Mature dandelion: grows from a Dandelion on rich soils, shears or a knife revert it |
-<!-- generated:status_index end open_work -->
-
 | Part | Where | Status |
 |---|---|---|
 | Mod inventory (7 crops, 8 wild plants, 72 items, 29 blocks, 215 recipe files, worldgen, loot, village houses, trades, mob food, config) | §2 | reference 2026-10-22, from `VeggiesDelight-1.20.1-1.9.2.jar` |
@@ -493,25 +472,25 @@ Not ported now; kept in the source jar for when either mod comes in.
 
 ### 5.4 Planned from the scratchpad (2026-10-24)
 
-Rows added to [TODO](todo/TODO.md) on 2026-10-24; nothing is built. Plans: [dishes_ingredients](briefs/dishes_ingredients.md),
+Rows added to [TODO](todo/todo.csv) on 2026-10-24; nothing is built. Plans: [dishes_ingredients](briefs/dishes_ingredients.md),
 [dishes_meals](briefs/dishes_meals.md), [baking_baked-goods](briefs/baking_baked-goods.md),
 [ports_veggiesport](briefs/ports_veggiesport.md). No tests are drafted until a row is built.
 
-- [TODO](todo/TODO.md) `baking/baked-goods #17` (folded): the dough unification also gives each dough a texture and a recoloured
+- [TODO](todo/todo.csv) `baking/baked-goods #17` (folded): the dough unification also gives each dough a texture and a recoloured
   dough block (`baking/baked-goods #27`). Open: which doughs stay distinct. Note `dishes/meals #32` removes the mhadjeb, so
   the "uncooked mhadjeb stays" rule above ends.
-- [TODO](todo/TODO.md) `dishes/ingredients #20`: a cut sweet potato gives 3 sweet potato slices (a new item; the potato slice is
+- [TODO](todo/todo.csv) `dishes/ingredients #20`: a cut sweet potato gives 3 sweet potato slices (a new item; the potato slice is
   Rustic Delight's). Built 2026-11-01 as the Sliced Sweet Potato (5.6).
-- [TODO](todo/TODO.md) `dishes/ingredients #21`: recipes that take a potato also take a sweet potato, and the cooked and sliced
+- [TODO](todo/todo.csv) `dishes/ingredients #21`: recipes that take a potato also take a sweet potato, and the cooked and sliced
   forms. Open: which recipes.
-- [TODO](todo/TODO.md) `textures/food #2`: new cauliflower soup texture.
-- [TODO](todo/TODO.md) `dishes/meals #33`: potato noodles renamed Creamy Gnocchi (milk, gnocchi, onion or garlic, either may be
+- [TODO](todo/todo.csv) `textures/food #2`: new cauliflower soup texture.
+- [TODO](todo/todo.csv) `dishes/meals #33`: potato noodles renamed Creamy Gnocchi (milk, gnocchi, onion or garlic, either may be
   pickled); cutting potato dough and sweet potato dough gives gnocchi. There is no potato dough item today.
-- [TODO](todo/TODO.md) `dishes/meals #34`: fries from any potato slice, sweet potato slices included (the fries recipe already
+- [TODO](todo/todo.csv) `dishes/meals #34`: fries from any potato slice, sweet potato slices included (the fries recipe already
   reads `#forge:sliced_potato`; the work is the slice item).
-- [TODO](todo/TODO.md) `dishes/meals #35`: steak and broccoli accepts rice, mashed potatoes, any baked potato plus a bowl, and other
+- [TODO](todo/todo.csv) `dishes/meals #35`: steak and broccoli accepts rice, mashed potatoes, any baked potato plus a bowl, and other
   baked veggies plus a bowl.
-- [TODO](todo/TODO.md) `merges/dishes #1 to #3` (folded): merge fish and cod and chips (marked merge M1 above).
+- [TODO](todo/todo.csv) `merges/dishes #1 to #3` (folded): merge fish and cod and chips (marked merge M1 above).
 
 ### 5.5 Built 2026-10-25: mhadjeb removed, gnocchi (TODO `dishes/meals #32`, `#33`)
 

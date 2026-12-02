@@ -7,14 +7,6 @@ blocks the pack has, with no new structure, structure set or biome change.
 
 ## 0. At a glance
 
-<!-- generated:status_index begin open_work sha1=2fbdbf5701c6 -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 0 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `skyvillages #1` | Testing | S~ C P | Sky Villages addon support (Brewin, Vinery, Farmer's Delight) |
-<!-- generated:status_index end open_work -->
-
 ## 1. What is there (read 2026-10-30)
 
 - Sky Villages is a datapack in `kubejs/data/skyvillages/` (ported 2026-09-27 from

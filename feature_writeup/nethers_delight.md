@@ -6,19 +6,11 @@ save) not run; not played** (section 4.9; deep scan 2026-11-02): Nether's Deligh
 `repackedNethers` with the 4.0 carry-overs. Two jars were dropped into
 `DecompiledMods/` on 2026-10-25: `nethersdelight-1.20.1-4.0.jar` (the next Nether's Delight, 1.20.1 / Forge 47) and
 `MyNethersDelight-1.20.1-1.10.4-backport.1.jar` (a separate, larger mod, mod id `mynethersdelight`). Neither runs on 1.19.2
-as is. Plan row: `largecontent/mod-additions #16`, `#17` in [todo/TODO.md](todo/TODO.md).
+as is. Plan row: `largecontent/mod-additions #16`, `#17` in [todo/TODO.md](todo/todo.csv).
 
 **Licence:** Nether's Delight is MIT (owner-supplied 2026-10-25; checked 2026-11-01 against the repository's 1.19 branch `LICENSE`, "Copyright (c) 2022 Umpaz", whole repository, no separate asset license). My Nether's Delight: not stated.
 
 ## 0. At a glance
-
-<!-- generated:status_index begin open_work sha1=a30d8bb137fb -->
-**Open work** (generated from `todo/rows/*.csv` by `tools/status_index.py`; change a row with `tools/todo.py`). Status: 1 open TODO row (Testing 1), 2 Complete.
-
-| Id | Status | Tests | Change |
-|---|---|---|---|
-| `largecontent/mod-additions #16` | Testing | S~ C P | Nether's Delight 4.0 changes on the installed 3.1 |
-<!-- generated:status_index end open_work -->
 
 ## 1. Decisions (owner, 2026-10-25)
 

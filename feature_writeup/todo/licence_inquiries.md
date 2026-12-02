@@ -1,6 +1,6 @@
 # License inquiries to send
 
-Rows: [TODO](TODO.md) `licence/cd #5` (Rustic Delight), `licence/cd #6` (Large Meals). Keep each reply as a link or
+Rows: [TODO](todo.csv) `licence/cd #5` (Rustic Delight), `licence/cd #6` (Large Meals). Keep each reply as a link or
 screenshot here. Replies are saved as screenshots in `communications/` (repo root, tracked). Until an author says yes, the mod stays on the donor route.
 
 ## Rustic Delight (`licence/cd #5`)
