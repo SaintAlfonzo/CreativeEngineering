@@ -814,6 +814,46 @@ New rows from this pass: `generators-and-tests #51` (perfBot use fallback, kill 
 
 Build rules: after each jar step `installToMods` (dialog if the game runs), then `jarstamp.py pending` must list nothing before the doc pass; no scratch boot inside steps 1 to 8.
 
+### 11.3. Scratch run r1201d carry-over (2026-12-02)
+
+Run r1201d (pack 1.3.0 deploy, [run doc](testing/scratch_run_2026-12-02.md) "Final verdicts and hand-over") stopped at 85 of 94 steps: 305 ids, PASS 200, BATCH-FAULT 59, FAIL 14 plus 2 HARNESS judged FAIL. Results are logged on the rows; decisions it raised are section 12.9.
+
+**Reruns (step 10).** 53 fixed batch faults are queued in `perf/runs/r1201d/rerun.txt` (58 ids); not yet run: r1201d steps 91 to 94 (SQ-EFB-09 to -19), the batch-fault tier r1201d2 (`drive_c2.plan.json`, about 13 h) and the fail and postponed tier r1201d3 (`drive_c3p.plan.json`, SQ-UPG-01 to -16 included). Resume commands are in the run doc; every qrun call needs `QROWS_DIR=$PWD/tools/scratch_query/batches/r1201d/rows`.
+
+**Batch faults still needing row or tool work (step 0b or 0c):**
+
+| Test | Row | Work |
+|---|---|---|
+| SQ-MOB-N5 | `mobs/spawns #4` | Forceload and generate the villager box, longer sample |
+| SQ-WGE-16 | `mobs/mooblooms #4` | Rewrite: read dumpspawns per Skylands biome instead of four fixed boxes |
+| SQ-RD-26 (savanna cotton half) | `farming/wild-crops #10` | Box too small for the rate; folds into the step 0b SQ-RD-26 rewrite |
+| SQ-FTH-35, SQ-FTH-36 | `mod-integration #40` | MCA replaces summoned villagers; separate the cells, use MCA-safe targets |
+| SQ-PG-01b | `gameplay/tnt-and-portal #15` | Needs SQ-PG-01a's client world (saved portals); chain to the client row |
+| SQ-TIE-01 | `structures/rates-and-groups #13` | Fresh as-shipped baseline for `perf/wgp/wgp_new` (`tools/perf/eval/wgp_run.sh`, 10 to 20 min) |
+| SQ-CDFW-02 | `generators-and-tests #47` | Refresh the instance tag dump under `kubejs/exported` first |
+| SQ-AR-01 | `generators-and-tests #40` | Waits for the step 8 Devtools TestData reader |
+| SQ-WGE-06c | none found | Decision SR-D2 first |
+
+**Product FAILs (fix steps follow the row's family):**
+
+| Test | Row | Step |
+|---|---|---|
+| SQ-FTH-33, SQ-FTH-37 | `mod-integration #38`, `#40` | new: Creative Flesh (death message mixin) |
+| SQ-FTH-42 | `mod-integration #41` | new: Creative Flesh (incubator) |
+| SQ-FTH-64d | `mod-integration #51` | SR-D4 first |
+| SQ-WO-08, SQ-WO-09 | `mobs/tweaks #19` | new: Wise Oak wake path (Compat or Common, by owning jar) |
+| SQ-MELT-23 | `creative-compat-publish #34` | 3 (regression after r1125pubr2) |
+| SQ-GSH-09 | `creative-common-publish #12` | 10 (rerun first, may be chance) |
+| SQ-POT-04v | `blocks/framed-and-decor #6` | 0b |
+| SQ-VTD8-02 | `ports/vintageport #1` | 5 (check the row's stack premise first) |
+| SQ-TER-04, SQ-EFB-11 | `structures/terrain #1`, `#2` | 7 |
+| SQ-META31-07 | `structures/metas #10` | 7 (`witch_huts_full` spawn box) |
+| SQ-RD-26 (jungle peppers) | `farming/wild-crops #10` | 5 (F1-U5) |
+| SQ-BLC-02 | `pack/server #19` | SR-D3 first |
+| SQ-WGE-00 | `structures/rates-and-groups #9` | SR-D5 first |
+
+Doc pass (step 9): `vintage_delight.md` 2.3 hopper wording ("bottom face extracts outputs") is older than `remainder_buffer.md` 3.8 (every face inserts; top 7 slots, sides and bottom 10).
+
 ## 12. Decisions to prompt (2026-12-02)
 
 Ask with AskUserQuestion (up to 4 per call, recommended option first; skill `intake`). An answer becomes a ruling in section 0 and a log line on its row. "Settles" names the section 3.3c prompt (P1 to P9) or section 9 item the decision replaces; those entries stay as pointers.
@@ -894,10 +934,10 @@ Settled: CP-3 fixed in `creative-compat-publish #35` (step 0a); CP-1 stays pinne
 |---|---|---|---|---|---|
 | F2-D1 | `creativesplit/regression #14` | SQ-SPF-51 bucket use by the bot | Row aims the bot, then `cdevtest useair` | pbot use falls back to Item.use (`generators-and-tests #51`) | 8 |
 | F2-D2 | `creativesplit/regression #14`, `recipes/engineering #10` | BF7 mapping | Log on #14, correction on #10 (decided in the brief) | New row | none (settles BF7) |
-| F2-D3 | `largecontent/mod-additions #18` | SQ-FDB-07 judging | Wheat count on the far patch | Devtools memory verb | 0b |
+| F2-D3 | `largecontent/mod-additions #18` | SQ-FDB-07 judging (r1201d fixer already wrote the row with the recommended answer; confirm) | Wheat count on the far patch | Devtools memory verb | 0b |
 | F2-D4 | `mod-integration #39` | SQ-FTH-59 Snatcher resistance | Kill clearfx option | Judge by loot roll | 8 |
 | F2-D5 | `mod-integration #44` | SQ-SHB-08/-09 rabbit trap | Diagnostic first (adjacent chicken) | Change the path now | 5 |
-| F2-D6 | `pack/server #9` | SQ-PF-01/-02 hooks | Expect only the hooks the row sets up | Keep all, add bot, command block and scheduled ticks | 0b |
+| F2-D6 | `pack/server #9` | SQ-PF-01/-02 hooks (r1201d fixer already wrote the rows with the recommended answer; confirm) | Expect only the hooks the row sets up | Keep all, add bot, command block and scheduled ticks | 0b |
 
 ### 12.7. Tooling and other jars ([brief](briefs/plan131_tooling_decisions.md))
 
@@ -938,9 +978,23 @@ Settled without a question: CM-4 (dropped, `performance-and-server #27` Complete
 | F1-D10 | `creative-delight-members #6`, `baking/baked-goods #2` (settles BF1) | Fluid-tag fill steps drop the assembly (stuffed zucchini boat, muffins): where is the fix? | In F.assemble or NCH (Common rebuild if NCH) | Switch steps to `Fluid.of` | 1 or 5 |
 | F1-D11 | `structures/metas #12` | SQ-CWG-06 meteorite desert pyramid | Forced-place flag | Fix the core part's biome check | 7 |
 
-Total decisions in section 12: 74 (the held status changes BUG-C1, T-CLOSE, T-BF4 and T-CM2 are marked held; none was applied).
+### 12.9. Scratch run r1201d ([run doc](testing/scratch_run_2026-12-02.md) "Owner questions")
+
+| Id | Row | Question | Recommended | Alternatives | Blocks step |
+|---|---|---|---|---|---|
+| SR-D1 | `hearth-and-harvest #2` | SQ-HH-1232 expected range: brief says 690 to 780, `hearth_and_harvest.md` J2 with Fungi Delight's extra piglets gives 864 to 963 (row uses the writeup's) | Writeup range 864 to 963 | Brief range; widen to 690 to 963 | 0b |
+| SR-D2 | none found | SQ-WGE-06c wants the "piece order changed under an edited duplicate" text in the boot log; PoolTuner.java logs only a count and writes the text to `pool_tag_report.md`. Also SQ-WGE-06a pass text ("vinery / beautify / tech only") is stale: 13 pools retuned, `minecraft:*` included | Fix the row text to read `pool_tag_report.md`; rewrite 06a's pass text to the current pool list | Log the text in PoolTuner (Worldgen rebuild) | 0b (7 if code) |
+| SR-D3 | `pack/server #19` | SQ-BLC-02: the shipped `biome_layout_cache.json.gz` still carries the "updated stats" message the row says was removed 2026-11-28 | Regenerate the cache with the current jar and ship it in 1.3.1 | Fix the row to accept the old message | 7 |
+| SR-D4 | `mod-integration #51` | SQ-FTH-64d: `creative_flesh.md` says flesh mobs get no Harvesting roll, line 308 says every mob has a row; the Pincher dropped fibers 37, claw 40, flesh 5 with Harvesting III | Flesh mobs keep a Harvesting row (code is right); fix the doc | No roll on flesh mobs (code change) | none |
+| SR-D5 | `structures/rates-and-groups #9` | SQ-WGE-00: `config/creativeworldgen-common.toml` and its `configs_edited/root_config` copy differ by one comment spelling ("neighbor" vs "neighbour") | Re-copy the instance file to `configs_edited/` (American spelling wins) | Keep and accept in the row | 0a |
+| SR-D6 | `structures/rates-and-groups #9` | SQ-WGE-04a's `gen_structure_groups.py --check` rewrote `structure_group_estimates.md` (63.66 -> 63.67, uncommitted, mixed with another session's edits): commit the generator output? | Commit as generated output with the next worldgen doc pass | Revert; make `--check` read-only | 0b |
+| SR-D7 | none found | SQ-CGE-06 now runs with Creative Compat (End low gravity comes from Compat's CreateGravityServerStartMixin); passed in r1122 and r1123 on Common alone. If the rerun fails, is Common-only low gravity required? | Compat-only is intended; update the gotcha and row | Common must give it alone (Common change) | 10 |
+
+Total decisions in section 12: 81 (74 plus SR-D1 to SR-D7; the held status changes BUG-C1, T-CLOSE, T-BF4 and T-CM2 are marked held; none was applied).
 
 ## 13. History
+
+- 2026-12-02: scratch run r1201d carry-over added (section 11.3: open batch faults, product FAILs; section 12.9: SR-D1 to SR-D7; F2-D3 and F2-D6 marked as already applied in row text).
 
 - 2026-12-01: plan written; rows E1 to E37 added; rulings R1, R2.
 - 2026-12-01: merged plan_wave1_update, plan_combined_bugfixes, plan_combined_common, plan_combined_compat, plan_combined_rp, plan_rp_2_0 and open_decisions_2026-12-01 into this plan (owner request, chat 2026-12-01); open rows retargeted here. Earlier history stays in the closed plans.
