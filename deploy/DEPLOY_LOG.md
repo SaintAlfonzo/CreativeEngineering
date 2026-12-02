@@ -4,6 +4,646 @@ Every version staged by `tools/build_deploy.py`, newest first. Each entry lists 
 version before it and which files the other machines must delete. The full file list of a version is in
 `history/<version>.json`.
 
+<!-- deploy:1.3.0 -->
+## 1.3.0 - 2026-12-01 23:49
+
+- Minecraft 1.19.2, Forge 43.3.9
+- Commit: 8ce5436ac
+- Since: 1.2.02
+- Contents: 381 server+client mods, 43 client-only mods, 29 resource pack files, 16 shader pack files
+- Payload: update from 1.2.02, config functional: 402 files, 61.8 MB (mods 27, kubejs 314, config 40, defaultconfigs 3, resourcepacks 1, blockheads_upstream 1, server 3, world_serverconfig 13)
+- Notes: Pack 1.3.0: major update from 1.2.02; content freeze ships what is built; open bugs and publish errors move to 1.3.1.
+- Built with warnings:
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 9: bullet is 1128 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 20: bullet is 360 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 27: bullet is 301 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 29: bullet is 326 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 38: bullet is 567 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 46: bullet is 956 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 55: bullet is 951 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 61: bullet is 327 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 66: bullet is 859 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 73: bullet is 345 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 81: bullet is 367 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 105: bullet is 371 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 115: bullet is 640 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 123: bullet is 700 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 181: bullet is 396 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 213: bullet is 1090 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 226: bullet is 501 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 240: bullet is 399 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 281: bullet is 839 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 305: bullet is 390 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 317: bullet is 465 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 501: bullet is 426 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 542: bullet is 451 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 547: bullet is 452 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.0.0.md: line 633: bullet is 430 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 21: bullet is 484 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 30: bullet is 306 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 33: bullet is 404 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 63: bullet is 425 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 76: bullet is 437 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 95: bullet is 358 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 110: bullet is 593 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 116: bullet is 453 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 124: bullet is 386 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 132: bullet is 427 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 139: bullet is 360 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 146: bullet is 497 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 198: bullet is 458 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 201: bullet is 331 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 203: bullet is 484 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 206: bullet is 412 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 214: bullet is 362 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 230: bullet is 316 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 273: bullet is 726 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 291: bullet is 483 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 304: bullet is 325 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 305: bullet is 491 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 349: bullet is 320 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.01.md: line 384: bullet is 447 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.03.md: line 49: bullet is 437 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.03.md: line 58: bullet is 317 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.03.md: line 64: bullet is 542 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.03.md: line 264: bullet is 614 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.1.04.md: line 66: bullet is 394 characters (over 300: split it or use a sub-bullet)
+  - changelog lint, kubejs/assets/creativecommon/changelog/1.2.02.md: line 190: bullet is 880 characters (over 300: split it or use a sub-bullet)
+  - check_all: WARN  changelog_lint           NG kubejs/assets/creativecommon/changelog/1.0.0.md: line 9: bullet is 1128 characters (over 300: split it or use a sub-bullet)
+  - check_all: WARN  changelog_lint           NG kubejs/assets/creativecommon/changelog/1.0.0.md: line 20: bullet is 360 characters (over 300: split it or use a sub-bullet)
+  - check_all: WARN  changelog_lint           NG kubejs/assets/creativecommon/changelog/1.0.0.md: line 27: bullet is 301 characters (over 300: split it or use a sub-bullet)
+  - check_all: WARN  changelog_lint           NG kubejs/assets/creativecommon/changelog/1.0.0.md: line 29: bullet is 326 characters (over 300: split it or use a sub-bullet)
+  - check_all: WARN  changelog_lint           NG kubejs/assets/creativecommon/changelog/1.0.0.md: line 38: bullet is 567 characters (over 300: split it or use a sub-bullet)
+  - check_all: WARN  cleanup                  todo_in_progress_days: 26 (limit 0 rows over 30 days; an In Progress row untouched this long has stalled or is done): baking/baked-goods #4, baking/baked-goods 
+  - check_all: WARN  cleanup                  todo_testing_passed: 1 (limit 0.0; Testing rows whose tiers all passed should be Complete): creativecommon/publish #5
+  - check_all: WARN  cleanup                  todo_details_status_words: 125 (limit 0.0; status and install words belong in the row log (P3.5 item 6)): alcohol/brewinport #1, alcohol/vineryport #1, alcohol/
+  - check_all: WARN  cleanup                  agent_notes_status_words: 1 (limit 0.0; status lives in the repo docs; a note with status words is stale): status_pass_2026-11-16.md
+  - check_all: WARN  cleanup                  plans_all_complete_open: 1 (limit 0.0; a plan whose rows are all Complete is closed): snow_real_magic.md
+  - check_all: WARN  test_changelog           NG kubejs/assets/creativecommon/changelog/1.0.0.md: line 9: bullet is 1128 characters (over 300: split it or use a sub-bullet)
+  - check_all: WARN  test_changelog           NG kubejs/assets/creativecommon/changelog/1.0.0.md: line 20: bullet is 360 characters (over 300: split it or use a sub-bullet)
+  - check_all: WARN  test_changelog           NG kubejs/assets/creativecommon/changelog/1.0.0.md: line 27: bullet is 301 characters (over 300: split it or use a sub-bullet)
+  - check_all: WARN  test_changelog           NG kubejs/assets/creativecommon/changelog/1.0.0.md: line 29: bullet is 326 characters (over 300: split it or use a sub-bullet)
+  - check_all: WARN  test_changelog           NG kubejs/assets/creativecommon/changelog/1.0.0.md: line 38: bullet is 567 characters (over 300: split it or use a sub-bullet)
+  - check_all: KNOWN test_crop_growth           2.0  Hops vine has no crop growth rule; tracked as largecontent/mod-additions #64 (WTHIT growth line)
+
+### Changes
+
+Mods added (14):
+
+- Biomancy 2.3.2.0 `biomancy-forge-1.19.2-2.3.2.0.jar` (both)
+- Biomes O' Plenty 1.19.2-17.1.2.544 `BiomesOPlenty-1.19.2-17.1.2.544.jar` (both)
+- Chest Bubbles Revived chestbubblesrevived-forge-1.19.2-1.0.4 `chestbubblesrevived-forge-1.19.2-1.0.4.jar` (both)
+- creativeflesh `creativeflesh-1.0.0.jar` (both)
+- creativelabels `creativeLabels-1.0.1.jar` (both)
+- creativeloot `creativeloot-1.0.0.jar` (both)
+- Debugify Reforged [Forge 1.19.2] 1.1.0 `debugify-1.1.0-forge-1.19.2.jar` (both)
+- KleeSlabs `kleeslabs-forge-1.19.2-12.3.0.jar` (both)
+- NC's Revive 1.19-1.2-RELEASE `numarevive-1.19-1.2-RELEASE.jar` (both)
+- Packet Fixer 3.3.2 `packetfixer-3.3.2-1.18-1.20.4-merged.jar` (both)
+- Pretty Beaches `prettybeaches-forge-1.19-8.0.0.jar` (both)
+- SCP-610, Flesh that Hates 1.0.0 `FleshThatHates-forge-1.19.2-1.0.1.jar` (both)
+- Snow! Real Magic! ⛄ (Neo/Forge) 6.5.4 `SnowRealMagic-1.19.2-forge-6.5.4.jar` (both)
+- solraspberrypie `solRaspberryPie-1.0.0.jar` (both)
+
+Mods updated (13):
+
+- creativebrewing: `creativebrewing-1.0.0.jar` -> `creativebrewing-1.0.0.jar`
+- creativecalendar: `creativecalendar-1.0.0.jar` -> `creativecalendar-1.0.0.jar`
+- creativecommon: `creativecommon-1.1.0.jar` -> `creativecommon-1.3.0.jar`
+- creativecompat: `creativecompat-1.0.0.jar` -> `creativecompat-1.0.0.jar`
+- creativedelight: `creativedelight-1.1.0.jar` -> `creativedelight-1.1.0.jar`
+- creativeengineering: `creativeengineering-2.0.0.jar` -> `creativeengineering-2.0.0.jar`
+- creativeequipment: `creativeequipment-1.0.0.jar` -> `creativeequipment-1.0.0.jar`
+- creativemagic: `creativemagic-1.0.0.jar` -> `creativemagic-1.0.0.jar`
+- creativeworldgen: `creativeworldgen-1.0.0.jar` -> `creativeworldgen-1.0.0.jar`
+- exposure: `exposureBackport-1.9.19-ce-19.2-04.jar` -> `exposureBackport-1.9.19-ce-19.2-04.jar`
+- storagedelight: `repackedStorage-25.12.09-1.19-forge-ce-19.2-01.jar` -> `repackedStorage-25.12.09-1.19-forge-ce-19.2-03.jar`
+- tempad: `backportedTempad-3.0.4-ce-19.2-01.jar` -> `backportedTempad-3.0.4-ce-19.2-01.jar`
+- yuushya_modelling: `yuushya-modelling-1.19.2-forge-2.2.0.jar` -> `backportedYuushyaModelling-2.4.1-ce-19.2-02.jar`
+
+Mods removed (3):
+
+- Create: Oxidized 0.1.1 `create_oxidized-1.19.2-0.1.1.jar` (was both)
+- creative_labels `creativeLabels-1.0.1.jar` (was both)
+- Spice of Life: Apple Pie Edition `solapplepie-1.19.2-2.2.0.jar` (was both)
+
+<details><summary>kubejs/: 182 added, 132 changed, 110 removed</summary>
+
+*added (182)*
+
+- `assets/creativecommon/changelog/1.3.0.md`
+- `assets/creativedelight/models/item/netherite_lunchbox.json`
+- `assets/creativedelight/textures/entity/canned_golem/` (15 files)
+- `assets/creativeengineering/kubejs/engineering/jei_info.js`
+- `assets/creativeflesh/kubejs/enchantment_text.js`
+- `assets/creativetips/loading_tips/tips.json`
+- `assets/hostiledelight/textures/items/rotten_pie.png`
+- `assets/solraspberrypie/lang/en_us.json`
+- `data/creativecompat/paintings/minecraft/` (60 files)
+- `data/creativecompat/recipes/botanypots/crop/` (39 files)
+- `data/creativecompat/tags/items/botany_pots/end_only.json`
+- `data/creativecompat/tags/items/botany_pots/nether_only.json`
+- `data/creativecompat/tags/items/physics/lava_sinks.json`
+- `data/creativecompat/tags/items/physics/family/` (24 files)
+- `data/creativeflesh/kubejs/alexsmobs.js`
+- `data/creativeflesh/kubejs/flesh_slices.js`
+- `data/creativelabels/kubejs/other/creative_labels.js`
+- `data/creativeworldgen/tags/worldgen/biome/wise_oak_biomes.json`
+- `data/eugene/functions/check.mcfunction`
+- `data/immersive_weathering/block_growths/block_snowcover.json`
+- `data/moonlight/moonlight/soft_fluids/beetroot_soup.json`
+- `data/moonlight/moonlight/soft_fluids/mushroom_stew.json`
+- `data/moonlight/moonlight/soft_fluids/rabbit_stew.json`
+- `data/moonlight/moonlight/soft_fluids/suspicious_stew.json`
+- `data/mysticaloaktree/forge/biome_modifier/wise_oak.json`
+- `data/neapolitan/worldgen/placed_feature/patch_adzuki_sprouts.json`
+- `data/supplementaries/moonlight/soft_fluids/baked_cod_stew.json`
+- `data/supplementaries/moonlight/soft_fluids/beef_stew.json`
+- `data/supplementaries/moonlight/soft_fluids/chicken_soup.json`
+- `data/supplementaries/moonlight/soft_fluids/fish_stew.json`
+- `data/supplementaries/moonlight/soft_fluids/pumpkin_soup.json`
+- `data/supplementaries/moonlight/soft_fluids/sopa_de_macaco.json`
+- `data/supplementaries/moonlight/soft_fluids/vegetable_soup.json`
+- `generation_scripts/worldgen/misc_block_swaps.json`
+- `server_scripts/economy/coin.js`
+- `server_scripts/other/dead_recipe_removal.js`
+- `server_scripts/other/feature_ports.js`
+- `server_scripts/other/flowers.js`
+- `server_scripts/other/misc_mods.js`
+- `server_scripts/other/power_grid.js`
+- `server_scripts/other/starter_kit.js`
+- `server_scripts/other/storage_delight.js`
+- `server_scripts/tags/animal_tags.js`
+- `server_scripts/tags/flower_tags.js`
+- `server_scripts/tags/removed_item_tags.js`
+- `startup_scripts/removed/item_merges.js`
+- `startup_scripts/removed/removed_items.js`
+- `startup_scripts/removed/removed_woods.js`
+
+*changed (132)*
+
+- `assets/creativecommon/jei_world/jar_interaction/generated.json`
+- `assets/creativecommon/jei_world/jar_storage/generated.json`
+- `assets/creativeengineering/lang/en_us.json`
+- `assets/displaydelight/lang/en_us.json`
+- `assets/kubejs/lang/en_us.json`
+- `assets/minecraft/texts/splashes.txt`
+- `assets/solapplepie/models/item/golden_lunchbox.json`
+- `assets/solapplepie/models/item/lunchbag.json`
+- `assets/solapplepie/models/item/lunchbox.json`
+- `client_scripts/jeichanges.js`
+- `client_scripts/namechanges.js`
+- `client_scripts/plantable_tooltip.js`
+- `client_scripts/tooltips.js`
+- `data/eugene/functions/` (10 files)
+- `data/fruitsdelight/worldgen/configured_feature/blueberry_bush.json`
+- `data/fruitsdelight/worldgen/configured_feature/cranberry_bush.json`
+- `data/fruitsdelight/worldgen/configured_feature/lemon_tree.json`
+- `data/geophilic_reforged/worldgen/configured_feature/grass/deciduous_forest.json`
+- `data/geophilic_reforged/worldgen/configured_feature/grass/plains.json`
+- `data/minecraft/worldgen/configured_feature/patch_berry_bush.json`
+- `data/minecraft/worldgen/configured_feature/patch_melon.json`
+- `data/minecraft/worldgen/configured_feature/patch_pumpkin.json`
+- `data/miners_delight/loot_tables/blocks/potted_gossypium.json`
+- `data/neapolitan/worldgen/configured_feature/patch_adzuki_sprouts.json`
+- `data/neapolitan/worldgen/configured_feature/patch_strawberry_bush.json`
+- `data/terralith/worldgen/configured_feature/alpha/flowers.json`
+- `data/terralith/worldgen/configured_feature/alpha/flowers_2.json`
+- `data/terralith/worldgen/configured_feature/birch/fallen_tree_base.json`
+- `data/terralith/worldgen/configured_feature/brushland/grass.json`
+- `data/terralith/worldgen/configured_feature/brushland/grass_extra.json`
+- `data/terralith/worldgen/configured_feature/flower/blue/orchid.json`
+- `data/terralith/worldgen/configured_feature/flower/white/flowers.json`
+- `data/terralith/worldgen/configured_feature/highlands/patch_pumpkin.json`
+- `data/terralith/worldgen/configured_feature/highlands/alpine/grass.json`
+- `data/terralith/worldgen/configured_feature/highlands/alpine/grass_extra.json`
+- `data/terralith/worldgen/configured_feature/jungle/patch_melon.json`
+- `data/terralith/worldgen/configured_feature/plains/patch_grass.json`
+- `data/terralith/worldgen/configured_feature/plains/patch_tall_grass.json`
+- `data/terralith/worldgen/configured_feature/skylands/patch_grass.json`
+- `data/terralith/worldgen/configured_feature/skylands/winter/patch_grass.json`
+- `data/terralith/worldgen/placed_feature/birch/fallen_tree.json`
+- `data/terralith/worldgen/placed_feature/birch/trees_forest.json`
+- `data/terralith/worldgen/placed_feature/birch/trees_forest_negative.json`
+- `data/terralith/worldgen/placed_feature/canyon/red_sandstone/scattered_palms.json`
+- `data/terralith/worldgen/placed_feature/canyon/sandstone/scattered_palms.json`
+- `data/terralith/worldgen/placed_feature/cherry/birch.json`
+- `data/terralith/worldgen/placed_feature/cherry/birch_sparse.json`
+- `data/terralith/worldgen/placed_feature/coastal/trees_hawaii.json`
+- `data/terralith/worldgen/placed_feature/dark/patch_mushroom.json`
+- `data/terralith/worldgen/placed_feature/dark/trees.json`
+- `data/terralith/worldgen/placed_feature/desert/lush/grass.json`
+- `data/terralith/worldgen/placed_feature/enchanted/shrooms.json`
+- `data/terralith/worldgen/placed_feature/enchanted/shrooms_brown.json`
+- `data/terralith/worldgen/placed_feature/enchanted/small_shrooms.json`
+- `data/terralith/worldgen/placed_feature/enchanted/small_shrooms_brown.json`
+- `data/terralith/worldgen/placed_feature/enchanted/trees.json`
+- `data/terralith/worldgen/placed_feature/flower/blue/amethysts.json`
+- `data/terralith/worldgen/placed_feature/flower/blue/orange_tulips.json`
+- `data/terralith/worldgen/placed_feature/flower/blue/trees.json`
+- `data/terralith/worldgen/placed_feature/grove/alpine/trees_tiny.json`
+- `data/terralith/worldgen/placed_feature/grove/mid/trees_mid.json`
+- `data/terralith/worldgen/placed_feature/grove/small/trees_small.json`
+- `data/terralith/worldgen/placed_feature/grove/tall/trees_tall.json`
+- `data/terralith/worldgen/placed_feature/grove/tiny/trees_tiny.json`
+- `data/terralith/worldgen/placed_feature/highlands/temperate/trees_neg.json`
+- `data/terralith/worldgen/placed_feature/highlands/temperate/trees_pos.json`
+- `data/terralith/worldgen/placed_feature/jungle/mega_tree.json`
+- `data/terralith/worldgen/placed_feature/jungle/mega_tree_2.json`
+- `data/terralith/worldgen/placed_feature/jungle/vanilla/trees_jungle.json`
+- `data/terralith/worldgen/placed_feature/savanna/baobabs.json`
+- `data/terralith/worldgen/placed_feature/shrubland/cold/cone_trees.json`
+- `data/terralith/worldgen/placed_feature/skylands/trees.json`
+- `data/terralith/worldgen/placed_feature/skylands/summer/trees.json`
+- `data/terralith/worldgen/placed_feature/swamp/orchid/flowers.json`
+- `data/vinery/worldgen/configured_feature/red_grape_bush.json`
+- `data/vinery/worldgen/configured_feature/savanna_red_grape_bush.json`
+- `data/vinery/worldgen/configured_feature/savanna_white_grape_bush.json`
+- `data/vinery/worldgen/configured_feature/taiga_red_grape_bush.json`
+- `data/vinery/worldgen/configured_feature/taiga_white_grape_bush.json`
+- `data/vinery/worldgen/configured_feature/white_grape_bush.json`
+- `generation_scripts/food/comfort_nourishment.json`
+- `generation_scripts/food/food_families.json`
+- `generation_scripts/food/placed_food_slices.json`
+- `generation_scripts/names/name_fixes.json`
+- `generation_scripts/stacks/stack_sizes.json`
+- `generation_scripts/worldgen/` (15 files)
+- `generation_scripts/worldgen/biome_baselines/minecraft__the_nether.json`
+- `generation_scripts/worldgen/climate/minecraft__overworld.caves.json.gz`
+- `generation_scripts/worldgen/climate/minecraft__overworld.json.gz`
+- `generation_scripts/worldgen/climate/minecraft__the_end.json.gz`
+- `generation_scripts/worldgen/climate/minecraft__the_nether.json.gz`
+- `server_scripts/cooking/cooking.js`
+- `server_scripts/economy/trades.js`
+- `server_scripts/economy/wandering_trades.js`
+- `server_scripts/other/botany_pots.js`
+- `server_scripts/other/item_merges.js`
+- `server_scripts/tags/blocktags.js`
+- `server_scripts/tags/cookingtags.js`
+- `server_scripts/tags/cropseasontags.js`
+- `server_scripts/tags/curiostags.js`
+- `server_scripts/tags/feature_port_tags.js`
+- `server_scripts/tags/misctags.js`
+- `server_scripts/tags/seasontags.js`
+- `server_scripts/tags/tradetags.js`
+- `server_scripts/wood/removed_woods.js`
+- `startup_scripts/changes/block_properties.js`
+- `startup_scripts/changes/pnc_tooltips.js`
+- `startup_scripts/items/decor_blocks.js`
+- `startup_scripts/jei/order.js`
+
+*removed (110)*
+
+- `assets/creative_tips/loading_tips/tips.json`
+- `assets/creativeengineering/textures/entity/canned_golem/` (15 files)
+- `assets/rusticdelight/textures/item/cherry_blossom_pancake.png`
+- `assets/rusticdelight/textures/item/chocolate_pancake.png`
+- `assets/rusticdelight/textures/item/coffee_pancake.png`
+- `assets/rusticdelight/textures/item/honey_pancake.png`
+- `assets/rusticdelight/textures/item/pumpkin_pancake.png`
+- `assets/rusticdelight/textures/item/vegetable_pancake.png`
+- `assets/solapplepie/models/item/netherite_lunchbox.json`
+- `data/creativeengineering/paintings/minecraft/` (60 files)
+- `data/immersive_weathering/block_growths/` (11 files)
+- `data/rusticdelight/worldgen/configured_feature/wild_bell_peppers_feature.json`
+- `data/rusticdelight/worldgen/configured_feature/wild_coffee_feature.json`
+- `data/rusticdelight/worldgen/configured_feature/wild_cotton_feature.json`
+- `data/supplementaries/moonlight/soft_fluids/strawberry_banana_smoothie.json`
+- `data/upgrade_aquatic/worldgen/configured_feature/river_tree.json`
+- `data/upgrade_aquatic/worldgen/placed_feature/driftwood_beach.json`
+- `data/upgrade_aquatic/worldgen/placed_feature/driftwood_extra.json`
+- `data/upgrade_aquatic/worldgen/placed_feature/driftwood_ocean.json`
+- `data/upgrade_aquatic/worldgen/placed_feature/driftwood_river.json`
+- `data/upgrade_aquatic/worldgen/placed_feature/driftwood_swamp.json`
+- `data/upgrade_aquatic/worldgen/placed_feature/trees_river.json`
+- `server_scripts/magic/dragon_breathing.js`
+- `server_scripts/other/creative_labels.js`
+- `server_scripts/tags/jei_order_tags.js`
+- `server_scripts/tags/plantabletags.js`
+- `server_scripts/tags/wthittags.js`
+
+</details>
+
+<details><summary>config/: 17 added, 23 changed, 5 removed, 2 no longer shipped</summary>
+
+*added (17)*
+
+- `/` (15 files)
+- `biomesoplenty/biome_toggles.json`
+- `biomesoplenty/generation.toml`
+
+*changed (23)*
+
+- `/` (18 files)
+- `jei/ingredient-list-mod-sort-order.ini`
+- `jei/recipe-category-sort-order.ini`
+- `trades/lightmanscurrency/custom_banker_trades.json`
+- `trades/lightmanscurrency/custom_cashier_trades.json`
+- `worldedit/worldedit.properties`
+
+*removed (5)*
+
+- `baby_mobs-common.toml`
+- `creative_labels-common.toml`
+- `enders_additions-common.toml`
+- `exposure_extras-common.toml`
+- `more_mooblooms-common.toml`
+
+*no longer shipped (player settings, left in place) (2)*
+
+- `simplehats_hatdl/simplehats_hatdl.zip`
+- `simplehats_hatdl/uuids.json`
+
+</details>
+
+defaultconfigs/: 2 added, 1 changed, 0 removed:
+
+*added (2)*
+
+- `solcarrot-server.toml`
+- `solraspberrypie/ladder.json`
+
+*changed (1)*
+
+- `solapplepie-server.toml`
+
+resourcepacks/: 0 added, 1 changed, 0 removed:
+
+*changed (1)*
+
+- `Copycat Framed Block.zip`
+
+blockheads_upstream/: 1 added, 0 changed, 0 removed:
+
+*added (1)*
+
+- `farmingforblockheads-neoforge-26.3-26.3.0.2.jar`
+
+server/: 1 added, 2 changed, 0 removed:
+
+*added (1)*
+
+- `perf/ce-deep.jfc`
+
+*changed (2)*
+
+- `perf/README.md`
+- `perf/ce-server.jfc`
+
+### Removals (from 1.2.02)
+
+<details><summary>Delete on the server (121, also in removals_server.txt)</summary>
+
+- `config/baby_mobs-common.toml`
+- `config/creative_labels-common.toml`
+- `config/enders_additions-common.toml`
+- `config/exposure_extras-common.toml`
+- `config/more_mooblooms-common.toml`
+- `kubejs/assets/creative_tips/loading_tips/tips.json`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/black.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/blue.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/brown.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/cyan.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/gray.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/green.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/light_blue.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/light_gray.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/lime.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/magenta.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/orange.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/pink.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/purple.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/white.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/yellow.png`
+- `kubejs/assets/rusticdelight/textures/item/cherry_blossom_pancake.png`
+- `kubejs/assets/rusticdelight/textures/item/chocolate_pancake.png`
+- `kubejs/assets/rusticdelight/textures/item/coffee_pancake.png`
+- `kubejs/assets/rusticdelight/textures/item/honey_pancake.png`
+- `kubejs/assets/rusticdelight/textures/item/pumpkin_pancake.png`
+- `kubejs/assets/rusticdelight/textures/item/vegetable_pancake.png`
+- `kubejs/assets/solapplepie/models/item/netherite_lunchbox.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/alban.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/alban.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/aztec.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/aztec.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/aztec2.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/aztec2.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/bomb.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/bomb.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/burning_skull.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/burning_skull.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/bust.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/bust.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/courbet.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/courbet.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/creebet.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/creebet.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/donkey_kong.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/donkey_kong.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/earth.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/earth.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/fighters.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/fighters.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/fire.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/fire.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/graham.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/graham.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/kebab.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/kebab.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/match.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/match.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/pigscene.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/pigscene.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/plant.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/plant.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/pointer.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/pointer.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/pool.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/pool.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/sea.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/sea.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/skeleton.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/skeleton.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/skull_and_roses.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/skull_and_roses.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/stage.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/stage.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/sunset.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/sunset.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/void.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/void.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/wanderer.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/wanderer.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/wasteland.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/wasteland.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/water.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/water.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/wind.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/wind.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/wither.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/wither.png`
+- `kubejs/data/immersive_weathering/block_growths/ua_acan_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_branch_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_chrome_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_finger_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_moss_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_petal_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_pillow_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_prismarine_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_rock_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_silk_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_star_coral.json`
+- `kubejs/data/rusticdelight/worldgen/configured_feature/wild_bell_peppers_feature.json`
+- `kubejs/data/rusticdelight/worldgen/configured_feature/wild_coffee_feature.json`
+- `kubejs/data/rusticdelight/worldgen/configured_feature/wild_cotton_feature.json`
+- `kubejs/data/supplementaries/moonlight/soft_fluids/strawberry_banana_smoothie.json`
+- `kubejs/data/upgrade_aquatic/worldgen/configured_feature/river_tree.json`
+- `kubejs/data/upgrade_aquatic/worldgen/placed_feature/driftwood_beach.json`
+- `kubejs/data/upgrade_aquatic/worldgen/placed_feature/driftwood_extra.json`
+- `kubejs/data/upgrade_aquatic/worldgen/placed_feature/driftwood_ocean.json`
+- `kubejs/data/upgrade_aquatic/worldgen/placed_feature/driftwood_river.json`
+- `kubejs/data/upgrade_aquatic/worldgen/placed_feature/driftwood_swamp.json`
+- `kubejs/data/upgrade_aquatic/worldgen/placed_feature/trees_river.json`
+- `kubejs/server_scripts/magic/dragon_breathing.js`
+- `kubejs/server_scripts/other/creative_labels.js`
+- `kubejs/server_scripts/tags/jei_order_tags.js`
+- `kubejs/server_scripts/tags/plantabletags.js`
+- `kubejs/server_scripts/tags/wthittags.js`
+- `mods/create_oxidized-1.19.2-0.1.1.jar`
+- `mods/creativecommon-1.1.0.jar`
+- `mods/repackedStorage-25.12.09-1.19-forge-ce-19.2-01.jar`
+- `mods/solapplepie-1.19.2-2.2.0.jar`
+- `mods/yuushya-modelling-1.19.2-forge-2.2.0.jar`
+- `rustic_upstream/rusticdelight-forge-1.20.1-1.7.0.jar`
+
+</details>
+
+<details><summary>Delete on the client (121, also in removals_client.txt)</summary>
+
+- `config/baby_mobs-common.toml`
+- `config/creative_labels-common.toml`
+- `config/enders_additions-common.toml`
+- `config/exposure_extras-common.toml`
+- `config/more_mooblooms-common.toml`
+- `kubejs/assets/creative_tips/loading_tips/tips.json`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/black.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/blue.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/brown.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/cyan.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/gray.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/green.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/light_blue.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/light_gray.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/lime.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/magenta.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/orange.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/pink.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/purple.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/white.png`
+- `kubejs/assets/creativeengineering/textures/entity/canned_golem/yellow.png`
+- `kubejs/assets/rusticdelight/textures/item/cherry_blossom_pancake.png`
+- `kubejs/assets/rusticdelight/textures/item/chocolate_pancake.png`
+- `kubejs/assets/rusticdelight/textures/item/coffee_pancake.png`
+- `kubejs/assets/rusticdelight/textures/item/honey_pancake.png`
+- `kubejs/assets/rusticdelight/textures/item/pumpkin_pancake.png`
+- `kubejs/assets/rusticdelight/textures/item/vegetable_pancake.png`
+- `kubejs/assets/solapplepie/models/item/netherite_lunchbox.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/alban.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/alban.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/aztec.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/aztec.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/aztec2.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/aztec2.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/bomb.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/bomb.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/burning_skull.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/burning_skull.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/bust.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/bust.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/courbet.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/courbet.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/creebet.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/creebet.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/donkey_kong.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/donkey_kong.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/earth.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/earth.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/fighters.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/fighters.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/fire.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/fire.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/graham.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/graham.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/kebab.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/kebab.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/match.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/match.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/pigscene.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/pigscene.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/plant.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/plant.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/pointer.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/pointer.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/pool.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/pool.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/sea.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/sea.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/skeleton.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/skeleton.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/skull_and_roses.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/skull_and_roses.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/stage.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/stage.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/sunset.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/sunset.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/void.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/void.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/wanderer.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/wanderer.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/wasteland.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/wasteland.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/water.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/water.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/wind.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/wind.png`
+- `kubejs/data/creativeengineering/paintings/minecraft/wither.json`
+- `kubejs/data/creativeengineering/paintings/minecraft/wither.png`
+- `kubejs/data/immersive_weathering/block_growths/ua_acan_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_branch_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_chrome_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_finger_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_moss_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_petal_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_pillow_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_prismarine_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_rock_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_silk_coral.json`
+- `kubejs/data/immersive_weathering/block_growths/ua_star_coral.json`
+- `kubejs/data/rusticdelight/worldgen/configured_feature/wild_bell_peppers_feature.json`
+- `kubejs/data/rusticdelight/worldgen/configured_feature/wild_coffee_feature.json`
+- `kubejs/data/rusticdelight/worldgen/configured_feature/wild_cotton_feature.json`
+- `kubejs/data/supplementaries/moonlight/soft_fluids/strawberry_banana_smoothie.json`
+- `kubejs/data/upgrade_aquatic/worldgen/configured_feature/river_tree.json`
+- `kubejs/data/upgrade_aquatic/worldgen/placed_feature/driftwood_beach.json`
+- `kubejs/data/upgrade_aquatic/worldgen/placed_feature/driftwood_extra.json`
+- `kubejs/data/upgrade_aquatic/worldgen/placed_feature/driftwood_ocean.json`
+- `kubejs/data/upgrade_aquatic/worldgen/placed_feature/driftwood_river.json`
+- `kubejs/data/upgrade_aquatic/worldgen/placed_feature/driftwood_swamp.json`
+- `kubejs/data/upgrade_aquatic/worldgen/placed_feature/trees_river.json`
+- `kubejs/server_scripts/magic/dragon_breathing.js`
+- `kubejs/server_scripts/other/creative_labels.js`
+- `kubejs/server_scripts/tags/jei_order_tags.js`
+- `kubejs/server_scripts/tags/plantabletags.js`
+- `kubejs/server_scripts/tags/wthittags.js`
+- `mods/create_oxidized-1.19.2-0.1.1.jar`
+- `mods/creativecommon-1.1.0.jar`
+- `mods/repackedStorage-25.12.09-1.19-forge-ce-19.2-01.jar`
+- `mods/solapplepie-1.19.2-2.2.0.jar`
+- `mods/yuushya-modelling-1.19.2-forge-2.2.0.jar`
+- `rustic_upstream/rusticdelight-forge-1.20.1-1.7.0.jar`
+
+</details>
+
 <!-- deploy:1.2.02 -->
 ## 1.2.02 - 2026-11-09 17:46
 
