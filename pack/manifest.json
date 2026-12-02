@@ -4639,7 +4639,7 @@
       "file": "creativecommon-1.3.0.jar",
       "name": "creativecommon-1.3.0",
       "version": "",
-      "sha1": "4ea7605ba711bb635add9c8b441b5ae4f657cfef",
+      "sha1": "5eb66ada5df9de2d7950485cf9425a516ab95776",
       "modId": "creativecommon",
       "side": "both",
       "source": "local"
@@ -4648,7 +4648,7 @@
       "file": "creativecompat-1.0.0.jar",
       "name": "creativecompat-1.0.0.jar",
       "version": "Unknown",
-      "sha1": "ba4a9163b6f5acd925c5a79a26288884c2e92938",
+      "sha1": "496617480b810b7eeaf2680b9302b422b7948cb8",
       "modId": "creativecompat",
       "side": "both",
       "source": "local"
@@ -4841,7 +4841,7 @@
       "file": "creativeworldgen-1.0.0.jar",
       "name": "creativeworldgen-1.0.0.jar",
       "version": "Unknown",
-      "sha1": "7a6702d946dcd96d5c48205ef0f39a11de54ba92",
+      "sha1": "5f4cb8d44d6a6195145db3d9b72934e2593f069d",
       "modId": "creativeworldgen",
       "side": "both",
       "source": "local",
@@ -4850,19 +4850,19 @@
           "file": "moreMooblooms-1.1.0.jar",
           "modId": "moremooblooms",
           "version": "1.1.0",
-          "sha1": "0a24967738e2fc957a31ac8d7ad6bce6e18e084b"
+          "sha1": "cd8e8043f0b0bc1c57599526abaaad2979087361"
         },
         {
           "file": "babyMobs-1.1.0.jar",
           "modId": "babymobs",
           "version": "1.1.0",
-          "sha1": "58b76c6c9184eb6d8a018c820dcb93d6e24b0583"
+          "sha1": "87ae7fa8b72cd2a0ab289030c2b3e112f82583e3"
         },
         {
           "file": "terrablenderStub-2.0.1.128.jar",
           "modId": "terrablender",
           "version": "2.0.1.128",
-          "sha1": "4ad456a033e0803bf8e73fa85c1a23b3a9b836fc"
+          "sha1": "50ac5a91d11027a805877d8775552a3a49d0b74d"
         }
       ]
     },
