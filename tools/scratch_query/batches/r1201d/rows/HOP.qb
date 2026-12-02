@@ -358,12 +358,14 @@ capture P is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {P1-120} {P3-120} {P1+119} {P3+119}
 sleep 90
 > zhh2 countset {P1-120} 40 {P3-120} {P1+119} 120 {P3+119} hearthandharvest:hops_vine,farmersdelight:wild_carrots
+waitlog \[zhh2\] done 600
 > execute positioned 2144 70 -2592 run locate biome minecraft:forest
 waitlog (minecraft:forest is at \[(?!{P1}, )|Could not find) 300
 capture Q is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {Q1-120} {Q3-120} {Q1+119} {Q3+119}
 sleep 90
 > zhh2 countset {Q1-120} 40 {Q3-120} {Q1+119} 120 {Q3+119} hearthandharvest:hops_vine,farmersdelight:wild_carrots
+waitlog \[zhh2\] done 600
 count \[zhh2\] countset columns skipped: 0$ == 2
 count \[zhh2\] countset hearthandharvest:hops_vine: \d+ == 2
 look sum of the two `countset hearthandharvest:hops_vine` lines at least 1 (vines on trunks, 1 in 96 chunks); for SQ-HOP-06 compare its "in K chunks" with wild_carrots' (at most a quarter)

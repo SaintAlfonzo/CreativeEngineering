@@ -1018,6 +1018,10 @@ look the propelplant rdetail lists the growth ticks only (no drops: Botany Pots 
 @reviewed 2026-11-23
 @jars creativecommon creativedelight
 @from batches/r1113/fix_c3a1.qb
+# r1201d fixer (2026-12-02, prescreen of drive_c2): the area was loaded only by an earlier row's forceload, which the c2
+# step does not select; the row loads it itself
+> forceload add 1040 1040 1090 1060
+sleep 3
 > kill @e[type=minecraft:item,x=1070,y=-60,z=1050,distance=..20]
 > setblock 1060 -60 1050 farmersdelight:cooking_pot{Inventory:{Items:[{Slot:0b,id:"minecraft:carrot",Count:1b},{Slot:6b,id:"farmersdelight:vegetable_soup",Count:2b},{Slot:7b,id:"minecraft:bowl",Count:4b}]}}
 > cdevtest break 1060 -60 1050 held=minecraft:iron_pickaxe keep

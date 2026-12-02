@@ -152,14 +152,16 @@ sleep 2
 > data merge block {S5H1+400} {S5H2} {S5H3} {TankContent:{FluidName:"create:potion",Amount:4000,Tag:{Potion:"minecraft:swiftness",Bottle:"REGULAR"}}}
 > setblock {S5H1+402} {S5H2} {S5H3} minecraft:air
 > setblock {S5H1+402} {S5H2} {S5H3} supplementaries:jar
-> setblock {S5H1+400} {S5H2+1} {S5H3} create:creative_motor[facing=east]
+# r1201d s58-s67 judge (BF-FIX): no cogwheel between motor and pump, the pump never turned (tank stayed 4000, jar empty); cogwheel and 64 RPM as in SQ-JFP-01, 60 s per phase
+> setblock {S5H1+401} {S5H2+1} {S5H3} create:cogwheel[axis=x]
+> setblock {S5H1+400} {S5H2+1} {S5H3} create:creative_motor[facing=east]{ScrollValue:64}
 > setblock {S5H1+401} {S5H2} {S5H3} create:mechanical_pump[facing=east]
-sleep 25
+sleep 60
 > say JFP phase 4a pump east
 > data get block {S5H1+402} {S5H2} {S5H3}
 > data get block {S5H1+400} {S5H2} {S5H3} TankContent
 > setblock {S5H1+401} {S5H2} {S5H3} create:mechanical_pump[facing=west]
-sleep 25
+sleep 60
 > say JFP phase 4b pump west
 > data get block {S5H1+402} {S5H2} {S5H3}
 > data get block {S5H1+400} {S5H2} {S5H3} TankContent
@@ -192,13 +194,16 @@ sleep 2
 > item replace block {S5H1+402} {S5H2} {S5H3} container.1 with minecraft:cookie 1
 > item replace block {S5H1+402} {S5H2} {S5H3} container.2 with minecraft:cookie 1
 > data get block {S5H1+402} {S5H2} {S5H3}
+# r1201d s58-s67 judge (BF-FIX): no motor or cogwheel here (the row ran first in its step), so the pump never turned and the unchanged tank proved nothing; drive it as SQ-JFP-01 does
+> setblock {S5H1+401} {S5H2+1} {S5H3} create:cogwheel[axis=x]
+> setblock {S5H1+400} {S5H2+1} {S5H3} create:creative_motor[facing=east]{ScrollValue:64}
 > setblock {S5H1+401} {S5H2} {S5H3} create:mechanical_pump[facing=east]
-sleep 20
+sleep 60
 > say JFP phase 5a pump east
 > data get block {S5H1+402} {S5H2} {S5H3}
 > data get block {S5H1+400} {S5H2} {S5H3} TankContent
 > setblock {S5H1+401} {S5H2} {S5H3} create:mechanical_pump[facing=west]
-sleep 20
+sleep 60
 > say JFP phase 5b pump west
 > data get block {S5H1+402} {S5H2} {S5H3}
 > data get block {S5H1+400} {S5H2} {S5H3} TankContent

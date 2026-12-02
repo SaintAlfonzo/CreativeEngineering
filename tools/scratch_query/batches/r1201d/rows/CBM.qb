@@ -93,6 +93,9 @@ look create:potion in forge:fluid/potion, IE potion fluid not; dragon's breath i
 @pass Held and set effects applied as before
 @fails `global.armorEffects` / `toolEffects` missing in the CB server pack
 @from batches/r1101/cs4_boot3.qb
+# r1201d s58-s67 judge (BF-FIX): rows of the step run apart from SQ-CBM-02, so the qa bot did not exist (No entity was found); spawn it here
+> execute unless entity qa run pbot spawn qa 0 -60 0 minecraft:overworld survival
+sleep 3
 > effect clear qa
 > item replace entity qa weapon.mainhand with dragonloot:dragon_sword
 > item replace entity qa armor.head with create_deep_dark:echo_armor_helmet

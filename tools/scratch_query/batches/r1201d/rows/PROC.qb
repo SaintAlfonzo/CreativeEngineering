@@ -77,25 +77,29 @@ look after the run: RES/verdicts/SQ-PROC-12.json has stamps equal to OUT/pinned.
 @@sources tools/build_deploy.py tools/scratch_query/prep_srv.sh
 @@tier T3
 @@prep NOSWAP=1
-@@prep run rm -rf mods && mkdir mods && cp -a "$INST/deploy/latest/mods/." mods/ && ls mods | wc -l
+@@prep run python3 "$INST/tools/scratch_query/update_sim.py"
 @@text
 @@text Run before `build_deploy.py` deploys (`qrun.py plan --release` lists these rows, T1 of every own jar and the owner playtest
 @@text list). The server is prepared from the staged payload, not from `mods/`: `NOSWAP=1 prep_srv.sh OUT LEVEL A`, then
-@@text `srv/mods` replaced by an install-mode payload's `deploy/latest/mods/` and `qpin.py pin OUT` again.
+@@text `tools/scratch_query/update_sim.py` in `srv/`: an install payload's `mods/` replaces `srv/mods`; an update payload is
+@@text applied as a player's server takes it (base version's server jars rebuilt by sha1 and verified, removals, payload
+@@text folders copied over, `verify.sh --installed`), then `qpin.py pin OUT` again (r1201d s04: the 1.3.0 update payload
+@@text alone missed the unchanged dependencies).
 @@text
 @@table
 ## SQ-PROC-14 | the staged payload boots as a dedicated server; its own jars are the staged ones
 @group A
-@commands Prepare as above; boot; `grep` latest.log for `Done (`, `builds:`, mixin and class errors naming own mods; `python3 tools/jarstamp.py diff OUT/srv/mods deploy/latest/mods`
-@pass `Done (` within 10 min; no mixin apply failure or class loading error naming an own mod; the builds line lists every own jar of the payload; `jarstamp.py diff` reports no difference, and no third-party jar (a Clumps `9.0.0+14`, a Carry Cats `2.5+mc1.19.2`): `jarstamp.py` counts only Creative stamps since `tooling/process #2` (B8), so a third-party name in the diff is a fault of that tool, not of the payload
-@fails a missing dependency: the payload mode was update (only changed jars), use an install payload; a stamp difference: the server took jars from mods/ (`NOSWAP=1` missing)
+@commands Prepare as above; boot; `grep` latest.log for `Done (`, `builds:`, mixin and class errors naming own mods; `sh deploy/latest/verify.sh server OUT/srv --installed`
+@pass `Done (` within 10 min; no mixin apply failure or class loading error naming an own mod; the builds line lists every own jar of the payload; `verify.sh --installed` reports OK (srv/mods is exactly the new version's server set), and `jarstamp.py diff` against the payload names no third-party jar (a Clumps `9.0.0+14`, a Carry Cats `2.5+mc1.19.2`): `jarstamp.py` counts only Creative stamps since `tooling/process #2` (B8), so a third-party name in the diff is a fault of that tool, not of the payload
+@fails a missing dependency: the payload or its removals drop a jar something still needs (an update payload is laid over the base set by update_sim.py, so a missing dependency is a real payload fault); a verify DRIFT: the server took jars from mods/ (`NOSWAP=1` missing)
 @reviewed 2026-11-28
 bootexpect Done \(
 bootexpect \[creativecommon\] builds:
 bootreject (?i)mixin apply .* failed .*(creative|powergrid|tempad|exposure)
 bootreject (?i)error loading class: .*(creative|powergrid|tempad|exposure)
 # r1126q I10 (B8): with the stamp pattern limited to Creative stamps the diff names no third-party jar; the second step fails on any line naming one of the 45 jars the old pattern took (a "+" version of Clumps, appleskin, comforts, ...)
-shell python3 "$INST/tools/jarstamp.py" diff mods "$INST/deploy/latest/mods"
+# r1201d: an update payload holds only the changed jars, so the exact check is verify.sh --installed, not a jarstamp diff
+shell sh "$INST/deploy/latest/verify.sh" server . --installed
 shell ! python3 "$INST/tools/jarstamp.py" diff mods "$INST/deploy/latest/mods" | grep -iE "clumps|appleskin|comforts|bedspreads|charmofundying|elytraslot|carry"
 
 ## SQ-PROC-15 | one boot per optional mod the release can run without

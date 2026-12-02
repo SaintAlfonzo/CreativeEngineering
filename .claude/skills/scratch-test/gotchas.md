@@ -685,3 +685,9 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   (`git archive`); drop every jar not in `deploy/latest/verify/server.installed.sha1` (Biomes O' Plenty needs the
   TerraBlender stub only the new Worldgen nests; Devtools is built against the new Common).
   `tools/scratch_query/nsm_fixture.sh` does this (r1111 NSM).
+
+## Disk cleanup during a live drive
+
+- `qclean.py --old` keeps the whole live run, so freeing a running drive's finished steps is by hand. `qrun.py drive
+  status` numbers steps from 1, but step dirs start at `s00`: status step N running = dir `s(N-1)`. Stop a hand
+  cleanup at `s(N-2)`. r1201d (2026-12-02) deleted three running steps' worlds this way and lost five results.

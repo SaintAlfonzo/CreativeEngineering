@@ -188,7 +188,7 @@ repeat 10
 end
 > pbot remove cm9
 > cdevtest reg block (hamimelon|cantaloupe)$
-> cdevtest count {D1-32} 55 {D3-32} {D1+32} 100 {D3+32} fruitsdelight:hamimelon
+> cdevtest count {D1-32} 55 {D3-32} {D1+32} 100 {D3+32} delightful:cantaloupe
 > forceload remove {D1-32} {D3-32} {D1+32} {D3+32}
 expect verb=count .*n=[1-9]\d* on=(minecraft:(sand|red_sand|\w*terracotta):\d+,?)+$
 reject verb=\S+ .*done=0
@@ -827,7 +827,7 @@ look recipe from 7 spruce slabs (rdetail line); composters tag 13, the Common ta
 @@sources feature_writeup/composting.md development/creativeDelight/src/main/resources/data/creativedelight/swaps/common_composters.json
 @@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/composter development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/resources/data/creativedelight/swaps/common_composters.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SwapCapabilityKeysMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SwapReportChunkMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SwapReportItemStackMixin.java
 @@modset cc_only alone -creativedevtools-*
-@@prep run rm -f mods/creativecommon-*.jar && cp "$INST/development/creativeCommon/build/libs/creativecommon-1.2.0.jar" mods/ && unzip -p mods/creativecommon-1.2.0.jar META-INF/MANIFEST.MF | grep Implementation-Version
+@@prep run rm -f mods/creativecommon-*.jar && cp "$INST/development/creativeCommon/jar_archive/displaced/creativecommon-1.2.0.jar" mods/ && echo "9daea6c792edfbfb316e38d5ad1662917712b3eb  mods/creativecommon-1.2.0.jar" | sha1sum -c && unzip -p mods/creativecommon-1.2.0.jar META-INF/MANIFEST.MF | grep "Implementation-Version: 1.2.0+a4baff40"
 @@text Split from section 6 (r1124gate, 2026-11-24): boot 1 is Creative Common 1.2.0 of 2026-11-21 alone (it still registers the 12 wood composters under `creativecommon:`), then the row switches the same folder and world to the full pack. Group B.
 @@table
 ## SQ-CM-42 | old save: composters placed, in a chest and in an inventory with the Common ids come back as Delight's
@@ -837,6 +837,8 @@ look recipe from 7 spruce slabs (rdetail line); composters tag 13, the Common ta
 @fails `data/creativedelight/swaps/common_composters.json` not read (SwapLists, Delight jar); the remap resolved in the STAGING registry (agent note forge-missing-mappings-staging.md); the save opened once without the new jars
 @reviewed 2026-11-24
 @absent creativedelight:spruce_composter creativedelight:crimson_composter creativedelight:birch_composter (moved 2026-11-24, after the last /dumpall; the dumps still list the creativecommon ids boot 1 places)
+# r1201d fixer (2026-12-02): build/libs no longer holds it; the same build (1.2.0+a4baff40.2611212233, sha1 9daea6c7)
+# is archived in development/creativeCommon/jar_archive/displaced/ and the prep copies it from there, checked by sha1.
 # r1124gate (2026-11-24, runner-4): no pre-carve Common + Delight set is archived (installs keep the jar name, so
 # jar_archive/displaced/ holds none); the old save is written by Creative Common 1.2.0 of 2026-11-21 (a4baff401, the
 # local build in development/creativeCommon/build/libs/, which registers the 12 composters) ALONE: section prep swaps it

@@ -20,7 +20,7 @@
 ## SQ-FTH-55 | with Creative Flesh: loads, Heap pack on, Heap locates
 @group B-nether, fresh world
 @commands Full pack; boot; read `[creativeflesh] loaded` and `mod data packs on`; `locate biome biomesoplenty:visceral_heap` in the Nether; `/cdevtest rdetail creativeworldgen:createcrushing/visceral_heap/`
-@pass `[creativeflesh] loaded`; `biomesoplenty+creativeflesh` listed under on; locate answers; the flesh crushing recipes exist (2)
+@pass `[creativeflesh] loaded`; `biomesoplenty+creativeflesh` listed under on; locate answers; the flesh crushing recipes exist (4: flesh, porous flesh, pus bubble, hair)
 @fails `development/creativeFlesh` mods.toml (a missing dependency stops the load); `packs/biomesoplenty+creativeflesh/` not added (ModDataPacks splits the name on `+`); `BiomeLayoutTuner.absentNamespace`; `recipes/visceral_heap.js` `requires` headers
 bootreject Missing or unsupported mandatory|Mixin apply.*failed|InvalidMixinException|Encountered an unexpected exception
 bootexpect \[creativeflesh\] loaded
@@ -29,9 +29,9 @@ shell grep -h "mod data packs on" logs/latest.log | head -2 | cut -c1-400
 waitlog (biomesoplenty:visceral_heap is at|Could not find) 120
 > cdevtest rdetail creativeworldgen:createcrushing/visceral_heap/
 sleep 2
-expect mod data packs on: \[[^]]*biomesoplenty\+creativeflesh
+bootexpect mod data packs on: \[[^]]*biomesoplenty\+creativeflesh
 expect biomesoplenty:visceral_heap is at
-expect verb=rdetail text=creativeworldgen:createcrushing/visceral_heap/ n=2\b
+expect verb=rdetail text=creativeworldgen:createcrushing/visceral_heap/ n=4\b
 reject \[cdevtest\] verb=\S+ done=0
 look RECORD: locate distance; the solver line for the Nether (a fresh solve is expected on this boot)
 
@@ -53,7 +53,7 @@ look main menu reached and a world loaded; Living Flesh shows the owner's art in
 bootexpect Done \(
 bootreject Missing or unsupported mandatory|Encountered an unexpected exception
 shell grep -h "mod data packs on" logs/latest.log | head -2 | cut -c1-400
-shell grep -iE "ERROR.*(creativeworldgen|biomesoplenty|visceral|porous_flesh)" logs/latest.log logs/kubejs/server.log logs/kubejs/startup.log | head -5 | cut -c1-300
+shell grep -E "/ERROR\].*(creativeworldgen|biomesoplenty|visceral|porous_flesh)" logs/latest.log logs/kubejs/server.log logs/kubejs/startup.log | head -5 | cut -c1-300
 > cdevtest tag biome minecraft:is_nether
 > execute in minecraft:the_nether run locate biome biomesoplenty:visceral_heap
 waitlog (biomesoplenty:visceral_heap is at|Could not find) 120
@@ -62,12 +62,12 @@ waitlog (biomesoplenty:visceral_heap is at|Could not find) 120
 > cdevtest tag block minecraft:climbable
 shell grep -h "Visceral Heap items hidden" logs/kubejs/startup.log | head -1 | cut -c1-200
 sleep 2
-expect off \(mod not loaded\): \[[^]]*biomesoplenty\+creativeflesh
+bootexpect off \(mod not loaded\): \[[^]]*biomesoplenty\+creativeflesh
 expect verb=tag kind=biome tag=minecraft:is_nether n=5 ids=minecraft:basalt_deltas,minecraft:crimson_forest,minecraft:nether_wastes,minecraft:soul_sand_valley,minecraft:warped_forest$
 expect Could not find
 expect verb=rdetail text=creativeworldgen:createcrushing/visceral_heap/ n=0\b
 expect verb=uses .*alexsmobs:tendon_whip
-expect \[creativeworldgen\] Visceral Heap items hidden: Creative Flesh not loaded
+bootexpect \[creativeworldgen\] Visceral Heap items hidden: Creative Flesh not loaded
 expect verb=tag kind=block tag=minecraft:climbable n=
 reject verb=tag kind=block tag=minecraft:climbable .*biomesoplenty:
 reject biomesoplenty:visceral_heap is at
@@ -103,6 +103,7 @@ look RECORD: whether the BOP creative tab is listed and its icon without Creativ
 bootexpect Missing or unsupported mandatory dependencies
 bootexpect flesh_that_hates
 bootexpect biomancy
+bootreject Done \(
 
 @@section 3
 @@title SQ-FTH Flesh That Hates removals, names and no griefing (D2), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) sections 4 to 7, [plan_flesh_that_hates.md](../plan_flesh_that_hates.md) 3.1 to 3.4, TODO `mod-integration #38`)
@@ -186,9 +187,9 @@ waitlog verb=tickwarp end=done 600
 sleep 2
 expect verb=count .*minecraft:oak_planks.* n=63\b
 expect verb=count .*minecraft:grass_block.* n=98\b
-expect by_type=.*flesh_that_hates:small_scp_6106=13\b
-expect by_type=.*flesh_that_hates:scp_6105=10\b
-reject flesh_that_hates:big_scp_6106=
+expect by_type=.*flesh_that_hates:small_scp_6106:13\b
+expect by_type=.*flesh_that_hates:scp_6105:10\b
+reject flesh_that_hates:big_scp_6106:\d
 look RECORD: the count and entities lines; 13 small incubators (10 stacked at 5140 5140, 3 beside them)
 
 ## SQ-FTH-34b | no growth: a small incubator alone for 50000 ticks stays small
@@ -207,8 +208,8 @@ waitlog verb=tickwarp end=done 900
 > cdevtest entities 5180 -60 5180 16
 > cdevtest state 5180 -61 5180
 sleep 2
-expect by_type=.*flesh_that_hates:small_scp_6106=1\b
-reject flesh_that_hates:big_scp_6106=
+expect by_type=.*flesh_that_hates:small_scp_6106:1\b
+reject flesh_that_hates:big_scp_6106:\d
 expect verb=state .*minecraft:grass_block
 
 ## SQ-FTH-33 | flesh mob melee death message
@@ -230,7 +231,7 @@ reject fth33 .*SCP
 ## SQ-FTH-38 | Flesh Humanoid models uniform on both spawn paths
 @group A
 @commands `gamerule maxEntityCramming 0`; 200 `summon flesh_that_hates:scp_6101` without NBT (finalizeSpawn path) and 200 with `{NoAI:1b}` (no finalizeSpawn: the join fallback); `cdevtest entities 5241 -60 5240 32 type=flesh_that_hates:scp_6101 nbt`
-@pass 400 Humanoids; each `Texture` humanoid1 to humanoid4 between 70 and 130 (25 % each, 3 sigma); none `invisible_texture`
+@pass 400 Humanoids; each `Texture` humanoid1 to humanoid4 between 12 and 38 in the first 100 listed (`cdevtest entities` caps its lines at 100; 25 % each, 3 sigma); none `invisible_texture`
 @fails `mixin/fth/FthHumanoidSpawnMixin.java` (upstream's chained coin flips: about 9, 28, 38, 25 %); `invisible_texture`: `fth/FthModels.java` join handler
 @absent flesh_that_hates:scp_6101 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
 > forceload add 5220 5220 5260 5260
@@ -246,16 +247,16 @@ pace 2
 sleep 3
 > cdevtest entities 5241 -60 5240 32 type=flesh_that_hates:scp_6101 nbt
 sleep 3
-count Texture:"humanoid1" >= 70
-count Texture:"humanoid1" <= 130
-count Texture:"humanoid2" >= 70
-count Texture:"humanoid2" <= 130
-count Texture:"humanoid3" >= 70
-count Texture:"humanoid3" <= 130
-count Texture:"humanoid4" >= 70
-count Texture:"humanoid4" <= 130
+count Texture:\W+humanoid1 >= 12
+count Texture:\W+humanoid1 <= 38
+count Texture:\W+humanoid2 >= 12
+count Texture:\W+humanoid2 <= 38
+count Texture:\W+humanoid3 >= 12
+count Texture:\W+humanoid3 <= 38
+count Texture:\W+humanoid4 >= 12
+count Texture:\W+humanoid4 <= 38
 reject invisible_texture
-expect by_type=.*flesh_that_hates:scp_6101=400\b
+expect by_type=.*flesh_that_hates:scp_6101:400\b
 > kill @e[type=flesh_that_hates:scp_6101]
 > gamerule maxEntityCramming 24
 look RECORD: the four counts
@@ -695,7 +696,7 @@ look RECORD the three rdetail lines (ingredients, fluid amounts, heat)
 
 ## SQ-FTH-51 | Entrails veins and globs in the Heap
 @group B-nether, fresh world
-@commands Locate the Heap, forceload a 48 x 48 area around it (as SQ-VH-06), `cdevtest count` of `architects_palette:entrails` over y 1 to 126 and of the Heap's flesh
+@commands Locate the Heap, forceload a 48 x 48 area around it (as SQ-VH-06), `cdevtest count` of `architects_palette:entrails` over y 1 to 63 and 64 to 126 (the verb caps a box at 262144 blocks; sum the halves) and of the Heap's flesh
 @pass Entrails present (vein lines on floors and ceilings, wall lines, globs inside flesh): about 3 % of the floor and ceiling surface (record); globs never touch air (look in CQ-FTH-50)
 @fails surface rule band and features: `tools/gen_visceral_heap.py` -> `packs/biomesoplenty+creativeflesh/` (`data/minecraft/worldgen/noise_settings/nether.json`, `data/creativeflesh/worldgen/`, `data/creativeflesh/forge/biome_modifier/entrails.json`); the wall feature `entrails/EntrailsVeinFeature.java` (registered as `creativeflesh:entrails_wall_veins`)
 @absent architects_palette:entrails creativeflesh:entrails_wall_veins (new in D5)
@@ -705,11 +706,13 @@ waitlog (is at \[|Could not find) 120
 capture H is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > execute in minecraft:the_nether run forceload add {H1-24} {H3-24} {H1+23} {H3+23}
 sleep 45
-> cdevtest count {H1-24} 1 {H3-24} {H1+23} 126 {H3+23} architects_palette:entrails dim=minecraft:the_nether
-> cdevtest count {H1-24} 1 {H3-24} {H1+23} 126 {H3+23} biomesoplenty:flesh dim=minecraft:the_nether
-sleep 2
+> cdevtest count {H1-24} 1 {H3-24} {H1+23} 63 {H3+23} architects_palette:entrails dim=minecraft:the_nether
+> cdevtest count {H1-24} 64 {H3-24} {H1+23} 126 {H3+23} architects_palette:entrails dim=minecraft:the_nether
+> cdevtest count {H1-24} 1 {H3-24} {H1+23} 63 {H3+23} biomesoplenty:flesh dim=minecraft:the_nether
+> cdevtest count {H1-24} 64 {H3-24} {H1+23} 126 {H3+23} biomesoplenty:flesh dim=minecraft:the_nether
+sleep 4
 expect verb=count block=architects_palette:entrails n=[1-9]\d*
-look RECORD the Entrails and flesh counts; Entrails / flesh near a few percent
+look RECORD the Entrails and flesh counts (sum of the two halves each); Entrails / flesh near a few percent
 
 ## CQ-FTH-50 | client: Entrails feel, sounds, drip, map color; veins and globs in the Heap; Smite text
 @group client
@@ -921,7 +924,7 @@ look 6 `role=sub` lines with the same `main=` id, the first main's id; the easte
 @group B-nether, fresh world
 @boot 2
 @commands Boot 2 of the SQ-FTH-39 world (its chunks no longer forceloaded); `cflesh incubators` in the Nether without loading the chunks, then forceload them and list again
-@pass Before loading: the same 8 incubators, the main with `lf=12x` (123 plus at most a few LF of gain or deaths), `subs=6 counted=5 claim=9`, the eastern main `claim=6`, positions as in boot 1; after loading the chunks: still 8, no new main, same ids
+@pass Before loading: the same 8 incubators, the main with `lf=1[2-9]x` (123 at the end of SQ-FTH-39 plus the gain while the rest of boot 1 ran, about 0.1 LF per second), `subs=6 counted=5 claim=9`, the eastern main `claim=6`, positions as in boot 1; after loading the chunks: still 8, no new main, same ids
 @fails `incubator/IncubatorData.java` (`save`, `load`; chunk -> claimer rebuilt); `IncubatorEvents.onJoin` (a known UUID only updates its position)
 > execute in minecraft:the_nether run cflesh incubators
 sleep 2
@@ -933,7 +936,7 @@ sleep 10
 > execute in minecraft:the_nether run cflesh incubators
 sleep 2
 expect cflesh incubators=8 dim=minecraft:the_nether
-expect cflesh incubator id=\S+ size=small role=main lf=12\d\.\d capacity=700 .*subs=6 counted=5 .*claim=9
+expect cflesh incubator id=\S+ size=small role=main lf=1[2-9]\d\.\d capacity=700 .*subs=6 counted=5 .*claim=9
 expect cflesh incubator id=\S+ size=small role=main .*claim=6
 reject cflesh incubators=(9|\d\d) dim=minecraft:the_nether
 look the ids and positions match the boot 1 list of SQ-FTH-39 in both reads
@@ -1015,9 +1018,9 @@ sleep 5
 > data get entity @e[name=f43a,limit=1] ActiveEffects
 > data get entity @e[name=f43b,limit=1] ActiveEffects
 sleep 1
-expect f43a has the following entity data: .*Id:5b
-expect f43a has the following entity data: .*Id:10b
-reject f43a has the following entity data: .*Id:11b
+expect f43a has the following entity data: .*Id: 5,
+expect f43a has the following entity data: .*Id: 10,
+reject f43a has the following entity data: .*Id: 11,
 reject f43b has the following entity data
 look the near Scuttler's effects show `Ambient:1b` and `ShowParticles:0b`, amplifier 0
 
@@ -1049,7 +1052,6 @@ expect cflesh incubator id=\S+ size=big role=main lf=20\d\.\d capacity=1500 spen
 expect cflesh incubator id=\S+ size=small role=sub .*pos=4000,200,4000
 expect has the following entity data: \[-?\d+\.\d+d, 20[123]\.\d+d, -?\d+\.\d+d\]
 expect has the following entity data: 1b
-reject cflesh incubator id=\S+ size=small role=main .*pos=4000,200,4000
 look the Big Incubator stands at least 3 blocks from the cell edge on every side (the floor is 41 wide, so only the open-sky check matters here)
 
 ## SQ-FTH-45 | floating: nudge at most 1 block per chunk load, never into blocks

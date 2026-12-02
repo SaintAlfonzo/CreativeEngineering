@@ -90,6 +90,7 @@ waitlog Task finished 5400
 > save-all flush
 waitlog Saved the game 300
 shell for b in "MF {MF1} {MF2}" "DF {DF1} {DF3}" "MG {MG1} {MG3}"; do set -- $b; echo "== $1 square (natural, before any summon)"; python3 -I $INST/tools/scratch_query/region_blocks.py entities @ '^(minecraft:mooshroom|fungidelight:[a-z_]+_cow)$' --field Type --box $(($2-150)) $(($3-150)) $(($2+150)) $(($3+150)); done
+> gamerule maxEntityCramming 0
 > forceload add {MF1-24} {MF2-24} {MF1+24} {MF2+24}
 sleep 10
 repeat 20
@@ -101,7 +102,7 @@ end
 repeat 20
 > summon fungidelight:morel_cow {MF1} 300 {MF2} {Tags:["fgd15mf"],NoGravity:1b}
 end
-> spreadplayers {MF1} {MF2} 2 20 false @e[tag=fgd15mf]
+> spreadplayers {MF1} {MF2} 1 20 false @e[tag=fgd15mf]
 > execute as @e[tag=fgd15mf] run data merge entity @s {NoGravity:0b}
 sleep 3
 > execute as @e[type=minecraft:mooshroom,tag=fgd15mf,nbt={Type:"red"}] run say FGD15c MF summoned red
@@ -119,7 +120,7 @@ end
 repeat 20
 > summon fungidelight:morel_cow {DF1} 300 {DF3} {Tags:["fgd15df"],NoGravity:1b}
 end
-> spreadplayers {DF1} {DF3} 2 20 false @e[tag=fgd15df]
+> spreadplayers {DF1} {DF3} 1 20 false @e[tag=fgd15df]
 > execute as @e[tag=fgd15df] run data merge entity @s {NoGravity:0b}
 sleep 3
 > execute as @e[type=minecraft:mooshroom,tag=fgd15df,nbt={Type:"red"}] run say FGD15c DF summoned red
@@ -137,7 +138,7 @@ end
 repeat 20
 > summon fungidelight:morel_cow {MG1} 300 {MG3} {Tags:["fgd15mg"],NoGravity:1b}
 end
-> spreadplayers {MG1} {MG3} 2 20 false @e[tag=fgd15mg]
+> spreadplayers {MG1} {MG3} 1 20 false @e[tag=fgd15mg]
 > execute as @e[tag=fgd15mg] run data merge entity @s {NoGravity:0b}
 sleep 3
 > execute as @e[type=minecraft:mooshroom,tag=fgd15mg,nbt={Type:"red"}] run say FGD15c MG summoned red
@@ -155,6 +156,7 @@ sleep 2
 > execute positioned {MF1+6} 201 {MF2} as @e[type=minecraft:mooshroom,distance=..6,tag=!fgd15mf,nbt={Type:"brown"}] run say FGD15c egg brown
 count FGD15c egg red == 20
 reject FGD15c egg brown
+> gamerule maxEntityCramming 24
 > save-all flush
 waitlog Saved the game 300
 shell for b in "MF {MF1} {MF2}" "DF {DF1} {DF3}" "MG {MG1} {MG3}"; do set -- $b; echo "== $1 square (after summons)"; python3 -I $INST/tools/scratch_query/region_blocks.py entities @ '^(minecraft:mooshroom|fungidelight:[a-z_]+_cow)$' --field Type --box $(($2-150)) $(($3-150)) $(($2+150)) $(($3+150)); done

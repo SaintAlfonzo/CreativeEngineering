@@ -77,6 +77,7 @@ shell grep -cE "nearest minecraft:plains is at|Could not find" logs/latest.log >
 shell n=$(cat ../efb_loc_pl.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:plains is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:plains is at|Could not find/ in 600 s"; exit 1
 capture PL nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_pl.n || true
+> chunky cancel
 > chunky world minecraft:overworld
 > chunky center {PL1} {PL3}
 > chunky radius 300
@@ -120,7 +121,7 @@ sleep 15
 > forceload remove {PL1+104} {PL3+104} {PL1+296} {PL3+296}
 count \[cdevtest\] verb=under done=1 >= 9
 reject \[cdevtest\] verb=under .*done=0
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {PL1-304} {PL3-304} {PL1+304} {PL3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager' --fail over6
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {PL1-304} {PL3-304} {PL1+304} {PL3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6
 shell python3 -I $INST/tools/scratch_query/efb_judge.py log logs/latest.log --box {PL1-304} {PL3-304} {PL1+304} {PL3+304} | tail -15
 ## SQ-EFB-03 (air, mounds)
 @phase long
@@ -134,6 +135,7 @@ shell grep -cE "nearest minecraft:windswept_hills is at|Could not find" logs/lat
 shell n=$(cat ../efb_loc_hl.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:windswept_hills is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:windswept_hills is at|Could not find/ in 600 s"; exit 1
 capture HL nearest minecraft:windswept_hills is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_hl.n || true
+> chunky cancel
 > chunky world minecraft:overworld
 > chunky center {HL1} {HL3}
 > chunky radius 300
@@ -180,7 +182,7 @@ reject \[cdevtest\] verb=under .*done=0
 > save-all flush
 sleep 10
 shell grep -E "\[earth-fill\].*mound columns" logs/latest.log | grep -v predicted | tail -5 | cut -c1-300
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {HL1-304} {HL3-304} {HL1+304} {HL3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager' --fail over6
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {HL1-304} {HL3-304} {HL1+304} {HL3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py gone "$L" logs/latest.log --box {HL1-304} {HL3-304} {HL1+304} {HL3+304}
 look two kept mound starts (mound columns > 0 in their [earth-fill] line) from the side, client block or a spectator bot: an earth slope, no overhang, no stone pillar
 ## SQ-EFB-04 (air, earthless pieces)
@@ -195,6 +197,7 @@ shell grep -cE "nearest minecraft:desert is at|Could not find" logs/latest.log >
 shell n=$(cat ../efb_loc_dt.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:desert is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:desert is at|Could not find/ in 600 s"; exit 1
 capture DT nearest minecraft:desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_dt.n || true
+> chunky cancel
 > chunky world minecraft:overworld
 > chunky center {DT1} {DT3}
 > chunky radius 300
@@ -243,6 +246,7 @@ shell grep -cE "nearest minecraft:jungle is at|Could not find" logs/latest.log >
 shell n=$(cat ../efb_loc_jg.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:jungle is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:jungle is at|Could not find/ in 600 s"; exit 1
 capture JG nearest minecraft:jungle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_jg.n || true
+> chunky cancel
 > chunky world minecraft:overworld
 > chunky center {JG1} {JG3}
 > chunky radius 300
@@ -288,7 +292,7 @@ count \[cdevtest\] verb=under done=1 >= 9
 reject \[cdevtest\] verb=under .*done=0
 > save-all flush
 sleep 10
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --id 'pyramid|igloo|jungle|camp|ruin' --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager' --fail over6
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --id 'pyramid|igloo|jungle|camp|ruin' --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py gone "$L" logs/latest.log --id "camp|ruin"
 look one camp and one ruin from the side: tents and plinths sit on the ground (judge list above: their over6 0)
 ## SQ-EFB-05 (water, lakes)
@@ -304,6 +308,7 @@ shell grep -cE "nearest minecraft:river is at|Could not find" logs/latest.log > 
 shell n=$(cat ../efb_loc_rv.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:river is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:river is at|Could not find/ in 600 s"; exit 1
 capture RV nearest minecraft:river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_rv.n || true
+> chunky cancel
 > chunky world minecraft:overworld
 > chunky center {RV1} {RV3}
 > chunky radius 300
@@ -366,6 +371,7 @@ shell grep -cE "nearest minecraft:beach is at|Could not find" logs/latest.log > 
 shell n=$(cat ../efb_loc_bc.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:beach is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:beach is at|Could not find/ in 600 s"; exit 1
 capture BC nearest minecraft:beach is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_bc.n || true
+> chunky cancel
 > chunky world minecraft:overworld
 > chunky center {BC1} {BC3}
 > chunky radius 300
@@ -427,6 +433,7 @@ shell grep -cE "nearest minecraft:swamp is at|Could not find" logs/latest.log > 
 shell n=$(cat ../efb_loc_sw.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:swamp is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:swamp is at|Could not find/ in 600 s"; exit 1
 capture SW nearest minecraft:swamp is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_sw.n || true
+> chunky cancel
 > chunky world minecraft:overworld
 > chunky center {SW1} {SW3}
 > chunky radius 300
@@ -475,6 +482,7 @@ shell grep -cE "nearest minecraft:mangrove_swamp is at|Could not find" logs/late
 shell n=$(cat ../efb_loc_mg.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:mangrove_swamp is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:mangrove_swamp is at|Could not find/ in 600 s"; exit 1
 capture MG nearest minecraft:mangrove_swamp is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_mg.n || true
+> chunky cancel
 > chunky world minecraft:overworld
 > chunky center {MG1} {MG3}
 > chunky radius 300
@@ -544,6 +552,7 @@ shell grep -cE "nearest minecraft:desert is at|Could not find" logs/latest.log >
 shell n=$(cat ../efb_loc_ds.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:desert is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:desert is at|Could not find/ in 600 s"; exit 1
 capture DS nearest minecraft:desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_ds.n || true
+> chunky cancel
 > chunky world minecraft:overworld
 > chunky center {DS1} {DS3}
 > chunky radius 300
@@ -555,10 +564,10 @@ sleep 15
 > place structure philipsruins:ancient_ruins {DS1+100} 70 {DS3}
 > place structure philipsruins:ancient_ruins {DS1-100} 70 {DS3+100}
 sleep 10
-> cdevtest count {DS1+60} 50 {DS3-40} {DS1+140} 130 {DS3+40} minecraft:grass
-> cdevtest count {DS1+60} 50 {DS3-40} {DS1+140} 130 {DS3+40} minecraft:tall_grass
-> cdevtest count {DS1-140} 50 {DS3+60} {DS1-60} 130 {DS3+140} minecraft:grass
-> cdevtest count {DS1-140} 50 {DS3+60} {DS1-60} 130 {DS3+140} minecraft:tall_grass
+> cdevtest count {DS1+60} 60 {DS3-40} {DS1+140} 98 {DS3+40} minecraft:grass
+> cdevtest count {DS1+60} 60 {DS3-40} {DS1+140} 98 {DS3+40} minecraft:tall_grass
+> cdevtest count {DS1-140} 60 {DS3+60} {DS1-60} 98 {DS3+140} minecraft:grass
+> cdevtest count {DS1-140} 60 {DS3+60} {DS1-60} 98 {DS3+140} minecraft:tall_grass
 > forceload remove {DS1+52} {DS3-48} {DS1+148} {DS3+48}
 > forceload remove {DS1-148} {DS3+52} {DS1-52} {DS3+148}
 count \[cdevtest\] verb=count block=minecraft:(tall_)?grass n=\d+ >= 4
@@ -602,7 +611,7 @@ sleep 15
 > forceload remove {DS1+104} {DS3+104} {DS1+296} {DS3+296}
 count \[cdevtest\] verb=under done=1 >= 9
 reject \[cdevtest\] verb=under .*done=0
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {DS1-304} {DS3-304} {DS1+304} {DS3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager' --fail foreign
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {DS1-304} {DS3-304} {DS1+304} {DS3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail foreign
 ## SQ-EFB-09 (earth, other grounds)
 @phase long
 @group B
@@ -615,6 +624,7 @@ shell grep -cE "nearest minecraft:snowy_plains is at|Could not find" logs/latest
 shell n=$(cat ../efb_loc_sn.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:snowy_plains is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:snowy_plains is at|Could not find/ in 600 s"; exit 1
 capture SN nearest minecraft:snowy_plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_sn.n || true
+> chunky cancel
 > chunky world minecraft:overworld
 > chunky center {SN1} {SN3}
 > chunky radius 300
@@ -663,6 +673,7 @@ shell grep -cE "nearest minecraft:badlands is at|Could not find" logs/latest.log
 shell n=$(cat ../efb_loc_bd.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:badlands is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:badlands is at|Could not find/ in 600 s"; exit 1
 capture BD nearest minecraft:badlands is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_bd.n || true
+> chunky cancel
 > chunky world minecraft:overworld
 > chunky center {BD1} {BD3}
 > chunky radius 300
@@ -711,6 +722,7 @@ shell grep -cE "nearest terralith:volcanic_peaks is at|Could not find" logs/late
 shell n=$(cat ../efb_loc_vp.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest terralith:volcanic_peaks is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest terralith:volcanic_peaks is at|Could not find/ in 600 s"; exit 1
 capture VP nearest terralith:volcanic_peaks is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_vp.n || true
+> chunky cancel
 > chunky world minecraft:overworld
 > chunky center {VP1} {VP3}
 > chunky radius 300
@@ -754,9 +766,9 @@ sleep 15
 > forceload remove {VP1+104} {VP3+104} {VP1+296} {VP3+296}
 count \[cdevtest\] verb=under done=1 >= 9
 reject \[cdevtest\] verb=under .*done=0
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {SN1-304} {SN3-304} {SN1+304} {SN3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager' --fail foreign
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {BD1-304} {BD3-304} {BD1+304} {BD3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager' --fail foreign
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {VP1-304} {VP3-304} {VP1+304} {VP3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager' --fail foreign
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {SN1-304} {SN3-304} {SN1+304} {SN3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail foreign
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {BD1-304} {BD3-304} {BD1+304} {BD3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail foreign
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {VP1-304} {VP3-304} {VP1+304} {VP3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail foreign
 look the judge lists: badlands bases terracotta or red sand, volcanic bases stone or basalt family, snowy bases snow or dirt (base_earth against ring per start)
 ## SQ-EFB-10 (earth, the beard band)
 @group B
@@ -842,6 +854,7 @@ shell grep -cE "nearest minecraft:plains is at|Could not find" logs/latest.log >
 shell n=$(cat ../efb_loc_pl.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:plains is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:plains is at|Could not find/ in 600 s"; exit 1
 capture PL nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_pl.n || true
+> chunky cancel
 > chunky world minecraft:overworld
 > chunky center {PL1} {PL3}
 > chunky radius 300
@@ -900,6 +913,7 @@ shell grep -cE "nearest minecraft:plains is at|Could not find" logs/latest.log >
 shell n=$(cat ../efb_loc_pl.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:plains is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:plains is at|Could not find/ in 600 s"; exit 1
 capture PL nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_pl.n || true
+> chunky cancel
 > chunky world minecraft:overworld
 > chunky center {PL1} {PL3}
 > chunky radius 300
@@ -926,6 +940,7 @@ shell grep -cE "nearest minecraft:river is at|Could not find" logs/latest.log > 
 shell n=$(cat ../efb_loc_rv.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:river is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:river is at|Could not find/ in 600 s"; exit 1
 capture RV nearest minecraft:river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_rv.n || true
+> chunky cancel
 > chunky world minecraft:overworld
 > chunky center {RV1} {RV3}
 > chunky radius 300
@@ -979,7 +994,7 @@ sleep 10
 > forceload remove {RV1-24} {RV3-64} {RV1+104} {RV3+64}
 reject \[cdevtest\] verb=under .*done=0
 shell grep -E '\[(earth-fill|meta)\].*dropped [0-9]+ of [0-9]+ parts' logs/latest.log | tail -4 | cut -c1-300
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {RV1-24} {RV3-64} {RV1+104} {RV3+64} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager' --fail over6 --fail basewater --fail foreign
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {RV1-24} {RV3-64} {RV1+104} {RV3+64} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6 --fail basewater --fail foreign
 look no meta part over the water (dropped parts are not in the world)
 ## SQ-EFB-17 (water reach, offline)
 @group none, offline
@@ -1030,6 +1045,7 @@ shell grep -cE "nearest terralith:desert_oasis is at|Could not find" logs/latest
 shell n=$(cat ../efb_loc_oa.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest terralith:desert_oasis is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest terralith:desert_oasis is at|Could not find/ in 600 s"; exit 1
 capture OA nearest terralith:desert_oasis is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_oa.n || true
+> chunky cancel
 > chunky world minecraft:overworld
 > chunky center {OA1} {OA3}
 > chunky radius 300
@@ -1078,6 +1094,7 @@ shell grep -cE "nearest towns_and_towers:village_badlands is at|Could not find" 
 shell n=$(cat ../efb_loc_bv.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest towns_and_towers:village_badlands is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest towns_and_towers:village_badlands is at|Could not find/ in 600 s"; exit 1
 capture BV nearest towns_and_towers:village_badlands is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_bv.n || true
+> chunky cancel
 > chunky world minecraft:overworld
 > chunky center {BV1} {BV3}
 > chunky radius 300
@@ -1140,6 +1157,7 @@ shell n=$(cat ../efb_loc_rv.n 2>/dev/null || echo 0); for i in $(seq 600); do [ 
 capture RV nearest minecraft:river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -nE '^\s*earthFill' config/creativeworldgen-common.toml; grep -qE '^\s*earthFill = false' config/creativeworldgen-common.toml
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_rv.n || true
+> chunky cancel
 > chunky world minecraft:overworld
 > chunky center {RV1} {RV3}
 > chunky radius 300

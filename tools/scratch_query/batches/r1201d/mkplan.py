@@ -34,7 +34,7 @@ POSTPONED = {
 	'SQ-DCM-02': 'Splash Milk alias, needs /dumpall then rerun (creativecommon/publish #5)',
 	'SQ-CDFW-02': 'compares with the instance tag dump (2026-11-19); refresh is owner question 15',
 }
-# coordinator GO 2026-12-02 (plan_1.3.1.md sections 11, 12): testable now -> c1; needs a row-text fix -> c2 (fixer wave)
+# coordinator GO (plan_1.3.1.md sections 11, 12): testable now -> c1; needs a row-text fix -> c2 (fixer wave)
 FORCE = dict([(i, 'c1') for i in ('SQ-JFP-01 SQ-JFP-02 SQ-JFP-03 SQ-JFP-04 SQ-JFP-05 SQ-JFP-01b SQ-PS15-07 SQ-RFX-02 '
 								  'SQ-RFX-03 SQ-RFX-08 SQ-RFX-11 SQ-RFX-19 SQ-POT-04v SQ-CDJ-09 SQ-MDP-05').split()] +
 			 [(i, 'c2') for i in ('SQ-FN-02 SQ-FN-03 SQ-FDB-07 SQ-PF-01 SQ-PF-02 SQ-MELT-01 SQ-IP-15 SQ-AR-01 SQ-WCD-04 '

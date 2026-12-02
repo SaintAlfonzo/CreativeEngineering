@@ -178,7 +178,8 @@ expect verb=makes id=\S+ result=architects_palette:twisted_button\*\d+ serialize
 > cdevtest makes architects_palette:twisted_pressure_plate
 expect verb=makes id=\S+ result=architects_palette:twisted_pressure_plate\*\d+ serializer=create:cutting
 > reload
-waitlog (Reloaded|reload) 120
+# r1201d s05-s12 judge (BF-FIX): (Reloaded|reload) matched the first 'Reloading!' line, so the second bytype ran mid-reload (count 216); wait for KubeJS's recipe line, printed when the reload is done
+waitlog Added [0-9]+ recipes, removed 180
 sleep 5
 > cdevtest bytype immersiveengineering:sawmill max=1000
 waitlog verb=bytype 60

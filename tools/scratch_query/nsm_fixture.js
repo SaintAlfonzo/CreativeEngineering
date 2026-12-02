@@ -81,7 +81,9 @@
 			run(server, 'setblock ' + x + ' ' + Y + ' ' + ROW.chests + ' minecraft:chest{Items:[' +
 				snbt(CE + ':diamond_shield', 0, PATTERNS) + ',' + snbt(CE + ':echo_shield', 1, PATTERNS) + ']}')
 			let be = level.getBlockEntity(pos(x, Y, ROW.chests))
-			be.setItem(2, lunchbox())
+			// r1201d fixer (generators-and-tests #46): the 1.2.02 set has no solapplepie:netherite_lunchbox
+			if (hasItem(LUNCH)) be.setItem(2, lunchbox())
+			else missing('item ' + LUNCH, 'not registered on these jars')
 			hold('patterned shields + lunchbox with food', x, Y, ROW.chests, 'slots 0, 1 shields; slot 2 lunchbox')
 		})
 	}
@@ -202,7 +204,8 @@
 			return r
 		})
 		run(server, 'item replace entity ' + BOT + ' hotbar.1 with ' + CE + ':green_stepstool')
-		run(server, 'item replace entity ' + BOT + ' hotbar.2 with ' + LUNCH)
+		if (hasItem(LUNCH)) run(server, 'item replace entity ' + BOT + ' hotbar.2 with ' + LUNCH)
+		else missing('item ' + LUNCH, 'not registered on these jars')
 		run(server, 'item replace entity ' + BOT + ' hotbar.3 with creative_labels:sticky_note{display:{color:16711680},CreativeLabels:{Text:"bot note"}} 3')
 		run(server, 'item replace entity ' + BOT + ' hotbar.4 with creative_labels:eraser')
 		run(server, 'item replace entity ' + BOT + ' hotbar.5 with exposure_extras:leather_camera_bag{CameraBag:{Items:[{Slot:0b,id:"exposure:camera",Count:1b}]}}')

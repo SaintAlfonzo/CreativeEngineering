@@ -32,6 +32,7 @@ look the "Loaded N block growths" count is 11 higher than a pre-10-28 boot (perf
 @fails Nothing grows: run `/reload` and repeat; still nothing: check the IW fast path (SQ-IWF-01) and `block_growth_blacklist`
 @from batches/r1031/b1_gameplay.qb
 @reviewed 2026-11-16
+# BF-FIX r1201d s45 (2026-12-02): cdevtest randomtick ticks only randomly-ticking states (block_ticks=0 on coral blocks: IW growth never ran); real chunk ticks through randomTickSpeed as the row text says (as SQ-IWF-03)
 # r1126q BF-FIX (2026-11-26): own bot spawn (the tp named qa, which no earlier row of the step spawned: "No entity was found", box unloaded, block_ticks=0); same lines as SQ-UC-03
 > execute unless entity qa run pbot spawn qa 0 120 0 minecraft:overworld creative
 sleep 3
@@ -47,7 +48,9 @@ sleep 15
 > setblock {WO1+3} 57 {WO3} upgrade_aquatic:acan_coral_block
 > setblock {WO1+6} 57 {WO3} upgrade_aquatic:acan_coral_block
 > setblock {WO1+12} 57 {WO3} upgrade_aquatic:dead_acan_coral_block
-> cdevtest randomtick {WO1-8} 54 {WO3-3} {WO1+14} 60 {WO3+3} 1170 nofluids
+> gamerule randomTickSpeed 1000
+sleep 240
+> gamerule randomTickSpeed 3
 > cdevtest count {WO1-7} 56 {WO3-1} {WO1+7} 58 {WO3+1} upgrade_aquatic:acan_coral_wall_fan
 > cdevtest count {WO1-7} 56 {WO3-1} {WO1+7} 58 {WO3+1} upgrade_aquatic:acan_coral_fan
 > cdevtest count {WO1-7} 56 {WO3-1} {WO1+7} 58 {WO3+1} upgrade_aquatic:acan_coral
@@ -57,7 +60,7 @@ sleep 15
 > cdevtest count {WO1+11} 56 {WO3-1} {WO1+13} 58 {WO3+1} upgrade_aquatic:acan_coral
 look counts 1-4 above 0 in total (about 2.9 growths expected); counts 5-7 all 0
 reject \[cdevtest\] verb=\S+ .*error=
-look 1170 random ticks per block = 240 s at randomTickSpeed 1000
+look 240 s at randomTickSpeed 1000 = about 1170 random ticks per block
 
 ## SQ-UC-03 | prismarine coral grows in a cold ocean; elder prismarine and acan do not
 @phase worldgen
@@ -67,6 +70,7 @@ look 1170 random ticks per block = 240 s at randomTickSpeed 1000
 @fails Prismarine silent: the `#minecraft:is_ocean` tag string is not read by IW's `biome_match`; acan grows: the warm ocean predicate is missing
 @from batches/r1031/b1_gameplay.qb
 @reviewed 2026-11-16
+# BF-FIX r1201d s45 (2026-12-02): as SQ-UC-02 (randomtick block_ticks=0 -> real chunk ticks, 240 s)
 # self-contained since r1118 (judge-3, 2026-11-18): bot spawn from r1031 b1_gameplay / w2_metas_spawns bot row
 > execute unless entity qa run pbot spawn qa 0 120 0 minecraft:overworld creative
 sleep 3
@@ -83,7 +87,9 @@ sleep 15
 > setblock {CO1} 57 {CO3} upgrade_aquatic:prismarine_coral_block
 > setblock {CO1+6} 57 {CO3} upgrade_aquatic:elder_prismarine_coral_block
 > setblock {CO1+12} 57 {CO3} upgrade_aquatic:acan_coral_block
-> cdevtest randomtick {CO1-14} 54 {CO3-3} {CO1+14} 60 {CO3+3} 1170 nofluids
+> gamerule randomTickSpeed 1000
+sleep 240
+> gamerule randomTickSpeed 3
 > cdevtest count {CO1-13} 56 {CO3-1} {CO1+1} 58 {CO3+1} upgrade_aquatic:prismarine_coral_wall_fan
 > cdevtest count {CO1-13} 56 {CO3-1} {CO1+1} 58 {CO3+1} upgrade_aquatic:prismarine_coral_fan
 > cdevtest count {CO1-13} 56 {CO3-1} {CO1+1} 58 {CO3+1} upgrade_aquatic:prismarine_coral

@@ -669,6 +669,22 @@ look chr reads in order: cell 0 then rising with the generator; Tempad rose from
 @from batches/r1107tp/a3.qb
 @reviewed 2026-11-16
 @absent tempad:default (Tempad app / macro / location-provider ids, not registry entries)
+# r1201d s05 judge (BF-FIX): the row had no setup (no toml edit, restart, bot qa, Tempad or saved location): every ztp call hit a null player. Setup as SQ-TP-04 / SQ-TP-06; defaults restored at the end for the rows after it
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/tempad-common.toml timedoor cost_per_door 10
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/tempad-common.toml timedoor time_in_world 100
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/tempad-common.toml tempad capacity 2000
+restart
+bootexpect Done \(
+> forceload add -16 -16 48 16
+> pbot spawn qa 0.5 -60 0.5 minecraft:overworld survival
+sleep 3
+> clear qa
+> item replace entity qa hotbar.0 with tempad:tempad
+> tp qa 30.5 -60 0.5 0 0
+sleep 2
+> ztp save qa Far East
+> tp qa 0.5 -60 0.5 0 0
+sleep 2
 > ztp setchr qa 0 6000
 waitlog \[ztp\] setchr 20
 expect \[ztp\] setchr slot 0 tempad:tempad inserted 2000 now 2000
@@ -685,6 +701,11 @@ waitlog verb=tickwarp end=done 30
 > ztp doors
 waitlog \[ztp\] doors total 20
 expect \[ztp\] doors total 0
+reject \[ztp\] error
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/tempad-common.toml timedoor cost_per_door 1000
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/tempad-common.toml timedoor time_in_world 200
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/tempad-common.toml tempad capacity 6000
+restart
 
 ## CQ-TP-12
 @group client

@@ -13,9 +13,9 @@
 @@prep A: boot=2: toml creativeworldgen-common.toml wise_oak sleepDurationSeconds 5
 @@prep A: boot=2: toml creativeworldgen-common.toml wise_oak angerDurationSeconds 5
 @@prep A: boot=2: toml creativeworldgen-common.toml wise_oak angrySleepDurationSeconds 5
-@@prep A: boot=2: toml creativeworldgen-common.toml wise_oak.gifts chancePercent 100
+@@prep A: boot=2: toml creativeworldgen-common.toml wise_oak.gifts chancePercent 100.0
 @@prep A: boot=2: toml creativeworldgen-common.toml wise_oak.gifts trustThreshold 75
-@@prep A: boot=3: toml creativeworldgen-common.toml wise_oak.gifts chancePercent 0
+@@prep A: boot=3: toml creativeworldgen-common.toml wise_oak.gifts chancePercent 0.0
 @@prep A: boot=3: toml creativeworldgen-common.toml wise_oak.gifts trustThreshold 0
 @@prep A: boot=4: toml creativeworldgen-common.toml wise_oak.gifts saplings ["minecraft:oak_sapling", "nope:bad"]
 @@prep A: boot=4: toml creativeworldgen-common.toml wise_oak.gifts saplingCount 3
@@ -23,13 +23,13 @@
 @@prep A: boot=4: toml creativeworldgen-common.toml wise_oak.gifts leavesCount 3
 @@prep A: boot=4: toml creativeworldgen-common.toml wise_oak.gifts fruitSaplings []
 @@prep A: boot=4: toml creativeworldgen-common.toml wise_oak.gifts fruit []
-@@prep A: boot=4: toml creativeworldgen-common.toml wise_oak.gifts chancePercent 100
+@@prep A: boot=4: toml creativeworldgen-common.toml wise_oak.gifts chancePercent 100.0
 @@prep A: boot=4: toml creativeworldgen-common.toml wise_oak.gifts trustThreshold 0
 @@prep A: boot=5: toml creativeworldgen-common.toml wise_oak.gifts saplings []
 @@prep A: boot=5: toml creativeworldgen-common.toml wise_oak.gifts leaves []
 @@prep A: boot=5: toml creativeworldgen-common.toml wise_oak.gifts fruitSaplings []
 @@prep A: boot=5: toml creativeworldgen-common.toml wise_oak.gifts fruit []
-@@prep A: boot=5: toml creativeworldgen-common.toml wise_oak.gifts chancePercent 100
+@@prep A: boot=5: toml creativeworldgen-common.toml wise_oak.gifts chancePercent 100.0
 @@prep A: boot=5: toml creativeworldgen-common.toml wise_oak.gifts trustThreshold 0
 @@text
 @@text Targets Creative Worldgen 20:25 (installed in `mods/`). Reads go through Creative Devtools' `/cdevtest` (`state`, `items`, `entities`) and `/pbot punch` since 2026-11-16; the probe `tools/scratch_query/wo_probe.js` (`/zwo`) is still copied for `zwo skip` (game-time skip) and SQ-WO-27's `zwo drops` lines, which `wo_judge.py gifts` reads, and Creative Devtools' perfBot (`pbot`). Each row has its own tree at the X in its commands; X is unique per row, so rows in one boot do not interfere. G and H stand far from the trees so they do not pick drops up (`pbot use` needs no reach).

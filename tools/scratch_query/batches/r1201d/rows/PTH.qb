@@ -757,6 +757,7 @@ sleep 20
 > dumpsurface
 sleep 20
 shell ls -la kubejs/exported/tags/ kubejs/exported/surface_audit.json 2>&1 | head -20
+shell python3 -c "import json;d=json.load(open('kubejs/exported/tags/block_tags.json'));[print(k,len(v)) for k,v in sorted(d.items()) if 'passthrough' in k]" 2>&1 | head -30; python3 -c "import json;d=json.load(open('kubejs/exported/tags/entity_type_tags.json'));[print(k,len(v)) for k,v in sorted(d.items()) if 'projectile' in k or 'passthrough' in k]" 2>&1 | head -20
 look tier sizes vs the intro (bush 8 + 2 new, cobweb 5 + 1 razor wire, grass 119 + Botania)
 
 ## SQ-PTH-20 | one sample per tier tests in its tier tag; left-out blocks in none; growth_any

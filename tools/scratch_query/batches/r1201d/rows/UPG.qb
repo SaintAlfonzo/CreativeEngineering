@@ -11,6 +11,8 @@
 @@sources feature_writeup/plan_rowfix_r1118.md feature_writeup/namespace_move.md
 @@tier T3
 @@modset release_1202
+@@prep run python3 "$INST/tools/scratch_query/update_sim.py" --base-only
+@@prep toml hearthandharvest-common.toml crow spawnRadius 0
 @@prep copy tools/scratch_query/nsm_fixture.js kubejs/server_scripts/zz_nsm_fixture.js
 @@prep toml creative_labels-common.toml notes noteLength 20
 @@prep toml creative_labels-client.toml labels textDistance 10.0
@@ -20,6 +22,12 @@
 @@prep boot=2: modset pack
 @@prep boot=2: copy tools/scratch_query/nsm_probe.js kubejs/server_scripts/zz_nsm_probe.js
 @@text
+@@text r1201d fixer (2026-12-02, generators-and-tests #46, briefs/plan131_crashes_upgrade.md): deploy/latest is the 1.3.0 update
+@@text payload now, so `release_1202` alone would boot 1.3.0 jars. The prep rebuilds srv/mods as the 1.2.02 server set by sha1
+@@text (`update_sim.py --base-only`: verify/server.sha1, checked with the payload's verify.sh, perfBot kept), with the
+@@text release_1202 kubejs and config of 40ed32be; `[crow] spawnRadius 0` skips the 1.2.02 Hearth nest scan that crashed
+@@text chunk generation in the modded dimensions (r1130w2 s77). Boot 2 is still the full current pack (`modset pack`: the
+@@text boot-2 rows use Creative Devtools, which no payload ships).
 @@text Boot 1 runs the deployed 1.2.02 pack (`deploy/latest/mods`, kubejs and config of commit 40ed32be; owner ruling 3) plus the
 @@text dev perfBot jar (kept by the manifest's `dev_keep`; bots for worn gear and players in other dimensions; no Creative Devtools: boot-1 rows use vanilla commands
 @@text and the KubeJS fixture probe `/nsmfix`). Boot 2 switches to the full current pack, world kept, and runs the old SQ-NSM,
@@ -98,11 +106,11 @@ sleep 3
 waitlog Saved the game 120
 reject (Unknown (block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|\[nsmfix\] STEPFAIL (chests|placed|ground|bots|gear|labels|dims))
 
-## SQ-UPG-02 | old Equipment, Magic and lunchbox ids: chests, worn, Curios and dropped items read back under the new ids
+## SQ-UPG-02 | old Equipment and Magic ids: chests, worn, Curios and dropped items read back under the new ids
 @group A
 @boot 2
 @commands Boot; open the chest; check the worn shield and Curios stepstool; walk to the dropped items and Dark Fire; `/save-all flush`; `/data get block <chest>`
-@pass Log: `[swaps]` remap lines for every `creativeengineering:` Equipment and Magic id and `solapplepie:netherite_lunchbox`, nothing unresolved. Chest, offhand, Curios slot and ground items read back under `creativeequipment:` / `creativemagic:` / `creativedelight:netherite_lunchbox` with NBT kept (shield patterns, lunchbox contents); Dark Fire still burns; stepstool still lifts
+@pass Log: `[swaps]` remap lines for every `creativeengineering:` Equipment and Magic id, nothing unresolved. Chest, offhand, Curios slot and ground items read back under `creativeequipment:` / `creativemagic:` with NBT kept (the 1.2.02 set has no `solapplepie:netherite_lunchbox`: the fixture logs it MISSING and places none) (shield patterns, lunchbox contents); Dark Fire still burns; stepstool still lifts
 @fails Item gone: swap list missing from the jar (`data/<ns>/swaps/owner_namespace.json`). Missing model: assets not moved into `assets/<ns>/`
 @from rows/NSM.qb SQ-NSM-02 (r1118 R3: was its fixture copy)
 bootreject \[swaps\] .*unresolved
@@ -120,13 +128,13 @@ shell grep -E "\[swaps\]" logs/latest.log | cut -c1-240 | head -20
 bootexpect \[swaps\] minecraft:item: \d+ id\(s\) remapped
 expect verb=inv slot=\d+ item="?creativeequipment:\S*shield
 expect verb=inv slot=\d+ item="?creativeequipment:diamond_shield\*1\{.*Patterns
-expect verb=inv slot=2 item="?creativedelight:netherite_lunchbox
-expect verb=entities type=minecraft:item .*creativedelight:netherite_lunchbox
+# r1201d fixer (2026-12-02, briefs/plan131_crashes_upgrade.md, generators-and-tests #46): the lunchbox expects are
+# dropped, solapplepie:netherite_lunchbox is not in the 1.2.02 set (nsmfix MISSING, CMDFAIL in r1130w2)
 expect verb=state pos=0,-60,4 state="?\S+:dark_fire
 expect verb=player name=nsmA .*off="?creativeequipment:\S*shield
 reject item="?creativeengineering:|id:\\"creativeengineering:|id:\\"solapplepie:netherite_lunchbox|state="?creativeengineering:
 reject \[cdevtest\] verb=\S+ done=0
-look swaps lines: every creativeengineering Equipment and Magic id and solapplepie:netherite_lunchbox remapped, 0 unresolved; the lunchbox keeps its food (NBT in the inv line); Curios feet slot in the ForgeCaps line holds a creativeequipment stepstool (a crow may carry the red one, scratch_run_2026-11-11); Dark Fire and stepstool behaviour unchanged
+look swaps lines: every creativeengineering Equipment and Magic id remapped, 0 unresolved; Curios feet slot in the ForgeCaps line holds a creativeequipment stepstool (a crow may carry the red one, scratch_run_2026-11-11); Dark Fire and stepstool behaviour unchanged
 
 ## SQ-UPG-03 | old block entities: cardboard box, Botanist Pot, jar, nightstand keep contents and caps
 @group A
@@ -357,6 +365,8 @@ look RECORD: locate answer and distance from 3000 3000; flesh present in the new
 @@sources feature_writeup/plan_cd_namespace.md feature_writeup/plan_rowfix_r1118.md
 @@tier T3
 @@modset release_1202
+@@prep run python3 "$INST/tools/scratch_query/update_sim.py" --base-only
+@@prep toml hearthandharvest-common.toml crow spawnRadius 0
 @@prep run bash "$INST/tools/scratch_query/cdns_fixture.sh" "$OUT" "$INST/development/creativeDelight/src/main/resources/data/creativedelight/swaps/cd_namespace.json"
 @@prep boot=2: modset pack
 @@text

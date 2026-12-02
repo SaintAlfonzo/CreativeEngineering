@@ -118,6 +118,7 @@
 	const $HLootP = Java.loadClass('net.minecraft.world.level.storage.loot.parameters.LootContextParams')
 	const $HSlot = Java.loadClass('net.minecraft.world.entity.EquipmentSlot')
 	const $HAnimal = Java.loadClass('net.minecraft.world.entity.animal.Animal')
+	const $HTag = Java.loadClass('net.minecraft.nbt.CompoundTag')
 	function out(s) { console.info('[zhh1] ' + s) }
 	function level(server) { return server.overworld() }
 	function player(server, name) {
@@ -299,7 +300,16 @@
 					let pa = type.create(lv), pb = type.create(lv)
 					pa.setPos(x + 0.5, y, z + 0.5); pb.setPos(x + 0.5, y, z + 0.5)
 					lv.addFreshEntity(pa); lv.addFreshEntity(pb)
-					if (truffle) pa.getPersistentData().putBoolean('FD_TruffleBred', true)
+					// r1201d fixer (SQ-HH-1232): in KubeJS 1902.6.2 getPersistentData() is kjs$getPersistentData
+					// (saved as KubeJSPersistentData), not Forge's ForgeData that AnimalEvents and Fungi Delight read; the flag
+					// goes in through the entity NBT (Forge's Entity.load reads ForgeData into getPersistentData())
+					if (truffle) {
+						let t = pa.saveWithoutId(new $HTag()), fd = t.getCompound('ForgeData')
+						fd.putBoolean('FD_TruffleBred', true)
+						t.put('ForgeData', fd)
+						pa.load(t)
+						if (k == 0) out('litter truffle flag ' + pa.saveWithoutId(new $HTag()).getCompound('ForgeData').getBoolean('FD_TruffleBred'))
+					}
 					pa.spawnChildFromBreeding(lv, pb)
 					lv.getEntitiesOfClass($HAnimal, box).forEach(e => { if (e.isBaby()) babies++; e.discard() })
 				}

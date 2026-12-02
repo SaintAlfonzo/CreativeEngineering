@@ -29,11 +29,12 @@ bootreject (Mixin apply failed|InvalidInjectionException).*(GorillaForageBananaM
 @from batches/r1031/b1_gameplay.qb
 @reviewed 2026-11-16
 @absent neapolitan:banana_plant (a configured feature id for /place feature, registered in Neapolitan's code, not in the registry dump)
+# BF-FIX r1201d s51 (2026-12-02): plain minecraft:jungle not within range of this random seed -> any is_jungle biome (jungle, sparse, bamboo)
 # BF-FIX runner-1 prescreen 2026-12-01: the row tp'd qa, which only an earlier row of the step spawned (the SQ-UC-02 r1126q fault) -> own bot spawn
 > execute unless entity qa run pbot spawn qa 0 120 0 minecraft:overworld creative
 sleep 3
-> execute positioned 0 70 0 run locate biome minecraft:jungle
-waitlog nearest minecraft:jungle is at 300
+> execute positioned 0 70 0 run locate biome #minecraft:is_jungle
+waitlog nearest \S+ is at 300
 capture JG is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > tp qa {JG1} 200 {JG3}
 sleep 20
@@ -68,7 +69,7 @@ sleep 3
 
 ## SQ-MG-19 | sugar gliders drop Neapolitan bananas
 @group B (a jungle to locate: the group A superflat has none)
-@commands Summon 6 sugar gliders in a hollow cage of persistent jungle leaves, wait for them to forage; check dropped items with `/data get entity @e[type=item,limit=5,sort=nearest]`
+@commands Summon 120 tamed, persistent sugar gliders (Owner UUID; only tamed adults forage, once each) in a hollow cage of persistent jungle leaves at a located jungle, count them, tickwarp 600, count again; read the item ids and glider hands within 14 blocks
 @pass Neapolitan bananas among the drops, no `alexsmobs:banana`
 @fails sugar glider mixin not applied
 @from batches/r1031/b1_gameplay.qb
@@ -82,21 +83,35 @@ capture JG The nearest minecraft:jungle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 # BF-FIX r1128q 2026-11-29: at the located jungle the banana_stalk count was 0, the items near qa were jungle saplings and twigs (leaf decay of the forceloaded canopy) and no sugar glider was left within 48 (no HandItems line): the gliders glided off and the stalk check tests Neapolitan worldgen, not the mixin (SugarGliderForageBananaMixin swaps the banana in the glider's jungle-leaves forage list) -> a hollow cage of persistent jungle leaves above the jungle keeps 6 gliders on jungle leaves for 4800 ticks; the stalk count is dropped; the check reads neapolitan:banana in the item ids or glider hands
 > forceload add {JG1-48} {JG3-48} {JG1+48} {JG3+48}
 sleep 20
-> fill {JG1-4} 196 {JG3-4} {JG1+4} 202 {JG3+4} minecraft:jungle_leaves[persistent=true] hollow
-> tp qa {JG1} 197 {JG3}
+# r1201d fixer (2026-12-02, second fault): AM 1.21.1 EntitySugarGlider.shouldForage() is isTame() && !isBaby() &&
+# forageCooldown == 0, on a leaves block at its attachment face (the floor when DOWN); after 100 ticks one drop: 10 % a
+# rare (jungle leaves: banana, leafcutter pupa, cocoa beans), else 25 % a sapling, else the reward loot table; then the
+# cooldown is set to 8000/16000 and never counted down, so each glider forages once. The old row summoned 6 wild
+# gliders (never forage). Now 120 tamed (Owner UUID), persistent gliders on a jungle-leaves floor: P(no banana) about 2 %.
+> fill {JG1-8} 196 {JG3-8} {JG1+8} 202 {JG3+8} minecraft:jungle_leaves[persistent=true] hollow
+> tp qa {JG1} 205 {JG3}
+> gamerule maxEntityCramming 0
 sleep 2
-repeat 6
-> summon alexsmobs:sugar_glider {JG1} 197 {JG3}
+repeat 120
+> summon alexsmobs:sugar_glider {JG1} 197 {JG3} {PersistenceRequired:1b,Owner:[I;1,2,3,4],Tags:["mg19"]}
 end
-> cdevtest tickwarp 4800
-waitlog verb=tickwarp end=done 480
-> execute positioned {JG1} 199 {JG3} as @e[type=minecraft:item,distance=..12] run data get entity @s Item.id
-> execute positioned {JG1} 199 {JG3} as @e[type=alexsmobs:sugar_glider,distance=..12] run data get entity @s HandItems
+sleep 2
+> effect give @e[type=alexsmobs:sugar_glider,tag=mg19] minecraft:glowing 60 0 true
+expect Applied effect Glowing to 120 targets
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 300
+> effect give @e[type=alexsmobs:sugar_glider,tag=mg19] minecraft:glowing 60 0 true
+expect Applied effect Glowing to 1[0-2]\d targets
+> execute positioned {JG1} 199 {JG3} as @e[type=minecraft:item,distance=..14] run data get entity @s Item.id
+> execute positioned {JG1} 199 {JG3} as @e[type=alexsmobs:sugar_glider,distance=..14] run data get entity @s HandItems
 sleep 2
 reject alexsmobs:banana
 expect neapolitan:banana"
 reject \[cdevtest\] verb=\S+ done=0
-look at least one neapolitan:banana among the item ids or glider hands (checked); no alexsmobs:banana (checked)
+> kill @e[tag=mg19]
+> execute positioned {JG1} 199 {JG3} run kill @e[type=minecraft:item,distance=..14]
+> gamerule maxEntityCramming 24
+look 120 tamed gliders before the warp and most still there after (checked); at least one neapolitan:banana among the item ids (checked); no alexsmobs:banana (checked); the other drops are jungle saplings, cocoa beans, pupae and reward loot
 sleep 3
 
 ## SQ-MG-20

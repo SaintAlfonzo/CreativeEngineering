@@ -2365,7 +2365,12 @@ expect litter minecraft:rabbit x300: babies \d+, extra (25[89]|2[6-9]\d|3[0-3]\d
 @from batches/r1108hh/t12_a.qb
 > forceload add 3240 3048
 sleep 3
+# r1201d fixer (2026-12-02, hearth-and-harvest #2): r1126q2a gave 303 extra = the no-truffle mean, so the parents never
+# carried FD_TruffleBred: the probe set it in KubeJS's own persistent data, not Forge's ForgeData (probe fixed, it now
+# prints the flag it set). The range stays the documented one (hearth_and_harvest.md J2: two 0 to 2 rolls, higher kept,
+# +1, on top of Fungi Delight's 40 % / 10 %: 3.044 x 300 = 913, 3 sd 864 to 963)
 > zhh1 litter 3240 -60 3048 minecraft:pig 300 truffle
+expect litter truffle flag true$
 expect litter minecraft:pig x300 truffle: babies \d+, extra (86[4-9]|8[7-9]\d|9[0-5]\d|96[0-3])$
 
 ## SQ-HH-1233 | log matches `litter minecraft:sheep x100: babies 100, extra 0$`

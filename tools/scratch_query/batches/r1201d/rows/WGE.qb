@@ -37,10 +37,10 @@ look rows/<ID>.shell.txt: merge harness ALL PASS (6 ok lines); groups check list
 @fails cached layout used: delete `biome_layout_cache.json.gz` in the scratch `OUT/srv` and reboot; multiplier not 0.75
 @reviewed 2026-11-16
 shell grep -n -A2 'nullscape:shadowlands' $INST/kubejs/generation_scripts/worldgen/biome_config.json | head -4
-shell grep -aiE 'BiomeLayoutTuner|biome solver' logs/latest.log | cut -c1-300 | head -30
-bootexpect (?i)(BiomeLayoutTuner|biome solver).*nullscape:shadowlands
+shell cd $INST && python3 -c "import json,re; s=open('kubejs/generation_scripts/worldgen/biome_config.json').read(); [print(b, re.search(r'\"'+b+r'\": \{[^}]*\}', s).group(0).replace(chr(10), ' ')) for b in ('nullscape:shadowlands', 'nullscape:crystal_peaks', 'nullscape:void_barrens')]"
+shell grep -aiE 'BiomeLayoutTuner' logs/latest.log | cut -c1-300 | head -5; true
 bootreject (?i)(BiomeLayoutTuner|biome solver).*ERROR
-look rows/<ID>.shell.txt: multiplier 0.75; the solver summary gives nullscape:shadowlands a modelled End share near 14 % (aim about 16 %), crystal_peaks still 3 and void_barrens 2; a cached layout (no solver lines) = delete biome_layout_cache.json.gz and reboot
+look rows/<ID>.shell.txt: the stats the tuner wrote back to biome_config.json: nullscape:shadowlands multiplier 0.75 and result_pct near 14 (aim about 16 % of the surface), crystal_peaks multiplier 3 and void_barrens 2 (the tuner logs nothing)
 ## SQ-WGE-01b (A1)
 @phase long
 @group B
@@ -105,10 +105,10 @@ look any timeout line names 120 s (300 = toml not updated); previous answers wer
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.locate searchTimeoutSeconds 5
 restart
 > locate structure minecraft:mansion
-waitlog (The nearest minecraft:mansion|Could not find) 120
+waitlog (The nearest minecraft:mansion|Could not find a structure of type "minecraft:mansion") 120
 expect \[locate\] .*timed out after 5 s
 > locate structure creativeworldgen:meta/fortified_ruins
-waitlog (The nearest creativeworldgen:meta/fortified_ruins|Could not find) 120
+waitlog (The nearest creativeworldgen:meta/fortified_ruins|Could not find a structure of type "creativeworldgen:meta/fortified_ruins") 120
 reject Can't keep up|ticks behind
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.locate searchTimeoutSeconds 120
 restart
@@ -120,10 +120,9 @@ look the mansion search ended as not found with the [locate] timed out after 5 s
 @pass tag lists as stated; the override line reads `eugene:undead_castle` water 24, air 800, mound 400
 @fails toml copy differs (`diff` in 00); override string malformed: `EarthFillConfig` parse log
 @reviewed 2026-11-16
-shell cd $INST && python3 -c "import json; t=json.load(open('kubejs/generation_scripts/worldgen/structure_tags.json')); s=json.dumps(t); import re; [print(k, 'eugene:undead_castle' in json.dumps(v)) for k,v in (t.items() if isinstance(t,dict) else []) if re.search(r'land/(plains|taiga|highlands)', k)]"
-shell grep -aiE 'earth.?fill.*override|undead_castle' logs/latest.log | cut -c1-300 | head -10
-bootexpect (?i)earth.?fill.*eugene:undead_castle
-look rows/<ID>.shell.txt: undead_castle True for land/plains and land/taiga, False for land/highlands; the override line reads water 24, air 800, mound 400
+shell cd $INST && python3 -c "import json; t=json.load(open('kubejs/generation_scripts/worldgen/structure_tags.json')); s=json.dumps(t); import re; [print(k, 'eugene:undead_castle' in json.dumps(v)) for k,v in t['tags'].items() if re.search(r'land/(plains|taiga|highlands)', k)]"
+shell grep -n 'undead_castle' config/creativeworldgen-common.toml
+look rows/<ID>.shell.txt: undead_castle True for land/plains and land/taiga, False for land/highlands; the toml overrides line reads eugene:undead_castle=24,800,400 (water 24, air 800, mound 400; the mod logs no override line at boot)
 ## SQ-WGE-03b (A3)
 @group B
 @commands SQ-EF-06 again, two r 400 squares (plains/taiga and highlands, `/locate biome terralith:alpine_highlands`); `/cwglocate census 96 <x> <z>` for `eugene:undead_castle` over 4 centres; `grep 'eugene:undead_castle'` earth-fill log lines (`log = ALL`)
@@ -137,8 +136,8 @@ look rows/<ID>.shell.txt: undead_castle True for land/plains and land/taiga, Fal
 @fails a `--fit-rates` or `--refit` rerun overwrote the weights
 @reviewed 2026-11-16
 shell cd $INST && python3 tools/gen_structure_groups.py --check 2>&1 | tail -8
-shell cd $INST && python3 -c "import json; g=json.dumps(json.load(open('kubejs/generation_scripts/worldgen/structure_groups.json'))); print(g.count('weight x3 by hand (owner, 2026-11-01)'))"
-shell cd $INST && grep -nE '(acacia|birch|cherry|desert|end|jungle|mangrove|oak)_pillager_tower' feature_writeup/structure_group_estimates.md | head -10
+shell cd $INST && python3 -c "import json; g=json.dumps(json.load(open('kubejs/generation_scripts/worldgen/structure_groups.json'))); print(g.count('weight x3 by hand (user, 2026-11-01)'))"
+shell cd $INST && grep -nE '(acacia|birch|cherry|desert|end|jungle|mangrove|oak_wood)_pillager_tower' kubejs/generation_scripts/worldgen/structure_group_estimates.md | head -10
 look rows/<ID>.shell.txt: 8 `weight x3 by hand` strings; weights acacia 30, birch 24, cherry 51, desert 3, end 3, jungle 30, mangrove 15, oak 15; estimates acacia 115, birch 169, cherry 137, desert 355, jungle 91, mangrove 765, oak 190, end 232 chunks per start
 ## SQ-WGE-04b (A4)
 @phase long

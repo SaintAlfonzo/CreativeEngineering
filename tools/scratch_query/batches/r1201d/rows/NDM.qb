@@ -125,7 +125,8 @@ sleep 3
 > pbot use ndm5 278 -61 500 up
 > execute unless block 278 -60 500 nethersdelight:crimson_fungus_colony run say NDM05 placing on dirt in daylight refused
 expect NDM05 open-sky colony broke
-expect verb=items items=\S*nethersdelight:crimson_fungus_colony:[1-9]
+# r1201d s58-s67 judge (BF-FIX): a broken young colony drops its mushrooms (age-based loot: crimson_fungus:2 seen), not the colony item
+expect verb=items items=\S*(nethersdelight:crimson_fungus_colony|minecraft:crimson_fungus):[1-9]
 expect NDM05 roofed colony stays
 expect NDM05 rich soul soil colony stays
 expect NDM05 placing on dirt in daylight refused

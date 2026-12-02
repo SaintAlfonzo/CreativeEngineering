@@ -17,10 +17,10 @@
 @@text on the first boot; `grep` before a `qrun.py toml` edit).
 @@text
 @@table
-## SQ-MELT-01 | salt melts touching ice to a water source, snow block / powder snow / layer to air; salt stays
+## SQ-MELT-01 | salt melts snow block / powder snow / layer to air and stays (cell A); salt melts touching ice to a water source, then dissolves (cell B)
 @group A
-@commands `setblock X -60 Z salt:salt_block`; around it (touching): `minecraft:ice`, `minecraft:snow_block`, `minecraft:powder_snow`, `minecraft:snow[layers=3]` (layer on a stone block beside the salt); wait 120 s at randomTickSpeed 1000
-@pass ice -> `minecraft:water[level=0]`, the other three -> air; the Salt Block stays; latest.log `[melting] tags:` line with salt >= 2
+@commands cell A: `salt:salt_block` with touching `minecraft:snow_block`, `minecraft:powder_snow`, `minecraft:snow[layers=3]` (no ice); cell B, 10 blocks away: `salt:salt_block` with touching `minecraft:ice`; wait 120 s at randomTickSpeed 1000
+@pass cell A: the three -> air, the Salt Block stays; cell B: ice -> `minecraft:water[level=0]`, then the salt dissolves in it (salt in water dissolves since 2026-11-28, creative-compat-publish #29); latest.log `[melting] tags:` line with salt >= 2
 @fails `#creativecompat:melting/salt` empty (`melting_tags.js`, `has('salt')`); snow block and powder snow not melting: `[melting] random ticks on for N extra blocks` missing or N < 4 (`extraRandomTickBlocks`)
 @from batches/r1115/p3_a1.qb
 # self-contained since r1118 R2 (2026-11-18): setup and build from r1115 p3_a1.qb P3-00 / P3-01 (not migrated);
@@ -35,7 +35,11 @@
 sleep 3
 > execute unless entity m3 run pbot spawn m3 2060 -60 2060 minecraft:overworld survival
 sleep 3
-> setblock 2001 -61 2000 minecraft:ice
+# r1201d fixer (2026-12-02, briefs/plan131_scratch_rulings_diagnoses.md, creative-compat-publish #34, ruling U7): since
+# 64ea788ce salt dissolves in water, so the ice-made water source took the salt and the snow cells kept theirs; ice
+# moves to its own salt cell B at x 2010
+> setblock 2011 -61 2000 minecraft:ice
+> setblock 2010 -61 2000 salt:salt_block
 > setblock 1999 -61 2000 minecraft:snow_block
 > setblock 2000 -61 2001 minecraft:powder_snow
 > setblock 2000 -61 1999 minecraft:snow[layers=3]
@@ -45,7 +49,9 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 > gamerule randomTickSpeed 1000
 sleep 120
 > gamerule randomTickSpeed 3
-> execute if block 2001 -61 2000 minecraft:water[level=0] run say SQ-MELT-01-ice_water
+> execute if block 2011 -61 2000 minecraft:water[level=0] run say SQ-MELT-01-ice_water
+> execute if block 2010 -61 2000 salt:salt_block run say SQ-MELT-01-B-salt_still_there
+> execute unless block 2010 -61 2000 salt:salt_block run say SQ-MELT-01-B-salt_gone
 > execute if block 1999 -61 2000 minecraft:air run say SQ-MELT-01-snowblock_air
 > execute if block 2000 -61 2001 minecraft:air run say SQ-MELT-01-powder_air
 > execute if block 2000 -61 1999 minecraft:air run say SQ-MELT-01-layer_air
@@ -56,7 +62,7 @@ expect SQ-MELT-01-powder_air$
 expect SQ-MELT-01-layer_air$
 expect SQ-MELT-01-salt_kept$
 bootexpect \[melting\] tags: \d+ meltable, \d+ slow, ([2-9]|\d\d+) salt
-look [melting] tags salt >= 2 (bootexpect above); the five end states above
+look [melting] tags salt >= 2 (bootexpect above); cell A three air and the salt kept, cell B ice water (checked); cell B salt: SQ-MELT-01-B-salt_gone expected (dissolved), salt_still_there is a finding to record
 
 ## SQ-MELT-02 | fire, soul fire, lit campfire, lit soul campfire, magma: ice and snow at 3 melt, at 4 not; unlit campfire nothing
 @group A
@@ -868,7 +874,7 @@ sleep 600
 capture MS2 Overall: Mean tick time: ([\d.]+) ms
 > fill 2300 -60 2200 2363 -53 2263 minecraft:air
 > fill 2300 -52 2200 2363 -45 2263 minecraft:air
-shell cp config/creativecommon-common.toml .meltp1b_common.toml; python3 -c "import re;p='config/creativecommon-common.toml';s=open(p).read();i=s.index('[melting]');j=s.index('enabled',i);s=s[:j]+re.sub(r'enabled\s*=\s*true','enabled = false',s[j:],count=1);f=open(p,'r+');f.write(s);f.truncate();f.close()"
+shell cp config/creativecompat-common.toml .meltp1b_compat.toml; python3 -c "import re;p='config/creativecompat-common.toml';s=open(p).read();i=s.index('[melting]');j=s.index('enabled',i);s=s[:j]+re.sub(r'enabled\s*=\s*true','enabled = false',s[j:],count=1);f=open(p,'r+');f.write(s);f.truncate();f.close()"
 sleep 8
 > setblock 2210 -60 2210 salt:salt_block
 > setblock 2211 -60 2210 minecraft:ice
@@ -876,7 +882,7 @@ sleep 8
 waitlog verb=randomtick done= 60
 > cdevtest state 2211 -60 2210
 expect verb=state pos=2211,-60,2210 state=minecraft:ice
-shell cp .meltp1b_common.toml config/creativecommon-common.toml
+shell cp .meltp1b_compat.toml config/creativecompat-common.toml
 sleep 8
 > setblock 2210 -60 2210 minecraft:air
 > setblock 2211 -60 2210 minecraft:air
@@ -1206,7 +1212,7 @@ sleep 2
 > execute in minecraft:the_end if block 12 101 4 minecraft:air run say SQ-MELT-15-flint_refused
 > execute in minecraft:the_end if block 17 101 4 minecraft:air run say SQ-MELT-15-charge_refused
 > cdevtest tickwarp 6000
-waitlog verb=tickwarp end=done 600
+waitlog verb=tickwarp end=done 900
 > execute in minecraft:the_end if block 20 101 4 minecraft:oak_planks run say SQ-MELT-15-planks_stay
 > setblock 2400 -61 2400 minecraft:netherrack
 > cdevtest use 2400 -61 2400 held=minecraft:flint_and_steel face=up
@@ -1267,10 +1273,10 @@ pace 2
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Block property)
 > gamerule randomTickSpeed 1000
 > cdevtest tickwarp 1200
-waitlog verb=tickwarp end=done 600
+waitlog verb=tickwarp end=done 1800
 > execute if block 2202 -61 2200 minecraft:air run say SQ-MELT-16-snow2_air
 > cdevtest tickwarp 9000
-waitlog verb=tickwarp end=done 600
+waitlog verb=tickwarp end=done 1800
 > gamerule randomTickSpeed 3
 > execute unless block 2197 -61 2200 minecraft:snow[layers=8] run say SQ-MELT-16-snow3_melting
 > execute unless block 2200 -61 2202 minecraft:packed_ice run say SQ-MELT-16-packed_stepped

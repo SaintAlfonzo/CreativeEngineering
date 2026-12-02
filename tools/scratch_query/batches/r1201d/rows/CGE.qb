@@ -94,13 +94,16 @@ expect \[zgv\] cfg dim=minecraft:overworld biome=minecraft:plains factor=-0\.8
 look End t=40 drop 0 (no fall) for all three; the overworld drop stays vanilla 24.6 (gravityLimitDimensions = true: only the End is gated, creative_engineering.md 7.4), while the cfg line shows plains at -0.8
 
 ## SQ-CGE-06 | Create Gravity on living entities in the End with Common's dimension gate, no /reload
-@group CCO full set (`@modset cc_only full`, was `cc_only_srv.sh OUT LEVEL full`)
+@group A (full pack: Common and Compat; was `cc_only full`)
 @commands rerun SQ-CCO-08 with entity data: in the End `summon zombie 0 70 0 {NoAI:1b,PersistenceRequired:1b}`, `summon villager 5 70 0 {NoAI:1b}`, join a survival bot or player; `data get entity @e[type=zombie,limit=1] Attributes` and the same for the villager; `execute as @e[type=zombie,limit=1] at @s if biome ~ ~ ~ #minecraft:is_end run say IN_END`; do it with `gravityLimitDimensions` true, then `qrun.py toml srv/config/creativecommon-common.toml perf gravityLimitDimensions false` and reboot; also SQ-CGE-02 on this set
 @pass the zombie, villager and survivor each carry `forge:entity_gravity` with a modifier named "Low Gravity Biome" (-0.8) while IN_END prints; falling blocks as SQ-CGE-02. If the modifier is missing while IN_END prints: record the `biome_configs` the set wrote, `cache_time`, and `grep -i "gravity" logs/latest.log` (the finding for TODO `creativecommon/publish #3`; Common is not at fault unless it also fails with the mixin config switched off)
 @fails Create Gravity `ServerConfig.reloadConfig` timing (server started before tags), the entity's `fallFlying` / blacklist tag, then Common's gate
 @from batches/r1108cge/b5_cco.qb
 @absent forge:entity_gravity (Forge attribute; the registry dump lists no attributes of Forge)
-@modset cc_only full
+@modset none
+# r1201d fixer (2026-12-02): since the 2026-11-24 carve Create Gravity's biome list is built only by Compat's
+# CreateGravityServerStartMixin (gotchas "Create Gravity without Compat"); `cc_only full` has no Compat, so the cfg line
+# read config=null and the End fell at vanilla speed. The row moves to the full pack (Compat present, as SQ-CGE-18).
 > difficulty normal
 > execute in minecraft:the_end run forceload add 0 0
 > pbot spawn cge06 0 75 0 minecraft:the_end survival

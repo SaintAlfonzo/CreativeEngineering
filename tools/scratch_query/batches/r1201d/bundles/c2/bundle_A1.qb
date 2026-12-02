@@ -42,11 +42,11 @@ look removed items still lose their tags (no runtime tag reader in this boot: /c
 @commands Magic: RERUN SQ-CMG-04 (portal frame, Dark Fire, Flint and Terrasteel) and SQ-CMG-05 (Trinket Case probe, `#forge:experience`, enchanted book trades)
 @pass as those rows
 @fails `PortalFailureHandler` bus id; Magic config read
+@from batches/r1106spf/b1.qb
+@reviewed 2026-11-16
 @jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
 @sources feature_writeup/creative_split.md
 @tier T2
-@reviewed 2026-11-16
-@from batches/r1106spf/b1.qb
 # BF-FIX r2-6 judge 2026-12-01: bot qa was removed by SQ-SPF-14 (tp / pbot lines read no entity): spawn it here
 > execute unless entity qa run pbot spawn qa 31 -60 72 minecraft:overworld survival
 sleep 3
@@ -58,7 +58,10 @@ sleep 3
 > pbot hold qa minecraft:flint_and_steel
 > pbot use qa 31 -61 70 up
 sleep 2
-> execute if block 30 -61 70 minecraft:crying_obsidian
+# r1201d fixer (2026-12-02, briefs/plan131_scratch_rulings_diagnoses.md, generators-and-tests #40, second fault):
+# PortalFailureHandler.tryFrame (Creative Magic) converts only frame blocks orthogonally next to the interior; the
+# corner 30 -61 70 never turns. The row reads 31 -61 70 (under the ignition point)
+> execute if block 31 -61 70 minecraft:crying_obsidian run say SPF40 crying
 > execute if block 31 -60 70 minecraft:nether_portal
 > tp qa 36 -60 72
 > pbot hold qa creativemagic:flint_and_terrasteel
@@ -67,6 +70,7 @@ sleep 2
 > execute if block 36 -60 70 minecraft:nether_portal
 # judge-12, 2026-11-18: Immersive Portals is in the server set now: a lit frame becomes a portal entity, not nether_portal blocks; its log line is the evidence
 expect Portal Generation Attempted minecraft:overworld 36 -60 70
+expect SPF40 crying$
 > cdevtest recipes creativemagic:
 > tp qa -20 -60 -24
 look first frame: crying obsidian, no portal; second: portal open; creativemagic: recipes listed (Flint and Terrasteel, Ender Storage, CEI machine, sculk)
@@ -106,16 +110,20 @@ reject \[cdevtest\] verb=\S+ .*error=
 @commands Equipment, stepstools: RERUN SQ-STL-01 onwards (recipes are `creativeequipment:shaped/*_stepstool` since the carve); the stepstool goes in the Curios `feet` slot, not `armor.feet` (step-up is CQ-SPF-02)
 @pass as those rows
 @fails `Stepstool.register` channel
+@from batches/r1106spf/b1.qb
 @jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
 @sources feature_writeup/creative_split.md
 @tier T2
-@from batches/r1106spf/b1.qb
 # BF-FIX r2-6 judge 2026-12-01: bot qa was removed by SQ-SPF-14 ("No entity was found"): spawn it here
 > execute unless entity qa run pbot spawn qa -20 -60 -24 minecraft:overworld survival
 sleep 3
-> item replace entity qa armor.feet with creativeequipment:red_stepstool
-> data get entity qa Inventory[{Slot:100b}]
-look stepstool equipped; step-up packet needs the client (CQ-SPF-02)
+# r1201d fixer (2026-12-02, briefs/plan131_scratch_rulings_diagnoses.md, generators-and-tests #40, second fault): the
+# stepstool is a Curios feet item, `item replace ... armor.feet` refuses it; Curios 5.1.6.4 `curios replace` puts it there
+> curios replace feet 0 qa with creativeequipment:red_stepstool
+sleep 1
+> data get entity qa ForgeCaps."curios:inventory"
+expect id: "creativeequipment:red_stepstool"
+look stepstool in qa's Curios feet slot (checked); step-up packet needs the client (CQ-SPF-02)
 
 ## SQ-SPF-100 | Labels: fixture note and label kept, new note places
 @group A
@@ -299,43 +307,57 @@ look SaltBlockMeltingEnabled = false (the salt member's own block melt off, so t
 > pbot remove s6b
 > pbot remove s6n
 
-## SQ-PF-01 | 
+## SQ-PF-01
 @group A
 @commands Boot; `/cdevperf status` (PF-14)
 @pass Recording `ce` running; all 10 events recorded; hooks: all run except possibly chunk wait; KubeJS handlers wrapped > 0; no mixin warning for the 9 perf mixins
+@fails
+@reviewed 2026-11-16
 @jars creativecommon creativeworldgen
 @tier T2
-@reviewed 2026-11-16
 bootreject Mixin apply failed.*(?i:perf)
 # an idle flat world has no ticking entity or block entity, so those two hooks never ran (judge-7, r1120nv, 2026-11-21)
+# r1201d fixer (2026-12-02, briefs/plan131_scratch_product_fails.md, pack/server #9, decision F2-D6 default (a)): the pig
+# summoned in the forceload tick was gone 3 s later (entity section not loaded yet), and random, chunk and spawn hooks
+# need a player in range: sleep 3 after the forceload, a survival bot beside the pig, and the hooks expect names only
+# the hooks this row sets up (entity tick and AI goals by the pig, random tick by the bot's chunks)
 > forceload add 0 0
+sleep 3
+> execute unless entity pf01b run pbot spawn pf01b 4 -60 4 minecraft:overworld survival
 > summon minecraft:pig 0 -60 0 {Tags:["pf01"]}
 > setblock 1 -60 0 minecraft:hopper
-sleep 3
+sleep 15
 > cdevperf status
 > kill @e[tag=pf01]
+expect Killed (Pig|1 entities)
 > setblock 1 -60 0 minecraft:air
+> pbot remove pf01b
 expect recording '
-expect hooks: (all have run|not run yet: [^,]*chunk[^,]*;)
+expect hooks: (all have run|not run yet: )
+reject hooks: not run yet: (?:[^;]*, )?(entity tick|random tick|AI goals)(,|;|$)
 expect [1-9]\d* KubeJS handlers wrapped
 expect (?<!not )recorded: \S
-look the recorded list holds all 10 events (no "not recorded:" line); a hooks line naming only the chunk wait is fine
+look the recorded list holds all 10 events (no "not recorded:" line); the hooks line may still name the hooks this row does not set up (fluid random tick, chunk tick (weather), natural spawning, command blocks, scheduled ticks, worldgen, chunk wait), never entity tick, random tick or AI goals (checked)
 
 ## SQ-PF-02 | /cdevperf dump and the perf report
 @group A
 @commands After 2 min, `/cdevperf dump smoke`; copy the file here, `python3 tools/perf/perf_report.py <file>` (PF-15)
 @pass Chat says saved; the report's "Measured by the pack's hooks" has ticks, a row per dimension, handlers as `server_scripts:<file>:<line>`, entity and block entity types
 @fails Depends on: SQ-PF-01
-@jars creativecommon creativeworldgen
-@tier T2
 @reviewed 2026-11-21
 @from batches/r1102b/s3_A.qb
+@jars creativecommon creativeworldgen
+@tier T2
 # judge-7, r1120nv, 2026-11-21: a pig and a hopper tick during the recording (the idle flat world has none); the report is
 # HTML now (perf/reports/, path on the `report:` line), so the shell prints its text
+# r1201d fixer (2026-12-02, pack/server #9): sleep 3 after the forceload (the pig summoned in that tick vanished, so no
+# Entity types table) and a survival bot in range for the recording
 > forceload add 0 0
+sleep 3
+> execute unless entity pf02b run pbot spawn pf02b 4 -60 4 minecraft:overworld survival
 > summon minecraft:pig 0 -60 0 {Tags:["pf02"]}
 > setblock 1 -60 0 minecraft:hopper
-sleep 5
+sleep 20
 > cdevperf status
 expect recording '
 > cdevperf dump smoke
@@ -343,7 +365,9 @@ waitlog \[cdevperf\] recording saved to 300
 capture PFF recording saved to (\S+)
 shell python3 -I $INST/tools/perf/perf_report.py {PFF} > ../pf02_report.txt 2>&1; echo "exit $?"; cat ../pf02_report.txt; r=$(grep -o "[^ ,]*\.html" ../pf02_report.txt | head -1); python3 -I -c "import re,sys,html; t=open(sys.argv[1]).read(); t=re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S); t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',t))); i=t.find('Measured by the pack'); print(t[i:i+5000])" "$r"
 > kill @e[tag=pf02]
+expect Killed (Pig|1 entities)
 > setblock 1 -60 0 minecraft:air
+> pbot remove pf02b
 look rows/SQ-PF-02.shell.txt: ticks, a row per dimension, handlers as <script pack>:<file>:<line> (jar scripts since the carve), entity and block entity types (the pig, the hopper)
 
 ## SQ-CBP-07 | config carry-over: effects and magic_resistance into Common, copper_poisoning into Equipment
@@ -503,15 +527,15 @@ reject NoSuchMethodError|NoClassDefFoundError
 > pbot remove rfx15
 look the cooked skewer entry shows Seasonings ["barbequesdelight:grilled"]; eating a seasoned skewer applying the bonuses is not automated
 
-## SQ-MELT-01 | salt melts touching ice to a water source, snow block / powder snow / layer to air; salt stays
+## SQ-MELT-01 | salt melts snow block / powder snow / layer to air and stays (cell A); salt melts touching ice to a water source, then dissolves (cell B)
 @group A
-@commands `setblock X -60 Z salt:salt_block`; around it (touching): `minecraft:ice`, `minecraft:snow_block`, `minecraft:powder_snow`, `minecraft:snow[layers=3]` (layer on a stone block beside the salt); wait 120 s at randomTickSpeed 1000
-@pass ice -> `minecraft:water[level=0]`, the other three -> air; the Salt Block stays; latest.log `[melting] tags:` line with salt >= 2
+@commands cell A: `salt:salt_block` with touching `minecraft:snow_block`, `minecraft:powder_snow`, `minecraft:snow[layers=3]` (no ice); cell B, 10 blocks away: `salt:salt_block` with touching `minecraft:ice`; wait 120 s at randomTickSpeed 1000
+@pass cell A: the three -> air, the Salt Block stays; cell B: ice -> `minecraft:water[level=0]`, then the salt dissolves in it (salt in water dissolves since 2026-11-28, creative-compat-publish #29); latest.log `[melting] tags:` line with salt >= 2
 @fails `#creativecompat:melting/salt` empty (`melting_tags.js`, `has('salt')`); snow block and powder snow not melting: `[melting] random ticks on for N extra blocks` missing or N < 4 (`extraRandomTickBlocks`)
+@from batches/r1115/p3_a1.qb
 @jars creativebrewing creativecommon creativecompat creativedelight powergrid
 @sources feature_writeup/melting.md feature_writeup/plan_bugfix_1114.md
 @tier T2
-@from batches/r1115/p3_a1.qb
 # self-contained since r1118 R2 (2026-11-18): setup and build from r1115 p3_a1.qb P3-00 / P3-01 (not migrated);
 # bot m3 keeps the area random-ticking (no player near = no random ticks); the retired zmelt probe is not used
 > forceload add 1984 1984 2143 2143
@@ -524,7 +548,11 @@ look the cooked skewer entry shows Seasonings ["barbequesdelight:grilled"]; eati
 sleep 3
 > execute unless entity m3 run pbot spawn m3 2060 -60 2060 minecraft:overworld survival
 sleep 3
-> setblock 2001 -61 2000 minecraft:ice
+# r1201d fixer (2026-12-02, briefs/plan131_scratch_rulings_diagnoses.md, creative-compat-publish #34, ruling U7): since
+# 64ea788ce salt dissolves in water, so the ice-made water source took the salt and the snow cells kept theirs; ice
+# moves to its own salt cell B at x 2010
+> setblock 2011 -61 2000 minecraft:ice
+> setblock 2010 -61 2000 salt:salt_block
 > setblock 1999 -61 2000 minecraft:snow_block
 > setblock 2000 -61 2001 minecraft:powder_snow
 > setblock 2000 -61 1999 minecraft:snow[layers=3]
@@ -534,7 +562,9 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 > gamerule randomTickSpeed 1000
 sleep 120
 > gamerule randomTickSpeed 3
-> execute if block 2001 -61 2000 minecraft:water[level=0] run say SQ-MELT-01-ice_water
+> execute if block 2011 -61 2000 minecraft:water[level=0] run say SQ-MELT-01-ice_water
+> execute if block 2010 -61 2000 salt:salt_block run say SQ-MELT-01-B-salt_still_there
+> execute unless block 2010 -61 2000 salt:salt_block run say SQ-MELT-01-B-salt_gone
 > execute if block 1999 -61 2000 minecraft:air run say SQ-MELT-01-snowblock_air
 > execute if block 2000 -61 2001 minecraft:air run say SQ-MELT-01-powder_air
 > execute if block 2000 -61 1999 minecraft:air run say SQ-MELT-01-layer_air
@@ -545,7 +575,7 @@ expect SQ-MELT-01-powder_air$
 expect SQ-MELT-01-layer_air$
 expect SQ-MELT-01-salt_kept$
 bootexpect \[melting\] tags: \d+ meltable, \d+ slow, ([2-9]|\d\d+) salt
-look [melting] tags salt >= 2 (bootexpect above); the five end states above
+look [melting] tags salt >= 2 (bootexpect above); cell A three air and the salt kept, cell B ice water (checked); cell B salt: SQ-MELT-01-B-salt_gone expected (dissolved), salt_still_there is a finding to record
 
 ## SQ-PF16-03 | an underground bee hovers while no player is near
 @group A

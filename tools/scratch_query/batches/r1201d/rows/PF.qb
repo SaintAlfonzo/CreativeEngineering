@@ -20,18 +20,27 @@
 @reviewed 2026-11-16
 bootreject Mixin apply failed.*(?i:perf)
 # an idle flat world has no ticking entity or block entity, so those two hooks never ran (judge-7, r1120nv, 2026-11-21)
+# r1201d fixer (2026-12-02, briefs/plan131_scratch_product_fails.md, pack/server #9, decision F2-D6 default (a)): the pig
+# summoned in the forceload tick was gone 3 s later (entity section not loaded yet), and random, chunk and spawn hooks
+# need a player in range: sleep 3 after the forceload, a survival bot beside the pig, and the hooks expect names only
+# the hooks this row sets up (entity tick and AI goals by the pig, random tick by the bot's chunks)
 > forceload add 0 0
+sleep 3
+> execute unless entity pf01b run pbot spawn pf01b 4 -60 4 minecraft:overworld survival
 > summon minecraft:pig 0 -60 0 {Tags:["pf01"]}
 > setblock 1 -60 0 minecraft:hopper
-sleep 3
+sleep 15
 > cdevperf status
 > kill @e[tag=pf01]
+expect Killed (Pig|1 entities)
 > setblock 1 -60 0 minecraft:air
+> pbot remove pf01b
 expect recording '
-expect hooks: (all have run|not run yet: [^,]*chunk[^,]*;)
+expect hooks: (all have run|not run yet: )
+reject hooks: not run yet: (?:[^;]*, )?(entity tick|random tick|AI goals)(,|;|$)
 expect [1-9]\d* KubeJS handlers wrapped
 expect (?<!not )recorded: \S
-look the recorded list holds all 10 events (no "not recorded:" line); a hooks line naming only the chunk wait is fine
+look the recorded list holds all 10 events (no "not recorded:" line); the hooks line may still name the hooks this row does not set up (fluid random tick, chunk tick (weather), natural spawning, command blocks, scheduled ticks, worldgen, chunk wait), never entity tick, random tick or AI goals (checked)
 ## SQ-PF-02 | /cdevperf dump and the perf report
 @group A
 @commands After 2 min, `/cdevperf dump smoke`; copy the file here, `python3 tools/perf/perf_report.py <file>` (PF-15)
@@ -41,10 +50,14 @@ look the recorded list holds all 10 events (no "not recorded:" line); a hooks li
 @from batches/r1102b/s3_A.qb
 # judge-7, r1120nv, 2026-11-21: a pig and a hopper tick during the recording (the idle flat world has none); the report is
 # HTML now (perf/reports/, path on the `report:` line), so the shell prints its text
+# r1201d fixer (2026-12-02, pack/server #9): sleep 3 after the forceload (the pig summoned in that tick vanished, so no
+# Entity types table) and a survival bot in range for the recording
 > forceload add 0 0
+sleep 3
+> execute unless entity pf02b run pbot spawn pf02b 4 -60 4 minecraft:overworld survival
 > summon minecraft:pig 0 -60 0 {Tags:["pf02"]}
 > setblock 1 -60 0 minecraft:hopper
-sleep 5
+sleep 20
 > cdevperf status
 expect recording '
 > cdevperf dump smoke
@@ -52,7 +65,9 @@ waitlog \[cdevperf\] recording saved to 300
 capture PFF recording saved to (\S+)
 shell python3 -I $INST/tools/perf/perf_report.py {PFF} > ../pf02_report.txt 2>&1; echo "exit $?"; cat ../pf02_report.txt; r=$(grep -o "[^ ,]*\.html" ../pf02_report.txt | head -1); python3 -I -c "import re,sys,html; t=open(sys.argv[1]).read(); t=re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S); t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',t))); i=t.find('Measured by the pack'); print(t[i:i+5000])" "$r"
 > kill @e[tag=pf02]
+expect Killed (Pig|1 entities)
 > setblock 1 -60 0 minecraft:air
+> pbot remove pf02b
 look rows/SQ-PF-02.shell.txt: ticks, a row per dimension, handlers as <script pack>:<file>:<line> (jar scripts since the carve), entity and block entity types (the pig, the hopper)
 
 ## SQ-PF-03

@@ -10,6 +10,8 @@
 @@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/GeneratedFallingBlocks.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/FirstTickWater.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/WorldgenConfig.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/FallingBlockHoldMixin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/ProtoChunkTicksFallingMixin.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/LevelChunkFirstTickWaterMixin.java development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/HolderReferenceUnboundMixin.java development/creativeCalendar/src/main/java development/creativeCalendar/src/main/resources kubejs/data/creativecalendar
 @@owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java
 @@prep A: level-type=minecraft:normal generate-structures=true level-seed=-8188900049893920259
+@@prep A: boot=2: fresh
+@@prep A: boot=2: toml creativeworldgen-common.toml worldgen.systems holdGeneratedFallingBlocks false
 @@text
 @@text Creative Common 1.1.03 (20:44) with `FallingBlockHoldMixin`, `ProtoChunkTicksFallingMixin`, `HolderReferenceUnboundMixin`
 @@text and the `SeasonTypes` cache. Group A, fresh world on the overall-run seed (-8188900049893920259) unless stated.
@@ -57,6 +59,8 @@ sleep 30
 > cdevtest floating 0 0 64
 capture F verb=floating block=\S+ pos=(-?\d+),(-?\d+),(-?\d+)
 > cdevtest state {F1} {F2} {F3}
+# r1201d s05-s12 judge (BF-FIX): the expect ran before the state reply arrived (the reply came 2 s later); wait for it
+waitlog verb=state pos={F1},{F2},{F3} 20
 expect verb=state pos={F1},{F2},{F3} state="?minecraft:(sand|red_sand|gravel)\b
 > setblock {F1+1} {F2} {F3} minecraft:glass
 > cdevtest tickwarp 60
@@ -69,27 +73,6 @@ waitlog verb=tickwarp end=done ticks=60 30
 > forceload remove -64 -64 63 63
 expect SQ-GFB-03-moved$
 reject verb=\S+ .*done=0
-## SQ-GFB-04
-@phase long
-@group A
-@commands Set `[worldgen.systems] holdGeneratedFallingBlocks = false`, new world, repeat SQ-GFB-02
-@pass Falling blocks back near vanilla counts (about 190)
-@fails Switch not read
-@reviewed 2026-11-28
-# boot a NEW normal-terrain world with [worldgen.systems] holdGeneratedFallingBlocks = false set before the boot
-bootexpect Done \(
-shell grep -nE "holdGeneratedFallingBlocks" config/creativeworldgen-common.toml; grep -qE "holdGeneratedFallingBlocks = false" config/creativeworldgen-common.toml
-> chunky center 0 0
-> chunky radius 200
-> chunky start
-waitlog Task finished 1800
-> cdevtest tickwarp 2400
-waitlog verb=tickwarp end=done ticks=2400 180
-> save-all flush
-sleep 10
-shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 $INST/tools/perf/eval/entity_census.py "$L" | sed -n -e '/minecraft:falling_block/p' -e '/minecraft:gravel/p' -e '/^falling blocks:/,/^item y/p'
-reject verb=\S+ .*done=0
-look shell: falling blocks back near vanilla counts (about 190); set the switch back to true afterwards
 ## SQ-HRU-01
 @phase long
 @group A
@@ -152,6 +135,29 @@ expect \[cdevtest\] verb=season biome=minecraft:plains type=ARID enabled=true
 count \[cdevtest\] verb=season biome=minecraft:plains type=null == 2
 count \[cdevtest\] verb=season biome=minecraft:plains type=ARID == 1
 reject \[cdevtest\] verb=season .*done=0
+## SQ-GFB-04
+@phase long
+@group A
+@boot 2
+@commands Set `[worldgen.systems] holdGeneratedFallingBlocks = false`, new world, repeat SQ-GFB-02
+@pass Falling blocks back near vanilla counts (about 190)
+@fails Switch not read
+@reviewed 2026-11-28
+# boot a NEW normal-terrain world with [worldgen.systems] holdGeneratedFallingBlocks = false set before the boot
+# r1201d fixer wave 2 (BF-FIX, 2026-12-02): boot 2 of the A step, a fresh world with the switch off by section @@prep (was a prose step; the config read true)
+bootexpect Done \(
+shell grep -nE "holdGeneratedFallingBlocks" config/creativeworldgen-common.toml; grep -qE "holdGeneratedFallingBlocks = false" config/creativeworldgen-common.toml
+> chunky center 0 0
+> chunky radius 200
+> chunky start
+waitlog Task finished 1800
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done ticks=2400 180
+> save-all flush
+sleep 10
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 $INST/tools/perf/eval/entity_census.py "$L" | sed -n -e '/minecraft:falling_block/p' -e '/minecraft:gravel/p' -e '/^falling blocks:/,/^item y/p'
+reject verb=\S+ .*done=0
+look shell: falling blocks back near vanilla counts (about 190); set the switch back to true afterwards
 @@text
 @@text Results 2026-10-27 late (ov2, run log): GFB-01 PASS, GFB-02 partial (102 falling blocks), HRU-01 PASS, HRU-02 PASS by summary.
 @@text

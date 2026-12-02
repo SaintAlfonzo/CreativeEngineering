@@ -639,8 +639,9 @@ look the iebottling recipes take 250 mB (rdetail part=fluids / fields of one of 
 @group A
 @commands `/vtdtest pickling`
 @pass Pickling Jar placed with `/setblock`; items inserted through the block entity's item handler from the top, container from a side, result from the bottom; 5 cucumbers + salt dust -> pickle (The Salt's salt merged into the dust); a honey-bottle recipe (fermented garlic honey) runs and the output is 1 jar item; known gap: the bottle is not returned (`vintageport #4`, expected FAIL on remainder, record only); the jar accepts any egg + coal + salt -> century egg after 3 hours (use `/time add` if the recipe counts game time, else record the ticks field)
-@fails Port `PicklingJar*`; if inserts do nothing the capability side mapping is wrong (inputs top, container sides, outputs bottom)
+@fails Port `PicklingJar*`; if inserts do nothing the capability side mapping is wrong (remainder_buffer.md 3.8: every face inserts, containers to the container slot; top pulls ingredients; sides and bottom pull outputs and leftovers; nothing pulls the container slot)
 @reviewed 2026-11-16
+# r1201d fixer wave 2 (BF-FIX, 2026-12-02): vintage_probe.js side checks rewritten from the KOTS mapping (6/1/3 slots, refusing side and bottom) to the 3.8 layout (7/10/10, every face inserts)
 > vtdtest pickling
 waitlog \[vtdtest\] done pickling 300
 look the vtdtest pickling lines: inputs from the top, container from a side, result from the bottom; 5 cucumbers + salt dust -> pickle; fermented garlic honey gives 1 jar item (bottle not returned: vintageport #4, record only); egg + coal + salt -> century egg (ticks field). A FAIL line on the bottle remainder is the known gap, any other FAIL is a fail
@@ -736,26 +737,38 @@ capture N nearest minecraft:nether_wastes is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > execute in minecraft:the_nether run locate biome minecraft:soul_sand_valley
 waitlog (The nearest minecraft:soul_sand_valley|Could not find) 300
 capture S nearest minecraft:soul_sand_valley is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> execute in minecraft:the_nether run forceload add {C1-32} {C3-32} {C1+31} {C3+31}
-> execute in minecraft:the_nether run forceload add {W1-32} {W3-32} {W1+31} {W3+31}
+> execute in minecraft:the_nether run forceload add {C1-60} {C3-60} {C1+59} {C3+59}
+> execute in minecraft:the_nether run forceload add {W1-60} {W3-60} {W1+59} {W3+59}
 > execute in minecraft:the_nether run forceload add {N1-32} {N3-32} {N1+31} {N3+31}
 > execute in minecraft:the_nether run forceload add {S1-32} {S3-32} {S1+31} {S3+31}
 sleep 30
-# 2026-11-28 (judge-2a7, r1126q2a): the 64 x 128 x 64 box is over cdevtest count's 262144-block limit; two 64-high halves per site, so 8 count lines
-> cdevtest count {C1-32} 0 {C3-32} {C1+31} 63 {C3+31} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
-> cdevtest count {C1-32} 64 {C3-32} {C1+31} 127 {C3+31} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
-> cdevtest count {W1-32} 0 {W3-32} {W1+31} 63 {W3+31} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
-> cdevtest count {W1-32} 64 {W3-32} {W1+31} 127 {W3+31} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
+# a 120 x 120 box at the two forest sites (one feature attempt per chunk: 64 x 64 held 0 and 1 twice); 120 x 120 x 16 stays under cdevtest count's 262144-block limit, so eight 16-high slices per site
+> cdevtest count {C1-60} 0 {C3-60} {C1+59} 15 {C3+59} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
+> cdevtest count {C1-60} 16 {C3-60} {C1+59} 31 {C3+59} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
+> cdevtest count {C1-60} 32 {C3-60} {C1+59} 47 {C3+59} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
+> cdevtest count {C1-60} 48 {C3-60} {C1+59} 63 {C3+59} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
+> cdevtest count {C1-60} 64 {C3-60} {C1+59} 79 {C3+59} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
+> cdevtest count {C1-60} 80 {C3-60} {C1+59} 95 {C3+59} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
+> cdevtest count {C1-60} 96 {C3-60} {C1+59} 111 {C3+59} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
+> cdevtest count {C1-60} 112 {C3-60} {C1+59} 127 {C3+59} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
+> cdevtest count {W1-60} 0 {W3-60} {W1+59} 15 {W3+59} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
+> cdevtest count {W1-60} 16 {W3-60} {W1+59} 31 {W3+59} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
+> cdevtest count {W1-60} 32 {W3-60} {W1+59} 47 {W3+59} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
+> cdevtest count {W1-60} 48 {W3-60} {W1+59} 63 {W3+59} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
+> cdevtest count {W1-60} 64 {W3-60} {W1+59} 79 {W3+59} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
+> cdevtest count {W1-60} 80 {W3-60} {W1+59} 95 {W3+59} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
+> cdevtest count {W1-60} 96 {W3-60} {W1+59} 111 {W3+59} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
+> cdevtest count {W1-60} 112 {W3-60} {W1+59} 127 {W3+59} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
 > cdevtest count {N1-32} 0 {N3-32} {N1+31} 63 {N3+31} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
 > cdevtest count {N1-32} 64 {N3-32} {N1+31} 127 {N3+31} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
 > cdevtest count {S1-32} 0 {S3-32} {S1+31} 63 {S3+31} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
 > cdevtest count {S1-32} 64 {S3-32} {S1+31} 127 {S3+31} vintagedelight:wild_ghost_peppers dim=minecraft:the_nether
 > say VP15 counted
 waitlog VP15 counted 600
-count verb=count block=vintagedelight:wild_ghost_peppers n=\d+ == 8
+count verb=count block=vintagedelight:wild_ghost_peppers n=\d+ == 20
 reject verb=count done=0
 > execute in minecraft:the_nether run forceload remove all
-look line 1 (crimson) and 2 (warped): count > 0, standing on crimson_nylium / warped_nylium only; lines 3 (wastes) and 4 (soul sand valley): 0. A box edge may cross into another biome: a few peppers in line 3 / 4 next to a forest are judged by their "on" list
+look lines 1 to 8 (crimson, sum) and 9 to 16 (warped, sum): sum > 0, standing on crimson_nylium / warped_nylium only; lines 17 and 18 (wastes) and 19 and 20 (soul sand valley): 0. A box edge may cross into another biome: a few peppers in the last four lines next to a forest are judged by their "on" list
 
 ## SQ-VP-16 | Veggies depot houses: pool weights live, chests Lootr
 @phase worldgen
@@ -1343,6 +1356,7 @@ bootreject (?i)(Couldn't parse|Failed to (load|parse)|Invalid|Unknown).*(biome_t
 @fails biome tags empty (`/dumptags`), or the condition reads no origin; weights in `fishing_net/{kelp,sea_grass}.json`
 @jars creativecommon creativedelight
 @reviewed 2026-11-28
+# r1201d fixer (2026-12-02, briefs/plan131_scratch_product_fails.md, dishes/ocean #1): /loot spawn sets ORIGIN to the command source (the console, 0 0 0, a plain ocean), not the spawn target, so the biome_tag condition always read ocean; every burst now runs `execute positioned` at the target. The r1201 "y 121 -> y 66" fix was a wrong diagnosis.
 # r1126q I26 (plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL rolled the upstream ids oceanic_delight:gameplay/fishing_net_on_*, which the pack does not ship (Dropped 0 items on all 5000 rolls); the pack tables are creativedelight:gameplay/fishing_net/kelp and /sea_grass
 # 2026-11-29 (owner, r1128q): each 500-roll burst runs at pace 0.02 (the batch default pace 2 made the row 2.8 h); the stacks stay in the glass box and are counted within seconds
 # r1126q (2026-11-26): written from the FN-03 pattern (locate, glass box, repeat 500 loot spawn, zcount); the percentages are judged by look from the merged stacks (add the xN counts); `say FN02 <biome> <table>` marks each zcount line
@@ -1355,7 +1369,7 @@ sleep 5
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {W1} 66 {W3} loot creativedelight:gameplay/fishing_net/kelp
+> execute positioned {W1} 66 {W3} run loot spawn {W1} 66 {W3} loot creativedelight:gameplay/fishing_net/kelp
 end
 pace 2
 sleep 3
@@ -1365,7 +1379,7 @@ sleep 2
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {W1} 66 {W3} loot creativedelight:gameplay/fishing_net/sea_grass
+> execute positioned {W1} 66 {W3} run loot spawn {W1} 66 {W3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 pace 2
 sleep 3
@@ -1381,7 +1395,7 @@ sleep 5
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {L1} 66 {L3} loot creativedelight:gameplay/fishing_net/kelp
+> execute positioned {L1} 66 {L3} run loot spawn {L1} 66 {L3} loot creativedelight:gameplay/fishing_net/kelp
 end
 pace 2
 sleep 3
@@ -1391,7 +1405,7 @@ sleep 2
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {L1} 66 {L3} loot creativedelight:gameplay/fishing_net/sea_grass
+> execute positioned {L1} 66 {L3} run loot spawn {L1} 66 {L3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 pace 2
 sleep 3
@@ -1407,7 +1421,7 @@ sleep 5
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {P1} 66 {P3} loot creativedelight:gameplay/fishing_net/kelp
+> execute positioned {P1} 66 {P3} run loot spawn {P1} 66 {P3} loot creativedelight:gameplay/fishing_net/kelp
 end
 pace 2
 sleep 3
@@ -1417,7 +1431,7 @@ sleep 2
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {P1} 66 {P3} loot creativedelight:gameplay/fishing_net/sea_grass
+> execute positioned {P1} 66 {P3} run loot spawn {P1} 66 {P3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 pace 2
 sleep 3
@@ -1433,7 +1447,7 @@ sleep 5
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {C1} 66 {C3} loot creativedelight:gameplay/fishing_net/kelp
+> execute positioned {C1} 66 {C3} run loot spawn {C1} 66 {C3} loot creativedelight:gameplay/fishing_net/kelp
 end
 pace 2
 sleep 3
@@ -1443,7 +1457,7 @@ sleep 2
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {C1} 66 {C3} loot creativedelight:gameplay/fishing_net/sea_grass
+> execute positioned {C1} 66 {C3} run loot spawn {C1} 66 {C3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 pace 2
 sleep 3
@@ -1459,7 +1473,7 @@ sleep 5
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {R1} 66 {R3} loot creativedelight:gameplay/fishing_net/kelp
+> execute positioned {R1} 66 {R3} run loot spawn {R1} 66 {R3} loot creativedelight:gameplay/fishing_net/kelp
 end
 pace 2
 sleep 3
@@ -1469,7 +1483,7 @@ sleep 2
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 500
-> loot spawn {R1} 66 {R3} loot creativedelight:gameplay/fishing_net/sea_grass
+> execute positioned {R1} 66 {R3} run loot spawn {R1} 66 {R3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 pace 2
 sleep 3
@@ -1490,6 +1504,7 @@ look read each zcount line under its `FN02 <biome> <table>` marker and compare w
 @fails `fishing_net/junk.json`, the `random_chance` 0.05 pool
 @jars creativecommon creativedelight
 @reviewed 2026-11-28
+# r1201d fixer (2026-12-02, briefs/plan131_scratch_product_fails.md, dishes/ocean #1): /loot spawn sets ORIGIN to the command source (the console, 0 0 0, a plain ocean), not the spawn target, so the biome_tag condition always read ocean; every burst now runs `execute positioned` at the target. The r1201 "y 121 -> y 66" fix was a wrong diagnosis.
 # r1126q I26 (plan_scratch_fixes_r1126q.md): pack loot ids creativedelight:gameplay/fishing_net/{kelp,sea_grass}; the upstream oceanic_delight:gameplay/fishing_net_on_* ids roll nothing (Dropped 0 items)
 # r1126q: group B (normal world): the group A superflat has no river or ocean to locate (r1120nv: Could not find, captures unset)
 # 2026-12-01 (judge r2-12, r1130w2 s102): at pace 2 the 400 rolls took 800 s, so items despawned (5 min) before zcount (junk 4 to 15 of 400) and the row ran 55 min: pace 0.02 like SQ-FN-02; the glass box moved to y 64 to 68 (loot at y 66, zcount y 65 to 67): the loot origin biome read at y 121 was not the located biome (river rolls gave shrimp, never caviar)
@@ -1504,7 +1519,7 @@ sleep 5
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 400
-> loot spawn {R1} 66 {R3} loot creativedelight:gameplay/fishing_net/sea_grass
+> execute positioned {R1} 66 {R3} run loot spawn {R1} 66 {R3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 pace 2
 sleep 3
@@ -1513,7 +1528,7 @@ waitlog \[zcount\] entities 30
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 400
-> loot spawn {R1} 66 {R3} loot creativedelight:gameplay/fishing_net/kelp
+> execute positioned {R1} 66 {R3} run loot spawn {R1} 66 {R3} loot creativedelight:gameplay/fishing_net/kelp
 end
 pace 2
 sleep 3
@@ -1528,7 +1543,7 @@ sleep 5
 > fill {O1-3} 64 {O3-3} {O1+3} 68 {O3+3} minecraft:glass hollow
 pace 0.02
 repeat 400
-> loot spawn {O1} 66 {O3} loot creativedelight:gameplay/fishing_net/sea_grass
+> execute positioned {O1} 66 {O3} run loot spawn {O1} 66 {O3} loot creativedelight:gameplay/fishing_net/sea_grass
 end
 pace 2
 sleep 3
@@ -1537,7 +1552,7 @@ sleep 2
 > kill @e[type=minecraft:item]
 pace 0.02
 repeat 400
-> loot spawn {O1} 66 {O3} loot creativedelight:gameplay/fishing_net/kelp
+> execute positioned {O1} 66 {O3} run loot spawn {O1} 66 {O3} loot creativedelight:gameplay/fishing_net/kelp
 end
 pace 2
 sleep 3
@@ -3542,7 +3557,7 @@ look golem Pos lines: one golem over each soil (x .5, y = H2); if the control is
 ## SQ-FDB-07 | farmer villager works Rich Soil Farmland and Fertile Soil (secondary job site); empty list clears it (edits the toml)
 @group A
 @commands MCA villagers kept (`overwriteOriginalVillagers` true, the pack default): superflat Overworld, an MCA farmer (harvesting chore) beside a 5x5 patch of Rich Soil Farmland and one of Fertile farmland 4 blocks away, wheat seeds in its inventory, 3 min; then the same in the Nether; then a vanilla villager (MCA off or a `minecraft:villager` summoned with overwrite off) with `farmlandBlocks = [...]` and `[]` after a restart
-@pass The MCA farmer plants and harvests on both modded farmlands in the Overworld, not in the Nether (plain farmland only there); the vanilla farmer gets the listed blocks as `secondary_job_site` and none with `[]`
+@pass The MCA farmer plants and harvests on both modded farmlands in the Overworld, not in the Nether (plain farmland only there); the vanilla farmer plants wheat on the far mulch patch (reached only as a `secondary_job_site`; the memory has no codec, so it is judged by the wheat) and none there with `[]`
 @fails MCA farmer ignores them: `McaHarvestAnyFarmlandMixin` (CD `mixin/mca`) not applied, check the boot log; vanilla half empty: `VillagersTargetFarmlandMixin`
 @from batches/r1103/p2_R.qb
 @reviewed 2026-11-28
@@ -3578,25 +3593,48 @@ sleep 118
 # r1126q I26 (plan_scratch_fixes_r1126q.md, batch fault): the 2026-11-26 snapshot came before the farmer had searched for work sites (the wheat was planted later, memories held job_site and last_worked_at_poi only); the server is warped 600 ticks first so the secondary_job_site memory is set when it is read
 > cdevtest tickwarp 600
 waitlog verb=tickwarp end=done 120
+# r1201d fixer (2026-12-02, briefs/plan131_scratch_product_fails.md, largecontent/mod-additions #18, decision F2-D3
+# default (a)): minecraft:secondary_job_site has no codec in 1.19.2, so Brain.memories never shows it. The row judges by
+# wheat on the far mulch patch (x 76..80, z -26..-22: 8+ blocks from the composter, reached only through the secondary
+# job site) with the list on; then a restart with farmlandBlocks = [] (a live toml edit is not proven to reload), the
+# patches cleared and a fresh farmer, and the mulch wheat is read again (a look: a random stroll can still plant).
 > say FDB07 memories, list on
 > data get entity @e[tag=fdb7,limit=1] Brain.memories
-> execute positioned {H1+76} {H2} {H3-18} run data get entity @e[type=mca:female_villager,distance=..30,sort=nearest,limit=1] Brain.memories
-> execute positioned {H1+76} {H2} {H3-18} run data get entity @e[type=mca:male_villager,distance=..30,sort=nearest,limit=1] Brain.memories
-> execute positioned {H1+76} {H2} {H3-18} run data get entity @e[type=mca:female_villager,distance=..30,sort=nearest,limit=1] VillagerData
-> execute positioned {H1+76} {H2} {H3-18} run data get entity @e[type=mca:male_villager,distance=..30,sort=nearest,limit=1] VillagerData
 > zcount {H1+76} {H2} {H3-26} {H1+80} {H2} {H3-12}
-expect (?i)minecraft:secondary_job_site
-shell python3 $INST/tools/scratch_query/qrun.py toml config/farmersdelight-ce-common.toml villagers farmlandBlocks '[]'; sleep 4; grep -c "farmersdelight-ce-common.toml" logs/debug.log; true
-sleep 60
-> say FDB07 memories, list empty
-> data get entity @e[tag=fdb7,limit=1] Brain.memories
-> execute positioned {H1+76} {H2} {H3-18} run data get entity @e[type=mca:female_villager,distance=..30,sort=nearest,limit=1] Brain.memories
-> execute positioned {H1+76} {H2} {H3-18} run data get entity @e[type=mca:male_villager,distance=..30,sort=nearest,limit=1] Brain.memories
-shell python3 $INST/tools/scratch_query/qrun.py toml config/farmersdelight-ce-common.toml villagers farmlandBlocks '["farmersdelight:rich_soil_farmland", "immersive_weathering:mulch_block"]'; sleep 4; grep -c "farmersdelight-ce-common.toml" logs/debug.log; true
-edit sed -i 's/"overwriteOriginalVillagers": false/"overwriteOriginalVillagers": true/' config/mca.json
+> say FDB07-mulch-on
+> cdevtest count {H1+76} {H2} {H3-26} {H1+80} {H2} {H3-22} minecraft:wheat
+waitlog verb=count done= 20
+shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a in l]+[0]);n=[int(m[1]) for l in L[i:] for m in [re.search(r'verb=count block=minecraft:wheat n=(\d+)',l)] if m];n=n[0] if n else -1;print(a,'wheat',n);sys.exit(0 if sys.argv[2]=='print' or n>0 else 1)" FDB07-mulch-on some
+> say FDB07-rich-on
+> cdevtest count {H1+76} {H2} {H3-16} {H1+80} {H2} {H3-12} minecraft:wheat
+waitlog verb=count done= 20
+shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a in l]+[0]);n=[int(m[1]) for l in L[i:] for m in [re.search(r'verb=count block=minecraft:wheat n=(\d+)',l)] if m];n=n[0] if n else -1;print(a,'wheat',n);sys.exit(0 if sys.argv[2]=='print' or n>0 else 1)" FDB07-rich-on print
+> kill @e[tag=fdb7]
+> fill {H1+76} {H2} {H3-26} {H1+80} {H2} {H3-12} minecraft:air
+> kill @e[type=minecraft:item]
+> save-all flush
+sleep 3
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/farmersdelight-ce-common.toml villagers farmlandBlocks '[]' && grep -n "farmlandBlocks" config/farmersdelight-ce-common.toml
 restart
 bootexpect Done \(
-look first zcount: which entity type the summon became; memories after "list on": secondary_job_site lists rich farmland / mulch positions (x 76..80), VillagerData still farmer; second zcount: wheat planted there; after "list empty": secondary_job_site empty or absent. No secondary_job_site at all on an MCA villager = FD's villager hook does not reach MCA brains (memory mca-villager-pathing): needs a boot with MCA overwriteOriginalVillagers false
+> forceload add {H1+64} {H3-32} {H1+90} {H3-4}
+sleep 3
+> summon minecraft:villager {H1+73}.5 {H2} {H3-14}.5 {PersistenceRequired:1b,Tags:["fdb7"],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"},Inventory:[{id:"minecraft:wheat_seeds",Count:16b}]}
+> time set 2000
+sleep 120
+> cdevtest tickwarp 600
+waitlog verb=tickwarp end=done 120
+> say FDB07 memories, list empty
+> data get entity @e[tag=fdb7,limit=1] Brain.memories
+> say FDB07-mulch-empty
+> cdevtest count {H1+76} {H2} {H3-26} {H1+80} {H2} {H3-22} minecraft:wheat
+waitlog verb=count done= 20
+shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a in l]+[0]);n=[int(m[1]) for l in L[i:] for m in [re.search(r'verb=count block=minecraft:wheat n=(\d+)',l)] if m];n=n[0] if n else -1;print(a,'wheat',n);sys.exit(0 if sys.argv[2]=='print' or n>0 else 1)" FDB07-mulch-empty print
+> kill @e[tag=fdb7]
+edit python3 "$INST/tools/scratch_query/qrun.py" toml config/farmersdelight-ce-common.toml villagers farmlandBlocks '["farmersdelight:rich_soil_farmland", "immersive_weathering:mulch_block"]' && sed -i 's/"overwriteOriginalVillagers": false/"overwriteOriginalVillagers": true/' config/mca.json
+restart
+bootexpect Done \(
+look list on: wheat on the far mulch patch (checked, > 0); rich-soil wheat printed; list empty (after the restart, fresh farmer, cleared patches): FDB07-mulch-empty wheat 0 expected (a few from a random stroll: judge against the list-on count). Mulch wheat 0 with the list on: VillagersTargetFarmlandMixin (Farmer's member) or mulch not a FarmBlock for HarvestFarmland
 
 ## SQ-FDB-08
 @group A
@@ -5955,32 +5993,6 @@ look 7 x 7 chunks per biome; a 0 on a small beach strip is not a fail by itself:
 @from batches/r1102b/s2_B.qb passed
 bootreject \[wild-crops\] .*(no such biome|is not in #creativedelight:wild_crops/|could not read)
 
-## SQ-WCD-04 | wildCrops = false: nothing applied, Farmer's wild cabbages back on beaches
-@phase worldgen
-@group B
-@commands `[worldgen] wildCrops = false` in `config/creativedelight-common.toml`, new level, boot
-@pass `[wild-crops] off in creativedelight-common.toml`; Farmer's wild cabbages back at their mod spawn (beaches)
-@fails the switch is read through `global.CD.worldgen` (CD startup script)
-@jars creativecommon creativedelight
-@from batches/r1102b/s2_Coff.qb
-@reviewed 2026-11-16
-bootexpect Done \(
-bootexpect \[wild-crops\] off in creativedelight-common.toml \[worldgen\] wildCrops
-bootreject \[wild-crops\] \d+ crop modifiers added
-# 2026-12-01 (judge r2-12, r1130w2 s102): cdevtest count refuses a box over 262144 blocks (113 x 51 x 113 did): 4 slices; another beach than the thin spawn strip
-> execute positioned 1500 70 1500 run locate biome minecraft:beach
-waitlog The nearest minecraft:beach 600
-capture BC The nearest minecraft:beach is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {BC1-80} {BC3-80} {BC1+80} {BC3+80}
-sleep 60
-> cdevtest count {BC1-70} 50 {BC3-70} {BC1-1} 100 {BC3-1} farmersdelight:wild_cabbages
-> cdevtest count {BC1-70} 50 {BC3} {BC1-1} 100 {BC3+70} farmersdelight:wild_cabbages
-> cdevtest count {BC1} 50 {BC3-70} {BC1+70} 100 {BC3-1} farmersdelight:wild_cabbages
-> cdevtest count {BC1} 50 {BC3} {BC1+70} 100 {BC3+70} farmersdelight:wild_cabbages
-sleep 20
-expect verb=count block=farmersdelight:wild_cabbages n=[1-9]
-look a 0 on a small beach strip: retry another beach before calling it a fail (Farmer's own modifier puts wild cabbages on beaches)
-
 ## SQ-WCD-05
 @group B
 @commands before the CD install: boot with the old `creativedelight-1.0.0.jar` in `mods/` and the pack folder trees
@@ -7319,3 +7331,40 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 @@text
 @@text Anything that fails here is written to the feature's writeup first, then fixed; a pass is ticked in the writeup and the
 @@text TODO row's status word changes.
+
+@@section 2
+@@title SQ-WCD-04 wild crops off: own boot with `[worldgen] wildCrops = false` (moved from section 1, r1201d fixer, 2026-12-02)
+@@date 2026-12-02
+@@jars creativecommon creativedelight
+@@phase worldgen
+@@prep toml creativedelight-common.toml worldgen wildCrops false
+@@text Group B, a new world (boot 1 is always one); the toml is set before boot 1, so Creative Delight's startup reads it off.
+@@table
+## SQ-WCD-04 | wildCrops = false: nothing applied, Farmer's wild cabbages back on beaches
+@phase worldgen
+@group B
+@commands `[worldgen] wildCrops = false` in `config/creativedelight-common.toml` (section prep), new level, boot
+@pass `[wild-crops] off in creativedelight-common.toml`; Farmer's wild cabbages back at their mod spawn (beaches)
+@fails the switch is read through `global.CD.worldgen` (CD startup script)
+@jars creativecommon creativedelight
+@from batches/r1102b/s2_Coff.qb
+@reviewed 2026-11-16
+# r1201d fixer (2026-12-02, briefs/plan131_scratch_rulings_diagnoses.md, generators-and-tests #40): section 1 boots
+# with the pack's wildCrops = true; the row moved to its own section 2, whose prep turns it off before boot 1 (a new world)
+bootexpect Done \(
+bootexpect \[wild-crops\] off in creativedelight-common.toml \[worldgen\] wildCrops
+bootreject \[wild-crops\] \d+ crop modifiers added
+# 2026-12-01 (judge r2-12, r1130w2 s102): cdevtest count refuses a box over 262144 blocks (113 x 51 x 113 did): 4 slices; another beach than the thin spawn strip
+> execute positioned 1500 70 1500 run locate biome minecraft:beach
+waitlog The nearest minecraft:beach 600
+capture BC The nearest minecraft:beach is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {BC1-80} {BC3-80} {BC1+80} {BC3+80}
+sleep 60
+> cdevtest count {BC1-70} 50 {BC3-70} {BC1-1} 100 {BC3-1} farmersdelight:wild_cabbages
+> cdevtest count {BC1-70} 50 {BC3} {BC1-1} 100 {BC3+70} farmersdelight:wild_cabbages
+> cdevtest count {BC1} 50 {BC3-70} {BC1+70} 100 {BC3-1} farmersdelight:wild_cabbages
+> cdevtest count {BC1} 50 {BC3} {BC1+70} 100 {BC3+70} farmersdelight:wild_cabbages
+sleep 20
+expect verb=count block=farmersdelight:wild_cabbages n=[1-9]
+look a 0 on a small beach strip: retry another beach before calling it a fail (Farmer's own modifier puts wild cabbages on beaches)
+

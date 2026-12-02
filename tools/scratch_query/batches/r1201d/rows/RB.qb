@@ -51,7 +51,7 @@ look tick warp {S5PC}+300 ticks replaces the old real-time wait (cook time + 15 
 ## SQ-RB-22 | Pickling Jar recycles a container ingredient's leftover into the container slot
 @group A
 @commands Place `vintagedelight:fermenting_jar`; probe for a fermenting recipe with a container ingredient whose input leaves that container; `/data merge block` ingredients for 3 batches and 1 container in slot 6; wait 3 x processing time; `/data get block`
-@pass 3 outputs in slot 7; slot 6 holds 1 container; slot 9 empty or holding only the extra leftovers; no item entity on the jar. the row brings its own test recipe (honey bottle + sugar in a glass bottle container), since no pack recipe has such an ingredient
+@pass 3 outputs in slot 7; the one spare glass bottle is in slot 6 or (no meal waiting, remainder_buffer.md 3.8) slot 9; no item entity on the jar. the row brings its own test recipe (honey bottle + sugar in a glass bottle container), since no pack recipe has such an ingredient
 @fails `FermentingJarBlockEntity.recycleRoom` (container taken before the leftovers); `remaindersFit` stalls when slot 9 is full
 @from batches/r1102b/s5_R_A.qb
 @reviewed 2026-11-28
@@ -86,11 +86,12 @@ waitlog verb=tickwarp end=done ticks={S5JT+102} 120
 > data get block {S5H1+54} {S5H2} {S5H3+20}
 > cdevtest items {S5H1+54} {S5H2+1} {S5H3+20} 1
 expect has the following block data: .*\{(?=[^{}]*Slot: 7b?\b)(?=[^{}]*Count: 3b)[^{}]*\}
-expect has the following block data: .*\{(?=[^{}]*Slot: 6b?\b)(?=[^{}]*Count: 1b)[^{}]*\}
+# r1201d s05-s12 judge (BF-FIX): remainder_buffer.md 3.8 (2026-11-03): a leftover goes to the container slot only when it already holds the same item, else to the buffer (slot 9) and moves to slot 6 only for a waiting meal. After the last batch no meal waits, so the one spare bottle (1 container + 3 leftovers - 3 used) sits in slot 9 (r1201d run: slot 6 empty, slot 9 one glass bottle); the expect takes slot 6 or 9
+expect has the following block data: .*\{(?=[^{}]*Slot: (6|9)b?\b)(?=[^{}]*glass_bottle)(?=[^{}]*Count: 1b)[^{}]*\}
 expect verb=items items=- stacks=0\b
 reject \[cdevtest\] verb=\S+ .*error=
 reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item|Invalid (block state|tag)|\[(zq|s5)\] (error|no player))
-look the jarrecipe line names rb22test:honey_sugar (the row's test recipe); slot 9 empty or holding only extra leftovers (glass bottles past the one the container slot takes)
+look the jarrecipe line names rb22test:honey_sugar (the row's test recipe); exactly one glass bottle left, in slot 6 or slot 9 (checked by the expect)
 look three tick warps of the jar time (+100 each) replace the old real-time wait (3 x time + 15 s)
 > datapack disable "file/rb22test"
 sleep 20

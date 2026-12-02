@@ -2625,7 +2625,7 @@ look tp a spectator to {PRC1} {PRC3} and {PPC1} {PPC3}: the anchor is a level-th
 waitlog Task finished for minecraft:overworld 3600
 > save-all flush
 waitlog Saved the game 120
-shell python3 $INST/tools/block_census.py world minecraft:glowstone minecraft:soul_fire minecraft:soul_lantern --dim overworld > ../psw04.txt 2>&1; head -40 ../psw04.txt; grep -qE '^  minecraft:glowstone: 0 in' ../psw04.txt
+shell python3 $INST/tools/block_census.py "$(grep -m1 '^level-name=' server.properties | cut -d= -f2)" minecraft:glowstone minecraft:soul_fire minecraft:soul_lantern --dim overworld > ../psw04.txt 2>&1; head -40 ../psw04.txt; grep -qE '^  minecraft:glowstone: 0 in' ../psw04.txt && ! grep -q ' 0 region files' ../psw04.txt
 > execute in minecraft:overworld positioned 0 70 0 run locate structure gothic_church:church
 waitlog (The nearest gothic_church:church is at|Could not find a structure of type "?gothic_church:church|Unknown|Invalid) 600
 look rows/SQ-PSW-04.shell.txt: glowstone 0 (a hit line gives chunk and y: y 0 and below = D&D layer override missing, inside a structure = a swap or processor); soul fire and soul lantern hits are for the record. Deep cave region: the radius 1000 square covers y -64 up; a gothic church in the area shows yellow corundum (NW-11; the locate above)
@@ -2644,7 +2644,7 @@ look rows/SQ-PSW-04.shell.txt: glowstone 0 (a hit line gives chunk and y: y 0 an
 waitlog Task finished for minecraft:the_end 3600
 > save-all flush
 waitlog Saved the game$ 120
-shell python3 $INST/tools/block_census.py world quark:dusky_myalite quark:myalite_crystal --dim end > ../psw05.txt 2>&1; head -40 ../psw05.txt; grep -qE '^  quark:dusky_myalite: [1-9]' ../psw05.txt
+shell python3 $INST/tools/block_census.py "$(grep -m1 '^level-name=' server.properties | cut -d= -f2)" quark:dusky_myalite quark:myalite_crystal --dim end > ../psw05.txt 2>&1; head -40 ../psw05.txt; grep -qE '^  quark:dusky_myalite: [1-9]' ../psw05.txt
 bootreject (?i)QuarkSpiralSpireFootprintMixin.*(fail|error|could not)
 look rows/SQ-PSW-05.shell.txt lists the spire chunks; tp a spectator to 3 to 5 of them and look under each spike from the side: every base sits on end stone all round, none hangs over the void
 @@text
