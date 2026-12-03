@@ -5,66 +5,6 @@
 @@text Run-only copy of plan rows that share one group A boot (qbundle.py); the queue rows stay in rows/*.qb.
 @@table
 
-## SQ-SHB-08 | Lured catch, then release: the animal walks out, the trap drops with 7 of 8 uses (SHB-21, SHB-22)
-@group A
-@commands Bot 10 blocks off; trap facing north; a chicken 4 blocks from it; 20 s; read the trap; the bot right-clicks it
-@pass The trap is `triggered=true` with `CaughtEntity` `minecraft:chicken` and no chicken left outside; after the use the block is gone, a chicken stands north of it and an item `rabbit_trap` with `TrapDamage: 1` lies there
-@fails Chicken never walks in (navigation target inside the block); caught while the bot is 70 blocks off; the chicken lost on release (UUID clash); the trap drops with no damage or vanishes
-@jars creativedelight creativecommon
-@sources feature_writeup/farming_for_blockheads.md development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/rabbittrap kubejs/data/creativedelight/kubejs/creativedelight/rabbit_trap.js tools/rabbit_trap_catches.py
-@tier T2
-@absent farmingforblockheads:rabbit_trap (registered 2026-11-25, after the last /dumpall)
-> forceload add 690 600 770 620
-> execute unless entity shb7 run pbot spawn shb7 700.5 -60 620.5 minecraft:overworld survival
-sleep 3
-> setblock 700 -60 610 farmingforblockheads:rabbit_trap[facing=north]
-> summon minecraft:chicken 704.5 -60 610.5 {PersistenceRequired:1b}
-sleep 20
-> data get block 700 -60 610
-expect has the following block data: .*CaughtEntity: \{.*id: "minecraft:chicken"
-> execute if block 700 -60 610 farmingforblockheads:rabbit_trap[triggered=true]
-expect Test passed
-> cdevtest use 700 -60 610 as=shb7 face=up
-sleep 1
-> execute if block 700 -60 610 minecraft:air
-expect Test passed
-> execute if entity @e[type=minecraft:chicken,x=700.5,y=-60,z=609.5,distance=..2]
-expect Test passed
-> execute if entity @e[type=minecraft:item,x=700.5,y=-60,z=610.5,distance=..3,nbt={Item:{id:"farmingforblockheads:rabbit_trap",tag:{TrapDamage:1}}}]
-expect Test passed
-> pbot remove shb7
-
-## SQ-SHB-09 | Catch list and owned pets: duck and ocelot caught, fox and tamed cat not (SHB-23, D10)
-@group A
-@commands Bot within 64; four traps 16 blocks apart, each with one animal 3 blocks off: a tamed cat (Owner set), a fox, an ocelot, a duck; 25 s; read each trap
-@pass Ocelot and duck traps `triggered=true` holding them; cat and fox traps empty, both animals still outside
-@fails The tamed cat caught (owner check); the fox caught (tag); ocelot or duck never lured
-@jars creativedelight creativecommon
-@sources feature_writeup/farming_for_blockheads.md development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/rabbittrap kubejs/data/creativedelight/kubejs/creativedelight/rabbit_trap.js tools/rabbit_trap_catches.py
-@tier T2
-@absent farmingforblockheads:rabbit_trap (registered 2026-11-25, after the last /dumpall)
-> forceload add 690 600 770 620
-> execute unless entity shb9 run pbot spawn shb9 730.5 -60 620.5 minecraft:overworld survival
-sleep 3
-> setblock 712 -60 610 farmingforblockheads:rabbit_trap[facing=north]
-> summon minecraft:cat 715.5 -60 610.5 {Owner:[I;1,2,3,4],PersistenceRequired:1b}
-> setblock 728 -60 610 farmingforblockheads:rabbit_trap[facing=north]
-> summon minecraft:fox 731.5 -60 610.5 {PersistenceRequired:1b}
-> setblock 744 -60 610 farmingforblockheads:rabbit_trap[facing=north]
-> summon minecraft:ocelot 747.5 -60 610.5 {PersistenceRequired:1b}
-> setblock 760 -60 610 farmingforblockheads:rabbit_trap[facing=north]
-> summon untitledduckmod:duck 763.5 -60 610.5 {PersistenceRequired:1b}
-sleep 25
-> execute if block 712 -60 610 farmingforblockheads:rabbit_trap[triggered=false]
-expect Test passed
-> execute if block 728 -60 610 farmingforblockheads:rabbit_trap[triggered=false]
-expect Test passed
-> data get block 744 -60 610
-expect has the following block data: .*id: "minecraft:ocelot"
-> data get block 760 -60 610
-expect has the following block data: .*id: "untitledduckmod:duck"
-> pbot remove shb9
-
 ## SQ-CS2-02 | swap lists and registry remap
 @group A
 @commands Boot 2 (new jars): `grep -E "\[swaps\]" logs/latest.log`

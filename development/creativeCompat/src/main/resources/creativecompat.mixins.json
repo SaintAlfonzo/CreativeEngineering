@@ -58,6 +58,7 @@
     "CozyHomeGoalFeatherMixin",
     "CozyMessageGenderMixin",
     "AmGiantSquidAvoidWhalesMixin",
+    "NumaReviveBleedOutMixin",
     "OreExcavationBlockHistoryMixin",
     "OreExcavationCommandUndoMixin",
     "OreExcavationHistoryMixin",

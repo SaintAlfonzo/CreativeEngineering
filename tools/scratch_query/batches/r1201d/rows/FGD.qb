@@ -9,6 +9,7 @@
 @@jars creativecommon creativedelight
 @@sources feature_writeup/plan_creative_delight.md feature_writeup/testing/scratch_run_2026-11-02.md
 @@prep B: spawn-animals=true
+@@prep B: run mkdir -p kubejs/data/zztest/dimension && printf '%s' '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"minecraft:mushroom_fields"}}}' > kubejs/data/zztest/dimension/mushroom.json
 @@text
 @@text Targets the installed `mods/creativedelight-1.0.0.jar` (Fungi `-02`). r1102 could not judge these: its mushroom-fields
 @@text square held 3 mushroom-fields chunks in ocean (the locate result is the nearest edge, not the middle), and five 300-radius
@@ -20,33 +21,25 @@
 @@table
 ## SQ-FGD-12m | mushroom fields: 300+ chunks; huge inky 1 in 3, huge morel 1 in 4; singles at the surface; colonies on dirt
 @group B (fresh)
-@commands `/locate biome minecraft:mushroom_fields` (r1102: [-4272, -4430]); `forceload`/`tp` to it and read `/zq biometag`-style surface biomes around it with a probe, or run Chunky radius 100 at the located point and count the biome share with `region_blocks.py` (`chunks with a match by surface biome`); move the Chunky centre toward the biome interior until at least 300 chunks are mushroom_fields, then Chunky radius 150 around that centre; offline `region_blocks.py blocks` for inky / morel singles and `*_mushroom_block` (huge forms) with `--box` over the square
+@commands Chunky radius 150 in the scratch dimension `zztest:mushroom` (fixed biome mushroom_fields); offline `region_blocks.py blocks` for inky / morel singles and `*_mushroom_block` (huge forms) with `--box` over the square
 @pass at least 300 mushroom_fields chunks in the square; huge inky in about 1 of 3 chunks and huge morel 1 of 4 ("chunks with a match by surface biome"); inky cap and morel singles present at the surface; colonies only over dirt / podzol
-@fails no mushroom_fields interior within 5000 blocks: try `level-seed=` of a mushroom-fields spawn seed in the srv properties; zero huge forms: `[mushroom-spawns]` log line, `mushroomSpawns` in CEConfig
+@fails dimension missing: the prep line or KubeJS data not read at world creation (BATCH-FAULT); zero huge forms: `[mushroom-spawns]` log line, `mushroomSpawns` in CEConfig
 @reviewed 2026-11-20
 @from batches/r1103w/w_11_B.qb
-# own setup (r1120fix, 2026-11-20): {MF} came from the retired setup rows W-G1-MF / W-G1-GEN of batches/r1103w/w_11_B.qb;
-# rows run alone with --rows. /zqb is tools/scratch_query/zq_biomegrid.js (copied in by qrun as a probe)
-> locate biome minecraft:mushroom_fields
-waitlog (nearest minecraft:mushroom_fields is at|Could not find) 900
-capture ML nearest minecraft:mushroom_fields is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> zqb minecraft:mushroom_fields {ML1} {ML3} 1200 16 150
-waitlog \[zqb\] done 300
-capture MF \[zqb\] grid minecraft:mushroom_fields: .*best center (-?\d+) (-?\d+) with (\d+) of (\d+) points
-# MF1 = x, MF2 = z (this capture has no y group)
+# 2026-12-02: seed 8675309 holds 2 mushroom_fields grid points, so the section's prep adds the dimension zztest:mushroom (overworld terrain, mushroom_fields everywhere); 1700 1500 is land on this seed
+> chunky cancel
 > chunky shape square
-> chunky world minecraft:overworld
-> chunky center {MF1} {MF2}
+> chunky world zztest:mushroom
+> chunky center 1700 1500
 > chunky radius 150
 > chunky start
 waitlog Task finished 5400
 > save-all flush
 waitlog Saved the game 300
-shell [ {MF3} -ge 300 ] && echo "mushroom square centre {MF1} {MF2}: {MF3} of {MF4} chunk points"
-shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'fungidelight:(inky_cap|morel)_mushroom_block$' --box {MF1-150} {MF2-150} {MF1+150} {MF2+150}
-shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '(fungidelight:(inky_cap|morel)_mushroom|minecraft:(brown|red)_mushroom)$' --box {MF1-150} {MF2-150} {MF1+150} {MF2+150}
-shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'fungidelight:[a-z_]+_colony$' --near 'minecraft:(dirt|coarse_dirt|podzol|rooted_dirt|grass_block|mycelium|moss_block)$' --box {MF1-150} {MF2-150} {MF1+150} {MF2+150}
-shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'minecraft:mycelium$' --box {MF1-150} {MF2-150} {MF1+150} {MF2+150} | grep -i 'surface biome'
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/mushroom" 'fungidelight:(inky_cap|morel)_mushroom_block$' --box 1550 1350 1850 1650
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/mushroom" '(fungidelight:(inky_cap|morel)_mushroom|minecraft:(brown|red)_mushroom)$' --box 1550 1350 1850 1650
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/mushroom" 'fungidelight:[a-z_]+_colony$' --near 'minecraft:(dirt|coarse_dirt|podzol|rooted_dirt|grass_block|mycelium|moss_block)$' --box 1550 1350 1850 1650
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$(sed -n 's/^level-name=//p' server.properties)/dimensions/zztest/mushroom" 'minecraft:mycelium$' --box 1550 1350 1850 1650 | grep -i 'surface biome'
 bootreject (?i)(error|exception).*mushroom-spawns
 look "chunks with a match by surface biome": mushroom_fields at least 300 chunks; huge inky about 1 of 3 chunks, huge morel 1 of 4; inky and morel singles at depth 0..1; colonies next to dirt / podzol
 

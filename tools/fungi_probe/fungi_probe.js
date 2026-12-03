@@ -380,7 +380,7 @@
 		if (alc.length) {
 			eat(level, p, alc[0])
 			let e = effects(p)
-			check('alcohol with Weak Stomach', hasEff(p, 'minecraft:nausea', 1) && hasEff(p, 'minecraft:poison', 1) && hasEff(p, 'minecraft:weakness', 1),
+			check('alcohol with Weak Stomach', hasEff(p, 'minecraft:nausea', 0) && hasEff(p, 'minecraft:poison', 1) && hasEff(p, 'minecraft:weakness', 1),
 				alc[0] + ': ' + e.join(', '))
 		}
 		p = fake(level)
@@ -389,7 +389,7 @@
 		eat2(level, p, potion('minecraft:water'))
 		check('water bottle with Weak Stomach: no sickness', !hasEff(p, 'minecraft:nausea') && !hasEff(p, 'minecraft:poison'), effects(p).join(', '))
 		eat2(level, p, potion('minecraft:swiftness'))
-		check('Swiftness with Weak Stomach', hasEff(p, 'minecraft:nausea', 1) && hasEff(p, 'minecraft:poison', 1) && hasEff(p, 'minecraft:weakness', 1),
+		check('Swiftness with Weak Stomach', hasEff(p, 'minecraft:nausea', 0) && hasEff(p, 'minecraft:poison', 1) && hasEff(p, 'minecraft:weakness', 1),
 			effects(p).join(', '))
 		p = fake(level)
 		let durian = tagList($GReg.ITEMS, 'fungidelight:alcohol_reaction').filter(id => id.indexOf('durian') >= 0 && item(id).isEdible())

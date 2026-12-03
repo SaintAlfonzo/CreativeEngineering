@@ -51,17 +51,40 @@ waitlog \[c3\] portals: \d+ 20
 reject \[c3\] error
 look no ExitLift class/mixin in the jar or log; the flag values are portalgun's own (no recompute by colour/geometry); old-save half needs a fixture world (none kept)
 
-## SQ-PG-01b | after the restart the saved gun portals keep the flag (read before the first beat)
-@group client (scratch client, singleplayer, needs a window)
-@commands #15 geometry: shoot gun portal pairs for wall to wall, wall to floor (exit on the floor) and floor to wall; walk (not jump) through each both ways; count `Adjusting Client Player Position` per pass in `logs/latest.log` (`Client Teleported` gives the portal); quit to title, reload the world, repeat once
-@pass the adjust line appears only on passes that exit through a floor portal, never on a wall or ceiling exit; the same after the reload, also for portals placed before 2026-11-14
-@fails sign or space of the test: `IPExitLiftMixin` reads `getContentDirection().y > 0.5` (destination space, not transformed again); a missing adjust line on floor exits means the redirect target (GETFIELD `adjustPositionAfterTeleport`) moved
+## SQ-PG-01b | after a restart the saved gun portals keep their flag
+@group A
+@commands a bot shoots a wall pair, then moves the second portal to the floor; `/zc3 portals` before and after a server restart. The client half (walking through, `Adjusting Client Player Position` lines) is a hand check
+@pass both portals load after the restart with the `adjustPositionAfterTeleport` value they were saved with
+@fails portals gone or the value changed: a Compat mixin rewrites the saved flag (`IPExitLiftMixin` is client only)
 @from batches/r1113/c3_a2.qb
-> forceload add 1000 1000 1480 1080
+# 2026-12-02: the row needed SQ-PG-01a's portals and no restart ran; it now makes its own pair away from 01a's
+> forceload add 1380 1020 1420 1060
+sleep 3
+> fill 1390 -60 1040 1410 -50 1040 minecraft:stone
+> pbot spawn pgb 1400 -60 1030 minecraft:overworld survival
+sleep 4
+> clear pgb
+> give pgb portalgun:portal_gun 1
+sleep 1
+> execute as pgb at @s run tp @s ~ ~ ~ -20 0
+> zc3 shoot pgb blue
+sleep 2
+> execute as pgb at @s run tp @s ~ ~ ~ 0 60
+> zc3 shoot pgb orange
+sleep 2
+> zc3 portals
+waitlog \[c3\] portals: \d+ 20
+shell grep -ohE "\[c3\] portal minecraft:overworld 1(39|40|41)[0-9] .*adjustPositionAfterTeleport=\S+" logs/latest.log | sort -u | tee ../pg01b_before.txt; [ "$(wc -l < ../pg01b_before.txt)" -ge 2 ]
+> save-all flush
+waitlog Saved the game 120
+restart
+> forceload add 1380 1020 1420 1060
+sleep 5
 > zc3 portals
 waitlog \[c3\] portals: \d+ 20
 expect \[c3\] portals: [1-9]
-look the pg pair at x 1290-1310 z 1040 shows the same adjust values as the last SQ-PG-01a read (wall portal true, floor portal false); qa's spawn pair near x 0 z 10 also listed. Old-jar portals: not available (no pre-11-07 Compat jar kept), not judged
+shell grep -ohE "\[c3\] portal minecraft:overworld 1(39|40|41)[0-9] .*adjustPositionAfterTeleport=\S+" logs/latest.log | sort -u > ../pg01b_after.txt; diff ../pg01b_before.txt ../pg01b_after.txt && echo "same portals and flags after the restart"
+> forceload remove 1380 1020 1420 1060
 
 ## SQ-PG-01c
 @group client (scratch client, singleplayer)

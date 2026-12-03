@@ -54,10 +54,11 @@ R.bulk('ieArcFurnace', [
 ]);
 
 // ============================================================
-// Rust -> clean washing recipes (bulk createSplashing)
+// Clean -> rusty washing recipes (bulk createSplashing)
+// The iron door is left to Creative Oxidation, which ages it one stage on a washing lane; the exposed stages of the
+// door and the trapdoor craft into the rusty ones by hand (below).
 // ============================================================
 R.bulk('createSplashing', [
-	[i.rusty_iron_door, i.iron_door, e],
 	[i.rusty_iron_trapdoor, i.iron_trapdoor, e],
 	[i.rusty_iron_block, i.block_iron, e],
 	[i.rusty_sheet_metal_door, i.sheet_metal_door, e],
@@ -70,6 +71,8 @@ R.bulk('createSplashing', [
 	// Broken? Item still craftable
 	[i.tall_rusty_iron_door, i.tall_iron_door, e],
 ]);
+R.shapeless(i.rusty_iron_door, [i.exposed_iron_door], e)
+R.shapeless(i.rusty_iron_trapdoor, [i.exposed_iron_trapdoor], e)
 
 // ============================================================
 // Gilded blackstone deploying

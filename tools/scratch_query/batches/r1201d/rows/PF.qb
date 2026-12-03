@@ -27,12 +27,13 @@ bootreject Mixin apply failed.*(?i:perf)
 > forceload add 0 0
 sleep 3
 > execute unless entity pf01b run pbot spawn pf01b 4 -60 4 minecraft:overworld survival
-> summon minecraft:pig 0 -60 0 {Tags:["pf01"]}
+# 2026-12-02 fix session: spawn-animals=false (scratch default) discards a summoned pig on its next tick, whatever the forceload wait; an iron golem stays
+> summon minecraft:iron_golem 0 -60 0 {Tags:["pf01"]}
 > setblock 1 -60 0 minecraft:hopper
 sleep 15
 > cdevperf status
 > kill @e[tag=pf01]
-expect Killed (Pig|1 entities)
+expect Killed (Iron Golem|1 entities)
 > setblock 1 -60 0 minecraft:air
 > pbot remove pf01b
 expect recording '
@@ -55,7 +56,8 @@ look the recorded list holds all 10 events (no "not recorded:" line); the hooks 
 > forceload add 0 0
 sleep 3
 > execute unless entity pf02b run pbot spawn pf02b 4 -60 4 minecraft:overworld survival
-> summon minecraft:pig 0 -60 0 {Tags:["pf02"]}
+# 2026-12-02 fix session: spawn-animals=false (scratch default) discards a summoned pig on its next tick, whatever the forceload wait; an iron golem stays
+> summon minecraft:iron_golem 0 -60 0 {Tags:["pf02"]}
 > setblock 1 -60 0 minecraft:hopper
 sleep 20
 > cdevperf status
@@ -65,10 +67,10 @@ waitlog \[cdevperf\] recording saved to 300
 capture PFF recording saved to (\S+)
 shell python3 -I $INST/tools/perf/perf_report.py {PFF} > ../pf02_report.txt 2>&1; echo "exit $?"; cat ../pf02_report.txt; r=$(grep -o "[^ ,]*\.html" ../pf02_report.txt | head -1); python3 -I -c "import re,sys,html; t=open(sys.argv[1]).read(); t=re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S); t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',t))); i=t.find('Measured by the pack'); print(t[i:i+5000])" "$r"
 > kill @e[tag=pf02]
-expect Killed (Pig|1 entities)
+expect Killed (Iron Golem|1 entities)
 > setblock 1 -60 0 minecraft:air
 > pbot remove pf02b
-look rows/SQ-PF-02.shell.txt: ticks, a row per dimension, handlers as <script pack>:<file>:<line> (jar scripts since the carve), entity and block entity types (the pig, the hopper)
+look rows/SQ-PF-02.shell.txt: ticks, a row per dimension, handlers as <script pack>:<file>:<line> (jar scripts since the carve), entity and block entity types (the iron golem, the hopper)
 
 ## SQ-PF-03
 @group B

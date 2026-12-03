@@ -632,6 +632,8 @@ No new TODO rows: every FAIL has an existing row.
 ### Resume (every qrun call needs `QROWS_DIR=$PWD/tools/scratch_query/batches/r1201d/rows`)
 
 1. `QROWS_DIR=$PWD/tools/scratch_query/batches/r1201d/rows python3 tools/scratch_query/qrun.py drive resume r1201d` (or `bash perf/runs/r1201d/drive.sh resume r1201d`).
-2. The 58-id rerun list via `qrerun.py` (`perf/runs/r1201d/rerun.txt`).
+2. The rerun list via `qrerun.py` (`perf/runs/r1201d/rerun.txt`): 119 ids since the fix session of 2026-12-02 (58 from
+   the run, 61 rows fixed after it, r1201's FAILs included; causes are logged on the TODO rows). Their ids are taken out
+   of the c2 and c3p plans below, except SQ-WO rows (SQ-WO-14 is boot setup for the others).
 3. `bash perf/runs/r1201d/drive.sh start r1201d2 perf/runs/r1201d/drive_c2.plan.json` (tier c2, 28 steps).
 4. `bash perf/runs/r1201d/drive.sh start r1201d3 perf/runs/r1201d/drive_c3p.plan.json` (tiers c3 and p, 15 steps).

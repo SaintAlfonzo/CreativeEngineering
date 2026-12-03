@@ -2,6 +2,7 @@ var global = {};
 var console = { log: function () {}, info: function () {}, warn: function () {}, error: function () {} };
 var StartupEvents = { postInit: function () {} };
 var Platform = { isLoaded: function () { return true } };
+var JsonIO = { parseRaw: function (text) { return String(text) } };
 var __cbs = [];
 var ServerEvents = { recipes: function (cb) { __cbs.push(cb) } };
 function __s(v) {

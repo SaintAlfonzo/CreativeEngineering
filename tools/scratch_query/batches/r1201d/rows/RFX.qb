@@ -298,6 +298,9 @@ restart
 # outside it: SQ-BBQ-06); r1126q2a judge-2a6: the grill is lit with flint and steel and each hold gets a sleep (the 1st run used an empty hand, grill lit=false); 170 ticks, a sneak flip, 170 ticks more; the campfire under the Grill keeps burning in the forceloaded chunk
 > forceload add 208 496 232 506
 sleep 3
+# 2026-12-02 fix session: the grill fire was out after the first warp (likely open rain, which puts pack campfires out): clear weather and a roof, lit state checked
+> weather clear 1000000
+> setblock 214 -56 500 minecraft:stone
 > setblock 214 -60 500 minecraft:campfire[lit=true]
 > pbot spawn rfx15 215 -60 503 minecraft:overworld survival
 > pbot hold rfx15 barbequesdelight:grill
@@ -313,6 +316,8 @@ sleep 2
 # from 160 and resets Time to 160, the cook fires when Time reaches 320 (GrillBlockEntity.flip/tick); the entry starts ~50 ticks in, so warp 170, flip, warp 170
 > cdevtest tickwarp 170
 waitlog verb=tickwarp end=done ticks=170 60
+> execute if block 214 -60 500 barbequesdelight:grill[lit=true] run say RFX15 still lit
+expect RFX15 still lit
 > pbot inv rfx15 clear
 > pbot sneak rfx15 on
 > cdevtest use 214 -60 500 as=rfx15 face=up hit=0.5,0.9,0.5

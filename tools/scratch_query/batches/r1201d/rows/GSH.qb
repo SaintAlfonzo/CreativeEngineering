@@ -159,13 +159,14 @@ look first shell line lists Compat and Quark, no Creative Loot; blue shards 20 t
 
 ## SQ-GSH-09 | mid-tier chest tables roll glass shards, mostly dirty or clear
 @group A
-@commands `/loot spawn` minecraft:chests/simple_dungeon 40 times at a cleared spot, then `/cdevtest items` there
-@pass `quark:dirty_shard` or `quark:clear_shard` among the items (about 12 of 40 rolls carry 1 to 3 shards); colored shards, if any, fewer than dirty plus clear; `/loottuning` lists the `glass shards` pool add for 12 tables
+@commands `/loot spawn` minecraft:chests/simple_dungeon 160 times at a cleared spot, then `/cdevtest items` there
+@pass `quark:dirty_shard` or `quark:clear_shard` among the items (about 48 of 160 rolls carry 1 to 3 shards); colored shards, if any, fewer than dirty plus clear; `/loottuning` lists the `glass shards` pool add for 12 tables
 @fails no shards: the `L.addPool` block in `07_rules.js` (Quark's dirty shard not registered skips it), or the table list
 @reviewed 2026-11-24
 > forceload add 3200 3200 3216 3216
 > fill 3200 -60 3200 3210 -50 3210 minecraft:air
-repeat 40
+# 2026-12-02 fix session: 40 rolls gave about 12 shard rolls, too few to judge the mix (1 clear shard missing is 2 % chance): 160 rolls
+repeat 160
 > loot spawn 3205 -58 3205 loot minecraft:chests/simple_dungeon
 end
 sleep 2

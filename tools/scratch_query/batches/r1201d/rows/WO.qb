@@ -234,7 +234,11 @@ sleep 3
 > gamerule randomTickSpeed 0
 > time set noon
 > weather clear 100000
-> setblock 30060 -60 30020 mysticaloaktree:wise_oak[state=sleeping]
+# 2026-12-02 fix session: a sleeper placed by day with no sleep timer wakes on the next tick roll (awake by day is the design), so the bot always
+# clicked an awake tree; the timer in the setblock NBT keeps it asleep, and the row brings its own bot
+> execute unless entity G run pbot spawn G 30060 -60 30012 minecraft:overworld survival
+sleep 2
+> setblock 30060 -60 30020 mysticaloaktree:wise_oak[state=sleeping]{creativeworldgen_sleep_until:99999999L}
 > cdevtest state 30060 -60 30020
 > wiseoak trust 30060 -60 30020 G 50
 sleep 1

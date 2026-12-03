@@ -115,7 +115,7 @@ tag that includes sculk, is never used.
 | Hoglin food | Truffles breed hoglins (`HoglinMixin` on `isFood`, HEAD) | 1.19.2 `Hoglin.isFood` is the same (crimson fungus only) |
 | Piglins | Truffle in `#minecraft:piglin_food` | same tag in 1.19.2 |
 | Sniffer | Truffles tempt sniffers (`SnifferAiMixin`); `sniffer_food` tag; `enableSnifferTruffle` config | **1.20 only: no Sniffer in 1.19.2.** Dropped |
-| Weak Stomach (harmful effect) | Eating anything in `#fungidelight:alcohol_reaction` gives Weak Stomach 1:00. While it lasts, finishing an item that is alcohol (`#forge:alcohol`), any non-water potion, or an id in the config list gives Nausea II, Poison II and Weakness II for 0:10. Red tooltip line "Causes Weak Stomach" on the reaction items | The upstream alcohol tag lists 78 ids from 7 mods, mostly absent; see §3.2 |
+| Weak Stomach (harmful effect) | Eating anything in `#fungidelight:alcohol_reaction` gives Weak Stomach 1:00. While it lasts, finishing an item that is alcohol (`#forge:alcohol`), any non-water potion, or an id in the config list gives Nausea I, Poison II and Weakness II for 0:10. Red tooltip line "Causes Weak Stomach" on the reaction items | The upstream alcohol tag lists 78 ids from 7 mods, mostly absent; see §3.2 |
 | Burrowing (beneficial effect) | Shovel-mineable blocks break 1.5x faster (level I) or 2x (level II), via `BreakSpeed`. Tooltip line on potions | |
 | Burrowing potions | Awkward + truffle -> Burrowing 3:00; + redstone -> 8:00; + glowstone -> Burrowing II 1:30. Registered as Forge `BrewingRecipe`s, not `PotionBrewing` mixes | See §3.2: Create's mixer misses Forge brewing recipes |
 | Trades | Farmer level 3: 4 inky cap colonies, 4 morel colonies, 4 brown colonies, 4 red colonies, 4 truffles, each for 1 emerald (the villager buys them). Wandering trader sells inky cap, morel, inky goo veil for 1 emerald | Java `VillagerTradesEvent` |
@@ -545,7 +545,7 @@ filter value against the live cave biomes, and the starting rates above (FGD-28)
 - [ ] **FGD-13:** Shear an Inky Cap Cow and a Morel Cow -> cow left, 5 mushrooms
 - [ ] **FGD-14:** Bowl on a Fungi cow -> mushroom stew
 - [ ] ~~**FGD-15:**~~ moved to FGD-30 (breeding is 50 % either parent, §5.1.2)
-- [ ] **FGD-16:** Eat a Cleaned Inky Cap, then drink a pack alcohol -> Weak Stomach, then Nausea II, Poison II, Weakness II for 0:10
+- [ ] **FGD-16:** Eat a Cleaned Inky Cap, then drink a pack alcohol -> Weak Stomach, then Nausea I, Poison II, Weakness II for 0:10
 - [ ] **FGD-17:** Eat a Cleaned Inky Cap, then drink a water bottle and a potion -> water: nothing; potion: the reaction
 - [ ] **FGD-18:** Brew Burrowing in a stand and in a Create mixer (awkward + truffle, + redstone, + glowstone) -> all three in both
 - [ ] **FGD-19:** Burrowing I and II on dirt, gravel, sand vs stone -> 1.5x and 2x on shovel blocks only

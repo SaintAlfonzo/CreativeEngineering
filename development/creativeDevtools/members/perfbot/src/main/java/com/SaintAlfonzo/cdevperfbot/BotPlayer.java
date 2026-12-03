@@ -39,6 +39,7 @@ final class BotPlayer extends ServerPlayer {
 	public void die(DamageSource source) {
 		super.die(source);
 		MinecraftServer server = getServer();
-		if (server != null) server.tell(new TickTask(server.getTickCount(), () -> bots.respawn(this)));
+		// a canceled death (NCS Revive's bleed-out) leaves the player alive: no relog, it would drop the mod's state
+		if (server != null && isDeadOrDying()) server.tell(new TickTask(server.getTickCount(), () -> bots.respawn(this)));
 	}
 }

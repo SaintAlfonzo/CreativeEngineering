@@ -215,7 +215,7 @@ expect verb=state .*minecraft:grass_block
 ## SQ-FTH-33 | flesh mob melee death message
 @group A
 @commands `pbot spawn fth33 5220 -60 5220 minecraft:overworld survival`; `pbot vulnerable fth33 on`; `summon flesh_that_hates:scp_6108 5221 -60 5220`; wait for the death; `pbot remove fth33`
-@pass the death line uses the key `death.attack.creativeflesh.flesh_mob` (a dedicated server has no mod lang and prints the key); no "SCP" in it
+@pass the death line reads "fth33 was torn apart by a ..." (or the raw key `death.attack.creativeflesh.flesh_mob`). NuMa Revive downs the bot for 30 s first. The server prints the upstream mob name ("SCP-610-8 (Herpad)"); the renamed one is a client check (CQ-FTH-32)
 @fails `mixin/fth/FthDeathMessageMixin.java` (EntityDamageSource `m_6157_`, msgId `mob`); the Herpad never hit: the bot was not a target (NearestAttackableTargetGoal on Player, survival mode)
 @absent flesh_that_hates:scp_6108 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
 > forceload add 5220 5220
@@ -223,10 +223,10 @@ expect verb=state .*minecraft:grass_block
 sleep 3
 > pbot vulnerable fth33 on
 > summon flesh_that_hates:scp_6108 5221 -60 5220
-waitlog death\.attack\.creativeflesh\.flesh_mob 120
+waitlog (fth33 was torn apart by|death\.attack\.creativeflesh\.flesh_mob) 120
 > pbot remove fth33
 > kill @e[type=flesh_that_hates:scp_6108]
-reject fth33 .*SCP
+reject (death\.attack\.mob\.player|fth33 was slain by)
 
 ## SQ-FTH-38 | Flesh Humanoid models uniform on both spawn paths
 @group A
@@ -639,7 +639,7 @@ bootreject Couldn't parse loot table (flesh_that_hates|creativeflesh)
 > cdevtest kill 5706 -60 5610 flesh_that_hates:scp_6101 n=20 held=minecraft:diamond_sword
 > cdevtest kill 5712 -60 5610 flesh_that_hates:scp_6102 n=20 held=minecraft:diamond_sword
 > cdevtest kill 5718 -60 5610 flesh_that_hates:scp_6103 n=20 held=minecraft:diamond_sword
-> cdevtest kill 5724 -60 5610 flesh_that_hates:scp_6105 n=20 held=minecraft:diamond_sword
+> cdevtest kill 5724 -60 5610 flesh_that_hates:scp_6105 n=20 held=minecraft:diamond_sword clearfx
 > cdevtest kill 5730 -60 5610 flesh_that_hates:small_scp_6106 n=20 held=minecraft:diamond_sword
 > cdevtest kill 5736 -60 5610 flesh_that_hates:big_scp_6106 n=20 held=minecraft:diamond_sword
 > cdevtest kill 5742 -60 5610 flesh_that_hates:scp_6107 n=20 held=minecraft:diamond_sword
@@ -728,7 +728,7 @@ look feel, sound, drip, map color, Smite text and the Heap veins and globs as in
 @@jars creativeflesh
 @@sources feature_writeup/creative_flesh.md feature_writeup/plan_flesh_that_hates.md
 @@code development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/conversion development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/mixin/conversion development/creativeFlesh/src/main/resources/data/creativeflesh/tags development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/CFConfig.java development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/fth/FthModels.java
-@@prep difficulty=normal
+@@prep difficulty=normal spawn-animals=true
 @@text
 @@text Targets Creative Flesh 1.0.0 (D6 build). Group B-nether (fresh world): each row locates the Visceral Heap and builds 1-wide barrier cells at y 64 there (floor y 63), first checking with `cdevtest state` that y 64 is Heap. Mobs carry a custom name so each cell's result is told apart (the name is kept by a conversion). Flesh mob ids: Flesh Pillager `infected_pillager`, Flesh Humanoid `scp_6101`, Flesh Animal `scp_6102`, Pincher `scp_6103` (health 15). Pinchers target players, villagers, wandering traders, animals, zombies, husks and zombified piglins.
 @@text
@@ -736,8 +736,8 @@ look feel, sound, drip, map color, Smite text and the Heap veins and globs as in
 
 ## SQ-FTH-35 | standing conversion: villager, witch, pillager on flesh in the Heap; netherrack; stepping off restarts
 @group B-nether, fresh world
-@commands Locate the Heap; 5 barrier cells on Flesh (villager, witch, pillager, villager to step off) and one on netherrack (villager); after 5 s the step-off cell's floor turns to netherrack for 3 s, then back to Flesh; read ForgeData and `cdevtest entities` per cell at 5 s, 16 s and 26 s
-@pass At 5 s the Flesh cells hold `creativeflesh.standConvert` in ForgeData, the netherrack cell none; after the floor swap the step-off villager has none; at 16 s the villager and witch are Flesh Humanoids and the pillager a Flesh Pillager, each with its name, and the old mobs are gone; the netherrack villager and the step-off villager are still villagers; at 26 s the step-off villager is a Flesh Humanoid (a new full 10 s); the netherrack villager never converts
+@commands Locate the Heap; 5 barrier cells on nether bricks, one of them on netherrack; Minecraft Comes Alive turns each summoned villager into its own (name kept by `@e[name=]`, not as a custom name); one `fill` turns the bricks to Flesh, so all timers start together (console commands are about 2 s apart); the step-off cell gets netherrack for 5 s, then Flesh again
+@pass After about 4 s the Flesh villager holds `creativeflesh.standConvert`, the netherrack one none; after the floor swap the step-off villager has none and is still a villager when the others convert; villager and witch become Flesh Humanoids, the pillager a Flesh Pillager (witch and pillager keep their custom names); the step-off villager converts after a new full 10 s; the netherrack villager never
 @fails `conversion/StandingConversion.java` (timer, R10 reset), `conversion/FleshConversions.java` (`onFleshInHeap`, `standingTargetOf`, `convert`), tags `flesh_converts/standing`, `flesh_converts/pillager`, `blocks/conversion_ground`; `[conversion]` in `config/creativeflesh-common.toml`
 @absent flesh_that_hates:scp_6101 flesh_that_hates:infected_pillager biomesoplenty:flesh (Flesh That Hates was added 2026-11-29, after the last /dumpall)
 bootreject Mixin apply.*failed|InvalidMixinException|creativeflesh.*(Exception|failed)
@@ -747,7 +747,7 @@ capture H is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > execute in minecraft:the_nether run forceload add {H1-16} {H3-8} {H1+16} {H3+8}
 sleep 10
 > cdevtest state {H1} 64 {H3} dim=minecraft:the_nether
-> execute in minecraft:the_nether run fill {H1-10} 63 {H3-3} {H1+10} 63 {H3+3} biomesoplenty:flesh
+> execute in minecraft:the_nether run fill {H1-10} 63 {H3-3} {H1+10} 63 {H3+3} minecraft:nether_bricks
 > execute in minecraft:the_nether run fill {H1-10} 64 {H3-3} {H1+10} 67 {H3+3} minecraft:barrier
 > execute in minecraft:the_nether run setblock {H1+6} 63 {H3} minecraft:netherrack
 > execute in minecraft:the_nether run fill {H1-6} 64 {H3} {H1-6} 65 {H3} minecraft:air
@@ -761,28 +761,39 @@ sleep 10
 > execute in minecraft:the_nether run summon minecraft:villager {H1+3} 64 {H3} {CustomName:'"f35s"',PersistenceRequired:1b}
 > execute in minecraft:the_nether run summon minecraft:villager {H1+6} 64 {H3} {CustomName:'"f35n"',PersistenceRequired:1b}
 sleep 5
+> execute in minecraft:the_nether run fill {H1-10} 63 {H3-3} {H1+10} 63 {H3+3} biomesoplenty:flesh replace minecraft:nether_bricks
+sleep 2
 > data get entity @e[name=f35v,limit=1] ForgeData
 > data get entity @e[name=f35n,limit=1] ForgeData
 > execute in minecraft:the_nether run setblock {H1+3} 63 {H3} minecraft:netherrack
-sleep 3
+sleep 1
 > data get entity @e[name=f35s,limit=1] ForgeData
 > execute in minecraft:the_nether run setblock {H1+3} 63 {H3} biomesoplenty:flesh
-sleep 8
+> execute in minecraft:the_nether positioned {H1+3} 64 {H3} if entity @e[name=f35s,distance=..1.5] run say F35 s restarted
+> execute in minecraft:the_nether positioned {H1-6} 64 {H3} if entity @e[type=flesh_that_hates:scp_6101,distance=..1.5] run say F35 v humanoid
+> execute in minecraft:the_nether positioned {H1-3} 64 {H3} if entity @e[type=flesh_that_hates:scp_6101,distance=..1.5] run say F35 w humanoid
+> execute in minecraft:the_nether positioned {H1} 64 {H3} if entity @e[type=flesh_that_hates:infected_pillager,distance=..1.5] run say F35 p pillager
+sleep 6
+> execute in minecraft:the_nether positioned {H1+3} 64 {H3} if entity @e[type=flesh_that_hates:scp_6101,distance=..1.5] run say F35 s humanoid
+> execute in minecraft:the_nether positioned {H1+6} 64 {H3} if entity @e[name=f35n,distance=..1.5] run say F35 n unchanged
 > cdevtest entities {H1} 64 {H3} 8 dim=minecraft:the_nether
-sleep 10
-> cdevtest entities {H1+3} 64 {H3} 1 dim=minecraft:the_nether
-> cdevtest entities {H1+6} 64 {H3} 1 dim=minecraft:the_nether
 sleep 2
+> execute in minecraft:the_nether positioned {H1} 64 {H3} run kill @e[type=!minecraft:player,distance=..24]
+sleep 2
+> execute in minecraft:the_nether positioned {H1} 64 {H3} run kill @e[type=!minecraft:player,distance=..24]
 expect verb=state .*biome=biomesoplenty:visceral_heap
 expect f35v has the following entity data: \{[^}]*creativeflesh\.standConvert
 reject f35n has the following entity data: \{[^}]*creativeflesh\.standConvert
+expect f35s has the following entity data:
 reject f35s has the following entity data: \{[^}]*creativeflesh\.standConvert
-expect verb=entities type=flesh_that_hates:scp_6101 .*name=f35v
+expect F35 s restarted
+expect F35 v humanoid
+expect F35 w humanoid
+expect F35 p pillager
+expect F35 s humanoid
+expect F35 n unchanged
 expect verb=entities type=flesh_that_hates:scp_6101 .*name=f35w
 expect verb=entities type=flesh_that_hates:infected_pillager .*name=f35p
-expect verb=entities type=minecraft:villager .*name=f35n
-reject verb=entities type=flesh_that_hates:scp_6101 .*name=f35n
-look the step-off villager f35s: a villager in the 16 s read, a Flesh Humanoid in the 26 s read; no other villager, witch or pillager left in the Flesh cells
 
 ## CQ-FTH-35 | client: conversion shake, red cloud, falling flesh chunks, squelch
 @group client
@@ -795,8 +806,8 @@ look shake, cloud, chunks, sound and model as in Pass
 ## SQ-FTH-36 | death conversion: Pincher kills in the Heap; outside the Heap and player kills do not convert
 @group B-nether, fresh world
 @commands Locate the Heap; 5 barrier cells on netherrack (no standing conversion), each with a Pincher and a 1-health victim: villager, zombified piglin, husk, cow, chicken; one more villager killed by a player (`cdevtest kill`); in the Overworld at y 200 a Pincher and a 1-health villager on glass (outside the Heap); `cdevtest entities` per cell after 30 s
-@pass In the Heap the villager, zombified piglin and husk come back as Flesh Humanoids, the cow as a Flesh Animal, the chicken as a Pincher, each with the victim's name, the victim's body gone and its normal drops on the ground (the cow's leather or beef); the player-killed villager leaves no flesh mob; the Overworld villager dies without a conversion
-@fails `conversion/DeathConversion.java` (killer `FleshMobs.isFlesh(source.getEntity())`, Heap, not burning, the end-of-tick spawn); `FleshConversions.targetOf` (R9 tag `flesh_converts/humanoid`, R3 `largeAnimalWidth` 0.9, override tags `/large`, `/small`)
+@pass In the Heap the villager, zombified piglin and husk come back as Flesh Humanoids, the cow as a Flesh Animal, the chicken as a Pincher, each with the victim's custom name (a Minecraft Comes Alive villager has none, so its Humanoid is judged by cell), the victim's body gone and its normal drops on the ground (the cow's leather or beef); the player-killed villager leaves no flesh mob; the Overworld villager dies without a conversion
+@fails "F36 cow placed" or "chicken placed" missing: the animal left the world before any Pincher came (r1201d: both gone, no death line); find what removes it first. `conversion/DeathConversion.java` (killer `FleshMobs.isFlesh(source.getEntity())`, Heap, not burning, the end-of-tick spawn); `FleshConversions.targetOf` (R9 tag `flesh_converts/humanoid`, R3 `largeAnimalWidth` 0.9, override tags `/large`, `/small`)
 @absent flesh_that_hates:scp_6101 flesh_that_hates:scp_6102 flesh_that_hates:scp_6103 (Flesh That Hates was added 2026-11-29, after the last /dumpall)
 > execute in minecraft:the_nether positioned 0 64 0 run locate biome biomesoplenty:visceral_heap
 waitlog (is at \[|Could not find) 120
@@ -804,6 +815,9 @@ capture H is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > execute in minecraft:the_nether run forceload add {H1-16} {H3-8} {H1+16} {H3+8}
 > forceload add -8 -8 8 8
 sleep 10
+> execute in minecraft:the_nether positioned {H1} 64 {H3} run kill @e[type=!minecraft:player,distance=..24]
+sleep 2
+> execute in minecraft:the_nether positioned {H1} 64 {H3} run kill @e[type=!minecraft:player,distance=..24]
 > cdevtest state {H1} 64 {H3} dim=minecraft:the_nether
 > execute in minecraft:the_nether run fill {H1-12} 63 {H3-6} {H1+12} 63 {H3+6} minecraft:netherrack
 > execute in minecraft:the_nether run fill {H1-12} 64 {H3-6} {H1+12} 67 {H3+6} minecraft:barrier
@@ -820,6 +834,8 @@ sleep 10
 > execute in minecraft:the_nether run summon minecraft:husk {H1-3} 64 {H3+1} {CustomName:'"f36h"',Health:1f,PersistenceRequired:1b}
 > execute in minecraft:the_nether run summon minecraft:cow {H1} 64 {H3+1} {CustomName:'"f36c"',Health:1f,PersistenceRequired:1b}
 > execute in minecraft:the_nether run summon minecraft:chicken {H1+3} 64 {H3+1} {CustomName:'"f36k"',Health:1f,PersistenceRequired:1b}
+> execute in minecraft:the_nether positioned {H1} 64 {H3} if entity @e[type=minecraft:cow,distance=..2] run say F36 cow placed
+> execute in minecraft:the_nether positioned {H1+3} 64 {H3} if entity @e[type=minecraft:chicken,distance=..2] run say F36 chicken placed
 > summon minecraft:villager 0 200 1 {CustomName:'"f36o"',Health:1f,PersistenceRequired:1b}
 > execute in minecraft:the_nether run summon flesh_that_hates:scp_6103 {H1-9} 64 {H3-1} {PersistenceRequired:1b}
 > execute in minecraft:the_nether run summon flesh_that_hates:scp_6103 {H1-6} 64 {H3-1} {PersistenceRequired:1b}
@@ -829,17 +845,21 @@ sleep 10
 > summon flesh_that_hates:scp_6103 0 200 -1 {PersistenceRequired:1b}
 > cdevtest kill {H1+9} 64 {H3} minecraft:villager dim=minecraft:the_nether keep
 sleep 30
+> execute in minecraft:the_nether positioned {H1-9} 64 {H3} if entity @e[type=flesh_that_hates:scp_6101,distance=..2] run say F36 v humanoid
 > cdevtest entities {H1} 64 {H3} 14 dim=minecraft:the_nether
 > cdevtest entities 0 200 0 4
 > cdevtest items {H1} 64 {H3} 3 dim=minecraft:the_nether keep
 sleep 2
 expect verb=state .*biome=biomesoplenty:visceral_heap
-expect verb=entities type=flesh_that_hates:scp_6101 .*name=f36v
+expect F36 cow placed
+expect F36 chicken placed
+expect F36 v humanoid
 expect verb=entities type=flesh_that_hates:scp_6101 .*name=f36z
 expect verb=entities type=flesh_that_hates:scp_6101 .*name=f36h
 expect verb=entities type=flesh_that_hates:scp_6102 .*name=f36c
 expect verb=entities type=flesh_that_hates:scp_6103 .*name=f36k
-reject verb=entities type=minecraft:(villager|zombified_piglin|husk|cow|chicken) .*name=f36[vzhck]
+reject verb=entities type=minecraft:(zombified_piglin|husk|cow|chicken) .*name=f36[zhck]
+reject verb=entities type=mca:
 reject verb=entities type=flesh_that_hates:\S+ .*name=f36o
 look the cow cell's drops (leather or beef) in the items line; the player-killed villager at {H1+9} left no Flesh Humanoid (5 Pinchers plus the 5 named conversions in the Heap count); if a Pincher never reached its victim in 30 s, note it (the cells are 3 long)
 
@@ -847,13 +867,16 @@ look the cow cell's drops (leather or beef) in the items line; the player-killed
 @group B-nether, fresh world
 @commands Locate the Heap; a barrier cell on netherrack with a vulnerable survival bot holding a stack of cobblestone and a Pincher; wait up to 60 s for the bot's death; `cdevtest entities` around the cell
 @pass The bot died to the Pincher; a `corpse:corpse` lies at the death spot holding the cobblestone (Corpse mod unchanged); a Flesh Humanoid stands at the same spot; the death message names the Pincher
-@fails `conversion/DeathConversion.java` (players are never discarded; spawn at the death position); the Corpse mod's own handling (plan_corpses.md)
+@fails NuMa Revive downs the bot for 30 s, then kills it with an attacker-less `mob` source (r1201d): no conversion and "was slain by". `conversion/DeathConversion.java` (players are never discarded; spawn at the death position); the Corpse mod's own handling (plan_corpses.md)
 @absent flesh_that_hates:scp_6101 flesh_that_hates:scp_6103 corpse:corpse (Flesh That Hates was added 2026-11-29, after the last /dumpall)
 > execute in minecraft:the_nether positioned 0 64 0 run locate biome biomesoplenty:visceral_heap
 waitlog (is at \[|Could not find) 120
 capture H is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > execute in minecraft:the_nether run forceload add {H1-8} {H3-8} {H1+8} {H3+8}
 sleep 10
+> execute in minecraft:the_nether positioned {H1} 64 {H3} run kill @e[type=!minecraft:player,distance=..24]
+sleep 2
+> execute in minecraft:the_nether positioned {H1} 64 {H3} run kill @e[type=!minecraft:player,distance=..24]
 > execute in minecraft:the_nether run fill {H1-2} 63 {H3-3} {H1+2} 63 {H3+3} minecraft:netherrack
 > execute in minecraft:the_nether run fill {H1-2} 64 {H3-3} {H1+2} 67 {H3+3} minecraft:barrier
 > execute in minecraft:the_nether run fill {H1} 64 {H3-2} {H1} 65 {H3+2} minecraft:air
@@ -863,7 +886,7 @@ sleep 5
 > give f37 minecraft:cobblestone 32
 > pbot vulnerable f37 on
 > execute in minecraft:the_nether run summon flesh_that_hates:scp_6103 {H1} 64 {H3-2} {PersistenceRequired:1b}
-waitlog f37 (was|died|torn) 60
+waitlog f37 (was|died|torn) 90
 sleep 3
 > cdevtest entities {H1} 64 {H3} 4 dim=minecraft:the_nether nbt
 > pbot remove f37
@@ -871,6 +894,7 @@ sleep 2
 expect verb=entities type=corpse:corpse
 expect verb=entities type=flesh_that_hates:scp_6101
 expect verb=entities type=corpse:corpse .*cobblestone
+expect f37 was torn apart by .*Pincher
 look the death message names the Pincher; the Flesh Humanoid and the corpse at the same spot (x, z within 1 block)
 
 @@section 8
@@ -977,13 +1001,15 @@ look three list reads in order: 20.x, 25.x, 25.x (the far piglin adds nothing)
 
 ## SQ-FTH-42 | spawning: mobs emerge from flesh in the claim, under the cap, each debits its cost; a despawn refunds
 @group B-nether, fresh world
-@commands Overworld cell at 2000 200 2000: a flesh floor 21 x 21 at y 199 and a flesh wall on its north edge; a Small Incubator in the middle, LF 200; a creative bot 12 blocks away; wait 90 s; list and `cdevtest entities`; then teleport the bot 300 blocks away (far despawn), wait 5 s, list
+@commands Overworld cell at 2000 200 2000: the terrain above y 199 cleared, a flesh floor 21 x 23 at y 199 and a flesh wall on its north edge; a Small Incubator in the middle, LF 200; a creative bot 12 blocks away; wait 90 s; list and `cdevtest entities`; then teleport the bot 300 blocks away (far despawn), wait 5 s, list
 @pass After 90 s `spawned=` 1 to 4 (cap 4), `lf` below 200 by the summed costs, `spent` equal to that sum; flesh mobs stand inside the cell (none outside the claim); after the bot leaves `spawned=0` and `lf` back up by the despawned mobs' costs, `spent` unchanged
 @fails `incubator/IncubatorSummons.java` (`trySpawn`: player range, cap, pick, `spend`, `recordSpawn`); `incubator/IncubatorSpawning.java` (`findFace`, `findFallback`, `addAt`, emerging); `IncubatorEvents.onLeave` (DISCARDED refund); `[incubators]` `spawnInterval`, `pool`
 @absent flesh_that_hates:small_scp_6106 biomesoplenty:flesh (Flesh That Hates was added 2026-11-29, after the last /dumpall)
 > forceload add 1984 1984 2015 2015
 sleep 5
-> fill 1990 199 1990 2010 199 2010 biomesoplenty:flesh
+> cdevtest state 2000 201 2000
+> fill 1990 200 1990 2010 208 2012 minecraft:air
+> fill 1990 199 1990 2010 199 2012 biomesoplenty:flesh
 > fill 1990 200 1990 2010 204 1990 biomesoplenty:flesh
 > summon flesh_that_hates:small_scp_6106 2000 200 2000 {CustomName:'"f42i"'}
 sleep 1
@@ -999,6 +1025,7 @@ sleep 2
 expect cflesh incubator id=\S+ size=small role=main lf=\d+\.\d capacity=200 spent=[1-9]\d* subs=0 counted=0 spawned=[1-4] cap=4 claim=9 pos=2000,200,2000
 expect cflesh incubator id=\S+ size=small role=main .*spawned=0 cap=4 claim=9 pos=2000,200,2000
 expect verb=entities type=flesh_that_hates:
+reject f42i suffocated
 reject cflesh incubator .*spawned=[5-9] cap=4
 look the second list's `lf` is the first's plus the costs of the mobs that despawned (pool costs: Pincher 10, Drifter 15, Flesh Animal 20, Flesh Humanoid 25, Snatcher 30, Scuttler 40, Stretcher 60, Herpad 80, Cradle 100); a spawned Small Incubator shows as a `role=sub` line and does not despawn
 

@@ -471,8 +471,8 @@ look the three inv lines: stage 1 slots 0-3 hold 2 each and slot 4 holds 2; stag
 > forceload remove {H1} {H3+32} {H1+8} {H3+48}
 ## SQ-VTD8-02 (new, I2)
 @group A
-@commands (b) one jar with slot 0 = 4 cloves and slot 1 = 1 honey, one with slots 0-1 = 2 cloves each and slot 2 = 1 honey; tick warp two recipe times. (c) slot 9 pre-filled with 16 glass bottles (full), `stallWhenFull = false` (set in the row, restart), 3 batches with one honey bottle each
-@pass (b) (strict per slot, flipped 2026-11-04) neither starts: both inventories unchanged after 1300 ticks; (c) slot 9 stays 16 and 3 more bottles lie as items on top of the jar after 2400 ticks (none doubled)
+@commands (b) one jar with slot 0 = 4 cloves and slot 1 = 1 honey, one with slots 0-1 = 2 cloves each and slot 2 = 1 honey; tick warp two recipe times. (c) slot 9 pre-filled with 64 glass bottles (full), `stallWhenFull = false` (set in the row, restart), 3 batches with one honey bottle each
+@pass (b) (strict per slot, flipped 2026-11-04) neither starts: both inventories unchanged after 1300 ticks; (c) slot 9 stays 64 and 3 more bottles lie as items on top of the jar after 2400 ticks (none doubled)
 @fails duplicate or lost bottle: note where it came from (slot 9 count vs entities); (c) does not run: `stallWhenFull = false` not read (`vintage.pickling_jar.stallWhenFull`)
 @jars creativedelight
 @reviewed 2026-11-26
@@ -507,16 +507,16 @@ capture H entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
 sleep 2
 > kill @e[type=minecraft:item]
 > setblock {H1} {H2} {H3+80} vintagedelight:fermenting_jar
-> data merge block {H1} {H2} {H3+80} {inventory:{Size:10,Items:[{Slot:0b,id:"veggiesdelight:garlic_clove",Count:3b},{Slot:1b,id:"veggiesdelight:garlic_clove",Count:3b},{Slot:2b,id:"veggiesdelight:garlic_clove",Count:3b},{Slot:3b,id:"veggiesdelight:garlic_clove",Count:3b},{Slot:4b,id:"minecraft:honey_bottle",Count:3b},{Slot:9b,id:"minecraft:glass_bottle",Count:16b}]}}
+> data merge block {H1} {H2} {H3+80} {inventory:{Size:10,Items:[{Slot:0b,id:"veggiesdelight:garlic_clove",Count:3b},{Slot:1b,id:"veggiesdelight:garlic_clove",Count:3b},{Slot:2b,id:"veggiesdelight:garlic_clove",Count:3b},{Slot:3b,id:"veggiesdelight:garlic_clove",Count:3b},{Slot:4b,id:"minecraft:honey_bottle",Count:3b},{Slot:9b,id:"minecraft:glass_bottle",Count:64b}]}}
 > cdevtest tickwarp 2400
 waitlog verb=tickwarp end=done 300
 > cdevtest inv {H1} {H2} {H3+80}
 > cdevtest items {H1} {H2+1} {H3+80} 1
 expect verb=inv slot=7 item=veggiesdelight:fermented_garlic_honey\*3\b
-expect verb=inv slot=9 item=minecraft:glass_bottle\*16\b
+expect verb=inv slot=9 item=minecraft:glass_bottle\*64\b
 expect verb=items items=\S*minecraft:glass_bottle:3\b
 reject \[cdevtest\] verb=\S+ .*error=
-look (c) slot 7 holds 3 fermented garlic honey, slot 9 stays 16 glass bottles, exactly 3 glass bottles lie on the jar
+look (c) slot 7 holds 3 fermented garlic honey, slot 9 stays 64 glass bottles, exactly 3 glass bottles lie on the jar
 > forceload remove {H1} {H3+76} {H1+8} {H3+92}
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativedelight-common.toml vintage.pickling_jar stallWhenFull true
 restart

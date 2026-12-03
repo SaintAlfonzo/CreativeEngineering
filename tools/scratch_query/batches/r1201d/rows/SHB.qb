@@ -129,6 +129,7 @@ shot courier_spawn
 @@jars creativedelight creativecommon
 @@sources feature_writeup/farming_for_blockheads.md development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/rabbittrap kubejs/data/creativedelight/kubejs/creativedelight/rabbit_trap.js tools/rabbit_trap_catches.py
 @@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/rabbittrap development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeDelight/src/main/resources/assets/creativedelight development/creativeDelight/src/main/resources/data/creativedelight/tags development/creativeDelight/src/main/resources/data/creativedelight/loot_tables tools/rabbit_trap_catches.py kubejs/data/creativedelight/kubejs/creativedelight/rabbit_trap.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/tag_helper.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
+@@prep A: spawn-animals=true
 @@text
 @@text Not run. Built 2026-11-25. Same donor jar as section 1. Traps at x 700 to 760, z 610, y -60 on the flat world (plains);
 @@text a bot within 64 blocks makes a trap lure; with no player near, a trap only rolls unattended catches.
@@ -158,11 +159,13 @@ expect verb=tag kind=block tag=minecraft:mineable/axe .*farmingforblockheads:rab
 @pass The trap is `triggered=true` with `CaughtEntity` `minecraft:chicken` and no chicken left outside; after the use the block is gone, a chicken stands north of it and an item `rabbit_trap` with `TrapDamage: 1` lies there
 @fails Chicken never walks in (navigation target inside the block); caught while the bot is 70 blocks off; the chicken lost on release (UUID clash); the trap drops with no damage or vanishes
 @absent farmingforblockheads:rabbit_trap (registered 2026-11-25, after the last /dumpall)
+> gamerule doMobSpawning false
 > forceload add 690 600 770 620
 > execute unless entity shb7 run pbot spawn shb7 700.5 -60 620.5 minecraft:overworld survival
 sleep 3
 > setblock 700 -60 610 farmingforblockheads:rabbit_trap[facing=north]
 > summon minecraft:chicken 704.5 -60 610.5 {PersistenceRequired:1b}
+> execute as @e[type=minecraft:chicken,x=700.5,y=-60,z=610.5,distance=..8] run data get entity @s Pos
 sleep 20
 > data get block 700 -60 610
 expect has the following block data: .*CaughtEntity: \{.*id: "minecraft:chicken"
@@ -184,6 +187,7 @@ expect Test passed
 @pass Ocelot and duck traps `triggered=true` holding them; cat and fox traps empty, both animals still outside
 @fails The tamed cat caught (owner check); the fox caught (tag); ocelot or duck never lured
 @absent farmingforblockheads:rabbit_trap (registered 2026-11-25, after the last /dumpall)
+> gamerule doMobSpawning false
 > forceload add 690 600 770 620
 > execute unless entity shb9 run pbot spawn shb9 730.5 -60 620.5 minecraft:overworld survival
 sleep 3

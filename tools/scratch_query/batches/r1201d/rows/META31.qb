@@ -95,14 +95,25 @@ waitlog nearest creativeworldgen:meta/desert_temple_ruins is at|type "?creativew
 > locate structure creativeworldgen:meta/jungle_temple_ruins
 waitlog nearest creativeworldgen:meta/jungle_temple_ruins is at|type "?creativeworldgen:meta/jungle_temple_ruins|creativeworldgen:meta/jungle_temple_ruins.*timed out 330
 capture DTR nearest creativeworldgen:meta/desert_temple_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): the 2026-11-26 row only located the two metas and counted no ruins; the pieces of each start are read with cdevtest under
-> forceload add {DTR1-96} {DTR3-96} {DTR1+96} {DTR3+96}
-sleep 20
-> cdevtest under {DTR1} {DTR3} 8 meta/desert_temple_ruins
-# the row log was cut before the under reply (it lands about 15 s after the command): wait for it
-waitlog verb=under done=1 120
-count nearest .* is at == 2
-look the `[meta-structures]` line for creativeworldgen:meta/desert_temple_ruins at chunk DTR: the temple anchor plus 2 to 4 satellite ruins fitted (n/m), none touching it (ST-312; the `cdevtest under` line is a base/earth read of the whole start, its pieces count names no ruins); the jungle temple meta is judged by its locate only here (a second under read needs its own capture)
+# 2026-12-02: the servers run spawn-monsters=false, so no witch could spawn in any read; /cwgspawnbox reads the box and /cdevtest natspawn runs the real spawner on the hut's chunk (no mob cap, no server switch)
+shell python3 -I -c "import math; print('hut from coven', round(math.hypot({HUT1}-{WC1},{HUT3}-{WC3})), 'wagon from coven', round(math.hypot({WAG1}-{WC1},{WAG3}-{WC3})))"
+> time set midnight
+> tp qa {HUT1+50} 90 {HUT3}
+sleep 15
+> cwgspawnbox {HUT1} 66 {HUT3}
+> cwgspawnbox {HUT1} 72 {HUT3}
+> cwgspawnbox {HUT1} 78 {HUT3}
+> cwgspawnbox {HUT1} 84 {HUT3}
+> cdevtest natspawn {HUT1} {HUT3} monster calls=20000
+waitlog \[cdevtest\] verb=natspawn done= 600
+> cwgspawnbox {WAG1} 72 {WAG3}
+> cwgspawnbox {WAG1} 78 {WAG3}
+> forceload remove {WC1-48} {WC3-48} {WC1+48} {WC3+48}
+> difficulty peaceful
+> gamerule doDaylightCycle true
+expect box witch_huts_full of \S+, part minecraft:swamp_hut|box witch_huts_full of minecraft:swamp_hut
+expect \[cdevtest\] verb=natspawn type=minecraft:witch n=[1-9]
+look RECORD the wagon's box line (spawn_boxes.json boxes the witch wagon too; ST-317 wants none there: spec conflict, owner question, not a fail of this row)
 
 ## SQ-META31-06 | meteor shower, struck monument
 @group B
@@ -122,8 +133,8 @@ look 2-4 craters in a sand desert; a sky stone sphere in or by the monument (ST-
 @group B
 @reviewed 2026-11-28
 @absent eugene:witch_wagon minecraft:swamp_hut (structure ids from spawn_boxes.json witch_huts_full; the structure dumps do not list them)
-@commands `/locate` `meta/witch_coven`; the nearest swamp hut and witch wagon from it; `difficulty normal`, night; kill the witches around it, wait, `/cdevtest entities` at the hut and at the wagon
-@pass circle + hut + 1-2 wagons; a witch respawns in the hut, none at the wagon (ST-317)
+@commands `/locate` `meta/witch_coven`; the nearest swamp hut and witch wagon from it; `difficulty normal`, night; `/cwgspawnbox` at the hut and the wagon, `/cdevtest natspawn` on the hut's chunk
+@pass circle + hut + 1-2 wagons; the hut answers with box `witch_huts_full` and the natural spawner makes witches in its chunk; the wagon's box is recorded (ST-317)
 @fails no respawn: Creative Common older than 2026-10-30 17:55 (per-part lookup); a witch at the wagon: `spawn_boxes.json` boxes `eugene:witch_wagon` in `witch_huts_full` and parts in a meta keep their box (structure_tuning.md ST-317 spec conflict)
 @from batches/r1031/w2_metas_spawns.qb
 # r1126q (2026-11-26): r1031 judged the check wrong (the look read every witch's Pos, no bot existed, peaceful servers remove witches); self-contained: own bot, difficulty normal, night, and the hut and wagon found by locate so the two counts are read where the pass names them

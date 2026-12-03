@@ -21,6 +21,7 @@
     "StructureCheckFrequencyMixin",
     "StructureCheckMetaMixin",
     "ChunkGeneratorMetaLocateMixin",
+    "PlaceCommandMetaMixin",
     "ChunkGeneratorStructureBiomeRulesMixin",
     "StructureBiomesMixin",
     "ChunkGeneratorEarthFillMixin",

@@ -51,6 +51,9 @@ reject (?i)unknown entity
 @from batches/r1031/b1_gameplay.qb
 @reviewed 2026-11-16
 # self-contained since r1118 (judge-3, 2026-11-18): bot spawn from r1031 b1_gameplay / w2_metas_spawns bot row
+# 2026-12-02 fix session: spawn-animals=false (scratch default) discards the summoned bee on its next tick: boot with true, back to false at the end
+edit sed -i 's/^spawn-animals=.*/spawn-animals=true/' server.properties
+restart
 > execute unless entity qa run pbot spawn qa 0 120 0 minecraft:overworld creative
 # judge-10, 2026-11-18: fixed spot 1500 1500 (was {PL}, a plains locate of another section); a stone box makes the cave in the flat world, stone pads hold qa at y 150
 > forceload add 1488 1488 1519 1519
@@ -85,6 +88,8 @@ waitlog \[cdevtest\] verb=tickwarp end=done ticks=205 60
 > cdevtest tickwarp 106
 waitlog \[cdevtest\] verb=tickwarp end=done ticks=106 60
 > execute positioned 1500 22 1503 as @e[type=minecraft:bee,distance=..8,limit=1,sort=nearest] run data get entity @s Pos
+edit sed -i 's/^spawn-animals=.*/spawn-animals=false/' server.properties
+restart
 reject \[cdevtest\] .*(done=0|error=)
 look reads 1-2 differ (qa near), reads 3-4 equal (qa 128 blocks above, same chunk, still entity-ticking), reads 5-6 differ
 

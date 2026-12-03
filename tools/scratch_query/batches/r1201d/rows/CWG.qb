@@ -123,8 +123,14 @@ waitlog (The nearest minecraft:desert|Could not find) 600
 capture SDS The nearest minecraft:desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {SDS1-64} {SDS3-64} {SDS1+63} {SDS3+63}
 sleep 60
+# 2026-12-02 (ruling U11): /place skips the parts' biome lists (Creative Worldgen PlaceCommandMetaMixin); the meta log prints the reason of any other failure (a core below sea level is the structure's own refusal)
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true
+sleep 10
 > place structure creativeworldgen:meta/meteorite_desert_pyramid {SDS1} 100 {SDS3}
 sleep 10
+shell python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log false
+shell grep -hF "[meta-structures]" logs/latest.log | grep -F meteorite_desert_pyramid | tail -3 | cut -c1-400; true
+expect Generated structure "creativeworldgen:meta/meteorite_desert_pyramid"
 > forceload remove {SDS1-64} {SDS3-64} {SDS1+63} {SDS3+63}
 > execute in creativeworldgen:autumnsky run say SA4 dim autumnsky
 > execute in creativeworldgen:desert run say SA4 dim desert
@@ -251,7 +257,8 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @fails `UPSTREAM_DONORS` / `check_climate_reader` paths
 @from batches/r1103/sA_2.qb
 @reviewed 2026-11-20
-shell cd "$INST" && python3 tools/build_deploy.py --dry-run 2>&1 | tail -40; exit ${PIPESTATUS[0]}
+# 2026-12-02: the release gate (check_all --full) failed on unrelated checks and ended the dry run; this row reads only the payload checks
+shell cd "$INST" && CE_DEPLOY_SKIP_CHECKS=1 python3 tools/build_deploy.py --dry-run --mode install 2>&1 | tail -40; exit ${PIPESTATUS[0]}
 look no error on the Farmer's donor pin or check_climate_reader; the Worldgen script tree and data/moremooblooms reported dev-only (not in the payload)
 
 ## SQ-CWG-08 | the SQ-CWG-08a world after a restart: chunks, mobs and blocks intact; mooshroom breeding; leaf decay; Devtools commands

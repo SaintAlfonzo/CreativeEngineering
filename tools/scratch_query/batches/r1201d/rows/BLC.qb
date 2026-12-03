@@ -23,7 +23,8 @@
 bootexpect \[biome-tuning\] inputs unchanged, reusing the last solve \(disk\)
 bootreject \[biome-tuning\] override minecraft:overworld
 shell grep -n "biome_overrides\|\[biome-tuning\]" logs/kubejs/server.log logs/latest.log | head -6 | cut -c1-200
-> execute positioned 0 70 0 run locate biome minecraft:mushroom_fields
+# 2026-12-02: seed 8675309 has its mushroom fields at -4272 -4430 (SQ-FGD-12m, r1201d), out of range of 0 0
+> execute positioned -4272 63 -4430 run locate biome minecraft:mushroom_fields
 waitlog (nearest minecraft:mushroom_fields|Could not find) 300
 look under 2 s between the biome_overrides.js line and the next KubeJS line; the locate finds a rare biome as before
 ## SQ-BLC-02

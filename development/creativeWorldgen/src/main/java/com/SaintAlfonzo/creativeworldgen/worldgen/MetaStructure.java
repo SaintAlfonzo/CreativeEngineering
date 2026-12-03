@@ -283,6 +283,9 @@ public final class MetaStructure extends Structure {
 
 	// ── generation ───────────────────────────────────────────────────────────
 
+	/** Accepts every biome. Handed in by /place structure (mixin/PlaceCommandMetaMixin): the parts' biome lists and the coast rule are skipped. */
+	public static final Predicate<Holder<Biome>> ANY_BIOME = b -> true;
+
 	/** One placed structure: its pieces (in order) and their union box. */
 	record Placed(Structure structure, BlockPos position, List<StructurePiece> pieces, BoundingBox box) {}
 
@@ -296,7 +299,7 @@ public final class MetaStructure extends Structure {
 		List<String> log = WorldgenConfig.metaStructuresLog() ? new ArrayList<>() : null;
 
 		StructureFrequencies.anchorChosen(this, null, 0, 0);
-		Predicate<Holder<Biome>> avoid = avoidsCoasts(structures) ? b -> b.is(COAST) : null;
+		Predicate<Holder<Biome>> avoid = ctx.validBiome() != ANY_BIOME && avoidsCoasts(structures) ? b -> b.is(COAST) : null;
 		BlockPos origin;
 		int cx, cz;
 		if (anchor.isPresent()) {
@@ -457,9 +460,10 @@ public final class MetaStructure extends Structure {
 	 * The structure's own start at that chunk, or null when it can't: its own refusal, or a biome its list, its
 	 * biome rules (the water rule) or the meta's rejects. So a part only stands where it could stand alone. With
 	 * {@code avoid} (avoidCoasts), also null when its start or its box's center or a corner is in an avoided biome.
+	 * Under /place ({@link #ANY_BIOME}) only its own refusal counts.
 	 */
 	private static Placed generate(Structure s, GenerationContext ctx, ChunkPos at, Predicate<Holder<Biome>> avoid) {
-		Predicate<Holder<Biome>> biomes = StructureBiomeRules.filter(s, b -> ctx.validBiome().test(b) && s.biomes().contains(b) && (avoid == null || !avoid.test(b)));
+		Predicate<Holder<Biome>> biomes = ctx.validBiome() == ANY_BIOME ? ANY_BIOME : StructureBiomeRules.filter(s, b -> ctx.validBiome().test(b) && s.biomes().contains(b) && (avoid == null || !avoid.test(b)));
 		GenerationContext sub = new GenerationContext(ctx.registryAccess(), ctx.chunkGenerator(), ctx.biomeSource(), ctx.randomState(),
 				ctx.structureTemplateManager(), ctx.seed(), at, ctx.heightAccessor(), biomes);
 		MeteoriteHeights.enterMeta();   // a meteorite part keeps AE2's surface height (C6: free-standing ones only move)

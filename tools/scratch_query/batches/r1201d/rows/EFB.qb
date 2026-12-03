@@ -121,7 +121,7 @@ sleep 15
 > forceload remove {PL1+104} {PL3+104} {PL1+296} {PL3+296}
 count \[cdevtest\] verb=under done=1 >= 9
 reject \[cdevtest\] verb=under .*done=0
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {PL1-304} {PL3-304} {PL1+304} {PL3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {PL1-304} {PL3-304} {PL1+304} {PL3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6
 shell python3 -I $INST/tools/scratch_query/efb_judge.py log logs/latest.log --box {PL1-304} {PL3-304} {PL1+304} {PL3+304} | tail -15
 ## SQ-EFB-03 (air, mounds)
 @phase long
@@ -182,7 +182,7 @@ reject \[cdevtest\] verb=under .*done=0
 > save-all flush
 sleep 10
 shell grep -E "\[earth-fill\].*mound columns" logs/latest.log | grep -v predicted | tail -5 | cut -c1-300
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {HL1-304} {HL3-304} {HL1+304} {HL3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {HL1-304} {HL3-304} {HL1+304} {HL3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py gone "$L" logs/latest.log --box {HL1-304} {HL3-304} {HL1+304} {HL3+304}
 look two kept mound starts (mound columns > 0 in their [earth-fill] line) from the side, client block or a spectator bot: an earth slope, no overhang, no stone pillar
 ## SQ-EFB-04 (air, earthless pieces)
@@ -292,7 +292,7 @@ count \[cdevtest\] verb=under done=1 >= 9
 reject \[cdevtest\] verb=under .*done=0
 > save-all flush
 sleep 10
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --id 'pyramid|igloo|jungle|camp|ruin' --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --id 'pyramid|igloo|jungle|camp|ruin' --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py gone "$L" logs/latest.log --id "camp|ruin"
 look one camp and one ruin from the side: tents and plinths sit on the ground (judge list above: their over6 0)
 ## SQ-EFB-05 (water, lakes)
@@ -355,7 +355,7 @@ reject \[cdevtest\] verb=under .*done=0
 > save-all flush
 sleep 10
 shell grep -E "\[earth-fill\].*(too wet|wet only|footprint)" logs/latest.log | grep -v predicted | tail -8 | cut -c1-300
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {RV1-304} {RV3-304} {RV1+304} {RV3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|swamp_hut|witch_hut|mangrove_pillager_tower|aquaculture|pond|fisherman' --fail deepwater --fail basewater
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {RV1-304} {RV3-304} {RV1+304} {RV3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|swamp_hut|witch_hut|mangrove_pillager_tower|aquaculture|pond|fisherman' --fail deepwater --fail basewater
 shell grep -E '\[earth-fill\].*footprint [0-9]+ water / [0-9]+ ground.*-> kept' logs/latest.log | grep -v predicted | sed -E 's/.*footprint ([0-9]+) water \/ ([0-9]+) ground.*/\1 \2/' | awk '{ if ($1 * 2 > $2 * 3) bad++; else if ($1 >= $2) mid++ } END { print "kept over 60:40: " bad+0 "; kept 50:50 to 60:40: " mid+0; exit (bad > 0) }'
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py gone "$L" logs/latest.log --box {RV1-304} {RV3-304} {RV1+304} {RV3+304}
 look RECORD the "kept 50:50 to 60:40" count from the awk line (kept at 0.5, cancelled at 0.0) in the run doc
@@ -611,7 +611,7 @@ sleep 15
 > forceload remove {DS1+104} {DS3+104} {DS1+296} {DS3+296}
 count \[cdevtest\] verb=under done=1 >= 9
 reject \[cdevtest\] verb=under .*done=0
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {DS1-304} {DS3-304} {DS1+304} {DS3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail foreign
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {DS1-304} {DS3-304} {DS1+304} {DS3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail foreign
 ## SQ-EFB-09 (earth, other grounds)
 @phase long
 @group B
@@ -766,9 +766,9 @@ sleep 15
 > forceload remove {VP1+104} {VP3+104} {VP1+296} {VP3+296}
 count \[cdevtest\] verb=under done=1 >= 9
 reject \[cdevtest\] verb=under .*done=0
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {SN1-304} {SN3-304} {SN1+304} {SN3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail foreign
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {BD1-304} {BD3-304} {BD1+304} {BD3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail foreign
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {VP1-304} {VP3-304} {VP1+304} {VP3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail foreign
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {SN1-304} {SN3-304} {SN1+304} {SN3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail foreign
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {BD1-304} {BD3-304} {BD1+304} {BD3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail foreign
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {VP1-304} {VP3-304} {VP1+304} {VP3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail foreign
 look the judge lists: badlands bases terracotta or red sand, volcanic bases stone or basalt family, snowy bases snow or dirt (base_earth against ring per start)
 ## SQ-EFB-10 (earth, the beard band)
 @group B
@@ -897,7 +897,7 @@ sleep 15
 > cdevtest under {PL1+200} {PL3+200} 6 -
 > forceload remove {PL1+104} {PL3+104} {PL1+296} {PL3+296}
 shell n=$(grep -c '\[cdevtest\] verb=under id=' logs/latest.log); echo "under start lines this boot: $n"; [ "$n" -ge 20 ]
-shell python3 -I $INST/tools/scratch_query/efb_judge.py vslog logs/latest.log
+shell python3 -I $INST/tools/scratch_query/efb_judge.py vslog logs/latest.log --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial'
 look RECORD the vslog pairs (start, logged over water / over air, probe water_max / over6) as a table in the run doc; a flag = the probe far worse than its line
 ## SQ-EFB-12 (canceled really gone)
 @group B
@@ -994,7 +994,7 @@ sleep 10
 > forceload remove {RV1-24} {RV3-64} {RV1+104} {RV3+64}
 reject \[cdevtest\] verb=under .*done=0
 shell grep -E '\[(earth-fill|meta)\].*dropped [0-9]+ of [0-9]+ parts' logs/latest.log | tail -4 | cut -c1-300
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {RV1-24} {RV3-64} {RV1+104} {RV3+64} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6 --fail basewater --fail foreign
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {RV1-24} {RV3-64} {RV1+104} {RV3+64} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6 --fail basewater --fail foreign
 look no meta part over the water (dropped parts are not in the world)
 ## SQ-EFB-17 (water reach, offline)
 @group none, offline
@@ -1201,7 +1201,7 @@ sleep 15
 > forceload remove {RV1+104} {RV3+104} {RV1+296} {RV3+296}
 count \[cdevtest\] verb=under done=1 >= 9
 reject \[cdevtest\] verb=under .*done=0
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {RV1-304} {RV3-304} {RV1+304} {RV3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|swamp_hut|witch_hut|mangrove_pillager_tower|aquaculture|pond|fisherman' --need over6 || python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {RV1-304} {RV3-304} {RV1+304} {RV3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|swamp_hut|witch_hut|mangrove_pillager_tower|aquaculture|pond|fisherman' --need basewater
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {RV1-304} {RV3-304} {RV1+304} {RV3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|swamp_hut|witch_hut|mangrove_pillager_tower|aquaculture|pond|fisherman' --need over6 || python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {RV1-304} {RV3-304} {RV1+304} {RV3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|swamp_hut|witch_hut|mangrove_pillager_tower|aquaculture|pond|fisherman' --need basewater
 ## SQ-EFB-22 (deserts still work)
 @group B, both worlds of SQ-EFB-19
 @commands in the desert and badlands squares compare the two worlds: census counts of `minecraft:village_desert`, `terralith:fortified_desert_village`, `towns_and_towers:village_badlands`, the desert and badlands outposts, `minecraft:desert_pyramid`, `betterdeserttemples:desert_temple`; `grep -c` CANCELLED per id

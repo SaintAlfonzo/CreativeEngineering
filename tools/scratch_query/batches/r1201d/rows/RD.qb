@@ -183,7 +183,7 @@ look rows/SQ-FGD-01.log, part breed: mixed pairs about half each kind, same-kind
 ## SQ-FGD-10 | Weak Stomach (from /fgdtest all, part stomach)
 @group A
 @commands fake player eats a cleaned cap, then a pack alcohol item, then (fresh) a water bottle and a Potion of Swiftness; eat a durian item, then a potion
-@pass Weak Stomach after the cap and durian; Nausea II, Poison II, Weakness II for 0:10 on alcohol and potion; nothing on water (FGD-16, FGD-17, FGD-36)
+@pass Weak Stomach after the cap and durian; Nausea I (level cap), Poison II, Weakness II for 0:10 on alcohol and potion; nothing on water (FGD-16, FGD-17, FGD-36)
 @fails `ModEffectEvents`; `#creativeengineering:food_type/drink/alcohol` contents
 @jars creativecommon creativedelight
 @from batches/r1102/b1_main.qb
@@ -2363,17 +2363,18 @@ sleep 2
 > setblock {H1+2} {H2} {H3-10} creativedelight:powdered_sugar_block
 > execute if block {H1+2} {H2} {H3-10} creativedelight:powdered_sugar_block run say PS03 placed
 > time set 18000
-> summon minecraft:zombie {H1+2}.5 {H2} {H3-10}.5 {NoAI:1b,PersistenceRequired:1b,Tags:["ps03"]}
+# 2026-12-02 fix session: peaceful difficulty (scratch default) removes a summoned zombie, and "{H3-10}.5" was the block before the sugar for a negative z: iron golem, centered by positioned
+> execute positioned {H1+2} {H2} {H3-10} run summon minecraft:iron_golem ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Tags:["ps03"]}
 sleep 2
-> execute if entity @e[type=minecraft:zombie,tag=ps03] run say PS03 zombie alive
+> execute if entity @e[type=minecraft:iron_golem,tag=ps03] run say PS03 golem alive
 sleep 18
-> data get entity @e[type=minecraft:zombie,tag=ps03,limit=1] TicksFrozen
-> data get entity @e[type=minecraft:zombie,tag=ps03,limit=1] Pos
-> kill @e[type=minecraft:zombie,tag=ps03]
+> data get entity @e[type=minecraft:iron_golem,tag=ps03,limit=1] TicksFrozen
+> data get entity @e[type=minecraft:iron_golem,tag=ps03,limit=1] Pos
+> kill @e[type=minecraft:iron_golem,tag=ps03]
 > forceload remove {H1+2} {H3-10}
 > time set 2000
 expect PS03 placed
-expect PS03 zombie alive
+expect PS03 golem alive
 expect Found no elements matching TicksFrozen|has the following entity data: 0$
 reject No entity was found
 
@@ -3225,12 +3226,16 @@ waitlog verb=tickwarp end=done ticks=160 60
 > data get block {H1+6} {H2-1} {H3+52}
 > data get block {H1+6} {H2-2} {H3+52}
 # jar B: broken with the bottle still in slot 9
+# 2026-12-02 diagnostic: r1130w2 saw the jar and the bottle but no honey in a 3 x 3 box; read the jar just before the break and the drops 4 blocks around it
+> say VTD4 jar B before the break
+> data get block {H1+9} {H2} {H3+52} inventory
 > setblock {H1+9} {H2} {H3+52} minecraft:air destroy
-sleep 3
-> zcount {H1+8} {H2} {H3+51} {H1+10} {H2+2} {H3+53}
+> cdevtest items {H1+9} {H2} {H3+52} 4 keep
+sleep 2
+> zcount {H1+5} {H2} {H3+48} {H1+13} {H2+2} {H3+56}
 waitlog \[zcount\] entities 30
-expect \[zcount\] entities .*item:minecraft:glass_bottle x1
-expect \[zcount\] entities .*item:veggiesdelight:fermented_garlic_honey x1
+expect verb=items items=\S*minecraft:glass_bottle:1\b
+expect verb=items items=\S*veggiesdelight:fermented_garlic_honey:1\b
 look jar A: the bottle and the garlic honey left through the bottom (hopper or chest holds them, the jar's slots 7 and 9 empty); jar B drops its contents including the bottle (and the jar item)
 
 ## SQ-VTD4-05 | 1.1.02 Pickling Jar (9 slots) loads in the nested Vintage with its 9 items and a 10th slot
@@ -3534,22 +3539,23 @@ capture H entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
 sleep 3
 > data get entity @e[type=minecraft:marker,tag=s1home,limit=1] Pos
 capture H entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> execute positioned {H1+55}.5 {H2} {H3-16}.5 run kill @e[type=minecraft:iron_golem,distance=..12]
+> execute positioned {H1+55} {H2} {H3-16} run kill @e[type=minecraft:iron_golem,distance=..12]
 > fill {H1+53} {H2} {H3-17} {H1+58} {H2+8} {H3-15} minecraft:air
 > fill {H1+53} {H2-1} {H3-17} {H1+58} {H2-1} {H3-15} minecraft:stone
 > setblock {H1+54} {H2-1} {H3-16} farmersdelight:rich_soil_farmland
 > setblock {H1+57} {H2-1} {H3-16} minecraft:farmland
 # judge-7b 2026-11-21: control farmland not trampled in r1120nv (scratch world gamerule unknown); mobGriefing gates mob trampling
+# 2026-12-02: "{H3-16}.5" reads -16.5, the center of block z -17, so both golems landed on the stone beside the soils; whole numbers are centered by the command. Speed 0 keeps them on the spot.
 > gamerule mobGriefing true
-> summon minecraft:iron_golem {H1+54}.5 {H2+6} {H3-16}.5 {Tags:["fdb6"]}
-> summon minecraft:iron_golem {H1+57}.5 {H2+6} {H3-16}.5 {Tags:["fdb6"]}
+> summon minecraft:iron_golem {H1+54} {H2+6} {H3-16} {Tags:["fdb6"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
+> summon minecraft:iron_golem {H1+57} {H2+6} {H3-16} {Tags:["fdb6"],PersistenceRequired:1b,Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.0d}]}
 sleep 4
 > execute if block {H1+54} {H2-1} {H3-16} farmersdelight:rich_soil_farmland run say FDB06 rich soil farmland kept
 > execute if block {H1+57} {H2-1} {H3-16} minecraft:dirt run say FDB06 control farmland trampled
-> execute positioned {H1+54}.5 {H2} {H3-16}.5 run data get entity @e[type=minecraft:iron_golem,distance=..6,sort=nearest,limit=1] Pos
-> execute positioned {H1+57}.5 {H2} {H3-16}.5 run data get entity @e[type=minecraft:iron_golem,distance=..6,sort=nearest,limit=1] Pos
+> execute positioned {H1+54} {H2} {H3-16} run data get entity @e[type=minecraft:iron_golem,distance=..6,sort=nearest,limit=1] Pos
+> execute positioned {H1+57} {H2} {H3-16} run data get entity @e[type=minecraft:iron_golem,distance=..6,sort=nearest,limit=1] Pos
 > zcount {H1+53} {H2-1} {H3-17} {H1+58} {H2+2} {H3-15}
-> execute positioned {H1+55}.5 {H2} {H3-16}.5 run kill @e[type=minecraft:iron_golem,distance=..12]
+> execute positioned {H1+55} {H2} {H3-16} run kill @e[type=minecraft:iron_golem,distance=..12]
 expect FDB06 rich soil farmland kept
 expect FDB06 control farmland trampled
 look golem Pos lines: one golem over each soil (x .5, y = H2); if the control is not trampled, the pack stops all trampling and the row proves nothing
@@ -3914,14 +3920,21 @@ bootreject (?i)fruitsdelight/(recipes|tags)\.js.*(error|exception)
 @fails Effects at 0 ticks: the redirect did not apply (grep `MangosteenCakeEffectMixin` in debug.log)
 @from batches/r1102b/s2_A.qb
 @reviewed 2026-11-16
-> setblock {H1+2} {H2} {H3+10} fruitsdelight:mangosteen_cake
-> pbot spawn fr2 {H1+2} {H2} {H3+8} minecraft:overworld survival
+# own spot (was another row's capture), so the row runs alone
+> forceload add 3000 3000 3015 3015
+sleep 3
+> setblock 3002 -60 3010 fruitsdelight:mangosteen_cake
+> pbot spawn fr2 3002 -60 3008 minecraft:overworld survival
 sleep 2
 > item replace entity fr2 weapon.mainhand with minecraft:air
 > effect clear fr2
+# 2026-12-02: peaceful refills the bot to 20 before the bite
+> difficulty easy
 > pbot hunger fr2 10
-> pbot use fr2 {H1+2} {H2} {H3+10} up
+> pbot use fr2 3002 -60 3010 up
 > cdevtest player fr2
+> difficulty peaceful
+> forceload remove 3000 3000 3015 3015
 expect verb=player name=fr2 effects=\S*farmersdelight:comfort:0:(7[4-9]\d|80\d)\b
 expect verb=player name=fr2 effects=\S*fruitsdelight:sliding:0:(7[4-9]\d|80\d)\b
 expect verb=player name=fr2 .*food=1[1-9]\b
@@ -4792,14 +4805,21 @@ expect \[zcount\] blocks .*rusticdelight:wild_cotton=
 reject \[zcount\] blocks .*rusticdelight:wild_(pale|dark)_bell_peppers
 reject Failed to place feature|Unknown|ERROR
 
-## SQ-RD-26 | Rustic wilds by climate; giant peppers rare, warm dry grassy only; none in the jungle
+## SQ-RD-26 | Rustic wilds only in warm dry grassy biomes; none in the jungle
 @phase worldgen
 @group B
-@commands New world: `/locate biome` jungle, savanna, a warm wet and a warm dry grassy biome; fly 2000 blocks in each
-@pass Wild bell peppers and coffee in warm wet, cotton in warm dry grassy, giant peppers about 1 patch per 64 chunks (rare) in warm dry grassy only; nothing from upstream's own biome modifiers (no jungle giant patches)
-@fails Upstream modifiers active: translator did not drop `forge/biome_modifier`
-@from batches/r1115/p9_b1.qb
-@reviewed 2026-11-16
+@commands New world: three crop biome tags; a jungle box counted; savanna pregenerated (33 x 33 chunks) and the save's region files counted
+@pass Wild bell peppers, coffee and cotton generate in warm dry grassy biomes only (owner, 2026-12-02): tags hold savannas and no jungle, the jungle box has none of them and no giant pepper, the pregenerated savanna has each of the three
+@fails `_worldgen/wild_crops.json` `where`; upstream modifiers active: translator did not drop `forge/biome_modifier`
+@reviewed 2026-12-02
+# rewritten 2026-12-02 (rulings R4, U5 of plan_1.3.1.md): cotton is 1 in 96 chunks (ChanceFilter), so a 9 x 9 chunk box read 0
+> cdevtest tag biome creativedelight:wild_crops/bell_pepper
+> cdevtest tag biome creativedelight:wild_crops/coffee
+> cdevtest tag biome creativedelight:wild_crops/cotton
+expect verb=tag kind=biome tag=creativedelight:wild_crops/bell_pepper n=[1-9]\d* ids=\S*minecraft:savanna
+expect verb=tag kind=biome tag=creativedelight:wild_crops/coffee n=[1-9]\d* ids=\S*minecraft:savanna
+expect verb=tag kind=biome tag=creativedelight:wild_crops/cotton n=[1-9]\d* ids=\S*minecraft:savanna
+reject verb=tag kind=biome tag=creativedelight:wild_crops/\S+ n=\d+ ids=\S*jungle
 > execute positioned 2500 70 -2500 run locate biome minecraft:jungle
 waitlog The nearest minecraft:jungle 600
 capture JG The nearest minecraft:jungle is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -4817,36 +4837,20 @@ sleep 40
 > cdevtest count {JG1-48} 50 {JG3+17} {JG1+48} 119 {JG3+48} rusticdelight:bell_pepper_red_block
 > say RD26J end
 waitlog RD26J end 300
-shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);e=any('verb=count error' in l for l in L[i:]);print(a,'totals',t,'skipped_columns',s,'error',e);bad=[b for b in sys.argv[2:] if (t.get(b[1:],0)==0 if b[0]=='+' else t.get(b[1:],0)!=0)];print('bad:',bad);sys.exit(1 if (bad or e) else 0)" RD26J +rusticdelight:wild_coffee -rusticdelight:bell_pepper_red_block
+shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);e=any('verb=count error' in l for l in L[i:]);print(a,'totals',t,'skipped_columns',s,'error',e);bad=[b for b in sys.argv[2:] if (t.get(b[1:],0)==0 if b[0]=='+' else t.get(b[1:],0)!=0)];print('bad:',bad);sys.exit(1 if (bad or e) else 0)" RD26J -rusticdelight:wild_bell_peppers -rusticdelight:wild_coffee -rusticdelight:bell_pepper_red_block
 > execute positioned -2500 70 2500 run locate biome minecraft:savanna
 waitlog The nearest minecraft:savanna 600
 capture SV The nearest minecraft:savanna is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {SV1-64} {SV3-64} {SV1+64} {SV3+64}
-sleep 60
-> say RD26S begin
-> cdevtest count {SV1-48} 56 {SV3-48} {SV1+48} 135 {SV3-17} rusticdelight:wild_cotton
-> cdevtest count {SV1-48} 56 {SV3-16} {SV1+48} 135 {SV3+16} rusticdelight:wild_cotton
-> cdevtest count {SV1-48} 56 {SV3+17} {SV1+48} 135 {SV3+48} rusticdelight:wild_cotton
-> cdevtest count {SV1-48} 56 {SV3-48} {SV1+48} 135 {SV3-17} rusticdelight:bell_pepper_red_block
-> cdevtest count {SV1-48} 56 {SV3-16} {SV1+48} 135 {SV3+16} rusticdelight:bell_pepper_red_block
-> cdevtest count {SV1-48} 56 {SV3+17} {SV1+48} 135 {SV3+48} rusticdelight:bell_pepper_red_block
-> cdevtest count {SV1-48} 56 {SV3-48} {SV1+48} 135 {SV3-17} rusticdelight:wild_coffee
-> cdevtest count {SV1-48} 56 {SV3-16} {SV1+48} 135 {SV3+16} rusticdelight:wild_coffee
-> cdevtest count {SV1-48} 56 {SV3+17} {SV1+48} 135 {SV3+48} rusticdelight:wild_coffee
-> cdevtest count {SV1-48} 56 {SV3-48} {SV1+48} 135 {SV3-17} rusticdelight:wild_bell_peppers
-> cdevtest count {SV1-48} 56 {SV3-16} {SV1+48} 135 {SV3+16} rusticdelight:wild_bell_peppers
-> cdevtest count {SV1-48} 56 {SV3+17} {SV1+48} 135 {SV3+48} rusticdelight:wild_bell_peppers
-> say RD26S end
-waitlog RD26S end 300
-shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);e=any('verb=count error' in l for l in L[i:]);print(a,'totals',t,'skipped_columns',s,'error',e);bad=[b for b in sys.argv[2:] if (t.get(b[1:],0)==0 if b[0]=='+' else t.get(b[1:],0)!=0)];print('bad:',bad);sys.exit(1 if (bad or e) else 0)" RD26S +rusticdelight:wild_cotton
-# r1124fx judge-5 (2026-11-24): the boxes were over the 262144-block count limit (error box over 262144 blocks, done=0); now z-slices of at most 97x33x80 each, sums by the shell
-> cdevtest tag biome creativedelight:wild_crops/bell_pepper
-> cdevtest tag biome creativedelight:wild_crops/coffee
-> cdevtest tag biome creativedelight:wild_crops/giant_bell_pepper
-expect verb=tag kind=biome tag=creativedelight:wild_crops/bell_pepper n=[1-9]\d* ids=\S*jungle
-reject verb=tag kind=biome tag=creativedelight:wild_crops/giant_bell_pepper n=\d+ ids=\S*jungle
+> chunky cancel
+> chunky world minecraft:overworld
+> chunky center {SV1} {SV3}
+> chunky radius 256
+> chunky start
+waitlog Task finished for minecraft:overworld 3600
+> save-all flush
+waitlog Saved the game 120
+shell python3 $INST/tools/block_census.py "$(grep -m1 '^level-name=' server.properties | cut -d= -f2)" rusticdelight:wild_cotton rusticdelight:wild_coffee rusticdelight:wild_bell_peppers --dim overworld > ../rd26.txt 2>&1; head -40 ../rd26.txt; for b in wild_cotton wild_coffee wild_bell_peppers; do grep -qE "^  rusticdelight:$b: [1-9]" ../rd26.txt || exit 1; done
 reject verb=(count|tag) done=0
-look jungle box (near 2500 -2500): wild bell peppers and wild coffee, no giant pepper; savanna box (9 x 9 chunks): wild cotton, giant peppers rare (0 or 1 patch is normal); r1102b s2's spawn jungle had wild_bell_peppers 0: a second 0 here with the bell_pepper tag naming jungle biomes is a finding
 
 ## SQ-RD-27 | crops in desert, snowy and taiga village farms (savanna and plains: SQ-RD-10)
 @phase worldgen
@@ -5788,7 +5792,9 @@ look the counts in the log line include corn (CornDelightCompat now lives in Cre
 @from batches/r1102b/s2_A.qb
 # r1120nv judge-7b: more rolls (were 3, 3, 5): a fresh farmer gets 2 random L2 trades from a pool of about a dozen, so 3 villagers missed cornbread and tortilla
 > ztrades farmer 1 12
-> ztrades farmer 2 20
+# 2026-12-02: a farmer draws 2 of the 10 L2 trades (Dynamic Villager Trades, equal weights), so 20 farmers missed the tortilla about 1 time in 80; now 80
+> ztrades farmer 2 80
+sleep 5
 > ztrades wandering 0 20
 expect \[ztrades\] farmer L1 .*24 corn_delight:corn -> 1 minecraft:emerald
 expect \[ztrades\] farmer L2 .*8 minecraft:emerald -> 8 corn_delight:cornbread

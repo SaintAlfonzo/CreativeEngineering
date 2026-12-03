@@ -3,7 +3,7 @@
 
     efb_judge.py under LOG [--box X0 Z0 X1 Z1] [--id REGEX] [--except REGEX] [--fail CHECK]... [--need CHECK]
     efb_judge.py log LOG [--box X0 Z0 X1 Z1] [--id REGEX]
-    efb_judge.py vslog LOG [--box X0 Z0 X1 Z1] [--id REGEX]
+    efb_judge.py vslog LOG [--box X0 Z0 X1 Z1] [--id REGEX] [--except REGEX]
     efb_judge.py gone LEVEL LOG [--box X0 Z0 X1 Z1] [--id REGEX]
     efb_judge.py starts LEVEL [--box X0 Z0 X1 Z1] [--id REGEX]
     efb_judge.py layouts LEVEL_A LEVEL_B [--box X0 Z0 X1 Z1] [--id REGEX]
@@ -24,7 +24,9 @@ under:  every "[cdevtest] verb=under id=..." line of /cdevtest under (Creative D
 log:    the [earth-fill] lines (generation only: "(predicted)" lines skipped), deduplicated: kept / CANCELLED by the
         first limit crossed (water, air, mound, too wet) / pruned, per structure id and in total.
 vslog:  each probed start paired with its [earth-fill] line (SQ-EFB-11); flags a start the probe finds worse than its
-        line (logged 0 over air but over6 > 0; logged 0 over water but water-below max > 2). Exit 1 on a flag.
+        line (more columns over 6 air than the line's air limit allows, so the start should have been canceled; logged 0
+        over water but water-below max > 2). Fewer over6 columns than the limit are a note. --except leaves out ids
+        earth fill never judges. Exit 1 on a flag.
 gone:   CANCELLED starts must be absent from the region files and pruned starts must hold N - K pieces (SQ-EFB-12,
         -13). Only chunks the region files hold count; exit 1 on a contradiction.
 starts: the structure starts saved in the region files: id, start chunk, piece count, surface biome of the start chunk.
@@ -212,13 +214,15 @@ def cmd_vslog(log, o):
 	for k, st in sorted(s.items()):
 		ln = e.get(k)
 		if not ln or 'outcome' not in ln: continue
+		if o['except'] and re.search(o['except'], st['id']): continue
 		rows += 1
 		flag = []
-		if ln['air'] == 0 and st['over6'] > 0: flag.append('air worse')
+		if ln['air'] == 0 and st['over6'] > ln['air_lim'] >= 0: flag.append('air worse')
 		if ln['water'] == 0 and st['watmax'] > 2: flag.append('water worse')
+		note = 'air within limit %d' % ln['air_lim'] if not flag and st['over6'] > ln['air'] else '-'
 		flagged += 1 if flag else 0
 		print('| %s | %d %d | %d / %d | %d / %d | %s |' % (st['id'], st['cx'], st['cz'], ln['water'], ln['air'], st['watmax'],
-														 st['over6'], ', '.join(flag) or '-'))
+														 st['over6'], ', '.join(flag) or note))
 	print('pairs: %d, flagged %d' % (rows, flagged))
 	return 1 if flagged or rows == 0 else 0
 

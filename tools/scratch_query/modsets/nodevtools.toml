@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# 2026-12-02: the full pack without Creative Devtools and the perfBot (which needs it), for SQ-SPF-31: a player's server
+# must boot without the dev-only jars. Row spec: nodevtools
+description = "Full pack without Creative Devtools and the perfBot (dev-only jars absent)"
+source = "pack"
+kubejs = "pack"
+config = "pack"
+default = "nodevtools"
+
+[variants.nodevtools]
+drop = ["creativedevtools-*.jar", "cdevperfbot-*.jar"]

@@ -129,6 +129,8 @@ public class CompatMixinPlugin extends GatedMixinPlugin {
 			Map.entry("SrmLookSaveMixin", List.of("snowrealmagic")),
 			Map.entry("SrmRenderMixin", List.of("snowrealmagic")),
 			// Ore Excavation undo rules (excavation/)
+			// a bleed-out death keeps its attacker (revive/BleedOut)
+			Map.entry("NumaReviveBleedOutMixin", List.of("numarevive")),
 			Map.entry("OreExcavationBlockHistoryMixin", ORE_EXCAVATION),
 			Map.entry("OreExcavationCommandUndoMixin", ORE_EXCAVATION),
 			Map.entry("OreExcavationHistoryMixin", ORE_EXCAVATION),

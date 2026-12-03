@@ -79,7 +79,11 @@ def main(argv):
 	idx = index()
 	plan, left = [], []
 	order = {p: i for i, p in enumerate(getattr(qrows, 'PHASES', ('server', 'longwait', 'worldgen', 'long')))}
-	for rid in dict.fromkeys(ids):
+	# a list line keeps only the first word, but a row id may carry a suffix ('SQ-EFB-02 (air)'): the plan needs the full id
+	by_word = {}
+	for full in idx:
+		by_word.setdefault(full.split()[0], []).append(full)
+	for rid in dict.fromkeys(full for i in ids for full in ([i] if i in idx else by_word.get(i, [i]))):
 		hit = idx.get(rid)
 		if not hit:
 			left.append((rid, 'not in any rows file'))

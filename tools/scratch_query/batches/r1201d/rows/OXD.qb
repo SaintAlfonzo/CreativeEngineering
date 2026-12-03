@@ -333,9 +333,12 @@ expect verb=rdetail id=creativeoxidation:createsplashing/iron/iron_door_exposed 
 > summon minecraft:item 4 100 198 {Item:{id:"minecraft:iron_door",Count:1b},PickupDelay:32767}
 sleep 15
 > execute positioned 4 100 194 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
-expect immersive_weathering:exposed_cut_iron
+expect has the following entity data: \{.*id: "immersive_weathering:exposed_cut_iron"
 > execute positioned 4 100 198 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
-expect immersive_weathering:exposed_iron_door
+expect has the following entity data: \{.*id: "immersive_weathering:exposed_iron_door"
+reject has the following entity data: \{.*id: "dustrial_decor:rusty_iron_door"
+> cdevtest makes rusty_iron_door
+expect verb=makes id=\S+ result=dustrial_decor:rusty_iron_door
 look Spout over a Depot fed water: Cut Iron comes out Exposed Cut Iron and an Exposed Iron Door a Weathered Iron Door, 250 mB each
 ## CQ-OXD-01 | staged textures and partial models render (OXD-07), Design n' Decor blocks included
 @group client

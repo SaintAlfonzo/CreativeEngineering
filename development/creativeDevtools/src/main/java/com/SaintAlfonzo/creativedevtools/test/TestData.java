@@ -177,7 +177,8 @@ final class TestData {
 
 	/**
 	 * Inputs of recipes whose getIngredients() is empty: vanilla smithing ({@code UpgradeRecipe} base and addition,
-	 * private fields read by SRG name) and recipes with a public {@code input} Ingredient field (IE sawmill).
+	 * private fields read by SRG name), recipes with an {@code input} Ingredient field (IE sawmill) and recipes with an
+	 * {@code inputs} array of counted ingredients (IE blueprint, printed "NxINGREDIENT").
 	 */
 	private static List<String> hiddenIngredients(Recipe<?> r) {
 		List<String> out = new ArrayList<>();
@@ -194,6 +195,11 @@ final class TestData {
 		}
 		Object g = field(r, "input");
 		if (g instanceof Ingredient ing) out.add("input:" + ingredient(ing));
+		if (field(r, "inputs") instanceof Object[] counted) {
+			for (Object in : counted) {
+				if (call(in, "getBaseIngredient") instanceof Ingredient base) out.add(call(in, "getCount") + "x" + ingredient(base));
+			}
+		}
 		return out;
 	}
 
@@ -247,13 +253,20 @@ final class TestData {
 		}
 	}
 
+	/** The named field's value, private and inherited ones included (Creative Delight's baking {@code tool}), or null. */
 	private static Object field(Object o, String name) {
-		try {
-			Field f = o.getClass().getField(name);
-			return f.get(o);
-		} catch (Throwable t) {
-			return null;
+		for (Class<?> k = o.getClass(); k != null && k != Object.class; k = k.getSuperclass()) {
+			try {
+				Field f = k.getDeclaredField(name);
+				f.setAccessible(true);
+				return f.get(o);
+			} catch (NoSuchFieldException e) {
+				// next superclass
+			} catch (Throwable t) {
+				return null;
+			}
 		}
+		return null;
 	}
 
 	/** bytype SERIALIZER: every recipe of that serializer id, then the count. */

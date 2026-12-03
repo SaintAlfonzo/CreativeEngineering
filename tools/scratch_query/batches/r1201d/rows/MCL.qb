@@ -93,11 +93,12 @@ edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-co
 restart
 
 ## SQ-MCL-05 | forced level 2: no new monster more than 32 blocks above or below the player
-@group A
+@group B
 @commands `mobCapForceLevel 2`, player on the surface over deep caves, wait 2 min, `/execute as @e[type=#forge:monsters,distance=..128] run data get entity @s Pos[1]`
 @pass No new monster more than 32 blocks above or below the player
 @fails Deep cave spawns: band mixin did not apply
 @from batches/r1031/b1_gameplay.qb
+# 2026-12-02 fix session: group A is flat (no caves, every monster at the surface): group B world, bot in creative so the drop from y 120 does not kill it
 # r1118 R4 A2 (2026-11-18): [perf] mobCapForceLevel = 2 needs a boot (a running server does not reload it): edit and
 # restart in the row, back to -1 at the end; PL is located here (it came from a setup row that was not migrated)
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml perf mobCapForceLevel 2
@@ -105,7 +106,7 @@ restart
 > locate biome minecraft:plains
 waitlog nearest minecraft:plains is at 120
 capture PL nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> pbot spawn qm {PL1} 120 {PL3} minecraft:overworld survival
+> pbot spawn qm {PL1} 120 {PL3} minecraft:overworld creative
 # fresh boot: nothing spawns near a just-joined bot for about 2.5 min (2026-10-31): wait it out
 sleep 160
 > time set 18000

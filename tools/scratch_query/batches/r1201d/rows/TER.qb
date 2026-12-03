@@ -10,6 +10,7 @@
 @@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat development/creativeWorldgen/src/main/resources/data/creativeworldgen development/creativeWorldgen/src/main/resources/packs development/creativeWorldgen/src/main/resources/kubejs_startup/creativeworldgen kubejs/data/creativeworldgen kubejs/generation_scripts/worldgen kubejs/data/tectonic kubejs/data/philipsruins kubejs/data/terralith
 @@owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java
 @@prep A: level-type=minecraft:normal generate-structures=true level-seed=8675309
+@@prep toml creativeworldgen-common.toml worldgen.meta_structures log true
 @@text
 @@text Creative Common built (compileJava); installed 2026-10-30 17:06 with the meta batch below (SQ-META31): `TemplateTrim#trimAir` + tag `template_trim/air`, `EarthFill`
 @@text `beardFootprint` (default off), `OceanGeodes` `floorPatch` (OFF / CUT / SWAP, default SWAP). Data: `kubejs/server_scripts/worldgen/terrain_adaptation.js`
@@ -79,9 +80,12 @@ waitlog nearest minecraft:windswept_hills is at 300
 capture HL is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > tp qa {HL1} 200 {HL3+180}
 sleep 25
+# 2026-12-02: no anchor of meta/ruin_cluster lists windswept_hills, so /place failed; fixed in Creative Worldgen (PlaceCommandMetaMixin); the meta log prints the reason of any other failure
 > execute positioned {HL1} 120 {HL3+120} run place structure philipsruins:level_three_ruins
 > execute positioned {HL1+80} 120 {HL3+120} run place structure philipsruins:level_three_ruins
 > execute positioned {HL1} 120 {HL3+240} run place structure creativeworldgen:meta/ruin_cluster
+sleep 5
+shell grep -hF "[meta-structures]" logs/latest.log | grep -F ruin_cluster | tail -3 | cut -c1-400; true
 reject (?i)failed to place
 look no grass slab around the walls; the large-ruins cluster looks the same (ST-302)
 

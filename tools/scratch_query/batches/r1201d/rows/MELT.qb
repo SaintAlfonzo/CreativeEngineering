@@ -1796,7 +1796,9 @@ sleep 3
 > execute unless entity m23 run pbot spawn m23 2416 -60 2026 minecraft:overworld survival
 sleep 3
 > setblock 2405 -61 2005 salt:salt_block
-> setblock 2406 -61 2005 minecraft:ice
+# 2026-12-02 fix session: the ice-made water dissolved the salt (intended since 64ea788ce) before the snow cells melted, as in SQ-MELT-01; ice gets its own salt cell
+> setblock 2411 -61 2015 salt:salt_block
+> setblock 2412 -61 2015 minecraft:ice
 > setblock 2404 -61 2005 minecraft:snow_block
 > setblock 2405 -61 2006 minecraft:snow[layers=3]
 > setblock 2420 -62 2005 minecraft:stone
@@ -1808,7 +1810,7 @@ reject ^(?!.*Error parsing recipe).*(Unknown (item|block|block type|entity)|Inco
 > gamerule randomTickSpeed 1000
 sleep 120
 > gamerule randomTickSpeed 3
-> execute if block 2406 -61 2005 minecraft:water[level=0] run say SQ-MELT-23-salt_ice_water
+> execute if block 2412 -61 2015 minecraft:water[level=0] run say SQ-MELT-23-salt_ice_water
 > execute if block 2404 -61 2005 minecraft:air run say SQ-MELT-23-salt_snowblock_air
 > execute if block 2405 -61 2006 minecraft:air run say SQ-MELT-23-salt_layer_air
 > execute if block 2405 -61 2005 salt:salt_block run say SQ-MELT-23-salt_kept

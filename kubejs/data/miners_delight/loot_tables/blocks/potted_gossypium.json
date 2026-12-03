@@ -4,13 +4,16 @@
     {
       "rolls": 1,
       "entries": [
-        {
-          "type": "minecraft:group",
-          "children": [
-            { "type": "minecraft:item", "name": "minecraft:flower_pot" },
-            { "type": "minecraft:item", "name": "miners_delight:gossypium" }
-          ]
-        }
+        { "type": "minecraft:item", "name": "minecraft:flower_pot" }
+      ],
+      "conditions": [
+        { "condition": "minecraft:survives_explosion" }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "minecraft:item", "name": "miners_delight:gossypium" }
       ],
       "conditions": [
         { "condition": "minecraft:survives_explosion" }

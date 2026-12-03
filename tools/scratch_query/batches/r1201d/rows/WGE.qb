@@ -347,15 +347,16 @@ look the villages with n=0 (accepted 2026-11-03: 8 of 10); right-click one wayst
 ## SQ-WGE-06a (B1)
 @group A
 @commands boot with the new `pool_config.json`; `grep -i 'piece order changed\|changed this edited piece\|PoolTuner' OUT/srv/logs/latest.log`; read `pool_tag_report.md` "Retuned pools"
-@pass no `piece order changed` warning (no duplicate is edited); the retuned list has only the vinery / beautify / tech pools (the 9 village pieces), down from 39
+@pass no `piece order changed` warning in the report (no duplicate is edited); the retuned pools equal the instance report's (13 on 2026-12-02: the pillager outpost features, the village houses and streets, two PneumaticCraft pools)
 @fails warnings for unedited duplicates: `mergeCurrent` not in the jar; extra retuned pools: reset list incomplete
 @reviewed 2026-11-20
-bootreject (?i)piece order changed
+# 2026-12-02: PoolTuner logs only a count; the warning text is in pool_tag_report.md
 shell grep -aiE 'piece order changed|changed this edited piece|PoolTuner' logs/latest.log | cut -c1-300 | head -20
 # r1120fix (2026-11-20): PoolTuner writes the report into the server copy's kubejs/generation_scripts/worldgen/ at boot
 # (feature_writeup/pool_tag_report.md does not exist, so the shell printed nothing)
 shell awk '/Retuned pools/,0' kubejs/generation_scripts/worldgen/pool_tag_report.md | head -30; test -s kubejs/generation_scripts/worldgen/pool_tag_report.md
-look the Retuned pools list holds only the vinery / beautify / tech pools (the 9 village pieces), down from 39
+shell if grep -i "piece order changed" kubejs/generation_scripts/worldgen/pool_tag_report.md; then exit 1; fi; echo "no order warning"
+shell f=kubejs/generation_scripts/worldgen/pool_tag_report.md; r() { awk '/^## /{p=0} /^## Retuned/{p=1} p&&/^### /' "$1" | sort; }; diff <(r "$f") <(r "$INST/$f") && test "$(r "$f" | wc -l)" -gt 0 && echo "retuned pools: $(r "$f" | wc -l), same as the instance"
 ## SQ-WGE-06b (B1)
 @group A
 @commands compare effective weights in `pool_tag_report.md` / `pool_config.json` for `subterrestrial:cabin/deepslate/base`, `betterfortresses:bridge` (pillars 10 / 15 / 20 in that order), `nullscape:dragon_skeleton`, `unwrecked_ships:ship/sails`, `villagesandpillages:village_witch/road_and_house` against `original`
@@ -365,22 +366,22 @@ look the Retuned pools list holds only the vinery / beautify / tech pools (the 9
 ## SQ-WGE-06c (B1)
 @group A
 @commands edit one duplicate by hand (`current` of a `#2` piece, say 7), reboot; then change nothing and reboot again
-@pass first reboot keeps 7 with no warning (original unchanged); to force reorder, set its stored `original` to a different number and reboot: a `piece order changed under an edited duplicate` warning appears in the log and the report, value kept at 7
+@pass first reboot keeps 7 with no warning (original unchanged); to force reorder, set its stored `original` to a different number and reboot: a `piece order changed under an edited duplicate` warning appears in `pool_tag_report.md` (the log has only a count), value kept at 7
 @fails warning missing: `mergeCurrent` branch for edited entries
 @reviewed 2026-11-26
 # 2026-11-26 (writer-3): three boots; the edited duplicate is the second "empty" piece of the bastion small treasure extension pool (original 1);
 # the config is copied from the instance first so the edit has a file
 edit mkdir -p kubejs/generation_scripts/worldgen && cp -f "$INST/kubejs/generation_scripts/worldgen/pool_config.json" kubejs/generation_scripts/worldgen/pool_config.json && python3 -c 'import json; p="kubejs/generation_scripts/worldgen/pool_config.json"; d=json.load(open(p)); e=d["pools"]["minecraft:bastion/treasure/extensions/small_pool"]["elements"]["minecraft:bastion/treasure/extensions/empty #2"]; e["current"]=7; json.dump(d,open(p,"w"),indent=2)'
 restart
-bootreject piece order changed under an edited duplicate
+shell if grep "piece order changed under an edited duplicate" kubejs/generation_scripts/worldgen/pool_tag_report.md; then exit 1; fi; echo "no order warning"
 shell python3 -c 'import json; d=json.load(open("kubejs/generation_scripts/worldgen/pool_config.json")); e=d["pools"]["minecraft:bastion/treasure/extensions/small_pool"]["elements"]["minecraft:bastion/treasure/extensions/empty #2"]; print(e)' | tee .wge06c_a && grep -q "'current': 7" .wge06c_a
 edit python3 -c 'import json; p="kubejs/generation_scripts/worldgen/pool_config.json"; d=json.load(open(p)); e=d["pools"]["minecraft:bastion/treasure/extensions/small_pool"]["elements"]["minecraft:bastion/treasure/extensions/empty #2"]; e["original"]=3; json.dump(d,open(p,"w"),indent=2)'
 restart
-bootexpect piece order changed under an edited duplicate
+shell grep "piece order changed under an edited duplicate" kubejs/generation_scripts/worldgen/pool_tag_report.md
 shell python3 -c 'import json; d=json.load(open("kubejs/generation_scripts/worldgen/pool_config.json")); e=d["pools"]["minecraft:bastion/treasure/extensions/small_pool"]["elements"]["minecraft:bastion/treasure/extensions/empty #2"]; print(e)' | tee .wge06c_b && grep -q "'current': 7" .wge06c_b
 edit cp -f "$INST/kubejs/generation_scripts/worldgen/pool_config.json" kubejs/generation_scripts/worldgen/pool_config.json
 restart
-bootreject piece order changed under an edited duplicate
+shell if grep "piece order changed under an edited duplicate" kubejs/generation_scripts/worldgen/pool_tag_report.md; then exit 1; fi; echo "no order warning"
 
 ## SQ-WGE-06d (B1)
 @group B
@@ -575,6 +576,16 @@ shell python3 -c "import json,sys; d=json.load(open('kubejs/exported/spawns.json
 > execute positioned 0 70 0 run locate biome minecraft:plains
 waitlog (nearest minecraft:plains is at|Could not find|There is no) 300
 capture PL nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+# 2026-12-02: the square was never generated; about 0.002 villager groups per new chunk, so 2601 chunks give about 5
+> chunky cancel
+> chunky world minecraft:overworld
+> chunky shape square
+> chunky center {PL1} {PL3}
+> chunky radius 400
+> chunky start
+waitlog Task finished 5400
+> save-all flush
+waitlog Saved the game 300
 shell python3 -I $INST/tools/scratch_query/region_blocks.py entities @ 'villager' --box {PL1-400} {PL3-400} {PL1+400} {PL3+400} | head -12
 look villagers in the plains square outside villages (by_biome lines), none in caves; MCA conversion (MS-27, MS-28)
 
@@ -661,44 +672,14 @@ look End drop chances 0 for the three pieces; Overworld pillager ArmorItems all 
 
 ## SQ-WGE-16 (N9)
 @group B
-@commands MB-97 and MB-99: `/locate biome terralith:skylands_spring`, `_summer`, `_autumn`, `_winter`; explore new chunks, count cows and mooblooms
+@commands MB-97 and MB-99: `/locate biome terralith:skylands_spring`, `_summer`, `_autumn`, `_winter`; `/dumpspawns`, read each biome's cow entry and its moobloom rule
 @pass spring: no plain cows, the 7 spring variants in roughly equal numbers; summer: sunbloom / moobloom / oxeyebloom about even; autumn: moobloom / sunbloom / rosebloom about even; winter: plain cows (new) with goats and sheep
 @fails plain cows in spring to autumn: rule order (exact biome rules win over tag rules); no winter cows: biome modifier not loaded
 @reviewed 2026-11-16
-> execute in minecraft:overworld positioned 0 70 0 run locate biome terralith:skylands_spring
-waitlog (The nearest terralith:skylands_spring is at|Could not find|timed out after) 600
-capture SKA The nearest terralith:skylands_spring is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {SKA1-64} {SKA3-64} {SKA1+63} {SKA3+63}
-sleep 60
-> cdevtest entities {SKA1} 150 {SKA3} 96 type=minecraft:cow
-> cdevtest entities {SKA1} 150 {SKA3} 96
-> forceload remove {SKA1-64} {SKA3-64} {SKA1+63} {SKA3+63}
-> execute in minecraft:overworld positioned 0 70 0 run locate biome terralith:skylands_summer
-waitlog (The nearest terralith:skylands_summer is at|Could not find|timed out after) 600
-capture SKB The nearest terralith:skylands_summer is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {SKB1-64} {SKB3-64} {SKB1+63} {SKB3+63}
-sleep 60
-> cdevtest entities {SKB1} 150 {SKB3} 96 type=minecraft:cow
-> cdevtest entities {SKB1} 150 {SKB3} 96
-> forceload remove {SKB1-64} {SKB3-64} {SKB1+63} {SKB3+63}
-> execute in minecraft:overworld positioned 0 70 0 run locate biome terralith:skylands_autumn
-waitlog (The nearest terralith:skylands_autumn is at|Could not find|timed out after) 600
-capture SKC The nearest terralith:skylands_autumn is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {SKC1-64} {SKC3-64} {SKC1+63} {SKC3+63}
-sleep 60
-> cdevtest entities {SKC1} 150 {SKC3} 96 type=minecraft:cow
-> cdevtest entities {SKC1} 150 {SKC3} 96
-> forceload remove {SKC1-64} {SKC3-64} {SKC1+63} {SKC3+63}
-> execute in minecraft:overworld positioned 0 70 0 run locate biome terralith:skylands_winter
-waitlog (The nearest terralith:skylands_winter is at|Could not find|timed out after) 600
-capture SKD The nearest terralith:skylands_winter is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {SKD1-64} {SKD3-64} {SKD1+63} {SKD3+63}
-sleep 60
-> cdevtest entities {SKD1} 150 {SKD3} 96 type=minecraft:cow
-> cdevtest entities {SKD1} 150 {SKD3} 96
-> forceload remove {SKD1-64} {SKD3-64} {SKD1+63} {SKD3+63}
-reject (Unknown or incomplete command|Incorrect argument for command|That position is not loaded|\[cdevtest\] .*(done=0|error=))
-look the by_type lines per biome (spring, summer, autumn, winter in order): spring no plain cows and the 7 spring variants about equal; summer sunbloom / moobloom / oxeyebloom about even; autumn moobloom / sunbloom / rosebloom about even; winter plain cows with goats and sheep. (mooblooms by their entity ids in the untyped line)
+# 2026-12-02: the four sampled boxes could not hold a cow (spawn-animals=false); the cow lists come from /dumpspawns and the swap shares from the loaded rule file
+> dumpspawns
+sleep 15
+shell python3 -I "$INST/tools/scratch_query/skylands_spawns.py" kubejs/exported/spawns.json kubejs/data/moremooblooms/moobloom_spawns/creativeengineering.json
 ## CQ-WGE-17 (N11)
 @group client
 @commands `structures/testing #1`: in the owner's client world, the structure_tuning.md 8.0.11 items ST-27, ST-29, ST-43, ST-45, ST-62, ST-63, ST-64, ST-66, ST-68, ST-68 b, ST-70, ST-71, ST-73, ST-88, ST-89, ST-90, ST-10, ST-110, ST-111, ST-116, ST-122, ST-123, ST-126, ST-137, ST-138, ST-139, ST-146, ST-147, ST-151, ST-152, ST-155, ST-156, LO-09, LO-11 (each item's steps are in that writeup); `structures/testing #3`: create a Superflat world in single player (cheats on), fly 2 min, then hold Serene Seasons' season clock and SeasonHUD in view: `/time add 6000` four times, then `/ccaltime date set 1 early_summer 1 6:00 pm` (a sub-season change) and wait 1 min

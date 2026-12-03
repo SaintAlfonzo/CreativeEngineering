@@ -35,6 +35,37 @@ console.log('Hello! The metal base event has started!')
 const R = global.NCH.forPack('creativeengineering')
 var i = global.item;
 
+// ---------- Remove recipes whose output is a removed item (/recipescan output refs, SQ-FCB-01) ----------
+R.bulk('remove', [
+	[{ id: 'createaddition:crafting/electrum_ingot' }, e],
+	[{ id: 'createaddition:crafting/electrum_nugget' }, e],
+	[{ id: 'createaddition:rolling/electrum_ingot' }, e],
+	[{ id: 'createaddition:rolling/electrum_plate' }, e],
+	[{ id: 'createdeco:netherite_nugget_from_netherite_ingot' }, e],
+	[{ id: 'vintageimprovements:rolling/aluminum_ingot' }, e],
+	[{ id: 'vintageimprovements:rolling/andesite_alloy' }, e],
+	[{ id: 'vintageimprovements:pressing/andesite_alloy' }, e],
+	[{ id: 'vintageimprovements:rolling/andesite_plate' }, e],
+	[{ id: 'vintageimprovements:coiling/blaze_rod' }, e],
+	[{ id: 'vintageimprovements:rolling/brass_plate' }, e],
+	[{ id: 'vintageimprovements:rolling/cast_iron_plate' }, e],
+	[{ id: 'vintageimprovements:rolling/constantan_ingot' }, e],
+	[{ id: 'vintageimprovements:rolling/lead_ingot' }, e],
+	[{ id: 'vintageimprovements:rolling/netherite_plate' }, e],
+	[{ id: 'vintageimprovements:rolling/netherite_rod' }, e],
+	[{ id: 'vintageimprovements:rolling/nickel_ingot' }, e],
+	[{ id: 'vintageimprovements:rolling/refined_radiance' }, e],
+	[{ id: 'vintageimprovements:pressing/refined_radiance' }, e],
+	[{ id: 'vintageimprovements:rolling/refined_radiance_plate' }, e],
+	[{ id: 'vintageimprovements:rolling/shadow_steel' }, e],
+	[{ id: 'vintageimprovements:pressing/shadow_steel' }, e],
+	[{ id: 'vintageimprovements:rolling/shadow_steel_plate' }, e],
+	[{ id: 'vintageimprovements:rolling/silver_ingot' }, e],
+	[{ id: 'vintageimprovements:rolling/steel_ingot' }, e],
+	[{ id: 'vintageimprovements:rolling/steel_plate' }, e],
+	[{ id: 'vintageimprovements:rolling/uranium_ingot' }, e],
+]);
+
 // ############################## Copper ##############################
 
 // ---------- Remove duplicate/unfinished recipes ----------

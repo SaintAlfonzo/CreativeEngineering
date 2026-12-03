@@ -71,7 +71,7 @@ final class TestWorld {
 		TestCommand.add("use", TestWorld::use, "sneak");
 		TestCommand.add("useair", TestWorld::useAir, "sneak");
 		TestCommand.add("break", TestWorld::breakBlock, "keep", "sneak");
-		TestCommand.add("kill", TestWorld::kill, "keep", "fire");
+		TestCommand.add("kill", TestWorld::kill, "keep", "fire", "clearfx");
 		TestCommand.add("loot", TestWorld::loot);
 		TestCommand.add("player", TestWorld::player);
 		TestCommand.add("chunk", TestWorld::chunk);
@@ -488,14 +488,15 @@ final class TestWorld {
 		sumDrops(c, level, pos, 3, c.args.flag("keep"), "drops");
 	}
 
-	/** kill X Y Z TYPE [n=1] [held=ITEM] [as=NAME] [fire] [keep]: summons N mobs one at a time (as /summon does) and a
-	 * player attack of 1000 kills each (fire: burning first); drops within 4 blocks summed. */
+	/** kill X Y Z TYPE [n=1] [held=ITEM] [as=NAME] [fire] [clearfx] [keep]: summons N mobs one at a time (as /summon does) and
+	 * a player attack of 1000 kills each (fire: burning first; clearfx: spawn effects removed first, for mobs that spawn
+	 * immune such as the Snatcher); drops within 4 blocks summed. */
 	private static void kill(TestCtx c) {
 		ServerLevel level = c.level();
 		BlockPos pos = c.pos("pos");
 		ResourceLocation type = TestCtx.id(c.args.word("type"));
 		c.args.end();
-		c.args.checkOpts("dim", "n", "held", "as", "fire", "keep");
+		c.args.checkOpts("dim", "n", "held", "as", "fire", "clearfx", "keep");
 		TestCtx.loaded(level, pos);
 		EntityType<?> et = ForgeRegistries.ENTITY_TYPES.getValue(type);
 		if (et == null || !ForgeRegistries.ENTITY_TYPES.containsKey(type)) throw new TestArgs.Bad("no such entity " + type);
@@ -511,6 +512,7 @@ final class TestWorld {
 			le.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0f, 0f);
 			if (le instanceof Mob mob) mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.COMMAND, null, null);
 			level.addFreshEntity(le);
+			if (c.args.flag("clearfx")) le.removeAllEffects();
 			if (c.args.flag("fire")) le.setSecondsOnFire(10);
 			le.hurt(DamageSource.playerAttack(p), 1000f);
 			if (!le.isAlive()) killed++;

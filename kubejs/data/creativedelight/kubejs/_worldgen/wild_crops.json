@@ -218,7 +218,7 @@
 		},
 		"bell_pepper": {
 			"label": "Bell Pepper",
-			"where": ["warm wet !cliff"],
+			"where": ["warm dry grassy"],
 			"features": ["rusticdelight:wild_bell_peppers_placed"]
 		},
 		"giant_bell_pepper": {
@@ -230,7 +230,7 @@
 		},
 		"coffee": {
 			"label": "Coffee (Rustic Delight)",
-			"where": ["warm wet !cliff"],
+			"where": ["warm dry grassy"],
 			"features": ["rusticdelight:wild_coffee_placed"],
 			"disable_modifiers": ["farmersrespite:coffee_bush"],
 			"notes": "farmersrespite:coffee_bush is the Basalt Deltas spawn of Farmer's Respite's coffee; switched off."

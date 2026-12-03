@@ -34,7 +34,7 @@
 //                   (`_manual_only`) plus one assembly on base (bread, stick, bread unless given)
 //                   skewer ({ raw, cooked, ... }): one whole skewer line, raw to cooked (below, at the function)
 //                   assemble (base, steps, food, loops): the sequenced assembly alone. A step is an ingredient
-//                   or an array of choices (deploy), { fill: Fluid.of(...) } (spout) or { press: true } (press)
+//                   or an array of choices (deploy), { fill: Fluid.of(...) or R.createFluidTag(...) } (spout) or { press: true } (press)
 //   golden          goldenGild (food, golden, gold)   food in a ring of 8 gold; heated mixer + 6; Arc Furnace + 5
 //                   goldenEnchant (golden, gilded) assembly: gold ingot, 125 mB liquid XP, press, 8 loops
 //   oven parts      F.slot(id, count), F.ware.sheet / pie / cake / muffin / dish, F.SWEET for one-off oven recipes
@@ -223,10 +223,18 @@ global.CD.food = function (e) {
 			if (!Platform.isLoaded('create')) return
 			var key = incKey(output)
 			var inc = R.incomplete(key)
+			// A filling step for a fluid tag, as JSON: fluid tags are not bound yet on the first recipe load, so a kubejs-create
+			// step with a tag reads as the empty fluid there and NCH skips the whole assembly (it came back after a /reload).
+			var fillTag = fluid => JsonIO.parseRaw(JSON.stringify({
+				type: 'create:filling',
+				ingredients: [{ item: String(inc) }, { fluidTag: String(fluid.fluidTag), amount: Number(fluid.amount) }],
+				results: [{ item: String(inc) }]
+			}))
 			var seq = steps.map(s => {
 				// An array step is a choice of items (deploy). Test it first: arrays have Array.prototype.fill
 				if (Array.isArray(s)) return e.recipes.create.deploying(inc, [inc, Ingredient.of(s)])
 				if (s && s.press) return e.recipes.create.pressing(inc, inc)
+				if (s && s.fill && s.fill.fluidTag) return fillTag(s.fill)
 				if (s && s.fill) return e.recipes.create.filling(inc, [inc, s.fill])
 				return e.recipes.create.deploying(inc, [inc, Ingredient.of(s)])
 			})

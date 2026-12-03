@@ -134,6 +134,12 @@ bootreject (?i)(FallingBlockHold|ProtoChunkTicksFalling|HolderReferenceUnbound).
 @pass moss spreads as the baseline; vine and monster box rows as their pass text
 @fails `MossTint` / `VineShearing` subscribers on the wrong mod bus; config read from the old class
 @from batches/r1106spf/b1.qb
+# 2026-12-02 fix session: the r1106spf boot 0 fixture is not part of a drive: the row places its moss patch, then ticks it
+> forceload add -48 -48 -32 -32
+sleep 2
+> fill -40 -61 -40 -38 -61 -38 minecraft:moss_block
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done ticks=200 60
 > execute if block -39 -61 -39 minecraft:moss_block
 expect Test passed
 look moss tint is client-only (CQ-SPF-01); vine and monster box: SQ-VS / SQ-MBX rows of this boot
@@ -297,6 +303,7 @@ look the two `[time]` lines of `ccaltime date`: the world day moved by 2 days af
 @draft no batch holds this row yet
 ## SQ-SPF-31 | Devtools absent
 @group A
+@modset nodevtools
 @commands Devtools absent: restart boot 1 without `creativedevtools-*.jar`
 @pass boots; `/dumpall` and `/cdevgen` unknown; no ERROR naming `creativedevtools`; removed items still lose their tags
 @fails a Common or Compat class still imports a Devtools probe (hook not used)
@@ -366,6 +373,13 @@ look new jars: bridge line logged by creativemagic, one fluid in the tag
 @fails see each row
 @from batches/r1106spf/b1.qb
 @reviewed 2026-11-16
+# 2026-12-02 fix session: boot 0 fixture not part of a drive: the row fills the chest itself (current ids; the old-id swap is SQ-UPG)
+> forceload add -24 -24 -16 -16
+sleep 2
+> execute unless entity qa run pbot spawn qa -20 -60 -24 minecraft:overworld survival
+sleep 2
+> setblock -20 -60 -20 minecraft:chest[facing=north]
+> data merge block -20 -60 -20 {Items:[{Slot:0b,id:"creativeequipment:copper_shield",Count:1b},{Slot:1b,id:"sophisticatedbackpacks:backpack",Count:1b,tag:{clothColor:13394234,borderColor:6434330}}]}
 > data get block -20 -60 -20 Items
 expect creativeequipment:copper_shield
 expect clothColor
@@ -397,12 +411,16 @@ sleep 2
 > pbot spawn qa -10 -60 -40 minecraft:overworld survival
 sleep 3
 > pbot hold qa creativedelight:wooden_water_bucket
-> pbot use qa -10 -61 -42 up
+# 2026-12-02 fix session: buckets place through the air use with the player's aim, which `pbot use` never does (F2-D1 a): aim at the ground 2 blocks north, then useair
+> tp qa -9.5 -60 -39.5 180 39
 sleep 1
-> execute if block -10 -60 -42 minecraft:water
+> cdevtest useair as=qa
+sleep 1
+> execute if block -10 -60 -42 minecraft:water run say SPF51 water placed
+expect SPF51 water placed
 > data get entity qa SelectedItem
 > pbot hold qa creativedelight:wooden_bucket
-> pbot use qa -10 -60 -42 up
+> cdevtest useair as=qa
 sleep 1
 > data get entity qa SelectedItem
 > cdevtest makes creativedelight:wooden_bucket
@@ -772,6 +790,17 @@ reject \[cdevtest\] verb=\S+ .*error=
 @pass old note and label keep text and color; new ones place on the surface rules of SQ-LBS
 @fails Labels built 2026-11-04 against the pre-swap Common (only matters if it imports Common)
 @from batches/r1106spf/b1.qb
+# 2026-12-02 fix session: boot 0 fixture not part of a drive: the row places the chests, a note and a label itself
+> forceload add -24 -24 -16 -16
+sleep 2
+> execute unless entity qa run pbot spawn qa -20 -60 -24 minecraft:overworld survival
+sleep 2
+> setblock -20 -60 -20 minecraft:chest[facing=north]
+> setblock -17 -60 -20 minecraft:chest[facing=north]
+> pbot hold qa creative_labels:sticky_note
+> pbot use qa -20 -60 -20 north
+> pbot hold qa creative_labels:label
+> pbot use qa -20 -60 -20 north
 > data get block -20 -60 -19
 > data get block -17 -61 -22
 > execute as @e[type=creative_labels:label] run data get entity @s

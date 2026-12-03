@@ -68,6 +68,9 @@ reject (?i)\[pottest\] .*ClassCastException
 @fails `beautify:hanging_pot` drops only the pot without `toggle`: old probe copied (r1103 broke an empty pot after plant, take back, plant, take back); another holder eating the plant: new finding in flower_pots.md 3
 @from batches/r1102b/s3_A.qb
 @reviewed 2026-11-20
+# 2026-12-02 fix session: qrun releases SQ-POT-02's forceload before this row (briefs/plan131_scratch_rulings_diagnoses.md F3), so every drop read empty: own forceload
+> forceload add 290 290 350 310
+sleep 5
 > pottest all
 waitlog \[pottest\] INFO PP-DONE 900
 # r1120fix (2026-11-20): floralench:large_pot drops the filled pot item with the plant kept inside it
