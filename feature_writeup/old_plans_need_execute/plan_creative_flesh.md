@@ -51,7 +51,7 @@ Rows moved into this plan 2026-12-01 (they had no plan): `mob-and-block-tweaks #
 Flesh Block on lava), `worldgen/biomes #13` (Eyebulb animation), `worldgen/biomes #14` (do porous flesh and tendons grow flesh
 tendons).
 
-Decisions waiting on the owner: none that block a build. Conflicts to settle before the owner's "flesh 2.0" notes are built are in Part B.
+Decisions waiting on the owner: none that block D8 to D12 beyond E1. The "flesh 2.0" and "flesh notes" work moved to [plan_flesh_2.md](../plan_flesh_2.md) 2026-12-02 (B3).
 
 # Part A: Creative Flesh
 
@@ -1023,23 +1023,7 @@ The ATLauncher instance `CEPortTesting` (Forge 43.3.9) now loads the unedited Fl
 | `gameplay/blockrunner #8` | none | Heap flesh walk speeds (Entrails joins, Part F 3.7) |
 | `largecontent/mod-additions #44` | none | Hostile Delight item removal; Frozen Flesh (Part A R55, test HTD-32) |
 
-## B3. Owner notes not yet taken in: "flesh 2.0" (scratchpad, 2026-12-01)
+## B3. Flesh 2.0 and flesh notes (moved 2026-12-02)
 
-Recorded as written; no intake yet (skill `intake` runs before anything is built). Nothing here is ruled or planned.
-
-- Entrails as a passable block: honey-like slowdown, inside-texture rendering on faces and crossed planes, scrolling overlay (direction follows movement), crouch to sink and jump to rise while fully inside, gravity unchanged otherwise, mobs do not path through, falling through slows and reduces fall damage by speed (single block stops fall damage without bounce; a following block continues the calculation; a solid block deals the damage), horizontal momentum (elytra) too, every value configurable.
-- Bile: a fluid that spawns as a block in the Heap, acid damage; some FTH mobs spit bile.
-- Crimson mosquitos in the Heap.
-- Huge bone pillars and more bone features.
-
-Conflicts and overlaps to rule at intake:
-
-| Note | Meets | Question |
-|---|---|---|
-| Passable Entrails | Part F 3.7 / R11: Entrails takes Porous Flesh's block values (hand-breakable, wall slide, very_sticky tier, jump factor 0.5, slab, stairs, vertical slab, veins and globs in worldgen) | Replace the solid block, add a second passable block, or make only the veins and globs passable; the slab, stairs and vertical slab have no passable form |
-| Passable Entrails | Part F F5.10 (floating Big Incubators) and worldgen globs inside flesh | Globs are inside flesh and never touch air, so only veins on surfaces matter |
-| Bile fluid | Part A 6.3 (Bile Gland stays) and B-g (Biomancy acid: orifices make unlimited sources, Corrosive ignores hurt immunity); `tooling/scratch-1115-follow-ups #18` | One acid system or two; Biomancy bile and acid are D8's containment topic |
-| FTH mobs spit bile | Part F 3.3 (no infection effect) and the mob roster | A new attack on kept mobs; which ones |
-| Bone pillars | Heap Ancient Remains (`corpses #7`), Part A bone items | Same bone-item loot set or new |
-| Mosquitos | Part F R5 and the spawn pool | A new mob, so needs its own plan rows |
-
+Taken in 2026-12-02: [design_flesh_2.md](../design_flesh_2.md) holds the notes, intake table and rulings FL1 to FL23;
+[plan_flesh_2.md](../plan_flesh_2.md) orders the rows.
