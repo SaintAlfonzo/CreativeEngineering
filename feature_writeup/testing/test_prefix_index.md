@@ -99,6 +99,7 @@ same pass as the renames.
 | `CR-` | [crops.md](../crops.md) |  | briefs/farming_crops.md, briefs/farming_wild-crops.md |  |
 | `CRN-` | [archive/carnivore.md](../archive/carnivore.md) |  |  |  |
 | `CS-` | [curios_slots.md](../curios_slots.md) | CQ-CS (1), SQ-CS (8) |  |  |
+| `CSW-` | [cold_sweat.md](../cold_sweat.md) |  |  | integration report only; nothing built |
 | `CT-` | [plan_creative_tips.md](../old_plans_need_execute/plan_creative_tips.md) |  |  | not in the README index yet |
 | `CWG-` | [creative_worldgen.md](../creative_worldgen.md) | CQ-CWG (1), SQ-CWG (10) |  |  |
 | `DA-` | [ocean_delight.md](../ocean_delight.md) |  | briefs/farming_crops.md |  |
@@ -550,3 +551,4 @@ they use the feature's writeup prefix (section 0). Rows with no owner get one at
 - 2026-11-17: follow-up plan F3/F4: the 7 whole-copy queue rows merged to one (`tools/test_prefix_lint.py` passes, its accepted failure removed); `SQ-MB-` / `CQ-MB-` renamed (`SQ-MBX-`, `CQ-MBX-` monster box; `SQ-RW-00` to `-04` Mulberry run) and `SQ-CNS-` / `CQ-CNS-` of Common wave 9 renamed `SQ-CSN-` / `CQ-CSN-` (section 2) by `tools/test_prefix_rename.py --only`.
 - 2026-11-18: `UPG-` added for [plan_rowfix_r1118.md](../plans_archive/plan_rowfix_r1118.md) section 4 (1.2.02 upgrade section, rows `SQ-UPG-NN`).
 - 2026-11-21: queue series `SQ-SNP-` / `CQ-SNP-` added for the sack pickup rows of [storage_audit.md](../storage_audit.md) section 7 (SB-10 to SB-14). Collision found: `SQ-SB-01` to `-08` (`rows/SB.qb`) are spawn-box rows, not storage_audit.md's `SB-` tests; left as is, the owner decides on a rename.
+- 2026-12-02: `CSW-` added for [cold_sweat.md](../cold_sweat.md) (Cold Sweat integration report).

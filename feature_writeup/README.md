@@ -119,6 +119,7 @@ prefix, its owner doc and the renamed ones are in
 | Flesh That Hates (flesh_that_hates) integration report | [flesh_that_hates.md](flesh_that_hates.md) | `FTH-` |
 | Hearth and Harvest plan | [hearth_and_harvest.md](hearth_and_harvest.md), [plan_hearth_crow_swap.md](old_plans_need_execute/plan_hearth_crow_swap.md) | `HNH-` |
 | Create: Power Grid overlap, port and integration report | [power_grid.md](power_grid.md) | `PWG-` |
+| Cold Sweat (cold_sweat) overlap and integration report | [cold_sweat.md](cold_sweat.md) | `CSW-` |
 | Energy basic mode | [energy_basic.md](energy_basic.md) | none |
 | Energy advanced mode | [energy_advanced.md](energy_advanced.md) | `(tests in power_grid.md PWG-)` |
 | Cozy's Improved Cats and Domestication Innovation overlap and integration report | [cozy_cats.md](cozy_cats.md) | `CIC-` |

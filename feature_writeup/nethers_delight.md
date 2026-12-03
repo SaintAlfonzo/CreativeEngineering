@@ -53,6 +53,8 @@ as is. Plan row: `largecontent/mod-additions #16`, `#17` in [todo/TODO.md](todo/
 
 No food value, item, loot-modifier or vanilla loot-table change; `minecraft:entities/hoglin` is identical to 3.1.
 
+
+See also: Cold Sweat would add a second hoglin hide (`cold_sweat:hoglin_hide`); [cold_sweat.md](cold_sweat.md) D7 merges it into `nethersdelight:hoglin_hide`.
 ## 3. My Nether's Delight (reference only)
 
 About 120 blocks and items (Blazier, ghast foods, eggs, bread and toast, sausages, hotdogs, magma cake, stone cabinets,
