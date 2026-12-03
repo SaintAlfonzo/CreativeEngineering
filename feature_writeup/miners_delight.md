@@ -350,8 +350,8 @@ Drops and worldgen
   Y histogram of `wild_cave_carrots` in a loaded area). None on the surface. The mod's own spawn (1 in 3, Y -54 to 48)
   is off: `latest.log` has no error for `miners_delight:cave_carrots`. Cave carrots plant and grow; WTHIT shows growth.
 - [ ] **MND-33:** Abandoned mineshaft chests can hold Miner's loot (now a pool the loot engine adds, `L.addPool`).
-- [ ] **MND-42:** (members #51) `latest.log` / `logs/kubejs/server.log` after a `/reload`: `[loot-drops] 17 drop pools and 2
-  shared entries in 11 tables`, no `[loot-drops]` warning, no `miners_delight` loot modifier error; `/loot spawn ~ ~ ~
+- [ ] **MND-42:** (members #51) `latest.log` / `logs/kubejs/server.log` after a `/reload`: `[loot-drops] 27 drop pools and 2
+  shared entries in N tables` (17 Miner's pools, 9 Creative Delight pools moved into the engine, the cachalot blubber rule), no `[loot-drops]` warning, no `miners_delight` loot modifier error; `/loot spawn ~ ~ ~
   loot minecraft:entities/bat` and `.../entities/spider` give nothing Miner's (no killer, no knife), and
   `/loot spawn ~ ~ ~ kill @e[type=spider,limit=1]` while holding a knife gives arthropods.
 - [ ] **MND-34:** (I5) `/loottuning` (or the log) lists the cave carrot crate pack; `/loot spawn` on a table with cave carrots (Miner's `chests/md_abandoned_mineshaft`) sometimes gives Cave Carrot Crates instead.

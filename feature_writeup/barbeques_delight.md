@@ -815,7 +815,7 @@ grill). SQ-BBQ-08 not run (bots cannot craft).
 - [ ] **BBQ-17:** WTHIT on the grill with a skewer on each slot -> countdown per slot, Ready to Flip at half time; no Jade needed
 - [ ] **BBQ-22:** Craft a cooked beef skewer with chili powder, then with honey mustard sauce; try a sauce on a raw skewer -> one powder consumed, "Chili Flavored Beef Skewer", tooltip "Chili: edible when full, 1 heart of burn damage"; sauce craft on raw refused (4.5)
 - [ ] **BBQ-23:** Chili skewer + pepper craft; set `[food] maxSeasonings = 1` and retry -> refused (no pair defined); with onion + garlic popcorn at cap 1 the pair craft is refused
-- [ ] **BBQ-24:** Grill a raw skewer seasoned with cumin -> cooked skewer has Cumin and Grilled lines, AppleSkin +2 saturation; eating heals 1 heart
+- [ ] **BBQ-24:** Grill a raw skewer seasoned with cumin -> cooked skewer has Cumin and Grilled lines, AppleSkin +2 saturation; eating does not heal (flavors give saturation only, the cumin heal went: seasonings.md Values)
 - [ ] **BBQ-25:** Smelt, smoke and campfire-cook a raw beef skewer; craft one from 3 cooked beef, 2 cabbage, stick -> Beef Skewer without a Grilled line; does not stack with a grilled one
 - [ ] **BBQ-26:** Kebab wrap from a grilled skewer -> wrap's stored skewer has no Grilled line; a crafted (not grilled) skewer is accepted too
 - [ ] **BBQ-27:** Butcher level 1 offers -> BBQ seasonings at 12 emeralds, 64 powders or 16 sauces, 4 uses

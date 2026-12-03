@@ -254,6 +254,10 @@ look the harvest tooltip lists the hats of #hearthandharvest:farmers_hats, no Su
 @fails Registry or recipe id
 @from batches/r1115/p9_a1.qb
 @reviewed 2026-11-16
+# 2026-12-02 r1203 bf2: the bot was another row's: it spawns its own
+> forceload add 0 992 31 1007
+> execute unless entity ob8 run pbot spawn ob8 14 -60 1000 minecraft:overworld survival
+sleep 3
 > cdevtest reg item ^creativedelight:wooden_
 > give ob8 creativedelight:wooden_bucket
 > give ob8 creativedelight:wooden_water_bucket

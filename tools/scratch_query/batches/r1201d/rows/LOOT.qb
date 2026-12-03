@@ -51,6 +51,8 @@ look the N of both lines is the same; `added` and the skipped list (if any) reco
 shell rm -rf loot_base && mkdir loot_base && cp -r kubejs/exported/loot_tables loot_base/ && cp kubejs/exported/loot_runtime_additions.json loot_base/ && echo "baseline copied"
 > dumpall
 waitlog \[dumpall\] (all \d+ dumps done|\d+/\d+ (dumps )?ok) 900
+# r1203b (judge 2026-12-03): HARNESS, the shell failed with no output and the srv was pruned after the run, so the differing files are unreadable; the baseline is the repo dump of 2026-12-01 18:22 copied at setup, so later loot edits show as differences: list them first
+shell diff -rq loot_base/loot_tables kubejs/exported/loot_tables | grep -v corpse | head -30; echo listed
 shell test "$(diff -rq loot_base/loot_tables kubejs/exported/loot_tables | grep -v corpse | wc -l)" = 0 && echo LOOT_TABLES_CHECKED
 shell diff -q loot_base/loot_runtime_additions.json kubejs/exported/loot_runtime_additions.json && echo ADDITIONS_SAME
 ## SQ-LOOT-04 | structure chest tables roll as before: no banned item, tuning active

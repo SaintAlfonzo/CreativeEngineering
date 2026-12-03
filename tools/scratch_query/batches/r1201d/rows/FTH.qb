@@ -1023,7 +1023,8 @@ sleep 5
 > cflesh incubators
 sleep 2
 expect cflesh incubator id=\S+ size=small role=main lf=\d+\.\d capacity=200 spent=[1-9]\d* subs=0 counted=0 spawned=[1-4] cap=4 claim=9 pos=2000,200,2000
-expect cflesh incubator id=\S+ size=small role=main .*spawned=0 cap=4 claim=9 pos=2000,200,2000
+# r1203a s10 judge (BF-FIX): this expect matched the lf=200.0 baseline line that `cflesh incubator lf 200` printed (spawned=0 before any spawn); the post-leave list read spawned=1. lf=(?!200\.0) and spent>=1 pin it to the post-leave read
+expect cflesh incubator id=\S+ size=small role=main lf=(?!200\.0)\d+\.\d capacity=200 spent=[1-9]\d* subs=0 counted=0 spawned=0 cap=4 claim=9 pos=2000,200,2000
 expect verb=entities type=flesh_that_hates:
 reject f42i suffocated
 reject cflesh incubator .*spawned=[5-9] cap=4

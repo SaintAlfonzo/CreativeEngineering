@@ -162,20 +162,20 @@ look each biome's blocks line keeps its vanilla blocks (netherrack / nylium / so
 @fails `HeapFleshTendonFeatureMixin`; a throw at `lambda$new$0` is row 8
 @from batches/r1111/bw.qb
 @reviewed 2026-11-16
-> execute in minecraft:the_nether run forceload add {H1-128} {H3-128} {H1-1} {H3+127}
-> execute in minecraft:the_nether run forceload add {H1} {H3-128} {H1+127} {H3+127}
-sleep 90
-shell grep -E "Feature placement|FleshTendon|Exception" logs/latest.log | grep -iE "bio|flesh" | head -5 | cut -c1-300; true
-> cdevtest count {H1-22} 1 {H3-22} {H1+21} 126 {H3+21} biomesoplenty:flesh_tendons dim=minecraft:the_nether
-> cdevtest count {H1-22} 1 {H3-22} {H1+21} 126 {H3+21} biomesoplenty:eyebulb dim=minecraft:the_nether
-> cdevtest count {H1-22} 1 {H3-22} {H1+21} 126 {H3+21} biomesoplenty:hair dim=minecraft:the_nether
-> cdevtest count {H1-22} 1 {H3-22} {H1+21} 126 {H3+21} biomesoplenty:blood dim=minecraft:the_nether
-> cdevtest count {H1-22} 1 {H3-22} {H1+21} 126 {H3+21} minecraft:bone_block dim=minecraft:the_nether
-> execute in minecraft:the_nether run forceload remove {H1-128} {H3-128} {H1-1} {H3+127}
-> execute in minecraft:the_nether run forceload remove {H1} {H3-128} {H1+127} {H3+127}
-count verb=count block=\S+ n=[1-9] == 5
-reject \[cdevtest\] verb=\S+ done=0
-look grep empty; all five counts above 0 (checked); skipped_columns 0 on each (else the 90 s wait was short)
+# 2026-12-02 r1203 bf2: {H} came from SQ-VH-06 and the 44-block count box was too small for bone blocks: own locate, the whole 256-chunk area counted from the
+# region files, one check per block
+> execute in minecraft:the_nether run locate biome biomesoplenty:visceral_heap
+waitlog visceral_heap is at 300
+capture H is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute in minecraft:the_nether run forceload add {H1-120} {H3-120} {H1+119} {H3+119}
+sleep 240
+> save-all flush
+waitlog Saved the game 120
+# 2026-12-03 r1203b: the grep hit the boot's upstream "Error parsing recipe create:*/compat/biomesoplenty/..." lines (gotchas.md, benign boot noise): excluded
+shell ! grep -E "Feature placement|FleshTendon|Exception" logs/latest.log | grep -v "Error parsing recipe" | grep -iE "biomesoplenty|flesh" | cut -c1-300 | grep .
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$(sed -n 's/^level-name=//p' server.properties)/DIM-1" '^(biomesoplenty:(flesh_tendons|eyebulb|hair|blood)|minecraft:bone_block)$' --box $(( {H1} - 120 )) $(( {H3} - 120 )) $(( {H1} + 119 )) $(( {H3} + 119 )) --json bf2_vh07.json
+shell python3 -I -c "import json,sys; d=json.load(open('bf2_vh07.json'))['by_id']; w=['biomesoplenty:flesh_tendons','biomesoplenty:eyebulb','biomesoplenty:hair','biomesoplenty:blood','minecraft:bone_block']; print(d); m=[b for b in w if not d.get(b)]; print('missing',m); sys.exit(1 if m else 0)"
+> execute in minecraft:the_nether run forceload remove {H1-120} {H3-120} {H1+119} {H3+119}
 
 ## SQ-VH-08 | is_nether tag, flesh drops flesh
 @group B-nether, same boot

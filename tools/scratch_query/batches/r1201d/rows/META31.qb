@@ -33,6 +33,11 @@ look meta count 40 or more (`meta structure(s) take slots` line); Java line `3 r
 @pass 2-4 clouds; 2-6 balloons; 1-2 of each; 2-5 islands near the sky village's height, none inside it (ST-307, ST-308)
 @fails islands at the wrong height: `sky_island.json` start height; none placed: `/place structure creativeworldgen:sky_island` alone, check the pool's template ids
 @from batches/r1031/w2_metas_spawns.qb
+# 2026-12-02 r1203 bf2: sky_village_islands is too rare for a 300 s locate: a new world with the soft test override share 1 on its anchor (structure_tuning.md 7.4.8), switched back at the end
+edit cp -f server.properties bf2_sp.bak && cp -f kubejs/generation_scripts/worldgen/structure_test_overrides.json bf2_ov.bak && printf '%s' '{"creativeworldgen:meta/sky_village_islands":{"share":1.0}}' > bf2_ov.new && mv -f bf2_ov.new kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides true && sed -i 's/^level-name=.*/level-name=bf2m02/' server.properties
+restart
+expect TEST OVERRIDES ACTIVE
+reject TEST OVERRIDES REFUSED
 > locate structure creativeworldgen:meta/cloud_cluster
 waitlog nearest creativeworldgen:meta/cloud_cluster is at|type "?creativeworldgen:meta/cloud_cluster|creativeworldgen:meta/cloud_cluster.*timed out 330
 > locate structure creativeworldgen:meta/balloon_fleet
@@ -43,6 +48,8 @@ waitlog nearest creativeworldgen:meta/cloud_balloons is at|type "?creativeworldg
 waitlog nearest creativeworldgen:meta/sky_village_islands is at|type "?creativeworldgen:meta/sky_village_islands|creativeworldgen:meta/sky_village_islands.*timed out 330
 count nearest creativeworldgen:meta/(cloud_cluster|balloon_fleet|cloud_balloons|sky_village_islands) is at == 4
 look meta log lines: 2-4 clouds, 2-6 balloons, 1-2 of each, 2-5 islands near the sky village height and none inside it (ST-307, ST-308); visual check in the client block at the logged positions
+edit mv -f bf2_ov.bak kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides false && mv -f bf2_sp.bak server.properties
+restart
 
 ## SQ-META31-03 | caravans
 @group B
@@ -50,6 +57,11 @@ look meta log lines: 2-4 clouds, 2-6 balloons, 1-2 of each, 2-5 islands near the
 @pass wagons/carriages/camps together; a swamp witch caravan has a hut; trader caravan has a way sign (ST-309)
 @fails none found in 300 s: rates are 1 per 152/273/193 chunks, widen with test overrides (share 1)
 @from batches/r1031/w2_metas_spawns.qb
+# 2026-12-02 r1203 bf2: the two caravans are too rare for a 300 s locate: a new world with the soft test override share 1 on its anchor (structure_tuning.md 7.4.8), switched back at the end
+edit cp -f server.properties bf2_sp.bak && cp -f kubejs/generation_scripts/worldgen/structure_test_overrides.json bf2_ov.bak && printf '%s' '{"creativeworldgen:meta/witch_cart_caravan":{"share":1.0},"creativeworldgen:meta/pillager_caravan":{"share":1.0}}' > bf2_ov.new && mv -f bf2_ov.new kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides true && sed -i 's/^level-name=.*/level-name=bf2m03/' server.properties
+restart
+expect TEST OVERRIDES ACTIVE
+reject TEST OVERRIDES REFUSED
 > locate structure creativeworldgen:meta/witch_cart_caravan
 waitlog nearest creativeworldgen:meta/witch_cart_caravan is at|type "?creativeworldgen:meta/witch_cart_caravan|creativeworldgen:meta/witch_cart_caravan.*timed out 330
 > locate structure creativeworldgen:meta/pillager_caravan
@@ -58,6 +70,8 @@ waitlog nearest creativeworldgen:meta/pillager_caravan is at|type "?creativeworl
 waitlog nearest creativeworldgen:meta/trader_caravan is at|type "?creativeworldgen:meta/trader_caravan|creativeworldgen:meta/trader_caravan.*timed out 330
 count nearest creativeworldgen:meta/(witch_cart_caravan|pillager_caravan|trader_caravan) is at == 3
 look meta lines: wagons / carriages / camps together; the swamp witch caravan has a hut; trader caravan has a way sign (ST-309). Not found in 300 s: rerun this row on a W2 boot with testOverrides (share 1)
+edit mv -f bf2_ov.bak kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides false && mv -f bf2_sp.bak server.properties
+restart
 
 ## SQ-META31-04 | meteorite strikes
 @group B
@@ -86,6 +100,7 @@ look crater through the village middle, no floating house; struck pyramid has a 
 @pass 2-4 small ruins of the right biome around each temple, none touching it (ST-312)
 @fails ruins of a wrong biome: a small ruin without a biome fit
 @from batches/r1031/w2_metas_spawns.qb
+# 2026-12-02 r1203 bf2: commit 12a5cf2eb had overwritten the end of this row with SQ-META31-07 steps: restored
 # BF-FIX r1128q judge: [worldgen.meta_structures] log was false (no "[meta-structures] ... anchor ..., satellites n/m" line, the only list of the temple's ruins; `cdevtest under` counts the whole start's pieces, 491, and names no ruins): the row turns the log on and restarts first
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.meta_structures log true
 restart
@@ -95,25 +110,14 @@ waitlog nearest creativeworldgen:meta/desert_temple_ruins is at|type "?creativew
 > locate structure creativeworldgen:meta/jungle_temple_ruins
 waitlog nearest creativeworldgen:meta/jungle_temple_ruins is at|type "?creativeworldgen:meta/jungle_temple_ruins|creativeworldgen:meta/jungle_temple_ruins.*timed out 330
 capture DTR nearest creativeworldgen:meta/desert_temple_ruins is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-# 2026-12-02: the servers run spawn-monsters=false, so no witch could spawn in any read; /cwgspawnbox reads the box and /cdevtest natspawn runs the real spawner on the hut's chunk (no mob cap, no server switch)
-shell python3 -I -c "import math; print('hut from coven', round(math.hypot({HUT1}-{WC1},{HUT3}-{WC3})), 'wagon from coven', round(math.hypot({WAG1}-{WC1},{WAG3}-{WC3})))"
-> time set midnight
-> tp qa {HUT1+50} 90 {HUT3}
-sleep 15
-> cwgspawnbox {HUT1} 66 {HUT3}
-> cwgspawnbox {HUT1} 72 {HUT3}
-> cwgspawnbox {HUT1} 78 {HUT3}
-> cwgspawnbox {HUT1} 84 {HUT3}
-> cdevtest natspawn {HUT1} {HUT3} monster calls=20000
-waitlog \[cdevtest\] verb=natspawn done= 600
-> cwgspawnbox {WAG1} 72 {WAG3}
-> cwgspawnbox {WAG1} 78 {WAG3}
-> forceload remove {WC1-48} {WC3-48} {WC1+48} {WC3+48}
-> difficulty peaceful
-> gamerule doDaylightCycle true
-expect box witch_huts_full of \S+, part minecraft:swamp_hut|box witch_huts_full of minecraft:swamp_hut
-expect \[cdevtest\] verb=natspawn type=minecraft:witch n=[1-9]
-look RECORD the wagon's box line (spawn_boxes.json boxes the witch wagon too; ST-317 wants none there: spec conflict, owner question, not a fail of this row)
+# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): the 2026-11-26 row only located the two metas and counted no ruins; the pieces of each start are read with cdevtest under
+> forceload add {DTR1-96} {DTR3-96} {DTR1+96} {DTR3+96}
+sleep 20
+> cdevtest under {DTR1} {DTR3} 8 meta/desert_temple_ruins
+# the row log was cut before the under reply (it lands about 15 s after the command): wait for it
+waitlog verb=under done=1 120
+count nearest .* is at == 2
+look the `[meta-structures]` line for creativeworldgen:meta/desert_temple_ruins at chunk DTR: the temple anchor plus 2 to 4 satellite ruins fitted (n/m), none touching it (ST-312; the `cdevtest under` line is a base/earth read of the whole start, its pieces count names no ruins); the jungle temple meta is judged by its locate only here (a second under read needs its own capture)
 
 ## SQ-META31-06 | meteor shower, struck monument
 @group B
@@ -121,13 +125,21 @@ look RECORD the wagon's box line (spawn_boxes.json boxes the witch wagon too; ST
 @pass 2-4 craters in a sand desert; a sky stone sphere in or by a monument, guardians respawn there (ST-316, ST-319)
 @fails shower not found in 300 s: about 1 per 240 chunks of desert, use a test override (share 1)
 @from batches/r1031/w2_metas_spawns.qb
-> locate structure creativeworldgen:meta/meteor_shower
+# 2026-12-02 r1203 bf2: the meteor shower is too rare for a 300 s locate: a new world with the soft test override share 1 on its anchor (structure_tuning.md 7.4.8), switched back at the end
+edit cp -f server.properties bf2_sp.bak && cp -f kubejs/generation_scripts/worldgen/structure_test_overrides.json bf2_ov.bak && printf '%s' '{"creativeworldgen:meta/meteor_shower":{"share":1.0}}' > bf2_ov.new && mv -f bf2_ov.new kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides true && sed -i 's/^level-name=.*/level-name=bf2m06/' server.properties
+restart
+# 2026-12-03 r1203b: bootexpect/bootreject read only the LAST boot (the revert restart at the row end), so the override line of the test boot was never seen; expect/reject read the whole row log
+expect TEST OVERRIDES ACTIVE
+reject TEST OVERRIDES REFUSED
+> execute positioned -4496 70 -1424 run locate structure creativeworldgen:meta/meteor_shower
 waitlog nearest creativeworldgen:meta/meteor_shower is at|type "?creativeworldgen:meta/meteor_shower|creativeworldgen:meta/meteor_shower.*timed out 330
 > locate structure creativeworldgen:meta/struck_monument
 waitlog nearest creativeworldgen:meta/struck_monument is at|type "?creativeworldgen:meta/struck_monument|creativeworldgen:meta/struck_monument.*timed out 330
 capture SM is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 count nearest .* is at == 2
 look 2-4 craters in a sand desert; a sky stone sphere in or by the monument (ST-316)
+edit mv -f bf2_ov.bak kubejs/generation_scripts/worldgen/structure_test_overrides.json && python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeworldgen-common.toml worldgen.debug testOverrides false && mv -f bf2_sp.bak server.properties
+restart
 
 ## SQ-META31-07 | witch coven: witch respawns in the hut, not on the wagons
 @group B
@@ -156,16 +168,25 @@ capture HUT minecraft:swamp_hut is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 waitlog nearest eugene:witch_wagon is at|eugene:witch_wagon.*timed out 120
 capture WAG eugene:witch_wagon is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > execute positioned {WC1} 70 {WC3} run kill @e[type=minecraft:witch,distance=..96]
-# r1126q (plan_scratch_fixes_r1126q.md, INCONCLUSIVE read): the 2026-11-26 read found 0 witches at the hut after one 240 s wait and the wagon it found was 2899 blocks away (not the coven's); the hut is read four times, 120 s apart, and the wagon distance from the coven is printed (the wagon half only counts within 96 blocks)
+# 2026-12-02: the servers run spawn-monsters=false, so no witch could spawn in any read; /cwgspawnbox reads the box and /cdevtest natspawn runs the real spawner on the hut's chunk (no mob cap, no server switch)
 shell python3 -I -c "import math; print('hut from coven', round(math.hypot({HUT1}-{WC1},{HUT3}-{WC3})), 'wagon from coven', round(math.hypot({WAG1}-{WC1},{WAG3}-{WC3})))"
-repeat 4
-sleep 120
-> cdevtest entities {HUT1} 70 {HUT3} 20 type=minecraft:witch
-end
-> cdevtest entities {WAG1} 70 {WAG3} 20 type=minecraft:witch
+> time set midnight
+> tp qa {HUT1+50} 90 {HUT3}
+sleep 15
+> cwgspawnbox {HUT1} 66 {HUT3}
+> cwgspawnbox {HUT1} 72 {HUT3}
+> cwgspawnbox {HUT1} 78 {HUT3}
+> cwgspawnbox {HUT1} 84 {HUT3}
+> cdevtest natspawn {HUT1} {HUT3} monster calls=20000
+waitlog \[cdevtest\] verb=natspawn done= 600
+> cwgspawnbox {WAG1} 72 {WAG3}
+> cwgspawnbox {WAG1} 78 {WAG3}
 > forceload remove {WC1-48} {WC3-48} {WC1+48} {WC3+48}
+> difficulty peaceful
 > gamerule doDaylightCycle true
-look the shell line first: a wagon farther than 96 blocks from the coven is not the coven's, so the wagon half is void (not a fail); then the hut entities lines (four reads, 120 s apart): at least one lists a witch with its pos inside the hut; the second (at the wagon) lists none (ST-317). If the hut and wagon found are not the coven's (a different hut within 20 of the wagon), judge by the distance to the circle
+expect box witch_huts_full of \S+, part minecraft:swamp_hut|box witch_huts_full of minecraft:swamp_hut
+expect \[cdevtest\] verb=natspawn type=minecraft:witch n=[1-9]
+look RECORD the wagon's box line (spawn_boxes.json boxes the witch wagon too; ST-317 wants none there: spec conflict, owner question, not a fail of this row)
 
 ## SQ-META31-09 | struck monument: guardians in the monument only
 @group B

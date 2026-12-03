@@ -61,7 +61,8 @@ capture F verb=floating block=\S+ pos=(-?\d+),(-?\d+),(-?\d+)
 > cdevtest state {F1} {F2} {F3}
 # r1201d s05-s12 judge (BF-FIX): the expect ran before the state reply arrived (the reply came 2 s later); wait for it
 waitlog verb=state pos={F1},{F2},{F3} 20
-expect verb=state pos={F1},{F2},{F3} state="?minecraft:(sand|red_sand|gravel)\b
+# r1203a s11 judge (BF-FIX): expect args are not placeholder-substituted ({F1} stayed literal); match any pos, the only gravel state read is the first
+expect verb=state pos=-?\d+,-?\d+,-?\d+ state="?minecraft:(sand|red_sand|gravel)\b
 > setblock {F1+1} {F2} {F3} minecraft:glass
 > cdevtest tickwarp 60
 waitlog verb=tickwarp end=done ticks=60 30

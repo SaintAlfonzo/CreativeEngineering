@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Judges earth fill on the placed blocks (scratch queue SQ-EFB, SQ-WGE-03b; run r1102b). Pure reader.
 
-    efb_judge.py under LOG [--box X0 Z0 X1 Z1] [--id REGEX] [--except REGEX] [--fail CHECK]... [--need CHECK]
+    efb_judge.py under LOG [--box X0 Z0 X1 Z1] [--id REGEX] [--except REGEX] [--fail CHECK]... [--need CHECK] [--level LEVEL]
     efb_judge.py log LOG [--box X0 Z0 X1 Z1] [--id REGEX]
-    efb_judge.py vslog LOG [--box X0 Z0 X1 Z1] [--id REGEX] [--except REGEX]
+    efb_judge.py vslog LOG [--box X0 Z0 X1 Z1] [--id REGEX] [--except REGEX] [--level LEVEL]
     efb_judge.py gone LEVEL LOG [--box X0 Z0 X1 Z1] [--id REGEX]
     efb_judge.py starts LEVEL [--box X0 Z0 X1 Z1] [--id REGEX]
     efb_judge.py layouts LEVEL_A LEVEL_B [--box X0 Z0 X1 Z1] [--id REGEX]
@@ -19,8 +19,15 @@ under:  every "[cdevtest] verb=under id=..." line of /cdevtest under (Creative D
           basewater  water in the bottom 3 layers of the base
           foreign    base earth the native ring does not have
           waterbelow any column with water right under the built bottom (wanted for earth_fill/wet_ok stilts)
-        --fail CHECK: exit 1 when a start (not matching --except) fails CHECK. --need CHECK: exit 1 when NO start fails
-        CHECK (SQ-EFB-16: with earth fill off the probe must find hard cases).
+        --fail CHECK: exit 1 when a start (not matching --except) fails CHECK. --need CHECK: exit 1 when NO start (not
+        matching --except) fails CHECK (SQ-EFB-16: with earth fill off the probe must find hard cases).
+        --level LEVEL (under, vslog; `save-all flush` first): starts with over6, water-below or base water are counted again on the
+        saved blocks, in the base only. The live verb takes the lowest solid block anywhere in a column of the piece
+        boxes, so house eaves, tree leaves and natural overhangs inside a box read as a floor over air (r1203a SQ-EFB-02,
+        -04: all 8 + 2 + 1 columns). Earth fill judges the bottom 3 template layers (baseLayers, structure_tuning.md
+        3.13), so a column counts only when its lowest solid block is in the bottom 3 layers of the lowest piece there.
+        Base water counts at sea level and below only (a farm's or a well's own water inland is the template's).
+        Terrain-matching pieces (village streets, field_stone_ruins_rocks) are left out, as earth fill skips them.
 log:    the [earth-fill] lines (generation only: "(predicted)" lines skipped), deduplicated: kept / CANCELLED by the
         first limit crossed (water, air, mound, too wet) / pruned, per structure id and in total.
 vslog:  each probed start paired with its [earth-fill] line (SQ-EFB-11); flags a start the probe finds worse than its
@@ -55,13 +62,13 @@ EF_PRUNE = re.compile(r': pruned (\d+) of (\d+) pieces')
 
 
 def opts(a):
-	o = {'box': None, 'id': None, 'except': None, 'fail': [], 'need': None}
+	o = {'box': None, 'id': None, 'except': None, 'fail': [], 'need': None, 'level': None}
 	pos, i = [], 0
 	while i < len(a):
 		k = a[i]
 		if k == '--box':
 			o['box'] = [int(v) for v in a[i + 1:i + 5]]; i += 5
-		elif k in ('--id', '--except', '--need'):
+		elif k in ('--id', '--except', '--need', '--level'):
 			o[k[2:]] = a[i + 1]; i += 2
 		elif k == '--fail':
 			o['fail'].append(a[i + 1]); i += 2
@@ -152,8 +159,91 @@ def read_log(log, o):
 	return out
 
 
+BASE_LAYERS = 3
+SEA = 62  # highest water layer at sea level 63
+WATERY = re.compile(r'^(water|kelp|kelp_plant|seagrass|tall_seagrass|bubble_column)$')
+# not solid for TestJudges.kind (no collision material); a plant missing here only adds a column, never hides one
+SOFT = re.compile(r'(^|_)(air|grass|fern|vines?|lichen|torch|carpet|tulip|orchid|daisy|sapling|bush|poppy|dandelion|rail|button|'
+				  r'lever|ladder|cobweb|sprouts?|wheat|petals|lavender|lilac|peony|roots|reeds|sugar_cane|fire|snow|flower|redstone_wire)$')
+
+
+class World:
+	"""Block ids and structure starts of a saved level, read chunk by chunk."""
+
+	def __init__(self, level):
+		self.level, self.chunks, self.secs = level, {}, {}
+
+	def load(self, x0, z0, x1, z1):
+		want = {(cx, cz) for cx in range(x0 >> 4, (x1 >> 4) + 1) for cz in range(z0 >> 4, (z1 >> 4) + 1)} - set(self.chunks)
+		for rx, rz in sorted({(cx >> 5, cz >> 5) for cx, cz in want}):
+			f = os.path.join(self.level, 'region', 'r.%d.%d.mca' % (rx, rz))
+			if os.path.exists(f):
+				for d in rb.chunks(f, [x0, z0, x1, z1]):
+					self.chunks.setdefault((d.get('xPos'), d.get('zPos')), d)
+		for k in want:
+			self.chunks.setdefault(k, None)
+
+	def kind(self, x, y, z):
+		"""S solid, W water, A air; None when the chunk is not saved."""
+		k = (x >> 4, y >> 4, z >> 4)
+		if k not in self.secs:
+			d = self.chunks.get((k[0], k[2]))
+			sec = next((q for q in (d or {}).get('sections') or [] if q.get('Y') == k[1]), None)
+			self.secs[k] = None if d is None else rb.section_blocks(sec) if sec else ([], None)
+		v = self.secs[k]
+		if v is None: return None
+		if not v[0]: return 'A'
+		n = v[0][v[1][((y & 15) * 16 + (z & 15)) * 16 + (x & 15)]].split(':')[-1]
+		return 'W' if WATERY.search(n) else 'A' if SOFT.search(n) else 'S'
+
+
+def recount(starts, level):
+	"""--level: over6 / gap / water-below of the flagged starts, base layers only (docstring)."""
+	if not glob.glob(os.path.join(level, 'region', '*.mca')):
+		sys.exit('--level %s: no region files' % level)
+	w = World(level)
+	for st in starts.values():
+		if not (st['over6'] or st['wat'] or st['basewater']): continue
+		w.load(st['cx'] * 16, st['cz'] * 16, st['cx'] * 16 + 15, st['cz'] * 16 + 15)
+		d = w.chunks.get((st['cx'], st['cz']))
+		saved = (((d or {}).get('structures') or {}).get('starts') or {}).get(st['id']) or {}
+		kids = [c for c in saved.get('Children') or [] if c.get('BB')]
+		if not kids:
+			print('recount: %s chunk %d %d not in the saved world, live values kept' % (st['id'], st['cx'], st['cz'])); continue
+		boxes = [c['BB'] for c in kids if (c.get('pool_element') or {}).get('projection') != 'terrain_matching']
+		if not boxes:
+			print('recount: %s chunk %d %d: only terrain-matching pieces, not judged' % (st['id'], st['cx'], st['cz']))
+			st.update(over6=0, gap=0, wat=0, watmax=0, basewater=0)
+			continue
+		w.load(min(b[0] for b in boxes), min(b[2] for b in boxes), max(b[3] for b in boxes), max(b[5] for b in boxes))
+		low = {}
+		for b in boxes:
+			for x in range(b[0], b[3] + 1):
+				for z in range(b[2], b[5] + 1):
+					low[x, z] = min(b[1], low.get((x, z), b[1]))
+		over = gap = wat = watmax = flood = missing = 0
+		for (x, z), y0 in low.items():
+			if w.kind(x, y0, z) is None:
+				missing += 1; continue
+			y = next((y for y in range(y0, y0 + BASE_LAYERS) if w.kind(x, y, z) == 'S'), None)
+			if y is None: continue
+			flood += sum(w.kind(x, yy, z) == 'W' for yy in range(y + 1, min(y + BASE_LAYERS, SEA + 1)))
+			if w.kind(x, y - 1, z) == 'S': continue
+			run = []
+			while len(run) < 64 and w.kind(x, y - 1 - len(run), z) in ('A', 'W'):
+				run.append(w.kind(x, y - 1 - len(run), z))
+			if run and run[0] == 'A':
+				gap = max(gap, len(run)); over += len(run) > 6
+			elif run:
+				wat += 1; watmax = max(watmax, run.count('W'))
+		print('recount: %s chunk %d %d: over6 %d -> %d, water-below max %d -> %d, base water %d -> %d%s' % (
+			st['id'], st['cx'], st['cz'], st['over6'], over, st['watmax'], watmax, st['basewater'], flood, ', %d columns not saved' % missing if missing else ''))
+		st.update(over6=over, gap=gap, wat=wat, watmax=watmax, basewater=flood)
+
+
 def cmd_under(log, o):
 	s = read_under(log, o)
+	if o['level']: recount(s, o['level'])
 	by = collections.defaultdict(lambda: collections.Counter())
 	bad = collections.defaultdict(list)
 	for st in s.values():
@@ -179,10 +269,9 @@ def cmd_under(log, o):
 		if k in o['fail'] and hard:
 			rc = 1
 	if o['need']:
-		if not bad.get(o['need']):
-			print('need %s: no start shows it' % o['need']); rc = 1
-		else:
-			print('need %s: %d start(s) show it' % (o['need'], len(bad[o['need']])))
+		n = sum(1 for b in bad.get(o['need'], []) if not (o['except'] and re.search(o['except'], b['id'])))
+		print('need %s: %s' % (o['need'], '%d start(s) show it' % n if n else 'no start shows it'))
+		if not n: rc = 1
 	return rc
 
 
@@ -207,6 +296,7 @@ def cmd_log(log, o):
 
 def cmd_vslog(log, o):
 	s = read_under(log, o)
+	if o['level']: recount(s, o['level'])
 	e = read_log(log, o)
 	rows, flagged = 0, 0
 	print('| structure | chunk | logged water / air | probe water-below max / over6 | flag |')
@@ -277,7 +367,7 @@ def cmd_gone(level, log, o):
 	for b in notes[:20]:
 		print('  note: ' + b)
 	print('contradictions: %d' % len(bad))
-	return 1 if bad or checked_c == 0 else 0
+	return 1 if bad or checked_c + checked_p == 0 else 0
 
 
 def cmd_starts(level, o):

@@ -71,7 +71,7 @@ look 0 starts at an ocean spawn is a pass for the verb; rerun on a square tile (
 @commands inland plains / taiga square (`/locate biome minecraft:plains`, a spot with hills nearby), Chunky r 300; `/cdevtest under` tiles over the square
 @pass every kept start: `over6 0` (no column hangs more than `beardReach` over air); `air-below` columns only where the gap is 1 to 6 and the beard rounded them off; no village house standing on air
 @fails `over6` > 0 on a kept start: find its `[earth-fill]` line; if it says `0 over air after beard` the count misses this piece kind (span, sunk piece, rotation), with the piece id
-@reviewed 2026-11-20
+@reviewed 2026-12-03
 shell grep -cE "nearest minecraft:plains is at|Could not find" logs/latest.log > ../efb_loc_pl.n || true
 > execute positioned 0 70 0 run locate biome minecraft:plains
 shell n=$(cat ../efb_loc_pl.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:plains is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:plains is at|Could not find/ in 600 s"; exit 1
@@ -121,7 +121,10 @@ sleep 15
 > forceload remove {PL1+104} {PL3+104} {PL1+296} {PL3+296}
 count \[cdevtest\] verb=under done=1 >= 9
 reject \[cdevtest\] verb=under .*done=0
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {PL1-304} {PL3-304} {PL1+304} {PL3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6
+> save-all flush
+waitlog Saved the game 300
+# r1203 fix (2026-12-03): --level counts the base layers on the saved blocks; the live over6 also took house eaves, tree leaves and natural overhangs
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --box {PL1-304} {PL3-304} {PL1+304} {PL3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6
 shell python3 -I $INST/tools/scratch_query/efb_judge.py log logs/latest.log --box {PL1-304} {PL3-304} {PL1+304} {PL3+304} | tail -15
 ## SQ-EFB-03 (air, mounds)
 @phase long
@@ -129,7 +132,7 @@ shell python3 -I $INST/tools/scratch_query/efb_judge.py log logs/latest.log --bo
 @commands hills square (`/locate biome minecraft:windswept_hills` or `terralith:highlands`), Chunky r 300; `grep 'mound columns'`
 @pass every start whose line shows mound columns within its limit is kept and the probe shows `air-below 0` under it (the beard built the mound); every start over the mound limit is CANCELED and has no probe line; LOOK at two mound starts from the side: an earth slope, no overhang, no stone pillar
 @fails air under a kept mound start: the beard reach is shorter than the mound counted (`maxMoundHeight` 8 vs the size limit); note gap and size
-@reviewed 2026-11-20
+@reviewed 2026-12-03
 shell grep -cE "nearest minecraft:windswept_hills is at|Could not find" logs/latest.log > ../efb_loc_hl.n || true
 > execute positioned 0 70 0 run locate biome minecraft:windswept_hills
 shell n=$(cat ../efb_loc_hl.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:windswept_hills is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:windswept_hills is at|Could not find/ in 600 s"; exit 1
@@ -182,7 +185,8 @@ reject \[cdevtest\] verb=under .*done=0
 > save-all flush
 sleep 10
 shell grep -E "\[earth-fill\].*mound columns" logs/latest.log | grep -v predicted | tail -5 | cut -c1-300
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {HL1-304} {HL3-304} {HL1+304} {HL3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6
+# r1203 fix (2026-12-03): --level counts the base layers on the saved blocks; the live over6 also took house eaves, tree leaves and natural overhangs
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --box {HL1-304} {HL3-304} {HL1+304} {HL3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py gone "$L" logs/latest.log --box {HL1-304} {HL3-304} {HL1+304} {HL3+304}
 look two kept mound starts (mound columns > 0 in their [earth-fill] line) from the side, client block or a spectator bot: an earth slope, no overhang, no stone pillar
 ## SQ-EFB-04 (air, earthless pieces)
@@ -191,7 +195,7 @@ look two kept mound starts (mound columns > 0 in their [earth-fill] line) from t
 @commands same squares plus a desert and a jungle square; `/cdevtest under` filtered `pyramid`, `igloo`, `jungle`, `camp`, `ruin` (`/cdevtest under <x> <z> 6 camp`)
 @pass legacy and earthless pieces (spans, 3.28): `over6 0` for kept ones; a camp or ruin with a column more than 6 over air has a CANCELED line, not a world entry; tents and plinths sit on the ground (LOOK one camp, one ruin)
 @fails floating camp kept: the span rule skipped it (`surface_structures` step or above sea level less `baseLayers`), note the structure id for `footprintAllPieces`
-@reviewed 2026-11-20
+@reviewed 2026-12-03
 shell grep -cE "nearest minecraft:desert is at|Could not find" logs/latest.log > ../efb_loc_dt.n || true
 > execute positioned 0 70 0 run locate biome minecraft:desert
 shell n=$(cat ../efb_loc_dt.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:desert is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:desert is at|Could not find/ in 600 s"; exit 1
@@ -292,7 +296,8 @@ count \[cdevtest\] verb=under done=1 >= 9
 reject \[cdevtest\] verb=under .*done=0
 > save-all flush
 sleep 10
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --id 'pyramid|igloo|jungle|camp|ruin' --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6
+# r1203 fix (2026-12-03): --level counts the base layers on the saved blocks; the live over6 also took house eaves, tree leaves and natural overhangs
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --id 'pyramid|igloo|jungle|camp|ruin' --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py gone "$L" logs/latest.log --id "camp|ruin"
 look one camp and one ruin from the side: tents and plinths sit on the ground (judge list above: their over6 0)
 ## SQ-EFB-05 (water, lakes)
@@ -301,7 +306,7 @@ look one camp and one ruin from the side: tents and plinths sit on the ground (j
 @commands check the scratch toml has `[worldgen.earth_fill] maxWaterSurplus = 0.5` (instance value since 2026-11-02); lake / river square (the SQ-EF-09 kind, `/locate biome minecraft:river` near plains), Chunky r 300; `grep -E 'too wet\|wet only\|footprint'`; `/cdevtest under` tiles
 @pass kept starts: `water-below` only with `max` 2 or less (`waterReach`; deeper water under earth counts, and over `maxOverWater` 24 the start goes), `base water 0` (no flooded floor) except `wet_ok` and pond structures; every `too wet` start has no probe line; no kept start has footprint water above 1.5 x its ground (60:40 passes, 61:39 goes) in its log line; record how many kept starts sit between 50:50 and 60:40 (kept at 0.5, canceled at 0.0)
 @fails water under a kept piece deeper than 2: `waterReach` not read (toml key missing, fallback) or the piece has no earth (add its base to `stone_base` / `sand_base`); base water in a house: the ground-level column was counted as ground (E12 lowest-layer rule); a kept start over 60:40: `maxWaterSurplus` not read (still 0.0 or the code default)
-@reviewed 2026-11-20
+@reviewed 2026-12-03
 shell grep -nE '^\s*maxWaterSurplus' config/creativeworldgen-common.toml; grep -qE '^\s*maxWaterSurplus = 0\.5' config/creativeworldgen-common.toml
 shell grep -cE "nearest minecraft:river is at|Could not find" logs/latest.log > ../efb_loc_rv.n || true
 > execute positioned 0 70 0 run locate biome minecraft:river
@@ -355,7 +360,9 @@ reject \[cdevtest\] verb=under .*done=0
 > save-all flush
 sleep 10
 shell grep -E "\[earth-fill\].*(too wet|wet only|footprint)" logs/latest.log | grep -v predicted | tail -8 | cut -c1-300
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {RV1-304} {RV3-304} {RV1+304} {RV3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|swamp_hut|witch_hut|mangrove_pillager_tower|aquaculture|pond|fisherman' --fail deepwater --fail basewater
+# BF-FIX r1203a judge 2026-12-03: this row's --except missed the 2026-12-02 'underground|subterrestrial' append (swamp_hut variant), and the flotilla floats over deep water by design (structure_tuning.md 3.x, ST-73): both now left out of the deepwater judge
+# r1203 fix (2026-12-03): --level counts the base layers on the saved blocks; the live over6 also took house eaves, tree leaves and natural overhangs
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --box {RV1-304} {RV3-304} {RV1+304} {RV3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|swamp_hut|witch_hut|mangrove_pillager_tower|aquaculture|pond|fisherman|underground|subterrestrial|driftwood' --fail deepwater --fail basewater
 shell grep -E '\[earth-fill\].*footprint [0-9]+ water / [0-9]+ ground.*-> kept' logs/latest.log | grep -v predicted | sed -E 's/.*footprint ([0-9]+) water \/ ([0-9]+) ground.*/\1 \2/' | awk '{ if ($1 * 2 > $2 * 3) bad++; else if ($1 >= $2) mid++ } END { print "kept over 60:40: " bad+0 "; kept 50:50 to 60:40: " mid+0; exit (bad > 0) }'
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py gone "$L" logs/latest.log --box {RV1-304} {RV3-304} {RV1+304} {RV3+304}
 look RECORD the "kept 50:50 to 60:40" count from the awk line (kept at 0.5, cancelled at 0.0) in the run doc
@@ -365,11 +372,13 @@ look RECORD the "kept 50:50 to 60:40" count from the awk line (kept at 0.5, canc
 @commands beach and coast square with villages (`/locate structure minecraft:village_plains` near an ocean, or `minecraft:beach`), Chunky r 300; `/cdevtest under <x> <z> 6 village`
 @pass no house floor in the sea-level water layer (`base water 0` on every kept village); `water-below` under houses `max` 2 or less; pruned wet houses (log `pruned K of N`) are not in the world: the probe's `pieces` equals N minus K
 @fails a house in the water: pruning kept a piece under `pruneMinWetColumns` 16; record its water columns
-@reviewed 2026-11-20
-shell grep -cE "nearest minecraft:beach is at|Could not find" logs/latest.log > ../efb_loc_bc.n || true
-> execute positioned 0 70 0 run locate biome minecraft:beach
-shell n=$(cat ../efb_loc_bc.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:beach is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:beach is at|Could not find/ in 600 s"; exit 1
-capture BC nearest minecraft:beach is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+@reviewed 2026-12-03
+shell grep -cE "nearest minecraft:village_savanna is at|Could not find" logs/latest.log > ../efb_loc_bc.n || true
+# r1203 fix (2026-12-03): the nearest beach (spawn) has no village. Seed 8675309 has a savanna village on a lukewarm ocean coast at 272 -1312
+# (r1203a s47: wet houses pruned); the expect below fails the row when no village was probed
+> execute positioned 272 70 -1312 run locate structure minecraft:village_savanna
+shell n=$(cat ../efb_loc_bc.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest minecraft:village_savanna is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest minecraft:village_savanna is at|Could not find/ in 600 s"; exit 1
+capture BC nearest minecraft:village_savanna is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 shell grep -c "Task finished" logs/latest.log > ../efb_ck_bc.n || true
 > chunky cancel
 > chunky world minecraft:overworld
@@ -415,9 +424,11 @@ sleep 15
 > forceload remove {BC1+104} {BC3+104} {BC1+296} {BC3+296}
 count \[cdevtest\] verb=under done=1 >= 9
 reject \[cdevtest\] verb=under .*done=0
+expect \[cdevtest\] verb=under id=\S*village
 > save-all flush
 sleep 10
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {BC1-304} {BC3-304} {BC1+304} {BC3+304} --id village --fail basewater --fail deepwater
+# r1203 fix (2026-12-03): --level counts the base layers on the saved blocks; the live over6 also took house eaves, tree leaves and natural overhangs
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --box {BC1-304} {BC3-304} {BC1+304} {BC3+304} --id village --fail basewater --fail deepwater
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py gone "$L" logs/latest.log --box {BC1-304} {BC3-304} {BC1+304} {BC3+304} --id village
 shell grep -E "\[earth-fill\].*village.*pruned [0-9]+ of [0-9]+ pieces" logs/latest.log | grep -v predicted | tail -5 | cut -c1-300
 ## SQ-EFB-07 (water kept on purpose)
@@ -536,7 +547,23 @@ sleep 10
 > forceload remove {SW1+202} {SW3+202} {SW1+298} {SW3+298}
 reject \[cdevtest\] verb=under .*done=0
 reject (?i)(place structure|structure).*(failed|invalid|unknown)
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --id 'swamp_hut|witch_hut|mangrove_pillager_tower' --need waterbelow
+# r1203 fix (2026-12-03): the id regex matched terralith:underground/witch_hut (all 39 starts of r1203a) and the squares hold no swamp hut -> the two
+# wet_ok huts (earth_fill.js) are located and probed
+> execute positioned 0 70 0 run locate structure minecraft:swamp_hut
+waitlog (nearest minecraft:swamp_hut is at|Could not find) 600
+capture SH nearest minecraft:swamp_hut is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SH1-48} {SH3-48} {SH1+48} {SH3+48}
+sleep 20
+> cdevtest under {SH1} {SH3} 2 -
+> forceload remove {SH1-48} {SH3-48} {SH1+48} {SH3+48}
+> execute positioned 0 70 0 run locate structure betterwitchhuts:witch_hut
+waitlog (nearest betterwitchhuts:witch_hut is at|Could not find) 600
+capture WH nearest betterwitchhuts:witch_hut is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {WH1-48} {WH3-48} {WH1+48} {WH3+48}
+sleep 20
+> cdevtest under {WH1} {WH3} 2 -
+> forceload remove {WH1-48} {WH3-48} {WH1+48} {WH3+48}
+shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --id 'minecraft:swamp_hut|betterwitchhuts:witch_hut|mangrove_pillager_tower' --need waterbelow
 shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --id aquaculture --need basewater
 look one hut and one mangrove tower from the side: water under the hut, not earth, on its stilts; the placed ponds full, no earth plugging them, rim intact
 ## SQ-EFB-08 (earth, desert)
@@ -845,7 +872,7 @@ look the three count blocks (plains, river, desert village; box = start box, 8 l
 @commands for 20 kept starts across 02 to 06 with a `log = ALL` line, compare the line's `over water` and `over air after beard` numbers with the probe's columns
 @pass a start logged with 0 over water has no `water-below` deeper than 2 under its earth pieces; logged 0 over air has `over6 0`; no kept start shows the probe far worse than its line (record the pairs in a table in the run doc)
 @fails a systematic gap: the prediction reads `getBaseColumn` before other structures or carvers changed the ground; name the cause in TODO `structures/earthfill`
-@reviewed 2026-11-20
+@reviewed 2026-12-03
 # r1120fix (2026-11-20): the row runs in the worldgen step, before (and without) the long rows SQ-EFB-02 to -09, so it
 # locates its own square instead of reusing their captures
 # (the SQ-EFB-02 plains square and its 9 probe tiles)
@@ -897,7 +924,10 @@ sleep 15
 > cdevtest under {PL1+200} {PL3+200} 6 -
 > forceload remove {PL1+104} {PL3+104} {PL1+296} {PL3+296}
 shell n=$(grep -c '\[cdevtest\] verb=under id=' logs/latest.log); echo "under start lines this boot: $n"; [ "$n" -ge 20 ]
-shell python3 -I $INST/tools/scratch_query/efb_judge.py vslog logs/latest.log --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial'
+> save-all flush
+waitlog Saved the game 300
+# r1203 fix (2026-12-03): --level counts the base layers on the saved blocks; the live over6 also took house eaves, tree leaves and natural overhangs
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py vslog logs/latest.log --level "$L" --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial'
 look RECORD the vslog pairs (start, logged over water / over air, probe water_max / over6) as a table in the run doc; a flag = the probe far worse than its line
 ## SQ-EFB-12 (canceled really gone)
 @group B
@@ -978,7 +1008,7 @@ look the castle from the side: earth under the walls, not a floating wall sectio
 @commands `/place structure creativeworldgen:meta/farmers_camp` and `meta/ruin_scatter` on a slope 40 blocks from a lake; `/cdevtest under <x> <z> 3 meta`
 @pass the meta's pieces: `over6 0`, `base water 0`, `foreign: none` like single starts; dropped parts (log `dropped K of N parts`) are not in the world
 @fails parts placed over water: `filterParts` judged them at the anchor's height
-@reviewed 2026-11-20
+@reviewed 2026-12-03
 # r1120fix (2026-11-20): the row runs in the worldgen step, before (and without) the long rows SQ-EFB-02 to -09, so it
 # locates its own square instead of reusing their captures
 shell grep -cE "nearest minecraft:river is at|Could not find" logs/latest.log > ../efb_loc_rv.n || true
@@ -994,7 +1024,10 @@ sleep 10
 > forceload remove {RV1-24} {RV3-64} {RV1+104} {RV3+64}
 reject \[cdevtest\] verb=under .*done=0
 shell grep -E '\[(earth-fill|meta)\].*dropped [0-9]+ of [0-9]+ parts' logs/latest.log | tail -4 | cut -c1-300
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {RV1-24} {RV3-64} {RV1+104} {RV3+64} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6 --fail basewater --fail foreign
+> save-all flush
+waitlog Saved the game 300
+# r1203 fix (2026-12-03): --level counts the base layers on the saved blocks; the live over6 also took house eaves, tree leaves and natural overhangs
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --box {RV1-24} {RV3-64} {RV1+104} {RV3+64} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|underground|subterrestrial' --fail over6 --fail basewater --fail foreign
 look no meta part over the water (dropped parts are not in the world)
 ## SQ-EFB-17 (water reach, offline)
 @group none, offline
@@ -1039,7 +1072,7 @@ reject \[cdevtest\] verb=tag .*done=0
 @pass their lines show earth counts that include the sandstone / terracotta floor (a T&T badlands village logs hundreds of earth, not 0 to 16; size medium or larger); a house over a river or a cliff now logs over water / air and is pruned or the start canceled; kept ones: `over6 0`, water-below max 2
 @fails earth still near 0: the structure tag did not load (`earth_fill.js`, `/reload`) or `withBases` not reached; check `/zq` that the structure is in `#creativeworldgen:earth_fill/sand_base`
 @absent towns_and_towers:village_badlands (structure ids: listed in kubejs/exported/structures.json worldgen, not in the registry dump)
-@reviewed 2026-11-20
+@reviewed 2026-12-03
 shell grep -cE "nearest terralith:desert_oasis is at|Could not find" logs/latest.log > ../efb_loc_oa.n || true
 > execute positioned 0 70 0 run locate biome terralith:desert_oasis
 shell n=$(cat ../efb_loc_oa.n 2>/dev/null || echo 0); for i in $(seq 600); do [ "$(grep -cE "nearest terralith:desert_oasis is at|Could not find" logs/latest.log)" -gt "$n" ] && exit 0; sleep 1; done; echo "no new line /nearest terralith:desert_oasis is at|Could not find/ in 600 s"; exit 1
@@ -1140,14 +1173,17 @@ count \[cdevtest\] verb=under done=1 >= 9
 reject \[cdevtest\] verb=under .*done=0
 shell grep -E '\[earth-fill\] \S*(village_desert|fortified_desert|village_badlands|village_wooded_badlands|pillager_outpost_desert|pillager_outpost_badlands|desert_structures|badlands_start_dungeon|village_temple)' logs/latest.log | grep -v predicted | tail -12 | cut -c1-300
 shell grep -E '\[earth-fill\] towns_and_towers:village_badlands .*: [0-9]+\+? earth' logs/latest.log | grep -v predicted | sed -E 's/.*: ([0-9]+)\+? earth.*/\1/' | sort -n | tail -1 | awk '{ print "largest badlands village earth: " $1; exit ($1 < 100) }'
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --id 'village_desert|fortified_desert|village_badlands|village_wooded_badlands|pillager_outpost_desert|pillager_outpost_badlands|desert_structures|badlands_start_dungeon|village_temple' --fail over6 --fail deepwater
+> save-all flush
+waitlog Saved the game 300
+# r1203 fix (2026-12-03): --level counts the base layers on the saved blocks; the live over6 also took house eaves, tree leaves and natural overhangs
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --id 'village_desert|fortified_desert|village_badlands|village_wooded_badlands|pillager_outpost_desert|pillager_outpost_badlands|desert_structures|badlands_start_dungeon|village_temple' --fail over6 --fail deepwater
 ## SQ-EFB-16 (switch off)
 @phase long
 @group B, second fresh world (new level-name)
 @commands scratch toml `[worldgen.systems] earthFill = false`, Chunky the SQ-EFB-05 lake square again; `/cdevtest under` tiles
 @pass with earth fill off the probe finds floating or flooded starts the first world canceled (at least a few `over6` > 0 or `base water` > 0); this shows the probe and the system each catch the real cases
 @fails no difference: the lake square had no hard cases, take a wider square or the coast
-@reviewed 2026-11-20
+@reviewed 2026-12-03
 @boot 2
 # r1120fix (2026-11-20): boot 2 of the step on a fresh world (section `@@prep B: boot=2: fresh` and the earthFill = false
 # toml), so the row no longer shares SQ-EFB-02 to -09's world; it locates its own river (RV was SQ-EFB-05's)
@@ -1201,7 +1237,10 @@ sleep 15
 > forceload remove {RV1+104} {RV3+104} {RV1+296} {RV3+296}
 count \[cdevtest\] verb=under done=1 >= 9
 reject \[cdevtest\] verb=under .*done=0
-shell python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {RV1-304} {RV3-304} {RV1+304} {RV3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|swamp_hut|witch_hut|mangrove_pillager_tower|aquaculture|pond|fisherman' --need over6 || python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --box {RV1-304} {RV3-304} {RV1+304} {RV3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|swamp_hut|witch_hut|mangrove_pillager_tower|aquaculture|pond|fisherman' --need basewater
+> save-all flush
+waitlog Saved the game 300
+# r1203 fix (2026-12-03): --level counts the base layers on the saved blocks; the live over6 also took house eaves, tree leaves and natural overhangs
+shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --box {RV1-304} {RV3-304} {RV1+304} {RV3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|swamp_hut|witch_hut|mangrove_pillager_tower|aquaculture|pond|fisherman|underground|subterrestrial' --need over6 || python3 -I $INST/tools/scratch_query/efb_judge.py under logs/latest.log --level "$L" --box {RV1-304} {RV3-304} {RV1+304} {RV3+304} --except 'mineshaft|stronghold|ancient_city|buried_treasure|monument|shipwreck|ocean_ruin|underwater|fortress|dungeon|trial|catacomb|cave|ratatouilles|squids|mansion|balloon|sky|meteorite|ship|[^c]raft|village_ocean|outpost_ocean|wreckage|sushis|voyager|swamp_hut|witch_hut|mangrove_pillager_tower|aquaculture|pond|fisherman|underground|subterrestrial' --need basewater
 ## SQ-EFB-22 (deserts still work)
 @group B, both worlds of SQ-EFB-19
 @commands in the desert and badlands squares compare the two worlds: census counts of `minecraft:village_desert`, `terralith:fortified_desert_village`, `towns_and_towers:village_badlands`, the desert and badlands outposts, `minecraft:desert_pyramid`, `betterdeserttemples:desert_temple`; `grep -c` CANCELLED per id

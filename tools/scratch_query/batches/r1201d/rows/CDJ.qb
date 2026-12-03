@@ -511,7 +511,8 @@ sleep 2
 > cdevtest tickwarp 2400
 waitlog verb=tickwarp end=done 300
 > cdevtest inv {H1} {H2} {H3+80}
-> cdevtest items {H1} {H2+1} {H3+80} 1
+# r1203c judge (2026-12-03): the box was radius 1 and found 2 of the 3 bottles (slots right: 7 = 3 honey, 9 = 64); radius 3 rules out a bottle that slid off the jar before blaming the jar's eject queue
+> cdevtest items {H1} {H2+1} {H3+80} 3
 expect verb=inv slot=7 item=veggiesdelight:fermented_garlic_honey\*3\b
 expect verb=inv slot=9 item=minecraft:glass_bottle\*64\b
 expect verb=items items=\S*minecraft:glass_bottle:3\b

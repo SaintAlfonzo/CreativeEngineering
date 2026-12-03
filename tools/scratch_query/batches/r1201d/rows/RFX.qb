@@ -291,7 +291,7 @@ restart
 ## SQ-RFX-15 | Barbeque's Delight skewers keep their seasonings through the direct calls
 @group A
 @commands Grill a raw skewer to done on a lit Grill; read the result's NBT; eat it as a fake player with a seasoned skewer
-@pass the cooked skewer carries `Seasonings:["barbequesdelight:grilled"]`; no `Creative Delight seasonings not found` warning in latest.log (the reflection is gone); eating applies the seasoning bonuses as before
+@pass the cooked skewer carries `Flavors:["barbequesdelight:grilled"]` (seasonings.md: the old `Seasonings` key is not read); no `Creative Delight seasonings not found` warning in latest.log (the reflection is gone); eating applies the seasoning bonuses as before
 @fails a NoSuchMethodError or NoClassDefFoundError naming `food.Seasonings`: the member compiled against a different Creative Delight than it ships in
 @reviewed 2026-11-26
 # 2026-11-26 (writer-3): the Grill is placed and the raw skewer set with cdevtest use at a hit point inside the slot box (pbot use hits y+1.0,
@@ -327,11 +327,11 @@ expect RFX15 still lit
 waitlog verb=tickwarp end=done ticks=170 60
 > data get block 214 -60 500
 expect has the following block data: .*barbequesdelight:grilled_beef_skewer
-expect has the following block data: .*Seasonings: \["barbequesdelight:grilled"\]
+expect has the following block data: .*Flavors: \["barbequesdelight:grilled"\]
 reject Creative Delight seasonings not found
 reject NoSuchMethodError|NoClassDefFoundError
 > pbot remove rfx15
-look the cooked skewer entry shows Seasonings ["barbequesdelight:grilled"]; eating a seasoned skewer applying the bonuses is not automated
+look the cooked skewer entry shows Flavors ["barbequesdelight:grilled"] (checked); eating a seasoned skewer applying the bonuses is not automated
 
 ## CQ-RFX-03 | Delight tooltips by role: same look, Fertile Soil's villager line green
 @group client

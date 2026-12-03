@@ -1,0 +1,56 @@
+# Scratch run r1203, wave W1: Ender's 1.1.4 members over the 1.2.02 -> current update (row writer, 2026-12-03).
+# Same two-boot setup as UPG.qb section 1 (1.2.02 release, then the full pack on the same world).
+
+@@section 1
+@@title W1 upgrade: Ender's Additions config, switch, blocks and items (r1203)
+@@date 2026-12-03
+@@jars creativecommon creativedelight
+@@tier T3
+@@modset release_1202
+@@prep run python3 "$INST/tools/scratch_query/update_sim.py" --base-only
+@@prep toml hearthandharvest-common.toml crow spawnRadius 0
+@@prep toml creativedelight-common.toml members enders_additions false
+@@prep toml enders_additions-common.toml growth chorusflameGrowthSlow 0.05
+@@prep boot=2: modset pack
+
+## SQ-RFX-34a | boot 1 (1.2.02): Ender's plants and items placed, member switch off in the config
+@group A
+@commands Two Ender's plants and a chest on the release jars; `members.enders_additions = false` written before the stop (publish-readiness #6)
+@pass blocks and chest items placed
+@fails ids differ in 1.2.02
+@reviewed 2026-12-03
+@from SQ-RFX-34 in r1201d/rows/RFX.qb (draft)
+> setblock 0 -61 0 minecraft:end_stone
+> setblock 0 -60 0 endersdelight:chorus_flame_block
+> setblock 2 -61 0 minecraft:end_stone
+> setblock 2 -60 0 endersdelight:amberveil_mushroom
+> setblock 0 -60 4 minecraft:chest{Items:[{Slot:0b,id:"endersdelight:voidpepper",Count:3b},{Slot:1b,id:"endersdelight:chicken_curry",Count:1b}]}
+> data get block 0 -60 4 Items
+expect endersdelight:voidpepper
+expect endersdelight:chicken_curry
+> execute if block 0 -60 0 endersdelight:chorus_flame_block run say RFX34a plant1
+> execute if block 2 -60 0 endersdelight:amberveil_mushroom run say RFX34a plant2
+expect RFX34a plant1
+expect RFX34a plant2
+> save-all flush
+waitlog Saved the game 60
+
+## SQ-RFX-34 | boot 2 (current jars): blocks, items, config value and member switch carried over
+@group A
+@commands Same world on the current pack; log, both tomls, blocks and chest
+@pass both plants and the chest items in place; `endersadditions-common.toml` has chorusflameGrowthSlow 0.05 and the old file is gone; the config carry line in the log; no missing-id line naming `endersdelight:`
+@fails Creative Delight's constructor carry (config); `EABlocks` / `EAItems` (ids)
+@reviewed 2026-12-03
+@from SQ-RFX-34 in r1201d/rows/RFX.qb (draft)
+@boot 2
+> execute if block 0 -60 0 endersdelight:chorus_flame_block run say RFX34 plant1
+> execute if block 2 -60 0 endersdelight:amberveil_mushroom run say RFX34 plant2
+> data get block 0 -60 4 Items
+expect RFX34 plant1
+expect RFX34 plant2
+expect endersdelight:voidpepper
+expect endersdelight:chicken_curry
+shell grep -hE "\[swaps\] config enders_additions|\[members\] enders_additions carried" logs/latest.log | cut -c1-250; true
+shell ! grep -hiE "(missing|remap).*endersdelight:" logs/latest.log
+shell grep -n "chorusflameGrowthSlow = 0.05" config/endersadditions-common.toml && test ! -e config/enders_additions-common.toml
+shell grep -nE "^\s*enders_?additions" config/creativedelight-common.toml | tee /dev/stderr | grep -q "endersadditions = false"

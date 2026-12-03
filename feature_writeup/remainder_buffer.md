@@ -385,7 +385,7 @@ In Creative Common 1.0.7 and later (pack 1.0.7, DEPLOYED 2026-10-18).
   the station waits; take one out and it resumes.
 - [ ] **RB-05 Automation:** a hopper under the pot pulls meals, then leftovers; a hopper into the side still feeds
   bowls to the container slot.
-- [ ] **RB-06 Break:** breaking the pot/kettle/oven drops the leftovers.
+- [ ] **RB-06 Break:** a player breaking the pot or kettle keeps the leftovers in the dropped item (`[qol] cookwareKeepContents`, on, QoL-8, kitchen.md 2.12; SQ-FCB-09); the oven is not under QoL-8 and drops its leftovers.
 - [ ] **RB-07 GUI:** the two slot frames show right of the output on pot, kettle and oven; nothing can be placed in
   them; shift-click moves to the inventory. The pot and kettle recipe books still open and shift the GUI correctly.
 - [ ] **RB-08 Save:** save, quit, reload: leftovers kept.

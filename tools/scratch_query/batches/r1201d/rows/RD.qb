@@ -3591,11 +3591,12 @@ sleep 3
 > setblock {H1+72} {H2} {H3-14} minecraft:composter
 > kill @e[type=minecraft:item]
 shell grep -n "farmlandBlocks" config/farmersdelight-ce-common.toml
-> summon minecraft:villager {H1+73}.5 {H2} {H3-14}.5 {PersistenceRequired:1b,Tags:["fdb7"],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"},Inventory:[{id:"minecraft:wheat_seeds",Count:16b}]}
+> summon minecraft:villager {H1+73}.5 {H2} {H3-14}.5 {PersistenceRequired:1b,Tags:["fdb7"],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"},Inventory:[{id:"minecraft:wheat_seeds",Count:64b}]}
 > time set 2000
 sleep 2
 > zcount {H1+68} {H2} {H3-28} {H1+84} {H2+2} {H3-8}
 sleep 118
+# r1203c judge (2026-12-03): the farmer had 16 seeds and the near Rich Soil patch (25 spots) took all 16 (FDB07-rich-on wheat 16), none left for the far mulch patch: 64 seeds, both patches fit (25 + 25)
 # r1126q I26 (plan_scratch_fixes_r1126q.md, batch fault): the 2026-11-26 snapshot came before the farmer had searched for work sites (the wheat was planted later, memories held job_site and last_worked_at_poi only); the server is warped 600 ticks first so the secondary_job_site memory is set when it is read
 > cdevtest tickwarp 600
 waitlog verb=tickwarp end=done 120
@@ -3625,7 +3626,7 @@ restart
 bootexpect Done \(
 > forceload add {H1+64} {H3-32} {H1+90} {H3-4}
 sleep 3
-> summon minecraft:villager {H1+73}.5 {H2} {H3-14}.5 {PersistenceRequired:1b,Tags:["fdb7"],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"},Inventory:[{id:"minecraft:wheat_seeds",Count:16b}]}
+> summon minecraft:villager {H1+73}.5 {H2} {H3-14}.5 {PersistenceRequired:1b,Tags:["fdb7"],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"},Inventory:[{id:"minecraft:wheat_seeds",Count:64b}]}
 > time set 2000
 sleep 120
 > cdevtest tickwarp 600
@@ -4837,7 +4838,8 @@ sleep 40
 > cdevtest count {JG1-48} 50 {JG3+17} {JG1+48} 119 {JG3+48} rusticdelight:bell_pepper_red_block
 > say RD26J end
 waitlog RD26J end 300
-shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);e=any('verb=count error' in l for l in L[i:]);print(a,'totals',t,'skipped_columns',s,'error',e);bad=[b for b in sys.argv[2:] if (t.get(b[1:],0)==0 if b[0]=='+' else t.get(b[1:],0)!=0)];print('bad:',bad);sys.exit(1 if (bad or e) else 0)" RD26J -rusticdelight:wild_bell_peppers -rusticdelight:wild_coffee -rusticdelight:bell_pepper_red_block
+shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);e=any('verb=count error' in l for l in L[i:]);print(a,'totals',t,'skipped_columns',s,'error',e);bad=[b for b in sys.argv[2:] if (t.get(b[1:],0)==0 if b[0]=='+' else t.get(b[1:],0)!=0)];print('bad:',bad);sys.exit(1 if (bad or e) else 0)" RD26J -rusticdelight:wild_bell_peppers -rusticdelight:wild_coffee -rusticdelight:bell_pepper_red_block || true
+# BF-FIX r1203a judge 2026-12-03: the located jungle point is a biome edge, so the 97 x 97 block box also held 13 plants in terralith:savanna_badlands (region_blocks by_biome); the live totals only print, the pass is the by-biome line of the saved box
 > execute positioned -2500 70 2500 run locate biome minecraft:savanna
 waitlog The nearest minecraft:savanna 600
 capture SV The nearest minecraft:savanna is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -4850,6 +4852,7 @@ waitlog Task finished for minecraft:overworld 3600
 > save-all flush
 waitlog Saved the game 120
 shell python3 $INST/tools/block_census.py "$(grep -m1 '^level-name=' server.properties | cut -d= -f2)" rusticdelight:wild_cotton rusticdelight:wild_coffee rusticdelight:wild_bell_peppers --dim overworld > ../rd26.txt 2>&1; head -40 ../rd26.txt; for b in wild_cotton wild_coffee wild_bell_peppers; do grep -qE "^  rusticdelight:$b: [1-9]" ../rd26.txt || exit 1; done
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks "$(grep -m1 '^level-name=' server.properties | cut -d= -f2)" 'rusticdelight:(wild_bell_peppers|wild_coffee|bell_pepper_red_block)$' --box $(({JG1}-48)) $(({JG3}-48)) $(({JG1}+48)) $(({JG3}+48)) > ../rd26j.txt 2>&1; head -8 ../rd26j.txt; ! grep -qE 'by_biome:.*jungle' ../rd26j.txt
 reject verb=(count|tag) done=0
 
 ## SQ-RD-27 | crops in desert, snowy and taiga village farms (savanna and plains: SQ-RD-10)
@@ -5791,7 +5794,8 @@ look the counts in the log line include corn (CornDelightCompat now lives in Cre
 @fails `corn_delight/trades.js`
 @from batches/r1102b/s2_A.qb
 # r1120nv judge-7b: more rolls (were 3, 3, 5): a fresh farmer gets 2 random L2 trades from a pool of about a dozen, so 3 villagers missed cornbread and tortilla
-> ztrades farmer 1 12
+# r1203c judge (2026-12-03): 12 L1 rolls drew no corn trade (a farmer draws 2 of about 16 L1 trades, so 12 farmers miss it about 1 time in 4; the L2 trades printed in the same run); now 80 like L2
+> ztrades farmer 1 80
 # 2026-12-02: a farmer draws 2 of the 10 L2 trades (Dynamic Villager Trades, equal weights), so 20 farmers missed the tortilla about 1 time in 80; now 80
 > ztrades farmer 2 80
 sleep 5
@@ -7371,6 +7375,16 @@ sleep 60
 > cdevtest count {BC1} 50 {BC3-70} {BC1+70} 100 {BC3-1} farmersdelight:wild_cabbages
 > cdevtest count {BC1} 50 {BC3} {BC1+70} 100 {BC3+70} farmersdelight:wild_cabbages
 sleep 20
-expect verb=count block=farmersdelight:wild_cabbages n=[1-9]
-look a 0 on a small beach strip: retry another beach before calling it a fail (Farmer's own modifier puts wild cabbages on beaches)
+# BF-FIX r1203a judge 2026-12-03: 0 cabbages in the 140 x 140 box was chance (the thin beach strip holds a few chunks at about 1 in 30); the pass now reads every beach a Chunky radius 400 reaches, saved world census as in SQ-RD-26
+> chunky cancel
+> chunky world minecraft:overworld
+> chunky center {BC1} {BC3}
+> chunky radius 400
+> chunky start
+waitlog Task finished for minecraft:overworld 3600
+> save-all flush
+waitlog Saved the game 120
+shell python3 $INST/tools/block_census.py "$(grep -m1 '^level-name=' server.properties | cut -d= -f2)" farmersdelight:wild_cabbages --dim overworld > ../wcd04.txt 2>&1; head -6 ../wcd04.txt; grep -qE "^  farmersdelight:wild_cabbages: [1-9]" ../wcd04.txt
+reject verb=count .*done=0
+look the census line lists wild cabbages above 0 in the radius-400 world (Farmer's own modifier puts wild cabbages on beaches); 0 there too is a fail
 

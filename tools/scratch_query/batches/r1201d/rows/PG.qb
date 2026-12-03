@@ -54,10 +54,14 @@ look no ExitLift class/mixin in the jar or log; the flag values are portalgun's 
 ## SQ-PG-01b | after a restart the saved gun portals keep their flag
 @group A
 @commands a bot shoots a wall pair, then moves the second portal to the floor; `/zc3 portals` before and after a server restart. The client half (walking through, `Adjusting Client Player Position` lines) is a hand check
-@pass both portals load after the restart with the `adjustPositionAfterTeleport` value they were saved with
-@fails portals gone or the value changed: a Compat mixin rewrites the saved flag (`IPExitLiftMixin` is client only)
+@pass no gun portal is left after the restart (they dissolve on the logout); the returning owner fires a fresh pair with the same `adjustPositionAfterTeleport` values as before
+@fails portals still there: `PortalGunDissolve.onLogout` did not run at the server stop; the value changed: a Compat mixin rewrites the flag (`IPExitLiftMixin` is client only)
 @from batches/r1113/c3_a2.qb
+@reviewed 2026-12-03
 # 2026-12-02: the row needed SQ-PG-01a's portals and no restart ran; it now makes its own pair away from 01a's
+# r1203 fix (2026-12-03): the old expectation (the pair loads after the restart) is out of date: gun portals dissolve when their owner logs out,
+# and a server stop logs everyone out (immersive_portals.md "Portal Gun", plan_portal_changes.md 3.1; PortalGunDissolve.onLogout). Now: none are
+# left after the restart, and the returning owner fires a fresh pair with the same flag. Markers split the log, which spans both boots
 > forceload add 1380 1020 1420 1060
 sleep 3
 > fill 1390 -60 1040 1410 -50 1040 minecraft:stone
@@ -79,11 +83,26 @@ shell grep -ohE "\[c3\] portal minecraft:overworld 1(39|40|41)[0-9] .*adjustPosi
 waitlog Saved the game 120
 restart
 > forceload add 1380 1020 1420 1060
-sleep 5
+sleep 20
 > zc3 portals
-waitlog \[c3\] portals: \d+ 20
-expect \[c3\] portals: [1-9]
-shell grep -ohE "\[c3\] portal minecraft:overworld 1(39|40|41)[0-9] .*adjustPositionAfterTeleport=\S+" logs/latest.log | sort -u > ../pg01b_after.txt; diff ../pg01b_before.txt ../pg01b_after.txt && echo "same portals and flags after the restart"
+sleep 3
+shell grep -oE "\[c3\] portals: [0-9]+|\[c3\] portal minecraft:overworld 1(39|40|41)[0-9] " logs/latest.log | tee ../pg01b_gone.txt; grep -q "portals:" ../pg01b_gone.txt && ! grep -q "portal minecraft" ../pg01b_gone.txt
+> pbot spawn pgb 1400 -60 1030 minecraft:overworld survival
+sleep 4
+> clear pgb
+> give pgb portalgun:portal_gun 1
+sleep 1
+> execute as pgb at @s run tp @s 1400.5 -60 1030.5 -20 0
+> zc3 shoot pgb blue
+sleep 2
+> execute as pgb at @s run tp @s ~ ~ ~ 0 60
+> zc3 shoot pgb orange
+sleep 2
+> zc3 portals
+sleep 3
+shell grep -ohE "\[c3\] portal minecraft:overworld 1(39|40|41)[0-9] .*adjustPositionAfterTeleport=\S+" logs/latest.log | sort -u > ../pg01b_after.txt; diff ../pg01b_before.txt ../pg01b_after.txt && echo "fresh pair after the restart: same places and flags"
+reject \[c3\] error
+> pbot remove pgb
 > forceload remove 1380 1020 1420 1060
 
 ## SQ-PG-01c

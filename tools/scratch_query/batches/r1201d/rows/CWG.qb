@@ -222,7 +222,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 > execute in minecraft:the_end run forceload add 192 0 239 31
 > execute in minecraft:the_end run forceload add -48 16 -16 47
 sleep 10
-> pbot spawn safv 210 5 16 minecraft:the_end survival
+> execute in minecraft:the_end run pbot spawn safv 210 5 16 minecraft:the_end survival
 # 2026-11-26 (writer-3, r1120nv judge-9): r1120nv showed the bot falling to y -110 five times with no lift while triggerAtDistanceBelow = 32
 # (End min y 0, so the pull is due below y -32) and `safv fell out of the world`; the half is now a hard check: a sample every second
 # must catch the player high above the island after the fall (fallingHeight 500), and the player must not die

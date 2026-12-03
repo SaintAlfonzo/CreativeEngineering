@@ -558,7 +558,7 @@ Needs a Creative Common build in `mods/`.
 - [ ] **OV-27 Cakes:** baked base + frosting + 2 strawberries crafts a strawberry cake; raw base + frosting + 2
   strawberries bakes one. Baked base + 3 frosting -> cake; baked base + 2 frosting + a cherry -> cake. Honey cake gives
   back 2 bottles.
-- [ ] **OV-28 Pies:** crust + 2 apples + sugar + honey bottle bakes an apple pie (pie tin), the bottle lands in a
+- [ ] **OV-28 Pies:** crust + 3 apples (pies take 3 fruit since 2026-11-09, `baking/baked-goods #41`, SQ-OB-04) + sugar + honey bottle bakes an apple pie (pie tin), the bottle lands in a
   leftover slot. No apple pie recipe in the crafting grid. Cooking pot: 2 apples + 2 sugar + empty can in the container slot
   -> Canned Apple Pie Filling; crust + filling bakes an apple pie, and also crafts one by hand. Cheesecake: crust + 2
   sweet berries + 2 sugar in the pie tin.

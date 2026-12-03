@@ -11,6 +11,7 @@
 @@sources feature_writeup/plan_rowfix_r1118.md feature_writeup/namespace_move.md
 @@tier T3
 @@modset release_1202
+@@prep spawn-animals=true
 @@prep run python3 "$INST/tools/scratch_query/update_sim.py" --base-only
 @@prep toml hearthandharvest-common.toml crow spawnRadius 0
 @@prep copy tools/scratch_query/nsm_fixture.js kubejs/server_scripts/zz_nsm_fixture.js
@@ -344,6 +345,7 @@ shell echo "missing-registry lines naming rusticdelight: $(grep -ciE '(missing|u
 @fails `RegistryLoaderPresetOverworldMixin` comment against the `biome_config.json` readme
 @from rows/VH.qb SQ-VH-11 (r1118 R3: was its fixture copy)
 shell ls DIM-1/region 2>/dev/null | head -3; L=$(sed -n "s/^level-name=//p" server.properties); ls "$L"/DIM-1/region 2>/dev/null | wc -l
+> execute in minecraft:the_nether run forceload add 3000 3000
 > execute in minecraft:the_nether positioned 3000 64 3000 run locate biome biomesoplenty:visceral_heap
 waitlog (The nearest biomesoplenty:visceral_heap is at|Could not find a biome of type) 120
 capture P is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

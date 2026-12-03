@@ -96,4 +96,14 @@ expect verb=rdetail id=\S*pickle_from_fermenting serializer=vintagedelight:ferme
 > cdevtest rdetail farmersdelightcutting/cabbage_leaves
 expect verb=rdetail id=\S*farmersdelightcutting/cabbage_leaves serializer=farmersdelight:cutting result=\S*cabbage_leaf\*4\b
 reject \[cdevtest\] .*done=0
-look the jar half (3 cucumbers + 2 zucchini + salt in the jar at 1000 -60 1009) is judged in SQ-VTD8-03's check row below
+# 2026-12-02 r1203 bf2: the jar half was left to another row that never tested zucchini: own jar, filled as in SQ-VTD8-03
+> forceload add 1000 1216 1015 1231
+sleep 2
+> setblock 1005 -60 1221 vintagedelight:fermenting_jar
+> data merge block 1005 -60 1221 {inventory:{Size:10,Items:[{Slot:0b,id:"vintagedelight:cucumber",Count:1b},{Slot:1b,id:"vintagedelight:cucumber",Count:1b},{Slot:2b,id:"vintagedelight:cucumber",Count:1b},{Slot:3b,id:"veggiesdelight:zucchini",Count:1b},{Slot:4b,id:"veggiesdelight:zucchini",Count:1b},{Slot:5b,id:"vintagedelight:salt_dust",Count:1b}]}}
+> cdevtest tickwarp 3600
+waitlog verb=tickwarp end=done ticks=3600 300
+> cdevtest inv 1005 -60 1221
+sleep 1
+expect verb=inv slot=7 item=vintagedelight:pickle\*5\b
+> forceload remove 1000 1216 1015 1231

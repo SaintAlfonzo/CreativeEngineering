@@ -49,12 +49,16 @@ reject \[cdevtest\] .*done=0
 > cdevtest count 2704 -59 2704 2704 -55 2704 immersiveposts:ironpost
 > cdevtest use 2704 -58 2704 held=immersiveengineering:hammer face=east hand=main stand=2702,-60,2704
 > cdevtest state 2705 -58 2704
-> cdevtest use 2704 -57 2704 held=immersiveposts:fence_iron face=east hand=main stand=2702,-60,2704
+# 2026-12-02 r1203 bf2: a truss is made by a sneaking hammer use on the post side facing the other post (PostBlock), not by a fence
+> cdevtest use 2704 -57 2704 held=immersiveengineering:hammer face=east hand=main sneak stand=2702,-60,2704
 > cdevtest state 2706 -57 2704
+> cdevtest count 2705 -57 2704 2707 -57 2704 immersiveposts:ironpost_truss
+expect verb=count block=immersiveposts:ironpost_truss n=3\b
 expect verb=count block=immersiveposts:ironpost n=3\b
 reject (?i)exception
 reject \[cdevtest\] .*done=0
 look the 2705 -58 state is the arm; the truss blocks between the posts at y -57 (state lines; ids per the IP jar); post growth: each fence use raised the post by one
+
 ## SQ-IPO-03
 @group A
 @commands Use a silver fence, a gold fence and a nether brick fence on a post base

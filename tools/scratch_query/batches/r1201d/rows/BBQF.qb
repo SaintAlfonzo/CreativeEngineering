@@ -311,27 +311,30 @@ reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 @reviewed 2026-11-16
 @jars creativecommon creativedelight
 @from batches/r1103/sA_4.qb
+# 2026-12-02 r1203 bf2: 64 chunks hold about two patches at rarity 1 in 30: two 256-chunk boxes (warm and lukewarm ocean), counted from the region files
 > cdevtest tag biome creativedelight:wild_crops/sea_grape
 > locate biome minecraft:warm_ocean
-waitlog The nearest minecraft:warm_ocean 600
-capture SWO The nearest minecraft:warm_ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {SWO1-64} {SWO3-64} {SWO1+63} {SWO3+63}
-sleep 90
-# a count box is at most 262144 blocks (64x64x64): each box runs as slices; the shell prints the summed n per block
-> say CDM202 begin
-> cdevtest count {SWO1-64} 20 {SWO3-64} {SWO1+63} 64 {SWO3-22} oceanic_delight:wild_sea_grape
-> cdevtest count {SWO1-64} 20 {SWO3-21} {SWO1+63} 64 {SWO3+21} oceanic_delight:wild_sea_grape
-> cdevtest count {SWO1-64} 20 {SWO3+22} {SWO1+63} 64 {SWO3+63} oceanic_delight:wild_sea_grape
-> cdevtest count {SWO1-64} 20 {SWO3-64} {SWO1+63} 64 {SWO3-22} oceanic_delight:sea_grape_plant
-> cdevtest count {SWO1-64} 20 {SWO3-21} {SWO1+63} 64 {SWO3+21} oceanic_delight:sea_grape_plant
-> cdevtest count {SWO1-64} 20 {SWO3+22} {SWO1+63} 64 {SWO3+63} oceanic_delight:sea_grape_plant
-> say CDM202 end
-waitlog CDM202 end 300
-shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);print(a,'totals',t,'skipped_columns',s);z=[b for b in sys.argv[2:] if not t.get(b)];print('zero:',z);sys.exit(1 if z else 0)" CDM202
-> forceload remove {SWO1-64} {SWO3-64} {SWO1+63} {SWO3+63}
+waitlog nearest minecraft:warm_ocean is at 600
+capture SWO nearest minecraft:warm_ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> locate biome minecraft:lukewarm_ocean
+waitlog nearest minecraft:lukewarm_ocean is at 600
+capture SLO nearest minecraft:lukewarm_ocean is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SWO1-120} {SWO3-120} {SWO1+119} {SWO3+119}
+sleep 300
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'oceanic_delight:(wild_sea_grape|sea_grape_plant)$' --box $(( {SWO1} - 120 )) $(( {SWO3} - 120 )) $(( {SWO1} + 119 )) $(( {SWO3} + 119 )) --json bf2_SWO.json
+> forceload remove {SWO1-120} {SWO3-120} {SWO1+119} {SWO3+119}
+> forceload add {SLO1-120} {SLO3-120} {SLO1+119} {SLO3+119}
+sleep 300
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'oceanic_delight:(wild_sea_grape|sea_grape_plant)$' --box $(( {SLO1} - 120 )) $(( {SLO3} - 120 )) $(( {SLO1} + 119 )) $(( {SLO3} + 119 )) --json bf2_SLO.json
+> forceload remove {SLO1-120} {SLO3-120} {SLO1+119} {SLO3+119}
+shell python3 -I -c "import json,sys; t=[json.load(open(f))['total'] for f in sys.argv[1:]]; print('totals',t); sys.exit(0 if sum(t) >= 1 else 1)" bf2_SWO.json bf2_SLO.json
 shell ! grep -hE "\[wild-crops\].*(rror|xception|unknown|missing)" logs/latest.log logs/kubejs/server.log
-look the tag line lists the 3 oceans; one of the two summed totals (shell line) above 0 (sea grape patches in 64 chunks); no [wild-crops] errors
-reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|\[cdevtest\] .*done=0)
+expect verb=tag kind=biome tag=creativedelight:wild_crops/sea_grape n=3\b
+reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 
 ## SQ-CDM2-03 | Globular Rice and Bowl of Paella: Nourishment and Comfort 4:00
 @group A
@@ -719,46 +722,38 @@ restart
 @fails CD Incubation compartment `packs/incubation/<bird mod>/data/creativedelight/tags/worldgen/` and `forge/biome_modifier/`; TODO `#3`
 @reviewed 2026-11-20
 @from batches/r1103/sA_4.qb
-# r1120fix (2026-11-20): nest blocks are creativedelight:*_egg_nest since M8 (nests.md 1)
+# 2026-12-02 r1203 bf2: 49 chunks per biome against a rarity of 1 in 32: three 256-chunk boxes, counted from the region files
 > locate biome minecraft:swamp
-waitlog The nearest minecraft:swamp 600
-capture SSW The nearest minecraft:swamp is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+waitlog nearest minecraft:swamp is at 600
+capture SSW nearest minecraft:swamp is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > locate biome minecraft:river
-waitlog The nearest minecraft:river 600
-capture SRV The nearest minecraft:river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+waitlog nearest minecraft:river is at 600
+capture SRV nearest minecraft:river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > locate biome minecraft:savanna
-waitlog The nearest minecraft:savanna 600
-capture SSV The nearest minecraft:savanna is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {SSW1-56} {SSW3-56} {SSW1+55} {SSW3+55}
-> forceload add {SRV1-56} {SRV3-56} {SRV1+55} {SRV3+55}
-> forceload add {SSV1-56} {SSV3-56} {SSV1+55} {SSV3+55}
-sleep 120
-# a count box is at most 262144 blocks (64x64x64): each box runs as slices; the shell prints the summed n per block
-> say NEST02 begin
-> cdevtest count {SSW1-56} 55 {SSW3-56} {SSW1+55} 110 {SSW3-19} creativedelight:duck_egg_nest
-> cdevtest count {SSW1-56} 55 {SSW3-18} {SSW1+55} 110 {SSW3+19} creativedelight:duck_egg_nest
-> cdevtest count {SSW1-56} 55 {SSW3+20} {SSW1+55} 110 {SSW3+55} creativedelight:duck_egg_nest
-> cdevtest count {SSW1-56} 55 {SSW3-56} {SSW1+55} 110 {SSW3-19} creativedelight:goose_egg_nest
-> cdevtest count {SSW1-56} 55 {SSW3-18} {SSW1+55} 110 {SSW3+19} creativedelight:goose_egg_nest
-> cdevtest count {SSW1-56} 55 {SSW3+20} {SSW1+55} 110 {SSW3+55} creativedelight:goose_egg_nest
-> cdevtest count {SRV1-56} 55 {SRV3-56} {SRV1+55} 110 {SRV3-19} creativedelight:duck_egg_nest
-> cdevtest count {SRV1-56} 55 {SRV3-18} {SRV1+55} 110 {SRV3+19} creativedelight:duck_egg_nest
-> cdevtest count {SRV1-56} 55 {SRV3+20} {SRV1+55} 110 {SRV3+55} creativedelight:duck_egg_nest
-> cdevtest count {SRV1-56} 55 {SRV3-56} {SRV1+55} 110 {SRV3-19} creativedelight:goose_egg_nest
-> cdevtest count {SRV1-56} 55 {SRV3-18} {SRV1+55} 110 {SRV3+19} creativedelight:goose_egg_nest
-> cdevtest count {SRV1-56} 55 {SRV3+20} {SRV1+55} 110 {SRV3+55} creativedelight:goose_egg_nest
-> cdevtest count {SSV1-56} 55 {SSV3-56} {SSV1+55} 110 {SSV3-19} creativedelight:emu_egg_nest
-> cdevtest count {SSV1-56} 55 {SSV3-18} {SSV1+55} 110 {SSV3+19} creativedelight:emu_egg_nest
-> cdevtest count {SSV1-56} 55 {SSV3+20} {SSV1+55} 110 {SSV3+55} creativedelight:emu_egg_nest
-> say NEST02 end
-waitlog NEST02 end 300
-shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);print(a,'totals',t,'skipped_columns',s);z=[b for b in sys.argv[2:] if not t.get(b)];print('zero:',z);sys.exit(1 if z else 0)" NEST02
-> forceload remove {SSW1-56} {SSW3-56} {SSW1+55} {SSW3+55}
-> forceload remove {SRV1-56} {SRV3-56} {SRV1+55} {SRV3+55}
-> forceload remove {SSV1-56} {SSV3-56} {SSV1+55} {SSV3+55}
+waitlog nearest minecraft:savanna is at 600
+capture SSV nearest minecraft:savanna is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {SSW1-120} {SSW3-120} {SSW1+119} {SSW3+119}
+sleep 300
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'creativedelight:(duck|goose|emu)_egg_nest$' --box $(( {SSW1} - 120 )) $(( {SSW3} - 120 )) $(( {SSW1} + 119 )) $(( {SSW3} + 119 )) --json bf2_SSW.json
+> forceload remove {SSW1-120} {SSW3-120} {SSW1+119} {SSW3+119}
+> forceload add {SRV1-120} {SRV3-120} {SRV1+119} {SRV3+119}
+sleep 300
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'creativedelight:(duck|goose|emu)_egg_nest$' --box $(( {SRV1} - 120 )) $(( {SRV3} - 120 )) $(( {SRV1} + 119 )) $(( {SRV3} + 119 )) --json bf2_SRV.json
+> forceload remove {SRV1-120} {SRV3-120} {SRV1+119} {SRV3+119}
+> forceload add {SSV1-120} {SSV3-120} {SSV1+119} {SSV3+119}
+sleep 300
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'creativedelight:(duck|goose|emu)_egg_nest$' --box $(( {SSV1} - 120 )) $(( {SSV3} - 120 )) $(( {SSV1} + 119 )) $(( {SSV3} + 119 )) --json bf2_SSV.json
+> forceload remove {SSV1-120} {SSV3-120} {SSV1+119} {SSV3+119}
+shell python3 -I -c "import json,sys; t=[json.load(open(f))['total'] for f in sys.argv[1:]]; print('totals',t); sys.exit(0 if sum(t) >= 1 else 1)" bf2_SSW.json bf2_SRV.json bf2_SSV.json
 shell ! grep -hiE "(incubation|nest).*(rror|xception|unknown|missing|invalid)" logs/latest.log | grep -v "Error loading class" | grep -q .
-look at least one nest in the summed totals (shell line; duck and goose totals add swamp and river) (sparse: "here and there"); none at all over 147 chunks = LOOK against the placed feature rarity in the member's placed_feature json
-reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|\[cdevtest\] .*done=0)
+look RECORD the nests per biome ("here and there": a few per 256 chunks)
+reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 
 ## SQ-RD-22 (rerun)
 @group A

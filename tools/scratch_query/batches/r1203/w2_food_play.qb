@@ -1,0 +1,794 @@
+# Scratch run r1203, wave W2: never-run tests of the food writeups that need a world (row writer, 2026-12-03).
+# Lane x 800-990, z 800-831 on the superflat server (ground top y -61). One group A boot; the row with /reload and the
+# row that restarts stand last. Comments name the writeup test ids; w2_food_map.csv maps ids to rows.
+
+@@section 1
+@@title W2 food stations, crops, blocks, effects (r1203)
+@@date 2026-12-03
+@@jars creativecommon creativedelight creativedevtools
+@@prep difficulty=normal spawn-monsters=false spawn-animals=false spawn-npcs=false
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+
+## SQ-W2FP-01 | Vintage and Veggies crops plant on Farmland, Rich Farmland and Fertile Soil
+@group A
+@commands A fake player uses each seed on each soil
+@pass every crop block stands on every soil (VTD-01, VD-01: planting half)
+@fails the soil tags or `mayPlaceOn` of the crop
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from VTD-01 VD-01
+> forceload add 800 800 815 831
+sleep 2
+> fill 800 -60 800 815 -59 831 minecraft:air
+> fill 800 -61 802 815 -61 802 minecraft:farmland
+> fill 800 -61 804 815 -61 804 farmersdelight:rich_soil_farmland
+> fill 800 -61 806 815 -61 806 immersive_weathering:mulch_block
+> cdevtest use 800 -61 802 held=vintagedelight:oat_seeds face=up
+> execute if block 800 -60 802 vintagedelight:oat_crop run say W2P01 oat_crop on farmland
+> cdevtest use 800 -61 804 held=vintagedelight:oat_seeds face=up
+> execute if block 800 -60 804 vintagedelight:oat_crop run say W2P01 oat_crop on rich
+> cdevtest use 800 -61 806 held=vintagedelight:oat_seeds face=up
+> execute if block 800 -60 806 vintagedelight:oat_crop run say W2P01 oat_crop on fertile
+> cdevtest use 802 -61 802 held=vintagedelight:peanut face=up
+> execute if block 802 -60 802 vintagedelight:peanut_crop run say W2P01 peanut_crop on farmland
+> cdevtest use 802 -61 804 held=vintagedelight:peanut face=up
+> execute if block 802 -60 804 vintagedelight:peanut_crop run say W2P01 peanut_crop on rich
+> cdevtest use 802 -61 806 held=vintagedelight:peanut face=up
+> execute if block 802 -60 806 vintagedelight:peanut_crop run say W2P01 peanut_crop on fertile
+> cdevtest use 804 -61 802 held=veggiesdelight:broccoli_seeds face=up
+> execute if block 804 -60 802 veggiesdelight:broccoli_crop run say W2P01 broccoli_crop on farmland
+> cdevtest use 804 -61 804 held=veggiesdelight:broccoli_seeds face=up
+> execute if block 804 -60 804 veggiesdelight:broccoli_crop run say W2P01 broccoli_crop on rich
+> cdevtest use 804 -61 806 held=veggiesdelight:broccoli_seeds face=up
+> execute if block 804 -60 806 veggiesdelight:broccoli_crop run say W2P01 broccoli_crop on fertile
+> cdevtest use 806 -61 802 held=veggiesdelight:cauliflower_seeds face=up
+> execute if block 806 -60 802 veggiesdelight:cauliflower_crop run say W2P01 cauliflower_crop on farmland
+> cdevtest use 806 -61 804 held=veggiesdelight:cauliflower_seeds face=up
+> execute if block 806 -60 804 veggiesdelight:cauliflower_crop run say W2P01 cauliflower_crop on rich
+> cdevtest use 806 -61 806 held=veggiesdelight:cauliflower_seeds face=up
+> execute if block 806 -60 806 veggiesdelight:cauliflower_crop run say W2P01 cauliflower_crop on fertile
+> cdevtest use 808 -61 802 held=veggiesdelight:garlic_clove face=up
+> execute if block 808 -60 802 veggiesdelight:garlic_crop run say W2P01 garlic_crop on farmland
+> cdevtest use 808 -61 804 held=veggiesdelight:garlic_clove face=up
+> execute if block 808 -60 804 veggiesdelight:garlic_crop run say W2P01 garlic_crop on rich
+> cdevtest use 808 -61 806 held=veggiesdelight:garlic_clove face=up
+> execute if block 808 -60 806 veggiesdelight:garlic_crop run say W2P01 garlic_crop on fertile
+> cdevtest use 810 -61 802 held=veggiesdelight:sweet_potato face=up
+> execute if block 810 -60 802 veggiesdelight:sweet_potato_crop run say W2P01 sweet_potato_crop on farmland
+> cdevtest use 810 -61 804 held=veggiesdelight:sweet_potato face=up
+> execute if block 810 -60 804 veggiesdelight:sweet_potato_crop run say W2P01 sweet_potato_crop on rich
+> cdevtest use 810 -61 806 held=veggiesdelight:sweet_potato face=up
+> execute if block 810 -60 806 veggiesdelight:sweet_potato_crop run say W2P01 sweet_potato_crop on fertile
+> cdevtest use 812 -61 802 held=veggiesdelight:turnip_seeds face=up
+> execute if block 812 -60 802 veggiesdelight:turnip_crop run say W2P01 turnip_crop on farmland
+> cdevtest use 812 -61 804 held=veggiesdelight:turnip_seeds face=up
+> execute if block 812 -60 804 veggiesdelight:turnip_crop run say W2P01 turnip_crop on rich
+> cdevtest use 812 -61 806 held=veggiesdelight:turnip_seeds face=up
+> execute if block 812 -60 806 veggiesdelight:turnip_crop run say W2P01 turnip_crop on fertile
+> cdevtest use 814 -61 802 held=veggiesdelight:zucchini_seeds face=up
+> execute if block 814 -60 802 veggiesdelight:zucchini_crop run say W2P01 zucchini_crop on farmland
+> cdevtest use 814 -61 804 held=veggiesdelight:zucchini_seeds face=up
+> execute if block 814 -60 804 veggiesdelight:zucchini_crop run say W2P01 zucchini_crop on rich
+> cdevtest use 814 -61 806 held=veggiesdelight:zucchini_seeds face=up
+> execute if block 814 -60 806 veggiesdelight:zucchini_crop run say W2P01 zucchini_crop on fertile
+expect \] W2P01 oat_crop on farmland$
+expect \] W2P01 oat_crop on rich$
+expect \] W2P01 oat_crop on fertile$
+expect \] W2P01 peanut_crop on farmland$
+expect \] W2P01 peanut_crop on rich$
+expect \] W2P01 peanut_crop on fertile$
+expect \] W2P01 broccoli_crop on farmland$
+expect \] W2P01 broccoli_crop on rich$
+expect \] W2P01 broccoli_crop on fertile$
+expect \] W2P01 cauliflower_crop on farmland$
+expect \] W2P01 cauliflower_crop on rich$
+expect \] W2P01 cauliflower_crop on fertile$
+expect \] W2P01 garlic_crop on farmland$
+expect \] W2P01 garlic_crop on rich$
+expect \] W2P01 garlic_crop on fertile$
+expect \] W2P01 sweet_potato_crop on farmland$
+expect \] W2P01 sweet_potato_crop on rich$
+expect \] W2P01 sweet_potato_crop on fertile$
+expect \] W2P01 turnip_crop on farmland$
+expect \] W2P01 turnip_crop on rich$
+expect \] W2P01 turnip_crop on fertile$
+expect \] W2P01 zucchini_crop on farmland$
+expect \] W2P01 zucchini_crop on rich$
+expect \] W2P01 zucchini_crop on fertile$
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-W2FP-02 | Ripe crop drops and block drops of the Vintage, Veggies, Fungi and Hostile members
+@group A
+@commands `/cdevtest loot` on each ripe crop and block
+@pass produce (and seeds where the writeup lists them); straw with a knife; blocks drop themselves; pizzas 8 slices, 2 per bite
+@fails the block loot tables of the members
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from VTD-01 VTD-08 VTD-09 VTD-54 VD-01 VD-07 FGD-22 HTD-28
+> forceload add 816 800 831 831
+sleep 2
+> fill 816 -60 800 831 -59 831 minecraft:air
+> fill 816 -61 802 831 -61 802 minecraft:farmland
+# VTD-01, VTD-08 (Magic Peanut 0.05 %, about 20 in 40000 rolls; the 1 % of the test text is the old value), VD-01
+> setblock 816 -60 802 vintagedelight:oat_crop[age=7]
+> cdevtest loot 816 -60 802 rolls=300
+expect verb=loot state="?vintagedelight:oat_crop\S* tool=empty .*drops=(\S*,)?vintagedelight:oat:\d+
+expect verb=loot state="?vintagedelight:oat_crop\S* tool=empty .*drops=(\S*,)?vintagedelight:oat_seeds:\d+
+> setblock 817 -60 802 vintagedelight:oat_crop[age=7]
+> cdevtest loot 817 -60 802 tool=farmersdelight:iron_knife rolls=300
+expect verb=loot state="?vintagedelight:oat_crop\S* tool=farmersdelight:iron_knife .*drops=(\S*,)?farmersdelight:straw:\d+
+expect verb=loot state="?vintagedelight:oat_crop\S* tool=farmersdelight:iron_knife .*drops=(\S*,)?vintagedelight:raw_oats:\d+
+> setblock 818 -60 802 vintagedelight:peanut_crop[age=7]
+> cdevtest loot 818 -60 802 rolls=40000
+expect verb=loot state="?vintagedelight:peanut_crop\S* tool=empty .*drops=(\S*,)?vintagedelight:peanut:\d+
+expect verb=loot state="?vintagedelight:peanut_crop\S* tool=empty .*drops=(\S*,)?vintagedelight:magic_peanut:([4-9]|[1-4]\d)\b
+> setblock 819 -60 802 veggiesdelight:broccoli_crop[age=5]
+> cdevtest loot 819 -60 802 rolls=300
+expect verb=loot state="?veggiesdelight:broccoli_crop\S* tool=empty .*drops=(\S*,)?veggiesdelight:broccoli:\d+
+expect verb=loot state="?veggiesdelight:broccoli_crop\S* tool=empty .*drops=(\S*,)?veggiesdelight:broccoli_seeds:\d+
+> setblock 820 -60 802 veggiesdelight:cauliflower_crop[age=7]
+> cdevtest loot 820 -60 802 rolls=300
+expect verb=loot state="?veggiesdelight:cauliflower_crop\S* tool=empty .*drops=(\S*,)?veggiesdelight:cauliflower:\d+
+expect verb=loot state="?veggiesdelight:cauliflower_crop\S* tool=empty .*drops=(\S*,)?veggiesdelight:cauliflower_seeds:\d+
+> setblock 821 -60 802 veggiesdelight:garlic_crop[age=5]
+> cdevtest loot 821 -60 802 rolls=300
+expect verb=loot state="?veggiesdelight:garlic_crop\S* tool=empty .*drops=(\S*,)?veggiesdelight:garlic:\d+
+> setblock 822 -60 802 veggiesdelight:sweet_potato_crop[age=5]
+> cdevtest loot 822 -60 802 rolls=300
+expect verb=loot state="?veggiesdelight:sweet_potato_crop\S* tool=empty .*drops=(\S*,)?veggiesdelight:sweet_potato:\d+
+> setblock 823 -60 802 veggiesdelight:turnip_crop[age=5]
+> cdevtest loot 823 -60 802 rolls=300
+expect verb=loot state="?veggiesdelight:turnip_crop\S* tool=empty .*drops=(\S*,)?veggiesdelight:turnip:\d+
+expect verb=loot state="?veggiesdelight:turnip_crop\S* tool=empty .*drops=(\S*,)?veggiesdelight:turnip_seeds:\d+
+> setblock 824 -60 802 veggiesdelight:zucchini_crop[age=7]
+> cdevtest loot 824 -60 802 rolls=300
+expect verb=loot state="?veggiesdelight:zucchini_crop\S* tool=empty .*drops=(\S*,)?veggiesdelight:zucchini:\d+
+expect verb=loot state="?veggiesdelight:zucchini_crop\S* tool=empty .*drops=(\S*,)?veggiesdelight:zucchini_seeds:\d+
+> fill 816 -61 806 831 -61 806 minecraft:grass_block
+# VD-07
+> setblock 816 -60 806 veggiesdelight:mature_dandelion
+> cdevtest loot 816 -60 806 rolls=100
+expect verb=loot state="?veggiesdelight:mature_dandelion\b\S* tool=empty .*drops=(\S*,)?minecraft:dandelion:100\b
+expect verb=loot state="?veggiesdelight:mature_dandelion\b\S* tool=empty .*drops=(\S*,)?veggiesdelight:dandelion_leaf:(1[0-9]\d)\b
+# VD-07
+> setblock 817 -60 806 veggiesdelight:mature_dandelion
+> cdevtest loot 817 -60 806 tool=minecraft:shears rolls=100
+expect verb=loot state="?veggiesdelight:mature_dandelion\b\S* tool=minecraft:shears .*drops=(\S*,)?veggiesdelight:mature_dandelion:100\b
+# VTD-09
+> setblock 818 -60 806 vintagedelight:golden_egg
+> cdevtest loot 818 -60 806 rolls=50
+expect verb=loot state="?vintagedelight:golden_egg\b\S* tool=empty .*drops=(\S*,)?\S+:\d+
+# VTD-54
+> setblock 819 -60 806 vintagedelight:magic_peanut
+> cdevtest loot 819 -60 806 rolls=10
+expect verb=loot state="?vintagedelight:magic_peanut\b\S* tool=empty .*drops=(\S*,)?vintagedelight:magic_peanut:10\b
+# VTD-54
+> setblock 820 -60 806 vintagedelight:smooth_salt_block
+> cdevtest loot 820 -60 806 tool=minecraft:iron_pickaxe rolls=10
+expect verb=loot state="?vintagedelight:smooth_salt_block\b\S* tool=minecraft:iron_pickaxe .*drops=(\S*,)?vintagedelight:smooth_salt_block:10\b
+# VTD-54
+> setblock 821 -60 806 vintagedelight:vine_tile
+> cdevtest loot 821 -60 806 rolls=10
+expect verb=loot state="?vintagedelight:vine_tile\b\S* tool=empty .*drops=(\S*,)?vintagedelight:vine_tile:10\b
+# VTD-54
+> setblock 822 -60 806 vintagedelight:cheese_wheel
+> cdevtest loot 822 -60 806 rolls=1
+expect verb=loot state="?vintagedelight:cheese_wheel\b\S* tool=empty .*drops=(\S*,)?vintagedelight:cheese_slice:4\b
+# VTD-54 (8 slices since 1.3.0)
+> setblock 823 -60 806 vintagedelight:meat_pizza
+> cdevtest loot 823 -60 806 rolls=1
+expect verb=loot state="?vintagedelight:meat_pizza\b\S* tool=empty .*drops=(\S*,)?vintagedelight:meat_pizza_slice:8\b
+# VTD-54 (one bite gone: 6)
+> setblock 824 -60 806 vintagedelight:cheese_pizza[bites=1]
+> cdevtest loot 824 -60 806 rolls=1
+expect verb=loot state="?vintagedelight:cheese_pizza\b\S* tool=empty .*drops=(\S*,)?vintagedelight:cheese_pizza_slice:6\b
+# FGD-22
+> setblock 825 -60 806 fungidelight:truffle_crate
+> cdevtest loot 825 -60 806 rolls=10
+expect verb=loot state="?fungidelight:truffle_crate\b\S* tool=empty .*drops=(\S*,)?fungidelight:truffle_crate:10\b
+# FGD-22
+> setblock 826 -60 806 fungidelight:morel_mushroom_crate
+> cdevtest loot 826 -60 806 rolls=10
+expect verb=loot state="?fungidelight:morel_mushroom_crate\b\S* tool=empty .*drops=(\S*,)?fungidelight:morel_mushroom_crate:10\b
+# HTD-28
+> setblock 827 -60 806 hostiledelight:candiedslimeblock
+> cdevtest loot 827 -60 806 rolls=10
+expect verb=loot state="?hostiledelight:candiedslimeblock\b\S* tool=empty .*drops=(\S*,)?hostiledelight:candiedslimeblock:10\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-W2FP-03 | Cucumber, ghost pepper and zucchini: own pick by hand and hoe, the iron hoe area picks each once
+@group A
+@commands Survival bot clicks ripe crops with an empty hand, a wooden hoe and an iron hoe (3x3)
+@pass 1 to 2 cucumbers or zucchini, 1 pepper, no seeds, back to age 5 (zucchini 4); area: 7 ripe plants give 7 to 14 zucchini, the unripe one stays, wheat replants
+@fails `HoeHarvestArea`, `CropParity`, Quark harvesting the crop first
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from VTD-04 VTD-76
+> forceload add 832 800 847 831
+sleep 2
+> fill 832 -60 800 847 -59 831 minecraft:air
+> fill 832 -61 800 847 -61 831 minecraft:farmland[moisture=7]
+> fill 840 -61 816 841 -61 817 minecraft:soul_soil
+> pbot spawn w2pick 834 -60 829 minecraft:overworld survival
+sleep 2
+> clear w2pick
+> pbot pickup w2pick off
+# VTD-76 empty hand
+> setblock 833 -60 802 vintagedelight:cucumber_crop[age=7]
+> cdevtest use 833 -60 802 as=w2pick face=up
+> execute if block 833 -60 802 vintagedelight:cucumber_crop[age=5] run say W2P03 cucumber back to 5
+> cdevtest items 833 -60 802 2
+> setblock 840 -60 816 vintagedelight:ghost_pepper_crop[age=7]
+> cdevtest use 840 -60 816 as=w2pick face=up
+> execute if block 840 -60 816 vintagedelight:ghost_pepper_crop[age=5] run say W2P03 ghost pepper back to 5
+> cdevtest items 840 -60 816 2
+# VTD-76 wooden hoe
+> setblock 836 -60 808 veggiesdelight:zucchini_crop[age=7]
+> cdevtest use 836 -60 808 as=w2pick held=minecraft:wooden_hoe face=up
+> execute if block 836 -60 808 veggiesdelight:zucchini_crop[age=4] run say W2P03 zucchini back to 4
+> cdevtest items 836 -60 808 2
+# VTD-04, VTD-76 iron hoe 3x3: eight ripe zucchini, one unripe corner, wheat in the same click beside them
+> fill 834 -60 821 836 -60 823 veggiesdelight:zucchini_crop[age=7]
+> setblock 834 -60 821 veggiesdelight:zucchini_crop[age=2]
+> setblock 836 -60 823 minecraft:wheat[age=7]
+> cdevtest use 835 -60 822 as=w2pick held=minecraft:iron_hoe face=up
+> cdevtest count 834 -60 821 836 -60 823 veggiesdelight:zucchini_crop
+> execute if block 834 -60 821 veggiesdelight:zucchini_crop[age=2] run say W2P03 unripe stays
+> execute if block 836 -60 823 minecraft:wheat[age=0] run say W2P03 wheat replanted
+> execute if block 834 -60 822 veggiesdelight:zucchini_crop[age=4] run say W2P03 picked cell
+> execute if block 834 -60 823 veggiesdelight:zucchini_crop[age=4] run say W2P03 picked cell
+> execute if block 835 -60 821 veggiesdelight:zucchini_crop[age=4] run say W2P03 picked cell
+> execute if block 835 -60 822 veggiesdelight:zucchini_crop[age=4] run say W2P03 picked cell
+> execute if block 835 -60 823 veggiesdelight:zucchini_crop[age=4] run say W2P03 picked cell
+> execute if block 836 -60 821 veggiesdelight:zucchini_crop[age=4] run say W2P03 picked cell
+> execute if block 836 -60 822 veggiesdelight:zucchini_crop[age=4] run say W2P03 picked cell
+> cdevtest items 835 -60 822 4
+> pbot remove w2pick
+expect \] W2P03 cucumber back to 5$
+expect \] W2P03 ghost pepper back to 5$
+expect \] W2P03 zucchini back to 4$
+expect \] W2P03 unripe stays$
+expect \] W2P03 wheat replanted$
+count \] W2P03 picked cell$ == 7
+expect verb=items items=vintagedelight:cucumber:[12] 
+expect verb=items items=vintagedelight:ghost_pepper:1 
+expect verb=items items=veggiesdelight:zucchini:[12] 
+expect verb=items items=(\S*,)?veggiesdelight:zucchini:([7-9]|1[0-4])\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-W2FP-04 | Lush Grass, Evaporator, salt layers, ghost pepper soil
+@group A
+@commands Fake player uses bone meal, a hoe, salt dust and seeds; random ticks on an Evaporator; bot stands in a salt patch
+@pass each `say` mark appears; the bot in the patch stays at its height
+@fails `LushGrassBlock`, `SaltBlock`, `SaltLayerBlock`, `GhostPepperBlock`
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from VTD-08a VTD-12 VTD-75 VTD-81
+> forceload add 848 800 863 831
+sleep 2
+> scoreboard objectives add w2food dummy
+> fill 848 -60 800 863 -55 831 minecraft:air
+> weather clear 100000
+> gamerule doDaylightCycle false
+> time set noon
+# VTD-08a Lush Grass: bone meal grows plants above, a hoe turns it into Rich Soil Farmland
+> fill 850 -61 802 854 -61 806 vintagedelight:lush_grass_block
+> cdevtest use 852 -61 804 held=minecraft:bone_meal face=up
+> cdevtest use 852 -61 804 held=minecraft:bone_meal face=up
+> cdevtest use 852 -61 804 held=minecraft:bone_meal face=up
+> cdevtest use 852 -61 804 held=minecraft:bone_meal face=up
+> execute store result score w2lush w2food run clone 850 -60 802 854 -60 806 850 -50 802 masked
+> execute if score w2lush w2food matches 1.. run say W2P04 bone meal grew plants
+> fill 850 -50 802 854 -50 806 minecraft:air
+> fill 850 -60 802 854 -59 806 minecraft:air
+> cdevtest use 850 -61 802 held=minecraft:iron_hoe face=up
+> execute if block 850 -61 802 farmersdelight:rich_soil_farmland run say W2P04 hoe tills lush grass
+# VTD-12 Evaporator beside water grows salt above; salt dust thickens a layer
+> setblock 852 -61 812 vintagedelight:evaporator
+> setblock 853 -61 812 minecraft:water
+> cdevtest randomtick 852 -61 812 852 -61 812 40 nofluids
+> execute if block 852 -60 812 vintagedelight:salt run say W2P04 evaporator made salt
+> setblock 857 -60 812 vintagedelight:salt[layers=1]
+> cdevtest use 857 -60 812 held=vintagedelight:salt_dust face=up
+> execute if block 857 -60 812 vintagedelight:salt[layers=2] run say W2P04 dust thickens
+> cdevtest use 860 -61 812 held=vintagedelight:salt_dust face=up
+> execute if block 860 -60 812 vintagedelight:salt[layers=1] run say W2P04 dust places a layer
+# VTD-75 a ghost pepper on farmland breaks at the next update; soul soil and Rich Soul Soil keep it and take seeds
+> setblock 850 -61 818 minecraft:farmland
+> setblock 850 -60 818 vintagedelight:ghost_pepper_crop[age=3]
+> setblock 851 -60 818 minecraft:stone
+> execute unless block 850 -60 818 vintagedelight:ghost_pepper_crop run say W2P04 pepper broke on farmland
+> setblock 854 -61 818 minecraft:soul_soil
+> cdevtest use 854 -61 818 held=vintagedelight:ghost_pepper_seeds face=up
+> execute if block 854 -60 818 vintagedelight:ghost_pepper_crop run say W2P04 seeds on soul soil
+> setblock 856 -61 818 nethersdelight:rich_soul_soil
+> cdevtest use 856 -61 818 held=vintagedelight:ghost_pepper_seeds face=up
+> execute if block 856 -60 818 vintagedelight:ghost_pepper_crop run say W2P04 seeds on rich soul soil
+> setblock 858 -61 818 minecraft:farmland
+> cdevtest use 858 -61 818 held=vintagedelight:ghost_pepper_seeds face=up
+> execute unless block 858 -60 818 vintagedelight:ghost_pepper_crop run say W2P04 farmland refuses seeds
+# VTD-81 a player standing in a 2-layer patch is not pushed up while it grows to 8
+> fill 850 -60 824 852 -60 826 vintagedelight:salt[layers=2]
+> pbot spawn w2salt 851.5 -60 825.5 minecraft:overworld survival
+> tp w2salt 851.5 -60 825.5
+sleep 2
+> cdevtest use 851 -60 825 held=vintagedelight:salt_dust face=up
+> cdevtest use 851 -60 825 held=vintagedelight:salt_dust face=up
+> cdevtest use 851 -60 825 held=vintagedelight:salt_dust face=up
+> cdevtest use 851 -60 825 held=vintagedelight:salt_dust face=up
+> cdevtest use 851 -60 825 held=vintagedelight:salt_dust face=up
+> cdevtest use 851 -60 825 held=vintagedelight:salt_dust face=up
+sleep 2
+> execute if block 851 -60 825 vintagedelight:salt[layers=8] run say W2P04 patch is 8 layers
+> cdevtest player w2salt
+> pbot remove w2salt
+expect \] W2P04 bone meal grew plants$
+expect \] W2P04 hoe tills lush grass$
+expect \] W2P04 evaporator made salt$
+expect \] W2P04 dust thickens$
+expect \] W2P04 dust places a layer$
+expect \] W2P04 pepper broke on farmland$
+expect \] W2P04 seeds on soul soil$
+expect \] W2P04 seeds on rich soul soil$
+expect \] W2P04 farmland refuses seeds$
+expect \] W2P04 patch is 8 layers$
+expect verb=player name=w2salt .* y=-(60|59\.[89]\d*|59\.75) 
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-W2FP-05 | Mason jars stack and drop; the Pickling Jar keeps its leftover bottle
+@group A
+@commands Survival bot places jars and jams; two Pickling Jars ferment garlic honey, one over a hopper
+@pass 4 jars on one block, 4 Apple Jams back; glass bottle in leftover slot 9, in the hopper below, and dropped on break
+@fails `MasonJarBlock`, the Fruits Delight jam placement, `FermentingJarBlockEntity`
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from VTD-14 VTD-70 RC-184
+> forceload add 864 800 879 831
+sleep 2
+> fill 864 -60 800 879 -55 831 minecraft:air
+> pbot spawn w2jar 866 -60 804 minecraft:overworld survival
+sleep 2
+> clear w2jar
+> pbot pickup w2jar off
+# VTD-14 empty mason jars stack 1 to 4; a fifth does not join
+> cdevtest use 868 -61 804 as=w2jar held=vintagedelight:empty_mason_jar face=up
+> cdevtest use 868 -60 804 as=w2jar held=vintagedelight:empty_mason_jar face=up
+> cdevtest use 868 -60 804 as=w2jar held=vintagedelight:empty_mason_jar face=up
+> cdevtest use 868 -60 804 as=w2jar held=vintagedelight:empty_mason_jar face=up
+> execute if block 868 -60 804 vintagedelight:empty_mason_jar[jars=4] run say W2P05 four empty jars
+# RC-184 sneak-placed Apple Jam is a Vintage mason jar, stacks to 4, drops its jams
+> cdevtest use 872 -61 804 as=w2jar held=fruitsdelight:apple_jelly face=up sneak
+> cdevtest use 872 -60 804 as=w2jar held=fruitsdelight:apple_jelly face=up sneak
+> cdevtest use 872 -60 804 as=w2jar held=fruitsdelight:apple_jelly face=up sneak
+> cdevtest use 872 -60 804 as=w2jar held=fruitsdelight:apple_jelly face=up sneak
+> execute if block 872 -60 804 vintagedelight:fd_apple_jam_jar[jars=4] run say W2P05 four apple jams
+> cdevtest break 872 -60 804 as=w2jar
+> pbot remove w2jar
+expect \] W2P05 four empty jars$
+expect \] W2P05 four apple jams$
+expect verb=break drops=(\S*,)?fruitsdelight:apple_jelly:4\b
+# VTD-70 the leftover glass bottle of fermented garlic honey, a hopper below pulls it, breaking drops it
+> setblock 868 -59 812 vintagedelight:fermenting_jar{inventory:{Items:[{Slot:0,id:"veggiesdelight:garlic_clove",Count:1b},{Slot:1,id:"veggiesdelight:garlic_clove",Count:1b},{Slot:2,id:"veggiesdelight:garlic_clove",Count:1b},{Slot:3,id:"veggiesdelight:garlic_clove",Count:1b},{Slot:4,id:"minecraft:honey_bottle",Count:1b}]}}
+> setblock 872 -59 812 vintagedelight:fermenting_jar{inventory:{Items:[{Slot:0,id:"veggiesdelight:garlic_clove",Count:1b},{Slot:1,id:"veggiesdelight:garlic_clove",Count:1b},{Slot:2,id:"veggiesdelight:garlic_clove",Count:1b},{Slot:3,id:"veggiesdelight:garlic_clove",Count:1b},{Slot:4,id:"minecraft:honey_bottle",Count:1b}]}}
+> setblock 872 -60 812 minecraft:hopper
+> cdevtest tickwarp 1500
+waitlog verb=tickwarp end=done 240
+> cdevtest inv 868 -59 812
+> cdevtest inv 872 -60 812
+> cdevtest break 868 -59 812 held=minecraft:iron_pickaxe
+expect verb=inv slot=9 item=minecraft:glass_bottle
+expect verb=inv slot=[0-4] item=minecraft:glass_bottle
+expect verb=break drops=\S*minecraft:glass_bottle:1\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-W2FP-06 | Ghost Charcoal, Ender Substance, Blazing Apple and Dioxide on bots
+@group A
+@commands Fresh bots eat each item; `/effect give` Dioxide on land and under water
+@pass Ghost Charcoal: Wither I 0:05, Fire Resistance 3:00; Ender Substance: 8 damage, Resistance IV 0:30; Blazing Apple: Fire Resistance II, Absorption III 0:30; Dioxide hurts only in water without Water Breathing
+@fails the item food properties, the Hostile Delight procedures
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from VTD-67 HTD-11 HTD-18 HTD-20
+> forceload add 880 800 895 831
+sleep 2
+> gamerule naturalRegeneration false
+> pbot spawn w2ch 882 -60 804 minecraft:overworld survival
+> pbot spawn w2es 884 -60 804 minecraft:overworld survival
+> pbot spawn w2ba 886 -60 804 minecraft:overworld survival
+> pbot spawn w2di 888 -60 804 minecraft:overworld survival
+> pbot spawn w2wa 890 -60 804 minecraft:overworld survival
+> pbot spawn w2wb 892 -60 804 minecraft:overworld survival
+sleep 2
+> effect clear w2ch
+> effect clear w2es
+> effect clear w2ba
+> effect clear w2di
+> effect clear w2wa
+> effect clear w2wb
+> pbot vulnerable w2es on
+> pbot vulnerable w2ba on
+> pbot vulnerable w2di on
+> pbot vulnerable w2wa on
+> pbot vulnerable w2wb on
+# VTD-67 ghost charcoal at full hunger
+> pbot hold w2ch vintagedelight:ghost_charcoal
+> pbot eat w2ch
+sleep 3
+> cdevtest player w2ch
+# HTD-18 Ender Substance: 8 damage, Resistance IV
+> pbot hold w2es hostiledelight:endersubstance
+> pbot eat w2es
+sleep 3
+> cdevtest player w2es
+# HTD-20 Blazing Apple: each effect once
+> pbot hold w2ba hostiledelight:blazingapple
+> pbot eat w2ba
+sleep 3
+> cdevtest player w2ba
+# HTD-11 Dioxide on land, in water, in water with Water Breathing
+> fill 882 -60 815 892 -56 821 minecraft:glass
+> fill 883 -60 816 891 -56 820 minecraft:water
+> tp w2wa 885.5 -60 818.5
+> tp w2wb 889.5 -60 818.5
+> effect give w2wb minecraft:water_breathing 60 0
+> effect give w2di hostiledelight:dioxide 60 0
+> effect give w2wa hostiledelight:dioxide 60 0
+> effect give w2wb hostiledelight:dioxide 60 0
+sleep 8
+> cdevtest player w2di
+> cdevtest player w2wa
+> cdevtest player w2wb
+> pbot remove w2ch
+> pbot remove w2es
+> pbot remove w2ba
+> pbot remove w2di
+> pbot remove w2wa
+> pbot remove w2wb
+> gamerule naturalRegeneration true
+expect verb=player name=w2ch effects=(\S*,)?minecraft:wither:0:\d+
+expect verb=player name=w2ch effects=(\S*,)?minecraft:fire_resistance:0:3[45]\d\d\b
+expect verb=player name=w2es .* health=12\b
+expect verb=player name=w2es effects=(\S*,)?minecraft:resistance:3:5\d\d\b
+expect verb=player name=w2ba effects=(\S*,)?minecraft:fire_resistance:1:5\d\d\b
+expect verb=player name=w2ba effects=(\S*,)?minecraft:absorption:2:5\d\d\b
+expect verb=player name=w2di .* health=20\b
+reject verb=player name=w2wa .* health=20\b
+expect verb=player name=w2wa .* health=[\d.]+
+expect verb=player name=w2wb .* health=20\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-W2FP-07 | Oven heat sources, and a cookie bake
+@group A
+@commands An Oven over each block of the OV-04 list; block state `lit`; 12 cookies after the bake
+@pass lit over fire, lit campfire, magma, lava and a fueled blaze burner; not over an unlit campfire, an empty burner, a stove or another Oven
+@fails `#creativedelight:oven_heat_sources`, `OvenBlockEntity` heat check
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from OV-04 OV-06
+> forceload add 896 800 927 831
+sleep 2
+> fill 896 -60 800 927 -55 831 minecraft:air
+> gamerule doFireTick false
+# OV-04: one oven with a cookie bake over each heat source
+> setblock 897 -60 804 minecraft:campfire[lit=true]
+> setblock 897 -59 804 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"creativedelight:cookie_dough",Count:1b},{Slot:1,id:"minecraft:cocoa_beans",Count:1b},{Slot:2,id:"minecraft:cocoa_beans",Count:1b},{Slot:6,id:"creativedelight:baking_sheet",Count:1b}]}}
+> setblock 900 -60 804 minecraft:magma_block
+> setblock 900 -59 804 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"creativedelight:cookie_dough",Count:1b},{Slot:1,id:"minecraft:cocoa_beans",Count:1b},{Slot:2,id:"minecraft:cocoa_beans",Count:1b},{Slot:6,id:"creativedelight:baking_sheet",Count:1b}]}}
+> fill 902 -60 803 904 -60 805 minecraft:stone
+> setblock 903 -60 804 minecraft:lava
+> setblock 903 -59 804 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"creativedelight:cookie_dough",Count:1b},{Slot:1,id:"minecraft:cocoa_beans",Count:1b},{Slot:2,id:"minecraft:cocoa_beans",Count:1b},{Slot:6,id:"creativedelight:baking_sheet",Count:1b}]}}
+> setblock 906 -61 804 minecraft:netherrack
+> setblock 906 -60 804 minecraft:fire
+> setblock 906 -59 804 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"creativedelight:cookie_dough",Count:1b},{Slot:1,id:"minecraft:cocoa_beans",Count:1b},{Slot:2,id:"minecraft:cocoa_beans",Count:1b},{Slot:6,id:"creativedelight:baking_sheet",Count:1b}]}}
+> setblock 909 -60 804 create:blaze_burner[blaze=kindled]
+> setblock 909 -59 804 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"creativedelight:cookie_dough",Count:1b},{Slot:1,id:"minecraft:cocoa_beans",Count:1b},{Slot:2,id:"minecraft:cocoa_beans",Count:1b},{Slot:6,id:"creativedelight:baking_sheet",Count:1b}]}}
+> setblock 912 -60 804 minecraft:campfire[lit=false]
+> setblock 912 -59 804 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"creativedelight:cookie_dough",Count:1b},{Slot:1,id:"minecraft:cocoa_beans",Count:1b},{Slot:2,id:"minecraft:cocoa_beans",Count:1b},{Slot:6,id:"creativedelight:baking_sheet",Count:1b}]}}
+> setblock 915 -60 804 create:blaze_burner[blaze=none]
+> setblock 915 -59 804 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"creativedelight:cookie_dough",Count:1b},{Slot:1,id:"minecraft:cocoa_beans",Count:1b},{Slot:2,id:"minecraft:cocoa_beans",Count:1b},{Slot:6,id:"creativedelight:baking_sheet",Count:1b}]}}
+> setblock 918 -60 804 farmersdelight:stove[lit=true]
+> setblock 918 -59 804 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"creativedelight:cookie_dough",Count:1b},{Slot:1,id:"minecraft:cocoa_beans",Count:1b},{Slot:2,id:"minecraft:cocoa_beans",Count:1b},{Slot:6,id:"creativedelight:baking_sheet",Count:1b}]}}
+> setblock 921 -60 804 nethersdelight:blackstone_stove[lit=true]
+> setblock 921 -59 804 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"creativedelight:cookie_dough",Count:1b},{Slot:1,id:"minecraft:cocoa_beans",Count:1b},{Slot:2,id:"minecraft:cocoa_beans",Count:1b},{Slot:6,id:"creativedelight:baking_sheet",Count:1b}]}}
+# OV-04: another oven below is no heat
+> setblock 925 -60 804 minecraft:campfire[lit=true]
+> setblock 925 -59 804 creativedelight:oven[facing=north]
+> setblock 925 -58 804 creativedelight:oven[facing=north]
+> cdevtest tickwarp 60
+waitlog verb=tickwarp end=done 60
+> execute if block 897 -59 804 creativedelight:oven[lit=true] run say W2P07 lit campfire lit
+> execute if block 900 -59 804 creativedelight:oven[lit=true] run say W2P07 magma lit
+> execute if block 903 -59 804 creativedelight:oven[lit=true] run say W2P07 lava lit
+> execute if block 906 -59 804 creativedelight:oven[lit=true] run say W2P07 fire lit
+> execute if block 909 -59 804 creativedelight:oven[lit=true] run say W2P07 fueled blaze burner lit
+> execute if block 912 -59 804 creativedelight:oven[lit=false] run say W2P07 unlit campfire not lit
+> execute if block 915 -59 804 creativedelight:oven[lit=false] run say W2P07 empty blaze burner not lit
+> execute if block 918 -59 804 creativedelight:oven[lit=false] run say W2P07 FD stove not lit
+> execute if block 921 -59 804 creativedelight:oven[lit=false] run say W2P07 blackstone stove not lit
+> execute if block 925 -58 804 creativedelight:oven[lit=false] run say W2P07 oven on oven not lit
+> cdevtest tickwarp 400
+waitlog verb=tickwarp end=done 60
+> cdevtest inv 897 -59 804
+expect verb=inv slot=9 item=minecraft:cookie\*12
+expect \] W2P07 lit campfire lit$
+expect \] W2P07 magma lit$
+expect \] W2P07 lava lit$
+expect \] W2P07 fire lit$
+expect \] W2P07 fueled blaze burner lit$
+expect \] W2P07 unlit campfire not lit$
+expect \] W2P07 empty blaze burner not lit$
+expect \] W2P07 FD stove not lit$
+expect \] W2P07 blackstone stove not lit$
+expect \] W2P07 oven on oven not lit$
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-W2FP-08 | Oven and pots: leftovers, opened cans, hopper feed, pot on top, heat damage, drops
+@group A
+@commands Ovens and pots with preset contents over lit and unlit campfires, 900 ticks
+@pass muffin leaves a glass bottle; the opened can bakes nothing; the hopper-fed bake works; pots cook only over a lit Oven; a lit Oven burns a standing player but not a sneaking one; breaking drops Oven and contents
+@fails `OvenBlockEntity`, `OvenBlock.stepOn`, the pot heat tags
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from RB-10 OV-08 OV-10 OV-12 OV-29 MND-19
+> forceload add 928 800 959 831
+sleep 2
+> fill 928 -60 800 959 -55 831 minecraft:air
+> setblock 930 -60 804 minecraft:campfire[lit=true]
+> setblock 934 -60 804 minecraft:campfire[lit=true]
+> setblock 938 -60 804 minecraft:campfire[lit=true]
+> setblock 942 -60 804 minecraft:campfire[lit=true]
+> setblock 946 -60 804 minecraft:campfire[lit=true]
+# RB-10 pumpkin muffins with a milk bottle: the bottle stays as a leftover
+> setblock 930 -59 804 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"farmersdelight:pumpkin_slice",Count:1b},{Slot:1,id:"farmersdelight:pumpkin_slice",Count:1b},{Slot:2,id:"create:wheat_flour",Count:1b},{Slot:3,id:"farmersdelight:milk_bottle",Count:1b},{Slot:4,id:"minecraft:egg",Count:1b},{Slot:5,id:"minecraft:sugar",Count:1b},{Slot:6,id:"creativedelight:muffin_tin",Count:1b},{Slot:8,id:"minecraft:paper",Count:8b}]}}
+# OV-29 an opened pie filling can does not start a bake, a full one does
+> setblock 934 -59 804 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"farmersdelight:pie_crust",Count:1b},{Slot:1,id:"creativedelight:canned_apple_pie_filling",Count:1b,tag:{CanServings:1}},{Slot:6,id:"creativedelight:pie_tin",Count:1b}]}}
+> setblock 938 -59 804 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:0,id:"farmersdelight:pie_crust",Count:1b},{Slot:1,id:"creativedelight:canned_apple_pie_filling",Count:1b},{Slot:6,id:"creativedelight:pie_tin",Count:1b}]}}
+# OV-10 a hopper on the side feeds one dough; the bread bakes and the down face shows it
+> setblock 942 -59 804 creativedelight:oven[facing=north]{Inventory:{Size:10,Items:[{Slot:6,id:"creativedelight:baking_sheet",Count:1b}]}}
+> setblock 943 -59 804 minecraft:hopper[facing=west]{Items:[{Slot:0b,id:"create:dough",Count:1b}]}
+# OV-08 campfire, oven, cooking pot: the pot cooks; over an oven on an unlit campfire it does not
+> setblock 946 -59 804 creativedelight:oven[facing=north]
+> setblock 946 -58 804 farmersdelight:cooking_pot{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:1b},{Slot:1,id:"farmersdelight:milk_bottle",Count:1b},{Slot:2,id:"minecraft:egg",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b}]}}
+> setblock 950 -60 804 minecraft:campfire[lit=false]
+> setblock 950 -59 804 creativedelight:oven[facing=north]
+> setblock 950 -58 804 farmersdelight:cooking_pot{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:1b},{Slot:1,id:"farmersdelight:milk_bottle",Count:1b},{Slot:2,id:"minecraft:egg",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b}]}}
+# MND-19 the copper pot cooks on a lit oven and not on an unlit one
+> setblock 954 -60 804 minecraft:campfire[lit=true]
+> setblock 954 -59 804 creativedelight:oven[facing=north]
+> setblock 954 -58 804 miners_delight:copper_pot{Inventory:{Items:[{Slot:0b,id:"minecraft:glow_berries",Count:1b},{Slot:1b,id:"farmersdelight:milk_bottle",Count:1b},{Slot:2b,id:"minecraft:egg",Count:1b},{Slot:3b,id:"minecraft:sugar",Count:1b}]}}
+> setblock 957 -60 804 minecraft:campfire[lit=false]
+> setblock 957 -59 804 creativedelight:oven[facing=north]
+> setblock 957 -58 804 miners_delight:copper_pot{Inventory:{Items:[{Slot:0b,id:"minecraft:glow_berries",Count:1b},{Slot:1b,id:"farmersdelight:milk_bottle",Count:1b},{Slot:2b,id:"minecraft:egg",Count:1b},{Slot:3b,id:"minecraft:sugar",Count:1b}]}}
+> cdevtest tickwarp 900
+waitlog verb=tickwarp end=done 90
+> data get block 930 -59 804
+> data get block 934 -59 804
+> data get block 938 -59 804
+> data get block 942 -59 804
+> data get block 946 -58 804
+> data get block 950 -58 804
+> data get block 954 -58 804
+> data get block 957 -58 804
+> cdevtest inv 942 -59 804 face=down
+expect verb=inv slot=\d+ item=minecraft:bread
+expect 930, -59, 804 has the following block data: (?=.*creativedelight:pumpkin_muffin).*Remainders: \{.*minecraft:glass_bottle
+reject 934, -59, 804 has the following block data: .*farmersdelight:apple_pie"
+expect 938, -59, 804 has the following block data: .*farmersdelight:apple_pie"
+expect 942, -59, 804 has the following block data: (?=.*minecraft:bread").*
+expect 946, -58, 804 has the following block data: .*farmersdelight:glow_berry_custard
+reject 950, -58, 804 has the following block data: .*glow_berry_custard
+expect 954, -58, 804 has the following block data: .*glow_berry_custard
+reject 957, -58, 804 has the following block data: .*glow_berry_custard
+# OV-12 a lit oven hurts a player who stands on it, not a sneaking one; a broken oven drops itself and its contents
+> pbot spawn w2hot 930.5 -58 804.5 minecraft:overworld survival
+> pbot vulnerable w2hot on
+> gamerule naturalRegeneration false
+> tp w2hot 930.5 -58 804.5
+sleep 5
+> cdevtest player w2hot
+> pbot remove w2hot
+> pbot spawn w2cold 938.5 -58 804.5 minecraft:overworld survival
+> pbot sneak w2cold on
+> pbot vulnerable w2cold on
+> tp w2cold 938.5 -58 804.5
+sleep 5
+> cdevtest player w2cold
+> pbot remove w2cold
+> gamerule naturalRegeneration true
+> cdevtest break 938 -59 804 held=minecraft:iron_pickaxe
+reject verb=player name=w2hot .* health=20\b
+expect verb=player name=w2hot .* health=
+expect verb=player name=w2cold .* health=20\b
+expect verb=break drops=(?=\S*creativedelight:oven:1)(?=\S*farmersdelight:apple_pie:1)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-W2FP-09 | Barbeque: putting out the grill, the tray, skewers from minced beef and sweet potato
+@group A
+@commands Survival bot and `/setblock` blocks
+@pass water, a splash water bottle and a shovel put the grill out, flint and steel relights it; the tray holds 3 stacks and breaks unsupported; the basin makes a Raw Beef and a Raw Potato Skewer
+@fails `GrillBlock`, `TrayBlock`, the skewering recipes
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from BBQ-18 BBQ-19 BBQ-30
+> forceload add 960 800 975 831
+sleep 2
+> fill 960 -60 800 975 -55 831 minecraft:air
+> weather clear 100000
+> pbot spawn w2bbq 962 -60 808 minecraft:overworld survival
+sleep 2
+> clear w2bbq
+# BBQ-18 water bucket, splash water bottle and shovel put out the grill on a campfire
+> setblock 963 -60 804 barbequesdelight:grill[has_campfire=true,lit=true]
+> cdevtest use 963 -60 804 held=minecraft:water_bucket face=up hand=client
+> execute if block 963 -60 804 barbequesdelight:grill[lit=false] run say W2P09 water put it out
+> setblock 967 -60 804 barbequesdelight:grill[has_campfire=true,lit=true]
+> cdevtest use 967 -60 804 held=minecraft:iron_shovel face=up hand=client
+> execute if block 967 -60 804 barbequesdelight:grill[lit=false] run say W2P09 shovel put it out
+> setblock 971 -60 804 barbequesdelight:grill[has_campfire=true,lit=true]
+> summon minecraft:potion 971.5 -58 804.5 {Item:{id:"minecraft:splash_potion",Count:1b,tag:{Potion:"minecraft:water"}},Motion:[0.0,-0.4,0.0]}
+sleep 3
+> execute if block 971 -60 804 barbequesdelight:grill[lit=false] run say W2P09 splash put it out
+> cdevtest use 967 -60 804 as=w2bbq held=minecraft:flint_and_steel face=up
+> execute if block 967 -60 804 barbequesdelight:grill[lit=true] run say W2P09 relit
+# BBQ-19 the tray holds 3 stacks; without support it breaks
+> setblock 963 -60 812 minecraft:stone
+> setblock 963 -59 812 barbequesdelight:tray[facing=north]{Items:{Items:[{Slot:0,id:"minecraft:beef",Count:1b},{Slot:1,id:"minecraft:carrot",Count:1b},{Slot:2,id:"minecraft:potato",Count:1b}]}}
+> cdevtest inv 963 -59 812
+> setblock 963 -60 812 minecraft:air
+sleep 1
+> execute unless block 963 -59 812 barbequesdelight:tray run say W2P09 unsupported tray broke
+# BBQ-30 two minced beef in the basin, stick in hand, cabbage leaves in the off hand
+> setblock 967 -60 812 barbequesdelight:basin[facing=north]{Items:{Items:[{Slot:0,id:"farmersdelight:minced_beef",Count:2b}]}}
+> item replace entity w2bbq weapon.offhand with farmersdelight:cabbage_leaf 2
+> cdevtest use 967 -60 812 as=w2bbq held=minecraft:stick hit=0.75,0.2,0.5 face=up
+> data get entity w2bbq Inventory
+> setblock 971 -60 812 barbequesdelight:basin[facing=north]{Items:{Items:[{Slot:0,id:"veggiesdelight:sweet_potato",Count:2b}]}}
+> item replace entity w2bbq weapon.offhand with farmersdelight:bacon 2
+> cdevtest use 971 -60 812 as=w2bbq held=minecraft:stick hit=0.75,0.2,0.5 face=up
+> data get entity w2bbq Inventory
+> pbot remove w2bbq
+expect \] W2P09 water put it out$
+expect \] W2P09 shovel put it out$
+expect \] W2P09 splash put it out$
+expect \] W2P09 relit$
+expect \] W2P09 unsupported tray broke$
+expect verb=inv slot=2 item=minecraft:potato
+expect (has the following entity data: .*|verb=use main=)barbequesdelight:raw_beef_skewer
+expect (has the following entity data: .*|verb=use main=)barbequesdelight:raw_potato_skewer
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-W2FP-10 | Sauce effects on a Beef Skewer; guardian drops
+@group A
+@commands Bot eats flavored skewers until the 50 % Strength has landed; 10 guardians killed
+@pass buffalo: Strength II 0:45; barbeque: Strength I 3:00; guardians drop Guardian Shells and shards, no fillet
+@fails `barbequesdelight` flavors in `flavors.js`; `oceansdelight/loot.js`
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from BBQ-29 HTD-05
+> forceload add 976 800 991 831
+sleep 2
+> pbot spawn w2sk 978 -60 804 minecraft:overworld survival
+sleep 2
+# BBQ-29 buffalo sauce on a Beef Skewer; the skewer gives Strength at 50 %, so it is eaten up to 8 times
+> effect clear w2sk
+> pbot hunger w2sk 4
+repeat 8
+> pbot hunger w2sk 4
+> item replace entity w2sk weapon.mainhand with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:buffalo"]}
+> pbot eat w2sk
+sleep 3
+end
+> cdevtest player w2sk
+# BBQ-29 barbeque sauce on a Beef Skewer; the skewer gives Strength at 50 %, so it is eaten up to 8 times
+> effect clear w2sk
+> pbot hunger w2sk 4
+repeat 8
+> pbot hunger w2sk 4
+> item replace entity w2sk weapon.mainhand with barbequesdelight:grilled_beef_skewer{Flavors:["barbequesdelight:barbeque"]}
+> pbot eat w2sk
+sleep 3
+end
+> cdevtest player w2sk
+> pbot remove w2sk
+expect verb=player name=w2sk effects=(\S*,)?minecraft:strength:1:\d{2,3}\b
+expect verb=player name=w2sk effects=(\S*,)?minecraft:strength:0:[23]\d\d\d\b
+# HTD-05 guardian: Guardian Shell and shards, no Hostile fillet
+> cdevtest kill 984 -60 812 minecraft:guardian n=10 held=minecraft:iron_sword
+expect verb=kill .*oceansdelight:guardian:\d+
+expect verb=kill .*minecraft:prismarine_shard:\d+
+reject verb=kill .*hostiledelight:guardianfillet
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-W2FP-13 | Vintage crops in village house, ruined portal and bastion hoglin stable loot
+@group A
+@commands 150 rolls of each table, drops summed per table
+@pass each of the three tables gives a Vintage crop (VTD-74; `/loottuning` prints only a pack count)
+@fails the Vintage entries of `loot_config.json`
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from VTD-74
+> forceload add 796 848 831 863
+sleep 2
+> kill @e[type=minecraft:item]
+pace 0.05
+repeat 150
+> loot spawn 802 -60 856 loot minecraft:chests/village/village_plains_house
+end
+> cdevtest items 802 -60 856 4
+repeat 150
+> loot spawn 814 -60 856 loot minecraft:chests/ruined_portal
+end
+> cdevtest items 814 -60 856 4
+repeat 150
+> loot spawn 826 -60 856 loot minecraft:chests/bastion_hoglin_stable
+end
+> cdevtest items 826 -60 856 4
+pace 2
+> loottuning
+expect Loot tuning: active
+count verb=items items=\S*vintagedelight:(oat|raw_oats|peanut|cucumber|ghost_pepper)\S*:\d+ == 3
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-W2FP-11 | Honey Jar and the Supplementaries jar
+@group A
+@commands Use a Honey Jar, then an empty mason jar, on a Supplementaries jar (after `/reload`, which fills the soft fluid items)
+@pass the jar holds honey, not apple sauce; the mason jar comes back as a Honey Jar
+@fails the honey soft fluid of the Vintage member
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from VTD-73
+> forceload add 976 800 991 831
+sleep 2
+> fill 976 -60 820 990 -55 831 minecraft:air
+# VTD-73 a Honey Jar empties into a Supplementaries jar as honey and fills back into an empty mason jar
+> reload
+waitlog Loaded \d+ pocket computer upgrades 300
+sleep 10
+> setblock 980 -60 824 supplementaries:jar
+> cdevtest use 980 -60 824 held=vintagedelight:honey_jar hand=main
+> cdevtest be 980 -60 824
+> cdevtest use 980 -60 824 held=vintagedelight:empty_mason_jar hand=main
+expect verb=be .*Fluid:.{1,2}\S*honey
+reject verb=be .*apple_sauce
+expect verb=use main=vintagedelight:honey_jar\*1
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)
+
+## SQ-W2FP-12 | Cooking Pot leftovers: bucket slot, stall, kept over a restart
+@group A
+@commands Pots with a milk-bucket recipe, one with both leftover slots taken; then a server restart
+@pass the bucket sits in a leftover slot; the blocked pot does not serve its meal; the bucket is still there after the restart
+@fails Creative Delight remainder buffer
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from RB-02 RB-04 RB-08
+@absent creativedelight:remainder_buffer
+> forceload add 800 832 831 847
+sleep 2
+> fill 800 -60 832 831 -55 847 minecraft:air
+> setblock 802 -60 836 minecraft:campfire[lit=true]
+> setblock 806 -60 836 minecraft:campfire[lit=true]
+# RB-02 the bucket of a milk-bucket recipe is in a leftover slot; RB-04 with both leftover slots taken by other items the pot waits, and resumes when one is free
+> setblock 802 -59 836 farmersdelight:cooking_pot{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:1b},{Slot:1,id:"minecraft:milk_bucket",Count:1b},{Slot:2,id:"minecraft:egg",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b}]}}
+> setblock 806 -59 836 farmersdelight:cooking_pot{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:1b},{Slot:1,id:"minecraft:milk_bucket",Count:1b},{Slot:2,id:"minecraft:egg",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b}]},ForgeCaps:{"creativedelight:remainder_buffer":{Items:[{Slot:0,id:"minecraft:stick",Count:1b},{Slot:1,id:"minecraft:bone",Count:1b}]}}}
+> cdevtest tickwarp 900
+waitlog verb=tickwarp end=done 90
+> data get block 802 -59 836
+> data get block 806 -59 836
+> execute unless data block 806 -59 836 Inventory.Items[{id:"farmersdelight:glow_berry_custard"}] run say W2P12 blocked pot waits
+> data modify block 806 -59 836 ForgeCaps."creativedelight:remainder_buffer".Items set value [{Slot:0,id:"minecraft:stick",Count:1b}]
+> cdevtest tickwarp 900
+waitlog verb=tickwarp end=done 90
+> data get block 806 -59 836
+> execute if data block 806 -59 836 Inventory.Items[{id:"farmersdelight:glow_berry_custard"}] run say W2P12 pot resumed
+expect \] W2P12 blocked pot waits$
+expect \] W2P12 pot resumed$
+expect 802, -59, 836 has the following block data: .*remainder_buffer.*minecraft:bucket
+expect 802, -59, 836 has the following block data: .*glow_berry_custard
+# RB-08 leftovers survive a restart
+> save-all flush
+sleep 3
+restart 600
+> forceload query 802 836
+> execute if data block 802 -59 836 ForgeCaps."creativedelight:remainder_buffer".Items[{id:"minecraft:bucket"}] run say W2P12 bucket kept over the restart
+expect \] W2P12 bucket kept over the restart$
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found|no such bot|no such item)

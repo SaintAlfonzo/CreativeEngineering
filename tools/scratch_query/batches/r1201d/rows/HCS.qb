@@ -76,12 +76,13 @@ capture FO nearest minecraft:forest is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > chunky world minecraft:overworld
 > chunky shape square
 > chunky center {FO1} {FO3}
-> chunky radius 240
+# 2026-12-02 r1203 bf2: a 30 x 30 chunk square held only 54 forest chunks: 60 x 60
+> chunky radius 480
 > chunky start
-waitlog Task finished 1800
+waitlog Task finished 7200
 > save-all flush
 sleep 10
-shell python3 $INST/tools/scratch_query/region_blocks.py blocks @ 'hearthandharvest:nest' --box $(( {FO1} - 240 )) $(( {FO3} - 240 )) $(( {FO1} + 240 )) $(( {FO3} + 240 )) --near 'leaves' 2>&1 | tail -40
+shell python3 $INST/tools/scratch_query/region_blocks.py blocks @ 'hearthandharvest:nest' --box $(( {FO1} - 480 )) $(( {FO3} - 480 )) $(( {FO1} + 480 )) $(( {FO3} + 480 )) --near 'leaves' 2>&1 | tail -40
 # r1126q I26 (plan_scratch_fixes_r1126q.md): the 2026-11-26 FAIL took the square total (9 of 961 chunks) against 1 in 6 of 900, but the square is mostly other biomes; the rate is read per forest biome from the census table
 look per-biome census lines: minecraft:forest (and each crow_nest_forests biome) chunks with a nest about 1 in 6 of that biome's chunks (about 0.1 to 0.25), every nest with a leaves neighbor and depth 0 (top block), none on grass; ignore the square total
 

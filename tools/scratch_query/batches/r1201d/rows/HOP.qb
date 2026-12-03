@@ -159,7 +159,8 @@ waitlog countset farmersdelight:wild_carrots: \d+ 120
 capture HV2 countset hearthandharvest:hops_vine: \d+ \(in (\d+) chunks\)
 capture WC2 countset farmersdelight:wild_carrots: \d+ \(in (\d+) chunks\)
 count \[zhh2\] countset columns skipped: 0$ == 2
-shell python3 -c "import sys; h=int('{HV1}')+int('{HV2}'); w=int('{WC1}')+int('{WC2}'); print('hops chunks',h,'carrot chunks',w); sys.exit(0 if h>=1 and w>0 and h*4<=w else 1)"
+# 2026-12-03 r1203b: 'at most a quarter of the carrot chunks' was wrong against the docs: hops 1 in 96 chunks, wild carrots 1 in 60 (crops_by_biome.md), so about 0.6 of the carrot count, and 3 carrot chunks in 512 is itself a low draw (8.5 expected). Docs value: 512 chunks / 96 = 5.3 hops chunks; 1 to 12 allows a tree-only feature and a Poisson spread
+shell python3 -c "import sys; h=int('{HV1}')+int('{HV2}'); w=int('{WC1}')+int('{WC2}'); print('hops chunks',h,'carrot chunks',w); sys.exit(0 if 1<=h<=12 and w>0 else 1)"
 reject \[zhh2\] .*(error|Error)
 
 ## SQ-HOP-15 | judged from SQ-HH-304's countsets: wild carrots and adzuki sprouts found in the forest boxes (chance 60, rarity 64)
@@ -169,7 +170,29 @@ reject \[zhh2\] .*(error|Error)
 @pass the shell shows `chance = 60`; the sum of each block's two countsets is at least 1 (expected about 8 carrot and 4 adzuki attempts over the 512 chunks, most under a closed canopy fail: r1115 counted 0 of both at 120 and 128); `columns skipped: 0`
 @fails FD config `[world.wild_carrots] chance` (copy in configs_edited/); the pack's placed feature `kubejs/data/neapolitan/worldgen/placed_feature/patch_adzuki_sprouts.json` not overriding Neapolitan's (rarity 128); `wild_crops.json` adzuki and carrot rules (farming/wild-crops #9)
 @reviewed 2026-11-22
-look wild_carrots and adzuki_sprouts countset sums each at least 1 over the two sites; 0 of one with nothing skipped: compare with the rate and look at the placed feature
+# 2026-12-02 r1203 bf2: the row only judged another row's lines: its own two forest sites, as SQ-HOP-06
+> locate biome minecraft:forest
+waitlog (minecraft:forest is at \[|Could not find) 300
+capture P is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {P1-120} {P3-120} {P1+119} {P3+119}
+sleep 300
+> zhh2 countset {P1-120} 40 {P3-120} {P1+119} 120 {P3+119} farmersdelight:wild_carrots,neapolitan:adzuki_sprouts
+waitlog countset neapolitan:adzuki_sprouts: \d+ 120
+capture WC1 countset farmersdelight:wild_carrots: (\d+) 
+capture AD1 countset neapolitan:adzuki_sprouts: (\d+) 
+> execute positioned 2144 70 -2592 run locate biome minecraft:forest
+waitlog (minecraft:forest is at \[(?!{P1}, )|Could not find) 300
+capture Q is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {Q1-120} {Q3-120} {Q1+119} {Q3+119}
+sleep 300
+> zhh2 countset {Q1-120} 40 {Q3-120} {Q1+119} 120 {Q3+119} farmersdelight:wild_carrots,neapolitan:adzuki_sprouts
+waitlog countset neapolitan:adzuki_sprouts: \d+ 120
+capture WC2 countset farmersdelight:wild_carrots: (\d+) 
+capture AD2 countset neapolitan:adzuki_sprouts: (\d+) 
+count \[zhh2\] countset columns skipped: 0$ == 2
+shell python3 -c "import sys; w=int('{WC1}')+int('{WC2}'); a=int('{AD1}')+int('{AD2}'); print('wild carrots',w,'adzuki',a); sys.exit(0 if w>=1 and a>=1 else 1)"
+shell grep -A3 "wild_carrots\]" config/farmersdelight-common.toml | tee /dev/stderr | grep -qE "chance = 60$"
+reject \[zhh2\] .*(error|Error)
 
 ## SQ-HOP-07 | hops on an empty Vinery lattice (no farmland): age 1, grape=hops; one hops used
 @group A

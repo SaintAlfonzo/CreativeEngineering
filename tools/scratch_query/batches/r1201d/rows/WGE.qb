@@ -621,14 +621,21 @@ waitlog (nearest ancient_enchantment_temple:temple.* is at|type "?ancient_enchan
 capture AT nearest ancient_enchantment_temple:temple.* is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {AT1-32} {AT3-32} {AT1+32} {AT3+32}
 sleep 20
-> summon minecraft:armor_stand {AT1} 300 {AT3} {Tags:["w12g"],NoGravity:1b,Invisible:1b}
-> spreadplayers {AT1} {AT3} 0 1 false @e[tag=w12g,limit=1]
-sleep 1
-> data get entity @e[tag=w12g,limit=1] Pos
-capture GAT entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> kill @e[tag=w12g]
-> cwgspawnbox {AT1} {GAT2} {AT3} creature
-sleep 1
+# 2026-12-03 r1203b: the probe stood at the surface (y 91, spreadplayers): the temple is referenced there but allay_temples has no bounding_box (default piece), so only a position inside a temple piece answers. A sweep of 512 markers (y 10 to 134 step 4, x and z -8 to 16 step 8) reads every layer; any hit is enough
+> kill @e[type=minecraft:marker,tag=w12m]
+> summon minecraft:marker {AT1-8} 10 {AT3-8} {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run summon minecraft:marker ~ ~4 ~ {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run summon minecraft:marker ~ ~8 ~ {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run summon minecraft:marker ~ ~16 ~ {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run summon minecraft:marker ~ ~32 ~ {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run summon minecraft:marker ~ ~64 ~ {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run summon minecraft:marker ~8 ~ ~ {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run summon minecraft:marker ~16 ~ ~ {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run summon minecraft:marker ~ ~ ~8 {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run summon minecraft:marker ~ ~ ~16 {Tags:["w12m"]}
+> execute at @e[type=minecraft:marker,tag=w12m] run cwgspawnbox ~ ~ ~ creature
+sleep 3
+> kill @e[type=minecraft:marker,tag=w12m]
 expect allay_temples
 > save-all flush
 waitlog Saved the game 300

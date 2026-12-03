@@ -1,0 +1,891 @@
+# Scratch run r1203, wave W1: server tests of 1.3.0 / 1.3.1 changes that had no steps (row writer, 2026-12-03).
+# Format: qrun.py and qrows.py docstrings. One group A boot; the two rows that restart the server stand last.
+
+@@section 1
+@@title W1 gameplay: stations, effects, mobs, loot (r1203)
+@@date 2026-12-03
+@@jars creativecommon creativecompat creativedelight creativebrewing
+@@prep difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true
+@@prep toml creativecompat-common.toml golems cooldown 2400
+@@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1
+
+## SQ-AV-02 | Oven: a broken Oven pops the XP of its bakes, no recipe is learned
+@group A
+@commands Oven whose NBT records 100 apple pie bakes (0.1 XP each); bot breaks it; `recipe take` (conventions #27)
+@pass XP orbs at the Oven; `recipe take` finds nothing to forget
+@fails `OvenBlockEntity.popUsedExperience`; the hand take from the result slot (`OvenResultSlot`) stays a client look
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from SQ-AV-02 in r1201d/rows/AV.qb (draft)
+> forceload add 400 400 431 431
+> setblock 404 -60 404 creativedelight:oven{RecipesUsed:{"creativedelight:baking/apple_pie":100}}
+> pbot spawn rbk2 406 -60 404 minecraft:overworld survival
+sleep 2
+> data get block 404 -60 404 RecipesUsed
+expect apple_pie": 100
+> recipe take rbk2 *
+> pbot pickup rbk2 off
+> cdevtest break 404 -60 404 as=rbk2 held=minecraft:netherite_pickaxe keep
+sleep 1
+> recipe take rbk2 *
+expect verb=break .*xp=[1-9]
+expect No recipes could be forgotten
+> pbot remove rbk2
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-AV-03 | Copper Pot: a broken pot pops the XP of its meals, no recipe is learned
+@group A
+@commands Copper Pot whose NBT records 20 beef stews (1 XP each); bot breaks it (conventions #27)
+@pass XP orbs at the pot; nothing to forget
+@fails `CopperPotBlockEntity.popUsedExperience`; the hand take stays a client look
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from SQ-AV-03 in r1201d/rows/AV.qb (draft)
+> forceload add 400 400 431 431
+> setblock 412 -60 404 miners_delight:copper_pot{RecipesUsed:{"farmersdelight:cooking/beef_stew":20}}
+> pbot spawn rbk3 414 -60 404 minecraft:overworld survival
+sleep 2
+> data get block 412 -60 404 RecipesUsed
+expect beef_stew": 20
+> recipe take rbk3 *
+> pbot pickup rbk3 off
+> cdevtest break 412 -60 404 as=rbk3 held=minecraft:netherite_pickaxe keep
+sleep 1
+> recipe take rbk3 *
+expect verb=break .*xp=[1-9]
+expect No recipes could be forgotten
+> pbot remove rbk3
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-AV-04 | Keg: a drink taken with a tankard pops XP, a broken Keg too, no recipe is learned
+@group A
+@commands Keg with 1000 mB beer and 20 recorded ferments (1 XP each): bot clicks it with a Tankard; a second Keg is broken (conventions #27)
+@pass XP at the player after the click; XP at the second Keg; nothing to forget
+@fails `KegBlock.use` without `popExperience`; `KegBlock.onRemove`
+@jars creativecommon creativebrewing
+@reviewed 2026-12-03
+@from SQ-AV-04 in r1201d/rows/AV.qb (draft)
+> forceload add 400 400 431 431
+> setblock 420 -60 404 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:beer",Amount:1000},RecipesUsed:{"creativebrewing:fermenting/beer_from_water":20}}
+> setblock 420 -60 414 brewinandchewin:keg{RecipesUsed:{"creativebrewing:fermenting/beer_from_water":20}}
+> pbot spawn rbk4 422 -60 404 minecraft:overworld survival
+sleep 2
+> recipe take rbk4 *
+> data get block 420 -60 404 FluidTank
+expect brewinandchewin:beer
+> cdevtest use 420 -60 404 as=rbk4 held=brewinandchewin:tankard
+sleep 4
+> data get entity rbk4 XpTotal
+expect has the following entity data: [1-9]
+> cdevtest break 420 -60 414 as=rbk4 held=minecraft:netherite_pickaxe keep
+sleep 1
+expect verb=break .*xp=[1-9]
+> recipe take rbk4 *
+expect No recipes could be forgotten
+> pbot remove rbk4
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-RFX-20 | Keg beside heat is warm, beside packed ice cold, else neutral (read through what ferments)
+@group A
+@commands No verb reads the temperature: Jerky needs a warm Keg, Glittering Grenadine a cold one. Four Kegs 8 apart: Jerky beside a lit campfire and alone, Grenadine beside packed ice and alone (conventions #22)
+@pass FermentTime above 0 only beside the campfire and beside the ice
+@fails `BnCHeatSources`; the placement tick cost half of the test is not measured
+@jars creativebrewing
+@reviewed 2026-12-03
+@from SQ-RFX-20 in r1201d/rows/RFX.qb (draft)
+> forceload add 400 440 447 455
+> setblock 405 -60 448 minecraft:campfire[lit=true]
+> setblock 421 -60 448 minecraft:packed_ice
+> setblock 404 -60 448 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+> setblock 412 -60 448 brewinandchewin:keg{Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:beef",Count:4b},{Slot:1,id:"minecraft:beef",Count:4b},{Slot:2,id:"minecraft:beef",Count:4b}]}}
+> setblock 420 -60 448 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:4b},{Slot:1,id:"minecraft:glowstone_dust",Count:4b},{Slot:2,id:"minecraft:glow_ink_sac",Count:4b}]}}
+> setblock 430 -60 448 brewinandchewin:keg{FluidTank:{FluidName:"minecraft:water",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:glow_berries",Count:4b},{Slot:1,id:"minecraft:glowstone_dust",Count:4b},{Slot:2,id:"minecraft:glow_ink_sac",Count:4b}]}}
+sleep 12
+> data get block 404 -60 448 FermentTime
+> data get block 412 -60 448 FermentTime
+> data get block 420 -60 448 FermentTime
+> data get block 430 -60 448 FermentTime
+expect 404, -60, 448 has the following block data: [1-9]
+expect 412, -60, 448 has the following block data: 0$
+expect 420, -60, 448 has the following block data: [1-9]
+expect 430, -60, 448 has the following block data: 0$
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-OM-01 | Keg remainder buffer: a honey bottle leaves its glass bottle in the leftover slot
+@group A
+@commands Pale Jane (honey bottle) ferments beside a lit campfire, 5000 ticks (AL-79, remainder_buffer.md 3.6; alcohol/brewinport #6)
+@pass slot 8 holds a glass bottle, no item on the ground
+@fails `KegBlockEntity` REMAINDER_SLOT; AL-80 (overflow and stall) and the GUI stay in game
+@jars creativebrewing
+@reviewed 2026-12-03
+@from AL-79 (alcohol.md), SQ-OM-01
+> forceload add 400 456 447 471
+> setblock 405 -60 464 minecraft:campfire[lit=true]
+> setblock 404 -60 464 brewinandchewin:keg{FluidTank:{FluidName:"brewinandchewin:rice_wine",Amount:1000},Inventory:{Size:9,Items:[{Slot:0,id:"minecraft:honey_bottle",Count:1b},{Slot:1,id:"farmersdelight:tree_bark",Count:1b},{Slot:2,id:"minecraft:lily_of_the_valley",Count:1b},{Slot:3,id:"minecraft:sugar",Count:1b}]}}
+sleep 5
+> cdevtest tickwarp 5000
+waitlog verb=tickwarp end=done 600
+> data get block 404 -60 464 Inventory
+> data get block 404 -60 464 FluidTank
+> cdevtest items 404 -60 464 4
+expect FluidName: "brewinandchewin:pale_jane"
+expect (Slot: 8, id: "minecraft:glass_bottle"|id: "minecraft:glass_bottle"[^}]*Slot: 8)
+expect verb=items items=- stacks=0
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-FO-18 | Whale Oil Lamp: block entity, config section, loot keeps the oil
+@group A
+@commands Registry, config and loot JSON; then a lamp with 600 mB oil is broken (dairy-fats-and-batter #3)
+@pass block entity type exists; config: tankMb 1000, burnTicks 24, burnMb 1, bottleMb 250, bucketMb 1000; the dropped lamp carries Oil 600
+@fails CD `fats/WhaleOilLamp`, `WhaleOilLampBlockEntity`, loot table, `CDConfig.Lamp`
+@jars creativedelight
+@reviewed 2026-12-03
+@from SQ-FO-18 in r1201d/rows/FO.qb (draft)
+> cdevtest reg block_entity_type creativedelight:whale_oil_lamp
+expect verb=reg .*creativedelight:whale_oil_lamp
+shell c=$(sed -n '/^\[whale_oil_lamp\]/,/^\[[a-z_]*\]$/p' config/creativedelight-common.toml); n=0; for k in "tankMb = 1000" "burnTicks = 24" "burnMb = 1" "bottleMb = 250" "bucketMb = 1000"; do echo "$c" | grep -q "$k" && n=$((n+1)); done; echo "keys $n of 5"; test $n = 5
+> forceload add 400 400 431 431
+> setblock 404 -60 420 creativedelight:whale_oil_lamp{Oil:600}
+> data get block 404 -60 420
+> cdevtest break 404 -60 420 held=minecraft:netherite_pickaxe keep
+sleep 1
+> data get entity @e[type=minecraft:item,x=404,y=-60,z=420,distance=..4,limit=1] Item
+expect BlockEntityTag: \{[^}]*Oil: 600
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-BOT-07 | Nether and End pot crops grow only in their dimension
+@group A
+@commands Botany pots with wheat on dirt, nether wart on soul sand, chorus fruit on end stone in the Overworld, the Nether and the End; growth after 400 ticks (farming/crops #36, R11)
+@pass Overworld: wheat only grows; Nether: wart grows, chorus not; End: chorus grows, wart not
+@fails `BotanyPotDimensionMixin`; every GrowthTime missing: the pot refused its soil or seed (fill step)
+@jars creativecompat
+@reviewed 2026-12-03
+@from SQ-BOT-07 in r1201d/rows/FCK.qb (draft); pot key GrowthTime from the Botany Pots jar
+> execute in minecraft:overworld run forceload add 400 400 415 415
+> execute in minecraft:the_nether run forceload add 400 400 415 415
+> execute in minecraft:the_end run forceload add 400 400 415 415
+sleep 5
+> execute in minecraft:overworld run setblock 402 -60 404 botanypots:terracotta_botany_pot
+> cdevtest use 402 -60 404 dim=minecraft:overworld held=minecraft:dirt face=up
+> cdevtest use 402 -60 404 dim=minecraft:overworld held=minecraft:wheat_seeds face=up
+> execute in minecraft:overworld run setblock 404 -60 404 botanypots:terracotta_botany_pot
+> cdevtest use 404 -60 404 dim=minecraft:overworld held=minecraft:soul_sand face=up
+> cdevtest use 404 -60 404 dim=minecraft:overworld held=minecraft:nether_wart face=up
+> execute in minecraft:overworld run setblock 406 -60 404 botanypots:terracotta_botany_pot
+> cdevtest use 406 -60 404 dim=minecraft:overworld held=minecraft:end_stone face=up
+> cdevtest use 406 -60 404 dim=minecraft:overworld held=minecraft:chorus_fruit face=up
+> execute in minecraft:the_nether run setblock 402 130 404 botanypots:terracotta_botany_pot
+> cdevtest use 402 130 404 dim=minecraft:the_nether held=minecraft:dirt face=up
+> cdevtest use 402 130 404 dim=minecraft:the_nether held=minecraft:wheat_seeds face=up
+> execute in minecraft:the_nether run setblock 404 130 404 botanypots:terracotta_botany_pot
+> cdevtest use 404 130 404 dim=minecraft:the_nether held=minecraft:soul_sand face=up
+> cdevtest use 404 130 404 dim=minecraft:the_nether held=minecraft:nether_wart face=up
+> execute in minecraft:the_nether run setblock 406 130 404 botanypots:terracotta_botany_pot
+> cdevtest use 406 130 404 dim=minecraft:the_nether held=minecraft:end_stone face=up
+> cdevtest use 406 130 404 dim=minecraft:the_nether held=minecraft:chorus_fruit face=up
+> execute in minecraft:the_end run setblock 402 130 404 botanypots:terracotta_botany_pot
+> cdevtest use 402 130 404 dim=minecraft:the_end held=minecraft:dirt face=up
+> cdevtest use 402 130 404 dim=minecraft:the_end held=minecraft:wheat_seeds face=up
+> execute in minecraft:the_end run setblock 404 130 404 botanypots:terracotta_botany_pot
+> cdevtest use 404 130 404 dim=minecraft:the_end held=minecraft:soul_sand face=up
+> cdevtest use 404 130 404 dim=minecraft:the_end held=minecraft:nether_wart face=up
+> execute in minecraft:the_end run setblock 406 130 404 botanypots:terracotta_botany_pot
+> cdevtest use 406 130 404 dim=minecraft:the_end held=minecraft:end_stone face=up
+> cdevtest use 406 130 404 dim=minecraft:the_end held=minecraft:chorus_fruit face=up
+sleep 20
+> execute in minecraft:overworld if data block 402 -60 404 GrowthTime run say BOT ow wheat has_time
+> execute in minecraft:overworld run data get block 402 -60 404 GrowthTime
+> execute in minecraft:overworld if data block 404 -60 404 GrowthTime run say BOT ow wart has_time
+> execute in minecraft:overworld run data get block 404 -60 404 GrowthTime
+> execute in minecraft:overworld if data block 406 -60 404 GrowthTime run say BOT ow chorus has_time
+> execute in minecraft:overworld run data get block 406 -60 404 GrowthTime
+> execute in minecraft:the_nether if data block 402 130 404 GrowthTime run say BOT ne wheat has_time
+> execute in minecraft:the_nether run data get block 402 130 404 GrowthTime
+> execute in minecraft:the_nether if data block 404 130 404 GrowthTime run say BOT ne wart has_time
+> execute in minecraft:the_nether run data get block 404 130 404 GrowthTime
+> execute in minecraft:the_nether if data block 406 130 404 GrowthTime run say BOT ne chorus has_time
+> execute in minecraft:the_nether run data get block 406 130 404 GrowthTime
+> execute in minecraft:the_end if data block 402 130 404 GrowthTime run say BOT en wheat has_time
+> execute in minecraft:the_end run data get block 402 130 404 GrowthTime
+> execute in minecraft:the_end if data block 404 130 404 GrowthTime run say BOT en wart has_time
+> execute in minecraft:the_end run data get block 404 130 404 GrowthTime
+> execute in minecraft:the_end if data block 406 130 404 GrowthTime run say BOT en chorus has_time
+> execute in minecraft:the_end run data get block 406 130 404 GrowthTime
+expect 402, -60, 404 has the following block data: [1-9]
+reject 40[46], -60, 404 has the following block data: [1-9]
+count 404, 130, 404 has the following block data: [1-9] == 1
+count 406, 130, 404 has the following block data: [1-9] == 1
+look order of the replies is Overworld, Nether, End: the one growing wart line is the Nether, the one growing chorus line is the End
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-RPI-99 | Unlocks wait for the unique-food gate
+@group A
+@commands Fresh bot eats 4 different foods, then a fifth (food-tuning #25, raspberry_pie.md "Unlock gate"; minFoodsToActivate 5)
+@pass highest diversity 0 after four foods, above 0 after the fifth
+@fails `RpData.gateOpened`
+@jars solraspberrypie
+@reviewed 2026-12-03
+@from food-tuning #25
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule naturalRegeneration false
+> forceload add 432 400 447 415
+> pbot spawn rp99 440 -60 404 minecraft:overworld survival
+sleep 2
+> solrp reset rp99
+> pbot hunger rp99 2
+> pbot inv rp99 set 0 minecraft:apple 1
+> pbot inv rp99 select 0
+> pbot eat rp99
+waitlog verb=pbot\.useitem bot=rp99 end=finish item=minecraft:apple 30
+> pbot hunger rp99 2
+> pbot inv rp99 set 0 minecraft:bread 1
+> pbot inv rp99 select 0
+> pbot eat rp99
+waitlog verb=pbot\.useitem bot=rp99 end=finish item=minecraft:bread 30
+> pbot hunger rp99 2
+> pbot inv rp99 set 0 minecraft:cooked_beef 1
+> pbot inv rp99 select 0
+> pbot eat rp99
+waitlog verb=pbot\.useitem bot=rp99 end=finish item=minecraft:cooked_beef 30
+> pbot hunger rp99 2
+> pbot inv rp99 set 0 minecraft:carrot 1
+> pbot inv rp99 select 0
+> pbot eat rp99
+waitlog verb=pbot\.useitem bot=rp99 end=finish item=minecraft:carrot 30
+> solrp diversity get rp99
+> pbot hunger rp99 2
+> pbot inv rp99 set 0 minecraft:cooked_mutton 1
+> pbot inv rp99 select 0
+> pbot eat rp99
+waitlog verb=pbot\.useitem bot=rp99 end=finish item=minecraft:cooked_mutton 30
+> solrp diversity get rp99
+expect food diversity \S+, highest 0(\.0+)?\s*$
+expect food diversity \S+, highest (0\.0*[1-9]|[1-9])
+look the first reply (four foods) has highest 0, the second (five foods) above 0
+> pbot remove rp99
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-RPI-100 | Steady: slip effects refused and cleared, pressure plates ignore the holder
+@group A
+@commands Bot with Slippery, then Steady, then Slippery and Slipping again; walks over a stone plate without and with Steady (food-tuning #51, raspberry_pie.md 12.13)
+@pass no slip effect stays with Steady; the plate powers only without Steady
+@fails `SteadyRules`, `SteadyBlockTriggersMixin`; tripwire and big dripleaf are not covered here
+@jars creativecommon
+@reviewed 2026-12-03
+@from food-tuning #51
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule naturalRegeneration false
+> forceload add 432 416 463 431
+> pbot spawn st10 436 -60 424 minecraft:overworld survival
+sleep 2
+> setblock 440 -60 424 minecraft:stone_pressure_plate
+> effect clear st10
+> pbot moveto st10 440 424
+waitlog verb=pbot\.moveto .*end= 20
+> execute if block 440 -60 424 minecraft:stone_pressure_plate[powered=true] run say ST10 control_powered
+> tp st10 436 -60 424
+sleep 2
+> effect give st10 immersiveengineering:slippery 60 0
+> effect give st10 fruitsdelight:astringent 120 0
+> effect give st10 immersiveengineering:slippery 60 0
+> effect give st10 neapolitan:slipping 60 0
+> cdevtest player st10
+> pbot moveto st10 440 424
+sleep 5
+> execute if block 440 -60 424 minecraft:stone_pressure_plate[powered=true] run say ST10 steady_powered
+expect ST10 control_powered
+reject ST10 steady_powered
+expect verb=player name=st10 effects=\S*fruitsdelight:astringent
+reject verb=player name=st10 effects=\S*(slippery|slipping)
+> pbot remove st10
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-RPI-101 | Emptiness carries Patrol Nullifier and Phantom Bane, and takes them along when removed
+@group A
+@commands Give a bot Emptiness, read its effects, clear Emptiness, read again (food-tuning #57)
+@pass both parts present with Emptiness, gone after it
+@fails `effect.EmptinessParts`
+@jars creativecommon
+@reviewed 2026-12-03
+@from food-tuning #57
+> forceload add 432 416 463 431
+> pbot spawn em11 450 -60 424 minecraft:overworld survival
+sleep 2
+> effect clear em11
+> effect give em11 botania:emptiness 120 0
+sleep 1
+> execute if entity @a[name=em11,nbt={ActiveEffects:[{"forge:id":"better_beacons:patrol_nullifier"},{"forge:id":"better_beacons:phantom_bane"}]}] run say EM11 parts_on
+> cdevtest player em11
+> effect clear em11 botania:emptiness
+sleep 1
+> cdevtest player em11
+expect verb=player name=em11 effects=(?=\S*botania:emptiness)(?=\S*better_beacons:patrol_nullifier)(?=\S*better_beacons:phantom_bane)
+expect verb=player name=em11 effects=-
+> pbot remove em11
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-RPI-102 | Prickly I spares tamed animals only, Prickly II passive mobs too
+@group A
+@commands Bot standing in a cow, a tamed wolf and a husk (all NoAI) with Prickly I, then II beside a fresh set (food-tuning #53)
+@pass I: cow and husk hurt, wolf not; II: only the husk hurt
+@fails `PricklyEffect.isPassive` / `isPet`
+@jars creativedelight
+@reviewed 2026-12-03
+@from food-tuning #53
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule naturalRegeneration false
+> forceload add 432 432 463 463
+> pbot spawn pr12 452.5 -60 440.5 minecraft:overworld survival
+sleep 2
+> tp pr12 452.5 -60 440.5
+> summon minecraft:cow 452.5 -60 440.5 {NoAI:1b,Tags:["prc1"],Health:10f}
+> summon minecraft:wolf 452.5 -60 440.5 {NoAI:1b,Tags:["prw1"],Health:8f,Owner:[I;1,2,3,4]}
+> summon minecraft:husk 452.5 -60 440.5 {NoAI:1b,Tags:["prh1"],Health:20f}
+> effect give pr12 hearthandharvest:prickly 2 0
+sleep 2
+> execute if entity @e[tag=prc1,nbt={Health:10f}] run say PR1 cow_unhurt
+> execute if entity @e[tag=prw1,nbt={Health:8f}] run say PR1 wolf_unhurt
+> execute if entity @e[tag=prh1,nbt={Health:20f}] run say PR1 husk_unhurt
+> tp pr12 452.5 -60 452.5
+> summon minecraft:cow 452.5 -60 452.5 {NoAI:1b,Tags:["prc2"],Health:10f}
+> summon minecraft:wolf 452.5 -60 452.5 {NoAI:1b,Tags:["prw2"],Health:8f,Owner:[I;1,2,3,4]}
+> summon minecraft:husk 452.5 -60 452.5 {NoAI:1b,Tags:["prh2"],Health:20f}
+> effect give pr12 hearthandharvest:prickly 2 1
+sleep 2
+> execute if entity @e[tag=prc2,nbt={Health:10f}] run say PR2 cow_unhurt
+> execute if entity @e[tag=prw2,nbt={Health:8f}] run say PR2 wolf_unhurt
+> execute if entity @e[tag=prh2,nbt={Health:20f}] run say PR2 husk_unhurt
+expect PR1 wolf_unhurt
+reject PR1 (cow|husk)_unhurt
+expect PR2 cow_unhurt
+expect PR2 wolf_unhurt
+reject PR2 husk_unhurt
+> kill @e[type=!minecraft:player,x=452,y=-60,z=446,distance=..14]
+> pbot remove pr12
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-RPI-103 | Lava Walker: crouching drops into the lava
+@group A
+@commands Bot with Lava Walker and Fire Resistance on a 3 deep lava pool, standing, then sneaking (food-tuning #54, raspberry_pie.md 12.13)
+@pass standing it stays at the surface (y above -57.5), sneaking it sinks below
+@fails Vinery `LavaWalkerEffect`
+@jars creativebrewing
+@reviewed 2026-12-03
+@from food-tuning #54
+> forceload add 432 464 463 495
+> fill 440 -60 470 446 -57 476 minecraft:stone
+> fill 441 -59 471 445 -57 475 minecraft:lava
+> pbot spawn lw13 443.5 -56 473.5 minecraft:overworld survival
+> effect give lw13 minecraft:fire_resistance 120 0
+> effect give lw13 vinery:lava_walker 120 0
+> tp lw13 443.5 -55 473.5
+sleep 4
+> data get entity lw13 Pos
+expect entity data: \[\S+, -5[4567]\.(?<!57\.)\d*
+> pbot sneak lw13 on
+sleep 5
+> data get entity lw13 Pos
+expect entity data: \[\S+, -5[89]\.
+look first Pos at the lava surface, second at the pool floor
+> pbot remove lw13
+> fill 440 -60 470 446 -57 476 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-MT-07 | Boats slide 0.98 / 0.96 / 0.94 on blue ice, packed ice and ice
+@group A
+@commands One empty boat per ice lane pushed at 0.8 blocks per tick; distance after it stops (gameplay/blockrunner #12, ruling R3)
+@pass about 39 blocks on blue ice, 19 on packed ice, 12.5 on ice (0.8 x f / (1 - f)); vanilla would be 72, 39 and 39
+@fails `BoatIceFrictionMixin`, `[boat_friction] blocks`
+@jars creativecompat
+@reviewed 2026-12-03
+@from gameplay/blockrunner #12
+> forceload add 3000 3000 3079 3031
+> fill 3000 -61 3002 3078 -61 3006 minecraft:blue_ice
+> fill 3000 -61 3010 3078 -61 3014 minecraft:packed_ice
+> fill 3000 -61 3018 3078 -61 3022 minecraft:ice
+> summon minecraft:boat 3002.5 -60 3004.5 {Motion:[0.8,0.0,0.0],Tags:["bf1"]}
+> summon minecraft:boat 3002.5 -60 3012.5 {Motion:[0.8,0.0,0.0],Tags:["bf2"]}
+> summon minecraft:boat 3002.5 -60 3020.5 {Motion:[0.8,0.0,0.0],Tags:["bf3"]}
+sleep 16
+> data get entity @e[tag=bf1,limit=1] Pos
+> data get entity @e[tag=bf2,limit=1] Pos
+> data get entity @e[tag=bf3,limit=1] Pos
+expect entity data: \[30(39|4[0-3])\.\d+d, \S+, 3004\.
+expect entity data: \[30(19|2[0-3])\.\d+d, \S+, 3012\.
+expect entity data: \[301[3-6]\.\d+d, \S+, 3020\.
+> kill @e[type=minecraft:boat,x=3040,y=-60,z=3012,distance=..60]
+> fill 3000 -61 3002 3078 -61 3022 minecraft:grass_block
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-MT-03 | Golem cooldown: 5 villager-golem deaths block that village; player golems do not
+@group A
+@commands Bell 1: 5 golems (PlayerCreated 0) die; bell 2, 300 blocks off: 5 with PlayerCreated 1. Three villagers that slept panic at a husk by each bell; 1200 ticks; then past the cooldown (set to 2400 for the test) with a fresh set at bell 1 (mobs/tweaks #25, #27, ruling R2)
+@pass bell 1: no golem, bell 2: one or more; after the cooldown bell 1 gets one; `creativecompat_golem_cooldown.dat` exists after the save
+@fails `GolemCooldown`, `VillagerGolemCooldownMixin`; no golem at bell 2 either: the villagers never wanted one (MCA conversion, memory lost), a batch fault
+@jars creativecompat
+@reviewed 2026-12-03
+@from SQ-MT-03 in r1201d/rows/MT.qb (draft)
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule naturalRegeneration false
+> time set noon
+> forceload add 800 688 839 727
+> forceload add 1100 688 1139 727
+sleep 4
+> setblock 820 -60 700 minecraft:bell
+> setblock 1120 -60 700 minecraft:bell
+repeat 5
+> summon minecraft:iron_golem 820.5 -60 710.5 {PlayerCreated:0b,Tags:["g1"]}
+> summon minecraft:iron_golem 1120.5 -60 710.5 {PlayerCreated:1b,Tags:["g1"]}
+end
+> kill @e[tag=g1]
+sleep 2
+> cdevtest state 820 -60 702
+capture GT gametime=(\d+)
+> summon minecraft:villager 818.5 -60 706.5 {Tags:["gv1"],Brain:{memories:{"minecraft:last_slept":{value:{GT}L}}}}
+> summon minecraft:villager 820.5 -60 708.5 {Tags:["gv1"],Brain:{memories:{"minecraft:last_slept":{value:{GT}L}}}}
+> summon minecraft:villager 822.5 -60 706.5 {Tags:["gv1"],Brain:{memories:{"minecraft:last_slept":{value:{GT}L}}}}
+> summon minecraft:husk 820.5 -60 706.5 {NoAI:1b,PersistenceRequired:1b,Tags:["gv1"]}
+> summon minecraft:villager 1118.5 -60 706.5 {Tags:["gv2"],Brain:{memories:{"minecraft:last_slept":{value:{GT}L}}}}
+> summon minecraft:villager 1120.5 -60 708.5 {Tags:["gv2"],Brain:{memories:{"minecraft:last_slept":{value:{GT}L}}}}
+> summon minecraft:villager 1122.5 -60 706.5 {Tags:["gv2"],Brain:{memories:{"minecraft:last_slept":{value:{GT}L}}}}
+> summon minecraft:husk 1120.5 -60 706.5 {NoAI:1b,PersistenceRequired:1b,Tags:["gv2"]}
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> execute if entity @e[type=minecraft:iron_golem,x=820,y=-60,z=700,distance=..40] run say GOLEM site1_early
+> execute if entity @e[type=minecraft:iron_golem,x=1120,y=-60,z=700,distance=..40] run say GOLEM site2
+> save-all flush
+waitlog Saved the game 60
+shell ls */data/creativecompat_golem_cooldown.dat
+> kill @e[tag=gv1]
+> kill @e[type=minecraft:iron_golem]
+> cdevtest tickwarp 1400
+waitlog verb=tickwarp end=done 300
+> cdevtest state 820 -60 702
+capture GT gametime=(\d+)
+> summon minecraft:villager 818.5 -60 706.5 {Tags:["gv3"],Brain:{memories:{"minecraft:last_slept":{value:{GT}L}}}}
+> summon minecraft:villager 820.5 -60 708.5 {Tags:["gv3"],Brain:{memories:{"minecraft:last_slept":{value:{GT}L}}}}
+> summon minecraft:villager 822.5 -60 706.5 {Tags:["gv3"],Brain:{memories:{"minecraft:last_slept":{value:{GT}L}}}}
+> summon minecraft:husk 820.5 -60 706.5 {NoAI:1b,PersistenceRequired:1b,Tags:["gv3"]}
+> cdevtest tickwarp 1200
+waitlog verb=tickwarp end=done 300
+> execute if entity @e[type=minecraft:iron_golem,x=820,y=-60,z=700,distance=..40] run say GOLEM site1_late
+expect GOLEM site2$
+expect GOLEM site1_late
+reject GOLEM site1_early
+> kill @e[type=!minecraft:player,x=820,y=-60,z=700,distance=..60]
+> kill @e[type=!minecraft:player,x=1120,y=-60,z=700,distance=..60]
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-TN-11 | a TNT minecart burst no longer breaks nearby minecarts and armor stands; mobs still take hits
+@group A
+@commands Ring of 8 minecarts, 8 armor stands and 8 NoAI zombies 10 blocks from a TNT minecart at X 2000 (outside the blast, inside the 12-block shrapnel reach); the cart explodes (`TNTFuse:1`); count the survivors
+@pass 8 minecarts and 8 armor stands left; LOOK: some zombies below 20 health (hit); no `creativecompat:shrapnel` left after 2 s
+@jars creativecompat
+@from r1201d/rows/TN.qb (draft, steps unchanged)
+@reviewed 2026-12-03
+@fails fewer carts or stands: `ShrapnelEntity.canHitEntity` still hits non-living entities (or `hitsNonLiving` is true in the toml); no zombie hit: the filter drops living targets too
+> gamerule doMobSpawning false
+> time set midnight
+> forceload add 1984 -16 2016 16
+> kill @e[x=1984,y=-64,z=-16,dx=32,dy=20,dz=32,type=!minecraft:player]
+> fill 1984 -60 -16 2016 -50 16 minecraft:air
+> execute positioned 2010.5 -60 0.5 run summon minecraft:minecart ~ ~ ~
+> execute positioned 1990.5 -60 0.5 run summon minecraft:minecart ~ ~ ~
+> execute positioned 2000.5 -60 10.5 run summon minecraft:minecart ~ ~ ~
+> execute positioned 2000.5 -60 -9.5 run summon minecraft:minecart ~ ~ ~
+> execute positioned 2007.5 -60 7.5 run summon minecraft:minecart ~ ~ ~
+> execute positioned 1993.5 -60 7.5 run summon minecraft:minecart ~ ~ ~
+> execute positioned 2007.5 -60 -6.5 run summon minecraft:minecart ~ ~ ~
+> execute positioned 1993.5 -60 -6.5 run summon minecraft:minecart ~ ~ ~
+> execute positioned 2009.5 -60 3.5 run summon minecraft:armor_stand ~ ~ ~
+> execute positioned 1991.5 -60 -2.5 run summon minecraft:armor_stand ~ ~ ~
+> execute positioned 2003.5 -60 9.5 run summon minecraft:armor_stand ~ ~ ~
+> execute positioned 1997.5 -60 -8.5 run summon minecraft:armor_stand ~ ~ ~
+> execute positioned 2009.5 -60 -2.5 run summon minecraft:armor_stand ~ ~ ~
+> execute positioned 1991.5 -60 3.5 run summon minecraft:armor_stand ~ ~ ~
+> execute positioned 1997.5 -60 9.5 run summon minecraft:armor_stand ~ ~ ~
+> execute positioned 2003.5 -60 -8.5 run summon minecraft:armor_stand ~ ~ ~
+> execute positioned 2009.5 -60 -4.5 run summon minecraft:zombie ~ ~ ~ {NoAI:1b,PersistenceRequired:1b}
+> execute positioned 1991.5 -60 4.5 run summon minecraft:zombie ~ ~ ~ {NoAI:1b,PersistenceRequired:1b}
+> execute positioned 2004.5 -60 -8.5 run summon minecraft:zombie ~ ~ ~ {NoAI:1b,PersistenceRequired:1b}
+> execute positioned 1996.5 -60 9.5 run summon minecraft:zombie ~ ~ ~ {NoAI:1b,PersistenceRequired:1b}
+> execute positioned 2010.5 -60 1.5 run summon minecraft:zombie ~ ~ ~ {NoAI:1b,PersistenceRequired:1b}
+> execute positioned 1990.5 -60 -0.5 run summon minecraft:zombie ~ ~ ~ {NoAI:1b,PersistenceRequired:1b}
+> execute positioned 2001.5 -60 10.5 run summon minecraft:zombie ~ ~ ~ {NoAI:1b,PersistenceRequired:1b}
+> execute positioned 1999.5 -60 -9.5 run summon minecraft:zombie ~ ~ ~ {NoAI:1b,PersistenceRequired:1b}
+sleep 1
+> summon minecraft:tnt_minecart 2000.5 -60 0.5 {TNTFuse:1}
+sleep 3
+> execute if entity @e[type=minecraft:minecart,x=1984,y=-64,z=-16,dx=32,dy=20,dz=32]
+expect Test passed, count: 8$
+> execute if entity @e[type=minecraft:armor_stand,x=1984,y=-64,z=-16,dx=32,dy=20,dz=32]
+expect Test passed, count: 8$
+> execute if entity @e[type=minecraft:zombie,x=1984,y=-64,z=-16,dx=32,dy=20,dz=32,nbt=!{Health:20.0f}]
+look the zombie line: a count of 1 or more (hit zombies below 20 health); "Test failed" means none was hit
+> kill @e[x=1984,y=-64,z=-16,dx=32,dy=20,dz=32,type=!minecraft:player]
+
+## SQ-TN-12 | chain cap: five TNT going off in one tick fly at most 32 shrapnel pieces
+@group A
+@commands Five primed TNT summoned in one tick 20 blocks up at X 2100 (open air, so no piece stops on a block at once); count `creativecompat:shrapnel` while the pieces fly
+@pass every count reads 32 or fewer; at least one count above 24 (more than one burst fired, so the cap was what held it)
+@jars creativecompat
+@from r1201d/rows/TN.qb (draft, steps unchanged)
+@reviewed 2026-12-03
+@fails a count above 32: `ShrapnelSpawner` does not count the pieces in flight (`maxNearby`), or the config holds another value; every count 24 or fewer: only the first burst fired (look for a second explosion) or the count ran after the pieces were gone (timing)
+> gamerule doMobSpawning false
+> forceload add 2084 -16 2116 16
+> kill @e[x=2084,y=-64,z=-16,dx=32,dy=60,dz=32,type=!minecraft:player]
+> summon minecraft:armor_stand 2100.5 -40 0.5 {NoGravity:1b,Invisible:1b,Tags:["tn12"]}
+> summon minecraft:armor_stand 2100.5 -40 0.5 {NoGravity:1b,Invisible:1b,Tags:["tn12"]}
+> summon minecraft:armor_stand 2100.5 -40 0.5 {NoGravity:1b,Invisible:1b,Tags:["tn12"]}
+> summon minecraft:armor_stand 2100.5 -40 0.5 {NoGravity:1b,Invisible:1b,Tags:["tn12"]}
+> summon minecraft:armor_stand 2100.5 -40 0.5 {NoGravity:1b,Invisible:1b,Tags:["tn12"]}
+sleep 1
+> execute as @e[type=minecraft:armor_stand,tag=tn12] at @s run summon minecraft:tnt ~ ~ ~ {Fuse:4}
+sleep 0.3
+> execute if entity @e[type=creativecompat:shrapnel]
+sleep 0.05
+> execute if entity @e[type=creativecompat:shrapnel]
+sleep 0.05
+> execute if entity @e[type=creativecompat:shrapnel]
+reject Test passed, count: (3[3-9]|[4-9]\d|\d{3,})$
+count Test passed, count: (2[5-9]|3[0-2])$ >= 1
+> kill @e[x=2084,y=-64,z=-16,dx=32,dy=60,dz=32,type=!minecraft:player]
+
+## SQ-PS15B-17 | Leaf thorns: a full pile pricks a walker, piles of 6 only a sprinter, 5 nobody, full armor nobody
+@group A
+@commands Bot walks or sprints a 22-block oak leaf pile lane 6 times per case; health full or not after it (scratch-1115-follow-ups #23)
+@pass hurt: 8 layers walking, 6 layers sprinting; unhurt: 8 layers with 4 armor pieces, 6 layers walking, 5 layers sprinting
+@fails `LeafThorns.onPlayerTick`, `LayerMotion.thornPrick`; sneak, creative, 2 pieces and the exempt mobs are not covered here
+@jars creativecompat
+@reviewed 2026-12-03
+@from SQ-PS15B-17 in r1201d/rows/PS15B.qb (draft)
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule naturalRegeneration false
+> forceload add 3200 3200 3231 3215
+> pbot spawn th17 3205 -60 3210 minecraft:overworld survival
+> pbot vulnerable th17 on
+sleep 3
+> fill 3204 -60 3210 3226 -60 3210 immersive_weathering:oak_leaf_pile[layers=8]
+> pbot inv th17 clear
+> effect give th17 minecraft:instant_health 1 4
+> tp th17 3205 -60 3210
+sleep 1
+repeat 3
+> pbot moveto th17 3225 3210 walk 12
+waitlog verb=pbot\.moveto .*end= 20
+> pbot moveto th17 3205 3210 walk 12
+waitlog verb=pbot\.moveto .*end= 20
+end
+> execute if entity @a[name=th17,nbt={Health:20f}] run say TH w8_unhurt
+> fill 3204 -60 3210 3226 -60 3210 immersive_weathering:oak_leaf_pile[layers=8]
+> pbot inv th17 clear
+> pbot inv th17 set 36 minecraft:diamond_boots 1
+> pbot inv th17 set 37 minecraft:diamond_leggings 1
+> pbot inv th17 set 38 minecraft:diamond_chestplate 1
+> pbot inv th17 set 39 minecraft:diamond_helmet 1
+> effect give th17 minecraft:instant_health 1 4
+> tp th17 3205 -60 3210
+sleep 1
+repeat 3
+> pbot moveto th17 3225 3210 walk 12
+waitlog verb=pbot\.moveto .*end= 20
+> pbot moveto th17 3205 3210 walk 12
+waitlog verb=pbot\.moveto .*end= 20
+end
+> execute if entity @a[name=th17,nbt={Health:20f}] run say TH a8_unhurt
+> fill 3204 -60 3210 3226 -60 3210 immersive_weathering:oak_leaf_pile[layers=6]
+> pbot inv th17 clear
+> effect give th17 minecraft:instant_health 1 4
+> tp th17 3205 -60 3210
+sleep 1
+repeat 3
+> pbot moveto th17 3225 3210 walk 12
+waitlog verb=pbot\.moveto .*end= 20
+> pbot moveto th17 3205 3210 walk 12
+waitlog verb=pbot\.moveto .*end= 20
+end
+> execute if entity @a[name=th17,nbt={Health:20f}] run say TH w6_unhurt
+> fill 3204 -60 3210 3226 -60 3210 immersive_weathering:oak_leaf_pile[layers=6]
+> pbot inv th17 clear
+> effect give th17 minecraft:instant_health 1 4
+> tp th17 3205 -60 3210
+sleep 1
+repeat 3
+> pbot moveto th17 3225 3210 sprint 12
+waitlog verb=pbot\.moveto .*end= 20
+> pbot moveto th17 3205 3210 sprint 12
+waitlog verb=pbot\.moveto .*end= 20
+end
+> execute if entity @a[name=th17,nbt={Health:20f}] run say TH s6_unhurt
+> fill 3204 -60 3210 3226 -60 3210 immersive_weathering:oak_leaf_pile[layers=5]
+> pbot inv th17 clear
+> effect give th17 minecraft:instant_health 1 4
+> tp th17 3205 -60 3210
+sleep 1
+repeat 3
+> pbot moveto th17 3225 3210 sprint 12
+waitlog verb=pbot\.moveto .*end= 20
+> pbot moveto th17 3205 3210 sprint 12
+waitlog verb=pbot\.moveto .*end= 20
+end
+> execute if entity @a[name=th17,nbt={Health:20f}] run say TH s5_unhurt
+reject TH (w8|s6)_unhurt
+expect TH a8_unhurt
+expect TH w6_unhurt
+expect TH s5_unhurt
+> pbot remove th17
+> fill 3204 -60 3210 3226 -60 3210 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-PS15B-24 | A sunk cow climbs out of 7 snow layers onto a 1-block step and onto a snow block
+@group A
+@commands Cows in glass trenches of 7 snow layers with a stone step or a snow block at the end, lured by a bot with wheat on the far side; then `snowMobClimb = false` (scratch-1115-follow-ups #23)
+@pass on: both cows stand at y -59 or above within 15 s; off: they stay in the trench
+@fails `SnowMobMixin`, `SnowLayers.mobMove`; the zombie half is not covered here
+@jars creativecompat
+@reviewed 2026-12-03
+@from SQ-PS15B-24 in r1201d/rows/PS15B.qb (draft)
+> gamerule doMobSpawning false
+> gamerule doDaylightCycle false
+> gamerule naturalRegeneration false
+> forceload add 3232 3232 3263 3263
+> pbot spawn cl24 3246.5 -60 3242.5 minecraft:overworld survival
+sleep 2
+> pbot hold cl24 minecraft:wheat 1
+> fill 3239 -60 3239 3247 -58 3241 minecraft:glass
+> fill 3240 -60 3240 3246 -58 3240 minecraft:air
+> fill 3240 -60 3240 3243 -60 3240 minecraft:snow[layers=7]
+> fill 3244 -60 3240 3246 -60 3240 minecraft:stone
+> summon minecraft:cow 3240.5 -60 3240.5 {Tags:["cl24a"],PersistenceRequired:1b}
+> fill 3239 -60 3244 3247 -58 3246 minecraft:glass
+> fill 3240 -60 3245 3246 -58 3245 minecraft:air
+> fill 3240 -60 3245 3243 -60 3245 minecraft:snow[layers=7]
+> fill 3244 -60 3245 3246 -60 3245 minecraft:snow_block
+> summon minecraft:cow 3240.5 -60 3245.5 {Tags:["cl24b"],PersistenceRequired:1b}
+sleep 15
+> execute if entity @e[tag=cl24a,x=3239,y=-59.1,z=3238,dx=8,dy=3,dz=10] run say CL on_stone
+> execute if entity @e[tag=cl24b,x=3239,y=-59.1,z=3238,dx=8,dy=3,dz=10] run say CL on_snow
+> data get entity @e[tag=cl24a,limit=1] Pos
+> data get entity @e[tag=cl24b,limit=1] Pos
+> kill @e[type=minecraft:cow,x=3243,y=-60,z=3242,distance=..12]
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough.layers snowMobClimb false
+> cdevreload compat
+sleep 3
+> fill 3239 -60 3239 3247 -58 3241 minecraft:glass
+> fill 3240 -60 3240 3246 -58 3240 minecraft:air
+> fill 3240 -60 3240 3243 -60 3240 minecraft:snow[layers=7]
+> fill 3244 -60 3240 3246 -60 3240 minecraft:stone
+> summon minecraft:cow 3240.5 -60 3240.5 {Tags:["cl24c"],PersistenceRequired:1b}
+sleep 15
+> execute if entity @e[tag=cl24c,x=3244,y=-59.1,z=3238,dx=3,dy=3,dz=10] run say CL off_out
+> data get entity @e[tag=cl24c,limit=1] Pos
+shell python3 $INST/tools/scratch_query/qrun.py toml config/creativecompat-common.toml surface.passthrough.layers snowMobClimb true
+> cdevreload compat
+expect CL on_stone
+expect CL on_snow
+reject CL off_out
+look the Pos lines: on cows end past x 3244, the off cow stays west of it
+> kill @e[type=minecraft:cow,x=3243,y=-60,z=3242,distance=..12]
+> pbot remove cl24
+> fill 3239 -60 3239 3247 -58 3246 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-SRM-14 | A salt block melts 1, 2 or 3 snow layers per melt (55 / 35 / 10)
+@group A
+@commands 256 piles of 8 snow layers, each touching a salt block, random ticks off; layers counted after the first melt tick (meltTickInterval 100) (mod-integration #24, SRM-29)
+@pass among the melted piles about 55% at 7, 35% at 6, 10% at 5, none lower
+@fails `Melting.rollLayers`, `saltSourceSnowLayerOdds`; layers below 5: a second melt tick ran before the read (timing). The Salt Melt half is not covered here
+@jars creativecompat
+@reviewed 2026-12-03
+@from SQ-SRM-14 in r1201d/rows/SRM.qb (draft)
+> forceload add 3296 3296 3343 3343
+> gamerule randomTickSpeed 0
+> weather clear 1000000
+> fill 3300 -61 3300 3331 -61 3300 salt:salt_block
+> fill 3300 -61 3304 3331 -61 3304 salt:salt_block
+> fill 3300 -61 3308 3331 -61 3308 salt:salt_block
+> fill 3300 -61 3312 3331 -61 3312 salt:salt_block
+> fill 3300 -61 3316 3331 -61 3316 salt:salt_block
+> fill 3300 -61 3320 3331 -61 3320 salt:salt_block
+> fill 3300 -61 3324 3331 -61 3324 salt:salt_block
+> fill 3300 -61 3328 3331 -61 3328 salt:salt_block
+pace 0.1
+> fill 3300 -60 3300 3331 -60 3300 minecraft:snow[layers=8]
+> fill 3300 -60 3304 3331 -60 3304 minecraft:snow[layers=8]
+> fill 3300 -60 3308 3331 -60 3308 minecraft:snow[layers=8]
+> fill 3300 -60 3312 3331 -60 3312 minecraft:snow[layers=8]
+> fill 3300 -60 3316 3331 -60 3316 minecraft:snow[layers=8]
+> fill 3300 -60 3320 3331 -60 3320 minecraft:snow[layers=8]
+> fill 3300 -60 3324 3331 -60 3324 minecraft:snow[layers=8]
+> fill 3300 -60 3328 3331 -60 3328 minecraft:snow[layers=8]
+sleep 6
+> cdevtest ages 3300 -60 3300 3331 -60 3331 minecraft:snow prop=layers
+pace 2
+expect verb=ages .*hist=\S*7:
+expect verb=ages .*hist=\S*5:
+reject verb=ages .*hist=(\S*,)?[1-4]:
+look the histogram without the 8 column: 7 about 55%, 6 about 35%, 5 about 10% (n about 200)
+> fill 3300 -60 3300 3331 -60 3331 minecraft:air
+> fill 3300 -61 3300 3331 -61 3331 minecraft:grass_block
+> gamerule randomTickSpeed 3
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-SRM-06 | Spring: Serene Seasons melts ice and a snowy poppy; a sea lantern does not melt snow in winter
+@group A
+@commands Season mid spring, open ice and a snowy poppy, 60 s at randomTickSpeed 1000; season mid winter, a snowy poppy beside a sea lantern (mod-integration #19, SRM-12)
+@pass spring: poppy and water; winter: the snow stays
+@fails the Calendar postApply (SQ-SRM-01)
+@jars creativecalendar creativecompat
+@reviewed 2026-12-03
+@from SQ-SRM-06 in r1201d/rows/SRM.qb (draft)
+> forceload add 3360 3360 3391 3391
+> gamerule doDaylightCycle false
+> time set 6000
+> weather clear 1000000
+> pbot spawn sr06 3376 -60 3376 minecraft:overworld survival
+> season set MID_SPRING
+sleep 3
+> setblock 3364 -61 3364 minecraft:ice
+> setblock 3368 -60 3364 snowrealmagic:snow[layers=1]{Block:"minecraft:poppy"}
+> gamerule randomTickSpeed 1000
+sleep 60
+> gamerule randomTickSpeed 3
+> execute if block 3364 -61 3364 minecraft:water run say SRM06 water
+> execute if block 3368 -60 3364 minecraft:poppy run say SRM06 poppy
+> season set MID_WINTER
+sleep 2
+> setblock 3376 -60 3364 snowrealmagic:snow[layers=3]{Block:"minecraft:poppy"}
+> setblock 3377 -60 3364 minecraft:sea_lantern
+> gamerule randomTickSpeed 300
+sleep 30
+> gamerule randomTickSpeed 3
+> execute if block 3376 -60 3364 snowrealmagic:snow run say SRM06 winter_snow
+expect SRM06 water
+expect SRM06 poppy
+expect SRM06 winter_snow
+> season set MID_SPRING
+> pbot remove sr06
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-SRM-15 | Snow! Real Magic snow is a walk-through, falling and replaceable layer
+@group A
+@commands Block tag reads (mod-integration #16, snow_real_magic.md step 5)
+@pass `snowrealmagic:snow` in all three tags
+@fails Compat `blocktags.js`; the speeds are CQ-SRM-01 (client)
+@jars creativecompat
+@reviewed 2026-12-03
+@from mod-integration #16
+> cdevtest tag block creativecompat:passthrough_layers
+> cdevtest tag block creativecompat:falling_layers
+> cdevtest tag block creativecompat:replaceable_layers
+count verb=tag kind=block tag=creativecompat:(passthrough|falling|replaceable)_layers .*snowrealmagic:snow == 3
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-RFX-17 | Global loot modifiers of the members still fire
+@group A
+@commands cdevtest loot on the feast blocks, oat and cherry leaves; 40 simple dungeon chests (conventions #15)
+@pass carrot cake and pizza slices, straw from ripe oat with a knife, cherries from cherry leaves (2%), Exposure photographs and Exposure Expanded filters in dungeon chests
+@fails the fragment entry is missing or gated (SQ-RFX-16). Hearth pitchfork straw and dragon meat are not covered here
+@jars creativedelight creativebrewing
+@reviewed 2026-12-03
+@from SQ-RFX-17 in r1201d/rows/RFX.qb (draft)
+> forceload add 3400 3400 3415 3415
+> setblock 3402 -60 3402 veggiesdelight:carrot_cake
+> setblock 3404 -60 3402 brewinandchewin:pizza
+> setblock 3406 -61 3402 minecraft:farmland[moisture=7]
+> cdevtest place 3406 -60 3402 vintagedelight:oat_crop[age=7] flags=18
+> setblock 3408 -60 3402 vinery:cherry_leaves[persistent=true]
+> cdevtest loot 3402 -60 3402 tool=farmersdelight:iron_knife rolls=10
+> cdevtest loot 3404 -60 3402 tool=farmersdelight:iron_knife rolls=10
+> cdevtest loot 3406 -60 3402 tool=farmersdelight:iron_knife rolls=10
+> cdevtest loot 3408 -60 3402 rolls=2000
+pace 0.1
+repeat 100
+> loot spawn 3410 -59 3410 loot minecraft:chests/simple_dungeon
+end
+pace 2
+> cdevtest items 3410 -60 3410 6
+expect verb=loot .*drops=\S*veggiesdelight:carrot_cake_slice
+expect verb=loot .*drops=\S*brewinandchewin:pizza_slice
+expect verb=loot .*vintagedelight:oat_crop.*drops=\S*farmersdelight:straw
+expect verb=loot .*vinery:cherry_leaves.*drops=\S*vinery:cherry:
+expect verb=items items=\S*exposure:photograph
+expect verb=items items=\S*exposure_expanded:antialias_filter
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## AR-19 | IE blueprints list a repeated input once, with a count
+@group A
+@commands rdetail of the spectral arrow, split arrow, observer and note block blueprints (tooling/conventions #7)
+@pass no blueprint names the same input twice; spectral and split arrows give 2
+@fails `NCH.ieBlueprint` merge; the workbench itself is CQ-AR-01 (client)
+@jars creativecommon creativeequipment
+@reviewed 2026-12-03
+@from AR-19 (archery.md)
+> cdevtest rdetail blueprint/archery/
+> cdevtest rdetail blueprint/redstonecomponents/ max=200
+expect verb=rdetail id=creativeequipment:blueprint/archery/spectral_arrow .*result=minecraft:spectral_arrow\*2 ingredients=\S*\dx
+expect verb=rdetail id=creativeequipment:blueprint/archery/split_arrow_brass .*result=nock_enough_arrows:split_arrow\*2
+expect verb=rdetail id=creativeengineering:blueprint/redstonecomponents/observer_by_redstonecomponents
+expect verb=rdetail id=\S*1_note_block_by_redstonecomponents
+reject verb=rdetail id=\S*blueprint/\S* .*ingredients=(\S*,)?(\d+x)?([^,\s]+),(\S*,)?(\d+x)?\3(,|\s|$)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## YMB-10 | Yuushya: 52 recipes load, the Entity Block and the Item Block drop themselves
+@group A
+@commands Recipe count and block loot (mod-integration #29)
+@pass 52 recipes; both blocks drop themselves; no Yuushya load error
+@fails the port's data folders (B1)
+@jars creativecommon
+@reviewed 2026-12-03
+@from YMB-10 (yuushya_modelling.md)
+> forceload add 3400 3400 3415 3415
+> cdevtest recipes yuushya: max=1
+> setblock 3402 -60 3410 yuushya:showblock
+> setblock 3404 -60 3410 yuushya:itemblock
+> cdevtest loot 3402 -60 3410 rolls=1
+> cdevtest loot 3404 -60 3410 rolls=1
+expect verb=recipes text=yuushya: n=52\b
+expect verb=loot .*drops=yuushya:showblock:1
+expect verb=loot .*drops=yuushya:itemblock:1
+bootreject (Parsing error loading recipe|Couldn't parse loot table) yuushya:
+> fill 3402 -60 3410 3404 -60 3410 minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-LOOT-05 | The loot tuning tables load from the jar when the pack-folder copies are gone
+@group A
+@commands Move loot_config.json and loot_index.json out of the scratch kubejs folder, restart, read the KubeJS log; put them back (conventions #16)
+@pass the `[loot-tuning]` line shows 6 or more rules and 180 or more tables, as SQ-LOOT-01
+@fails `CLResources.text`, or the JSON missing from the jar
+@jars creativeloot
+@reviewed 2026-12-03
+@from SQ-LOOT-05 in r1201d/rows/LOOT.qb (draft)
+edit mkdir -p w1_loot05 && mv kubejs/data/creativeloot/kubejs/loot/loot_config.json kubejs/data/creativeloot/kubejs/loot/loot_index.json w1_loot05/
+restart 900
+shell ! ls kubejs/data/creativeloot/kubejs/loot/loot_config.json kubejs/data/creativeloot/kubejs/loot/loot_index.json 2>/dev/null
+shell a=$(grep -o '\[loot-tuning\] [0-9]* rules -> rewrote .*' logs/kubejs/server.log | tail -1); echo "now: $a"; echo "$a" | grep -qE '\[loot-tuning\] ([6-9]|[1-9][0-9]+) rules -> rewrote (1[89][0-9]|[2-9][0-9][0-9]) tables'
+kjsreject \[loot-tuning\] (could not read|disabled: missing)
+shell mv w1_loot05/*.json kubejs/data/creativeloot/kubejs/loot/
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-DEP-09b | Boot without Upgrade Aquatic and Alex's Abnormalities: datapacks load
+@group A
+@commands Remove both jars, restart, read the log (creativesplit/deps #28; the other nine drop-one boots of the old row are not part of that TODO row)
+@pass the server boots; no `Failed to load datapacks`, no unknown registry key of upgrade_aquatic
+@fails Creative Worldgen `packs/upgrade_aquatic` guards. Last row of the file: the jars stay out
+@jars creativeworldgen
+@reviewed 2026-12-03
+@from SQ-DEP-09b in r1201d/rows/DEP.qb (draft)
+edit rm -f mods/upgrade_aquatic-*.jar mods/alexsabnormalities-*.jar
+restart 900
+bootexpect Done \(
+bootreject Failed to load datapacks
+bootreject Unknown registry key.*upgrade_aquatic
+shell grep -nE "ERROR.*ua_[a-z_]*coral|ERROR.*upgrade_aquatic" logs/latest.log | cut -c1-250 | head -8; true
+look rows/<ID>.shell.txt: ERROR lines naming upgrade_aquatic (none expected)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)

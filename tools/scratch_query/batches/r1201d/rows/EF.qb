@@ -87,20 +87,26 @@ expect nearest minecraft:swamp_hut is at
 @from batches/r1031/w1_earthfill.qb
 bootexpect \[terrain-adaptation\].*7 sunk
 bootreject \[terrain-adaptation\].*ignored
+> forceload add 2144 -2592
 > execute positioned 2144 70 -2592 run locate biome terralith:alpine_highlands
 waitlog nearest terralith:alpine_highlands is at 300
 capture AH is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > pbot spawn qa {AH1} 200 {AH3} minecraft:overworld creative
 sleep 20
 # rewritten 2026-11-26 (r1126q writer-5): r1124fxr2 "That position is not loaded" on two of the three places: forceload marks a chunk but the load runs behind worldgen (the server ran 1846 ticks behind), so each place waits for its forceloaded box (the structure's own chunk plus 2 chunks around it) and reads a block state there first (an unloaded position is an error)
-> execute at qa run place structure philipsruins:ancient_crypt ~ ~ ~
-waitlog Generated structure "philipsruins:ancient_crypt" 120
+# 2026-12-02 r1203 bf2: the first place answered nothing within 120 s (server behind on chunk generation): forceload its box and read a block first, as the second place does; every place waits 600 s
+> forceload add {AH1-32} {AH3-32} {AH1+32} {AH3+32}
+sleep 60
+> cdevtest state {AH1} 64 {AH3}
+waitlog verb=state .*done=1 120
+> execute positioned {AH1} 64 {AH3} run place structure philipsruins:ancient_crypt
+waitlog Generated structure "philipsruins:ancient_crypt" 600
 > forceload add 2112 -2624 2176 -2560
 sleep 60
 > cdevtest state 2144 64 -2592
 waitlog verb=state .*done=1 30
 > execute positioned 2144 64 -2592 run place structure philipsruins:ancient_crypt
-waitlog Generated structure "philipsruins:ancient_crypt" at 2144 120
+waitlog Generated structure "philipsruins:ancient_crypt" at 2144 600
 > execute positioned 0 70 0 run locate biome minecraft:deep_ocean
 waitlog nearest minecraft:deep_ocean is at 300
 capture DO is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -109,9 +115,9 @@ sleep 60
 > cdevtest state {DO1+80} 40 {DO3}
 waitlog verb=state .*done=1 30
 > execute positioned {DO1} 40 {DO3} run place structure philipsruins:ocean_ruins
-waitlog Generated structure "philipsruins:ocean_ruins" 120
+waitlog Generated structure "philipsruins:ocean_ruins" 600
 > execute positioned {DO1+80} 40 {DO3} run place structure philipsruins:ocean_fortress
-waitlog Generated structure "philipsruins:ocean_fortress" 120
+waitlog Generated structure "philipsruins:ocean_fortress" 600
 count Generated structure "philipsruins:ancient_crypt" == 2
 reject (?i)(failed to place|position is not loaded)
 look crypt: ground ring at the entrance roof, no pit, rooms open (screenshots in the client block at the logged positions); record how the seabed ruins sit for brief #3 (ST-238)
@@ -181,6 +187,7 @@ look tp to one: its dry part stands, no piece over the water (ST-297); a broken-
 @from batches/r1031/w1_earthfill.qb
 # {RV} was captured in SQ-EF-09, which the r1126q plan skips (prescreen r2a, 2026-11-26): capture it here
 # BF-FIX r1128q 2026-11-29: both places at the river from 2144 -2592 (2176 -2688, taiga country) logged "not placed, no anchor fits": the river biome and the taigas fit no farmers_structures anchor (ponds and cooks: plains, savanna, forests; farmers_structures.md 2.1) -> locate the river from the plains that built a farmers_camp in r1031 (1762 -3249), place on four shore points 40 blocks off the river centre instead of on the river
+> forceload add 1762 -3249
 > execute positioned 1762 70 -3249 run locate biome minecraft:river
 waitlog nearest minecraft:river is at 300
 capture RV is at \[(-?\d+), (~|-?\d+), (-?\d+)\]

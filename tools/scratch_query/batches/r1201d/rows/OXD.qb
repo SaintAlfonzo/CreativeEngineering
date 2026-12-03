@@ -176,7 +176,10 @@ waitlog oxd05-washed 10
 @commands Break a weathered waxed Fluid Pipe with an iron pickaxe, read the dropped item's NBT; place a staged pipe, Copper Door and coin stack from NBT stacks; then `keepStageOnBreak` false, restart, break a weathered pipe
 @pass drop NBT `CreativeOxidationStage:"weathered"`, `CreativeOxidationWaxed:1b`; placed pipe `exposed,waxed=true`; both door halves `oxidized`; coin stack block `weathered`; with the option off the drop carries no `CreativeOxidation` key
 @fails no NBT on the drop: the BlockStateBase.getDrops mixin did not apply or OxidationTargets.isTargetItem missed the item; placed plain: BlockItemMixin (place / placeBlock refmap); only the lower door half: OxidationManager.restorePlaced half lookup; coin stack plain: OxidationEvents.onBlockPlaced (EntityPlaceEvent not fired for CoinStackItem)
-> forceload add 0 128 16 144
+# 2026-12-02 r1203 bf2: the drop fell from y 100 before it was read: a stone floor under both pipes
+> forceload add -16 128 16 144
+sleep 2
+> fill -2 99 128 2 99 132 minecraft:stone
 > setblock 0 100 130 create:fluid_pipe[creativeoxidation_stage=weathered,creativeoxidation_waxed=true]
 > cdevtest break 0 100 130 held=minecraft:iron_pickaxe keep
 expect verb=break who=fake broken=true
@@ -202,16 +205,20 @@ expect oxd06-door-lower
 waitlog oxd06-coins-placed 10
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeoxidation-common.toml - keepStageOnBreak false
 restart
-> forceload add 0 128 16 144
+> forceload add -16 128 16 144
+sleep 2
+> fill -2 99 134 2 99 138 minecraft:stone
 > setblock 0 100 136 create:fluid_pipe[creativeoxidation_stage=weathered,creativeoxidation_waxed=false]
 > cdevtest break 0 100 136 held=minecraft:iron_pickaxe keep
 expect verb=break who=fake broken=true
+sleep 1
 > cdevtest entities 0 100 136 3 type=minecraft:item nbt
 expect verb=entities .*create:fluid_pipe
 reject verb=entities .*CreativeOxidation
 > kill @e[type=minecraft:item,x=0,y=100,z=136,distance=..4]
 edit python3 "$INST/tools/scratch_query/qrun.py" toml config/creativeoxidation-common.toml - keepStageOnBreak true
 restart
+
 ## SQ-OXD-16 | staged and waxed items work as the plain item in recipes (R15)
 @group A
 @commands Encase a Fluid Pipe by `cdevtest use` with an oxidized Copper Casing stack; `cdevtest uses create:fluid_pipe` lists its recipes; LOOK: craft a Mechanical Pump from a weathered waxed Fluid Pipe and a cogwheel at a crafting table, and a Mechanical Crafter recipe with an oxidized Copper Casing
@@ -223,9 +230,18 @@ restart
 expect verb=use who=fake hand=main action=block result=(SUCCESS|CONSUME)
 > execute if block 0 100 148 create:encased_fluid_pipe run say oxd16-encased
 waitlog oxd16-encased 10
+# 2026-12-02 r1203 bf2: the crafting half runs through zc3 craft (a crafting grid on a bot) in place of the hand look
+> forceload add 0 0
+> execute unless entity G run pbot spawn G 0 100 0 minecraft:overworld creative
+sleep 3
+> zc3 craft G create:fluid_pipe{CreativeOxidationStage:'weathered',CreativeOxidationWaxed:1b}|create:cogwheel|-|-|-|-|-|-|-
+> zc3 craft G create:copper_casing{CreativeOxidationStage:'oxidized',CreativeOxidationWaxed:0b}|-|-|minecraft:dried_kelp|-|-|-|-|-
+sleep 1
+expect \[c3\] .*craft: recipe \S*mechanical_pump -> \d+ create:mechanical_pump
+expect \[c3\] .*craft: recipe \S*spout -> \d+ create:spout
 > cdevtest uses create:fluid_pipe
 expect verb=uses item=create:fluid_pipe
-look craft a Mechanical Pump from a weathered waxed Fluid Pipe (`/give @p create:fluid_pipe{CreativeOxidationStage:"weathered",CreativeOxidationWaxed:1b}`) and a cogwheel at a crafting table; feed an oxidized Copper Casing to a Mechanical Crafter recipe that takes Copper Casing: both craft as with plain items
+
 ## CQ-OXD-02 | names: "Waxed Weathered Fluid Pipe"; anvil rename shows the rename (R3)
 @group client
 @commands `/give @p create:fluid_pipe{CreativeOxidationStage:"weathered",CreativeOxidationWaxed:1b}` and `create:copper_casing{CreativeOxidationStage:"exposed"}`; hover each; rename the pipe "Line A" in an anvil; hover; take a plain Fluid Pipe

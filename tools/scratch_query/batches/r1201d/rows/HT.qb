@@ -32,9 +32,12 @@ reject Error occurred while handling event.*ServerEvents\.tick|Error occurred wh
 ## SQ-HT-02
 @group same
 @commands Summon a tamed horse, `/item replace entity @e[type=horse,limit=1,sort=nearest] horse.armor with dragonloot:dragon_horse_armor`; wait 11 s; `/data get entity @e[type=horse,limit=1,sort=nearest] ActiveEffects`; same on the player and on a second horse without armor
-@pass Regeneration (Amplifier 0) on the armored horse only; no repair (armor has no durability, branch removed 2026-10-28)
+@pass Regeneration II (Amplifier 1), Health Boost II and Resistance II on the armored horse only (armor_effects.md); no repair (armor has no durability, branch removed 2026-10-28)
 @fails Handler never fires: check `event.getServer()` on `ServerEvents.tick`
 @reviewed 2026-11-16
+# 2026-12-02 r1203 bf2: spawn-animals=false (scratch default) discards summoned animals on their next tick: boot with true, back to false at the end
+edit sed -i 's/^spawn-animals=.*/spawn-animals=true/' server.properties
+restart
 > forceload add 320 400 336 416
 > pbot spawn ht 328.5 -60 412.5 minecraft:overworld survival
 sleep 2
@@ -46,11 +49,15 @@ waitlog verb=tickwarp end=done ticks=220 30
 > data get entity @e[type=minecraft:horse,tag=ht2a,limit=1] ActiveEffects
 > data get entity @e[type=minecraft:horse,tag=ht2b,limit=1] ActiveEffects
 > cdevtest player ht
-expect has the following entity data: (?=.*Id: 10b?\b)(?=.*Amplifier: 0b)
+# r1203b batch fault (judge 2026-12-03): the amplifier was the 2026-10 value; armor_effects.md (dragon horse armor) gives Regeneration II = Amplifier 1, with Health Boost II and Resistance II (the boot-2 reply read Id 10 Amplifier 1b, health_boost 1b, resistance 1b)
+expect has the following entity data: (?=.*"minecraft:regeneration".*?Id: 10b?, Amplifier: 1b)(?=.*"minecraft:health_boost".*?Amplifier: 1b)(?=.*"minecraft:resistance".*?Amplifier: 1b)
 expect Found no elements matching ActiveEffects
 reject verb=player name=ht effects=\S*minecraft:regeneration
 reject verb=\S+ .*done=0
-look the armoured horse (first data get) has Regeneration (Id 10) amplifier 0; the second horse and the bot have none
+look the armoured horse (first data get) has Regeneration (Id 10) amplifier 1 (II), Health Boost II, Resistance II; the second horse and the bot have none
+edit sed -i 's/^spawn-animals=.*/spawn-animals=false/' server.properties
+restart
+
 ## SQ-HT-03
 @group same
 @commands Same horse; `/execute in minecraft:the_nether run tp @s 0 100 0`, `/forceload add` the horse's chunk first, wait 30 s, come back, `/data get` the horse's `ActiveEffects`

@@ -9,6 +9,9 @@
                                    matching a --keep GLOB (default cdevperfbot-*.jar, prep_srv.sh's dev perfBot) put
                                    back; no removals, no payload copy. For a world built on the old release (boot 1 of
                                    SQ-UPG), the update then comes by `@@prep boot=2: modset pack` or a plain run.
+                                   verify/server.sha1 leaves out the base jars the payload overwrites under the same
+                                   name (the own jars), so they come from deploy/history/<base version>.json, by sha1
+                                   too (1.2.02: kept in jar_archive/release_1202/).
 
 Install payload (no verify/server.sha1): srv/mods becomes the payload's mods/.
 Update payload: srv/mods is rebuilt as the base version's server set (verify/server.sha1, jars found by sha1 in the
@@ -20,6 +23,7 @@ named SUBST). Exit 1 on any other gap or a failed verify.
 """
 import fnmatch
 import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -86,6 +90,15 @@ def main(argv):
 		if line.strip():
 			s, path = line.split(None, 1)
 			want.append((s, path.strip()))
+	base = (payload / 'verify' / 'server.version').read_text().strip()
+	overwritten = set()   # base jars server.sha1 omits because the payload ships the same name (build_deploy.py write_scripts)
+	if base_only:
+		listed = {path for _, path in want}
+		snap = json.loads((INST / 'deploy' / 'history' / (base + '.json')).read_text())
+		for name, s in sorted(snap['files']['mods'].items()):
+			if 'mods/' + name not in listed:
+				want.append((s, 'mods/' + name))
+				overwritten.add('mods/' + name)
 	# by name first (cheap), then a full sha1 index of the pool for the rest
 	found, index = {}, None
 	for s, path in want:
@@ -125,11 +138,12 @@ def main(argv):
 			link_or_copy(found[path], dst)
 		else:
 			dst.write_bytes(b'')
-	base = (payload / 'verify' / 'server.version').read_text().strip()
 	print('base %s: %d jars rebuilt; SUBST (deleted by the update, not found): %s' % (
 		base, len(want), ' '.join(subst) or 'none'))
 	rc, out = verify(payload)
-	bad = [l for l in out if l.startswith(('MISSING', 'CHANGED', 'EXTRA'))]
+	bad = [l for l in out if l.startswith(('MISSING', 'CHANGED', 'EXTRA'))
+		   and not (l.startswith('EXTRA') and l.split(None, 1)[1].strip() in overwritten)]
+	rc = rc if bad or not overwritten else 0
 	if rc and not all(l.startswith('CHANGED') and l.split(None, 1)[1].strip() in subst for l in bad):
 		print('\n'.join(out))
 		return 1
@@ -137,6 +151,12 @@ def main(argv):
 	if base_only:
 		for name, data in kept.items():
 			(mods / name).write_bytes(data)
+		# qpin verify accepts release jars without a mod_sides.md row only when modset.json lists them (unlisted_ok)
+		ms_file = SRV.parent / 'modset.json'
+		if ms_file.exists():
+			ms = json.loads(ms_file.read_text())
+			ms['from_source'] = sorted(set(ms.get('from_source', [])) | {Path(path).name for _, path in want})
+			ms_file.write_text(json.dumps(ms, indent=1))
 		print('base only: kept %s; no removals, no payload copy' % (' '.join(kept) or 'nothing'))
 		return 0
 	# apply.sh steps (server target), never through a symlinked srv folder

@@ -736,8 +736,8 @@ Crops and worldgen
 - [ ] **VTD-06:** Wild oats, peanuts and cucumbers appear only where their `wild_crops.json` rules name, on any dirt soil
   (Grass, Podzol, Rich Soil, Fertile Soil, IW soils); a wild plant can be placed by hand on each of them.
 - [ ] **VTD-07:** Wild ghost peppers appear in crimson and warped forests on nylium and nowhere else in the Nether.
-- [ ] **VTD-08:** No gearo bush exists. The Magic Peanut drops from ripe peanuts at about 1 %; planted, it grows a magic vine tree
-  with Lush Grass under it and an 80 % Golden Egg on top; magic vine logs cut to Vine Tiles; Vine Net and Lush Grass exist.
+- [ ] **VTD-08:** No gearo bush exists. The Magic Peanut drops from ripe peanuts at about 0.05 % (S1, was 1 %); planted, it grows a magic vine tree
+  with Lush Grass under it and no Golden Egg on top (port `-04`, `vintageport #14`, VTD-68); magic vine logs cut to Vine Tiles; Vine Net and Lush Grass exist.
 - [ ] **VTD-08b:** Vine tiles come only from cutting a stripped magic vine (cutting board and Create); slab and stairs from tiles.
 - [ ] **VTD-47 The test set verdict:** after play, write keep / purge for the magic vine tree line into S1.
 - [ ] **VTD-08a Lush Grass:** bone meal places flower forest / meadow / grass features; a hoe turns it into Rich Soil
@@ -749,7 +749,7 @@ Machines
 - [ ] **VTD-10 Pickling jar:** 5 cucumbers + salt -> pickle; hopper in from the top, out from the bottom.
 - [ ] **VTD-11:** The jar takes salt dust in every salt recipe (since the salt merge, item_merges.md 2.9, The Salt's salt
   is salt dust in any inventory; no recipe names `salt:salt`).
-- [ ] **VTD-12:** Evaporator next to water grows salt layers; salt dust places and thickens a layer; salt bucket -> 3 dust.
+- [ ] **VTD-12:** Evaporator next to water grows salt layers; salt dust places and thickens a layer; there is no salt bucket (removed by the salt merge, item_merges.md 2.9).
 - [ ] **VTD-13 Cheese mold:** 4 curds -> wheel after a random tick -> slices; JEI explains it.
 - [ ] **VTD-14:** Mason jars stack 1 to 4 on a block; jar + 3 bottles <-> 3 bottles.
 - [ ] **VTD-15:** Fermented garlic honey is made in the pickling jar.
@@ -761,7 +761,7 @@ Food and recipes
 - [ ] **VTD-20:** Every Vintage food has a food type tag and the type's values.
 - [ ] **VTD-20a:** Oat dough works in the `#forge:dough` recipes (cake base, pie crust, cookie dough, dumplings, cucumber
   dough); JEI lists it in those recipes. Cucumber dough does not.
-- [ ] **VTD-21:** Pizzas bake in the oven; oat bread follows the pack's bread chain.
+- [ ] **VTD-21:** Pizzas are not baked: a shaped recipe plus a sequenced assembly (food_families.md `pizza/whole`; the oven has no pizza recipe, oven.md 2.6); oat bread follows the pack's bread chain.
 - [ ] **VTD-22:** Each Vintage pot meal has a heatless grid route where the rule says so.
 - [ ] **VTD-23:** The 6 custom-effect brews come out of the jar (Goblin's Piss with a fermented spider eye, not a gearo berry); record how the potion mixers and fluid handle them.
 - [ ] **VTD-24 Vinegar cans:** salad + vinegar + empty can -> a can; vinegar appears as a cooking ingredient only where a

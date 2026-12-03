@@ -1,0 +1,428 @@
+# Scratch run r1203, wave W2: never-run tests of the food writeups, recipes, tags and values (row writer, 2026-12-03).
+# One group A boot, no world, no bots: every row only reads registries, tags and recipes through /cdevtest.
+# The comment above each check names its writeup test id; w2_food_map.csv maps ids to rows.
+
+@@section 1
+@@title W2 food recipes, tags and values (r1203)
+@@date 2026-12-03
+@@jars creativecommon creativedelight creativedevtools
+@@prep difficulty=peaceful spawn-monsters=false spawn-animals=false spawn-npcs=false
+
+## SQ-W2FR-01 | Flour, dough, bread, gold food and cultured beef recipes exist with their amounts
+@group A
+@commands `/cdevtest rdetail` of each recipe the writeup names
+@pass every recipe has the result and count of recipes_cooking.md
+@fails the recipe script of the family in `kubejs/data/creativedelight/kubejs`
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from RC-04 RC-05 RC-06 RC-07 RC-08 RC-09 RC-10 RC-11 RC-12 RC-13 RC-14
+# RC-04 flour machines
+> cdevtest rdetail creativedelight:iecrushing/hay_block_to_18_wheat_flour_by_iecrushing
+expect verb=rdetail id=creativedelight:iecrushing/hay_block_to_18_wheat_flour_by_iecrushing serializer=\S+ result=\S+( |$)
+> cdevtest rdetail creativedelight:createcrushing/hay_block_flour
+expect verb=rdetail id=creativedelight:createcrushing/hay_block_flour serializer=\S+ result=create:wheat_flour\*13( |$)
+# RC-05 dough
+> cdevtest rdetail creativedelight:shapeless/3_wheat_flour_to_6_dough_by_shapeless
+expect verb=rdetail id=creativedelight:shapeless/3_wheat_flour_to_6_dough_by_shapeless serializer=\S+ result=create:dough\*6( |$)
+> cdevtest rdetail creativedelight:iebottling/wheat_flour_pile_to_dough_block_by_iebottling
+expect verb=rdetail id=creativedelight:iebottling/wheat_flour_pile_to_dough_block_by_iebottling serializer=\S+ result=\S+( |$)
+# RC-06 bread block
+> cdevtest rdetail creativedelight:smoking/dough_block_to_bread_block_by_smoking
+expect verb=rdetail id=creativedelight:smoking/dough_block_to_bread_block_by_smoking serializer=\S+ result=architects_palette:bread_block\*1( |$)
+> cdevtest rdetail creativedelight:createsaw/bread_block_to_16_bread_by_createsawing
+expect verb=rdetail id=creativedelight:createsaw/bread_block_to_16_bread_by_createsawing serializer=\S+ result=minecraft:bread\*16( |$)
+# RC-07 sourdough
+> cdevtest rdetail creativedelight:createmixing/yeast_culture_500_to_8_sourdough_by_mixing
+expect verb=rdetail id=creativedelight:createmixing/yeast_culture_500_to_8_sourdough_by_mixing serializer=\S+ result=pneumaticcraft:sourdough\*8( |$)
+# RC-08 tomato sauce
+> cdevtest rdetail creativedelight:iesqueezing/forge_crops_tomato_to_tomato_sauce_250_by_squeezing
+expect verb=rdetail id=creativedelight:iesqueezing/forge_crops_tomato_to_tomato_sauce_250_by_squeezing serializer=\S+ result=\S+( |$)
+> cdevtest rdetail creativedelight:iebottling/bowl_to_tomato_sauce_by_iebottling
+expect verb=rdetail id=creativedelight:iebottling/bowl_to_tomato_sauce_by_iebottling serializer=\S+ result=farmersdelight:tomato_sauce\*1( |$)
+# RC-09 sugar tag: a sugar recipe takes every forge:sugar item
+> cdevtest rdetail creativedelight:baking/beetroot_brownie_tray
+expect verb=rdetail id=creativedelight:baking/beetroot_brownie_tray serializer=\S+ result=veggiesdelight:beetroot_brownie_tray\*1( |$).*creativedelight:powdered_sugar/minecraft:sugar|.*minecraft:sugar/creativedelight:powdered_sugar
+# RC-10 bacon and eggs, 2 loops (the loop count is not printed)
+> cdevtest rdetail creativedelight:createsequencedassembly/bacon_and_eggs_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/bacon_and_eggs_sequenced_assembly serializer=\S+ result=farmersdelight:bacon_and_eggs\*1( |$)
+# RC-11 golden carrot in the arc furnace
+> cdevtest rdetail creativedelight:iearcfurnace/golden_carrot_arc_gilding
+expect verb=rdetail id=creativedelight:iearcfurnace/golden_carrot_arc_gilding serializer=\S+ result=minecraft:golden_carrot\*1( |$)
+# RC-12 enchanted golden apple
+> cdevtest rdetail creativedelight:createsequencedassembly/enchanted_golden_apple_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/enchanted_golden_apple_sequenced_assembly serializer=\S+ result=minecraft:enchanted_golden_apple\*1( |$)
+# RC-13 ruby chocolate
+> cdevtest rdetail creativedelight:createmixing/ruby_chocolate_mixing
+expect verb=rdetail id=creativedelight:createmixing/ruby_chocolate_mixing serializer=\S+ result=\S+( |$)
+expect verb=rdetail id=creativedelight:createmixing/ruby_chocolate_mixing part=fluids value=.*ruby_chocolate\S*@250mB
+# RC-14 cultured beef
+> cdevtest rdetail creativedelight:shapeless/beef_sample
+expect verb=rdetail id=creativedelight:shapeless/beef_sample serializer=\S+ result=creativedelight:culture_beef\*1( |$)
+> cdevtest rdetail creativedelight:createmixing/beef_culture_mixing
+expect verb=rdetail id=creativedelight:createmixing/beef_culture_mixing serializer=\S+ result=creativedelight:culture_beef\*3( |$)
+> cdevtest rdetail creativedelight:farmersdelightcutting/raw_beef_from_culture_beef
+expect verb=rdetail id=creativedelight:farmersdelightcutting/raw_beef_from_culture_beef serializer=\S+ result=minecraft:beef\*4( |$)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
+
+## SQ-W2FR-02 | Pie crust, tortilla, cornmeal, PB and J recipes
+@group A
+@commands `/cdevtest rdetail`
+@pass counts of recipes_cooking.md; pie crust x3 by hand (oven.md 2.6, newer than the RC-18 text)
+@fails `corn.js`, `baking.js`, the mortar recipes
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from RC-18 RC-53 RC-54 RC-175
+# RC-18 pie crust (3 crusts, hand only)
+> cdevtest rdetail creativedelight:shapeless/pie_crust_flour_manual_only
+expect verb=rdetail id=creativedelight:shapeless/pie_crust_flour_manual_only serializer=\S+ result=farmersdelight:pie_crust\*3( |$)
+> cdevtest rdetail creativedelight:shapeless/pie_crust_dough_manual_only
+expect verb=rdetail id=creativedelight:shapeless/pie_crust_dough_manual_only serializer=\S+ result=farmersdelight:pie_crust\*3( |$)
+# RC-53 tortilla
+> cdevtest rdetail creativedelight:shaped/tortilla_raw
+expect verb=rdetail id=creativedelight:shaped/tortilla_raw serializer=\S+ result=corn_delight:tortilla_raw\*3( |$)
+> cdevtest rdetail creativedelight:iebottling/cornmeal_tortilla_raw
+expect verb=rdetail id=creativedelight:iebottling/cornmeal_tortilla_raw serializer=\S+ result=corn_delight:tortilla_raw\*1( |$)
+# RC-54 cornmeal
+> cdevtest rdetail creativedelight:mortar/corn_cornmeal
+expect verb=rdetail id=creativedelight:mortar/corn_cornmeal serializer=\S+ result=\S+( |$)
+> cdevtest rdetail creativedelight:mortar/wild_corn_cornmeal
+expect verb=rdetail id=creativedelight:mortar/wild_corn_cornmeal serializer=\S+ result=\S+( |$)
+> cdevtest rdetail creativedelight:createsplashing/cornmeal_tortilla_raw
+expect verb=rdetail id=creativedelight:createsplashing/cornmeal_tortilla_raw serializer=\S+ result=corn_delight:tortilla_raw\*1( |$)
+> cdevtest rdetail creativedelight:createcrushing/wild_corn_cornmeal
+expect verb=rdetail id=creativedelight:createcrushing/wild_corn_cornmeal serializer=\S+ result=\S+( |$)
+> cdevtest rdetail creativedelight:createmilling/wild_corn_cornmeal
+expect verb=rdetail id=creativedelight:createmilling/wild_corn_cornmeal serializer=\S+ result=\S+( |$)
+reject verb=rdetail id=creativedelight:mortar/\S*(crate|kernel_bag)
+# RC-175 PB and J takes any jam
+> cdevtest rdetail creativedelight:shapeless/pb_j_manual_only
+expect verb=rdetail id=creativedelight:shapeless/pb_j_manual_only serializer=\S+ result=\S+( |$).*(jelly|jam)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
+
+## SQ-W2FR-03 | Oven baking recipes, bakeware and the kept grid crafts
+@group A
+@commands `/cdevtest rdetail` and `makes`
+@pass every cake, pie, cookie and quiche of oven.md 2.6 is an oven recipe with its count; hand crafts only where the writeup keeps them
+@fails `baking.js`, `BakingRecipe`
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from OV-01 OV-06 OV-17 OV-19 OV-27 OV-28 OV-30 OV-31 VD-12 VD-23 HTD-23
+# OV-01 no boot error names the oven, its recipes or bakeware
+bootreject (?i)(couldn.t load|failed to|parsing error|unknown registry|error loading).*creativedelight:(oven|baking/|baking_sheet|muffin_tin|pie_tin|cake_pan)
+# OV-17 hammering chain
+> cdevtest rdetail creativedelight:farmersdelightcutting/baking_sheet_hammering
+expect verb=rdetail id=creativedelight:farmersdelightcutting/baking_sheet_hammering serializer=\S+ result=\S+( |$)
+> cdevtest rdetail creativedelight:farmersdelightcutting/muffin_tin_hammering
+expect verb=rdetail id=creativedelight:farmersdelightcutting/muffin_tin_hammering serializer=\S+ result=\S+( |$)
+> cdevtest rdetail creativedelight:farmersdelightcutting/pie_tin_hammering
+expect verb=rdetail id=creativedelight:farmersdelightcutting/pie_tin_hammering serializer=\S+ result=\S+( |$)
+> cdevtest rdetail creativedelight:farmersdelightcutting/cake_pan_hammering
+expect verb=rdetail id=creativedelight:farmersdelightcutting/cake_pan_hammering serializer=\S+ result=\S+( |$)
+> cdevtest rdetail creativedelight:shapeless/baking_sheet_hammering
+expect verb=rdetail id=creativedelight:shapeless/baking_sheet_hammering serializer=\S+ result=\S+( |$)
+> cdevtest rdetail creativedelight:shapeless/muffin_tin_hammering
+expect verb=rdetail id=creativedelight:shapeless/muffin_tin_hammering serializer=\S+ result=\S+( |$)
+> cdevtest rdetail creativedelight:shapeless/pie_tin_hammering
+expect verb=rdetail id=creativedelight:shapeless/pie_tin_hammering serializer=\S+ result=\S+( |$)
+> cdevtest rdetail creativedelight:shapeless/cake_pan_hammering
+expect verb=rdetail id=creativedelight:shapeless/cake_pan_hammering serializer=\S+ result=\S+( |$)
+# OV-19 muffins take flour, not dough; no shepherds pie in the oven
+> cdevtest rdetail creativedelight:baking/pumpkin_muffin
+expect verb=rdetail id=creativedelight:baking/pumpkin_muffin serializer=\S+ result=creativedelight:pumpkin_muffin\*4( |$).*create:wheat_flour
+> cdevtest makes farmersdelight:shepherds_pie_block
+reject verb=makes id=\S+ result=farmersdelight:shepherds_pie\S* serializer=creativedelight:baking
+# OV-27 cakes
+> cdevtest rdetail creativedelight:baking/strawberry_cake
+expect verb=rdetail id=creativedelight:baking/strawberry_cake serializer=\S+ result=\S+( |$)
+> cdevtest rdetail creativedelight:shapeless/strawberry_cake_manual_only
+expect verb=rdetail id=creativedelight:shapeless/strawberry_cake_manual_only serializer=\S+ result=\S+( |$)
+> cdevtest rdetail creativedelight:baking/cake
+expect verb=rdetail id=creativedelight:baking/cake serializer=\S+ result=minecraft:cake\*1( |$)
+> cdevtest rdetail creativedelight:shapeless/cake_manual_only
+expect verb=rdetail id=creativedelight:shapeless/cake_manual_only serializer=\S+ result=minecraft:cake\*1( |$)
+> cdevtest rdetail creativedelight:shapeless/cake_berry_manual_only
+expect verb=rdetail id=creativedelight:shapeless/cake_berry_manual_only serializer=\S+ result=minecraft:cake\*1( |$)
+> cdevtest rdetail creativedelight:shapeless/honey_cake_manual_only
+expect verb=rdetail id=creativedelight:shapeless/honey_cake_manual_only serializer=\S+ result=\S+( |$)
+# OV-28 pies
+> cdevtest rdetail creativedelight:baking/apple_pie
+expect verb=rdetail id=creativedelight:baking/apple_pie serializer=\S+ result=farmersdelight:apple_pie\*1( |$)
+> cdevtest rdetail creativedelight:baking/apple_pie_from_filling
+expect verb=rdetail id=creativedelight:baking/apple_pie_from_filling serializer=\S+ result=farmersdelight:apple_pie\*1( |$)
+> cdevtest rdetail creativedelight:farmersdelightcooking/canned_apple_pie_filling_pot
+expect verb=rdetail id=creativedelight:farmersdelightcooking/canned_apple_pie_filling_pot serializer=\S+ result=creativedelight:canned_apple_pie_filling\*1( |$)
+> cdevtest rdetail creativedelight:shapeless/canned_apple_pie_filling_pie_manual_only
+expect verb=rdetail id=creativedelight:shapeless/canned_apple_pie_filling_pie_manual_only serializer=\S+ result=farmersdelight:apple_pie\*1( |$)
+> cdevtest rdetail creativedelight:baking/sweet_berry_cheesecake
+expect verb=rdetail id=creativedelight:baking/sweet_berry_cheesecake serializer=\S+ result=farmersdelight:sweet_berry_cheesecake\*1( |$)
+# OV-30 cookies only in the oven
+> cdevtest rdetail creativedelight:baking/cookie
+expect verb=rdetail id=creativedelight:baking/cookie serializer=\S+ result=minecraft:cookie\*12( |$)
+> cdevtest rdetail creativedelight:baking/cherry_cookie
+expect verb=rdetail id=creativedelight:baking/cherry_cookie serializer=\S+ result=\S+( |$)
+> cdevtest makes minecraft:cookie
+reject verb=makes id=\S+ result=minecraft:cookie\*\d+ serializer=minecraft:crafting_
+# OV-31 kept grid crafts
+> cdevtest rdetail farmersdelight:cake_from_slices
+expect verb=rdetail id=farmersdelight:cake_from_slices serializer=\S+ result=minecraft:cake\*1( |$)
+> cdevtest rdetail creativedelight:shaped/golden_cookie
+expect verb=rdetail id=creativedelight:shaped/golden_cookie serializer=\S+ result=\S+( |$)
+> cdevtest rdetail creativedelight:shaped/golden_cake
+expect verb=rdetail id=creativedelight:shaped/golden_cake serializer=\S+ result=\S+( |$)
+> cdevtest rdetail creativedelight:shaped/golden_pumpkin_pie
+expect verb=rdetail id=creativedelight:shaped/golden_pumpkin_pie serializer=\S+ result=\S+( |$)
+# VD-12 baking families
+> cdevtest rdetail creativedelight:baking/carrot_cake
+expect verb=rdetail id=creativedelight:baking/carrot_cake serializer=\S+ result=veggiesdelight:carrot_cake\*1( |$)
+> cdevtest rdetail creativedelight:baking/sweet_potato_pie
+expect verb=rdetail id=creativedelight:baking/sweet_potato_pie serializer=\S+ result=veggiesdelight:sweet_potato_pie\*1( |$)
+> cdevtest makes veggiesdelight:carrot_cake
+reject verb=makes id=veggiesdelight:(?!\S*from_slices)\S+ result=veggiesdelight:(carrot_cake|sweet_potato_pie)\*
+# VD-23 cauliflower bread
+> cdevtest rdetail creativedelight:baking/cauliflower_bread
+expect verb=rdetail id=creativedelight:baking/cauliflower_bread serializer=\S+ result=veggiesdelight:cauliflower_bread\*1( |$)
+> cdevtest makes veggiesdelight:cauliflower_bread
+reject verb=makes id=\S+ result=veggiesdelight:cauliflower_bread\*\d+ serializer=minecraft:crafting_
+# HTD-23 Rotten and Green Pie
+> cdevtest rdetail creativedelight:baking/rottenpie
+expect verb=rdetail id=creativedelight:baking/rottenpie serializer=\S+ result=hostiledelight:rottenpie\*1( |$)
+> cdevtest rdetail creativedelight:baking/greenpie
+expect verb=rdetail id=creativedelight:baking/greenpie serializer=\S+ result=hostiledelight:greenpie\*1( |$)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
+
+## SQ-W2FR-04 | Vintage Delight recipes: vine tiles, jars, pizzas, brews, hats, peppers
+@group A
+@commands `/cdevtest rdetail`, `makes`, `reg`
+@pass as the Vintage test list; pizzas follow food_families.md (one shaped recipe, one assembly, no oven recipe)
+@fails `vintagedelight/*.js` in Creative Delight
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from VTD-08 VTD-08b VTD-14 VTD-21 VTD-23 VTD-33 VTD-57 VTD-66 VTD-72
+# VTD-08 no gearo bush; tiles, net and grass exist
+> cdevtest reg item vintagedelight:.*gearo
+> cdevtest reg block ^vintagedelight:(vine_tile|vine_net|lush_grass_block|magic_peanut)$
+expect verb=reg kind=item regex=\S*gearo\S* n=0
+expect verb=reg kind=block regex=\S*lush_grass_block\S* n=4
+# VTD-08b vine tiles only from a stripped vine
+> cdevtest rdetail vintagedelight:cutting/stripped_magic_vine
+expect verb=rdetail id=vintagedelight:cutting/stripped_magic_vine serializer=\S+ result=vintagedelight:vine_tile\*6( |$)
+> cdevtest rdetail vintagedelight:vine_tile_slab
+expect verb=rdetail id=vintagedelight:vine_tile_slab serializer=\S+ result=\S+( |$)
+> cdevtest rdetail vintagedelight:vine_tile_stairs
+expect verb=rdetail id=vintagedelight:vine_tile_stairs serializer=\S+ result=\S+( |$)
+> cdevtest makes vintagedelight:vine_tile
+reject verb=makes id=(?!\S*stripped)\S+ result=vintagedelight:vine_tile\*\d+ serializer=\S*cutting
+# VTD-14 mason jars
+> cdevtest rdetail vintagedelight:mason_jar
+expect verb=rdetail id=vintagedelight:mason_jar serializer=\S+ result=\S+( |$)
+# VTD-21 pizzas
+> cdevtest rdetail vintagedelight:cheese_pizza
+expect verb=rdetail id=vintagedelight:cheese_pizza serializer=\S+ result=vintagedelight:cheese_pizza\*1( |$)
+> cdevtest rdetail creativedelight:createsequencedassembly/cheese_pizza_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/cheese_pizza_sequenced_assembly serializer=\S+ result=vintagedelight:cheese_pizza\*1( |$)
+> cdevtest rdetail creativedelight:createsequencedassembly/meat_pizza_sequenced_assembly
+expect verb=rdetail id=creativedelight:createsequencedassembly/meat_pizza_sequenced_assembly serializer=\S+ result=vintagedelight:meat_pizza\*1( |$)
+> cdevtest makes vintagedelight:cheese_pizza
+reject verb=makes id=\S+ result=vintagedelight:\S+_pizza\*\d+ serializer=creativedelight:baking
+# VTD-23 the 6 brews
+> cdevtest rdetail vintagedelight:fermenting/brashing_tonic
+expect verb=rdetail id=vintagedelight:fermenting/brashing_tonic serializer=\S+ result=\S+( |$)
+> cdevtest rdetail vintagedelight:fermenting/dragons_belch
+expect verb=rdetail id=vintagedelight:fermenting/dragons_belch serializer=\S+ result=\S+( |$)
+> cdevtest rdetail vintagedelight:fermenting/frost_fermenta
+expect verb=rdetail id=vintagedelight:fermenting/frost_fermenta serializer=\S+ result=\S+( |$)
+> cdevtest rdetail vintagedelight:fermenting/oily_oaf
+expect verb=rdetail id=vintagedelight:fermenting/oily_oaf serializer=\S+ result=\S+( |$)
+> cdevtest rdetail vintagedelight:fermenting/goblins_piss
+expect verb=rdetail id=vintagedelight:fermenting/goblins_piss serializer=\S+ result=\S+( |$).*minecraft:fermented_spider_eye
+> cdevtest rdetail creativedelight:pickling/berserks_brew
+expect verb=rdetail id=creativedelight:pickling/berserks_brew serializer=\S+ result=\S+( |$)
+# VTD-33 16 chef hats
+> cdevtest reg item ^vintagedelight:.*_chefs_hat$
+expect verb=reg kind=item regex=\S*_chefs_hat\S* n=16
+# VTD-57 pickle soup takes any pickled veggie
+> cdevtest rdetail creativedelight:farmersdelightcooking/pickle_soup
+expect verb=rdetail id=creativedelight:farmersdelightcooking/pickle_soup serializer=\S+ result=\S+( |$)
+> cdevtest tag item creativedelight:pickled_veg
+expect verb=tag kind=item tag=creativedelight:pickled_veg n=([2-9]|\d\d)
+# VTD-66 wild ghost pepper seeds
+> cdevtest rdetail creativedelight:createmilling/wild_ghost_peppers_to_2_ghost_pepper_seeds_by_createmilling
+expect verb=rdetail id=creativedelight:createmilling/wild_ghost_peppers_to_2_ghost_pepper_seeds_by_createmilling serializer=\S+ result=vintagedelight:ghost_pepper_seeds\*2( |$)
+> cdevtest rdetail creativedelight:createcrushing/wild_ghost_pepper
+expect verb=rdetail id=creativedelight:createcrushing/wild_ghost_pepper serializer=\S+ result=vintagedelight:ghost_pepper_seeds\*2( |$)
+> cdevtest rdetail creativedelight:iecrushing/wild_ghost_pepper
+expect verb=rdetail id=creativedelight:iecrushing/wild_ghost_pepper serializer=\S+ result=vintagedelight:ghost_pepper_seeds\*3( |$)
+# VTD-72 the one salt of the salt merge is taken
+expect verb=rdetail id=creativedelight:pickling/berserks_brew serializer=\S+ result=\S+( |$).*vintagedelight:salt_dust
+> cdevtest rdetail creativedelight:pickling/leather_from_fermenting
+expect verb=rdetail id=creativedelight:pickling/leather_from_fermenting serializer=\S+ result=minecraft:leather\*2( |$).*vintagedelight:salt_dust
+> cdevtest rdetail creativeengineering:pickling/leather_from_bark
+expect verb=rdetail id=creativeengineering:pickling/leather_from_bark serializer=\S+ result=minecraft:leather\*1( |$).*vintagedelight:salt_dust
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
+
+## SQ-W2FR-05 | Veggies Delight recipes and tags
+@group A
+@commands `/cdevtest rdetail`, `makes`, `reg`, `tagsof`
+@pass as the Veggies test list
+@fails `veggiesdelight/*.js` in Creative Delight
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from VD-08 VD-09 VD-11 VD-13 VD-16 VD-18 VD-20 VD-22 VD-24 VD-46
+# VD-08 no own bell pepper
+> cdevtest reg item veggiesdelight:.*bellpepper(_seeds|_crate)?$
+reject verb=reg .*id=veggiesdelight:bellpepper(_seeds|_crate)?\b
+> cdevtest reg block ^veggiesdelight:(wild_)?bellpeppers?(_crop|_crate)?$
+expect verb=reg kind=block regex=\S*bellpepper\S* n=0
+# VD-09 the copied seasons (table in veggies_delight.md)
+> cdevtest tagsof veggiesdelight:broccoli_crop
+> cdevtest tagsof veggiesdelight:garlic_crop
+> cdevtest tagsof veggiesdelight:turnip_crop
+expect verb=tagsof id=veggiesdelight:broccoli_crop block_tags=\S*sereneseasons:spring_crops
+expect verb=tagsof id=veggiesdelight:garlic_crop block_tags=\S*sereneseasons:spring_crops
+expect verb=tagsof id=veggiesdelight:turnip_crop block_tags=\S*sereneseasons:spring_crops
+> cdevtest tagsof veggiesdelight:garlic_crop
+> cdevtest tagsof veggiesdelight:zucchini_crop
+expect verb=tagsof id=veggiesdelight:garlic_crop block_tags=\S*sereneseasons:summer_crops
+expect verb=tagsof id=veggiesdelight:zucchini_crop block_tags=\S*sereneseasons:summer_crops
+> cdevtest tagsof veggiesdelight:broccoli_crop
+> cdevtest tagsof veggiesdelight:cauliflower_crop
+> cdevtest tagsof veggiesdelight:garlic_crop
+> cdevtest tagsof veggiesdelight:sweet_potato_crop
+> cdevtest tagsof veggiesdelight:turnip_crop
+expect verb=tagsof id=veggiesdelight:broccoli_crop block_tags=\S*sereneseasons:autumn_crops
+expect verb=tagsof id=veggiesdelight:cauliflower_crop block_tags=\S*sereneseasons:autumn_crops
+expect verb=tagsof id=veggiesdelight:garlic_crop block_tags=\S*sereneseasons:autumn_crops
+expect verb=tagsof id=veggiesdelight:sweet_potato_crop block_tags=\S*sereneseasons:autumn_crops
+expect verb=tagsof id=veggiesdelight:turnip_crop block_tags=\S*sereneseasons:autumn_crops
+> cdevtest tagsof veggiesdelight:cauliflower_crop
+> cdevtest tagsof veggiesdelight:sweet_potato_crop
+> cdevtest tagsof veggiesdelight:turnip_crop
+expect verb=tagsof id=veggiesdelight:cauliflower_crop block_tags=\S*sereneseasons:winter_crops
+expect verb=tagsof id=veggiesdelight:sweet_potato_crop block_tags=\S*sereneseasons:winter_crops
+expect verb=tagsof id=veggiesdelight:turnip_crop block_tags=\S*sereneseasons:winter_crops
+# VD-11 no smoked bell pepper
+> cdevtest reg item ^veggiesdelight:smoked_bell
+expect verb=reg kind=item regex=\S*smoked_bell\S* n=0
+# VD-13 and VD-24 pot meals by hand only, never in the Create mixer
+> cdevtest makes veggiesdelight:broccoli_soup
+reject verb=makes id=(?!\S*(manual_only|from_slices))\S+ result=veggiesdelight:broccoli_soup\*\d+ serializer=minecraft:crafting_
+expect verb=makes id=\S*manual_only result=veggiesdelight:broccoli_soup\*
+> cdevtest makes veggiesdelight:cauliflower_soup
+reject verb=makes id=(?!\S*(manual_only|from_slices))\S+ result=veggiesdelight:cauliflower_soup\*\d+ serializer=minecraft:crafting_
+expect verb=makes id=\S*manual_only result=veggiesdelight:cauliflower_soup\*
+> cdevtest makes veggiesdelight:garlic_chicken_stew
+reject verb=makes id=(?!\S*(manual_only|from_slices))\S+ result=veggiesdelight:garlic_chicken_stew\*\d+ serializer=minecraft:crafting_
+expect verb=makes id=\S*manual_only result=veggiesdelight:garlic_chicken_stew\*
+> cdevtest makes veggiesdelight:turnip_beef_stew
+reject verb=makes id=(?!\S*(manual_only|from_slices))\S+ result=veggiesdelight:turnip_beef_stew\*\d+ serializer=minecraft:crafting_
+expect verb=makes id=\S*manual_only result=veggiesdelight:turnip_beef_stew\*
+> cdevtest makes veggiesdelight:cacciatore
+reject verb=makes id=(?!\S*(manual_only|from_slices))\S+ result=veggiesdelight:cacciatore\*\d+ serializer=minecraft:crafting_
+expect verb=makes id=\S*manual_only result=veggiesdelight:cacciatore\*
+> cdevtest makes veggiesdelight:shakshouka
+reject verb=makes id=(?!\S*(manual_only|from_slices))\S+ result=veggiesdelight:shakshouka\*\d+ serializer=minecraft:crafting_
+expect verb=makes id=\S*manual_only result=veggiesdelight:shakshouka\*
+# VD-16 fermented garlic honey only in the jar
+> cdevtest rdetail veggiesdelight:compat/vintagedelight/fermenting/fermented_garlic
+expect verb=rdetail id=veggiesdelight:compat/vintagedelight/fermenting/fermented_garlic serializer=\S+ result=veggiesdelight:fermented_garlic_honey\*1( |$)
+> cdevtest makes veggiesdelight:fermented_garlic_honey
+reject verb=makes id=\S+ result=veggiesdelight:fermented_garlic_honey\*\d+ serializer=(minecraft:crafting|farmersdelight:cooking)
+# VD-18 stack sizes
+> cdevtest item veggiesdelight:broccoli_soup
+expect verb=item item=veggiesdelight:broccoli_soup .*max_stack=32\b
+> cdevtest item veggiesdelight:carrot_juice
+expect verb=item item=veggiesdelight:carrot_juice .*max_stack=32\b
+> cdevtest item veggiesdelight:turnip_salad
+expect verb=item item=veggiesdelight:turnip_salad .*max_stack=32\b
+# VD-20 wraps need a tortilla
+> cdevtest rdetail creativedelight:shapeless/vegetables_wrap_manual_only
+expect verb=rdetail id=creativedelight:shapeless/vegetables_wrap_manual_only serializer=\S+ result=\S+( |$).*corn_delight:tortilla
+> cdevtest rdetail creativedelight:shapeless/chicken_fajitas_wrap_manual_only
+expect verb=rdetail id=creativedelight:shapeless/chicken_fajitas_wrap_manual_only serializer=\S+ result=\S+( |$).*corn_delight:tortilla
+> cdevtest makes veggiesdelight:vegetables_wrap
+> cdevtest makes veggiesdelight:chicken_fajitas_wrap
+reject verb=makes id=veggiesdelight:\S+ result=veggiesdelight:(vegetables_wrap|chicken_fajitas_wrap)\*
+# VD-22 sweet potato dough
+> cdevtest rdetail veggiesdelight:sweet_potato_dough_from_eggs
+expect verb=rdetail id=veggiesdelight:sweet_potato_dough_from_eggs serializer=\S+ result=veggiesdelight:sweet_potato_dough\*3( |$)
+> cdevtest rdetail veggiesdelight:sweet_potato_dough_from_water
+expect verb=rdetail id=veggiesdelight:sweet_potato_dough_from_water serializer=\S+ result=veggiesdelight:sweet_potato_dough\*3( |$)
+# VD-46 sliced sweet potato tags
+> cdevtest tagsof creativedelight:sliced_sweet_potato
+expect verb=tagsof id=creativedelight:sliced_sweet_potato .*item_tags=\S*forge:sliced_potato\b
+expect verb=tagsof id=creativedelight:sliced_sweet_potato .*item_tags=\S*forge:sliced_potatoes\b
+expect verb=tagsof id=creativedelight:sliced_sweet_potato .*item_tags=\S*forge:vegetables/sweet_potato\b
+expect verb=tagsof id=creativedelight:sliced_sweet_potato .*item_tags=\S*forge:vegetables/potato\b
+expect verb=tagsof id=creativedelight:sliced_sweet_potato .*item_tags=\S*creativedelight:food_type/raw/veggie/sliced\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
+
+## SQ-W2FR-06 | Hostile and Fungi Delight recipes, values, stack sizes
+@group A
+@commands `/cdevtest rdetail`, `item`, `food`
+@pass Guardian Shell cuts to 1 to 3 fillets (`dishes/ocean #11`, newer than HTD-06); Fungi crates 9 each way, black dye as fungi_delight.md 2.6
+@fails `oceansdelight/recipes.js`, the Fungi member recipes
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from HTD-06 HTD-08 HTD-28 FGD-22 FGD-25
+# HTD-06 cut the Guardian Shell
+> cdevtest rdetail creativedelight:farmersdelightcutting/guardianfillet_from_guardian_shell
+expect verb=rdetail id=creativedelight:farmersdelightcutting/guardianfillet_from_guardian_shell serializer=\S+ result=hostiledelight:guardianfillet\*1( |$)
+# HTD-08 awkward potion + fillet
+> cdevtest potion minecraft:awkward hostiledelight:guardianfillet
+expect verb=potion potion=minecraft:awkward ingredient=hostiledelight:guardianfillet output="?minecraft:potion hostiledelight:dioxiding
+# HTD-28 candied slime block 9 <-> 1
+> cdevtest rdetail hostiledelight:cslimerecp
+expect verb=rdetail id=hostiledelight:cslimerecp serializer=\S+ result=hostiledelight:candiedslimeblock\*1( |$)
+> cdevtest rdetail hostiledelight:cslimerecp_2
+expect verb=rdetail id=hostiledelight:cslimerecp_2 serializer=\S+ result=hostiledelight:candiedslime\*9( |$)
+# FGD-22 crates
+> cdevtest rdetail fungidelight:inky_cap_mushroom_crate
+expect verb=rdetail id=fungidelight:inky_cap_mushroom_crate serializer=\S+ result=fungidelight:inky_cap_mushroom_crate\*1( |$)
+> cdevtest rdetail fungidelight:inky_cap_mushrooms_from_crate
+expect verb=rdetail id=fungidelight:inky_cap_mushrooms_from_crate serializer=\S+ result=fungidelight:inky_cap_mushroom\*9( |$)
+> cdevtest rdetail fungidelight:morel_mushroom_crate
+expect verb=rdetail id=fungidelight:morel_mushroom_crate serializer=\S+ result=fungidelight:morel_mushroom_crate\*1( |$)
+> cdevtest rdetail fungidelight:morel_mushrooms_from_crate
+expect verb=rdetail id=fungidelight:morel_mushrooms_from_crate serializer=\S+ result=fungidelight:morel_mushroom\*9( |$)
+> cdevtest rdetail fungidelight:truffle_crate
+expect verb=rdetail id=fungidelight:truffle_crate serializer=\S+ result=fungidelight:truffle_crate\*1( |$)
+> cdevtest rdetail fungidelight:truffles_from_crate
+expect verb=rdetail id=fungidelight:truffles_from_crate serializer=\S+ result=fungidelight:truffle\*9( |$)
+# FGD-25 black dye from an inky cap and a colony
+> cdevtest rdetail fungidelight:integration/create/miling/inky_cap_mushroom_colony
+expect verb=rdetail id=fungidelight:integration/create/miling/inky_cap_mushroom_colony serializer=\S+ result=minecraft:black_dye\*5( |$)
+> cdevtest rdetail fungidelight:integration/create/miling/inky_mushroom
+expect verb=rdetail id=fungidelight:integration/create/miling/inky_mushroom serializer=\S+ result=minecraft:black_dye\*1( |$)
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
+
+## SQ-W2FR-07 | Pearlsicle and Popsiclime take ice cubes as well as ice
+@group A
+@commands `/cdevtest rdetail`
+@pass both recipes accept `neapolitan:ice_cubes` (ice rule of recipes_cooking.md); the dump of 2026-12-01 still names plain ice, so this may be a real FAIL
+@fails no ice swap for the Hostile popsicles in `hostiledelight/recipes.js`
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from HTD-24
+# HTD-24
+> cdevtest rdetail hostiledelight:enderpoprecp
+expect verb=rdetail id=hostiledelight:enderpoprecp serializer=\S+ result=\S+( |$).*neapolitan:ice_cubes
+> cdevtest rdetail hostiledelight:slimepoprecp
+expect verb=rdetail id=hostiledelight:slimepoprecp serializer=\S+ result=hostiledelight:popsiclime\*1( |$).*neapolitan:ice_cubes
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
+
+## SQ-W2FR-08 | Stack sizes of Carrotmite, Sunset Ade, Dragon Tonic
+@group A
+@commands `/cdevtest item`
+@pass 32 / 32 / 16; the dump of 2026-12-01 shows Dragon Tonic at 32, so this may be a real FAIL
+@fails `stack_sizes.json`
+@jars creativecommon creativedelight
+@reviewed 2026-12-03
+@from HTD-27
+# HTD-27
+> cdevtest item hostiledelight:carrotmite
+expect verb=item item=hostiledelight:carrotmite .*max_stack=32\b
+> cdevtest item hostiledelight:sunsetade
+expect verb=item item=hostiledelight:sunsetade .*max_stack=32\b
+> cdevtest item hostiledelight:dragontonic
+expect verb=item item=hostiledelight:dragontonic .*max_stack=16\b
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)

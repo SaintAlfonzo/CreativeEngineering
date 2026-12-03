@@ -128,32 +128,28 @@ reject \[cdevtest\] .*done=0
 @fails JSON codec error (1.19.2 IntProvider shape); a mod's biome lists a different lichen feature
 @reviewed 2026-11-16
 @from batches/r1113/c3_b1.qb
+# 2026-12-02 r1203 bf2: the control boot (SQ-FCK-07c of a retired batch) never ran with it: the row makes the control world itself (same seed, the two pack files moved out)
 bootreject glow_lichen.*([Cc]odec|[Ee]rror|Failed)|Failed to parse.*glow_lichen
 > locate biome minecraft:plains
-waitlog nearest minecraft:plains is at|Could not find 300
-capture PL minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {PL1-72} {PL3-72} {PL1+71} {PL3+71}
-sleep 90
-# a count box is at most 262144 blocks (64x64x64): the box runs as slices; the shell prints the summed n per block
-> say FCK07 begin
-> cdevtest count {PL1-72} -64 {PL3-72} {PL1+71} 70 {PL3-61} minecraft:glow_lichen
-> cdevtest count {PL1-72} -64 {PL3-60} {PL1+71} 70 {PL3-49} minecraft:glow_lichen
-> cdevtest count {PL1-72} -64 {PL3-48} {PL1+71} 70 {PL3-37} minecraft:glow_lichen
-> cdevtest count {PL1-72} -64 {PL3-36} {PL1+71} 70 {PL3-25} minecraft:glow_lichen
-> cdevtest count {PL1-72} -64 {PL3-24} {PL1+71} 70 {PL3-13} minecraft:glow_lichen
-> cdevtest count {PL1-72} -64 {PL3-12} {PL1+71} 70 {PL3-1} minecraft:glow_lichen
-> cdevtest count {PL1-72} -64 {PL3} {PL1+71} 70 {PL3+11} minecraft:glow_lichen
-> cdevtest count {PL1-72} -64 {PL3+12} {PL1+71} 70 {PL3+23} minecraft:glow_lichen
-> cdevtest count {PL1-72} -64 {PL3+24} {PL1+71} 70 {PL3+35} minecraft:glow_lichen
-> cdevtest count {PL1-72} -64 {PL3+36} {PL1+71} 70 {PL3+47} minecraft:glow_lichen
-> cdevtest count {PL1-72} -64 {PL3+48} {PL1+71} 70 {PL3+59} minecraft:glow_lichen
-> cdevtest count {PL1-72} -64 {PL3+60} {PL1+71} 70 {PL3+71} minecraft:glow_lichen
-> say FCK07 end
-waitlog FCK07 end 900
-shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);print(a,'totals',t,'skipped_columns',s);z=[b for b in sys.argv[2:] if not t.get(b)];print('zero:',z);sys.exit(1 if z else 0)" FCK07
-reject verb=count .*skipped_columns=[1-9]
-> forceload remove {PL1-72} {PL3-72} {PL1+71} {PL3+71}
-look the shell's summed glow_lichen total here vs SQ-FCK-07c (same seed and box): about 3x or more. The plains spot is the same in both boots (same seed); note both counts
+waitlog nearest minecraft:plains is at 600
+capture PL nearest minecraft:plains is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {PL1-120} {PL3-120} {PL1+119} {PL3+119}
+sleep 300
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'minecraft:glow_lichen$' --box $(( {PL1} - 120 )) $(( {PL3} - 120 )) $(( {PL1} + 119 )) $(( {PL3} + 119 )) --json bf2_07a_PL.json
+edit cp -f server.properties bf2_sp.bak && mkdir -p bf2_gl/c bf2_gl/p && mv kubejs/data/minecraft/worldgen/configured_feature/glow_lichen.json bf2_gl/c/ && mv kubejs/data/minecraft/worldgen/placed_feature/glow_lichen.json bf2_gl/p/ && sed -i 's/^level-name=.*/level-name=bf2f07/' server.properties
+restart
+> forceload add {PL1-120} {PL3-120} {PL1+119} {PL3+119}
+sleep 300
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ 'minecraft:glow_lichen$' --box $(( {PL1} - 120 )) $(( {PL3} - 120 )) $(( {PL1} + 119 )) $(( {PL3} + 119 )) --json bf2_07b_PL.json
+edit mv bf2_gl/c/glow_lichen.json kubejs/data/minecraft/worldgen/configured_feature/ && mv bf2_gl/p/glow_lichen.json kubejs/data/minecraft/worldgen/placed_feature/ && mv -f bf2_sp.bak server.properties
+restart
+> forceload remove {PL1-120} {PL3-120} {PL1+119} {PL3+119}
+shell python3 -I -c "import json,sys; t=lambda p:sum(json.load(open(p+v+'.json'))['total'] for v in sys.argv[3:]); a,b=t(sys.argv[1]),t(sys.argv[2]); print('pack',a,'control',b,'ratio',round(a/max(b,1),2)); sys.exit(0 if b>0 and a/b >= 2.5 else 1)" bf2_07a_ bf2_07b_ PL
+look RECORD the ratio line: documented about 3x or more (FL-15)
 
 ## SQ-FCK-08 | hamimelon and Mini Cantaloupe in desert and badlands about 2.5x the control (c3_b2.qb, SQ-FCK-08c); rules list the _common features
 @phase worldgen
@@ -163,60 +159,42 @@ look the shell's summed glow_lichen total here vs SQ-FCK-07c (same seed and box)
 @fails rule `requires` gate moved only the old files (`packs/worldgen/<mod>/` in the built CD jar)
 @reviewed 2026-11-16
 @from batches/r1113/c3_b1.qb
-shell grep -oE "(hamimelon|mini_cantaloupe)_common" kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json | sort | uniq -c
+# 2026-12-02 r1203 bf2: the control boot (SQ-FCK-08c of a retired batch) never ran with it: the row makes the control world itself (same seed, the two _common features taken out of the rules); desert and badlands, 256 chunks each
+shell n=$(grep -oE "(hamimelon|mini_cantaloupe)_common" kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json | sort -u | wc -l); echo "common features $n"; [ "$n" = 2 ]
 > locate biome minecraft:desert
-waitlog nearest minecraft:desert is at|Could not find 300
-capture DS minecraft:desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
-> forceload add {DS1-112} {DS3-112} {DS1+111} {DS3+111}
-sleep 150
-# a count box is at most 262144 blocks (64x64x64): the box runs as slices; the shell prints the summed n per block
-> say FCK08 begin
-> cdevtest count {DS1-112} 40 {DS3-112} {DS1+111} 65 {DS3-68} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 66 {DS3-112} {DS1+111} 91 {DS3-68} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 92 {DS3-112} {DS1+111} 117 {DS3-68} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 118 {DS3-112} {DS1+111} 140 {DS3-68} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 40 {DS3-67} {DS1+111} 65 {DS3-23} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 66 {DS3-67} {DS1+111} 91 {DS3-23} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 92 {DS3-67} {DS1+111} 117 {DS3-23} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 118 {DS3-67} {DS1+111} 140 {DS3-23} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 40 {DS3-22} {DS1+111} 65 {DS3+22} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 66 {DS3-22} {DS1+111} 91 {DS3+22} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 92 {DS3-22} {DS1+111} 117 {DS3+22} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 118 {DS3-22} {DS1+111} 140 {DS3+22} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 40 {DS3+23} {DS1+111} 65 {DS3+67} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 66 {DS3+23} {DS1+111} 91 {DS3+67} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 92 {DS3+23} {DS1+111} 117 {DS3+67} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 118 {DS3+23} {DS1+111} 140 {DS3+67} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 40 {DS3+68} {DS1+111} 65 {DS3+111} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 66 {DS3+68} {DS1+111} 91 {DS3+111} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 92 {DS3+68} {DS1+111} 117 {DS3+111} fruitsdelight:hamimelon
-> cdevtest count {DS1-112} 118 {DS3+68} {DS1+111} 140 {DS3+111} fruitsdelight:hamimelon
-# r1114: the patch places delightful:cantaloupe (the fruit block), not cantaloupe_plant
-> cdevtest count {DS1-112} 40 {DS3-112} {DS1+111} 65 {DS3-68} delightful:cantaloupe
-> cdevtest count {DS1-112} 66 {DS3-112} {DS1+111} 91 {DS3-68} delightful:cantaloupe
-> cdevtest count {DS1-112} 92 {DS3-112} {DS1+111} 117 {DS3-68} delightful:cantaloupe
-> cdevtest count {DS1-112} 118 {DS3-112} {DS1+111} 140 {DS3-68} delightful:cantaloupe
-> cdevtest count {DS1-112} 40 {DS3-67} {DS1+111} 65 {DS3-23} delightful:cantaloupe
-> cdevtest count {DS1-112} 66 {DS3-67} {DS1+111} 91 {DS3-23} delightful:cantaloupe
-> cdevtest count {DS1-112} 92 {DS3-67} {DS1+111} 117 {DS3-23} delightful:cantaloupe
-> cdevtest count {DS1-112} 118 {DS3-67} {DS1+111} 140 {DS3-23} delightful:cantaloupe
-> cdevtest count {DS1-112} 40 {DS3-22} {DS1+111} 65 {DS3+22} delightful:cantaloupe
-> cdevtest count {DS1-112} 66 {DS3-22} {DS1+111} 91 {DS3+22} delightful:cantaloupe
-> cdevtest count {DS1-112} 92 {DS3-22} {DS1+111} 117 {DS3+22} delightful:cantaloupe
-> cdevtest count {DS1-112} 118 {DS3-22} {DS1+111} 140 {DS3+22} delightful:cantaloupe
-> cdevtest count {DS1-112} 40 {DS3+23} {DS1+111} 65 {DS3+67} delightful:cantaloupe
-> cdevtest count {DS1-112} 66 {DS3+23} {DS1+111} 91 {DS3+67} delightful:cantaloupe
-> cdevtest count {DS1-112} 92 {DS3+23} {DS1+111} 117 {DS3+67} delightful:cantaloupe
-> cdevtest count {DS1-112} 118 {DS3+23} {DS1+111} 140 {DS3+67} delightful:cantaloupe
-> cdevtest count {DS1-112} 40 {DS3+68} {DS1+111} 65 {DS3+111} delightful:cantaloupe
-> cdevtest count {DS1-112} 66 {DS3+68} {DS1+111} 91 {DS3+111} delightful:cantaloupe
-> cdevtest count {DS1-112} 92 {DS3+68} {DS1+111} 117 {DS3+111} delightful:cantaloupe
-> cdevtest count {DS1-112} 118 {DS3+68} {DS1+111} 140 {DS3+111} delightful:cantaloupe
-> say FCK08 end
-waitlog FCK08 end 900
-shell python3 -I -c "import re,sys;L=open('logs/latest.log',errors='replace').read().splitlines();a=sys.argv[1];i=max([k for k,l in enumerate(L) if a+' begin' in l]+[0]);t={};[t.__setitem__(m[1],t.get(m[1],0)+int(m[2])) for l in L[i:] for m in [re.search(r'verb=count block=(\S+) n=(\d+)',l)] if m];s=sum(int(m[1]) for l in L[i:] for m in [re.search(r'verb=count .*skipped_columns=(\d+)',l)] if m);print(a,'totals',t,'skipped_columns',s);z=[b for b in sys.argv[2:] if not t.get(b)];print('zero:',z);sys.exit(1 if z else 0)" FCK08
-reject verb=count .*done=0
-look desert totals from the shell line (15x15 chunks: the row's 25x25 is over the 256-chunk forceload cap; the same box in both boots); skipped_columns 0
+waitlog nearest minecraft:desert is at 600
+capture DS nearest minecraft:desert is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> locate biome minecraft:badlands
+waitlog nearest minecraft:badlands is at 600
+capture BL nearest minecraft:badlands is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {DS1-120} {DS3-120} {DS1+119} {DS3+119}
+sleep 300
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '^(fruitsdelight:hamimelon|delightful:cantaloupe)$' --box $(( {DS1} - 120 )) $(( {DS3} - 120 )) $(( {DS1} + 119 )) $(( {DS3} + 119 )) --json bf2_08a_DS.json
+> forceload add {BL1-120} {BL3-120} {BL1+119} {BL3+119}
+sleep 300
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '^(fruitsdelight:hamimelon|delightful:cantaloupe)$' --box $(( {BL1} - 120 )) $(( {BL3} - 120 )) $(( {BL1} + 119 )) $(( {BL3} + 119 )) --json bf2_08a_BL.json
+edit cp -f server.properties bf2_sp.bak && cp -f kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json bf2_wc.bak && python3 -I -c "import json; p='kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json'; d=json.load(open(p)); [d['crops'][c].__setitem__('features',[f for f in d['crops'][c]['features'] if not f.endswith('_common')]) for c in ('hamimelon','cantaloupe')]; json.dump(d,open('bf2_wc.new','w'))" && mv -f bf2_wc.new kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json && sed -i 's/^level-name=.*/level-name=bf2f08/' server.properties
+restart
+> forceload add {DS1-120} {DS3-120} {DS1+119} {DS3+119}
+sleep 300
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '^(fruitsdelight:hamimelon|delightful:cantaloupe)$' --box $(( {DS1} - 120 )) $(( {DS3} - 120 )) $(( {DS1} + 119 )) $(( {DS3} + 119 )) --json bf2_08b_DS.json
+> forceload add {BL1-120} {BL3-120} {BL1+119} {BL3+119}
+sleep 300
+> save-all flush
+waitlog Saved the game 120
+shell python3 -I $INST/tools/scratch_query/region_blocks.py blocks @ '^(fruitsdelight:hamimelon|delightful:cantaloupe)$' --box $(( {BL1} - 120 )) $(( {BL3} - 120 )) $(( {BL1} + 119 )) $(( {BL3} + 119 )) --json bf2_08b_BL.json
+edit mv -f bf2_wc.bak kubejs/data/creativedelight/kubejs/_worldgen/wild_crops.json && mv -f bf2_sp.bak server.properties
+restart
+> forceload remove {DS1-120} {DS3-120} {DS1+119} {DS3+119}
+> forceload remove {BL1-120} {BL3-120} {BL1+119} {BL3+119}
+shell python3 -I -c "import json,sys; t=lambda p:sum(json.load(open(p+v+'.json'))['total'] for v in sys.argv[3:]); a,b=t(sys.argv[1]),t(sys.argv[2]); print('pack',a,'control',b,'ratio',round(a/max(b,1),2)); sys.exit(0 if b>0 and a/b >= 1.7 else 1)" bf2_08a_ bf2_08b_ DS BL
+look RECORD the ratio line: documented about 2.5x (CR-111); the counts are small (a patch is several blocks), so the shell only asks for 1.7
 
 ## SQ-FCK-09 | each of the 21 A12 feast cans has one recipe: its feast block item plus an empty can
 @group A
@@ -587,7 +565,6 @@ reject \[cdevtest\] .*done=0
 @pass stopped row `block_ticks=0`, growing row `block_ticks=7`; one `[perf] idle random ticks: 35 rules on 33 blocks` line (34 on 32 plus Delight's own `1 rules ... creativedelight=1` line once the treated-stick rule is Delight's), no `idleRandomTickRules: skipped` (random_tick_audit.md rows 1-7, 9, 11, 12)
 @fails stopped row ticks: Common jar without `IdleRandomTickMixin` or `[perf] idleRandomTicks` off; fewer than 35 rules: a block id or property renamed (the skipped line names it); growing row below 7: one of them never random-ticked (the audit's unconfirmed "flag" rows), note which in random_tick_audit.md
 @jars creativecommon
-@draft no batch holds this row yet
 @reviewed 2026-11-26
 shell grep -h "\[perf\] idle random ticks\|idleRandomTickRules: skipped" logs/latest.log | cut -c1-300
 # 35 rules on 33 blocks: redeco stone_lantern and deepslate_lantern carry two rules each (IdleTickRules defaults, rule 11)
@@ -598,6 +575,8 @@ shell test "$(grep -c "idleRandomTickRules: skipped" logs/latest.log)" = 0
 # forceload (r1120fix, 2026-11-20): r1120nv batch fault, the row area was not loaded
 > forceload add 1196 1196 1240 1208
 sleep 3
+# r1203b batch fault (judge 2026-12-03): the crops stood on the flat world's grass (no farmland), so a crop may have popped off before the growing row's tick (block_ticks=2 of 7, which ones unread); farmland under both rows, and every growing block's state read before the tick
+> fill 1200 -61 1200 1236 -61 1203 minecraft:farmland[moisture=7]
 > setblock 1200 -60 1200 farmersdelight:tomatoes[age=3]
 > setblock 1202 -60 1200 supplementaries:rope_tomatoes[age=3]
 > setblock 1204 -60 1200 supplementaries:stick_tomatoes[age=3]
@@ -624,10 +603,24 @@ sleep 3
 > setblock 1208 -60 1203 neapolitan:strawberry_bush[age=5]
 > setblock 1210 -60 1203 neapolitan:adzuki_sprouts[age=5]
 > setblock 1212 -60 1203 redeco:stone_lantern
+> cdevtest state 1200 -60 1203
+> cdevtest state 1202 -60 1203
+> cdevtest state 1204 -60 1203
+> cdevtest state 1206 -60 1203
+> cdevtest state 1208 -60 1203
+> cdevtest state 1210 -60 1203
+> cdevtest state 1212 -60 1203
 > cdevtest state 1208 -60 1200
 > cdevtest randomtick 1200 -60 1200 1236 -59 1200 1 nofluids
 > cdevtest randomtick 1200 -60 1203 1236 -59 1203 1 nofluids
 expect verb=state pos=1208,-60,1200 state="?farmersdelight:rice\[.*supporting=true
+expect verb=state pos=1200,-60,1203 .*random_ticking=true
+expect verb=state pos=1202,-60,1203 .*random_ticking=true
+expect verb=state pos=1204,-60,1203 .*random_ticking=true
+expect verb=state pos=1206,-60,1203 .*random_ticking=true
+expect verb=state pos=1208,-60,1203 .*random_ticking=true
+expect verb=state pos=1210,-60,1203 .*random_ticking=true
+expect verb=state pos=1212,-60,1203 .*random_ticking=true
 expect verb=randomtick rounds=1 block_ticks=0\b
 expect verb=randomtick rounds=1 block_ticks=7\b
 reject \[cdevtest\] .*done=0
@@ -639,7 +632,6 @@ look the two randomtick lines come in command order: the first (stopped row) mus
 @pass the block above the first vine becomes a rope-logged tomato vine (`ropelogged=true`); the picked vine is younger than age 3 and `block_ticks=1`
 @fails rope stays: the +wake_above line missing from `idleRandomTickRules` or the updateShape hook not applied; picked vine `block_ticks=0`: the rule matches below age 3 (`age=max` lost)
 @jars creativecommon
-@draft no batch holds this row yet
 @reviewed 2026-11-26
 > time set noon
 # forceload (r1120fix, 2026-11-20): r1120nv batch fault, the row area was not loaded
@@ -1210,7 +1202,6 @@ look uses lines name recipe ids (the old probe printed results): a recipe whose 
 @pass stopped row `block_ticks=0`, growing row `block_ticks=3`; the grape=none lattice now holds `grape=hops` (random_tick_audit.md row 10)
 @fails stopped row ticks: Creative Brewing jar without the `isRandomlyTicking` override in PaleStemBlock / LegacyLatticeStemBlock; growing row below 3: the override matches below age 4 or with grape none
 @jars creativebrewing
-@draft no batch holds this row yet
 @reviewed 2026-11-26
 # forceload (r1120fix, 2026-11-20): r1120nv batch fault, the row area was not loaded
 > forceload add 1254 1236 1270 1248

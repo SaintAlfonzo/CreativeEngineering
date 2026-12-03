@@ -952,61 +952,45 @@ look one "[loot-drops] 27 drop pools ..." line per load (count 1 above); no [loo
 @jars creativedelight creativeworldgen
 @from batches/r1103/sA_2.qb
 @reviewed 2026-11-16
-# own home (r1120fix, 2026-11-20): {SAH} came from the retired r1103 home batches; rows run alone with --rows
-> execute unless entity @e[type=minecraft:marker,tag=sahome] run summon minecraft:marker ~ ~ ~ {Tags:["sahome"]}
-sleep 2
-> data get entity @e[type=minecraft:marker,tag=sahome,limit=1] Pos
-capture SAH entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> forceload add {SAH1+28} {SAH3+60} {SAH1+44} {SAH3+94}
+# 2026-12-02 r1203 bf2: 300 loot commands per target at 2 s each ran for 50 minutes and the items despawned after 5: real kills in one command (cdevtest kill), summed drops range-checked
+> forceload add 2000 1200 2063 1247
 sleep 3
-> summon minecraft:bat {SAH1+30} {SAH2} {SAH3+84} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["sambat"]}
-> summon minecraft:spider {SAH1+34} {SAH2} {SAH3+84} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["samspi"]}
-> summon minecraft:cave_spider {SAH1+38} {SAH2} {SAH3+84} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["samcsp"]}
-> summon minecraft:silverfish {SAH1+42} {SAH2} {SAH3+84} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:["samsil"]}
-> pbot spawn samk {SAH1+30} {SAH2} {SAH3+92} minecraft:overworld survival
-> pbot spawn same {SAH1+34} {SAH2} {SAH3+92} minecraft:overworld survival
-sleep 2
-> clear samk
-> clear same
-> pbot hold samk farmersdelight:iron_knife
-> kill @e[type=minecraft:item]
-repeat 300
-> execute as samk run loot spawn {SAH1+30} {SAH2} {SAH3+62} kill @e[tag=sambat,limit=1]
-end
-repeat 300
-> execute as samk run loot spawn {SAH1+34} {SAH2} {SAH3+62} kill @e[tag=samspi,limit=1]
-end
-repeat 300
-> execute as samk run loot spawn {SAH1+38} {SAH2} {SAH3+62} kill @e[tag=samcsp,limit=1]
-end
-repeat 300
-> execute as samk run loot spawn {SAH1+42} {SAH2} {SAH3+62} kill @e[tag=samsil,limit=1]
-end
-repeat 300
-> execute as same run loot spawn {SAH1+30} {SAH2} {SAH3+66} kill @e[tag=sambat,limit=1]
-end
-repeat 300
-> execute as same run loot spawn {SAH1+34} {SAH2} {SAH3+66} kill @e[tag=samspi,limit=1]
-end
-repeat 300
-> execute as same run loot spawn {SAH1+38} {SAH2} {SAH3+66} kill @e[tag=samcsp,limit=1]
-end
-repeat 300
-> execute as same run loot spawn {SAH1+42} {SAH2} {SAH3+66} kill @e[tag=samsil,limit=1]
-end
-sleep 3
-> cdevtest items {SAH1+30} {SAH2+1} {SAH3+62} 1
-> cdevtest items {SAH1+34} {SAH2+1} {SAH3+62} 1
-> cdevtest items {SAH1+38} {SAH2+1} {SAH3+62} 1
-> cdevtest items {SAH1+42} {SAH2+1} {SAH3+62} 1
-> cdevtest items {SAH1+30} {SAH2+1} {SAH3+66} 1
-> cdevtest items {SAH1+34} {SAH2+1} {SAH3+66} 1
-> cdevtest items {SAH1+38} {SAH2+1} {SAH3+66} 1
-> cdevtest items {SAH1+42} {SAH2+1} {SAH3+66} 1
-sleep 5
-count verb=items items=[a-z] >= 8
-look cdevtest items lines (summed by id) in order: knife bat / spider / cave spider / silverfish, then empty hand. Knife: bat bat_wing x600; spider arthropod 300..900, spider_leg about 0.4 x 300 x 2 avg, cobweb about 60; cave spider arthropod 300..900, cobweb about 60, no spider_leg; silverfish arthropod x300, silverfish_eggs about 150. Hand: bat_wing about 150; silverfish_eggs about 15; spiders no Miner's item
-reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|no such bot|no such item)
+> cdevtest kill 2008 -60 1208 minecraft:bat n=300 held=farmersdelight:iron_knife
+waitlog verb=kill drops= 60
+capture D0 verb=kill drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D0}" miners_delight:bat_wing=600
+> cdevtest kill 2024 -60 1208 minecraft:spider n=300 held=farmersdelight:iron_knife
+waitlog verb=kill drops= 60
+capture D1 verb=kill drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D1}" miners_delight:arthropod=300..900 miners_delight:spider_leg=130..350 minecraft:cobweb=30..95
+> cdevtest kill 2040 -60 1208 minecraft:cave_spider n=300 held=farmersdelight:iron_knife
+waitlog verb=kill drops= 60
+capture D2 verb=kill drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D2}" miners_delight:arthropod=300..900 miners_delight:spider_leg=0 minecraft:cobweb=30..95
+> cdevtest kill 2056 -60 1208 minecraft:silverfish n=300 held=farmersdelight:iron_knife
+waitlog verb=kill drops= 60
+capture D3 verb=kill drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D3}" miners_delight:arthropod=300 miners_delight:silverfish_eggs=105..195
+> cdevtest kill 2008 -60 1224 minecraft:bat n=300
+waitlog verb=kill drops= 60
+capture D4 verb=kill drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D4}" miners_delight:bat_wing=105..195
+> cdevtest kill 2024 -60 1224 minecraft:spider n=300
+waitlog verb=kill drops= 60
+capture D5 verb=kill drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D5}" miners_delight:arthropod=0 miners_delight:spider_leg=0 minecraft:cobweb=0
+> cdevtest kill 2040 -60 1224 minecraft:cave_spider n=300
+waitlog verb=kill drops= 60
+capture D6 verb=kill drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D6}" miners_delight:arthropod=0 miners_delight:spider_leg=0 minecraft:cobweb=0
+> cdevtest kill 2056 -60 1224 minecraft:silverfish n=300
+waitlog verb=kill drops= 60
+capture D7 verb=kill drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D7}" miners_delight:arthropod=0 miners_delight:silverfish_eggs=3..35
+count verb=kill type=\S+ n=300 killed=300\b == 8
+reject \[cdevtest\] verb=\S+ .*(error=|done=0)
+reject (Unknown or incomplete command|Incorrect argument for command)
+> forceload remove 2000 1200 2063 1247
 
 ## SQ-MDL-03 | the same targets burning: cooked drops only; one real Fire knife kill
 @phase long
@@ -1017,54 +1001,38 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @jars creativedelight creativeworldgen
 @from batches/r1103/sA_2.qb
 @reviewed 2026-11-16
-# own home (r1120fix, 2026-11-20): {SAH} came from the retired r1103 home batches; rows run alone with --rows
-> execute unless entity @e[type=minecraft:marker,tag=sahome] run summon minecraft:marker ~ ~ ~ {Tags:["sahome"]}
-sleep 2
-> data get entity @e[type=minecraft:marker,tag=sahome,limit=1] Pos
-capture SAH entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> forceload add {SAH1+28} {SAH3+68} {SAH1+52} {SAH3+90}
+# 2026-12-02 r1203 bf2: 300 loot commands per target at 2 s each ran for 50 minutes and the items despawned after 5: real kills in one command (cdevtest kill), summed drops range-checked
+> forceload add 2000 1200 2063 1247
 sleep 3
-> summon minecraft:bat {SAH1+30} {SAH2} {SAH3+88} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Fire:30000s,Tags:["samfbat"]}
-> summon minecraft:spider {SAH1+34} {SAH2} {SAH3+88} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Fire:30000s,Tags:["samfspi"]}
-> summon minecraft:cave_spider {SAH1+38} {SAH2} {SAH3+88} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Fire:30000s,Tags:["samfcsp"]}
-> summon minecraft:silverfish {SAH1+42} {SAH2} {SAH3+88} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Fire:30000s,Tags:["samfsil"]}
-> kill @e[type=minecraft:item]
-repeat 300
-> execute as samk run loot spawn {SAH1+30} {SAH2} {SAH3+70} kill @e[tag=samfbat,limit=1]
-end
-repeat 300
-> execute as samk run loot spawn {SAH1+34} {SAH2} {SAH3+70} kill @e[tag=samfspi,limit=1]
-end
-repeat 300
-> execute as samk run loot spawn {SAH1+38} {SAH2} {SAH3+70} kill @e[tag=samfcsp,limit=1]
-end
-repeat 300
-> execute as samk run loot spawn {SAH1+42} {SAH2} {SAH3+70} kill @e[tag=samfsil,limit=1]
-end
-repeat 300
-> execute as same run loot spawn {SAH1+30} {SAH2} {SAH3+74} kill @e[tag=samfbat,limit=1]
-end
-sleep 3
-> cdevtest items {SAH1+30} {SAH2+1} {SAH3+70} 1
-> cdevtest items {SAH1+34} {SAH2+1} {SAH3+70} 1
-> cdevtest items {SAH1+38} {SAH2+1} {SAH3+70} 1
-> cdevtest items {SAH1+42} {SAH2+1} {SAH3+70} 1
-> cdevtest items {SAH1+30} {SAH2+1} {SAH3+74} 1
-reject verb=items items=(\S*,)?miners_delight:arthropod:
-reject verb=items items=(\S*,)?miners_delight:bat_wing:
-reject verb=items items=\S*minecraft:cobweb:
-expect verb=items items=\S*miners_delight:cooked_arthropod:
-expect verb=items items=\S*miners_delight:smoked_bat_wing:
-expect verb=items items=\S*miners_delight:baked_spider_leg:
-> kill @e[type=minecraft:item]
-> cdevtest kill {SAH1+50} {SAH2} {SAH3+88} minecraft:spider n=5 held=farmersdelight:iron_knife fire
-expect verb=kill type=minecraft:spider n=5 killed=5\b
-expect verb=kill drops=\S*miners_delight:cooked_arthropod:
-reject verb=kill drops=(\S*,)?miners_delight:arthropod:
-> pbot remove samk
-> pbot remove same
-look knife: bat smoked_bat_wing x600; spider and cave spider cooked_arthropod 300..900, baked_spider_leg about 40 % of rolls from both, no cobweb; silverfish cooked_arthropod x300. Hand bat: smoked_bat_wing about 150. MND-30: the real burning kill drops cooked items
-reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|No player was found|Invalid (block state|tag)|\[sa\] (error|no player)|\[cdevtest\] verb=\S+ .*error=)
+> cdevtest kill 2008 -60 1208 minecraft:bat n=300 held=farmersdelight:iron_knife fire
+waitlog verb=kill drops= 60
+capture D0 verb=kill drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D0}" miners_delight:smoked_bat_wing=600 miners_delight:bat_wing=0
+> cdevtest kill 2024 -60 1208 minecraft:spider n=300 held=farmersdelight:iron_knife fire
+waitlog verb=kill drops= 60
+capture D1 verb=kill drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D1}" miners_delight:cooked_arthropod=300..900 miners_delight:arthropod=0 miners_delight:baked_spider_leg=80..165 minecraft:cobweb=0
+> cdevtest kill 2040 -60 1208 minecraft:cave_spider n=300 held=farmersdelight:iron_knife fire
+waitlog verb=kill drops= 60
+capture D2 verb=kill drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D2}" miners_delight:cooked_arthropod=300..900 miners_delight:arthropod=0 miners_delight:baked_spider_leg=80..165 minecraft:cobweb=0
+> cdevtest kill 2056 -60 1208 minecraft:silverfish n=300 held=farmersdelight:iron_knife fire
+waitlog verb=kill drops= 60
+capture D3 verb=kill drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D3}" miners_delight:cooked_arthropod=300 miners_delight:arthropod=0
+> cdevtest kill 2008 -60 1224 minecraft:bat n=300 fire
+waitlog verb=kill drops= 60
+capture D4 verb=kill drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D4}" miners_delight:smoked_bat_wing=105..195 miners_delight:bat_wing=0
+# MND-30: the Fire Aspect knife
+> cdevtest kill 2024 -60 1224 minecraft:spider n=20 held=farmersdelight:iron_knife{Enchantments:[{id:'minecraft:fire_aspect',lvl:1s}]} fire
+waitlog verb=kill drops= 60
+capture D5 verb=kill drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D5}" miners_delight:cooked_arthropod=20..60 miners_delight:arthropod=0
+count verb=kill type=\S+ n=300 killed=300\b == 5
+reject \[cdevtest\] verb=\S+ .*(error=|done=0)
+reject (Unknown or incomplete command|Incorrect argument for command)
+> forceload remove 2000 1200 2063 1247
 
 ## SQ-MDL-04 | infested blocks: silverfish eggs by pickaxe, none by shovel, block + eggs by silk touch
 @phase long
@@ -1075,49 +1043,61 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @jars creativedelight creativeworldgen
 @from batches/r1103/sA_2.qb
 @reviewed 2026-11-16
-# own home (r1120fix, 2026-11-20): {SAH} came from the retired r1103 home batches; rows run alone with --rows
-> execute unless entity @e[type=minecraft:marker,tag=sahome] run summon minecraft:marker ~ ~ ~ {Tags:["sahome"]}
-sleep 2
-> data get entity @e[type=minecraft:marker,tag=sahome,limit=1] Pos
-capture SAH entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> forceload add {SAH1+48} {SAH3+56} {SAH1+72} {SAH3+72}
+# 2026-12-02 r1203 bf2: 300 loot commands per target at 2 s each ran for 50 minutes and the items despawned after 5: block loot rolls in one command (cdevtest loot), summed drops range-checked
+# 2026-12-03 r1203b: the pickaxe targets roll 1000 times: 75 % of 1-3 eggs = mean 1.5, sd sqrt(1.25 x n), so 1500 +- 4 sd = 1360..1640 (at 200 rolls the range 240..360 was only 3.8 sd and one target read 238)
+> forceload add 2000 1200 2063 1247
 sleep 3
-> setblock {SAH1+50} {SAH2} {SAH3+58} minecraft:infested_stone
-> setblock {SAH1+54} {SAH2} {SAH3+58} minecraft:infested_stone_bricks
-> setblock {SAH1+58} {SAH2} {SAH3+58} minecraft:infested_cracked_stone_bricks
-> setblock {SAH1+62} {SAH2} {SAH3+58} minecraft:infested_mossy_stone_bricks
-> setblock {SAH1+66} {SAH2} {SAH3+58} minecraft:infested_chiseled_stone_bricks
-> setblock {SAH1+70} {SAH2} {SAH3+58} minecraft:infested_deepslate
-> kill @e[type=minecraft:item]
-repeat 200
-> loot spawn {SAH1+50} {SAH2} {SAH3+62} mine {SAH1+50} {SAH2} {SAH3+58} minecraft:iron_pickaxe
-> loot spawn {SAH1+54} {SAH2} {SAH3+62} mine {SAH1+54} {SAH2} {SAH3+58} minecraft:iron_pickaxe
-> loot spawn {SAH1+58} {SAH2} {SAH3+62} mine {SAH1+58} {SAH2} {SAH3+58} minecraft:iron_pickaxe
-> loot spawn {SAH1+62} {SAH2} {SAH3+62} mine {SAH1+62} {SAH2} {SAH3+58} minecraft:iron_pickaxe
-> loot spawn {SAH1+66} {SAH2} {SAH3+62} mine {SAH1+66} {SAH2} {SAH3+58} minecraft:iron_pickaxe
-> loot spawn {SAH1+70} {SAH2} {SAH3+62} mine {SAH1+70} {SAH2} {SAH3+58} minecraft:iron_pickaxe
-end
-repeat 100
-> loot spawn {SAH1+50} {SAH2} {SAH3+66} mine {SAH1+50} {SAH2} {SAH3+58} minecraft:iron_shovel
-> loot spawn {SAH1+70} {SAH2} {SAH3+66} mine {SAH1+70} {SAH2} {SAH3+58} minecraft:iron_shovel
-> loot spawn {SAH1+50} {SAH2} {SAH3+70} mine {SAH1+50} {SAH2} {SAH3+58} minecraft:iron_pickaxe{Enchantments:[{id:"minecraft:silk_touch",lvl:1s}]}
-> loot spawn {SAH1+70} {SAH2} {SAH3+70} mine {SAH1+70} {SAH2} {SAH3+58} minecraft:iron_pickaxe{Enchantments:[{id:"minecraft:silk_touch",lvl:1s}]}
-end
-sleep 3
-> cdevtest items {SAH1+50} {SAH2+1} {SAH3+62} 1
-> cdevtest items {SAH1+54} {SAH2+1} {SAH3+62} 1
-> cdevtest items {SAH1+58} {SAH2+1} {SAH3+62} 1
-> cdevtest items {SAH1+62} {SAH2+1} {SAH3+62} 1
-> cdevtest items {SAH1+66} {SAH2+1} {SAH3+62} 1
-> cdevtest items {SAH1+70} {SAH2+1} {SAH3+62} 1
-> cdevtest items {SAH1+50} {SAH2+1} {SAH3+66} 1
-> cdevtest items {SAH1+70} {SAH2+1} {SAH3+66} 1
-> cdevtest items {SAH1+50} {SAH2+1} {SAH3+70} 1
-> cdevtest items {SAH1+70} {SAH2+1} {SAH3+70} 1
-sleep 5
-count verb=items items=\S*miners_delight:silverfish_eggs: >= 8
-look pickaxe boxes (6): silverfish_eggs total about 0.75 x 200 x 2 avg = 300 each (1-3 per hit roll); the two shovel boxes (7th and 8th lines): no eggs; silk touch boxes: the infested block x100 and eggs about 150 each. Shovel line with eggs = FAIL
-reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|Invalid (block state|tag))
+> setblock 2004 -60 1208 minecraft:infested_stone
+> setblock 2008 -60 1208 minecraft:infested_stone_bricks
+> setblock 2012 -60 1208 minecraft:infested_cracked_stone_bricks
+> setblock 2016 -60 1208 minecraft:infested_mossy_stone_bricks
+> setblock 2020 -60 1208 minecraft:infested_chiseled_stone_bricks
+> setblock 2024 -60 1208 minecraft:infested_deepslate
+> cdevtest loot 2004 -60 1208 tool=minecraft:iron_pickaxe rolls=1000
+waitlog verb=loot state= 60
+capture D0 verb=loot .*drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D0}" miners_delight:silverfish_eggs=1360..1640
+> cdevtest loot 2008 -60 1208 tool=minecraft:iron_pickaxe rolls=1000
+waitlog verb=loot state= 60
+capture D1 verb=loot .*drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D1}" miners_delight:silverfish_eggs=1360..1640
+> cdevtest loot 2012 -60 1208 tool=minecraft:iron_pickaxe rolls=1000
+waitlog verb=loot state= 60
+capture D2 verb=loot .*drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D2}" miners_delight:silverfish_eggs=1360..1640
+> cdevtest loot 2016 -60 1208 tool=minecraft:iron_pickaxe rolls=1000
+waitlog verb=loot state= 60
+capture D3 verb=loot .*drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D3}" miners_delight:silverfish_eggs=1360..1640
+> cdevtest loot 2020 -60 1208 tool=minecraft:iron_pickaxe rolls=1000
+waitlog verb=loot state= 60
+capture D4 verb=loot .*drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D4}" miners_delight:silverfish_eggs=1360..1640
+> cdevtest loot 2024 -60 1208 tool=minecraft:iron_pickaxe rolls=1000
+waitlog verb=loot state= 60
+capture D5 verb=loot .*drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D5}" miners_delight:silverfish_eggs=1360..1640
+> cdevtest loot 2004 -60 1208 tool=minecraft:iron_shovel rolls=100
+waitlog verb=loot state= 60
+capture D6 verb=loot .*drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D6}" miners_delight:silverfish_eggs=0
+> cdevtest loot 2024 -60 1208 tool=minecraft:iron_shovel rolls=100
+waitlog verb=loot state= 60
+capture D7 verb=loot .*drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D7}" miners_delight:silverfish_eggs=0
+> cdevtest loot 2004 -60 1208 tool=minecraft:iron_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]} rolls=100
+waitlog verb=loot state= 60
+capture D8 verb=loot .*drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D8}" miners_delight:silverfish_eggs=105..195 minecraft:stone=100
+> cdevtest loot 2024 -60 1208 tool=minecraft:iron_pickaxe{Enchantments:[{id:'minecraft:silk_touch',lvl:1s}]} rolls=100
+waitlog verb=loot state= 60
+capture D9 verb=loot .*drops=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{D9}" miners_delight:silverfish_eggs=105..195 minecraft:deepslate=100
+count verb=loot state= == 10
+reject \[cdevtest\] verb=\S+ .*(error=|done=0)
+reject (Unknown or incomplete command|Invalid (block state|tag))
+> fill 2004 -60 1208 2024 -60 1208 minecraft:air
+> forceload remove 2000 1200 2063 1247
 
 ## SQ-MDL-05 | fishing: Miner's squid about 5 %, glow squid about 0.5 %; mineshaft carrots
 @phase long
@@ -1128,30 +1108,35 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @jars creativedelight creativeworldgen
 @from batches/r1103/sA_2.qb
 @reviewed 2026-11-16
-# own home (r1120fix, 2026-11-20): {SAH} came from the retired r1103 home batches; rows run alone with --rows
-> execute unless entity @e[type=minecraft:marker,tag=sahome] run summon minecraft:marker ~ ~ ~ {Tags:["sahome"]}
-sleep 2
-> data get entity @e[type=minecraft:marker,tag=sahome,limit=1] Pos
-capture SAH entity data: \[(-?\d+)\.\d+d, (-?\d+)\.\d+d, (-?\d+)\.\d+d\]
-> forceload add {SAH1+76} {SAH3+60} {SAH1+86} {SAH3+82}
+# 2026-12-02 r1203 bf2: 5000 single loot commands outlast the 5-minute item despawn: 100 markers run 100 rolls per command
+> forceload add 2000 1200 2063 1247
 sleep 3
-> fill {SAH1+78} {SAH2-3} {SAH3+78} {SAH1+80} {SAH2-1} {SAH3+80} minecraft:water
+> fill 2008 -63 1208 2010 -61 1210 minecraft:water
 > kill @e[type=minecraft:item]
-repeat 4000
-> loot spawn {SAH1+84} {SAH2} {SAH3+62} fish minecraft:gameplay/fishing {SAH1+79} {SAH2-1} {SAH3+79} minecraft:fishing_rod
+pace 0
+repeat 100
+> summon minecraft:marker 2030 -60 1220 {Tags:["mdl5"]}
 end
-repeat 1000
-> loot spawn {SAH1+84} {SAH2} {SAH3+70} loot minecraft:chests/abandoned_mineshaft
+pace 2
+repeat 40
+> execute as @e[type=minecraft:marker,tag=mdl5] run loot spawn 2030 -60 1208 fish minecraft:gameplay/fishing 2009 -61 1209 minecraft:fishing_rod
 end
-sleep 5
-> cdevtest items {SAH1+84} {SAH2+1} {SAH3+62} 2
-> cdevtest items {SAH1+84} {SAH2+1} {SAH3+70} 2
-sleep 5
-expect verb=items items=(\S*,)?miners_delight:squid:
-expect verb=items items=(\S*,)?miners_delight:copper_carrot:
-expect verb=items items=(\S*,)?miners_delight:cave_carrot:
-look fishing box: squid 170..230, glow_squid 10..35 of 4000, the rest fish / junk; mineshaft box: copper_carrot and cave_carrot a few per 100 rolls (MND-33)
+> cdevtest items 2030 -60 1208 5
+waitlog verb=items items= 30
+capture FI verb=items items=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{FI}" miners_delight:squid=140..260 miners_delight:glow_squid=6..40
+repeat 10
+> execute as @e[type=minecraft:marker,tag=mdl5] run loot spawn 2030 -60 1232 loot minecraft:chests/abandoned_mineshaft
+end
+> cdevtest items 2030 -60 1232 5
+waitlog verb=items items= 30
+capture MS verb=items items=(\S+)
+shell python3 "$INST/tools/scratch_query/drops_in.py" "{MS}" miners_delight:copper_carrot=1..9999 miners_delight:cave_carrot=1..9999
+> kill @e[type=minecraft:marker,tag=mdl5]
 > kill @e[type=minecraft:item]
+> fill 2008 -63 1208 2010 -61 1210 minecraft:dirt
+> forceload remove 2000 1200 2063 1247
+look the fishing sum (fish, junk and treasure as usual) is 4000 rolls; pass text: squid 170 to 230, glow squid 10 to 35 (the shell range allows 4 sigma)
 reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command)
 
 @@text

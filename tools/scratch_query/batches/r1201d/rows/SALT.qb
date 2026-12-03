@@ -1358,6 +1358,9 @@ expect \[salttest\] NOTE rain cases: .*isRainingAt true
 @pass the placed block reads `hearthandharvest:placed_rock_salt_block` right after placing; after the warp it is `lightly_licked`, `well_licked` or `heavily_licked` (a cow wore it); the Salt Dust Block is still `salt:salt_block`; latest.log has no "Salt lick POI clash" line
 @fails no wear: POI not built on the placed block (`HHSaltRegistry.PLACED_ROCK_SALT`) or no cow reached it (record the cow positions from `cdevtest entities`); placed block stays `salt:raw_rock_salt_block`: `SaltEvents.afterPlace` / `BlockPlaceLickMixin` not applied; Salt Dust Block worn: old lick root
 @reviewed 2026-11-26
+# 2026-12-02 r1203 bf2: spawn-animals=false (scratch default) discards summoned animals on their next tick: boot with true, back to false at the end
+edit sed -i 's/^spawn-animals=.*/spawn-animals=true/' server.properties
+restart
 # r1126q: steps written from salt.md 8 and 8.1. The bot stands inside the fence so the pasture chunks tick entities; the
 # wear is the cows' own StayNearSaltGoal, nothing is forced
 > forceload add 5190 5190 5222 5222
@@ -1398,6 +1401,8 @@ reject Salt lick POI clash
 reject verb=pbot\.\S+ .*error=
 reject \[cdevtest\] .*done=0
 look if the second state of 5204 is still the placed block after 12000 ticks, judge from the cow positions (n=2 expected inside the fence): cows alive and within 8 blocks is a FAIL of the wear, cows gone is a BATCH-FAULT
+edit sed -i 's/^spawn-animals=.*/spawn-animals=false/' server.properties
+restart
 
 ## SQ-SALT2-11 | Rock Salt refills one stage by hand and by dispenser; salt dust and salt layers do not
 @group A

@@ -154,14 +154,15 @@ look moss tint is client-only (CQ-SPF-01); vine and monster box: SQ-VS / SQ-MBX 
 > fill 60 -61 -20 62 -61 -18 minecraft:lava
 > fill 60 -61 -14 62 -61 -12 minecraft:netherrack
 > setblock 61 -60 -13 minecraft:fire
-> summon minecraft:item 61 -59 -19 {Item:{id:"minecraft:stick",Count:4b}}
-> summon minecraft:item 61 -59 -13 {Item:{id:"minecraft:oak_log",Count:4b}}
+> summon minecraft:item 61 -59 -19 {Item:{id:"minecraft:stick",Count:64b}}
+> summon minecraft:item 61 -59 -13 {Item:{id:"minecraft:oak_log",Count:64b}}
 sleep 15
 > execute positioned 61 -60 -19 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
 > execute positioned 61 -60 -13 run data get entity @e[type=minecraft:item,limit=1,sort=nearest,distance=..3] Item
 > cdevtest tag item creativecompat:physics/fireproof
 shell grep -c "itemphysic\|ItemPhysic" logs/latest.log; true
-look burn transform outputs (charcoal / ash) as base; physics tags filled
+# 2026-12-02 r1203 bf2: ash is a 25 % roll per item (item_physics.md 2.3), so 64 items and a hard check in place of the look
+expect has the following entity data: .*supplementaries:ash
 # judge-12, 2026-11-18: no burns_to_charcoal tag exists (physics/ has floats, sinks, fireproof, lavaproof); fire on netherrack so it stays lit
 expect verb=tag kind=item tag=creativecompat:physics/fireproof n=[1-9]
 reject \[cdevtest\] verb=\S+ .*error=
@@ -219,23 +220,34 @@ look Killed N entities with N = [shrapnel] count (24 default); vein undo (SQ-CEN
 @fails cats gated mixins off (`domesticationinnovation`, `cozy`); `QuarkSafeSort` mixin missing
 @from batches/r1106spf/b1.qb
 @reviewed 2026-11-16
-# r1126q2a judge-2a6: "no player qa" -- the bot was never spawned in this row; it is spawned next to the cat and removed at the end
-> forceload add -16 -32 -8 -20
+# 2026-12-02 r1203 bf2: spawn-animals=false (scratch default) discards the cat on its next tick, and the feather lures tamed pets only: boot with true, a cat owned by the bot, the feather thrown east, away from the follow path
+edit sed -i 's/^spawn-animals=.*/spawn-animals=true/' server.properties
+restart
+> forceload add -16 -32 15 -16
 sleep 2
 > pbot spawn qa -12 -60 -23 minecraft:overworld survival
 sleep 3
-> summon minecraft:cat -12 -60 -26 {Tame:0b}
-> pbot hold qa domesticationinnovation:feather_on_a_stick
-> cdevtest useair as=qa hand=both
+> summon minecraft:cat -12 -60 -26 {PersistenceRequired:1b,Tags:["spf14"]}
 sleep 2
-# BF-FIX r1128q judge: the cat is converted to cozys-improved-cats:improved_cat, so type=minecraft:cat found nothing ("No entity was found")
-> data get entity @e[type=cozys-improved-cats:improved_cat,limit=1,sort=nearest,x=-12,y=-60,z=-26] Brain
+# the cat is converted to cozys-improved-cats:improved_cat
+> data modify entity @e[type=cozys-improved-cats:improved_cat,limit=1,sort=nearest,x=-12,y=-60,z=-26] Owner set from entity qa UUID
+> data get entity @e[type=cozys-improved-cats:improved_cat,limit=1,sort=nearest,x=-12,y=-60,z=-26] Owner
+expect has the following entity data: \[I;
+> pbot hold qa domesticationinnovation:feather_on_a_stick
+> pbot look qa -90 0
+> cdevtest useair as=qa hand=main
+sleep 8
+> execute at @e[type=domesticationinnovation:feather,limit=1] run say spf14-feather-is-out
+> execute at @e[type=domesticationinnovation:feather,limit=1] if entity @e[type=cozys-improved-cats:improved_cat,distance=..3] unless entity @a[distance=..4] run say spf14-cat-at-feather
 > data get entity @e[type=cozys-improved-cats:improved_cat,limit=1,sort=nearest,x=-12,y=-60,z=-26] Pos
-shell grep -iE "FeatherAttack|feather" logs/latest.log | tail -3
 > pbot remove qa
-look cat reacts (log line or memory); Quark sort is in the Trinket Case probe (SQ-CMG-05 tcprobe sort)
+> kill @e[type=cozys-improved-cats:improved_cat]
 expect verb=useair who=\S+ hand=main result=
+expect spf14-feather-is-out
+expect spf14-cat-at-feather
 reject \[cdevtest\] verb=\S+ .*error=
+edit sed -i 's/^spawn-animals=.*/spawn-animals=false/' server.properties
+restart
 
 ## SQ-SPF-20 | Calendar time: one day, pushed values
 @group A

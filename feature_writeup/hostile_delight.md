@@ -585,7 +585,7 @@ All three raw items are cabbage roll ingredients. The pack's End barbecue stick 
 - [ ] **HTD-03:** JEI: Prepared Sea Pickle -> cutting board recipe gives it
 - [ ] **HTD-04:** Kill 10 ghasts (no looting) -> tears 0-1, gunpowder 0-2, tentacles 0-2 each
 - [ ] **HTD-05:** Kill 10 guardians -> vanilla drops (shards, cod / crystals) + Ocean's guardian + Upgrade Aquatic spine; no Hostile fillet
-- [ ] **HTD-06:** Cut Ocean's guardian on a cutting board -> 3 Guardian Fillets
+- [ ] **HTD-06:** Cut Ocean's Guardian Shell (the guardian item, renamed; ocean_delight.md `dishes/ocean #11`) on a cutting board -> 1 to 3 raw Guardian Fillets (Hostile's `guardianfillet`) and a 30 % Prismarine Shard
 - [ ] **HTD-07:** Kill endermites with and without a knife -> per D2: survivor meat only with a knife; mite crust with a knife
 - [ ] **HTD-08:** Brew awkward + fillet in a stand -> Potion of Dioxiding; splash and lingering by gunpowder / dragon's breath
 - [ ] **HTD-09:** Dioxiding in Create mixer and IE mixer -> potion fluid of Dioxiding

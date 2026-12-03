@@ -42,6 +42,9 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - No server boots without Creative Compat: 8 own jars, Devtools included, declare it mandatory (FML refuses at once)
   (r1116). The full pack cannot boot without Creative Delight (Farmer's Delight is nested in it), so a jar-out row for
   CD, Calendar or Compat belongs on the port chain, not the full pack (r1106spfx).
+- A boot-2 `@@prep boot=2: modset ...` switch (qmodset.py) deletes `config/` and `defaultconfigs/` (rmtree) before the
+  mod can carry boot-1 edited configs over: the carry-over test reads the defaults (SQ-UPG-06, -09, -11, r1203c; no
+  carried-over log line). Overlay instead of replace on that switch, as `update_sim.py` copies over.
 - Reduced and chain jar sets are manifests in `tools/scratch_query/modsets/` (qmodset.py; since r1118 R4 B1):
   `@@modset NAME [VARIANT] [+GLOB] [-GLOB] [-@GROUP]` on the section (`@modset` on a row, `@modset none` = full pack)
   and the driver builds the step from it; port_chain.sh, cc_only_srv.sh and cpp_chain_srv.sh are thin wrappers over
@@ -298,6 +301,14 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   prints `Unknown item`): exclude the console reply with a lookahead, `^(?!.*MinecraftServer/\]: Unknown item 'x').*`
   (r1113).
 - Anchor words with `\b`: `[Cc]ycle` as a bootreject matched Forge's "recycleShowTicks" config line (r1106cbo).
+- Captures (`{F1}` and the like) are substituted in `waitlog`, not inside `expect`, `reject` or `count`: the placeholder
+  stays literal and the regex can never match (SQ-GFB-03, r1203a). Write the regex position-free.
+- An `expect` can match the echo of the batch's own command, not the reply: `cflesh incubator lf 200` printed `lf=200.0`,
+  which satisfied the next `expect` (SQ-FTH-42, r1203a). Anchor a `say` mark as `expect \] MARK$` (the line ends at the
+  mark; the echo of the command does not), and pin read values with a lookahead such as `lf=(?!200\.0)`.
+- `bootexpect` and `bootreject` read only the LAST boot: a row with a later `restart` (a revert at its end) reads the
+  revert boot and fails although the test boot was fine (SQ-META31-02, -03, -06, r1203b). Use `expect` / `reject` over
+  the row log, or put the boot check in the boot the row ends on. About 27 rows had a `bootexpect` before a `restart`.
 - Mixin's "Static binding violation ... cannot reduce visibiliy" (its typo) is a WARN, not the Immersive Portals crash: a
   regex for "cannot reduce visibility" must exclude "Static binding violation" lines (r1107cco).
 - Mixin compartment names have `_`: match `Mixing [A-Za-z_.]*`.
@@ -371,6 +382,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
   `WaterAnimal` and `Npc` on its next tick, summoned and NoAI ones too (pigs, cows, wolves, striders, villagers gone a
   tick later: "No entity was found"). Rows with animals or villagers need `prep_srv.sh OUT LEVEL A spawn-animals=true
   spawn-npcs=true` (gamerule doMobSpawning false still stops natural spawns); iron golems survive either way (r1114).
+  Test servers run `spawn-animals=false` unless the row's own `@@prep` sets it: SQ-MG-18, -19 lost their gliders and
+  SQ-UPG-01 summons a squid with it off (r1203); check the prep of every row that summons an animal.
 - Peaceful difficulty removes summoned hostiles (witch, husk) (r1113). `cc_only_srv.sh` and `cpp_chain_srv.sh` servers
   are peaceful unless `difficulty=normal` is passed (r1108cge).
 - Peaceful refills food (1 per 10 ticks while hungry), players and bots alike: a `hunger 0` then an eat 2 s later reads

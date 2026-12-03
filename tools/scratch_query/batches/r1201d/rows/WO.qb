@@ -122,11 +122,12 @@ reject Exception
 ## SQ-WO-04 | stays awake by day at the default random tick speed (r1109 ran at 300: tired-roll suspicion)
 @group A1
 @commands `time set noon`; `weather clear`; `setblock 340 -60 300 mysticaloaktree:wise_oak`; sleep 120; `cdevtest state 340 -60 300` (WO-01)
-@pass `state=(none\|blinking)`
+@pass awake (`state=(none\|blinking)`), or a tired sleep, which has a `creativeworldgen_sleep_until`; never asleep by day without a timer
 @fails The stock day sleep is still active: `randomTick` inject
-@reviewed 2026-11-16
+@reviewed 2026-12-03
 @from batches/r1113/rerun_a.qb
-# forceload added (r1124fx runner-1, 2026-11-24): the 30000 x 30020 trees sat outside every forceload (prescreen)
+# r1203 fix (2026-12-03): a tired sleep (1 in 8 on each randomTick of an untired tree, wise_oak.md 2.4) starts by day in about half of the
+# 2400-tick warps. It always has a sleep timer; a night, storm or stock day sleep has none (wise_oak.md 4.1), so the timer tells them apart
 > forceload add 30000 30000 30100 30040
 sleep 3
 > gamerule randomTickSpeed 3
@@ -136,88 +137,119 @@ sleep 3
 > cdevtest tickwarp 2400
 waitlog verb=tickwarp end=done ticks=2400 120
 > cdevtest state 30040 -60 30020
-> data get block 30040 -60 30020 creativeworldgen_sleep_until
+> execute unless block 30040 -60 30020 mysticaloaktree:wise_oak[state=sleeping] run say WO04 awake
+> execute if block 30040 -60 30020 mysticaloaktree:wise_oak[state=sleeping] if data block 30040 -60 30020 creativeworldgen_sleep_until run say WO04 tired sleep with a timer
+> execute if block 30040 -60 30020 mysticaloaktree:wise_oak[state=sleeping] unless data block 30040 -60 30020 creativeworldgen_sleep_until run say WO04 asleep without a timer
 sleep 1
-expect verb=state pos=30040,-60,30020 .*state=(none|blinking)
-reject verb=state pos=30040,-60,30020 .*state=sleeping
-look if sleeping: does the data get show a sleep_until (tired sleep timer) or none (day sleep inject not active)?
+expect WO04 (awake|tired sleep with a timer)
+reject WO04 asleep without a timer
 reject \[cdevtest\] .*done=0
 
 ## SQ-WO-05 | sleeps at night, wakes by day, no timer
 @group A1
 @commands `setblock 350 -60 300 mysticaloaktree:wise_oak`; `time set midnight`; sleep 120; `cdevtest state 350 -60 300`; `time set noon`; sleep 120; `cdevtest state 350 -60 300`; `data get block 350 -60 300 creativeworldgen_sleep_until` (WO-02)
-@pass `state=sleeping` at night; `state=(none\|blinking)` by day; no sleep timer in the NBT (a night sleep has none)
+@pass asleep without a timer at night; by day awake, or woken and in a new tired sleep (has a timer); never asleep by day without one
 @fails `randomTick` night and wake branches
-@reviewed 2026-11-16
+@reviewed 2026-12-03
 @from batches/r1109wo/b1_defaults.qb passed
+# r1203 fix (2026-12-03): a tired sleep (1 in 8 on each randomTick of an untired tree, wise_oak.md 2.4) starts by day in about half of the
+# 2400-tick warps. It always has a sleep timer; a night, storm or stock day sleep has none (wise_oak.md 4.1), so the timer tells them apart
+> forceload add 340 290 380 310
+sleep 3
+> weather clear 100000
+> time set 14000
 > setblock 350 -60 300 mysticaloaktree:wise_oak
-> time set midnight
 # 2400 ticks (judge-13, 2026-11-18): the BE rolls randomTick 1 in 21 every 23 ticks (mean 483); 600 misses it 28 % of the time (r1118)
 > cdevtest tickwarp 2400
 waitlog verb=tickwarp end=done ticks=2400 60
 > cdevtest state 350 -60 300
+> execute unless block 350 -60 300 mysticaloaktree:wise_oak[state=sleeping] run say WO05 night awake
+> execute if block 350 -60 300 mysticaloaktree:wise_oak[state=sleeping] if data block 350 -60 300 creativeworldgen_sleep_until run say WO05 night tired sleep with a timer
+> execute if block 350 -60 300 mysticaloaktree:wise_oak[state=sleeping] unless data block 350 -60 300 creativeworldgen_sleep_until run say WO05 night asleep without a timer
 > time set noon
 > cdevtest tickwarp 2401
 waitlog verb=tickwarp end=done ticks=2401 60
 > cdevtest state 350 -60 300
-> data get block 350 -60 300 creativeworldgen_sleep_until
+> execute unless block 350 -60 300 mysticaloaktree:wise_oak[state=sleeping] run say WO05 day awake
+> execute if block 350 -60 300 mysticaloaktree:wise_oak[state=sleeping] if data block 350 -60 300 creativeworldgen_sleep_until run say WO05 day tired sleep with a timer
+> execute if block 350 -60 300 mysticaloaktree:wise_oak[state=sleeping] unless data block 350 -60 300 creativeworldgen_sleep_until run say WO05 day asleep without a timer
 sleep 1
-expect verb=state pos=350,-60,300 .*state=sleeping
-expect verb=state pos=350,-60,300 .*state=(none|blinking)
-expect (?i)found no elements
-reject has the following block data
+expect WO05 night asleep without a timer
+expect WO05 day (awake|tired sleep with a timer)
+reject WO05 day asleep without a timer
 reject \[cdevtest\] .*done=0
 
 ## SQ-WO-06 | sleeps in a storm by day, wakes after (default tick speed, timer read)
 @group A1
 @commands `time set noon`; `setblock 360 -60 300 mysticaloaktree:wise_oak`; `weather thunder 600`; sleep 120; `cdevtest state 360 -60 300`; `weather clear`; sleep 120; `cdevtest state 360 -60 300` (WO-02b)
-@pass `state=sleeping` in the storm; `state=(none\|blinking)` after
+@pass asleep without a timer in the storm; after it awake, or woken and in a new tired sleep (has a timer)
 @fails `isNight` in thunder; the sky-darkness update needs players or a ticking level
-@reviewed 2026-11-16
+@reviewed 2026-12-03
 @from batches/r1113/rerun_a.qb
-# forceload added (r1124fx runner-1, 2026-11-24): the 30000 x 30020 trees sat outside every forceload (prescreen)
+# r1203 fix (2026-12-03): a tired sleep (1 in 8 on each randomTick of an untired tree, wise_oak.md 2.4) starts by day in about half of the
+# 2400-tick warps. It always has a sleep timer; a night, storm or stock day sleep has none (wise_oak.md 4.1), so the timer tells them apart
 > forceload add 30000 30000 30100 30040
 sleep 3
 > time set noon
-> setblock 30050 -60 30020 mysticaloaktree:wise_oak
 > weather thunder 600
+# the sky darkens over about 100 ticks: the tree is placed after that, so its first sleep is the storm's
+> cdevtest tickwarp 200
+waitlog verb=tickwarp end=done ticks=200 60
+> setblock 30050 -60 30020 mysticaloaktree:wise_oak
 > cdevtest tickwarp 2400
 waitlog verb=tickwarp end=done ticks=2400 120
 > cdevtest state 30050 -60 30020
+> execute unless block 30050 -60 30020 mysticaloaktree:wise_oak[state=sleeping] run say WO06 storm awake
+> execute if block 30050 -60 30020 mysticaloaktree:wise_oak[state=sleeping] if data block 30050 -60 30020 creativeworldgen_sleep_until run say WO06 storm tired sleep with a timer
+> execute if block 30050 -60 30020 mysticaloaktree:wise_oak[state=sleeping] unless data block 30050 -60 30020 creativeworldgen_sleep_until run say WO06 storm asleep without a timer
 > weather clear 100000
 > cdevtest tickwarp 2401
 waitlog verb=tickwarp end=done ticks=2401 120
 > cdevtest state 30050 -60 30020
-> data get block 30050 -60 30020 creativeworldgen_sleep_until
+> execute unless block 30050 -60 30020 mysticaloaktree:wise_oak[state=sleeping] run say WO06 clear awake
+> execute if block 30050 -60 30020 mysticaloaktree:wise_oak[state=sleeping] if data block 30050 -60 30020 creativeworldgen_sleep_until run say WO06 clear tired sleep with a timer
+> execute if block 30050 -60 30020 mysticaloaktree:wise_oak[state=sleeping] unless data block 30050 -60 30020 creativeworldgen_sleep_until run say WO06 clear asleep without a timer
 sleep 1
-expect verb=state pos=30050,-60,30020 .*state=sleeping
-expect verb=state pos=30050,-60,30020 .*state=(none|blinking)
-look if the last state is sleeping: a sleep_until in the data get means a timed (tired) sleep, not the storm branch
+expect WO06 storm asleep without a timer
+expect WO06 clear (awake|tired sleep with a timer)
+reject WO06 clear asleep without a timer
 reject \[cdevtest\] .*done=0
 
 ## SQ-WO-07 | storm ending at night does not wake it
 @group A1
 @commands `time set midnight`; `setblock 370 -60 300 mysticaloaktree:wise_oak`; `weather thunder 600`; sleep 120; `weather clear`; sleep 120; `cdevtest state 370 -60 300`; `time set noon`; sleep 120; `cdevtest state 370 -60 300` (WO-02b)
-@pass Still `state=sleeping` after the storm ends at night; awake by day
+@pass still asleep (no timer) after the storm ends at night; by day awake, or woken and in a new tired sleep (has a timer)
 @fails Wake check must require `!night`
-@reviewed 2026-11-16
+@reviewed 2026-12-03
 @from batches/r1109wo/b1_defaults.qb passed
-> time set midnight
-> setblock 370 -60 300 mysticaloaktree:wise_oak
+# r1203 fix (2026-12-03): a tired sleep (1 in 8 on each randomTick of an untired tree, wise_oak.md 2.4) starts by day in about half of the
+# 2400-tick warps. It always has a sleep timer; a night, storm or stock day sleep has none (wise_oak.md 4.1), so the timer tells them apart
+# 2400-tick warps instead of 600: a 600-tick warp has no randomTick 28 % of the time
+> forceload add 340 290 380 310
+sleep 3
+> time set 14000
 > weather thunder 600
-> cdevtest tickwarp 600
-waitlog verb=tickwarp end=done ticks=600 30
-> weather clear
-> cdevtest tickwarp 601
-waitlog verb=tickwarp end=done ticks=601 30
+> setblock 370 -60 300 mysticaloaktree:wise_oak
+> cdevtest tickwarp 2400
+waitlog verb=tickwarp end=done ticks=2400 60
+> weather clear 100000
+> cdevtest tickwarp 2401
+waitlog verb=tickwarp end=done ticks=2401 60
 > cdevtest state 370 -60 300
+> execute unless block 370 -60 300 mysticaloaktree:wise_oak[state=sleeping] run say WO07 night awake
+> execute if block 370 -60 300 mysticaloaktree:wise_oak[state=sleeping] if data block 370 -60 300 creativeworldgen_sleep_until run say WO07 night tired sleep with a timer
+> execute if block 370 -60 300 mysticaloaktree:wise_oak[state=sleeping] unless data block 370 -60 300 creativeworldgen_sleep_until run say WO07 night asleep without a timer
 > time set noon
-> cdevtest tickwarp 602
-waitlog verb=tickwarp end=done ticks=602 30
+> cdevtest tickwarp 2402
+waitlog verb=tickwarp end=done ticks=2402 60
 > cdevtest state 370 -60 300
+> execute unless block 370 -60 300 mysticaloaktree:wise_oak[state=sleeping] run say WO07 day awake
+> execute if block 370 -60 300 mysticaloaktree:wise_oak[state=sleeping] if data block 370 -60 300 creativeworldgen_sleep_until run say WO07 day tired sleep with a timer
+> execute if block 370 -60 300 mysticaloaktree:wise_oak[state=sleeping] unless data block 370 -60 300 creativeworldgen_sleep_until run say WO07 day asleep without a timer
 sleep 1
-expect verb=state pos=370,-60,300 .*state=sleeping
-expect verb=state pos=370,-60,300 .*state=(none|blinking)
+expect WO07 night asleep without a timer
+expect WO07 day (awake|tired sleep with a timer)
+reject WO07 day asleep without a timer
 > gamerule randomTickSpeed 0
 reject \[cdevtest\] .*done=0
 
@@ -393,6 +425,8 @@ reject \[cdevtest\] .*done=0
 @reviewed 2026-11-16
 @from batches/r1115/p9_wo_a2.qb passed
 @boot 2
+# r1203: the 5 s timers need pace 0.2, as the passed r1115 batch had (at 2 s a command the state was over before its read)
+pace 0.2
 > time set noon
 > setblock 450 -60 300 mysticaloaktree:wise_oak[state=angry]
 sleep 3
@@ -407,6 +441,7 @@ sleep 1
 expect verb=state pos=450,-60,300 .*state=sleeping
 expect verb=state pos=450,-60,300 .*state=(none|blinking)
 reject \[cdevtest\] .*done=0
+pace 2
 
 ## SQ-WO-16 | wake a sleeper: trust -20, angry timer, timed sleep, awake
 @group A2
@@ -416,6 +451,8 @@ reject \[cdevtest\] .*done=0
 @reviewed 2026-11-16
 @from batches/r1115/p9_wo_a2.qb passed
 @boot 2
+# r1203: the 5 s timers need pace 0.2, as the passed r1115 batch had (at 2 s a command the state was over before its read)
+pace 0.2
 > time set noon
 > setblock 460 -60 300 mysticaloaktree:wise_oak[state=sleeping]
 > wiseoak trust 460 -60 300 G 30
@@ -435,6 +472,7 @@ expect verb=state pos=460,-60,300 .*state=sleeping
 expect verb=state pos=460,-60,300 .*state=(none|blinking)
 count has the following block data == 2
 reject \[cdevtest\] .*done=0
+pace 2
 
 ## SQ-WO-17 | trust floor
 @group A2
@@ -478,6 +516,8 @@ reject \[cdevtest\] .*done=0
 @reviewed 2026-11-16
 @from batches/r1115/p9_wo_a2.qb passed
 @boot 2
+# r1203: the 5 s timers need pace 0.2, as the passed r1115 batch had (at 2 s a command the state was over before its read)
+pace 0.2
 > time set noon
 > tp G 488 -60 300
 > setblock 490 -60 300 mysticaloaktree:wise_oak
@@ -492,7 +532,7 @@ sleep 7
 > cdevtest state 490 -60 300
 sleep 7
 > cdevtest state 490 -60 300
-> tp G 280 -60 280
+> tp G 280 -60 292
 sleep 1
 expect verb=state pos=490,-60,300 .*state=(blowing|thicc)
 expect Trust of G at .*: 30
@@ -501,6 +541,7 @@ expect has the following block data
 expect verb=state pos=490,-60,300 .*state=sleeping
 expect verb=state pos=490,-60,300 .*state=(none|blinking)
 reject \[cdevtest\] .*done=0
+pace 2
 
 ## SQ-WO-20 | a second hit restarts the blow
 @group A2
@@ -510,6 +551,8 @@ reject \[cdevtest\] .*done=0
 @reviewed 2026-11-16
 @from batches/r1115/p9_wo_a2.qb passed
 @boot 2
+# r1203: the 5 s timers need pace 0.2, as the passed r1115 batch had (at 2 s a command the state was over before its read)
+pace 0.2
 > tp G 498 -60 300
 > setblock 500 -60 300 mysticaloaktree:wise_oak
 > pbot punch G 500 -60 300
@@ -519,11 +562,12 @@ sleep 0.8
 > cdevtest state 500 -60 300
 sleep 2
 > cdevtest state 500 -60 300
-> tp G 280 -60 280
+> tp G 280 -60 292
 sleep 1
 expect verb=state pos=500,-60,300 .*state=(blowing|thicc)
 expect verb=state pos=500,-60,300 .*state=angry
 reject \[cdevtest\] .*done=0
+pace 2
 
 ## SQ-WO-21 | a hit on a sleeper blows
 @group A2
@@ -533,6 +577,8 @@ reject \[cdevtest\] .*done=0
 @reviewed 2026-11-16
 @from batches/r1115/p9_wo_a2.qb passed
 @boot 2
+# r1203: the 5 s timers need pace 0.2, as the passed r1115 batch had (at 2 s a command the state was over before its read)
+pace 0.2
 > time set noon
 > tp G 508 -60 300
 > setblock 510 -60 300 mysticaloaktree:wise_oak[state=sleeping]
@@ -540,11 +586,12 @@ reject \[cdevtest\] .*done=0
 > cdevtest state 510 -60 300
 sleep 3
 > cdevtest state 510 -60 300
-> tp G 280 -60 280
+> tp G 280 -60 292
 sleep 1
 expect verb=state pos=510,-60,300 .*state=(blowing|thicc)
 expect verb=state pos=510,-60,300 .*state=angry
 reject \[cdevtest\] .*done=0
+pace 2
 
 ## SQ-WO-22 | angry sleep at night stays asleep past its timer
 @group A2
@@ -617,6 +664,9 @@ reject \[cdevtest\] .*done=0
 @reviewed 2026-11-16
 @from batches/r1115/p9_wo_a2.qb passed
 @boot 2
+# r1203: the 5 s timers need pace 0.2, as the passed r1115 batch had (at 2 s a command the state was over before its read)
+pace 0.2
+> time set noon
 > setblock 550 -60 300 mysticaloaktree:wise_oak
 > wiseoak trust 550 -60 300 G 100
 > wiseoak trust 550 -60 300 H 0
@@ -629,6 +679,7 @@ expect Trust of H at .*: 5
 expect Trust of G at .*: 100
 expect verb=items items=- stacks=0
 reject \[cdevtest\] .*done=0
+pace 2
 
 ## SQ-WO-26 | threshold is on the trust after the talk
 @group A2
@@ -658,175 +709,38 @@ reject \[cdevtest\] .*done=0
 
 ## SQ-WO-27 | forty rolls: one id per drop, all four lists, right counts
 @group A2
-@commands Forty rolls, new tree every ten: `setblock 570 -60 300 mysticaloaktree:wise_oak`, then ten times `wiseoak trust 570 -60 300 G 100`, `pbot use G 570 -60 300 up`, `zwo drops 570 -60 300 3`, `zwo skip 60` (WO-16)
+@commands 45 rolls, a fresh tree each, at noon: `setblock 570 -60 300 mysticaloaktree:wise_oak`, `wiseoak trust 570 -60 300 G 100`, `cdevtest state`, `pbot use G 570 -60 300 up` when awake, `zwo drops 570 -60 300 3` (WO-16)
 @pass Every `drops` line is one id with `x1`, `x1`, `x4` or `x16` matching its list (`CWGConfig.WiseOak`); all four lists seen; no river, lemon or ancient-leaves id
 @fails Even draw and counts in `WiseOakGifts.roll`
 @from batches/r1111wo/b2_short_timers.qb
 @boot 2
-# the tree sleeps after 2 gifts (r1110): a fresh tree every 2 rolls, 20 trees = 40 rolls
+@reviewed 2026-12-03
+# r1203 fix (2026-12-03): in r1203a one of 20 trees gave two `drops none` (clicks on a sleeper never gift, wise_oak.md 4.7). The row read no state, so
+# night or a tired sleep by day stayed unproven. Now: noon held, a fresh tree per roll, the state read before each click, and the click runs
+# only on an awake tree. wo_judge.py pairs each drops line with its click: no drop after a click on an awake tree is BAD, a skipped click is not a roll
+> forceload add 560 290 580 310
+sleep 3
+> execute unless entity G run pbot spawn G 280 -60 280 minecraft:overworld survival
+> gamerule doDaylightCycle false
+> time set noon
+> weather clear 100000
+sleep 3
+> zwo drops 570 -60 300 3
+> say WO27 start
+pace 0.2
+repeat 45
 > setblock 570 -60 300 minecraft:air
 > setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
 > wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
+> cdevtest state 570 -60 300
+> execute unless block 570 -60 300 mysticaloaktree:wise_oak[state=sleeping] run pbot use G 570 -60 300 up
 > zwo drops 570 -60 300 3
-> zwo skip 60
 end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-> setblock 570 -60 300 minecraft:air
-> setblock 570 -60 300 mysticaloaktree:wise_oak
-repeat 2
-> wiseoak trust 570 -60 300 G 100
-> pbot use G 570 -60 300 up
-> zwo drops 570 -60 300 3
-> zwo skip 60
-end
-sleep 1
-count \[zwo\] drops none == 0
-look wo_judge.py gifts on this row log: every drop one id, count matches its list, all four lists seen
+pace 2
+> gamerule doDaylightCycle true
+sleep 2
+shell awk '/WO27 start/{buf=""} {buf=buf $0 "\n"} END{printf "%s", buf}' logs/latest.log > ../wo27.log; python3 "$INST/tools/scratch_query/wo_judge.py" gifts ../wo27.log config/creativeworldgen-common.toml
+reject \[zwo\] error
 
 ## SQ-WO-28 | no gift from a sleeper, an angry tree, during a blow; one gift for a double click
 @group A2
@@ -836,6 +750,9 @@ look wo_judge.py gifts on this row log: every drop one id, count matches its lis
 @reviewed 2026-11-16
 @from batches/r1109wo/b2_short_timers.qb
 @boot 2
+# r1203: the 5 s timers need pace 0.2, as the passed r1115 batch had (at 2 s a command the state was over before its read)
+pace 0.2
+> time set noon
 > setblock 580 -60 300 mysticaloaktree:wise_oak[state=sleeping]
 > wiseoak trust 580 -60 300 G 100
 > pbot use G 580 -60 300 up
@@ -849,7 +766,7 @@ look wo_judge.py gifts on this row log: every drop one id, count matches its lis
 > wiseoak trust 580 -60 312 G 100
 > tp G 578 -60 312
 > pbot punch G 580 -60 312
-> tp G 280 -60 280
+> tp G 280 -60 292
 > wiseoak trust 580 -60 312 G 100
 > pbot use G 580 -60 312 up
 > cdevtest items 580 -60 312 3
@@ -863,6 +780,7 @@ count verb=items items=- stacks=0 == 3
 count verb=items items=[a-z_0-9]+:[a-z_0-9/]+:\d+ stacks= == 1
 look the one gift is the last drops line, and it is a single id
 reject \[cdevtest\] .*done=0
+pace 2
 
 ## SQ-WO-29 | the gift comes out on the facing side
 @group A2
@@ -1139,7 +1057,10 @@ reject \[cdevtest\] .*done=0
 @pass `grep` prints nothing
 @fails `initIfNeeded` inject; a stub resolver can hide DNS names, so if any other mod shows no DNS either, cut the network instead
 @from batches/r1109wo/b6_strace.qb
-> forceload add 270 290 900 320
+# 2026-12-02 r1203 bf2: the row needs its own boot under strace (no batch did that): run.sh's java line is prefixed for this boot only
+edit cp -f run.sh bf2_run.bak && sed -i 's/^java @user/strace -f --seccomp-bpf -s 200 -e trace=connect,sendto,sendmmsg -o wo_net.txt java @user/' run.sh && grep -q '^strace .* java @user' run.sh
+restart
+> forceload add 270 272 900 320
 sleep 15
 > pbot spawn G 280 -60 280 minecraft:overworld survival
 sleep 5
@@ -1148,7 +1069,10 @@ sleep 5
 > pbot use G 650 -60 300 up
 sleep 60
 expect Set trust of G
-look wo_run.sh greps wo_net.txt after the stop: no lookup host, and other DNS or connect lines are visible as a control
+shell n=$(grep -cE 'AF_INET|sendto|sendmmsg' wo_net.txt); echo "network calls traced (control) $n"; [ "$n" -gt 0 ]
+shell ! grep -E 'api-ninjas|fantasynamegenerators|checkip|weatherunlocked|8\.8\.8\.8' wo_net.txt | cut -c1-200 | grep .
+edit mv -f bf2_run.bak run.sh
+restart
 
 ## CQ-WO-01
 @group client

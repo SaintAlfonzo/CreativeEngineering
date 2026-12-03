@@ -28,20 +28,35 @@ bootreject (?i)(NeaWhistleGoalSkip|MobBeeIdle).*(error|fail)
 @fails Mobs ignore the arrow: tracker missed the join (check the entity class name)
 @from batches/r1031/a2_variants.qb
 @reviewed 2026-11-16
+# 2026-12-02 r1203 bf2: spawn-animals=false (scratch default) discards summoned animals on their next tick: boot with true, back to false at the end
+edit sed -i 's/^spawn-animals=.*/spawn-animals=true/' server.properties
+restart
+# the whistle goal takes only arrows that are not in the ground, so the arrow hangs in the air (NoGravity)
+> forceload add 0 0 31 31
+sleep 3
 > kill @e[type=!minecraft:player]
 > time set noon
-> summon minecraft:cow 6 -60 6
-> summon minecraft:cow 7 -60 5
-> summon minecraft:sheep 5 -60 7
-> summon nock_enough_arrows:whistling_arrow 14 -60 14 {inGround:1b,pickup:0b}
+> summon minecraft:cow 6 -60 6 {Tags:["pf2c"],PersistenceRequired:1b}
+> summon minecraft:sheep 5 -60 7 {Tags:["pf2s"],PersistenceRequired:1b}
+> summon nock_enough_arrows:whistling_arrow 12 -58 12 {NoGravity:1b,pickup:0b}
 > cdevtest tickwarp 300
 waitlog \[cdevtest\] verb=tickwarp end=done ticks=300 60
-> execute positioned 14 -60 14 if entity @e[type=#minecraft:animals_spawnable_on,distance=..4]
-> execute positioned 14 -60 14 if entity @e[type=minecraft:cow,distance=..4]
+> execute positioned 12 -60 12 if entity @e[tag=pf2c,distance=..4] run say pf2-cow-came
+> execute positioned 12 -60 12 if entity @e[tag=pf2s,distance=..4] run say pf2-sheep-came
 > kill @e[type=nock_enough_arrows:whistling_arrow]
+> tp @e[tag=pf2c] 4 -60 4
+> cdevtest tickwarp 300
+waitlog \[cdevtest\] verb=tickwarp end=done ticks=300 60
+> execute positioned 12 -60 12 unless entity @e[tag=pf2c,distance=..4] if entity @e[tag=pf2c] run say pf2-cow-stays-away
+> kill @e[tag=pf2c]
+> kill @e[tag=pf2s]
+expect pf2-cow-came
+expect pf2-sheep-came
+expect pf2-cow-stays-away
 reject \[cdevtest\] .*(done=0|error=)
-look cows and sheep walk to the arrow (second check passes); after the kill they stop following; a summoned arrow that never "joins" the tracker = the whistle needs a shot arrow (client CQ-PF16-02)
 reject (?i)unknown entity
+edit sed -i 's/^spawn-animals=.*/spawn-animals=false/' server.properties
+restart
 
 ## SQ-PF16-03 | an underground bee hovers while no player is near
 @group A

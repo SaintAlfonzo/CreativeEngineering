@@ -1,0 +1,123 @@
+# Scratch run r1203, wave W1: tests that need a fresh normal world (row writer, 2026-12-03).
+
+@@section 1
+@@title W1 normal world: Snow! Real Magic snowfall, ancient corpses (r1203)
+@@date 2026-12-03
+@@phase worldgen
+@@jars creativecompat creativeloot
+
+## SQ-SRM-07 | Magma stops Snow! Real Magic's snowfall within its range
+@group B
+@commands Snowy plains, a 25 x 25 grass platform at y 140 with one magma block in the middle; thunder, randomTickSpeed 100, 5 minutes (mod-integration #15, SRM-04)
+@pass no snow within 3 blocks of the magma, snow beyond
+@fails `SrmWorldTickMixin`, `[melting] magmaStopsFreezing`
+@jars creativecompat
+@reviewed 2026-12-03
+@from SQ-SRM-07 in r1201d/rows/SRM.qb (draft)
+> gamerule doMobSpawning false
+> execute unless entity snb run pbot spawn snb 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:snowy_plains
+waitlog nearest minecraft:snowy_plains is at 300
+capture SN is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {SN1} 70 {SN3} run forceload add ~-16 ~-16 ~16 ~16
+> tp snb {SN1} 150 {SN3}
+sleep 20
+> fill {SN1-12} 140 {SN3-12} {SN1+12} 140 {SN3+12} minecraft:grass_block
+> setblock {SN1} 140 {SN3} minecraft:magma_block
+> weather thunder 100000
+> gamerule randomTickSpeed 100
+sleep 300
+> gamerule randomTickSpeed 3
+> cdevtest count {SN1-3} 141 {SN3-3} {SN1+3} 141 {SN3+3} minecraft:snow
+> cdevtest count {SN1-12} 141 {SN3-12} {SN1+12} 141 {SN3+12} minecraft:snow
+expect verb=count .*n=0\b
+expect verb=count .*n=[1-9]
+look the first count (within 3) is 0, the second (whole platform) above 0
+> weather clear
+> fill {SN1-12} 140 {SN3-12} {SN1+12} 142 {SN3+12} minecraft:air
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-SRM-13 | Blizzards only in thunder
+@group B
+@commands Snowy taiga platform: rain 2 minutes, then thunder 5 minutes, `snowrealmagic:snow` entities counted every few seconds (mod-integration #23, SRM-26)
+@pass rain: no falling snow entity, layers still form; thunder: one or more
+@fails `SrmWorldTickMixin` gamerule redirect; none in thunder: too few samples, blizzardFrequency 3500 (lower it and rerun). The 8-layer column half is not covered here
+@jars creativecompat
+@reviewed 2026-12-03
+@from SQ-SRM-13 in r1201d/rows/SRM.qb (draft)
+> gamerule doMobSpawning false
+> execute unless entity snb run pbot spawn snb 0 150 0 minecraft:overworld creative
+sleep 3
+> execute positioned 0 70 0 run locate biome minecraft:snowy_taiga
+waitlog nearest minecraft:snowy_taiga is at 300
+capture ST is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> execute positioned {ST1} 70 {ST3} run forceload add ~-16 ~-16 ~16 ~16
+> tp snb {ST1} 150 {ST3}
+sleep 20
+> fill {ST1-12} 140 {ST3-12} {ST1+12} 140 {ST3+12} minecraft:grass_block
+> gamerule randomTickSpeed 100
+> gamerule snowrealmagic:blizzardFrequency 100
+> weather rain 100000
+sleep 5
+repeat 30
+> execute as @e[type=snowrealmagic:snow,limit=1] run say SRM13 rain_falling
+sleep 2
+end
+> cdevtest count {ST1-12} 141 {ST3-12} {ST1+12} 141 {ST3+12} minecraft:snow
+expect verb=count .*n=[1-9]
+reject SRM13 rain_falling
+> weather thunder 100000
+sleep 5
+repeat 60
+> execute as @e[type=snowrealmagic:snow,limit=1] run say SRM13 thunder_falling
+sleep 2
+end
+expect SRM13 thunder_falling
+> gamerule randomTickSpeed 3
+> gamerule snowrealmagic:blizzardFrequency 3500
+> weather clear
+> fill {ST1-12} 140 {ST3-12} {ST1+12} 142 {ST3+12} minecraft:air
+> pbot remove snb
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-LOOT-08 | Ancient corpses in fresh chunks: rate and depth
+@group B
+@commands 1024 fresh chunks (4 forceload boxes); corpse entities counted, positions listed (corpses #2)
+@pass some corpses, at most about 1 per 32 chunks in caves (32); cave ones at y 48 or below, most below 16; no feature error
+@fails none: the biome modifier did not apply; far fewer than 32: the 3x3 floor check (`attempts`, `search`)
+@jars creativeloot
+@reviewed 2026-12-03
+@from SQ-LOOT-08 in r1201d/rows/LOOT.qb (draft)
+> forceload add 3072 3072 3327 3327
+sleep 150
+> forceload add 3328 3072 3583 3327
+sleep 150
+> forceload add 3072 3328 3327 3583
+sleep 150
+> forceload add 3328 3328 3583 3583
+sleep 150
+> execute if entity @e[type=corpse:corpse,x=3072,y=-64,z=3072,dx=512,dy=384,dz=512]
+> execute as @e[type=corpse:corpse,x=3072,y=-64,z=3072,dx=512,dy=384,dz=512] run data get entity @s Pos
+expect Test passed, count: [1-9]
+bootreject (ERROR|Exception).*AncientCorpseFeature
+look the count (about 32 x the share of chunks with a cave floor, plus ocean ones) and the y values
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
+
+## SQ-LOOT-11 | Every ancient corpse holds an item; no ocean corpse floats
+@group B
+@commands In the SQ-LOOT-08 chunks: corpses with all three item lists empty, with NoGravity, and the items held (corpses #8, #9)
+@pass no empty ancient corpse, none with NoGravity; LOOK: about 64% hold a sword or pickaxe, about 20% an offhand item
+@fails `guarantee_tool`, `AncientHands`
+@jars creativeloot
+@reviewed 2026-12-03
+@from SQ-LOOT-11 in r1201d/rows/LOOT.qb (draft)
+> execute if entity @e[type=corpse:corpse,x=3072,y=-64,z=3072,dx=512,dy=384,dz=512]
+expect Test passed, count: [1-9]
+> execute as @e[type=corpse:corpse,x=3072,y=-64,z=3072,dx=512,dy=384,dz=512,nbt={Death:{ArmorInventory:[],MainInventory:[],OffHandInventory:[]}}] run say LOOT11 empty
+> execute as @e[type=corpse:corpse,x=3072,y=-64,z=3072,dx=512,dy=384,dz=512,nbt={NoGravity:1b}] run say LOOT11 nogravity
+> execute as @e[type=corpse:corpse,x=3072,y=-64,z=3072,dx=512,dy=384,dz=512] run data get entity @s Death
+reject LOOT11 (empty|nogravity)
+look the Death data: main hand sword or pickaxe about 64%, offhand about 20% (torches 1 to 6 in caves, bread 1 to 3 in oceans); remains ("Ancient Remains") are empty by design: an "empty" line of one is not a fault
+> forceload remove all
+reject (\[cdevtest\] .*(done=0|error=)|Unknown (item|block|block type|entity)|Incorrect argument for command|Unknown or incomplete command|That position is not loaded|No player was found)
