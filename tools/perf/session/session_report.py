@@ -50,7 +50,7 @@ def log_facts(b):
 	return f
 
 
-def process(d, prune):
+def process(d, prune, idle=None):
 	name = os.path.basename(os.path.normpath(d))
 	for b in sorted(glob.glob(os.path.join(d, 'boots', '*'))):
 		if os.path.exists(os.path.join(b, 'ticks.tsv')):
@@ -60,6 +60,8 @@ def process(d, prune):
 		if not src:
 			print('%s: no recording' % os.path.basename(b))
 			continue
+		if idle:
+			idle()
 		pname = 'sess_%s_%s' % (name, os.path.basename(b))
 		r = subprocess.run([sys.executable, REPORT, src, '--include-startup', '--name', pname, '--mods', os.path.join(ROOT, 'mods'),
 							'--out', os.path.join(b, 'report.html')], capture_output=True, text=True)

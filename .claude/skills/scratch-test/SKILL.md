@@ -266,6 +266,11 @@ everything below is the default unless the prompt says otherwise.
   evidence to `RES/crash/ID/`; with `--relaunch CMD` (and `--ready`) the game is restarted and the batch goes on
   (qrun.py docstring). A qrun started from a shell that cannot see the game's pids watches files only (it says so).
 - `scratch_server.sh stop OUT`, then wait until `game_jvms.sh` is empty before the next boot.
+- **Check-ins by system timer, not by polling** (owner, 2026-12-03). After `qrun.py drive` starts: `python3
+  tools/scratch_query/scratch_timer.py start RUN`, then one background task `scratch_timer.py wait RUN [--until N]`. A
+  systemd user timer checks the drive every 5 minutes (stall, dead driver, orphan game JVM, memory, swap, load, disk)
+  and trims finished steps; `wait` returns only on an event, so no turn is spent on a healthy run. Handle the event,
+  then start `wait` again. The manual ladder below is for a `STALL` event and for runs without a drive.
 - **Stall watch.** Every foreground wait is capped at `timeout 590`; when one returns without its target line, do a
   check instead of waiting blind, at 10-minute intervals (chain waits; no shorter: each poll re-reads the whole
   context). Interaction = a newer mtime on `OUT/srv/logs/latest.log` or on the newest `RES/rows/*.log` within the
