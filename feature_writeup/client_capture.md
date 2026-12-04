@@ -182,7 +182,7 @@ containers flattened), never from window pixels; clicks go through the screen's 
 |---|---|
 | `{"click_slot": N, "button": 0, "shift": false}` | clicks slot N of the open container (shift-click through the virtual Shift) |
 | `{"click_widget": REF, "button": 0}` | REF: `"label"` (message, exact then substring, case-insensitive), `N` (index in `READ widgets`), `{"class": "EditBox", "n": 0}` |
-| `{"eat": true}` | holds the use key until the held stack is one smaller; fails after 200 ticks |
+| `{"eat": true}` | holds the use key until one is eaten or drunk (an empty bottle or bucket counts); fails after 200 ticks |
 | `{"type_into": REF \| null, "text": "...", "clear": true, "enter": false}` | clicks REF (null: keep the focused widget), clears an EditBox, types each character through the screen's `charTyped`; the note has the EditBox value |
 | `{"scroll": d, "at": REF}` or `{"scroll": d, "x": gx, "y": gy}` | `mouseScrolled` there (default screen center) |
 | `{"click": {"x": gx, "y": gy} \| {"px": wx, "py": wy}, "button": 0}` | raw click in GUI coordinates or window pixels |

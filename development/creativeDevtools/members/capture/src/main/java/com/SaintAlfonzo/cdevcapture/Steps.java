@@ -359,9 +359,9 @@ final class Steps {
 		}
 	}
 
-	/** {@code {"eat": true}}: holds the use key until the held stack is one smaller (food eaten, drink drunk). */
+	/** {@code {"eat": true}}: holds the use key until one is used up: the held stack is smaller, or is another item (an empty bottle). */
 	static class Eat extends Step {
-		int had;
+		ItemStack had;
 
 		Eat() {
 			super("eat");
@@ -373,14 +373,15 @@ final class Steps {
 			ItemStack held = mc.player.getMainHandItem();
 			if (ticks == 0) {
 				if (held.isEmpty()) throw new StepFailed("eat: empty hand");
-				had = held.getCount();
+				had = held.copy();
 				mc.options.keyUse.setDown(true);
 				return false;
 			}
-			if (held.getCount() >= had && ticks < 200) return false;
+			boolean used = held.getItem() != had.getItem() || held.getCount() < had.getCount();
+			if (!used && ticks < 200) return false;
 			mc.options.keyUse.setDown(false);
-			if (held.getCount() >= had) throw new StepFailed("eat: nothing eaten in 200 ticks (full hunger, creative?)");
-			note = "ate one, " + held.getCount() + " left";
+			if (!used) throw new StepFailed("eat: nothing eaten in 200 ticks (full hunger, creative?)");
+			note = "used one, now " + held.getCount() + " " + held.getItem();
 			return true;
 		}
 	}
