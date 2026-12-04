@@ -7,6 +7,8 @@
 @@date 2026-11-02
 @@jars creativecommon creativedelight creativeworldgen
 @@sources feature_writeup/old_plans_need_execute/plan_creative_delight.md feature_writeup/creative_delight.md feature_writeup/display_delight.md feature_writeup/vintage_delight.md
+@@code development/creativeDelight/src/main development/creativeDelight/members development/creativeDelight/build.gradle kubejs/data/creativedelight kubejs/data/creativeloot/kubejs/loot development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
+@@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 @@text
 @@text Targets the installed `mods/creativedelight-1.0.0.jar` (2026-11-02 00:45; 20 members, nesting Veggies `-05`, Vintage `-11`,
 @@text Fungi `-02`, Miner's `-03`, Display `-02`) and `mods/creativebrewing-1.0.0.jar` (the 2026-11-01 20:31 jar in `mods/`; a

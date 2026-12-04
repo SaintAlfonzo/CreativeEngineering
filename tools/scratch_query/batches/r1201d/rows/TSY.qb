@@ -7,6 +7,8 @@
 @@date 2026-11-03
 @@jars creativecommon
 @@sources feature_writeup/trade_sync.md feature_writeup/barbeques_delight.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/trader development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java#TradeSync
+@@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java
 @@text
 @@text Target: `creativeengineering-1.1.08.jar` (new `trader/TradeSync`), `creativedelight`, `creativebrewing`, `creativecalendar`,
 @@text `creativecompat`, `creativeworldgen` 1.0.0, all built and installed in this instance's `mods/` 2026-11-03 (each Creative

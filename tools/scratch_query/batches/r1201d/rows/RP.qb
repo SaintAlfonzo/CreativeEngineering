@@ -904,6 +904,8 @@ look the start line reads about `83 rungs, 5 slots, 39 pool effects`; any `skipp
 
 @@section 6
 @@title RPI owner notes 2026-11-22: gate line, Ladder page, Milestones columns, book tooltips, whole-number milestones ([raspberry_pie.md](../raspberry_pie.md) 12.10, 12.11; TODO `food-tuning #59`, `#60`)
+@@code tools/gen_rp_ladder.py kubejs/generation_scripts/food/rp_ladder.csv kubejs/generation_scripts/food/rp_ladder.json defaultconfigs/solraspberrypie/ladder.json development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/ladder development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/RpConfig.java#ilestone development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/DietLogPages.java
+@@owns development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/RpConfig.java
 
 ## CQ-RPI-69 | gate warning on one line (food-tuning #59)
 @group client

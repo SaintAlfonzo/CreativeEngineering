@@ -4,6 +4,7 @@
 
 @@section 1
 @@title Sky Village addon houses (skyvillages #1), 2026-10-30
+@@code kubejs/data/skyvillages tools/skyvillage_addon_remap.json tools/port_structure_jars.py development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LootContainerSwaps.java kubejs/generation_scripts/worldgen/loot_container_swaps.json kubejs/data/creativeloot/kubejs/loot development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/registry development/creativeBrewing/members/brewin/src/main/java/umpaz/brewinandchewin/common/registry
 @@phase worldgen
 @@date 2026-10-30
 @@prep A: level-type=minecraft:normal generate-structures=true level-seed=8675309

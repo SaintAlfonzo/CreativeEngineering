@@ -6,6 +6,8 @@
 @@title SQ-PROC Build stamps boot line, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P1.2; TODO `tooling/process #2`)
 @@date 2026-11-16
 @@sources feature_writeup/old_plans_need_execute/plan_process_overhaul.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/BuildStamps.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java#BuildStamps tools/jarstamp.py
+@@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java
 @@archived 2026-12-01
 @@text
 @@text Needs a Creative Common jar built after 2026-11-16 21:30 (BuildStamps); any scratch run with it covers the row.
@@ -29,6 +31,7 @@ look the shell line: every stamped own jar of srv/mods has its stamp in the buil
 @@title SQ-PROC Tiered scratch queue, live checks, 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.1 to P2.4; TODO `tooling/process #5`)
 @@date 2026-11-16
 @@sources tools/scratch_query/qpin.py tools/scratch_query/qdrive.py tools/scratch_query/prep_srv.sh
+@@code tools/scratch_query/qpin.py tools/scratch_query/qdrive.py tools/scratch_query/prep_srv.sh tools/scratch_query/qrun.py tools/jarstamp.py development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/BuildStamps.java
 @@text
 @@text Offline tests PROC-20 to PROC-28 (`tools/test_queue_rows.sh`) cover the logic with a fake server; these rows check it on a
 @@text real prep_srv.sh server. SQ-PROC-13 is a run-level check, run by the orchestrating agent from the instance root.
@@ -75,6 +78,7 @@ look after the run: RES/verdicts/SQ-PROC-12.json has stamps equal to OUT/pinned.
 @@title SQ-PROC Release gate (T3), 2026-11-16 ([plan_process_overhaul.md](../plan_process_overhaul.md) P2.2; [deploy.md](../deploy.md))
 @@date 2026-11-16
 @@sources tools/build_deploy.py tools/scratch_query/prep_srv.sh
+@@code tools/build_deploy.py tools/scratch_query/prep_srv.sh tools/jarstamp.py
 @@tier T3
 @@prep NOSWAP=1
 @@prep run python3 "$INST/tools/scratch_query/update_sim.py"

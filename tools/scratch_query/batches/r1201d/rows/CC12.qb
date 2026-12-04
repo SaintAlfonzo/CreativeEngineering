@@ -7,6 +7,8 @@
 @@date 2026-11-13
 @@jars creativecommon creativeengineering
 @@sources feature_writeup/creative_engineering.md
+@@code development/creativeCommon/src/main development/creativeCommon/build.gradle kubejs/data/creativecommon development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CalendarMixinPlugin.java development/creativeCalendar/src/main/resources/META-INF/mods.toml development/creativeCalendar/src/main/resources/creativecalendar.mixins.json kubejs/data/creativecompat/kubejs/tags
+@@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CalendarMixinPlugin.java development/creativeCalendar/src/main/resources/META-INF/mods.toml development/creativeCalendar/src/main/resources/creativecalendar.mixins.json
 @@text
 @@text Jar: `development/creativeCommon/build/libs/creativecommon-1.2.0.jar` (22:40). The 2026-11-10 SQ-CDNS runs predate the chat mixins
 @@text and the 2026-11-13 dict; these rows re-run the earlier publish boots on 1.2.0. Swap aliases, capability keys and the load

@@ -7,6 +7,8 @@
 @@date 2026-11-06
 @@jars creativecommon creativeengineering
 @@sources feature_writeup/testing/scratch_run_2026-11-06.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js#EmptyFluid,dropSteps,newRecipe development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib kubejs/data/creativecommon/kubejs/_lib kubejs/data/creativedelight/kubejs/brewinandchewin development/creativeWorldgen/src/main/resources/data/creativeworldgen/worldgen development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/SkyIslands.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/ConfiguredFeatureSkyIslandsMixin.java development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/compat/ModDataPacks.java kubejs/data/creativeequipment/kubejs development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment kubejs/generation_scripts/worldgen/structure_groups.json#sky_island
+@@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
 @@prep A: boot=2: modset spfx_noip
 @@text
 @@text Not run. Targets the builds of 2026-11-06 22:07-22:09 (all ten Creative jars rebuilt: Common's

@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-WG30 worldgen batch 2026-10-30
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json kubejs/data/creativeworldgen/kubejs/worldgen kubejs/generation_scripts/worldgen tools/gen_structure_groups.py tools/gen_nether_swaps.py
+@@owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json
 @@phase worldgen
 @@date 2026-10-30
 @@jars creativeworldgen

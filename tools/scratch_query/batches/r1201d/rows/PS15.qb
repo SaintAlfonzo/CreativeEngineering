@@ -7,6 +7,8 @@
 @@date 2026-11-15
 @@jars creativedelight
 @@sources feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md
+@@code development/creativeDelight/members/hearth/src development/creativeDelight/members/salt/src development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/solapplepie development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/minecraft development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersdelight development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/lunchbox development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java#alt development/creativeDelight/src/main/resources/data kubejs/data/creativedelight/kubejs/salt kubejs/data/creativedelight/kubejs/creativedelight/crop_tags.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting kubejs/data/creativecompat/kubejs/tags/melting_tags.js development/backportedPowerGrid/src/main/java/org/patryk3211/powergrid/mixin/ArmBlockEntityMixin.java development/backportedPowerGrid/src/main/java/org/patryk3211/powergrid/kinetics development/backportedPowerGrid/src/main/resources kubejs/server_scripts/other/power_grid.js development/creativeWorldgen/src/main/resources/packs development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java kubejs/data/creativedelight/kubejs/creativedelight/salt.js config/creativedelight-common.toml#SaltLayer
+@@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 @@prep toml hearthandharvest-common.toml salt saltLickInterval 200
 @@prep toml hearthandharvest-common.toml salt saltAnimalStageChance 1.0
 @@prep toml hearthandharvest-common.toml salt saltPlayerLickChance 1.0
@@ -1375,6 +1377,8 @@ look the three End campfires are unlit within a tick (fizz sound and smoke); wit
 @@date 2026-11-29
 @@jars creativecompat
 @@sources feature_writeup/melting.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/RareIceNoInsertMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java#RareIce development/creativeCompat/src/main/resources/creativecompat.mixins.json#RareIce
+@@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/resources/creativecompat.mixins.json
 @@prep run sed -i 's/^allowInsertingItemsToIce=.*/allowInsertingItemsToIce=true/' config/rare-ice.properties
 @@text
 @@text Rare Ice's own setting turned on for this section: Compat must still block every hand insertion.

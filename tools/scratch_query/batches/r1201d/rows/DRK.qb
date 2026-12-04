@@ -376,6 +376,7 @@ look first run (perf/runs/r1102b/s5/rows/SQ-DRK-06.log): azalea/pink/lavender/co
 @@title CQ-DRK Drink rules client half, 2026-11-02 (same section)
 @@date 2026-11-02
 @@jars creativedelight
+@@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/drinks.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/fluids.js kubejs/data/creativedelight/kubejs/creativedelight/drinks.js development/creativeDelight/src/main/resources/assets/creativedelight kubejs/assets/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/fluid_dict.js
 @@text
 @@table
 ## CQ-DRK-01
@@ -576,6 +577,8 @@ reject \[cdevtest\] .*done=0
 @@date 2026-11-21
 @@jars creativecommon creativedelight
 @@sources feature_writeup/creative_delight_drinks.md development/creativeDelight/src/main/resources/assets/creativedelight
+@@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/drinks.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/fluids.js kubejs/data/creativedelight/kubejs/creativedelight/drinks.js development/creativeDelight/src/main/resources/assets/creativedelight kubejs/assets/creativedelight/kubejs/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/fluid_dict.js#lemonade
+@@owns development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/fluid_dict.js
 @@text
 @@table
 ## CQ-DRK-03 | look: lemonade art and names; hand: the mixer and Kettle make them

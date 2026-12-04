@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-WGE Worldgen edit plan, built part, 2026-11-02 ([plan_worldgen_edit.md](../plan_worldgen_edit.md) A1 to A5, B1, B5; TODO `worldgen/biomes #9`, `locate #5`, `earthfill #4`, `rates-and-groups #6 #9 #11 #12`, `seasons #2`)
+@@code development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen development/creativeWorldgen/src/main/resources kubejs/data/creativeworldgen/kubejs development/creativeWorldgen/members/mooblooms/src kubejs/generation_scripts/worldgen config/waystones-common.toml tools/gen_structure_groups.py tools/check_moobloom_data.py tools/changelog_lint.py kubejs/data/philipsruins tools/gen_nether_swaps.py tools/check_worldgen_json.py tools/test_pool_merge
+@@owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java
 @@phase worldgen
 @@date 2026-11-02
 @@jars creativeworldgen

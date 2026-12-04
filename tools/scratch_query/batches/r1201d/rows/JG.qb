@@ -6,6 +6,8 @@
 @@title SQ-JG / CQ-JG Creative Compat JEI gate, JEI order skip and cycling page split, 2026-11-08 ([creative_engineering.md](../creative_engineering.md) 7.4, TODO `creativecommon/publish #3`)
 @@date 2026-11-08
 @@sources feature_writeup/creative_engineering.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/portalgun/PortalGunDyeJEI.java development/creativeCompat/src/main/resources/kubejs_startup/creativecompat/func/jei_order.js kubejs/assets/creativecompat/kubejs/jei_order.js kubejs/data/creativecompat/kubejs/tags/jei_order_tags.js development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json
+@@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json
 @@text
 @@text Targets Compat `creativecompat-1.0.0` of 2026-11-08 15:49 (build/libs, NOT installed). `JeiGate` (version range [11.8.1.1034,11.9)) wraps every JEI plugin method (`CyclingCraftingJEI`, `SmithingTemplateJEI`, `PortalGunDyeJEI`, `WorldInteractionJEI`) and the script entry `JeiOrderBridge`; `jei_order.js` skips with no order defined; `CraftingProbe.page` splits variants by blank-cell pattern and `CyclingCraftingExtension` links only filled slots.
 @@text

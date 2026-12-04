@@ -6,6 +6,7 @@
 @@title Gap fill, 2026-10-31: changelog bullets that had no row
 @@date 2026-10-31
 @@jars creativecommon creativedevtools creativeengineering
+@@code kubejs/data/creativeengineering/kubejs development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/sawmill kubejs/startup_scripts/removed kubejs/server_scripts/wood kubejs/server_scripts/tags/removed_item_tags.js kubejs/server_scripts/other/dead_recipe_removal.js kubejs/server_scripts/other/misc_mods.js kubejs/data/creativecommon/kubejs/_lib/removed_item_tags.js kubejs/data/creativecommon/kubejs/tags/smokable_tags.js development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/time development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/generators tools/generators.json kubejs/client_scripts kubejs/assets/myrtrees config/nock_enough_arrows-common.toml development/creativeEngineering/src/main/resources/assets
 @@prep spawn-animals=true
 @@text
 @@text Added with the 2026-10-31 run plan ([scratch_run_2026-10-31.md](scratch_run_2026-10-31.md)); the batch files hold the

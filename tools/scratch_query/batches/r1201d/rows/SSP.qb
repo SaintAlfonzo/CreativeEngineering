@@ -6,6 +6,8 @@
 @@title Bug batch, 2026-11-01 (TODO rows in each ID's Depends column)
 @@date 2026-11-01
 @@jars creativedelight creativeengineering creativeworldgen
+@@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js#smelting,reachMb,reachPotionMb kubejs/data/creativeequipment/kubejs/equipment/end_gear.js development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQConfig.java#each kubejs/data/creativeengineering/kubejs kubejs/server_scripts/wood kubejs/data/creativecommon/kubejs/tags/smokable_tags.js kubejs/data/creativemagic/kubejs/magic/enchants.js development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateCensus.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocateCommand.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LocatePrediction.java kubejs/data/creativedelight/kubejs development/creativeDelight/src/main/resources/kubejs_startup kubejs/server_scripts/economy
+@@owns development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQConfig.java
 @@prep spawn-animals=true
 @@text
 @@text Needs the Creative Common jar (`creativeengineering-1.1.04.jar`, built 2026-11-01 01:35) and the Creative Delight jar (`creativedelight-1.0.0.jar`, 01:23) installed, and a full restart. Already-queued checks to rerun with these jars: SQ-RSP-09 (Spout / Item Drain drinks), SQ-FFH-03 (zucchini quiche), SQ-MRD-03 (tags half, rewritten), SQ-CM-32 and SQ-CM-35 (calamari), SQ-AC-02 (also `/attribute <bot> minecraft:generic.armor_toughness get`: armor 36, toughness 18).

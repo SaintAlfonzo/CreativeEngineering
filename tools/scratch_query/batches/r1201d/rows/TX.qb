@@ -6,6 +6,7 @@
 @@title Texture fixes, 2026-10-27 (unreleased.md: Farming & Nature, Food & Cooking, Mobs & Animals)
 @@date 2026-10-27
 @@jars creativecommon creativedelight creativedevtools
+@@code development/creativeDelight/members/rustic/src/main/resources/assets development/creativeDelight/members/farmers/src/main/resources/assets development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads/client/FridgeTopFill.java development/creativeDelight/src/main/resources/assets kubejs/assets/farmersdelight
 @@text
 @@text Client checks (textures are client side). Install the moreMooblooms jar built 2026-10-27 00:14, the CD jar
 @@text (2026-10-26 22:30) and the Creative Common jar (2026-10-26 23:36) first; the fridge and Vintage textures are loose files in

@@ -7,6 +7,8 @@
 @@date 2026-11-02
 @@jars creativecommon creativedelight
 @@sources feature_writeup/remainder_buffer.md
+@@code development/creativeDelight/members/miners/src/main/java/com/sammy/minersdelight/content/block/copper_pot development/creativeDelight/members/vintage/src/main/java/net/ribs/vintagedelight/block/entity/FermentingJarBlockEntity.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/cooking development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/qol development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java#emainder
+@@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 @@text
 @@text Target: `creativedelight-1.0.0.jar` built 2026-11-02 13:19 (members miners and vintage), not yet in `mods/`. Client rows
 @@text CQ-FO-60, CQ-FO-61 (seasoned icon corner, powdered sugar WTHIT name) are client only: [food.md](../food.md) FO-60, FO-61.

@@ -7,6 +7,8 @@
 @@date 2026-11-16
 @@jars creativecommon creativeequipment creativeengineering
 @@sources feature_writeup/archery.md development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+@@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js#_mergeBlueprintInputs,lueprint kubejs/data/creativeengineering/kubejs/engineering kubejs/data/creativeequipment/kubejs/equipment/archery.js
+@@owns development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
 @@text
 @@text Targets the Creative Common jar installed 2026-11-16 (`NCH.ieBlueprint` merges repeated inputs; headless
 @@text `tools/test_nch_blueprint.sh` passes). Group A, recipe manager only. The 9 recipes keep their ids.

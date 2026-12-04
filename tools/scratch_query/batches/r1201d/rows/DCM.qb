@@ -7,6 +7,8 @@
 @@date 2026-11-04
 @@jars creativebrewing creativecommon creativedelight
 @@sources feature_writeup/old_plans_need_execute/plan_cb_publish.md
+@@code development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/kubejs kubejs/assets/creativecommon/kubejs development/creativeDelight/src/main/resources/kubejs_startup kubejs/data/creativedelight/kubejs development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/cookingforblockheads development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/incubation development/creativeDelight/src/main/resources/packs development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeBrewing/src/main/resources/kubejs_startup kubejs/data/creativebrewing/kubejs kubejs/assets/creativecompat/kubejs development/creativeCompat/src/main/resources/kubejs_startup/creativecompat kubejs/client_scripts
+@@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json
 @@text
 @@text Not run. Built 2026-11-04 (Creative Common 1.1.0 and the jars listed in plan_cb_publish.md 9), NOT installed. Install order
 @@text C, P, L, W, D, B, Q, game closed. Offline checks already passed: dict baseline equal

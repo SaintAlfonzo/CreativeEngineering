@@ -6,6 +6,7 @@
 @@title SQ-CBM Creative Brewing phase 1 script moves, 2026-11-01 ([creative_brewing.md](../creative_brewing.md) 4.2, 4.5, TODO `creativesplit/cdcb #7`)
 @@date 2026-11-01
 @@sources feature_writeup/creative_brewing.md
+@@code development/creativeBrewing/src/main/resources/kubejs_startup kubejs/data/creativebrewing/kubejs development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/potion development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/trader development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/fluidbrewing development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/alcohol development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/effects kubejs/data/creativecommon/kubejs/effects
 @@text
 @@text Run 2026-11-01 (rcs234, [scratch_run_2026-11-01.md](scratch_run_2026-11-01.md) 7): SQ-CBM-01 to -05 PASS; -06 LOOK. Client rows open.
 @@text

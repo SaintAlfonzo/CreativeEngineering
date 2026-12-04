@@ -7,6 +7,7 @@
 @@date 2026-11-25
 @@jars creativeengineering
 @@sources development/creativeEngineering/members/creativeoxidation/src
+@@code development/creativeEngineering/members/creativeoxidation/src development/creativeEngineering/members/creativeoxidation/build.gradle config/creativeoxidation-common.toml
 @@prep toml creativeoxidation-common.toml oxidation speedFactor 100.0
 @@text
 @@text Creative Engineering 2.0.0 of 2026-11-25 or later (a bundle since then: nests Creative Oxidation, `creativeoxidation`). Fresh worlds only: P2 changes the block state ids of the 45 target blocks. Staged textures come in P6, so these rows read block states, not looks. `speedFactor` 100 in `config/creativeoxidation-common.toml`.
@@ -90,6 +91,7 @@ look a block that random ticks on its own and carries the properties: none among
 @@date 2026-11-25
 @@jars creativeengineering
 @@sources development/creativeEngineering/members/creativeoxidation/src
+@@code development/creativeEngineering/members/creativeoxidation/src development/creativeEngineering/members/creativeoxidation/build.gradle kubejs/data/creativeengineering/kubejs/creativeoxidation config/creativeoxidation-common.toml
 @@text
 @@text Creative Engineering 2.0.0 of 2026-11-25 or later with Creative Oxidation P3-P4 (`creativeoxidation` 1.0.0-ce-19.2-02 nested). Fresh worlds only (P2 state ids). Staged textures come in P6, so these rows read block states and item NBT (`CreativeOxidationStage`, `CreativeOxidationWaxed`), not looks. Default `config/creativeoxidation-common.toml` (`keepStageOnBreak` true) unless a row edits it.
 @@table
@@ -254,6 +256,8 @@ expect verb=uses item=create:fluid_pipe
 @@date 2026-11-25
 @@jars creativeengineering creativecommon
 @@sources development/creativeEngineering/members/creativeoxidation/src kubejs/data/creativeengineering/kubejs/creativeoxidation/aging.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+@@code development/creativeEngineering/members/creativeoxidation/src development/creativeEngineering/members/creativeoxidation/build.gradle kubejs/data/creativeengineering/kubejs/creativeoxidation development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js#xidation,splashing,filling kubejs/server_scripts/other/feature_ports.js
+@@owns development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
 @@text
 @@text Creative Engineering 2.0.0 of 2026-11-25 or later with Creative Oxidation P6-P7 (`creativeoxidation` 1.0.0-ce-19.2-03 nested), Creative Common 1.3.0 of 2026-11-25 or later (NCH staged route), `create_oxidized` 0.1.1 gone from `mods/`. Fresh worlds only (P2 state ids). The 34 targets: 32 Create and Create Deco blocks plus Design n' Decor's Copper Light and Large Copper Chain (the other 11 Design n' Decor blocks had no fitting upstream art and were left out). Recipes: `creativeoxidation:createfilling/` and `createsplashing/`, `staged/<namespace>/<path>_<stage>`, `iron/<id>_<stage>`. Fan rows: creative motor, encased fan, a waterlogged chain in the stream, the item 3 blocks on.
 @@table

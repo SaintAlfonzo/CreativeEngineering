@@ -7,6 +7,8 @@
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeCommon
+@@code development/creativeCommon kubejs/data/creativecommon
+@@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java
 @@tier T1
 @@text Creative Common boots with its mixins and script pack, registers its potions and effect, and `/ccswap items` rewrites a merged stack.
 @@text
@@ -74,6 +76,8 @@ reject Unknown or incomplete command
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeEngineering
+@@code development/creativeEngineering kubejs/data/creativeengineering
+@@owns development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/EngineeringMixinPlugin.java development/creativeEngineering/src/main/resources/META-INF/mods.toml development/creativeEngineering/src/main/resources/creativeengineering.mixins.json development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering/CreativeEngineering.java
 @@tier T1
 @@text Creative Engineering boots with its mixins and scripts, registers its items and blocks, carries its recipes and the dragon breathing type, and its blocks place and drop.
 @@text
@@ -137,6 +141,8 @@ expect verb=break .*drops=creativeengineering:steel_plate_block:1
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeEquipment
+@@code development/creativeEquipment kubejs/data/creativeequipment
+@@owns development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/EquipmentMixinPlugin.java development/creativeEquipment/src/main/resources/META-INF/mods.toml development/creativeEquipment/src/main/resources/creativeequipment.mixins.json development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CreativeEquipment.java
 @@tier T1
 @@text Creative Equipment boots with its mixins and scripts, registers its gear with durability and attributes, and carries its recipes and stepstool tag.
 @@text
@@ -190,6 +196,8 @@ expect verb=tag kind=item tag=creativeequipment:stepstools n=16\b
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeMagic
+@@code development/creativeMagic kubejs/data/creativemagic
+@@owns development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/MagicMixinPlugin.java development/creativeMagic/src/main/resources/META-INF/mods.toml development/creativeMagic/src/main/resources/creativemagic.mixins.json development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/CreativeMagic.java
 @@tier T1
 @@archived 2026-12-01
 @@text Creative Magic boots with its mixins and script, carries its recipes, and Flint and Terrasteel lights Dark Fire.
@@ -243,6 +251,8 @@ expect verb=state pos=9018,-60,9010 state="?creativemagic:dark_fire
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeLabels
+@@code development/creativeLabels kubejs/data/creativelabels
+@@owns development/creativeLabels/src/main/java/com/SaintAlfonzo/creativelabels/CLMixinPlugin.java development/creativeLabels/src/main/resources/META-INF/mods.toml development/creativeLabels/src/main/resources/creativelabels.mixins.json development/creativeLabels/src/main/java/com/SaintAlfonzo/creativelabels/CreativeLabels.java
 @@tier T1
 @@text Creative Labels boots with its mixins, registers its items and paper block, has its recipes, and a sticky note places as face paper.
 @@text
@@ -294,6 +304,8 @@ expect verb=state pos=9024,-60,9010 state="?creativelabels:face_paper.* be=creat
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeCompat
+@@code development/creativeCompat kubejs/data/creativecompat config/creativecompat-common.toml#surface development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/items/decor_blocks.js#cardboard
+@@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java
 @@tier T1
 @@text Creative Compat boots with its mixins, scripts, paintings and surface speeds, reloads its config, and its tags and block are in place.
 @@text
@@ -346,6 +358,8 @@ expect verb=state pos=9030,-60,9010 state="?creativeengineering:weathered_cardbo
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeCalendar
+@@code development/creativeCalendar kubejs/data/creativecalendar
+@@owns development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/compat/CalendarMixinPlugin.java development/creativeCalendar/src/main/resources/META-INF/mods.toml development/creativeCalendar/src/main/resources/creativecalendar.mixins.json development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/CreativeCalendar.java
 @@tier T1
 @@archived 2026-12-01
 @@text Creative Calendar boots with time, seasons and crop seasons, `/ccaltime` answers, and the season biome tags are filled.
@@ -393,6 +407,8 @@ expect verb=tag kind=biome tag=creativecalendar:seasons/frozen n=[1-9]
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeDevtools
+@@code development/creativeDevtools kubejs/data/creativedevtools
+@@owns development/creativeDevtools/src/main/resources/META-INF/mods.toml development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java
 @@tier T1
 @@text Creative Devtools boots with its members and scripts, and `/cdevtest`, tick warp, perfBot and `/cdevgen` answer (every other smoke section relies on them).
 @@text
@@ -473,6 +489,8 @@ reject Unknown or incomplete command
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeWorldgen
+@@code development/creativeWorldgen kubejs/data/creativeworldgen
+@@owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/resources/META-INF/mods.toml development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java
 @@tier T1
 @@prep spawn-animals=true
 @@text Creative Worldgen boots with its data packs and members, its commands answer, Mooblooms summon, and its recipes and biome trims are in place.
@@ -539,6 +557,8 @@ expect verb=reg kind=biome regex=\S+ n=1\b
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/creativeDelight
+@@code development/creativeDelight kubejs/data/creativedelight
+@@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java
 @@tier T1
 @@text Creative Delight boots with every member from its own jar, registers its items and recipes, the cooking pot works as a block, and its foods have food values.
 @@text
@@ -615,6 +635,8 @@ expect verb=food item=farmersdelight:tomato_sauce\*1 food=true nutrition=[1-9]
 @@date 2026-11-16
 @@reviewed 2026-11-26
 @@sources development/creativeBrewing
+@@code development/creativeBrewing kubejs/data/creativebrewing
+@@owns development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/compat/CBMixinPlugin.java development/creativeBrewing/src/main/resources/META-INF/mods.toml development/creativeBrewing/src/main/resources/creativebrewing.mixins.json development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/CreativeBrewing.java
 @@tier T1
 @@archived 2026-12-01
 @@text Creative Brewing boots with Vinery and Brewin' from its own jar, brews its potions, carries its recipes, and the keg, wines and potion buckets work.
@@ -685,6 +707,7 @@ expect verb=item item=creativebrewing:potion_bucket class=
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/exposureBackport
+@@code development/exposureBackport
 @@tier T1
 @@archived 2026-12-01
 @@text Exposure Backport boots with its five mods and mixins, registers its items and recipes, and the lightroom places with its inventory.
@@ -737,6 +760,7 @@ expect verb=inv via=\S+ slots=[1-9]\d*
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/backportedPowerGrid
+@@code development/backportedPowerGrid kubejs/server_scripts/other/power_grid.js
 @@tier T1
 @@archived 2026-12-01
 @@prep PGJAR=1
@@ -805,6 +829,7 @@ reject /ERROR\].*\b(powergrid|patryk3211)\b
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/backportedTempad
+@@code development/backportedTempad
 @@tier T1
 @@archived 2026-12-01
 @@text Backported Tempad boots with its translated upstream data, registers its items and recipes, and a metronome places.
@@ -851,6 +876,7 @@ expect verb=state pos=9078,-60,9010 state="?tempad:metronome
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/repackedStorage
+@@code development/repackedStorage kubejs/server_scripts/other/storage_delight.js
 @@tier T1
 @@archived 2026-12-01
 @@text Storage Delight (repackedStorage) boots after Farmer's Delight, registers its cabinets and recipes, and a drawer holds items.
@@ -902,6 +928,7 @@ expect verb=inv slot=0 item=minecraft:apple\*3
 @@date 2026-11-16
 @@reviewed 2026-11-20
 @@sources development/solRaspberryPie
+@@code development/solRaspberryPie defaultconfigs/solraspberrypie/ladder.json
 @@tier T1
 @@text Raspberry Pie boots with its diet ladder and mixins, `/solrp` answers, and its diet log items and recipes are in place.
 @@text

@@ -7,6 +7,8 @@
 @@date 2026-11-04
 @@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativeequipment creativemagic
 @@sources feature_writeup/creative_magic.md feature_writeup/creative_equipment.md
+@@code development/creativeEquipment/src/main development/creativeEquipment/build.gradle kubejs/data/creativeequipment development/creativeMagic/src/main development/creativeMagic/build.gradle kubejs/data/creativemagic kubejs/data/creativecompat/kubejs/tags/curiostags.js kubejs/server_scripts/tags/curiostags.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func development/creativeEngineering/src/main/resources/creativeengineering.mixins.json config/creativeequipment-common.toml
+@@owns development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/EquipmentMixinPlugin.java development/creativeEquipment/src/main/resources/META-INF/mods.toml development/creativeEquipment/src/main/resources/creativeequipment.mixins.json development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQConfig.java development/creativeMagic/src/main/java/com/SaintAlfonzo/creativemagic/MagicMixinPlugin.java development/creativeMagic/src/main/resources/META-INF/mods.toml development/creativeMagic/src/main/resources/creativemagic.mixins.json
 @@text
 @@text Not run. Targets the jars installed 2026-11-04 19:17: `creativeengineering-1.1.09.jar`, `creativemagic-1.0.0.jar`,
 @@text `creativeequipment-1.0.0.jar`, `creativedelight-1.0.0.jar` (clean build, no `creativeengineering/harvest.js`). One save

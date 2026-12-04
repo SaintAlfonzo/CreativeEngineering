@@ -6,6 +6,8 @@
 @@title Pack perf events, 2026-10-26 (TODO `server #9`, perf.md 3.6)
 @@date 2026-10-26
 @@jars creativecommon creativeworldgen
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java#erf development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/perf development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/compat tools/perf/perf_report.py tools/perf/PerfParse.java development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/resources/creativecommon.mixins.json
+@@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java
 @@text
 @@text Needs Creative Common 1.1.03 rebuilt 2026-10-26 (the perf mixins) and the server booted with the recording, which
 @@text `scratch_server.sh setup` now adds by itself (2026-10-28; `/cdevperf dump` still works, its window is the whole boot). Grep `latest.log` for

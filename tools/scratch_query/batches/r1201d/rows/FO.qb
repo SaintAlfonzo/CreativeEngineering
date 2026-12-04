@@ -6,6 +6,8 @@
 @@title Deep scan 2026-11-02: food, cooking and farming rows with no test
 @@date 2026-11-02
 @@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic storagedelight
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/resources/data development/creativeDelight/src/main/resources/creativedelight kubejs/data/creativedelight development/creativeDelight/members development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/SpoutGunFarmland.java kubejs/data/creativecompat/kubejs/tags development/repackedStorage/src kubejs/generation_scripts/food kubejs/generation_scripts/stacks kubejs/startup_scripts/changes/stack_sizes.js kubejs/startup_scripts/removed kubejs/server_scripts/other/storage_delight.js kubejs/server_scripts/cooking development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment/func defaultconfigs/solapplepie-server.toml config/quark-common.toml
+@@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 @@text
 @@text Written by the 2026-11-02 night docs deep scan of the cooking, food and farming TODO rows and writeups: every built feature in that scope whose S (or C) tier was open and that had no queue row. Each subsection names its writeup, TODO row and target jar; the IDs are already in the writeups and the TODO Writeup cells. Server rows (SQ-) fit group A unless the row says otherwise; client rows (CQ-) wait for the client round (owner pin at the top). Not in the r1102b scope.
 @@text

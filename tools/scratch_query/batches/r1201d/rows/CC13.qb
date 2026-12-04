@@ -7,6 +7,8 @@
 @@date 2026-11-22
 @@jars creativecommon
 @@sources feature_writeup/plans_archive/plan_cc_publish_1_3.md feature_writeup/creative_engineering.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/config development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/effect development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonClientConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompoundEffectTooltip.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/composter development/creativeDelight/src/main/resources/assets/creativedelight/blockstates development/creativeDelight/src/main/resources/assets/creativedelight/models development/creativeDelight/src/main/resources/assets/creativedelight/textures
+@@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonClientConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java
 @@tier T3
 @@text
 @@text Run block for the 1.3.0 upload: each set reruns existing rows on `development/creativeCommon/build/libs/creativecommon-1.3.0.jar`

@@ -6,6 +6,7 @@
 @@title SQ-BREED Animal breeding and bee flower audit, 2026-11-10 ([breeding_audit.md](../breeding_audit.md) section 7; TODO `mobs/tweaks #14`, `mobs/bees #1`)
 @@date 2026-11-10
 @@sources feature_writeup/breeding_audit.md kubejs/server_scripts/tags/flower_tags.js kubejs/server_scripts/tags/animal_tags.js
+@@code kubejs/server_scripts/tags/flower_tags.js kubejs/server_scripts/tags/animal_tags.js development/creativeDelight/src/main/resources/kubejs_startup/farmersdelight/cat_food.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/cats development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mobs development/creativeDelight/members/hearth/src/main/java/com/SaintAlfonzo/creativedelight/hearth/event development/creativeDelight/members/hearth/src/main/java/com/SaintAlfonzo/creativedelight/hearth/crow development/creativeDelight/members/fungi/src/main/java development/creativeWorldgen/members/mooblooms/src/main/java tools/breeding_audit.py development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/BreedingPagesJEI.java
 @@archived 2026-12-01
 @@prep A: spawn-animals=true
 @@text
@@ -101,6 +102,7 @@ look bee positions change between the readings (the bees move); a carrot-hive be
 @@title SQ-BREED flower tag cascade fix, 2026-11-16 ([plan_small_fixes_1116.md](../plan_small_fixes_1116.md) P7; [breeding_audit.md](../breeding_audit.md) section 8 last row; TODO `mobs/bees #4`)
 @@date 2026-11-16
 @@sources feature_writeup/breeding_audit.md kubejs/server_scripts/tags/animal_tags.js
+@@code kubejs/server_scripts/tags/flower_tags.js kubejs/server_scripts/tags/animal_tags.js kubejs/data/creativecompat/kubejs/tags/misctags.js kubejs/data/creativeworldgen/kubejs/tags/blocktags.js kubejs/data/creativeworldgen/kubejs/worldgen/ground_match.js
 @@archived 2026-12-01
 @@text
 @@text Targets the instance's `kubejs/server_scripts/tags/animal_tags.js` as of 2026-11-16 (`/reload`). Group A. Rerun SQ-RDB-02 beside it.

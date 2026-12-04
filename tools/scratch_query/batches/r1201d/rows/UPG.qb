@@ -9,6 +9,8 @@
 @@reviewed 2026-11-24
 @@jars creativecommon creativecompat creativedelight creativeequipment creativemagic creativelabels creativeworldgen
 @@sources feature_writeup/plans_archive/plan_rowfix_r1118.md feature_writeup/namespace_move.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/resources/data development/creativeBrewing/src/main/resources/data/creativebrewing/swaps development/creativeCompat/src/main/resources/data/creativecompat/swaps development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeEngineering/src/main/resources/data/creativeengineering/swaps development/creativeEquipment/src/main/resources/data/creativeequipment/swaps development/creativeLabels/src/main/resources/data/creativelabels/swaps development/creativeMagic/src/main/resources/data/creativemagic/swaps development/creativeWorldgen/src/main/resources/data/creativeworldgen/swaps development/exposureBackport/src/extras/resources/data/exposureextras/swaps development/creativeDelight/members development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/paintings development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/DimensionMove.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/LegacyIds.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap development/creativeWorldgen/members development/creativeLabels/src/main/java/com/SaintAlfonzo/creativelabels development/creativeBrewing/members/vinery/src development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CreativeWorldgen.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/ImmersivePaintingMotiveAliasMixin.java kubejs/generation_scripts/worldgen/biome_config.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SwapCapabilityKeysMixin.java
+@@owns development/creativeLabels/src/main/java/com/SaintAlfonzo/creativelabels/CLConfig.java
 @@tier T3
 @@modset release_1202
 @@prep spawn-animals=true
@@ -369,6 +371,7 @@ look RECORD: locate answer and distance from 3000 3000; flesh present in the new
 @@reviewed 2026-11-20
 @@jars creativecommon creativedelight
 @@sources feature_writeup/old_plans_need_execute/plan_cd_namespace.md feature_writeup/plans_archive/plan_rowfix_r1118.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeDelight/src/main/resources/data development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight tools/cd_namespace_ids.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/SwapCapabilityKeysMixin.java
 @@tier T3
 @@modset release_1202
 @@prep run python3 "$INST/tools/scratch_query/update_sim.py" --base-only

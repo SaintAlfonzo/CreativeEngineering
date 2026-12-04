@@ -6,6 +6,8 @@
 @@title SQ-CDJ7 Creative Delight member open rows, 2026-11-03 (CD and Creative Brewing jars installed 2026-11-03 00:08)
 @@date 2026-11-03
 @@jars creativecommon creativedelight
+@@code development/creativeDelight/members development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/resources/data development/creativeDelight/src/main/resources/packs development/creativeDelight/src/main/resources/creativedelight kubejs/data/creativedelight kubejs/generation_scripts/food development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/trader kubejs/data/creativecommon/kubejs/_lib config/creativedelight-common.toml#maxFlavors,grilled development/creativeEngineering/src/main/resources/kubejs_startup/creativeengineering/changes/transition_items.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting kubejs/data/creativecompat/kubejs/tags/melting_tags.js kubejs/server_scripts/tags/blocktags.js
+@@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 @@text
 @@text Not run. Needs a full restart on the installed jars. After boot: `/dumpall`, `/cdevgen food_families` (skewer family), then
 @@text `/dumpfood` and `tools/gen_can_types.py` (gilded cans), `/dumpcompost` (SQ-CDF-08). Writeups: barbeques_delight.md 4.5,

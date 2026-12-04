@@ -11720,6 +11720,8 @@ look FD tab holds the pips and the cans (HNH-34); can tier names, "Area: NxN" an
 @@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic powergrid
 @@sources feature_writeup/old_plans_need_execute/plan_bugfix_1114.md
 @@reviewed 2026-11-20
+@@code development/creativeDelight/members/hearth/src development/creativeDelight/members/barbeques/src development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/salt development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/food development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin kubejs/generation_scripts/food/placed_food_slices.json development/creativeDelight/src/main/resources/data development/creativeDelight/src/main/resources/creativedelight development/creativeDelight/src/main/resources/kubejs_startup/creativedelight development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/block_dict.js#salt kubejs/assets/creativedelight/kubejs
+@@owns development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/block_dict.js
 @@prep spawn-animals=true difficulty=normal
 @@prep toml hearthandharvest-common.toml salt saltLickInterval 200
 @@prep toml hearthandharvest-common.toml salt saltSearchInterval 20

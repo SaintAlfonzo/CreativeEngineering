@@ -7,6 +7,8 @@
 @@date 2026-11-01
 @@jars creativecommon creativedelight
 @@sources feature_writeup/creative_delight.md
+@@code development/creativeDelight/src/main development/creativeDelight/members development/creativeDelight/build.gradle kubejs/data/creativedelight kubejs/data/fruitsdelight/loot_tables/blocks/lemon_tree.json development/creativeEngineering/src/main/resources/creativeengineering.mixins.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/RemainderView.java
+@@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CDMixinPlugin.java development/creativeDelight/src/main/resources/META-INF/mods.toml development/creativeDelight/src/main/resources/creativedelight.mixins.json development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeEngineering/src/main/resources/creativeengineering.mixins.json
 @@archived 2026-12-01
 @@prep A: spawn-animals=true
 @@text

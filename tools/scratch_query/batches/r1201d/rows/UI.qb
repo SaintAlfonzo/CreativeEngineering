@@ -5,6 +5,7 @@
 @@section 1
 @@title UI renames, names and Kettle bar, 2026-10-30
 @@date 2026-10-30
+@@code kubejs/client_scripts kubejs/generation_scripts/names kubejs/assets/creativedelight/kubejs kubejs/assets/creativecompat/kubejs development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin/farmersrespite development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/jei development/creativeDelight/members/veggies/src/main/resources/assets development/creativeDelight/members/ends/src/main/resources/assets development/creativeDelight/members/vintage/src
 @@text
 @@table
 ## CQ-UI-01 | renamed items (hotbar name popup)

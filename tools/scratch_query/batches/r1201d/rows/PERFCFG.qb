@@ -7,6 +7,7 @@
 @@date 2026-10-27
 @@jars creativecommon creativeworldgen
 @@sources feature_writeup/perf.md
+@@code config/DistantHorizons.toml config/modernfix-mixins.properties
 @@text
 @@text Config `DistantHorizons.toml` (threads 1, both request distances 256) and ModernFix 5.18.1 in `mods/` (mod_sides row
 @@text added). Group A. Copy `config/DistantHorizons.toml` and the ModernFix jar into the scratch dirs. Create Deco, Immersive

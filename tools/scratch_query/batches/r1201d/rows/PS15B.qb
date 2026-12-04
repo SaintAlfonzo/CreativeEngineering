@@ -1087,6 +1087,8 @@ look tick_field and tick_web_cube medians under 1000; the two _recount rows pres
 @@date 2026-11-17
 @@jars creativecompat
 @@sources feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md feature_writeup/plans_archive/plan_passthrough.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface kubejs/data/creativecompat/kubejs/tags/passthrough_tags.js development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#snow,horn
+@@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 @@text
 @@text Lane P of plan_post_scratch_1115.md G11: Creative Compat build/libs, not installed. Headless: `tools/test_passthrough.sh`
 @@text ALL 306 OK. Group A superflat: ground top -61, stand at -60. Defaults under test: `[surface.passthrough.layers]`

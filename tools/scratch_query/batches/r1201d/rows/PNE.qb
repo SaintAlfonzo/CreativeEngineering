@@ -7,6 +7,8 @@
 @@date 2026-11-07
 @@jars creativecommon creativeworldgen
 @@sources feature_writeup/perf.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/DhNoGenerationMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DhDimensions.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/DhDimensionView.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/LogSpamFilter.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java#DhNoGeneration development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonServerConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonColorUtilMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/mixin/SeasonBiomeConfigMixin.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/SeasonAnswers.java development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar/seasons/SeasonTypes.java
+@@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java
 @@text
 @@table
 ## CQ-PNE-01

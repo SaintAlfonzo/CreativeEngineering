@@ -7,6 +7,7 @@
 @@date 2026-11-12
 @@jars powergrid
 @@sources feature_writeup/power_grid.md feature_writeup/energy_advanced.md
+@@code development/backportedPowerGrid/src/main/java config/powergrid-common.toml
 @@prep PGJAR=jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-20.jar
 @@text
 @@text **Refreshed 2026-11-13 for the P2 build** (was held until a port existed): jar `jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-03.jar` (port phase 2: creative

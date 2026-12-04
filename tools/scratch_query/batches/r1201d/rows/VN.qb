@@ -7,6 +7,7 @@
 @@date 2026-11-16
 @@jars creativebrewing
 @@sources feature_writeup/vinery.md development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/legacy/block/LegacyLatticeStemBlock.java
+@@code development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/core/block development/creativeBrewing/members/vinery/src/main/java/net/satisfy/vinery/legacy
 @@text
 @@text Targets the Creative Brewing jar installed 2026-11-16. Group A superflat; lattices on the south face of a stone column, nothing below them.
 @@text

@@ -5,6 +5,7 @@
 @@section 1
 @@title SQ-OB Owner batch of easy rows, 2026-11-09 (TODO `food/seasoning #24`, `largecontent/mod-additions #54`, `#56`, `#62`, `gameplay/tnt-and-portal #26`, `ui/tooltips #15`, `farming/crops #47`, `#48`, `baking/baked-goods #41`, `dishes/ingredients #43`, `dishes/meals #63`, `#64`, `mobs/tweaks #24`)
 @@date 2026-11-09
+@@code config/breedablekillerrabbit.json5 development/creativeDelight/src/main/resources/kubejs_startup kubejs/data/creativedelight/kubejs development/creativeDelight/src/main/resources/data development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/bucket development/creativeDelight/members/hearth/src development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib kubejs/data/creativecompat/kubejs/tags kubejs/server_scripts/tags kubejs/startup_scripts/removed kubejs/generation_scripts/names kubejs/client_scripts kubejs/generation_scripts/food kubejs/assets/creativedelight/kubejs kubejs/startup_scripts/jei
 @@text
 @@text Targets the rebuilt Creative Common, Creative Delight and Creative Compat jars (built 2026-11-09, not installed because the game was running) and the edited `breedablekillerrabbit.json5`.
 @@text

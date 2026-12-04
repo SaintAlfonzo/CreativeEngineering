@@ -404,6 +404,7 @@ look the recipes summary line (n=) is above 0 or says why S&D builds its mixer c
 @@date 2026-11-21
 @@jars creativecommon creativedelight
 @@sources feature_writeup/recipes_engineering.md feature_writeup/creative_delight_drinks.md development/creativeDelight/src/main/resources/assets/creativedelight
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/bucket development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/fluids.js development/creativeDelight/src/main/resources/assets/creativedelight kubejs/data/creativedelight/kubejs/creativedelight/milk.js
 @@text
 @@text Client (instance mods, capture driver). Textures are human art or the owner's tools only (sources.csv rows); the looks go to the owner as shots.
 @@text

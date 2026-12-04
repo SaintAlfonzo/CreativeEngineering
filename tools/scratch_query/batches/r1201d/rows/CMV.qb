@@ -7,6 +7,8 @@
 @@date 2026-11-05
 @@jars creativecommon creativeengineering
 @@sources feature_writeup/creative_engineering.md
+@@code development/creativeCommon/src/main development/creativeCommon/build.gradle kubejs/data/creativecommon config/creativecommon-common.toml
+@@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
 @@text
 @@text Not run. Built and installed 2026-11-05 23:40 (`mods/creativecommon-1.1.0.jar`). Offline: every `MOD_RANGE` entry holds
 @@text the installed version and excludes its upper bound. SQ-CMV-02/03 need a throwaway server folder with a reduced mod list.

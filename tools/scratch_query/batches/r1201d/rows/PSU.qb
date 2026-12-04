@@ -7,6 +7,8 @@
 @@date 2026-11-02
 @@jars creativecalendar creativecommon creativedelight creativeworldgen
 @@sources feature_writeup/old_plans_need_execute/plan_food_cooking_batch.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight development/creativeDelight/src/main/resources/kubejs_startup development/creativeDelight/src/main/resources/data development/creativeDelight/src/main/resources/creativedelight kubejs/data/creativedelight development/creativeDelight/members development/creativeCalendar/src/main/java/com/SaintAlfonzo/creativecalendar kubejs/data/creativecalendar/kubejs development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen development/creativeWorldgen/members/babymobs/src development/creativeWorldgen/src/main/resources/data kubejs/data/creativeworldgen/kubejs development/creativeBrewing/src/main/resources/kubejs_startup kubejs/data/creativebrewing/kubejs kubejs/assets/creativebrewing/kubejs development/creativeBrewing/src/main/java/com/SaintAlfonzo/creativebrewing/potion kubejs/generation_scripts/worldgen kubejs/generation_scripts/food kubejs/startup_scripts/removed kubejs/server_scripts development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin kubejs/data/creativecompat/kubejs/tags kubejs/data/creativeloot/kubejs tools/nether_worldgen_scan.py kubejs/data/upgrade_aquatic config/babymobs-common.toml kubejs/data/creativeequipment/kubejs/tags/equipmenttags.js tools/check_worldgen_json.py tools/block_census.py
+@@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java
 @@prep A: difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true spawn-protection=16
 @@prep A: toml creativedelight-common.toml stem_fruit secondFruitMinutes 0
 @@prep A: toml creativedelight-common.toml stem_fruit thirdFruitMinutes 0
@@ -3079,6 +3081,7 @@ look each SelectedItem line after a pickup shows the block's item (pot items car
 @@date 2026-11-21
 @@jars creativedelight
 @@sources feature_writeup/kitchen.md development/creativeDelight/members/farmers/src/main/resources/assets/farmersdelight/models/block
+@@code development/creativeDelight/members/farmers/src/main/resources/assets/farmersdelight development/creativeDelight/members/farmers/src/main/java/com/SaintAlfonzo/creativedelight/farmers/FDBackportRegistry.java#utting
 @@text
 @@text Targets the Creative Delight jar of 2026-11-21: the three boards use `farmersdelight:block/stone_cutting_board` (FD's board model, every face reading the vanilla `polished_<stone>` texture with UVs inside 1..15); the derived PNGs are gone. Replaces the art half of CQ-FCB-02 for the boards.
 @@text

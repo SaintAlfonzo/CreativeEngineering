@@ -6,6 +6,7 @@
 @@title SQ-STK Stack size policy gaps, 2026-11-01 ([briefs/food_stack-sizes.md](../briefs/food_stack-sizes.md), TODO `food/stack-sizes #1`)
 @@date 2026-11-01
 @@sources feature_writeup/briefs/food_stack-sizes.md
+@@code kubejs/startup_scripts/changes/stack_sizes.js kubejs/generation_scripts/stacks/stack_sizes.json tools/gen_stack_sizes.py tools/stack_sizes.py development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib kubejs/data/creativedelight/kubejs/farmersdelight/recipes.js kubejs/data/creativedelight/kubejs/vintagedelight/recipes.js kubejs/data/creativedelight/kubejs/fruitsdelight
 @@text
 @@text Needs `kubejs/generation_scripts/stacks/stack_sizes.json` from this tree (1398 entries since 2026-11-11; 1341 on 2026-11-01). Startup data: full
 @@text restart. Group A.

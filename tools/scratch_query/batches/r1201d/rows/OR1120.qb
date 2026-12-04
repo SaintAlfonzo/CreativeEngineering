@@ -55,6 +55,8 @@ look one dough line before G2, none after; no parse error
 @@date 2026-11-20
 @@jars creativecommon
 @@sources feature_writeup/jei_coverage.md development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/OrphanTabs.java tools/jei_world/tab_drops.py kubejs/assets/creativecommon/jei_world/jar_storage/generated.json
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/util/OrphanTabs.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ItemOrphanTabMixin.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java#creative_menu,rphan development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/jei/world tools/gen_jei_world.py tools/jei_world/tab_drops.py kubejs/assets/creativecommon/jei_world/jar_storage kubejs/startup_scripts/removed/removed_items.js
+@@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
 @@text
 @@text Targets the Creative Common jar installed 2026-11-20 (phase G1). Client, full pack.
 @@text
@@ -363,6 +365,8 @@ count \[c3\] .*craft: no recipe == 1
 @@date 2026-11-21
 @@jars creativecommon creativeequipment
 @@sources feature_writeup/gear_tuning.md development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQConfig.java kubejs/data/creativeequipment/kubejs/equipment/end_gear.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
+@@code development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQConfig.java kubejs/data/creativeequipment/kubejs/equipment/end_gear.js development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js#cfg,reachMb,reachPotionMb development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment config/creativeequipment-common.toml
+@@owns development/creativeEquipment/src/main/java/com/SaintAlfonzo/creativeequipment/CEQConfig.java development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func/neoCraftHelper.js
 @@text
 @@text Targets the Creative Equipment jar installed 2026-11-21 (phase G4). Full pack, group A superflat, the instance's
 @@text `config/creativeequipment-common.toml` (it carries the new `[crafting.*]` sections at their defaults).

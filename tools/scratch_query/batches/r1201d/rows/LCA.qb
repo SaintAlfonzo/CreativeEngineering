@@ -7,6 +7,7 @@
 @@date 2026-11-05
 @@jars creativecommon creativedelight
 @@sources feature_writeup/creative_delight.md feature_writeup/creative_brewing.md
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/art development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/cookingforblockheads development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/compat/CompartmentPacks.java development/creativeDelight/src/main/resources/assets/creativedelight development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/GuiEffectIconMixin.java development/creativeDelight/src/main/resources/packs/incubation tools/gen_cfb_racks.py
 @@text
 @@text Not run. Built 2026-11-05 (Creative Delight 1.1.0 00:21, Creative Brewing 1.0.0), NOT installed. Offline check passed:
 @@text the Java recipes reproduce 66 of the 68 removed PNGs byte for byte from the installed jars (scratch harness; the two

@@ -7,6 +7,7 @@
 @@date 2026-11-20
 @@jars creativedelight
 @@sources kubejs/data/miners_delight/loot_tables/blocks/potted_gossypium.json
+@@code kubejs/data/miners_delight/loot_tables/blocks/potted_gossypium.json development/creativeDelight/members/miners/src/main/java/com/sammy/minersdelight/registry/MDBlocks.java#gossypium
 @@text
 @@text Pack data file only (`kubejs/data/miners_delight/`); `/reload` or a plain boot. Any world.
 @@text

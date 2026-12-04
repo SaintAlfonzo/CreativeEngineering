@@ -6,6 +6,7 @@
 @@title Creative Delight food batch, 2026-10-25 (TODO rows in each ID's writeup column)
 @@date 2026-10-25
 @@jars creativecommon creativedelight
+@@code development/creativeDelight/src/main/resources/kubejs_startup kubejs/data/creativedelight/kubejs development/creativeDelight/src/main/resources/data development/creativeDelight/members/miners/src development/creativeDelight/members/oceanic/src development/creativeDelight/members/rustic/src development/creativeDelight/members/veggies/src development/creativeDelight/members/vintage/src development/creativeDelight/src/main/resources/assets/creativedelight/textures development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/loot development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/mixin kubejs/data/supplementaries/moonlight kubejs/data/creativeloot/kubejs/loot kubejs/generation_scripts/food development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib
 @@text
 @@text Needs the Creative Delight jar built 2026-10-25 22:48 (installed in `mods/`). Startup changes (new items, removed items,
 @@text the merge): restart. Then `/dumpfood`, `/cdevgen run` the can generator, restart again for the can changes.

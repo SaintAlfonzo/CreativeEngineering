@@ -7,6 +7,7 @@
 @@date 2026-10-28
 @@jars creativecommon creativedelight
 @@sources feature_writeup/item_merges.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/resources/kubejs_startup/creativecommon kubejs/data/creativecommon/kubejs/effects development/creativeDelight/src/main/resources/data development/creativeDelight/src/main/resources/kubejs_startup kubejs/data/creativedelight/kubejs kubejs/data/creativedelight/worldgen development/creativeDelight/members/salt/src development/creativeDelight/members/vintage/src development/creativeEquipment/src/main/resources/kubejs_startup/creativeequipment development/creativeBrewing/src/main/resources/kubejs_startup/creativebrewing/potions.js kubejs/server_scripts/other/item_merges.js kubejs/startup_scripts/removed
 @@text
 @@text Install the Creative Common 1.1.03 and Creative Delight jars of 2026-10-28 00:00 first (both in `mods/`). Creative Delight must be rebuilt and installed again first: `pneumaticcraft/recipes.js` (sourdough cut to 3 Bread, 18:03) is newer than the installed jar (18:01). Server checks; the
 @@text names, JEI and wild-patch looks are MG-39 to MG-44 in game.
@@ -709,6 +710,7 @@ reject \[cdevtest\] .*done=0
 @@reviewed 2026-11-24
 @@jars creativecommon creativecompat creativedelight
 @@sources feature_writeup/composting.md development/creativeDelight/src/main/resources/assets/creativedelight
+@@code development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/farm/composter development/creativeDelight/src/main/resources/assets/creativedelight development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/WthitStateLines.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/StateLines.java
 @@text
 @@table
 ## CQ-CM-37 | Polymorph: one wood's slabs offer its composter first, then vanilla's; mixed slabs and a lone wood composter give vanilla's

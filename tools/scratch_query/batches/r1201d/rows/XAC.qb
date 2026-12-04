@@ -7,6 +7,8 @@
 @@date 2026-11-07
 @@jars creativecommon creativeworldgen
 @@sources feature_writeup/perf.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/XaeroAtlasColourMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java#Xaero development/creativeCompat/src/main/resources/creativecompat.mixins.json#Xaero
+@@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/resources/creativecompat.mixins.json
 @@text
 @@table
 ## CQ-XAC-01

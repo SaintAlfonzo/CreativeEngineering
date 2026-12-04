@@ -878,6 +878,7 @@ look the macro reply lines; the pinned id in the settings reply
 @@date 2026-11-18
 @@jars tempad
 @@sources development/backportedTempad/PORT_NOTES.md
+@@code development/backportedTempad/src/main/java/earth/terrarium/tempad/common/items development/backportedTempad/src/main/java/earth/terrarium/tempad/common/data development/backportedTempad/src/main/java/earth/terrarium/tempad/common/registries development/backportedTempad/src/main/java/earth/terrarium/tempad/common/config development/backportedTempad/src/main/java/earth/terrarium/tempad/common/utils
 @@text
 @@text Same setup as section 3 (donor in `tempad_upstream/`, `ztp_probe.js` copied in, bot `qa`).
 @@text

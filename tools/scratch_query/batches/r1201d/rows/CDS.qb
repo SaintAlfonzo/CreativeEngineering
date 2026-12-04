@@ -7,6 +7,7 @@
 @@date 2026-11-01
 @@reviewed 2026-11-26
 @@sources feature_writeup/creative_split.md
+@@code development/creativeDelight/src/main/resources/kubejs_startup/creativedelight kubejs/data/creativedelight/kubejs/creativedelight kubejs/data/creativedelight/kubejs/farmersdelight kubejs/data/creativedelight/kubejs/salt development/creativeDelight/src/main/resources/data development/creativeDelight/members/oceanic/src kubejs/data/creativeequipment/kubejs/other/harvest.js kubejs/data/creativeequipment/kubejs/tags
 @@text
 @@text Run 2026-11-01 (rcs234, [scratch_run_2026-11-01.md](scratch_run_2026-11-01.md) 7): SQ-CDS-01 (server half) to -04 PASS (tags compared with `tools/scratch_query/tag_diff.py`). Client rows open.
 @@text

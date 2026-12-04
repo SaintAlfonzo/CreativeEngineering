@@ -7,6 +7,8 @@
 @@date 2026-11-10
 @@jars creativecompat creativedevtools
 @@sources feature_writeup/blockrunner.md
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/SinkingRender.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/surface/SurfaceLayers.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CameraSinkMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/EntitySinkRenderMixin.java kubejs/data/creativecompat/kubejs/tags/blocktags.js#sink development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java#inking,depthPixels
+@@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 @@text
 @@text Needs the 2026-11-10 Creative Compat jar in `mods/`. Client only (rendering); default `[surface.sinking] depthPixels = 2`, raise to 8 to see it easily.
 @@text

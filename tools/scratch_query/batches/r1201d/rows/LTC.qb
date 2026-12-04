@@ -6,6 +6,8 @@
 @@title CQ-LTC Loading tip bar settings moved to a per-client file, 10 s default, 2026-11-08 ([loading_tips.md](../loading_tips.md))
 @@date 2026-11-08
 @@sources feature_writeup/loading_tips.md
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/loadingtips development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonClientConfig.java#loading,cycle development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java#CommonClientConfig config/creativecommon-client.toml
+@@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonClientConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java
 @@text
 @@text Not run. Common built 2026-11-08, needs the game closed to go into CEPortTesting. Keys in `config/creativecommon-client.toml`, no longer in `creativecommon-common.toml`, so CQ-LTP-04 and -06 edit that file.
 @@text

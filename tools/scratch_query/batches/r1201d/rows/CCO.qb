@@ -7,6 +7,8 @@
 @@date 2026-11-07
 @@jars creativecommon creativeengineering
 @@sources feature_writeup/creative_engineering.md
+@@code development/creativeCommon/src/main development/creativeCommon/build.gradle kubejs/data/creativecommon development/creativeLoot/src/main/java/com/SaintAlfonzo/creativeloot/mixin/WanderingTraderTradesMixin.java config/creativecommon-common.toml
+@@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
 @@modset cc_only full
 @@text
 @@text Not run. Targets the newest `development/creativeCommon/build/libs/creativecommon-*.jar` (prep_srv.sh swaps it in when newer than `mods/`).

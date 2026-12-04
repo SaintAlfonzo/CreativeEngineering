@@ -4,6 +4,8 @@
 
 @@section 1
 @@title SQ-CWG Creative Worldgen carve, 2026-11-02 ([creative_worldgen.md](../creative_worldgen.md) 5, TODO `creativesplit/worldgen #8`)
+@@code development/creativeWorldgen/src/main development/creativeWorldgen/members development/creativeWorldgen/build.gradle kubejs/data/creativeworldgen kubejs/generation_scripts/worldgen tools/build_deploy.py
+@@owns development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/WorldgenMixinPlugin.java development/creativeWorldgen/src/main/resources/META-INF/mods.toml development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/CWGConfig.java
 @@phase worldgen
 @@date 2026-11-02
 @@jars creativecommon creativeworldgen

@@ -8,6 +8,8 @@
 @@reviewed 2026-11-17
 @@jars creativelabels creativedelight creativecompat
 @@sources development/creativeLabels/src/main/resources/assets/creativelabels/lang/en_us.json development/creativeDelight/src/main/resources/assets/creativedelight/lang/en_us.json development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json
+@@code development/creativeLabels/src/main/resources/assets/creativelabels/lang/en_us.json development/creativeLabels/src/main/java/com/SaintAlfonzo/creativelabels/item
+@@owns development/creativeLabels/src/main/resources/assets/creativelabels/lang/en_us.json
 @@text
 @@text Needs the Labels, Delight and Compat jars rebuilt after 2026-11-17 (the lang values changed in source only; P5 rebuilds every jar).
 @@table
@@ -39,6 +41,8 @@ expect READ tooltip_text creativelabels:eraser \d+: .*Right-click a labeled item
 @@reviewed 2026-11-17
 @@jars creativecommon
 @@sources development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java kubejs/client_scripts/tooltips.js
+@@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java#paletteDemo,ooltip kubejs/client_scripts/tooltips.js kubejs/assets/creativecommon/kubejs config/creativecommon-common.toml#paletteDemo
+@@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
 @@text
 @@text `[tooltips] paletteDemo` in `creativecommon-common.toml` (default false; the owner's config sets true until TODO `tooling/design-rules #4`). Read when the client scripts load, so each value needs its own client boot. Needs the Creative Common jar of 2026-11-17 or later.
 @@table
@@ -75,6 +79,8 @@ look the three names and the chest title as the pass says; textures unchanged
 @@reviewed 2026-11-29
 @@jars creativecompat
 @@sources development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WthitItemModNameMixin.java
+@@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/WthitItemModNameMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java#WthitItemModName development/creativeCompat/src/main/resources/creativecompat.mixins.json#WthitItemModName
+@@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/resources/creativecompat.mixins.json
 @@text
 @@text WTHIT and Mod Name Tooltip both appended the mod name; a line added between them (Pottable, Supplementaries' Placeable) left two names. Needs the Creative Compat jar of 2026-11-29 or later.
 @@table
