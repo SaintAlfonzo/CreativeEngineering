@@ -6,7 +6,7 @@
 @@title SQ-CBC Creative Brewing chain, round 3: NCH failures, incomplete items, absent-mods summary, 2026-11-06 ([plan_cb_publish.md](../plan_cb_publish.md) 15, TODO `creativebrewing/publish #9`)
 @@date 2026-11-06
 @@jars creativebrewing creativecommon creativedelight
-@@sources feature_writeup/plan_cb_publish.md
+@@sources feature_writeup/old_plans_need_execute/plan_cb_publish.md
 @@modset port_chain chain +creativedevtools-*.jar
 @@text
 @@text Not run. Follows r1106cbb ([scratch_run_2026-11-06.md](scratch_run_2026-11-06.md) 3, open issues 2.2 #2 to #4). Needs the

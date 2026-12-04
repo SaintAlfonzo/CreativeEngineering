@@ -7,7 +7,7 @@
 @@phase worldgen
 @@date 2026-11-02
 @@jars creativecommon creativedelight
-@@sources feature_writeup/plan_creative_delight.md feature_writeup/testing/scratch_run_2026-11-02.md
+@@sources feature_writeup/old_plans_need_execute/plan_creative_delight.md feature_writeup/testing/scratch_run_2026-11-02.md
 @@prep B: spawn-animals=true
 @@prep B: run mkdir -p kubejs/data/zztest/dimension && printf '%s' '{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","settings":"minecraft:overworld","biome_source":{"type":"minecraft:fixed","biome":"minecraft:mushroom_fields"}}}' > kubejs/data/zztest/dimension/mushroom.json
 @@text

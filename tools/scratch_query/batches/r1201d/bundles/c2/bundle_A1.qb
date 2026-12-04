@@ -147,7 +147,7 @@ look old note and label keep text/colour (same data as boot 0); new note placed
 @pass loot gives end stone; id in the mineable tag; "Test passed"
 @fails `hearthandharvest/tags.js` (`b.tilled_end_stone`, endercrop guard)
 @jars creativedelight powergrid
-@sources feature_writeup/plan_bugfix_1114.md feature_writeup/hearth_and_harvest.md
+@sources feature_writeup/old_plans_need_execute/plan_bugfix_1114.md feature_writeup/hearth_and_harvest.md
 @tier T2
 @reviewed 2026-11-26
 > forceload add 608 512 639 527
@@ -175,7 +175,7 @@ reject \[cdevtest\] verb=\S+ done=0
 @pass the fill/empty part as before; basin slots stay empty after the bucket, the dirt and the hopper (bot still holds them, hopper keeps them)
 @fails `StompingInputs.accepts`, `StompingBasinBlockEntity.insert` and `Items.isItemValid`
 @jars creativedelight powergrid
-@sources feature_writeup/plan_bugfix_1114.md feature_writeup/hearth_and_harvest.md
+@sources feature_writeup/old_plans_need_execute/plan_bugfix_1114.md feature_writeup/hearth_and_harvest.md
 @tier T2
 @reviewed 2026-11-26
 # self-contained since r1118 (rowfix-1, 2026-11-18): bot spawn from r1115 p5_a1 P5-setup
@@ -376,7 +376,7 @@ look rows/SQ-PF-02.shell.txt: ticks, a row per dimension, handlers as <script pa
 @pass End state only: `[effects]` and `[magic_resistance]` in the Common file with the edited values; `[copper_poisoning]` in the Equipment file; CB's file keeps `[members]`, `[alcohol]` only. The carry-over itself (its `[swaps] config sections ... merged` line) is not testable here: the scratch server copies the already-migrated `config/`, and the migration shipped in 1.2.00 and has run on both machines (owner, 2026-11-18, the ruling that superseded SQ-CAL-09 and SQ-CBJ4-02)
 @fails a section missing from Common or Equipment, or still in CB's file: the 1.2.00 migration result was lost (compare with `configs_edited/root_config/`)
 @jars creativebrewing creativecommon creativedelight creativeequipment
-@sources feature_writeup/plan_cb_polish.md
+@sources feature_writeup/plans_archive/plan_cb_polish.md
 @tier T2
 @reviewed 2026-11-30
 @from batches/r1106cbp/p8_full_new.qb
@@ -534,7 +534,7 @@ look the cooked skewer entry shows Seasonings ["barbequesdelight:grilled"]; eati
 @fails `#creativecompat:melting/salt` empty (`melting_tags.js`, `has('salt')`); snow block and powder snow not melting: `[melting] random ticks on for N extra blocks` missing or N < 4 (`extraRandomTickBlocks`)
 @from batches/r1115/p3_a1.qb
 @jars creativebrewing creativecommon creativecompat creativedelight powergrid
-@sources feature_writeup/melting.md feature_writeup/plan_bugfix_1114.md
+@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_bugfix_1114.md
 @tier T2
 # self-contained since r1118 R2 (2026-11-18): setup and build from r1115 p3_a1.qb P3-00 / P3-01 (not migrated);
 # bot m3 keeps the area random-ticking (no player near = no random ticks); the retired zmelt probe is not used

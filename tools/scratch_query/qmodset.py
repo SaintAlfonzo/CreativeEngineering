@@ -460,10 +460,17 @@ def switch(out, spec_text, env=None):
 		moved.append('kubejs')
 	if spec['name'] == 'pack' or m.get('config', 'pack') != 'pack':
 		moved += ['config', 'defaultconfigs']
+	old_cfg = tmp / 'old'
+	if 'config' in moved:
+		old_cfg.mkdir()
+		for d in ('config', 'defaultconfigs'):
+			if (srv / d).exists():
+				shutil.copytree(srv / d, old_cfg / d, symlinks=True)
 	for d in moved:
 		shutil.rmtree(srv / d, ignore_errors=True)
 		if (new / d).exists():
 			shutil.move(str(new / d), str(srv / d))
+	kept = keep_edits(out, srv, old_cfg) if 'config' in moved else []
 	for l in srv.glob('*_upstream'):
 		if l.is_symlink():
 			l.unlink()
@@ -476,7 +483,31 @@ def switch(out, spec_text, env=None):
 			shutil.move(str(tmp / f), str(out / f))
 	shutil.rmtree(tmp, ignore_errors=True)
 	return ['modset switch %s: %s replaced (%d jars), world kept' % (spec_text, ', '.join(moved),
-																	   len(list((srv / 'mods').glob('*.jar'))))]
+																	   len(list((srv / 'mods').glob('*.jar'))))] + kept
+
+
+def keep_edits(out, srv, old):
+	"""A mod-set switch that replaces the config folders keeps the test's own edits (OUT/config_edits.csv, written by
+	`qrun.py toml`; generators-and-tests #52): a file the new set has too gets the edit again, a file only the old set has
+	is copied over, and the edited value is the last one written."""
+	import csv
+	path = Path(out) / 'config_edits.csv'
+	if not path.exists():
+		return []
+	log, last, whole = [], {}, set()
+	for f, section, key, value in csv.reader(path.open()):
+		last[f, section, key] = value
+	for (f, section, key), value in last.items():
+		if (srv / f).exists() and f not in whole:
+			subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'qrun.py'), 'toml', str(srv / f), section, key,
+							value], capture_output=True)
+			log.append('config edit kept: %s [%s] %s = %s' % (f, section, key, value))
+		elif f not in whole and (old / f).exists():
+			whole.add(f)
+			(srv / f).parent.mkdir(parents=True, exist_ok=True)
+			shutil.copy2(old / f, srv / f)
+			log.append('edited config kept: %s' % f)
+	return log
 
 
 def main(argv):

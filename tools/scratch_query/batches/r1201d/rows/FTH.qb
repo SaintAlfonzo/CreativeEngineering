@@ -8,7 +8,7 @@
 @@date 2026-11-29
 @@reviewed 2026-11-30
 @@jars creativeflesh creativeworldgen creativecompat creativeloot creativecommon
-@@sources feature_writeup/creative_flesh.md feature_writeup/plan_creative_flesh.md feature_writeup/visceral_heap.md
+@@sources feature_writeup/creative_flesh.md feature_writeup/old_plans_need_execute/plan_creative_flesh.md feature_writeup/visceral_heap.md
 @@code development/creativeFlesh development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/worldgen/BiomeLayoutTuner.java development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/compat/ModDataPacks.java development/creativeWorldgen/src/main/resources/packs/biomesoplenty+creativeflesh kubejs/data/creativeworldgen/kubejs/recipes/visceral_heap.js kubejs/data/creativecompat/kubejs/tags/blocktags.js kubejs/startup_scripts/changes/block_properties.js kubejs/data/creativeloot/kubejs/loot/loot_config.json kubejs/data/creativeworldgen/kubejs/tags/visceral_heap.js development/creativeWorldgen/src/main/resources/kubejs_startup/creativeworldgen/visceral_heap_items.js development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap/HeapHiddenItems.java
 @@prep boot=2: fresh
 @@prep boot=2: rm mods/creativeflesh-*.jar
@@ -86,7 +86,7 @@ look RECORD: whether the BOP creative tab is listed and its icon without Creativ
 @@title SQ-FTH Creative Flesh missing dependencies, 2026-11-29 ([creative_flesh.md](../creative_flesh.md) section 4, TODO `mod-integration #47`)
 @@date 2026-11-29
 @@jars creativeflesh
-@@sources feature_writeup/creative_flesh.md feature_writeup/plan_creative_flesh.md
+@@sources feature_writeup/creative_flesh.md feature_writeup/old_plans_need_execute/plan_creative_flesh.md
 @@code development/creativeFlesh/src/main/resources/META-INF/mods.toml
 @@prep rm mods/FleshThatHates-*.jar
 @@prep rm mods/biomancy-*.jar
@@ -109,7 +109,7 @@ bootreject Done \(
 @@title SQ-FTH Flesh That Hates removals, names and no griefing (D2), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) sections 4 to 7, [plan_flesh_that_hates.md](../plan_flesh_that_hates.md) 3.1 to 3.4, TODO `mod-integration #38`)
 @@date 2026-11-29
 @@jars creativeflesh
-@@sources feature_writeup/creative_flesh.md feature_writeup/plan_flesh_that_hates.md feature_writeup/plan_creative_flesh.md feature_writeup/flesh_that_hates.md
+@@sources feature_writeup/creative_flesh.md feature_writeup/old_plans_need_execute/plan_flesh_that_hates.md feature_writeup/old_plans_need_execute/plan_creative_flesh.md feature_writeup/flesh_that_hates.md
 @@code development/creativeFlesh
 @@prep difficulty=normal
 @@text
@@ -273,7 +273,7 @@ look JEI and names as in Pass; subtitles on (Options, Music and Sounds, Show Sub
 @@title SQ-FTH Creative Flesh items and Biomancy merges (D3), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) section 7, [plan_creative_flesh.md](../plan_creative_flesh.md) 4, 6, 8 and 14, TODO `mod-integration #48`, `#49`, `#52` to `#56`)
 @@date 2026-11-29
 @@jars creativeflesh creativecommon creativedelight
-@@sources feature_writeup/creative_flesh.md feature_writeup/plan_creative_flesh.md feature_writeup/flesh_that_hates/decomposer_yields.csv
+@@sources feature_writeup/creative_flesh.md feature_writeup/old_plans_need_execute/plan_creative_flesh.md feature_writeup/flesh_that_hates/decomposer_yields.csv
 @@code development/creativeFlesh tools/gen_cf_decomposer.py kubejs/data/creativeflesh/kubejs development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib/item_dict.js kubejs/data/creativedelight/kubejs/flesh_that_hates/food_types.js
 @@prep difficulty=normal
 @@text
@@ -410,7 +410,7 @@ look JEI, tabs and textures as in Pass; Cradle tribute message
 @@title SQ-FTH Harvesting (D4), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) section 8, [plan_creative_flesh.md](../plan_creative_flesh.md) 7 and 14, TODO `mod-integration #51`, `#53`)
 @@date 2026-11-29
 @@jars creativeflesh
-@@sources feature_writeup/creative_flesh.md feature_writeup/plan_creative_flesh.md feature_writeup/flesh_that_hates/harvest_matrix.csv
+@@sources feature_writeup/creative_flesh.md feature_writeup/old_plans_need_execute/plan_creative_flesh.md feature_writeup/flesh_that_hates/harvest_matrix.csv
 @@code development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/harvest development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/mixin/biomancy/BiomancyHarvestingRarityMixin.java development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/pack/BiomancyPackResources.java tools/gen_cf_harvesting.py
 @@prep difficulty=normal
 @@text
@@ -515,7 +515,7 @@ look names, tooltip, /enchant results, JEED text, table and anvil behavior as in
 @@title SQ-FTH Flesh mob type, fire, hazard AI, flesh mob loot, Entrails (D5), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) sections 9 and 10, [plan_creative_flesh.md](../plan_creative_flesh.md) 5 and 12, [plan_flesh_that_hates.md](../plan_flesh_that_hates.md) 3.2 and 3.7, TODO `mod-integration #39`)
 @@date 2026-11-29
 @@jars creativeflesh creativeworldgen creativecompat creativecommon
-@@sources feature_writeup/creative_flesh.md feature_writeup/plan_creative_flesh.md feature_writeup/plan_flesh_that_hates.md feature_writeup/flesh_that_hates/flesh_loot.csv
+@@sources feature_writeup/creative_flesh.md feature_writeup/old_plans_need_execute/plan_creative_flesh.md feature_writeup/old_plans_need_execute/plan_flesh_that_hates.md feature_writeup/flesh_that_hates/flesh_loot.csv
 @@code development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/mob development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/entrails development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/mixin/flesh development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/mixin/entrails development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/mixin/fth/FthMobTypeMixin.java development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/CFConfig.java development/creativeFlesh/src/main/resources/cfoverlay/flesh_that_hates/data tools/gen_cf_flesh_loot.py tools/gen_visceral_heap.py development/creativeWorldgen/src/main/resources/packs/biomesoplenty+creativeflesh kubejs/data/creativeworldgen/kubejs/recipes/visceral_heap.js kubejs/data/creativeworldgen/kubejs/tags/visceral_heap.js kubejs/data/creativecompat/kubejs/tags/blocktags.js kubejs/startup_scripts/changes/block_properties.js
 @@prep difficulty=normal
 @@text
@@ -726,7 +726,7 @@ look feel, sound, drip, map color, Smite text and the Heap veins and globs as in
 @@title SQ-FTH Conversions in the Heap (D6), 2026-11-29 ([creative_flesh.md](../creative_flesh.md) section 11, [plan_flesh_that_hates.md](../plan_flesh_that_hates.md) 4, R1, R3, R9, R10, TODO `mod-integration #40`)
 @@date 2026-11-29
 @@jars creativeflesh
-@@sources feature_writeup/creative_flesh.md feature_writeup/plan_flesh_that_hates.md
+@@sources feature_writeup/creative_flesh.md feature_writeup/old_plans_need_execute/plan_flesh_that_hates.md
 @@code development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/conversion development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/mixin/conversion development/creativeFlesh/src/main/resources/data/creativeflesh/tags development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/CFConfig.java development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/fth/FthModels.java
 @@prep difficulty=normal spawn-animals=true
 @@text
@@ -902,7 +902,7 @@ look the death message names the Pincher; the Flesh Humanoid and the corpse at t
 @@date 2026-11-29
 @@reviewed 2026-11-30
 @@jars creativeflesh
-@@sources feature_writeup/creative_flesh.md feature_writeup/plan_flesh_that_hates.md
+@@sources feature_writeup/creative_flesh.md feature_writeup/old_plans_need_execute/plan_flesh_that_hates.md
 @@code development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/incubator development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/mixin/fth/FthPaidSummonsMixin.java development/creativeFlesh/src/main/java/com/SaintAlfonzo/creativeflesh/CFConfig.java development/creativeFlesh/src/main/resources/creativeflesh.mixins.json
 @@prep difficulty=normal
 @@text

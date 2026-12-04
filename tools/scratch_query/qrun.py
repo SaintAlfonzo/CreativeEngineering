@@ -36,6 +36,8 @@ sends "stop" ends the batch without a CRASH; a row that needs the server back us
 run (server): forceloads are released (qforceload.py): each `forceload add` box after the last selected row whose
 coordinates fall inside it, every forceloaded dimension cleared with `forceload remove all` at the batch end, so a world
 reused across boots does not keep earlier rows' chunks ticking; --keep-forceloads turns this off.
+run (server): --setup ID,ID names rows run only because another row needs them (the drive passes it, qneeds.py): no verdict
+file is written for them.
 run (server): before the first row, the scratch KubeJS probes (tools/**/*_probe.js and any other tools/**/*.js that
 registers a server command, qrun.probe_files) whose commands the selected rows use
 are copied into srv/kubejs/server_scripts as zz_<file> and the server is /reloaded once (--no-probes skips it).
@@ -90,6 +92,8 @@ client) can be cut to a row later. Results: RES/results.json (merged across runs
 (the row's log segment), RES/rows/ID.shell.txt (shell step output), RES/verdicts/ID.json (every check with its
 outcome, the LOOKs to judge, shots, crash; see qverdict.py). Regexes are Python, matched per line.
 """
+import csv
+import gzip
 import hashlib
 import json
 import os
@@ -97,6 +101,7 @@ import re
 import subprocess
 import sys
 import time
+import zlib
 
 
 def picked(rid, only):
@@ -192,20 +197,67 @@ def parse(path, errors=None):
 
 
 class Log:
+	"""A game log read by offset. Log4j moves latest.log to a dated archive at midnight (generators-and-tests #37): the
+	archived part stays in front, so offsets taken before the rotation keep their place and since() spans both files. A
+	file that is replaced or truncated with no new archive is a new boot and starts at 0."""
+	ARCHIVE = re.compile(r"\d{4}-\d\d-\d\d-\d+\.log(\.gz)?$")
+
 	def __init__(self, path):
 		self.path = path
+		self.reset()
+
+	def reset(self):
+		"""Forget the earlier boot's log (a deliberate restart)."""
+		self.ino, self.head, self.last, self.rolled = None, b"", 0, b""
+		self.known = self._archives()
+
+	def _archives(self):
+		try:
+			return {re.sub(r"\.gz$", "", n) for n in os.listdir(os.path.dirname(self.path) or ".") if self.ARCHIVE.match(n)}
+		except OSError:
+			return set()
+
+	def _archived(self, stem):
+		"""Content of a new archive; the gzip is written in the background, so wait for it to be whole."""
+		p, end = os.path.join(os.path.dirname(self.path) or ".", stem), time.time() + 20
+		while True:
+			try:
+				with gzip.open(p + ".gz") as f:
+					return f.read()
+			except (OSError, EOFError, zlib.error):
+				if time.time() > end:
+					try:
+						with open(p, "rb") as f:
+							return f.read()
+					except OSError:
+						return b""
+				time.sleep(0.5)
+
+	def _sync(self):
+		try:
+			st = os.stat(self.path)
+			with open(self.path, "rb") as f:
+				head = f.read(200)
+		except OSError:
+			return False
+		# the first bytes too: a deleted file's inode number is reused at once
+		if self.ino is not None and (st.st_ino != self.ino or st.st_size < self.last or not head.startswith(self.head)):
+			new = self._archives() - self.known
+			self.rolled = self.rolled + b"".join(self._archived(n) for n in sorted(new)) if new else b""
+			self.known |= new
+		self.ino, self.head, self.last = st.st_ino, head, st.st_size
+		return True
 
 	def size(self):
-		try:
-			return os.path.getsize(self.path)
-		except OSError:
-			return 0
+		return len(self.rolled) + self.last if self._sync() else 0
 
 	def since(self, off):
+		if not self._sync():
+			return []
 		try:
 			with open(self.path, "rb") as f:
-				f.seek(off)
-				return f.read().decode("utf-8", "replace").splitlines()
+				f.seek(max(0, off - len(self.rolled)))
+				return (self.rolled[off:] + f.read()).decode("utf-8", "replace").splitlines()
 		except OSError:
 			return []
 
@@ -249,8 +301,8 @@ class Server:
 		self.boots = getattr(self, "boots", 1)
 		logs = os.path.join(self.dir, "logs")
 		if os.path.exists(self.log.path):
-			import shutil
-			shutil.copy2(self.log.path, os.path.join(logs, f"qrun_boot{self.boots}.log"))
+			with open(os.path.join(logs, f"qrun_boot{self.boots}.log"), "w") as f:   # since(): a midnight rotation's part too
+				f.write("\n".join(self.log.since(0)) + "\n")
 		ran = []
 		for c in edits:
 			r = subprocess.run(["bash", "-c", c], cwd=self.dir, capture_output=True, text=True,
@@ -260,6 +312,7 @@ class Server:
 				so.write(f"$ (edit, server down) {c}\n{r.stdout}{r.stderr}\n")
 		# output to a file, never a pipe: the server's fifo feeder inherits the fds and holds a pipe open (r1118)
 		os.makedirs(logs, exist_ok=True)
+		self.log.reset()
 		with open(os.path.join(logs, "qrun_restart.out"), "a") as bf:
 			subprocess.run(["bash", SCRATCH, "boot", self.out], stdout=bf, stderr=subprocess.STDOUT,
 						   stdin=subprocess.DEVNULL)
@@ -726,6 +779,16 @@ def run_row(t, row, res, checks=None):
 			"at": time.strftime("%Y-%m-%d %H:%M:%S"), "lines": len(segs[""]), "started": t0, "ended": time.time()}
 
 
+def record_edit(path, section, key, value):
+	"""A config edit inside a scratch OUT/srv is listed in OUT/config_edits.csv, so a mod-set switch keeps it (qmodset.py)."""
+	ab = os.path.abspath(path)
+	m = re.match(r"(.*)/srv/((?:config|defaultconfigs)/.+)$", ab)
+	if not m or not os.path.exists(os.path.join(m.group(1), "srv")):
+		return
+	with open(os.path.join(m.group(1), "config_edits.csv"), "a", newline="") as f:
+		csv.writer(f, lineterminator="\n").writerow([m.group(2), section, key, value])
+
+
 def load_vars(res):
 	vp = os.path.join(res, "vars.json")
 	return json.load(open(vp)) if os.path.exists(vp) else {}
@@ -766,6 +829,7 @@ def main():
 		sys.exit((qverdict.main_judge if a[0] == "judge" else qverdict.main_table)(a[1:]))
 	if a[0] == "toml":
 		path, section, key, value = a[1:5]
+		record_edit(path, section, key, value)
 		lines = open(path).read().splitlines()
 		if section in ("", "-"):
 			# a top-level key (before the first [section]; r1118 follow-up, generators-and-tests #25)
@@ -998,6 +1062,7 @@ def run_batch(a, mode, t=None):
 	opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d  # noqa: E731
 	only = set(opt("--rows").split(",")) if "--rows" in a else None
 	start = opt("--from")
+	setup_only = set(opt("--setup", "").split(",")) - {""}
 	sections = set(opt("--section").split(",")) if "--section" in a else None
 	tiers = set(opt("--tier").split(",")) if "--tier" in a else None
 	tier_of = {}
@@ -1109,7 +1174,11 @@ def run_batch(a, mode, t=None):
 		results[row["id"]] = r
 		write_results(res, results)
 		import qverdict
-		qverdict.write(res, row, r, checks, batch, mode, crash, stamps)
+		if row["id"] in setup_only:
+			r["setup"] = True   # run only for another row's sake: no verdict of its own
+			write_results(res, results)
+		else:
+			qverdict.write(res, row, r, checks, batch, mode, crash, stamps)
 		with open(vp, "w") as f:
 			json.dump(VARS, f, indent=1)
 		print(r["result"], "; ".join(r["fails"])[:200])

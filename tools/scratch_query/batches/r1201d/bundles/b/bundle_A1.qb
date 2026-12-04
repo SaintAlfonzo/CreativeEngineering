@@ -11,7 +11,7 @@
 @pass Jars and cans pour; dishes place; food types resolve
 @fails `data/creativedelight/moonlight/soft_fluids`, `displaydelight_dishes.json` loader path
 @jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
-@sources feature_writeup/plan_cd_namespace.md
+@sources feature_writeup/old_plans_need_execute/plan_cd_namespace.md
 @tier T2
 @reviewed 2026-11-16
 @from batches/r1113/c4_a.qb
@@ -50,7 +50,7 @@ reject verb=\S+ .*done=0
 @pass All load and work; no `minecraft:air` input or output in Creative Delight recipes
 @fails A reference left on the old namespace (plan D4)
 @jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
-@sources feature_writeup/plan_cd_namespace.md
+@sources feature_writeup/old_plans_need_execute/plan_cd_namespace.md
 @tier T2
 @reviewed 2026-11-26
 # static part of r1110/cdns_10_11.qb on /cdevtest; hand crafting goes with CQ-CDNS-01
@@ -130,7 +130,7 @@ look block loot: each moved block drops itself (or its dish item); fishing net t
 @pass Reads back `creativedelight:wooden_bucket`. Typed commands (`/give` with the old id) are out of scope: they answer Unknown item (plan 3.1)
 @fails Aliases not installed: `SwapRemapper.onIdMapping`, `IdMappingEvent` not fired, or Forge rebuilt ACTIVE after it
 @jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
-@sources feature_writeup/plan_cd_namespace.md
+@sources feature_writeup/old_plans_need_execute/plan_cd_namespace.md
 @tier T2
 @absent creativeengineering:wooden_bucket (old id written into the chest on purpose)
 # r1118 R3 (2026-11-18): rewritten without an old save (plan_rowfix_r1118 section 4, owner ruling 1): a chest written with the
@@ -156,7 +156,7 @@ reject (Unknown (block|block type|entity)|Incorrect argument for command|Unknown
 @pass an IP Nether portal entity pair, no vanilla portal blocks; frame stays obsidian; the Nether side gets a generated frame with no crying obsidian; the L shape does not light; `qa` arrives in the Nether without a load screen (client: CQ-PRT-01)
 @fails `IPNetherPortalBridge.light` returned false (IP mode not `normal`, or no frame found: falls back to vanilla blocks, which is the old behavior)
 @jars creativecompat tempad
-@sources feature_writeup/plan_portal_changes.md
+@sources feature_writeup/old_plans_need_execute/plan_portal_changes.md
 @tier T2
 @reviewed 2026-11-20
 @from batches/r1113/c3_a1.qb
@@ -202,7 +202,7 @@ look first execute: Test passed, count 2 or 1 (the Overworld side of the pair); 
 @pass portals gone at once on logout and on dimension change; after each a new shot places a fresh pair; after the respawn case they go within one heartbeat (10 s)
 @fails `PortalGunDissolve` not registered (portalgun absent at construct) or the record key differs; `/data get` the portal's `descriptor`
 @jars creativecompat tempad
-@sources feature_writeup/plan_portal_changes.md
+@sources feature_writeup/old_plans_need_execute/plan_portal_changes.md
 @tier T2
 @reviewed 2026-11-20
 @from batches/r1113/fix_c3a1.qb
@@ -253,7 +253,7 @@ look `portals:` sequence 4, 2 (after logout), 4, 2 (after the Nether tp), 4 (pg'
 @pass no portal (no `imm_ptl_core:nether_portal_new` entity, no `minecraft:nether_portal` blocks); frame turns to crying obsidian, soul fire in it; `PortalSpawnEvent fired` in the log for each, the full-size frames with `state=Block{minecraft:fire}` (not `nether_portal`: that is Smaller Nether Portals' late event); the small frame also turns to crying obsidian, its portal blocks gone
 @fails `IPFireGateMixin` not applied (boot check), or IP's redirect took another path: grep `onFireLitOnObsidian` callers again
 @jars creativecompat tempad
-@sources feature_writeup/plan_portal_changes.md
+@sources feature_writeup/old_plans_need_execute/plan_portal_changes.md
 @tier T2
 @reviewed 2026-11-16
 @from batches/r1113/fix_c3a1.qb
@@ -320,7 +320,7 @@ look all ten edge-middle reads crying obsidian (corners stay obsidian: the conve
 @pass stay at 120; gone within 10 s at 140 (not before the beat); within 2 s with the shorter beat; never with 0; the saved portals of the absent owner go on their first beat
 @fails the heartbeat runs off `tickCount`; a portal whose owner is offline at load is meant to go
 @jars creativecompat tempad
-@sources feature_writeup/plan_portal_changes.md
+@sources feature_writeup/old_plans_need_execute/plan_portal_changes.md
 @tier T2
 @reviewed 2026-11-20
 @from batches/r1113/fix_c3a1.qb
@@ -379,7 +379,7 @@ look portals: 4 at the start (qa + pg), 4 after 12 s at 120 blocks, 2 after 12 s
 @pass an `imm_ptl_core:breakable_mirror` entity on each wall; breaking one block of a wall removes its mirror
 @fails `/kubejs` tag dump: the tag is empty (blocktags.js not in the jar) or the mixin missed (boot check)
 @jars creativecompat tempad
-@sources feature_writeup/plan_portal_changes.md
+@sources feature_writeup/old_plans_need_execute/plan_portal_changes.md
 @tier T2
 @reviewed 2026-11-16
 @from batches/r1113/c3_a1.qb
@@ -588,7 +588,7 @@ look one phase ends with the jar FluidHolder nut milk (count up to 12) and the t
 @pass knife: melon 8, pumpkin 8, hamimelon 8, lemon 5 + seeds, orange 5, pineapple 6 + sapling + 50% sapling, mini cantaloupe 4; Create saw the same for hamimelon, lemon, orange, pineapple (no 8-slice pineapple saw); whole from slices, shapeless only: melon 9, pumpkin 9, hamimelon 9, lemon 6, orange 6, pineapple 9, cantaloupe 4; no `minecraft:melon` 3x3, `farmersdelight:pumpkin_from_slices` or 2x2 cantaloupe; a pumpkin broken with a knife drops 8 slices
 @fails `creativedelight/fruit_cuts.js`; `farmersdelight/loot.js` (pumpkin knife break)
 @jars creativecommon creativedelight
-@sources feature_writeup/plan_food_batch_1119.md kubejs/data/creativedelight/kubejs/creativedelight/cheese_for_milk.js kubejs/data/creativedelight/kubejs/creativedelight/fruit_cuts.js kubejs/data/creativedelight/kubejs/farmersdelight/recipes.js kubejs/data/creativedelight/kubejs/brewinandchewin/recipes.js
+@sources feature_writeup/old_plans_need_execute/plan_food_batch_1119.md kubejs/data/creativedelight/kubejs/creativedelight/cheese_for_milk.js kubejs/data/creativedelight/kubejs/creativedelight/fruit_cuts.js kubejs/data/creativedelight/kubejs/farmersdelight/recipes.js kubejs/data/creativedelight/kubejs/brewinandchewin/recipes.js
 @tier T2
 @absent farmersdelight:pumpkin_from_slices fruitsdelight:cutting/pineapple_slice (removed recipe ids: negative test)
 > cdevtest rdetail _from_whole
@@ -745,7 +745,7 @@ look the hand-over line once (logged at mod construction); both layers landed at
 @pass 8 -> 4 -> air layers (melting.md: `saltMeltSnowLayers` 4, a snow block counts as 8 and becomes 4 layers); blue ice unchanged, no melt
 @fails whole stack gone: `saltMeltSnowLayers` not used (Creative Delight calling an old path); blue ice melted: not saltable check
 @jars creativecommon
-@sources feature_writeup/melting.md feature_writeup/plan_post_scratch_1115.md
+@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md
 @tier T2
 @reviewed 2026-11-26
 > forceload add 400 740 440 780
@@ -847,7 +847,7 @@ look each `verb=tag ... n=` count against the dump count printed by the shell st
 @pass held items and orbs stay put (NoGravity, same position over 30 s), age and despawn as before; web broken: they fall the same tick; after a restart still held
 @fails `PassItems.heldMove` (move skipped while held), `hold` revalidation on a changed block state
 @jars creativecompat creativedevtools
-@sources feature_writeup/plan_passthrough.md
+@sources feature_writeup/plans_archive/plan_passthrough.md
 @tier T2
 @reviewed 2026-11-16
 @from batches/r1116/ps15b_a.qb
@@ -989,7 +989,7 @@ look one phase ends with the far tank holding water; if neither does, the layout
 @pass `minecraft:stone_stairs[facing=east,half=top]`, `minecraft:cobblestone_slab[type=top]`, `minecraft:stone_brick_wall` keeping its side connections, `quark:stone_vertical_slab` with the same type, `minecraft:chiseled_stone_bricks`; none becomes air or a full block
 @fails full stone where the stairs were: the stairs passed their random tick to the base state (`onRandomTick` same-state check); air: `meltProducts` row missing in the instance toml (old list) or the product mod absent; default facing: `withShared`
 @jars creativecompat
-@sources feature_writeup/melting.md feature_writeup/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
 @tier T2
 @reviewed 2026-11-28
 # written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build
@@ -1044,7 +1044,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @pass ice -> air within about 1 minute (melt tick every 15 to 25 ticks, chance 0.4); packed ice -> ice -> air, cryosol -> dirt, each step within about 1 minute (chance 0.4 per tick, the slow tier too, owner 2026-11-17); the lone blue ice and permafrost unchanged; the blue ice touching lava -> packed ice (then melts on as packed ice)
 @fails nothing melts: `onPlaced` hot path (packed ice has no random tick, it needs the placement schedule) or `hotMeltTickInterval 0`; lone blue ice melts: lava_only flag skipped in `isHot`
 @jars creativecompat
-@sources feature_writeup/melting.md feature_writeup/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
 @tier T2
 @reviewed 2026-11-26
 # written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; Nether platform at the roof as SQ-MELT-05; the hot path needs no random tick
@@ -1093,7 +1093,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @pass the ice with the torch at 2 and the snow with magma at 2 unchanged; the torch-touching ice -> water; the magma-touching snow gone at once on placement; the salted ice -> water; packed ice with lava at 2 unchanged, touching -> ice
 @fails reach in the End: `endContact` not read (`level.dimension() == Level.END`) or `endContactOnly` false
 @jars creativecompat
-@sources feature_writeup/melting.md feature_writeup/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
 @tier T2
 @reviewed 2026-11-26
 # written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; End platform of end stone at y 100 (the End has no seasons, no roof needed)
@@ -1160,7 +1160,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @pass `minecraft:glass`, `minecraft:glass_pane` (connected east and west), `minecraft:grass`, `minecraft:fern`, frost -> air, thin ice -> `minecraft:water[level=0]`, icicle -> air; Nether thin ice -> air
 @fails a block unchanged: it does not random tick and no source tick found it (frost and icicle: check `isRandomlyTicking`; add to `extraRandomTickBlocks`); thin ice -> air in the Overworld: water rule in `productOf`
 @jars creativecompat
-@sources feature_writeup/melting.md feature_writeup/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
 @tier T2
 @reviewed 2026-11-28
 # written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; thin ice sits on a water block, the Nether control has no source
@@ -1239,7 +1239,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @pass the snow at 2 is air at once; the snow at 3 loses layers one at a time; the packed ice -> ice within about 10 minutes (slow chance, slowMagmaRange 2); the source-driven fire line of the boot log names the bricks (light 3)
 @fails snow at 2 kept: the bricks are not in the magma tag (`architects_palette` guard) or not random ticking (`extraRandomTickBlocks` in the instance toml is the old list)
 @jars creativecompat
-@sources feature_writeup/melting.md feature_writeup/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
 @tier T2
 @reviewed 2026-11-26
 # written 2026-11-26 (r1126q writer-5): bot m* keeps the area random-ticking (no player near, no random ticks); `tickwarp` replaces the real-time waits; a glass block over every ice, snow and decor target keeps Serene Seasons' open-sky melt out (gotchas.md); `/setblock` cells 12 blocks apart; pace 0.2 for the build; snow 2 away goes at once, so it is read after 1200 ticks
@@ -1284,7 +1284,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @pass End: no `minecraft:fire` block ever appears (`execute if block` false after each), the planks never burn; soul fire stays; the old fire is air within 2 s of the restart's first tick; Overworld fire lights; no ERR naming `EndFireMixin` and no mixin apply failure in latest.log
 @fails fire appears: `EndFireMixin` not applied (SRG `m_6933_`) or `refusesFire` dimension check; soul fire refused: the check reads a tag instead of `Blocks.FIRE`; old fire stays: the scheduled tick check in `Melting.onScheduledTick`
 @jars creativecompat
-@sources feature_writeup/melting.md feature_writeup/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_post_scratch_1115.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
 @tier T2
 @reviewed 2026-11-26
 # written 2026-11-26 (r1126q writer-5): the End half of melting.md 1 (no minecraft:fire in the End, endNoFire in Compat's toml since the wave 2 carve): `setblock`, flint and steel, a fire charge dispenser and lava beside planks refused, soul fire stays; then `endNoFire = false` (restart) lets a placed fire stand, `true` again (restart) clears it. The Overworld control is a fake player's flint and steel on netherrack at 2400 -61 2400. The old fire is checked on the first tick after the restart (the End chunk is forceloaded)
@@ -1356,7 +1356,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @pass the block tag dumps are non-empty with the same counts as before the move (compare SQ-MELT-09 / -16), the biome tag non-empty; `[melting] tags:` line present; ice and snow beside salt melt; `/cdevtest tag block creativecommon:melting/salt` is empty or absent; `creativecommon.tooltip.saltable` key unused
 @fails `kubejs/data/creativecompat/kubejs/tags/melting_tags.js` not loaded (data script path), `block_dict.js` `b.t_melt_*` values still naming the old namespace
 @jars creativecommon creativecompat creativedelight
-@sources feature_writeup/melting.md feature_writeup/plan_wave2_publish.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_wave2_publish.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
 @tier T2
 @reviewed 2026-11-25
 @absent creativecompat:melting/salt creativecompat:melting/fire creativecompat:melting/saltable creativecompat:melting/hot (tags added 2026-11-24, after the last /dumpall)
@@ -1426,7 +1426,7 @@ look tag counts match the pre-move dump (salt 40, fire 123, saltable 44, meltabl
 @pass `config/creativecompat-common.toml` `[melting]` has saltRange = 2 and endNoFire = false; `config/creativecommon-common.toml` has no `[melting]` after the boot; latest.log has `[swaps] config sections [melting] merged`; no WARN naming `[melting]`; no `Missing`, `missing registry` or `unknown` line naming `creativecommon:glass_shards` or `creativecommon:melting`
 @fails `MovedKeys.mergeSections` in Compat (runs before the config registers); Common still declaring `[melting]` (should have dropped it); a loot modifier id left in a saved list
 @jars creativecommon creativecompat creativedelight
-@sources feature_writeup/melting.md feature_writeup/plan_wave2_publish.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_wave2_publish.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
 @tier T2
 @reviewed 2026-11-25
 # r1124gate (2026-11-24, runner-4): self-contained; the pack copies are kept as *.melt21bak and put back at the end
@@ -1451,7 +1451,7 @@ look merged line names [melting]; the Compat [melting] keys printed show saltRan
 @pass Compat's new toml has `[melting]` with saltRange = 2 and endNoFire = false; Common's file has no `[melting]`; latest.log has `[swaps] config sections [melting] carried over`; no `Missing` / `missing registry` line naming `creativecommon:glass_shards`
 @fails `MovedKeys.carrySections` (new-file path)
 @jars creativecommon creativecompat creativedelight
-@sources feature_writeup/melting.md feature_writeup/plan_wave2_publish.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_wave2_publish.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
 @tier T2
 @reviewed 2026-11-25
 # r1124gate (2026-11-24, runner-4): as SQ-MELT-21, Compat's toml removed before the boot (backups *.melt22bak)
@@ -1475,7 +1475,7 @@ look carried-over line names [melting]; COMPAT-TOML-CREATED; the printed Compat 
 @pass endNoFire true: no fire in the End and no sound; false: fire is placed; latest.log has no `EndFireMixin` apply error
 @fails `EndFireMixin` is in Compat's `mixin/`, listed in `MixinSwitches` as `EndFireMixin` (toml key `[mixins] endFire`, `MixinSwitches.key`: the name without `Mixin`, first letter lower case); a false `endFire` skips it; `Melting.onScheduledTick` removal of fire already there
 @jars creativecommon creativecompat creativedelight
-@sources feature_writeup/melting.md feature_writeup/plan_wave2_publish.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
+@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_wave2_publish.md development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/melting/Melting.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/MovedKeys.java kubejs/data/creativecompat/kubejs/tags/melting_tags.js
 @tier T2
 @reviewed 2026-11-25
 # r1124gate (2026-11-24, runner-4): End void spot x 200 to 215, z 200 to 215, y 64 (clear of the main island); the

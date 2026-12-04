@@ -76,7 +76,7 @@ look the white box on top has a texture and fills the block (CfB's own fridge_to
 @@title SQ-TX Scratch testing tools, item 3: /cdevtest, tick warp, bot verbs, 2026-11-15 ([creative_devtools.md](../creative_devtools.md) "/cdevtest and the perfBot test verbs", CDV-07; [plan_scratch_testing_expansion.md](../plan_scratch_testing_expansion.md) item 3, TX-20 to TX-22)
 @@date 2026-11-15
 @@jars creativecommon creativedelight creativedevtools
-@@sources feature_writeup/creative_devtools.md feature_writeup/plan_scratch_testing_expansion.md
+@@sources feature_writeup/creative_devtools.md feature_writeup/old_plans_need_execute/plan_scratch_testing_expansion.md
 @@code development/creativeDevtools/src development/creativeDevtools/members/perfbot/src development/creativeDevtools/build.gradle tools/scratch_query/efb_judge.py development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat
 @@owns development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java development/creativeDevtools/src/main/resources/META-INF/mods.toml
 @@text

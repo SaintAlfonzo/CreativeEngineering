@@ -6,7 +6,7 @@
 @@title SQ-IDS / CQ-IDS ids that named the wrong owner jar, and `ce` names outside Engineering, 2026-11-07 ([plan_owner_ids.md](../plan_owner_ids.md) 6, TODO `creativesplit/ids #23`)
 @@date 2026-11-07
 @@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic
-@@sources feature_writeup/plan_owner_ids.md
+@@sources feature_writeup/old_plans_need_execute/plan_owner_ids.md
 @@prep B: difficulty=normal
 @@text
 @@text Not run. Builds of 2026-11-07 (Common, Compat, Calendar, Delight, Equipment, Worldgen, Magic, Brewing, Devtools), on top

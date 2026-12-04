@@ -923,6 +923,70 @@ def t31():
 	assert len(glob.glob(str(R / 'perf/cleanup/*.csv'))) >= 1, 'no cleanup log'
 
 
+@case('ST-32 reruns pull in the rows a row leans on: bot, capture, forceload, config edit, @needs; setup rows get no verdict')
+def st32():
+	import qneeds
+	import qrun
+	p = write_rows('ZN.qb', SECTION % ('zjar', 'T2')
+				   + row('SQ-ZN-01', '> pbot spawn qa 1 -60 1 minecraft:overworld survival')
+				   + row('SQ-ZN-02', '> forceload add 800 800 820 820\ncapture POS at (\\d+)')
+				   + row('SQ-ZN-03', 'edit python3 "$INST/tools/scratch_query/qrun.py" toml config/a.toml s fireRate 3\nrestart')
+				   + row('SQ-ZN-04', '> cdevtest use 1 -60 1 as=qa')
+				   + row('SQ-ZN-05', '> setblock 810 -60 810 minecraft:stone')
+				   + row('SQ-ZN-06', '> say {POS}')
+				   + row('SQ-ZN-07', '> say fireRate')
+				   + row('SQ-ZN-08', '> say x', '@needs SQ-ZN-04\n'))
+	rows = qrun.parse(str(p))
+	want = {'04': ['01'], '05': ['02'], '06': ['02'], '07': ['03'], '08': ['01', '04'], '01': []}
+	for i, exp in want.items():
+		got = sorted(x[-2:] for x in qneeds.needs(rows, ['SQ-ZN-' + i]))
+		assert got == exp, (i, got)
+	out, res = TMP / 'st32', TMP / 'st32_res'
+	(out / 'srv/mods').mkdir(parents=True)
+	(out / 'srv/logs').mkdir()
+	(out / 'srv/logs/latest.log').write_text('')
+	r = subprocess.run(QRUN + ['run', str(out), str(p), str(res), '--no-watch', '--no-pin', '--rows', 'SQ-ZN-01,SQ-ZN-08',
+							   '--setup', 'SQ-ZN-01'], capture_output=True, text=True, timeout=60)
+	have = sorted(x.name for x in (res / 'verdicts').glob('*.json'))
+	assert have == ['SQ-ZN-08.json'], (have, r.stdout[-300:], r.stderr[-300:])
+
+
+@case('ST-37 a row log spans the midnight rotation; a replaced log with no new archive is a new boot')
+def st37():
+	import gzip
+	import qrun
+	d = TMP / 'st37'
+	d.mkdir()
+	(d / 'latest.log').write_text('a\n')
+	log = qrun.Log(str(d / 'latest.log'))
+	off = log.size()
+	with open(d / 'latest.log', 'a') as f:
+		f.write('b\n')
+	os.rename(d / 'latest.log', d / 'old')
+	with gzip.open(d / '2026-12-05-1.log.gz', 'wb') as f:
+		f.write((d / 'old').read_bytes())
+	(d / 'latest.log').write_text('c\n')
+	assert log.since(off) == ['b', 'c'] and log.since(0) == ['a', 'b', 'c'] and log.size() == 6, log.since(0)
+	(d / 'latest.log').unlink()
+	(d / 'latest.log').write_text('new boot\n')
+	(d / 'old').unlink()
+	assert log.since(0) == ['new boot'], log.since(0)
+
+
+@case('ST-52 a mod-set switch keeps the test\'s config edits')
+def st52():
+	import qmodset
+	out = TMP / 'st52'
+	srv, old = out / 'srv', out / 'old'
+	for p, text in ((srv / 'config/a.toml', '[s]\nk = 1\n'), (old / 'config/a.toml', '[s]\nk = 9\n'),
+					(old / 'config/gone.toml', '[s]\nk = 8\n')):
+		p.parent.mkdir(parents=True, exist_ok=True)
+		p.write_text(text)
+	(out / 'config_edits.csv').write_text('config/a.toml,s,k,5\nconfig/a.toml,s,k,9\nconfig/gone.toml,s,k,8\n')
+	qmodset.keep_edits(out, srv, old)
+	assert 'k = 9' in (srv / 'config/a.toml').read_text() and 'k = 8' in (srv / 'config/gone.toml').read_text()
+
+
 def main():
 	try:
 		for name, ok, why in results:

@@ -11,7 +11,7 @@
 @pass `verb=under` start lines for the structures near spawn, then `starts=<n>` and `done=1`; efb_judge's `under: <n> starts` equals the verb's `starts=` and lists the same ids; floating lines (if any) name sand, red sand or gravel over caves, with n at least the number of lines shown; numbers comparable with an older `/zq under 0 0 4 -` run on the same seed (SQ-EFB-01)
 @fails efb_judge `cdevtest_under` (key names air_below, air_max, water_max, base_water, base_earth, foreign); 0 starts: spawn not near any structure on this seed (raise rChunks to 8)
 @jars creativecommon creativedelight creativedevtools
-@sources feature_writeup/creative_devtools.md feature_writeup/plan_scratch_testing_expansion.md
+@sources feature_writeup/creative_devtools.md feature_writeup/old_plans_need_execute/plan_scratch_testing_expansion.md
 @tier T2
 @reviewed 2026-11-17
 > cdevtest under 0 0 4 -
@@ -59,7 +59,7 @@ reject verb=\S+ .*done=0
 @pass No Golden Food Enchantment book; 0 `botania:` and 0 `computercraft:` stacks in all 200 rolls (owner 2026-11-03: kept out, LootJS `CE/loot/removals/village_botania_cc`); Chalk loot present in the cartographer / plains house rolls; no Chalk doubling
 @fails Botania / CC:Tweaked items present: `10_removals.js` not in the Worldgen jar (rebuild Creative Worldgen) or LootJS `@modid` filter not matching; book drops: the translator still serves `data/minecraft/loot_tables/chests/village/`
 @jars creativecommon creativedelight creativeworldgen
-@sources feature_writeup/plan_creative_delight.md
+@sources feature_writeup/old_plans_need_execute/plan_creative_delight.md
 @tier T2
 @reviewed 2026-11-16
 @from batches/r1103/sA_4.qb
@@ -93,7 +93,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @pass ice -> air (never water)
 @fails `meltedState` ultra-warm check; Immersive Weathering also melts Nether ice by itself (expected, [melting.md](../melting.md) 6)
 @jars creativebrewing creativecommon creativecompat creativedelight powergrid
-@sources feature_writeup/melting.md feature_writeup/plan_bugfix_1114.md
+@sources feature_writeup/melting.md feature_writeup/old_plans_need_execute/plan_bugfix_1114.md
 @tier T2
 @from batches/r1115/p3_a1.qb
 # self-contained since r1118 R2 (2026-11-18): setup and build from r1115 p3_a1.qb P3-00 / P3-01 (not migrated);

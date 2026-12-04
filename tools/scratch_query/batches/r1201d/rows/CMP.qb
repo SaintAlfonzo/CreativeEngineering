@@ -191,7 +191,7 @@ expect Changed the block
 @@title SQ-CMP Corpse decay on world time, 2026-11-18 ([plan_corpses.md](../plan_corpses.md) 3.1, TODO `corpses #1`, `corpses #6`)
 @@date 2026-11-18
 @@jars creativecompat
-@@sources feature_writeup/plan_corpses.md
+@@sources feature_writeup/old_plans_need_execute/plan_corpses.md
 @@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/corpse development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/CompatMixinPlugin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat/MixinSwitches.java development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/resources/META-INF/mods.toml development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseAdditionalContainerMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseContainerBaseMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseDecayMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseGuisMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseInventoryContainerMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseInventoryScreenMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseNameMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseRendererMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseScreenMixin.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin/CorpseTransferMessageMixin.java config/cosmeticarmorreworked-common.toml development/creativeCompat/src/main/resources/assets/creativecompat/lang/en_us.json
 @@owns development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java
 @@text
@@ -420,7 +420,7 @@ look armor_before: the corpse wears the iron armor and holds the sword; armor_af
 @commands Survival client: wear a cosmetic helmet (Cosmetic Armor Reworked slot) and a real chestplate, die; open the corpse; Transfer Items
 @pass the cosmetic helmet is not on the respawned player; the corpse holds it; after Transfer Items it is back in the cosmetic helmet slot, the chestplate in the armor slot; with Corpse Curios Compat, a curio worn at death returns to its curio slot the same way
 @fails the helmet stays on the player: `CosArmorKeepThroughDeath` still true (config not copied to the client or server folder); it lands in the inventory, not the cosmetic slot: Cosmetic Armor x Corpse Compat missing
-@sources feature_writeup/plan_corpses.md config/cosmeticarmorreworked-common.toml
+@sources feature_writeup/old_plans_need_execute/plan_corpses.md config/cosmeticarmorreworked-common.toml
 # drafted r1124gate (2026-11-24): single-player client (`qrun.py client`) or `qrun.py pair`; every command names
 # PerfEval (the capture client's player), none uses @s, so `>` runs as the player or on the server console alike.
 # Corpse menu indices (Corpse 1.0.17 + Compat): 0-3 armor helmet first, 4 offhand, 5-31 main, 32-40 hotbar,
@@ -512,7 +512,7 @@ look Stage: 0b and EmptiedAt: -1L
 @commands Survival client with a few curios worn (a ring, a necklace, a belt, a back item) and a cosmetic helmet and boots (Cosmetic Armor Reworked); die; open the corpse; take a screenshot (F2) with nothing hovered and one with a curio hovered; for the two-column case summon or die with more than 12 curios (or set `curioCap` and use a Curios slot-heavy kit)
 @pass LOOK (screenshot to the owner before any polish): top row = 4 armor slots, 4 cosmetic slots (helmet leftmost, empty ones show the armor silhouettes), offhand at the right end; a Curios-style panel hugs the window's left edge with one slot per curio worn, in slot type order, a second column further left past 12; a hovered curio's tooltip names its slot type ("Curio: Ring"), a cosmetic piece says "Cosmetic armor"; no Additional Items button when every extra item is in a section
 @fails offhand still at x 98 with a gap at the end: the `<init>` TAIL hook did not run; slots drawn but empty: the client cap differs from the server's (synced section tag missing); curio slots without the panel: `curios:textures/gui/inventory.png` moved; an Additional Items button that opens empty pages: the button flag redirect in `Guis` did not apply
-@sources feature_writeup/plan_corpses.md
+@sources feature_writeup/old_plans_need_execute/plan_corpses.md
 @reviewed 2026-11-22
 # owner 2026-11-30: hand check only, no shots
 # drafted r1124gate (2026-11-24): single-player client (`qrun.py client`) or `qrun.py pair`; every command names
@@ -617,7 +617,7 @@ look sections_idle: top row 4 armor, 4 cosmetic (gold helmet leftmost, gold boot
 @commands Survival client, same kit as CQ-CMP-18 plus a stack of extra items that go to Additional Items (a modded drop, for example a backpack's spill); die; (a) open the corpse, shift-click one curio, drag another into the inventory, press a hotbar number over a cosmetic piece; (b) die again with the full kit, put a different ring in the first ring slot, then open the corpse and press Transfer Items
 @pass (a) each taken item stacks with a fresh copy of the same item (no hidden tags; F3+H shows no `creativecompat:curio` or `Cosmetic*` keys); the section slot empties; Additional Items holds only the extra items; (b) every curio returns to the exact slot type and index it was in at death, the ring whose slot is taken goes to another ring slot or the inventory; cosmetic pieces go back to their cosmetic slots; nothing keeps a section tag
 @fails a curio in the wrong index of its type: the transfer packet hook ran after Corpse Curios Compat; a taken item does not stack: the tag strip missed a path (shift-click is `m_7648_`, hotbar swap is `onTake`); section items also on the Additional Items pages: the filtered view did not replace the container's inventory; run alone in a fresh client the corpse opens Additional Items or logs `IndexOutOfBoundsException: Index 90` on content packets: the main-screen redirect in `CorpseGuisMixin` or the `setSlots` trim in `CorpseAdditionalContainerMixin` is missing (creative-compat-publish #20)
-@sources feature_writeup/plan_corpses.md
+@sources feature_writeup/old_plans_need_execute/plan_corpses.md
 @reviewed 2026-11-25
 # owner 2026-11-30: hand check only, no shots
 # drafted r1124gate (2026-11-24): single-player client (`qrun.py client`) or `qrun.py pair`; every command names
@@ -735,7 +735,7 @@ look (a) the slot_item checks show the shift-clicked, dragged and hotbar-swapped
 @commands Survival client: wear a gold cosmetic helmet over an iron helmet, die; respawn and put a different cosmetic helmet (leather) in the cosmetic slot; look at the corpse; then take the gold cosmetic helmet out of the corpse and look again
 @pass the corpse wears the gold helmet (its own cosmetic stack), not the leather one the player wears now; after it is taken (within a second) the corpse shows the iron helmet; the living player still shows the leather cosmetic helmet
 @fails the corpse shows the leather helmet: Cosmetic Armor Reworked's UUID swap still wins (the NORMAL `RenderPlayerEvent.Pre` listener did not run or ran first); the living player shows the corpse's helmet: the Post restore missed
-@sources feature_writeup/plan_corpses.md
+@sources feature_writeup/old_plans_need_execute/plan_corpses.md
 @reviewed 2026-11-22
 # owner 2026-11-30: hand check only, no shots
 # drafted r1124gate (2026-11-24): single-player client (`qrun.py client`) or `qrun.py pair`; every command names
@@ -809,7 +809,7 @@ look corpse_gold: the corpse wears the gold helmet (its own cosmetic stack), not
 @commands Survival client, same kit as CQ-CMP-18 plus an elytra in the Elytra Slot back slot and one curio with its render toggled off (the eye button on its Curios slot); die; look at the corpse from the front and the back, take a screenshot (F2); then take the elytra and one visible curio out of the corpse and look again after a second; done together with the CQ-CMP-18 screenshot look-check
 @pass LOOK (screenshot to the owner with CQ-CMP-18): the corpse's player model shows the curios that draw on the player (belt, necklace, back items) and the elytra on its back over the chestplate, as the player looked before death; the render-toggled curio does not show; after the items are taken (within a second) they no longer show; the living player's own curios are unaffected
 @fails no curios on the model: the dummy player's curios handler was not filled (no `Curios` list in the synced section tag, or the `RenderPlayerEvent.Pre` listener did not reach `CorpseCuriosClient.fill`); the elytra missing while curios show: Elytra Slot's layer reads another source; the toggled curio shows: the `Hidden` flag was not recorded at death; taken items still show: the fill is not redone on a resync
-@sources feature_writeup/plan_corpses.md
+@sources feature_writeup/old_plans_need_execute/plan_corpses.md
 @reviewed 2026-11-28
 # owner 2026-11-30: hand check only, no shots
 # drafted r1124gate (2026-11-24): single-player client (`qrun.py client`) or `qrun.py pair`; every command names
@@ -891,7 +891,7 @@ look (with the CQ-CMP-18 shots; owner review 2026-11-28: the old shots were 4 bl
 @pass LOOK (screenshot to the owner with CQ-CMP-18): the skeleton wears the gold helmet (cosmetic over real), the visible curios and the elytra on its back; the render-toggled curio does not show; after taking, the iron helmet shows and the elytra is gone within a second; the wither skeleton shows the same; no warning `curio renderer for ... failed on a corpse skeleton` in `logs/latest.log` (if one is there, name the item: its renderer is player-only and is skipped)
 @fails nothing on the skeleton: `CorpseSkeletonLayer` not added (the AddLayers listener on the mod bus did not run) or the corpse pointer is not set while the skeleton draws; the real helmet shows: `withCosmetics` not applied; the wither skeleton bare while the plain one is dressed: the layer was not added to the wither look
 @absent creativecompat:corpse (an NBT compound key on the corpse entity, not a registry id)
-@sources feature_writeup/plan_corpses.md
+@sources feature_writeup/old_plans_need_execute/plan_corpses.md
 @reviewed 2026-11-22
 # owner 2026-11-30: hand check only, no shots
 # drafted r1124gate (2026-11-24): single-player client (`qrun.py client`) or `qrun.py pair`; every command names
@@ -1072,7 +1072,7 @@ look 4 script lines; jar crop recipes = pack folder count, 2 tags
 @pass LOOK (screenshot to the owner with CQ-CMP-18): the skeleton's wings show the dye color and the banner pattern as the player's did; the vanilla elytra shows the vanilla wings; no `CorpseSkeletonLayer custom elytra failed` line in `logs/latest.log`
 @fails vanilla wings for the customized elytra: `CorpseCustomElytra` not used (Customizable Elytra not detected, or the layer failed and fell back: read the log line)
 @absent creativecompat:corpse (an NBT compound key on the corpse entity, not a registry id)
-@sources feature_writeup/plan_corpses.md
+@sources feature_writeup/old_plans_need_execute/plan_corpses.md
 # drafted r1124gate (2026-11-24): single-player client (`qrun.py client`) or `qrun.py pair`; every command names
 # PerfEval (the capture client's player), none uses @s, so `>` runs as the player or on the server console alike.
 # Corpse menu indices (Corpse 1.0.17 + Compat): 0-3 armor helmet first, 4 offhand, 5-31 main, 32-40 hotbar,

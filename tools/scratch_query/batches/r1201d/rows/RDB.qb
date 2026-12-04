@@ -6,7 +6,7 @@
 @@title SQ-RDB Rustic Delight baked into its member, 2026-11-10 ([plan_rustic_fold_in.md](../plan_rustic_fold_in.md) 7, [rustic_delight.md](../rustic_delight.md) 5.14, TODO `creativedelight/members #55`)
 @@date 2026-11-10
 @@jars creativedelight
-@@sources feature_writeup/plan_rustic_fold_in.md feature_writeup/rustic_delight.md
+@@sources feature_writeup/old_plans_need_execute/plan_rustic_fold_in.md feature_writeup/rustic_delight.md
 @@code development/creativeDelight/members/rustic/src development/creativeDelight/members/rustic/build.gradle development/creativeDelight/build.gradle kubejs/data/creativedelight/kubejs/rusticdelight development/creativeDelight/src/main/resources/kubejs_startup/rusticdelight kubejs/assets/creativedelight/kubejs/rusticdelight development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDResources.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java development/creativeDelight/src/main/resources/data/creativedelight/swaps development/creativeDelight/src/main/resources/packs/mods/supplementaries
 @@prep spawn-animals=true
 @@text
@@ -154,7 +154,7 @@ look textures and names as before, the six pancake recolours, coaster pancakes (
 @@title SQ-RDB Rustic Delight with no rustic_upstream folder, 2026-11-10 ([plan_rustic_fold_in.md](../plan_rustic_fold_in.md) 7, [rustic_delight.md](../rustic_delight.md) 5.14; moved out of section 1 on 2026-11-18, plan_rowfix_r1118 R4)
 @@date 2026-11-10
 @@jars creativedelight
-@@sources feature_writeup/plan_rustic_fold_in.md feature_writeup/rustic_delight.md
+@@sources feature_writeup/old_plans_need_execute/plan_rustic_fold_in.md feature_writeup/rustic_delight.md
 @@code development/creativeDelight/members/rustic/src development/creativeDelight/members/rustic/build.gradle development/creativeDelight/build.gradle development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDResources.java development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CreativeDelight.java
 @@prep spawn-animals=true
 @@prep rm rustic_upstream

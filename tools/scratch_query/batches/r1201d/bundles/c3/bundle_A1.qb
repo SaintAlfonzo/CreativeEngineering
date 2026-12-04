@@ -108,7 +108,7 @@ look both execute lines "Test passed"
 @pass each oven muffin recipe's flour slot reads `#creativedelight:flour_or_cornmeal`; `*_muffin_sequenced_assembly` / `sweet_potato_cupcake_sequenced_assembly` exist on paper (flour or cornmeal, egg, sweetener, 2 fruit, 250 mB `#forge:milk`) -> 6 (the oven stays 4); the three incomplete items are registered
 @fails `cd_food.js` muffinBake, `cd_transition_items.js` muffin rows (a missing row throws `no incomplete item registered` at load)
 @jars creativedelight
-@sources feature_writeup/plan_unblocked_batch_1121.md kubejs/data/creativedelight/kubejs/creativedelight/baking.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_food.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_transition_items.js kubejs/data/creativedelight/kubejs/neapolitan/recipes.js kubejs/data/creativedelight/kubejs/endersdelight/recipes.js kubejs/data/creativedelight/kubejs/fruitsdelight/recipes.js kubejs/data/creativedelight/kubejs/create/recipes.js
+@sources feature_writeup/old_plans_need_execute/plan_unblocked_batch_1121.md kubejs/data/creativedelight/kubejs/creativedelight/baking.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_food.js development/creativeDelight/src/main/resources/kubejs_startup/creativedelight/cd_transition_items.js kubejs/data/creativedelight/kubejs/neapolitan/recipes.js kubejs/data/creativedelight/kubejs/endersdelight/recipes.js kubejs/data/creativedelight/kubejs/fruitsdelight/recipes.js kubejs/data/creativedelight/kubejs/create/recipes.js
 @tier T2
 @reviewed 2026-11-24
 @absent kubejs:incomplete_blueberry_muffin kubejs:incomplete_cranberry_muffin kubejs:incomplete_sweet_potato_cupcake (registered after the last /dumpall)
@@ -308,7 +308,7 @@ reject verb=\S+ .*done=0
 @pass +20 / +10 hunger, no effects; the `[golden values]` line counts one more food; neither eaten at full hunger (ROLL-25)
 @fails `PAIRS` skipped (mod id)
 @jars creativedelight
-@sources feature_writeup/plan_meals_rolls_bbq.md
+@sources feature_writeup/old_plans_need_execute/plan_meals_rolls_bbq.md
 @tier T2
 @reviewed 2026-11-26
 @from batches/r1113/fix_c2a1.qb
@@ -352,7 +352,7 @@ reject \[cdevtest\] verb=\S+ .*error=
 @pass (a) 5 pickles in slot 7, slots 0-5 empty; (b) no batch, progress 0, slots unchanged; (c) three batches, each slot loses exactly 1 per batch (3, 2, 1, 0), 15 pickles
 @fails (b) starts or (c) takes 2+ from a slot: `FermentingRecipe.assignSlots` (shared-slot fallback still in the installed jar? check the nested `backportedVintage-...-18`)
 @jars creativedelight
-@sources feature_writeup/plan_creative_delight.md feature_writeup/creative_delight.md feature_writeup/display_delight.md feature_writeup/vintage_delight.md
+@sources feature_writeup/old_plans_need_execute/plan_creative_delight.md feature_writeup/creative_delight.md feature_writeup/display_delight.md feature_writeup/vintage_delight.md
 @tier T2
 @reviewed 2026-11-16
 > forceload add 1240 1200 1255 1215

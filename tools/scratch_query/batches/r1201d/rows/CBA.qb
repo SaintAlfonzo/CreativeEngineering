@@ -6,7 +6,7 @@
 @@title SQ-CBA Creative Brewing chain on its own (CEPortTesting), 2026-11-06 ([creative_brewing.md](../creative_brewing.md) 6, [plan_cb_publish.md](../plan_cb_publish.md) 1.2 and 14, TODO `creativebrewing/publish #3`)
 @@date 2026-11-06
 @@jars creativebrewing creativecommon
-@@sources feature_writeup/creative_brewing.md feature_writeup/plan_cb_publish.md
+@@sources feature_writeup/creative_brewing.md feature_writeup/old_plans_need_execute/plan_cb_publish.md
 @@modset port_chain chain +creativedevtools-*.jar
 @@prep A: boot=2: toml creativebrewing-common.toml members vinery false
 @@prep A: boot=3: toml creativebrewing-common.toml members vinery true

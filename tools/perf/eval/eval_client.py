@@ -79,7 +79,7 @@ def start_xvfb(game):
 	return x, ":" + num.decode()
 
 
-def launch(game, nodebuglog=False, maxage="60m", maxsize="1g", server=None, ownsrv=None, display="real"):
+def launch(game, nodebuglog=False, maxage="60m", maxsize="1g", server=None, ownsrv=None, display="real", xmx=None):
 	live = subprocess.run(["bash", os.path.join(INST, "tools/scratch_query/game_jvms.sh")],
 						  capture_output=True, text=True).stdout.strip()
 	# ownsrv=PID: the caller's own scratch server for a row that needs a server and a client (server first)
@@ -95,8 +95,10 @@ def launch(game, nodebuglog=False, maxage="60m", maxsize="1g", server=None, owns
 		host, _, port = server.rpartition(":")
 		extra = ["--server", host, "--port", port]
 	args = launch_client.build_args(game, extra=extra, jvm_extra=jvm, username="PerfEval")
-	args = [a if not a.startswith("-Xmx") else next(x for x in launch_client.logged_args() if x.startswith("-Xmx"))
-			for a in args]
+	# xmx (or env CE_CLIENT_XMX, e.g. 4G): a heap for this launch; default the owner's last logged one, so perf evals compare
+	xmx = xmx or os.environ.get("CE_CLIENT_XMX")
+	heap = "-Xmx" + xmx if xmx else next(x for x in launch_client.logged_args() if x.startswith("-Xmx"))
+	args = [heap if a.startswith("-Xmx") else a for a in args]
 	if nodebuglog:
 		args = [a for a in args if not (a.startswith("-Dlog4j.configurationFile=") and a.endswith("-debug.xml"))]
 	env = dict(os.environ, DISPLAY=os.environ.get("DISPLAY", ":1"))

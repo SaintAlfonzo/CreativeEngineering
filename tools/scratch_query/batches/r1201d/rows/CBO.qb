@@ -6,7 +6,7 @@
 @@title SQ-CBO Creative Brewing with and without its optional dependencies, 2026-11-06 ([creative_brewing.md](../creative_brewing.md) 2.4, 2.5 and 6, [plan_cb_publish.md](../plan_cb_publish.md) M2, TODO `creativebrewing/publish #10`)
 @@date 2026-11-06
 @@jars creativebrewing creativecommon
-@@sources feature_writeup/creative_brewing.md feature_writeup/plan_cb_publish.md
+@@sources feature_writeup/creative_brewing.md feature_writeup/old_plans_need_execute/plan_cb_publish.md
 @@modset port_chain optional +creativedevtools-*.jar
 @@prep A: boot=2: toml creativebrewing-common.toml members vinery false
 @@prep A: boot=2: toml creativebrewing-common.toml members brewinandchewin false

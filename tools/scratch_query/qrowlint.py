@@ -285,6 +285,16 @@ def _under_tracked(src):
 
 
 @lru_cache(maxsize=None)
+def moved_at(p):
+	"""Time of the commit that put a plan doc into an archive folder: the move is no change of its text (#41)."""
+	if not re.match(r'feature_writeup/(plans_archive|old_plans_need_execute)/', p):
+		return None
+	r = subprocess.run(['git', '-C', str(ROOT), 'log', '-1', '--diff-filter=A', '--format=%ct', '--', p],
+					   capture_output=True, text=True).stdout.strip()
+	return int(r) if r else None
+
+
+@lru_cache(maxsize=None)
 def newest_change(src):
 	"""(time, path) of the newest change to src (file or directory), or None. A markdown file counts only changes
     outside its generated blocks and section 0 status paragraphs, so a status-only edit does not stale a row."""
@@ -296,7 +306,7 @@ def newest_change(src):
 		if best is None or t > best[0]:
 			if p.endswith('.md') and p == src:
 				t = content_change(p)
-				if t is None:
+				if t is None or t == moved_at(p):
 					continue
 			best = (t, p)
 	return best

@@ -6,7 +6,7 @@
 @@title SQ-CBP Creative Brewing polish: absent-mods fixes, effects into Common, gear rows into Equipment, 2026-11-06 ([plan_cb_polish.md](../plan_cb_polish.md) 1 to 3, TODO `creativebrewing/publish #11` to `#19`)
 @@date 2026-11-06
 @@jars creativebrewing creativecommon creativedelight creativeequipment
-@@sources feature_writeup/plan_cb_polish.md
+@@sources feature_writeup/plans_archive/plan_cb_polish.md
 @@modset port_chain chain +creativedevtools-*.jar
 @@text
 @@text Not run. Built 2026-11-06 (Creative Common 1.1.0, Creative Equipment 1.0.0, Creative Brewing 1.0.0), NOT installed. Copy all

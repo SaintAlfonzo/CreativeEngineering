@@ -6,7 +6,7 @@
 @@title SQ-RPS Raspberry Pie standalone, isolation tests, 2026-11-21 ([plan_rp_standalone.md](../plan_rp_standalone.md) section 6, TODO `food-tuning #38` to `#46`)
 @@date 2026-11-21
 @@jars solraspberrypie
-@@sources feature_writeup/plan_rp_standalone.md development/solRaspberryPie
+@@sources feature_writeup/old_plans_need_execute/plan_rp_standalone.md development/solRaspberryPie
 @@code development/solRaspberryPie
 @@owns development/solRaspberryPie/src/main/resources/META-INF/mods.toml development/solRaspberryPie/build.gradle development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/RpMixinPlugin.java
 @@modset rps only
@@ -605,7 +605,7 @@ look pickers: Regeneration I at 5 and 9 (gone from 13, flat Regeneration at 10),
 @@title SQ-RPS-08 Raspberry Pie standalone with a stubbed Alex's Mobs, 2026-11-23 ([plan_rp_standalone.md](../plan_rp_standalone.md) section 6 RPS-06, TODO `food-tuning #38` to `#46`)
 @@date 2026-11-23
 @@jars solraspberrypie
-@@sources feature_writeup/plan_rp_standalone.md development/solRaspberryPie
+@@sources feature_writeup/old_plans_need_execute/plan_rp_standalone.md development/solRaspberryPie
 @@modset rps alex
 @@prep run python3 "$INST/tools/scratch_query/rps_fixture.py" stub "mods/alexsmobs-*.jar"
 @@text
@@ -629,7 +629,7 @@ shell grep -c "the Fleet-Footed fix is off" logs/latest.log; test "$(grep -c "th
 @@title SQ-RPS-10 Raspberry Pie standalone with a wrong-shape diversity table, 2026-11-23 ([plan_rp_standalone.md](../plan_rp_standalone.md) section 10 PR-RP-04)
 @@date 2026-11-23
 @@jars solraspberrypie
-@@sources feature_writeup/plan_rp_standalone.md development/solRaspberryPie
+@@sources feature_writeup/old_plans_need_execute/plan_rp_standalone.md development/solRaspberryPie
 @@code development/solRaspberryPie
 @@modset rps only
 @@prep run python3 "$INST/tools/scratch_query/rps_fixture.py" table "mods/solRaspberryPie-*.jar" bad '{"values": [1, 2]}'
@@ -655,7 +655,7 @@ shell grep -c "has the wrong shape" logs/latest.log; test "$(grep -c "has the wr
 @@title SQ-RPS-07 Raspberry Pie in the pack: table split with an extra table file, 2026-11-23 ([plan_rp_standalone.md](../plan_rp_standalone.md) section 6 RPS-07, P8)
 @@date 2026-11-23
 @@jars solraspberrypie creativedelight
-@@sources feature_writeup/plan_rp_standalone.md development/solRaspberryPie
+@@sources feature_writeup/old_plans_need_execute/plan_rp_standalone.md development/solRaspberryPie
 @@code development/solRaspberryPie development/creativeDelight/src/main kubejs/data/creativedelight/kubejs/solapplepie kubejs/data/creativedelight/kubejs kubejs/generation_scripts/food development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func
 @@prep run python3 "$INST/tools/scratch_query/rps_fixture.py" table "mods/solRaspberryPie-*.jar" rps07 '{"values": {"minecraft:bread": 7.25, "nosuchmod:thing": 3.0}}'
 @@text
@@ -713,7 +713,7 @@ look ForgeCaps: solraspberrypie:diet maxDiversity about 11.97 (bread at the fixt
 @@title SQ-RPS-04 Raspberry Pie standalone beside a loose Apple Pie 2.2.0, 2026-11-23 ([plan_rp_standalone.md](../plan_rp_standalone.md) section 6 RPS-04)
 @@date 2026-11-23
 @@jars solraspberrypie
-@@sources feature_writeup/plan_rp_standalone.md development/solRaspberryPie
+@@sources feature_writeup/old_plans_need_execute/plan_rp_standalone.md development/solRaspberryPie
 @@code development/solRaspberryPie
 @@owns development/solRaspberryPie/build.gradle development/solRaspberryPie/src/main/resources/META-INF/mods.toml
 @@modset rps only

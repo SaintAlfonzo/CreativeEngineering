@@ -80,6 +80,7 @@ File format (on top of the qrun batch format in qrun.py's docstring; qrun ignore
     @absent ID ... (TEXT)     ids the steps name that the dumps do not list, on purpose: removed ids a negative test
                               gives, old ids an old-jar boot places, ids registered after the last /dumpall;
                               qrowlint.py skips them (ids in TEXT count too)
+    @needs SQ-X SQ-Y          rows of this section a rerun must run first (what qneeds.py's tracing misses)
     @odds P N                 the row needs at least one hit in N tries at chance P (0.1 40); lint refuses over 1% misses
     > cmd / waitlog / ...     the row's steps (qrun format)
 
@@ -106,7 +107,7 @@ CELL_KEYS = ['id', 'group', 'commands', 'pass', 'fails']
 ROW_RE = re.compile(r'^\|\s*((?:SQ|CQ)-[A-Za-z][A-Za-z0-9]*)-\S')
 CODE_RE = re.compile(r'\b(?:SQ|CQ)-([A-Za-z][A-Za-z0-9]*)(?=-[A-Za-z0-9])')
 SECTION_META = ('title', 'date', 'reviewed', 'jars', 'sources', 'code', 'owns', 'tier', 'phase', 'archived', 'modset')
-ROW_META = ('group', 'commands', 'pass', 'fails', 'jars', 'sources', 'tier', 'phase', 'owner', 'client', 'reviewed', 'from', 'draft', 'superseded', 'absent', 'boot', 'modset', 'code', 'owns', 'odds')
+ROW_META = ('group', 'commands', 'pass', 'fails', 'jars', 'sources', 'tier', 'phase', 'owner', 'client', 'reviewed', 'from', 'draft', 'superseded', 'absent', 'boot', 'modset', 'code', 'owns', 'odds', 'needs')
 TIERS = ('T1', 'T2', 'T3')
 # run order (scratch-test skill step 6); longwait is never written, qplan.py derives it from long + a Testing TODO row
 PHASES = ('priority', 'server', 'longwait', 'worldgen', 'client', 'long')

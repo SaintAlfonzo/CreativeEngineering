@@ -6,7 +6,7 @@
 @@title SQ-HCS Hearth crow swap: spawn crash fix, H&H crow, nest spawning, tree and roof nests, 2026-11-10 ([plan_hearth_crow_swap.md](../plan_hearth_crow_swap.md) section 8, TODO `creativedelight/members #54`, `largecontent/mod-additions #60`)
 @@date 2026-11-10
 @@jars creativedelight
-@@sources feature_writeup/plan_hearth_crow_swap.md
+@@sources feature_writeup/old_plans_need_execute/plan_hearth_crow_swap.md
 @@code development/creativeDelight/members/hearth kubejs/data/creativedelight/kubejs/hearthandharvest development/creativeDelight/src/main/resources/kubejs_startup/hearthandharvest kubejs/assets/creativedelight/kubejs/hearthandharvest
 @@prep spawn-animals=true
 @@prep toml hearthandharvest-common.toml crow stealChance 1.0

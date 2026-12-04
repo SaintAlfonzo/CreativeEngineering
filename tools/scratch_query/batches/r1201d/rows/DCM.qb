@@ -6,7 +6,7 @@
 @@title SQ-DCM / SQ-CBS / SQ-CDFO Creative Brewing publish prep, Step 1 (dicts to Common, guards, fold-in, namespace, names), 2026-11-04 ([plan_cb_publish.md](../plan_cb_publish.md) 8)
 @@date 2026-11-04
 @@jars creativebrewing creativecommon creativedelight
-@@sources feature_writeup/plan_cb_publish.md
+@@sources feature_writeup/old_plans_need_execute/plan_cb_publish.md
 @@text
 @@text Not run. Built 2026-11-04 (Creative Common 1.1.0 and the jars listed in plan_cb_publish.md 9), NOT installed. Install order
 @@text C, P, L, W, D, B, Q, game closed. Offline checks already passed: dict baseline equal

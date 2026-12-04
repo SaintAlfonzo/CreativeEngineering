@@ -74,7 +74,7 @@ look shell.txt: advancements enabled = true, creative_menu disabled = false, no 
 @@title SQ-CMV Creative Common mixin version gate above the tested range: Common alone plus Armor Trims reporting 1.4.0, 2026-11-19 ([creative_engineering.md](../creative_engineering.md) 7.1; moved out of section 1 by plan_rowfix_r1118 R4)
 @@date 2026-11-05
 @@jars creativecommon
-@@sources feature_writeup/creative_engineering.md feature_writeup/plan_rowfix_r1118.md
+@@sources feature_writeup/creative_engineering.md feature_writeup/plans_archive/plan_rowfix_r1118.md
 @@code development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java development/creativeCommon/src/main/resources/creativecommon.mixins.json development/creativeCommon/src/main/resources/META-INF/mods.toml development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/compat/ArmorTrimsItemCache.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CreativeCommon.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/mixin/ArmorTrimsLargeItemListsMixin.java tools/scratch_query/modsets/cc_only.toml
 @@owns development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/perf/CommonMixinPlugin.java
 @@modset cc_only alone +@trims

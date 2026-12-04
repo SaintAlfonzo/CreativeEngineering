@@ -15,6 +15,7 @@ villager trades moved onto global.trades.villager. Prints a summary and the diff
 	    BASE, NEW: folders holding villager_trades.json. Pass: the listed professions' offers are equal.
 	python3 tools/dump_diff.py food BASE NEW
 	    BASE, NEW: folders holding food/foods.json (/dumpfood). Pass: the same foods with the same values and effects.
+	--skip-ns a,b (recipes, tags, food): leave out ids of mods the new dump ran without (qbaseline.py passes them).
 """
 import csv
 import json
@@ -36,9 +37,16 @@ def pairs(args, flag):
 	return out, rest
 
 
+SKIP = set()
+
+
+def keep(rid):
+	return rid.lstrip('#').split(':', 1)[0] not in SKIP
+
+
 def recipe_ids(folder):
 	with open(Path(folder) / 'recipes' / 'all.csv', newline='', encoding='utf-8') as fh:
-		return [row['id'] for row in csv.DictReader(fh)]
+		return [row['id'] for row in csv.DictReader(fh) if keep(row['id'])]
 
 
 def recipes(base, new, moves):
@@ -81,8 +89,10 @@ def tags(base, new, renames):
 				if tag.startswith(old):
 					return nw + tag[len(old):]
 			return tag
-		a = {rename(t): sorted(rename(m) for m in v) for t, v in a.items()}
-		b = {t: sorted(rename(m) for m in v) for t, v in b.items()}
+		a = {rename(t): sorted(rename(m) for m in v if keep(m)) for t, v in a.items() if keep(t)}
+		b = {t: sorted(rename(m) for m in v if keep(m)) for t, v in b.items() if keep(t)}
+		if SKIP:   # a tag only an absent mod filled
+			a, b = ({t: v for t, v in x.items() if v} for x in (a, b))
 		diff = [t for t in sorted(set(a) | set(b)) if a.get(t) != b.get(t)]
 		print(f'{path.name}: {len(a)} / {len(b)} tags, {len(diff)} differ')
 		for t in diff:
@@ -119,7 +129,7 @@ def trades(base, new, professions):
 def food(base, new):
 	def load(folder):
 		data = json.loads((Path(folder) / 'food' / 'foods.json').read_text(encoding='utf-8'))
-		return {f['id']: f for f in data['foods']}
+		return {f['id']: f for f in data['foods'] if keep(f['id'])}
 	a, b = load(base), load(new)
 	only_a, only_b = sorted(set(a) - set(b)), sorted(set(b) - set(a))
 	changed = sorted(k for k in set(a) & set(b) if a[k] != b[k])
@@ -141,6 +151,10 @@ def main(argv):
 		print(__doc__)
 		return 2
 	kind, rest = argv[0], argv[1:]
+	if '--skip-ns' in rest:
+		i = rest.index('--skip-ns')
+		SKIP.update(x for x in rest[i + 1].split(',') if x)
+		del rest[i:i + 2]
 	if kind == 'recipes':
 		moves, rest = pairs(rest, '--move')
 		return 0 if recipes(rest[0], rest[1], moves) else 1

@@ -221,7 +221,7 @@ look server tick under 50 ms with 40 bots (perf segment mean / p99); record the 
 @@title SQ-PWG Power Grid port, 2026-11-13 ([plan_power_grid.md](../plan_power_grid.md) P0 gate; [power_grid.md](../power_grid.md) 7; TODO `largecontent/mod-additions #74`)
 @@date 2026-11-13
 @@jars powergrid
-@@sources feature_writeup/plan_power_grid.md feature_writeup/power_grid.md
+@@sources feature_writeup/old_plans_need_execute/plan_power_grid.md feature_writeup/power_grid.md
 @@code development/backportedPowerGrid kubejs/server_scripts/other/power_grid.js
 @@owns development/backportedPowerGrid/gradle.properties
 @@prep PGJAR=jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-20.jar spawn-animals=true spawn-npcs=true
@@ -6703,7 +6703,7 @@ look the items ride unchanged: the deployer speed (show of the deployer) or the 
 @@title SQ-PWG Power Grid P11 fixes, 2026-11-14 ([plan_bugfix_1114.md](../plan_bugfix_1114.md) 8, [plan_power_grid.md](../plan_power_grid.md) P11; TODO `largecontent/mod-additions #78`, `#79`, `#82` to `#87`)
 @@date 2026-11-14
 @@jars powergrid
-@@sources feature_writeup/plan_bugfix_1114.md feature_writeup/plan_power_grid.md
+@@sources feature_writeup/old_plans_need_execute/plan_bugfix_1114.md feature_writeup/old_plans_need_execute/plan_power_grid.md
 @@code development/backportedPowerGrid kubejs/server_scripts/other/power_grid.js
 @@prep PGJAR=jar_archive/pwg_gate/backportedPowerGrid-0.6.2-ce-19.2-20.jar spawn-animals=true spawn-npcs=true
 @@prep toml loadingprotection-common.toml '"Loading Protection Configuration"' protectionDuration 1

@@ -7,7 +7,7 @@
 @@phase worldgen
 @@date 2026-11-09
 @@jars creativedevtools
-@@sources feature_writeup/plan_structure_catalogue.md
+@@sources feature_writeup/old_plans_need_execute/plan_structure_catalogue.md
 @@code development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/cdevplace development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/CreativeDevtools.java development/creativeDevtools/src/main/java/com/SaintAlfonzo/creativedevtools/DevtoolsConfig.java development/creativeDevtools/src/main/resources development/creativeDevtools/build.gradle kubejs/generation_scripts/worldgen/structure_tags.json kubejs/generation_scripts/worldgen/structure_groups.json
 @@reviewed 2026-11-20
 @@prep level-type=creativedevtools:structure_catalogue

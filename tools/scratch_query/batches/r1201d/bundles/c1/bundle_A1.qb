@@ -429,7 +429,7 @@ look the config block lists the five values; the loot JSON has the copy_nbt Oil 
 @pass the removed stacks are gone from the chest with no missing-registry warning, the other three stay; `/give` fails (unknown item); JEI shows no golden or gilded honey bottle or milk bucket and no matching can; latest.log has no KubeJS error from `goldenfood` scripts; the other golden foods and cans still eat and can; plain honey and milk still work
 @fails a stale `i.golden_honey_bottle` / `i.golden_milk_bucket` key in a script; a missing `removed.json` entry
 @jars creativecommon creativedelight creativeworldgen
-@sources feature_writeup/plan_creative_delight.md
+@sources feature_writeup/old_plans_need_execute/plan_creative_delight.md
 @tier T2
 @draft no batch holds this row yet
 @absent goldenfood:golden_honey_bottle goldenfood:enchanted_golden_milk_bucket creativedelight:canned_golden_honey_bottle (removed; written into the chest and given on purpose)
@@ -455,7 +455,7 @@ kjsexpect \[loot-tuning\] \d+ rules -> rewrote \d+ tables
 @commands `/dumptags` item `barbequesdelight:raw_skewers`; bot crafts a raw pack skewer with a cumin powder, then with a barbeque sauce
 @pass 18 raws in the tag; powder craft works, sauce refused (BBQ-36)
 @jars creativedelight
-@sources feature_writeup/plan_meals_rolls_bbq.md
+@sources feature_writeup/old_plans_need_execute/plan_meals_rolls_bbq.md
 @tier T2
 @reviewed 2026-11-20
 @from batches/r1113/c2_a1.qb
@@ -864,7 +864,7 @@ look only the lines of the pack-dump comparison (< pack dump only, > scratch ser
 @pass three batches finish: 3 fermented garlic honey in slot 7; slots 0-3 lose exactly 1 each per batch (3, 2, 1, 0); slot 4 loses 1 honey per batch; 3 glass bottles in slot 9
 @fails stalls after one batch: `FermentingRecipe.assignSlots` / the jar's `craftItem(recipe, slots)`
 @jars creativedelight
-@sources feature_writeup/plan_creative_delight.md feature_writeup/creative_delight.md feature_writeup/display_delight.md feature_writeup/vintage_delight.md
+@sources feature_writeup/old_plans_need_execute/plan_creative_delight.md feature_writeup/creative_delight.md feature_writeup/display_delight.md feature_writeup/vintage_delight.md
 @tier T2
 @reviewed 2026-11-26
 # r1126q (2026-11-26): defaults need no config edit; each stage warps 650 ticks (recipe 600 plus the start tick) and reads the inventory
@@ -903,7 +903,7 @@ look the three inv lines: stage 1 slots 0-3 hold 2 each and slot 4 holds 2; stag
 @pass (b) (strict per slot, flipped 2026-11-04) neither starts: both inventories unchanged after 1300 ticks; (c) slot 9 stays 64 and 3 more bottles lie as items on top of the jar after 2400 ticks (none doubled)
 @fails duplicate or lost bottle: note where it came from (slot 9 count vs entities); (c) does not run: `stallWhenFull = false` not read (`vintage.pickling_jar.stallWhenFull`)
 @jars creativedelight
-@sources feature_writeup/plan_creative_delight.md feature_writeup/creative_delight.md feature_writeup/display_delight.md feature_writeup/vintage_delight.md
+@sources feature_writeup/old_plans_need_execute/plan_creative_delight.md feature_writeup/creative_delight.md feature_writeup/display_delight.md feature_writeup/vintage_delight.md
 @tier T2
 @reviewed 2026-11-26
 # r1126q (2026-11-26): the per-tick timing of the ejection (+0 and +20 ticks, overflowEjectDelayTicks) is not read here: tickwarp runs whole ticks back to back and the
@@ -957,7 +957,7 @@ restart
 @pass `Done (`; `members:` line lists 20 ids with no `(NOT loaded: ...)`; no not-nested line; no `backported*` jar in the srv `mods/`; all five `/give` work; item counts at least the 2026-10-24 dump: displaydelight 212, fungidelight 32, veggiesdelight 89, vintagedelight 134 (higher is fine: later port builds added items); miners_delight exactly 51 (50 `MDItems` + CD's `raw_improvised_barbecue_stick`; 69 before the copper cup family was removed 2026-11-02, [miners_delight.md](../miners_delight.md))
 @fails Member missing: `bundle_members` or the jarjar `metadata.json` of the CD build; a not-nested line: a standalone jar slipped into the srv `mods/` (prep_srv.sh drop list); fewer items: compare that member's `-NN` jar in `META-INF/jarjar/` with build/libs
 @jars creativecommon creativedelight creativeworldgen
-@sources feature_writeup/plan_creative_delight.md feature_writeup/creative_delight.md feature_writeup/display_delight.md feature_writeup/vintage_delight.md
+@sources feature_writeup/old_plans_need_execute/plan_creative_delight.md feature_writeup/creative_delight.md feature_writeup/display_delight.md feature_writeup/vintage_delight.md
 @tier T2
 @reviewed 2026-11-30
 @from batches/r1102/b1_main.qb

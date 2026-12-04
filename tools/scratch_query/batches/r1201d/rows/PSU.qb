@@ -6,7 +6,7 @@
 @@title SQ-FCB Food and cooking batch, waves A and B, 2026-11-02 ([plan_food_cooking_batch.md](../plan_food_cooking_batch.md) "Built"; drinks are SQ-DRK, wave C is SQ-RB2)
 @@date 2026-11-02
 @@jars creativecalendar creativecommon creativedelight creativeworldgen
-@@sources feature_writeup/plan_food_cooking_batch.md
+@@sources feature_writeup/old_plans_need_execute/plan_food_cooking_batch.md
 @@prep A: difficulty=normal spawn-monsters=true spawn-animals=true spawn-npcs=true spawn-protection=16
 @@prep A: toml creativedelight-common.toml stem_fruit secondFruitMinutes 0
 @@prep A: toml creativedelight-common.toml stem_fruit thirdFruitMinutes 0

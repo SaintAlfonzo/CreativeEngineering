@@ -6,7 +6,7 @@
 @@title SQ-ENGM Creative Engineering content moved to its sibling jars, 2026-11-06 ([plan_cb_polish.md](../plan_cb_polish.md) 9, TODO `creativeengineering/carve #1`)
 @@date 2026-11-06
 @@jars creativebrewing creativecommon creativedelight
-@@sources feature_writeup/plan_cb_polish.md
+@@sources feature_writeup/plans_archive/plan_cb_polish.md
 @@prep B: difficulty=normal
 # SQ-ENGM-03 (judge-6, 2026-11-18): shrapnel flies maxDistance 12 at 1.4 blocks/tick (about 9 ticks), gone before the paced kill; slowed to 0.05 (about 12 s)
 @@prep B: toml creativecompat-common.toml shrapnel speed 0.05

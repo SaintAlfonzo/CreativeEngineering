@@ -147,11 +147,15 @@ Batch rows are written only for a run the owner asks for (part B), into
      qmodset.py docstring); a new set is a new manifest, not a new shell script. A jar that must report another
      version (a gate test) is rewritten by `@@prep run python3 "$INST/tools/scratch_query/jar_modver.py" "mods/X-*.jar" V`
      (a copy renamed over the hard link; SQ-CMV-03).
-2. **Each row stands alone**: it spawns its own bots (again after a `restart`), forceloads its own chunks, takes its own
+2. **Villagers** are Minecraft Comes Alive's (ST-1): summon `mca:male_villager` / `mca:female_villager`, select
+   `#zq:villagers`, never switch them off (lint `villager`). **Dump comparisons** name a baseline:
+   `qbaseline.py diff KIND pack .` (`refresh` after `/dumpall` on a gate boot).
+3. **Each row stands alone**: it spawns its own bots (again after a `restart`), forceloads its own chunks, takes its own
    captures and sets its own config. Shared setup too costly to repeat goes in `@boot 1` rows with the readers at
-   `@boot 2`: the drive always brings those along. A row that needs a random hit carries `@odds P N`. Lint code `self`,
+   `@boot 2`: the drive always brings those along; a rerun also pulls in the earlier rows a row leans on
+   (`qneeds.py`, setup only, no verdict; `@needs SQ-X` names what tracing misses). A row that needs a random hit carries `@odds P N`. Lint code `self`,
    an error in sections dated 2026-12-05 or later.
-3. **Lint**: `qrun.py lint BATCH` (batch lint; verb options, reply fields and bots, `qprecheck.py`; stale rows and dead
+4. **Lint**: `qrun.py lint BATCH` (batch lint; verb options, reply fields and bots, `qprecheck.py`; stale rows and dead
    ids, `qrowlint.py`); fix every E. Write a check from a real reply (grep `perf/runs/*/*_res/rows/*.log` for
    `verb=X`), never from memory. Results stay
    in the run doc and verdict files, never in the rows.

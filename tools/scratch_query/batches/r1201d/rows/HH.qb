@@ -11718,7 +11718,7 @@ look FD tab holds the pips and the cans (HNH-34); can tier names, "Area: NxN" an
 @@title SQ-SPD / SQ-SLK and Creative Delight fixes, 2026-11-14 ([plan_bugfix_1114.md](../plan_bugfix_1114.md) 1, 3.3 to 3.7, 4.3, 4.6, 5.1 #57 #58, 6.1, 7.3; TODO `largecontent/mod-additions #65` to `#69`, `#72`, `#76`, `food/types-and-tuning #39`, `dishes/meals #67`, `creativedelight/members #57`, `#58`, `farming/wild-crops #8`)
 @@date 2026-11-14
 @@jars creativebrewing creativecommon creativedelight creativedevtools creativeengineering creativemagic powergrid
-@@sources feature_writeup/plan_bugfix_1114.md
+@@sources feature_writeup/old_plans_need_execute/plan_bugfix_1114.md
 @@reviewed 2026-11-20
 @@prep spawn-animals=true difficulty=normal
 @@prep toml hearthandharvest-common.toml salt saltLickInterval 200

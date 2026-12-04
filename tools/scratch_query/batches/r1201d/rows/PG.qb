@@ -6,7 +6,7 @@
 @@title SQ-PG Portal Gun fixes and dyeing, 2026-11-07 ([plan_portal_gun.md](../plan_portal_gun.md), TODO `gameplay/tnt-and-portal #13..#16`)
 @@date 2026-11-07
 @@jars creativecompat creativedelight powergrid tempad
-@@sources feature_writeup/plan_portal_gun.md
+@@sources feature_writeup/old_plans_need_execute/plan_portal_gun.md
 @@code development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/portalgun development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/portals development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/mixin development/creativeCompat/src/main/resources/creativecompat.mixins.json development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/compat development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CompatConfig.java development/creativeCompat/src/main/java/com/SaintAlfonzo/creativecompat/CreativeCompat.java development/creativeCompat/src/main/resources/data/creativecompat/recipes development/creativeCompat/src/main/resources/assets/creativecompat/lang kubejs/data/creativemagic/kubejs development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func
 @@owns development/creativeCompat/src/main/resources/creativecompat.mixins.json
 @@prep difficulty=normal spawn-animals=true spawn-npcs=true

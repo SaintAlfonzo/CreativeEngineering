@@ -8,7 +8,7 @@
 @@date 2026-11-18
 @@reviewed 2026-11-24
 @@jars creativecommon creativecompat creativedelight creativeequipment creativemagic creativelabels creativeworldgen
-@@sources feature_writeup/plan_rowfix_r1118.md feature_writeup/namespace_move.md
+@@sources feature_writeup/plans_archive/plan_rowfix_r1118.md feature_writeup/namespace_move.md
 @@tier T3
 @@modset release_1202
 @@prep spawn-animals=true
@@ -368,7 +368,7 @@ look RECORD: locate answer and distance from 3000 3000; flesh present in the new
 @@date 2026-11-18
 @@reviewed 2026-11-20
 @@jars creativecommon creativedelight
-@@sources feature_writeup/plan_cd_namespace.md feature_writeup/plan_rowfix_r1118.md
+@@sources feature_writeup/old_plans_need_execute/plan_cd_namespace.md feature_writeup/plans_archive/plan_rowfix_r1118.md
 @@tier T3
 @@modset release_1202
 @@prep run python3 "$INST/tools/scratch_query/update_sim.py" --base-only

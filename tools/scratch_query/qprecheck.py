@@ -24,6 +24,9 @@ Codes (E = the row will fault, W = probably):
   W look       a look with no step before it that prints anything
   W echo       a reject that matches the row's own command
   W modset     a command names a mod whose jar the row's mod set leaves out
+  villager     the row summons or selects minecraft:villager, or switches Minecraft Comes Alive's villagers off (ST-1): the
+               pack's villagers are MCA's. Summon mca:male_villager or mca:female_villager, select #zq:villagers. E in
+               sections dated SELF_FROM or later, else W; not with a mod set without MCA, or `@absent minecraft:villager`
   E odds       @odds P N: the chance that N tries at P all miss is over 1%
   self         the row leans on a bot, capture, marker or forceload of another row. E in sections dated SELF_FROM or
                later, else W. Rows of @boot 2 and up are exempt: the drive always brings the lower boots' rows along
@@ -261,10 +264,10 @@ def toml_edit(name, sec, key, val):
 
 
 @lru_cache(maxsize=1)
-def jar_mods():
-	"""{jar name: {mod ids}} of mods/."""
+def jar_mods(folder=None):
+	"""{jar name: {mod ids}} of mods/ (or FOLDER)."""
 	out = {}
-	for j in (ROOT / "mods").glob("*.jar"):
+	for j in Path(folder or ROOT / "mods").glob("*.jar"):
 		try:
 			with zipfile.ZipFile(j) as z:
 				t = z.read("META-INF/mods.toml").decode("utf-8", "replace")
@@ -382,6 +385,8 @@ def check_reply(p):
 	return out
 
 
+VILLAGER = re.compile(r"\bsummon (?:minecraft:)?villager\b|type=!?(?:minecraft:)?villager\b|"
+					  r"cdevtest kill (?:minecraft:)?villager\b|overwriteOriginalVillagers\b.*false")
 BOT_USE = re.compile(r"\bas=(\w+)|\bpbot (?!spawn\b|list\b|census\b|status\b|remove\b|ack\b)[a-z]+ (\w+)|"
 					 r"^(?:tp|teleport|give|clear|effect give|item replace entity) (\w+)\b|"
 					 r"\bexecute (?:.* )?(?:at|as) (\w+)\b")
@@ -433,6 +438,9 @@ def lint(rows, all_rows, path, client=False, full=()):
 				if (ln, code, msg) not in told:
 					told.add((ln, code, msg))
 					out.append((sev, code, rid, ln, msg))
+			if w in ("cmd", "shell", "edit") and VILLAGER.search(a) and "mca" not in gone \
+					and "minecraft:villager" not in meta.get("absent", ""):
+				f(sev_self, "villager", "not the pack's villagers (Minecraft Comes Alive): %s" % VILLAGER.search(a).group(0))
 			if w == "restart":
 				alive, restarted = {}, True
 			elif w in ("shell", "edit"):

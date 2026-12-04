@@ -31,6 +31,8 @@ git-ignored and wiped after the owner has judged it; no tool or agent gives a vi
 scratch_testing_expansion 0). Game dir default ~/.cache/ce_capture/game (eval_client.py setup, then the driver jar
 from development/creativeDevtools/build/libs swapped in, the perf-eval scripts removed, options.txt for captures).
 
+--xmx SIZE (any launch): client heap, default 4G (machine has 14 GB; generators-and-tests #45).
+
 --display xvfb is EXPERIMENTAL (TX-07, owner D3): an own Xvfb per launch, stopped with the client. Only for tests
 that cannot run otherwise (unattended blocks); the real window stays the default and is required for color rows.
 run.json records the display, so the owner sees it when judging.
@@ -318,6 +320,7 @@ def prepare_game(game, jars=(), fresh_config=False, client_config=None, world=No
 
 
 DISPLAY_MODE = "real"  # --display
+XMX = "4G"  # --xmx; the perf evals keep the owner's own heap
 
 
 def launch(game, plan_path, server=None, ownsrv=None):
@@ -328,7 +331,7 @@ def launch(game, plan_path, server=None, ownsrv=None):
 	buf = io.StringIO()
 	try:
 		with contextlib.redirect_stdout(buf):
-			eval_client.launch(game, server=server, ownsrv=ownsrv, display=DISPLAY_MODE)
+			eval_client.launch(game, server=server, ownsrv=ownsrv, display=DISPLAY_MODE, xmx=XMX)
 	except SystemExit as e:
 		sys.exit(f"launch refused: {e}")
 	finally:
@@ -622,9 +625,11 @@ def apply_client_changes(game, drops=(), configs=()):
 
 
 def main():
+	global XMX
 	a = sys.argv[1:]
 	if not a:
 		sys.exit(__doc__)
+	XMX = opt(a, "--xmx") or XMX
 	if a[0] == "serve":
 		return serve(a[1:])
 	if a[0] == "stop":

@@ -5,7 +5,7 @@
 @@section 1
 @@title SQ-TXQ / CQ-TXP qrun lint, crash watch, verdict files, paired runs, 2026-11-15 ([plan_scratch_testing_expansion.md](../plan_scratch_testing_expansion.md) items 1 and 5, TX-40, TX-41, TX-06, TX-45, TX-30, TX-31)
 @@date 2026-11-15
-@@sources feature_writeup/plan_scratch_testing_expansion.md
+@@sources feature_writeup/old_plans_need_execute/plan_scratch_testing_expansion.md
 @@text
 @@text Tooling only, no jar: `tools/scratch_query/qrun.py` with `qlint.py`, `qwatch.py`, `qverdict.py`, `qpair.py` (2026-11-15,
 @@text offline-tested with fake JVMs; 2026-11-16: Forge refusal strings, stale channel guard, post-join hold, client

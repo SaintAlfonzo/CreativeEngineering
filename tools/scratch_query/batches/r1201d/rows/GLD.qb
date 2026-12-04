@@ -6,7 +6,7 @@
 @@title SQ-CDJ6 Creative Delight plan J and open rows, 2026-11-02 night ([plan_creative_delight.md](../plan_creative_delight.md) section K)
 @@date 2026-11-02
 @@jars creativecommon creativedelight creativeworldgen
-@@sources feature_writeup/plan_creative_delight.md
+@@sources feature_writeup/old_plans_need_execute/plan_creative_delight.md
 @@code development/creativeDelight/src/main development/creativeDelight/build.gradle development/creativeDelight/members/salt development/creativeDelight/members/createsalt development/creativeDelight/members/cannedgoods development/creativeDelight/members/ends development/creativeDelight/members/golden development/creativeDelight/members/miners development/creativeDelight/members/display development/creativeDelight/members/farmers kubejs/data/creativedelight kubejs/data/creativeloot development/creativeLoot/src/main development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/swap development/creativeCommon/src/main/resources/creativecommon.mixins.json kubejs/generation_scripts/food development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
 @@owns development/creativeDelight/src/main/java/com/SaintAlfonzo/creativedelight/CDConfig.java development/creativeCommon/src/main/java/com/SaintAlfonzo/creativecommon/CommonConfig.java
 @@text

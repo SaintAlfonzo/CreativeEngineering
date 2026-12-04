@@ -265,7 +265,7 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 - Falling block placed with `setblock` schedules its own fall 2 ticks later: a `/cdevtest blocktick` sent at pace 2 sees
   air. Send both under `pace 0`. Same for a 40-tick `/cdevtest watch` (2 s): the change must go in under `pace 0` with a
   short `sleep` (r1116).
-- `latest.log` rolls over at midnight; the qrun row running then gets an empty segment (r1108hh).
+- `latest.log` rolls over at midnight; qrun reads a row's segment across it (2026-12-04). Other tools read `latest.log` only.
 - Rows written for the r1103 slice batches use `{SAH1..3}` / `{SBH1,3}` home captures that only
   `tools/scratch_query/batches/r1103/sA_*.qb` / `sB_*.qb` set: in a rows-file run they are never set (r1120nv, 20 rows
   HARNESS in the first 10 steps). Each row summons and captures its own `sahome` / `sbhome` marker (model:

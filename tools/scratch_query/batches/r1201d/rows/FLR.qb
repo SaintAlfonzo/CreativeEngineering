@@ -6,7 +6,7 @@
 @@title SQ-FLR Flesh recipes and Create result pools, 2026-11-10 ([plan_flesh_recipes.md](../plan_flesh_recipes.md) 7, [visceral_heap.md](../visceral_heap.md) 5, [engineering.md](../engineering.md) EN-22 to EN-24, TODO `worldgen/biomes #11`)
 @@date 2026-11-10
 @@jars creativeworldgen
-@@sources feature_writeup/plan_flesh_recipes.md feature_writeup/visceral_heap.md feature_writeup/engineering.md
+@@sources feature_writeup/old_plans_need_execute/plan_flesh_recipes.md feature_writeup/visceral_heap.md feature_writeup/engineering.md
 @@code kubejs/data/creativeworldgen/kubejs/recipes/visceral_heap.js kubejs/data/creativeworldgen/kubejs/tags kubejs/data/creativeworldgen/kubejs/_worldgen_core.js development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/visceralheap development/creativeWorldgen/src/main/java/com/SaintAlfonzo/creativeworldgen/mixin/visceralheap development/creativeWorldgen/src/main/resources/creativeworldgen.mixins.json tools/gen_visceral_heap.py development/creativeEngineering/src/main/java/com/SaintAlfonzo/creativeengineering development/creativeEngineering/src/main/resources/creativeengineering.mixins.json development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/_lib development/creativeCommon/src/main/resources/kubejs_startup/creativecommon/func
 @@prep spawn-animals=true
 @@text
