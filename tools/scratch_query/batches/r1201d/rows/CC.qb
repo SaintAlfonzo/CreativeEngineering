@@ -303,34 +303,34 @@ reject (Unknown or incomplete command|Incorrect argument for command|No player w
 @commands launch; `grep -E "Loading tips:\|Mixin apply failed" logs/latest.log`; Heartstone installed: reach the title screen; Mods screen, Creative Common description (new text: no blocks or items, Effects, Interface lines)
 @pass launch without crash (Heartstone before Immersive Portals); description is the new one; log shows `Loading tips: N tips from M files`
 @fails `mods.toml` ordering, `gradle.properties` description
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-CC-02
 @group client
 @commands new singleplayer world, watch the loading screen; options, Resource Packs; `grep "Loading tips:" logs/latest.log`
 @pass tip bar shows, tips roll about every 7 s; the pack list no longer shows "Creative Tips"; the pack's own tips (from `kubejs/assets/creative_tips/`) are in the count (335 as in the changelog) and a custom tip added to that tips.json shows after F3+T
 @fails `LoadingTipPacks` still looking for the removed pack, KubeJS assets not read as a tip pack
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-CC-03
 @group client
 @commands rerun CQ-LTP-04 to -06 (wrap at GUI scale 4, `enabled = false`) and CQ-CMV-03 (panorama, creative E, no toasts)
 @pass all as written there
 @fails config keys moved, `CreativeMenuDisableMixin`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-CC-04
 @group client
 @commands rename display: add `create=Create Test` under `[mod_names] overrides` (restart); hover a Create item in JEI, WTHIT on a Create block, Mods screen; then clear the list
 @pass the mod line reads the override in all three; cleared list shows the real names (the list is empty by default)
 @fails `ModNames` not reading the pack's list
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-CC-05
 @group client
 @commands Mirror glass of the portal change (SQ-IP rows): flint and steel on tinted glass and on SecurityCraft reinforced tinted glass; then on a Framed Blocks framed cube with tinted glass as camouflage, a framed pane and framed bars
 @pass a mirror portal appears on the two glass blocks; none on any framed block (owner 2026-11-08: framed and copycat blocks are never mirrors)
 @fails tag `creativecompat:mirror_glass` contents, dict keys
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-CC-06
 @group client
 @commands changelog viewer: title screen and pause menu buttons; open it, scroll the Unreleased list, close
 @pass the viewer opens with the pack changelog and all family headings; Creative Compat's WTHIT and JEI still work (carve)
 @fails `[changelog]` config, jar assets
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md

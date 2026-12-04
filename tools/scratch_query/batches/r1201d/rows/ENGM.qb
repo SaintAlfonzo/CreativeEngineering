@@ -177,4 +177,4 @@ look CD transition count (117 on the 2026-11-23 chain boot, 89 in r1106cbp p1: i
 @commands look at dust piles, plate blocks, coil blocks, components, wires, wood pellets, prepared flesh block, seasoned / culture items, wooden bucket, arrow fletching in JEI and placed; walk on a BlockRunner path block and a framed block (camo speed); WTHIT on a surface block; Ore Excavation undo chat line
 @pass every model and texture shows (no purple-black); walk speed and the WTHIT speed line as before; lang lines show text, not keys
 @fails an asset left in `kubejs/assets` only, or a lang key under the wrong jar's `assets/<modid>/lang`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md

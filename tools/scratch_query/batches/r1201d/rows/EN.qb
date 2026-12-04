@@ -198,7 +198,7 @@ look the five results and inputs above are hard-checked (oak log -> 6 oak planks
 @commands creative world: a powered IE Sawmill with a plain sawblade, feed an oak log, a crimson stem, ancient planks; swap to a `button` precision blade and feed twisted planks, a `vertical_slab` blade and oak planks; JEI U on oak planks
 @pass oak log -> 6 oak planks + oak bark + sawdust (the stripped stage shows on the belt); crimson stem -> crimson planks + scales + roots; ancient planks -> 2 slabs; twisted button; 2 oak vertical slabs; JEI lists the `creativeengineering:sawmill/` recipes with the sawdust secondary
 @fails as SQ-EN-25 (fields lost by kubejs-immersive-engineering); the precision blades come from IE's own items
-@draft a powered multiblock and blade swaps: a hand check until a runner writes the steps
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 ## CQ-EN-26 | JEI information pages on the sawblade and the precision sawblade (F2, D5)
 @group client

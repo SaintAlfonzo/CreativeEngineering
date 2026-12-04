@@ -27,7 +27,7 @@ expect READ tooltip_text creativelabels:eraser \d+: .*Right-click a labeled item
 @commands Place an Oven on a stone block (no heat), open it: the status line; JEI on any baking recipe: the heat line
 @pass Oven screen: "Not heated: needs fire, a lit campfire, lava, magma or a fueled blaze burner below (not a stove)"; JEI baking page: "... or a fueled blaze burner (not a stove)"; no "fuelled" (LOOK)
 @fails creativedelight jar older than the lang edit (rebuild `:creativeDelight:`)
-@draft no driver step opens a placed block's screen or a JEI category page by name yet; owner LOOK
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-TT-03 | MCA gray eyes option
 @group client
 @commands MCA villager editor (or the player editor) with Creative Compat's extra eye colors: the eye color list

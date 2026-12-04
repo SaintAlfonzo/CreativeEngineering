@@ -424,7 +424,7 @@ look entity census (rows/SQ-FGD-15.shell.txt): dark forest about 50 % brown, mus
 @pass the 3 info pages; JEED descriptions (FGD-37); cow layers show their mushroom; sounds play (FGD-08, FGD-39)
 @fails After: `jei_info.js`; lang overlay
 @jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-FGD-PLAY
 @group same
 @commands eat each dish, mine truffle dirt with shovel / Fortune / Silk Touch, mill an inky cap, shear a Fungi cow, bowl on one, crates
@@ -7016,7 +7016,7 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 @commands the dumps `/dumpall` does not run: `/dumpstacks`, `/dumppotions`, `/dumptags`, `/cdevdumpnames`, `/cdevdumpicons` (or `[debug.wthit] dumpIconsAtTitle`), `/dumpwinetextures`
 @pass Files newer than the boot in `kubejs/exported/` (and the name / icon / wine texture outputs)
 @fails After: `tools/stack_sizes.py` (`food/stack-sizes #2`), `effect_audit.py` and the `/dumppotions` step (`pack/release #5`, `alcohol/brewinport #4`), `name_audit.py` (`ui/names #4`), `wthit_icon_audit.py` (`ui/wthit #2`), the wine texture check (`textures/tools #1`); rerun `/dumptags` for the heat / cold tag audit (`alcohol/brewinport #2`)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-DUMP-04
 @group creative superflat, after CQ-DUMP-01
 @commands `/cdevgen run loot dumps`, then `/cdevgen` for the can generators and `soup_soft_fluids`; `python3 tools/food_catalog.py --check`, `gen_can_types.py` (empty `AWAIT_DUMP`: Fungi and Vintage), `can_audit.py`
@@ -7042,23 +7042,23 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 ## CQ-VP-01
 @commands Names read the pack's rules (Caesar Salad, Zucchini Seeds, cases, "with", "and"); JEI: every Vintage and Veggies item has a recipe or a use; every Vintage item has a texture (no purple-black)
 @pass Existing test: VD-40, VTD-45
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-VP-02
 @commands WTHIT growth line on every Vintage and Veggies crop; WTHIT icons after `wthit_icons.json` regenerates
 @pass Existing test: VD-03, VTD-05
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-VP-03
 @commands Soups and the new jar fluids in a Supplementaries jar: each in its own colour close to its texture; 12 bottles fill a jar for bottle soups; WTHIT line on the jar
 @pass Existing test: VD-21, MJ-11, MJ-12, MJ-14, VTD-26, VTD-53
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-VP-04
 @commands Pickling jar GUI: hopper in from the top, out from the bottom, salt from The Salt and Vintage's salt dust; evaporator beside water grows salt layers, bucket -> 3 dust; cheese mold wheel after a random tick, JEI explains it; Mason jars stack 1 to 4 and render
 @pass Existing test: VTD-10 to VTD-14
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-VP-05
 @commands Placeable tooltips: Vintage jars, pizzas, cheese mold, golden egg; Veggies pies, cake, tray, lasagna, stuffed peppers (after `placeable_catalog.py`)
 @pass Existing test: VTD-25, VD-17
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-VP-06
 @commands Magic Peanut about 1 % from ripe peanuts, magic vine tree with Lush Grass and an 80 % Golden Egg; vine tiles only from cutting stripped vine; bone meal on Lush Grass; hoe -> Rich Soil Farmland. Write keep / purge into the writeup (S1)
 @pass Existing test: VTD-08, VTD-08a, VTD-08b, VTD-47
@@ -7070,11 +7070,11 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 ## CQ-VP-08
 @commands Crafting in the grid: a vinegar can (salad + vinegar + can), Veggies cans with the real servings, a canned golden melon slice; JEI on Vinegar Bottle
 @pass Existing test: VTD-24, CP-27 to CP-30
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-VP-09
 @commands Crafting and JEI for the cooking rules: pizzas in the oven, oat bread chain, burgers / burrito (grid and deployer belt assembly), Cheese Pasta / Pad Thai / Pickle Soup heatless, oatmeal cookies 12 from the oven, cauliflower bread in the oven
 @pass Existing test: VTD-21, VTD-48 to VTD-52, VD-13, VD-22, VD-23
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-VP-10
 @commands Goose golden egg with the chance raised to 1: watch it drop beside the pen wall; default 1 in 1000 not worth waiting for
 @pass Existing test: VTD-32, VTD-32a, NE-15, NE-16
@@ -7082,7 +7082,7 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 ## CQ-VP-11
 @commands Chef hats in 16 colours and Simple Hats' gone from bags and recipes; century egg in the jar; overlap review of `*overlaps w/*` rows in JEI, write keep / merge into `vintage_delight.md` 3.1
 @pass Existing test: VTD-33, VTD-35, VTD-40
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-VP-12
 @commands Mature dandelion: break drops 1 dandelion + 0 to 3 leaves, shears give the block, bone meal pops another
 @pass Existing test: VD-06, VD-07
@@ -7120,7 +7120,7 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 @commands the six new `[wthit]` switches (`silkTouch`, `cropSeasons`, `cropOutOfSeason`, `operatorBlocks`, `operatorBlockList`, `operatorBlockLevel`) each turn their part off
 @pass Existing test: WL-31
 @jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @@text
 @@text #### CQ-OLD: client halves left open by earlier runs
 @@text
@@ -7131,23 +7131,23 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 ## CQ-OLD-01
 @commands Corn / cornmeal names and textures, crushing wheels, millstone, JEI shapes of the heatless meals, burgers, quiche, shepherd's pie, squid ink pasta basin run, dog food, frying
 @pass Existing test: RC-15 to RC-17, RC-55 to RC-69
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-OLD-02
 @commands Chorus juice (JEI, basin / spout runs, Absorption line), pot recipe, berry matcha latte (kettle screen, bottle remainder), milk from Milk Jar / Cow in a Jar with a real player, broth soups, ice cubes with the hammer on the board, egg solution, frosting
 @pass Existing test: RC-71 to RC-78
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-OLD-03
 @commands Soup colours and WTHIT in jars; WTHIT "Holding:" and "Waiting: leftover slots full" lines on pot, kettle, oven
 @pass Existing test: MJ-11, MJ-12, MJ-14, WL-32, WL-33
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-OLD-04
 @commands CfB kitchen: oven fuel and oil, sink, cutting board offset, fridge model, oven JEI [+] without log spam, Sweet Berry Pie names, remainder buffer
 @pass Existing test: KT-01 to KT-06, OV-11, OV-32, OV-33, RB-01 to RB-14
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-OLD-05
 @commands Seasoning JEI page; Spice of Life in a single-player world (new world values); a pie bite counts for SoL; no `{}` NBT on returned bowls; placeable tooltip lines and coaster line
 @pass Existing test: FO-30, FO-31, FO-32, FO-43, SN-48, PL-01 to PL-09
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-OLD-06
 @commands Armor and tool effects in play (the on-hit half passed on the server), air brake `useDurationTicks`, Trinket Case refuses only the open case
 @pass Existing test: AE-01 to AE-24, GR-28, FX-21 to FX-24
@@ -7155,7 +7155,7 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 ## CQ-OLD-07
 @commands More Mooblooms JEI, leaf pile slow height walking and WTHIT, can crafts and effects in play
 @pass Existing test: MB-100 to MB-104, MT-25, SN, CP-15 to CP-26
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-OLD-08
 @commands First join of a world with the release's `world_serverconfig` README steps for a single-player save (client half of DP-08)
 @pass Existing test: DP-08, OV
@@ -7182,7 +7182,7 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 @pass MND-18 client half: the leftover slot has a frame right of the output and holds the empty container; JEI opens the Copper Pot category with the cup as output and the Copper Cup as container (`jei #14`)
 @fails After: **Superseded 2026-11-02 by SQ-CUP (cups removed): drop the cup parts.**
 @jars creativedelight creativeworldgen
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-MND-NAMES
 @group any
 @commands `/cdevdumpnames`, then `python3 tools/name_audit.py --print`
@@ -7197,7 +7197,7 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 @pass every item shows its English name (Cave Carrot, Copper Pot, ...), no `item.miners_delight.` key; the chat feedback may show keys on a dedicated server (lang is client side)
 @fails lang only in the donor jar and not in Creative Delight's Miner's member: `unzip -l creativedelight*.jar | grep miners_delight/lang`
 @from plan_bugfix_r1118.md B7 (r1118 F2)
-@draft client row: the next client runner writes its steps
+@superseded hand check in feature_writeup/testing/user_checks.md
 @@text
 @@text #### CQ-CAT: Cozy's Improved Cats, client half (added 2026-11-01)
 @@text
@@ -7288,16 +7288,16 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 ## CQ-NEW-02
 @commands Moss block and carpet follow the biome grass colour; items stay vanilla green in inventory, JEI and hand; `biomeTint = false` (F3+T) vanilla; `tintStrength = 0.5` (F3+A)
 @pass Existing test: FX-43 to FX-45
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-NEW-03
 @commands AppleSkin: onion popcorn's hunger bar 2 drumsticks longer than plain; cheese and garlic lines; JEI seasoning page (`SeasoningJEI`)
 @pass Existing test: FO-49
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @@text
 ## CQ-NEW-04
 @commands Salmon Eggs read Caviar, Fish Egg Roll / Slice / Noodle Soup read Caviar Roll / Roll Slice / Noodle Soup, Fried Rice reads Egg Fried Rice, Ocean's / Oceanic / End's Delight read "(Creative Delight)" in mod list, JEI and WTHIT; Drop of Glycerol tooltip "Tastes sweet!" without Shift; Fishing Net tooltip lists the blocks and the drops by biome (SQ-FN numbers)
 @pass Existing test: names/tooltips (1.1.03)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-NEW-05
 @commands Two-high fridge has its own shape with a white top box filling the block; Plates, plated foods and Coasters on a Kitchen Counter and Corner; break the block under a plate: it drops (SQ-KT-02); Miner's Delight redrawn textures (Cave Carrot, Baked Cave Carrot, crops, Wild Cave Carrots, Gossypium, Weird Caviar, Stuffed Squid bowl, Tentacles, Baked Tentacles, Sticky Basket sides) show no purple-black
 @pass Existing test: kitchen (1.1.03)
@@ -7305,7 +7305,7 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 ## CQ-NEW-06
 @commands Survival potion buckets have a cooldown; Awkward, Thick, Mundane and Water buckets do nothing and are not used up; Miner's Haste and Mining Fatigue potions brew, show in JEI and JEED text (MND-22)
 @pass Existing test: potion buckets and Haste
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-DDP-01
 @commands (RERUN: nested jar 2026-11-02, run plan in SQ-CDJ5) (old world: the SQ-CDJ5 Boot 0 world, Display `-01` standalone; 1.2.0 worlds are no longer the baseline) Open a world with 1.2.0 plates and food placed: all intact. Axe on a plated hamburger hides the plate (drops it), a Food Plate restores it; sneak + empty hand takes a stack of 3 cookies; Blazing Chili flames, Hot Cocoa steam; a stew on a fence and on a slab gets a wooden leg, on a Kitchen Counter none
 @pass Existing test: DDP-02, DDP-04, DDP-05, DDP-07, DDP-08
@@ -7315,17 +7315,17 @@ kjsreject (?i)rusticdelight/[a-z_]+\.js.*(error|exception)
 @commands (RERUN: nested jar 2026-11-02, run plan in SQ-CDJ5) Silk touch on a Beef Stew drops "Placed Beef Stew"; JEI and WTHIT on 5 new blocks show "Placed ..." / "Plated ..." names and 3D icons (no purple cube); the Display Delight creative tab lists them
 @pass Existing test: DDP-06, DDP-11
 @jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-JO-01
 @commands Set `orderReport = true` under `[jei]`; latest.log: `[jeiOrder] item: 34 jei tags`, no `global.jeiOrder` warning, no `[item_dict]` missing key from the "JEI equipment tree" block. JEI list opens with wooden tools; families in order wood to dragon, then the other sets, then misc (vanilla, modded, knives, arrows, guns with Old Guns first, tech, magic, hats). `python3 tools/jei_order_report.py`: no conflicts under `equipment/`
 @pass Existing test: JO-13 to JO-16 (jei_ordering.md 12.5)
 @jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-RSP-01
 @commands Kettle GUI: the bar has 4 steps in the fluid's colour (water blue, black tea dark) with "Black Tea: 2 / 4" tooltip; fill box (top left) and empty box (bottom left) framed, hint tooltips while empty; Black Tea bottles in the fill box pour one per 0.2 s and the empties land in the empty box; glass bottles put in the empty box flip it and fill from the tank; shift-click a tea goes to the fill box, a stone block goes nowhere new; the pointer marks the active box. Kettle item tooltip "Tank: Water, 3 / 4"; WTHIT "Tank: Black Tea 2 / 4"; JEI Kettle page shows the base fluid in the bar (Strong Black Tea: black tea, one quarter) and lists the Rustic coffees and Fruits Delight teas; Wither Roots death text with and without a mob hitting you
 @pass Existing test: RSP-09 to RSP-13
 @jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @@text
 @@text Anything that fails here is written to the feature's writeup first, then fixed; a pass is ticked in the writeup and the
 @@text TODO row's status word changes.

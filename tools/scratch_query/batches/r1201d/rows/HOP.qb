@@ -687,7 +687,7 @@ look the item tag lists the five fertilizers, the block tag the three rugs
 @commands survival; place a straw rug, a hay rug and a canvas rug on grass, and a stone block; mine each slowly (no efficiency) and watch the crack, then look at each placed rug from the side
 @pass the crack shows only within the block's 0 to 1 box on all three rugs, nothing on the fringe that hangs past the edge; the rugs still draw their fringe when not being mined; the stone's crack is unchanged; no `BreakOverlayClipMixin` error in latest.log
 @fails `BreakOverlayClipMixin` not applied (Forge `BlockRenderDispatcher.renderBreakingTexture` signature), `client/BreakOverlayClip` quad filter, block tag missing (SQ-HOP-14)
-@draft visual mid-break: the crack draws only while attack is held, and the driver releases held keys at the end of a walk step before any capture; needs a capture inside a held walk (driver feature) or the owner watching the three rugs
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 3
 @@title SQ-HOP no Creative Brewing: hops content absent, 2026-11-14 ([plan_bugfix_1114.md](../plan_bugfix_1114.md) 3.1; [hearth_and_harvest.md](../hearth_and_harvest.md); moved out of section 1 on 2026-11-18, plan_rowfix_r1118 R4)

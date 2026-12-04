@@ -526,7 +526,7 @@ look trader offers are vanilla (no pack trade ids, [wandering_trader] enabled = 
 @commands launch; `grep -E "Loading tips:\|Mixin apply failed\|NoClassDefFound" logs/latest.log`; title screen, singleplayer world, loading screen
 @pass reaches the title screen (Heartstone before Immersive Portals); loading tips roll; Mods screen shows the Creative Common description; no Compat or Calendar entry
 @fails `mods.toml` ordering, `LoadingTipPacks`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-CCO-02
 @group client, `full`
 @commands Armor Trims smithing table with a trim template and armor, creative inventory opens quickly; Immersive Portals: build a Nether portal and walk through; Heartstone render with a portal in view

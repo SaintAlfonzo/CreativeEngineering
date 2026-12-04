@@ -17,7 +17,7 @@
 @commands With an unread marker (delete `config/creativecommon/changelog_seen.txt`), hover the book button, then Tab to focus it
 @pass Bubble disappears while hovered or focused, "What's New" tooltip fully visible; bubble back when the mouse leaves
 @fails Bubble still drawn over the tooltip: `ChangelogButtons` render hook not reached (check the jar time)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## SQ-MG-16 | (server half) Old and Weathered Cardboard Box made only by washing; weathered box tags
 @group C
 @commands Full restart; look at a Wares package block, Wares cardboard box block and both items in JEI; `/give` and place a Weathered Cardboard Box and an Old Cardboard Box; wash a Dustrial Decor Cardboard Box in a Create fan, then wash the result; check JEI for any other recipe of the Old or Weathered box

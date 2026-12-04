@@ -145,13 +145,13 @@ look red+yellow left: blue = an orange-ish average, not either dye; white on a g
 @commands #13 names: look at a gun portal and at a breakable mirror (flint and steel on glass in a frame) with WTHIT; `/kill` one of each with chat on
 @pass "Portal", "Mirror", no raw `entity.` keys
 @fails names.js not in the jar (`assets/creativecompat/kubejs/names.js`), or F3+T needed
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-PG-02
 @group client
 @commands #14 hotbar: gun in slot 5, block items in 1-4, flat items (dye, stick) in 6-9; compare with the same items in the inventory screen; move the gun to slots 1 and 9
 @pass no slot faded, the gun looks as in the inventory screen
 @fails `GeckoItemHudBatchMixin` not applied, or the `[creativecompat] ImmediatelyFast BatchingBuffers` warning in the log (field renamed); quick proof of the cause: `hud_batching: false` in `config/immediatelyfast.json` once
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-PG-03
 @group client
 @commands #15 feel (owner): walk (not jump) through wall-to-wall, wall-to-floor and floor-to-wall gun portal pairs and a nether frame, both directions
@@ -163,7 +163,7 @@ look red+yellow left: blue = an orange-ish average, not either dye; white on a g
 @commands #16 in game: dye a gun both sides, shoot both portals; hover it; `/customportalcolors` set and clear; JEI uses of the Portal Gun
 @pass each portal drawn in its dyed color; tooltip lists both colors; the command still overrides and clears; JEI shows 32 one-dye pages plus the both-sides and same-column pages
 @fails JEI pages: `portalgun/PortalGunDyeJEI`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-PG-05
 @group client
 @commands mirror creation (flint and steel on glass in a frame) beside Creative Magic's flint-and-steel portal rule

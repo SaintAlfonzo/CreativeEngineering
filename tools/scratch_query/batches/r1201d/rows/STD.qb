@@ -249,4 +249,4 @@ look the `pbot use` replies (a menu opened = SUCCESS / CONSUME); the shaped reci
 @pass LOOK: each half sits against the block behind it (back half of the space), outline and collision match the model; front shows the whole full-cabinet front (open and closed), sides, top and bottom show the middle of the full cabinet's own textures (no purple, no new art); item icon centered like Hearth and Harvest's half cabinet; "Oak Half Cabinet with Glass Doors" style names; JEI lists each half right after its cabinet
 @fails half_cabinet parent model UVs; HalfCabinetBlocks shape; order.js
 @jars storagedelight
-@draft client row: driver steps (give, use, screen, shot) not written
+@superseded hand check in feature_writeup/testing/user_checks.md

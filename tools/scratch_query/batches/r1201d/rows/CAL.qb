@@ -118,7 +118,7 @@ look wine clock moves 8 days with the month
 @commands After SQ-CAL-05 on a client: SeasonHUD line, calendar item tooltip, Xaero time line; WTHIT on wheat in a plains biome; WTHIT plugin settings; stand in a desert while it rains elsewhere
 @pass "Mid Spring (Day n/24) 7:30 pm" style HUD; tooltip "Year 1, ..." and "Here: ..."; Xaero "Day n, HH:MM"; wheat shows "Fertile: Spring" (or its type) and a "here" line; "Crop Seasons" listed in WTHIT's plugin config; no rain particles in the desert (Pretty Rain)
 @fails client mixins (`SeasonHudCurrentSeason`, `XaeroTimeInfo`, `PrettyRainSeason`, `SeasonRainColumn`) not applied, or the lang file missing from the Calendar jar
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 2
 @@title SQ-CAL Calendar config carried by Common's ConfigRename, 2026-11-17 ([creative_calendar.md](../creative_calendar.md) 4.3, design_rules V-07; TODO `conventions #30`)

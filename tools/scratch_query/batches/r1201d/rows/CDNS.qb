@@ -239,5 +239,5 @@ reject verb=\S+ .*done=0
 @commands FULL BUILD. On a fixture copy: textures and models of moved items and blocks, names, JEI mod name, kitchen corner and oven GUIs
 @pass LOOK: no purple-black; names unchanged; JEI shows Creative Delight; GUIs show the old contents
 @fails `assets/creativedelight` move, texture paths in blockstates and models
-@draft look at textures and GUIs on a CDNS fixture copy (FULL BUILD): a person on the fixture
+@superseded hand check in feature_writeup/testing/user_checks.md
 @owner true

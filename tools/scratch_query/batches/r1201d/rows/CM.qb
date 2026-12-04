@@ -718,7 +718,7 @@ reject \[cdevtest\] .*done=0
 @commands crafting table, survival: 7 spruce slabs in the composter shape (Polymorph button), pick each; 7 oak slabs; 4 spruce + 3 birch slabs; a Spruce Composter alone in the grid
 @pass spruce slabs: the Polymorph list shows Spruce Composter first, then Composter, and each can be taken; oak slabs and mixed slabs: Composter only (no button); a Spruce Composter alone: Composter
 @fails Polymorph orders by translation key (`block.creativedelight.*` before `block.minecraft.*`, R20); a recipe that also matched mixed slabs
-@draft crafting-grid and Polymorph-widget clicks: the first runner writes the driver steps (`click_widget`) or keeps it a hand check
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-CM-42 | look: the 12 composters in the world (empty, filling, ready) and WTHIT's level line
 @group client
 @commands platform at 0 100 0, the 12 wood composters and vanilla's in a row at level 0, a second row at level 4, a third at level 8; shots; WTHIT on a level-4 one

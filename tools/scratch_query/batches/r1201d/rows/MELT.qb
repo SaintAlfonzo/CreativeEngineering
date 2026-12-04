@@ -1701,7 +1701,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @commands Join the scratch server; hover Snowy Stone Bricks, Frosty Glass, Snow Bricks, Coarse Snow, Polished Packed Ice, Thin Ice, Blue Ice, Permafrost
 @pass a gray "Saltable" line on the first six; none on Blue Ice and Permafrost
 @fails no line on the decor: the client copy of `#creativecompat:melting/saltable` lacks them (the `immersive_weathering` / `architects_palette` guard in `melting_tags.js`)
-@draft runnable steps not written yet; the next runner writes them from @commands
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 4
 @@title SQ-MELT / CQ-MELT wave 2 carve: melting moved to Creative Compat, config and tag carry-over, 2026-11-24 ([melting.md](../melting.md) 4; [plan_wave2_publish.md](../plan_wave2_publish.md) W2-8; TODO `creative-common-publish #17`)

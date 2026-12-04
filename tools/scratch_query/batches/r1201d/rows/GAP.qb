@@ -270,7 +270,7 @@ look ccaltime date prints the date as SQ-TD-01 describes
 @commands texture and name sweep: creative tab Creative Engineering: the 16 dust piles, 11 plate blocks, 10 coil blocks, components; `grep -ciE "missing texture\|Unable to load model\|Using missing" logs/latest.log` before and after opening those tabs and placing three of each; weathered cardboard box placed
 @pass all textured, count unchanged by the sweep; names read Gelatin, Empty Terrarium, Large Flower Box, Smooth Tinted Glass, Salmon Maki Roll Slice, Barbecue Skewer, End Skewer, Improvised Skewer, mod list "Vinery (Creative Brewing)" / "Foundation (Creative Brewing)"; KNOWN: the weathered cardboard box UV is still wrong (generated cube model, scratchpad), record only
 @fails `dust_piles.js` `.textureAll()`, `plate_blocks.js`, `coil_blocks.js`, names.js
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-GAP-02
 @group client
 @commands tooltips (changelog Interface & Tooltips, Botany Pots): hover Botany Pot ("Useful for flowers, not great for crops"), Copper Pot (4 ingredients, cooks some of what a Cooking Pot can), grape seeds that grow on the ground (need a full solid block, not farmland), a seasoning; open the JEI Grape Planting page
@@ -293,6 +293,6 @@ look each tooltip line once, no duplicate (shots); a seasoning hovered by hand; 
 @commands Hostile Delight / Delight leftovers: hover Rotten Ham and Cooked Rotten Ham (no raw or cooked meat food-type line), eat one, feed a dog Rotten Flesh and Rotten Ham
 @pass tooltips show Rotten Meat; hams no longer count as raw or cooked meat in JEI tag views; dog accepts per `dishes/meals #8` (unchanged)
 @fails `food_types.json` hazard, `forge:rotten_meat` tag
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @@text
 @@text Close-out for the section: refresh pass (skill part A step 5): rerun the changelog-versus-queue comparison after the Common suite so any bullet added since 2026-11-08 gets a row, then record the SQ-GAP results in the run doc and the TODO rows named above.

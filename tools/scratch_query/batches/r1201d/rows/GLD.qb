@@ -120,7 +120,7 @@ reject (Unknown or incomplete command)
 @commands Throwaway client with the same mods. Mods screen; JEI: hover `salt:salt_block` and a `create__the_salt:` mixing recipe output; WTHIT on a placed `salt:salt_block`
 @pass LOOK: mod list shows "Salt (Creative Delight)" and "Create: The Salt (Creative Delight)" under Creative Delight's nested mods; JEI mod line and WTHIT say "Salt (Creative Delight)" and, for the mixing recipe's source, "Create: The Salt (Creative Delight)"
 @fails Old "Create: The Salt" name: the live `config/creativeengineering-common.toml` `[mod_names] overrides` still has the old value (Creative Common default changed only)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-SLT-02
 @group client
 @reviewed 2026-11-20
@@ -238,7 +238,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @commands Mod list (Mods screen)
 @pass LOOK: "Canned Goods (Creative Delight)" `1.19.2-3-ce-19.2-01`, license line names AFL 3.0
 @fails `members/cannedgoods/src/main/resources/META-INF/mods.toml`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @@text
 @@text ### End's member with Ender's 1.1.4 content, 2026-11-02 ([ends_delight.md](../ends_delight.md) 5.9, TODO `creativedelight/members #46`)
 @@text
@@ -773,7 +773,7 @@ look the crash report or log blames only Golden Food (Creative Delight) (Suspect
 @commands Open the creative inventory "Golden Food!" tab; look at both cakes placed and part eaten, every golden and enchanted item in hand, the golden carrot and golden apple
 @pass LOOK: tab named "Golden Food!" with the golden cake icon; textures and slice models as before the swap (no purple-black); enchanted items and the enchanted cake item glint; golden carrot and both apples now sit in this tab (upstream behavior); cakes are not in the tab (upstream)
 @fails Missing art: resource pack list must have `goldenfood_upstream_assets`; tab name: lang key `itemGroup.gf_tab`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-GLD-02
 @group client
 @reviewed 2026-11-20
@@ -919,7 +919,7 @@ reject ^(?!.*KubeJS Recipe Event)(?!.*Unknown item '(goldenfood|creativedelight)
 @commands JEI: open the sequenced assembly pages of 3 enchanted golden foods
 @pass LOOK: the incomplete items show the golden food's sprite tinted gray, not purple-black
 @fails Texture: the row's second column in `transition_items.js` (golden form's sprite path)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @@text
 @@text ### SQ-MDL Miner's loot on the pack loot system (creativedelight members #51)
 @@text
@@ -1260,7 +1260,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @pass LOOK: a Display Delight bowl with a pancake-colored food surface, facing the player, no missing texture; WTHIT "Placed Sweet Potato Pancakes"; empty hand gives the pancakes back; breaking drops one
 @fails model crop `[4, 3, 12, 8]` in `displaydelight_dishes.json` (rerun `tools/gen_dd_dishes.py`, rebuild CD); bowl texture `displaydelight:block/salad_bowl` from the Display Delight port
 @jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-PCK-02
 @group client
 @reviewed 2026-11-20
@@ -1268,7 +1268,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @pass tooltip line "Placeable" (sneak) as on Shakshouka
 @fails `placeable.json` not regenerated from a dump that has the link (SQ-PCK-04)
 @jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @@text
 @@text
 @@text ### Swappers: merges from swap lists and the world half, 2026-11-02 ([item_merges.md](../item_merges.md) section 6, TODO `creativedelight/swappers #2`, `#3`)

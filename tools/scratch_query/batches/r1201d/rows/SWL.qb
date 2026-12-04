@@ -16,7 +16,7 @@
 @commands Open world `Workspace` (level.dat of 2026-11-07 13:11, not opened since). `grep -F "[swaps]" logs/latest.log`. Open a chest or inventory holding a Reach or Phantom Bane potion if any
 @pass World opens, no hang on the load screen. 5 lines `dropped stale alias creativebrewing:<potion> -> creativecommon:<potion>`, line `minecraft:potion: 5 id(s) remapped to their survivors`. LOOK: potions keep their name and effect
 @fails Hang: thread dump (`jstack <pid>`, never print the process command line); `getRaw` on the stack means a cycle not through a survivor (`SwapRemapper.dropAliasFromSurvivor`). `IllegalStateException` `[swaps] could not read ForgeRegistry.aliases`: reflection blocked on the live module layer
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-SWL-02
 @group client
 @commands After CQ-SWL-01, save and quit, open `Workspace` again. Check `level.dat` with an NBT dump of `fml.Registries` `minecraft:potion`

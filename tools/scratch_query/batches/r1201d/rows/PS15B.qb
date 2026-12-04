@@ -917,7 +917,7 @@ do {"macro": "clean_shot_end"}
 @commands Client toml `[surface.wthit] passThrough = false` saved with `sed -i`, then the client-side reload of `/cdevreload compat`
 @pass the Walk Through lines go at once after the reload
 @fails client command routing to `CompatConfigReload.reload`
-@draft `/cdevreloadclient compat` is a client command: the capture driver's cmd step runs commands on the integrated server, so the batch cannot send it (needs a driver step for client commands, or the owner types it)
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 2
 @@title SQ-PS15B-13 to -22 / CQ-PS15B-03 Layers fall and stack, bamboo leaves, jump and fall in layers, leaf thorns and overlay, Devtools without Compat, 2026-11-17 ([plan_post_scratch_1115.md](../plan_post_scratch_1115.md) G7.5, G7.9, G7.13, G7.14; [plan_post_scratch_1115b.md](../plan_post_scratch_1115b.md) E, F; TODO `tooling/scratch-1115-follow-ups #23`, `-2 #7`, `#11`, `#16`)
@@ -1318,7 +1318,7 @@ do {"macro": "clean_shot_end"}
 @commands Oak leaf piles of 1, 3, 6 and 8 layers in a plains biome, a Fruits Delight or Quark blossom pile at 8, a 4-layer Twigs bamboo leaves and a full bamboo leaves 8; look at each from outside, then stand in each 8-layer pile and look around and up (first person); a pile against a stone wall; then `leafTallTexture = TREE` and F3+T, then `HEAVY` and F3+T
 @pass outside: every height shows see-through leaves (6 to 8 layers are no longer solid), MEDIUM = the pile's own medium texture; inside: the pile's walls and top are visible as leaves from within, biome tinted, at any height, with no flicker between two touching piles; the wall side shows stone, not leaves drawn over it; no screen overlay; TREE: tall piles show the oak leaves texture; HEAVY: tall piles solid as before
 @fails `LeafPileModels.onBakingCompleted` (IW `LeafPileBlock` by class, `FallingLayers.isBambooLeaves`), `LeafPileModels.inside` (reversed vertices, normal, inset), `LeafPileModels.tallSprite` (heavy_ -> medium_ sprite lookup)
-@draft client shots
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 ## CQ-PS15B-06 | dust puffs in the block's color when walking in or on dust blocks; landing burst; switch off
 @group client

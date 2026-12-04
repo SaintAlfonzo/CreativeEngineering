@@ -267,4 +267,4 @@ look the be lines; the sneak use left 882 a plain empty flower pot; latest.log h
 @commands client with the Creative Compat jar of 2026-11-22; hover a poppy, an oak sapling, a fern, a cactus, glow lichen, a modded potted plant (for example a Botania mystical flower or a Biomes O' Plenty flower), wheat seeds, a sunflower, a flower pot and a planter box
 @pass a dark green "Pottable" line on the poppy, sapling, fern, cactus, glow lichen and the modded flower; none on wheat seeds, the sunflower (tall), the flower pot or the planter box; the line sits after the item's other lines (with "Sapling" or the other plantable line where the item has one)
 @fails Creative Compat `compat/PottableTooltip` (BlockItem whose block `BotanistPot.pottedFor` maps), lang `tooltip.creativecompat.pottable`
-@draft client look; the first client runner writes the steps
+@superseded hand check in feature_writeup/testing/user_checks.md

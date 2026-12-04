@@ -45,13 +45,13 @@ look stop is clean (the runner's stop: no exception after "Stopping server" in l
 @commands Throwaway client with Iceberg but without Legendary Tooltips; hover items in the inventory and JEI
 @pass no crash, tooltips draw
 @fails `IcebergTitleBreakMixin` gate (`legendarytooltips`)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-CMV-02
 @group client
 @commands Full pack client: Mods screen, Creative Common
 @pass new description; the website and issue tracker link to the repo; no dependency error screen
 @fails `mods.toml` template values
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## SQ-CMV-04 | Common's generated config keeps vanilla defaults
 @group B
 @commands Vanilla defaults (2026-11-07, creative_engineering.md 7.1): on `@modset cc_only alone` (config empty, so Common writes its defaults; no pack advancement drop); after the boot `grep -nE "^\s*(enabled|disabled) =" config/creativecommon-common.toml` (`[wandering_trader]` moved to Creative Loot in the wave 2 carve, 2026-11-24: SQ-WT-04)
@@ -70,7 +70,7 @@ look shell.txt: advancements enabled = true, creative_menu disabled = false, no 
 @commands Full pack client (Common 13:27 or later): title screen; in a creative world press E; `grep -n "creative_menu" -A6 config/creativecommon-common.toml`
 @pass the pack's panorama shows (from `kubejs/assets/`); creative E opens the survival inventory; the file keeps `disabled = true`; no advancement or tutorial toasts; JEI list in pack order
 @fails panorama: KubeJS assets not ranked above vanilla; menu: `CreativeMenuDisableMixin` or the config key
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 2
 @@title SQ-CMV Creative Common mixin version gate above the tested range: Common alone plus Armor Trims reporting 1.4.0, 2026-11-19 ([creative_engineering.md](../creative_engineering.md) 7.1; moved out of section 1 by plan_rowfix_r1118 R4)

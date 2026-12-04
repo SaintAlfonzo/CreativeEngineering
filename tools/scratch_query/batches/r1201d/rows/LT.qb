@@ -16,25 +16,25 @@
 @commands Create a world and watch the chunk progress screen
 @pass Dark bar at the bottom, green "Tip:" and a white tip; a new tip about every 7 s; the bar does not cover the progress square
 @fails No bar: grep latest.log for `Loading tips:`; 0 tips means the built-in packs were not found (`LoadingTipPacks`)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-LTP-02
 @group client, join a server, then go through a Nether portal
 @commands Watch "Loading terrain"
 @pass Same bar on the receiving screen
 @fails Screen is not `ReceivingLevelScreen` in this pack: note its class (F3 or a mod screen)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-LTP-03
 @group client
 @commands Options, Resource Packs; grep latest.log
 @pass "Loading Tips" and "Creative Tips" in the selected list; `Loading tips: 340 tips from 2 files`
 @fails Packs missing: pack.mcmeta format or `findResource` path
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-LTP-04
 @group client, `[loading_tips] cycleSeconds = 2`, small window, GUI scale 4
 @commands Load a world
 @pass Long tips wrap inside the bar, nothing off screen
 @fails Width math in `LoadingTipBar`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-LTP-05
 @group client
 @commands Add a tip to the Creative Tips tips.json, rebuild, install, load a world
@@ -59,25 +59,25 @@
 @commands Open an existing world; create a new one; `grep "Loading tips: bar on" logs/latest.log`
 @pass Bar on "Reading world data" / "Preparing for world creation", the chunk screen and "Joining world"; the same tip across them, it changes only on the timer
 @fails A screen missing from the grep list: note its class, add it to `startsJoin` / `continuesJoin` in `LoadingTipBar`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-LTP-08
 @group client + server
 @commands Join the server; grep as above
 @pass Bar on the connecting and terrain screens, same tip
 @fails A modded screen in between: note the class
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-LTP-09
 @group client in a world
 @commands Go through a Nether portal; then Save and Quit
 @pass Bar on the terrain screen; no bar on "Saving world" or the blank progress screen after it
 @fails Bar on leaving: `NO_BAR_DIRT_TITLES` or the 5 s join gap
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-LTP-10
 @group client
 @commands `grep "Loading tips:" logs/latest.log`
 @pass `213 tips from 3 files (210 replaced, 319 removed, 0 id clashes, 0 unmatched ids)` (counts since tip audit 2, loading_tips_audit.md LTP-15; 3 files since the jar version filter, 2026-11-24)
 @fails Unmatched or clash lines name the id
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-LTP-11
 @group client, test pack with `{"priority":5,"tips":[{"id":"loading_tips:endermen_hate_water","text":"CQLT clash"}]}` (priority 5 so it loads after Loading Tips; at 0 `cqlt:` sorts first and would win)
 @commands Enable the pack, F3+T, grep the log
@@ -101,7 +101,7 @@
 @commands Join a server (or one that does not answer, to hold the connect screen)
 @pass The bar never covers the Cancel button
 @fails Widget check in `LoadingTipBar.onScreenRender`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-LTP-15
 @group client, after tip audit 2 (loading_tips_audit.md)
 @commands F3+T, load a world, watch about 20 tips

@@ -172,7 +172,7 @@ reject \[cdevtest\] .*done=0
 @commands survival in a client: fill a sack with 3 kinds, sneak right-click it empty-handed, hover the item; right-click a placed sack without sneaking; on a dedicated server with a second player's FTB Chunks claim, sneak right-click a sack inside it
 @pass the tooltip lists the 3 kinds; the unsneaked click opens the sack's screen; in the foreign claim nothing happens and the sack stays
 @fails Supplementaries' sack tooltip reads `BlockEntityTag`; `SneakPickup` must leave the unsneaked click alone; FTB Chunks cancels the `BreakEvent`
-@draft needs a real client (the claim half needs two players on a dedicated server): a hand check unless the runner writes driver steps for the first two
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 3
 @@title SQ-SNP sack sneak pick-up moved to Creative Compat, 2026-11-24 ([storage_audit.md](../storage_audit.md) 7; TODO `creative-common-publish #17`)

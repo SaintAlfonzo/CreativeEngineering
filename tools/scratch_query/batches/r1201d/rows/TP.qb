@@ -251,7 +251,7 @@ look tempad chronons rose between the two chr reads (generator 1 per 48 ticks: a
 @commands on SQ-TP-03's save: open the Tempad; switch Teleport / New Location / Settings
 @pass LOOK: upstream frame, app bar icons with hover titles, clock, chronon bar and its tooltip, close button
 @fails sprite paths or .mcmeta scaling (`client/ui/Sprites`)
-@draft client Tempad screens: driver steps (click_widget, type_into, widgets readback, shot) need the widget labels from one live look; not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-TP-02
 @group client
 @commands New Location: map, colour picker (square, hue bar, eyedropper, presets, hex), name, Done
@@ -275,7 +275,7 @@ look tempad chronons rose between the two chr reads (generator 1 per 48 ticks: a
 @commands tooltips of the Tempad, cell, battery, chronometer and generator (with and without shift); an upgraded Tempad; bind and use the three Tempad keys; GUI scale 1 to 4 and a window resize
 @pass chronon bar (exact count with shift); upgrades list with icons; keys open the Tempad, run the macro, open New Location; layout holds
 @fails `ChrononTooltip`, `ModKeybinds`
-@draft client Tempad screens: driver steps (click_widget, type_into, widgets readback, shot) need the widget labels from one live look; not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## SQ-TP-08
 @group A
 @commands phase 2: place a Workstation with room on its left, then with a block on its left; break each half in survival with a docked Tempad, then in creative; pick-block the terminal
@@ -331,7 +331,7 @@ look card wallet with forge:leather; no tempad recipe/tag errors
 @commands phase 2: Wallet screen; written-card / full-wallet / enabled-broadcaster / screening-device item models; wallet tooltip; Teleport orange outline with a blank card, and none while the sort dropdown or delete modal is open
 @pass LOOK: wallet art and close button; models switch; tooltip lists card names or "empty"; outline only with no popup
 @fails `WalletScreen`, item properties in `TempadClient`, `AbstractTempadScreen.popups()`
-@draft client Tempad screens: driver steps (click_widget, type_into, widgets readback, shot) need the widget labels from one live look; not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## SQ-TP-13
 @group A
 @commands phase 3: place a Timedoor Projector; right-click a written card in, swap it, take it out; shift-pick it up with empty hand; break it in survival; give it chronons, insert a card, pulse redstone twice; use the item with a card
@@ -367,13 +367,13 @@ look card wallet with forge:leather; no tempad recipe/tag errors
 @commands phase 3: hold the projector (first and third person, both hands); Marker and Chronomark screens (colour picker, hex, public switch, access dropdown opening upward, y offset and angle); placed markers in their colour
 @pass LOOK: both arms raised; Olympus-sized layout; marker colors on block and item
 @fails `RudimentaryTempadClient`, `TimedoorMarkerScreen`, `ChronomarkScreen`, `SpatialAnchorRenderer`
-@draft client Tempad screens: driver steps (click_widget, type_into, widgets readback, shot) need the widget labels from one live look; not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-TP-09
 @group client
 @commands phase 3: Metronome screen (pool bar, tooltip, lock toggle); Time Twister radial screen (keys 1-8, click, hover, red empty slots); Timeline app with the twister attached (wheel scroll, player model follows the mouse, Teleport); bind travel_timeline and press it
 @pass LOOK: upstream art; Timeline only in the app bar with the twister attached; key opens Timeline
 @fails `MetronomeScreen`, `TimeTwisterScreen`, `TimelineScreen` / `TimelineWidget`, `ModKeybinds`
-@draft client Tempad screens: driver steps (click_widget, type_into, widgets readback, shot) need the widget labels from one live look; not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## SQ-TP-18
 @group A
 @commands phase 4: boot with Curios, FTB Teams and WTHIT; second boot with the three jars moved out; `/cdevtest rdetail` knowledge_projector, knowledge_repository_upgrade, upgrades/knowledge_repository
@@ -407,13 +407,13 @@ look debug log drops data/tempad/curios but keeps data/curios/tags; the second b
 @commands phase 4: use the Knowledge Projector: chapters, item pages, crafting grids, item links, scroll; GUI scale 1-4; install the Knowledge Repository upgrade and open its app; third person with Curios-worn Tempad, wallet, charms, bracelet (slim and wide skin)
 @pass LOOK: orange guide frame and pages as upstream (Location Card page has no grid: upstream bug); app opens the guide in the Tempad frame; worn items drawn at hip, chest and arm
 @fails `KnowledgeScreen`, `CuriosRenderer`
-@draft client Tempad screens: driver steps (click_widget, type_into, widgets readback, shot) need the widget labels from one live look; not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-TP-11
 @group client
 @commands phase 4: look at a timedoor, marker, chronomark, projector with a card, booting metronome, workstation installing an upgrade, a chronon block; open WTHIT plugin config
 @pass WTHIT lines and bars as upstream Jade (closing time, target, owner, booting / installing %, chronon bar); six readable Tempad toggles
 @fails `WthitPlugin` / `WthitClientPlugin`, lang alias `config.waila.plugin_tempad.*`
-@draft client Tempad screens: driver steps (click_widget, type_into, widgets readback, shot) need the widget labels from one live look; not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 2
 @@title SQ-TP Tempad port: upstream bug fixes and whole-mod checks, 2026-11-07 ([immersive_portals.md](../immersive_portals.md) 2.1.1, TODO `gameplay/tnt-and-portal #9`, member notes `development/creativeCompat/members/tempad/PORT_NOTES.md` 6.12, 6.16.15)
@@ -730,7 +730,7 @@ restart
 @commands whole mod lang sweep: hover every `tempad:` item in JEI, open each app and screen, look at each block with WTHIT, trigger each message in SQ-TP-04, -12, -13, -16; change the language to Czech, then Turkish, and repeat a few
 @pass no raw `tempad.` / `tempad_static.` keys anywhere in English; Czech and Turkish lines show where upstream has them
 @fails lang files skipped (client log `Skipped language file`), `flattenRichLang`, the WTHIT alias
-@draft client Tempad screens: driver steps (click_widget, type_into, widgets readback, shot) need the widget labels from one live look; not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 3
 @@title SQ-TP Tempad port: loot tables, marker anchor id, creative workstation break, 2026-11-07 ([immersive_portals.md](../immersive_portals.md) 2.1.1, TODO `gameplay/tnt-and-portal #10`, `#11`, `#12`, findings in [scratch_run_2026-11-07.md](scratch_run_2026-11-07.md) 1)
@@ -871,7 +871,7 @@ look the macro reply lines; the pinned id in the settings reply
 @commands #11 / #12 from a client: creative ctrl + middle-click a named marker and place the copy; break a docked workstation pad in creative; WTHIT on a marker after a relog (shift for id)
 @pass copy gets its own id (WTHIT shift line differs from the original's); no drops from the creative break; WTHIT shows the id, not blank, after the relog
 @fails `WthitPlugin` reading `marker.id`; client-side `adoptStoredId` branch
-@draft client Tempad screens: driver steps (click_widget, type_into, widgets readback, shot) need the widget labels from one live look; not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 4
 @@title SQ-TP Tempad fixes: chronometers, timeline time, marker screen, 2026-11-18 ([plan_bugfix_1117.md](../plan_bugfix_1117.md) A4 to A6, TODO `gameplay/tnt-and-portal #29`, `#31`)
@@ -917,4 +917,4 @@ expect \[ztp\] chr slot 0 tempad:tempad [1-9]\d?/
 @commands Place a Timedoor Marker, name it `Home` and pick a color, close; reopen the screen and look before clicking anything; click the color square, pick another color, close the picker
 @pass on reopen the name box shows `Home` and the color box the saved `#RRGGBB` without a click; after the picker closes the color box shows the new color's hex, and closing the screen saves that color (reopen to check)
 @fails empty boxes until clicked: `TextBox.withSize` scroll reset missing; old hex after the picker: `ColorPicker.input` refresh missing
-@draft no batch holds this row yet; needs a client
+@superseded hand check in feature_writeup/testing/user_checks.md

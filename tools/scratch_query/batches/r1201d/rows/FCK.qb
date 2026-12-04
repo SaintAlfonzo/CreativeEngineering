@@ -984,7 +984,7 @@ look no line says the mixin failed to apply; record the pot NBT keys for the gro
 @fails a missing model in the pot: wrong display block or property; no JEI page: recipe not loaded (SQ-BOT-06)
 @jars creativecompat
 @from plan_owner_rows_1120.md G5 (farming/crops #36, R11)
-@draft client row: the JEI and pot looks are judged by eye; no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @reviewed 2026-11-21
 
 ## SQ-BOT-08 | not pottable: glow berries, hanging roots, vines, Mixed Seeds; propelplant cane back at 0.05
@@ -1082,34 +1082,34 @@ reject \[cdevtest\] .*done=0
 @commands Hover a Copper Pot; JEI uses of Bone Broth
 @pass tooltip "Cooks some of what a Cooking Pot can, only fits 4 ingredients"; Copper Pot listed as a catalyst for the bone broth recipe
 @fails CD client script not in the jar
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-FCK-02
 @group client
 @commands Hover `vinery:red_grape_seeds`, `white_grape_seeds`, the savanna and taiga ones, a jungle seed
 @pass the six ground seeds say "Grows on a full solid block such as grass or dirt, not on farmland"; jungle seeds do not
 @fails Creative Brewing jar not rebuilt
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-AZW-01
 @group client
 @commands JEI search `azalea`, `rack`; WTHIT on an azalea tree; look at a placed Azalea Spice Rack and Tool Rack
 @pass the full azalea set and the three racks listed; trunk reads Azalea Log; racks show azalea planks
 @fails Common merge still hiding (old jar); `ArtRecipes.PLANKS` lacks azalea
 @jars creativedelight powergrid
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-MG-50
 @group client
 @commands Place IW azalea flowers on a floor, a wall and a ceiling; right-click a plain azalea with them
 @pass Twigs' flower block on all three faces; the azalea still re-flowers (MG-50)
 @fails Compat mixin missing
 @jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-FCB-05
 @group client
 @commands Stocked cooking pot, copper pot and kettle items in the inventory; place them and open the GUI
 @pass glint and "Holds:" lines; the GUI shows the same contents
 @fails glint mixin or tooltip missing
 @jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-FCB-06
 @group client
 @commands A hung skillet on all four wall faces; hold raw food near it

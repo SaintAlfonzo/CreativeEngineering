@@ -231,7 +231,7 @@ count Size: 32, Items: \[\{Slot: 0, id: "biomesoplenty:flesh", Count: 16b\}\] ==
 @commands JEI R on flesh and porous flesh; hover each slot; R on hoglin ear and on eyebulb; U on an ore with crushing
 @pass flesh crushing page 4 slots (meat, bone, eye, misc), porous 3, each cycling, tooltips with chance and pool line; millstone pages same slots in a 2x2 grid; hoglin ear and eyebulb find both; ore page unchanged
 @fails `JeiCrushingPoolsMixin` / `JeiMillingPoolsMixin`; empty pools on the client = sync not read (`ProcessingRecipeSerializerMixin.fromNetwork`)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-FLR-03
 @group client
 @commands Crush flesh until an eyebulb drops; place it on flesh and on stone

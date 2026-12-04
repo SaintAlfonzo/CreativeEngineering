@@ -635,4 +635,4 @@ look portals: 2 at the start (qa's pair; each +2 when pg's pair from SQ-PG-01a i
 @commands #21, #23 JEI and WTHIT on Design and Decor's three tinted framed glass and Create Framed's; frosty glass wall: flint and steel without sneaking, then sneaking on a fresh wall; a pane wall of each tagged pane type
 @pass "Smooth Tinted Glass", "Horizontal Smooth Tinted Glass", "Vertical Smooth Tinted Glass" for Design and Decor only, Create Framed's keep "Tinted Framed Glass"; plain use melts the frost, sneaking makes a mirror; each pane wall makes a mirror
 @fails names.js not in the jar; frost melted while sneaking: IW's block use ran (report: the sneak skip did not apply)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md

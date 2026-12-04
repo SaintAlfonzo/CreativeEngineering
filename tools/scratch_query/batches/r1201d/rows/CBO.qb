@@ -1070,19 +1070,19 @@ reject leak .*immersiveengineering:flammable
 @commands the CQ-CBA-01 to -03 set (`port_chain.sh bare`); in the same world: hover a golden helmet and a netherite sword (Armor / Tool Effects tooltips); drink a Brewin' beer (Intoxication HUD icon, `forceHudIcon`); place Vinery grapevine planters
 @pass tooltips show their effect lines; Intoxication icon shows top right; planters render (no Supplementaries flower models, no missing-model cube); `grep -nE "Exception\|missing texture" logs/latest.log \| grep -iE "creativebrewing\|vinery\|brewinandchewin"` prints nothing
 @fails client scripts `armor_effects_tooltip.js` / `tool_effects_tooltip.js`; `GuiEffectIconMixin`; Vinery `PlantRenderer` without Supplementaries
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-CBO-02
 @group client (chain + optional)
 @commands quit; `port_chain.sh restore`; `port_chain.sh bare optional` (copies 14 jars from the pack, listed in `cba_parked/.added_from_pack`); launch CEPortTesting; new creative superflat world; JEI: `@creativebrewing`, the Automated Potion Mixing and Lingerification pages, IE Mixer / Refinery / Bottling / Squeezer / Fermenter pages with a potion fluid, Create Spout and Item Drain pages with a potion bundle, the potion bucket and tipped arrow pages
 @pass LOOK: every page opens and shows potions; the bundle shows on Spout / Drain; `grep -n "Found a broken recipe\|couldn't build the Tipped" logs/latest.log` prints nothing for CB
 @fails `PotionMachinesJEI`, `PotionPagesJEI`, the IE JEI mixins, `SpoutCategoryMixin` / `ItemDrainCategoryMixin` (potionbundles compartment)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-CBO-03
 @group client (chain + optional)
 @commands same world: hover Magic Resistance and a Vinery wine in JEI with JEED (effect page); drink a beer with AppleSkin on; hover echo armor (Create Deep Dark), a Felsic Gear piece; check `neapolitan:slipping` colour (`/effect give @s neapolitan:slipping 30`, inventory list); Create tea pipe icon in JEI; place a Vinery planter (Supplementaries flower models)
 @pass LOOK: JEED pages show CB's descriptions; AppleSkin shows the intoxication overlay; echo armor tooltip has the set line once; Felsic tooltip lists its effects; Slipping is red; tea pipe icon draws; planter flowers use Supplementaries' models
 @fails `JeedEffect*Mixin`, Brewin' `IntoxicationAppleSkinCompat`, `EchoArmorTooltipMixin`, `MobEffectCategoryMixin`, `CreateTeaPipeIconMixin`, Vinery `SupplementariesFlowerModels`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-CBO-04
 @group client (chain + optional)
 @commands survival, same world: wear a full copper armor set (Everything Copper) for 5 minutes (`/time add` does not speed it: `[copper_poisoning] intervalSeconds` in the client's `config/creativebrewing-common.toml` lowered first, restored after); quit; `port_chain.sh restore`

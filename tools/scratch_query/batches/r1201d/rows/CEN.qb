@@ -134,7 +134,7 @@ look no class-load error for com.SaintAlfonzo.creativecommon.CommonConfig; the i
 @pass LOOK: lines and names as before; leaf pile slows from 5 layers; Mods screen shows Creative Common and Creative Engineering with their descriptions
 @fails `LeafPileSlow` hook not set (Engineering constructor); a lang file at a shared path
 @reviewed 2026-11-20
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @@text
 @@text Results: not run yet.
 

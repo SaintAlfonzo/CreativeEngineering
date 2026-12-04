@@ -28,13 +28,13 @@
 @commands join the pack's server (SQ-PRV-01 setup), send a chat line from two players; watch for toasts on join (PRV-03)
 @pass no "Chat messages can't be verified" toast; chat lines have no gray "Not Secure" bar; server-modified lines still show their tag
 @fails the toast or bar still shown: UnsecureServerToastMixin or ChatNotSecureTagMixin not applied
-@draft visual check, owner or runner screenshot
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-PRV-04 | nothing can be reported
 @group client
 @commands on the pack's server, open Social Interactions (P), pick another player (PRV-04)
 @pass the Report button is grayed out (reporting unavailable); no network error toast
 @fails Report enabled: the user API is not the offline one
-@draft vanilla report screen
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-PRV-05 | the switch turns vanilla back on
 @group client
 @commands set `[privacy] blockMojangReporting = false` in config/creativecommon-client.toml, restart the client, join a server with `enforce-secure-profile=true` and `[privacy] acceptUnsignedChat = false` (PRV-05)

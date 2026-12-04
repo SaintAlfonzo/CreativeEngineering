@@ -136,4 +136,4 @@ look mods list: Common, Compat, Equipment, Calendar, Serene Seasons, Devtools, t
 @fails moved client mixin not listed under `client` in creativecompat.mixins.json; tint path
 @owner true
 @reviewed 2026-11-20
-@draft a broad playtest sweep (JEI pages, WTHIT on many blocks, toggles screen, tooltips, toasts, armor bar, JEED, HUD icons, Create config screen, AE2 / FTB / LC tooltips): split into capture rows per item before automating; until then the owner's playtest list
+@superseded hand check in feature_writeup/testing/user_checks.md

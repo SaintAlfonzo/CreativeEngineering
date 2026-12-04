@@ -69,7 +69,7 @@ look the white box on top has a texture and fills the block (CfB's own fridge_to
 @group same
 @commands Sunbloom (Moobloom) in the world and in the JEI Moobloom Conversion and Shearing pages: sunflower faces show, not the back
 @pass Existing test: CQ-JT-09, MB-105
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @@text
 @@text Results: not run yet.
 
@@ -560,4 +560,4 @@ look efb_judge 'under: N starts' matches the verb's starts= and ids; floating hi
 @pass chat `[cdevreload] compat: ...`; the WTHIT pass-through line goes away without a restart (CQ-PTH-04's case)
 @fails `CompatReloadClient` only registered on Dist.CLIENT; RegisterClientCommandsEvent fires on world join
 @jars creativecommon creativedevtools
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md

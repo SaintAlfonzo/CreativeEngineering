@@ -167,6 +167,6 @@ bootreject neither a built-in flag tag nor defined by any pack.*creativedelight:
 @pass WTHIT shows the rain line with the count; Campfire Rules rows: placed unlit, lighting, shovel, water, rain 8 s, coal rule, soul campfire, Comfort; each row once (Compat no longer adds them)
 @fails `WorldRows.provider(CAMPFIRE ...)` in `CreativeDelight.registerKitchen`; WTHIT reads `CampfireRainInfo` set from CD
 @reviewed 2026-11-20
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @@text
 @@text Results: not run yet.

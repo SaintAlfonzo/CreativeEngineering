@@ -155,12 +155,12 @@ look locate within ~2000 blocks; grass between y100-250 at the spot; report list
 @commands client on SQ-SPFX-02's save: JEI the horror lasagna (sequenced assembly page); a spout + deployer belt with the 7 inputs runs one bowl through; fly to the SQ-SPFX-07 island
 @pass LOOK: JEI shows the 7-step sequence with tomato sauce; the belt makes 2 Horror Lasagna; the floating island renders with its trees
 @fails as SQ-SPFX-02 / -07
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-SPFX-02
 @group client
 @commands client (the dev instance is enough) with Immersive Portals 2.3.7 and Heartstone 1.1.2 in mods/, Common 23:11 or later: launch to the title screen; `grep -E "Heartstone LevelRendererMixin priority\|Mixin apply failed heartstone\|could not reorder Heartstone" logs/latest.log`; in a world, bond two players with a Heartstone (or a bot) and look at the partner; then launch once with Immersive Portals and Portal Gun moved out and grep again
 @pass first launch reaches the title screen, one `[compat] Heartstone LevelRendererMixin priority 1000 -> 999 so it applies before Immersive Portals' renderEntity redirect` line, no `Mixin apply failed heartstone`; LOOK: the bonded partner still gets the Heartstone outline; second launch: no `Heartstone LevelRendererMixin` line (guard: IP not loaded)
 @fails `could not reorder` ERROR (Unsafe read of `Config.config` / `MixinConfig.pendingMixins` / `MixinInfo.priority`: Mixin field names); only `not prepared yet ... will retry` and no priority line (Heartstone config prepared in a later batch than the last Common mixin: hook a later point); outline missing (redirect still drops the arg: read IP's `redirectRenderEntity`)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @@text
 @@text Results: run r1106spfx (Run log; [scratch_run_2026-11-06.md](scratch_run_2026-11-06.md) 7).

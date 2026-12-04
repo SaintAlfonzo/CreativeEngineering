@@ -842,29 +842,29 @@ reject (Unknown or incomplete command|\[cdevtest\] .*done=0)
 @pass LOOK: you stay put; the three JEI pages read as VTD-81, VTD-82; names "Nut Mash", "Nut Mash and Jam Sandwich"
 @fails Vintage `SaltLayerBlock.java`, `JEIVintagePlugin.java`, Vintage `lang/en_us.json`; TODO `food/seasoning #7`, `jei/jei-coverage #15`, `merges/dishes #7`
 @jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-CDM2-01
 @group client
 @commands Hover Inky Cap Cow and Morel Cow spawn eggs, Mini Cantaloupe Plant, Cantaloupe Stem; an Oceanic dish; JEED Weak Stomach page
 @pass LOOK: all named; the dish tooltip shows its effect; Weak Stomach lists inky cap and durian foods and names no causes in its description
 @fails `creativedelight/kubejs/creativeengineering/names.js`, Fungi `lang/en_us.json`, Creative Brewing `jeed_providers.js`; TODO `ui/names #13`, `#14`, `ui/effects #12`
 @jars creativecommon creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-GLD2-04
 @group client
 @commands Hover a Gilded Carrot, Canned Gilded Bread; JEI the gilded apple assembly
 @pass LOOK: "Gilded Carrot", "Canned Gilded Bread", "Incomplete Gilded Apple"
 @fails `kubejs/assets/creativedelight/kubejs/goldenfood/`, `transition_items.js`; TODO `food/types-and-tuning #22`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-MRGT-01
 @group client
 @commands Hover and hold Caesar Salad, Nut Mash and Jam Sandwich, Kimchi (and a merged old stack of each after SQ-VTDA-12)
 @pass LOOK: Veggies' Caesar Salad art, Vintage's `pb_j` art, Vintage's kimchi art; no missing texture
 @fails Survivor ids in CD `swaps/merges_*.json`; TODO `textures/merges #2`, `#3`, `#4`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-BBQF-01
 @group client
 @commands barbeques_delight.md BBQ-17 and BBQ-22 to BBQ-29 (seasoning tooltips, skewer names, Grilled line, butcher trade screen)
 @pass LOOK: as written there
 @fails BBQ `BBQLang.java`, `en_us.json`, CD `SeasoningTooltip.java`; TODO `food/seasoning #11`, `#13`, `#18`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md

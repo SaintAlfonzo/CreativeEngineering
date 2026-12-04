@@ -25,7 +25,7 @@
 @group same
 @commands Page every world tab: no Barrier icons, blocks drawn (frosted ice, candle cake, tall seagrass, crops), Budding "Nothing" slot; mobs drawn turning in Mob Transformations / Mob Bottling / Jar Storage, MCA egg fallback
 @pass Existing test: JW-22, JW-23
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-JT-04
 @group same
 @commands Uses of a Healing potion: Jar Storage and Jar Fluids rows per potion, red jar; Jar Storage icon is the jar with a faucet
@@ -40,26 +40,26 @@
 @group same
 @commands Fluid tanks: 250 mB clearly part-filled (LOG); switch `[jei] fluidAmountScale` to SQRT and LINEAR and back
 @pass Existing test: JC-31
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-JT-07
 @group survival or creative with IE
 @commands Place liquid concrete, time the set: about 30 s; the tab says 30 s
 @pass Existing test: JW-27
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-JT-08
 @group same as 01
 @commands `/reload`, JEI Regeneration effect page: the three potion bundles show full and coloured
 @pass Existing test: EF-21
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-JT-10
 @group same
 @commands Flower crown freeze (TODO `jei/jei-coverage #8`): time uses of Flower Crown with and without a crafting table open, then another hat (Crown); grep latest.log for `craftable-first sort of N` and note N; if it freezes, `jstack` the client mid-freeze; retry with `[jei] craftableFirst = false`
 @pass Existing test: none
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-JT-09
 @group same
 @commands Sunbloom pages (Moobloom Conversion, Shearing): sunflower faces show, not the green back
 @pass Existing test: MB-105
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @@text
 @@text Results 2026-10-28 (Run log): SQ-SY-01 to -07 PASS.

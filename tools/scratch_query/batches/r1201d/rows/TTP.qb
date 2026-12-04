@@ -19,7 +19,7 @@
 @pass Name at the top of the screen, the end cut off at the bottom; with the key off the name is cut off (vanilla); a short tooltip near the bottom still moves up
 @fails `grep -i "ScreenTooltipTopMixin" logs/latest.log` (mixin apply error: the local slot 9 changed); a frame drawn by Iceberg's `Tooltips.calculateRect` needs brief step 2
 @owner true
-@draft the tooltip position depends on the real window size and GUI scale 4 (options.txt, set before launch) and a hover inside a real GUI (the driver stage screen centres every tooltip); the key flip needs a restart: owner playtest
+@superseded hand check in feature_writeup/testing/user_checks.md
 @reviewed 2026-11-16
 ## CQ-TTP-02
 @group same

@@ -321,5 +321,5 @@ reject verb=\S+ .*done=0
 @commands Pinned until wave 8+ (7.8): look at a moobloom, a baby squid and a baby dolphin; JEI Moobloom Conversion page
 @pass LOOK: models and textures as before
 @fails Member assets not nested
-@draft pinned until wave 8+ (7.8); model and texture looks
+@superseded hand check in feature_writeup/testing/user_checks.md
 @owner true

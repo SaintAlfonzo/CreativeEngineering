@@ -109,7 +109,7 @@ look the two entities reads at x 145 z 505 (by_type): the cat (minecraft:cat) ri
 @commands BM-11 (pet babies)
 @pass cat (variants, collar, sit, lie down, sprint), ocelot, wolf (wild, angry, tame, collar, sitting, shaking, wet), fox (red, snow, sleeping, item in mouth), rabbit (types, Toast, killer, hop, head tilt)
 @fails `PetBabies`, `PetAnimations`, `PetFoxHeldItemMixin`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-BM-03
 @group client
 @commands BM-12 (horse babies)
@@ -121,7 +121,7 @@ look the two entities reads at x 145 z 505 (by_type): the cat (minecraft:cat) ri
 @commands BM-13 (other babies)
 @pass bee (hover height, angry, nectar), axolotl (5 colors, land / water / play dead), goat, panda (7 genes, sit, sneeze, eat), polar bear (not 1.2x), turtle, strider (full size, cold texture), hoglin, zoglin
 @fails `MiscBabies`, `MiscAxolotlAnimation`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-BM-05
 @group client
 @commands BM-14 (humanoid babies; villagers via `/summon minecraft:villager ~ ~ ~ {Age:-24000}` since MCA replaces most)

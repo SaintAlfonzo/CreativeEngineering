@@ -273,7 +273,7 @@ reject verb=\S+ .*done=0
 @commands JEI search "Veggie Dough", "Lasagna", "Crimson Lasagna"; place a Crimson Lasagna on a Display Delight spot and look at it
 @pass Cucumber Dough and its block read Veggie Dough and Veggie Dough Block; the Lasagna Pan reads Lasagna; Horror Lasagna reads Crimson Lasagna, placed: Placed Crimson Lasagna
 @fails `assets/creativedelight/kubejs/creativedelight/names.js`; `kubejs/assets/displaydelight/lang/en_us.json`
-@draft names need a client lang read; the first client runner writes the steps
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 4
 @@title Food batch 2026-11-19 wave C: pizza slices, Tropical Pizza, Display Delight onion soup ([plan_food_batch_1119.md](../plan_food_batch_1119.md) wave C, TODO `dishes/meals #5`, `#27`, `#54`)
@@ -391,7 +391,7 @@ look the reg lines: onion_soup absent, bnc_creamy_onion_soup present
 @commands give `vintagedelight:tropical_pizza` and its slice; hover; place the pizza and take 2 bites
 @pass name Tropical Pizza / Tropical Pizza Slice, italic tooltip "Misnomer, invented in Canada" on both; the placed block and the bitten states show the cheese pizza art
 @fails Vintage member assets `tropical_pizza*`; `assets/creativedelight/kubejs/vintagedelight/client.js`
-@draft client look; the first client runner writes the steps
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 5
 @@title Unblocked batch 2026-11-22 P2: potato dough, tofu, cheese milk, potato compat, produce fixes ([plan_unblocked_batch_1121.md](../plan_unblocked_batch_1121.md) P2, TODO `dishes/ingredients #27`, `#17`, `#35`, `#9`, `#21`, `#8`, `#7`)
@@ -512,7 +512,7 @@ reject verb=\S+ .*done=0
 @commands JEI uses of `rusticdelight:potato_slices` and `creativedelight:sliced_sweet_potato`; open each dish recipe that takes a sliced potato
 @pass every slot that takes a sliced potato cycles Rustic potato slices and the sliced sweet potato; no barrier icon in any of them; note the id of any recipe that still shows a barrier (TODO `dishes/ingredients #28`)
 @fails a recipe naming an absent item or `minecraft:potatoes` (the block) in a slot; `veggiesdelight/tags.js` sliced potato tags
-@draft client look; the first client runner writes the steps
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 6
 @@title Unblocked batch 2026-11-22 P3: oven cookies, muffins, brownie tray, desserts ([plan_unblocked_batch_1121.md](../plan_unblocked_batch_1121.md) P3, TODO `baking/baked-goods #22`, `#23`, `#2`, `#18`, `#36`)
@@ -802,4 +802,4 @@ reject verb=\S+ .*done=0
 @commands creative inventory search for the new items; hover a golden apple, a Golden Roll slice and bread
 @pass each new item shows its copied placeholder sprite (no purple-black missing texture); Boxed Raw Pasta places as a crate-bottom cube; "Can be eaten when full" under the name of the golden apple and the Golden Roll slice, not on bread
 @fails CD `food/AlwaysEdibleTooltip`, lang `tooltip.creativedelight.always_edible`, textures in `assets/creativedelight/textures/item/`
-@draft client look; the first client runner writes the steps
+@superseded hand check in feature_writeup/testing/user_checks.md

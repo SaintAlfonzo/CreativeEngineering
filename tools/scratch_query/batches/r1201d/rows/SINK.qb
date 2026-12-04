@@ -92,7 +92,7 @@ do {"macro": "clean_shot_end"}
 @pass "0.85× (Dust)" on salt, sand, ash, sawdust; "0.88× (Soft)" on fodder; leaf pile and snow unchanged; both strips take the same time
 @fails `SurfaceLayers.afterBlockRunner` (BlockRunnerBlockStateMixin), `RunSpeed.at` standable rule; salt not in `blockrunner:surface/dust`
 @owner true
-@draft WTHIT lines and walking time; WTHIT needs the client, the strip timing could be a bot walk
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-SINK-07
 @group client
 @commands BR-92: survival; fall 10 blocks onto 4 and 8 layers of sand, IW ash, Supplementaries ash, salt and onto stone (`/tp` above each, note health)

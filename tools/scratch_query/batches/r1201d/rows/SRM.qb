@@ -137,7 +137,7 @@ look the two "Successfully filled N block(s)" replies (grass counted as it is sw
 @commands Client on a scratch server: walk through a snowy tall grass and a snowy sweet berry bush (3 layers), read WTHIT; walk on a snow-topped oak stair (`setblock ~ ~ ~ snowrealmagic:stairs[facing=north]{Block:"minecraft:oak_stairs"}`), read WTHIT Run Speed
 @pass the snowy plant walks through like 3 snow layers; the berry bush in snow slows like a bush (0.36), no Snow! Real Magic 0.8 stuck; WTHIT on the stair shows Wood 1.10x; no rubber-banding
 @fails solid snowy plant: `snowrealmagic:snow` not in `#creativecompat:passthrough_layers` or SrmSnowCollisionMixin off; stair at 1.00x: CamoSpeed not reading the held block
-@draft client row: steps by the next runner (writeup tests SRM-07, SRM-17, SRM-24)
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 2
 @@title SQ-SRM Snow! Real Magic fold-in part B: scoops, snowy look off, drip sides, WTHIT names, blizzards, ice chance, salt, 2026-11-25 ([snow_real_magic.md](../snow_real_magic.md) 4c, 5b, 8; TODO `mod-integration #20` to `#25`)
@@ -342,4 +342,4 @@ look "Successfully filled N block(s)": N between 3 and 20
 @commands Client on a scratch server, with and without Rubidium: snow on stone at a ledge, on dirt, a snowy poppy, a snow-topped oak stair; screenshot; empty-hand click each; screenshot; look at the stair and the poppy with WTHIT
 @pass the block under each snow layer shows Snow! Real Magic's drip sides on its open faces (not under snowy grass); after the click: no drip sides, no snow cap on the stair, the poppy plain, the snow layers still there; WTHIT reads "Snowy Oak Stairs", "Snowy Poppy"; plain snow with its look off reads "Snow"
 @fails no drip sides: SrmRenderMixin not applied or snow not in the cutout-mipped pass (SnowRealMagicClient.setup); snow invisible: the plain-snow render path failed (HookFaults line in the client log)
-@draft client row: steps and shots by the next runner (writeup tests SRM-25, SRM-30, SRM-31)
+@superseded hand check in feature_writeup/testing/user_checks.md

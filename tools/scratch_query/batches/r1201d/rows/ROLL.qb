@@ -250,4 +250,4 @@ reject (?i)(can't|cannot) (be )?(enchant|apply)|does not support
 @pass as roll_delight.md 8
 @fails translator blockstate rewrite (servings = 8 - upstream blockstate; chopsticks = upstream + 1)
 @reviewed 2026-11-20
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md

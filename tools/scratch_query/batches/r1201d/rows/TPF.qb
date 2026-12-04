@@ -263,13 +263,13 @@ expect (?i)is marked for force loading
 @commands Packet Fixer on both sides with the `vanilla` file; `eval_client.py launch GAME server=localhost:25599`; `op PerfEval` from the console
 @pass joins; no `packetfixer` errors either side; moving and chat work
 @fails join fails: the jar alone breaks networking (Badpackets, Immersive Portals payload mixin)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-TPF-32
 @group client joined to A
 @commands Neither side has Packet Fixer. `ztpf bignbt PerfEval 1500 plain` (3 MiB quota, small on the wire), then `ztpf bignbt PerfEval 3000 rand` on a fresh join
 @pass base repro: the client is disconnected with `Tried to read NBT tag that was too big` (plain) and a frame or compression error (rand)
 @fails plain does not kick: the quota is not checked on this path (record), the NBT part of 4.2 is moot
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-TPF-33
 @group client joined to A
 @commands Storage-heavy chunk, Packet Fixer on neither side. (a) `ztpf worstchunk 4000 4000` (section buffer upper bound, server only). (b) client away (`tp @p 0 -60 0`), `ztpf heavychunk 4100 4100 64 64` (64 campfires x 4 papers x 64 KB, about 16 MB of sync data in one chunk), then `tp PerfEval 4100 -59 4100`. (c) the same with the pack's storage blocks: a chunk of Storage Drawers, AE2 drives and chests filled with heavy items from `ztpf bignbt` (record which of them carry their items in the sync tag: only those count)
@@ -281,7 +281,7 @@ expect (?i)is marked for force loading
 @commands Packet Fixer with the `client` file on the client and the `server` file on the server; repeat CQ-TPF-32, -33 (b) and (c), and `ztpf bigpayload PerfEval 1500`
 @pass no disconnect; the paper is in the inventory (LOOK: hover shows it); the heavy chunk renders; `bigpayload sent` and no client error (Immersive Portals' raised limit)
 @fails still kicked: candidate limits too low, raise the one named in the message
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-TPF-35
 @group client joined to A
 @commands Packet Fixer on the client only with the shipped `config/packetfixer.properties` (delete the jar from `srv/mods`). Run with -34 and -36 first in P4 to measure each side. Join, 5 minutes of play (no new errors either side), then repeat CQ-TPF-32 to -34 and -38, -39
@@ -299,7 +299,7 @@ expect (?i)is marked for force loading
 @commands Packet Fixer both sides, candidate config: walk and fly for 5 minutes, open chests, a JEI recipe, a quest book
 @pass no new errors either side compared with CQ-TPF-31
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-TPF-38
 @group client joined to A
 @commands Serverbound item (thirdparty_fixes.md 4.7), survival: client with the `client` file; run once with the server on the `vanilla` file, once on the `server` file. `ztpf bignbt PerfEval 2500 plain` (fits the client), open the inventory, pick the paper up and put it in another slot; then put it in a chest
@@ -311,7 +311,7 @@ expect (?i)is marked for force loading
 @commands Serverbound creative pick (4.7): creative, `ztpf heavychunk 4200 4200 1 512` (one heavy campfire), Ctrl+middle-click it; then JEI cheat-give of the heavy paper (JEI cheat mode on)
 @pass `vanilla` server: the pick kicks the player; `server` file: the picked campfire item arrives; JEI give: record whether JEI's packet hits the 32 KiB payload limit (a reason to raise `packetSize` on the server, or to leave it)
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-TPF-40
 @group client SP
 @commands c1 (MC-31819): Peaceful, `effect clear @s`, `data get entity @s foodSaturationLevel`, sprint-jump 30 s (xdotool hold `w`, `ctrl`, `space`), read again
@@ -347,7 +347,7 @@ expect (?i)is marked for force loading
 @commands c1 (MC-135971): give 8 oak logs, open a crafting table, put them in, hover the result, Ctrl+Q
 @pass base: nothing or one item dropped; fix: the whole craftable stack dropped (items on the ground: `execute if entity @e[type=item,distance=..5]`)
 @fails Fast Workbench owns the crafting table menu here (memory fastworkbench-crafting-path): record whether the fix reaches it
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-TPF-46
 @group client SP, world with cheats off
 @commands c1 (MC-14923): type 40 chat lines quickly (xdotool)
@@ -371,7 +371,7 @@ expect (?i)is marked for force loading
 @commands c2 (MC-577): bind Inventory to mouse button 4 and Drop to button 5 (options.txt `key_key.inventory:key.mouse.4`, `key_key.drop:key.mouse.5`), open a chest, click button 4, then over a stack button 5
 @pass fix: the chest closes, the stack drops one item; pick block, hotbar and swap still act once (no double action with Forge's own handling)
 @fails double action: Forge already handles that key, the fix must stay off
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-TPF-51
 @group client SP
 @commands c2 (MC-143474): select hotbar slot 5, `kill @s`, respawn
@@ -395,13 +395,13 @@ expect (?i)is marked for force loading
 @commands c2 (MC-147605, MC-140646): anvil rename field and the JEI search field; click one, then the other; type a long name and shift-select with arrows
 @pass fix: one cursor; the field scrolls with the selection (shots)
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-TPF-55
 @group client SP + portal
 @commands c2 (MC-249059): `execute in minecraft:the_nether run tp @s 0 100 0`; time the terrain screen (client log timestamps or screenshots every 0.5 s); then an Immersive Portals portal
 @pass fix: screen gone under 2 s once the terrain is ready; no stuck screen through a portal
 @fails stuck or blank screen through a portal: Immersive Portals clash, fix off
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-TPF-56
 @group client SP
 @commands c2 (MC-165381): survival, start breaking stone with a pickaxe, press Q mid-break
@@ -413,7 +413,7 @@ expect (?i)is marked for force loading
 @commands c2 (MC-183776): F3+F4, pick a gamemode, release, then F3 once
 @pass fix: the debug screen opens on the first F3
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-TPF-58
 @group client SP
 @commands c2 (MC-79545): `xp set @s 2147483 levels` (shot)
@@ -455,7 +455,7 @@ expect (?i)is marked for force loading
 @commands side effects of each: open chat with T and type `abc` with no delay (xdotool type --delay 0); open the anvil and type at once; JEI search box focus and type at once; hold `/` in an open chat
 @pass ours: `abc` intact, every box keeps its first character, holding `/` repeats; record the same for Debugify
 @fails the one that eats a legitimate character is the more intrusive one: keep the other
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-TPF-70
 @group client SP
 @commands c3 (MC-4490, MC-116379): cast a fishing rod, F5 third person, crouch (shot); then rod in the off-hand cast, punch with the main hand (shot)
@@ -509,7 +509,7 @@ expect (?i)is marked for force loading
 @commands c4 (MC-215530, MC-215531, MC-217716, MC-193343): stand in powder snow, carved pumpkin on the head, `effect give @s nausea`, soul speed boots on soul sand, then `gamemode spectator` (shots)
 @pass fix: no freeze overlay, no pumpkin overlay, no nausea warp, no soul speed
 @fails -
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-TPF-82
 @group client SP
 @commands c4 (MC-119417, MC-179072, MC-46766): sleep in a bed then switch to spectator; a creeper hissing at the player then `gamemode creative`; start breaking a block then switch to spectator
@@ -527,4 +527,4 @@ expect (?i)is marked for force loading
 @commands P6: candidate Debugify set and candidate Packet Fixer config on both sides: 20 minutes of a route (portal, Create contraption, JEI, chat, a quest book, a backpack)
 @pass no new ERROR lines in either log compared with CQ-TPF-31; no disconnect
 @fails bisect the candidate set by tranche
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md

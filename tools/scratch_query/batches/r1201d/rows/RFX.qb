@@ -542,7 +542,7 @@ reject (Unknown (item|block|block type|entity)|Incorrect argument for command|Un
 @commands Hover a red wine (age, storage and bottle size lines), a wine box (open hint); JEI: open Grape Stomping, Wine Aging and Grape Planting; `/wine time`; look at a wine box holding a medium wine; summon a sunbloom and a baby squid and look at both (WTHIT name); hover a sunbloom spawn egg
 @pass every line shows text, none shows a raw key (`tooltip.vinerybackport.*`, `jei.vinerybackport.*`, `command.vinerybackport.*`, `label.vinerybackport.*`, `wthit.vinerybackport.*`); the wine box shows the recolored bottle (no missing-texture checker); the moobloom reads `Sunbloom`, the egg `Sunbloom Spawn Egg`; the baby squid has its 26.1 baby texture
 @fails a raw key: the lang file is not at `assets/vinerybackport/lang/en_us.json` in the Vinery member, or a key kept the old prefix; a checker on the baby squid: `assets/babymobs/textures` missing from the babyMobs member
-@draft hover, JEI and look steps need the capture driver session (qrun.py client: shot per step); the owner can LOOK by hand
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 8
 @@title SQ-RFX Rules fixes P5 on a boot: Creative Common text and American spelling in log and config text, 2026-11-17 ([plan_rules_fixes.md](../plan_rules_fixes.md) 13 and 15b; TODO `conventions #29`, `conventions #32`)

@@ -171,7 +171,7 @@ look bP: mod=none in the web cell (z 1100..1101); bQ: mod=-0.500 there; owner fi
 @commands Datapack: dense_crop = wheat, corn, hemp, rice, rice panicles; vine = vine; rope = farmersdelight:rope. Walk a 5x5 wheat field at age 3 then 7; corn at lower age 3 and 4; rice paddy wading and swimming beside it; creative walk and fly; climb a rope; stand in and walk through vines
 @pass wheat 7: edge 0.75x, inside 0.50x, age 3 none; corn slows both blocks only from lower age 4; wading slowed, swimming not; creative flight not; rope climb vanilla; vine only while moving; field of view never changes (also on asphalt)
 @fails `PassGrowth`, `PassThrough.apply` wading, `PassFov` / `BlockRunnerFovMixin`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-PTH-02
 @group client
 @commands Dedicated server: player in the wheat field; edit the server's `dense_crop.denseWalk` to 0.2 and save
@@ -736,7 +736,7 @@ look z18a hp 20 -> lower (0.5 per hit), z18b about double; z18c/z18d lose slight
 @commands Datapack tiers above. WTHIT on: wheat age 7 in the middle of a 5x5 field on farmland, the same at age 2, a lone cobweb, the centre of a 3x3x3 web cube, a vine, a 3-layer and a 5-layer leaf pile (then wearing Depth Strider), powder snow; then `[surface.wthit] passThrough = false`, wait for the reload, look at the wheat again
 @pass wheat 7: `Walk Through: 0.40× (Dense neighbors) on Farmland (Tilled)` and `Neighbors: 8`, no Fall line, no Run Speed line; wheat 2: no line; lone web: `Walk Through: 0.50×`, `Fall Through: 0.85×`, `Neighbors: 0`; cube centre: `Fall Through: stopped`, `Neighbors: 26`; vine: `Walk Through: 0.75× (while moving through)`; 3 layers no line, 5 layers `Walk Through: 0.45×`, with Depth Strider no line; powder snow still `Run Speed: ... (walking through)`; switch off: no Walk Through line
 @fails `WthitRunSpeed.passThrough`, `PassThroughFormat.lines`, `RunSpeed.soil`; server values through `PassValues.of(true)`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 4
 @@title SQ-PTH Pass-through blocks, phase 4 (tags and tools), 2026-11-15 ([plan_passthrough.md](../plan_passthrough.md) 2, 5.1, 8)

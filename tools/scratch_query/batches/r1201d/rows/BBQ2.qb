@@ -287,7 +287,7 @@ look "in family skewer 18" (23 ids end in skewer/stick: the other 5 are upstream
 @pass LOOK: the seasoning lines match; names as listed; raw cod texture on all raws
 @fails
 @reviewed 2026-11-20
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @@text
 @@text Results: not run yet.
 

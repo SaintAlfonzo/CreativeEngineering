@@ -349,7 +349,7 @@ look buckets tinted (inventory shot), Magic Resistance has its own icon (HUD and
 @pass LOOK: the brew finishes, the tankard drinks, Tipsy applies; the tooltip has the intoxicating-drink line
 @fails `IntoxicatingDrinkTooltip`, `brewinandchewin/tooltips.js`
 @owner true
-@draft brewing a beer needs a keg on a campfire, the keg GUI filled by hand and a fermenting wait, then drinking from a tankard: a multi-GUI flow the driver has no recipe filler for; owner playtest (recipes are SQ-CBA-09)
+@superseded hand check in feature_writeup/testing/user_checks.md
 @reviewed 2026-11-16
 ## CQ-CBA-03
 @group client
@@ -357,7 +357,7 @@ look buckets tinted (inventory shot), Magic Resistance has its own icon (HUD and
 @pass LOOK: press and barrel work and their screens open; the wine's age line rises with the day count (Calendar's vintage clock)
 @fails Vinery screens: the member's menu registration on the client; age: Vinery `PackTime` / Calendar `[time]`
 @owner true
-@draft apple press, fermentation barrel and wine rack GUIs worked by hand over game days: owner playtest (recipes are SQ-CBA-09)
+@superseded hand check in feature_writeup/testing/user_checks.md
 @reviewed 2026-11-16
 ## CQ-CBA-04
 @group client

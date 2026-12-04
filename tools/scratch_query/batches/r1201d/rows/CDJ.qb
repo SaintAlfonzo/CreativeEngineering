@@ -175,7 +175,7 @@ restart
 @commands Instance client on the scratch world (sp_world.py), same `mods/`; mod list screen; `grep -nE "\[creativedelight\] members:\|NOT loaded\|not nested\|not from the Creative Delight jar" logs/latest.log`; in game `/cdevdumpnames` (copies `display_names.json` for the SQ-CDFW-11 registry half)
 @pass Mod list: "Veggies Delight (Creative Delight)", "Vintage Delight (Creative Delight)", "Fungi Delight (Creative Delight)", "Miner's Delight (Creative Delight)", "Display Delight (Creative Delight)" (LOOK; exact upstream names before the bracket); the client log `members:` line lists 20, no NOT loaded / not nested line
 @fails Name without "(Creative Delight)": that port's `mods.toml` display name or `pack.mcmeta` (plan A4); a member missing only on the client: `mod_sides.md` side or a client-only jarjar filter
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## SQ-DDP-06 | Display config carried into the CD file, takeAll inverted
 @group A (Boot 1)
 @commands Before boot: the srv `displaydelight-common.toml` has `DisableTakeAllInteratction = true` under `[Features]`, the srv `creativedelight-common.toml` has no `[display]`; boot; `ls OUT/srv/config \| grep -i "displaydelight\|vintagedelight"`; `grep -n "carried into" logs/latest.log`; `grep -n -A12 "^\[display\]" OUT/srv/config/creativedelight-common.toml`

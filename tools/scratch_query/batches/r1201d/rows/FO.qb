@@ -399,7 +399,7 @@ look JEI shows the Bayberry Juice fluid by that name; fill the jar with a juice 
 @commands Popcorn + Cheese, + Onion, + Garlic, + Crushed Void Pepper; salted popcorn; salted cooked beef: look in hotbar, hand, dropped, JEI Seasoning page; F3+T
 @pass LOOK: sparkle in the top-right corner, nothing top-left, no missing texture
 @fails `make_seasoning.py` overlays or `salted_overlay.png` not in `kubejs/assets`
-@draft client row, low priority: driver steps (give, use, screen, tooltip_text, shot) not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-FO-61
 @group client
 @commands place powdered sugar from its bucket, look at it with WTHIT; look at real powder snow
@@ -769,7 +769,7 @@ reject (Unknown (item|block|entity)|Unknown or incomplete command|Incorrect argu
 @pass LOOK: tooltip Heal Aura once (0:10), Intoxication, Nausea 0:05; one Heal Aura icon after drinking; after the bite Comfort and Sliding both about 0:40
 @fails `fruitsdelight/fruits_foods.js` dedupe, or `MangosteenCakeEffectMixin` off (`latest.log`: `fix mixins are off`)
 @jars creativedelight
-@draft client row, low priority: driver steps (give, use, screen, tooltip_text, shot) not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-FDB-01
 @group client
 @commands `/give @s` farmersdelight:chicken_soup, honey_glazed_ham, honey_glazed_ham_block, stuffed_pumpkin, stuffed_pumpkin_block, pumpkin_soup, vegetable_soup, bone_broth, fried_rice, rice_roll_medley_block; look in the inventory and JEI; place a Display Delight plate of Vegetable Soup; look at any can that borrows these icons
@@ -802,13 +802,13 @@ look the ten 1.3.4 icons, no purple squares; a Display Delight plate of Vegetabl
 @pass LOOK: 20 new items with names and art; names Iced Berry Matcha Latte, Nut Butter, Rose Rock Candy; feast / pie models and plant stages draw; matcha milkshake cauldron texture; Fluix tooltip "Always has at least Looting I"; no Cactus Soup Cup
 @fails `tools/port_resources.py` missed a model, texture or lang key; stale CD jar
 @jars creativedelight
-@draft client row, low priority: driver steps (give, use, screen, tooltip_text, shot) not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-CORN-01
 @group client
 @commands sneak right-click a Corn Popsicle on a block top, then take it with an empty hand; right-click a Cob Pipe with no helmet, again with the Face slot full, again with a helmet on; F5
 @pass LOOK: "Placed Corn Popsicle" on the tray and taken back; pipe goes Face, then head, then a Curios Head slot; 3D on the head from each slot, flat in the GUI; Corncob / Popsicle / Pipe icons in JEI
 @fails `CornDelightCompat` order, `CobPipeRenderer`, `displaydelight_dishes.json` `placed_corn_popsicle`
-@draft client row, low priority: driver steps (give, use, screen, tooltip_text, shot) not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-MRD-01
 @group client
 @commands eat Toast, Toast with Egg, Caviar Toast, Cheese Toast; JEI on Cheese Toast; after the SQ-MRD-01 fix, mine dirt with the Wooden and the Stone Knife
@@ -834,14 +834,14 @@ look the held line after 30 ticks of use shows one toast gone (fast food: about 
 @pass LOOK: tuff top is Quark polished tuff; blackstone / diorite / stone bricks vanilla; no purple on any of the 50; open / closed models change; JEI wood order
 @fails overlay model / texture path; `quark:block/polished_tuff`
 @jars storagedelight
-@draft client row, low priority: driver steps (give, use, screen, tooltip_text, shot) not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-NDM-01
 @group client
 @commands mod list; give and place `nethersdelight:hoglin_mount`; pot a Mimicarnation in a flower pot; JEI on Stuffed Hoglin and the Netherite Machete
 @pass LOOK: "Nether's Delight (Creative Delight)"; item and block read "Hoglin Trophy"; potted Mimicarnation has a cutout render (no black box), named "Potted Mimicarnation"; Stuffed Hoglin in the Cooking Pot, machete in smithing; JEI sort position kept
 @fails CD `nethersdelight/client.js` lang; `PottedMimicarnation` render type; JEI sort ini rename not done
 @jars creativedelight
-@draft client row, low priority: driver steps (give, use, screen, tooltip_text, shot) not written in the 2026-11-16 pass
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-FSD-01
 @group client
 @commands group B world: `/place structure farmers_structures:` cacaos, fishs_stew, ratatouilles, squids, shepherd_farms, aquacultures_cod; `/locate` two cook houses; open chests, look at item frames and cooking pots
@@ -1170,7 +1170,7 @@ reject verb=\S+ .*done=0
 @commands JEI: open the Flavor page (crafting table catalyst); hover garlic + onion popcorn; look at the three powders
 @pass the JEI page is titled "Flavor"; tooltip lines "Garlic: +2 saturation, Speed (0:10)", "Onion: +2 saturation", "Onion + Garlic: +1 saturation"; the powders show their sprites (onion, garlic and ghost pepper colors on the chili powder shape)
 @fails CD `FlavorTooltip`, `flavor_lang.js`, lang `creativedelight.flavor.*`, `creativedelight.jei.flavor`
-@draft client look; the first client runner writes the steps
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 5
 @@title Bird eggs fry, 2026-11-20 ([food.md](../food.md) 3.7, TODO `rice-egg-and-sushi #1`, plan_owner_rows_1120.md R4, D19)
@@ -1257,7 +1257,7 @@ look the config block lists the five values; the loot JSON has the copy_nbt Oil 
 @fails `WhaleOilLampBlock.use` / `refill`, `WhaleOilLampBlockEntity.serverTick`, `WhaleOilLampItem` tooltip, lang `tooltip.creativedelight.whale_oil_lamp.oil`
 @jars creativecommon creativedelight
 @from plan_unblocked_batch_1121.md R15 (dairy-fats-and-batter #3)
-@draft client look; the first client runner writes the steps
+@superseded hand check in feature_writeup/testing/user_checks.md
 @reviewed 2026-11-22
 
 @@section 7

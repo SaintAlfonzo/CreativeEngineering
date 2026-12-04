@@ -127,7 +127,7 @@ look the two `cdevtest player smo4` lines: the position changed (a superflat flo
 @commands In a crafting table: 2 cranberry + 1 blueberry + glass bottle; 2 raspberry + 1 mulberry + glass bottle; 1 cranberry + 1 hawberry + 1 bayberry + glass bottle. Hover each result, put them in one slot, drink one; drink any smoothie and listen; look at the smoothies in JEI
 @pass Tooltips: "Shrinking (1:20)", "Night Vision (0:10)", "Brightening (0:10)" / "No effects" / "Shrinking (0:40)", "Appetizing (0:10)", "Leaf Piercing (0:10)"; the three do not stack together; drinking gives the listed effects; every smoothie drinks with the honey bottle sound; every smoothie shows the strawberry banana smoothie sprite
 @fails NBT: the modifyResult in CD server `smoothies.js`; tooltip: CD client `smoothie_tooltip.js`; sound: CD `mixin/minecraft/ItemStackHoneyDrinkMixin` and `#creativedelight:honey_drink_sound`
-@draft client row: crafting grid result and tooltips need a window
+@superseded hand check in feature_writeup/testing/user_checks.md
 @owner true
 
 @@section 2
@@ -201,5 +201,5 @@ look the first `cdevtest player smo7` line has no brain_freeze; the last TicksFr
 @commands With `[brain_freeze] chanceStep = 1.0`: drink two smoothies in survival; watch the screen 6 s; open the inventory during the freeze; JEI: look up Brain Freeze in the effect list (Just Enough Effect Descriptions)
 @pass Powdered snow frost overlay for about 5 s then fading; freeze damage ticks (half a heart every 2 s, none in leather armor); "Brain freeze!" in blue above the hotbar; the effect in the HUD and inventory with its icon (the Slowness placeholder); the JEED page shows the description
 @fails Overlay or damage: Common `effect/BrainFreeze.onLivingTick`; line: `BrainFreeze.freeze` and the lang key `message.creativecommon.brain_freeze`; JEED text: `effect.creativecommon.brain_freeze.description` in Common's en_us.json
-@draft client row: overlay, action bar and JEED need a window
+@superseded hand check in feature_writeup/testing/user_checks.md
 @owner true

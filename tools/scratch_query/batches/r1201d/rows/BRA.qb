@@ -134,7 +134,7 @@ expect Attribute Speed for entity br918 has no modifier
 @commands BR-62 and BR-63: framed block with stone camo, Copycats+ block with planks, empty framed block; WTHIT with `hideNormal = false` on a mechanical press, crafting table, Handcrafted counter
 @pass camo modifiers +0.005 / +0.01, WTHIT "from camo", empty frame none; LOOK: "1.00× (Machinery)", "(Functional)", "(Furniture)"
 @fails no tier name: lang keys for furniture/flora in Compat `en_us.json`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 2
 @@title SQ-BRA part 2 and CQ-NCR, gap sweep 2026-11-11 (unreleased changelog against the queue; [blockrunner.md](../blockrunner.md) BR-63, BR-65, BR-66; TODO `gameplay/blockrunner #2`, `#5`)
@@ -350,4 +350,4 @@ expect on attribute Speed for entity br1032 is 0\.02(50|49)
 @commands Any world; JEI search `cast iron`; hover `createdeco:cast_iron_block` and `dustrial_decor:cast_iron_block`; place both and look with WTHIT
 @pass LOOK: Create Deco's block reads "Cast Iron Plating" in JEI, the tooltip and WTHIT; Dustrial Decor's still reads "Cast Iron Block"; no other Create Deco cast iron name changed
 @fails `renameItem` line in `kubejs/client_scripts/namechanges.js`; a name only in JEI and not WTHIT = the block's lang key differs from the item's, add a block rename
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md

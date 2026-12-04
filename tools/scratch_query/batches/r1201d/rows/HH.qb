@@ -6694,7 +6694,7 @@ look 8 mums, 8 potted mums, the clover block and wild hops show models and textu
 @pass LOOK: pick gives `buzzier_bees:four_leaf_clover`, name and icon are Buzzier Bees' (J30)
 @fails `FourLeafCloverBlock.getCloneItemStack`
 @owner true
-@draft owner playtest: middle-click pick-block has no capture driver step; the pick result is the point of the row
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-HH-304
 @group client
 @commands Look at a placed `hearthandharvest:hops` lattice and a `hearthandharvest:sunflower_stem` with WTHIT in a temperate biome, spring
@@ -11128,7 +11128,7 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 @pass LOOK: wheat seeds go in, carrots stay on the ground, nothing with the pouch in main inventory; 5x5 sneak-planting; two tooltip lines
 @fails `QuarkCompat.onPickup`; `client.js`; bots pick nothing up, so client only
 @owner true
-@draft owner playtest: pouch pickup while walking over seeds and sneak-planting are movement feel
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## SQ-HH-1576 | one effect, duration 3600, amplifier 0
 @group A
 @commands `/zhh5 potion hearthandharvest:pungent`

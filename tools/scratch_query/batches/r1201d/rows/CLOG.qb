@@ -22,4 +22,4 @@
 @commands launch, load a world; `grep -cE "Failed to create recipe\|was skipped" logs/latest.log`; JEI: a Create splashing recipe for exposed cut copper vertical slab, the soap heated mixing recipes
 @pass count 0; recipes present (guards do not drop rows in the full pack)
 @fails guard condition false with the mods loaded
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md

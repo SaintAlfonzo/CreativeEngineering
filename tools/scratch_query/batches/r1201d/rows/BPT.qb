@@ -60,7 +60,7 @@ look the shell count is 1 before and after the reload (cached); patterns still d
 @pass same as the 2026-11-05 jar: slot on the inventory and workstations, off on shulker and hopper; creative screen has the slot and the delete key removes only the hovered item; LOOK: no slot left drawn from the previous screen
 @fails the redirect targets in `TrashSlotGuiHandlerMixin` (TrashSlot 12.1.0 bytecode: `getScreen` ordinal 1, `Abilities.f_35937_`, `Player.m_5833_`, `TrashSlotSaveState.getSettings`)
 @owner true
-@draft TrashSlot tests TS-01 to TS-11 click the trash slot and drag items across screens (the slot is drawn by TrashSlot, not a container slot the driver can address): owner playtest
+@superseded hand check in feature_writeup/testing/user_checks.md
 @reviewed 2026-11-16
 ## CQ-TSL-02
 @group client

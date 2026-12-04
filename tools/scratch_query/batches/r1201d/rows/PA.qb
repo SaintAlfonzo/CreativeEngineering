@@ -82,7 +82,7 @@ shell grep -n -A3 "^\[paintings\]" config/creativecompat-common.toml | head -4
 @commands Single player, Immersive Paintings Datapacks page: then run the writeup's PA-01 to PA-06
 @pass modded and vanilla paintings listed at 32 px per block as before; LOOK: an old save with a modded painting placed before this jar keeps its picture
 @fails ids must stay `creativeengineering:paintings/<ns>/<id>.png` (`PaintingArt.OUT_NAMESPACE`)
-@draft Immersive Paintings Datapacks page and an old save's painting judged by eye
+@superseded hand check in feature_writeup/testing/user_checks.md
 @owner true
 ## CQ-PA-02
 @group client

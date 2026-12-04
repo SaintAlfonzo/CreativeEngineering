@@ -239,7 +239,7 @@ look the Farmer's Delight "Clears 1 Effect" line shows on both (READ tooltip_tex
 @commands Look at a thrown cleaver and pitchfork name (death message, F3+B), the Immersive Portals portal block (WTHIT or give)
 @pass LOOK: Cleaver, Pitchfork, Nether Portal names; no raw keys
 @fails Lang or `names.js` not loaded
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-OB-03
 @group client
 @commands Hover Farmer's Hat harvest tooltip

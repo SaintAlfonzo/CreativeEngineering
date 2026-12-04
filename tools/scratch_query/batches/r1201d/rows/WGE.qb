@@ -426,13 +426,13 @@ look the first five village layouts (piece lists) of a fresh area match across t
 @commands WE-25: Cool Rain 1.0.2 and Serene Seasons loaded; `grep -i 'CoolRainSeasonMixin\|coolrain' logs/latest.log` after the title screen
 @pass no mixin error or `InvalidInjectionException`; the INFO line `[creativecalendar] Cool Rain's rain sounds follow the season (handler$...$tickRain)`, no `[creativecalendar]` Cool Rain WARN
 @fails WARN "handler not found": handler name format or priority 1500 (postApply ran before Cool Rain merged); WARN "changed": Cool Rain's calls differ, `javap` its `RainMixin`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-WGE-07b (B5)
 @group client
 @commands `/weather rain`; stand in a desert for 60 s, in a plains biome in winter (`/time` forward to Winter Day 1 with the Calendar commands), in a plains biome in spring, and in a warm river in a desert
 @pass no rain splash sounds in the desert or in winter snow (snow is quiet), splash sounds in spring plains; the warm river in a desert is dry (arid rule); each result agrees with the Season HUD word
 @fails sounds in the desert: redirect did not apply (`require = 1` should have failed boot); sounds in snow: `precipitationAt` for that biome, check the seasonal rule
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-WGE-07c (B5)
 @group client
 @commands repeat 07b with Pretty Rain loaded (it was already patched) and with Cool Rain removed from `mods/` for one boot

@@ -31,7 +31,7 @@ look both tags list all three items; the [placeable] counts line has placeable_o
 @commands Place a Brewin' coaster; right click it with a Wood Cup, Milk Tankards, a Goblet and a Venthyr Tea Cups; hover a Wood Cup and a Handcrafted plate
 @pass each sits on the coaster as its own small 3D model (not a flat sprite), four slots; right click takes them back; Wood Cup tooltip says "Placeable on a coaster"; the plate has no placeable line and the coaster refuses it
 @fails flat sprite = coaster file not in the Creative Brewing jar; refused = tag missing; no tooltip line = placeable tooltip reader
-@draft client row: steps written by the next client runner
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 2
 @@title CQ-PL Pies show the Placeable line once, 2026-11-30 ([placeable_food.md](../placeable_food.md) 3, 7 PL-11, TODO `placeable-food #5`)

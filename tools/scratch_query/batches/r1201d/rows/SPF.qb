@@ -855,12 +855,12 @@ look one file per jar with config (Common, Compat, Calendar, Devtools, Magic, Eq
 @commands Client on boot 1's save: Mods screen lists every Creative jar with its display name and description; JEI: open one recipe of each jar (sawmill, dragon breathing, felsic assembly, cooking pot meal, keg, fermentation barrel, Dark Fire portal info); WTHIT on a crop (season line), asphalt (Run Speed), a beehive, a framed block; tooltip of a shield, stepstool, Trinket Case, wine bottle (age), a CD meal; What's New screen; toasts; Legendary Tooltips frame
 @pass LOOK: every name, tooltip and WTHIT line reads as text (no raw keys), each JEI category opens with its rows, no purple-black textures, the changelog shows
 @fails lang under a shared asset path (memory forge-shared-asset-path); a client script tree not in the jar
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 ## CQ-SPF-02
 @group client
 @commands Client, hand steps: block with a tier shield, use the Step Up key, air brake while gliding, sneak-grab a BBQ basin, write a sticky note, open the season HUD
 @pass LOOK: shield block pose and texture; stepstool raises the player; air brake slows; note screen opens and saves; SeasonHUD agrees with `/ccaltime date`
 @fails Equipment `ClientModEvents` bus; Calendar client mixins (8)
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @@text
 @@text Results: not run yet.

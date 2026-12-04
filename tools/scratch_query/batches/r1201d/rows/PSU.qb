@@ -1000,7 +1000,7 @@ look grassOffPenalty = 0.5 in the toml; both pad locates report (0 blocks away) 
 @pass SeasonHUD "Autumn, Day 13/24 7:30 pm" at 5 s and 20 s (not Summer); then "Autumn, Day 14/24"; then "Spring, Day 1/24 7:42 am"; the world re-tints once per sub-season change, no second re-tint; after next month the HUD steps once to Mid Spring day 1
 @fails SereneSeasonsClientClockMixin anchor not re-set on sync (client counter adds the jump)
 @jars creativecommon
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @reviewed 2026-11-20
 ## CQ-PST-05
 @group client
@@ -1008,7 +1008,7 @@ look grassOffPenalty = 0.5 in the toml; both pad locates report (0 blocks away) 
 @pass tooltip "Offseason: Winter" on both; WTHIT on the grass block in winter red "Offseason here: grows slower", nothing in spring
 @fails GRASS type missing from the tag, tooltip or WTHIT
 @jars creativecommon
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @reviewed 2026-11-20
 @@text
 @@text Results: not run yet.
@@ -1339,7 +1339,7 @@ look a 0 in one biome is not a fail by itself if the biome tag holds it (the row
 @pass only bushes, leaves, carpets, hedges, leaf piles, flowers, Azalea Tea in JEI; no azalea wood, furniture, rack or track; tree trunk reads Oak Log
 @fails merge not hiding (removedItems); client config of Quark differs
 @jars creativecalendar creativedelight
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @reviewed 2026-11-20
 ## CQ-PSD-09
 @group client
@@ -2918,7 +2918,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @commands hover the Cob Pipe; put a Simple Hats hockey mask in Face, F5
 @pass "Slot: Face, Head" (no Mouth); mask drawn on the head; slot render toggle hides it
 @fails tag cache; `SimpleHatsFaceSlotMixin`
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @reviewed 2026-11-20
 ## CQ-PSU-02
 @group client
@@ -2932,7 +2932,7 @@ reject (Unknown (item|block|block type|entity)|does not (have|accept)|Incorrect 
 @commands hover asphalt and stone; look at placed asphalt with WTHIT
 @pass no "Speed Multiplier" line; WTHIT walk-speed line present
 @fails `blockrunner-client.toml` not the edited one
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md
 @reviewed 2026-11-20
 ## CQ-PSU-04
 @group client

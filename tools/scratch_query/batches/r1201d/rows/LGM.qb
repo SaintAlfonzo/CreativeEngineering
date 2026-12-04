@@ -200,4 +200,4 @@ reject \[cdevtest\] verb=\S+ .*error=
 @pass as the test list
 @fails
 @reviewed 2026-11-20
-@draft no batch holds this row yet
+@superseded hand check in feature_writeup/testing/user_checks.md

@@ -1134,7 +1134,7 @@ look the layer stack: 8 -> 4 after the first fire (saltMeltSnowLayers 4, melting
 @commands Join the scratch server with a client; hover Ice, Packed Ice, Snow, Snow Block, Powder Snow Bucket, Immersive Weathering Cryosol, Blue Ice, IW Permafrost
 @pass a gray "Saltable" line on Ice, Packed Ice, Snow, Snow Block and Cryosol; none on Blue Ice, Permafrost, the Powder Snow Bucket (not a block item)
 @fails no line anywhere: `SaltableTooltip` not registered or the client has no copy of the tag
-@draft runnable steps not written yet; the next runner writes them from @commands
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 3
 @@title SQ-PS15 / CQ-PS15 Small fixes G3 and canopy-proof wild crops E2, 2026-11-17 ([plan_post_scratch_1115.md](../plan_post_scratch_1115.md) G3, G7.8, G7.13, G7.14, E2; TODO `tooling/scratch-1115-follow-ups #22`, `#14`)
@@ -1370,7 +1370,7 @@ look the three End campfires are unlit within a tick (fizz sound and smoke); wit
 @commands Hover a Campfire and a Soul Campfire in the inventory (and a Tinted Campfire if present); then `[campfire] torchLights = false` on the client copy and hover again; then `unlitTooltip = false`
 @pass Campfire: "Requires a spark or flame to light" and "A torch lights it"; Soul Campfire: "Requires a spark or soulflame to light" and "A soul torch lights it"; Tinted Campfires: no line; torch lighting off: only the first line; tooltip off: no lines
 @fails no line: Unlit Campfire not detected (`unlitcampfire` mod id) or `CampfireTorch` not registered
-@draft runnable steps not written yet; the next runner writes them from @commands
+@superseded hand check in feature_writeup/testing/user_checks.md
 
 @@section 4
 @@title SQ-PS15 Rare Ice from world generation only, 2026-11-29 (Creative Compat RareIceNoInsertMixin; [melting.md](../melting.md); TODO `tooling/scratch-1115-follow-ups #12`)

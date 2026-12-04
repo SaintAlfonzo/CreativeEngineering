@@ -117,4 +117,4 @@ shell ! python3 "$INST/tools/jarstamp.py" diff mods "$INST/deploy/latest/mods" |
 @commands Throwaway client with the payload's `mods/` + `client_mods/`, join the SQ-PROC-14 server, open JEI, place a block of each own jar's main item
 @pass joined without a mismatch screen; JEI opens; no client error naming an own mod in the client latest.log
 @fails `mismatched mod list`: server and client stamps differ (build_deploy refuses that, so the payload was edited by hand)
-@draft client row: converted to the client capture runner when TX-01 to TX-05 are built (D5)
+@superseded hand check in feature_writeup/testing/user_checks.md
