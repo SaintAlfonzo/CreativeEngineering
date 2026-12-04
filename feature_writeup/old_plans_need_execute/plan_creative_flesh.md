@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Creative Flesh: combined plan (2026-12-01)
 
+> **Superseded by [plan_flesh_2.md](../plan_flesh_2.md)** (2026-12-04). Kept as a record; do not edit.
+
 > **Status 2026-12-01:** [plan_flesh_that_hates.md](plan_flesh_that_hates.md) is closed and merged into this plan as Part F (owner request, chat 2026-12-01); that file is kept for history. D1 to D7 were built 2026-11-29 (rows below are Testing; install and run state is generated, not written here). D8 onward, P5 natural spawns and the pinned items are open.
 
 One plan for everything flesh: the Creative Flesh mod, Flesh That Hates (FTH), Biomancy, the Visceral Heap (the Heap) and

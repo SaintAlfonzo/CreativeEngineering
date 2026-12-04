@@ -529,6 +529,8 @@ potions, item physics, stack sizes) is a later phase (B11).
 
 ### 10.6 Decisions for the owner
 
+2026-12-04: the questions still open are in [plan_flesh_2_decisions.md](plan_flesh_2_decisions.md); this table is the record.
+
 2026-11-29: these wait on in-game analysis ([plan_creative_flesh.md](old_plans_need_execute/plan_creative_flesh.md) R26); the defaults column
 does not apply until then. Despoil is ruled in that plan.
 

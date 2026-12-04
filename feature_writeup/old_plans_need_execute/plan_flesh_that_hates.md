@@ -1,5 +1,7 @@
 # Flesh That Hates in the Visceral Heap: integration plan (2026-11-25)
 
+> **Superseded by [plan_flesh_2.md](../plan_flesh_2.md)** (2026-12-04). Kept as a record; do not edit.
+
 > **Status 2026-12-01: closed, merged into [plan_creative_flesh.md](plan_creative_flesh.md) as Part F.** Content and open rows moved there (owner request, chat 2026-12-01); this file is kept for history.
 
 **2026-11-29:** [plan_creative_flesh.md](plan_creative_flesh.md) moves this work into a new Creative Flesh mod and replaces

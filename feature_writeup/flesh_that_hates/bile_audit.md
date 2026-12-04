@@ -2,7 +2,7 @@
 # Bile and flesh lava audit (2026-12-02)
 
 List: [bile_audit.csv](bile_audit.csv), 15,857 rows, one per id and kind. Ruling ids (FL..) and D8, D9 are in
-[design_flesh_2.md](../design_flesh_2.md); this audit is its open item D7 (rows `mod-integration #77` to `#80`).
+[plan_flesh_2.md](../plan_flesh_2.md); this audit is its open item D7 (rows `mod-integration #77` to `#80`).
 Rulings through FL43 are applied. Nothing is built.
 
 ## 1. How to read and edit
@@ -102,23 +102,4 @@ Lootr, Villagers Sell Animals crates and metal-cased doors and ladders were left
 
 ## 6. Open questions
 
-1. Filled cauldrons (201): (a) empty to a plain cauldron, add lifeforce (as FL35 buckets); (b) untouched (FL26); (c) dissolve whole.
-2. Biomancy under Bile (FL34 pin; 112 rows): (a) stay pinned, slab, stairs, wall still convert (CSV); (b) pin those three too; (c) decide builds now, pin functional blocks.
-3. Lava on Biomancy builds (FL12) now that FL40 has three sources: (a) all burn to Dead Flesh shapes; (b) shaped ones convert, others are destroyed; (c) wait with the FL34 pin.
-4. D9, dropped BOP Flesh, Porous Flesh, Entrails items (6): (a) convert to the matching Dead item; (b) dissolve; (c) leave.
-5. D9, FL23 unit: (a) seconds; (b) random ticks for blocks, seconds for items; (c) other numbers.
-6. D8, buckets in lava (FL43): (a) every bucket item burns, except blood bucket -> empty bucket and Dead Flesh and lava bucket in water -> bucket and obsidian (CSV); (b) all culinary buckets empty instead of burning; (c) only mob and powder snow buckets burn.
-7. Non-plain water buckets (colored, SecurityCraft, wooden): (a) become Bile bucket, wooden ones empty; (b) empty; (c) untouched.
-8. Non-fish mob buckets (13: squid, jellyfish, nautilus, lobster, platypus, crab, slime and others): (a) mob dies, bucket empties; (b) untouched; (c) aquatic ones as fish, rest untouched.
-9. Empty wooden buckets (2 ids): (a) immune; (b) dissolve slow, wooden culinary buckets then vanish.
-10. Other organic blocks (89 rows: eggs, froglights, honey, slime, honeycomb, sponge, petal blocks, manure, ant hills, target): (a) dissolve slow; (b) immune; (c) eggs and sponges immune, rest slow.
-11. Other organic items (52): (a) dissolve slow; (b) leave; (c) animal parts slow, equipment immune.
-12. Mob heads and skulls (5): (a) all immune (FL29); (b) skeleton skull immune, flesh heads dissolve.
-13. Wardrobe clothing (44) and unmatched fiber items (55): (a) dissolve fast as fabric; (b) worn gear immune, materials fast; (c) all immune.
-14. Magic or part-metal fiber (6): (a) dissolve fast; (b) immune.
-15. Gold tickets and paper cartridges (22): (a) immune; (b) dissolve fast; (c) tickets immune, cartridges fast.
-16. Mossy stones with no clean twin (35: 34 Floralench, 1 Create Deco slab): (a) convert to the plain host shape; (b) leave; (c) break.
-17. Prismarine corals with no dead form (17): (a) immune; (b) break or dissolve; (c) convert to a vanilla dead coral.
-18. Engineer's Decor treated and old industrial wood (18): (a) immune like Immersive Engineering (FL39); (b) dissolve slow.
-19. Wooden windows (27): (a) immune (FL30); (b) convert to Deadwood windows where a twin exists.
-20. Vessel of dissolved food (bowl, tankard, shulker bowl, stick): (a) vanishes with the food; (b) drops, like plates (FL38).
+Moved to [plan_flesh_2_decisions.md](../plan_flesh_2_decisions.md) as D7.1 to D7.20 (same numbers; 4, 5 and 6 are answered).

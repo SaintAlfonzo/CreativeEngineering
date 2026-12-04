@@ -1,5 +1,7 @@
 # Creative Flesh 2 design (2026-12-02)
 
+> **Superseded by [plan_flesh_2.md](plan_flesh_2.md)** (2026-12-04). Kept as a record; do not edit.
+
 **Type:** design doc ([layout.md](todo/layout.md) type d). Guides decisions before code is written; archived once built.
 Rows: `python3 tools/todo.py find --plan plan_flesh_2.md` (status lives there, not here). Order: [plan_flesh_2.md](plan_flesh_2.md).
 Earlier flesh work and rulings R1 to R68: [plan_creative_flesh.md](old_plans_need_execute/plan_creative_flesh.md).

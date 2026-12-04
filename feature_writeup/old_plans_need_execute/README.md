@@ -24,7 +24,7 @@ Columns: open rows = rows of the plan (by `plan` field, now or before the 2026-1
 | [plan_combined_other_jars.md](plan_combined_other_jars.md) | 145 | 2026-12-01 | 145 rows (`todo.py find --plan plan_combined_other_jars.md`) |
 | [plan_corpses.md](plan_corpses.md) | 8 | 2026-11-30 | `corpses #9` |
 | [plan_creative_delight.md](plan_creative_delight.md) | 7 | 2026-11-28 | 7 rows (`todo.py find --plan plan_creative_delight.md`) |
-| [plan_creative_flesh.md](plan_creative_flesh.md) | 25 | 2026-12-01 | 25 rows (`todo.py find --plan plan_creative_flesh.md`) |
+| [plan_creative_flesh.md](plan_creative_flesh.md) | 0 | 2026-12-01 | - (merged into [plan_flesh_2.md](../plan_flesh_2.md)) |
 | [plan_creative_oxidation.md](plan_creative_oxidation.md) | 7 | 2026-12-01 | 7 rows (`todo.py find --plan plan_creative_oxidation.md`) |
 | [plan_creative_tips.md](plan_creative_tips.md) | 5 | 2026-11-28 | - |
 | [plan_crop_yields_wave2.md](plan_crop_yields_wave2.md) | 8 | 2026-11-28 | - |
@@ -34,7 +34,7 @@ Columns: open rows = rows of the plan (by `plan` field, now or before the 2026-1
 | [plan_exec_1117.md](plan_exec_1117.md) | 0 | 2026-11-24 | - |
 | [plan_farming_cooking_batch.md](plan_farming_cooking_batch.md) | 1 | 2026-11-28 | - |
 | [plan_flesh_recipes.md](plan_flesh_recipes.md) | 0 | 2026-11-28 | - |
-| [plan_flesh_that_hates.md](plan_flesh_that_hates.md) | 7 | 2026-12-01 | `mod-integration #43` |
+| [plan_flesh_that_hates.md](plan_flesh_that_hates.md) | 0 | 2026-12-01 | - (merged into [plan_flesh_2.md](../plan_flesh_2.md)) |
 | [plan_food_batch_1119.md](plan_food_batch_1119.md) | 22 | 2026-11-29 | `dishes/pickles-and-ferments #14` |
 | [plan_food_cooking_batch.md](plan_food_cooking_batch.md) | 1 | 2026-11-28 | - |
 | [plan_food_diversity_1121.md](plan_food_diversity_1121.md) | 4 | 2026-11-28 | `food-tuning #32`, `food-tuning #33`, `food-tuning #34`, `food-tuning #35`, `food-tuning #36` |
