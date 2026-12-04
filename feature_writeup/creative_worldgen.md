@@ -87,6 +87,10 @@ own Java plus two nested members. Same behavior as before the carve; every regis
   `dump_structuregen.js` now also require Worldgen.
 - Tests SQ-SPFX-04, -05, -07: PASS r1106spfx (sky_island 1120 blocks out, floating; scratch_run_2026-11-06.md 7).
 
+## 4c. Pinned: snow drifts
+
+Deep snow layer patches in snowy biomes: pinned, in section 4 of [plan_snow.md](plan_snow.md). Not built.
+
 ## 5. Tests
 
 - **r1103 2026-11-03** (scratch server; verdicts in `perf/runs/r1103/` FINAL.md and the slice judged.md): PASS SQ-CWG-01, -02, -02b, -03, -04, -05, -09, -10, -08b, -07; FAIL SQ-CWG-06: the punch meta `meteorite_desert_pyramid` is dropped: `META_PART_KEYS` lacks `punch` (`structure_overrides.js` line 110); SQ-CWG-08o BATCH-FAULT: the forceload does not cover a plains village; rerun sA_R.qb part 2 (old 1.1.06 world); SQ-CWG-08 OPEN: mobs, breeding, leaf decay, mobcap, dumpspawns pass; the village read-back waits for SQ-CWG-08o.

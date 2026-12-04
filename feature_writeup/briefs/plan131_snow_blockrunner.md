@@ -1,6 +1,9 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Brief: plan 1.3.1 snow, movement and view rows (E1 to E4, E32 to E35)
 
+> The snow rows (E1 to E3, E34) are in [plan_snow.md](../plan_snow.md) since 2026-12-04. Do not build the E1 and E34 fixes
+> below: newer rulings replace them.
+
 Investigation 2026-12-01 (session role `plan`, nothing built). Rows: [plan_1.3.1.md](../plan_1.3.1.md) section 2
 (E1 to E4, E32 to E35), section 3.2 CQ-RPI-94, section 9 CP-3. Status lives in the rows; this brief holds cause,
 fix and test plan only. Writeups: [snow_real_magic.md](../snow_real_magic.md), [blockrunner.md](../blockrunner.md),

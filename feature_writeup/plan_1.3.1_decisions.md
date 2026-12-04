@@ -5,7 +5,8 @@
 
 Answer by id in chat ("CR-D2 rec, RP-D2 alt 1") or after `Answer:`; "rec" takes the recommended option. An answered
 item moves to the plan (section 0, settled decisions) and leaves this file. The file is deleted when it is empty.
-Steps are the plan's section 11.2.
+Steps are the plan's section 11.2. Snow questions (SN-H, WD-H, SNOW-D2, SNOW-D3) are in
+[plan_snow_decisions.md](plan_snow_decisions.md).
 
 ## Answer first
 
@@ -56,59 +57,6 @@ all; name the ids you want changed.
 - **DC-1** (`gameplay/misc #18`): Dreamcatcher: placeable or not, and which rewards for sleeping near one? No
   recommendation, the row names none. Answer:
 
-## Snow rules: holes in plan section 10
-
-Found 2026-12-02 after the rules were recorded. Depth is in 2 px layers as in section 10.1.
-
-Answer first (they shape the `blockrunner #26` depth code):
-
-- **SN-H1** (`blockrunner #26`): what counts toward a pile. Rec: only the unbroken column of `minecraft:snow` cells,
-  Snow! Real Magic snow-holding cells (plants, fences, slabs, stairs) included; a snow block or any solid block is the
-  base; powder snow is counted on its own. Alt: snow-holding cells end the pile; powder snow and layers add up.
-  Answer:
-- **SN-H2** (`blockrunner #26`, `#29`): a player 2 or 3 blocks deep has the head under the surface. Rec: a snow view
-  overlay, no suffocation damage. Alt: suffocation like a solid block; no overlay and no damage. Answer:
-- **SN-H3** (`blockrunner #26`): getting out without warm boots. Rec: no climbing; jumps stay the weak snow hop, so the
-  way out is a shallower side or digging. Alt: slow climb against the side of the pile; normal jump height. Answer:
-- **SN-H4** (`blockrunner #26`): fall damage into a pile (today snow layers take full damage). Rec: the sunk distance
-  cushions, from 1 block of sink no damage, like powder snow. Alt: full damage; damage reduced by depth. Answer:
-- **SN-H5** (`blockrunner #28`, `#29`): a warm-boot wearer who crouches down. Rec: stops at the same floor as a bare
-  player (stand height), and slowdown and frost use the current distance below the surface. Alt: can go to the pile's
-  base; slowdown and frost use the whole pile's depth. Answer:
-- **SN-H6** (`blockrunner #28`): half-block steps and the quick crouch. Rec: steps on world half blocks; releasing
-  crouch catches you at the next step down. Alt: steps counted from the pile base; a tap under 5 ticks drops one step.
-  Answer:
-
-Mobs and world effects:
-
-- **SN-H7** (`blockrunner #29`, `#30`): farm animals, villagers and pets freezing in storm piles and drifts. Rec:
-  villagers, tamed and name-tagged mobs take the slowdown but no freeze damage. Alt: everything not cold-adapted
-  freezes. Answer:
-- **SN-H8** (`blockrunner #29`): mob armor. Rec: mobs use the same tiers per slot; leather horse armor counts as full
-  protection. Alt: any one warm piece protects a mob; only freeze immune types are safe. Answer:
-- **SN-H9** (`blockrunner #29`): riders. Rec: slowdown follows the mount; the rider freezes only if their own feet are
-  under the surface. Alt: the rider shares the mount's depth. Answer:
-- **SN-H10** (`mod-integration #63`): storms piling to 32 will bury villages, paths and bases. Rec: no piling above 8
-  layers on paths, farmland or inside structure bounds. Alt: pile everywhere; a config cap per biome group. Answer:
-- **SN-H11** (`mod-integration #63`): storm snow after winter. Rec: Serene Seasons melts deep piles down layer by layer
-  until gone outside cold biomes. Alt: deep piles stay until a player or heat removes them. Answer:
-- **SN-H12** (`blockrunner #26`): mob spawning inside deep piles. Rec: spawns on the surface only for cold-adapted
-  mobs, none inside a pile. Alt: leave vanilla and Snow! Real Magic spawning (`mobSpawningMaxLayers = 8`). Answer:
-- **SN-H13** (`blockrunner #26`): dropped items, arrows and other non-living entities. Rec: unchanged, they rest on
-  top. Alt: items sink to the same depth. Answer:
-
-Items, recipes and display:
-
-- **SN-H14** (`mod-integration #64`): 8 layers mined with silk touch drop a snow block (now worth 9 snowballs). Rec:
-  drop 8 snow layers instead. Alt: keep the snow block (SN-1 left drops unchanged). Answer:
-- **SN-H15** (`blockrunner #26`): WTHIT on a pile. Rec: "Walk: 0.81x (8 layers; frost without boots)". Alt: speed only,
-  as today. Answer:
-- **SN-H16** (`blockrunner #30`): telling players which items are warm. Rec: a tooltip line on every freeze immune
-  item. Alt: JEI information page only; nothing. Answer:
-- **SN-H17** (`blockrunner #29`, `largecontent/mod-additions #77`): Cold Sweat has its own cold, insulation, goat fur
-  gear and an Ice Resistance effect ([cold_sweat.md](cold_sweat.md)). Rec: decide on Cold Sweat before building
-  `#29`. Alt: build `#29` now and rework if the mod is added. Answer:
-
 ## Scratch failure fixes
 
 - **FX-1** (`structures/metas #10`): witches at the witch wagon. `spawn_boxes.json` gives `eugene:witch_wagon` the
@@ -133,8 +81,6 @@ Items, recipes and display:
 
 ## Step 1 (Creative Common)
 
-- **SNOW-D3** (`mod-integration #61`): snow layers on ice. Rec: everywhere, natural
-  snowfall included. Alt: player-placed only. Answer:
 - **RP-D9** (`raspberry-pie-publish #52`): the inventory effect layout. Rec: two rows of compact icons. Alt: tighter
   columns; the note meant the Raspberry Pie widget. Answer:
 
@@ -149,9 +95,6 @@ Items, recipes and display:
 
 ## Step 3 (Creative Compat)
 
-- **SNOW-D2** (`mod-integration #60`): which blocks skip the drip sides under a snow
-  layer. Rec: a Compat tag `no_snow_drip` holding `#minecraft:snow`. Alt: hard-code the snow tag; snow block only.
-  Answer:
 - **SNOW-D5** (`blockrunner #22`): the lip on honey and mud. Rec: full-height tops with a 2 px drawn sink. Alt: really
   lower the blocks; camera smoothing only; leave it. Answer:
 - **SNOW-D6** (`blockrunner #23`): WTHIT line on unripe crops. Rec: "Walk Through: 1.00x (slows from half grown)".
@@ -267,25 +210,6 @@ Other:
   then asks. Answer:
 - **SR-D4** (`mod-integration #51`): `creative_flesh.md` contradicts itself on Harvesting rolls for flesh mobs; the
   code gives them a roll. Rec: keep the roll and fix the doc. Alt: no roll on flesh mobs (code change). Answer:
-
-## Parked: snow drifts (pinned plan, answer when unpinned)
-
-[design_creative_worldgen_snow.md](design_creative_worldgen_snow.md), `biomes #18` to `#20`.
-
-- **WD-H1**: snowing land biomes not in any group: `minecraft:ice_spikes`, `terralith:wintry_forest`,
-  `wintry_lowlands`, `emerald_peaks`, `scarlet_mountains`, `alpha_islands_winter`, `cold_shrubland`,
-  `rocky_shrubland`, `ice_marsh`, `gravel_desert`. Rec: wintry forest with the forests, wintry lowlands with open snow,
-  the two mountain biomes with mountains, the rest none. Alt: leave all out. Answer:
-- **WD-H2**: drifts overlapping structures and villages. Rec: never inside structure bounds. Alt: allow, to bury ruins.
-  Answer:
-- **WD-H3**: trees and plants in a patch cell. Rec: logs and leaves stay, small plants become snow-holding cells. Alt:
-  patches avoid any plant. Answer:
-- **WD-H4**: deep traps near the world spawn and under passive mob generation. Rec: no deep traps within 128 blocks of
-  spawn; no passive mobs generated inside one. Alt: no limit. Answer:
-- **WD-H5**: anything to find at the bottom of a deep trap. Rec: nothing in the first build, note it for the loot
-  review. Alt: rare cold equipment chest or frozen corpse. Answer:
-- **WD-H6**: the cryosol to permafrost cutoff. Rec: cryosol up to 16 layers, permafrost over 16 (agent default). Alt:
-  you give the depth. Answer:
 
 ## Parked: other jars
 

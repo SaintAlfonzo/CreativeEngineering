@@ -6,7 +6,7 @@ and run. Several agents add to it; each adds a line to section 13.
 
 - **Status of a change:** only in its TODO row (`python3 tools/todo.py find --plan plan_1.3.1.md --open`).
 - **Open decisions:** only in [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md). An answer becomes a ruling here and leaves that file.
-- **Separate:** [plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_jars.md) (Delight, Brewing, Engineering, Equipment, Worldgen, Oxidation, Flesh), [plan_flesh_2.md](plan_flesh_2.md), [plan_creative_worldgen_snow.md](plan_creative_worldgen_snow.md), [plan_scratch_testing.md](plan_scratch_testing.md) (scratch test tool rows of Generators and Tests, moved there 2026-12-04).
+- **Separate:** [plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_jars.md) (Delight, Brewing, Engineering, Equipment, Worldgen, Oxidation, Flesh), [plan_flesh_2.md](plan_flesh_2.md), [plan_snow.md](plan_snow.md) (snow), [plan_scratch_testing.md](plan_scratch_testing.md) (scratch test tool rows of Generators and Tests, moved there 2026-12-04).
 
 ## Contents
 
@@ -18,7 +18,7 @@ and run. Several agents add to it; each adds a line to section 13.
 | 3 | Wave 1 update: Common, Compat, Raspberry Pie jars |
 | 4 to 7 | Rows of the merged plans, by id |
 | 8 | Raspberry Pie 2.0.0: XP from new foods |
-| 10 | Snow rules |
+| 10 | Snow rules: moved to [plan_snow.md](plan_snow.md) |
 | 11 | Execution order and scratch results |
 | 13 | History |
 
@@ -44,7 +44,7 @@ Questions from the old decision lists that no longer need an answer.
 |---|---|
 | RP-1, RP-H1 | Allay gives Harmony (owner, 2026-11-22; `food-tuning #58`) |
 | CR-D5, CP-2 | Portal crash rows stay pinned until seen again (owner, 2026-11-29) |
-| SNOW-D0, D1, D7 | Section 10, SN-1, SN-5, SN-3 |
+| SNOW-D0, D1, D7 | SN-1, SN-5, SN-3 in [plan_snow.md](plan_snow.md) |
 | F1-U5 | R4 |
 | CMP-D3, P8 | R5 |
 | CR-D1 | Built: `spawnRadius 0` in the test config; the 1.2.02 boot passes (r1203) |
@@ -402,7 +402,7 @@ changelog bullet was added.
 
 #### From [plan_scratch_fixes_r1126q.md](old_plans_need_execute/plan_scratch_fixes_r1126q.md)
 
-`mod-integration #26`
+None left: `mod-integration #26` is in [plan_snow.md](plan_snow.md).
 
 #### From [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md)
 
@@ -532,78 +532,11 @@ average foods only near the end of the pack's list; packs with more foods hit it
 
 Open decisions: [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md).
 
-## 10. Snow rules (2026-12-02)
+## 10. Snow rules: moved
 
-Owner request (chat 2026-12-02): set new rules for snow layers in this plan. Replaces the full-layer rule of `creative-compat-publish #31` (8 layers stood on by anyone) and answers SNOW-D0, SNOW-D1 and SNOW-D7 (rulings R3, R6). Ruling R5 of [snow_real_magic.md](snow_real_magic.md) holds for the block (8 layers stay `minecraft:snow`), not for the storm cap.
-
-### 10.1. Terms and depth table
-
-A **pile** is a column of snow layers; 8 layers fill one block. **Stand height** is where a player without leather boots stands: pile layers / 2, rounded down, in 2 px layers above the pile's base. **Depth** is the number used for slowdown and armor: the same halved value, capped at 16. The **sink** below the surface keeps growing to 3 blocks (48 layers).
-
-| Pile layers | Stand height (layers) | Depth | Walk speed | Leather armor against frost |
-|---|---|---|---|---|
-| 1 | 0 (the ground) | 0 | 1.00x | none (no frost) |
-| 2-3 | 1 | 1 | 0.95x | none |
-| 4-5 | 2 | 2 | 0.91x | none |
-| 6-7 | 3 | 3 | 0.86x | none |
-| 8 (1 block) | 4 | 4 | 0.81x | boots |
-| 16 (2 blocks) | 8 (1 block) | 8 | 0.63x | boots, leggings |
-| 24 (3 blocks) | 12 | 12 | 0.44x | boots, leggings, chestplate |
-| 32 (4 blocks) | 16 (2 blocks) | 16 | 0.25x | all four |
-| 40 (5 blocks) | 20 (sink 2.5 blocks) | 16 | 0.25x | all four |
-| 48 (6 blocks) | 24 (sink 3 blocks) | 16 | 0.25x | all four |
-| over 48 | pile height minus 3 blocks | 16 | 0.25x | all four |
-
-Walk speed is `1 - 0.75 x depth / 16` (equal steps; agent default, unconfirmed).
-
-### 10.2. Decision log
-
-| # | Item (owner's words) | Class | Ruling | Date | Source |
-|---|---|---|---|---|---|
-| SN-1 | "8 layer snow blocks turn into a 'snow layer block' shown identically to a snow block in wthit/in_game" | open | Keep `minecraft:snow[layers=8]`; it looks and reads (name, WTHIT) like a snow block, drops unchanged | 2026-12-02 | AskUserQuestion 2026-12-02 |
-| SN-2 | "snow layers should have a real depth of about half the layer depth" (with the 1 to 32 layer examples) | clear | Table 10.1; layers between 8 and 32 interpolate the same way | 2026-12-02 | chat 2026-12-02 |
-| SN-3 | "1 layer is the same as walking across the ground" | clear | One layer: stand on the ground, no slowdown (answers SNOW-D7) | 2026-12-02 | chat 2026-12-02 |
-| SN-4 | Piles over 32 layers; later "a mob can fall up to 3 blocks below snow at 6+ blocks of layers" | conflict | Sink grows to half the pile, at most 3 blocks (48 layers and up); slowdown and armor still cap at 2 blocks deep (before the same day: sink stopped at 2 blocks) | 2026-12-02 | AskUserQuestion 2026-12-02 |
-| SN-5 | Natural piling (replaces SNOW-D1) | open | Storms pile to 32 layers | 2026-12-02 | AskUserQuestion 2026-12-02 |
-| SN-6 | "2 blocks sunk in snow layer blocks and powdered snow have a slowdown of .25"; later "powderred snow fall speed should be vanilla fall speed, and horizontal walk speed .25" | clear | Layer piles reach 0.25x at depth 16; powder snow walks at 0.25x horizontally at any depth and keeps the vanilla powder snow fall speed (the later message) | 2026-12-02 | chat 2026-12-02 |
-| SN-7 | "the snow block layer and any layers higher than 8 apply the frost effect" | open | Full vanilla freezing, its own slowdown included (stacks on the depth slowdown) | 2026-12-02 | AskUserQuestion 2026-12-02 |
-| SN-8 | "4 layers deep needs boots, 8 ... leggings, 12 ... chest, 16 ... full leather" | open | Each value is a threshold: depth 4-7 boots; 8-11 boots and leggings; 12-15 adds the chestplate; 16 all four | 2026-12-02 | AskUserQuestion 2026-12-02 |
-| SN-9 | Armor in powder snow | open | "powdered snow is only a full block, so 1 block needs boots/leggings and 2+ blocks needs a full set": 1 block of powder snow needs boots and leggings, 2 or more blocks deep need all four | 2026-12-02 | AskUserQuestion 2026-12-02 |
-| SN-10 | Which armor counts | open | Any item in vanilla `freeze_immune_wearables`, counted per slot; "audit clothing/armor and add freeze immune tags" | 2026-12-02 | AskUserQuestion 2026-12-02 |
-| SN-11 | Mobs | open | Mobs freeze too: same sink, slowdown and frost; light mobs still stand on top; snow-adapted mobs immune | 2026-12-02 | AskUserQuestion 2026-12-02 |
-| SN-12 | "leather boots allow standing on top of all snow layers and powdered snow blocks, falling when crouching ... standing ... at each 0.5 block interval, and quick crouches dropping to the next half block" | clear | As quoted: hold crouch falls at the powder snow rate, a quick crouch drops to the next half block | 2026-12-02 | chat 2026-12-02 |
-| SN-13 | "climbing up powdered snow at the falling rate" in layer piles | open | Same in layer piles | 2026-12-02 | AskUserQuestion 2026-12-02 |
-| SN-14 | Ordinary snow block | open | "stays solid, 1 layer visual sink" (2 px camera and model sink) | 2026-12-02 | AskUserQuestion 2026-12-02 |
-| SN-15 | "snow block now crafted from 9 snowballs"; "drop 4-8 snowballs, need 9 to craft" | clear | 9 snowballs craft a snow block (the 2x2 recipe goes); mined without silk touch it drops 4 to 8 snowballs | 2026-12-02 | AskUserQuestion 2026-12-02 |
-| SN-16 | "any warm shoes should allow walking on snow (check for snow shoes ...)" | clear | Any freeze-immune footwear walks on snow layers and powder snow (replaces "leather boots" in SN-12). No snowshoe item turned up in the item dumps; no new item, tag existing boots (`wardrobe:snowy_boots` and the audit's finds) | 2026-12-02 | AskUserQuestion 2026-12-02 |
-| SN-17 | "3 snow blocks as 'xxx' craft to 24 layers" | clear | Replaces the 3 snow blocks -> 6 layers recipe | 2026-12-02 | chat 2026-12-02 |
-| SN-18 | "a layer can be crafted to a snowball" | clear | 1 snow layer -> 1 snowball | 2026-12-02 | chat 2026-12-02 |
-| SN-19 | "add freezing immunity to all mobs that makes sense" | clear | Every mob that sensibly resists cold gets freeze immunity; the audit lists them | 2026-12-02 | chat 2026-12-02 |
-| SN-20 | "the rest of the defaults are good" | clear | Confirmed: equal speed steps, both pieces for one block of powder snow, equal drop chances 4 to 8, WTHIT 1.00x line on one layer | 2026-12-02 | chat 2026-12-02 |
-
-Walk speed steps and the other defaults are confirmed (SN-20). Deep drifts in worldgen: [design_creative_worldgen_snow.md](design_creative_worldgen_snow.md); boot loot goes to the loot review (`loot-tables #4`).
-
-Open questions SN-H1 to SN-H17: [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md).
-
-### 10.3. Rows
-
-| Row | Covers | Jar or target |
-|---|---|---|
-| `mod-integration #59` | SN-1 | Creative Compat |
-| `mod-integration #63` | SN-5; needs code, since Snow! Real Magic does not stack on a full 8-layer cell (snow_real_magic.md R5) | Creative Compat, SRM config |
-| `blockrunner #24` | SN-3 | Creative Compat |
-| `blockrunner #26` | SN-2, SN-4, SN-6 (layers), SN-11 | Creative Compat |
-| `blockrunner #27` | SN-6 (powder snow) | Creative Compat |
-| `blockrunner #28` | SN-12, SN-13, SN-16 | Creative Compat |
-| `blockrunner #29` | SN-7 to SN-9, SN-11 | Creative Compat |
-| `blockrunner #30` | SN-10, SN-16, SN-19 audit; items are tagged from the audit, the list is reported at hand-over | KubeJS tags |
-| `blockrunner #31` | SN-14 | KubeJS tags |
-| `mod-integration #64` | SN-15, SN-17, SN-18, with other recipes that make or unpack a snow block | KubeJS recipes and loot |
-| `loot-tables #4` | Note for the loot review: cold equipment table with warm boots (not a 1.3.1 build step) | Creative Loot |
-
-Snow drift worldgen is not part of 1.3.1: pinned in [plan_creative_worldgen_snow.md](plan_creative_worldgen_snow.md) (`biomes #18` to `#20`). Other snow rows keep their section 2 and 11 steps: `mod-integration #60` and `#61` (open decisions SNOW-D2, SNOW-D3), `blockrunner #22`, `#23`, `#25`.
-
-Order: `#26` first (depth rule), then `#59`, `#27`, `#28`, `#29`, `#63`; `#30`, `#31` and `#64` need no jar.
+Moved to [plan_snow.md](plan_snow.md) on 2026-12-04: the rules and rulings SN-1 to SN-20 (its section 2), rows
+`blockrunner #24`, `#26` to `#31` and `mod-integration #26`, `#59`, `#60`, `#61`, `#63`, `#64`. They still ship with 1.3.1
+(steps 1 and 3).
 
 ## 11. Execution order (2026-12-02)
 
@@ -632,9 +565,9 @@ New rows from this pass: `generators-and-tests #51` (perfBot use fallback, kill 
 | 0a Config, text and row fixes (no jar) | `generators-and-tests #46` (Hearth `spawnRadius 0`, freeze 1.2.02 set, drop netherite lunchbox from SQ-UPG-02); `creative-compat-publish #35` (fov 0.125, with `configs_edited/`); `creative-compat-publish #37` (Simple Hats config); `effect-text #3` (Weak Stomach text) | config, lang, docs | agent (doc-pass) | CR-D2, SNOW-D4 |
 | 0b Row and test fixes (no jar) | `dishes/ocean #1`, `largecontent/mod-additions #18`, `pack/server #9`, `pack/server #37`, `blocks/framed-and-decor #6`, `creative-compat-publish #34`, `generators-and-tests #50`, `seasoning #30`, `items/jars #7`, `jars #15`, `hearth-and-harvest #2` (1232 probe), `mod-integration #34`, `farming/wild-crops #10` (rewrite SQ-RD-26), `tooling/generators-and-tests #3` (recipes_to_remove.txt, dead_recipe_removal.js: 43 remove, 1 re-point), `generators-and-tests #45` (eval_client xmx) | pack scripts, run rows, tools | agent (doc-pass or general-purpose for scripts) | F1-D7 to F1-D9, BUG-D2 |
 | 0c Tooling-only work | rows #32, #36, #37 (qrun), #34 (tool) of Generators and Tests, `generators-and-tests #48` (ratios from spawns.json) | `tools/` | agent (general-purpose) | none |
-| 1 Creative Common | `mod-integration #61` (block_dict keys, tag), `performance-and-server #19` (ItemMerges loot accessor), `raspberry-pie-publish #52` (effect column layout), fluid-fill fix if placed in NCH | `:creativeCommon:` build, install, restart | agent (impl) | SNOW-D3, RP-D9 |
+| 1 Creative Common | snow: [plan_snow.md](plan_snow.md) step 2 (`mod-integration #61`), `performance-and-server #19` (ItemMerges loot accessor), `raspberry-pie-publish #52` (effect column layout), fluid-fill fix if placed in NCH | `:creativeCommon:` build, install, restart | agent (impl) | RP-D9; snow: SNOW-D3 |
 | 2 Creative Equipment | `gear-tuning #1` (`global.has` guards), `creative-compat-publish #40` (slot names, worn-item drawing), `creative-compat-publish #41` (five MCA rings) | `:creativeEquipment:` | agent (impl) | BUG-D6, CMP-D4, CMP-D6 |
-| 3 Creative Compat | B2 `#36`, `#48`; B3 `#38`, `#39`; B5 `#45`, `#46`, `#43`, `#42`; B6 `#47`; B7 `#49`; snow `mod-integration #60`, `blockrunner #22`, `#23`, `#24`, `#25` and section 10 (`blockrunner #26` to `#31`, `mod-integration #59`, `#63`, `#64`); T1 `#44` textures | `:creativeCompat:` | agent (impl); textures: owner palette, agent runs `palette_swap.py` | CMP-D1, D2, D5, D7 to D9, SNOW-D2, D5, D6, SN-H1 to H17 |
+| 3 Creative Compat | B2 `#36`, `#48`; B3 `#38`, `#39`; B5 `#45`, `#46`, `#43`, `#42`; B6 `#47`; B7 `#49`; `blockrunner #22`, `#23`, `#25`; snow: [plan_snow.md](plan_snow.md) steps 3 and 4; T1 `#44` textures | `:creativeCompat:` | agent (impl); textures: owner palette, agent runs `palette_swap.py` | CMP-D1, D2, D5, D7 to D9, SNOW-D5, D6; snow: see its plan |
 | 4 Raspberry Pie | S1 `raspberry-pie-publish #47`, `#41`; S2 `#42`, `#44`, `#45`; S3 `#40`, `#48`, `#43`, `#51`, `#46`; S4 `food-tuning #70` then `#71` (net 6 to 7, jar 2.0.0), `#72`; S5 `#50` | `:raspberryPie:` | agent (impl) | RP-D1 to D8, PL-1 |
 | 5 Creative Delight | `hearth-and-harvest #2` (HH-1273 isMature), `hearth-and-harvest #7` (diagnostic row), `farming/wild-crops #10` (wild_crops.json, generator), `baking/baked-goods #2` and `creative-delight-members #6` (fluid-tag fill), `mod-integration #44` (rabbit trap after chicken diagnostic), `cooking/kitchen #35` (cutting board), Corn, Vintage Delight diagnostics | `:creativeDelight:` | agent (impl) | CR-D4, BUG-D7 |
 | 6 Creative Engineering | `engineering-recipes #3` (plate blocks, steel block 9<->1), `mod-integration #62` (iron door, trapdoor, rusty crafts) | `:creativeEngineering:` | agent (impl) | F1-D1 to D2c, D5, D6 |
@@ -687,3 +620,4 @@ Open decisions: [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md). Settled ones
 - 2026-12-01: merged plan_wave1_update, plan_combined_bugfixes, plan_combined_common, plan_combined_compat, plan_combined_rp, plan_rp_2_0 and open_decisions_2026-12-01 into this plan (owner request, chat 2026-12-01); open rows retargeted here. Earlier history stays in the closed plans.
 - 2026-12-02: eight investigation briefs applied (`briefs/plan131_*.md`), investigated log lines added to the rows; sections 11 (execution order) and 12 (decisions to prompt) added; corrections to sections 3.3b F1, 8.5 and 9; History renumbered 13.
 - 2026-12-04: consolidated (owner request). Sections 3.3c, 9 and 12 moved to [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md), settled items to section 0.1; sections 4 to 7 reduced to row ids; 11.3 refreshed from r1203 and r1204; 14 bug rows added; 1.3.0 leftovers in 1.3. The five merged plans and the old decision list are in `plans_archive/`.
+- 2026-12-04: snow rules, rows and questions moved to [plan_snow.md](plan_snow.md) (owner request).
