@@ -171,7 +171,7 @@ difficulty effect enchant execute experience fill forceload function gamemode ga
 locate loot me msg op pardon pardon-ip particle perf place playsound publish recipe reload save-all save-off save-on say
 schedule scoreboard seed setblock setidletimeout setworldspawn spawnpoint spectate spreadplayers stop stopsound summon tag
 team teammsg teleport tell tellraw time title tm tp trigger w warden_spawn_tracker weather whitelist worldborder xp
-forge""".split())
+forge kubejs""".split())
 ROOTS = ROOT / "jar_archive/command_roots.json"
 
 
