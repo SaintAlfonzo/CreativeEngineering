@@ -692,6 +692,21 @@ Rows (21): PASS 13, FAIL 1 (SQ-W4D-08, product HTD-01), BATCH-FAULT 7 (six repai
 Latest verdict per row since 2026-12-03 17:00: 284 rows, PASS 215, FAIL 30, BATCH-FAULT 24, OWNER 5, LOOK 5, CRASH 2, INCONCLUSIVE 2, HARNESS 1. Per row: `perf/runs/r1204/latest_verdicts.json`.
 Perf summary: `perf/sessions/r1204/summary.md`.
 
+Performance (162 boots, 1.13 million ticks; 3 recordings could not be parsed; test servers with bots only, so not a picture of normal play):
+
+| | r1203 | r1204 |
+|---|---|---|
+| launch to ready, superflat (median) | 77.3 s | 76.2 s |
+| launch to ready, normal world (median) | 161.8 s | 162.1 s |
+| recipe event (median) | 5.2 s | 5.2 s |
+| tick time (median over the measured segments) | 9.4 ms | 8.6 ms |
+| ticks over 50 ms | 10,026 of 633,046 | 5,410 of 1,125,451 |
+| most memory used, one server | 8.1 GB | 8.3 GB |
+
+The runs have different rows, so only the boot times compare directly. Most of the time in slow ticks is in ticks right after test commands that load or generate chunks (`forceload`, `tp`, `locate`).
+The longest are `/locate structure minecraft:pillager_outpost` (68 to 72 s, the server stands still, all three runs of SQ-MOB-N6) and one `forceload` (76 s). `/dumpall` took 33 s, `/reload` up to 15.5 s.
+The largest measured cost is waiting for chunks, about 2.2 ms per tick.
+
 - BATCH-FAULT (24): SQ-CS2-02, SQ-CS2-03, SQ-CWG-09, SQ-EFB-13, SQ-EFB-16, SQ-HT-03, SQ-SALT-04, SQ-TD-04, SQ-W2D-02, SQ-W2G-01, SQ-W2G-14, SQ-W3G-03, SQ-W3G-08, SQ-W4D-02, SQ-W4D-09, SQ-W4G-02, SQ-W4G-03, SQ-W4G-04, SQ-W4G-07, SQ-W4G-11, SQ-WG30-C01, SQ-WG30-E03, SQ-WGE-11, SQ-WGE-14
 - FAIL (30): SQ-DNR-E-02, SQ-EFB-08, SQ-GFB-02, SQ-HH-1273, SQ-HH-1563, SQ-HH-227, SQ-HH-262, SQ-HH-307, SQ-LGM-07, SQ-MT-07, SQ-PS15-14, SQ-PS15B-24, SQ-ROLL-11, SQ-SRM-07, SQ-SRM-13, SQ-VH-06c, SQ-VTD8-03, SQ-W2E-08, SQ-W2E-10, SQ-W2FP-06, SQ-W2FR-07, SQ-W2FR-08, SQ-W2G-09, SQ-W3D-08, SQ-W3D-13, SQ-W3G-06, SQ-W4D-08, SQ-WGE-01b, SQ-WGE-04b, SQ-WO-20
 - LOOK (5): SQ-EFB-01, SQ-META31-02, SQ-META31-03, SQ-META31-06, SQ-SB-06
