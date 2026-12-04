@@ -1,265 +1,41 @@
 id,file,issue,detail
-SQ-BBQW-03,tools/scratch_query/batches/r1201d/rows/BBQW.qb,empty,1 command(s) found nothing
-SQ-BREED-03,tools/scratch_query/batches/r1201d/rows/BREED.qb,empty,1 command(s) found nothing
-SQ-CBO-04,tools/scratch_query/batches/r1201d/rows/CBO.qb,empty,1 command(s) found nothing
-SQ-CBO-13,tools/scratch_query/batches/r1201d/rows/CBO.qb,empty,1 command(s) found nothing
-SQ-CBO-20,tools/scratch_query/batches/r1201d/rows/CBO.qb,empty,1 command(s) found nothing
-SQ-CBO-31,tools/scratch_query/batches/r1201d/rows/CBO.qb,empty,1 command(s) found nothing
-SQ-CBO-38,tools/scratch_query/batches/r1201d/rows/CBO.qb,empty,1 command(s) found nothing
-SQ-CBO-40,tools/scratch_query/batches/r1201d/rows/CBO.qb,empty,1 command(s) found nothing
-SQ-CBO-43,tools/scratch_query/batches/r1201d/rows/CBO.qb,empty,1 command(s) found nothing
-SQ-CBO-51,tools/scratch_query/batches/r1201d/rows/CBO.qb,empty,1 command(s) found nothing
-SQ-CBW-02,tools/scratch_query/batches/r1201d/rows/CBW.qb,empty,1 command(s) found nothing
-SQ-CCO-08,tools/scratch_query/batches/r1201d/rows/CCO.qb,empty,1 command(s) found nothing
 SQ-CCO-09,tools/scratch_query/batches/r1201d/rows/CCO.qb,empty,1 command(s) found nothing
-SQ-CCO-10,tools/scratch_query/batches/r1201d/rows/CCO.qb,empty,1 command(s) found nothing
-SQ-CDJ-10,tools/scratch_query/batches/r1201d/rows/CDJ.qb,empty,1 command(s) found nothing
-SQ-CDM-03,tools/scratch_query/batches/r1201d/rows/RD.qb,empty,1 command(s) found nothing
-SQ-CDNS-10,tools/scratch_query/batches/r1201d/rows/CDNS.qb,empty,1 command(s) found nothing
-SQ-CDQ-03,tools/scratch_query/batches/r1201d/rows/RD.qb,empty,1 command(s) found nothing
-SQ-CGE-04,tools/scratch_query/batches/r1201d/rows/CGE.qb,empty,1 command(s) found nothing
 SQ-CGE-06,tools/scratch_query/batches/r1201d/rows/CGE.qb,empty,1 command(s) found nothing
-SQ-CM-38,tools/scratch_query/batches/r1201d/rows/CM.qb,empty,1 command(s) found nothing
-SQ-CMP-05,tools/scratch_query/batches/r1201d/rows/CMP.qb,empty,1 command(s) found nothing
-SQ-CS-03,tools/scratch_query/batches/r1201d/rows/CS.qb,empty,1 command(s) found nothing
-SQ-DDP-07,tools/scratch_query/batches/r1201d/rows/CDJ.qb,empty,1 command(s) found nothing
-SQ-EFX-02,tools/scratch_query/batches/r1201d/rows/EFX.qb,empty,1 command(s) found nothing
-SQ-FCB-09,tools/scratch_query/batches/r1201d/rows/FCK.qb,empty,1 command(s) found nothing
-SQ-FDB-06,tools/scratch_query/batches/r1201d/rows/RD.qb,empty,1 command(s) found nothing
 SQ-FDB-07,tools/scratch_query/batches/r1201d/rows/RD.qb,empty,5 command(s) found nothing
-SQ-FDB-11,tools/scratch_query/batches/r1201d/rows/RD.qb,empty,6 command(s) found nothing
-SQ-FDB-14,tools/scratch_query/batches/r1201d/rows/RD.qb,empty,1 command(s) found nothing
-SQ-FN-03,tools/scratch_query/batches/r1201d/rows/RD.qb,empty,1 command(s) found nothing
 SQ-FSD-05,tools/scratch_query/batches/r1201d/rows/FSD.qb,empty,2 command(s) found nothing
-SQ-FTH-35,tools/scratch_query/batches/r1201d/rows/FTH.qb,empty,1 command(s) found nothing
-SQ-FTW-04,tools/scratch_query/batches/r1201d/rows/FTW.qb,empty,1 command(s) found nothing
-SQ-FTW-06,tools/scratch_query/batches/r1201d/rows/FTW.qb,empty,1 command(s) found nothing
 SQ-GAP-05,tools/scratch_query/batches/r1201d/rows/GAP.qb,empty,2 command(s) found nothing
 SQ-GLD-14,tools/scratch_query/batches/r1201d/rows/GLD.qb,empty,1 command(s) found nothing
-SQ-HCS-07,tools/scratch_query/batches/r1201d/rows/HCS.qb,empty,2 command(s) found nothing
-SQ-HCS-12,tools/scratch_query/batches/r1201d/rows/HCS.qb,empty,2 command(s) found nothing
-SQ-HH-1235,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,2 command(s) found nothing
-SQ-HH-1237,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-1238,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,3 command(s) found nothing
-SQ-HH-1239,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-1292,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-1298,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-1300,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-233,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-418,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-420,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,2 command(s) found nothing
-SQ-HH-424,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-425,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-436,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-437,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-441,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-442,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-443,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-449,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-451,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-452,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,2 command(s) found nothing
-SQ-HH-453,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-457,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-458,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-459,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-460,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,2 command(s) found nothing
-SQ-HH-461,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,2 command(s) found nothing
-SQ-HH-462,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,2 command(s) found nothing
-SQ-HH-463,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,2 command(s) found nothing
-SQ-HH-465,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HH-501,tools/scratch_query/batches/r1201d/rows/HH.qb,empty,1 command(s) found nothing
-SQ-HOP-04,tools/scratch_query/batches/r1201d/rows/HOP.qb,empty,1 command(s) found nothing
-SQ-HOP-13,tools/scratch_query/batches/r1201d/rows/HOP.qb,empty,1 command(s) found nothing
-SQ-KT-24,tools/scratch_query/batches/r1201d/rows/KT.qb,empty,1 command(s) found nothing
-SQ-LE-03,tools/scratch_query/batches/r1201d/rows/RD.qb,empty,1 command(s) found nothing
-SQ-LOOT-FD1 (I5 side effect),tools/scratch_query/batches/r1201d/rows/CDJ.qb,empty,1 command(s) found nothing
-SQ-MBX-03,tools/scratch_query/batches/r1201d/rows/MB.qb,empty,1 command(s) found nothing
-SQ-MDL-05,tools/scratch_query/batches/r1201d/rows/GLD.qb,empty,2 command(s) found nothing
-SQ-MDP-10,tools/scratch_query/batches/r1201d/rows/RD.qb,empty,1 command(s) found nothing
-SQ-MDP-16,tools/scratch_query/batches/r1201d/rows/RD.qb,empty,1 command(s) found nothing
-SQ-MDP-18 (I7),tools/scratch_query/batches/r1201d/rows/CDJ.qb,empty,1 command(s) found nothing
-SQ-MND-18,tools/scratch_query/batches/r1201d/rows/MND.qb,empty,1 command(s) found nothing
-SQ-MOB-N6,tools/scratch_query/batches/r1201d/rows/WGE.qb,empty,1 command(s) found nothing
-SQ-MXS-03,tools/scratch_query/batches/r1201d/rows/MXS.qb,empty,2 command(s) found nothing
-SQ-PCK-03,tools/scratch_query/batches/r1201d/rows/GLD.qb,empty,1 command(s) found nothing
-SQ-PF-09,tools/scratch_query/batches/r1201d/rows/PF.qb,empty,1 command(s) found nothing
 SQ-PF-13,tools/scratch_query/batches/r1201d/rows/PF.qb,empty,1 command(s) found nothing
-SQ-PF16-02,tools/scratch_query/batches/r1201d/rows/PF16.qb,empty,1 command(s) found nothing
-SQ-PS15-03,tools/scratch_query/batches/r1201d/rows/PS15.qb,empty,1 command(s) found nothing
-SQ-PS15B-02,tools/scratch_query/batches/r1201d/rows/PS15B.qb,empty,1 command(s) found nothing
-SQ-PS15B-12,tools/scratch_query/batches/r1201d/rows/PS15B.qb,empty,1 command(s) found nothing
-SQ-PS15B-23,tools/scratch_query/batches/r1201d/rows/PS15B.qb,empty,1 command(s) found nothing
-SQ-RE-43,tools/scratch_query/batches/r1201d/rows/RE.qb,empty,1 command(s) found nothing
-SQ-RSP-11,tools/scratch_query/batches/r1201d/rows/RD.qb,empty,2 command(s) found nothing
-SQ-RSP-12,tools/scratch_query/batches/r1201d/rows/RD.qb,empty,1 command(s) found nothing
-SQ-SB-04,tools/scratch_query/batches/r1201d/rows/SB.qb,empty,2 command(s) found nothing
-SQ-SB-05,tools/scratch_query/batches/r1201d/rows/SB.qb,empty,1 command(s) found nothing
-SQ-SB-07,tools/scratch_query/batches/r1201d/rows/SB.qb,empty,13 command(s) found nothing
-SQ-SB-08,tools/scratch_query/batches/r1201d/rows/SB.qb,empty,3 command(s) found nothing
 SQ-SCAT-06,tools/scratch_query/batches/r1201d/rows/SCAT.qb,empty,1 command(s) found nothing
-SQ-SNP-05,tools/scratch_query/batches/r1201d/rows/SNP.qb,empty,1 command(s) found nothing
 SQ-SPF-11,tools/scratch_query/batches/r1201d/rows/SPF.qb,empty,1 command(s) found nothing
 SQ-SPF-13,tools/scratch_query/batches/r1201d/rows/SPF.qb,empty,4 command(s) found nothing
-SQ-SRM-09,tools/scratch_query/batches/r1201d/rows/SRM.qb,empty,1 command(s) found nothing
-SQ-SRM-10,tools/scratch_query/batches/r1201d/rows/SRM.qb,empty,1 command(s) found nothing
-SQ-TN-11,tools/scratch_query/batches/r1203/w1_gameplay.qb,empty,1 command(s) found nothing
-SQ-TN-12,tools/scratch_query/batches/r1203/w1_gameplay.qb,empty,1 command(s) found nothing
-SQ-TP-04,tools/scratch_query/batches/r1201d/rows/TP.qb,empty,1 command(s) found nothing
-SQ-TP-05,tools/scratch_query/batches/r1201d/rows/TP.qb,empty,1 command(s) found nothing
-SQ-TP-22,tools/scratch_query/batches/r1201d/rows/TP.qb,empty,1 command(s) found nothing
-SQ-TP-28,tools/scratch_query/batches/r1201d/rows/TP.qb,empty,2 command(s) found nothing
-SQ-TP-30,tools/scratch_query/batches/r1201d/rows/TP.qb,empty,1 command(s) found nothing
-SQ-TP-31,tools/scratch_query/batches/r1201d/rows/TP.qb,empty,1 command(s) found nothing
-SQ-TP-41,tools/scratch_query/batches/r1201d/rows/TP.qb,empty,1 command(s) found nothing
-SQ-TSK-03,tools/scratch_query/batches/r1201d/rows/TSK.qb,empty,1 command(s) found nothing
-SQ-VTD4-04,tools/scratch_query/batches/r1201d/rows/RD.qb,empty,1 command(s) found nothing
-SQ-VTD8-01,tools/scratch_query/batches/r1201d/rows/CDJ.qb,empty,1 command(s) found nothing
-"SQ-VTD8-02 (new, I2)",tools/scratch_query/batches/r1201d/rows/CDJ.qb,empty,2 command(s) found nothing
-CQ-CGE-02,tools/scratch_query/batches/r1201d/rows/CGE.qb,lint,"unloaded: 16 111 11 (the_end) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-CQ-CGE-03c,tools/scratch_query/batches/r1201d/rows/CGE.qb,lint,"unloaded: 40 100 -3 (the_end) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-CQ-CGE-04,tools/scratch_query/batches/r1201d/rows/CGE.qb,lint,"unloaded: 30 75 -2 (the_end) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-CQ-CMP-41,tools/scratch_query/batches/r1201d/rows/CMP.qb,lint,"unloaded: 0 70 0 (the_nether) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-CQ-HR-06,tools/scratch_query/batches/r1201d/rows/HR.qb,lint,"unloaded: 250 -55 8 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-CQ-KT-22,tools/scratch_query/batches/r1201d/rows/KT.qb,lint,"unloaded: 260 -55 8 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-CQ-NS-02,tools/scratch_query/batches/r1201d/rows/TSK.qb,lint,"unloaded: 300 -55 8 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-CQ-OAT-01,tools/scratch_query/batches/r1201d/rows/TSK.qb,lint,"unloaded: 310 -55 8 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-CQ-PRI-01,tools/scratch_query/batches/r1201d/rows/PRI.qb,lint,"unloaded: 200 -55 8 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-CQ-PRI-02,tools/scratch_query/batches/r1201d/rows/PRI.qb,lint,"unloaded: 220 -55 8 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-CQ-PRI-03,tools/scratch_query/batches/r1201d/rows/PRI.qb,lint,"unloaded: 230 -55 8 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-CQ-PRI-04,tools/scratch_query/batches/r1201d/rows/PRI.qb,lint,"unloaded: 240 -55 8 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-CQ-SG-01,tools/scratch_query/batches/r1201d/rows/TSK.qb,lint,"unloaded: 290 -55 8 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-CQ-TSK-01,tools/scratch_query/batches/r1201d/rows/TSK.qb,lint,"unloaded: 320 -55 8 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-CQ-WC-06,tools/scratch_query/batches/r1201d/rows/TSK.qb,lint,"unloaded: 270 -55 8 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-CQ-WC-07,tools/scratch_query/batches/r1201d/rows/TSK.qb,lint,"unloaded: 274 -55 8 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-BLC-01,tools/scratch_query/batches/r1201d/rows/BLC.qb,lint,"unloaded: -4272 63 -4430 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
+CQ-CMP-41,tools/scratch_query/batches/r1201d/rows/CMP.qb,lint,"unloaded: 70 0 0 (the_nether) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
 SQ-BLC-02,tools/scratch_query/batches/r1201d/rows/BLC.qb,lint,"noise: matches a line every recent boot prints: worldgen:kubejs/worldgen/biome_overrides.js#33: [biome-tuning] inputs unchanged, reusing the last solve (disk)"
-SQ-CC-08,tools/scratch_query/batches/r1201d/rows/CC.qb,lint,"unloaded: 0 100 0 (the_nether) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-CC-16,tools/scratch_query/batches/r1201d/rows/CC.qb,lint,"unloaded: 50000 100 50000 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-CCO-07,tools/scratch_query/batches/r1201d/rows/CCO.qb,lint,"unloaded: 50000 100 50000 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-CCO-11,tools/scratch_query/batches/r1201d/rows/CCO.qb,lint,"unloaded: 0 100 0 (the_nether) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-CDB-08,tools/scratch_query/batches/r1201d/rows/CDB.qb,lint,"unloaded: 110 -60 512 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
 SQ-CS-09,tools/scratch_query/batches/r1201d/rows/CS.qb,lint,box: box of 97x101x97 is over the 262144 block cap: split it
-SQ-DEP-02,tools/scratch_query/batches/r1201d/rows/DEP.qb,lint,"noise: matches a line every recent boot prints: .minecraft.server.MinecraftServer/]: Found new data pack creativedelight:mods/vinery, loading it automatically"
-SQ-DNR-E-03,tools/scratch_query/batches/r1201d/rows/DNR.qb,lint,"noise: matches a line every recent boot prints: [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (91.060s)! For help, type ""help"""
-SQ-DNR-E-04,tools/scratch_query/batches/r1201d/rows/DNR.qb,lint,"noise: matches a line every recent boot prints: [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (91.060s)! For help, type ""help"""
-SQ-DNR-O-05,tools/scratch_query/batches/r1201d/rows/DNR.qb,lint,"noise: matches a line every recent boot prints: [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (91.060s)! For help, type ""help"""
-SQ-EF-03,tools/scratch_query/batches/r1201d/rows/EF.qb,lint,"unloaded: 2144 70 -2592 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-EF-04,tools/scratch_query/batches/r1201d/rows/EF.qb,lint,"unloaded: 2144 70 -2592 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
+SQ-DNR-E-03,tools/scratch_query/batches/r1201d/rows/DNR.qb,lint,"noise: matches a line every recent boot prints: ] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.419s)! For help, type ""help"""
+SQ-DNR-E-04,tools/scratch_query/batches/r1201d/rows/DNR.qb,lint,"noise: matches a line every recent boot prints: ] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.419s)! For help, type ""help"""
+SQ-DNR-O-05,tools/scratch_query/batches/r1201d/rows/DNR.qb,lint,"noise: matches a line every recent boot prints: ] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.419s)! For help, type ""help"""
 SQ-EFX-10,tools/scratch_query/batches/r1201d/rows/EFX.qb,lint,"command: /vinery: no such command in vanilla, our source, the probes or a recent passed row"
-SQ-FDI-02,tools/scratch_query/batches/r1201d/rows/FDI.qb,lint,"unloaded: 40600.5 -60 40010.5 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-FDI-04,tools/scratch_query/batches/r1201d/rows/FDI.qb,lint,"unloaded: 18 -60 1000 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-FGD-03,tools/scratch_query/batches/r1201d/rows/RD.qb,lint,look: nothing before this look prints what it judges
-SQ-FGD-04,tools/scratch_query/batches/r1201d/rows/RD.qb,lint,look: nothing before this look prints what it judges
-SQ-FGD-05,tools/scratch_query/batches/r1201d/rows/RD.qb,lint,look: nothing before this look prints what it judges
-SQ-FGD-06,tools/scratch_query/batches/r1201d/rows/RD.qb,lint,look: nothing before this look prints what it judges
-SQ-FGD-08,tools/scratch_query/batches/r1201d/rows/RD.qb,lint,look: nothing before this look prints what it judges
-SQ-FGD-09,tools/scratch_query/batches/r1201d/rows/RD.qb,lint,look: nothing before this look prints what it judges
-SQ-FGD-10,tools/scratch_query/batches/r1201d/rows/RD.qb,lint,look: nothing before this look prints what it judges
-SQ-FGD-15c,tools/scratch_query/batches/r1201d/rows/FGD.qb,lint,"unloaded: 1700 120 1500 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
+SQ-FGD-15c,tools/scratch_query/batches/r1201d/rows/FGD.qb,lint,"unloaded: 1700 80 1500 (mushroom) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
 SQ-FSD-02,tools/scratch_query/batches/r1201d/rows/FSD.qb,lint,"noise: matches a line every recent boot prints: uaculture:tambaqui=2, items dropped aquaculture:turtle_soup=1, items dropped aquaculture:worm=1, templates=92}"
-SQ-FTH-35,tools/scratch_query/batches/r1201d/rows/FTH.qb,lint,"unloaded: 0 64 0 (the_nether) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-FTH-39,tools/scratch_query/batches/r1201d/rows/FTH.qb,lint,"unloaded: 0 64 0 (the_nether) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-FTH-42,tools/scratch_query/batches/r1201d/rows/FTH.qb,lint,"unloaded: 2000 200 2300 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-FTH-43,tools/scratch_query/batches/r1201d/rows/FTH.qb,lint,"unloaded: 3024 199 3006 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-FTH-55b,tools/scratch_query/batches/r1201d/rows/FTH.qb,lint,"noise: matches a line every recent boot prints: [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (91.060s)! For help, type ""help"""
-SQ-FTW-05,tools/scratch_query/batches/r1201d/rows/FTW.qb,lint,"unloaded: 2000 -60 2000 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-FTW-06,tools/scratch_query/batches/r1201d/rows/FTW.qb,lint,"unloaded: -2000 -60 -2000 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-HCS-05,tools/scratch_query/batches/r1201d/rows/HCS.qb,lint,"unloaded: 30570 -60 30010 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-HH-1103,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1283,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1285,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1301,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1504,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1506,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1508,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1514,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1516,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1541,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1563,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1564,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1565,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1576,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1577,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1578,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1579,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1580,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1581,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1582,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-1583,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-220,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-232,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-237,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-239,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-246,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-257,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-258,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-259,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-275,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-HH-276,tools/scratch_query/batches/r1201d/rows/HH.qb,lint,look: nothing before this look prints what it judges
-SQ-INV-17,tools/scratch_query/batches/r1201d/rows/RD.qb,lint,look: nothing before this look prints what it judges
-SQ-LGM-11,tools/scratch_query/batches/r1201d/rows/BBQ2.qb,lint,"unloaded: 300.5 -60 296.5 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
+SQ-FTH-55b,tools/scratch_query/batches/r1201d/rows/FTH.qb,lint,"noise: matches a line every recent boot prints: ] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (5.419s)! For help, type ""help"""
 SQ-MCL-03,tools/scratch_query/batches/r1201d/rows/MCL.qb,lint,look: nothing before this look prints what it judges
-SQ-MELT-24,tools/scratch_query/batches/r1201d/rows/MELT.qb,lint,"unloaded: 206 63 206 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-META31-04b,tools/scratch_query/batches/r1201d/rows/SSP.qb,lint,"unloaded: 6000 70 -6000 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-OB-08,tools/scratch_query/batches/r1201d/rows/OB.qb,lint,"unloaded: 14 -60 1000 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
 SQ-PA-04,tools/scratch_query/batches/r1201d/rows/PA.qb,lint,"noise: matches a line every recent boot prints: litan=3, paintings_pack1=49, rebirth_paintings=250, supplementaries=1, toomanypaintings=65, upgrade_aquatic=1}"
 SQ-PF-11,tools/scratch_query/batches/r1201d/rows/PF.qb,lint,"marker: tag=fake selected, but no earlier selected row summons or tags it (marker from another boot or a skipped row?)"
 SQ-PF-12,tools/scratch_query/batches/r1201d/rows/PF.qb,lint,"marker: tag=lost_llama selected, but no earlier selected row summons or tags it (marker from another boot or a skipped row?)"
-SQ-PF-12,tools/scratch_query/batches/r1201d/rows/PF.qb,lint,"marker: tag=llama_quest selected, but no earlier selected row summons or tags it (marker from another boot or a skipped row?)"
 SQ-PF-12,tools/scratch_query/batches/r1201d/rows/PF.qb,lint,"marker: tag=the_lost_llama selected, but no earlier selected row summons or tags it (marker from another boot or a skipped row?)"
-SQ-PFS-01,tools/scratch_query/batches/r1201d/rows/PB.qb,lint,"unloaded: 3000 -60 3000 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-PFS-02,tools/scratch_query/batches/r1201d/rows/PB.qb,lint,"unloaded: 2995 -61 3005 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-PFS-03,tools/scratch_query/batches/r1201d/rows/PB.qb,lint,"unloaded: 3500 200 3000 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-PRT-05,tools/scratch_query/batches/r1201d/rows/IP.qb,lint,"unloaded: 1490 -60 1030 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
+SQ-PF-12,tools/scratch_query/batches/r1201d/rows/PF.qb,lint,"marker: tag=llama_quest selected, but no earlier selected row summons or tags it (marker from another boot or a skipped row?)"
 SQ-PS15-27b,tools/scratch_query/batches/r1201d/rows/PS15.qb,lint,verb: sneak is ignored with as=: use `pbot sneak NAME on`
-SQ-PS15B-01,tools/scratch_query/batches/r1201d/rows/PS15B.qb,lint,look: nothing before this look prints what it judges
-SQ-PS15B-02,tools/scratch_query/batches/r1201d/rows/PS15B.qb,lint,"unloaded: 120 1 1091.5 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
 SQ-PTH-01,tools/scratch_query/batches/r1201d/rows/PTH.qb,lint,var: {exit} never captured in this batch and not in --vars (an earlier batch's vars.json?)
-SQ-PTH-06,tools/scratch_query/batches/r1201d/rows/PTH.qb,lint,look: nothing before this look prints what it judges
-SQ-PTH-11,tools/scratch_query/batches/r1201d/rows/PTH.qb,lint,"unloaded: 100 1 1091.5 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-PTH-12,tools/scratch_query/batches/r1201d/rows/PTH.qb,lint,"unloaded: 200 4 1100.5 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
 SQ-PTH-13,tools/scratch_query/batches/r1201d/rows/PTH.qb,lint,"marker: tag=t13 selected, but no earlier selected row summons or tags it (marker from another boot or a skipped row?)"
 SQ-PTH-13,tools/scratch_query/batches/r1201d/rows/PTH.qb,lint,"marker: tag=a13 selected, but no earlier selected row summons or tags it (marker from another boot or a skipped row?)"
-SQ-PTH-14,tools/scratch_query/batches/r1201d/rows/PTH.qb,lint,"unloaded: 5000 200 1143 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-PTH-24,tools/scratch_query/batches/r1201d/rows/PTH.qb,lint,"unloaded: 90 1 1009 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-PTH-24,tools/scratch_query/batches/r1201d/rows/PTH.qb,lint,look: nothing before this look prints what it judges
-SQ-PWG-22,tools/scratch_query/batches/r1201d/rows/PWG.qb,lint,"noise: matches a line every recent boot prints: 6 12:56:06.709] [main/ERROR] [mixin/]: Mixin config imm_ptl.mixins.json does not specify ""minVersion"" property"
-SQ-RING-02,tools/scratch_query/batches/r1201d/rows/RING.qb,lint,"noise: matches a line every recent boot prints: worldgen/worldgen/]: [rings] minecraft:strongholds: not stored for this world and pack, computing (163 ms key)"
-SQ-ROLL-03,tools/scratch_query/batches/r1201d/rows/ROLL.qb,lint,"unloaded: 150 -60 503 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-ROLL-04,tools/scratch_query/batches/r1201d/rows/ROLL.qb,lint,"unloaded: 150 -60 506 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-SB-02,tools/scratch_query/batches/r1201d/rows/SB.qb,lint,"unloaded: 3000 100 3000 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-SPF-22,tools/scratch_query/batches/r1201d/rows/SPF.qb,lint,look: nothing before this look prints what it judges
-SQ-SPF-71,tools/scratch_query/batches/r1201d/rows/SPF.qb,lint,"unloaded: 3000 70 3000 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
+SQ-PWG-22,tools/scratch_query/batches/r1201d/rows/PWG.qb,lint,"noise: matches a line every recent boot prints: 6 14:07:02.992] [main/ERROR] [mixin/]: Mixin config imm_ptl.mixins.json does not specify ""minVersion"" property"
 SQ-SPFX-01b,tools/scratch_query/batches/r1201d/rows/SPFX.qb,lint,noise: matches a line every recent boot prints: nPlugin/]: [compat] Immersive Portals overwrites conform to target visibility (Serene Seasons widens ChunkMap)
-SQ-SV-01,tools/scratch_query/batches/r1201d/rows/SV.qb,lint,"unloaded: 300016 100 300016 (the_end) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-SVA-04,tools/scratch_query/batches/r1201d/rows/SVA.qb,lint,look: nothing before this look prints what it judges
-SQ-TER-02,tools/scratch_query/batches/r1201d/rows/TER.qb,lint,"unloaded: 2144 70 -2592 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-TER-03,tools/scratch_query/batches/r1201d/rows/TER.qb,lint,"unloaded: 2144 70 -2592 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-TER-04,tools/scratch_query/batches/r1201d/rows/TER.qb,lint,"unloaded: 2144 70 -2592 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-TER-05,tools/scratch_query/batches/r1201d/rows/TER.qb,lint,"unloaded: 2144 70 -2592 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-TX-01,tools/scratch_query/batches/r1201d/rows/TX.qb,lint,"unloaded: 0 -60 4000 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
 SQ-W2FP-05,tools/scratch_query/batches/r1203/w2_food_play.qb,lint,verb: sneak is ignored with as=: use `pbot sneak NAME on`
-SQ-W4D-08,tools/scratch_query/batches/r1204/w4_data.qb,lint,"noise: matches a line every recent boot prints: illa: Recipe component key 'ingredients' not found! Valid keys: [ingredients:input_item[], result:output_item]"
-SQ-WCD-04,tools/scratch_query/batches/r1201d/rows/RD.qb,lint,"unloaded: 1500 70 1500 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
+SQ-W4D-08,tools/scratch_query/batches/r1204/w4_data.qb,lint,"noise: matches a line every recent boot prints: illa: Recipe component key 'ingredients' not found! Valid keys: [result:output_item, ingredients:input_item[]]"
 SQ-WCD-04,tools/scratch_query/batches/r1201d/rows/RD.qb,lint,"noise: matches a line every recent boot prints: _biome_rules.js#203: [wild-crops] 69 crop modifiers added, 51 mod modifiers off, 12 biome-file patches removed"
-SQ-WG30-A04 **PASS 2026-10-30**: no mixin or `DistantClip` error; Nether chunk at 24 24 and 8 24: lava 31..24; End chunks at 1208 8 / 1224 24 have no floor at y 47,tools/scratch_query/batches/r1201d/rows/WG30.qb,lint,"unloaded: 1208 47 8 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
 SQ-WG30-C02b,tools/scratch_query/batches/r1201d/rows/SSP.qb,lint,"bot: qa is not spawned here (no spawn before this step, or a restart or remove since)"
-SQ-WG30-C02b,tools/scratch_query/batches/r1201d/rows/SSP.qb,lint,"unloaded: 2144 200 -2592 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-"SQ-WG30-E03 **PARTIAL 2026-10-30**: End line `override minecraft:the_end`, no note for either biome; crystal peaks 1361 (0 0) / 1647 (3000 0), void barrens 906 / 1345, so only one find is nearer than 1,064 / 1,086 (other seed); a 20,000-point `getNoiseBiome` sample of the End (r 20,000) gives crystal peaks 5.28 %, void barrens 7.11 % (model 3.95 / 5.41)",tools/scratch_query/batches/r1201d/rows/WG30.qb,lint,"noise: matches a line every recent boot prints: classloader cpw.mods.modlauncher.TransformingClassLoader@614cbec4 on thread Thread[modloading-worker-0,5,main]"
-"SQ-WG30-E03 **PARTIAL 2026-10-30**: End line `override minecraft:the_end`, no note for either biome; crystal peaks 1361 (0 0) / 1647 (3000 0), void barrens 906 / 1345, so only one find is nearer than 1,064 / 1,086 (other seed); a 20,000-point `getNoiseBiome` sample of the End (r 20,000) gives crystal peaks 5.28 %, void barrens 7.11 % (model 3.95 / 5.41)",tools/scratch_query/batches/r1201d/rows/WG30.qb,lint,"unloaded: 0 70 0 (the_end) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-WGE-01b (A1),tools/scratch_query/batches/r1201d/rows/WGE.qb,lint,"unloaded: 0 70 0 (the_end) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-WGE-02b (A2),tools/scratch_query/batches/r1201d/rows/WGE.qb,lint,"unloaded: 2448 70 -624 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-WGE-09 (A7),tools/scratch_query/batches/r1201d/rows/WGE.qb,lint,"unloaded: 0 70 0 (the_nether) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-WO-01,tools/scratch_query/batches/r1201d/rows/WO.qb,lint,"unloaded: 280 -60 280 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-WO-10,tools/scratch_query/batches/r1201d/rows/WO.qb,lint,"unloaded: 280 -60 280 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-WO-14,tools/scratch_query/batches/r1201d/rows/WO.qb,lint,"unloaded: 280 -60 280 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-WO-27,tools/scratch_query/batches/r1201d/rows/WO.qb,lint,"unloaded: 280 -60 280 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-WO-31,tools/scratch_query/batches/r1201d/rows/WO.qb,lint,"unloaded: 280 -60 280 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-WO-32,tools/scratch_query/batches/r1201d/rows/WO.qb,lint,"unloaded: 280 -60 280 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-WO-33,tools/scratch_query/batches/r1201d/rows/WO.qb,lint,"unloaded: 280 -60 280 (overworld) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-FDB-07,tools/scratch_query/batches/r1201d/rows/RD.qb,mca_off,turns MCA villagers off
-SQ-MT-03,tools/scratch_query/batches/r1203/w1_gameplay.qb,mca_off,turns MCA villagers off
-SQ-PF-13,tools/scratch_query/batches/r1201d/rows/PF.qb,mca_off,turns MCA villagers off
+"SQ-WG30-E03 **PARTIAL 2026-10-30**: End line `override minecraft:the_end`, no note for either biome; crystal peaks 1361 (0 0) / 1647 (3000 0), void barrens 906 / 1345, so only one find is nearer than 1,064 / 1,086 (other seed); a 20,000-point `getNoiseBiome` sample of the End (r 20,000) gives crystal peaks 5.28 %, void barrens 7.11 % (model 3.95 / 5.41)",tools/scratch_query/batches/r1201d/rows/WG30.qb,lint,"noise: matches a line every recent boot prints: classloader cpw.mods.modlauncher.TransformingClassLoader@526893f on thread Thread[modloading-worker-0,5,main]"
 CQ-CC13-03,tools/scratch_query/batches/r1201d/rows/CC13.qb,verdict,INCONCLUSIVE 2026-11-30: 
 CQ-CMP-33,tools/scratch_query/batches/r1201d/rows/CMP.qb,verdict,LOOK 2026-11-28: 
 CQ-CMP-41,tools/scratch_query/batches/r1201d/rows/CMP.qb,verdict,BATCH-FAULT 2026-11-30: owner 2026-11-30: shots were loading screens and a death screen; row must wait for the world and survive the portal trip
@@ -333,22 +109,10 @@ SQ-CMP-45,tools/scratch_query/batches/r1201d/rows/CMP.qb,villager,latest verdict
 SQ-ENC-01,tools/scratch_query/batches/r1201d/rows/SSP.qb,villager,latest verdict PASS
 SQ-ENC-04,tools/scratch_query/batches/r1201d/rows/ENC.qb,villager,latest verdict PASS
 SQ-FTH-35,tools/scratch_query/batches/r1201d/rows/FTH.qb,villager,latest verdict PASS
-SQ-FTH-36,tools/scratch_query/batches/r1201d/rows/FTH.qb,villager,latest verdict FAIL
-SQ-GLD-14,tools/scratch_query/batches/r1201d/rows/GLD.qb,villager,latest verdict PASS
 SQ-HH-1299,tools/scratch_query/batches/r1201d/rows/HH.qb,villager,latest verdict PASS
-SQ-HH-260,tools/scratch_query/batches/r1201d/rows/HH.qb,villager,latest verdict PASS
-SQ-HH-261,tools/scratch_query/batches/r1201d/rows/HH.qb,villager,latest verdict PASS
-SQ-HH-262,tools/scratch_query/batches/r1201d/rows/HH.qb,villager,latest verdict FAIL
-SQ-HH-263,tools/scratch_query/batches/r1201d/rows/HH.qb,villager,latest verdict PASS
 SQ-HH-264,tools/scratch_query/batches/r1201d/rows/HH.qb,villager,latest verdict PASS
 SQ-HH-270,tools/scratch_query/batches/r1201d/rows/HH.qb,villager,latest verdict PASS
-SQ-HH-420,tools/scratch_query/batches/r1201d/rows/HH.qb,villager,latest verdict PASS
-SQ-PWG-59,tools/scratch_query/batches/r1201d/rows/PWG.qb,villager,latest verdict none
 SQ-PWG-60,tools/scratch_query/batches/r1201d/rows/PWG.qb,villager,latest verdict none
 SQ-SALT2-07,tools/scratch_query/batches/r1201d/rows/BBQF.qb,villager,latest verdict PASS
 SQ-SPF-03,tools/scratch_query/batches/r1201d/rows/SPF.qb,villager,latest verdict PASS
-SQ-SVA-03,tools/scratch_query/batches/r1201d/rows/SVA.qb,villager,latest verdict PASS
-SQ-VG-01,tools/scratch_query/batches/r1201d/rows/RD.qb,villager,latest verdict PASS
-SQ-VG-02,tools/scratch_query/batches/r1201d/rows/RD.qb,villager,latest verdict PASS
-SQ-VG-03,tools/scratch_query/batches/r1201d/rows/RD.qb,villager,latest verdict PASS
 SQ-VL-01,tools/scratch_query/batches/r1201d/rows/RD.qb,villager,latest verdict PASS

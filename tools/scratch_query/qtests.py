@@ -987,6 +987,30 @@ def st52():
 	assert 'k = 9' in (srv / 'config/a.toml').read_text() and 'k = 8' in (srv / 'config/gone.toml').read_text()
 
 
+@case('ST-35 a row target comes from the seed list, and a missing one ends the row')
+def st35():
+	import qrun
+	import qtarget
+	out = TMP / 'st35'
+	(out / 'srv/logs').mkdir(parents=True)
+	(out / 'srv/logs/latest.log').write_text('')
+	(out / 'srv/server.properties').write_text('a=1\nlevel-seed=77\n')
+	old, qtarget.STORE = qtarget.STORE, TMP / 'st35_store'
+	try:
+		qtarget.save('77', {'a:b': dict(id='a:b', kind='biome', dim='minecraft:overworld', x=16, z=-32, found='yes'),
+							'a:c': dict(id='a:c', kind='biome', dim='minecraft:overworld', x='', z='', found='no')})
+		sent = []
+		t = qrun.Server(str(out))
+		t.cmd = sent.append
+		row = {'id': 'SQ-X-1', 'title': 't', 'line': 1, 'meta': {'target': 'a:b'}, 'steps': [('cmd', 'tp {TX} {TZ+1}', 0)]}
+		qrun.run_row(t, row, str(out / 'res'))
+		assert sent == ['execute in minecraft:overworld run forceload add 16 -32', 'tp 16 -31'], sent
+		row['meta']['target'] = 'a:c'
+		assert qrun.run_row(t, row, str(out / 'res'))['result'] == 'INCONCLUSIVE'
+	finally:
+		qtarget.STORE = old
+
+
 def main():
 	try:
 		for name, ok, why in results:

@@ -1,0 +1,66 @@
+# Live check of the Creative Devtools and perfBot verbs of generators-and-tests #33, #37, #38, #51 (plan_scratch_testing step 3)
+
+## SQ-TX-40 | sleep, wake and trades on a Minecraft Comes Alive villager
+@group B
+@pass the villager sleeps in the bed, has "slept recently", wakes, lists its trades
+> forceload add 0 0
+> fill -3 199 -3 8 199 8 minecraft:stone
+> fill -3 200 -3 8 204 8 minecraft:air
+> setblock 2 200 2 minecraft:red_bed[part=foot,facing=east]
+> setblock 3 200 2 minecraft:red_bed[part=head,facing=east]
+> setblock 5 200 5 minecraft:lectern
+> summon mca:male_villager 1 200 1 {Tags:["tx40"],VillagerData:{profession:"minecraft:librarian",level:2,type:"minecraft:plains"},Xp:20}
+> cdevtest waitcount @e[tag=tx40] 1 1 100
+waitlog verb=waitcount end=ok 20
+> cdevtest sleep @e[tag=tx40] 3 200 2
+> data get entity @e[tag=tx40,limit=1] Brain
+> cdevtest wake @e[tag=tx40]
+> cdevtest trades @e[tag=tx40]
+expect verb=sleep .*sleeping=true
+expect last_slept
+expect verb=wake .*was=true sleeping=false
+expect verb=trades .*offers=[1-9]
+
+## SQ-TX-41 | a farming chore for a Minecraft Comes Alive villager
+@group B
+@pass the chore is taken and dropped
+> forceload add 0 0
+> fill -3 199 -3 8 199 8 minecraft:stone
+> summon mca:male_villager 1 200 1 {Tags:["tx41"]}
+> pbot spawn tx41b 2 201 4
+> cdevtest chore @e[tag=tx41] harvest as=tx41b
+> cdevtest chore @e[tag=tx41] none
+expect verb=chore .*chore=HARVEST
+expect verb=chore .*chore=NONE
+
+## SQ-TX-42 | lootroll and waituntil
+@group B
+@pass counts by item; the wait ends ok when the block comes and timeout when it does not
+> forceload add 0 0
+> cdevtest lootroll minecraft:chests/village/village_weaponsmith 200
+> setblock 0 210 0 minecraft:air
+> cdevtest waituntil 0 210 0 minecraft:oak_stairs[facing=north] 200
+> setblock 0 210 0 minecraft:oak_stairs[facing=north]
+> cdevtest waituntil 0 210 0 minecraft:stone 20
+waitlog verb=waituntil end=timeout 20
+expect verb=lootroll .*rolls=200 .*items=
+expect verb=waituntil end=ok
+
+## SQ-TX-43 | bot answers teleports and empties a bucket against a block
+@group B
+@pass the bot's position updates after a teleport, the bucket places water
+> forceload add 0 0
+> fill -3 199 -3 8 199 8 minecraft:stone
+> fill -3 200 -3 8 204 8 minecraft:air
+> pbot spawn tx43b 2 200 4
+> gamemode survival tx43b
+> tp tx43b 4 200 4
+> pbot ack tx43b off
+> pbot ack tx43b on
+> pbot inv tx43b set 0 minecraft:water_bucket
+> pbot inv tx43b select 0
+> pbot use tx43b 5 199 5 up
+> cdevtest state 5 200 5
+expect verb=pbot.ack .*ack=true
+expect state="?minecraft:water
+reject tx43b lost connection

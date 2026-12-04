@@ -9,8 +9,8 @@ Issues (one line per row and issue):
   lint       an error of the batch lint, or a likely fault (qprescreen.py)
   mca_off    the row turns Minecraft Comes Alive's villagers off, so it does not test the pack
   villager   the row summons or selects minecraft:villager, which MCA replaces: check that it still tests something
-  empty      latest verdict PASS, but a command found no entity or an unloaded position and no check expects that: read the
-             log, many are harmless cleanup
+  empty      latest verdict PASS, but a command found no entity or an unloaded position and no check expects that, and
+             cleanup of things the row had not made yet does not account for it: read the log
 Superseded and draft rows are left out.
 """
 import csv
@@ -33,6 +33,21 @@ import qrun  # noqa: E402
 
 OPEN = ("BATCH-FAULT", "HARNESS", "INCONCLUSIVE", "CRASH", "LOOK")
 NOTHING = re.compile(r"No entity was found|That position is not loaded")
+
+
+def early_cleanup(steps):
+	"""Cleanup commands that may find nothing: they name no mob or tag the row summoned before them."""
+	made, n = set(), 0
+	for word, arg, _ in steps:
+		if word.split(":")[-1] != "cmd":
+			continue
+		m = re.search(r"\bsummon (\S+)", arg)
+		if m:
+			made |= {m.group(1).split(":")[-1]} | set(re.findall(r'"(\w+)"', arg))
+		if re.match(r"/?(execute .*run )?(kill|effect clear|clear|tag \S+ remove|forceload remove|pbot remove)\b", arg):
+			names = {k for t in re.findall(r"type=!?#?(?:\w+:)?(\w+)|tag=(\w+)", arg) for k in t if k}
+			n += not names & made
+	return n
 
 
 def log_of(d):
@@ -70,7 +85,7 @@ def issues(files):
 				out.append((rid, f, "villager", "latest verdict %s" % d.get("verdict", "none")))
 			if d.get("verdict") == "PASS" and not NOTHING.search(text.replace("\\", "")):
 				n = len(NOTHING.findall(log_of(d)))
-				if n:
+				if n > early_cleanup(r["steps"]):
 					out.append((rid, f, "empty", "%d command(s) found nothing" % n))
 	return sorted(set(out), key=lambda x: (x[2], x[0]))
 

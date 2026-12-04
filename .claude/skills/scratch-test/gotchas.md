@@ -626,6 +626,8 @@ the removed `feature_writeup/testing/scratch_queue.md` under "World groups" (git
 
 ## Worldgen and structures
 
+- `/dumpall` (its trade dump) queues hundreds of treasure-map searches in Async Locator's one thread; a later `/locate` waits
+  behind them for many minutes. Restart the server between the dump and any locate (r1204t).
 - `/place feature` of a feature with a rarity filter (1 in 10) prints "Failed to place feature" most tries: repeat it 40 times, not 10
   (SQ-SALT-04, r1204c).
 - A boot that reads the shipped biome solver cache logs only `inputs unchanged, reusing the last solve (disk)`: no `override` or note

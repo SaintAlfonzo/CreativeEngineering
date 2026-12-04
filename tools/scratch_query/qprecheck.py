@@ -393,7 +393,8 @@ BOT_USE = re.compile(r"\bas=(\w+)|\bpbot (?!spawn\b|list\b|census\b|status\b|rem
 					 r"^(?:tp|teleport|give|clear|effect give|item replace entity) (\w+)\b|"
 					 r"\bexecute (?:.* )?(?:at|as) (\w+)\b")
 READS = re.compile(r"cdevtest|data get|locate|\bsay\b|\brun (say|data get)|pbot (inv|status|use|eat|interact|attack)|list|"
-				   r"dump|structure|time query|seed|place")
+				   r"dump|structure|time query|seed|place|forge tps|ccaltime|^(give|enchant|setblock) |\bz[a-z]+\d* |"
+				   r"^execute (?!.* run ).*\b(if|unless) ")
 
 
 def lint(rows, all_rows, path, client=False, full=()):
@@ -484,7 +485,7 @@ def lint(rows, all_rows, path, client=False, full=()):
 				for ns in {m.group(1)} & gone if m else ():
 					f("W", "modset", "%s is not in mod set %s" % (ns, spec))
 			elif w == "look":
-				if not printed and not is_client:
+				if not printed and not is_client and not re.search(r"rows/SQ-|client", a):   # another row's log, a client look
 					f("W", "look", "nothing before this look prints what it judges")
 			if w in CHECKS + ("waitlog", "capture"):
 				printed = True

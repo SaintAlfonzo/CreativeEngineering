@@ -602,6 +602,17 @@ def run_row(t, row, res, checks=None):
 	# a waitlog whose pattern an earlier waitlog of this row already matched waits for one more matching line, not the
 	# old one (judge-14, r1118 SQ-EF-01: the second "waitlog Task finished" hit the first Chunky task's line at once)
 	wl_seen = {}
+	if row.get("meta", {}).get("target"):
+		import qtarget
+		tid = row["meta"]["target"].split()[0]
+		at = qtarget.find(qtarget.seed_of(getattr(t, "out", "")), tid) if getattr(t, "out", "") else None
+		if at is None:
+			why = f"no stored place for {tid} in this seed (qtarget.py census)"
+			checks.append({"step": "target", "arg": tid, "ok": False, "detail": why})
+			return {"result": "INCONCLUSIVE", "fails": [why], "looks": [], "shots": [], "title": row["title"], "lines": 0,
+					"at": time.strftime("%Y-%m-%d %H:%M:%S"), "started": t0, "ended": time.time()}
+		VARS.update(TX=str(at[0]), TZ=str(at[1]), TDIM=at[2])
+		t.cmd(f"execute in {at[2]} run forceload add {at[0]} {at[1]}")
 	pre, edits = [], []   # restart (A2): the segment before each restart; edit lines queued for the next restart
 	for word, arg, pace in row["steps"]:
 		watch_check(t)

@@ -227,7 +227,7 @@ def lint_rows(rows, all_rows, client=False, vars0=None, logs=None, perrors=()):
 				for m in VAR_RX.finditer(a):
 					v = m.group(1)
 					base = re.sub(r"\d+$", "", v)
-					if v in captured or v in vars0 or base in captured:
+					if v in captured or v in vars0 or base in captured or (v in ("TX", "TZ", "TDIM") and "target" in meta):
 						continue
 					where = cap_where.get(v) or cap_where.get(base)
 					if where is None:
