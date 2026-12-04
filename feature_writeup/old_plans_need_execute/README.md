@@ -21,11 +21,7 @@ Columns: open rows = rows of the plan (by `plan` field, now or before the 2026-1
 | [plan_bugfix_r1118.md](plan_bugfix_r1118.md) | 7 | 2026-11-28 | - |
 | [plan_cb_publish.md](plan_cb_publish.md) | 4 | 2026-11-28 | `creativebrewing/publish #9` |
 | [plan_cd_namespace.md](plan_cd_namespace.md) | 8 | 2026-11-28 | - |
-| [plan_combined_bugfixes.md](plan_combined_bugfixes.md) | 0 | - | - |
-| [plan_combined_common.md](plan_combined_common.md) | 0 | - | - |
-| [plan_combined_compat.md](plan_combined_compat.md) | 0 | - | - |
 | [plan_combined_other_jars.md](plan_combined_other_jars.md) | 145 | 2026-12-01 | 145 rows (`todo.py find --plan plan_combined_other_jars.md`) |
-| [plan_combined_rp.md](plan_combined_rp.md) | 0 | - | - |
 | [plan_corpses.md](plan_corpses.md) | 8 | 2026-11-30 | `corpses #9` |
 | [plan_creative_delight.md](plan_creative_delight.md) | 7 | 2026-11-28 | 7 rows (`todo.py find --plan plan_creative_delight.md`) |
 | [plan_creative_flesh.md](plan_creative_flesh.md) | 25 | 2026-12-01 | 25 rows (`todo.py find --plan plan_creative_flesh.md`) |
@@ -79,7 +75,6 @@ Columns: open rows = rows of the plan (by `plan` field, now or before the 2026-1
 | [plan_unblocked_batch_1121.md](plan_unblocked_batch_1121.md) | 21 | 2026-12-01 | - |
 | [plan_visceral_heap.md](plan_visceral_heap.md) | 0 | - | - |
 | [plan_wave1_rebuild.md](plan_wave1_rebuild.md) | 7 | 2026-12-01 | 7 rows (`todo.py find --plan plan_wave1_rebuild.md`) |
-| [plan_wave1_update.md](plan_wave1_update.md) | 38 | 2026-12-01 | - |
 | [plan_wave2_publish.md](plan_wave2_publish.md) | 3 | 2026-11-29 | 10 rows (`todo.py find --plan plan_wave2_publish.md`) |
 | [plan_wood_bucket_batch_1121.md](plan_wood_bucket_batch_1121.md) | 13 | 2026-12-01 | 13 rows (`todo.py find --plan plan_wood_bucket_batch_1121.md`) |
 | [plan_worldgen_edit.md](plan_worldgen_edit.md) | 0 | 2026-11-28 | - |

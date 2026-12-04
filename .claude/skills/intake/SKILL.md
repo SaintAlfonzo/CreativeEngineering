@@ -1,6 +1,6 @@
 ---
 name: intake
-description: Turn owner notes (todo/scratchpad.md blocks, "owner notes" sections, scratch run findings) into TODO rows, plus a small plan or design doc only when the work needs one - split, classify, ask open items before building, record rulings. Use whenever owner notes become rows, a plan_*.md or a design_*.md.
+description: Turn owner notes (todo/scratchpad.md blocks, "owner notes" sections, scratch run findings) into TODO rows, plus a plan or design doc only when the work needs one - split, classify, ask open items before building, record rulings. Use whenever owner notes become rows, a plan_*.md or a design_*.md.
 ---
 
 # Design intake
@@ -9,8 +9,8 @@ Why: owner decisions are collected before an agent builds, not after (plan_proce
 about 6 owner reversals in the 2026-11-10 to 2026-11-16 week). Measure: owner reversals per plan.
 
 What gets written (doc types: [layout.md](../../../feature_writeup/todo/layout.md)): every item that becomes work is a
-TODO row. A single change gets only its row. Work with an order or spanning several sessions also gets a small plan
-(`feature_writeup/todo/templates/small_plan.md`); a medium or large feature with many decisions gets a design doc
+TODO row. A single change gets only its row. Work with an order or spanning several sessions also gets a plan
+(`feature_writeup/todo/templates/plan.md`), or joins the batch's existing one; a medium or large feature with many decisions gets a design doc
 (`templates/design_doc.md`) before code is written.
 
 ## 1. Split
@@ -39,10 +39,12 @@ Premise checks catch "already done" and "works differently than assumed". Grep t
   current state (`tools/client_capture/run_captures.py`, client_capture.md), or a mock in the session scratchpad.
   Textures follow the CLAUDE.md texture rule: never drawn or generated; ask for source and palette.
 - Items independent of the open ones may be built meanwhile.
+- Questions the owner will answer later go in the plan's decisions doc (`plan_<name>_decisions.md`, from
+  `templates/decisions.md`), nowhere else. Delete each item there when it is answered, and the file when it is empty.
 
 ## 4. Record
 
-Rulings go in the design doc's Decision log; with no design doc, in the row's `decisions` field as
+Rulings go in the plan's Owner rulings table (or the design doc's Decision log); with neither, in the row's `decisions` field as
 `<ruling> (owner, YYYY-MM-DD)`. A design doc's log uses this table:
 
 | # | Item (owner's words) | Class | Ruling | Date | Source |

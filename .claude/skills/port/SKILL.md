@@ -33,7 +33,7 @@ Models: [veggies_delight.md](../../../feature_writeup/veggies_delight.md) 4.1 (f
    path; FD effect suppliers resolved too early. 1.21 NeoForge: also result/ingredient format, data components.
 6. **Build**: `./gradlew :<mod>:build --offline`, logic tests in a javac harness, then `:<mod>:installToMods`
    only with the game closed. Live checks go in the TODO row's `tests` field; a scratch run only when the owner asks
-   (skill `scratch-test`). A port that spans sessions gets a small plan of row ids
+   (skill `scratch-test`). A port that spans sessions gets a plan of row ids
    ([layout.md](../../../feature_writeup/todo/layout.md)), never a copy of the rows.
 7. **Integrate** the fold-in steps of the report; then the `add-mod` docs steps (sides, dumps, changelog).
    Same-behavior ports get no changelog bullet; new content does.

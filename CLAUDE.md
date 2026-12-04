@@ -5,9 +5,10 @@ Forge 1.19.2 modpack (KubeJS + in-tree Java mods). Repo root is the ATLauncher i
 **Subsystem notes:** [table of contents](feature_writeup/agent_notes/README.md) (layout, mechanics, gotchas, crash
 causes). Before changing a subsystem, grep the table of contents for it and read the linked notes.
 
-**Process (2026-12-01):** every change is one row in `feature_writeup/todo/todo.csv` (via `tools/todo.py`); a plan is
-only a small status file or a design doc, made for ordered or multi-session work. Writeups, test lists and the
-changelog bullet update at plan or feature finish. Live checks are writeup tests plus the row's `tests` tier (no
+**Process (2026-12-01):** every change is one row in `feature_writeup/todo/todo.csv` (via `tools/todo.py`); ordered
+or multi-session work gets one plan doc, the running record several agents may add to. Its open questions go only in
+`plan_<name>_decisions.md`, which shrinks with each answer and is deleted when empty (owner, 2026-12-04). Writeups, test
+lists and the changelog bullet update at plan or feature finish. Live checks are writeup tests plus the row's `tests` tier (no
 scratch queue); UI and tooltip checks also go in `feature_writeup/testing/user_checks.md`. Every new or altered texture
 gets a `sources.csv` row.
 

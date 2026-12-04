@@ -5,7 +5,7 @@
 Files: feature_writeup/plan_*.md and design_*.md. Creation date: the commit that added the file, or today when
 untracked. A file whose head (first 10 lines) carries the `**Superseded by` marker is a kept record and is skipped.
   - created after 2026-11-16 up to 2026-12-01: needs an "Owner rulings" table (skill `intake`).
-  - created after 2026-12-01: needs a `**Type:**` line (small plan or design doc, from todo/templates/); a design doc
+  - created after 2026-12-01: needs a `**Type:**` line (plan, decisions doc or design doc, from todo/templates/); a design doc
     needs a decision log; no file copies TODO row text (a row's `change` of 40 or more characters, verbatim): link
     the row id instead.
 Usage: python3 tools/plan_lint.py
@@ -22,7 +22,7 @@ SINCE = '2026-11-16'
 SLIM = '2026-12-01'
 RULINGS_RE = re.compile(r'^#+ .*owner rulings|^\|[^\n]*\bruling\b', re.I | re.M)
 SUPERSEDED_RE = re.compile(r'\*\*Superseded by\b')
-TYPE_RE = re.compile(r'^\*\*Type:\*\* *(small plan|design doc)\b', re.I | re.M)
+TYPE_RE = re.compile(r'^\*\*Type:\*\* *(small plan|plan|decisions doc|design doc)\b', re.I | re.M)
 LOG_RE = re.compile(r'^#+ .*decision log', re.I | re.M)
 MIN_COPY = 40
 
