@@ -1,0 +1,717 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+# Food and farming plan (2026-12-04)
+
+**Type:** plan ([layout.md](todo/layout.md) type b). The one running record for food, cooking, farming and Creative
+Delight. Row status and text stay in `todo.csv`.
+
+Rows: `python3 tools/todo.py find --plan plan_food_farming.md --open`. Open decisions:
+[plan_food_farming_decisions.md](plan_food_farming_decisions.md).
+
+**Not in this plan:** everything Raspberry Pie (food values, diversity, the Diet Log, its publish; the Food Tuning family).
+Its rulings, the ones in the 1.3.1 plan included, go to a later merged Raspberry Pie plan (owner, 2026-12-04). Alcohol, and
+the food rows that [plan_1.3.1.md](plan_1.3.1.md) owns, stay where they are.
+
+**Testing rows** are here only when an older plan named them; the rest are found by family. They need runs, not work.
+
+**Ruling ids** are the old ids with a prefix per source plan: `R12` of the food batch is `FB-R12`. Rulings of the dated fix
+plans not listed in section 4 are in their rows' `decisions` field.
+
+## 1. Order
+
+186 rows are not built or not finished. The order is an agent default.
+
+| Step | Work | Rows | Waits on |
+|---|---|---|---|
+| 1 | Bugs and failed tests (section 2.1) | 6 bug rows, plus failures on built rows | nothing |
+| 2 | Rows with no open question (1.1), by subject from the top | 81 | nothing |
+| 3 | Rows with an open question (1.2) | 61 | the decisions doc |
+| 4 | Rows waiting on art or a palette (1.3) | 20 | owner |
+| - | Pinned (section 6) | 18 | owner |
+
+### 1.1 No open question
+
+Read the row first: some old rows are short notes.
+
+| Subject | Rows |
+|---|---|
+| Baking and sweets | `baking/baked-goods #1`, `#4`, `#5`, `#6`, `#7`, `#8`, `#10`, `#13`, `#14`, `#17`, `#34`, `#38`; `baking/sweets #1`, `#2`, `#4`, `#7`; `breads-and-dough #1`, `#2`; `cakes-and-pies #1`; `dishes/jams #3`; `merges/baking #1` |
+| Dishes and ingredients | `dishes/meals #6`, `#10`, `#13`, `#35`, `#37`, `#61`; `dishes/pickles-and-ferments #2`, `#9`; `meals #70`; `merges/dishes #5`, `#8`, `#15`; `pickles-and-ferments #18`, `#19` |
+| Drinks and drugs | `drinks #19`; `food/drinks #7`, `#18` |
+| Farming | `farming/crops #3`, `#22`, `#50`; `farming/wild-crops #4`, `#10`; `flowers #7`; `fruit #5`; `trees #8`, `#9`; `wild-flowers #2` |
+| Hearth and Harvest | `largecontent/mod-additions #61`, `#64`, `#73` |
+| Hostile Delight | `largecontent/mod-additions #43`, `#44`, `#45`, `#50` |
+| Vintage Delight, mod updates | `ports/vintageport #6` |
+| Kitchen, oven, cans | `canning #23`; `cans/canning #10`, `#19`, `#20`; `cooking/oven #6`, `#7`; `kitchen #42`, `#43` |
+| Seasoning, placeable food, textures | `food/placeable #2`, `#3`, `#4`, `#7`; `food/seasoning #5`, `#19`; `placeable-food #2`, `#3`; `seasoning #29`; `textures/food #5` |
+| Creative Delight | `creative-delight-members #3`; `creativedelight/framework #4`, `#6`, `#11`; `creativedelight/members #2`, `#45`, `#53` |
+
+### 1.2 Open question
+
+The id in brackets is the question in the decisions doc; "1.3.1" means it is asked in the 1.3.1 decisions doc.
+
+| Subject | Rows |
+|---|---|
+| Baking and sweets | `cakes-and-pies #2` (BK1) |
+| Dishes and ingredients | `dairy-fats-and-batter #2` (1.3.1); `dish-merges #1` (DI1); `dishes/ingredients #22` (DI4); `dishes/ingredients #30` (DI5); `dishes/ingredients #31` (DI2); `dishes/ingredients #37` (DI3); `dishes/meals #14` (DI10); `dishes/meals #15` (DI13); `dishes/meals #20` (DI7); `dishes/meals #21` (DI8); `dishes/meals #24` (DI11); `dishes/meals #29` (DI9); `dishes/meals #66` (DI12); `dishes/ocean #10` (OC3); `dishes/ocean #13` (OC1); `dishes/ocean #6` (OC2); `dishes/pickles-and-ferments #5` (PK1); `ingredients #45` (DI6); `meals #68` (DI14); `merges/dishes #10` (DI1); `merges/dishes #13` (DI1); `merges/dishes #16` (DI15); `ocean-foods #1` (OC1); `pizza-pasta-and-pancakes #1` (BK2) |
+| Drinks and drugs | `food/drinks #11` (DR1); `food/drugs #1` (DR2) |
+| Farming | `farming/composting #2` (FM9); `farming/composting #7` (FM10); `farming/composting #8` (FM11); `farming/crops #10` (FM4); `farming/crops #14` (FM6); `farming/crops #16` (FM8); `farming/crops #25` (FM5); `farming/crops #26` (FM7); `farming/crops #43` (FM2); `farming/crops #44` (FM1); `farming/crops #45` (FM3); `farming/crops #56` (1.3.1); `farming/wild-crops #1` (FM12); `farming/wild-crops #2` (FM13); `farming/wild-crops #3` (WC1); `mobs/bees #2` (FM16); `wild-crops #12` (FM15); `wild-crops #13` (FM14) |
+| Hearth and Harvest | `largecontent/mod-additions #55` (HH2); `largecontent/mod-additions #57` (HH3); `largecontent/mod-additions #59` (HH1) |
+| Hostile Delight | `largecontent/mod-additions #51` (HD1); `largecontent/mod-additions #6` (HD3, HD4) |
+| Kitchen, oven, cans | `cans/canning #1` (CK2); `cans/canning #8` (CK3); `cooking/kitchen #11` (CK4); `cooking/oven #2` (CK1); `oven #8` (CK5) |
+| Seasoning, placeable food, textures | `food/seasoning #12` (SE1); `food/seasoning #22` (SE2); `food/seasoning #23` (SE3) |
+| Creative Delight | `creativedelight/framework #5` (CD3); `creativedelight/members #34` (CD1); `creativedelight/members #6` (CD2) |
+
+### 1.3 Waiting on owner art or a palette
+
+Parts of some rows can be built before the art arrives. The list of missing art is
+[art_needed_2026-11-22.csv](texture_sources/art_needed_2026-11-22.csv).
+
+| Subject | Rows |
+|---|---|
+| Baking and sweets | `baking/baked-goods #2`, `#12`; `sweets #10` |
+| Dishes and ingredients | `dishes/ingredients #9`, `#39`; `dishes/meals #33`; `dishes/pickles-and-ferments #16` |
+| Drinks and drugs | `food/drugs #2` |
+| Farming | `farming/crops #33`, `#46`; `mobs/nests #3` |
+| Hearth and Harvest | `hearth-and-harvest #1` |
+| Kitchen, oven, cans | `textures/food #1` |
+| Seasoning, placeable food, textures | `food-textures #1`; `food/seasoning #20`; `textures/food #2`, `#6`, `#9`, `#11`; `textures/merges #10` |
+
+## 2. Holes
+
+### 2.1 Bugs and failed tests
+
+| Row | Test | What is wrong |
+|---|---|---|
+| `cooking/kitchen #35` | none | A knife picked up from a cutting board disappears |
+| `hostile-delight #4` | SQ-W4D-08 | Two roll recipes fail to load; the Guardian Roll recipe of `largecontent/mod-additions #50` replaces one |
+| `hostile-delight #5` | SQ-W3G-06 | Instant Damage with Collapsing takes 9 health, 6 expected |
+| `wild-crops #14` | SQ-W3D-13 | Five biomes have no wild crops (question WC1) |
+| `creativedelight/members #1`, `#37` | SQ-VTD8-03 | A batch gave 5 pickles, 15 wanted |
+| `watering-and-soil #1` | SQ-HH-1608 | The iron watering can misses the clicked column |
+| `largecontent/mod-additions #21` | RSP-02 | Wrong number of recipes (last seen 2026-11-28) |
+| `largecontent/mod-additions #28` | SQ-EDL-03 | Void pepper spread once in 30 ticks or not at all; run it again before a fix |
+| `largecontent/mod-additions #71` | SQ-HH-307 | Wild mums: 3 found, 8 expected |
+| `mod-updates #1` | SQ-LGM-07 | Omurice drops both the block and the bowl |
+| `hearth-and-harvest #8` | none | Crow nests are in about 1 in 10 forest chunks; the ruling is 1 in 6 (HC-N2). The suspected item duplication was not reproduced |
+| `mod-updates #5` | SQ-ROLL-11 | The game is right (MR-3: the golden roll is always edible). Correct ROLL-25 in roll_delight.md and the test |
+
+Not product bugs: SQ-DNR-E-02 (`creativedelight/framework #3`, the search for an End House timed out) and SQ-VTD9-01
+(`ports/vintageport #14`, the test needs a rewrite).
+
+### 2.2 Rulings that replaced each other
+
+| Subject | Standing ruling |
+|---|---|
+| Guardian Soup | Removed (2026-11-25), not built as in OR-D13 |
+| Cake paste | Removed (2026-11-28). Waffles keep their route: hammered or pressed dough |
+| Kebab Wrap and Sandwich | Dropped (MR-4) and removed; `dishes/meals #47` and `#48` closed |
+| Vinegar | 3 apple mash or apple jam, mushrooms as the enzyme (SF-R9) |
+| Sushi medleys | Pinned, after "execute" the same day |
+| Scythes | Pinned (2026-11-24) |
+
+### 2.3 Rows that overlap
+
+Build these together, or fold one into the other.
+
+- Burgers: `dish-merges #1`, `merges/dishes #10`, `#13`.
+- Watering can textures: `farming/crops #33`, `#46`.
+- Butter: `dishes/ingredients #15`, `#42`.
+- Cheese aging: `dishes/ingredients #9`, `pickles-and-ferments #19`.
+- Fugu and Toxin: `dishes/ocean #13`, `ocean-foods #1`.
+
+## 3. Constraints
+
+- All food code goes into Creative Delight, in the folder of the mod it changes.
+- Food values follow the food families; a dish gets its own value only by ruling. Value passes belong to Raspberry Pie.
+- Textures come from the owner or human art (texture rule in CLAUDE.md).
+
+How built features work: [creative_delight.md](creative_delight.md), [food.md](food.md), [food_families.md](food_families.md),
+[oven.md](oven.md), [crops.md](crops.md), [seasonings.md](seasonings.md), [hearth_and_harvest.md](hearth_and_harvest.md),
+[hostile_delight.md](hostile_delight.md).
+
+## 4. Owner rulings
+
+Copied from the old plans; built and unbuilt alike. Class and source columns are left out.
+
+### 4.1 Food batch 2026-11-19
+
+From [plan_food_batch_1119.md](old_plans_need_execute/plan_food_batch_1119.md).
+
+- **FB-R1**: `dishes/meals #27` Tropical Pizza "needs to be added, use cheese pizza texture, pineapple slices and cooked
+  bacon" -> New pizza block like Vintage's cheese pizza, textures copied from it; recipe top row pineapple slice, cooked
+  bacon, pineapple slice, then 3 cheese, then dough, tomato sauce, dough (2026-11-19)
+- **FB-R2**: `dishes/meals #5` "4 servings x 2 (add recraft from 8 slices too)" -> All 5 pizzas (cheese, meat, vegan,
+  Supreme, Tropical): 4 bites, each bite cut gives 2 slices; knife cut and loot give 8; 8 slices in a ring recraft one;
+  the 2x2 recrafts are removed (2026-11-19)
+- **FB-R3**: `food/seasoning #3` "+2 saturation for now" -> The mechanic is renamed **Flavor** everywhere (player text,
+  docs, code, NBT, config). Two kinds: **Seasoning** (a dust) and **Sauce**. Every flavor except Grilled gives +2
+  saturation (replaces its nutrition/heal value). Grilled adds configurable flavor slots (default 2). Pairs garlic +
+  onion, salt + pepper, sugar + ghost pepper give 5 saturation together (an extra 0.5 per flavor) when both are on an
+  eligible food (2026-11-19)
+- **FB-R4**: Flavor rename: old seasoned foods -> Dropped: no read of the old `Seasonings` NBT key; pre-rename seasoned
+  foods become plain food (2026-11-19)
+- **FB-R5**: Sauces from existing items -> New sauce flavors: End's Delight chorus sauce, Hostile Delight glowing sauce
+  and ardent sauce, Vintage relish. The three Barbeque's Delight sauces are sauces. Tomato sauce and apple sauce are not
+  (2026-11-19)
+- **FB-R6**: Seasoning items -> Current items stay seasonings for now (whole onion, garlic). New milled powders: onion
+  powder, garlic powder, ghost pepper powder (separate from Barbeque's chili powder). Textures: palette swap of the
+  Barbeque's Delight chili powder sprite, palette from each crop's sprite, owner confirms the palettes (2026-11-19)
+- **FB-R7**: Pepper powder source -> Stays trade-only (butcher) for now; sources belong to `food/seasoning #12`
+  (2026-11-19)
+- **FB-R8**: `baking/baked-goods #19` "double the main filling" -> Brewin' quiches (meat, fungus, greens) take 2
+  filling; zucchini quiche stays at 2 cooked zucchini (counts as doubled; the oven recipe has 6 slots) (2026-11-19)
+- **FB-R9**: `baking/baked-goods #21` "skip retexture for now" -> This batch: renames (Lasagna Pan -> Lasagna, Horror
+  Lasagna -> Crimson Lasagna) and cheese rules only (Lasagna: milk -> any cheese except Scarlet; Crimson: Scarlet
+  cheese). Recipes stay in the cooking pot; the oven move waits for the baking dish (`baking/baked-goods #30`)
+  (2026-11-19)
+- **FB-R10**: `dishes/meals #54` "does removed onion soup have a placed model? if not, remove this item" -> Plain onion
+  soup never existed on 1.19.2 (FD 1.2.4 has none); Display Delight registers an orphan `displaydelight:onion_soup`
+  block whose source food is missing. Remove the orphan block; creamy onion soup is already placeable
+  (`displaydelight:bnc_creamy_onion_soup`), so the row closes after a check (2026-11-19)
+- **FB-R11**: `food/drinks #14` warm drinks family -> No warm drinks family existed. New family `drink/warm`, tea-like
+  values (1 hunger, 0.2, always drinkable, stack 32, bottle back), own effects kept; members hot cocoa, strong hot cocoa
+  (Respite), Farmer's Delight apple cider (leaves `drink/soda`) (2026-11-19)
+- **FB-R12**: `dishes/ingredients #10` scope -> All four parts this batch: blubber drop and cut to fat; whale oil item
+  and fluid; animal fat cooks into cooking oil; seed oil and fish oil. Blubber drops from the Alex's Mobs cachalot whale
+  only (2026-11-19)
+- **FB-R13**: `dishes/meals #45` other milk-as-cheese recipes -> Also convert: Farmer's Delight sweet berry cheesecake,
+  More Delight creamy pastas (chicken cuts, ham, and the Veggies compat copies), Brewin' fiery fondue pot. Mashed
+  potatoes keep milk. "Adjust output food values to compensate" for the dearer input (2026-11-19)
+- **FB-R14**: `dishes/pickles-and-ferments #14` pickled garlic -> A new pickled garlic item, later, on its own row;
+  zucchini and cucumber "pickle into pickles, not a new item" (already true, check only) (2026-11-19)
+- **FB-R15**: `dishes/ingredients #40` seed values -> 0.5 hunger = 1 nutrition point. Sunflower seeds and corn kernels:
+  1 nutrition, 0.5 saturation points (modifier 0.25). Pumpkin, oat, mixed seeds: 1 nutrition, 0 saturation. Usable in
+  recipes like trail mix that need a seed for an edible food (an edible-seed tag) (2026-11-19)
+- **FB-R16**: `food/types-and-tuning #6` eggs -> `#forge:eggs` already holds turtle and parrot eggs. Switch Create echo
+  cake base and Create Factory cake paste to any egg. Fried egg stays vanilla egg (turtle has its own); dread nog keeps
+  the turtle egg (2026-11-19) **The cake paste part is moot: cake paste is removed (`breads-and-dough #1`,
+  2026-11-28).**
+- **FB-R17**: `dishes/ingredients #33` "veggie list for veggie pasta is good, ensure green bell pepper slice is usable"
+  -> Keep `#creativedelight:veggie_noodle_veg`, add `rusticdelight:bell_pepper_slice_green`; rename Cucumber Dough (and
+  its block) to Veggie Dough. Recolor texture not in this batch (2026-11-19)
+- **FB-R18**: `dishes/meals #5` "eating a pizza from the block gives 2 slices as items" -> Right-click on a placed pizza
+  without a knife takes a bite off and gives 2 slice items (no direct eating), for all 5 pizzas (2026-11-19)
+- **FB-R19**: `dishes/ingredients #10` "any raw fish and any standard seed can be processed into oils" -> Any raw fish
+  -> fish oil; any standard seed (`#forge:seeds`) -> seed oil (cooking oil) (2026-11-19)
+- **FB-R20**: A2 Grilled -> Accepted as written: Grilled's flavor slots replace its +2 saturation (2026-11-19)
+- **FB-R21**: A3 "compensate" -> Accepted as written: re-derive the outputs' values upward from the new ingredients
+  (2026-11-19)
+- **FB-R22**: A4 blubber cut -> Accepted as written: a knife cuts a blubber into 2 animal fat (2026-11-19)
+- **FB-R23**: A5 Tropical Pizza id -> Accepted as written: the id is in the Vintage member's namespace
+  (`vintagedelight:`) (2026-11-19)
+- **FB-R24**: Wave E powder textures -> Run `textureswapper/palette_swap.py` on the Barbeque's Delight chili powder
+  sprite with each crop's own sprite palette (onion, garlic, ghost pepper); no further confirm (2026-11-19)
+- **FB-R25**: `baking/baked-goods #20` pizza value -> A whole pizza is worth 1.5 x its old value; slices, diversity and
+  dependent values are updated to match (owner, 2026-11-22)
+- **FB-R26**: Flavor leftovers and sugar pair (`food/seasoning #3`) -> Build now: sugar foods for the sugar + ghost
+  pepper pair (the agent picks desserts and lists them for review); seasoning leftovers (dill, cream and onion, ice
+  cubes, placeable popcorn variants); feast sequenced assemblies (roast chicken, shepherd's pie, honey glazed ham,
+  pizza, popcorn; `dishes/meals #5`); cheesecakes (Rustic's three) take a cheese wedge or a milk bottle or bucket; Sweet
+  Berry Pie unchanged (owner, 2026-11-22)
+- **FB-R27**: R25 pizza slices, food wave report -> Pizza slices at 0.75x each (whole pizza 1.5x a 4-slice one)
+  confirmed (owner, 2026-11-22)
+- **FB-R28**: R26 sugar + ghost pepper foods -> Build the agent's list (waffles, sweet rolls, Beetroot Brownie) with
+  every pancake, the Vegetable Pancake included. Cookies, scones and misc baked goods not yet: the owner gives
+  exemptions from the full item list first (owner, 2026-11-22)
+- **FB-R29**: `food/seasoning #3` cream and onion -> Build it, with any cheese or milk as the cream (owner, 2026-11-22);
+  dill stays skipped. Reversed: Cream and Onion is not a popcorn flavor; the flavor, its craft, the two-ingredient
+  flavor craft support and its popcorn box are removed (owner, 2026-11-23)
+- **FB-R30**: `food/seasoning #3` placeable popcorn -> Build the placeable popcorn variants on the existing placeable
+  popcorn textures and models (copies, no edits) (owner, 2026-11-22)
+- **FB-R31**: R28 follow-up: sugar on bakes -> Every listed cookie (29), scone (9) and misc baked good (9) takes sugar
+  as a flavor, not ghost pepper (owner, 2026-11-23)
+
+### 4.2 Creative Delight
+
+From [plan_creative_delight.md](old_plans_need_execute/plan_creative_delight.md).
+
+- **CD-R1**: Display Delight becomes a Creative Delight member (mod id `displaydelight`, display name "Display Delight
+  (Creative Delight)").
+- **CD-R2**: Recipes written by Creative Delight use the recipe namespace `creativedelight`, for the new member and for
+  every member row that still writes another namespace.
+- **CD-R3**: Creative Delight has its own config (`creativedelight-common.toml`) and handles intra-mod changes. A
+  setting that can be isolated to one mod, or that belongs to a backport or rebuild, lives in the CD config, not in the
+  pack's config or the port's own file.
+- **CD-R4**: A member needs framework #2 (install), #4 (dict) and #6 (move-diff harness) first.
+- **CD-R5**: Hard cut, no deprecation step; old ids load through the swap lists.
+
+### 4.3 Large Meals, rolls and skewers
+
+From [plan_meals_rolls_bbq.md](old_plans_need_execute/plan_meals_rolls_bbq.md).
+
+Answered: all eight pack skewers get raws; End Barbecue Stick makes 1 skewer, endermite meat dropped, shulker meat to
+End's Delight's; "Barbecue Stick" names become "Skewer"; plate meals follow the pack's `meal/plate` handling; Cooked
+Nether Wart can kept; Golden Dried Kelp value and effect copy dropped; kebab values static (C8); Pufferfish Broth Nausea
+5 s.
+
+Rulings of 2026-11-22. MR-2 and MR-4 replace the shulker meat and kebab parts of the answer above.
+
+- **MR-1**: Correct: all 10 Barbeque's Delight lines join every part-C change (owner, 2026-11-22).
+- **MR-2**: Only Ender's Delight's Shulker Mollusk and its filet are used as shulker meat; every End's Delight item
+  whose texture shows the yellow shulker meat needs a texture tweak (owner art; listed in
+  [art_needed_2026-11-22.csv](texture_sources/art_needed_2026-11-22.csv)) (owner, 2026-11-22).
+- **MR-3**: Golden Roll slice is 10 / 0.5 and keeps always-edible (reverses the assumption); every always-edible food
+  gets the tooltip "Can be eaten when full" (new TODO row) (owner, 2026-11-22).
+- **MR-4**: The kebab combo items (Kebab Wrap, Kebab Sandwich, Bibimbap) are dropped, not rebuilt (reverses C7 and C8
+  for these three) (owner, 2026-11-22).
+- **MR-5**: Skewer flavor pairs (`dishes/meals #46`): every skewer, raw and grilled, takes all three pairs: garlic +
+  onion, salt + pepper, sugar + ghost pepper (owner, 2026-11-22).
+
+### 4.4 Smoothies
+
+From [plan_smoothies.md](old_plans_need_execute/plan_smoothies.md).
+
+- **SM-1**: "add mixed berry (red berry + blue berry + purple berry, identify color candidates)" -> Search widened to
+  every item named "berry", tree fruit included ([fruit.md](fruit.md) section 4). Recipe: 2 red berries + 1 blue or
+  purple berry + bottle. Effects come from the berries used, stored on the item: each berry gives its effect at half
+  base length ([smoothies.md](smoothies.md) 2.1) (2026-11-18)
+- **SM-2**: "the first fruit in the name is 2 input, the second is 1 in the recipe" -> Shapeless: 2 x first fruit + 1 x
+  second fruit + glass bottle (the removed Neapolitan recipe's shape: 2 strawberry, 1 banana, bottle). One-fruit names:
+  3 x that fruit (2026-11-17)
+- **SM-3**: "pear (... gives a buff that allows eating at any hunger)" -> That effect already exists: Fruits Delight
+  Appetizing ("eat and drink even when you are full", effects.md line 175), now from hawberry foods. Ruling: pear
+  smoothie = 2 pear + 1 hawberry; Appetizing 5 min, Lozenge 30 s (2026-11-17)
+- **SM-4**: "all smoothies should be drinkable with the honey texture at any hunger" -> "Honey" means the honey bottle
+  drinking sound. Every smoothie is always edible and plays the honey drink sound (2026-11-17)
+- **SM-5**: "drinking too many smoothies increases the chance of getting the powdered snow overlay and taking frost
+  damage" -> Every cold food after the first within 1 min rolls: 20%, +20% per further roll in the window. Freeze length
+  by the number of rolls up to and including the hit: 5, 8, 11, 14, 20 s (20 s from the 5th roll on); lengths
+  configurable. History: 10 s flat (2026-11-17) -> 5/8/11/14/20 (2026-11-18)
+- **SM-6**: "brain freeze, give blue text message on in world text line above hotbar, where other features hook in" ->
+  The line is the vanilla overlay (action bar) message, also used by the Creative Calendar held line (time.md 3.7) and
+  the jukebox "Now playing" line (raspberry_pie.md). There is no shared Creative Common hook; send it with
+  `displayClientMessage(text, true)`, colored blue (2026-11-17)
+- **SM-7**: "search other food families to cause brain freeze" / "add the proposals to cold food. add ice cubes if they
+  are edible" -> All proposals count ([smoothies.md](smoothies.md) section 3). Ice Cubes are edible (0 hunger, always
+  edible; food_catalog.md line 1569) and count (2026-11-18)
+- **SM-8**: "investigate fruits delight input count to effect length ratios before deciding effect lengths" -> Findings:
+  [fruit.md](fruit.md) 3.1. Ruling: first fruit (x2) = its Fruits Delight base length (jam/jello), second fruit (x1) =
+  half base (juice level); amplifiers as Fruits Delight has them (Strength III stays III). Owner values (pear) win.
+  History: agent default 60 s / 30 s, amp I (2026-11-17) replaced (2026-11-18)
+- **SM-9**: "only slices should be used of fruits" -> A fruit with a slice item goes in as slices, same counts (2 + 1):
+  lemon, orange, pineapple, melon, cantaloupe. The others have no slice and go in whole (2026-11-18)
+- **SM-10**: "use the strawberry banana texture for now, mark a mass swap setup later" -> Every smoothie uses
+  Neapolitan's `strawberry_banana_smoothie.png` as its sprite (copy of upstream art; sources.csv row at build). A later
+  row sets up the mass swap to per-flavor sprites (2026-11-18)
+- **SM-11**: Mango's Rage Aura (idle mobs within 24 blocks target you) in Orange Mango, Peach Mango, Mango Pineapple /
+  "keep rage aura (mark a note to move this to a different food, maybe ghost peppers?)" -> Kept. Note to move Rage Aura
+  to another food later (ghost pepper candidate), TODO `fruit` row. History: dropped (2026-11-17 draft) -> kept, agent
+  default -> confirmed (2026-11-18)
+- **SM-12**: Mixed berry: the same berry twice / "effects should add from 2 fruit used" -> The two red berries may
+  differ; a berry used twice adds up to the full base (2 x half) (2026-11-18)
+- **SM-13**: Brain freeze: does a hit reset the count / "brain freeze resets the counter" -> A hit resets the count
+  (2026-11-18)
+
+### 4.5 Rustic Delight
+
+From [plan_rustic_fold_in.md](old_plans_need_execute/plan_rustic_fold_in.md).
+
+- **RF-D1**: Java package -> **Decided 2026-11-10: keep `com.SaintAlfonzo.creativedelight.rustic`** (no rename)
+- **RF-D2**: Display name suffix -> **Decided 2026-11-10: keep "Rustic Delight (Creative Delight)"**
+- **RF-D3**: Keep the `rustic_upstream/` jar on the dev machine as the pinned source for the bake script? -> Yes, dev
+  only, never deployed (upstream-jar policy)
+
+### 4.6 Crop yields
+
+From [plan_crop_yields_wave2.md](old_plans_need_execute/plan_crop_yields_wave2.md).
+
+- **CY-A**: Fortune never affects crop yield -> decided: strip it from all crop drops (melons and cantaloupe left alone)
+- **CY-B**: Rich Soil and Rich Farmland stay equal (+33%) -> decided
+- **CY-C**: Round each crop's base to the nearest 0.5 -> decided -> farmland drops change or not (Q1)
+- **CY-D**: Own picks get the soil yield (patch) -> decided -> exact hook point per crop
+- **CY-E**: Tomato vines use the soil under the bottom vine -> decided
+- **CY-F**: Ghost pepper own pick fixed -> decided
+- **CY-G**: Seeds on full breaks of cucumber and ghost pepper -> decided
+- **CY-H**: Adzuki soil, bush soils, peanut soil, mini cantaloupe -> investigate, then decide -> section 5
+- **CY-I**: Nether soils boost like the overworld ones -> decided -> default nether soil (audit)
+- **CY-J**: Propelplant boosts by the soil under the lowest cane -> decided
+- **CY-K**: Fungus colonies follow their overworld counterparts, on shearing -> decided
+- **CY-L**: Cave carrot growth soils -> investigate -> section 7
+- **CY-M**: Botany Pots: +10% Rich, +20% Fertile growth speed, no yield, tooltip -> decided -> exact soil recipe ids
+- **CY-N**: Stale outline (crop_yields.md section 4) -> to rewrite -> after this plan is accepted
+- **CY-Q1**: Rounding changes only the size of the soil extra (plain drops untouched)? -> yes
+- **CY-Q2**: Names -> DECIDED: Rich Soul Soil, Fertile Soul Soil (no rename)
+- **CY-Q3**: Fortune -> DECIDED: strip Fortune from all crop drops (section 1); melon, hamimelon and cantaloupe drops
+  left alone (owner, 2026-11-14)
+- **CY-Q4**: Adzuki on Rich / Fertile Soil -> DECIDED: existing soils only, no new blocks; confirm replant mixin vs keep
+  as is (default mixin)
+- **CY-Q5**: Bushes -> DECIDED: strawberries, blueberries, cranberries, lemon, sweet berries, salmonberries (5.2)
+- **CY-Q6**: Peanut soil -> PINNED for later
+- **CY-Q7**: "Rooted sand" -> ANSWERED: the look of the future mini cantaloupe sand, a potential new block (5.4);
+  nothing built
+
+### 4.7 Farming and cooking batch 2026-11-07
+
+From [plan_farming_cooking_batch.md](old_plans_need_execute/plan_farming_cooking_batch.md).
+
+- **FC-Q1**: Weeds may also be hand-planted on Rich Farmland -> Rich Farmland is in none of IW's weed soil tags, so a
+  weed cannot be placed there today. Add it to the IW placement tag (data) and confirm natural spawning stays off (the
+  spawn owner block is vanilla farmland only)
+- **FC-Q2**: Keep the 5 `forge:none` overrides only -> A2 startup check dropped
+- **FC-Q3**: Dandelion grow times: Rich Soil 10 min, Fertile Soil 5 min -> Config `creativedelight-common.toml`
+  `richSoilTicks` / `fertileSoilTicks` (was 20 / 10 min); `configs_edited/` copy; changelog bullet with old values
+- **FC-Q4**: Copper pot tooltip plus bone broth cookable in the copper pot -> Tooltip line and a copper pot recipe for
+  bone broth (check the 4-ingredient limit)
+- **FC-Q5**: Magic peanut drop 0.05% -> 0.01 -> 0.0005
+- **FC-Q6**: Glow lichen 3x spawn count, 3x patch size -> placed feature count x3, configured feature `number_of_blocks`
+  x3
+- **FC-Q7**: Honeycomb 6 per shear (not 9), configurable -> Mixin multiplier 2 on vanilla's 3; config key
+- **FC-Q8**: Third cantaloupe patch: same biomes, most common, normal and mini -> `wild_crops.json`
+- **FC-Q9**: Can all 20 missing feasts, 6 servings each -> `gen_can_types.py` rows
+- **FC-Q10**: Water bucket soaks a 3x3 area; bottle single block; water consumed -> Container returned empty
+- **FC-Q11, Q12**: Items already converted stay oak; 1.2.00 is live -> Restore azalea wood; unreleased changelog bullet
+  "Restored azalea wood" under Azalea Wood; do not edit 1.2.00.md
+- **FC-Q13**: Build G8, G9 + G13 (corn top half only), G12, G15; grapes get a tooltip saying they do not grow on
+  farmland -> Flax is removed (new item F1), so no flax fix. G14 resolved by the coffee merge (C6)
+- **FC-Q14**: `farming/crops #15` becomes a random-tick audit: list plants and blocks that need no random ticks but
+  receive them, and stop the ticks -> Investigation first (new item F2)
+- **FC-Q15 to Q17**: Botany Pots: crops 8x slower, flowers 2x slower, bone meal removed, 8x applies to base growth and
+  soil modifiers stack -> One recipes pass; flower crops identified by category / tag
+- **FC-Q18**: Rock, ice, gravel biomes: accept -> `farming/wild-crops #3` V19 closed
+- **FC-Q19**: Jungles stay crowded (intentionally fertile); cold biomes have fewer, temperate and hot dry about equal ->
+  V4 closed
+- **FC-Q20**: Carrot, onion, corn shared biomes: accept -> V3 closed
+- **FC-Q21**: Apples: keep Vinery's; merge Fruits Delight's apple into it -> Item merge (remap FD apple, tree and
+  sapling to Vinery's); check what the FD apple tree becomes
+- **FC-Q21b**: Coffee: merge Farmer's Respite coffee into Rustic Delight coffee -> FR bush removed: no Nether spawn, no
+  crop eating; recipes and tags remapped
+- **FC-Q22**: Moobloom rules: build the generator -> `tools/gen_moobloom_rules.py`, add to `generators.json`
+- **FC-Q23**: Azalea flowers: Immersive Weathering's survives -> Twigs' remapped; Twigs placement kept
+- **FC-Q24**: Lemon tree: lower half only in the pot -> Override `fruitsdelight:recipes/botanypots/lemon.json`; confirm
+  in game
+- **FC-Q25, Q26**: Filled FD containers do not stack, show the glint and a contents tooltip; overflow slots drop on
+  break -> Item NBT plus glint mixin
+- **FC-Q27**: Double fridges: connect, mirror the doors, keep separate inventories -> Model wrapper plus door mirror
+  (FLIPPED); medium to large
+- **FC-Q28**: Faucet: move horizontally to match the inner face of the container and down so the spout bottom meets the
+  block bottom where needed; start with the Supplementaries jar -> Renderer mixin driven by the target's inner shape;
+  start with the jar, then other containers and the kettle
+- **FC-Q29**: Hung skillet: same item, auto on a wall click, space above clear -> New `hanging_skillet` block
+- **FC-Flax**: Remove flax -> Item F1
+
+#### New items
+
+- **F1: Remove flax.** Supplementaries flax crop, seeds, wild flax (already off), and everything made from it, merged
+  into the
+  rope / string route of `merges/materials #2` ("Flax goes"). Needs the item list and the recipes that use flax;
+  investigate
+  before building. Drops the G9 flax half.
+- **F2: Random-tick audit.** Scan the block registry for blocks that have a `randomTick` override or `isRandomlyTicking`
+  true but do nothing useful (full-grown crops, decorative plants, blocks whose tick is empty), list them with their
+  mod,
+  and stop the ticks for the ones that are safe (Mixin on `isRandomlyTicking`, or the block's own flag). Output: a list
+  for
+  you to approve before any change. Effort M.
+- **C6: Coffee merge.** FR coffee beans, bush, tea and coffee recipes remapped to Rustic Delight coffee; the Nether
+  basalt
+  spawn is already off. Same merge mechanism as the other item merges.
+
+#### Owner rulings 2026-11-17
+
+- F2: random-tick audit fixes rows 1 to 12 of [random_tick_audit.md](random_tick_audit.md) approved (owner, 2026-11-17).
+  Built 2026-11-17 (lane M1b) in Creative Common: `[perf] idleRandomTicks` / `idleRandomTickRules` (35 rules, rows
+  1-7, 9, 11, 12 incl. the Floral Enchantment bushes; row 8 kept; row 10 left to Creative Brewing's Vinery source),
+  tomato climb kept by `+wake_above`; details in the audit's "Built" section; SQ-FCK-20 to -22.
+- Supplementaries Doormat gets a recipe; Floral Enchantment flower bushes stop random-ticking (owner, 2026-11-17, pack
+  defaults).
+  Doormat built 2026-11-17 (lane F): 2 Farmer's Delight straw in a row, upstream's flax shape, in Creative Compat's
+  `misc_mods.js`; SQ-FCK-19, MG-51.
+
+### 4.8 Wooden buckets, lemonade and cutting boards
+
+From [plan_wood_bucket_batch_1121.md](old_plans_need_execute/plan_wood_bucket_batch_1121.md).
+
+- **WB-R1**: Bucket scope for #10 -> Wooden water bucket fills and empties vanilla water cauldrons (and the new wooden
+  cauldron); dispensers place and scoop water with wooden buckets; wooden milk bucket accepted wherever a recipe takes
+  `minecraft:milk_bucket` (returns the wooden bucket); "ensure the milk bucket texture is good" (2026-11-21)
+- **WB-R2**: #8 -> Milk bucket already built; #8 closes after the in-game check, no new milk code (2026-11-21)
+- **WB-R5**: Texture method -> Extend `textureswapper/combine_tex.py` with a mask-fill (paint-on) mode. Superseded in
+  part by R8 and R9: expand it just enough, a later agent reviews and rewrites the tools; every result gets a
+  `sources.csv` row (2026-11-21)
+- **WB-R7**: Lemonade effects -> Plain lemonade: Haste. Blue: Haste + Night Vision. Pink: Haste + Jump Boost. (Order of
+  the owner's list read as plain, blue, pink.) Refreshing and Brightening from the brief are not used (2026-11-21)
+- **WB-R8**: "wood composters should be a simple palette swap" -> Composters use the existing `palette_swap.py` bulk
+  mode (vanilla composter as shape, each wood's planks texture as palette); no new tool code for them. Replaces the
+  paint-on idea for composters (2026-11-21)
+- **WB-R9**: "stone cutting boards should have their texture painted on now" -> The paint-on tool is built now and the
+  three stone cutting boards (`cooking/kitchen #25`) are redone with it: polished granite / andesite / diorite painted
+  onto FD's board model texture. Replaces the ad-hoc `members/farmers/tools/stone_cutting_boards.py` output (no
+  `sources.csv` row, written before the 2026-11-13 texture rule). The wooden cauldron uses the same mode with spruce
+  planks. Tool is expanded just enough; a later agent reviews and rewrites the texture tools; masks are chosen by the
+  agent and shown at a look-check, no owner mask work (2026-11-21)
+- **WB-R10**: "wooden cauldrons can only hold water, milk, or honey, cant do salt crafting" -> Wooden cauldron holds
+  water, cow milk, goat milk, nut milk or Create honey (R11); no salt crafting, so it takes no campfire evaporation or
+  other salt cauldron interactions (its block is not a `CauldronBlock`) (2026-11-21)
+- **WB-R11**: "ensure nut and goat milk are fluids that can go in buckets and cauldrons, as well as moved by Create and
+  used in any milk mixing recipe" -> Goat milk fluid exists (`hearthandharvest:goat_milk`, bucket
+  `hearthandharvest:goat_milk_bucket`, dumps `kubejs/exported/fluids.json`). Nut milk is not a fluid today, only Vintage
+  Delight's `nut_milk_bottle` / `nut_milk_jar` items. Build: a nut milk fluid with a bottle pair; wooden buckets for
+  goat milk and nut milk; cow, goat and nut milk in one `forge:milk` fluid tag and every recipe that takes milk fluid or
+  bucket accepts that tag (2026-11-21)
+- **WB-R12**: "use vanilla milk, H&H sap, create honey bucket textures" -> Filled wooden bucket textures paint each
+  source bucket's fill onto the wooden bucket texture with the paint-on tool: milk from vanilla `milk_bucket`, sap from
+  H&H `sap_bucket`, honey from Create's honey bucket. Goat milk from H&H `goat_milk_bucket`. Nut milk has no bucket
+  anywhere: source asked in the hand-over (D8) (2026-11-21)
+- **WB-R13**: Lemonade effects and "the rest of the defaults" -> R7 order and lengths confirmed; D1 to D6 confirmed
+  (2026-11-21)
+- **WB-D2**: Confirmed 2026-11-21 (R13): wooden cauldron in Creative Delight `farm/bucket/` beside the wooden bucket;
+  composters in Creative Common (brief) -> Keeps the bucket and its container in one jar
+- **WB-D3**: Confirmed 2026-11-21 (R13), fluids widened by R10: wooden cauldron recipe is the vanilla shape with 7
+  spruce planks, 3 levels, one fluid at a time, no lava or powder snow; it is a block entity with a fluid handler so
+  Create can fill and drain it -> Needed for more than water
+- **WB-D4**: Confirmed 2026-11-21 (R13): dispensers place water with a wooden water bucket and scoop water with the
+  empty one, returning the wooden bucket; other filled wooden buckets dispense as items -> Matches vanilla
+- **WB-D5**: Duration of lemonade effects: lemon juice's own Haste duration scaled by the brief's 3x (30 s); pink and
+  blue add the second effect at 20 s -> Brief D2 durations, owner changed the effects only
+- **WB-D6**: Sack with contents stacks to 1; empty sack stack size unchanged -> Same as other keep-contents blocks
+- **WB-D7**: Replaced by R12: filled bucket art is painted from the named human bucket textures -> Texture rule
+- **WB-D8**: Confirmed 2026-11-21 (owner: "use the bottle color"): nut milk fluid color and bucket fill come from
+  Vintage Delight's `nut_milk_bottle` texture liquid -> No nut milk bucket exists
+- **WB-D9**: Wooden cauldron fills with water in rain like a vanilla cauldron, nothing else -> Rain is water; no salt
+  behavior
+- **WB-R14**: "the space in between the cauldron feet should be transparent" -> Already so in game: the wooden
+  cauldron's model parents `minecraft:block/cauldron`, whose feet are separate elements; vanilla's side texture is
+  opaque there too. No change
+- **WB-R15**: "id like the polished stone textures painted on the cutting board models" -> The three stone boards use
+  `farmersdelight:block/stone_cutting_board` (FD's board model with every face reading the vanilla `polished_<stone>`
+  texture, UVs inside 1..15, one column-0 strip shifted). The derived PNGs and their `sources.csv` rows are removed; the
+  paint mode stays for the cauldron and buckets
+- **WB-R16**: "the buckets look good" -> Bucket textures approved
+- **WB-R17**: "any composter should be craftable into the vanilla composter in a 1-1" -> Each of the 12 wood composters
+  crafts shapeless into `minecraft:composter`
+- **WB-R18**: "drop bibimbap" -> Bibimbap leaves the pack: `i.bibimbap` in `removed_items.js`, its grid recipe deleted;
+  the item stays registered so saves keep it. The Cooking Pot route and bowl remainder built earlier the same day are
+  reverted. `dishes/meals #48` keeps only the Kebab Sandwich (no change needed)
+- **WB-R20**: "mixed wooden slabs should craft the vanilla composter, and polymorph should allow selecting between a
+  wood type and vanilla (show wood type first)" -> Replaces part of R17: vanilla's `minecraft:composter` recipe on
+  `#minecraft:wooden_slabs` stays; one species' slabs match both recipes and Polymorph lists the wood composter first
+  (it sorts by translation key, `block.creativecommon.*` before `block.minecraft.*`)
+- **WB-R22**: "put the lemonade in the same glass as the lemon juice"; "love em" -> Tints F3E99A / 8FB4E6 / F2A7B8
+  approved; the three items use Fruits Delight's lemon juice glass with the tint painted into the liquid
+  (`creativedelight:item/<name>`), fluids keep the same tints
+
+### 4.9 Unblocked batch 2026-11-21
+
+From [plan_unblocked_batch_1121.md](old_plans_need_execute/plan_unblocked_batch_1121.md).
+
+- **UB-R1**: Skewer food type -> "Defer": left out of this plan (2026-11-21)
+- **UB-R2**: Coaster compatibility -> "a, mark other non food related plates for review and possible removal": other
+  mods' items go on our coaster (tag entries plus a model file each); other mods' non-food plates are listed for review
+  and possible removal (2026-11-21)
+- **UB-R7**: `baking/baked-goods #22` Chorus Cookie -> Bakes like the other cookies: cookie dough + 2 chorus fruit grain
+  -> 12 on the baking sheet, no Uncanny Cookie; the 8 Uncanny Cookies + grain -> 8 hand craft goes (owner, 2026-11-22;
+  replaces a same-day Uncanny Cookie bake ruling)
+- **UB-R8**: `baking/baked-goods #35` Adzuki Bun -> Moves to the oven: flour + roasted adzuki beans + milk on the baking
+  sheet -> 2; the grid recipe goes (owner, 2026-11-22)
+- **UB-R9**: `baking/baked-goods #2` muffins on paper -> The paper sequenced assembly makes 6 (was 4); the oven stays 4
+  (owner, 2026-11-22)
+- **UB-R10**: `baking/baked-goods #36` Strawberry Scones -> 2 per bake (was 1) (owner, 2026-11-22)
+- **UB-R12**: `dishes/ingredients #15` churn -> Pinned: churn wanted later; nothing built (owner, 2026-11-22)
+- **UB-R13**: `dairy-fats-and-batter #1` whale oil lamp -> The model starts from the vanilla lantern (texture copied
+  as-is); the recolor waits for an owner palette (owner, 2026-11-22)
+- **UB-R14**: `dishes/ingredients #9` cheese -> 4 wedges -> 1 wheel, matching the cut yield (owner, 2026-11-22)
+- **UB-R15**: `dairy-fats-and-batter #3` whale oil lamp fuel -> All config values: tank 1000 mB, full when crafted;
+  burns 1 mB per 24 ticks; refill with a whale oil bottle (250 mB) or bucket (1000 mB); goes out when empty; keeps its
+  oil when broken (owner, 2026-11-22)
+- **UB-R16**: `dishes/ingredients #7` batter -> Which recipes batter replaces, and whether it joins Rustic Delight's
+  Fried Mushrooms: pinned for future review (owner, 2026-11-22)
+
+### 4.10 Owner rows 2026-11-20
+
+From [plan_owner_rows_1120.md](old_plans_need_execute/plan_owner_rows_1120.md).
+
+- **OR-R1**: Rotten foods "like rotten flesh and rotten apple" -> Rotten Ham, Cooked Rotten Ham, Rotten Pie, Green Pie,
+  Fried Turtle Egg and Suspicious Bacon and Eggs are all `hazard`. Each gets a 20% chance of Poison II for 5 s.
+  (2026-11-20)
+- **OR-R2**: "suspicious egg and ham (rename green eggs and ham)" -> `hostiledelight:suspiciousbaconandaggs` is renamed
+  Green Eggs and Ham (lang only; the id stays). (2026-11-20)
+- **OR-R3**: Not saltable -> Rotten Pie, Green Pie and Green Eggs and Ham leave the salt list (row #48). (2026-11-04)
+- **OR-R4**: Frying eggs -> Bird eggs (chicken, duck, goose and the other bird eggs in `#forge:eggs`; parrot eggs
+  excluded as too small, owner, 2026-11-22) fry into the Farmer's Delight fried egg. Parrot, turtle, crocodile and
+  terrapin eggs don't, and emu keeps only its Boiled Emu Egg. (2026-11-20)
+- **OR-R5**: Magma and Slime Brownies are gummies -> They are renamed Magma Gummy and Slime Gummy. A `candy/gummy`
+  family is added with these two and the Glow, Salmonberry, Cantaloupe and Matcha gummies. The build writes down the
+  recipe patterns the six use today and leaves them as they are; the gummy recipe pattern is applied later. (2026-11-20)
+- **OR-R6**: Guardian fillet -> Hostile's `guardianfillet` is the one raw guardian fillet. Ocean's `guardian_tail`
+  merges onto it, with a save swap. (2026-11-20)
+- **OR-R7**: "define dirt slot" -> New tag `#creativedelight:compost_dirt`: dirt, coarse dirt, rooted dirt, podzol, moss
+  block, mud, IW humus and silt. No grass block or mycelium (silk-touch only), no rich soil (an output tier).
+  (2026-11-20)
+- **OR-R8**: Misc baked family -> New family `baked/misc` with croissant, the raspberry and strawberry scones, adzuki
+  bun, cider donut, honey bread, mulberry bread, Glow Bread, strange eclair and the H&H waffle. (2026-11-20)
+- **OR-R9**: "gingerbread is dough->bread" -> Gingerbread moves to the bread family and takes a dough -> bread oven
+  route. (2026-11-20)
+- **OR-R10**: Bone broth -> It becomes a Forge fluid (no bucket, no block). Create fills and empties 250 mB per bowl,
+  and the `soupCraft` recipes take it as a spout or basin fluid. The soft fluid stays for jars. (2026-11-20)
+- **OR-R11**: Botany Pots -> Every seed, planted produce and colony grows in a pot on its correct soil. Nether crops
+  grow only in the Nether, and End crops only in the End. (2026-11-20)
+- **OR-R18**: Owner rows D1-D19 -> All confirmed, with one change: bird eggs exclude parrot eggs (too small) (owner,
+  2026-11-22)
+- **OR-R19**: Gingerbread (R9 follow-up) -> 9 gingerbread <-> 1 gingerbread block; the gingerdough block smokes or bakes
+  (smoker and oven, as gingerbread does) into a gingerbread block; other recipes unchanged (owner, 2026-11-22)
+- **OR-R20**: Botany Pots (R11 follow-up) -> Dimension soil gating: vanilla fungus and roots need Nether soils, Ender
+  Crop needs End soil; propelplant pot drops fixed; Mixed Seeds not pottable; glow berries, hanging Nether roots and any
+  vines not plantable in pots; no water plants (owner, 2026-11-22)
+- **OR-R21**: Propelplant pot drops (R20 follow-up) -> The cane back at 5% (was 25%), pearls 1 to 2, confirmed (owner,
+  2026-11-22)
+- **OR-D3**: Tag as a recipe result -> Both dough results become `i.in_dough`. `_itemJson` warns and refuses a tag when
+  `allowTag` is false, which covers every result slot. (2026-11-20)
+- **OR-D7**: Gossypium loot -> Hand-written: one pool, two entries (flower pot, gossypium), each surviving explosions.
+  (2026-11-20)
+- **OR-D11**: Green Eggs and Ham assembly -> `F.assemble(i.bowl, [i.cookedrottenham, i.friedturtleegg], result, 2)`,
+  copying FD's bacon and eggs. The upstream shapeless recipe stays, as FD's does. (2026-11-20)
+- **OR-D12**: Guardian drops -> Hostile's guardian table keeps its shard and crystal counts. The fillet entry is
+  replaced by 1 Guardian Shell, and Ocean's `guardian_drop` GLM is turned off so there is no double drop. Cutting the
+  shell: 1-3 fillets plus a 30% Prismarine Shard. Elder guardians are untouched. (2026-11-20)
+- **OR-D13**: Guardian Soup -> FD pot: Guardian Shell, 2 fillets, tomato, onion, Elder Guardian Eye, bowl -> the
+  existing feast block. (2026-11-20) **Replaced: Guardian Soup is removed (`largecontent/mod-additions #44`,
+  2026-11-25).**
+- **OR-D14**: Mash compost recipes -> Remove the member's two organic compost recipes (rotten flesh mash, tree bark
+  mash) and add organic mash to `#forge:mulch/waste` and the composter. The tree fertilizer stays. (2026-11-20)
+- **OR-D15**: Plain donut -> Add now with the cider donut texture as a placeholder (owner, 2026-11-22; replaces the
+  left-out default); art in [art_needed_2026-11-22.csv](texture_sources/art_needed_2026-11-22.csv)
+- **OR-D17**: Harvest audit -> A separate `/dumpcropharvest` that reuses the growth dump's block walk, per the brief.
+  (2026-11-20)
+- **OR-D18**: Fruit audit -> A fruit x family matrix generator in `tools/food_families.py` (from recipe ingredients),
+  written into `fruit.md`. (2026-11-20)
+- **OR-D19**: Rustic cooked eggs -> `rusticdelight:raw_cooked_eggs` follows R4: bird eggs only. (2026-11-20)
+
+### 4.11 Small fixes 2026-11-16 to 2026-11-23
+
+From [plan_small_fixes_1116.md](old_plans_need_execute/plan_small_fixes_1116.md).
+
+- **SF-R4**: straw rug overlay -> Clip the breaking overlay to the block, keep the fringe; straw, hay and canvas rugs
+  (2026-11-16)
+- **SF-R5**: hops -> Harvest only at age 3 (1-2 hops); every bone-meal-like item grows the vine at ages 0-2 (2026-11-16)
+- **SF-R6**: jungle grapes -> Drop the trunk rule on the grapevine lattice only (age > 0, not mature); the grapevine
+  stem keeps it (2026-11-16)
+- **SF-R7**: dragon hoe -> Add an explicit "is bone meal" guard to the charm refund, fix the stale brief, close the row
+  (2026-11-16)
+- **SF-R8**: syrup / sap -> Stack size done; sap recipe stays pinned with `creativedelight/members #16` (2026-11-16)
+- **SF-R9**: vinegar -> Replaced (owner, 2026-11-22): 3 apple mash or apple jam; mushrooms work as the enzyme, and
+  enzymes are usable when added (crushed mushrooms more efficient, required for some crafts). Earlier ruling: any
+  mushroom as the enzyme, jam route removed
+- **SF-R13**: fried egg batch -> Replace Rustic's 1:1 oil recipe (and its Slice and Dice mirror) with oil + 3 eggs -> 3
+  fried eggs; 4 fried eggs -> 4 omelettes in the cooking pot. Every furnace (smelting) egg recipe becomes smoking +
+  campfire (so the skillet cooks it) (2026-11-16)
+- **SF-R15**: banana bunch -> Knife cutting, 1 bunch -> 6 bananas (2026-11-16)
+- **EF-D6**: `farming/wild-crops #9` -> Raise both chances to about half: Farmer's Delight wild carrot chance 120 -> 60
+  (config, backed up to configs_edited/), and a pack copy of Neapolitan's adzuki placed feature with rarity 128 -> 64
+  (`kubejs/data/neapolitan/worldgen/placed_feature/`). (owner, 2026-11-22; source AskUserQuestion 2026-11-22)
+- **RN-R2**: Half cabinet textures -> Model UVs crop the existing Storage Delight full-cabinet textures; no new texture
+  files
+- **RN-R6**: Follow-ups to the hand-over (2026-11-23) -> Drink tags: Hot Cocoa, the coffees and Prickly Pear Juice
+  already carry `food_type/drink` (the report read the 2026-11-19 dump); jam bottles are already removed or merged into
+  jars (`dishes/jams #1`), nothing to drop. Ancient corpse names in Compat's lang: OK. `kubejs/assets/creative_tips` ->
+  `creativetips`. Half cabinets: 90 (10 woods x 9 styles), every cabinet. Brain freeze stays an effect that milk clears;
+  icon copied from Immersive Weathering's icicle (owner, 2026-11-23)
+
+### 4.12 Hearth and Harvest: crows and salt
+
+From [plan_hearth_crow_salt.md](old_plans_need_execute/plan_hearth_crow_salt.md).
+
+- **HS-P3**: Home -> Creative Delight member `development/creativeDelight/members/hearth` (`backportedHearth`), packages
+  `hearth.crow`, `hearth.salt`, `hearth.nest`. Goals attach through `EntityJoinLevelEvent` like `FoxBerryGoals`; AM
+  mixins, if any, go in `creativeDelight/.../mixin/alexsmobs/`
+- **HS-P4**: Config -> Section `[hearth.crow]` and `[hearth.salt]` in `creativedelight-common.toml`, every feature
+  switchable; copy to `configs_edited/root_config/`
+- **HS-P5**: Crow feather and Bad Omen brew -> **Add both** (owner, 2026-11-05): the `crow_feather` item and the Bad
+  Omen potion brewed from it (C8). Reverses 5.4's "do not add the item"
+- **HS-P6**: Crop pecking -> **Crows damage crops** (owner, 2026-11-05): AM's crow only animates a peck today, so C5
+  adds the real age reset; default on, `mobGriefing` and the scarecrow protect
+- **HS-P7**: Trust system -> **Deep dive first** (owner, 2026-11-05): see section 8. C1 / C3 / C4 are not to be built
+  until it is written
+
+**Answers of 2026-11-07 and 2026-11-08**
+
+All six section 7 calls are answered; the details are in [hearth_and_harvest.md](hearth_and_harvest.md) 5.8.
+
+1. **Crop pecking default: on.**
+2. **Crow food: the pack's existing corn and corn kernels** (plus AM seeds); used for taming and breeding food.
+3. **Stolen items:** one item, from the hotbar only; list generated by tag (tools, armor, enchanted items cut); the item
+  survives without a nest. **Theft stays in** (answers the N21 open question).
+4. **Dressable scarecrows (R3): pinned.** A later eval decides whether H&H's scarecrow can be dressed.
+5. **Salt lick wear:** cow licks once a minute on average, 1 in 8 licks wears a stage.
+6. **Salt caves: added**, then examined in game for a further eval (HNH-87 to HNH-89).
+
+New tests: HNH-87 theft takes exactly 1 item from a stack, from the hotbar only (a main-inventory item and a ground item
+are never taken); HNH-88 a crow carrying loot does not despawn, and the loot is in its NBT and drops on its death;
+HNH-89 a salt cave generates, its shell is raw rock salt block, and the cave is logged for eval; HNH-90 corn and corn
+kernels tempt and tame a wild crow; HNH-91 a pecking-on default: an unprotected crop is pecked, a scarecrow-covered one
+is not.
+
+Crow nests still need evaluating with the crows, so N21's total drop is on hold. The nest block (section 5) joins the
+crow eval. If it is ported, nests are more common in villages (`mobs/tweaks #23`). If it is not, N24-8 theft without a
+nest stands. If it is, the eval also decides whether theft deposits into nests. Tests HNH-57, HNH-60, HNH-66 (nest part)
+and HNH-68 return for the eval, and HNH-96 is added in the main report.
+
+The nest part is replaced by HC-D-5 and HC-D-6 (2026-11-10).
+
+**Crow swap, 2026-11-10**
+
+- **HC-D-1**: Fix the crow spawn crash that stopped scratch run r1110.
+- **HC-D-2**: Drop Alex's Mobs' crow; the Hearth and Harvest crow replaces it completely.
+- **HC-D-3**: AM crows already in saves are left as they are (was O1). No conversion.
+- **HC-D-4**: Crows spawn near nests (replaces the open rule, section 2).
+- **HC-D-5**: Nests generate on tree tops in temperate forests, and frequently on top of village houses.
+- **HC-D-6**: Nests can generate holding stolen items.
+- **HC-D-7**: One build; no separate hotfix (was O5). 1.2.02 worlds keep the crash until this ships.
+- **HC-N1**: Numbers: flock 2 to 3, cap 3 within 24, refill every 5 min, player within 48 -> as listed
+- **HC-N2**: Tree nest rate 1 in 6 chunks of temperate forest; roof chance 25 percent per house -> as listed
+- **HC-N3**: Loot: two tables as 5.3, about half the nests empty -> as listed
+- **HC-N4**: TODO #60 rest: rename "Nest" to "Crow Nest" (lang) and the straw recipes in this build: crafting a nest
+  gives 2 `i.straw`, milling it gives 3 (recipes through `global.NCH`, one-way, no nest from straw) -> both in (owner,
+  2026-11-10)
+
+### 4.13 Shulker meat
+
+From [plan_misc_1117.md](old_plans_need_execute/plan_misc_1117.md).
+
+Owner (2026-11-17): Ender's Delight's Shulker Mollusk is the preferred shulker meat. Undo the 2026-11-02 merge that
+preferred End's Delight's shulker meat.
+- State today (item_merges.md 2.14): the 2026-11-04 partial undo left only the End Skewer on the mollusk; the stuffed
+  shulker (pot and heatless) and Canned Shulker Flesh still use `ends_delight:shulker_meat` and its slice.
+- Direction: the mollusk is the canonical item for every recipe (stuffed shulker, canned shulker flesh, the End
+  Skewer chain from plan_meals_rolls_bbq.md C3). End's shulker meat and slice become the merged-away pair, mapped
+  onto the mollusk and filet (reverse of the 2026-11-02 direction). Open for the build to check, then report, not ask:
+  the stack-size and food values to keep (take the mollusk's, unless the food tuning tables say otherwise), and that
+  Ender's knife drop and filet cut stay on.
+- Stacks in worlds: the swap list must carry saves (End's meat items become mollusks), as with the other merges.
+- Touches: CD `endersdelight/item_merges.js`, `ends_delight/recipes.js`, `endersdelight/recipes.js`, can type rows,
+  `item_dict.js` keys, `food_types.js`, tags. Update item_merges.md 2.14 and ends_delight.md 5.8; changelog bullet.
+
+### 4.14 Added 2026-11-02
+
+From [plan_food_cooking_batch.md](old_plans_need_execute/plan_food_cooking_batch.md).
+
+- `merges/baking #4` confirmed as the intended row (the "#5" in the request was a typo).
+- `dishes/ocean #7` (Kelp Encrusted Cod), execute as written: new pack-namespace item (key in `item_dict.js`), pot
+  recipe cod slice + egg + kelp through `global.NCH` (xp 0.35), 5 / 0.6 to start then food tuning, texture from the
+  Ocean's Delight 1.0.4 jar (MIT). See [ocean_delight.md](ocean_delight.md) 3.1. Wave A (recipe, item key) plus the
+  texture asset; C and T tiers follow.
+- `dishes/meals #40` (sushi roll medleys), execute: hostile, egg roll, bell pepper rolls, and the shrimp and sea pickle
+  roll. The sea pickle roll merges with the raw and sliced sea pickle (prepared sea pickles go in A11, so the roll takes
+  raw or sliced sea pickle only). Related `creativedelight/members #14`. Wave B (new ids and textures).
+
+The sushi medleys were pinned later the same day (`dishes/meals #40`).
+
+## 5. Merged from
+
+Records only, not edited any more: the plans linked in section 4 whose first lines say "Superseded". The others are mixed
+batches that still hold rows of other subjects.
+
+## 6. Pinned
+
+| Subject | Rows |
+|---|---|
+| Baking and sweets | `baking/baked-goods #20`, `#32`, `#36`; `baking/sweets #3` |
+| Dishes and ingredients | `dishes/ingredients #7`, `#15`, `#42`; `dishes/meals #40`; `dishes/ocean #14` |
+| Drinks and drugs | `food/drinks #13` |
+| Hostile Delight | `hostile-delight #1` |
+| Kitchen, oven, cans | `cooking/kitchen #16`, `#33` |
+| Seasoning, placeable food, textures | `food/placeable #5`; `food/seasoning #17`; `placeable-food #1` |
+| Creative Delight | `creativedelight/framework #9`; `creativedelight/qol #3` |
+
+## 7. Running changes
+
+- 2026-12-04: plan made from the old food and farming plans.

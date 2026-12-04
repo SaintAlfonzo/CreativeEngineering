@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Combined plan: other jars
 
+> Its food and farming rows moved to [plan_food_farming.md](../plan_food_farming.md) (2026-12-04). The other rows stay here.
+
 Rows for jars outside wave 1 (Creative Delight and its members, Creative Brewing, Engineering, Equipment, Worldgen, Oxidation, Flesh) from the closed plans below (second pass 2026-12-01: the food and cooking batch, farming and cooking batch, misc 1117, Texture Tools GUI, Structure Catalog, Farming for Blockheads and Snow! Real Magic plans and reports).
 
 Written 2026-12-01 from the plan consolidation: every open row (Planned, In Progress, Bug, Pinned and Testing) of the closed plans below moved here by its `plan` field; the old plans carry a status note and are closed. Ledger: [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv). Open owner decisions: [open_decisions_2026-12-01.md](open_decisions_2026-12-01.md) (section "other jars").

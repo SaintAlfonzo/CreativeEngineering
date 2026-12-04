@@ -1,5 +1,7 @@
 # Plan: Rustic Delight baked into its Creative Delight member (2026-11-10)
 
+> **Superseded by [plan_food_farming.md](../plan_food_farming.md)** (2026-12-04). Kept as a record; do not edit.
+
 Status: BUILT 2026-11-10, offline checks pass, live rows SQ-RDB / CQ-RDB queued, CD jar built but not installed (record:
 [rustic_delight.md](rustic_delight.md) 5.14; deviations: the coaster pancake parent model is kept, a fix; the CD
 `NOTICE-thirdparty.txt` covers the main jar only and says each member carries its own notice, so Rustic's MIT notice is in

@@ -1,5 +1,7 @@
 # Plan: farming, cooking and homesteading batch (2026-11-07)
 
+> **Superseded by [plan_food_farming.md](../plan_food_farming.md)** (2026-12-04). Kept as a record; do not edit.
+
 > **Status 2026-12-01: closed.** Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
 **Status 2026-11-07 night: BUILT except `kitchen #36` (double fridges, not started) and F2 (random-tick audit done as a

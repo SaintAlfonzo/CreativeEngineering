@@ -1,5 +1,7 @@
 # Plan: crop yields, second wave
 
+> **Superseded by [plan_food_farming.md](../plan_food_farming.md)** (2026-12-04). Kept as a record; do not edit.
+
 > **Status 2026-12-01: closed.** Built 2026-11-14 except farming/crops #56 (adzuki, bush, peanut and mini cantaloupe soils; waits on an owner pick). Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (7), [plan_combined_common.md](plan_combined_common.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
 Owner decisions of 2026-11-14 (scratchpad; answers to Q2, Q4, Q6, Q7 and the bush breakdown the same day), on top of the built soil yield system in [crop_yields.md](crop_yields.md).

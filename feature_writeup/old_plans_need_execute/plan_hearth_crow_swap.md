@@ -1,5 +1,7 @@
 # Hearth crow: spawn crash fix and the swap from Alex's Mobs' crow (2026-11-10)
 
+> **Superseded by [plan_food_farming.md](../plan_food_farming.md)** (2026-12-04). Kept as a record; do not edit.
+
 > **Status 2026-12-01: closed.** Built 2026-11-10; the crow crash fix is Complete (creativedelight/members #54). Check it against the latest runs before trusting its "not installed" text. Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (7), [plan_combined_common.md](plan_combined_common.md) (3); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
 Status: **BUILT 2026-11-10, not installed (the game was running), not run.** Creative Delight and Creative Common jars built; scratch rows SQ-HCS-01 to -12, CQ-HCS-01, rewritten SQ-HH crow rows. Deviations in section 10. Was: PLANNED. One build (owner, 2026-11-10): crash fix, H&H crow port, AM crow drop, nest-driven

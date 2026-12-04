@@ -1,5 +1,7 @@
 # Plan: food batch 2026-11-19 (cheese, pizza, flavor, seeds, fats)
 
+> **Superseded by [plan_food_farming.md](../plan_food_farming.md)** (2026-12-04). Kept as a record; do not edit.
+
 > **Status 2026-12-01: closed.** Built 2026-11-19, waves A to E plus rulings R25 to R31; waiting on in-game tests. Not built: whale oil cauldron route (dairy-fats-and-batter #2, needs a helper or Java), pizza textures (owner art). Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (20), [plan_combined_common.md](plan_combined_common.md) (2); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
 Owner-selected rows (chat 2026-11-19) from the Dishes, Baking, Food Rules, Drinks and Farming categories of

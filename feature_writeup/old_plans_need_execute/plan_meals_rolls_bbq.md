@@ -1,5 +1,7 @@
 # Plan: Large Meals, Roll Delight and Barbeque's Delight changes (2026-11-04)
 
+> **Superseded by [plan_food_farming.md](../plan_food_farming.md)** (2026-12-04). Kept as a record; do not edit.
+
 Source: the "Writeup plans" block of [todo/scratchpad.md](todo/scratchpad.md) (owner, 2026-11-04). Status: **BUILT 2026-11-04** (CD jar built, not installed; see "Build record" at the end).
 Items marked "later" are not in this plan; they became TODO rows (section 5). The hostile delight / seasoning / misc notes in the
 scratchpad's "Idea, Notes, Changes" block are not part of this plan (scratchpad rule).

@@ -23,27 +23,27 @@ Columns: open rows = rows of the plan (by `plan` field, now or before the 2026-1
 | [plan_cd_namespace.md](plan_cd_namespace.md) | 8 | 2026-11-28 | - |
 | [plan_combined_other_jars.md](plan_combined_other_jars.md) | 145 | 2026-12-01 | 145 rows (`todo.py find --plan plan_combined_other_jars.md`) |
 | [plan_corpses.md](plan_corpses.md) | 8 | 2026-11-30 | `corpses #9` |
-| [plan_creative_delight.md](plan_creative_delight.md) | 7 | 2026-11-28 | 7 rows (`todo.py find --plan plan_creative_delight.md`) |
+| [plan_creative_delight.md](plan_creative_delight.md) | 7 | 2026-11-28 | - (merged into [plan_food_farming.md](../plan_food_farming.md)) |
 | [plan_creative_flesh.md](plan_creative_flesh.md) | 0 | 2026-12-01 | - (merged into [plan_flesh_2.md](../plan_flesh_2.md)) |
 | [plan_creative_oxidation.md](plan_creative_oxidation.md) | 7 | 2026-12-01 | 7 rows (`todo.py find --plan plan_creative_oxidation.md`) |
 | [plan_creative_tips.md](plan_creative_tips.md) | 5 | 2026-11-28 | - |
-| [plan_crop_yields_wave2.md](plan_crop_yields_wave2.md) | 8 | 2026-11-28 | - |
+| [plan_crop_yields_wave2.md](plan_crop_yields_wave2.md) | 8 | 2026-11-28 | - (merged into [plan_food_farming.md](../plan_food_farming.md)) |
 | [plan_diet_books.md](plan_diet_books.md) | 13 | 2026-11-28 | `food-tuning #12` |
 | [plan_diet_books_r2.md](plan_diet_books_r2.md) | 12 | 2026-11-20 | 13 rows (`todo.py find --plan plan_diet_books_r2.md`) |
 | [plan_easy_fixes_1122.md](plan_easy_fixes_1122.md) | 11 | 2026-11-28 | 11 rows (`todo.py find --plan plan_easy_fixes_1122.md`) |
 | [plan_exec_1117.md](plan_exec_1117.md) | 0 | 2026-11-24 | - |
-| [plan_farming_cooking_batch.md](plan_farming_cooking_batch.md) | 1 | 2026-11-28 | - |
+| [plan_farming_cooking_batch.md](plan_farming_cooking_batch.md) | 1 | 2026-11-28 | - (merged into [plan_food_farming.md](../plan_food_farming.md)) |
 | [plan_flesh_recipes.md](plan_flesh_recipes.md) | 0 | 2026-11-28 | - |
 | [plan_flesh_that_hates.md](plan_flesh_that_hates.md) | 0 | 2026-12-01 | - (merged into [plan_flesh_2.md](../plan_flesh_2.md)) |
-| [plan_food_batch_1119.md](plan_food_batch_1119.md) | 22 | 2026-11-29 | `dishes/pickles-and-ferments #14` |
-| [plan_food_cooking_batch.md](plan_food_cooking_batch.md) | 1 | 2026-11-28 | - |
+| [plan_food_batch_1119.md](plan_food_batch_1119.md) | 22 | 2026-11-29 | - (merged into [plan_food_farming.md](../plan_food_farming.md)) |
+| [plan_food_cooking_batch.md](plan_food_cooking_batch.md) | 1 | 2026-11-28 | - (merged into [plan_food_farming.md](../plan_food_farming.md)) |
 | [plan_food_diversity_1121.md](plan_food_diversity_1121.md) | 4 | 2026-11-28 | `food-tuning #32`, `food-tuning #33`, `food-tuning #34`, `food-tuning #35`, `food-tuning #36` |
-| [plan_hearth_crow_salt.md](plan_hearth_crow_salt.md) | 0 | 2026-11-28 | - |
-| [plan_hearth_crow_swap.md](plan_hearth_crow_swap.md) | 10 | 2026-11-28 | - |
+| [plan_hearth_crow_salt.md](plan_hearth_crow_salt.md) | 0 | 2026-11-28 | - (merged into [plan_food_farming.md](../plan_food_farming.md)) |
+| [plan_hearth_crow_swap.md](plan_hearth_crow_swap.md) | 10 | 2026-11-28 | - (merged into [plan_food_farming.md](../plan_food_farming.md)) |
 | [plan_jei_tab_tweaks.md](plan_jei_tab_tweaks.md) | 0 | - | - |
 | [plan_load_tick_perf.md](plan_load_tick_perf.md) | 10 | 2026-11-29 | - |
 | [plan_loading_tips_screens.md](plan_loading_tips_screens.md) | 5 | 2026-11-28 | - |
-| [plan_meals_rolls_bbq.md](plan_meals_rolls_bbq.md) | 8 | 2026-11-29 | 8 rows (`todo.py find --plan plan_meals_rolls_bbq.md`) |
+| [plan_meals_rolls_bbq.md](plan_meals_rolls_bbq.md) | 8 | 2026-11-29 | - (merged into [plan_food_farming.md](../plan_food_farming.md)) |
 | [plan_misc_1117.md](plan_misc_1117.md) | 1 | 2026-11-28 | `ingredients #44` |
 | [plan_owner_ids.md](plan_owner_ids.md) | 8 | 2026-11-28 | - |
 | [plan_owner_notes_1119.md](plan_owner_notes_1119.md) | 6 | 2026-11-20 | `food-tuning #17`, `food-tuning #18`, `food-tuning #19`, `gameplay/blockrunner #15`, `gameplay/blockrunner #16`, `gameplay/blockrunner #17` |
@@ -61,7 +61,7 @@ Columns: open rows = rows of the plan (by `plan` field, now or before the 2026-1
 | [plan_rp_standalone.md](plan_rp_standalone.md) | 18 | 2026-11-28 | 7 rows (`todo.py find --plan plan_rp_standalone.md`) |
 | [plan_rules_fixes.md](plan_rules_fixes.md) | 18 | 2026-11-24 | 12 rows (`todo.py find --plan plan_rules_fixes.md`) |
 | [plan_rules_fixes_followup.md](plan_rules_fixes_followup.md) | 0 | 2026-11-17 | - |
-| [plan_rustic_fold_in.md](plan_rustic_fold_in.md) | 0 | 2026-11-28 | - |
+| [plan_rustic_fold_in.md](plan_rustic_fold_in.md) | 0 | 2026-11-28 | - (merged into [plan_food_farming.md](../plan_food_farming.md)) |
 | [plan_scratch_bugfix_1103.md](plan_scratch_bugfix_1103.md) | 0 | 2026-12-01 | - |
 | [plan_scratch_findings_1121.md](plan_scratch_findings_1121.md) | 9 | 2026-11-28 | 9 rows (`todo.py find --plan plan_scratch_findings_1121.md`) |
 | [plan_scratch_fixes_1123.md](plan_scratch_fixes_1123.md) | 10 | 2026-11-28 | 12 rows (`todo.py find --plan plan_scratch_fixes_1123.md`) |
@@ -69,7 +69,7 @@ Columns: open rows = rows of the plan (by `plan` field, now or before the 2026-1
 | [plan_scratch_testing_expansion.md](plan_scratch_testing_expansion.md) | 0 | 2026-11-28 | - |
 | [plan_shocked_electrified.md](plan_shocked_electrified.md) | 10 | - | 10 rows (`todo.py find --plan plan_shocked_electrified.md`) |
 | [plan_small_fixes_1116.md](plan_small_fixes_1116.md) | 20 | 2026-11-28 | `blocks/flower-pots #14`, `dishes/ingredients #38`, `gear/tuning #15`, `largecontent/mod-additions #89` |
-| [plan_smoothies.md](plan_smoothies.md) | 3 | 2026-11-23 | - |
+| [plan_smoothies.md](plan_smoothies.md) | 3 | 2026-11-23 | - (merged into [plan_food_farming.md](../plan_food_farming.md)) |
 | [plan_structure_catalogue.md](plan_structure_catalogue.md) | 1 | 2026-11-28 | - |
 | [plan_texture_tools_gui.md](plan_texture_tools_gui.md) | 1 | 2026-11-22 | - |
 | [plan_unblocked_batch_1121.md](plan_unblocked_batch_1121.md) | 21 | 2026-12-01 | - |
