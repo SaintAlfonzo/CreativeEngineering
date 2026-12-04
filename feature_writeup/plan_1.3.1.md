@@ -89,7 +89,6 @@ Supplementaries jar), `gear-tuning #1` (Equipment NCH errors off the full pack),
 
 | Item | Where |
 |---|---|
-| `sh apply.sh server` and `client` on the player folders (owner) | [plan_1.3.0.md](plan_1.3.0.md) B8; decision REL-1 first |
 | No update can be built from 1.3.0 | `releases #3`, decision FX-2 |
 | Cleanup warnings over their limit: 26 stalled In Progress rows, 1 Testing row with every tier passed, 125 rows with status words in `details`, 2 finished plans still open | [cleanup_2026-12-01.md](status/cleanup_2026-12-01.md) |
 
