@@ -128,27 +128,27 @@ expect HOP05-still-age1$
 expect HOP05-unsterilized$
 reject \[cdevtest\] verb=\S+ done=0
 
-## SQ-HOP-06 | hops vine chunks over two forest sites: at least 1 and at most a quarter of the wild carrot chunks
+## SQ-HOP-06 | hops vine chunks over four forest sites: 1 to 20 in 1024 chunks
 @phase worldgen
 @group B (fresh world)
-@commands As SQ-HH-304 (two located forests, 256 chunks each): `/zhh2 countset` of `hearthandharvest:hops_vine` and `farmersdelight:wild_carrots` per site; the chunk counts of both sites are summed in a shell check
-@pass hops vine chunk count at least 1 over the two sites and at most a quarter of the wild carrot chunk count (rarity 96 vs 120, but one tree per hit, several vine blocks per tree; compare chunks with a hit, not blocks); `columns skipped: 0`
+@commands Four located forests, 256 chunks each: `/zhh2 countset` of `hearthandharvest:hops_vine` and `farmersdelight:wild_carrots`; a shell check sums the chunks
+@pass 1 to 20 chunks with a hops vine (rarity 1 in 96, a hit needs a trunk), wild carrots present; `columns skipped: 0` at each site
 @fails `worldgen/placed_feature/wild/wild_hops.json` (rarity 96, `MOTION_BLOCKING_NO_LEAVES`), `TrunkVineFeature` (trunk search: a log with a non-log below within origin y-6..+10); zero vines at both sites with carrots present: the feature is not placed (Brewing jar out)
 @from batches/r1115/p5_b1.qb
 @jars creativedelight powergrid
 @reviewed 2026-11-26
 # self-contained since 2026-11-26 (r1126q, BATCH-FAULT in r1124fx: the row had no steps and was judged from another step's lines); steps of SQ-HH-304 plus the compare
-> locate biome minecraft:forest
+# 240 blocks per side span at most 16 chunks; a 256-chunk box needs about 300 s to load
+> execute positioned -300 70 0 run locate biome minecraft:forest
 waitlog (minecraft:forest is at \[|Could not find) 300
 capture P is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {P1-120} {P3-120} {P1+119} {P3+119}
-# BF-FIX r1128q judge: a box of 257 blocks per side spans 17 chunks (289, "Too many chunks (maximum 256, specified 289)", 65536 columns skipped at site 1): 240 blocks per side span at most 16 chunks
-# 2026-11-28 (judge-2a7, r1126q2a): site 1 had 42016 of 65536 columns skipped (chunks not loaded after 90 s, server behind): wait 300 s for each 256-chunk box
 sleep 300
 > zhh2 countset {P1-120} 40 {P3-120} {P1+119} 120 {P3+119} hearthandharvest:hops_vine,farmersdelight:wild_carrots
 waitlog countset farmersdelight:wild_carrots: \d+ 120
-capture HV1 countset hearthandharvest:hops_vine: \d+ \(in (\d+) chunks\)
-capture WC1 countset farmersdelight:wild_carrots: \d+ \(in (\d+) chunks\)
+capture HP countset hearthandharvest:hops_vine: \d+ \(in (\d+) chunks\)
+capture WP countset farmersdelight:wild_carrots: \d+ \(in (\d+) chunks\)
+> forceload remove {P1-120} {P3-120} {P1+119} {P3+119}
 > execute positioned 2144 70 -2592 run locate biome minecraft:forest
 waitlog (minecraft:forest is at \[(?!{P1}, )|Could not find) 300
 capture Q is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
@@ -156,11 +156,32 @@ capture Q is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 sleep 300
 > zhh2 countset {Q1-120} 40 {Q3-120} {Q1+119} 120 {Q3+119} hearthandharvest:hops_vine,farmersdelight:wild_carrots
 waitlog countset farmersdelight:wild_carrots: \d+ 120
-capture HV2 countset hearthandharvest:hops_vine: \d+ \(in (\d+) chunks\)
-capture WC2 countset farmersdelight:wild_carrots: \d+ \(in (\d+) chunks\)
-count \[zhh2\] countset columns skipped: 0$ == 2
-# 2026-12-03 r1203b: 'at most a quarter of the carrot chunks' was wrong against the docs: hops 1 in 96 chunks, wild carrots 1 in 60 (crops_by_biome.md), so about 0.6 of the carrot count, and 3 carrot chunks in 512 is itself a low draw (8.5 expected). Docs value: 512 chunks / 96 = 5.3 hops chunks; 1 to 12 allows a tree-only feature and a Poisson spread
-shell python3 -c "import sys; h=int('{HV1}')+int('{HV2}'); w=int('{WC1}')+int('{WC2}'); print('hops chunks',h,'carrot chunks',w); sys.exit(0 if 1<=h<=12 and w>0 else 1)"
+capture HQ countset hearthandharvest:hops_vine: \d+ \(in (\d+) chunks\)
+capture WQ countset farmersdelight:wild_carrots: \d+ \(in (\d+) chunks\)
+> forceload remove {Q1-120} {Q3-120} {Q1+119} {Q3+119}
+> execute positioned -2500 70 2500 run locate biome minecraft:forest
+waitlog (minecraft:forest is at \[(?!{P1}, )(?!{Q1}, )|Could not find) 300
+capture S is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {S1-120} {S3-120} {S1+119} {S3+119}
+sleep 300
+> zhh2 countset {S1-120} 40 {S3-120} {S1+119} 120 {S3+119} hearthandharvest:hops_vine,farmersdelight:wild_carrots
+waitlog countset farmersdelight:wild_carrots: \d+ 120
+capture HS countset hearthandharvest:hops_vine: \d+ \(in (\d+) chunks\)
+capture WS countset farmersdelight:wild_carrots: \d+ \(in (\d+) chunks\)
+> forceload remove {S1-120} {S3-120} {S1+119} {S3+119}
+> execute positioned 3000 70 3000 run locate biome minecraft:forest
+waitlog (minecraft:forest is at \[(?!{P1}, )(?!{Q1}, )(?!{S1}, )|Could not find) 300
+capture T is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {T1-120} {T3-120} {T1+119} {T3+119}
+sleep 300
+> zhh2 countset {T1-120} 40 {T3-120} {T1+119} 120 {T3+119} hearthandharvest:hops_vine,farmersdelight:wild_carrots
+waitlog countset farmersdelight:wild_carrots: \d+ 120
+capture HT countset hearthandharvest:hops_vine: \d+ \(in (\d+) chunks\)
+capture WT countset farmersdelight:wild_carrots: \d+ \(in (\d+) chunks\)
+> forceload remove {T1-120} {T3-120} {T1+119} {T3+119}
+count \[zhh2\] countset columns skipped: 0$ == 4
+# 2026-12-04: 1024 chunks. The docs rate (1 in 96) gives up to 10.7 hops chunks; r1203 saw 4 and r1204a 0 in 512, so fewer hits find a trunk
+shell python3 -c "import sys; h={HP}+{HQ}+{HS}+{HT}; w={WP}+{WQ}+{WS}+{WT}; print('hops chunks',h,'carrot chunks',w); sys.exit(0 if 1<=h<=20 and w>0 else 1)"
 reject \[zhh2\] .*(error|Error)
 
 ## SQ-HOP-15 | judged from SQ-HH-304's countsets: wild carrots and adzuki sprouts found in the forest boxes (chance 60, rarity 64)

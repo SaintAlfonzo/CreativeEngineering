@@ -591,35 +591,42 @@ reject \[cdevtest\] verb=(\S+ done=0|pbot\.\S+ .*error=)
 look the first census (by_type) lists mooblooms (`moremooblooms:moobloom`) and baby mob types when they spawned in the 1200 ticks (a chance event, recorded, not judged); the calf line (Age negative) belongs to the bred pair, its variant follows the parents (red x red = red)
 > execute as @e[tag=spf71] run kill @s
 
-## SQ-SPF-72 | Worldgen: leaf decay, Forgiving Void, biome-tagged loot
+## SQ-SPF-72 | Worldgen: leaf decay and Forgiving Void
 @phase worldgen
 @group B
-@commands Worldgen, blocks and survival: break the trunk of a fresh oak, 400 ticks, count leaves; drop the bot into the void in the End or below y -64 (`/tp bot ~ -100 ~`); `/zq` loot roll of a chest with a `BiomeTagCondition` pool in a desert vs a plains chest
-@pass leaves decay within the `[leaf_decay]` range, leaf piles drop; Forgiving Void returns the bot to the surface; biome-tagged loot only in the matching biome
+@commands an oak on a grass platform, its trunk removed, 400 ticks, leaves and piles counted; a bot dropped from y -100
+@pass leaves decay within the `[leaf_decay]` range, leaf piles drop; Forgiving Void returns the bot to the surface
 @fails `FastLeafDecayPort` / `forgivingvoid/` listeners not on Worldgen's bus; `loot/` condition type registered under the wrong id
 @from batches/r1106spf/b2.qb
 @reviewed 2026-11-16
 @absent minecraft:oak (a configured feature id for /place feature, not in the registry dump)
-# BF-FIX runner-1 prescreen 2026-12-01: the 300 300 site was unloaded and qa came only from SQ-SPF-70/71 -> spawn qa here, forceload the 4 chunks of the site
-> execute unless entity qa run pbot spawn qa 0 120 0 minecraft:overworld creative
+# 2026-12-04: the oak used to be placed at the console's y 0, so no tree ever stood; the void half reads the height every second (bots
+# answer teleports now); biome-tagged loot is SQ-FN-02's
 > forceload add 288 288 311 311
 sleep 10
-> tp qa 300 120 300
-sleep 8
-> place feature minecraft:oak 300 ~ 300
-> execute positioned 300 ~ 300 run fill ~-1 ~ ~-1 ~1 ~8 ~1 minecraft:air replace minecraft:oak_log
+> fill 293 119 293 307 119 307 minecraft:grass_block
+> fill 293 120 293 307 140 307 minecraft:air
+> place feature minecraft:oak 300 120 300
+> cdevtest count 293 120 293 307 140 307 minecraft:oak_leaves
+expect \[cdevtest\] verb=count .*n=[1-9]
+> fill 300 120 300 300 140 300 minecraft:air replace minecraft:oak_log
 > cdevtest tickwarp 400
 waitlog verb=tickwarp end=done 60
-> cdevtest count 294 -64 294 306 200 306 minecraft:oak_leaves
-> cdevtest count 294 -64 294 306 200 306 immersive_weathering:oak_leaf_pile
-> gamemode survival qa
-> tp qa 0 -100 0
-sleep 6
-> data get entity qa Pos
-> gamemode creative qa
+> cdevtest count 293 120 293 307 140 307 minecraft:oak_leaves
+> cdevtest count 293 120 293 307 140 307 immersive_weathering:oak_leaf_pile
 shell grep -A4 "^\[leaf_decay\]" config/creativeworldgen-common.toml | head -5
 > forceload remove 288 288 311 311
-look leaves gone or decaying within the [leaf_decay] range, leaf piles left; bot returned to the surface (y above 60) by Forgiving Void; loot BiomeTagCondition is checked in the client chest look (CQ-SPF-01) unless zloot probe added
+> pbot spawn qa 0 120 0 minecraft:overworld survival
+sleep 3
+> tp qa 0 -100 0
+repeat 12
+sleep 1
+> data get entity qa Pos
+end
+count entity data: \[-?\d+\.\d+d, [1-5]\d\d\.\d+d, -?\d+\.\d+d\] >= 1
+reject qa fell out of the world
+> pbot remove qa
+look the second oak_leaves count (after the 400 ticks) is 0 or a few; the leaf pile count can be 0 (chance per leaf)
 reject \[cdevtest\] verb=\S+ .*error=
 
 ## SQ-SPF-73 | Worldgen wild crops at the plains SQ-NM-01 located (literal box via {PL}; zq count takes no ~)

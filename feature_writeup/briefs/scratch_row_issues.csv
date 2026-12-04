@@ -1,16 +1,10 @@
 id,file,issue,detail
 SQ-CCO-09,tools/scratch_query/batches/r1201d/rows/CCO.qb,empty,1 command(s) found nothing
 SQ-CGE-06,tools/scratch_query/batches/r1201d/rows/CGE.qb,empty,1 command(s) found nothing
-SQ-FDB-07,tools/scratch_query/batches/r1201d/rows/RD.qb,empty,5 command(s) found nothing
-SQ-FSD-05,tools/scratch_query/batches/r1201d/rows/FSD.qb,empty,2 command(s) found nothing
 SQ-GAP-05,tools/scratch_query/batches/r1201d/rows/GAP.qb,empty,2 command(s) found nothing
-SQ-GLD-14,tools/scratch_query/batches/r1201d/rows/GLD.qb,empty,1 command(s) found nothing
-SQ-PF-13,tools/scratch_query/batches/r1201d/rows/PF.qb,empty,1 command(s) found nothing
 SQ-SCAT-06,tools/scratch_query/batches/r1201d/rows/SCAT.qb,empty,1 command(s) found nothing
 SQ-SPF-11,tools/scratch_query/batches/r1201d/rows/SPF.qb,empty,1 command(s) found nothing
-SQ-SPF-13,tools/scratch_query/batches/r1201d/rows/SPF.qb,empty,4 command(s) found nothing
 CQ-CMP-41,tools/scratch_query/batches/r1201d/rows/CMP.qb,lint,"unloaded: 70 0 0 (the_nether) is outside every forceload of the selected rows so far (another batch's forceload, a bot nearby, or a stale coordinate)"
-SQ-PTH-26,tools/scratch_query/batches/r1201d/rows/PTH.qb,lint,var: {exit} never captured in this batch and not in --vars (an earlier batch's vars.json?)
 CQ-CC13-03,tools/scratch_query/batches/r1201d/rows/CC13.qb,verdict,INCONCLUSIVE 2026-11-30: 
 CQ-CMP-33,tools/scratch_query/batches/r1201d/rows/CMP.qb,verdict,LOOK 2026-11-28: 
 CQ-CMP-41,tools/scratch_query/batches/r1201d/rows/CMP.qb,verdict,BATCH-FAULT 2026-11-30: owner 2026-11-30: shots were loading screens and a death screen; row must wait for the world and survive the portal trip
@@ -21,8 +15,6 @@ CQ-SINK-02,tools/scratch_query/batches/r1201d/rows/SINK.qb,verdict,LOOK 2026-12-
 CQ-SINK-03,tools/scratch_query/batches/r1201d/rows/SINK.qb,verdict,LOOK 2026-12-01: 
 SQ-AC-04,tools/scratch_query/batches/r1201d/rows/AC.qb,verdict,"BATCH-FAULT 2026-11-20: judge-2, 2026-11-20, @group client row (do/shot/@s) run on a server-only boot without the capture driver; no player so armor never applied"
 SQ-BLC-02,tools/scratch_query/batches/r1201d/rows/BLC.qb,verdict,HARNESS 2026-12-02: shell exit 1: kubejs/generation_scripts/worldgen/biome_layout_cache.json.gz kubejs/generation_scripts/worldgen/biome_layout_cache.json.gz differ: by
-SQ-CS2-02,tools/scratch_query/batches/r1201d/rows/CS2.qb,verdict,"BATCH-FAULT 2026-12-04: judge, 2026-12-04: stale row for the 1.1.06 migration (owner superseded 2026-11-18); now 40 swap list files, 5 namespace moves; needs a rewrite, not simple"
-SQ-CS2-03,tools/scratch_query/batches/r1201d/rows/CS2.qb,verdict,"BATCH-FAULT 2026-12-04: judge, 2026-12-04: stale 1.1.06 migration row; H1-H3 captures come from the superseded CS2-01 boot; needs a rewrite or @superseded, not simple"
 SQ-CWG-09,tools/scratch_query/batches/r1201d/rows/CWG.qb,verdict,"BATCH-FAULT 2026-12-04: judge, 2026-12-04: perf bot never acks teleports so Forgiving Void skips it (fell to y -522 at the End); known, TODO misc-gameplay #3; tool change, not simple; witch wears copper diving gear"
 SQ-EF-05,tools/scratch_query/batches/r1201d/rows/EF.qb,verdict,LOOK 2026-12-03: 
 "SQ-EFB-09 (earth, other grounds)",tools/scratch_query/batches/r1201d/rows/EFB.qb,verdict,"INCONCLUSIVE 2026-12-04: row repair, 2026-12-04: judged with the new --biome filter on the saved world. The volcanic check still exits 1 (foreign gravel, not in the ground_match/grass family), badlands has no start; needs a ruling on gravel and a badlands sample"
@@ -31,7 +23,6 @@ SQ-EFB-13 (pruned pieces gone),tools/scratch_query/batches/r1201d/rows/EFB.qb,ve
 SQ-EFB-16 (switch off),tools/scratch_query/batches/r1201d/rows/EFB.qb,verdict,"BATCH-FAULT 2026-12-04: judge 2026-12-04: square 244 -60 has 1 start (village_siege_ring 245 -62), recount over6 0, base water 0, water-below max 2: no hard case under earthFill=false; second repair did not help"
 "SQ-EFB-21 (sand base, counted)",tools/scratch_query/batches/r1201d/rows/EFB.qb,verdict,"HARNESS 2026-12-04: shell exit 1: recount: desert_village_temple:village_temple chunk -67 -92: over6 0 -> 0, water-below max 1 -> 1, base water 4 -> 0 recount: towns_and_towers:village_badlands chunk -227 263: over6 65 -> 5, water-bel"
 SQ-FN-02,tools/scratch_query/batches/r1201d/rows/RD.qb,verdict,INCONCLUSIVE 2026-12-03: 
-SQ-FTW-03,tools/scratch_query/batches/r1201d/rows/FTW.qb,verdict,INCONCLUSIVE 2026-12-03: 
 SQ-HOP-06,tools/scratch_query/batches/r1201d/rows/HOP.qb,verdict,"INCONCLUSIVE 2026-12-03: judge r1204a 2026-12-03: hops 0 chunks, carrots 8 of 512 (r1203: 4 and 3); expected 5.3 hops chunks from crops_by_biome.md but trunk-search failures lower it; luck against a feature that is not placed is not provable from the log; not fixed"
 SQ-META31-02,tools/scratch_query/batches/r1201d/rows/META31.qb,verdict,BATCH-FAULT 2026-12-03: 
 SQ-META31-03,tools/scratch_query/batches/r1201d/rows/META31.qb,verdict,BATCH-FAULT 2026-12-03: 
@@ -47,7 +38,6 @@ SQ-RFX-19,tools/scratch_query/batches/r1201d/rows/RFX.qb,verdict,INCONCLUSIVE 20
 SQ-RFX-30,tools/scratch_query/batches/r1201d/rows/RFX.qb,verdict,INCONCLUSIVE 2026-12-02: 
 SQ-SALT-04,tools/scratch_query/batches/r1201d/rows/SALT.qb,verdict,"BATCH-FAULT 2026-12-04: scratch-judge 2026-12-04: 40 of 40 places failed at fixed y 63, nothing placed; product FAIL stands from r1204d (TODO seasoning #31), open"
 SQ-SB-06,tools/scratch_query/batches/r1201d/rows/SB.qb,verdict,LOOK 2026-12-03: 
-SQ-SPF-100,tools/scratch_query/batches/r1201d/rows/SPF.qb,verdict,BATCH-FAULT 2026-12-03: 
 SQ-SPF-72,tools/scratch_query/batches/r1201d/rows/SPF.qb,verdict,INCONCLUSIVE 2026-12-02: 
 SQ-TD-04,tools/scratch_query/batches/r1201d/rows/TD.qb,verdict,BATCH-FAULT 2026-12-04: 
 SQ-TER-02,tools/scratch_query/batches/r1201d/rows/TER.qb,verdict,LOOK 2026-12-02: 
@@ -55,6 +45,7 @@ SQ-TER-03,tools/scratch_query/batches/r1201d/rows/TER.qb,verdict,LOOK 2026-12-02
 SQ-TER-06,tools/scratch_query/batches/r1201d/rows/TER.qb,verdict,BATCH-FAULT 2026-12-02: 
 SQ-TSY-01,tools/scratch_query/batches/r1201d/rows/TSY.qb,verdict,"BATCH-FAULT 2026-11-27: judge-2a6, 2026-11-28, built line is lazy (first remote player's datapack sync); needs the scratch client, bots have no remote channel; not simple"
 SQ-UPG-10,tools/scratch_query/batches/r1201d/rows/UPG.qb,verdict,INCONCLUSIVE 2026-12-03: 
+SQ-VG-02,tools/scratch_query/batches/r1201d/rows/RD.qb,verdict,INCONCLUSIVE 2026-12-04: 
 SQ-W2D-02,tools/scratch_query/batches/r1204/w2_recipes.qb,verdict,"BATCH-FAULT 2026-12-04: judge 2026-12-04: second fault; the reject on echoing/teleportation/drill/dousing recipes reads the whole log, so the aluminum rod's own uses list matches it (stick list itself is clean); needs a scoped check, left"
 SQ-W2G-01,tools/scratch_query/batches/r1204/w2_gameplay.qb,verdict,"BATCH-FAULT 2026-12-04: scratch-judge 2026-12-04: third fault, portal blocks arrive after the sleep, NP-02 unproven; open (run doc r1204i)"
 SQ-W2G-14,tools/scratch_query/batches/r1204/w2_gameplay.qb,verdict,"BATCH-FAULT 2026-12-04: perf bot never acknowledges teleports, so Forgiving Void skips it (as SQ-CWG-09)"
@@ -75,7 +66,6 @@ SQ-WGE-05b (A5),tools/scratch_query/batches/r1201d/rows/WGE.qb,verdict,CRASH 202
 SQ-WGE-14 (A6),tools/scratch_query/batches/r1201d/rows/WGE.qb,verdict,BATCH-FAULT 2026-12-04: the count rule read a two block waystone as two; the saved log holds one waystone at each of the 4 sites
 SQ-BBQF-04,tools/scratch_query/batches/r1201d/rows/BBQF.qb,villager,latest verdict PASS
 SQ-BM-02,tools/scratch_query/batches/r1201d/rows/BM.qb,villager,latest verdict PASS
-SQ-CGE-06,tools/scratch_query/batches/r1201d/rows/CGE.qb,villager,latest verdict PASS
 SQ-CGE-09a,tools/scratch_query/batches/r1201d/rows/CGE.qb,villager,latest verdict PASS
 SQ-CMP-45,tools/scratch_query/batches/r1201d/rows/CMP.qb,villager,latest verdict PASS
 SQ-ENC-01,tools/scratch_query/batches/r1201d/rows/SSP.qb,villager,latest verdict PASS

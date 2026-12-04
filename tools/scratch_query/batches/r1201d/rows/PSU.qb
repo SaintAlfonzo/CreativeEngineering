@@ -2648,7 +2648,7 @@ waitlog Task finished for minecraft:the_end 3600
 waitlog Saved the game$ 120
 shell python3 $INST/tools/block_census.py "$(grep -m1 '^level-name=' server.properties | cut -d= -f2)" quark:dusky_myalite quark:myalite_crystal --dim end > ../psw05.txt 2>&1; head -40 ../psw05.txt; grep -qE '^  quark:dusky_myalite: [1-9]' ../psw05.txt
 bootreject (?i)QuarkSpiralSpireFootprintMixin.*(fail|error|could not)
-look rows/SQ-PSW-05.shell.txt lists the spire chunks; tp a spectator to 3 to 5 of them and look under each spike from the side: every base sits on end stone all round, none hangs over the void
+# the look from the side is in feature_writeup/testing/user_checks.md
 @@text
 @@text Results: not run yet.
 @@text

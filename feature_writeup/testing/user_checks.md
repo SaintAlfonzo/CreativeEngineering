@@ -1245,6 +1245,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 ## Earth Fill (structures)
 
 - **ST-33** The section is there: start the game -> the toml has `[worldgen]` with `systems`, `debug`, `pools`, `biome_solver`, `ground_match` (+ `sampling`) and `mass_place`; Create's config screen shows them. A normal rejoin logs the usual `[structure-tuning] 9 groups, 97 structure_sets written...` line (no DEBUG, no GROUPS OFF). *2026-10-13 scratch phase 1 (seed 8675309, 1.0.6 build jar): toml part passed (every listed section, plus locate/distant); Create config screen is a client check.* | [structure_tuning.md](../structure_tuning.md)
+- **SQ-EFB-13** a village that earth fill pruned (its `pruned K of N pieces` log line names the chunk), seen from the side -> no street ends in a lump of earth or a half path into the water; the rest of the village is joined. | TODO `structures/earthfill #3`
 
 ## Engineering Recipes (tech)
 
@@ -1348,6 +1349,7 @@ writeup's test list and here, under its family. Ids: writeup tests `PREFIX-NN`, 
 - **CQ-WGE-07a (B5)** WE-25: Cool Rain 1.0.2 and Serene Seasons loaded; `grep -i 'CoolRainSeasonMixin\|coolrain' logs/latest.log` after the title screen -> no mixin error or `InvalidInjectionException`; the INFO line `[creativecalendar] Cool Rain's rain sounds follow the season (handler$...$tickRain)`, no `[creativecalendar]` Cool Rain WARN | `worldgen/biomes #9`
 - **CQ-WGE-07b (B5)** `/weather rain`; stand in a desert for 60 s, in a plains biome in winter (`/time` forward to Winter Day 1 with the Calendar commands), in a plains biome in spring, and in a warm river in a desert -> no rain splash sounds in the desert or in winter snow (snow is quiet), splash sounds in spring plains; the warm river in a desert is dry (arid rule); each result agrees with the Season HUD word | `worldgen/biomes #9`
 - **PF-03** Names: JEI shows "Froststone" and its 10 variants (name as built; the plan said "Frost Stone"). | [worldgen_biomes.md](../briefs/worldgen_biomes.md)
+- **SQ-PSW-05** End spiral spires (the row's output lists their chunks), seen from below -> every base sits on end stone all round, none hangs over the void (ST-335).
 
 ## Seasons (worldgen)
 

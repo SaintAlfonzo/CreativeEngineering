@@ -70,17 +70,17 @@ expect (?i)mid autumn
 
 ## SQ-TD-04 | wine clock follows
 @group server
-@commands `/wine clock set 0 days`; `/ccaltime date add 1 month`; `/wine time`; `/ccaltime date add -1 month`; `/wine time`
-@pass clock 8 days after the forward step, back to about 0 after the backward one; chat says "wine clock moved back"; no WARN in latest.log
+@commands `/wine clock set 0 days`; `/ccaltime date add 1 month`; `/ccaltime date add -1 month`
+@pass the forward step says the wine clock follows (+8.0 days), the backward one that it moved back (-8.0 days); no WARN in latest.log
 @fails VintageClock.add reflection failed (name or signature changed)
 @from batches/r1106spf/b1.qb
+# 2026-12-04: a dedicated server prints /wine replies as bare lang keys, so the clock is judged from the date command's console text
 > wine clock set 0 days
 > ccaltime date add 1 month
-> wine time
+expect \[time\] Moved to .*\(\+8\.0 days; wine clock follows\)
 > ccaltime date add -1 month
-> wine time
+expect \[time\] Moved to .*\(-8\.0 days; wine clock moved back\)
 reject (?i)WARN.*(VintageClock|wine)
-look wine time reads 8 days after the forward step and about 0 after the backward one; the chat line "wine clock moved back" goes to the console too
 
 ## SQ-TD-05 | every /cetime date change is logged
 @group server

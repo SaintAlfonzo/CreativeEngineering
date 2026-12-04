@@ -13,6 +13,7 @@ rows. Open decisions: CR-D2 in [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md
 |---|---|---|---|---|
 | ST-1 | "these villagers will be the default in the pack and swapping them in the test isnt a solution" | Tests keep Minecraft Comes Alive (MCA) villagers on and test on them | 2026-12-04 | chat 2026-12-04 |
 | ST-2 | "rewrite all of the older faulty rows, and any other rows with identified issues after this" | The row rewrite is the last step, after the tools it needs | 2026-12-04 | chat 2026-12-04 |
+| ST-3 | "dont rerun rows, just rewrite" | Step 6 rewrites the rows; nothing is rerun or rehearsed for it | 2026-12-04 | chat 2026-12-04 |
 
 ## Order
 
@@ -21,11 +22,11 @@ The owner asked for the boots on 2026-12-04 (chat). One game JVM at a time, clai
 | Step | Rows | Who | Built | Run state | Blocker |
 |---|---|---|---|---|---|
 | 1 Driver and row text, no jar | `#32`, `#37` (log across midnight), `#34` (tool), `#41`, `#45`, `#52`, `#53` (lint) | agent | yes | offline tests pass | none |
-| 2 One Creative Devtools and perfBot build | `#33`, `#37` (wait verb), `#38`, `#39`, `#51` | agent (impl) | yes, installed 2026-12-04 | not run | none |
-| 3 Boots that collect data | `#35` (census), `#34` and `#47` (fresh baselines) | agent | no | not run | owner starts the run; steps 1 and 2 |
-| 4 Villager rows | `#53`, list below | agent | no | not run | step 2 (`#38`) |
-| 5 Lower priority | `#26`, `#30`, `#43`, `#44`, `#46` | agent | no | not run | `#43`, `#44`: `#39` and `#45`; `#46`: CR-D2 |
-| 6 Rewrite every row with a known issue | `#40`, list below | agent | no | not run | steps 1 to 4 |
+| 2 One Creative Devtools and perfBot build | `#33`, `#37` (wait verb), `#38`, `#39`, `#51` | agent (impl) | yes, installed 2026-12-04; the later `eat` fix for drinks is source only | server verbs pass (r1204t, 4 rows); capture steps not run | none |
+| 3 Boots that collect data | `#35` (census), `#34` and `#47` (fresh baselines) | agent | yes | done 2026-12-04: baseline `pack-2026-12-04`, targets for seed 8675309 | none |
+| 4 Villager rows | `#53`, list below | agent | yes | r1204va stopped (ST-3): 10 PASS, 2 FAIL (`mod-integration #103`, `hearth-and-harvest #9`), SQ-MT-03 and SQ-SVA-03 not finished | none |
+| 5 Lower priority | `#26`, `#30`, `#43`, `#44`, `#46` | agent | `#43`, `#44`: shot spec written | no client launched | `#46`: CR-D2 |
+| 6 Rewrite every row with a known issue | `#40`, list below | agent | issue list done; old test queue not started | not rerun (ST-3) | none |
 
 `#41` asks for a reminder on every TODO request; step 1 does it.
 
@@ -60,7 +61,7 @@ Make it again before starting step 6:
 | `mca_off`, `villager` | Table above; other `villager` rows already ran on MCA villagers and need no change |
 
 Also SQ-DM-01, SQ-WG30-C02b (bot never spawned) and SQ-CS-09 (box too large). Every rewritten row passes
-`qrun.py lint` and a rehearsal (`#36`) before a full run.
+`qrun.py lint`; no rehearsal (ST-3).
 
 ### Old test queue
 
@@ -79,3 +80,6 @@ Also SQ-DM-01, SQ-WG30-C02b (bot never spawned) and SQ-CS-09 (box too large). Ev
   proposed; not decided.
 - 2026-12-04: step 2 built and installed (the install used `-PskipChecks`: three checks fail on docs of other plans); the
   `#41` code lists are in, 125 sections.
+- 2026-12-04: step 6: every row of the issue list read, and rewritten where its text was at fault. SQ-RFX-02 and -04 now
+  cover the old dump comparisons. Left as they are: product crashes (SQ-EFB-10, SQ-WGE-05b), SQ-EFB-21 (open ruling on the
+  over-air limit) and SQ-UPG-10 (CR-D2). The issue list keeps naming a rewritten row until its next run.

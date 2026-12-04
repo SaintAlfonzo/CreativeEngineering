@@ -84,6 +84,7 @@ expect nearest minecraft:swamp_hut is at
 
 ## SQ-EF-05 | sunk crypt entrance, seabed ruins (same world)
 @group B
+@owner true
 @commands boot: `grep 'terrain-adaptation'`; `/place structure philipsruins:ancient_crypt` on a slope and on flat ground; `/place structure philipsruins:ocean_ruins` and `ocean_fortress` on a seabed
 @pass load line counts 7 sunk starts, no `ignored` warning; crypt: the ground ring sits at the entrance roof, no pit, rooms open; record how the seabed ruins sit, for brief #3's tag decision (ST-238)
 @fails `ignored` for the crypt: its start pool has a terrain-matching element after all (read the pool json)

@@ -996,7 +996,7 @@ shell n=$(cat ../efb_ck_rv.n 2>/dev/null || echo 0); for i in $(seq 1800); do [ 
 sleep 10
 shell grep -E '\[earth-fill\].*pruned [0-9]+ of [0-9]+ pieces' logs/latest.log | grep -v predicted | tail -5 | cut -c1-300; grep -qE '\[earth-fill\].*pruned [0-9]+ of [0-9]+ pieces' logs/latest.log
 shell L=$(grep -m1 '^level-name=' server.properties | cut -d= -f2); python3 -I $INST/tools/scratch_query/efb_judge.py gone "$L" logs/latest.log --id village
-look one pruned village (pbot spectator or the client block at its start chunk): no street ending in a beard blob or a half path into the water (E8), the rest of the village joined
+# the look from the side is in feature_writeup/testing/user_checks.md
 ## SQ-EFB-14 (undead castle, new air limit)
 @group B
 @commands the nearest castle (`/locate structure eugene:undead_castle`, as in SQ-WGE-03b), force-loaded: `/cdevtest under <x> <z> 4 undead_castle`, `/cdevtest state` at its centre (biome); `efb_judge.py vslog --id undead_castle`

@@ -470,7 +470,7 @@ expect \] W4P MB73lilybloom\s*$
 repeat 20
 > summon moremooblooms:moobloom 9026.5 -60 9204.5 {NoAI:1b,PersistenceRequired:1b,Variant:"moremooblooms:rosebloom"}
 end
-> execute store result score #rose w4p if entity @e[type=moremooblooms:moobloom,x=9026.5,y=-60,z=9204.5,distance=..1.5,nbt={Flowers:["minecraft:rose_bush"]}]
+> execute store result score #rose w4p if entity @e[type=moremooblooms:moobloom,x=9026.5,y=-60,z=9204.5,distance=..1.5,nbt={Flowers:["minecraft:rose_bush[half=upper]"]}]
 > scoreboard players get #rose w4p
 > execute store result score #poppy w4p if entity @e[type=moremooblooms:moobloom,x=9026.5,y=-60,z=9204.5,distance=..1.5,nbt={Flowers:["minecraft:poppy"]}]
 > scoreboard players get #poppy w4p

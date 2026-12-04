@@ -25,40 +25,35 @@ bootexpect \[itemMerges\] pack: \d+ merges
 kjsreject forPack: invalid|ReferenceError|is not defined|global\.CDV\.buildGrid|tuneBase is not a function
 shell grep -hE '\[itemMerges\] (pack|[0-9]+ pack)' logs/kubejs/server.log logs/kubejs/startup.log | tail -3
 
-## SQ-RFX-02 | recipe ids: count unchanged, moves exactly the Compat, Magic and Labels sets
+## SQ-RFX-02 | recipes, tags and foods equal the last pack baseline
 @group A
-@commands `/dumpall`; `python3 $INST/tools/dump_diff.py recipes $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --move creativeengineering=creativecompat --move creativeengineering=creativemagic --move creativeengineering=creativelabels`
-@pass `RECIPES_SAME` (same count, no unexplained id); `moved creativeengineering -> creativecompat` about 380 (feature ports 377, misc mods, flower pots, the Fertile Soil pot soil), `-> creativemagic: 14` (dragon breathing), `-> creativelabels: 7` (3 shaped, 4 note specials); Equipment, Devtools, Worldgen, Loot and Engineering ids unchanged (they were already bound by their `recipes(...)` wrappers)
-@fails `ONLY_BASE`/`ONLY_NEW` lines name the ids: a recipe file missed its `forPack` (namespace_lint.py), or a P2/P2b change since the 2026-11-15 baseline (check against commit 86659cfc before blaming P3a). A count change: a `global.has` guard or a dict key that resolves to nothing (`literal_id_swap.py`)
-@reviewed 2026-11-20
+@commands `/dumpall`; `qbaseline.py diff recipes|tags|food pack .`
+@pass `RECIPES_SAME`, `TAGS_SAME`, `FOOD_SAME`, or every printed line belongs to a change made since the baseline's date (its folder name); `tmted:crusher/wheat_flour` and `tmted:wheat_flour` in no recipe
+@fails `ONLY_BASE` / `ONLY_NEW`: a recipe file missed its `forPack` (namespace_lint.py), a `global.has` guard or a dict key that resolves to nothing; a tag lost members: a script that fills it ran after the one that reads it, or a dict value changed; `CHANGED <food>`: the food appliers. After a run whose lines are all intended, save a new baseline: `qbaseline.py refresh pack SRV`
+@reviewed 2026-12-04
+# 2026-12-04: one row for SQ-RFX-02, -03, -08, -09, -11, -19 and -30, which each compared the same dump with 2026-11-15 baselines
 > dumpall
 waitlog \[dumpall\] (all \d+ dumps done|\d+/\d+ (dumps )?ok) 900
-shell python3 "$INST/tools/dump_diff.py" recipes "$INST/kubejs/exported/baseline_rules_p3a_2026-11-17" kubejs/exported --move creativeengineering=creativecompat --move creativeengineering=creativemagic --move creativeengineering=creativelabels | grep -vE '^(ONLY_|moved)' ; python3 "$INST/tools/dump_diff.py" recipes "$INST/kubejs/exported/baseline_rules_p3a_2026-11-17" kubejs/exported --move creativeengineering=creativecompat --move creativeengineering=creativemagic --move creativeengineering=creativelabels | grep -E '^(ONLY_|moved)' | head -40
-look moved counts as in Pass; every ONLY_ line explained in the run doc
-# r1120fix, 2026-11-20: the 2026-11-15 baseline predates later intended changes (the instance's 2026-11-19 pack dump already differs from it
-# by 221 recipe ONLY_ lines): this diff shows only the lines the scratch server adds or lacks against that pack diff
-shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$INST/tools/dump_diff.py" recipes "$B" "$1" --move creativeengineering=creativecompat --move creativeengineering=creativemagic --move creativeengineering=creativelabels | grep -E '^(ONLY_|moved)' | sort; }; diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | head -40; echo "recipe lines beyond the pack dump diff: $(diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | grep -c '^[<>]')"; true
-look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected
+shell for k in recipes tags food; do echo "== $k"; python3 "$INST/tools/scratch_query/qbaseline.py" diff $k pack . > rfx02_$k.txt; grep -cE '^(ONLY_|CHANGED|  )' rfx02_$k.txt; head -40 rfx02_$k.txt; tail -1 rfx02_$k.txt; done; true
+shell test -s kubejs/exported/recipes/all.csv && ! grep -E 'tmted:crusher/wheat_flour|tmted:wheat_flour' kubejs/exported/recipes/all.csv
+look the three diffs end in RECIPES_SAME, TAGS_SAME and FOOD_SAME, or every line is a change made since the baseline date
 
 ## SQ-RFX-03 | tags: dump equal to the baseline after the loot tag rename
 @group A
 @commands Same `/dumpall` as SQ-RFX-02; `python3 $INST/tools/dump_diff.py tags $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/`
 @pass `TAGS_SAME`: the mining tags of Layered Obsidian, the Weathered Cardboard Box and the 10 coil blocks (from the builders' `tagBlock` to the tag scripts, V-32), the Creative Compat BlockRunner hook tags, `creativeequipment:bottled_air/fire_sources` and the WTHIT Silk Touch tags (into their jars, V-41) and the 611 swapped literals change nothing
 @fails The listed tag shows the missing or extra member: `t.mineable` call in `server_scripts/tags/blocktags.js`, Compat's `tags/blocktags.js` or Engineering's `tags/storageblocktags.js`; a WTHIT tag empty: Common's jar has no `data/creativecommon/kubejs/tags/wthittags.js`. Tilled end stone differences are P2 (SQ-DRK-08)
-@reviewed 2026-11-24
-shell python3 "$INST/tools/dump_diff.py" tags "$INST/kubejs/exported/baseline_rules_p3a_2026-11-17" kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/ | tail -40
-# r1120fix, 2026-11-20: the 2026-11-15 baseline predates later intended changes (the 2026-11-19 pack dump already differs from it in
-# 120 tag lines): this diff shows only the lines the scratch server adds or lacks against that pack diff
-shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$INST/tools/dump_diff.py" tags "$B" "$1" --rename creativeworldgen:loot/=creativeloot:loot/ | grep -E '^  ' | sort; }; diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | head -40; echo "tag lines beyond the pack dump diff: $(diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | grep -c '^[<>]')"; true
-look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected; moved or new ids of the wave 2 carve, the Weathered Cardboard Box return and the 2026-11-22 to 2026-11-24 food and storage waves count (composters, box, smoothies, half cabinets)
+@superseded SQ-RFX-02 compares the whole recipe, tag and food dumps with the current pack baseline (2026-12-04)
 
-## SQ-RFX-04 | villager trades: the pack-folder trades unchanged through global.trades.villager
+## SQ-RFX-04 | villager trades through global.trades.villager equal the last pack baseline
 @group A
-@commands Same `/dumpall` (it runs `/dumptrades`); `python3 $INST/tools/dump_diff.py trades $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported dynamicvillage:mechanical_engineer dynamicvillage:hydraulic_engineer chefsdelight:delightchef minecraft:cleric`
-@pass `TRADES_SAME`; no `global.trades.villager:` warning in the server log
-@fails A profession differs: the converted row in `server_scripts/economy/trades.js` (count, uses, xp, price multiplier) or a rejected item (`global.trades.villager: ... is not an item_dict key`, `_validItem`)
-@reviewed 2026-11-24
-shell python3 "$INST/tools/dump_diff.py" trades "$INST/kubejs/exported/baseline_rules_p3a_2026-11-17" kubejs/exported dynamicvillage:mechanical_engineer dynamicvillage:hydraulic_engineer chefsdelight:delightchef minecraft:cleric
+@commands `/dumpall`; `qbaseline.py diff trades pack .` for the engineers, the delight chef, the cleric, the farmer, the botanist and the butcher
+@pass `TRADES_SAME`, or every changed profession belongs to a change made since the baseline's date; no `global.trades.villager:` warning in the server log
+@fails A profession differs: the converted row in `server_scripts/economy/trades.js` or a Creative Delight trade script (count, uses, xp, price multiplier), or a rejected item (`global.trades.villager: ... is not an item_dict key`, `_validItem`)
+@reviewed 2026-12-04
+> dumpall
+waitlog \[dumpall\] (all \d+ dumps done|\d+/\d+ (dumps )?ok) 900
+shell python3 "$INST/tools/scratch_query/qbaseline.py" diff trades pack . dynamicvillage:mechanical_engineer dynamicvillage:hydraulic_engineer chefsdelight:delightchef minecraft:cleric minecraft:farmer beautify:botanist minecraft:butcher
 kjsreject global\.trades\.villager:
 
 ## SQ-RFX-05 | LootJS names: CL/ for Creative Loot, CCM/ for the item merges
@@ -187,53 +182,28 @@ shell grep -hE '\[reg\] ' logs/kubejs/startup.log | sort -u | head -5
 @commands `/dumpall`; `python3 $INST/tools/dump_diff.py recipes $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --move creativeengineering=creativecompat --move creativeengineering=creativemagic --move creativeengineering=creativelabels`
 @pass `RECIPES_SAME`; no `ONLY_` line in the `creativedelight:` namespace apart from content added since 2026-11-17 (wood composters moved from Common, smoothies, new bakes and assemblies; Delight's old ids were already bound by `global.CD.recipes`); `tmted:crusher/wheat_flour` and `wheat_flour_from_bale` absent from `recipes/all.csv` as before (now `R.remove` in `create/recipes.js`, was a `forge:false` override); no recipe names `tmted:wheat_flour`
 @fails A `creativedelight:` id only on one side: a `forPack` alias that changed a namespace, or a recipe-id literal swapped to an item key (`literal_id_swap.py` reviewed list in the P3b report); the crusher recipes present: the removal ran before IE's recipes loaded (check the IE recipe serializer key)
-@reviewed 2026-11-24
-> dumpall
-waitlog \[dumpall\] (all \d+ dumps done|\d+/\d+ (dumps )?ok) 900
-shell python3 "$INST/tools/dump_diff.py" recipes "$INST/kubejs/exported/baseline_rules_p3a_2026-11-17" kubejs/exported --move creativeengineering=creativecompat --move creativeengineering=creativemagic --move creativeengineering=creativelabels | grep -E '^(RECIPES|ONLY_.*creativedelight|moved)' | head -20
-shell grep -cE 'tmted:crusher/wheat_flour|tmted:wheat_flour' kubejs/exported/recipes/all.csv || true
-look RECIPES_SAME or every ONLY_ line explained by P2 to P3a (SQ-RFX-02); the grep count 0
-# r1120fix, 2026-11-20: the 2026-11-15 baseline predates later intended changes (the instance's 2026-11-19 pack dump already differs from it
-# by 221 recipe ONLY_ lines): this diff shows only the lines the scratch server adds or lacks against that pack diff
-shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$INST/tools/dump_diff.py" recipes "$B" "$1" --move creativeengineering=creativecompat --move creativeengineering=creativemagic --move creativeengineering=creativelabels | grep -E '^(ONLY_|moved)' | sort; }; diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | head -40; echo "recipe lines beyond the pack dump diff: $(diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | grep -c '^[<>]')"; true
-look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected; moved or new ids of the wave 2 carve, the Weathered Cardboard Box return and the 2026-11-22 to 2026-11-24 food and storage waves count (composters, box, smoothies, half cabinets)
+@superseded SQ-RFX-02 compares the whole recipe, tag and food dumps with the current pack baseline (2026-12-04)
 
 ## SQ-RFX-09 | food values: the absolute rows give the same foods
 @group A
 @commands After SQ-RFX-08's `/dumpall`: `python3 $INST/tools/dump_diff.py food $INST/kubejs/exported/baseline_rules_p3b_2026-11-17 kubejs/exported`
 @pass `FOOD_SAME`: Delightful's 17 foods (3.8.1 hunger and saturation), the Bellini Cocktail (one Heal Aura 10 s) and Ghost Charcoal (0 hunger, always edible, Wither 5 s, Fire Resistance 3 min) as before
 @fails `CHANGED <id>: <fields>`: the absolute row (`delightful_foods.js`, `fruits_foods.js`, `vintage_items.js`) or the applier (`food_value_copies.js`); effects in a new order or missing: `keepEffects` / `dedupeEffects`
-@reviewed 2026-11-24
-# r1120fix, 2026-11-20: expect reads the log, never shell output, so "expect FOOD_SAME" could not pass; and the 2026-11-15 baseline predates
-# 52 intended food changes (2026-11-19 pack dump). The shell exit checks the row's own foods: Delightful, Bellini, Ghost Charcoal
-# r1121b judge-3, 2026-11-21: `sol` (Spice of Life diversity values) is reworked on purpose by food diversity rounds 1 to 3 (2026-11-21), so sol-only CHANGED lines are ignored too
-shell python3 "$INST/tools/dump_diff.py" food "$INST/kubejs/exported/baseline_rules_p3b_2026-11-17" kubejs/exported > rfx09_food.txt; tail -25 rfx09_food.txt; ! grep -E '^(CHANGED|ONLY_BASE|ONLY_NEW) (delightful:[a-z_]+|fruitsdelight:bellini_cocktail|vintagedelight:ghost_charcoal)\b' rfx09_food.txt | grep -vE '^CHANGED [^ ]+: (name|tags|sol)(, (name|tags|sol))*$'
+@superseded SQ-RFX-02 compares the whole recipe, tag and food dumps with the current pack baseline (2026-12-04)
 
 ## SQ-RFX-10 | villager trades: the Delight trades unchanged through global.trades.villager
 @group A
 @commands After SQ-RFX-08's `/dumpall`: `python3 $INST/tools/dump_diff.py trades $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported minecraft:farmer minecraft:butcher beautify:botanist`
 @pass `TRADES_SAME` for the farmer and botanist (the farmer's Veggies, Hearth and Harvest and Corn Delight rows, the botanist's mums); the butcher keeps every baseline offer (salt, the Barbeque's seasonings and sauces) and may add the Creative Flesh Biomancy ones; no `global.trades.villager:` warning
 @fails A profession differs: a converted row's count, uses, xp or price multiplier, or an item the helper rejected (`is not an item_dict key`)
-@reviewed 2026-11-24
-shell python3 "$INST/tools/dump_diff.py" trades "$INST/kubejs/exported/baseline_rules_p3a_2026-11-17" kubejs/exported minecraft:farmer beautify:botanist
-# r1201 (judge r2-5): the butcher also carries the Creative Flesh Biomancy trades (BiomancyButcherTradesMixin, creative_flesh.md), so a
-# whole-profession compare always DIFFERS; the butcher check is now: no baseline offer lost (additions allowed)
-shell python3 -c "import json,sys;f=lambda p:{json.dumps({k:v for k,v in o.items() if k!='listing'},sort_keys=True) for lv in json.load(open(p))['professions']['minecraft:butcher'].values() for e in lv for o in e['offers']};a=f('$INST/kubejs/exported/baseline_rules_p3a_2026-11-17/villager_trades.json');b=f('kubejs/exported/villager_trades.json');print('butcher baseline offers lost:',len(a-b),'added:',len(b-a));sys.exit(1 if a-b else 0)"
-# r1120fix, 2026-11-20: "expect TRADES_SAME" removed (expect reads the log, not shell output); dump_diff exits 1 on TRADES_DIFFER and
-# now ignores the volatile "listing" identity that made farmer and botanist always DIFFER
-kjsreject global\.trades\.villager:
+@superseded SQ-RFX-04 checks these professions too (2026-12-04)
 
 ## SQ-RFX-11 | tags: Delight tags unchanged after the literal swap
 @group A
 @commands After SQ-RFX-08's `/dumpall`: `python3 $INST/tools/dump_diff.py tags $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/`
 @pass `TAGS_SAME` (Hearth and Harvest crow, salt lick, butchering and pitchfork tags, the patty and bread tags, Display Delight mineable tags)
 @fails A tag lost or gained members: a swapped literal resolves to a different dict value, or an entity-type tag got an item key (the P3b swap reverted those by hand)
-@reviewed 2026-11-24
-shell python3 "$INST/tools/dump_diff.py" tags "$INST/kubejs/exported/baseline_rules_p3a_2026-11-17" kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/ | tail -20
-# r1120fix, 2026-11-20: the 2026-11-15 baseline predates later intended changes (the 2026-11-19 pack dump already differs from it in
-# 120 tag lines): this diff shows only the lines the scratch server adds or lacks against that pack diff
-shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$INST/tools/dump_diff.py" tags "$B" "$1" --rename creativeworldgen:loot/=creativeloot:loot/ | grep -E '^  ' | sort; }; diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | head -40; echo "tag lines beyond the pack dump diff: $(diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | grep -c '^[<>]')"; true
-look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected; moved or new ids of the wave 2 carve, the Weathered Cardboard Box return and the 2026-11-22 to 2026-11-24 food and storage waves count (composters, box, smoothies, half cabinets)
+@superseded SQ-RFX-02 compares the whole recipe, tag and food dumps with the current pack baseline (2026-12-04)
 
 ## SQ-RFX-12 | member switch off: Salt's block ticks and JEI salting pages go, boot clean
 @group A
@@ -408,22 +378,7 @@ bootexpect \[GlmMerge\] \d+ entries \(lists: \d+ files, \d+ entries; fragments: 
 @commands `/dumpall`; `dump_diff.py recipes`, `tags` (as SQ-RFX-08, -11) and `food` (as SQ-RFX-09) against the baselines
 @pass `RECIPES_SAME` with the P3a moves only; `TAGS_SAME` apart from the P3a renames (the `creativecompat:jei/*` tags are filled from Compat's pack now, same members); `FOOD_SAME` (the 44 alcoholic drinks through absolute rows: hunger 1, saturation 0, always edible, Intoxication hidden, Nausea unless Tipsy)
 @fails a recipe id `creativeengineering:` to `creativebrewing:`: a Brewing file outside `global.CB.recipes`; a drink with a second Nausea or no Intoxication: the `dropEffects` / `unlessHas` fields of the applier
-@reviewed 2026-11-24
-> dumpall
-waitlog \[dumpall\] (all \d+ dumps done|\d+/\d+ (dumps )?ok) 900
-shell python3 "$INST/tools/dump_diff.py" recipes "$INST/kubejs/exported/baseline_rules_p3a_2026-11-17" kubejs/exported --move creativeengineering=creativecompat --move creativeengineering=creativemagic --move creativeengineering=creativelabels | tail -15
-shell python3 "$INST/tools/dump_diff.py" tags "$INST/kubejs/exported/baseline_rules_p3a_2026-11-17" kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/ | tail -15
-# r1120fix, 2026-11-20: expect reads the log, not shell output, and the baseline predates 52 intended food changes: the shell exit checks the drinks
-# (foods with Intoxication in the new dump; 51 in the 2026-11-19 pack dump) against the baseline
-shell python3 "$INST/tools/dump_diff.py" food "$INST/kubejs/exported/baseline_rules_p3b_2026-11-17" kubejs/exported > rfx19_food.txt; tail -15 rfx19_food.txt; python3 -I -c "import json,re,sys;d=json.load(open('kubejs/exported/food/foods.json'))['foods'];k={f['id'] for f in d if any(e.get('effect')=='brewinandchewin:intoxication' for e in (f.get('effects') or []))};t=open('rfx19_food.txt').read();c=sorted({i for i in k for l in t.splitlines() if re.match(r'(CHANGED|ONLY_BASE|ONLY_NEW) '+re.escape(i)+r'\b',l) and not re.fullmatch(r'CHANGED \S+: (name|tags|sol)(, (name|tags|sol))*',l)});print('RFX19 drink changed',c) if c else print('RFX19 drinks same n=%d'%len(k));sys.exit(1 if c or not k else 0)"
-# r1120fix, 2026-11-20: the 2026-11-15 baseline predates later intended changes (the instance's 2026-11-19 pack dump already differs from it
-# by 221 recipe ONLY_ lines): this diff shows only the lines the scratch server adds or lacks against that pack diff
-shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$INST/tools/dump_diff.py" recipes "$B" "$1" --move creativeengineering=creativecompat --move creativeengineering=creativemagic --move creativeengineering=creativelabels | grep -E '^(ONLY_|moved)' | sort; }; diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | head -40; echo "recipe lines beyond the pack dump diff: $(diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | grep -c '^[<>]')"; true
-look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected
-# r1120fix, 2026-11-20: the 2026-11-15 baseline predates later intended changes (the 2026-11-19 pack dump already differs from it in
-# 120 tag lines): this diff shows only the lines the scratch server adds or lacks against that pack diff
-shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$INST/tools/dump_diff.py" tags "$B" "$1" --rename creativeworldgen:loot/=creativeloot:loot/ | grep -E '^  ' | sort; }; diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | head -40; echo "tag lines beyond the pack dump diff: $(diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | grep -c '^[<>]')"; true
-look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected
+@superseded SQ-RFX-02 compares the whole recipe, tag and food dumps with the current pack baseline (2026-12-04)
 
 ## SQ-RFX-20 | Keg next to heat and next to ice still sets its temperature; no placement scan
 @group A
@@ -650,16 +605,7 @@ look `/datapack list` output: the three packs absent, `buzzier_bees/disable_moob
 @commands `/dumpall`; `python3 $INST/tools/dump_diff.py tags $INST/kubejs/exported/baseline_rules_p3a_2026-11-17 kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/` (or against the dump of the commit c65c5871 jars)
 @pass `TAGS_SAME` for `creativecompat:physics/floats`, `creativecompat:flower_box_plants`, `another_furniture:planter_box_placeables`, `minecraft:flowers`, `minecraft:small_flowers`, `minecraft:tall_flowers`, `creativeloot:loot/chalk` and `creativeloot:loot/golden_food`; any other tag line is explained in the run doc
 @fails a flower tag still holding a `wild_` item or a Botania special flower: Compat's `flower_tags.js` ran before a script that fills the flower tags (load order between script packs), or the jar is not installed; floats missing the wild plants: the same order problem, or `t.add` ran after the removal
-@reviewed 2026-11-26
-# judge-8b, 2026-11-21: no dumpall in the row, so kubejs/exported was the copied pack dump (r1120nv s102, 0 lines beyond)
-> dumpall
-waitlog \[dumpall\] (all \d+ dumps done|\d+/\d+ (dumps )?ok) 900
-shell python3 "$INST/tools/dump_diff.py" tags "$INST/kubejs/exported/baseline_rules_p3a_2026-11-17" kubejs/exported --rename creativeworldgen:loot/=creativeloot:loot/ | grep -E "physics/floats|flower_box_plants|planter_box_placeables|minecraft:(small_|tall_)?flowers|loot/(chalk|golden_food)|TAGS_SAME" | tail -20
-look the grep output: no ONLY_ or changed line for the eight tags
-# r1120fix, 2026-11-20: the 2026-11-15 baseline predates later intended changes (the 2026-11-19 pack dump already differs from it in
-# 120 tag lines): this diff shows only the lines the scratch server adds or lacks against that pack diff
-shell B="$INST/kubejs/exported/baseline_rules_p3a_2026-11-17"; d() { python3 "$INST/tools/dump_diff.py" tags "$B" "$1" --rename creativeworldgen:loot/=creativeloot:loot/ | grep -E '^  ' | sort; }; diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | head -40; echo "tag lines beyond the pack dump diff: $(diff <(d "$INST/kubejs/exported") <(d kubejs/exported) | grep -c '^[<>]')"; true
-look only the lines of the pack-dump comparison (< pack dump only, > scratch server only) need an explanation; a few from jars built after 2026-11-19 are expected
+@superseded SQ-RFX-02 compares the whole recipe, tag and food dumps with the current pack baseline (2026-12-04)
 
 ## SQ-RFX-31 | float tag members: the wild plants and Botania special flowers float, bees and hummingbirds lose them
 @group A

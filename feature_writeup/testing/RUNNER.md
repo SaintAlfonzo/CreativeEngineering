@@ -1,12 +1,13 @@
 # Scratch runner claim
 
 One session runs scratch servers or clients at a time (skill `scratch-test`, part B1). Claim this file before
-Updated: 2026-12-04 12:58
+Updated: 2026-12-04 15:13
 State: idle
 Runner: none
 ETA: -
 Phase: stopped, resumable
-Run: r1204k stopped 2026-12-04 12:58: 2/3 steps done (stopped, resumable); qrun.py drive status r1204k
+Run: r1204va stopped 2026-12-04 15:13: 7/9 steps done (stopped, resumable); qrun.py drive status r1204va
+Previous: r1204k stopped 2026-12-04 12:58: 2/3 steps done (stopped, resumable); qrun.py drive status r1204k
 Previous: r1201d stopped 2026-12-02 16:53: 85/94 steps done (stopped, resumable); qrun.py drive status r1201d
 Previous: r1130w2 stopped 2026-11-30 17:38: 58/284 steps done (stopped, resumable); qrun.py drive status r1130w2
 Previous: r1129cmr + rerun r1129cmrr finished 2026-11-30 01:10, judged and written back; released 2026-11-30 01:12

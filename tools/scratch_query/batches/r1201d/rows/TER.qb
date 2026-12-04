@@ -30,6 +30,7 @@ look the world-load line: trimmed up by 4, "1 air-trimmed", sunk starts up by 1 
 
 ## SQ-TER-02 | ponds and the swamp fisherman house sit on a slope
 @group A
+@owner true
 @commands on a hillside: `/place structure farmers_structures:aquacultures_common`, `_carp`, `old_swamp_fisherman_house:fisherman_house`
 @pass no square pad or air notch, the water stays in the pond, the rim flush with the slope; carp: no 4-block dip or plinth (ST-300)
 @fails pond spills: water fill override `#water_fill/ponds`; plinth: `TerrainAdaptation#sink`
@@ -51,6 +52,7 @@ look positions {HL1},{HL3} / +60 / -60: no square pad or air notch, water stays 
 
 ## SQ-TER-03 | Terralith spire in an ice biome hillside: no square notch
 @group A
+@owner true
 @commands an ice biome hillside: `/place structure terralith:spire` (twice, two spots)
 @pass no 94x98 square cut into the hills round the base; snow on the upper ledges whole (ST-301)
 @fails bare stone ledges: the air trim dropped snow (should never: only air goes), check `TemplateTrim#apply` picked `trimAir`

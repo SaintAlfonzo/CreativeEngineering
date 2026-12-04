@@ -1354,7 +1354,7 @@ bootreject (?i)(Couldn't parse|Failed to (load|parse)|Invalid|Unknown).*(biome_t
 @phase worldgen
 @group B
 @commands 500 x `/loot spawn` of `creativedelight:gameplay/fishing_net/kelp` and `creativedelight:gameplay/fishing_net/sea_grass` above a located warm ocean, lukewarm ocean, plain ocean, cold ocean and river (a glass box catches the items; `/zcount` after each table)
-@pass Kelp table: shrimp about 14 % in warm oceans (4 of 28), shrimp in the plain ocean, none in the cold ocean or river; caviar (`salmon_eggs`) only in rivers, about 13 % (3 of 24); coral or coral fan only in warm and lukewarm oceans; nautilus shell about 2 % and heart of the sea about 0.2 % in every ocean, never in the river. Sea grass table: caviar about 27-30 % in rivers, shrimp only in non-cold oceans; scute rare. Changelog numbers (shrimp 14 %, caviar 30 % / 13 %) must match. Ten zcount lines (5 biomes x 2 tables) print
+@pass Kelp table: shrimp about 14 % in warm oceans (4 of 28), shrimp in the plain ocean, none in the cold ocean or river; caviar (`salmon_eggs`) only in rivers, about 13 % (3 of 24); coral or coral fan only in warm and lukewarm oceans; nautilus shell about 2 % and heart of the sea about 0.2 % in every ocean, never in the river. Sea grass table: caviar about 27-30 % in rivers, shrimp only in non-cold oceans; scute rare. Changelog numbers (shrimp 14 %, caviar 30 % / 13 %) must match. Twelve zcount lines (5 biomes and a second river x 2 tables) print
 @fails biome tags empty (`/dumptags`), or the condition reads no origin; weights in `fishing_net/{kelp,sea_grass}.json`
 @jars creativecommon creativedelight
 @reviewed 2026-11-28
@@ -1471,6 +1471,7 @@ waitlog (The nearest minecraft:river|Could not find) 300
 capture R nearest minecraft:river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {R1-3} {R3-3} {R1+3} {R3+3}
 sleep 5
+> cdevtest state {R1} 66 {R3}
 > fill {R1-3} 64 {R3-3} {R1+3} 68 {R3+3} minecraft:glass hollow
 > kill @e[type=minecraft:item]
 pace 0.02
@@ -1493,10 +1494,38 @@ sleep 3
 > zcount {R1-2} 65 {R3-2} {R1+2} 67 {R3+2}
 sleep 2
 > kill @e[type=minecraft:item]
-count \[zcount\] entities == 10
+> execute positioned 2500 70 2500 run locate biome minecraft:river
+waitlog (The nearest minecraft:river is at \[(?!{R1}, )|Could not find) 300
+capture Q nearest minecraft:river is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
+> forceload add {Q1-3} {Q3-3} {Q1+3} {Q3+3}
+sleep 5
+> cdevtest state {Q1} 66 {Q3}
+> fill {Q1-3} 64 {Q3-3} {Q1+3} 68 {Q3+3} minecraft:glass hollow
+> kill @e[type=minecraft:item]
+pace 0.02
+repeat 500
+> execute positioned {Q1} 66 {Q3} run loot spawn {Q1} 66 {Q3} loot creativedelight:gameplay/fishing_net/kelp
+end
+pace 2
+sleep 3
+> say FN02 river2 kelp
+> zcount {Q1-2} 65 {Q3-2} {Q1+2} 67 {Q3+2}
+sleep 2
+> kill @e[type=minecraft:item]
+pace 0.02
+repeat 500
+> execute positioned {Q1} 66 {Q3} run loot spawn {Q1} 66 {Q3} loot creativedelight:gameplay/fishing_net/sea_grass
+end
+pace 2
+sleep 3
+> say FN02 river2 sea_grass
+> zcount {Q1-2} 65 {Q3-2} {Q1+2} 67 {Q3+2}
+sleep 2
+> kill @e[type=minecraft:item]
+count \[zcount\] entities == 12
 reject Unknown loot table|No such loot table
 reject (?i)\[zcount\] entities .*item:minecraft:(lily_pad|potion|fishing_rod|ink_sac) x
-look read each zcount line under its `FN02 <biome> <table>` marker and compare with the pass cell: shrimp (oceanic_delight:shrimp) warm about 70 of 500 kelp rolls, plain ocean some, cold and river none; salmon_eggs only in the river lines; coral only in warm / lukewarm; nautilus shell about 10 and heart of the sea about 1 per 500 in every ocean line, none in river lines
+look the river lines count only where the `verb=state` line before them reads a river biome (r1203c: no caviar at all at one river cell, cause unproven; the second river tells a bad cell from a broken table); read each zcount line under its `FN02 <biome> <table>` marker and compare with the pass cell: shrimp (oceanic_delight:shrimp) warm about 70 of 500 kelp rolls, plain ocean some, cold and river none; salmon_eggs only in the river lines; coral only in warm / lukewarm; nautilus shell about 10 and heart of the sea about 1 per 500 in every ocean line, none in river lines
 
 ## SQ-FN-03 | fishing net junk about 5 % in both tables, river and ocean
 @phase worldgen
@@ -1880,7 +1909,6 @@ end
 look door_open lines (1 s samples) may miss a villager passing in under a second; the villager ending inside is the pass
 expect \[Server\] door_present
 expect Test passed
-look the villager ends inside and the door state went open then closed; a tall door placed by setblock may need its upper parts (place it by hand in the client block if the first sample shows a broken door)
 
 ## SQ-VG-03 | tall iron door keeps it out
 @group A

@@ -750,21 +750,28 @@ reject \[cdevtest\] verb=\S+ .*error=
 @pass rich and fertile dandelions become Mature Dandelions, the grass one does not
 @fails nothing: soil mixin not applied (boot log), or `[dandelion_maturing]` value 0
 @jars creativedelight
+@reviewed 2026-12-04
 @from batches/r1031/a1_world.qb passed
+# 2026-12-04: own bot and forceload (the row used to need another row's bot qa)
+> forceload add -32 0 0 16
+> pbot spawn dm1 -13 -60 7 minecraft:overworld creative
+sleep 5
 > setblock -10 -61 10 farmersdelight:rich_soil
 > setblock -10 -60 10 minecraft:dandelion
 > setblock -13 -61 10 immersive_weathering:mulch_block
 > setblock -13 -60 10 minecraft:dandelion
+> setblock -16 -61 10 minecraft:grass_block
 > setblock -16 -60 10 minecraft:dandelion
-> tp qa -13 -60 7
 > gamerule randomTickSpeed 300
 sleep 60
 > gamerule randomTickSpeed 3
 > execute if block -10 -60 10 veggiesdelight:mature_dandelion
 > execute if block -13 -60 10 veggiesdelight:mature_dandelion
-> execute if block -16 -60 10 veggiesdelight:mature_dandelion
-count Test passed == 2
-count Test failed == 1
+> execute if block -16 -60 10 minecraft:dandelion
+> pbot remove dm1
+> forceload remove -32 0 0 16
+count Test passed == 3
+reject Test failed
 
 ## SQ-DM-02 | richSoilTicks 0: a Rich Soil dandelion stays plain
 @group D

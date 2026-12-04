@@ -1255,9 +1255,13 @@ waitlog The nearest minecraft:beach 600
 capture SB The nearest minecraft:beach is at \[(-?\d+), (~|-?\d+), (-?\d+)\]
 > forceload add {SB1-24} {SB3-24} {SB1+24} {SB3+24}
 # r1204c judge (2026-12-04): 10 of 10 places failed ("Failed to place feature"); the placed feature has rarity_filter chance 10 (placed_feature/patch_salt.json), so about 10 tries per placement and 10 tries gives none 35 % of the time: 40 tries
+# 2026-12-04: at a fixed y 63 nothing placed (40 of 40 failed); a marker is spread to the beach surface before each try
+> summon minecraft:armor_stand {SB1} 90 {SB3} {Tags:["salt04"],NoGravity:1b}
 repeat 40
-> place feature vintagedelight:patch_salt {SB1} 63 {SB3}
+> spreadplayers {SB1} {SB3} 0 16 false @e[type=minecraft:armor_stand,tag=salt04]
+> execute at @e[type=minecraft:armor_stand,tag=salt04] run place feature vintagedelight:patch_salt ~ ~ ~
 end
+> kill @e[type=minecraft:armor_stand,tag=salt04]
 > cdevtest count {SB1-24} 50 {SB3-24} {SB1+24} 75 {SB3+24} vintagedelight:salt
 > cdevtest count {SB1-24} 50 {SB3-24} {SB1+24} 75 {SB3+24} salt:raw_rock_salt_block
 > cdevtest count {SB1-24} 50 {SB3-24} {SB1+24} 75 {SB3+24} salt:salt_block
@@ -1272,7 +1276,7 @@ expect verb=count block=salt:raw_rock_salt_block n=[1-9]
 expect verb=count block=salt:salt_block n=0
 expect verb=count block=vintagedelight:salt_block n=0
 reject \[cdevtest\] .*done=0
-look the raw rock salt count after the 300 random-tick rounds (second count line) is still {RR0}: none beside water dissolved; place lines say the feature placed (a beach without sand at y 63 places nothing: rerun at the beach's surface y)
+look the raw rock salt count after the 300 random-tick rounds (second count line) is still {RR0}: none beside water dissolved; place lines say the feature placed
 ## SQ-SALT-05
 @group same
 @commands latest.log: `[salt] 30 Vintage salt blocks random tick`, no mixin error for `SaltBlockRandomTickMixin` / `SaltLayerRandomTickMixin` / `SaltRockNoDissolveMixin`. The block melt half (`/salttest` melts snow and ice) moved to Creative Common's melting system (salt.md 2026-11-14, melting.md 2): SQ-MELT-01 (salt sources), SQ-MELT-05 (Nether), SQ-MELT-04 (blue ice)

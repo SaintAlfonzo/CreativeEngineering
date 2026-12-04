@@ -33,7 +33,7 @@ look under 2 s between the biome_overrides.js line and the next KubeJS line; the
 ## SQ-BLC-02
 @group A
 @commands Put a cache file with another key in the server copy (a valid gzip of `{"format":1,"key":"stale"}`), restart; then `/reload`
-@pass Boot: the `override` lines (a solve, about 10 s) and the file written again, byte-identical to the instance's copy (`cmp`); `/reload`: `(memory)`. The shipped file carries no run note in its messages (the extra "updated stats in kubejs/generation_scripts/worldgen/biome_config.json" message, written only on the solve that rewrote the stats, was removed from the shipped file 2026-11-28)
+@pass Boot: the `override` lines (a solve, about 10 s) and the file written again, equal to the instance's copy apart from the run note; `/reload`: `(memory)`. The shipped file carries no run note in its messages (the extra "updated stats in kubejs/generation_scripts/worldgen/biome_config.json" message, written only on the solve that rewrote the stats, was removed from the shipped file 2026-11-28)
 @fails File not written: look for `could not write` in the messages; differs by a run note in messages: compare the zcat text; differs otherwise: the solve is not deterministic
 @reviewed 2026-11-28
 # 2026-11-26 (writer-3, r1120nv judge-9): deleting the server copy no longer forces a solve: WorldgenFiles.existing falls back to the
@@ -45,10 +45,11 @@ bootexpect \[biome-tuning\] override minecraft:overworld
 bootreject \[biome-tuning\] inputs unchanged, reusing the last solve \(disk\)
 bootreject could not write
 # r1126q I11 (plan_scratch_fixes_r1126q.md): the 2026-11-26 cmp failed only on a run note in the messages of the shipped file (same key); on a differing cmp the diff of the two zcat texts is printed so the judge reads the difference
-shell test -s kubejs/generation_scripts/worldgen/biome_layout_cache.json.gz && { cmp kubejs/generation_scripts/worldgen/biome_layout_cache.json.gz "$INST/kubejs/generation_scripts/worldgen/biome_layout_cache.json.gz" && echo "cache rewritten, identical" || { diff <(zcat kubejs/generation_scripts/worldgen/biome_layout_cache.json.gz | tr "," "\n") <(zcat "$INST/kubejs/generation_scripts/worldgen/biome_layout_cache.json.gz" | tr "," "\n") | head -20; false; }; }
+# 2026-12-04: the instance's file carries that run note whenever its last solve rewrote the stats, so both texts are compared without it
+shell f=kubejs/generation_scripts/worldgen/biome_layout_cache.json.gz; t() { zcat "$1" | sed -E 's/,?"updated stats in [^"]*"//g' | tr "," "\n"; }; test -s $f && diff <(t $f) <(t "$INST/$f") > ../blc02.diff && echo "cache rewritten, same content" || { head -20 ../blc02.diff; false; }
 > reload
 waitlog \[biome-tuning\] inputs unchanged, reusing the last solve \(memory\) 120
-look the solve on the boot took about 10 s (override lines), the rewritten file is byte-identical to the shipped one
+look the solve on the boot took about 10 s (override lines), the rewritten file equals the shipped one (shell step)
 
 ## SQ-BLC-03
 @group A
