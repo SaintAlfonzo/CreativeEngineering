@@ -1,5 +1,7 @@
 # Plan: Diet Log round 2, food tooltips, permanent effects column
 
+> **Superseded by [plan_raspberry_pie.md](../plan_raspberry_pie.md)** (2026-12-04). Kept as a record; do not edit.
+
 Source: owner notes, `todo/scratchpad.md` block "rasp pie" and the four bullets after it (intake 2026-11-19). Follows
 [plan_diet_books.md](plan_diet_books.md) (round 1, built 2026-11-19; its look-check, done by the owner 2026-11-19, produced these notes). Design docs:
 [raspberry_pie.md](raspberry_pie.md), [food_dictionary.md](food_dictionary.md). TODO rows: listed per step (section 3).

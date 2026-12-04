@@ -1,6 +1,9 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Brief: plan 1.3.1, Raspberry Pie work (investigation and execution plan)
 
+> The rows are in [plan_raspberry_pie.md](../plan_raspberry_pie.md) since 2026-12-04. Section 3 below is the background of its
+> open decisions RP-D1 to RP-D9; answers go in the decisions doc, not here.
+
 Written 2026-12-01 by an investigation agent (session role `plan`, read-only on code). Scope:
 [plan_1.3.1.md](../plan_1.3.1.md) section 2 rows E5 to E17 (`raspberry-pie-publish #40` to `#52`) with prompts P1 to P5
 (section 3.3c), section 8 (Raspberry Pie 2.0.0, `food-tuning #70` to `#72`) and section 9 decisions RP-1 to RP-5.

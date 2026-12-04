@@ -3,10 +3,11 @@
 
 **Type:** decisions doc for [plan_1.3.1.md](plan_1.3.1.md). Only questions still waiting on the owner.
 
-Answer by id in chat ("CR-D2 rec, RP-D2 alt 1") or after `Answer:`; "rec" takes the recommended option. An answered
+Answer by id in chat ("CR-D2 rec, CMP-D1 alt 1") or after `Answer:`; "rec" takes the recommended option. An answered
 item moves to the plan (section 0, settled decisions) and leaves this file. The file is deleted when it is empty.
 Steps are the plan's section 11.2. Snow questions (SN-H, WD-H, SNOW-D2, SNOW-D3) are in
-[plan_snow_decisions.md](plan_snow_decisions.md).
+[plan_snow_decisions.md](plan_snow_decisions.md), Raspberry Pie questions (RP-D, PL-1) in
+[plan_raspberry_pie_decisions.md](plan_raspberry_pie_decisions.md).
 
 ## Answer first
 
@@ -14,9 +15,6 @@ Steps are the plan's section 11.2. Snow questions (SN-H, WD-H, SNOW-D2, SNOW-D3)
   `more_mooblooms-common.toml` and ships renamed files with default values, so a player's or server's own values are
   lost. Rec: before applying 1.3.0 to a folder with edited values, copy them over by hand. Alt: the apply script carries
   them over; accept the loss. Answer:
-- **PL-1** (`food-tuning #70` to `#72`): does Raspberry Pie 2.0.0 (XP from new foods, plan section 8) ship in 1.3.1?
-  Your current list of 1.3.1 plans leaves `plan_rp_2_0` out. Rec: its own update after 1.3.1. Alt: keep it in step 4.
-  Answer:
 
 ## Confirm as built
 
@@ -79,11 +77,6 @@ all; name the ids you want changed.
   Answer:
 - **F1-D9** (same row): the netherite sheet pressing recipe. Rec: remove now. Alt: re-point. Answer:
 
-## Step 1 (Creative Common)
-
-- **RP-D9** (`raspberry-pie-publish #52`): the inventory effect layout. Rec: two rows of compact icons. Alt: tighter
-  columns; the note meant the Raspberry Pie widget. Answer:
-
 ## Step 2 (Equipment)
 
 - **CMP-D4** (`creative-compat-publish #40`): what is wrong with the face and hands slots? Rec: worn items are not
@@ -112,27 +105,6 @@ all; name the ids you want changed.
   write them. Answer:
 - **CMP-D9** (`creative-compat-publish #48`): empty corpse decay. Rec: two hits, no drop. Alt: two hits plus bones;
   skeleton by hit, then by time. Answer:
-
-## Step 4 (Raspberry Pie)
-
-- **RP-D1** (`raspberry-pie-publish #40`): ladder view with 5, 6 and 7+ unlocks on one point. Rec: 2x2; 5 to 6 use a
-  2x3 grid filling the bottom row first; 7+ use 2x3 with a "+N" cell. Alt: a third column; 5 = 2x2 plus one above.
-  Answer:
-- **RP-D2** (`raspberry-pie-publish #41`): new diversity levels per effect. Rec: Jump Boost 1, Luck 3.5, Night Vision
-  5, Water Breathing 5, Speed I 8.8, Haste I 12.8, Strength I 17.1, Regeneration unlock 10, flat 21.5. Alt: you give
-  the levels; fold into `food-tuning #34`. Answer:
-- **RP-D3** (`raspberry-pie-publish #43`): the effect widget docks left (x -24) and the Shift+T unlock re-locks when
-  the inventory closes. Rec: intended. Alt: a bug. Answer:
-- **RP-D4** (`raspberry-pie-publish #47`): the adjustment bread icon. Rec: vanilla bread by model reference (no new
-  texture). Alt: another bread. Answer:
-- **RP-D5** (`raspberry-pie-publish #50`): Liquid Diet Log overview. Rec: you name the texture and palette; content
-  "Drinks tasted: N of M", last drink, per-type counts. Alt: the count only. Answer:
-- **RP-D6** (`raspberry-pie-publish #46`): which hover tip lacks an effect line. Rec: the agent looks first, then adds
-  the effect description line. Alt: already built by `#23`. Answer:
-- **RP-D7** (`raspberry-pie-publish #48`): sort modes on the uneaten tab. Rec: all modes. Alt: only the eaten tab's
-  modes. Answer:
-- **RP-D8** (`raspberry-pie-publish #51`): the widget in the creative inventory. Rec: look in the pack first, then a
-  standalone widget on the creative tab. Alt: filter off in creative. Answer:
 
 ## Step 5 (Creative Delight)
 

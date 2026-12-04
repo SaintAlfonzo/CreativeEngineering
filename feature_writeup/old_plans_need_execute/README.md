@@ -28,8 +28,8 @@ Columns: open rows = rows of the plan (by `plan` field, now or before the 2026-1
 | [plan_creative_oxidation.md](plan_creative_oxidation.md) | 7 | 2026-12-01 | 7 rows (`todo.py find --plan plan_creative_oxidation.md`) |
 | [plan_creative_tips.md](plan_creative_tips.md) | 5 | 2026-11-28 | - |
 | [plan_crop_yields_wave2.md](plan_crop_yields_wave2.md) | 8 | 2026-11-28 | - (merged into [plan_food_farming.md](../plan_food_farming.md)) |
-| [plan_diet_books.md](plan_diet_books.md) | 13 | 2026-11-28 | `food-tuning #12` |
-| [plan_diet_books_r2.md](plan_diet_books_r2.md) | 12 | 2026-11-20 | 13 rows (`todo.py find --plan plan_diet_books_r2.md`) |
+| [plan_diet_books.md](plan_diet_books.md) | 13 | 2026-11-28 | - (merged into [plan_raspberry_pie.md](../plan_raspberry_pie.md)) |
+| [plan_diet_books_r2.md](plan_diet_books_r2.md) | 12 | 2026-11-20 | - (merged into [plan_raspberry_pie.md](../plan_raspberry_pie.md)) |
 | [plan_easy_fixes_1122.md](plan_easy_fixes_1122.md) | 11 | 2026-11-28 | 11 rows (`todo.py find --plan plan_easy_fixes_1122.md`) |
 | [plan_exec_1117.md](plan_exec_1117.md) | 0 | 2026-11-24 | - |
 | [plan_farming_cooking_batch.md](plan_farming_cooking_batch.md) | 1 | 2026-11-28 | - (merged into [plan_food_farming.md](../plan_food_farming.md)) |
@@ -37,7 +37,7 @@ Columns: open rows = rows of the plan (by `plan` field, now or before the 2026-1
 | [plan_flesh_that_hates.md](plan_flesh_that_hates.md) | 0 | 2026-12-01 | - (merged into [plan_flesh_2.md](../plan_flesh_2.md)) |
 | [plan_food_batch_1119.md](plan_food_batch_1119.md) | 22 | 2026-11-29 | - (merged into [plan_food_farming.md](../plan_food_farming.md)) |
 | [plan_food_cooking_batch.md](plan_food_cooking_batch.md) | 1 | 2026-11-28 | - (merged into [plan_food_farming.md](../plan_food_farming.md)) |
-| [plan_food_diversity_1121.md](plan_food_diversity_1121.md) | 4 | 2026-11-28 | `food-tuning #32`, `food-tuning #33`, `food-tuning #34`, `food-tuning #35`, `food-tuning #36` |
+| [plan_food_diversity_1121.md](plan_food_diversity_1121.md) | 4 | 2026-11-28 | - (merged into [plan_raspberry_pie.md](../plan_raspberry_pie.md)) |
 | [plan_hearth_crow_salt.md](plan_hearth_crow_salt.md) | 0 | 2026-11-28 | - (merged into [plan_food_farming.md](../plan_food_farming.md)) |
 | [plan_hearth_crow_swap.md](plan_hearth_crow_swap.md) | 10 | 2026-11-28 | - (merged into [plan_food_farming.md](../plan_food_farming.md)) |
 | [plan_jei_tab_tweaks.md](plan_jei_tab_tweaks.md) | 0 | - | - |
@@ -57,8 +57,8 @@ Columns: open rows = rows of the plan (by `plan` field, now or before the 2026-1
 | [plan_process_overhaul.md](plan_process_overhaul.md) | 5 | 2026-11-28 | - |
 | [plan_ready_now_1123.md](plan_ready_now_1123.md) | 4 | 2026-11-25 | `creative-common-publish #16`, `kitchen #41`, `storage-and-item-loss #17`, `tooling/design-rules #4` |
 | [plan_remainder_buffer_old.md](plan_remainder_buffer_old.md) | 7 | 2026-11-28 | - |
-| [plan_rp_2_0.md](plan_rp_2_0.md) | 3 | - | - |
-| [plan_rp_standalone.md](plan_rp_standalone.md) | 18 | 2026-11-28 | 7 rows (`todo.py find --plan plan_rp_standalone.md`) |
+| [plan_rp_2_0.md](plan_rp_2_0.md) | 3 | - | - (merged into [plan_raspberry_pie.md](../plan_raspberry_pie.md)) |
+| [plan_rp_standalone.md](plan_rp_standalone.md) | 18 | 2026-11-28 | - (merged into [plan_raspberry_pie.md](../plan_raspberry_pie.md)) |
 | [plan_rules_fixes.md](plan_rules_fixes.md) | 18 | 2026-11-24 | 12 rows (`todo.py find --plan plan_rules_fixes.md`) |
 | [plan_rules_fixes_followup.md](plan_rules_fixes_followup.md) | 0 | 2026-11-17 | - |
 | [plan_rustic_fold_in.md](plan_rustic_fold_in.md) | 0 | 2026-11-28 | - (merged into [plan_food_farming.md](../plan_food_farming.md)) |
@@ -75,7 +75,7 @@ Columns: open rows = rows of the plan (by `plan` field, now or before the 2026-1
 | [plan_unblocked_batch_1121.md](plan_unblocked_batch_1121.md) | 21 | 2026-12-01 | - |
 | [plan_visceral_heap.md](plan_visceral_heap.md) | 0 | - | - |
 | [plan_wave1_rebuild.md](plan_wave1_rebuild.md) | 7 | 2026-12-01 | 7 rows (`todo.py find --plan plan_wave1_rebuild.md`) |
-| [plan_wave2_publish.md](plan_wave2_publish.md) | 3 | 2026-11-29 | 10 rows (`todo.py find --plan plan_wave2_publish.md`) |
+| [plan_wave2_publish.md](plan_wave2_publish.md) | 3 | 2026-11-29 | - (merged into [plan_raspberry_pie.md](../plan_raspberry_pie.md)) |
 | [plan_wood_bucket_batch_1121.md](plan_wood_bucket_batch_1121.md) | 13 | 2026-12-01 | 13 rows (`todo.py find --plan plan_wood_bucket_batch_1121.md`) |
 | [plan_worldgen_edit.md](plan_worldgen_edit.md) | 0 | 2026-11-28 | - |
 | [plan_yuushya_backport.md](plan_yuushya_backport.md) | 2 | 2026-11-28 | `mod-integration #29`, `mod-integration #36` |

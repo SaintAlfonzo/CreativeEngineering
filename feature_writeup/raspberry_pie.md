@@ -1235,9 +1235,9 @@ W-P3, [plan_wave2_publish.md](old_plans_need_execute/plan_wave2_publish.md) I12,
 - **Sources** (`#19`, PR-RP-25): SPDX header on all 68 files; four history phrases in comments reworded.
 - `tools/test_rp_ladder.sh` ALL 59 OK (ageing out removes foods; the drop keeps a heavy oldest food).
 
-### 12.17 XP from new foods (planned for 2.0.0, plan_rp_2_0.md)
+### 12.17 XP from new foods (planned for 2.0.0)
 
-Rulings and defaults: [plan_rp_2_0.md](old_plans_need_execute/plan_rp_2_0.md) section 2; TODO `food-tuning #70` to `#72`. Not built.
+Rulings and defaults: [plan_raspberry_pie.md](plan_raspberry_pie.md) section 3; TODO `food-tuning #70` to `#72`. Not built.
 
 - A food pays XP once, when Carrot adds it to the Food Dictionary (after a clear it pays again; Carrot's
   `resetOnDeath` default is pinned false). Repeat meals pay nothing.

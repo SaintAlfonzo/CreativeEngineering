@@ -1,5 +1,7 @@
 # Plan: Raspberry Pie as a standalone mod, shipped from the GitHub repo (2026-11-21)
 
+> **Superseded by [plan_raspberry_pie.md](../plan_raspberry_pie.md)** (2026-12-04). Kept as a record; do not edit.
+
 > **Status 2026-12-01: closed.** P0 to P8 built, P9 tests waiting. Open: food-tuning #58 (Harmony effect, waits on a mob pick), PR-RP-12 and PR-RP-13 leftovers. Open rows moved to [plan_combined_rp.md](plan_combined_rp.md) (18); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
 Source: owner chat 2026-11-21 (after the publish-readiness review in the same session). Design of the mod itself:

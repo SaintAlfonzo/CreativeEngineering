@@ -257,6 +257,7 @@ Status is in each doc's header and in the TODO rows, not here.
 | Flesh recipes | [plan_flesh_recipes.md](old_plans_need_execute/plan_flesh_recipes.md) | [visceral_heap.md](visceral_heap.md) |
 | Food and farming | [plan_food_farming.md](plan_food_farming.md) | [creative_delight.md](creative_delight.md) |
 | Snow | [plan_snow.md](plan_snow.md) | [snow_real_magic.md](snow_real_magic.md) |
+| Raspberry Pie | [plan_raspberry_pie.md](plan_raspberry_pie.md) | [raspberry_pie.md](raspberry_pie.md) |
 | Creative Flesh | [plan_flesh_2.md](plan_flesh_2.md) | [flesh_that_hates.md](flesh_that_hates.md) |
 | Visceral Heap | [plan_visceral_heap.md](old_plans_need_execute/plan_visceral_heap.md) | [visceral_heap.md](visceral_heap.md) |
 | Hearth and Harvest: crow and salt lick (crow part superseded) | [plan_hearth_crow_salt.md](old_plans_need_execute/plan_hearth_crow_salt.md) | [hearth_and_harvest.md](hearth_and_harvest.md) |

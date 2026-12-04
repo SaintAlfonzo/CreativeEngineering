@@ -1,5 +1,7 @@
 # Plan: Raspberry Pie 2.0.0, XP from new foods (2026-11-28)
 
+> **Superseded by [plan_raspberry_pie.md](../plan_raspberry_pie.md)** (2026-12-04). Kept as a record; do not edit.
+
 > **Status 2026-12-01: closed, merged into [plan_1.3.1.md](plan_1.3.1.md).** Content and open rows moved there (owner request, chat 2026-12-01); this file is kept for history.
 
 Owner notes from `todo/scratchpad.md` (block "xp from eating food?"), taken in 2026-11-28 with the intake skill.

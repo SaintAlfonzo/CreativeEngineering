@@ -6,7 +6,7 @@ and run. Several agents add to it; each adds a line to section 13.
 
 - **Status of a change:** only in its TODO row (`python3 tools/todo.py find --plan plan_1.3.1.md --open`).
 - **Open decisions:** only in [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md). An answer becomes a ruling here and leaves that file.
-- **Separate:** [plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_jars.md) (Delight, Brewing, Engineering, Equipment, Worldgen, Oxidation, Flesh), [plan_flesh_2.md](plan_flesh_2.md), [plan_snow.md](plan_snow.md) (snow), [plan_scratch_testing.md](plan_scratch_testing.md) (scratch test tool rows of Generators and Tests, moved there 2026-12-04).
+- **Separate:** [plan_combined_other_jars.md](old_plans_need_execute/plan_combined_other_jars.md) (Delight, Brewing, Engineering, Equipment, Worldgen, Oxidation, Flesh), [plan_flesh_2.md](plan_flesh_2.md), [plan_snow.md](plan_snow.md) (snow), [plan_raspberry_pie.md](plan_raspberry_pie.md) (Raspberry Pie), [plan_scratch_testing.md](plan_scratch_testing.md) (scratch test tool rows of Generators and Tests, moved there 2026-12-04).
 
 ## Contents
 
@@ -16,8 +16,8 @@ and run. Several agents add to it; each adds a line to section 13.
 | 1 | Bugs moved from 1.3.0, other open bugs, 1.3.0 leftovers |
 | 2 | Publish errors E1 to E37 |
 | 3 | Wave 1 update: Common, Compat, Raspberry Pie jars |
-| 4 to 7 | Rows of the merged plans, by id |
-| 8 | Raspberry Pie 2.0.0: XP from new foods |
+| 4 to 6 | Rows of the merged plans, by id |
+| 7, 8 | Raspberry Pie: moved to [plan_raspberry_pie.md](plan_raspberry_pie.md) |
 | 10 | Snow rules: moved to [plan_snow.md](plan_snow.md) |
 | 11 | Execution order and scratch results |
 | 13 | History |
@@ -63,7 +63,8 @@ Questions from the old decision lists that no longer need an answer.
 | OJ10, OJ11 | Closed, nothing left |
 | FX-2 | 1.3.0 was copied out after the changelog reword (owner, 2026-12-04), so the record matches the machines; `--snapshot` repeated (`releases #3`) |
 
-Prompts P1 to P7 and P9 of the wave 1 update live on as RP-D1 to RP-D5, CMP-D1, CMP-D2 and CR-D4 in the decisions doc.
+Prompts P1 to P7 and P9 of the wave 1 update live on as CMP-D1, CMP-D2 and CR-D4 in the decisions doc, and
+RP-D1 to RP-D5 in [plan_raspberry_pie_decisions.md](plan_raspberry_pie_decisions.md).
 
 ## 1. Moved from 1.3.0 and other open Bug rows
 
@@ -416,117 +417,14 @@ None left: `mod-integration #26` is in [plan_snow.md](plan_snow.md).
 
 `creative-compat-publish #26`, `creative-compat-publish #27`, `creative-compat-publish #29`
 
-## 7. Raspberry Pie rows (by origin plan)
+## 7. Raspberry Pie rows: moved
 
-#### From [plan_batch_faults_perf_1129.md](old_plans_need_execute/plan_batch_faults_perf_1129.md)
+Moved to [plan_raspberry_pie.md](plan_raspberry_pie.md) on 2026-12-04, with E5 to E17 of section 2. They still ship with 1.3.1
+(steps 1 and 4).
 
-`raspberry-pie-publish #39`
+## 8. Raspberry Pie 2.0.0: moved
 
-#### From [plan_diet_books.md](old_plans_need_execute/plan_diet_books.md)
-
-`food-tuning #10`, `food-tuning #11`, `food-tuning #13`, `food-tuning #14`, `food-tuning #15`, `food-tuning #2`, `food-tuning #3`, `food-tuning #4`, `food-tuning #5`, `food-tuning #6`, `food-tuning #7`, `food-tuning #8`, `food-tuning #9`
-
-#### From [plan_post_scratch_1115.md](old_plans_need_execute/plan_post_scratch_1115.md)
-
-`tooling/scratch-1115-follow-ups #24`
-
-#### From [plan_rp_standalone.md](old_plans_need_execute/plan_rp_standalone.md)
-
-`food-tuning #39`, `food-tuning #41`, `food-tuning #44`, `food-tuning #46`, `food-tuning #47`, `food-tuning #48`, `food-tuning #49`, `food-tuning #50`, `food-tuning #51`, `food-tuning #52`, `food-tuning #53`, `food-tuning #54`, `food-tuning #55`, `food-tuning #56`, `food-tuning #57`, `food-tuning #58`, `food-tuning #63`, `food-tuning #65`
-
-#### From [plan_wave1_publish.md](plans_archive/plan_wave1_publish.md)
-
-`raspberry-pie-publish #21`, `raspberry-pie-publish #22`, `raspberry-pie-publish #23`
-
-#### From [plan_wave1_rebuild.md](old_plans_need_execute/plan_wave1_rebuild.md)
-
-`raspberry-pie-publish #37`, `raspberry-pie-publish #38`
-
-## 8. Raspberry Pie 2.0.0: XP from new foods (2026-11-28)
-
-### 8.1. Intake
-
-| # | Item (owner's words) | Class | Notes |
-|---|---|---|---|
-| X1 | "xp value added scaled on (saturation, hunger, diversity value, and effect count/length/strength)" | open | which meals pay, scale, how effects count: rulings R1, R2, R4 |
-| X2 | "soft exponential increasing xp(raw, not lvs) added for each new food eaten and added to carrot food dict" | open | curve, cap, how it meets X1: R3, R5; premise: Carrot's list is cleared only by command or `resetOnDeath` (pack and Carrot 1.14.0 default: false, `SOLCarrotConfig$Server` bytecode `iconst_0`) |
-| X3 | "notes in food dict describing behavior" | open | where in the Food Dictionary: R7 |
-| X4 | "in world message like diet bonus message for xp gained from new food, dont state amount" | clear | the diet message line and queue ([MessageQueue.java](../development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/client/MessageQueue.java)); color R8 |
-| X5 | "collapse multiple messages together when in queue and put to back of queue on queue updates" | clear | a waiting copy is removed and one copy is added at the back |
-| X6 | "'You got experience from eating a new food'" | clear | the exact text |
-
-### 8.2. Owner rulings
-
-| # | Item (owner's words) | Class | Ruling | Date | Source |
-|---|---|---|---|---|---|
-| R1 | X1 which meals | open | **New foods only**: XP is paid only when a food is added to Carrot's eaten list (the Food Dictionary); repeat meals pay nothing | 2026-11-28 | AskUserQuestion 2026-11-28 |
-| R2 | X1 scale | open | **Large**: food XP about 4 for bread, 10 for steak, 25 for the best foods (before the growth factor); every weight a config value | 2026-11-28 | AskUserQuestion 2026-11-28 |
-| R3 | X2 curve | open | **Gentle exponential, capped, configurable**: factor 1.003^n (n = foods in the Food Dictionary) | 2026-11-28 | AskUserQuestion 2026-11-28 |
-| R4 | X1 harmful effects | open | **Harmful subtract**: beneficial effects add, harmful ones subtract, the meal floors at 0 XP | 2026-11-28 | AskUserQuestion 2026-11-28 |
-| R5 | X1 + X2 combine | open | **Multiply, cap the total at 1000 XP** (replaces the 500 cap from R3): XP = food XP x 1.003^n, at most 1000 | 2026-11-28 | AskUserQuestion 2026-11-28 |
-| R6 | X2 pay once | open | **XP follows Carrot's list**: a food re-added after a clear pays again; Raspberry Pie pins Carrot's `resetOnDeath` default to false beside its other Carrot default overrides | 2026-11-28 | AskUserQuestion 2026-11-28 |
-| R7 | X3 notes location | open | **Own page after the stats page**: an "Experience" page between the stats page and the eaten foods | 2026-11-28 | AskUserQuestion 2026-11-28 |
-| R8 | X4 color | open | **XP green** `#80FF20` (vanilla XP bar lime) | 2026-11-28 | AskUserQuestion 2026-11-28 |
-| A1 | food XP formula | - | food XP = 0.5 x hunger + 0.25 x saturation points + 1.0 x diversity value + effect term; effect term = sum over the food's effects of +/-(amplifier + 1) x seconds / 20 x chance (+ beneficial, - harmful, neutral 0); weights are config values | 2026-11-28 | confirmed (owner, 2026-11-29) |
-| A2 | n | - | n = size of Carrot's list before the food is added (first food: factor 1) | 2026-11-28 | confirmed (owner, 2026-11-29) |
-| A3 | rounding, zero | - | round to whole XP after the cap; 0 XP pays nothing and queues no message | 2026-11-28 | confirmed (owner, 2026-11-29) |
-| A4 | delivery | - | `Player.giveExperiencePoints` on the server: no orbs, no pickup sound, Mending does not take it | 2026-11-28 | confirmed (owner, 2026-11-29) |
-| A5 | what counts | - | anything Carrot adds to its list pays: eaten food, drinks Carrot records, placed pie and cake bites (`PlacedFoodSol$CarrotBridge`), lunchbox foods | 2026-11-28 | confirmed (owner, 2026-11-29) |
-| A6 | switch | - | server config `[newFoodXp] enabled = true`; off: no XP, no message, Experience page hidden (state synced in `S2CState`) | 2026-11-28 | confirmed (owner, 2026-11-29) |
-| A7 | merged text | - | merged lines keep the singular text exactly as the owner wrote it (no plural form) | 2026-11-28 | confirmed (owner, 2026-11-29) |
-
-#### Level equivalents (from level 0, vanilla formula)
-
-| XP | Level |
-|---|---|
-| 323 | 15.2 (level 15 = 315 XP) |
-| 500 | 19.1 (level 19 = 493 XP) |
-| 1000 | 26.0 (level 26 = 997 XP) |
-
-#### Example values (A1 weights, R5)
-
-Food XP before the factor: Bread 6.1 (hunger 5, saturation 6.0, diversity 2.09), Steak 9.4 (8, 12.8, 2.20),
-Golden Apple 15.5 (4, 9.6, 4.57; Regeneration II 5 s, Absorption 120 s), Rotten Flesh 1.8 (4, 0.8, 0.84; Hunger 30 s at
-80 %).
-
-| n | factor | Bread | Steak | Golden Apple | Rotten Flesh |
-|---|---|---|---|---|---|
-| 0 | 1.00 | 6 | 9 | 15 | 2 |
-| 100 | 1.35 | 8 | 13 | 21 | 2 |
-| 500 | 4.47 | 27 | 42 | 69 | 8 |
-| 1000 | 20.0 | 122 | 188 | 309 | 37 |
-| 1697 | 161 | 982 | 1000 | 1000 | 297 |
-
-Every one of the pack's 1697 foods at a 6 XP average adds up to about 320k XP (about level 285). The cap is reached by
-average foods only near the end of the pack's list; packs with more foods hit it sooner.
-
-### 8.3. Phases
-
-| Phase | Work | TODO row |
-|---|---|---|
-| P1 | Server: hook Carrot's `FoodList.addFood` when the food is new ([CarrotFoodListMixin.java](../development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/mixin/CarrotFoodListMixin.java) already sees that moment); compute A1 x R3, cap R5, pay A4; config section `[newFoodXp]` (enabled, hungerWeight, saturationWeight, diversityWeight, effectWeight, growthRate 1.003, cap 1000); `resetOnDeath` default pinned false in [CarrotConfigDefaultsMixin.java](../development/solRaspberryPie/src/main/java/com/SaintAlfonzo/solraspberrypie/mixin/CarrotConfigDefaultsMixin.java) | food-tuning #70 |
-| P2 | Message: new `S2CMessage` kind, lang key `solraspberrypie.msg.new_food_xp` = "You got experience from eating a new food", `#80FF20`; queue rule X5 (remove the waiting copy, add one at the back) | food-tuning #71 |
-| P3 | Food Dictionary "Experience" page after the stats page (R7, text in section 4), lang keys, hidden when A6 is off; `mod_version` 2.0.0 | food-tuning #72 |
-| P4 | Writeup section 12.17 to built, changelog bullet, queue rows CQ-RPI-94 and up / SQ-RPI-09 and up in `rows/RPI.qb` | rows above |
-
-### 8.4. Experience page text (draft, lang keys)
-
-> **Experience**
-> The first time you eat a food you gain experience.
-> - Filling and saturating foods give more.
-> - Foods unlike the rest of your diet give more.
-> - Good effects add more, bad effects take some away.
-> - Each new food in this book gives a little more than the last.
-
-### 8.5. Tests (ids renumbered 2026-12-02: SQ-RPI-09 and CQ-RPI-94 collided; the rows carry them: `food-tuning #70` to `#72`)
-
-- [ ] **RPI-53:** first meal of a new food pays the computed XP (bread at n = 0 gives 6); a second meal of it pays 0.
-- [ ] **RPI-54:** growth factor and cap: `/solrp` or Carrot list set to n = 1000 and 1697, steak pays 188 and 1000.
-- [ ] **RPI-55:** harmful effects subtract; a food whose total is 0 or less pays nothing and sends no message.
-- [ ] **RPI-56:** Carrot clear then re-eat pays again (R6); `resetOnDeath` absent from a fresh `solcarrot-server.toml` defaults false.
-- [ ] **RPI-57:** `[newFoodXp] enabled = false` pays nothing.
-- [ ] **RPI-58:** message text, color, no amount; three new foods eaten quickly show one line, moved to the back of the queue.
-- [ ] **RPI-59:** Experience page sits after the stats page and is hidden when the feature is off.
+XP from new foods is section 3 of [plan_raspberry_pie.md](plan_raspberry_pie.md). Whether it ships in 1.3.1 is decision PL-1 there.
 
 ## 9. Moved
 
@@ -547,7 +445,7 @@ Investigations of 2026-12-01 and 2026-12-02 are in eight briefs; every row cited
 | Brief | Covers | Plan section |
 |---|---|---|
 | [plan131_crashes_upgrade.md](briefs/plan131_crashes_upgrade.md) | SQ-UPG Hearth boot, AMD draw crash, cutting board in creative, pinned portal rows | 1, 3.3b F4 |
-| [plan131_raspberry_pie.md](briefs/plan131_raspberry_pie.md) | E5 to E17 and the Raspberry Pie 2.0.0 XP rows | 7, 8 |
+| [plan131_raspberry_pie.md](briefs/plan131_raspberry_pie.md) | E5 to E17 and the Raspberry Pie 2.0.0 XP rows | [plan_raspberry_pie.md](plan_raspberry_pie.md) |
 | [plan131_snow_blockrunner.md](briefs/plan131_snow_blockrunner.md) | E1 to E4, E32 to E35 (snow, walk-through, fov) | 2 |
 | [plan131_creative_compat.md](briefs/plan131_creative_compat.md) | E18 to E31 (corpse, curios, elytra, fog, buttons) | 2, 6 |
 | [plan131_bug_rows.md](briefs/plan131_bug_rows.md) | open Bug rows, falling block hold, item merges, Hearth and Harvest | 1.2, 4 |
@@ -565,10 +463,10 @@ New rows from this pass: `generators-and-tests #51` (perfBot use fallback, kill 
 | 0a Config, text and row fixes (no jar) | `generators-and-tests #46` (Hearth `spawnRadius 0`, freeze 1.2.02 set, drop netherite lunchbox from SQ-UPG-02); `creative-compat-publish #35` (fov 0.125, with `configs_edited/`); `creative-compat-publish #37` (Simple Hats config); `effect-text #3` (Weak Stomach text) | config, lang, docs | agent (doc-pass) | CR-D2, SNOW-D4 |
 | 0b Row and test fixes (no jar) | `dishes/ocean #1`, `largecontent/mod-additions #18`, `pack/server #9`, `pack/server #37`, `blocks/framed-and-decor #6`, `creative-compat-publish #34`, `generators-and-tests #50`, `seasoning #30`, `items/jars #7`, `jars #15`, `hearth-and-harvest #2` (1232 probe), `mod-integration #34`, `farming/wild-crops #10` (rewrite SQ-RD-26), `tooling/generators-and-tests #3` (recipes_to_remove.txt, dead_recipe_removal.js: 43 remove, 1 re-point), `generators-and-tests #45` (eval_client xmx) | pack scripts, run rows, tools | agent (doc-pass or general-purpose for scripts) | F1-D7 to F1-D9, BUG-D2 |
 | 0c Tooling-only work | rows #32, #36, #37 (qrun), #34 (tool) of Generators and Tests, `generators-and-tests #48` (ratios from spawns.json) | `tools/` | agent (general-purpose) | none |
-| 1 Creative Common | snow: [plan_snow.md](plan_snow.md) step 2 (`mod-integration #61`), `performance-and-server #19` (ItemMerges loot accessor), `raspberry-pie-publish #52` (effect column layout), fluid-fill fix if placed in NCH | `:creativeCommon:` build, install, restart | agent (impl) | RP-D9; snow: SNOW-D3 |
+| 1 Creative Common | snow: [plan_snow.md](plan_snow.md) step 2 (`mod-integration #61`), `performance-and-server #19` (ItemMerges loot accessor), Raspberry Pie: [plan_raspberry_pie.md](plan_raspberry_pie.md) step 1 (`raspberry-pie-publish #52`), fluid-fill fix if placed in NCH | `:creativeCommon:` build, install, restart | agent (impl) | RP-D9 (see its plan); snow: SNOW-D3 |
 | 2 Creative Equipment | `gear-tuning #1` (`global.has` guards), `creative-compat-publish #40` (slot names, worn-item drawing), `creative-compat-publish #41` (five MCA rings) | `:creativeEquipment:` | agent (impl) | BUG-D6, CMP-D4, CMP-D6 |
 | 3 Creative Compat | B2 `#36`, `#48`; B3 `#38`, `#39`; B5 `#45`, `#46`, `#43`, `#42`; B6 `#47`; B7 `#49`; `blockrunner #22`, `#23`, `#25`; snow: [plan_snow.md](plan_snow.md) steps 3 and 4; T1 `#44` textures | `:creativeCompat:` | agent (impl); textures: owner palette, agent runs `palette_swap.py` | CMP-D1, D2, D5, D7 to D9, SNOW-D5, D6; snow: see its plan |
-| 4 Raspberry Pie | S1 `raspberry-pie-publish #47`, `#41`; S2 `#42`, `#44`, `#45`; S3 `#40`, `#48`, `#43`, `#51`, `#46`; S4 `food-tuning #70` then `#71` (net 6 to 7, jar 2.0.0), `#72`; S5 `#50` | `:raspberryPie:` | agent (impl) | RP-D1 to D8, PL-1 |
+| 4 Raspberry Pie | [plan_raspberry_pie.md](plan_raspberry_pie.md) steps 2 to 6 | `:solRaspberryPie:` | agent (impl) | see its plan |
 | 5 Creative Delight | `hearth-and-harvest #2` (HH-1273 isMature), `hearth-and-harvest #7` (diagnostic row), `farming/wild-crops #10` (wild_crops.json, generator), `baking/baked-goods #2` and `creative-delight-members #6` (fluid-tag fill), `mod-integration #44` (rabbit trap after chicken diagnostic), `cooking/kitchen #35` (cutting board), Corn, Vintage Delight diagnostics | `:creativeDelight:` | agent (impl) | CR-D4, BUG-D7 |
 | 6 Creative Engineering | `engineering-recipes #3` (plate blocks, steel block 9<->1), `mod-integration #62` (iron door, trapdoor, rusty crafts) | `:creativeEngineering:` | agent (impl) | F1-D1 to D2c, D5, D6 |
 | 7 Creative Worldgen | `pack/server #25` (FallingBlock.tick hold), `structures/metas #12` (forced-place flag) | `:creativeWorldgen:` | agent (impl) | BUG-D1, SR-D3 |
@@ -621,3 +519,4 @@ Open decisions: [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md). Settled ones
 - 2026-12-02: eight investigation briefs applied (`briefs/plan131_*.md`), investigated log lines added to the rows; sections 11 (execution order) and 12 (decisions to prompt) added; corrections to sections 3.3b F1, 8.5 and 9; History renumbered 13.
 - 2026-12-04: consolidated (owner request). Sections 3.3c, 9 and 12 moved to [plan_1.3.1_decisions.md](plan_1.3.1_decisions.md), settled items to section 0.1; sections 4 to 7 reduced to row ids; 11.3 refreshed from r1203 and r1204; 14 bug rows added; 1.3.0 leftovers in 1.3. The five merged plans and the old decision list are in `plans_archive/`.
 - 2026-12-04: snow rules, rows and questions moved to [plan_snow.md](plan_snow.md) (owner request).
+- 2026-12-04: Raspberry Pie rows, rulings and questions moved to [plan_raspberry_pie.md](plan_raspberry_pie.md) (owner request).

@@ -7,8 +7,8 @@ Delight. Row status and text stay in `todo.csv`.
 Rows: `python3 tools/todo.py find --plan plan_food_farming.md --open`. Open decisions:
 [plan_food_farming_decisions.md](plan_food_farming_decisions.md).
 
-**Not in this plan:** everything Raspberry Pie (food values, diversity, the Diet Log, its publish; the Food Tuning family).
-Its rulings, the ones in the 1.3.1 plan included, go to a later merged Raspberry Pie plan (owner, 2026-12-04). Alcohol, and
+**Not in this plan:** everything Raspberry Pie (food values, diversity, the Diet Log, its publish; the Food Tuning family):
+see [plan_raspberry_pie.md](plan_raspberry_pie.md). Alcohol, and
 the food rows that [plan_1.3.1.md](plan_1.3.1.md) owns, stay where they are.
 
 **Testing rows** are here only when an older plan named them; the rest are found by family. They need runs, not work.

@@ -1,5 +1,7 @@
 # Plan: wave 2 publish (Creative Common, Creative Compat, Raspberry Pie)
 
+> **Superseded by [plan_raspberry_pie.md](../plan_raspberry_pie.md)** (2026-12-04). Kept as a record; do not edit.
+
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 Owner request (chat 2026-11-23): a second publish-readiness wave on top of [plan_wave1_publish.md](plan_wave1_publish.md).

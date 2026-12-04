@@ -1,5 +1,7 @@
 # Plan: food diversity rework 2026-11-21
 
+> **Superseded by [plan_raspberry_pie.md](../plan_raspberry_pie.md)** (2026-12-04). Kept as a record; do not edit.
+
 Source: owner notes on [food_diversity_audit.md](food_diversity_audit.md) (chat 2026-11-21), rulings from two
 AskUserQuestion rounds the same day. Builds the diversity layer the audit's levers 1 to 4 describe, owned by
 Raspberry Pie (`solRaspberryPie`) instead of the KubeJS design in [food.md](food.md) 3.5. TODO rows: section 5;

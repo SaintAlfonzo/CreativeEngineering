@@ -6,7 +6,8 @@
 Answer by id in chat ("DI1 rec, FM3 alt") or after `Answer:`; "rec" takes the recommended option. An answered item becomes
 a ruling in the plan and leaves this file. The file is deleted when it is empty. Every recommendation is an agent proposal.
 
-Raspberry Pie questions (food values, diversity, the Diet Log) are not here; they wait for the merged Raspberry Pie plan.
+Raspberry Pie questions (food values, diversity, the Diet Log) are in
+[plan_raspberry_pie_decisions.md](plan_raspberry_pie_decisions.md).
 
 ## Answer first: rulings that disagree, or one answer that unblocks several rows
 

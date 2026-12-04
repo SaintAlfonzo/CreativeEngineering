@@ -1,5 +1,7 @@
 # Plan: Diet Log and Food Dictionary polish (Raspberry Pie, SoL Carrot)
 
+> **Superseded by [plan_raspberry_pie.md](../plan_raspberry_pie.md)** (2026-12-04). Kept as a record; do not edit.
+
 > **Status 2026-12-01: closed.** Built 2026-11-19; continued in plan_diet_books_r2.md. Waiting on client tests CQ-RPI-47 to -56 and CQ-FDI-01 to -04. Open: food-tuning #15 (hand-made Food Dictionary sort after the JEI food family order). Open rows moved to [plan_combined_rp.md](plan_combined_rp.md) (13); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
 Source: owner notes, `todo/scratchpad.md` blocks "raspberry pie" and "sol carrot" (intake 2026-11-18). Phase 1 is
