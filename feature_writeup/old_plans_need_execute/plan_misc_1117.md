@@ -1,5 +1,7 @@
 # Miscellaneous rulings, not executed (2026-11-17)
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 > **Status 2026-12-01: closed.** Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
 Status: **built 2026-11-18, waiting on reruns** (notes in the History). Owner rulings from the 2026-11-17 open-decision review of

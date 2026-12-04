@@ -1,5 +1,7 @@
 # Small fixes batch (written 2026-11-16)
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 > **Status 2026-12-01: closed.** Built 2026-11-16 (P1 to P7, 8 jars installed); waiting on in-game verification. The flower-pot rows are shared with plan_unblocked_batch_1121.md. Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (17), [plan_combined_compat.md](plan_combined_compat.md) (2), [plan_combined_common.md](plan_combined_common.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
 Source: owner chat 2026-11-16 (a pick from the "simplest bugs and tweaks" breakdown of [TODO.md](todo/TODO.md)), taken in

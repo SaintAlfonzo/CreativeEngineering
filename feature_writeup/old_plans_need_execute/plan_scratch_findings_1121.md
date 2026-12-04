@@ -1,5 +1,7 @@
 # Plan: scratch findings 2026-11-21 (r1120nv)
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 Source: the real FAILs of scratch run r1120nv (resume 2026-11-21, steps 58 to 147), listed to the owner as "Product
 findings worth your attention"; owner asked for a fix plan (chat 2026-11-21). Evidence per row:
 [scratch_run_2026-11-21.md](testing/scratch_run_2026-11-21.md) section 7 and `perf/runs/r1120nv/s*_res/verdicts/`.

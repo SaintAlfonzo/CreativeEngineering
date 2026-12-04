@@ -1,5 +1,7 @@
 # Plan: unblocked batch 2026-11-21
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 > **Status 2026-12-01: closed.** Built except the owner-art and owner-review rows (pinned: dessert cookware, batter uses, other mods' plates; muffin art). Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (21); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
 Source: owner request (chat 2026-11-21) to build the feature families with no open decisions together with the

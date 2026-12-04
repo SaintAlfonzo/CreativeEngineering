@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Plan: batch faults and performance (2026-11-29)
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 > **Status 2026-12-01: closed.** Plan only, nothing built (tools in rows generators-and-tests #32 to #40, perf code B1 to B5 unbuilt, B6 to B10 measure first). The teleport-acking bot (A2) is built once, under generators-and-tests #33 (also in plan_wave1_update.md section 3b F4). Open rows moved to [plan_combined_bugfixes.md](plan_combined_bugfixes.md) (16), [plan_combined_other_jars.md](plan_combined_other_jars.md) (1), [plan_combined_compat.md](plan_combined_compat.md) (1), [plan_combined_rp.md](plan_combined_rp.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
 Source: owner chat 2026-11-29, "build a plan to fix the known batch test failures and opportunities for performance

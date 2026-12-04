@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Bug fixes that need no live diagnosis (2026-11-17)
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 Status: **built, waiting on reruns** (2026-11-18; phase notes in section 6). Scope: the open Bug rows whose cause is known or readable from code. Left out on purpose:
 `gameplay/tnt-and-portal #38` and `tooling/scratch-1115-follow-ups #2` (urgent portal crash), `jei/jei-coverage #8`
 (flower crown crash), and the rows whose cause is unknown and needs an in-game look first (section 4). Status is in the TODO

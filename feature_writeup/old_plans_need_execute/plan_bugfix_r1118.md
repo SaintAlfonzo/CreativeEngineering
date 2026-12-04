@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Bug fixes from scratch run r1118 (2026-11-18)
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 > **Status 2026-12-01: closed.** Built 2026-11-18 (B0 to B8); waiting on reruns through plan_rowfix_r1118.md R7. performance-and-server #1 (91 failed compat recipes) is a later cleanup. Open rows moved to [plan_combined_bugfixes.md](plan_combined_bugfixes.md) (7); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
 Status: **built, waiting on reruns** (2026-11-18). B0 to B8 are done (section 4); every fix waits on its rows in the

@@ -1,5 +1,7 @@
 # Scratch fixes plan 2026-11-23 (r1123cd findings, dragon armor, JEED, docs, stale rows)
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 Source: scratch run r1123cd ([scratch_run_2026-11-23.md](testing/scratch_run_2026-11-23.md) 12.5, judges 2 to 4) and
 the owner's chat request 2026-11-23. Session role for the build: `impl` (one code session at a time).
 

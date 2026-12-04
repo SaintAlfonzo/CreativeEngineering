@@ -1,5 +1,7 @@
 # Scratch run 2026-12-03 b (r1204)
 
+> Open questions, failures and looks moved to [plan_dated_fixes.md](../plan_dated_fixes.md) (2026-12-04).
+
 ## 1. Scope
 
 Owner request 2026-12-03: unsupervised scratch testing and batch-fault fixing with subagents, with the parameters and

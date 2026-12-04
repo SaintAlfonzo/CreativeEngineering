@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Combined plan: other jars
 
-> Its food and farming rows moved to [plan_food_farming.md](../plan_food_farming.md), its Snow! Real Magic rows
+> Its food and farming rows moved to [plan_food_farming.md](../plan_food_farming.md) and its rows from dated fix batches to [plan_dated_fixes.md](../plan_dated_fixes.md), its Snow! Real Magic rows
 > to [plan_snow.md](../plan_snow.md) (2026-12-04). The other rows stay here.
 
 Rows for jars outside wave 1 (Creative Delight and its members, Creative Brewing, Engineering, Equipment, Worldgen, Oxidation, Flesh) from the closed plans below (second pass 2026-12-01: the food and cooking batch, farming and cooking batch, misc 1117, Texture Tools GUI, Structure Catalog, Farming for Blockheads and Snow! Real Magic plans and reports).

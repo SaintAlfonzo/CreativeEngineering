@@ -1,5 +1,7 @@
 # Wooden bucket, composter and small-feature batch (written 2026-11-21)
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 Source: owner chat 2026-11-21 (a pick of 11 Planned rows from the "ready to build" list), taken in with the `intake`
 skill. Premise checks were read from code, jars and dumps the same day; file references are from that read. Status:
 **plan only, nothing built.** Session role: plan.

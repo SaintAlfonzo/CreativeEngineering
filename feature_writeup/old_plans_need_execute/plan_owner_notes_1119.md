@@ -1,5 +1,7 @@
 # Owner notes 2026-11-19: leaf piles, dust particles, Diet Log
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 Intake of the scratchpad "Idea, Notes, Changes" block (leaf / dust / food log lines) and the follow-ups given in the
 2026-11-19 AskUserQuestion answers. Rows: see Open work.
 

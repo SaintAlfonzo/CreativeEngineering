@@ -1,5 +1,7 @@
 # Bugfix plan from the 2026-11-11 to 2026-11-14 scratch runs (r1111, r1112, r1113, r1114)
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 Owner brief 2026-11-14 applied to the unfixed FAILs and findings of
 [scratch_run_2026-11-11.md](testing/scratch_run_2026-11-11.md), [-12](testing/scratch_run_2026-11-12.md),
 [-13](testing/scratch_run_2026-11-13.md) and [-14](testing/scratch_run_2026-11-14.md) (section 8 of each).

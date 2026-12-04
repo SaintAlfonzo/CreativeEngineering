@@ -255,6 +255,7 @@ Status is in each doc's header and in the TODO rows, not here.
 | Rustic Delight baked into its member | [plan_rustic_fold_in.md](old_plans_need_execute/plan_rustic_fold_in.md) | [rustic_delight.md](rustic_delight.md) |
 | Extra Delight texture comparison | [extra_delight_textures.md](extra_delight_textures.md) | [extra_delight.md](extra_delight.md) |
 | Flesh recipes | [plan_flesh_recipes.md](old_plans_need_execute/plan_flesh_recipes.md) | [visceral_heap.md](visceral_heap.md) |
+| Dated fixes | [plan_dated_fixes.md](plan_dated_fixes.md) | rows named in the plan |
 | Food and farming | [plan_food_farming.md](plan_food_farming.md) | [creative_delight.md](creative_delight.md) |
 | Snow | [plan_snow.md](plan_snow.md) | [snow_real_magic.md](snow_real_magic.md) |
 | Raspberry Pie | [plan_raspberry_pie.md](plan_raspberry_pie.md) | [raspberry_pie.md](raspberry_pie.md) |

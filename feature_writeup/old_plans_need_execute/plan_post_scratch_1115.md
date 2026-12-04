@@ -1,5 +1,7 @@
 # Post-scratch plan, run r1115 (written 2026-11-15)
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 > **Status 2026-12-01: closed.** Most sections built; the Pinned rows are parked on a driver or upstream cause (portal crash on AMD). The plan text lists some sections as planned that the rows show built. Open rows moved to [plan_combined_other_jars.md](plan_combined_other_jars.md) (7), [plan_combined_bugfixes.md](plan_combined_bugfixes.md) (4), [plan_combined_compat.md](plan_combined_compat.md) (4), [plan_combined_rp.md](plan_combined_rp.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
 Source: [scratch_run_2026-11-15.md](testing/scratch_run_2026-11-15.md) section 9 (findings routing) and the owner's

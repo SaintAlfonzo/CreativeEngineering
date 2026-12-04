@@ -1,5 +1,7 @@
 # Easy fixes plan 2026-11-22 (Tier 1 and Tier 2 bug and correctness rows)
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 Owner brief 2026-11-22: execute the easiest bugfix and correctness rows of the TODO list (Tier 1: cause known, one file;
 Tier 2: small, suspect named, one check first), with guards where a fix touches an optional mod. Rows were picked from the
 16 `Bug` rows and the Planned / In Progress rows that read as fixes; the hard ones (portal crashes, flower crown JEI

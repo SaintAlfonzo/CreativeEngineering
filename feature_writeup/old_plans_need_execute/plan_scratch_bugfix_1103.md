@@ -1,5 +1,7 @@
 # Bugfix plan from the 2026-11-02/03 scratch runs (r1102b, r1103, r1103w)
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 Owner decisions of 2026-11-03 applied to every unresolved FAIL. Sources: [scratch_run_2026-11-03.md](testing/scratch_run_2026-11-03.md),
 `perf/runs/r1103/FINAL.md`, `perf/runs/r1103/{sA,sB,p2}/judged.md`, `perf/runs/r1102b/s*/judged.md`, `perf/runs/r1103w/w/results.md`.
 Status: BUILT and INSTALLED 2026-11-03 19:45-19:52 (every item marked below); nothing has booted or run in game. Installed: creativedelight-1.0.0 (19:46, Vintage -17, Golden -02, Farmer's -04),

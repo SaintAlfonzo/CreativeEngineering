@@ -1,5 +1,7 @@
 # Post-scratch plan 2: pass-through rework (written 2026-11-15)
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 Source: owner notes of 2026-11-15 on the r1115 pass-through findings
 ([scratch_run_2026-11-15.md](testing/scratch_run_2026-11-15.md): SQ-PTH-03, -11, -25, -27, -28, CQ-PTH-02, -04) and
 [plan_passthrough.md](plan_passthrough.md). Follows [plan_post_scratch_1115.md](plan_post_scratch_1115.md) (portals, salt,

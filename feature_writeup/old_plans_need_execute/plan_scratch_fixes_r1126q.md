@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # Scratch fixes plan 2026-11-28 (r1126q findings)
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 > **Status 2026-12-01: closed.** Fixes built; Bug rows hearth-and-harvest #2 and pack/server #25 and Planned rows locate #7, misc-gameplay #3 remain. The 2026-12-01 scratch run (r1201) FAILs are in plan_wave1_update.md section 3b. Open rows moved to [plan_combined_bugfixes.md](plan_combined_bugfixes.md) (18), [plan_combined_common.md](plan_combined_common.md) (4), [plan_combined_other_jars.md](plan_combined_other_jars.md) (3), [plan_combined_compat.md](plan_combined_compat.md) (1); ledger [plan_consolidation_2026-12-01.csv](plan_consolidation_2026-12-01.csv).
 
 Source: scratch run r1126q ([scratch_run_2026-11-26.md](testing/scratch_run_2026-11-26.md) 7.3 judge notes 2a1 to 2a7,

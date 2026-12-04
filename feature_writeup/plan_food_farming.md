@@ -7,14 +7,14 @@ Delight. Row status and text stay in `todo.csv`.
 Rows: `python3 tools/todo.py find --plan plan_food_farming.md --open`. Open decisions:
 [plan_food_farming_decisions.md](plan_food_farming_decisions.md).
 
-**Not in this plan:** everything Raspberry Pie (food values, diversity, the Diet Log, its publish; the Food Tuning family):
-see [plan_raspberry_pie.md](plan_raspberry_pie.md). Alcohol, and
-the food rows that [plan_1.3.1.md](plan_1.3.1.md) owns, stay where they are.
+**Not in this plan:** everything Raspberry Pie (food values, diversity, the Diet Log, its publish; the Food Tuning
+family): see [plan_raspberry_pie.md](plan_raspberry_pie.md). Alcohol, and the food rows that
+[plan_1.3.1.md](plan_1.3.1.md) owns, stay where they are.
 
 **Testing rows** are here only when an older plan named them; the rest are found by family. They need runs, not work.
 
-**Ruling ids** are the old ids with a prefix per source plan: `R12` of the food batch is `FB-R12`. Rulings of the dated fix
-plans not listed in section 4 are in their rows' `decisions` field.
+**Ruling ids** are the old ids with a prefix per source plan: `R12` of the food batch is `FB-R12`. Rulings of the dated
+fix plans not listed in section 4 are in their rows' `decisions` field.
 
 ## 1. Order
 
@@ -89,14 +89,14 @@ Parts of some rows can be built before the art arrives. The list of missing art 
 | `creativedelight/members #1`, `#37` | SQ-VTD8-03 | A batch gave 5 pickles, 15 wanted |
 | `watering-and-soil #1` | SQ-HH-1608 | The iron watering can misses the clicked column |
 | `largecontent/mod-additions #21` | RSP-02 | Wrong number of recipes (last seen 2026-11-28) |
-| `largecontent/mod-additions #28` | SQ-EDL-03 | Void pepper spread once in 30 ticks or not at all; run it again before a fix |
 | `largecontent/mod-additions #71` | SQ-HH-307 | Wild mums: 3 found, 8 expected |
 | `mod-updates #1` | SQ-LGM-07 | Omurice drops both the block and the bowl |
 | `hearth-and-harvest #8` | none | Crow nests are in about 1 in 10 forest chunks; the ruling is 1 in 6 (HC-N2). The suspected item duplication was not reproduced |
 | `mod-updates #5` | SQ-ROLL-11 | The game is right (MR-3: the golden roll is always edible). Correct ROLL-25 in roll_delight.md and the test |
 
-Not product bugs: SQ-DNR-E-02 (`creativedelight/framework #3`, the search for an End House timed out) and SQ-VTD9-01
-(`ports/vintageport #14`, the test needs a rewrite).
+Not product bugs: SQ-EDL-03 (`largecontent/mod-additions #28`, void pepper no longer spreads, owner 2026-11-23),
+SQ-DNR-E-02 (`creativedelight/framework #3`, the search for an End House timed out) and SQ-VTD9-01 (`ports/vintageport
+#14`, the test needs a rewrite).
 
 ### 2.2 Rulings that replaced each other
 
@@ -125,9 +125,9 @@ Build these together, or fold one into the other.
 - Food values follow the food families; a dish gets its own value only by ruling. Value passes belong to Raspberry Pie.
 - Textures come from the owner or human art (texture rule in CLAUDE.md).
 
-How built features work: [creative_delight.md](creative_delight.md), [food.md](food.md), [food_families.md](food_families.md),
-[oven.md](oven.md), [crops.md](crops.md), [seasonings.md](seasonings.md), [hearth_and_harvest.md](hearth_and_harvest.md),
-[hostile_delight.md](hostile_delight.md).
+How built features work: [creative_delight.md](creative_delight.md), [food.md](food.md),
+[food_families.md](food_families.md), [oven.md](oven.md), [crops.md](crops.md), [seasonings.md](seasonings.md),
+[hearth_and_harvest.md](hearth_and_harvest.md), [hostile_delight.md](hostile_delight.md).
 
 ## 4. Owner rulings
 
@@ -392,30 +392,24 @@ From [plan_farming_cooking_batch.md](old_plans_need_execute/plan_farming_cooking
 #### New items
 
 - **F1: Remove flax.** Supplementaries flax crop, seeds, wild flax (already off), and everything made from it, merged
-  into the
-  rope / string route of `merges/materials #2` ("Flax goes"). Needs the item list and the recipes that use flax;
-  investigate
-  before building. Drops the G9 flax half.
+  into the rope / string route of `merges/materials #2` ("Flax goes"). Needs the item list and the recipes that use
+  flax; investigate before building. Drops the G9 flax half.
 - **F2: Random-tick audit.** Scan the block registry for blocks that have a `randomTick` override or `isRandomlyTicking`
   true but do nothing useful (full-grown crops, decorative plants, blocks whose tick is empty), list them with their
-  mod,
-  and stop the ticks for the ones that are safe (Mixin on `isRandomlyTicking`, or the block's own flag). Output: a list
-  for
-  you to approve before any change. Effort M.
+  mod, and stop the ticks for the ones that are safe (Mixin on `isRandomlyTicking`, or the block's own flag). Output: a
+  list for you to approve before any change. Effort M.
 - **C6: Coffee merge.** FR coffee beans, bush, tea and coffee recipes remapped to Rustic Delight coffee; the Nether
-  basalt
-  spawn is already off. Same merge mechanism as the other item merges.
+  basalt spawn is already off. Same merge mechanism as the other item merges.
 
 #### Owner rulings 2026-11-17
 
 - F2: random-tick audit fixes rows 1 to 12 of [random_tick_audit.md](random_tick_audit.md) approved (owner, 2026-11-17).
-  Built 2026-11-17 (lane M1b) in Creative Common: `[perf] idleRandomTicks` / `idleRandomTickRules` (35 rules, rows
-  1-7, 9, 11, 12 incl. the Floral Enchantment bushes; row 8 kept; row 10 left to Creative Brewing's Vinery source),
-  tomato climb kept by `+wake_above`; details in the audit's "Built" section; SQ-FCK-20 to -22.
+  Built 2026-11-17 (lane M1b) in Creative Common: `[perf] idleRandomTicks` / `idleRandomTickRules` (35 rules, rows 1-7,
+  9, 11, 12 incl. the Floral Enchantment bushes; row 8 kept; row 10 left to Creative Brewing's Vinery source), tomato
+  climb kept by `+wake_above`; details in the audit's "Built" section; SQ-FCK-20 to -22.
 - Supplementaries Doormat gets a recipe; Floral Enchantment flower bushes stop random-ticking (owner, 2026-11-17, pack
-  defaults).
-  Doormat built 2026-11-17 (lane F): 2 Farmer's Delight straw in a row, upstream's flax shape, in Creative Compat's
-  `misc_mods.js`; SQ-FCK-19, MG-51.
+  defaults). Doormat built 2026-11-17 (lane F): 2 Farmer's Delight straw in a row, upstream's flax shape, in Creative
+  Compat's `misc_mods.js`; SQ-FCK-19, MG-51.
 
 ### 4.8 Wooden buckets, lemonade and cutting boards
 
@@ -629,7 +623,7 @@ All six section 7 calls are answered; the details are in [hearth_and_harvest.md]
 1. **Crop pecking default: on.**
 2. **Crow food: the pack's existing corn and corn kernels** (plus AM seeds); used for taming and breeding food.
 3. **Stolen items:** one item, from the hotbar only; list generated by tag (tools, armor, enchanted items cut); the item
-  survives without a nest. **Theft stays in** (answers the N21 open question).
+   survives without a nest. **Theft stays in** (answers the N21 open question).
 4. **Dressable scarecrows (R3): pinned.** A later eval decides whether H&H's scarecrow can be dressed.
 5. **Salt lick wear:** cow licks once a minute on average, 1 in 8 licks wears a stage.
 6. **Salt caves: added**, then examined in game for a further eval (HNH-87 to HNH-89).
@@ -671,11 +665,11 @@ Owner (2026-11-17): Ender's Delight's Shulker Mollusk is the preferred shulker m
 preferred End's Delight's shulker meat.
 - State today (item_merges.md 2.14): the 2026-11-04 partial undo left only the End Skewer on the mollusk; the stuffed
   shulker (pot and heatless) and Canned Shulker Flesh still use `ends_delight:shulker_meat` and its slice.
-- Direction: the mollusk is the canonical item for every recipe (stuffed shulker, canned shulker flesh, the End
-  Skewer chain from plan_meals_rolls_bbq.md C3). End's shulker meat and slice become the merged-away pair, mapped
-  onto the mollusk and filet (reverse of the 2026-11-02 direction). Open for the build to check, then report, not ask:
-  the stack-size and food values to keep (take the mollusk's, unless the food tuning tables say otherwise), and that
-  Ender's knife drop and filet cut stay on.
+- Direction: the mollusk is the canonical item for every recipe (stuffed shulker, canned shulker flesh, the End Skewer
+  chain from plan_meals_rolls_bbq.md C3). End's shulker meat and slice become the merged-away pair, mapped onto the
+  mollusk and filet (reverse of the 2026-11-02 direction). Open for the build to check, then report, not ask: the
+  stack-size and food values to keep (take the mollusk's, unless the food tuning tables say otherwise), and that Ender's
+  knife drop and filet cut stay on.
 - Stacks in worlds: the swap list must carry saves (End's meat items become mollusks), as with the other merges.
 - Touches: CD `endersdelight/item_merges.js`, `ends_delight/recipes.js`, `endersdelight/recipes.js`, can type rows,
   `item_dict.js` keys, `food_types.js`, tags. Update item_merges.md 2.14 and ends_delight.md 5.8; changelog bullet.
@@ -697,8 +691,8 @@ The sushi medleys were pinned later the same day (`dishes/meals #40`).
 
 ## 5. Merged from
 
-Records only, not edited any more: the plans linked in section 4 whose first lines say "Superseded". The others are mixed
-batches that still hold rows of other subjects.
+Records only, not edited any more: the plans linked in section 4 whose first lines say "Superseded". The others are
+mixed batches that still hold rows of other subjects.
 
 ## 6. Pinned
 

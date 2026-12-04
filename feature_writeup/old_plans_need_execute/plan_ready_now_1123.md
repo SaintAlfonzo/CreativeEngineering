@@ -1,5 +1,7 @@
 # Plan: ready-now batch 2026-11-23 (fixes, publish rules, half cabinets, trash can, smoothies)
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 Owner request 2026-11-23: build the open rows that already carry an owner ruling and need no live diagnosis. Rows were
 picked from the Planned rows with a Decisions cell; premises were checked against the code on 2026-11-23 (section 1).
 Status lives in the TODO rows; this plan holds the design, order and rulings. Session role for every build phase:

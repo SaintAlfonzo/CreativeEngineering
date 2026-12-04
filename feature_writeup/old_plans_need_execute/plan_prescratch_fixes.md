@@ -1,5 +1,7 @@
 # Pre-scratch fix pass (planned 2026-11-02)
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 **Status 2026-11-02 evening: executed.** Every row is fixed, built, or investigated with a probe/test row; TODO rows moved
 to Testing (except `gameplay/time #4`, still Bug pending CQ-NEW-01, and `biomes/netherblocks #3`, not needed: no flower
 edit). Queue: "Pre-scratch fix pass" at the end of [scratch_queue.md](testing/scratch_queue.md) (SQ-PST, SQ-PSD, SQ-PSM,

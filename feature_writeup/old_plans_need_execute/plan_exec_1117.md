@@ -1,5 +1,7 @@
 # Execution order for the open plans (2026-11-17)
 
+> **Superseded by [plan_dated_fixes.md](../plan_dated_fixes.md)** (2026-12-04). Kept as a record; do not edit.
+
 Orchestrates the open rows of [plan_post_scratch_1115.md](plan_post_scratch_1115.md) (1115),
 [plan_post_scratch_1115b.md](plan_post_scratch_1115b.md) (1115b), [plan_bugfix_1114.md](plan_bugfix_1114.md),
 [plan_food_cooking_batch.md](plan_food_cooking_batch.md), [plan_farming_cooking_batch.md](plan_farming_cooking_batch.md),
